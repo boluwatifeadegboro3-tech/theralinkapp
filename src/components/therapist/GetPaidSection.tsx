@@ -76,7 +76,7 @@ export function GetPaidSection() {
             <div className="min-w-0 flex-1">
               <h3 className="text-[15px] font-semibold text-foreground">{say('Session fee')}</h3>
               <p role="status" className="text-[13px] text-muted-foreground">
-                {failed ? say("We couldn't load your fee.") : loading ? '' : fee ? `${formatSessionFee(fee)} per session` : say('Not set · sessions are free')}
+                {failed ? say("We couldn't load your fee.") : loading ? '' : fee ? say('{{formatSessionFee}} per session', { formatSessionFee: formatSessionFee(fee) }) : say('Not set · sessions are free')}
               </p>
             </div>
             {failed ? (

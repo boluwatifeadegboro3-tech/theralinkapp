@@ -70,7 +70,7 @@ export function LatestCheckInStepsCard() {
             <button type="button" onClick={open} className="flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-background px-4 py-3 text-left hover:border-primary/40">
               <span className="min-w-0">
                 <span className="block text-sm font-medium text-foreground">{s.title}</span>
-                {s.durationMin != null && <span className="text-xs text-muted-foreground">{s.durationMin} min</span>}
+                {s.durationMin != null && <span className="text-xs text-muted-foreground">{say('{{durationMin}} min', { durationMin: s.durationMin })}</span>}
               </span>
               <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             </button>
@@ -78,7 +78,7 @@ export function LatestCheckInStepsCard() {
         ))}
       </ul>
       <button type="button" onClick={open} className="mt-3 text-xs font-semibold text-primary hover:underline">
-        {remaining.length > 3 ? `See all ${remaining.length} steps` : say('Open these steps')}
+        {remaining.length > 3 ? say('See all {{number}} steps', { number: remaining.length }) : say('Open these steps')}
       </button>
     </CardContent>
     </Card>

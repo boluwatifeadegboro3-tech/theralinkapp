@@ -29,7 +29,7 @@ export function SharedTreatmentPlanCard({ therapistUserId, clientUserId }: { the
       <h2 id="shared-plan-heading" className="flex items-center gap-2 text-base font-semibold text-foreground">
         <FileText className="h-4 w-4 text-primary" aria-hidden="true" /> {say('Your treatment plan')}
       </h2>
-      <p className="mt-1 text-xs text-muted-foreground">Shared by your therapist · updated {format(new Date(plan.updated_at), 'MMM d, yyyy')}</p>
+      <p className="mt-1 text-xs text-muted-foreground">{say('Shared by your therapist · updated {{date}}', { date: format(new Date(plan.updated_at), 'd MMM yyyy') })}</p>
       <dl className="mt-4 space-y-3">
         {ROWS.filter((r) => String(plan[r.key] ?? '').trim()).map((r) => (
           <div key={r.key}>

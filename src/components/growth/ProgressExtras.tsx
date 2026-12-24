@@ -61,7 +61,7 @@ function AssessmentRowView({ t }: { t: AssessmentTrend }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[15px] font-medium text-foreground">{label.what}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">Last taken {format(new Date(t.latestDate), 'd MMM')}{t.count > 1 ? ` · taken ${t.count} times` : ''}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{say('Last taken {{date}}', { date: format(new Date(t.latestDate), 'd MMM') })}{t.count > 1 ? say(' · taken {{number}} times', { number: t.count }) : ''}</p>
         </div>
         <div className="shrink-0 text-right">
           <p className="font-display text-2xl leading-none tabular-nums text-foreground">
@@ -74,7 +74,7 @@ function AssessmentRowView({ t }: { t: AssessmentTrend }) {
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         <span className="rounded-full bg-muted px-2.5 py-0.5 text-[12px] font-medium text-foreground">{sev(t.type, t.latestSeverity)}</span>
         {t.count > 1 && t.firstSeverity !== t.latestSeverity && (
-          <span className="text-[12px] text-muted-foreground">was {sev(t.type, t.firstSeverity).toLowerCase()}</span>
+          <span className="text-[12px] text-muted-foreground">{say('was {{sev}}', { sev: sev(t.type, t.firstSeverity).toLowerCase() })}</span>
         )}
         {t.improved !== null && (
           <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${t.improved ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive'}`}>{t.improved ? say('Improved since your first') : say('Harder than your first')}</span>
@@ -127,12 +127,12 @@ export function HowYouCopeCard(_props: { daily?: { entries: number; state?: stri
               <div className="rounded-lg bg-muted/40 px-3 py-2.5">
                 <div className="text-[11px] text-muted-foreground">{say('Mood after poor sleep')}</div>
                 <div className="mt-0.5 font-display text-xl tabular-nums">{sleep.lowSleepMood}<span className="text-xs text-muted-foreground">/10</span></div>
-                <div className="text-[11px] text-muted-foreground">{sleep.lowCount} check-ins</div>
+                <div className="text-[11px] text-muted-foreground">{say('{{lowCount}} check-ins', { lowCount: sleep.lowCount })}</div>
               </div>
               <div className="rounded-lg bg-muted/40 px-3 py-2.5">
                 <div className="text-[11px] text-muted-foreground">{say('Mood after good sleep')}</div>
                 <div className="mt-0.5 font-display text-xl tabular-nums">{sleep.goodSleepMood}<span className="text-xs text-muted-foreground">/10</span></div>
-                <div className="text-[11px] text-muted-foreground">{sleep.goodCount} check-ins</div>
+                <div className="text-[11px] text-muted-foreground">{say('{{goodCount}} check-ins', { goodCount: sleep.goodCount })}</div>
               </div>
             </div>
           </div>
@@ -143,14 +143,14 @@ export function HowYouCopeCard(_props: { daily?: { entries: number; state?: stri
             <div className="mt-2 grid grid-cols-2 gap-2">
               <div className="rounded-lg bg-muted/40 px-3 py-2.5">
                 <div className="text-[11px] text-muted-foreground">{say('Earlier on')}</div>
-                <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.earlierDays} <span className="text-xs text-muted-foreground">days</span></div>
+                <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.earlierDays} <span className="text-xs text-muted-foreground">{say('days')}</span></div>
               </div>
               <div className="rounded-lg bg-muted/40 px-3 py-2.5">
                 <div className="text-[11px] text-muted-foreground">{say('Recently')}</div>
-                <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.recentDays} <span className="text-xs text-muted-foreground">days</span></div>
+                <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.recentDays} <span className="text-xs text-muted-foreground">{say('days')}</span></div>
               </div>
             </div>
-            <p className="mt-1.5 text-xs text-muted-foreground">Based on {bounce.episodes} hard days</p>
+            <p className="mt-1.5 text-xs text-muted-foreground">{say('Based on {{episodes}} hard days', { episodes: bounce.episodes })}</p>
           </div>
         )}
         {homework && (
@@ -158,7 +158,7 @@ export function HowYouCopeCard(_props: { daily?: { entries: number; state?: stri
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{say('From your therapist')}</p>
             <div className="mt-2 flex items-center gap-3">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${(homework.done / homework.total) * 100}%` }} /></div>
-              <span className="shrink-0 text-xs text-muted-foreground">{homework.done} of {homework.total} done</span>
+              <span className="shrink-0 text-xs text-muted-foreground">{say('{{done}} of {{total}} done', { done: homework.done, total: homework.total })}</span>
             </div>
           </div>
         )}
@@ -185,14 +185,14 @@ export function PrintSummaryButton({ summary, score }: { summary: string; score:
     const w = frame.contentWindow;
     if (!w) return;
     const rows = (data?.assessments ?? []).map((t) => `<tr><td>${NAMES[t.type].what} (${NAMES[t.type].name})</td><td>${t.count > 1 ? `${t.first} → ${t.latest}` : t.latest}</td><td>${esc(sev(t.type, t.latestSeverity))}</td><td>${format(new Date(t.latestDate), 'd MMM yyyy')}</td></tr>`).join('');
-    const helps = (data?.actions ?? []).map((a) => `<li>${esc(a.title)}: helped ${a.helpful} of the ${a.rated} times it was rated</li>`).join('');
+    const helps = (data?.actions ?? []).map((a) => `<li>${esc(say('{{title}}: helped {{helpful}} of the {{rated}} times it was rated', { title: a.title, helpful: a.helpful, rated: a.rated }))}</li>`).join('');
     w.document.open();
-    w.document.write(`<!doctype html><html><head><title>Theralink summary</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;color:#1a1a1a;line-height:1.5}h1{font-size:20px}h2{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-top:24px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}small{color:#666}</style></head><body>
-<h1>Theralink wellbeing summary</h1><small>Created ${format(new Date(), 'd MMM yyyy')}. Self-reported by the client. Not a diagnosis.</small>
-<h2>Overall</h2><p>${score != null ? `Wellbeing score: ${score}/100. ` : ''}${esc(summary || '')}</p>
-${rows ? `<h2>Questionnaires</h2><table><tr><th>Measure</th><th>Score</th><th>Latest level</th><th>Date</th></tr>${rows}</table>` : ''}
-${data?.sleep ? `<h2>Sleep and mood</h2><p>Mood averaged ${data.sleep.lowSleepMood}/10 after poor sleep and ${data.sleep.goodSleepMood}/10 after good sleep.</p>` : ''}
-${helps ? `<h2>What helped</h2><ul>${helps}</ul>` : ''}
+    w.document.write(`<!doctype html><html><head><title>${esc(say('Theralink summary'))}</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;color:#1a1a1a;line-height:1.5}h1{font-size:20px}h2{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-top:24px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}small{color:#666}</style></head><body>
+<h1>${esc(say('Theralink wellbeing summary'))}</h1><small>${esc(say('Created {{date}}. Self-reported by the client. Not a diagnosis.', { date: format(new Date(), 'd MMM yyyy') }))}</small>
+<h2>${esc(say('Overall'))}</h2><p>${score != null ? say('Wellbeing score: {{score}}/100. ', { score }) : ''}${esc(summary || '')}</p>
+${rows ? `<h2>${esc(say('Questionnaires'))}</h2><table><tr><th>${esc(say('Measure'))}</th><th>${esc(say('Score'))}</th><th>${esc(say('Latest level'))}</th><th>${esc(say('Date'))}</th></tr>${rows}</table>` : ''}
+${data?.sleep ? `<h2>${esc(say('Sleep and mood'))}</h2><p>${esc(say('Mood averaged {{low}}/10 after poor sleep and {{good}}/10 after good sleep.', { low: data.sleep.lowSleepMood, good: data.sleep.goodSleepMood }))}</p>` : ''}
+${helps ? `<h2>${esc(say('What helped'))}</h2><ul>${helps}</ul>` : ''}
 </body></html>`);
     w.document.close();
     setTimeout(() => { w.focus(); w.print(); }, 250);

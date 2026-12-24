@@ -198,7 +198,7 @@ export function MonthInReview() {
         const file = new File([blob], `theralink-${stats.label.replace(' ', '-').toLowerCase()}.png`, { type: 'image/png' });
         if (navigator.share && navigator.canShare?.({ files: [file] })) {
           try {
-            await navigator.share({ title: `My ${stats.label} on Theralink`, files: [file] });
+            await navigator.share({ title: say('My {{label}} on Theralink', { label: stats.label }), files: [file] });
           } catch (err) {
             // Closing the share sheet is a normal choice, not a failure.
             if (!(err instanceof DOMException && err.name === 'AbortError')) {
@@ -298,6 +298,7 @@ interface MonthCardProps {
 }
 
 function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: MonthCardProps) {
+  const say = useSay();
   return (
     <div
       className={`px-6 py-6 text-[#f4efe4] ${rounded === 'top' ? 'rounded-t-2xl' : 'rounded-2xl'}`}
@@ -305,7 +306,7 @@ function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: Mont
     >
       <div className="flex items-center justify-between">
         <span className="font-display text-[17px] tracking-wide">
-          Thera<span style={{ color: '#a9cbb9' }}>link</span>
+          Thera<span style={{ color: '#a9cbb9' }}>{say('link')}</span>
         </span>
         <span className="text-[10.5px]" style={{ color: '#a7bcae' }}>{stats.label}</span>
       </div>
@@ -328,7 +329,7 @@ function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: Mont
           )}
           {delta !== null && delta !== 0 && (
             <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>
-              {delta > 0 ? '▲' : '▼'} {delta > 0 ? 'up' : 'down'} from {stats.previousWellbeingScore}
+              {delta > 0 ? '▲' : '▼'} {delta > 0 ? say('up from {{number}}', { number: stats.previousWellbeingScore ?? 0 }) : say('down from {{number}}', { number: stats.previousWellbeingScore ?? 0 })}
             </span>
           )}
         </div>
@@ -456,7 +457,7 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
                     <div className="h-1 rounded-full bg-primary" style={{ width: `${(a.value ?? 0) * 10}%` }} />
                   </div>
                   <p className={`mt-2 text-[11px] ${better ? 'text-primary' : 'text-muted-foreground'}`}>
-                    {diff === null ? say('No earlier month') : diff === 0 ? say('Same as last month') : `${diff > 0 ? 'Up' : say('Down')} ${Math.abs(diff)} on last month`}
+                    {diff === null ? say('No earlier month') : diff === 0 ? say('Same as last month') : say(diff > 0 ? 'Up {{number}} on last month' : 'Down {{number}} on last month', { number: Math.abs(diff) })}
                   </p>
                 </div>
               );
@@ -465,16 +466,16 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
         </Section>
       )}
 
-      <Section n={++n} title={say('Week by week')} hint={`You checked in on ${s.activeDays} of ${s.daysInMonth} days.`}>
+      <Section n={++n} title={say('Week by week')} hint={say('You checked in on {{activeDays}} of {{daysInMonth}} days.', { activeDays: s.activeDays, daysInMonth: s.daysInMonth })}>
         <ul className="space-y-2.5">
           {s.weeks.map((w) => (
             <li key={w.label} className="grid grid-cols-[5rem_1fr_7.5rem] items-center gap-3 text-sm">
-              <span className="text-muted-foreground">Days {w.label}</span>
+              <span className="text-muted-foreground">{say('Days {{label}}', { label: w.label })}</span>
               <div className="h-2 rounded-full bg-muted">
                 <div className="h-2 rounded-full bg-primary/70" style={{ width: `${(w.checkIns / maxWeek) * 100}%` }} />
               </div>
               <span className="text-right text-xs text-muted-foreground">
-                {w.checkIns} check-in{w.checkIns === 1 ? '' : 's'}{w.avgMood !== null ? ` · mood ${w.avgMood}` : ''}
+                {say('Check-ins: {{number}}', { number: w.checkIns })}{w.avgMood !== null ? say(' · mood {{avgMood}}', { avgMood: w.avgMood }) : ''}
               </span>
             </li>
           ))}
@@ -485,8 +486,8 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
         {(s.bestDay || s.hardestDay) && (
           <Section n={++n} title={say('Days that stood out')}>
             <dl className="space-y-3 text-sm">
-              {s.bestDay && (<div><dt className="text-xs text-muted-foreground">{say('Lightest day')}</dt><dd className="mt-0.5 font-medium text-foreground">{s.bestDay.date} · mood {s.bestDay.mood}/10</dd></div>)}
-              {s.hardestDay && (<div><dt className="text-xs text-muted-foreground">{say('Heaviest day')}</dt><dd className="mt-0.5 font-medium text-foreground">{s.hardestDay.date} · mood {s.hardestDay.mood}/10</dd></div>)}
+              {s.bestDay && (<div><dt className="text-xs text-muted-foreground">{say('Lightest day')}</dt><dd className="mt-0.5 font-medium text-foreground">{say('{{date}} · mood {{mood}}/10', { date: s.bestDay.date, mood: s.bestDay.mood })}</dd></div>)}
+              {s.hardestDay && (<div><dt className="text-xs text-muted-foreground">{say('Heaviest day')}</dt><dd className="mt-0.5 font-medium text-foreground">{say('{{date}} · mood {{mood}}/10', { date: s.hardestDay.date, mood: s.hardestDay.mood })}</dd></div>)}
             </dl>
           </Section>
         )}
@@ -496,7 +497,7 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
           <Section n={++n} title={say('What you did for yourself')}>
             <dl className="grid grid-cols-2 gap-3 text-sm">
               {s.toolsUsed > 0 && (<div><dt className="text-xs text-muted-foreground">{say('Tools completed')}</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.toolsUsed}</dd></div>)}
-              {s.actionsDone > 0 && (<div><dt className="text-xs text-muted-foreground">{say('Steps taken')}</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.actionsDone}</dd>{s.actionsHelpful > 0 && <p className="text-[11px] text-primary">{s.actionsHelpful} felt helpful</p>}</div>)}
+              {s.actionsDone > 0 && (<div><dt className="text-xs text-muted-foreground">{say('Steps taken')}</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.actionsDone}</dd>{s.actionsHelpful > 0 && <p className="text-[11px] text-primary">{say('{{actionsHelpful}} felt helpful', { actionsHelpful: s.actionsHelpful })}</p>}</div>)}
             </dl>
             {s.topTools.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-1.5">

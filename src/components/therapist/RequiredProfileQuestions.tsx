@@ -100,7 +100,7 @@ export function RequiredProfileQuestions({ userId }: { userId: string }) {
 
   const counter = (text: string, min: number) => (
     <p className="text-xs text-muted-foreground">
-      {text.trim().length >= min ? say('Looks good.') : `At least ${min} characters (${text.trim().length}/${min}).`}
+      {text.trim().length >= min ? say('Looks good.') : say('At least {{min}} characters ({{number}}/{{min}}).', { min, number: text.trim().length })}
     </p>
   );
 

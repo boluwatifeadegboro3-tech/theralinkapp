@@ -134,7 +134,7 @@ export function ConversationList({
         <div className="py-2">
           {isLoading ? (
             <div className="p-4 text-center text-muted-foreground text-sm">
-              Loading...
+              {say('Loading...')}
             </div>
           ) : conversations.length === 0 ? (
             <div className="p-4 text-center text-muted-foreground text-sm">

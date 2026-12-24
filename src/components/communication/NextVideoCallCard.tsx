@@ -41,7 +41,7 @@ export function NextVideoCallCard() {
         <p className="text-sm font-medium text-foreground">{format(start, 'EEE d MMM · h:mm a')}</p>
         <p className="text-xs text-muted-foreground">
           {canJoin ? say('Your private video room is open. No app or account needed.')
-            : opensIn < 60 ? `The join button opens in ${opensIn} min (10 minutes before the start).`
+            : opensIn < 60 ? say('The join button opens in {{opensIn}} min (10 minutes before the start).', { opensIn })
             : say('The join button opens 10 minutes before the start.')}
         </p>
       </div>

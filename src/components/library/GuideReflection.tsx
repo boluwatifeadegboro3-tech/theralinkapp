@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/lib/auth';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useToast } from '@/hooks/use-toast';
-import { useSay } from '@/i18n/plain';
+import { useSay, withParts } from '@/i18n/plain';
 
 const QUESTIONS = [
   'Which part of this felt most true for you?',
@@ -63,7 +63,7 @@ export function GuideReflection({ guideId, guideTitle }: { guideId: string; guid
           <Button className="mt-5 w-full rounded-full h-12" onClick={save} disabled={!hasText || saving}>{saving ? say('Saving…') : say('Keep my answers')}</Button>
         )
       ) : (
-        <p className="mt-5 text-sm text-muted-foreground"><Link to="/auth" className="text-primary underline">{say('Sign in')}</Link> to save your answers.</p>
+        <p className="mt-5 text-sm text-muted-foreground">{withParts(say('<link>Sign in</link> to save your answers.'), { link: (words) => <Link to="/auth" className="text-primary underline">{words}</Link> })}</p>
       )}
     </section>
   );

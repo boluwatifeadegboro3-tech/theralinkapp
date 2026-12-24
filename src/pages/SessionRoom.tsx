@@ -195,8 +195,8 @@ export default function SessionRoom() {
   const minsToStart = start ? Math.round((start.getTime() - now.getTime()) / 60000) : 0;
   const countdown = minsToStart >= 2 * 1440 ? { big: t('sessionRoom.days', '{{count}} days', { count: Math.round(minsToStart / 1440) }), small: t('sessionRoom.toGo', 'to go') }
     : minsToStart >= 1440 ? { big: t('sessionRoom.tomorrow', 'Tomorrow'), small: start ? format(start, 'HH:mm') : '' }
-    : minsToStart >= 60 ? { big: `${Math.floor(minsToStart / 60)} h ${minsToStart % 60} min`, small: t('sessionRoom.toGo', 'to go') }
-    : minsToStart > 0 ? { big: `${minsToStart} min`, small: t('sessionRoom.toGo', 'to go') }
+    : minsToStart >= 60 ? { big: say('{{floor}} h {{minsToStart}} min', { floor: Math.floor(minsToStart / 60), minsToStart: minsToStart % 60 }), small: t('sessionRoom.toGo', 'to go') }
+    : minsToStart > 0 ? { big: say('{{minsToStart}} min', { minsToStart }), small: t('sessionRoom.toGo', 'to go') }
     : { big: t('sessionRoom.now', 'Now'), small: '' };
   const calendarSession = session && start ? { id: session.id, start, durationMinutes: session.duration_minutes, joinPageUrl: `${window.location.origin}/session/${session.id}` } : null;
 

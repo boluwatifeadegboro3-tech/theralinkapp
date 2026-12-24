@@ -73,11 +73,11 @@ export function WeekSnapshotCard({ connectionId, onOpenTopics }: { connectionId?
         <h2 id="week-snapshot-title" className="mb-2 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">{say('Your week')}</h2>
         <dl className="grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card py-3">
           {stat('Check-ins', String(snap.checkInCount))}
-          {stat('Best day', snap.highest?.created_at ? shortDay(snap.highest.created_at) : '–', snap.highest ? `Mood ${snap.highest.mood_int}` : undefined)}
-          {stat('Hardest day', snap.lowest?.created_at ? shortDay(snap.lowest.created_at) : '–', snap.lowest ? `Mood ${snap.lowest.mood_int}` : undefined)}
+          {stat('Best day', snap.highest?.created_at ? shortDay(snap.highest.created_at) : '–', snap.highest ? say('Mood {{mood_int}}', { mood_int: snap.highest.mood_int }) : undefined)}
+          {stat('Hardest day', snap.lowest?.created_at ? shortDay(snap.lowest.created_at) : '–', snap.lowest ? say('Mood {{mood_int}}', { mood_int: snap.lowest.mood_int }) : undefined)}
         </dl>
         {snap.topTools.length > 0 && (
-          <p className="mt-2 px-1 text-xs text-muted-foreground">Used: {snap.topTools.map((t) => `${prettyToolName(t.type)} (${t.count})`).join(', ')}</p>
+          <p className="mt-2 px-1 text-xs text-muted-foreground">{say('Used: {{tools}}', { tools: snap.topTools.map((t) => `${prettyToolName(t.type)} (${t.count})`).join(', ') })}</p>
         )}
       </section>
 

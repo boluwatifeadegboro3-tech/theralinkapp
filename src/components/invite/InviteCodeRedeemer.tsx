@@ -109,7 +109,7 @@ export function InviteCodeRedeemer({
         <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
         <div>
           <p className="text-sm font-medium text-foreground">{say('Request sent')}</p>
-          <p className="text-xs text-muted-foreground">{requestSentTo} will review your intake form and reply.</p>
+          <p className="text-xs text-muted-foreground">{say('{{requestSentTo}} will review your intake form and reply.', { requestSentTo })}</p>
         </div>
       </div>
     );

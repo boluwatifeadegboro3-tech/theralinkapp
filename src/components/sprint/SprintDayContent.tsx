@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { useSay } from '@/i18n/plain';
+import { useSay, withParts } from '@/i18n/plain';
 
 interface SprintDayContentProps {
   dayNumber: number;
@@ -148,8 +148,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting, question
                 />
               </div>
               <p className="text-[13px] leading-relaxed text-muted-foreground">
-                If your body is tense right now and you want to settle it first, you can{' '}
-                <Link to="/emergency-calm?start=breathing" className="font-semibold text-forest underline underline-offset-2">{say('open a two-minute breathing exercise')}</Link>. It is optional.
+                {withParts(say('If your body is tense right now and you want to settle it first, you can <link>open a two-minute breathing exercise</link>. It is optional.'), { link: (words) => <Link to="/emergency-calm?start=breathing" className="font-semibold text-forest underline underline-offset-2">{words}</Link> })}
               </p>
             </div>
           )}

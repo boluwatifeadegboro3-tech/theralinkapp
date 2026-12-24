@@ -154,6 +154,7 @@ function CarryingStage({
   initialCustom: string[];
   onSaved: () => Promise<void>;
 }) {
+  const say = useSay();
   const { t, i18n } = useTranslation('dashboard');
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -260,7 +261,7 @@ function CarryingStage({
           <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('todaysFocus.carrying.eyebrow')}</p>
           <h3 className="font-display font-light text-lg text-foreground leading-tight">
             <Trans i18nKey="todaysFocus.carrying.heading" t={t}>
-              What are you <em className="text-gold-ink not-italic italic">carrying?</em>
+              What are you <em className="text-gold-ink not-italic italic">{say('carrying?')}</em>
             </Trans>
           </h3>
         </div>
@@ -758,7 +759,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                             <p className={`leading-snug ${done ? 'text-[14.5px] text-muted-foreground line-through decoration-muted-foreground/50' : isNext ? 'mt-0.5 text-[16px] font-semibold text-foreground' : 'text-[14.5px] font-medium text-foreground'}`}>
                               {r.title}
                             </p>
-                            {!done && !isNext && r.duration_min ? <p className="text-[12px] text-muted-foreground">{r.duration_min} min</p> : null}
+                            {!done && !isNext && r.duration_min ? <p className="text-[12px] text-muted-foreground">{say('{{duration_min}} min', { duration_min: r.duration_min })}</p> : null}
                             {isNext && helpedTitles.has(r.title.trim().toLowerCase()) && (
                               <span className="mt-1.5 inline-flex items-center gap-1 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">
                                 <Check className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />

@@ -158,7 +158,7 @@ export function SleepSounds() {
             <button
               type="button"
               onClick={() => choose(current)}
-              aria-label={playing ? `Pause ${current.label}` : `Play ${current.label}`}
+              aria-label={playing ? say('Pause {{label}}', { label: current.label }) : say('Play {{label}}', { label: current.label })}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {playing ? <Pause className="h-5 w-5" aria-hidden="true" /> : <Play className="ml-0.5 h-5 w-5" aria-hidden="true" />}
@@ -174,7 +174,7 @@ export function SleepSounds() {
             {TIMERS.map((m) => (
               <Button key={m} size="sm" variant={minutes === m ? 'default' : 'ghost'} className="h-8 rounded-full px-3 text-xs"
                 aria-pressed={minutes === m} onClick={() => { setMinutes(m); if (playing) armTimer(m); }}>
-                {m === 0 ? say('Never') : `${m} min`}
+                {m === 0 ? say('Never') : say('{{m}} min', { m })}
               </Button>
             ))}
           </div>

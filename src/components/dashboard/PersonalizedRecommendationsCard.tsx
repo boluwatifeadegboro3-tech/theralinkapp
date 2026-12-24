@@ -28,7 +28,7 @@ export function PersonalizedRecommendationsCard() {
           <h2 id="picked-for-you-heading" className="font-display text-xl text-foreground">
             <button type="button" aria-expanded={open} aria-controls="picked-for-you-list" onClick={() => setOpen(!open)}
               className="flex items-center gap-2 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              Picked for you
+              {say('Picked for you')}
               <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium tabular-nums text-primary">{recommendations.length}</span>
               <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>

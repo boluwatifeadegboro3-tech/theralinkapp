@@ -2,8 +2,10 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { useSay } from '@/i18n/plain';
 
 export function CirclesHeader() {
+  const say = useSay();
   const { t } = useTranslation('common');
 
   return (
@@ -12,7 +14,7 @@ export function CirclesHeader() {
         <Link to="/dashboard" className="flex items-center gap-2">
           <TheralinkLogo size="lg" />
           <span className="font-display font-light text-xl tracking-tight text-foreground">
-            Thera<span className="text-primary">link</span>
+            Thera<span className="text-primary">{say('link')}</span>
           </span>
         </Link>
         <SmartBackButton label={t('nav.back')} />

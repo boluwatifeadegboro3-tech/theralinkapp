@@ -200,7 +200,7 @@ export function FocusBlockScheduler() {
 
           <div className="space-y-2">
             <div className="flex justify-between text-xs text-muted-foreground">
-              <span>Focus quality: {focusRating}/10</span>
+              <span>{say('Focus quality: {{focusRating}}/10', { focusRating })}</span>
             </div>
             <Slider value={[focusRating]} onValueChange={([v]) => setFocusRating(v)} min={1} max={10} step={1} aria-label={say('Focus quality')} />
           </div>
@@ -263,7 +263,7 @@ export function FocusBlockScheduler() {
               </Button>
             </div>
             {distractions.length > 0 && (
-              <Badge variant="secondary" className="text-xs">{distractions.length} logged</Badge>
+              <Badge variant="secondary" className="text-xs">{say('{{number}} logged', { number: distractions.length })}</Badge>
             )}
           </div>
         </CardContent>

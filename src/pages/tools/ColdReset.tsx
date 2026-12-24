@@ -151,7 +151,7 @@ export default function ColdReset() {
 
         {selected && !done && (
           <div className="w-full text-center space-y-5">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">Step {stepIdx! + 1} of {OPTIONS.length}</p>
+            <p className="text-xs uppercase tracking-wider text-muted-foreground">{say('Step {{stepIdx}} of {{number}}', { stepIdx: stepIdx! + 1, number: OPTIONS.length })}</p>
             <p className="font-display text-xl text-foreground">{selected.label}</p>
             {selected.id === 'exhale' ? (
               <BreathCircle elapsed={selected.seconds - remaining} />

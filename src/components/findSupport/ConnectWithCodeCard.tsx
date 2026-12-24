@@ -32,7 +32,7 @@ export function ConnectWithCodeCard({ compact = false }: { compact?: boolean } =
       } else if (error || !res.ok) {
         toast({ title: say("That code didn't work"), description: say('Check the code with your therapist and try again.'), variant: 'destructive' });
       } else {
-        toast({ title: say('Connected'), description: `You're now connected to ${res.therapist_name || say('your therapist')}.` });
+        toast({ title: say('Connected'), description: res.therapist_name ? say("You're now connected to {{name}}.", { name: res.therapist_name }) : say("You're now connected to your therapist.") });
         setCode('');
       }
     } finally {
@@ -62,7 +62,7 @@ export function ConnectWithCodeCard({ compact = false }: { compact?: boolean } =
           onSubmitted={() => {
             setIntakeFor(null);
             setCode('');
-            toast({ title: say('Request sent'), description: `${intakeFor.name} will review your intake and reply.` });
+            toast({ title: say('Request sent'), description: say('{{name}} will review your intake and reply.', { name: intakeFor.name }) });
           }}
         />
       )}

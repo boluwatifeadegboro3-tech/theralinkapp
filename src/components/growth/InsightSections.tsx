@@ -107,7 +107,7 @@ function WhereYouSaidIt({ occurrences, count }: { occurrences: Occurrence[]; cou
   return (
     <div className="mt-3">
       <p className="text-xs text-muted-foreground">
-        {count && count > 1 ? `Mentioned ${count} times` : say('Mentioned on')}
+        {count && count > 1 ? say('Mentioned {{number}} times', { number: count }) : say('Mentioned on')}
       </p>
       <div className="mt-1.5 flex flex-wrap gap-1.5">
         {shown.map((o, i) => {
@@ -143,7 +143,7 @@ function InsightRow({ row, onDismiss }: { row: Row; onDismiss?: (row: Row) => vo
           {/* The person's own words, when we have them — shown up front
               rather than hidden behind a tap, since this is the clearest
               evidence this item actually came from what they said. */}
-          {row.quote && <p className="mt-1.5 border-l-2 border-primary/25 pl-2.5 text-xs italic leading-5 text-muted-foreground">&ldquo;{row.quote}&rdquo;</p>}
+          {row.quote && <p className="mt-1.5 border-l-2 border-primary/25 pl-2.5 text-xs italic leading-5 text-muted-foreground">{say('"{{quote}}"', { quote: row.quote })}</p>}
         </div>
         {row.factIds?.length && onDismiss && (
           <button

@@ -75,7 +75,7 @@ export function EnergyAudit() {
           energy_drains: drains,
           energy_gains: gains,
           cognitive_load: Math.min(10, Math.max(1, totalDrainLoad)),
-          notes: `Balance: ${balance > 0 ? '+' : ''}${balance}`
+          notes: say('Balance: {{number}}', { number: `${balance > 0 ? '+' : ''}${balance}` })
         });
 
       if (error) throw error;
@@ -156,7 +156,7 @@ export function EnergyAudit() {
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-medium flex items-center gap-2">
               <Minus className="w-4 h-4 text-red-500" />
-              Energy Drains ({drains.length})
+              {say('Energy Drains ({{number}})', { number: drains.length })}
             </h4>
             <Button
               size="sm"
@@ -222,7 +222,7 @@ export function EnergyAudit() {
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-medium flex items-center gap-2">
               <Plus className="w-4 h-4 text-green-500" />
-              Energy Gains ({gains.length})
+              {say('Energy Gains ({{number}})', { number: gains.length })}
             </h4>
             <Button
               size="sm"

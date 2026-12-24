@@ -62,7 +62,7 @@ export function ExampleClientDialog({ open, onOpenChange, onAdded, onOpenWorkspa
                 {say('Invitation accepted')}
               </DialogTitle>
               <DialogDescription>
-                {name.trim()} is now in your client list, marked as an example. This is what you see when a real client accepts. No email was sent.
+                {say('{{name}} is now in your client list, marked as an example. This is what you see when a real client accepts. No email was sent.', { name: name.trim() })}
               </DialogDescription>
             </DialogHeader>
             <p className="text-sm leading-relaxed text-muted-foreground">

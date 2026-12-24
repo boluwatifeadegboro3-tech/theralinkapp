@@ -33,7 +33,7 @@ export function MirrorCard() {
           {data.map((i) => (
             <li key={i.id} className="rounded-xl bg-muted/40 px-4 py-3">
               <p className="text-[15px] text-foreground">{i.text}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{i.basis} in the last 60 days</p>
+              <p className="mt-1 text-xs text-muted-foreground">{say('{{basis}} in the last 60 days', { basis: i.basis })}</p>
             </li>
           ))}
         </ul>

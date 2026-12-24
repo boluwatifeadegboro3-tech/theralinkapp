@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { format } from '@/lib/dateFormat';
 import { assignmentRoute, externalAssignmentUrl, opensExternally, type AssignmentDestination } from '@/lib/assignmentRoutes';
-import { useSay } from '@/i18n/plain';
+import { useSay, withParts } from '@/i18n/plain';
 
 interface Homework extends AssignmentDestination {
   id: string;
@@ -93,7 +93,7 @@ export function FromYourTherapistCard() {
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{say('From your therapist')}</p>
           <h2 id="from-therapist-heading" className="truncate font-display text-xl text-foreground">{data.name}</h2>
         </div>
-        <Link to="/my-therapist?tab=messages" aria-label={`Message ${data.name}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-card-border text-primary hover:bg-muted">
+        <Link to="/my-therapist?tab=messages" aria-label={say('Message {{name}}', { name: data.name })} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-card-border text-primary hover:bg-muted">
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
         </Link>
       </div>
@@ -103,7 +103,7 @@ export function FromYourTherapistCard() {
           <CalendarClock className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
           <span className="min-w-0 flex-1 text-sm text-foreground">
             {data.nextSession
-              ? <>Next session <strong className="font-semibold">{format(new Date(data.nextSession), 'EEE d MMM, h:mm a')}</strong></>
+              ? <>{withParts(say('Next session <strong>{{when}}</strong>', { when: format(new Date(data.nextSession), 'EEE d MMM, h:mm a') }), { strong: (words) => <strong className="font-semibold">{words}</strong> })}</>
               : say('No session booked yet')}
           </span>
           {!data.nextSession && <Link to="/my-therapist" className="shrink-0 text-sm font-semibold text-primary hover:underline">{say('Book')}</Link>}
@@ -133,7 +133,7 @@ export function FromYourTherapistCard() {
       </ul>
       {data.homework.length === 0 && <p className="text-sm text-muted-foreground">{say('Nothing set for this week. Anything you write or practise can be shared with them.')}</p>}
       <Link to="/my-therapist" className="mt-3 inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-primary hover:underline">
-        Everything from {data.name}<ChevronRight className="h-4 w-4" aria-hidden="true" />
+        {say('Everything from {{name}}', { name: data.name })}<ChevronRight className="h-4 w-4" aria-hidden="true" />
       </Link>
     </section>
   );

@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { cn } from '@/lib/utils';
 import type { Skill } from '@/hooks/useSkillPractice';
 import { GuidedSteps } from './GuidedSteps';
+import { useSay } from '@/i18n/plain';
 
 interface SkillPracticeModalProps {
   skill: Skill | null;
@@ -29,6 +30,7 @@ export function SkillPracticeModal({
   onClose, 
   onComplete 
 }: SkillPracticeModalProps) {
+  const say = useSay();
   const { t } = useTranslation('skills');
   const [step, setStep] = useState<Step>('intro');
   const [isTimerRunning, setIsTimerRunning] = useState(false);
@@ -121,7 +123,7 @@ export function SkillPracticeModal({
           <DialogTitle className="break-words">
             {skill.name}
           </DialogTitle>
-          <p className="text-xs text-muted-foreground">~{skill.duration_minutes} min</p>
+          <p className="text-xs text-muted-foreground">{say('~{{duration_minutes}} min', { duration_minutes: skill.duration_minutes })}</p>
           <DialogDescription className="sr-only">{skill.description}</DialogDescription>
         </DialogHeader>
 

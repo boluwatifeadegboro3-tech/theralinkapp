@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { useSay } from '@/i18n/plain';
 
 interface Translation {
   id: string;
@@ -28,6 +29,7 @@ interface Translation {
 }
 
 export function InnerCriticTranslator() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const translationPrompts = t('innerCriticTranslator.guidingPrompts', { returnObjects: true }) as string[];
   const exampleTranslations = t('innerCriticTranslator.examples', { returnObjects: true }) as { critic: string; compassionate: string }[];
@@ -149,7 +151,7 @@ export function InnerCriticTranslator() {
             aria-label={showLibrary ? t('innerCriticTranslator.backToTranslator') : t('innerCriticTranslator.yourKinderVocabulary')}
           >
             <Book className="w-4 h-4" />
-            <span className="text-xs">{showLibrary ? t('innerCriticTranslator.backToTranslator') : `Saved (${savedTranslations.length})`}</span>
+            <span className="text-xs">{showLibrary ? t('innerCriticTranslator.backToTranslator') : say('Saved ({{number}})', { number: savedTranslations.length })}</span>
           </Button>
         </div>
       </CardHeader>
@@ -265,7 +267,7 @@ export function InnerCriticTranslator() {
 
               {criticStatement.trim() && translation.trim() && (
                 <div className="flex justify-center">
-                  <SaveAsMomentButton text={`Inner critic said "${criticStatement.trim()}" — reframed as "${translation.trim()}"`} />
+                  <SaveAsMomentButton text={say('Inner critic said "{{criticStatement}}" — reframed as "{{translation}}"', { criticStatement: criticStatement.trim(), translation: translation.trim() })} />
                 </div>
               )}
 

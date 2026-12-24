@@ -1010,7 +1010,7 @@ export default function TherapistOnboarding() {
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadGovId(f); e.target.value = ''; }}
                       />
                     </label>
-                    {guest && govIdPath && <p className="mt-2 text-xs text-muted-foreground">{govIdPath.replace(/^on-device:/, '')} is kept on this device and uploads securely when your account is created.</p>}
+                    {guest && govIdPath && <p className="mt-2 text-xs text-muted-foreground">{say('{{file}} is kept on this device and uploads securely when your account is created.', { file: govIdPath.replace(/^on-device:/, '') })}</p>}
                     </>
                   </Field>
                   <div className="flex items-start gap-3 p-3 rounded-lg border border-card-border">
@@ -1352,7 +1352,7 @@ export default function TherapistOnboarding() {
                       { step: 4, title: 'Training', summary: clip(join(educationDetails, additionalCertifications)) },
                       { step: 7, title: 'Welcome and first session', summary: clip(welcomeMessage || firstSessionExpectations) },
                       { step: 5, title: 'Video and links', summary: join(introVideoUrl ? say('Video') : '', practiceWebsite ? say('Website') : ''), optional: true },
-                      { step: 6, title: 'Practice details', summary: join(sessionLengthMinutes ? `${sessionLengthMinutes} min sessions` : '', freeConsultation ? say('Free consultation') : ''), optional: true },
+                      { step: 6, title: 'Practice details', summary: join(sessionLengthMinutes ? say('{{sessionLengthMinutes}} min sessions', { sessionLengthMinutes }) : '', freeConsultation ? say('Free consultation') : ''), optional: true },
                       { step: 8, title: 'Who you work with', summary: clip(join(lgbtqAffirming ? say('LGBTQ+ affirming') : '', faithBased ? 'Faith-informed' : '', culturalExpertise)), optional: true },
                     ];
                     const missingFor = (n: number) => requiredItems.filter((item) => item.step === n);
@@ -1376,13 +1376,13 @@ export default function TherapistOnboarding() {
                                 <button
                                   type="button"
                                   onClick={() => setStep(row.step)}
-                                  aria-label={`${row.title}: ${missing.length ? `needed, ${missing.map((m) => m.label).join(', ')}` : 'edit'}`}
+                                  aria-label={`${row.title}: ${missing.length ? say('needed: {{list}}', { list: missing.map((m) => m.label).join(', ') }) : 'edit'}`}
                                   className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
                                 >
                                   <span className="min-w-0 flex-1">
                                     <span className="block text-[15px] font-semibold text-foreground">{row.title}</span>
                                     {missing.length > 0 ? (
-                                      <span className="block text-[13px] text-destructive">Needed: {missing.map((m) => m.label.replace(/\s*\(.*\)$/, '')).join(', ')}</span>
+                                      <span className="block text-[13px] text-destructive">{say('Needed: {{list}}', { list: missing.map((m) => m.label.replace(/\s*\(.*\)$/, '')).join(', ') })}</span>
                                     ) : (
                                       <span className="block truncate text-[13px] text-muted-foreground">{row.summary || (row.optional ? say('Optional') : '')}</span>
                                     )}

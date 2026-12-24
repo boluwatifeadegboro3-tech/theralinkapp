@@ -7,10 +7,12 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useSay } from '@/i18n/plain';
 
 const ROLE_KEY = 'theralink_role_intent';
 
 export default function RoleSelect() {
+  const say = useSay();
   const { t } = useTranslation('auth');
   usePageMeta({ title: t('roleSelect.pageTitle'), description: t('roleSelect.pageDescription') });
   const { user, profile, loading: authLoading, refreshProfile } = useAuth();
@@ -53,7 +55,7 @@ export default function RoleSelect() {
       <div className="flex items-center justify-center gap-2 mb-10">
         <TheralinkLogo size="lg" />
         <span className="font-display font-light text-2xl tracking-tight text-foreground">
-          Thera<span className="text-primary">link</span>
+          Thera<span className="text-primary">{say('link')}</span>
         </span>
       </div>
 

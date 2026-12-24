@@ -79,9 +79,9 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
     <div className="space-y-4">
       <div className="flex items-baseline justify-between gap-3">
         <h5 className="text-sm font-medium text-foreground">{readOnly ? say('Goals we are tracking') : say('Goals to track')}</h5>
-        {total > 0 && <p className="text-xs text-muted-foreground tabular-nums">{achieved} of {total} achieved</p>}
+        {total > 0 && <p className="text-xs text-muted-foreground tabular-nums">{say('{{achieved}} of {{total}} achieved', { achieved, total })}</p>}
       </div>
-      {failed && <p className="text-sm text-destructive" role="alert">Goals could not be loaded. <button type="button" className="underline" onClick={load}>{say('Try again')}</button></p>}
+      {failed && <p className="text-sm text-destructive" role="alert">{say('Goals could not be loaded.')} <button type="button" className="underline" onClick={load}>{say('Try again')}</button></p>}
       {!readOnly && total === 0 && !failed && (
         <p className="text-sm text-muted-foreground">{say('No goals yet. Add one in their own words, then mark it as you go.')}</p>
       )}
@@ -103,20 +103,20 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
                   ) : (
                     <div className="flex flex-wrap items-center gap-2">
                       <Select value={status} onValueChange={(v) => update(g.id, { status: v })}>
-                        <SelectTrigger className="h-11 w-44 text-sm" aria-label={`Progress on: ${g.title}`}><SelectValue /></SelectTrigger>
+                        <SelectTrigger className="h-11 w-44 text-sm" aria-label={say('Progress on: {{title}}', { title: g.title })}><SelectValue /></SelectTrigger>
                         <SelectContent>
                           {(Object.keys(STATUS_LABEL) as GoalStatus[]).map((s) => <SelectItem key={s} value={s}>{STATUS_LABEL[s]}</SelectItem>)}
                         </SelectContent>
                       </Select>
                       <Input
-                        aria-label={`Progress note for: ${g.title}`}
+                        aria-label={say('Progress note for: {{title}}', { title: g.title })}
                         className="h-11 min-w-[160px] flex-1 text-sm"
                         maxLength={500}
                         placeholder={say('Progress note (optional)')}
                         defaultValue={g.progress_note ?? ''}
                         onBlur={(e) => { const v = e.target.value.trim() || null; if (v !== (g.progress_note ?? null)) update(g.id, { progress_note: v }); }}
                       />
-                      <Button type="button" variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground" aria-label={`Remove goal: ${g.title}`} onClick={() => remove(g.id)}>
+                      <Button type="button" variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground" aria-label={say('Remove goal: {{title}}', { title: g.title })} onClick={() => remove(g.id)}>
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </Button>
                     </div>
@@ -129,7 +129,7 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
       </ul>
       {!readOnly && (
         goals.length >= MAX_PLAN_GOALS ? (
-          <p className="text-xs text-muted-foreground">A plan holds up to {MAX_PLAN_GOALS} goals. Remove one to add another.</p>
+          <p className="text-xs text-muted-foreground">{say('A plan holds up to {{MAX_PLAN_GOALS}} goals. Remove one to add another.', { MAX_PLAN_GOALS })}</p>
         ) : (
           <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); add(); }}>
             <div className="min-w-0 flex-1 space-y-1.5">

@@ -13,6 +13,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { useSay } from '@/i18n/plain';
 
 const passwordSchema = z
   .object({
@@ -36,6 +37,7 @@ type Status = 'verifying' | 'ready' | 'invalid' | 'updated';
  * signals and forwards here as a safety net.
  */
 export default function ResetPassword() {
+  const say = useSay();
   usePageMeta(PAGE_META.auth);
   const { t } = useTranslation('auth');
   const navigate = useNavigate();
@@ -163,7 +165,7 @@ export default function ResetPassword() {
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
               <TheralinkLogo size="lg" />
               <span className="font-display font-light text-2xl tracking-tight text-foreground">
-                Thera<span className="text-primary">link</span>
+                Thera<span className="text-primary">{say('link')}</span>
               </span>
             </Link>
             <Card className="border-border shadow-medium animate-scale-in">
@@ -202,7 +204,7 @@ export default function ResetPassword() {
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
               <TheralinkLogo size="lg" />
               <span className="font-display font-light text-2xl tracking-tight text-foreground">
-                Thera<span className="text-primary">link</span>
+                Thera<span className="text-primary">{say('link')}</span>
               </span>
             </Link>
             <Card className="border-border shadow-medium animate-scale-in">
@@ -234,7 +236,7 @@ export default function ResetPassword() {
           <Link to="/" className="flex items-center justify-center gap-2 mb-8">
             <TheralinkLogo size="lg" />
             <span className="font-display font-light text-2xl tracking-tight text-foreground">
-              Thera<span className="text-primary">link</span>
+              Thera<span className="text-primary">{say('link')}</span>
             </span>
           </Link>
           <Card className="border-border shadow-medium animate-scale-in">

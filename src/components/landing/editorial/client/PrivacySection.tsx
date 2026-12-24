@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { useSay } from '@/i18n/plain';
+import { useSay, withParts } from '@/i18n/plain';
 
 const ITEMS = [
   {
@@ -65,16 +65,7 @@ export function PrivacySection() {
         </div>
 
         <p className="text-[14px] leading-[1.7] mt-12" style={{ color: 'rgba(247,244,239,0.7)' }}>
-          Want the detail? Read exactly how your data is stored, how AI is used, and what we never
-          do with what you write.{' '}
-          <Link
-            to="/trust"
-            className="underline underline-offset-4"
-            style={{ color: 'var(--ll-gold)' }}
-          >
-            {say('Visit the Trust Centre')}
-          </Link>
-          .
+          {withParts(say('Want the detail? Read exactly how your data is stored, how AI is used, and what we never do with what you write. <link>Visit the Trust Centre</link>.'), { link: (words) => <Link to="/trust" className="underline underline-offset-4" style={{ color: 'var(--ll-gold)' }}>{words}</Link> })}
         </p>
       </div>
     </section>

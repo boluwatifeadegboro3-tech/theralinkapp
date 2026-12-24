@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';
 
 interface MilestoneModalProps {
@@ -62,6 +63,7 @@ export function MilestoneModal({
   onClose,
 }: MilestoneModalProps) {
   const say = useSay();
+  const { read } = useReading();
   const config = milestoneConfig[milestone];
   const Icon = config.icon;
 
@@ -128,16 +130,16 @@ export function MilestoneModal({
                 config.color
               )}
             >
-              {milestone}% Complete
+              {say('{{milestone}}% Complete', { milestone })}
             </div>
 
             {/* Text content */}
             <h2 className="relative text-xl font-bold text-foreground mb-2">{config.title}</h2>
             <p className="relative text-muted-foreground mb-2">{config.subtitle}</p>
             <p className="relative text-sm text-muted-foreground mb-6">
-              <span className="font-medium text-foreground">{trackName}</span>
+              <span className="font-medium text-foreground">{read(trackName)}</span>
               <br />
-              {completedModules} of {totalModules} modules completed
+              {say('{{done}} of {{total}} modules completed', { done: completedModules, total: totalModules })}
             </p>
 
             <Button variant="outline" onClick={onClose} className="relative min-w-[120px]">

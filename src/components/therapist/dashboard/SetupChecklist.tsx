@@ -68,7 +68,7 @@ export function SetupChecklist({ activeClientCount, onInviteClick }: { activeCli
       <div className="flex items-center justify-between gap-3">
         <h2 id="setup-heading" className="font-display text-xl text-foreground">{say('Set up your practice')}</h2>
         <span className="flex items-center gap-1">
-          <span className="text-[13px] text-muted-foreground">{doneCount} of {steps.length}</span>
+          <span className="text-[13px] text-muted-foreground">{say('{{doneCount}} of {{number}}', { doneCount, number: steps.length })}</span>
           <button type="button" onClick={dismiss} aria-label={say('Hide setup steps')} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

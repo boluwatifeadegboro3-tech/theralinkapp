@@ -37,11 +37,11 @@ export function SuspendedGate({
           </h1>
           {!isBanned && suspendedUntil && (
             <p className="text-sm text-muted-foreground">
-              You'll be able to sign back in after {new Date(suspendedUntil).toLocaleString(dateLanguage())}.
+              {say("You'll be able to sign back in after {{date}}.", { date: new Date(suspendedUntil).toLocaleString(dateLanguage()) })}
             </p>
           )}
           {reason && (
-            <p className="text-sm text-muted-foreground">Reason given: {reason}</p>
+            <p className="text-sm text-muted-foreground">{say('Reason given: {{reason}}', { reason })}</p>
           )}
           <p className="text-sm text-muted-foreground">
             {say('If you believe this is a mistake, contact support.')}

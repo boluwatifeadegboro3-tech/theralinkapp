@@ -4,6 +4,7 @@ import { PUBLIC_SHARE_META } from '@/lib/shareMeta';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Shield, AlertTriangle, Lock, FileText, Users, Scale, Gavel } from 'lucide-react';
+import { useSay } from '@/i18n/plain';
 
 interface SectionContent {
   intro?: string;
@@ -187,6 +188,7 @@ function SectionBody({ content }: { content: SectionContent }) {
 }
 
 export default function Terms() {
+  const say = useSay();
   usePageMeta(PUBLIC_SHARE_META['/terms']);
   const { t } = useTranslation('legal');
   const sections = getSections(t);

@@ -205,11 +205,11 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
               )}
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
                 <Clock className="h-3 w-3" />
-                {proposal.duration_minutes} min
+                {say('{{duration_minutes}} min', { duration_minutes: proposal.duration_minutes })}
                 {needsPayment(proposal) ? (
                   <span className="ml-2 inline-flex items-center gap-1 font-medium text-foreground">
                     <CreditCard className="h-3 w-3" aria-hidden="true" />
-                    {new Intl.NumberFormat(undefined, { style: 'currency', currency: (proposal.fee_currency || 'gbp').toUpperCase() }).format(Number(proposal.session_fee))} · pay to confirm
+                    {new Intl.NumberFormat(undefined, { style: 'currency', currency: (proposal.fee_currency || 'gbp').toUpperCase() }).format(Number(proposal.session_fee))} · {say('pay to confirm')}
                   </span>
                 ) : null}
               </div>

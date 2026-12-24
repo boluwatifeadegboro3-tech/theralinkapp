@@ -208,7 +208,7 @@ function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; s
     const diff = Math.round((last - first) * 10) / 10;
     change = Math.abs(diff) < 0.5
       ? { text: 'About the same as earlier', tone: 'flat' }
-      : { text: `${diff > 0 ? 'Up' : say('Down')} ${Math.abs(diff)} ${Math.abs(diff) === 1 ? 'point' : 'points'} since earlier`, tone: diff > 0 ? 'up' : 'down' };
+      : { text: say(diff > 0 ? 'Up {{number}} since earlier' : 'Down {{number}} since earlier', { number: Math.abs(diff) }), tone: diff > 0 ? 'up' : 'down' };
   }
   const best = rated.length ? rated.reduce((a, d) => (d.value > a.value ? d : a)) : null;
   const hardest = rated.length ? rated.reduce((a, d) => (d.value < a.value ? d : a)) : null;
@@ -247,7 +247,7 @@ function DaysSection({ daily, sessionCount }: { daily: DayPoint[]; sessionCount:
         <Stat label={say('Okay days')} value={okay} hint={say('mood 5 or 6')} />
         <Stat label={say('Hard days')} value={hard} hint={say('mood 4 or less')} />
       </div>
-      {sessionCount > 0 && <p className="mt-3 text-[13px] text-muted-foreground">{sessionCount === 1 ? say('1 therapy session') : `${sessionCount} therapy sessions`} in this time.</p>}
+      {sessionCount > 0 && <p className="mt-3 text-[13px] text-muted-foreground">{say('Therapy sessions in this time: {{number}}', { number: sessionCount })}</p>}
     </Section>
   );
 }
@@ -261,7 +261,7 @@ function ScoreSection({ score, previousScore, checkInCount, previousCheckInCount
   return (
     <Section id="score-heading" title={say('Wellbeing score')} explain="0 to 100, from your mood, stress, sleep and energy.">
       <div className="flex items-center gap-5">
-        <div role="img" aria-label={score != null && band ? `${score} out of 100, ${bandLabel(t, band)}` : say('No score yet')}>
+        <div role="img" aria-label={score != null && band ? say('{{score}} out of 100, {{bandLabel}}', { score, bandLabel: bandLabel(t, band) }) : say('No score yet')}>
           <ScoreRing score={score} band={band} />
         </div>
         <div className="min-w-0 flex-1">
@@ -271,12 +271,12 @@ function ScoreSection({ score, previousScore, checkInCount, previousCheckInCount
             <>
               <span className="inline-block rounded-full px-2.5 py-1 text-xs font-semibold" style={bandStyle(band)}>{bandLabel(t, band)}</span>
               {delta !== null && delta !== 0 && (
-                <p className={`mt-2 text-[13px] font-semibold ${delta > 0 ? 'text-primary' : 'text-destructive'}`}>{delta > 0 ? '▲' : '▼'} {Math.abs(delta)} from the time before</p>
+                <p className={`mt-2 text-[13px] font-semibold ${delta > 0 ? 'text-primary' : 'text-destructive'}`}>{delta > 0 ? '▲' : '▼'} {say('{{number}} from the time before', { number: Math.abs(delta) })}</p>
               )}
               <ul className="mt-3 space-y-0.5 text-[12px] text-muted-foreground" aria-label={bandLegend100(t)}>
-                <li>0 to 39 · {bandLabel(t, 'struggling')}</li>
-                <li>40 to 69 · {bandLabel(t, 'gettingBy')}</li>
-                <li>70 to 100 · {bandLabel(t, 'doingWell')}</li>
+                <li>0–39 · {bandLabel(t, 'struggling')}</li>
+                <li>40–69 · {bandLabel(t, 'gettingBy')}</li>
+                <li>70–100 · {bandLabel(t, 'doingWell')}</li>
               </ul>
             </>
           )}

@@ -1,7 +1,7 @@
 import { BookOpen } from 'lucide-react';
 import type { ChangeItem, HelpItem, JourneyItem, PatternItem } from '@/hooks/useProgressStory';
 import type { ProgressStory } from '@/hooks/useProgressStory';
-import { useSay } from '@/i18n/plain';
+import { useSay, inEnglish, type Say } from '@/i18n/plain';
 
 export interface WellbeingStoryInput {
   summary: string;
@@ -20,32 +20,32 @@ export interface WellbeingStoryPart {
 }
 
 /** Builds a story only from evidence already calculated by useProgressStory. */
-export function buildWellbeingStory(data: WellbeingStoryInput): WellbeingStoryPart[] {
+export function buildWellbeingStory(data: WellbeingStoryInput, say: Say = inEnglish): WellbeingStoryPart[] {
   const parts: WellbeingStoryPart[] = [];
   const namedPattern = data.patterns.find((item) => item.specific && item.count >= 2);
   if (namedPattern) {
     parts.push({
       id: 'noticed',
-      heading: "What you've noticed",
-      text: `${namedPattern.label} has come up ${namedPattern.count} times in this period. This may be worth noticing, without assuming why it happens.`,
+      heading: say("What you've noticed"),
+      text: say('{{label}} has come up {{number}} times in this period. This may be worth noticing, without assuming why it happens.', { label: namedPattern.label, number: namedPattern.count }),
     });
   }
 
   const change = data.changes.find((item) => item.specific && item.direction !== 'flat');
-  if (change) parts.push({ id: 'changing', heading: 'What may be changing', text: change.sentence });
+  if (change) parts.push({ id: 'changing', heading: say('What may be changing'), text: change.sentence });
 
   const helpful = data.helps.find((item) => item.status === 'helped before' && item.occurrences > 0);
-  if (helpful) parts.push({ id: 'helps', heading: 'What has helped before', text: helpful.sentence });
+  if (helpful) parts.push({ id: 'helps', heading: say('What has helped before'), text: helpful.sentence });
 
   const overcome = data.goingWell.find((item) => item.specific && item.count >= 2);
-  if (overcome) parts.push({ id: 'strength', heading: "What you've got through", text: overcome.why });
+  if (overcome) parts.push({ id: 'strength', heading: say("What you've got through"), text: overcome.why });
 
   const activityCount = data.journey.filter((entry) => entry.kind === 'action').length;
   if (activityCount > 0) {
     parts.push({
       id: 'steps',
-      heading: "Steps you've taken",
-      text: `You completed ${activityCount} ${activityCount === 1 ? 'activity' : 'activities'} in this period. That records your effort, not a judgement about progress.`,
+      heading: say("Steps you've taken"),
+      text: say('Activities you completed in this period: {{number}}. That records your effort, not a judgement about progress.', { number: activityCount }),
     });
   }
 
@@ -54,7 +54,7 @@ export function buildWellbeingStory(data: WellbeingStoryInput): WellbeingStoryPa
 
 export function WellbeingStory({ data }: { data: ProgressStory }) {
   const say = useSay();
-  const parts = buildWellbeingStory(data);
+  const parts = buildWellbeingStory(data, say);
   return (
     <section className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby="wellbeing-story-heading">
       <div className="flex items-start gap-3">

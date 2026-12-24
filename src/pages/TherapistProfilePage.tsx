@@ -85,7 +85,7 @@ function TagRow({ items, variant = 'secondary' }: { items?: string[] | null; var
       {clean.length > TAG_LIMIT && (
         <button type="button" onClick={() => setExpanded((v) => !v)}
           className="mt-2 text-xs font-medium text-primary hover:underline">
-          {expanded ? say('Show fewer') : `Show all ${clean.length} (${hidden} more)`}
+          {expanded ? say('Show fewer') : say('Show all {{number}} ({{hidden}} more)', { number: clean.length, hidden })}
         </button>
       )}
     </div>
@@ -756,7 +756,7 @@ export default function TherapistProfilePage() {
                   </p>
                   {messaging.quiet_hours?.enabled && (
                     <p className="text-muted-foreground">
-                      Quiet hours: {messaging.quiet_hours.start_time}–{messaging.quiet_hours.end_time} ({messaging.quiet_hours.timezone}). Messages can't be sent during this time.
+                      {say("Quiet hours: {{start_time}}–{{end_time}} ({{timezone}}). Messages can't be sent during this time.", { start_time: messaging.quiet_hours.start_time, end_time: messaging.quiet_hours.end_time, timezone: messaging.quiet_hours.timezone })}
                     </p>
                   )}
                 </div>
@@ -777,7 +777,7 @@ export default function TherapistProfilePage() {
                 const lines = [
                   boundaries?.between_session_model && model[boundaries.between_session_model],
                   boundaries?.review_cadence && cadence[boundaries.review_cadence],
-                  !messaging && boundaries?.quiet_hours && `Quiet hours: ${boundaries.quiet_hours.start_time}–${boundaries.quiet_hours.end_time} (${boundaries.quiet_hours.timezone}).`,
+                  !messaging && boundaries?.quiet_hours && say('Quiet hours: {{start_time}}–{{end_time}} ({{timezone}}).', { start_time: boundaries.quiet_hours.start_time, end_time: boundaries.quiet_hours.end_time, timezone: boundaries.quiet_hours.timezone }),
                 ].filter(Boolean) as string[];
                 return (
                   <div className={`space-y-2 text-sm ${messaging ? 'mt-3' : ''}`}>

@@ -17,8 +17,8 @@ export function DailyPracticeHistory() {
             <span className="block text-[15px] font-medium text-foreground">{nameOf.get(log.skill_id) ?? say('Practice')}</span>
             <span className="mt-0.5 block text-xs text-muted-foreground">
               {new Date(log.practiced_at).toLocaleDateString(dateLanguage(), { weekday: 'short', day: 'numeric', month: 'short' })}
-              {log.duration_seconds ? ` · ${Math.max(1, Math.round(log.duration_seconds / 60))} min` : ''}
-              {log.confidence_rating ? ` · confidence ${log.confidence_rating}/5` : ''}
+              {log.duration_seconds ? say(' · {{max}} min', { max: Math.max(1, Math.round(log.duration_seconds / 60)) }) : ''}
+              {log.confidence_rating ? say(' · confidence {{confidence_rating}}/5', { confidence_rating: log.confidence_rating }) : ''}
             </span>
             {log.notes && <span className="mt-1 block text-sm text-muted-foreground">{log.notes}</span>}
           </li>

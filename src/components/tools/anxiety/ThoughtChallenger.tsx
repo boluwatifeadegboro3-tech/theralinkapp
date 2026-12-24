@@ -278,7 +278,7 @@ export function ThoughtChallenger() {
             {situation.trim() && automaticThought.trim() && (
               <div className="flex justify-center">
                 <SaveAsMomentButton
-                  text={`${situation.trim()} — thought: "${automaticThought.trim()}"${balancedThought.trim() ? ` — reframed: "${balancedThought.trim()}"` : ''}`}
+                  text={`${situation.trim()} — thought: "${automaticThought.trim()}"${balancedThought.trim() ? say(' — reframed: "{{balancedThought}}"', { balancedThought: balancedThought.trim() }) : ''}`}
                 />
               </div>
             )}
@@ -315,7 +315,7 @@ export function ThoughtChallenger() {
                   <p className="text-sm text-muted-foreground">
                     {new Date(challenge.created_at).toLocaleDateString(dateLanguage())}
                   </p>
-                  <p className="font-medium">Situation: {challenge.situation}</p>
+                  <p className="font-medium">{say('Situation: {{situation}}', { situation: challenge.situation })}</p>
                   <p className="text-sm"><span className="text-muted-foreground">{t('thoughtChallenger.thoughtLabel')}</span> {challenge.automatic_thought}</p>
                   {challenge.balanced_thought && (
                     <p className="text-sm text-emerald-600">
@@ -324,7 +324,7 @@ export function ThoughtChallenger() {
                   )}
                   {challenge.emotion_intensity && challenge.new_emotion_intensity && (
                     <Badge variant="outline" className="text-xs">
-                      {challenge.emotion_intensity} → {challenge.new_emotion_intensity} intensity
+                      {say('{{emotion_intensity}} → {{new_emotion_intensity}} intensity', { emotion_intensity: challenge.emotion_intensity, new_emotion_intensity: challenge.new_emotion_intensity })}
                     </Badge>
                   )}
                 </div>
@@ -375,7 +375,7 @@ export function ThoughtChallenger() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg">{STEPS[step].title}</CardTitle>
-          <Badge variant="outline">{step + 1} of {STEPS.length}</Badge>
+          <Badge variant="outline">{say('{{step}} of {{number}}', { step: step + 1, number: STEPS.length })}</Badge>
         </div>
         <CardDescription>{STEPS[step].prompt}</CardDescription>
       </CardHeader>

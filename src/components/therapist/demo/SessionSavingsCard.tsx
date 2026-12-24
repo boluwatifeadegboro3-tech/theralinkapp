@@ -16,7 +16,7 @@ export function SessionSavingsCard({ minutes = 12, variant = 'hero' }: Props) {
         <Clock className="h-5 w-5 text-primary shrink-0" />
         <p className="text-sm text-foreground">
           <Trans i18nKey="sessionSavingsCard.footer" t={t} values={{ minutes }}>
-            {say('Reading this digest = ')}<span className="font-semibold">~{minutes} minutes saved</span>{say(' at the start of your session.')}
+            {say('Reading this digest = ')}<span className="font-semibold">{say('~{{minutes}} minutes saved', { minutes })}</span>{say(' at the start of your session.')}
           </Trans>
         </p>
       </div>

@@ -417,7 +417,7 @@ export function TherapistDiscoveryPanel({
       {/* Results */}
       {!loading && therapists.length > 0 && (
         <p className="text-[13px] mb-3" style={{ color: inkSoft }}>
-          {filtered.length === 1 ? say('1 therapist') : `${filtered.length} therapists`}
+          {filtered.length === 1 ? say('1 therapist') : say('{{number}} therapists', { number: filtered.length })}
         </p>
       )}
       {loading ? (

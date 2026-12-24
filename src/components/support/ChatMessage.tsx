@@ -120,7 +120,7 @@ export function ChatMessage({ message, analysis, onChipClick, offerSessionTopic 
             {/* Save what they said for their therapist (hidden without one). */}
             {isUser && offerSessionTopic && (
               <div className="mt-2 flex justify-end">
-                <BringToSessionButton text={`From Thera: ${message.content}`} source="thera" />
+                <BringToSessionButton text={say('From Thera: {{content}}', { content: message.content })} source="thera" />
               </div>
             )}
 

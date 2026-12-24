@@ -261,7 +261,7 @@ export default function GetHelp() {
                               href={resource.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`Open ${resource.title} website (opens in new tab)`}
+                              aria-label={say('Open {{title}} website (opens in new tab)', { title: resource.title })}
                             >
                               <Button variant="ghost" size="sm" className="h-6 px-2" aria-hidden="true" tabIndex={-1}>
                                 <ExternalLink className="h-3 w-3" />

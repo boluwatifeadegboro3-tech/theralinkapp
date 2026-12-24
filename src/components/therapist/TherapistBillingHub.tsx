@@ -117,7 +117,7 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
         practitionerRows: rows,
         copy: {
           title: charge ? say('Theralink superbill / session receipt') : 'SAMPLE SUPERBILL — NOT FOR CLAIMS',
-          generatedOn: date => `Prepared ${date}`,
+          generatedOn: date => say('Prepared {{date}}', { date }),
           therapist: 'Practitioner', client: 'Client', sessionDate: 'Session date',
           cptCode: 'Procedure (CPT)', diagnosisCode: 'Diagnosis (ICD)', amount: 'Session fee', paymentStatus: 'Payment status',
           disclaimer: charge
@@ -200,8 +200,8 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
       <TabsContent value="payments" forceMount hidden={tab !== 'payments'} className="mt-0 space-y-4">
         {!loading && !failed && charges.length > 0 && sameCurrency && (
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[26px] text-foreground">{money(receivedThisMonth, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">Received in {new Date().toLocaleDateString(dateLanguage(), { month: 'long' })}</p></div>
-            <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[26px] text-foreground">{money(waitingTotal, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">Waiting · {waiting.length} {waiting.length === 1 ? 'session' : 'sessions'}</p></div>
+            <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[26px] text-foreground">{money(receivedThisMonth, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">{say('Received in {{month}}', { month: new Date().toLocaleDateString(dateLanguage(), { month: 'long' }) })}</p></div>
+            <div className="rounded-2xl border border-border/70 bg-card px-4 py-3"><p className="font-display text-[26px] text-foreground">{money(waitingTotal, currencyOf)}</p><p className="text-[12.5px] text-muted-foreground">{say('Waiting · sessions: {{number}}', { number: waiting.length })}</p></div>
           </div>
         )}
         <section aria-labelledby="session-payments-title" className="space-y-3">
@@ -287,8 +287,8 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
                     <p className="truncate text-[15px] font-semibold">{who} · {niceDate(item.session_date)}</p>
                     <p className="text-[12.5px] text-muted-foreground">{money(item.amount, item.currency)} · {item.paid_status === 'unpaid' ? 'waiting' : item.paid_status}{item.cpt_code ? '' : say(' · codes missing')}</p>
                   </div>
-                  <Button variant="outline" size="sm" className="h-10 shrink-0 gap-1.5 rounded-full" disabled={downloading !== null} aria-label={`Download superbill for ${who}, ${niceDate(item.session_date)}`} onClick={() => download(item)}>
-                    {downloading === item.id ? <BrandLoader className="h-4 w-4" /> : <Download className="h-4 w-4" aria-hidden="true" />}PDF
+                  <Button variant="outline" size="sm" className="h-10 shrink-0 gap-1.5 rounded-full" disabled={downloading !== null} aria-label={say('Download superbill for {{who}}, {{date}}', { who, date: niceDate(item.session_date) })} onClick={() => download(item)}>
+                    {downloading === item.id ? <BrandLoader className="h-4 w-4" /> : <Download className="h-4 w-4" aria-hidden="true" />}{say('PDF')}
                   </Button>
                 </li>
               );
@@ -300,7 +300,7 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
           <CollapsibleTrigger className={foldTrigger}>
             <span>
               <span className="block text-[15px] font-semibold text-foreground">{say('Your details on receipts')}</span>
-              <span className="block text-[12.5px] text-muted-foreground">{loading ? '' : missingLabels.length ? `${missingLabels.length} missing: ${missingLabels.join(', ')}` : say('All added')}</span>
+              <span className="block text-[12.5px] text-muted-foreground">{loading ? '' : missingLabels.length ? say('{{number}} missing: {{list}}', { number: missingLabels.length, list: missingLabels.join(', ') }) : say('All added')}</span>
             </span>
             <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
           </CollapsibleTrigger>

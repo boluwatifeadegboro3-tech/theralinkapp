@@ -359,9 +359,9 @@ export default function Invitation() {
                   <>
                     {existing ? (
                       <ol className="space-y-1.5 rounded-xl bg-muted/50 p-3 text-sm text-muted-foreground">
-                        <li><span className="font-medium text-foreground">1.</span> Sign in to your account</li>
-                        <li><span className="font-medium text-foreground">2.</span> Accept the invitation</li>
-                        <li><span className="font-medium text-foreground">3.</span> Do a one-minute check-in</li>
+                        <li><span className="font-medium text-foreground">1.</span> {say('Sign in to your account')}</li>
+                        <li><span className="font-medium text-foreground">2.</span> {say('Accept the invitation')}</li>
+                        <li><span className="font-medium text-foreground">3.</span> {say('Do a one-minute check-in')}</li>
                       </ol>
                     ) : (
                       <WhatTheralinkGives therapistName={ui.invite.therapist_display_name || 'your therapist'} />
@@ -563,8 +563,8 @@ function ErrorState({
 function WhatTheralinkGives({ therapistName }: { therapistName: string }) {
   const say = useSay();
   const items = [
-    { icon: MessageCircle, title: `Message ${therapistName}`, body: 'Ask questions and share how things are going between sessions.' },
-    { icon: ListChecks, title: 'Practices that fit real life', body: `Short steps ${therapistName} sends you, plus your own for each day.` },
+    { icon: MessageCircle, title: say('Message {{therapistName}}', { therapistName }), body: 'Ask questions and share how things are going between sessions.' },
+    { icon: ListChecks, title: 'Practices that fit real life', body: say('Short steps {{therapistName}} sends you, plus your own for each day.', { therapistName }) },
     { icon: LifeBuoy, title: 'Help in hard moments', body: 'Guided steps when things feel like too much.' },
     { icon: Lock, title: 'You choose what is shared', body: 'Your entries are private unless you choose to share them.' },
   ];
@@ -588,7 +588,7 @@ function WhatTheralinkGives({ therapistName }: { therapistName: string }) {
       </ul>
       <p className="flex items-center gap-2 rounded-xl bg-sage-pale p-3 text-[13px] text-foreground">
         <Link2 className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
-        <span>You'll be connected to {therapistName} as soon as you sign up.</span>
+        <span>{say("You'll be connected to {{therapistName}} as soon as you sign up.", { therapistName })}</span>
       </p>
     </div>
   );

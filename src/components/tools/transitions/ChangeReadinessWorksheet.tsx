@@ -190,7 +190,7 @@ export function ChangeReadinessWorksheet() {
               className="gap-1.5 text-xs text-muted-foreground"
             >
               <History className="h-3.5 w-3.5" />
-              {pastEntries.length} saved
+              {say('{{number}} saved', { number: pastEntries.length })}
               <ChevronDown className={`h-3 w-3 transition-transform ${showHistory ? 'rotate-180' : ''}`} />
             </Button>
           )}
@@ -271,7 +271,7 @@ export function ChangeReadinessWorksheet() {
           <div className="space-y-3">
             <label className="text-sm font-semibold">{say('3. Reflect on your stage')}</label>
             <div className={`rounded-lg border px-3 py-2 text-xs font-medium ${stageConfig.color}`}>
-              You selected: {stageConfig.label}
+              {say('You selected: {{label}}', { label: stageConfig.label })}
             </div>
             {stageConfig.prompts.map((prompt, i) => (
               <div key={i} className="space-y-1">

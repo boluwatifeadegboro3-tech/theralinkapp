@@ -27,7 +27,7 @@ import { captureAttribution, recordAttributionForCurrentUser } from '@/lib/signu
 import { CLIENT_TERMS_VERSION } from '@/lib/legalVersion';
 import { safeAuthDestination } from '@/lib/authDestination';
 import { classifySignInFailure } from '@/lib/signInFailure';
-import { useSay } from '@/i18n/plain';
+import { useSay, withParts } from '@/i18n/plain';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -585,7 +585,7 @@ export default function Auth() {
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
               <TheralinkLogo size="lg" />
-              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
+              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">{say('link')}</span></span>
             </Link>
             <Card className="border-border shadow-medium animate-scale-in">
               <CardHeader className="text-center">
@@ -615,7 +615,7 @@ export default function Auth() {
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
               <TheralinkLogo size="lg" />
-              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
+              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">{say('link')}</span></span>
             </Link>
             <Card className="border-border shadow-medium animate-scale-in">
               <CardHeader className="text-center">
@@ -787,7 +787,7 @@ export default function Auth() {
           </div>
           <h1 className="font-display text-3xl text-foreground">{say('Check your inbox')}</h1>
           <p className="text-sm text-muted-foreground">
-            We sent a link to <strong className="text-foreground">{confirmEmailSentTo}</strong>. Open it to finish creating your account.
+            {withParts(say('We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.', { email: confirmEmailSentTo }), { strong: (words) => <strong className="text-foreground">{words}</strong> })}
           </p>
           <p className="text-xs text-muted-foreground">{say("Can't see it? Check your spam folder, or go back and check the address.")}</p>
           <Button variant="outline" className="rounded-full" onClick={() => { setConfirmEmailSentTo(null); handleModeChange('login'); }}>

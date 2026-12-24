@@ -183,8 +183,7 @@ export default function NameIt() {
             <p className="text-xs uppercase tracking-wider text-muted-foreground">{say('This is')}</p>
             <div className="font-display text-4xl text-foreground">{word}</div>
             <p className="text-sm text-muted-foreground">
-              Say it to yourself once: “I am feeling {word.toLowerCase()}.” Let it be there without
-              fixing it.
+              {say('Say it to yourself once: “I am feeling {{word}}.” Let it be there without fixing it.', { word: word.toLowerCase() })}
             </p>
             <div className="text-5xl font-display tabular-nums text-primary">{remaining}</div>
             <button
@@ -205,7 +204,7 @@ export default function NameIt() {
             <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
             <h2 className="font-display text-xl text-foreground">{say('You named it.')}</h2>
             <p className="text-sm text-muted-foreground">
-              {word} has a name now. Notice whether it feels even slightly less loud.
+              {say('{{word}} has a name now. Notice whether it feels even slightly less loud.', { word })}
             </p>
             <Button onClick={finish} className="w-full">
               {say("I'm done")}

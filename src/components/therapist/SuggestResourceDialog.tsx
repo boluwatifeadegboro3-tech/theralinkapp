@@ -61,7 +61,7 @@ export function SuggestResourceDialog({ open, onOpenChange, clientId, clientName
     try {
       const { failed } = await shareWithClients(user.id, { ...data, clientIds: [clientId] });
       if (failed > 0) throw new Error('failed');
-      toast({ title: `Sent to ${clientName}`, description: say('They have been notified.') });
+      toast({ title: say('Sent to {{clientName}}', { clientName }), description: say('They have been notified.') });
       onOpenChange(false);
     } catch {
       toast({ title: say("Couldn't send that"), description: say('Nothing was sent. Please try again.'), variant: 'destructive' });

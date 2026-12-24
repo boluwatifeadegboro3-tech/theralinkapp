@@ -222,9 +222,9 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
             {feeFailed
               ? say("We couldn't check your session fee. If you have one saved, the client will still be asked to pay it.")
               : savedFee && savedFee.chargeable === false
-                ? `${clientName} books this for free for now. Your saved fee of ${formatSessionFee(savedFee)} is charged once card payments are set up in Billing.`
+                ? say('{{clientName}} books this for free for now. Your saved fee of {{formatSessionFee}} is charged once card payments are set up in Billing.', { clientName, formatSessionFee: formatSessionFee(savedFee) })
                 : savedFee
-                ? `${clientName} pays your saved fee of ${formatSessionFee(savedFee)} when they pick a time. The session is booked once the payment goes through. Change the fee in Billing.`
+                ? say('{{clientName}} pays your saved fee of {{formatSessionFee}} when they pick a time. The session is booked once the payment goes through. Change the fee in Billing.', { clientName, formatSessionFee: formatSessionFee(savedFee) })
                 : say('You have no session fee saved, so this session is free to book. Add a fee in Billing to take payment before booking.')}
           </p>
 

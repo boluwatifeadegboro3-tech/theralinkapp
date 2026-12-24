@@ -72,7 +72,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
     setSaving(false);
     toast(error
       ? { title: say("Couldn't save the plan"), description: say('Your text is still here. Please try again.'), variant: 'destructive' }
-      : { title: plan.shared_with_client ? `Plan saved and shared with ${clientName}` : say('Plan saved (private to you)') });
+      : { title: plan.shared_with_client ? say('Plan saved and shared with {{clientName}}', { clientName }) : say('Plan saved (private to you)') });
   };
 
   return (
@@ -81,7 +81,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
         <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-primary" aria-hidden="true" /></span>
         <div className="pt-0.5">
           <h4 id="treatment-plan-heading" className="text-base font-semibold text-foreground">{say('Treatment plan')}</h4>
-          <p className="mt-0.5 text-[13px] text-muted-foreground">{clientName} only sees it when you share it.</p>
+          <p className="mt-0.5 text-[13px] text-muted-foreground">{say('{{clientName}} only sees it when you share it.', { clientName })}</p>
         </div>
       </div>
       {loading ? <BrandLoader /> : loadFailed ? <LoadFailed onRetry={retry} /> : (
@@ -100,7 +100,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
                 <p className="mt-3 text-[12.5px] text-muted-foreground">{say('Their goals, in their words')}</p>
                 <p className="mt-1 rounded-xl bg-muted/60 px-3 py-2.5 text-[14px] leading-relaxed text-foreground">{intakeDraft.goals}</p>
               </>)}
-              <p className="mt-3 text-[12.5px] text-muted-foreground">Taken only from {clientName}'s intake answers. Nothing is saved until you edit and save it.</p>
+              <p className="mt-3 text-[12.5px] text-muted-foreground">{say("Taken only from {{clientName}}'s intake answers. Nothing is saved until you edit and save it.", { clientName })}</p>
               <div className="mt-4 flex flex-wrap justify-end gap-2">
                 <Button variant="outline" className="h-10 rounded-full" onClick={() => setIntakeDraft(null)}>{say('Start blank')}</Button>
                 <Button className="h-10 rounded-full" onClick={() => { setPlan({ ...plan, presenting_concerns: intakeDraft.concerns, goals: intakeDraft.goals }); setIntakeDraft(null); }}>{say('Use and edit')}</Button>
@@ -123,7 +123,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
             <Input id="tp-review" type="date" value={plan.review_date} onChange={(e) => setPlan({ ...plan, review_date: e.target.value })} className="h-11 w-48" />
           </div>
           <div className="flex min-h-[56px] items-center justify-between gap-3 rounded-xl border border-border px-4 py-3">
-            <Label htmlFor="tp-share" className="text-sm">Share with {clientName}</Label>
+            <Label htmlFor="tp-share" className="text-sm">{say('Share with {{clientName}}', { clientName })}</Label>
             <Switch id="tp-share" checked={plan.shared_with_client} onCheckedChange={(v) => setPlan({ ...plan, shared_with_client: v })} />
           </div>
           <Button onClick={save} disabled={saving} className="h-11 px-6">{saving ? say('Saving…') : say('Save plan')}</Button>

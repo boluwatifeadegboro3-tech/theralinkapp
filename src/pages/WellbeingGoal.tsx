@@ -25,6 +25,7 @@ import {
 import { dailySteps, milestones } from '@/lib/focusGoalPlan';
 import { format } from '@/lib/dateFormat';
 import { LoadFailed } from '@/components/common/LoadFailed';
+import { useSay } from '@/i18n/plain';
 
 const SLOT_LABEL_KEY: Partial<Record<FocusSlot, string>> = {
   right_now: 'focusGoal.active.slots.rightNow',
@@ -51,6 +52,7 @@ function todayIso() {
  * when the timeframe runs out.
  */
 export default function WellbeingGoal() {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   usePageMeta({
     title: `${t('focusGoal.active.title')} | Theralink`,
@@ -249,7 +251,7 @@ export default function WellbeingGoal() {
                       <div key={s.title} className="flex items-center justify-between gap-3 py-2" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
                         <div className="min-w-0">
                           <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
-                            {s.when} · {s.minutes} min
+                            {say('{{when}} · {{minutes}} min', { when: s.when, minutes: s.minutes })}
                           </p>
                           <p className="text-[14px] font-semibold" style={{ color: INK }}>{s.title}</p>
                           <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{s.why}</p>
@@ -272,7 +274,7 @@ export default function WellbeingGoal() {
                         <div key={r.id} className="flex items-center justify-between gap-3 py-2" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
                           <div className="min-w-0">
                             <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
-                              {[t(slotKey), r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
+                              {[t(slotKey), r.duration_min ? say('{{duration_min}} min', { duration_min: r.duration_min }) : null].filter(Boolean).join(' · ')}
                             </p>
                             <p className={`text-[14px] font-semibold ${done ? 'line-through opacity-60' : ''}`} style={{ color: INK }}>{r.title}</p>
                             {!done && <p className="text-[12.5px]" style={{ color: INK_SOFT }}>{r.reason || r.body}</p>}

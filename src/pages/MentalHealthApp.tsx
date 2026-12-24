@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Footer } from '@/components/Footer';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useSay } from '@/i18n/plain';
+import { useSay, withParts } from '@/i18n/plain';
 
 type Item = { icon: LucideIcon; title: string; body: string };
 
@@ -165,8 +165,7 @@ export default function MentalHealthApp() {
         <section aria-labelledby="mha-therapists" className="mt-16">
           <h2 id="mha-therapists" className="font-display text-2xl text-foreground md:text-3xl">{say('For therapists')}</h2>
           <p className="mt-3 max-w-3xl text-muted-foreground leading-relaxed">
-            Your clients pay nothing to join you, check in or message you. Session fees are yours to set. You can start free.{' '}
-            <Link to="/become-therapist#pricing" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{say('See therapist pricing')}</Link>.
+            {withParts(say('Your clients pay nothing to join you, check in or message you. Session fees are yours to set. You can start free. <link>See therapist pricing</link>.'), { link: (words) => <Link to="/become-therapist#pricing" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{words}</Link> })}
           </p>
           <div className="mt-6"><ItemGrid items={THERAPIST_ITEMS} /></div>
         </section>
@@ -213,11 +212,7 @@ export default function MentalHealthApp() {
             ))}
           </ul>
           <p className="mt-5 text-sm text-muted-foreground">
-            Read more:{' '}
-            <Link to="/get-help" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{say('Get help')}</Link>,{' '}
-            <Link to="/security-privacy" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{say('Security and privacy')}</Link>,{' '}
-            <Link to="/clinical-evidence" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{say('Clinical evidence')}</Link> and{' '}
-            <Link to="/ai-transparency" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{say('AI transparency')}</Link>.
+            {withParts(say('Read more: <help>Get help</help>, <security>Security and privacy</security>, <evidence>Clinical evidence</evidence> and <ai>AI transparency</ai>.'), { help: (words) => <Link to="/get-help" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{words}</Link>, security: (words) => <Link to="/security-privacy" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{words}</Link>, evidence: (words) => <Link to="/clinical-evidence" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{words}</Link>, ai: (words) => <Link to="/ai-transparency" className="font-medium text-primary underline underline-offset-2 hover:no-underline">{words}</Link> })}
           </p>
         </section>
 

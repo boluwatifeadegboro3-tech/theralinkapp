@@ -25,6 +25,7 @@ import { TheraModePicker } from './TheraModePicker';
 import { RememberedMomentCard } from './RememberedMomentCard';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { scanLatestTurn } from '@/lib/riskDetection';
+import { useSay } from '@/i18n/plain';
 
 export interface SupportChatHandle {
   newChat: () => void;
@@ -37,6 +38,7 @@ interface SupportChatContainerProps {
 
 export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatContainerProps>(
   function SupportChatContainer({ historyOpen, onHistoryOpenChange }, ref) {
+  const say = useSay();
   const { t } = useTranslation(['support', 'common']);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -66,7 +68,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
   const pausedTitle = pausedReturn ? searchParams.get('paused') : null;
   const pausedStep = pausedTitle ? searchParams.get('pausedStep') ?? '' : '';
   useEffect(() => {
-    setPausedMoment(pausedTitle ? `${pausedTitle}${pausedStep ? ` (step: ${pausedStep})` : ''}` : null);
+    setPausedMoment(pausedTitle ? `${pausedTitle}${pausedStep ? say(' (step: {{pausedStep}})', { pausedStep }) : ''}` : null);
   }, [pausedTitle, pausedStep, setPausedMoment]);
 
   const { incrementUsage } = useAIChatUsage();

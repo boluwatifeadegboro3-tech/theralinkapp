@@ -296,7 +296,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
         <CardHeader className="pb-2 pt-4 px-4">
           <CardTitle className="text-sm flex items-center gap-2">
             <ClipboardList className="h-4 w-4 text-primary" />
-            Assignments ({assignments.length} active)
+            {say('Assignments ({{number}} active)', { number: assignments.length })}
           </CardTitle>
         </CardHeader>
         <CardContent className="px-4 pb-4 space-y-3">

@@ -249,7 +249,7 @@ export function SessionPrepTab({
               <div className="rounded-xl border border-border/60 bg-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h4 className="font-semibold text-sm">{brief ? clientName : `${t('sessionPrep.summaryTitle')}. ${clientName}`}</h4>
-                  {!brief && <Badge variant="secondary" className="text-[10px]">AI</Badge>}
+                  {!brief && <Badge variant="secondary" className="text-[10px]">{say('AI')}</Badge>}
                   {generatedAt && !brief && (
                     <Badge variant="outline" className="text-[10px] gap-1 text-muted-foreground">
                       <Clock className="h-2.5 w-2.5" />

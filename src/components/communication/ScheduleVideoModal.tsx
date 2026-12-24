@@ -110,7 +110,7 @@ export function ScheduleVideoModal({
         if (error) throw error;
         toast({
           title: say('Time sent to your client'),
-          description: `It's booked once ${clientName} pays your ${savedFee ? formatSessionFee(savedFee) : ''} fee.`,
+          description: say("It's booked once {{name}} pays your {{fee}} fee.", { name: clientName, fee: savedFee ? formatSessionFee(savedFee) : '' }),
         });
       } else {
         await createSession({
@@ -159,7 +159,7 @@ export function ScheduleVideoModal({
           </div>
           {payFirst && savedFee && (
             <p role="status" className="rounded-lg bg-primary/10 px-3 py-2 text-xs text-foreground">
-              {clientName} pays your saved fee of {formatSessionFee(savedFee)} to confirm this time. It appears in your sessions once the payment goes through.
+              {say('{{clientName}} pays your saved fee of {{formatSessionFee}} to confirm this time. It appears in your sessions once the payment goes through.', { clientName, formatSessionFee: formatSessionFee(savedFee) })}
             </p>
           )}
 
@@ -226,7 +226,7 @@ export function ScheduleVideoModal({
             </div>
 
             <div className="space-y-2">
-              <Label>{t('scheduleVideoModal.durationLabel')} (min)</Label>
+              <Label>{t('scheduleVideoModal.durationLabel')} {say('(min)')}</Label>
               <Input type="number" inputMode="numeric" min={5} max={240} value={duration} onChange={(e) => setDuration(e.target.value)} aria-label={say('Duration in minutes')} placeholder={say('Minutes')} />
             </div>
           </div>

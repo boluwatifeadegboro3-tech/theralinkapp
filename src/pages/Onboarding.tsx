@@ -30,7 +30,7 @@ import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import { experienceFromLink, type UserLifeExperience } from '@/lib/lifeExperiences';
 import { readGuestDraft, writeGuestDraft, clearGuestDraft, isGuestDraftComplete, safeLocalPath } from '@/lib/guestOnboarding';
-import { useSay } from '@/i18n/plain';
+import { useSay, withParts } from '@/i18n/plain';
 
 const ROLE_KEY = 'theralink_role_intent';
 // Name, therapist (+ their code), what's on your mind, then one agreement screen.
@@ -631,10 +631,10 @@ export default function Onboarding() {
                 {cameFromInvite ? (
                   <>
                     <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                      You'll be connected with <em className="text-gold-ink italic">{invitedTherapistName}</em>
+                      {withParts(say("You'll be connected with <em>{{name}}</em>", { name: invitedTherapistName }), { em: (words) => <em className="text-gold-ink italic">{words}</em> })}
                     </h2>
                     <div className="space-y-3 rounded-2xl border border-primary/30 bg-primary/5 p-5 text-[15px] leading-relaxed text-foreground">
-                      <p>{invitedTherapistName} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.</p>
+                      <p>{say('{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.', { invitedTherapistName })}</p>
                       <p className="text-muted-foreground">{say('You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.')}</p>
                     </div>
                   </>
