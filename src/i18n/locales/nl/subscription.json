@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium Jaarlijks"
   },
   "features": {
-    "basicCheckins": "3 Thera check-ins per dag",
     "basicGrounding": "Kern 'grounding' & ademhalingstools",
     "breathPacing": "Ademhalingsoefeningen",
     "readOnlyContent": "Bibliotheek met bronnen voor geestelijke gezondheid",
@@ -18,12 +17,10 @@
     "contextAware": "Contextbewuste reacties die van je leren",
     "nightMode": "Ondersteuning 's nachts. altijd beschikbaar wanneer het het moeilijkst is",
     "humanCoaching": "1-op-1 toegang tot menselijke coaching",
-    "prioritySupport": "Prioriteitssupport & vroege toegang tot nieuwe functies",
     "fourMonthsFree": "4 maanden gratis. de beste deal"
   },
   "upgrade": {
     "title": "Upgrade naar Premium",
-    "subtitle": "Ontgrendel je volledige toolkit voor geestelijke welzijn",
     "monthly": "Maandelijks",
     "yearly": "Jaarlijks",
     "save": "Bespaar {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Gebruikslimiet Bereikt",
-    "aiMessages": "Je hebt je Thera check-ins voor vandaag gebruikt",
     "spiral": "Je hebt je dagelijkse limiet voor Spiral Interruption bereikt",
     "calmNow": "Je hebt je dagelijkse limiet voor Calm-Now bereikt",
     "upgradePrompt": "Upgrade voor onbeperkte toegang"
@@ -138,5 +134,26 @@
     },
     "backToDashboard": "Terug naar dashboard",
     "heading": "Abonnement"
+  },
+  "free": {
+    "back": "Terug",
+    "yourPlan": "Je abonnement",
+    "shareText": "Theralink helpt me om voor mijn mentale gezondheid te zorgen. Het is gratis.",
+    "copied": "Link gekopieerd",
+    "theraDaily": "Thera, tot 100 antwoorden per dag",
+    "moments": "Alle Momenten en de Gereedschapskist",
+    "checkins": "Dagelijkse incheckingen en Voortgang",
+    "library": "De Bibliotheek en cursussen",
+    "therapist": "Verbinden met je eigen therapeut",
+    "title": "Theralink is gratis",
+    "subtitle": "Alles hieronder is van jou, zonder kosten.",
+    "planDetails": "Details van je abonnement",
+    "included": "Wat erbij zit",
+    "shareTitle": "Theralink delen",
+    "shareBody": "Ken je iemand die er iets aan kan hebben? Stuur diegene je link.",
+    "shareButton": "Mijn link delen",
+    "plusNote": "Wil je meer met Thera praten? Thera Plus is optioneel: tot 1.000 antwoorden per dag voor £4.99 per maand.",
+    "plusLink": "Bekijk Thera Plus",
+    "sessions": "Sessies met een therapeut betaal je op de boekingspagina van die therapeut."
   }
 }

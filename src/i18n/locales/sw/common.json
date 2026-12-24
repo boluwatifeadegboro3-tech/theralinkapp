@@ -319,7 +319,8 @@
     "searchOpen": "Tafuta",
     "searchClear": "Futa",
     "searchLabel": "Tafuta zana na nyenzo",
-    "searchPlaceholder": "Tafuta nyenzo, zana, au chochote..."
+    "searchPlaceholder": "Tafuta nyenzo, zana, au chochote...",
+    "searchSubmit": "Tafuta"
   },
   "installPrompt": {
     "inlineTitle": "Weka programu kwenye simu yako",
@@ -895,7 +896,9 @@
       "headingEmphasis": "akilini mwako?",
       "subtitle": "Chagua angalau kitu kimoja kinachohisi cha kweli sasa hivi. Hii inaunda lengo lako la kila siku, na unaweza kukibadilisha wakati wowote.",
       "customPlaceholder": "Ongeza yako mwenyewe…",
-      "addButton": "Ongeza"
+      "addButton": "Ongeza",
+      "detailLabel": "Maelezo zaidi kidogo kuhusu “{{label}}” (si lazima)",
+      "detailPlaceholder": "Nini kinatokea, na kwa kawaida hujitokeza lini"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Maandishi mapya ya jarida"
   },
-  "skipToContent": "Ruka hadi maudhui makuu"
+  "skipToContent": "Ruka hadi maudhui makuu",
+  "continue": "Endelea kwenye Dashibodi"
 }

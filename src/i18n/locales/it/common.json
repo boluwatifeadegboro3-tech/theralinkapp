@@ -869,7 +869,9 @@
       "headingEmphasis": "per la testa?",
       "subtitle": "Scegli almeno una cosa che senti vera in questo momento. Questo modella il tuo focus quotidiano, e puoi cambiarlo in qualsiasi momento.",
       "customPlaceholder": "Aggiungi la tua…",
-      "addButton": "Aggiungi"
+      "addButton": "Aggiungi",
+      "detailLabel": "Qualcosa in più su \"{{label}}\" (opzionale)",
+      "detailPlaceholder": "Cosa succede, e quando tende a presentarsi"
     }
   },
   "notFound": {
@@ -1066,7 +1068,8 @@
     "searchOpen": "Cerca",
     "searchClear": "Cancella",
     "searchLabel": "Cerca strumenti e risorse",
-    "searchPlaceholder": "Cerca risorse, strumenti o qualsiasi cosa..."
+    "searchPlaceholder": "Cerca risorse, strumenti o qualsiasi cosa...",
+    "searchSubmit": "Cerca"
   },
   "installPrompt": {
     "inlineTitle": "Installa l'app sul tuo telefono",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Nuova voce del diario"
   },
-  "skipToContent": "Vai al contenuto principale"
+  "skipToContent": "Vai al contenuto principale",
+  "continue": "Vai alla dashboard"
 }

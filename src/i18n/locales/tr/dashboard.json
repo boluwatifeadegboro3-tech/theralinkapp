@@ -6,7 +6,6 @@
     "circles": "Benzer zorluklarla karşılaşan diğer kişilerle denetimli grup oturumlarına katılın. Güvenli bir alanda deneyimlerinizi paylaşın ve birbirinizden öğrenin.",
     "assessments": "Depresyon, kaygı ve iyi oluşu zaman içinde ölçen, kanıta dayalı anketler (PHQ-9, GAD-7, WHO-5).",
     "skillPractice": "Nefes teknikleri ve topraklama gibi kısa egzersizler. Uygulama, zihinsel sağlık araç kutunuzu oluşturur.",
-    "trends": "Ruh halinizin ve stresinizin zamanla nasıl değiştiğini görün. Desenler, refahınızı neyin etkilediğini anlamanıza yardımcı olur.",
     "focusAreas": "Hedeflerinize ve check-in'lerinize göre ilerlemeniz ve önceliklendirilecek alanlar hakkında yapay zeka tarafından oluşturulan içgörüler.",
     "dailyQuote": "Üzerinde çalıştığınız şeye göre kişiselleştirilmiş motivasyonel içerik.",
     "favorites": "Favori olarak işaretlediğiniz becerilere, modüllere veya araçlara hızlı erişim.",
@@ -15,7 +14,6 @@
     "continueTrack": "Mevcut öğrenme yolunuzda kaldığınız yerden devam edin.",
     "referral": "Referans kodunuzu arkadaşlarınızla paylaşın. İkiniz de ücretsiz premium günler kazanın.",
     "therapistConnection": "Kişisel yardım yolculuğunuzun yanı sıra profesyonel rehberlik için lisanslı bir terapist ile bağlantı kurun.",
-    "therapistAssignments": "Seanslar arası pratik için terapistiniz tarafından atanan görevler ve egzersizler.",
     "therapistChat": "Bağlı terapistinize güvenli mesajlar gönderin.",
     "spiral": "Acil kriz destek aracı. 7 dakikadan kısa sürede nefes alma, düşünce kontrolü ve topraklama konusunda size rehberlik eder.",
     "insights": "Check-in'lerinizden elde edilen, trendleri belirleyen ve odak alanları öneren yapay zeka tarafından oluşturulan kalıplar."
@@ -279,7 +277,6 @@
     "dashboardBody": "Aktif danışanlar ve yaklaşan seanslar.",
     "clientTitle": "Danışan Alanı",
     "clientBody": "Danışan özetini gör.",
-    "activityTitle": "Seans Arası Takip",
     "activityBody": "Aktivite sekmesi check-in'leri gösterir.",
     "prepTitle": "Seans Hazırlığı & Notlar",
     "prepBody": "AI hazırlık özetleri oluştur.",
@@ -2186,8 +2183,6 @@
     "fewDaysSince": "Birkaç gün oldu. Baskı yok. sadece burada olmana sevindik.",
     "moodLow": "Bugün ağır geçiyor gibi. Kendine karşı nazik ol.",
     "moodMidLow": "Biraz dalgalı bir gün. İşleri küçük tutacağız.",
-    "moodMid": "İstikrarlı bir gün.",
-    "moodHigh": "Daha hafif bir gün. fark edilmeye değer.",
     "goodMorning": "Günaydın",
     "goodAfternoon": "Tünaydın",
     "goodEvening": "İyi akşamlar",
@@ -2689,7 +2684,6 @@
     },
     "scoreCard": {
       "title": "İyi oluş puanı",
-      "notEnoughData": "Bu aralıkta puan göstermek için henüz yeterli check-in yok — ruh hali, uyku, stres ya da enerji değerlendirmesi olan en az 3 check-in gerekiyor.",
       "vsPrevious": "önceki {{range}} ile karşılaştırıldığında",
       "description": "Duygularını, stresini, uykunu, günlük hayatını ve başa çıkmanı nasıl puanladığının, bu aralıktaki ortalamasına dayanan 0–100 arası bir göstergesi."
     },
@@ -3442,7 +3436,6 @@
       "add": "Ekle"
     },
     "day2": {
-      "instructions": "4-7-8 nefes egzersizini uygula: 4 saniye nefes al, 7 saniye tut, 8 saniyede ver. 4 döngü tamamla.",
       "startBreathing": "Nefes Almaya Başla",
       "continue": "Devam Et",
       "completedCycles": "✓ Harika, 4 döngünün tamamını tamamladın!"
@@ -3945,5 +3938,14 @@
     "tapToGoOn": "Devam etmek için bir yanıta dokun",
     "previous": "Önceki",
     "skip": "Bunu atla"
+  },
+  "invitationLink": {
+    "many": "{{count}} terapist daveti bekliyor",
+    "one": "{{name}} seni bağlantı kurmaya davet etti",
+    "oneNoName": "Bir terapist seni bağlantı kurmaya davet etti",
+    "review": "İncele"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Yeni günlük yazısı"
   }
 }

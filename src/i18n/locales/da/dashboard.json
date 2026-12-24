@@ -339,7 +339,6 @@
     "circles": "Deltag i modererede gruppesessioner med andre, der står over for lignende udfordringer. Del oplevelser, og lær af hinanden i et trygt rum.",
     "assessments": "Evidensbaserede spørgeskemaer (PHQ-9, GAD-7, WHO-5) til at måle depression, angst og trivsel over tid.",
     "skillPractice": "Korte øvelser som vejrtrækningsteknikker og jordforbindelse. Øvelse opbygger din værktøjskasse til psykisk sundhed.",
-    "trends": "Se, hvordan dit humør og din stress ændrer sig over tid. Mønstre hjælper dig med at forstå, hvad der påvirker din velvære.",
     "focusAreas": "AI-genererede indsigter om dine fremskridt og områder at prioritere baseret på dine mål og tjek-ind.",
     "dailyQuote": "Personligt motiverende indhold baseret på det, du arbejder med.",
     "favorites": "Hurtig adgang til færdigheder, moduler eller værktøjer, du har markeret som favoritter.",
@@ -348,7 +347,6 @@
     "continueTrack": "Fortsæt, hvor du slap, i dit nuværende læringsforløb.",
     "referral": "Del din henvisningskode med venner. I får begge gratis premium-dage.",
     "therapistConnection": "Få kontakt med en autoriseret terapeut for professionel vejledning sideløbende med din selvhjælpsrejse.",
-    "therapistAssignments": "Opgaver og øvelser tildelt af din terapeut til øvelse mellem sessioner.",
     "therapistChat": "Send sikre beskeder til din forbundne terapeut.",
     "spiral": "Øjeblikkeligt krisestøtteværktøj. Guider dig gennem vejrtrækning, afgrænsning af tanker og jordforbindelse på under 7 minutter.",
     "insights": "AI-genererede mønstre fra dine tjek-ind, der identificerer tendenser og foreslår fokusområder."
@@ -612,7 +610,6 @@
     "dashboardBody": "Se aktive klienter, hvem der kræver opmærksomhed, afventende reflektioner og kommende sessioner. alt farvekodet efter hastegrad.",
     "clientTitle": "Klientarbejdsområde",
     "clientBody": "Vælg en klient for at se deres overblik, sessionsforberedelse, notater og aktivitet mellem sessioner. alt samlet ét sted.",
-    "activityTitle": "Sporing mellem sessioner",
     "activityBody": "I hver klients arbejdsområde viser fanen Aktivitet tjek-ind, reflektioner og engagementsmålinger med et blik.",
     "prepTitle": "Sessionsforberedelse og notater",
     "prepBody": "Generér AI-resuméer til sessionsforberedelse, og administrer notater direkte fra klientens arbejdsområde. Ingen skift mellem visninger.",
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "Det er et par dage siden. Intet pres. Bare glad for, at du er her.",
     "moodLow": "I dag lyder tung. Vær blid ved dig selv.",
     "moodMidLow": "En mere vaklende dag. Vi holder tingene små.",
-    "moodMid": "En stabil slags dag.",
-    "moodHigh": "En lettere dag. værd at bemærke.",
     "goodMorning": "Godmorgen",
     "goodAfternoon": "God eftermiddag",
     "goodEvening": "Godaften",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "Velværescore",
-      "notEnoughData": "Ikke nok tjek-ind i dette interval endnu til at vise en score. Der kræves mindst 3 med en vurdering af humør, søvn, stress eller energi.",
       "vsPrevious": "vs. de foregående {{range}}",
       "description": "En måling fra 0 til 100 af, hvordan du har vurderet dine følelser, stress, søvn, hverdag og måde at klare det på, som gennemsnit for perioden."
     },
@@ -3494,7 +3488,6 @@
       "add": "Tilføj"
     },
     "day2": {
-      "instructions": "Øv 4-7-8-vejrtrækning: Indånd i 4 sekunder, hold vejret i 7, udånd i 8. Gennemfør 4 runder.",
       "startBreathing": "Start vejrtrækning",
       "continue": "Fortsæt",
       "completedCycles": "✓ Flot klaret, du gennemførte alle 4 runder!"
@@ -3943,5 +3936,14 @@
     "tapToGoOn": "Tryk på et svar for at gå videre",
     "previous": "Forrige",
     "skip": "Spring denne over"
+  },
+  "invitationLink": {
+    "many": "{{count}} invitationer fra terapeuter venter",
+    "one": "{{name}} har inviteret dig til at oprette forbindelse",
+    "oneNoName": "En terapeut har inviteret dig til at oprette forbindelse",
+    "review": "Se"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nyt dagbogsnotat"
   }
 }

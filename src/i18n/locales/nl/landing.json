@@ -1,18 +1,13 @@
 {
   "hero": {
     "tagline": "Theralink",
-    "headline": "Het besturingssysteem voor moderne geestelijke gezondheidszorg",
     "subheadline": "Verminder administratie, beheer uw caseload, ondersteun cliënten tussen sessies en laat uw praktijk groeien, allemaal op één platform.",
-    "cta": "Begin met Theralink",
-    "loginCta": "Inloggen",
     "trustLine": "Gebouwd met feedback van therapeuten.",
     "osTagline": "Het besturingssysteem voor moderne geestelijke gezondheidszorg",
     "toggleTherapist": "Ik ben therapeut",
     "toggleClient": "Ik ben cliënt"
   },
   "problem": {
-    "title": "Therapie stopt niet als de sessie eindigt.",
-    "subtitle": "De meeste therapeutische uitdagingen vinden plaats tussen sessies:",
     "painPoints": {
       "regulation": "Cliënten worstelen met emotieregulatie",
       "insights": "Belangrijke inzichten worden vergeten tussen sessies",
@@ -40,11 +35,9 @@
     }
   },
   "howItWorks": {
-    "title": "Hoe therapeuten Theralink gebruiken",
     "steps": {
       "invite": {
-        "title": "Nodig cliënten uit",
-        "description": "Therapeuten kiezen geschikte cliënten die baat kunnen hebben bij ondersteuning tussen sessies."
+        "title": "Nodig cliënten uit"
       },
       "engage": {
         "title": "Cliënten hebben contact tussen sessies",
@@ -57,7 +50,6 @@
     }
   },
   "benefits": {
-    "title": "Gebouwd om uw klinische werk te ondersteunen",
     "subtitle": "Theralink helpt therapeuten:",
     "items": [
       "Verbeter de betrokkenheid van cliënten tussen sessies",
@@ -83,9 +75,6 @@
     "quotesHeading": "Wat vroege testers zeggen"
   },
   "finalCta": {
-    "title": "Maak therapie effectiever tussen sessies.",
-    "subtitle": "Theralink is gebouwd om therapeuten te helpen hun impact buiten de therapieruimte te vergroten.",
-    "button": "Begin met Theralink",
     "secondary": "Ontdek therapeutische tools",
     "trustLine": "Voor therapeuten die echte verandering ondersteunen."
   },
@@ -537,7 +526,6 @@
     "navGetStarted": "Aan de slag",
     "eyebrow": "Voor organisaties",
     "heading": "Gestructureerde welzijnsondersteuning voor uw hele gemeenschap.",
-    "subheading": "Theralink helpt universiteiten en bedrijven om continue, toegankelijke ondersteuning voor mentaal welzijn te bieden, verbonden met professionele zorg wanneer dat nodig is.",
     "ctaPrimary": "Richt uw organisatie in",
     "ctaSecondary": "Neem contact op",
     "audiences": {
@@ -815,5 +803,12 @@
     "priceClientsTitle": "Theralink is gratis voor cliënten",
     "priceClientsBody": "Uw cliënten betalen nooit om zich bij u aan te sluiten, in te checken, de oefeningen te doen die u stuurt of u berichten te sturen, en u betaalt nooit voor wat zij gebruiken. Uw plan is de enige kostenpost.",
     "priceLink": "Bekijk alles in elk plan"
+  },
+  "concept": {
+    "navProviders": "Voor zorgverleners",
+    "navOrganisations": "Voor organisaties",
+    "navResources": "Informatie en hulp",
+    "navPricing": "Prijzen",
+    "getStarted": "Aan de slag"
   }
 }

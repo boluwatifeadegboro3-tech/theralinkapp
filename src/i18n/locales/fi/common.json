@@ -319,7 +319,8 @@
     "searchOpen": "Haku",
     "searchClear": "Tyhjennä",
     "searchLabel": "Hae työkaluja ja materiaaleja",
-    "searchPlaceholder": "Hae materiaaleja, työkaluja tai mitä tahansa..."
+    "searchPlaceholder": "Hae materiaaleja, työkaluja tai mitä tahansa...",
+    "searchSubmit": "Hae"
   },
   "installPrompt": {
     "inlineTitle": "Asenna sovellus puhelimeesi",
@@ -895,7 +896,9 @@
       "headingEmphasis": "mielessäsi?",
       "subtitle": "Valitse ainakin yksi asia, joka tuntuu todelta juuri nyt. Tämä muokkaa päivittäistä painopistettäsi, ja voit muuttaa sitä milloin tahansa.",
       "customPlaceholder": "Lisää omasi…",
-      "addButton": "Lisää"
+      "addButton": "Lisää",
+      "detailLabel": "Vähän lisää aiheesta ”{{label}}” (valinnainen)",
+      "detailPlaceholder": "Mitä tapahtuu ja milloin se yleensä ilmenee"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Uusi päiväkirjamerkintä"
   },
-  "skipToContent": "Siirry pääsisältöön"
+  "skipToContent": "Siirry pääsisältöön",
+  "continue": "Jatka kojelautaan"
 }

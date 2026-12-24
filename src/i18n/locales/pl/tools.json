@@ -2242,7 +2242,6 @@
     "dayOf": "Dzień {{day}} z {{total}}",
     "cooldown": {
       "dayComplete": "Dzień {{day}} ukończony ✓",
-      "comeBackTomorrow": "Wróć jutro na Dzień {{day}}. Każdy dzień odblokowuje się 24 godziny po ukończeniu poprzedniego.",
       "backToDashboard": "Powrót do panelu"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "Zestaw narzędzi",
     "intro": "Wszystko, co praktyczne, w jednym miejscu, ułożone według tego, kiedy tego potrzebujesz.",
     "finder": {
-      "heading": "Powiedz nam, przez co przechodzisz",
-      "placeholder": "Na przykład: Nie mogę przestać myśleć o pracy",
-      "emptyText": "Nic jeszcze nie pasuje do tych słów. Spróbuj opisać samo uczucie, np. przytłoczenie, złość lub bezsenność.",
       "openLabel": "Rozpocznij"
     },
     "sectionsAriaLabel": "Sekcje zestawu narzędzi",
@@ -2330,9 +2326,7 @@
       "skills": "Umiejętności"
     },
     "exercisesHeading": "Ćwiczenia",
-    "exercisesIntro": "Jednorazowe ćwiczenia na chwilę, która jest teraz trudna. Otwierasz jedno, wykonujesz je i po kilku minutach czujesz różnicę.",
     "skillsHeading": "Umiejętności",
-    "skillsIntro": "Rzeczy, które ćwiczysz więcej niż raz. Wymagają powtarzania, a nie jednorazowego wykonania, i stają się łatwiejsze za każdym razem, gdy do nich wracasz.",
     "mainAriaLabel": "Zestaw narzędzi",
     "skillMeta": "{{duration}} min · ćwicz ponownie",
     "titlePlain": "Zestaw narzędzi",
@@ -2527,5 +2521,8 @@
       "burnout": "Wypalenie zawodowe"
     },
     "all": "Wszystkie"
+  },
+  "guide": {
+    "readMore": "Przeczytaj przewodnik w Bibliotece: {{title}}"
   }
 }

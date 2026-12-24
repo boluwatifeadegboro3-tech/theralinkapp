@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, CloudRain, Lightbulb, MessageSquareText, Trophy, CloudLightning } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useSay } from '@/i18n/plain';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
@@ -31,6 +32,7 @@ type CaptureType = typeof CAPTURE_TYPES[number]['id'];
 
 export default function QuickMomentCapture() {
   usePageMeta({ title: 'Capture a moment | Theralink', description: 'Save a feeling, event, difficult moment, thought or personal win.' });
+  const say = useSay();
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -55,7 +57,7 @@ export default function QuickMomentCapture() {
       entry_type: 'moment',
       mode: 'moment',
       moment_type: `quick_${type}`,
-      title: selected.title,
+      title: say(selected.title),
       reflection_text: text.trim(),
       mood_int: mood,
       feeling_tags: [],
@@ -63,15 +65,15 @@ export default function QuickMomentCapture() {
     });
     setSaving(false);
     if (error) {
-      toast({ title: "Couldn't save this moment", description: 'Your words are still here. Please try again.', variant: 'destructive' });
+      toast({ title: say("Couldn't save this moment"), description: say('Your words are still here. Please try again.'), variant: 'destructive' });
       return;
     }
     window.dispatchEvent(new CustomEvent('theralink:journal-saved'));
     noticeWriting(text);
-    rememberFromText({ text: `${selected.title}\n\n${text.trim()}`, source_type: 'reflection' });
+    rememberFromText({ text: `${say(selected.title)}\n\n${text.trim()}`, source_type: 'reflection' });
     triggerIntelligenceUpdate();
     guard.allowNavigation();
-    toast({ title: 'Moment saved', description: 'You can find it under Moments in History.' });
+    toast({ title: say('Moment saved'), description: say('You can find it under Moments in History.') });
     startTransition(() => navigate('/history?tab=moments', { replace: true }));
   };
 
@@ -80,16 +82,16 @@ export default function QuickMomentCapture() {
       <DesktopShell>
         <header className="border-b border-border/50 bg-background">
           <PageContainer as="div" size="article" insetFromShell className="flex h-14 items-center">
-            <SmartBackButton label="Back" ariaLabel="Go back" className="h-9 px-2 text-muted-foreground" />
+            <SmartBackButton label={say('Back')} ariaLabel={say('Go back')} className="h-9 px-2 text-muted-foreground" />
           </PageContainer>
         </header>
         <PageContainer as="main" size="article" insetFromShell className="py-8">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">A note for yourself</p>
-          <h1 className="mt-3 font-display text-4xl tracking-tight text-foreground">Capture a moment</h1>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">Save something real from your day. These become part of your personal history, not forgotten journal entries.</p>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{say('A note for yourself')}</p>
+          <h1 className="mt-3 font-display text-4xl tracking-tight text-foreground">{say('Capture a moment')}</h1>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">{say('Save something real from your day. These become part of your personal history, not forgotten journal entries.')}</p>
 
           <fieldset className="mt-7">
-            <legend className="text-sm font-semibold text-foreground">What would you like to capture?</legend>
+            <legend className="text-sm font-semibold text-foreground">{say('What would you like to capture?')}</legend>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {CAPTURE_TYPES.map((item) => {
                 const Icon = item.icon;
@@ -97,7 +99,7 @@ export default function QuickMomentCapture() {
                 return (
                   <button key={item.id} type="button" aria-pressed={active} onClick={() => setType(item.id)} className={cn('flex min-h-14 items-center gap-3 rounded-xl border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', active ? 'border-primary bg-primary/[0.06]' : 'border-border bg-card hover:border-primary/40')}>
                     <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span className="min-w-0 flex-1 text-sm font-medium text-foreground">{item.title}</span>
+                    <span className="min-w-0 flex-1 text-sm font-medium text-foreground">{say(item.title)}</span>
                     {active && <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />}
                   </button>
                 );
@@ -106,30 +108,30 @@ export default function QuickMomentCapture() {
           </fieldset>
 
           <div className="mt-7">
-            <label htmlFor="moment-text" className="text-sm font-semibold text-foreground">{selected.prompt}</label>
-            <Textarea id="moment-text" value={text} onChange={(event) => setText(event.target.value.slice(0, 2000))} rows={7} className="mt-3 resize-y text-base leading-7" placeholder="Write in your own words…" />
+            <label htmlFor="moment-text" className="text-sm font-semibold text-foreground">{say(selected.prompt)}</label>
+            <Textarea id="moment-text" value={text} onChange={(event) => setText(event.target.value.slice(0, 2000))} rows={7} className="mt-3 resize-y text-base leading-7" placeholder={say('Write in your own words…')} />
             <p className="mt-1 text-right text-xs text-muted-foreground">{text.length}/2000</p>
           </div>
 
           <fieldset className="mt-5">
-            <legend className="text-sm font-semibold text-foreground">How is your mood right now? <span className="font-normal text-muted-foreground">Optional</span></legend>
-            <div className="mt-3 grid grid-cols-10 gap-1" role="group" aria-label="Mood from 1 to 10">
+            <legend className="text-sm font-semibold text-foreground">{say('How is your mood right now?')} <span className="font-normal text-muted-foreground">{say('Optional')}</span></legend>
+            <div className="mt-3 grid grid-cols-10 gap-1" role="group" aria-label={say('Mood from 1 to 10')}>
               {Array.from({ length: 10 }, (_, index) => index + 1).map((value) => (
-                <button key={value} type="button" aria-pressed={mood === value} aria-label={`Mood ${value} out of 10`} onClick={() => setMood((current) => current === value ? null : value)} className={cn('min-h-10 rounded-lg border text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', mood === value ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground')}>{value}</button>
+                <button key={value} type="button" aria-pressed={mood === value} aria-label={say('Mood {{value}} out of 10', { value })} onClick={() => setMood((current) => current === value ? null : value)} className={cn('min-h-10 rounded-lg border text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', mood === value ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground')}>{value}</button>
               ))}
             </div>
-            <div className="mt-1 flex justify-between text-xs text-muted-foreground"><span>Very hard</span><span>Steady</span></div>
+            <div className="mt-1 flex justify-between text-xs text-muted-foreground"><span>{say('Very hard')}</span><span>{say('Steady')}</span></div>
           </fieldset>
 
           <Button type="button" onClick={save} disabled={!text.trim() || saving} className="mt-7 min-h-12 w-full rounded-full">
-            {saving ? 'Saving…' : 'Save to Moments'} {!saving && <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />}
+            {saving ? say('Saving…') : say('Save to Moments')} {!saving && <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />}
           </Button>
-          <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">Private to you unless you choose to share it with your connected therapist.</p>
+          <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">{say('Private to you unless you choose to share it with your connected therapist.')}</p>
           <div className="mt-5 flex justify-center"><CrisisSupportLink /></div>
         </PageContainer>
       </DesktopShell>
       <MobileBottomNav />
-      <UnsavedChangesDialog guard={guard} whatIsLost="this unsaved moment" />
+      <UnsavedChangesDialog guard={guard} whatIsLost={say('this unsaved moment')} />
     </div>
   );
 }

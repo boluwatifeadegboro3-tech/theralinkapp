@@ -869,7 +869,9 @@
       "headingEmphasis": "occupe l'esprit ?",
       "subtitle": "Choisissez au moins une chose qui vous semble vraie en ce moment. Cela détermine votre focus quotidien, et vous pourrez le changer à tout moment.",
       "customPlaceholder": "Ajoutez le vôtre…",
-      "addButton": "Ajouter"
+      "addButton": "Ajouter",
+      "detailLabel": "Quelques mots de plus sur « {{label}} » (facultatif)",
+      "detailPlaceholder": "Ce qui se passe, et quand cela a tendance à apparaître"
     }
   },
   "notFound": {
@@ -1066,7 +1068,8 @@
     "searchOpen": "Rechercher",
     "searchClear": "Effacer",
     "searchLabel": "Rechercher des outils et des ressources",
-    "searchPlaceholder": "Rechercher des ressources, des outils ou autre chose..."
+    "searchPlaceholder": "Rechercher des ressources, des outils ou autre chose...",
+    "searchSubmit": "Rechercher"
   },
   "installPrompt": {
     "inlineTitle": "Installez l'application sur votre téléphone",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Nouvelle entrée de journal"
   },
-  "skipToContent": "Aller au contenu principal"
+  "skipToContent": "Aller au contenu principal",
+  "continue": "Continuer vers le tableau de bord"
 }

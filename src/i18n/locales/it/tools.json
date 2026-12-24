@@ -2242,7 +2242,6 @@
     "dayOf": "Giorno {{day}} di {{total}}",
     "cooldown": {
       "dayComplete": "Giorno {{day}} completato ✓",
-      "comeBackTomorrow": "Torna domani per il Giorno {{day}}. Ogni giorno si sblocca 24 ore dopo aver completato quello precedente.",
       "backToDashboard": "Torna alla Dashboard"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "Kit di Strumenti",
     "intro": "Tutto ciò che è pratico in un unico posto, ordinato in base a quando ti serve.",
     "finder": {
-      "heading": "Dicci cosa stai attraversando",
-      "placeholder": "Ad esempio: Non riesco a smettere di pensare al lavoro",
-      "emptyText": "Nulla corrisponde ancora a queste parole. Prova a descrivere la sensazione in sé, come sopraffatto, arrabbiato o non riesco a dormire.",
       "openLabel": "Inizia"
     },
     "sectionsAriaLabel": "Sezioni del kit di strumenti",
@@ -2330,9 +2326,7 @@
       "skills": "Abilità"
     },
     "exercisesHeading": "Esercizi",
-    "exercisesIntro": "Esercizi singoli per un momento difficile adesso. Ne apri uno, lo fai, e senti la differenza in pochi minuti.",
     "skillsHeading": "Abilità",
-    "skillsIntro": "Cose che pratichi più di una volta. Richiedono ripetizione piuttosto che un solo tentativo, e diventano più facili ogni volta che ci torni.",
     "mainAriaLabel": "Kit di Strumenti",
     "skillMeta": "{{duration}} min · pratica di nuovo",
     "titlePlain": "Strumenti",
@@ -2527,5 +2521,8 @@
       "burnout": "Burnout lavorativo"
     },
     "all": "Tutti"
+  },
+  "guide": {
+    "readMore": "Leggi la guida della Libreria: {{title}}"
   }
 }

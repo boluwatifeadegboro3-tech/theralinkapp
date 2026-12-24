@@ -6,7 +6,6 @@
     "circles": "Rejoignez des sessions de groupe avec d'autres personnes. Partagez vos expériences dans un espace sécurisé.",
     "assessments": "Questionnaires fondés sur des données probantes (PHQ-9, GAD-7, WHO-5) pour mesurer la dépression, l'anxiété et le bien-être au fil du temps.",
     "skillPractice": "Exercices courts comme les techniques de respiration. La pratique construit votre boîte à outils.",
-    "trends": "Voyez comment votre humeur et stress évoluent. Les tendances vous aident à comprendre ce qui vous affecte.",
     "focusAreas": "Insights IA sur vos progrès et priorités basés sur vos objectifs.",
     "dailyQuote": "Contenu motivationnel personnalisé selon ce que vous traversez.",
     "favorites": "Accès rapide aux compétences et modules favoris.",
@@ -15,7 +14,6 @@
     "continueTrack": "Reprenez là où vous vous étiez arrêté(e) dans votre parcours d'apprentissage actuel.",
     "referral": "Partagez votre code de parrainage avec vos amis. Vous recevez tous les deux des jours Premium gratuits.",
     "therapistConnection": "Connectez-vous avec un thérapeute agréé pour un accompagnement professionnel en complément de votre parcours d'auto-assistance.",
-    "therapistAssignments": "Tâches et exercices assignés par votre thérapeute à pratiquer entre les séances.",
     "therapistChat": "Envoyez des messages sécurisés à votre thérapeute connecté.",
     "spiral": "Outil de soutien immédiat en cas de crise. Vous guide à travers la respiration, la contention des pensées et l'ancrage en moins de 7 minutes.",
     "insights": "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
@@ -164,7 +162,6 @@
     "dashboardBody": "Voyez les clients actifs et les sessions à venir.",
     "clientTitle": "Espace Client",
     "clientBody": "Sélectionnez un client pour voir son aperçu.",
-    "activityTitle": "Suivi entre les séances",
     "activityBody": "L'onglet Activité montre les bilans et métriques.",
     "prepTitle": "Préparation & Notes",
     "prepBody": "Générez des résumés de préparation IA.",
@@ -2186,8 +2183,6 @@
     "fewDaysSince": "Cela fait quelques jours. Aucune pression. contents que vous soyez là.",
     "moodLow": "Aujourd'hui semble lourd. Soyez doux avec vous-même.",
     "moodMidLow": "Une journée un peu chancelante. Nous garderons les choses simples.",
-    "moodMid": "Une journée plutôt stable.",
-    "moodHigh": "Une journée plus légère. à remarquer.",
     "goodMorning": "Bonjour",
     "goodAfternoon": "Bon après-midi",
     "goodEvening": "Bonsoir",
@@ -2689,7 +2684,6 @@
     },
     "scoreCard": {
       "title": "Score de bien-être",
-      "notEnoughData": "Pas encore assez de check-ins sur cette période pour afficher un score — il en faut au moins 3 avec une évaluation d'humeur, de sommeil, de stress ou d'énergie.",
       "vsPrevious": "vs les {{range}} précédents",
       "description": "Une note de 0 à 100 d'après vos évaluations des émotions, du stress, du sommeil, du quotidien et de la capacité à faire face, en moyenne sur cette période."
     },
@@ -3442,7 +3436,6 @@
       "add": "Ajouter"
     },
     "day2": {
-      "instructions": "Pratique la respiration 4-7-8 : inspire pendant 4 secondes, retiens pendant 7, expire pendant 8. Effectue 4 cycles.",
       "startBreathing": "Commencer la respiration",
       "continue": "Continuer",
       "completedCycles": "✓ Bravo, tu as terminé les 4 cycles !"
@@ -3944,5 +3937,14 @@
     "tapToGoOn": "Touchez une réponse pour continuer",
     "previous": "Précédent",
     "skip": "Passer celle-ci"
+  },
+  "invitationLink": {
+    "many": "{{count}} invitations de thérapeutes sont en attente",
+    "one": "{{name}} t'invite à te connecter",
+    "oneNoName": "Un ou une thérapeute t'invite à te connecter",
+    "review": "Examiner"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nouvelle entrée de journal"
   }
 }

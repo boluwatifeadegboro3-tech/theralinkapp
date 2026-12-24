@@ -30,10 +30,7 @@
     "osTagline": "Operativsystemet for moderne psykisk helsehjelp",
     "toggleTherapist": "Jeg er terapeut",
     "toggleClient": "Jeg er klient",
-    "headline": "Operativsystemet for moderne psykisk helsehjelp",
     "subheadline": "Reduser administrasjon, administrer klientporteføljen din, støtt klienter mellom samtaler, og voks praksisen din. alt i én plattform.",
-    "cta": "Begynn å bruke Theralink",
-    "loginCta": "Logg inn",
     "trustLine": "Bygget med tilbakemeldinger fra terapeuter."
   },
   "heroCards": {
@@ -59,8 +56,6 @@
     }
   },
   "problem": {
-    "title": "Terapi stopper ikke når samtalen tar slutt.",
-    "subtitle": "De fleste terapeutiske utfordringer skjer mellom samtaler:",
     "painPoints": {
       "regulation": "Klienter sliter med følelsesregulering",
       "insights": "Viktige innsikter blir glemt mellom samtaler",
@@ -88,11 +83,9 @@
     }
   },
   "howItWorks": {
-    "title": "Hvordan terapeuter bruker Theralink",
     "steps": {
       "invite": {
-        "title": "Inviter klienter",
-        "description": "Terapeuter velger passende klienter som kan ha nytte av støtte mellom samtaler."
+        "title": "Inviter klienter"
       },
       "engage": {
         "title": "Klienter engasjerer seg mellom samtaler",
@@ -105,7 +98,6 @@
     }
   },
   "benefits": {
-    "title": "Bygget for å støtte det kliniske arbeidet ditt",
     "subtitle": "Theralink hjelper terapeuter med å:",
     "items": [
       "Forbedre klientengasjement mellom samtaler",
@@ -130,9 +122,6 @@
     "quotesHeading": "Hva tidlige testere sier"
   },
   "finalCta": {
-    "title": "Gjør terapi mer effektiv mellom samtaler.",
-    "subtitle": "Theralink er bygget for å hjelpe terapeuter å utvide sin påvirkning utover terapirommet.",
-    "button": "Kom i gang med Theralink",
     "secondary": "Utforsk terapeutverktøy",
     "trustLine": "For terapeuter som støtter reell forandring."
   },
@@ -536,7 +525,6 @@
     "navGetStarted": "Kom i gang",
     "eyebrow": "For organisasjoner",
     "heading": "Strukturert velværestøtte for hele fellesskapet ditt.",
-    "subheading": "Theralink hjelper universiteter og bedrifter med å gi kontinuerlig, tilgjengelig støtte for psykisk velvære, koblet til profesjonell behandling når det er nødvendig.",
     "ctaPrimary": "Sett opp organisasjonen din",
     "ctaSecondary": "Snakk med oss",
     "audiences": {
@@ -814,5 +802,12 @@
     "priceClientsTitle": "Theralink er gratis for klienter",
     "priceClientsBody": "Klientene dine betaler aldri for å koble seg til deg, sjekke inn, gjøre øvelsene du sender eller sende deg meldinger, og du blir aldri belastet for det de bruker. Abonnementet ditt er den eneste kostnaden.",
     "priceLink": "Se alt i hvert abonnement"
+  },
+  "concept": {
+    "navProviders": "For behandlere",
+    "navOrganisations": "For organisasjoner",
+    "navResources": "Ressurser",
+    "navPricing": "Priser",
+    "getStarted": "Kom i gang"
   }
 }

@@ -66,10 +66,10 @@
     "allowOptOutDescription": "Ndị otu nwere ike ịhọrọ ịghara itinye data ha n'nyocha",
     "showEngagementLabel": "Gosi Ihe Atụ Itinye Aka",
     "showEngagementDescription": "Gosi akara itinye aka onye ọ bụla ezoro aha ya n'nyocha",
-    "checkinFrequencyLabel": "Olileanya Ugboro Ntinye Aka",
+    "checkinFrequencyLabel": "Olileanya Ugboro Nnyocha",
     "frequencyOptional": "Nke Ọ Bụla (Enweghị Iwu)",
-    "frequencyWeekly": "A na-agba ume ntinye aka kwa izu",
-    "frequencyDaily": "A na-agba ume ntinye aka kwa ụbọchị",
+    "frequencyWeekly": "A na-agba ume nnyocha kwa izu",
+    "frequencyDaily": "A na-agba ume nnyocha kwa ụbọchị",
     "frequencyHint": "A na-egosi ndị otu nke a dịka aro, a naghị amanye ya",
     "dangerZoneTitle": "Mpaghara Ihe Egwu",
     "dangerZoneDescription": "Hichapụ ruo mgbe ebighị ebi otu a na data ya niile.",
@@ -279,7 +279,7 @@
   },
   "orgAnalytics": {
     "moreDataNeeded": "A Chọrọ Data Ọzọ",
-    "moreDataNeededBody": "Nyocha chọrọ opekata mpe ndị otu 5 na-arụ ọrụ nwere data ntinye aka.",
+    "moreDataNeededBody": "Nyocha chọrọ opekata mpe ndị otu 5 na-arụ ọrụ nwere data nnyocha.",
     "currentlyMembers_one": "Ugbu a: onye otu {{count}}",
     "currentlyMembers_other": "Ugbu a: ndị otu {{count}}",
     "engagementMetrics": "Ihe Atụ Itinye Aka",
@@ -299,9 +299,9 @@
     "goodWellbeing": "Ahụike Mma (50%+)",
     "moderateWellbeing": "Etiti (29-50%)",
     "lowWellbeing": "Ahụike Ala (<29%)",
-    "whoRecommendation": "WHO na-akwado ntinye aka mgbe akara ahụike dara erubeghị 50%.",
+    "whoRecommendation": "WHO na-akwado nnyocha mgbe akara ahụike dara erubeghị 50%.",
     "weeklyActivitySummary": "Nchịkọta Omume Kwa Izu",
-    "checkInsThisWeek": "Ntinye Aka Izu A",
+    "checkInsThisWeek": "Nnyocha Izu A",
     "modulesCompleted": "Ngalaba Emezuru"
   },
   "orgBilling": {
@@ -371,7 +371,7 @@
     "good": "Mma",
     "moderate": "Etiti",
     "low": "Ala",
-    "notEnoughData": "Enwebeghị data zuru oke. Gbaa ndị otu ume imezu ntinye aka.",
+    "notEnoughData": "Enwebeghị data zuru oke. Gbaa ndị otu ume imezu nnyocha.",
     "thisWeeksActivity": "Omume Izu A",
     "checkInsCompleted": "Ntinye aka emezuru",
     "modulesCompleted": "Ngalaba emezuru",
@@ -529,7 +529,7 @@
   },
   "wellnessDashboard": {
     "insufficientDataTitle": "Enwebeghị ndị otu zuru oke maka nghọta otu",
-    "insufficientDataBody": "Nyocha ga-adị ozugbo otu gị eruru ndị otu 5 na-arụ ọrụ nwere data ntinye aka iji hụ na nzuzo echekwara.",
+    "insufficientDataBody": "Nyocha ga-adị ozugbo otu gị eruru ndị otu 5 na-arụ ọrụ nwere data nnyocha iji hụ na nzuzo echekwara.",
     "memberCountBadge": "{{count}} / 5 ndị otu",
     "reportEyebrow": "Akụkọ Nghọta Ahụike",
     "basedOnMembers": "Dabere na ndị otu {{count}} · Emelitere izu a",
@@ -566,8 +566,8 @@
     "platformAdoption": {
       "title": "Ojiji Platform",
       "description": "Otu otu gị si eji njirimara Theralink eme ihe",
-      "checkinRateLabel": "Ọnụ Ọgụgụ Ntinye Aka Kwa Izu",
-      "checkinRateSub": "Ndị otu dekọrọ ntinye aka n'ime ụbọchị 7 gara aga",
+      "checkinRateLabel": "Ọnụ Ọgụgụ Nnyocha Kwa Izu",
+      "checkinRateSub": "Ndị otu dekọrọ nnyocha n'ime ụbọchị 7 gara aga",
       "assessmentCompletionLabel": "Imezu Nyocha",
       "assessmentCompletionSub": "Ndị otu mezuru opekata mpe otu nyocha dọkịta"
     },

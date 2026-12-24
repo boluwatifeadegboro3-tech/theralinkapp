@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Teknik Membumikan Diri",
-    "subtitle": "Cuba teknik mudah ini untuk membantu menenangkan sistem saraf anda sekarang.",
     "tip1": "Bernafas perlahan-lahan: tarik nafas 4 saat, hembus 6 saat (ulang 5 kali).",
     "tip2": "Namakan 5 perkara yang anda lihat, 4 yang anda rasa, 3 yang anda dengar.",
     "tip3": "Pindah ke tempat yang lebih selamat dan terang jika boleh.",
@@ -90,5 +89,17 @@
     "titleNamed": "Sokongan daripada {{org}}",
     "line": "Talian bantuan pekerja",
     "contact": "Pegawai kesejahteraan"
+  },
+  "safetyPlan": {
+    "makeTitle": "Buat pelan mengatasi krisis",
+    "makeBody": "Paling baik dibuat pada hari yang lebih tenang. Selepas itu ia ada di sini setiap kali anda memerlukannya.",
+    "helps": "Apa yang membantu saya",
+    "around": "Orang dan tempat yang boleh menemani saya",
+    "safer": "Menjadikan ruang saya lebih selamat",
+    "reasons": "Apa yang penting bagi saya",
+    "title": "Pelan mengatasi krisis saya",
+    "edit": "Edit",
+    "people": "Orang yang boleh saya telefon",
+    "call": "Telefon {{name}}"
   }
 }

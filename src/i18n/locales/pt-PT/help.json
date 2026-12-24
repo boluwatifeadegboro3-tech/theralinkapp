@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Técnicas de Aterramento",
-    "subtitle": "Experimente estas técnicas simples para ajudar a acalmar seu sistema nervoso agora mesmo.",
     "tip1": "Respire lentamente: inspire por 4 segundos, expire por 6 segundos (repita 5 vezes).",
     "tip2": "Nomeie 5 coisas que você vê, 4 que você sente, 3 que você ouve.",
     "tip3": "Mova-se para um lugar mais seguro e iluminado, se possível.",
@@ -90,5 +89,17 @@
     "titleNamed": "Apoio de {{org}}",
     "line": "Linha de assistência a colaboradores",
     "contact": "Contacto de bem-estar"
+  },
+  "safetyPlan": {
+    "makeTitle": "Faça um plano de segurança",
+    "makeBody": "É melhor fazê-lo num dia mais calmo. Depois, estará aqui sempre que precisar.",
+    "helps": "O que me ajuda",
+    "around": "Pessoas e lugares onde estar",
+    "safer": "Tornar o meu espaço mais seguro",
+    "reasons": "O que é importante para mim",
+    "title": "O meu plano de segurança",
+    "edit": "Editar",
+    "people": "Pessoas a quem posso ligar",
+    "call": "Ligar a {{name}}"
   }
 }

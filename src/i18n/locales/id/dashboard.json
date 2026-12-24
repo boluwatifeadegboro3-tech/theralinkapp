@@ -285,7 +285,6 @@
     "circles": "Bergabunglah dengan sesi kelompok yang dimoderasi dengan orang lain yang menghadapi tantangan serupa. Bagikan pengalaman dan belajarlah dari satu sama lain dalam ruang yang aman.",
     "assessments": "Kuesioner berbasis bukti (PHQ-9, GAD-7, WHO-5) untuk mengukur depresi, kecemasan, dan kesejahteraan dari waktu ke waktu.",
     "skillPractice": "Latihan singkat seperti teknik pernapasan dan grounding. Latihan membangun perangkat kesehatan mental Anda.",
-    "trends": "Lihat bagaimana suasana hati dan stres Anda berubah dari waktu ke waktu. Pola membantu Anda memahami apa yang memengaruhi kesejahteraan Anda.",
     "focusAreas": "Wawasan yang dihasilkan AI tentang kemajuan Anda dan area yang harus diprioritaskan berdasarkan tujuan dan check-in Anda.",
     "dailyQuote": "Konten motivasi yang dipersonalisasi berdasarkan apa yang sedang Anda kerjakan.",
     "favorites": "Akses cepat ke keterampilan, modul, atau alat yang telah Anda tandai sebagai favorit.",
@@ -294,7 +293,6 @@
     "continueTrack": "Lanjutkan dari tempat Anda berhenti di jalur pembelajaran Anda saat ini.",
     "referral": "Bagikan kode referral Anda dengan teman-teman. Anda berdua mendapatkan hari premium gratis.",
     "therapistConnection": "Hubungi terapis berlisensi untuk bimbingan profesional di samping perjalanan swadaya Anda.",
-    "therapistAssignments": "Tugas dan latihan yang diberikan oleh terapis Anda untuk latihan di antara sesi.",
     "therapistChat": "Kirim pesan aman ke terapis Anda yang terhubung.",
     "spiral": "Alat dukungan krisis segera. Membimbing Anda melalui pernapasan, penahanan pikiran, dan grounding di bawah 7 menit.",
     "insights": "Pola yang dihasilkan AI dari check-in Anda, mengidentifikasi tren dan menyarankan area fokus."
@@ -558,7 +556,6 @@
     "dashboardBody": "Klien aktif dan sesi mendatang.",
     "clientTitle": "Area Kerja Klien",
     "clientBody": "Pilih klien untuk melihat ringkasan.",
-    "activityTitle": "Pelacakan Antar Sesi",
     "activityBody": "Tab Aktivitas menampilkan check-in dan metrik.",
     "prepTitle": "Persiapan & Catatan Sesi",
     "prepBody": "Buat ringkasan persiapan AI.",
@@ -2184,8 +2181,6 @@
     "fewDaysSince": "Sudah beberapa hari. Tidak ada tekanan. senang Anda di sini.",
     "moodLow": "Hari ini terdengar berat. Bersikap lembutlah pada diri sendiri.",
     "moodMidLow": "Hari yang agak goyah. Kita akan menjaga semuanya tetap kecil.",
-    "moodMid": "Hari yang cukup stabil.",
-    "moodHigh": "Hari yang lebih ringan. layak diperhatikan.",
     "goodMorning": "Selamat pagi",
     "goodAfternoon": "Selamat siang",
     "goodEvening": "Selamat malam",
@@ -2687,7 +2682,6 @@
     },
     "scoreCard": {
       "title": "Skor kesejahteraan",
-      "notEnoughData": "Belum cukup check-in dalam rentang ini untuk menampilkan skor — perlu setidaknya 3 dengan penilaian suasana hati, tidur, stres, atau energi.",
       "vsPrevious": "vs {{range}} sebelumnya",
       "description": "Gambaran 0–100 dari penilaian Anda atas perasaan, stres, tidur, kehidupan sehari-hari, dan cara menghadapinya, dirata-ratakan selama rentang ini."
     },
@@ -3438,7 +3432,6 @@
       "add": "Tambah"
     },
     "day2": {
-      "instructions": "Praktikkan pernapasan 4-7-8: Tarik napas selama 4 detik, tahan selama 7 detik, embuskan selama 8 detik. Selesaikan 4 siklus.",
       "startBreathing": "Mulai Bernapas",
       "continue": "Lanjutkan",
       "completedCycles": "✓ Kerja bagus, Anda telah menyelesaikan 4 siklus!"
@@ -3941,5 +3934,14 @@
     "tapToGoOn": "Ketuk jawaban untuk lanjut",
     "previous": "Sebelumnya",
     "skip": "Lewati yang ini"
+  },
+  "invitationLink": {
+    "many": "{{count}} undangan terapis sedang menunggu",
+    "one": "{{name}} mengundang Anda untuk terhubung",
+    "oneNoName": "Seorang terapis mengundang Anda untuk terhubung",
+    "review": "Tinjau"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Entri jurnal baru"
   }
 }

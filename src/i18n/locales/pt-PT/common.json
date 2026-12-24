@@ -869,7 +869,9 @@
       "headingEmphasis": "pela sua cabeça?",
       "subtitle": "Escolha pelo menos uma coisa que parece verdadeira agora. Isso molda seu foco diário, e você pode mudar a qualquer momento.",
       "customPlaceholder": "Adicione o seu…",
-      "addButton": "Adicionar"
+      "addButton": "Adicionar",
+      "detailLabel": "Um pouco mais sobre “{{label}}” (opcional)",
+      "detailPlaceholder": "O que está a acontecer e quando costuma surgir"
     }
   },
   "notFound": {
@@ -1066,7 +1068,8 @@
     "searchOpen": "Pesquisar",
     "searchClear": "Limpar",
     "searchLabel": "Pesquisar ferramentas e recursos",
-    "searchPlaceholder": "Pesquise recursos, ferramentas ou qualquer coisa..."
+    "searchPlaceholder": "Pesquise recursos, ferramentas ou qualquer coisa...",
+    "searchSubmit": "Pesquisar"
   },
   "installPrompt": {
     "inlineTitle": "Instale a aplicação no seu telemóvel",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Nova entrada no diário"
   },
-  "skipToContent": "Saltar para o conteúdo principal"
+  "skipToContent": "Saltar para o conteúdo principal",
+  "continue": "Continuar para o painel"
 }

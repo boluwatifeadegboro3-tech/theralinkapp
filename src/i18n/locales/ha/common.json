@@ -319,7 +319,8 @@
     "searchOpen": "Bincika",
     "searchClear": "Share",
     "searchLabel": "Bincika kayan aiki da albarkatu",
-    "searchPlaceholder": "Bincika albarkatu, kayan aiki, ko komai..."
+    "searchPlaceholder": "Bincika albarkatu, kayan aiki, ko komai...",
+    "searchSubmit": "Nema"
   },
   "installPrompt": {
     "inlineTitle": "Ɗora manhajar akan wayarka",
@@ -895,7 +896,9 @@
       "headingEmphasis": "a zuga hankalinka?",
       "subtitle": "Zaɓi aƙalla abu guda wanda yake jin gaskiya yanzu. Wannan yana tsara mayar hankalinka ta yau da kullum, kuma za ka iya canza shi a kowane lokaci.",
       "customPlaceholder": "Ƙara naka…",
-      "addButton": "Ƙara"
+      "addButton": "Ƙara",
+      "detailLabel": "Ƙarin bayani kaɗan game da “{{label}}” (na zaɓi)",
+      "detailPlaceholder": "Abin da yake faruwa, da lokacin da yakan bayyana"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Sabuwar shigarwar diary"
   },
-  "skipToContent": "Tsallaka zuwa babban abun ciki"
+  "skipToContent": "Tsallaka zuwa babban abun ciki",
+  "continue": "Ci gaba zuwa Dashboard"
 }

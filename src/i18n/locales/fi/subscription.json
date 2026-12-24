@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium vuosittainen"
   },
   "features": {
-    "basicCheckins": "3 Thera-tilannekatsausta päivässä",
     "basicGrounding": "Keskeiset maadoitus- ja hengitystyökalut",
     "breathPacing": "Hengitysrytmiharjoitukset",
     "readOnlyContent": "Mielenterveyden resurssikirjasto",
@@ -18,12 +17,10 @@
     "contextAware": "Kontekstitietoiset vastaukset, jotka oppivat sinusta",
     "nightMode": "Yöaikainen tuki. aina läsnä, kun se on vaikeinta",
     "humanCoaching": "Henkilökohtainen ihmisvalmennus",
-    "prioritySupport": "Ensisijainen tuki ja aikainen pääsy uusiin ominaisuuksiin",
     "fourMonthsFree": "4 kuukautta ilmaiseksi. parhaalla hinta-laatusuhteella"
   },
   "upgrade": {
     "title": "Päivitä Premiumiin",
-    "subtitle": "Avaa koko mielen hyvinvoinnin työkalupakkisi",
     "monthly": "Kuukausittainen",
     "yearly": "Vuosittainen",
     "save": "Säästä {{percent}} %",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Käyttörajoitus saavutettu",
-    "aiMessages": "Olet käyttänyt tämän päivän Thera-tilannekatsauksesi",
     "spiral": "Olet saavuttanut päivittäisen kierrekatkaisurajasi",
     "calmNow": "Olet saavuttanut päivittäisen Rauhoitu nyt -rajasi",
     "upgradePrompt": "Päivitä saadaksesi rajoittamattoman käytön"
@@ -138,5 +134,26 @@
     },
     "backToDashboard": "Takaisin kojelautaan",
     "heading": "Tilaus"
+  },
+  "free": {
+    "back": "Takaisin",
+    "yourPlan": "Tilauksesi",
+    "shareText": "Theralink auttaa minua huolehtimaan mielenterveydestäni. Se on ilmainen.",
+    "copied": "Linkki kopioitu",
+    "theraDaily": "Thera, enintään 100 vastausta päivässä",
+    "moments": "Kaikki Hetket ja Työkalupakki",
+    "checkins": "Päivittäiset tilannekatsaukset ja Edistyminen",
+    "library": "Kirjasto ja kurssit",
+    "therapist": "Yhteys omaan terapeuttiisi",
+    "title": "Theralink on ilmainen",
+    "subtitle": "Kaikki alla oleva on sinun, maksutta.",
+    "planDetails": "Tilauksen tiedot",
+    "included": "Mitä sisältyy",
+    "shareTitle": "Jaa Theralink",
+    "shareBody": "Tunnetko jonkun, jota se voisi auttaa? Lähetä hänelle linkkisi.",
+    "shareButton": "Jaa linkkini",
+    "plusNote": "Haluatko keskustella enemmän Theran kanssa? Thera Plus on valinnainen: enintään 1 000 vastausta päivässä hintaan £4.99 kuukaudessa.",
+    "plusLink": "Näytä Thera Plus",
+    "sessions": "Terapeutin istunnot maksetaan terapeutin varaussivulla."
   }
 }

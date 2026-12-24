@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { toast } from '@/hooks/use-toast';
 import { ToastAction } from '@/components/ui/toast';
 import { ArrowRight, LifeBuoy, Phone } from 'lucide-react';
@@ -221,6 +222,7 @@ export function MomentReflection({
   settleFirst = false,
   sessionDetail,
 }: MomentReflectionProps) {
+  const say = useSay();
   const { t } = useTranslation('moments');
   const { close } = useMomentClose();
   const navigate = useNavigate();
@@ -277,15 +279,15 @@ export function MomentReflection({
   // What goes to "To bring up": their own words when they wrote any,
   // otherwise just which moment it was and how it left them.
   const ownWords = [theraRef, triggerText].map((v) => v?.trim()).find(Boolean);
-  const feltLine = answered === 'better' ? 'Better' : answered === 'worse' ? 'Worse' : answered === 'same' ? 'About the same' : '';
+  const feltLine = answered === 'better' ? say('Better') : answered === 'worse' ? say('Worse') : answered === 'same' ? say('About the same') : '';
   const wroteLines = (sessionDetail?.wrote ?? []).filter((line) => line.value.trim());
   const sessionTopic = buildSessionTopicDetail({
     title: momentLabel,
     lines: [
-      { label: 'What I did', value: (sessionDetail?.did ?? []).join(', ') },
+      { label: say('What I did'), value: (sessionDetail?.did ?? []).join(', ') },
       ...wroteLines,
-      ...(wroteLines.length === 0 && ownWords ? [{ label: 'What I wrote', value: ownWords }] : []),
-      { label: 'How I felt afterwards', value: feltLine },
+      ...(wroteLines.length === 0 && ownWords ? [{ label: say('What I wrote'), value: ownWords }] : []),
+      { label: say('How I felt afterwards'), value: feltLine },
     ],
   });
 
