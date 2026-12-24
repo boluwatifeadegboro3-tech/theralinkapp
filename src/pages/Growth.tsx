@@ -21,7 +21,7 @@ import { AssessmentProgressCard, HowYouCopeCard, PrintSummaryButton } from '@/co
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useActiveGoal, useGoalProgressSince, daysBetween, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
-import { bandFor100, bandLabel, bandLegend100, bandStyle, type WellbeingBand } from '@/lib/wellbeingBands';
+import { bandFor100, bandLabel, bandStyle, type WellbeingBand } from '@/lib/wellbeingBands';
 import { Button } from '@/components/ui/button';
 import { TabsContent } from '@/components/ui/tabs';
 import { ProgressTabs, PROGRESS_TABS, type ProgressTab } from '@/components/growth/ProgressTabs';
@@ -237,12 +237,10 @@ function DaysSection({ daily, sessionCount }: { daily: DayPoint[]; sessionCount:
   const hard = counted.filter((d) => d.state === 'hard').length;
   return (
     <Section id="days-heading" title="Your days" explain="Days you checked in, and how they felt.">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <Stat label="Checked in" value={`${counted.length} of ${daily.length}`} hint="days" />
-        <Stat label="Good days" value={good} hint="mood 7 or more" />
-        <Stat label="Okay days" value={okay} hint="mood 5 or 6" />
-        <Stat label="Hard days" value={hard} hint="mood 4 or less" />
-      </div>
+      <p className="font-display text-[28px] leading-none text-foreground">{counted.length} <span className="text-[16px] text-muted-foreground">of {daily.length} days</span></p>
+      <p className="mt-2 text-[14px] text-muted-foreground">
+        {good} good · {okay} okay · {hard} hard
+      </p>
       {sessionCount > 0 && <p className="mt-3 text-[13px] text-muted-foreground">{sessionCount === 1 ? '1 therapy session' : `${sessionCount} therapy sessions`} in this time.</p>}
     </Section>
   );
@@ -268,11 +266,6 @@ function ScoreSection({ score, previousScore, checkInCount, previousCheckInCount
               {delta !== null && delta !== 0 && (
                 <p className={`mt-2 text-[13px] font-semibold ${delta > 0 ? 'text-primary' : 'text-destructive'}`}>{delta > 0 ? '▲' : '▼'} {Math.abs(delta)} from the time before</p>
               )}
-              <ul className="mt-3 space-y-0.5 text-[12px] text-muted-foreground" aria-label={bandLegend100(t)}>
-                <li>0 to 39 · {bandLabel(t, 'struggling')}</li>
-                <li>40 to 69 · {bandLabel(t, 'gettingBy')}</li>
-                <li>70 to 100 · {bandLabel(t, 'doingWell')}</li>
-              </ul>
             </>
           )}
         </div>
