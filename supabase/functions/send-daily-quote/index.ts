@@ -3,7 +3,7 @@ import "../_shared/admin-only-delivery.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
-import { base64UrlEncode } from "../_shared/push.ts";
+import { base64UrlEncode, createWebPushSender, type PushSender } from "../_shared/push.ts";
 import { inReminderWindow, isAllowedPushEndpoint, localDateKey } from "../_shared/push.ts";
 
 const corsHeaders = {
@@ -151,38 +151,25 @@ async function createVapidAuthHeader(
   return { authorization: `vapid t=${jwt}, k=${vapidKey}` };
 }
 
+// Sends through the shared, encrypted Web Push sender (_shared/push.ts).
+// The VAPID arguments are kept so the call sites below stay unchanged.
 async function sendPushNotification(
   subscription: { endpoint: string; p256dh: string; auth: string },
   payload: object,
-  vapidSubject: string,
-  publicKeyRaw: Uint8Array,
-  privateKey: CryptoKey,
+  _vapidSubject?: string,
+  _publicKeyRaw?: Uint8Array,
+  _privateKey?: CryptoKey,
 ): Promise<{ success: boolean; status: number }> {
-  if (!isAllowedPushEndpoint(subscription.endpoint)) {
-    // Not a recognised browser push service: never contact it, and report it
-    // as gone so the stored subscription is cleaned up.
-    return { success: false, status: 410 };
-  }
-  const { authorization } = await createVapidAuthHeader(
-    subscription.endpoint, vapidSubject, publicKeyRaw, privateKey
+  sharedPushSender ??= createWebPushSender();
+  const sender = await sharedPushSender;
+  const p = payload as Record<string, string>;
+  const result = await sender.deliver(
+    { id: '', user_id: '', ...subscription },
+    { title: p.title ?? 'Theralink', body: p.body ?? '', url: p.url ?? '/dashboard', tag: p.tag ?? 'theralink', icon: p.icon },
   );
-
-  // For simplicity, send payload as plaintext (no encryption)
-  // Most modern push services accept this with proper VAPID auth
-  const body = JSON.stringify(payload);
-
-  const response = await fetch(subscription.endpoint, {
-    method: "POST",
-    headers: {
-      "Authorization": authorization,
-      "Content-Type": "application/json",
-      "TTL": "86400",
-    },
-    body,
-  });
-
-  return { success: response.ok, status: response.status };
+  return { success: result.success, status: result.stale ? 410 : result.status };
 }
+let sharedPushSender: Promise<PushSender> | null = null;
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {

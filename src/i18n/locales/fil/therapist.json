@@ -2305,7 +2305,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Bumuo ng mga meeting link para sa mga video session.",
     "connected": "Nakakonekta",
-    "loadingConnectionStatus": "Nilo-load ang status ng koneksyon…"
+    "loadingConnectionStatus": "Nilo-load ang status ng koneksyon…",
+    "videoTitle": "Mga video call",
+    "videoBody": "Nakapaloob na. May sariling pribadong kuwarto ang bawat session, binubuksan mula sa session. Walang kailangang ikonekta."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Mga kagustuhan sa notification",
@@ -2335,7 +2337,13 @@
         "label": "Mga bagong mensahe ng client",
         "desc": "Mag-email sa akin kapag nagpadala ng mensahe ang isang aktibong client."
       }
-    }
+    },
+    "pushFailedTitle": "Hindi naka-on ang push",
+    "pushBlocked": "Naka-block ang mga notification ng Theralink sa settings ng browser. Payagan doon, saka subukan muli.",
+    "pushFailed": "Hindi ito pinayagan ng browser mo. Subukan muli.",
+    "pushDevice": "Push sa device na ito",
+    "pushUnsupported": "Hindi kayang magpakita ng push notification ng browser na ito. Sa iPhone, idagdag muna ang Theralink sa Home Screen.",
+    "pushDeviceDesc": "I-on sa bawat phone o computer na ginagamit mo. Pinipili ng mga switch sa ibaba kung ano ang darating."
   },
   "console": {
     "welcomeBack": "Maligayang pagbabalik",

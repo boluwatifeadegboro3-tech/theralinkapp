@@ -2830,7 +2830,13 @@
         "label": "Nieuwe cliëntberichten",
         "desc": "Mail me wanneer een actieve cliënt een bericht stuurt."
       }
-    }
+    },
+    "pushFailedTitle": "Pushmeldingen staan niet aan",
+    "pushBlocked": "Meldingen van Theralink zijn geblokkeerd in je browserinstellingen. Sta ze daar toe en probeer het opnieuw.",
+    "pushFailed": "Je browser stond het niet toe. Probeer het opnieuw.",
+    "pushDevice": "Push op dit apparaat",
+    "pushUnsupported": "Deze browser kan geen pushmeldingen tonen. Zet Theralink op een iPhone eerst op je beginscherm.",
+    "pushDeviceDesc": "Zet het aan op elke telefoon of computer die je gebruikt. De schakelaars hieronder bepalen wat er doorkomt."
   },
   "addClientDialog": {
     "title": "Cliënt toevoegen",
@@ -3014,7 +3020,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Genereer meetinglinks voor videosessies.",
     "connected": "Verbonden",
-    "loadingConnectionStatus": "Verbindingsstatus laden…"
+    "loadingConnectionStatus": "Verbindingsstatus laden…",
+    "videoTitle": "Videogesprekken",
+    "videoBody": "Ingebouwd. Elke sessie heeft een eigen privéruimte, te openen vanuit de sessie. Niets te koppelen."
   },
   "betweenSessionActivity": {
     "statAssigned": "Toegewezen",

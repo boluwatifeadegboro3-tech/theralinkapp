@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Pagputol sa body checking",
             "description": "Bawasan ang pag-check, pagkukumpara at pagtatago"
+          },
+          "imposter-check": {
+            "title": "Pagsusuri sa pakiramdam na impostor",
+            "description": "Itabi ang pakiramdam na peke sa mga totoong nangyari",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Liham sa taong nami-miss mo",
             "description": "Sabihin ang hindi nasabi. Hindi kailanman ipapadala.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Plano para sa alalahanin sa pera",
+            "description": "Gawing isang malinaw na hakbang ang takot sa pera",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Paghandaan ang mahirap na usapan sa trabaho",
+            "description": "Ihanda ang sasabihin sa manager o kasamahan",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Talaarawan ng tulog",
+            "description": "Itala ang nakaraang gabi para makita ang tunay mong pattern",
+            "time": "2 min"
           }
         }
       },

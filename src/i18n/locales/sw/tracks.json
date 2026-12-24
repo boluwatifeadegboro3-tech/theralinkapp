@@ -79,7 +79,8 @@
     "whereToStart": "Pa kuanzia",
     "whereToStartBody": "Soma moja, kisha jaribu inachopendekeza mwishoni. Kila makala huchukua dakika chache.",
     "minShort": "Dakika {{count}}",
-    "seeAllArea": "Tazama kila kitu katika {{area}}"
+    "seeAllArea": "Tazama kila kitu katika {{area}}",
+    "nextExercise": "Zoezi"
   },
   "list": {
     "recommended": "Inayopendekezwa kwako",

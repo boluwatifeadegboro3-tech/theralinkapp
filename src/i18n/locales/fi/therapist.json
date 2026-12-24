@@ -2283,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Luo kokouslinkit videoistunnoille.",
     "connected": "Yhdistetty",
-    "loadingConnectionStatus": "Ladataan yhteyden tilaa…"
+    "loadingConnectionStatus": "Ladataan yhteyden tilaa…",
+    "videoTitle": "Videopuhelut",
+    "videoBody": "Sisäänrakennettu. Jokaisella istunnolla on oma yksityinen huone, joka avataan istunnosta. Ei mitään yhdistettävää."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Ilmoitusasetukset",
@@ -2313,7 +2315,13 @@
         "label": "Uudet asiakasviestit",
         "desc": "Lähetä minulle sähköpostia, kun aktiivinen asiakas lähettää viestin."
       }
-    }
+    },
+    "pushFailedTitle": "Push ei ole päällä",
+    "pushBlocked": "Theralinkin ilmoitukset on estetty selaimen asetuksissa. Salli ne siellä ja yritä uudelleen.",
+    "pushFailed": "Selain ei sallinut sitä. Yritä uudelleen.",
+    "pushDevice": "Push tällä laitteella",
+    "pushUnsupported": "Tämä selain ei voi näyttää push-ilmoituksia. Lisää iPhonessa Theralink ensin Koti-valikkoon.",
+    "pushDeviceDesc": "Laita päälle jokaisessa puhelimessa tai tietokoneessa, jota käytät. Alla olevat kytkimet valitsevat, mitä tulee perille."
   },
   "console": {
     "welcomeBack": "Tervetuloa takaisin",

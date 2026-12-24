@@ -2299,7 +2299,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "화상 세션용 미팅 링크를 생성합니다.",
     "connected": "연결됨",
-    "loadingConnectionStatus": "연결 상태 불러오는 중…"
+    "loadingConnectionStatus": "연결 상태 불러오는 중…",
+    "videoTitle": "화상 통화",
+    "videoBody": "기본 제공. 각 세션에는 세션에서 여는 전용 비공개 방이 있어요. 연결할 것이 없어요."
   },
   "therapistNotificationPreferencesCard": {
     "title": "알림 설정",
@@ -2329,7 +2331,13 @@
         "label": "새로운 내담자 메시지",
         "desc": "활성 내담자가 메시지를 보내면 이메일로 알려드립니다."
       }
-    }
+    },
+    "pushFailedTitle": "푸시 알림이 꺼져 있어요",
+    "pushBlocked": "브라우저 설정에서 Theralink 알림이 차단되어 있어요. 거기서 허용한 뒤 다시 시도해 주세요.",
+    "pushFailed": "브라우저가 허용하지 않았어요. 다시 시도해 주세요.",
+    "pushDevice": "이 기기에서 푸시 알림",
+    "pushUnsupported": "이 브라우저는 푸시 알림을 표시할 수 없어요. iPhone에서는 먼저 Theralink를 홈 화면에 추가하세요.",
+    "pushDeviceDesc": "사용하는 휴대폰이나 컴퓨터마다 켜 주세요. 아래 스위치로 받을 알림을 고를 수 있어요."
   },
   "console": {
     "welcomeBack": "다시 오신 것을 환영합니다",

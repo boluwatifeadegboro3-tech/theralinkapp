@@ -166,7 +166,8 @@
     "whereToStart": "Womit du anfangen kannst",
     "whereToStartBody": "Lies einen Artikel und probiere dann aus, was er am Ende vorschlägt. Jeder dauert nur ein paar Minuten.",
     "minShort": "{{count}} Min.",
-    "seeAllArea": "Alles zu {{area}} ansehen"
+    "seeAllArea": "Alles zu {{area}} ansehen",
+    "nextExercise": "Übung"
   },
   "bookmarkButton": {
     "removedToast": "Aus Favoriten entfernt",

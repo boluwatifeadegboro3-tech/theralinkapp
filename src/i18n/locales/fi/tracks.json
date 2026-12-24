@@ -79,7 +79,8 @@
     "whereToStart": "Mistä aloittaa",
     "whereToStartBody": "Lue yksi ja kokeile sitten, mitä sen lopussa ehdotetaan. Jokaisen lukeminen vie muutaman minuutin.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Näytä kaikki aiheesta {{area}}"
+    "seeAllArea": "Näytä kaikki aiheesta {{area}}",
+    "nextExercise": "Harjoitus"
   },
   "list": {
     "recommended": "Suositeltu sinulle",

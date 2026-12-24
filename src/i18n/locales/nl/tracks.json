@@ -167,7 +167,8 @@
     "whereToStart": "Waar te beginnen",
     "whereToStartBody": "Lees er een en probeer dan wat er aan het eind wordt voorgesteld. Elk artikel kost een paar minuten.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Bekijk alles in {{area}}"
+    "seeAllArea": "Bekijk alles in {{area}}",
+    "nextExercise": "Oefening"
   },
   "bookmarkButton": {
     "removedToast": "Verwijderd uit favorieten",

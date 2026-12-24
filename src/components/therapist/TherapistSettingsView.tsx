@@ -76,19 +76,24 @@ export function TherapistSettingsView({
   const { toast } = useToast();
 
 
-  const [allowMessaging, setAllowMessaging] = useState(false);
+  // Messages are allowed unless switched off (the database default is on).
+  // The switch stays disabled until the stored value is known, so it never
+  // shows a state that isn't saved.
+  const [allowMessaging, setAllowMessaging] = useState(true);
+  const [messagingKnown, setMessagingKnown] = useState(false);
 
   useEffect(() => {
     if (!user) return;
     prefetchDiscoverability(user.id);
-    supabase.from('profiles').select('allow_client_messaging').eq('id', user.id).single().then(({ data }) => {
-      if (data) {
-        setAllowMessaging((data as any).allow_client_messaging ?? false);
-      }
+    supabase.from('profiles').select('allow_client_messaging').eq('id', user.id).single().then(({ data, error }) => {
+      if (error) return;
+      setAllowMessaging((data as any)?.allow_client_messaging ?? true);
+      setMessagingKnown(true);
     });
   }, [user]);
 
   const handleToggleMessaging = async (value: boolean) => {
+    if (!messagingKnown) return;
     setAllowMessaging(value);
     if (!user) return;
     const { error } = await supabase.from('profiles').update({ allow_client_messaging: value } as any).eq('id', user.id);
@@ -138,7 +143,7 @@ export function TherapistSettingsView({
                 <Label htmlFor="allow-client-messaging" className="text-[15px] font-semibold">{t('therapistSettingsView.allowMessagingShort', 'Allow messages between sessions')}</Label>
                 <p className="mt-0.5 text-[12.5px] text-muted-foreground">{t('therapistSettingsView.allowMessagingDescShort', 'Crisis-language alerts always reach you. This switch saves straight away.')}</p>
               </div>
-              <Switch id="allow-client-messaging" checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
+              <Switch id="allow-client-messaging" checked={allowMessaging} onCheckedChange={handleToggleMessaging} disabled={!messagingKnown} />
             </div>
           }
         />

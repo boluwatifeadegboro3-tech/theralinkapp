@@ -2283,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Generér mødelinks til videosessioner.",
     "connected": "Forbundet",
-    "loadingConnectionStatus": "Indlæser forbindelsesstatus…"
+    "loadingConnectionStatus": "Indlæser forbindelsesstatus…",
+    "videoTitle": "Videoopkald",
+    "videoBody": "Indbygget. Hver session har sit eget private rum, som åbnes fra sessionen. Intet at forbinde."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Notifikationspræferencer",
@@ -2313,7 +2315,13 @@
         "label": "Nye klientbeskeder",
         "desc": "Send mig en e-mail, når en aktiv klient sender en besked."
       }
-    }
+    },
+    "pushFailedTitle": "Push er ikke slået til",
+    "pushBlocked": "Notifikationer fra Theralink er blokeret i dine browserindstillinger. Tillad dem dér, og prøv igen.",
+    "pushFailed": "Din browser tillod det ikke. Prøv igen.",
+    "pushDevice": "Push på denne enhed",
+    "pushUnsupported": "Denne browser kan ikke vise push-notifikationer. Føj først Theralink til hjemmeskærmen på iPhone.",
+    "pushDeviceDesc": "Slå det til på hver telefon eller computer, du bruger. Kontakterne nedenfor vælger, hvad der kommer igennem."
   },
   "console": {
     "welcomeBack": "Velkommen tilbage",

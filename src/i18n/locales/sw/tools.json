@@ -117,6 +117,11 @@
             "time": "Dakika 5",
             "title": "Kuacha kukagua mwili",
             "description": "Kukagua, kujilinganisha na kujificha kidogo zaidi"
+          },
+          "imposter-check": {
+            "title": "Ukaguzi wa hisia ya udanganyifu",
+            "description": "Weka hisia ya kuwa mdanganyifu kando ya ukweli",
+            "time": "Dakika 5"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Barua kwa mtu unayemkosa",
             "description": "Sema yaliyobaki bila kusemwa. Haitumwi kamwe.",
             "time": "Dakika 10"
+          },
+          "money-worry-plan": {
+            "title": "Mpango wa wasiwasi wa pesa",
+            "description": "Geuza hofu ya pesa kuwa hatua moja wazi",
+            "time": "Dakika 6"
+          },
+          "work-conversation": {
+            "title": "Panga mazungumzo magumu kazini",
+            "description": "Andaa utakachomwambia meneja au mfanyakazi mwenzako",
+            "time": "Dakika 8"
+          },
+          "sleep-diary": {
+            "title": "Shajara ya usingizi",
+            "description": "Andika usiku uliopita ili kuona mtindo wako halisi",
+            "time": "Dakika 2"
           }
         }
       },

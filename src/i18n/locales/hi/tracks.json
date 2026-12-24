@@ -210,7 +210,8 @@
     "whereToStart": "कहाँ से शुरू करें",
     "whereToStartBody": "एक लेख पढ़ें, फिर उसके अंत में दिया सुझाव आज़माएँ। हर लेख में कुछ ही मिनट लगते हैं।",
     "minShort": "{{count}} मिनट",
-    "seeAllArea": "{{area}} में सब कुछ देखें"
+    "seeAllArea": "{{area}} में सब कुछ देखें",
+    "nextExercise": "अभ्यास"
   },
   "moduleContent": {
     "audioIssueTitle": "ऑडियो चलाने में समस्या",

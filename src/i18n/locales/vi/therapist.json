@@ -2299,7 +2299,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Tạo liên kết cuộc họp cho buổi trị liệu video.",
     "connected": "Đã kết nối",
-    "loadingConnectionStatus": "Đang tải trạng thái kết nối…"
+    "loadingConnectionStatus": "Đang tải trạng thái kết nối…",
+    "videoTitle": "Gọi video",
+    "videoBody": "Có sẵn. Mỗi buổi có phòng riêng tư, mở từ buổi đó. Không cần kết nối gì."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Tùy chọn thông báo",
@@ -2329,7 +2331,13 @@
         "label": "Tin nhắn khách hàng mới",
         "desc": "Gửi email cho tôi khi khách hàng đang hoạt động gửi tin nhắn."
       }
-    }
+    },
+    "pushFailedTitle": "Thông báo đẩy chưa bật",
+    "pushBlocked": "Thông báo của Theralink đang bị chặn trong cài đặt trình duyệt. Hãy cho phép ở đó rồi thử lại.",
+    "pushFailed": "Trình duyệt không cho phép. Vui lòng thử lại.",
+    "pushDevice": "Thông báo đẩy trên thiết bị này",
+    "pushUnsupported": "Trình duyệt này không hiển thị được thông báo đẩy. Trên iPhone, hãy thêm Theralink vào Màn hình chính trước.",
+    "pushDeviceDesc": "Bật trên từng điện thoại hoặc máy tính bạn dùng. Các công tắc bên dưới chọn những gì được gửi đến."
   },
   "console": {
     "welcomeBack": "Chào mừng trở lại",

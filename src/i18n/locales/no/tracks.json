@@ -79,7 +79,8 @@
     "whereToStart": "Hvor du kan begynne",
     "whereToStartBody": "Les én, og prøv så det den foreslår til slutt. Hver tekst tar noen få minutter.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Se alt i {{area}}"
+    "seeAllArea": "Se alt i {{area}}",
+    "nextExercise": "Øvelse"
   },
   "list": {
     "recommended": "Anbefalt for deg",

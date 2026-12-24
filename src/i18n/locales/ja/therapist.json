@@ -2298,7 +2298,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "ビデオセッション用のミーティングリンクを生成します。",
     "connected": "接続済み",
-    "loadingConnectionStatus": "接続状況を読み込んでいます…"
+    "loadingConnectionStatus": "接続状況を読み込んでいます…",
+    "videoTitle": "ビデオ通話",
+    "videoBody": "組み込み済み。各セッションには専用の非公開ルームがあり、セッションから開けます。接続は不要です。"
   },
   "therapistNotificationPreferencesCard": {
     "title": "通知設定",
@@ -2328,7 +2330,13 @@
         "label": "新しいクライアントメッセージ",
         "desc": "アクティブなクライアントからメッセージが届いたときにメールで通知します。"
       }
-    }
+    },
+    "pushFailedTitle": "プッシュ通知がオフです",
+    "pushBlocked": "ブラウザーの設定でTheralinkの通知がブロックされています。そこで許可してから、もう一度お試しください。",
+    "pushFailed": "ブラウザーが許可しませんでした。もう一度お試しください。",
+    "pushDevice": "この端末でプッシュ通知",
+    "pushUnsupported": "このブラウザーはプッシュ通知を表示できません。iPhoneでは先にTheralinkをホーム画面に追加してください。",
+    "pushDeviceDesc": "使う端末ごとにオンにしてください。下のスイッチで届く内容を選べます。"
   },
   "console": {
     "welcomeBack": "おかえりなさい",

@@ -117,6 +117,11 @@
             "time": "5分",
             "title": "体のチェックをやめる",
             "description": "確認、比較、隠すことを減らします"
+          },
+          "imposter-check": {
+            "title": "インポスター・チェック",
+            "description": "「自分は偽物だ」という感覚を事実と並べる",
+            "time": "5分"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "恋しい人への手紙",
             "description": "言えなかったことを言葉にします。送ることはありません。",
             "time": "10分"
+          },
+          "money-worry-plan": {
+            "title": "お金の心配プラン",
+            "description": "お金の不安を一つの明確な次の一歩に変える",
+            "time": "6分"
+          },
+          "work-conversation": {
+            "title": "職場での難しい会話を準備する",
+            "description": "上司や同僚に伝えることを準備する",
+            "time": "8分"
+          },
+          "sleep-diary": {
+            "title": "睡眠日誌",
+            "description": "昨夜を記録して本当のパターンを知る",
+            "time": "2分"
           }
         }
       },

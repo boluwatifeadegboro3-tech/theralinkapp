@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Bryt vanen med kroppssjekking",
             "description": "Mindre sjekking, sammenligning og skjuling"
+          },
+          "imposter-check": {
+            "title": "Bedragersjekk",
+            "description": "Legg følelsen av å være en bedrager ved siden av fakta",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Brev til en du savner",
             "description": "Si det som ble usagt. Sendes aldri.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Plan for pengebekymringer",
+            "description": "Gjør pengeangst om til ett tydelig neste steg",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Planlegg en vanskelig samtale på jobb",
+            "description": "Forbered hva du vil si til lederen eller en kollega",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Søvndagbok",
+            "description": "Skriv ned forrige natt og se det egentlige mønsteret",
+            "time": "2 min"
           }
         }
       },

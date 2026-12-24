@@ -2283,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Mepụta njikọ nnọkọ maka nnọkọ vidiyo.",
     "connected": "Ejikọọla",
-    "loadingConnectionStatus": "Na-ebubata ọnọdụ njikọ…"
+    "loadingConnectionStatus": "Na-ebubata ọnọdụ njikọ…",
+    "videoTitle": "Oku vidiyo",
+    "videoBody": "Ewuru n’ime ya. Nnọkọ ọ bụla nwere ọnụ ụlọ nzuzo nke ya, nke a na-emepe site na nnọkọ ahụ. Ọ dịghị ihe a ga-ejikọ."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Mmasị Ọkwa",
@@ -2313,7 +2315,13 @@
         "label": "Ozi Onye Ahịa Ọhụrụ",
         "desc": "Ziga m email mgbe onye ahịa na-arụ ọrụ zipuru ozi."
       }
-    }
+    },
+    "pushFailedTitle": "Ọkwa push agbanyeghị",
+    "pushBlocked": "Egbochiri ọkwa Theralink na ntọala ihe nchọgharị gị. Kwe ya ebe ahụ, wee nwaa ọzọ.",
+    "pushFailed": "Ihe nchọgharị gị ekweghị. Biko nwaa ọzọ.",
+    "pushDevice": "Push na ngwaọrụ a",
+    "pushUnsupported": "Ihe nchọgharị a enweghị ike igosi ọkwa push. Na iPhone, buru ụzọ tinye Theralink na Ihuenyo Ụlọ.",
+    "pushDeviceDesc": "Gbanye ya na ekwentị ma ọ bụ kọmputa ọ bụla ị na-eji. Mgba ọkụ ndị dị n’okpuru na-ahọrọ ihe ga-abịa."
   },
   "console": {
     "welcomeBack": "Nnọọ Ọzọ",

@@ -2298,7 +2298,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "为视频疗程生成会议链接。",
     "connected": "已连接",
-    "loadingConnectionStatus": "正在加载连接状态…"
+    "loadingConnectionStatus": "正在加载连接状态…",
+    "videoTitle": "视频通话",
+    "videoBody": "内置。每次咨询都有自己的私密房间，从咨询中打开。无需连接任何服务。"
   },
   "therapistNotificationPreferencesCard": {
     "title": "通知偏好设置",
@@ -2328,7 +2330,13 @@
         "label": "新的客户消息",
         "desc": "当活跃客户发送消息时通过邮件通知我。"
       }
-    }
+    },
+    "pushFailedTitle": "推送通知未开启",
+    "pushBlocked": "浏览器设置中屏蔽了 Theralink 的通知。请在那里允许后重试。",
+    "pushFailed": "浏览器未允许。请重试。",
+    "pushDevice": "在此设备上推送",
+    "pushUnsupported": "此浏览器无法显示推送通知。在 iPhone 上，请先将 Theralink 添加到主屏幕。",
+    "pushDeviceDesc": "请在你使用的每部手机或电脑上开启。下面的开关决定接收哪些通知。"
   },
   "console": {
     "welcomeBack": "欢迎回来",

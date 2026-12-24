@@ -10,6 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 import { EmailAllNotificationsSwitch } from '@/components/settings/EmailAllNotificationsSwitch';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { usePushNotifications } from '@/hooks/usePushNotifications';
 
 type Prefs = {
   push_session_request: boolean;
@@ -29,8 +30,11 @@ const DEFAULTS: Prefs = {
   email_client_messages: true,
 };
 
-// Session requests live in the Requests inbox (with its own badge), not here.
+// Each switch decides one group of pushes (send-notification-push):
+// messages, connections, session requests and changes, and system notices.
+// Safety alerts and payments always come through.
 const ROWS: { key: keyof Prefs; labelKey: string; descKey: string }[] = [
+  { key: 'push_session_request', labelKey: 'therapistNotificationPreferencesCard.rows.sessions.label', descKey: 'therapistNotificationPreferencesCard.rows.sessions.desc' },
   { key: 'push_new_connection', labelKey: 'therapistNotificationPreferencesCard.rows.clientActivity.label', descKey: 'therapistNotificationPreferencesCard.rows.clientActivity.desc' },
   { key: 'push_messages', labelKey: 'therapistNotificationPreferencesCard.rows.messages.label', descKey: 'therapistNotificationPreferencesCard.rows.messages.desc' },
   { key: 'push_system_updates', labelKey: 'therapistNotificationPreferencesCard.rows.systemUpdates.label', descKey: 'therapistNotificationPreferencesCard.rows.systemUpdates.desc' },
@@ -47,6 +51,25 @@ export function TherapistNotificationPreferencesCard() {
   const { toast } = useToast();
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
   const [loaded, setLoaded] = useState(false);
+  const push = usePushNotifications();
+  const [pushBusy, setPushBusy] = useState(false);
+  const togglePush = async (on: boolean) => {
+    setPushBusy(true);
+    try {
+      const ok = on ? await push.subscribe() : (await push.unsubscribe(), true);
+      if (on && !ok) {
+        toast({
+          title: t('therapistNotificationPreferencesCard.pushFailedTitle', 'Push is not on'),
+          description: push.permission === 'denied'
+            ? t('therapistNotificationPreferencesCard.pushBlocked', 'Notifications are blocked for Theralink in your browser settings. Allow them there, then try again.')
+            : t('therapistNotificationPreferencesCard.pushFailed', 'Your browser did not allow it. Please try again.'),
+          variant: 'destructive',
+        });
+      }
+    } finally {
+      setPushBusy(false);
+    }
+  };
 
   const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
 
@@ -88,6 +111,24 @@ export function TherapistNotificationPreferencesCard() {
         {t('therapistNotificationPreferencesCard.subtitle')}
       </p>
       {loadFailed && <LoadFailed onRetry={retry} />}
+      <div className="rounded-[16px] bg-sage-pale/60 px-4 py-3.5">
+        <div className="flex items-start justify-between gap-4">
+          <div className="space-y-0.5">
+            <Label htmlFor="notif-push-device" className="text-sm font-semibold">{t('therapistNotificationPreferencesCard.pushDevice', 'Push on this device')}</Label>
+            <p className="text-xs text-muted-foreground">
+              {!push.isSupported
+                ? t('therapistNotificationPreferencesCard.pushUnsupported', 'This browser cannot show push notifications. On iPhone, add Theralink to your Home Screen first.')
+                : t('therapistNotificationPreferencesCard.pushDeviceDesc', 'Turn on for each phone or computer you use. The switches below choose what comes through.')}
+            </p>
+          </div>
+          <Switch
+            id="notif-push-device"
+            checked={push.isSubscribed}
+            onCheckedChange={togglePush}
+            disabled={!push.isSupported || pushBusy || push.loading}
+          />
+        </div>
+      </div>
       <div className={loadFailed ? 'hidden' : 'space-y-4'}>
         {ROWS.map((row) => (
           <div key={row.key} className="flex items-start justify-between gap-4">

@@ -47,7 +47,8 @@
     "pickedSignup": "From your sign-up",
     "pickedMoments": "From your Moments",
     "pickedReads": "Reads picked for you",
-    "pickedWrote": "You wrote about {{label}} this week"
+    "pickedWrote": "You wrote about {{label}} this week",
+    "nextExercise": "Exercise"
   },
   "list": {
     "recommended": "Recommended for you",

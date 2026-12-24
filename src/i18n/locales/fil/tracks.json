@@ -79,7 +79,8 @@
     "whereToStart": "Saan magsisimula",
     "whereToStartBody": "Magbasa ng isa, pagkatapos ay subukan ang mungkahi nito sa dulo. Ilang minuto lang ang bawat babasahin.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Tingnan ang lahat sa {{area}}"
+    "seeAllArea": "Tingnan ang lahat sa {{area}}",
+    "nextExercise": "Ehersisyo"
   },
   "list": {
     "recommended": "Inirerekomenda para sa iyo",

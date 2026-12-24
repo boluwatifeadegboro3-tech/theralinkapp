@@ -117,6 +117,11 @@
             "time": "5 Min.",
             "title": "Körperkontrolle durchbrechen",
             "description": "Weniger prüfen, vergleichen und verstecken"
+          },
+          "imposter-check": {
+            "title": "Hochstapler-Check",
+            "description": "Das Gefühl, ein Schwindler zu sein, neben die Fakten legen",
+            "time": "5 Min."
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Brief an jemanden, den du vermisst",
             "description": "Sag, was ungesagt blieb. Wird nie abgeschickt.",
             "time": "10 Min."
+          },
+          "money-worry-plan": {
+            "title": "Plan für Geldsorgen",
+            "description": "Aus Geldangst einen klaren nächsten Schritt machen",
+            "time": "6 Min."
+          },
+          "work-conversation": {
+            "title": "Ein schwieriges Gespräch bei der Arbeit planen",
+            "description": "Vorbereiten, was du Vorgesetzten oder Kollegen sagst",
+            "time": "8 Min."
+          },
+          "sleep-diary": {
+            "title": "Schlaftagebuch",
+            "description": "Die letzte Nacht festhalten und dein echtes Muster sehen",
+            "time": "2 Min."
           }
         }
       },

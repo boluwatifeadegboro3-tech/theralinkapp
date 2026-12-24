@@ -2298,7 +2298,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Video seansları için toplantı bağlantıları oluşturun.",
     "connected": "Bağlandı",
-    "loadingConnectionStatus": "Bağlantı durumu yükleniyor…"
+    "loadingConnectionStatus": "Bağlantı durumu yükleniyor…",
+    "videoTitle": "Görüntülü görüşmeler",
+    "videoBody": "Yerleşik. Her seansın, seanstan açılan kendi özel odası var. Bağlanacak bir şey yok."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Bildirim tercihleri",
@@ -2328,7 +2330,13 @@
         "label": "Yeni danışan mesajları",
         "desc": "Aktif bir danışan mesaj gönderdiğinde bana e-posta gönder."
       }
-    }
+    },
+    "pushFailedTitle": "Anlık bildirim açık değil",
+    "pushBlocked": "Theralink bildirimleri tarayıcı ayarlarında engelli. Oradan izin verip tekrar deneyin.",
+    "pushFailed": "Tarayıcınız izin vermedi. Lütfen tekrar deneyin.",
+    "pushDevice": "Bu cihazda anlık bildirim",
+    "pushUnsupported": "Bu tarayıcı anlık bildirim gösteremiyor. iPhone'da önce Theralink'i Ana Ekran'a ekleyin.",
+    "pushDeviceDesc": "Kullandığınız her telefon veya bilgisayarda açın. Aşağıdaki anahtarlar nelerin geleceğini seçer."
   },
   "console": {
     "welcomeBack": "Tekrar hoş geldiniz",
