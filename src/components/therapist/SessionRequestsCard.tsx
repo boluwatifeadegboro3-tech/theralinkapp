@@ -44,6 +44,15 @@ const STATUS_STYLE: Record<Status, string> = {
   expired: 'bg-muted text-muted-foreground border-border',
 };
 
+const STATUS_LABEL: Record<Status, string> = {
+  pending: 'Pending',
+  accepted: 'Accepted',
+  confirmed: 'Confirmed',
+  declined: 'Declined',
+  cancelled: 'Cancelled',
+  expired: 'Expired',
+};
+
 const FILTER_KEYS = ['all', 'connection', 'session', 'received', 'sent', 'pending', 'accepted', 'declined', 'cancelled'] as const;
 type FilterKey = typeof FILTER_KEYS[number];
 
@@ -773,6 +782,7 @@ interface RowProps {
 }
 
 function RequestRow(p: RowProps) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { row } = p;
   const KindIcon = row.kind === 'connection' ? UserPlus : CalendarClock;
@@ -786,7 +796,7 @@ function RequestRow(p: RowProps) {
     : [row.kind === 'connection' ? t('sessionRequestsCard.wantsToWork', 'Wants to work with you') : row.meta, formatDistanceToNow(new Date(row.createdAt), { addSuffix: true })].filter(Boolean).join(' · ');
   const statusLabel = row.status === 'pending' && row.direction === 'sent'
     ? t('sessionRequestsCard.statusWaiting', 'Waiting')
-    : t(`sessionRequestsCard.status.${row.status}`, row.status.charAt(0).toUpperCase() + row.status.slice(1));
+    : say(STATUS_LABEL[row.status] ?? row.status);
 
   return (
     <div className="space-y-3 rounded-3xl border border-card-border bg-card p-4 sm:p-5">

@@ -40,19 +40,25 @@ interface QuestionnaireResponses {
 }
 
 const authSchema = z.object({
-  email: z.string().trim().email('Please enter a valid email address'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
+  email: z.string().trim().email(FORM_ERRORS.email),
+  password: z.string().min(6, FORM_ERRORS.short),
 });
 
+const FORM_ERRORS = {
+  email: 'Please enter a valid email address',
+  short: 'Password must be at least 6 characters',
+  mismatch: "Passwords don't match",
+};
+
 const emailSchema = z.object({
-  email: z.string().trim().email('Please enter a valid email address'),
+  email: z.string().trim().email(FORM_ERRORS.email),
 });
 
 const passwordSchema = z.object({
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-  confirmPassword: z.string().min(6, 'Password must be at least 6 characters'),
+  password: z.string().min(6, FORM_ERRORS.short),
+  confirmPassword: z.string().min(6, FORM_ERRORS.short),
 }).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
+  message: FORM_ERRORS.mismatch,
   path: ["confirmPassword"],
 });
 
@@ -889,7 +895,7 @@ export default function Auth() {
                     required
                   />
                 </div>
-                {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
+                {errors.email && <p className="text-sm text-destructive">{say(errors.email)}</p>}
               </div>
             )}
 
@@ -918,7 +924,7 @@ export default function Auth() {
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                {errors.password && <p className="text-sm text-destructive">{errors.password}</p>}
+                {errors.password && <p className="text-sm text-destructive">{say(errors.password)}</p>}
               </div>
             )}
 
@@ -956,7 +962,7 @@ export default function Auth() {
                     required
                   />
                 </div>
-                {errors.confirmPassword && <p className="text-sm text-destructive">{errors.confirmPassword}</p>}
+                {errors.confirmPassword && <p className="text-sm text-destructive">{say(errors.confirmPassword)}</p>}
               </div>
             )}
 

@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
@@ -27,6 +28,7 @@ interface TriggerEntry {
 
 export function TriggerTracker() {
   const { t } = useTranslation('tools');
+  const say = useSay();
   const EMOTION_OPTIONS = t('triggerTracker.emotionOptions', { returnObjects: true }) as string[];
   const { user } = useAuth();
   const [entries, setEntries] = useState<TriggerEntry[]>([]);
@@ -233,7 +235,7 @@ export function TriggerTracker() {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <SaveAsMomentButton
-                  text={`${entry.situation} (felt ${entry.emotion}, intensity ${entry.intensity}/10)${entry.response?.trim() ? ` — ${entry.response.trim()}` : ''}`}
+                  text={`${say('{{situation}} (felt {{emotion}}, intensity {{intensity}}/10)', { situation: entry.situation, emotion: entry.emotion, intensity: entry.intensity })}${entry.response?.trim() ? ` — ${entry.response.trim()}` : ''}`}
                   iconOnly
                   className="text-muted-foreground hover:text-primary transition-colors"
                 />

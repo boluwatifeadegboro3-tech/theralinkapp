@@ -75,7 +75,7 @@ export function WorryTree() {
     onError: () => notifySaveFailed(),
   });
 
-  const resolution = session.isActionable ? session.actionPlan : session.letGoStrategy && `letting go by: ${session.letGoStrategy}`;
+  const resolution = session.isActionable ? session.actionPlan : session.letGoStrategy && say('letting go by: {{strategy}}', { strategy: session.letGoStrategy });
   const momentText = `${session.worry}${resolution ? ` — ${resolution}` : ''}`;
 
   const handleComplete = () => {

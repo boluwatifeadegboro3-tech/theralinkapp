@@ -12,6 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { generateSuperbillPdf } from '@/lib/generateSuperbillPdf';
+import { pdfT } from '@/lib/pdfWords';
 import { billingProfileRows, type BillingProfile } from '@/lib/billingProfile';
 import { useSay } from '@/i18n/plain';
 
@@ -147,6 +148,7 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
         .maybeSingle(),
       supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle(),
     ]);
+    const pdfText = pdfT(t);
     generateSuperbillPdf({
       therapistName,
       clientName: ((me as { full_name?: string | null } | null)?.full_name || user.email) ?? '',
@@ -158,16 +160,16 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
       diagnosisCode: charge.diagnosis_code,
       paidStatus: statusLabel(charge.paid_status),
       copy: {
-        title: t('billingReceiptsCard.pdf.title'),
-        generatedOn: (date: string) => t('billingReceiptsCard.pdf.generatedOn', { date }),
-        therapist: t('billingReceiptsCard.pdf.therapist'),
-        client: t('billingReceiptsCard.pdf.client'),
-        sessionDate: t('billingReceiptsCard.pdf.sessionDate'),
-        cptCode: t('billingReceiptsCard.pdf.cptCode'),
-        diagnosisCode: t('billingReceiptsCard.pdf.diagnosisCode'),
-        amount: t('billingReceiptsCard.pdf.amount'),
-        paymentStatus: t('billingReceiptsCard.pdf.paymentStatus'),
-        disclaimer: t('billingReceiptsCard.pdf.disclaimer'),
+        title: pdfText('billingReceiptsCard.pdf.title'),
+        generatedOn: (date: string) => pdfText('billingReceiptsCard.pdf.generatedOn', { date }),
+        therapist: pdfText('billingReceiptsCard.pdf.therapist'),
+        client: pdfText('billingReceiptsCard.pdf.client'),
+        sessionDate: pdfText('billingReceiptsCard.pdf.sessionDate'),
+        cptCode: pdfText('billingReceiptsCard.pdf.cptCode'),
+        diagnosisCode: pdfText('billingReceiptsCard.pdf.diagnosisCode'),
+        amount: pdfText('billingReceiptsCard.pdf.amount'),
+        paymentStatus: pdfText('billingReceiptsCard.pdf.paymentStatus'),
+        disclaimer: pdfText('billingReceiptsCard.pdf.disclaimer'),
       },
     });
   };

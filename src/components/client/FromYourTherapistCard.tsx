@@ -115,7 +115,7 @@ export function FromYourTherapistCard() {
               <NotebookPen className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium text-foreground">{item.title}</span>
-                <span className="block text-xs text-muted-foreground">{item.due_date ? `Due ${format(new Date(item.due_date), 'EEE d MMM')}` : say('Set by your therapist')}</span>
+                <span className="block text-xs text-muted-foreground">{item.due_date ? say('Due {{date}}', { date: format(new Date(item.due_date), 'EEE d MMM') }) : say('Set by your therapist')}</span>
               </span>
               {external ? <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" /> : <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
             </>

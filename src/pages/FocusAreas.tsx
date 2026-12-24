@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { SelfHarmHelpNote } from '@/components/onboarding/SelfHarmHelpNote';
@@ -79,6 +80,7 @@ function scheduleRegenerate(language: string, lifeIds: string[], customs: string
 export default function FocusAreas() {
   usePageMeta(PAGE_META.focusAreas);
   const { t, i18n } = useTranslation('dashboard');
+  const say = useSay();
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -340,7 +342,7 @@ export default function FocusAreas() {
                       )}
                     </span>
                     <span className={cn('mt-1.5 block text-[12px] leading-tight', active ? 'font-semibold text-foreground' : 'text-muted-foreground')}>
-                      {t(`focusAreasPage.short.${group.id}`, GROUP_SHORT[group.id] ?? getGroupTitle(t, group.id))}
+                      {GROUP_SHORT[group.id] ? say(GROUP_SHORT[group.id]!) : getGroupTitle(t, group.id)}
                     </span>
                   </button>
                 );

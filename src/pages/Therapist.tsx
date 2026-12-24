@@ -759,7 +759,7 @@ export default function Therapist() {
         toast({
           title: names.length === data.clientIds.length && names.length > 0 && names.length <= 3
             ? t('assignments.sentToNames', { names: names.join(', '), defaultValue: 'Sent to {{names}}' })
-            : t('assignments.sentToCount', { count: data.clientIds.length, defaultValue: data.clientIds.length === 1 ? 'Sent' : 'Sent to {{count}} people' }),
+            : say(data.clientIds.length === 1 ? 'Sent' : 'Sent to {{people}} people', { people: data.clientIds.length }),
           description: t('assignments.sentWhere', 'It shows in their Care plan.'),
         });
         setAssignOpen(false);

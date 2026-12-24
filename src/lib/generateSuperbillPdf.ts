@@ -1,5 +1,7 @@
 
-import { dateLanguage } from '@/lib/dateFormat';interface SuperbillInput {
+import { pdfDateLanguage } from '@/lib/pdfWords';
+
+interface SuperbillInput {
   therapistName: string;
   clientName: string;
   sessionDate: string;
@@ -69,7 +71,7 @@ export async function generateSuperbillPdf(input: SuperbillInput) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(120);
-  doc.text(input.copy.generatedOn(new Date().toLocaleString(dateLanguage())), margin, y);
+  doc.text(input.copy.generatedOn(new Date().toLocaleString(pdfDateLanguage())), margin, y);
   y += 8;
 
   writeHeading(input.copy.therapist);

@@ -147,7 +147,7 @@ export function CreateAssignmentDialog({
     .map((c) => c.profile.nickname || '')
     .filter(Boolean);
   const unnamed = count - selectedNames.length;
-  if (unnamed > 0) selectedNames.push(t('assignments.unnamedPeople', { count: unnamed, defaultValue: unnamed === 1 ? '1 person' : '{{count}} people' }));
+  if (unnamed > 0) selectedNames.push(say(unnamed === 1 ? '1 person' : '{{people}} people', { people: unnamed }));
   const namesText = selectedNames.length <= 2
     ? (selectedNames.length === 2 ? say('{{names}} and {{last}}', { names: selectedNames[0], last: selectedNames[1] }) : selectedNames.join(''))
     : say('{{names}} and {{last}}', { names: selectedNames.slice(0, -1).join(', '), last: selectedNames[selectedNames.length - 1] });

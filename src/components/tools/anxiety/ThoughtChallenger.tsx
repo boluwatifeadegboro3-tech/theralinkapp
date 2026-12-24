@@ -278,7 +278,7 @@ export function ThoughtChallenger() {
             {situation.trim() && automaticThought.trim() && (
               <div className="flex justify-center">
                 <SaveAsMomentButton
-                  text={`${situation.trim()} — thought: "${automaticThought.trim()}"${balancedThought.trim() ? say(' — reframed: "{{balancedThought}}"', { balancedThought: balancedThought.trim() }) : ''}`}
+                  text={`${say('{{situation}} — thought: "{{thought}}"', { situation: situation.trim(), thought: automaticThought.trim() })}${balancedThought.trim() ? say(' — reframed: "{{balancedThought}}"', { balancedThought: balancedThought.trim() }) : ''}`}
                 />
               </div>
             )}

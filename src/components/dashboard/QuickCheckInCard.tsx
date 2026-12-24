@@ -416,7 +416,7 @@ export function QuickCheckInCard() {
               className="mt-5"
               prompt="Want to remember this for your next session?"
               source="check_in"
-              text={`Hard day on ${new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' })}, mood ${todayMood}/10${lowDayTags ? ` (${lowDayTags})` : ''}`}
+              text={`${say('Hard day on {{day}}, mood {{mood}}/10', { day: new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' }), mood: todayMood })}${lowDayTags ? ` (${lowDayTags})` : ''}`}
             />
           )}
         </motion.section>

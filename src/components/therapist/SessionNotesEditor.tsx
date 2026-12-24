@@ -203,7 +203,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
     const wasCrisis = sessionType === 'crisis';
     // Built before any state resets below, so the "flag a concern" draft
     // (if offered) reflects exactly what was just saved.
-    const crisisDraft = [content, themes.length > 0 ? `Themes: ${themes.join(', ')}` : '']
+    const crisisDraft = [content, themes.length > 0 ? say('Themes: {{themes}}', { themes: themes.join(', ') }) : '']
       .filter(Boolean)
       .join('\n\n')
       .trim();

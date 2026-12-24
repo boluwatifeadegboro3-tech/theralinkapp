@@ -64,6 +64,15 @@ const CONTENT: Record<string, Fields> = {
   'src/pages/ClinicalEvidence.tsx': { fields: ['title', 'body', 'measures', 'why'] },
   'src/pages/MentalHealthApp.tsx': { fields: ['title', 'body'], consts: ['LIMITS'] },
   'src/pages/tools/ColdReset.tsx': { fields: ['label', 'detail'] },
+  'src/components/toolkit/SkillsPanel.tsx': { fields: ['label'] },
+  'src/components/support/TheraModePicker.tsx': { consts: ['CHOSEN'] },
+  'src/components/therapist/SessionRequestsCard.tsx': { consts: ['STATUS_LABEL'] },
+  'src/components/tools/psychoeducation/CognitiveDistortionsGuide.tsx': { fields: ['name', 'example', 'fix'] },
+  'src/config/libraryThemes.ts': { fields: ['title'] },
+  'src/pages/FocusAreas.tsx': { consts: ['GROUP_SHORT'] },
+  'src/pages/Assessment.tsx': { fields: ['title', 'name'] },
+  'src/pages/Auth.tsx': { consts: ['FORM_ERRORS'] },
+  'src/pages/ResetPassword.tsx': { consts: ['FORM_ERRORS'] },
   'src/pages/Growth.tsx': { fields: ['text', 'explain'], consts: ['KIND_LABEL'] },
 };
 for (const file of readdirSync('src/components/tools/new-exercises').filter((f) => f.endsWith('.tsx'))) {
@@ -103,7 +112,7 @@ export function collectPlainTexts(): string[] {
     const visit = (node: ts.Node) => {
       if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
         const name = node.expression.text;
-        if (name === 'say') choicesIn(node.arguments[0]);
+        if (name === 'say' || name === 'print') choicesIn(node.arguments[0]);
         if (name === 'usePageMeta' && node.arguments[0] && ts.isObjectLiteralExpression(node.arguments[0])) {
           for (const prop of node.arguments[0].properties) if (ts.isPropertyAssignment(prop)) choicesIn(prop.initializer);
         }

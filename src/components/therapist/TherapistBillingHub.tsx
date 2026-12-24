@@ -19,7 +19,8 @@ import { useToast } from '@/hooks/use-toast';
 import type { Database } from '@/integrations/supabase/types';
 import { readFunctionError } from '@/lib/functionError';
 import { dateLanguage } from '@/lib/dateFormat';
-import { useSay } from '@/i18n/plain';
+import { inEnglish, useSay } from '@/i18n/plain';
+import { pdfSay } from '@/lib/pdfWords';
 
 type Charge = Pick<Database['public']['Tables']['session_charges']['Row'], 'id' | 'client_id' | 'session_date' | 'amount' | 'currency' | 'paid_status' | 'cpt_code' | 'diagnosis_code' | 'paid_via' | 'paid_at' | 'stripe_checkout_session_id'>;
 
@@ -105,24 +106,25 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
   const download = async (charge: Charge | null) => {
     setDownloading(charge?.id ?? 'sample');
     try {
+      const print = pdfSay(say, inEnglish);
       await generateSuperbillPdf({
-        therapistName: billing?.practice_name || say('Practitioner name not provided'),
-        clientName: charge ? clientNameOf(charge) || say('Client name not provided') : say('Example client — not a real session'),
+        therapistName: billing?.practice_name || print('Practitioner name not provided'),
+        clientName: charge ? clientNameOf(charge) || print('Client name not provided') : print('Example client — not a real session'),
         sessionDate: charge?.session_date || new Date().toISOString().slice(0, 10),
         amount: charge?.amount ?? 0,
         currency: charge?.currency || 'gbp',
         cptCode: charge?.cpt_code ?? null,
         diagnosisCode: charge?.diagnosis_code ?? null,
-        paidStatus: charge?.paid_status || say('Example only — not proof of payment'),
+        paidStatus: charge?.paid_status || print('Example only — not proof of payment'),
         practitionerRows: rows,
         copy: {
-          title: charge ? say('Theralink superbill / session receipt') : 'SAMPLE SUPERBILL — NOT FOR CLAIMS',
-          generatedOn: date => say('Prepared {{date}}', { date }),
-          therapist: 'Practitioner', client: 'Client', sessionDate: 'Session date',
-          cptCode: 'Procedure (CPT)', diagnosisCode: 'Diagnosis (ICD)', amount: 'Session fee', paymentStatus: 'Payment status',
+          title: charge ? print('Theralink superbill / session receipt') : print('SAMPLE SUPERBILL — NOT FOR CLAIMS'),
+          generatedOn: date => print('Prepared {{date}}', { date }),
+          therapist: print('Practitioner'), client: print('Client'), sessionDate: print('Session date'),
+          cptCode: print('Procedure (CPT)'), diagnosisCode: print('Diagnosis (ICD)'), amount: print('Session fee'), paymentStatus: print('Payment status'),
           disclaimer: charge
-            ? say('This document records the session charge and its payment status. It is not an insurance claim or a guarantee of reimbursement. The practitioner supplies applicable clinical codes; contact your insurer about eligibility and required information.')
-            : say('Sample only. No therapy, diagnosis or payment is recorded by this example. Do not submit it to an insurer.'),
+            ? print('This document records the session charge and its payment status. It is not an insurance claim or a guarantee of reimbursement. The practitioner supplies applicable clinical codes; contact your insurer about eligibility and required information.')
+            : print('Sample only. No therapy, diagnosis or payment is recorded by this example. Do not submit it to an insurer.'),
         },
       });
     } catch { toast({ title: say("Couldn't download the superbill"), description: say('Please try again.'), variant: 'destructive' }); }
@@ -226,7 +228,7 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
                       <button type="button" onClick={() => setReceiptFor(item.id)} className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
                         <span className="min-w-0">
                           <span className="block truncate text-[15px] font-semibold">{clientNameOf(item) || say('Client')}</span>
-                          <span className="block text-[12.5px] text-muted-foreground">{niceDate(item.session_date)}{item.paid_via ? ` · ${item.paid_via === 'card' ? 'card' : say('recorded by you')}` : ''}</span>
+                          <span className="block text-[12.5px] text-muted-foreground">{niceDate(item.session_date)}{item.paid_via ? ` · ${item.paid_via === 'card' ? say('card') : say('recorded by you')}` : ''}</span>
                         </span>
                         <span className="flex shrink-0 items-center gap-2">
                           <span className="text-right">

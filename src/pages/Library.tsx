@@ -623,7 +623,7 @@ export default function Library() {
                 if (!areas.length) return null;
                 return (
                   <section key={theme.title} aria-labelledby={themeHeadingId(theme.title)}>
-                    <h2 id={themeHeadingId(theme.title)} className="mb-3 font-display text-xl text-foreground">{t(`libraryPage.themes.${theme.title}`, theme.title)}</h2>
+                    <h2 id={themeHeadingId(theme.title)} className="mb-3 font-display text-xl text-foreground">{say(theme.title)}</h2>
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                       {areas.map((area) => (
                         <button key={area.id} type="button" onClick={() => setParams({ area: area.id })} aria-label={say(area.title)} className="on-photo relative h-28 overflow-hidden rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">

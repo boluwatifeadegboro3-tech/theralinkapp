@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useReading } from '@/hooks/useReading';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -45,6 +46,7 @@ const imageFor = (category: string, index: number) => {
 export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }: { initialSearch?: string; openSkillId?: string | null; onOpened?: () => void } = {}) {
   const { read } = useReading();
   const { t, i18n } = useTranslation('skills');
+  const say = useSay();
   const { user } = useAuth();
   const { skills, isLoading, logPractice, getSkillPracticeCount } = useSkillPractice();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
@@ -150,7 +152,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
           if (list.length === 0) return null;
           return (
             <section key={group.id} aria-labelledby={`skills-${group.id}`}>
-              <h3 id={`skills-${group.id}`} className="font-display text-[22px] leading-tight text-foreground">{t(`skillsPanel.groups.${group.id}`, group.label)}</h3>
+              <h3 id={`skills-${group.id}`} className="font-display text-[22px] leading-tight text-foreground">{say(group.label)}</h3>
               <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
                 {list.map((skill, i) => tile(skill, i))}
               </div>

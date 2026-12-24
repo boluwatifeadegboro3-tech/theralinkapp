@@ -1152,7 +1152,7 @@ export default function CheckInFlow() {
                   className="mt-6"
                   prompt={t('checkInFlow.bringToSession', 'Want to remember this for your next session?')}
                   source="check_in"
-                  text={`Hard day on ${new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' })}, feeling ${wellbeing}/10`}
+                  text={say('Hard day on {{day}}, feeling {{score}}/10', { day: new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' }), score: wellbeing })}
                 />
               )}
             </motion.div>

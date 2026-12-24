@@ -12,7 +12,7 @@ const DISTORTIONS = [
   { name: 'Mind reading', example: '"They think I\'m boring and weird."', fix: 'You can\'t read minds. Check the evidence.' },
   { name: 'Fortune telling', example: '"This will definitely go wrong."', fix: 'Predictions aren\'t facts. What\'s happened in similar situations before?' },
   { name: 'Emotional reasoning', example: '"I feel anxious, so something must be dangerous."', fix: 'Feelings aren\'t facts. Anxiety can fire without real danger.' },
-  { name: 'Should statements', example: '"I should be over this by now."', fix: 'Replace "should" with "I\'d like to". it\'s gentler and more realistic.' },
+  { name: 'Should statements', example: '"I should be over this by now."', fix: 'Replace "should" with "I\'d like to". It\'s gentler and more realistic.' },
   { name: 'Labelling', example: '"I\'m such an idiot."', fix: 'Describe the behaviour, not the person: "I made a mistake."' },
   { name: 'Discounting the positive', example: '"That compliment doesn\'t count; they were just being nice."', fix: 'Would you dismiss a friend\'s achievement the same way?' },
   { name: 'Personalisation', example: '"My friend cancelled, so it must be because of me."', fix: 'Consider all possible explanations, not just self-blame.' },
@@ -46,7 +46,7 @@ export function CognitiveDistortionsGuide() {
               className="w-full text-left border border-border/50 rounded-lg p-3 hover:border-primary/30 transition-all"
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold text-foreground">{i + 1}. {d.name}</p>
+                <p className="text-sm font-semibold text-foreground">{i + 1}. {say(d.name)}</p>
                 {expandedIndex === i ? (
                   <ChevronUp className="h-4 w-4 text-muted-foreground shrink-0" />
                 ) : (
@@ -56,11 +56,11 @@ export function CognitiveDistortionsGuide() {
               {expandedIndex === i && (
                 <div className="mt-2 space-y-2">
                   <div className="bg-muted/50 rounded-md p-2">
-                    <p className="text-xs text-muted-foreground italic">{d.example}</p>
+                    <p className="text-xs text-muted-foreground italic">{say(d.example)}</p>
                   </div>
                   <div className="flex items-start gap-1.5">
                     <Lightbulb className="h-3.5 w-3.5 text-primary mt-0.5 shrink-0" />
-                    <p className="text-xs text-foreground">{d.fix}</p>
+                    <p className="text-xs text-foreground">{say(d.fix)}</p>
                   </div>
                 </div>
               )}

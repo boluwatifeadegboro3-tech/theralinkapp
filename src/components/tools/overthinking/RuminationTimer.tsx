@@ -162,7 +162,7 @@ export function RuminationTimer() {
           </div>
 
           <div className="flex justify-center">
-            <SaveAsMomentButton text={`Worry time: ${worryTopic.trim()}${reflection.trim() ? ` — ${reflection.trim()}` : ''}`} />
+            <SaveAsMomentButton text={`${say('Worry time: {{worry}}', { worry: worryTopic.trim() })}${reflection.trim() ? ` — ${reflection.trim()}` : ''}`} />
           </div>
           <ToolkitMomentSuggestionLink toolType="rumination_timer" />
         </CardContent>
