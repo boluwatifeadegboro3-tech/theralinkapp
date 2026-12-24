@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "Предложенные темы",
-    "anxiety": "Я беспокоюсь о предстоящей ситуации",
     "moodPatterns": "Помогите мне понять мои шаблоны настроения",
     "groundingTechniques": "Какие существуют техники заземления?",
     "stressManagement": "Как мне лучше управлять стрессом?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Новый чат",
     "historyLabel": "История",
-    "notCrisisNote": "Thera не является кризисной службой.",
     "getHelpLink": "Получить помощь сейчас",
     "pausedMoment": "Ваше место в «{{title}}» сохранено",
     "backToMoment": "Вернуться",

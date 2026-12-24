@@ -2329,7 +2329,6 @@
     "dayOf": "Hari {{day}} daripada {{total}}",
     "cooldown": {
       "dayComplete": "Hari {{day}} selesai ✓",
-      "comeBackTomorrow": "Kembali esok untuk Hari {{day}}. Setiap hari dibuka 24 jam selepas melengkapkan hari sebelumnya.",
       "backToDashboard": "Kembali ke Papan Pemuka"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "Kit Alat",
     "intro": "Semua yang praktikal di satu tempat, disusun mengikut bila anda memerlukannya.",
     "finder": {
-      "heading": "Beritahu kami secara ringkas apa yang anda sedang lalui",
-      "placeholder": "Satu atau dua ayat sudah memadai, cth. fikiran berlumba sebelum tidur, atau gerun untuk pergi kerja esok",
-      "emptyText": "Belum ada yang sepadan dengan perkataan tersebut. Cuba terangkan perasaan itu sendiri, seperti terbeban, marah atau tidak dapat tidur.",
       "openLabel": "Mula"
     },
     "sectionsAriaLabel": "Bahagian kit alat",
@@ -2417,9 +2413,7 @@
       "skills": "Kemahiran"
     },
     "exercisesHeading": "Latihan",
-    "exercisesIntro": "Latihan sekali guna untuk detik yang sukar sekarang. Anda membuka satu, melakukannya, dan merasai perbezaannya dalam beberapa minit.",
     "skillsHeading": "Kemahiran",
-    "skillsIntro": "Perkara yang anda amalkan lebih daripada sekali. Ia memerlukan pengulangan dan bukannya sekali cuba, dan ia menjadi lebih mudah setiap kali anda kembali.",
     "mainAriaLabel": "Kit Alat",
     "skillMeta": "{{duration}} min · amalkan semula",
     "titlePlain": "Kit Alat",

@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "Temas Sugeridos",
-    "anxiety": "Me siento ansioso/a",
     "stress": "Estoy estresado/a por el trabajo",
     "sleep": "No puedo dormir bien",
     "mood": "Mi ánimo ha estado bajo",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Nuevo chat",
     "historyLabel": "Historial",
-    "notCrisisNote": "Thera no es un servicio de crisis.",
     "getHelpLink": "Obtener ayuda ahora",
     "pausedMoment": "Tu sitio en {{title}} está guardado",
     "backToMoment": "Volver",

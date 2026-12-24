@@ -2329,7 +2329,6 @@
     "dayOf": "Dag {{day}} av {{total}}",
     "cooldown": {
       "dayComplete": "Dag {{day}} fullført ✓",
-      "comeBackTomorrow": "Kom tilbake i morgen for dag {{day}}. Hver dag låses opp 24 timer etter at den forrige er fullført.",
       "backToDashboard": "Tilbake til oversikten"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "Verktøykasse",
     "intro": "Alt det praktiske på ett sted, sortert etter når du trenger det.",
     "finder": {
-      "heading": "Fortell oss kort hva du går gjennom",
-      "placeholder": "En eller to setninger er nok, f.eks. raske tanker før søvn, eller gruer meg til jobben i morgen",
-      "emptyText": "Ingenting matchet disse ordene ennå. Prøv å beskrive følelsen selv, som overveldet, sint eller kan ikke sove.",
       "openLabel": "Start"
     },
     "sectionsAriaLabel": "Verktøykasseseksjoner",
@@ -2417,9 +2413,7 @@
       "skills": "Ferdigheter"
     },
     "exercisesHeading": "Øvelser",
-    "exercisesIntro": "Engangsøvelser for et øyeblikk som er vanskelig akkurat nå. Du åpner en, gjør den, og føler forskjellen på noen minutter.",
     "skillsHeading": "Ferdigheter",
-    "skillsIntro": "Ting du øver på mer enn én gang. De krever repetisjon i stedet for ett enkelt forsøk, og de blir lettere hver gang du kommer tilbake.",
     "mainAriaLabel": "Verktøykasse",
     "skillMeta": "{{duration}} min · øv på nytt",
     "titlePlain": "Verktøykasse",

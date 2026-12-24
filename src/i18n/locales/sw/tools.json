@@ -2329,7 +2329,6 @@
     "dayOf": "Siku {{day}} ya {{total}}",
     "cooldown": {
       "dayComplete": "Siku {{day}} imekamilika ✓",
-      "comeBackTomorrow": "Rudi kesho kwa Siku {{day}}. Kila siku inafunguka baada ya masaa 24 ya kukamilisha iliyotangulia.",
       "backToDashboard": "Rudi kwa Dashibodi"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "Zana",
     "intro": "Kila kitu cha vitendo mahali pamoja, kimepangwa kulingana na wakati unapokihitaji.",
     "finder": {
-      "heading": "Tuambie kwa ufupi unachopitia",
-      "placeholder": "Sentensi moja au mbili zinatosha, mfano mawazo yanayokimbia kabla ya kulala, au kuogopa kazi kesho",
-      "emptyText": "Hakuna kilicholingana na maneno hayo bado. Jaribu kuelezea hisia yenyewe, kama kuzidiwa, hasira au kutoweza kulala.",
       "openLabel": "Anza"
     },
     "sectionsAriaLabel": "Sehemu za zana",
@@ -2417,9 +2413,7 @@
       "skills": "Ujuzi"
     },
     "exercisesHeading": "Mazoezi",
-    "exercisesIntro": "Mazoezi ya mara moja kwa wakati mgumu sasa hivi. Unafungua moja, unalifanya, na unahisi tofauti ndani ya dakika chache.",
     "skillsHeading": "Ujuzi",
-    "skillsIntro": "Mambo unayoyafanyia mazoezi zaidi ya mara moja. Yanahitaji kurudia badala ya mara moja, na yanakuwa rahisi zaidi kila wakati unaporudi.",
     "mainAriaLabel": "Zana",
     "skillMeta": "dakika {{duration}} · fanya mazoezi tena",
     "titlePlain": "Zana",

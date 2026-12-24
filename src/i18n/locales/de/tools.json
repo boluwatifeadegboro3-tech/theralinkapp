@@ -2242,7 +2242,6 @@
     "dayOf": "Tag {{day}} von {{total}}",
     "cooldown": {
       "dayComplete": "Tag {{day}} abgeschlossen ✓",
-      "comeBackTomorrow": "Kommen Sie morgen für Tag {{day}} wieder. Jeder Tag schaltet sich 24 Stunden nach Abschluss des vorherigen frei.",
       "backToDashboard": "Zurück zum Dashboard"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "Werkzeugkasten",
     "intro": "Alles Praktische an einem Ort, sortiert danach, wann du es brauchst.",
     "finder": {
-      "heading": "Sagen Sie uns, was Sie gerade durchmachen",
-      "placeholder": "Zum Beispiel: Ich kann nicht aufhören, an die Arbeit zu denken",
-      "emptyText": "Zu diesen Worten passt noch nichts. Versuchen Sie, das Gefühl selbst zu beschreiben, etwa überfordert, wütend oder schlaflos.",
       "openLabel": "Starten"
     },
     "sectionsAriaLabel": "Werkzeugkasten-Bereiche",
@@ -2330,9 +2326,7 @@
       "skills": "Fähigkeiten"
     },
     "exercisesHeading": "Übungen",
-    "exercisesIntro": "Einmalige Übungen für einen Moment, der gerade schwer ist. Sie öffnen eine, machen sie, und spüren den Unterschied in wenigen Minuten.",
     "skillsHeading": "Fähigkeiten",
-    "skillsIntro": "Dinge, die Sie mehr als einmal üben. Sie brauchen Wiederholung statt eines einzelnen Versuchs und werden jedes Mal leichter, wenn Sie zurückkehren.",
     "mainAriaLabel": "Werkzeugkasten",
     "skillMeta": "{{duration}} Min. · erneut üben",
     "titlePlain": "Toolkit",

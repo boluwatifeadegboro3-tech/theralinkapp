@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "مواضيع مقترحة",
-    "anxiety": "أشعر بالقلق",
     "stress": "أنا متوتر من العمل",
     "sleep": "لا أستطيع النوم جيداً",
     "mood": "مزاجي منخفض",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "محادثة جديدة",
     "historyLabel": "السجل",
-    "notCrisisNote": "ثيرا ليست خدمة للأزمات.",
     "getHelpLink": "احصل على المساعدة الآن",
     "pausedMoment": "مكانك في {{title}} محفوظ",
     "backToMoment": "العودة",

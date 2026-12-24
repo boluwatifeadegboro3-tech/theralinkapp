@@ -41,7 +41,7 @@
     "description": "اپنا اکاؤنٹ اور ترجیحات کا انتظام کریں۔",
     "email": "ای میل",
     "nickname": "عرفیت",
-    "nicknameLabel": "عرفیت (ایچھک)",
+    "nicknameLabel": "عرفیت (اختیاری)",
     "nicknamePlaceholder": "ہمیں آپ کو کیسے سلام کرنا چاہیے؟",
     "memberSince": "{{date}} سے رکن",
     "unknownDate": "نامعلوم",

@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "Запропоновані теми",
-    "anxiety": "Я хвилююся через майбутню ситуацію",
     "moodPatterns": "Допоможи мені зрозуміти патерни мого настрою",
     "groundingTechniques": "Які є техніки заземлення?",
     "stressManagement": "Як я можу краще керувати стресом?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Нова розмова",
     "historyLabel": "Історія",
-    "notCrisisNote": "Thera не є кризовою службою.",
     "getHelpLink": "Отримати допомогу зараз",
     "pausedMoment": "Ваше місце в «{{title}}» збережено",
     "backToMoment": "Повернутися",

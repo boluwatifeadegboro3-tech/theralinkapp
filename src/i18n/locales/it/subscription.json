@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium Annuale"
   },
   "features": {
-    "basicCheckins": "3 check-in Thera al giorno",
     "basicGrounding": "Strumenti base di radicamento e respirazione",
     "breathPacing": "Esercizi di respirazione cadenzata",
     "readOnlyContent": "Libreria di risorse per la salute mentale",
@@ -18,12 +17,10 @@
     "contextAware": "Risposte contestuali che imparano da te",
     "nightMode": "Supporto notturno. sempre presente quando è più difficile",
     "humanCoaching": "Accesso a coaching umano 1-a-1",
-    "prioritySupport": "Supporto prioritario e accesso anticipato a nuove funzionalità",
     "fourMonthsFree": "4 mesi gratuiti. miglior valore"
   },
   "upgrade": {
     "title": "Passa a Premium",
-    "subtitle": "Sblocca il tuo kit completo per il benessere mentale",
     "monthly": "Mensile",
     "yearly": "Annuale",
     "save": "Risparmia {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Limite di utilizzo raggiunto",
-    "aiMessages": "Hai utilizzato i tuoi check-in Thera per oggi",
     "spiral": "Hai raggiunto il tuo limite giornaliero di Interruzione Spirale",
     "calmNow": "Hai raggiunto il tuo limite giornaliero di Calm-Now",
     "upgradePrompt": "Passa a Premium per accesso illimitato"

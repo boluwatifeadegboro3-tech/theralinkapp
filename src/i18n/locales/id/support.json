@@ -56,7 +56,6 @@
   },
   "suggestions": {
     "title": "Topik yang Disarankan",
-    "anxiety": "Saya merasa cemas tentang situasi mendatang",
     "moodPatterns": "Bantu saya memahami pola suasana hati saya",
     "groundingTechniques": "Apa saja teknik dasar?",
     "stressManagement": "Bagaimana cara mengelola stres dengan lebih baik?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Obrolan baru",
     "historyLabel": "Riwayat",
-    "notCrisisNote": "Thera bukan layanan krisis.",
     "getHelpLink": "Dapatkan bantuan sekarang",
     "pausedMoment": "Posisi Anda di {{title}} tersimpan",
     "backToMoment": "Kembali",

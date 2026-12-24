@@ -73,7 +73,6 @@
   },
   "suggestions": {
     "title": "Mga Iminumungkahing Paksa",
-    "anxiety": "Balisa ako tungkol sa isang paparating na sitwasyon",
     "moodPatterns": "Tulungan akong maunawaan ang mga pattern ng aking mood",
     "groundingTechniques": "Ano ang ilang grounding technique?",
     "stressManagement": "Paano ko mas mahaharap ang stress?",
@@ -283,7 +282,6 @@
       "notMonitored": "Walang sinuman sa Theralink ang nagbabantay sa usapang ito, at walang tatawag sa iyo. Makipag-ugnayan sa isa sa mga ito ngayon. Mga tao silang makakatulong.",
       "therapistNote": "Kung magpapatuloy ka, makakatanggap ang therapist mo ng maikling tala na maaaring nahihirapan ka. Maaaring abutin ng ilang oras o araw bago nila ito makita."
     },
-    "notCrisisNote": "Hindi serbisyo para sa krisis si Thera.",
     "getHelpLink": "Humingi ng tulong ngayon",
     "pausedMoment": "Naka-save kung nasaan ka sa {{title}}",
     "backToMoment": "Bumalik",

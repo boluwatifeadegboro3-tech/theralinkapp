@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium vuosittainen"
   },
   "features": {
-    "basicCheckins": "3 Thera-tilannekatsausta päivässä",
     "basicGrounding": "Keskeiset maadoitus- ja hengitystyökalut",
     "breathPacing": "Hengitysrytmiharjoitukset",
     "readOnlyContent": "Mielenterveyden resurssikirjasto",
@@ -18,12 +17,10 @@
     "contextAware": "Kontekstitietoiset vastaukset, jotka oppivat sinusta",
     "nightMode": "Yöaikainen tuki. aina läsnä, kun se on vaikeinta",
     "humanCoaching": "Henkilökohtainen ihmisvalmennus",
-    "prioritySupport": "Ensisijainen tuki ja aikainen pääsy uusiin ominaisuuksiin",
     "fourMonthsFree": "4 kuukautta ilmaiseksi. parhaalla hinta-laatusuhteella"
   },
   "upgrade": {
     "title": "Päivitä Premiumiin",
-    "subtitle": "Avaa koko mielen hyvinvoinnin työkalupakkisi",
     "monthly": "Kuukausittainen",
     "yearly": "Vuosittainen",
     "save": "Säästä {{percent}} %",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Käyttörajoitus saavutettu",
-    "aiMessages": "Olet käyttänyt tämän päivän Thera-tilannekatsauksesi",
     "spiral": "Olet saavuttanut päivittäisen kierrekatkaisurajasi",
     "calmNow": "Olet saavuttanut päivittäisen Rauhoitu nyt -rajasi",
     "upgradePrompt": "Päivitä saadaksesi rajoittamattoman käytön"

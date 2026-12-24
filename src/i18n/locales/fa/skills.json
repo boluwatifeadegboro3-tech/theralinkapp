@@ -28,7 +28,6 @@
     "resume": "ادامه",
     "complete": "تکمیل",
     "skip": "رد شدن",
-    "instructions": "دستورالعمل گام‌به‌گام",
     "listenAloud": "خواندن با صدای بلند",
     "stopAudio": "توقف صدا",
     "beginPractice": "آماده‌ام. تمرین را شروع کن",
@@ -61,7 +60,7 @@
   },
   "categories": {
     "breathing": "تنفس",
-    "grounding": "زمین‌گیری",
+    "grounding": "اتصال به زمین",
     "mindfulness": "ذهن‌آگاهی",
     "relaxation": "آرام‌سازی",
     "cognitive": "شناختی",
@@ -88,7 +87,7 @@
     "categories": {
       "all": "همه",
       "breathing": "تنفس",
-      "grounding": "زمین‌گیری",
+      "grounding": "اتصال به زمین",
       "cognitive": "تفکر",
       "behavioral": "انجام دادن",
       "emotional": "هیجانات",

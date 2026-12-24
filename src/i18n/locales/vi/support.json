@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "Chủ đề gợi ý",
-    "anxiety": "Tôi đang lo lắng về một tình huống sắp tới",
     "moodPatterns": "Giúp tôi hiểu các mẫu tâm trạng của mình",
     "groundingTechniques": "Có kỹ thuật giữ vững tinh thần nào không?",
     "stressManagement": "Làm sao để tôi quản lý căng thẳng tốt hơn?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Cuộc trò chuyện mới",
     "historyLabel": "Lịch sử",
-    "notCrisisNote": "Thera không phải là dịch vụ khủng hoảng.",
     "getHelpLink": "Nhận trợ giúp ngay",
     "pausedMoment": "Vị trí của bạn trong {{title}} đã được lưu",
     "backToMoment": "Quay lại",

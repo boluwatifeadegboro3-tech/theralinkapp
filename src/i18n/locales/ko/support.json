@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "추천 주제",
-    "anxiety": "다가오는 상황 때문에 불안해요",
     "moodPatterns": "내 기분 패턴을 이해하도록 도와주세요",
     "groundingTechniques": "어떤 안정화 기법이 있나요?",
     "stressManagement": "스트레스를 더 잘 관리하려면 어떻게 해야 하나요?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "새 채팅",
     "historyLabel": "기록",
-    "notCrisisNote": "Thera는 위기 대응 서비스가 아닙니다.",
     "getHelpLink": "지금 도움 받기",
     "pausedMoment": "{{title}}의 진행 위치가 저장되었어요",
     "backToMoment": "돌아가기",

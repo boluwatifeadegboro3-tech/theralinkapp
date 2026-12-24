@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "Sujets Suggérés",
-    "anxiety": "Je me sens anxieux/anxieuse",
     "stress": "Je suis stressé(e) par le travail",
     "sleep": "Je n'arrive pas à bien dormir",
     "mood": "Mon humeur est basse",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Nouveau chat",
     "historyLabel": "Historique",
-    "notCrisisNote": "Thera n'est pas un service d'urgence.",
     "getHelpLink": "Obtenir de l'aide maintenant",
     "pausedMoment": "Votre place dans {{title}} est gardée",
     "backToMoment": "Retourner",

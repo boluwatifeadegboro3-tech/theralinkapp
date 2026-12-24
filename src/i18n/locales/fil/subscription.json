@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium Taunan"
   },
   "features": {
-    "basicCheckins": "3 Thera check-in bawat araw",
     "basicGrounding": "Mga pangunahing tool sa grounding at paghinga",
     "breathPacing": "Mga ehersisyo sa bilis ng paghinga",
     "readOnlyContent": "Library ng mga resource sa mental health",
@@ -18,12 +17,10 @@
     "contextAware": "Mga sagot na may kamalayan sa konteksto at natututo mula sa iyo",
     "nightMode": "Suporta sa gabi. Laging nariyan kapag pinakamahirap",
     "humanCoaching": "Access sa 1-on-1 na human coaching",
-    "prioritySupport": "Priority support at maagang access sa mga bagong feature",
     "fourMonthsFree": "4 na buwang libre. Pinakasulit"
   },
   "upgrade": {
     "title": "Mag-upgrade sa Premium",
-    "subtitle": "I-unlock ang iyong buong toolkit para sa mental wellness",
     "monthly": "Buwanan",
     "yearly": "Taunan",
     "save": "Makatipid ng {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Naabot na ang Limitasyon sa Paggamit",
-    "aiMessages": "Nagamit mo na ang iyong mga Thera check-in para sa araw na ito",
     "spiral": "Naabot mo na ang iyong pang-araw-araw na limitasyon sa Spiral Interruption",
     "calmNow": "Naabot mo na ang iyong pang-araw-araw na limitasyon sa Calm-Now",
     "upgradePrompt": "Mag-upgrade para sa walang limitasyong access"

@@ -4,10 +4,7 @@
     "osTagline": "Hệ điều hành cho chăm sóc sức khỏe tâm thần hiện đại",
     "toggleTherapist": "Tôi là nhà trị liệu",
     "toggleClient": "Tôi là khách hàng",
-    "headline": "Hệ điều hành cho chăm sóc sức khỏe tâm thần hiện đại",
     "subheadline": "Giảm bớt việc giấy tờ, quản lý danh sách khách hàng, hỗ trợ khách hàng giữa các buổi trị liệu và phát triển hoạt động hành nghề của bạn. Tất cả trong một nền tảng.",
-    "cta": "Bắt đầu sử dụng Theralink",
-    "loginCta": "Đăng nhập",
     "trustLine": "Được xây dựng dựa trên phản hồi của các nhà trị liệu."
   },
   "heroCards": {
@@ -33,8 +30,6 @@
     }
   },
   "problem": {
-    "title": "Trị liệu không dừng lại khi buổi trị liệu kết thúc.",
-    "subtitle": "Hầu hết các thách thức trị liệu xảy ra giữa các buổi:",
     "painPoints": {
       "regulation": "Khách hàng gặp khó khăn trong việc điều hòa cảm xúc",
       "insights": "Những nhận thức quan trọng bị quên lãng giữa các buổi",
@@ -62,11 +57,9 @@
     }
   },
   "howItWorks": {
-    "title": "Cách nhà trị liệu sử dụng Theralink",
     "steps": {
       "invite": {
-        "title": "Mời khách hàng",
-        "description": "Nhà trị liệu chọn những khách hàng phù hợp có thể hưởng lợi từ hỗ trợ giữa các buổi trị liệu."
+        "title": "Mời khách hàng"
       },
       "engage": {
         "title": "Khách hàng gắn kết giữa các buổi trị liệu",
@@ -79,7 +72,6 @@
     }
   },
   "benefits": {
-    "title": "Được xây dựng để hỗ trợ công việc lâm sàng của bạn",
     "subtitle": "Theralink giúp nhà trị liệu:",
     "items": [
       "Cải thiện sự gắn kết của khách hàng giữa các buổi trị liệu",
@@ -104,9 +96,6 @@
     "quotesHeading": "Những người dùng thử sớm nói gì"
   },
   "finalCta": {
-    "title": "Làm cho trị liệu hiệu quả hơn giữa các buổi.",
-    "subtitle": "Theralink được xây dựng để giúp nhà trị liệu mở rộng tác động của mình ra ngoài phòng trị liệu.",
-    "button": "Bắt đầu với Theralink",
     "secondary": "Khám phá công cụ dành cho nhà trị liệu",
     "trustLine": "Dành cho nhà trị liệu đang hỗ trợ sự thay đổi thực sự."
   },
@@ -536,7 +525,6 @@
     "navGetStarted": "Bắt đầu",
     "eyebrow": "Dành cho tổ chức",
     "heading": "Hỗ trợ sức khỏe tinh thần có cấu trúc cho toàn bộ cộng đồng của bạn.",
-    "subheading": "Theralink giúp các trường đại học và doanh nghiệp cung cấp hỗ trợ sức khỏe tâm thần liên tục, dễ tiếp cận, kết nối với dịch vụ chăm sóc chuyên nghiệp khi cần thiết.",
     "ctaPrimary": "Thiết lập tổ chức của bạn",
     "ctaSecondary": "Trò chuyện với chúng tôi",
     "audiences": {

@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium Anual"
   },
   "features": {
-    "basicCheckins": "1 consulta IA/día",
     "basicGrounding": "Ejercicios básicos de anclaje",
     "breathPacing": "Ritmo de respiración",
     "readOnlyContent": "Contenido de apoyo de solo lectura",
@@ -18,7 +17,6 @@
     "contextAware": "Respuestas conscientes del contexto",
     "nightMode": "Modo nocturno",
     "humanCoaching": "Acceso a coaching humano",
-    "prioritySupport": "Soporte Prioritario",
     "fourMonthsFree": "4 meses gratis"
   },
   "trial": {
@@ -30,7 +28,6 @@
   },
   "upgrade": {
     "title": "Actualizar a Premium",
-    "subtitle": "Desbloquea todas las funciones",
     "monthly": "Mensual",
     "yearly": "Anual",
     "save": "Ahorra {{percent}}%",
@@ -48,7 +45,6 @@
   },
   "limit": {
     "title": "Límite de Uso Alcanzado",
-    "aiMessages": "Has usado tu consulta IA de hoy",
     "spiral": "Has alcanzado el límite diario de interrupción de espiral",
     "calmNow": "Has alcanzado el límite diario de Calma-Ahora",
     "upgradePrompt": "Actualiza para acceso ilimitado"

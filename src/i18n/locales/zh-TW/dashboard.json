@@ -339,7 +339,6 @@
     "circles": "加入有主持引導的小組活動，與面臨相似挑戰的人交流。在安全的空間裡分享經歷、互相學習。",
     "assessments": "以實證為基礎的問卷（PHQ-9、GAD-7、WHO-5），用來長期追蹤憂鬱、焦慮和身心健康狀況。",
     "skillPractice": "呼吸技巧和著地練習等簡短練習。持續練習能幫你建立心理健康工具箱。",
-    "trends": "See how your mood and stress change over time. Patterns help you understand what affects your well-being.",
     "focusAreas": "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins.",
     "dailyQuote": "根據你正在面對的問題，為你定製的激勵內容。",
     "favorites": "快速訪問你收藏的技能、模組或工具。",
@@ -348,7 +347,6 @@
     "continueTrack": "從你上次停下的地方，繼續當前的學習路徑。",
     "referral": "與朋友分享你的推薦碼，你們都能獲得免費的高階會員天數。",
     "therapistConnection": "在自助之旅之外，與持證治療師建立聯絡，獲得專業指導。",
-    "therapistAssignments": "Tasks and exercises assigned by your therapist for between-session practice.",
     "therapistChat": "安全地向已連線的治療師傳送訊息。",
     "spiral": "即時危機支援工具，在7分鐘內引導你完成呼吸、思維安頓和著地練習。",
     "insights": "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
@@ -467,7 +465,7 @@
     "bodyScan": {
       "title": "溫和身體掃描",
       "description": "情緒低落時，重新與身體建立連線會有所幫助。只需不到2分鐘。",
-      "whyHelps": "對身體的覺察能打斷反芻思維的迴圈。",
+      "whyHelps": "對身體的覺察能打斷反芻思維的循環。",
       "action": "開始掃描"
     },
     "grounding": {
@@ -479,7 +477,7 @@
     "thoughtReset": {
       "title": "思維重置",
       "description": "當思緒陷入漩渦時，結構化的呼吸練習有助於創造心理空間。",
-      "whyHelps": "在唸頭之間創造空間能減少被壓垮的感覺。",
+      "whyHelps": "在念頭之間創造空間能減少被壓垮的感覺。",
       "action": "Reset"
     },
     "peerCircle": {
@@ -612,7 +610,6 @@
     "dashboardBody": "檢視活躍客戶和即將到來的會話。",
     "clientTitle": "客戶工作區",
     "clientBody": "選擇任何客戶檢視概覽。",
-    "activityTitle": "會間跟蹤",
     "activityBody": "活動標籤顯示簽到和指標。",
     "prepTitle": "會話準備和筆記",
     "prepBody": "生成AI準備摘要。",
@@ -1124,7 +1121,7 @@
       "themes": {
         "default": "給你的一個時刻",
         "settleBody": "先安定身體",
-        "stepOutOfLoop": "走出迴圈",
+        "stepOutOfLoop": "走出循環",
         "letHeatMove": "讓情緒的熱度散去",
         "holdingWeight": "溫柔地承載這份重量",
         "comeBackHere": "回到此刻",
@@ -1140,7 +1137,7 @@
         },
         "spiral_tool": {
           "title": "走出螺旋",
-          "detail": "先說出這個迴圈，然後採取一個小行動打破它。",
+          "detail": "先說出這個循環，然後採取一個小行動打破它。",
           "cta": "開啟工具"
         },
         "cold_reset": {
@@ -2166,7 +2163,7 @@
         "description": "與經歷相同處境的人建立聯絡"
       },
       "library": {
-        "label": "資料庫",
+        "label": "知識庫",
         "description": "隨時可讀的文章與更長的課程"
       }
     }
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "已經有幾天了，沒關係，很高興你回來了。",
     "moodLow": "今天聽起來很沉重，請對自己溫柔一些。",
     "moodMidLow": "今天有點搖擺不定，我們會把事情放小一點。",
-    "moodMid": "今天是平穩的一天。",
-    "moodHigh": "今天輕鬆一些，值得留意。",
     "goodMorning": "早上好",
     "goodAfternoon": "下午好",
     "goodEvening": "晚上好",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "幸福感評分",
-      "notEnoughData": "此區間內的簽到還不夠，無法顯示評分——至少需要3次包含心情、睡眠、壓力或精力評分的簽到。",
       "vsPrevious": "與上一個{{range}}相比",
       "description": "以 0 到 100 呈現你對感受、壓力、睡眠、日常生活和應對方式的評分，取此期間的平均值。"
     },
@@ -3072,7 +3066,7 @@
       "momentRestlessWrite": "坐立難安：下一步",
       "momentCustomWrite": "你自己的「時刻」",
       "momentSelfDoubtWrite": "自我懷疑：寫下來",
-      "libraryGuideReflection": "資料庫反思",
+      "libraryGuideReflection": "知識庫反思",
       "momentWorstBestLikelyWrite": "最壞、最好、最可能",
       "momentMessageMyExWrite": "一則沒有傳出去的訊息",
       "momentThinkingAboutThemWrite": "整個全貌",
@@ -3494,13 +3488,12 @@
       "add": "新增"
     },
     "day2": {
-      "instructions": "練習 4-7-8 呼吸法：吸氣 4 秒，屏息 7 秒，呼氣 8 秒，完成 4 個迴圈。",
       "startBreathing": "開始呼吸練習",
       "continue": "繼續",
-      "completedCycles": "✓ 太棒了，您已完成全部 4 個迴圈！"
+      "completedCycles": "✓ 太棒了，您已完成全部 4 個循環！"
     },
     "day3": {
-      "instructions": "有哪個負面想法總是反覆出現？寫下那個不斷迴圈的自動化想法。",
+      "instructions": "有哪個負面想法總是反覆出現？寫下那個不斷循環的自動化想法。",
       "placeholder": "例如：「我不夠好」或「事情永遠不會順利」",
       "followUp": "明天您會再次處理這個想法。"
     },
@@ -3695,9 +3688,9 @@
     "dismiss": "關閉",
     "features": {
       "library": {
-        "title": "探索資料庫",
+        "title": "探索知識庫",
         "description": "關於情緒、睡眠、自尊等的引導課程——選擇一個適合你當前困擾的系列。",
-        "cta": "瀏覽資料庫"
+        "cta": "瀏覽知識庫"
       },
       "circles": {
         "title": "加入一個圈子",
@@ -3833,7 +3826,7 @@
     "steadinessEmpty": "在兩個不同的日子簽到，你的穩定度曲線就會開始顯示在這裡。",
     "toolkit": "工具箱練習",
     "conversations": "支持性對話",
-    "library": "資料庫資源",
+    "library": "知識庫資源",
     "smallSteps": "小步驟會累積起來。",
     "weekCount": "目前已簽到 {{count}} 天",
     "checkedIn": "已簽到",

@@ -11,10 +11,7 @@
     "osTagline": "OS untuk perawatan kesehatan mental modern",
     "toggleTherapist": "Saya terapis",
     "toggleClient": "Saya klien",
-    "headline": "Sistem operasi untuk perawatan kesehatan mental modern",
     "subheadline": "Kurangi administrasi, kelola beban kerja Anda, dukung klien di antara sesi, dan kembangkan praktik Anda. semuanya dalam satu platform.",
-    "cta": "Mulai gunakan Theralink",
-    "loginCta": "Masuk",
     "trustLine": "Dibangun dengan masukan terapis."
   },
   "heroCards": {
@@ -40,8 +37,6 @@
     }
   },
   "problem": {
-    "title": "Terapi tidak berhenti saat sesi berakhir.",
-    "subtitle": "Sebagian besar tantangan terapeutik terjadi di antara sesi:",
     "painPoints": {
       "regulation": "Klien kesulitan mengatur emosi",
       "insights": "Wawasan penting terlupakan di antara sesi",
@@ -69,11 +64,9 @@
     }
   },
   "howItWorks": {
-    "title": "Bagaimana terapis menggunakan Theralink",
     "steps": {
       "invite": {
-        "title": "Undang klien",
-        "description": "Terapis memilih klien yang cocok yang mungkin mendapat manfaat dari dukungan antar-sesi."
+        "title": "Undang klien"
       },
       "engage": {
         "title": "Klien terlibat di antara sesi",
@@ -86,7 +79,6 @@
     }
   },
   "benefits": {
-    "title": "Dibangun untuk mendukung pekerjaan klinis Anda",
     "subtitle": "Theralink membantu terapis:",
     "items": [
       "Meningkatkan keterlibatan klien di antara sesi",
@@ -111,9 +103,6 @@
     "quotesHeading": "Apa kata penguji awal kami"
   },
   "finalCta": {
-    "title": "Jadikan terapi lebih efektif di antara sesi.",
-    "subtitle": "Theralink dibangun untuk membantu terapis memperluas dampak mereka di luar ruang terapi.",
-    "button": "Mulai dengan Theralink",
     "secondary": "Jelajahi alat terapis",
     "trustLine": "Untuk terapis yang mendukung perubahan nyata."
   },
@@ -536,7 +525,6 @@
     "navGetStarted": "Mulai",
     "eyebrow": "Untuk organisasi",
     "heading": "Dukungan kesejahteraan terstruktur untuk seluruh komunitas Anda.",
-    "subheading": "Theralink membantu universitas dan bisnis memberikan dukungan kesejahteraan mental yang berkelanjutan dan mudah diakses, terhubung dengan perawatan profesional saat dibutuhkan.",
     "ctaPrimary": "Siapkan organisasi Anda",
     "ctaSecondary": "Bicara dengan kami",
     "audiences": {

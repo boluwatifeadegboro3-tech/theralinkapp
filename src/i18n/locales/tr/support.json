@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "Önerilen Konular",
-    "anxiety": "Yaklaşan bir durum hakkında endişeliyim",
     "moodPatterns": "Ruh hali örüntülerimi anlamama yardım et",
     "groundingTechniques": "Hangi topraklama teknikleri var?",
     "stressManagement": "Stresi daha iyi nasıl yönetebilirim?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Yeni sohbet",
     "historyLabel": "Geçmiş",
-    "notCrisisNote": "Thera bir kriz hizmeti değildir.",
     "getHelpLink": "Şimdi yardım al",
     "pausedMoment": "{{title}} içindeki yerin kayıtlı",
     "backToMoment": "Geri dön",

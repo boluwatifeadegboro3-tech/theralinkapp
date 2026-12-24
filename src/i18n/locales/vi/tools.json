@@ -2242,7 +2242,6 @@
     "dayOf": "Ngày {{day}}/{{total}}",
     "cooldown": {
       "dayComplete": "Đã hoàn thành Ngày {{day}} ✓",
-      "comeBackTomorrow": "Quay lại vào ngày mai cho Ngày {{day}}. Mỗi ngày sẽ mở khóa sau 24 giờ kể từ khi hoàn thành ngày trước đó.",
       "backToDashboard": "Quay lại Bảng điều khiển"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "Bộ công cụ",
     "intro": "Mọi thứ thiết thực ở một nơi, sắp xếp theo lúc bạn cần.",
     "finder": {
-      "heading": "Hãy cho chúng tôi biết bạn đang trải qua điều gì",
-      "placeholder": "Ví dụ: Tôi không thể ngừng nghĩ về công việc",
-      "emptyText": "Chưa có kết quả phù hợp với những từ đó. Hãy thử mô tả chính cảm giác đó, như choáng ngợp, tức giận hoặc mất ngủ.",
       "openLabel": "Bắt đầu"
     },
     "sectionsAriaLabel": "Các phần của bộ công cụ",
@@ -2330,9 +2326,7 @@
       "skills": "Kỹ năng"
     },
     "exercisesHeading": "Bài tập",
-    "exercisesIntro": "Các bài tập đơn lẻ cho một khoảnh khắc đang khó khăn ngay lúc này. Bạn mở một bài, thực hiện nó, và cảm nhận sự khác biệt chỉ trong vài phút.",
     "skillsHeading": "Kỹ năng",
-    "skillsIntro": "Những điều bạn luyện tập nhiều hơn một lần. Chúng cần sự lặp lại thay vì chỉ một lần thực hiện, và sẽ dễ dàng hơn mỗi khi bạn quay lại.",
     "mainAriaLabel": "Bộ công cụ",
     "skillMeta": "{{duration}} phút · luyện tập lại",
     "titlePlain": "Bộ công cụ",

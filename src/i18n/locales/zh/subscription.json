@@ -5,7 +5,6 @@
     "premiumAnnual": "高级年度版"
   },
   "features": {
-    "basicCheckins": "每日3次Thera签到",
     "basicGrounding": "核心基础和呼吸工具",
     "breathPacing": "呼吸节奏练习",
     "readOnlyContent": "心理健康资源库",
@@ -18,12 +17,10 @@
     "contextAware": "根据您的学习提供情境感知响应",
     "nightMode": "夜间支持. 在最困难的时候始终陪伴您",
     "humanCoaching": "1对1人工指导访问",
-    "prioritySupport": "优先支持及新功能抢先体验",
     "fourMonthsFree": "免费4个月. 最超值"
   },
   "upgrade": {
     "title": "升级至高级版",
-    "subtitle": "解锁您的完整心理健康工具包",
     "monthly": "每月",
     "yearly": "每年",
     "save": "节省{{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "已达使用上限",
-    "aiMessages": "您已用完今日的Thera签到次数",
     "spiral": "您已达到每日螺旋中断次数限制",
     "calmNow": "您已达到每日Calm-Now次数限制",
     "upgradePrompt": "升级以获得无限访问权限"

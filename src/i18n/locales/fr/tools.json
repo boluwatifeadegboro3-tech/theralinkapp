@@ -2242,7 +2242,6 @@
     "dayOf": "Jour {{day}} sur {{total}}",
     "cooldown": {
       "dayComplete": "Jour {{day}} terminé ✓",
-      "comeBackTomorrow": "Revenez demain pour le Jour {{day}}. Chaque jour se débloque 24 heures après avoir terminé le précédent.",
       "backToDashboard": "Retour au Tableau de Bord"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "Boîte à Outils",
     "intro": "Tout le concret au même endroit, classé selon le moment où vous en avez besoin.",
     "finder": {
-      "heading": "Dites-nous ce que vous traversez",
-      "placeholder": "Par exemple : Je n'arrête pas de penser au travail",
-      "emptyText": "Rien ne correspond encore à ces mots. Essayez de décrire le sentiment lui-même, comme submergé, en colère ou incapable de dormir.",
       "openLabel": "Commencer"
     },
     "sectionsAriaLabel": "Sections de la boîte à outils",
@@ -2330,9 +2326,7 @@
       "skills": "Compétences"
     },
     "exercisesHeading": "Exercices",
-    "exercisesIntro": "Des exercices ponctuels pour un moment difficile en ce moment. Vous en ouvrez un, vous le faites, et vous en ressentez la différence en quelques minutes.",
     "skillsHeading": "Compétences",
-    "skillsIntro": "Des choses que vous pratiquez plus d'une fois. Elles demandent de la répétition plutôt qu'un seul essai, et elles deviennent plus faciles à chaque fois que vous y revenez.",
     "mainAriaLabel": "Boîte à Outils",
     "skillMeta": "{{duration}} min · à pratiquer encore",
     "titlePlain": "Boîte à outils",

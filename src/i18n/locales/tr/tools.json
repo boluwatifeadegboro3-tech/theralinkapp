@@ -2240,7 +2240,6 @@
     "dayOf": "Gün {{day}} / {{total}}",
     "cooldown": {
       "dayComplete": "{{day}}. Gün tamamlandı ✓",
-      "comeBackTomorrow": "{{day}}. Gün için yarın tekrar gelin. Her gün, öncekini tamamladıktan 24 saat sonra açılır.",
       "backToDashboard": "Kontrol Paneline Dön"
     },
     "toasts": {
@@ -2318,14 +2317,9 @@
     "heading": "Araç Seti",
     "intro": "Pratik olan her şey tek yerde, ne zaman ihtiyacın olduğuna göre sıralanmış.",
     "finder": {
-      "heading": "Neler yaşadığınızı bize anlatın",
-      "placeholder": "Örneğin: İşi düşünmeden duramıyorum",
-      "emptyText": "Bu kelimelere henüz uyan bir şey yok. Duygunun kendisini tanımlamayı deneyin, örneğin bunalmış, öfkeli veya uyuyamıyorum gibi.",
       "openLabel": "Başla"
     },
     "sectionsAriaLabel": "Araç seti bölümleri",
-    "exercisesIntro": "Şu anda zor olan bir an için tek seferlik egzersizler. Birini açarsınız, yaparsınız ve birkaç dakika içinde farkı hissedersiniz.",
-    "skillsIntro": "Birden fazla kez uyguladığınız şeyler. Tek seferlik değil, tekrar gerektirir ve her döndüğünüzde kolaylaşır.",
     "mainAriaLabel": "Araç Seti",
     "backAriaLabel": "Geri",
     "tabs": {

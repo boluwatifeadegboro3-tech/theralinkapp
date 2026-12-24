@@ -2242,7 +2242,6 @@
     "dayOf": "Dag {{day}} van {{total}}",
     "cooldown": {
       "dayComplete": "Dag {{day}} voltooid ✓",
-      "comeBackTomorrow": "Kom morgen terug voor dag {{day}}. Elke dag wordt 24 uur na het voltooien van de vorige ontgrendeld.",
       "backToDashboard": "Terug naar dashboard"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "Gereedschapskist",
     "intro": "Alles wat praktisch is op één plek, gesorteerd op wanneer je het nodig hebt.",
     "finder": {
-      "heading": "Vertel ons wat je doormaakt",
-      "placeholder": "Bijvoorbeeld: ik kan niet stoppen met denken aan werk",
-      "emptyText": "Nog niets gevonden dat bij die woorden past. Probeer het gevoel zelf te beschrijven, zoals overweldigd, boos of kan niet slapen.",
       "openLabel": "Start"
     },
     "sectionsAriaLabel": "Onderdelen van de gereedschapskist",
@@ -2330,9 +2326,7 @@
       "skills": "Vaardigheden"
     },
     "exercisesHeading": "Oefeningen",
-    "exercisesIntro": "Eenmalige oefeningen voor een moment dat nu moeilijk is. Je opent er een, doet hem, en voelt binnen een paar minuten het verschil.",
     "skillsHeading": "Vaardigheden",
-    "skillsIntro": "Dingen die je vaker dan één keer oefent. Ze vragen om herhaling in plaats van één poging, en worden makkelijker elke keer dat je terugkomt.",
     "mainAriaLabel": "Gereedschapskist",
     "skillMeta": "{{duration}} min · opnieuw oefenen",
     "titlePlain": "Toolkit",

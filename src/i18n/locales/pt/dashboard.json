@@ -153,7 +153,6 @@
     "dashboardBody": "Veja clientes ativos e sessões próximas.",
     "clientTitle": "Espaço do Cliente",
     "clientBody": "Selecione um cliente para ver o resumo.",
-    "activityTitle": "Acompanhamento entre Sessões",
     "activityBody": "A aba Atividade mostra check-ins e métricas.",
     "prepTitle": "Preparação e Notas",
     "prepBody": "Gere resumos de preparação com IA.",
@@ -274,7 +273,6 @@
     "circles": "Participe de sessões em grupo moderadas com outras pessoas enfrentando desafios parecidos. Compartilhe experiências e aprenda com os outros em um espaço seguro.",
     "assessments": "Questionários baseados em evidências (PHQ-9, GAD-7, WHO-5) para medir depressão, ansiedade e bem-estar ao longo do tempo.",
     "skillPractice": "Exercícios curtos como técnicas de respiração e ancoragem. A prática constrói seu kit de ferramentas de saúde mental.",
-    "trends": "See how your mood and stress change over time. Patterns help you understand what affects your well-being.",
     "focusAreas": "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins.",
     "dailyQuote": "Conteúdo motivacional personalizado com base no que você está enfrentando.",
     "favorites": "Acesso rápido às habilidades, módulos ou ferramentas que você marcou como favoritos.",
@@ -283,7 +281,6 @@
     "continueTrack": "Continue de onde parou na sua trilha de aprendizado atual.",
     "referral": "Compartilhe seu código de indicação com amigos. Vocês dois ganham dias de premium grátis.",
     "therapistConnection": "Conecte-se com um terapeuta licenciado para orientação profissional ao lado da sua jornada de autoajuda.",
-    "therapistAssignments": "Tasks and exercises assigned by your therapist for between-session practice.",
     "therapistChat": "Envie mensagens seguras ao seu terapeuta conectado.",
     "spiral": "Ferramenta de apoio imediato em crise. Guia você pela respiração, contenção de pensamentos e ancoragem em menos de 7 minutos.",
     "insights": "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
@@ -2187,8 +2184,6 @@
     "fewDaysSince": "Já faz alguns dias. Sem pressão. só feliz que você está aqui.",
     "moodLow": "Hoje parece pesado. Seja gentil consigo mesmo(a).",
     "moodMidLow": "Um dia mais instável. Vamos manter as coisas pequenas.",
-    "moodMid": "Um dia mais estável.",
-    "moodHigh": "Um dia mais leve. vale a pena notar.",
     "goodMorning": "Bom dia",
     "goodAfternoon": "Boa tarde",
     "goodEvening": "Boa noite",
@@ -2690,7 +2685,6 @@
     },
     "scoreCard": {
       "title": "Pontuação de bem-estar",
-      "notEnoughData": "Ainda não há check-ins suficientes neste período para mostrar uma pontuação — são necessários pelo menos 3 com avaliação de humor, sono, estresse ou energia.",
       "vsPrevious": "em relação aos {{range}} anteriores",
       "description": "Uma leitura de 0–100 de como você avaliou seus sentimentos, estresse, sono, dia a dia e capacidade de lidar, em média neste período."
     },
@@ -3443,7 +3437,6 @@
       "add": "Adicionar"
     },
     "day2": {
-      "instructions": "Pratique a respiração 4-7-8: inspire por 4 segundos, segure por 7, expire por 8. Complete 4 ciclos.",
       "startBreathing": "Iniciar Respiração",
       "continue": "Continuar",
       "completedCycles": "✓ Muito bem, você completou os 4 ciclos!"

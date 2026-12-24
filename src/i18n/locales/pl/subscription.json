@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium roczny"
   },
   "features": {
-    "basicCheckins": "3 check-iny z Therą dziennie",
     "basicGrounding": "Podstawowe narzędzia uziemienia i oddychania",
     "breathPacing": "Ćwiczenia oddechowe z tempem",
     "readOnlyContent": "Biblioteka zasobów o zdrowiu psychicznym",
@@ -18,12 +17,10 @@
     "contextAware": "Odpowiedzi uwzględniające kontekst, które uczą się na podstawie Ciebie",
     "nightMode": "Wsparcie nocne. zawsze dostępne, gdy jest najtrudniej",
     "humanCoaching": "Dostęp do coachingu 1 na 1 z człowiekiem",
-    "prioritySupport": "Priorytetowe wsparcie i wcześniejszy dostęp do nowych funkcji",
     "fourMonthsFree": "4 miesiące gratis. najlepsza wartość"
   },
   "upgrade": {
     "title": "Przejdź na Premium",
-    "subtitle": "Odblokuj pełny zestaw narzędzi dla zdrowia psychicznego",
     "monthly": "Miesięcznie",
     "yearly": "Rocznie",
     "save": "Oszczędź {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Osiągnięto limit korzystania",
-    "aiMessages": "Wykorzystałeś/aś swoje dzisiejsze check-iny z Therą",
     "spiral": "Osiągnąłeś/aś swój dzienny limit przerwań spirali",
     "calmNow": "Osiągnąłeś/aś swój dzienny limit Uspokój się teraz",
     "upgradePrompt": "Przejdź na wyższy plan, aby uzyskać nieograniczony dostęp"

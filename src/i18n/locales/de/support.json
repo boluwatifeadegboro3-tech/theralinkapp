@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "Vorgeschlagene Themen",
-    "anxiety": "Ich bin wegen einer bevorstehenden Situation ängstlich",
     "moodPatterns": "Helfen Sie mir, meine Stimmungsmuster zu verstehen",
     "groundingTechniques": "Was sind einige Erdungstechniken?",
     "stressManagement": "Wie kann ich Stress besser bewältigen?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Neuer Chat",
     "historyLabel": "Verlauf",
-    "notCrisisNote": "Thera ist kein Krisendienst.",
     "getHelpLink": "Jetzt Hilfe holen",
     "pausedMoment": "Dein Stand in {{title}} ist gespeichert",
     "backToMoment": "Zurück",

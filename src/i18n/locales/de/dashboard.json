@@ -142,7 +142,6 @@
     "dashboardBody": "Aktive Klienten und kommende Sitzungen sehen.",
     "clientTitle": "Klienten-Arbeitsbereich",
     "clientBody": "Wähle einen Klienten für Übersicht und Aktivität.",
-    "activityTitle": "Zwischen-Sitzungs-Tracking",
     "activityBody": "Der Aktivitäts-Tab zeigt Check-ins und Metriken.",
     "prepTitle": "Sitzungsvorbereitung & Notizen",
     "prepBody": "Erstelle KI-Vorbereitungszusammenfassungen.",
@@ -267,7 +266,6 @@
     "circles": "Nimm an moderierten Gruppensitzungen mit anderen teil, die ähnliche Herausforderungen erleben. Teile Erfahrungen und lerne voneinander in einem sicheren Raum.",
     "assessments": "Evidenzbasierte Fragebögen (PHQ-9, GAD-7, WHO-5), um Depression, Angst und Wohlbefinden im Zeitverlauf zu messen.",
     "skillPractice": "Kurze Übungen wie Atemtechniken und Erdung. Übung baut dein Werkzeugset für die psychische Gesundheit auf.",
-    "trends": "Sieh, wie sich deine Stimmung und dein Stress über die Zeit verändern. Muster helfen dir zu verstehen, was dein Wohlbefinden beeinflusst.",
     "focusAreas": "KI-generierte Einblicke zu deinem Fortschritt und Bereichen, die du basierend auf deinen Zielen und Check-ins priorisieren solltest.",
     "dailyQuote": "Personalisierte motivierende Inhalte, abgestimmt auf das, was du gerade durchmachst.",
     "favorites": "Schneller Zugriff auf Fähigkeiten, Module oder Werkzeuge, die du als Favoriten markiert hast.",
@@ -276,7 +274,6 @@
     "continueTrack": "Setze dort fort, wo du in deinem aktuellen Lernkurs aufgehört hast.",
     "referral": "Teile deinen Empfehlungscode mit Freunden. Ihr beide erhaltet kostenlose Premium-Tage.",
     "therapistConnection": "Verbinde dich mit einem lizenzierten Therapeuten für professionelle Begleitung neben deinem Selbsthilfe-Weg.",
-    "therapistAssignments": "Aufgaben und Übungen, die dir von deinem Therapeuten zum Üben zwischen den Sitzungen zugewiesen wurden.",
     "therapistChat": "Sende sichere Nachrichten an deinen verbundenen Therapeuten.",
     "spiral": "Werkzeug für sofortige Unterstützung in einer Krise. Führt dich in unter 7 Minuten durch Atmung, Gedankeneindämmung und Erdung.",
     "insights": "KI-generierte Muster aus deinen Check-ins, die Trends erkennen und Schwerpunktbereiche vorschlagen."
@@ -2187,8 +2184,6 @@
     "fewDaysSince": "Es sind ein paar Tage vergangen. Kein Druck. schön, dass Sie hier sind.",
     "moodLow": "Der heutige Tag klingt schwer. Gehen Sie sanft mit sich um.",
     "moodMidLow": "Ein wackeligerer Tag. Wir halten die Dinge klein.",
-    "moodMid": "Ein stabiler Tag.",
-    "moodHigh": "Ein leichterer Tag. wert, bemerkt zu werden.",
     "goodMorning": "Guten Morgen",
     "goodAfternoon": "Guten Tag",
     "goodEvening": "Guten Abend",
@@ -2690,7 +2685,6 @@
     },
     "scoreCard": {
       "title": "Wohlbefindens-Score",
-      "notEnoughData": "Noch nicht genug Check-ins in diesem Zeitraum für einen Score — mindestens 3 mit Stimmungs-, Schlaf-, Stress- oder Energiewert sind nötig.",
       "vsPrevious": "ggü. den vorherigen {{range}}",
       "description": "Ein Wert von 0–100 dafür, wie Sie Ihre Gefühle, Stress, Schlaf, Alltag und Bewältigung eingeschätzt haben, gemittelt über diesen Zeitraum."
     },
@@ -3443,7 +3437,6 @@
       "add": "Hinzufügen"
     },
     "day2": {
-      "instructions": "Üben Sie die 4-7-8-Atmung: 4 Sekunden einatmen, 7 Sekunden halten, 8 Sekunden ausatmen. Führen Sie 4 Zyklen durch.",
       "startBreathing": "Atmung starten",
       "continue": "Weiter",
       "completedCycles": "✓ Gut gemacht, Sie haben alle 4 Zyklen abgeschlossen!"

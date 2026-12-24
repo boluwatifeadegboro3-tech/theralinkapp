@@ -30,10 +30,7 @@
     "osTagline": "Operativsystemet för modern psykisk hälsovård",
     "toggleTherapist": "Jag är terapeut",
     "toggleClient": "Jag är klient",
-    "headline": "Operativsystemet för modern psykisk hälsovård",
     "subheadline": "Minska administration, hantera din klientlista, stöd klienter mellan sessioner och väx din praktik. allt på en plattform.",
-    "cta": "Börja använda Theralink",
-    "loginCta": "Logga in",
     "trustLine": "Byggt med feedback från terapeuter."
   },
   "heroCards": {
@@ -59,8 +56,6 @@
     }
   },
   "problem": {
-    "title": "Terapin tar inte slut när sessionen gör det.",
-    "subtitle": "De flesta terapeutiska utmaningar sker mellan sessioner:",
     "painPoints": {
       "regulation": "Klienter har svårt med känsloreglering",
       "insights": "Viktiga insikter glöms bort mellan sessioner",
@@ -88,11 +83,9 @@
     }
   },
   "howItWorks": {
-    "title": "Hur terapeuter använder Theralink",
     "steps": {
       "invite": {
-        "title": "Bjud in klienter",
-        "description": "Terapeuter väljer lämpliga klienter som kan ha nytta av stöd mellan sessioner."
+        "title": "Bjud in klienter"
       },
       "engage": {
         "title": "Klienter engagerar sig mellan sessioner",
@@ -105,7 +98,6 @@
     }
   },
   "benefits": {
-    "title": "Byggt för att stödja ditt kliniska arbete",
     "subtitle": "Theralink hjälper terapeuter att:",
     "items": [
       "Förbättra klientengagemang mellan sessioner",
@@ -130,9 +122,6 @@
     "quotesHeading": "Vad tidiga testanvändare säger"
   },
   "finalCta": {
-    "title": "Gör terapin mer effektiv mellan sessioner.",
-    "subtitle": "Theralink är byggt för att hjälpa terapeuter utöka sin påverkan bortom terapirummet.",
-    "button": "Kom igång med Theralink",
     "secondary": "Utforska terapeutverktyg",
     "trustLine": "För terapeuter som stödjer verklig förändring."
   },
@@ -536,7 +525,6 @@
     "navGetStarted": "Kom igång",
     "eyebrow": "För organisationer",
     "heading": "Strukturerat stöd för välmående för hela din community.",
-    "subheading": "Theralink hjälper universitet och företag att erbjuda kontinuerligt, tillgängligt stöd för mentalt välmående, kopplat till professionell vård när det behövs.",
     "ctaPrimary": "Skapa din organisation",
     "ctaSecondary": "Prata med oss",
     "audiences": {

@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium årlig"
   },
   "features": {
-    "basicCheckins": "3 Thera-innsjekkinger per dag",
     "basicGrounding": "Grunnleggende jordings- og åndedrettsverktøy",
     "breathPacing": "Øvelser for pustetakt",
     "readOnlyContent": "Bibliotek med ressurser for psykisk helse",
@@ -18,12 +17,10 @@
     "contextAware": "Kontekstbevisste svar som lærer av deg",
     "nightMode": "Nattlig støtte. alltid der når det er vanskeligst",
     "humanCoaching": "Tilgang til personlig veiledning fra et menneske",
-    "prioritySupport": "Prioritert støtte og tidlig tilgang til nye funksjoner",
     "fourMonthsFree": "4 måneder gratis. best verdi"
   },
   "upgrade": {
     "title": "Oppgrader til Premium",
-    "subtitle": "Lås opp hele verktøykassen din for psykisk velvære",
     "monthly": "Månedlig",
     "yearly": "Årlig",
     "save": "Spar {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Bruksgrense nådd",
-    "aiMessages": "Du har brukt opp dine Thera-innsjekkinger for i dag",
     "spiral": "Du har nådd din daglige grense for Spiralavbrudd",
     "calmNow": "Du har nådd din daglige grense for Ro-ned-nå",
     "upgradePrompt": "Oppgrader for ubegrenset tilgang"

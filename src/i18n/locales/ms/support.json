@@ -73,7 +73,6 @@
   },
   "suggestions": {
     "title": "Topik Dicadangkan",
-    "anxiety": "Saya berasa cemas tentang situasi yang akan datang",
     "moodPatterns": "Bantu saya memahami corak mood saya",
     "groundingTechniques": "Apakah beberapa teknik membumikan diri?",
     "stressManagement": "Bagaimanakah saya boleh mengurus tekanan dengan lebih baik?",
@@ -283,7 +282,6 @@
       "notMonitored": "Tiada sesiapa di Theralink memantau perbualan ini, dan tiada sesiapa akan menghubungi anda. Sila hubungi salah satu daripada ini sekarang. Mereka orang yang boleh membantu.",
       "therapistNote": "Jika anda teruskan, ahli terapi anda akan menerima nota ringkas bahawa anda mungkin sedang bergelut. Mereka mungkin hanya melihatnya selepas beberapa jam atau hari."
     },
-    "notCrisisNote": "Thera bukan perkhidmatan krisis.",
     "getHelpLink": "Dapatkan bantuan sekarang",
     "pausedMoment": "Kedudukan anda dalam {{title}} disimpan",
     "backToMoment": "Kembali",

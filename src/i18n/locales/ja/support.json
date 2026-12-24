@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "提案されたトピック",
-    "anxiety": "これから起こる状況について不安を感じています",
     "moodPatterns": "自分の気分パターンを理解するのを手伝ってください",
     "groundingTechniques": "グラウンディングテクニックにはどのようなものがありますか？",
     "stressManagement": "ストレスをより効果的に管理するにはどうすればよいですか？",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "新しいチャット",
     "historyLabel": "履歴",
-    "notCrisisNote": "Theraは危機対応サービスではありません。",
     "getHelpLink": "今すぐ助けを求める",
     "pausedMoment": "{{title}}の進んだところは保存されています",
     "backToMoment": "戻る",

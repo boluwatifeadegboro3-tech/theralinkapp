@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium ya Mwaka"
   },
   "features": {
-    "basicCheckins": "Kujisajili na Thera mara 3 kwa siku",
     "basicGrounding": "Zana za msingi za kutuliza na kupumua",
     "breathPacing": "Mazoezi ya kuratibu upumuaji",
     "readOnlyContent": "Maktaba ya rasilimali za afya ya akili",
@@ -18,12 +17,10 @@
     "contextAware": "Majibu yanayozingatia muktadha na kujifunza kutoka kwako",
     "nightMode": "Msaada wa usiku. upo pale ambapo ni vigumu zaidi",
     "humanCoaching": "Ufikiaji wa ushauri wa mtu mmoja na mwingine",
-    "prioritySupport": "Msaada wa kipaumbele na ufikiaji wa mapema wa vipengele vipya",
     "fourMonthsFree": "Miezi 4 bure. thamani bora"
   },
   "upgrade": {
     "title": "Pandisha hadi Premium",
-    "subtitle": "Fungua mkusanyiko wako kamili wa ustawi wa akili",
     "monthly": "Kila Mwezi",
     "yearly": "Kila Mwaka",
     "save": "Okoa {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Kikomo cha Matumizi Kimefikiwa",
-    "aiMessages": "Umetumia kujisajili kwako na Thera kwa leo",
     "spiral": "Umefikia kikomo chako cha kila siku cha Kuzuia Mzunguko",
     "calmNow": "Umefikia kikomo chako cha kila siku cha Tulia-Sasa",
     "upgradePrompt": "Pandisha kwa ufikiaji usio na kikomo"

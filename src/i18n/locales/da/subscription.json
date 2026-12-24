@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium årligt"
   },
   "features": {
-    "basicCheckins": "3 Thera-tjek-ind om dagen",
     "basicGrounding": "Grundlæggende jordforbindelses- og vejrtrækningsværktøjer",
     "breathPacing": "Vejrtrækningsøvelser med tempo",
     "readOnlyContent": "Bibliotek med ressourcer om psykisk sundhed",
@@ -18,12 +17,10 @@
     "contextAware": "Kontekstbevidste svar, der lærer af dig",
     "nightMode": "Natlig støtte. altid der, når det er sværest",
     "humanCoaching": "Adgang til 1-til-1 personlig coaching",
-    "prioritySupport": "Prioriteret support og tidlig adgang til nye funktioner",
     "fourMonthsFree": "4 måneder gratis. bedste værdi"
   },
   "upgrade": {
     "title": "Opgrader til Premium",
-    "subtitle": "Lås op for dit fulde værktøjssæt til mental velvære",
     "monthly": "Månedligt",
     "yearly": "Årligt",
     "save": "Spar {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Brugsgrænse nået",
-    "aiMessages": "Du har brugt dine Thera-tjek-ind for i dag",
     "spiral": "Du har nået din daglige grænse for spiralafbrydelser",
     "calmNow": "Du har nået din daglige grænse for Find ro nu",
     "upgradePrompt": "Opgrader for ubegrænset adgang"

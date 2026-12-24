@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "Tópicos Sugeridos",
-    "anxiety": "Estou a sentir-me ansioso(a) sobre uma situação futura",
     "moodPatterns": "Ajude-me a compreender os meus padrões de humor",
     "groundingTechniques": "Quais são algumas técnicas de enraizamento?",
     "stressManagement": "Como posso gerir melhor o stress?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Novo chat",
     "historyLabel": "Histórico",
-    "notCrisisNote": "A Thera não é um serviço de crise.",
     "getHelpLink": "Obter ajuda agora",
     "pausedMoment": "Seu lugar em {{title}} está salvo",
     "backToMoment": "Voltar",

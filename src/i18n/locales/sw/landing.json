@@ -30,10 +30,7 @@
     "osTagline": "Mfumo wa uendeshaji kwa huduma za afya ya akili za kisasa",
     "toggleTherapist": "Mimi ni mtaalamu wa tiba",
     "toggleClient": "Mimi ni mteja",
-    "headline": "Mfumo wa uendeshaji kwa huduma za afya ya akili za kisasa",
     "subheadline": "Punguza utawala, simamia idadi ya wateja wako, saidia wateja kati ya vipindi, na kuza taaluma yako. yote kwenye jukwaa moja.",
-    "cta": "Anza kutumia Theralink",
-    "loginCta": "Ingia",
     "trustLine": "Imejengwa kwa maoni ya watibabu."
   },
   "heroCards": {
@@ -59,8 +56,6 @@
     }
   },
   "problem": {
-    "title": "Tiba haisimami kipindi kinapoisha.",
-    "subtitle": "Changamoto nyingi za matibabu hutokea kati ya vipindi:",
     "painPoints": {
       "regulation": "Wateja wanapambana na udhibiti wa hisia",
       "insights": "Ufahamu muhimu unasahaulika kati ya vipindi",
@@ -88,11 +83,9 @@
     }
   },
   "howItWorks": {
-    "title": "Jinsi watibabu wanavyotumia Theralink",
     "steps": {
       "invite": {
-        "title": "Karibisha wateja",
-        "description": "Watibabu wanachagua wateja wanaofaa ambao wanaweza kunufaika na msaada kati ya vipindi."
+        "title": "Karibisha wateja"
       },
       "engage": {
         "title": "Wateja wanashiriki kati ya vipindi",
@@ -105,7 +98,6 @@
     }
   },
   "benefits": {
-    "title": "Imejengwa kusaidia kazi yako ya kliniki",
     "subtitle": "Theralink inawasaidia watibabu:",
     "items": [
       "Kuboresha ushirikiano wa wateja kati ya vipindi",
@@ -130,9 +122,6 @@
     "quotesHeading": "Wanachokisema wajaribu wa mapema"
   },
   "finalCta": {
-    "title": "Fanya tiba kuwa yenye ufanisi zaidi kati ya vipindi.",
-    "subtitle": "Theralink imejengwa kuwasaidia watibabu kupanua athari yao zaidi ya chumba cha tiba.",
-    "button": "Anza na Theralink",
     "secondary": "Chunguza zana za mtaalamu",
     "trustLine": "Kwa watibabu wanaosaidia mabadiliko halisi."
   },
@@ -536,7 +525,6 @@
     "navGetStarted": "Anza",
     "eyebrow": "Kwa mashirika",
     "heading": "Msaada wa ustawi uliopangwa kwa jamii yako yote.",
-    "subheading": "Theralink inasaidia vyuo vikuu na biashara kutoa msaada wa ustawi wa akili unaoendelea, unaofikika, uliounganika na utunzaji wa kitaalamu unapohitajika.",
     "ctaPrimary": "Weka shirika lako tayari",
     "ctaSecondary": "Zungumza nasi",
     "audiences": {

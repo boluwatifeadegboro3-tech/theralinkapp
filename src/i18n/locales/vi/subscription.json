@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium hằng năm"
   },
   "features": {
-    "basicCheckins": "3 lần điểm danh với Thera mỗi ngày",
     "basicGrounding": "Công cụ giữ vững tinh thần & hơi thở cơ bản",
     "breathPacing": "Bài tập điều tiết nhịp thở",
     "readOnlyContent": "Thư viện tài nguyên sức khỏe tâm thần",
@@ -18,12 +17,10 @@
     "contextAware": "Phản hồi nhận biết ngữ cảnh, học hỏi từ bạn",
     "nightMode": "Hỗ trợ ban đêm — luôn ở đó khi khó khăn nhất",
     "humanCoaching": "Quyền truy cập huấn luyện 1-1 với con người",
-    "prioritySupport": "Hỗ trợ ưu tiên & truy cập sớm các tính năng mới",
     "fourMonthsFree": "Miễn phí 4 tháng — giá trị tốt nhất"
   },
   "upgrade": {
     "title": "Nâng cấp lên Premium",
-    "subtitle": "Mở khóa toàn bộ bộ công cụ sức khỏe tinh thần của bạn",
     "monthly": "Hằng tháng",
     "yearly": "Hằng năm",
     "save": "Tiết kiệm {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Đã đạt giới hạn sử dụng",
-    "aiMessages": "Bạn đã dùng hết lượt điểm danh với Thera cho hôm nay",
     "spiral": "Bạn đã đạt giới hạn Chặn vòng xoáy cảm xúc hằng ngày",
     "calmNow": "Bạn đã đạt giới hạn Bình tĩnh ngay hằng ngày",
     "upgradePrompt": "Nâng cấp để có quyền truy cập không giới hạn"

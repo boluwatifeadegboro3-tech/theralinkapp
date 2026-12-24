@@ -2242,7 +2242,6 @@
     "dayOf": "Día {{day}} de {{total}}",
     "cooldown": {
       "dayComplete": "Día {{day}} completado ✓",
-      "comeBackTomorrow": "Vuelve mañana para el Día {{day}}. Cada día se desbloquea 24 horas después de completar el anterior.",
       "backToDashboard": "Volver al Panel"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "Caja de Herramientas",
     "intro": "Todo lo práctico en un solo lugar, ordenado según cuándo lo necesitas.",
     "finder": {
-      "heading": "Cuéntanos qué estás viviendo",
-      "placeholder": "Por ejemplo: no puedo dejar de pensar en el trabajo",
-      "emptyText": "Nada coincidió aún con esas palabras. Intenta describir el sentimiento en sí, como abrumado, enojado o no poder dormir.",
       "openLabel": "Comenzar"
     },
     "sectionsAriaLabel": "Secciones de la caja de herramientas",
@@ -2330,9 +2326,7 @@
       "skills": "Habilidades"
     },
     "exercisesHeading": "Ejercicios",
-    "exercisesIntro": "Ejercicios puntuales para un momento que es difícil ahora mismo. Abres uno, lo haces y sientes la diferencia en unos minutos.",
     "skillsHeading": "Habilidades",
-    "skillsIntro": "Cosas que practicas más de una vez. Requieren repetición en lugar de un solo intento, y se vuelven más fáciles cada vez que vuelves a ellas.",
     "mainAriaLabel": "Caja de herramientas",
     "skillMeta": "{{duration}} min · practicar de nuevo",
     "titlePlain": "Herramientas",

@@ -339,7 +339,6 @@
     "circles": "Sertai sesi kumpulan yang dimoderasi bersama orang lain yang menghadapi cabaran serupa. Kongsi pengalaman dan belajar antara satu sama lain dalam ruang yang selamat.",
     "assessments": "Soal selidik berasaskan bukti (PHQ-9, GAD-7, WHO-5) untuk mengukur kemurungan, kebimbangan dan kesejahteraan dari semasa ke semasa.",
     "skillPractice": "Latihan ringkas seperti teknik pernafasan dan membumikan diri. Latihan membina kit alat kesihatan mental anda.",
-    "trends": "Lihat bagaimana mood dan tekanan anda berubah dari semasa ke semasa. Corak membantu anda memahami apa yang mempengaruhi kesejahteraan anda.",
     "focusAreas": "Cerapan dijana AI tentang kemajuan anda dan bidang untuk diutamakan berdasarkan matlamat dan semakan anda.",
     "dailyQuote": "Kandungan motivasi yang diperibadikan berdasarkan apa yang anda sedang lalui.",
     "favorites": "Akses pantas kepada kemahiran, modul atau alat yang telah anda tandakan sebagai kegemaran.",
@@ -348,7 +347,6 @@
     "continueTrack": "Sambung dari tempat anda berhenti dalam laluan pembelajaran semasa anda.",
     "referral": "Kongsi kod rujukan anda dengan rakan. Kedua-dua anda mendapat hari premium percuma.",
     "therapistConnection": "Berhubung dengan ahli terapi berlesen untuk panduan profesional seiring dengan perjalanan bantu diri anda.",
-    "therapistAssignments": "Tugas dan latihan yang ditugaskan oleh ahli terapi anda untuk latihan antara sesi.",
     "therapistChat": "Hantar mesej selamat kepada ahli terapi yang berhubung dengan anda.",
     "spiral": "Alat sokongan krisis segera. Membimbing anda melalui pernafasan, membendung fikiran dan membumikan diri dalam masa kurang daripada 7 minit.",
     "insights": "Corak dijana AI daripada semakan anda, mengenal pasti trend dan mencadangkan bidang fokus."
@@ -612,7 +610,6 @@
     "dashboardBody": "Lihat klien aktif, siapa yang memerlukan perhatian, renungan yang belum selesai dan sesi akan datang. Semuanya berkod warna mengikut keutamaan.",
     "clientTitle": "Ruang Kerja Klien",
     "clientBody": "Pilih mana-mana klien untuk melihat gambaran keseluruhan, persediaan sesi, nota dan aktiviti antara sesi mereka. Semuanya di satu tempat.",
-    "activityTitle": "Penjejakan Antara Sesi",
     "activityBody": "Dalam ruang kerja setiap klien, tab Aktiviti menunjukkan semakan, renungan dan metrik penglibatan sepintas lalu.",
     "prepTitle": "Persediaan Sesi & Nota",
     "prepBody": "Jana ringkasan persediaan sesi AI dan urus nota terus dari ruang kerja klien. Tidak perlu bertukar paparan.",
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "Sudah beberapa hari. Tiada tekanan. Gembira anda berada di sini.",
     "moodLow": "Hari ini kedengaran berat. Berlembutlah dengan diri sendiri.",
     "moodMidLow": "Hari yang sedikit goyah. Kita akan buat perkara kecil sahaja.",
-    "moodMid": "Hari yang agak stabil.",
-    "moodHigh": "Hari yang lebih ringan. Wajar disedari.",
     "goodMorning": "Selamat pagi",
     "goodAfternoon": "Selamat petang",
     "goodEvening": "Selamat malam",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "Skor kesejahteraan",
-      "notEnoughData": "Belum cukup semakan dalam julat ini untuk menunjukkan skor. Ia memerlukan sekurang-kurangnya 3 dengan penilaian mood, tidur, tekanan atau tenaga.",
       "vsPrevious": "berbanding {{range}} sebelumnya",
       "description": "Bacaan 0–100 tentang cara anda menilai perasaan, tekanan, tidur, kehidupan seharian dan daya tindak anda, dipuratakan sepanjang tempoh ini."
     },
@@ -3494,7 +3488,6 @@
       "add": "Tambah"
     },
     "day2": {
-      "instructions": "Latih pernafasan 4-7-8: Tarik nafas selama 4 saat, tahan selama 7, hembus selama 8. Lengkapkan 4 kitaran.",
       "startBreathing": "Mula Bernafas",
       "continue": "Teruskan",
       "completedCycles": "✓ Syabas kerana melengkapkan kesemua 4 kitaran!"

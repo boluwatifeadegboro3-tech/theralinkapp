@@ -339,7 +339,6 @@
     "circles": "Liity valvottuihin ryhmäistuntoihin muiden samankaltaisten haasteiden kanssa kamppailevien kanssa. Jaa kokemuksia ja opi toisiltanne turvallisessa tilassa.",
     "assessments": "Näyttöön perustuvat kyselyt (PHQ-9, GAD-7, WHO-5) masennuksen, ahdistuksen ja hyvinvoinnin mittaamiseen ajan mittaan.",
     "skillPractice": "Lyhyitä harjoituksia, kuten hengitystekniikoita ja maadoitusta. Harjoittelu kartuttaa mielenterveytesi työkalupakkia.",
-    "trends": "Katso, miten mielialasi ja stressisi muuttuvat ajan myötä. Kaavat auttavat ymmärtämään, mikä vaikuttaa hyvinvointiisi.",
     "focusAreas": "Tekoälyn tuottamia näkemyksiä edistymisestäsi ja painopistealueista tavoitteidesi ja tilannekatsaustesi perusteella.",
     "dailyQuote": "Henkilökohtaista motivoivaa sisältöä sen perusteella, mitä käyt läpi.",
     "favorites": "Nopea pääsy taitoihin, osioihin tai työkaluihin, jotka olet merkinnyt suosikeiksi.",
@@ -348,7 +347,6 @@
     "continueTrack": "Jatka siitä, mihin jäit nykyisellä oppimispolullasi.",
     "referral": "Jaa suosittelukoodisi ystävillesi. Saatte molemmat maksuttomia premium-päiviä.",
     "therapistConnection": "Yhdisty lisensoituun terapeuttiin saadaksesi ammatillista ohjausta itseapumatkasi rinnalla.",
-    "therapistAssignments": "Terapeuttisi antamia tehtäviä ja harjoituksia istuntojen väliseen harjoitteluun.",
     "therapistChat": "Lähetä turvallisia viestejä yhdistetylle terapeutillesi.",
     "spiral": "Välitön kriisituen työkalu. Ohjaa sinut hengityksen, ajatusten rajaamisen ja maadoituksen läpi alle 7 minuutissa.",
     "insights": "Tekoälyn tilannekatsauksistasi tunnistamia kaavoja, jotka paljastavat suuntauksia ja ehdottavat painopistealueita."
@@ -612,7 +610,6 @@
     "dashboardBody": "Näe aktiiviset asiakkaat, ketkä tarvitsevat huomiota, odottavat pohdinnat ja tulevat istunnot. kaikki värikoodattuna kiireellisyyden mukaan.",
     "clientTitle": "Asiakastyötila",
     "clientBody": "Valitse mikä tahansa asiakas nähdäksesi hänen yleiskatsauksensa, istunnon valmistelun, muistiinpanot ja istuntojen välisen toiminnan. kaikki yhdessä paikassa.",
-    "activityTitle": "Istuntojen välinen seuranta",
     "activityBody": "Kunkin asiakkaan työtilassa Toiminta-välilehti näyttää tilannekatsaukset, pohdinnat ja sitoutumismittarit yhdellä silmäyksellä.",
     "prepTitle": "Istunnon valmistelu ja muistiinpanot",
     "prepBody": "Luo tekoälyavusteisia istuntojen valmisteluyhteenvetoja ja hallinnoi muistiinpanoja suoraan asiakastyötilasta. Ei näkymien vaihtamista.",
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "On kulunut muutama päivä. Ei paineita. Hienoa, että olet täällä.",
     "moodLow": "Tämä päivä kuulostaa raskaalta. Ole lempeä itsellesi.",
     "moodMidLow": "Horjuvampi päivä. Pidetään asiat pieninä.",
-    "moodMid": "Tasainen päivä.",
-    "moodHigh": "Kevyempi päivä. Huomaamisen arvoinen.",
     "goodMorning": "Hyvää huomenta",
     "goodAfternoon": "Hyvää iltapäivää",
     "goodEvening": "Hyvää iltaa",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "Hyvinvointipisteet",
-      "notEnoughData": "Tällä aikavälillä ei ole vielä tarpeeksi tilannekatsauksia pisteiden näyttämiseen. Tarvitaan vähintään 3, joissa on mieliala-, uni-, stressi- tai energia-arvio.",
       "vsPrevious": "verrattuna edelliseen jaksoon ({{range}})",
       "description": "Lukema 0–100 siitä, miten arvioit tunteitasi, stressiäsi, untasi, arkeasi ja selviytymistäsi, keskiarvona tältä ajanjaksolta."
     },
@@ -3494,7 +3488,6 @@
       "add": "Lisää"
     },
     "day2": {
-      "instructions": "Harjoittele 4-7-8-hengitystä: hengitä sisään 4 sekuntia, pidätä 7 sekuntia, hengitä ulos 8 sekuntia. Tee 4 kierrosta.",
       "startBreathing": "Aloita hengitys",
       "continue": "Jatka",
       "completedCycles": "✓ Hienoa, teit kaikki 4 kierrosta!"

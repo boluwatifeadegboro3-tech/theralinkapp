@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "建议的主题",
-    "anxiety": "我对即将到来的情况感到焦虑",
     "moodPatterns": "帮我了解我的情绪模式",
     "groundingTechniques": "有哪些接地气的方法？",
     "stressManagement": "我如何更好地管理压力？",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "新对话",
     "historyLabel": "历史",
-    "notCrisisNote": "Thera 不是危机服务。",
     "getHelpLink": "立即获取帮助",
     "pausedMoment": "你在 {{title}} 中的进度已保存",
     "backToMoment": "返回",

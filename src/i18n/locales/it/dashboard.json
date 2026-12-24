@@ -6,7 +6,6 @@
     "circles": "Unisciti a sessioni di gruppo moderate con altri che affrontano sfide simili. Condividi esperienze e impara gli uni dagli altri in uno spazio sicuro.",
     "assessments": "Questionari basati su evidenze (PHQ-9, GAD-7, WHO-5) per misurare depressione, ansia e benessere nel tempo.",
     "skillPractice": "Brevi esercizi come tecniche di respirazione e radicamento. La pratica costruisce il tuo kit di strumenti per la salute mentale.",
-    "trends": "Vedi come il tuo umore e lo stress cambiano nel tempo. Gli schemi ti aiutano a capire cosa influisce sul tuo benessere.",
     "focusAreas": "Suggerimenti generati dall'AI sui tuoi progressi e sulle aree su cui concentrarti in base ai tuoi obiettivi e ai check-in.",
     "dailyQuote": "Contenuti motivazionali personalizzati basati su ciò su cui stai lavorando.",
     "favorites": "Accesso rapido a competenze, moduli o strumenti che hai contrassegnato come preferiti.",
@@ -15,7 +14,6 @@
     "continueTrack": "Riprendi da dove avevi interrotto nel tuo percorso di apprendimento attuale.",
     "referral": "Condividi il tuo codice di riferimento con gli amici. Entrambi otterrete giorni premium gratuiti.",
     "therapistConnection": "Connettiti con un terapeuta autorizzato per una guida professionale a fianco del tuo percorso di auto-aiuto.",
-    "therapistAssignments": "Compiti ed esercizi assegnati dal tuo terapeuta per la pratica tra le sessioni.",
     "therapistChat": "Invia messaggi sicuri al tuo terapeuta connesso.",
     "spiral": "Strumento di supporto immediato per le crisi. Ti guida attraverso la respirazione, il contenimento dei pensieri e il radicamento in meno di 7 minuti.",
     "insights": "Schemi generati dall'AI dai tuoi check-in, che identificano tendenze e suggeriscono aree su cui concentrarsi."
@@ -279,7 +277,6 @@
     "dashboardBody": "Clienti attivi e sessioni imminenti.",
     "clientTitle": "Area Clienti",
     "clientBody": "Seleziona un cliente per la panoramica.",
-    "activityTitle": "Monitoraggio tra sessioni",
     "activityBody": "La scheda Attività mostra check-in e metriche.",
     "prepTitle": "Preparazione & Note",
     "prepBody": "Genera riepiloghi di preparazione AI.",
@@ -2186,8 +2183,6 @@
     "fewDaysSince": "Sono passati alcuni giorni. Nessuna pressione. siamo solo felici che tu sia qui.",
     "moodLow": "Oggi sembra pesante. Vacci piano con te stesso.",
     "moodMidLow": "Una giornata un po' incerta. Manterremo le cose piccole.",
-    "moodMid": "Una giornata di quelle stabili.",
-    "moodHigh": "Una giornata più leggera. vale la pena notarlo.",
     "goodMorning": "Buongiorno",
     "goodAfternoon": "Buon pomeriggio",
     "goodEvening": "Buonasera",
@@ -2689,7 +2684,6 @@
     },
     "scoreCard": {
       "title": "Punteggio di benessere",
-      "notEnoughData": "Non ci sono ancora abbastanza check-in in questo periodo per mostrare un punteggio — ne servono almeno 3 con una valutazione di umore, sonno, stress o energia.",
       "vsPrevious": "rispetto ai {{range}} precedenti",
       "description": "Una lettura da 0 a 100 di come hai valutato sentimenti, stress, sonno, vita quotidiana e capacità di far fronte, in media su questo periodo."
     },
@@ -3442,7 +3436,6 @@
       "add": "Aggiungi"
     },
     "day2": {
-      "instructions": "Pratica la respirazione 4-7-8: Inspira per 4 secondi, trattieni per 7, espira per 8. Completa 4 cicli.",
       "startBreathing": "Inizia a Respirare",
       "continue": "Continua",
       "completedCycles": "✓ Ottimo lavoro, hai completato tutti e 4 i cicli!"

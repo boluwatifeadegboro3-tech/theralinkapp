@@ -29,7 +29,7 @@
     },
     "numb-detached": {
       "title": "你還在。",
-      "regulation": "觸控你身邊的事物。注意它的質地。溫度。你正在回來。慢慢地。不著急。"
+      "regulation": "觸摸你身邊的事物。注意它的質地。溫度。你正在回來。慢慢地。不著急。"
     },
     "everything-wrong": {
       "title": "沒關係。",
@@ -187,7 +187,7 @@
     },
     "grounding": {
       "see": "環顧四周，說出你能看到的 5 樣東西。",
-      "touch": "觸控附近的東西，感受 4 種不同的質感。",
+      "touch": "觸摸附近的東西，感受 4 種不同的質感。",
       "listen": "仔細聽，注意周圍的 3 種聲音。",
       "smell": "注意你能聞到的 2 種氣味。",
       "taste": "注意你能嚐到的 1 種味道。",
@@ -214,7 +214,7 @@
     "startBodyScanAria": "開始快速身體掃描：45 秒釋放緊張感",
     "bodyScanTitle": "快速身體掃描",
     "bodyScanDesc": "45 秒釋放緊張感",
-    "breathingHowToSummary": "一種有節奏的呼吸方式，能在三輪迴圈中逐漸減慢心率：吸氣、屏息、呼氣。",
+    "breathingHowToSummary": "一種有節奏的呼吸方式，能在三輪循環中逐漸減慢心率：吸氣、屏息、呼氣。",
     "breathingHowToSteps": [
       "Follow the circle and the instruction on screen: breathe in, hold, then breathe out.",
       "Repeat for three rounds. It keeps going on its own, no need to tap anything.",
@@ -460,7 +460,7 @@
         },
         {
           "title": "Name Emotion",
-          "instruction": "留意那個念頭迴圈。幫它貼上標籤：「我現在有個念頭是……」不要和它對抗。"
+          "instruction": "留意那個念頭循環。幫它貼上標籤：「我現在有個念頭是……」不要和它對抗。"
         },
         {
           "title": "認知重塑",
@@ -472,7 +472,7 @@
         },
         {
           "title": "Follow-Up",
-          "instruction": "你打破了迴圈。這很有力量。幾個小時後再關心一下自己。"
+          "instruction": "你打破了循環。這很有力量。幾個小時後再關心一下自己。"
         }
       ]
     },

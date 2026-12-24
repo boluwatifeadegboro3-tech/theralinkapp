@@ -2242,7 +2242,6 @@
     "dayOf": "Dia {{day}} de {{total}}",
     "cooldown": {
       "dayComplete": "Dia {{day}} concluído ✓",
-      "comeBackTomorrow": "Volte amanhã para o Dia {{day}}. Cada dia é liberado 24 horas depois de concluir o anterior.",
       "backToDashboard": "Voltar ao Painel"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "Kit de Ferramentas",
     "intro": "Tudo o que é prático em um só lugar, organizado por quando você precisa.",
     "finder": {
-      "heading": "Conte-nos o que você está passando",
-      "placeholder": "Por exemplo: não consigo parar de pensar no trabalho",
-      "emptyText": "Nada correspondeu a essas palavras ainda. Tente descrever o próprio sentimento, como sobrecarregado(a), irritado(a) ou sem conseguir dormir.",
       "openLabel": "Começar"
     },
     "sectionsAriaLabel": "Seções do kit de ferramentas",
@@ -2330,9 +2326,7 @@
       "skills": "Habilidades"
     },
     "exercisesHeading": "Exercícios",
-    "exercisesIntro": "Exercícios pontuais para um momento difícil agora. Você abre um, faz, e sente a diferença em poucos minutos.",
     "skillsHeading": "Habilidades",
-    "skillsIntro": "Coisas que você pratica mais de uma vez. Elas exigem repetição em vez de uma única tentativa, e ficam mais fáceis a cada vez que você volta.",
     "mainAriaLabel": "Kit de ferramentas",
     "skillMeta": "{{duration}} min · praticar novamente",
     "titlePlain": "Ferramentas",

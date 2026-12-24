@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Àwọn Ìlànà Ìdúróṣinṣin",
-    "subtitle": "Gbìyànjú àwọn ìlànà rírọrùn wọ̀nyí láti ràn ọ́ lọ́wọ́ láti mú ọ̀nà ẹ̀mí rẹ balẹ̀ nísinsinyí.",
     "tip1": "Mí mímí díẹ̀díẹ̀: fà sí inú fún ìṣẹ́jú-ààyá mẹ́rin, fà jáde fún ìṣẹ́jú-ààyá mẹ́fà (ṣe é ní ìgbà márùn-ún).",
     "tip2": "Pe orúkọ nǹkan márùn-ún tí o rí, mẹ́rin tí o nímọ̀lára, mẹ́ta tí o gbọ́.",
     "tip3": "Lọ sí ibi tí ó léwu dínà, tí ó sì ní ìmọ́lẹ̀ tí ó bá ṣeéṣe.",
@@ -89,5 +88,17 @@
     "titleNamed": "Ìtìlẹ́yìn láti ọ̀dọ̀ {{org}}",
     "line": "Ìlà ìrànlọ́wọ́ òṣìṣẹ́",
     "contact": "Ẹni tí a lè kàn sí nípa àlàáfíà"
+  },
+  "safetyPlan": {
+    "makeTitle": "Ṣe Ètò Ìdojúkọ Ìdààmú kan",
+    "makeBody": "Ó dára jù láti ṣe é ní ọjọ́ tí ọkàn balẹ̀. Yóò wà níbí nígbàkigbà tí o bá nílò rẹ̀.",
+    "helps": "Ohun tó ń ràn mí lọ́wọ́",
+    "around": "Àwọn ènìyàn àti ibi tí mo lè wà",
+    "safer": "Mímú kí àyíká mi láàbò sí i",
+    "reasons": "Ohun tó ṣe pàtàkì sí mi",
+    "title": "Ètò Ìdojúkọ Ìdààmú mi",
+    "edit": "Ṣàtúnṣe",
+    "people": "Àwọn ènìyàn tí mo lè pè",
+    "call": "Pe {{name}}"
   }
 }

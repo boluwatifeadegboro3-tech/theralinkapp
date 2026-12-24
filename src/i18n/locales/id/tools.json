@@ -2242,7 +2242,6 @@
     "dayOf": "Hari {{day}} dari {{total}}",
     "cooldown": {
       "dayComplete": "Hari {{day}} selesai ✓",
-      "comeBackTomorrow": "Kembali besok untuk Hari {{day}}. Setiap hari terbuka 24 jam setelah menyelesaikan hari sebelumnya.",
       "backToDashboard": "Kembali ke Dasbor"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "Perangkat",
     "intro": "Semua yang praktis di satu tempat, diurutkan menurut kapan Anda membutuhkannya.",
     "finder": {
-      "heading": "Ceritakan apa yang sedang Anda alami",
-      "placeholder": "Contoh: Saya tidak bisa berhenti memikirkan pekerjaan",
-      "emptyText": "Belum ada yang cocok dengan kata-kata tersebut. Coba jelaskan perasaannya secara langsung, seperti kewalahan, marah, atau tidak bisa tidur.",
       "openLabel": "Mulai"
     },
     "sectionsAriaLabel": "Bagian perangkat",
@@ -2330,9 +2326,7 @@
       "skills": "Keterampilan"
     },
     "exercisesHeading": "Latihan",
-    "exercisesIntro": "Latihan sekali pakai untuk momen yang sedang sulit sekarang. Anda membukanya, melakukannya, dan merasakan perbedaannya dalam beberapa menit.",
     "skillsHeading": "Keterampilan",
-    "skillsIntro": "Hal-hal yang Anda latih lebih dari sekali. Ini membutuhkan pengulangan, bukan sekali percobaan, dan menjadi lebih mudah setiap kali Anda kembali.",
     "mainAriaLabel": "Perangkat",
     "skillMeta": "{{duration}} mnt · latih lagi",
     "titlePlain": "Perangkat",

@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "सुझाए गए विषय",
-    "anxiety": "मैं आने वाली स्थिति को लेकर चिंतित हूँ",
     "moodPatterns": "मेरे मूड पैटर्न्स को समझने में मेरी मदद करें",
     "groundingTechniques": "कुछ ग्राउंडिंग तकनीकें क्या हैं?",
     "stressManagement": "मैं तनाव को बेहतर तरीके से कैसे प्रबंधित कर सकती हूँ?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "नई चैट",
     "historyLabel": "इतिहास",
-    "notCrisisNote": "थेरा संकट सेवा नहीं है।",
     "getHelpLink": "अभी मदद लें",
     "pausedMoment": "{{title}} में आपकी जगह सेव है",
     "backToMoment": "वापस जाएँ",

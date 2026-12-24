@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium årlig"
   },
   "features": {
-    "basicCheckins": "3 Thera-incheckningar per dag",
     "basicGrounding": "Grundläggande jordnings- och andningsverktyg",
     "breathPacing": "Andningstempoövningar",
     "readOnlyContent": "Bibliotek med resurser för psykisk hälsa",
@@ -18,12 +17,10 @@
     "contextAware": "Kontextmedvetna svar som lär sig av dig",
     "nightMode": "Nattstöd. alltid där när det är svårast",
     "humanCoaching": "Tillgång till personlig coachning",
-    "prioritySupport": "Prioriterad support och tidig åtkomst till nya funktioner",
     "fourMonthsFree": "4 månader gratis. bäst värde"
   },
   "upgrade": {
     "title": "Uppgradera till Premium",
-    "subtitle": "Lås upp hela din verktygslåda för mentalt välmående",
     "monthly": "Månadsvis",
     "yearly": "Årsvis",
     "save": "Spara {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Användningsgräns nådd",
-    "aiMessages": "Du har använt dina Thera-incheckningar för idag",
     "spiral": "Du har nått din dagliga gräns för spiralavbrott",
     "calmNow": "Du har nått din dagliga gräns för Lugna-nu",
     "upgradePrompt": "Uppgradera för obegränsad åtkomst"

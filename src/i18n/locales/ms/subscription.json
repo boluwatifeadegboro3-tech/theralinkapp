@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium Tahunan"
   },
   "features": {
-    "basicCheckins": "3 semakan Thera sehari",
     "basicGrounding": "Alat asas membumikan diri & pernafasan",
     "breathPacing": "Latihan rentak pernafasan",
     "readOnlyContent": "Perpustakaan sumber kesihatan mental",
@@ -18,12 +17,10 @@
     "contextAware": "Respons peka konteks yang belajar daripada anda",
     "nightMode": "Sokongan waktu malam. Sentiasa ada apabila keadaan paling sukar",
     "humanCoaching": "Akses bimbingan manusia secara 1-ke-1",
-    "prioritySupport": "Sokongan keutamaan & akses awal kepada ciri baharu",
     "fourMonthsFree": "4 bulan percuma. Nilai terbaik"
   },
   "upgrade": {
     "title": "Naik Taraf ke Premium",
-    "subtitle": "Buka kit alat kesejahteraan mental anda sepenuhnya",
     "monthly": "Bulanan",
     "yearly": "Tahunan",
     "save": "Jimat {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Had Penggunaan Dicapai",
-    "aiMessages": "Anda telah menggunakan semakan Thera anda untuk hari ini",
     "spiral": "Anda telah mencapai had harian Pemutus Spiral anda",
     "calmNow": "Anda telah mencapai had harian Calm-Now anda",
     "upgradePrompt": "Naik taraf untuk akses tanpa had"

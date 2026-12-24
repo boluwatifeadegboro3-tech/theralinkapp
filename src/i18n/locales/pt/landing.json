@@ -1,18 +1,13 @@
 {
   "hero": {
     "tagline": "Theralink",
-    "headline": "O sistema operacional para a saúde mental moderna",
     "subheadline": "Reduza a administração, gerencie sua carga de pacientes, apoie clientes entre as sessões e faça sua clínica crescer. tudo em uma única plataforma.",
-    "cta": "Comece a usar Theralink",
-    "loginCta": "Entrar",
     "trustLine": "Construído com feedback de terapeutas.",
     "osTagline": "O sistema operacional para a saúde mental moderna",
     "toggleTherapist": "Sou terapeuta",
     "toggleClient": "Sou cliente"
   },
   "problem": {
-    "title": "A terapia não para quando a sessão termina.",
-    "subtitle": "A maioria dos desafios terapêuticos acontece entre as sessões:",
     "painPoints": {
       "regulation": "Clientes têm dificuldades com a regulação emocional",
       "insights": "Insights importantes são esquecidos entre as sessões",
@@ -40,11 +35,9 @@
     }
   },
   "howItWorks": {
-    "title": "Como os terapeutas usam Theralink",
     "steps": {
       "invite": {
-        "title": "Convidar clientes",
-        "description": "Os terapeutas escolhem clientes adequados que podem se beneficiar do suporte entre sessões."
+        "title": "Convidar clientes"
       },
       "engage": {
         "title": "Clientes se envolvem entre as sessões",
@@ -57,7 +50,6 @@
     }
   },
   "benefits": {
-    "title": "Construído para apoiar seu trabalho clínico",
     "subtitle": "Theralink ajuda os terapeutas a:",
     "items": [
       "Melhorar o engajamento do cliente entre as sessões",
@@ -83,9 +75,6 @@
     "quotesHeading": "O que os primeiros usuários estão dizendo"
   },
   "finalCta": {
-    "title": "Torne a terapia mais eficaz entre as sessões.",
-    "subtitle": "Theralink foi construído para ajudar os terapeutas a estender seu impacto além da sala de terapia.",
-    "button": "Comece com Theralink",
     "secondary": "Explorar ferramentas para terapeutas",
     "trustLine": "Para terapeutas que apoiam a mudança real."
   },
@@ -537,7 +526,6 @@
     "navGetStarted": "Começar",
     "eyebrow": "Para organizações",
     "heading": "Apoio estruturado ao bem-estar para toda a sua comunidade.",
-    "subheading": "O Theralink ajuda universidades e empresas a oferecer apoio contínuo e acessível ao bem-estar mental, conectado a cuidados profissionais quando necessário.",
     "ctaPrimary": "Configure sua organização",
     "ctaSecondary": "Fale conosco",
     "audiences": {

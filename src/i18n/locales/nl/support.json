@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "Voorgestelde onderwerpen",
-    "anxiety": "Ik voel me angstig over een komende situatie",
     "moodPatterns": "Help me mijn stemmingspatronen te begrijpen",
     "groundingTechniques": "Wat zijn enkele grounding-technieken?",
     "stressManagement": "Hoe kan ik beter omgaan met stress?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Nieuwe chat",
     "historyLabel": "Geschiedenis",
-    "notCrisisNote": "Thera is geen crisisdienst.",
     "getHelpLink": "Nu hulp krijgen",
     "pausedMoment": "Je plek in {{title}} is bewaard",
     "backToMoment": "Ga terug",

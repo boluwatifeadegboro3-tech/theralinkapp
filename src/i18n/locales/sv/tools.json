@@ -2329,7 +2329,6 @@
     "dayOf": "Dag {{day}} av {{total}}",
     "cooldown": {
       "dayComplete": "Dag {{day}} slutförd ✓",
-      "comeBackTomorrow": "Kom tillbaka imorgon för dag {{day}}. Varje dag låses upp 24 timmar efter att föregående slutförts.",
       "backToDashboard": "Tillbaka till instrumentpanelen"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "Verktygslåda",
     "intro": "Allt praktiskt på ett ställe, sorterat efter när du behöver det.",
     "finder": {
-      "heading": "Berätta kort vad du går igenom",
-      "placeholder": "En eller två meningar räcker, t.ex. rusande tankar innan sömn, eller fruktan för jobbet imorgon",
-      "emptyText": "Inget matchade dessa ord än. Prova att beskriva själva känslan, som överväldigad, arg eller kan inte sova.",
       "openLabel": "Starta"
     },
     "sectionsAriaLabel": "Verktygslådesektioner",
@@ -2417,9 +2413,7 @@
       "skills": "Övningar att återkomma till"
     },
     "exercisesHeading": "Övningar",
-    "exercisesIntro": "Engångsövningar för en stund som är svår just nu. Du öppnar en, gör den, och känner skillnaden på några minuter.",
     "skillsHeading": "Övningar att återkomma till",
-    "skillsIntro": "Saker du övar på mer än en gång. De kräver upprepning snarare än ett enda försök, och de blir lättare varje gång du återkommer.",
     "mainAriaLabel": "Verktygslåda",
     "skillMeta": "{{duration}} min · öva igen",
     "titlePlain": "Verktygslåda",

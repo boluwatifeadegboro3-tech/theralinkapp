@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Dabarun Kwantar da Hankali",
-    "subtitle": "Gwada waɗannan dabaru masu sauƙi don taimakawa kwantar da tsarin jijiyoyinka yanzu.",
     "tip1": "Yi numfashi a hankali: shaƙa iska na daƙiƙa 4, fitar da ita na daƙiƙa 6 (maimaita sau 5).",
     "tip2": "Faɗi abubuwa 5 da kake gani, 4 da kake ji a jiki, 3 da kake ji da kunne.",
     "tip3": "Je wurin da yafi aminci kuma mai haske idan zai yiwu.",
@@ -89,5 +88,17 @@
     "titleNamed": "Tallafi daga {{org}}",
     "line": "Layin taimakon ma'aikata",
     "contact": "Mai tuntuɓa kan lafiyar rai"
+  },
+  "safetyPlan": {
+    "makeTitle": "Yi shirin jurewar gaggawa",
+    "makeBody": "Ya fi kyau a yi shi a ranar da ake da natsuwa. Sannan zai kasance a nan duk lokacin da ka buƙace shi.",
+    "helps": "Abin da yake taimaka mini",
+    "around": "Mutane da wuraren da zan kasance",
+    "safer": "Ƙara wa wurina aminci",
+    "reasons": "Abin da yake da muhimmanci a gare ni",
+    "title": "Shirina na jurewar gaggawa",
+    "edit": "Gyara",
+    "people": "Mutanen da zan iya kira",
+    "call": "Kira {{name}}"
   }
 }

@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium Tahunan"
   },
   "features": {
-    "basicCheckins": "3 check-in Thera per hari",
     "basicGrounding": "Alat grounding & pernapasan inti",
     "breathPacing": "Latihan mengatur napas",
     "readOnlyContent": "Perpustakaan sumber daya kesehatan mental",
@@ -18,12 +17,10 @@
     "contextAware": "Respons sadar konteks yang belajar dari Anda",
     "nightMode": "Dukungan malam hari. selalu ada saat paling sulit",
     "humanCoaching": "Akses coaching 1 lawan 1 dengan manusia",
-    "prioritySupport": "Dukungan prioritas & akses awal ke fitur baru",
     "fourMonthsFree": "Gratis 4 bulan. nilai terbaik"
   },
   "upgrade": {
     "title": "Tingkatkan ke Premium",
-    "subtitle": "Buka seluruh perangkat kesehatan mental Anda",
     "monthly": "Bulanan",
     "yearly": "Tahunan",
     "save": "Hemat {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Batas Penggunaan Tercapai",
-    "aiMessages": "Anda telah menggunakan check-in Thera Anda untuk hari ini",
     "spiral": "Anda telah mencapai batas Interupsi Spiral harian Anda",
     "calmNow": "Anda telah mencapai batas Calm-Now harian Anda",
     "upgradePrompt": "Tingkatkan untuk akses tanpa batas"
