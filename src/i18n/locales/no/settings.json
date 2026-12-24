@@ -350,7 +350,7 @@
     "sectionHeading": "Vær synlig for nye klienter",
     "sectionDescription": "Theralink kan liste deg på vår offentlige «Finn en terapeut»-side. Du bestemmer om du vil bli listet. Endringer publiseres umiddelbart.",
     "listMeLabel": "List meg på Theralinks «Finn en terapeut»-side",
-    "liveBadge": "Live",
+    "liveBadge": "I gang",
     "allFieldsRequired": "Alle felt er obligatoriske for å gå live. Endringer lagres og publiseres på nytt umiddelbart.",
     "displayNameLabel": "Offentlig visningsnavn",
     "photoLabel": "Bilde",
@@ -629,7 +629,10 @@
     "cancelledToast": "Thera Plus avsluttes {{date}}",
     "keptToast": "Thera Plus fortsetter",
     "failed": "Det virket ikke. Prøv igjen.",
-    "loadFailed": "Abonnementet ditt kunne ikke lastes."
+    "loadFailed": "Abonnementet ditt kunne ikke lastes.",
+    "none": "Du har ikke noe abonnement. Alt i Theralink er inkludert.",
+    "subscription": "Abonnement",
+    "manage": "Administrer eller avslutt"
   },
   "profileOverview": {
     "you": "Du",

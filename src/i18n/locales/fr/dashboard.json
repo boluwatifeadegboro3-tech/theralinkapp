@@ -1280,7 +1280,7 @@
         "measures": {
           "mood": "Humeur",
           "stress": "Stress",
-          "checkins": "Check-ins",
+          "checkins": "Bilans",
           "reflections": "Réflexions écrites"
         },
         "scales": {
@@ -1465,9 +1465,9 @@
         "body": "Des cercles de soutien de groupe, une bibliothèque de parcours guidés, des outils pour s'ancrer ou se réinitialiser, et un moyen de trouver un vrai thérapeute si vous n'en avez pas encore — tout est là, quand vous en avez besoin."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "Les rappels sont désactivés",
+        "body": "Les rappels de bilan sont désactivés au départ. Si tu veux un petit rappel quotidien en douceur, ouvre tes paramètres de notification et active les rappels à l'heure qui te convient.",
+        "actionLabel": "Ouvrir les paramètres de notification"
       },
       "betweenSessions": {
         "actionLabel": "Ouvrir mon thérapeute",
@@ -2968,13 +2968,13 @@
       "oppositeAction": "Action opposée",
       "valuesCompass": "Boussole des valeurs",
       "momentRestlessWrite": "Agitation : prochaine étape",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "Ton propre Moment",
       "momentSelfDoubtWrite": "Doutes : posés par écrit",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Réflexion de la Bibliothèque",
+      "momentAshamedWrite": "Honte : des mots bienveillants",
+      "momentTearfulWrite": "Larmes : ce qu'il y a derrière",
+      "momentDreadingWrite": "Appréhension : un petit pas",
+      "momentGuiltyWrite": "Culpabilité : réparer ou lâcher prise",
       "momentWorstBestLikelyWrite": "Le pire, le meilleur, le plus probable",
       "momentMessageMyExWrite": "Un message que je n'ai pas envoyé",
       "momentThinkingAboutThemWrite": "La vue d'ensemble",
@@ -3134,7 +3134,7 @@
       "completed": "Terminé"
     },
     "historyKind": {
-      "checkIn": "Check-in",
+      "checkIn": "Bilan",
       "journal": "Journal",
       "reflection": "Réflexion",
       "eveningRitual": "Rituel du soir",
@@ -3567,7 +3567,7 @@
       "title": "Reçu de séance",
       "generatedOn": "Généré le {{date}}",
       "therapist": "Thérapeute",
-      "client": "Client",
+      "client": "Patient",
       "sessionDate": "Date de la séance",
       "cptCode": "Code CPT",
       "diagnosisCode": "Code de diagnostic",
@@ -3913,7 +3913,7 @@
     "title": "Que peut voir votre thérapeute ?",
     "intro": "Vous êtes connectés, et rien n'est encore partagé. Partager l'aide à comprendre votre semaine. Vous pouvez changer cela à tout moment dans Confidentialité.",
     "legend": "Mon thérapeute peut voir",
-    "checkIns": "Check-ins",
+    "checkIns": "Bilans",
     "checkInsBody": "Votre ressenti, ce que vous avez écrit et les résultats de vos bilans",
     "practices": "Écrits et pratiques",
     "practicesBody": "Votre journal, les exercices, les Moments et les étapes terminées",

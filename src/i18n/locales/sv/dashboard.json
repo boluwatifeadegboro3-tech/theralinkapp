@@ -409,7 +409,7 @@
   "stress": {
     "veryCalm": "Mycket lugn",
     "calm": "Lugn",
-    "neutral": "Neutral",
+    "neutral": "Neutralt",
     "stressed": "Stressad",
     "veryStressed": "Mycket stressad"
   },
@@ -2304,7 +2304,7 @@
       "Låg",
       "Stabil",
       "Hög",
-      "Full"
+      "Fullt"
     ],
     "saving": "Sparar…",
     "logIt": "Logga det",
@@ -2407,7 +2407,7 @@
     "dismissAriaLabel": "Inte nu"
   },
   "theraPulseCard": {
-    "label": "Thera Pulse",
+    "label": "Thera Puls",
     "dismissAriaLabel": "Avvisa pulsen",
     "scaleLow": "Lågt",
     "scaleHigh": "Högt",
@@ -3059,10 +3059,10 @@
       "momentAnxiousWrite": "Ängslig: skrivet ner",
       "momentCantSleepWrite": "Kan inte sova: skrivet ner",
       "momentNumbWrite": "Avstängd: skrivet ner",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "momentAshamedWrite": "Skam: snälla ord",
+      "momentTearfulWrite": "Nära till tårar: vad det handlar om",
+      "momentDreadingWrite": "Att bäva för något: ett litet steg",
+      "momentGuiltyWrite": "Skuld: gottgör eller släpp taget",
       "momentRestlessWrite": "Rastlös: nästa steg",
       "momentCustomWrite": "Din egen Stund",
       "momentSelfDoubtWrite": "Självtvivel: nedskrivet",

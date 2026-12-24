@@ -54,6 +54,7 @@ import { shareWithClients, type ShareWithClientInput } from '@/lib/shareWithClie
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 import { loadAllClientPrivateDetails, withPrivateDetails } from '@/lib/clientPrivateDetails';
+import { useSay } from '@/i18n/plain';
 
 const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'saved', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
 
@@ -88,6 +89,7 @@ interface BatchAssignmentRow {
 }
 
 export default function Therapist() {
+  const say = useSay();
   usePageMeta(PAGE_META.therapistConsole);
   const { user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -483,7 +485,7 @@ export default function Therapist() {
         const customLabel = (client.settings as any)?.custom_label as string | null;
         const baseNickname = customLabel || profileById.get(lookupId)?.nickname || fallbackName;
         // An example client is always labelled, so it is never mistaken for a real person.
-        const resolvedNickname = (client as { is_demo?: boolean }).is_demo && !/example|demo/i.test(baseNickname) ? `${baseNickname} (example)` : baseNickname;
+        const resolvedNickname = (client as { is_demo?: boolean }).is_demo && !/example|demo/i.test(baseNickname) ? say('{{baseNickname}} (example)', { baseNickname }) : baseNickname;
         const clientProfile = { nickname: resolvedNickname };
 
         if (client.status !== 'active') {
@@ -757,7 +759,7 @@ export default function Therapist() {
         toast({
           title: names.length === data.clientIds.length && names.length > 0 && names.length <= 3
             ? t('assignments.sentToNames', { names: names.join(', '), defaultValue: 'Sent to {{names}}' })
-            : t('assignments.sentToCount', { count: data.clientIds.length, defaultValue: data.clientIds.length === 1 ? 'Sent' : 'Sent to {{count}} people' }),
+            : say(data.clientIds.length === 1 ? 'Sent' : 'Sent to {{people}} people', { people: data.clientIds.length }),
           description: t('assignments.sentWhere', 'It shows in their Care plan.'),
         });
         setAssignOpen(false);

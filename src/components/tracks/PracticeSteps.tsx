@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useSay } from '@/i18n/plain';
 
 const TIMER_OPTIONS = [1, 3, 5] as const;
 
@@ -10,6 +11,7 @@ const TIMER_OPTIONS = [1, 3, 5] as const;
  * step off, and optionally run a short practice timer.
  */
 export function PracticeSteps({ steps, storageKey }: { steps: string[]; storageKey: string }) {
+  const say = useSay();
   const [done, setDone] = useState<boolean[]>(() => {
     try {
       const raw = localStorage.getItem(storageKey);
@@ -46,7 +48,7 @@ export function PracticeSteps({ steps, storageKey }: { steps: string[]; storageK
     <div className="space-y-4">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Steps · {count} of {steps.length} done
+          {say('Steps: {{done}} of {{total}} done', { done: count, total: steps.length })}
         </p>
         <ul className="mt-2 space-y-2">
           {steps.map((step, i) => (
@@ -69,15 +71,15 @@ export function PracticeSteps({ steps, storageKey }: { steps: string[]; storageK
             </li>
           ))}
         </ul>
-        {all && <p className="mt-3 text-sm font-medium text-primary" role="status">Practice complete. Nice work taking the time.</p>}
+        {all && <p className="mt-3 text-sm font-medium text-primary" role="status">{say('Practice complete. Nice work taking the time.')}</p>}
       </div>
 
       <div className="rounded-xl border border-border bg-background p-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Practice timer</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{say('Practice timer')}</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {left === null ? (
             <>
-              <div role="radiogroup" aria-label="Timer length" className="flex gap-1">
+              <div role="radiogroup" aria-label={say('Timer length')} className="flex gap-1">
                 {TIMER_OPTIONS.map((m) => (
                   <button
                     key={m}
@@ -87,24 +89,24 @@ export function PracticeSteps({ steps, storageKey }: { steps: string[]; storageK
                     onClick={() => setMinutes(m)}
                     className={cn('rounded-full border px-3 py-1 text-sm', minutes === m ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-foreground')}
                   >
-                    {m} min
+                    {say('{{minutes}} min', { minutes: m })}
                   </button>
                 ))}
               </div>
               <Button type="button" size="sm" onClick={() => { setLeft(minutes * 60); setRunning(true); }}>
-                <Play className="mr-1 h-4 w-4" aria-hidden /> Start
+                <Play className="mr-1 h-4 w-4" aria-hidden /> {say('Start')}
               </Button>
             </>
           ) : (
             <>
-              <span className="font-display text-2xl tabular-nums text-foreground" aria-live="polite">{left === 0 ? 'Time is up' : fmt(left)}</span>
+              <span className="font-display text-2xl tabular-nums text-foreground" aria-live="polite">{left === 0 ? say('Time is up') : fmt(left)}</span>
               {left > 0 && (
                 <Button type="button" size="sm" variant="outline" onClick={() => setRunning((r) => !r)}>
-                  {running ? <><Pause className="mr-1 h-4 w-4" aria-hidden /> Pause</> : <><Play className="mr-1 h-4 w-4" aria-hidden /> Resume</>}
+                  {running ? <><Pause className="mr-1 h-4 w-4" aria-hidden /> {say('Pause')}</> : <><Play className="mr-1 h-4 w-4" aria-hidden /> {say('Resume')}</>}
                 </Button>
               )}
               <Button type="button" size="sm" variant="ghost" onClick={() => { setRunning(false); setLeft(null); }}>
-                <RotateCcw className="mr-1 h-4 w-4" aria-hidden /> Reset
+                <RotateCcw className="mr-1 h-4 w-4" aria-hidden /> {say('Reset')}
               </Button>
             </>
           )}

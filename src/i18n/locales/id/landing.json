@@ -144,7 +144,8 @@
       "answer": "Dari konsol terapis Anda, kirimkan undangan email pribadi. Klien Anda mendaftar dalam waktu kurang dari satu menit dan bergabung dengan daftar klien Anda. sepenuhnya gratis bagi mereka."
     },
     "q4": {
-      "question": "Apakah benar-benar gratis untuk klien saya?"
+      "question": "Apakah benar-benar gratis untuk klien saya?",
+      "answer": "Klien Anda tidak membayar apa pun untuk bergabung dengan Anda, melakukan check-in, atau mengirim pesan kepada Anda. Biaya sesi Anda tentukan sendiri. Lihat <pricing>harga untuk terapis</pricing>."
     },
     "q5": {
       "question": "Apa yang terjadi pada data klien jika saya membatalkan?",
@@ -161,7 +162,8 @@
         "answer": "Tidak. Theralink bekerja baik kamu sedang menemui terapis atau tidak. Ini adalah ruang pribadi untuk memeriksa diri sendiri dan mendapatkan dukungan di antara momen-momen sulit dalam hidup."
       },
       "q2": {
-        "question": "Apakah benar-benar gratis?"
+        "question": "Apakah benar-benar gratis?",
+        "answer": "Ya. Semua yang ada di Theralink gratis, termasuk hingga 100 balasan per hari dari Thera, pendamping AI kami. Terapis mungkin mengenakan biaya untuk sesi mereka."
       },
       "q3": {
         "question": "Apakah informasi saya privat?",

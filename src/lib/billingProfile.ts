@@ -1,3 +1,4 @@
+import { inEnglish, type Say } from '@/i18n/plain';
 /** Practitioner details printed on insurance receipts (superbills). */
 export interface BillingProfile {
   practice_name: string | null;
@@ -21,16 +22,16 @@ export function isValidNpi(value: string): boolean {
 }
 
 /** Rows to print, skipping anything the therapist hasn't filled in. */
-export function billingProfileRows(p: BillingProfile | null): Array<[string, string]> {
+export function billingProfileRows(p: BillingProfile | null, say: Say = inEnglish): Array<[string, string]> {
   if (!p) return [];
   const licence = [p.license_number, p.license_state].filter(Boolean).join(' · ');
   const rows: Array<[string, string | null]> = [
-    ['Practice', p.practice_name],
+    [say('Practice'), p.practice_name],
     ['NPI', p.npi],
-    ['Licence', licence || null],
-    ['Taxonomy code', p.taxonomy_code],
-    ['Address', p.practice_address],
-    ['Phone', p.practice_phone],
+    [say('Licence'), licence || null],
+    [say('Taxonomy code'), p.taxonomy_code],
+    [say('Address'), p.practice_address],
+    [say('Phone'), p.practice_phone],
   ];
   return rows.filter((r): r is [string, string] => !!r[1] && r[1].trim() !== '');
 }

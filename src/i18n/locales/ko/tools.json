@@ -598,48 +598,48 @@
             "time": "3분"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "부끄러움 덜어내기",
+            "description": "확 달아오르는 부끄러움이나 창피함을 누그러뜨려요",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "눈물이 날 것 같을 때",
+            "description": "밀려오는 눈물을 안전하게 흘려보내요",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "다가올 일이 두려울 때",
+            "description": "다가올 일에 대한 두려움을 작은 한 걸음으로 바꿔요",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "죄책감 다루기",
+            "description": "죄책감을 느낄 일인지 살펴보고, 바로잡거나 내려놓아요",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "마음이 아플 때",
+            "description": "이별이나 관계의 상실로 아픈 마음을 다독여요",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "질투가 올라올 때",
+            "description": "질투나 부러움을 행동으로 옮기지 않고 알아차려요",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "고향이 그리움",
+            "description": "집이 그립거나 멀리 있는 사람이 보고 싶을 때의 위로",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "시험이나 면접 긴장",
+            "description": "시험이나 면접 전 긴장을 가라앉혀요",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "다툰 후",
+            "description": "다툰 뒤 마음을 식히고 차분한 다음 걸음을 골라요",
             "time": "3 min"
           },
           "sensory-reset": {
@@ -844,14 +844,18 @@
       "course": "과정"
     },
     "backTo": "{{section}}(으)로 돌아가기",
-    "unsavedWhat": "이 연습에 작성한 내용"
+    "unsavedWhat": "이 연습에 작성한 내용",
+    "pickTopic": "주제 선택",
+    "howToUse": "사용 방법",
+    "howToUseBody": "가장 짧은 것부터 시작하세요. 도움이 되면 저장하세요. 그렇지 않으면 다음 것을 해 보세요.",
+    "seeAllInTopic": "이 주제의 {{count}}개 모두 보기"
   },
   "habitTracker": {
     "title": "습관 트래커",
     "description": "일관된 일상 습관을 만들어보세요. 매일 체크하여 주간 진행 상황을 확인하세요.",
     "addPlaceholder": "예: 약 복용하기, 15분 걷기...",
     "emptyState": "추적을 시작하려면 위에 첫 번째 습관을 추가하세요",
-    "habitColumn": "Habit",
+    "habitColumn": "습관",
     "habitAdded": "습관이 추가되었어요",
     "habitRemoved": "습관이 삭제되었어요",
     "toastSaveFailedTitle": "변경 내용을 저장할 수 없습니다",
@@ -890,7 +894,7 @@
     "description": "가장 덜 불안한 것부터 가장 불안한 것까지, 두려운 상황에 점진적으로 맞서보세요.",
     "addStep": "단계 추가",
     "placeholder": "두려운 상황을 설명하세요...",
-    "intensityLabel": "Intensity",
+    "intensityLabel": "강도",
     "markSuccess": "성공한 시도로 표시",
     "recordAttempt": "시도 기록하기",
     "emptyState": "아직 항목이 없어요. 시작하려면 첫 번째 두려움을 추가하세요.",
@@ -921,7 +925,7 @@
     "evidenceAgainstPlaceholder": "이 생각과 모순되는 증거는 무엇인가요? 생각해보세요...",
     "balancedPlaceholder": "더 균형 잡히고 현실적인 생각으로 다시 써보세요...",
     "prev": "Previous",
-    "next": "Next",
+    "next": "다음",
     "history": "이전 도전 기록",
     "guidingQuestions": "안내 질문",
     "saved": "생각 도전이 저장되었어요!",
@@ -1113,12 +1117,12 @@
     "completedPlaceholder": "완료한 내용을 설명하세요…",
     "distractionPlaceholder": "무엇이 당신의 주의를 산만하게 하나요?",
     "start": "집중 시작",
-    "pause": "Pause",
-    "resume": "Resume",
-    "reset": "Reset",
+    "pause": "일시정지",
+    "resume": "이어하기",
+    "reset": "재설정",
     "focusTime": "집중 시간",
     "breakTime": "휴식 시간",
-    "distractions": "Distractions",
+    "distractions": "방해 요소",
     "toastSavedTitle": "집중 블록이 저장되었습니다",
     "toastSaveFailedTitle": "저장할 수 없습니다",
     "howToSummary": "할 일 하나와 시간 블록을 고르세요. 딴생각은 바로 따르지 말고 적어 두세요.",
@@ -1159,8 +1163,8 @@
     "actionableMessage": "계획을 세우셨네요. 이제 그 첫 번째 작은 걸음을 내디뎌보세요.",
     "releaseMessage": "통제할 수 없는 것을 내려놓기로 선택하셨네요. 그건 큰 용기가 필요한 일이에요.",
     "isActionable": "이것은 조치를 취할 수 있는 건가요?",
-    "yes": "Yes",
-    "no": "No",
+    "yes": "네",
+    "no": "아니요",
     "whatCanYouDo": "이에 대해 무엇을 할 수 있나요?",
     "startOver": "다시 시작하기",
     "identifyHeading": "무슨 생각을 하고 있나요?",
@@ -1476,11 +1480,11 @@
     "warningSigns": "경고 신호",
     "copingStrategies": "대처 전략",
     "trustedContacts": "신뢰할 수 있는 연락처",
-    "professionals": "Professionals",
+    "professionals": "전문가",
     "safeEnvironment": "안전한 환경",
     "reasonsToLive": "살아가야 할 이유",
-    "namePlaceholder": "Name",
-    "phonePlaceholder": "Phone",
+    "namePlaceholder": "이름",
+    "phonePlaceholder": "전화번호",
     "serviceNamePlaceholder": "이름 / 서비스",
     "safeEnvironmentPlaceholder": "환경을 더 안전하게 만들기 위해 취할 수 있는 조치...",
     "reasonsPlaceholder": "당신에게 가장 중요한 것. 사람, 목표, 가치관...",
@@ -1558,7 +1562,7 @@
       }
     ],
     "saved": "번역이 저장되었어요!",
-    "journal": "Journal",
+    "journal": "저널",
     "innerCriticSays": "내면의 비평가가 말합니다:",
     "compassionateTranslationLabel": "다정한 번역:",
     "tryThis": "이걸 시도해보세요:",
@@ -1592,7 +1596,7 @@
     "topicToExplorePlaceholder": "가장 탐구하고 싶은 주제, 테마, 또는 감정…",
     "questionsForTherapist": "테라피스트에게 할 질문",
     "questionsPlaceholder": "궁금했거나 물어보고 싶었던 것…",
-    "save": "Save",
+    "save": "저장",
     "saved": "세션 준비가 저장되었어요!",
     "digestHeading": "세션 전 요약",
     "digestSubheading": "치료 세션을 준비하세요. 치료사가 이 메모를 볼 수 있습니다",
@@ -1674,7 +1678,7 @@
     "challengesPlaceholder": "힘들었던 상황, 감정, 또는 패턴…",
     "learningLabel": "핵심 배움",
     "learningPlaceholder": "자기 비판이 아니에요. 그냥 하나의 솔직한 배움…",
-    "save": "Save",
+    "save": "저장",
     "saved": "성찰이 저장되었어요!",
     "subheading": "의도를 가지고 한 주를 마무리하는 세 가지 질문",
     "lastReflection": "마지막 성찰 {{time}}",
@@ -1701,9 +1705,9 @@
     "challengePlaceholder": "당신의 사회적 도전 과제를 설명하세요…",
     "reflectionPlaceholder": "무슨 일이 있었나요? 무엇을 알아차리셨나요?",
     "addChallenge": "도전 과제 추가",
-    "completed": "Completed",
-    "skipped": "Skipped",
-    "pending": "Pending",
+    "completed": "완료됨",
+    "skipped": "건너뜀",
+    "pending": "대기 중",
     "emptyState": "아직 추적된 도전 과제가 없어요",
     "toastAddedTitle": "챌린지가 추가되었습니다",
     "toastAddFailedTitle": "챌린지를 저장할 수 없습니다",
@@ -1764,9 +1768,9 @@
         "description": "진전을 유지하는 단계예요. 좌절을 관리하고 새로운 패턴을 강화하고 있어요."
       }
     },
-    "save": "Save",
+    "save": "저장",
     "saved": "워크시트가 저장되었어요!",
-    "history": "History",
+    "history": "기록",
     "toastSavedTitle": "워크시트가 저장되었습니다",
     "toastSaveFailedTitle": "저장할 수 없습니다",
     "howToSummary": "변화의 어느 지점에 있는지 확인해, 너무 앞선 단계가 아닌 지금 맞는 다음 단계를 밟으세요.",
@@ -1779,10 +1783,10 @@
   },
   "common": {
     "cancel": "돌아가기",
-    "save": "Save",
-    "back": "Back",
-    "next": "Next",
-    "delete": "Delete",
+    "save": "저장",
+    "back": "뒤로",
+    "next": "다음",
+    "delete": "삭제",
     "howItWorks": "작동 방식"
   },
   "burnoutDiagnostic": {

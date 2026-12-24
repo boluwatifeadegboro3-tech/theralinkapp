@@ -68,7 +68,7 @@
         "benefit": "Walang limitasyong suporta sa krisis kapag pinakakailangan mo ito"
       },
       "calmNow": {
-        "title": "Calm-Now",
+        "title": "Kumalma Ngayon",
         "benefit": "Walang limitasyong personalized na technique para kumalma"
       },
       "aiChat": {
@@ -87,7 +87,7 @@
     "maybeLater": "Saka na lang"
   },
   "subscriptionCard": {
-    "checkoutErrorTitle": "Error",
+    "checkoutErrorTitle": "May error",
     "checkoutErrorDesc": "Hindi masimulan ang checkout. Pakisubukang muli.",
     "manageErrorDesc": "Hindi mabuksan ang pamamahala ng subscription.",
     "premiumActive": "Aktibo ang Premium",
@@ -109,7 +109,7 @@
       "unlimitedCoaching": "Walang limitasyong AI coaching na may memorya",
       "unlimitedSpiralCalmNow": "Walang limitasyong Spiral Interruption at Calm-Now",
       "contextAware": "Mga personalized na sagot na may kamalayan sa konteksto",
-      "nightMode": "Night-time mode",
+      "nightMode": "Night mode",
       "priorityAccess": "Priority na access sa mga bagong feature"
     },
     "welcomeTitle": "Maligayang pagdating sa Premium!",

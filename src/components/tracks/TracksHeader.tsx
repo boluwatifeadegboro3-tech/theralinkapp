@@ -2,12 +2,14 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { useSay } from '@/i18n/plain';
 
 interface TracksHeaderProps {
   showDashboardLink?: boolean;
 }
 
 export function TracksHeader({ showDashboardLink = true }: TracksHeaderProps) {
+  const say = useSay();
   const { t } = useTranslation('common');
 
   return (

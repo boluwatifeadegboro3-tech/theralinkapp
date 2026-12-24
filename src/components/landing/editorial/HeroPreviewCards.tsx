@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import clientPreview from '@/assets/landing-client-preview.webp';
 import therapistPreview from '@/assets/landing-therapist-preview.webp';
 import { loadGsap, prefersReducedMotion } from '../gsapClient';
+import { useSay } from '@/i18n/plain';
 
 interface Props {
   variant?: 'floating' | 'stacked';
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export function HeroPreviewCards({ variant = 'floating', audience = 'therapist' }: Props) {
+  const say = useSay();
   const { t } = useTranslation('landing');
   const ref = useRef<HTMLDivElement>(null);
 

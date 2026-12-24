@@ -136,12 +136,12 @@
             "time": "3 min"
           },
           "tipp": {
-            "title": "TIPP skill",
+            "title": "Kasanayang TIPP",
             "description": "Apat na mabilis na paraan para mabilis na mapababa ang matinding damdamin",
             "time": "5 min"
           },
           "urge-surfing": {
-            "title": "Urge surfing",
+            "title": "Pagsabay sa udyok",
             "description": "Lampasan ang udyok nang hindi ito sinusunod",
             "time": "15 min"
           },
@@ -226,7 +226,7 @@
             "description": "Kalmado at malinaw na mensahe sa co-parent mo"
           },
           "butterfly-tap": {
-            "title": "Butterfly tap",
+            "title": "Tapik ng paruparo",
             "description": "Mabagal at salitang pagtapik para pakalmahin ang balisang katawan",
             "time": "2 min"
           },
@@ -379,7 +379,7 @@
           },
           "screen-reset": {
             "time": "5 min",
-            "title": "Screen reset",
+            "title": "Reset sa screen",
             "description": "Gawing mas madali ang pagbitaw sa telepono"
           },
           "new-food-steps": {
@@ -447,7 +447,7 @@
         "info": "Mga tool para bumuo ng pang-araw-araw na gawi, magtakda ng maliliit na layunin, at subaybayan ang iyong progreso tungo sa makabuluhang pagbabago ng pag-uugali.",
         "tools": {
           "habit-tracker": {
-            "title": "Habit tracker",
+            "title": "Tagasubaybay ng gawi",
             "description": "Lagyan ng tsek ang maliliit na pang-araw-araw na gawi sa buong linggo",
             "time": "2 min"
           },
@@ -553,7 +553,7 @@
             "time": "2 min"
           },
           "focus-block": {
-            "title": "Focus block",
+            "title": "Oras ng pokus",
             "description": "Nakaorasang trabaho na may maiikling pahinga",
             "time": "25 min"
           },
@@ -628,48 +628,48 @@
             "time": "3 min"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Pagaanin ang hiya",
+            "description": "Palambutin ang biglang init ng hiya o pagkapahiya",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Kapag malapit nang maiyak",
+            "description": "Hayaang dumaan nang ligtas ang bugso ng luha",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Kinakabahan sa paparating",
+            "description": "Gawing isang maliit na hakbang ang kaba sa paparating",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Harapin ang konsensya",
+            "description": "Tingnan kung akma ang konsensya, saka itama o pakawalan",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Kapag nasasaktan ang puso mo",
+            "description": "Pakalmahin ang kirot pagkatapos ng hiwalayan o pagkawala ng relasyon",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Kapag dumating ang selos",
+            "description": "Pansinin ang selos o inggit nang hindi kumikilos ayon dito",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Nami-miss ang tahanan",
+            "description": "Ginhawa kapag nami-miss ang tahanan o ang isang taong malayo",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Kaba sa pagsusulit o interview",
+            "description": "Pakalmahin ang kaba bago ang exam, test o interview",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Pagkatapos ng pagtatalo",
+            "description": "Magpalamig at pumili ng kalmadong susunod na hakbang pagkatapos ng alitan",
             "time": "3 min"
           },
           "pressure-feeling-stuck": {
@@ -836,7 +836,7 @@
     },
     "assignmentKind": {
       "moment": "Moment",
-      "practice": "Practice",
+      "practice": "Pagsasanay",
       "writing": "Mga Sulat",
       "link": "Link",
       "read": "Basahin",
@@ -844,10 +844,14 @@
       "course": "Kurso"
     },
     "backTo": "Bumalik sa {{section}}",
-    "unsavedWhat": "ang isinulat mo sa ehersisyong ito"
+    "unsavedWhat": "ang isinulat mo sa ehersisyong ito",
+    "pickTopic": "Pumili ng paksa",
+    "howToUse": "Paano gamitin",
+    "howToUseBody": "Magsimula sa pinakamaikli. Kung makatulong, i-save ito. Kung hindi, subukan ang susunod.",
+    "seeAllInTopic": "Tingnan ang lahat ng {{count}} sa paksang ito"
   },
   "habitTracker": {
-    "title": "Habit Tracker",
+    "title": "Tagasubaybay ng Gawi",
     "description": "Bumuo ng tuloy-tuloy na pang-araw-araw na gawi. Markahan ang bawat araw para makita ang iyong lingguhang progreso.",
     "addPlaceholder": "hal., Uminom ng gamot, Maglakad nang 15 min...",
     "emptyState": "Magdagdag ng iyong unang gawi sa itaas para magsimulang magsubaybay",
@@ -2019,7 +2023,7 @@
         ]
       },
       "progressive-muscle": {
-        "label": "Progressive Muscle Relaxation",
+        "label": "Unti-unting Pagpapaluwag ng Kalamnan",
         "tagline": "Bitawan ang naipong tensyon grupo por grupo",
         "steps": [
           "Magsimula sa iyong mga paa. Higpitan ang mga ito nang pinakamahigpit hangga't maaari nang 10 segundo.",
@@ -2067,7 +2071,7 @@
     "keyTakeaway": "Hindi nakapirmi ang mga style. Sa pamamagitan ng kamalayan at pagsasanay, madalas sa therapy, maaari kang maging mas panatag. Halo ang karamihan ng tao.",
     "styles": {
       "secure": {
-        "name": "Secure",
+        "name": "Panatag",
         "core": "Komportable sa pagiging malapit at sa pagiging independiyente",
         "traits": [
           "Nagtitiwala sa iba at sa sarili",
@@ -2077,7 +2081,7 @@
         ]
       },
       "anxious": {
-        "name": "Anxious",
+        "name": "Balisa",
         "core": "Naghahangad ng pagiging malapit pero takot sa pagtanggi",
         "traits": [
           "Nangangailangan ng madalas na katiyakan",
@@ -2087,7 +2091,7 @@
         ]
       },
       "avoidant": {
-        "name": "Avoidant",
+        "name": "Umiiwas",
         "core": "Pinahahalagahan ang pagiging independiyente, hindi komportable sa pagiging bukas",
         "traits": [
           "Lumalayo kapag nagiging malapit ang mga bagay",
@@ -2097,7 +2101,7 @@
         ]
       },
       "disorganised": {
-        "name": "Disorganised",
+        "name": "Magulo",
         "core": "Gusto ng pagiging malapit pero takot dito. Dinamikang tulak-hila",
         "traits": [
           "Hindi mahuhulaan sa mga relasyon",
@@ -2123,7 +2127,7 @@
     "tryTipp": "Subukan ang TIPP Skill para sa pag-regulate →",
     "responses": {
       "fight": {
-        "name": "Fight",
+        "name": "Paglaban",
         "description": "Komprontasyon, galit, agresyon, pakiramdam na kailangang kontrolin",
         "signs": [
           "Nakakuyom na panga o kamao",
@@ -2133,7 +2137,7 @@
         ]
       },
       "flight": {
-        "name": "Flight",
+        "name": "Pagtakas",
         "description": "Pagtakas, pag-iwas, hindi mapakali, udyok na umalis",
         "signs": [
           "Hindi mapakaling binti",
@@ -2143,7 +2147,7 @@
         ]
       },
       "freeze": {
-        "name": "Freeze",
+        "name": "Paninigas",
         "description": "Pagsasara, pamamanhid, dissociation, pakiramdam na naiipit",
         "signs": [
           "Pakiramdam na \"blangko\"",
@@ -2153,7 +2157,7 @@
         ]
       },
       "fawn": {
-        "name": "Fawn",
+        "name": "Pagpapalugod",
         "description": "Pagpapalugod sa iba, labis na pag-aangkop, pagsupil sa sariling pangangailangan",
         "signs": [
           "Pagsang-ayon para maiwasan ang alitan",
@@ -2178,7 +2182,7 @@
     "tryBreathing": "Subukan ang mga ehersisyo sa paghinga at grounding →",
     "zones": {
       "hyperarousal": {
-        "name": "Hyperarousal",
+        "name": "Hyperarousal (sobrang alerto)",
         "position": "Sa itaas ng window",
         "description": "Sobrang aktibo. Mode na fight/flight",
         "signs": [
@@ -2202,7 +2206,7 @@
         "regulation": "Dito mo gustong naroroon. Ang layunin ng mga kasanayan sa pag-regulate"
       },
       "hypoarousal": {
-        "name": "Hypoarousal",
+        "name": "Hypoarousal (sobrang matamlay)",
         "position": "Sa ibaba ng window",
         "description": "Pagsasara. Mode na freeze/collapse",
         "signs": [
@@ -2223,7 +2227,7 @@
   },
   "urgeSurfingTimer": {
     "title": "Timer ng Urge Surfing",
-    "activeTitle": "Urge Surfing",
+    "activeTitle": "Pagsabay sa Udyok",
     "description": "Tumataas at humuhupa ang mga udyok sa loob ng mga 15 hanggang 20 minuto. Sakyan ang alon sa halip na sundin ito.",
     "whatUrge": "Anong udyok ang nararanasan mo?",
     "urgePlaceholder": "hal. Udyok na uminom, udyok na mag-scroll, udyok na mag-isa…",

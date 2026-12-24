@@ -784,7 +784,9 @@
       "nextShort": "Inayofuata",
       "planShort": "Mpango",
       "payments": "Malipo",
-      "payShort": "Malipo"
+      "payShort": "Malipo",
+      "brief": "Kabla ya kipindi",
+      "briefShort": "Muhtasari"
     },
     "goals": {
       "title": "Malengo ya Matibabu",
@@ -3276,7 +3278,23 @@
     "toastSelectDateDescription": "Tafadhali chagua tarehe ya kipindi",
     "toastInvalidTimeTitle": "Muda si sahihi",
     "toastInvalidTimeDescription": "Tafadhali chagua tarehe na muda ujao",
-    "toastScheduleFailedDescription": "Imeshindwa kupanga kipindi cha video"
+    "toastScheduleFailedDescription": "Imeshindwa kupanga kipindi cha video",
+    "bookTitle": "Panga kipindi",
+    "withVideo": "na {{name}} · simu ya video",
+    "dayLabel": "Siku",
+    "timeLabel": "Saa",
+    "otherTime": "Saa nyingine",
+    "lengthLabel": "Muda",
+    "minutes": "dakika",
+    "customLength": "Dakika {{n}}",
+    "noteFor": "Ujumbe kwa {{name}}",
+    "optional": "si lazima",
+    "notePlaceholder": "Chochote cha kuleta au kufikiria kabla ya kipindi",
+    "paySummary": "{{name}} hulipa ada yako ya {{fee}} ili kuthibitisha. Kiungo cha video kitaonekana kwenye Vipindi vyenu nyote wawili.",
+    "bookSummary": "Kiungo cha video kitaonekana kwenye Vipindi vyenu nyote wawili. Hakuna programu inayohitajika.",
+    "sendTo": "Tuma kwa {{name}}",
+    "bookBtn": "Panga kipindi",
+    "chooseDay": "Chagua siku"
   },
   "taskManager": {
     "title": "Kazi",
@@ -3641,5 +3659,22 @@
     "secret": "Yeyote aliye na kiungo hiki anaweza kuona nyakati za vipindi vyako, kwa hiyo usimpe mtu yeyote. Kikishirikiwa kwa makosa, kibadilishe.",
     "replace": "Badilisha kiungo",
     "turnOff": "Zima"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Hatukuweza kupakia taarifa za kujisajili kwake. Tafadhali jaribu tena baadaye.",
+    "noCheckIns": "Hakuna kujisajili kulikoshirikiwa katika wiki chache zilizopita.",
+    "noWords": "Alijisajili bila maelezo",
+    "sharingPending": "{{name}} bado hajachagua cha kushiriki nawe, kwa hivyo kuna machache ya kutegemea.",
+    "since": "Tangu kipindi kilichopita",
+    "nothingSince": "Hakuna kilichoshirikiwa tangu mkutane mara ya mwisho.",
+    "points": "Mambo ya kuzungumzia",
+    "youCouldAsk": "Unaweza kuuliza",
+    "fromLast": "Kutoka kipindi kilichopita",
+    "helped": "Kilichosaidia wiki hii",
+    "checkIns": "Kujisajili kwa mteja",
+    "checkInsHint": "Fungua yoyote ili kusoma mazungumzo yote.",
+    "changed": "Kilichobadilika",
+    "recordOnly": "Imeandikwa moja kwa moja kutokana na yale {{name}} alichagua kushiriki na maelezo yako.",
+    "footer": "Imeandaliwa na Thera kutokana na yale {{name}} alichagua kushiriki na maelezo yako. Ipime kwa uamuzi wako mwenyewe."
   }
 }

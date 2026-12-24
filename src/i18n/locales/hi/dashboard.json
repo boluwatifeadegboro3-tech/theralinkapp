@@ -3,7 +3,7 @@
     "morning": "सुप्रभात",
     "afternoon": "शुभ दोपहर",
     "evening": "शुभ संध्या",
-    "hello": "Hello"
+    "hello": "नमस्ते"
   },
   "checkIn": {
     "title": "दैनिक चेक-इन",
@@ -11,11 +11,11 @@
     "button": "अभी चेक-इन करें",
     "buttonAgain": "अभी चेक-इन करें",
     "complete": "चेक-इन पूरा करें",
-    "saving": "Saving...",
+    "saving": "सहेजा जा रहा है...",
     "moodQuestion": "आपका मूड कैसा है?",
     "stressQuestion": "आप कितने तनावग्रस्त हैं?",
     "feelingsQuestion": "कौन सी भावनाएं मौजूद हैं?",
-    "feelingsOptional": "(optional)",
+    "feelingsOptional": "(वैकल्पिक)",
     "reflectionPlaceholder": "चिंतन करने के लिए एक पल लें...",
     "characters": "{{current}}/{{max}} अक्षर",
     "privacyNotice": "कृपया नाम, पते, या पहचान संबंधी विवरण शामिल न करें।",
@@ -59,7 +59,7 @@
       "title": "विचार रीसेट",
       "description": "जब विचार बिगड़ने लगें, तो एक संरचित श्वास अभ्यास मानसिक स्थान बनाने में मदद कर सकता है।",
       "whyHelps": "विचारों के बीच जगह बनाने से अभिभूत होने का एहसास कम होता है।",
-      "action": "Reset"
+      "action": "रीसेट करें"
     },
     "peerCircle": {
       "title": "दूसरों से जुड़ें",
@@ -233,7 +233,7 @@
     "title": "अपनी यात्रा जारी रखें",
     "progress": "{{percent}}% पूर्ण",
     "nextModule": "अगला: {{title}}",
-    "button": "Continue"
+    "button": "जारी रखें"
   },
   "featureInfo": {
     "checkIn": "अपनी भावनाओं को लॉग करने के लिए 30 सेकंड लें। यह समय के साथ पैटर्न ट्रैक करने और आपके अनुभव को व्यक्तिगत बनाने में मदद करता है।",
@@ -276,29 +276,29 @@
   },
   "mood": {
     "veryLow": "बहुत कम",
-    "low": "Low",
-    "neutral": "Neutral",
-    "good": "Good",
-    "great": "Great"
+    "low": "उदास",
+    "neutral": "तटस्थ",
+    "good": "अच्छा",
+    "great": "बहुत अच्छा"
   },
   "stress": {
     "veryCalm": "बहुत शांत",
-    "calm": "Calm",
-    "neutral": "Neutral",
-    "stressed": "Stressed",
+    "calm": "शांति",
+    "neutral": "तटस्थ",
+    "stressed": "तनाव में",
     "veryStressed": "बहुत तनावग्रस्त"
   },
   "feelings": {
-    "anxious": "Anxious",
-    "tired": "Tired",
-    "hopeful": "Hopeful",
-    "overwhelmed": "Overwhelmed",
-    "grateful": "Grateful",
-    "frustrated": "Frustrated",
-    "calm": "Calm",
-    "lonely": "Lonely",
-    "sad": "Sad",
-    "focused": "Focused"
+    "anxious": "चिंता",
+    "tired": "थकान",
+    "hopeful": "आशान्वित",
+    "overwhelmed": "अभिभूत",
+    "grateful": "आभारी",
+    "frustrated": "निराश",
+    "calm": "शांति",
+    "lonely": "अकेलापन",
+    "sad": "दुखी",
+    "focused": "एकाग्र"
   },
   "quickActions": {
     "title": "अभी आपको क्या चाहिए?",
@@ -320,7 +320,7 @@
     "step2Desc": "तत्काल मार्गदर्शन के लिए थेरा से चैट करें, या जब आपको त्वरित रीसेट की जरूरत हो तो लाइब्रेरी से एक कौशल आज़माएं।",
     "step3Title": "ट्रैक्स के साथ गहराई में जाएं",
     "step3Desc": "स्थायी कौशल बनाने के लिए एक निर्देशित ट्रैक शुरू करें। प्रत्येक ट्रैक में छोटे, विशेषज्ञ-डिज़ाइन किए गए मॉड्यूल हैं जिन्हें आप अपनी गति से कर सकते हैं।",
-    "next": "Next",
+    "next": "अगला",
     "getStarted": "शुरू करें"
   },
   "supportModal": {
@@ -348,14 +348,14 @@
   },
   "weeklyProgress": {
     "title": "साप्ताहिक प्रगति",
-    "checkIns": "Check-ins",
-    "modules": "Modules",
-    "skills": "Skills"
+    "checkIns": "चेक-इन",
+    "modules": "मॉड्यूल",
+    "skills": "कौशल"
   },
   "trends": {
     "title": "आपके रुझान",
-    "mood": "Mood",
-    "stress": "Stress",
+    "mood": "मूड",
+    "stress": "तनाव",
     "noData": "Complete check-ins to see your trends"
   },
   "tracks": {
@@ -381,14 +381,14 @@
   "moodGoal.startBreaths": "3 सांसें शुरू करें",
   "moodGoal.breathOf": "सांस {{current}} / {{total}}",
   "moodGoal.whatFeltHard": "इस सप्ताह क्या कठिन लगा?",
-  "moodGoal.optional": "(optional)",
+  "moodGoal.optional": "(वैकल्पिक)",
   "moodGoal.noJudgment": "कोई निर्णय नहीं। बस ध्यान दें...",
   "moodGoal.whatHelped": "कौन सी एक छोटी चीज़ ने मदद की?",
   "moodGoal.smallestThing": "सबसे छोटी चीज़ भी मायने रखती है...",
   "moodGoal.adjustTo": "{{value}} पर समायोजित करें",
   "moodGoal.removeGoal": "अभी के लिए लक्ष्य हटाएं",
   "reflection.description": "अपने दिन पर चिंतन करने के लिए एक पल लें। आपके मन में क्या है?",
-  "reflection.loading": "Loading...",
+  "reflection.loading": "लोड हो रहा है...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
   "reflection.placeholder": "आप कैसा महसूस कर रहे हैं? आज क्या हुआ? आप किस चीज़ के लिए आभारी हैं?",
@@ -414,17 +414,17 @@
   "weekly.highestMood": "उच्चतम मूड",
   "weekly.vsLastWeek": "पिछले सप्ताह की तुलना में",
   "insights.premiumFeature": "प्रीमियम फीचर",
-  "insights.upgrade": "Upgrade",
+  "insights.upgrade": "अपग्रेड करें",
   "feedback.helpImprove": "Theralink को बेहतर बनाने में हमारी मदद करें",
   "feedback.bugReport": "बग रिपोर्ट",
   "feedback.featureSuggestion": "फीचर सुझाव",
   "feedback.other": "अन्य",
   "feedback.yourMessage": "आपका संदेश",
   "feedback.placeholder": "हमें बताएं कि आपके मन में क्या है...",
-  "feedback.submitting": "Submitting...",
+  "feedback.submitting": "जमा किया जा रहा है...",
   "feedback.submitFeedback": "फीडबैक सबमिट करें",
   "feedback.submitted": "आपका फीडबैक सबमिट कर दिया गया है।",
-  "feedback.error": "Error",
+  "feedback.error": "त्रुटि",
   "feedback.errorDescription": "फीडबैक सबमिट नहीं किया जा सका।",
   "feedback.shareFeedback": "अपना फीडबैक साझा करें",
   "todaysFocus": {
@@ -1466,9 +1466,9 @@
         "body": "समूह सहायता के लिए सर्कल्स, निर्देशित कोर्सों की एक लाइब्रेरी, ग्राउंडिंग या रीसेट करने के उपकरण, और यदि आपके पास अभी थेरेपिस्ट नहीं है तो एक असली थेरेपिस्ट खोजने का तरीका — जब भी चाहें, सब यहीं है।"
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "रिमाइंडर बंद हैं",
+        "body": "चेक-इन रिमाइंडर शुरू में बंद रहते हैं। रोज़ एक हल्की-सी याद पाने के लिए सूचना सेटिंग्स खोलें और अपने हिसाब के समय पर रिमाइंडर चालू करें।",
+        "actionLabel": "सूचना सेटिंग्स खोलें"
       },
       "betweenSessions": {
         "actionLabel": "मेरा थेरेपिस्ट खोलें",
@@ -2839,13 +2839,13 @@
       "oppositeAction": "विपरीत कार्रवाई",
       "valuesCompass": "मूल्यों की कम्पास",
       "momentRestlessWrite": "बेचैनी: अगला कदम",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "आपका अपना पल",
       "momentSelfDoubtWrite": "खुद पर शक: लिख लिया",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "लाइब्रेरी से जुड़ा चिंतन",
+      "momentAshamedWrite": "शर्मिंदगी: अपने लिए नरम शब्द",
+      "momentTearfulWrite": "रोना आ रहा है: वजह क्या है",
+      "momentDreadingWrite": "आने वाली बात का डर: एक छोटा कदम",
+      "momentGuiltyWrite": "अपराधबोध: सुधारें या जाने दें",
       "momentWorstBestLikelyWrite": "सबसे बुरा, सबसे अच्छा, सबसे संभावित",
       "momentMessageMyExWrite": "एक संदेश जो मैंने नहीं भेजा",
       "momentThinkingAboutThemWrite": "पूरी तस्वीर",

@@ -8,11 +8,13 @@ import { toolRouteInfo, toolEntryPreview, toolEntryRoute } from '@/lib/toolRoute
 import { BrandLoader } from '@/components/BrandLoader';
 import { Button } from '@/components/ui/button';
 import { dateLanguage } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 interface Entry { id: string; tool_type: string; entry_data: unknown; created_at: string | null; updated_at: string | null }
 
 /** Exercises saved from the Toolkit, listed under History → Saved. */
 export function SavedExercisesList() {
+  const say = useSay();
   const { t } = useTranslation();
   const { user } = useAuth();
   const [rows, setRows] = useState<Entry[] | null>(null);
@@ -32,13 +34,13 @@ export function SavedExercisesList() {
 
   const items = (rows ?? []).map((r) => ({ r, info: toolRouteInfo(t, r.tool_type) })).filter((x) => x.info.isTool);
   if (!rows) return <BrandLoader className="h-6 w-6" />;
-  if (error) return <div role="alert" className="space-y-3 py-5"><p className="text-sm text-muted-foreground">Unable to load your saved exercises.</p><Button variant="outline" onClick={() => { setRows(null); setRetry((v) => v + 1); }}>Try again</Button></div>;
-  if (items.length === 0) return <p className="py-6 text-sm text-muted-foreground">No saved exercises yet.</p>;
+  if (error) return <div role="alert" className="space-y-3 py-5"><p className="text-sm text-muted-foreground">{say('Unable to load your saved exercises.')}</p><Button variant="outline" onClick={() => { setRows(null); setRetry((v) => v + 1); }}>{say('Try again')}</Button></div>;
+  if (items.length === 0) return <p className="py-6 text-sm text-muted-foreground">{say('No saved exercises yet.')}</p>;
 
   return (
     <section className="mb-8" aria-labelledby="saved-exercises-heading">
       <h2 id="saved-exercises-heading" className="mb-3 text-base font-medium text-foreground">
-        Saved exercises
+        {say('Saved exercises')}
       </h2>
       <ul className="space-y-2">
         {items.map(({ r, info }) => {

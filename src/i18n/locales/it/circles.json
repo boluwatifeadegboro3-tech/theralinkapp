@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Cerchie di Supporto tra Pari",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Cruscotto"
   },
   "list": {
     "myCircles": "Le mie Cerchie",
@@ -51,7 +51,7 @@
   "topics": {
     "anxiety": "Ansia",
     "depression": "Depressione",
-    "burnout": "Burnout",
+    "burnout": "Esaurimento",
     "relationships": "Relazioni",
     "self-worth": "Autostima",
     "overthinking": "Pensieri eccessivi",

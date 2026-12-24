@@ -563,48 +563,48 @@
             "time": "5 min"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Lievitä häpeää",
+            "description": "Lievitä häpeän tai nolostumisen kuumaa aaltoa",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Kun itku on herkässä",
+            "description": "Anna kyynelten aallon mennä turvallisesti ohi",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Kun tuleva pelottaa",
+            "description": "Muuta tulevan pelko yhdeksi pieneksi askeleeksi",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Käsittele syyllisyyttä",
+            "description": "Tarkista, onko syyllisyys aiheellista, ja hyvitä sitten tai päästä irti",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Kun sydämeen sattuu",
+            "description": "Helpota kipua eron tai suhteen menettämisen jälkeen",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Kun mustasukkaisuus nousee pintaan",
+            "description": "Huomaa mustasukkaisuus tai kateus toimimatta sen mukaan",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Koti-ikävä",
+            "description": "Lohtua koti-ikävään tai kaukana olevan ihmisen kaipuuseen",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Koe- tai haastattelujännitys",
+            "description": "Rauhoita hermoja ennen tenttiä, koetta tai haastattelua",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Riidan jälkeen",
+            "description": "Rauhoitu ja valitse maltillinen seuraava askel riidan jälkeen",
             "time": "3 min"
           },
           "come-back-to-now": {
@@ -844,7 +844,11 @@
       "course": "Kurssi"
     },
     "backTo": "Takaisin: {{section}}",
-    "unsavedWhat": "tähän harjoitukseen kirjoittamasi"
+    "unsavedWhat": "tähän harjoitukseen kirjoittamasi",
+    "pickTopic": "Valitse aihe",
+    "howToUse": "Näin käytät",
+    "howToUseBody": "Aloita lyhimmästä. Jos se auttaa, tallenna se. Jos ei, kokeile seuraavaa.",
+    "seeAllInTopic": "Näytä kaikki {{count}} tästä aiheesta"
   },
   "habitTracker": {
     "title": "Tapaseuranta",

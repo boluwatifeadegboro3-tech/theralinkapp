@@ -42,7 +42,9 @@
     "introHint": "Aşağıdaki talimatları okuyun, ardından hazır olduğunuzda başlata dokunun. Acele etmeyin. kendi hızınızda ilerleyin.",
     "timerHint": "Zamanlayıcı sadece takipt içindir. istediğiniz kadar zaman ayırın. İstediğiniz zaman duraklatın.",
     "hearAgain": "Talimatları tekrar dinle",
-    "doItAgain": "Tekrar yap"
+    "doItAgain": "Tekrar yap",
+    "kicker": "Günlük pratik · yaklaşık {{count}} dk",
+    "startGuided": "Başla, adım adım"
   },
   "confidence": {
     "title": "Kendinizi ne kadar güvende hissediyorsunuz?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}}/{{total}}",
     "minutes": "{{count}} dk",
     "learned": "Öğrenildi",
-    "practiseToday": "Bugün pratik yap"
+    "practiseToday": "Bugün pratik yap",
+    "practisedSome": "Daha önce yapıldı",
+    "pickTopic": "Bir konu seç",
+    "groupLead": "Tekrarlanacak kısa pratikler. Her seferinde biraz daha kolaylaşır.",
+    "howToUse": "Nasıl kullanılır",
+    "howToUseBody": "Birini seç ve bir hafta boyunca günde bir kez yap. Beş kereden sonra genellikle doğal gelmeye başlar."
   },
   "toasts": {
     "practiceLoggedTitle": "Alıştırma kaydedildi!",

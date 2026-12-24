@@ -83,7 +83,7 @@
     "entryDeleted": "Nabura ang entry",
     "opening": "Binubuksan…",
     "entryGone": "Wala na rito ang entry na ito.",
-    "journalEntryDefaultTitle": "Journal entry",
+    "journalEntryDefaultTitle": "Entry sa journal",
     "nothingWritten": "Walang naisulat sa entry na ito.",
     "yourCheckIn": "Ang iyong check-in",
     "conversationAsItHappened": "Ang usapan gaya ng nangyari.",
@@ -475,7 +475,7 @@
       "action": "I-ground ang Sarili"
     },
     "thoughtReset": {
-      "title": "Thought Reset",
+      "title": "Pag-reset ng Isip",
       "description": "Kapag nagi-spiral ang mga iniisip, makatutulong ang organisadong ehersisyo sa paghinga na lumikha ng espasyo sa isip.",
       "whyHelps": "Binabawasan ng paglikha ng espasyo sa pagitan ng mga iniisip ang pagkalula.",
       "action": "I-reset"
@@ -756,7 +756,7 @@
   "feedback.submitFeedback": "Isumite ang Feedback",
   "feedback.thankYou": "Salamat!",
   "feedback.submitted": "Naisumite na ang iyong feedback.",
-  "feedback.error": "Error",
+  "feedback.error": "May error",
   "feedback.errorDescription": "Hindi maisumite ang feedback.",
   "feedback.shareFeedback": "Ibahagi ang iyong feedback",
   "todaysFocus": {
@@ -782,8 +782,8 @@
       "pleaseTryAgain": "Pakisubukang muli."
     },
     "path": {
-      "eyebrow": "Today's Focus",
-      "explainerTitle": "Today's Focus",
+      "eyebrow": "Pokus Ngayong Araw",
+      "explainerTitle": "Pokus Ngayong Araw",
       "explainerWhat": "Ang iyong personalized na plano para sa araw na ito.",
       "explainerDoes": "Isang maikling listahan ng mga hakbang na hinubog batay sa dinadala mo ngayong araw, pinaghahalo ang totoong buhay at mga tool ng Theralink.",
       "explainerWhen": "Buksan ito tuwing umaga at markahan ang mga aksyon.",
@@ -1494,7 +1494,7 @@
       "wheelLabels": {
         "consistency": "Pagiging tuloy-tuloy"
       },
-      "guidedTrackFallback": "Guided track",
+      "guidedTrackFallback": "Ginagabayang track",
       "trends": {
         "mood": {
           "label": "Mood",
@@ -1903,12 +1903,12 @@
         "actionLabel": "Buksan ang analytics"
       },
       "billing": {
-        "title": "Billing",
+        "title": "Pagsingil",
         "body": "Ang iyong plan, mga detalye ng pagbabayad, at mga invoice, lahat sa iisang lugar.",
         "actionLabel": "Buksan ang billing"
       },
       "settings": {
-        "title": "Settings",
+        "title": "Mga Setting",
         "body": "Availability, mga detalye ng account, at kung paano gumagana ang iyong console.",
         "actionLabel": "Buksan ang settings"
       },
@@ -1993,7 +1993,7 @@
       "baselineUnknown": "Wala pa kaming sapat na check-in para magtakda ng panimula para sa {{area}}. Magtatala kami ng isa sa sandaling mag-check in ka.",
       "settingFocus": "Itinatakda ang iyong focus…",
       "startFocus": "Simulan ang focus na ito",
-      "customDuration": "Custom",
+      "customDuration": "Sariling tagal",
       "customDurationBlurb": "Pumili ng sarili mong bilang ng araw",
       "customDurationHelp": "Mula 7 hanggang 365 araw",
       "writeYourOwnOutcome": "Isulat ang sarili mo",
@@ -3030,7 +3030,7 @@
       "transitions": "Mga Transisyon",
       "relationships": "Mga relasyon",
       "social": "Panlipunan",
-      "focus": "Focus",
+      "focus": "Pokus",
       "burnout": "Burnout"
     },
     "sections": {
@@ -3060,13 +3060,13 @@
       "momentCantSleepWrite": "Hindi makatulog: naisulat",
       "momentNumbWrite": "Manhid: naisulat",
       "momentRestlessWrite": "Hindi mapakali: susunod na hakbang",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "Sarili mong Moment",
       "momentSelfDoubtWrite": "Pagdududa sa sarili: naisulat",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Pagninilay mula sa Library",
+      "momentAshamedWrite": "Nahihiya: mabubuting salita",
+      "momentTearfulWrite": "Naiiyak: kung tungkol saan",
+      "momentDreadingWrite": "Kinakabahan: isang maliit na hakbang",
+      "momentGuiltyWrite": "Konsensya: itama o pakawalan",
       "momentWorstBestLikelyWrite": "Pinakamalala, pinakamabuti, pinakamalamang",
       "momentMessageMyExWrite": "Mensaheng hindi ko ipinadala",
       "momentThinkingAboutThemWrite": "Ang buong larawan",
@@ -3094,7 +3094,7 @@
     "fromTracks": "Mula sa: Mga Track",
     "fromJournal": "Mula sa: Journal",
     "journalDraft": "Draft sa journal",
-    "trackFallback": "Track",
+    "trackFallback": "Subaybayan",
     "fromSkills": "Mula sa: Toolkit > Mga Kasanayan",
     "practiceAgainPreview": "Sanayin itong muli"
   },

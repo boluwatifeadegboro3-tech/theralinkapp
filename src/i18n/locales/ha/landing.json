@@ -163,7 +163,8 @@
       "answer": "Daga taron mai ba da shawarwarin kwantar da hankali naka, za ka aika gayyatar imel ta musamman. Abokin cinikinka na yin rajista a cikin ƙasa da minti ɗaya kuma ya shiga jerin abokan cinikinka. kyauta ne gaba ɗaya a gare su."
     },
     "q4": {
-      "question": "Gaskiya ne cewa kyauta ne ga abokan cinikina?"
+      "question": "Gaskiya ne cewa kyauta ne ga abokan cinikina?",
+      "answer": "Abokan cinikinka ba sa biyan komai don haɗuwa da kai, yin rajista ko aika maka saƙo. Kai ne kake tsara kuɗin zamanka. Duba <pricing>farashin masu ba da shawara</pricing>."
     },
     "q5": {
       "question": "Me zai faru da bayanan abokin ciniki idan na soke?",
@@ -180,7 +181,8 @@
         "answer": "A'a. Theralink na aiki ko kana ganin mai ba da shawarwarin kwantar da hankali a yanzu ko ba. Wuri ne na sirri don yin rajista da kanka kuma samun tallafi tsakanin lokutan wahala na rayuwa."
       },
       "q2": {
-        "question": "Gaskiya ne cewa kyauta ne?"
+        "question": "Gaskiya ne cewa kyauta ne?",
+        "answer": "Eh. Komai na Theralink kyauta ne, har da amsoshi har 100 a rana daga Thera, abokiyar tafiyarmu ta AI. Mai ba da shawarwarin kwantar da hankali na iya karɓar kuɗi don zamansu."
       },
       "q3": {
         "question": "Bayanaina na sirri ne?",

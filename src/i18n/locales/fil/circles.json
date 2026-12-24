@@ -82,7 +82,7 @@
     "toasts": {
       "couldNotLoadTitle": "Hindi ma-load ang mga circle",
       "couldNotLoadDesc": "Hilahin pababa para mag-refresh o subukang muli mamaya.",
-      "errorTitle": "Error",
+      "errorTitle": "May error",
       "somethingWentWrong": "May nangyaring mali.",
       "onWaitlistTitle": "Nasa waitlist ka na",
       "onWaitlistDesc": "Aabisuhan ka namin kapag may nabakanteng puwesto o may naka-iskedyul na ibang session.",

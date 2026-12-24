@@ -42,7 +42,9 @@
     "introHint": "Ka àwọn ìtọ́nisọ́nà nísàlẹ̀ dáradára, lẹ́yìn náà tẹ bẹ̀rẹ̀ nígbà tí o bá ṣetán. Kò sí ìkánjú. lọ ní ìyára tirẹ.",
     "timerHint": "Aago náà wà fún títọpinpin nìkan. gbà àkókò tí o nílò. Dúró nígbàkigbà.",
     "hearAgain": "Gbọ́ àwọn ìtọ́nisọ́nà padà",
-    "doItAgain": "Ṣe é padà"
+    "doItAgain": "Ṣe é padà",
+    "kicker": "Ìdánrawò ojoojúmọ́ · bí ìṣẹ́jú {{count}}",
+    "startGuided": "Bẹ̀rẹ̀, ní ìgbésẹ̀ kọ̀ọ̀kan"
   },
   "confidence": {
     "title": "Báwo ni ìgbẹ́kẹ̀lé rẹ ṣe rí?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} nínú {{total}}",
     "minutes": "Ìṣẹ́jú {{count}}",
     "learned": "O ti kọ́ ọ",
-    "practiseToday": "Fi dánra wò lónìí"
+    "practiseToday": "Fi dánra wò lónìí",
+    "practisedSome": "Èyí tí o ti ṣe rí",
+    "pickTopic": "Yan àkòrí kan",
+    "groupLead": "Àwọn ìdánrawò kúkúrú láti máa tún ṣe. Wọ́n máa ń rọrùn sí i ní gbogbo ìgbà.",
+    "howToUse": "Bí a ṣe ń lò ó",
+    "howToUseBody": "Yan ọ̀kan kí o sì ṣe é lẹ́ẹ̀kan lójúmọ́ fún ọ̀sẹ̀ kan. Lẹ́yìn ìgbà márùn-ún, ó sábà máa ń bẹ̀rẹ̀ sí í mọ́ni lára."
   },
   "toasts": {
     "practiceLoggedTitle": "A ti kọ àṣà sílẹ̀!",

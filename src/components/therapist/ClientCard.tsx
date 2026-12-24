@@ -29,6 +29,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
 import { saveClientPrivateDetails } from '@/lib/clientPrivateDetails';
+import { useSay } from '@/i18n/plain';
 
 type QuickNoteType = 'follow-up' | 'check-in' | 'observation';
 
@@ -50,6 +51,7 @@ interface ClientCardProps {
 export const ClientCard = memo(function ClientCard({
   client, onRemoveClient, onNameChange, onViewDetail, onAssignExercise, onGeneratePrep
 }: ClientCardProps) {
+  const say = useSay();
 
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
@@ -162,7 +164,7 @@ export const ClientCard = memo(function ClientCard({
                         const c = client as unknown as { settings?: { invited_by_client?: boolean }; connected_at?: string | null };
                         const recent = c.connected_at && Date.now() - new Date(c.connected_at).getTime() < 14 * 864e5;
                         return c.settings?.invited_by_client && recent ? (
-                          <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">New: invited you</span>
+                          <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">{say('New: invited you')}</span>
                         ) : null;
                       })()}
                       <Button

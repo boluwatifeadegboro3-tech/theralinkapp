@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { ChevronDown } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from '@/lib/dateFormat';
@@ -30,6 +31,11 @@ function Part({ n, id, title, hint, children }: { n: number; id: string; title: 
     </section>
   );
 }
+
+/** The one-word tags the brief is written with, shown in the therapist's language. */
+const TAG_WORDS: Record<string, string> = {
+  done: 'Done', partly: 'Partly', 'not yet': 'Not yet', 'no word': 'No word', new: 'New', harder: 'Harder', easier: 'Easier',
+};
 
 const STATUS_STYLE: Record<string, string> = {
   done: 'bg-forest text-forest-foreground',
@@ -98,6 +104,7 @@ function BriefCheckIns({ clientId, clientName }: { clientId: string; clientName:
 
 export function GuideBriefView({ brief, clientId, clientName }: { brief: GuideBrief; clientId?: string | null; clientName: string }) {
   const { t } = useTranslation('therapist');
+  const say = useSay();
   const sharingPending = useSharingPending(clientId ?? null);
   const empty = !brief.since && !brief.points.length && !brief.fromLast.length && !brief.helped.length;
   let n = 0;
@@ -155,7 +162,7 @@ export function GuideBriefView({ brief, clientId, clientName }: { brief: GuideBr
             {brief.fromLast.map((x, i) => (
               <li key={i} className="flex gap-3.5 py-4">
                 {x.status && (
-                  <span className={`h-fit shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-bold ${STATUS_STYLE[x.status.toLowerCase()] ?? 'bg-sage-pale text-forest'}`}>{x.status}</span>
+                  <span className={`h-fit shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-bold ${STATUS_STYLE[x.status.toLowerCase()] ?? 'bg-sage-pale text-forest'}`}>{say(TAG_WORDS[x.status.toLowerCase()] ?? x.status)}</span>
                 )}
                 <span className="min-w-0">
                   <span className="block text-[15px] font-semibold text-foreground">{x.agreed}</span>
@@ -192,7 +199,7 @@ export function GuideBriefView({ brief, clientId, clientName }: { brief: GuideBr
           <ul className="space-y-2.5">
             {brief.changed.map((c, i) => (
               <li key={i} className={card}>
-                {c.tag && <p className={`mb-1 text-[11.5px] font-bold uppercase tracking-[0.1em] ${CHANGE_STYLE[c.tag.toLowerCase()] ?? 'text-sage'}`}>{c.tag}</p>}
+                {c.tag && <p className={`mb-1 text-[11.5px] font-bold uppercase tracking-[0.1em] ${CHANGE_STYLE[c.tag.toLowerCase()] ?? 'text-sage'}`}>{say(TAG_WORDS[c.tag.toLowerCase()] ?? c.tag)}</p>}
                 <p className="text-[15px] leading-relaxed text-foreground">{c.text}</p>
               </li>
             ))}

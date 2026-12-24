@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { pdfT } from '@/lib/pdfWords';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Shield, Download } from 'lucide-react';
@@ -144,7 +145,7 @@ export default function TherapistAgreement() {
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <div className="mb-6 flex items-center justify-between">
           <BackToHomeLink />
-          <Button variant="outline" size="sm" onClick={() => generatePDF(t)}>
+          <Button variant="outline" size="sm" onClick={() => generatePDF(pdfT(t))}>
             <Download className="h-4 w-4 mr-1" />{t('therapistAgreement.downloadPdf')}
           </Button>
         </div>

@@ -145,12 +145,12 @@
   "clinicalInfo": {
     "phq9": {
       "name": "PHQ-9",
-      "fullName": "Patient Health Questionnaire-9",
+      "fullName": "Potilaan terveyskysely, 9 kysymystä",
       "description": "Validoitu seulontatyökalu masennuksen vakavuuden arvioimiseen"
     },
     "gad7": {
       "name": "GAD-7",
-      "fullName": "Generalized Anxiety Disorder-7",
+      "fullName": "Yleistyneen ahdistuksen kysely, 7 kysymystä",
       "description": "Validoitu seulontatyökalu ahdistuksen vakavuuden arvioimiseen"
     },
     "who5": {

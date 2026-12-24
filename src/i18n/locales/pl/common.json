@@ -755,7 +755,7 @@
       },
       "start": {
         "description": "Uzyskaj dostęp do swojej konsoli i zacznij łączyć się z klientami",
-        "title": "Start"
+        "title": "Zacznij"
       }
     },
     "requirementsTitle": "Wymagania",
@@ -815,7 +815,7 @@
           "body": "Krótka rozmowa o kwalifikacjach."
         },
         "start": {
-          "title": "Start",
+          "title": "Zacznij",
           "body": "Otwórz swój panel i zaproś klientów."
         }
       },
@@ -903,7 +903,7 @@
     "notificationSettings": "Ustawienia powiadomień",
     "actions": {
       "review": "Ocena",
-      "start": "Start",
+      "start": "Zacznij",
       "reply": "Odpowiedz",
       "viewSession": "Zobacz sesję"
     },
@@ -1165,7 +1165,7 @@
     "crisisBody": "Jeśli możesz nie być bezpieczny/a, prawdziwi ludzie mogą pomóc już teraz, o każdej porze.",
     "getHelp": "Uzyskaj pomoc teraz",
     "kindRead": "Biblioteka",
-    "start": "Start",
+    "start": "Zacznij",
     "metaTitle": "Szukaj | Theralink",
     "metaDescription": "Znajdź odpowiednią pomoc na to, przez co przechodzisz.",
     "kindMoment": "Chwila",

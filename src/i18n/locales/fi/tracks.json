@@ -36,8 +36,8 @@
       "work-and-money": "Työ ja raha",
       "identity-and-meaning": "Identiteetti ja merkitys",
       "parenting": "Vanhemmuus",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "Paineet ja ylikuormitus",
+      "body-image-and-eating": "Kehonkuva ja syöminen",
       "neurodivergence": "Neurokirjo",
       "addiction-and-recovery": "Riippuvuus ja toipuminen"
     },
@@ -67,7 +67,19 @@
     "weekCourseTitle": "Viikko, jolla pääset liikkeelle",
     "weekCourseDescription": "Yksi kysymys ja yksi käytännön askel päivässä, seitsemän päivän ajan. Etene omaan tahtiisi.",
     "searching": "Haetaan…",
-    "startHereReads": "Aloita näistä teksteistä"
+    "startHereReads": "Aloita näistä teksteistä",
+    "pickTopic": "Valitse aihe",
+    "nextCourse": "Kurssi",
+    "nextExercises": "Harjoitukset",
+    "nextExercisesTitle": "Harjoituksia tähän",
+    "nextPractice": "Päivittäinen harjoitus",
+    "nextPracticeTitle": "Lyhyt harjoitus joka päivälle",
+    "takeItFurther": "Vie se pidemmälle",
+    "takeItFurtherLead": "Lukeminen auttaa. Vielä enemmän auttaa, kun teet lukemallasi jotain.",
+    "whereToStart": "Mistä aloittaa",
+    "whereToStartBody": "Lue yksi ja kokeile sitten, mitä sen lopussa ehdotetaan. Jokaisen lukeminen vie muutaman minuutin.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Näytä kaikki aiheesta {{area}}"
   },
   "list": {
     "recommended": "Suositeltu sinulle",

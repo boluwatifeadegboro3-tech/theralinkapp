@@ -8,6 +8,7 @@ import { toast } from '@/hooks/use-toast';
 import { MfaGate } from '@/components/auth/MfaGate';
 import { SuspendedGate } from '@/components/auth/SuspendedGate';
 import { isAccountLocked } from '@/lib/accountModeration';
+import { useSay } from '@/i18n/plain';
 
 
 interface Profile {
@@ -60,6 +61,7 @@ const withTimeout = <T,>(p: PromiseLike<T>, ms: number) =>
   Promise.race([Promise.resolve(p), new Promise<null>((r) => setTimeout(() => r(null), ms))]);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const say = useSay();
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -183,7 +185,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             setTimeout(() => {
               consumePendingInvite().then((r) => {
                 if (r?.status === 'accepted') {
-                  toast({ title: 'Connected with your therapist' });
+                  toast({ title: say('Connected with your therapist') });
                 }
               }).catch(() => undefined);
             }, 0);

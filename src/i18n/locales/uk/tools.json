@@ -598,48 +598,48 @@
             "time": "3 хв"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Пом'якшити сором",
+            "description": "Пом'якшити гарячу хвилю сорому чи збентеження",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Коли сльози близько",
+            "description": "Дати хвилі сліз безпечно минути",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Страх перед тим, що попереду",
+            "description": "Перетворити страх перед тим, що попереду, на один маленький крок",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Розібратися з почуттям провини",
+            "description": "Перевірити, чи обґрунтована провина, а потім виправити або відпустити",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Коли на серці болить",
+            "description": "Втамувати біль після розриву чи втрати стосунків",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Коли з'являються ревнощі",
+            "description": "Помітити ревнощі чи заздрість і не діяти під їхнім впливом",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Туга за домом",
+            "description": "Розрада, коли сумуєте за домом або за кимось, хто далеко",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Хвилювання перед іспитом або співбесідою",
+            "description": "Заспокоїти нерви перед іспитом, тестом чи співбесідою",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Після сварки",
+            "description": "Охолонути й вибрати спокійний наступний крок після конфлікту",
             "time": "3 min"
           },
           "sensory-reset": {
@@ -844,7 +844,11 @@
       "course": "Курс"
     },
     "backTo": "Назад до розділу «{{section}}»",
-    "unsavedWhat": "написане в цій вправі"
+    "unsavedWhat": "написане в цій вправі",
+    "pickTopic": "Виберіть тему",
+    "howToUse": "Як користуватися",
+    "howToUseBody": "Почніть із найкоротшої. Якщо допомагає, збережіть її. Якщо ні, спробуйте наступну.",
+    "seeAllInTopic": "Переглянути всі в цій темі ({{count}})"
   },
   "habitTracker": {
     "title": "Трекер звичок",
@@ -2335,7 +2339,7 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Записано",
-    "toastLogFailedTitle": "Не вдалося це записати — твій ресет все одно рахується, але ми не змогли зберегти",
+    "toastLogFailedTitle": "Не вдалося це записати — твій перезапуск все одно рахується, але ми не змогли зберегти",
     "howToSummary": "Щось холодне на шкірі може сповільнити серце та пригасити гостроту. Три кроки; торкніться «Наступний крок», щоб перейти раніше.",
     "howToSteps": [
       "Побризкай або прикладай щось холодне до обличчя чи запʼястка протягом усього часу кроку.",

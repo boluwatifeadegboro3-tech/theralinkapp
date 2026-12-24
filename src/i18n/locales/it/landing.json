@@ -145,7 +145,8 @@
       "answer": "Dalla tua console terapeuta invii un invito email personale. Il tuo cliente si registra in meno di un minuto e si unisce al tuo elenco di clienti. completamente gratuito per lui."
     },
     "q4": {
-      "question": "È davvero gratuito per i miei clienti?"
+      "question": "È davvero gratuito per i miei clienti?",
+      "answer": "I tuoi clienti non pagano nulla per unirsi a te, fare un check-in o scriverti. Le tariffe delle sessioni le decidi tu. Vedi i <pricing>prezzi per terapeuti</pricing>."
     },
     "q5": {
       "question": "Cosa succede ai dati del cliente se annullo?",
@@ -162,7 +163,8 @@
         "answer": "No. Theralink funziona sia che tu stia attualmente vedendo un terapeuta sia che non lo stia facendo. È uno spazio privato per fare il punto con te stesso/a e ricevere supporto nei momenti più difficili della vita."
       },
       "q2": {
-        "question": "È davvero gratuito?"
+        "question": "È davvero gratuito?",
+        "answer": "Sì. Tutto in Theralink è gratuito, comprese fino a 100 risposte al giorno da Thera, il nostro compagno IA. Un terapeuta può far pagare le proprie sessioni."
       },
       "q3": {
         "question": "Le mie informazioni sono private?",

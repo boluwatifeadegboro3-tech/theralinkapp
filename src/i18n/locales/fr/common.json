@@ -16,7 +16,7 @@
     "moderation": "Modération",
     "admin": "Administration",
     "enterprise": "Entreprise",
-    "checkIn": "Check-in",
+    "checkIn": "Bilan",
     "clients": "Clients",
     "org": "Org",
     "moderate": "Modérer",
@@ -392,7 +392,7 @@
       "description": "De courtes étapes préparées pour vous chaque jour."
     },
     "therapistClient": {
-      "title": "Client",
+      "title": "Patient",
       "description": "Une fiche client dans votre console thérapeute."
     },
     "connections": {
@@ -641,7 +641,7 @@
           "body": "Exercices de TCC, ACT et TCD"
         },
         "checkIn": {
-          "title": "Check-in",
+          "title": "Bilan",
           "body": "Écrivez ce qui vous occupe l'esprit. Environ une minute."
         },
         "focus": {
@@ -1110,7 +1110,7 @@
     "createError": "Impossible de créer le ticket. Veuillez réessayer.",
     "empty": "Vous n'avez encore ouvert aucun ticket de support.",
     "backToList": "Retour aux tickets",
-    "supportTeam": "Support",
+    "supportTeam": "Aide",
     "you": "Vous",
     "replyPlaceholder": "Écrivez une réponse…",
     "send": "Envoyer",

@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useState, useEffect } from 'react';
 import { safeHttpUrl } from '@/lib/safeUrl';
 import { FileText, Users } from 'lucide-react';
@@ -64,6 +65,7 @@ export function CreateAssignmentDialog({
   singleClient,
 }: CreateAssignmentDialogProps) {
   const { t } = useTranslation('therapist');
+  const say = useSay();
   const { t: tTools } = useTranslation('tools');
   // Every Toolkit exercise a client can open directly.
   const hubSections = tTools('allToolsHub.sections', { returnObjects: true }) as Record<string, { label?: string; tools?: Record<string, { title?: string }> }>;
@@ -145,10 +147,10 @@ export function CreateAssignmentDialog({
     .map((c) => c.profile.nickname || '')
     .filter(Boolean);
   const unnamed = count - selectedNames.length;
-  if (unnamed > 0) selectedNames.push(t('assignments.unnamedPeople', { count: unnamed, defaultValue: unnamed === 1 ? '1 person' : '{{count}} people' }));
+  if (unnamed > 0) selectedNames.push(say(unnamed === 1 ? '1 person' : '{{people}} people', { people: unnamed }));
   const namesText = selectedNames.length <= 2
-    ? selectedNames.join(' and ')
-    : `${selectedNames.slice(0, -1).join(', ')} and ${selectedNames[selectedNames.length - 1]}`;
+    ? (selectedNames.length === 2 ? say('{{names}} and {{last}}', { names: selectedNames[0], last: selectedNames[1] }) : selectedNames.join(''))
+    : say('{{names}} and {{last}}', { names: selectedNames.slice(0, -1).join(', '), last: selectedNames[selectedNames.length - 1] });
   const sheetTitle = count === 0
     ? t('assignments.shareTitleNone', 'Share something')
     : t('assignments.shareTitleNamed', { names: namesText, defaultValue: 'Share with {{names}}' });

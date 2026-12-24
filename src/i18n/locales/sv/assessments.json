@@ -3,7 +3,7 @@
   "subtitle": "Evidensbaserade screeningar för psykisk hälsa",
   "backToDashboard": "Instrumentpanel",
   "types": {
-    "phq9": "PHQ-9 Depression",
+    "phq9": "PHQ-9 depression",
     "gad7": "GAD-7 Ångest",
     "burnout": "Utbrändhetsbedömning"
   },
@@ -145,12 +145,12 @@
   "clinicalInfo": {
     "phq9": {
       "name": "PHQ-9",
-      "fullName": "Patient Health Questionnaire-9",
+      "fullName": "Frågeformulär om patienthälsa, 9 frågor",
       "description": "Ett validerat screeninginstrument för depressionens allvarlighetsgrad"
     },
     "gad7": {
       "name": "GAD-7",
-      "fullName": "Generalized Anxiety Disorder-7",
+      "fullName": "Frågeformulär om generaliserat ångestsyndrom, 7 frågor",
       "description": "Ett validerat screeninginstrument för ångestens allvarlighetsgrad"
     },
     "who5": {

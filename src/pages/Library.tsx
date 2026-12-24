@@ -3,6 +3,9 @@ import { momentImageForPath } from '@/lib/momentImages';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
+import { useReading } from '@/hooks/useReading';
+import { ReadingNotice } from '@/components/library/ReadingNotice';
 import { ArrowRight, Bookmark, Check, BookmarkCheck, BookOpen, ChevronDown, Clock, History, MessageCircle, Zap } from 'lucide-react';
 import type { LibraryGuideCategory } from '@/config/libraryGuides';
 import { TopicPicker } from '@/components/layout/TopicPicker';
@@ -143,6 +146,8 @@ const themeHeadingId = (title: string) => `theme-${title.toLowerCase().replace(/
 export default function Library() {
   const { t } = useTranslation('tracks');
   const { t: tLife } = useTranslation('lifeExperiences');
+  const say = useSay();
+  const { read, peek, isReady, language, english } = useReading();
   const navigate = useNavigate();
   const { user, profile } = useAuth();
   const { counts: momentCounts } = useAdaptiveOrder('moments');
@@ -192,8 +197,8 @@ export default function Library() {
   const guide = ALL_READS.find((g) => g.id === wantedGuide) ?? null;
   const { text: guideText, failed: guideTextFailed, retry: retryGuideText } = useGuideText(guide?.id);
   usePageMeta({
-    title: guide ? guide.title : t('libraryPage.pageTitle'),
-    description: guide ? guide.summary : t('libraryPage.pageDescription'),
+    title: guide ? read(guide.title) : t('libraryPage.pageTitle'),
+    description: guide ? read(guide.summary) : t('libraryPage.pageDescription'),
   });
   const topic = guide && /^\d+$/.test(params.get('topic') ?? '') ? params.get('topic') : null;
   useEffect(() => { if (!tookOverBakedGuide()) window.scrollTo({ top: 0 }); }, [guide?.id, params]);
@@ -311,7 +316,7 @@ export default function Library() {
   const subtopics = selectedCategory ? SUBTOPICS[selectedCategory] : undefined;
   const guideGroups: { heading?: string; guides: GuideListing[] }[] = selectedCategory
     ? subtopics
-      ? [...subtopics.map((h) => ({ heading: h, guides: visibleGuides.filter((g) => subtopicFor(g, selectedCategory) === h) })), { heading: 'More in this area', guides: visibleGuides.filter(g => !subtopics.includes(subtopicFor(g, selectedCategory) ?? '')) }].filter((grp) => grp.guides.length > 0)
+      ? [...subtopics.map((h) => ({ heading: say(h), guides: visibleGuides.filter((g) => subtopicFor(g, selectedCategory) === h) })), { heading: say('More in this area'), guides: visibleGuides.filter(g => !subtopics.includes(subtopicFor(g, selectedCategory) ?? '')) }].filter((grp) => grp.guides.length > 0)
       : [{ guides: visibleGuides }]
     : [];
   const areaLabel = guide && 'category' in guide && guide.category ? t(`libraryPage.categories.${guide.category}`, { defaultValue: '' }) : '';
@@ -339,7 +344,13 @@ export default function Library() {
       .catch(() => { if (current) setAllTextFailed(true); });
     return () => { current = false; };
   }, [searching, allText]);
-  const searchResults = searching ? LIBRARY_LIST.filter(item => `${item.title} ${item.summary} ${allText?.get(item.id)?.sections.map(section => section.body).join(' ') ?? ''}`.toLowerCase().includes(readSearch.trim().toLowerCase())) : [];
+  const searchResults = searching ? LIBRARY_LIST.filter(item => `${item.title} ${item.summary} ${peek(item.title)} ${peek(item.summary)} ${allText?.get(item.id)?.sections.map(section => section.body).join(' ') ?? ''}`.toLowerCase().includes(readSearch.trim().toLowerCase())) : [];
+
+  // Read aloud in the person's language once the whole page is translated.
+  const spokenParts = guide && guideText && !english
+    ? [guide.title, guide.summary, ...guideText.sections.flatMap((s) => [s.heading, ...toLessonBlocks(s.body).flatMap((b) => (b.kind === 'paragraph' ? [b.text] : b.items))])]
+    : [];
+  const spokenInEnglish = spokenParts.length === 0 || !isReady(spokenParts);
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
@@ -347,7 +358,7 @@ export default function Library() {
       {!guide && <header className="bg-background">
         <PageContainer as="div" size={guide ? 'article' : 'narrow'} insetFromShell className="h-14 flex items-center gap-3">
           {guide ? (
-            <SmartBackButton label="Back" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 px-2 text-muted-foreground" />
+            <SmartBackButton label={say('Back')} ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 px-2 text-muted-foreground" />
           ) : (
             <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 w-9 text-muted-foreground" />
           )}
@@ -365,7 +376,7 @@ export default function Library() {
           <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-10 w-10 text-foreground" />
         </div>
         <div className="absolute right-3 top-3 flex items-start gap-2">
-          <div className="[&>div]:mt-0 [&_button]:h-10 [&_button]:border-0 [&_button]:bg-card/95 [&_button]:text-foreground [&_[role=status]]:rounded-xl [&_[role=status]]:bg-card/95 [&_[role=status]]:p-2">{guideText && <ListenToGuide compact guideId={guide.id} text={[guide.title, guide.summary, ...guideText.sections.flatMap((s) => [s.heading, s.body])].join('. ')} />}</div>
+          <div className="[&>div]:mt-0 [&_button]:h-10 [&_button]:border-0 [&_button]:bg-card/95 [&_button]:text-foreground [&_[role=status]]:rounded-xl [&_[role=status]]:bg-card/95 [&_[role=status]]:p-2">{guideText && <ListenToGuide compact guideId={guide.id} text={spokenInEnglish ? [guide.title, guide.summary, ...guideText.sections.flatMap((s) => [s.heading, s.body])].join('. ') : spokenParts.map(read).join(' ')} language={spokenInEnglish ? 'en' : language} />}</div>
           {user && (
             <Button
               variant="ghost"
@@ -382,13 +393,14 @@ export default function Library() {
         </div>
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-2xl px-5 pb-5 text-background">
           <p className="flex items-center gap-1.5 text-[13px] opacity-90"><Clock className="h-3.5 w-3.5" aria-hidden="true" /> {t('libraryPage.minRead', { count: guide.minutes, defaultValue: '{{count}} min read' })}{areaLabel && <> · {areaLabel}</>}</p>
-          <h1 className="mt-1.5 font-display text-[32px] leading-[1.1] tracking-tight md:text-[40px]">{guide.title}</h1>
+          <h1 className="mt-1.5 font-display text-[32px] leading-[1.1] tracking-tight md:text-[40px]">{read(guide.title)}</h1>
         </div>
       </div>
       <PageContainer as="main" size="article" insetFromShell className="flex-1 py-6">
+        <ReadingNotice className="mb-4" />
         <section aria-labelledby="in-short" className="rounded-3xl border border-card-border bg-card p-4">
           <h2 id="in-short" className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{t('libraryPage.inShort', 'In short')}</h2>
-          <p className="mt-1.5 text-[16px] leading-7 text-foreground">{guide.summary}</p>
+          <p className="mt-1.5 text-[16px] leading-7 text-foreground">{read(guide.summary)}</p>
           <p className="mt-2 text-[12.5px] text-muted-foreground">{t('libraryPage.lastReviewed', 'Last reviewed')} <time dateTime={guideUpdated(guide)}>{formatGuideDate(guideUpdated(guide))}</time></p>
         </section>
         {guideText ? <>
@@ -396,13 +408,13 @@ export default function Library() {
           {guideText.sections.map((sec, secIndex) => (
             <Fragment key={sec.heading}>
             <section id={`topic-${secIndex}`}>
-              <h3 className="font-display text-[22px] text-foreground mb-2">{sec.heading}</h3>
+              <h3 className="font-display text-[22px] text-foreground mb-2">{read(sec.heading)}</h3>
               <div className="space-y-4">
                 {toLessonBlocks(sec.body).map((block, i) => block.kind === 'paragraph'
-                  ? <p key={i} className="font-display text-[18px] leading-8 text-foreground/85">{block.text}</p>
+                  ? <p key={i} className="font-display text-[18px] leading-8 text-foreground/85">{read(block.text)}</p>
                   : block.ordered
-                    ? <ol key={i} className="list-decimal space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{item}</li>)}</ol>
-                    : <ul key={i} className="list-disc space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{item}</li>)}</ul>)}
+                    ? <ol key={i} className="list-decimal space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ol>
+                    : <ul key={i} className="list-disc space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ul>)}
               </div>
             </section>
             {secIndex === 0 && guide.tryIt && (
@@ -411,7 +423,7 @@ export default function Library() {
                 <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-transparent" aria-hidden="true" />
                 <span className="absolute inset-x-4 bottom-4 text-background">
                   <span className="block text-[12px] font-semibold uppercase tracking-wide opacity-90">{t('libraryPage.tryThisNow', 'Try this now')}</span>
-                  <span className="block font-display text-[19px] leading-tight">{guide.tryIt.label}</span>
+                  <span className="block font-display text-[19px] leading-tight">{read(guide.tryIt.label)}</span>
                   <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-card px-4 py-1.5 text-[14px] font-semibold text-foreground">{t('libraryPage.start', 'Start')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
                 </span>
               </Link>
@@ -426,11 +438,11 @@ export default function Library() {
               {guideText.faq.map((f) => (
                 <Collapsible key={f.q}>
                   <CollapsibleTrigger className="group flex w-full items-center justify-between gap-3 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest">
-                    <h3 className="text-[15.5px] font-semibold text-foreground">{f.q}</h3>
+                    <h3 className="text-[15.5px] font-semibold text-foreground">{read(f.q)}</h3>
                     <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
                   </CollapsibleTrigger>
                   <CollapsibleContent>
-                    <p className="px-5 pb-4 text-[15.5px] leading-7 text-foreground/85">{f.a}</p>
+                    <p className="px-5 pb-4 text-[15.5px] leading-7 text-foreground/85">{read(f.a)}</p>
                   </CollapsibleContent>
                 </Collapsible>
               ))}
@@ -454,7 +466,7 @@ export default function Library() {
           const course = tracks.find((tr) => next.course.test(tr.name));
           const back = encodeURIComponent(`/library/${guide.id}`);
           const rows = [
-            course && { to: `/tracks?trackId=${course.id}`, kind: t('libraryPage.nextCourse', 'Course'), title: course.name },
+            course && { to: `/tracks?trackId=${course.id}`, kind: t('libraryPage.nextCourse', 'Course'), title: read(course.name) },
             { to: `/toolkit?section=${next.section}&returnTo=${back}`, kind: t('libraryPage.nextExercises', 'Exercises'), title: t('libraryPage.nextExercisesTitle', 'Exercises for this') },
             { to: `/toolkit?view=skills&group=${next.practice}&returnTo=${back}`, kind: t('libraryPage.nextPractice', 'Daily practice'), title: t('libraryPage.nextPracticeTitle', 'A short practice to repeat each day') },
           ].filter((r): r is { to: string; kind: string; title: string } => Boolean(r));
@@ -470,9 +482,9 @@ export default function Library() {
                     <Link to={r.to} className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
                       <span className="min-w-0 flex-1">
                         <span className="block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{r.kind}</span>
-                        <span className="mt-0.5 block text-[15px] font-semibold leading-snug text-foreground">{r.title}</span>
+                        <span className="mt-0.5 block text-[15px] font-semibold leading-snug text-foreground">{read(r.title)}</span>
                       </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -490,10 +502,10 @@ export default function Library() {
                   <li key={r.id}>
                     <Link to={`/library/${r.id}`} className="flex items-center justify-between gap-3 rounded-2xl border border-card-border bg-card px-5 py-4 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">
                       <span>
-                        <span className="block text-[15.5px] font-semibold text-foreground">{r.title}</span>
+                        <span className="block text-[15.5px] font-semibold text-foreground">{read(r.title)}</span>
                         <span className="mt-0.5 block text-[13px] text-muted-foreground">{t('libraryPage.minRead', { count: r.minutes, defaultValue: '{{count}} min read' })}</span>
                       </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -502,24 +514,24 @@ export default function Library() {
           );
         })()}
         <Link
-          to={guide.id === 'wellbeing-professional-help' ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guideText?.talkPrompt ?? `I just read "${guide.title}". Can we talk about it?`)}`}
+          to={guide.id === 'wellbeing-professional-help' ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guideText?.talkPrompt ? read(guideText.talkPrompt) : say('I just read "{{title}}". Can we talk about it?', { title: read(guide.title) }))}`}
           className="mt-4 flex items-center justify-between rounded-full border border-border px-6 py-4 text-foreground font-medium transition-colors hover:border-primary/40"
         >
-          {guide.id === 'wellbeing-professional-help' ? 'Find a therapist' : 'Talk it through with Thera'} <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          {guide.id === 'wellbeing-professional-help' ? say('Find a therapist') : say('Talk it through with Thera')} <MessageCircle className="h-4 w-4" aria-hidden="true" />
         </Link>
         <Button variant="outline" className="mt-4 w-full rounded-full h-12" onClick={() => (guideId ? navigate('/library') : setParams({}, { replace: false }))}>
-          Go back
+          {say('Go back')}
         </Button>
         <section className="mt-10 pt-6 border-t border-border">
           {guideText && <>
-          <h3 className="text-xs uppercase tracking-[0.14em] text-muted-foreground mb-3">References</h3>
+          <h3 className="text-xs uppercase tracking-[0.14em] text-muted-foreground mb-3">{say('References')}</h3>
           <ol className="space-y-2 list-decimal pl-5">
             {guideText.references.map((r) => (
               <li key={r} className="text-xs leading-5 text-muted-foreground">{r}</li>
             ))}
           </ol>
           </>}
-          <p className="text-xs text-muted-foreground mt-4 italic">For learning only. It does not replace advice from your therapist or doctor.</p>
+          <p className="text-xs text-muted-foreground mt-4 italic">{say('For learning only. It does not replace advice from your therapist or doctor.')}</p>
         </section>
       </PageContainer>
       </>
@@ -530,11 +542,11 @@ export default function Library() {
           title={t('libraryPage.heading')}
           subtitle={t('libraryPage.subtitlePlain', 'Short reads and courses.')}
         />
-        <div className="grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist" aria-label="Library sections">
+        <div className="grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist" aria-label={say('Library sections')}>
           {([['reads','Short reads'],['programmes','Courses']] as const).map(([id,label]) => (
             <button key={id} type="button" role="tab" aria-selected={section===id} onClick={() => setSection(id)}
               className={cn('rounded-full px-3 py-2 text-sm font-medium transition-all duration-200', section===id ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
-              {label}
+              {say(label)}
             </button>
           ))}
         </div>
@@ -554,12 +566,12 @@ export default function Library() {
                     <div className="min-w-0">
                       {lessonCounts[tr.id] ? (
                         <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                          {/4-week/i.test(tr.name) ? '4 weeks · ' : ''}{lessonCounts[tr.id]} days · Course
+                          {/4-week/i.test(tr.name) ? say('4 weeks · {{number}} days · Course', { number: lessonCounts[tr.id] }) : say('{{number}} days · Course', { number: lessonCounts[tr.id] })}
                         </p>
                       ) : null}
-                      <p className="font-display text-[22px] leading-tight text-foreground">{tr.name}</p>
-                      {tr.description && <p className="mt-2 text-sm leading-6 text-muted-foreground">{tr.description}</p>}
-                      <p className="mt-3 text-sm font-medium text-primary">See the course</p>
+                      <p className="font-display text-[22px] leading-tight text-foreground">{read(tr.name)}</p>
+                      {tr.description && <p className="mt-2 text-sm leading-6 text-muted-foreground">{read(tr.description)}</p>}
+                      <p className="mt-3 text-sm font-medium text-primary">{say('See the course')}</p>
                     </div>
                     <ArrowRight className="h-5 w-5 shrink-0 text-foreground/70 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </div>
@@ -581,7 +593,7 @@ export default function Library() {
             <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">{t('libraryPage.firstWeekKicker', { defaultValue: '7 days · Optional' })}</p>
             <p className="font-display text-[22px] leading-tight text-foreground">{t('libraryPage.weekCourseTitle', { defaultValue: 'A week to get unstuck' })}</p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{t('libraryPage.weekCourseDescription', { defaultValue: 'One question and one practical step a day, for seven days. Go at your own pace.' })}</p>
-            <p className="mt-3 text-sm font-medium text-primary">See the course</p>
+            <p className="mt-3 text-sm font-medium text-primary">{say('See the course')}</p>
           </div>
         </Link>
         </>)}
@@ -602,7 +614,7 @@ export default function Library() {
                   onClick={() => navigate(`/library/${g.id}`)}
                   className="h-auto w-[220px] max-w-[calc(100%-2.75rem)] shrink-0 justify-start whitespace-normal text-left rounded-xl bg-card px-3.5 py-2.5"
                 >
-                  <p className="text-sm font-medium text-foreground leading-snug line-clamp-2">{g.title}</p>
+                  <p className="text-sm font-medium text-foreground leading-snug line-clamp-2">{read(g.title)}</p>
                 </Button>
               ))}
             </HorizontalScroll>
@@ -610,8 +622,8 @@ export default function Library() {
         )}
 
         <section>
-          <Input type="search" aria-label="Search Library reads" placeholder="Search topics and reads" value={readSearch} onChange={event => setReadSearch(event.target.value)} className="mb-5" />
-          {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl" aria-live="polite">{!allText && !allTextFailed && searchResults.length === 0 ? t('libraryPage.searching', 'Searching…') : `${searchResults.length} matching reads`}</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${item.id}`)}><span>{item.title}<span className="mt-1 block text-xs text-muted-foreground">{item.minutes} min</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}</div> : <>
+          <Input type="search" aria-label={say('Search Library reads')} placeholder={say('Search topics and reads')} value={readSearch} onChange={event => setReadSearch(event.target.value)} className="mb-5" />
+          {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl" aria-live="polite">{!allText && !allTextFailed && searchResults.length === 0 ? t('libraryPage.searching', 'Searching…') : say('{{number}} matching reads', { number: searchResults.length })}</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${item.id}`)}><span>{read(item.title)}<span className="mt-1 block text-xs text-muted-foreground">{say('{{minutes}} min', { minutes: item.minutes })}</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{!english && <Link to={`/search?q=${encodeURIComponent(readSearch.trim())}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline">{say('Search by meaning, in your own language')}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}</div> : <>
 
           {!selectedCategory ? (
             <div className="space-y-9">
@@ -635,7 +647,7 @@ export default function Library() {
                       )}
                       <span className="absolute inset-x-4 bottom-3 text-background">
                         <span className="block text-[12px] opacity-90">{t('libraryPage.minRead', { count: g.minutes, defaultValue: '{{count}} min read' })}</span>
-                        <span className="block font-display text-lg leading-tight">{g.title}</span>
+                        <span className="block font-display text-lg leading-tight">{read(g.title)}</span>
                       </span>
                     </Link>
                   ))}
@@ -657,13 +669,13 @@ export default function Library() {
                     <h2 id="library-topics" className="mb-3 font-display text-xl text-foreground">{t('libraryPage.pickTopic', 'Pick a topic')}</h2>
                     <TopicPicker
                       label={t('libraryPage.pickTopic', 'Pick a topic')}
-                      items={areas.map((a) => ({ id: a.id, label: AREA_SHORT[a.id] ?? a.title, image: areaPhoto(a.id) }))}
+                      items={areas.map((a) => ({ id: a.id, label: say(AREA_SHORT[a.id] ?? a.title), image: areaPhoto(a.id) }))}
                       selected={area.id}
                       onSelect={setPickedArea}
                     />
                     <div className="mt-4 overflow-hidden rounded-[24px] border border-card-border bg-card">
                       <div className="px-5 pb-2 pt-5">
-                        <h3 className="font-display text-[21px] leading-tight text-foreground">{area.title}</h3>
+                        <h3 className="font-display text-[21px] leading-tight text-foreground">{say(area.title)}</h3>
                       </div>
                       <p className="mx-5 my-3 rounded-[14px] bg-sage-pale/70 px-4 py-3 text-[13.5px] leading-relaxed text-forest">
                         <span className="mb-0.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{t('libraryPage.whereToStart', 'Where to start')}</span>
@@ -674,18 +686,18 @@ export default function Library() {
                           <li key={r.id} className="border-t border-border/50">
                             <Link to={r.to} className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
                               <span className="min-w-0 flex-1">
-                                <span className="block text-[15px] font-semibold leading-snug text-foreground">{r.title}</span>
-                                {r.detail && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{r.detail}</span>}
+                                <span className="block text-[15px] font-semibold leading-snug text-foreground">{read(r.title)}</span>
+                                {r.detail && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{read(r.detail)}</span>}
                               </span>
                               {r.minutes ? <span className="shrink-0 text-[12px] text-muted-foreground">{t('libraryPage.minShort', { count: r.minutes, defaultValue: '{{count}} min' })}</span> : null}
-                              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
                             </Link>
                           </li>
                         ))}
                       </ul>
                     </div>
                     <button type="button" onClick={() => setParams({ area: area.id })} className="mt-3 w-full rounded-full border border-card-border bg-card py-3.5 text-[15px] font-semibold text-forest transition-colors hover:bg-muted/40">
-                      {t('libraryPage.seeAllArea', 'See everything in {{area}}', { area: AREA_SHORT[area.id] ?? area.title })}
+                      {t('libraryPage.seeAllArea', 'See everything in {{area}}', { area: say(AREA_SHORT[area.id] ?? area.title) })}
                     </button>
                   </section>
                 );
@@ -693,11 +705,11 @@ export default function Library() {
             </div>
           ) : (
             <div>
-              <Button type="button" variant="ghost" size="sm" onClick={() => { setActiveCategory(null); setParams({}); }} className="-ml-2 mb-3">← All areas</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => { setActiveCategory(null); setParams({}); }} className="-ml-2 mb-3">← {say('All areas')}</Button>
               <div className="mb-5">
-                <h2 className="font-display text-2xl text-foreground">{activeArea?.title ?? t(`libraryPage.categories.${selectedCategory}`)}</h2>
+                <h2 className="font-display text-2xl text-foreground">{activeArea ? say(activeArea.title) : t(`libraryPage.categories.${selectedCategory}`)}</h2>
               </div>
-              {activeArea && <div className="mb-8 space-y-3">{activeArea.topics.map((topicTitle, index) => <Button key={topicTitle} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${TOPIC_LIST.find(g => g.id.startsWith(`wellbeing-${activeArea.id}-`) && g.title === topicTitle)?.id ?? `wellbeing-${activeArea.id}?topic=${index}`}`)}><span>{topicTitle}</span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{activeArea.id === 'professional-help' && <Link to="/get-help" className="block font-medium text-destructive underline">Get urgent human support</Link>}</div>}
+              {activeArea && <div className="mb-8 space-y-3">{activeArea.topics.map((topicTitle, index) => <Button key={topicTitle} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${TOPIC_LIST.find(g => g.id.startsWith(`wellbeing-${activeArea.id}-`) && g.title === topicTitle)?.id ?? `wellbeing-${activeArea.id}?topic=${index}`}`)}><span>{read(topicTitle)}</span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{activeArea.id === 'professional-help' && <Link to="/get-help" className="block font-medium text-destructive underline">{say('Get urgent human support')}</Link>}</div>}
               {guideGroups.map((grp) => (
                 <div key={grp.heading ?? selectedCategory} className="mb-7 last:mb-0">
                   {grp.heading && <h3 className="mb-3 font-display text-lg text-foreground">{grp.heading}</h3>}
@@ -709,9 +721,9 @@ export default function Library() {
                           {guideState.get(g.id)?.bookmarked && <BookmarkCheck className="absolute right-3 top-3 z-10 h-4 w-4 text-primary" aria-hidden />}
                           {photo && <div className="aspect-[16/7] overflow-hidden"><img src={photo} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none" /></div>}
                           <div className="p-4">
-                            <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground"><BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.sources} sources</div>
-                            <p className="pr-5 font-medium leading-snug text-foreground">{g.title}</p>
-                            <p className="mt-1 text-sm leading-snug text-muted-foreground">{g.summary}</p>
+                            <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground"><BookOpen className="h-3.5 w-3.5 text-primary" /> {say('{{minutes}} min · {{sources}} sources', { minutes: g.minutes, sources: g.sources })}</div>
+                            <p className="pr-5 font-medium leading-snug text-foreground">{read(g.title)}</p>
+                            <p className="mt-1 text-sm leading-snug text-muted-foreground">{read(g.summary)}</p>
                           </div>
                         </button>
                       );

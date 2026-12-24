@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { getCompletedCheckInSteps } from '@/lib/checkin/planReturn';
 import { riseIn } from '@/lib/motion';
 import { Card, CardContent } from '@/components/ui/card';
+import { useSay } from '@/i18n/plain';
 
 type Step = { id: string; title: string; detail?: string; durationMin?: number | null; route?: string };
 
@@ -15,6 +16,7 @@ type Step = { id: string; title: string; detail?: string; durationMin?: number |
  * who isn't ready to do them right away never loses them.
  */
 export function LatestCheckInStepsCard() {
+  const say = useSay();
   const { user } = useAuth();
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
@@ -58,8 +60,8 @@ export function LatestCheckInStepsCard() {
           <ClipboardList className="h-4 w-4 text-primary" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">From your last check-in</p>
-          <p className="mt-0.5 text-sm text-muted-foreground">Saved for whenever you're ready.</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">{say('From your last check-in')}</p>
+          <p className="mt-0.5 text-sm text-muted-foreground">{say("Saved for whenever you're ready.")}</p>
         </div>
       </div>
       <ul className="mt-4 space-y-2">
@@ -68,7 +70,7 @@ export function LatestCheckInStepsCard() {
             <button type="button" onClick={open} className="flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-background px-4 py-3 text-left hover:border-primary/40">
               <span className="min-w-0">
                 <span className="block text-sm font-medium text-foreground">{s.title}</span>
-                {s.durationMin != null && <span className="text-xs text-muted-foreground">{s.durationMin} min</span>}
+                {s.durationMin != null && <span className="text-xs text-muted-foreground">{say('{{durationMin}} min', { durationMin: s.durationMin })}</span>}
               </span>
               <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             </button>
@@ -76,7 +78,7 @@ export function LatestCheckInStepsCard() {
         ))}
       </ul>
       <button type="button" onClick={open} className="mt-3 text-xs font-semibold text-primary hover:underline">
-        {remaining.length > 3 ? `See all ${remaining.length} steps` : 'Open these steps'}
+        {remaining.length > 3 ? say('See all {{number}} steps', { number: remaining.length }) : say('Open these steps')}
       </button>
     </CardContent>
     </Card>

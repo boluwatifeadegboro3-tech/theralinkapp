@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -32,6 +33,7 @@ function toGuidedSteps(plan: CustomPlan): GuidedStep[] {
  */
 export default function CustomMoment() {
   const { t, i18n } = useTranslation('moments');
+  const say = useSay();
   const { user } = useAuth();
   const location = useLocation();
   usePageMeta({ title: t('makeOwn.metaTitle', 'Make your own Moment'), description: t('makeOwn.metaDescription', 'Write what is going on and get short, practical steps for it.') });
@@ -63,7 +65,7 @@ export default function CustomMoment() {
         clearTimeout(watchdog);
       }
     } catch { /* the practical fallback below always works */ }
-    const finalPlan = next ?? fallbackPlan(words, (key, fallback) => t(key, fallback));
+    const finalPlan = next ?? fallbackPlan(words, (key, fallback) => t(key, say(fallback)));
     // A new plan starts a fresh Moment: earlier answers belonged to the last one.
     if (user) clearMomentState(user.id, CUSTOM_MOMENT_ROUTE);
     if (planKey) writeMomentState(planKey, finalPlan);

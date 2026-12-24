@@ -55,6 +55,7 @@ import {
   type ReviewCadence,
 } from '@/lib/therapistBoundaries';
 import { SplashScreen } from '@/components/SplashScreen';
+import { useSay } from '@/i18n/plain';
 
 // ────────────────────────────── options ──────────────────────────────
 const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
@@ -118,6 +119,7 @@ const STAGES = [
  * realtime-subscribed TherapistPending screen rather than celebrating here.
  */
 export default function TherapistOnboarding() {
+  const say = useSay();
   const { t: tr } = useTranslation('therapist');
   const BETWEEN_SESSION_OPTIONS = useMemo(() => resolveBetweenSessionOptions(tr), [tr]);
   const REVIEW_CADENCE_OPTIONS = useMemo(() => resolveReviewCadenceOptions(tr), [tr]);
@@ -427,7 +429,7 @@ export default function TherapistOnboarding() {
     if (!user) {
       // No account yet: keep the photo on this device and show it; it uploads once the account exists.
       const kept = await saveGuestTherapistFile('photo', file);
-      if (!kept) { toast({ title: "We couldn't keep that photo", description: 'This browser is blocking storage. Try another browser, or turn off private browsing.', variant: 'destructive' }); return; }
+      if (!kept) { toast({ title: say("We couldn't keep that photo"), description: say('This browser is blocking storage. Try another browser, or turn off private browsing.'), variant: 'destructive' }); return; }
       setPhotoUrl(URL.createObjectURL(file));
       return;
     }
@@ -452,7 +454,7 @@ export default function TherapistOnboarding() {
     if (!user) {
       // No account yet: the ID stays on this device until the account exists, then uploads to private storage.
       const kept = await saveGuestTherapistFile('govId', file);
-      if (!kept) { toast({ title: "We couldn't keep that file", description: 'This browser is blocking storage. Try another browser, or turn off private browsing.', variant: 'destructive' }); return; }
+      if (!kept) { toast({ title: say("We couldn't keep that file"), description: say('This browser is blocking storage. Try another browser, or turn off private browsing.'), variant: 'destructive' }); return; }
       setGovIdPath(`on-device:${file.name}`);
       return;
     }
@@ -469,7 +471,7 @@ export default function TherapistOnboarding() {
 
   const requiredItems = missingTherapistItems({ ...answers, govIdPath, photoUrl }, guest, CHALLENGE_OTHER);
   const canNext = MILESTONE_OPTIONAL[step - 1] || !requiredItems.some(item => item.step === step);
-  const missingNow = requiredItems.filter(item => item.step === step).map(item => item.label);
+  const missingNow = requiredItems.filter(item => item.step === step).map(item => say(item.label));
 
   // Coerce potentially non-string hydrated values before calling string methods,
   // so a stray null/number from `profiles` can't crash Submit or autosave.
@@ -854,7 +856,7 @@ export default function TherapistOnboarding() {
               ))}
             </div>
             <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-background/90">
-              {tr('onboarding.stageOf', { defaultValue: 'Step {{n}} of {{total}}', n: stageIndex + 1, total: STAGES.length })} · {tr(`onboarding.stages.${STAGES[stageIndex].key}`, { defaultValue: STAGES[stageIndex].fallback })}
+              {tr('onboarding.stageOf', { defaultValue: 'Step {{n}} of {{total}}', n: stageIndex + 1, total: STAGES.length })} · {tr(`onboarding.stages.${STAGES[stageIndex].key}`, { defaultValue: say(STAGES[stageIndex].fallback) })}
             </p>
             <h1 className="mt-1 font-display text-[26px] leading-tight text-background">
               {activeMilestone.label}
@@ -896,7 +898,7 @@ export default function TherapistOnboarding() {
                     <Field label={tr('onboarding.step1.mainApproachLabel', { defaultValue: 'Main approach' })}>
                       <div className="flex flex-wrap gap-2" role="group" aria-label={tr('onboarding.step1.mainApproachLabel', { defaultValue: 'Main approach' })}>
                         {MODALITIES.map((m) => (
-                          <Chip key={m} active={modality === m} onClick={() => setModality(m)}>{m}</Chip>
+                          <Chip key={m} active={modality === m} onClick={() => setModality(m)}>{say(m)}</Chip>
                         ))}
                       </div>
                       {modality === 'Other' && (
@@ -938,7 +940,7 @@ export default function TherapistOnboarding() {
                     >
                       <SelectTrigger><SelectValue placeholder={tr('onboarding.step2.accreditationBodyPlaceholder')} /></SelectTrigger>
                       <SelectContent>
-                        {ACCREDITATION_BODIES.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
+                        {ACCREDITATION_BODIES.map((b) => <SelectItem key={b} value={b}>{say(b)}</SelectItem>)}
                       </SelectContent>
                     </Select>
                     {customBody && (
@@ -1008,7 +1010,7 @@ export default function TherapistOnboarding() {
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadGovId(f); e.target.value = ''; }}
                       />
                     </label>
-                    {guest && govIdPath && <p className="mt-2 text-xs text-muted-foreground">{govIdPath.replace(/^on-device:/, '')} is kept on this device and uploads securely when your account is created.</p>}
+                    {guest && govIdPath && <p className="mt-2 text-xs text-muted-foreground">{say('{{file}} is kept on this device and uploads securely when your account is created.', { file: govIdPath.replace(/^on-device:/, '') })}</p>}
                     </>
                   </Field>
                   <div className="flex items-start gap-3 p-3 rounded-lg border border-card-border">
@@ -1096,7 +1098,7 @@ export default function TherapistOnboarding() {
                               'text-xs px-3 py-1.5 rounded-full border',
                               on ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-card-border hover:border-primary/40'
                             )}
-                          >{lang}</button>
+                          >{say(lang)}</button>
                         );
                       })}
                     </div>
@@ -1345,13 +1347,13 @@ export default function TherapistOnboarding() {
                     const join = (...parts: (string | number | null | undefined | false)[]) => parts.filter((x) => x !== null && x !== undefined && x !== false && String(x).trim()).join(' · ');
                     const rows: { step: number; title: string; summary: string; optional?: boolean }[] = [
                       { step: 1, title: 'About you', summary: join([title, name].filter(Boolean).join(' '), modality === 'Other' ? modalityOther : modality) },
-                      { step: 2, title: 'Licence and agreement', summary: join(accreditationBody, accreditationNumber, govIdPath ? 'ID added' : '', agreementAccepted ? 'Agreement accepted' : '') },
+                      { step: 2, title: 'Licence and agreement', summary: join(accreditationBody, accreditationNumber, govIdPath ? say('ID added') : '', agreementAccepted ? say('Agreement accepted') : '') },
                       { step: 3, title: 'Your profile', summary: join(publicModality, publicRegion, feeAmount ? `${feeAmount} ${feeCurrency}` : '', languages.length ? languages.join(', ') : '') },
                       { step: 4, title: 'Training', summary: clip(join(educationDetails, additionalCertifications)) },
                       { step: 7, title: 'Welcome and first session', summary: clip(welcomeMessage || firstSessionExpectations) },
-                      { step: 5, title: 'Video and links', summary: join(introVideoUrl ? 'Video' : '', practiceWebsite ? 'Website' : ''), optional: true },
-                      { step: 6, title: 'Practice details', summary: join(sessionLengthMinutes ? `${sessionLengthMinutes} min sessions` : '', freeConsultation ? 'Free consultation' : ''), optional: true },
-                      { step: 8, title: 'Who you work with', summary: clip(join(lgbtqAffirming ? 'LGBTQ+ affirming' : '', faithBased ? 'Faith-informed' : '', culturalExpertise)), optional: true },
+                      { step: 5, title: 'Video and links', summary: join(introVideoUrl ? say('Video') : '', practiceWebsite ? say('Website') : ''), optional: true },
+                      { step: 6, title: 'Practice details', summary: join(sessionLengthMinutes ? say('{{sessionLengthMinutes}} min sessions', { sessionLengthMinutes }) : '', freeConsultation ? say('Free consultation') : ''), optional: true },
+                      { step: 8, title: 'Who you work with', summary: clip(join(lgbtqAffirming ? say('LGBTQ+ affirming') : '', faithBased ? 'Faith-informed' : '', culturalExpertise)), optional: true },
                     ];
                     const missingFor = (n: number) => requiredItems.filter((item) => item.step === n);
                     return (
@@ -1361,12 +1363,12 @@ export default function TherapistOnboarding() {
                             {photoUrl && <img src={photoUrl} alt="" className="h-full w-full object-cover" />}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate font-display text-lg leading-tight text-foreground">{displayName || name || 'Your name'}</span>
-                            <span className="block truncate text-[13px] text-muted-foreground">{join(publicModality, publicRegion) || 'How clients will see you'}</span>
+                            <span className="block truncate font-display text-lg leading-tight text-foreground">{displayName || name || say('Your name')}</span>
+                            <span className="block truncate text-[13px] text-muted-foreground">{join(publicModality, publicRegion) || say('How clients will see you')}</span>
                           </span>
-                          <button type="button" onClick={() => setStep(3)} className="shrink-0 text-sm font-semibold text-forest underline-offset-4 hover:underline">Edit</button>
+                          <button type="button" onClick={() => setStep(3)} className="shrink-0 text-sm font-semibold text-forest underline-offset-4 hover:underline">{say('Edit')}</button>
                         </div>
-                        <ul className="divide-y divide-border rounded-3xl border border-card-border bg-card" aria-label="Your application">
+                        <ul className="divide-y divide-border rounded-3xl border border-card-border bg-card" aria-label={say('Your application')}>
                           {rows.map((row) => {
                             const missing = missingFor(row.step);
                             return (
@@ -1374,19 +1376,19 @@ export default function TherapistOnboarding() {
                                 <button
                                   type="button"
                                   onClick={() => setStep(row.step)}
-                                  aria-label={`${row.title}: ${missing.length ? `needed, ${missing.map((m) => m.label).join(', ')}` : 'edit'}`}
+                                  aria-label={`${row.title}: ${missing.length ? say('needed: {{list}}', { list: missing.map((m) => say(m.label)).join(', ') }) : 'edit'}`}
                                   className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
                                 >
                                   <span className="min-w-0 flex-1">
                                     <span className="block text-[15px] font-semibold text-foreground">{row.title}</span>
                                     {missing.length > 0 ? (
-                                      <span className="block text-[13px] text-destructive">Needed: {missing.map((m) => m.label.replace(/\s*\(.*\)$/, '')).join(', ')}</span>
+                                      <span className="block text-[13px] text-destructive">{say('Needed: {{list}}', { list: missing.map((m) => say(m.label).replace(/\s*[(（].*[)）]$/, '')).join(', ') })}</span>
                                     ) : (
-                                      <span className="block truncate text-[13px] text-muted-foreground">{row.summary || (row.optional ? 'Optional' : '')}</span>
+                                      <span className="block truncate text-[13px] text-muted-foreground">{row.summary || (row.optional ? say('Optional') : '')}</span>
                                     )}
                                   </span>
                                   {missing.length > 0
-                                    ? <span className="shrink-0 text-sm font-semibold text-destructive">Add</span>
+                                    ? <span className="shrink-0 text-sm font-semibold text-destructive">{say('Add')}</span>
                                     : row.summary
                                       ? <Check className="h-5 w-5 shrink-0 text-forest" aria-hidden="true" />
                                       : <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
@@ -1434,7 +1436,7 @@ export default function TherapistOnboarding() {
               </Button>
             ) : guest ? (
               <Button variant="hero" onClick={createAccount} disabled={requiredItems.length > 0} className="flex-1 min-w-[160px]">
-                Create account to submit
+                {say('Create account to submit')}
               </Button>
             ) : (
               <Button variant="hero" onClick={handleSubmit} disabled={submitting || requiredItems.length > 0} className="flex-1 min-w-[160px]">
@@ -1442,7 +1444,7 @@ export default function TherapistOnboarding() {
               </Button>
             )}
           </div>
-          {restoringFiles && <p role="status" className="mt-3 text-center text-sm text-muted-foreground">Adding your ID and photo to your account…</p>}
+          {restoringFiles && <p role="status" className="mt-3 text-center text-sm text-muted-foreground">{say('Adding your ID and photo to your account…')}</p>}
           <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[12px] text-muted-foreground">
             <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {guest ? tr('onboarding.savedOnPhone', { defaultValue: 'Saved on this device until you sign up' }) : tr('onboarding.progressSaved', { defaultValue: 'Your progress is saved' })}
@@ -1487,13 +1489,14 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 }
 
 export function ReviewValue({ label, value }: { label: string; value: string | string[] | boolean | null | undefined }) {
+  const say = useSay();
   const empty = value == null || value === '' || (typeof value === 'string' && !value.trim()) || (Array.isArray(value) && value.length === 0);
   return <div className="min-w-0 space-y-1">
     <dt className="text-xs text-muted-foreground">{label}</dt>
     <dd className="text-sm text-foreground whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
-      {empty ? <span className="text-muted-foreground">Not added</span> : Array.isArray(value) ?
+      {empty ? <span className="text-muted-foreground">{say('Not added')}</span> : Array.isArray(value) ?
         <ul className="flex flex-wrap gap-2">{value.map((item, index) => <li key={`${index}-${item}`} className="rounded-full bg-primary/10 px-3 py-1 text-primary">{item}</li>)}</ul> :
-        typeof value === 'boolean' ? (value ? 'Yes' : 'No') : value}
+        typeof value === 'boolean' ? (value ? say('Yes') : 'No') : value}
     </dd>
   </div>;
 }

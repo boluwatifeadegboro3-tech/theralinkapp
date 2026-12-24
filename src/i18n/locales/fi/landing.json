@@ -163,7 +163,8 @@
       "answer": "Terapeuttikonsolistasi lähetät henkilökohtaisen sähköpostikutsun. Asiakkaasi rekisteröityy alle minuutissa ja liittyy asiakaskuntaasi. täysin maksutta hänelle."
     },
     "q4": {
-      "question": "Onko se todella maksuton asiakkaillani?"
+      "question": "Onko se todella maksuton asiakkaillani?",
+      "answer": "Asiakkaasi eivät maksa mitään siitä, että he liittyvät asiakkaaksesi, tekevät tilannekatsauksia tai lähettävät sinulle viestejä. Istuntojen hinnat päätät sinä. Katso <pricing>terapeuttien hinnasto</pricing>."
     },
     "q5": {
       "question": "Mitä tapahtuu asiakastiedoille, jos peruutan tilaukseni?",
@@ -180,7 +181,8 @@
         "answer": "Ei. Theralink toimii, käytkö tällä hetkellä terapeutin luona vai et. Se on yksityinen tila tehdä tilannekatsauksia itsestäsi ja saada tukea elämän vaikeampina hetkinä."
       },
       "q2": {
-        "question": "Onko se todella maksuton?"
+        "question": "Onko se todella maksuton?",
+        "answer": "Kyllä. Kaikki Theralinkissä on maksutonta, mukaan lukien jopa 100 vastausta päivässä Theralta, tekoälykumppaniltamme. Terapeutti voi periä maksun istunnoistaan."
       },
       "q3": {
         "question": "Ovatko tietoni yksityisiä?",

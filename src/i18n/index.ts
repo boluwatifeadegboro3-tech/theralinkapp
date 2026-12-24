@@ -1,3 +1,4 @@
+import { phoneOrder } from '@/lib/phoneDirection';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -59,6 +60,34 @@ const lazyLocaleLoaders: Record<string, () => Promise<{ default: any }>> = {
 };
 
 const loadedLocales = new Set<string>(['en']);
+
+// The longer half of each language: texts looked up by their English wording
+// (see plain.tsx). It follows the first half, so a first visit shows its own
+// language sooner.
+const plainLoaders = import.meta.glob<{ default: Record<string, string> }>('./locales/*/plain.json');
+const plainTexts = new Map<string, Promise<void>>();
+
+function ensurePlainLoaded(code: string): Promise<void> {
+  const loader = plainLoaders[`./locales/${code}/plain.json`];
+  if (!loader) return Promise.resolve();
+  const loading = plainTexts.get(code) ?? loader().then(({ default: texts }) => {
+    i18n.addResourceBundle(code, 'plain', texts, false, true);
+    redrawText(code);
+  }).catch(() => {
+    // Shown in English for now; the next page tries again.
+    plainTexts.delete(code);
+  });
+  plainTexts.set(code, loading);
+  return loading;
+}
+
+/** Settles once every text in the current language is here, or could not be fetched. */
+export async function loadAllOfLanguage(): Promise<void> {
+  const code = resolveLoaderCode(i18n.language || 'en');
+  if (!code) return;
+  await ensureLocaleLoaded(code);
+  await ensurePlainLoaded(code);
+}
 
 // Text already on screen in a language is redrawn when more of it arrives.
 function redrawText(code: string) {
@@ -138,6 +167,7 @@ export async function ensureLocaleLoaded(lng: string) {
     // Re-render the current screen straight away in the newly loaded
     // language, instead of waiting for the next navigation.
     redrawText(code);
+    void ensurePlainLoaded(code);
   } catch {
     // Fallback silently to English on load failure
   }
@@ -154,9 +184,11 @@ try {
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
+  .use(phoneOrder)
   .init({
     resources: { en: firstScreens },
     fallbackLng: 'en',
+    postProcess: ['phoneOrder'],
     supportedLngs: supportedLanguageCodes,
     // Some of our locale codes carry a region (en-US, and more regional
     // variants to come). A browser language that exactly matches one of

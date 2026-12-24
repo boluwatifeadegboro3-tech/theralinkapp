@@ -116,9 +116,9 @@
       "completed": "সম্পন্ন",
       "skipped": "বাদ দেওয়া হয়েছে"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "আপনার কল প্রস্তুত হচ্ছে…",
+    "linkError": "এই মুহূর্তে কলটি খোলা গেল না।",
+    "tryAgain": "আবার চেষ্টা করুন",
     "therapistFallback": "আপনার থেরাপিস্ট",
     "days_other": "{{count}} দিন",
     "message": "{{name}}-কে বার্তা পাঠান",

@@ -154,7 +154,19 @@
     "weekCourseTitle": "Una semana para desatascarte",
     "weekCourseDescription": "Una pregunta y un paso práctico al día, durante siete días. A tu ritmo.",
     "searching": "Buscando…",
-    "startHereReads": "Lecturas para empezar"
+    "startHereReads": "Lecturas para empezar",
+    "pickTopic": "Elige un tema",
+    "nextCourse": "Curso",
+    "nextExercises": "Ejercicios",
+    "nextExercisesTitle": "Ejercicios para esto",
+    "nextPractice": "Práctica diaria",
+    "nextPracticeTitle": "Una práctica breve para repetir cada día",
+    "takeItFurther": "Da un paso más",
+    "takeItFurtherLead": "Leer ayuda. Ponerlo en práctica ayuda más.",
+    "whereToStart": "Por dónde empezar",
+    "whereToStartBody": "Lee un artículo y luego prueba lo que sugiere al final. Cada lectura lleva unos minutos.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Ver todo en {{area}}"
   },
   "bookmarkButton": {
     "removedToast": "Quitado de favoritos",

@@ -68,7 +68,8 @@
     "timeoutDesc": "Ei vastausta vielä. Yritä uudelleen.",
     "retryHint": "Viesti ei mennyt perille. Yritä uudelleen.",
     "connectionIssue": "Yhteysongelma",
-    "deleteError": "Virhe keskustelun poistamisessa"
+    "deleteError": "Virhe keskustelun poistamisessa",
+    "upgradePlus": "Theran vastaukset alkavat taas huomenna."
   },
   "suggestions": {
     "title": "Ehdotetut aiheet",
@@ -348,5 +349,9 @@
     "urgentDescription": "Jos olet kriisissä tai olosi on turvaton, hae apua heti.",
     "getHelp": "Hae apua nyt",
     "placeholder": "Kerro, mitä sinulla on mielessäsi..."
+  },
+  "dailyLimit": {
+    "title": "Olet käyttänyt tämän päivän Thera-vastaukset",
+    "body": "Ne alkavat taas huomenna. Työkalupakki, Hetket ja Kirjasto ovat edelleen käytössäsi nyt."
   }
 }

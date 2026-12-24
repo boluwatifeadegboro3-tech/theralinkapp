@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Peer-Support-Kreise",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Übersicht"
   },
   "list": {
     "myCircles": "Meine Circles",
@@ -51,7 +51,7 @@
   "topics": {
     "anxiety": "Angst",
     "depression": "Depression",
-    "burnout": "Burnout",
+    "burnout": "Erschöpfung",
     "relationships": "Beziehungen",
     "self-worth": "Selbstwertgefühl",
     "overthinking": "Grübeln",

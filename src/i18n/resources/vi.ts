@@ -23,6 +23,5 @@ import communication from '../locales/vi/communication.json';
 import findSupport from '../locales/vi/findSupport.json';
 import lifeExperiences from '../locales/vi/lifeExperiences.json';
 import legal from '../locales/vi/legal.json';
-import plain from '../locales/vi/plain.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal, plain };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };

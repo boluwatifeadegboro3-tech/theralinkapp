@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { BrandLoader } from '@/components/BrandLoader';
 import type { Database } from '@/integrations/supabase/types';
+import { useSay } from '@/i18n/plain';
 
 type Goal = Pick<Database['public']['Tables']['therapist_plan_goals']['Row'], 'id' | 'title' | 'status' | 'progress_note' | 'target_date' | 'achieved_at'>;
 export type GoalStatus = 'working' | 'achieved' | 'paused';
@@ -27,6 +28,7 @@ const SELECT = 'id, title, status, progress_note, target_date, achieved_at';
  * progress; the client reads them when the plan is shared (readOnly).
  */
 export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapistId: string; clientId: string; readOnly?: boolean }) {
+  const say = useSay();
   const { toast } = useToast();
   const [goals, setGoals] = useState<Goal[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,7 +46,7 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
   // eslint-disable-next-line react-hooks/set-state-in-effect -- loads this pair's goals from the server
   useEffect(() => { setLoading(true); load(); }, [load]);
 
-  const fail = () => toast({ title: "Couldn't save that", description: 'Nothing was changed. Please try again.', variant: 'destructive' });
+  const fail = () => toast({ title: say("Couldn't save that"), description: say('Nothing was changed. Please try again.'), variant: 'destructive' });
 
   const add = async () => {
     const value = title.trim().slice(0, 200);
@@ -76,12 +78,12 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
   return (
     <div className="space-y-4">
       <div className="flex items-baseline justify-between gap-3">
-        <h5 className="text-sm font-medium text-foreground">{readOnly ? 'Goals we are tracking' : 'Goals to track'}</h5>
-        {total > 0 && <p className="text-xs text-muted-foreground tabular-nums">{achieved} of {total} achieved</p>}
+        <h5 className="text-sm font-medium text-foreground">{readOnly ? say('Goals we are tracking') : say('Goals to track')}</h5>
+        {total > 0 && <p className="text-xs text-muted-foreground tabular-nums">{say('{{achieved}} of {{total}} achieved', { achieved, total })}</p>}
       </div>
-      {failed && <p className="text-sm text-destructive" role="alert">Goals could not be loaded. <button type="button" className="underline" onClick={load}>Try again</button></p>}
+      {failed && <p className="text-sm text-destructive" role="alert">{say('Goals could not be loaded.')} <button type="button" className="underline" onClick={load}>{say('Try again')}</button></p>}
       {!readOnly && total === 0 && !failed && (
-        <p className="text-sm text-muted-foreground">No goals yet. Add one in their own words, then mark it as you go.</p>
+        <p className="text-sm text-muted-foreground">{say('No goals yet. Add one in their own words, then mark it as you go.')}</p>
       )}
       <ul className="space-y-3">
         {goals.map((g) => {
@@ -101,20 +103,20 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
                   ) : (
                     <div className="flex flex-wrap items-center gap-2">
                       <Select value={status} onValueChange={(v) => update(g.id, { status: v })}>
-                        <SelectTrigger className="h-11 w-44 text-sm" aria-label={`Progress on: ${g.title}`}><SelectValue /></SelectTrigger>
+                        <SelectTrigger className="h-11 w-44 text-sm" aria-label={say('Progress on: {{title}}', { title: g.title })}><SelectValue /></SelectTrigger>
                         <SelectContent>
                           {(Object.keys(STATUS_LABEL) as GoalStatus[]).map((s) => <SelectItem key={s} value={s}>{STATUS_LABEL[s]}</SelectItem>)}
                         </SelectContent>
                       </Select>
                       <Input
-                        aria-label={`Progress note for: ${g.title}`}
+                        aria-label={say('Progress note for: {{title}}', { title: g.title })}
                         className="h-11 min-w-[160px] flex-1 text-sm"
                         maxLength={500}
-                        placeholder="Progress note (optional)"
+                        placeholder={say('Progress note (optional)')}
                         defaultValue={g.progress_note ?? ''}
                         onBlur={(e) => { const v = e.target.value.trim() || null; if (v !== (g.progress_note ?? null)) update(g.id, { progress_note: v }); }}
                       />
-                      <Button type="button" variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground" aria-label={`Remove goal: ${g.title}`} onClick={() => remove(g.id)}>
+                      <Button type="button" variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground" aria-label={say('Remove goal: {{title}}', { title: g.title })} onClick={() => remove(g.id)}>
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </Button>
                     </div>
@@ -127,14 +129,14 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
       </ul>
       {!readOnly && (
         goals.length >= MAX_PLAN_GOALS ? (
-          <p className="text-xs text-muted-foreground">A plan holds up to {MAX_PLAN_GOALS} goals. Remove one to add another.</p>
+          <p className="text-xs text-muted-foreground">{say('A plan holds up to {{MAX_PLAN_GOALS}} goals. Remove one to add another.', { MAX_PLAN_GOALS })}</p>
         ) : (
           <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); add(); }}>
             <div className="min-w-0 flex-1 space-y-1.5">
-              <Label htmlFor={`goal-new-${clientId}`}>Add a goal</Label>
-              <Input id={`goal-new-${clientId}`} value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Sleep through the night four times a week" className="h-11" />
+              <Label htmlFor={`goal-new-${clientId}`}>{say('Add a goal')}</Label>
+              <Input id={`goal-new-${clientId}`} value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} placeholder={say('e.g. Sleep through the night four times a week')} className="h-11" />
             </div>
-            <Button type="submit" variant="outline" disabled={!title.trim() || busy} className="h-11 gap-1.5"><Plus className="h-4 w-4" aria-hidden="true" />Add</Button>
+            <Button type="submit" variant="outline" disabled={!title.trim() || busy} className="h-11 gap-1.5"><Plus className="h-4 w-4" aria-hidden="true" />{say('Add')}</Button>
           </form>
         )
       )}

@@ -42,6 +42,7 @@ import { BringToSessionButton } from '@/components/session/BringToSessionButton'
 import { isLowMoodForTopic } from '@/lib/sessionTopics';
 import { checkInFocusRows } from '@/lib/checkin/addToFocus';
 import { dateLanguage } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 type Phase = 'chat' | 'closing' | 'scale' | 'result';
 type Concern = { id: string; label: string; evidence: string; covered: boolean };
@@ -54,6 +55,7 @@ const FALLBACK_QUESTIONS = [
 ];
 
 export default function CheckInFlow() {
+  const say = useSay();
   const { hasTherapist } = useLinkedTherapist();
   const sharesCheckIns = useSharesCheckIns();
   usePageMeta(PAGE_META.checkIn);
@@ -216,9 +218,9 @@ export default function CheckInFlow() {
       }
       setAddedToFocus(true);
       window.dispatchEvent(new CustomEvent('theralink:focus-plan-ready'));
-      toast({ title: "Added to Today's Focus" });
+      toast({ title: say("Added to Today's Focus") });
     } catch {
-      toast({ title: 'Unable to add steps', description: 'Your check-in is saved. Please try again.', variant: 'destructive' });
+      toast({ title: say('Unable to add steps'), description: say('Your check-in is saved. Please try again.'), variant: 'destructive' });
     } finally { setAddingToFocus(false); }
   };
 
@@ -303,7 +305,7 @@ export default function CheckInFlow() {
       if (!stillOnThisQuestion()) return;
       const q = forIndex === 0
         ? openingQuestionFor(t, lifeContext, band)
-        : FALLBACK_QUESTIONS[forIndex - 1];
+        : say(FALLBACK_QUESTIONS[forIndex - 1] ?? '');
       if (!q) return;
       showedFallback = true;
       setCurrentQuestion(q);
@@ -364,7 +366,7 @@ export default function CheckInFlow() {
       }
       const next = history.length === 0
         ? openingQuestionFor(t, lifeContext, band)
-        : FALLBACK_QUESTIONS[history.length - 1];
+        : say(FALLBACK_QUESTIONS[history.length - 1] ?? '');
       if (!next) {
         setPhase('closing');
         return;
@@ -388,7 +390,7 @@ export default function CheckInFlow() {
       // They left while the next question was still on its way: move on
       // instead of asking what they have already answered.
       const answered = kept.turns.some((x) => x.question === kept.question);
-      const next = answered ? FALLBACK_QUESTIONS[kept.turns.length - 1] : kept.question;
+      const next = answered ? say(FALLBACK_QUESTIONS[kept.turns.length - 1] ?? '') : kept.question;
       setCurrentQuestion(next ?? '');
       setDraft(kept.draft);
       setAiSummary(kept.aiSummary);
@@ -994,7 +996,7 @@ export default function CheckInFlow() {
                     {t('checkInFlow.closing.addMoreDetail', 'Add more detail (sleep, stress and more)')}
                   </button>
                   {sharesCheckIns && (
-                    <p className="mt-5 text-[13px]" style={{ color: INK_SOFT }}>{SESSION_LINE}</p>
+                    <p className="mt-5 text-[13px]" style={{ color: INK_SOFT }}>{say(SESSION_LINE)}</p>
                   )}
                 </div>
               )}
@@ -1150,7 +1152,7 @@ export default function CheckInFlow() {
                   className="mt-6"
                   prompt={t('checkInFlow.bringToSession', 'Want to remember this for your next session?')}
                   source="check_in"
-                  text={`Hard day on ${new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' })}, feeling ${wellbeing}/10`}
+                  text={say('Hard day on {{day}}, feeling {{score}}/10', { day: new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' }), score: wellbeing })}
                 />
               )}
             </motion.div>

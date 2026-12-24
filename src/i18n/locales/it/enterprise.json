@@ -84,7 +84,7 @@
   "license": {
     "standard": "Standard",
     "premium": "Premium",
-    "enterprise": "Enterprise"
+    "enterprise": "Aziende"
   },
   "orgAnalytics": {
     "moreDataNeeded": "Servono Più Dati",
@@ -233,7 +233,7 @@
     "noMatch": "Nessuna persona corrisponde a questo nome."
   },
   "enterprisePage": {
-    "enterpriseShort": "Enterprise",
+    "enterpriseShort": "Aziende",
     "accountType": "Account {{type}}",
     "licenseType": "Licenza {{type}}",
     "seatsUsed": "{{used}} / {{total}} posti utilizzati (amministratore escluso)",

@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheck } from 'lucide-react';
@@ -11,6 +12,7 @@ type Plan = Record<string, string | null> & { updated_at: string };
 
 /** Client-side, read-only view of the coping plan their therapist wrote. */
 export function CopingPlanCard({ therapistUserId }: { therapistUserId?: string }) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const [plan, setPlan] = useState<Plan | null>(null);
@@ -40,7 +42,7 @@ export function CopingPlanCard({ therapistUserId }: { therapistUserId?: string }
       <CardContent className="space-y-4">
         {filled.map((f) => (
           <div key={f.key} className="space-y-1">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t(`copingPlan.fields.${f.key}.label`, f.label)}</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t(`copingPlan.fields.${f.key}.label`, say(f.label))}</p>
             <p className="text-sm text-foreground whitespace-pre-wrap leading-relaxed">{plan[f.key]}</p>
           </div>
         ))}

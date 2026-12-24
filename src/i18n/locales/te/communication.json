@@ -116,9 +116,9 @@
       "completed": "పూర్తయింది",
       "skipped": "దాటవేశారు"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "మీ కాల్ సిద్ధమవుతోంది…",
+    "linkError": "ప్రస్తుతం కాల్ తెరవడం కుదరలేదు.",
+    "tryAgain": "మళ్ళీ ప్రయత్నించండి",
     "therapistFallback": "మీ థెరపిస్ట్",
     "days_other": "{{count}} రోజులు",
     "message": "{{name}}కు సందేశం పంపండి",

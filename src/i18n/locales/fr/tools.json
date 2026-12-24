@@ -598,48 +598,48 @@
             "time": "3 min"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Apaiser la honte",
+            "description": "Adoucis la bouffée de honte ou de gêne",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Quand les larmes montent",
+            "description": "Laisse passer une vague de larmes en sécurité",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Appréhender ce qui arrive",
+            "description": "Transforme l'appréhension de ce qui approche en un petit pas",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Démêler la culpabilité",
+            "description": "Vois si la culpabilité est justifiée, puis répare ou lâche prise",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Quand tu as le cœur brisé",
+            "description": "Apaise la douleur après une rupture ou la perte d'une relation",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Quand la jalousie se manifeste",
+            "description": "Remarque la jalousie ou l'envie sans agir sous son effet",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Mal du pays",
+            "description": "Du réconfort quand le pays ou quelqu'un de loin te manque",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Stress avant un examen ou un entretien",
+            "description": "Calmer le trac avant un examen, un test ou un entretien",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Après une dispute",
+            "description": "Retrouve ton calme et choisis une prochaine étape sereine après un conflit",
             "time": "3 min"
           },
           "sensory-reset": {
@@ -844,14 +844,18 @@
       "course": "Cours"
     },
     "backTo": "Retour à {{section}}",
-    "unsavedWhat": "ce que vous avez écrit dans cet exercice"
+    "unsavedWhat": "ce que vous avez écrit dans cet exercice",
+    "pickTopic": "Choisissez un thème",
+    "howToUse": "Mode d'emploi",
+    "howToUseBody": "Commencez par le plus court. S'il vous aide, enregistrez-le. Sinon, essayez le suivant.",
+    "seeAllInTopic": "Voir les {{count}} de ce thème"
   },
   "habitTracker": {
     "title": "Suivi des habitudes",
     "description": "Construis des habitudes quotidiennes régulières. Coche chaque jour pour voir ta progression hebdomadaire.",
     "addPlaceholder": "ex. : Prendre mes médicaments, Marcher 15 min...",
     "emptyState": "Ajoute ta première habitude ci-dessus pour commencer le suivi",
-    "habitColumn": "Habit",
+    "habitColumn": "Habitude",
     "habitAdded": "Habitude ajoutée",
     "habitRemoved": "Habitude supprimée",
     "toastSaveFailedTitle": "Impossible d'enregistrer ce changement",
@@ -890,7 +894,7 @@
     "description": "Affronte progressivement les situations redoutées, de la moins à la plus anxiogène.",
     "addStep": "Ajouter une étape",
     "placeholder": "Décris la situation redoutée...",
-    "intensityLabel": "Intensity",
+    "intensityLabel": "Intensité",
     "markSuccess": "Marquer comme tentative réussie",
     "recordAttempt": "Enregistrer une tentative",
     "emptyState": "Aucun élément pour l'instant. Ajoute ta première peur pour commencer.",
@@ -921,7 +925,7 @@
     "evidenceAgainstPlaceholder": "Quelles preuves contredisent cette pensée ? Considère...",
     "balancedPlaceholder": "Écris une version plus équilibrée et réaliste de la pensée...",
     "prev": "Previous",
-    "next": "Next",
+    "next": "Suivant",
     "history": "Remises en question précédentes",
     "guidingQuestions": "Questions directrices",
     "saved": "Remise en question enregistrée !",
@@ -1113,9 +1117,9 @@
     "completedPlaceholder": "Décris ce que tu as accompli…",
     "distractionPlaceholder": "Qu'est-ce qui te distrait ?",
     "start": "Démarrer la concentration",
-    "pause": "Pause",
-    "resume": "Resume",
-    "reset": "Reset",
+    "pause": "Faire une pause",
+    "resume": "Reprendre",
+    "reset": "Réinitialiser",
     "focusTime": "Temps de concentration",
     "breakTime": "Temps de pause",
     "distractions": "Distractions",
@@ -1159,8 +1163,8 @@
     "actionableMessage": "Tu as élaboré un plan. Fais maintenant ce premier petit pas.",
     "releaseMessage": "Tu as choisi de lâcher ce que tu ne peux pas contrôler. Cela demande de la force.",
     "isActionable": "Est-ce actionnable ?",
-    "yes": "Yes",
-    "no": "No",
+    "yes": "Oui",
+    "no": "Non",
     "whatCanYouDo": "Que peux-tu faire à ce sujet ?",
     "startOver": "Recommencer",
     "identifyHeading": "Qu'est-ce qui te préoccupe ?",
@@ -1419,7 +1423,7 @@
         "script": "J'ai remarqué [comportement spécifique] et je voulais partager mon point de vue. Je pense [observation/impact]. Qu'en penses-tu ? Je suis ouvert(e) à entendre ton point de vue.",
         "placeholders": [
           "comportement spécifique",
-          "observation/impact"
+          "observation/effet"
         ]
       },
       {
@@ -1476,11 +1480,11 @@
     "warningSigns": "Signes avant-coureurs",
     "copingStrategies": "Stratégies d'adaptation",
     "trustedContacts": "Contacts de confiance",
-    "professionals": "Professionals",
+    "professionals": "Professionnels",
     "safeEnvironment": "Environnement sûr",
     "reasonsToLive": "Raisons de vivre",
-    "namePlaceholder": "Name",
-    "phonePlaceholder": "Phone",
+    "namePlaceholder": "Nom",
+    "phonePlaceholder": "Téléphone",
     "serviceNamePlaceholder": "Nom / Service",
     "safeEnvironmentPlaceholder": "Étapes que tu peux suivre pour rendre ton environnement plus sûr...",
     "reasonsPlaceholder": "Ce qui compte le plus pour toi. personnes, objectifs, valeurs...",
@@ -1592,7 +1596,7 @@
     "topicToExplorePlaceholder": "Le sujet, le thème ou le sentiment que tu souhaites le plus explorer…",
     "questionsForTherapist": "Questions pour ton/ta thérapeute",
     "questionsPlaceholder": "Tout ce qui t'interroge ou que tu veux demander…",
-    "save": "Save",
+    "save": "Enregistrer",
     "saved": "Préparation de séance enregistrée !",
     "digestHeading": "Résumé pré-séance",
     "digestSubheading": "Prépare-toi pour ta séance de thérapie. ton thérapeute peut voir ces notes",
@@ -1674,7 +1678,7 @@
     "challengesPlaceholder": "Situations, émotions ou schémas qui ont été difficiles…",
     "learningLabel": "Apprentissage clé",
     "learningPlaceholder": "Pas de l'autocritique. juste un apprentissage honnête…",
-    "save": "Save",
+    "save": "Enregistrer",
     "saved": "Bilan enregistré !",
     "subheading": "Trois questions pour clôturer la semaine avec intention",
     "lastReflection": "Dernière réflexion {{time}}",
@@ -1701,9 +1705,9 @@
     "challengePlaceholder": "Décris ton défi social…",
     "reflectionPlaceholder": "Que s'est-il passé ? Qu'as-tu remarqué ?",
     "addChallenge": "Ajouter un défi",
-    "completed": "Completed",
-    "skipped": "Skipped",
-    "pending": "Pending",
+    "completed": "Terminé",
+    "skipped": "Passée",
+    "pending": "En attente",
     "emptyState": "Aucun défi suivi pour l'instant",
     "toastAddedTitle": "Défi ajouté",
     "toastAddFailedTitle": "Impossible d'enregistrer le défi",
@@ -1764,9 +1768,9 @@
         "description": "Maintenir les progrès. gérer les rechutes et renforcer les nouveaux schémas."
       }
     },
-    "save": "Save",
+    "save": "Enregistrer",
     "saved": "Feuille de travail enregistrée !",
-    "history": "History",
+    "history": "Historique",
     "toastSavedTitle": "Feuille de travail enregistrée",
     "toastSaveFailedTitle": "Impossible d'enregistrer",
     "howToSummary": "Trouvez où vous en êtes face à un changement, pour choisir la prochaine étape adaptée plutôt qu'une trop éloignée.",
@@ -1779,10 +1783,10 @@
   },
   "common": {
     "cancel": "Retour",
-    "save": "Save",
-    "back": "Back",
-    "next": "Next",
-    "delete": "Delete",
+    "save": "Enregistrer",
+    "back": "Retour",
+    "next": "Suivant",
+    "delete": "Supprimer",
     "howItWorks": "Comment ça marche"
   },
   "burnoutDiagnostic": {
@@ -1949,7 +1953,7 @@
     "scaleNone": "0. Aucune",
     "scaleUnbearable": "10. Insupportable",
     "begin": "Commencer {{label}}",
-    "pause": "Pause",
+    "pause": "Faire une pause",
     "start": "Démarrer",
     "nextStep": "Étape suivante",
     "doneRate": "Terminé. Évaluez comment vous vous sentez",
@@ -2146,7 +2150,7 @@
     "howItWorksLabel": "Comment fonctionne le surf sur l'envie :",
     "howItWorksDesc": "Observez l'envie comme une vague, sans lutter ni céder. Un message apparaît toutes les 3 minutes. La plupart des envies s'atténuent en 15 minutes.",
     "startSurf": "Démarrer un surf de 15 min",
-    "pause": "Pause",
+    "pause": "Faire une pause",
     "resume": "Reprendre",
     "endEarly": "Terminer plus tôt",
     "postRateTitle": "Après la vague. quelle est l'intensité de l'envie maintenant ?",

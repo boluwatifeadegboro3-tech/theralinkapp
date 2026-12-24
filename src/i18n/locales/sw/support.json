@@ -68,7 +68,8 @@
     "timeoutDesc": "Hakuna jibu bado. Tafadhali jaribu tena.",
     "retryHint": "Ujumbe huo haukufika. Tafadhali jaribu tena.",
     "connectionIssue": "Tatizo la muunganisho",
-    "deleteError": "Hitilafu ya kufuta mazungumzo"
+    "deleteError": "Hitilafu ya kufuta mazungumzo",
+    "upgradePlus": "Majibu ya Thera yataanza tena kesho."
   },
   "suggestions": {
     "title": "Mada Zinazopendekezwa",
@@ -348,5 +349,9 @@
     "urgentDescription": "Ikiwa uko katika dharura au unahisi hauko salama, tafadhali tafuta msaada mara moja.",
     "getHelp": "Pata Msaada Sasa",
     "placeholder": "Sema kilicho akilini mwako..."
+  },
+  "dailyLimit": {
+    "title": "Umefikia kikomo cha majibu ya Thera kwa leo",
+    "body": "Yataanza tena kesho. Zana zako, Moments na Maktaba bado zipo hapa kwa ajili yako sasa."
   }
 }

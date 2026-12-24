@@ -163,7 +163,8 @@
       "answer": "Fra terapeutkonsollen din sender du en personlig e-postinvitasjon. Klienten din registrerer seg på under ett minutt og blir med i klientporteføljen din. helt gratis for dem."
     },
     "q4": {
-      "question": "Er det virkelig gratis for klientene mine?"
+      "question": "Er det virkelig gratis for klientene mine?",
+      "answer": "Klientene dine betaler ingenting for å knytte seg til deg, sjekke inn eller sende deg meldinger. Prisen på samtalene bestemmer du selv. Se <pricing>priser for terapeuter</pricing>."
     },
     "q5": {
       "question": "Hva skjer med klientdata hvis jeg avslutter?",
@@ -180,7 +181,8 @@
         "answer": "Nei. Theralink fungerer uavhengig av om du for øyeblikket går til en terapeut. Det er et privat rom for å sjekke inn med deg selv og få støtte mellom livets tøffere øyeblikk."
       },
       "q2": {
-        "question": "Er det virkelig gratis?"
+        "question": "Er det virkelig gratis?",
+        "answer": "Ja. Alt i Theralink er gratis, inkludert opptil 100 svar om dagen fra Thera, AI-følgesvennen vår. En terapeut kan ta betalt for samtalene sine."
       },
       "q3": {
         "question": "Er informasjonen min privat?",

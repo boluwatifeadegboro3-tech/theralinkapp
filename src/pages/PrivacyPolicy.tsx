@@ -2,11 +2,13 @@
 import { Trans, useTranslation } from 'react-i18next';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { LegalPage } from '@/components/legal/LegalPage';
+import { useSay } from '@/i18n/plain';
 
 const EFFECTIVE_DATE = 'December 23, 2026';
 const LAST_UPDATED = 'December 23, 2026';
 
 export default function PrivacyPolicy() {
+  const say = useSay();
   const { t } = useTranslation('legal');
 
   usePageMeta({

@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -35,6 +36,7 @@ interface Row {
  * are shown as read-only history.
  */
 export default function Invitations() {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   usePageMeta({ title: t('invitationsPage.pageTitle'), description: t('invitationsPage.pageDescription') });
   const { user } = useAuth();
@@ -132,7 +134,7 @@ export default function Invitations() {
                     </blockquote>
                   )}
                   <p className="mt-3 text-xs text-muted-foreground">
-                    {t('invitationsPage.sentShort', { time: shortTime(r.created_at), defaultValue: 'Sent {{time}}' })}
+                    {t('invitationsPage.sentShort', { time: shortTime(r.created_at, say), defaultValue: 'Sent {{time}}' })}
                     {' · '}
                     {t('invitationsPage.openFor', { count: daysLeft(r), defaultValue: 'Open for {{count}} more days' })}
                   </p>
@@ -160,7 +162,7 @@ export default function Invitations() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold text-foreground">{nameOf(r)}</p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {[r.therapist?.public_modality, shortTime(r.responded_at ?? r.created_at)].filter(Boolean).join(' · ')}
+                      {[r.therapist?.public_modality, shortTime(r.responded_at ?? r.created_at, say)].filter(Boolean).join(' · ')}
                     </p>
                   </div>
                   <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">

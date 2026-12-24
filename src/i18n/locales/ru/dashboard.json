@@ -1475,9 +1475,9 @@
         "body": "Круги групповой поддержки, библиотека курсов с инструкциями, инструменты для «заземления» или перезагрузки и способ найти настоящего терапевта, если у вас его пока нет — всё здесь, когда бы вам это ни понадобилось."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "Напоминания выключены",
+        "body": "Напоминания об отметках изначально выключены. Если вам хочется получать мягкое напоминание каждый день, откройте настройки уведомлений и включите напоминания на удобное время.",
+        "actionLabel": "Открыть настройки уведомлений"
       },
       "betweenSessions": {
         "actionLabel": "Открыть моего терапевта",
@@ -3000,13 +3000,13 @@
       "oppositeAction": "Противоположное действие",
       "valuesCompass": "Компас ценностей",
       "momentRestlessWrite": "Беспокойство: следующий шаг",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "Ваш собственный момент",
       "momentSelfDoubtWrite": "Сомнения: записано",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Размышление из Библиотеки",
+      "momentAshamedWrite": "Стыд: добрые слова",
+      "momentTearfulWrite": "Слёзы близко: о чём они",
+      "momentDreadingWrite": "Страх перед предстоящим: один маленький шаг",
+      "momentGuiltyWrite": "Вина: исправить или отпустить",
       "momentWorstBestLikelyWrite": "Худшее, лучшее, самое вероятное",
       "momentMessageMyExWrite": "Неотправленное сообщение",
       "momentThinkingAboutThemWrite": "Вся картина целиком",

@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -6,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { getRelatedCircleTopics, getCircleTopicLabel } from '@/lib/trackCircleMapping';
 import { useTranslation } from 'react-i18next';
 import { dateLanguage } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 interface Track {
   id: string;
@@ -44,7 +46,9 @@ export function TrackCompletionScreen({
   onClose,
   allComplete = false,
 }: TrackCompletionScreenProps) {
+  const say = useSay();
   const { t } = useTranslation('tracks');
+  const { read } = useReading();
   const [relatedCircle, setRelatedCircle] = useState<Circle | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -118,7 +122,7 @@ export function TrackCompletionScreen({
           </div>
           <CardTitle className="text-xl">{t('trackCompletionScreen.title')}</CardTitle>
           <p className="text-muted-foreground text-sm mt-2">
-            {completedTrack.name}
+            {read(completedTrack.name)}
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -131,9 +135,9 @@ export function TrackCompletionScreen({
                 name = (data as { nickname?: string } | null)?.nickname ?? '';
               }
               const { downloadCourseCertificate } = await import('@/lib/courseCertificate');
-              downloadCourseCertificate({ name, course: completedTrack.name, completedOn: new Date() });
+              downloadCourseCertificate({ name, course: completedTrack.name, completedOn: new Date(), say });
             }}>
-              <Award className="h-4 w-4" aria-hidden="true" /> Download your certificate
+              <Award className="h-4 w-4" aria-hidden="true" /> {say('Download your certificate')}
             </Button>
           )}
           <div className="p-4 bg-accent/30 rounded-lg text-center">
@@ -165,7 +169,7 @@ export function TrackCompletionScreen({
               >
                 <ArrowRight className="h-5 w-5 text-primary" />
                 <div className="text-left">
-                  <p className="font-medium">{t('trackCompletionScreen.startNext', { trackName: recommendedTrack.name })}</p>
+                  <p className="font-medium">{t('trackCompletionScreen.startNext', { trackName: read(recommendedTrack.name) })}</p>
                   <p className="text-sm text-muted-foreground">{t('trackCompletionScreen.recommendedNextStep')}</p>
                 </div>
               </Button>

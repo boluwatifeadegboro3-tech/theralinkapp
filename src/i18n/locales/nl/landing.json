@@ -145,7 +145,8 @@
       "answer": "Vanuit uw therapeutconsole stuurt u een persoonlijke e-mailuitnodiging. Uw cliënt meldt zich aan in minder dan een minuut en wordt aan uw caseload toegevoegd. volledig gratis voor hen."
     },
     "q4": {
-      "question": "Is het echt gratis voor mijn cliënten?"
+      "question": "Is het echt gratis voor mijn cliënten?",
+      "answer": "Je cliënten betalen niets om zich bij je aan te sluiten, in te checken of je berichten te sturen. De tarieven voor sessies bepaal je zelf. Bekijk de <pricing>prijzen voor therapeuten</pricing>."
     },
     "q5": {
       "question": "Wat gebeurt er met cliëntgegevens als ik opzeg?",
@@ -162,7 +163,8 @@
         "answer": "Nee. Theralink werkt of je nu wel of niet momenteel een therapeut ziet. Het is een privéruimte om bij jezelf te checken en steun te krijgen tussen de moeilijkere momenten van het leven door."
       },
       "q2": {
-        "question": "Is het echt gratis?"
+        "question": "Is het echt gratis?",
+        "answer": "Ja. Alles in Theralink is gratis, inclusief maximaal 100 antwoorden per dag van Thera, onze AI-metgezel. Een therapeut kan wel kosten rekenen voor sessies."
       },
       "q3": {
         "question": "Is mijn informatie privé?",
@@ -287,7 +289,7 @@
       "statActiveSub": "allemaal betrokken",
       "statTodayLabel": "Vandaag",
       "statTodaySub": "volgende om 14:00",
-      "statCheckInsLabel": "Check-ins",
+      "statCheckInsLabel": "Incheckingen",
       "statCheckInsSub": "deze week",
       "statAvgMoodLabel": "Gem. stemming",
       "statAvgMoodSub": "↓ t.o.v. vorige",

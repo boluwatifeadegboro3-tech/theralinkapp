@@ -25,6 +25,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
 import { bookingNeedsPayment, formatSessionFee } from '@/lib/sessionFee';
+import { useSay } from '@/i18n/plain';
 
 interface ScheduleVideoModalProps {
   open: boolean;
@@ -39,6 +40,7 @@ export function ScheduleVideoModal({
   therapistClientId,
   clientName,
 }: ScheduleVideoModalProps) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { createSession } = useVideoSessions();
   const { toast } = useToast();
@@ -98,8 +100,8 @@ export function ScheduleVideoModal({
         });
         if (error) throw error;
         toast({
-          title: 'Time sent to your client',
-          description: `It's booked once ${clientName} pays your ${savedFee ? formatSessionFee(savedFee) : ''} fee.`,
+          title: say('Time sent to your client'),
+          description: say("It's booked once {{name}} pays your {{fee}} fee.", { name: clientName, fee: savedFee ? formatSessionFee(savedFee) : '' }),
         });
       } else {
         await createSession({

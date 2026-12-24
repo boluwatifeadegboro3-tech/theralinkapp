@@ -10,6 +10,7 @@ import { ClientDetailOverview } from './ClientDetailOverview';
 import { ChatWindow } from '@/components/communication';
 import { useAuth } from '@/lib/auth';
 import type { Client } from './types';
+import { useSay } from '@/i18n/plain';
 
 interface ClientDetailPanelProps {
   client: Client;
@@ -22,11 +23,12 @@ export function ClientDetailPanel({
   onBack,
   initialTab = 'overview',
 }: ClientDetailPanelProps) {
+  const say = useSay();
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
   const [activeTab, setActiveTab] = useState(initialTab);
 
-  const clientName = client.profile.nickname || 'Client';
+  const clientName = client.profile.nickname || say('Client');
   const isExternal = client.is_external;
 
   return (
@@ -58,7 +60,7 @@ export function ClientDetailPanel({
             {client.hasRiskFlag && (
               <Badge variant="destructive" className="gap-1 text-[10px]">
                 <AlertTriangle className="h-3 w-3" />
-                Risk
+                {say('Risk')}
               </Badge>
             )}
           </div>

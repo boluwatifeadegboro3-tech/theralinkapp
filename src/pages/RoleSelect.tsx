@@ -7,10 +7,12 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useSay } from '@/i18n/plain';
 
 const ROLE_KEY = 'theralink_role_intent';
 
 export default function RoleSelect() {
+  const say = useSay();
   const { t } = useTranslation('auth');
   usePageMeta({ title: t('roleSelect.pageTitle'), description: t('roleSelect.pageDescription') });
   const { user, profile, loading: authLoading, refreshProfile } = useAuth();

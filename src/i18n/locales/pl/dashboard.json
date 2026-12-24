@@ -495,7 +495,7 @@
       "next": "Dalej",
       "markDoneShort": "Oznacz jako zrobione",
       "titleShort": "Na dziś",
-      "start": "Start",
+      "start": "Zacznij",
       "edit": "Edytuj",
       "helped": "Pomogło",
       "noted": "Zanotowano",
@@ -1473,9 +1473,9 @@
         "body": "Kręgi wsparcia grupowego, biblioteka kursów z przewodnikiem, narzędzia do uziemienia lub resetu oraz sposób na znalezienie prawdziwego terapeuty, jeśli jeszcze go nie masz — wszystko tutaj, kiedy tylko chcesz."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "Przypomnienia są wyłączone",
+        "body": "Przypomnienia o check-inach są na początku wyłączone. Jeśli chcesz dostawać codziennie delikatne przypomnienie, otwórz ustawienia powiadomień i włącz je na dogodną dla siebie porę.",
+        "actionLabel": "Otwórz ustawienia powiadomień"
       },
       "betweenSessions": {
         "actionLabel": "Otwórz mojego terapeutę",
@@ -2998,13 +2998,13 @@
       "oppositeAction": "Przeciwne działanie",
       "valuesCompass": "Kompas wartości",
       "momentRestlessWrite": "Niepokój: kolejny krok",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "Twój własny Moment",
       "momentSelfDoubtWrite": "Zwątpienie: zapisane",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Refleksja z Biblioteki",
+      "momentAshamedWrite": "Wstyd: życzliwe słowa",
+      "momentTearfulWrite": "Płaczliwość: o co chodzi",
+      "momentDreadingWrite": "Lęk przed czymś: jeden mały krok",
+      "momentGuiltyWrite": "Poczucie winy: napraw lub odpuść",
       "momentWorstBestLikelyWrite": "Najgorsze, najlepsze, najbardziej prawdopodobne",
       "momentMessageMyExWrite": "Wiadomość, której nie wysyłam",
       "momentThinkingAboutThemWrite": "Pełny obraz",
@@ -3787,7 +3787,7 @@
     "focusEyebrow": "Na dziś",
     "momentsTitle": "Chwile",
     "findTherapist": "Znajdź terapeutę",
-    "start": "Start",
+    "start": "Zacznij",
     "focusEmptyTitle": "Jeden mały krok na dziś",
     "focusEmptyBody": "Powiedz nam, z czym się zmagasz, a Theralink zaproponuje kilka łagodnych kroków.",
     "allSteps": "Zobacz wszystkie kroki",
@@ -3823,7 +3823,7 @@
       "functioning": "Znajdź jeden punkt zaczepienia"
     },
     "back": "Wstecz",
-    "start": "Start",
+    "start": "Zacznij",
     "q": {
       "coping": "Jak oceniasz to, jak udaje Ci się radzić sobie?",
       "emotional": "Ogólnie, jak się czujesz w tym tygodniu?",

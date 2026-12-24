@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 import { RequestConnectionDialog } from '@/components/client/RequestConnectionDialog';
+import { useSay } from '@/i18n/plain';
 
 /**
  * One calm, inline way to redeem a therapist invite. Accepts a full invite
@@ -51,6 +52,7 @@ export function InviteCodeRedeemer({
   className?: string;
   autoFocus?: boolean;
 }) {
+  const say = useSay();
   const { t } = useTranslation('common');
   const inputRef = useRef<HTMLInputElement>(null);
   const [code, setCode] = useState('');
@@ -62,7 +64,7 @@ export function InviteCodeRedeemer({
 
   const reasonText = (key: string) =>
     key === 'client_limit_reached'
-      ? "This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room."
+      ? say("This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room.")
       : (REASON_KEYS as readonly string[]).includes(key)
       ? t(`inviteCodeRedeemer.reasons.${key}`)
       : t('inviteCodeRedeemer.fallbackError');
@@ -106,8 +108,8 @@ export function InviteCodeRedeemer({
       <div className={cn('flex items-start gap-2 rounded-2xl border border-primary/30 bg-primary/5 p-4', className)}>
         <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
         <div>
-          <p className="text-sm font-medium text-foreground">Request sent</p>
-          <p className="text-xs text-muted-foreground">{requestSentTo} will review your intake form and reply.</p>
+          <p className="text-sm font-medium text-foreground">{say('Request sent')}</p>
+          <p className="text-xs text-muted-foreground">{say('{{requestSentTo}} will review your intake form and reply.', { requestSentTo })}</p>
         </div>
       </div>
     );

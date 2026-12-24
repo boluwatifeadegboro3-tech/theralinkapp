@@ -1,5 +1,5 @@
 {
-  "title": "Settings",
+  "title": "Mga Setting",
   "save": "I-save ang mga Pagbabago",
   "saving": "Sine-save...",
   "saved": "Matagumpay na na-save ang mga pagbabago",
@@ -24,7 +24,7 @@
     "cancel": "Kanselahin",
     "updating": "Ina-update...",
     "updatePassword": "I-update ang Password",
-    "error": "Error",
+    "error": "May error",
     "toastSignedOutOthersTitle": "Na-sign out ang ibang mga device",
     "toastSignedOutOthersDescription": "Tinapos na ang lahat ng ibang session. Mananatiling naka-sign in ang device na ito.",
     "toastSignOutFailedDescription": "Hindi ma-sign out ang ibang mga device. Pakisubukang muli.",
@@ -57,11 +57,11 @@
     "focusAreas": "Mga Focus Area",
     "focusAreasSelected": "{{count}} ang napili. Pindutin para i-update.",
     "focusAreasEmpty": "Sabihin sa Theralink kung ano ang dinadala mo ngayon.",
-    "settingsLinkTitle": "Settings",
+    "settingsLinkTitle": "Mga Setting",
     "settingsLinkDescription": "Mga kagustuhan, notification, privacy, seguridad at iba pa.",
     "connectTherapist": "Kumonekta sa isang therapist",
     "theraTone": "Paano ka kinakausap ni Thera",
-    "founderView": "Founder view →",
+    "founderView": "View ng founder →",
     "couldNotSaveNickname": "Hindi ma-save ang palayaw",
     "couldNotSaveLocation": "Hindi ma-save ang lokasyon",
     "couldNotSave": "Hindi ma-save",
@@ -69,7 +69,7 @@
     "invalidNicknameDescription": "Maaari lamang maglaman ang palayaw ng mga titik, numero, espasyo, gitling, at underscore.",
     "settingsSaved": "Na-save ang mga setting",
     "settingsSavedDescription": "Na-save na ang iyong mga pagbabago.",
-    "genericError": "Error",
+    "genericError": "May error",
     "genericErrorDescription": "May nangyaring mali.",
     "memoryLinkTitle": "Ang naaalala ni Thera",
     "memoryLinkDescription": "Tingnan at pamahalaan ang mga bagay na naalala ni Thera tungkol sa iyo."
@@ -85,7 +85,7 @@
   "location": {
     "title": "Lokasyon at Timezone",
     "country": "Bansa",
-    "timezone": "Timezone",
+    "timezone": "Time zone",
     "cardTitle": "Lokasyon",
     "cardDescription": "Ginagamit para ipakita ang mga kaugnay na resource para sa krisis at oras ng session.",
     "countryPlaceholder": "Piliin ang iyong bansa",
@@ -243,7 +243,7 @@
     "adminConsole": "Console ng Admin"
   },
   "dangerZone": {
-    "title": "Danger Zone",
+    "title": "Mapanganib na Bahagi",
     "description": "Mga aksyon sa account na hindi na maibabalik",
     "deleteAccount": "Burahin ang Account",
     "deleteWarning": "Hindi na ito maaaring bawiin. Permanenteng mabubura ang lahat ng iyong data."
@@ -312,7 +312,7 @@
       "confirm": "Umalis sa Circle"
     },
     "toasts": {
-      "errorTitle": "Error",
+      "errorTitle": "May error",
       "leaveFailed": "Hindi makaalis sa circle. Pakisubukang muli.",
       "leftTitle": "Umalis sa circle",
       "leftDescription": "Umalis ka na sa \"{{title}}\""
@@ -328,7 +328,7 @@
     "findTherapist": "O maghanap ng therapist"
   },
   "dangerZoneCard": {
-    "title": "Danger Zone",
+    "title": "Mapanganib na Bahagi",
     "description": "Ang pagbura sa iyong account ay gagawing anonymous ang iyong data. Maaaring panatilihin ang mga log na may kaugnayan sa kaligtasan.",
     "deleteAccount": "Burahin ang Account",
     "notAuthenticatedError": "Hindi naka-authenticate",
@@ -342,7 +342,7 @@
     "toasts": {
       "deletedTitle": "Nabura ang account",
       "deletedDescription": "Permanenteng nabura ang iyong account.",
-      "errorTitle": "Error"
+      "errorTitle": "May error"
     }
   },
   "discoverabilitySection": {
@@ -350,11 +350,11 @@
     "sectionHeading": "Maging nahahanap ng mga bagong client",
     "sectionDescription": "Maaari kang ilista ng Theralink sa aming pampublikong pahina na 'Maghanap ng therapist'. Ikaw ang magpapasya kung ililista ka. Agad na nagiging live ang mga pagbabago.",
     "listMeLabel": "Ilista ako sa pahina ng Maghanap ng therapist ng Theralink",
-    "liveBadge": "Live",
+    "liveBadge": "Gumagana",
     "allFieldsRequired": "Kailangan ang lahat ng field para maging live. Agad na nase-save at muling nailalathala ang mga pagbabago.",
     "displayNameLabel": "Pampublikong display name",
     "photoLabel": "Larawan",
-    "modalityLabel": "Modality",
+    "modalityLabel": "Paraan ng therapy",
     "modalityPlaceholder": "hal. Integrative",
     "regionLabel": "Rehiyon o lungsod (UK)",
     "regionPlaceholder": "hal. London, Manchester",
@@ -379,7 +379,7 @@
       "Integrative",
       "CBT",
       "Psychodynamic",
-      "Person-centred",
+      "Nakasentro sa tao",
       "Humanistic",
       "EMDR",
       "Schema"
@@ -394,7 +394,7 @@
       "Polish",
       "Arabe",
       "Urdu",
-      "Hindi",
+      "Hindi (wika ng India)",
       "Mandarin",
       "Cantonese"
     ],
@@ -416,7 +416,7 @@
       "allFieldsRequiredDescription": "Pakikumpleto ang bawat field bago maging live.",
       "bioTooLongTitle": "Masyadong mahaba ang bio",
       "bioTooLongDescription": "Panatilihin ang iyong bio sa ilalim ng 280 character.",
-      "errorTitle": "Error",
+      "errorTitle": "May error",
       "savedNotListedTitle": "Na-save, pero hindi nakalista",
       "liveClientsDescription": "Maaari ka nang mahanap at ma-message ng mga client.",
       "profileDeletedTitle": "Nabura ang pampublikong profile",
@@ -476,7 +476,7 @@
     "toasts": {
       "clearedTitle": "Na-clear ang mga check-in",
       "clearedDescription": "Nabura na ang iyong kasaysayan ng check-in.",
-      "errorTitle": "Error",
+      "errorTitle": "May error",
       "errorDescription": "Hindi ma-clear ang mga check-in. Pakisubukang muli."
     }
   },
@@ -550,7 +550,7 @@
     }
   },
   "tourReplayCard": {
-    "title": "Product tour",
+    "title": "Paglilibot sa app",
     "therapistDescription": "Isang paglilibot sa iyong console: mga client, kahilingan, session, tala, assignment at pagiging nahahanap.",
     "clientDescription": "Isang paglilibot sa Theralink: mga check-in, Thera, iyong mga tool, mga guided track at progreso.",
     "cta": "Ulitin ang tour"
@@ -597,7 +597,7 @@
     "checkInsBody": "Ang naramdaman mo, ang isinulat mo at ang mga resulta ng check-up mo",
     "practicesBody": "Journal, Toolkit at Moments",
     "note": "Ang pag-off ng isa ay itinatago rin ang mga na-save mo na sa uring iyon. Para gawing pribado ang isang entry, buksan ito sa",
-    "history": "History",
+    "history": "Kasaysayan",
     "never": "Hindi kailanman ipinapakita ang mga numero mo sa mood, stress, tulog at enerhiya at ang mga usapan mo kay Thera.",
     "couldNotSave": "Hindi na-save iyon. Pakisubukang muli.",
     "couldNotLoad": "Hindi na-load ang mga pinili mo sa privacy. Walang nabago."
@@ -629,7 +629,10 @@
     "keptToast": "Magpapatuloy ang Thera Plus",
     "failed": "Hindi gumana. Pakisubukang muli.",
     "loadFailed": "Hindi ma-load ang plano mo.",
-    "retry": "Subukang muli"
+    "retry": "Subukang muli",
+    "none": "Wala kang subscription. Kasama na ang lahat sa Theralink.",
+    "subscription": "Subscription",
+    "manage": "Pamahalaan o kanselahin"
   },
   "profileOverview": {
     "you": "Ikaw",

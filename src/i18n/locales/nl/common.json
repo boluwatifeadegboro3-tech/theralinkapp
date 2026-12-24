@@ -1,8 +1,8 @@
 {
   "nav": {
-    "home": "Home",
+    "home": "Start",
     "dashboard": "Dashboard",
-    "tracks": "Tracks",
+    "tracks": "Trajecten",
     "circles": "Cirkels",
     "skills": "Vaardigheden",
     "getHelp": "Hulp Krijgen",
@@ -14,7 +14,7 @@
     "findTherapist": "Therapeut Zoeken",
     "therapistPortal": "Therapeut Portaal",
     "moderation": "Moderatie",
-    "admin": "Admin",
+    "admin": "Beheerder",
     "enterprise": "Enterprise",
     "checkIn": "Inchecken",
     "clients": "Cliënten",
@@ -37,7 +37,7 @@
     "more": "Meer",
     "talk": "Praten",
     "writeItOut": "Schrijf het van je af",
-    "exercises": "Toolkit",
+    "exercises": "Gereedschapskist",
     "myTherapist": "Mijn therapeut",
     "myProgramme": "Mijn programma",
     "library": "Bibliotheek",
@@ -244,8 +244,8 @@
     "selectAllThatApply": "Selecteer alles wat van toepassing is",
     "continueToSignUp": "Doorgaan naar Registreren",
     "applyAsTherapist": "Solliciteren als Therapeut",
-    "continue": "Continue",
-    "skip": "Skip",
+    "continue": "Doorgaan",
+    "skip": "Overslaan",
     "stepOf": "{{current}} van {{total}}",
     "professionalPath": "Je bevindt je op het professionele pad. we zetten je op als therapeut",
     "alreadyHaveAccount": "Heb je al een account? Inloggen",
@@ -260,9 +260,9 @@
     "reportCircle": "Meld een probleem met deze cirkel",
     "theralinkHome": "Theralink startpagina",
     "userActions": "Gebruikersacties",
-    "settings": "Settings",
+    "settings": "Instellingen",
     "dashboardInsights": "Dashboardinzichten",
-    "dismiss": "Dismiss",
+    "dismiss": "Sluiten",
     "dismissBanner": "Banner sluiten",
     "notificationList": "Meldingenlijst",
     "toggleMenu": "Menu in-/uitschakelen",
@@ -544,7 +544,7 @@
     "tags": {
       "core": "Kern",
       "ai": "AI",
-      "tools": "Tools",
+      "tools": "Hulpmiddelen",
       "community": "Community",
       "crisis": "Crisis",
       "reflect": "Reflecteren",
@@ -633,11 +633,11 @@
           "body": "Crisislijnen voor jouw land"
         },
         "toolkit": {
-          "title": "Toolkit",
+          "title": "Gereedschapskist",
           "body": "Oefeningen uit CGT, ACT en DGT"
         },
         "checkIn": {
-          "title": "Check-in",
+          "title": "Inchecken",
           "body": "Schrijf op wat je bezighoudt. Ongeveer een minuut."
         },
         "focus": {
@@ -1110,7 +1110,7 @@
     "createError": "Kon ticket niet aanmaken. Probeer het opnieuw.",
     "empty": "Je hebt nog geen supporttickets geopend.",
     "backToList": "Terug naar tickets",
-    "supportTeam": "Support",
+    "supportTeam": "Hulp",
     "you": "Jij",
     "replyPlaceholder": "Schrijf een antwoord…",
     "send": "Verzenden",
@@ -1124,7 +1124,7 @@
       "other": "Overig"
     },
     "status": {
-      "open": "Open",
+      "open": "Openen",
       "in_progress": "In behandeling",
       "resolved": "Opgelost"
     }

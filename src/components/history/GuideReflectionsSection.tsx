@@ -2,12 +2,14 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { dateLanguage } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 interface Answer { question: string; answer: string }
 interface Entry { guide_title?: string; answers?: Answer[] }
 
 /** Saved "Make it yours" guide reflections, shown on History. */
 export function GuideReflectionsSection() {
+  const say = useSay();
   const { user } = useAuth();
   const { data = [] } = useQuery({
     queryKey: ['user-tool-entries', 'library_guide_reflection', user?.id],
@@ -27,20 +29,20 @@ export function GuideReflectionsSection() {
   if (!data.length) {
     return (
       <p className="font-display italic text-lg text-muted-foreground text-center py-12 px-4 leading-relaxed">
-        Reflections you write while reading a Library guide will appear here.
+        {say('Reflections you write while reading a Library guide will appear here.')}
       </p>
     );
   }
   return (
     <section aria-labelledby="guide-reflections-heading" className="mb-8">
-      <h2 id="guide-reflections-heading" className="sr-only">Guided reflections</h2>
+      <h2 id="guide-reflections-heading" className="sr-only">{say('Guided reflections')}</h2>
       <ul className="space-y-3">
         {data.map((row) => {
           const e = (row.entry_data ?? {}) as Entry;
           return (
             <li key={row.id} className="rounded-2xl border border-border bg-card p-4">
               <div className="flex items-baseline justify-between gap-3">
-                <p className="font-medium text-foreground">{e.guide_title || 'Guide'}</p>
+                <p className="font-medium text-foreground">{e.guide_title || say('Guide')}</p>
                 <time className="text-xs text-muted-foreground" dateTime={row.created_at}>
                   {new Date(row.created_at).toLocaleDateString(dateLanguage())}
                 </time>

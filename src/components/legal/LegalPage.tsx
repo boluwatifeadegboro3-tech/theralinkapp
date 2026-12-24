@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, ChevronDown } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { useSay } from '@/i18n/plain';
 
 interface TocItem { id: string; label: string }
 
@@ -22,6 +23,7 @@ export function LegalPage({ title, meta, intro, back = '/', action, children }: 
   back?: string;
   children: ReactNode;
 }) {
+  const say = useSay();
   const { t } = useTranslation('legal');
   const body = useRef<HTMLDivElement>(null);
   const [toc, setToc] = useState<TocItem[]>([]);

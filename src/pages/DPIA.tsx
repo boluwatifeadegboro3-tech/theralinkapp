@@ -3,6 +3,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { LegalPage } from '@/components/legal/LegalPage';
+import { useSay } from '@/i18n/plain';
 
 const LAST_REVIEWED = 'May 12, 2026';
 
@@ -75,6 +76,7 @@ function getRiskRegister(t: TFunction) {
 }
 
 export default function DPIA() {
+  const say = useSay();
   const { t } = useTranslation('legal');
 
   usePageMeta({

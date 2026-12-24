@@ -36,8 +36,8 @@
       "work-and-money": "Kazi na Fedha",
       "identity-and-meaning": "Utambulisho na Maana",
       "parenting": "Ulezi",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "Shinikizo na kuzidiwa",
+      "body-image-and-eating": "Taswira ya mwili na ulaji",
       "neurodivergence": "Tofauti za ubongo (kama ADHD na usonji)",
       "addiction-and-recovery": "Uraibu na kupona"
     },
@@ -67,7 +67,19 @@
     "weekCourseTitle": "Wiki moja ya kujikwamua",
     "weekCourseDescription": "Swali moja na hatua moja ya vitendo kwa siku, kwa siku saba. Nenda kwa kasi yako mwenyewe.",
     "searching": "Inatafuta…",
-    "startHereReads": "Makala za kuanzia"
+    "startHereReads": "Makala za kuanzia",
+    "pickTopic": "Chagua mada",
+    "nextCourse": "Kozi",
+    "nextExercises": "Mazoezi",
+    "nextExercisesTitle": "Mazoezi kwa ajili ya hili",
+    "nextPractice": "Zoezi la kila siku",
+    "nextPracticeTitle": "Zoezi fupi la kurudia kila siku",
+    "takeItFurther": "Endelea zaidi",
+    "takeItFurtherLead": "Kusoma husaidia. Kufanyia kazi ulichosoma husaidia zaidi.",
+    "whereToStart": "Pa kuanzia",
+    "whereToStartBody": "Soma moja, kisha jaribu inachopendekeza mwishoni. Kila makala huchukua dakika chache.",
+    "minShort": "Dakika {{count}}",
+    "seeAllArea": "Tazama kila kitu katika {{area}}"
   },
   "list": {
     "recommended": "Inayopendekezwa kwako",

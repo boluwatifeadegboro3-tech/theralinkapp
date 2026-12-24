@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
@@ -16,6 +17,7 @@ import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 export function WeeklyReflection() {
   const { t } = useTranslation('tools');
+  const say = useSay();
   const { user } = useAuth();
   const { toast } = useToast();
   const [wentWell, setWentWell] = useState('');
@@ -50,9 +52,9 @@ export function WeeklyReflection() {
   }, [loadLatest]);
 
   const composedText = [
-    wentWell.trim() && `Went well: ${wentWell.trim()}`,
-    challenged.trim() && `Was challenged by: ${challenged.trim()}`,
-    doOver.trim() && `Would do differently: ${doOver.trim()}`,
+    wentWell.trim() && say('Went well: {{text}}', { text: wentWell.trim() }),
+    challenged.trim() && say('Was challenged by: {{text}}', { text: challenged.trim() }),
+    doOver.trim() && say('Would do differently: {{text}}', { text: doOver.trim() }),
   ].filter(Boolean).join(' ');
 
   const handleSave = async () => {

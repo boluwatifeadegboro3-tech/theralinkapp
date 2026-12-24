@@ -13,14 +13,21 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { useSay } from '@/i18n/plain';
+
+const FORM_ERRORS = {
+  email: 'Please enter a valid email address',
+  short: 'Password must be at least 6 characters',
+  mismatch: "Passwords don't match",
+};
 
 const passwordSchema = z
   .object({
-    password: z.string().min(6, 'Password must be at least 6 characters'),
-    confirmPassword: z.string().min(6, 'Password must be at least 6 characters'),
+    password: z.string().min(6, FORM_ERRORS.short),
+    confirmPassword: z.string().min(6, FORM_ERRORS.short),
   })
   .refine((d) => d.password === d.confirmPassword, {
-    message: "Passwords don't match",
+    message: FORM_ERRORS.mismatch,
     path: ['confirmPassword'],
   });
 
@@ -36,6 +43,7 @@ type Status = 'verifying' | 'ready' | 'invalid' | 'updated';
  * signals and forwards here as a safety net.
  */
 export default function ResetPassword() {
+  const say = useSay();
   usePageMeta(PAGE_META.auth);
   const { t } = useTranslation('auth');
   const navigate = useNavigate();
@@ -267,7 +275,7 @@ export default function ResetPassword() {
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
-                  {errors.password && <p className="text-sm text-destructive">{errors.password}</p>}
+                  {errors.password && <p className="text-sm text-destructive">{say(errors.password)}</p>}
                 </div>
 
                 <div className="space-y-2">
@@ -285,7 +293,7 @@ export default function ResetPassword() {
                       autoComplete="new-password"
                     />
                   </div>
-                  {errors.confirmPassword && <p className="text-sm text-destructive">{errors.confirmPassword}</p>}
+                  {errors.confirmPassword && <p className="text-sm text-destructive">{say(errors.confirmPassword)}</p>}
                 </div>
 
                 <Button type="submit" variant="hero" className="w-full" disabled={submitting}>

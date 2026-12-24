@@ -1,7 +1,7 @@
 {
   "containment": {
     "messages": [
-      "我明白了。",
+      "我在这里陪着你。",
       "我们一起慢慢来。",
       "你在这里是安全的。"
     ]
@@ -67,10 +67,10 @@
   "calmNow.startExercise": "开始引导练习",
   "calmNow.unableToProcess": "无法处理你的请求，请重试。",
   "calmNow.panicking": "Panicking",
-  "calmNow.overwhelmed": "Overwhelmed",
-  "calmNow.anxious": "Anxious",
-  "calmNow.sad": "Sad",
-  "calmNow.angry": "Angry",
+  "calmNow.overwhelmed": "不堪重负",
+  "calmNow.anxious": "焦虑",
+  "calmNow.sad": "难过",
+  "calmNow.angry": "生气",
   "calmNow.cantFocus": "无法集中注意力",
   "cognitive.stuckOn": "你的脑海里一直在想什么？",
   "cognitive.oneSentence": "只需一句话，这有助于释放它。",
@@ -82,7 +82,7 @@
   "spiraling.button": "我思绪失控了",
   "dump.writeDown": "把发生的事情写下来。",
   "dump.getItOut": "把它从脑海中倾诉出来。可以只留给自己，也可以与Thera分享，一起谈谈。",
-  "dump.contained": "Contained",
+  "dump.contained": "已收好",
   "dump.justStartTyping": "开始打字吧...",
   "dump.lockAway": "把它锁起来",
   "dump.shareWithThera": "与Thera分享",
@@ -94,13 +94,13 @@
   "situational.whatsHappening": "现在发生了什么？",
   "situational.helpsGuide": "这能帮助我们为你指引正确的步骤。",
   "situational.describePlaceholder": "描述正在发生的事情...",
-  "situational.back": "Back",
-  "situational.continue": "Continue",
+  "situational.back": "返回",
+  "situational.continue": "继续",
   "situational.describeOwn": "用你自己的话描述你的情况",
   "tagExit.whatTriggered": "是什么触发了这次情绪？",
   "tagExit.selectAny": "选择适用的选项，或用你自己的话描述。",
   "tagExit.describeTrigger": "或描述触发原因...",
-  "tagExit.continue": "Continue",
+  "tagExit.continue": "继续",
   "spiralChat.okayForNow": "我现在还好",
   "spiralChat.shareMind": "说说你心里在想什么...",
   "crisisEscalation": {

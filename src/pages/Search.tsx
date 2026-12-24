@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';
 import { ArrowRight, BookOpen, Compass, LifeBuoy, MessageCircle, Search as SearchIcon, Wrench, X } from 'lucide-react';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -28,6 +29,7 @@ export default function Search() {
   const { t, i18n } = useTranslation('common');
   const { t: tTools } = useTranslation('tools');
   const say = useSay();
+  const { read } = useReading();
   usePageMeta({ title: t('smartSearch.metaTitle', 'Search | Theralink'), description: t('smartSearch.metaDescription', 'Find the right help for what you are going through.') });
 
   const [params, setParams] = useSearchParams();
@@ -170,7 +172,7 @@ export default function Search() {
                       <ul className="mt-3 space-y-2">
                         {also.slice(0, 3).map((r) => (
                           <li key={r.item.key}>
-                            <ResultRow to={withFrom(r.item.to)} kind={r.item.kind} kindLabel={kindLabel(r.item.kind)} title={say(r.item.title)} why={r.why ?? say(r.item.about)} />
+                            <ResultRow to={withFrom(r.item.to)} kind={r.item.kind} kindLabel={kindLabel(r.item.kind)} title={r.item.kind === 'read' ? read(r.item.title) : say(r.item.title)} why={r.why ?? (r.item.kind === 'read' ? read(r.item.about) : say(r.item.about))} />
                           </li>
                         ))}
                       </ul>
@@ -220,6 +222,7 @@ function withFrom(to: string) {
 
 function BestCard({ result, kindLabel, startLabel }: { result: SearchResult; kindLabel: string; startLabel: string }) {
   const say = useSay();
+  const { read } = useReading();
   const { item, why } = result;
   const img = item.kind === 'moment' ? momentImageForPath(item.to) : undefined;
   const Icon = KIND_ICON[item.kind];
@@ -240,8 +243,8 @@ function BestCard({ result, kindLabel, startLabel }: { result: SearchResult; kin
       </div>
       <div className="flex items-end gap-3 p-5">
         <div className="min-w-0 flex-1">
-          <p className="font-display text-[22px] leading-tight text-foreground">{say(item.title)}</p>
-          {(why || item.about) && <p className="mt-1.5 text-[14px] leading-6 text-muted-foreground">{why ?? say(item.about)}</p>}
+          <p className="font-display text-[22px] leading-tight text-foreground">{item.kind === 'read' ? read(item.title) : say(item.title)}</p>
+          {(why || item.about) && <p className="mt-1.5 text-[14px] leading-6 text-muted-foreground">{why ?? (item.kind === 'read' ? read(item.about) : say(item.about))}</p>}
         </div>
         <span className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-forest px-5 text-[14px] font-semibold text-forest-foreground">
           {startLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useState } from 'react';
 import { addMinutes, isFuture, isPast } from 'date-fns';
 import { useTranslation } from 'react-i18next';
@@ -41,6 +42,7 @@ interface TherapistSessionCardProps {
  */
 export function TherapistSessionCard({ session, clientName, onJoin, onCancel, onOpenBrief, children }: TherapistSessionCardProps) {
   const { t } = useTranslation('therapist');
+  const say = useSay();
   const [confirmCancel, setConfirmCancel] = useState(false);
   const start = new Date(session.scheduled_for);
   const end = addMinutes(start, session.duration_minutes || 50);
@@ -56,6 +58,7 @@ export function TherapistSessionCard({ session, clientName, onJoin, onCancel, on
     : upcoming ? t('therapistSessionCard.startsIn', 'Starts {{when}}', { when: formatDistanceToNow(start, { addSuffix: true }) })
     : null;
   const calendarSession = {
+    say,
     id: session.id,
     start,
     durationMinutes: session.duration_minutes,

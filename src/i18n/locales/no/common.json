@@ -103,7 +103,7 @@
     "requestCancelled": "Forespørsel avbrutt",
     "couldNotCancelRequest": "Kunne ikke avbryte forespørselen.",
     "availability": "Tilgjengelighet",
-    "start": "Start",
+    "start": "Kom i gang",
     "markComplete": "Marker som fullført",
     "useAvailabilityTab": "Bruk fanen Tilgjengelighet for å be om en samtale.",
     "selectSlotDesc": "Velg en tilgjengelig tid under for å be om en samtale med {{name}}.",
@@ -733,7 +733,7 @@
         "description": "Fullfør en kort samtale for kvalifikasjonsverifisering"
       },
       "start": {
-        "title": "Start",
+        "title": "Kom i gang",
         "description": "Få tilgang til konsollen din og begynn å koble til klienter"
       }
     },
@@ -1110,7 +1110,7 @@
     "createError": "Kunne ikke opprette sak. Vennligst prøv igjen.",
     "empty": "Du har ikke åpnet noen support-saker ennå.",
     "backToList": "Tilbake til saker",
-    "supportTeam": "Support",
+    "supportTeam": "Støtte",
     "you": "Deg",
     "replyPlaceholder": "Skriv et svar…",
     "send": "Send",

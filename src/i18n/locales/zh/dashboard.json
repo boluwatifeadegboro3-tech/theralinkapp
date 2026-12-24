@@ -15,11 +15,11 @@
     "button": "立即签到",
     "buttonAgain": "立即签到",
     "complete": "完成打卡",
-    "saving": "Saving...",
+    "saving": "正在保存...",
     "moodQuestion": "你现在的心情如何？",
     "stressQuestion": "你现在感到多大压力？",
     "feelingsQuestion": "你现在有哪些情绪？",
-    "feelingsOptional": "(optional)",
+    "feelingsOptional": "（可选）",
     "reflectionPlaceholder": "花点时间反思一下...",
     "characters": "{{current}}/{{max}} 字符",
     "privacyNotice": "请不要包含姓名、地址或其他可识别身份的信息。",
@@ -63,7 +63,7 @@
       "title": "思维重置",
       "description": "当思绪陷入漩涡时，结构化的呼吸练习有助于创造心理空间。",
       "whyHelps": "在念头之间创造空间能减少被压垮的感觉。",
-      "action": "Reset"
+      "action": "重新调整"
     },
     "peerCircle": {
       "title": "与他人建立联系",
@@ -249,7 +249,7 @@
     "title": "继续你的旅程",
     "progress": "已完成 {{percent}}%",
     "nextModule": "下一步：{{title}}",
-    "button": "Continue"
+    "button": "继续"
   },
   "featureInfo": {
     "checkIn": "花30秒记录一下你现在的感受。这有助于随时间追踪情绪模式，并让你的体验更加个性化。",
@@ -288,29 +288,29 @@
   },
   "mood": {
     "veryLow": "非常低落",
-    "low": "Low",
-    "neutral": "Neutral",
-    "good": "Good",
-    "great": "Great"
+    "low": "低落",
+    "neutral": "中性",
+    "good": "良好",
+    "great": "很好"
   },
   "stress": {
     "veryCalm": "非常平静",
-    "calm": "Calm",
-    "neutral": "Neutral",
-    "stressed": "Stressed",
+    "calm": "平静",
+    "neutral": "中性",
+    "stressed": "压力大",
     "veryStressed": "压力很大"
   },
   "feelings": {
-    "anxious": "Anxious",
-    "tired": "Tired",
-    "hopeful": "Hopeful",
-    "overwhelmed": "Overwhelmed",
-    "grateful": "Grateful",
-    "frustrated": "Frustrated",
-    "calm": "Calm",
-    "lonely": "Lonely",
-    "sad": "Sad",
-    "focused": "Focused"
+    "anxious": "焦虑",
+    "tired": "疲惫",
+    "hopeful": "充满希望",
+    "overwhelmed": "不堪重负",
+    "grateful": "感恩",
+    "frustrated": "沮丧",
+    "calm": "平静",
+    "lonely": "孤独",
+    "sad": "难过",
+    "focused": "专注"
   },
   "quickActions": {
     "title": "你现在需要什么？",
@@ -332,7 +332,7 @@
     "step2Desc": "需要即时指导时，与Thera聊聊；想快速调整状态时，可以从技能库中尝试一个练习。",
     "step3Title": "通过学习路径深入探索",
     "step3Desc": "开始一条引导式学习路径，建立持久的技能。每条路径都包含专家设计的简短模块，你可以按自己的节奏完成。",
-    "next": "Next",
+    "next": "下一步",
     "getStarted": "开始"
   },
   "supportModal": {
@@ -360,14 +360,14 @@
   },
   "weeklyProgress": {
     "title": "每周进展",
-    "checkIns": "Check-ins",
-    "modules": "Modules",
-    "skills": "Skills"
+    "checkIns": "签到",
+    "modules": "模块",
+    "skills": "技能"
   },
   "trends": {
     "title": "你的趋势",
-    "mood": "Mood",
-    "stress": "Stress",
+    "mood": "情绪",
+    "stress": "压力",
     "noData": "Complete check-ins to see your trends"
   },
   "tracks": {
@@ -393,13 +393,13 @@
   "moodGoal.startBreaths": "开始3次深呼吸",
   "moodGoal.breathOf": "第{{current}}次呼吸，共{{total}}次",
   "moodGoal.whatFeltHard": "这周有什么让你觉得艰难？",
-  "moodGoal.optional": "(optional)",
+  "moodGoal.optional": "（可选）",
   "moodGoal.noJudgment": "不用评判，只需留意就好...",
   "moodGoal.whatHelped": "有什么小事帮助到了你？",
   "moodGoal.smallestThing": "再小的事情也算数...",
   "moodGoal.adjustTo": "调整到{{value}}",
   "reflection.description": "花点时间反思你的一天，你心里在想什么？",
-  "reflection.loading": "Loading...",
+  "reflection.loading": "正在加载...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
   "reflection.placeholder": "你感觉如何？今天发生了什么？你感激的是什么？",
@@ -423,9 +423,9 @@
   "feedback.other": "其他",
   "feedback.yourMessage": "你的消息",
   "feedback.placeholder": "告诉我们你的想法...",
-  "feedback.submitting": "Submitting...",
+  "feedback.submitting": "正在提交...",
   "feedback.submitted": "你的反馈已提交。",
-  "feedback.error": "Error",
+  "feedback.error": "出错了",
   "feedback.errorDescription": "无法提交反馈。",
   "todaysFocus": {
     "carrying": {
@@ -1466,9 +1466,9 @@
         "body": "用于群体支持的 Circles、引导课程库、用于稳定情绪或重置状态的工具，以及如果你还没有治疗师时寻找真正治疗师的方法——需要时随时都在这里。"
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "提醒已关闭",
+        "body": "签到提醒一开始是关闭的。如果你希望每天收到温和的提醒，请打开通知设置，在适合你的时间开启提醒。",
+        "actionLabel": "打开通知设置"
       },
       "betweenSessions": {
         "actionLabel": "打开我的治疗师",
@@ -2969,13 +2969,13 @@
       "oppositeAction": "反向行动",
       "valuesCompass": "价值观指南针",
       "momentRestlessWrite": "静不下来：下一步",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "你自己的瞬间",
       "momentSelfDoubtWrite": "自我怀疑：已记录",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "资料库反思",
+      "momentAshamedWrite": "羞愧：温柔的话",
+      "momentTearfulWrite": "想哭：是为了什么",
+      "momentDreadingWrite": "忐忑：一小步",
+      "momentGuiltyWrite": "内疚：弥补或放下",
       "momentWorstBestLikelyWrite": "最坏、最好、最可能",
       "momentMessageMyExWrite": "一条我没有发出的消息",
       "momentThinkingAboutThemWrite": "事情的全貌",

@@ -116,9 +116,9 @@
       "completed": "Afgerond",
       "skipped": "Overgeslagen"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "Je gesprek wordt klaargezet…",
+    "linkError": "Het gesprek kon nu niet worden geopend.",
+    "tryAgain": "Opnieuw proberen",
     "days_other": "{{count}} dagen",
     "message": "Bericht aan {{name}}",
     "therapistFallback": "je therapeut",

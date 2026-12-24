@@ -563,48 +563,48 @@
             "time": "5 ìṣ"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Mú ìtìjú rọlẹ̀",
+            "description": "Mú kí ìtìjú tó ru sókè lójijì rọlẹ̀",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Nígbà tí omijé bá fẹ́ dé",
+            "description": "Jẹ́ kí ẹkún tó ń bọ̀ kọjá láìséwu",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Bíbẹ̀rù ohun tó wà níwájú",
+            "description": "Sọ ìbẹ̀rù ohun tó ń bọ̀ di ìgbésẹ̀ kékeré kan",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Bíborí ìmọ̀lára ẹ̀bi",
+            "description": "Wò ó bóyá ẹ̀bi náà tọ́, lẹ́yìn náà ṣàtúnṣe tàbí jẹ́ kó lọ",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Nígbà tí ọkàn rẹ bá ń dùn ọ́",
+            "description": "Mú ìrora ọkàn rọlẹ̀ lẹ́yìn ìpínyà tàbí ìpàdánù ìbáṣepọ̀",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Nígbà tí owú bá dé",
+            "description": "Ṣàkíyèsí owú tàbí ìlara láìṣe ohun tó ń tì ọ́ sí",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Àárò ilé",
+            "description": "Ìtùnú fún àárò ilé tàbí àárò ẹni tó wà lọ́nà jíjìn",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Ìbẹ̀rù ìdánwò tàbí ìfọ̀rọ̀wánilẹ́nuwò",
+            "description": "Mú ìbẹ̀rù rọlẹ̀ kí ìdánwò, àyẹ̀wò tàbí ìfọ̀rọ̀wánilẹ́nuwò tó bẹ̀rẹ̀",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Lẹ́yìn àríyànjiyàn",
+            "description": "Fara balẹ̀ kí o sì yan ìgbésẹ̀ pẹ̀lẹ́ tó kàn lẹ́yìn ìjà",
             "time": "3 min"
           },
           "come-back-to-now": {
@@ -844,7 +844,11 @@
       "course": "Ẹ̀kọ́"
     },
     "backTo": "Padà sí {{section}}",
-    "unsavedWhat": "ohun tí o ti kọ nínú ìdánrawò yìí"
+    "unsavedWhat": "ohun tí o ti kọ nínú ìdánrawò yìí",
+    "pickTopic": "Yan àkòrí kan",
+    "howToUse": "Bí a ṣe ń lò ó",
+    "howToUseBody": "Bẹ̀rẹ̀ pẹ̀lú èyí tó kúrú jù lọ. Bí ó bá ṣèrànwọ́, fi í pamọ́. Bí kò bá ṣèrànwọ́, gbìyànjú èyí tó tẹ̀ lé e.",
+    "seeAllInTopic": "Wo gbogbo {{count}} tó wà nínú àkòrí yìí"
   },
   "habitTracker": {
     "title": "Olùtọpinpin Àṣà",
@@ -1444,8 +1448,8 @@
         "title": "Ṣíṣètò Ààlà",
         "script": "Mo fẹ́ràn ìbáṣepọ̀ wa, mo sì nílò láti jẹ́ olóòótọ́ pẹ̀lú ọ. Nígbà tí [ipò náà], mo nímọ̀lára [ìmọ̀lára náà]. Láti ìsinsinyí lọ, mo nílò [ààlà pàtó]. Mo nírètí pé o lè yé ọ pé èyí jẹ́ nípa ìtọ́jú ara mi, kì í ṣe ìkọ̀sílẹ̀ rẹ.",
         "placeholders": [
-          "situation",
-          "emotion",
+          "ipò náà",
+          "ìmọ̀lára",
           "ààlà pàtó kan"
         ]
       },
@@ -1455,7 +1459,7 @@
         "title": "Sísọ Rárá Ní Ọ̀nà Jẹ̀lẹ́ńkẹ́",
         "script": "O ṣeun fún rírò mi. N kò lè [ìbéèrè náà] báyìí. Mo mọrírì pé o yóò yé ọ.",
         "placeholders": [
-          "request"
+          "ìbéèrè"
         ]
       },
       {
@@ -1464,8 +1468,8 @@
         "title": "Bíbéèrè Fún Ìrànlọ́wọ́",
         "script": "Mo ń jàgbọ́n pẹ̀lú [ipò náà] mo sì nílò ìrànlọ́wọ́ gan-an. Ṣé o lè ràn mí lọ́wọ́ pẹ̀lú [ìbéèrè pàtó]? Yóò túmọ̀ sí ọ̀pọ̀lọpọ̀ fún mi.",
         "placeholders": [
-          "situation",
-          "specific ask"
+          "ipò náà",
+          "ìbéèrè pàtó"
         ]
       },
       {
@@ -1474,8 +1478,8 @@
         "title": "Fífihàn Ìbànújẹ́",
         "script": "Mo fẹ́ pín nǹkan kan tí ó wà lọ́kàn mi. Nígbà tí [ìṣẹ̀lẹ̀ náà ṣẹlẹ̀], mo nímọ̀lára ìbànújẹ́ nítorí mo ní ìrètí fún [ìrètí náà]. N kò ń fi ẹ̀bi fún ọ. Mo kàn fẹ́ kí o mọ bí ó ṣe kàn mí.",
         "placeholders": [
-          "event happened",
-          "expectation"
+          "ohun tó ṣẹlẹ̀",
+          "ohun tí mò ń retí"
         ]
       },
       {
@@ -1485,7 +1489,7 @@
         "script": "Mo ti ṣàkíyèsí [ìwà pàtó] mo sì fẹ́ pín ìwòye mi. Mo rò pé [àkíyèsí/ìpa rẹ̀]. Kí ni ìwòye rẹ nípa èyí? Mo ṣí sílẹ̀ láti gbọ́ apá tìrẹ.",
         "placeholders": [
           "ìwà pàtó kan",
-          "observation/impact"
+          "àkíyèsí/ipa rẹ̀"
         ]
       },
       {
@@ -1499,13 +1503,13 @@
         ]
       },
       {
-        "id": "need",
+        "id": "ohun tí mo nílò",
         "category": "needs",
         "title": "Bíbẹ̀rẹ̀ Ìjíròrò Líle",
         "script": "Nǹkan kan wà tí mo ti ń rò láti sọ. Mo ti ń nímọ̀lára [ìmọ̀lára náà] nítorí mo nílò [àìní náà] síi. Ṣé o óò ṣí sílẹ̀ sí [ìbéèrè pàtó]?",
         "placeholders": [
-          "emotion",
-          "need",
+          "ìmọ̀lára",
+          "ohun tí mo nílò",
           "ìbéèrè pàtó kan"
         ]
       }

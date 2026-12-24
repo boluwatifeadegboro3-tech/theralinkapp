@@ -16,6 +16,7 @@ import type { TherapistView } from './TherapistSidebar';
 import { announceTherapistSetupSaved } from '@/lib/tourEvents';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
+import { useSay } from '@/i18n/plain';
 
 interface AvailabilitySlot {
   id: string;
@@ -49,6 +50,7 @@ for (let h = 6; h <= 21; h++) {
 }
 
 export function TherapistAvailabilityManager({ activeClients, onNavigate }: TherapistAvailabilityManagerProps) {
+  const say = useSay();
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
@@ -273,7 +275,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
                 onClick={() => onNavigate('requests')}
               >
                 <Inbox className="h-3.5 w-3.5" />
-                See all requests
+                {say('See all requests')}
               </Button>
             )}
           </div>
@@ -315,7 +317,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
                         className="gap-1.5 h-7 text-xs px-2 -ml-2"
                         onClick={() => onNavigate('requests')}
                       >
-                        Respond in Requests →
+                        {say('Respond in Requests →')}
                       </Button>
                     )}
                   </div>
@@ -325,7 +327,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
               {pastRequests.length > 0 && (
                 <>
                   <Separator />
-                  <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">Past Requests</p>
+                  <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">{say('Past Requests')}</p>
                   {pastRequests.slice(0, 5).map(req => (
                     <div key={req.id} className="flex items-center justify-between py-2 gap-3 text-sm border-b border-border last:border-0">
                       <span className="text-muted-foreground truncate">{req.clientName}. {format(new Date(req.proposed_time), 'd MMM HH:mm')}</span>

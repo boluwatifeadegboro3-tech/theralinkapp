@@ -68,7 +68,8 @@
     "timeoutDesc": "Babu amsa tukuna. Don Allah a sake gwadawa.",
     "retryHint": "Wannan saƙo bai wuce ba. Don Allah a sake gwadawa.",
     "connectionIssue": "Matsalar haɗi",
-    "deleteError": "Kuskure wajen share tattaunawa"
+    "deleteError": "Kuskure wajen share tattaunawa",
+    "upgradePlus": "Amsoshin Thera naka za su sake farawa gobe."
   },
   "suggestions": {
     "title": "Batutuwan Da Aka Shawarta",
@@ -348,5 +349,9 @@
     "urgentDescription": "Idan kana cikin matsala mai tsanani ko kana jin ba ka cikin aminci, da fatan za ka nemi taimako nan take.",
     "getHelp": "Nemi Taimako Yanzu",
     "placeholder": "Faɗi abin da ke ranka..."
+  },
+  "dailyLimit": {
+    "title": "Ka kai iyakar amsoshin Thera na yau",
+    "body": "Za su sake farawa gobe. Kayan Aikinka, Moments da Laburare suna nan dominka a yanzu."
   }
 }

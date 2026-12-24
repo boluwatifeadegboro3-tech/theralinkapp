@@ -20,6 +20,7 @@ import { worryTreeIdeas, isStuckAnswer } from '@/lib/worryTreeIdeas';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 import { buildSessionTopicDetail } from '@/lib/sessionTopics';
+import { useSay } from '@/i18n/plain';
 
 type Step = 'identify' | 'actionable' | 'action-plan' | 'let-go' | 'complete';
 
@@ -33,6 +34,7 @@ interface WorrySession {
 const LET_GO_STRATEGY_IDS = ['accept', 'distract', 'ground', 'schedule'] as const;
 
 export function WorryTree() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -73,7 +75,7 @@ export function WorryTree() {
     onError: () => notifySaveFailed(),
   });
 
-  const resolution = session.isActionable ? session.actionPlan : session.letGoStrategy && `letting go by: ${session.letGoStrategy}`;
+  const resolution = session.isActionable ? session.actionPlan : session.letGoStrategy && say('letting go by: {{strategy}}', { strategy: session.letGoStrategy });
   const momentText = `${session.worry}${resolution ? ` — ${resolution}` : ''}`;
 
   const handleComplete = () => {
@@ -191,18 +193,18 @@ export function WorryTree() {
 
             {(showIdeas || isStuckAnswer(session.actionPlan || '')) ? (
               <div className="rounded-lg border border-border bg-muted/40 p-3 space-y-2">
-                <p className="text-sm font-medium">Not sure? Try one of these first steps:</p>
+                <p className="text-sm font-medium">{say('Not sure? Try one of these first steps:')}</p>
                 {worryTreeIdeas(session.worry).map((idea) => (
                   <Button key={idea} type="button" variant="outline" size="sm"
                     className="w-full h-auto py-2 justify-start text-left whitespace-normal"
-                    onClick={() => setSession({ ...session, actionPlan: idea })}>
-                    {idea}
+                    onClick={() => setSession({ ...session, actionPlan: say(idea) })}>
+                    {say(idea)}
                   </Button>
                 ))}
               </div>
             ) : (
               <Button type="button" variant="link" size="sm" className="px-0" onClick={() => setShowIdeas(true)}>
-                Not sure what to do? Help me break it down
+                {say('Not sure what to do? Help me break it down')}
               </Button>
             )}
 
@@ -292,7 +294,7 @@ export function WorryTree() {
                   title: 'Worry tree',
                   lines: [
                     { label: 'My worry', value: session.worry },
-                    { label: session.isActionable ? 'What I decided to do' : 'How I am letting it go', value: (session.isActionable ? session.actionPlan : session.letGoStrategy) ?? '' },
+                    { label: session.isActionable ? say('What I decided to do') : say('How I am letting it go'), value: (session.isActionable ? session.actionPlan : session.letGoStrategy) ?? '' },
                   ],
                 })}
               />

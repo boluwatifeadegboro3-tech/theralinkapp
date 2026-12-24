@@ -8,6 +8,7 @@ import { AdaptivePacingBanner } from './AdaptivePacingBanner';
 import { TrackToolsSection } from './TrackToolsSection';
 import type { Track, Module, TrackProgress } from './types';
 import { Trans, useTranslation } from 'react-i18next';
+import { useReading } from '@/hooks/useReading';
 
 const iconMap: Record<string, any> = {
   heart: Heart,
@@ -60,6 +61,7 @@ export function TrackDetailView({
   const outcomePosition = getOutcomePosition();
 
   const { t } = useTranslation('tracks');
+  const { read } = useReading();
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -79,11 +81,11 @@ export function TrackDetailView({
                 <Icon className="h-6 w-6 text-primary" />
               </div>
               <div className="min-w-0 flex-1">
-                <h1 className="text-xl font-bold text-foreground break-words">{track.name}</h1>
+                <h1 className="text-xl font-bold text-foreground break-words">{read(track.name)}</h1>
                 <p className="text-muted-foreground text-sm">{t('list.modules', { count: modules.length })}</p>
               </div>
             </div>
-            <p className="text-muted-foreground mb-4">{track.description}</p>
+            <p className="text-muted-foreground mb-4">{read(track.description ?? '')}</p>
 
             {/* Track Intro - "What this track helps with" */}
             {progress === 0 && (
@@ -181,7 +183,7 @@ export function TrackDetailView({
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-medium text-foreground truncate">{module.title}</h3>
+                      <h3 className="font-medium text-foreground truncate">{read(module.title)}</h3>
                       {module.time_anchor && module.time_anchor !== 'anytime' && (
                         <p className="text-xs text-muted-foreground capitalize">{t('trackDetailView.timeAnchorSuffix', { anchor: module.time_anchor })}</p>
                       )}

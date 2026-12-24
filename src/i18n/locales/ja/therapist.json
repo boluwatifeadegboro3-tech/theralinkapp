@@ -523,7 +523,9 @@
       "nextShort": "次へ",
       "planShort": "プラン",
       "payments": "支払い",
-      "payShort": "支払う"
+      "payShort": "支払う",
+      "brief": "セッションの前に",
+      "briefShort": "概要"
     },
     "goals": {
       "title": "治療目標",
@@ -1789,7 +1791,7 @@
     "fields": {
       "displayName": "表示名",
       "pronouns": "代名詞",
-      "pronounsPlaceholder": "she/her",
+      "pronounsPlaceholder": "彼女/彼女の",
       "professionalTitle": "専門職の肩書き",
       "professionalTitlePlaceholder": "例：カウンセラー、心理療法士、医師",
       "professionalTitleHelp": "挨拶やプロフィールに使用されます。空欄にすると、お名前のみが表示されます。",
@@ -1828,7 +1830,7 @@
       "responseTime48h": "48時間以内",
       "yearsOfExperience": "臨床経験年数",
       "city": "市区町村",
-      "cityPlaceholder": "London",
+      "cityPlaceholder": "ロンドン",
       "country": "国",
       "countryPlaceholder": "イギリス",
       "acceptedCountries": "クライアントを受け入れている国・地域",
@@ -3291,7 +3293,23 @@
     "toastSelectDateDescription": "セッションの日付を選択してください",
     "toastInvalidTimeTitle": "無効な時間",
     "toastInvalidTimeDescription": "未来の日付と時間を選択してください",
-    "toastScheduleFailedDescription": "ビデオセッションの予約に失敗しました"
+    "toastScheduleFailedDescription": "ビデオセッションの予約に失敗しました",
+    "bookTitle": "セッションを予約",
+    "withVideo": "{{name}}さんと · ビデオ通話",
+    "dayLabel": "日にち",
+    "timeLabel": "時刻",
+    "otherTime": "別の時刻",
+    "lengthLabel": "長さ",
+    "minutes": "分",
+    "customLength": "{{n}}分",
+    "noteFor": "{{name}}さんへのメモ",
+    "optional": "任意",
+    "notePlaceholder": "持ってきてほしいものや、事前に考えておいてほしいこと",
+    "paySummary": "{{name}}さんがあなたの料金{{fee}}を支払うと確定します。ビデオリンクはお二人それぞれのセッションに表示されます。",
+    "bookSummary": "ビデオリンクはお二人それぞれのセッションに表示されます。アプリは不要です。",
+    "sendTo": "{{name}}さんに送る",
+    "bookBtn": "セッションを予約",
+    "chooseDay": "日にちを選ぶ"
   },
   "taskManager": {
     "title": "タスク",
@@ -3656,5 +3674,22 @@
     "secret": "このリンクを知っている人は誰でもあなたのセッションの時間を見ることができるため、ほかの人に教えないでください。誤って共有してしまった場合は、リンクを取り替えてください。",
     "replace": "リンクを取り替える",
     "turnOff": "オフにする"
+  },
+  "guideBrief": {
+    "checkInsFailed": "チェックインを読み込めませんでした。後でもう一度お試しください。",
+    "noCheckIns": "ここ数週間に共有されたチェックインはありません。",
+    "noWords": "メモなしのチェックイン",
+    "sharingPending": "{{name}}さんは、あなたに何を共有するかをまだ選んでいないため、手がかりはあまりありません。",
+    "since": "前回のセッション以降",
+    "nothingSince": "前回お会いしてから共有されたものはありません。",
+    "points": "話し合いたいこと",
+    "youCouldAsk": "聞いてみるとよいこと",
+    "fromLast": "前回のセッションから",
+    "helped": "今週助けになったこと",
+    "checkIns": "クライアントのチェックイン",
+    "checkInsHint": "どれかを開くと、会話全体を読めます。",
+    "changed": "変わったこと",
+    "recordOnly": "{{name}}さんが共有すると選んだ内容と、あなたのメモをそのままもとにして書かれています。",
+    "footer": "{{name}}さんが共有すると選んだ内容と、あなたのメモをもとにTheraがまとめました。ご自身の判断と照らし合わせてご確認ください。"
   }
 }

@@ -1742,9 +1742,9 @@
         "body": "เซอร์เคิลสำหรับการสนับสนุนแบบกลุ่ม ไลบรารีคอร์สแนะนำ เครื่องมือสำหรับตั้งหลักหรือรีเซ็ตตัวเอง และวิธีค้นหานักบำบัดจริงหากคุณยังไม่มี — ทั้งหมดอยู่ที่นี่เมื่อคุณต้องการ"
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "การเตือนปิดอยู่",
+        "body": "การเตือนเช็กอินจะปิดอยู่ในตอนแรก หากอยากได้การเตือนเบาๆ ทุกวัน ให้เปิดการตั้งค่าการแจ้งเตือน แล้วเปิดการเตือนในเวลาที่เหมาะกับคุณ",
+        "actionLabel": "เปิดการตั้งค่าการแจ้งเตือน"
       },
       "betweenSessions": {
         "actionLabel": "เปิดหน้านักบำบัดของฉัน",
@@ -2966,13 +2966,13 @@
       "oppositeAction": "การกระทำสวนทาง",
       "valuesCompass": "เข็มทิศคุณค่า",
       "momentRestlessWrite": "กระสับกระส่าย: ก้าวถัดไป",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "โมเมนต์ของคุณเอง",
       "momentSelfDoubtWrite": "สงสัยในตัวเอง: บันทึกไว้แล้ว",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "ข้อคิดจากคลังเนื้อหา",
+      "momentAshamedWrite": "ละอายใจ: ถ้อยคำที่อ่อนโยน",
+      "momentTearfulWrite": "น้ำตาคลอ: เป็นเพราะเรื่องอะไร",
+      "momentDreadingWrite": "หวั่นใจ: ก้าวเล็กๆ หนึ่งก้าว",
+      "momentGuiltyWrite": "ความรู้สึกผิด: แก้ไขหรือปล่อยวาง",
       "momentWorstBestLikelyWrite": "แย่ที่สุด ดีที่สุด และน่าจะเป็นที่สุด",
       "momentMessageMyExWrite": "ข้อความที่ฉันไม่ได้ส่ง",
       "momentThinkingAboutThemWrite": "ภาพรวมทั้งหมด",

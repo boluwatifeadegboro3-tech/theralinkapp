@@ -2407,7 +2407,7 @@
     "dismissAriaLabel": "Όχι τώρα"
   },
   "theraPulseCard": {
-    "label": "Thera Pulse",
+    "label": "Παλμός Thera",
     "dismissAriaLabel": "Απόρριψη του pulse",
     "scaleLow": "Χαμηλό",
     "scaleHigh": "Υψηλό",
@@ -3059,10 +3059,10 @@
       "momentAnxiousWrite": "Άγχος: γραμμένο",
       "momentCantSleepWrite": "Αϋπνία: γραμμένη",
       "momentNumbWrite": "Μούδιασμα: γραμμένο",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "momentAshamedWrite": "Ντροπή: καλά λόγια",
+      "momentTearfulWrite": "Έτοιμα δάκρυα: τι αφορούν",
+      "momentDreadingWrite": "Φόβος για ό,τι έρχεται: ένα μικρό βήμα",
+      "momentGuiltyWrite": "Ενοχή: επανορθώστε ή αφήστε την",
       "momentRestlessWrite": "Ανησυχία: επόμενο βήμα",
       "momentCustomWrite": "Η δική σας Στιγμή",
       "momentSelfDoubtWrite": "Αμφιβολία για τον εαυτό: καταγράφηκε",

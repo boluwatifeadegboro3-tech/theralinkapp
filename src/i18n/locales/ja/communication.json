@@ -116,9 +116,9 @@
       "completed": "完了",
       "skipped": "スキップ"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "通話を準備しています…",
+    "linkError": "今は通話を開けませんでした。",
+    "tryAgain": "再試行",
     "therapistFallback": "あなたのセラピスト",
     "message": "{{name}}さんにメッセージ",
     "days_one": "{{count}}日",

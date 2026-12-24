@@ -16,7 +16,7 @@
     "moderation": "Moderasyon",
     "admin": "Yönetici",
     "enterprise": "Kurumsal",
-    "checkIn": "Check-in",
+    "checkIn": "Giriş",
     "clients": "Müşteriler",
     "org": "Kuruluş",
     "moderate": "Denetle",
@@ -244,8 +244,8 @@
     "selectAllThatApply": "Uygun olan tüm seçenekleri işaretleyin",
     "continueToSignUp": "Kayıt Olmaya Devam Et",
     "applyAsTherapist": "Terapist Olarak Başvurun",
-    "continue": "Continue",
-    "skip": "Skip",
+    "continue": "Devam Et",
+    "skip": "Atla",
     "stepOf": "{{total}} adımdan {{current}}.",
     "professionalPath": "Profesyonel yoldasınız. sizi terapist olarak ayarlayacağız",
     "alreadyHaveAccount": "Zaten bir hesabınız var mı? Giriş yapın",
@@ -637,7 +637,7 @@
           "body": "BDT, ACT ve DDT egzersizleri"
         },
         "checkIn": {
-          "title": "Check-in",
+          "title": "Giriş",
           "body": "Aklındakileri yaz. Yaklaşık bir dakika."
         },
         "focus": {

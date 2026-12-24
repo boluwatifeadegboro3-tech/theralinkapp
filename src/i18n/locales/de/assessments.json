@@ -1,7 +1,7 @@
 {
   "title": "Klinische Beurteilungen",
   "subtitle": "Evidenzbasierte Screenings zur psychischen Gesundheit",
-  "backToDashboard": "Dashboard",
+  "backToDashboard": "Übersicht",
   "types": {
     "phq9": "PHQ-9 Depression",
     "gad7": "GAD-7 Angst",
@@ -90,7 +90,7 @@
     "cancelConfirmDiscard": "Abbrechen und verwerfen",
     "cancelConfirmKeepGoing": "Weitermachen",
     "cancelConfirmTitle": "Diese Einschätzung abbrechen?",
-    "eyebrow": "Check-up"
+    "eyebrow": "Kurzcheck"
   },
   "trend": {
     "trendTitle": "{{name}}-Trend",

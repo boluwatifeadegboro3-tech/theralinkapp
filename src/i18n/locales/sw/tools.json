@@ -563,48 +563,48 @@
             "time": "dakika 5"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Punguza aibu",
+            "description": "Tuliza aibu au fedheha inayokujia ghafla",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Machozi yanapokaribia",
+            "description": "Acha wimbi la machozi lipite kwa usalama",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Kuogopa yanayokuja",
+            "description": "Geuza hofu ya jambo linalokuja kuwa hatua moja ndogo",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Shughulikia hatia",
+            "description": "Angalia kama hatia inafaa, kisha rekebisha au iachilie",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Moyo wako unapouma",
+            "description": "Tuliza maumivu baada ya kuachana au kupoteza uhusiano",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Wivu unapojitokeza",
+            "description": "Tambua wivu au husuda bila kuifuata",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Hamu ya nyumbani",
+            "description": "Faraja unapotamani nyumbani au kumkosa mtu aliye mbali",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Wasiwasi wa mtihani au usaili",
+            "description": "Tuliza wasiwasi kabla ya mtihani, jaribio au usaili",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Baada ya mabishano",
+            "description": "Tulia na uchague hatua tulivu inayofuata baada ya mzozo",
             "time": "3 min"
           },
           "come-back-to-now": {
@@ -844,7 +844,11 @@
       "course": "Kozi"
     },
     "backTo": "Rudi kwenye {{section}}",
-    "unsavedWhat": "ulichoandika kwenye zoezi hili"
+    "unsavedWhat": "ulichoandika kwenye zoezi hili",
+    "pickTopic": "Chagua mada",
+    "howToUse": "Jinsi ya kutumia",
+    "howToUseBody": "Anza na lile fupi zaidi. Likisaidia, lihifadhi. Lisiposaidia, jaribu linalofuata.",
+    "seeAllInTopic": "Tazama yote {{count}} katika mada hii"
   },
   "habitTracker": {
     "title": "Kifuatiliaji cha Tabia",

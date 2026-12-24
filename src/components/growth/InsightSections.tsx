@@ -16,6 +16,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { useSay } from '@/i18n/plain';
 
 /**
  * Patterns / Going well / What's changing / What helps — one card with a
@@ -100,20 +101,21 @@ function dedupe(rows: Row[]): Row[] {
 // underneath each).
 // Every time it came up, with a direct link to the entry where they said it.
 function WhereYouSaidIt({ occurrences, count }: { occurrences: Occurrence[]; count?: number }) {
+  const say = useSay();
   const shown = occurrences.slice(0, 6);
   const notes = shown.filter((o) => o.note).slice(0, 2);
   return (
     <div className="mt-3">
       <p className="text-xs text-muted-foreground">
-        {count && count > 1 ? `Mentioned ${count} times` : 'Mentioned on'}
+        {count && count > 1 ? say('Mentioned {{number}} times', { number: count }) : say('Mentioned on')}
       </p>
       <div className="mt-1.5 flex flex-wrap gap-1.5">
         {shown.map((o, i) => {
           const day = format(new Date(`${o.date}T00:00:00`), 'd MMM');
           return o.href ? (
-            <Link key={`${o.date}-${i}`} to={o.href} title="See what you wrote" className="text-xs font-medium text-primary underline-offset-2 hover:underline">{day}</Link>
+            <Link key={`${o.date}-${i}`} to={o.href} title={say('See what you wrote')} className="text-xs font-medium text-primary underline-offset-2 hover:underline">{day}</Link>
           ) : (
-            <span key={`${o.date}-${i}`} title="In a moment or chat with Thera" className="text-xs text-muted-foreground">{day}</span>
+            <span key={`${o.date}-${i}`} title={say('In a moment or chat with Thera')} className="text-xs text-muted-foreground">{day}</span>
           );
         })}
       </div>
@@ -128,6 +130,7 @@ function WhereYouSaidIt({ occurrences, count }: { occurrences: Occurrence[]; cou
 }
 
 function InsightRow({ row, onDismiss }: { row: Row; onDismiss?: (row: Row) => void }) {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const [open, setOpen] = useState(false);
   const hasDetail = Boolean(row.noticed);
@@ -140,7 +143,7 @@ function InsightRow({ row, onDismiss }: { row: Row; onDismiss?: (row: Row) => vo
           {/* The person's own words, when we have them — shown up front
               rather than hidden behind a tap, since this is the clearest
               evidence this item actually came from what they said. */}
-          {row.quote && <p className="mt-1.5 border-l-2 border-primary/25 pl-2.5 text-xs italic leading-5 text-muted-foreground">&ldquo;{row.quote}&rdquo;</p>}
+          {row.quote && <p className="mt-1.5 border-l-2 border-primary/25 pl-2.5 text-xs italic leading-5 text-muted-foreground">{say('"{{quote}}"', { quote: row.quote })}</p>}
         </div>
         {row.factIds?.length && onDismiss && (
           <button
@@ -154,7 +157,7 @@ function InsightRow({ row, onDismiss }: { row: Row; onDismiss?: (row: Row) => vo
           </button>
         )}
         {hasDetail && (
-          <button type="button" onClick={() => setOpen((v) => !v)} className="mt-0.5 shrink-0 p-0.5" aria-expanded={open} aria-label="Show more">
+          <button type="button" onClick={() => setOpen((v) => !v)} className="mt-0.5 shrink-0 p-0.5" aria-expanded={open} aria-label={say('Show more')}>
             <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
         )}
@@ -205,6 +208,7 @@ export function InsightTabs({
   helps: HelpItem[];
   realHelps?: RealLifeItem[];
 }) {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const { forget } = useMemoryFacts();
   const [tab, setTab] = useState<Tab>('patterns');
@@ -271,11 +275,11 @@ export function InsightTabs({
   return (
     <section className="space-y-4">
       <p className="rounded-xl border-l-2 border-primary/50 bg-primary/[0.04] px-4 py-3 text-sm leading-6 text-muted-foreground">
-        Possible patterns, not conclusions. Remove anything that doesn't fit.
+        {say("Possible patterns, not conclusions. Remove anything that doesn't fit.")}
       </p>
       {cards.filter((card) => rowsByTab[card.key].length > 0).map((card) => (
         <div key={card.key} className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby={`life-${card.key}`}>
-          <h3 id={`life-${card.key}`} className="font-display text-xl text-foreground">{card.title}</h3>
+          <h3 id={`life-${card.key}`} className="font-display text-xl text-foreground">{say(card.title)}</h3>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitleByTab[card.key]}</p>
           <div className="mt-3">
             <RowList rows={rowsByTab[card.key]} empty={emptyByTab[card.key]} onDismiss={setDismissTarget} />

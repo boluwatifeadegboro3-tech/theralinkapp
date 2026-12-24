@@ -36,7 +36,7 @@
     "guilty": "Jin laifi"
   },
   "grid": {
-    "eyebrow": "Right now",
+    "eyebrow": "Yanzu Haka",
     "subtitle": "Babu laifi a taɓa kawai.",
     "tileSpiralling": "Ina faɗawa cikin zagayowa",
     "tileOverwhelmed": "An mamaye ni",
@@ -108,7 +108,7 @@
     "tileThinkingAboutThem": "Ba na iya daina tunanin mutumin"
   },
   "chrome": {
-    "label": "Right now",
+    "label": "Yanzu Haka",
     "closeAria": "Rufe",
     "crisisLink": "Cikin matsala mai tsanani. nemi taimako yanzu",
     "stepOf": "Mataki {{n}} na {{total}}",
