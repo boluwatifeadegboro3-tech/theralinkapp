@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { applyWeek, buildWeek, checkInWords, exerciseWords, weekLines } from '../../../supabase/functions/generate-session-prep/week';
 import { buildFallbackBrief } from '../../../supabase/functions/generate-session-prep/brief';
-import { parseSessionBrief } from '@/lib/sessionBrief';
+import { parseGuideBrief, parseSessionBrief } from '@/lib/sessionBrief';
 
 const base = { reflections: [], writing: [], tools: [], assignments: [], since: '2026-03-02T17:00:00Z', now: '2026-03-09T09:00:00Z', timeZone: 'Europe/London' };
 const checkIns = [
@@ -57,26 +57,21 @@ describe('their week, day by day', () => {
     expect(b.focus).toBe('The freeze.');
   });
 
-  it('reads triggers, patterns, what helps, progress and topics, past section nine', () => {
+  it('the record-only hand-over keeps what helped, what was agreed and their topics', () => {
     const text = buildFallbackBrief({
       client: { name: 'Jordan', goals: [] }, sinceLastSessionLabel: 'Mon 2 Mar',
       measurementSummary: { checkInCount90Days: 2, checkInsSinceLastSession: 2, dominantEmotionWords: [] },
-      inTheirWords: [], practices: { sent: 2, completed: 1, overdue: [], items: ['Ten minute walk: Completed; they wrote: "Went with my sister."'] }, toolsUsed: [],
+      inTheirWords: [], practices: { sent: 2, completed: 1, overdue: [], items: ['Ten minute walk'] }, toolsUsed: [],
       clientTopics: ['The meeting'], therapistTopics: [], carriedFromLastNote: ['Try telling her'],
-      plan: { workingOn: 'Speaking up', approach: '', betweenSessions: '', reviewDate: '', goals: ['Goal "Ask for help": working on it'] },
+      plan: null,
       risk: { activeRiskFlags: [], recentResolvedRiskFlags: [], safeguardingAlerts: [] }, lowestDays: [], clinicalTimeline: [], week,
-    }).replace(/^Focus: .*$/m, '$&\n- Discuss: The freeze');
-    const b = parseSessionBrief(text)!;
-    expect(b.triggers).toEqual([{ tag: 'Fri 6 Mar', text: 'Her text at breakfast' }]);
-    expect(b.patterns).toEqual([]); // nothing came up on two separate days
-    expect(b.helping[0].text).toContain('Hard conversation: felt better');
-    expect(b.helping[0]).toMatchObject({ source: 'Fri 6 Mar' });
-    expect(b.helping[0].text).toContain('Need to tell her before Friday');
-    expect(b.progress.map((p) => [p.tag, p.source])).toEqual([['Last time', 'Your last note'], ['Practice', 'Practice you set'], ['Goal', 'Plan']]);
+    });
+    const b = parseGuideBrief(text)!;
+    expect(b.since).toContain('Jordan shared something on');
+    expect(b.points[0].title).toBe('The meeting');
+    expect(b.helped[0].what).toContain('Hard conversation: felt better');
+    expect(b.fromLast.map((x) => x.agreed)).toEqual(['Try telling her', 'Ten minute walk']);
     expect(text).not.toMatch(/Body:|Tried:|After:/);
-    expect(b.bring[0].text).toBe('The meeting');
-    expect(b.discuss).toEqual(['The freeze']);
-    expect(b.plan[0]).toBe('Working on: Speaking up');
   });
 
   it('shows at most fourteen days and says how many came before', () => {

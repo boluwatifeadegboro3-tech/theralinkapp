@@ -3,7 +3,7 @@ import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { verifyJwt } from "../_shared/auth.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
 import { BRIEF_SYSTEM_PROMPT, buildFallbackBrief, findHardToSay, type BriefDataset } from "./brief.ts";
-import { applyWeek, buildWeek, checkInWords, exerciseWords, feelingsOf, safeTimeZone } from "./week.ts";
+import { buildWeek, checkInWords, exerciseWords, feelingsOf, safeTimeZone } from "./week.ts";
 import { privateClientDetails } from "../_shared/client-private-details.ts";
 
 const corsHeaders = {
@@ -352,9 +352,8 @@ ${JSON.stringify({ ...dataset, week: { days: week.days, covered: week.overview }
     let summary = await askModel('openai/gpt-5-mini', 7000);
     if (!summary) summary = await askModel('google/gemini-2.5-flash', 5000);
 
-    // Written straight from the records when no AI reply is available, so the therapist always has the evidence.
-    // The days, feelings and what they tried always come from the records, whatever the model wrote.
-    summary = summary ? applyWeek(summary, week) : buildFallbackBrief(dataset);
+    // Written straight from the records when no usable AI reply is available, so the therapist always has the evidence.
+    if (!/points to talk about/i.test(summary) || !/since last session/i.test(summary)) summary = buildFallbackBrief(dataset);
 
     await supabase.from('audit_logs').insert({
       table_name: 'therapist_session_prep',
