@@ -1,5 +1,5 @@
 import { forwardRef, useState } from "react";
-import theralinkLogo from "@/assets/theralink-logo.webp";
+import { BRAND_MASK_URL } from '@/lib/brandMask';
 
 /**
  * After the person has moved to a second screen, waits between screens show
@@ -62,8 +62,8 @@ export const SplashScreen = forwardRef<HTMLDivElement, SplashScreenProps>(functi
         <span
           className="tl-splash-mark"
           style={{
-            WebkitMask: `url(${theralinkLogo}) center / contain no-repeat`,
-            mask: `url(${theralinkLogo}) center / contain no-repeat`,
+            WebkitMask: `url(${BRAND_MASK_URL}) center / contain no-repeat`,
+            mask: `url(${BRAND_MASK_URL}) center / contain no-repeat`,
           }}
         />
       </div>
