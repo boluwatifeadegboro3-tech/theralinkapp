@@ -5,7 +5,7 @@ import {
   CRISIS_DIRECTORY,
   findCrisisCountry,
 } from '@/config/crisisResources';
-import { ALL_COUNTRIES, countryName } from '@/config/countries';
+import { allCountries, countryName } from '@/config/countries';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 import { Button } from '@/components/ui/button';
 
@@ -29,7 +29,7 @@ interface Props {
  * Country selection is manual and always changeable; nothing is inferred silently.
  */
 export function CrisisSupport({ compact = false, className = '', country: controlledCountry, onCountryChange, hideDisclaimer = false }: Props) {
-  const { t } = useTranslation('support');
+  const { t, i18n } = useTranslation('support');
   const internalCrisisCountry = useCrisisCountry();
   const country = controlledCountry !== undefined ? controlledCountry : internalCrisisCountry.country;
   const setCountry = onCountryChange ?? internalCrisisCountry.setCountry;
@@ -42,15 +42,16 @@ export function CrisisSupport({ compact = false, className = '', country: contro
 
   // A plain scrollable list inside the panel. A floating popover list was
   // unusable on touch here: it opened over the sheet and swallowed scrolling.
+  const countries = useMemo(() => allCountries(i18n.language), [i18n.language]);
   const matches = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = q
-      ? ALL_COUNTRIES.filter(
-          (c) => c.name.toLowerCase().includes(q) || c.code.toLowerCase().startsWith(q),
+      ? countries.filter(
+          (c) => c.name.toLowerCase().includes(q) || c.english.toLowerCase().includes(q) || c.code.toLowerCase().startsWith(q),
         )
-      : ALL_COUNTRIES;
+      : countries;
     return list.slice(0, 300);
-  }, [search]);
+  }, [search, countries]);
 
   return (
     <section
