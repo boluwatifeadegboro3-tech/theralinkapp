@@ -38,7 +38,6 @@
   },
   "suggestions": {
     "title": "Sugerowane tematy",
-    "anxiety": "Odczuwam lęk przed nadchodzącą sytuacją",
     "moodPatterns": "Pomóż mi zrozumieć wzorce mojego nastroju",
     "groundingTechniques": "Jakie są techniki uziemienia?",
     "stressManagement": "Jak mogę lepiej radzić sobie ze stresem?",
@@ -291,7 +290,6 @@
     },
     "newChatLabel": "Nowa rozmowa",
     "historyLabel": "Historia",
-    "notCrisisNote": "Thera nie jest usługą kryzysową.",
     "getHelpLink": "Uzyskaj pomoc teraz",
     "pausedMoment": "Twoje miejsce w {{title}} jest zapisane",
     "backToMoment": "Wróć",
@@ -342,5 +340,13 @@
     "onBody": "Masz teraz do 1,000 odpowiedzi Thery dziennie. Uruchomienie może potrwać minutę. Swój plan zobaczysz w Ustawieniach.",
     "cancelledTitle": "Nie pobrano żadnej płatności",
     "cancelledBody": "Thera Plus możesz wybrać w każdej chwili w Ustawieniach."
+  },
+  "chatConcept": {
+    "welcome": "Cześć, jestem Thera.",
+    "introductionShort": "Jestem tu, żeby słuchać i pomóc we wszystkim, co Cię zajmuje.",
+    "urgentTitle": "Potrzebujesz pilnego wsparcia?",
+    "urgentDescription": "Jeśli przeżywasz kryzys lub nie czujesz się bezpiecznie, zwróć się o natychmiastową pomoc.",
+    "getHelp": "Uzyskaj pomoc teraz",
+    "placeholder": "Napisz, co Cię zajmuje..."
   }
 }

@@ -72,7 +72,6 @@
   },
   "suggestions": {
     "title": "Àwọn Kókó-Ẹ̀kọ́ Tí A Dámọ̀ràn",
-    "anxiety": "Mo nímọ̀lára àníyàn nípa ipò kan tí ń bọ̀",
     "moodPatterns": "Ràn mí lọ́wọ́ láti mọ àwọn àṣà ìmọ̀lára mi",
     "groundingTechniques": "Kí ni àwọn ìlànà ìdúróṣinṣin kan?",
     "stressManagement": "Báwo ni mo ṣe lè ṣàkóso másùnmáwo dáradára sí i?",
@@ -341,5 +340,13 @@
     "onBody": "O lè gba ìdáhùn Thera tó tó 1,000 lójúmọ́ báyìí. Ó lè gba ìṣẹ́jú kan kí ó tó bẹ̀rẹ̀. Wo ètò rẹ nínú Ìṣètò.",
     "cancelledTitle": "A kò gba owó kankan",
     "cancelledBody": "O lè gba Thera Plus nígbàkigbà láti inú Ìṣètò."
+  },
+  "chatConcept": {
+    "welcome": "Báwo ni, èmi ni Thera.",
+    "introductionShort": "Mo wà níbí láti tẹ́tí sí ọ àti láti ràn ọ́ lọ́wọ́ pẹ̀lú ohunkóhun tó wà lọ́kàn rẹ.",
+    "urgentTitle": "Ṣé o nílò àtìlẹ́yìn pàjáwìrì?",
+    "urgentDescription": "Bí o bá wà nínú ìdààmú líle tàbí o nímọ̀lára pé o kò sí láìléwu, jọ̀wọ́ kàn sí àwọn tó lè ràn ọ́ lọ́wọ́ lójú ẹsẹ̀.",
+    "getHelp": "Gba Ìrànlọ́wọ́ Báyìí",
+    "placeholder": "Sọ ohun tó wà lọ́kàn rẹ..."
   }
 }

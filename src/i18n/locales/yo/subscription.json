@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium Ọdọọdún"
   },
   "features": {
-    "basicCheckins": "Àyẹ̀wò-ìpò Thera 3 lójúmọ́",
     "basicGrounding": "Àwọn ohun èlò ìdúróṣinṣin & mímí pàtàkì",
     "breathPacing": "Àwọn eré ìdárayá ìyára mímí",
     "readOnlyContent": "Ilé-ìkówèésí ohun èlò ìlera ọpọlọ",
@@ -18,12 +17,10 @@
     "contextAware": "Àwọn ìdáhùn tí ó mọ ipò tí ó sì ń kọ́ ẹ̀kọ́ láti ọ̀dọ̀ rẹ",
     "nightMode": "Ìrànlọ́wọ́ alẹ́. ó máa ń wà níbẹ̀ nígbà tí ó bá le jùlọ",
     "humanCoaching": "Ààyè sí ìtọ́ni ẹnìkan-sí-ẹnìkan",
-    "prioritySupport": "Ìrànlọ́wọ́ àkọ́kọ́ & ààyè kíákíá sí àwọn ẹ̀yà tuntun",
     "fourMonthsFree": "Oṣù mẹ́rin ọ̀fẹ́. iye tí ó dára jùlọ"
   },
   "upgrade": {
     "title": "Gòkè Lọ Sí Premium",
-    "subtitle": "Ṣí gbogbo àkójọ ohun èlò ìlera ọpọlọ rẹ sílẹ̀",
     "monthly": "Oṣooṣù",
     "yearly": "Ọdọọdún",
     "save": "Fi {{percent}}% pamọ́",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Ìdíwọ́n Ìlò Ti Dé",
-    "aiMessages": "O ti lo gbogbo àyẹ̀wò-ìpò Thera rẹ fún òní",
     "spiral": "O ti dé ìdíwọ́n ojoojúmọ́ rẹ fún Ìdáwọ́dúró Spiral",
     "calmNow": "O ti dé ìdíwọ́n ojoojúmọ́ rẹ fún Calm-Now",
     "upgradePrompt": "Gòkè lọ fún ààyè láìlópin"
@@ -138,5 +134,26 @@
     },
     "backToDashboard": "Padà sí dáṣíbodù",
     "heading": "Ìforúkọsílẹ̀"
+  },
+  "free": {
+    "back": "Padà",
+    "yourPlan": "Ètò sísan rẹ",
+    "shareText": "Theralink ń ràn mí lọ́wọ́ láti tọ́jú ìlera ọpọlọ mi. Ọ̀fẹ́ ni.",
+    "copied": "A ti ṣe àdàkọ líǹkì",
+    "theraDaily": "Thera, tó ìdáhùn 100 lójúmọ́",
+    "moments": "Gbogbo Àwọn Ìsọ̀rí àti Ohun Èlò",
+    "checkins": "Ìyẹ̀wò-ìpò ojoojúmọ́ àti Ìtẹ̀síwájú",
+    "library": "Ilé Ìkàwé àti àwọn ẹ̀kọ́",
+    "therapist": "Síso pọ̀ mọ́ onímọ̀-ìtọ́jú tìrẹ",
+    "title": "Ọ̀fẹ́ ni Theralink",
+    "subtitle": "Gbogbo ohun tó wà nísàlẹ̀ jẹ́ tìrẹ, láìsan owó kankan.",
+    "planDetails": "Àlàyé ètò sísan",
+    "included": "Ohun tó wà nínú rẹ̀",
+    "shareTitle": "Pín Theralink",
+    "shareBody": "Ṣé o mọ ẹnì kan tó lè ràn lọ́wọ́? Fi líǹkì rẹ ránṣẹ́ sí wọn.",
+    "shareButton": "Pín líǹkì mi",
+    "plusNote": "Ṣé o fẹ́ bá Thera sọ̀rọ̀ sí i? Thera Plus kò pọndandan: tó ìdáhùn 1,000 lójúmọ́ fún £4.99 lóṣù.",
+    "plusLink": "Wo Thera Plus",
+    "sessions": "Sísan owó fún ìpàdé pẹ̀lú onímọ̀-ìtọ́jú máa ń wáyé lórí ojú ìwé ìforúkọsílẹ̀ ìpàdé wọn."
   }
 }

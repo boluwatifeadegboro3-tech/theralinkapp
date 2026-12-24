@@ -4,9 +4,9 @@
     "backToDashboard": "儀表盤"
   },
   "libraryPage": {
-    "pageTitle": "資料庫 · Theralink",
+    "pageTitle": "知識庫 · Theralink",
     "pageDescription": "隨時可讀的文章和更長的課程。沒有課程壓力，點選當下能幫到你的內容即可。",
-    "heading": "資料庫",
+    "heading": "知識庫",
     "backAriaLabel": "返回",
     "description": "一個可以隨時回來的地方，而不是一份教學大綱。這裡的內容不需要「完成」，點選當下能幫到你的內容即可。",
     "programsTitle": "課程",
@@ -380,7 +380,7 @@
         },
         "thoughtChallenger": {
           "name": "思維挑戰器",
-          "description": "透過審視想法背後的證據，打破思維迴圈"
+          "description": "透過審視想法背後的證據，打破思維循環"
         }
       },
       "stress": {
@@ -428,7 +428,7 @@
         },
         "ruminationTimer": {
           "name": "反芻思維計時器",
-          "description": "將迴圈往復的情緒化想法限制在一段固定時間內"
+          "description": "將循環往復的情緒化想法限制在一段固定時間內"
         }
       },
       "social": {
@@ -452,7 +452,7 @@
         },
         "ruminationTimer": {
           "name": "反芻思維計時器",
-          "description": "防止思維迴圈打斷你的專注力"
+          "description": "防止思維循環打斷你的專注力"
         },
         "worryTime": {
           "name": "焦慮時段規劃器",

@@ -208,8 +208,8 @@
     "startBreathingAria": "شروع بازنشانی تنفس: ۶۰ ثانیه تنفس ریتمیک",
     "breathingResetTitle": "بازنشانی تنفس",
     "breathingResetDesc": "۶۰ ثانیه تنفس ریتمیک",
-    "startGroundingAria": "شروع زمین‌گیری ۵-۴-۳-۲-۱: تمرین آگاهی حسی",
-    "groundingTitle": "زمین‌گیری ۵-۴-۳-۲-۱",
+    "startGroundingAria": "شروع اتصال به زمین ۵-۴-۳-۲-۱: تمرین آگاهی حسی",
+    "groundingTitle": "اتصال به زمین ۵-۴-۳-۲-۱",
     "groundingDesc": "تمرین آگاهی حسی",
     "startBodyScanAria": "شروع اسکن سریع بدن: رها کردن تنش در ۴۵ ثانیه",
     "bodyScanTitle": "اسکن سریع بدن",
@@ -352,7 +352,7 @@
   },
   "situationProtocols": {
     "panic": {
-      "name": "پروتکل زمین‌گیری",
+      "name": "پروتکل اتصال به زمین",
       "stages": [
         {
           "title": "آهسته کردن بدن",

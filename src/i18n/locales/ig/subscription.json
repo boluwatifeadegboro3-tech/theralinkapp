@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium Kwa Afọ"
   },
   "features": {
-    "basicCheckins": "Ntinye aka Thera 3 kwa ụbọchị",
     "basicGrounding": "Akụrụngwa idozi onwe & iku ume bụ isi",
     "breathPacing": "Mmega ahụ nhazi iku ume",
     "readOnlyContent": "Ọbá akwụkwọ akụrụngwa ahụike uche",
@@ -18,12 +17,10 @@
     "contextAware": "Nzaghachi mata ọnọdụ nke na-amụta site na gị",
     "nightMode": "Nkwado abalị. ọ na-anọ mgbe ọ siri ike karịa",
     "humanCoaching": "Ohere ịnweta onye nkuzi mmadụ n'onwe ya",
-    "prioritySupport": "Nkwado kacha mkpa & ohere mbụ iji nweta ihe ọhụrụ",
     "fourMonthsFree": "Ọnwa anọ n'efu. ọnụ ahịa kacha mma"
   },
   "upgrade": {
     "title": "Gbagoo na Premium",
-    "subtitle": "Mepee akpa akụrụngwa ahụike uche gị zuru oke",
     "monthly": "Kwa ọnwa",
     "yearly": "Kwa afọ",
     "save": "Chekwaa {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Erutela Oke Ojiji",
-    "aiMessages": "Ejiriwo m ntinye aka Thera gị maka taa",
     "spiral": "Erutela oke Spiral Interruption gị kwa ụbọchị",
     "calmNow": "Erutela oke Calm-Now gị kwa ụbọchị",
     "upgradePrompt": "Gbagoo iji nweta ohere na-enweghị oke"
@@ -76,7 +72,7 @@
         "benefit": "Usoro ịdajụ gbadoro ụkwụ na gị na-enweghị oke"
       },
       "aiChat": {
-        "title": "Ntinye Aka AI",
+        "title": "Nnyocha AI",
         "benefit": "Mkparịta ụka na-enweghị oke na onye enyi gị AI"
       }
     },
@@ -138,5 +134,26 @@
     },
     "backToDashboard": "Laghachi na dashboard",
     "heading": "Ndebanye Aha"
+  },
+  "free": {
+    "back": "Laghachi",
+    "yourPlan": "Atụmatụ ịkwụ ụgwọ gị",
+    "shareText": "Theralink na-enyere m aka ilekọta ahụike uche m. Ọ bụ n'efu.",
+    "copied": "E depụtagharịala njikọ",
+    "theraDaily": "Thera, ruo azịza 100 n'ụbọchị",
+    "moments": "Oge (Moments) niile na Akpa Akụrụngwa",
+    "checkins": "Nnyocha kwa ụbọchị na Ọganihu",
+    "library": "Ọba Akwụkwọ na ihe ọmụmụ",
+    "therapist": "Ijikọ na onye nduzi nke gị",
+    "title": "Theralink bụ n'efu",
+    "subtitle": "Ihe niile dị n'okpuru bụ nke gị, na-akwụghị ụgwọ ọ bụla.",
+    "planDetails": "Nkọwa atụmatụ ịkwụ ụgwọ",
+    "included": "Ihe so na ya",
+    "shareTitle": "Kekọrịta Theralink",
+    "shareBody": "Ị maara onye o nwere ike inyere aka? Zigara ya njikọ gị.",
+    "shareButton": "Kekọrịta njikọ m",
+    "plusNote": "Ị chọrọ ịgwakwu Thera okwu? Thera Plus abụghị iwu: ruo azịza 1,000 n'ụbọchị maka £4.99 kwa ọnwa.",
+    "plusLink": "Hụ Thera Plus",
+    "sessions": "Ịkwụ ụgwọ maka nnọkọ gị na onye nduzi na-eme na peeji ntinye oge ya."
   }
 }

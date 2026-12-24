@@ -55,7 +55,6 @@
   },
   "suggestions": {
     "title": "Topik yang Disarankan",
-    "anxiety": "Saya merasa cemas tentang situasi mendatang",
     "moodPatterns": "Bantu saya memahami pola suasana hati saya",
     "groundingTechniques": "Apa saja teknik dasar?",
     "stressManagement": "Bagaimana cara mengelola stres dengan lebih baik?",
@@ -291,7 +290,6 @@
     },
     "newChatLabel": "Obrolan baru",
     "historyLabel": "Riwayat",
-    "notCrisisNote": "Thera bukan layanan krisis.",
     "getHelpLink": "Dapatkan bantuan sekarang",
     "pausedMoment": "Posisi Anda di {{title}} tersimpan",
     "backToMoment": "Kembali",
@@ -342,5 +340,13 @@
     "onBody": "Sekarang Anda bisa mendapat hingga 1.000 balasan Thera per hari. Mungkin perlu satu menit untuk mulai. Lihat paket Anda di Pengaturan.",
     "cancelledTitle": "Tidak ada pembayaran yang diambil",
     "cancelledBody": "Anda bisa mendapatkan Thera Plus kapan saja dari Pengaturan."
+  },
+  "chatConcept": {
+    "welcome": "Hai, saya Thera.",
+    "introductionShort": "Saya di sini untuk mendengarkan dan membantu apa pun yang ada di pikiran Anda.",
+    "urgentTitle": "Butuh dukungan segera?",
+    "urgentDescription": "Jika Anda sedang dalam krisis atau merasa tidak aman, segera cari bantuan.",
+    "getHelp": "Dapatkan Bantuan Sekarang",
+    "placeholder": "Ceritakan apa yang ada di pikiran Anda..."
   }
 }

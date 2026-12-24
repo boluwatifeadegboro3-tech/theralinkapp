@@ -138,7 +138,6 @@
     "dashboardBody": "查看活跃客户和即将到来的会话。",
     "clientTitle": "客户工作区",
     "clientBody": "选择任何客户查看概览。",
-    "activityTitle": "会间跟踪",
     "activityBody": "活动标签显示签到和指标。",
     "prepTitle": "会话准备和笔记",
     "prepBody": "生成AI准备摘要。",
@@ -259,7 +258,6 @@
     "circles": "加入有主持引导的小组活动，与面临相似挑战的人交流。在安全的空间里分享经历、互相学习。",
     "assessments": "基于循证的问卷（PHQ-9、GAD-7、WHO-5），用于长期衡量抑郁、焦虑和身心健康状况。",
     "skillPractice": "呼吸技巧和着地练习等简短练习。持续练习能帮你建立心理健康工具箱。",
-    "trends": "See how your mood and stress change over time. Patterns help you understand what affects your well-being.",
     "focusAreas": "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins.",
     "dailyQuote": "根据你正在面对的问题，为你定制的激励内容。",
     "favorites": "快速访问你收藏的技能、模块或工具。",
@@ -268,7 +266,6 @@
     "continueTrack": "从你上次停下的地方，继续当前的学习路径。",
     "referral": "与朋友分享你的推荐码，你们都能获得免费的高级会员天数。",
     "therapistConnection": "在自助之旅之外，与持证治疗师建立联系，获得专业指导。",
-    "therapistAssignments": "Tasks and exercises assigned by your therapist for between-session practice.",
     "therapistChat": "安全地向已连接的治疗师发送消息。",
     "spiral": "即时危机支持工具，在7分钟内引导你完成呼吸、思维安顿和着地练习。",
     "insights": "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
@@ -2187,8 +2184,6 @@
     "fewDaysSince": "已经有几天了，没关系，很高兴你回来了。",
     "moodLow": "今天听起来很沉重，请对自己温柔一些。",
     "moodMidLow": "今天有点摇摆不定，我们会把事情放小一点。",
-    "moodMid": "今天是平稳的一天。",
-    "moodHigh": "今天轻松一些，值得留意。",
     "goodMorning": "早上好",
     "goodAfternoon": "下午好",
     "goodEvening": "晚上好",
@@ -2690,7 +2685,6 @@
     },
     "scoreCard": {
       "title": "幸福感评分",
-      "notEnoughData": "此区间内的签到还不够，无法显示评分——至少需要3次包含心情、睡眠、压力或精力评分的签到。",
       "vsPrevious": "与上一个{{range}}相比",
       "description": "一个 0–100 的读数，反映你对自己的感受、压力、睡眠、日常生活和应对的评分，取此时间范围内的平均值。"
     },
@@ -3441,7 +3435,6 @@
       "add": "添加"
     },
     "day2": {
-      "instructions": "练习 4-7-8 呼吸法：吸气 4 秒，屏息 7 秒，呼气 8 秒，完成 4 个循环。",
       "startBreathing": "开始呼吸练习",
       "continue": "继续",
       "completedCycles": "✓ 太棒了，您已完成全部 4 个循环！"
@@ -3943,5 +3936,14 @@
     "tapToGoOn": "点选一个答案继续",
     "previous": "上一步",
     "skip": "跳过这题"
+  },
+  "invitationLink": {
+    "many": "有 {{count}} 份治疗师邀请等你处理",
+    "one": "{{name}}邀请你建立连接",
+    "oneNoName": "一位治疗师邀请你建立连接",
+    "review": "查看"
+  },
+  "journalNewEntry": {
+    "pageTitle": "新建日记"
   }
 }

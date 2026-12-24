@@ -38,7 +38,6 @@
   },
   "suggestions": {
     "title": "추천 주제",
-    "anxiety": "다가오는 상황 때문에 불안해요",
     "moodPatterns": "내 기분 패턴을 이해하도록 도와주세요",
     "groundingTechniques": "어떤 안정화 기법이 있나요?",
     "stressManagement": "스트레스를 더 잘 관리하려면 어떻게 해야 하나요?",
@@ -291,7 +290,6 @@
     },
     "newChatLabel": "새 채팅",
     "historyLabel": "기록",
-    "notCrisisNote": "Thera는 위기 대응 서비스가 아닙니다.",
     "getHelpLink": "지금 도움 받기",
     "pausedMoment": "{{title}}의 진행 위치가 저장되었어요",
     "backToMoment": "돌아가기",
@@ -342,5 +340,13 @@
     "onBody": "이제 하루 최대 1,000개의 Thera 답변을 받을 수 있어요. 적용까지 1분 정도 걸릴 수 있어요. 플랜은 설정에서 확인하세요.",
     "cancelledTitle": "결제되지 않았어요",
     "cancelledBody": "Thera Plus는 설정에서 언제든 시작할 수 있어요."
+  },
+  "chatConcept": {
+    "welcome": "안녕하세요, 저는 Thera예요.",
+    "introductionShort": "마음에 있는 이야기라면 무엇이든 듣고 도와드릴게요.",
+    "urgentTitle": "긴급한 도움이 필요한가요?",
+    "urgentDescription": "위기 상황이거나 안전하지 않다고 느낀다면, 즉시 도움을 요청하세요.",
+    "getHelp": "지금 도움 받기",
+    "placeholder": "마음에 있는 이야기를 나눠 주세요..."
   }
 }

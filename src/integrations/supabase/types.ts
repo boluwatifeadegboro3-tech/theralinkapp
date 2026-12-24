@@ -8678,6 +8678,7 @@ export type Database = {
         }
         Returns: Json
       }
+      crisis_words: { Args: { p_sentence: string }; Returns: string }
       current_user_moderation_state: {
         Args: Record<PropertyKey, never>
         Returns: {

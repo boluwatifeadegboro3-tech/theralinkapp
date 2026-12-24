@@ -28,7 +28,6 @@
     "resume": "Συνέχεια",
     "complete": "Ολοκλήρωση",
     "skip": "Παράλειψη",
-    "instructions": "Οδηγίες Βήμα προς Βήμα",
     "listenAloud": "Ακούστε με Φωνή",
     "stopAudio": "Διακοπή Ήχου",
     "beginPractice": "Είμαι Έτοιμος/η. Ξεκινήστε την Εξάσκηση",
@@ -61,7 +60,7 @@
   },
   "categories": {
     "breathing": "Αναπνοή",
-    "grounding": "Γειωματισμός",
+    "grounding": "Γείωση",
     "mindfulness": "Ενσυνειδητότητα",
     "relaxation": "Χαλάρωση",
     "cognitive": "Γνωστικές",
@@ -88,7 +87,7 @@
     "categories": {
       "all": "Όλες",
       "breathing": "Αναπνοή",
-      "grounding": "Γειωματισμός",
+      "grounding": "Γείωση",
       "cognitive": "Σκέψη",
       "behavioral": "Δράση",
       "emotional": "Συναισθήματα",

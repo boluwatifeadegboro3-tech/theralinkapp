@@ -873,7 +873,9 @@
       "headingEmphasis": "يشغل بالك؟",
       "subtitle": "اختر شيئاً واحداً على الأقل يبدو صحيحاً الآن. هذا يشكّل تركيزك اليومي، ويمكنك تغييره في أي وقت.",
       "customPlaceholder": "أضف خيارك الخاص…",
-      "addButton": "إضافة"
+      "addButton": "إضافة",
+      "detailLabel": "المزيد قليلًا عن «{{label}}» (اختياري)",
+      "detailPlaceholder": "ما الذي يحدث، ومتى يظهر عادةً"
     }
   },
   "notFound": {
@@ -1079,7 +1081,8 @@
     "searchOpen": "بحث",
     "searchClear": "مسح",
     "searchLabel": "البحث في الأدوات والموارد",
-    "searchPlaceholder": "ابحث عن موارد أو أدوات أو أي شيء..."
+    "searchPlaceholder": "ابحث عن موارد أو أدوات أو أي شيء...",
+    "searchSubmit": "بحث"
   },
   "installPrompt": {
     "inlineTitle": "ثبّت التطبيق على هاتفك",
@@ -1457,5 +1460,6 @@
   "journalNewEntry": {
     "pageTitle": "إدخال يوميات جديد"
   },
-  "skipToContent": "الانتقال إلى المحتوى الرئيسي"
+  "skipToContent": "الانتقال إلى المحتوى الرئيسي",
+  "continue": "المتابعة إلى لوحة التحكم"
 }

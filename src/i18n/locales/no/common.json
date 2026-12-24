@@ -319,7 +319,8 @@
     "searchOpen": "Søk",
     "searchClear": "Tøm",
     "searchLabel": "Søk i verktøy og ressurser",
-    "searchPlaceholder": "Søk etter ressurser, verktøy eller hva som helst..."
+    "searchPlaceholder": "Søk etter ressurser, verktøy eller hva som helst...",
+    "searchSubmit": "Søk"
   },
   "installPrompt": {
     "inlineTitle": "Installer appen på telefonen din",
@@ -895,7 +896,9 @@
       "headingEmphasis": "på sinnet ditt?",
       "subtitle": "Velg minst én ting som føles sant akkurat nå. Dette former ditt daglige fokus, og du kan endre det når som helst.",
       "customPlaceholder": "Legg til din egen…",
-      "addButton": "Legg til"
+      "addButton": "Legg til",
+      "detailLabel": "Litt mer om «{{label}}» (valgfritt)",
+      "detailPlaceholder": "Hva som skjer, og når det pleier å vise seg"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Nytt dagbokinnlegg"
   },
-  "skipToContent": "Hopp til hovedinnholdet"
+  "skipToContent": "Hopp til hovedinnholdet",
+  "continue": "Fortsett til oversikten"
 }

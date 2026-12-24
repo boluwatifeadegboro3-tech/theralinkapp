@@ -38,7 +38,6 @@
   },
   "suggestions": {
     "title": "建议的主题",
-    "anxiety": "我对即将到来的情况感到焦虑",
     "moodPatterns": "帮我了解我的情绪模式",
     "groundingTechniques": "有哪些接地气的方法？",
     "stressManagement": "我如何更好地管理压力？",
@@ -291,7 +290,6 @@
     },
     "newChatLabel": "新对话",
     "historyLabel": "历史",
-    "notCrisisNote": "Thera 不是危机服务。",
     "getHelpLink": "立即获取帮助",
     "pausedMoment": "你在 {{title}} 中的进度已保存",
     "backToMoment": "返回",
@@ -342,5 +340,13 @@
     "onBody": "现在你每天最多可获得 Thera 的 1,000 条回复。生效可能需要一分钟。可在“设置”中查看你的套餐。",
     "cancelledTitle": "未收取任何款项",
     "cancelledBody": "你可以随时在“设置”中获取 Thera Plus。"
+  },
+  "chatConcept": {
+    "welcome": "你好，我是Thera。",
+    "introductionShort": "我在这里倾听，无论你心里想着什么，都可以帮你。",
+    "urgentTitle": "需要紧急支持？",
+    "urgentDescription": "如果你正处于危机中或感到不安全，请立即寻求帮助。",
+    "getHelp": "立即获取帮助",
+    "placeholder": "说说你心里在想什么…"
   }
 }

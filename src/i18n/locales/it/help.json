@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Tecniche di Grounding",
-    "subtitle": "Prova queste semplici tecniche per aiutare a calmare il tuo sistema nervoso in questo momento.",
     "tip1": "Respira lentamente: inspira 4 secondi, espira 6 secondi (ripeti 5 volte).",
     "tip2": "Nomi 5 cose che vedi, 4 che senti, 3 che ascolti.",
     "tip3": "Spostati in un posto più sicuro e luminoso, se possibile.",
@@ -90,5 +89,17 @@
     "titleNamed": "Supporto da {{org}}",
     "line": "Linea di assistenza per i dipendenti",
     "contact": "Referente per il benessere"
+  },
+  "safetyPlan": {
+    "makeTitle": "Crea un piano di sicurezza",
+    "makeBody": "Meglio farlo in una giornata più tranquilla. Poi sarà qui ogni volta che ti serve.",
+    "helps": "Cosa mi aiuta",
+    "around": "Persone e luoghi in cui stare",
+    "safer": "Rendere più sicuro il mio spazio",
+    "reasons": "Ciò che conta per me",
+    "title": "Il mio piano di sicurezza",
+    "edit": "Modifica",
+    "people": "Persone che posso chiamare",
+    "call": "Chiama {{name}}"
   }
 }

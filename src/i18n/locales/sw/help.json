@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Mbinu za Kutuliza",
-    "subtitle": "Jaribu mbinu hizi rahisi kukusaidia kutuliza mfumo wako wa neva hivi sasa.",
     "tip1": "Pumua kwa polepole: vuta pumzi kwa sekunde 4, toa pumzi kwa sekunde 6 (rudia mara 5).",
     "tip2": "Taja vitu 5 unavyoviona, 4 unavyohisi, 3 unavyosikia.",
     "tip3": "Hamia mahali salama zaidi, penye mwanga zaidi ikiwezekana.",
@@ -89,5 +88,17 @@
     "titleNamed": "Msaada kutoka {{org}}",
     "line": "Laini ya msaada kwa wafanyakazi",
     "contact": "Mhusika wa ustawi"
+  },
+  "safetyPlan": {
+    "makeTitle": "Tengeneza mpango wa kukabiliana na dharura",
+    "makeBody": "Ni bora kuutengeneza siku tulivu zaidi. Kisha utakuwa hapa wakati wowote utakapouhitaji.",
+    "helps": "Kinachonisaidia",
+    "around": "Watu na mahali pa kuwa karibu napo",
+    "safer": "Kufanya mazingira yangu kuwa salama zaidi",
+    "reasons": "Kilicho muhimu kwangu",
+    "title": "Mpango wangu wa kukabiliana na dharura",
+    "edit": "Hariri",
+    "people": "Watu ninaoweza kuwapigia simu",
+    "call": "Mpigie {{name}}"
   }
 }

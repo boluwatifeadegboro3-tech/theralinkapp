@@ -3,6 +3,8 @@ import { Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { supabase } from '@/integrations/supabase/client';
+import { useSay } from '@/i18n/plain';
+import { narratorSpeaks } from '@/lib/narrator';
 
 const SPEEDS = [0.8, 1, 1.2] as const;
 const fmt = (s: number) => {
@@ -14,9 +16,11 @@ const fmt = (s: number) => {
 /**
  * Plays a guide in a calm, natural narrator voice. Audio is made once on the
  * server and reused. If the narrator is unavailable, falls back to the
- * device's own read-aloud voice.
+ * device's own read-aloud voice. `language` is the language of `text`, which
+ * is not always the app's: the Library is written in English.
  */
-export function ListenToGuide({ guideId, text, compact = false, autoPlay = false, onStart, onEnded }: { guideId: string; text: string; compact?: boolean; autoPlay?: boolean; onStart?: () => void; onEnded?: () => void }) {
+export function ListenToGuide({ guideId, text, compact = false, autoPlay = false, language = 'en', onStart, onEnded }: { guideId: string; text: string; language?: string; compact?: boolean; autoPlay?: boolean; onStart?: () => void; onEnded?: () => void }) {
+  const say = useSay();
   const endedRef = useRef(onEnded);
   useLayoutEffect(() => { endedRef.current = onEnded; }, [onEnded]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -32,21 +36,31 @@ export function ListenToGuide({ guideId, text, compact = false, autoPlay = false
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
   }, [guideId]);
 
-  const deviceSpeak = () => {
-    if (!('speechSynthesis' in window)) { setNote("Listening isn't available on this device."); setStatus('idle'); return; }
+  const deviceSpeak = (narratorResting = true) => {
+    if (!('speechSynthesis' in window)) { setNote(say("Listening isn't available on this device.")); setStatus('idle'); return; }
+    // A device with voices, but none for this language, would read it as nonsense.
+    const base = language.split('-')[0].toLowerCase();
+    const voices = window.speechSynthesis.getVoices?.() ?? [];
+    if (base !== 'en' && voices.length && !voices.some((voice) => voice.lang.toLowerCase().split(/[-_]/)[0] === base)) {
+      setNote(say("Listening isn't available in this language yet."));
+      setStatus('idle');
+      return;
+    }
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
+    u.lang = language;
     u.rate = 0.92;
     u.onend = () => { setPlaying(false); endedRef.current?.(); };
     window.speechSynthesis.speak(u);
     setStatus('device');
     setPlaying(true);
-    setNote('The narrator is resting, so your device is reading this instead.');
+    setNote(narratorResting ? say('The narrator is resting, so your device is reading this instead.') : null);
   };
 
   const start = async () => {
     onStart?.();
     setNote(null);
+    if (!narratorSpeaks(language)) { deviceSpeak(false); return; }
     setStatus('loading');
     try {
       const { data, error } = await supabase.functions.invoke('guide-narration', { body: { guideId, text } });
@@ -90,35 +104,35 @@ export function ListenToGuide({ guideId, text, compact = false, autoPlay = false
   };
 
   return (
-    <div className={compact ? 'mt-3' : 'mt-5 rounded-2xl border border-card-border bg-card p-3'} role="group" aria-label="Listen to this guide">
+    <div className={compact ? 'mt-3' : 'mt-5 rounded-2xl border border-card-border bg-card p-3'} role="group" aria-label={say('Listen to this guide')}>
       <div className="flex items-center gap-2">
         {status === 'loading' ? (
-          <Button variant="outline" size="sm" className="rounded-full gap-1.5" aria-label="Pause" onClick={() => undefined}>
-            <Pause className="h-4 w-4" aria-hidden="true" /> Pause
+          <Button variant="outline" size="sm" className="rounded-full gap-1.5" aria-label={say('Pause')} onClick={() => undefined}>
+            <Pause className="h-4 w-4" aria-hidden="true" /> {say('Pause')}
           </Button>
         ) : (
-          <Button variant="outline" size="sm" className="rounded-full gap-1.5" onClick={toggle} aria-label={playing ? 'Pause' : status === 'idle' ? 'Listen' : 'Play'}>
+          <Button variant="outline" size="sm" className="rounded-full gap-1.5" onClick={toggle} aria-label={playing ? say('Pause') : status === 'idle' ? say('Listen') : say('Play')}>
             {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-            {playing ? 'Pause' : status === 'idle' ? 'Listen' : 'Play'}
+            {playing ? say('Pause') : status === 'idle' ? say('Listen') : say('Play')}
           </Button>
         )}
         {status === 'ready' && (
           <>
-            <Button variant="ghost" size="sm" className="rounded-full" aria-label="Back 15 seconds"
+            <Button variant="ghost" size="sm" className="rounded-full" aria-label={say('Back 15 seconds')}
               onClick={() => { const a = audioRef.current; if (a) a.currentTime = Math.max(0, a.currentTime - 15); }}>
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
             </Button>
-            <Button variant="ghost" size="sm" className="rounded-full tabular-nums" onClick={changeSpeed} aria-label={`Speed ${speed}x`}>
+            <Button variant="ghost" size="sm" className="rounded-full tabular-nums" onClick={changeSpeed} aria-label={say('Speed {{speed}}x', { speed })}>
               {speed}x
             </Button>
           </>
         )}
-        {status === 'idle' && !compact && <span className="text-xs text-muted-foreground">Narrated in a calm voice</span>}
+        {status === 'idle' && !compact && <span className="text-xs text-muted-foreground">{say('Narrated in a calm voice')}</span>}
       </div>
       {status === 'ready' && (
         <div className="mt-3 flex items-center gap-3 px-1">
           <span className="text-xs tabular-nums text-muted-foreground">{fmt(time)}</span>
-          <Slider aria-label="Position" value={[time]} max={duration || 1} step={1} className="flex-1"
+          <Slider aria-label={say('Position')} value={[time]} max={duration || 1} step={1} className="flex-1"
             onValueChange={([v]) => { if (audioRef.current) audioRef.current.currentTime = v; setTime(v); }} />
           <span className="text-xs tabular-nums text-muted-foreground">{fmt(duration)}</span>
         </div>

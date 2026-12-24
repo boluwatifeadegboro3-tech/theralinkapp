@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
@@ -10,6 +11,7 @@ import { Button } from '@/components/ui/button';
 
 /** One calm line offering to pick up an exercise left part-way through. */
 export function ResumeActivityCard() {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const reduceMotion = useReducedMotion();
   const [a, setA] = useState<ActiveActivity | null>(() => getActiveActivity());
@@ -50,7 +52,7 @@ export function ResumeActivityCard() {
         type="button"
         variant="ghost"
         size="icon"
-        aria-label="Dismiss"
+        aria-label={say('Dismiss')}
         onClick={() => clearActiveActivity()}
         className="h-8 w-8 shrink-0"
       >

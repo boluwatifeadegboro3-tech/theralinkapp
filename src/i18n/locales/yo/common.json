@@ -40,7 +40,7 @@
     "exercises": "Àpótí ohun èlò",
     "myTherapist": "Onímọ̀-ìtọ́jú mi",
     "myProgramme": "Ètò ìtọ́sọ́nà mi",
-    "library": "Ibi Ìkówèéjáde",
+    "library": "Ilé Ìkàwé",
     "focusAreas": "Àwọn agbègbè ìdojúkọ",
     "settings": "Ìṣètò",
     "group": {
@@ -319,7 +319,8 @@
     "searchOpen": "Ṣàwárí",
     "searchClear": "Pa á rẹ́",
     "searchLabel": "Wá ohun èlò àti ohun ìrànwọ́",
-    "searchPlaceholder": "Wá ohun ìrànwọ́, ohun èlò, tàbí ohunkóhun..."
+    "searchPlaceholder": "Wá ohun ìrànwọ́, ohun èlò, tàbí ohunkóhun...",
+    "searchSubmit": "Wá"
   },
   "installPrompt": {
     "inlineTitle": "Gbé ẹ̀rọ náà sí fóònù rẹ",
@@ -842,7 +843,7 @@
       "question": "Kí ló mú ọ wá sí Theralink?",
       "anxiety": "Àníyàn & ìbẹ̀rù",
       "stress": "Másùnmáwo & àárẹ̀ agbára",
-      "depression": "Ìmọ̀lára rírẹlẹ̀ tàbí ìsoríkọ́",
+      "depression": "Ìmọ̀lára ìrẹ̀wẹ̀sì tàbí ìsoríkọ́",
       "relationships": "Àwọn ìṣòro ìbáṣepọ̀",
       "self_worth": "Iyì ara ẹni & ìgbẹ́kẹ̀lé",
       "trauma": "Ìpalára ọkàn & àwọn ìṣẹ̀lẹ̀ tẹ́lẹ̀",
@@ -895,7 +896,9 @@
       "headingEmphasis": "lọ́kàn rẹ?",
       "subtitle": "Yan ohun kan ó kéré tán tí ó dàbí òótọ́ báyìí. Èyí ń ṣe àwòṣe àfojúsùn ojoojúmọ́ rẹ, o sì lè yí i padà nígbàkigbà.",
       "customPlaceholder": "Fi tìrẹ kún…",
-      "addButton": "Fi Kún"
+      "addButton": "Fi Kún",
+      "detailLabel": "Díẹ̀ sí i nípa “{{label}}” (kò pọndandan)",
+      "detailPlaceholder": "Ohun tó ń ṣẹlẹ̀, àti ìgbà tó sábà máa ń yọjú"
     }
   },
   "notFound": {
@@ -969,7 +972,7 @@
       "secondaryAction": "Ìtọ́nisọ́nà Ìmúpadàbọ̀sípò Àárẹ̀ Agbára"
     },
     "sad": {
-      "feeling": "Ìbànújẹ́ Tàbí Rírẹlẹ̀",
+      "feeling": "Ìbànújẹ́ Tàbí Ìrẹ̀wẹ̀sì",
       "primaryAction": "Bá Thera Sọ̀rọ̀",
       "secondaryAction": "Ìtọ́nisọ́nà Ìmọ̀lára & Ìsoríkọ́"
     },
@@ -1158,7 +1161,7 @@
     "crisisBody": "Bí ó bá ṣeé ṣe pé o kò wà láìléwu, àwọn ènìyàn gidi lè ṣèrànwọ́ báyìí, nígbàkígbà.",
     "getHelp": "Gba ìrànlọ́wọ́ báyìí",
     "talkThera": "Sọ Ọ̀rọ̀ Nípa Rẹ̀ Pẹ̀lú Thera",
-    "kindRead": "Ibi Ìkówèéjáde",
+    "kindRead": "Ilé Ìkàwé",
     "start": "Bẹ̀rẹ̀",
     "metaTitle": "Ṣàwárí | Theralink",
     "metaDescription": "Wá ìrànlọ́wọ́ tó yẹ fún ohun tí o ń là kọjá.",
@@ -1226,7 +1229,7 @@
     "theraDaily": "Thera, ìdáhùn tó tó 100 lójúmọ́",
     "moments": "Gbogbo Àsìkò àti Àpótí ohun èlò",
     "checkins": "Ìyẹ̀wò-ìpò ojoojúmọ́ àti Ìtẹ̀síwájú",
-    "library": "Ibi Ìkówèéjáde àti àwọn ẹ̀kọ́",
+    "library": "Ilé Ìkàwé àti àwọn ẹ̀kọ́",
     "therapist": "Sísopọ̀ mọ́ onímọ̀-ìtọ́jú tìrẹ",
     "title": "Ọ̀fẹ́ ni Theralink",
     "subtitle": "Gbogbo ohun tó wà nísàlẹ̀ jẹ́ tìrẹ, láìsan owó.",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Àkọsílẹ̀ tuntun nínú ìwé-àkọsílẹ̀"
   },
-  "skipToContent": "Lọ sí àkóónú pàtàkì"
+  "skipToContent": "Lọ sí àkóónú pàtàkì",
+  "continue": "Tẹ̀síwájú sí Dáṣíbodù"
 }

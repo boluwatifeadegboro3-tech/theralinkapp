@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Erdungstechniken",
-    "subtitle": "Probieren Sie diese einfachen Techniken aus, um Ihr Nervensystem sofort zu beruhigen.",
     "tip1": "Atmen Sie langsam: 4 Sekunden einatmen, 6 Sekunden ausatmen (5 Mal wiederholen).",
     "tip2": "Nennen Sie 5 Dinge, die Sie sehen, 4, die Sie fühlen, 3, die Sie hören.",
     "tip3": "Bewegen Sie sich, wenn möglich, an einen sichereren, helleren Ort.",
@@ -90,5 +89,17 @@
     "titleNamed": "Unterstützung von {{org}}",
     "line": "Mitarbeiterberatung",
     "contact": "Ansprechperson für Wohlbefinden"
+  },
+  "safetyPlan": {
+    "makeTitle": "Erstelle einen Krisen-Bewältigungsplan",
+    "makeBody": "Am besten an einem ruhigeren Tag. Dann ist er hier, wann immer du ihn brauchst.",
+    "helps": "Was mir hilft",
+    "around": "Menschen und Orte, die mir guttun",
+    "safer": "Meine Umgebung sicherer machen",
+    "reasons": "Was mir wichtig ist",
+    "title": "Mein Krisen-Bewältigungsplan",
+    "edit": "Bearbeiten",
+    "people": "Menschen, die ich anrufen kann",
+    "call": "{{name}} anrufen"
   }
 }

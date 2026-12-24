@@ -869,7 +869,9 @@
       "headingEmphasis": "di pikiran Anda?",
       "subtitle": "Pilih setidaknya satu hal yang terasa benar saat ini. Ini akan membentuk fokus harian Anda, dan Anda dapat mengubahnya kapan saja.",
       "customPlaceholder": "Tambahkan pilihan Anda sendiri…",
-      "addButton": "Tambah"
+      "addButton": "Tambah",
+      "detailLabel": "Sedikit lebih banyak tentang “{{label}}” (opsional)",
+      "detailPlaceholder": "Apa yang terjadi, dan kapan biasanya muncul"
     }
   },
   "notFound": {
@@ -1071,7 +1073,8 @@
     "searchOpen": "Cari",
     "searchClear": "Hapus",
     "searchLabel": "Cari alat dan sumber bacaan",
-    "searchPlaceholder": "Cari sumber bacaan, alat, atau apa saja..."
+    "searchPlaceholder": "Cari sumber bacaan, alat, atau apa saja...",
+    "searchSubmit": "Cari"
   },
   "installPrompt": {
     "inlineTitle": "Pasang aplikasi di ponsel Anda",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Entri jurnal baru"
   },
-  "skipToContent": "Lewati ke konten utama"
+  "skipToContent": "Lewati ke konten utama",
+  "continue": "Lanjutkan ke Dasbor"
 }

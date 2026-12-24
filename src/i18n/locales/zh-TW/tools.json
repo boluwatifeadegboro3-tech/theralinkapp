@@ -412,10 +412,10 @@
       "psychoeducation": {
         "label": "心理教育",
         "subtitle": "瞭解你的身心",
-        "info": "透過視覺化講解幫助你理解焦慮迴圈、認知扭曲、壓力反應、依戀型別和耐受視窗。",
+        "info": "透過視覺化講解幫助你理解焦慮循環、認知扭曲、壓力反應、依戀型別和耐受視窗。",
         "tools": {
           "anxiety-cycle": {
-            "title": "焦慮迴圈",
+            "title": "焦慮循環",
             "description": "逃避恐懼如何讓焦慮持續",
             "time": "3分鐘"
           },
@@ -714,7 +714,7 @@
           },
           "thought-loop-break": {
             "time": "3 分鐘",
-            "title": "打破思緒迴圈",
+            "title": "打破思緒循環",
             "description": "跳出想太多，回到你的一天"
           },
           "self-doubt-steady": {
@@ -1275,8 +1275,8 @@
     }
   },
   "anxietyCycle": {
-    "title": "焦慮迴圈",
-    "description": "焦慮透過一個迴圈不斷餵養自己。看見迴圈有助於打破它。",
+    "title": "焦慮循環",
+    "description": "焦慮透過一個循環不斷餵養自己。看見循環有助於打破它。",
     "steps": {
       "trigger": {
         "label": "觸發因素",
@@ -1299,16 +1299,16 @@
         "description": "大腦學到：「迴避=安全」。焦慮變得更強"
       }
     },
-    "breakCycle": "打破這個迴圈",
+    "breakCycle": "打破這個循環",
     "tryTool": "嘗試一個工具",
-    "cycleRepeatsNote": "↻ 這個迴圈會隨著時間不斷重複並加劇",
+    "cycleRepeatsNote": "↻ 這個循環會隨著時間不斷重複並加劇",
     "keyTakeawayLabel": "關鍵要點",
-    "keyTakeawayText": "逃避恐懼能帶來短暫的輕鬆，卻讓焦慮持續。逐步面對能打破迴圈。",
+    "keyTakeawayText": "逃避恐懼能帶來短暫的輕鬆，卻讓焦慮持續。逐步面對能打破循環。",
     "tryThoughtChallengerBtn": "試試思維挑戰工具 →",
-    "howToSummary": "點選每個階段，看看發生了什麼，以及迴圈為何持續。",
+    "howToSummary": "點選每個階段，看看發生了什麼，以及循環為何持續。",
     "howToSteps": [
       "點選循環的每個階段，閱讀該階段發生的事。",
-      "留意你通常在迴圈的哪裡被困住。",
+      "留意你通常在循環的哪裡被困住。",
       "使用下方的相關工具，練習中斷這個循環。"
     ]
   },
@@ -1642,7 +1642,7 @@
       "原原本本寫下內在批評者正在說的話。",
       "如果不知道怎麼回應，可以使用引導提示。",
       "寫下那個想法的慈悲、更平衡的版本。",
-      "儲存到你的資料庫，之後可以回來看。"
+      "儲存到你的知識庫，之後可以回來看。"
     ]
   },
   "sessionPrep": {
@@ -2329,7 +2329,6 @@
     "dayOf": "第 {{day}} 天，共 {{total}} 天",
     "cooldown": {
       "dayComplete": "第 {{day}} 天已完成 ✓",
-      "comeBackTomorrow": "明天回來完成第 {{day}} 天。每完成一天後，需等待 24 小時才能解鎖下一天。",
       "backToDashboard": "返回儀表板"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "工具箱",
     "intro": "所有實用的東西都在一處，依你需要的時機分類。",
     "finder": {
-      "heading": "告訴我們你正在經歷什麼",
-      "placeholder": "例如：我總是忍不住想工作的事",
-      "emptyText": "暫時沒有匹配的結果。試著直接描述你的感受，比如不堪重負、憤怒或睡不著。",
       "openLabel": "開始"
     },
     "sectionsAriaLabel": "工具箱分類",
@@ -2417,9 +2413,7 @@
       "skills": "技能"
     },
     "exercisesHeading": "練習",
-    "exercisesIntro": "針對此刻艱難時刻的單次練習。開啟一個、完成它，幾分鐘內就能感受到變化。",
     "skillsHeading": "技能",
-    "skillsIntro": "需要反覆練習的內容，它們不是一次就能掌握的，而是每次回顧都會變得更容易。",
     "mainAriaLabel": "工具箱",
     "skillMeta": "{{duration}} 分鐘 · 可反覆練習",
     "titlePlain": "工具箱",
@@ -2527,5 +2521,8 @@
       "burnout": "工作倦怠"
     },
     "all": "全部"
+  },
+  "guide": {
+    "readMore": "閱讀知識庫指南：{{title}}"
   }
 }

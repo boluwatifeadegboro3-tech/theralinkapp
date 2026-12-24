@@ -869,7 +869,9 @@
       "headingEmphasis": "어떤 생각을 하고 계신가요?",
       "subtitle": "지금 나에게 맞다고 느껴지는 것을 하나 이상 골라보세요. 이 선택은 일일 포커스를 구성하며 언제든 바꿀 수 있어요.",
       "customPlaceholder": "직접 추가하기…",
-      "addButton": "추가"
+      "addButton": "추가",
+      "detailLabel": "“{{label}}”에 대해 조금 더 (선택)",
+      "detailPlaceholder": "어떤 일이 일어나고 있고, 주로 언제 나타나는지"
     }
   },
   "notFound": {
@@ -1071,7 +1073,8 @@
     "searchOpen": "검색",
     "searchClear": "지우기",
     "searchLabel": "도구와 자료 검색",
-    "searchPlaceholder": "자료, 도구 등 무엇이든 검색하세요..."
+    "searchPlaceholder": "자료, 도구 등 무엇이든 검색하세요...",
+    "searchSubmit": "검색"
   },
   "installPrompt": {
     "inlineTitle": "휴대폰에 앱 설치하기",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "새 저널 기록"
   },
-  "skipToContent": "본문으로 건너뛰기"
+  "skipToContent": "본문으로 건너뛰기",
+  "continue": "대시보드로 계속"
 }

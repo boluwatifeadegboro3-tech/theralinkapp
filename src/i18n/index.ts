@@ -12,7 +12,7 @@ const namespaces = [
   'common', 'landing', 'auth', 'dashboard', 'settings', 'tracks', 'circles',
   'skills', 'help', 'therapist', 'admin', 'moderator', 'enterprise',
   'subscription', 'achievements', 'assessments', 'support', 'emergency', 'tools',
-  'moments', 'layout', 'communication', 'findSupport', 'lifeExperiences', 'legal',
+  'moments', 'layout', 'communication', 'findSupport', 'lifeExperiences', 'legal', 'plain',
 ];
 
 // Map of code -> dynamic loader. Keep keys in sync with supportedLanguageCodes.

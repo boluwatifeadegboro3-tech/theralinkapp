@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useSay, withEmphasis } from '@/i18n/plain';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
@@ -87,14 +88,16 @@ const MAX_WRITE = 500;
 export function GuidedStepsMoment({
   momentId,
   route,
-  resumeTitle,
+  resumeTitle: englishTitle,
   toolType,
   headingPlain,
   headingEmphasis,
   safetyNote,
   steps: baseSteps,
 }: GuidedStepsMomentProps) {
-  const { t } = useTranslation('moments');
+  const { t, i18n } = useTranslation('moments');
+  const say = useSay();
+  const resumeTitle = say(englishTitle);
   const momentNavigate = useMomentNavigate();
   const { user } = useAuth();
   // A fresh version of each step on every visit, chosen by what helped last time.
@@ -102,8 +105,21 @@ export function GuidedStepsMoment({
   const { versions, lastHelped, isReturn } = useMomentVersions(momentId, baseSteps, savedVersions);
   useEffect(() => { if (versions && !savedVersions) setSavedVersions(versions); }, [versions, savedVersions, setSavedVersions]);
   const variedSteps = useMemo(
-    () => baseSteps.map((step, i) => ({ ...step, ...(versions ? variantFor(momentId, i, versions[i] ?? 0, step.kind) : undefined) })),
-    [baseSteps, versions, momentId],
+    () => baseSteps.map((step, i) => {
+      const varied: GuidedStep = { ...step, ...(versions ? variantFor(momentId, i, versions[i] ?? 0, step.kind) : undefined) };
+      return {
+        ...varied,
+        label: say(varied.label),
+        body: say(varied.body),
+        placeholder: varied.placeholder && say(varied.placeholder),
+        doneLabel: varied.doneLabel && say(varied.doneLabel),
+        options: varied.options?.map((option) => say(option)),
+        optionTags: varied.optionTags?.map((tag) => say(tag)),
+        // Counted on the English: Japanese, Chinese and Thai have no spaces to count.
+        readingWords: varied.body.split(/\s+/).length,
+      };
+    }),
+    [baseSteps, versions, momentId, say],
   );
   // Picked options and "Something else" words, per choice field.
   const [picked, setPicked] = useMomentState<Record<string, number[]>>('picked', {});
@@ -223,7 +239,7 @@ export function GuidedStepsMoment({
   const advanceRef = useRef(advance);
   useLayoutEffect(() => { advanceRef.current = advance; });
   const practiceDuration = momentPracticeDuration(current?.kind, current?.durationSeconds);
-  const duration = practiceDuration || (!current?.kind && !current?.waitForTap ? Math.max(12, Math.ceil((current?.body.split(/\s+/).length ?? 0) / 2.5)) : 0);
+  const duration = practiceDuration || (!current?.kind && !current?.waitForTap ? Math.max(12, Math.ceil((current?.readingWords ?? 0) / 2.5)) : 0);
   const pausedRef = useRef(paused);
   useLayoutEffect(() => { pausedRef.current = paused; }, [paused]);
   const listeningRef = useRef(listening);
@@ -263,7 +279,8 @@ export function GuidedStepsMoment({
   const didLabels = engagedSteps
     .map((i) => steps[i])
     .filter((x) => x && x.kind !== 'choice' && x.kind !== 'write')
-    .map((x) => x.label.charAt(0).toLowerCase() + x.label.slice(1));
+    // Only English starts these mid-sentence in lower case; German nouns, for one, keep their capital.
+    .map((x) => (i18n.language.startsWith('en') ? x.label.charAt(0).toLowerCase() + x.label.slice(1) : x.label));
   /** What was picked plus their own words, saved and passed on the same way. */
   const choiceText = (field?: string) => {
     if (!field) return '';
@@ -277,7 +294,7 @@ export function GuidedStepsMoment({
   return (
     <MomentChrome
       hero={{
-        title: <>{headingPlain} <em>{headingEmphasis}</em></>,
+        title: withEmphasis(say(`${headingPlain} <em>${headingEmphasis}</em>`)),
         // After the first step the photo shrinks to a slim bar so the step fills the screen.
         compact: done || stage > 0,
         kicker: done
@@ -413,8 +430,8 @@ export function GuidedStepsMoment({
                     <button
                       type="button"
                       onClick={() => setPaused((value) => !value)}
-                      aria-label={paused ? 'Resume step' : 'Pause step'}
-                      title={paused ? 'Resume step' : 'Pause step'}
+                      aria-label={paused ? say('Resume step') : say('Pause step')}
+                      title={paused ? say('Resume step') : say('Pause step')}
                       className="relative mx-auto mt-5 flex h-[120px] w-[120px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
                     >
                       <svg viewBox="0 0 120 120" className="absolute inset-0 -rotate-90" aria-hidden="true">
@@ -430,11 +447,11 @@ export function GuidedStepsMoment({
                   {duration > 0 && current.kind === 'breath' && (
                     <div className="mt-4 flex items-center justify-center gap-3">
                       <p role="timer" className="text-sm tabular-nums text-muted-foreground">{t('newMoments.secondsRemaining', { count: remaining, defaultValue: '{{count}} seconds' })}</p>
-                      <Button variant="ghost" size="icon" aria-label={paused ? 'Resume step' : 'Pause step'} title={paused ? 'Resume step' : 'Pause step'} onClick={() => setPaused(value => !value)}>{paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}</Button>
+                      <Button variant="ghost" size="icon" aria-label={paused ? say('Resume step') : say('Pause step')} title={paused ? say('Resume step') : say('Pause step')} onClick={() => setPaused(value => !value)}>{paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}</Button>
                     </div>
                   )}
                   <div className="flex justify-center [&>div]:mt-3">
-                    <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening && !paused} onStart={() => setListening(true)} onEnded={() => { if (!pausedRef.current && canAdvanceAfterNarration(current.kind, current.durationSeconds)) advance(stage, false); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
+                    <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening && !paused} onStart={() => setListening(true)} onEnded={() => { if (!pausedRef.current && canAdvanceAfterNarration(current.kind, current.durationSeconds)) advance(stage, false); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} language={i18n.language} />
                   </div>
                 </div>
 

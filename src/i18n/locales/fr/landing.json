@@ -1,18 +1,13 @@
 {
   "hero": {
     "tagline": "Theralink",
-    "headline": "Reprenez Votre Vie",
     "subheadline": "Des outils basés sur des preuves pour surmonter l'anxiété, la dépression et l'épuisement.",
-    "cta": "Commencer Gratuitement",
-    "loginCta": "J'ai un Compte",
     "trustLine": "Conçu avec les retours de thérapeutes.",
     "osTagline": "Le système d'exploitation de la santé mentale moderne",
     "toggleTherapist": "Je suis thérapeute",
     "toggleClient": "Je suis client"
   },
   "problem": {
-    "title": "Vous N'êtes Pas Cassé",
-    "subtitle": "Vous Êtes Juste Submergé",
     "description": "La vie nous lance beaucoup de défis. Parfois ça semble trop.",
     "painPoints": {
       "anxiety": "Inquiétude constante qui ne s'arrête pas",
@@ -53,7 +48,6 @@
     }
   },
   "howItWorks": {
-    "title": "Comment Ça Marche",
     "steps": {
       "checkin": {
         "title": "Bilan Quotidien",
@@ -72,8 +66,7 @@
         "description": "Connectez-vous avec d'autres qui comprennent"
       },
       "invite": {
-        "title": "Inviter des clients",
-        "description": "Les thérapeutes choisissent les clients susceptibles de bénéficier d'un soutien entre les séances."
+        "title": "Inviter des clients"
       },
       "engage": {
         "title": "Les clients s'engagent entre les séances",
@@ -98,7 +91,6 @@
     }
   },
   "benefits": {
-    "title": "Ce Que Vous Obtiendrez",
     "items": [
       "Des techniques basées sur des preuves de TCC, TCD et ACT",
       "Des pratiques quotidiennes qui s'adaptent à votre emploi du temps",
@@ -137,9 +129,6 @@
     }
   },
   "finalCta": {
-    "title": "Prêt à Commencer?",
-    "subtitle": "Faites le premier pas aujourd'hui.",
-    "button": "Commencer Votre Parcours",
     "secondary": "Découvrir les outils pour thérapeutes",
     "trustLine": "Pour les thérapeutes qui soutiennent un vrai changement."
   },
@@ -621,7 +610,6 @@
     "navGetStarted": "Commencer",
     "eyebrow": "Pour les organisations",
     "heading": "Un soutien structuré pour le bien-être de toute votre communauté.",
-    "subheading": "Theralink aide les universités et les entreprises à offrir un soutien continu et accessible pour le bien-être mental, relié à un accompagnement professionnel en cas de besoin.",
     "ctaPrimary": "Configurez votre organisation",
     "ctaSecondary": "Parlez-nous",
     "audiences": {
@@ -899,5 +887,12 @@
     "priceClientsTitle": "Theralink est gratuit pour les clients",
     "priceClientsBody": "Vos clients ne paient jamais pour vous rejoindre, faire un check-in, réaliser les pratiques que vous envoyez ou vous écrire, et vous n'êtes jamais facturé pour ce qu'ils utilisent. Votre offre est le seul coût.",
     "priceLink": "Voir le détail de chaque offre"
+  },
+  "concept": {
+    "navProviders": "Pour les thérapeutes",
+    "navOrganisations": "Pour les organisations",
+    "navResources": "Ressources",
+    "navPricing": "Tarifs",
+    "getStarted": "Commencer"
   }
 }

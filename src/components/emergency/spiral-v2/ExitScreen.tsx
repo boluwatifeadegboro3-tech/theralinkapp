@@ -4,6 +4,7 @@ import { Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 
 const MOTIVATIONAL_MESSAGES = [
   "You just did something brave.",
@@ -18,6 +19,7 @@ interface ExitScreenProps {
 }
 
 export function ExitScreen({ onClose }: ExitScreenProps) {
+  const say = useSay();
   const { t } = useTranslation('emergency');
   const [message] = useState(
     () => MOTIVATIONAL_MESSAGES[Math.floor(Math.random() * MOTIVATIONAL_MESSAGES.length)]
@@ -61,7 +63,7 @@ export function ExitScreen({ onClose }: ExitScreenProps) {
         transition={{ delay: 0.8 }}
         className="text-sm text-muted-foreground mb-8"
       >
-        This moment passed. The next one is yours.
+        {say('This moment passed. The next one is yours.')}
       </motion.p>
 
       <motion.div
@@ -70,7 +72,7 @@ export function ExitScreen({ onClose }: ExitScreenProps) {
         transition={{ delay: 1.2 }}
       >
         <Button variant="ghost" onClick={handleClose} className="text-muted-foreground">
-          Close
+          {say('Close')}
         </Button>
       </motion.div>
     </div>

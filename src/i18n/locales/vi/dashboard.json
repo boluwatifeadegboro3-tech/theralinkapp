@@ -6,7 +6,6 @@
     "circles": "Tham gia các buổi nhóm được kiểm duyệt cùng những người đang đối mặt với thử thách tương tự. Chia sẻ trải nghiệm và học hỏi lẫn nhau trong một không gian an toàn.",
     "assessments": "Bảng câu hỏi dựa trên bằng chứng (PHQ-9, GAD-7, WHO-5) để đo trầm cảm, lo âu và sức khỏe tinh thần theo thời gian.",
     "skillPractice": "Các bài tập ngắn như kỹ thuật thở và giữ vững tinh thần. Luyện tập xây dựng bộ công cụ sức khỏe tâm thần của bạn.",
-    "trends": "Xem tâm trạng và mức độ căng thẳng của bạn thay đổi theo thời gian. Các mẫu hình giúp bạn hiểu điều gì ảnh hưởng đến sức khỏe tinh thần của mình.",
     "focusAreas": "Những thông tin chi tiết được tạo bởi AI về tiến trình của bạn và các lĩnh vực cần ưu tiên dựa trên mục tiêu và lần điểm danh của bạn.",
     "dailyQuote": "Nội dung tạo động lực được cá nhân hóa dựa trên những gì bạn đang trải qua.",
     "favorites": "Truy cập nhanh vào các kỹ năng, bài học hoặc công cụ bạn đã đánh dấu yêu thích.",
@@ -15,7 +14,6 @@
     "continueTrack": "Tiếp tục từ nơi bạn đã dừng lại trong lộ trình học tập hiện tại của bạn.",
     "referral": "Chia sẻ mã giới thiệu của bạn với bạn bè. Cả hai đều nhận được ngày Premium miễn phí.",
     "therapistConnection": "Kết nối với một nhà trị liệu được cấp phép để có hướng dẫn chuyên nghiệp song hành cùng hành trình tự trợ giúp của bạn.",
-    "therapistAssignments": "Nhiệm vụ và bài tập được nhà trị liệu của bạn giao để thực hành giữa các buổi trị liệu.",
     "therapistChat": "Gửi tin nhắn bảo mật đến nhà trị liệu đã kết nối với bạn.",
     "spiral": "Công cụ hỗ trợ khủng hoảng tức thì. Hướng dẫn bạn qua hơi thở, kiềm chế suy nghĩ và giữ vững tinh thần trong dưới 7 phút.",
     "insights": "Các mẫu hình được tạo bởi AI từ các lần điểm danh của bạn, xác định xu hướng và đề xuất các lĩnh vực cần tập trung."
@@ -279,7 +277,6 @@
     "dashboardBody": "Xem khách hàng đang hoạt động, ai cần chú ý, chiêm nghiệm đang chờ và các buổi trị liệu sắp tới — tất cả được mã hóa màu theo mức độ khẩn cấp.",
     "clientTitle": "Không gian làm việc khách hàng",
     "clientBody": "Chọn bất kỳ khách hàng nào để xem tổng quan, chuẩn bị buổi trị liệu, ghi chú và hoạt động giữa các buổi trị liệu của họ — tất cả trong một nơi.",
-    "activityTitle": "Theo dõi giữa các buổi trị liệu",
     "activityBody": "Bên trong không gian làm việc của mỗi khách hàng, tab Hoạt động hiển thị nhanh các lần điểm danh, chiêm nghiệm và chỉ số gắn kết.",
     "prepTitle": "Chuẩn bị buổi trị liệu & Ghi chú",
     "prepBody": "Tạo bản tóm tắt chuẩn bị buổi trị liệu bằng AI và quản lý ghi chú trực tiếp từ không gian làm việc của khách hàng. Không cần chuyển đổi giao diện.",
@@ -2184,8 +2181,6 @@
     "fewDaysSince": "Đã vài ngày rồi. Không áp lực. Chỉ mừng là bạn đã ở đây.",
     "moodLow": "Hôm nay nghe có vẻ nặng nề. Hãy nhẹ nhàng với bản thân.",
     "moodMidLow": "Một ngày chông chênh hơn. Chúng ta sẽ giữ mọi thứ nhỏ lại.",
-    "moodMid": "Một ngày khá ổn định.",
-    "moodHigh": "Một ngày nhẹ nhàng hơn. Đáng để ghi nhận.",
     "goodMorning": "Chào buổi sáng",
     "goodAfternoon": "Chào buổi chiều",
     "goodEvening": "Chào buổi tối",
@@ -2687,7 +2682,6 @@
     },
     "scoreCard": {
       "title": "Điểm sức khỏe tinh thần",
-      "notEnoughData": "Chưa đủ lượt check-in trong khoảng thời gian này để hiển thị điểm số — cần ít nhất 3 lượt có đánh giá tâm trạng, giấc ngủ, căng thẳng hoặc năng lượng.",
       "vsPrevious": "so với {{range}} trước đó",
       "description": "Chỉ số 0–100 từ cách bạn đánh giá cảm xúc, căng thẳng, giấc ngủ, sinh hoạt hằng ngày và khả năng ứng phó, lấy trung bình trong khoảng thời gian này."
     },
@@ -3438,7 +3432,6 @@
       "add": "Thêm"
     },
     "day2": {
-      "instructions": "Thực hành thở 4-7-8: Hít vào trong 4 giây, giữ hơi trong 7 giây, thở ra trong 8 giây. Hoàn thành 4 chu kỳ.",
       "startBreathing": "Bắt đầu thở",
       "continue": "Tiếp tục",
       "completedCycles": "✓ Làm tốt lắm, bạn đã hoàn thành cả 4 chu kỳ!"
@@ -3940,5 +3933,14 @@
     "tapToGoOn": "Chạm vào một câu trả lời để tiếp tục",
     "previous": "Trước",
     "skip": "Bỏ qua câu này"
+  },
+  "invitationLink": {
+    "many": "{{count}} lời mời từ chuyên gia trị liệu đang chờ",
+    "one": "{{name}} đã mời bạn kết nối",
+    "oneNoName": "Một chuyên gia trị liệu đã mời bạn kết nối",
+    "review": "Xem lại"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Mục nhật ký mới"
   }
 }

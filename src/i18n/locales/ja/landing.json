@@ -1,18 +1,13 @@
 {
   "hero": {
     "tagline": "Theralink",
-    "headline": "現代のメンタルヘルスケアのためのオペレーティングシステム",
     "subheadline": "管理業務の削減、担当患者の管理、セッション間のクライアントのサポート、および診療の拡大をすべて1つのプラットフォームで実現します。",
-    "cta": "Theralinkを使い始める",
-    "loginCta": "サインイン",
     "trustLine": "セラピストのフィードバックに基づいて構築されています。",
     "osTagline": "現代の心の健康ケアのためのOS",
     "toggleTherapist": "セラピストです",
     "toggleClient": "クライアントです"
   },
   "problem": {
-    "title": "セッションが終了しても、治療は止まりません。",
-    "subtitle": "ほとんどの治療上の課題はセッションの間に発生します。",
     "painPoints": {
       "regulation": "クライアントは感情のコントロールに苦労しています。",
       "insights": "セッションの間に重要な洞察が忘れ去られます。",
@@ -40,11 +35,9 @@
     }
   },
   "howItWorks": {
-    "title": "セラピストはTheralinkをどのように使用するか",
     "steps": {
       "invite": {
-        "title": "クライアントを招待する",
-        "description": "セラピストは、セッション間のサポートから恩恵を受ける可能性のある適切なクライアントを選択します。"
+        "title": "クライアントを招待する"
       },
       "engage": {
         "title": "クライアントはセッションの間にエンゲージする",
@@ -57,7 +50,6 @@
     }
   },
   "benefits": {
-    "title": "臨床業務をサポートするために構築されました。",
     "subtitle": "Theralinkはセラピストを助けます:",
     "items": [
       "セッション間のクライアントのエンゲージメントを向上させる",
@@ -83,9 +75,6 @@
     "quotesHeading": "先行利用者の声"
   },
   "finalCta": {
-    "title": "セッション間で治療をより効果的にする。",
-    "subtitle": "Theralinkは、セラピストが治療室を超えて影響力を拡大するのを助けるために構築されました。",
-    "button": "Theralinkを始める",
     "secondary": "セラピストツールを探索する",
     "trustLine": "真の変化をサポートするセラピストのために。"
   },
@@ -535,7 +524,6 @@
     "navGetStarted": "はじめる",
     "eyebrow": "組織向け",
     "heading": "コミュニティ全体のための体系的なウェルビーイングサポート。",
-    "subheading": "Theralinkは大学や企業が、必要なときに専門的なケアへとつながる、継続的で利用しやすいメンタルウェルビーイングサポートを提供できるよう支援します。",
     "ctaPrimary": "組織をセットアップする",
     "ctaSecondary": "お問い合わせ",
     "audiences": {
@@ -813,5 +801,12 @@
     "priceClientsTitle": "Theralinkはクライアントには無料です",
     "priceClientsBody": "クライアントは、参加、チェックイン、あなたが送る練習、あなたへのメッセージに料金がかかることはなく、クライアントの利用分があなたに請求されることもありません。費用はあなたのプラン料金だけです。",
     "priceLink": "各プランの内容をすべて見る"
+  },
+  "concept": {
+    "navProviders": "提供者の方へ",
+    "navOrganisations": "組織の方へ",
+    "navResources": "リソース",
+    "navPricing": "料金",
+    "getStarted": "始める"
   }
 }

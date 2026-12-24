@@ -510,8 +510,8 @@ function SettingsRow({ icon: Icon, title, value, onClick, to }: { icon: LucideIc
   const inner = (
     <>
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-forest/[0.08] text-forest"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
-      <span className="min-w-0 flex-1 text-[15px] font-medium text-foreground">{title}</span>
-      {value && <span className="max-w-[45%] truncate text-[14px] text-muted-foreground">{value}</span>}
+      <span className={cn('min-w-0 grow text-[15px] font-medium text-foreground', value && 'max-w-[62%] shrink-0')}>{title}</span>
+      {value && <span className="ml-auto min-w-0 max-w-[45%] truncate text-[14px] text-muted-foreground">{value}</span>}
       <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
     </>
   );

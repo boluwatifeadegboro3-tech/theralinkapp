@@ -1,18 +1,13 @@
 {
   "hero": {
     "tagline": "Theralink",
-    "headline": "Recupera Tu Vida",
     "subheadline": "Herramientas basadas en evidencia para superar la ansiedad, depresión y agotamiento.",
-    "cta": "Comienza Gratis",
-    "loginCta": "Tengo una Cuenta",
     "trustLine": "Creado con la opinión de terapeutas.",
     "osTagline": "El sistema operativo para la salud mental moderna",
     "toggleTherapist": "Soy terapeuta",
     "toggleClient": "Soy cliente"
   },
   "problem": {
-    "title": "No Estás Roto",
-    "subtitle": "Solo Estás Abrumado",
     "description": "La vida nos presenta muchos desafíos. A veces se siente como demasiado.",
     "painPoints": {
       "anxiety": "Preocupación constante que no para",
@@ -53,7 +48,6 @@
     }
   },
   "howItWorks": {
-    "title": "Cómo Funciona",
     "steps": {
       "checkin": {
         "title": "Registro Diario",
@@ -72,8 +66,7 @@
         "description": "Conecta con otros que entienden"
       },
       "invite": {
-        "title": "Invita a clientes",
-        "description": "Therapists choose suitable clients who may benefit from between-session support."
+        "title": "Invita a clientes"
       },
       "engage": {
         "title": "Los clientes participan entre sesiones",
@@ -98,7 +91,6 @@
     }
   },
   "benefits": {
-    "title": "Lo Que Obtendrás",
     "items": [
       "Técnicas basadas en evidencia de TCC, TDC y ACT",
       "Prácticas diarias que se ajustan a tu horario",
@@ -137,9 +129,6 @@
     }
   },
   "finalCta": {
-    "title": "¿Listo Para Empezar?",
-    "subtitle": "Da el primer paso hoy.",
-    "button": "Comienza Tu Viaje",
     "secondary": "Explorar herramientas para terapeutas",
     "trustLine": "Para terapeutas que impulsan un cambio real."
   },
@@ -621,7 +610,6 @@
     "navGetStarted": "Empezar",
     "eyebrow": "Para organizaciones",
     "heading": "Apoyo estructurado para el bienestar de toda tu comunidad.",
-    "subheading": "Theralink ayuda a universidades y empresas a ofrecer apoyo continuo y accesible para el bienestar mental, conectado con atención profesional cuando se necesita.",
     "ctaPrimary": "Configura tu organización",
     "ctaSecondary": "Habla con nosotros",
     "audiences": {
@@ -899,5 +887,12 @@
     "priceClientsTitle": "Theralink es gratis para los clientes",
     "priceClientsBody": "Tus clientes nunca pagan por unirse a ti, hacer check-in, hacer las prácticas que envías o escribirte, y a ti nunca se te cobra por lo que usan. Tu plan es el único coste.",
     "priceLink": "Ver todo lo que incluye cada plan"
+  },
+  "concept": {
+    "navProviders": "Para terapeutas",
+    "navOrganisations": "Para organizaciones",
+    "navResources": "Recursos",
+    "navPricing": "Precios",
+    "getStarted": "Comenzar"
   }
 }
