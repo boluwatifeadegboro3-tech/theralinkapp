@@ -94,12 +94,6 @@ export const SITUATION_ORDER: SituationType[] = [
   'suicidal',
   'custom',
 ];
-
-export const CRISIS_KEYWORDS = [
-  'self-harm', 'suicide', 'kill myself', 'end it',
-  "can't go on", 'want to die', 'hurt myself',
-];
-
 export interface ProtocolStage {
   title: string;
   instruction: string;
