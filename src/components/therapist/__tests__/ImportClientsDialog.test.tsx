@@ -72,7 +72,7 @@ describe('client import dialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Import clients (3)' }));
     expect(await screen.findByText('Invitations emailed: 1')).toBeInTheDocument();
     expect(invoke).toHaveBeenCalledTimes(2);
-    expect(screen.getByText('1 invitation could not be sent:')).toBeInTheDocument();
+    expect(screen.getByText('Invitations that could not be sent: 1')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Retry failed' })).toBeInTheDocument();
   });
 
