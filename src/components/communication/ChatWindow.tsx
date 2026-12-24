@@ -1,3 +1,4 @@
+import { keepPhoneOrder } from '@/lib/phoneDirection';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useRef, useEffect, useCallback, type ReactNode } from 'react';
 import { Send, ShieldAlert, Phone, MessageSquare } from 'lucide-react';
@@ -332,7 +333,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                     )}
                     <div className="text-sm">
                       <strong>{line.name}</strong>
-                      {line.call ? ` · ${line.call}` : line.text ? ` · ${t('chatWindow.textNumber', { number: line.text })}` : ''} · {t('chatWindow.hours24_7', line.hours)}
+                      {line.call ? ` · ${keepPhoneOrder(line.call)}` : line.text ? ` · ${t('chatWindow.textNumber', { number: line.text })}` : ''} · {t('chatWindow.hours24_7', line.hours)}
                     </div>
                   </a>
                 ))}

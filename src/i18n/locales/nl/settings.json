@@ -11,7 +11,7 @@
     "nicknamePlaceholder": "Hoe mogen we u begroeten?",
     "memberSince": "Lid sinds {{date}}",
     "stats": {
-      "checkIns": "Check-ins",
+      "checkIns": "Incheckingen",
       "modules": "Modules",
       "circles": "Cirkels"
     },
@@ -85,7 +85,7 @@
     "description": "U heeft professionele toegang op dit platform.",
     "therapistPortal": "Therapeut Portaal",
     "moderatorConsole": "Moderatorconsole",
-    "adminConsole": "Admin Console"
+    "adminConsole": "Beheerconsole"
   },
   "dangerZone": {
     "title": "Gevaarzone",
@@ -269,7 +269,7 @@
     "sectionHeading": "Vindbaar zijn voor nieuwe cliënten",
     "sectionDescription": "Theralink kan u vermelden op onze openbare pagina 'Vind een therapeut'. U bepaalt zelf of u vermeld wordt. Wijzigingen zijn direct live.",
     "listMeLabel": "Vermeld mij op de pagina Vind een therapeut van Theralink",
-    "liveBadge": "Live",
+    "liveBadge": "Vandaag nog",
     "allFieldsRequired": "Alle velden zijn vereist om live te gaan. Wijzigingen worden direct opgeslagen en opnieuw gepubliceerd.",
     "displayNameLabel": "Openbare weergavenaam",
     "photoLabel": "Foto",
@@ -583,7 +583,7 @@
       "noRecords": "Geen gegevens.",
       "sections": {
         "profile": "Profiel",
-        "checkIns": "Check-ins",
+        "checkIns": "Incheckingen",
         "assessments": "Klinische Assessments",
         "focusRecommendations": "Geschiedenis van Je Focus van Vandaag",
         "actionCompletions": "Voltooide Acties",
@@ -593,7 +593,7 @@
   },
   "privacyPage": {
     "title": "Privacy",
-    "checkIns": "Check-ins",
+    "checkIns": "Incheckingen",
     "practices": "Teksten en oefeningen",
     "moments": "Opgeslagen momenten",
     "momentsBody": "Dingen die je hebt vastgelegd om te onthouden",

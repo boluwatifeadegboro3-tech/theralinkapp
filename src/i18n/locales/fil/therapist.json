@@ -34,7 +34,7 @@
     "yourTherapist": "ang iyong therapist",
     "couldNotCancel": "Hindi makansela",
     "requestCancelled": "Kinansela ang kahilingan",
-    "errorTitle": "Error",
+    "errorTitle": "May error",
     "invitationExpired": "Nag-expire na ang imbitasyong ito. Humingi ng bago sa iyong therapist.",
     "invitationEmailMismatch": "Ipinadala ang imbitasyong ito sa ibang email address.",
     "couldNotUpdateInvitation": "Hindi ma-update ang imbitasyon.",
@@ -139,7 +139,7 @@
     "sessionPrep": "Paghahanda sa Session",
     "workspace": "Workspace",
     "moderation": "Moderasyon",
-    "verification": "Verification",
+    "verification": "Beripikasyon",
     "subscription": "Subscription"
   },
   "stats": {
@@ -187,7 +187,7 @@
     "selectClient": "Pumili ng client",
     "searchPlaceholder": "Maghanap ng client…",
     "clearSearchAria": "I-clear ang paghahanap",
-    "saveNameError": "Error",
+    "saveNameError": "May error",
     "saveNameErrorDesc": "Hindi ma-save ang pangalan.",
     "filterAll": "Lahat",
     "filterRisk": "Panganib",
@@ -252,7 +252,7 @@
     "insightFallback": "Insight",
     "sessionPrepUnavailableTitle": "Hindi available ang AI prep",
     "sessionPrepUnavailableDesc": "In-off ng client na ito ang pagbabahagi ng AI sa kanilang therapist.",
-    "errorTitle": "Error",
+    "errorTitle": "May error",
     "sessionPrepErrorDesc": "Hindi nabuo ang paghahanda sa session. Pakisubukang muli.",
     "cantLoadClient": "Hindi namin ma-load ang client na ito sa ngayon",
     "cantLoadClientFallback": "Maaaring wala kang access sa client na ito, o luma na ang link.",
@@ -311,7 +311,7 @@
     "clientNotesLabel": "Mga tala ng client:",
     "trackProgress": "Progreso sa Track",
     "noTrackProgress": "Wala pang progreso sa track",
-    "trackFallback": "Track",
+    "trackFallback": "Subaybayan",
     "active": "Aktibo",
     "paused": "Naka-pause",
     "moduleCompletions": "Mga Natapos na Module",
@@ -340,7 +340,7 @@
     "panel": {
       "assignExercise": "Magtalaga ng ehersisyo",
       "nextSession": "Susunod na session",
-      "copingPlan": "Coping plan",
+      "copingPlan": "Plano sa pagharap",
       "exercisesDone": "{{done}} sa {{total}} tapos na",
       "lastCheckIn": "Huling check-in {{ago}}",
       "more": "Iba pa",
@@ -516,11 +516,11 @@
     "clientFallback": "Client",
     "assignmentType": "Ano ang ibabahagi",
     "selectTypePlaceholder": "Pumili ng uri",
-    "typeTrack": "Track",
+    "typeTrack": "Subaybayan",
     "typeModule": "Module",
     "typeSkillPractice": "Pagsasanay ng Kasanayan",
-    "typeJournalPrompt": "Journal Prompt",
-    "typeCustom": "Custom",
+    "typeJournalPrompt": "Tanong para sa Journal",
+    "typeCustom": "Sariling tagal",
     "selectTrack": "Pumili ng Track",
     "chooseTrackPlaceholder": "Pumili ng track",
     "completeTrackPrefix": "Kumpletuhin: {{name}}",
@@ -776,7 +776,7 @@
       "goals": "Mga Layunin sa Paggamot",
       "observations": "Mga Obserbasyon",
       "sessions": "Mga Video Session",
-      "availability": "Availability",
+      "availability": "Mga oras na available",
       "prep": "Paghahanda sa Session",
       "activity": "Aktibidad",
       "nextSession": "Susunod na session",
@@ -829,7 +829,7 @@
     "more": "Higit pa",
     "sections": {
       "copingPlanHint": "Para sa mas mahihirap na sandali",
-      "copingPlan": "Coping plan",
+      "copingPlan": "Plano sa pagharap",
       "youShared": "Ibinahagi mo",
       "paymentsFrom": "Mga bayad mula kay {{name}}"
     },
@@ -879,7 +879,7 @@
     "saved": "Na-update ang availability.",
     "invalidTimeTitle": "Hindi wastong oras",
     "invalidTimeDescription": "Dapat ay mas huli ang oras ng pagtatapos kaysa sa oras ng simula.",
-    "error": "Error",
+    "error": "May error",
     "couldNotSaveSlot": "Hindi ma-save ang slot.",
     "clientFallback": "Client",
     "requests": {
@@ -1274,7 +1274,7 @@
     "skip": "Laktawan muna"
   },
   "lgbtqAffirmingBadge": {
-    "label": "LGBTQ+ affirming"
+    "label": "Sumusuporta sa LGBTQ+"
   },
   "pendingInvitationCard": {
     "statusPending": "Naghihintay ng sagot",
@@ -1327,7 +1327,7 @@
   },
   "quietModeCard": {
     "loading": "Nilo-load ang Quiet Mode…",
-    "title": "Quiet Mode",
+    "title": "Tahimik na Mode",
     "saving": "Sine-save…",
     "description": "Kontrolin nang eksakto kung kailan at paano ipinapakita ng Theralink ang impormasyon ng client. Default ang pinakapribadong setting.",
     "suppressLabel": "Patahimikin ang lahat ng notification",
@@ -1393,7 +1393,7 @@
     "wantsToConnect": "Gustong kumonekta",
     "invitationSent": "Naipadala ang imbitasyon",
     "clientFallback": "Client",
-    "errorTitle": "Error",
+    "errorTitle": "May error",
     "couldNotUpdateRequest": "Hindi ma-update ang kahilingan.",
     "connectionAccepted": "Tinanggap ang koneksyon",
     "connectionAcceptedDesc": "Maaari ka na nilang i-message nang ligtas sa Theralink.",
@@ -1558,7 +1558,7 @@
     "noReviews": "Wala pang review.",
     "review_one": "({{count}} review)",
     "review_other": "({{count}} review)",
-    "anonymous": "Anonymous"
+    "anonymous": "Hindi nagpakilala"
   },
   "therapistDiscoveryPanel": {
     "searchPlaceholder": "Maghanap ayon sa pangalan o sa kailangan mo",
@@ -1570,7 +1570,7 @@
     "acceptingClients": "Tumatanggap ng client",
     "moreFilters": "Higit pang filter",
     "whatTheyHelpWith": "Ang natutulungan nila",
-    "modality": "Modality",
+    "modality": "Paraan ng therapy",
     "languagesSpoken": "Mga wikang sinasalita",
     "sessionFormat": "Format ng session",
     "any": "Anuman",
@@ -1600,13 +1600,13 @@
       "alerts": "Mga Alerto",
       "messages": "Mga Mensahe",
       "sessions": "Mga Session",
-      "insights": "Thera Insights",
+      "insights": "Mga Insight ni Thera",
       "profile": "Profile",
       "analytics": "Analytics",
       "tasks": "Mga Gawain",
       "workspace": "Workspace",
       "admin": "Billing at Plan",
-      "settings": "Settings",
+      "settings": "Mga Setting",
       "saved": "Naka-save"
     },
     "navAriaLabel": "Navigation ng therapist",
@@ -1634,7 +1634,7 @@
       "pro": "Pro",
       "enterprise": "Enterprise"
     },
-    "customPrice": "Custom",
+    "customPrice": "Sariling tagal",
     "redirecting": "Nire-redirect...",
     "upgradeToTier": "Mag-upgrade sa {{tier}}",
     "upgradeBody": "Nasa plan na <strong>{{current}}</strong> ka. Mag-upgrade sa <strong>{{target}}</strong> para i-unlock ang feature na ito."
@@ -1794,9 +1794,9 @@
       }
     },
     "fields": {
-      "displayName": "Display name",
+      "displayName": "Ipapakitang pangalan",
       "pronouns": "Mga panghalip",
-      "pronounsPlaceholder": "she/her",
+      "pronounsPlaceholder": "siya/niya",
       "professionalTitle": "Propesyonal na titulo",
       "professionalTitlePlaceholder": "hal. Counsellor, Psychotherapist, Dr",
       "professionalTitleHelp": "Ginagamit sa mga pagbati at sa iyong profile. Iwanang blangko para ipakita ang iyong pangalan lang.",
@@ -1825,7 +1825,7 @@
       "freeConsultation": "Mag-alok ng libreng konsultasyon",
       "eveningWeekendAvailability": "Availability sa gabi at weekend",
       "yearsLicensed": "Mga taong may lisensya",
-      "slidingScale": "Sliding scale",
+      "slidingScale": "Singil ayon sa kakayahan",
       "accessibilityNotes": "Mga tala sa accessibility",
       "accessibilityNotesPlaceholder": "Accessible sa wheelchair, may suporta sa hearing loop, atbp.",
       "lgbtqAffirming": "LGBTQ+ affirming na practice",
@@ -1861,7 +1861,7 @@
       "goodFitIf": "Angkop kung… (isa bawat linya)",
       "qualifications": "Mga kwalipikasyon (isa bawat linya)",
       "publicPronouns": "Mga panghalip (ipinapakita sa pampublikong profile)",
-      "publicPronounsPlaceholder": "she/her",
+      "publicPronounsPlaceholder": "siya/niya",
       "publicPronounsHelp": "Ipinapakita sa mga client na tumitingin sa iyong pampublikong profile.",
       "shortBio": "Maikling bio",
       "shortBioPlaceholder": "Isang buod na may isa o dalawang pangungusap na ipinapakita sa itaas ng iyong buong bio.",
@@ -1966,7 +1966,7 @@
     "cancelFailedTitle": "Hindi makansela",
     "cancelledTitle": "Kinansela ang session",
     "cancelledDesc": "Na-update na ang iyong client.",
-    "updateErrorTitle": "Error",
+    "updateErrorTitle": "May error",
     "updateErrorDesc": "Hindi ma-update ang session. Pakisubukang muli.",
     "markedCompleteTitle": "Minarkahang tapos ang session",
     "markedCompleteAddNotes": "Magdagdag ng mga tala ng session sa Workspace.",
@@ -1987,7 +1987,7 @@
     "tabsLabel": "Aling mga session"
   },
   "therapistSettingsView": {
-    "title": "Settings",
+    "title": "Mga Setting",
     "subtitle": "Pamahalaan ang iyong profile, availability, at mga kagustuhan sa notification.",
     "sections": {
       "availability": "Lingguhang availability",
@@ -1997,17 +1997,17 @@
       "integrations": "Mga Integration",
       "security": "Seguridad ng account",
       "data": "Data at privacy",
-      "tour": "Product tour",
+      "tour": "Paglilibot sa app",
       "support": "Tulong at suporta",
       "bug": "Mag-ulat ng bug",
-      "danger": "Danger zone",
+      "danger": "Mapanganib na bahagi",
       "integrationsLong": "Kalendaryo at mga bayad"
     },
     "availabilityDesc": "Itakda mula sa iyong profile ang mga oras na available ka para sa mga bagong session.",
     "manageAvailabilityInProfile": "Pamahalaan ang availability sa Profile",
     "allowMessagingLabel": "Payagan ang mga client na i-message ako sa pagitan ng mga session",
     "allowMessagingDesc": "Lumalabas ang mga mensahe kapag binuksan mo ang Theralink. Laging lumulusot ang mga alerto sa pananalitang pang-krisis.",
-    "messagingUpdateFailedTitle": "Error",
+    "messagingUpdateFailedTitle": "May error",
     "messagingUpdateFailedDesc": "Hindi na-update ang setting ng pagmemensahe.",
     "messagingOnTitle": "Naka-on ang pagmemensahe sa pagitan ng mga session",
     "messagingOffTitle": "Naka-off ang pagmemensahe sa pagitan ng mga session",
@@ -2015,7 +2015,7 @@
     "messagingOffDesc": "Makikita ng mga client ang abiso na nakikipag-ugnayan ka lamang sa loob ng mga session.",
     "tourDesc": "Paglibot sa mga client, kahilingan, session, tala, assignment at iyong pampublikong profile.",
     "takeTourAgain": "Ulitin ang tour",
-    "saveFailedTitle": "Error",
+    "saveFailedTitle": "May error",
     "saveFailedDesc": "Hindi na-save ang profile.",
     "savedTitle": "Na-save",
     "savedDesc": "Matagumpay na na-update ang profile.",
@@ -2039,7 +2039,7 @@
       "main": "Pangunahin",
       "manage": "Pamahalaan",
       "today": "Ngayong araw",
-      "insights": "Insights",
+      "insights": "Mga Insight",
       "yourPractice": "Ang practice mo",
       "clientWork": "Mga Client"
     },
@@ -2051,12 +2051,12 @@
       "messages": "Mga Mensahe",
       "sessions": "Mga Session",
       "workspace": "Workspace",
-      "insights": "Thera Insights",
+      "insights": "Mga Insight ni Thera",
       "notifications": "Mga Notification",
       "analytics": "Analytics",
       "profile": "Profile",
       "admin": "Billing at Plan",
-      "settings": "Settings",
+      "settings": "Mga Setting",
       "saved": "Naka-save"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} ang nangangailangan ng pansin",
@@ -2270,7 +2270,7 @@
     "notAuthenticated": "Hindi naka-authenticate",
     "accountDeletedTitle": "Nabura ang account",
     "accountDeletedDesc": "Permanenteng nabura ang iyong therapist account.",
-    "errorTitle": "Error",
+    "errorTitle": "May error",
     "somethingWentWrong": "May nangyaring mali.",
     "deleteAccount": "Burahin ang account",
     "description": "Permanenteng burahin ang iyong therapist account, aplikasyon, kredensyal, at mga record ng client. Aabisuhan ang mga aktibong client. Maaaring panatilihin ang mga log na may kaugnayan sa kaligtasan para sa pagsunod sa regulasyon. Hindi na ito maaaring bawiin.",
@@ -2377,17 +2377,17 @@
       "notFound": "Hindi nahanap ang client",
       "successTitle": "Inalis ang client",
       "successDesc": "Inalis na ang client sa iyong listahan.",
-      "errorTitle": "Error",
+      "errorTitle": "May error",
       "errorDesc": "Hindi naalis ang client."
     },
     "createAssignment": {
-      "errorTitle": "Error",
+      "errorTitle": "May error",
       "errorDesc": "Hindi nagawa ang assignment."
     },
     "sessionPrepGen": {
       "unavailableTitle": "Hindi available ang AI prep",
       "unavailableDesc": "In-off ng client na ito ang pagbabahagi ng AI sa kanilang therapist.",
-      "errorTitle": "Error",
+      "errorTitle": "May error",
       "errorDesc": "Hindi nabuo ang paghahanda sa session."
     },
     "loadErrorTitle": "Hindi ma-load ang iyong dashboard",
@@ -2543,7 +2543,7 @@
     "toasts": {
       "requestSentTitle": "Naipadala ang kahilingan",
       "requestSentDesc": "Susuriin ng therapist ang iyong kahilingan. Masusubaybayan mo ito sa ilalim ng Mga Koneksyon.",
-      "errorTitle": "Error",
+      "errorTitle": "May error",
       "sendFailed": "Hindi naipadala ang kahilingan.",
       "cancelledTitle": "Kinansela ang kahilingan",
       "cancelledDesc": "Maaari kang magpadala ng bagong kahilingan kahit kailan mo gusto.",
@@ -2579,7 +2579,7 @@
     "visitPracticeWebsite": "Website ng practice",
     "qualifications": "Mga kwalipikasyon",
     "therapyTypes": "Mga uri ng therapy",
-    "modality": "Modality",
+    "modality": "Paraan ng therapy",
     "practicalInformation": "Praktikal na impormasyon",
     "fee": "Singil",
     "perSession": "bawat session",
@@ -2588,7 +2588,7 @@
     "formats": "Mga format",
     "timeZone": "Time zone",
     "responseTimeLabel": "Oras ng pagsagot",
-    "slidingScale": "Sliding scale",
+    "slidingScale": "Singil ayon sa kakayahan",
     "availableOnRequest": "Available kapag hiniling",
     "languages": "Mga wika",
     "insuranceAccepted": "Tinatanggap na insurance",
@@ -2684,7 +2684,7 @@
         "Iba pa"
       ],
       "referralSources": [
-        "Search",
+        "Maghanap",
         "Social media",
         "Kasamahan",
         "Kumperensya",
@@ -2934,7 +2934,7 @@
         "Pranses",
         "Aleman",
         "Arabe",
-        "Hindi",
+        "Hindi (wika ng India)",
         "Urdu",
         "Portuges",
         "Italyano",
@@ -3207,7 +3207,7 @@
         "calendarPreferencesPlaceholder": "hal. Pag-book nang hindi bababa sa 24h nang maaga",
         "culturalExpertiseLabel": "Kadalubhasaan sa kultura (pinaghihiwalay ng kuwit)",
         "culturalExpertisePlaceholder": "South Asian diaspora, mga kultura ng MENA",
-        "lgbtqLabel": "LGBTQ+ affirming",
+        "lgbtqLabel": "Sumusuporta sa LGBTQ+",
         "faithBasedLabel": "Practice na batay sa pananampalataya"
       },
       "sub7": {
@@ -3274,7 +3274,7 @@
     "portalFailedDefault": "Hindi nabuksan ang portal"
   },
   "common": {
-    "error": "Error",
+    "error": "May error",
     "couldNotMarkReviewed": "Hindi mamarkahang nasuri.",
     "couldNotSaveWorkspace": "Hindi na-save ang workspace."
   },
@@ -3403,7 +3403,7 @@
       "quick": "Mabilis na tala",
       "session": "Tala ng session",
       "sessionNotes": "Mga tala ng session",
-      "practice": "Practice"
+      "practice": "Pagsasanay"
     },
     "tabs": {
       "all": "Lahat",
@@ -3482,7 +3482,7 @@
     "typeMoment": "Moment",
     "filterCheckins": "Mga Check-in",
     "filterAria": "Ipakita",
-    "typePractice": "Practice",
+    "typePractice": "Pagsasanay",
     "filterPractices": "Mga Practice",
     "title": "Ibinahagi sa iyo",
     "subtitle": "Ang pinili ni {{name}} na ibahagi. Pinakabago muna.",
@@ -3503,9 +3503,9 @@
     "due": "Takdang petsa: {{date}}",
     "types": {
       "moment": "Moment",
-      "custom": "Practice",
+      "custom": "Pagsasanay",
       "library_guide": "Gabay sa Library",
-      "track": "Programme",
+      "track": "Programa",
       "module": "Module ng programme",
       "assessment": "Questionnaire",
       "skill": "Kasanayan",
@@ -3541,7 +3541,7 @@
     "afterwards": "Pagkatapos"
   },
   "therapistInsightsHub": {
-    "title": "Insights",
+    "title": "Mga Insight",
     "subtitle": "Nakaraang 2 linggo, mula sa ibinabahagi ng mga client mo",
     "tabsAria": "Mga seksyon ng insight",
     "patterns": "Mga Pattern",

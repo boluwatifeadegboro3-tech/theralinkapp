@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Portale Terapista",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Cruscotto"
   },
   "tabs": {
     "clients": "Clienti",
@@ -44,7 +44,7 @@
     "removeClient": "Rimuovi Cliente",
     "lastActive": "Ultima attività {{date}}",
     "riskFlag": "Segnalazione di Rischio Attiva",
-    "prep": "Prep",
+    "prep": "Preparazione",
     "view": "Vedi",
     "chat": "Chat",
     "scheduleVideo": "Programma Video",
@@ -372,7 +372,7 @@
       "insight": "Consapevolezza",
       "goalSetting": "Definizione obiettivi",
       "boundaryWork": "Lavoro sui confini",
-      "mindfulness": "Mindfulness",
+      "mindfulness": "Consapevolezza",
       "sleepIssues": "Problemi di sonno",
       "workStress": "Stress lavorativo"
     },
@@ -745,7 +745,7 @@
   "scheduling": {
     "proposeTitle": "Proponi Orari Sessione",
     "scheduleBtn": "Programma",
-    "slot1": "Slot 1",
+    "slot1": "Fascia 1",
     "slot2": "Slot 2 (opzionale)",
     "slot3": "Slot 3 (opzionale)",
     "duration": "Durata",
@@ -1338,13 +1338,13 @@
     "removeWindow": "Rimuovi finestra",
     "saveError": "Impossibile salvare",
     "daysShort": [
-      "Sun",
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat"
+      "Dom",
+      "Lun",
+      "Mar",
+      "Mer",
+      "Gio",
+      "Ven",
+      "Sab"
     ],
     "dayOfWeekAria": "Giorno della settimana",
     "startTimeAria": "Ora di inizio",
@@ -1462,7 +1462,7 @@
     "tierFree": "Gratuito (Accesso Anticipato)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Aziende",
     "paymentFailed": "Pagamento non riuscito. {{tier}} in pausa",
     "accessLimited": "Accesso limitato a 3 dei tuoi {{count}} clienti. Tutti i dati dei clienti sono al sicuro.",
     "updateBilling": "Aggiorna fatturazione",
@@ -1626,7 +1626,7 @@
       "free": "Gratuito",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Aziende"
     },
     "customPrice": "Personalizzato",
     "redirecting": "Reindirizzamento in corso...",
@@ -2038,7 +2038,7 @@
       "clientWork": "Clienti"
     },
     "items": {
-      "dashboard": "Dashboard",
+      "dashboard": "Cruscotto",
       "clients": "Clienti",
       "tasks": "Compiti",
       "requests": "Richieste",
@@ -2674,7 +2674,7 @@
         "Monitoraggio dei progressi dei clienti",
         "Coinvolgimento dei clienti",
         "Preparazione delle sedute",
-        "Other"
+        "Altro"
       ],
       "referralSources": [
         "Ricerca",
@@ -2694,14 +2694,14 @@
         },
         {
           "v": "both",
-          "l": "Both"
+          "l": "Entrambi"
         }
       ],
       "availabilitySlots": [
         "Mattine nei giorni feriali",
         "Pomeriggi nei giorni feriali",
         "Sere nei giorni feriali",
-        "Weekends"
+        "I fine settimana"
       ]
     },
     "step1": {
@@ -2919,19 +2919,19 @@
         "Orientamento professionale",
         "Terapia di coppia",
         "Infanzia e adolescenza",
-        "Burnout"
+        "Esaurimento"
       ],
       "languages": [
-        "English",
-        "Spanish",
-        "French",
-        "German",
-        "Arabic",
+        "Inglese",
+        "Spagnolo",
+        "Francese",
+        "Tedesco",
+        "Arabo",
         "Hindi",
         "Urdu",
-        "Portuguese",
-        "Italian",
-        "Mandarin"
+        "Portoghese",
+        "Italiano",
+        "Mandarino"
       ],
       "clientCountries": [
         "Regno Unito",
@@ -2962,19 +2962,19 @@
       "therapyTypes": [
         {
           "value": "individual",
-          "label": "Individual"
+          "label": "Individuale"
         },
         {
           "value": "couples",
-          "label": "Couples"
+          "label": "Coppie"
         },
         {
           "value": "family",
-          "label": "Family"
+          "label": "Famiglia"
         },
         {
           "value": "group",
-          "label": "Group"
+          "label": "Gruppo"
         }
       ],
       "safetyItems": [

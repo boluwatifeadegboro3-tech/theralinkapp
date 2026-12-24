@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Il mio programma",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Cruscotto"
   },
   "list": {
     "recommended": "Consigliato per te",
@@ -109,7 +109,7 @@
       "acceptance": "Accettazione",
       "emotions": "Emozioni",
       "mood": "Umore",
-      "burnout": "Burnout",
+      "burnout": "Esaurimento",
       "sleep": "Sonno",
       "self-compassion": "Autocompassione",
       "relationships": "Relazioni",

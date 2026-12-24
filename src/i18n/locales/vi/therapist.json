@@ -1462,7 +1462,7 @@
     "tierFree": "Miễn phí (Truy cập sớm)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Doanh nghiệp",
     "paymentFailed": "Thanh toán thất bại. {{tier}} đã tạm dừng",
     "accessLimited": "Quyền truy cập bị giới hạn còn 3 trong số {{count}} khách hàng của bạn. Tất cả dữ liệu khách hàng đều an toàn.",
     "updateBilling": "Cập nhật thanh toán",
@@ -1626,7 +1626,7 @@
       "free": "Miễn phí",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Doanh nghiệp"
     },
     "customPrice": "Tùy chỉnh",
     "redirecting": "Đang chuyển hướng...",
@@ -3471,7 +3471,7 @@
   },
   "sharedEntries": {
     "filterAll": "Tất cả",
-    "typeCheckin": "Check-in",
+    "typeCheckin": "Điểm danh",
     "typeMoment": "Khoảnh khắc",
     "filterCheckins": "Check-in",
     "filterAria": "Hiển thị",

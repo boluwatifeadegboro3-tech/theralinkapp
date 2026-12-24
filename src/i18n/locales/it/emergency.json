@@ -67,10 +67,10 @@
   "calmNow.startExercise": "Inizia l'esercizio guidato",
   "calmNow.unableToProcess": "Impossibile elaborare la tua richiesta. Riprova.",
   "calmNow.panicking": "Panicking",
-  "calmNow.overwhelmed": "Overwhelmed",
-  "calmNow.anxious": "Anxious",
-  "calmNow.sad": "Sad",
-  "calmNow.angry": "Angry",
+  "calmNow.overwhelmed": "Sopraffatto",
+  "calmNow.anxious": "Ansioso",
+  "calmNow.sad": "Triste",
+  "calmNow.angry": "Rabbia",
   "calmNow.cantFocus": "Non riesco a concentrarmi",
   "cognitive.stuckOn": "Cosa ti occupa la mente?",
   "cognitive.oneSentence": "Basta una frase. Aiuta a lasciarlo andare.",
@@ -82,7 +82,7 @@
   "spiraling.button": "Pensieri a spirale",
   "dump.writeDown": "Scrivi cosa è successo.",
   "dump.getItOut": "Tiralo fuori dalla testa. Tienilo privato, oppure condividilo con Thera per parlarne.",
-  "dump.contained": "Contained",
+  "dump.contained": "Messo al sicuro",
   "dump.justStartTyping": "Inizia semplicemente a scrivere...",
   "dump.lockAway": "Chiudilo a chiave",
   "dump.shareWithThera": "Condividi con Thera",
@@ -94,13 +94,13 @@
   "situational.whatsHappening": "Cosa sta succedendo in questo momento?",
   "situational.helpsGuide": "Questo ci aiuta a guidarti nei passaggi giusti.",
   "situational.describePlaceholder": "Descrivi cosa sta succedendo...",
-  "situational.back": "Back",
-  "situational.continue": "Continue",
+  "situational.back": "Indietro",
+  "situational.continue": "Continua",
   "situational.describeOwn": "Descrivi la tua situazione con le tue parole",
   "tagExit.whatTriggered": "Cosa ha scatenato questo?",
   "tagExit.selectAny": "Seleziona tutto ciò che si applica, oppure descrivilo con le tue parole.",
   "tagExit.describeTrigger": "Oppure descrivi cosa lo ha scatenato...",
-  "tagExit.continue": "Continue",
+  "tagExit.continue": "Continua",
   "spiralChat.okayForNow": "Per ora sto bene",
   "spiralChat.shareMind": "Condividi cosa hai in mente...",
   "crisisEscalation": {
@@ -371,7 +371,7 @@
           "instruction": "Bevi lentamente un bicchiere d'acqua fredda. Senti ogni sorso."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Ce l'hai fatta. Il tuo corpo si sta calmando. Fissa un momento per controllare come stai più tardi."
         }
       ]
@@ -396,7 +396,7 @@
           "instruction": "Scrivi una frase su ciò che sai davvero rispetto a ciò che stai solo supponendo."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Hai separato i fatti dalla paura. Questo richiede coraggio. Controlla come stai più tardi."
         }
       ]
@@ -421,7 +421,7 @@
           "instruction": "Scegli il passo più piccolo possibile. Solo uno. Scrivilo o dillo ad alta voce."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Non devi risolvere tutto. Un passo è abbastanza. Controlla come stai più tardi."
         }
       ]
@@ -446,7 +446,7 @@
           "instruction": "Per favore chiedi aiuto ora. chiama Samaritans (116 123), scrivi SHOUT al numero 85258, oppure chiama il 999."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Conti. Chiedere aiuto è forza, non debolezza."
         }
       ]
@@ -471,7 +471,7 @@
           "instruction": "Imposta un timer di 10 minuti. Dai a te stesso il permesso di pensarci più tardi. non ora."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Hai interrotto il ciclo. È potente. Controlla come stai tra un paio d'ore."
         }
       ]
@@ -496,7 +496,7 @@
           "instruction": "Scrivi una cosa che hai fatto bene oggi. anche piccola. Riconoscitela."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "La vergogna perde potere quando le dai un nome. Hai appena fatto qualcosa di coraggioso."
         }
       ]
@@ -521,7 +521,7 @@
           "instruction": "Muovi il corpo. camminando, stirandoti o scuotendo le mani. Libera l'energia fisicamente."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Hai scelto di fermarti invece di reagire. Questa è vera forza. Controlla come stai più tardi."
         }
       ]
@@ -546,7 +546,7 @@
           "instruction": "Manda un messaggio semplice a qualcuno. anche solo \"Ehi, stavo pensando a te.\" La connessione inizia in piccolo."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Hai fatto il primo passo. Questo richiede coraggio. Controlla come stai più tardi."
         }
       ]
@@ -571,7 +571,7 @@
           "instruction": "Fai una cosa gentile per te stesso in questo momento. una bevanda calda, una coperta, un momento di quiete."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Hai onorato ciò che senti. Per ora è abbastanza. Sii gentile con te stesso oggi."
         }
       ]
@@ -596,7 +596,7 @@
           "instruction": "Scrivi un fatto vero sulla tua salute in questo momento. Ancorati a ciò che è reale."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Hai separato la paura dal fatto. Quella chiarezza è potente. Controlla come stai più tardi."
         }
       ]
@@ -621,7 +621,7 @@
           "instruction": "Individua il passo più piccolo. controlla un saldo, fai una chiamata, scrivi un numero."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Hai affrontato la situazione invece di evitarla. Questo è un vero progresso. Un passo alla volta."
         }
       ]
@@ -646,7 +646,7 @@
           "instruction": "Scegli una piccola cosa che puoi fare ora per prenderti cura di te. muoviti, bevi acqua, esci un po'."
         },
         {
-          "title": "Follow-Up",
+          "title": "Follow-up",
           "instruction": "Ti sei fermato e hai scelto te stesso. Questo conta. Controlla come stai tra un paio d'ore."
         }
       ]

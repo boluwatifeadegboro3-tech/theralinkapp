@@ -67,7 +67,7 @@
       "title": "Gedanken-Reset",
       "description": "Wenn Gedanken sich im Kreis drehen, kann eine strukturierte Atemübung helfen, mentalen Raum zu schaffen.",
       "whyHelps": "Raum zwischen Gedanken zu schaffen verringert das Gefühl der Überforderung.",
-      "action": "Reset"
+      "action": "Neu sortieren"
     },
     "peerCircle": {
       "title": "Mit anderen verbinden",
@@ -496,7 +496,7 @@
       "next": "Weiter",
       "markDoneShort": "Als erledigt markieren",
       "titleShort": "Fokus für heute",
-      "start": "Start",
+      "start": "Starten",
       "edit": "Bearbeiten",
       "helped": "Geholfen",
       "noted": "Vermerkt",
@@ -1153,7 +1153,7 @@
         "energy": "Energie",
         "sleep": "Schlaf",
         "social": "Soziales",
-        "burnout": "Burnout",
+        "burnout": "Erschöpfung",
         "overthinking": "Grübeln",
         "relationships": "Beziehungen",
         "workStudy": "Arbeit / Studium",
@@ -1466,9 +1466,9 @@
         "body": "Circles für Gruppenunterstützung, eine Bibliothek mit angeleiteten Kursen, Tools zum Erden oder Zurücksetzen und eine Möglichkeit, eine echte Therapeutin oder einen echten Therapeuten zu finden, falls du noch keine hast — alles hier, wann immer du es brauchst."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "Erinnerungen sind ausgeschaltet",
+        "body": "Check-in-Erinnerungen sind am Anfang ausgeschaltet. Wenn du dir täglich einen sanften Anstoß wünschst, öffne deine Benachrichtigungseinstellungen und schalte die Erinnerungen zu einer Zeit ein, die dir passt.",
+        "actionLabel": "Benachrichtigungseinstellungen öffnen"
       },
       "betweenSessions": {
         "actionLabel": "Meinen Therapeuten öffnen",
@@ -2940,7 +2940,7 @@
       "relationships": "Beziehungen",
       "social": "Sozial",
       "focus": "Fokus",
-      "burnout": "Burnout"
+      "burnout": "Erschöpfung"
     },
     "sections": {
       "moments": "Momente",
@@ -2969,13 +2969,13 @@
       "oppositeAction": "Gegenteilige Handlung",
       "valuesCompass": "Werte-Kompass",
       "momentRestlessWrite": "Unruhe: nächster Schritt",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "Dein eigener Moment",
       "momentSelfDoubtWrite": "Selbstzweifel: aufgeschrieben",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Reflexion aus der Bibliothek",
+      "momentAshamedWrite": "Scham: freundliche Worte",
+      "momentTearfulWrite": "Den Tränen nahe: worum es geht",
+      "momentDreadingWrite": "Bange vor etwas: ein kleiner Schritt",
+      "momentGuiltyWrite": "Schuldgefühle: wiedergutmachen oder loslassen",
       "momentWorstBestLikelyWrite": "Schlimmster, bester, wahrscheinlichster Fall",
       "momentMessageMyExWrite": "Eine Nachricht, die ich nicht abgeschickt habe",
       "momentThinkingAboutThemWrite": "Das ganze Bild",
@@ -3136,7 +3136,7 @@
     },
     "historyKind": {
       "checkIn": "Check-in",
-      "journal": "Journal",
+      "journal": "Tagebuch",
       "reflection": "Reflexion",
       "eveningRitual": "Abendritual",
       "moment": "Moment"
@@ -3773,7 +3773,7 @@
       "functioning": "Einen Anfangspunkt finden"
     },
     "back": "Zurück",
-    "start": "Start",
+    "start": "Starten",
     "q": {
       "coping": "Wie gut sind Sie Ihrem Gefühl nach zurechtgekommen?",
       "emotional": "Wie haben Sie sich diese Woche insgesamt gefühlt?",
@@ -3868,7 +3868,7 @@
     "focusEyebrow": "Fokus für heute",
     "momentsTitle": "Moments",
     "findTherapist": "Therapeuten finden",
-    "start": "Start",
+    "start": "Starten",
     "focusEmptyTitle": "Ein kleiner Schritt heute",
     "focusEmptyBody": "Erzählen Sie uns, was Sie mit sich tragen, und Theralink schlägt ein paar sanfte Schritte vor.",
     "allSteps": "Alle Schritte ansehen",

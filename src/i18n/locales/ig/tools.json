@@ -563,48 +563,48 @@
             "time": "nkeji 5"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Belata ihere",
+            "description": "Mee ka ihere na-abịa na mberede dajụọ",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Mgbe anya mmiri dị nso",
+            "description": "Kwe ka anya mmiri bịa ma gafee na nchekwa",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Ịtụ ihe dị n'ihu ụjọ",
+            "description": "Mee ka ụjọ ihe na-abịanụ ghọọ otu obere nzọụkwụ",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Ịgabiga obi amamikpe",
+            "description": "Lelee ma obi amamikpe ahụ o kwesịrị, wee dozie ya ma ọ bụ hapụ ya",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Mgbe obi na-awa gị",
+            "description": "Mee ka obi mgbu dajụọ mgbe nkewa ma ọ bụ mfu mmekọrịta gasịrị",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Mgbe ekworo bịara",
+            "description": "Chọpụta ekworo ma ọ bụ anyaụfụ n'emeghị ihe ọ na-agwa gị",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Agụụ ụlọ",
+            "description": "Nkasi obi maka agụụ ụlọ ma ọ bụ agụụ ịhụ onye nọ ebe dị anya",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Ụjọ ule ma ọ bụ ajụjụ ọnụ",
+            "description": "Mee ka ụjọ dajụọ tupu ule, nnwale ma ọ bụ ajụjụ ọnụ",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Mgbe esemokwu gasịrị",
+            "description": "Mee ka obi jụrụ gị ma họrọ nzọụkwụ ọzọ dị jụụ mgbe esemokwu gasịrị",
             "time": "3 min"
           },
           "come-back-to-now": {
@@ -1444,8 +1444,8 @@
         "title": "Ịwu Oke",
         "script": "Mmekọrịta anyị dị m mkpa, achọrọ m ikwu eziokwu n'ebe gị nọ. Mgbe [ọnọdụ], enwere m mmetụta [mmetụta uche]. Site ugbu a gaa n'ihu, achọrọ m [oke kpọmkwem]. Enwere m olileanya na ị ga-aghọta na nke a bụ ilekọta onwe m, ọ bụghị ịjụ gị.",
         "placeholders": [
-          "situation",
-          "emotion",
+          "ọnọdụ",
+          "mmetụta",
           "ókè a kapịrị ọnụ"
         ]
       },
@@ -1455,7 +1455,7 @@
         "title": "Ikwu Mba N'ụzọ Dị Nro",
         "script": "Daalụ maka iche echiche m. Enweghị m ike [arịrịọ] ugbu a. Ekele m na ị ghọtara.",
         "placeholders": [
-          "request"
+          "arịrịọ"
         ]
       },
       {
@@ -1464,8 +1464,8 @@
         "title": "Ịrịọ Enyemaka",
         "script": "Ana m agba mbọ na [ọnọdụ] ma ọ ga-amasị m inweta nkwado. Ị ga-enwe ike inyere m aka na [arịrịọ kpọmkwem]? Ọ ga-apụta ihe dị m mkpa.",
         "placeholders": [
-          "situation",
-          "specific ask"
+          "ọnọdụ",
+          "arịrịọ kpọmkwem"
         ]
       },
       {
@@ -1474,8 +1474,8 @@
         "title": "Ikwupụta Ndakpọ Olileanya",
         "script": "Achọrọ m ikekọrịta ihe dị n'uche m. Mgbe [ihe mere], enwere m mmetụta ndakpọ olileanya n'ihi na m nwere olileanya maka [ihe m tụrụ anya]. Anaghị m ata gị ụta. Naanị achọrọ m ka ị mara otu o siri metụta m.",
         "placeholders": [
-          "event happened",
-          "expectation"
+          "ihe mere",
+          "atụmanya"
         ]
       },
       {
@@ -1485,7 +1485,7 @@
         "script": "Achọpụtara m [omume kpọmkwem] ma achọrọ m ikekọrịta echiche m. Echere m na [nleba anya/mmetụta]. Gịnị bụ echiche gị? Enwere m ike ịnụ akụkụ gị.",
         "placeholders": [
           "omume a kapịrị ọnụ",
-          "observation/impact"
+          "ihe a hụrụ/mmetụta ya"
         ]
       },
       {
@@ -1499,13 +1499,13 @@
         ]
       },
       {
-        "id": "need",
+        "id": "mkpa",
         "category": "needs",
         "title": "Ịmalite Mkparịta Ụka Siri Ike",
         "script": "Enwere m ihe m na-eche iwelite. Enwere m mmetụta [mmetụta uche] n'ihi na achọrọ m [mkpa] karịa. Ị ga-enwe mmasị na [arịrịọ kpọmkwem]?",
         "placeholders": [
-          "emotion",
-          "need",
+          "mmetụta",
+          "mkpa",
           "arịrịọ a kapịrị ọnụ"
         ]
       }

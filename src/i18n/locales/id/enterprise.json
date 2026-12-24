@@ -84,7 +84,7 @@
   "license": {
     "standard": "Standar",
     "premium": "Premium",
-    "enterprise": "Enterprise"
+    "enterprise": "Perusahaan"
   },
   "orgAnalytics": {
     "moreDataNeeded": "Perlu Lebih Banyak Data",
@@ -233,7 +233,7 @@
     "noMatch": "Tidak ada yang cocok dengan nama itu."
   },
   "enterprisePage": {
-    "enterpriseShort": "Enterprise",
+    "enterpriseShort": "Perusahaan",
     "accountType": "Akun {{type}}",
     "licenseType": "Lisensi {{type}}",
     "seatsUsed": "{{used}} / {{total}} kursi digunakan (admin tidak termasuk)",

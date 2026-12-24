@@ -110,7 +110,7 @@
   "chrome": {
     "label": "Sasa hivi",
     "closeAria": "Funga",
-    "crisisLink": "Katika dharura. pata msaada sasa",
+    "crisisLink": "Uko katika dharura? Pata msaada sasa",
     "stepOf": "Hatua {{n}} ya {{total}}",
     "quoteLine1": "Akili tulivu",
     "quoteLine2": "inajenga kesho yenye mwanga zaidi.",
@@ -125,7 +125,7 @@
     "worse": "vibaya zaidi",
     "skip": "ruka",
     "justClose": "funga hii tu",
-    "tryAgainPrompt": "Nilijaribu. ninajisikiaje sasa?",
+    "tryAgainPrompt": "Nilijaribu. Ninajisikiaje sasa?",
     "notSomethingToClick": "kitu cha kufanya, si mahali pa kubonyeza",
     "toolkitRecommendationBody": "Zana inayolingana na ulichoandika.",
     "libraryGuideBody": "Usomaji mfupi unaolingana na ulichoandika.",

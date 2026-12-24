@@ -2809,8 +2809,8 @@
       "websiteLabel": "ప్రాక్టీస్ వెబ్‌సైట్",
       "websitePlaceholder": "https://yourpractice.com",
       "socialLinksLabel": "సోషల్ లింక్‌లు",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
+      "linkedinPlaceholder": "LinkedIn లింక్",
+      "instagramPlaceholder": "Instagram లింక్",
       "twitterPlaceholder": "X / Twitter చిరునామా (URL)"
     },
     "step6": {

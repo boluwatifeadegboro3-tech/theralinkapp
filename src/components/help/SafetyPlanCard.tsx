@@ -1,3 +1,4 @@
+import { keepPhoneOrder } from '@/lib/phoneDirection';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -73,7 +74,7 @@ export function SafetyPlanCard({ userId }: { userId?: string }) {
                   <a href={telHref(c.phone)} className="flex min-h-[52px] items-center gap-3 rounded-2xl bg-forest px-4 py-2.5 text-forest-foreground">
                     <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span className="flex-1 font-semibold">{t('safetyPlan.call', 'Call {{name}}', { name: c.name })}</span>
-                    <span className="text-sm">{c.phone}</span>
+                    <span className="text-sm">{keepPhoneOrder(c.phone)}</span>
                   </a>
                 ) : <span className="block rounded-2xl bg-muted/50 px-4 py-3 text-[15px]">{c.name}</span>}
               </li>

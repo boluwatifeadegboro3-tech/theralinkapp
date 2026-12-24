@@ -2809,8 +2809,8 @@
       "websiteLabel": "अभ्यासको वेबसाइट",
       "websitePlaceholder": "https://yourpractice.com",
       "socialLinksLabel": "सामाजिक लिङ्कहरू",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
+      "linkedinPlaceholder": "LinkedIn लिङ्क",
+      "instagramPlaceholder": "Instagram लिङ्क",
       "twitterPlaceholder": "X / Twitter को URL"
     },
     "step6": {

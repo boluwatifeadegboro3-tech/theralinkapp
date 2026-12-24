@@ -193,7 +193,7 @@
   },
   "weeklyProgress": {
     "title": "Wekelijkse Voortgang",
-    "checkIns": "Check-ins",
+    "checkIns": "Incheckingen",
     "modules": "Modules",
     "skills": "Vaardigheden"
   },
@@ -380,14 +380,14 @@
   "moodGoal.startBreaths": "Start 3 ademhalingen",
   "moodGoal.breathOf": "Ademhaling {{current}} van {{total}}",
   "moodGoal.whatFeltHard": "Wat voelde deze week zwaar?",
-  "moodGoal.optional": "(optional)",
+  "moodGoal.optional": "(optioneel)",
   "moodGoal.noJudgment": "Geen oordeel. merk het gewoon op...",
   "moodGoal.whatHelped": "Wat is één klein ding dat hielp?",
   "moodGoal.smallestThing": "Zelfs het kleinste ding telt...",
   "moodGoal.adjustTo": "Pas aan naar {{value}}",
   "moodGoal.removeGoal": "Doel voorlopig verwijderen",
   "reflection.description": "Neem een moment om terug te kijken op je dag. Wat houdt je bezig?",
-  "reflection.loading": "Loading...",
+  "reflection.loading": "Laden...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
   "reflection.placeholder": "Hoe voel je je? Wat gebeurde er vandaag? Waar ben je dankbaar voor?",
@@ -413,17 +413,17 @@
   "weekly.highestMood": "hoogste stemming",
   "weekly.vsLastWeek": "vs vorige week",
   "insights.premiumFeature": "Premium Functie",
-  "insights.upgrade": "Upgrade",
+  "insights.upgrade": "Upgraden",
   "feedback.helpImprove": "Help ons Theralink te verbeteren",
   "feedback.bugReport": "Bugmelding",
   "feedback.featureSuggestion": "Functiesuggestie",
   "feedback.other": "Overig",
   "feedback.yourMessage": "Jouw bericht",
   "feedback.placeholder": "Vertel ons wat er in je opkomt...",
-  "feedback.submitting": "Submitting...",
+  "feedback.submitting": "Verzenden...",
   "feedback.submitFeedback": "Feedback Versturen",
   "feedback.submitted": "Je feedback is verzonden.",
-  "feedback.error": "Error",
+  "feedback.error": "Fout",
   "feedback.errorDescription": "Feedback kon niet worden verzonden.",
   "feedback.shareFeedback": "Deel je feedback",
   "todaysFocus": {
@@ -851,7 +851,7 @@
         "talk_to_thera": {
           "title": "Bespreek het met Thera",
           "detail": "Ik heb alles wat je net deelde. We kunnen vanaf hier verdergaan.",
-          "cta": "Open Thera"
+          "cta": "Thera openen"
         },
         "ground_fallback": {
           "title": "Een minuut om tot rust te komen",
@@ -1280,7 +1280,7 @@
         "measures": {
           "mood": "Stemming",
           "stress": "Stress",
-          "checkins": "Check-ins",
+          "checkins": "Incheckingen",
           "reflections": "Geschreven reflecties"
         },
         "scales": {
@@ -1465,9 +1465,9 @@
         "body": "Circles voor groepssteun, een bibliotheek met begeleide cursussen, tools om te gronden of te resetten, en een manier om een echte therapeut te vinden als je er nog geen hebt — allemaal hier, wanneer je maar wilt."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "Herinneringen staan uit",
+        "body": "Herinneringen om in te checken staan in het begin uit. Wil je elke dag een zacht duwtje, open dan je meldingsinstellingen en zet herinneringen aan op een tijd die jou uitkomt.",
+        "actionLabel": "Meldingsinstellingen openen"
       },
       "betweenSessions": {
         "actionLabel": "Mijn therapeut openen",
@@ -2402,7 +2402,7 @@
       "breath_now": {
         "text": "Hoe voelt je ademhaling op dit moment?",
         "low": "Gespannen",
-        "high": "Open"
+        "high": "Openen"
       },
       "self_kindness": {
         "text": "Hoe vriendelijk ben je op dit moment voor jezelf?",
@@ -2578,7 +2578,7 @@
     "milestone": "Mijlpaal {{milestone}}",
     "filters": {
       "all": "Alle",
-      "checkIn": "Check-ins",
+      "checkIn": "Incheckingen",
       "reflection": "Reflecties",
       "skill": "Vaardigheden",
       "spiral": "Spiralen",
@@ -2737,7 +2737,7 @@
     "filterAria": "Items filteren",
     "filters": {
       "all": "Alle",
-      "checkins": "Check-ins",
+      "checkins": "Incheckingen",
       "journal": "Dagboek",
       "ritual": "Avondritueel",
       "toolkit": "Opgeslagen",
@@ -2968,13 +2968,13 @@
       "oppositeAction": "Tegenovergestelde actie",
       "valuesCompass": "Waardenkompas",
       "momentRestlessWrite": "Onrustig: volgende stap",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "Je eigen Moment",
       "momentSelfDoubtWrite": "Zelftwijfel: opgeschreven",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Reflectie uit de Bibliotheek",
+      "momentAshamedWrite": "Schaamte: vriendelijke woorden",
+      "momentTearfulWrite": "Huilerig: waar het over gaat",
+      "momentDreadingWrite": "Ergens tegen opzien: één kleine stap",
+      "momentGuiltyWrite": "Schuldgevoel: goedmaken of loslaten",
       "momentWorstBestLikelyWrite": "Slechtste, beste, meest waarschijnlijke",
       "momentMessageMyExWrite": "Een bericht dat ik niet verstuurde",
       "momentThinkingAboutThemWrite": "Het hele plaatje",
@@ -3008,7 +3008,7 @@
   },
   "timeline": {
     "kindLabels": {
-      "check_in": "Check-in",
+      "check_in": "Inchecken",
       "reflection": "Reflectie",
       "tool": "Tool",
       "moment": "Moment",
@@ -3017,9 +3017,9 @@
     },
     "filters": {
       "all": "Alle",
-      "check_in": "Check-ins",
+      "check_in": "Incheckingen",
       "reflection": "Reflecties",
-      "tool": "Tools",
+      "tool": "Hulpmiddelen",
       "moment": "Momenten",
       "chat": "Thera",
       "milestone": "Mijlpalen",
@@ -3027,7 +3027,7 @@
       "negative": "Zware dagen"
     },
     "moodWord": {
-      "default": "Check-in",
+      "default": "Inchecken",
       "light": "Licht",
       "steady": "Stabiel",
       "tender": "Teder",
@@ -3134,7 +3134,7 @@
       "completed": "Voltooid"
     },
     "historyKind": {
-      "checkIn": "Check-in",
+      "checkIn": "Inchecken",
       "journal": "Dagboek",
       "reflection": "Reflectie",
       "eveningRitual": "Avondritueel",
@@ -3353,8 +3353,8 @@
       "theraEyebrow": "Erover praten",
       "theraTitle": "Praat hierover met Thera",
       "theraBody": "Breng dit in een gesprek. Al ingevuld met wat je hebt benoemd.",
-      "openThera": "Open Thera",
-      "start": "Start",
+      "openThera": "Thera openen",
+      "start": "Starten",
       "write": "Schrijf",
       "unsafeNotice": "Als dit nu onveilig is, tik hier voor crisisondersteuning.",
       "heading": "Jouw pad voor de komende paar minuten",
@@ -3887,7 +3887,7 @@
   "momentsAll": {
     "title": "Momenten",
     "titleMoments": "Momenten",
-    "back": "Home",
+    "back": "Start",
     "subtitle": "Korte begeleide hulp bij veelvoorkomende moeilijke momenten. Je staat er bij geen ervan alleen voor.",
     "captureTitle": "Leg een moment vast",
     "captureBody": "Bewaar een gevoel, een gedachte of een succes.",
@@ -3914,7 +3914,7 @@
     "title": "Wat kan je therapeut zien?",
     "intro": "Je bent verbonden en er is nog niets gedeeld. Door te delen begrijpt je therapeut je week beter. Je kunt dit altijd wijzigen in Privacy.",
     "legend": "Mijn therapeut kan zien",
-    "checkIns": "Check-ins",
+    "checkIns": "Incheckingen",
     "checkInsBody": "Hoe je je voelde, wat je schreef en de resultaten van je check-up",
     "practices": "Teksten en oefeningen",
     "practicesBody": "Je journal, oefeningen, Momenten en de stappen die je afrondt",

@@ -1468,7 +1468,7 @@
     "tierFree": "رایگان (دسترسی زودهنگام)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "سازمانی",
     "paymentFailed": "پرداخت ناموفق بود. {{tier}} متوقف شد",
     "accessLimited": "دسترسی به ۳ مراجع از {{count}} مراجع شما محدود شده است. همهٔ داده‌های مراجعان امن هستند.",
     "updateBilling": "به‌روزرسانی صورت‌حساب",
@@ -1632,7 +1632,7 @@
       "free": "رایگان",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "سازمانی"
     },
     "customPrice": "سفارشی",
     "redirecting": "در حال هدایت...",

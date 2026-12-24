@@ -1790,7 +1790,7 @@
     "fields": {
       "displayName": "표시 이름",
       "pronouns": "대명사",
-      "pronounsPlaceholder": "she/her",
+      "pronounsPlaceholder": "그녀/그녀의",
       "professionalTitle": "직함",
       "professionalTitlePlaceholder": "예: 상담사, 심리치료사, 박사",
       "professionalTitleHelp": "인사말과 프로필에 사용됩니다. 비워두면 이름만 표시됩니다.",
@@ -1829,7 +1829,7 @@
       "responseTime48h": "48시간 이내",
       "yearsOfExperience": "경력 연수",
       "city": "도시",
-      "cityPlaceholder": "London",
+      "cityPlaceholder": "런던",
       "country": "국가",
       "countryPlaceholder": "영국",
       "acceptedCountries": "내담자를 받는 국가 / 지역",

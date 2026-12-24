@@ -100,21 +100,21 @@
   "benefits": {
     "subtitle": "Theralink 幫助治療師：",
     "items": [
-      "Improve client engagement between sessions",
-      "Support emotional regulation between sessions",
-      "Reduce session catch-up time",
-      "Strengthen therapy continuity",
-      "Support therapeutic progress outside sessions"
+      "改善客戶在療程之間的參與度",
+      "支持療程之間的情緒調節",
+      "減少療程中補上近況的時間",
+      "加強治療的連續性",
+      "支持療程之外的治療進展"
     ]
   },
   "trust": {
     "title": "設計時考慮到臨床責任",
     "items": [
-      "Clients control what they share",
-      "No therapy session recordings",
-      "Not a replacement for therapy",
-      "Privacy-focused design",
-      "GDPR aware development"
+      "客戶控制他們分享的內容",
+      "不錄製療程",
+      "不能替代治療",
+      "注重隱私的設計",
+      "符合 GDPR 的開發"
     ]
   },
   "socialProof": {

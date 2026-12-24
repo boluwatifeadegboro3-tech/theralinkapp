@@ -11,11 +11,11 @@
     "button": "今すぐチェックイン",
     "buttonAgain": "今すぐチェックイン",
     "complete": "チェックインを完了する",
-    "saving": "Saving...",
+    "saving": "保存しています...",
     "moodQuestion": "今の気分はどうですか？",
     "stressQuestion": "今、どのくらいストレスを感じていますか？",
     "feelingsQuestion": "今、どんな感情がありますか？",
-    "feelingsOptional": "(optional)",
+    "feelingsOptional": "（任意）",
     "reflectionPlaceholder": "少し時間をとって振り返ってみましょう...",
     "characters": "{{current}}/{{max}} 文字",
     "privacyNotice": "氏名、住所、個人を特定できる詳細情報は含めないでください。",
@@ -59,7 +59,7 @@
       "title": "思考のリセット",
       "description": "思考が渦巻いているとき、構造化された呼吸エクササイズが心の余裕を作る助けになります。",
       "whyHelps": "思考と思考の間に余白を作ることで、圧倒される感覚が和らぎます。",
-      "action": "Reset"
+      "action": "リセット"
     },
     "peerCircle": {
       "title": "他の人とつながる",
@@ -233,7 +233,7 @@
     "title": "あなたの旅を続けましょう",
     "progress": "{{percent}}% 完了",
     "nextModule": "次へ：{{title}}",
-    "button": "Continue"
+    "button": "続ける"
   },
   "featureInfo": {
     "checkIn": "30秒で今の気分を記録しましょう。これにより時間の経過とともにパターンを把握し、あなたの体験をパーソナライズするのに役立ちます。",
@@ -276,29 +276,29 @@
   },
   "mood": {
     "veryLow": "とても低い",
-    "low": "Low",
-    "neutral": "Neutral",
-    "good": "Good",
-    "great": "Great"
+    "low": "落ち込み",
+    "neutral": "普通",
+    "good": "良好",
+    "great": "とても良い"
   },
   "stress": {
     "veryCalm": "とても穏やか",
-    "calm": "Calm",
-    "neutral": "Neutral",
-    "stressed": "Stressed",
+    "calm": "穏やか",
+    "neutral": "普通",
+    "stressed": "ストレスを感じる",
     "veryStressed": "とてもストレスが多い"
   },
   "feelings": {
-    "anxious": "Anxious",
-    "tired": "Tired",
-    "hopeful": "Hopeful",
-    "overwhelmed": "Overwhelmed",
-    "grateful": "Grateful",
-    "frustrated": "Frustrated",
-    "calm": "Calm",
-    "lonely": "Lonely",
-    "sad": "Sad",
-    "focused": "Focused"
+    "anxious": "不安",
+    "tired": "疲れた",
+    "hopeful": "希望を感じる",
+    "overwhelmed": "圧倒されている",
+    "grateful": "感謝している",
+    "frustrated": "苛立ち",
+    "calm": "穏やか",
+    "lonely": "孤独",
+    "sad": "悲しい",
+    "focused": "集中している"
   },
   "quickActions": {
     "title": "今、何が必要ですか？",
@@ -320,7 +320,7 @@
     "step2Desc": "すぐにガイダンスが欲しいときはTheraとチャットしたり、手早くリセットしたいときはライブラリからスキルを試したりできます。",
     "step3Title": "トラックでさらに深めましょう",
     "step3Desc": "ガイド付きトラックを始めて、長く役立つスキルを身につけましょう。各トラックには専門家が設計した短いモジュールがあり、自分のペースで進められます。",
-    "next": "Next",
+    "next": "次へ",
     "getStarted": "始める"
   },
   "supportModal": {
@@ -348,14 +348,14 @@
   },
   "weeklyProgress": {
     "title": "週間の進捗",
-    "checkIns": "Check-ins",
-    "modules": "Modules",
-    "skills": "Skills"
+    "checkIns": "チェックイン",
+    "modules": "モジュール",
+    "skills": "スキル"
   },
   "trends": {
     "title": "あなたの傾向",
-    "mood": "Mood",
-    "stress": "Stress",
+    "mood": "気分",
+    "stress": "ストレス",
     "noData": "Complete check-ins to see your trends"
   },
   "tracks": {
@@ -381,14 +381,14 @@
   "moodGoal.startBreaths": "3回の呼吸を始める",
   "moodGoal.breathOf": "呼吸 {{current}}/{{total}}",
   "moodGoal.whatFeltHard": "今週、つらかったことは何ですか？",
-  "moodGoal.optional": "(optional)",
+  "moodGoal.optional": "（任意）",
   "moodGoal.noJudgment": "判断せず、ただ気づくだけで大丈夫です...",
   "moodGoal.whatHelped": "助けになった小さなことは何ですか？",
   "moodGoal.smallestThing": "どんなに小さなことでも構いません...",
   "moodGoal.adjustTo": "{{value}}に調整する",
   "moodGoal.removeGoal": "今は目標を削除する",
   "reflection.description": "少し時間をとって今日一日を振り返ってみましょう。今、何を考えていますか？",
-  "reflection.loading": "Loading...",
+  "reflection.loading": "読み込んでいます...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
   "reflection.placeholder": "今の気分は？今日は何がありましたか？感謝していることは？",
@@ -414,17 +414,17 @@
   "weekly.highestMood": "最高の気分",
   "weekly.vsLastWeek": "先週比",
   "insights.premiumFeature": "プレミアム機能",
-  "insights.upgrade": "Upgrade",
+  "insights.upgrade": "アップグレード",
   "feedback.helpImprove": "Theralinkの改善にご協力ください",
   "feedback.bugReport": "バグ報告",
   "feedback.featureSuggestion": "機能の提案",
   "feedback.other": "その他",
   "feedback.yourMessage": "メッセージ",
   "feedback.placeholder": "お考えをお聞かせください...",
-  "feedback.submitting": "Submitting...",
+  "feedback.submitting": "送信しています...",
   "feedback.submitFeedback": "フィードバックを送信",
   "feedback.submitted": "フィードバックを送信しました。",
-  "feedback.error": "Error",
+  "feedback.error": "エラー",
   "feedback.errorDescription": "フィードバックを送信できませんでした。",
   "feedback.shareFeedback": "フィードバックを共有する",
   "todaysFocus": {
@@ -1466,9 +1466,9 @@
         "body": "グループサポートのためのサークル、ガイド付きコースのライブラリ、グラウンディングやリセットのためのツール、まだセラピストがいない場合に本物のセラピストを見つける方法 — 必要なときはいつでもここにあります。"
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "リマインダーはオフです",
+        "body": "チェックインのリマインダーは、最初はオフになっています。毎日さりげないお知らせがほしい場合は、通知設定を開き、都合のよい時間にリマインダーをオンにしてください。",
+        "actionLabel": "通知設定を開く"
       },
       "betweenSessions": {
         "actionLabel": "マイセラピストを開く",
@@ -2969,13 +2969,13 @@
       "oppositeAction": "反対の行動",
       "valuesCompass": "価値観コンパス",
       "momentRestlessWrite": "そわそわ：次の一歩",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "自分だけのモーメント",
       "momentSelfDoubtWrite": "自信のなさ：書き出したこと",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "ライブラリの振り返り",
+      "momentAshamedWrite": "恥ずかしさ：やさしい言葉",
+      "momentTearfulWrite": "涙が出そう：何についてか",
+      "momentDreadingWrite": "気が重い：小さな一歩",
+      "momentGuiltyWrite": "罪悪感：償うか、手放すか",
       "momentWorstBestLikelyWrite": "最悪、最良、最もありそうなこと",
       "momentMessageMyExWrite": "送らなかったメッセージ",
       "momentThinkingAboutThemWrite": "全体像",

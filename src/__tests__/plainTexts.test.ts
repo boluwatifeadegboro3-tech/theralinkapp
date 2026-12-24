@@ -34,4 +34,25 @@ describe('every language has every text', () => {
     };
     expect([...keyed.keys()].filter((id) => !has(...(id.split(':') as [string, string])))).toEqual([]);
   });
+
+  // Addresses, pronouns and the names of trainings and degrees.
+  const SAME_EVERYWHERE = /@|https?:|she\/her|EMDR|Master of Arts/;
+  // A label can be in every file and still be a copy of the English.
+  it.each(languages)('%s: no sentences left in English', (lang) => {
+    const copied: string[] = [];
+    const compare = (en: unknown, other: unknown, at: string) => {
+      if (typeof en === 'string') {
+        const words = en.replace(/\{\{.*?\}\}|<[^>]+>/g, '').match(/[a-z]{2,}/g) ?? [];
+        if (en === other && words.length > 3 && !SAME_EVERYWHERE.test(en)) copied.push(at);
+      } else if (en && other && typeof en === 'object' && typeof other === 'object') {
+        for (const [key, value] of Object.entries(en)) compare(value, (other as Record<string, unknown>)[key], `${at}.${key}`);
+      }
+    };
+    for (const file of readdirSync(`${LOCALES}/en`)) {
+      if (/^(admin|moderator|plain)\.json$/.test(file)) continue;
+      const read = (l: string) => JSON.parse(readFileSync(`${LOCALES}/${l}/${file}`, 'utf8'));
+      compare(read('en'), read(lang), file);
+    }
+    expect(copied).toEqual([]);
+  });
 });

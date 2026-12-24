@@ -1825,9 +1825,9 @@
       "responseTime48h": "48 گھنٹوں کے اندر",
       "yearsOfExperience": "تجربے کے سال",
       "city": "شہر",
-      "cityPlaceholder": "London",
+      "cityPlaceholder": "لندن",
       "country": "ملک",
-      "countryPlaceholder": "United Kingdom",
+      "countryPlaceholder": "برطانیہ",
       "acceptedCountries": "ممالک / علاقے جہاں آپ کلائنٹس قبول کرتے ہیں",
       "acceptedCountriesHelp": "کلائنٹس اسے آپ کی عوامی پروفائل پر دیکھیں گے اور ملک کے لحاظ سے فلٹر کر سکتے ہیں۔",
       "clientLocationNote": "کلائنٹ کے مقام کا نوٹ",
@@ -2787,8 +2787,8 @@
       "websiteLabel": "پریکٹس ویب سائٹ",
       "websitePlaceholder": "https://yourpractice.com",
       "socialLinksLabel": "سوشل لنکس",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
+      "linkedinPlaceholder": "LinkedIn کا لنک",
+      "instagramPlaceholder": "Instagram کا لنک",
       "twitterPlaceholder": "X / Twitter کا URL"
     },
     "step6": {
@@ -2918,7 +2918,7 @@
         "مینڈرن"
       ],
       "clientCountries": [
-        "United Kingdom",
+        "برطانیہ",
         "Ireland",
         "United States",
         "Canada",

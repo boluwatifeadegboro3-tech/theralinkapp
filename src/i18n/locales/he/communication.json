@@ -116,9 +116,9 @@
       "completed": "בוצע",
       "skipped": "דולג"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "מכינים את השיחה שלכם…",
+    "linkError": "לא הצלחנו לפתוח את השיחה כרגע.",
+    "tryAgain": "נסו שוב",
     "therapistFallback": "המטפל/ת שלכם",
     "days_other": "{{count}} ימים",
     "message": "הודעה ל{{name}}",

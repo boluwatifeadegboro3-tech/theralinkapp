@@ -99,7 +99,7 @@
   },
   "header": {
     "title": "Terapeutportal",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Oversigt"
   },
   "dashboard": {
     "greeting": {
@@ -138,7 +138,7 @@
     "insights": "Indsigtsdashboard",
     "sessionPrep": "Sessionsforberedelse",
     "workspace": "Arbejdsområde",
-    "moderation": "Moderation",
+    "moderation": "Moderering",
     "verification": "Verifikation",
     "subscription": "Abonnement"
   },
@@ -240,7 +240,7 @@
     "scheduleFirstSession": "Planlæg din første session",
     "noAssessmentsYet": "Ingen kliniske vurderinger endnu",
     "noAssessmentsBody": "Denne klient har ikke gennemført nogen PHQ-9- eller GAD-7-vurderinger.",
-    "phq9": "PHQ-9 (Depression)",
+    "phq9": "PHQ-9 (depression)",
     "gad7": "GAD-7 (Angst)",
     "trend": {
       "improving": "↓ Forbedres",
@@ -2022,7 +2022,7 @@
       "clientWork": "Klienter"
     },
     "items": {
-      "dashboard": "Dashboard",
+      "dashboard": "Oversigt",
       "clients": "Klienter",
       "tasks": "Opgaver",
       "requests": "Anmodninger",

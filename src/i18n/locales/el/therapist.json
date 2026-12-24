@@ -1454,7 +1454,7 @@
     "tierFree": "Δωρεάν (Πρώιμη Πρόσβαση)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Επιχειρήσεις",
     "paymentFailed": "Η πληρωμή απέτυχε. Το {{tier}} τέθηκε σε παύση",
     "accessLimited": "Η πρόσβαση περιορίζεται σε 3 από τους {{count}} πελάτες σας. Όλα τα δεδομένα των πελατών είναι ασφαλή.",
     "updateBilling": "Ενημέρωση χρέωσης",
@@ -1610,7 +1610,7 @@
       "free": "Δωρεάν",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Επιχειρήσεις"
     },
     "customPrice": "Κατόπιν συμφωνίας",
     "redirecting": "Ανακατεύθυνση...",

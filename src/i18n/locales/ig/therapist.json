@@ -62,7 +62,7 @@
     "requestSessionWith": "Rịọ nnọkọ na {{name}}",
     "theyllReplyByEmail": "Ha ga-azaghachi site na email. na-abụkarị n'ime ụbọchị ole na ole.",
     "yourName": "Aha gị",
-    "email": "Email",
+    "email": "Ozi-e",
     "aBitAboutLookingFor": "Ntakịrị banyere ihe ị na-achọ",
     "optionalFewSentences": "Nke ọ bụla. Ahịrịokwu ole na ole ezuru.",
     "preferredDaysOrTimes": "Ụbọchị ma ọ bụ oge ị kacha mmasị",
@@ -1339,7 +1339,7 @@
       "Wen",
       "Tọz",
       "Fraị",
-      "Sat"
+      "Satọdee"
     ],
     "suppressShort": "Kwụsịtụ ọkwa niile",
     "suppressDescShort": "Push ma ọ bụ email adịghị. Ihe ngosi na-apụta mgbe i mepere Theralink.",
@@ -1454,7 +1454,7 @@
     "tierFree": "N'efu (Ohere Mbụ)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Ụlọ ọrụ",
     "paymentFailed": "Ịkwụ ụgwọ dara. {{tier}} akwụsịrị nwa oge",
     "accessLimited": "Ohere ịnweta gbochiri ruo 3 nke ndị ahịa gị {{count}}. Data ndị ahịa niile dị nchekwa.",
     "updateBilling": "Melite ịkwụ ụgwọ",
@@ -1548,7 +1548,7 @@
     "acceptingClients": "Na-anabata ndị ahịa",
     "moreFilters": "Nnyocha ndị ọzọ",
     "whatTheyHelpWith": "Ihe ha na-enyere aka na ya",
-    "modality": "Modality",
+    "modality": "Ụzọ ọgwụgwọ",
     "languagesSpoken": "Asụsụ a na-asụ",
     "sessionFormat": "Ụdị nnọkọ",
     "any": "Ọ Bụla",
@@ -1610,7 +1610,7 @@
       "free": "N'efu",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Ụlọ ọrụ"
     },
     "customPrice": "Ahaziri",
     "redirecting": "Na-eduzigharị...",
@@ -2287,7 +2287,7 @@
     "title": "Mmasị Ọkwa",
     "subtitle": "Họrọ ihe ị chọrọ ka a kpọọ gị maka ya. Ọkwa okwu mberede na-abatakwa mgbe niile.",
     "saveFailedTitle": "Enweghị ike ichekwa",
-    "email": "Email",
+    "email": "Ozi-e",
     "rows": {
       "clientActivity": {
         "label": "Omume Onye Ahịa",
@@ -2488,7 +2488,7 @@
       "wed": "Wen",
       "thu": "Tọz",
       "fri": "Fraị",
-      "sat": "Sat",
+      "sat": "Satọdee",
       "sun": "Sọn"
     },
     "winLabels": {
@@ -2557,7 +2557,7 @@
     "visitPracticeWebsite": "Weebụsaịtị Ọrụ",
     "qualifications": "Akwụkwọ Ikike",
     "therapyTypes": "Ụdị Ọgwụgwọ",
-    "modality": "Modality",
+    "modality": "Ụzọ ọgwụgwọ",
     "practicalInformation": "Ozi Bara Uru",
     "fee": "Ọnụ Ahịa",
     "perSession": "kwa nnọkọ",
@@ -2907,20 +2907,20 @@
       ],
       "languages": [
         "Bekee",
-        "Spanish",
-        "French",
-        "German",
-        "Arabic",
-        "Hindi",
-        "Urdu",
-        "Portuguese",
-        "Italian",
-        "Mandarin"
+        "Asụsụ Spanish",
+        "Asụsụ French",
+        "Asụsụ German",
+        "Asụsụ Arabik",
+        "Asụsụ Hindi",
+        "Asụsụ Urdu",
+        "Asụsụ Portuguese",
+        "Asụsụ Italian",
+        "Asụsụ Mandarin"
       ],
       "clientCountries": [
         "United Kingdom",
         "Ireland",
-        "United States",
+        "Amerịka",
         "Canada",
         "Australia",
         "New Zealand",
@@ -3077,7 +3077,7 @@
       "sub1": {
         "fullNameLabel": "Aha Zuru Ezu *",
         "fullNamePlaceholder": "Dr. Jane Smith",
-        "emailLabel": "Email",
+        "emailLabel": "Ozi-e",
         "emailHint": "Si n'akaụntụ gị",
         "phoneLabel": "Nọmba Ekwentị",
         "phonePlaceholder": "+1 (555) 123-4567",
@@ -3208,7 +3208,7 @@
       "subtitle": "Lelee nkọwa gị n'okpuru, mgbe ahụ bunye akwụkwọ arịrịọ gị maka nyocha.",
       "summaryTitle": "Nchịkọta Akwụkwọ Arịrịọ",
       "name": "Aha",
-      "email": "Email",
+      "email": "Ozi-e",
       "titleLabel": "Utu Aha",
       "licence": "Akwụkwọ Ikike",
       "specialties": "Ọkachamara",

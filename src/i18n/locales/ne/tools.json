@@ -628,48 +628,48 @@
             "time": "3 मिनेट"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "लाज हल्का पार्नुहोस्",
+            "description": "लाज वा अप्ठ्यारोको तातो लहरलाई नरम पार्नुहोस्",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "आँसु आउन खोज्दा",
+            "description": "आँसुको लहरलाई सुरक्षित रूपमा बगेर जान दिनुहोस्",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "आउने कुराको डर",
+            "description": "आउने कुनै कुराको डरलाई एउटा सानो कदममा बदल्नुहोस्",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "दोषी महसुससँग जुध्ने",
+            "description": "दोषी महसुस ठीक हो कि होइन हेर्नुहोस्, अनि सच्याउनुहोस् वा जान दिनुहोस्",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "मन दुखिरहेको बेला",
+            "description": "ब्रेकअप वा सम्बन्ध गुमेपछिको पीडालाई सम्हाल्नुहोस्",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "ईर्ष्या लाग्दा",
+            "description": "ईर्ष्या वा डाहलाई चिन्नुहोस्, त्यसको वशमा केही नगरी",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "घरको न्यास्रो",
+            "description": "घरको याद आउँदा वा टाढाको कसैको अभाव खट्किँदा सान्त्वना",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "परीक्षा वा अन्तर्वार्ताको आत्तिने भाव",
+            "description": "परीक्षा, जाँच वा अन्तर्वार्ताअघिको घबराहट शान्त पार्नुहोस्",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "झगडापछि",
+            "description": "झगडापछि शान्त हुनुहोस् र अर्को शान्त कदम छान्नुहोस्",
             "time": "3 min"
           },
           "pressure-feeling-stuck": {

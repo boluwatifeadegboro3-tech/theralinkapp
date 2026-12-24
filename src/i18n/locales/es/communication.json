@@ -116,9 +116,9 @@
       "completed": "Hecho",
       "skipped": "Omitido"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "Preparando tu llamada…",
+    "linkError": "No se pudo abrir la llamada en este momento.",
+    "tryAgain": "Intentar de nuevo",
     "therapistFallback": "tu terapeuta",
     "days_other": "{{count}} días",
     "message": "Escribir a {{name}}",

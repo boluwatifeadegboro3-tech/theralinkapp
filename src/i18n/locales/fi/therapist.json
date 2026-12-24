@@ -3232,7 +3232,7 @@
   "currencyOptions": {
     "GBP": "GBP, {{symbol}} Englannin punta",
     "USD": "USD, {{symbol}} Yhdysvaltain dollari",
-    "EUR": "EUR, {{symbol}} Euro",
+    "EUR": "EUR, {{symbol}} euro",
     "CAD": "CAD, {{symbol}} Kanadan dollari",
     "AUD": "AUD, {{symbol}} Australian dollari",
     "CHF": "CHF, {{symbol}} Sveitsin frangi",

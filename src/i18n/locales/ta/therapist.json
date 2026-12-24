@@ -1468,7 +1468,7 @@
     "tierFree": "இலவசம் (முன்கூட்டிய அணுகல்)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "எண்டர்பிரைஸ்",
     "paymentFailed": "கட்டணம் தோல்வியடைந்தது. {{tier}} இடைநிறுத்தப்பட்டது",
     "accessLimited": "உங்கள் {{count}} வாடிக்கையாளர்களில் 3 பேருக்கு மட்டுமே அணுகல். அனைத்து வாடிக்கையாளர் தரவும் பாதுகாப்பாக உள்ளது.",
     "updateBilling": "கட்டணத்தைப் புதுப்பி",
@@ -1632,7 +1632,7 @@
       "free": "இலவசம்",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "எண்டர்பிரைஸ்"
     },
     "customPrice": "தனிப்பயன்",
     "redirecting": "திருப்பி விடப்படுகிறது...",
@@ -1847,7 +1847,7 @@
       "responseTime48h": "48 மணிநேரத்திற்குள்",
       "yearsOfExperience": "அனுபவ ஆண்டுகள்",
       "city": "நகரம்",
-      "cityPlaceholder": "London",
+      "cityPlaceholder": "லண்டன்",
       "country": "நாடு",
       "countryPlaceholder": "ஐக்கிய இராச்சியம்",
       "acceptedCountries": "நீங்கள் வாடிக்கையாளர்களை ஏற்கும் நாடுகள் / பிராந்தியங்கள்",
@@ -2809,8 +2809,8 @@
       "websiteLabel": "பயிற்சி இணையதளம்",
       "websitePlaceholder": "https://yourpractice.com",
       "socialLinksLabel": "சமூக ஊடக இணைப்புகள்",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
+      "linkedinPlaceholder": "LinkedIn இணைப்பு",
+      "instagramPlaceholder": "Instagram இணைப்பு",
       "twitterPlaceholder": "X / Twitter இணைப்பு முகவரி"
     },
     "step6": {

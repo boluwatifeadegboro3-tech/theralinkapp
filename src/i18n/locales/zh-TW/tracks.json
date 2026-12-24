@@ -36,8 +36,8 @@
       "work-and-money": "工作與金錢",
       "identity-and-meaning": "自我認同與生命意義",
       "parenting": "親職教養",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "壓力與超載",
+      "body-image-and-eating": "身體意象與飲食",
       "neurodivergence": "神經多樣性",
       "addiction-and-recovery": "成癮與復原"
     },
@@ -498,10 +498,10 @@
       "title": "引導課程是高階版功能",
       "description": "解鎖所有引導式自助課程，透過結構化模組幫助你建立持久的技能。",
       "features": [
-        "6+ structured learning tracks",
-        "Expert-designed modules",
-        "Progress tracking & milestones",
-        "Personalized pacing"
+        "6 個以上結構化學習課程",
+        "由專家設計的模組",
+        "進度追蹤與里程碑",
+        "個人化節奏安排"
       ]
     }
   }

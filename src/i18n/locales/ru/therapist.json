@@ -1476,7 +1476,7 @@
     "upgrade": "Улучшить план",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Предприятие",
     "usageAria": "Использование мест для клиентов"
   },
   "suggestResourceDialog": {
@@ -1638,7 +1638,7 @@
       "free": "Бесплатный",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Предприятие"
     },
     "customPrice": "Индивидуально",
     "redirecting": "Перенаправление...",

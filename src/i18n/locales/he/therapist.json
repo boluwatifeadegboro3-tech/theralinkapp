@@ -1473,7 +1473,7 @@
     "tierFree": "חינם (גישה מוקדמת)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "ארגונים",
     "paymentFailed": "התשלום נכשל. {{tier}} מושהה",
     "accessLimited": "הגישה מוגבלת ל-3 מתוך {{count}} הלקוחות שלכם. כל נתוני הלקוחות בטוחים.",
     "updateBilling": "עדכון פרטי החיוב",
@@ -1638,7 +1638,7 @@
       "free": "חינם",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "ארגונים"
     },
     "customPrice": "מותאם",
     "redirecting": "מפנה...",

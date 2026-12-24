@@ -60,8 +60,8 @@
     "cognitive": "معرفي",
     "emotional": "التنظيم العاطفي",
     "all": "جميع الفئات",
-    "behavioral": "Behavioral",
-    "social": "Social",
+    "behavioral": "سلوكية",
+    "social": "التواصل الاجتماعي",
     "description": "صنّف المهارات حسب الفئة لإيجاد ما يناسب احتياجاتك الحالية"
   },
   "daily": {
@@ -76,9 +76,9 @@
     "clearSearch": "مسح البحث"
   },
   "difficulty": {
-    "beginner": "Beginner",
-    "intermediate": "Intermediate",
-    "advanced": "Advanced"
+    "beginner": "مبتدئ",
+    "intermediate": "متوسط",
+    "advanced": "متقدم"
   },
   "skillsPanel": {
     "description": "المهارات التي تمارسها أكثر من مرة. تصبح كل واحدة منها أسهل كلما عدت إليها، ويُحفظ تدريبك في سجلك.",

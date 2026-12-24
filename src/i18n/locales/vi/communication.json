@@ -116,9 +116,9 @@
       "completed": "Đã xong",
       "skipped": "Đã bỏ qua"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "Đang chuẩn bị cuộc gọi của bạn…",
+    "linkError": "Hiện không thể mở cuộc gọi.",
+    "tryAgain": "Thử lại",
     "days_other": "{{count}} ngày",
     "message": "Nhắn cho {{name}}",
     "therapistFallback": "chuyên gia trị liệu của bạn",

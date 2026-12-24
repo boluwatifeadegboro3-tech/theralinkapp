@@ -1,3 +1,4 @@
+import { keepPhoneOrder } from '@/lib/phoneDirection';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -193,7 +194,7 @@ export default function GetHelp() {
                           <a href={telHref(resource.phone)}>
                             <Button variant="soft" size="sm">
                               <Phone className="h-4 w-4" />
-                              {resource.phone}
+                              {keepPhoneOrder(resource.phone)}
                             </Button>
                           </a>
                         )}
@@ -253,7 +254,7 @@ export default function GetHelp() {
                               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3.5 text-sm font-semibold text-foreground hover:bg-muted/60"
                             >
                               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                              {resource.phone}
+                              {keepPhoneOrder(resource.phone)}
                             </a>
                           )}
                           {resource.url && (

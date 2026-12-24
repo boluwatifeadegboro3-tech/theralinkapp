@@ -268,13 +268,13 @@
     "modalityLabel": "विधि",
     "modalityPlaceholder": "जैसे: इंटीग्रेटिव",
     "modalitySuggestions": [
-      "Integrative",
+      "इंटीग्रेटिव",
       "CBT",
-      "Psychodynamic",
-      "Person-centred",
-      "Humanistic",
+      "साइकोडायनामिक",
+      "व्यक्ति-केंद्रित",
+      "मानवतावादी",
       "EMDR",
-      "Schema"
+      "स्कीमा"
     ],
     "photoLabel": "फ़ोटो",
     "regionLabel": "क्षेत्र या शहर (UK)",

@@ -36,8 +36,8 @@
       "work-and-money": "Iṣẹ́ àti Owó",
       "identity-and-meaning": "Ìdánimọ̀ àti Ìtumọ̀",
       "parenting": "Ipò Òbí",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "Ìnira àti ẹrù àpọ̀jù",
+      "body-image-and-eating": "Bí a ṣe ń wo ara wa àti oúnjẹ jíjẹ",
       "neurodivergence": "Ìyàtọ̀ nínú bí ọpọlọ ṣe ń ṣiṣẹ́",
       "addiction-and-recovery": "Bárakú àti ìmúbọ̀sípò"
     },
@@ -293,13 +293,13 @@
     "connectWithOthers": "Sopọ̀ pẹ̀lú àwọn ẹlòmíràn (kò pọndandan)",
     "returnToDashboard": "Padà sí dáṣíbodù",
     "days": {
-      "sunday": "Sunday",
-      "monday": "Monday",
-      "tuesday": "Tuesday",
-      "wednesday": "Wednesday",
-      "thursday": "Thursday",
-      "friday": "Friday",
-      "saturday": "Saturday"
+      "sunday": "Àìkú",
+      "monday": "Ajé",
+      "tuesday": "Ìsẹ́gun",
+      "wednesday": "Ọjọ́rú",
+      "thursday": "Ọjọ́bọ",
+      "friday": "Ẹtì",
+      "saturday": "Àbámẹ́ta"
     }
   },
   "trackFinder": {

@@ -36,8 +36,8 @@
       "work-and-money": "Arbete och pengar",
       "identity-and-meaning": "Identitet och mening",
       "parenting": "Föräldraskap",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "Press och överbelastning",
+      "body-image-and-eating": "Kroppsuppfattning och ätande",
       "neurodivergence": "Neurodivergens",
       "addiction-and-recovery": "Beroende och återhämtning"
     },
@@ -140,7 +140,7 @@
     "howWasIt": "Hur var denna modul?",
     "helpful": "Hjälpsam",
     "notHelpful": "Inte hjälpsam",
-    "neutral": "Neutral",
+    "neutral": "Neutralt",
     "thankYou": "Tack för din feedback!"
   },
   "pacing": {

@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Chatte mit Thera",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Übersicht"
   },
   "chat": {
     "placeholder": "Nachricht an Thera senden...",

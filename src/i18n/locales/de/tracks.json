@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Mein Programm",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Übersicht"
   },
   "list": {
     "recommended": "Für Sie empfohlen",
@@ -109,7 +109,7 @@
       "acceptance": "Akzeptanz",
       "emotions": "Emotionen",
       "mood": "Stimmung",
-      "burnout": "Burnout",
+      "burnout": "Erschöpfung",
       "sleep": "Schlaf",
       "self-compassion": "Selbstmitgefühl",
       "relationships": "Beziehungen",
@@ -222,7 +222,7 @@
     "lowEnergyPrefix": "Wenn sich heute alles schwer anfühlt, zählt auch das:",
     "buildingPattern": "Jedes Mal, wenn Sie das üben, bauen Sie ein Muster auf, auf das sich Ihr Geist verlassen kann.",
     "enoughForNow": "Das reicht für den Moment.",
-    "pause": "Pause",
+    "pause": "Pause machen",
     "listen": "Anhören",
     "ttsWhyThisHappens": "Warum das passiert.",
     "ttsWhatToDo": "Was Sie tun können.",

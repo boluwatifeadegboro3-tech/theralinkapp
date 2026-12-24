@@ -116,9 +116,9 @@
       "completed": "முடிந்தது",
       "skipped": "தவிர்க்கப்பட்டது"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "உங்கள் அழைப்பு தயாராகிறது…",
+    "linkError": "இப்போது அழைப்பைத் திறக்க முடியவில்லை.",
+    "tryAgain": "மீண்டும் முயற்சிக்கவும்",
     "therapistFallback": "உங்கள் சிகிச்சையாளர்",
     "days_other": "{{count}} நாட்கள்",
     "message": "{{name}}-க்குச் செய்தி அனுப்பு",

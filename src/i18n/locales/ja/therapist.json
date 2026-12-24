@@ -1789,7 +1789,7 @@
     "fields": {
       "displayName": "表示名",
       "pronouns": "代名詞",
-      "pronounsPlaceholder": "she/her",
+      "pronounsPlaceholder": "彼女/彼女の",
       "professionalTitle": "専門職の肩書き",
       "professionalTitlePlaceholder": "例：カウンセラー、心理療法士、医師",
       "professionalTitleHelp": "挨拶やプロフィールに使用されます。空欄にすると、お名前のみが表示されます。",
@@ -1828,7 +1828,7 @@
       "responseTime48h": "48時間以内",
       "yearsOfExperience": "臨床経験年数",
       "city": "市区町村",
-      "cityPlaceholder": "London",
+      "cityPlaceholder": "ロンドン",
       "country": "国",
       "countryPlaceholder": "イギリス",
       "acceptedCountries": "クライアントを受け入れている国・地域",

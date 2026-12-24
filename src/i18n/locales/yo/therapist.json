@@ -865,13 +865,13 @@
     "inactive": "Kò Ṣiṣẹ́",
     "remove": "Mú Kúrò",
     "days": {
-      "0": "Sunday",
-      "1": "Monday",
-      "2": "Tuesday",
-      "3": "Wednesday",
-      "4": "Thursday",
-      "5": "Friday",
-      "6": "Saturday"
+      "0": "Àìkú",
+      "1": "Ajé",
+      "2": "Ìsẹ́gun",
+      "3": "Ọjọ́rú",
+      "4": "Ọjọ́bọ",
+      "5": "Ẹtì",
+      "6": "Àbámẹ́ta"
     },
     "saving": "Ń Fi Pamọ́…",
     "saved": "Ìgbà tí ó wà lọ́wọ́ ti di ìmúdójúiwọ̀n.",
@@ -1333,13 +1333,13 @@
     "removeWindow": "Mú Àkókò Kúrò",
     "saveError": "Kò Lè Fi Pamọ́",
     "daysShort": [
-      "Sun",
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat"
+      "Àìkú",
+      "Ajé",
+      "Ìsẹ́gun",
+      "Ọjọ́rú",
+      "Ọjọ́bọ",
+      "Ẹtì",
+      "Àbámẹ́ta"
     ],
     "suppressShort": "Dá gbogbo ìfitónilétí dúró",
     "suppressDescShort": "Kò sí ìfitónilétí fóònù tàbí í-méèlì. Àwọn àmì yóò hàn nígbà tí o bá ṣí Theralink.",
@@ -1774,7 +1774,7 @@
     "fields": {
       "displayName": "Orúkọ Tí A Fihàn",
       "pronouns": "Àwọn Arọ́pò-Orúkọ",
-      "pronounsPlaceholder": "she/her",
+      "pronounsPlaceholder": "òun/rẹ̀",
       "professionalTitle": "Orí-Orúkọ Akọ́ṣẹ́mọṣẹ́",
       "professionalTitlePlaceholder": "f.à. Olùdámọ̀ràn, Onímọ̀-Ìtọ́jú Ẹ̀mí, Dr",
       "professionalTitleHelp": "A ń lò ó nínú ìkíni àti lórí ìwé àkọsílẹ̀ rẹ. Fi sílẹ̀ ní òfo láti fihàn orúkọ rẹ fúnra rẹ̀.",
@@ -1839,7 +1839,7 @@
       "goodFitIf": "Ó Bá Mu Tí… (ọ̀kan fún ìlà)",
       "qualifications": "Àwọn Ìwé-Ẹ̀rí (ọ̀kan fún ìlà)",
       "publicPronouns": "Àwọn Arọ́pò-Orúkọ (tí a fihàn lórí ìwé àkọsílẹ̀ gbogbogbò)",
-      "publicPronounsPlaceholder": "she/her",
+      "publicPronounsPlaceholder": "òun/rẹ̀",
       "publicPronounsHelp": "A fihàn sí àwọn alábàárà tí ń wo ìwé àkọsílẹ̀ gbogbogbò rẹ.",
       "shortBio": "Ìtàn Ara Ẹni Kúkúrú",
       "shortBioPlaceholder": "Àkópọ̀ gbólóhùn kan tàbí méjì tí a fihàn lókè ìtàn ara ẹni rẹ pípé.",
@@ -2920,7 +2920,7 @@
       "clientCountries": [
         "United Kingdom",
         "Ireland",
-        "United States",
+        "Amẹ́ríkà",
         "Canada",
         "Australia",
         "New Zealand",

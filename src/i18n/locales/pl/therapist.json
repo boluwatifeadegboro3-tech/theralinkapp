@@ -1943,7 +1943,7 @@
     "tierFree": "Bezpłatny (wczesny dostęp)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Organizacja",
     "paymentFailed": "Płatność nieudana. Plan {{tier}} wstrzymany",
     "accessLimited": "Dostęp ograniczony do 3 z {{count}} Twoich klientów. Wszystkie dane klientów są bezpieczne.",
     "updateBilling": "Zaktualizuj płatność",
@@ -2109,7 +2109,7 @@
       "free": "Bezpłatny",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Organizacja"
     },
     "customPrice": "Indywidualna",
     "redirecting": "Przekierowywanie...",
@@ -3266,7 +3266,7 @@
   "currencyOptions": {
     "GBP": "GBP, {{symbol}} Funt brytyjski",
     "USD": "USD, {{symbol}} Dolar amerykański",
-    "EUR": "EUR, {{symbol}} Euro",
+    "EUR": "EUR, {{symbol}} euro",
     "CAD": "CAD, {{symbol}} Dolar kanadyjski",
     "AUD": "AUD, {{symbol}} Dolar australijski",
     "CHF": "CHF, {{symbol}} Frank szwajcarski",

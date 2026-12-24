@@ -104,7 +104,7 @@
   "toasts": {
     "practiceLoggedTitle": "Na-log ang pagsasanay!",
     "practiceLoggedDescription": "Ipagpatuloy ang mahusay na gawain.",
-    "logErrorTitle": "Error",
+    "logErrorTitle": "May error",
     "logErrorDescription": "Hindi na-log ang pagsasanay. Pakisubukang muli."
   },
   "guidedSteps": {

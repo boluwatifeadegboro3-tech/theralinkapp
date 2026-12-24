@@ -44,7 +44,7 @@
     "removeClient": "Eliminar Cliente",
     "lastActive": "Última actividad {{date}}",
     "riskFlag": "Alerta de Riesgo Activa",
-    "prep": "Prep",
+    "prep": "Preparación",
     "view": "Ver",
     "chat": "Chat",
     "scheduleVideo": "Programar Video",
@@ -73,7 +73,7 @@
     "quickNotePlaceholder": "Escribe una observación rápida…",
     "quickNoteTypeFollowUp": "Seguimiento",
     "quickNoteTypeObservation": "Observación",
-    "quickNoteTypeCheckIn": "Check-in",
+    "quickNoteTypeCheckIn": "Registro",
     "engagementTitle": "Puntuación de compromiso",
     "engagementHigh": "Alto",
     "engagementMedium": "Medio",
@@ -723,7 +723,7 @@
     "high": "Alto",
     "medium": "Medio",
     "low": "Bajo",
-    "checkIns": "Check-ins",
+    "checkIns": "Registros",
     "modulesCompleted": "Módulos Completados",
     "lastLogin": "Último Acceso",
     "scoreTitle": "Puntuación de participación",
@@ -1462,7 +1462,7 @@
     "tierFree": "Gratis (Acceso Anticipado)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Empresa",
     "paymentFailed": "Pago fallido. {{tier}} pausado",
     "accessLimited": "Acceso limitado a 3 de tus {{count}} clientes. Todos los datos de clientes están seguros.",
     "updateBilling": "Actualizar facturación",
@@ -1515,7 +1515,7 @@
     "sendTo": "Enviar a {{name}}"
   },
   "therapistAdminView": {
-    "title": "Admin",
+    "title": "Administrador",
     "description": "Gestiona tu suscripción y configuración de moderación."
   },
   "therapistAnalyticsView": {
@@ -1626,7 +1626,7 @@
       "free": "Gratis",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Empresa"
     },
     "customPrice": "Personalizado",
     "redirecting": "Redirigiendo...",
@@ -3471,9 +3471,9 @@
   },
   "sharedEntries": {
     "filterAll": "Todos",
-    "typeCheckin": "Check-in",
+    "typeCheckin": "Registro",
     "typeMoment": "Momento",
-    "filterCheckins": "Check-ins",
+    "filterCheckins": "Registros",
     "filterAria": "Mostrar",
     "typePractice": "Práctica",
     "filterPractices": "Prácticas",

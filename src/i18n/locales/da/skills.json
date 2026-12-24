@@ -2,7 +2,7 @@
   "description": "Dit personlige værktøjssæt med {{count}} terapeutiske færdigheder. Hver færdighed er en praktisk øvelse, du kan bruge når som helst for at håndtere stress, regulere dine følelser og opbygge modstandskraft. Tryk på en færdighed for at lære mere og begynde at øve.",
   "header": {
     "title": "Dit færdighedsbibliotek",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Oversigt"
   },
   "search": {
     "placeholder": "Søg efter navn, kategori eller det, du har brug for hjælp til...",
@@ -66,7 +66,7 @@
     "cognitive": "Kognitiv",
     "emotional": "Følelsesregulering",
     "behavioral": "Adfærd",
-    "social": "Social",
+    "social": "Socialt",
     "all": "Alle kategorier",
     "description": "Filtrér færdigheder efter kategori for at finde det, der virker bedst for dine nuværende behov"
   },

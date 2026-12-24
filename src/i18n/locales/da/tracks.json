@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Mit program",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Oversigt"
   },
   "libraryPage": {
     "pageTitle": "Bibliotek · Theralink",
@@ -36,8 +36,8 @@
       "work-and-money": "Arbejde og penge",
       "identity-and-meaning": "Identitet og mening",
       "parenting": "Forældreskab",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "Pres og overbelastning",
+      "body-image-and-eating": "Kropsopfattelse og spisning",
       "neurodivergence": "Neurodivergens",
       "addiction-and-recovery": "Afhængighed og bedring"
     },
@@ -140,7 +140,7 @@
     "howWasIt": "Hvordan var dette modul?",
     "helpful": "Nyttigt",
     "notHelpful": "Ikke nyttigt",
-    "neutral": "Neutral",
+    "neutral": "Neutralt",
     "thankYou": "Tak for din feedback!"
   },
   "pacing": {

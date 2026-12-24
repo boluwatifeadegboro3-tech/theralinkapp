@@ -140,15 +140,15 @@
       "chips": [
         "我該從哪裡開始？",
         "有些事變了",
-        "Sit with me"
+        "陪我坐一會兒"
       ]
     },
     "todaysFocus": {
       "content": "你開啟了今天的重點。現在什麼對你來說最重要？",
       "chips": [
         "聊聊這件事",
-        "I feel stuck",
-        "Help me start"
+        "我覺得卡住了",
+        "幫我開始"
       ]
     },
     "rightNow": {
@@ -162,7 +162,7 @@
     "laterToday": {
       "content": "你開啟了「稍後」。你希望這一天剩下的時間是什麼感覺？",
       "chips": [
-        "I need a plan",
+        "我需要一個計畫",
         "我為晚點的事感到焦慮",
         "幫我調整步調"
       ]
@@ -170,16 +170,16 @@
     "tonight": {
       "content": "你開啟了今晚的步驟。今天什麼感覺最沉重？",
       "chips": [
-        "Wind me down",
-        "I can't sleep",
+        "幫我放鬆下來",
+        "我睡不著",
         "陪我反思"
       ]
     },
     "reflection": {
       "content": "你正準備進行反思。什麼會更有幫助，梳理一下，還是單純被傾聽？",
       "chips": [
-        "Just listen",
-        "Help me unpack",
+        "只要聽我說",
+        "幫我梳理",
         "說出我的感受"
       ]
     },
@@ -188,13 +188,13 @@
       "chips": [
         "我們聊出來吧",
         "幫我找到合適的詞",
-        "Skip and write"
+        "跳過，直接寫"
       ]
     },
     "notification": {
       "content": "你是從一條通知過來的。是什麼讓你點進來的？",
       "chips": [
-        "A feeling",
+        "一種感受",
         "發生了一些事",
         "只是來簽到一下"
       ]
@@ -202,24 +202,24 @@
     "moodInsight": {
       "content": "你是從一條情緒洞察過來的。自上次打卡以來有什麼變化嗎？",
       "chips": [
-        "Yes, a lot",
-        "A little",
-        "Not really"
+        "是，很多",
+        "有一點",
+        "不太有"
       ]
     },
     "moment": {
       "content": "你剛從「{{label}}」過來。你想繼續停留在這種感覺裡，還是想深入看看背後是什麼？",
       "chips": [
-        "Stay with it",
+        "與它同在",
         "底下藏著什麼？",
-        "Ground me"
+        "幫我穩住"
       ]
     },
     "focusComplete": {
       "content": "你完成了今天的計畫。現在完成了，你真實的感受是什麼？",
       "chips": [
-        "Lighter",
-        "Still heavy",
+        "輕鬆一點",
+        "還是很沉重",
         "介於兩者之間"
       ]
     },
@@ -227,7 +227,7 @@
       "content": "你剛剛做了一次快速脈搏簽到。現在這背後真正的感受是什麼？",
       "chips": [
         "聊聊這件事",
-        "I need a hand",
+        "我需要有人幫忙",
         "只是來簽到一下"
       ]
     },
@@ -236,14 +236,14 @@
       "chips": [
         "還是很掙扎",
         "有一點幫助",
-        "I need to talk"
+        "我需要聊聊"
       ]
     },
     "carryingUpdateWithLabel": "你剛剛把「{{label}}」標記為最突出的事情。我想和你聊聊這個。",
     "withRef": {
       "content": "我看到你剛才在處理的事情：「{{ref}}」。我們從那裡繼續吧。",
       "chips": [
-        "Let's continue",
+        "我們繼續吧",
         "有些事改變了",
         "改為重新開始"
       ]

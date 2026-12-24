@@ -1,3 +1,4 @@
+import { phoneOrder } from '@/lib/phoneDirection';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -183,9 +184,11 @@ try {
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
+  .use(phoneOrder)
   .init({
     resources: { en: firstScreens },
     fallbackLng: 'en',
+    postProcess: ['phoneOrder'],
     supportedLngs: supportedLanguageCodes,
     // Some of our locale codes carry a region (en-US, and more regional
     // variants to come). A browser language that exactly matches one of

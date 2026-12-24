@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Therapeutenportal",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Übersicht"
   },
   "tabs": {
     "clients": "Klienten",
@@ -144,7 +144,7 @@
     "externalBanner": "Dies ist ein externer Klient, der nicht bei Theralink registriert ist. Sitzungsnotizen, Aufgaben und Terminplanung sind vollständig verfügbar. Check-in-Daten, Wohlbefindensaktivität und Nachrichten in der App erfordern ein Theralink-Konto.",
     "tabs": {
       "overview": "Übersicht",
-      "assessments": "Assessments",
+      "assessments": "Fragebögen",
       "chat": "Chat",
       "checkins": "Check-ins",
       "assignments": "Aufgaben",
@@ -1462,7 +1462,7 @@
     "tierFree": "Kostenlos (Frühzugang)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Unternehmen",
     "paymentFailed": "Zahlung fehlgeschlagen. {{tier}} pausiert",
     "accessLimited": "Zugriff auf 3 von {{count}} Ihrer Klienten beschränkt. Alle Klientendaten sind sicher.",
     "updateBilling": "Abrechnung aktualisieren",
@@ -1515,7 +1515,7 @@
     "sendTo": "An {{name}} senden"
   },
   "therapistAdminView": {
-    "title": "Admin",
+    "title": "Administrator",
     "description": "Verwalten Sie Ihr Abonnement und Ihre Moderationseinstellungen."
   },
   "therapistAnalyticsView": {
@@ -1626,7 +1626,7 @@
       "free": "Kostenlos",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Unternehmen"
     },
     "customPrice": "Individuell",
     "redirecting": "Wird weitergeleitet...",
@@ -1848,7 +1848,7 @@
       "educationDetailsPlaceholder": "Abschlüsse, Fortbildungen, Studienort.",
       "professionalMemberships": "Berufliche Mitgliedschaften (eine pro Zeile)",
       "additionalCertifications": "Zusätzliche Zertifizierungen",
-      "practiceWebsite": "Website",
+      "practiceWebsite": "Webseite",
       "insuranceAccepted": "Akzeptierte Versicherungen (durch Komma getrennt)",
       "cancellationPolicy": "Stornierungsbedingungen",
       "cancellationPolicyPlaceholder": "Was Klient:innen über Terminverschiebung oder -absage wissen sollten.",
@@ -2038,7 +2038,7 @@
       "clientWork": "Klienten"
     },
     "items": {
-      "dashboard": "Dashboard",
+      "dashboard": "Übersicht",
       "clients": "Klienten",
       "tasks": "Aufgaben",
       "requests": "Anfragen",
@@ -2919,7 +2919,7 @@
         "Berufsberatung",
         "Paartherapie",
         "Kinder & Jugendliche",
-        "Burnout"
+        "Erschöpfung"
       ],
       "languages": [
         "Englisch",

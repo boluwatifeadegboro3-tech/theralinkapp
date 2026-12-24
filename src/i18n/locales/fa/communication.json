@@ -116,9 +116,9 @@
       "completed": "انجام شده",
       "skipped": "رد شده"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "تماس شما در حال آماده شدن است…",
+    "linkError": "الان نشد تماس را باز کنیم.",
+    "tryAgain": "تلاش دوباره",
     "therapistFallback": "درمانگر شما",
     "days_other": "{{count}} روز",
     "message": "پیام به {{name}}",

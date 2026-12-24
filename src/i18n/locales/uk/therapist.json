@@ -1638,7 +1638,7 @@
     "tierFree": "Безкоштовний (ранній доступ)",
     "tierStarter": "Стартовий",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Для організацій",
     "paymentFailed": "Оплата не пройшла. {{tier}} призупинено",
     "accessLimited": "Доступ обмежено до 3 із ваших {{count}} клієнтів. Усі дані клієнтів у безпеці.",
     "updateBilling": "Оновити платіжні дані",
@@ -1804,7 +1804,7 @@
       "free": "Безкоштовний",
       "starter": "Стартовий",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Для організацій"
     },
     "customPrice": "Індивідуально",
     "redirecting": "Перенаправлення...",

@@ -2809,9 +2809,9 @@
       "websiteLabel": "অনুশীলন ওয়েবসাইট",
       "websitePlaceholder": "https://yourpractice.com",
       "socialLinksLabel": "সোশ্যাল লিঙ্ক",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
-      "twitterPlaceholder": "X / Twitter URL"
+      "linkedinPlaceholder": "LinkedIn লিংক",
+      "instagramPlaceholder": "Instagram লিংক",
+      "twitterPlaceholder": "X / Twitter লিংক"
     },
     "step6": {
       "officeAddressLabel": "অফিসের ঠিকানা",

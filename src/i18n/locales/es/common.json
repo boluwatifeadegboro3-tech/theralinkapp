@@ -16,7 +16,7 @@
     "moderation": "Moderación",
     "admin": "Administración",
     "enterprise": "Empresa",
-    "checkIn": "Check-in",
+    "checkIn": "Registro",
     "clients": "Clientes",
     "org": "Org",
     "moderate": "Moderar",
@@ -637,7 +637,7 @@
           "body": "Ejercicios de TCC, ACT y DBT"
         },
         "checkIn": {
-          "title": "Check-in",
+          "title": "Registro",
           "body": "Escribe lo que tienes en mente. Cerca de un minuto."
         },
         "focus": {

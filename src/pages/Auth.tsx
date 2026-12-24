@@ -39,16 +39,16 @@ interface QuestionnaireResponses {
   additionalContext: string;
 }
 
-const authSchema = z.object({
-  email: z.string().trim().email(FORM_ERRORS.email),
-  password: z.string().min(6, FORM_ERRORS.short),
-});
-
 const FORM_ERRORS = {
   email: 'Please enter a valid email address',
   short: 'Password must be at least 6 characters',
   mismatch: "Passwords don't match",
 };
+
+const authSchema = z.object({
+  email: z.string().trim().email(FORM_ERRORS.email),
+  password: z.string().min(6, FORM_ERRORS.short),
+});
 
 const emailSchema = z.object({
   email: z.string().trim().email(FORM_ERRORS.email),

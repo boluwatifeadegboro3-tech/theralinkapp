@@ -2,7 +2,7 @@
   "description": "Il tuo toolkit personale di {{count}} abilità terapeutiche. Ogni abilità è un esercizio pratico che puoi usare in qualsiasi momento per gestire lo stress, regolare le emozioni e costruire la resilienza. Tocca ogni abilità per saperne di più e iniziare a praticare.",
   "header": {
     "title": "La tua libreria di abilità",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Cruscotto"
   },
   "search": {
     "placeholder": "Cerca per nome abilità, categoria o per cosa hai bisogno di aiuto...",

@@ -48,7 +48,7 @@
     "stats": {
       "checkIns": "Rajistoci",
       "modules": "Sassa",
-      "circles": "Circles"
+      "circles": "Ƙungiyoyi"
     }
   },
   "profilePage": {
@@ -376,11 +376,11 @@
     "deleteProfileHint": "Yana cire ka daga Nemo Mai Ba da Shawarwarin Kwantar da Hankali kuma yana share bayanin jama'arka. Asusunka ya rage ba a canza ba.",
     "confirmDeleteProfile": "Share bayaninka na jama'a?\n\nWannan zai cire ka daga Nemo Mai Ba da Shawarwarin Kwantar da Hankali kuma ya share bayanin jama'arka (hoto, bayani, wuraren mayar hankali, da ƙari). Asusunka da bayanin sirri ba a shafa su ba. Za ka iya sake ƙirƙirar jerinka a kowane lokaci.",
     "modalitySuggestions": [
-      "Integrative",
+      "Haɗakar hanyoyi",
       "CBT",
-      "Psychodynamic",
+      "Mai duba zurfin zuciya",
       "Mai mayar hankali kan mutum",
-      "Humanistic",
+      "Mai mayar da hankali kan ɗan adam",
       "EMDR",
       "Schema"
     ],
@@ -393,10 +393,10 @@
       "Fotigal",
       "Yaren Poland",
       "Larabci",
-      "Urdu",
-      "Hindi",
-      "Mandarin",
-      "Cantonese"
+      "Yaren Urdu",
+      "Yaren Hindi",
+      "Yaren Mandarin",
+      "Yaren Cantonese"
     ],
     "sessionFormats": {
       "in_person": "Da kansa",

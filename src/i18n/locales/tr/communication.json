@@ -116,9 +116,9 @@
       "completed": "Tamamlandı",
       "skipped": "Atlandı"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "Görüşmen hazırlanıyor…",
+    "linkError": "Görüşme şu anda açılamadı.",
+    "tryAgain": "Tekrar dene",
     "days_other": "{{count}} gün",
     "message": "{{name}} ile mesajlaş",
     "therapistFallback": "terapistin",

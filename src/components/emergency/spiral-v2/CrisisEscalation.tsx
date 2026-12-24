@@ -1,3 +1,4 @@
+import { keepPhoneOrder } from '@/lib/phoneDirection';
 import { useSay } from '@/i18n/plain';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -75,7 +76,7 @@ export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
               <p className="text-sm font-medium text-foreground">{say(resource.title)}</p>
               {resource.description && <p className="text-xs text-muted-foreground">{say(resource.description)}</p>}
             </div>
-            <span className="text-sm font-medium text-primary shrink-0">{resource.phone}</span>
+            <span className="text-sm font-medium text-primary shrink-0">{keepPhoneOrder(resource.phone)}</span>
           </motion.a>
         ))}
       </div>

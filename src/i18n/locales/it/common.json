@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Home",
-    "dashboard": "Dashboard",
+    "dashboard": "Cruscotto",
     "tracks": "Percorsi",
     "circles": "Cerchie",
     "skills": "Abilità",
@@ -695,7 +695,7 @@
   },
   "becomeTherapistPage": {
     "signIn": "Accedi",
-    "dashboard": "Dashboard",
+    "dashboard": "Cruscotto",
     "heroBadge": "Unisciti alla Nostra Rete di Terapeuti Verificati",
     "heroTitle": "Aiuta le persone a guarire. alle tue condizioni.",
     "heroSubtitle": "Unisciti alla rete professionale di Theralink e sostieni i clienti tra le sessioni con strumenti basati sull'evidenza, preparazione delle sessioni assistita dall'IA e approfondimenti emotivi in tempo reale.",
