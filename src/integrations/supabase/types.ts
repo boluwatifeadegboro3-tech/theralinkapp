@@ -1263,6 +1263,8 @@ export type Database = {
           share_check_ins: boolean
           share_moments: boolean
           share_practices: boolean
+          sharing_decided_at: string | null
+          sharing_from: string | null
           updated_at: string
           user_id: string
         }
@@ -1271,6 +1273,8 @@ export type Database = {
           share_check_ins?: boolean
           share_moments?: boolean
           share_practices?: boolean
+          sharing_decided_at?: string | null
+          sharing_from?: string | null
           updated_at?: string
           user_id: string
         }
@@ -1278,6 +1282,8 @@ export type Database = {
           share_check_ins?: boolean
           share_moments?: boolean
           share_practices?: boolean
+          sharing_decided_at?: string | null
+          sharing_from?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -5887,6 +5893,33 @@ export type Database = {
           },
         ]
       }
+      therapist_client_private_details: {
+        Row: {
+          details: NonNullable<Json>
+          therapist_client_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          details?: NonNullable<Json>
+          therapist_client_id: string
+          updated_at?: string
+        }
+        Update: {
+          details?: NonNullable<Json>
+          therapist_client_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_client_private_details_therapist_client_id_fkey"
+            columns: ["therapist_client_id"]
+            isOneToOne: true
+            referencedRelation: "therapist_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       therapist_client_video_sessions: {
         Row: {
           calendar_event_id: string | null
@@ -8446,6 +8479,15 @@ export type Database = {
       }
       admin_engagement_summary: { Args: { p_days?: number }; Returns: Json }
       admin_founder_week: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_get_therapist_caseload_summary: {
+        Args: { p_therapist_id: string }
+        Returns: {
+          active_client_count: number
+          open_risk_flag_count: number
+          quiet_14d_count: number
+          quiet_7d_count: number
+        }[]
+      }
       admin_intake_pipeline_stats: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -8576,6 +8618,15 @@ export type Database = {
           used_seats: number
         }[]
       }
+      choose_sharing: {
+        Args: {
+          p_check_ins: boolean
+          p_include_saved: boolean
+          p_moments: boolean
+          p_practices: boolean
+        }
+        Returns: Json
+      }
       cleanup_user_data: {
         Args: { target_user_id: string }
         Returns: undefined
@@ -8587,6 +8638,14 @@ export type Database = {
       client_messaging_status: {
         Args: { p_therapist_client_id: string }
         Returns: Json
+      }
+      client_shares_activity: {
+        Args: { p_at: string; p_kind: string; p_owner: string }
+        Returns: boolean
+      }
+      client_sharing_choice_pending: {
+        Args: { p_client_id: string }
+        Returns: boolean
       }
       compute_therapist_profile_completeness: {
         Args: {
@@ -8972,6 +9031,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      get_my_sharing_choice: { Args: Record<PropertyKey, never>; Returns: Json }
       get_or_create_invite_token: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -9258,6 +9318,10 @@ export type Database = {
         Returns: undefined
       }
       rotate_invite_token: { Args: Record<PropertyKey, never>; Returns: string }
+      save_therapist_client_private_details: {
+        Args: { p_changes: Json; p_therapist_client_id: string }
+        Returns: undefined
+      }
       scan_text_for_risk: {
         Args: { p_text: string }
         Returns: {
@@ -9304,6 +9368,10 @@ export type Database = {
         Args: { p_amount: number; p_currency: string; p_therapist: string }
         Returns: undefined
       }
+      take_private_client_details: {
+        Args: { p_id: string; p_settings: Json }
+        Returns: Json
+      }
       therapist_accepts_card_payments: {
         Args: { _therapist_id: string }
         Returns: boolean
@@ -9327,6 +9395,14 @@ export type Database = {
       therapist_may_see: {
         Args: { p_at: string; p_owner: string }
         Returns: boolean
+      }
+      therapist_may_see_kind: {
+        Args: { p_at: string; p_kind: string; p_owner: string }
+        Returns: boolean
+      }
+      therapist_resolve_risk_flag: {
+        Args: { p_flag_id: string }
+        Returns: undefined
       }
       therapist_set_active_clients: {
         Args: { p_client_ids: string[] }
