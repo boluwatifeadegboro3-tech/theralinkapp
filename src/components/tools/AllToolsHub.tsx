@@ -510,7 +510,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] font-semibold leading-snug text-foreground">{tool.title}</span>
-                      <span className="mt-0.5 block line-clamp-2 text-[13px] leading-snug text-muted-foreground">{tool.description}</span>
+                      <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{tool.description}</span>
                     </span>
                     <span className="shrink-0 text-[12px] text-muted-foreground">{tool.time}</span>
                     <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />

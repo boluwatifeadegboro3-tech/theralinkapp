@@ -54,7 +54,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
   const focusStepId = params.get('from') === 'right_now' ? params.get('step') : null;
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [pickedGroup, setPickedGroup] = useState<string | null>(null);
+  const [pickedGroup, setPickedGroup] = useState<string | null>(() => params.get('group'));
 
   // Opening a skill straight from the finder: start the practice itself
   // rather than dropping the person into a filtered list.
@@ -137,7 +137,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
                     <button type="button" onClick={() => open(skill)} className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
                       <span className="min-w-0 flex-1">
                         <span className="block text-[15px] font-semibold leading-snug text-foreground">{skill.name}</span>
-                        {skill.description && <span className="mt-0.5 block line-clamp-2 text-[13px] leading-snug text-muted-foreground">{skill.description}</span>}
+                        {skill.description && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{skill.description}</span>}
                         {dots(skill.id)}
                       </span>
                       <span className="shrink-0 text-[12px] text-muted-foreground">{t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' })}</span>
