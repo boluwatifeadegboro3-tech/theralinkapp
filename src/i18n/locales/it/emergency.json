@@ -241,7 +241,7 @@
     "v2": {
       "inDanger": "In pericolo in questo momento?",
       "notSafe": "Non sono al sicuro",
-      "notSafeSub": "Ottieni aiuto ora da persone che possono aiutarti oggi",
+      "notSafeSub": "Chiedi aiuto ora da persone che possono aiutarti oggi",
       "howNow": "Come ti senti adesso?",
       "calmer": "Con più calma",
       "same": "Più o meno uguale",
@@ -360,7 +360,7 @@
         },
         {
           "title": "Nomina l'Emozione",
-          "instruction": "Dì a te stesso: \"Sto avendo un attacco di panico. Passerà. Il mio corpo è al sicuro.\""
+          "instruction": "Di' a te stesso: \"Sto avendo un attacco di panico. Passerà. Il mio corpo è al sicuro.\""
         },
         {
           "title": "Riformulazione Cognitiva",
