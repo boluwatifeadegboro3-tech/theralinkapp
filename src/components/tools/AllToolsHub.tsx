@@ -492,6 +492,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
         items={SECTIONS.map((section) => ({ id: section.id, label: shortTopic(section.label), image: sectionPhoto(section.id) }))}
         selected={pickedSection?.id ?? ''}
         onSelect={setPickedId}
+        twoRows
       />
       {pickedSection && (
         <div>

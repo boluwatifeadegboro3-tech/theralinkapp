@@ -1,14 +1,13 @@
 import { describe, it, expect } from 'vitest';
+import { renderHook } from '@testing-library/react';
 import { useToolSections, useNeedGroups } from '../useToolSections';
 
-// Both are plain functions (no hooks are actually called inside them), so
-// they're safe to call directly here with a stub translator.
 const t = (key: string) => key;
 
 describe('useNeedGroups keeps every tool from useToolSections, once each', () => {
   it('covers exactly the same set of tool ids, with no duplicates', () => {
-    const originalIds = useToolSections(t).flatMap((section) => section.tools.map((tool) => tool.id));
-    const groupedIds = useNeedGroups(t).flatMap((group) => group.tools.map((tool) => tool.id));
+    const originalIds = renderHook(() => useToolSections(t)).result.current.flatMap((section) => section.tools.map((tool) => tool.id));
+    const groupedIds = renderHook(() => useNeedGroups(t)).result.current.flatMap((group) => group.tools.map((tool) => tool.id));
 
     expect(groupedIds.length).toBe(originalIds.length);
     expect(new Set(groupedIds).size).toBe(groupedIds.length);
@@ -16,9 +15,15 @@ describe('useNeedGroups keeps every tool from useToolSections, once each', () =>
   });
 
   it('drops no group — every need-based group has at least one tool', () => {
-    const groups = useNeedGroups(t);
+    const groups = renderHook(() => useNeedGroups(t)).result.current;
     for (const group of groups) {
       expect(group.tools.length).toBeGreaterThan(0);
     }
+  });
+
+  it('shows the written exercise library as its own topics', () => {
+    const groups = renderHook(() => useNeedGroups(t)).result.current;
+    expect(groups.find((g) => g.id === 'grief-loss')?.tools.map((tool) => tool.id)).toContain('grief-wave-plan');
+    expect(groups.length).toBeGreaterThan(30);
   });
 });

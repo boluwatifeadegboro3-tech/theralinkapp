@@ -1,4 +1,8 @@
 import { useTranslation } from 'react-i18next';
+import { EXERCISE_GROUPS } from '@/config/exerciseLibrary';
+import { LibraryExerciseView } from './new-exercises/LibraryExerciseView';
+import { useReading } from '@/hooks/useReading';
+import { useSay } from '@/i18n/plain';
 
 // Tool components
 import { ThoughtChallenger, ExposureLadder, WorryTimeScheduler } from './anxiety';
@@ -249,7 +253,23 @@ const SECTION_STRUCT: SectionStructDef[] = [
 ];
 
 export function useToolSections(t: (key: string) => string): Section[] {
-  return SECTION_STRUCT.map((s) => ({
+  const { read } = useReading();
+  const say = useSay();
+  // The written exercise library, one section holding every library exercise.
+  const library: Section = {
+    id: 'library',
+    label: say('Exercises'),
+    subtitle: '',
+    info: '',
+    tools: EXERCISE_GROUPS.flatMap((g) => g.exercises.map((e) => ({
+      id: e.id,
+      title: read(e.title),
+      description: read(e.summary),
+      time: read(e.time),
+      component: <LibraryExerciseView id={e.id} />,
+    }))),
+  };
+  return [...SECTION_STRUCT.map((s) => ({
     id: s.id,
     label: t(`allToolsHub.sections.${s.id}.label`),
     subtitle: t(`allToolsHub.sections.${s.id}.subtitle`),
@@ -262,7 +282,7 @@ export function useToolSections(t: (key: string) => string): Section[] {
       component: tl.component,
       externalPath: tl.externalPath,
     })),
-  }));
+  })), library];
 }
 
 /**
@@ -337,13 +357,23 @@ export function useNeedGroups(t: (key: string) => string): Section[] {
   for (const section of sections) {
     for (const tool of section.tools) toolById.set(tool.id, tool);
   }
-  return NEED_GROUPS.map((group) => ({
-    id: group.id,
-    label: t(`allToolsHub.needGroups.${group.id}.label`),
-    subtitle: t(`allToolsHub.needGroups.${group.id}.subtitle`),
-    info: t(`allToolsHub.needGroups.${group.id}.info`),
-    tools: group.toolIds.map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
-  }));
+  const { read } = useReading();
+  return [
+    ...NEED_GROUPS.map((group) => ({
+      id: group.id,
+      label: t(`allToolsHub.needGroups.${group.id}.label`),
+      subtitle: t(`allToolsHub.needGroups.${group.id}.subtitle`),
+      info: t(`allToolsHub.needGroups.${group.id}.info`),
+      tools: group.toolIds.map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
+    })),
+    ...EXERCISE_GROUPS.map((group) => ({
+      id: group.id,
+      label: read(group.label),
+      subtitle: read(group.subtitle),
+      info: read(group.info),
+      tools: group.exercises.map((e) => toolById.get(e.id)).filter((tool): tool is ToolDef => Boolean(tool)),
+    })),
+  ];
 }
 
 /**

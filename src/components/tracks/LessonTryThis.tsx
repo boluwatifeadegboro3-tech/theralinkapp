@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { CircleLinks } from '@/components/layout/CircleLinks';
 import { lessonExtras, TOOL_SECTION } from '@/config/readExercises';
 import { circlePhotos } from '@/lib/circlePhotos';
+import { LIBRARY_EXERCISES } from '@/config/exerciseLibrary';
 import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';
 
@@ -26,7 +27,7 @@ export function LessonTryThis({ title, courseName, text }: { title: string; cour
   const extras = lessonExtras(title, courseName, text);
   if (!extras) return null;
   const back = encodeURIComponent(`${pathname}${search}`);
-  const toolTitle = (id: string) => t(`tools:allToolsHub.sections.${TOOL_SECTION[id]}.tools.${id}.title`, { defaultValue: id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) });
+  const toolTitle = (id: string) => LIBRARY_EXERCISES[id]?.title ?? t(`tools:allToolsHub.sections.${TOOL_SECTION[id]}.tools.${id}.title`, { defaultValue: id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) });
   const items = [
     ...extras.exercises.map((id) => ({ to: `/toolkit?tool=${id}&returnTo=${back}`, label: read(toolTitle(id)), sub: say('Exercise') })),
     { to: `/toolkit?view=skills&group=${extras.practice}&returnTo=${back}`, label: say(PRACTICE_LABEL[extras.practice]), sub: say('Daily practice') },
