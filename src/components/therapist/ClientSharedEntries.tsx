@@ -197,7 +197,7 @@ function SharedRow({ row, first, isNew, expanded, onToggle, clientId, clientName
   const typeLabel =
     group === 'checkins'
       ? t('sharedEntries.typeCheckin', 'Check-in')
-      : row.kind === 'capture'
+      : row.kind === 'capture' || row.tool_type === 'journal'
         ? t('sharedEntries.typeCapture', 'Writing')
         : group === 'writing'
           ? t('sharedEntries.typeMoment', 'Moment')

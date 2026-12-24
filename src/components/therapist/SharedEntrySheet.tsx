@@ -18,7 +18,7 @@ import {
 
 /**
  * One shared entry in full. Check-ins show the whole conversation, the
- * client's words, feeling words, body areas, the plan and whether it helped —
+ * client's words, feeling words, body areas, the steps suggested and whether they helped —
  * never mood, stress, sleep or energy numbers (the server never returns them).
  */
 export function SharedEntrySheet({
@@ -38,7 +38,7 @@ export function SharedEntrySheet({
   const typeLabel =
     group === 'checkins'
       ? t('sharedEntries.typeCheckin', 'Check-in')
-      : row?.kind === 'capture'
+      : row?.kind === 'capture' || row?.tool_type === 'journal'
         ? t('sharedEntries.typeCapture', 'Writing')
         : group === 'writing'
           ? t('sharedEntries.typeMoment', 'Moment')
@@ -46,7 +46,7 @@ export function SharedEntrySheet({
   const title =
     row?.kind === 'tool'
       ? toolRouteInfo(t, row.tool_type).label
-      : row?.kind === 'check_in'
+      : row?.kind === 'check_in' && group === 'checkins'
         ? t('sharedEntryDetail.checkinTitle', "{{name}}'s check-in", { name: clientName })
         : t('sharedEntryDetail.writingTitle', 'Something {{name}} wrote', { name: clientName });
 
@@ -220,7 +220,7 @@ function CheckInDetail({ d, name }: { d: SharedCheckInDetail; name: string }) {
         </Section>
       )}
       {plan.length > 0 && (
-        <Section title={t('sharedEntryDetail.plan', 'The plan they made')}>
+        <Section title={t('dashboard:journalEntryPage.whatWasSuggested', 'What was suggested')}>
           <ol className="space-y-2">
             {plan.map((s, i) => (
               <li key={i} className="flex gap-3 rounded-[16px] border border-card-border bg-card px-4 py-3">

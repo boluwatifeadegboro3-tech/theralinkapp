@@ -85,6 +85,7 @@ Then one line for every day in week.days, oldest first, each shaped exactly:
 - day | what happened
 Copy the day label exactly as given. In one to three sentences (up to 60 words) say what happened that day: the situation, who was there, what was said or done, how the client took it, what they did next and how it ended, using the particular details they gave (the time, the place, the message, the meal they skipped). If two entries on one day differ, say how the day changed. Use their own short phrases in quotation marks where they say it best. If they only chose feelings or used an exercise, say just that. Leave out anything they did not say; never fill a gap with a likely detail.
 If they used an exercise or a Moment, or felt it in their body, say so in the sentence only when it matters to the day. Do not list feelings at the end of a day line, and do not add lines for days with nothing shared: both are added from the records.
+appSuggested lists steps the app offered after a check-in. The client did not choose them: never write that they planned, agreed to, tried or did one unless they say so themselves.
 If week.days is empty, write only "Nothing recorded since you last met."
 
 3. Triggers
