@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useTypedWorkTracker } from '@/hooks/useTypedWorkTracker';
 import { DiscardChangesDialog } from '@/components/common/UnsavedChangesDialog';
@@ -33,6 +34,7 @@ interface SpiralSessionModalProps {
 }
 
 export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalProps) {
+  const say = useSay();
   const { t } = useTranslation('emergency');
   const { user } = useAuth();
   const { isPremium } = useSubscription();
@@ -283,11 +285,11 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
             <Button
               variant="ghost"
               size="sm"
-              aria-label="Go back"
+              aria-label={say('Go back')}
               onClick={handleClose}
               className="absolute top-3 right-3 z-10 h-9 bg-background text-muted-foreground hover:text-foreground"
             >
-              <ArrowLeft className="mr-1 h-4 w-4" aria-hidden="true" /> Go back
+              <ArrowLeft className="mr-1 h-4 w-4" aria-hidden="true" /> {say('Go back')}
             </Button>
           )}
 

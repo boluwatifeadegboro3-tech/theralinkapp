@@ -638,7 +638,7 @@
             "time": "Nkeji 3"
           },
           "pressure-all-or-nothing": {
-            "title": "Echiche ihe niile ma ọ bụ ihe ọ bụla",
+            "title": "Echiche ihe niile ma ọ bụ enweghị ihe ọ bụla",
             "description": "Chọta etiti dị n'agbata izu okè na enweghị isi",
             "time": "Nkeji 3"
           },
@@ -1550,7 +1550,7 @@
     "safeEnvironmentPlaceholder": "Nzọụkwụ ị nwere ike ime iji mee ka gburugburu gị dị nchekwa karịa...",
     "reasonsPlaceholder": "Ihe dị gị mkpa karịa. ndị mmadụ, ebumnuche, ụkpụrụ...",
     "saved": "Echekwara atụmatụ!",
-    "savedDesc": "Emelitere atụmatụ iju ihe mberede gị.",
+    "savedDesc": "Emelitere atụmatụ nnagide ihe mberede gị.",
     "sections": {
       "warningSignals": {
         "title": "1. Ngosi ịdọ aka ná ntị",
@@ -2329,7 +2329,6 @@
     "dayOf": "Ụbọchị {{day}} nke {{total}}",
     "cooldown": {
       "dayComplete": "Emezuru Ụbọchị {{day}} ✓",
-      "comeBackTomorrow": "Laghachị echi maka Ụbọchị {{day}}. Ụbọchị ọ bụla na-emeghe awa 24 mgbe nke gara aga gasịrị.",
       "backToDashboard": "Laghachi na Dashboard"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "Akpa Akụrụngwa",
     "intro": "Ihe niile bara uru n'otu ebe, ahaziri dịka mgbe ị chọrọ ya.",
     "finder": {
-      "heading": "Gwa anyị nkenke ihe ị na-agafe",
-      "placeholder": "Ahịrịokwu otu ma ọ bụ abụọ ezuru, dịka, echiche na-aga ngwa ngwa tupu ụra, ma ọ bụ ịtụ egwu ọrụ echi",
-      "emptyText": "Ọ nweghị ihe dabara na okwu ndị ahụ. Nwaa ịkọwa mmetụta ahụ n'onwe ya, dịka ihe na-eju mmadụ, iwe ma ọ bụ enweghị ike ihi ụra.",
       "openLabel": "Malite"
     },
     "sectionsAriaLabel": "Ngalaba akpa akụrụngwa",
@@ -2417,9 +2413,7 @@
       "skills": "Nka"
     },
     "exercisesHeading": "Mmega Ahụ",
-    "exercisesIntro": "Mmega ahụ otu ugboro maka oge siri ike ugbu a. Ị na-emeghe otu, mee ya, ma nwee mmetụta mgbanwe n'ime nkeji ole na ole.",
     "skillsHeading": "Nka",
-    "skillsIntro": "Ihe ị na-emegharị karịa otu ugboro. Ha chọrọ imegharị karịa otu ugboro, na-adịkwa mfe ka ị na-alaghachi na ha.",
     "mainAriaLabel": "Akpa Akụrụngwa",
     "skillMeta": "{{duration}} nkeji · megharịa ọzọ",
     "titlePlain": "Akpa Ngwá Ọrụ",
@@ -2527,5 +2521,8 @@
       "burnout": "Ike ọgwụgwụ ọrụ"
     },
     "all": "Niile"
+  },
+  "guide": {
+    "readMore": "Gụọ ntuziaka dị n'Ọba Akwụkwọ: {{title}}"
   }
 }

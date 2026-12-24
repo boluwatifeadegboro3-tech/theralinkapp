@@ -2242,7 +2242,6 @@
     "dayOf": "第 {{day}} 天，共 {{total}} 天",
     "cooldown": {
       "dayComplete": "第 {{day}} 天已完成 ✓",
-      "comeBackTomorrow": "明天回来完成第 {{day}} 天。每完成一天后，需等待 24 小时才能解锁下一天。",
       "backToDashboard": "返回仪表板"
     },
     "toasts": {
@@ -2319,9 +2318,6 @@
     "heading": "工具箱",
     "intro": "所有实用内容集中在一处，按你需要的时机分类。",
     "finder": {
-      "heading": "告诉我们你正在经历什么",
-      "placeholder": "例如：我总是忍不住想工作的事",
-      "emptyText": "暂时没有匹配的结果。试着直接描述你的感受，比如不堪重负、愤怒或睡不着。",
       "openLabel": "开始"
     },
     "sectionsAriaLabel": "工具箱分类",
@@ -2330,9 +2326,7 @@
       "skills": "技能"
     },
     "exercisesHeading": "练习",
-    "exercisesIntro": "针对此刻艰难时刻的单次练习。打开一个、完成它，几分钟内就能感受到变化。",
     "skillsHeading": "技能",
-    "skillsIntro": "需要反复练习的内容，它们不是一次就能掌握的，而是每次回顾都会变得更容易。",
     "mainAriaLabel": "工具箱",
     "skillMeta": "{{duration}} 分钟 · 可反复练习",
     "titlePlain": "工具箱",
@@ -2527,5 +2521,8 @@
       "burnout": "工作倦怠"
     },
     "all": "全部"
+  },
+  "guide": {
+    "readMore": "阅读资料库指南：{{title}}"
   }
 }

@@ -46,7 +46,7 @@
     "memberSince": "Onye otu kemgbe {{date}}",
     "unknownDate": "Amaghị",
     "stats": {
-      "checkIns": "Ntinye Aka",
+      "checkIns": "Nnyocha",
       "modules": "Ngalaba",
       "circles": "Circles"
     }
@@ -70,7 +70,9 @@
     "settingsSaved": "Echekwara ntọala",
     "settingsSavedDescription": "Echekwara mgbanwe gị.",
     "genericError": "Njehie",
-    "genericErrorDescription": "Ihe gara ezighị ezi."
+    "genericErrorDescription": "Ihe gara ezighị ezi.",
+    "memoryLinkTitle": "Ihe Thera na-echeta",
+    "memoryLinkDescription": "Hụ ma jikwaa ihe ndị Thera chetara banyere gị."
   },
   "subscription": {
     "title": "Ndebanye Aha",
@@ -93,7 +95,7 @@
   "notifications": {
     "title": "Ọkwa",
     "description": "Jikwaa otu na mgbe ị na-anata ọkwa",
-    "checkInReminder": "Ncheta ntinye aka kwa ụbọchị",
+    "checkInReminder": "Ncheta nnyocha kwa ụbọchị",
     "checkInTime": "Oge ncheta",
     "circleReminders": "Ncheta nnọkọ circle",
     "weeklySummary": "Nchịkọta ọganihu kwa izu",
@@ -200,7 +202,7 @@
   },
   "clientDataExportCard": {
     "downloadMyData": "Budata data m",
-    "description": "Nweta ihe oyiyi nke ihe niile ị chekwara na Theralink - ntinye aka, nyocha, akụkọ Today's Focus, omume emezuru na ndekọ akụrụngwa - dịka PDF.",
+    "description": "Nweta ihe oyiyi nke ihe niile ị chekwara na Theralink - nnyocha, nyocha, akụkọ Today's Focus, omume emezuru na ndekọ akụrụngwa - dịka PDF.",
     "downloadPdf": "Budata dịka PDF",
     "preparing": "Na-akwado...",
     "exportReadyTitle": "Data gị adịla njikere",
@@ -214,7 +216,7 @@
       "noRecords": "Ọ nweghị ndekọ.",
       "sections": {
         "profile": "Profaịlụ",
-        "checkIns": "Ntinye Aka",
+        "checkIns": "Nnyocha",
         "assessments": "Nyocha Dọkịta",
         "focusRecommendations": "Akụkọ Today's Focus",
         "actionCompletions": "Omume Emezuru",
@@ -446,7 +448,7 @@
       "description": "Mee mmemme mgbe ị ruru ihe ngosi ọhụrụ"
     },
     "checkinReminder": {
-      "label": "Ncheta Ntinye Aka Kwa Ụbọchị",
+      "label": "Ncheta Nnyocha Kwa Ụbọchị",
       "description": "Ncheta dị nwayọọ ka i mechaa nnyocha gị kwa ụbọchị, n'oge ị họọrọ n'okpuru"
     }
   },
@@ -461,21 +463,21 @@
     }
   },
   "privacySettingsCard": {
-    "clearHistoryTitle": "Hichapụ Akụkọ Ntinye Aka",
-    "clearHistoryDescription": "Hichapụ ruo mgbe ebighị ebi ntinye aka mmụọ gị niile",
+    "clearHistoryTitle": "Hichapụ Akụkọ Nnyocha",
+    "clearHistoryDescription": "Hichapụ ruo mgbe ebighị ebi nnyocha mmụọ gị niile",
     "clearButton": "Hichapụ",
     "retentionNotice": "Enwere ike ịnọgide na data ụfọdụ metụtara nchekwa dịka iwu platform si dị.",
     "dialog": {
-      "title": "Hichapụ Akụkọ Ntinye Aka?",
-      "description": "Nke a ga-ehichapụ ruo mgbe ebighị ebi ntinye aka mmụọ gị niile. Enweghị ike ịgbanwe omume a mgbe emechaa. A ga-eweghachi data usoro gị na nghọta gị.",
+      "title": "Hichapụ Akụkọ Nnyocha?",
+      "description": "Nke a ga-ehichapụ ruo mgbe ebighị ebi nnyocha mmụọ gị niile. Enweghị ike ịgbanwe omume a mgbe emechaa. A ga-eweghachi data usoro gị na nghọta gị.",
       "clearing": "Na-ehichapụ...",
       "confirm": "Ee, Hichapụ Akụkọ"
     },
     "toasts": {
-      "clearedTitle": "Ehichapụrụ ntinye aka",
-      "clearedDescription": "Ehichapụla akụkọ ntinye aka gị.",
+      "clearedTitle": "Ehichapụrụ nnyocha",
+      "clearedDescription": "Ehichapụla akụkọ nnyocha gị.",
       "errorTitle": "Njehie",
-      "errorDescription": "Enweghị ike ihichapụ ntinye aka. Biko nwaa ọzọ."
+      "errorDescription": "Enweghị ike ihichapụ nnyocha. Biko nwaa ọzọ."
     }
   },
   "pushNotificationCard": {
@@ -488,7 +490,7 @@
       "enabledDescription": "Gbanye ncheta maka ngwaọrụ a."
     },
     "dailyReminder": {
-      "label": "Ncheta ntinye aka kwa ụbọchị",
+      "label": "Ncheta nnyocha kwa ụbọchị",
       "description": "A na-ezipu ya naanị ma ọ bụrụ na ị tinyebeghị aka."
     },
     "reminderTime": {
@@ -550,7 +552,7 @@
   "tourReplayCard": {
     "title": "Njem ngwaahịa",
     "therapistDescription": "Nduzi gafere console gị: ndị ahịa, arịrịọ, nnọkọ, ndetu, ọrụ e nyere na ịchọpụta gị.",
-    "clientDescription": "Nduzi gafere Theralink: ntinye aka, Thera, akụrụngwa gị, ụzọ nduzi na ọganihu.",
+    "clientDescription": "Nduzi gafere Theralink: nnyocha, Thera, akụrụngwa gị, ụzọ nduzi na ọganihu.",
     "cta": "Megharịa njem ahụ ọzọ"
   },
   "twoStepVerificationCard": {
@@ -628,5 +630,63 @@
     "keptToast": "Thera Plus ga-aga n'ihu",
     "failed": "Nke ahụ arụghị ọrụ. Biko nwaa ọzọ.",
     "loadFailed": "Enweghị ike ibu atụmatụ gị."
+  },
+  "profileOverview": {
+    "you": "Gị",
+    "focusNone": "A họrọbeghị ya",
+    "focusMany": "{{first}} na {{count}} ndị ọzọ",
+    "nameFailed": "E nweghị ike ichekwa aha gị",
+    "checkIns": "Nnyocha",
+    "daysWith": "Ụbọchị gị na anyị nọrọla",
+    "practices": "Mmega",
+    "since": "Na Theralink kemgbe {{date}}",
+    "back": "Laghachi",
+    "name": "Aha",
+    "addName": "Tinye aha",
+    "focusAreas": "Ihe ndị ị na-elekwasị anya",
+    "email": "Email",
+    "app": "App",
+    "settings": "Ntọala",
+    "settingsDetail": "Ọkwa, nzuzo, asụsụ",
+    "subscription": "Ndebanye aha akwụ ụgwọ",
+    "subscriptionDetail": "Atụmatụ ịkwụ ụgwọ gị",
+    "help": "Enyemaka na nkwado",
+    "signOut": "Pụọ n'akaụntụ",
+    "editName": "Aha gị",
+    "cancel": "Kagbuo",
+    "save": "Chekwaa"
+  },
+  "list": {
+    "help": "Enyemaka na nkwado",
+    "dark": "Ọchịchịrị",
+    "system": "Na-akpaghị aka",
+    "light": "Ìhè",
+    "large": "Nnukwu",
+    "small": "Obere",
+    "normal": "Nkịtị",
+    "appearance": "Ọdịdị na nha ederede",
+    "tone": "Otú Thera si ekwu okwu",
+    "suggestions": "Aro dabara gị",
+    "therapist": "Onye nduzi",
+    "organisation": "Nzukọ",
+    "privacy": "Nzuzo na data",
+    "location": "Ebe ị nọ na mpaghara oge",
+    "bug": "Kọọ nsogbu",
+    "delete": "Hichapụ akaụntụ",
+    "subtitle": "Mee ka Theralink na-arụ ọrụ otú ị chọrọ.",
+    "yourApp": "App gị",
+    "appearanceShort": "Ọdịdị",
+    "textSize": "Nha ederede",
+    "yourCare": "Nlekọta gị",
+    "therapistValue": "Jikọọ ma ọ bụ kpọọ òkù",
+    "organisationValue": "Jiri koodu sonye",
+    "privacySafety": "Nzuzo na nchekwa",
+    "helpGroup": "Enyemaka",
+    "feedback": "Zipu echiche gị"
+  },
+  "emailAllNotifications": {
+    "saveFailed": "E nweghị ike ichekwa ntọala ahụ",
+    "label": "Zigara m ọkwa m n'email",
+    "desc": "Nweta email mgbe ọ bụla ihe ọhụrụ pụtara n'ọkwa gị."
   }
 }

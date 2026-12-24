@@ -30,10 +30,7 @@
     "osTagline": "Käyttöjärjestelmä nykyaikaiselle mielenterveydenhuollolle",
     "toggleTherapist": "Olen terapeutti",
     "toggleClient": "Olen asiakas",
-    "headline": "Käyttöjärjestelmä nykyaikaiselle mielenterveydenhuollolle",
     "subheadline": "Vähennä hallinnollista työtä, hallitse asiakaskuntaasi, tue asiakkaita istuntojen välillä ja kasvata käytäntöäsi. kaikki yhdellä alustalla.",
-    "cta": "Aloita Theralinkin käyttö",
-    "loginCta": "Kirjaudu sisään",
     "trustLine": "Rakennettu terapeuttien palautteen pohjalta."
   },
   "heroCards": {
@@ -59,8 +56,6 @@
     }
   },
   "problem": {
-    "title": "Terapia ei lopu, kun istunto päättyy.",
-    "subtitle": "Suurin osa terapeuttisista haasteista tapahtuu istuntojen välillä:",
     "painPoints": {
       "regulation": "Asiakkailla on vaikeuksia tunteiden säätelyn kanssa",
       "insights": "Tärkeät havainnot unohtuvat istuntojen välillä",
@@ -88,11 +83,9 @@
     }
   },
   "howItWorks": {
-    "title": "Miten terapeutit käyttävät Theralinkia",
     "steps": {
       "invite": {
-        "title": "Kutsu asiakkaita",
-        "description": "Terapeutit valitsevat sopivat asiakkaat, jotka voisivat hyötyä tuesta istuntojen välillä."
+        "title": "Kutsu asiakkaita"
       },
       "engage": {
         "title": "Asiakkaat osallistuvat istuntojen välillä",
@@ -105,7 +98,6 @@
     }
   },
   "benefits": {
-    "title": "Rakennettu tukemaan kliinistä työtäsi",
     "subtitle": "Theralink auttaa terapeutteja:",
     "items": [
       "Parantamaan asiakkaiden sitoutumista istuntojen välillä",
@@ -130,9 +122,6 @@
     "quotesHeading": "Mitä varhaiset testaajat sanovat"
   },
   "finalCta": {
-    "title": "Tee terapiasta tehokkaampaa istuntojen välillä.",
-    "subtitle": "Theralink on rakennettu auttamaan terapeutteja laajentamaan vaikutustaan terapiahuoneen ulkopuolelle.",
-    "button": "Aloita Theralinkin kanssa",
     "secondary": "Tutustu terapeutin työkaluihin",
     "trustLine": "Terapeuteille, jotka tukevat todellista muutosta."
   },
@@ -536,7 +525,6 @@
     "navGetStarted": "Aloita",
     "eyebrow": "Organisaatioille",
     "heading": "Jäsenneltyä hyvinvoinnin tukea koko yhteisöllesi.",
-    "subheading": "Theralink auttaa yliopistoja ja yrityksiä tarjoamaan jatkuvaa, saavutettavaa mielen hyvinvoinnin tukea, yhdistettynä ammattilaishoitoon tarvittaessa.",
     "ctaPrimary": "Ota organisaatiosi käyttöön",
     "ctaSecondary": "Keskustele kanssamme",
     "audiences": {
@@ -814,5 +802,12 @@
     "priceClientsTitle": "Theralink on asiakkaille maksuton",
     "priceClientsBody": "Asiakkaasi eivät koskaan maksa liittymisestä, tilannekatsauksista, lähettämistäsi harjoituksista tai viesteistä sinulle, eikä sinua koskaan veloiteta heidän käytöstään. Pakettisi on ainoa kulu.",
     "priceLink": "Katso kaikki, mitä kuhunkin pakettiin sisältyy"
+  },
+  "concept": {
+    "navProviders": "Ammattilaisille",
+    "navOrganisations": "Organisaatioille",
+    "navResources": "Aineistot",
+    "navPricing": "Hinnat",
+    "getStarted": "Aloita"
   }
 }

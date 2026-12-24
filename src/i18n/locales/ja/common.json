@@ -869,7 +869,9 @@
       "headingEmphasis": "気になっていることは？",
       "subtitle": "今、本当だと感じるものを少なくとも1つ選んでください。これによって毎日のフォーカスが変わり、いつでも変更できます。",
       "customPlaceholder": "自由に入力…",
-      "addButton": "追加"
+      "addButton": "追加",
+      "detailLabel": "「{{label}}」についてもう少し（任意）",
+      "detailPlaceholder": "どんなことが起きていて、どんなときに現れやすいか"
     }
   },
   "notFound": {
@@ -1071,7 +1073,8 @@
     "searchOpen": "検索",
     "searchClear": "クリア",
     "searchLabel": "ツールと資料を検索",
-    "searchPlaceholder": "資料、ツールなど何でも検索..."
+    "searchPlaceholder": "資料、ツールなど何でも検索...",
+    "searchSubmit": "検索"
   },
   "installPrompt": {
     "inlineTitle": "スマートフォンにアプリをインストール",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "ジャーナルを新規作成"
   },
-  "skipToContent": "メインコンテンツへ移動"
+  "skipToContent": "メインコンテンツへ移動",
+  "continue": "ダッシュボードに進む"
 }

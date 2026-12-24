@@ -869,7 +869,9 @@
       "headingEmphasis": "khiến bạn bận tâm?",
       "subtitle": "Chọn ít nhất một điều đúng với bạn lúc này. Điều này định hình trọng tâm hằng ngày của bạn, và bạn có thể thay đổi bất cứ lúc nào.",
       "customPlaceholder": "Thêm điều của riêng bạn…",
-      "addButton": "Thêm"
+      "addButton": "Thêm",
+      "detailLabel": "Thêm một chút về “{{label}}” (không bắt buộc)",
+      "detailPlaceholder": "Điều gì đang diễn ra, và thường xuất hiện khi nào"
     }
   },
   "notFound": {
@@ -1071,7 +1073,8 @@
     "searchOpen": "Tìm kiếm",
     "searchClear": "Xóa",
     "searchLabel": "Tìm công cụ và tài liệu",
-    "searchPlaceholder": "Tìm tài liệu, công cụ hoặc bất cứ điều gì..."
+    "searchPlaceholder": "Tìm tài liệu, công cụ hoặc bất cứ điều gì...",
+    "searchSubmit": "Tìm kiếm"
   },
   "installPrompt": {
     "inlineTitle": "Cài đặt ứng dụng trên điện thoại của bạn",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Bài nhật ký mới"
   },
-  "skipToContent": "Chuyển đến nội dung chính"
+  "skipToContent": "Chuyển đến nội dung chính",
+  "continue": "Tiếp tục đến Bảng điều khiển"
 }

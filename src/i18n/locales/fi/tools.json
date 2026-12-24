@@ -2329,7 +2329,6 @@
     "dayOf": "Päivä {{day}}/{{total}}",
     "cooldown": {
       "dayComplete": "Päivä {{day}} suoritettu ✓",
-      "comeBackTomorrow": "Palaa huomenna päivää {{day}} varten. Jokainen päivä avautuu 24 tuntia edellisen suorittamisen jälkeen.",
       "backToDashboard": "Takaisin kojelautaan"
     },
     "toasts": {
@@ -2406,9 +2405,6 @@
     "heading": "Työkalupakki",
     "intro": "Kaikki käytännöllinen yhdessä paikassa, järjestettynä sen mukaan, milloin sitä tarvitset.",
     "finder": {
-      "heading": "Kerro lyhyesti, mitä käyt läpi",
-      "placeholder": "Yksi tai kaksi lausetta riittää, esim. kiihtyvät ajatukset ennen nukkumaanmenoa, tai huomisen työpäivän pelko",
-      "emptyText": "Mikään ei vielä vastannut näitä sanoja. Kokeile kuvailla itse tunnetta, kuten kuormittunut, vihainen tai en saa unta.",
       "openLabel": "Aloita"
     },
     "sectionsAriaLabel": "Työkalupakin osiot",
@@ -2417,9 +2413,7 @@
       "skills": "Taidot"
     },
     "exercisesHeading": "Harjoitukset",
-    "exercisesIntro": "Kertaharjoituksia hetkeen, joka on juuri nyt vaikea. Avaat yhden, teet sen ja tunnet eron muutamassa minuutissa.",
     "skillsHeading": "Taidot",
-    "skillsIntro": "Asioita, joita harjoittelet useammin kuin kerran. Ne vaativat toistoa yhden kerran sijaan, ja ne helpottuvat joka kerta, kun palaat niihin.",
     "mainAriaLabel": "Työkalupakki",
     "skillMeta": "{{duration}} min · harjoittele uudelleen",
     "titlePlain": "Työkalupakki",
@@ -2527,5 +2521,8 @@
       "burnout": "Työuupumus"
     },
     "all": "Kaikki"
+  },
+  "guide": {
+    "readMore": "Lue Kirjaston opas: {{title}}"
   }
 }

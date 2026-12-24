@@ -339,7 +339,6 @@
     "circles": "Sumali sa mga session ng grupo na may moderator kasama ang iba na may katulad na hamon. Magbahagi ng karanasan at matuto sa isa't isa sa ligtas na espasyo.",
     "assessments": "Mga questionnaire na batay sa ebidensya (PHQ-9, GAD-7, WHO-5) para sukatin ang depresyon, pagkabalisa at kagalingan sa paglipas ng panahon.",
     "skillPractice": "Maiikling ehersisyo tulad ng mga technique sa paghinga at grounding. Bumubuo ng iyong toolkit sa mental health ang pagsasanay.",
-    "trends": "Tingnan kung paano nagbabago ang iyong mood at stress sa paglipas ng panahon. Tinutulungan ka ng mga pattern na maunawaan kung ano ang nakaaapekto sa iyong kagalingan.",
     "focusAreas": "Mga insight na binuo ng AI tungkol sa iyong progreso at mga bahaging dapat unahin batay sa iyong mga layunin at check-in.",
     "dailyQuote": "Personalized na nilalamang nakapagpapasigla batay sa pinagdaraanan mo.",
     "favorites": "Mabilis na access sa mga kasanayan, module, o tool na minarkahan mong paborito.",
@@ -348,7 +347,6 @@
     "continueTrack": "Ituloy kung saan ka huminto sa iyong kasalukuyang learning track.",
     "referral": "Ibahagi ang iyong referral code sa mga kaibigan. Pareho kayong makakakuha ng libreng premium na araw.",
     "therapistConnection": "Kumonekta sa isang lisensiyadong therapist para sa propesyonal na gabay kasabay ng iyong paglalakbay sa pagtulong sa sarili.",
-    "therapistAssignments": "Mga gawain at ehersisyong itinalaga ng iyong therapist para sa pagsasanay sa pagitan ng mga session.",
     "therapistChat": "Magpadala ng mga ligtas na mensahe sa iyong nakakonektang therapist.",
     "spiral": "Tool para sa agarang suporta sa krisis. Ginagabayan ka sa paghinga, pagpigil sa iniisip, at grounding sa loob ng wala pang 7 minuto.",
     "insights": "Mga pattern na binuo ng AI mula sa iyong mga check-in, na tumutukoy sa mga trend at nagmumungkahi ng mga focus area."
@@ -612,7 +610,6 @@
     "dashboardBody": "Tingnan ang mga aktibong client, sino ang nangangailangan ng pansin, nakabinbing pagninilay, at mga paparating na session. Lahat ay may kulay ayon sa pagkaapurahan.",
     "clientTitle": "Workspace ng Client",
     "clientBody": "Pumili ng sinumang client para makita ang kanilang pangkalahatang-tanaw, paghahanda sa session, tala, at aktibidad sa pagitan ng mga session. Lahat sa iisang lugar.",
-    "activityTitle": "Pagsubaybay sa Pagitan ng mga Session",
     "activityBody": "Sa loob ng workspace ng bawat client, ipinapakita ng tab na Aktibidad ang mga check-in, pagninilay, at sukatan ng pakikilahok sa isang sulyap.",
     "prepTitle": "Paghahanda sa Session at mga Tala",
     "prepBody": "Bumuo ng AI na buod ng paghahanda sa session at pamahalaan ang mga tala nang direkta mula sa workspace ng client. Hindi na kailangang magpalipat-lipat ng view.",
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "Ilang araw na. Walang pressure. Natutuwa lang kami na narito ka.",
     "moodLow": "Mukhang mabigat ang araw na ito. Maging banayad sa sarili.",
     "moodMidLow": "Isang medyo alanganing araw. Pananatilihin nating maliit ang mga bagay.",
-    "moodMid": "Isang matatag na uri ng araw.",
-    "moodHigh": "Isang mas magaang araw. Sulit mapansin.",
     "goodMorning": "Magandang umaga",
     "goodAfternoon": "Magandang hapon",
     "goodEvening": "Magandang gabi",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "Iskor ng kagalingan",
-      "notEnoughData": "Hindi pa sapat ang mga check-in sa saklaw na ito para magpakita ng iskor. Kailangan ng hindi bababa sa 3 na may rating ng mood, tulog, stress o enerhiya.",
       "vsPrevious": "kumpara sa nakaraang {{range}}",
       "description": "Buod na 0–100 ng kung paano mo ni-rate ang pakiramdam, stress, tulog, pang-araw-araw na buhay at pagharap mo, na in-average sa saklaw na ito."
     },
@@ -3494,7 +3488,6 @@
       "add": "Idagdag"
     },
     "day2": {
-      "instructions": "Sanayin ang 4-7-8 na paghinga: Lumanghap nang 4 na segundo, pigilan nang 7, bumuga nang 8. Kumpletuhin ang 4 na siklo.",
       "startBreathing": "Simulang Huminga",
       "continue": "Magpatuloy",
       "completedCycles": "✓ Magaling sa pagkumpleto ng lahat ng 4 na siklo!"
@@ -3948,5 +3941,14 @@
     "tapToGoOn": "Pindutin ang sagot para magpatuloy",
     "previous": "Nakaraan",
     "skip": "Laktawan ito"
+  },
+  "invitationLink": {
+    "many": "{{count}} imbitasyon mula sa mga therapist ang naghihintay",
+    "one": "Inimbitahan ka ni {{name}} na kumonekta",
+    "oneNoName": "Inimbitahan ka ng isang therapist na kumonekta",
+    "review": "Suriin"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Bagong journal entry"
   }
 }

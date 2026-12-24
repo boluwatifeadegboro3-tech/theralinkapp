@@ -6,7 +6,6 @@
     "circles": "Dołącz do moderowanych sesji grupowych z innymi mierzącymi się z podobnymi wyzwaniami. Dziel się doświadczeniami i ucz się od siebie nawzajem w bezpiecznej przestrzeni.",
     "assessments": "Kwestionariusze oparte na badaniach (PHQ-9, GAD-7, WHO-5) do mierzenia depresji, lęku i dobrostanu w czasie.",
     "skillPractice": "Krótkie ćwiczenia, takie jak techniki oddechowe i uziemienie. Praktyka buduje Twój zestaw narzędzi dla zdrowia psychicznego.",
-    "trends": "Zobacz, jak Twój nastrój i stres zmieniają się w czasie. Wzorce pomagają zrozumieć, co wpływa na Twój dobrostan.",
     "focusAreas": "Spostrzeżenia generowane przez AI dotyczące Twoich postępów i obszarów do priorytetowego potraktowania na podstawie Twoich celów i check-inów.",
     "dailyQuote": "Spersonalizowana treść motywacyjna dopasowana do tego, przez co teraz przechodzisz.",
     "favorites": "Szybki dostęp do umiejętności, modułów lub narzędzi, które oznaczyłeś/aś jako ulubione.",
@@ -15,7 +14,6 @@
     "continueTrack": "Wróć tam, gdzie skończyłeś/aś w swojej aktualnej ścieżce nauki.",
     "referral": "Podziel się swoim kodem polecającym ze znajomymi. Oboje otrzymacie darmowe dni Premium.",
     "therapistConnection": "Połącz się z licencjonowanym terapeutą po profesjonalne wsparcie obok Twojej drogi samopomocy.",
-    "therapistAssignments": "Zadania i ćwiczenia przypisane przez Twojego terapeutę do wykonania między sesjami.",
     "therapistChat": "Wysyłaj bezpieczne wiadomości do swojego połączonego terapeuty.",
     "spiral": "Narzędzie natychmiastowego wsparcia kryzysowego. Prowadzi Cię przez oddychanie, opanowanie myśli i uziemienie w mniej niż 7 minut.",
     "insights": "Wzorce generowane przez AI na podstawie Twoich check-inów, identyfikujące trendy i sugerujące obszary do skupienia."
@@ -279,7 +277,6 @@
     "dashboardBody": "Zobacz aktywnych klientów, kto potrzebuje uwagi, oczekujące refleksje i nadchodzące sesje. wszystko oznaczone kolorami według pilności.",
     "clientTitle": "Przestrzeń robocza klienta",
     "clientBody": "Wybierz dowolnego klienta, by zobaczyć jego przegląd, przygotowanie do sesji, notatki i aktywność między sesjami. wszystko w jednym miejscu.",
-    "activityTitle": "Śledzenie między sesjami",
     "activityBody": "Wewnątrz przestrzeni roboczej każdego klienta zakładka Aktywność pokazuje check-iny, refleksje i wskaźniki zaangażowania na pierwszy rzut oka.",
     "prepTitle": "Przygotowanie do sesji i notatki",
     "prepBody": "Generuj podsumowania przygotowania do sesji AI i zarządzaj notatkami bezpośrednio z przestrzeni roboczej klienta. Bez przełączania widoków.",
@@ -2208,8 +2205,6 @@
     "fewDaysSince": "Minęło kilka dni. Bez presji — po prostu cieszymy się, że tu jesteś.",
     "moodLow": "Dzisiejszy dzień brzmi ciężko. Bądź dla siebie łagodny/a.",
     "moodMidLow": "Trochę chwiejny dzień. Będziemy trzymać się małych kroków.",
-    "moodMid": "Stabilny rodzaj dnia.",
-    "moodHigh": "Lżejszy dzień. Warto to zauważyć.",
     "goodMorning": "Dzień dobry",
     "goodAfternoon": "Dzień dobry",
     "goodEvening": "Dobry wieczór",
@@ -2717,7 +2712,6 @@
     },
     "scoreCard": {
       "title": "Wskaźnik dobrostanu",
-      "notEnoughData": "Za mało check-inów w tym okresie, by pokazać wynik — potrzeba co najmniej 3 z oceną nastroju, snu, stresu lub energii.",
       "vsPrevious": "względem poprzednich {{range}}",
       "description": "Wynik w skali 0–100 z Twoich ocen uczuć, stresu, snu, codziennego życia i radzenia sobie, uśredniony dla tego okresu."
     },
@@ -3472,7 +3466,6 @@
       "add": "Dodaj"
     },
     "day2": {
-      "instructions": "Poćwicz oddychanie 4-7-8: Wdech przez 4 sekundy, zatrzymaj na 7, wydech przez 8. Wykonaj 4 cykle.",
       "startBreathing": "Zacznij oddychać",
       "continue": "Kontynuuj",
       "completedCycles": "✓ Świetna robota, ukończyłeś/aś wszystkie 4 cykle!"
@@ -3975,5 +3968,14 @@
     "tapToGoOn": "Stuknij odpowiedź, aby przejść dalej",
     "previous": "Wstecz",
     "skip": "Pomiń to pytanie"
+  },
+  "invitationLink": {
+    "many": "Zaproszenia od terapeutów czekają: {{count}}",
+    "one": "{{name}} zaprasza Cię do połączenia",
+    "oneNoName": "Terapeuta zaprasza Cię do połączenia",
+    "review": "Zobacz"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nowy wpis w dzienniku"
   }
 }

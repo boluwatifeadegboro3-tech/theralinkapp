@@ -73,7 +73,6 @@
   },
   "suggestions": {
     "title": "Isiokwu A Tụrụ Aro",
-    "anxiety": "Enwere m nchegbu banyere ọnọdụ na-abịa",
     "moodPatterns": "Nyere m aka ghọta usoro mmụọ m",
     "groundingTechniques": "Gịnị bụ ụfọdụ usoro idozi onwe?",
     "stressManagement": "Kedu ka m ga-esi jikwaa nrụgide nke ọma karịa?",
@@ -201,7 +200,7 @@
       ]
     },
     "moodInsight": {
-      "content": "I meghere nke a site n'nghọta mmụọ. O nwere ihe gbanwere kemgbe ntinye aka gị ikpeazụ?",
+      "content": "I meghere nke a site n'nghọta mmụọ. O nwere ihe gbanwere kemgbe nnyocha gị ikpeazụ?",
       "chips": [
         "Ee, ọtụtụ",
         "Ntakịrị",
@@ -342,5 +341,13 @@
     "onBody": "Ugbu a, i nwere ike inweta ihe ruru nzaghachi Thera 1,000 kwa ụbọchị. O nwere ike iwe otu nkeji ịmalite. Lee atụmatụ gị na Ntọala.",
     "cancelledTitle": "Anaraghị ụgwọ ọ bụla",
     "cancelledBody": "I nwere ike inweta Thera Plus oge ọ bụla site na Ntọala."
+  },
+  "chatConcept": {
+    "welcome": "Ndewo, abụ m Thera.",
+    "introductionShort": "Anọ m ebe a ige gị ntị na inyere gị aka n'ihe ọ bụla dị gị n'uche.",
+    "urgentTitle": "Ị chọrọ nkwado ngwa ngwa?",
+    "urgentDescription": "Ọ bụrụ na ị nọ n'ọnọdụ mberede ma ọ bụ ọ dị gị ka ị nọghị na nchekwa, biko chọọ enyemaka ozugbo.",
+    "getHelp": "Nweta Enyemaka Ugbu a",
+    "placeholder": "Kwuo ihe dị gị n'uche..."
   }
 }

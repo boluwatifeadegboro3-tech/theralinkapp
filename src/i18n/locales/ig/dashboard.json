@@ -339,7 +339,6 @@
     "circles": "Sonye na nnọkọ e debere n'anya na ndị ọzọ na-eche ihe ndị yiri ya ihu. Kesaa ahụmịhe gị na mụtakwa n'aka ibe gị n'ebe dị nchebe.",
     "assessments": "Ajụjụ nnyocha dabere n'ihe akaebe (PHQ-9, GAD-7, WHO-5) iji tụọ ịda mba n'obi, nchegbu na ọdịmma ka oge na-aga.",
     "skillPractice": "Mmega ahụ dị nkenke dị ka ụzọ iku ume na ịkpagide onwe. Omume na-ewulite ngwá ọrụ ahụike uche gị.",
-    "trends": "Hụ otú mmetụta na nrụgide gị si agbanwe n'oge. Usoro na-enyere gị aka ịghọta ihe metụtara ọdịmma gị.",
     "focusAreas": "Nghọta AI chepụtara banyere ọganihu gị na mpaghara ndị kwesịrị ebubu ụzọ dabere na ebumnuche gị na nnyocha gị.",
     "dailyQuote": "Ọdịnaya mkpali a haziri nke ọma dabere na ihe ị na-arụkọ.",
     "favorites": "Ohere ngwa ngwa iji rute ikike, modul, ma ọ bụ ngwá ọrụ ị kpaara aka dị ka ihe ị hụrụ n'anya.",
@@ -348,7 +347,6 @@
     "continueTrack": "Site ebe ị hapụrụ ya na ụzọ mmụta gị ugbu a.",
     "referral": "Kesaa koodu nnyefe gị na ndị enyi. Unu abụọ ga-enweta ụbọchị premium n'efu.",
     "therapistConnection": "Jikọọ na onye nduzi ahụike uche enyere ikike maka nduzi ọkachamara ya na njem inyere onwe gị aka.",
-    "therapistAssignments": "Ọrụ na mmega ahụ onye nduzi gị nyere maka omume n'etiti oge nnọkọ.",
     "therapistChat": "Zipu ozi echekwara nye onye nduzi gị jikọrọ.",
     "spiral": "Ngwá ọrụ nkwado ihe mberede ozugbo. Ọ na-eduzi gị gafee ikuume, ijide echiche, na ịkpagide onwe n'okpuru nkeji asaa.",
     "insights": "Usoro AI chepụtara site na nnyocha gị, na-amata usoro ma na-atụ aro mpaghara ebumnuche."
@@ -612,7 +610,6 @@
     "dashboardBody": "Hụ ndị ahịa na-arụ ọrụ, ndị chọrọ nlebanya, nleba anya ndị na-eche, na nnọkọ na-abịa. niile e jiri agba gosi mkpa ha.",
     "clientTitle": "Ebe Ọrụ Onye Ahịa",
     "clientBody": "Họrọ onye ahịa ọ bụla iji hụ nchịkọta ha, nkwadebe nnọkọ, ndetu, na omume n'etiti oge nnọkọ. niile n'otu ebe.",
-    "activityTitle": "Nleba N'etiti Oge Nnọkọ",
     "activityBody": "N'ime ebe ọrụ onye ahịa ọ bụla, taabụ Omume na-egosi nnyocha, nleba anya, na ọnụ ọgụgụ mmekọrịta n'otu nlele.",
     "prepTitle": "Nkwadebe Nnọkọ & Ndetu",
     "prepBody": "Mepụta nchịkọta nkwadebe nnọkọ AI ma jikwaa ndetu kpọmkwem site n'ebe ọrụ onye ahịa. Ọ dịghị mkpa ịgbanwe nlele.",
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "Ọ bụrụla ụbọchị ole na ole. Enweghị ikpe ziri ezi. Obi dị m ụtọ na ị nọ ebe a.",
     "moodLow": "Taa yiri ka ọ dị arọ. Were onwe gị nwayọọ.",
     "moodMidLow": "Ụbọchị na-ama jijiji. Anyị ga-eme ka ihe dịrị nta.",
-    "moodMid": "Ụbọchị kwụ aka.",
-    "moodHigh": "Ụbọchị dị mfe. kwesịrị ịmata.",
     "goodMorning": "Ụtụtụ ọma",
     "goodAfternoon": "Ehihie ọma",
     "goodEvening": "Mgbede ọma",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "Ọnụ ọgụgụ ọdịmma",
-      "notEnoughData": "Nnyocha ezughị n'oge a ugbu a iji gosi ọnụ ọgụgụ. Ọ chọrọ opekata mpe atọ nwere akara mmetụta, ụra, nrụgide ma ọ bụ ike.",
       "vsPrevious": "tụnyere {{range}} gara aga",
       "description": "Ọgụgụ 0–100 nke otú i si nye mmetụta gị, nrụgide, ụra, ndụ kwa ụbọchị na idi ihe akara, nkezi ya n'ime oge a."
     },
@@ -3494,7 +3488,6 @@
       "add": "Tinye"
     },
     "day2": {
-      "instructions": "Mee omume iku ume 4-7-8: Kuo ume sekọnd anọ, jide ya sekọnd asaa, kupụta sekọnd asatọ. Mezuo okirikiri anọ.",
       "startBreathing": "Malite Iku Ume",
       "continue": "Gaa n'ihu",
       "completedCycles": "✓ Ọrụ ọma imezu okirikiri anọ niile!"
@@ -3943,5 +3936,14 @@
     "tapToGoOn": "Pịa azịza iji gaa n'ihu",
     "previous": "Nke gara aga",
     "skip": "Mafee nke a"
+  },
+  "invitationLink": {
+    "many": "Òkù {{count}} sitere n'aka ndị nduzi na-eche gị",
+    "one": "{{name}} kpọrọ gị ka unu jikọọ",
+    "oneNoName": "Otu onye nduzi kpọrọ gị ka unu jikọọ",
+    "review": "Lelee"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Ihe ndekọ ọhụrụ n'akwụkwọ ndekọ"
   }
 }

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { ArrowRight, LifeBuoy, Plus } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -97,6 +98,7 @@ export const MOMENT_GROUPS: Group[] = [
 ];
 
 function MomentTile({ item, onOpen }: { item: MomentItem; onOpen: () => void }) {
+  const say = useSay();
   const img = momentImageForPath(item.to);
   return (
     <Link
@@ -111,9 +113,9 @@ function MomentTile({ item, onOpen }: { item: MomentItem; onOpen: () => void }) 
       )}
       <span className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/20 to-transparent" aria-hidden="true" />
       {item.isNew && (
-        <span className="absolute left-3 top-3 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">New</span>
+        <span className="absolute left-3 top-3 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">{say('New')}</span>
       )}
-      <span className="relative p-3 font-display text-[17px] leading-tight text-background">{item.label}</span>
+      <span className="relative p-3 font-display text-[17px] leading-tight text-background">{say(item.label)}</span>
     </Link>
   );
 }
@@ -121,6 +123,7 @@ function MomentTile({ item, onOpen }: { item: MomentItem; onOpen: () => void }) 
 /** Every Moment in one place: make your own first, then every Moment grouped by how you feel. */
 export default function MomentsAll() {
   const { t } = useTranslation('dashboard');
+  const say = useSay();
   usePageMeta({ title: 'Moments | Theralink', description: 'Short guided help for hard moments: two-minute resets, and Moments grouped by how you feel.' });
   const { recordUse } = useAdaptiveOrder('moments');
   const opened = (id: string) => { recordUse(id); void fireMilestone('first_moment'); };
@@ -153,13 +156,13 @@ export default function MomentsAll() {
 
           {MOMENT_GROUPS.map((g) => (
             <section key={g.id} aria-labelledby={`group-${g.id}`} className="mt-9">
-              <h2 id={`group-${g.id}`} className="font-display text-[22px] leading-tight">{g.title}</h2>
+              <h2 id={`group-${g.id}`} className="font-display text-[22px] leading-tight">{say(g.title)}</h2>
               <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
                 {g.items.map((item) => <MomentTile key={item.id} item={item} onOpen={() => opened(item.id)} />)}
               </div>
               {g.extra && (
                 <Link to={g.extra.to} className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-[14px] font-semibold text-primary hover:underline">
-                  {g.extra.label}
+                  {say(g.extra.label)}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               )}

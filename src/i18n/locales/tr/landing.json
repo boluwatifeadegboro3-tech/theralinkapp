@@ -1,18 +1,13 @@
 {
   "hero": {
     "tagline": "Theralink",
-    "headline": "Modern ruh sağlığı hizmetleri için işletim sistemi",
     "subheadline": "Yönetici iş yükünü azaltın, vaka sayınızı yönetin, seanslar arasında danışanlarınızı destekleyin ve pratiğinizi büyütün. hepsi tek bir platformda.",
-    "cta": "Theralink'i kullanmaya başlayın",
-    "loginCta": "Giriş yap",
     "trustLine": "Terapist geri bildirimleriyle geliştirildi.",
     "osTagline": "Modern ruh sağlığı hizmetleri için işletim sistemi",
     "toggleTherapist": "Ben bir terapistim",
     "toggleClient": "Ben bir danışanım"
   },
   "problem": {
-    "title": "Terapi, seans bittiğinde durmaz.",
-    "subtitle": "Terapötik zorlukların çoğu seanslar arasında ortaya çıkar:",
     "painPoints": {
       "regulation": "Danışanlar duygusal düzenleme konusunda zorlanırlar",
       "insights": "Önemli içgörüler seanslar arasında unutulur",
@@ -40,11 +35,9 @@
     }
   },
   "howItWorks": {
-    "title": "Terapistler Theralink'i nasıl kullanır",
     "steps": {
       "invite": {
-        "title": "Danışanları davet edin",
-        "description": "Terapistler, seanslar arası destekten faydalanabilecek uygun danışanları seçer."
+        "title": "Danışanları davet edin"
       },
       "engage": {
         "title": "Danışanlar seanslar arasında etkileşim kurar",
@@ -57,7 +50,6 @@
     }
   },
   "benefits": {
-    "title": "Klinik çalışmanızı desteklemek için tasarlandı",
     "subtitle": "Theralink terapistlere şu konularda yardımcı olur:",
     "items": [
       "Seanslar arasında danışan katılımını artırma",
@@ -83,9 +75,6 @@
     "quotesHeading": "İlk kullanıcılarımız neler söylüyor"
   },
   "finalCta": {
-    "title": "Seanslar arasında terapiyi daha etkili hale getirin.",
-    "subtitle": "Theralink, terapistlerin etkilerini terapi odasının ötesine taşımalarına yardımcı olmak için geliştirildi.",
-    "button": "Theralink ile başlayın",
     "secondary": "Terapist araçlarını keşfedin",
     "trustLine": "Gerçek değişimi destekleyen terapistler için."
   },
@@ -537,7 +526,6 @@
     "navGetStarted": "Başlayın",
     "eyebrow": "Kurumlar için",
     "heading": "Tüm topluluğunuz için yapılandırılmış iyi oluş desteği.",
-    "subheading": "Theralink, üniversitelerin ve işletmelerin, ihtiyaç duyulduğunda profesyonel bakıma bağlanan, sürekli ve erişilebilir ruhsal iyi oluş desteği sunmasına yardımcı olur.",
     "ctaPrimary": "Kurumunuzu oluşturun",
     "ctaSecondary": "Bizimle konuşun",
     "audiences": {
@@ -815,5 +803,12 @@
     "priceClientsTitle": "Theralink danışanlar için ücretsizdir",
     "priceClientsBody": "Danışanlarınız size katılmak, check-in yapmak, gönderdiğiniz pratikleri uygulamak veya size mesaj göndermek için asla ödeme yapmaz; sizden de onların kullandıkları için asla ücret alınmaz. Tek maliyet planınızdır.",
     "priceLink": "Her planda neler olduğunu görün"
+  },
+  "concept": {
+    "navProviders": "Uzmanlar için",
+    "navOrganisations": "Kurumlar için",
+    "navResources": "Kaynaklar",
+    "navPricing": "Fiyatlar",
+    "getStarted": "Başla"
   }
 }

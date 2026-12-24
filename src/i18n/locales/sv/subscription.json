@@ -5,7 +5,6 @@
     "premiumAnnual": "Premium årlig"
   },
   "features": {
-    "basicCheckins": "3 Thera-incheckningar per dag",
     "basicGrounding": "Grundläggande jordnings- och andningsverktyg",
     "breathPacing": "Andningstempoövningar",
     "readOnlyContent": "Bibliotek med resurser för psykisk hälsa",
@@ -18,12 +17,10 @@
     "contextAware": "Kontextmedvetna svar som lär sig av dig",
     "nightMode": "Nattstöd. alltid där när det är svårast",
     "humanCoaching": "Tillgång till personlig coachning",
-    "prioritySupport": "Prioriterad support och tidig åtkomst till nya funktioner",
     "fourMonthsFree": "4 månader gratis. bäst värde"
   },
   "upgrade": {
     "title": "Uppgradera till Premium",
-    "subtitle": "Lås upp hela din verktygslåda för mentalt välmående",
     "monthly": "Månadsvis",
     "yearly": "Årsvis",
     "save": "Spara {{percent}}%",
@@ -41,7 +38,6 @@
   },
   "limit": {
     "title": "Användningsgräns nådd",
-    "aiMessages": "Du har använt dina Thera-incheckningar för idag",
     "spiral": "Du har nått din dagliga gräns för spiralavbrott",
     "calmNow": "Du har nått din dagliga gräns för Lugna-nu",
     "upgradePrompt": "Uppgradera för obegränsad åtkomst"
@@ -138,5 +134,26 @@
     },
     "backToDashboard": "Tillbaka till instrumentpanelen",
     "heading": "Prenumeration"
+  },
+  "free": {
+    "back": "Tillbaka",
+    "yourPlan": "Din plan",
+    "shareText": "Theralink hjälper mig att ta hand om min psykiska hälsa. Det är gratis.",
+    "copied": "Länken har kopierats",
+    "theraDaily": "Thera, upp till 100 svar per dag",
+    "moments": "Alla Moments och Verktygslådan",
+    "checkins": "Dagliga incheckningar och Framsteg",
+    "library": "Biblioteket och kurser",
+    "therapist": "Ansluta till din egen terapeut",
+    "title": "Theralink är gratis",
+    "subtitle": "Allt nedan är ditt, utan kostnad.",
+    "planDetails": "Planinformation",
+    "included": "Vad som ingår",
+    "shareTitle": "Dela Theralink",
+    "shareBody": "Känner du någon som kan ha hjälp av det? Skicka din länk.",
+    "shareButton": "Dela min länk",
+    "plusNote": "Vill du prata mer med Thera? Thera Plus är valfritt: upp till 1 000 svar per dag för £4.99 i månaden.",
+    "plusLink": "Se Thera Plus",
+    "sessions": "Betalning för sessioner med en terapeut sker på terapeutens bokningssida."
   }
 }

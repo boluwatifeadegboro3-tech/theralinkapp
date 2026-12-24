@@ -339,7 +339,6 @@
     "circles": "Jiunge na vipindi vya kikundi vilivyosimamiwa na wengine wanaopitia changamoto zinazofanana. Shiriki uzoefu na jifunze kutoka kwa wengine mahali salama.",
     "assessments": "Madodoso yanayotegemea ushahidi (PHQ-9, GAD-7, WHO-5) ya kupima msongo wa mawazo, wasiwasi na ustawi kadiri muda unavyopita.",
     "skillPractice": "Mazoezi mafupi kama mbinu za kupumua na kutuliza. Mazoezi yanajenga zana zako za afya ya akili.",
-    "trends": "Ona jinsi hisia yako na msongo vinavyobadilika kwa muda. Mielekeo inakusaidia kuelewa kinachoathiri ustawi wako.",
     "focusAreas": "Ufahamu uliotengenezwa na AI kuhusu maendeleo yako na maeneo ya kutanguliza kulingana na malengo na kujisajili kwako.",
     "dailyQuote": "Maudhui ya kibinafsi ya kuhamasisha kulingana na unachopitia.",
     "favorites": "Ufikiaji wa haraka wa ujuzi, moduli, au zana ulizoweka alama kama vipendwa.",
@@ -348,7 +347,6 @@
     "continueTrack": "Endelea pale ulipoacha kwenye njia yako ya sasa ya kujifunza.",
     "referral": "Shiriki msimbo wako wa marejeleo na marafiki. Nyote wawili mnapata siku za premium za bure.",
     "therapistConnection": "Unganika na mtaalamu wa tiba aliye na leseni kwa mwongozo wa kitaalamu pamoja na safari yako ya kujisaidia.",
-    "therapistAssignments": "Kazi na mazoezi yaliyopangiwa na mtaalamu wako kwa mazoezi kati ya vipindi.",
     "therapistChat": "Tuma ujumbe salama kwa mtaalamu wako aliyeunganika.",
     "spiral": "Zana ya msaada wa dharura wa mara moja. Inakuongoza kupitia kupumua, kuzuia mawazo, na kutuliza chini ya dakika 7.",
     "insights": "Mielekeo iliyotengenezwa na AI kutoka kujisajili kwako, kutambua mielekeo na kupendekeza maeneo ya lengo."
@@ -612,7 +610,6 @@
     "dashboardBody": "Tazama wateja hai, nani anahitaji umakini, tafakari zinazosubiri, na vipindi vijavyo. yote yamewekwa rangi kwa dharura.",
     "clientTitle": "Nafasi ya Kazi ya Mteja",
     "clientBody": "Chagua mteja yeyote kuona muhtasari wao, maandalizi ya kipindi, maelezo, na shughuli kati ya vipindi. yote mahali pamoja.",
-    "activityTitle": "Ufuatiliaji Kati ya Vipindi",
     "activityBody": "Ndani ya nafasi ya kazi ya mteja kila mmoja, kichupo cha Shughuli kinaonyesha kujisajili, tafakari, na vipimo vya ushirikiano kwa mtazamo.",
     "prepTitle": "Maandalizi ya Kipindi na Maelezo",
     "prepBody": "Tengeneza muhtasari wa maandalizi ya kipindi ya AI na usimamie maelezo moja kwa moja kutoka nafasi ya kazi ya mteja. Hakuna kubadilisha mtazamo.",
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "Zimepita siku chache. Hakuna shinikizo. Tu furaha upo hapa.",
     "moodLow": "Leo inasikika nzito. Enda pole pole na nafsi yako.",
     "moodMidLow": "Siku yenye kutetereka zaidi. Tutaweka mambo madogo.",
-    "moodMid": "Siku ya aina thabiti.",
-    "moodHigh": "Siku nyepesi zaidi. inastahili kutambuliwa.",
     "goodMorning": "Habari za asubuhi",
     "goodAfternoon": "Habari za mchana",
     "goodEvening": "Habari za jioni",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "Alama ya ustawi",
-      "notEnoughData": "Hakuna kujisajili cha kutosha kwenye kipindi hiki bado kuonyesha alama. Inahitaji angalau 3 na kadirio la hisia, usingizi, msongo au nguvu.",
       "vsPrevious": "kulinganisha na {{range}} iliyopita",
       "description": "Kipimo cha 0–100 cha jinsi ulivyopima hisia, msongo, usingizi, maisha ya kila siku na jinsi unavyokabiliana, kwa wastani wa kipindi hiki."
     },
@@ -3494,7 +3488,6 @@
       "add": "Ongeza"
     },
     "day2": {
-      "instructions": "Fanya mazoezi ya kupumua 4-7-8: Vuta hewa sekunde 4, shikilia sekunde 7, toa hewa sekunde 8. Kamilisha mizunguko 4.",
       "startBreathing": "Anza Kupumua",
       "continue": "Endelea",
       "completedCycles": "✓ Kazi nzuri kukamilisha mizunguko yote 4!"
@@ -3943,5 +3936,14 @@
     "tapToGoOn": "Gusa jibu ili kuendelea",
     "previous": "Iliyotangulia",
     "skip": "Ruka hili"
+  },
+  "invitationLink": {
+    "many": "Mialiko {{count}} ya wataalamu wa tiba inasubiri",
+    "one": "{{name}} amekualika muunganishwe",
+    "oneNoName": "Mtaalamu wa tiba amekualika muunganishwe",
+    "review": "Kagua"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Andiko jipya la jarida"
   }
 }

@@ -64,7 +64,7 @@
     "userMeta": "صارف: {{id}}... • {{date}}",
     "resolveDialogTitle": "خطرے کا نشان حل کریں",
     "resolveDialogDescription": "اس بارے میں نوٹس شامل کریں کہ یہ نشان کیسے حل ہوا۔",
-    "notesPlaceholder": "حل کے نوٹس (ایچھک)...",
+    "notesPlaceholder": "حل کے نوٹس (اختیاری)...",
     "cancel": "منسوخ کریں",
     "resolving": "حل ہو رہا ہے...",
     "markResolved": "حل شدہ کے طور پر نشان زد کریں"

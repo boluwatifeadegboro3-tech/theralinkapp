@@ -34,7 +34,6 @@
   },
   "grounding": {
     "title": "Jordningstekniker",
-    "subtitle": "Prova dessa enkla tekniker för att hjälpa till att lugna ditt nervsystem just nu.",
     "tip1": "Andas långsamt: andas in i 4 sekunder, andas ut i 6 sekunder (upprepa 5 gånger).",
     "tip2": "Namnge 5 saker du ser, 4 du känner, 3 du hör.",
     "tip3": "Flytta till en säkrare, ljusare plats om möjligt.",
@@ -89,5 +88,17 @@
     "titleNamed": "Stöd från {{org}}",
     "line": "Personalstödslinje",
     "contact": "Kontaktperson för välmående"
+  },
+  "safetyPlan": {
+    "makeTitle": "Gör en krishanteringsplan",
+    "makeBody": "Det är bäst att göra den en lugnare dag. Sedan finns den här när du behöver den.",
+    "helps": "Det som hjälper mig",
+    "around": "Människor och platser att vara nära",
+    "safer": "Göra min omgivning tryggare",
+    "reasons": "Det som är viktigt för mig",
+    "title": "Min krishanteringsplan",
+    "edit": "Redigera",
+    "people": "Personer jag kan ringa",
+    "call": "Ring {{name}}"
   }
 }

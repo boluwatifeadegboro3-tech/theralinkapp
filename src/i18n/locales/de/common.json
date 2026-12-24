@@ -869,7 +869,9 @@
       "headingEmphasis": "Sie gerade?",
       "subtitle": "Wählen Sie mindestens eine Sache, die sich gerade wahr anfühlt. Das prägt Ihren täglichen Fokus, und Sie können es jederzeit ändern.",
       "customPlaceholder": "Eigenen Eintrag hinzufügen…",
-      "addButton": "Hinzufügen"
+      "addButton": "Hinzufügen",
+      "detailLabel": "Etwas mehr zu „{{label}}“ (optional)",
+      "detailPlaceholder": "Was gerade los ist und wann es meist auftritt"
     }
   },
   "notFound": {
@@ -1066,7 +1068,8 @@
     "searchOpen": "Suchen",
     "searchClear": "Leeren",
     "searchLabel": "Werkzeuge und Materialien suchen",
-    "searchPlaceholder": "Materialien, Werkzeuge oder anderes suchen…"
+    "searchPlaceholder": "Materialien, Werkzeuge oder anderes suchen…",
+    "searchSubmit": "Suchen"
   },
   "installPrompt": {
     "inlineTitle": "Installiere die App auf deinem Handy",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Neuer Tagebucheintrag"
   },
-  "skipToContent": "Zum Hauptinhalt springen"
+  "skipToContent": "Zum Hauptinhalt springen",
+  "continue": "Weiter zum Dashboard"
 }

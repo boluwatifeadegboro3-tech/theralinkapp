@@ -39,7 +39,6 @@
   },
   "suggestions": {
     "title": "Vorgeschlagene Themen",
-    "anxiety": "Ich bin wegen einer bevorstehenden Situation ängstlich",
     "moodPatterns": "Helfen Sie mir, meine Stimmungsmuster zu verstehen",
     "groundingTechniques": "Was sind einige Erdungstechniken?",
     "stressManagement": "Wie kann ich Stress besser bewältigen?",
@@ -292,7 +291,6 @@
     },
     "newChatLabel": "Neuer Chat",
     "historyLabel": "Verlauf",
-    "notCrisisNote": "Thera ist kein Krisendienst.",
     "getHelpLink": "Jetzt Hilfe holen",
     "pausedMoment": "Dein Stand in {{title}} ist gespeichert",
     "backToMoment": "Zurück",
@@ -343,5 +341,13 @@
     "onBody": "Du kannst jetzt bis zu 1.000 Thera-Antworten pro Tag bekommen. Es kann eine Minute dauern, bis es losgeht. Deinen Tarif siehst du in den Einstellungen.",
     "cancelledTitle": "Es wurde nichts abgebucht",
     "cancelledBody": "Du kannst Thera Plus jederzeit in den Einstellungen holen."
+  },
+  "chatConcept": {
+    "welcome": "Hallo, ich bin Thera.",
+    "introductionShort": "Ich bin da, um zuzuhören und dir bei allem zu helfen, was dich beschäftigt.",
+    "urgentTitle": "Brauchst du dringend Unterstützung?",
+    "urgentDescription": "Wenn du in einer Krise bist oder dich nicht sicher fühlst, hol dir bitte sofort Hilfe.",
+    "getHelp": "Jetzt Hilfe holen",
+    "placeholder": "Erzähl, was dich beschäftigt..."
   }
 }

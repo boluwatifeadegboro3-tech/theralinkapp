@@ -134,7 +134,6 @@
     "dashboardBody": "アクティブなクライアントと今後のセッション。",
     "clientTitle": "クライアントワークスペース",
     "clientBody": "クライアントの概要を確認。",
-    "activityTitle": "セッション間トラッキング",
     "activityBody": "アクティビティタブでチェックインと指標を表示。",
     "prepTitle": "セッション準備とノート",
     "prepBody": "AI準備サマリーを生成。",
@@ -243,7 +242,6 @@
     "circles": "同じような悩みを抱える人たちとのモデレート付きグループセッションに参加できます。安全な場で経験を共有し、お互いから学び合いましょう。",
     "assessments": "根拠に基づく質問票（PHQ-9、GAD-7、WHO-5）で、うつ、不安、ウェルビーイングの変化を追います。",
     "skillPractice": "呼吸法やグラウンディングなどの短いエクササイズです。練習を重ねることで、メンタルヘルスのためのツールキットが身につきます。",
-    "trends": "See how your mood and stress change over time. Patterns help you understand what affects your well-being.",
     "focusAreas": "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins.",
     "dailyQuote": "あなたが今取り組んでいることに合わせた、パーソナライズされた励ましのコンテンツです。",
     "favorites": "お気に入りに登録したスキル、モジュール、ツールにすばやくアクセスできます。",
@@ -252,7 +250,6 @@
     "continueTrack": "現在取り組んでいる学習トラックの続きから再開できます。",
     "referral": "紹介コードを友達と共有しましょう。お互いに無料のプレミアム期間がもらえます。",
     "therapistConnection": "セルフヘルプの旅に加えて、有資格のセラピストとつながり、専門的なガイダンスを受けられます。",
-    "therapistAssignments": "Tasks and exercises assigned by your therapist for between-session practice.",
     "therapistChat": "つながっているセラピストに安全にメッセージを送れます。",
     "spiral": "即時の危機サポートツールです。7分以内に呼吸法、思考の整理、グラウンディングをガイドします。",
     "insights": "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
@@ -2187,8 +2184,6 @@
     "fewDaysSince": "数日ぶりですね。焦らなくて大丈夫です。ここに来てくれて嬉しいです。",
     "moodLow": "今日は重く感じているようですね。自分にやさしくしてください。",
     "moodMidLow": "少し不安定な一日ですね。小さなことから始めましょう。",
-    "moodMid": "落ち着いた一日ですね。",
-    "moodHigh": "少し軽やかな一日ですね。大切にしたいですね。",
     "goodMorning": "おはようございます",
     "goodAfternoon": "こんにちは",
     "goodEvening": "こんばんは",
@@ -2690,7 +2685,6 @@
     },
     "scoreCard": {
       "title": "ウェルビーイングスコア",
-      "notEnoughData": "この期間にはスコアを表示するのに十分なチェックインがまだありません — 気分・睡眠・ストレス・エネルギーの評価が少なくとも3件必要です。",
       "vsPrevious": "前の{{range}}との比較",
       "description": "気持ち、ストレス、睡眠、日常生活、対処の自己評価を、この期間で平均した0～100の値です。"
     },
@@ -3441,7 +3435,6 @@
       "add": "追加"
     },
     "day2": {
-      "instructions": "4-7-8呼吸法を実践しましょう：4秒吸って、7秒止めて、8秒かけて吐きます。これを4サイクル行います。",
       "startBreathing": "呼吸を始める",
       "continue": "続ける",
       "completedCycles": "✓ 素晴らしい、4サイクルすべて完了しました！"
@@ -3983,5 +3976,14 @@
     "tapToGoOn": "回答をタップすると次に進みます",
     "previous": "前へ",
     "skip": "この質問を飛ばす"
+  },
+  "invitationLink": {
+    "many": "セラピストからの招待が{{count}}件届いています",
+    "one": "{{name}}さんからつながりの招待が届きました",
+    "oneNoName": "セラピストからつながりの招待が届きました",
+    "review": "確認する"
+  },
+  "journalNewEntry": {
+    "pageTitle": "新しいジャーナル"
   }
 }

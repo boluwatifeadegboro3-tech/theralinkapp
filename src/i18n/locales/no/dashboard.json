@@ -339,7 +339,6 @@
     "circles": "Bli med i modererte gruppesamlinger med andre som står overfor lignende utfordringer. Del erfaringer og lær av hverandre i et trygt rom.",
     "assessments": "Forskningsbaserte spørreskjemaer (PHQ-9, GAD-7, WHO-5) som måler depresjon, angst og trivsel over tid.",
     "skillPractice": "Korte øvelser som pusteteknikker og jording. Øving bygger verktøykassen din for psykisk helse.",
-    "trends": "Se hvordan humøret og stresset ditt endrer seg over tid. Mønstre hjelper deg å forstå hva som påvirker velværet ditt.",
     "focusAreas": "AI-genererte innsikter om fremgangen din og områder å prioritere basert på målene og innsjekkingene dine.",
     "dailyQuote": "Personlig tilpasset motiverende innhold basert på det du jobber deg gjennom.",
     "favorites": "Rask tilgang til ferdigheter, moduler eller verktøy du har markert som favoritter.",
@@ -348,7 +347,6 @@
     "continueTrack": "Fortsett der du slapp i ditt nåværende læringsløp.",
     "referral": "Del henvisningskoden din med venner. Dere får begge gratis premiumdager.",
     "therapistConnection": "Koble til en lisensiert terapeut for profesjonell veiledning ved siden av selvhjelpsreisen din.",
-    "therapistAssignments": "Oppgaver og øvelser tildelt av terapeuten din for øving mellom samtalene.",
     "therapistChat": "Send sikre meldinger til den tilkoblede terapeuten din.",
     "spiral": "Verktøy for umiddelbar krisestøtte. Veileder deg gjennom pusting, tankeinneslutning og jording på under 7 minutter.",
     "insights": "AI-genererte mønstre fra innsjekkingene dine som identifiserer trender og foreslår fokusområder."
@@ -435,7 +433,7 @@
     "stressedDesc": "Åndedrettsnullstilling",
     "sad": "Jeg er trist",
     "sadDesc": "Snakk med Thera",
-    "spiraling": "Jeg spiraler",
+    "spiraling": "Tankene mine spinner",
     "spiralingDesc": "Umiddelbar støtte",
     "exploreAll": "Utforsk alle funksjoner",
     "dismiss": "Jeg har det greit"
@@ -612,7 +610,6 @@
     "dashboardBody": "Se aktive klienter, hvem som trenger oppmerksomhet, ventende refleksjoner og kommende samtaler. alt fargekodet etter hastegrad.",
     "clientTitle": "Klientarbeidsområde",
     "clientBody": "Velg en hvilken som helst klient for å se oversikt, samtaleforberedelse, notater og aktivitet mellom samtalene. alt på ett sted.",
-    "activityTitle": "Oppfølging mellom samtalene",
     "activityBody": "I hver klients arbeidsområde viser Aktivitet-fanen innsjekkinger, refleksjoner og engasjementsmål med ett blikk.",
     "prepTitle": "Samtaleforberedelse og notater",
     "prepBody": "Generer AI-sammendrag for samtaleforberedelse og administrer notater direkte fra klientens arbeidsområde. Ingen bytting av visninger.",
@@ -2238,8 +2235,6 @@
     "fewDaysSince": "Det har gått noen dager. Ikke noe press. Bare glad du er her.",
     "moodLow": "Dagen i dag høres tung ut. Vær varsom med deg selv.",
     "moodMidLow": "En ustøere dag. Vi holder ting små.",
-    "moodMid": "En stødig slags dag.",
-    "moodHigh": "En lettere dag. verdt å legge merke til.",
     "goodMorning": "God morgen",
     "goodAfternoon": "God ettermiddag",
     "goodEvening": "God kveld",
@@ -2747,7 +2742,6 @@
     },
     "scoreCard": {
       "title": "Velværepoeng",
-      "notEnoughData": "Ikke nok innsjekkinger i denne perioden ennå til å vise en poengsum. Det trengs minst 3 med en vurdering av humør, søvn, stress eller energi.",
       "vsPrevious": "mot de forrige {{range}}",
       "description": "Et mål fra 0–100 på hvordan du vurderte følelser, stress, søvn, hverdagen og mestring, i snitt for denne perioden."
     },
@@ -3494,7 +3488,6 @@
       "add": "Legg til"
     },
     "day2": {
-      "instructions": "Øv på 4-7-8-pusting: Pust inn i 4 sekunder, hold i 7, pust ut i 8. Fullfør 4 runder.",
       "startBreathing": "Start pusting",
       "continue": "Fortsett",
       "completedCycles": "✓ Godt jobbet med å fullføre alle 4 rundene!"
@@ -3943,5 +3936,14 @@
     "tapToGoOn": "Trykk på et svar for å gå videre",
     "previous": "Forrige",
     "skip": "Hopp over denne"
+  },
+  "invitationLink": {
+    "many": "{{count}} invitasjoner fra terapeuter venter",
+    "one": "{{name}} inviterte deg til å koble til",
+    "oneNoName": "En terapeut inviterte deg til å koble til",
+    "review": "Se gjennom"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nytt dagboknotat"
   }
 }

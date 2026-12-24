@@ -320,7 +320,8 @@
     "searchOpen": "Maghanap",
     "searchClear": "I-clear",
     "searchLabel": "Maghanap ng mga tool at resource",
-    "searchPlaceholder": "Maghanap ng resource, tool o kahit ano..."
+    "searchPlaceholder": "Maghanap ng resource, tool o kahit ano...",
+    "searchSubmit": "Maghanap"
   },
   "installPrompt": {
     "inlineTitle": "I-install ang app sa iyong telepono",
@@ -905,7 +906,9 @@
       "headingEmphasis": "nasa isip mo?",
       "subtitle": "Pumili ng hindi bababa sa isang bagay na totoo para sa iyo ngayon. Hinuhubog nito ang iyong pang-araw-araw na focus, at maaari mo itong palitan anumang oras.",
       "customPlaceholder": "Magdagdag ng sarili mo…",
-      "addButton": "Idagdag"
+      "addButton": "Idagdag",
+      "detailLabel": "Kaunti pa tungkol sa “{{label}}” (opsyonal)",
+      "detailPlaceholder": "Ano ang nangyayari, at kung kailan ito madalas lumitaw"
     }
   },
   "notFound": {
@@ -1459,5 +1462,6 @@
   "journalNewEntry": {
     "pageTitle": "Bagong journal entry"
   },
-  "skipToContent": "Pumunta sa pangunahing nilalaman"
+  "skipToContent": "Pumunta sa pangunahing nilalaman",
+  "continue": "Magpatuloy sa Dashboard"
 }
