@@ -11,7 +11,8 @@ export interface WeekEntry {
   words: string;
   setOffBy?: string;
   onTheirMind?: string[];
-  plan?: string[];
+  /** Steps the app offered after a check-in. Not something the person agreed to. */
+  appSuggested?: string[];
 }
 
 export interface WeekDay {
@@ -117,7 +118,7 @@ export function buildWeek(input: WeekInput): Week {
   const add = (day: WeekDay, e: WeekEntry) => {
     // Moments are saved in two places; the same words on the same day are one entry.
     if (e.words && day.entries.some((x) => x.words === e.words)) return false;
-    if (e.words || e.setOffBy || e.onTheirMind?.length || e.plan?.length) day.entries.push(e);
+    if (e.words || e.setOffBy || e.onTheirMind?.length || e.appSuggested?.length) day.entries.push(e);
     return true;
   };
 
@@ -125,16 +126,17 @@ export function buildWeek(input: WeekInput): Week {
     const at = c.created_at as string;
     const day = dayOf(at);
     const isMoment = c.entry_type === 'moment';
+    const isJournal = c.entry_type === 'journal';
     const name = isMoment ? (c.moment_type ? title(String(c.moment_type)) : 'a Moment') : '';
-    if (isMoment) counts.moments += 1; else counts.checkIns += 1;
+    if (isMoment) counts.moments += 1; else if (isJournal) counts.writing += 1; else counts.checkIns += 1;
     const steps = (c.next_steps as { steps?: { title?: string }[] } | null)?.steps ?? [];
     add(day, {
       when: partOfDay(at, tz),
-      from: isMoment ? `Moment: ${name}` : c.mode === 'evening_ritual' ? 'Evening reflection' : 'Check-in',
+      from: isMoment ? `Moment: ${name}` : isJournal ? 'Journal' : c.mode === 'evening_ritual' ? 'Evening reflection' : 'Check-in',
       words: checkInWords(c),
       setOffBy: text(c.trigger_text, 200) || undefined,
       onTheirMind: c.mode === 'quick' ? words(c.feeling_tags).map(plain).filter((x) => x !== 'nothing specific') : c.carrying_tag ? [plain(String(c.carrying_tag))] : undefined,
-      plan: Array.isArray(steps) ? steps.map((s) => text(s?.title, 90)).filter(Boolean).slice(0, 3) : undefined,
+      appSuggested: Array.isArray(steps) ? steps.map((s) => text(s?.title, 90)).filter(Boolean).slice(0, 3) : undefined,
     });
     day.felt.push(...feelingsOf(c));
     day.body.push(...words(c.body_zones).map(plain));
@@ -225,7 +227,7 @@ const quoteDay = (d: WeekDay) => d.entries.map((e) => {
   const extra = [
     e.setOffBy ? `Set off by: ${e.setOffBy.replace(/[.\s]+$/, '')}.` : '',
     !e.words && e.onTheirMind?.length ? `On their mind: ${e.onTheirMind.join(', ')}.` : '',
-    e.plan?.length ? `Planned to: ${e.plan.join('; ')}.` : '',
+    e.appSuggested?.length ? `The app suggested: ${e.appSuggested.join('; ')}.` : '',
   ].filter(Boolean).join(' ');
   return `${e.when}, ${e.from}${e.words ? `: "${e.words}"` : '.'}${extra ? ` ${extra}` : ''}`;
 }).join(' ');

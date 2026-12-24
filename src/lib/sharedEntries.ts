@@ -15,7 +15,8 @@ export interface SharedEntryRow {
 export type SharedEntryGroup = 'checkins' | 'writing' | 'practices';
 
 export function sharedEntryGroup(row: Pick<SharedEntryRow, 'kind' | 'tool_type'>): SharedEntryGroup {
-  if (row.kind === 'check_in') return 'checkins';
+  // Journal entries and Moments are stored as check-ins; tool_type tells them apart.
+  if (row.kind === 'check_in') return row.tool_type === 'journal' || row.tool_type === 'moment' ? 'writing' : 'checkins';
   if (row.kind === 'capture' || toolEntryIsMoment(row.tool_type)) return 'writing';
   return 'practices';
 }
