@@ -2819,6 +2819,7 @@ export type Database = {
           emailed_at: string | null
           id: string
           kind: string
+          pushed_at: string | null
           read_at: string | null
           route: string | null
           title: string
@@ -2833,6 +2834,7 @@ export type Database = {
           emailed_at?: string | null
           id?: string
           kind: string
+          pushed_at?: string | null
           read_at?: string | null
           route?: string | null
           title: string
@@ -2846,6 +2848,7 @@ export type Database = {
           emailed_at?: string | null
           id?: string
           kind?: string
+          pushed_at?: string | null
           read_at?: string | null
           route?: string | null
           title?: string
