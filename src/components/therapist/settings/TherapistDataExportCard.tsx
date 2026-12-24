@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { dateLanguage } from '@/lib/dateFormat';
+import { pdfDateLanguage, pdfT } from '@/lib/pdfWords';
 
 export function TherapistDataExportCard() {
   const { t } = useTranslation('therapist');
@@ -40,6 +40,7 @@ export function TherapistDataExportCard() {
 
       const { default: jsPDF } = await import('jspdf');
       const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+      const words = pdfT(t);
       const pageW = doc.internal.pageSize.getWidth();
       const pageH = doc.internal.pageSize.getHeight();
       const margin = 18;
@@ -80,7 +81,7 @@ export function TherapistDataExportCard() {
       const writeSection = (title: string, value: any) => {
         writeHeading(title);
         if (value == null || (Array.isArray(value) && value.length === 0)) {
-          writeBody(t('therapistDataExportCard.pdf.noRecords'));
+          writeBody(words('therapistDataExportCard.pdf.noRecords'));
         } else {
           writeBody(JSON.stringify(value, null, 2));
         }
@@ -91,25 +92,25 @@ export function TherapistDataExportCard() {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(18);
       doc.setTextColor(20, 20, 20);
-      doc.text(t('therapistDataExportCard.pdf.title'), margin, y);
+      doc.text(words('therapistDataExportCard.pdf.title'), margin, y);
       y += 8;
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(120);
-      doc.text(t('therapistDataExportCard.pdf.exported', { date: new Date().toLocaleString(dateLanguage()) }), margin, y);
+      doc.text(words('therapistDataExportCard.pdf.exported', { date: new Date().toLocaleString(pdfDateLanguage()) }), margin, y);
       y += 4;
-      doc.text(t('therapistDataExportCard.pdf.account', { account: user.email ?? user.id }), margin, y);
+      doc.text(words('therapistDataExportCard.pdf.account', { account: user.email ?? user.id }), margin, y);
       y += 8;
 
-      writeSection(t('therapistDataExportCard.pdf.sections.profile'), profile.data);
-      writeSection(t('therapistDataExportCard.pdf.sections.application'), application.data);
-      writeSection(t('therapistDataExportCard.pdf.sections.credentials'), credentials.data);
-      writeSection(t('therapistDataExportCard.pdf.sections.clients'), clients.data);
-      writeSection(t('therapistDataExportCard.pdf.sections.invitations'), invitations.data);
-      writeSection(t('therapistDataExportCard.pdf.sections.sessionNotes'), notes.data);
-      writeSection(t('therapistDataExportCard.pdf.sections.videoSessions'), sessions.data);
-      writeSection(t('therapistDataExportCard.pdf.sections.availability'), availability.data);
-      writeSection(t('therapistDataExportCard.pdf.sections.subscription'), subscription.data);
+      writeSection(words('therapistDataExportCard.pdf.sections.profile'), profile.data);
+      writeSection(words('therapistDataExportCard.pdf.sections.application'), application.data);
+      writeSection(words('therapistDataExportCard.pdf.sections.credentials'), credentials.data);
+      writeSection(words('therapistDataExportCard.pdf.sections.clients'), clients.data);
+      writeSection(words('therapistDataExportCard.pdf.sections.invitations'), invitations.data);
+      writeSection(words('therapistDataExportCard.pdf.sections.sessionNotes'), notes.data);
+      writeSection(words('therapistDataExportCard.pdf.sections.videoSessions'), sessions.data);
+      writeSection(words('therapistDataExportCard.pdf.sections.availability'), availability.data);
+      writeSection(words('therapistDataExportCard.pdf.sections.subscription'), subscription.data);
 
       doc.save(`theralink-data-${new Date().toISOString().split('T')[0]}.pdf`);
 

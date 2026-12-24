@@ -1,7 +1,6 @@
 import { inEnglish, type Say } from '@/i18n/plain';
-import { pdfSay } from './pdfWords';
+import { pdfDateLanguage, pdfSay } from './pdfWords';
 import { jsPDF } from 'jspdf';
-import { dateLanguage } from '@/lib/dateFormat';
 
 /** A simple, printable certificate for finishing every day of a programme. */
 export function downloadCourseCertificate(opts: { name: string; course: string; completedOn: Date; say?: Say }) {
@@ -24,7 +23,7 @@ export function downloadCourseCertificate(opts: { name: string; course: string; 
   doc.setFontSize(22); doc.setTextColor(53, 140, 98);
   doc.text(opts.course, w / 2, 358, { align: 'center', maxWidth: w - 160 });
   doc.setFontSize(12); doc.setTextColor(90, 90, 90);
-  doc.text(say('Completed on {{date}}', { date: opts.completedOn.toLocaleDateString(dateLanguage(), { day: 'numeric', month: 'long', year: 'numeric' }) }), w / 2, 430, { align: 'center' });
+  doc.text(say('Completed on {{date}}', { date: opts.completedOn.toLocaleDateString(pdfDateLanguage(), { day: 'numeric', month: 'long', year: 'numeric' }) }), w / 2, 430, { align: 'center' });
   doc.setFontSize(9);
   doc.text(say('A self-guided wellbeing programme. This certificate is not a clinical qualification.'), w / 2, h - 70, { align: 'center' });
   doc.save(`${opts.course.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-certificate.pdf`);

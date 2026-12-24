@@ -1,6 +1,5 @@
 import { inEnglish, type Say } from '@/i18n/plain';
-import { dateLanguage } from '@/lib/dateFormat';
-import { pdfSay } from './pdfWords';
+import { pdfDateLanguage, pdfSay } from './pdfWords';
 interface Goal {
   id: string;
   text: string;
@@ -92,9 +91,9 @@ export async function exportWorkspacePDF({
 
   // ---- Client info ----
   writeLine(say('Client: {{name}}', { name: clientName }), 11, true);
-  writeLine(say('Generated: {{date}}', { date: new Date().toLocaleDateString(dateLanguage(), { day: 'numeric', month: 'long', year: 'numeric' }) }), 9);
+  writeLine(say('Generated: {{date}}', { date: new Date().toLocaleDateString(pdfDateLanguage(), { day: 'numeric', month: 'long', year: 'numeric' }) }), 9);
   if (connectionDate) {
-    writeLine(say('Connected since: {{date}}', { date: new Date(connectionDate).toLocaleDateString(dateLanguage(), { day: 'numeric', month: 'long', year: 'numeric' }) }), 9);
+    writeLine(say('Connected since: {{date}}', { date: new Date(connectionDate).toLocaleDateString(pdfDateLanguage(), { day: 'numeric', month: 'long', year: 'numeric' }) }), 9);
   }
   y += sectionGap;
 
@@ -104,7 +103,7 @@ export async function exportWorkspacePDF({
     writeLine(say('No goals recorded.'), 9);
   } else {
     goals.forEach((g) => {
-      writeLine(`${g.done ? '✓' : '○'} ${g.text}${g.done ? ` (${say('completed')})` : ''}`, 9);
+      writeLine(`${g.done ? '[x]' : '[ ]'} ${g.text}${g.done ? ` (${say('completed')})` : ''}`, 9);
     });
   }
   y += sectionGap;
@@ -127,14 +126,14 @@ export async function exportWorkspacePDF({
   } else {
     sessionNotes.forEach((note, idx) => {
       const dateStr = note.session_date
-        ? new Date(note.session_date).toLocaleDateString(dateLanguage())
+        ? new Date(note.session_date).toLocaleDateString(pdfDateLanguage())
         : note.created_at
-        ? new Date(note.created_at).toLocaleDateString(dateLanguage())
+        ? new Date(note.created_at).toLocaleDateString(pdfDateLanguage())
         : '.';
       const type = note.note_type ? ` [${note.note_type}]` : '';
       checkPageBreak(14);
       writeLine(`${say('Session {{number}}', { number: idx + 1 })}. ${dateStr}${type}`, 9, true);
-      writeLine(note.content || '(No content)', 9);
+      writeLine(note.content || say('No session notes recorded.'), 9);
       y += 3;
     });
   }
