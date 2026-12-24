@@ -3948,5 +3948,14 @@
     "tapToGoOn": "Pindutin ang sagot para magpatuloy",
     "previous": "Nakaraan",
     "skip": "Laktawan ito"
+  },
+  "invitationLink": {
+    "many": "{{count}} imbitasyon mula sa mga therapist ang naghihintay",
+    "one": "Inimbitahan ka ni {{name}} na kumonekta",
+    "oneNoName": "Inimbitahan ka ng isang therapist na kumonekta",
+    "review": "Suriin"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Bagong journal entry"
   }
 }

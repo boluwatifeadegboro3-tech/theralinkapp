@@ -3943,5 +3943,14 @@
     "tapToGoOn": "Gusa jibu ili kuendelea",
     "previous": "Iliyotangulia",
     "skip": "Ruka hili"
+  },
+  "invitationLink": {
+    "many": "Mialiko {{count}} ya wataalamu wa tiba inasubiri",
+    "one": "{{name}} amekualika muunganishwe",
+    "oneNoName": "Mtaalamu wa tiba amekualika muunganishwe",
+    "review": "Kagua"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Andiko jipya la jarida"
   }
 }

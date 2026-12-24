@@ -3945,5 +3945,14 @@
     "tapToGoOn": "Devam etmek için bir yanıta dokun",
     "previous": "Önceki",
     "skip": "Bunu atla"
+  },
+  "invitationLink": {
+    "many": "{{count}} terapist daveti bekliyor",
+    "one": "{{name}} seni bağlantı kurmaya davet etti",
+    "oneNoName": "Bir terapist seni bağlantı kurmaya davet etti",
+    "review": "İncele"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Yeni günlük yazısı"
   }
 }

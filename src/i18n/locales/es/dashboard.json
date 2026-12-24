@@ -3945,5 +3945,14 @@
     "tapToGoOn": "Toca una respuesta para continuar",
     "previous": "Anterior",
     "skip": "Omitir esta"
+  },
+  "invitationLink": {
+    "many": "{{count}} invitaciones de terapeutas están pendientes",
+    "one": "{{name}} te ha invitado a conectar",
+    "oneNoName": "Un terapeuta te ha invitado a conectar",
+    "review": "Revisar"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nueva entrada del diario"
   }
 }

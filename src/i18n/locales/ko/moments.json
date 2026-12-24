@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "안전하지 않을 수 있다면 지금 도움을 받으세요",
     "finderTitle": "이에 맞는 모먼트가 이미 있어요"
+  },
+  "getBack": {
+    "edit": "편집",
+    "reading": "쓰신 글을 읽는 중…",
+    "title": "돌려받는 것",
+    "standsOut": "눈에 띄는 점",
+    "worthKnowing": "알아 두면 좋은 점",
+    "copied": "복사됨",
+    "copy": "복사",
+    "doneEditing": "완료",
+    "thisWeek": "이번 주"
   }
 }

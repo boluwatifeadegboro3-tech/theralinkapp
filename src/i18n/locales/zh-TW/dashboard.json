@@ -3943,5 +3943,14 @@
     "tapToGoOn": "點選一個答案即可繼續",
     "previous": "上一題",
     "skip": "跳過這題"
+  },
+  "invitationLink": {
+    "many": "有 {{count}} 份治療師邀請等你處理",
+    "one": "{{name}}邀請你建立連結",
+    "oneNoName": "一位治療師邀請你建立連結",
+    "review": "查看"
+  },
+  "journalNewEntry": {
+    "pageTitle": "新增日記"
   }
 }

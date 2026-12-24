@@ -90,5 +90,17 @@
     "titleNamed": "Unterstützung von {{org}}",
     "line": "Mitarbeiterberatung",
     "contact": "Ansprechperson für Wohlbefinden"
+  },
+  "safetyPlan": {
+    "makeTitle": "Erstelle einen Krisen-Bewältigungsplan",
+    "makeBody": "Am besten an einem ruhigeren Tag. Dann ist er hier, wann immer du ihn brauchst.",
+    "helps": "Was mir hilft",
+    "around": "Menschen und Orte, die mir guttun",
+    "safer": "Meine Umgebung sicherer machen",
+    "reasons": "Was mir wichtig ist",
+    "title": "Mein Krisen-Bewältigungsplan",
+    "edit": "Bearbeiten",
+    "people": "Menschen, die ich anrufen kann",
+    "call": "{{name}} anrufen"
   }
 }

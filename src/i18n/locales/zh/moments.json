@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "如果你可能不安全，请立即获取帮助",
     "finderTitle": "已有针对此情况的瞬间"
+  },
+  "getBack": {
+    "edit": "编辑",
+    "reading": "正在阅读你写的内容…",
+    "title": "你得到的回馈",
+    "standsOut": "值得留意的地方",
+    "worthKnowing": "值得了解",
+    "copied": "已复制",
+    "copy": "复制",
+    "doneEditing": "完成",
+    "thisWeek": "本周"
   }
 }

@@ -814,5 +814,12 @@
       "eyebrow": "Imejengwa kuzunguka kazi yako",
       "title": "Kazi za ofisini kidogo. Zaidi ya kazi uliyosomea."
     }
+  },
+  "concept": {
+    "navProviders": "Kwa watoa huduma",
+    "navOrganisations": "Kwa mashirika",
+    "navResources": "Nyenzo",
+    "navPricing": "Bei",
+    "getStarted": "Anza"
   }
 }

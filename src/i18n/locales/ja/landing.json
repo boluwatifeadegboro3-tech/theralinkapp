@@ -815,5 +815,12 @@
     "priceClientsTitle": "Theralinkはクライアントには無料です",
     "priceClientsBody": "クライアントは、参加、チェックイン、あなたが送る練習、あなたへのメッセージに料金がかかることはなく、クライアントの利用分があなたに請求されることもありません。費用はあなたのプラン料金だけです。",
     "priceLink": "各プランの内容をすべて見る"
+  },
+  "concept": {
+    "navProviders": "提供者の方へ",
+    "navOrganisations": "組織の方へ",
+    "navResources": "リソース",
+    "navPricing": "料金",
+    "getStarted": "始める"
   }
 }

@@ -3940,5 +3940,14 @@
     "tapToGoOn": "Chạm vào một câu trả lời để tiếp tục",
     "previous": "Trước",
     "skip": "Bỏ qua câu này"
+  },
+  "invitationLink": {
+    "many": "{{count}} lời mời từ chuyên gia trị liệu đang chờ",
+    "one": "{{name}} đã mời bạn kết nối",
+    "oneNoName": "Một chuyên gia trị liệu đã mời bạn kết nối",
+    "review": "Xem lại"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Mục nhật ký mới"
   }
 }

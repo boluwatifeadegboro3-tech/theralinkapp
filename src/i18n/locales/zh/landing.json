@@ -815,5 +815,12 @@
     "priceClientsTitle": "Theralink 对客户免费",
     "priceClientsBody": "您的客户加入、签到、完成您发送的练习或给您发消息都无需付费，您也绝不会因他们的使用而被收费。您的套餐是唯一费用。",
     "priceLink": "查看各套餐包含的全部内容"
+  },
+  "concept": {
+    "navProviders": "面向服务提供者",
+    "navOrganisations": "面向机构",
+    "navResources": "资源",
+    "navPricing": "价格",
+    "getStarted": "开始使用"
   }
 }

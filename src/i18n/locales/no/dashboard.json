@@ -3943,5 +3943,14 @@
     "tapToGoOn": "Trykk på et svar for å gå videre",
     "previous": "Forrige",
     "skip": "Hopp over denne"
+  },
+  "invitationLink": {
+    "many": "{{count}} invitasjoner fra terapeuter venter",
+    "one": "{{name}} inviterte deg til å koble til",
+    "oneNoName": "En terapeut inviterte deg til å koble til",
+    "review": "Se gjennom"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nytt dagboknotat"
   }
 }

@@ -90,5 +90,17 @@
     "titleNamed": "Hỗ trợ từ {{org}}",
     "line": "Đường dây hỗ trợ nhân viên",
     "contact": "Người phụ trách sức khỏe tinh thần"
+  },
+  "safetyPlan": {
+    "makeTitle": "Lập kế hoạch ứng phó khủng hoảng",
+    "makeBody": "Tốt nhất là làm vào một ngày bình tĩnh hơn. Sau đó kế hoạch sẽ ở đây bất cứ khi nào bạn cần.",
+    "helps": "Điều giúp ích cho tôi",
+    "around": "Những người và nơi để ở gần",
+    "safer": "Giữ không gian của tôi an toàn hơn",
+    "reasons": "Điều quan trọng với tôi",
+    "title": "Kế hoạch ứng phó khủng hoảng của tôi",
+    "edit": "Chỉnh sửa",
+    "people": "Những người tôi có thể gọi",
+    "call": "Gọi {{name}}"
   }
 }

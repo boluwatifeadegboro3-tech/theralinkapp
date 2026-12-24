@@ -138,5 +138,26 @@
     },
     "backToDashboard": "Voltar ao painel",
     "heading": "Assinatura"
+  },
+  "free": {
+    "back": "Voltar",
+    "yourPlan": "O seu plano",
+    "shareText": "O Theralink ajuda-me a cuidar da minha saúde mental. É gratuito.",
+    "copied": "Link copiado",
+    "theraDaily": "Thera, até 100 respostas por dia",
+    "moments": "Todos os Momentos e o Kit de Ferramentas",
+    "checkins": "Check-ins diários e Progresso",
+    "library": "A Biblioteca e os cursos",
+    "therapist": "Ligação ao seu próprio terapeuta",
+    "title": "O Theralink é gratuito",
+    "subtitle": "Tudo o que está abaixo é seu, sem custos.",
+    "planDetails": "Detalhes do plano",
+    "included": "O que está incluído",
+    "shareTitle": "Partilhe o Theralink",
+    "shareBody": "Conhece alguém a quem possa ajudar? Envie o seu link.",
+    "shareButton": "Partilhar o meu link",
+    "plusNote": "Quer falar mais com a Thera? O Thera Plus é opcional: até 1000 respostas por dia por £4.99 por mês.",
+    "plusLink": "Ver o Thera Plus",
+    "sessions": "O pagamento das sessões com um terapeuta é feito na página de marcações dele."
   }
 }

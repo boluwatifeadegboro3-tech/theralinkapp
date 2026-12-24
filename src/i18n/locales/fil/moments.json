@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "Kung maaaring hindi ka ligtas, humingi ng tulong ngayon",
     "finderTitle": "May Moment na para rito"
+  },
+  "getBack": {
+    "edit": "I-edit",
+    "reading": "Binabasa ang isinulat mo…",
+    "title": "Ang matatanggap mo",
+    "standsOut": "Ang kapansin-pansin",
+    "worthKnowing": "Magandang malaman",
+    "copied": "Nakopya",
+    "copy": "Kopyahin",
+    "doneEditing": "Tapos",
+    "thisWeek": "Ngayong linggo"
   }
 }

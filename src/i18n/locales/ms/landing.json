@@ -814,5 +814,12 @@
     "priceClientsTitle": "Theralink percuma untuk klien",
     "priceClientsBody": "Klien anda tidak pernah membayar untuk menyertai anda, membuat semakan, melakukan amalan yang anda hantar atau menghantar mesej kepada anda, dan anda tidak pernah dikenakan bayaran untuk apa yang mereka gunakan. Pelan anda ialah satu-satunya kos.",
     "priceLink": "Lihat semua dalam setiap pelan"
+  },
+  "concept": {
+    "navProviders": "Untuk penyedia",
+    "navOrganisations": "Untuk organisasi",
+    "navResources": "Sumber",
+    "navPricing": "Harga",
+    "getStarted": "Mula"
   }
 }

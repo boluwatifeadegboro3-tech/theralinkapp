@@ -138,5 +138,26 @@
     },
     "backToDashboard": "ダッシュボードに戻る",
     "heading": "サブスクリプション"
+  },
+  "free": {
+    "back": "戻る",
+    "yourPlan": "あなたのプラン",
+    "shareText": "Theralinkは、自分の心の健康を大切にするのに役立っています。無料です。",
+    "copied": "リンクをコピーしました",
+    "theraDaily": "Thera（1日100回の返信まで）",
+    "moments": "すべてのモーメントとツールキット",
+    "checkins": "毎日のチェックインと進捗",
+    "library": "ライブラリとコース",
+    "therapist": "自分のセラピストとのつながり",
+    "title": "Theralinkは無料です",
+    "subtitle": "以下のすべてを、無料でご利用いただけます。",
+    "planDetails": "プランの詳細",
+    "included": "含まれるもの",
+    "shareTitle": "Theralinkを紹介する",
+    "shareBody": "役に立ちそうな人が身近にいますか？あなたのリンクを送りましょう。",
+    "shareButton": "リンクを共有",
+    "plusNote": "Theraともっと話したいですか？Thera Plusは任意のプランです。月額£4.99で、1日最大1,000回の返信をご利用いただけます。",
+    "plusLink": "Thera Plusを見る",
+    "sessions": "セラピストとのセッションの支払いは、セラピストの予約ページで行います。"
   }
 }

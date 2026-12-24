@@ -2527,5 +2527,8 @@
       "burnout": "Arbejdsudbrændthed"
     },
     "all": "Alle"
+  },
+  "guide": {
+    "readMore": "Læs guiden i Bibliotek: {{title}}"
   }
 }

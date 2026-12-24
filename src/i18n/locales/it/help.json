@@ -90,5 +90,17 @@
     "titleNamed": "Supporto da {{org}}",
     "line": "Linea di assistenza per i dipendenti",
     "contact": "Referente per il benessere"
+  },
+  "safetyPlan": {
+    "makeTitle": "Crea un piano di sicurezza",
+    "makeBody": "Meglio farlo in una giornata più tranquilla. Poi sarà qui ogni volta che ti serve.",
+    "helps": "Cosa mi aiuta",
+    "around": "Persone e luoghi in cui stare",
+    "safer": "Rendere più sicuro il mio spazio",
+    "reasons": "Ciò che conta per me",
+    "title": "Il mio piano di sicurezza",
+    "edit": "Modifica",
+    "people": "Persone che posso chiamare",
+    "call": "Chiama {{name}}"
   }
 }

@@ -319,7 +319,8 @@
     "searchOpen": "تلاش کریں",
     "searchClear": "صاف کریں",
     "searchLabel": "ٹولز اور وسائل تلاش کریں",
-    "searchPlaceholder": "وسائل، ٹولز یا کچھ بھی تلاش کریں..."
+    "searchPlaceholder": "وسائل، ٹولز یا کچھ بھی تلاش کریں...",
+    "searchSubmit": "تلاش کریں"
   },
   "installPrompt": {
     "inlineTitle": "اپنے فون پر ایپ انسٹال کریں",
@@ -895,7 +896,9 @@
       "headingEmphasis": "کیا رہا ہے؟",
       "subtitle": "کم از کم ایک چیز منتخب کریں جو ابھی سچ لگتی ہے۔ یہ آپ کا روزانہ فوکس شکل دیتا ہے، اور آپ کسی بھی وقت اسے تبدیل کر سکتے ہیں۔",
       "customPlaceholder": "اپنا شامل کریں…",
-      "addButton": "شامل کریں"
+      "addButton": "شامل کریں",
+      "detailLabel": "“{{label}}” کے بارے میں تھوڑا اور (اختیاری)",
+      "detailPlaceholder": "کیا ہو رہا ہے، اور یہ عموماً کب سامنے آتا ہے"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "جرنل میں نئی تحریر"
   },
-  "skipToContent": "مرکزی مواد پر جائیں"
+  "skipToContent": "مرکزی مواد پر جائیں",
+  "continue": "ڈیش بورڈ پر جائیں"
 }

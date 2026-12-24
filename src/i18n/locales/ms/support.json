@@ -343,5 +343,13 @@
     "onBody": "Anda kini boleh mendapat sehingga 1,000 balasan Thera sehari. Ia mungkin mengambil masa seminit untuk bermula. Lihat pelan anda di Tetapan.",
     "cancelledTitle": "Tiada bayaran diambil",
     "cancelledBody": "Anda boleh mendapatkan Thera Plus bila-bila masa dari Tetapan."
+  },
+  "chatConcept": {
+    "welcome": "Hai, saya Thera.",
+    "introductionShort": "Saya di sini untuk mendengar dan membantu dengan apa sahaja yang ada dalam fikiran anda.",
+    "urgentTitle": "Perlukan sokongan segera?",
+    "urgentDescription": "Jika anda dalam krisis atau berasa tidak selamat, sila dapatkan bantuan dengan segera.",
+    "getHelp": "Dapatkan Bantuan Sekarang",
+    "placeholder": "Kongsikan apa yang ada dalam fikiran anda..."
   }
 }

@@ -138,5 +138,26 @@
     },
     "backToDashboard": "Quay lại bảng điều khiển",
     "heading": "Gói đăng ký"
+  },
+  "free": {
+    "back": "Quay lại",
+    "yourPlan": "Gói của bạn",
+    "shareText": "Theralink giúp tôi chăm sóc sức khỏe tinh thần của mình. Ứng dụng này miễn phí.",
+    "copied": "Đã sao chép liên kết",
+    "theraDaily": "Thera, tối đa 100 câu trả lời mỗi ngày",
+    "moments": "Tất cả Khoảnh khắc và Bộ công cụ",
+    "checkins": "Điểm danh hằng ngày và Tiến trình",
+    "library": "Thư viện và các khóa học",
+    "therapist": "Kết nối với chuyên gia trị liệu của riêng bạn",
+    "title": "Theralink miễn phí",
+    "subtitle": "Mọi thứ dưới đây là của bạn, không mất phí.",
+    "planDetails": "Chi tiết gói",
+    "included": "Gói bao gồm những gì",
+    "shareTitle": "Chia sẻ Theralink",
+    "shareBody": "Bạn biết ai đó có thể thấy ứng dụng này hữu ích? Hãy gửi cho họ liên kết của bạn.",
+    "shareButton": "Chia sẻ liên kết của tôi",
+    "plusNote": "Muốn trò chuyện với Thera nhiều hơn? Thera Plus là tùy chọn: tối đa 1.000 câu trả lời mỗi ngày với giá £4.99 mỗi tháng.",
+    "plusLink": "Xem Thera Plus",
+    "sessions": "Việc thanh toán cho các buổi trị liệu với chuyên gia được thực hiện trên trang đặt lịch của họ."
   }
 }

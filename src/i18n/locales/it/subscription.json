@@ -138,5 +138,26 @@
     },
     "backToDashboard": "Torna alla dashboard",
     "heading": "Abbonamento"
+  },
+  "free": {
+    "back": "Indietro",
+    "yourPlan": "Il tuo piano",
+    "shareText": "Theralink mi aiuta a prendermi cura della mia salute mentale. È gratis.",
+    "copied": "Link copiato",
+    "theraDaily": "Thera, fino a 100 risposte al giorno",
+    "moments": "Tutti i Momenti e il Kit di Strumenti",
+    "checkins": "Check-in quotidiani e Progresso",
+    "library": "La Libreria e i corsi",
+    "therapist": "Il collegamento con il tuo terapeuta",
+    "title": "Theralink è gratis",
+    "subtitle": "Tutto ciò che trovi qui sotto è tuo, senza costi.",
+    "planDetails": "Dettagli del piano",
+    "included": "Cosa è incluso",
+    "shareTitle": "Condividi Theralink",
+    "shareBody": "Conosci qualcuno a cui potrebbe essere utile? Invia il tuo link.",
+    "shareButton": "Condividi il mio link",
+    "plusNote": "Vuoi parlare di più con Thera? Thera Plus è facoltativo: fino a 1.000 risposte al giorno per £4.99 al mese.",
+    "plusLink": "Scopri Thera Plus",
+    "sessions": "Il pagamento delle sessioni con un terapeuta avviene sulla sua pagina di prenotazione."
   }
 }

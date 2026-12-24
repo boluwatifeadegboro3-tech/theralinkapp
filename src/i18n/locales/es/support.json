@@ -343,5 +343,13 @@
     "onBody": "Ya puedes tener hasta 1,000 respuestas de Thera al día. Puede tardar un minuto en activarse. Consulta tu plan en Ajustes.",
     "cancelledTitle": "No se ha cobrado nada",
     "cancelledBody": "Puedes obtener Thera Plus cuando quieras desde Ajustes."
+  },
+  "chatConcept": {
+    "welcome": "Hola, soy Thera.",
+    "introductionShort": "Estoy aquí para escucharte y ayudarte con lo que tengas en mente.",
+    "urgentTitle": "¿Necesitas apoyo urgente?",
+    "urgentDescription": "Si estás en crisis o no te sientes a salvo, busca ayuda inmediata.",
+    "getHelp": "Obtener ayuda ahora",
+    "placeholder": "Cuenta lo que tienes en mente..."
   }
 }

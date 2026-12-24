@@ -814,5 +814,12 @@
     "priceClientsTitle": "Theralink er gratis for klienter",
     "priceClientsBody": "Klientene dine betaler aldri for å koble seg til deg, sjekke inn, gjøre øvelsene du sender eller sende deg meldinger, og du blir aldri belastet for det de bruker. Abonnementet ditt er den eneste kostnaden.",
     "priceLink": "Se alt i hvert abonnement"
+  },
+  "concept": {
+    "navProviders": "For behandlere",
+    "navOrganisations": "For organisasjoner",
+    "navResources": "Ressurser",
+    "navPricing": "Priser",
+    "getStarted": "Kom i gang"
   }
 }

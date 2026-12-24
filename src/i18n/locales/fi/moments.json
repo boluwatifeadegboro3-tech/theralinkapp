@@ -1065,5 +1065,16 @@
     "step3Body": "Sulje ne tai katso yhtä liikkumatonta kohdetta.",
     "finish": "Nyt tuntuu hiljaisemmalta",
     "done": "Pidä ympäristö rauhallisena niin kauan kuin tarvitset."
+  },
+  "getBack": {
+    "edit": "Muokkaa",
+    "reading": "Luetaan kirjoittamaasi…",
+    "title": "Mitä saat takaisin",
+    "standsOut": "Mikä nousee esiin",
+    "worthKnowing": "Hyvä tietää",
+    "copied": "Kopioitu",
+    "copy": "Kopioi",
+    "doneEditing": "Valmis",
+    "thisWeek": "Tällä viikolla"
   }
 }

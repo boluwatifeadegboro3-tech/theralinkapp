@@ -319,7 +319,8 @@
     "searchOpen": "搜尋",
     "searchClear": "清除",
     "searchLabel": "搜尋工具和資源",
-    "searchPlaceholder": "搜尋資源、工具或任何內容…"
+    "searchPlaceholder": "搜尋資源、工具或任何內容…",
+    "searchSubmit": "搜尋"
   },
   "installPrompt": {
     "inlineTitle": "在手機上安裝應用",
@@ -895,7 +896,9 @@
       "headingEmphasis": "在想什麼？",
       "subtitle": "選擇至少一項此刻真實感受到的內容。這將影響您的每日關注重點，您可以隨時更改。",
       "customPlaceholder": "新增您自己的內容…",
-      "addButton": "新增"
+      "addButton": "新增",
+      "detailLabel": "再多說一點關於「{{label}}」的情況（選填）",
+      "detailPlaceholder": "正在發生什麼，通常在什麼時候出現"
     }
   },
   "notFound": {
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "新增日記"
   },
-  "skipToContent": "跳到主要內容"
+  "skipToContent": "跳到主要內容",
+  "continue": "繼續前往儀表板"
 }

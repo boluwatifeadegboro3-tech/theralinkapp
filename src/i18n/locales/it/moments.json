@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "Se potresti non essere al sicuro, chiedi aiuto ora",
     "finderTitle": "C'è già un Momento per questo"
+  },
+  "getBack": {
+    "edit": "Modifica",
+    "reading": "Sto leggendo ciò che hai scritto…",
+    "title": "Cosa ricevi in cambio",
+    "standsOut": "Cosa spicca",
+    "worthKnowing": "Utile da sapere",
+    "copied": "Copiato",
+    "copy": "Copia",
+    "doneEditing": "Fatto",
+    "thisWeek": "Questa settimana"
   }
 }

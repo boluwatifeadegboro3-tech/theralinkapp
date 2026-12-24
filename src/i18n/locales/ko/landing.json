@@ -815,5 +815,12 @@
     "priceClientsTitle": "Theralink는 내담자에게 무료예요",
     "priceClientsBody": "내담자는 참여, 체크인, 당신이 보낸 연습, 메시지 보내기에 비용을 내지 않으며, 내담자가 사용한 것에 대해 당신에게 청구되지도 않아요. 비용은 당신의 플랜뿐이에요.",
     "priceLink": "각 플랜의 모든 내용 보기"
+  },
+  "concept": {
+    "navProviders": "제공자용",
+    "navOrganisations": "조직용",
+    "navResources": "자료",
+    "navPricing": "요금",
+    "getStarted": "시작하기"
   }
 }

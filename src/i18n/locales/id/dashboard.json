@@ -3941,5 +3941,14 @@
     "tapToGoOn": "Ketuk jawaban untuk lanjut",
     "previous": "Sebelumnya",
     "skip": "Lewati yang ini"
+  },
+  "invitationLink": {
+    "many": "{{count}} undangan terapis sedang menunggu",
+    "one": "{{name}} mengundang Anda untuk terhubung",
+    "oneNoName": "Seorang terapis mengundang Anda untuk terhubung",
+    "review": "Tinjau"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Entri jurnal baru"
   }
 }

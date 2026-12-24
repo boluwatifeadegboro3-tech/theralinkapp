@@ -869,7 +869,9 @@
       "headingEmphasis": "en tu mente?",
       "subtitle": "Elige al menos una cosa que se sienta cierta ahora mismo. Esto da forma a tu enfoque diario, y puedes cambiarlo en cualquier momento.",
       "customPlaceholder": "Añade lo tuyo…",
-      "addButton": "Añadir"
+      "addButton": "Añadir",
+      "detailLabel": "Un poco más sobre “{{label}}” (opcional)",
+      "detailPlaceholder": "Qué está pasando, y cuándo suele aparecer"
     }
   },
   "notFound": {
@@ -1066,7 +1068,8 @@
     "searchOpen": "Buscar",
     "searchClear": "Borrar",
     "searchLabel": "Buscar herramientas y recursos",
-    "searchPlaceholder": "Busca recursos, herramientas o lo que sea..."
+    "searchPlaceholder": "Busca recursos, herramientas o lo que sea...",
+    "searchSubmit": "Buscar"
   },
   "installPrompt": {
     "inlineTitle": "Instala la app en tu teléfono",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Nueva entrada de diario"
   },
-  "skipToContent": "Ir al contenido principal"
+  "skipToContent": "Ir al contenido principal",
+  "continue": "Continuar al panel"
 }

@@ -343,5 +343,13 @@
     "onBody": "Giờ bạn có thể nhận tối đa 1.000 câu trả lời của Thera mỗi ngày. Có thể mất một phút để bắt đầu. Xem gói của bạn trong Cài đặt.",
     "cancelledTitle": "Chưa có khoản thanh toán nào",
     "cancelledBody": "Bạn có thể mua Thera Plus bất cứ lúc nào trong Cài đặt."
+  },
+  "chatConcept": {
+    "welcome": "Chào bạn, mình là Thera.",
+    "introductionShort": "Mình ở đây để lắng nghe và giúp bạn với bất cứ điều gì bạn đang nghĩ đến.",
+    "urgentTitle": "Cần hỗ trợ khẩn cấp?",
+    "urgentDescription": "Nếu bạn đang gặp khủng hoảng hoặc cảm thấy không an toàn, hãy tìm trợ giúp ngay lập tức.",
+    "getHelp": "Nhận trợ giúp ngay",
+    "placeholder": "Chia sẻ điều bạn đang nghĩ..."
   }
 }

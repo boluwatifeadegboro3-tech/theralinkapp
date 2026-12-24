@@ -1065,5 +1065,16 @@
     "step3Body": "Luk dem, eller se på én ting, der står stille.",
     "finish": "Det føles mere stille",
     "done": "Bevar roen omkring dig, så længe du har brug for det."
+  },
+  "getBack": {
+    "edit": "Redigér",
+    "reading": "Læser det, du skrev…",
+    "title": "Det, du får tilbage",
+    "standsOut": "Det, der træder frem",
+    "worthKnowing": "Værd at vide",
+    "copied": "Kopieret",
+    "copy": "Kopiér",
+    "doneEditing": "Færdig",
+    "thisWeek": "Denne uge"
   }
 }

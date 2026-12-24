@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "Wenn du vielleicht nicht sicher bist, hol dir jetzt Hilfe",
     "finderTitle": "Dafür gibt es schon einen Moment"
+  },
+  "getBack": {
+    "edit": "Bearbeiten",
+    "reading": "Dein Text wird gelesen…",
+    "title": "Was du zurückbekommst",
+    "standsOut": "Was auffällt",
+    "worthKnowing": "Gut zu wissen",
+    "copied": "Kopiert",
+    "copy": "Kopieren",
+    "doneEditing": "Fertig",
+    "thisWeek": "Diese Woche"
   }
 }

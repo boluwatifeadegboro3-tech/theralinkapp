@@ -814,5 +814,12 @@
       "eyebrow": "Byggt kring din praktik",
       "title": "Mindre administration. Mer av arbetet du utbildat dig för."
     }
+  },
+  "concept": {
+    "navProviders": "För behandlare",
+    "navOrganisations": "För organisationer",
+    "navResources": "Resurser",
+    "navPricing": "Priser",
+    "getStarted": "Kom igång"
   }
 }

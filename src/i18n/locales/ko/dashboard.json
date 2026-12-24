@@ -3982,5 +3982,14 @@
     "tapToGoOn": "답을 누르면 다음으로 넘어가요",
     "previous": "이전",
     "skip": "이 질문 건너뛰기"
+  },
+  "invitationLink": {
+    "many": "치료사 초대 {{count}}건이 기다리고 있어요",
+    "one": "{{name}} 님이 연결 초대를 보냈어요",
+    "oneNoName": "치료사가 연결 초대를 보냈어요",
+    "review": "확인하기"
+  },
+  "journalNewEntry": {
+    "pageTitle": "새 저널 작성"
   }
 }

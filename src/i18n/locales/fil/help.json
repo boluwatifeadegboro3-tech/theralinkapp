@@ -90,5 +90,17 @@
     "titleNamed": "Suporta mula sa {{org}}",
     "line": "Linya ng tulong para sa empleyado",
     "contact": "Kontak sa wellbeing"
+  },
+  "safetyPlan": {
+    "makeTitle": "Gumawa ng planong pangkaligtasan",
+    "makeBody": "Pinakamainam gawin sa mas kalmadong araw. Pagkatapos, narito ito tuwing kailangan mo.",
+    "helps": "Ang nakakatulong sa akin",
+    "around": "Mga tao at lugar na mainam lapitan",
+    "safer": "Pagpapanatiling mas ligtas ang espasyo ko",
+    "reasons": "Ang mahalaga sa akin",
+    "title": "Ang planong pangkaligtasan ko",
+    "edit": "I-edit",
+    "people": "Mga taong matatawagan ko",
+    "call": "Tawagan si {{name}}"
   }
 }

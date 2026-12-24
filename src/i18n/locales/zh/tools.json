@@ -2527,5 +2527,8 @@
       "burnout": "工作倦怠"
     },
     "all": "全部"
+  },
+  "guide": {
+    "readMore": "阅读资料库指南：{{title}}"
   }
 }

@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "Jika Anda mungkin tidak aman, dapatkan bantuan sekarang",
     "finderTitle": "Sudah ada Momen untuk ini"
+  },
+  "getBack": {
+    "edit": "Edit",
+    "reading": "Membaca tulisan Anda…",
+    "title": "Yang Anda dapatkan",
+    "standsOut": "Yang menonjol",
+    "worthKnowing": "Perlu diketahui",
+    "copied": "Tersalin",
+    "copy": "Salin",
+    "doneEditing": "Selesai",
+    "thisWeek": "Minggu ini"
   }
 }

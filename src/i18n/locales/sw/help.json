@@ -89,5 +89,17 @@
     "titleNamed": "Msaada kutoka {{org}}",
     "line": "Laini ya msaada kwa wafanyakazi",
     "contact": "Mhusika wa ustawi"
+  },
+  "safetyPlan": {
+    "makeTitle": "Tengeneza mpango wa kukabiliana na dharura",
+    "makeBody": "Ni bora kuutengeneza siku tulivu zaidi. Kisha utakuwa hapa wakati wowote utakapouhitaji.",
+    "helps": "Kinachonisaidia",
+    "around": "Watu na mahali pa kuwa karibu napo",
+    "safer": "Kufanya mazingira yangu kuwa salama zaidi",
+    "reasons": "Kilicho muhimu kwangu",
+    "title": "Mpango wangu wa kukabiliana na dharura",
+    "edit": "Hariri",
+    "people": "Watu ninaoweza kuwapigia simu",
+    "call": "Mpigie {{name}}"
   }
 }

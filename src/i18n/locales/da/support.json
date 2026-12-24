@@ -342,5 +342,13 @@
     "onBody": "Du kan nu få op til 1.000 svar fra Thera om dagen. Det kan tage et minut, før det starter. Se dit abonnement i Indstillinger.",
     "cancelledTitle": "Der blev ikke trukket penge",
     "cancelledBody": "Du kan altid få Thera Plus fra Indstillinger."
+  },
+  "chatConcept": {
+    "welcome": "Hej, jeg er Thera.",
+    "introductionShort": "Jeg er her for at lytte og hjælpe med det, du går og tænker på.",
+    "urgentTitle": "Har du brug for hjælp med det samme?",
+    "urgentDescription": "Hvis du er i krise eller føler dig utryg, så søg hjælp med det samme.",
+    "getHelp": "Få hjælp nu",
+    "placeholder": "Fortæl, hvad du tænker på..."
   }
 }

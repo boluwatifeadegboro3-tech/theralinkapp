@@ -90,5 +90,17 @@
     "titleNamed": "Ondersteuning van {{org}}",
     "line": "Hulplijn voor medewerkers",
     "contact": "Contactpersoon welzijn"
+  },
+  "safetyPlan": {
+    "makeTitle": "Maak een crisis-copingplan",
+    "makeBody": "Dat gaat het best op een rustigere dag. Daarna staat het hier klaar wanneer je het nodig hebt.",
+    "helps": "Wat mij helpt",
+    "around": "Mensen en plekken om bij te zijn",
+    "safer": "Mijn omgeving veiliger maken",
+    "reasons": "Wat belangrijk voor me is",
+    "title": "Mijn crisis-copingplan",
+    "edit": "Bewerken",
+    "people": "Mensen die ik kan bellen",
+    "call": "{{name}} bellen"
   }
 }

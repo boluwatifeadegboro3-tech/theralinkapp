@@ -138,5 +138,26 @@
     },
     "backToDashboard": "Terug naar dashboard",
     "heading": "Abonnement"
+  },
+  "free": {
+    "back": "Terug",
+    "yourPlan": "Je abonnement",
+    "shareText": "Theralink helpt me om voor mijn mentale gezondheid te zorgen. Het is gratis.",
+    "copied": "Link gekopieerd",
+    "theraDaily": "Thera, tot 100 antwoorden per dag",
+    "moments": "Alle Momenten en de Gereedschapskist",
+    "checkins": "Dagelijkse incheckingen en Voortgang",
+    "library": "De Bibliotheek en cursussen",
+    "therapist": "Verbinden met je eigen therapeut",
+    "title": "Theralink is gratis",
+    "subtitle": "Alles hieronder is van jou, zonder kosten.",
+    "planDetails": "Details van je abonnement",
+    "included": "Wat erbij zit",
+    "shareTitle": "Theralink delen",
+    "shareBody": "Ken je iemand die er iets aan kan hebben? Stuur diegene je link.",
+    "shareButton": "Mijn link delen",
+    "plusNote": "Wil je meer met Thera praten? Thera Plus is optioneel: tot 1.000 antwoorden per dag voor £4.99 per maand.",
+    "plusLink": "Bekijk Thera Plus",
+    "sessions": "Sessies met een therapeut betaal je op de boekingspagina van die therapeut."
   }
 }

@@ -138,5 +138,26 @@
     },
     "backToDashboard": "Kembali ke dasbor",
     "heading": "Langganan"
+  },
+  "free": {
+    "back": "Kembali",
+    "yourPlan": "Paket Anda",
+    "shareText": "Theralink membantu saya merawat kesehatan mental saya. Gratis.",
+    "copied": "Tautan disalin",
+    "theraDaily": "Thera, hingga 100 balasan per hari",
+    "moments": "Semua Momen dan Perangkat",
+    "checkins": "Check-in harian dan Kemajuan",
+    "library": "Perpustakaan dan kursus",
+    "therapist": "Terhubung dengan terapis Anda sendiri",
+    "title": "Theralink gratis",
+    "subtitle": "Semua yang di bawah ini milik Anda, tanpa biaya.",
+    "planDetails": "Detail paket",
+    "included": "Yang termasuk",
+    "shareTitle": "Bagikan Theralink",
+    "shareBody": "Kenal seseorang yang mungkin terbantu? Kirimkan tautan Anda.",
+    "shareButton": "Bagikan tautan saya",
+    "plusNote": "Ingin lebih banyak bicara dengan Thera? Thera Plus bersifat opsional: hingga 1.000 balasan per hari seharga £4.99 per bulan.",
+    "plusLink": "Lihat Thera Plus",
+    "sessions": "Pembayaran sesi dengan terapis dilakukan di halaman pemesanannya."
   }
 }

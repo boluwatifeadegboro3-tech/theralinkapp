@@ -142,5 +142,26 @@
     },
     "backToDashboard": "Powrót do panelu",
     "heading": "Subskrypcja"
+  },
+  "free": {
+    "back": "Wstecz",
+    "yourPlan": "Twój plan",
+    "shareText": "Theralink pomaga mi dbać o zdrowie psychiczne. Jest bezpłatny.",
+    "copied": "Link skopiowany",
+    "theraDaily": "Thera, do 100 odpowiedzi dziennie",
+    "moments": "Wszystkie Momenty i Zestaw narzędzi",
+    "checkins": "Codzienne check-iny i Postępy",
+    "library": "Biblioteka i kursy",
+    "therapist": "Połączenie z własnym terapeutą",
+    "title": "Theralink jest bezpłatny",
+    "subtitle": "Wszystko poniżej jest Twoje, bez żadnych opłat.",
+    "planDetails": "Szczegóły planu",
+    "included": "Co obejmuje",
+    "shareTitle": "Udostępnij Theralink",
+    "shareBody": "Znasz kogoś, komu może to pomóc? Wyślij swój link.",
+    "shareButton": "Udostępnij mój link",
+    "plusNote": "Chcesz więcej rozmawiać z Thera? Thera Plus jest opcjonalna: do 1000 odpowiedzi dziennie za £4.99 miesięcznie.",
+    "plusLink": "Zobacz Thera Plus",
+    "sessions": "Płatność za sesje z terapeutą odbywa się na jego stronie rezerwacji."
   }
 }

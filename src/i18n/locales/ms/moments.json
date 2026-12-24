@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "Jika anda mungkin tidak selamat, dapatkan bantuan sekarang",
     "finderTitle": "Sudah ada Detik untuk ini"
+  },
+  "getBack": {
+    "edit": "Edit",
+    "reading": "Membaca apa yang anda tulis…",
+    "title": "Apa yang anda dapat",
+    "standsOut": "Apa yang menonjol",
+    "worthKnowing": "Perlu diketahui",
+    "copied": "Disalin",
+    "copy": "Salin",
+    "doneEditing": "Selesai",
+    "thisWeek": "Minggu ini"
   }
 }

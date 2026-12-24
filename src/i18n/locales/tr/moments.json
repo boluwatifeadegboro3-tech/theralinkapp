@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "Güvende olmayabileceğini düşünüyorsan hemen yardım al",
     "finderTitle": "Bunun için zaten bir An var"
+  },
+  "getBack": {
+    "edit": "Düzenle",
+    "reading": "Yazdıkların okunuyor…",
+    "title": "Sana geri dönenler",
+    "standsOut": "Öne çıkanlar",
+    "worthKnowing": "Bilmeye değer",
+    "copied": "Kopyalandı",
+    "copy": "Kopyala",
+    "doneEditing": "Bitti",
+    "thisWeek": "Bu hafta"
   }
 }

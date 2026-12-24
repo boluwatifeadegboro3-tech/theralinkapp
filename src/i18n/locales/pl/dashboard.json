@@ -3975,5 +3975,14 @@
     "tapToGoOn": "Stuknij odpowiedź, aby przejść dalej",
     "previous": "Wstecz",
     "skip": "Pomiń to pytanie"
+  },
+  "invitationLink": {
+    "many": "Zaproszenia od terapeutów czekają: {{count}}",
+    "one": "{{name}} zaprasza Cię do połączenia",
+    "oneNoName": "Terapeuta zaprasza Cię do połączenia",
+    "review": "Zobacz"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nowy wpis w dzienniku"
   }
 }

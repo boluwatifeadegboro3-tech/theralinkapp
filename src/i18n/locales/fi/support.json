@@ -342,5 +342,13 @@
     "onBody": "Voit nyt saada enintään 1 000 Theran vastausta päivässä. Käynnistyminen voi kestää minuutin. Näet pakettisi Asetukset-kohdassa.",
     "cancelledTitle": "Maksua ei veloitettu",
     "cancelledBody": "Voit hankkia Thera Plussan milloin tahansa Asetukset-kohdasta."
+  },
+  "chatConcept": {
+    "welcome": "Hei, olen Thera.",
+    "introductionShort": "Olen täällä kuuntelemassa ja auttamassa siinä, mitä sinulla on mielessäsi.",
+    "urgentTitle": "Tarvitsetko kiireellistä tukea?",
+    "urgentDescription": "Jos olet kriisissä tai olosi on turvaton, hae apua heti.",
+    "getHelp": "Hae apua nyt",
+    "placeholder": "Kerro, mitä sinulla on mielessäsi..."
   }
 }

@@ -814,5 +814,12 @@
     "priceClientsTitle": "Libre ang Theralink para sa mga client",
     "priceClientsBody": "Hindi kailanman nagbabayad ang mga client mo para sumali sa iyo, mag-check in, gawin ang mga practice na ipinapadala mo o mag-message sa iyo, at hindi ka kailanman sinisingil sa ginagamit nila. Ang plano mo lang ang gastos.",
     "priceLink": "Tingnan ang lahat ng nasa bawat plano"
+  },
+  "concept": {
+    "navProviders": "Para sa mga provider",
+    "navOrganisations": "Para sa mga organisasyon",
+    "navResources": "Mga mapagkukunan",
+    "navPricing": "Presyo",
+    "getStarted": "Magsimula"
   }
 }

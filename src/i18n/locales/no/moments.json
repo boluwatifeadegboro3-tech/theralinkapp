@@ -1065,5 +1065,16 @@
     "step3Body": "Lukk dem, eller se på én ting som står stille.",
     "finish": "Det føles roligere",
     "done": "Hold det stille så lenge du trenger."
+  },
+  "getBack": {
+    "edit": "Rediger",
+    "reading": "Leser det du skrev…",
+    "title": "Det du får tilbake",
+    "standsOut": "Det som skiller seg ut",
+    "worthKnowing": "Verdt å vite",
+    "copied": "Kopiert",
+    "copy": "Kopier",
+    "doneEditing": "Ferdig",
+    "thisWeek": "Denne uken"
   }
 }

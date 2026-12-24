@@ -1065,5 +1065,16 @@
     "step3Body": "Blunda eller titta på en sak som är stilla.",
     "finish": "Det känns lugnare",
     "done": "Håll det lugnt så länge du behöver."
+  },
+  "getBack": {
+    "edit": "Redigera",
+    "reading": "Läser det du skrev…",
+    "title": "Det du får tillbaka",
+    "standsOut": "Det som sticker ut",
+    "worthKnowing": "Värt att veta",
+    "copied": "Kopierat",
+    "copy": "Kopiera",
+    "doneEditing": "Klar",
+    "thisWeek": "Den här veckan"
   }
 }

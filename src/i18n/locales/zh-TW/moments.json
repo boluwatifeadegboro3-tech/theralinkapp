@@ -1065,5 +1065,16 @@
     "step3Body": "閉上眼睛，或看著一個靜止的東西。",
     "finish": "安靜多了",
     "done": "需要多久，就保持安靜多久。"
+  },
+  "getBack": {
+    "edit": "編輯",
+    "reading": "正在閱讀你寫的內容…",
+    "title": "你得到的回饋",
+    "standsOut": "值得留意的地方",
+    "worthKnowing": "值得了解",
+    "copied": "已複製",
+    "copy": "複製",
+    "doneEditing": "完成",
+    "thisWeek": "本週"
   }
 }

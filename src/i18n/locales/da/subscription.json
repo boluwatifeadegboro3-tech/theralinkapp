@@ -138,5 +138,26 @@
     },
     "backToDashboard": "Tilbage til dashboard",
     "heading": "Abonnement"
+  },
+  "free": {
+    "back": "Tilbage",
+    "yourPlan": "Dit abonnement",
+    "shareText": "Theralink hjælper mig med at passe på min mentale sundhed. Det er gratis.",
+    "copied": "Linket er kopieret",
+    "theraDaily": "Thera, op til 100 svar om dagen",
+    "moments": "Alle Øjeblikke og Værktøjskassen",
+    "checkins": "Daglige tjek-ind og Fremskridt",
+    "library": "Biblioteket og kurser",
+    "therapist": "Forbindelse med din egen terapeut",
+    "title": "Theralink er gratis",
+    "subtitle": "Alt herunder er dit, uden at det koster noget.",
+    "planDetails": "Detaljer om abonnementet",
+    "included": "Hvad der er inkluderet",
+    "shareTitle": "Del Theralink",
+    "shareBody": "Kender du nogen, det kunne hjælpe? Send dem dit link.",
+    "shareButton": "Del mit link",
+    "plusNote": "Vil du tale mere med Thera? Thera Plus er valgfrit: op til 1.000 svar om dagen for £4.99 om måneden.",
+    "plusLink": "Se Thera Plus",
+    "sessions": "Betaling for sessioner med en terapeut sker på terapeutens bookingside."
   }
 }

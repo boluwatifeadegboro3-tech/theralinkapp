@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "Jeśli możesz nie być teraz bezpieczna lub bezpieczny, uzyskaj pomoc teraz",
     "finderTitle": "Jest już Chwila na to"
+  },
+  "getBack": {
+    "edit": "Edytuj",
+    "reading": "Czytamy Twoje zapiski…",
+    "title": "Co dostajesz w zamian",
+    "standsOut": "Co się wyróżnia",
+    "worthKnowing": "Warto wiedzieć",
+    "copied": "Skopiowano",
+    "copy": "Kopiuj",
+    "doneEditing": "Gotowe",
+    "thisWeek": "Ten tydzień"
   }
 }

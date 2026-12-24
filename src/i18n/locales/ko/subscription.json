@@ -138,5 +138,26 @@
     },
     "backToDashboard": "대시보드로 돌아가기",
     "heading": "구독"
+  },
+  "free": {
+    "back": "뒤로",
+    "yourPlan": "내 요금제",
+    "shareText": "Theralink는 내 정신 건강을 돌보는 데 도움이 돼요. 무료예요.",
+    "copied": "링크 복사됨",
+    "theraDaily": "Thera, 하루 최대 100개 답변",
+    "moments": "모든 모먼트와 도구함",
+    "checkins": "매일 체크인과 진행 상황",
+    "library": "라이브러리와 강좌",
+    "therapist": "내 치료사와 연결",
+    "title": "Theralink는 무료예요",
+    "subtitle": "아래의 모든 것을 비용 없이 이용할 수 있어요.",
+    "planDetails": "요금제 상세 정보",
+    "included": "포함된 항목",
+    "shareTitle": "Theralink 공유하기",
+    "shareBody": "도움이 될 만한 사람이 있나요? 내 링크를 보내 주세요.",
+    "shareButton": "내 링크 공유",
+    "plusNote": "Thera와 더 많이 이야기하고 싶나요? Thera Plus는 선택 사항이에요. 월 £4.99에 하루 최대 1,000개의 답변을 받을 수 있어요.",
+    "plusLink": "Thera Plus 보기",
+    "sessions": "치료사와의 세션 비용은 해당 치료사의 예약 페이지에서 결제해요."
   }
 }

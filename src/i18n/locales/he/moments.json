@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "אם ייתכן שאתם לא בטוחים, קבלו עזרה עכשיו",
     "finderTitle": "כבר יש Moment לזה"
+  },
+  "getBack": {
+    "edit": "עריכה",
+    "reading": "קוראים את מה שכתבתם…",
+    "title": "מה אתם מקבלים בחזרה",
+    "standsOut": "מה בולט",
+    "worthKnowing": "כדאי לדעת",
+    "copied": "הועתק",
+    "copy": "העתקה",
+    "doneEditing": "בוצע",
+    "thisWeek": "השבוע"
   }
 }

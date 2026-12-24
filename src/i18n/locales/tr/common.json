@@ -869,7 +869,9 @@
       "headingEmphasis": "neler var?",
       "subtitle": "Şu anda size doğru gelen en az bir şeyi seçin. Bu, günlük odağınızı şekillendirir ve istediğiniz zaman değiştirebilirsiniz.",
       "addButton": "Ekle",
-      "customPlaceholder": "Kendinizinkini ekleyin…"
+      "customPlaceholder": "Kendinizinkini ekleyin…",
+      "detailLabel": "“{{label}}” hakkında biraz daha (isteğe bağlı)",
+      "detailPlaceholder": "Neler oluyor ve genelde ne zaman ortaya çıkıyor"
     }
   },
   "notFound": {
@@ -1071,7 +1073,8 @@
     "searchOpen": "Ara",
     "searchClear": "Temizle",
     "searchLabel": "Araçlarda ve kaynaklarda ara",
-    "searchPlaceholder": "Kaynak, araç veya herhangi bir şey ara..."
+    "searchPlaceholder": "Kaynak, araç veya herhangi bir şey ara...",
+    "searchSubmit": "Ara"
   },
   "installPrompt": {
     "inlineTitle": "Uygulamayı telefonuna yükle",
@@ -1449,5 +1452,6 @@
   "journalNewEntry": {
     "pageTitle": "Yeni günlük yazısı"
   },
-  "skipToContent": "Ana içeriğe geç"
+  "skipToContent": "Ana içeriğe geç",
+  "continue": "Panele devam et"
 }

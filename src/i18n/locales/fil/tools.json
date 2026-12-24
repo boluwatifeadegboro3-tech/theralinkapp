@@ -2527,5 +2527,8 @@
       "burnout": "Burnout sa trabaho"
     },
     "all": "Lahat"
+  },
+  "guide": {
+    "readMore": "Basahin ang gabay sa Library: {{title}}"
   }
 }

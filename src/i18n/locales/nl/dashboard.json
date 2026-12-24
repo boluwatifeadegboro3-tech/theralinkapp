@@ -3945,5 +3945,14 @@
     "tapToGoOn": "Tik op een antwoord om verder te gaan",
     "previous": "Vorige",
     "skip": "Deze overslaan"
+  },
+  "invitationLink": {
+    "many": "Er staan {{count}} uitnodigingen van therapeuten voor je klaar",
+    "one": "{{name}} heeft je uitgenodigd om te verbinden",
+    "oneNoName": "Een therapeut heeft je uitgenodigd om te verbinden",
+    "review": "Bekijken"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nieuwe dagboeknotitie"
   }
 }

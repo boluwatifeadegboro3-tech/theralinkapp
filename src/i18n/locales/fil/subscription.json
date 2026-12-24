@@ -138,5 +138,26 @@
     },
     "backToDashboard": "Bumalik sa dashboard",
     "heading": "Subscription"
+  },
+  "free": {
+    "back": "Bumalik",
+    "yourPlan": "Ang plan mo",
+    "shareText": "Tinutulungan ako ng Theralink na alagaan ang mental health ko. Libre ito.",
+    "copied": "Nakopya ang link",
+    "theraDaily": "Thera, hanggang 100 sagot sa isang araw",
+    "moments": "Lahat ng Moments at ang Toolkit",
+    "checkins": "Mga araw-araw na check-in at Progreso",
+    "library": "Ang Library at mga kurso",
+    "therapist": "Pagkonekta sa sarili mong therapist",
+    "title": "Libre ang Theralink",
+    "subtitle": "Sa iyo ang lahat ng nasa ibaba, nang walang bayad.",
+    "planDetails": "Mga detalye ng plan",
+    "included": "Ang mga kasama",
+    "shareTitle": "Ibahagi ang Theralink",
+    "shareBody": "May kilala ka bang matutulungan nito? Ipadala sa kaniya ang link mo.",
+    "shareButton": "Ibahagi ang link ko",
+    "plusNote": "Gusto mo bang mas makausap si Thera? Opsyonal ang Thera Plus: hanggang 1,000 sagot sa isang araw sa halagang £4.99 sa isang buwan.",
+    "plusLink": "Tingnan ang Thera Plus",
+    "sessions": "Sa booking page ng therapist ginagawa ang pagbabayad para sa mga session."
   }
 }

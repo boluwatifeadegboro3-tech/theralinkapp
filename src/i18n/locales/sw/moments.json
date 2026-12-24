@@ -403,7 +403,7 @@
       },
       "setTimeSlot": {
         "label": "Lipangie wazo muda maalum",
-        "body": "\"Nitalifikiria hili saa 6 jioni.\" Kisha liache hapo."
+        "body": "\"Nitalifikiria hili saa 12 jioni.\" Kisha liache hapo."
       },
       "doTask": {
         "label": "Fanya kazi moja ndogo, ya kimwili",
@@ -1065,5 +1065,16 @@
     "step3Body": "Yafumbe, au tazama kitu kimoja kilichotulia.",
     "finish": "Kumetulia zaidi",
     "done": "Weka mambo yakiwa matulivu kwa muda wowote unaohitaji."
+  },
+  "getBack": {
+    "edit": "Hariri",
+    "reading": "Inasoma ulichoandika…",
+    "title": "Unachopata",
+    "standsOut": "Kinachojitokeza zaidi",
+    "worthKnowing": "Inafaa kujua",
+    "copied": "Imenakiliwa",
+    "copy": "Nakili",
+    "doneEditing": "Imekamilika",
+    "thisWeek": "Wiki hii"
   }
 }

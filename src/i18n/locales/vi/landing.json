@@ -814,5 +814,12 @@
     "priceClientsTitle": "Theralink miễn phí cho khách hàng",
     "priceClientsBody": "Khách hàng của bạn không bao giờ phải trả tiền để kết nối với bạn, check-in, làm bài thực hành bạn gửi hay nhắn tin cho bạn, và bạn không bao giờ bị tính phí cho những gì họ dùng. Gói của bạn là chi phí duy nhất.",
     "priceLink": "Xem mọi thứ trong từng gói"
+  },
+  "concept": {
+    "navProviders": "Dành cho nhà cung cấp dịch vụ",
+    "navOrganisations": "Dành cho tổ chức",
+    "navResources": "Tài nguyên",
+    "navPricing": "Bảng giá",
+    "getStarted": "Bắt đầu"
   }
 }

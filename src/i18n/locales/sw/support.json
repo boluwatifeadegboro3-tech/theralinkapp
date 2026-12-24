@@ -342,5 +342,13 @@
     "onBody": "Sasa unaweza kupata hadi majibu 1,000 ya Thera kwa siku. Inaweza kuchukua dakika moja kuanza. Tazama mpango wako kwenye Mipangilio.",
     "cancelledTitle": "Hakuna malipo yaliyochukuliwa",
     "cancelledBody": "Unaweza kupata Thera Plus wakati wowote kutoka Mipangilio."
+  },
+  "chatConcept": {
+    "welcome": "Habari, mimi ni Thera.",
+    "introductionShort": "Niko hapa kusikiliza na kusaidia kwa lolote lililo akilini mwako.",
+    "urgentTitle": "Unahitaji msaada wa haraka?",
+    "urgentDescription": "Ikiwa uko katika dharura au unahisi hauko salama, tafadhali tafuta msaada mara moja.",
+    "getHelp": "Pata Msaada Sasa",
+    "placeholder": "Sema kilicho akilini mwako..."
   }
 }

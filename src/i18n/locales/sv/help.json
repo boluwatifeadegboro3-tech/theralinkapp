@@ -89,5 +89,17 @@
     "titleNamed": "Stöd från {{org}}",
     "line": "Personalstödslinje",
     "contact": "Kontaktperson för välmående"
+  },
+  "safetyPlan": {
+    "makeTitle": "Gör en krishanteringsplan",
+    "makeBody": "Det är bäst att göra den en lugnare dag. Sedan finns den här när du behöver den.",
+    "helps": "Det som hjälper mig",
+    "around": "Människor och platser att vara nära",
+    "safer": "Göra min omgivning tryggare",
+    "reasons": "Det som är viktigt för mig",
+    "title": "Min krishanteringsplan",
+    "edit": "Redigera",
+    "people": "Personer jag kan ringa",
+    "call": "Ring {{name}}"
   }
 }

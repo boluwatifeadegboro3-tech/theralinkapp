@@ -343,5 +343,13 @@
     "onBody": "Artık günde en fazla 1.000 Thera yanıtı alabilirsin. Başlaması bir dakika sürebilir. Planını Ayarlar'da görebilirsin.",
     "cancelledTitle": "Ödeme alınmadı",
     "cancelledBody": "Thera Plus'ı istediğin zaman Ayarlar'dan alabilirsin."
+  },
+  "chatConcept": {
+    "welcome": "Merhaba, ben Thera.",
+    "introductionShort": "Seni dinlemek ve aklındaki her neyse yardımcı olmak için buradayım.",
+    "urgentTitle": "Acil desteğe mi ihtiyacın var?",
+    "urgentDescription": "Kriz yaşıyorsan ya da güvende hissetmiyorsan lütfen hemen yardım al.",
+    "getHelp": "Şimdi yardım al",
+    "placeholder": "Aklındakini paylaş..."
   }
 }

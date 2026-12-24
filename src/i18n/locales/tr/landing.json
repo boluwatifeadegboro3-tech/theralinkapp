@@ -815,5 +815,12 @@
     "priceClientsTitle": "Theralink danışanlar için ücretsizdir",
     "priceClientsBody": "Danışanlarınız size katılmak, check-in yapmak, gönderdiğiniz pratikleri uygulamak veya size mesaj göndermek için asla ödeme yapmaz; sizden de onların kullandıkları için asla ücret alınmaz. Tek maliyet planınızdır.",
     "priceLink": "Her planda neler olduğunu görün"
+  },
+  "concept": {
+    "navProviders": "Uzmanlar için",
+    "navOrganisations": "Kurumlar için",
+    "navResources": "Kaynaklar",
+    "navPricing": "Fiyatlar",
+    "getStarted": "Başla"
   }
 }

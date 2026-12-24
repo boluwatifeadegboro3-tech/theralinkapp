@@ -815,5 +815,12 @@
     "priceClientsTitle": "Theralink is gratis voor cliënten",
     "priceClientsBody": "Uw cliënten betalen nooit om zich bij u aan te sluiten, in te checken, de oefeningen te doen die u stuurt of u berichten te sturen, en u betaalt nooit voor wat zij gebruiken. Uw plan is de enige kostenpost.",
     "priceLink": "Bekijk alles in elk plan"
+  },
+  "concept": {
+    "navProviders": "Voor zorgverleners",
+    "navOrganisations": "Voor organisaties",
+    "navResources": "Informatie en hulp",
+    "navPricing": "Prijzen",
+    "getStarted": "Aan de slag"
   }
 }

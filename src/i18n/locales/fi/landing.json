@@ -814,5 +814,12 @@
     "priceClientsTitle": "Theralink on asiakkaille maksuton",
     "priceClientsBody": "Asiakkaasi eivät koskaan maksa liittymisestä, tilannekatsauksista, lähettämistäsi harjoituksista tai viesteistä sinulle, eikä sinua koskaan veloiteta heidän käytöstään. Pakettisi on ainoa kulu.",
     "priceLink": "Katso kaikki, mitä kuhunkin pakettiin sisältyy"
+  },
+  "concept": {
+    "navProviders": "Ammattilaisille",
+    "navOrganisations": "Organisaatioille",
+    "navResources": "Aineistot",
+    "navPricing": "Hinnat",
+    "getStarted": "Aloita"
   }
 }

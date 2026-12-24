@@ -138,5 +138,26 @@
     },
     "backToDashboard": "Takaisin kojelautaan",
     "heading": "Tilaus"
+  },
+  "free": {
+    "back": "Takaisin",
+    "yourPlan": "Tilauksesi",
+    "shareText": "Theralink auttaa minua huolehtimaan mielenterveydestäni. Se on ilmainen.",
+    "copied": "Linkki kopioitu",
+    "theraDaily": "Thera, enintään 100 vastausta päivässä",
+    "moments": "Kaikki Hetket ja Työkalupakki",
+    "checkins": "Päivittäiset tilannekatsaukset ja Edistyminen",
+    "library": "Kirjasto ja kurssit",
+    "therapist": "Yhteys omaan terapeuttiisi",
+    "title": "Theralink on ilmainen",
+    "subtitle": "Kaikki alla oleva on sinun, maksutta.",
+    "planDetails": "Tilauksen tiedot",
+    "included": "Mitä sisältyy",
+    "shareTitle": "Jaa Theralink",
+    "shareBody": "Tunnetko jonkun, jota se voisi auttaa? Lähetä hänelle linkkisi.",
+    "shareButton": "Jaa linkkini",
+    "plusNote": "Haluatko keskustella enemmän Theran kanssa? Thera Plus on valinnainen: enintään 1 000 vastausta päivässä hintaan £4.99 kuukaudessa.",
+    "plusLink": "Näytä Thera Plus",
+    "sessions": "Terapeutin istunnot maksetaan terapeutin varaussivulla."
   }
 }

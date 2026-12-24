@@ -1072,5 +1072,16 @@
     },
     "finderHelp": "Si vous risquez de ne pas être en sécurité, obtenez de l'aide maintenant",
     "finderTitle": "Un Moment existe déjà pour cela"
+  },
+  "getBack": {
+    "edit": "Modifier",
+    "reading": "Lecture de ce que tu as écrit…",
+    "title": "Ce que tu reçois en retour",
+    "standsOut": "Ce qui ressort",
+    "worthKnowing": "Bon à savoir",
+    "copied": "Copié",
+    "copy": "Copier",
+    "doneEditing": "Terminé",
+    "thisWeek": "Cette semaine"
   }
 }

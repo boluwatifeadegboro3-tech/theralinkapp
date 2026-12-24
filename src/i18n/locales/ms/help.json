@@ -90,5 +90,17 @@
     "titleNamed": "Sokongan daripada {{org}}",
     "line": "Talian bantuan pekerja",
     "contact": "Pegawai kesejahteraan"
+  },
+  "safetyPlan": {
+    "makeTitle": "Buat pelan mengatasi krisis",
+    "makeBody": "Paling baik dibuat pada hari yang lebih tenang. Selepas itu ia ada di sini setiap kali anda memerlukannya.",
+    "helps": "Apa yang membantu saya",
+    "around": "Orang dan tempat yang boleh menemani saya",
+    "safer": "Menjadikan ruang saya lebih selamat",
+    "reasons": "Apa yang penting bagi saya",
+    "title": "Pelan mengatasi krisis saya",
+    "edit": "Edit",
+    "people": "Orang yang boleh saya telefon",
+    "call": "Telefon {{name}}"
   }
 }

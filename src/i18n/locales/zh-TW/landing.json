@@ -814,5 +814,12 @@
       "eyebrow": "圍繞您的執業打造",
       "title": "行政工作更少，有更多時間做您受訓要做的事。"
     }
+  },
+  "concept": {
+    "navProviders": "給服務提供者",
+    "navOrganisations": "給機構",
+    "navResources": "資源",
+    "navPricing": "價格",
+    "getStarted": "開始使用"
   }
 }

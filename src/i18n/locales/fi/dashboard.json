@@ -3943,5 +3943,14 @@
     "tapToGoOn": "Jatka napauttamalla vastausta",
     "previous": "Edellinen",
     "skip": "Ohita tämä"
+  },
+  "invitationLink": {
+    "many": "{{count}} terapeutin kutsua odottaa",
+    "one": "{{name}} kutsui sinut muodostamaan yhteyden",
+    "oneNoName": "Terapeutti kutsui sinut muodostamaan yhteyden",
+    "review": "Tarkista"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Uusi päiväkirjamerkintä"
   }
 }

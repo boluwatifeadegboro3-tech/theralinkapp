@@ -3944,5 +3944,14 @@
     "tapToGoOn": "Touchez une réponse pour continuer",
     "previous": "Précédent",
     "skip": "Passer celle-ci"
+  },
+  "invitationLink": {
+    "many": "{{count}} invitations de thérapeutes sont en attente",
+    "one": "{{name}} t'invite à te connecter",
+    "oneNoName": "Un ou une thérapeute t'invite à te connecter",
+    "review": "Examiner"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nouvelle entrée de journal"
   }
 }

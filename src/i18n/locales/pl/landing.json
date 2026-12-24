@@ -814,5 +814,12 @@
     "priceClientsTitle": "Theralink jest darmowy dla klientów",
     "priceClientsBody": "Twoi klienci nigdy nie płacą za dołączenie do Ciebie, check-iny, wysłane ćwiczenia ani wiadomości do Ciebie, a Ty nigdy nie płacisz za to, z czego korzystają. Jedynym kosztem jest Twój plan.",
     "priceLink": "Zobacz wszystko w każdym planie"
+  },
+  "concept": {
+    "navProviders": "Dla specjalistów",
+    "navOrganisations": "Dla organizacji",
+    "navResources": "Materiały",
+    "navPricing": "Cennik",
+    "getStarted": "Zacznij"
   }
 }

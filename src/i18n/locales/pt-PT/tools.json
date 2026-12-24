@@ -2527,5 +2527,8 @@
       "burnout": "Esgotamento no trabalho"
     },
     "all": "Todos"
+  },
+  "guide": {
+    "readMore": "Leia o guia da Biblioteca: {{title}}"
   }
 }

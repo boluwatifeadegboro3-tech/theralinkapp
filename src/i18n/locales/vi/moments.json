@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "Nếu bạn có thể không an toàn, hãy nhận trợ giúp ngay",
     "finderTitle": "Đã có Khoảnh khắc cho việc này"
+  },
+  "getBack": {
+    "edit": "Chỉnh sửa",
+    "reading": "Đang đọc những gì bạn đã viết…",
+    "title": "Những gì bạn nhận lại",
+    "standsOut": "Điều nổi bật",
+    "worthKnowing": "Điều đáng biết",
+    "copied": "Đã sao chép",
+    "copy": "Sao chép",
+    "doneEditing": "Xong",
+    "thisWeek": "Tuần này"
   }
 }

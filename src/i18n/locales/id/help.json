@@ -90,5 +90,17 @@
     "titleNamed": "Dukungan dari {{org}}",
     "line": "Saluran bantuan karyawan",
     "contact": "Kontak kesejahteraan"
+  },
+  "safetyPlan": {
+    "makeTitle": "Buat rencana koping krisis",
+    "makeBody": "Paling baik dibuat pada hari yang lebih tenang. Setelah itu, rencana ini ada di sini kapan pun Anda membutuhkannya.",
+    "helps": "Yang membantu saya",
+    "around": "Orang dan tempat yang bisa menemani saya",
+    "safer": "Membuat ruang saya lebih aman",
+    "reasons": "Yang penting bagi saya",
+    "title": "Rencana koping krisis saya",
+    "edit": "Edit",
+    "people": "Orang yang bisa saya telepon",
+    "call": "Telepon {{name}}"
   }
 }

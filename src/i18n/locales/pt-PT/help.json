@@ -90,5 +90,17 @@
     "titleNamed": "Apoio de {{org}}",
     "line": "Linha de assistência a colaboradores",
     "contact": "Contacto de bem-estar"
+  },
+  "safetyPlan": {
+    "makeTitle": "Faça um plano de segurança",
+    "makeBody": "É melhor fazê-lo num dia mais calmo. Depois, estará aqui sempre que precisar.",
+    "helps": "O que me ajuda",
+    "around": "Pessoas e lugares onde estar",
+    "safer": "Tornar o meu espaço mais seguro",
+    "reasons": "O que é importante para mim",
+    "title": "O meu plano de segurança",
+    "edit": "Editar",
+    "people": "Pessoas a quem posso ligar",
+    "call": "Ligar a {{name}}"
   }
 }

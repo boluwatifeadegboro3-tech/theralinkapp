@@ -3948,5 +3948,14 @@
     "tapToGoOn": "Ketik satu jawapan untuk meneruskan",
     "previous": "Sebelumnya",
     "skip": "Langkau yang ini"
+  },
+  "invitationLink": {
+    "many": "{{count}} jemputan ahli terapi sedang menunggu",
+    "one": "{{name}} menjemput anda untuk berhubung",
+    "oneNoName": "Seorang ahli terapi menjemput anda untuk berhubung",
+    "review": "Semak"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Catatan jurnal baharu"
   }
 }

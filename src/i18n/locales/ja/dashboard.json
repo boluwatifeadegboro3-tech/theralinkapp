@@ -3983,5 +3983,14 @@
     "tapToGoOn": "回答をタップすると次に進みます",
     "previous": "前へ",
     "skip": "この質問を飛ばす"
+  },
+  "invitationLink": {
+    "many": "セラピストからの招待が{{count}}件届いています",
+    "one": "{{name}}さんからつながりの招待が届きました",
+    "oneNoName": "セラピストからつながりの招待が届きました",
+    "review": "確認する"
+  },
+  "journalNewEntry": {
+    "pageTitle": "新しいジャーナル"
   }
 }

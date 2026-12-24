@@ -3985,5 +3985,14 @@
     "tapToGoOn": "Tocca una risposta per continuare",
     "previous": "Precedente",
     "skip": "Salta questa"
+  },
+  "invitationLink": {
+    "many": "{{count}} inviti da terapeuti sono in attesa",
+    "one": "{{name}} ti invita a collegarti",
+    "oneNoName": "Un terapeuta ti invita a collegarti",
+    "review": "Esamina"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nuova voce del diario"
   }
 }

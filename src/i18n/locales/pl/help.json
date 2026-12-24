@@ -90,5 +90,17 @@
     "titleNamed": "Wsparcie od {{org}}",
     "line": "Linia pomocy dla pracowników",
     "contact": "Kontakt ds. dobrostanu"
+  },
+  "safetyPlan": {
+    "makeTitle": "Utwórz plan radzenia sobie w kryzysie",
+    "makeBody": "Najlepiej zrobić to w spokojniejszy dzień. Potem będzie tu zawsze, gdy będzie Ci potrzebny.",
+    "helps": "Co mi pomaga",
+    "around": "Ludzie i miejsca, przy których jest mi lepiej",
+    "safer": "Bezpieczniejsze otoczenie wokół mnie",
+    "reasons": "Co jest dla mnie ważne",
+    "title": "Mój plan radzenia sobie w kryzysie",
+    "edit": "Edytuj",
+    "people": "Ludzie, do których mogę zadzwonić",
+    "call": "Zadzwoń: {{name}}"
   }
 }

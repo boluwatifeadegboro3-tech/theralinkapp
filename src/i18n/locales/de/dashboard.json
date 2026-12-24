@@ -3945,5 +3945,14 @@
     "tapToGoOn": "Antwort antippen, um fortzufahren",
     "previous": "Zurück",
     "skip": "Diese überspringen"
+  },
+  "invitationLink": {
+    "many": "{{count}} Einladungen von Therapeut:innen warten auf dich",
+    "one": "{{name}} hat dich eingeladen, euch zu verbinden",
+    "oneNoName": "Ein:e Therapeut:in hat dich eingeladen, euch zu verbinden",
+    "review": "Ansehen"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Neuer Tagebucheintrag"
   }
 }

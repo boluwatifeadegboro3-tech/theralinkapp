@@ -815,5 +815,12 @@
     "priceClientsTitle": "O Theralink é gratuito para clientes",
     "priceClientsBody": "Seus clientes nunca pagam para se juntar a você, fazer check-in, fazer as práticas que você envia ou mandar mensagens, e você nunca é cobrado pelo que eles usam. Seu plano é o único custo.",
     "priceLink": "Ver tudo de cada plano"
+  },
+  "concept": {
+    "navProviders": "Para profissionais",
+    "navOrganisations": "Para organizações",
+    "navResources": "Recursos",
+    "navPricing": "Preços",
+    "getStarted": "Começar"
   }
 }

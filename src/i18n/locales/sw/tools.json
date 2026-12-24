@@ -1387,7 +1387,7 @@
       {
         "area": "Kujitunza",
         "boundary": "Utaratibu wa asubuhi uliolindwa",
-        "response": "Nina ahadi hadi saa 9 asubuhi. Tunaweza kukutana baada ya hapo?"
+        "response": "Nina ahadi hadi saa 3 asubuhi. Tunaweza kukutana baada ya hapo?"
       }
     ],
     "boundaryPlaceholder": "Kikomo gani unaweka?",
@@ -2527,5 +2527,8 @@
       "burnout": "Uchovu wa kazi"
     },
     "all": "Zote"
+  },
+  "guide": {
+    "readMore": "Soma mwongozo wa Maktaba: {{title}}"
   }
 }

@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "安全でないかもしれないと感じたら、今すぐ助けを求めてください",
     "finderTitle": "これに合うモーメントがあります"
+  },
+  "getBack": {
+    "edit": "編集",
+    "reading": "あなたが書いたことを読んでいます…",
+    "title": "あなたに返ってくるもの",
+    "standsOut": "目にとまったこと",
+    "worthKnowing": "知っておきたいこと",
+    "copied": "コピーしました",
+    "copy": "コピー",
+    "doneEditing": "完了",
+    "thisWeek": "今週"
   }
 }

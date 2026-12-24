@@ -3943,5 +3943,14 @@
     "tapToGoOn": "Tryck på ett svar för att gå vidare",
     "previous": "Föregående",
     "skip": "Hoppa över den här"
+  },
+  "invitationLink": {
+    "many": "{{count}} inbjudningar från terapeuter väntar",
+    "one": "{{name}} har bjudit in dig att ansluta",
+    "oneNoName": "En terapeut har bjudit in dig att ansluta",
+    "review": "Granska"
+  },
+  "journalNewEntry": {
+    "pageTitle": "Nytt dagboksinlägg"
   }
 }

@@ -138,5 +138,26 @@
     },
     "backToDashboard": "返回儀表板",
     "heading": "訂閱"
+  },
+  "free": {
+    "back": "返回",
+    "yourPlan": "你的方案",
+    "shareText": "Theralink幫助我照顧自己的心理健康。它是免費的。",
+    "copied": "連結已複製",
+    "theraDaily": "Thera，每天最多 100 則回覆",
+    "moments": "全部「瞬間」和工具箱",
+    "checkins": "每日簽到和進展",
+    "library": "資料庫和課程",
+    "therapist": "與你自己的治療師建立連結",
+    "title": "Theralink是免費的",
+    "subtitle": "以下所有內容都歸你使用，不需要付費。",
+    "planDetails": "方案詳情",
+    "included": "包含內容",
+    "shareTitle": "分享Theralink",
+    "shareBody": "認識可能用得上它的人嗎？把你的連結傳給對方。",
+    "shareButton": "分享我的連結",
+    "plusNote": "想跟Thera多聊聊嗎？Thera Plus 是選購的：每天最多 1,000 則回覆，每月 £4.99。",
+    "plusLink": "查看 Thera Plus",
+    "sessions": "與治療師的療程費用，在治療師的預約頁面上支付。"
   }
 }

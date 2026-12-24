@@ -815,5 +815,12 @@
     "priceClientsTitle": "Theralink ist für Klienten kostenlos",
     "priceClientsBody": "Ihre Klienten zahlen nie, um sich mit Ihnen zu verbinden, einzuchecken, Ihre Übungen zu machen oder Ihnen zu schreiben, und Ihnen wird nie berechnet, was sie nutzen. Ihr Tarif ist der einzige Kostenpunkt.",
     "priceLink": "Alle Leistungen der Tarife ansehen"
+  },
+  "concept": {
+    "navProviders": "Für Fachleute",
+    "navOrganisations": "Für Organisationen",
+    "navResources": "Ressourcen",
+    "navPricing": "Preise",
+    "getStarted": "Loslegen"
   }
 }

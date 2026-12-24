@@ -90,5 +90,17 @@
     "titleNamed": "{{org}} desteği",
     "line": "Çalışan destek hattı",
     "contact": "İyi oluş irtibat kişisi"
+  },
+  "safetyPlan": {
+    "makeTitle": "Kriz başa çıkma planı yap",
+    "makeBody": "En iyisi daha sakin bir günde yapmaktır. Sonra ne zaman ihtiyacın olursa burada olacak.",
+    "helps": "Bana iyi gelenler",
+    "around": "Yanında olabileceğim insanlar ve yerler",
+    "safer": "Bulunduğum yeri daha güvenli tutmak",
+    "reasons": "Benim için önemli olanlar",
+    "title": "Kriz başa çıkma planım",
+    "edit": "Düzenle",
+    "people": "Arayabileceğim kişiler",
+    "call": "Ara: {{name}}"
   }
 }

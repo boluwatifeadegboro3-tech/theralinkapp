@@ -343,5 +343,13 @@
     "onBody": "Vous pouvez maintenant recevoir jusqu'à 1 000 réponses de Thera par jour. Cela peut prendre une minute. Voyez votre offre dans les Paramètres.",
     "cancelledTitle": "Aucun paiement n'a été prélevé",
     "cancelledBody": "Vous pouvez obtenir Thera Plus à tout moment depuis les Paramètres."
+  },
+  "chatConcept": {
+    "welcome": "Bonjour, je suis Thera.",
+    "introductionShort": "Je suis là pour écouter et t'aider avec tout ce que tu as en tête.",
+    "urgentTitle": "Besoin d'un soutien urgent ?",
+    "urgentDescription": "Si tu es en crise ou si tu ne te sens pas en sécurité, demande une aide immédiate.",
+    "getHelp": "Obtenir de l'aide maintenant",
+    "placeholder": "Dis ce que tu as en tête..."
   }
 }

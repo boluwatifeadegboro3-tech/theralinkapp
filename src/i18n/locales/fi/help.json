@@ -89,5 +89,17 @@
     "titleNamed": "Tukea: {{org}}",
     "line": "Työntekijöiden tukipuhelin",
     "contact": "Hyvinvoinnin yhteyshenkilö"
+  },
+  "safetyPlan": {
+    "makeTitle": "Tee kriisin selviytymissuunnitelma",
+    "makeBody": "Tämä kannattaa tehdä rauhallisempana päivänä. Sitten se on täällä aina, kun tarvitset sitä.",
+    "helps": "Mikä auttaa minua",
+    "around": "Ihmiset ja paikat, joiden lähellä olla",
+    "safer": "Ympäristöni pitäminen turvallisempana",
+    "reasons": "Mikä on minulle tärkeää",
+    "title": "Kriisin selviytymissuunnitelmani",
+    "edit": "Muokkaa",
+    "people": "Ihmiset, joille voin soittaa",
+    "call": "Soita: {{name}}"
   }
 }

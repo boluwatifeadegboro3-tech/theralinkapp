@@ -1073,5 +1073,16 @@
     },
     "finderHelp": "Als je misschien niet veilig bent, krijg nu hulp",
     "finderTitle": "Hier is al een Moment voor"
+  },
+  "getBack": {
+    "edit": "Bewerken",
+    "reading": "We lezen wat je hebt geschreven…",
+    "title": "Wat je terugkrijgt",
+    "standsOut": "Wat opvalt",
+    "worthKnowing": "Goed om te weten",
+    "copied": "Gekopieerd",
+    "copy": "Kopiëren",
+    "doneEditing": "Klaar",
+    "thisWeek": "Deze week"
   }
 }

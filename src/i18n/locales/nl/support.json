@@ -343,5 +343,13 @@
     "onBody": "Je kunt nu tot 1.000 antwoorden van Thera per dag krijgen. Het kan een minuut duren voor het start. Bekijk je plan in Instellingen.",
     "cancelledTitle": "Er is niets betaald",
     "cancelledBody": "Je kunt Thera Plus altijd nemen via Instellingen."
+  },
+  "chatConcept": {
+    "welcome": "Hoi, ik ben Thera.",
+    "introductionShort": "Ik ben er om te luisteren en te helpen met wat je bezighoudt.",
+    "urgentTitle": "Heb je dringend steun nodig?",
+    "urgentDescription": "Als je in crisis bent of je onveilig voelt, zoek dan meteen hulp.",
+    "getHelp": "Nu hulp krijgen",
+    "placeholder": "Deel wat je bezighoudt..."
   }
 }

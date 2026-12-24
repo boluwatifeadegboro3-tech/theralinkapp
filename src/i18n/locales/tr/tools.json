@@ -2527,5 +2527,8 @@
       "burnout": "İş tükenmişliği"
     },
     "all": "Tümü"
+  },
+  "guide": {
+    "readMore": "Kitaplık rehberini oku: {{title}}"
   }
 }

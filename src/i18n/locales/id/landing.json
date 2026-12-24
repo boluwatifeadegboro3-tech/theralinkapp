@@ -814,5 +814,12 @@
     "priceClientsTitle": "Theralink gratis untuk klien",
     "priceClientsBody": "Klien Anda tidak pernah membayar untuk bergabung dengan Anda, check-in, mengerjakan latihan yang Anda kirim, atau mengirim pesan kepada Anda, dan Anda tidak pernah ditagih atas apa yang mereka pakai. Paket Anda adalah satu-satunya biaya.",
     "priceLink": "Lihat semua isi tiap paket"
+  },
+  "concept": {
+    "navProviders": "Untuk penyedia layanan",
+    "navOrganisations": "Untuk organisasi",
+    "navResources": "Sumber daya",
+    "navPricing": "Harga",
+    "getStarted": "Mulai"
   }
 }
