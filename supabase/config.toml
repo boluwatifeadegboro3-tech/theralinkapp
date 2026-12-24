@@ -106,6 +106,9 @@ project_id = "wkhdtaxhbsfuwvyofesz"
   [functions.send-notification-emails]
     verify_jwt = true
 
+  [functions.send-notification-push]
+    verify_jwt = true
+
 [functions.notify-therapist-listing-decision]
 verify_jwt = false
 

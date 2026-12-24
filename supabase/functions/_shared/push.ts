@@ -2,6 +2,7 @@
 // provider directly. Today this is web push (VAPID); swapping in FCM later
 // only means adding another `deliver` implementation here.
 import { encode as stdBase64UrlEncode } from "https://deno.land/std@0.168.0/encoding/base64url.ts";
+import { encryptPushPayload } from "./push-encrypt.ts";
 
 export function base64UrlEncode(data: Uint8Array | ArrayBuffer | string): string {
   if (typeof data === "string") return stdBase64UrlEncode(data);
@@ -51,6 +52,8 @@ export interface PushMessage {
   url: string;
   tag: string;
   icon?: string;
+  /** Safety alerts: delivered straight away, and through "Pause all notifications" when the person allows it. */
+  urgent?: boolean;
 }
 
 export interface DeliveryResult {
@@ -154,14 +157,20 @@ export async function createWebPushSender(): Promise<PushSender> {
           keys.publicKeyRaw,
           keys.privateKey,
         );
+        const body = await encryptPushPayload(
+          new TextEncoder().encode(JSON.stringify({ icon: "/favicon.ico", ...message })),
+          sub,
+        );
         const response = await fetch(sub.endpoint, {
           method: "POST",
           headers: {
             Authorization: authorization,
-            "Content-Type": "application/json",
+            "Content-Type": "application/octet-stream",
+            "Content-Encoding": "aes128gcm",
             TTL: "86400",
+            Urgency: message.urgent ? "high" : "normal",
           },
-          body: JSON.stringify({ icon: "/favicon.ico", ...message }),
+          body,
         });
         return {
           success: response.ok,
@@ -260,4 +269,40 @@ export function inReminderWindow(
   if (target == null) return false;
   const nowMinute = localMinuteOfDay(timezone, at);
   return Math.floor(target / windowMinutes) === Math.floor(nowMinute / windowMinutes);
+}
+
+let sharedSender: Promise<PushSender> | null = null;
+
+/**
+ * Sends one push to every device a person turned push on for, and removes
+ * subscriptions the browser has given up. Returns how many devices got it.
+ * Never throws: a failed push must not stop the caller's other work.
+ */
+// deno-lint-ignore no-explicit-any
+export async function pushToUser(db: any, userId: string, message: PushMessage): Promise<number> {
+  try {
+    sharedSender ??= createWebPushSender();
+    const sender = await sharedSender;
+    const { data: subs } = await db
+      .from("push_subscriptions")
+      .select("id, user_id, endpoint, p256dh, auth")
+      .eq("user_id", userId);
+    let sent = 0;
+    for (const sub of (subs ?? []) as PushSubscriptionRow[]) {
+      if (message.urgent) markSafetyPush(sub.endpoint);
+      const result = await sender.deliver(sub, message);
+      if (result.success) sent++;
+      else if (result.stale) await db.from("push_subscriptions").delete().eq("id", sub.id);
+    }
+    return sent;
+  } catch (err) {
+    console.error("push failed", err);
+    return 0;
+  }
+}
+
+/** Marks an endpoint as carrying a safety alert; the pause guard (quiet-mode.ts) lets it through when the person allows it. */
+function markSafetyPush(endpoint: string) {
+  // deno-lint-ignore no-explicit-any
+  ((globalThis as any).__safetyPushEndpoints ??= new Set<string>()).add(endpoint);
 }
