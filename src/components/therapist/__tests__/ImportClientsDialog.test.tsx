@@ -70,7 +70,7 @@ describe('client import dialog', () => {
     expect(screen.getByRole('radio', { name: /just add them to my list/i })).toBeChecked();
     fireEvent.click(screen.getByRole('radio', { name: /email each person an invitation/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Import clients (3)' }));
-    expect(await screen.findByText('1 invitation emailed.')).toBeInTheDocument();
+    expect(await screen.findByText('Invitations emailed: 1')).toBeInTheDocument();
     expect(invoke).toHaveBeenCalledTimes(2);
     expect(screen.getByText('1 invitation could not be sent:')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Retry failed' })).toBeInTheDocument();
