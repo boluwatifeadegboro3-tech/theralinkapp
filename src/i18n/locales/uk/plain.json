@@ -5762,5 +5762,20 @@
   "Pain or illness": "Біль або хвороба",
   "How rested do you feel this morning, in a few words?": "Наскільки відпочилим ви почуваєтеся цього ранку, кількома словами?",
   "For example: groggy until about 10, then fine.": "Наприклад: млявість приблизно до 10, потім нормально.",
-  "Save last night": "Зберегти минулу ніч"
+  "Save last night": "Зберегти минулу ніч",
+  "Try this now": "Спробуйте зараз",
+  "Calming sounds": "Заспокійливі звуки",
+  "Sound": "Звук",
+  "All topics": "Усі теми",
+  "{{number}} reads. Not sure where to begin? Start with the first one.": "Текстів: {{number}}. Не знаєте, з чого почати? Почніть із першого.",
+  "Filter reads": "Фільтр текстів",
+  "All": "Усі",
+  "Saved": "Збережено",
+  "Show {{number}} more": "Показати ще: {{number}}",
+  "Key topics": "Головні теми",
+  "Reads": "Тексти",
+  "Breathing practices": "Дихальні практики",
+  "Working with thoughts": "Робота з думками",
+  "Feelings and habits": "Почуття та звички",
+  "People and connection": "Люди та близькість"
 }

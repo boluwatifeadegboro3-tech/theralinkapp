@@ -5762,5 +5762,20 @@
   "Pain or illness": "ปวดหรือป่วย",
   "How rested do you feel this morning, in a few words?": "เช้านี้คุณรู้สึกได้พักแค่ไหน บอกสั้น ๆ",
   "For example: groggy until about 10, then fine.": "ตัวอย่าง: มึน ๆ จนประมาณ 10 โมง แล้วก็ดี",
-  "Save last night": "บันทึกเมื่อคืน"
+  "Save last night": "บันทึกเมื่อคืน",
+  "Try this now": "ลองทำตอนนี้",
+  "Calming sounds": "เสียงที่ช่วยให้สงบ",
+  "Sound": "เสียง",
+  "All topics": "ทุกหัวข้อ",
+  "{{number}} reads. Not sure where to begin? Start with the first one.": "บทความ: {{number}} ไม่แน่ใจว่าจะเริ่มตรงไหน? เริ่มจากบทแรก",
+  "Filter reads": "กรองบทความ",
+  "All": "ทั้งหมด",
+  "Saved": "บันทึกแล้ว",
+  "Show {{number}} more": "แสดงเพิ่ม: {{number}}",
+  "Key topics": "หัวข้อสำคัญ",
+  "Reads": "บทความ",
+  "Breathing practices": "ฝึกหายใจ",
+  "Working with thoughts": "จัดการกับความคิด",
+  "Feelings and habits": "ความรู้สึกและนิสัย",
+  "People and connection": "ผู้คนและความสัมพันธ์"
 }

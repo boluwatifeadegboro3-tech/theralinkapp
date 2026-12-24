@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "또는 직접 입력하세요",
     "preferNotToSay": "말하지 않을게요",
     "languagePrefsLabel": "언어 선호도",
-    "languagePrefsHint": "최대 2개까지 선택하세요. Thera는 항상 이를 따릅니다. 선호가 없다면 비워 두세요.",
+    "languagePrefsHint": "최대 2개까지 고르세요. Thera는 둘 다 사용하고 지금 하는 말에 맞는 쪽을 더 따릅니다.",
     "options": {
       "plain_language": {
         "label": "쉬운 말",
@@ -133,6 +133,10 @@
       "tough_love": {
         "label": "필요할 땐 냉정한 솔직함도 괜찮아요",
         "hint": "패턴을 짚어주는 것이 위로보다 도움이 될 때, Thera는 직설적이고 때로는 단호할 수 있어요. 안전과 관련된 대화에서는 절대 그러지 않아요."
+      },
+      "gentle": {
+        "label": "나에게 부드럽게 대해 줘",
+        "hint": "따뜻하고 참을성 있게, 특히 힘든 날에는."
       }
     },
     "saveFailedTitle": "저장 실패"

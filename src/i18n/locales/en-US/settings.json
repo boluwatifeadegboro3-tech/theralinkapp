@@ -157,7 +157,7 @@
     "pronounsCustomPlaceholder": "Or type your own",
     "preferNotToSay": "Prefer not to say",
     "languagePrefsLabel": "Language preferences",
-    "languagePrefsHint": "Pick up to 2. Thera will always follow them. Leave blank if you have no preference.",
+    "languagePrefsHint": "Pick up to 2. Thera uses both and leans on whichever fits what you're saying.",
     "options": {
       "plain_language": {
         "label": "Plain language",
@@ -186,6 +186,10 @@
       "tough_love": {
         "label": "I'm okay with tough love",
         "hint": "Thera can be blunt when calling out a pattern will help more than comfort. Never during a safety conversation."
+      },
+      "gentle": {
+        "label": "Be gentle with me",
+        "hint": "Warm and patient, especially on hard days."
       }
     },
     "saveFailedTitle": "Save failed"

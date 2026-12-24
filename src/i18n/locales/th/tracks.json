@@ -80,7 +80,9 @@
     "whereToStartBody": "อ่านสักเรื่อง แล้วลองทำตามที่แนะนำไว้ตอนท้าย แต่ละเรื่องใช้เวลาไม่กี่นาที",
     "minShort": "{{count}} นาที",
     "seeAllArea": "ดูทุกอย่างใน {{area}}",
-    "nextExercise": "แบบฝึก"
+    "nextExercise": "แบบฝึก",
+    "pickedSignupShort": "สำหรับคุณ",
+    "pickedMomentsShort": "ช่วงเวลาของคุณ"
   },
   "list": {
     "recommended": "แนะนำสำหรับคุณ",

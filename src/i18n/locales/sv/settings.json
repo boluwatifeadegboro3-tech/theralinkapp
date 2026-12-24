@@ -159,7 +159,7 @@
     "pronounsCustomPlaceholder": "Eller skriv din egen",
     "preferNotToSay": "Vill inte ange",
     "languagePrefsLabel": "Språkpreferenser",
-    "languagePrefsHint": "Välj upp till 2. Thera kommer alltid att följa dem. Lämna tomt om du inte har någon preferens.",
+    "languagePrefsHint": "Välj upp till 2. Thera använder båda och lutar sig mot den som passar det du säger.",
     "options": {
       "plain_language": {
         "label": "Enkelt språk",
@@ -188,6 +188,10 @@
       "tough_love": {
         "label": "Jag är okej med tuff kärlek",
         "hint": "Thera kan vara rakt på sak när det hjälper mer att peka ut ett mönster än att trösta. Aldrig under ett säkerhetssamtal."
+      },
+      "gentle": {
+        "label": "Var varsam med mig",
+        "hint": "Varm och tålmodig, särskilt under tunga dagar."
       }
     },
     "saveFailedTitle": "Det gick inte att spara"

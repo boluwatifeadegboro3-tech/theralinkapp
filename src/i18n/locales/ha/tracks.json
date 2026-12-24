@@ -80,7 +80,9 @@
     "whereToStartBody": "Karanta ɗaya, sannan ka gwada abin da ya ba da shawara a ƙarshe. Kowane karatu yana ɗaukar 'yan mintuna.",
     "minShort": "Minti {{count}}",
     "seeAllArea": "Duba komai a {{area}}",
-    "nextExercise": "Atisaye"
+    "nextExercise": "Atisaye",
+    "pickedSignupShort": "Domin kai",
+    "pickedMomentsShort": "Lokutanka"
   },
   "list": {
     "recommended": "An shawarta dakai",

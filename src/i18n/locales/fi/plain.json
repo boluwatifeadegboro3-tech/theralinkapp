@@ -5762,5 +5762,20 @@
   "Pain or illness": "Kipu tai sairaus",
   "How rested do you feel this morning, in a few words?": "Kuinka levänneeltä tunnet olosi tänä aamuna, muutamalla sanalla?",
   "For example: groggy until about 10, then fine.": "Esimerkiksi: tokkurainen noin kymmeneen asti, sitten hyvä.",
-  "Save last night": "Tallenna viime yö"
+  "Save last night": "Tallenna viime yö",
+  "Try this now": "Kokeile tätä nyt",
+  "Calming sounds": "Rauhoittavia ääniä",
+  "Sound": "Ääni",
+  "All topics": "Kaikki aiheet",
+  "{{number}} reads. Not sure where to begin? Start with the first one.": "{{number}} tekstiä. Etkö tiedä, mistä aloittaa? Aloita ensimmäisestä.",
+  "Filter reads": "Suodata tekstejä",
+  "All": "Kaikki",
+  "Saved": "Tallennettu",
+  "Show {{number}} more": "Näytä {{number}} lisää",
+  "Key topics": "Tärkeimmät aiheet",
+  "Reads": "Tekstit",
+  "Breathing practices": "Hengitysharjoitukset",
+  "Working with thoughts": "Ajatusten kanssa työskentely",
+  "Feelings and habits": "Tunteet ja tavat",
+  "People and connection": "Ihmiset ja yhteys"
 }

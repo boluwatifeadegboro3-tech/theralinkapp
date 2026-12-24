@@ -38,6 +38,7 @@ const CONTENT: Record<string, Fields> = {
   'src/lib/calendarInvite.ts': { consts: ['CALENDAR_EVENT_TITLE'] },
   'src/lib/dailyRhythm.ts': { consts: ['WEEKDAYS'] },
   'src/lib/wellbeing.ts': { fields: ['title', 'reason'] },
+  'src/pages/Library.tsx': { consts: ['PRACTICE_LABEL'] },
   'src/lib/eveningWindDown.ts': { fields: ['title', 'body'] },
   'src/components/coping/copingPlanFields.ts': { fields: ['label', 'hint'] },
   'src/hooks/useClinicalAssessments.ts': { consts: ['SEVERITY_EXPLANATIONS'] },

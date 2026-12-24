@@ -167,7 +167,9 @@
     "whereToStartBody": "Leia um e depois experimente o que ele sugere no final. Cada leitura leva alguns minutos.",
     "minShort": "{{count}} min",
     "seeAllArea": "Ver tudo em {{area}}",
-    "nextExercise": "Exercício"
+    "nextExercise": "Exercício",
+    "pickedSignupShort": "Para você",
+    "pickedMomentsShort": "Seus Momentos"
   },
   "bookmarkButton": {
     "removedToast": "Removido dos favoritos",

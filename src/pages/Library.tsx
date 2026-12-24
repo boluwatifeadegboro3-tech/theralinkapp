@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
 import { useReading } from '@/hooks/useReading';
 import { ReadingNotice } from '@/components/library/ReadingNotice';
-import { ArrowRight, Bookmark, Check, BookmarkCheck, BookOpen, ChevronDown, Clock, History, MessageCircle, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, ChevronDown, Clock, MessageCircle } from 'lucide-react';
 import type { LibraryGuideCategory } from '@/config/libraryGuides';
 import { TopicPicker } from '@/components/layout/TopicPicker';
 import { READ_NEXT_STEPS } from '@/config/readNextSteps';
@@ -19,7 +19,6 @@ import { AREA_SHORT, LIBRARY_THEMES, START_HERE_GUIDES, areaPhoto } from '@/conf
 import { Input } from '@/components/ui/input';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
-import { HorizontalScroll } from '@/components/ui/horizontal-scroll';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
@@ -32,6 +31,8 @@ import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { toLessonBlocks } from '@/lib/lessonText';
 import { formatGuideDate, guideUpdated, relatedGuides } from '@/lib/guideSeo';
+import { CircleLinks, type CircleLinkItem } from '@/components/layout/CircleLinks';
+import { sectionPhoto } from '@/components/tools/sectionPhotos';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import anxietyPhoto from '@/assets/topic-anxiety.webp';
 import lowMoodPhoto from '@/assets/topic-low-mood.webp';
@@ -133,6 +134,91 @@ const guidesInCategory = (category: LibraryGuideCategory) =>
 const subtopicFor = (g: GuideListing, category: LibraryGuideCategory) =>
   g.category === category ? g.subtopic : g.alsoIn?.find((a) => a.category === category)?.subtopic;
 
+interface AreaRead { id: string; title: string; detail: string; minutes?: number; to: string; saved?: boolean }
+
+/**
+ * "See everything" in one area: a short line, filter chips, then one simple
+ * list. The first eight show; the rest are one tap away.
+ */
+function AreaReads({ title, groups, onBack, urgent }: { title: string; groups: { heading: string; items: AreaRead[] }[]; onBack: () => void; urgent?: boolean }) {
+  const say = useSay();
+  const [filter, setFilter] = useState<string>('all');
+  const [showAll, setShowAll] = useState(false);
+  const seen = new Set<string>();
+  const all = groups.flatMap((g) => g.items).filter((r) => (seen.has(r.to) ? false : (seen.add(r.to), true)));
+  const list = filter === 'all' ? all : groups.find((g) => g.heading === filter)?.items ?? [];
+  const shown = showAll ? list : list.slice(0, 8);
+  return (
+    <div>
+      <button type="button" onClick={onBack} className="-ml-1 inline-flex min-h-11 items-center gap-1 text-[14px] text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /> {say('All topics')}
+      </button>
+      <h2 className="mt-2 font-display text-[26px] leading-tight text-foreground">{title}</h2>
+      <p className="mt-1.5 text-[14.5px] text-muted-foreground">{say('{{number}} reads. Not sure where to begin? Start with the first one.', { number: all.length })}</p>
+      {groups.length > 1 && (
+        <div role="group" aria-label={say('Filter reads')} className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
+          {[{ id: 'all', label: say('All') }, ...groups.map((g) => ({ id: g.heading, label: g.heading }))].map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={filter === c.id}
+              onClick={() => { setFilter(c.id); setShowAll(false); }}
+              className={cn('shrink-0 rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors', filter === c.id ? 'border-forest bg-forest text-background' : 'border-card-border bg-card text-foreground hover:bg-muted/50')}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <ul className="mt-4 overflow-hidden rounded-[22px] border border-card-border bg-card">
+        {shown.map((r) => (
+          <li key={r.to} className="border-t border-border/50 first:border-t-0">
+            <Link to={r.to} className="flex items-start gap-3 px-5 py-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-1.5 text-[15px] font-semibold leading-snug text-foreground">
+                  {r.title}
+                  {r.saved && <BookmarkCheck className="h-3.5 w-3.5 shrink-0 text-primary" aria-label={say('Saved')} />}
+                </span>
+                {r.detail && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted-foreground">{r.detail}</span>}
+              </span>
+              {r.minutes ? <span className="shrink-0 pt-0.5 text-[12px] text-muted-foreground">{say('{{minutes}} min', { minutes: r.minutes })}</span> : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {list.length > shown.length && (
+        <button type="button" onClick={() => setShowAll(true)} className="mt-3 w-full rounded-full py-3 text-[14px] font-semibold text-forest hover:bg-muted/40">
+          {say('Show {{number}} more', { number: list.length - shown.length })}
+        </button>
+      )}
+      {urgent && <Link to="/get-help" className="mt-4 block font-medium text-destructive underline">{say('Get urgent human support')}</Link>}
+    </div>
+  );
+}
+
+/** Plain names for the Daily practice groups a read can lead to. */
+const PRACTICE_LABEL: Record<string, string> = {
+  breathing: 'Breathing practices',
+  body: 'Calming the body',
+  thoughts: 'Working with thoughts',
+  feelings: 'Feelings and habits',
+  people: 'People and connection',
+};
+
+/**
+ * Up to three reads on the same subject: the same subtopic first, then the
+ * closest matches in the same area. Nothing from unrelated areas.
+ */
+function closelyRelatedReads(g: GuideListing, all: GuideListing[]): GuideListing[] {
+  const cat = 'category' in g ? g.category : undefined;
+  const sub = 'subtopic' in g ? g.subtopic : undefined;
+  const sameSub = sub && cat ? all.filter((o) => o.id !== g.id && subtopicFor(o, cat) === sub) : [];
+  const near = relatedGuides(g, all, 8).filter((o) => !cat || ('category' in o && (o.category === cat || o.alsoIn?.some((a) => a.category === cat))));
+  const out: GuideListing[] = [];
+  for (const o of [...sameSub, ...near]) if (!out.some((x) => x.id === o.id)) out.push(o);
+  return out.slice(0, 3);
+}
+
 /**
  * /library — On-demand reading. Describe what you are looking for and the
  * right reads are offered; otherwise browse the programmes.
@@ -184,10 +270,11 @@ export default function Library() {
       momentCounts,
       recentWriting,
       reasons: {
-        wrote: (label) => t('libraryPage.pickedWrote', { label, defaultValue: 'You wrote about {{label}} this week' }),
-        chose: (label) => t('libraryPage.pickedChose', { label, defaultValue: 'You chose {{label}}' }),
-        choseGeneric: t('libraryPage.pickedSignup', 'From your sign-up'),
-        moments: t('libraryPage.pickedMoments', 'From your Moments'),
+        // Short, because they sit under a small circle.
+        wrote: (label) => label,
+        chose: (label) => label,
+        choseGeneric: t('libraryPage.pickedSignupShort', 'For you'),
+        moments: t('libraryPage.pickedMomentsShort', 'Your Moments'),
       },
     });
   }, [user, profile, momentCounts, recentWriting, t, tLife]);
@@ -289,14 +376,6 @@ export default function Library() {
       });
   };
 
-  const recentlyViewed = useMemo(() => {
-    return Array.from(guideState.entries())
-      .filter(([, state]) => state.last_viewed_at)
-      .sort((a, b) => new Date(b[1].last_viewed_at!).getTime() - new Date(a[1].last_viewed_at!).getTime())
-      .slice(0, 5)
-      .map(([guideId]) => LIBRARY_LIST.find((g) => g.id === guideId))
-      .filter((g): g is GuideListing => Boolean(g));
-  }, [guideState]);
 
   const featured = FEATURED_PROGRAMMES
     .map((f) => {
@@ -468,52 +547,30 @@ export default function Library() {
           const course = tracks.find((tr) => tr.name === extras.course) ?? tracks.find((tr) => next.course.test(tr.name));
           const back = encodeURIComponent(`/library/${guide.id}`);
           const toolTitle = (id: string) => t(`tools:allToolsHub.sections.${TOOL_SECTION[id]}.tools.${id}.title`, { defaultValue: id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) });
-          const rows = [
-            course && { to: `/tracks?trackId=${course.id}`, kind: t('libraryPage.nextCourse', 'Course'), title: read(course.name) },
-            ...extras.exercises.map((id) => ({ to: `/toolkit?tool=${id}&returnTo=${back}`, kind: t('libraryPage.nextExercise', 'Exercise'), title: toolTitle(id) })),
-            { to: `/toolkit?view=skills&group=${next.practice}&returnTo=${back}`, kind: t('libraryPage.nextPractice', 'Daily practice'), title: t('libraryPage.nextPracticeTitle', 'A short practice to repeat each day') },
-          ].filter((r): r is { to: string; kind: string; title: string } => Boolean(r));
+          const tryItems: CircleLinkItem[] = [
+            ...extras.exercises.map((id) => ({ to: `/toolkit?tool=${id}&returnTo=${back}`, label: read(toolTitle(id)), sub: t('libraryPage.nextExercise', 'Exercise'), image: sectionPhoto(next.section) })),
+            { to: `/toolkit?view=skills&group=${next.practice}&returnTo=${back}`, label: say(PRACTICE_LABEL[next.practice]), sub: t('libraryPage.nextPractice', 'Daily practice'), image: areaPhoto(guide.category) ?? cosyPhoto },
+            { to: `/toolkit?view=sounds&returnTo=${back}`, label: say('Calming sounds'), sub: say('Sound'), image: riverPhoto },
+            ...(course ? [{ to: `/tracks?trackId=${course.id}`, label: read(course.name), sub: t('libraryPage.nextCourse', 'Course'), image: cosyPhoto }] : []),
+          ];
+          const related = closelyRelatedReads(guide, ALL_READS);
           return (
-            <section aria-labelledby="take-it-further" className="mt-10 overflow-hidden rounded-[24px] border border-card-border bg-card">
-              <div className="px-5 pb-1 pt-5">
-                <h2 id="take-it-further" className="font-display text-[21px] leading-tight text-foreground">{t('libraryPage.takeItFurther', 'Take it further')}</h2>
-                <p className="mt-1 text-[14px] leading-snug text-muted-foreground">{t('libraryPage.takeItFurtherLead', 'Reading helps. Doing something with it helps more.')}</p>
-              </div>
-              <ul className="mt-3">
-                {rows.map((r) => (
-                  <li key={r.to} className="border-t border-border/50">
-                    <Link to={r.to} className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{r.kind}</span>
-                        <span className="mt-0.5 block text-[15px] font-semibold leading-snug text-foreground">{read(r.title)}</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })()}
-        {(() => {
-          const related = relatedGuides(guide, ALL_READS);
-          return related.length > 0 && (
-            <nav aria-labelledby="guide-related" className="mt-10">
-              <h2 id="guide-related" className="font-display text-[22px] text-foreground mb-3">{t('libraryPage.relatedReads', 'Related reads')}</h2>
-              <ul className="space-y-2.5">
-                {related.map((r) => (
-                  <li key={r.id}>
-                    <Link to={`/library/${r.id}`} className="flex items-center justify-between gap-3 rounded-2xl border border-card-border bg-card px-5 py-4 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">
-                      <span>
-                        <span className="block text-[15.5px] font-semibold text-foreground">{read(r.title)}</span>
-                        <span className="mt-0.5 block text-[13px] text-muted-foreground">{t('libraryPage.minRead', { count: r.minutes, defaultValue: '{{count}} min read' })}</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <div className="mt-10 border-t border-border pt-6">
+              <section aria-labelledby="try-this-now">
+                <h2 id="try-this-now" className="mb-3 font-display text-[19px] text-foreground">{say('Try this now')}</h2>
+                <CircleLinks items={tryItems} label={say('Try this now')} size="sm" />
+              </section>
+              {related.length > 0 && (
+                <section aria-labelledby="guide-related" className="mt-6">
+                  <h2 id="guide-related" className="mb-3 font-display text-[19px] text-foreground">{t('libraryPage.relatedReads', 'Related reads')}</h2>
+                  <CircleLinks
+                    items={related.map((r) => ({ to: `/library/${r.id}`, label: read(r.title), sub: t('libraryPage.minShort', { count: r.minutes, defaultValue: '{{count}} min' }), image: GUIDE_PHOTOS[r.id] ?? areaPhoto('category' in r && r.category ? r.category : guide.category) ?? cosyPhoto }))}
+                    label={t('libraryPage.relatedReads', 'Related reads')}
+                    size="sm"
+                  />
+                </section>
+              )}
+            </div>
           );
         })()}
         <Link
@@ -602,28 +659,6 @@ export default function Library() {
         </>)}
 
         {section === 'reads' && (<div id="library-reads" className="space-y-9 scroll-mt-20">
-        {recentlyViewed.length > 0 && (
-          <section>
-            <div className="flex items-center gap-2 mb-3">
-              <History className="h-4 w-4 text-primary" />
-              <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">{t('libraryPage.recentlyViewed')}</h2>
-            </div>
-            <HorizontalScroll label={t('libraryPage.recentlyViewed')}>
-              {recentlyViewed.map((g) => (
-                <Button
-                  key={g.id}
-                  variant="outline"
-                  type="button"
-                  onClick={() => navigate(`/library/${g.id}`)}
-                  className="h-auto w-[220px] max-w-[calc(100%-2.75rem)] shrink-0 justify-start whitespace-normal text-left rounded-xl bg-card px-3.5 py-2.5"
-                >
-                  <p className="text-sm font-medium text-foreground leading-snug line-clamp-2">{read(g.title)}</p>
-                </Button>
-              ))}
-            </HorizontalScroll>
-          </section>
-        )}
-
         <section>
           <Input type="search" aria-label={say('Search Library reads')} placeholder={say('Search topics and reads')} value={readSearch} onChange={event => setReadSearch(event.target.value)} className="mb-5" />
           {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl" aria-live="polite">{!allText && !allTextFailed && searchResults.length === 0 ? t('libraryPage.searching', 'Searching…') : say('{{number}} matching reads', { number: searchResults.length })}</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${item.id}`)}><span>{read(item.title)}<span className="mt-1 block text-xs text-muted-foreground">{say('{{minutes}} min', { minutes: item.minutes })}</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{!english && <Link to={`/search?q=${encodeURIComponent(readSearch.trim())}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline">{say('Search by meaning, in your own language')}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}</div> : <>
@@ -632,29 +667,22 @@ export default function Library() {
             <div className="space-y-9">
               <section aria-labelledby="start-here-heading">
                 <h2 id="start-here-heading" className="font-display text-xl text-foreground">{picks.length ? t('libraryPage.pickedTitle', 'Picked for you') : t('libraryPage.startHere', 'Start here')}</h2>
-                <HorizontalScroll label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')} className="mt-3">
-                  {[
-                    ...picks,
-                    ...START_HERE_GUIDES.map((id) => LIBRARY_LIST.find((g) => g.id === id))
-                      .filter((g): g is GuideListing => !!g && !picks.some((p) => p.guide.id === g.id))
-                      .map((guide) => ({ guide, reason: '', momentPath: undefined as string | undefined })),
-                  ].slice(0, 4).map(({ guide: g, reason, momentPath }, i) => (
-                    <Link key={g.id} to={`/library/${g.id}`} className="on-photo relative block h-40 w-[250px] shrink-0 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
-                      <img src={(momentPath && momentImageForPath(momentPath)) || areaPhoto(reason ? g.category : (['emotional-regulation', 'sleep-rest', 'thought-patterns', 'low-mood'][i] ?? 'hope-rebuilding'))} alt="" width={500} height={320} className="absolute inset-0 h-full w-full object-cover" />
-                      <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-transparent" aria-hidden="true" />
-                      {reason && (
-                        <span className="absolute left-3 top-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">
-                          <Check className="h-3 w-3 shrink-0" strokeWidth={2.6} aria-hidden="true" />
-                          <span className="truncate">{reason}</span>
-                        </span>
-                      )}
-                      <span className="absolute inset-x-4 bottom-3 text-background">
-                        <span className="block text-[12px] opacity-90">{t('libraryPage.minRead', { count: g.minutes, defaultValue: '{{count}} min read' })}</span>
-                        <span className="block font-display text-lg leading-tight">{read(g.title)}</span>
-                      </span>
-                    </Link>
-                  ))}
-                </HorizontalScroll>
+                <div className="mt-3">
+                  <CircleLinks
+                    label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')}
+                    items={[
+                      ...picks,
+                      ...START_HERE_GUIDES.map((id) => LIBRARY_LIST.find((g) => g.id === id))
+                        .filter((g): g is GuideListing => !!g && !picks.some((p) => p.guide.id === g.id))
+                        .map((guide) => ({ guide, reason: '', momentPath: undefined as string | undefined })),
+                    ].slice(0, 6).map(({ guide: g, reason, momentPath }) => ({
+                      to: `/library/${g.id}`,
+                      label: read(g.title),
+                      sub: reason || t('libraryPage.minShort', { count: g.minutes, defaultValue: '{{count}} min' }),
+                      image: (momentPath && momentImageForPath(momentPath)) || GUIDE_PHOTOS[g.id] || areaPhoto(g.category) || cosyPhoto,
+                    }))}
+                  />
+                </div>
               </section>
               {(() => {
                 const areas = LIBRARY_THEMES.flatMap((th) => th.areas).map((id) => WELLBEING_AREAS.find((a) => a.id === id)).filter((a): a is (typeof WELLBEING_AREAS)[number] => !!a);
@@ -707,34 +735,19 @@ export default function Library() {
               })()}
             </div>
           ) : (
-            <div>
-              <Button type="button" variant="ghost" size="sm" onClick={() => { setActiveCategory(null); setParams({}); }} className="-ml-2 mb-3">← {say('All areas')}</Button>
-              <div className="mb-5">
-                <h2 className="font-display text-2xl text-foreground">{activeArea ? say(activeArea.title) : t(`libraryPage.categories.${selectedCategory}`)}</h2>
-              </div>
-              {activeArea && <div className="mb-8 space-y-3">{activeArea.topics.map((topicTitle, index) => <Button key={topicTitle} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${TOPIC_LIST.find(g => g.id.startsWith(`wellbeing-${activeArea.id}-`) && g.title === topicTitle)?.id ?? `wellbeing-${activeArea.id}?topic=${index}`}`)}><span>{read(topicTitle)}</span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{activeArea.id === 'professional-help' && <Link to="/get-help" className="block font-medium text-destructive underline">{say('Get urgent human support')}</Link>}</div>}
-              {guideGroups.map((grp) => (
-                <div key={grp.heading ?? selectedCategory} className="mb-7 last:mb-0">
-                  {grp.heading && <h3 className="mb-3 font-display text-lg text-foreground">{grp.heading}</h3>}
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {grp.guides.map((g) => {
-                      const photo = GUIDE_PHOTOS[g.id];
-                      return (
-                        <button key={g.id} type="button" onClick={() => navigate(`/library/${g.id}`)} className="group relative overflow-hidden rounded-2xl border border-card-border bg-card text-left transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                          {guideState.get(g.id)?.bookmarked && <BookmarkCheck className="absolute right-3 top-3 z-10 h-4 w-4 text-primary" aria-hidden />}
-                          {photo && <div className="aspect-[16/7] overflow-hidden"><img src={photo} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none" /></div>}
-                          <div className="p-4">
-                            <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground"><BookOpen className="h-3.5 w-3.5 text-primary" /> {say('{{minutes}} min · {{sources}} sources', { minutes: g.minutes, sources: g.sources })}</div>
-                            <p className="pr-5 font-medium leading-snug text-foreground">{read(g.title)}</p>
-                            <p className="mt-1 text-sm leading-snug text-muted-foreground">{read(g.summary)}</p>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <AreaReads
+              key={selectedCategory}
+              title={activeArea ? say(activeArea.title) : t(`libraryPage.categories.${selectedCategory}`)}
+              onBack={() => { setActiveCategory(null); setParams({}); }}
+              groups={[
+                ...(activeArea ? [{ heading: say('Key topics'), items: activeArea.topics.map((topicTitle, index) => {
+                  const r = TOPIC_LIST.find((g) => g.id.startsWith(`wellbeing-${activeArea.id}-`) && g.title === topicTitle);
+                  return { id: `t-${index}`, title: read(topicTitle), detail: r ? read(r.summary) : '', minutes: r?.minutes, to: `/library/${r?.id ?? `wellbeing-${activeArea.id}?topic=${index}`}` };
+                }) }] : []),
+                ...guideGroups.map((grp) => ({ heading: grp.heading ?? say('Reads'), items: grp.guides.map((g) => ({ id: g.id, title: read(g.title), detail: read(g.summary), minutes: g.minutes, to: `/library/${g.id}`, saved: guideState.get(g.id)?.bookmarked })) })),
+              ]}
+              urgent={activeArea?.id === 'professional-help'}
+            />
           )}
           </>}
         </section>

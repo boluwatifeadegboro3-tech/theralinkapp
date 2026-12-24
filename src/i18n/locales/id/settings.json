@@ -102,7 +102,7 @@
     "pronounsCustomPlaceholder": "Atau ketik milikmu sendiri",
     "preferNotToSay": "Lebih baik tidak disebutkan",
     "languagePrefsLabel": "Preferensi bahasa",
-    "languagePrefsHint": "Pilih maksimal 2. Thera akan selalu mengikutinya. Biarkan kosong jika tidak ada preferensi.",
+    "languagePrefsHint": "Pilih hingga 2. Thera memakai keduanya dan mengutamakan yang sesuai dengan yang kamu katakan.",
     "options": {
       "plain_language": {
         "label": "Bahasa sederhana",
@@ -131,6 +131,10 @@
       "tough_love": {
         "label": "Aku tidak masalah dengan ketegasan bila diperlukan",
         "hint": "Thera boleh berterus terang, bahkan tegas, saat menyebut suatu pola lebih membantu daripada penghiburan. Tidak pernah dalam percakapan tentang keselamatan."
+      },
+      "gentle": {
+        "label": "Bersikap lembut padaku",
+        "hint": "Hangat dan sabar, terutama di hari-hari berat."
       }
     },
     "saveFailedTitle": "Gagal menyimpan"

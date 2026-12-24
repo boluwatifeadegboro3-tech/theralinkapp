@@ -159,7 +159,7 @@
     "pronounsCustomPlaceholder": "Ko rubuta naka",
     "preferNotToSay": "Ina zaɓar kada na faɗa",
     "languagePrefsLabel": "Zaɓukan harshe",
-    "languagePrefsHint": "Zaɓi har zuwa 2. Thera za ta bi su koyaushe. Bari a fili idan babu zaɓi.",
+    "languagePrefsHint": "Zaɓi har zuwa 2. Thera tana amfani da duka biyun kuma tana dogara ga wanda ya dace da abin da kake faɗa.",
     "options": {
       "plain_language": {
         "label": "Harshen sauƙi",
@@ -188,6 +188,10 @@
       "tough_love": {
         "label": "Na yarda da ƙauna ƙauri",
         "hint": "Thera na iya zama mai gaskiya kai tsaye lokacin da nuna alama zai taimaka fiye da ta'aziyya. Ba a lokacin tattaunawar aminci koyaushe ba."
+      },
+      "gentle": {
+        "label": "Ka yi min a hankali",
+        "hint": "Da kauna da haƙuri, musamman a ranaku masu wuya."
       }
     },
     "saveFailedTitle": "Ajiyewa ta kasa"

@@ -5762,5 +5762,20 @@
   "Pain or illness": "Боль или болезнь",
   "How rested do you feel this morning, in a few words?": "Насколько отдохнувшим вы чувствуете себя этим утром, в нескольких словах?",
   "For example: groggy until about 10, then fine.": "Например: вялость примерно до 10, потом нормально.",
-  "Save last night": "Сохранить прошлую ночь"
+  "Save last night": "Сохранить прошлую ночь",
+  "Try this now": "Попробуйте сейчас",
+  "Calming sounds": "Успокаивающие звуки",
+  "Sound": "Звук",
+  "All topics": "Все темы",
+  "{{number}} reads. Not sure where to begin? Start with the first one.": "Текстов: {{number}}. Не знаете, с чего начать? Начните с первого.",
+  "Filter reads": "Фильтр текстов",
+  "All": "Все",
+  "Saved": "Сохранено",
+  "Show {{number}} more": "Показать ещё: {{number}}",
+  "Key topics": "Главные темы",
+  "Reads": "Тексты",
+  "Breathing practices": "Дыхательные практики",
+  "Working with thoughts": "Работа с мыслями",
+  "Feelings and habits": "Чувства и привычки",
+  "People and connection": "Люди и близость"
 }

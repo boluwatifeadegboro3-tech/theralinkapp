@@ -5762,5 +5762,20 @@
   "Pain or illness": "दुखाइ वा बिरामी",
   "How rested do you feel this morning, in a few words?": "आज बिहान तपाईं कति आराम पाएको महसुस गर्नुहुन्छ, केही शब्दमा?",
   "For example: groggy until about 10, then fine.": "उदाहरण: करिब १० बजेसम्म लठ्ठ, त्यसपछि ठीक।",
-  "Save last night": "हिजो रात सुरक्षित गर्नुहोस्"
+  "Save last night": "हिजो रात सुरक्षित गर्नुहोस्",
+  "Try this now": "अहिले यो प्रयास गर्नुहोस्",
+  "Calming sounds": "शान्त पार्ने आवाजहरू",
+  "Sound": "आवाज",
+  "All topics": "सबै विषय",
+  "{{number}} reads. Not sure where to begin? Start with the first one.": "लेख: {{number}}। कहाँबाट सुरु गर्ने थाहा छैन? पहिलोबाट सुरु गर्नुहोस्।",
+  "Filter reads": "लेख छान्नुहोस्",
+  "All": "सबै",
+  "Saved": "सुरक्षित गरियो",
+  "Show {{number}} more": "थप देखाउनुहोस्: {{number}}",
+  "Key topics": "मुख्य विषय",
+  "Reads": "लेखहरू",
+  "Breathing practices": "सास फेर्ने अभ्यास",
+  "Working with thoughts": "विचारसँग काम",
+  "Feelings and habits": "भावना र बानी",
+  "People and connection": "मान्छे र सम्बन्ध"
 }

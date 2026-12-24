@@ -80,7 +80,9 @@
     "whereToStartBody": "Soma moja, kisha jaribu inachopendekeza mwishoni. Kila makala huchukua dakika chache.",
     "minShort": "Dakika {{count}}",
     "seeAllArea": "Tazama kila kitu katika {{area}}",
-    "nextExercise": "Zoezi"
+    "nextExercise": "Zoezi",
+    "pickedSignupShort": "Kwa ajili yako",
+    "pickedMomentsShort": "Nyakati zako"
   },
   "list": {
     "recommended": "Inayopendekezwa kwako",

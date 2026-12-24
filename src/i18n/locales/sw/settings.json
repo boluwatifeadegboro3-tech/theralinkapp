@@ -159,7 +159,7 @@
     "pronounsCustomPlaceholder": "Au andika yako mwenyewe",
     "preferNotToSay": "Napendelea kutojibu",
     "languagePrefsLabel": "Mapendeleo ya lugha",
-    "languagePrefsHint": "Chagua hadi 2. Thera atayafuata kila wakati. Acha wazi ikiwa hauna mapendeleo.",
+    "languagePrefsHint": "Chagua hadi 2. Thera hutumia zote mbili na kutegemea ile inayofaa unachosema.",
     "options": {
       "plain_language": {
         "label": "Lugha rahisi",
@@ -188,6 +188,10 @@
       "tough_love": {
         "label": "Nina sawa na upendo mgumu",
         "hint": "Thera anaweza kuwa wazi wakati kutaja mfumo kutasaidia zaidi kuliko faraja. Kamwe wakati wa mazungumzo ya usalama."
+      },
+      "gentle": {
+        "label": "Kuwa mpole nami",
+        "hint": "Kwa uchangamfu na subira, hasa siku ngumu."
       }
     },
     "saveFailedTitle": "Kuhifadhi kumeshindwa"

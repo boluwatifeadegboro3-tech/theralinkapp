@@ -167,7 +167,9 @@
     "whereToStartBody": "Lisez un texte, puis essayez ce qu'il propose à la fin. Chaque lecture prend quelques minutes.",
     "minShort": "{{count}} min",
     "seeAllArea": "Tout voir dans {{area}}",
-    "nextExercise": "Exercice"
+    "nextExercise": "Exercice",
+    "pickedSignupShort": "Pour vous",
+    "pickedMomentsShort": "Vos Moments"
   },
   "bookmarkButton": {
     "removedToast": "Retiré des favoris",

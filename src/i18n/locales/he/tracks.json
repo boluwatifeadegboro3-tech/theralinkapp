@@ -80,7 +80,9 @@
     "whereToStartBody": "קראו משהו אחד, ואז נסו את מה שהוא מציע בסוף. כל קריאה אורכת כמה דקות.",
     "minShort": "{{count}} דק'",
     "seeAllArea": "לכל מה שיש ב{{area}}",
-    "nextExercise": "תרגיל"
+    "nextExercise": "תרגיל",
+    "pickedSignupShort": "בשבילך",
+    "pickedMomentsShort": "הרגעים שלך"
   },
   "list": {
     "recommended": "מומלץ עבורכם",

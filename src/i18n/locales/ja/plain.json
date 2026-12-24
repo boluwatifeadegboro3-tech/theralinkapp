@@ -5762,5 +5762,20 @@
   "Pain or illness": "痛みや体調不良",
   "How rested do you feel this morning, in a few words?": "今朝はどのくらい休めた感じがしますか？ 短い言葉で",
   "For example: groggy until about 10, then fine.": "例：10 時ごろまでぼんやり、そのあとは大丈夫。",
-  "Save last night": "昨夜を保存"
+  "Save last night": "昨夜を保存",
+  "Try this now": "今これを試す",
+  "Calming sounds": "心が落ち着く音",
+  "Sound": "音",
+  "All topics": "すべてのテーマ",
+  "{{number}} reads. Not sure where to begin? Start with the first one.": "{{number}} 件の読みもの。どこから始めるか迷ったら、最初の一つから。",
+  "Filter reads": "読みものを絞り込む",
+  "All": "すべて",
+  "Saved": "保存済み",
+  "Show {{number}} more": "あと {{number}} 件を表示",
+  "Key topics": "主なテーマ",
+  "Reads": "読みもの",
+  "Breathing practices": "呼吸の練習",
+  "Working with thoughts": "考えとの付き合い方",
+  "Feelings and habits": "気持ちと習慣",
+  "People and connection": "人とのつながり"
 }
