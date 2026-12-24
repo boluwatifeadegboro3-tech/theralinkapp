@@ -89,7 +89,8 @@ export function emergencyNumberFor(country: string | null | undefined): string |
 const digits = (phone: string | null) => (phone ?? '').replace(/\D/g, '');
 
 /**
- * Stored numbers known to be wrong or replaced, checked 2026-12-23. Applied when
+ * Stored numbers known to be wrong, replaced or missing their hours. Every country
+ * in the list was checked between 2026-12-23 and 2026-12-24. Applied when
  * rows are read, so a person in crisis never sees the old one even if the
  * database has not been updated yet. `null` hides the row.
  */
@@ -141,6 +142,13 @@ const CORRECTIONS: Record<string, Partial<CrisisRow> | null> = {
   'CO:106': { description: 'Free national mental health line, 24 hours a day.' },
   // The number listed answers in French; Dutch speakers have their own line.
   'BE:080032123': { description: 'In French, 24 hours a day. In Dutch, call 1813.' },
+  // Lifeline is not open overnight; 1737 is. https://mentalhealth.org.nz/get-help-support/helplines-support/national-helplines/
+  // https://www.ethniccommunities.govt.nz/resources/disaster-and-emergency-support-hub/mental-health-and-wellbeing-support
+  'NZ:0800543354': { title: 'Need to talk? 1737', description: 'Free call or text to a trained counsellor, 24 hours a day.', phone: '1737', url: 'https://1737.org.nz' },
+  // Office hours only, so say so. https://findahelpline.com/countries/ke
+  'KE:254722178177': { description: 'Suicide prevention and emotional support. Monday to Friday, 9am to 5pm. At other times call 999 or 112.' },
+  // Mental health is option 5. https://www.gob.pe/20715-como-prevenir-el-suicidio
+  'PE:113': { title: 'Línea 113 Salud', description: 'Free health ministry line, 24 hours a day. Call 113, then choose option 5.' },
 };
 
 function siteKey(url: string | null | undefined): string | null {

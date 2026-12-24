@@ -1,3 +1,4 @@
+import { scanForCrisisLanguage } from '@/lib/riskDetection';
 import { motion } from 'framer-motion';
 import { Brain, ChevronRight, PhoneCall, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -35,16 +36,10 @@ const EMOTION_COLORS: Record<string, string> = {
   calm: "bg-primary/10 text-primary",
 };
 
-const CRISIS_KEYWORDS = [
-  'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
-  'hurt myself', 'cutting', 'overdose', 'not want to live', "don't want to live",
-  'want to die', 'harm myself', 'no reason to live',
-];
-
 function isCrisisLevel(reason: string | null): boolean {
   if (!reason) return false;
-  const lower = reason.toLowerCase();
-  return CRISIS_KEYWORDS.some((kw) => lower.includes(kw));
+  // The reason is written about the person ("mentions cutting"), so a few summary words count too.
+  return scanForCrisisLanguage(reason).flagged || /\b(cutting|suicid\w*|not want(ing)? to live)\b/i.test(reason);
 }
 
 interface Props {
