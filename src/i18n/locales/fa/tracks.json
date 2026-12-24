@@ -79,7 +79,8 @@
     "whereToStart": "از کجا شروع کنیم",
     "whereToStartBody": "یکی را بخوانید، سپس آنچه در پایان پیشنهاد می‌دهد را امتحان کنید. هرکدام چند دقیقه طول می‌کشد.",
     "minShort": "{{count}} دقیقه",
-    "seeAllArea": "همه‌چیز درباره {{area}}"
+    "seeAllArea": "همه‌چیز درباره {{area}}",
+    "nextExercise": "تمرین"
   },
   "list": {
     "recommended": "پیشنهادی برای شما",

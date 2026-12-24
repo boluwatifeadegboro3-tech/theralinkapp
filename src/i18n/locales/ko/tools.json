@@ -117,6 +117,11 @@
             "time": "5분",
             "title": "몸 확인 습관 끊기",
             "description": "확인하고, 비교하고, 숨기는 일 줄이기"
+          },
+          "imposter-check": {
+            "title": "가면 증후군 점검",
+            "description": "'나는 가짜'라는 느낌을 사실과 나란히 놓기",
+            "time": "5분"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "그리운 사람에게 쓰는 편지",
             "description": "하지 못한 말 하기. 절대 전송되지 않아요.",
             "time": "10분"
+          },
+          "money-worry-plan": {
+            "title": "돈 걱정 계획",
+            "description": "돈에 대한 두려움을 분명한 다음 한 걸음으로",
+            "time": "6분"
+          },
+          "work-conversation": {
+            "title": "직장에서의 어려운 대화 준비",
+            "description": "상사나 동료에게 할 말을 준비하기",
+            "time": "8분"
+          },
+          "sleep-diary": {
+            "title": "수면 일지",
+            "description": "지난밤을 기록해 실제 패턴 보기",
+            "time": "2분"
           }
         }
       },

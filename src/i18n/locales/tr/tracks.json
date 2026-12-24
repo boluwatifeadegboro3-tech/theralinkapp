@@ -166,7 +166,8 @@
     "whereToStart": "Nereden başlamalı",
     "whereToStartBody": "Birini okuyun, sonra sonunda önerdiğini deneyin. Her biri birkaç dakika sürer.",
     "minShort": "{{count}} dk",
-    "seeAllArea": "{{area}} hakkında her şey"
+    "seeAllArea": "{{area}} hakkında her şey",
+    "nextExercise": "Egzersiz"
   },
   "bookmarkButton": {
     "removedToast": "Favorilerden kaldırıldı",

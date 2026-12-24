@@ -27,7 +27,7 @@ export const TOOLKIT_TOOL_IDS = [
   // emotions
   'breathing', 'grounding', 'tipp', 'urge-surfing', 'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'butterfly-tap', 'park-the-worry', 'one-small-win', 'reach-out',
   // added December 2026
-  'test-a-worry', 'comparison-check', 'kind-to-yourself', 'under-the-anger', 'solve-one-problem', 'three-good-things', 'letter-someone-you-miss', 'ask-for-what-you-need',
+  'test-a-worry', 'comparison-check', 'kind-to-yourself', 'under-the-anger', 'solve-one-problem', 'three-good-things', 'letter-someone-you-miss', 'ask-for-what-you-need', 'imposter-check', 'money-worry-plan', 'work-conversation', 'sleep-diary',
   'needs-you-missed', 'ride-out-a-compulsion', 'adhd-day-setup', 'energy-and-masking', 'drinking-check', 'after-betrayal',
   'know-your-window', 'coming-back-to-now', 'prepare-for-appointment', 'carrying-what-happened',
   'fertility-care-plan', 'before-goodbye', 'grief-and-life', 'after-job-loss',

@@ -7,6 +7,7 @@ import { ArrowRight, Bookmark, Check, BookmarkCheck, BookOpen, ChevronDown, Cloc
 import type { LibraryGuideCategory } from '@/config/libraryGuides';
 import { TopicPicker } from '@/components/layout/TopicPicker';
 import { READ_NEXT_STEPS } from '@/config/readNextSteps';
+import { readExtras, TOOL_SECTION } from '@/config/readExercises';
 import { LIBRARY_LIST, PHRASE_LIST, SUBTOPICS, TOPIC_LIST, WELLBEING_AREAS, type GuideListing } from '@/config/libraryLists';
 import { tookOverBakedGuide } from '@/lib/bakedGuide';
 import { loadAllGuideText, useGuideText, type GuideText } from '@/lib/guideText';
@@ -451,11 +452,13 @@ export default function Library() {
         {(() => {
           const next = READ_NEXT_STEPS[guide.category];
           if (!next || guide.id === 'wellbeing-professional-help') return null;
-          const course = tracks.find((tr) => next.course.test(tr.name));
+          const extras = readExtras(guide.id, guide.category);
+          const course = tracks.find((tr) => tr.name === extras.course) ?? tracks.find((tr) => next.course.test(tr.name));
           const back = encodeURIComponent(`/library/${guide.id}`);
+          const toolTitle = (id: string) => t(`tools:allToolsHub.sections.${TOOL_SECTION[id]}.tools.${id}.title`, { defaultValue: id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) });
           const rows = [
             course && { to: `/tracks?trackId=${course.id}`, kind: t('libraryPage.nextCourse', 'Course'), title: course.name },
-            { to: `/toolkit?section=${next.section}&returnTo=${back}`, kind: t('libraryPage.nextExercises', 'Exercises'), title: t('libraryPage.nextExercisesTitle', 'Exercises for this') },
+            ...extras.exercises.map((id) => ({ to: `/toolkit?tool=${id}&returnTo=${back}`, kind: t('libraryPage.nextExercise', 'Exercise'), title: toolTitle(id) })),
             { to: `/toolkit?view=skills&group=${next.practice}&returnTo=${back}`, kind: t('libraryPage.nextPractice', 'Daily practice'), title: t('libraryPage.nextPracticeTitle', 'A short practice to repeat each day') },
           ].filter((r): r is { to: string; kind: string; title: string } => Boolean(r));
           return (

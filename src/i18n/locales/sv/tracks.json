@@ -79,7 +79,8 @@
     "whereToStart": "Var du kan börja",
     "whereToStartBody": "Läs en och prova sedan det den föreslår i slutet. Varje text tar några minuter.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Allt om {{area}}"
+    "seeAllArea": "Allt om {{area}}",
+    "nextExercise": "Övning"
   },
   "list": {
     "recommended": "Rekommenderat för dig",

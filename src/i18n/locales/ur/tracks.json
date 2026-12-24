@@ -79,7 +79,8 @@
     "whereToStart": "کہاں سے شروع کریں",
     "whereToStartBody": "ایک پڑھیں، پھر آخر میں جو تجویز ہے اسے آزمائیں۔ ہر ایک میں چند منٹ لگتے ہیں۔",
     "minShort": "{{count}} منٹ",
-    "seeAllArea": "{{area}} کے بارے میں سب کچھ"
+    "seeAllArea": "{{area}} کے بارے میں سب کچھ",
+    "nextExercise": "مشق"
   },
   "list": {
     "recommended": "آپ کے لیے تجویز کردہ",

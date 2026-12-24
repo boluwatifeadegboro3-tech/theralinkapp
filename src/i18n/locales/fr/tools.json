@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Sortir de la vérification du corps",
             "description": "Moins vérifier, comparer et cacher"
+          },
+          "imposter-check": {
+            "title": "Bilan imposteur",
+            "description": "Mettre le sentiment d’imposture face aux faits",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Lettre à quelqu'un qui vous manque",
             "description": "Dire ce qui n'a pas été dit. Jamais envoyée.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Plan pour les soucis d’argent",
+            "description": "Transformer l’angoisse d’argent en une étape claire",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Préparer une conversation difficile au travail",
+            "description": "Préparer ce que vous direz à un responsable ou un collègue",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Journal du sommeil",
+            "description": "Noter la nuit dernière pour voir votre vrai rythme",
+            "time": "2 min"
           }
         }
       },

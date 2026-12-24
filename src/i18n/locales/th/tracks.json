@@ -79,7 +79,8 @@
     "whereToStart": "เริ่มตรงไหนดี",
     "whereToStartBody": "อ่านหนึ่งเรื่อง แล้วลองสิ่งที่แนะนำไว้ตอนท้าย แต่ละเรื่องใช้เวลาไม่กี่นาที",
     "minShort": "{{count}} นาที",
-    "seeAllArea": "ทั้งหมดเกี่ยวกับ {{area}}"
+    "seeAllArea": "ทั้งหมดเกี่ยวกับ {{area}}",
+    "nextExercise": "แบบฝึก"
   },
   "list": {
     "recommended": "แนะนำสำหรับคุณ",

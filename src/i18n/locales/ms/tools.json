@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Hentikan tabiat memeriksa badan",
             "description": "Kurang memeriksa, membandingkan dan menyorok"
+          },
+          "imposter-check": {
+            "title": "Semakan rasa penipu",
+            "description": "Letakkan rasa seperti penipu di sebelah fakta",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Surat kepada orang yang anda rindui",
             "description": "Katakan apa yang belum terkata. Tidak pernah dihantar.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Pelan kebimbangan wang",
+            "description": "Jadikan kerisauan wang satu langkah yang jelas",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Rancang perbualan sukar di tempat kerja",
+            "description": "Sediakan apa yang hendak dikatakan kepada pengurus atau rakan sekerja",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Diari tidur",
+            "description": "Catat malam tadi untuk melihat corak sebenar",
+            "time": "2 min"
           }
         }
       },

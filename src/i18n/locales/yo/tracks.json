@@ -79,7 +79,8 @@
     "whereToStart": "Ibi tí a ó ti bẹ̀rẹ̀",
     "whereToStartBody": "Ka ọ̀kan, lẹ́yìn náà gbìyànjú ohun tí ó dábàá ní òpin. Ọ̀kọ̀ọ̀kan máa ń gba ìṣẹ́jú díẹ̀.",
     "minShort": "Ìṣẹ́jú {{count}}",
-    "seeAllArea": "Gbogbo nǹkan nípa {{area}}"
+    "seeAllArea": "Gbogbo nǹkan nípa {{area}}",
+    "nextExercise": "Ìdánrawò"
   },
   "list": {
     "recommended": "Tí A Dámọ̀ràn Fún Ọ",

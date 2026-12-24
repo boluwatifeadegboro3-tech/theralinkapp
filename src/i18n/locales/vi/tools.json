@@ -117,6 +117,11 @@
             "time": "5 phút",
             "title": "Phá vòng kiểm tra cơ thể",
             "description": "Bớt kiểm tra, so sánh và che giấu"
+          },
+          "imposter-check": {
+            "title": "Kiểm tra cảm giác kẻ mạo danh",
+            "description": "Đặt cảm giác mạo danh cạnh sự thật",
+            "time": "5 phút"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Thư gửi người bạn nhớ",
             "description": "Nói điều còn chưa nói. Không bao giờ gửi đi.",
             "time": "10 phút"
+          },
+          "money-worry-plan": {
+            "title": "Kế hoạch cho nỗi lo tiền bạc",
+            "description": "Biến nỗi lo tiền bạc thành một bước rõ ràng",
+            "time": "6 phút"
+          },
+          "work-conversation": {
+            "title": "Chuẩn bị cuộc trò chuyện khó ở nơi làm việc",
+            "description": "Chuẩn bị điều cần nói với quản lý hoặc đồng nghiệp",
+            "time": "8 phút"
+          },
+          "sleep-diary": {
+            "title": "Nhật ký giấc ngủ",
+            "description": "Ghi lại đêm qua để thấy nhịp ngủ thật của bạn",
+            "time": "2 phút"
           }
         }
       },

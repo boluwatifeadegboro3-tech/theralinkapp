@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Bryt kroppskontrollerandet",
             "description": "Mindre kontrollerande, jämförande och döljande"
+          },
+          "imposter-check": {
+            "title": "Bedragarkoll",
+            "description": "Lägg känslan av att vara en bluff bredvid fakta",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Brev till någon du saknar",
             "description": "Säg det som blev osagt. Skickas aldrig.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Plan för pengaoro",
+            "description": "Gör pengaångest till ett tydligt nästa steg",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Planera ett svårt samtal på jobbet",
+            "description": "Förbered vad du ska säga till chefen eller en kollega",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Sömndagbok",
+            "description": "Skriv ner förra natten och se ditt verkliga mönster",
+            "time": "2 min"
           }
         }
       },

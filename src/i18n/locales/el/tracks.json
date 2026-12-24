@@ -79,7 +79,8 @@
     "whereToStart": "Από πού να ξεκινήσετε",
     "whereToStartBody": "Διαβάστε ένα και μετά δοκιμάστε ό,τι προτείνει στο τέλος. Το καθένα παίρνει λίγα λεπτά.",
     "minShort": "{{count}} λεπ.",
-    "seeAllArea": "Όλα για {{area}}"
+    "seeAllArea": "Όλα για {{area}}",
+    "nextExercise": "Άσκηση"
   },
   "list": {
     "recommended": "Προτείνονται για εσάς",

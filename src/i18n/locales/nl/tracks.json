@@ -167,7 +167,8 @@
     "whereToStart": "Waar begin je",
     "whereToStartBody": "Lees er een en probeer dan wat aan het eind wordt voorgesteld. Elk stuk duurt een paar minuten.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Alles over {{area}}"
+    "seeAllArea": "Alles over {{area}}",
+    "nextExercise": "Oefening"
   },
   "bookmarkButton": {
     "removedToast": "Verwijderd uit favorieten",

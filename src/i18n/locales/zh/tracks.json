@@ -166,7 +166,8 @@
     "whereToStart": "从哪里开始",
     "whereToStartBody": "读一篇，然后试试文末的建议。每篇只需几分钟。",
     "minShort": "{{count}} 分钟",
-    "seeAllArea": "关于{{area}}的全部内容"
+    "seeAllArea": "关于{{area}}的全部内容",
+    "nextExercise": "练习"
   },
   "bookmarkButton": {
     "removedToast": "已从收藏中移除",

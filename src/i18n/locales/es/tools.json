@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Romper con las comprobaciones del cuerpo",
             "description": "Menos comprobar, comparar y esconder"
+          },
+          "imposter-check": {
+            "title": "Revisión del síndrome del impostor",
+            "description": "Pon la sensación de fraude junto a los hechos",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Carta a alguien a quien echas de menos",
             "description": "Di lo que quedó sin decir. Nunca se envía.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Plan para preocupaciones de dinero",
+            "description": "Convierte el miedo al dinero en un paso claro",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Prepara una conversación difícil en el trabajo",
+            "description": "Prepara qué decir a tu jefe o a un compañero",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Diario del sueño",
+            "description": "Registra la noche pasada para ver tu patrón real",
+            "time": "2 min"
           }
         }
       },

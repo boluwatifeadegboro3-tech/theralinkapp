@@ -79,7 +79,8 @@
     "whereToStart": "Ebe a ga-amalite",
     "whereToStartBody": "Gụọ otu, wee nwaa ihe ọ tụrụ aro na njedebe. Nke ọ bụla na-ewe nkeji ole na ole.",
     "minShort": "Nkeji {{count}}",
-    "seeAllArea": "Ihe niile gbasara {{area}}"
+    "seeAllArea": "Ihe niile gbasara {{area}}",
+    "nextExercise": "Omume"
   },
   "list": {
     "recommended": "A tụrụ aro maka gị",

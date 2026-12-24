@@ -79,7 +79,8 @@
     "whereToStart": "從哪裡開始",
     "whereToStartBody": "讀一篇，然後試試文末的建議。每篇只需幾分鐘。",
     "minShort": "{{count}} 分鐘",
-    "seeAllArea": "關於{{area}}的所有內容"
+    "seeAllArea": "關於{{area}}的所有內容",
+    "nextExercise": "練習"
   },
   "list": {
     "recommended": "為您推薦",

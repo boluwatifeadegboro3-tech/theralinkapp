@@ -117,6 +117,11 @@
             "time": "5 dk",
             "title": "Beden kontrolünü bırakmak",
             "description": "Daha az kontrol etme, kıyaslama ve saklama"
+          },
+          "imposter-check": {
+            "title": "Sahtekârlık kontrolü",
+            "description": "Sahtekâr hissini gerçeklerin yanına koy",
+            "time": "5 dk"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Özlediğin birine mektup",
             "description": "Söylenmemiş kalanları söyle. Asla gönderilmez.",
             "time": "10 dk"
+          },
+          "money-worry-plan": {
+            "title": "Para kaygısı planı",
+            "description": "Para korkusunu tek bir net adıma dönüştür",
+            "time": "6 dk"
+          },
+          "work-conversation": {
+            "title": "İşte zor bir konuşmaya hazırlan",
+            "description": "Yöneticine veya iş arkadaşına ne diyeceğini hazırla",
+            "time": "8 dk"
+          },
+          "sleep-diary": {
+            "title": "Uyku günlüğü",
+            "description": "Gerçek düzenini görmek için dün geceyi kaydet",
+            "time": "2 dk"
           }
         }
       },

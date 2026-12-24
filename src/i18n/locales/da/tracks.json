@@ -79,7 +79,8 @@
     "whereToStart": "Hvor du kan starte",
     "whereToStartBody": "Læs én, og prøv så det, den foreslår til sidst. Hver tager et par minutter.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Alt om {{area}}"
+    "seeAllArea": "Alt om {{area}}",
+    "nextExercise": "Øvelse"
   },
   "list": {
     "recommended": "Anbefalet til dig",

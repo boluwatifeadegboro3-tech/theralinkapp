@@ -79,7 +79,8 @@
     "whereToStart": "מאיפה להתחיל",
     "whereToStartBody": "קראו אחד ואז נסו את מה שהוא מציע בסוף. כל אחד לוקח כמה דקות.",
     "minShort": "{{count}} דק׳",
-    "seeAllArea": "הכול על {{area}}"
+    "seeAllArea": "הכול על {{area}}",
+    "nextExercise": "תרגיל"
   },
   "list": {
     "recommended": "מומלץ עבורכם",

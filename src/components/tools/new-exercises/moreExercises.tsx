@@ -217,3 +217,116 @@ export function ThreeGoodThings() {
     />
   );
 }
+
+/** Money worry: turn a cloud of dread into one known number and one next step (problem-solving therapy). */
+export function MoneyWorryPlan() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'money_worry_plan',
+        title: 'Money worry plan',
+        summary: 'Look at one money worry clearly, separate what you know from what you fear, and choose one step you can take this week.',
+        howTo: [
+          'Pick the one money worry that takes up most of your head right now.',
+          'Write down what you actually know, including any numbers, even rough ones.',
+          'Notice what your mind is predicting will happen.',
+          'Choose one small, specific step and when you will take it.',
+        ],
+        fields: [
+          { id: 'worry', label: 'The money worry taking up most space', hint: 'For example: I am behind on my energy bill and I do not know how far.' },
+          { id: 'kind', label: 'What kind of worry is it?', options: ['A bill or debt', 'Not enough coming in', 'An unexpected cost', 'Supporting someone else', 'Spending I feel bad about', 'Not knowing where I stand'] },
+          { id: 'known', label: 'What do you actually know? Put in any numbers you have', hint: 'For example: last bill was £186, due on the 28th. I have £90 until payday.' },
+          { id: 'fear', label: 'What is your mind telling you will happen?', hint: 'For example: they will cut me off and I will never catch up.' },
+          { id: 'step', label: 'One step you could take', options: ['Check the exact amount owed', 'Call or message the company about a payment plan', 'Speak to a free debt advice service', 'List what comes in and goes out this month', 'Tell someone I trust', 'Pause one regular cost'] },
+          { id: 'when', label: 'When will you do it?', hint: 'A day and a time. For example: Tuesday at 10, before work.' },
+          { id: 'after', label: 'How did it feel once you had done it? (fill in afterwards)', hint: 'Many people find the worry shrinks once the real number is known.' },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Imposter feelings: weigh the feeling against the evidence and name what you bring (CBT evidence log). */
+export function ImposterCheck() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'imposter_check',
+        title: 'Imposter check',
+        summary: 'When you feel like a fraud, put the feeling next to the facts and name what you actually bring.',
+        howTo: [
+          'Name the moment the imposter feeling showed up.',
+          'Write the story it tells you, word for word.',
+          'List the evidence: how you got here and what you have done.',
+          'Write a fairer sentence you can take into the next moment.',
+        ],
+        fields: [
+          { id: 'moment', label: 'When did the feeling show up?', hint: 'For example: before presenting to the senior team.' },
+          { id: 'story', label: 'What does it say about you?', options: ['I got lucky', 'They will find out I do not know enough', 'Everyone else is more capable', 'I only got here because someone was kind', 'One mistake will prove it'] },
+          { id: 'evidence', label: 'How did you actually get here?', hint: 'Training, experience, work you finished, people who chose you. For example: I was picked from twelve applicants and passed probation.' },
+          { id: 'praise', label: 'Feedback or results you tend to brush off', hint: 'For example: my manager said the report was the clearest she had read.' },
+          { id: 'learning', label: 'What are you still learning, and is that normal for this stage?', hint: 'For example: I am new to budgeting meetings. Most people take a year to feel at home in them.' },
+          { id: 'fairer', label: 'A fairer sentence to carry with you', hint: 'For example: I am new to this and still learning, and I was chosen for good reasons.' },
+        ],
+        saveLabel: 'Save my check',
+      }}
+    />
+  );
+}
+
+/** A hard conversation at work: plan what to say, what to ask for and how to stay steady (assertiveness, DEAR MAN). */
+export function WorkConversation() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'work_conversation',
+        title: 'Plan a hard conversation at work',
+        summary: 'Prepare for a difficult talk with a manager or colleague: the facts, what you need, and how you will stay steady.',
+        howTo: [
+          'Write the situation as facts someone else could agree with.',
+          'Name how it is affecting you and your work.',
+          'Decide what you are asking for, as one clear request.',
+          'Plan an opening line and what you will do if it goes badly.',
+        ],
+        fields: [
+          { id: 'who', label: 'Who is the conversation with?', options: ['My manager', 'A colleague', 'Someone I manage', 'HR', 'A client'] },
+          { id: 'facts', label: 'What is happening, in facts only?', hint: 'For example: three times this month I have been given work at 5pm that is due the next morning.' },
+          { id: 'impact', label: 'How is it affecting you or your work?', hint: 'For example: I am working late most nights and making more mistakes.' },
+          { id: 'ask', label: 'What are you asking for?', hint: 'One clear request. For example: work that is due next day to reach me before 2pm.' },
+          { id: 'opening', label: 'Your opening line', hint: 'For example: Can I talk to you about how urgent work reaches me? I want to keep doing it well.' },
+          { id: 'steady', label: 'If it goes badly, what will you do?', options: ['Ask for time to think and come back', 'Repeat my request calmly once', 'Write a short follow-up email', 'Speak to HR or a union rep', 'Talk it over with someone I trust'] },
+        ],
+        saveLabel: 'Save my plan',
+      }}
+    />
+  );
+}
+
+/** Sleep diary: a week of simple records that show the real pattern (CBT for insomnia). */
+export function SleepDiary() {
+  return (
+    <GuidedWorksheet
+      config={{
+        toolType: 'sleep_diary',
+        title: 'Sleep diary',
+        summary: 'Record last night in a minute. After a week, the pattern is clearer than it feels at 3am.',
+        howTo: [
+          'Fill it in each morning, within an hour of getting up.',
+          'Rough times are fine. Do not check the clock in the night to get them right.',
+          'Note anything that might have played a part.',
+          'After seven entries, look back for patterns.',
+        ],
+        fields: [
+          { id: 'bed', label: 'When did you get into bed, and when did you try to sleep?', hint: 'For example: in bed 10:45, lights off 11:30.' },
+          { id: 'asleep', label: 'Roughly how long did it take to fall asleep?', options: ['Under 15 minutes', '15 to 30 minutes', '30 to 60 minutes', 'Over an hour', 'I do not know'] },
+          { id: 'woke', label: 'How many times did you wake, and for how long?', hint: 'For example: twice, once for about 40 minutes around 3.' },
+          { id: 'up', label: 'When did you wake for the day, and when did you get up?', hint: 'For example: woke 6:20, got up 7:00.' },
+          { id: 'factors', label: 'Anything that may have played a part?', options: ['Caffeine after midday', 'Alcohol', 'A nap', 'Screens in bed', 'Worry or stress', 'Late meal', 'Exercise late', 'Pain or illness'] },
+          { id: 'feel', label: 'How rested do you feel this morning, in a few words?', hint: 'For example: groggy until about 10, then fine.' },
+        ],
+        saveLabel: 'Save last night',
+      }}
+    />
+  );
+}

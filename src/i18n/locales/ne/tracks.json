@@ -79,7 +79,8 @@
     "whereToStart": "कहाँबाट सुरु गर्ने",
     "whereToStartBody": "एउटा पढ्नुहोस्, अनि अन्त्यमा सुझाएको कुरा प्रयास गर्नुहोस्। हरेकमा केही मिनेट लाग्छ।",
     "minShort": "{{count}} मिनेट",
-    "seeAllArea": "{{area}} बारे सबै"
+    "seeAllArea": "{{area}} बारे सबै",
+    "nextExercise": "अभ्यास"
   },
   "list": {
     "recommended": "तपाईंका लागि सिफारिस गरिएका",

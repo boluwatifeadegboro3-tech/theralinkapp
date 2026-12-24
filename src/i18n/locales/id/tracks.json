@@ -79,7 +79,8 @@
     "whereToStart": "Mulai dari mana",
     "whereToStartBody": "Baca satu, lalu coba yang disarankan di akhir. Setiap bacaan hanya beberapa menit.",
     "minShort": "{{count}} mnt",
-    "seeAllArea": "Semua tentang {{area}}"
+    "seeAllArea": "Semua tentang {{area}}",
+    "nextExercise": "Latihan"
   },
   "list": {
     "recommended": "Direkomendasikan untuk Anda",

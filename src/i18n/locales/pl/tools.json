@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Mniej sprawdzania ciała",
             "description": "Mniej sprawdzania, porównywania i ukrywania"
+          },
+          "imposter-check": {
+            "title": "Sprawdzian syndromu oszusta",
+            "description": "Zestaw poczucie bycia oszustem z faktami",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "List do kogoś, za kim tęsknisz",
             "description": "Powiedz to, co zostało niewypowiedziane. Nigdy nie zostanie wysłany.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Plan na troski o pieniądze",
+            "description": "Zamień lęk o pieniądze w jeden jasny krok",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Zaplanuj trudną rozmowę w pracy",
+            "description": "Przygotuj, co powiesz przełożonemu lub koledze",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Dziennik snu",
+            "description": "Zapisz ostatnią noc, by zobaczyć swój prawdziwy wzorzec",
+            "time": "2 min"
           }
         }
       },

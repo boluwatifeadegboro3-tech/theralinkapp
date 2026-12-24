@@ -166,7 +166,8 @@
     "whereToStart": "З чого почати",
     "whereToStartBody": "Прочитайте один текст, а потім спробуйте те, що він пропонує наприкінці. Кожен займає кілька хвилин.",
     "minShort": "{{count}} хв",
-    "seeAllArea": "Усе про «{{area}}»"
+    "seeAllArea": "Усе про «{{area}}»",
+    "nextExercise": "Вправа"
   },
   "bookmarkButton": {
     "removedToast": "Видалено з улюблених",

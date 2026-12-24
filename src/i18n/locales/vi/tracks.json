@@ -166,7 +166,8 @@
     "whereToStart": "Bắt đầu từ đâu",
     "whereToStartBody": "Đọc một bài, rồi thử điều bài gợi ý ở cuối. Mỗi bài chỉ mất vài phút.",
     "minShort": "{{count}} phút",
-    "seeAllArea": "Tất cả về {{area}}"
+    "seeAllArea": "Tất cả về {{area}}",
+    "nextExercise": "Bài tập"
   },
   "bookmarkButton": {
     "removedToast": "Đã xóa khỏi mục yêu thích",

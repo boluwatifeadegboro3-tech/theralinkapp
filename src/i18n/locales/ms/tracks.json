@@ -79,7 +79,8 @@
     "whereToStart": "Mula di mana",
     "whereToStartBody": "Baca satu, kemudian cuba apa yang dicadangkan di akhir. Setiap bacaan hanya beberapa minit.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Semua tentang {{area}}"
+    "seeAllArea": "Semua tentang {{area}}",
+    "nextExercise": "Latihan"
   },
   "list": {
     "recommended": "Disyorkan untuk anda",

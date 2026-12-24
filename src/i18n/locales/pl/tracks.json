@@ -166,7 +166,8 @@
     "whereToStart": "Od czego zacząć",
     "whereToStartBody": "Przeczytaj jeden tekst, a potem wypróbuj to, co proponuje na końcu. Każdy zajmuje kilka minut.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Wszystko o: {{area}}"
+    "seeAllArea": "Wszystko o: {{area}}",
+    "nextExercise": "Ćwiczenie"
   },
   "bookmarkButton": {
     "removedToast": "Usunięto z ulubionych",

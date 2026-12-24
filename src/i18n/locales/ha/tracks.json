@@ -79,7 +79,8 @@
     "whereToStart": "Inda za a fara",
     "whereToStartBody": "Karanta ɗaya, sannan ka gwada abin da ya ba da shawara a ƙarshe. Kowanne yana ɗaukar ’yan mintuna.",
     "minShort": "Mintuna {{count}}",
-    "seeAllArea": "Komai game da {{area}}"
+    "seeAllArea": "Komai game da {{area}}",
+    "nextExercise": "Atisaye"
   },
   "list": {
     "recommended": "An shawarta dakai",
