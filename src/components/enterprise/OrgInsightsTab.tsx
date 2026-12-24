@@ -1,3 +1,5 @@
+import { enGB } from 'date-fns/locale';
+import { pdfInOwnLanguage, pdfT } from '@/lib/pdfWords';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Copy, Download, Lock, UserPlus } from 'lucide-react';
@@ -139,6 +141,8 @@ export function OrgInsightsTab({ organizationId, organizationName, isAdmin, anal
     : null;
 
   const downloadReport = async () => {
+    const words = pdfT(t);
+    const printedDates = pdfInOwnLanguage() ? undefined : { locale: enGB };
     const { default: jsPDF } = await import('jspdf');
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
     let y = 20;
@@ -146,30 +150,30 @@ export function OrgInsightsTab({ organizationId, organizationName, isAdmin, anal
       doc.setFontSize(size); doc.setFont('helvetica', bold ? 'bold' : 'normal');
       (doc.splitTextToSize(text, 170) as string[]).forEach((l) => { doc.text(l, 20, y); y += size * 0.5 + 2; });
     };
-    line(`${organizationName}: ${t('orgInsights.reportTitle', 'Theralink insights')}`, 16, true);
-    line(format(new Date(), 'd MMMM yyyy'), 10);
+    line(`${organizationName}: ${words('orgInsights.reportTitle', 'Theralink insights')}`, 16, true);
+    line(format(new Date(), 'd MMMM yyyy', printedDates), 10);
     y += 4;
-    line(`${t('orgInsights.activeThisWeek', 'Active this week')}: ${activeNow} / ${total} (${activePct}%)`);
-    line(`${t('orgInsights.checkInsThisWeek', 'Check-ins this week')}: ${thisWeek?.check_ins ?? 0}`);
-    line(`${t('orgInsights.practicesThisWeek', 'Practices finished')}: ${thisWeek?.tools_completed ?? 0}`);
-    line(`${t('orgInsights.lessonsThisWeek', 'Lessons finished')}: ${analytics?.modulesCompletedThisWeek ?? 0}`);
+    line(`${words('orgInsights.activeThisWeek', 'Active this week')}: ${activeNow} / ${total} (${activePct}%)`);
+    line(`${words('orgInsights.checkInsThisWeek', 'Check-ins this week')}: ${thisWeek?.check_ins ?? 0}`);
+    line(`${words('orgInsights.practicesThisWeek', 'Practices finished')}: ${thisWeek?.tools_completed ?? 0}`);
+    line(`${words('orgInsights.lessonsThisWeek', 'Lessons finished')}: ${analytics?.modulesCompletedThisWeek ?? 0}`);
     y += 4;
-    line(t('orgInsights.weeksTitle', 'People using Theralink each week'), 12, true);
-    rows.forEach((r) => line(`${format(new Date(r.week_start), 'd MMM')}: ${r.active_members} ${t('orgInsights.active', 'active')}, ${r.check_ins} ${t('orgInsights.checkIns', 'check-ins')}`));
+    line(words('orgInsights.weeksTitle', 'People using Theralink each week'), 12, true);
+    rows.forEach((r) => line(`${format(new Date(r.week_start), 'd MMM', printedDates)}: ${r.active_members} ${words('orgInsights.active', 'active')}, ${r.check_ins} ${words('orgInsights.checkIns', 'check-ins')}`));
     if (teams.length) {
       y += 4;
-      line(t('orgInsights.byTeam', 'By team'), 12, true);
-      teams.forEach((tm) => line(`${tm.name}: ${tm.active === null ? t('orgInsights.teamTooSmall', 'Too small to show (under 5 people)') : `${pct((tm.active / Math.max(1, tm.members)) * 100)} ${t('orgInsights.activeShort', 'active')}`}`));
+      line(words('orgInsights.byTeam', 'By team'), 12, true);
+      teams.forEach((tm) => line(`${tm.name}: ${tm.active === null ? words('orgInsights.teamTooSmall', 'Too small to show (under 5 people)') : `${pct((tm.active / Math.max(1, tm.members)) * 100)} ${words('orgInsights.activeShort', 'active')}`}`));
     }
     y += 4;
-    line(t('orgInsights.wellbeingLabel', 'Wellbeing'), 12, true);
+    line(words('orgInsights.wellbeingLabel', 'Wellbeing'), 12, true);
     if (enoughForWellbeing && dist) {
-      line(`${t('orgInsights.good', 'Doing well')} ${pct(dist.good)} · ${t('orgInsights.moderate', 'Getting by')} ${pct(dist.moderate)} · ${t('orgInsights.low', 'Struggling')} ${pct(dist.low)}`);
+      line(`${words('orgInsights.good', 'Doing well')} ${pct(dist.good)} · ${words('orgInsights.moderate', 'Getting by')} ${pct(dist.moderate)} · ${words('orgInsights.low', 'Struggling')} ${pct(dist.low)}`);
     } else {
-      line(t('orgInsights.notEnough', 'Not shown: fewer than 5 people took part, so no one could be singled out.'));
+      line(words('orgInsights.notEnough', 'Not shown: fewer than 5 people took part, so no one could be singled out.'));
     }
     y += 6;
-    line(t('orgInsights.privacy', 'Only totals are shown. No one’s own answers are ever visible.'), 9);
+    line(words('orgInsights.privacy', 'Only totals are shown. No one’s own answers are ever visible.'), 9);
     doc.save(`theralink-insights-${format(new Date(), 'yyyy-MM-dd')}.pdf`);
   };
 

@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useEffect } from 'react';
+import { useSay } from '@/i18n/plain';
 
 const LAST_REVIEWED = 'May 12, 2026';
 const ICO_NUMBER = import.meta.env.VITE_ICO_REGISTRATION_NUMBER as string | undefined;
@@ -43,6 +44,7 @@ const Section = ({
 );
 
 export default function SecurityPrivacy() {
+  const say = useSay();
   const { t } = useTranslation('legal');
 
   usePageMeta({

@@ -3295,11 +3295,11 @@
     "lengthLabel": "Längd",
     "minutes": "minuter",
     "customLength": "{{n}} minuter",
-    "noteFor": "Anteckning till {{name}}",
+    "noteFor": "Meddelande till {{name}}",
     "optional": "valfritt",
     "notePlaceholder": "Något att ta med eller fundera på innan",
-    "paySummary": "{{name}} betalar ditt arvode på {{fee}} för att bekräfta. Videolänken visas under sessioner hos er båda.",
-    "bookSummary": "Videolänken visas under sessioner hos er båda. Ingen app behövs.",
+    "paySummary": "{{name}} betalar ditt arvode på {{fee}} för att bekräfta. Videolänken visas under Sessioner hos er båda.",
+    "bookSummary": "Videolänken visas under Sessioner hos er båda. Ingen app behövs.",
     "sendTo": "Skicka till {{name}}",
     "bookBtn": "Boka session",
     "chooseDay": "Välj en dag"
@@ -3669,20 +3669,20 @@
     "turnOff": "Stäng av"
   },
   "guideBrief": {
-    "checkInsFailed": "Vi kunde inte hämta deras incheckningar. Försök igen senare.",
-    "noCheckIns": "Inga incheckningar delade de senaste veckorna.",
-    "noWords": "Incheckning utan anteckning",
-    "sharingPending": "{{name}} har inte valt vad som delas med dig än, så det finns lite att gå på.",
+    "checkInsFailed": "Det gick inte att ladda incheckningarna. Försök igen senare.",
+    "noCheckIns": "Inga incheckningar har delats de senaste veckorna.",
+    "noWords": "Checkade in utan anteckning",
+    "sharingPending": "{{name}} har inte valt vad som ska delas med dig än, så det finns inte mycket att gå på.",
     "since": "Sedan förra sessionen",
-    "nothingSince": "Inget delat sedan ni sågs senast.",
-    "points": "Saker att prata om",
+    "nothingSince": "Inget har delats sedan ni sågs senast.",
+    "points": "Att prata om",
     "youCouldAsk": "Du kan fråga",
     "fromLast": "Från förra sessionen",
     "helped": "Vad som hjälpte den här veckan",
-    "checkIns": "Deras incheckningar",
-    "checkInsHint": "Öppna en för att läsa hela samtalet.",
+    "checkIns": "Klientens incheckningar",
+    "checkInsHint": "Öppna någon av dem för att läsa hela samtalet.",
     "changed": "Vad som har förändrats",
-    "recordOnly": "Skrivet direkt utifrån det {{name}} valde att dela och dina anteckningar.",
-    "footer": "Sammanställt av Thera utifrån det {{name}} valde att dela och dina anteckningar. Pröva det mot ditt eget omdöme."
+    "recordOnly": "Skrivet direkt utifrån det {{name}} har valt att dela och dina anteckningar.",
+    "footer": "Sammanställt av Thera utifrån det {{name}} har valt att dela och dina anteckningar. Stäm av mot din egen bedömning."
   }
 }

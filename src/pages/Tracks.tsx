@@ -29,6 +29,7 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { createProgrammePositionSaver, programmeLessonIndex } from '@/lib/programmePosition';
 import { ProgrammeList } from '@/components/tracks/ProgrammeList';
 import { LoadFailed } from '@/components/common/LoadFailed';
+import { useSay } from '@/i18n/plain';
 
 // Get the start of the current week (Monday)
 const getWeekStart = () => {
@@ -41,6 +42,7 @@ const getWeekStart = () => {
 };
 
 export default function Tracks() {
+  const say = useSay();
   const { t } = useTranslation('tracks');
   usePageMeta(PAGE_META.tracks);
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -291,14 +293,14 @@ export default function Tracks() {
     setViewState('module-view');
     if (user) {
       await positionSaver.current({ userId: user.id, trackId: module.track_id, moduleId: module.id, lessonIndex })
-        .catch(() => toast({ title: 'Your place could not be saved', description: 'Check your connection before leaving this lesson.', variant: 'destructive' }));
+        .catch(() => toast({ title: say('Your place could not be saved'), description: say('Check your connection before leaving this lesson.'), variant: 'destructive' }));
     }
   };
 
   const saveLessonIndex = useCallback((index: number) => {
     if (!user || !selectedModule) return;
     void positionSaver.current({ userId: user.id, trackId: selectedModule.track_id, moduleId: selectedModule.id, lessonIndex: index })
-      .catch(() => toast({ title: 'Your place could not be saved', description: 'Check your connection before leaving this lesson.', variant: 'destructive' }));
+      .catch(() => toast({ title: say('Your place could not be saved'), description: say('Check your connection before leaving this lesson.'), variant: 'destructive' }));
     setStarted((prev) => prev.map((r) => r.track_id === selectedModule.track_id ? { ...r, last_module_id: selectedModule.id, last_lesson_index: index } : r));
   }, [user, selectedModule]);
 

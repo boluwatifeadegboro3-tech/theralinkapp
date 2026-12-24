@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { cn } from '@/lib/utils';
 import type { Skill } from '@/hooks/useSkillPractice';
 import { GuidedSteps } from './GuidedSteps';
+import { useSay } from '@/i18n/plain';
 
 interface SkillPracticeModalProps {
   skill: Skill | null;
@@ -32,6 +34,8 @@ export function SkillPracticeModal({
   onComplete,
   image,
 }: SkillPracticeModalProps) {
+  const { read } = useReading();
+  const say = useSay();
   const { t } = useTranslation('skills');
   const [step, setStep] = useState<Step>('intro');
   const [isTimerRunning, setIsTimerRunning] = useState(false);
@@ -115,7 +119,7 @@ export function SkillPracticeModal({
     return null;
   }
 
-  const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean);
+  const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean).map((line) => read(line));
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -129,9 +133,9 @@ export function SkillPracticeModal({
         <DialogHeader className="pr-8 text-left">
           <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-sage">{t('practice.kicker', { count: skill.duration_minutes, defaultValue: 'Daily practice · about {{count}} min' })}</p>
           <DialogTitle className="break-words font-display text-[24px] font-medium leading-tight">
-            {skill.name}
+            {read(skill.name)}
           </DialogTitle>
-          <DialogDescription className="sr-only">{skill.description}</DialogDescription>
+          <DialogDescription className="sr-only">{read(skill.description)}</DialogDescription>
         </DialogHeader>
 
         <AnimatePresence mode="wait">
@@ -143,7 +147,7 @@ export function SkillPracticeModal({
               exit={{ opacity: 0, y: -10 }}
               className="mt-3 space-y-5"
             >
-              {skill.description && <p className="text-[15px] leading-relaxed text-foreground/85">{skill.description}</p>}
+              {skill.description && <p className="text-[15px] leading-relaxed text-foreground/85">{read(skill.description)}</p>}
               <ol className="rounded-[20px] border border-card-border bg-card px-4 py-1">
                 {instructionSteps.map((s, i) => (
                   <li key={i} className="flex gap-3 border-t border-border/50 py-3 text-[14.5px] leading-relaxed first:border-t-0">

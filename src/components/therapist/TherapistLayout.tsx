@@ -9,6 +9,7 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
 import { TherapistBottomNav } from './TherapistBottomNav';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
+import { useSay } from '@/i18n/plain';
 
 const OWN_HEADER_VIEWS: TherapistView[] = ['dashboard', 'messages', 'requests', 'sessions', 'notifications', 'clients', 'tasks', 'saved', 'insights', 'analytics', 'settings', 'workspace', 'profile', 'admin'];
 
@@ -27,6 +28,7 @@ interface TherapistLayoutProps {
  *     handles navigation (unchanged behaviour).
  */
 export function TherapistLayout({ activeView, onViewChange, children }: TherapistLayoutProps) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const mainRef = useRef<HTMLElement | null>(null);
   const { profile } = useAuth();
@@ -58,7 +60,7 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
               <h1 className="font-display text-[30px] leading-tight tracking-tight text-foreground sm:text-[38px]">
                 {activeView === 'dashboard'
                   ? (fullName ? `${greeting}, ${fullName}` : greeting)
-                  : activeView === 'admin' ? 'Billing & superbills' : t(`therapistSidebar.items.${activeView}`)}
+                  : activeView === 'admin' ? say('Billing & superbills') : t(`therapistSidebar.items.${activeView}`)}
               </h1>
             </div>
             <Link

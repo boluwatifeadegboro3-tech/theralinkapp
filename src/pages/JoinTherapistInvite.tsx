@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { useSay, inEnglish, type Say } from '@/i18n/plain';
 
 /**
  * `/join-therapist?invite=<token>` — the therapist side of a client-initiated
@@ -25,8 +26,9 @@ export function inviteAcceptError(
   requestFailed: boolean,
   invitedEmail?: string | null,
   signedInEmail?: string | null,
+  say: Say = inEnglish,
 ): { key?: string; text: string; wrongAccount: boolean } {
-  const invited = invitedEmail || 'the address this invitation was sent to';
+  const invited = invitedEmail || say('the address this invitation was sent to');
   const current = signedInEmail ? ` (${signedInEmail})` : '';
   switch (code) {
     case 'awaiting_approval':
@@ -35,21 +37,21 @@ export function inviteAcceptError(
     case 'not_found':
       return { key: 'joinTherapistInvitePage.errorNotFound', text: '', wrongAccount: false };
     case 'own_invite':
-      return { text: `You are signed in as the client who sent this invitation${current}. It has to be accepted from the therapist's own account, using ${invited}.`, wrongAccount: true };
+      return { text: say("You are signed in as the client who sent this invitation{{current}}. It has to be accepted from the therapist's own account, using {{invited}}.", { current, invited }), wrongAccount: true };
     case 'invited_email_required':
-      return { text: `This invitation was sent to ${invited}, but you are signed in with a different address${current}. Sign in or create your account with ${invited}, and confirm that email, to connect.`, wrongAccount: true };
+      return { text: say('This invitation was sent to {{invited}}, but you are signed in with a different address{{current}}. Sign in or create your account with {{invited}}, and confirm that email, to connect.', { invited, current }), wrongAccount: true };
     case 'agreement_required':
-      return { text: 'Your client needs to sign a sharing agreement and send a new invitation before you can connect.', wrongAccount: false };
+      return { text: say('Your client needs to sign a sharing agreement and send a new invitation before you can connect.'), wrongAccount: false };
     case 'accepted':
-      return { text: 'This invitation has already been accepted from another account.', wrongAccount: false };
+      return { text: say('This invitation has already been accepted from another account.'), wrongAccount: false };
     case 'client_limit_reached':
-      return { text: 'Your client list is full, so this client cannot be connected yet. The invitation stays open, and we have added a notice to your notifications. Open it again as soon as there is room on your list.', wrongAccount: false };
+      return { text: say('Your client list is full, so this client cannot be connected yet. The invitation stays open, and we have added a notice to your notifications. Open it again as soon as there is room on your list.'), wrongAccount: false };
     case 'cancelled':
     case 'declined':
     case 'expired':
       return { key: 'joinTherapistInvitePage.errorGeneric', text: '', wrongAccount: false };
     default:
-      return { text: requestFailed || !code ? 'We could not connect you just now. Your invitation is still open, so please try again in a moment.' : 'We could not connect you. Please ask your client to send the invitation again.', wrongAccount: false };
+      return { text: requestFailed || !code ? say('We could not connect you just now. Your invitation is still open, so please try again in a moment.') : say('We could not connect you. Please ask your client to send the invitation again.'), wrongAccount: false };
   }
 }
 
@@ -63,6 +65,7 @@ interface InviteInfo {
 }
 
 export default function JoinTherapistInvite() {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const [params] = useSearchParams();
   const token = params.get('invite') || params.get('token') || '';
@@ -110,7 +113,7 @@ export default function JoinTherapistInvite() {
     setAccepting(false);
 
     if (rpcError || !res.ok) {
-      const message = inviteAcceptError(res.error, !!rpcError, info?.therapist_email, user?.email);
+      const message = inviteAcceptError(res.error, !!rpcError, info?.therapist_email, user?.email, say);
       setWrongAccount(message.wrongAccount);
       setError(message.key ? t(message.key) : message.text);
       return;
@@ -186,7 +189,7 @@ export default function JoinTherapistInvite() {
               <div className="space-y-2">
                 {error && <p role="alert" className="rounded-xl bg-muted/60 p-3 text-sm leading-relaxed text-foreground">{error}</p>}
                 {wrongAccount ? (
-                  <Button className="w-full" onClick={switchAccount}>Use a different account</Button>
+                  <Button className="w-full" onClick={switchAccount}>{say('Use a different account')}</Button>
                 ) : (
                   <Button className="w-full" onClick={accept} disabled={accepting}>
                     {accepting ? <BrandLoader /> : t('joinTherapistInvitePage.acceptAndConnect')}

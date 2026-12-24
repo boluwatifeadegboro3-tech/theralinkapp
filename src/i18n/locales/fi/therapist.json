@@ -786,7 +786,7 @@
       "payments": "Maksut",
       "payShort": "Maksu",
       "brief": "Ennen istuntoa",
-      "briefShort": "Tiivistelmä"
+      "briefShort": "Kooste"
     },
     "goals": {
       "title": "Hoitotavoitteet",
@@ -3242,7 +3242,7 @@
   "currencyOptions": {
     "GBP": "GBP, {{symbol}} Englannin punta",
     "USD": "USD, {{symbol}} Yhdysvaltain dollari",
-    "EUR": "EUR, {{symbol}} Euro",
+    "EUR": "EUR, {{symbol}} euro",
     "CAD": "CAD, {{symbol}} Kanadan dollari",
     "AUD": "AUD, {{symbol}} Australian dollari",
     "CHF": "CHF, {{symbol}} Sveitsin frangi",
@@ -3295,11 +3295,11 @@
     "lengthLabel": "Kesto",
     "minutes": "minuuttia",
     "customLength": "{{n}} minuuttia",
-    "noteFor": "Viesti: {{name}}",
+    "noteFor": "Viesti, saaja: {{name}}",
     "optional": "valinnainen",
-    "notePlaceholder": "Jotain tuotavaa tai mietittävää etukäteen",
-    "paySummary": "{{name}} maksaa {{fee}} palkkiosi vahvistaakseen. Videolinkki näkyy molempien istunnoissa.",
-    "bookSummary": "Videolinkki näkyy molempien istunnoissa. Sovellusta ei tarvita.",
+    "notePlaceholder": "Jotain mukaan otettavaa tai etukäteen mietittävää",
+    "paySummary": "{{name}} vahvistaa ajan maksamalla palkkiosi {{fee}}. Videolinkki näkyy teidän molempien istunnoissa.",
+    "bookSummary": "Videolinkki näkyy teidän molempien istunnoissa. Sovellusta ei tarvita.",
     "sendTo": "Lähetä: {{name}}",
     "bookBtn": "Varaa istunto",
     "chooseDay": "Valitse päivä"
@@ -3669,20 +3669,20 @@
     "turnOff": "Poista käytöstä"
   },
   "guideBrief": {
-    "checkInsFailed": "Kirjauksia ei voitu ladata. Yritä myöhemmin uudelleen.",
-    "noCheckIns": "Viime viikkoina ei ole jaettu kirjauksia.",
-    "noWords": "Kirjaus ilman muistiinpanoa",
-    "sharingPending": "{{name}} ei ole vielä valinnut, mitä jakaa kanssasi, joten tietoa on vähän.",
-    "since": "Edellisen istunnon jälkeen",
-    "nothingSince": "Mitään ei ole jaettu viime tapaamisen jälkeen.",
-    "points": "Puheenaiheita",
+    "checkInsFailed": "Asiakkaan tilannekatsauksia ei voitu ladata. Yritä myöhemmin uudelleen.",
+    "noCheckIns": "Viime viikkoina ei ole jaettu tilannekatsauksia.",
+    "noWords": "Tilannekatsaus ilman muistiinpanoa",
+    "sharingPending": "{{name}} ei ole vielä valinnut, mitä jakaa kanssasi, joten tietoa on vain vähän.",
+    "since": "Viime istunnon jälkeen",
+    "nothingSince": "Mitään ei ole jaettu viime tapaamisenne jälkeen.",
+    "points": "Keskustelunaiheita",
     "youCouldAsk": "Voisit kysyä",
-    "fromLast": "Edellisestä istunnosta",
+    "fromLast": "Viime istunnosta",
     "helped": "Mikä auttoi tällä viikolla",
-    "checkIns": "Kirjaukset",
-    "checkInsHint": "Avaa mikä tahansa lukeaksesi koko keskustelun.",
+    "checkIns": "Asiakkaan tilannekatsaukset",
+    "checkInsHint": "Avaa mikä tahansa, niin voit lukea koko keskustelun.",
     "changed": "Mikä on muuttunut",
-    "recordOnly": "Kirjoitettu suoraan siitä, mitä {{name}} päätti jakaa, ja muistiinpanoistasi.",
-    "footer": "Theran kokoama siitä, mitä {{name}} päätti jakaa, ja muistiinpanoistasi. Arvioi se oman harkintasi mukaan."
+    "recordOnly": "Kirjoitettu suoraan siitä, mitä {{name}} on halunnut jakaa, ja omista muistiinpanoistasi.",
+    "footer": "Thera on koonnut tämän siitä, mitä {{name}} on halunnut jakaa, ja omista muistiinpanoistasi. Arvioi sitä oman harkintasi pohjalta."
   }
 }

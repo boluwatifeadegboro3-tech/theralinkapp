@@ -395,8 +395,8 @@
       "Lárúbáwá",
       "Ùrdu",
       "Híńdì",
-      "Mandarin",
-      "Cantonese"
+      "Èdè Mandarin",
+      "Èdè Cantonese"
     ],
     "sessionFormats": {
       "in_person": "Lójúkanná",
@@ -630,8 +630,8 @@
     "keptToast": "Thera Plus yóò máa bá a lọ",
     "failed": "Èyí kò ṣiṣẹ́. Jọ̀wọ́ gbìyànjú padà.",
     "loadFailed": "Ètò rẹ kò lè ṣí.",
-    "none": "O kò ní ìforúkọsílẹ̀ kankan. Gbogbo nǹkan inú Theralink wà nínú rẹ̀.",
-    "subscription": "Ìforúkọsílẹ̀",
+    "none": "O kò ní ìforúkọsílẹ̀ sísan kankan. Gbogbo ohun tó wà nínú Theralink wà fún ọ.",
+    "subscription": "Ìforúkọsílẹ̀ sísan",
     "manage": "Ṣàkóso tàbí fagilé"
   },
   "profileOverview": {

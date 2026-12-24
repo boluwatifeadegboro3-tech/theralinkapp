@@ -350,7 +350,7 @@
     "sectionHeading": "Bli hittad av nya klienter",
     "sectionDescription": "Theralink kan lista dig på vår publika sida 'Hitta en terapeut'. Du styr om du vill listas. Ändringar publiceras direkt.",
     "listMeLabel": "Lista mig på Theralinks sida Hitta en terapeut",
-    "liveBadge": "Live",
+    "liveBadge": "Igång",
     "allFieldsRequired": "Alla fält krävs för att publiceras. Redigeringar sparas och publiceras om direkt.",
     "displayNameLabel": "Offentligt visningsnamn",
     "photoLabel": "Foto",
@@ -382,7 +382,7 @@
       "Personcentrerad",
       "Humanistisk",
       "EMDR",
-      "Schema"
+      "Schematerapi"
     ],
     "languageOptions": [
       "Engelska",

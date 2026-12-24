@@ -1,3 +1,4 @@
+import { keepPhoneOrder } from '@/lib/phoneDirection';
 import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { BrandLoader } from '@/components/BrandLoader';
 import { notifySaved } from '@/lib/notifySaved';
@@ -178,7 +179,7 @@ export function CrisisCopingPlan() {
             <p className="text-xs text-muted-foreground">{t('crisisCopingPlan.supportContactsSubtitle')}</p>
             {plan.supportContacts.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
-                <span className="text-sm flex-1">{c.name}{/\d/.test(c.phone) && <> · <a href={telHref(c.phone)} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{c.phone}</a></>}</span>
+                <span className="text-sm flex-1">{c.name}{/\d/.test(c.phone) && <> · <a href={telHref(c.phone)} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{keepPhoneOrder(c.phone)}</a></>}</span>
                 <button
                   onClick={() => setPlan(prev => ({ ...prev, supportContacts: prev.supportContacts.filter((_, j) => j !== i) }))}
                   aria-label={t('crisisCopingPlan.removeContact', 'Remove "{{name}}"', { name: c.name })}
@@ -204,7 +205,7 @@ export function CrisisCopingPlan() {
             <p className="text-xs text-muted-foreground">{t('crisisCopingPlan.professionalsSubtitle')}</p>
             {plan.professionals.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
-                <span className="text-sm flex-1">{c.name}{/\d/.test(c.phone) && <> · <a href={telHref(c.phone)} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{c.phone}</a></>}</span>
+                <span className="text-sm flex-1">{c.name}{/\d/.test(c.phone) && <> · <a href={telHref(c.phone)} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{keepPhoneOrder(c.phone)}</a></>}</span>
                 <button
                   onClick={() => setPlan(prev => ({ ...prev, professionals: prev.professionals.filter((_, j) => j !== i) }))}
                   aria-label={t('crisisCopingPlan.removeProfessional', 'Remove "{{name}}"', { name: c.name })}

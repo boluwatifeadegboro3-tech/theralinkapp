@@ -99,7 +99,7 @@
   },
   "header": {
     "title": "Terapeutportal",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Oversigt"
   },
   "dashboard": {
     "greeting": {
@@ -138,7 +138,7 @@
     "insights": "Indsigtsdashboard",
     "sessionPrep": "Sessionsforberedelse",
     "workspace": "Arbejdsområde",
-    "moderation": "Moderation",
+    "moderation": "Moderering",
     "verification": "Verifikation",
     "subscription": "Abonnement"
   },
@@ -240,7 +240,7 @@
     "scheduleFirstSession": "Planlæg din første session",
     "noAssessmentsYet": "Ingen kliniske vurderinger endnu",
     "noAssessmentsBody": "Denne klient har ikke gennemført nogen PHQ-9- eller GAD-7-vurderinger.",
-    "phq9": "PHQ-9 (Depression)",
+    "phq9": "PHQ-9 (depression)",
     "gad7": "GAD-7 (Angst)",
     "trend": {
       "improving": "↓ Forbedres",
@@ -2024,7 +2024,7 @@
       "clientWork": "Klienter"
     },
     "items": {
-      "dashboard": "Dashboard",
+      "dashboard": "Oversigt",
       "clients": "Klienter",
       "tasks": "Opgaver",
       "requests": "Anmodninger",
@@ -3295,11 +3295,11 @@
     "lengthLabel": "Varighed",
     "minutes": "minutter",
     "customLength": "{{n}} minutter",
-    "noteFor": "Note til {{name}}",
+    "noteFor": "Besked til {{name}}",
     "optional": "valgfrit",
     "notePlaceholder": "Noget at tage med eller tænke over inden",
     "paySummary": "{{name}} betaler dit honorar på {{fee}} for at bekræfte. Videolinket vises under sessioner hos jer begge.",
-    "bookSummary": "Videolinket vises under sessioner hos jer begge. Ingen app nødvendig.",
+    "bookSummary": "Videolinket vises under sessioner hos jer begge. Det kræver ingen app.",
     "sendTo": "Send til {{name}}",
     "bookBtn": "Book session",
     "chooseDay": "Vælg en dag"
@@ -3669,20 +3669,20 @@
     "turnOff": "Slå fra"
   },
   "guideBrief": {
-    "checkInsFailed": "Vi kunne ikke hente deres check-ins. Prøv igen senere.",
-    "noCheckIns": "Ingen check-ins delt de seneste uger.",
-    "noWords": "Check-in uden note",
-    "sharingPending": "{{name}} har endnu ikke valgt, hvad der deles med dig, så der er ikke meget at gå ud fra.",
+    "checkInsFailed": "Vi kunne ikke indlæse klientens tjek-ind. Prøv igen senere.",
+    "noCheckIns": "Ingen tjek-ind delt de seneste uger.",
+    "noWords": "Tjekkede ind uden en note",
+    "sharingPending": "{{name}} har endnu ikke valgt, hvad der skal deles med dig, så der er ikke meget at gå ud fra.",
     "since": "Siden sidste session",
-    "nothingSince": "Intet delt siden jeres sidste møde.",
-    "points": "Ting at tale om",
+    "nothingSince": "Intet delt, siden I sidst mødtes.",
+    "points": "Punkter at tale om",
     "youCouldAsk": "Du kunne spørge",
     "fromLast": "Fra sidste session",
-    "helped": "Hvad der hjalp i denne uge",
-    "checkIns": "Deres check-ins",
-    "checkInsHint": "Åbn et for at læse hele samtalen.",
-    "changed": "Hvad der har ændret sig",
-    "recordOnly": "Skrevet direkte ud fra det, {{name}} valgte at dele, og dine noter.",
-    "footer": "Sat sammen af Thera ud fra det, {{name}} valgte at dele, og dine noter. Hold det op mod din egen vurdering."
+    "helped": "Det, der hjalp i denne uge",
+    "checkIns": "Klientens tjek-ind",
+    "checkInsHint": "Åbn et af dem for at læse hele samtalen.",
+    "changed": "Hvad har ændret sig",
+    "recordOnly": "Skrevet direkte ud fra det, {{name}} har valgt at dele, og dine noter.",
+    "footer": "Samlet af Thera ud fra det, {{name}} har valgt at dele, og dine noter. Hold det op mod din egen vurdering."
   }
 }

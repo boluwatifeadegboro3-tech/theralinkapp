@@ -2,7 +2,7 @@
   "description": "Dit personlige værktøjssæt med {{count}} terapeutiske færdigheder. Hver færdighed er en praktisk øvelse, du kan bruge når som helst for at håndtere stress, regulere dine følelser og opbygge modstandskraft. Tryk på en færdighed for at lære mere og begynde at øve.",
   "header": {
     "title": "Dit færdighedsbibliotek",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Oversigt"
   },
   "search": {
     "placeholder": "Søg efter navn, kategori eller det, du har brug for hjælp til...",
@@ -43,8 +43,8 @@
     "timerHint": "Timeren er kun til at følge tiden. Tag den tid, du har brug for. Sæt på pause når som helst.",
     "hearAgain": "Hør vejledningen igen",
     "doItAgain": "Gør det igen",
-    "kicker": "Daglig øvelse · cirka {{count}} min",
-    "startGuided": "Start, et trin ad gangen"
+    "kicker": "Daglig øvelse · ca. {{count}} min.",
+    "startGuided": "Start, ét trin ad gangen"
   },
   "confidence": {
     "title": "Hvor sikker føler du dig?",
@@ -68,7 +68,7 @@
     "cognitive": "Kognitiv",
     "emotional": "Følelsesregulering",
     "behavioral": "Adfærd",
-    "social": "Social",
+    "social": "Socialt",
     "all": "Alle kategorier",
     "description": "Filtrér færdigheder efter kategori for at finde det, der virker bedst for dine nuværende behov"
   },
@@ -104,9 +104,9 @@
     "practiseToday": "Øv i dag",
     "practisedSome": "Øvet før",
     "pickTopic": "Vælg et emne",
-    "groupLead": "Korte øvelser at gentage. De bliver lettere hver gang.",
-    "howToUse": "Sådan bruger du det",
-    "howToUseBody": "Vælg én og lav den én gang om dagen i en uge. Efter fem gange føles den som regel naturlig."
+    "groupLead": "Korte øvelser, du kan gentage. De bliver lettere for hver gang.",
+    "howToUse": "Sådan bruger du dem",
+    "howToUseBody": "Vælg en, og lav den én gang om dagen i en uge. Efter fem gange begynder den som regel at føles naturlig."
   },
   "toasts": {
     "practiceLoggedTitle": "Øvelse logget!",

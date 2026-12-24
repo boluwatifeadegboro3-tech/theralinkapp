@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Få hjælp nu",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Oversigt"
   },
   "emergency": {
     "title": "Alarmtjenester",
@@ -11,7 +11,7 @@
     "ambulance": "Ambulance",
     "fire": "Brand",
     "crisis": "Krisetelefon",
-    "international": "International",
+    "international": "Internationalt",
     "usCanada": "USA og Canada",
     "uk": "Storbritannien",
     "australia": "Australien",

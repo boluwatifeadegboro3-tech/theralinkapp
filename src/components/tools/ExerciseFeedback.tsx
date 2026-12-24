@@ -3,6 +3,7 @@ import { ThumbsUp, Minus, ThumbsDown, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 
 export type FeedbackResponse = 'yes' | 'somewhat' | 'no';
 
@@ -17,6 +18,7 @@ interface ExerciseFeedbackProps {
  * optional follow-up note can be written and is sent afterwards.
  */
 export function ExerciseFeedback({ onSubmit, onComment }: ExerciseFeedbackProps) {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const [submitted, setSubmitted] = useState<FeedbackResponse | null>(null);
   const [comment, setComment] = useState('');
@@ -29,13 +31,13 @@ export function ExerciseFeedback({ onSubmit, onComment }: ExerciseFeedbackProps)
     setSaving(true);
     setError(null);
     try { await onComment(submitted, comment.trim()); setCommentSent(true); }
-    catch { setError('Your note could not be saved. Please try again.'); }
+    catch { setError(say('Your note could not be saved. Please try again.')); }
     finally { setSaving(false); }
   };
 
   if (submitted) {
     const askMore = onComment && submitted !== 'yes' && !commentSent;
-    const label = submitted === 'somewhat' ? 'What could be improved? (optional)' : 'What would you change? (optional)';
+    const label = submitted === 'somewhat' ? say('What could be improved? (optional)') : say('What would you change? (optional)');
     return (
       <div className="space-y-3">
         <div className="flex items-center gap-2 text-sm text-muted-foreground px-1">
@@ -49,7 +51,7 @@ export function ExerciseFeedback({ onSubmit, onComment }: ExerciseFeedbackProps)
               onChange={(e) => setComment(e.target.value)} className="min-h-[80px]" />
             <Button size="sm" disabled={saving || !comment.trim()}
               onClick={() => void sendComment()}>
-              Send note
+              {say('Send note')}
             </Button>
           </div>
         )}
@@ -63,7 +65,7 @@ export function ExerciseFeedback({ onSubmit, onComment }: ExerciseFeedbackProps)
     setSaving(true);
     setError(null);
     try { await onSubmit(response); setSubmitted(response); }
-    catch { setError('Your answer could not be saved. Please try again.'); }
+    catch { setError(say('Your answer could not be saved. Please try again.')); }
     finally { setSaving(false); }
   };
 

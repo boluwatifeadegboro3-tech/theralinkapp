@@ -84,7 +84,7 @@
   "license": {
     "standard": "Standardowa",
     "premium": "Premium",
-    "enterprise": "Enterprise"
+    "enterprise": "Organizacja"
   },
   "orgAnalytics": {
     "moreDataNeeded": "Potrzeba więcej danych",
@@ -240,7 +240,7 @@
     "accountType": "Konto {{type}}",
     "licenseType": "Licencja {{type}}",
     "seatsUsed": "Wykorzystano {{used}} / {{total}} miejsc (bez administratora)",
-    "enterpriseShort": "Enterprise",
+    "enterpriseShort": "Organizacja",
     "invitePeople": "Zaproś osoby",
     "licenceShort": "Licencja: {{type}}",
     "seatsLabel": "Miejsca",

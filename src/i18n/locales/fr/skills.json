@@ -18,7 +18,7 @@
   },
   "practice": {
     "start": "Commencer la Pratique",
-    "pause": "Pause",
+    "pause": "Faire une pause",
     "resume": "Reprendre",
     "complete": "Terminer",
     "skip": "Passer",
@@ -62,7 +62,7 @@
     "cognitive": "Cognitif",
     "emotional": "Régulation Émotionnelle",
     "all": "Toutes les Catégories",
-    "behavioral": "Behavioral",
+    "behavioral": "Comportement",
     "social": "Social",
     "description": "Filtrez les compétences par catégorie pour trouver ce qui convient le mieux à vos besoins actuels"
   },
@@ -78,9 +78,9 @@
     "clearSearch": "Effacer la recherche"
   },
   "difficulty": {
-    "beginner": "Beginner",
-    "intermediate": "Intermediate",
-    "advanced": "Advanced"
+    "beginner": "Débutant",
+    "intermediate": "Intermédiaire",
+    "advanced": "Avancé"
   },
   "skillsPanel": {
     "description": "Les compétences que vous pratiquez plus d'une fois. Chacune devient plus facile à mesure que vous y revenez, et votre pratique est enregistrée dans votre historique.",
@@ -103,10 +103,10 @@
     "learned": "Appris",
     "practiseToday": "Pratiquer aujourd'hui",
     "practisedSome": "Déjà pratiqué",
-    "pickTopic": "Choisir un thème",
-    "groupLead": "Des pratiques courtes à répéter. Elles deviennent plus faciles à chaque fois.",
+    "pickTopic": "Choisissez un thème",
+    "groupLead": "De courtes pratiques à répéter. Elles deviennent plus faciles à chaque fois.",
     "howToUse": "Mode d'emploi",
-    "howToUseBody": "Choisissez-en une et faites-la chaque jour pendant une semaine. Après cinq fois, cela devient souvent naturel."
+    "howToUseBody": "Choisissez-en une et faites-la une fois par jour pendant une semaine. Après cinq fois, elle commence en général à devenir naturelle."
   },
   "toasts": {
     "practiceLoggedTitle": "Pratique enregistrée !",

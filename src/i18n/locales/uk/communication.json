@@ -116,9 +116,9 @@
       "completed": "Виконано",
       "skipped": "Пропущено"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "Готуємо ваш дзвінок…",
+    "linkError": "Зараз не вдалося відкрити дзвінок.",
+    "tryAgain": "Спробувати ще раз",
     "days_other": "{{count}} днів",
     "message": "Написати: {{name}}",
     "therapistFallback": "ваш терапевт",

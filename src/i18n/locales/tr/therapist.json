@@ -3313,11 +3313,11 @@
     "noteFor": "{{name}} için not",
     "optional": "isteğe bağlı",
     "notePlaceholder": "Öncesinde getirilecek ya da düşünülecek bir şey",
-    "paySummary": "{{name}}, onaylamak için {{fee}} ücretinizi öder. Video bağlantısı ikinizin de seanslarında görünür.",
-    "bookSummary": "Video bağlantısı ikinizin de seanslarında görünür. Uygulama gerekmez.",
-    "sendTo": "{{name}} kişisine gönder",
+    "paySummary": "{{name}}, onaylamak için senin {{fee}} tutarındaki ücretini öder. Görüntülü görüşme bağlantısı ikinizin de Seanslar bölümünde görünür.",
+    "bookSummary": "Görüntülü görüşme bağlantısı ikinizin de Seanslar bölümünde görünür. Uygulama gerekmez.",
+    "sendTo": "Gönder: {{name}}",
     "bookBtn": "Seansı ayarla",
-    "chooseDay": "Bir gün seçin"
+    "chooseDay": "Bir gün seç"
   },
   "taskManager": {
     "title": "Görevler",
@@ -3496,7 +3496,7 @@
   },
   "sharedEntries": {
     "filterAll": "Tümü",
-    "typeCheckin": "Check-in",
+    "typeCheckin": "Giriş",
     "typeMoment": "An",
     "filterCheckins": "Check-in'ler",
     "filterAria": "Göster",
@@ -3684,20 +3684,20 @@
     "turnOff": "Kapat"
   },
   "guideBrief": {
-    "checkInsFailed": "Kayıtlar yüklenemedi. Lütfen daha sonra tekrar deneyin.",
-    "noCheckIns": "Son haftalarda kayıt paylaşılmadı.",
-    "noWords": "Notsuz kayıt",
-    "sharingPending": "{{name}} sizinle neyi paylaşacağını henüz seçmedi, bu yüzden elde az bilgi var.",
-    "since": "Son seanstan beri",
-    "nothingSince": "Son görüşmenizden beri bir şey paylaşılmadı.",
-    "points": "Konuşulacak konular",
-    "youCouldAsk": "Sorabilirsiniz",
-    "fromLast": "Son seanstan",
+    "checkInsFailed": "Danışanının check-in'lerini yükleyemedik. Lütfen daha sonra tekrar dene.",
+    "noCheckIns": "Son birkaç haftada paylaşılan check-in yok.",
+    "noWords": "Not yazmadan check-in yaptı",
+    "sharingPending": "{{name}} seninle ne paylaşacağını henüz seçmedi, bu yüzden şimdilik elde pek bilgi yok.",
+    "since": "Son seanstan bu yana",
+    "nothingSince": "Son görüşmenizden bu yana hiçbir şey paylaşılmadı.",
+    "points": "Konuşulabilecek konular",
+    "youCouldAsk": "Şunu sorabilirsin",
+    "fromLast": "Geçen seanstan",
     "helped": "Bu hafta ne iyi geldi",
-    "checkIns": "Kayıtlar",
-    "checkInsHint": "Tüm konuşmayı okumak için birini açın.",
-    "changed": "Ne değişti",
-    "recordOnly": "Doğrudan {{name}} kişisinin paylaşmayı seçtikleri ve notlarınızdan yazıldı.",
-    "footer": "Thera tarafından {{name}} kişisinin paylaşmayı seçtikleri ve notlarınızdan hazırlandı. Kendi değerlendirmenizle karşılaştırın."
+    "checkIns": "Danışanının check-in'leri",
+    "checkInsHint": "Konuşmanın tamamını okumak için herhangi birini aç.",
+    "changed": "Neler değişti",
+    "recordOnly": "Doğrudan {{name}} neyi paylaşmayı seçtiyse ondan ve senin notlarından yazıldı.",
+    "footer": "Thera bunu, {{name}} neyi paylaşmayı seçtiyse ondan ve senin notlarından derledi. Kendi değerlendirmenle karşılaştır."
   }
 }

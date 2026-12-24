@@ -44,7 +44,7 @@
     "hearAgain": "もう一度説明を聞く",
     "doItAgain": "もう一度行う",
     "kicker": "毎日の練習 · 約{{count}}分",
-    "startGuided": "始める（一歩ずつ）"
+    "startGuided": "一歩ずつ始める"
   },
   "confidence": {
     "title": "どのくらい自信がありますか？",
@@ -102,11 +102,11 @@
     "minutes": "{{count}}分",
     "learned": "学習済み",
     "practiseToday": "今日練習する",
-    "practisedSome": "練習済み",
+    "practisedSome": "練習したことあり",
     "pickTopic": "トピックを選ぶ",
-    "groupLead": "繰り返す短い練習。回を重ねるほど楽になります。",
+    "groupLead": "繰り返し行う短い練習です。回を重ねるごとに楽になります。",
     "howToUse": "使い方",
-    "howToUseBody": "1つ選んで、1週間毎日1回行いましょう。5回ほどで自然にできるようになることが多いです。"
+    "howToUseBody": "1つ選んで、1日1回、1週間続けてみましょう。5回ほど行うと、たいてい自然に感じられるようになってきます。"
   },
   "toasts": {
     "practiceLoggedTitle": "練習を記録しました！",

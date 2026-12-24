@@ -11,11 +11,13 @@ import { format } from 'date-fns';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 import { channelId } from '@/lib/realtime';
+import { useSay, withParts } from '@/i18n/plain';
 
 /** `viewer` sets the wording: clients read it about their therapist, therapists about their client. */
 export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { connectionId: string; viewer?: 'client' | 'therapist'; otherName?: string }) {
+  const say = useSay();
   const forTherapist = viewer === 'therapist';
-  const other = otherName || (forTherapist ? 'your client' : 'your care partner');
+  const other = otherName || (forTherapist ? say('your client') : say('your care partner'));
   const { user } = useAuth(); const qc = useQueryClient(); const { toast } = useToast(); const id = useId();
   const [text, setText] = useState(''); const [busy, setBusy] = useState(false); const [history, setHistory] = useState(false);
   const guard = useUnsavedChangesGuard(text.trim().length > 0);
@@ -36,7 +38,7 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
       .subscribe();
     return () => { supabase.removeChannel(channel); };
   }, [connectionId, qc]);
-  const notify = (failed: boolean) => { if (failed) toast({ title: "Couldn't save the agenda", description: 'Please try again.', variant: 'destructive' }); else { void qc.invalidateQueries({ queryKey: key }); window.dispatchEvent(new CustomEvent(SESSION_TOPICS_CHANGED)); } };
+  const notify = (failed: boolean) => { if (failed) toast({ title: say("Couldn't save the agenda"), description: say('Please try again.'), variant: 'destructive' }); else { void qc.invalidateQueries({ queryKey: key }); window.dispatchEvent(new CustomEvent(SESSION_TOPICS_CHANGED)); } };
   const add = async () => {
     if (!user || busy || !text.trim()) return;
     setBusy(true);
@@ -54,21 +56,21 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
   return <section id="session-agenda" className="scroll-mt-4 space-y-3" aria-labelledby={`${id}-title`}>
     <header className="flex items-center justify-between gap-3 px-1">
       {forTherapist
-        ? <h2 id={`${id}-title`} className="font-display text-[23px] leading-tight text-foreground">Topics to <span className="italic font-light text-sage">talk about</span></h2>
-        : <h2 id={`${id}-title`} className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">Topics for next session</h2>}
-      {forTherapist && <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Refresh session agenda" onClick={() => void refetch()}><RefreshCw className="h-3.5 w-3.5" /></Button>}
+        ? <h2 id={`${id}-title`} className="font-display text-[23px] leading-tight text-foreground">{withParts(say('Topics to <em>talk about</em>'), { em: (words) => <span className="italic font-light text-sage">{words}</span> })}</h2>
+        : <h2 id={`${id}-title`} className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">{say('Topics for next session')}</h2>}
+      {forTherapist && <Button size="icon" variant="ghost" className="h-8 w-8" aria-label={say('Refresh session agenda')} onClick={() => void refetch()}><RefreshCw className="h-3.5 w-3.5" /></Button>}
     </header>
-    <div role="group" aria-label="Show topics" className="flex gap-1 rounded-full bg-muted p-1">
-      <button type="button" aria-pressed={!history} onClick={() => setHistory(false)} className={seg(!history)}>Upcoming {count(counts.upcoming, !history)}</button>
-      <button type="button" aria-pressed={history} onClick={() => setHistory(true)} className={seg(history)}>Discussed {count(counts.discussed, history)}</button>
+    <div role="group" aria-label={say('Show topics')} className="flex gap-1 rounded-full bg-muted p-1">
+      <button type="button" aria-pressed={!history} onClick={() => setHistory(false)} className={seg(!history)}>{say('Upcoming')} {count(counts.upcoming, !history)}</button>
+      <button type="button" aria-pressed={history} onClick={() => setHistory(true)} className={seg(history)}>{say('Discussed')} {count(counts.discussed, history)}</button>
     </div>
     <div className="overflow-hidden rounded-2xl border border-border bg-card">
-      {isLoading ? <div className="flex justify-center p-5"><BrandLoader /></div> : error ? <p role="alert" className="p-4 text-sm">The agenda could not be loaded. Please refresh.</p> : <>
+      {isLoading ? <div className="flex justify-center p-5"><BrandLoader /></div> : error ? <p role="alert" className="p-4 text-sm">{say('The agenda could not be loaded. Please refresh.')}</p> : <>
         {shown.length > 0 ? <ul className="divide-y divide-border">{shown.map(topic => {
           // A detailed note (from a Moment, exercise or check-in) shows its title, then each thing done or written on its own row.
           const { title, lines } = parseSessionTopic(topic.text);
           return <li key={topic.id} className="flex items-start gap-3 px-4 py-4">
-          <button type="button" aria-label={`Mark ${title} ${topic.discussed ? 'not discussed' : 'discussed'}`} aria-pressed={topic.discussed} onClick={() => void toggle(topic.id, !topic.discussed)}
+          <button type="button" aria-label={say(topic.discussed ? 'Mark {{title}} not discussed' : 'Mark {{title}} discussed', { title })} aria-pressed={topic.discussed} onClick={() => void toggle(topic.id, !topic.discussed)}
             className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${topic.discussed ? 'border-forest bg-forest text-forest-foreground' : 'border-border hover:border-forest'}`}>
             {topic.discussed && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
           </button>
@@ -80,14 +82,14 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
                 <dd className="break-words text-foreground">{line.value}</dd>
               </div>)}
             </dl>}
-            <p className="mt-1.5 text-xs text-muted-foreground">{topic.author_user_id === user?.id ? 'Added by you' : `Added by ${other}`} · {format(new Date(topic.created_at), 'EEE d MMM')}</p>
+            <p className="mt-1.5 text-xs text-muted-foreground">{topic.author_user_id === user?.id ? say('Added by you') : say('Added by {{other}}', { other })} · {format(new Date(topic.created_at), 'EEE d MMM')}</p>
           </div>
-          {topic.author_user_id === user?.id && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0 text-muted-foreground" aria-label={`Remove ${title}`} onClick={() => void remove(topic.id)}><Trash2 className="h-4 w-4" /></Button>}
-        </li>; })}</ul> : <p className="px-4 py-4 text-sm text-muted-foreground">{history ? 'No discussed topics yet.' : 'Nothing yet. Add something you want to talk about.'}</p>}
+          {topic.author_user_id === user?.id && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0 text-muted-foreground" aria-label={say('Remove {{title}}', { title })} onClick={() => void remove(topic.id)}><Trash2 className="h-4 w-4" /></Button>}
+        </li>; })}</ul> : <p className="px-4 py-4 text-sm text-muted-foreground">{history ? say('No discussed topics yet.') : say('Nothing yet. Add something you want to talk about.')}</p>}
       </>}
       {!history && <form onSubmit={e => { e.preventDefault(); void add(); }} className="flex items-center gap-2 border-t border-border py-2 pl-4 pr-2">
-        <input id={`${id}-text`} aria-label="Add a shared topic" value={text} onChange={e => setText(e.target.value)} maxLength={200} placeholder="Add a topic" className="min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none placeholder:text-muted-foreground" />
-        <button type="submit" disabled={busy || !text.trim() || !!error} aria-label="Add shared topic" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest text-forest-foreground disabled:opacity-40"><Plus className="h-4 w-4" aria-hidden="true" /></button>
+        <input id={`${id}-text`} aria-label={say('Add a shared topic')} value={text} onChange={e => setText(e.target.value)} maxLength={200} placeholder={say('Add a topic')} className="min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none placeholder:text-muted-foreground" />
+        <button type="submit" disabled={busy || !text.trim() || !!error} aria-label={say('Add shared topic')} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest text-forest-foreground disabled:opacity-40"><Plus className="h-4 w-4" aria-hidden="true" /></button>
       </form>}
     </div>
     <UnsavedChangesDialog guard={guard} whatIsLost="your unsaved session topic" />

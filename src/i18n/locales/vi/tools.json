@@ -618,48 +618,48 @@
             "time": "3 phút"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Xoa dịu sự xấu hổ",
+            "description": "Làm dịu cơn xấu hổ hoặc ngượng ngùng nóng bừng",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Khi bạn sắp khóc",
+            "description": "Để cơn muốn khóc đi qua một cách an toàn",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Ngại điều sắp tới",
+            "description": "Biến nỗi lo sợ về điều sắp tới thành một bước nhỏ",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Vượt qua cảm giác có lỗi",
+            "description": "Xem cảm giác có lỗi có hợp lý không, rồi sửa chữa hoặc buông bỏ",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Khi trái tim bạn đang đau",
+            "description": "Xoa dịu nỗi đau sau khi chia tay hoặc mất đi một mối quan hệ",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Khi sự ghen tuông xuất hiện",
+            "description": "Nhận ra sự ghen tuông hoặc ghen tị mà không hành động theo nó",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Nhớ nhà",
+            "description": "Niềm an ủi khi nhớ nhà hoặc nhớ một người ở xa",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Lo lắng trước kỳ thi hoặc phỏng vấn",
+            "description": "Làm dịu sự hồi hộp trước kỳ thi, bài kiểm tra hoặc phỏng vấn",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Sau một cuộc cãi vã",
+            "description": "Bình tĩnh lại và chọn bước tiếp theo nhẹ nhàng sau xung đột",
             "time": "3 min"
           },
           "sensory-reset": {
@@ -865,10 +865,10 @@
     },
     "backTo": "Quay lại {{section}}",
     "unsavedWhat": "những gì bạn đã viết trong bài tập này",
-    "pickTopic": "Chọn chủ đề",
-    "howToUse": "Cách dùng",
-    "howToUseBody": "Bắt đầu với bài ngắn nhất. Nếu có ích, hãy lưu lại. Nếu không, thử bài tiếp theo.",
-    "seeAllInTopic": "Xem tất cả {{count}} trong chủ đề này"
+    "pickTopic": "Chọn một chủ đề",
+    "howToUse": "Cách sử dụng",
+    "howToUseBody": "Bắt đầu với bài ngắn nhất. Nếu thấy có ích, hãy lưu lại. Nếu không, hãy thử bài tiếp theo.",
+    "seeAllInTopic": "Xem tất cả {{count}} mục trong chủ đề này"
   },
   "habitTracker": {
     "title": "Theo dõi thói quen",

@@ -12,7 +12,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { generateSuperbillPdf } from '@/lib/generateSuperbillPdf';
+import { pdfT } from '@/lib/pdfWords';
 import { billingProfileRows, type BillingProfile } from '@/lib/billingProfile';
+import { useSay } from '@/i18n/plain';
 
 interface SessionCharge {
   id: string;
@@ -36,6 +38,7 @@ interface BillingReceiptsCardProps {
  * and the money goes straight to the therapist.
  */
 export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingReceiptsCardProps) {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const [charges, setCharges] = useState<SessionCharge[]>([]);
@@ -62,10 +65,10 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
     (async () => {
       const { data, error } = await supabase.functions.invoke('pay-session-charge', { body: { action: 'verify', charge_id: paidParam } });
       if (error) {
-        toast({ title: "Couldn't confirm payment yet", description: 'Your payment has not been repeated. Reload this page to try checking again.', variant: 'destructive' });
+        toast({ title: say("Couldn't confirm payment yet"), description: say('Your payment has not been repeated. Reload this page to try checking again.'), variant: 'destructive' });
         return;
       }
-      if (data?.paid) toast({ title: 'Payment received', description: 'Thank you. Your receipt now shows it as paid.' });
+      if (data?.paid) toast({ title: say('Payment received'), description: say('Thank you. Your receipt now shows it as paid.') });
       const next = new URLSearchParams(searchParams);
       next.delete('paid');
       setSearchParams(next, { replace: true });
@@ -84,8 +87,8 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
     if (error || !data?.url) {
       tab?.close();
       const body = await readFunctionError(error, data);
-      const message = typeof body?.error === 'string' ? body.error : 'Please try again.';
-      toast({ title: "Couldn't start the payment", description: message, variant: 'destructive' });
+      const message = typeof body?.error === 'string' ? body.error : say('Please try again.');
+      toast({ title: say("Couldn't start the payment"), description: message, variant: 'destructive' });
       return;
     }
     if (tab && !tab.closed) {
@@ -145,6 +148,7 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
         .maybeSingle(),
       supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle(),
     ]);
+    const pdfText = pdfT(t);
     generateSuperbillPdf({
       therapistName,
       clientName: ((me as { full_name?: string | null } | null)?.full_name || user.email) ?? '',
@@ -156,16 +160,16 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
       diagnosisCode: charge.diagnosis_code,
       paidStatus: statusLabel(charge.paid_status),
       copy: {
-        title: t('billingReceiptsCard.pdf.title'),
-        generatedOn: (date: string) => t('billingReceiptsCard.pdf.generatedOn', { date }),
-        therapist: t('billingReceiptsCard.pdf.therapist'),
-        client: t('billingReceiptsCard.pdf.client'),
-        sessionDate: t('billingReceiptsCard.pdf.sessionDate'),
-        cptCode: t('billingReceiptsCard.pdf.cptCode'),
-        diagnosisCode: t('billingReceiptsCard.pdf.diagnosisCode'),
-        amount: t('billingReceiptsCard.pdf.amount'),
-        paymentStatus: t('billingReceiptsCard.pdf.paymentStatus'),
-        disclaimer: t('billingReceiptsCard.pdf.disclaimer'),
+        title: pdfText('billingReceiptsCard.pdf.title'),
+        generatedOn: (date: string) => pdfText('billingReceiptsCard.pdf.generatedOn', { date }),
+        therapist: pdfText('billingReceiptsCard.pdf.therapist'),
+        client: pdfText('billingReceiptsCard.pdf.client'),
+        sessionDate: pdfText('billingReceiptsCard.pdf.sessionDate'),
+        cptCode: pdfText('billingReceiptsCard.pdf.cptCode'),
+        diagnosisCode: pdfText('billingReceiptsCard.pdf.diagnosisCode'),
+        amount: pdfText('billingReceiptsCard.pdf.amount'),
+        paymentStatus: pdfText('billingReceiptsCard.pdf.paymentStatus'),
+        disclaimer: pdfText('billingReceiptsCard.pdf.disclaimer'),
       },
     });
   };
@@ -199,7 +203,7 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
                   {acceptsCard && charge.paid_status === 'unpaid' && (
                     <Button size="sm" className="h-7 gap-1 text-xs" onClick={() => payByCard(charge)} disabled={paying === charge.id}>
                       <CreditCard className="h-3.5 w-3.5" aria-hidden="true" />
-                      {paying === charge.id ? 'Opening…' : 'Pay by card'}
+                      {paying === charge.id ? say('Opening…') : say('Pay by card')}
                     </Button>
                   )}
                   <Button size="sm" variant="outline" className="h-7 gap-1 text-xs" onClick={() => handleDownload(charge)}>

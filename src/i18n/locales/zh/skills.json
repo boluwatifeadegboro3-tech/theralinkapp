@@ -102,11 +102,11 @@
     "minutes": "{{count}} 分钟",
     "learned": "已学会",
     "practiseToday": "今天练习",
-    "practisedSome": "练习过",
-    "pickTopic": "选择主题",
-    "groupLead": "可以重复的简短练习。每次都会更容易。",
+    "practisedSome": "以前练习过",
+    "pickTopic": "选择一个主题",
+    "groupLead": "可以反复做的简短练习。每做一次都会更容易一些。",
     "howToUse": "使用方法",
-    "howToUseBody": "选一个，连续一周每天做一次。做五次后通常会变得自然。"
+    "howToUseBody": "选一个，每天做一次，坚持一周。做过五次后，通常就会开始觉得自然。"
   },
   "toasts": {
     "practiceLoggedTitle": "练习已记录！",

@@ -13,7 +13,7 @@
     "members": "{{count}} medlemmer",
     "maxSize": "Maks {{count}}",
     "spotsLeft": "{{count}} plasser igjen",
-    "full": "Full",
+    "full": "Fullt",
     "join": "Bli med i sirkel",
     "leave": "Forlat sirkel",
     "joined": "Blitt med",
@@ -172,7 +172,7 @@
     "remainingMinutes": "{{minutes}}m igjen"
   },
   "circleCard": {
-    "full": "Full",
+    "full": "Fullt",
     "spotsLeft_one": "{{count}} plass igjen",
     "spotsLeft_other": "{{count}} plasser igjen",
     "moderatorLed": "Moderatorledet",

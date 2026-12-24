@@ -44,7 +44,7 @@
     "hearAgain": "설명 다시 듣기",
     "doItAgain": "다시 하기",
     "kicker": "매일 연습 · 약 {{count}}분",
-    "startGuided": "시작하기, 한 단계씩"
+    "startGuided": "한 단계씩 시작하기"
   },
   "confidence": {
     "title": "얼마나 자신감을 느끼십니까?",
@@ -102,11 +102,11 @@
     "minutes": "{{count}}분",
     "learned": "배운 기술",
     "practiseToday": "오늘 연습하기",
-    "practisedSome": "연습해 봄",
+    "practisedSome": "해 본 연습",
     "pickTopic": "주제 선택",
-    "groupLead": "반복할 짧은 연습. 할수록 쉬워져요.",
+    "groupLead": "반복해서 하는 짧은 연습이에요. 할 때마다 더 쉬워져요.",
     "howToUse": "사용 방법",
-    "howToUseBody": "하나를 골라 일주일 동안 하루 한 번 해 보세요. 다섯 번쯤 하면 보통 자연스러워져요."
+    "howToUseBody": "하나를 골라 일주일 동안 하루에 한 번씩 해 보세요. 다섯 번쯤 하면 보통 자연스럽게 느껴지기 시작해요."
   },
   "toasts": {
     "practiceLoggedTitle": "연습이 기록되었습니다!",

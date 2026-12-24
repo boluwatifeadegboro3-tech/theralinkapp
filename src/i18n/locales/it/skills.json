@@ -2,7 +2,7 @@
   "description": "Il tuo toolkit personale di {{count}} abilità terapeutiche. Ogni abilità è un esercizio pratico che puoi usare in qualsiasi momento per gestire lo stress, regolare le emozioni e costruire la resilienza. Tocca ogni abilità per saperne di più e iniziare a praticare.",
   "header": {
     "title": "La tua libreria di abilità",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Cruscotto"
   },
   "search": {
     "placeholder": "Cerca per nome abilità, categoria o per cosa hai bisogno di aiuto...",
@@ -105,8 +105,8 @@
     "practisedSome": "Già praticato",
     "pickTopic": "Scegli un tema",
     "groupLead": "Brevi pratiche da ripetere. Diventano più facili ogni volta.",
-    "howToUse": "Come usarlo",
-    "howToUseBody": "Scegline una e falla ogni giorno per una settimana. Dopo cinque volte di solito diventa naturale."
+    "howToUse": "Come si usa",
+    "howToUseBody": "Scegline una e falla una volta al giorno per una settimana. Dopo cinque volte di solito inizia a venire naturale."
   },
   "toasts": {
     "practiceLoggedTitle": "Pratica registrata!",

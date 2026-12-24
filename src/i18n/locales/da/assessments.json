@@ -1,9 +1,9 @@
 {
   "title": "Kliniske vurderinger",
   "subtitle": "Evidensbaserede screeninger af psykisk sundhed",
-  "backToDashboard": "Dashboard",
+  "backToDashboard": "Oversigt",
   "types": {
-    "phq9": "PHQ-9 Depression",
+    "phq9": "PHQ-9 depression",
     "gad7": "GAD-7 Angst",
     "burnout": "Udbrændthedsvurdering"
   },
@@ -29,7 +29,7 @@
     "score": "Score",
     "severity": "Sværhedsgrad",
     "minimal": "Minimal",
-    "mild": "Mild",
+    "mild": "Let",
     "moderate": "Moderat",
     "moderatelySevere": "Moderat svær",
     "severe": "Svær",
@@ -101,7 +101,7 @@
     "pointsChange": "{{arrow}} {{amount}} point",
     "scoreTooltip": "Score: {{score}} / {{max}}",
     "zoneMinimal": "Minimal",
-    "zoneMild": "Mild",
+    "zoneMild": "Let",
     "zoneModerate": "Moderat",
     "zoneModSevere": "Moderat svær",
     "zoneSevere": "Svær",
@@ -146,12 +146,12 @@
   "clinicalInfo": {
     "phq9": {
       "name": "PHQ-9",
-      "fullName": "Patient Health Questionnaire-9",
+      "fullName": "Spørgeskema om patienters helbred, 9 spørgsmål",
       "description": "Et valideret screeningsværktøj for depressionens sværhedsgrad"
     },
     "gad7": {
       "name": "GAD-7",
-      "fullName": "Generalized Anxiety Disorder-7",
+      "fullName": "Spørgeskema om generaliseret angst, 7 spørgsmål",
       "description": "Et valideret screeningsværktøj for angstens sværhedsgrad"
     },
     "who5": {

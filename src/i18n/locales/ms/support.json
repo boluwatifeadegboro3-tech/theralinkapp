@@ -69,7 +69,7 @@
     "retryHint": "Mesej itu tidak berjaya dihantar. Sila cuba lagi.",
     "connectionIssue": "Masalah sambungan",
     "deleteError": "Ralat memadamkan perbualan",
-    "upgradePlus": "Balasan Thera anda kembali esok."
+    "upgradePlus": "Balasan Thera anda bermula semula esok."
   },
   "suggestions": {
     "title": "Topik Dicadangkan",
@@ -351,7 +351,7 @@
     "placeholder": "Kongsikan apa yang ada dalam fikiran anda..."
   },
   "dailyLimit": {
-    "title": "Balasan Thera hari ini sudah habis",
-    "body": "Ia kembali esok. Kotak Alat, Detik dan Perpustakaan anda masih di sini."
+    "title": "Anda telah mencapai had balasan Thera hari ini",
+    "body": "Balasan bermula semula esok. Kit Alat, Moments dan Perpustakaan masih ada di sini untuk anda sekarang."
   }
 }

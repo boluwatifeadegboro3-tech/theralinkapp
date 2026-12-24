@@ -44,7 +44,7 @@
     "hearAgain": "Instructies opnieuw beluisteren",
     "doItAgain": "Nog eens doen",
     "kicker": "Dagelijkse oefening · ongeveer {{count}} min",
-    "startGuided": "Beginnen, stap voor stap"
+    "startGuided": "Begin, stap voor stap"
   },
   "confidence": {
     "title": "Hoe zelfverzekerd voelt u zich?",
@@ -102,11 +102,11 @@
     "minutes": "{{count}} min",
     "learned": "Geleerd",
     "practiseToday": "Vandaag oefenen",
-    "practisedSome": "Al geoefend",
+    "practisedSome": "Eerder geoefend",
     "pickTopic": "Kies een onderwerp",
     "groupLead": "Korte oefeningen om te herhalen. Ze worden elke keer makkelijker.",
-    "howToUse": "Zo werkt het",
-    "howToUseBody": "Kies er een en doe die een week lang elke dag. Na vijf keer voelt het meestal vanzelfsprekend."
+    "howToUse": "Zo gebruik je dit",
+    "howToUseBody": "Kies er een en doe die een week lang één keer per dag. Na vijf keer begint het meestal vanzelf te gaan."
   },
   "toasts": {
     "practiceLoggedTitle": "Oefening geregistreerd!",

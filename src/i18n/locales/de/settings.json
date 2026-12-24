@@ -269,7 +269,7 @@
     "sectionHeading": "Für neue Klienten auffindbar sein",
     "sectionDescription": "Theralink kann Sie auf unserer öffentlichen Seite „Therapeut finden“ listen. Sie entscheiden, ob Sie gelistet werden. Änderungen sind sofort live.",
     "listMeLabel": "Mich auf der Seite „Therapeut finden“ von Theralink listen",
-    "liveBadge": "Live",
+    "liveBadge": "Startklar",
     "allFieldsRequired": "Alle Felder sind erforderlich, um live zu gehen. Änderungen werden sofort gespeichert und veröffentlicht.",
     "displayNameLabel": "Öffentlicher Anzeigename",
     "photoLabel": "Foto",
@@ -637,8 +637,8 @@
     "failed": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
     "loadFailed": "Ihr Tarif konnte nicht geladen werden.",
     "retry": "Erneut versuchen",
-    "none": "Sie haben kein Abo. Alles in Theralink ist inklusive.",
-    "subscription": "Abo",
+    "none": "Du hast kein Abonnement. Alles in Theralink ist inklusive.",
+    "subscription": "Abonnement",
     "manage": "Verwalten oder kündigen"
   },
   "profileOverview": {

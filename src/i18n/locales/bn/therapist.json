@@ -787,7 +787,7 @@
       "payments": "পেমেন্ট",
       "payShort": "পেমেন্ট",
       "brief": "সেশনের আগে",
-      "briefShort": "সারসংক্ষেপ"
+      "briefShort": "সারাংশ"
     },
     "goals": {
       "title": "চিকিৎসার লক্ষ্য",
@@ -2819,9 +2819,9 @@
       "websiteLabel": "অনুশীলন ওয়েবসাইট",
       "websitePlaceholder": "https://yourpractice.com",
       "socialLinksLabel": "সোশ্যাল লিঙ্ক",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
-      "twitterPlaceholder": "X / Twitter URL"
+      "linkedinPlaceholder": "LinkedIn লিংক",
+      "instagramPlaceholder": "Instagram লিংক",
+      "twitterPlaceholder": "X / Twitter লিংক"
     },
     "step6": {
       "officeAddressLabel": "অফিসের ঠিকানা",
@@ -3315,14 +3315,14 @@
     "dayLabel": "দিন",
     "timeLabel": "সময়",
     "otherTime": "অন্য সময়",
-    "lengthLabel": "দৈর্ঘ্য",
+    "lengthLabel": "সময়কাল",
     "minutes": "মিনিট",
     "customLength": "{{n}} মিনিট",
     "noteFor": "{{name}}-এর জন্য নোট",
     "optional": "ঐচ্ছিক",
-    "notePlaceholder": "আগে থেকে আনার বা ভাবার কিছু",
-    "paySummary": "নিশ্চিত করতে {{name}} আপনার {{fee}} ফি দেন। ভিডিও লিংক আপনাদের দুজনের সেশনেই দেখা যায়।",
-    "bookSummary": "ভিডিও লিংক আপনাদের দুজনের সেশনেই দেখা যায়। কোনো অ্যাপ লাগে না।",
+    "notePlaceholder": "আগে থেকে কিছু ভাবার বা সঙ্গে আনার থাকলে লিখুন",
+    "paySummary": "নিশ্চিত করতে {{name}} আপনার {{fee}} ফি পরিশোধ করবেন। ভিডিও লিংকটি আপনাদের দুজনেরই সেশনে দেখা যাবে।",
+    "bookSummary": "ভিডিও লিংকটি আপনাদের দুজনেরই সেশনে দেখা যাবে। কোনো অ্যাপ লাগবে না।",
     "sendTo": "{{name}}-কে পাঠান",
     "bookBtn": "সেশন বুক করুন",
     "chooseDay": "একটি দিন বেছে নিন"
@@ -3692,20 +3692,20 @@
     "turnOff": "বন্ধ করুন"
   },
   "guideBrief": {
-    "checkInsFailed": "তাদের চেক-ইন লোড করা যায়নি। পরে আবার চেষ্টা করুন।",
+    "checkInsFailed": "ক্লায়েন্টের চেক-ইনগুলো লোড করা যায়নি। পরে আবার চেষ্টা করুন।",
     "noCheckIns": "গত কয়েক সপ্তাহে কোনো চেক-ইন শেয়ার করা হয়নি।",
     "noWords": "নোট ছাড়া চেক-ইন",
-    "sharingPending": "{{name}} এখনও ঠিক করেননি আপনার সাথে কী শেয়ার করবেন, তাই তথ্য কম।",
+    "sharingPending": "{{name}} এখনও ঠিক করেননি আপনার সাথে কী শেয়ার করবেন, তাই এখানে তথ্য খুব কম।",
     "since": "গত সেশনের পর থেকে",
-    "nothingSince": "শেষ দেখার পর থেকে কিছু শেয়ার করা হয়নি।",
-    "points": "কথা বলার বিষয়",
-    "youCouldAsk": "আপনি জিজ্ঞেস করতে পারেন",
+    "nothingSince": "আপনাদের শেষ দেখা হওয়ার পর কিছু শেয়ার করা হয়নি।",
+    "points": "আলোচনার বিষয়",
+    "youCouldAsk": "আপনি জিজ্ঞাসা করতে পারেন",
     "fromLast": "গত সেশন থেকে",
-    "helped": "এই সপ্তাহে কী সাহায্য করেছে",
-    "checkIns": "তাদের চেক-ইন",
-    "checkInsHint": "পুরো কথোপকথন পড়তে যেকোনোটি খুলুন।",
+    "helped": "এই সপ্তাহে যা সাহায্য করেছে",
+    "checkIns": "ক্লায়েন্টের চেক-ইন",
+    "checkInsHint": "পুরো কথোপকথন পড়তে যেকোনো একটি খুলুন।",
     "changed": "কী বদলেছে",
-    "recordOnly": "{{name}} যা শেয়ার করতে বেছে নিয়েছেন এবং আপনার নোট থেকে সরাসরি লেখা।",
-    "footer": "{{name}} যা শেয়ার করতে বেছে নিয়েছেন এবং আপনার নোট থেকে Thera তৈরি করেছে। নিজের বিবেচনায় যাচাই করুন।"
+    "recordOnly": "{{name}} যা শেয়ার করতে চেয়েছেন এবং আপনার নোট থেকে সরাসরি লেখা।",
+    "footer": "{{name}} যা শেয়ার করতে চেয়েছেন এবং আপনার নোট থেকে Thera এটি তৈরি করেছে। নিজের বিচারবুদ্ধি দিয়ে যাচাই করে নিন।"
   }
 }

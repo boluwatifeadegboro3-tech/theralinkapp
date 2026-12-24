@@ -217,7 +217,7 @@
       "headerPurpose": "Layunin",
       "headerRetention": "Pagpapanatili",
       "row1Category": "Account (email, palayaw)",
-      "row1Purpose": "Authentication",
+      "row1Purpose": "Pagpapatunay ng pagkakakilanlan",
       "row1Retention": "Hanggang mabura ang account",
       "row2Category": "Mga check-in ng mood / stress",
       "row2Purpose": "Pagsubaybay sa self-regulation",
@@ -1007,7 +1007,7 @@
       "title": "Mga prinsipyo ng responsableng AI"
     },
     "principles": {
-      "transparencyTitle": "Transparency",
+      "transparencyTitle": "Pagiging bukas",
       "transparencyBody": "Malinaw naming sinasabi kung saan ginagamit ang AI at kung ano ang nakikita nito.",
       "privacyTitle": "Privacy",
       "privacyBody": "Hindi namin ginagamit ang nilalaman tungkol sa mental health para i-train ang mga model, at maaari mong i-off nang lubusan ang mga AI feature sa Settings.",

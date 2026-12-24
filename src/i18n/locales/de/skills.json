@@ -2,7 +2,7 @@
   "description": "Ihre persönliche Toolbox mit {{count}} therapeutischen Fähigkeiten. Jede Fähigkeit ist eine praktische Übung, die Sie jederzeit anwenden können, um Stress zu bewältigen, Emotionen zu regulieren und Resilienz aufzubauen. Tippen Sie auf eine Fähigkeit, um mehr zu erfahren und mit dem Üben zu beginnen.",
   "header": {
     "title": "Ihre Fähigkeitenbibliothek",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Übersicht"
   },
   "search": {
     "placeholder": "Suche nach Fähigkeitsnamen, Kategorie oder dem, wobei Sie Hilfe benötigen...",
@@ -24,7 +24,7 @@
   },
   "practice": {
     "start": "Übung starten",
-    "pause": "Pause",
+    "pause": "Pause machen",
     "resume": "Fortsetzen",
     "complete": "Abschließen",
     "skip": "Überspringen",
@@ -103,10 +103,10 @@
     "learned": "Gelernt",
     "practiseToday": "Heute üben",
     "practisedSome": "Schon geübt",
-    "pickTopic": "Thema wählen",
-    "groupLead": "Kurze Übungen zum Wiederholen. Mit jedem Mal werden sie leichter.",
-    "howToUse": "So geht's",
-    "howToUseBody": "Wählen Sie eine und machen Sie sie eine Woche lang täglich. Nach fünfmal fühlt es sich meist natürlich an."
+    "pickTopic": "Wähle ein Thema",
+    "groupLead": "Kurze Übungen zum Wiederholen. Sie werden mit jedem Mal leichter.",
+    "howToUse": "So funktioniert es",
+    "howToUseBody": "Such dir eine aus und mach sie eine Woche lang einmal am Tag. Nach fünf Mal fühlt sie sich meist langsam natürlich an."
   },
   "toasts": {
     "practiceLoggedTitle": "Übung protokolliert!",

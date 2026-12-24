@@ -62,7 +62,7 @@
     "cognitive": "Cognitivo",
     "emotional": "Regulación Emocional",
     "all": "Todas las Categorías",
-    "behavioral": "Behavioral",
+    "behavioral": "Conductual",
     "social": "Social",
     "description": "Filtra las habilidades por categoría para encontrar lo que mejor funcione para tus necesidades actuales"
   },
@@ -78,9 +78,9 @@
     "clearSearch": "Borrar búsqueda"
   },
   "difficulty": {
-    "beginner": "Beginner",
-    "intermediate": "Intermediate",
-    "advanced": "Advanced"
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "advanced": "Avanzado"
   },
   "skillsPanel": {
     "description": "Habilidades que practicas más de una vez. Cada una se vuelve más fácil cuanto más vuelves a ella, y tu práctica se guarda en tu historial.",
@@ -104,9 +104,9 @@
     "practiseToday": "Practica hoy",
     "practisedSome": "Ya practicado",
     "pickTopic": "Elige un tema",
-    "groupLead": "Prácticas cortas para repetir. Cada vez resultan más fáciles.",
-    "howToUse": "Cómo usarlo",
-    "howToUseBody": "Elige una y hazla una vez al día durante una semana. Tras cinco veces suele empezar a salir sola."
+    "groupLead": "Prácticas breves para repetir. Cada vez resultan más fáciles.",
+    "howToUse": "Cómo usarlas",
+    "howToUseBody": "Elige una y hazla una vez al día durante una semana. Después de cinco veces suele empezar a salir de forma natural."
   },
   "toasts": {
     "practiceLoggedTitle": "¡Práctica registrada!",

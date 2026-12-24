@@ -214,7 +214,7 @@ export function BoundaryBuilder() {
 
             {selectedArea && boundary.trim() && (
               <div className="flex justify-center">
-                <SaveAsMomentButton text={`In ${selectedArea}: ${boundary.trim()}${responseScript.trim() ? ` — ${responseScript.trim()}` : ''}`} />
+                <SaveAsMomentButton text={`${selectedArea}: ${boundary.trim()}${responseScript.trim() ? ` — ${responseScript.trim()}` : ''}`} />
               </div>
             )}
 

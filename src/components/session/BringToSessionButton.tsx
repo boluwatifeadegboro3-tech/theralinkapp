@@ -7,6 +7,7 @@ import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { toast } from '@/hooks/use-toast';
 import { addSessionTopic, buildSessionTopicText, type SessionTopicSource } from '@/lib/sessionTopics';
 import { cn } from '@/lib/utils';
+import { useSay } from '@/i18n/plain';
 
 interface BringToSessionButtonProps {
   /** The note saved to "To bring up". */
@@ -24,6 +25,7 @@ interface BringToSessionButtonProps {
  * therapist is asked about a session they do not have.
  */
 export function BringToSessionButton({ text, source, className, prompt }: BringToSessionButtonProps) {
+  const say = useSay();
   const { user } = useAuth();
   const { hasTherapist, loading } = useLinkedTherapist();
   const qc = useQueryClient();
@@ -37,7 +39,7 @@ export function BringToSessionButton({ text, source, className, prompt }: BringT
     const ok = await addSessionTopic(user.id, text, source);
     if (!ok) {
       setState('idle');
-      toast({ title: "Couldn't save that", description: 'Please try again.', variant: 'destructive' });
+      toast({ title: say("Couldn't save that"), description: say('Please try again.'), variant: 'destructive' });
       return;
     }
     setState('saved');
@@ -55,7 +57,7 @@ export function BringToSessionButton({ text, source, className, prompt }: BringT
       className={cn('min-h-11 gap-2', prompt ? 'mt-3' : className)}
     >
       {state === 'saved' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Bookmark className="h-4 w-4" aria-hidden="true" />}
-      {state === 'saved' ? 'Added for your next session' : state === 'saving' ? 'Saving…' : 'Bring to my next session'}
+      {state === 'saved' ? say('Added for your next session') : state === 'saving' ? say('Saving…') : say('Bring to my next session')}
     </Button>
   );
   if (!prompt) return button;

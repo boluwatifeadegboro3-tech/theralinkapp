@@ -35,7 +35,7 @@
     "retryHint": "Essa mensagem não foi enviada. Por favor, tente novamente.",
     "connectionIssue": "Problema de conexão",
     "deleteError": "Erro ao excluir a conversa",
-    "upgradePlus": "As suas respostas da Thera voltam amanhã."
+    "upgradePlus": "As respostas da Thera voltam amanhã."
   },
   "suggestions": {
     "title": "Tópicos Sugeridos",
@@ -351,7 +351,7 @@
     "placeholder": "Partilhe o que tem em mente..."
   },
   "dailyLimit": {
-    "title": "Chegou ao limite de respostas da Thera de hoje",
-    "body": "Voltam amanhã. A sua Caixa de ferramentas, Momentos e Biblioteca continuam aqui para si."
+    "title": "Chegou ao limite de respostas da Thera por hoje",
+    "body": "Voltam amanhã. O seu Kit de Ferramentas, os Momentos e a Biblioteca continuam aqui para si agora."
   }
 }

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
+import { useSay } from '@/i18n/plain';
 
 interface SlotProposal {
   id: string;
@@ -29,6 +30,7 @@ interface SessionSlotPickerProps {
 }
 
 export function SessionSlotPicker({ therapistClientId, therapistName }: SessionSlotPickerProps) {
+  const say = useSay();
   const { user, userRole } = useAuth();
   // Admin accounts book without paying; the booking rules enforce the same on the server.
   const needsPayment = (p: SlotProposal) => !!p.session_fee && userRole !== 'admin';
@@ -63,10 +65,10 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
         if (error || data?.booked || data?.refunded || !data?.pending) break;
         await new Promise((r) => setTimeout(r, 2000));
       }
-      if (error) toast({ title: "Couldn't confirm your booking yet", description: 'You have not been charged twice. Reload this page to check again.', variant: 'destructive' });
-      else if (data?.booked) toast({ title: 'Session booked', description: 'Payment received and your session is confirmed.' });
-      else if (data?.refunded) toast({ title: 'That time is no longer available', description: 'Your payment has been refunded in full.', variant: 'destructive' });
-      else toast({ title: 'Payment not completed', description: 'Your session is not booked yet.' });
+      if (error) toast({ title: say("Couldn't confirm your booking yet"), description: say('You have not been charged twice. Reload this page to check again.'), variant: 'destructive' });
+      else if (data?.booked) toast({ title: say('Session booked'), description: say('Payment received and your session is confirmed.') });
+      else if (data?.refunded) toast({ title: say('That time is no longer available'), description: say('Your payment has been refunded in full.'), variant: 'destructive' });
+      else toast({ title: say('Payment not completed'), description: say('Your session is not booked yet.') });
       const next = new URLSearchParams(searchParams);
       next.delete('booked');
       setSearchParams(next, { replace: true });
@@ -84,7 +86,7 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
     if (error || !data?.url) {
       let message = 'Please try again.';
       try { const body = await (error as any)?.context?.json?.(); if (typeof body?.error === 'string') message = body.error; } catch { /* keep default */ }
-      toast({ title: "Couldn't start the payment", description: message, variant: 'destructive' });
+      toast({ title: say("Couldn't start the payment"), description: message, variant: 'destructive' });
       await fetchProposals();
       return;
     }
@@ -133,7 +135,7 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
         proposal_expired: 'scheduling.acceptErrorExpired',
       };
       toast(code === 'payment_required'
-        ? { title: 'This time now needs payment', description: 'Your therapist has set a session fee. Ask them to send the time again so you can pay and book.', variant: 'destructive' }
+        ? { title: say('This time now needs payment'), description: say('Your therapist has set a session fee. Ask them to send the time again so you can pay and book.'), variant: 'destructive' }
         : { title: t(code && key[code] ? key[code] : 'scheduling.acceptError'), variant: 'destructive' });
       await fetchProposals();
     } finally {
@@ -186,7 +188,7 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
       </CardHeader>
       <CardContent className="px-4 pb-4 space-y-4">
         {proposals.some(needsPayment) && (
-          <p className="text-xs text-muted-foreground">Your session is confirmed once payment goes through. If the time stops being available, you're refunded in full.</p>
+          <p className="text-xs text-muted-foreground">{say("Your session is confirmed once payment goes through. If the time stops being available, you're refunded in full.")}</p>
         )}
         {proposals.map(proposal => {
           const slots: { index: 1 | 2 | 3; time: string }[] = [];
@@ -203,11 +205,11 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
               )}
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
                 <Clock className="h-3 w-3" />
-                {proposal.duration_minutes} min
+                {say('{{duration_minutes}} min', { duration_minutes: proposal.duration_minutes })}
                 {needsPayment(proposal) ? (
                   <span className="ml-2 inline-flex items-center gap-1 font-medium text-foreground">
                     <CreditCard className="h-3 w-3" aria-hidden="true" />
-                    {new Intl.NumberFormat(undefined, { style: 'currency', currency: (proposal.fee_currency || 'gbp').toUpperCase() }).format(Number(proposal.session_fee))} · pay to confirm
+                    {new Intl.NumberFormat(undefined, { style: 'currency', currency: (proposal.fee_currency || 'gbp').toUpperCase() }).format(Number(proposal.session_fee))} · {say('pay to confirm')}
                   </span>
                 ) : null}
               </div>
@@ -231,7 +233,7 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
                         onClick={() => handleAccept(proposal, index)}
                       >
                         {needsPayment(proposal) ? <CreditCard className="h-3 w-3" /> : <CalendarCheck className="h-3 w-3" />}
-                        {needsPayment(proposal) ? 'Pay & book' : t('scheduling.acceptSlot')}
+                        {needsPayment(proposal) ? say('Pay & book') : t('scheduling.acceptSlot')}
                       </Button>
                     </div>
                   );

@@ -21,6 +21,7 @@ import type { Client } from './types';
 import { parseGuideBrief, parseSessionBrief } from '@/lib/sessionBrief';
 import { GuideBriefView } from './GuideBriefView';
 import { SessionBriefView } from './SessionBriefView';
+import { useSay } from '@/i18n/plain';
 
 interface SessionPrepTabProps {
   activeClients: Client[];
@@ -142,6 +143,7 @@ export function SessionPrepTab({
   isLoading,
   generatedAt,
 }: SessionPrepTabProps) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
   const { user } = useAuth();
@@ -180,7 +182,7 @@ export function SessionPrepTab({
       if (error) throw error;
       toast({
         title: t('sessionPrep.saveToNotes'),
-        description: t('sessionPrep.savedToNotes') || 'Saved to Session Notes.',
+        description: t('sessionPrep.savedToNotes') || say('Saved to Session Notes.'),
       });
     } catch (err: any) {
       console.error('Save to notes failed:', err);
@@ -250,7 +252,7 @@ export function SessionPrepTab({
               <div className="rounded-xl border border-border/60 bg-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h4 className="font-semibold text-sm">{brief || guide ? clientName : `${t('sessionPrep.summaryTitle')}. ${clientName}`}</h4>
-                  {!brief && !guide && <Badge variant="secondary" className="text-[10px]">AI</Badge>}
+                  {!brief && !guide && <Badge variant="secondary" className="text-[10px]">{say('AI')}</Badge>}
                   {generatedAt && !brief && !guide && (
                     <Badge variant="outline" className="text-[10px] gap-1 text-muted-foreground">
                       <Clock className="h-2.5 w-2.5" />

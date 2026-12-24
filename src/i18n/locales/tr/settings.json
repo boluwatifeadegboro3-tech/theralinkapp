@@ -637,7 +637,7 @@
     "failed": "İşlem olmadı. Lütfen tekrar dene.",
     "loadFailed": "Planın yüklenemedi.",
     "retry": "Tekrar dene",
-    "none": "Aboneliğiniz yok. Theralink'teki her şey dahil.",
+    "none": "Aboneliğin yok. Theralink'teki her şey dahil.",
     "subscription": "Abonelik",
     "manage": "Yönet veya iptal et"
   },

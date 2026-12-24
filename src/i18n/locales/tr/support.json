@@ -35,7 +35,7 @@
     "retryHint": "O mesaj gönderilemedi. Lütfen tekrar deneyin.",
     "connectionIssue": "Bağlantı sorunu",
     "deleteError": "Konuşma silinirken hata oluştu",
-    "upgradePlus": "Thera yanıtlarınız yarın yeniden başlar."
+    "upgradePlus": "Thera yanıtların yarın yeniden başlıyor."
   },
   "suggestions": {
     "title": "Önerilen Konular",
@@ -351,7 +351,7 @@
     "placeholder": "Aklındakini paylaş..."
   },
   "dailyLimit": {
-    "title": "Bugünkü Thera yanıtlarına ulaştınız",
-    "body": "Yarın yeniden başlar. Araç Kutunuz, Anlarınız ve Kitaplığınız şimdi de burada."
+    "title": "Bugünkü Thera yanıtlarının sonuna geldin",
+    "body": "Yarın yeniden başlıyor. Araç Setin, Anlar ve Kitaplık şu anda da burada, senin için."
   }
 }

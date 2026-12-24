@@ -2819,6 +2819,7 @@ export type Database = {
           emailed_at: string | null
           id: string
           kind: string
+          pushed_at: string | null
           read_at: string | null
           route: string | null
           title: string
@@ -2833,6 +2834,7 @@ export type Database = {
           emailed_at?: string | null
           id?: string
           kind: string
+          pushed_at?: string | null
           read_at?: string | null
           route?: string | null
           title: string
@@ -2846,6 +2848,7 @@ export type Database = {
           emailed_at?: string | null
           id?: string
           kind?: string
+          pushed_at?: string | null
           read_at?: string | null
           route?: string | null
           title?: string
@@ -4199,6 +4202,28 @@ export type Database = {
           count?: number
           key?: string
           window_start?: string
+        }
+        Relationships: []
+      }
+      reading_translations: {
+        Row: {
+          created_at: string
+          language: string
+          source_hash: string
+          translation: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          language: string
+          source_hash: string
+          translation: string
+        }
+        Update: {
+          created_at?: string
+          language?: string
+          source_hash?: string
+          translation?: string
         }
         Relationships: []
       }

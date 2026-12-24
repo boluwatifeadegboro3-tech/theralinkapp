@@ -69,7 +69,7 @@
     "retryHint": "Wannan saƙo bai wuce ba. Don Allah a sake gwadawa.",
     "connectionIssue": "Matsalar haɗi",
     "deleteError": "Kuskure wajen share tattaunawa",
-    "upgradePlus": "Amsoshin Thera za su dawo gobe."
+    "upgradePlus": "Amsoshin Thera naka za su sake farawa gobe."
   },
   "suggestions": {
     "title": "Batutuwan Da Aka Shawarta",
@@ -352,6 +352,6 @@
   },
   "dailyLimit": {
     "title": "Ka kai iyakar amsoshin Thera na yau",
-    "body": "Za su dawo gobe. Akwatin kayan aiki, Lokuta da Ɗakin karatu suna nan a gare ka."
+    "body": "Za su sake farawa gobe. Kayan Aikinka, Moments da Laburare suna nan dominka a yanzu."
   }
 }

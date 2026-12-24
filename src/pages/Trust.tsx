@@ -6,8 +6,10 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { FROM_TRUST } from '@/components/legal/BackToTrust';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import heroPhoto from '@/assets/auth-misty-river.webp';
+import { useSay } from '@/i18n/plain';
 
 export default function Trust() {
+  const say = useSay();
   const { t } = useTranslation('landing');
   usePageMeta({ title: t('trustCentre.meta.title'), description: t('trustCentre.meta.description') });
   useEffect(() => { window.scrollTo(0, 0); }, []);

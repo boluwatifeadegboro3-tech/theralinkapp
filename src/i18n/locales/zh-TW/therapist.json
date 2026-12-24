@@ -785,8 +785,8 @@
       "planShort": "計畫",
       "payments": "付款",
       "payShort": "款項",
-      "brief": "諮商前",
-      "briefShort": "簡報"
+      "brief": "會談之前",
+      "briefShort": "摘要"
     },
     "goals": {
       "title": "治療目標",
@@ -1335,13 +1335,13 @@
     "removeWindow": "移除該時段",
     "saveError": "儲存失敗",
     "daysShort": [
-      "Sun",
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat"
+      "週日",
+      "週一",
+      "週二",
+      "週三",
+      "週四",
+      "週五",
+      "週六"
     ],
     "suppressShort": "暫停所有通知",
     "suppressDescShort": "不推送也不寄電子郵件。開啟 Theralink 時會顯示訊號。",
@@ -1488,10 +1488,10 @@
     "tryPrefix": "嘗試：{{label}}",
     "journalPromptTitle": "給您的日記提示",
     "journalPrompts": [
-      "What's been hardest to name this week?",
-      "When did you feel most like yourself recently?",
-      "What does your body know that your mind hasn't caught up to?",
-      "What would feel like a kindness to yourself today?"
+      "這週最難以名狀的是什麼？",
+      "最近你什麼時候感覺最像自己？",
+      "你的身體知道，但你的思維還沒跟上的是什麼？",
+      "今天對自己溫柔一點，會是什麼樣子？"
     ],
     "copyLink": "複製連結",
     "linkCopied": "連結已複製",
@@ -1776,7 +1776,7 @@
     "fields": {
       "displayName": "顯示名稱",
       "pronouns": "代詞",
-      "pronounsPlaceholder": "she/her",
+      "pronounsPlaceholder": "她/她的",
       "professionalTitle": "職業頭銜",
       "professionalTitlePlaceholder": "例如：諮詢師、心理治療師、Dr",
       "professionalTitleHelp": "用於問候語和檔案頁面。留空則僅顯示您的姓名。",
@@ -2634,7 +2634,7 @@
         "why": "更完整地呈現您的受訓經歷，有助客戶找到合適的人選。"
       },
       {
-        "label": "Media & web",
+        "label": "媒體與網路",
         "why": "一段簡短的介紹影片和執業網站連結，能讓檔案的轉換率提高 3 倍。"
       },
       {
@@ -2665,38 +2665,38 @@
     "applicationSavedWarningDescFallback": "管理員可能暫時看不到此內容。如果您遲遲沒有收到回覆，請聯絡支援團隊。",
     "arrays": {
       "challenges": [
-        "Admin & notes",
+        "行政與筆記",
         "追蹤客戶進展",
         "客戶參與度",
-        "Session prep",
-        "Other"
+        "療程準備",
+        "其他"
       ],
       "referralSources": [
-        "Search",
-        "Social media",
-        "Colleague",
-        "Conference",
-        "Other"
+        "搜尋",
+        "社群媒體",
+        "同事",
+        "研討會",
+        "其他"
       ],
       "sessionFormats": [
         {
           "v": "in_person",
-          "l": "In person"
+          "l": "線下面談"
         },
         {
           "v": "online",
-          "l": "Online"
+          "l": "線上"
         },
         {
           "v": "both",
-          "l": "Both"
+          "l": "兩者皆可"
         }
       ],
       "availabilitySlots": [
         "平日上午",
         "平日下午",
         "平日晚上",
-        "Weekends"
+        "週末"
       ]
     },
     "step1": {
@@ -2896,57 +2896,57 @@
   "signup": {
     "arrays": {
       "specialties": [
-        "Anxiety",
-        "Depression",
-        "Trauma & PTSD",
-        "Relationship Issues",
-        "Family Therapy",
-        "Grief & Loss",
-        "Addiction & Recovery",
-        "Eating Disorders",
+        "焦慮",
+        "憂鬱",
+        "創傷與創傷後壓力症",
+        "人際關係問題",
+        "家庭治療",
+        "哀傷與失落",
+        "成癮與康復",
+        "飲食失調",
         "OCD",
-        "Stress Management",
-        "Self-Esteem",
-        "Life Transitions",
-        "LGBTQ+ Issues",
-        "Anger Management",
-        "Career Counseling",
-        "Couples Therapy",
-        "Child & Adolescent",
-        "Burnout"
+        "壓力管理",
+        "自我價值感",
+        "人生轉折",
+        "LGBTQ+ 議題",
+        "憤怒管理",
+        "職業諮詢",
+        "伴侶治療",
+        "兒童與青少年",
+        "職業倦怠"
       ],
       "languages": [
-        "English",
-        "Spanish",
-        "French",
-        "German",
-        "Arabic",
-        "Hindi",
-        "Urdu",
-        "Portuguese",
-        "Italian",
-        "Mandarin"
+        "英語",
+        "西班牙語",
+        "法語",
+        "德語",
+        "阿拉伯語",
+        "印地語",
+        "烏爾都語",
+        "葡萄牙語",
+        "義大利語",
+        "華語"
       ],
       "clientCountries": [
-        "United Kingdom",
-        "Ireland",
-        "United States",
-        "Canada",
-        "Australia",
-        "New Zealand",
-        "Nigeria",
-        "South Africa",
-        "India",
-        "Worldwide online"
+        "英國",
+        "愛爾蘭",
+        "美國",
+        "加拿大",
+        "澳大利亞",
+        "紐西蘭",
+        "奈及利亞",
+        "南非",
+        "印度",
+        "全球線上"
       ],
       "sessionFormats": [
         {
           "value": "online",
-          "label": "Online"
+          "label": "線上"
         },
         {
           "value": "in_person",
-          "label": "In person"
+          "label": "線下面談"
         },
         {
           "value": "both",
@@ -2956,33 +2956,33 @@
       "therapyTypes": [
         {
           "value": "individual",
-          "label": "Individual"
+          "label": "個人"
         },
         {
           "value": "couples",
-          "label": "Couples"
+          "label": "伴侶"
         },
         {
           "value": "family",
-          "label": "Family"
+          "label": "家庭"
         },
         {
           "value": "group",
-          "label": "Group"
+          "label": "團體"
         }
       ],
       "safetyItems": [
-        "I understand Theralink is a support tool, not a crisis service",
-        "I accept clinical responsibility for clients I work with on this platform",
-        "I will not use the platform with high-risk clients without additional in-person support",
-        "I agree to maintain client confidentiality in line with my professional obligations",
-        "I acknowledge that Theralink may audit platform activity for safety compliance"
+        "我理解 Theralink 是一款輔助工具，而不是危機服務",
+        "我接受對我在此平台上服務的客戶負起臨床責任",
+        "我不會在沒有額外當面支援的情況下，在平台上服務高風險客戶",
+        "我同意按照我的職業義務保護客戶的保密資訊",
+        "我理解 Theralink 可能出於安全合規目的稽核平台活動"
       ],
       "agreementItems": [
-        "I confirm all credentials and information provided are accurate and can be verified",
-        "I agree to the Theralink Therapist Terms of Service",
-        "I understand my profile will only be visible to clients after approval",
-        "I agree to respond to client messages within 48 hours"
+        "我確認所提供的所有資格和資訊均真實準確，可供核實",
+        "我同意 Theralink 治療師服務條款",
+        "我理解我的檔案只有在獲批後才會對客戶可見",
+        "我同意在 48 小時內回覆客戶訊息"
       ]
     },
     "schema": {
@@ -3287,21 +3287,21 @@
     "toastInvalidTimeTitle": "時間無效",
     "toastInvalidTimeDescription": "請選擇未來的日期和時間",
     "toastScheduleFailedDescription": "安排影片會話失敗",
-    "bookTitle": "預約諮商",
+    "bookTitle": "預約會談",
     "withVideo": "與 {{name}} · 視訊通話",
     "dayLabel": "日期",
     "timeLabel": "時間",
     "otherTime": "其他時間",
-    "lengthLabel": "時長",
+    "lengthLabel": "時間長度",
     "minutes": "分鐘",
     "customLength": "{{n}} 分鐘",
     "noteFor": "給 {{name}} 的備註",
     "optional": "選填",
-    "notePlaceholder": "事先需要準備或思考的事",
-    "paySummary": "{{name}} 支付你的 {{fee}} 費用以確認。視訊連結會顯示在你們雙方的諮商中。",
-    "bookSummary": "視訊連結會顯示在你們雙方的諮商中。不需安裝應用程式。",
+    "notePlaceholder": "需要事先準備或想一想的事",
+    "paySummary": "{{name}} 支付你的 {{fee}} 費用後即確認預約。視訊連結會出現在你們雙方的「療程」中。",
+    "bookSummary": "視訊連結會出現在你們雙方的「療程」中。不需要安裝應用程式。",
     "sendTo": "傳送給 {{name}}",
-    "bookBtn": "預約諮商",
+    "bookBtn": "預約會談",
     "chooseDay": "選擇日期"
   },
   "taskManager": {
@@ -3669,20 +3669,20 @@
     "turnOff": "關閉連結"
   },
   "guideBrief": {
-    "checkInsFailed": "無法載入簽到紀錄。請稍後再試。",
+    "checkInsFailed": "無法載入對方的簽到。請稍後再試。",
     "noCheckIns": "最近幾週沒有分享簽到。",
-    "noWords": "簽到未附備註",
-    "sharingPending": "{{name}} 尚未選擇要與你分享的內容，因此可參考的資訊不多。",
-    "since": "自上次諮商以來",
-    "nothingSince": "自上次見面後沒有分享內容。",
-    "points": "可以談的重點",
+    "noWords": "已簽到，沒有留言",
+    "sharingPending": "{{name}} 還沒有選擇要與你分享哪些內容，所以目前可參考的資訊很少。",
+    "since": "上次會談以來",
+    "nothingSince": "自你們上次見面以來，沒有分享新內容。",
+    "points": "可以聊的重點",
     "youCouldAsk": "你可以問",
-    "fromLast": "來自上次諮商",
+    "fromLast": "來自上次會談",
     "helped": "本週有幫助的事",
-    "checkIns": "簽到紀錄",
-    "checkInsHint": "打開任一則即可閱讀完整對話。",
+    "checkIns": "對方的簽到",
+    "checkInsHint": "打開任何一則，即可閱讀完整對話。",
     "changed": "有哪些變化",
-    "recordOnly": "直接根據 {{name}} 選擇分享的內容和你的筆記撰寫。",
-    "footer": "由 Thera 根據 {{name}} 選擇分享的內容和你的筆記整理。請以你自己的判斷核對。"
+    "recordOnly": "直接根據 {{name}} 選擇分享的內容和你的筆記寫成。",
+    "footer": "由 Thera 根據 {{name}} 選擇分享的內容和你的筆記整理而成。請搭配你自己的判斷加以確認。"
   }
 }

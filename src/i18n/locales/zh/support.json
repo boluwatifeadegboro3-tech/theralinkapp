@@ -35,7 +35,7 @@
     "retryHint": "该消息未能发送，请重试。",
     "connectionIssue": "连接出现问题",
     "deleteError": "删除对话失败",
-    "upgradePlus": "你的 Thera 回复明天恢复。"
+    "upgradePlus": "你的 Thera 回复明天会重新开始。"
   },
   "suggestions": {
     "title": "建议的主题",
@@ -352,6 +352,6 @@
   },
   "dailyLimit": {
     "title": "今天的 Thera 回复已用完",
-    "body": "明天会恢复。工具箱、时刻和资料库现在仍可使用。"
+    "body": "明天会重新开始。你的工具箱、瞬间和资料库现在依然在这里陪着你。"
   }
 }

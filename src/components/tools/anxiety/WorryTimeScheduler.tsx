@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { useSay } from '@/i18n/plain';
 
 type WorryEntry = {
   id: string;
@@ -56,6 +57,7 @@ function resolveRevisitTime(option: RevisitOption, now: Date): Date {
 const REVISIT_OPTIONS: RevisitOption[] = ['in1Hour', 'in2Hours', 'thisEvening', 'tomorrowMorning'];
 
 export function WorryTimeScheduler() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -362,7 +364,7 @@ export function WorryTimeScheduler() {
               </div>
               {processingWorry && resolution.trim() && (
                 <div className="flex justify-center">
-                  <SaveAsMomentButton text={`${processingWorry.worry} — decided: ${resolution.trim()}`} />
+                  <SaveAsMomentButton text={say('{{worry}} — decided: {{resolution}}', { worry: processingWorry.worry, resolution: resolution.trim() })} />
                 </div>
               )}
               <Button

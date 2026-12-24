@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { format } from '@/lib/dateFormat';
 import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 import { humanizeValue } from '@/lib/humanLabels';
+import { useSay } from '@/i18n/plain';
 
 interface Preview {
   request_id: string;
@@ -43,10 +44,11 @@ interface Props {
 }
 
 function Field({ label, value }: { label: string; value: string | null | undefined }) {
+  const say = useSay();
   return (
     <div className="space-y-0.5">
       <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className={`text-sm whitespace-pre-wrap break-words [overflow-wrap:anywhere] ${value ? 'text-foreground' : 'text-muted-foreground italic'}`}>{value || 'Not answered'}</p>
+      <p className={`text-sm whitespace-pre-wrap break-words [overflow-wrap:anywhere] ${value ? 'text-foreground' : 'text-muted-foreground italic'}`}>{value || say('Not answered')}</p>
     </div>
   );
 }
@@ -56,6 +58,7 @@ function Field({ label, value }: { label: string; value: string | null | undefin
  * Includes sensitive intake answers; visible only to the reviewing therapist.
  */
 export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, onDecline, busy }: Props) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const [data, setData] = useState<Preview | null>(null);
   const [loading, setLoading] = useState(false);
@@ -108,7 +111,7 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
               {t('clientRequestPreviewDialog.onlySharedNote')}
             </p>
             <section aria-labelledby="request-about-heading" className="space-y-4">
-            <h3 id="request-about-heading" className="text-base font-semibold">About them</h3>
+            <h3 id="request-about-heading" className="text-base font-semibold">{say('About them')}</h3>
             <Field label={t('clientRequestPreviewDialog.nameLabel', 'Name')} value={data.display_name} />
             <Field label={t('clientRequestPreviewDialog.countryLabel', 'Country')} value={data.country} />
             <Field label={t('clientRequestPreviewDialog.pronounsLabel')} value={data.pronouns} />
@@ -117,13 +120,13 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
                 <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t('clientRequestPreviewDialog.lookingForSupport')}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {goals.map((g) => (
-                    <span key={g} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{isKnownExperienceId(g) ? focusAreaLabel(t, g) : humanizeValue(g)}</span>
+                    <span key={g} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{isKnownExperienceId(g) ? focusAreaLabel(t, g) : humanizeValue(g, say)}</span>
                   ))}
                 </div>
               </div>
             )}
-            <Field label={t('clientRequestPreviewDialog.typicalAvailabilityLabel')} value={humanizeValue(data.typical_availability)} />
-            <Field label={t('clientRequestPreviewDialog.supportPreferenceLabel')} value={humanizeValue(data.support_preference)} />
+            <Field label={t('clientRequestPreviewDialog.typicalAvailabilityLabel')} value={humanizeValue(data.typical_availability, say)} />
+            <Field label={t('clientRequestPreviewDialog.supportPreferenceLabel')} value={humanizeValue(data.support_preference, say)} />
             {data.message && (
               <div className="space-y-0.5">
                 <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t('clientRequestPreviewDialog.theirNote')}</p>
@@ -133,7 +136,7 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
 
             </section>
             <section aria-labelledby="request-intake-heading" className="border-t border-border pt-4 space-y-4">
-              <h3 id="request-intake-heading" className="text-base font-semibold">Intake form</h3>
+              <h3 id="request-intake-heading" className="text-base font-semibold">{say('Intake form')}</h3>
               {!data.intake_submitted_at ? (
                 <p className="text-sm text-muted-foreground">{t('clientDetail.intakeForm.notSubmitted')}</p>
               ) : (
@@ -163,7 +166,7 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
         </div>
         {!loading && data && (
           <footer className="sticky bottom-0 shrink-0 border-t border-border bg-card px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
-            {data.status === 'pending' && !data.intake_submitted_at && <p id="request-intake-required" className="mb-2 text-xs text-muted-foreground">Accept is unavailable until an intake form is attached.</p>}
+            {data.status === 'pending' && !data.intake_submitted_at && <p id="request-intake-required" className="mb-2 text-xs text-muted-foreground">{say('Accept is unavailable until an intake form is attached.')}</p>}
             {data.status === 'pending' ? (
               <div className="flex gap-2 justify-end pt-2">
                 <Button variant="outline" size="sm" onClick={onDecline} disabled={busy}>

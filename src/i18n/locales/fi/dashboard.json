@@ -2407,7 +2407,7 @@
     "dismissAriaLabel": "Ei nyt"
   },
   "theraPulseCard": {
-    "label": "Thera Pulse",
+    "label": "Theran pulssi",
     "dismissAriaLabel": "Sulje pulssi",
     "scaleLow": "Matala",
     "scaleHigh": "Korkea",
@@ -3059,10 +3059,10 @@
       "momentAnxiousWrite": "Ahdistus: kirjoitettu ylös",
       "momentCantSleepWrite": "Uneton: kirjoitettu ylös",
       "momentNumbWrite": "Turtunut: kirjoitettu ylös",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "momentAshamedWrite": "Häpeä: lempeitä sanoja",
+      "momentTearfulWrite": "Itku herkässä: mistä on kyse",
+      "momentDreadingWrite": "Tulevan pelko: yksi pieni askel",
+      "momentGuiltyWrite": "Syyllisyys: hyvitä tai päästä irti",
       "momentRestlessWrite": "Levoton: seuraava askel",
       "momentCustomWrite": "Oma Hetkesi",
       "momentSelfDoubtWrite": "Itsensä epäily: kirjoitettuna",

@@ -43,8 +43,8 @@
     "timerHint": "Ihe ndekọ oge bụ naanị maka nsochi. Were ego ọ bụla ị chọrọ. Kwụsị nwa oge mgbe ọ bụla.",
     "hearAgain": "Nụ ntụziaka ahụ ọzọ",
     "doItAgain": "Mee ya ọzọ",
-    "kicker": "Omume kwa ụbọchị · ihe dịka nkeji {{count}}",
-    "startGuided": "Bido, otu nzọụkwụ n’otu oge"
+    "kicker": "Mmega kwa ụbọchị · ihe dị ka nkeji {{count}}",
+    "startGuided": "Malite, otu nzọụkwụ n'otu oge"
   },
   "confidence": {
     "title": "Olee otu ntụkwasị obi gị dị?",
@@ -102,11 +102,11 @@
     "minutes": "Nkeji {{count}}",
     "learned": "Amụtala ya",
     "practiseToday": "Mee ya taa",
-    "practisedSome": "Emeela ya na mbụ",
+    "practisedSome": "Emeela ya mbụ",
     "pickTopic": "Họrọ isiokwu",
-    "groupLead": "Obere omume a na-emegharị. Ha na-adị mfe karịa oge ọ bụla.",
+    "groupLead": "Mmega dị mkpụmkpụ a ga-emeghachi. Ha na-adịkwu mfe oge ọ bụla.",
     "howToUse": "Otu esi eji ya",
-    "howToUseBody": "Họrọ otu ma mee ya otu ugboro kwa ụbọchị ruo otu izu. Mgbe ugboro ise gasịrị, ọ na-adịkarị ka ihe okike."
+    "howToUseBody": "Họrọ otu ma mee ya otu ugboro n'ụbọchị ruo otu izu. Mgbe i mechara ya ugboro ise, ọ na-amalitekarị ịdị ka ihe i ji ahụ mara."
   },
   "toasts": {
     "practiceLoggedTitle": "Edekọla omume!",

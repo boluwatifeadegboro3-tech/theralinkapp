@@ -13,6 +13,7 @@ import { parseMomentChip } from '@/lib/momentChip';
 import { momentImageForPath } from '@/lib/momentImages';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 
 interface ChatMessageProps {
   message: Message;
@@ -23,6 +24,7 @@ interface ChatMessageProps {
 }
 
 export function ChatMessage({ message, analysis, onChipClick, offerSessionTopic }: ChatMessageProps) {
+  const say = useSay();
   const { t } = useTranslation('support');
   const isUser = message.role === 'user';
   const [copied, setCopied] = useState(false);
@@ -107,7 +109,7 @@ export function ChatMessage({ message, analysis, onChipClick, offerSessionTopic 
                   variant="ghost"
                   size="icon"
                   onClick={handleCopy}
-                  aria-label={copied ? 'Copied' : 'Copy'}
+                  aria-label={copied ? say('Copied') : say('Copy')}
                   className="absolute -top-2 -right-2 h-6 w-6 rounded-full bg-card border border-border shadow-sm text-muted-foreground hover:text-foreground opacity-60 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                 >
                   {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
@@ -118,7 +120,7 @@ export function ChatMessage({ message, analysis, onChipClick, offerSessionTopic 
             {/* Save what they said for their therapist (hidden without one). */}
             {isUser && offerSessionTopic && (
               <div className="mt-2 flex justify-end">
-                <BringToSessionButton text={`From Thera: ${message.content}`} source="thera" />
+                <BringToSessionButton text={say('From Thera: {{content}}', { content: message.content })} source="thera" />
               </div>
             )}
 

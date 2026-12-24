@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getCheckInReturn, consumeCheckInReturn } from '@/lib/checkin/planReturn';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { useSay } from '@/i18n/plain';
 
 export const ACTIVE_CHECKIN_PLAN_KEY = 'theralink:active_checkin_plan';
 
@@ -45,6 +46,7 @@ function readActivePlan(): ActivePlan | null {
 const HIDDEN_PATHS = ['/check-in', '/journal/new'];
 
 export function ResumeCheckInBanner() {
+  const say = useSay();
   const location = useLocation();
   const navigate = useNavigate();
   const [plan, setPlan] = useState<ActivePlan | null>(null);
@@ -88,7 +90,7 @@ export function ResumeCheckInBanner() {
         onClick={() => navigate(`/check-in?resume=${encodeURIComponent(plan.checkInId)}`)}
         className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-[13px] text-background shadow-md transition-shadow hover:shadow-lg"
       >
-        Back to your check-in plan
+        {say('Back to your check-in plan')}
         <ArrowRight className="w-3.5 h-3.5" />
       </button>
     </div>

@@ -25,6 +25,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { Database } from '@/integrations/supabase/types';
+import { useSay } from '@/i18n/plain';
 
 type PaidStatus = 'unpaid' | 'paid' | 'waived';
 
@@ -49,6 +50,7 @@ interface SessionChargesCardProps {
 const CPT_OPTIONS = ['90791', '90832', '90834', '90837', '90847'];
 
 export function SessionChargesCard({ therapistId, clientId }: SessionChargesCardProps) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
   const [charges, setCharges] = useState<SessionCharge[]>([]);
@@ -212,7 +214,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
                       : charge.paid_status === 'waived'
                         ? t('sessionCharges.statusWaived')
                         : t('sessionCharges.statusUnpaid')}
-                    {charge.paid_via === 'card' && ' · card'}
+                    {charge.paid_via === 'card' && say(' · card')}
                   </Button>
                 </div>
               ))}
@@ -232,7 +234,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
               <Input id="charge-amount" type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="charge-currency">Currency</Label>
+              <Label htmlFor="charge-currency">{say('Currency')}</Label>
               <Select value={currency} onValueChange={setCurrency}>
                 <SelectTrigger id="charge-currency"><SelectValue /></SelectTrigger>
                 <SelectContent>{['gbp', 'usd', 'eur', 'cad', 'aud'].map(value => <SelectItem key={value} value={value}>{value.toUpperCase()}</SelectItem>)}</SelectContent>

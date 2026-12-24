@@ -52,7 +52,7 @@
     "retryHint": "Pesan itu tidak terkirim. Silakan coba lagi.",
     "connectionIssue": "Masalah koneksi",
     "deleteError": "Gagal menghapus percakapan",
-    "upgradePlus": "Balasan Thera tersedia lagi besok."
+    "upgradePlus": "Balasan Thera Anda dimulai lagi besok."
   },
   "suggestions": {
     "title": "Topik yang Disarankan",
@@ -351,7 +351,7 @@
     "placeholder": "Ceritakan apa yang ada di pikiran Anda..."
   },
   "dailyLimit": {
-    "title": "Balasan Thera hari ini sudah habis",
-    "body": "Akan tersedia lagi besok. Kotak Alat, Momen, dan Perpustakaan tetap ada untuk Anda."
+    "title": "Anda sudah mencapai batas balasan Thera hari ini",
+    "body": "Balasan dimulai lagi besok. Perangkat, Momen, dan Perpustakaan tetap ada di sini untuk Anda sekarang."
   }
 }

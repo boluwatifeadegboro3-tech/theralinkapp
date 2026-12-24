@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Chatta con Thera",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Cruscotto"
   },
   "chat": {
     "placeholder": "Messaggia Thera...",
@@ -351,7 +351,7 @@
     "placeholder": "Racconta cosa hai in mente..."
   },
   "dailyLimit": {
-    "title": "Hai raggiunto le risposte di Thera di oggi",
-    "body": "Ripartono domani. Strumenti, Momenti e Biblioteca sono qui per te."
+    "title": "Hai raggiunto il limite di risposte di Thera per oggi",
+    "body": "Ripartono domani. Il tuo Kit di strumenti, i Momenti e la Libreria sono ancora qui per te adesso."
   }
 }

@@ -618,48 +618,48 @@
             "time": "3分"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "恥ずかしさを和らげる",
+            "description": "こみ上げる恥ずかしさや気まずさを和らげます",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "涙が出そうなとき",
+            "description": "涙の波を安全にやり過ごします",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "この先のことが怖いとき",
+            "description": "これから起こることへの恐れを、小さな一歩に変えます",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "罪悪感と向き合う",
+            "description": "罪悪感が見合ったものか確かめ、償うか手放します",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "心が痛むとき",
+            "description": "別れや大切な関係を失った後の痛みを落ち着かせます",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "嫉妬を感じたとき",
+            "description": "嫉妬やうらやましさに気づき、行動には移さずにいます",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "ふるさとが恋しい",
+            "description": "ホームシックのときや、遠くの人が恋しいときの慰めに",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "試験や面接の緊張",
+            "description": "試験やテスト、面接の前の緊張を和らげます",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "けんかのあと",
+            "description": "衝突の後に気持ちを静め、落ち着いた次の一歩を選びます",
             "time": "3 min"
           },
           "sensory-reset": {
@@ -867,7 +867,7 @@
     "unsavedWhat": "このエクササイズで書いた内容",
     "pickTopic": "トピックを選ぶ",
     "howToUse": "使い方",
-    "howToUseBody": "まずは一番短いものから。役立ったら保存し、合わなければ次を試しましょう。",
+    "howToUseBody": "いちばん短いものから始めましょう。役に立ったら保存を。合わなければ、次を試してみてください。",
     "seeAllInTopic": "このトピックの{{count}}件をすべて見る"
   },
   "habitTracker": {
@@ -875,7 +875,7 @@
     "description": "毎日の習慣を積み重ねましょう。各日にチェックを入れて、週ごとの進捗を確認できます。",
     "addPlaceholder": "例：薬を飲む、15分歩く...",
     "emptyState": "上のボックスに最初の習慣を追加して、記録を始めましょう",
-    "habitColumn": "Habit",
+    "habitColumn": "習慣",
     "habitAdded": "習慣を追加しました",
     "habitRemoved": "習慣を削除しました",
     "toastSaveFailedTitle": "その変更を保存できませんでした",
@@ -914,7 +914,7 @@
     "description": "恐れている状況に、不安の少ないものから多いものへと段階的に向き合っていきます。",
     "addStep": "ステップを追加",
     "placeholder": "恐れている状況を説明してください...",
-    "intensityLabel": "Intensity",
+    "intensityLabel": "強さ",
     "markSuccess": "成功した挑戦としてマーク",
     "recordAttempt": "挑戦を記録",
     "emptyState": "まだ項目がありません。最初の恐れを追加して始めましょう。",
@@ -945,7 +945,7 @@
     "evidenceAgainstPlaceholder": "この考えに反する証拠は何ですか？考えてみましょう...",
     "balancedPlaceholder": "この考えについて、よりバランスの取れた現実的な表現を書いてみましょう...",
     "prev": "Previous",
-    "next": "Next",
+    "next": "次へ",
     "history": "これまでのチャレンジ",
     "guidingQuestions": "ガイドとなる質問",
     "saved": "思考チャレンジを保存しました！",
@@ -1137,12 +1137,12 @@
     "completedPlaceholder": "完了したことを説明してください…",
     "distractionPlaceholder": "何が気を散らしていますか？",
     "start": "集中を開始",
-    "pause": "Pause",
-    "resume": "Resume",
-    "reset": "Reset",
+    "pause": "一時停止",
+    "resume": "再開",
+    "reset": "リセット",
     "focusTime": "集中タイム",
     "breakTime": "休憩タイム",
-    "distractions": "Distractions",
+    "distractions": "気が散るもの",
     "toastSavedTitle": "フォーカスブロックを保存しました",
     "toastSaveFailedTitle": "保存できませんでした",
     "howToSummary": "タスクをひとつと時間枠を選びます。気が散ることは、行動せずに書き留めます。",
@@ -1183,8 +1183,8 @@
     "actionableMessage": "計画を立てましたね。では、その最初の小さな一歩を踏み出しましょう。",
     "releaseMessage": "コントロールできないことを手放すことを選びましたね。それには強さが必要です。",
     "isActionable": "これは行動に移せることですか？",
-    "yes": "Yes",
-    "no": "No",
+    "yes": "はい",
+    "no": "いいえ",
     "whatCanYouDo": "それについて何ができますか？",
     "startOver": "最初からやり直す",
     "identifyHeading": "何を考えていますか？",
@@ -1500,11 +1500,11 @@
     "warningSigns": "警告サイン",
     "copingStrategies": "対処法",
     "trustedContacts": "信頼できる連絡先",
-    "professionals": "Professionals",
+    "professionals": "専門家",
     "safeEnvironment": "安全な環境",
     "reasonsToLive": "生きる理由",
-    "namePlaceholder": "Name",
-    "phonePlaceholder": "Phone",
+    "namePlaceholder": "名前",
+    "phonePlaceholder": "電話番号",
     "serviceNamePlaceholder": "名前／サービス",
     "safeEnvironmentPlaceholder": "あなたの環境をより安全にするためにできるステップ...",
     "reasonsPlaceholder": "あなたにとって最も大切なもの。人、目標、価値観など...",
@@ -1582,7 +1582,7 @@
       }
     ],
     "saved": "翻訳を保存しました！",
-    "journal": "Journal",
+    "journal": "ジャーナル",
     "innerCriticSays": "内なる批評家はこう言う：",
     "compassionateTranslationLabel": "思いやりのある言い換え：",
     "tryThis": "これを試してみて：",
@@ -1616,7 +1616,7 @@
     "topicToExplorePlaceholder": "最も探求したいテーマ、話題、感情…",
     "questionsForTherapist": "セラピストへの質問",
     "questionsPlaceholder": "気になっていることや聞きたいこと…",
-    "save": "Save",
+    "save": "保存",
     "saved": "セッション準備を保存しました！",
     "digestHeading": "セッション前ダイジェスト",
     "digestSubheading": "セラピーセッションの準備をしましょう。セラピストはこのメモを見ることができます",
@@ -1698,7 +1698,7 @@
     "challengesPlaceholder": "つらかった状況、感情、パターンなど…",
     "learningLabel": "重要な学び",
     "learningPlaceholder": "自己批判ではなく。ひとつだけ、正直な学びを…",
-    "save": "Save",
+    "save": "保存",
     "saved": "振り返りを保存しました！",
     "subheading": "意図を持って一週間を締めくくる3つの質問",
     "lastReflection": "最終振り返り {{time}}",
@@ -1725,9 +1725,9 @@
     "challengePlaceholder": "あなたの社会的な課題を説明してください…",
     "reflectionPlaceholder": "何が起きましたか？何に気づきましたか？",
     "addChallenge": "課題を追加",
-    "completed": "Completed",
-    "skipped": "Skipped",
-    "pending": "Pending",
+    "completed": "完了",
+    "skipped": "スキップしました",
+    "pending": "保留中",
     "emptyState": "まだ記録された課題はありません",
     "toastAddedTitle": "チャレンジを追加しました",
     "toastAddFailedTitle": "チャレンジを保存できませんでした",
@@ -1788,9 +1788,9 @@
         "description": "進歩を維持している段階。後退に対処し、新しいパターンを強化している。"
       }
     },
-    "save": "Save",
+    "save": "保存",
     "saved": "ワークシートを保存しました！",
-    "history": "History",
+    "history": "履歴",
     "toastSavedTitle": "ワークシートを保存しました",
     "toastSaveFailedTitle": "保存できませんでした",
     "howToSummary": "変化の今の段階を知ると、先に進みすぎず、自分に合った次の一歩を選べます。",
@@ -1803,10 +1803,10 @@
   },
   "common": {
     "cancel": "戻る",
-    "save": "Save",
-    "back": "Back",
-    "next": "Next",
-    "delete": "Delete",
+    "save": "保存",
+    "back": "戻る",
+    "next": "次へ",
+    "delete": "削除",
     "howItWorks": "使い方"
   },
   "burnoutDiagnostic": {

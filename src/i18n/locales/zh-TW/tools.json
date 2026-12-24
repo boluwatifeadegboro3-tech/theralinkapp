@@ -583,48 +583,48 @@
             "time": "5分鐘"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "緩解羞愧",
+            "description": "緩和突然湧上的羞愧或尷尬",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "當眼淚快要流下來時",
+            "description": "讓一陣淚水安全地流過",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "害怕即將到來的事",
+            "description": "把對即將到來的事的忐忑，化為一小步",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "梳理內疚",
+            "description": "看看內疚是否合理，然後彌補或放下",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "當你心痛時",
+            "description": "在分手或失去一段感情後，安撫心裡的痛",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "當嫉妒出現時",
+            "description": "覺察嫉妒或羨慕，但不被它牽著走",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "想家",
+            "description": "想家或思念遠方的人時，給自己一點安慰",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "考試或面試緊張",
+            "description": "在考試、測驗或面試前平復緊張",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "爭吵之後",
+            "description": "衝突過後冷靜下來，選擇平和的下一步",
             "time": "3 min"
           },
           "come-back-to-now": {
@@ -865,17 +865,17 @@
     },
     "backTo": "返回{{section}}",
     "unsavedWhat": "你在此練習中寫下的內容",
-    "pickTopic": "選擇主題",
+    "pickTopic": "選一個主題",
     "howToUse": "使用方式",
-    "howToUseBody": "先從最短的開始。有幫助就儲存，沒有就試下一個。",
-    "seeAllInTopic": "查看本主題全部 {{count}} 項"
+    "howToUseBody": "從最短的開始。如果有幫助，就儲存下來。如果沒有，就試試下一個。",
+    "seeAllInTopic": "查看此主題的全部 {{count}} 項"
   },
   "habitTracker": {
     "title": "習慣追蹤器",
     "description": "養成穩定的日常習慣。每天打勾，檢視每週的進展。",
     "addPlaceholder": "例如：按時服藥、步行15分鐘...",
     "emptyState": "在上方新增你的第一個習慣，開始追蹤",
-    "habitColumn": "Habit",
+    "habitColumn": "習慣",
     "habitAdded": "已新增習慣",
     "habitRemoved": "已移除習慣",
     "toastSaveFailedTitle": "無法儲存該更改",
@@ -914,7 +914,7 @@
     "description": "從最不焦慮到最焦慮，逐步面對你所害怕的情境。",
     "addStep": "新增一級",
     "placeholder": "描述你害怕的情境...",
-    "intensityLabel": "Intensity",
+    "intensityLabel": "強度",
     "markSuccess": "標記為成功嘗試",
     "recordAttempt": "記錄一次嘗試",
     "emptyState": "還沒有專案。新增你的第一個恐懼，開始使用。",
@@ -946,7 +946,7 @@
     "evidenceAgainstPlaceholder": "有哪些證據與這個想法相矛盾？想一想...",
     "balancedPlaceholder": "寫下一個更平衡、更符合現實的表述...",
     "prev": "Previous",
-    "next": "Next",
+    "next": "下一步",
     "back": "返回",
     "cancel": "返回",
     "cancelConfirmTitle": "要放棄這次思維挑戰嗎？",
@@ -980,7 +980,7 @@
     "balancedLabel": "平衡想法：",
     "steps": [
       {
-        "title": "The Situation",
+        "title": "情境",
         "prompt": "發生了什麼事？簡短描述情境。"
       },
       {
@@ -988,11 +988,11 @@
         "prompt": "你腦中冒出什麼想法？"
       },
       {
-        "title": "The Emotion",
+        "title": "情緒",
         "prompt": "你感覺到什麼情緒？有多強烈？"
       },
       {
-        "title": "Evidence For",
+        "title": "支持的證據",
         "prompt": "有什麼證據支持這個想法？"
       },
       {
@@ -1005,16 +1005,16 @@
       }
     ],
     "commonEmotions": [
-      "Anxious",
-      "Sad",
-      "Angry",
-      "Frustrated",
-      "Overwhelmed",
-      "Hopeless",
-      "Guilty",
-      "Ashamed",
-      "Lonely",
-      "Scared"
+      "焦慮",
+      "難過",
+      "生氣",
+      "沮喪",
+      "不堪重負",
+      "絕望",
+      "內疚",
+      "羞愧",
+      "孤獨",
+      "害怕"
     ],
     "startOver": "重新開始"
   },
@@ -1099,14 +1099,14 @@
     "cardDescription": "安排有意義的活動，並追蹤它們如何影響你的情緒。",
     "suggestedActivitiesList": [
       "散步一小段",
-      "Call a friend",
-      "Cook a meal",
+      "打電話給朋友",
+      "煮一頓飯",
       "閱讀 10 分鐘",
       "聽音樂",
-      "Stretch/yoga",
-      "Tidy one area",
-      "Take a shower",
-      "Sit outside",
+      "伸展／瑜伽",
+      "整理一個角落",
+      "沖個澡",
+      "到戶外坐坐",
       "寫日記"
     ],
     "quickPicksLabel": "快速選擇：",
@@ -1137,12 +1137,12 @@
     "completedPlaceholder": "描述你完成的內容…",
     "distractionPlaceholder": "是什麼讓你分心？",
     "start": "開始專注",
-    "pause": "Pause",
-    "resume": "Resume",
-    "reset": "Reset",
+    "pause": "暫停",
+    "resume": "繼續",
+    "reset": "重新調整",
     "focusTime": "專注時間",
     "breakTime": "休息時間",
-    "distractions": "Distractions",
+    "distractions": "干擾",
     "toastSavedTitle": "專注時段已儲存",
     "toastSaveFailedTitle": "無法儲存",
     "howToSummary": "選一項任務和一段時間。分心的事先寫下來，而不是馬上去做。",
@@ -1183,8 +1183,8 @@
     "actionableMessage": "你已經制定了計畫。現在邁出第一小步吧。",
     "releaseMessage": "你選擇了放下無法掌控的事情，這需要勇氣。",
     "isActionable": "這件事可以採取行動嗎？",
-    "yes": "Yes",
-    "no": "No",
+    "yes": "是",
+    "no": "否",
     "whatCanYouDo": "你能做些什麼？",
     "startOver": "重新開始",
     "identifyHeading": "你在想什麼？",
@@ -1341,49 +1341,49 @@
     "description": "學會識別常見的思維陷阱。",
     "distortions": [
       {
-        "name": "All-or-nothing thinking",
-        "example": "\"If I'm not perfect, I'm a total failure.\"",
+        "name": "非黑即白思維",
+        "example": "\"如果我不完美，我就是徹底的失敗者。\"",
         "fix": "Look for the middle ground. most things exist on a spectrum."
       },
       {
         "name": "Catastrophising",
-        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+        "example": "\"我工作上犯了個錯誤，肯定會被解僱。\"",
+        "fix": "問問自己：\"最有可能發生的結果是什麼？\"而不是最壞的結果。"
       },
       {
-        "name": "Mind reading",
-        "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence."
+        "name": "讀心術",
+        "example": "\"他們覺得我無聊又古怪。\"",
+        "fix": "你無法讀懂別人的想法，去核實證據吧。"
       },
       {
-        "name": "Fortune telling",
-        "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+        "name": "妄下斷言",
+        "example": "\"這件事肯定會出問題。\"",
+        "fix": "預測不等於事實。在類似情況下，以前發生過什麼？"
       },
       {
-        "name": "Emotional reasoning",
-        "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+        "name": "情緒化推理",
+        "example": "\"我感到焦慮，所以一定有危險的事情在發生。\"",
+        "fix": "感受不等於事實。即使沒有真正的危險，焦慮也會出現。"
       },
       {
-        "name": "Should statements",
-        "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+        "name": "應該式思維",
+        "example": "\"我現在應該已經走出來了。\"",
+        "fix": "把\"應該\"換成\"我希望\"，這樣更溫和、也更現實。"
       },
       {
         "name": "Labelling",
-        "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+        "example": "\"我真是個笨蛋。\"",
+        "fix": "描述行為，而不是評價這個人：\"我犯了一個錯誤。\""
       },
       {
-        "name": "Discounting the positive",
-        "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?"
+        "name": "貶低積極面",
+        "example": "\"那句讚美不算數，他們只是客氣而已。\"",
+        "fix": "你會用同樣的方式否定朋友的成就嗎？"
       },
       {
         "name": "Personalisation",
-        "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame."
+        "example": "\"朋友取消了約會，一定是因為我。\"",
+        "fix": "考慮所有可能的解釋，而不只是自責。"
       }
     ],
     "howToSummary": "思考陷阱讓事情感覺比實際更糟。點一個看看例子和出路。",
@@ -1399,17 +1399,17 @@
     "description": "在關係中定義並練習健康的邊界。",
     "examples": [
       {
-        "area": "Work",
+        "area": "工作",
         "boundary": "晚上 7 點後不回工作郵件",
         "response": "明天一早我就回覆你。"
       },
       {
-        "area": "Family",
+        "area": "家庭",
         "boundary": "來訪前需要事先告知",
         "response": "我很想見你！可以約下週嗎？"
       },
       {
-        "area": "Self-care",
+        "area": "自我照顧",
         "boundary": "保留給自己的早晨作息",
         "response": "我 9 點前有事。之後見面可以嗎？"
       }
@@ -1468,8 +1468,8 @@
         "title": "設定界線",
         "script": "我很珍惜我們的關係，也需要對你誠實。當[情況]時，我感到[情緒]。往後，我需要[具體界線]。希望你能理解，這是在照顧我自己，而不是拒絕你。",
         "placeholders": [
-          "situation",
-          "emotion",
+          "情境",
+          "情緒",
           "具體界線"
         ]
       },
@@ -1479,7 +1479,7 @@
         "title": "得體地說不",
         "script": "謝謝你想到我。我現在沒辦法[請求]。感謝你的體諒。",
         "placeholders": [
-          "request"
+          "請求"
         ]
       },
       {
@@ -1488,8 +1488,8 @@
         "title": "尋求幫助",
         "script": "我正為[情況]感到吃力，很需要一些支持。你能幫我[具體請求]嗎？這對我很重要。",
         "placeholders": [
-          "situation",
-          "specific ask"
+          "情境",
+          "具體請求"
         ]
       },
       {
@@ -1498,8 +1498,8 @@
         "title": "表達失望",
         "script": "我想分享一件一直放在心上的事。當[發生的事]時，我感到失望，因為我原本希望[期待]。我不是在責怪你，只是想讓你知道這對我的影響。",
         "placeholders": [
-          "event happened",
-          "expectation"
+          "發生的事件",
+          "期待"
         ]
       },
       {
@@ -1509,7 +1509,7 @@
         "script": "我注意到[具體行為]，想分享我的看法。我覺得[觀察／影響]。你怎麼看？我願意聽聽你的想法。",
         "placeholders": [
           "具體行為",
-          "observation/impact"
+          "觀察／影響"
         ]
       },
       {
@@ -1523,13 +1523,13 @@
         ]
       },
       {
-        "id": "need",
+        "id": "需要",
         "category": "needs",
         "title": "開啟艱難的對話",
         "script": "有件事我一直想提。我最近感到[情緒]，因為我需要更多[需要]。你願意[具體請求]嗎？",
         "placeholders": [
-          "emotion",
-          "need",
+          "情緒",
+          "需要",
           "具體請求"
         ]
       }
@@ -1565,11 +1565,11 @@
     "warningSigns": "預警訊號",
     "copingStrategies": "應對策略",
     "trustedContacts": "可信賴的聯絡人",
-    "professionals": "Professionals",
+    "professionals": "專業人士",
     "safeEnvironment": "安全的環境",
     "reasonsToLive": "活下去的理由",
-    "namePlaceholder": "Name",
-    "phonePlaceholder": "Phone",
+    "namePlaceholder": "名稱",
+    "phonePlaceholder": "電話",
     "serviceNamePlaceholder": "姓名／服務機構",
     "safeEnvironmentPlaceholder": "讓你的環境更安全的具體步驟...",
     "reasonsPlaceholder": "對你來說最重要的東西。人、目標、價值觀...",
@@ -1646,7 +1646,7 @@
       }
     ],
     "saved": "轉譯已儲存！",
-    "journal": "Journal",
+    "journal": "日記",
     "innerCriticSays": "內在批評者說：",
     "compassionateTranslationLabel": "慈悲的轉譯：",
     "tryThis": "試試這個：",
@@ -1680,7 +1680,7 @@
     "topicToExplorePlaceholder": "你最想探討的主題、話題或感受…",
     "questionsForTherapist": "想問治療師的問題",
     "questionsPlaceholder": "任何你一直在想或想問的事情…",
-    "save": "Save",
+    "save": "儲存",
     "saved": "會談準備已儲存！",
     "digestHeading": "會前摘要",
     "digestSubheading": "為你的治療會話做好準備。你的治療師可以看到這些筆記",
@@ -1722,16 +1722,16 @@
     "situationPlaceholder": "例如：我的經理在團隊面前給了我批評性的反饋",
     "feelingLabel": "你感覺怎麼樣？",
     "emotionOptions": [
-      "Anxious",
-      "Angry",
-      "Sad",
-      "Overwhelmed",
-      "Frustrated",
-      "Fearful",
-      "Lonely",
-      "Ashamed",
-      "Irritable",
-      "Numb"
+      "焦慮",
+      "生氣",
+      "難過",
+      "不堪重負",
+      "沮喪",
+      "害怕",
+      "孤獨",
+      "羞愧",
+      "煩躁",
+      "麻木"
     ],
     "intensityLow": "低",
     "intensityModerate": "中等",
@@ -1762,7 +1762,7 @@
     "challengesPlaceholder": "讓你感到困難的情境、情緒或模式…",
     "learningLabel": "關鍵收穫",
     "learningPlaceholder": "不是自我批評，只是一個真實的收穫…",
-    "save": "Save",
+    "save": "儲存",
     "saved": "反思已儲存！",
     "subheading": "三個問題，帶著意圖結束這一週",
     "lastReflection": "上次反思於 {{time}}",
@@ -1789,9 +1789,9 @@
     "challengePlaceholder": "描述你面臨的社交挑戰…",
     "reflectionPlaceholder": "發生了什麼？你注意到了什麼？",
     "addChallenge": "新增挑戰",
-    "completed": "Completed",
-    "skipped": "Skipped",
-    "pending": "Pending",
+    "completed": "已完成",
+    "skipped": "已跳過",
+    "pending": "待處理",
     "emptyState": "還沒有記錄任何挑戰",
     "toastAddedTitle": "挑戰已新增",
     "toastAddFailedTitle": "無法儲存挑戰",
@@ -1877,9 +1877,9 @@
         "description": "維持已取得的進展：應對反覆，鞏固新的模式。"
       }
     },
-    "save": "Save",
+    "save": "儲存",
     "saved": "工作表已儲存！",
-    "history": "History",
+    "history": "歷史記錄",
     "howToSummary": "找出你在改變中的位置，踏出適合的下一步，而不是跨得太遠。",
     "howToSteps": [
       "描述你正在面對的具體改變或轉換。",
@@ -1890,10 +1890,10 @@
   },
   "common": {
     "cancel": "返回",
-    "save": "Save",
-    "back": "Back",
-    "next": "Next",
-    "delete": "Delete",
+    "save": "儲存",
+    "back": "返回",
+    "next": "下一步",
+    "delete": "刪除",
     "howItWorks": "使用原理"
   },
   "burnoutDiagnostic": {
@@ -2151,8 +2151,8 @@
         "description": "對抗、憤怒、攻擊性，感到需要掌控局面",
         "signs": [
           "緊咬牙關或握拳",
-          "Raised voice",
-          "Urge to argue",
+          "提高音量",
+          "想爭辯的衝動",
           "覺得「火氣上來」"
         ]
       },
@@ -2160,7 +2160,7 @@
         "name": "逃跑",
         "description": "逃避、迴避、坐立不安、想要離開的衝動",
         "signs": [
-          "Restless legs",
+          "雙腿靜不下來",
           "難以坐著不動",
           "想要逃跑",
           "迴避情境"
@@ -2172,7 +2172,7 @@
         "signs": [
           "覺得「一片空白」",
           "無法動彈或說話",
-          "Zoning out",
+          "恍神",
           "覺得抽離"
         ]
       },
@@ -2208,7 +2208,7 @@
         "signs": [
           "焦慮、恐慌、暴怒",
           "思緒奔騰",
-          "Hypervigilance",
+          "過度警覺",
           "難以入睡"
         ],
         "regulation": "紮根練習、緩慢呼吸、冷水刺激（TIPP）"
@@ -2462,27 +2462,27 @@
         "before": {
           "label": "之前你的身體有多緊張？",
           "options": [
-            "Very tense",
-            "Somewhat tense",
-            "A little tense"
+            "非常緊繃",
+            "有些緊繃",
+            "有點緊繃"
           ]
         },
         "helped": {
           "label": "哪個部分幫助最大？",
           "options": [
             "緩慢吐氣",
-            "Humming",
-            "Looking around",
-            "Neck stretch",
-            "Not sure yet"
+            "哼唱",
+            "環顧四周",
+            "頸部伸展",
+            "還不確定"
           ]
         },
         "after": {
           "label": "現在你的身體感覺如何？",
           "options": [
-            "Calmer",
-            "About the same",
-            "More tense"
+            "平靜一些了",
+            "差不多",
+            "更緊繃"
           ]
         },
         "note": {
@@ -2506,11 +2506,11 @@
         "blocker": {
           "label": "是什麼讓開始變得困難？",
           "options": [
-            "Too big",
-            "Boring",
+            "太大了",
+            "無聊",
             "不確定從哪裡開始",
             "擔心會進行得不順",
-            "Low energy"
+            "沒有精力"
           ]
         },
         "step": {
@@ -2520,11 +2520,11 @@
         "support": {
           "label": "什麼能讓開始變得更容易？",
           "options": [
-            "A timer",
-            "Music",
-            "Someone nearby",
-            "A reward after",
-            "Nothing extra"
+            "計時器",
+            "音樂",
+            "附近的人",
+            "完成後的獎勵",
+            "沒有其他的"
           ]
         }
       }

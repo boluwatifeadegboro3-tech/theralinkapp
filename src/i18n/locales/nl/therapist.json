@@ -76,7 +76,7 @@
     "quickNoteTypeCheckIn": "Inchecken",
     "engagementTitle": "Betrokkenheidsscore",
     "engagementHigh": "Hoog",
-    "engagementMedium": "Medium",
+    "engagementMedium": "Gemiddeld",
     "engagementLow": "Laag",
     "clientFallback": "Cliënt",
     "external": "Extern",
@@ -137,7 +137,7 @@
     "activeRiskFlagBody": "Deze cliënt is gemarkeerd wegens mogelijk risico. Bekijk hun recente activiteit zorgvuldig.",
     "stats": {
       "latestMood": "Laatste stemming",
-      "checkInsLabel": "Check-ins (30d)",
+      "checkInsLabel": "Check-ins (30 d)",
       "modulesDone": "Modules voltooid",
       "pendingTasks": "Openstaande taken"
     },
@@ -146,7 +146,7 @@
       "overview": "Overzicht",
       "assessments": "Beoordelingen",
       "chat": "Chat",
-      "checkins": "Check-ins",
+      "checkins": "Incheckingen",
       "assignments": "Opdrachten",
       "notes": "Sessienotities",
       "progress": "Voortgang",
@@ -525,7 +525,7 @@
       "payments": "Betalingen",
       "payShort": "Betaling",
       "brief": "Voor de sessie",
-      "briefShort": "Overzicht"
+      "briefShort": "Briefing"
     },
     "goals": {
       "title": "Behandelings Doelen",
@@ -578,7 +578,7 @@
       "title": "Klinische context",
       "description": "Recente check-ins, trend in vragenlijsten en geschiedenis van risicosignalen voor {{name}} (alleen lezen).",
       "riskFlags": "Geschiedenis van risicosignalen",
-      "openFlag": "Open",
+      "openFlag": "Openen",
       "resolvedFlag": "Afgehandeld",
       "loading": "Klinische context laden…",
       "pastFlags": "Eerdere veiligheidssignalen",
@@ -723,9 +723,9 @@
   "engagement": {
     "title": "Betrokkenheid Score",
     "high": "Hoog",
-    "medium": "Medium",
+    "medium": "Gemiddeld",
     "low": "Laag",
-    "checkIns": "Check-ins",
+    "checkIns": "Incheckingen",
     "modulesCompleted": "Modules Voltooid",
     "lastLogin": "Laatste Login",
     "scoreTitle": "Betrokkenheidsscore",
@@ -747,7 +747,7 @@
   "scheduling": {
     "proposeTitle": "Sessietijden Voorstellen",
     "scheduleBtn": "Plannen",
-    "slot1": "Slot 1",
+    "slot1": "Tijdslot 1",
     "slot2": "Slot 2 (optioneel)",
     "slot3": "Slot 3 (optioneel)",
     "duration": "Duur",
@@ -1555,7 +1555,7 @@
       "couples": "Stellen",
       "families": "Gezinnen",
       "students": "Studenten",
-      "professionals": "Professionals",
+      "professionals": "Hulpverleners",
       "olderAdults": "Ouderen"
     },
     "styleDescriptors": {
@@ -1692,7 +1692,7 @@
     "perSession": "per sessie",
     "sessionLength": "Sessieduur",
     "minutesValue": "{{minutes}} minuten",
-    "formats": "Formats",
+    "formats": "Sessievormen",
     "timeZone": "Tijdzone",
     "responseTimeLabel": "Reactietijd",
     "slidingScale": "Variabel tarief",
@@ -2044,7 +2044,7 @@
     "sending": "Versturen…",
     "sendRequest": "Verzoek versturen",
     "cancel": "Annuleren",
-    "home": "Home",
+    "home": "Start",
     "heroTitlePrefix": "Op zoek naar",
     "heroTitleEmphasis": "een therapeut?",
     "heroSubtitle": "U hoeft dit niet alleen uit te zoeken.",
@@ -2175,7 +2175,7 @@
       "practice": "Uw praktijk",
       "app": "App",
       "privacy": "Privacy en veiligheid",
-      "help": "Help"
+      "help": "Hulp"
     },
     "messagingIntro": "Hoe cliënten u kunnen bereiken en wat ze kunnen verwachten.",
     "allowMessagingShort": "Berichten tussen sessies toestaan",
@@ -2388,7 +2388,7 @@
     "dismissAria": "Inzicht sluiten",
     "saved": "Opgeslagen",
     "retry": "Opnieuw proberen",
-    "open": "Open",
+    "open": "Openen",
     "sectionWell": "Gaat goed",
     "loadFailed": "Inzichten konden niet worden geladen. Probeer het opnieuw.",
     "filterAria": "Tonen",
@@ -2626,7 +2626,7 @@
   },
   "therapistBottomNav": {
     "items": {
-      "home": "Home",
+      "home": "Start",
       "clients": "Cliënten",
       "requests": "Verzoeken",
       "alerts": "Meldingen",
@@ -3123,7 +3123,7 @@
   "sessionSnapshotStrip": {
     "avgMood": "Gem. stemming",
     "avgStress": "Gem. stress",
-    "checkIns": "Check-ins",
+    "checkIns": "Incheckingen",
     "distressSpikes": "Nood-pieken",
     "avgSleep": "Gem. slaap",
     "avgEnergy": "Gem. energie",
@@ -3307,15 +3307,15 @@
     "withVideo": "met {{name}} · videogesprek",
     "dayLabel": "Dag",
     "timeLabel": "Tijd",
-    "otherTime": "Een ander tijdstip",
+    "otherTime": "Een andere tijd",
     "lengthLabel": "Duur",
     "minutes": "minuten",
     "customLength": "{{n}} minuten",
     "noteFor": "Notitie voor {{name}}",
     "optional": "optioneel",
     "notePlaceholder": "Iets om mee te nemen of vooraf over na te denken",
-    "paySummary": "{{name}} betaalt je tarief van {{fee}} om te bevestigen. De videolink staat bij jullie allebei onder sessies.",
-    "bookSummary": "De videolink staat bij jullie allebei onder sessies. Geen app nodig.",
+    "paySummary": "{{name}} betaalt je tarief van {{fee}} om te bevestigen. De videolink verschijnt bij jullie allebei onder Sessies.",
+    "bookSummary": "De videolink verschijnt bij jullie allebei onder Sessies. Geen app nodig.",
     "sendTo": "Versturen naar {{name}}",
     "bookBtn": "Sessie boeken",
     "chooseDay": "Kies een dag"
@@ -3497,9 +3497,9 @@
   },
   "sharedEntries": {
     "filterAll": "Alle",
-    "typeCheckin": "Check-in",
+    "typeCheckin": "Inchecken",
     "typeMoment": "Moment",
-    "filterCheckins": "Check-ins",
+    "filterCheckins": "Incheckingen",
     "filterAria": "Tonen",
     "typePractice": "Oefening",
     "filterPractices": "Oefeningen",
@@ -3686,19 +3686,19 @@
   },
   "guideBrief": {
     "checkInsFailed": "We konden de check-ins niet laden. Probeer het later opnieuw.",
-    "noCheckIns": "De afgelopen weken zijn er geen check-ins gedeeld.",
-    "noWords": "Check-in zonder notitie",
-    "sharingPending": "{{name}} heeft nog niet gekozen wat er gedeeld wordt, dus er is weinig om op af te gaan.",
+    "noCheckIns": "Geen check-ins gedeeld in de afgelopen weken.",
+    "noWords": "Ingecheckt zonder notitie",
+    "sharingPending": "{{name}} heeft nog niet gekozen wat er met je gedeeld wordt, dus er is weinig om op af te gaan.",
     "since": "Sinds de vorige sessie",
-    "nothingSince": "Niets gedeeld sinds jullie elkaar zagen.",
-    "points": "Gesprekspunten",
+    "nothingSince": "Niets gedeeld sinds jullie vorige afspraak.",
+    "points": "Punten om te bespreken",
     "youCouldAsk": "Je zou kunnen vragen",
     "fromLast": "Uit de vorige sessie",
     "helped": "Wat deze week hielp",
-    "checkIns": "De check-ins",
+    "checkIns": "Check-ins van je cliënt",
     "checkInsHint": "Open er een om het hele gesprek te lezen.",
     "changed": "Wat er veranderd is",
-    "recordOnly": "Rechtstreeks geschreven op basis van wat {{name}} wilde delen en jouw notities.",
-    "footer": "Door Thera samengesteld uit wat {{name}} wilde delen en jouw notities. Toets het aan je eigen oordeel."
+    "recordOnly": "Rechtstreeks gebaseerd op wat {{name}} wilde delen en op jouw notities.",
+    "footer": "Samengesteld door Thera op basis van wat {{name}} wilde delen en jouw notities. Toets het aan je eigen oordeel."
   }
 }

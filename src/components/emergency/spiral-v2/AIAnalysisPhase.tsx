@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useTranslation } from 'react-i18next';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
+import { useSay } from '@/i18n/plain';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -22,6 +23,7 @@ interface AIAnalysisPhaseProps {
 }
 
 export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onContinue }: AIAnalysisPhaseProps) {
+  const say = useSay();
   const { t, i18n } = useTranslation('emergency');
   const { country } = useCrisisCountry();
   const [messages, setMessages] = useState<ChatMessage[]>([]);

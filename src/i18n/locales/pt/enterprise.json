@@ -203,7 +203,7 @@
     "title": "Membros da Organização",
     "memberCount_one": "{{count}} membro na sua organização",
     "memberCount_other": "{{count}} membros na sua organização",
-    "admin": "Admin",
+    "admin": "Administrador",
     "joined": "Entrou em {{date}}",
     "removeAdmin": "Remover Admin",
     "makeAdmin": "Tornar Admin",

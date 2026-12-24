@@ -43,6 +43,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
+import { useSay } from '@/i18n/plain';
 
 /**
  * Staggered entrance so the dashboard's main sections settle into place on
@@ -79,6 +80,7 @@ function FadeInSection({ index, children }: { index: number; children: React.Rea
 let welcomeSeenThisLoad = false;
 
 export default function Dashboard() {
+  const say = useSay();
   usePageMeta(PAGE_META.dashboard);
   const { t: tCommon } = useTranslation('common');
   const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
@@ -169,7 +171,7 @@ export default function Dashboard() {
     execute: () => runWebMCPTool('read_today_status', () => {
       if (dashboardLoading) return 'Dashboard is still loading; try again in a moment.';
       const lines = [
-        todayCheckedIn ? 'Checked in today: yes' : 'Checked in today: not yet',
+        todayCheckedIn ? say('Checked in today: yes') : say('Checked in today: not yet'),
       ];
       if (!todayCheckedIn && lastCheckInDaysAgo !== null) {
         lines.push(`Days since last check-in: ${lastCheckInDaysAgo}`);

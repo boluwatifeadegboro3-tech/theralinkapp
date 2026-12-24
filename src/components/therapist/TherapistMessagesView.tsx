@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
@@ -44,6 +45,7 @@ function shortTime(iso: string, yesterday: string): string {
  */
 export function TherapistMessagesView({ activeClients, onOpenWorkspace }: TherapistMessagesViewProps) {
   const { t } = useTranslation('therapist');
+  const say = useSay();
   const { user } = useAuth();
   const [meta, setMeta] = useState<Record<string, ConversationMeta>>({});
   const [loading, setLoading] = useState(true);
@@ -221,8 +223,8 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
           image={inboxPhoto}
           title={t('therapistMessagesView.title')}
           subtitle={totalUnread > 0
-            ? t('therapistMessagesView.summaryPeople', { unread: totalUnread, count: conversations.length, defaultValue: conversations.length === 1 ? '{{unread}} unread · 1 person' : '{{unread}} unread · {{count}} people' })
-            : t('therapistMessagesView.summaryPeopleNoUnread', { count: conversations.length, defaultValue: conversations.length === 1 ? '1 person' : '{{count}} people' })}
+            ? say(conversations.length === 1 ? '{{unread}} unread · 1 person' : '{{unread}} unread · {{people}} people', { unread: totalUnread, people: conversations.length })
+            : say(conversations.length === 1 ? '1 person' : '{{people}} people', { people: conversations.length })}
         />
       </div>
 

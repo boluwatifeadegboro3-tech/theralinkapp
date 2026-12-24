@@ -1,3 +1,4 @@
+import { inEnglish, type Say } from '@/i18n/plain';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
@@ -224,10 +225,10 @@ export function reportsSelfHarm(type: AssessmentType, responses: number[]): bool
 /** A plain-English sentence for what this score/severity actually means — the
  * results screen otherwise shows only a number and a clinical-sounding label
  * ("Moderate · 12/27"), which tells most people nothing on its own. */
-export function getSeverityExplanation(t: TFunction, type: AssessmentType, severity: SeverityLevel): string {
+export function getSeverityExplanation(t: TFunction, type: AssessmentType, severity: SeverityLevel, say: Say = inEnglish): string {
   const key = severity === 'moderately_severe' ? 'moderatelySevere' : severity;
   const fallback = SEVERITY_EXPLANATIONS[type]?.[severity] ?? '';
-  return t(`assessments:results.explain.${type}.${key}`, fallback);
+  return t(`assessments:results.explain.${type}.${key}`, say(fallback));
 }
 
 export function getSeverityColor(severity: SeverityLevel, isWho5 = false): string {

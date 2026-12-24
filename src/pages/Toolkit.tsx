@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useBackOverride } from '@/lib/backOverride';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -19,6 +20,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import TOOLKIT_HERO from '@/assets/moments/rest-guilt.webp';
 import { cn } from '@/lib/utils';
+import { useSay } from '@/i18n/plain';
 
 type View = 'exercises' | 'skills' | 'sounds';
 
@@ -29,6 +31,8 @@ type View = 'exercises' | 'skills' | 'sounds';
  * both, and opening a suggestion starts it straight away.
  */
 export default function Toolkit() {
+  const { read } = useReading();
+  const say = useSay();
   const { t } = useTranslation('tools');
   usePageMeta({
     title: t('toolkitPage.meta.title'),
@@ -85,14 +89,14 @@ export default function Toolkit() {
     const exercises = toolIndex.map((item) => ({ ...item, kind: 'Exercise' }));
     const skillItems: FinderItem[] = (skills ?? []).map((skill) => ({
       id: `skill:${skill.id}`,
-      title: skill.name,
-      detail: skill.description,
+      title: read(skill.name),
+      detail: read(skill.description),
       meta: t('toolkitPage.skillMeta', { duration: skill.duration_minutes }),
       kind: 'Skill',
-      text: `${skill.name} ${skill.description} ${skill.category}`,
+      text: `${read(skill.name)} ${read(skill.description)} ${skill.category}`,
     }));
     return [...exercises, ...skillItems];
-  }, [skills, t, toolIndex]);
+  }, [skills, t, toolIndex, read]);
 
   if (loading) return <div className="min-h-screen bg-background" aria-hidden />;
   if (!user) return null;
@@ -149,8 +153,8 @@ export default function Toolkit() {
                     )}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
-                    <span className="whitespace-nowrap">{tab.label}</span>
-                    <span className="sr-only">{tab.hint}</span>
+                    <span className="whitespace-nowrap">{say(tab.label)}</span>
+                    <span className="sr-only">{say(tab.hint)}</span>
                   </button>
                 );
               })}
@@ -166,7 +170,7 @@ export default function Toolkit() {
           </section>
         ) : view === 'sounds' ? (
           <section className="mt-8" aria-labelledby="toolkit-sounds">
-            <h2 id="toolkit-sounds" className="sr-only">Sounds</h2>
+            <h2 id="toolkit-sounds" className="sr-only">{say('Sounds')}</h2>
             <SleepSounds />
           </section>
         ) : (

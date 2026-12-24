@@ -48,7 +48,7 @@
     "stats": {
       "checkIns": "Tjek-ind",
       "modules": "Moduler",
-      "circles": "Circles"
+      "circles": "Cirkler"
     }
   },
   "profilePage": {
@@ -350,7 +350,7 @@
     "sectionHeading": "Vær synlig for nye klienter",
     "sectionDescription": "Theralink kan opføre dig på vores offentlige side \"Find en terapeut\". Du styrer selv, om du skal være opført. Ændringer går live med det samme.",
     "listMeLabel": "Opfør mig på Theralinks \"Find en terapeut\"-side",
-    "liveBadge": "Live",
+    "liveBadge": "Klar",
     "allFieldsRequired": "Alle felter er påkrævet for at gå live. Redigeringer gemmes og genpubliceres med det samme.",
     "displayNameLabel": "Offentligt visningsnavn",
     "photoLabel": "Foto",

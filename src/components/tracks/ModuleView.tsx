@@ -9,6 +9,8 @@ import { TimeAnchorBadge } from './TimeAnchorBadge';
 import { BookmarkButton } from './BookmarkButton';
 import type { Track, Module, TrackProgress } from './types';
 import { useTranslation } from 'react-i18next';
+import { useReading } from '@/hooks/useReading';
+import { ReadingNotice } from '@/components/library/ReadingNotice';
 import { expandProgrammeEducation } from '@/lib/programmeEducation';
 
 interface ModuleViewProps {
@@ -43,6 +45,7 @@ export function ModuleView({
   onLessonIndexChange,
 }: ModuleViewProps) {
   const { t } = useTranslation('tracks');
+  const { read } = useReading();
   const currentIndex = trackModules.findIndex((m) => m.id === module.id);
   const [lessonState, setLessonState] = useState<{ isLast: boolean; exercise: LessonExercise | null; fallbackText: string }>({ isLast: false, exercise: null, fallbackText: '' });
 
@@ -59,7 +62,7 @@ export function ModuleView({
           className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6"
         >
           <ArrowLeft className="h-4 w-4" />
-          {t('moduleView.backToTrack', { trackName: track.name })}
+          {t('moduleView.backToTrack', { trackName: read(track.name) })}
         </button>
 
         {/* Adaptive pacing banner */}
@@ -79,9 +82,9 @@ export function ModuleView({
         <Card className="animate-scale-in">
           <CardHeader className="space-y-3">
             <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-              {t('moduleView.trackLessonProgress', { trackName: track.name, current: currentIndex + 1, total: trackModules.length })}
+              {t('moduleView.trackLessonProgress', { trackName: read(track.name), current: currentIndex + 1, total: trackModules.length })}
             </p>
-            <CardTitle className="text-2xl leading-snug">{module.title}</CardTitle>
+            <CardTitle className="text-2xl leading-snug">{read(module.title)}</CardTitle>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               {module.time_anchor && <TimeAnchorBadge anchor={module.time_anchor} />}
               <BookmarkButton
@@ -92,6 +95,7 @@ export function ModuleView({
             </div>
           </CardHeader>
           <CardContent>
+            <ReadingNotice className="mb-6" />
             {/* Education + Solution module content structure */}
             <ModuleContent key={module.id}
               whyThisHappens={whyThisHappens}

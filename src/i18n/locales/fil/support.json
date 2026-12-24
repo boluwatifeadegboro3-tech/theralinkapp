@@ -69,7 +69,7 @@
     "retryHint": "Hindi naipadala ang mensaheng iyon. Pakisubukang muli.",
     "connectionIssue": "Problema sa koneksyon",
     "deleteError": "Error sa pagbura ng usapan",
-    "upgradePlus": "Babalik bukas ang mga sagot ni Thera."
+    "upgradePlus": "Magsisimula ulit bukas ang mga sagot ni Thera."
   },
   "suggestions": {
     "title": "Mga Iminumungkahing Paksa",
@@ -351,7 +351,7 @@
     "placeholder": "Ibahagi ang nasa isip mo..."
   },
   "dailyLimit": {
-    "title": "Naabot mo na ang mga sagot ni Thera ngayong araw",
-    "body": "Babalik bukas. Nandito pa rin ang iyong Toolkit, Moments at Library."
+    "title": "Naabot mo na ang mga sagot ni Thera para sa araw na ito",
+    "body": "Magsisimula ulit ang mga ito bukas. Narito pa rin para sa iyo ngayon ang iyong Toolkit, Moments at Library."
   }
 }

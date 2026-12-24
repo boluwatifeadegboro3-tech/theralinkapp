@@ -38,8 +38,10 @@ function ensureMeta(name: string): HTMLMetaElement {
   return el;
 }
 
-export function usePageMeta({ title: englishTitle, description, noIndex }: PageMeta) {
-  const title = useSay()(englishTitle);
+export function usePageMeta({ title: englishTitle, description: englishDescription, noIndex }: PageMeta) {
+  const say = useSay();
+  const title = say(englishTitle);
+  const description = say(englishDescription);
   useEffect(() => {
     const fullTitle = fullPageTitle(title);
     const previousTitle = document.title;

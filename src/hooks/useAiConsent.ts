@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -25,6 +26,7 @@ const DEFAULTS: AiConsentSettings = {
 };
 
 export function useAiConsent() {
+  const say = useSay();
   const { user } = useAuth();
   const { toast } = useToast();
   const [settings, setSettings] = useState<AiConsentSettings>(DEFAULTS);
@@ -86,7 +88,7 @@ export function useAiConsent() {
         // like it took effect.
         setSettings(previous);
         toast({
-          title: "Couldn't save that setting",
+          title: say("Couldn't save that setting"),
           description: error.message,
           variant: "destructive",
         });

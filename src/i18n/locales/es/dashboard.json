@@ -19,7 +19,7 @@
     "button": "Registrarme Ahora",
     "buttonAgain": "Registrarme Ahora",
     "complete": "Completar registro",
-    "saving": "Saving...",
+    "saving": "Guardando...",
     "moodQuestion": "¿Cómo está tu ánimo?",
     "stressQuestion": "¿Qué tan estresado/a estás?",
     "feelingsQuestion": "¿Qué sentimientos están presentes?",
@@ -402,7 +402,7 @@
       "title": "Reinicio de pensamientos",
       "description": "Cuando los pensamientos entran en espiral, un ejercicio de respiración estructurado puede ayudar a crear espacio mental.",
       "whyHelps": "Crear espacio entre pensamientos reduce el agobio.",
-      "action": "Reset"
+      "action": "Reenfocar"
     },
     "peerCircle": {
       "title": "Conecta con otros",
@@ -1280,7 +1280,7 @@
         "measures": {
           "mood": "Ánimo",
           "stress": "Estrés",
-          "checkins": "Check-ins",
+          "checkins": "Registros",
           "reflections": "Reflexiones escritas"
         },
         "scales": {
@@ -1465,9 +1465,9 @@
         "body": "Círculos de apoyo grupal, una biblioteca de cursos guiados, herramientas para conectar a tierra o reiniciarte, y una forma de encontrar un terapeuta real si aún no tienes uno — todo aquí, cuando quieras."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "Los recordatorios están desactivados",
+        "body": "Los recordatorios de registro están desactivados al principio. Si quieres un aviso diario y amable, abre la configuración de notificaciones y activa los recordatorios a la hora que te venga bien.",
+        "actionLabel": "Abrir la configuración de notificaciones"
       },
       "betweenSessions": {
         "actionLabel": "Abrir mi terapeuta",
@@ -2968,13 +2968,13 @@
       "oppositeAction": "Acción opuesta",
       "valuesCompass": "Brújula de valores",
       "momentRestlessWrite": "Inquietud: siguiente paso",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "Tu propio Momento",
       "momentSelfDoubtWrite": "Inseguridad: puesta por escrito",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Reflexión de la Biblioteca",
+      "momentAshamedWrite": "Vergüenza: palabras amables",
+      "momentTearfulWrite": "Ganas de llorar: qué hay detrás",
+      "momentDreadingWrite": "Temor: un pequeño paso",
+      "momentGuiltyWrite": "Culpa: reparar o soltar",
       "momentWorstBestLikelyWrite": "Lo peor, lo mejor, lo más probable",
       "momentMessageMyExWrite": "Un mensaje que no envié",
       "momentThinkingAboutThemWrite": "El panorama completo",
@@ -3134,7 +3134,7 @@
       "completed": "Completado"
     },
     "historyKind": {
-      "checkIn": "Check-in",
+      "checkIn": "Registro",
       "journal": "Diario",
       "reflection": "Reflexión",
       "eveningRitual": "Ritual nocturno",
@@ -3914,7 +3914,7 @@
     "title": "¿Qué puede ver tu terapeuta?",
     "intro": "Ya hay conexión y todavía no se comparte nada. Compartir ayuda a tu terapeuta a entender tu semana. Puedes cambiarlo en cualquier momento en Privacidad.",
     "legend": "Mi terapeuta puede ver",
-    "checkIns": "Check-ins",
+    "checkIns": "Registros",
     "checkInsBody": "Cómo te sentiste, lo que escribiste y los resultados de tus revisiones",
     "practices": "Escritos y prácticas",
     "practicesBody": "Tu diario, ejercicios, Momentos y los pasos que completas",

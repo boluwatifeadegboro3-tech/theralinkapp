@@ -44,7 +44,7 @@
     "hearAgain": "Kuuntele ohjeet uudelleen",
     "doItAgain": "Tee se uudelleen",
     "kicker": "Päivittäinen harjoitus · noin {{count}} min",
-    "startGuided": "Aloita vaihe kerrallaan"
+    "startGuided": "Aloita, yksi vaihe kerrallaan"
   },
   "confidence": {
     "title": "Kuinka luottavaisin olo sinulla on?",
@@ -63,7 +63,7 @@
   "categories": {
     "breathing": "Hengitys",
     "grounding": "Maadoitus",
-    "mindfulness": "Mindfulness",
+    "mindfulness": "Tietoinen läsnäolo",
     "relaxation": "Rentoutuminen",
     "cognitive": "Kognitiivinen",
     "emotional": "Tunteiden säätely",
@@ -104,7 +104,7 @@
     "practiseToday": "Harjoittele tänään",
     "practisedSome": "Harjoiteltu aiemmin",
     "pickTopic": "Valitse aihe",
-    "groupLead": "Lyhyitä harjoituksia toistettavaksi. Ne helpottuvat joka kerta.",
+    "groupLead": "Lyhyitä harjoituksia toistettavaksi. Ne helpottuvat joka kerralla.",
     "howToUse": "Näin käytät",
     "howToUseBody": "Valitse yksi ja tee se kerran päivässä viikon ajan. Viiden kerran jälkeen se alkaa yleensä tuntua luontevalta."
   },

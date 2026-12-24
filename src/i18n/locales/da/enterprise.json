@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Erhvervsportal",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Oversigt"
   },
   "orgInviteManager": {
     "adminOnly": "Kun organisationsadministratorer kan administrere invitationskoder.",
@@ -195,7 +195,7 @@
     "privacyLine": "Teamindsigter vises kun for teams med {{count}} eller flere."
   },
   "tabs": {
-    "dashboard": "Dashboard",
+    "dashboard": "Oversigt",
     "members": "Medlemmer",
     "departments": "Afdelinger",
     "invite": "Invitér",

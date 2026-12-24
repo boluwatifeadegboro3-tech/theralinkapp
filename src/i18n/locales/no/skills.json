@@ -43,7 +43,7 @@
     "timerHint": "Tidtakeren er bare for å følge med. ta så lang tid du trenger. Pause når som helst.",
     "hearAgain": "Hør instruksjonene igjen",
     "doItAgain": "Gjør det igjen",
-    "kicker": "Daglig øvelse · omtrent {{count}} min",
+    "kicker": "Daglig øvelse · ca. {{count}} min",
     "startGuided": "Start, ett steg om gangen"
   },
   "confidence": {
@@ -102,11 +102,11 @@
     "minutes": "{{count}} min",
     "learned": "Lært",
     "practiseToday": "Øv i dag",
-    "practisedSome": "Øvd før",
+    "practisedSome": "Øvd på før",
     "pickTopic": "Velg et tema",
-    "groupLead": "Korte øvelser å gjenta. De blir lettere hver gang.",
-    "howToUse": "Slik bruker du det",
-    "howToUseBody": "Velg én og gjør den én gang om dagen i en uke. Etter fem ganger kjennes den som regel naturlig."
+    "groupLead": "Korte øvelser du kan gjenta. De blir lettere for hver gang.",
+    "howToUse": "Slik bruker du dette",
+    "howToUseBody": "Velg én og gjør den en gang om dagen i en uke. Etter fem ganger begynner det som regel å føles naturlig."
   },
   "toasts": {
     "practiceLoggedTitle": "Øving registrert!",

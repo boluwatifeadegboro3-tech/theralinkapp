@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Il mio programma",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Cruscotto"
   },
   "list": {
     "recommended": "Consigliato per te",
@@ -109,7 +109,7 @@
       "acceptance": "Accettazione",
       "emotions": "Emozioni",
       "mood": "Umore",
-      "burnout": "Burnout",
+      "burnout": "Esaurimento",
       "sleep": "Sonno",
       "self-compassion": "Autocompassione",
       "relationships": "Relazioni",
@@ -155,18 +155,18 @@
     "weekCourseDescription": "Una domanda e un passo pratico al giorno, per sette giorni. Vai al tuo ritmo.",
     "searching": "Ricerca…",
     "startHereReads": "Letture da cui iniziare",
-    "nextCourse": "Percorso",
+    "pickTopic": "Scegli un tema",
+    "nextCourse": "Corso",
     "nextExercises": "Esercizi",
-    "nextExercisesTitle": "Esercizi su questo",
+    "nextExercisesTitle": "Esercizi per questo tema",
     "nextPractice": "Pratica quotidiana",
     "nextPracticeTitle": "Una breve pratica da ripetere ogni giorno",
-    "takeItFurther": "Vai oltre",
-    "takeItFurtherLead": "Leggere aiuta. Farne qualcosa aiuta di più.",
-    "pickTopic": "Scegli un tema",
+    "takeItFurther": "Fai un passo in più",
+    "takeItFurtherLead": "Leggere aiuta. Metterlo in pratica aiuta di più.",
     "whereToStart": "Da dove iniziare",
-    "whereToStartBody": "Leggine una, poi prova ciò che suggerisce alla fine. Ogni lettura richiede pochi minuti.",
+    "whereToStartBody": "Leggi un testo, poi prova ciò che suggerisce alla fine. Ogni lettura richiede pochi minuti.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Tutto su {{area}}",
+    "seeAllArea": "Vedi tutto in {{area}}",
     "nextExercise": "Esercizio"
   },
   "bookmarkButton": {
@@ -513,7 +513,7 @@
   "trackDetailView": {
     "backToTracks": "Torna ai Percorsi",
     "importantSafetyNoteTitle": "Nota Importante sulla Sicurezza",
-    "crisisNoteBody": "Se sei in crisi o stai pensando all'autolesionismo, usa la pagina <1>Ottieni Aiuto Ora</1> per un supporto immediato.",
+    "crisisNoteBody": "Se sei in crisi o stai pensando all'autolesionismo, usa la pagina <1>Chiedi aiuto ora</1> per un supporto immediato.",
     "importantNoteTitle": "Nota Importante",
     "addictionNoteBody": "Questo percorso supporta l'auto-aiuto insieme al recupero, non come sostituto del trattamento professionale. Alcune dipendenze richiedono supervisione medica per un'astinenza sicura. Se hai bisogno di un supporto specialistico, rivolgiti a un professionista qualificato o visita la pagina <1>Ottieni Aiuto</1>.",
     "timeAnchorSuffix": "punto di riferimento {{anchor}}"

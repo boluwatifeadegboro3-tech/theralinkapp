@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +20,7 @@ const EMPTY: Values = { emotional: null, stress: null, sleep: null, functioning:
 export interface CheckUpResult { score: number | null; previous: number | null; hardest: WellbeingKey | null }
 
 export function CheckUpResultView({ result }: { result: CheckUpResult }) {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const { score, previous, hardest } = result;
   const diff = score !== null && previous !== null ? score - previous : null;
@@ -53,7 +55,7 @@ export function CheckUpResultView({ result }: { result: CheckUpResult }) {
             {t(`weeklyCheckUp.hardest.${hardest}`, { defaultValue: '{{area}} was your lowest rating this week.', area: hardest })}
           </p>
           <Link to={WELLBEING_SUPPORT[hardest].href} className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold text-forest hover:underline">
-            {t(`weeklyCheckUp.support.${hardest}`, WELLBEING_SUPPORT[hardest].title)} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {t(`weeklyCheckUp.support.${hardest}`, say(WELLBEING_SUPPORT[hardest].title))} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       )}

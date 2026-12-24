@@ -1827,9 +1827,9 @@
       "responseTime48h": "48 گھنٹوں کے اندر",
       "yearsOfExperience": "تجربے کے سال",
       "city": "شہر",
-      "cityPlaceholder": "London",
+      "cityPlaceholder": "لندن",
       "country": "ملک",
-      "countryPlaceholder": "United Kingdom",
+      "countryPlaceholder": "برطانیہ",
       "acceptedCountries": "ممالک / علاقے جہاں آپ کلائنٹس قبول کرتے ہیں",
       "acceptedCountriesHelp": "کلائنٹس اسے آپ کی عوامی پروفائل پر دیکھیں گے اور ملک کے لحاظ سے فلٹر کر سکتے ہیں۔",
       "clientLocationNote": "کلائنٹ کے مقام کا نوٹ",
@@ -2797,8 +2797,8 @@
       "websiteLabel": "پریکٹس ویب سائٹ",
       "websitePlaceholder": "https://yourpractice.com",
       "socialLinksLabel": "سوشل لنکس",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
+      "linkedinPlaceholder": "LinkedIn کا لنک",
+      "instagramPlaceholder": "Instagram کا لنک",
       "twitterPlaceholder": "X / Twitter کا URL"
     },
     "step6": {
@@ -2928,7 +2928,7 @@
         "مینڈرن"
       ],
       "clientCountries": [
-        "United Kingdom",
+        "برطانیہ",
         "Ireland",
         "United States",
         "Canada",
@@ -3297,12 +3297,12 @@
     "customLength": "{{n}} منٹ",
     "noteFor": "{{name}} کے لیے نوٹ",
     "optional": "اختیاری",
-    "notePlaceholder": "پہلے سے لانے یا سوچنے کی کوئی بات",
-    "paySummary": "تصدیق کے لیے {{name}} آپ کی {{fee}} فیس ادا کرتے ہیں۔ ویڈیو لنک آپ دونوں کے سیشنز میں نظر آتا ہے۔",
-    "bookSummary": "ویڈیو لنک آپ دونوں کے سیشنز میں نظر آتا ہے۔ کسی ایپ کی ضرورت نہیں۔",
+    "notePlaceholder": "کوئی چیز جو ساتھ لانی ہو یا جس پر پہلے سوچنا ہو",
+    "paySummary": "تصدیق کے لیے {{name}} کی طرف سے آپ کی {{fee}} فیس کی ادائیگی ہوگی۔ ویڈیو لنک آپ دونوں کے سیشنز میں نظر آئے گا۔",
+    "bookSummary": "ویڈیو لنک آپ دونوں کے سیشنز میں نظر آئے گا۔ کسی ایپ کی ضرورت نہیں۔",
     "sendTo": "{{name}} کو بھیجیں",
     "bookBtn": "سیشن بک کریں",
-    "chooseDay": "دن منتخب کریں"
+    "chooseDay": "ایک دن منتخب کریں"
   },
   "taskManager": {
     "title": "کام",
@@ -3669,20 +3669,20 @@
     "turnOff": "بند کریں"
   },
   "guideBrief": {
-    "checkInsFailed": "ان کے چیک اِن لوڈ نہیں ہو سکے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",
-    "noCheckIns": "پچھلے چند ہفتوں میں کوئی چیک اِن شیئر نہیں ہوا۔",
-    "noWords": "بغیر نوٹ کے چیک اِن",
-    "sharingPending": "{{name}} نے ابھی طے نہیں کیا کہ آپ کے ساتھ کیا شیئر کریں، اس لیے معلومات کم ہیں۔",
+    "checkInsFailed": "ہم ان کے چیک ان لوڈ نہیں کر سکے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",
+    "noCheckIns": "پچھلے چند ہفتوں میں کوئی چیک ان شیئر نہیں ہوا۔",
+    "noWords": "بغیر نوٹ کے چیک ان کیا",
+    "sharingPending": "{{name}} نے ابھی یہ طے نہیں کیا کہ آپ کے ساتھ کیا شیئر کرنا ہے، اس لیے فی الحال معلومات کم ہیں۔",
     "since": "پچھلے سیشن کے بعد سے",
-    "nothingSince": "پچھلی ملاقات کے بعد کچھ شیئر نہیں ہوا۔",
+    "nothingSince": "آپ کی پچھلی ملاقات کے بعد سے کچھ شیئر نہیں ہوا۔",
     "points": "بات کرنے کے نکات",
-    "youCouldAsk": "آپ پوچھ سکتے ہیں",
+    "youCouldAsk": "پوچھنے کے لیے سوالات",
     "fromLast": "پچھلے سیشن سے",
-    "helped": "اس ہفتے کیا مددگار رہا",
-    "checkIns": "ان کے چیک اِن",
+    "helped": "اس ہفتے کس چیز سے مدد ملی",
+    "checkIns": "ان کے چیک ان",
     "checkInsHint": "پوری گفتگو پڑھنے کے لیے کوئی بھی کھولیں۔",
     "changed": "کیا بدلا ہے",
-    "recordOnly": "براہ راست اس سے لکھا گیا جو {{name}} نے شیئر کرنا چنا اور آپ کے نوٹس سے۔",
-    "footer": "Thera نے اس سے تیار کیا جو {{name}} نے شیئر کرنا چنا اور آپ کے نوٹس سے۔ اسے اپنی سمجھ سے پرکھیں۔"
+    "recordOnly": "براہ راست آپ کے نوٹس اور ان چیزوں سے لکھا گیا جو {{name}} نے شیئر کرنے کے لیے چنیں۔",
+    "footer": "Thera نے اسے آپ کے نوٹس اور ان چیزوں سے تیار کیا جو {{name}} نے شیئر کرنے کے لیے چنیں۔ اسے اپنی پیشہ ورانہ رائے سے پرکھیں۔"
   }
 }

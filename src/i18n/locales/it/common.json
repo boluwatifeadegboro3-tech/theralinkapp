@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Home",
-    "dashboard": "Dashboard",
+    "dashboard": "Cruscotto",
     "tracks": "Percorsi",
     "circles": "Cerchie",
     "skills": "Abilità",
@@ -256,8 +256,8 @@
     "sendFeedback": "Invia un feedback",
     "dismissInstallPrompt": "Ignora la richiesta di installazione",
     "mainNavigation": "Navigazione principale",
-    "circleActions": "Azioni del circolo",
-    "reportCircle": "Segnala un problema con questo circolo",
+    "circleActions": "Azioni della cerchia",
+    "reportCircle": "Segnala un problema con questa cerchia",
     "theralinkHome": "Home di Theralink",
     "userActions": "Azioni utente",
     "settings": "Impostazioni",
@@ -304,7 +304,7 @@
       "description": "Sfoglia ed esercita abilità di coping per la respirazione, il grounding, la regolazione emotiva e la ristrutturazione cognitiva."
     },
     "getHelp": {
-      "title": "Ottieni aiuto ora",
+      "title": "Chiedi aiuto ora",
       "description": "Accedi a risorse per la crisi, contatti di emergenza e tecniche di grounding immediate quando hai bisogno di supporto subito."
     },
     "emergencyCalm": {
@@ -695,7 +695,7 @@
   },
   "becomeTherapistPage": {
     "signIn": "Accedi",
-    "dashboard": "Dashboard",
+    "dashboard": "Cruscotto",
     "heroBadge": "Unisciti alla Nostra Rete di Terapeuti Verificati",
     "heroTitle": "Aiuta le persone a guarire. alle tue condizioni.",
     "heroSubtitle": "Unisciti alla rete professionale di Theralink e sostieni i clienti tra le sessioni con strumenti basati sull'evidenza, preparazione delle sessioni assistita dall'IA e approfondimenti emotivi in tempo reale.",

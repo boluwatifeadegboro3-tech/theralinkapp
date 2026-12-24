@@ -135,13 +135,13 @@
     "reportProblem": "Fi ìṣòro kan tó wa létí"
   },
   "days": {
-    "sunday": "Sunday",
-    "monday": "Monday",
-    "tuesday": "Tuesday",
-    "wednesday": "Wednesday",
-    "thursday": "Thursday",
-    "friday": "Friday",
-    "saturday": "Saturday"
+    "sunday": "Àìkú",
+    "monday": "Ajé",
+    "tuesday": "Ìsẹ́gun",
+    "wednesday": "Ọjọ́rú",
+    "thursday": "Ọjọ́bọ",
+    "friday": "Ẹtì",
+    "saturday": "Àbámẹ́ta"
   },
   "communityRulesCard": {
     "title": "Àwọn Òfin Àwùjọ",

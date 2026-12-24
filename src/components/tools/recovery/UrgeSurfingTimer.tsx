@@ -13,6 +13,7 @@ import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
 import { CompletionCheck } from '@/components/CompletionCheck';
+import { useSay } from '@/i18n/plain';
 
 type Phase = 'setup' | 'surfing' | 'post-rate' | 'saved';
 
@@ -64,6 +65,7 @@ function formatTime(s: number) {
 }
 
 export function UrgeSurfingTimer() {
+  const say = useSay();
   const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [phase, setPhase] = useState<Phase>('setup');
@@ -177,7 +179,7 @@ export function UrgeSurfingTimer() {
           </Button>
           <div className="flex justify-center">
             <SaveAsMomentButton
-              text={`Urge: ${urgeDescription.trim()} — intensity ${preIntensity}/10 before, ${postIntensity}/10 after surfing it`}
+              text={say('Urge: {{urgeDescription}} — intensity {{preIntensity}}/10 before, {{postIntensity}}/10 after surfing it', { urgeDescription: urgeDescription.trim(), preIntensity, postIntensity })}
             />
           </div>
           <ToolkitMomentSuggestionLink toolType="urge_surfing" />

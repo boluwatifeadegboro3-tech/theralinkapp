@@ -1465,9 +1465,9 @@
         "body": "Grup desteği için Circles, rehberli kurslardan oluşan bir kitaplık, topraklanma veya sıfırlanma araçları ve henüz bir terapistiniz yoksa gerçek bir terapist bulmanın bir yolu — ne zaman isterseniz hepsi burada."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "Hatırlatıcılar kapalı",
+        "body": "Check-in hatırlatıcıları başlangıçta kapalıdır. Her gün nazik bir hatırlatma istersen bildirim ayarlarını aç ve hatırlatıcıları sana uygun bir saat için etkinleştir.",
+        "actionLabel": "Bildirim ayarlarını aç"
       },
       "betweenSessions": {
         "actionLabel": "Terapistimi aç",
@@ -2968,13 +2968,13 @@
       "oppositeAction": "Ters eylem",
       "valuesCompass": "Değerler pusulası",
       "momentRestlessWrite": "Huzursuzluk: sonraki adım",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "Kendi anın",
       "momentSelfDoubtWrite": "Kendinden şüphe: yazıya döküldü",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Kitaplık üzerine düşünceler",
+      "momentAshamedWrite": "Utanç: nazik sözler",
+      "momentTearfulWrite": "Ağlamaklı: neyle ilgili",
+      "momentDreadingWrite": "Yaklaşan şeyin korkusu: küçük bir adım",
+      "momentGuiltyWrite": "Suçluluk: telafi et ya da bırak",
       "momentWorstBestLikelyWrite": "En kötü, en iyi, en olası",
       "momentMessageMyExWrite": "Göndermediğim bir mesaj",
       "momentThinkingAboutThemWrite": "Resmin bütünü",
@@ -3011,7 +3011,7 @@
       "reflection": "Yansıma",
       "tool": "Araç",
       "milestone": "Kilometre Taşı",
-      "check_in": "Check-in",
+      "check_in": "Giriş",
       "moment": "An",
       "chat": "Thera"
     },
@@ -3029,7 +3029,7 @@
     "moodWord": {
       "steady": "İstikrarlı",
       "heavy": "Ağır",
-      "default": "Check-in",
+      "default": "Giriş",
       "light": "Hafif",
       "tender": "Hassas"
     },
@@ -3134,7 +3134,7 @@
       "completed": "Tamamlandı"
     },
     "historyKind": {
-      "checkIn": "Check-in",
+      "checkIn": "Giriş",
       "journal": "Günlük",
       "reflection": "Düşünme",
       "eveningRitual": "Akşam ritüeli",

@@ -1,3 +1,4 @@
+import { pdfT } from '@/lib/pdfWords';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Download } from 'lucide-react';
@@ -124,7 +125,7 @@ export default function AcceptableUsePolicy() {
   return (
     <LegalPage
       action={(
-        <button type="button" onClick={() => generatePDF(t)} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[13px] font-semibold text-foreground hover:bg-muted/40">
+        <button type="button" onClick={() => generatePDF(pdfT(t))} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[13px] font-semibold text-foreground hover:bg-muted/40">
           <Download className="h-3.5 w-3.5" aria-hidden="true" />{t('acceptableUsePolicy.downloadPdf')}
         </button>
       )}

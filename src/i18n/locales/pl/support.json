@@ -35,7 +35,7 @@
     "retryHint": "Ta wiadomość nie została wysłana. Spróbuj ponownie.",
     "connectionIssue": "Problem z połączeniem",
     "deleteError": "Błąd podczas usuwania rozmowy",
-    "upgradePlus": "Odpowiedzi Thery wrócą jutro."
+    "upgradePlus": "Odpowiedzi Thery będą znów dostępne jutro."
   },
   "suggestions": {
     "title": "Sugerowane tematy",
@@ -351,7 +351,7 @@
     "placeholder": "Napisz, co Cię zajmuje..."
   },
   "dailyLimit": {
-    "title": "Wykorzystano dzisiejsze odpowiedzi Thery",
-    "body": "Wrócą jutro. Przybornik, Chwile i Biblioteka są tu dla Ciebie teraz."
+    "title": "To już wszystkie odpowiedzi Thery na dziś",
+    "body": "Jutro znów będą dostępne. Twój Zestaw narzędzi, Momenty i Biblioteka nadal są tu dla ciebie."
   }
 }

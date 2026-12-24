@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 import theralinkLogo from "@/assets/theralink-logo.webp";
+import { useSay } from '@/i18n/plain';
 
 interface TheralinkLogoProps {
   size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
@@ -19,12 +20,13 @@ const sizeDimensions: Record<string, { h: number; w: number; cls: string }> = {
 
 export const TheralinkLogo = forwardRef<HTMLImageElement, TheralinkLogoProps>(
   ({ size = "md", className = "" }, ref) => {
+  const say = useSay();
     const dim = sizeDimensions[size];
     return (
       <img
         ref={ref}
         src={theralinkLogo}
-        alt="Theralink logo"
+        alt={say('Theralink logo')}
         width={dim.w}
         height={dim.h}
         decoding="async"

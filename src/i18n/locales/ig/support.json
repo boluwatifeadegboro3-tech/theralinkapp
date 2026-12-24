@@ -69,7 +69,7 @@
     "retryHint": "Ozi ahụ agabigaghị. Biko nwaa ọzọ.",
     "connectionIssue": "Nsogbu njikọ",
     "deleteError": "Njehie ihichapụ mkparịta ụka",
-    "upgradePlus": "Azịza Thera gị ga-alọta echi."
+    "upgradePlus": "Nzaghachi Thera gị ga-amalite ọzọ echi."
   },
   "suggestions": {
     "title": "Isiokwu A Tụrụ Aro",
@@ -351,7 +351,7 @@
     "placeholder": "Kwuo ihe dị gị n'uche..."
   },
   "dailyLimit": {
-    "title": "I ruola azịza Thera nke taa",
-    "body": "Ha ga-alọta echi. Igbe ngwaọrụ gị, Oge na Ọbá akwụkwọ ka nọ ebe a maka gị."
+    "title": "I ruola oke nzaghachi Thera nke taa",
+    "body": "Ha ga-amalite ọzọ echi. Akpa Ngwá Ọrụ gị, Oge na Ọba Akwụkwọ ka dị ebe a maka gị ugbu a."
   }
 }

@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 
 export interface ConversationAnalysis {
   primaryEmotion: string;
@@ -46,6 +47,7 @@ interface Props {
 }
 
 export function ConversationInsightCard({ analysis }: Props) {
+  const say = useSay();
   const { t } = useTranslation('support');
   const navigate = useNavigate();
   const emotionColor = EMOTION_COLORS[analysis.primaryEmotion.toLowerCase()] || EMOTION_COLORS.neutral;
@@ -113,10 +115,10 @@ export function ConversationInsightCard({ analysis }: Props) {
             <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <p className="text-xs font-semibold text-destructive">
-                You may need immediate support
+                {say('You may need immediate support')}
               </p>
               <p className="text-xs text-destructive/80 mt-0.5">
-                If you're in crisis or feeling unsafe, please reach out to a crisis line or emergency services right now.
+                {say("If you're in crisis or feeling unsafe, please reach out to a crisis line or emergency services right now.")}
               </p>
               <div className="mt-2">
                 <Button
@@ -126,7 +128,7 @@ export function ConversationInsightCard({ analysis }: Props) {
                   className="text-xs h-7 px-3 gap-1.5"
                 >
                   <PhoneCall className="w-3 h-3" />
-                  Get Help Now
+                  {say('Get Help Now')}
                 </Button>
               </div>
             </div>
@@ -139,10 +141,10 @@ export function ConversationInsightCard({ analysis }: Props) {
             <AlertTriangle className="w-4 h-4 text-secondary-foreground shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium text-foreground">
-                Speaking with a therapist might help
+                {say('Speaking with a therapist might help')}
               </p>
               <p className="text-xs text-muted-foreground mt-0.5">
-                It sounds like you're going through something difficult.
+                {say("It sounds like you're going through something difficult.")}
               </p>
             </div>
             <Button
@@ -151,7 +153,7 @@ export function ConversationInsightCard({ analysis }: Props) {
               onClick={() => navigate("/therapists")}
               className="text-xs text-muted-foreground hover:text-foreground h-7 px-2 shrink-0"
             >
-              Find help
+              {say('Find help')}
               <ChevronRight className="w-3 h-3 ml-1" />
             </Button>
           </div>

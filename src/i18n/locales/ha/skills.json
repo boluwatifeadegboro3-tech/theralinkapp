@@ -43,8 +43,8 @@
     "timerHint": "Agogon lokaci don bin diddigi ne kawai. ɗauki lokacin da kake buƙata. Dakata a kowane lokaci.",
     "hearAgain": "Saurari umarnin kuma",
     "doItAgain": "Sake yi",
-    "kicker": "Atisayen yau da kullum · kusan mintuna {{count}}",
-    "startGuided": "Fara, mataki-mataki"
+    "kicker": "Atisayen yau da kullum · kusan minti {{count}}",
+    "startGuided": "Fara, mataki ɗaya bayan ɗaya"
   },
   "confidence": {
     "title": "Yadda kake jin ƴancin kai?",
@@ -102,11 +102,11 @@
     "minutes": "Minti {{count}}",
     "learned": "An koya",
     "practiseToday": "Yi atisaye yau",
-    "practisedSome": "An taɓa yi",
+    "practisedSome": "An taɓa yin atisayen",
     "pickTopic": "Zaɓi batu",
-    "groupLead": "Gajerun atisaye don maimaitawa. Suna ƙara sauƙi kowane lokaci.",
+    "groupLead": "Gajerun atisaye da za a maimaita. Suna ƙara sauƙi a kowane karo.",
     "howToUse": "Yadda ake amfani",
-    "howToUseBody": "Zaɓi ɗaya ka yi shi sau ɗaya a rana har mako guda. Bayan sau biyar yawanci yakan zama na halitta."
+    "howToUseBody": "Zaɓi ɗaya ka yi shi sau ɗaya a rana har mako guda. Bayan sau biyar, yawanci yakan fara zama jiki."
   },
   "toasts": {
     "practiceLoggedTitle": "An rubuta atisaye!",

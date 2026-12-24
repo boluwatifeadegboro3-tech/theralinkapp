@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { memo } from 'react';
 import { BookOpen, Brain, Users, HeartHandshake, Heart, ChevronRight, Lock } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
@@ -29,6 +30,7 @@ export const TrackListView = memo(function TrackListView({
   onSelectTrack,
 }: TrackListViewProps) {
   const { t } = useTranslation('tracks');
+  const { read } = useReading();
   return (
     <div className="grid gap-4">
       {tracks.map((track, index) => {
@@ -55,8 +57,8 @@ export const TrackListView = memo(function TrackListView({
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <CardTitle className="text-base truncate mb-1">{track.name}</CardTitle>
-                  <CardDescription className="line-clamp-1">{track.description}</CardDescription>
+                  <CardTitle className="text-base truncate mb-1">{read(track.name)}</CardTitle>
+                  <CardDescription className="line-clamp-1">{read(track.description ?? '')}</CardDescription>
                   <div className="mt-2">
                     <TrackProgressBar progress={progress} size="sm" />
                   </div>

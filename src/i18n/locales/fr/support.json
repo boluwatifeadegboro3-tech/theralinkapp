@@ -35,7 +35,7 @@
     "retryHint": "Ce message n'est pas passé. Veuillez réessayer.",
     "connectionIssue": "Problème de connexion",
     "deleteError": "Erreur lors de la suppression de la conversation",
-    "upgradePlus": "Vos réponses de Thera reviennent demain."
+    "upgradePlus": "Vos réponses de Thera reprennent demain."
   },
   "suggestions": {
     "title": "Sujets Suggérés",
@@ -351,7 +351,7 @@
     "placeholder": "Dis ce que tu as en tête..."
   },
   "dailyLimit": {
-    "title": "Vous avez atteint les réponses de Thera pour aujourd'hui",
-    "body": "Elles reviennent demain. Votre Boîte à outils, vos Moments et la Bibliothèque restent là pour vous."
+    "title": "Vous avez atteint la limite de réponses de Thera pour aujourd'hui",
+    "body": "Elles reprennent demain. Votre Boîte à outils, les Moments et la Bibliothèque restent là pour vous dès maintenant."
   }
 }

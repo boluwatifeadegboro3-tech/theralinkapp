@@ -43,7 +43,7 @@
     "timerHint": "Timern är bara till för att hålla koll. Ta den tid du behöver. Pausa när som helst.",
     "hearAgain": "Hör instruktionerna igen",
     "doItAgain": "Gör det igen",
-    "kicker": "Daglig övning · ungefär {{count}} min",
+    "kicker": "Daglig övning · cirka {{count}} min",
     "startGuided": "Börja, ett steg i taget"
   },
   "confidence": {
@@ -102,11 +102,11 @@
     "minutes": "{{count}} min",
     "learned": "Inlärd",
     "practiseToday": "Öva i dag",
-    "practisedSome": "Övat förut",
+    "practisedSome": "Övat på tidigare",
     "pickTopic": "Välj ett ämne",
-    "groupLead": "Korta övningar att upprepa. De blir lättare varje gång.",
-    "howToUse": "Så använder du det",
-    "howToUseBody": "Välj en och gör den en gång om dagen i en vecka. Efter fem gånger brukar den kännas naturlig."
+    "groupLead": "Korta övningar att upprepa. De blir lättare för varje gång.",
+    "howToUse": "Så använder du det här",
+    "howToUseBody": "Välj en och gör den en gång om dagen i en vecka. Efter fem gånger brukar det börja kännas naturligt."
   },
   "toasts": {
     "practiceLoggedTitle": "Övning loggad!",

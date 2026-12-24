@@ -38,11 +38,11 @@
     "button": "سجل الآن",
     "buttonAgain": "سجل الآن",
     "complete": "أكمل التسجيل",
-    "saving": "Saving...",
+    "saving": "جارٍ الحفظ...",
     "moodQuestion": "كيف هو مزاجك؟",
     "stressQuestion": "ما مدى توترك؟",
     "feelingsQuestion": "ما المشاعر الحاضرة لديك؟",
-    "feelingsOptional": "(optional)",
+    "feelingsOptional": "(اختياري)",
     "reflectionPlaceholder": "خذ لحظة للتأمل...",
     "characters": "{{current}}/{{max}} حرف",
     "privacyNotice": "يرجى عدم تضمين أسماء أو عناوين أو تفاصيل تكشف هويتك.",
@@ -363,7 +363,7 @@
       "title": "إعادة ضبط الأفكار",
       "description": "عندما تتصاعد الأفكار، يمكن لتمرين تنفس منظم أن يساعد في خلق مساحة ذهنية.",
       "whyHelps": "خلق مساحة بين الأفكار يقلل من الشعور بالإرهاق.",
-      "action": "Reset"
+      "action": "إعادة ضبط"
     },
     "peerCircle": {
       "title": "تواصل مع آخرين",
@@ -393,13 +393,13 @@
   "moodGoal.checkInsThisWeek": "{{count}} check-in(s) this week",
   "moodGoal.breathOf": "النفَس {{current}} من {{total}}",
   "moodGoal.whatFeltHard": "ما الذي بدا صعبًا هذا الأسبوع؟",
-  "moodGoal.optional": "(optional)",
+  "moodGoal.optional": "(اختياري)",
   "moodGoal.noJudgment": "بلا حكم. فقط لاحظ...",
   "moodGoal.whatHelped": "ما الشيء الصغير الذي ساعد؟",
   "moodGoal.smallestThing": "حتى أصغر شيء له قيمة...",
   "moodGoal.adjustTo": "اضبط على {{value}}",
   "reflection.description": "خذ لحظة للتأمل في يومك. ما الذي يشغل ذهنك؟",
-  "reflection.loading": "Loading...",
+  "reflection.loading": "جارٍ التحميل...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
   "reflection.placeholder": "كيف تشعر؟ ماذا حدث اليوم؟ لماذا أنت ممتن؟",
@@ -422,9 +422,9 @@
   "feedback.other": "أخرى",
   "feedback.yourMessage": "رسالتك",
   "feedback.placeholder": "أخبرنا بما يدور في ذهنك...",
-  "feedback.submitting": "Submitting...",
+  "feedback.submitting": "جارٍ الإرسال...",
   "feedback.submitted": "تم إرسال ملاحظاتك.",
-  "feedback.error": "Error",
+  "feedback.error": "خطأ",
   "feedback.errorDescription": "تعذّر إرسال الملاحظات.",
   "todaysFocus": {
     "carrying": {
@@ -1485,9 +1485,9 @@
         "body": "دوائر للدعم الجماعي، ومكتبة من الدورات الموجهة، وأدوات للتأريض أو إعادة الضبط، وطريقة للعثور على معالج حقيقي إذا لم يكن لديك واحد بعد — كل ذلك هنا متى احتجته."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "التذكيرات متوقفة",
+        "body": "تذكيرات التسجيل متوقفة في البداية. للحصول على تذكير يومي لطيف، افتح إعدادات الإشعارات وشغّل التذكيرات في وقت يناسبك.",
+        "actionLabel": "فتح إعدادات الإشعارات"
       },
       "betweenSessions": {
         "actionLabel": "افتح معالجي",
@@ -3032,13 +3032,13 @@
       "oppositeAction": "الفعل المعاكس",
       "valuesCompass": "بوصلة القيم",
       "momentRestlessWrite": "تململ: الخطوة القادمة",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "لحظتك الخاصة",
       "momentSelfDoubtWrite": "شك في النفس: مسجل ومكتوب",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "تأمل من المكتبة",
+      "momentAshamedWrite": "الخجل: كلمات لطيفة",
+      "momentTearfulWrite": "قرب الدموع: ما سببها",
+      "momentDreadingWrite": "الرهبة: خطوة صغيرة واحدة",
+      "momentGuiltyWrite": "الذنب: أصلح أو دعه يمضي",
       "momentWorstBestLikelyWrite": "الأسوأ والأفضل والأرجح",
       "momentMessageMyExWrite": "رسالة لم أرسلها",
       "momentThinkingAboutThemWrite": "الصورة كاملة",

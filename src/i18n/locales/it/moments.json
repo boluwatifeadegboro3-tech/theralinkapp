@@ -98,7 +98,7 @@
     "tileNotEnough": "Non sto facendo abbastanza",
     "tileDisappointingPeople": "Ho paura di deludere gli altri",
     "tileAllOrNothing": "O tutto o niente",
-    "tileTooHardOnYourself": "Sto giudicandomi con durezza",
+    "tileTooHardOnYourself": "Mi sto giudicando con durezza",
     "tileOverthinkingExhaustion": "Il troppo pensare mi sfinisce",
     "tileControlEverything": "Ho bisogno di controllare tutto",
     "tileAskingForHelp": "Faccio fatica a chiedere aiuto",
@@ -110,7 +110,7 @@
   "chrome": {
     "label": "Adesso",
     "closeAria": "Chiudi",
-    "crisisLink": "In crisi. chiedi aiuto ora",
+    "crisisLink": "In crisi? Chiedi aiuto ora",
     "stepOf": "Passo {{n}} di {{total}}",
     "quoteLine1": "Una mente più calma",
     "quoteLine2": "costruisce un domani più luminoso.",
@@ -125,7 +125,7 @@
     "worse": "peggio",
     "skip": "salta",
     "justClose": "chiudi e basta",
-    "tryAgainPrompt": "Ho provato. come mi sento adesso?",
+    "tryAgainPrompt": "Ho provato. Come mi sento adesso?",
     "notSomethingToClick": "qualcosa da fare, non da cliccare",
     "toolkitRecommendationBody": "Uno strumento adatto a quello che hai scritto.",
     "libraryGuideBody": "Una breve lettura adatta a quello che hai scritto.",
@@ -156,7 +156,7 @@
       "panicky": "quando ero nel panico"
     },
     "notSafe": "Non sono al sicuro",
-    "notSafeSub": "Ottieni aiuto ora da persone che possono aiutarti oggi",
+    "notSafeSub": "Chiedi aiuto ora da persone che possono aiutarti oggi",
     "sameCard": "Più o meno uguale",
     "howAreYouNowTitle": "Come stai adesso?",
     "movingOn": "Salvato. Apro il tuo prossimo passo…",
@@ -177,7 +177,7 @@
       },
       "coldReset": {
         "label": "Prova un reset a freddo di 30 secondi",
-        "body": "Un reset guidato per quando respirare da solo non basta."
+        "body": "Un reset guidato per quando il solo respiro non basta."
       },
       "callSomeone": {
         "label": "Chiama o scrivi a qualcuno",
@@ -189,7 +189,7 @@
       },
       "talkToThera": {
         "label": "Parla con Thera",
-        "body": "Dì cosa gira in loop, ad alta voce o scrivendolo. Nominarlo lo rallenta."
+        "body": "Di' cosa gira in loop, ad alta voce o scrivendolo. Nominarlo lo rallenta."
       }
     },
     "overwhelmed": {
@@ -241,7 +241,7 @@
       },
       "talkToThera": {
         "label": "Parla con Thera",
-        "body": "Dì ad alta voce dove sei e cosa c'è intorno a te."
+        "body": "Di' ad alta voce dove sei e cosa c'è intorno a te."
       }
     },
     "faraway": {
@@ -293,7 +293,7 @@
       },
       "talkToThera": {
         "label": "Parla con Thera",
-        "body": "Dì cosa ha superato il limite, senza pubblico."
+        "body": "Di' cosa ha superato il limite, senza pubblico."
       }
     },
     "grief": {
@@ -341,7 +341,7 @@
       },
       "talkToThera": {
         "label": "Parla con Thera",
-        "body": "Dì cosa ti tiene sveglio. Nessun altro è sveglio per sentirlo."
+        "body": "Di' cosa ti toglie il sonno. A quest'ora nessuno può sentirlo."
       }
     },
     "numb": {
@@ -394,7 +394,7 @@
     },
     "overthinking": {
       "circuitBreak": {
-        "label": "Interrompi il circuito — 60 secondi",
+        "label": "Interrompi il circuito: 60 secondi",
         "body": "Alzati, scuotiti, guarda dall'altra parte della stanza."
       },
       "writeLoop": {
@@ -450,7 +450,7 @@
         "body": "Un bar, una panchina, un negozio. La vicinanza conta."
       },
       "sitInCircle": {
-        "label": "Siediti in un Circolo",
+        "label": "Siediti in una Cerchia",
         "body": "Altre persone, una settimana simile."
       },
       "talkToThera": {
@@ -549,7 +549,7 @@
     "sensory_overload": {
       "stayQuiet": {
         "label": "Resta ancora un po' al silenzio",
-        "body": "Non c'è fretta di tornare indietro."
+        "body": "Non c'è fretta di rientrare."
       },
       "headphones": {
         "label": "Cuffie o tappi per le orecchie",
@@ -629,7 +629,7 @@
     "subtitle": "Scrivi il pensiero. Poi dai al corpo qualcosa da fare.",
     "quote": "Qual è il pensiero che continua a tornare? Scrivilo qui. Tiralo fuori dalla testa e mettilo sulla pagina.",
     "placeholder": "Continuo a pensare a…",
-    "circuitBreak": "Interrompi il circuito — 60 secondi",
+    "circuitBreak": "Interrompi il circuito: 60 secondi",
     "circuitBreakBody": "Interruzione fisica del pattern. Alzati, scuotiti.",
     "talkToThera": "Parla con Thera",
     "whatsUnderneath": "Cosa c'è sotto?",
@@ -830,7 +830,7 @@
     "keepItUnsent": "Tienila qui, non inviata",
     "connectionTitle": "Una piccola connessione, nella vita reale",
     "connectionBody": "Manda un messaggio a qualcuno con cui non parli da un po'. Senza secondi fini. Due righe bastano.",
-    "sitInCircle": "Oppure stai con altre persone in un Circolo",
+    "sitInCircle": "Oppure stai con altre persone in una Cerchia",
     "talkToThera": "Parla con Thera",
     "talkToTheraBody": "Non sostituisce una connessione reale. Solo una presenza adesso.",
     "enoughForNow": "per ora è abbastanza",

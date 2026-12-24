@@ -116,9 +116,9 @@
       "completed": "اكتملت",
       "skipped": "تم تخطيها"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "جارٍ تجهيز مكالمتك…",
+    "linkError": "تعذّر فتح المكالمة الآن.",
+    "tryAgain": "حاول مرة أخرى",
     "therapistFallback": "معالجك",
     "days_other": "{{count}} أيام",
     "message": "مراسلة {{name}}",

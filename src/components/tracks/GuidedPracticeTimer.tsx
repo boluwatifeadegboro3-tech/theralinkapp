@@ -4,6 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Play, Pause, X, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { useReading } from '@/hooks/useReading';
 
 interface GuidedPracticeTimerProps {
   onComplete: () => void;
@@ -26,6 +27,7 @@ export function GuidedPracticeTimer({
   duration = 120 
 }: GuidedPracticeTimerProps) {
   const { t } = useTranslation(['tracks', 'common']);
+  const { read } = useReading();
   const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(true);
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'hold' | 'exhale'>('inhale');
@@ -67,7 +69,7 @@ export function GuidedPracticeTimer({
   const applicableTimes = GUIDANCE_TIMES.filter(time => time <= elapsed);
   const currentMessageTime = applicableTimes.length > 0 ? applicableTimes[applicableTimes.length - 1] : GUIDANCE_TIMES[0];
 
-  const currentMessage = steps.length ? steps[stepIndex] : t(`guidedPracticeTimer.guidance.t${currentMessageTime}`);
+  const currentMessage = steps.length ? read(steps[stepIndex]) : t(`guidedPracticeTimer.guidance.t${currentMessageTime}`);
 
   // Breathing animation cycle (4s inhale, 2s hold, 4s exhale)
   useEffect(() => {
@@ -128,14 +130,14 @@ export function GuidedPracticeTimer({
         {/* Exercise text if provided */}
         {exercise ? (
           <div className="text-center px-4 space-y-1">
-            <p className="text-xs uppercase tracking-wide text-primary font-semibold">{exercise.name}</p>
-            {exercise.purpose && <p className="text-sm text-muted-foreground leading-relaxed">{exercise.purpose}</p>}
+            <p className="text-xs uppercase tracking-wide text-primary font-semibold">{read(exercise.name)}</p>
+            {exercise.purpose && <p className="text-sm text-muted-foreground leading-relaxed">{read(exercise.purpose)}</p>}
             {steps.length > 0 && <p className="text-xs text-muted-foreground">{t('guidedPracticeTimer.stepOf', { current: stepIndex + 1, total: steps.length, defaultValue: 'Step {{current}} of {{total}}' })}</p>}
           </div>
         ) : exerciseText && (
           <div className="text-center px-4">
             <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
-              {exerciseText}
+              {read(exerciseText)}
             </p>
           </div>
         )}

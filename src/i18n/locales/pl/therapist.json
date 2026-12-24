@@ -560,7 +560,7 @@
       "payments": "Płatności",
       "payShort": "Zapłata",
       "brief": "Przed sesją",
-      "briefShort": "Podsumowanie"
+      "briefShort": "Skrót"
     },
     "goals": {
       "title": "Cele terapeutyczne",
@@ -1945,7 +1945,7 @@
     "tierFree": "Bezpłatny (wczesny dostęp)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Organizacja",
     "paymentFailed": "Płatność nieudana. Plan {{tier}} wstrzymany",
     "accessLimited": "Dostęp ograniczony do 3 z {{count}} Twoich klientów. Wszystkie dane klientów są bezpieczne.",
     "updateBilling": "Zaktualizuj płatność",
@@ -2111,7 +2111,7 @@
       "free": "Bezpłatny",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Organizacja"
     },
     "customPrice": "Indywidualna",
     "redirecting": "Przekierowywanie...",
@@ -3276,7 +3276,7 @@
   "currencyOptions": {
     "GBP": "GBP, {{symbol}} Funt brytyjski",
     "USD": "USD, {{symbol}} Dolar amerykański",
-    "EUR": "EUR, {{symbol}} Euro",
+    "EUR": "EUR, {{symbol}} euro",
     "CAD": "CAD, {{symbol}} Dolar kanadyjski",
     "AUD": "AUD, {{symbol}} Dolar australijski",
     "CHF": "CHF, {{symbol}} Frank szwajcarski",
@@ -3321,21 +3321,21 @@
     "toastInvalidTimeTitle": "Nieprawidłowa godzina",
     "toastInvalidTimeDescription": "Wybierz przyszłą datę i godzinę",
     "toastScheduleFailedDescription": "Nie udało się zaplanować sesji wideo",
-    "bookTitle": "Zarezerwuj sesję",
-    "withVideo": "z {{name}} · rozmowa wideo",
+    "bookTitle": "Umów sesję",
+    "withVideo": "{{name}} · rozmowa wideo",
     "dayLabel": "Dzień",
     "timeLabel": "Godzina",
     "otherTime": "Inna godzina",
     "lengthLabel": "Czas trwania",
     "minutes": "minut",
-    "customLength": "{{n}} minut",
+    "customLength": "{{n}} min",
     "noteFor": "Notatka dla: {{name}}",
     "optional": "opcjonalnie",
-    "notePlaceholder": "Coś do przyniesienia lub przemyślenia wcześniej",
-    "paySummary": "{{name}} opłaca Twoje honorarium {{fee}}, aby potwierdzić. Link do wideo pojawi się w sesjach u was obojga.",
-    "bookSummary": "Link do wideo pojawi się w sesjach u was obojga. Bez aplikacji.",
+    "notePlaceholder": "Co warto przynieść lub przemyśleć przed sesją",
+    "paySummary": "{{name}} płaci twoją stawkę {{fee}}, aby potwierdzić. Link do wideo pojawi się w Sesjach po obu stronach.",
+    "bookSummary": "Link do wideo pojawi się w Sesjach po obu stronach. Nie potrzeba aplikacji.",
     "sendTo": "Wyślij do: {{name}}",
-    "bookBtn": "Zarezerwuj sesję",
+    "bookBtn": "Umów sesję",
     "chooseDay": "Wybierz dzień"
   },
   "taskManager": {
@@ -3713,20 +3713,20 @@
     "turnOff": "Wyłącz"
   },
   "guideBrief": {
-    "checkInsFailed": "Nie udało się wczytać jej meldunków. Spróbuj później.",
-    "noCheckIns": "W ostatnich tygodniach nie udostępniono meldunków.",
-    "noWords": "Meldunek bez notatki",
-    "sharingPending": "{{name}} nie wybrał(a) jeszcze, co Ci udostępnić, więc jest niewiele informacji.",
+    "checkInsFailed": "Nie udało się wczytać check-inów. Spróbuj ponownie później.",
+    "noCheckIns": "Brak udostępnionych check-inów z ostatnich kilku tygodni.",
+    "noWords": "Check-in bez notatki",
+    "sharingPending": "Nie wiadomo jeszcze, co {{name}} chce ci udostępnić, więc niewiele tu informacji.",
     "since": "Od ostatniej sesji",
-    "nothingSince": "Nic nie udostępniono od ostatniego spotkania.",
+    "nothingSince": "Od waszego ostatniego spotkania nic nie udostępniono.",
     "points": "Tematy do rozmowy",
     "youCouldAsk": "Możesz zapytać",
     "fromLast": "Z ostatniej sesji",
     "helped": "Co pomogło w tym tygodniu",
-    "checkIns": "Meldunki",
+    "checkIns": "Check-iny tej osoby",
     "checkInsHint": "Otwórz dowolny, aby przeczytać całą rozmowę.",
     "changed": "Co się zmieniło",
-    "recordOnly": "Napisane wprost na podstawie tego, co {{name}} zdecydował(a) się udostępnić, i Twoich notatek.",
-    "footer": "Przygotowane przez Therę na podstawie tego, co {{name}} zdecydował(a) się udostępnić, i Twoich notatek. Zweryfikuj to własnym osądem."
+    "recordOnly": "Napisane wprost na podstawie tego, co {{name}} udostępnia, i twoich notatek.",
+    "footer": "Przygotowane przez Therę na podstawie tego, co {{name}} udostępnia, i twoich notatek. Zweryfikuj to według własnego osądu."
   }
 }

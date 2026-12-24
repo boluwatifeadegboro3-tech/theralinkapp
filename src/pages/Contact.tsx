@@ -5,8 +5,10 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useAuth } from "@/lib/auth";
 import { PhotoHeader } from "@/components/layout/PhotoHeader";
 import heroPhoto from "@/assets/landing-hero-forest.webp";
+import { useSay } from '@/i18n/plain';
 
 export default function Contact() {
+  const say = useSay();
   const { t } = useTranslation('common');
   const { user } = useAuth();
   usePageMeta({ title: t('contactPage.meta.title'), description: t('contactPage.meta.description') });

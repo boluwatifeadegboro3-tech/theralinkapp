@@ -18,7 +18,7 @@
   },
   "header": {
     "title": "Chat med Thera",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Oversigt"
   },
   "chatInput": {
     "voiceErrorTitle": "Fejl ved stemmeinput",
@@ -69,7 +69,7 @@
     "retryHint": "Den besked blev ikke sendt. Prøv venligst igen.",
     "connectionIssue": "Forbindelsesproblem",
     "deleteError": "Fejl ved sletning af samtale",
-    "upgradePlus": "Dine svar fra Thera kommer igen i morgen."
+    "upgradePlus": "Dine svar fra Thera starter igen i morgen."
   },
   "suggestions": {
     "title": "Forslag til emner",
@@ -352,6 +352,6 @@
   },
   "dailyLimit": {
     "title": "Du har brugt dagens svar fra Thera",
-    "body": "De kommer igen i morgen. Din værktøjskasse, Øjeblikke og Biblioteket er her stadig for dig."
+    "body": "De starter igen i morgen. Din Værktøjskasse, Moments og Bibliotek er her stadig for dig nu."
   }
 }

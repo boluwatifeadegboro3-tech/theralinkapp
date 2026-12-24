@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Chatte mit Thera",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Übersicht"
   },
   "chat": {
     "placeholder": "Nachricht an Thera senden...",
@@ -35,7 +35,7 @@
     "retryHint": "Diese Nachricht wurde nicht gesendet. Bitte versuche es erneut.",
     "connectionIssue": "Verbindungsproblem",
     "deleteError": "Fehler beim Löschen der Unterhaltung",
-    "upgradePlus": "Ihre Thera-Antworten gibt es morgen wieder."
+    "upgradePlus": "Ab morgen antwortet Thera dir wieder."
   },
   "suggestions": {
     "title": "Vorgeschlagene Themen",
@@ -351,7 +351,7 @@
     "placeholder": "Erzähl, was dich beschäftigt..."
   },
   "dailyLimit": {
-    "title": "Thera-Antworten für heute aufgebraucht",
-    "body": "Morgen geht es weiter. Ihr Werkzeugkasten, Momente und die Bibliothek sind jetzt für Sie da."
+    "title": "Du hast die heutigen Antworten von Thera aufgebraucht",
+    "body": "Morgen geht es weiter. Dein Werkzeugkasten, die Momente und die Bibliothek sind auch jetzt für dich da."
   }
 }

@@ -583,48 +583,48 @@
             "time": "5 min"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Mildn skammen",
+            "description": "Mildn den varme bølge af skam eller forlegenhed",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Når tårerne er tæt på",
+            "description": "Lad en bølge af tårer komme og gå i tryghed",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Når du gruer for det, der kommer",
+            "description": "Lav frygten for noget, der nærmer sig, om til ét lille skridt",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Arbejd dig gennem skyld",
+            "description": "Mærk efter, om skylden passer, og gør det så godt igen, eller giv slip",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Når dit hjerte gør ondt",
+            "description": "Find ro i smerten efter et brud eller tabet af et forhold",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Når jalousien melder sig",
+            "description": "Læg mærke til jalousi eller misundelse uden at handle på det",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Hjemve",
+            "description": "Trøst ved hjemve, eller når du savner en, der er langt væk",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Nervøs for en eksamen eller jobsamtale",
+            "description": "Dæmp nerverne før en eksamen, prøve eller samtale",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Efter et skænderi",
+            "description": "Køl ned, og vælg et roligt næste skridt efter en konflikt",
             "time": "3 min"
           },
           "come-back-to-now": {
@@ -866,9 +866,9 @@
     "backTo": "Tilbage til {{section}}",
     "unsavedWhat": "det, du har skrevet i denne øvelse",
     "pickTopic": "Vælg et emne",
-    "howToUse": "Sådan bruger du det",
-    "howToUseBody": "Start med den korteste. Hjælper den, så gem den. Hvis ikke, så prøv den næste.",
-    "seeAllInTopic": "Se alle {{count}} om dette emne"
+    "howToUse": "Sådan bruger du dem",
+    "howToUseBody": "Start med den korteste. Hvis den hjælper, så gem den. Hvis ikke, så prøv den næste.",
+    "seeAllInTopic": "Se alle {{count}} i dette emne"
   },
   "habitTracker": {
     "title": "Vanetracker",
@@ -1443,7 +1443,7 @@
       "money": "Penge",
       "emotional": "Følelsesmæssig",
       "physical": "Fysisk",
-      "digital": "Digital"
+      "digital": "Digitalt"
     },
     "howToSummary": "Skriv din grænse og de ord, du vil bruge, nu mens du er rolig.",
     "howToSteps": [
@@ -2338,7 +2338,7 @@
       "title": "En uge til at komme videre",
       "description": "Et valgfrit 7-dages kursus: ét spørgsmål og ét praktisk skridt om dagen."
     },
-    "dashboard": "Dashboard",
+    "dashboard": "Oversigt",
     "back": "Tilbage",
     "complete": {
       "title": "Sprint gennemført!",

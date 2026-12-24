@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowLeft, SkipForward } from 'lucide-react';
@@ -26,6 +27,7 @@ interface PreSignupQuestionnaireProps {
 }
 
 export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnaireProps) {
+  const say = useSay();
   const { t } = useTranslation('common');
   const [currentStep, setCurrentStep] = useState(0);
   const [showCustomInput, setShowCustomInput] = useState<Record<string, boolean>>({});
@@ -202,7 +204,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
             className="w-full max-w-md space-y-6"
           >
             <h2 className="text-xl md:text-2xl font-semibold text-foreground text-center">
-              {currentQuestion.question}
+              {say(currentQuestion.question)}
             </h2>
 
             {currentQuestion.isOpenText ? (
@@ -210,7 +212,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
                 <Textarea
                   value={responses.additionalContext}
                   onChange={(e) => handleTextChange(e.target.value)}
-                  placeholder={currentQuestion.placeholder}
+                  placeholder={say(currentQuestion.placeholder ?? '')}
                   className="min-h-[120px] resize-none"
                 />
                 <p className="text-xs text-muted-foreground text-right">
@@ -229,7 +231,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
                         : 'bg-card border-2 border-border hover:border-primary/50 text-foreground'
                     }`}
                   >
-                    <span className="text-sm md:text-base">{option.label}</span>
+                    <span className="text-sm md:text-base">{say(option.label)}</span>
                   </button>
                 ))}
 

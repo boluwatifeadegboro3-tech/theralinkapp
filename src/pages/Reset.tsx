@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { TheralinkLogo } from "@/components/TheralinkLogo";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useTranslation } from "react-i18next";
+import { useSay } from '@/i18n/plain';
 
 type Phase = "intro" | "breathe" | "ground" | "after";
 
@@ -18,6 +19,7 @@ const BREATH_STEPS = [
 const GROUND_COUNT = 5;
 
 export default function Reset() {
+  const say = useSay();
   usePageMeta({
     title: "60-second calm reset | Theralink",
     description:
@@ -49,7 +51,7 @@ export default function Reset() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <header className="flex items-center justify-between px-5 py-4">
-        <Link to="/" aria-label="Theralink home"><TheralinkLogo size="md" /></Link>
+        <Link to="/" aria-label={say('Theralink home')}><TheralinkLogo size="md" /></Link>
         <Link to="/get-help" className="text-sm font-medium text-destructive hover:underline">
           {t("reset.urgentHelp")}
         </Link>

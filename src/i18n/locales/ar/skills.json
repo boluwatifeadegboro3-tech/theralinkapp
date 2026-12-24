@@ -37,8 +37,8 @@
     "timerHint": "المؤقت مخصص للتتبع فقط. خذ الوقت الذي تحتاجه. يمكنك الإيقاف المؤقت في أي وقت.",
     "hearAgain": "استمع إلى التعليمات مرة أخرى",
     "doItAgain": "افعلها مرة أخرى",
-    "kicker": "تمرين يومي · نحو {{count}} دقيقة",
-    "startGuided": "ابدأ خطوة بخطوة"
+    "kicker": "الممارسة اليومية · نحو {{count}} دقيقة",
+    "startGuided": "ابدأ، خطوة بخطوة"
   },
   "confidence": {
     "title": "ما مدى ثقتك؟",
@@ -62,8 +62,8 @@
     "cognitive": "معرفي",
     "emotional": "التنظيم العاطفي",
     "all": "جميع الفئات",
-    "behavioral": "Behavioral",
-    "social": "Social",
+    "behavioral": "سلوكية",
+    "social": "التواصل الاجتماعي",
     "description": "صنّف المهارات حسب الفئة لإيجاد ما يناسب احتياجاتك الحالية"
   },
   "daily": {
@@ -78,9 +78,9 @@
     "clearSearch": "مسح البحث"
   },
   "difficulty": {
-    "beginner": "Beginner",
-    "intermediate": "Intermediate",
-    "advanced": "Advanced"
+    "beginner": "مبتدئ",
+    "intermediate": "متوسط",
+    "advanced": "متقدم"
   },
   "skillsPanel": {
     "description": "المهارات التي تمارسها أكثر من مرة. تصبح كل واحدة منها أسهل كلما عدت إليها، ويُحفظ تدريبك في سجلك.",
@@ -102,11 +102,11 @@
     "minutes": "{{count}} دقيقة",
     "learned": "تم تعلّمها",
     "practiseToday": "تمرّن اليوم",
-    "practisedSome": "تمت ممارسته",
+    "practisedSome": "سبقت ممارسته",
     "pickTopic": "اختر موضوعًا",
-    "groupLead": "تمارين قصيرة للتكرار. تصبح أسهل في كل مرة.",
+    "groupLead": "ممارسات قصيرة لتكرارها. تصبح أسهل في كل مرة.",
     "howToUse": "طريقة الاستخدام",
-    "howToUseBody": "اختر واحدًا وكرّره مرة يوميًا لمدة أسبوع. بعد خمس مرات يصبح عادةً أمرًا طبيعيًا."
+    "howToUseBody": "اختر ممارسة واحدة وكررها مرة يوميًا لمدة أسبوع. بعد خمس مرات تبدأ عادةً في أن تصبح طبيعية."
   },
   "toasts": {
     "practiceLoggedTitle": "تم تسجيل التمرين!",

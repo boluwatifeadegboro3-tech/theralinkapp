@@ -69,7 +69,7 @@
     "retryHint": "Det meddelandet gick inte igenom. Försök igen.",
     "connectionIssue": "Anslutningsproblem",
     "deleteError": "Fel vid borttagning av samtal",
-    "upgradePlus": "Dina svar från Thera kommer tillbaka i morgon."
+    "upgradePlus": "Du kan få nya svar från Thera i morgon."
   },
   "suggestions": {
     "title": "Föreslagna ämnen",
@@ -351,7 +351,7 @@
     "placeholder": "Berätta vad du har på hjärtat..."
   },
   "dailyLimit": {
-    "title": "Du har använt dagens svar från Thera",
-    "body": "De kommer tillbaka i morgon. Verktygslådan, Stunder och Biblioteket finns här för dig nu."
+    "title": "Du har fått alla svar från Thera för i dag",
+    "body": "Du kan få nya svar i morgon. Din Verktygslåda, Moments och Biblioteket finns fortfarande här för dig nu."
   }
 }

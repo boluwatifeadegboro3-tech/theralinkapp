@@ -43,7 +43,7 @@
     "timerHint": "Kipima muda ni kwa ajili ya kufuatilia pekee. chukua muda unaohitaji. Simamisha wakati wowote.",
     "hearAgain": "Sikiliza maelekezo tena",
     "doItAgain": "Fanya tena",
-    "kicker": "Mazoezi ya kila siku · takriban dakika {{count}}",
+    "kicker": "Zoezi la kila siku · takriban dakika {{count}}",
     "startGuided": "Anza, hatua moja baada ya nyingine"
   },
   "confidence": {
@@ -102,11 +102,11 @@
     "minutes": "Dakika {{count}}",
     "learned": "Umejifunza",
     "practiseToday": "Fanya mazoezi leo",
-    "practisedSome": "Imefanyiwa mazoezi",
+    "practisedSome": "Umewahi kufanya",
     "pickTopic": "Chagua mada",
-    "groupLead": "Mazoezi mafupi ya kurudia. Yanakuwa rahisi kila mara.",
+    "groupLead": "Mazoezi mafupi ya kurudia. Huwa rahisi zaidi kila mara.",
     "howToUse": "Jinsi ya kutumia",
-    "howToUseBody": "Chagua moja na uifanye mara moja kwa siku kwa wiki moja. Baada ya mara tano kwa kawaida huanza kuwa ya kawaida."
+    "howToUseBody": "Chagua moja na ulifanye mara moja kwa siku kwa wiki moja. Baada ya mara tano, kwa kawaida huanza kuwa jambo la kawaida."
   },
   "toasts": {
     "practiceLoggedTitle": "Mazoezi yamerekodiwa!",

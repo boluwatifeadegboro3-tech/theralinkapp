@@ -371,11 +371,11 @@
     "button": "立即簽到",
     "buttonAgain": "立即簽到",
     "complete": "完成打卡",
-    "saving": "Saving...",
+    "saving": "正在儲存...",
     "moodQuestion": "你現在的心情如何？",
     "stressQuestion": "你現在感到多大壓力？",
     "feelingsQuestion": "你現在有哪些情緒？",
-    "feelingsOptional": "(optional)",
+    "feelingsOptional": "（可選）",
     "reflectionPlaceholder": "花點時間反思一下...",
     "characters": "{{current}}/{{max}} 字元",
     "privacyNotice": "請不要包含姓名、地址或其他可識別身份的資訊。",
@@ -401,29 +401,29 @@
   },
   "mood": {
     "veryLow": "非常低落",
-    "low": "Low",
-    "neutral": "Neutral",
-    "good": "Good",
-    "great": "Great"
+    "low": "低落",
+    "neutral": "中性",
+    "good": "良好",
+    "great": "很好"
   },
   "stress": {
     "veryCalm": "非常平靜",
-    "calm": "Calm",
-    "neutral": "Neutral",
-    "stressed": "Stressed",
+    "calm": "平靜",
+    "neutral": "中性",
+    "stressed": "壓力大",
     "veryStressed": "壓力很大"
   },
   "feelings": {
-    "anxious": "Anxious",
-    "tired": "Tired",
-    "hopeful": "Hopeful",
-    "overwhelmed": "Overwhelmed",
-    "grateful": "Grateful",
-    "frustrated": "Frustrated",
-    "calm": "Calm",
-    "lonely": "Lonely",
-    "sad": "Sad",
-    "focused": "Focused"
+    "anxious": "焦慮",
+    "tired": "疲倦",
+    "hopeful": "充滿希望",
+    "overwhelmed": "不堪重負",
+    "grateful": "感恩",
+    "frustrated": "沮喪",
+    "calm": "平靜",
+    "lonely": "孤獨",
+    "sad": "難過",
+    "focused": "專注"
   },
   "quickActions": {
     "title": "你現在需要什麼？",
@@ -445,7 +445,7 @@
     "step2Desc": "需要即時指導時，與Thera聊聊；想快速調整狀態時，可以從技能庫中嘗試一個練習。",
     "step3Title": "透過學習路徑深入探索",
     "step3Desc": "開始一條引導式學習路徑，建立持久的技能。每條路徑都包含專家設計的簡短模組，你可以按自己的節奏完成。",
-    "next": "Next",
+    "next": "下一步",
     "getStarted": "開始"
   },
   "suggestions": {
@@ -478,7 +478,7 @@
       "title": "思維重置",
       "description": "當思緒陷入漩渦時，結構化的呼吸練習有助於創造心理空間。",
       "whyHelps": "在念頭之間創造空間能減少被壓垮的感覺。",
-      "action": "Reset"
+      "action": "重新調整"
     },
     "peerCircle": {
       "title": "與他人建立聯絡",
@@ -517,7 +517,7 @@
     "title": "繼續你的旅程",
     "progress": "已完成 {{percent}}%",
     "nextModule": "下一步：{{title}}",
-    "button": "Continue"
+    "button": "繼續"
   },
   "aiSupport": {
     "title": "與Thera聊天",
@@ -526,14 +526,14 @@
   },
   "weeklyProgress": {
     "title": "每週進展",
-    "checkIns": "Check-ins",
-    "modules": "Modules",
-    "skills": "Skills"
+    "checkIns": "簽到",
+    "modules": "模組",
+    "skills": "技能"
   },
   "trends": {
     "title": "你的趨勢",
-    "mood": "Mood",
-    "stress": "Stress",
+    "mood": "情緒",
+    "stress": "壓力",
     "noData": "Complete check-ins to see your trends"
   },
   "tracks": {
@@ -702,7 +702,7 @@
   "moodGoal.startBreaths": "開始3次深呼吸",
   "moodGoal.breathOf": "第{{current}}次呼吸，共{{total}}次",
   "moodGoal.whatFeltHard": "這周有什麼讓你覺得艱難？",
-  "moodGoal.optional": "(optional)",
+  "moodGoal.optional": "（可選）",
   "moodGoal.noJudgment": "不用評判，只需留意就好...",
   "moodGoal.whatHelped": "有什麼小事幫助到了你？",
   "moodGoal.smallestThing": "再小的事情也算數...",
@@ -712,7 +712,7 @@
   "reflection.editTitle": "編輯反思",
   "reflection.writeTitle": "寫反思",
   "reflection.description": "花點時間反思你的一天，你心裡在想什麼？",
-  "reflection.loading": "Loading...",
+  "reflection.loading": "正在載入...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
   "reflection.placeholder": "你感覺如何？今天發生了什麼？你感激的是什麼？",
@@ -752,11 +752,11 @@
   "feedback.other": "其他",
   "feedback.yourMessage": "你的訊息",
   "feedback.placeholder": "告訴我們你的想法...",
-  "feedback.submitting": "Submitting...",
+  "feedback.submitting": "正在提交...",
   "feedback.submitFeedback": "提交",
   "feedback.thankYou": "謝謝！",
   "feedback.submitted": "你的反饋已提交。",
-  "feedback.error": "Error",
+  "feedback.error": "出錯了",
   "feedback.errorDescription": "無法提交反饋。",
   "feedback.shareFeedback": "分享你的反饋",
   "todaysFocus": {
@@ -966,35 +966,35 @@
       "heading": "你今天感覺怎麼樣？",
       "overallLabel": "總的來說，你今天感覺怎麼樣？",
       "overallOptions": [
-        "Really struggling",
-        "Struggling",
-        "Okay",
-        "Pretty good",
-        "Good"
+        "真的很掙扎",
+        "有些掙扎",
+        "還好",
+        "相當不錯",
+        "良好"
       ],
       "energyLabel": "現在的精力",
       "energyOptions": [
-        "Very low",
-        "Low",
-        "Medium",
-        "High",
-        "Very high"
+        "非常低落",
+        "低落",
+        "中",
+        "高",
+        "非常高"
       ],
       "stressLabel": "你感覺壓力有多大？",
       "stressOptions": [
-        "Not at all",
-        "A little",
-        "Moderate",
-        "High",
-        "Very high"
+        "完全沒有",
+        "有一點",
+        "中等",
+        "高",
+        "非常高"
       ],
       "sleepLabel": "你睡得怎麼樣？",
       "sleepOptions": [
-        "Very poorly",
-        "Poorly",
-        "Okay",
-        "Well",
-        "Very well"
+        "很差",
+        "差",
+        "還好",
+        "好",
+        "很好"
       ],
       "needOverall": "選擇你現在的狀態以繼續。",
       "eyebrow": "每日簽到",
@@ -1068,18 +1068,18 @@
       "sleepWell": "好"
     },
     "wellbeingScale": [
-      "Really struggling",
-      "Struggling",
-      "Okay",
-      "Pretty good",
-      "Good"
+      "真的很掙扎",
+      "有些掙扎",
+      "還好",
+      "相當不錯",
+      "良好"
     ],
     "stressScale": [
-      "Not at all",
-      "A little",
-      "Moderate",
-      "High",
-      "Very high"
+      "完全沒有",
+      "有一點",
+      "中等",
+      "高",
+      "非常高"
     ],
     "header": {
       "closeCheckIn": "關閉記錄",
@@ -1796,9 +1796,9 @@
         "body": "用於群體支援的 Circles、引導課程庫、用於穩定情緒或重置狀態的工具，以及如果你還沒有治療師時尋找真正治療師的方法——需要時隨時都在這裡。"
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "提醒已關閉",
+        "body": "簽到提醒一開始是關閉的。如果你希望每天收到溫和的提醒，請打開通知設定，在適合你的時間開啟提醒。",
+        "actionLabel": "打開通知設定"
       },
       "betweenSessions": {
         "actionLabel": "開啟我的治療師",
@@ -2291,20 +2291,20 @@
     "sleepQuestion": "你睡得怎麼樣？",
     "sleepHint": "數值越高，睡眠品質越好",
     "sleepOptions": [
-      "Very poor",
-      "Poor",
-      "Okay",
-      "Good",
-      "Great"
+      "非常差",
+      "差",
+      "還好",
+      "良好",
+      "很好"
     ],
     "energyQuestion": "現在的精力狀態",
     "energyHint": "數值越高，精力越充沛",
     "energyOptions": [
-      "Empty",
-      "Low",
-      "Steady",
-      "High",
-      "Full"
+      "空虛",
+      "低落",
+      "平穩",
+      "高",
+      "已滿"
     ],
     "saving": "正在儲存…",
     "logIt": "記錄",
@@ -3059,10 +3059,10 @@
       "momentAnxiousWrite": "焦慮 — 已寫下",
       "momentCantSleepWrite": "失眠 — 已寫下",
       "momentNumbWrite": "麻木 — 已寫下",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "momentAshamedWrite": "羞愧：溫柔的話",
+      "momentTearfulWrite": "想哭：是為了什麼",
+      "momentDreadingWrite": "忐忑：一小步",
+      "momentGuiltyWrite": "內疚：彌補或放下",
       "momentRestlessWrite": "坐立難安：下一步",
       "momentCustomWrite": "你自己的「時刻」",
       "momentSelfDoubtWrite": "自我懷疑：寫下來",
@@ -3302,74 +3302,74 @@
     "dailyInspiration": "每日啟發",
     "quotes": {
       "anxiety": [
-        "Anxiety is the dizziness of freedom.",
-        "You don't have to control your thoughts. You just have to stop letting them control you.",
-        "Nothing diminishes anxiety faster than action.",
-        "Worry is like a rocking chair: it gives you something to do but never gets you anywhere.",
-        "The greatest weapon against stress is our ability to choose one thought over another.",
-        "You are not your anxiety. You are the awareness noticing the anxiety.",
-        "Breathe. It's just a bad day, not a bad life.",
-        "This feeling will pass. The fear is real but the danger is not."
+        "焦慮是自由帶來的眩暈。",
+        "你不需要控制你的想法，你只需要不再讓它們控制你。",
+        "沒有什麼比行動更能迅速減輕焦慮。",
+        "擔憂就像一把搖椅：它讓你有事可做，卻永遠帶你不到任何地方。",
+        "對抗壓力最強大的武器，是我們選擇一個想法而非另一個想法的能力。",
+        "你不是你的焦慮，你是覺察到焦慮的那個意識。",
+        "深呼吸。這只是糟糕的一天，不是糟糕的一生。",
+        "這種感覺會過去的。恐懼是真實的，但危險並不是。"
       ],
       "low_mood": [
-        "Even the darkest night will end and the sun will rise.",
-        "Stars can't shine without darkness.",
-        "The only way out is through.",
-        "You are allowed to be both a masterpiece and a work in progress.",
-        "There is hope, even when your brain tells you there isn't.",
-        "Sometimes the bravest thing you can do is just keep going.",
-        "Healing is not linear. Every small step matters.",
-        "You've survived 100% of your worst days. You're doing better than you think."
+        "即使是最黑暗的夜晚也會結束，太陽終將升起。",
+        "沒有黑暗，星星無法閃耀。",
+        "唯一的出路就是穿過去。",
+        "你可以既是一件傑作，也是一件正在進行中的作品。",
+        "即使你的大腦告訴你沒有希望，希望依然存在。",
+        "有時候，最勇敢的事情就是繼續前行。",
+        "療癒不是直線的，每一小步都很重要。",
+        "你已經挺過了100%最糟糕的日子，你做得比你想像的更好。"
       ],
       "burnout": [
-        "Rest is not idleness... it is sometimes necessary to keep going.",
-        "You can't pour from an empty cup. Take care of yourself first.",
-        "Almost everything will work again if you unplug it for a few minutes, including you.",
-        "It's okay to take a break. You are not a machine.",
-        "Self-care is not selfish. You cannot serve from an empty vessel.",
-        "Burnout is nature's way of telling you that you've been going through the motions.",
-        "The time to relax is when you don't have time for it.",
-        "Your worth is not measured by your productivity."
+        "休息不是懶惰……有時它是繼續前進所必需的。",
+        "你無法從空杯子裡倒水，先照顧好自己。",
+        "幾乎所有東西斷電幾分鐘後都能重新運轉，包括你自己。",
+        "休息一下沒關係，你不是一台機器。",
+        "自我照顧不是自私，你無法用空的容器去服務別人。",
+        "倦怠是大自然在告訴你，你一直在機械地應付生活。",
+        "放鬆的最佳時機，就是你沒有時間放鬆的時候。",
+        "你的價值不是由你的生產力來衡量的。"
       ],
       "relationships": [
-        "The greatest thing you'll ever learn is just to love and be loved in return.",
-        "We are most alive when we're in love.",
-        "The quality of your life is the quality of your relationships.",
-        "Connection is why we're here; it gives purpose and meaning to our lives.",
-        "People don't always need advice. Sometimes they just need a hand to hold.",
-        "Healthy boundaries are not walls. They are gates.",
-        "The best relationships are the ones where you can be yourself.",
-        "Not all storms come to disrupt your life, some come to clear your path."
+        "你將學到的最偉大的事，就是去愛並被愛。",
+        "當我們戀愛時，我們最有活力。",
+        "你生活的品質就是你人際關係的品質。",
+        "連結是我們存在的原因，它賦予我們的生活目的和意義。",
+        "人們並不總是需要建議，有時他們只需要一隻可以握住的手。",
+        "健康的界限不是牆，而是門。",
+        "最好的關係是那種你可以做自己的關係。",
+        "不是所有的風暴都是來擾亂你生活的，有些是來為你開路的。"
       ],
       "self_worth": [
-        "You are enough just as you are.",
-        "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
-        "You yourself, as much as anybody in the entire universe, deserve your love and affection.",
-        "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
-        "You are not a drop in the ocean. You are the entire ocean in a drop.",
-        "Owning our story and loving ourselves through that process is the bravest thing we'll ever do.",
-        "Your value doesn't decrease based on someone's inability to see your worth.",
-        "You don't have to be perfect to be worthy of love and belonging."
+        "你本來的樣子已經足夠好了。",
+        "與我們內心所擁有的相比，我們身後和眼前的一切都微不足道。",
+        "你和宇宙中任何人一樣，值得擁有自己的愛與關懷。",
+        "在一個不斷試圖把你變成別人的世界裡做自己，是最偉大的成就。",
+        "你不是大海中的一滴水，你是一滴水中的整片大海。",
+        "擁抱自己的故事，並在這個過程中學會愛自己，是我們將做過最勇敢的事。",
+        "你的價值不會因為別人看不見而減少。",
+        "你不需要完美，也值得被愛和歸屬。"
       ],
       "clarity": [
-        "The mind is everything. What you think you become.",
-        "Clarity comes from engagement, not thought.",
-        "In the middle of difficulty lies opportunity.",
-        "The clearer you are, the faster you'll get there.",
-        "Sometimes you have to let go to see clearly.",
-        "Understanding is the first step to acceptance.",
-        "When you can't control what's happening, control how you respond.",
-        "The answers you seek never come when the mind is busy."
+        "心念即一切，你所想的，終將成為你。",
+        "清晰來自於投入，而非思考。",
+        "困難之中蘊藏著機會。",
+        "你越清晰，就越能更快到達目的地。",
+        "有時候，你必須放手才能看得清楚。",
+        "理解是接受的第一步。",
+        "當你無法控制發生的事情時，控制你的回應方式。",
+        "當思緒繁忙時，你尋求的答案永遠不會出現。"
       ],
       "general": [
-        "Every day is a new beginning. Take a deep breath and start again.",
-        "Be gentle with yourself. You're doing the best you can.",
-        "Progress, not perfection.",
-        "Small steps every day lead to big changes.",
-        "You are braver than you believe, stronger than you seem, and smarter than you think.",
-        "The journey of a thousand miles begins with a single step.",
-        "It does not matter how slowly you go as long as you do not stop.",
-        "Your present circumstances don't determine where you can go; they merely determine where you start."
+        "每一天都是新的開始，深呼吸，重新出發。",
+        "對自己溫柔一些，你已經盡力了。",
+        "追求進步，而非完美。",
+        "每天的小小進步會帶來巨大的改變。",
+        "你比你想像的更勇敢，比你看起來的更堅強，也比你以為的更聰明。",
+        "千里之行，始於足下。",
+        "無論你走得多慢，只要不停下來就好。",
+        "你目前的處境並不決定你能走多遠，它只決定你從哪裡出發。"
       ]
     }
   },
@@ -3401,9 +3401,9 @@
     "theraSeedMessage": "我剛把「{{label}}」標記為最強烈的感受。我想聊聊這件事。",
     "acknowledge": {
       "messages": [
-        "Thank you for naming this.",
-        "That took something to name.",
-        "Naming it is the first move."
+        "謝謝你把它說出來。",
+        "說出這件事並不容易。",
+        "說出來是第一步。"
       ],
       "oneMoment": "請稍等…"
     },

@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { format } from '@/lib/dateFormat';
 import { TrendingDown, TrendingUp, Minus, AlertCircle, CheckCircle, Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -51,6 +52,7 @@ export function AssessmentResults({
   onRetake,
   showDetails = true,
 }: AssessmentResultsProps) {
+  const say = useSay();
   const { t } = useTranslation('assessments');
   const info = getAssessmentInfo(t, assessment.assessment_type);
   const selfHarm = reportsSelfHarm(assessment.assessment_type, assessment.responses);
@@ -194,7 +196,7 @@ export function AssessmentResults({
             )}
           </div>
           <p className="text-sm text-foreground leading-relaxed">
-            {getSeverityExplanation(t, assessment.assessment_type, assessment.severity)}
+            {getSeverityExplanation(t, assessment.assessment_type, assessment.severity, say)}
           </p>
         </div>
 

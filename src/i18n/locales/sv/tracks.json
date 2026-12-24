@@ -36,8 +36,8 @@
       "work-and-money": "Arbete och pengar",
       "identity-and-meaning": "Identitet och mening",
       "parenting": "Föräldraskap",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "Press och överbelastning",
+      "body-image-and-eating": "Kroppsuppfattning och ätande",
       "neurodivergence": "Neurodivergens",
       "addiction-and-recovery": "Beroende och återhämtning"
     },
@@ -68,18 +68,18 @@
     "weekCourseDescription": "En fråga och ett praktiskt steg om dagen, i sju dagar. Gå fram i din egen takt.",
     "searching": "Söker…",
     "startHereReads": "Texter att börja med",
+    "pickTopic": "Välj ett ämne",
     "nextCourse": "Kurs",
     "nextExercises": "Övningar",
-    "nextExercisesTitle": "Övningar för detta",
+    "nextExercisesTitle": "Övningar för det här",
     "nextPractice": "Daglig övning",
     "nextPracticeTitle": "En kort övning att upprepa varje dag",
     "takeItFurther": "Gå vidare",
-    "takeItFurtherLead": "Att läsa hjälper. Att göra något med det hjälper mer.",
-    "pickTopic": "Välj ett ämne",
+    "takeItFurtherLead": "Att läsa hjälper. Att göra något av det hjälper mer.",
     "whereToStart": "Var du kan börja",
-    "whereToStartBody": "Läs en och prova sedan det den föreslår i slutet. Varje text tar några minuter.",
+    "whereToStartBody": "Läs en text och prova sedan det den föreslår i slutet. Varje text tar några minuter.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Allt om {{area}}",
+    "seeAllArea": "Visa allt inom {{area}}",
     "nextExercise": "Övning"
   },
   "list": {
@@ -153,7 +153,7 @@
     "howWasIt": "Hur var denna modul?",
     "helpful": "Hjälpsam",
     "notHelpful": "Inte hjälpsam",
-    "neutral": "Neutral",
+    "neutral": "Neutralt",
     "thankYou": "Tack för din feedback!"
   },
   "pacing": {

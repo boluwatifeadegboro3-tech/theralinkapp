@@ -583,48 +583,48 @@
             "time": "5 min"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Lindre skam",
+            "description": "Demp den varme bølgen av skam eller flauhet",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Når tårene er nær",
+            "description": "La en bølge av tårer passere på en trygg måte",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Når du gruer deg til det som kommer",
+            "description": "Gjør gruingen for noe som kommer om til ett lite steg",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Jobb deg gjennom skyldfølelse",
+            "description": "Kjenn etter om skyldfølelsen stemmer, og gjør opp for deg eller gi slipp",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Når hjertet ditt gjør vondt",
+            "description": "Finn ro i smerten etter et brudd eller et tapt forhold",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Når sjalusien melder seg",
+            "description": "Legg merke til sjalusi eller misunnelse uten å handle på det",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Savner hjemme",
+            "description": "Trøst ved hjemlengsel eller når du savner noen langt borte",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Nervøs før eksamen eller intervju",
+            "description": "Ro nervene før en eksamen, prøve eller et intervju",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Etter en krangel",
+            "description": "Ro deg ned og velg et rolig neste steg etter en konflikt",
             "time": "3 min"
           },
           "come-back-to-now": {
@@ -866,9 +866,9 @@
     "backTo": "Tilbake til {{section}}",
     "unsavedWhat": "det du har skrevet i denne øvelsen",
     "pickTopic": "Velg et tema",
-    "howToUse": "Slik bruker du det",
-    "howToUseBody": "Start med den korteste. Hjelper den, lagre den. Hvis ikke, prøv den neste.",
-    "seeAllInTopic": "Se alle {{count}} om dette temaet"
+    "howToUse": "Slik bruker du dette",
+    "howToUseBody": "Start med den korteste. Hvis den hjelper, lagre den. Hvis ikke, prøv den neste.",
+    "seeAllInTopic": "Se alle {{count}} i dette temaet"
   },
   "habitTracker": {
     "title": "Vanesporing",
@@ -1443,7 +1443,7 @@
       "money": "Penger",
       "emotional": "Emosjonell",
       "physical": "Fysisk",
-      "digital": "Digital"
+      "digital": "Digitalt"
     },
     "howToSummary": "Skriv grensen din og ordene du vil bruke nå, mens du er rolig.",
     "howToSteps": [
@@ -2061,7 +2061,7 @@
     "scaleUnbearable": "10. Uutholdelig",
     "begin": "Begynn {{label}}",
     "pause": "Pause",
-    "start": "Start",
+    "start": "Kom i gang",
     "nextStep": "Neste steg",
     "doneRate": "Gjort. vurder hvordan du har det",
     "postRateTitle": "Etterpå: hvor intens er din nød nå?",
@@ -2429,7 +2429,7 @@
     "heading": "Verktøykasse",
     "intro": "Alt det praktiske på ett sted, sortert etter når du trenger det.",
     "finder": {
-      "openLabel": "Start"
+      "openLabel": "Kom i gang"
     },
     "sectionsAriaLabel": "Verktøykasseseksjoner",
     "tabs": {
@@ -2471,7 +2471,7 @@
           "label": "Hvilken del hjalp mest?",
           "options": [
             "Sakte utpust",
-            "Humming",
+            "Nynning",
             "Å se rundt",
             "Nakkestrekk",
             "Ikke sikker ennå"

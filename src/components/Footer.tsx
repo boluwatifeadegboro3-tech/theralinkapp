@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Lock, Globe } from 'lucide-react';
+import { useSay } from '@/i18n/plain';
 
 export function Footer() {
+  const say = useSay();
   const { t } = useTranslation('common');
   const year = new Date().getFullYear();
 

@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -106,6 +107,7 @@ const todayKey = (userId: string) => `${userId}:${new Date().toDateString()}`;
  * same check_ins table as the full flow, so streaks and progress both count it.
  */
 export function QuickCheckInCard() {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -357,11 +359,11 @@ export function QuickCheckInCard() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="eyebrow" style={{ color: FOREST }}>{t('quickCheckInCard.nextEyebrow', 'Logged. Now a moment for you')}</p>
-              {acknowledgeCheckIn(todayMood, todayTags) && (
-                <p className="mt-2 text-[15px] leading-relaxed" style={{ color: INK }}>{acknowledgeCheckIn(todayMood, todayTags)}</p>
+              {acknowledgeCheckIn(todayMood, todayTags, say) && (
+                <p className="mt-2 text-[15px] leading-relaxed" style={{ color: INK }}>{acknowledgeCheckIn(todayMood, todayTags, say)}</p>
               )}
               {sharesCheckIns && (
-                <p className="mt-1.5 text-[13px]" style={{ color: INK_SOFT }}>{SESSION_LINE}</p>
+                <p className="mt-1.5 text-[13px]" style={{ color: INK_SOFT }}>{say(SESSION_LINE)}</p>
               )}
               <h2 className="mt-4 font-display text-[20px] leading-tight" style={{ color: INK }}>
                 {t('quickCheckInCard.nextTitle', 'Feel a little steadier in about two minutes')}
@@ -414,7 +416,7 @@ export function QuickCheckInCard() {
               className="mt-5"
               prompt="Want to remember this for your next session?"
               source="check_in"
-              text={`Hard day on ${new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' })}, mood ${todayMood}/10${lowDayTags ? ` (${lowDayTags})` : ''}`}
+              text={`${say('Hard day on {{day}}, mood {{mood}}/10', { day: new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' }), mood: todayMood })}${lowDayTags ? ` (${lowDayTags})` : ''}`}
             />
           )}
         </motion.section>

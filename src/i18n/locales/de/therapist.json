@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Therapeutenportal",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Übersicht"
   },
   "tabs": {
     "clients": "Klienten",
@@ -144,7 +144,7 @@
     "externalBanner": "Dies ist ein externer Klient, der nicht bei Theralink registriert ist. Sitzungsnotizen, Aufgaben und Terminplanung sind vollständig verfügbar. Check-in-Daten, Wohlbefindensaktivität und Nachrichten in der App erfordern ein Theralink-Konto.",
     "tabs": {
       "overview": "Übersicht",
-      "assessments": "Assessments",
+      "assessments": "Fragebögen",
       "chat": "Chat",
       "checkins": "Check-ins",
       "assignments": "Aufgaben",
@@ -525,7 +525,7 @@
       "payments": "Zahlungen",
       "payShort": "Zahlen",
       "brief": "Vor der Sitzung",
-      "briefShort": "Kurzbericht"
+      "briefShort": "Briefing"
     },
     "goals": {
       "title": "Behandlungsziele",
@@ -1464,7 +1464,7 @@
     "tierFree": "Kostenlos (Frühzugang)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Unternehmen",
     "paymentFailed": "Zahlung fehlgeschlagen. {{tier}} pausiert",
     "accessLimited": "Zugriff auf 3 von {{count}} Ihrer Klienten beschränkt. Alle Klientendaten sind sicher.",
     "updateBilling": "Abrechnung aktualisieren",
@@ -1517,7 +1517,7 @@
     "sendTo": "An {{name}} senden"
   },
   "therapistAdminView": {
-    "title": "Admin",
+    "title": "Administrator",
     "description": "Verwalten Sie Ihr Abonnement und Ihre Moderationseinstellungen."
   },
   "therapistAnalyticsView": {
@@ -1628,7 +1628,7 @@
       "free": "Kostenlos",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Unternehmen"
     },
     "customPrice": "Individuell",
     "redirecting": "Wird weitergeleitet...",
@@ -1850,7 +1850,7 @@
       "educationDetailsPlaceholder": "Abschlüsse, Fortbildungen, Studienort.",
       "professionalMemberships": "Berufliche Mitgliedschaften (eine pro Zeile)",
       "additionalCertifications": "Zusätzliche Zertifizierungen",
-      "practiceWebsite": "Website",
+      "practiceWebsite": "Webseite",
       "insuranceAccepted": "Akzeptierte Versicherungen (durch Komma getrennt)",
       "cancellationPolicy": "Stornierungsbedingungen",
       "cancellationPolicyPlaceholder": "Was Klient:innen über Terminverschiebung oder -absage wissen sollten.",
@@ -2040,7 +2040,7 @@
       "clientWork": "Klienten"
     },
     "items": {
-      "dashboard": "Dashboard",
+      "dashboard": "Übersicht",
       "clients": "Klienten",
       "tasks": "Aufgaben",
       "requests": "Anfragen",
@@ -2929,7 +2929,7 @@
         "Berufsberatung",
         "Paartherapie",
         "Kinder & Jugendliche",
-        "Burnout"
+        "Erschöpfung"
       ],
       "languages": [
         "Englisch",
@@ -3313,12 +3313,12 @@
     "customLength": "{{n}} Minuten",
     "noteFor": "Notiz für {{name}}",
     "optional": "optional",
-    "notePlaceholder": "Etwas, das mitgebracht oder vorher bedacht werden sollte",
-    "paySummary": "{{name}} zahlt Ihr Honorar von {{fee}}, um zu bestätigen. Der Videolink erscheint bei Ihnen beiden unter Sitzungen.",
-    "bookSummary": "Der Videolink erscheint bei Ihnen beiden unter Sitzungen. Keine App nötig.",
+    "notePlaceholder": "Was vorher zu bedenken oder mitzubringen ist",
+    "paySummary": "{{name}} zahlt zur Bestätigung dein Honorar von {{fee}}. Der Videolink erscheint bei euch beiden unter Sitzungen.",
+    "bookSummary": "Der Videolink erscheint bei euch beiden unter Sitzungen. Keine App nötig.",
     "sendTo": "An {{name}} senden",
     "bookBtn": "Sitzung buchen",
-    "chooseDay": "Tag wählen"
+    "chooseDay": "Tag auswählen"
   },
   "taskManager": {
     "title": "Aufgaben",
@@ -3685,20 +3685,20 @@
     "turnOff": "Ausschalten"
   },
   "guideBrief": {
-    "checkInsFailed": "Die Check-ins konnten nicht geladen werden. Bitte später erneut versuchen.",
+    "checkInsFailed": "Die Check-ins konnten nicht geladen werden. Bitte versuche es später noch einmal.",
     "noCheckIns": "In den letzten Wochen wurden keine Check-ins geteilt.",
     "noWords": "Check-in ohne Notiz",
-    "sharingPending": "{{name}} hat noch nicht entschieden, was geteilt wird, daher gibt es wenig Grundlage.",
+    "sharingPending": "{{name}} hat noch nicht ausgewählt, was mit dir geteilt werden soll. Deshalb gibt es hier bisher nur wenig.",
     "since": "Seit der letzten Sitzung",
-    "nothingSince": "Seit dem letzten Treffen wurde nichts geteilt.",
+    "nothingSince": "Seit eurem letzten Treffen wurde nichts geteilt.",
     "points": "Gesprächspunkte",
-    "youCouldAsk": "Sie könnten fragen",
+    "youCouldAsk": "Du könntest fragen",
     "fromLast": "Aus der letzten Sitzung",
     "helped": "Was diese Woche geholfen hat",
-    "checkIns": "Ihre Check-ins",
-    "checkInsHint": "Öffnen Sie einen, um das ganze Gespräch zu lesen.",
+    "checkIns": "Geteilte Check-ins",
+    "checkInsHint": "Öffne einen Check-in, um das ganze Gespräch zu lesen.",
     "changed": "Was sich verändert hat",
-    "recordOnly": "Direkt aus dem erstellt, was {{name}} geteilt hat, und Ihren Notizen.",
-    "footer": "Von Thera zusammengestellt aus dem, was {{name}} geteilt hat, und Ihren Notizen. Prüfen Sie es mit Ihrem eigenen Urteil."
+    "recordOnly": "Direkt aus dem, was {{name}} teilen wollte, und deinen Notizen geschrieben.",
+    "footer": "Von Thera zusammengestellt aus dem, was {{name}} teilen wollte, und deinen Notizen. Prüfe es anhand deiner eigenen Einschätzung."
   }
 }

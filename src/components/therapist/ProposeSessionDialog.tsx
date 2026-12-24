@@ -16,6 +16,7 @@ import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
 import { formatSessionFee } from '@/lib/sessionFee';
+import { useSay } from '@/i18n/plain';
 
 interface ProposeSessionDialogProps {
   open: boolean;
@@ -54,6 +55,7 @@ function SlotPicker({ slot, onChange, label, required }: {
   label: string;
   required?: boolean;
 }) {
+  const say = useSay();
   return (
     <div className="space-y-1.5">
       <Label className="text-sm font-medium">
@@ -70,7 +72,7 @@ function SlotPicker({ slot, onChange, label, required }: {
               )}
             >
               <CalendarIcon className="mr-2 h-3.5 w-3.5" />
-              {slot.date ? format(slot.date, 'MMM d, yyyy') : 'Pick date'}
+              {slot.date ? format(slot.date, 'MMM d, yyyy') : say('Pick date')}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
@@ -110,6 +112,7 @@ function SlotPicker({ slot, onChange, label, required }: {
 }
 
 export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, clientName }: ProposeSessionDialogProps) {
+  const say = useSay();
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
   const [slot1, setSlot1] = useState<SlotState>(defaultSlot());
@@ -206,23 +209,23 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="30">30 min</SelectItem>
-                <SelectItem value="45">45 min</SelectItem>
-                <SelectItem value="50">50 min</SelectItem>
-                <SelectItem value="60">60 min</SelectItem>
-                <SelectItem value="90">90 min</SelectItem>
+                <SelectItem value="30">{say('30 min')}</SelectItem>
+                <SelectItem value="45">{say('45 min')}</SelectItem>
+                <SelectItem value="50">{say('50 min')}</SelectItem>
+                <SelectItem value="60">{say('60 min')}</SelectItem>
+                <SelectItem value="90">{say('90 min')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <p role="status" className="rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
             {feeFailed
-              ? "We couldn't check your session fee. If you have one saved, the client will still be asked to pay it."
+              ? say("We couldn't check your session fee. If you have one saved, the client will still be asked to pay it.")
               : savedFee && savedFee.chargeable === false
-                ? `${clientName} books this for free for now. Your saved fee of ${formatSessionFee(savedFee)} is charged once card payments are set up in Billing.`
+                ? say('{{clientName}} books this for free for now. Your saved fee of {{formatSessionFee}} is charged once card payments are set up in Billing.', { clientName, formatSessionFee: formatSessionFee(savedFee) })
                 : savedFee
-                ? `${clientName} pays your saved fee of ${formatSessionFee(savedFee)} when they pick a time. The session is booked once the payment goes through. Change the fee in Billing.`
-                : 'You have no session fee saved, so this session is free to book. Add a fee in Billing to take payment before booking.'}
+                ? say('{{clientName}} pays your saved fee of {{formatSessionFee}} when they pick a time. The session is booked once the payment goes through. Change the fee in Billing.', { clientName, formatSessionFee: formatSessionFee(savedFee) })
+                : say('You have no session fee saved, so this session is free to book. Add a fee in Billing to take payment before booking.')}
           </p>
 
           <div className="space-y-1.5">

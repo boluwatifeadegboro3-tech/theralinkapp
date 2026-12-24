@@ -618,48 +618,48 @@
             "time": "3 دقائق"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "تخفيف الخجل",
+            "description": "خفّف موجة الخجل أو الإحراج الحارقة",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "عندما تقترب الدموع",
+            "description": "دع موجة الدموع تمرّ بأمان",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "رهبة مما هو قادم",
+            "description": "حوّل الرهبة من أمر قادم إلى خطوة صغيرة واحدة",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "التعامل مع الشعور بالذنب",
+            "description": "تحقّق إن كان الشعور بالذنب في محله، ثم أصلح الأمر أو دعه يمضي",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "عندما يتألم قلبك",
+            "description": "هدّئ الألم بعد انفصال أو فقدان علاقة",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "عندما تظهر الغيرة",
+            "description": "لاحظ الغيرة أو الحسد دون التصرف بناءً عليهما",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "الحنين إلى الوطن",
+            "description": "مواساة عند الحنين إلى الوطن أو الاشتياق إلى شخص بعيد",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "توتر الامتحان أو المقابلة",
+            "description": "هدّئ توترك قبل امتحان أو اختبار أو مقابلة",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "بعد شجار",
+            "description": "اهدأ واختر خطوة تالية هادئة بعد الخلاف",
             "time": "3 min"
           },
           "sensory-reset": {
@@ -867,15 +867,15 @@
     "unsavedWhat": "ما كتبته في هذا التمرين",
     "pickTopic": "اختر موضوعًا",
     "howToUse": "طريقة الاستخدام",
-    "howToUseBody": "ابدأ بالأقصر. إن ساعد فاحفظه، وإلا فجرّب التالي.",
-    "seeAllInTopic": "عرض كل الـ {{count}} في هذا الموضوع"
+    "howToUseBody": "ابدأ بالأقصر. إذا ساعدك، فاحفظه. وإذا لم يساعدك، فجرّب التالي.",
+    "seeAllInTopic": "عرض الكل في هذا الموضوع ({{count}})"
   },
   "habitTracker": {
     "title": "متتبّع العادات",
     "description": "ابنِ عادات يومية ثابتة. ضع علامة عند كل يوم لرؤية تقدمك الأسبوعي.",
     "addPlaceholder": "مثال: تناول الدواء، المشي 15 دقيقة...",
     "emptyState": "أضف عادتك الأولى أعلاه لبدء التتبع",
-    "habitColumn": "Habit",
+    "habitColumn": "العادة",
     "habitAdded": "تمت إضافة العادة",
     "habitRemoved": "تمت إزالة العادة",
     "toastSaveFailedTitle": "لم نتمكن من حفظ هذا التغيير",
@@ -914,7 +914,7 @@
     "description": "واجه المواقف المخيفة تدريجيًا، بدءًا من الأقل إلى الأكثر إثارة للقلق.",
     "addStep": "أضف خطوة",
     "placeholder": "صف الموقف المخيف...",
-    "intensityLabel": "Intensity",
+    "intensityLabel": "الشدة",
     "markSuccess": "ضع علامة كمحاولة ناجحة",
     "recordAttempt": "سجّل المحاولة",
     "emptyState": "لا توجد عناصر بعد. أضف أول مخاوفك للبدء.",
@@ -945,7 +945,7 @@
     "evidenceAgainstPlaceholder": "ما الأدلة التي تناقض هذه الفكرة؟ فكّر في...",
     "balancedPlaceholder": "اكتب نسخة أكثر توازنًا وواقعية من الفكرة...",
     "prev": "Previous",
-    "next": "Next",
+    "next": "التالي",
     "history": "التحديات السابقة",
     "guidingQuestions": "أسئلة إرشادية",
     "saved": "تم حفظ تحدي الفكرة!",
@@ -1137,12 +1137,12 @@
     "completedPlaceholder": "صف ما أنجزته…",
     "distractionPlaceholder": "ما الذي يشتت انتباهك؟",
     "start": "ابدأ التركيز",
-    "pause": "Pause",
-    "resume": "Resume",
-    "reset": "Reset",
+    "pause": "إيقاف مؤقت",
+    "resume": "استئناف",
+    "reset": "إعادة ضبط",
     "focusTime": "وقت التركيز",
     "breakTime": "وقت الراحة",
-    "distractions": "Distractions",
+    "distractions": "المشتتات",
     "toastSavedTitle": "تم حفظ فترة التركيز",
     "toastSaveFailedTitle": "تعذر الحفظ",
     "howToSummary": "اختر مهمة واحدة ومدة زمنية. دوّن المشتتات بدلًا من التصرف بناءً عليها.",
@@ -1183,8 +1183,8 @@
     "actionableMessage": "لقد وضعت خطة. الآن اتخذ تلك الخطوة الصغيرة الأولى.",
     "releaseMessage": "لقد اخترت التخلي عما لا يمكنك التحكم فيه. هذا يتطلب قوة.",
     "isActionable": "هل هذا قابل للتصرف حياله؟",
-    "yes": "Yes",
-    "no": "No",
+    "yes": "نعم",
+    "no": "لا",
     "whatCanYouDo": "ماذا يمكنك أن تفعل حيال ذلك؟",
     "startOver": "ابدأ من جديد",
     "identifyHeading": "بم تفكر؟",
@@ -1500,11 +1500,11 @@
     "warningSigns": "علامات التحذير",
     "copingStrategies": "استراتيجيات المواجهة",
     "trustedContacts": "جهات اتصال موثوقة",
-    "professionals": "Professionals",
+    "professionals": "المختصون",
     "safeEnvironment": "بيئة آمنة",
     "reasonsToLive": "أسباب للحياة",
-    "namePlaceholder": "Name",
-    "phonePlaceholder": "Phone",
+    "namePlaceholder": "الاسم",
+    "phonePlaceholder": "الهاتف",
     "serviceNamePlaceholder": "الاسم / الخدمة",
     "safeEnvironmentPlaceholder": "خطوات يمكنك اتخاذها لجعل بيئتك أكثر أمانًا...",
     "reasonsPlaceholder": "ما الأهم بالنسبة لك. أشخاص، أهداف، قيم...",
@@ -1582,7 +1582,7 @@
       }
     ],
     "saved": "تم حفظ الترجمة!",
-    "journal": "Journal",
+    "journal": "اليوميات",
     "innerCriticSays": "الناقد الداخلي يقول:",
     "compassionateTranslationLabel": "الترجمة الرحيمة:",
     "tryThis": "جرّب هذا:",
@@ -1616,7 +1616,7 @@
     "topicToExplorePlaceholder": "الموضوع أو الفكرة أو الشعور الذي تريد استكشافه أكثر…",
     "questionsForTherapist": "أسئلة للمعالج",
     "questionsPlaceholder": "أي شيء كنت تتساءل عنه أو تريد سؤاله…",
-    "save": "Save",
+    "save": "حفظ",
     "saved": "تم حفظ التحضير للجلسة!",
     "digestHeading": "ملخص ما قبل الجلسة",
     "digestSubheading": "استعد لجلسة العلاج الخاصة بك. يمكن لمعالجك رؤية هذه الملاحظات",
@@ -1698,7 +1698,7 @@
     "challengesPlaceholder": "المواقف أو المشاعر أو الأنماط التي كانت صعبة…",
     "learningLabel": "الدرس الرئيسي",
     "learningPlaceholder": "ليس نقدًا ذاتيًا. مجرد درس واحد صادق…",
-    "save": "Save",
+    "save": "حفظ",
     "saved": "تم حفظ التأمل!",
     "subheading": "ثلاثة أسئلة لإنهاء الأسبوع بقصد",
     "lastReflection": "آخر تأمل {{time}}",
@@ -1725,9 +1725,9 @@
     "challengePlaceholder": "صف تحديك الاجتماعي…",
     "reflectionPlaceholder": "ماذا حدث؟ ماذا لاحظت؟",
     "addChallenge": "أضف تحديًا",
-    "completed": "Completed",
-    "skipped": "Skipped",
-    "pending": "Pending",
+    "completed": "مكتمل",
+    "skipped": "تم التخطي",
+    "pending": "معلق",
     "emptyState": "لا توجد تحديات متتبَّعة بعد",
     "toastAddedTitle": "تمت إضافة التحدي",
     "toastAddFailedTitle": "تعذر حفظ التحدي",
@@ -1788,9 +1788,9 @@
         "description": "تحافظ على التقدم. تدير الانتكاسات وتعزز الأنماط الجديدة."
       }
     },
-    "save": "Save",
+    "save": "حفظ",
     "saved": "تم حفظ ورقة العمل!",
-    "history": "History",
+    "history": "السجل",
     "toastSavedTitle": "تم حفظ ورقة العمل",
     "toastSaveFailedTitle": "تعذر الحفظ",
     "howToSummary": "اعرف أين أنت من التغيير، لتأخذ الخطوة التالية المناسبة لا خطوة متقدمة أكثر من اللازم.",
@@ -1803,10 +1803,10 @@
   },
   "common": {
     "cancel": "رجوع",
-    "save": "Save",
-    "back": "Back",
-    "next": "Next",
-    "delete": "Delete",
+    "save": "حفظ",
+    "back": "رجوع",
+    "next": "التالي",
+    "delete": "حذف",
     "howItWorks": "كيف يعمل"
   },
   "burnoutDiagnostic": {

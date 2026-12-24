@@ -36,8 +36,8 @@
       "work-and-money": "Iṣẹ́ àti Owó",
       "identity-and-meaning": "Ìdánimọ̀ àti Ìtumọ̀",
       "parenting": "Ipò Òbí",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "Ìnira àti ẹrù àpọ̀jù",
+      "body-image-and-eating": "Bí a ṣe ń wo ara wa àti oúnjẹ jíjẹ",
       "neurodivergence": "Ìyàtọ̀ nínú bí ọpọlọ ṣe ń ṣiṣẹ́",
       "addiction-and-recovery": "Bárakú àti ìmúbọ̀sípò"
     },
@@ -68,18 +68,18 @@
     "weekCourseDescription": "Ìbéèrè kan àti ìgbésẹ̀ kan tó ṣeé ṣe lójúmọ́, fún ọjọ́ méje. Ṣe é bó ṣe rọrùn fún ọ.",
     "searching": "Ń wá a…",
     "startHereReads": "Àwọn ohun kíkà láti fi bẹ̀rẹ̀",
+    "pickTopic": "Yan àkòrí kan",
     "nextCourse": "Ẹ̀kọ́",
     "nextExercises": "Àwọn ìdánrawò",
     "nextExercisesTitle": "Àwọn ìdánrawò fún èyí",
     "nextPractice": "Ìdánrawò ojoojúmọ́",
-    "nextPracticeTitle": "Ìdánrawò kúkúrú láti tún ṣe lójoojúmọ́",
-    "takeItFurther": "Tẹ̀síwájú",
-    "takeItFurtherLead": "Kíkà ń ṣèrànwọ́. Ṣíṣe nǹkan pẹ̀lú rẹ̀ ń ṣèrànwọ́ jù.",
-    "pickTopic": "Yan kókó-ọ̀rọ̀",
-    "whereToStart": "Ibi tí a ó ti bẹ̀rẹ̀",
-    "whereToStartBody": "Ka ọ̀kan, lẹ́yìn náà gbìyànjú ohun tí ó dábàá ní òpin. Ọ̀kọ̀ọ̀kan máa ń gba ìṣẹ́jú díẹ̀.",
+    "nextPracticeTitle": "Ìdánrawò kúkúrú kan láti máa ṣe lójoojúmọ́",
+    "takeItFurther": "Tẹ̀ síwájú sí i",
+    "takeItFurtherLead": "Kíkà ń ṣèrànwọ́. Fífi ohun tí o kà ṣe nǹkan ń ṣèrànwọ́ jù bẹ́ẹ̀ lọ.",
+    "whereToStart": "Ibi tí o ti lè bẹ̀rẹ̀",
+    "whereToStartBody": "Ka ọ̀kan, lẹ́yìn náà gbìyànjú ohun tó dábàá ní ìparí. Kíkà kọ̀ọ̀kan ń gba ìṣẹ́jú díẹ̀.",
     "minShort": "Ìṣẹ́jú {{count}}",
-    "seeAllArea": "Gbogbo nǹkan nípa {{area}}",
+    "seeAllArea": "Wo gbogbo ohun tó wà nínú {{area}}",
     "nextExercise": "Ìdánrawò"
   },
   "list": {
@@ -306,13 +306,13 @@
     "connectWithOthers": "Sopọ̀ pẹ̀lú àwọn ẹlòmíràn (kò pọndandan)",
     "returnToDashboard": "Padà sí dáṣíbodù",
     "days": {
-      "sunday": "Sunday",
-      "monday": "Monday",
-      "tuesday": "Tuesday",
-      "wednesday": "Wednesday",
-      "thursday": "Thursday",
-      "friday": "Friday",
-      "saturday": "Saturday"
+      "sunday": "Àìkú",
+      "monday": "Ajé",
+      "tuesday": "Ìsẹ́gun",
+      "wednesday": "Ọjọ́rú",
+      "thursday": "Ọjọ́bọ",
+      "friday": "Ẹtì",
+      "saturday": "Àbámẹ́ta"
     }
   },
   "trackFinder": {

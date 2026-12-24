@@ -1,3 +1,5 @@
+import { useSay } from '@/i18n/plain';
+import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -5,9 +7,11 @@ import { flattenItemIds } from '@/lib/lifeExperiences';
 import { buildPersonalRecommendations, personalizationAllowed, type PersonalRecommendation } from '@/lib/personalRecommendations';
 
 export function usePersonalRecommendations() {
+  const say = useSay();
+  const { i18n } = useTranslation();
   const { user } = useAuth();
   return useQuery<PersonalRecommendation[]>({
-    queryKey: ['personal-recommendations', user?.id],
+    queryKey: ['personal-recommendations', user?.id, i18n.language],
     enabled: Boolean(user?.id),
     staleTime: 60_000,
     queryFn: async () => {
@@ -38,7 +42,7 @@ export function usePersonalRecommendations() {
         checkIns: checkInsRes.data ?? [],
         focusAreas: flattenItemIds(profileRes.data?.life_experiences),
         tracks: tracksRes.data ?? [],
-      });
+      }, say);
     },
   });
 }

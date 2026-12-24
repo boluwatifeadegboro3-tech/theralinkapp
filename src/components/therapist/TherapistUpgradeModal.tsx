@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { THERAPIST_TIERS, THERAPIST_PRICING } from '@/lib/therapistSubscription';
+import { useSay } from '@/i18n/plain';
 
 interface TherapistUpgradeModalProps {
   open: boolean;
@@ -25,6 +26,7 @@ export function TherapistUpgradeModal({
   onOpenChange,
   reason = 'upgrade'
 }: TherapistUpgradeModalProps) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { status, checkoutLoading, createCheckout } = useTherapistSubscription();
   const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('annual');
@@ -116,14 +118,14 @@ export function TherapistUpgradeModal({
                   <p className="text-sm text-muted-foreground">{t('therapistUpgradeModal.currentPlanLabel')}</p>
                   <div className="mt-2">
                     <span className="text-2xl font-bold">£0</span>
-                    <span className="text-muted-foreground">/mo</span>
+                    <span className="text-muted-foreground">{say('/mo')}</span>
                   </div>
                 </div>
                 <ul className="space-y-2">
                   {THERAPIST_TIERS.free.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-2 text-sm">
                       <Check className="h-4 w-4 text-muted-foreground" />
-                      {feature}
+                      {say(feature)}
                     </li>
                   ))}
                 </ul>
@@ -153,7 +155,7 @@ export function TherapistUpgradeModal({
                     {THERAPIST_TIERS.starter.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2 text-sm">
                         <Check className="h-4 w-4 text-primary" />
-                        {feature}
+                        {say(feature)}
                       </li>
                     ))}
                   </ul>
@@ -200,7 +202,7 @@ export function TherapistUpgradeModal({
                     {THERAPIST_TIERS.pro.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2 text-sm">
                         <Check className="h-4 w-4 text-primary" />
-                        {feature}
+                        {say(feature)}
                       </li>
                     ))}
                   </ul>

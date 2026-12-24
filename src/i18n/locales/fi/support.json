@@ -69,7 +69,7 @@
     "retryHint": "Viesti ei mennyt perille. Yritä uudelleen.",
     "connectionIssue": "Yhteysongelma",
     "deleteError": "Virhe keskustelun poistamisessa",
-    "upgradePlus": "Thera-vastauksesi palaavat huomenna."
+    "upgradePlus": "Theran vastaukset alkavat taas huomenna."
   },
   "suggestions": {
     "title": "Ehdotetut aiheet",
@@ -351,7 +351,7 @@
     "placeholder": "Kerro, mitä sinulla on mielessäsi..."
   },
   "dailyLimit": {
-    "title": "Tämän päivän Thera-vastaukset on käytetty",
-    "body": "Ne palaavat huomenna. Työkalupakki, Hetket ja Kirjasto ovat täällä sinua varten."
+    "title": "Olet käyttänyt tämän päivän Thera-vastaukset",
+    "body": "Ne alkavat taas huomenna. Työkalupakki, Hetket ja Kirjasto ovat edelleen käytössäsi nyt."
   }
 }

@@ -1463,9 +1463,9 @@
         "body": "Circles để hỗ trợ theo nhóm, thư viện các khóa học có hướng dẫn, công cụ để ổn định hoặc đặt lại bản thân, và cách tìm một nhà trị liệu thật nếu bạn chưa có — tất cả đều ở đây khi bạn cần."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "Lời nhắc đang tắt",
+        "body": "Lời nhắc điểm danh ban đầu được tắt. Nếu bạn muốn một lời nhắc nhẹ nhàng mỗi ngày, hãy mở cài đặt thông báo và bật lời nhắc vào giờ phù hợp với bạn.",
+        "actionLabel": "Mở cài đặt thông báo"
       },
       "betweenSessions": {
         "actionLabel": "Mở chuyên gia trị liệu của tôi",
@@ -2966,13 +2966,13 @@
       "oppositeAction": "Hành động đối lập",
       "valuesCompass": "La bàn giá trị",
       "momentRestlessWrite": "Bồn chồn: bước tiếp theo",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "Khoảnh khắc của riêng bạn",
       "momentSelfDoubtWrite": "Tự nghi ngờ: đã viết ra",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Suy ngẫm từ Thư viện",
+      "momentAshamedWrite": "Xấu hổ: lời tử tế",
+      "momentTearfulWrite": "Muốn khóc: vì điều gì",
+      "momentDreadingWrite": "Ngại điều sắp tới: một bước nhỏ",
+      "momentGuiltyWrite": "Cảm giác có lỗi: sửa chữa hoặc buông bỏ",
       "momentWorstBestLikelyWrite": "Tệ nhất, tốt nhất, dễ xảy ra nhất",
       "momentMessageMyExWrite": "Tin nhắn tôi đã không gửi",
       "momentThinkingAboutThemWrite": "Toàn cảnh",
@@ -3132,7 +3132,7 @@
       "completed": "Đã hoàn thành"
     },
     "historyKind": {
-      "checkIn": "Check-in",
+      "checkIn": "Điểm danh",
       "journal": "Nhật ký",
       "reflection": "Suy ngẫm",
       "eveningRitual": "Nghi thức buổi tối",

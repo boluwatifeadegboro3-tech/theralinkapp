@@ -43,7 +43,7 @@
     "timerHint": "Stoper służy tylko do śledzenia czasu. poświęć tyle czasu, ile potrzebujesz. Możesz wstrzymać w każdej chwili.",
     "hearAgain": "Posłuchaj instrukcji ponownie",
     "doItAgain": "Zrób to jeszcze raz",
-    "kicker": "Codzienna praktyka · około {{count}} min",
+    "kicker": "Codzienna praktyka · ok. {{count}} min",
     "startGuided": "Zacznij, krok po kroku"
   },
   "confidence": {
@@ -102,11 +102,11 @@
     "minutes": "{{count}} min",
     "learned": "Poznane",
     "practiseToday": "Ćwicz dziś",
-    "practisedSome": "Ćwiczone wcześniej",
+    "practisedSome": "Już ćwiczone",
     "pickTopic": "Wybierz temat",
     "groupLead": "Krótkie praktyki do powtarzania. Z każdym razem są łatwiejsze.",
     "howToUse": "Jak korzystać",
-    "howToUseBody": "Wybierz jedną i rób ją raz dziennie przez tydzień. Po pięciu razach zwykle staje się naturalna."
+    "howToUseBody": "Wybierz jedną i rób ją raz dziennie przez tydzień. Po pięciu razach zwykle zaczyna przychodzić naturalnie."
   },
   "toasts": {
     "practiceLoggedTitle": "Ćwiczenie zapisane!",

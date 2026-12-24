@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, ArrowRight, ChevronDown, RefreshCw } from 'lucide-react';
@@ -18,6 +19,7 @@ const FALLBACK: Record<keyof MatchingPreferences, string[]> = {
  */
 export function TherapistMatching({ therapists, onOpen }: { therapists: DiscoverableTherapist[]; onOpen: (id: string) => void }) {
   const { t } = useTranslation('therapist');
+  const say = useSay();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [prefs, setPrefs] = useState<MatchingPreferences>({ concern: '', style: '', language: '' });
@@ -29,7 +31,7 @@ export function TherapistMatching({ therapists, onOpen }: { therapists: Discover
     { key: 'language' as const, label: t('matching.language', 'Which language would you prefer?'), options: uniq(therapists.flatMap((x) => x.public_languages ?? [])) },
   ].map((q) => ({ ...q, options: q.options.length ? q.options : FALLBACK[q.key] }));
   const question = questions[step];
-  const matches = matchTherapists(therapists, prefs).slice(0, 3);
+  const matches = matchTherapists(therapists, prefs, say).slice(0, 3);
   const reset = () => { setPrefs({ concern: '', style: '', language: '' }); setStep(0); };
 
   return (

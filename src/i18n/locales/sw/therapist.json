@@ -3287,7 +3287,7 @@
     "toastInvalidTimeTitle": "Muda si sahihi",
     "toastInvalidTimeDescription": "Tafadhali chagua tarehe na muda ujao",
     "toastScheduleFailedDescription": "Imeshindwa kupanga kipindi cha video",
-    "bookTitle": "Weka miadi ya kipindi",
+    "bookTitle": "Panga kipindi",
     "withVideo": "na {{name}} · simu ya video",
     "dayLabel": "Siku",
     "timeLabel": "Saa",
@@ -3297,11 +3297,11 @@
     "customLength": "Dakika {{n}}",
     "noteFor": "Ujumbe kwa {{name}}",
     "optional": "si lazima",
-    "notePlaceholder": "Kitu cha kuleta au kufikiria kabla",
-    "paySummary": "{{name}} analipa ada yako ya {{fee}} ili kuthibitisha. Kiungo cha video kinaonekana kwenye vipindi vya nyote wawili.",
-    "bookSummary": "Kiungo cha video kinaonekana kwenye vipindi vya nyote wawili. Hakuna programu inayohitajika.",
+    "notePlaceholder": "Chochote cha kuleta au kufikiria kabla ya kipindi",
+    "paySummary": "{{name}} hulipa ada yako ya {{fee}} ili kuthibitisha. Kiungo cha video kitaonekana kwenye Vipindi vyenu nyote wawili.",
+    "bookSummary": "Kiungo cha video kitaonekana kwenye Vipindi vyenu nyote wawili. Hakuna programu inayohitajika.",
     "sendTo": "Tuma kwa {{name}}",
-    "bookBtn": "Weka kipindi",
+    "bookBtn": "Panga kipindi",
     "chooseDay": "Chagua siku"
   },
   "taskManager": {
@@ -3669,20 +3669,20 @@
     "turnOff": "Zima"
   },
   "guideBrief": {
-    "checkInsFailed": "Hatukuweza kupakia kumbukumbu zao. Tafadhali jaribu baadaye.",
-    "noCheckIns": "Hakuna kumbukumbu zilizoshirikiwa wiki chache zilizopita.",
-    "noWords": "Kumbukumbu bila maelezo",
+    "checkInsFailed": "Hatukuweza kupakia taarifa za kujisajili kwake. Tafadhali jaribu tena baadaye.",
+    "noCheckIns": "Hakuna kujisajili kulikoshirikiwa katika wiki chache zilizopita.",
+    "noWords": "Alijisajili bila maelezo",
     "sharingPending": "{{name}} bado hajachagua cha kushiriki nawe, kwa hivyo kuna machache ya kutegemea.",
     "since": "Tangu kipindi kilichopita",
-    "nothingSince": "Hakuna kilichoshirikiwa tangu mlipokutana mara ya mwisho.",
+    "nothingSince": "Hakuna kilichoshirikiwa tangu mkutane mara ya mwisho.",
     "points": "Mambo ya kuzungumzia",
     "youCouldAsk": "Unaweza kuuliza",
     "fromLast": "Kutoka kipindi kilichopita",
     "helped": "Kilichosaidia wiki hii",
-    "checkIns": "Kumbukumbu zao",
-    "checkInsHint": "Fungua yoyote kusoma mazungumzo yote.",
+    "checkIns": "Kujisajili kwa mteja",
+    "checkInsHint": "Fungua yoyote ili kusoma mazungumzo yote.",
     "changed": "Kilichobadilika",
-    "recordOnly": "Imeandikwa moja kwa moja kutoka kwa alichochagua {{name}} kushiriki na maelezo yako.",
-    "footer": "Imeandaliwa na Thera kutoka kwa alichochagua {{name}} kushiriki na maelezo yako. Ilinganishe na busara yako mwenyewe."
+    "recordOnly": "Imeandikwa moja kwa moja kutokana na yale {{name}} alichagua kushiriki na maelezo yako.",
+    "footer": "Imeandaliwa na Thera kutokana na yale {{name}} alichagua kushiriki na maelezo yako. Ipime kwa uamuzi wako mwenyewe."
   }
 }

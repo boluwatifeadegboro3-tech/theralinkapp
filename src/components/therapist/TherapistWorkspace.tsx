@@ -38,6 +38,7 @@ import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 import { loadClientPrivateDetails, saveClientPrivateDetails } from '@/lib/clientPrivateDetails';
+import { useSay } from '@/i18n/plain';
 
 interface Goal {
   id: string;
@@ -79,6 +80,7 @@ export function TherapistWorkspace({
   allAssignments, prepClientId, sessionPrep, prepLoading, prepGeneratedAt,
   onPrepClientSelect, onGenerateSessionPrep, onInitialTabConsumed, onAssign, onMessage,
 }: TherapistWorkspaceProps) {
+  const say = useSay();
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -262,7 +264,8 @@ export function TherapistWorkspace({
       if (error) throw error;
 
       await exportWorkspacePDF({
-        clientName: client.profile.nickname || 'Client',
+        say,
+        clientName: client.profile.nickname || say('Client'),
         connectionDate: client.connected_at,
         goals: workspace.goals,
         milestones: workspace.milestones,
@@ -339,7 +342,7 @@ export function TherapistWorkspace({
                   <SelectContent>
                     {activeClients.map((c) => (
                       <SelectItem key={c.client_user_id} value={c.client_user_id}>
-                        {c.profile.nickname || 'Client'}
+                        {c.profile.nickname || say('Client')}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -367,9 +370,9 @@ export function TherapistWorkspace({
           </div>
           <div className="mt-auto">
             <div className="flex items-center gap-3">
-              <span className="flex h-12 w-12 md:h-[54px] md:w-[54px] shrink-0 items-center justify-center rounded-full border-2 border-white/60 bg-sage font-display text-[22px]" aria-hidden="true">{(selectedClient?.profile.nickname || 'Client').charAt(0).toUpperCase()}</span>
+              <span className="flex h-12 w-12 md:h-[54px] md:w-[54px] shrink-0 items-center justify-center rounded-full border-2 border-white/60 bg-sage font-display text-[22px]" aria-hidden="true">{(selectedClient?.profile.nickname || say('Client')).charAt(0).toUpperCase()}</span>
               <div className="min-w-0">
-                <h2 id="workspace-client-name" className="truncate font-display text-[30px] leading-[1.08] tracking-tight md:text-[38px]">{selectedClient?.profile.nickname || 'Client'}</h2>
+                <h2 id="workspace-client-name" className="truncate font-display text-[30px] leading-[1.08] tracking-tight md:text-[38px]">{selectedClient?.profile.nickname || say('Client')}</h2>
                 {selectedClient && (
                   <p className="mt-0.5 truncate text-[13.5px] text-white/90 md:text-[14px]">
                     {selectedClient.connected_at && <>{t('workspace.sinceLine', { month: format(new Date(selectedClient.connected_at), 'MMM yyyy'), defaultValue: 'Since {{month}}' })}{' · '}</>}

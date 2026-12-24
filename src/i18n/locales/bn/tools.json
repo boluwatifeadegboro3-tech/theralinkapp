@@ -618,48 +618,48 @@
             "time": "৩ মিনিট"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "লজ্জা হালকা করুন",
+            "description": "লজ্জা বা অস্বস্তির তীব্র ঢেউটা নরম করুন",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "যখন কান্না পায়",
+            "description": "কান্নার ঢেউকে নিরাপদে বয়ে যেতে দিন",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "সামনে যা আছে তা নিয়ে ভয়",
+            "description": "সামনের কিছু নিয়ে ভয়কে একটি ছোট পদক্ষেপে বদলে নিন",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "অপরাধবোধ সামলানো",
+            "description": "অপরাধবোধ ঠিক কি না দেখুন, তারপর শুধরে নিন বা ছেড়ে দিন",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "যখন মনটা কষ্ট পাচ্ছে",
+            "description": "বিচ্ছেদ বা সম্পর্ক হারানোর পরের কষ্ট সামলান",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "যখন ঈর্ষা আসে",
+            "description": "হিংসা বা ঈর্ষা খেয়াল করুন, তার বশে কিছু না করে",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "বাড়ির জন্য মন কেমন করা",
+            "description": "বাড়ির জন্য মন কেমন করলে বা দূরের কাউকে মনে পড়লে সান্ত্বনা",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "পরীক্ষা বা ইন্টারভিউয়ের ভয়",
+            "description": "পরীক্ষা, টেস্ট বা ইন্টারভিউয়ের আগে স্নায়ুচাপ কমান",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "ঝগড়ার পর",
+            "description": "ঝগড়ার পর শান্ত হোন ও পরের শান্ত পদক্ষেপ বেছে নিন",
             "time": "3 min"
           },
           "sensory-reset": {
@@ -867,7 +867,7 @@
     "unsavedWhat": "এই অনুশীলনে আপনি যা লিখেছেন",
     "pickTopic": "একটি বিষয় বেছে নিন",
     "howToUse": "কীভাবে ব্যবহার করবেন",
-    "howToUseBody": "সবচেয়ে ছোটটি দিয়ে শুরু করুন। সাহায্য করলে সেভ করুন, না করলে পরেরটি চেষ্টা করুন।",
+    "howToUseBody": "সবচেয়ে ছোটটি দিয়ে শুরু করুন। কাজে লাগলে সংরক্ষণ করুন। না লাগলে পরেরটি চেষ্টা করুন।",
     "seeAllInTopic": "এই বিষয়ের সব {{count}}টি দেখুন"
   },
   "habitTracker": {
@@ -1468,8 +1468,8 @@
         "title": "একটি সীমারেখা নির্ধারণ করা",
         "script": "আমি আমাদের সম্পর্ক নিয়ে চিন্তিত, এবং আমাকে আপনার সাথে সৎ থাকতে হবে। যখন [পরিস্থিতি], আমি [আবেগ] অনুভব করি। এগিয়ে যেতে, আমার [নির্দিষ্ট সীমারেখা] প্রয়োজন। আমি আশা করি আপনি বুঝবেন এটি নিজের যত্ন নেওয়া সম্পর্কে, আপনাকে প্রত্যাখ্যান করা না।",
         "placeholders": [
-          "situation",
-          "emotion",
+          "পরিস্থিতি",
+          "আবেগ",
           "নির্দিষ্ট সীমা"
         ]
       },
@@ -1479,7 +1479,7 @@
         "title": "সৌজন্যে না বলা",
         "script": "আমার কথা চিন্তা করার জন্য ধন্যবাদ। আমি এখন [অনুরোধ] করতে পারব না। আপনি বুঝবেন তার জন্য আমি কৃতজ্ঞ।",
         "placeholders": [
-          "request"
+          "অনুরোধ"
         ]
       },
       {
@@ -1488,8 +1488,8 @@
         "title": "সাহায্য চাওয়া",
         "script": "আমি [পরিস্থিতি] নিয়ে সংগ্রাম করছি এবং সত্যিই কিছু সহায়তা ব্যবহার করতে পারি। আপনি কি আমাকে [নির্দিষ্ট অনুরোধ] নিয়ে সাহায্য করতে পারবেন? এটি আমার কাছে অনেক কিছু বোঝাবে।",
         "placeholders": [
-          "situation",
-          "specific ask"
+          "পরিস্থিতি",
+          "নির্দিষ্ট অনুরোধ"
         ]
       },
       {
@@ -1498,8 +1498,8 @@
         "title": "হতাশা প্রকাশ করা",
         "script": "আমি আমার মনে থাকা কিছু শেয়ার করতে চাই। যখন [ঘটনা ঘটেছিল], আমি হতাশ হয়েছিলাম কারণ আমি [প্রত্যাশা] আশা করছিলাম। আমি আপনাকে দোষ দিচ্ছি না। আমি শুধু চেয়েছিলাম আপনি জানুন এটি আমাকে কীভাবে প্রভাবিত করেছে।",
         "placeholders": [
-          "event happened",
-          "expectation"
+          "যা ঘটেছে",
+          "প্রত্যাশা"
         ]
       },
       {
@@ -1509,7 +1509,7 @@
         "script": "আমি [নির্দিষ্ট আচরণ] লক্ষ্য করেছি এবং আমার দৃষ্টিভঙ্গি শেয়ার করতে চেয়েছিলাম। আমি মনে করি [পর্যবেক্ষণ/প্রভাব]। এ বিষয়ে আপনার মতামত কী? আমি আপনার পাশ শুনতে প্রস্তুত।",
         "placeholders": [
           "নির্দিষ্ট আচরণ",
-          "observation/impact"
+          "পর্যবেক্ষণ/প্রভাব"
         ]
       },
       {
@@ -1523,13 +1523,13 @@
         ]
       },
       {
-        "id": "need",
+        "id": "প্রয়োজন",
         "category": "needs",
         "title": "একটি কঠিন কথোপকথন শুরু করা",
         "script": "কিছু আছে যা আমি তুলতে চেয়েছিলাম। আমি [আবেগ] অনুভব করছি কারণ আমার আরও [প্রয়োজন] প্রয়োজন। আপনি [নির্দিষ্ট অনুরোধ]-এর জন্য উন্মুক্ত হবেন?",
         "placeholders": [
-          "emotion",
-          "need",
+          "আবেগ",
+          "প্রয়োজন",
           "নির্দিষ্ট অনুরোধ"
         ]
       }

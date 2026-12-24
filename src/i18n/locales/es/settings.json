@@ -582,7 +582,7 @@
       "sections": {
         "actionCompletions": "Acciones completadas",
         "assessments": "Evaluaciones clínicas",
-        "checkIns": "Check-ins",
+        "checkIns": "Registros",
         "focusRecommendations": "Historial de Enfoque de hoy",
         "profile": "Perfil",
         "toolEntries": "Entradas de herramientas"
@@ -593,7 +593,7 @@
   },
   "privacyPage": {
     "title": "Privacidad",
-    "checkIns": "Check-ins",
+    "checkIns": "Registros",
     "practices": "Escritos y prácticas",
     "moments": "Momentos guardados",
     "momentsBody": "Cosas que capturaste para recordar",

@@ -44,7 +44,7 @@
     "removeClient": "Eliminar Cliente",
     "lastActive": "Última actividad {{date}}",
     "riskFlag": "Alerta de Riesgo Activa",
-    "prep": "Prep",
+    "prep": "Preparación",
     "view": "Ver",
     "chat": "Chat",
     "scheduleVideo": "Programar Video",
@@ -73,7 +73,7 @@
     "quickNotePlaceholder": "Escribe una observación rápida…",
     "quickNoteTypeFollowUp": "Seguimiento",
     "quickNoteTypeObservation": "Observación",
-    "quickNoteTypeCheckIn": "Check-in",
+    "quickNoteTypeCheckIn": "Registro",
     "engagementTitle": "Puntuación de compromiso",
     "engagementHigh": "Alto",
     "engagementMedium": "Medio",
@@ -725,7 +725,7 @@
     "high": "Alto",
     "medium": "Medio",
     "low": "Bajo",
-    "checkIns": "Check-ins",
+    "checkIns": "Registros",
     "modulesCompleted": "Módulos Completados",
     "lastLogin": "Último Acceso",
     "scoreTitle": "Puntuación de participación",
@@ -1464,7 +1464,7 @@
     "tierFree": "Gratis (Acceso Anticipado)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "Empresa",
     "paymentFailed": "Pago fallido. {{tier}} pausado",
     "accessLimited": "Acceso limitado a 3 de tus {{count}} clientes. Todos los datos de clientes están seguros.",
     "updateBilling": "Actualizar facturación",
@@ -1517,7 +1517,7 @@
     "sendTo": "Enviar a {{name}}"
   },
   "therapistAdminView": {
-    "title": "Admin",
+    "title": "Administrador",
     "description": "Gestiona tu suscripción y configuración de moderación."
   },
   "therapistAnalyticsView": {
@@ -1628,7 +1628,7 @@
       "free": "Gratis",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "Empresa"
     },
     "customPrice": "Personalizado",
     "redirecting": "Redirigiendo...",
@@ -3313,9 +3313,9 @@
     "customLength": "{{n}} minutos",
     "noteFor": "Nota para {{name}}",
     "optional": "opcional",
-    "notePlaceholder": "Algo que traer o pensar antes",
-    "paySummary": "{{name}} paga tu tarifa de {{fee}} para confirmar. El enlace de vídeo aparece en las sesiones de ambos.",
-    "bookSummary": "El enlace de vídeo aparece en las sesiones de ambos. No hace falta ninguna app.",
+    "notePlaceholder": "Algo que traer o en lo que pensar antes",
+    "paySummary": "{{name}} paga tu tarifa de {{fee}} para confirmar. El enlace de video aparece en las sesiones de ambas partes.",
+    "bookSummary": "El enlace de video aparece en las sesiones de ambas partes. No hace falta ninguna aplicación.",
     "sendTo": "Enviar a {{name}}",
     "bookBtn": "Reservar sesión",
     "chooseDay": "Elige un día"
@@ -3497,9 +3497,9 @@
   },
   "sharedEntries": {
     "filterAll": "Todos",
-    "typeCheckin": "Check-in",
+    "typeCheckin": "Registro",
     "typeMoment": "Momento",
-    "filterCheckins": "Check-ins",
+    "filterCheckins": "Registros",
     "filterAria": "Mostrar",
     "typePractice": "Práctica",
     "filterPractices": "Prácticas",
@@ -3685,12 +3685,12 @@
     "turnOff": "Desactivar"
   },
   "guideBrief": {
-    "checkInsFailed": "No pudimos cargar sus registros. Inténtalo más tarde.",
-    "noCheckIns": "No ha compartido registros en las últimas semanas.",
+    "checkInsFailed": "No hemos podido cargar sus registros. Inténtalo de nuevo más tarde.",
+    "noCheckIns": "No se ha compartido ningún registro en las últimas semanas.",
     "noWords": "Registro sin nota",
-    "sharingPending": "{{name}} aún no ha elegido qué compartir contigo, así que hay poco en qué basarse.",
+    "sharingPending": "{{name}} aún no ha elegido qué compartir contigo, así que hay poca información.",
     "since": "Desde la última sesión",
-    "nothingSince": "No ha compartido nada desde vuestro último encuentro.",
+    "nothingSince": "No se ha compartido nada desde el último encuentro.",
     "points": "Temas para hablar",
     "youCouldAsk": "Podrías preguntar",
     "fromLast": "De la última sesión",

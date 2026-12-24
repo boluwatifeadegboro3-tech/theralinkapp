@@ -12,6 +12,7 @@ import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { cn } from '@/lib/utils';
+import { useSay } from '@/i18n/plain';
 
 export interface WorksheetField {
   id: string;
@@ -34,7 +35,17 @@ export interface WorksheetConfig {
  * A calm, one-question-at-a-time worksheet shared by the newer Toolkit
  * exercises. Answers save to Your saved work with a link to open them.
  */
-export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
+export function GuidedWorksheet({ config: english }: { config: WorksheetConfig }) {
+  const say = useSay();
+  // The whole worksheet in the reader's language, so what is saved is what they saw.
+  const config: WorksheetConfig = {
+    ...english,
+    title: say(english.title),
+    summary: say(english.summary),
+    howTo: english.howTo.map((step) => say(step)),
+    saveLabel: english.saveLabel && say(english.saveLabel),
+    fields: english.fields.map((f) => ({ ...f, label: say(f.label), hint: f.hint && say(f.hint), options: f.options?.map((o) => say(o)) })),
+  };
   const { user } = useAuth();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -64,7 +75,7 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
       import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `${config.title}: ${composedText}`, source_type: 'tool_entry' }));
     }
     setSaving(false);
-    notifySaved(`${config.title} saved`);
+    notifySaved(say('{{title}} saved', { title: config.title }));
     setAnswers({});
     setIndex(0);
   };
@@ -82,7 +93,7 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
           <div className="h-1 overflow-hidden rounded-full bg-muted">
             <div className="h-full bg-primary transition-all duration-500" style={{ width: `${((index + 1) / config.fields.length) * 100}%` }} />
           </div>
-          <p className="text-xs text-muted-foreground">Step {index + 1} of {config.fields.length}</p>
+          <p className="text-xs text-muted-foreground">{say('Step {{index}} of {{number}}', { index: index + 1, number: config.fields.length })}</p>
 
           <AnimatePresence mode="wait">
             <SoftTransition key={field.id} className="space-y-3">
@@ -105,17 +116,17 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
                   ))}
                 </div>
               )}
-              <Textarea value={value} onChange={(e) => set(e.target.value.slice(0, 500))} rows={3} placeholder="Write a few words…" />
+              <Textarea value={value} onChange={(e) => set(e.target.value.slice(0, 500))} rows={3} placeholder={say('Write a few words…')} />
             </SoftTransition>
           </AnimatePresence>
 
           <div className="flex gap-2">
-            <Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>Back</Button>
+            <Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>{say('Back')}</Button>
             {!last ? (
-              <Button className="flex-1" onClick={() => setIndex((i) => i + 1)}>Next</Button>
+              <Button className="flex-1" onClick={() => setIndex((i) => i + 1)}>{say('Next')}</Button>
             ) : (
               <Button className="flex-1" disabled={saving || !composedText} onClick={save}>
-                <Save className="mr-2 h-4 w-4" />{config.saveLabel ?? 'Save to my work'}
+                <Save className="mr-2 h-4 w-4" />{config.saveLabel ?? say('Save to my work')}
               </Button>
             )}
           </div>

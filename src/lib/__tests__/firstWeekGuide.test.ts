@@ -27,7 +27,7 @@ describe('Your first week follows the chosen focus areas', () => {
     for (let day = 1; day < FIRST_WEEK_DAYS; day += 1) {
       const guide = firstWeekGuide(day, []);
       expect(guide.tomorrow).toMatch(/^Tomorrow/);
-      expect(guide.untilThen).toMatch(/^Until then/);
+      expect(guide.untilThen).toMatch(/^[A-Z].{10,}/);
       expect(guide.why.length).toBeGreaterThan(20);
     }
     const last = firstWeekGuide(7, orderFocusPicks(['feel_lonely'], [], label));

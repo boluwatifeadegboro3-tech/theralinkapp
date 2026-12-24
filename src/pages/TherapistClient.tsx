@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { SessionClientBrief } from '@/components/session/SessionClientBrief';
@@ -188,6 +189,7 @@ function CommunicationSection({
 
 // Client assessments section for therapist view
 function ClientAssessmentsSection({ clientId }: { clientId: string }) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { assessments, loading, stats } = useClinicalAssessments(clientId);
 
@@ -237,7 +239,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
                     stats.phq9.latest.severity === 'moderate' ? 'bg-orange-100 text-orange-800' :
                     'bg-red-100 text-red-800'
                   }>
-                    {humanizeValue(stats.phq9.latest.severity)}
+                    {humanizeValue(stats.phq9.latest.severity, say)}
                   </Badge>
                 </div>
                 {stats.phq9.trend && (
@@ -274,7 +276,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
                     stats.gad7.latest.severity === 'moderate' ? 'bg-orange-100 text-orange-800' :
                     'bg-red-100 text-red-800'
                   }>
-                    {humanizeValue(stats.gad7.latest.severity)}
+                    {humanizeValue(stats.gad7.latest.severity, say)}
                   </Badge>
                 </div>
                 {stats.gad7.trend && (
@@ -307,6 +309,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
 }
 
 export default function TherapistClient() {
+  const say = useSay();
   usePageMeta(PAGE_META.therapistClient);
   const { t } = useTranslation('therapist');
   const { clientId } = useParams<{ clientId: string }>();
@@ -906,7 +909,7 @@ export default function TherapistClient() {
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
                     {client.support_goals.map((goal, i) => (
-                      <Badge key={i} variant="secondary">{humanizeValue(goal)}</Badge>
+                      <Badge key={i} variant="secondary">{humanizeValue(goal, say)}</Badge>
                     ))}
                   </div>
                 </CardContent>
@@ -1075,10 +1078,10 @@ export default function TherapistClient() {
                               assignment.status === 'completed' ? 'default' :
                               assignment.status === 'started' ? 'secondary' : 'outline'
                             }>
-                              {humanizeValue(assignment.status)}
+                              {humanizeValue(assignment.status, say)}
                             </Badge>
                             <Badge variant="outline" className="capitalize">
-                              {humanizeValue(assignment.assignment_type)}
+                              {humanizeValue(assignment.assignment_type, say)}
                             </Badge>
                           </div>
                           <h4 className="font-medium">{assignment.title}</h4>
