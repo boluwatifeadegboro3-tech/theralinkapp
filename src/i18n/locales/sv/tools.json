@@ -844,7 +844,11 @@
       "course": "Kurs"
     },
     "backTo": "Tillbaka till {{section}}",
-    "unsavedWhat": "det du har skrivit i den här övningen"
+    "unsavedWhat": "det du har skrivit i den här övningen",
+    "pickTopic": "Välj ett ämne",
+    "howToUse": "Så använder du det",
+    "howToUseBody": "Börja med den kortaste. Hjälper den, spara den. Om inte, prova nästa.",
+    "seeAllInTopic": "Se alla {{count}} inom ämnet"
   },
   "habitTracker": {
     "title": "Vanespårare",

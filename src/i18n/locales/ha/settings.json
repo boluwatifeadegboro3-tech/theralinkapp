@@ -629,7 +629,10 @@
     "cancelledToast": "Thera Plus zai ƙare ranar {{date}}",
     "keptToast": "Thera Plus zai ci gaba",
     "failed": "Hakan bai yi aiki ba. Don Allah a sake gwadawa.",
-    "loadFailed": "Ba a iya loda tsarinka ba."
+    "loadFailed": "Ba a iya loda tsarinka ba.",
+    "none": "Ba ka da biyan kuɗi na wata-wata. Komai na Theralink yana ciki.",
+    "subscription": "Biyan kuɗi",
+    "manage": "Sarrafa ko soke"
   },
   "profileOverview": {
     "you": "Kai",

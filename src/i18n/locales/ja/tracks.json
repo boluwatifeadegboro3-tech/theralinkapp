@@ -154,7 +154,19 @@
     "weekCourseTitle": "行き詰まりを抜け出す1週間",
     "weekCourseDescription": "7日間、1日に1つの質問と1つの実践的なステップ。自分のペースで進めてください。",
     "searching": "検索中…",
-    "startHereReads": "はじめに読むもの"
+    "startHereReads": "はじめに読むもの",
+    "nextCourse": "コース",
+    "nextExercises": "エクササイズ",
+    "nextExercisesTitle": "これに役立つエクササイズ",
+    "nextPractice": "毎日の練習",
+    "nextPracticeTitle": "毎日繰り返す短い練習",
+    "takeItFurther": "さらに進む",
+    "takeItFurtherLead": "読むことは助けになります。実践するとさらに役立ちます。",
+    "pickTopic": "トピックを選ぶ",
+    "whereToStart": "どこから始めるか",
+    "whereToStartBody": "1つ読んで、最後に提案されていることを試してみましょう。どれも数分で読めます。",
+    "minShort": "{{count}}分",
+    "seeAllArea": "{{area}}のすべて"
   },
   "bookmarkButton": {
     "removedToast": "お気に入りから削除しました",

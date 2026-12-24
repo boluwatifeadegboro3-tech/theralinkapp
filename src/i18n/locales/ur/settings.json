@@ -629,7 +629,10 @@
     "cancelledToast": "Thera Plus {{date}} کو ختم ہو جائے گا",
     "keptToast": "Thera Plus جاری رہے گا",
     "failed": "یہ کام نہیں ہوا۔ براہ کرم دوبارہ کوشش کریں۔",
-    "loadFailed": "آپ کا پلان لوڈ نہیں ہو سکا۔"
+    "loadFailed": "آپ کا پلان لوڈ نہیں ہو سکا۔",
+    "none": "آپ کی کوئی سبسکرپشن نہیں۔ Theralink میں سب کچھ شامل ہے۔",
+    "subscription": "سبسکرپشن",
+    "manage": "منظم یا منسوخ کریں"
   },
   "profileOverview": {
     "you": "آپ",

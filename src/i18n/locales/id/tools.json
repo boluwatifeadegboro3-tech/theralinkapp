@@ -844,7 +844,11 @@
       "course": "Kursus"
     },
     "backTo": "Kembali ke {{section}}",
-    "unsavedWhat": "yang sudah Anda tulis di latihan ini"
+    "unsavedWhat": "yang sudah Anda tulis di latihan ini",
+    "pickTopic": "Pilih topik",
+    "howToUse": "Cara menggunakan",
+    "howToUseBody": "Mulai dari yang paling singkat. Jika membantu, simpan. Jika tidak, coba berikutnya.",
+    "seeAllInTopic": "Lihat semua {{count}} di topik ini"
   },
   "habitTracker": {
     "title": "Pelacak Kebiasaan",

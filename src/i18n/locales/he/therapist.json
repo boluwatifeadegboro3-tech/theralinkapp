@@ -788,7 +788,9 @@
       "nextShort": "הבא",
       "planShort": "תוכנית",
       "payments": "תשלומים",
-      "payShort": "תשלום"
+      "payShort": "תשלום",
+      "brief": "לפני הפגישה",
+      "briefShort": "תקציר"
     },
     "goals": {
       "title": "מטרות טיפול",
@@ -2312,7 +2314,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "יצירת קישורי פגישה לפגישות וידאו.",
     "connected": "מחובר",
-    "loadingConnectionStatus": "טוען סטטוס חיבור…"
+    "loadingConnectionStatus": "טוען סטטוס חיבור…",
+    "videoTitle": "שיחות וידאו",
+    "videoBody": "מובנות. לכל פגישה חדר פרטי משלה שנפתח מתוך הפגישה. אין מה לחבר."
   },
   "therapistNotificationPreferencesCard": {
     "title": "העדפות התראות",
@@ -2342,7 +2346,13 @@
         "label": "הודעות חדשות מלקוחות",
         "desc": "שלחו לי דוא\"ל כשלקוח/ה פעיל/ה שולח/ת הודעה."
       }
-    }
+    },
+    "pushFailedTitle": "התראות פוש כבויות",
+    "pushBlocked": "ההתראות של Theralink חסומות בהגדרות הדפדפן. אשרו אותן שם ונסו שוב.",
+    "pushFailed": "הדפדפן לא אישר זאת. נסו שוב.",
+    "pushDevice": "פוש במכשיר הזה",
+    "pushUnsupported": "הדפדפן הזה לא יכול להציג התראות פוש. ב-iPhone יש להוסיף קודם את Theralink למסך הבית.",
+    "pushDeviceDesc": "הפעילו בכל טלפון או מחשב שבו אתם משתמשים. המתגים למטה קובעים מה יגיע."
   },
   "console": {
     "welcomeBack": "ברוכים השבים",
@@ -3308,7 +3318,23 @@
     "toastSelectDateDescription": "אנא בחרו תאריך לפגישה",
     "toastInvalidTimeTitle": "שעה לא תקינה",
     "toastInvalidTimeDescription": "אנא בחרו תאריך ושעה עתידיים",
-    "toastScheduleFailedDescription": "קביעת פגישת הווידאו נכשלה"
+    "toastScheduleFailedDescription": "קביעת פגישת הווידאו נכשלה",
+    "bookTitle": "קביעת פגישה",
+    "withVideo": "עם {{name}} · שיחת וידאו",
+    "dayLabel": "יום",
+    "timeLabel": "שעה",
+    "otherTime": "שעה אחרת",
+    "lengthLabel": "משך",
+    "minutes": "דקות",
+    "customLength": "{{n}} דקות",
+    "noteFor": "הערה ל{{name}}",
+    "optional": "לא חובה",
+    "notePlaceholder": "משהו להביא או לחשוב עליו מראש",
+    "paySummary": "{{name}} משלם/ת את התשלום שלך בסך {{fee}} כדי לאשר. קישור הווידאו יופיע בפגישות של שניכם.",
+    "bookSummary": "קישור הווידאו יופיע בפגישות של שניכם. אין צורך באפליקציה.",
+    "sendTo": "שליחה ל{{name}}",
+    "bookBtn": "קביעת פגישה",
+    "chooseDay": "בחירת יום"
   },
   "taskManager": {
     "title": "משימות",
@@ -3677,5 +3703,22 @@
     "secret": "כל מי שיש לו את הקישור הזה יכול לראות את שעות הפגישות שלכם, אז שמרו אותו לעצמכם. אם הוא שותף בטעות, החליפו אותו.",
     "replace": "החלפת הקישור",
     "turnOff": "כיבוי"
+  },
+  "guideBrief": {
+    "checkInsFailed": "לא הצלחנו לטעון את הדיווחים. נסו שוב מאוחר יותר.",
+    "noCheckIns": "לא שותפו דיווחים בשבועות האחרונים.",
+    "noWords": "דיווח ללא הערה",
+    "sharingPending": "{{name}} עדיין לא בחר/ה מה לשתף איתך, ולכן יש מעט מידע.",
+    "since": "מאז הפגישה הקודמת",
+    "nothingSince": "לא שותף דבר מאז הפגישה האחרונה.",
+    "points": "נקודות לשיחה",
+    "youCouldAsk": "אפשר לשאול",
+    "fromLast": "מהפגישה הקודמת",
+    "helped": "מה עזר השבוע",
+    "checkIns": "הדיווחים",
+    "checkInsHint": "פתחו כל אחד כדי לקרוא את כל השיחה.",
+    "changed": "מה השתנה",
+    "recordOnly": "נכתב ישירות ממה ש{{name}} בחר/ה לשתף ומההערות שלך.",
+    "footer": "הוכן על ידי Thera ממה ש{{name}} בחר/ה לשתף ומההערות שלך. בדקו מול שיקול הדעת שלכם."
   }
 }

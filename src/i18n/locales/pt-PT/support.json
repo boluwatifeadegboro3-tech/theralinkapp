@@ -34,7 +34,8 @@
     "timeoutDesc": "Ainda sem resposta. Por favor, tente novamente.",
     "retryHint": "Essa mensagem não foi enviada. Por favor, tente novamente.",
     "connectionIssue": "Problema de conexão",
-    "deleteError": "Erro ao excluir a conversa"
+    "deleteError": "Erro ao excluir a conversa",
+    "upgradePlus": "As suas respostas da Thera voltam amanhã."
   },
   "suggestions": {
     "title": "Tópicos Sugeridos",
@@ -348,5 +349,9 @@
     "urgentDescription": "Se estiver em crise ou não se sentir em segurança, procure ajuda imediata.",
     "getHelp": "Obter ajuda agora",
     "placeholder": "Partilhe o que tem em mente..."
+  },
+  "dailyLimit": {
+    "title": "Chegou ao limite de respostas da Thera de hoje",
+    "body": "Voltam amanhã. A sua Caixa de ferramentas, Momentos e Biblioteca continuam aqui para si."
   }
 }

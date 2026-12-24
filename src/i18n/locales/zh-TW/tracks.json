@@ -67,7 +67,19 @@
     "weekCourseTitle": "用一週走出卡關",
     "weekCourseDescription": "每天一個問題和一個實際步驟，為期七天。依你自己的步調進行。",
     "searching": "搜尋中…",
-    "startHereReads": "入門閱讀"
+    "startHereReads": "入門閱讀",
+    "nextCourse": "課程",
+    "nextExercises": "練習",
+    "nextExercisesTitle": "針對這一點的練習",
+    "nextPractice": "每日練習",
+    "nextPracticeTitle": "每天重複的簡短練習",
+    "takeItFurther": "更進一步",
+    "takeItFurtherLead": "閱讀有幫助。付諸行動幫助更大。",
+    "pickTopic": "選擇主題",
+    "whereToStart": "從哪裡開始",
+    "whereToStartBody": "讀一篇，然後試試文末的建議。每篇只需幾分鐘。",
+    "minShort": "{{count}} 分鐘",
+    "seeAllArea": "關於{{area}}的所有內容"
   },
   "list": {
     "recommended": "為您推薦",

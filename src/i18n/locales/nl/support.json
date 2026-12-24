@@ -34,7 +34,8 @@
     "timeoutDesc": "Nog geen reactie. Probeer het opnieuw.",
     "retryHint": "Dat bericht is niet verzonden. Probeer het opnieuw.",
     "connectionIssue": "Verbindingsprobleem",
-    "deleteError": "Fout bij het verwijderen van het gesprek"
+    "deleteError": "Fout bij het verwijderen van het gesprek",
+    "upgradePlus": "Je Thera-antwoorden zijn er morgen weer."
   },
   "suggestions": {
     "title": "Voorgestelde onderwerpen",
@@ -348,5 +349,9 @@
     "urgentDescription": "Als je in crisis bent of je onveilig voelt, zoek dan meteen hulp.",
     "getHelp": "Nu hulp krijgen",
     "placeholder": "Deel wat je bezighoudt..."
+  },
+  "dailyLimit": {
+    "title": "Je hebt de Thera-antwoorden van vandaag bereikt",
+    "body": "Morgen kan het weer. Je Toolkit, Momenten en Bibliotheek zijn er nu voor je."
   }
 }

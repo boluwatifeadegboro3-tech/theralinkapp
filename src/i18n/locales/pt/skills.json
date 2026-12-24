@@ -42,7 +42,9 @@
     "introHint": "Leia as instruções abaixo e, em seguida, toque em iniciar quando estiver pronto. Não há pressa. siga seu próprio ritmo.",
     "timerHint": "O cronômetro é apenas para acompanhamento. leve o tempo que precisar. Pause a qualquer momento.",
     "hearAgain": "Ouvir as instruções novamente",
-    "doItAgain": "Fazer de novo"
+    "doItAgain": "Fazer de novo",
+    "kicker": "Prática diária · cerca de {{count}} min",
+    "startGuided": "Começar, um passo de cada vez"
   },
   "confidence": {
     "title": "Quão confiante você se sente?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} de {{total}}",
     "minutes": "{{count}} min",
     "learned": "Aprendidas",
-    "practiseToday": "Praticar hoje"
+    "practiseToday": "Praticar hoje",
+    "practisedSome": "Já praticado",
+    "pickTopic": "Escolha um tema",
+    "groupLead": "Práticas curtas para repetir. Ficam mais fáceis a cada vez.",
+    "howToUse": "Como usar",
+    "howToUseBody": "Escolha uma e faça uma vez por dia durante uma semana. Depois de cinco vezes costuma ficar natural."
   },
   "toasts": {
     "practiceLoggedTitle": "Prática registrada!",

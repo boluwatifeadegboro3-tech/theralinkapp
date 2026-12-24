@@ -784,7 +784,9 @@
       "nextShort": "Neste",
       "planShort": "Plan",
       "payments": "Betalinger",
-      "payShort": "Betaling"
+      "payShort": "Betaling",
+      "brief": "Før timen",
+      "briefShort": "Oversikt"
     },
     "goals": {
       "title": "Behandlingsmål",
@@ -2281,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Generer møtelenker for videosamtaler.",
     "connected": "Tilkoblet",
-    "loadingConnectionStatus": "Laster tilkoblingsstatus…"
+    "loadingConnectionStatus": "Laster tilkoblingsstatus…",
+    "videoTitle": "Videosamtaler",
+    "videoBody": "Innebygd. Hver time har sitt eget private rom, som åpnes fra timen. Ingenting å koble til."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Varslingspreferanser",
@@ -2311,7 +2315,13 @@
         "label": "Nye klientmeldinger",
         "desc": "Send meg e-post når en aktiv klient sender en melding."
       }
-    }
+    },
+    "pushFailedTitle": "Push er ikke på",
+    "pushBlocked": "Varsler fra Theralink er blokkert i nettleserinnstillingene. Tillat dem der og prøv igjen.",
+    "pushFailed": "Nettleseren tillot det ikke. Prøv igjen.",
+    "pushDevice": "Push på denne enheten",
+    "pushUnsupported": "Denne nettleseren kan ikke vise push-varsler. På iPhone må du først legge Theralink til på Hjem-skjermen.",
+    "pushDeviceDesc": "Slå det på for hver telefon eller datamaskin du bruker. Bryterne under velger hva som kommer frem."
   },
   "console": {
     "welcomeBack": "Velkommen tilbake",
@@ -3276,7 +3286,23 @@
     "toastSelectDateDescription": "Vennligst velg en dato for samtalen",
     "toastInvalidTimeTitle": "Ugyldig tidspunkt",
     "toastInvalidTimeDescription": "Vennligst velg en dato og et tidspunkt i fremtiden",
-    "toastScheduleFailedDescription": "Kunne ikke planlegge videosamtalen"
+    "toastScheduleFailedDescription": "Kunne ikke planlegge videosamtalen",
+    "bookTitle": "Bestill en time",
+    "withVideo": "med {{name}} · videosamtale",
+    "dayLabel": "Dag",
+    "timeLabel": "Tidspunkt",
+    "otherTime": "Et annet tidspunkt",
+    "lengthLabel": "Varighet",
+    "minutes": "minutter",
+    "customLength": "{{n}} minutter",
+    "noteFor": "Notat til {{name}}",
+    "optional": "valgfritt",
+    "notePlaceholder": "Noe å ta med eller tenke på før",
+    "paySummary": "{{name}} betaler honoraret ditt på {{fee}} for å bekrefte. Videolenken vises under timer hos dere begge.",
+    "bookSummary": "Videolenken vises under timer hos dere begge. Ingen app trengs.",
+    "sendTo": "Send til {{name}}",
+    "bookBtn": "Bestill time",
+    "chooseDay": "Velg en dag"
   },
   "taskManager": {
     "title": "Oppgaver",
@@ -3641,5 +3667,22 @@
     "secret": "Alle som har denne lenken, kan se samtaletidene dine, så hold den for deg selv. Hvis den blir delt ved en feil, bytt den ut.",
     "replace": "Bytt ut lenken",
     "turnOff": "Slå av"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Vi fikk ikke lastet innsjekkingene. Prøv igjen senere.",
+    "noCheckIns": "Ingen innsjekkinger delt de siste ukene.",
+    "noWords": "Innsjekking uten notat",
+    "sharingPending": "{{name}} har ikke valgt hva som deles med deg ennå, så det er lite å gå ut fra.",
+    "since": "Siden forrige time",
+    "nothingSince": "Ingenting delt siden dere møttes sist.",
+    "points": "Ting å snakke om",
+    "youCouldAsk": "Du kan spørre",
+    "fromLast": "Fra forrige time",
+    "helped": "Hva som hjalp denne uken",
+    "checkIns": "Innsjekkingene",
+    "checkInsHint": "Åpne en for å lese hele samtalen.",
+    "changed": "Hva som har endret seg",
+    "recordOnly": "Skrevet rett fra det {{name}} valgte å dele, og notatene dine.",
+    "footer": "Satt sammen av Thera fra det {{name}} valgte å dele, og notatene dine. Vurder det med ditt eget skjønn."
   }
 }

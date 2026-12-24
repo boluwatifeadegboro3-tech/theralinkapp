@@ -42,7 +42,9 @@
     "introHint": "Lue alla olevat ohjeet läpi ja napauta aloita, kun olet valmis. Ei ole kiire, etene omaan tahtiisi.",
     "timerHint": "Ajastin on vain seurantaa varten. Käytä aikaa niin paljon kuin tarvitset. Voit keskeyttää milloin tahansa.",
     "hearAgain": "Kuuntele ohjeet uudelleen",
-    "doItAgain": "Tee se uudelleen"
+    "doItAgain": "Tee se uudelleen",
+    "kicker": "Päivittäinen harjoitus · noin {{count}} min",
+    "startGuided": "Aloita vaihe kerrallaan"
   },
   "confidence": {
     "title": "Kuinka luottavaisin olo sinulla on?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}}/{{total}}",
     "minutes": "{{count}} min",
     "learned": "Opittu",
-    "practiseToday": "Harjoittele tänään"
+    "practiseToday": "Harjoittele tänään",
+    "practisedSome": "Harjoiteltu aiemmin",
+    "pickTopic": "Valitse aihe",
+    "groupLead": "Lyhyitä harjoituksia toistettavaksi. Ne helpottuvat joka kerta.",
+    "howToUse": "Näin käytät",
+    "howToUseBody": "Valitse yksi ja tee se kerran päivässä viikon ajan. Viiden kerran jälkeen se alkaa yleensä tuntua luontevalta."
   },
   "toasts": {
     "practiceLoggedTitle": "Harjoitus kirjattu!",

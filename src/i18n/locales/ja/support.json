@@ -34,7 +34,8 @@
     "timeoutDesc": "まだ応答がありません。もう一度お試しください。",
     "retryHint": "そのメッセージは送信されませんでした。もう一度お試しください。",
     "connectionIssue": "接続の問題",
-    "deleteError": "会話の削除に失敗しました"
+    "deleteError": "会話の削除に失敗しました",
+    "upgradePlus": "Theraの返信は明日また使えます。"
   },
   "suggestions": {
     "title": "提案されたトピック",
@@ -348,5 +349,9 @@
     "urgentDescription": "危機的な状況にある、または身の安全に不安がある場合は、すぐに助けを求めてください。",
     "getHelp": "今すぐ助けを求める",
     "placeholder": "今、心にあることを書いてください..."
+  },
+  "dailyLimit": {
+    "title": "今日のTheraの返信は上限に達しました",
+    "body": "明日また使えます。ツールキット、モーメント、ライブラリーは今も使えます。"
   }
 }

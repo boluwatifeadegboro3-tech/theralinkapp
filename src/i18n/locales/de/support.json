@@ -34,7 +34,8 @@
     "timeoutDesc": "Noch keine Antwort. Bitte versuche es erneut.",
     "retryHint": "Diese Nachricht wurde nicht gesendet. Bitte versuche es erneut.",
     "connectionIssue": "Verbindungsproblem",
-    "deleteError": "Fehler beim Löschen der Unterhaltung"
+    "deleteError": "Fehler beim Löschen der Unterhaltung",
+    "upgradePlus": "Ihre Thera-Antworten gibt es morgen wieder."
   },
   "suggestions": {
     "title": "Vorgeschlagene Themen",
@@ -348,5 +349,9 @@
     "urgentDescription": "Wenn du in einer Krise bist oder dich nicht sicher fühlst, hol dir bitte sofort Hilfe.",
     "getHelp": "Jetzt Hilfe holen",
     "placeholder": "Erzähl, was dich beschäftigt..."
+  },
+  "dailyLimit": {
+    "title": "Thera-Antworten für heute aufgebraucht",
+    "body": "Morgen geht es weiter. Ihr Werkzeugkasten, Momente und die Bibliothek sind jetzt für Sie da."
   }
 }

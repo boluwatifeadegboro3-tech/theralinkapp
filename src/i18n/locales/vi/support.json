@@ -34,7 +34,8 @@
     "timeoutDesc": "Chưa có phản hồi. Vui lòng thử lại.",
     "retryHint": "Tin nhắn đó chưa được gửi đi. Vui lòng thử lại.",
     "connectionIssue": "Sự cố kết nối",
-    "deleteError": "Lỗi khi xóa cuộc trò chuyện"
+    "deleteError": "Lỗi khi xóa cuộc trò chuyện",
+    "upgradePlus": "Lượt trả lời của Thera sẽ có lại vào ngày mai."
   },
   "suggestions": {
     "title": "Chủ đề gợi ý",
@@ -348,5 +349,9 @@
     "urgentDescription": "Nếu bạn đang gặp khủng hoảng hoặc cảm thấy không an toàn, hãy tìm trợ giúp ngay lập tức.",
     "getHelp": "Nhận trợ giúp ngay",
     "placeholder": "Chia sẻ điều bạn đang nghĩ..."
+  },
+  "dailyLimit": {
+    "title": "Bạn đã dùng hết lượt trả lời của Thera hôm nay",
+    "body": "Sẽ có lại vào ngày mai. Hộp công cụ, Khoảnh khắc và Thư viện vẫn ở đây cho bạn."
   }
 }

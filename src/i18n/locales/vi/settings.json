@@ -636,7 +636,10 @@
     "keptToast": "Thera Plus sẽ tiếp tục",
     "failed": "Chưa thực hiện được. Vui lòng thử lại.",
     "loadFailed": "Không tải được gói của bạn.",
-    "retry": "Thử lại"
+    "retry": "Thử lại",
+    "none": "Bạn không có gói đăng ký nào. Mọi thứ trong Theralink đều có sẵn.",
+    "subscription": "Gói đăng ký",
+    "manage": "Quản lý hoặc hủy"
   },
   "profileOverview": {
     "you": "Bạn",

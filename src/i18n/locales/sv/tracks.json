@@ -67,7 +67,19 @@
     "weekCourseTitle": "En vecka för att komma loss",
     "weekCourseDescription": "En fråga och ett praktiskt steg om dagen, i sju dagar. Gå fram i din egen takt.",
     "searching": "Söker…",
-    "startHereReads": "Texter att börja med"
+    "startHereReads": "Texter att börja med",
+    "nextCourse": "Kurs",
+    "nextExercises": "Övningar",
+    "nextExercisesTitle": "Övningar för detta",
+    "nextPractice": "Daglig övning",
+    "nextPracticeTitle": "En kort övning att upprepa varje dag",
+    "takeItFurther": "Gå vidare",
+    "takeItFurtherLead": "Att läsa hjälper. Att göra något med det hjälper mer.",
+    "pickTopic": "Välj ett ämne",
+    "whereToStart": "Var du kan börja",
+    "whereToStartBody": "Läs en och prova sedan det den föreslår i slutet. Varje text tar några minuter.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Allt om {{area}}"
   },
   "list": {
     "recommended": "Rekommenderat för dig",

@@ -34,7 +34,8 @@
     "timeoutDesc": "Jeszcze brak odpowiedzi. Spróbuj ponownie.",
     "retryHint": "Ta wiadomość nie została wysłana. Spróbuj ponownie.",
     "connectionIssue": "Problem z połączeniem",
-    "deleteError": "Błąd podczas usuwania rozmowy"
+    "deleteError": "Błąd podczas usuwania rozmowy",
+    "upgradePlus": "Odpowiedzi Thery wrócą jutro."
   },
   "suggestions": {
     "title": "Sugerowane tematy",
@@ -348,5 +349,9 @@
     "urgentDescription": "Jeśli przeżywasz kryzys lub nie czujesz się bezpiecznie, zwróć się o natychmiastową pomoc.",
     "getHelp": "Uzyskaj pomoc teraz",
     "placeholder": "Napisz, co Cię zajmuje..."
+  },
+  "dailyLimit": {
+    "title": "Wykorzystano dzisiejsze odpowiedzi Thery",
+    "body": "Wrócą jutro. Przybornik, Chwile i Biblioteka są tu dla Ciebie teraz."
   }
 }

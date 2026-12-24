@@ -523,7 +523,9 @@
       "nextShort": "Weiter",
       "planShort": "Plan",
       "payments": "Zahlungen",
-      "payShort": "Zahlen"
+      "payShort": "Zahlen",
+      "brief": "Vor der Sitzung",
+      "briefShort": "Kurzbericht"
     },
     "goals": {
       "title": "Behandlungsziele",
@@ -2297,7 +2299,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Meeting-Links für Videositzungen erstellen.",
     "connected": "Verbunden",
-    "loadingConnectionStatus": "Verbindungsstatus wird geladen…"
+    "loadingConnectionStatus": "Verbindungsstatus wird geladen…",
+    "videoTitle": "Videoanrufe",
+    "videoBody": "Integriert. Jede Sitzung hat einen eigenen privaten Raum, der aus der Sitzung geöffnet wird. Nichts zu verbinden."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Benachrichtigungseinstellungen",
@@ -2327,7 +2331,13 @@
         "label": "Neue Klientennachrichten",
         "desc": "Benachrichtigen Sie mich per E-Mail, wenn ein aktiver Klient eine Nachricht sendet."
       }
-    }
+    },
+    "pushFailedTitle": "Push ist nicht aktiv",
+    "pushBlocked": "Benachrichtigungen für Theralink sind in Ihren Browsereinstellungen blockiert. Erlauben Sie sie dort und versuchen Sie es erneut.",
+    "pushFailed": "Ihr Browser hat es nicht erlaubt. Bitte erneut versuchen.",
+    "pushDevice": "Push auf diesem Gerät",
+    "pushUnsupported": "Dieser Browser kann keine Push-Benachrichtigungen anzeigen. Fügen Sie Theralink auf dem iPhone zuerst zum Home-Bildschirm hinzu.",
+    "pushDeviceDesc": "Für jedes Handy oder jeden Computer einschalten. Die Schalter unten bestimmen, was ankommt."
   },
   "console": {
     "welcomeBack": "Willkommen zurück",
@@ -3292,7 +3302,23 @@
     "toastSelectDateDescription": "Bitte wähle ein Datum für die Sitzung",
     "toastInvalidTimeTitle": "Ungültige Uhrzeit",
     "toastInvalidTimeDescription": "Bitte wähle ein zukünftiges Datum und Uhrzeit",
-    "toastScheduleFailedDescription": "Videositzung konnte nicht geplant werden"
+    "toastScheduleFailedDescription": "Videositzung konnte nicht geplant werden",
+    "bookTitle": "Sitzung buchen",
+    "withVideo": "mit {{name}} · Videoanruf",
+    "dayLabel": "Tag",
+    "timeLabel": "Uhrzeit",
+    "otherTime": "Andere Uhrzeit",
+    "lengthLabel": "Dauer",
+    "minutes": "Minuten",
+    "customLength": "{{n}} Minuten",
+    "noteFor": "Notiz für {{name}}",
+    "optional": "optional",
+    "notePlaceholder": "Etwas, das mitgebracht oder vorher bedacht werden sollte",
+    "paySummary": "{{name}} zahlt Ihr Honorar von {{fee}}, um zu bestätigen. Der Videolink erscheint bei Ihnen beiden unter Sitzungen.",
+    "bookSummary": "Der Videolink erscheint bei Ihnen beiden unter Sitzungen. Keine App nötig.",
+    "sendTo": "An {{name}} senden",
+    "bookBtn": "Sitzung buchen",
+    "chooseDay": "Tag wählen"
   },
   "taskManager": {
     "title": "Aufgaben",
@@ -3657,5 +3683,22 @@
     "secret": "Alle, die diesen Link haben, können deine Sitzungszeiten sehen, also behalte ihn für dich. Wenn er versehentlich geteilt wird, ersetze ihn.",
     "replace": "Link ersetzen",
     "turnOff": "Ausschalten"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Die Check-ins konnten nicht geladen werden. Bitte später erneut versuchen.",
+    "noCheckIns": "In den letzten Wochen wurden keine Check-ins geteilt.",
+    "noWords": "Check-in ohne Notiz",
+    "sharingPending": "{{name}} hat noch nicht entschieden, was geteilt wird, daher gibt es wenig Grundlage.",
+    "since": "Seit der letzten Sitzung",
+    "nothingSince": "Seit dem letzten Treffen wurde nichts geteilt.",
+    "points": "Gesprächspunkte",
+    "youCouldAsk": "Sie könnten fragen",
+    "fromLast": "Aus der letzten Sitzung",
+    "helped": "Was diese Woche geholfen hat",
+    "checkIns": "Ihre Check-ins",
+    "checkInsHint": "Öffnen Sie einen, um das ganze Gespräch zu lesen.",
+    "changed": "Was sich verändert hat",
+    "recordOnly": "Direkt aus dem erstellt, was {{name}} geteilt hat, und Ihren Notizen.",
+    "footer": "Von Thera zusammengestellt aus dem, was {{name}} geteilt hat, und Ihren Notizen. Prüfen Sie es mit Ihrem eigenen Urteil."
   }
 }

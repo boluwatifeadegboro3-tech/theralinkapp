@@ -785,7 +785,9 @@
       "nextShort": "Susunod",
       "planShort": "Plano",
       "payments": "Mga Bayad",
-      "payShort": "Bayad"
+      "payShort": "Bayad",
+      "brief": "Bago ang session",
+      "briefShort": "Buod"
     },
     "goals": {
       "title": "Mga Layunin sa Paggamot",
@@ -2303,7 +2305,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Bumuo ng mga meeting link para sa mga video session.",
     "connected": "Nakakonekta",
-    "loadingConnectionStatus": "Nilo-load ang status ng koneksyon…"
+    "loadingConnectionStatus": "Nilo-load ang status ng koneksyon…",
+    "videoTitle": "Mga video call",
+    "videoBody": "Nakapaloob na. May sariling pribadong kuwarto ang bawat session, binubuksan mula sa session. Walang kailangang ikonekta."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Mga kagustuhan sa notification",
@@ -2333,7 +2337,13 @@
         "label": "Mga bagong mensahe ng client",
         "desc": "Mag-email sa akin kapag nagpadala ng mensahe ang isang aktibong client."
       }
-    }
+    },
+    "pushFailedTitle": "Hindi naka-on ang push",
+    "pushBlocked": "Naka-block ang mga notification ng Theralink sa settings ng browser. Payagan doon, saka subukan muli.",
+    "pushFailed": "Hindi ito pinayagan ng browser mo. Subukan muli.",
+    "pushDevice": "Push sa device na ito",
+    "pushUnsupported": "Hindi kayang magpakita ng push notification ng browser na ito. Sa iPhone, idagdag muna ang Theralink sa Home Screen.",
+    "pushDeviceDesc": "I-on sa bawat phone o computer na ginagamit mo. Pinipili ng mga switch sa ibaba kung ano ang darating."
   },
   "console": {
     "welcomeBack": "Maligayang pagbabalik",
@@ -3299,7 +3309,23 @@
     "toastSelectDateDescription": "Pakipili ng petsa para sa session",
     "toastInvalidTimeTitle": "Hindi wastong oras",
     "toastInvalidTimeDescription": "Pakipili ng petsa at oras sa hinaharap",
-    "toastScheduleFailedDescription": "Hindi na-iskedyul ang video session"
+    "toastScheduleFailedDescription": "Hindi na-iskedyul ang video session",
+    "bookTitle": "Mag-book ng session",
+    "withVideo": "kasama si {{name}} · video call",
+    "dayLabel": "Araw",
+    "timeLabel": "Oras",
+    "otherTime": "Ibang oras",
+    "lengthLabel": "Haba",
+    "minutes": "minuto",
+    "customLength": "{{n}} minuto",
+    "noteFor": "Tala para kay {{name}}",
+    "optional": "opsyonal",
+    "notePlaceholder": "Isang bagay na dapat dalhin o pag-isipan bago",
+    "paySummary": "Babayaran ni {{name}} ang iyong {{fee}} na bayad para kumpirmahin. Lalabas ang video link sa sessions ninyong dalawa.",
+    "bookSummary": "Lalabas ang video link sa sessions ninyong dalawa. Walang app na kailangan.",
+    "sendTo": "Ipadala kay {{name}}",
+    "bookBtn": "I-book ang session",
+    "chooseDay": "Pumili ng araw"
   },
   "taskManager": {
     "title": "Mga Gawain",
@@ -3664,5 +3690,22 @@
     "secret": "Makikita ng sinumang may ganitong link ang mga oras ng session mo, kaya sa iyo lang dapat ito. Kung maibahagi ito nang hindi sinasadya, palitan ito.",
     "replace": "Palitan ang link",
     "turnOff": "I-off"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Hindi ma-load ang kanilang mga check-in. Subukan muli mamaya.",
+    "noCheckIns": "Walang check-in na ibinahagi nitong mga nakaraang linggo.",
+    "noWords": "Nag-check in nang walang tala",
+    "sharingPending": "Hindi pa pumipili si {{name}} kung ano ang ibabahagi sa iyo, kaya kaunti pa lang ang batayan.",
+    "since": "Mula noong huling session",
+    "nothingSince": "Walang naibahagi mula noong huli ninyong pagkikita.",
+    "points": "Mga dapat pag-usapan",
+    "youCouldAsk": "Puwede mong itanong",
+    "fromLast": "Mula sa huling session",
+    "helped": "Ano ang nakatulong ngayong linggo",
+    "checkIns": "Kanilang mga check-in",
+    "checkInsHint": "Buksan ang alinman para mabasa ang buong usapan.",
+    "changed": "Ano ang nagbago",
+    "recordOnly": "Isinulat mula mismo sa piniling ibahagi ni {{name}} at sa iyong mga tala.",
+    "footer": "Inihanda ni Thera mula sa piniling ibahagi ni {{name}} at sa iyong mga tala. Suriin ito gamit ang sarili mong paghuhusga."
   }
 }

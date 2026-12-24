@@ -844,7 +844,11 @@
       "course": "קורס"
     },
     "backTo": "חזרה אל {{section}}",
-    "unsavedWhat": "מה שכתבתם בתרגיל הזה"
+    "unsavedWhat": "מה שכתבתם בתרגיל הזה",
+    "pickTopic": "בחירת נושא",
+    "howToUse": "איך משתמשים",
+    "howToUseBody": "התחילו מהקצר ביותר. אם עוזר, שמרו. אם לא, נסו את הבא.",
+    "seeAllInTopic": "כל {{count}} הפריטים בנושא"
   },
   "habitTracker": {
     "title": "מעקב הרגלים",

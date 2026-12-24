@@ -68,7 +68,8 @@
     "timeoutDesc": "Intet svar endnu. Prøv venligst igen.",
     "retryHint": "Den besked blev ikke sendt. Prøv venligst igen.",
     "connectionIssue": "Forbindelsesproblem",
-    "deleteError": "Fejl ved sletning af samtale"
+    "deleteError": "Fejl ved sletning af samtale",
+    "upgradePlus": "Dine svar fra Thera kommer igen i morgen."
   },
   "suggestions": {
     "title": "Forslag til emner",
@@ -348,5 +349,9 @@
     "urgentDescription": "Hvis du er i krise eller føler dig utryg, så søg hjælp med det samme.",
     "getHelp": "Få hjælp nu",
     "placeholder": "Fortæl, hvad du tænker på..."
+  },
+  "dailyLimit": {
+    "title": "Du har brugt dagens svar fra Thera",
+    "body": "De kommer igen i morgen. Din værktøjskasse, Øjeblikke og Biblioteket er her stadig for dig."
   }
 }

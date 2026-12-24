@@ -68,7 +68,8 @@
     "timeoutDesc": "Wala pang sagot. Pakisubukang muli.",
     "retryHint": "Hindi naipadala ang mensaheng iyon. Pakisubukang muli.",
     "connectionIssue": "Problema sa koneksyon",
-    "deleteError": "Error sa pagbura ng usapan"
+    "deleteError": "Error sa pagbura ng usapan",
+    "upgradePlus": "Babalik bukas ang mga sagot ni Thera."
   },
   "suggestions": {
     "title": "Mga Iminumungkahing Paksa",
@@ -348,5 +349,9 @@
     "urgentDescription": "Kung nasa krisis ka o pakiramdam mo ay hindi ka ligtas, humingi ng agarang tulong.",
     "getHelp": "Humingi ng tulong ngayon",
     "placeholder": "Ibahagi ang nasa isip mo..."
+  },
+  "dailyLimit": {
+    "title": "Naabot mo na ang mga sagot ni Thera ngayong araw",
+    "body": "Babalik bukas. Nandito pa rin ang iyong Toolkit, Moments at Library."
   }
 }

@@ -844,7 +844,11 @@
       "course": "دورة"
     },
     "backTo": "العودة إلى {{section}}",
-    "unsavedWhat": "ما كتبته في هذا التمرين"
+    "unsavedWhat": "ما كتبته في هذا التمرين",
+    "pickTopic": "اختر موضوعًا",
+    "howToUse": "طريقة الاستخدام",
+    "howToUseBody": "ابدأ بالأقصر. إن ساعد فاحفظه، وإلا فجرّب التالي.",
+    "seeAllInTopic": "عرض كل الـ {{count}} في هذا الموضوع"
   },
   "habitTracker": {
     "title": "متتبّع العادات",

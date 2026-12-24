@@ -636,7 +636,10 @@
     "keptToast": "Thera Plus akan tetap berjalan",
     "failed": "Tidak berhasil. Silakan coba lagi.",
     "loadFailed": "Paket Anda tidak dapat dimuat.",
-    "retry": "Coba lagi"
+    "retry": "Coba lagi",
+    "none": "Anda tidak berlangganan. Semua di Theralink sudah termasuk.",
+    "subscription": "Langganan",
+    "manage": "Kelola atau batalkan"
   },
   "profileOverview": {
     "you": "Anda",

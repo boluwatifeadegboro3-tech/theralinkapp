@@ -636,7 +636,10 @@
     "keptToast": "Thera Plusは継続されます",
     "failed": "うまくいきませんでした。もう一度お試しください。",
     "loadFailed": "プランを読み込めませんでした。",
-    "retry": "再試行"
+    "retry": "再試行",
+    "none": "サブスクリプションはありません。Theralinkの機能はすべて含まれています。",
+    "subscription": "サブスクリプション",
+    "manage": "管理・解約"
   },
   "profileOverview": {
     "you": "あなた",

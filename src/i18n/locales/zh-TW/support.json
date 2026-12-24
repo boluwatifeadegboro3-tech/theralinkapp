@@ -68,7 +68,8 @@
     "timeoutDesc": "尚未收到回覆，請重試。",
     "retryHint": "該訊息未能傳送，請重試。",
     "connectionIssue": "連線出現問題",
-    "deleteError": "刪除對話失敗"
+    "deleteError": "刪除對話失敗",
+    "upgradePlus": "你的 Thera 回覆明天恢復。"
   },
   "suggestions": {
     "title": "建議的主題",
@@ -348,5 +349,9 @@
     "urgentDescription": "如果你正處於危機中或感到不安全，請立即尋求協助。",
     "getHelp": "立即獲取幫助",
     "placeholder": "說說你心裡在想什麼…"
+  },
+  "dailyLimit": {
+    "title": "今天的 Thera 回覆已用完",
+    "body": "明天會恢復。工具箱、時刻和資料庫現在仍可使用。"
   }
 }

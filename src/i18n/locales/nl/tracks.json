@@ -155,7 +155,19 @@
     "weekCourseTitle": "Een week om weer in beweging te komen",
     "weekCourseDescription": "Eén vraag en één praktische stap per dag, zeven dagen lang. Ga in je eigen tempo.",
     "searching": "Zoeken…",
-    "startHereReads": "Leesstukken om mee te beginnen"
+    "startHereReads": "Leesstukken om mee te beginnen",
+    "nextCourse": "Cursus",
+    "nextExercises": "Oefeningen",
+    "nextExercisesTitle": "Oefeningen hiervoor",
+    "nextPractice": "Dagelijkse oefening",
+    "nextPracticeTitle": "Een korte oefening om elke dag te herhalen",
+    "takeItFurther": "Verder gaan",
+    "takeItFurtherLead": "Lezen helpt. Er iets mee doen helpt meer.",
+    "pickTopic": "Kies een onderwerp",
+    "whereToStart": "Waar begin je",
+    "whereToStartBody": "Lees er een en probeer dan wat aan het eind wordt voorgesteld. Elk stuk duurt een paar minuten.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Alles over {{area}}"
   },
   "bookmarkButton": {
     "removedToast": "Verwijderd uit favorieten",

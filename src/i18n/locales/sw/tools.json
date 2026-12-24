@@ -844,7 +844,11 @@
       "course": "Kozi"
     },
     "backTo": "Rudi kwenye {{section}}",
-    "unsavedWhat": "ulichoandika kwenye zoezi hili"
+    "unsavedWhat": "ulichoandika kwenye zoezi hili",
+    "pickTopic": "Chagua mada",
+    "howToUse": "Jinsi ya kutumia",
+    "howToUseBody": "Anza na fupi zaidi. Ikisaidia, ihifadhi. Isiposaidia, jaribu inayofuata.",
+    "seeAllInTopic": "Ona zote {{count}} katika mada hii"
   },
   "habitTracker": {
     "title": "Kifuatiliaji cha Tabia",

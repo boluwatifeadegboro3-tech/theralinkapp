@@ -784,7 +784,9 @@
       "nextShort": "Seuraava",
       "planShort": "Suunnitelma",
       "payments": "Maksut",
-      "payShort": "Maksu"
+      "payShort": "Maksu",
+      "brief": "Ennen istuntoa",
+      "briefShort": "Tiivistelmä"
     },
     "goals": {
       "title": "Hoitotavoitteet",
@@ -2281,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Luo kokouslinkit videoistunnoille.",
     "connected": "Yhdistetty",
-    "loadingConnectionStatus": "Ladataan yhteyden tilaa…"
+    "loadingConnectionStatus": "Ladataan yhteyden tilaa…",
+    "videoTitle": "Videopuhelut",
+    "videoBody": "Sisäänrakennettu. Jokaisella istunnolla on oma yksityinen huone, joka avataan istunnosta. Ei mitään yhdistettävää."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Ilmoitusasetukset",
@@ -2311,7 +2315,13 @@
         "label": "Uudet asiakasviestit",
         "desc": "Lähetä minulle sähköpostia, kun aktiivinen asiakas lähettää viestin."
       }
-    }
+    },
+    "pushFailedTitle": "Push ei ole päällä",
+    "pushBlocked": "Theralinkin ilmoitukset on estetty selaimen asetuksissa. Salli ne siellä ja yritä uudelleen.",
+    "pushFailed": "Selain ei sallinut sitä. Yritä uudelleen.",
+    "pushDevice": "Push tällä laitteella",
+    "pushUnsupported": "Tämä selain ei voi näyttää push-ilmoituksia. Lisää iPhonessa Theralink ensin Koti-valikkoon.",
+    "pushDeviceDesc": "Laita päälle jokaisessa puhelimessa tai tietokoneessa, jota käytät. Alla olevat kytkimet valitsevat, mitä tulee perille."
   },
   "console": {
     "welcomeBack": "Tervetuloa takaisin",
@@ -3276,7 +3286,23 @@
     "toastSelectDateDescription": "Valitse istunnolle päivämäärä",
     "toastInvalidTimeTitle": "Virheellinen aika",
     "toastInvalidTimeDescription": "Valitse tuleva päivämäärä ja aika",
-    "toastScheduleFailedDescription": "Videoistunnon ajoittaminen epäonnistui"
+    "toastScheduleFailedDescription": "Videoistunnon ajoittaminen epäonnistui",
+    "bookTitle": "Varaa istunto",
+    "withVideo": "{{name}} · videopuhelu",
+    "dayLabel": "Päivä",
+    "timeLabel": "Aika",
+    "otherTime": "Muu aika",
+    "lengthLabel": "Kesto",
+    "minutes": "minuuttia",
+    "customLength": "{{n}} minuuttia",
+    "noteFor": "Viesti: {{name}}",
+    "optional": "valinnainen",
+    "notePlaceholder": "Jotain tuotavaa tai mietittävää etukäteen",
+    "paySummary": "{{name}} maksaa {{fee}} palkkiosi vahvistaakseen. Videolinkki näkyy molempien istunnoissa.",
+    "bookSummary": "Videolinkki näkyy molempien istunnoissa. Sovellusta ei tarvita.",
+    "sendTo": "Lähetä: {{name}}",
+    "bookBtn": "Varaa istunto",
+    "chooseDay": "Valitse päivä"
   },
   "taskManager": {
     "title": "Tehtävät",
@@ -3641,5 +3667,22 @@
     "secret": "Kuka tahansa, jolla on tämä linkki, näkee istuntojesi ajat, joten pidä se omana tietonasi. Jos se jaetaan vahingossa, vaihda se.",
     "replace": "Vaihda linkki",
     "turnOff": "Poista käytöstä"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Kirjauksia ei voitu ladata. Yritä myöhemmin uudelleen.",
+    "noCheckIns": "Viime viikkoina ei ole jaettu kirjauksia.",
+    "noWords": "Kirjaus ilman muistiinpanoa",
+    "sharingPending": "{{name}} ei ole vielä valinnut, mitä jakaa kanssasi, joten tietoa on vähän.",
+    "since": "Edellisen istunnon jälkeen",
+    "nothingSince": "Mitään ei ole jaettu viime tapaamisen jälkeen.",
+    "points": "Puheenaiheita",
+    "youCouldAsk": "Voisit kysyä",
+    "fromLast": "Edellisestä istunnosta",
+    "helped": "Mikä auttoi tällä viikolla",
+    "checkIns": "Kirjaukset",
+    "checkInsHint": "Avaa mikä tahansa lukeaksesi koko keskustelun.",
+    "changed": "Mikä on muuttunut",
+    "recordOnly": "Kirjoitettu suoraan siitä, mitä {{name}} päätti jakaa, ja muistiinpanoistasi.",
+    "footer": "Theran kokoama siitä, mitä {{name}} päätti jakaa, ja muistiinpanoistasi. Arvioi se oman harkintasi mukaan."
   }
 }

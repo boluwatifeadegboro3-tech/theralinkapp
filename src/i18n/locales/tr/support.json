@@ -34,7 +34,8 @@
     "timeoutDesc": "Henüz yanıt yok. Lütfen tekrar deneyin.",
     "retryHint": "O mesaj gönderilemedi. Lütfen tekrar deneyin.",
     "connectionIssue": "Bağlantı sorunu",
-    "deleteError": "Konuşma silinirken hata oluştu"
+    "deleteError": "Konuşma silinirken hata oluştu",
+    "upgradePlus": "Thera yanıtlarınız yarın yeniden başlar."
   },
   "suggestions": {
     "title": "Önerilen Konular",
@@ -348,5 +349,9 @@
     "urgentDescription": "Kriz yaşıyorsan ya da güvende hissetmiyorsan lütfen hemen yardım al.",
     "getHelp": "Şimdi yardım al",
     "placeholder": "Aklındakini paylaş..."
+  },
+  "dailyLimit": {
+    "title": "Bugünkü Thera yanıtlarına ulaştınız",
+    "body": "Yarın yeniden başlar. Araç Kutunuz, Anlarınız ve Kitaplığınız şimdi de burada."
   }
 }

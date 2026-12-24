@@ -67,7 +67,19 @@
     "weekCourseTitle": "Mako guda don fita daga makalewa",
     "weekCourseDescription": "Tambaya ɗaya da mataki ɗaya mai amfani a rana, na kwanaki bakwai. Yi shi a saurin da kake so.",
     "searching": "Ana bincike…",
-    "startHereReads": "Karatun farawa"
+    "startHereReads": "Karatun farawa",
+    "nextCourse": "Kwas",
+    "nextExercises": "Atisaye",
+    "nextExercisesTitle": "Atisaye don wannan",
+    "nextPractice": "Atisayen yau da kullum",
+    "nextPracticeTitle": "Gajeren atisaye don maimaitawa kowace rana",
+    "takeItFurther": "Ci gaba gaba",
+    "takeItFurtherLead": "Karatu yana taimakawa. Aiki da shi yana ƙara taimakawa.",
+    "pickTopic": "Zaɓi batu",
+    "whereToStart": "Inda za a fara",
+    "whereToStartBody": "Karanta ɗaya, sannan ka gwada abin da ya ba da shawara a ƙarshe. Kowanne yana ɗaukar ’yan mintuna.",
+    "minShort": "Mintuna {{count}}",
+    "seeAllArea": "Komai game da {{area}}"
   },
   "list": {
     "recommended": "An shawarta dakai",

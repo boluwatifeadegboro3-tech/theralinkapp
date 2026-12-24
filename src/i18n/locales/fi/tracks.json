@@ -67,7 +67,19 @@
     "weekCourseTitle": "Viikko, jolla pääset liikkeelle",
     "weekCourseDescription": "Yksi kysymys ja yksi käytännön askel päivässä, seitsemän päivän ajan. Etene omaan tahtiisi.",
     "searching": "Haetaan…",
-    "startHereReads": "Aloita näistä teksteistä"
+    "startHereReads": "Aloita näistä teksteistä",
+    "nextCourse": "Kurssi",
+    "nextExercises": "Harjoitukset",
+    "nextExercisesTitle": "Harjoituksia tähän",
+    "nextPractice": "Päivittäinen harjoitus",
+    "nextPracticeTitle": "Lyhyt harjoitus toistettavaksi joka päivä",
+    "takeItFurther": "Vie pidemmälle",
+    "takeItFurtherLead": "Lukeminen auttaa. Sen soveltaminen auttaa enemmän.",
+    "pickTopic": "Valitse aihe",
+    "whereToStart": "Mistä aloittaa",
+    "whereToStartBody": "Lue yksi ja kokeile sitten, mitä se lopussa ehdottaa. Jokainen vie muutaman minuutin.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Kaikki aiheesta {{area}}"
   },
   "list": {
     "recommended": "Suositeltu sinulle",

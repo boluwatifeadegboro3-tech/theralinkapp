@@ -636,7 +636,10 @@
     "keptToast": "O Thera Plus vai continuar",
     "failed": "Não resultou. Tente novamente.",
     "loadFailed": "Não foi possível carregar o seu plano.",
-    "retry": "Tentar novamente"
+    "retry": "Tentar novamente",
+    "none": "Não tem nenhuma subscrição. Tudo no Theralink está incluído.",
+    "subscription": "Subscrição",
+    "manage": "Gerir ou cancelar"
   },
   "profileOverview": {
     "you": "Você",

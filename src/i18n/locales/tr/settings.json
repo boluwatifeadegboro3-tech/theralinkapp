@@ -636,7 +636,10 @@
     "keptToast": "Thera Plus devam edecek",
     "failed": "İşlem olmadı. Lütfen tekrar dene.",
     "loadFailed": "Planın yüklenemedi.",
-    "retry": "Tekrar dene"
+    "retry": "Tekrar dene",
+    "none": "Aboneliğiniz yok. Theralink'teki her şey dahil.",
+    "subscription": "Abonelik",
+    "manage": "Yönet veya iptal et"
   },
   "profileOverview": {
     "you": "Sen",

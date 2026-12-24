@@ -523,7 +523,9 @@
       "nextShort": "Suivant",
       "planShort": "Plan",
       "payments": "Paiements",
-      "payShort": "Payer"
+      "payShort": "Payer",
+      "brief": "Avant la séance",
+      "briefShort": "Synthèse"
     },
     "goals": {
       "title": "Objectifs Thérapeutiques",
@@ -2297,7 +2299,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Générez des liens de réunion pour les séances vidéo.",
     "connected": "Connecté",
-    "loadingConnectionStatus": "Chargement du statut de connexion…"
+    "loadingConnectionStatus": "Chargement du statut de connexion…",
+    "videoTitle": "Appels vidéo",
+    "videoBody": "Intégrés. Chaque séance a sa propre salle privée, ouverte depuis la séance. Rien à connecter."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Préférences de notification",
@@ -2327,7 +2331,13 @@
         "label": "Nouveaux messages clients",
         "desc": "M'envoyer un email quand un client actif envoie un message."
       }
-    }
+    },
+    "pushFailedTitle": "Les notifications push ne sont pas activées",
+    "pushBlocked": "Les notifications de Theralink sont bloquées dans les réglages du navigateur. Autorisez-les puis réessayez.",
+    "pushFailed": "Votre navigateur ne l'a pas autorisé. Réessayez.",
+    "pushDevice": "Push sur cet appareil",
+    "pushUnsupported": "Ce navigateur ne peut pas afficher de notifications push. Sur iPhone, ajoutez d'abord Theralink à l'écran d'accueil.",
+    "pushDeviceDesc": "Activez-le sur chaque téléphone ou ordinateur utilisé. Les interrupteurs ci-dessous choisissent ce qui arrive."
   },
   "console": {
     "welcomeBack": "Content de vous revoir",
@@ -3292,7 +3302,23 @@
     "toastSelectDateDescription": "Veuillez sélectionner une date pour la séance",
     "toastInvalidTimeTitle": "Heure invalide",
     "toastInvalidTimeDescription": "Veuillez sélectionner une date et une heure futures",
-    "toastScheduleFailedDescription": "Échec de la planification de la séance vidéo"
+    "toastScheduleFailedDescription": "Échec de la planification de la séance vidéo",
+    "bookTitle": "Réserver une séance",
+    "withVideo": "avec {{name}} · appel vidéo",
+    "dayLabel": "Jour",
+    "timeLabel": "Heure",
+    "otherTime": "Une autre heure",
+    "lengthLabel": "Durée",
+    "minutes": "minutes",
+    "customLength": "{{n}} minutes",
+    "noteFor": "Note pour {{name}}",
+    "optional": "facultatif",
+    "notePlaceholder": "Quelque chose à apporter ou à préparer avant",
+    "paySummary": "{{name}} règle vos honoraires de {{fee}} pour confirmer. Le lien vidéo apparaît dans vos séances à tous les deux.",
+    "bookSummary": "Le lien vidéo apparaît dans vos séances à tous les deux. Aucune application nécessaire.",
+    "sendTo": "Envoyer à {{name}}",
+    "bookBtn": "Réserver la séance",
+    "chooseDay": "Choisir un jour"
   },
   "taskManager": {
     "title": "Tâches",
@@ -3657,5 +3683,22 @@
     "secret": "Toute personne ayant ce lien peut voir les horaires de tes séances, alors garde-le pour toi. S'il est partagé par erreur, remplace-le.",
     "replace": "Remplacer le lien",
     "turnOff": "Désactiver"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Impossible de charger ses bilans. Réessayez plus tard.",
+    "noCheckIns": "Aucun bilan partagé ces dernières semaines.",
+    "noWords": "Bilan sans note",
+    "sharingPending": "{{name}} n'a pas encore choisi ce qu'il partage avec vous, il y a donc peu d'éléments.",
+    "since": "Depuis la dernière séance",
+    "nothingSince": "Rien n'a été partagé depuis votre dernière rencontre.",
+    "points": "Points à aborder",
+    "youCouldAsk": "Vous pourriez demander",
+    "fromLast": "De la dernière séance",
+    "helped": "Ce qui a aidé cette semaine",
+    "checkIns": "Ses bilans",
+    "checkInsHint": "Ouvrez-en un pour lire toute la conversation.",
+    "changed": "Ce qui a changé",
+    "recordOnly": "Rédigé directement à partir de ce que {{name}} a choisi de partager et de vos notes.",
+    "footer": "Préparé par Thera à partir de ce que {{name}} a choisi de partager et de vos notes. Confrontez-le à votre propre jugement."
   }
 }

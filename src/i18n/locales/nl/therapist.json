@@ -523,7 +523,9 @@
       "nextShort": "Volgende",
       "planShort": "Plan",
       "payments": "Betalingen",
-      "payShort": "Betaling"
+      "payShort": "Betaling",
+      "brief": "Voor de sessie",
+      "briefShort": "Overzicht"
     },
     "goals": {
       "title": "Behandelings Doelen",
@@ -2828,7 +2830,13 @@
         "label": "Nieuwe cliëntberichten",
         "desc": "Mail me wanneer een actieve cliënt een bericht stuurt."
       }
-    }
+    },
+    "pushFailedTitle": "Pushmeldingen staan niet aan",
+    "pushBlocked": "Meldingen van Theralink zijn geblokkeerd in je browserinstellingen. Sta ze daar toe en probeer het opnieuw.",
+    "pushFailed": "Je browser stond het niet toe. Probeer het opnieuw.",
+    "pushDevice": "Push op dit apparaat",
+    "pushUnsupported": "Deze browser kan geen pushmeldingen tonen. Zet Theralink op een iPhone eerst op je beginscherm.",
+    "pushDeviceDesc": "Zet het aan op elke telefoon of computer die je gebruikt. De schakelaars hieronder bepalen wat er doorkomt."
   },
   "addClientDialog": {
     "title": "Cliënt toevoegen",
@@ -3012,7 +3020,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Genereer meetinglinks voor videosessies.",
     "connected": "Verbonden",
-    "loadingConnectionStatus": "Verbindingsstatus laden…"
+    "loadingConnectionStatus": "Verbindingsstatus laden…",
+    "videoTitle": "Videogesprekken",
+    "videoBody": "Ingebouwd. Elke sessie heeft een eigen privéruimte, te openen vanuit de sessie. Niets te koppelen."
   },
   "betweenSessionActivity": {
     "statAssigned": "Toegewezen",
@@ -3292,7 +3302,23 @@
     "toastSelectDateDescription": "Selecteer een datum voor de sessie",
     "toastInvalidTimeTitle": "Ongeldige tijd",
     "toastInvalidTimeDescription": "Selecteer een toekomstige datum en tijd",
-    "toastScheduleFailedDescription": "Videosessie plannen mislukt"
+    "toastScheduleFailedDescription": "Videosessie plannen mislukt",
+    "bookTitle": "Een sessie boeken",
+    "withVideo": "met {{name}} · videogesprek",
+    "dayLabel": "Dag",
+    "timeLabel": "Tijd",
+    "otherTime": "Een ander tijdstip",
+    "lengthLabel": "Duur",
+    "minutes": "minuten",
+    "customLength": "{{n}} minuten",
+    "noteFor": "Notitie voor {{name}}",
+    "optional": "optioneel",
+    "notePlaceholder": "Iets om mee te nemen of vooraf over na te denken",
+    "paySummary": "{{name}} betaalt je tarief van {{fee}} om te bevestigen. De videolink staat bij jullie allebei onder sessies.",
+    "bookSummary": "De videolink staat bij jullie allebei onder sessies. Geen app nodig.",
+    "sendTo": "Versturen naar {{name}}",
+    "bookBtn": "Sessie boeken",
+    "chooseDay": "Kies een dag"
   },
   "taskManager": {
     "title": "Taken",
@@ -3657,5 +3683,22 @@
     "secret": "Iedereen met deze link kan je sessietijden zien, dus houd hem voor jezelf. Is hij per ongeluk gedeeld, vervang hem dan.",
     "replace": "Link vervangen",
     "turnOff": "Uitzetten"
+  },
+  "guideBrief": {
+    "checkInsFailed": "We konden de check-ins niet laden. Probeer het later opnieuw.",
+    "noCheckIns": "De afgelopen weken zijn er geen check-ins gedeeld.",
+    "noWords": "Check-in zonder notitie",
+    "sharingPending": "{{name}} heeft nog niet gekozen wat er gedeeld wordt, dus er is weinig om op af te gaan.",
+    "since": "Sinds de vorige sessie",
+    "nothingSince": "Niets gedeeld sinds jullie elkaar zagen.",
+    "points": "Gesprekspunten",
+    "youCouldAsk": "Je zou kunnen vragen",
+    "fromLast": "Uit de vorige sessie",
+    "helped": "Wat deze week hielp",
+    "checkIns": "De check-ins",
+    "checkInsHint": "Open er een om het hele gesprek te lezen.",
+    "changed": "Wat er veranderd is",
+    "recordOnly": "Rechtstreeks geschreven op basis van wat {{name}} wilde delen en jouw notities.",
+    "footer": "Door Thera samengesteld uit wat {{name}} wilde delen en jouw notities. Toets het aan je eigen oordeel."
   }
 }

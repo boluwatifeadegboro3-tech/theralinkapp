@@ -784,7 +784,9 @@
       "nextShort": "Tókàn",
       "planShort": "Ètò",
       "payments": "Àwọn owó sísan",
-      "payShort": "Owó"
+      "payShort": "Owó",
+      "brief": "Ṣáájú ìpàdé",
+      "briefShort": "Àkópọ̀"
     },
     "goals": {
       "title": "Àwọn Góńgó Ìtọ́jú",
@@ -2281,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Dá àwọn ọ̀nà ìjápọ̀ ìpàdé fún àwọn ìpàdé fídíò.",
     "connected": "Ti Sopọ̀",
-    "loadingConnectionStatus": "Ń kó ìpò ìsopọ̀ jọ…"
+    "loadingConnectionStatus": "Ń kó ìpò ìsopọ̀ jọ…",
+    "videoTitle": "Ìpè fídíò",
+    "videoBody": "A ti kọ́ ọ sínú rẹ̀. Ìpàdé kọ̀ọ̀kan ní yàrá àdáni tirẹ̀, tí a ń ṣí láti inú ìpàdé náà. Kò sí ohun tí a ó so pọ̀."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Àwọn Ìfẹ́-Ọkàn Ìfitónilétí",
@@ -2311,7 +2315,13 @@
         "label": "Àwọn Ìránṣẹ́ Alábàárà Tuntun",
         "desc": "Fi í-méèlì ránṣẹ́ sí mi nígbà tí alábàárà tí ń ṣiṣẹ́ bá fi ìránṣẹ́ ránṣẹ́."
       }
-    }
+    },
+    "pushFailedTitle": "Ìfitónilétí push kò tàn",
+    "pushBlocked": "A ti dí ìfitónilétí Theralink nínú ètò aṣàwákiri rẹ. Gbà á láyè níbẹ̀, kí o sì tún gbìyànjú.",
+    "pushFailed": "Aṣàwákiri rẹ kò gbà á láyè. Jọ̀ọ́ tún gbìyànjú.",
+    "pushDevice": "Push lórí ẹ̀rọ yìí",
+    "pushUnsupported": "Aṣàwákiri yìí kò lè fi ìfitónilétí push hàn. Lórí iPhone, kọ́kọ́ fi Theralink kún Ojú-ìwé Ilé.",
+    "pushDeviceDesc": "Tàn án lórí fóònù tàbí kọ̀ǹpútà kọ̀ọ̀kan tí o ń lò. Àwọn ìyípadà ní ìsàlẹ̀ ló ń yan ohun tó máa dé."
   },
   "console": {
     "welcomeBack": "Káàbọ̀ Padà",
@@ -3276,7 +3286,23 @@
     "toastSelectDateDescription": "Jọ̀wọ́ yan ọjọ́ kan fún ìpàdé náà",
     "toastInvalidTimeTitle": "Àkókò Tí Kò Tọ́",
     "toastInvalidTimeDescription": "Jọ̀wọ́ yan ọjọ́ àti àkókò ọjọ́ iwájú",
-    "toastScheduleFailedDescription": "Kò lè ṣètò ìpàdé fídíò"
+    "toastScheduleFailedDescription": "Kò lè ṣètò ìpàdé fídíò",
+    "bookTitle": "Ṣètò ìpàdé",
+    "withVideo": "pẹ̀lú {{name}} · ìpè fídíò",
+    "dayLabel": "Ọjọ́",
+    "timeLabel": "Àkókò",
+    "otherTime": "Àkókò mìíràn",
+    "lengthLabel": "Gígùn",
+    "minutes": "ìṣẹ́jú",
+    "customLength": "Ìṣẹ́jú {{n}}",
+    "noteFor": "Àkọsílẹ̀ fún {{name}}",
+    "optional": "àṣàyàn",
+    "notePlaceholder": "Ohun kan láti mú wá tàbí ronú nípa rẹ̀ ṣáájú",
+    "paySummary": "{{name}} san owó rẹ ti {{fee}} láti fìdí rẹ̀ múlẹ̀. Ìjápọ̀ fídíò máa hàn nínú ìpàdé ẹ̀yin méjèèjì.",
+    "bookSummary": "Ìjápọ̀ fídíò máa hàn nínú ìpàdé ẹ̀yin méjèèjì. Kò sí àpù tí ó pọn dandan.",
+    "sendTo": "Fi ránṣẹ́ sí {{name}}",
+    "bookBtn": "Ṣètò ìpàdé",
+    "chooseDay": "Yan ọjọ́ kan"
   },
   "taskManager": {
     "title": "Àwọn Iṣẹ́",
@@ -3641,5 +3667,22 @@
     "secret": "Ẹnikẹ́ni tó bá ní líǹkì yìí lè rí àkókò àwọn ìpàdé rẹ, nítorí náà má fi han ẹnikẹ́ni. Bí o bá ṣèèṣì pín in, rọ́pò rẹ̀.",
     "replace": "Rọ́pò líǹkì",
     "turnOff": "Pa á"
+  },
+  "guideBrief": {
+    "checkInsFailed": "A kò lè gbé àwọn àkọsílẹ̀ wọn wá. Jọ̀ọ́ gbìyànjú lẹ́yìn náà.",
+    "noCheckIns": "Kò sí àkọsílẹ̀ tí a pín ní ọ̀sẹ̀ díẹ̀ sẹ́yìn.",
+    "noWords": "Àkọsílẹ̀ láìsí àlàyé",
+    "sharingPending": "{{name}} kò tíì yan ohun tí yóò pín pẹ̀lú rẹ, nítorí náà ìsọfúnni kò pọ̀.",
+    "since": "Láti ìpàdé tó kọjá",
+    "nothingSince": "Kò sí ohun tí a pín láti ìgbà tí ẹ pàdé kẹ́yìn.",
+    "points": "Àwọn kókó láti sọ̀rọ̀ nípa rẹ̀",
+    "youCouldAsk": "O lè béèrè",
+    "fromLast": "Láti ìpàdé tó kọjá",
+    "helped": "Ohun tó ṣèrànwọ́ ní ọ̀sẹ̀ yìí",
+    "checkIns": "Àwọn àkọsílẹ̀ wọn",
+    "checkInsHint": "Ṣí èyíkéyìí láti ka gbogbo ìjíròrò náà.",
+    "changed": "Ohun tó yí padà",
+    "recordOnly": "A kọ ọ́ tààrà láti inú ohun tí {{name}} yàn láti pín àti àwọn àkọsílẹ̀ rẹ.",
+    "footer": "Thera ló kó o jọ láti inú ohun tí {{name}} yàn láti pín àti àwọn àkọsílẹ̀ rẹ. Fi ìdájọ́ tìrẹ yẹ̀ ẹ́ wò."
   }
 }

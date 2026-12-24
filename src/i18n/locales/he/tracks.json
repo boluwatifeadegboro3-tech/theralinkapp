@@ -67,7 +67,19 @@
     "weekCourseTitle": "שבוע לצאת מהתקיעות",
     "weekCourseDescription": "שאלה אחת וצעד מעשי אחד בכל יום, במשך שבעה ימים. בקצב שלכם.",
     "searching": "מחפשים…",
-    "startHereReads": "קריאה להתחלה"
+    "startHereReads": "קריאה להתחלה",
+    "nextCourse": "קורס",
+    "nextExercises": "תרגילים",
+    "nextExercisesTitle": "תרגילים לזה",
+    "nextPractice": "תרגול יומי",
+    "nextPracticeTitle": "תרגול קצר לחזור עליו כל יום",
+    "takeItFurther": "להעמיק",
+    "takeItFurtherLead": "קריאה עוזרת. לעשות משהו עם זה עוזר יותר.",
+    "pickTopic": "בחירת נושא",
+    "whereToStart": "מאיפה להתחיל",
+    "whereToStartBody": "קראו אחד ואז נסו את מה שהוא מציע בסוף. כל אחד לוקח כמה דקות.",
+    "minShort": "{{count}} דק׳",
+    "seeAllArea": "הכול על {{area}}"
   },
   "list": {
     "recommended": "מומלץ עבורכם",

@@ -154,7 +154,19 @@
     "weekCourseTitle": "用一周走出停滞",
     "weekCourseDescription": "连续七天，每天一个问题、一个实际步骤。按自己的节奏进行。",
     "searching": "正在搜索…",
-    "startHereReads": "入门读物"
+    "startHereReads": "入门读物",
+    "nextCourse": "课程",
+    "nextExercises": "练习",
+    "nextExercisesTitle": "针对这一点的练习",
+    "nextPractice": "每日练习",
+    "nextPracticeTitle": "每天重复的简短练习",
+    "takeItFurther": "更进一步",
+    "takeItFurtherLead": "阅读有帮助。付诸行动帮助更大。",
+    "pickTopic": "选择主题",
+    "whereToStart": "从哪里开始",
+    "whereToStartBody": "读一篇，然后试试文末的建议。每篇只需几分钟。",
+    "minShort": "{{count}} 分钟",
+    "seeAllArea": "关于{{area}}的全部内容"
   },
   "bookmarkButton": {
     "removedToast": "已从收藏中移除",

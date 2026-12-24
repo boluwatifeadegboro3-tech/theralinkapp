@@ -42,7 +42,9 @@
     "introHint": "請閱讀下面的說明，準備好後點選開始。不用著急。 按您自己的節奏進行。",
     "timerHint": "計時器僅供追蹤。 您需要多久都可以。隨時可以暫停。",
     "hearAgain": "再次收聽說明",
-    "doItAgain": "再做一次"
+    "doItAgain": "再做一次",
+    "kicker": "每日練習 · 約 {{count}} 分鐘",
+    "startGuided": "開始，一步一步來"
   },
   "confidence": {
     "title": "您覺得有多自信？",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}}／{{total}}",
     "minutes": "{{count}} 分鐘",
     "learned": "已學會",
-    "practiseToday": "今天練習"
+    "practiseToday": "今天練習",
+    "practisedSome": "練習過",
+    "pickTopic": "選擇主題",
+    "groupLead": "可重複的簡短練習。每次都會更容易。",
+    "howToUse": "使用方式",
+    "howToUseBody": "選一個，連續一週每天做一次。做五次後通常會變得自然。"
   },
   "toasts": {
     "practiceLoggedTitle": "練習已記錄！",

@@ -844,7 +844,11 @@
       "course": "Kurs"
     },
     "backTo": "Tilbake til {{section}}",
-    "unsavedWhat": "det du har skrevet i denne øvelsen"
+    "unsavedWhat": "det du har skrevet i denne øvelsen",
+    "pickTopic": "Velg et tema",
+    "howToUse": "Slik bruker du det",
+    "howToUseBody": "Start med den korteste. Hjelper den, lagre den. Hvis ikke, prøv den neste.",
+    "seeAllInTopic": "Se alle {{count}} om dette temaet"
   },
   "habitTracker": {
     "title": "Vanesporing",

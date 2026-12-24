@@ -34,7 +34,8 @@
     "timeoutDesc": "아직 응답이 없어요. 다시 시도해 주세요.",
     "retryHint": "그 메시지가 전송되지 않았어요. 다시 시도해 주세요.",
     "connectionIssue": "연결 문제",
-    "deleteError": "대화를 삭제하지 못했습니다"
+    "deleteError": "대화를 삭제하지 못했습니다",
+    "upgradePlus": "Thera 답변은 내일 다시 사용할 수 있어요."
   },
   "suggestions": {
     "title": "추천 주제",
@@ -348,5 +349,9 @@
     "urgentDescription": "위기 상황이거나 안전하지 않다고 느낀다면, 즉시 도움을 요청하세요.",
     "getHelp": "지금 도움 받기",
     "placeholder": "마음에 있는 이야기를 나눠 주세요..."
+  },
+  "dailyLimit": {
+    "title": "오늘의 Thera 답변을 모두 사용했어요",
+    "body": "내일 다시 사용할 수 있어요. 도구함, 순간, 라이브러리는 지금도 이용할 수 있어요."
   }
 }

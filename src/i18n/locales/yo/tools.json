@@ -844,7 +844,11 @@
       "course": "Ẹ̀kọ́"
     },
     "backTo": "Padà sí {{section}}",
-    "unsavedWhat": "ohun tí o ti kọ nínú ìdánrawò yìí"
+    "unsavedWhat": "ohun tí o ti kọ nínú ìdánrawò yìí",
+    "pickTopic": "Yan kókó-ọ̀rọ̀",
+    "howToUse": "Bí a ṣe ń lò ó",
+    "howToUseBody": "Bẹ̀rẹ̀ pẹ̀lú èyí tó kúrú jù. Bí ó bá ṣèrànwọ́, fi pamọ́. Bí kò bá ṣe bẹ́ẹ̀, gbìyànjú èyí tó tẹ̀lé e.",
+    "seeAllInTopic": "Wo gbogbo {{count}} nínú kókó-ọ̀rọ̀ yìí"
   },
   "habitTracker": {
     "title": "Olùtọpinpin Àṣà",

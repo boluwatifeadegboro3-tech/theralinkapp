@@ -154,7 +154,19 @@
     "weekCourseTitle": "Неделя, чтобы сдвинуться с места",
     "weekCourseDescription": "Один вопрос и один практический шаг в день в течение семи дней. Идите в своём темпе.",
     "searching": "Поиск…",
-    "startHereReads": "Тексты для начала"
+    "startHereReads": "Тексты для начала",
+    "nextCourse": "Курс",
+    "nextExercises": "Упражнения",
+    "nextExercisesTitle": "Упражнения по теме",
+    "nextPractice": "Ежедневная практика",
+    "nextPracticeTitle": "Короткая практика на каждый день",
+    "takeItFurther": "Идти дальше",
+    "takeItFurtherLead": "Чтение помогает. Действие помогает больше.",
+    "pickTopic": "Выберите тему",
+    "whereToStart": "С чего начать",
+    "whereToStartBody": "Прочитайте один текст, затем попробуйте то, что он предлагает в конце. Каждый занимает несколько минут.",
+    "minShort": "{{count}} мин",
+    "seeAllArea": "Всё о теме «{{area}}»"
   },
   "bookmarkButton": {
     "removedToast": "Удалено из избранного",

@@ -67,7 +67,19 @@
     "weekCourseTitle": "En uke for å komme videre",
     "weekCourseDescription": "Ett spørsmål og ett praktisk steg om dagen, i sju dager. Gå i ditt eget tempo.",
     "searching": "Søker…",
-    "startHereReads": "Lesestoff å starte med"
+    "startHereReads": "Lesestoff å starte med",
+    "nextCourse": "Kurs",
+    "nextExercises": "Øvelser",
+    "nextExercisesTitle": "Øvelser for dette",
+    "nextPractice": "Daglig øvelse",
+    "nextPracticeTitle": "En kort øvelse å gjenta hver dag",
+    "takeItFurther": "Gå videre",
+    "takeItFurtherLead": "Å lese hjelper. Å gjøre noe med det hjelper mer.",
+    "pickTopic": "Velg et tema",
+    "whereToStart": "Hvor du kan begynne",
+    "whereToStartBody": "Les én, og prøv så det den foreslår til slutt. Hver tar noen minutter.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Alt om {{area}}"
   },
   "list": {
     "recommended": "Anbefalt for deg",

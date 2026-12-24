@@ -154,7 +154,19 @@
     "weekCourseTitle": "أسبوع لتجاوز التعثّر",
     "weekCourseDescription": "سؤال واحد وخطوة عملية واحدة كل يوم، لمدة سبعة أيام. تقدّم بالوتيرة التي تناسبك.",
     "searching": "جارٍ البحث…",
-    "startHereReads": "قراءات «ابدأ من هنا»"
+    "startHereReads": "قراءات «ابدأ من هنا»",
+    "nextCourse": "دورة",
+    "nextExercises": "تمارين",
+    "nextExercisesTitle": "تمارين لهذا",
+    "nextPractice": "تمرين يومي",
+    "nextPracticeTitle": "تمرين قصير يتكرر كل يوم",
+    "takeItFurther": "تعمّق أكثر",
+    "takeItFurtherLead": "القراءة تساعد، والعمل بها يساعد أكثر.",
+    "pickTopic": "اختر موضوعًا",
+    "whereToStart": "من أين تبدأ",
+    "whereToStartBody": "اقرأ واحدًا ثم جرّب ما يقترحه في النهاية. كل قراءة تستغرق بضع دقائق.",
+    "minShort": "{{count}} دقيقة",
+    "seeAllArea": "كل ما يخص {{area}}"
   },
   "bookmarkButton": {
     "removedToast": "أُزيل من المفضلة",

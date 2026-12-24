@@ -523,7 +523,9 @@
       "nextShort": "下一步",
       "planShort": "计划",
       "payments": "付款记录",
-      "payShort": "付款"
+      "payShort": "付款",
+      "brief": "咨询前",
+      "briefShort": "简报"
     },
     "goals": {
       "title": "治疗目标",
@@ -2296,7 +2298,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "为视频疗程生成会议链接。",
     "connected": "已连接",
-    "loadingConnectionStatus": "正在加载连接状态…"
+    "loadingConnectionStatus": "正在加载连接状态…",
+    "videoTitle": "视频通话",
+    "videoBody": "内置。每次咨询都有自己的私密房间，从咨询中打开。无需连接任何服务。"
   },
   "therapistNotificationPreferencesCard": {
     "title": "通知偏好设置",
@@ -2326,7 +2330,13 @@
         "label": "新的客户消息",
         "desc": "当活跃客户发送消息时通过邮件通知我。"
       }
-    }
+    },
+    "pushFailedTitle": "推送通知未开启",
+    "pushBlocked": "浏览器设置中屏蔽了 Theralink 的通知。请在那里允许后重试。",
+    "pushFailed": "浏览器未允许。请重试。",
+    "pushDevice": "在此设备上推送",
+    "pushUnsupported": "此浏览器无法显示推送通知。在 iPhone 上，请先将 Theralink 添加到主屏幕。",
+    "pushDeviceDesc": "请在你使用的每部手机或电脑上开启。下面的开关决定接收哪些通知。"
   },
   "console": {
     "welcomeBack": "欢迎回来",
@@ -3291,7 +3301,23 @@
     "toastSelectDateDescription": "请为该会话选择一个日期",
     "toastInvalidTimeTitle": "时间无效",
     "toastInvalidTimeDescription": "请选择未来的日期和时间",
-    "toastScheduleFailedDescription": "安排视频会话失败"
+    "toastScheduleFailedDescription": "安排视频会话失败",
+    "bookTitle": "预约咨询",
+    "withVideo": "与 {{name}} · 视频通话",
+    "dayLabel": "日期",
+    "timeLabel": "时间",
+    "otherTime": "其他时间",
+    "lengthLabel": "时长",
+    "minutes": "分钟",
+    "customLength": "{{n}} 分钟",
+    "noteFor": "给 {{name}} 的备注",
+    "optional": "可选",
+    "notePlaceholder": "提前需要准备或思考的事",
+    "paySummary": "{{name}} 支付你的 {{fee}} 费用以确认。视频链接会显示在你们双方的咨询中。",
+    "bookSummary": "视频链接会显示在你们双方的咨询中。无需安装应用。",
+    "sendTo": "发送给 {{name}}",
+    "bookBtn": "预约咨询",
+    "chooseDay": "选择日期"
   },
   "taskManager": {
     "title": "任务",
@@ -3656,5 +3682,22 @@
     "secret": "任何拥有此链接的人都能看到你的疗程时间，所以请不要告诉别人。如果不小心分享出去了，请更换链接。",
     "replace": "更换链接",
     "turnOff": "关闭链接"
+  },
+  "guideBrief": {
+    "checkInsFailed": "无法加载签到记录。请稍后重试。",
+    "noCheckIns": "最近几周没有分享签到。",
+    "noWords": "签到未附备注",
+    "sharingPending": "{{name}} 还没有选择要与你分享的内容，因此可参考的信息不多。",
+    "since": "自上次咨询以来",
+    "nothingSince": "自上次见面后没有分享内容。",
+    "points": "可以谈的要点",
+    "youCouldAsk": "你可以问",
+    "fromLast": "来自上次咨询",
+    "helped": "本周有帮助的事",
+    "checkIns": "签到记录",
+    "checkInsHint": "打开任意一条即可阅读完整对话。",
+    "changed": "有哪些变化",
+    "recordOnly": "直接根据 {{name}} 选择分享的内容和你的笔记撰写。",
+    "footer": "由 Thera 根据 {{name}} 选择分享的内容和你的笔记整理。请结合你自己的判断核对。"
   }
 }

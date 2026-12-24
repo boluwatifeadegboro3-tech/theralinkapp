@@ -67,7 +67,19 @@
     "weekCourseTitle": "یک هفته برای رهایی از گیر کردن",
     "weekCourseDescription": "هر روز یک پرسش و یک گام عملی، برای هفت روز. با سرعت خودتان پیش بروید.",
     "searching": "در حال جست‌وجو…",
-    "startHereReads": "مطالب برای شروع"
+    "startHereReads": "مطالب برای شروع",
+    "nextCourse": "دوره",
+    "nextExercises": "تمرین‌ها",
+    "nextExercisesTitle": "تمرین‌هایی برای این",
+    "nextPractice": "تمرین روزانه",
+    "nextPracticeTitle": "تمرینی کوتاه برای تکرار هر روز",
+    "takeItFurther": "فراتر بروید",
+    "takeItFurtherLead": "خواندن کمک می‌کند. عمل کردن به آن بیشتر کمک می‌کند.",
+    "pickTopic": "یک موضوع انتخاب کنید",
+    "whereToStart": "از کجا شروع کنیم",
+    "whereToStartBody": "یکی را بخوانید، سپس آنچه در پایان پیشنهاد می‌دهد را امتحان کنید. هرکدام چند دقیقه طول می‌کشد.",
+    "minShort": "{{count}} دقیقه",
+    "seeAllArea": "همه‌چیز درباره {{area}}"
   },
   "list": {
     "recommended": "پیشنهادی برای شما",

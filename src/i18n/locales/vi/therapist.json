@@ -554,7 +554,9 @@
       "nextShort": "Tiếp",
       "planShort": "Kế hoạch",
       "payments": "Thanh toán",
-      "payShort": "Trả phí"
+      "payShort": "Trả phí",
+      "brief": "Trước buổi",
+      "briefShort": "Tóm tắt"
     },
     "goals": {
       "title": "Mục tiêu điều trị",
@@ -2297,7 +2299,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Tạo liên kết cuộc họp cho buổi trị liệu video.",
     "connected": "Đã kết nối",
-    "loadingConnectionStatus": "Đang tải trạng thái kết nối…"
+    "loadingConnectionStatus": "Đang tải trạng thái kết nối…",
+    "videoTitle": "Gọi video",
+    "videoBody": "Có sẵn. Mỗi buổi có phòng riêng tư, mở từ buổi đó. Không cần kết nối gì."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Tùy chọn thông báo",
@@ -2327,7 +2331,13 @@
         "label": "Tin nhắn khách hàng mới",
         "desc": "Gửi email cho tôi khi khách hàng đang hoạt động gửi tin nhắn."
       }
-    }
+    },
+    "pushFailedTitle": "Thông báo đẩy chưa bật",
+    "pushBlocked": "Thông báo của Theralink đang bị chặn trong cài đặt trình duyệt. Hãy cho phép ở đó rồi thử lại.",
+    "pushFailed": "Trình duyệt không cho phép. Vui lòng thử lại.",
+    "pushDevice": "Thông báo đẩy trên thiết bị này",
+    "pushUnsupported": "Trình duyệt này không hiển thị được thông báo đẩy. Trên iPhone, hãy thêm Theralink vào Màn hình chính trước.",
+    "pushDeviceDesc": "Bật trên từng điện thoại hoặc máy tính bạn dùng. Các công tắc bên dưới chọn những gì được gửi đến."
   },
   "console": {
     "welcomeBack": "Chào mừng trở lại",
@@ -3292,7 +3302,23 @@
     "toastSelectDateDescription": "Vui lòng chọn một ngày cho phiên này",
     "toastInvalidTimeTitle": "Thời gian không hợp lệ",
     "toastInvalidTimeDescription": "Vui lòng chọn ngày và giờ trong tương lai",
-    "toastScheduleFailedDescription": "Không thể lên lịch phiên video"
+    "toastScheduleFailedDescription": "Không thể lên lịch phiên video",
+    "bookTitle": "Đặt buổi",
+    "withVideo": "với {{name}} · gọi video",
+    "dayLabel": "Ngày",
+    "timeLabel": "Giờ",
+    "otherTime": "Giờ khác",
+    "lengthLabel": "Thời lượng",
+    "minutes": "phút",
+    "customLength": "{{n}} phút",
+    "noteFor": "Ghi chú cho {{name}}",
+    "optional": "không bắt buộc",
+    "notePlaceholder": "Điều cần mang theo hoặc suy nghĩ trước",
+    "paySummary": "{{name}} thanh toán phí {{fee}} của bạn để xác nhận. Liên kết video sẽ hiện trong buổi của cả hai.",
+    "bookSummary": "Liên kết video sẽ hiện trong buổi của cả hai. Không cần ứng dụng.",
+    "sendTo": "Gửi cho {{name}}",
+    "bookBtn": "Đặt buổi",
+    "chooseDay": "Chọn ngày"
   },
   "taskManager": {
     "title": "Nhiệm vụ",
@@ -3657,5 +3683,22 @@
     "secret": "Bất kỳ ai có liên kết này đều xem được giờ các buổi trị liệu của bạn, vì vậy hãy giữ nó cho riêng mình. Nếu lỡ chia sẻ nhầm, hãy thay liên kết.",
     "replace": "Thay liên kết",
     "turnOff": "Tắt"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Không tải được các lần ghi nhận. Vui lòng thử lại sau.",
+    "noCheckIns": "Không có lần ghi nhận nào được chia sẻ trong vài tuần qua.",
+    "noWords": "Ghi nhận không kèm ghi chú",
+    "sharingPending": "{{name}} chưa chọn chia sẻ gì với bạn, nên chưa có nhiều thông tin.",
+    "since": "Kể từ buổi trước",
+    "nothingSince": "Chưa chia sẻ gì kể từ lần gặp trước.",
+    "points": "Điều nên trao đổi",
+    "youCouldAsk": "Bạn có thể hỏi",
+    "fromLast": "Từ buổi trước",
+    "helped": "Điều đã giúp trong tuần này",
+    "checkIns": "Các lần ghi nhận",
+    "checkInsHint": "Mở bất kỳ mục nào để đọc toàn bộ cuộc trò chuyện.",
+    "changed": "Điều đã thay đổi",
+    "recordOnly": "Viết trực tiếp từ những gì {{name}} chọn chia sẻ và ghi chú của bạn.",
+    "footer": "Thera tổng hợp từ những gì {{name}} chọn chia sẻ và ghi chú của bạn. Hãy đối chiếu với nhận định của riêng bạn."
   }
 }

@@ -36,7 +36,9 @@
     "introHint": "Lee las instrucciones de abajo y luego toca comenzar cuando estés listo/a. No hay prisa, ve a tu propio ritmo.",
     "timerHint": "El temporizador es solo una referencia. Tómate el tiempo que necesites. Pausa cuando quieras.",
     "hearAgain": "Escuchar las instrucciones de nuevo",
-    "doItAgain": "Hacerlo de nuevo"
+    "doItAgain": "Hacerlo de nuevo",
+    "kicker": "Práctica diaria · unos {{count}} min",
+    "startGuided": "Empezar, paso a paso"
   },
   "confidence": {
     "title": "¿Qué tan seguro te sientes?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} de {{total}}",
     "minutes": "{{count}} min",
     "learned": "Aprendido",
-    "practiseToday": "Practica hoy"
+    "practiseToday": "Practica hoy",
+    "practisedSome": "Ya practicado",
+    "pickTopic": "Elige un tema",
+    "groupLead": "Prácticas cortas para repetir. Cada vez resultan más fáciles.",
+    "howToUse": "Cómo usarlo",
+    "howToUseBody": "Elige una y hazla una vez al día durante una semana. Tras cinco veces suele empezar a salir sola."
   },
   "toasts": {
     "practiceLoggedTitle": "¡Práctica registrada!",

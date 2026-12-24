@@ -523,7 +523,9 @@
       "nextShort": "İleri",
       "planShort": "Plan",
       "payments": "Ödemeler",
-      "payShort": "Ödeme"
+      "payShort": "Ödeme",
+      "brief": "Seanstan önce",
+      "briefShort": "Özet"
     },
     "goals": {
       "title": "Tedavi Hedefleri",
@@ -2296,7 +2298,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Video seansları için toplantı bağlantıları oluşturun.",
     "connected": "Bağlandı",
-    "loadingConnectionStatus": "Bağlantı durumu yükleniyor…"
+    "loadingConnectionStatus": "Bağlantı durumu yükleniyor…",
+    "videoTitle": "Görüntülü görüşmeler",
+    "videoBody": "Yerleşik. Her seansın, seanstan açılan kendi özel odası var. Bağlanacak bir şey yok."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Bildirim tercihleri",
@@ -2326,7 +2330,13 @@
         "label": "Yeni danışan mesajları",
         "desc": "Aktif bir danışan mesaj gönderdiğinde bana e-posta gönder."
       }
-    }
+    },
+    "pushFailedTitle": "Anlık bildirim açık değil",
+    "pushBlocked": "Theralink bildirimleri tarayıcı ayarlarında engelli. Oradan izin verip tekrar deneyin.",
+    "pushFailed": "Tarayıcınız izin vermedi. Lütfen tekrar deneyin.",
+    "pushDevice": "Bu cihazda anlık bildirim",
+    "pushUnsupported": "Bu tarayıcı anlık bildirim gösteremiyor. iPhone'da önce Theralink'i Ana Ekran'a ekleyin.",
+    "pushDeviceDesc": "Kullandığınız her telefon veya bilgisayarda açın. Aşağıdaki anahtarlar nelerin geleceğini seçer."
   },
   "console": {
     "welcomeBack": "Tekrar hoş geldiniz",
@@ -3291,7 +3301,23 @@
     "toastSelectDateDescription": "Lütfen seans için bir tarih seçin",
     "toastInvalidTimeTitle": "Geçersiz saat",
     "toastInvalidTimeDescription": "Lütfen gelecekte bir tarih ve saat seçin",
-    "toastScheduleFailedDescription": "Görüntülü seans planlanamadı"
+    "toastScheduleFailedDescription": "Görüntülü seans planlanamadı",
+    "bookTitle": "Seans ayarla",
+    "withVideo": "{{name}} ile · görüntülü görüşme",
+    "dayLabel": "Gün",
+    "timeLabel": "Saat",
+    "otherTime": "Başka bir saat",
+    "lengthLabel": "Süre",
+    "minutes": "dakika",
+    "customLength": "{{n}} dakika",
+    "noteFor": "{{name}} için not",
+    "optional": "isteğe bağlı",
+    "notePlaceholder": "Öncesinde getirilecek ya da düşünülecek bir şey",
+    "paySummary": "{{name}}, onaylamak için {{fee}} ücretinizi öder. Video bağlantısı ikinizin de seanslarında görünür.",
+    "bookSummary": "Video bağlantısı ikinizin de seanslarında görünür. Uygulama gerekmez.",
+    "sendTo": "{{name}} kişisine gönder",
+    "bookBtn": "Seansı ayarla",
+    "chooseDay": "Bir gün seçin"
   },
   "taskManager": {
     "title": "Görevler",
@@ -3656,5 +3682,22 @@
     "secret": "Bu bağlantıya sahip olan herkes seans saatlerini görebilir, bu yüzden kimseyle paylaşma. Yanlışlıkla paylaşılırsa değiştir.",
     "replace": "Bağlantıyı değiştir",
     "turnOff": "Kapat"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Kayıtlar yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+    "noCheckIns": "Son haftalarda kayıt paylaşılmadı.",
+    "noWords": "Notsuz kayıt",
+    "sharingPending": "{{name}} sizinle neyi paylaşacağını henüz seçmedi, bu yüzden elde az bilgi var.",
+    "since": "Son seanstan beri",
+    "nothingSince": "Son görüşmenizden beri bir şey paylaşılmadı.",
+    "points": "Konuşulacak konular",
+    "youCouldAsk": "Sorabilirsiniz",
+    "fromLast": "Son seanstan",
+    "helped": "Bu hafta ne iyi geldi",
+    "checkIns": "Kayıtlar",
+    "checkInsHint": "Tüm konuşmayı okumak için birini açın.",
+    "changed": "Ne değişti",
+    "recordOnly": "Doğrudan {{name}} kişisinin paylaşmayı seçtikleri ve notlarınızdan yazıldı.",
+    "footer": "Thera tarafından {{name}} kişisinin paylaşmayı seçtikleri ve notlarınızdan hazırlandı. Kendi değerlendirmenizle karşılaştırın."
   }
 }

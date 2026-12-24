@@ -523,7 +523,9 @@
       "nextShort": "Seguinte",
       "planShort": "Plano",
       "payments": "Pagamentos",
-      "payShort": "Pagam."
+      "payShort": "Pagam.",
+      "brief": "Antes da sessão",
+      "briefShort": "Resumo"
     },
     "goals": {
       "title": "Objetivos de Tratamento",
@@ -2297,7 +2299,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Gere links de reunião para sessões de vídeo.",
     "connected": "Conectado",
-    "loadingConnectionStatus": "Carregando status da conexão…"
+    "loadingConnectionStatus": "Carregando status da conexão…",
+    "videoTitle": "Videochamadas",
+    "videoBody": "Integradas. Cada sessão tem sua própria sala privada, aberta a partir da sessão. Nada para conectar."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Preferências de notificação",
@@ -2327,7 +2331,13 @@
         "label": "Novas mensagens de clientes",
         "desc": "Envie-me um e-mail quando um cliente ativo enviar uma mensagem."
       }
-    }
+    },
+    "pushFailedTitle": "As notificações push não estão ativas",
+    "pushBlocked": "As notificações do Theralink estão bloqueadas nas definições do navegador. Permita-as aí e tente de novo.",
+    "pushFailed": "O seu navegador não permitiu. Tente de novo.",
+    "pushDevice": "Push neste dispositivo",
+    "pushUnsupported": "Este navegador não mostra notificações push. No iPhone, adicione primeiro o Theralink ao ecrã principal.",
+    "pushDeviceDesc": "Ative em cada telemóvel ou computador que usar. Os interruptores abaixo escolhem o que chega."
   },
   "console": {
     "welcomeBack": "Bem-vindo(a) de volta",
@@ -3292,7 +3302,23 @@
     "toastSelectDateDescription": "Selecione uma data para a sessão",
     "toastInvalidTimeTitle": "Horário inválido",
     "toastInvalidTimeDescription": "Selecione uma data e hora futuras",
-    "toastScheduleFailedDescription": "Falha ao agendar a sessão de vídeo"
+    "toastScheduleFailedDescription": "Falha ao agendar a sessão de vídeo",
+    "bookTitle": "Agendar uma sessão",
+    "withVideo": "com {{name}} · videochamada",
+    "dayLabel": "Dia",
+    "timeLabel": "Horário",
+    "otherTime": "Outro horário",
+    "lengthLabel": "Duração",
+    "minutes": "minutos",
+    "customLength": "{{n}} minutos",
+    "noteFor": "Nota para {{name}}",
+    "optional": "opcional",
+    "notePlaceholder": "Algo para trazer ou pensar antes",
+    "paySummary": "{{name}} paga os seus honorários de {{fee}} para confirmar. A ligação de vídeo aparece nas sessões de ambos.",
+    "bookSummary": "A ligação de vídeo aparece nas sessões de ambos. Não é preciso app.",
+    "sendTo": "Enviar para {{name}}",
+    "bookBtn": "Agendar sessão",
+    "chooseDay": "Escolha um dia"
   },
   "taskManager": {
     "title": "Tarefas",
@@ -3657,5 +3683,22 @@
     "secret": "Qualquer pessoa com este link pode ver os horários das suas sessões, por isso não o partilhe com ninguém. Se for partilhado por engano, substitua-o.",
     "replace": "Substituir link",
     "turnOff": "Desativar"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Não foi possível carregar os registos. Tente mais tarde.",
+    "noCheckIns": "Nenhum registo partilhado nas últimas semanas.",
+    "noWords": "Registo sem nota",
+    "sharingPending": "{{name}} ainda não escolheu o que partilhar consigo, por isso há pouco em que se basear.",
+    "since": "Desde a última sessão",
+    "nothingSince": "Nada partilhado desde o último encontro.",
+    "points": "Pontos para conversar",
+    "youCouldAsk": "Pode perguntar",
+    "fromLast": "Da última sessão",
+    "helped": "O que ajudou nesta semana",
+    "checkIns": "Os registos",
+    "checkInsHint": "Abra qualquer um para ler a conversa inteira.",
+    "changed": "O que mudou",
+    "recordOnly": "Escrito diretamente a partir do que {{name}} escolheu partilhar e das suas notas.",
+    "footer": "Preparado pela Thera a partir do que {{name}} escolheu partilhar e das suas notas. Confirme com o seu próprio juízo."
   }
 }

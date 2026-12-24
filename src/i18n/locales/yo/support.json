@@ -68,7 +68,8 @@
     "timeoutDesc": "Kò sí ìdáhùn síbẹ̀. Jọ̀wọ́ gbìyànjú padà.",
     "retryHint": "Ìránṣẹ́ yẹn kò lọ. Jọ̀wọ́ gbìyànjú padà.",
     "connectionIssue": "Ìṣòro ìsopọ̀",
-    "deleteError": "Àṣìṣe ìparẹ́ ìfọ̀rọ̀wérọ̀"
+    "deleteError": "Àṣìṣe ìparẹ́ ìfọ̀rọ̀wérọ̀",
+    "upgradePlus": "Ìdáhùn Thera rẹ máa padà dé lọ́la."
   },
   "suggestions": {
     "title": "Àwọn Kókó-Ẹ̀kọ́ Tí A Dámọ̀ràn",
@@ -348,5 +349,9 @@
     "urgentDescription": "Bí o bá wà nínú ìdààmú líle tàbí o nímọ̀lára pé o kò sí láìléwu, jọ̀wọ́ kàn sí àwọn tó lè ràn ọ́ lọ́wọ́ lójú ẹsẹ̀.",
     "getHelp": "Gba Ìrànlọ́wọ́ Báyìí",
     "placeholder": "Sọ ohun tó wà lọ́kàn rẹ..."
+  },
+  "dailyLimit": {
+    "title": "O ti dé òpin ìdáhùn Thera ti òní",
+    "body": "Wọ́n máa padà dé lọ́la. Àpótí irinṣẹ́, Àwọn àkókò àti Ilé-ìkàwé rẹ ṣì wà fún ọ."
   }
 }

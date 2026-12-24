@@ -784,7 +784,9 @@
       "nextShort": "Na gaba",
       "planShort": "Tsari",
       "payments": "Biyan kuɗi",
-      "payShort": "Biya"
+      "payShort": "Biya",
+      "brief": "Kafin zaman",
+      "briefShort": "Taƙaitawa"
     },
     "goals": {
       "title": "Manufofin Jiyya",
@@ -2281,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Ƙirƙiri hanyoyin taro don zamunan bidiyo.",
     "connected": "An Haɗu",
-    "loadingConnectionStatus": "Ana loda matsayin haɗi…"
+    "loadingConnectionStatus": "Ana loda matsayin haɗi…",
+    "videoTitle": "Kiran bidiyo",
+    "videoBody": "An gina a ciki. Kowane zama yana da ɗakinsa na sirri, wanda ake buɗewa daga zaman. Babu abin da za a haɗa."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Zaɓukan sanarwa",
@@ -2311,7 +2315,13 @@
         "label": "Sabbin saƙonnin abokin ciniki",
         "desc": "Aika mani imel lokacin da abokin ciniki mai aiki ya aika saƙo."
       }
-    }
+    },
+    "pushFailedTitle": "Sanarwar push ba ta kunne",
+    "pushBlocked": "An toshe sanarwar Theralink a saitunan burauza. Ka ba da izini a can, sannan ka sake gwadawa.",
+    "pushFailed": "Burauzarka bai ba da izini ba. Da fatan a sake gwadawa.",
+    "pushDevice": "Push a wannan na’ura",
+    "pushUnsupported": "Wannan burauza ba ya iya nuna sanarwar push. A iPhone, ka fara ƙara Theralink zuwa Allon Gida.",
+    "pushDeviceDesc": "Kunna a kowace waya ko kwamfuta da kake amfani da ita. Makunnan da ke ƙasa suna zaɓar abin da zai iso."
   },
   "console": {
     "welcomeBack": "Barka da dawowa",
@@ -3276,7 +3286,23 @@
     "toastSelectDateDescription": "Don Allah zaɓi rana don zaman",
     "toastInvalidTimeTitle": "Lokaci mara inganci",
     "toastInvalidTimeDescription": "Don Allah zaɓi rana da lokaci na gaba",
-    "toastScheduleFailedDescription": "An kasa tsara zaman bidiyo"
+    "toastScheduleFailedDescription": "An kasa tsara zaman bidiyo",
+    "bookTitle": "Yi ajiyar zama",
+    "withVideo": "tare da {{name}} · kiran bidiyo",
+    "dayLabel": "Rana",
+    "timeLabel": "Lokaci",
+    "otherTime": "Wani lokaci",
+    "lengthLabel": "Tsawon lokaci",
+    "minutes": "mintuna",
+    "customLength": "Mintuna {{n}}",
+    "noteFor": "Bayani ga {{name}}",
+    "optional": "na zaɓi",
+    "notePlaceholder": "Wani abu da za a kawo ko a yi tunani a kai kafin",
+    "paySummary": "{{name}} zai biya kuɗinka na {{fee}} don tabbatarwa. Hanyar bidiyo za ta bayyana a zaman ku duka biyu.",
+    "bookSummary": "Hanyar bidiyo za ta bayyana a zaman ku duka biyu. Ba a buƙatar manhaja.",
+    "sendTo": "Aika wa {{name}}",
+    "bookBtn": "Yi ajiyar zama",
+    "chooseDay": "Zaɓi rana"
   },
   "taskManager": {
     "title": "Ayyuka",
@@ -3641,5 +3667,22 @@
     "secret": "Duk wanda yake da wannan hanyar zai iya ganin lokutan zamanka, don haka ka riƙe ta don kanka. Idan an raba ta bisa kuskure, maye gurbinta.",
     "replace": "Maye gurbin hanya",
     "turnOff": "Kashe"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Ba mu iya loda rajistocinsu ba. Da fatan a sake gwadawa daga baya.",
+    "noCheckIns": "Ba a raba rajista ba a ’yan makonnin nan.",
+    "noWords": "Rajista ba tare da bayani ba",
+    "sharingPending": "{{name}} bai zaɓi abin da zai raba da kai ba tukuna, don haka bayanai kaɗan ne.",
+    "since": "Tun zaman ƙarshe",
+    "nothingSince": "Ba a raba komai ba tun haɗuwarku ta ƙarshe.",
+    "points": "Abubuwan da za a tattauna",
+    "youCouldAsk": "Za ka iya tambaya",
+    "fromLast": "Daga zaman ƙarshe",
+    "helped": "Abin da ya taimaka a wannan makon",
+    "checkIns": "Rajistocinsu",
+    "checkInsHint": "Buɗe kowace don karanta duk tattaunawar.",
+    "changed": "Abin da ya canza",
+    "recordOnly": "An rubuta kai tsaye daga abin da {{name}} ya zaɓa ya raba da bayananka.",
+    "footer": "Thera ta haɗa daga abin da {{name}} ya zaɓa ya raba da bayananka. Ka duba shi da hukuncinka."
   }
 }

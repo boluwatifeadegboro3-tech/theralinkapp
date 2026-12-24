@@ -844,7 +844,11 @@
       "course": "과정"
     },
     "backTo": "{{section}}(으)로 돌아가기",
-    "unsavedWhat": "이 연습에 작성한 내용"
+    "unsavedWhat": "이 연습에 작성한 내용",
+    "pickTopic": "주제 선택",
+    "howToUse": "사용 방법",
+    "howToUseBody": "가장 짧은 것부터 시작하세요. 도움이 되면 저장하고, 아니면 다음 것을 해 보세요.",
+    "seeAllInTopic": "이 주제의 {{count}}개 모두 보기"
   },
   "habitTracker": {
     "title": "습관 트래커",

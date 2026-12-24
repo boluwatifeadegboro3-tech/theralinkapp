@@ -198,7 +198,19 @@
     "weekCourseTitle": "अटकन से निकलने का एक हफ़्ता",
     "weekCourseDescription": "सात दिन तक, हर दिन एक सवाल और एक व्यावहारिक कदम। अपनी रफ़्तार से चलें।",
     "searching": "खोज रहे हैं…",
-    "startHereReads": "शुरुआत के लिए लेख"
+    "startHereReads": "शुरुआत के लिए लेख",
+    "nextCourse": "कोर्स",
+    "nextExercises": "अभ्यास",
+    "nextExercisesTitle": "इसके लिए अभ्यास",
+    "nextPractice": "रोज़ का अभ्यास",
+    "nextPracticeTitle": "हर दिन दोहराने के लिए एक छोटा अभ्यास",
+    "takeItFurther": "आगे बढ़ें",
+    "takeItFurtherLead": "पढ़ना मदद करता है। उस पर अमल करना और मदद करता है।",
+    "pickTopic": "विषय चुनें",
+    "whereToStart": "कहाँ से शुरू करें",
+    "whereToStartBody": "एक पढ़ें, फिर अंत में जो सुझाया गया है उसे आज़माएँ। हर एक में कुछ मिनट लगते हैं।",
+    "minShort": "{{count}} मिनट",
+    "seeAllArea": "{{area}} के बारे में सब कुछ"
   },
   "moduleContent": {
     "audioIssueTitle": "ऑडियो चलाने में समस्या",

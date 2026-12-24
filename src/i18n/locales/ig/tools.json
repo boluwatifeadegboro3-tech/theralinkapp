@@ -844,7 +844,11 @@
       "course": "Mmemme ọmụmụ"
     },
     "backTo": "Laghachi na {{section}}",
-    "unsavedWhat": "ihe i dere na mmega a"
+    "unsavedWhat": "ihe i dere na mmega a",
+    "pickTopic": "Họrọ isiokwu",
+    "howToUse": "Otu esi eji ya",
+    "howToUseBody": "Bido na nke kachasị mkpụmkpụ. Ọ bụrụ na ọ na-enyere aka, chekwaa ya. Ọ bụrụ na ọ naghị, nwaa nke ọzọ.",
+    "seeAllInTopic": "Hụ ha niile {{count}} n’isiokwu a"
   },
   "habitTracker": {
     "title": "Onye Na-esochi Omume",

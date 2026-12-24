@@ -42,7 +42,9 @@
     "introHint": "Les gjennom instruksjonene under, og trykk begynn når du er klar. Det er ingen hast. gå i ditt eget tempo.",
     "timerHint": "Tidtakeren er bare for å følge med. ta så lang tid du trenger. Pause når som helst.",
     "hearAgain": "Hør instruksjonene igjen",
-    "doItAgain": "Gjør det igjen"
+    "doItAgain": "Gjør det igjen",
+    "kicker": "Daglig øvelse · omtrent {{count}} min",
+    "startGuided": "Start, ett steg om gangen"
   },
   "confidence": {
     "title": "Hvor trygg føler du deg?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} av {{total}}",
     "minutes": "{{count}} min",
     "learned": "Lært",
-    "practiseToday": "Øv i dag"
+    "practiseToday": "Øv i dag",
+    "practisedSome": "Øvd før",
+    "pickTopic": "Velg et tema",
+    "groupLead": "Korte øvelser å gjenta. De blir lettere hver gang.",
+    "howToUse": "Slik bruker du det",
+    "howToUseBody": "Velg én og gjør den én gang om dagen i en uke. Etter fem ganger kjennes den som regel naturlig."
   },
   "toasts": {
     "practiceLoggedTitle": "Øving registrert!",

@@ -784,7 +784,9 @@
       "nextShort": "Ọzọ",
       "planShort": "Atụmatụ",
       "payments": "Ụgwọ akwụrụ",
-      "payShort": "Kwụọ"
+      "payShort": "Kwụọ",
+      "brief": "Tupu nnọkọ",
+      "briefShort": "Nchịkọta"
     },
     "goals": {
       "title": "Ebumnuche Ọgwụgwọ",
@@ -2281,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Mepụta njikọ nnọkọ maka nnọkọ vidiyo.",
     "connected": "Ejikọọla",
-    "loadingConnectionStatus": "Na-ebubata ọnọdụ njikọ…"
+    "loadingConnectionStatus": "Na-ebubata ọnọdụ njikọ…",
+    "videoTitle": "Oku vidiyo",
+    "videoBody": "Ewuru n’ime ya. Nnọkọ ọ bụla nwere ọnụ ụlọ nzuzo nke ya, nke a na-emepe site na nnọkọ ahụ. Ọ dịghị ihe a ga-ejikọ."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Mmasị Ọkwa",
@@ -2311,7 +2315,13 @@
         "label": "Ozi Onye Ahịa Ọhụrụ",
         "desc": "Ziga m email mgbe onye ahịa na-arụ ọrụ zipuru ozi."
       }
-    }
+    },
+    "pushFailedTitle": "Ọkwa push agbanyeghị",
+    "pushBlocked": "Egbochiri ọkwa Theralink na ntọala ihe nchọgharị gị. Kwe ya ebe ahụ, wee nwaa ọzọ.",
+    "pushFailed": "Ihe nchọgharị gị ekweghị. Biko nwaa ọzọ.",
+    "pushDevice": "Push na ngwaọrụ a",
+    "pushUnsupported": "Ihe nchọgharị a enweghị ike igosi ọkwa push. Na iPhone, buru ụzọ tinye Theralink na Ihuenyo Ụlọ.",
+    "pushDeviceDesc": "Gbanye ya na ekwentị ma ọ bụ kọmputa ọ bụla ị na-eji. Mgba ọkụ ndị dị n’okpuru na-ahọrọ ihe ga-abịa."
   },
   "console": {
     "welcomeBack": "Nnọọ Ọzọ",
@@ -3276,7 +3286,23 @@
     "toastSelectDateDescription": "Biko họrọ ụbọchị maka nnọkọ a",
     "toastInvalidTimeTitle": "Oge Ezighị Ezi",
     "toastInvalidTimeDescription": "Biko họrọ ụbọchị na oge n'ọdịnihu",
-    "toastScheduleFailedDescription": "Enweghị ike ido nnọkọ vidiyo"
+    "toastScheduleFailedDescription": "Enweghị ike ido nnọkọ vidiyo",
+    "bookTitle": "Debe oge nnọkọ",
+    "withVideo": "ya na {{name}} · oku vidiyo",
+    "dayLabel": "Ụbọchị",
+    "timeLabel": "Oge",
+    "otherTime": "Oge ọzọ",
+    "lengthLabel": "Ogologo oge",
+    "minutes": "nkeji",
+    "customLength": "Nkeji {{n}}",
+    "noteFor": "Ndetu maka {{name}}",
+    "optional": "nhọrọ",
+    "notePlaceholder": "Ihe a ga-eweta ma ọ bụ chee echiche tupu",
+    "paySummary": "{{name}} na-akwụ ụgwọ gị nke {{fee}} iji kwado. Njikọ vidiyo ga-apụta n’nnọkọ unu abụọ.",
+    "bookSummary": "Njikọ vidiyo ga-apụta n’nnọkọ unu abụọ. Achọghị ngwa ọ bụla.",
+    "sendTo": "Ziga {{name}}",
+    "bookBtn": "Debe nnọkọ",
+    "chooseDay": "Họrọ ụbọchị"
   },
   "taskManager": {
     "title": "Ọrụ",
@@ -3641,5 +3667,22 @@
     "secret": "Onye ọ bụla nwere njikọ a nwere ike ịhụ oge nnọkọ gị, ya mere debe ya naanị gị. Ọ bụrụ na e kesara ya na mmehie, dochie ya.",
     "replace": "Dochie njikọ",
     "turnOff": "Gbanyụọ"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Anyị enweghị ike ibunye ndekọ ha. Biko nwaa ọzọ ma emechaa.",
+    "noCheckIns": "Ọ dịghị ndekọ e kesara n’izu ole na ole gara aga.",
+    "noWords": "Ndekọ na-enweghị ndetu",
+    "sharingPending": "{{name}} ahọrọbeghị ihe ọ ga-ekere gị, ya mere ihe ọmụma dị ntakịrị.",
+    "since": "Kemgbe nnọkọ ikpeazụ",
+    "nothingSince": "Ọ dịghị ihe e kesara kemgbe unu hụrụ onwe unu ikpeazụ.",
+    "points": "Isi ihe a ga-ekwu maka ya",
+    "youCouldAsk": "Ị nwere ike ịjụ",
+    "fromLast": "Site na nnọkọ ikpeazụ",
+    "helped": "Ihe nyere aka n’izu a",
+    "checkIns": "Ndekọ ha",
+    "checkInsHint": "Mepee nke ọ bụla ka ị gụọ mkparịta ụka niile.",
+    "changed": "Ihe gbanwere",
+    "recordOnly": "E dere ya ozugbo site n’ihe {{name}} họọrọ ikere na ndetu gị.",
+    "footer": "Thera chịkọtara ya site n’ihe {{name}} họọrọ ikere na ndetu gị. Lelee ya n’uche nke gị."
   }
 }

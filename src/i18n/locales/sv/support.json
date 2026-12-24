@@ -68,7 +68,8 @@
     "timeoutDesc": "Inget svar än. Försök igen.",
     "retryHint": "Det meddelandet gick inte igenom. Försök igen.",
     "connectionIssue": "Anslutningsproblem",
-    "deleteError": "Fel vid borttagning av samtal"
+    "deleteError": "Fel vid borttagning av samtal",
+    "upgradePlus": "Dina svar från Thera kommer tillbaka i morgon."
   },
   "suggestions": {
     "title": "Föreslagna ämnen",
@@ -348,5 +349,9 @@
     "urgentDescription": "Om du är i kris eller känner dig otrygg, sök hjälp omedelbart.",
     "getHelp": "Få hjälp nu",
     "placeholder": "Berätta vad du har på hjärtat..."
+  },
+  "dailyLimit": {
+    "title": "Du har använt dagens svar från Thera",
+    "body": "De kommer tillbaka i morgon. Verktygslådan, Stunder och Biblioteket finns här för dig nu."
   }
 }

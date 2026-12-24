@@ -42,7 +42,9 @@
     "introHint": "Przeczytaj poniższe instrukcje, a następnie dotknij Zacznij, gdy będziesz gotowy/a. Nie ma pośpiechu. rób to we własnym tempie.",
     "timerHint": "Stoper służy tylko do śledzenia czasu. poświęć tyle czasu, ile potrzebujesz. Możesz wstrzymać w każdej chwili.",
     "hearAgain": "Posłuchaj instrukcji ponownie",
-    "doItAgain": "Zrób to jeszcze raz"
+    "doItAgain": "Zrób to jeszcze raz",
+    "kicker": "Codzienna praktyka · około {{count}} min",
+    "startGuided": "Zacznij, krok po kroku"
   },
   "confidence": {
     "title": "Jak bardzo jesteś pewny/a siebie?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} z {{total}}",
     "minutes": "{{count}} min",
     "learned": "Poznane",
-    "practiseToday": "Ćwicz dziś"
+    "practiseToday": "Ćwicz dziś",
+    "practisedSome": "Ćwiczone wcześniej",
+    "pickTopic": "Wybierz temat",
+    "groupLead": "Krótkie praktyki do powtarzania. Z każdym razem są łatwiejsze.",
+    "howToUse": "Jak korzystać",
+    "howToUseBody": "Wybierz jedną i rób ją raz dziennie przez tydzień. Po pięciu razach zwykle staje się naturalna."
   },
   "toasts": {
     "practiceLoggedTitle": "Ćwiczenie zapisane!",

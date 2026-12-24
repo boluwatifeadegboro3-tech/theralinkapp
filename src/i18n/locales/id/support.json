@@ -51,7 +51,8 @@
     "timeoutDesc": "Belum ada respons. Silakan coba lagi.",
     "retryHint": "Pesan itu tidak terkirim. Silakan coba lagi.",
     "connectionIssue": "Masalah koneksi",
-    "deleteError": "Gagal menghapus percakapan"
+    "deleteError": "Gagal menghapus percakapan",
+    "upgradePlus": "Balasan Thera tersedia lagi besok."
   },
   "suggestions": {
     "title": "Topik yang Disarankan",
@@ -348,5 +349,9 @@
     "urgentDescription": "Jika Anda sedang dalam krisis atau merasa tidak aman, segera cari bantuan.",
     "getHelp": "Dapatkan Bantuan Sekarang",
     "placeholder": "Ceritakan apa yang ada di pikiran Anda..."
+  },
+  "dailyLimit": {
+    "title": "Balasan Thera hari ini sudah habis",
+    "body": "Akan tersedia lagi besok. Kotak Alat, Momen, dan Perpustakaan tetap ada untuk Anda."
   }
 }

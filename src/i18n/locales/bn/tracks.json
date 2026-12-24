@@ -67,7 +67,19 @@
     "weekCourseTitle": "আটকে থাকা থেকে বেরোনোর এক সপ্তাহ",
     "weekCourseDescription": "সাত দিন ধরে প্রতিদিন একটি প্রশ্ন ও একটি বাস্তব পদক্ষেপ। নিজের গতিতে এগোন।",
     "searching": "খোঁজা হচ্ছে…",
-    "startHereReads": "শুরু করার মতো লেখা"
+    "startHereReads": "শুরু করার মতো লেখা",
+    "nextCourse": "কোর্স",
+    "nextExercises": "অনুশীলনী",
+    "nextExercisesTitle": "এর জন্য অনুশীলনী",
+    "nextPractice": "দৈনিক অনুশীলন",
+    "nextPracticeTitle": "প্রতিদিন করার একটি ছোট অনুশীলন",
+    "takeItFurther": "আরও এগিয়ে যান",
+    "takeItFurtherLead": "পড়া সাহায্য করে। কাজে লাগানো আরও বেশি সাহায্য করে।",
+    "pickTopic": "একটি বিষয় বেছে নিন",
+    "whereToStart": "কোথা থেকে শুরু করবেন",
+    "whereToStartBody": "একটি পড়ুন, তারপর শেষে যা প্রস্তাব করা হয়েছে তা চেষ্টা করুন। প্রতিটি কয়েক মিনিটের।",
+    "minShort": "{{count}} মিনিট",
+    "seeAllArea": "{{area}} সম্পর্কে সবকিছু"
   },
   "list": {
     "recommended": "আপনার জন্য প্রস্তাবিত",

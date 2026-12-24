@@ -629,7 +629,10 @@
     "keptToast": "Magpapatuloy ang Thera Plus",
     "failed": "Hindi gumana. Pakisubukang muli.",
     "loadFailed": "Hindi ma-load ang plano mo.",
-    "retry": "Subukang muli"
+    "retry": "Subukang muli",
+    "none": "Wala kang subscription. Kasama na ang lahat sa Theralink.",
+    "subscription": "Subscription",
+    "manage": "Pamahalaan o kanselahin"
   },
   "profileOverview": {
     "you": "Ikaw",

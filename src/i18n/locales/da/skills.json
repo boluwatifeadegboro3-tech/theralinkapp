@@ -42,7 +42,9 @@
     "introHint": "Læs vejledningen nedenfor, og tryk på begynd, når du er klar. Der er ingen grund til at skynde sig. Gå i dit eget tempo.",
     "timerHint": "Timeren er kun til at følge tiden. Tag den tid, du har brug for. Sæt på pause når som helst.",
     "hearAgain": "Hør vejledningen igen",
-    "doItAgain": "Gør det igen"
+    "doItAgain": "Gør det igen",
+    "kicker": "Daglig øvelse · cirka {{count}} min",
+    "startGuided": "Start, et trin ad gangen"
   },
   "confidence": {
     "title": "Hvor sikker føler du dig?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} af {{total}}",
     "minutes": "{{count}} min.",
     "learned": "Lært",
-    "practiseToday": "Øv i dag"
+    "practiseToday": "Øv i dag",
+    "practisedSome": "Øvet før",
+    "pickTopic": "Vælg et emne",
+    "groupLead": "Korte øvelser at gentage. De bliver lettere hver gang.",
+    "howToUse": "Sådan bruger du det",
+    "howToUseBody": "Vælg én og lav den én gang om dagen i en uge. Efter fem gange føles den som regel naturlig."
   },
   "toasts": {
     "practiceLoggedTitle": "Øvelse logget!",

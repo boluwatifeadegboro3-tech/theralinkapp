@@ -34,7 +34,8 @@
     "timeoutDesc": "Sin respuesta aún. Por favor intenta de nuevo.",
     "retryHint": "Ese mensaje no se envió. Por favor intenta de nuevo.",
     "connectionIssue": "Problema de conexión",
-    "deleteError": "Error al eliminar la conversación"
+    "deleteError": "Error al eliminar la conversación",
+    "upgradePlus": "Tus respuestas de Thera vuelven mañana."
   },
   "suggestions": {
     "title": "Temas Sugeridos",
@@ -348,5 +349,9 @@
     "urgentDescription": "Si estás en crisis o no te sientes a salvo, busca ayuda inmediata.",
     "getHelp": "Obtener ayuda ahora",
     "placeholder": "Cuenta lo que tienes en mente..."
+  },
+  "dailyLimit": {
+    "title": "Has llegado al límite de respuestas de Thera por hoy",
+    "body": "Vuelven mañana. Tu Caja de herramientas, Momentos y Biblioteca siguen aquí para ti."
   }
 }

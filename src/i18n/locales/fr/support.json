@@ -34,7 +34,8 @@
     "timeoutDesc": "Pas encore de réponse. Veuillez réessayer.",
     "retryHint": "Ce message n'est pas passé. Veuillez réessayer.",
     "connectionIssue": "Problème de connexion",
-    "deleteError": "Erreur lors de la suppression de la conversation"
+    "deleteError": "Erreur lors de la suppression de la conversation",
+    "upgradePlus": "Vos réponses de Thera reviennent demain."
   },
   "suggestions": {
     "title": "Sujets Suggérés",
@@ -348,5 +349,9 @@
     "urgentDescription": "Si tu es en crise ou si tu ne te sens pas en sécurité, demande une aide immédiate.",
     "getHelp": "Obtenir de l'aide maintenant",
     "placeholder": "Dis ce que tu as en tête..."
+  },
+  "dailyLimit": {
+    "title": "Vous avez atteint les réponses de Thera pour aujourd'hui",
+    "body": "Elles reviennent demain. Votre Boîte à outils, vos Moments et la Bibliothèque restent là pour vous."
   }
 }

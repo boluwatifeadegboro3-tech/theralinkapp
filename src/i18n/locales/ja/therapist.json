@@ -523,7 +523,9 @@
       "nextShort": "次へ",
       "planShort": "プラン",
       "payments": "支払い",
-      "payShort": "支払う"
+      "payShort": "支払う",
+      "brief": "セッション前",
+      "briefShort": "概要"
     },
     "goals": {
       "title": "治療目標",
@@ -2296,7 +2298,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "ビデオセッション用のミーティングリンクを生成します。",
     "connected": "接続済み",
-    "loadingConnectionStatus": "接続状況を読み込んでいます…"
+    "loadingConnectionStatus": "接続状況を読み込んでいます…",
+    "videoTitle": "ビデオ通話",
+    "videoBody": "組み込み済み。各セッションには専用の非公開ルームがあり、セッションから開けます。接続は不要です。"
   },
   "therapistNotificationPreferencesCard": {
     "title": "通知設定",
@@ -2326,7 +2330,13 @@
         "label": "新しいクライアントメッセージ",
         "desc": "アクティブなクライアントからメッセージが届いたときにメールで通知します。"
       }
-    }
+    },
+    "pushFailedTitle": "プッシュ通知がオフです",
+    "pushBlocked": "ブラウザーの設定でTheralinkの通知がブロックされています。そこで許可してから、もう一度お試しください。",
+    "pushFailed": "ブラウザーが許可しませんでした。もう一度お試しください。",
+    "pushDevice": "この端末でプッシュ通知",
+    "pushUnsupported": "このブラウザーはプッシュ通知を表示できません。iPhoneでは先にTheralinkをホーム画面に追加してください。",
+    "pushDeviceDesc": "使う端末ごとにオンにしてください。下のスイッチで届く内容を選べます。"
   },
   "console": {
     "welcomeBack": "おかえりなさい",
@@ -3291,7 +3301,23 @@
     "toastSelectDateDescription": "セッションの日付を選択してください",
     "toastInvalidTimeTitle": "無効な時間",
     "toastInvalidTimeDescription": "未来の日付と時間を選択してください",
-    "toastScheduleFailedDescription": "ビデオセッションの予約に失敗しました"
+    "toastScheduleFailedDescription": "ビデオセッションの予約に失敗しました",
+    "bookTitle": "セッションを予約",
+    "withVideo": "{{name}}さんと · ビデオ通話",
+    "dayLabel": "日付",
+    "timeLabel": "時間",
+    "otherTime": "別の時間",
+    "lengthLabel": "長さ",
+    "minutes": "分",
+    "customLength": "{{n}}分",
+    "noteFor": "{{name}}さんへのメモ",
+    "optional": "任意",
+    "notePlaceholder": "事前に用意すること・考えておくこと",
+    "paySummary": "{{name}}さんが確定のため{{fee}}の料金を支払います。ビデオのリンクはお二人のセッションに表示されます。",
+    "bookSummary": "ビデオのリンクはお二人のセッションに表示されます。アプリは不要です。",
+    "sendTo": "{{name}}さんに送る",
+    "bookBtn": "セッションを予約",
+    "chooseDay": "日付を選ぶ"
   },
   "taskManager": {
     "title": "タスク",
@@ -3656,5 +3682,22 @@
     "secret": "このリンクを知っている人は誰でもあなたのセッションの時間を見ることができるため、ほかの人に教えないでください。誤って共有してしまった場合は、リンクを取り替えてください。",
     "replace": "リンクを取り替える",
     "turnOff": "オフにする"
+  },
+  "guideBrief": {
+    "checkInsFailed": "チェックインを読み込めませんでした。後でもう一度お試しください。",
+    "noCheckIns": "ここ数週間、共有されたチェックインはありません。",
+    "noWords": "メモなしのチェックイン",
+    "sharingPending": "{{name}}さんはまだ共有する内容を選んでいないため、手がかりが少ない状態です。",
+    "since": "前回のセッション以降",
+    "nothingSince": "前回会ってから共有されたものはありません。",
+    "points": "話し合うポイント",
+    "youCouldAsk": "質問の例",
+    "fromLast": "前回のセッションから",
+    "helped": "今週役立ったこと",
+    "checkIns": "チェックイン",
+    "checkInsHint": "開くと会話全体を読めます。",
+    "changed": "変化したこと",
+    "recordOnly": "{{name}}さんが共有を選んだ内容とあなたのメモから直接まとめました。",
+    "footer": "{{name}}さんが共有を選んだ内容とあなたのメモからTheraがまとめました。ご自身の判断で確認してください。"
   }
 }

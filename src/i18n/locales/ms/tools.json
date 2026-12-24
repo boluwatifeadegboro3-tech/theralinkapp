@@ -844,7 +844,11 @@
       "course": "Kursus"
     },
     "backTo": "Kembali ke {{section}}",
-    "unsavedWhat": "apa yang anda tulis dalam latihan ini"
+    "unsavedWhat": "apa yang anda tulis dalam latihan ini",
+    "pickTopic": "Pilih topik",
+    "howToUse": "Cara guna",
+    "howToUseBody": "Mula dengan yang paling pendek. Jika membantu, simpan. Jika tidak, cuba yang seterusnya.",
+    "seeAllInTopic": "Lihat semua {{count}} dalam topik ini"
   },
   "habitTracker": {
     "title": "Penjejak Tabiat",

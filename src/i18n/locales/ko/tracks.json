@@ -154,7 +154,19 @@
     "weekCourseTitle": "막막함에서 벗어나는 일주일",
     "weekCourseDescription": "7일 동안 하루에 질문 하나와 실천 단계 하나. 자신의 속도로 하세요.",
     "searching": "검색 중…",
-    "startHereReads": "처음 읽기 좋은 글"
+    "startHereReads": "처음 읽기 좋은 글",
+    "nextCourse": "코스",
+    "nextExercises": "연습",
+    "nextExercisesTitle": "이것을 위한 연습",
+    "nextPractice": "매일 연습",
+    "nextPracticeTitle": "매일 반복할 짧은 연습",
+    "takeItFurther": "더 나아가기",
+    "takeItFurtherLead": "읽는 것도 도움이 돼요. 실천하면 더 도움이 돼요.",
+    "pickTopic": "주제 선택",
+    "whereToStart": "어디서 시작할까요",
+    "whereToStartBody": "하나를 읽고 마지막에 제안하는 것을 해 보세요. 하나에 몇 분이면 돼요.",
+    "minShort": "{{count}}분",
+    "seeAllArea": "{{area}} 전체 보기"
   },
   "bookmarkButton": {
     "removedToast": "즐겨찾기에서 제거되었습니다",

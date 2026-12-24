@@ -399,7 +399,9 @@
       "nextShort": "التالي",
       "planShort": "الخطة",
       "payments": "المدفوعات",
-      "payShort": "الدفع"
+      "payShort": "الدفع",
+      "brief": "قبل الجلسة",
+      "briefShort": "ملخّص"
     },
     "goals": {
       "title": "أهداف العلاج",
@@ -2332,7 +2334,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "إنشاء روابط اجتماعات للجلسات المرئية.",
     "connected": "متصل",
-    "loadingConnectionStatus": "جارٍ تحميل حالة الاتصال…"
+    "loadingConnectionStatus": "جارٍ تحميل حالة الاتصال…",
+    "videoTitle": "مكالمات الفيديو",
+    "videoBody": "مدمجة. لكل جلسة غرفتها الخاصة التي تُفتح من الجلسة. لا شيء يحتاج إلى ربط."
   },
   "therapistNotificationPreferencesCard": {
     "title": "تفضيلات الإشعارات",
@@ -2362,7 +2366,13 @@
         "label": "رسائل عملاء جدد",
         "desc": "راسلني عندما يرسل عميل نشط رسالة."
       }
-    }
+    },
+    "pushFailedTitle": "الإشعارات الفورية غير مفعّلة",
+    "pushBlocked": "إشعارات Theralink محظورة في إعدادات المتصفح. اسمح بها هناك ثم حاول مجددًا.",
+    "pushFailed": "لم يسمح المتصفح بذلك. حاول مجددًا.",
+    "pushDevice": "الإشعارات الفورية على هذا الجهاز",
+    "pushUnsupported": "لا يستطيع هذا المتصفح عرض الإشعارات الفورية. على iPhone أضف Theralink إلى الشاشة الرئيسية أولًا.",
+    "pushDeviceDesc": "فعّلها على كل هاتف أو حاسوب تستخدمه. تختار المفاتيح أدناه ما يصلك."
   },
   "console": {
     "welcomeBack": "مرحباً بعودتك",
@@ -3327,7 +3337,23 @@
     "toastSelectDateDescription": "يرجى اختيار تاريخ للجلسة",
     "toastInvalidTimeTitle": "وقت غير صالح",
     "toastInvalidTimeDescription": "يرجى اختيار تاريخ ووقت مستقبليين",
-    "toastScheduleFailedDescription": "فشل في جدولة جلسة الفيديو"
+    "toastScheduleFailedDescription": "فشل في جدولة جلسة الفيديو",
+    "bookTitle": "احجز جلسة",
+    "withVideo": "مع {{name}} · مكالمة فيديو",
+    "dayLabel": "اليوم",
+    "timeLabel": "الوقت",
+    "otherTime": "وقت آخر",
+    "lengthLabel": "المدة",
+    "minutes": "دقيقة",
+    "customLength": "{{n}} دقيقة",
+    "noteFor": "ملاحظة إلى {{name}}",
+    "optional": "اختياري",
+    "notePlaceholder": "شيء يُحضَر أو يُفكَّر فيه مسبقًا",
+    "paySummary": "يدفع {{name}} رسومك البالغة {{fee}} للتأكيد. يظهر رابط الفيديو في جلسات كليكما.",
+    "bookSummary": "يظهر رابط الفيديو في جلسات كليكما. لا حاجة إلى تطبيق.",
+    "sendTo": "أرسل إلى {{name}}",
+    "bookBtn": "احجز الجلسة",
+    "chooseDay": "اختر يومًا"
   },
   "taskManager": {
     "title": "المهام",
@@ -3708,5 +3734,22 @@
     "secret": "يمكن لأي شخص لديه هذا الرابط رؤية أوقات جلساتك، لذا احتفظ به لنفسك. إذا تمت مشاركته بالخطأ، فاستبدله.",
     "replace": "استبدال الرابط",
     "turnOff": "إيقاف"
+  },
+  "guideBrief": {
+    "checkInsFailed": "تعذّر تحميل تسجيلاتهم. حاول مرة أخرى لاحقًا.",
+    "noCheckIns": "لم تتم مشاركة أي تسجيل في الأسابيع الأخيرة.",
+    "noWords": "تسجيل بلا ملاحظة",
+    "sharingPending": "لم يختر {{name}} بعد ما يشاركه معك، لذا المعلومات قليلة.",
+    "since": "منذ الجلسة الأخيرة",
+    "nothingSince": "لم تتم مشاركة شيء منذ لقائكما الأخير.",
+    "points": "نقاط للحديث",
+    "youCouldAsk": "يمكنك أن تسأل",
+    "fromLast": "من الجلسة الأخيرة",
+    "helped": "ما الذي ساعد هذا الأسبوع",
+    "checkIns": "تسجيلاتهم",
+    "checkInsHint": "افتح أيًّا منها لقراءة المحادثة كاملة.",
+    "changed": "ما الذي تغيّر",
+    "recordOnly": "مكتوب مباشرة مما اختار {{name}} مشاركته ومن ملاحظاتك.",
+    "footer": "أعدّته Thera مما اختار {{name}} مشاركته ومن ملاحظاتك. راجعه بحكمك الخاص."
   }
 }

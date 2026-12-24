@@ -759,7 +759,9 @@
       "nextShort": "Berikutnya",
       "planShort": "Rencana",
       "payments": "Pembayaran",
-      "payShort": "Bayar"
+      "payShort": "Bayar",
+      "brief": "Sebelum sesi",
+      "briefShort": "Ringkasan"
     },
     "goals": {
       "title": "Tujuan Pengobatan",
@@ -2296,7 +2298,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Buat tautan pertemuan untuk sesi video.",
     "connected": "Connected",
-    "loadingConnectionStatus": "Memuat status koneksi…"
+    "loadingConnectionStatus": "Memuat status koneksi…",
+    "videoTitle": "Panggilan video",
+    "videoBody": "Bawaan. Setiap sesi punya ruang pribadi sendiri, dibuka dari sesi. Tidak ada yang perlu dihubungkan."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Preferensi notifikasi",
@@ -2326,7 +2330,13 @@
         "label": "Pesan klien baru",
         "desc": "Kirim email kepada saya saat klien aktif mengirim pesan."
       }
-    }
+    },
+    "pushFailedTitle": "Notifikasi push belum aktif",
+    "pushBlocked": "Notifikasi Theralink diblokir di pengaturan browser. Izinkan di sana, lalu coba lagi.",
+    "pushFailed": "Browser Anda tidak mengizinkannya. Coba lagi.",
+    "pushDevice": "Push di perangkat ini",
+    "pushUnsupported": "Browser ini tidak dapat menampilkan notifikasi push. Di iPhone, tambahkan Theralink ke Layar Utama terlebih dahulu.",
+    "pushDeviceDesc": "Aktifkan di setiap ponsel atau komputer yang Anda gunakan. Sakelar di bawah memilih apa yang masuk."
   },
   "console": {
     "welcomeBack": "Selamat datang kembali",
@@ -3291,7 +3301,23 @@
     "toastSelectDateDescription": "Silakan pilih tanggal untuk sesi ini",
     "toastInvalidTimeTitle": "Waktu tidak valid",
     "toastInvalidTimeDescription": "Silakan pilih tanggal dan waktu di masa depan",
-    "toastScheduleFailedDescription": "Gagal menjadwalkan sesi video"
+    "toastScheduleFailedDescription": "Gagal menjadwalkan sesi video",
+    "bookTitle": "Pesan sesi",
+    "withVideo": "dengan {{name}} · panggilan video",
+    "dayLabel": "Hari",
+    "timeLabel": "Waktu",
+    "otherTime": "Waktu lain",
+    "lengthLabel": "Durasi",
+    "minutes": "menit",
+    "customLength": "{{n}} menit",
+    "noteFor": "Catatan untuk {{name}}",
+    "optional": "opsional",
+    "notePlaceholder": "Sesuatu untuk dibawa atau dipikirkan sebelumnya",
+    "paySummary": "{{name}} membayar tarif Anda sebesar {{fee}} untuk konfirmasi. Tautan video muncul di sesi Anda berdua.",
+    "bookSummary": "Tautan video muncul di sesi Anda berdua. Tidak perlu aplikasi.",
+    "sendTo": "Kirim ke {{name}}",
+    "bookBtn": "Pesan sesi",
+    "chooseDay": "Pilih hari"
   },
   "taskManager": {
     "title": "Tugas",
@@ -3656,5 +3682,22 @@
     "secret": "Siapa pun yang memiliki tautan ini bisa melihat waktu sesi Anda, jadi simpan untuk diri sendiri. Kalau tidak sengaja terbagikan, ganti tautannya.",
     "replace": "Ganti tautan",
     "turnOff": "Matikan"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Tidak dapat memuat check-in mereka. Coba lagi nanti.",
+    "noCheckIns": "Tidak ada check-in yang dibagikan dalam beberapa minggu terakhir.",
+    "noWords": "Check-in tanpa catatan",
+    "sharingPending": "{{name}} belum memilih apa yang dibagikan kepada Anda, jadi hanya ada sedikit bahan.",
+    "since": "Sejak sesi terakhir",
+    "nothingSince": "Tidak ada yang dibagikan sejak pertemuan terakhir.",
+    "points": "Hal untuk dibicarakan",
+    "youCouldAsk": "Anda bisa bertanya",
+    "fromLast": "Dari sesi terakhir",
+    "helped": "Yang membantu minggu ini",
+    "checkIns": "Check-in mereka",
+    "checkInsHint": "Buka salah satunya untuk membaca seluruh percakapan.",
+    "changed": "Yang berubah",
+    "recordOnly": "Ditulis langsung dari apa yang dipilih {{name}} untuk dibagikan dan catatan Anda.",
+    "footer": "Disusun oleh Thera dari apa yang dipilih {{name}} untuk dibagikan dan catatan Anda. Periksa dengan penilaian Anda sendiri."
   }
 }

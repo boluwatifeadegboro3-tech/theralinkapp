@@ -636,7 +636,10 @@
     "keptToast": "Thera Plus läuft weiter",
     "failed": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
     "loadFailed": "Ihr Tarif konnte nicht geladen werden.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "none": "Sie haben kein Abo. Alles in Theralink ist inklusive.",
+    "subscription": "Abo",
+    "manage": "Verwalten oder kündigen"
   },
   "profileOverview": {
     "you": "Du",

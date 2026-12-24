@@ -844,7 +844,11 @@
       "course": "コース"
     },
     "backTo": "{{section}}に戻る",
-    "unsavedWhat": "このエクササイズで書いた内容"
+    "unsavedWhat": "このエクササイズで書いた内容",
+    "pickTopic": "トピックを選ぶ",
+    "howToUse": "使い方",
+    "howToUseBody": "まずは一番短いものから。役立ったら保存し、合わなければ次を試しましょう。",
+    "seeAllInTopic": "このトピックの{{count}}件をすべて見る"
   },
   "habitTracker": {
     "title": "習慣トラッカー",

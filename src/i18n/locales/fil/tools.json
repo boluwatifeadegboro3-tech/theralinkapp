@@ -844,7 +844,11 @@
       "course": "Kurso"
     },
     "backTo": "Bumalik sa {{section}}",
-    "unsavedWhat": "ang isinulat mo sa ehersisyong ito"
+    "unsavedWhat": "ang isinulat mo sa ehersisyong ito",
+    "pickTopic": "Pumili ng paksa",
+    "howToUse": "Paano gamitin",
+    "howToUseBody": "Magsimula sa pinakamaikli. Kung nakatulong, i-save. Kung hindi, subukan ang susunod.",
+    "seeAllInTopic": "Tingnan lahat ng {{count}} sa paksang ito"
   },
   "habitTracker": {
     "title": "Habit Tracker",

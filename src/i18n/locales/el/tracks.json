@@ -67,7 +67,19 @@
     "weekCourseTitle": "Μια εβδομάδα για να ξεκολλήσετε",
     "weekCourseDescription": "Μία ερώτηση και ένα πρακτικό βήμα την ημέρα, για επτά ημέρες. Προχωρήστε με τον δικό σας ρυθμό.",
     "searching": "Αναζήτηση…",
-    "startHereReads": "Αναγνώσματα για αρχή"
+    "startHereReads": "Αναγνώσματα για αρχή",
+    "nextCourse": "Πρόγραμμα",
+    "nextExercises": "Ασκήσεις",
+    "nextExercisesTitle": "Ασκήσεις για αυτό",
+    "nextPractice": "Καθημερινή εξάσκηση",
+    "nextPracticeTitle": "Μια σύντομη εξάσκηση για κάθε μέρα",
+    "takeItFurther": "Προχωρήστε παραπέρα",
+    "takeItFurtherLead": "Το διάβασμα βοηθά. Η εφαρμογή του βοηθά περισσότερο.",
+    "pickTopic": "Επιλέξτε θέμα",
+    "whereToStart": "Από πού να ξεκινήσετε",
+    "whereToStartBody": "Διαβάστε ένα και μετά δοκιμάστε ό,τι προτείνει στο τέλος. Το καθένα παίρνει λίγα λεπτά.",
+    "minShort": "{{count}} λεπ.",
+    "seeAllArea": "Όλα για {{area}}"
   },
   "list": {
     "recommended": "Προτείνονται για εσάς",

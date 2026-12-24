@@ -784,7 +784,9 @@
       "nextShort": "Nästa",
       "planShort": "Plan",
       "payments": "Betalningar",
-      "payShort": "Betala"
+      "payShort": "Betala",
+      "brief": "Före sessionen",
+      "briefShort": "Översikt"
     },
     "goals": {
       "title": "Behandlingsmål",
@@ -2281,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Generera möteslänkar för videosessioner.",
     "connected": "Ansluten",
-    "loadingConnectionStatus": "Läser in anslutningsstatus…"
+    "loadingConnectionStatus": "Läser in anslutningsstatus…",
+    "videoTitle": "Videosamtal",
+    "videoBody": "Inbyggt. Varje session har ett eget privat rum som öppnas från sessionen. Inget att ansluta."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Aviseringspreferenser",
@@ -2311,7 +2315,13 @@
         "label": "Nya klientmeddelanden",
         "desc": "Mejla mig när en aktiv klient skickar ett meddelande."
       }
-    }
+    },
+    "pushFailedTitle": "Push är inte på",
+    "pushBlocked": "Aviseringar från Theralink är blockerade i webbläsarens inställningar. Tillåt dem där och försök igen.",
+    "pushFailed": "Webbläsaren tillät det inte. Försök igen.",
+    "pushDevice": "Push på den här enheten",
+    "pushUnsupported": "Den här webbläsaren kan inte visa pushaviseringar. På iPhone lägger du först till Theralink på hemskärmen.",
+    "pushDeviceDesc": "Slå på det för varje telefon eller dator du använder. Reglagen nedan väljer vad som kommer fram."
   },
   "console": {
     "welcomeBack": "Välkommen tillbaka",
@@ -3276,7 +3286,23 @@
     "toastSelectDateDescription": "Välj ett datum för sessionen",
     "toastInvalidTimeTitle": "Ogiltig tid",
     "toastInvalidTimeDescription": "Välj ett framtida datum och tid",
-    "toastScheduleFailedDescription": "Det gick inte att schemalägga videosessionen"
+    "toastScheduleFailedDescription": "Det gick inte att schemalägga videosessionen",
+    "bookTitle": "Boka en session",
+    "withVideo": "med {{name}} · videosamtal",
+    "dayLabel": "Dag",
+    "timeLabel": "Tid",
+    "otherTime": "En annan tid",
+    "lengthLabel": "Längd",
+    "minutes": "minuter",
+    "customLength": "{{n}} minuter",
+    "noteFor": "Anteckning till {{name}}",
+    "optional": "valfritt",
+    "notePlaceholder": "Något att ta med eller fundera på innan",
+    "paySummary": "{{name}} betalar ditt arvode på {{fee}} för att bekräfta. Videolänken visas under sessioner hos er båda.",
+    "bookSummary": "Videolänken visas under sessioner hos er båda. Ingen app behövs.",
+    "sendTo": "Skicka till {{name}}",
+    "bookBtn": "Boka session",
+    "chooseDay": "Välj en dag"
   },
   "taskManager": {
     "title": "Uppgifter",
@@ -3641,5 +3667,22 @@
     "secret": "Alla som har den här länken kan se dina sessionstider, så håll den för dig själv. Om den delas av misstag, byt ut den.",
     "replace": "Byt ut länken",
     "turnOff": "Stäng av"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Vi kunde inte hämta deras incheckningar. Försök igen senare.",
+    "noCheckIns": "Inga incheckningar delade de senaste veckorna.",
+    "noWords": "Incheckning utan anteckning",
+    "sharingPending": "{{name}} har inte valt vad som delas med dig än, så det finns lite att gå på.",
+    "since": "Sedan förra sessionen",
+    "nothingSince": "Inget delat sedan ni sågs senast.",
+    "points": "Saker att prata om",
+    "youCouldAsk": "Du kan fråga",
+    "fromLast": "Från förra sessionen",
+    "helped": "Vad som hjälpte den här veckan",
+    "checkIns": "Deras incheckningar",
+    "checkInsHint": "Öppna en för att läsa hela samtalet.",
+    "changed": "Vad som har förändrats",
+    "recordOnly": "Skrivet direkt utifrån det {{name}} valde att dela och dina anteckningar.",
+    "footer": "Sammanställt av Thera utifrån det {{name}} valde att dela och dina anteckningar. Pröva det mot ditt eget omdöme."
   }
 }

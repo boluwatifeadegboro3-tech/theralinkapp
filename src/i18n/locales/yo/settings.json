@@ -629,7 +629,10 @@
     "cancelledToast": "Thera Plus yóò parí ní {{date}}",
     "keptToast": "Thera Plus yóò máa bá a lọ",
     "failed": "Èyí kò ṣiṣẹ́. Jọ̀wọ́ gbìyànjú padà.",
-    "loadFailed": "Ètò rẹ kò lè ṣí."
+    "loadFailed": "Ètò rẹ kò lè ṣí.",
+    "none": "O kò ní ìforúkọsílẹ̀ kankan. Gbogbo nǹkan inú Theralink wà nínú rẹ̀.",
+    "subscription": "Ìforúkọsílẹ̀",
+    "manage": "Ṣàkóso tàbí fagilé"
   },
   "profileOverview": {
     "you": "Ìwọ",

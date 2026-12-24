@@ -154,7 +154,19 @@
     "weekCourseTitle": "Tydzień, by ruszyć z miejsca",
     "weekCourseDescription": "Jedno pytanie i jeden praktyczny krok dziennie przez siedem dni. We własnym tempie.",
     "searching": "Szukanie…",
-    "startHereReads": "Teksty na początek"
+    "startHereReads": "Teksty na początek",
+    "nextCourse": "Kurs",
+    "nextExercises": "Ćwiczenia",
+    "nextExercisesTitle": "Ćwiczenia do tego",
+    "nextPractice": "Codzienna praktyka",
+    "nextPracticeTitle": "Krótka praktyka do powtarzania codziennie",
+    "takeItFurther": "Idź dalej",
+    "takeItFurtherLead": "Czytanie pomaga. Zrobienie czegoś z tym pomaga bardziej.",
+    "pickTopic": "Wybierz temat",
+    "whereToStart": "Od czego zacząć",
+    "whereToStartBody": "Przeczytaj jeden tekst, a potem wypróbuj to, co proponuje na końcu. Każdy zajmuje kilka minut.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Wszystko o: {{area}}"
   },
   "bookmarkButton": {
     "removedToast": "Usunięto z ulubionych",

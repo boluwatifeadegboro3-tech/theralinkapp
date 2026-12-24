@@ -67,7 +67,19 @@
     "weekCourseTitle": "หนึ่งสัปดาห์เพื่อก้าวออกจากจุดที่ติดอยู่",
     "weekCourseDescription": "หนึ่งคำถามและหนึ่งขั้นตอนที่ทำได้จริงในแต่ละวัน เป็นเวลาเจ็ดวัน ทำตามจังหวะของคุณเอง",
     "searching": "กำลังค้นหา…",
-    "startHereReads": "บทอ่านสำหรับเริ่มต้น"
+    "startHereReads": "บทอ่านสำหรับเริ่มต้น",
+    "nextCourse": "คอร์ส",
+    "nextExercises": "แบบฝึก",
+    "nextExercisesTitle": "แบบฝึกสำหรับเรื่องนี้",
+    "nextPractice": "ฝึกประจำวัน",
+    "nextPracticeTitle": "แบบฝึกสั้น ๆ ไว้ทำซ้ำทุกวัน",
+    "takeItFurther": "ไปต่อ",
+    "takeItFurtherLead": "การอ่านช่วยได้ การลงมือทำช่วยได้มากกว่า",
+    "pickTopic": "เลือกหัวข้อ",
+    "whereToStart": "เริ่มตรงไหนดี",
+    "whereToStartBody": "อ่านหนึ่งเรื่อง แล้วลองสิ่งที่แนะนำไว้ตอนท้าย แต่ละเรื่องใช้เวลาไม่กี่นาที",
+    "minShort": "{{count}} นาที",
+    "seeAllArea": "ทั้งหมดเกี่ยวกับ {{area}}"
   },
   "list": {
     "recommended": "แนะนำสำหรับคุณ",
