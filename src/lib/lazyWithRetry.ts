@@ -1,11 +1,12 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
-import { isAllEnglishLoaded, loadAllEnglish } from '@/i18n';
+import { isAllEnglishLoaded, loadAllEnglish, loadAllOfLanguage } from '@/i18n';
 import { recoverStalePage } from './recoverStalePage';
 
 // Slow mobile connections can take well over 8s to fetch and parse a page
 // file. Each attempt gets a generous window, and a stalled attempt is retried
 // quietly (a fresh request often succeeds where a hung one never settles).
 const ATTEMPT_TIMEOUTS_MS = [15000, 20000, 30000];
+const LANGUAGE_WAIT_MS = 5000;
 const RETRY_DELAYS_MS = [400, 1200];
 
 const wait = (delay: number) => new Promise<void>((resolve) => {
@@ -47,8 +48,10 @@ export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
   { firstScreenTextOnly = false }: { firstScreenTextOnly?: boolean } = {},
 ): LazyExoticComponent<T> {
   const load = async () => {
-    if (firstScreenTextOnly || isAllEnglishLoaded()) return importer();
-    const [module] = await Promise.all([importer(), loadAllEnglish()]);
+    if (firstScreenTextOnly) return importer();
+    // Other languages are waited for only briefly: English is always there to show.
+    const language = Promise.race([loadAllOfLanguage(), wait(LANGUAGE_WAIT_MS)]);
+    const [module] = await Promise.all([importer(), isAllEnglishLoaded() ? undefined : loadAllEnglish(), language]);
     return module;
   };
   return lazy(async () => {

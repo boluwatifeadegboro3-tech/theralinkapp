@@ -39,7 +39,7 @@
   "profile": {
     "title": "Profaịlụ Gị",
     "description": "Jikwaa akaụntụ gị na mmasị gị.",
-    "email": "Email",
+    "email": "Ozi-e",
     "nickname": "Aha Nkenke",
     "nicknameLabel": "Aha Nkenke (nke ọ bụla)",
     "nicknamePlaceholder": "Kedu ka anyị ga-esi kele gị?",
@@ -48,7 +48,7 @@
     "stats": {
       "checkIns": "Nnyocha",
       "modules": "Ngalaba",
-      "circles": "Circles"
+      "circles": "Okirikiri"
     }
   },
   "profilePage": {
@@ -354,7 +354,7 @@
     "allFieldsRequired": "Achọrọ ebe niile tupu ọ malite. Mgbanwe na-echekwa ma bipụtagharịa ozugbo.",
     "displayNameLabel": "Aha a na-egosi ọha",
     "photoLabel": "Foto",
-    "modalityLabel": "Modality",
+    "modalityLabel": "Ụzọ ọgwụgwọ",
     "modalityPlaceholder": "dịka Integrative",
     "regionLabel": "Mpaghara ma ọ bụ obodo (UK)",
     "regionPlaceholder": "dịka London, Manchester",
@@ -376,27 +376,27 @@
     "deleteProfileHint": "Na-ewepụ gị na Chọta Onye nduzi ma hichapụ nkọwa ndepụta ọha gị. Akaụntụ gị ka dị.",
     "confirmDeleteProfile": "Hichapụ profaịlụ ọha gị?\n\nNke a na-ewepụ gị na Chọta Onye nduzi ma hichapụ nkọwa ndepụta ọha gị (foto, nkọwa, mpaghara ilekwasị anya, wdg). Akaụntụ gị na data nzuzo gị adịghị emetụta ya. Ị nwere ike imegharị ndepụta gị mgbe ọ bụla.",
     "modalitySuggestions": [
-      "Integrative",
+      "Nke na-ejikọta ụzọ dị iche iche",
       "CBT",
-      "Psychodynamic",
-      "Person-centred",
-      "Humanistic",
+      "Nke na-enyocha ihe dị n'ime uche",
+      "Nke tụkwasịrị onye ahụ uche",
+      "Nke lekwasịrị mmadụ anya",
       "EMDR",
       "Schema"
     ],
     "languageOptions": [
       "Bekee",
-      "Spanish",
-      "French",
-      "German",
-      "Italian",
-      "Portuguese",
-      "Polish",
-      "Arabic",
-      "Urdu",
-      "Hindi",
-      "Mandarin",
-      "Cantonese"
+      "Asụsụ Spanish",
+      "Asụsụ French",
+      "Asụsụ German",
+      "Asụsụ Italian",
+      "Asụsụ Portuguese",
+      "Asụsụ Polish",
+      "Asụsụ Arabik",
+      "Asụsụ Urdu",
+      "Asụsụ Hindi",
+      "Asụsụ Mandarin",
+      "Asụsụ Cantonese"
     ],
     "sessionFormats": {
       "in_person": "N'ahụ Onwe",
@@ -629,7 +629,10 @@
     "cancelledToast": "Thera Plus ga-agwụ na {{date}}",
     "keptToast": "Thera Plus ga-aga n'ihu",
     "failed": "Nke ahụ arụghị ọrụ. Biko nwaa ọzọ.",
-    "loadFailed": "Enweghị ike ibu atụmatụ gị."
+    "loadFailed": "Enweghị ike ibu atụmatụ gị.",
+    "none": "Ị nweghị ndebanye aha. Ihe niile dị na Theralink so na ya.",
+    "subscription": "Ndebanye aha",
+    "manage": "Jikwaa ma ọ bụ kagbuo"
   },
   "profileOverview": {
     "you": "Gị",

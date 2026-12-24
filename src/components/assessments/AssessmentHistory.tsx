@@ -16,6 +16,7 @@ import {
 } from '@/hooks/useClinicalAssessments';
 import { AssessmentResults } from './AssessmentResults';
 import { AssessmentTrendChart } from './AssessmentTrendChart';
+import { useSay } from '@/i18n/plain';
 
 interface AssessmentHistoryProps {
   assessments: ClinicalAssessment[];
@@ -23,6 +24,7 @@ interface AssessmentHistoryProps {
 }
 
 export function AssessmentHistory({ assessments, onSelectAssessment }: AssessmentHistoryProps) {
+  const say = useSay();
   const { t } = useTranslation('assessments');
   const [selectedType, setSelectedType] = useState<AssessmentType>('phq9');
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -55,15 +57,15 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="phq9" className="flex items-center gap-2">
             <Heart className="h-4 w-4" />
-            <span className="hidden sm:inline">PHQ-9</span>
+            <span className="hidden sm:inline">{say('PHQ-9')}</span>
           </TabsTrigger>
           <TabsTrigger value="gad7" className="flex items-center gap-2">
             <Brain className="h-4 w-4" />
-            <span className="hidden sm:inline">GAD-7</span>
+            <span className="hidden sm:inline">{say('GAD-7')}</span>
           </TabsTrigger>
           <TabsTrigger value="who5" className="flex items-center gap-2">
             <Smile className="h-4 w-4" />
-            <span className="hidden sm:inline">WHO-5</span>
+            <span className="hidden sm:inline">{say('WHO-5')}</span>
           </TabsTrigger>
         </TabsList>
 

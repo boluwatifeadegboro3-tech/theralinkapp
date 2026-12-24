@@ -14,6 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
 import { DashboardCardSkeleton } from '@/components/dashboard/DashboardCardSkeleton';
 import { format } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 // "HH:MM" (24h, as stored) -> locale-formatted clock time for display.
 function formatClockTime(hhmm: string): string {
@@ -50,6 +51,7 @@ export function MyTherapistCard({
    * every card inside it has nothing to show. */
   onVisibilityChange?: (visible: boolean) => void;
 } = {}) {
+  const say = useSay();
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -152,7 +154,7 @@ export function MyTherapistCard({
       // A full client list stops the connection and tells the therapist (at most once a day).
       const { data: full } = await supabase.rpc('report_client_limit_attempt' as never, { _connection_id: therapist.connectionId } as never);
       if (full) {
-        toast({ title: "You can't connect yet", description: "This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room.", variant: 'destructive' });
+        toast({ title: say("You can't connect yet"), description: say("This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room."), variant: 'destructive' });
         return;
       }
       const { error } = await supabase.rpc('respond_to_therapist_invite', {

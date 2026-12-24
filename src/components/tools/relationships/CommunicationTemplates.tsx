@@ -17,6 +17,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { useSay } from '@/i18n/plain';
 
 interface Template {
   id: string;
@@ -349,6 +350,7 @@ function TemplateCard({
   getCategoryStyle: (id: string) => string;
   getCategoryLabel: (id: string) => string;
 }) {
+  const say = useSay();
   return (
     <div
       className="p-3 rounded-lg border bg-card hover:bg-accent/50 transition-colors cursor-pointer group"
@@ -374,7 +376,7 @@ function TemplateCard({
             variant="ghost"
             size="icon"
             className="h-9 w-9"
-            aria-label={copiedId === template.id ? `Copied: ${template.title}` : `Copy script: ${template.title}`}
+            aria-label={copiedId === template.id ? say('Copied: {{title}}', { title: template.title }) : say('Copy script: {{title}}', { title: template.title })}
             onClick={(e) => {
               e.stopPropagation();
               onCopy(template.script, template.id);
@@ -390,7 +392,7 @@ function TemplateCard({
             variant="ghost"
             size="icon"
             className="h-9 w-9"
-            aria-label={`Edit script: ${template.title}`}
+            aria-label={say('Edit script: {{title}}', { title: template.title })}
             onClick={(e) => {
               e.stopPropagation();
               onSelect(template);

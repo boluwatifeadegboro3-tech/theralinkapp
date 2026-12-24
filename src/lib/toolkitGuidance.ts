@@ -2,8 +2,7 @@
  * Plain-language "Use it when…" lines for every Toolkit exercise (Quick
  * relief, keyed by tool id) and every Daily practice skill (keyed by skill
  * name), so people can tell what each one is for and pick the right one.
- * English only for now: callers show these only when the app is in English,
- * so other languages never get a half-translated card.
+ * Callers show them through `say`, so every language has them.
  */
 export const TOOL_WHEN_TO_USE: Record<string, string> = {
   // Thinking

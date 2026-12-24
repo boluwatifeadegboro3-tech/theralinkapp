@@ -636,7 +636,10 @@
     "keptToast": "Thera Plus가 계속 유지돼요",
     "failed": "처리되지 않았어요. 다시 시도해 주세요.",
     "loadFailed": "플랜을 불러오지 못했어요.",
-    "retry": "다시 시도"
+    "retry": "다시 시도",
+    "none": "구독이 없어요. Theralink의 모든 기능이 포함돼 있어요.",
+    "subscription": "구독",
+    "manage": "관리 또는 해지"
   },
   "profileOverview": {
     "you": "나",

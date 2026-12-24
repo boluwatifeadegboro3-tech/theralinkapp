@@ -55,7 +55,7 @@
     "orgTypeLabel": "Ụdị Otu",
     "selectTypePlaceholder": "Họrọ ụdị",
     "typeCompany": "Ụlọ Ọrụ",
-    "typeNhs": "NHS Trust",
+    "typeNhs": "Ụlọ ọrụ NHS (NHS Trust)",
     "typeUniversity": "Mahadum",
     "typeGovernment": "Gọọmentị",
     "typeNonprofit": "Enweghị Uru",
@@ -275,7 +275,7 @@
   "license": {
     "standard": "Izugbe",
     "premium": "Premium",
-    "enterprise": "Enterprise"
+    "enterprise": "Ụlọ ọrụ"
   },
   "orgAnalytics": {
     "moreDataNeeded": "A Chọrọ Data Ọzọ",
@@ -424,7 +424,7 @@
     "noMatch": "O nweghị onye dabara n'aha ahụ."
   },
   "enterprisePage": {
-    "enterpriseShort": "Enterprise",
+    "enterpriseShort": "Ụlọ ọrụ",
     "accountType": "Akaụntụ {{type}}",
     "licenseType": "Ikike {{type}}",
     "seatsUsed": "{{used}} / {{total}} oche ejiri (ewepụrụ onye nchịkwa)",

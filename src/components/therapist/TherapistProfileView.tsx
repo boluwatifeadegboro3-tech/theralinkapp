@@ -24,6 +24,7 @@ import type { TherapistView } from './TherapistSidebar';
 import { announceTherapistSetupSaved } from '@/lib/tourEvents';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { useSay } from '@/i18n/plain';
 
 const CLIENT_TYPES: { value: string; labelKey: string }[] = [
   { value: 'Adults', labelKey: 'therapistProfileView.clientTypes.adults' },
@@ -94,6 +95,7 @@ export function TherapistProfileView({
   onNavigate,
   initialSection,
 }: { activeClients?: Client[]; onNavigate?: (view: TherapistView) => void; initialSection?: string } = {}) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
@@ -448,7 +450,7 @@ export function TherapistProfileView({
           </div>
           <div className="space-y-1.5">
             <Label className="text-xs">{t('therapistProfileView.fields.therapyTypes')}</Label>
-            <Textarea rows={2} value={(profile.therapy_types || []).join('\n')} onChange={(e) => set('therapy_types', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={'Individual\nCouples\nFamily'} />
+            <Textarea rows={2} value={(profile.therapy_types || []).join('\n')} onChange={(e) => set('therapy_types', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={say('Individual Couples Family')} />
           </div>
           <div className="space-y-1.5 rounded-lg border border-border p-3">
             <Label className="text-xs">{t('therapistProfileView.fields.languages')}</Label>
@@ -514,7 +516,7 @@ export function TherapistProfileView({
               rows={3}
               value={(profile.accepted_client_countries || []).join('\n')}
               onChange={(e) => set('accepted_client_countries', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))}
-              placeholder={'United Kingdom\nIreland\nUnited States\nWorldwide online'}
+              placeholder={say('United Kingdom Ireland United States Worldwide online')}
             />
             <p className="text-xs text-muted-foreground">{t('therapistProfileView.fields.acceptedCountriesHelp')}</p>
           </div>
@@ -597,7 +599,7 @@ export function TherapistProfileView({
               rows={3}
               value={(profile.public_good_fit_if || []).join('\n')}
               onChange={(e) => set('public_good_fit_if', e.target.value.split(/\n+/).map((s: string) => s.trim()).filter(Boolean))}
-              placeholder={'You experience anxiety or burnout\nYou prefer structured CBT techniques\nYou want practical tools between sessions'}
+              placeholder={say('You experience anxiety or burnout You prefer structured CBT techniques You want practical tools between sessions')}
             />
           </div>
 
@@ -607,7 +609,7 @@ export function TherapistProfileView({
               rows={3}
               value={(profile.public_qualifications || []).join('\n')}
               onChange={(e) => set('public_qualifications', e.target.value.split(/\n+/).map((s: string) => s.trim()).filter(Boolean))}
-              placeholder={'MSc Clinical Psychology, University of X\nBACP Registered\nEMDR Level 2 Certified'}
+              placeholder={say('MSc Clinical Psychology, University of X BACP Registered EMDR Level 2 Certified')}
             />
           </div>
 
@@ -648,8 +650,8 @@ export function TherapistProfileView({
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             <Input value={profile.social_links?.linkedin || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), linkedin: e.target.value })} placeholder="LinkedIn" />
-            <Input value={profile.social_links?.instagram || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), instagram: e.target.value })} placeholder="Instagram" />
-            <Input value={profile.social_links?.twitter || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), twitter: e.target.value })} placeholder="Twitter / X" />
+            <Input value={profile.social_links?.instagram || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), instagram: e.target.value })} placeholder={say('Instagram')} />
+            <Input value={profile.social_links?.twitter || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), twitter: e.target.value })} placeholder={say('Twitter / X')} />
           </div>
           <div className="space-y-1.5">
             <Label className="text-xs">{t('therapistProfileView.fields.cancellationPolicy')}</Label>

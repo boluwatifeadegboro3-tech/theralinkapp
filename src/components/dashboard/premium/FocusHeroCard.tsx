@@ -13,6 +13,7 @@ import { isRestingToday, FOCUS_REST_EVENT } from '@/lib/focusRest';
 import { useCompletionDates } from '@/hooks/useCompletionDates';
 import { activeDaysThisWeek, isReturningAfterGap } from '@/lib/dailyRhythm';
 import homeValley from '@/assets/home-valley.webp';
+import { useSay } from '@/i18n/plain';
 
 /**
  * Morning briefing hero: the forest photo with the person's first open
@@ -20,6 +21,7 @@ import homeValley from '@/assets/home-valley.webp';
  * with no plan yet it points to the steps list below rather than inventing one.
  */
 export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { data, loading } = useFocusActionPlan();
@@ -106,9 +108,9 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
             <h2 className="max-w-xl font-display text-[28px] leading-tight md:text-[40px]">{title}</h2>
             <p className="max-w-md text-[15px] leading-relaxed opacity-90 line-clamp-2">{body}</p>
             {weekDays > 0 && (
-              <p className="flex items-center gap-2 text-[13px] opacity-90" aria-label={`${weekDays} of the last 7 days with a step done`}>
+              <p className="flex items-center gap-2 text-[13px] opacity-90" aria-label={say('{{weekDays}} of the last 7 days with a step done', { weekDays })}>
                 <span className="flex gap-1" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <span key={i} className={`h-2 w-2 rounded-full ${i < weekDays ? 'bg-forest-foreground' : 'bg-forest-foreground/30'}`} />)}</span>
-                {weekDays} of the last 7 days
+                {say('{{weekDays}} of the last 7 days', { weekDays })}
               </p>
             )}
           </>

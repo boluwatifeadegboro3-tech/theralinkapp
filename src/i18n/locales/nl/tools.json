@@ -598,48 +598,48 @@
             "time": "3 min"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Schaamte verzachten",
+            "description": "Verzacht de hete golf van schaamte of gêne",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Als de tranen dichtbij zijn",
+            "description": "Laat een golf van tranen veilig voorbijgaan",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Opzien tegen wat komt",
+            "description": "Maak van opzien tegen iets één kleine stap",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Aan de slag met schuldgevoel",
+            "description": "Kijk of het schuldgevoel klopt, maak het dan goed of laat het los",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Als je hart pijn doet",
+            "description": "Verzacht de pijn na een breuk of het verlies van een relatie",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Als jaloezie de kop opsteekt",
+            "description": "Merk jaloezie of afgunst op zonder ernaar te handelen",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Thuis missen",
+            "description": "Troost bij heimwee of als je iemand ver weg mist",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Zenuwen voor een examen of sollicitatiegesprek",
+            "description": "Kalmeer je zenuwen voor een examen, toets of sollicitatiegesprek",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Na een ruzie",
+            "description": "Kom tot rust en kies een kalme volgende stap na een conflict",
             "time": "3 min"
           },
           "sensory-reset": {
@@ -844,14 +844,18 @@
       "course": "Cursus"
     },
     "backTo": "Terug naar {{section}}",
-    "unsavedWhat": "wat je in deze oefening hebt geschreven"
+    "unsavedWhat": "wat je in deze oefening hebt geschreven",
+    "pickTopic": "Kies een onderwerp",
+    "howToUse": "Zo gebruik je dit",
+    "howToUseBody": "Begin met de kortste. Helpt die, bewaar hem dan. Zo niet, probeer de volgende.",
+    "seeAllInTopic": "Bekijk alle {{count}} bij dit onderwerp"
   },
   "habitTracker": {
     "title": "Gewoontetracker",
     "description": "Bouw consistente dagelijkse gewoontes op. Vink elke dag af om je wekelijkse voortgang te zien.",
     "addPlaceholder": "bijv. Medicatie innemen, 15 min wandelen...",
     "emptyState": "Voeg hierboven je eerste gewoonte toe om te beginnen met bijhouden",
-    "habitColumn": "Habit",
+    "habitColumn": "Gewoonte",
     "habitAdded": "Gewoonte toegevoegd",
     "habitRemoved": "Gewoonte verwijderd",
     "toastSaveFailedTitle": "Die wijziging kon niet worden opgeslagen",
@@ -890,7 +894,7 @@
     "description": "Geleidelijk gevreesde situaties onder ogen zien, beginnend bij de minst naar de meest angstopwekkende.",
     "addStep": "Stap Toevoegen",
     "placeholder": "Beschrijf de gevreesde situatie...",
-    "intensityLabel": "Intensity",
+    "intensityLabel": "Intensiteit",
     "markSuccess": "Markeer als geslaagde poging",
     "recordAttempt": "Poging vastleggen",
     "emptyState": "Nog geen items. Voeg je eerste angst toe om te beginnen.",
@@ -921,7 +925,7 @@
     "evidenceAgainstPlaceholder": "Welk bewijs spreekt deze gedachte tegen? Overweeg...",
     "balancedPlaceholder": "Schrijf een evenwichtiger, realistischer versie van de gedachte...",
     "prev": "Previous",
-    "next": "Next",
+    "next": "Volgende",
     "history": "Eerdere Uitdagingen",
     "guidingQuestions": "Sturende Vragen",
     "saved": "Gedachte-uitdaging opgeslagen!",
@@ -1113,12 +1117,12 @@
     "completedPlaceholder": "Beschrijf wat je hebt voltooid…",
     "distractionPlaceholder": "Wat leidt je af?",
     "start": "Start focussen",
-    "pause": "Pause",
-    "resume": "Resume",
+    "pause": "Pauzeren",
+    "resume": "Hervatten",
     "reset": "Reset",
     "focusTime": "Focustijd",
     "breakTime": "Pauzetijd",
-    "distractions": "Distractions",
+    "distractions": "Afleidingen",
     "toastSavedTitle": "Focusblok opgeslagen",
     "toastSaveFailedTitle": "Kan niet opslaan",
     "howToSummary": "Kies één taak en een tijdblok. Schrijf afleidingen op in plaats van ernaar te handelen.",
@@ -1159,8 +1163,8 @@
     "actionableMessage": "Je hebt een plan gemaakt. Zet nu die eerste kleine stap.",
     "releaseMessage": "Je hebt ervoor gekozen los te laten wat je niet kunt beheersen. Dat vergt kracht.",
     "isActionable": "Is dit iets waar je actie op kunt ondernemen?",
-    "yes": "Yes",
-    "no": "No",
+    "yes": "Ja",
+    "no": "Nee",
     "whatCanYouDo": "Wat kun je hieraan doen?",
     "startOver": "Opnieuw Beginnen",
     "identifyHeading": "Wat houdt je bezig?",
@@ -1476,11 +1480,11 @@
     "warningSigns": "Waarschuwingssignalen",
     "copingStrategies": "Copingstrategieën",
     "trustedContacts": "Vertrouwde Contacten",
-    "professionals": "Professionals",
+    "professionals": "Hulpverleners",
     "safeEnvironment": "Veilige Omgeving",
     "reasonsToLive": "Redenen om te Leven",
-    "namePlaceholder": "Name",
-    "phonePlaceholder": "Phone",
+    "namePlaceholder": "Naam",
+    "phonePlaceholder": "Telefoon",
     "serviceNamePlaceholder": "Naam / Dienst",
     "safeEnvironmentPlaceholder": "Stappen die je kunt nemen om je omgeving veiliger te maken...",
     "reasonsPlaceholder": "Wat is het belangrijkst voor je. mensen, doelen, waarden...",
@@ -1558,7 +1562,7 @@
       }
     ],
     "saved": "Vertaling opgeslagen!",
-    "journal": "Journal",
+    "journal": "Dagboek",
     "innerCriticSays": "De innerlijke criticus zegt:",
     "compassionateTranslationLabel": "Vriendelijke vertaling:",
     "tryThis": "Probeer dit:",
@@ -1592,7 +1596,7 @@
     "topicToExplorePlaceholder": "Het onderwerp, thema of gevoel dat je het meest wilt verkennen…",
     "questionsForTherapist": "Vragen voor Therapeut",
     "questionsPlaceholder": "Alles waar je je over afvraagt of naar wilt vragen…",
-    "save": "Save",
+    "save": "Opslaan",
     "saved": "Sessievoorbereiding opgeslagen!",
     "digestHeading": "Voorbereiding samenvatting",
     "digestSubheading": "Bereid je voor op je therapiesessie. je therapeut kan deze notities zien",
@@ -1674,7 +1678,7 @@
     "challengesPlaceholder": "Situaties, emoties of patronen die moeilijk waren…",
     "learningLabel": "Belangrijkste Les",
     "learningPlaceholder": "Geen zelfkritiek. gewoon één eerlijke les…",
-    "save": "Save",
+    "save": "Opslaan",
     "saved": "Reflectie opgeslagen!",
     "subheading": "Drie vragen om de week met intentie af te sluiten",
     "lastReflection": "Laatste reflectie {{time}}",
@@ -1701,9 +1705,9 @@
     "challengePlaceholder": "Beschrijf je sociale uitdaging…",
     "reflectionPlaceholder": "Wat gebeurde er? Wat merkte je op?",
     "addChallenge": "Uitdaging Toevoegen",
-    "completed": "Completed",
-    "skipped": "Skipped",
-    "pending": "Pending",
+    "completed": "Voltooid",
+    "skipped": "Overgeslagen",
+    "pending": "In behandeling",
     "emptyState": "Nog geen uitdagingen bijgehouden",
     "toastAddedTitle": "Uitdaging toegevoegd",
     "toastAddFailedTitle": "Kan uitdaging niet opslaan",
@@ -1764,9 +1768,9 @@
         "description": "Behoudt voortgang. beheert terugvallen en versterkt nieuwe patronen."
       }
     },
-    "save": "Save",
+    "save": "Opslaan",
     "saved": "Werkblad opgeslagen!",
-    "history": "History",
+    "history": "Geschiedenis",
     "toastSavedTitle": "Werkblad opgeslagen",
     "toastSaveFailedTitle": "Kan niet opslaan",
     "howToSummary": "Ontdek waar je staat met een verandering, zodat je de volgende stap zet die past in plaats van een die te ver vooruit ligt.",
@@ -1779,10 +1783,10 @@
   },
   "common": {
     "cancel": "Ga terug",
-    "save": "Save",
-    "back": "Back",
-    "next": "Next",
-    "delete": "Delete",
+    "save": "Opslaan",
+    "back": "Terug",
+    "next": "Volgende",
+    "delete": "Verwijderen",
     "howItWorks": "Hoe het werkt"
   },
   "burnoutDiagnostic": {
@@ -1950,7 +1954,7 @@
     "scaleUnbearable": "10. Ondraaglijk",
     "begin": "{{label}} beginnen",
     "pause": "Pauzeren",
-    "start": "Start",
+    "start": "Starten",
     "nextStep": "Volgende stap",
     "doneRate": "Klaar. beoordeel hoe je je voelt",
     "postRateTitle": "Erna: hoe intens is je spanning nu?",
@@ -2318,7 +2322,7 @@
     "heading": "Gereedschapskist",
     "intro": "Alles wat praktisch is op één plek, gesorteerd op wanneer je het nodig hebt.",
     "finder": {
-      "openLabel": "Start"
+      "openLabel": "Starten"
     },
     "sectionsAriaLabel": "Onderdelen van de gereedschapskist",
     "tabs": {

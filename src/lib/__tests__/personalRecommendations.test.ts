@@ -30,7 +30,7 @@ describe('buildPersonalRecommendations', () => {
       { created_at: '2026-11-20', sleep_quality_int: 2, reflection_text: null, opening_answer: null, one_sentence: null },
       { created_at: '2026-11-21', sleep_quality_int: 1, reflection_text: null, opening_answer: null, one_sentence: null },
     ], now: new Date('2026-11-27T20:00:00') });
-    expect(two.find((item) => item.kind === 'sleep')?.reason).toContain('2 recent check-ins');
+    expect(two.find((item) => item.kind === 'sleep')?.reason).toContain('out of 5: 2');
   });
 
   it('never emits an external or protocol-relative route', () => {

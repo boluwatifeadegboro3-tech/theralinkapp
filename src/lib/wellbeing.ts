@@ -1,3 +1,4 @@
+import { inEnglish, type Say } from '@/i18n/plain';
 import { calculateWellbeing, dimensionScore, WELLBEING_DIMENSIONS, utcDay, wellbeingScoreFor, type WellbeingRow, type WellbeingKey } from '../../supabase/functions/_shared/wellbeing-score';
 export { calculateWellbeing, dimensionScore, WELLBEING_DIMENSIONS, wellbeingScoreFor };
 export type { WellbeingInputs, WellbeingKey } from '../../supabase/functions/_shared/wellbeing-score';
@@ -24,7 +25,7 @@ export const average = (values: (number | null)[]) => {
   const real = values.filter((v): v is number => v !== null);
   return real.length ? Math.round(real.reduce((a, b) => a + b, 0) / real.length) : null;
 };
-export function wellbeingObservations(current: WellbeingDay[], previous: WellbeingDay[]) {
+export function wellbeingObservations(current: WellbeingDay[], previous: WellbeingDay[], say: Say = inEnglish) {
   const messages: string[] = [];
   for (const { key, label } of WELLBEING_DIMENSIONS) {
     const now = current.map(d => d.dimensions[key]).filter((v): v is number => v !== null);
@@ -33,14 +34,17 @@ export function wellbeingObservations(current: WellbeingDay[], previous: Wellbei
     const a = average(now); const b = average(before);
     if (a === null || b === null) continue;
     const difference = a - b;
-    messages.push(Math.abs(difference) >= 5
-      ? `Your recent check-ins suggest ${label.toLowerCase()} has been ${difference > 0 ? 'a little easier' : 'more difficult'} than the previous period (${now.length} recorded days compared with ${before.length}).`
-      : `Your ${label.toLowerCase()} ratings appear fairly similar to the previous period (${now.length} recorded days compared with ${before.length}).`);
+    const values = { area: say(label), recent: now.length, earlier: before.length };
+    messages.push(Math.abs(difference) < 5
+      ? say('{{area}}: fairly similar to the previous period (days recorded: {{recent}}, before that {{earlier}}).', values)
+      : difference > 0
+        ? say('{{area}}: a little easier than the previous period (days recorded: {{recent}}, before that {{earlier}}).', values)
+        : say('{{area}}: more difficult than the previous period (days recorded: {{recent}}, before that {{earlier}}).', values));
   }
   return messages;
 }
 /** Associations require paired ratings on seven dates; never describe causes. */
-export function wellbeingAssociations(days: WellbeingDay[]) {
+export function wellbeingAssociations(days: WellbeingDay[], say: Say = inEnglish) {
   const results: string[] = [];
   for (const [a, b] of [['sleep', 'emotional'], ['stress', 'functioning']] as const) {
     const pairs = days.filter(d => d.dimensions[a] !== null && d.dimensions[b] !== null);
@@ -51,8 +55,8 @@ export function wellbeingAssociations(days: WellbeingDay[]) {
     const denominator = Math.sqrt(xs.reduce((s,x) => s+(x-mx)**2,0) * ys.reduce((s,y) => s+(y-my)**2,0));
     if (!denominator || covariance / denominator < 0.6) continue;
     results.push(a === 'sleep'
-      ? `Across ${pairs.length} recorded days, better sleep ratings tended to appear alongside better emotional wellbeing. This does not establish a cause.`
-      : `Across ${pairs.length} recorded days, lower stress ratings tended to appear alongside more manageable daily life. This does not establish a cause.`);
+      ? say('Across {{number}} recorded days, better sleep ratings tended to appear alongside better emotional wellbeing. This does not establish a cause.', { number: pairs.length })
+      : say('Across {{number}} recorded days, lower stress ratings tended to appear alongside more manageable daily life. This does not establish a cause.', { number: pairs.length }));
   }
   return results;
 }

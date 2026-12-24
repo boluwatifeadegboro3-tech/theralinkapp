@@ -19,6 +19,7 @@ import {
 import { useTherapistRequestCount } from '@/hooks/useTherapistRequestCount';
 import { useTherapistUnreadMessageCount } from '@/hooks/useTherapistUnreadMessageCount';
 import { useNotifications } from '@/hooks/useNotifications';
+import { useSay } from '@/i18n/plain';
 
 export type TherapistView =
   | 'dashboard'
@@ -70,6 +71,7 @@ const manageItems: SidebarItem[] = [
 ];
 
 export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarProps) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { state, setOpenMobile } = useSidebar();
   const collapsed = state === 'collapsed';
@@ -92,7 +94,7 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
       : item.key === 'messages' ? unreadMessageCount
       : item.key === 'notifications' ? unreadCount
       : 0;
-    const label = item.key === 'admin' ? 'Billing & superbills' : t(item.labelKey);
+    const label = item.key === 'admin' ? say('Billing & superbills') : t(item.labelKey);
     return (
       <SidebarMenuItem key={item.key}>
         <SidebarMenuButton

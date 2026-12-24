@@ -598,48 +598,48 @@
             "time": "3 min"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Aliviar la vergüenza",
+            "description": "Suaviza la oleada de vergüenza o bochorno",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Cuando las lágrimas están cerca",
+            "description": "Deja pasar una ola de lágrimas de forma segura",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Temor a lo que viene",
+            "description": "Convierte el temor por algo que se acerca en un pequeño paso",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Trabajar la culpa",
+            "description": "Mira si la culpa tiene sentido y luego repara o suelta",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Cuando te duele el corazón",
+            "description": "Alivia el dolor tras una ruptura o la pérdida de una relación",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Cuando aparecen los celos",
+            "description": "Observa los celos o la envidia sin actuar por impulso",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Extrañar el hogar",
+            "description": "Consuelo cuando echas de menos tu hogar o a alguien que está lejos",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Nervios por un examen o una entrevista",
+            "description": "Calma los nervios antes de un examen, una prueba o una entrevista",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Después de una discusión",
+            "description": "Cálmate y elige un siguiente paso tranquilo después de un conflicto",
             "time": "3 min"
           },
           "sensory-reset": {
@@ -844,14 +844,18 @@
       "course": "Curso"
     },
     "backTo": "Volver a {{section}}",
-    "unsavedWhat": "lo que has escrito en este ejercicio"
+    "unsavedWhat": "lo que has escrito en este ejercicio",
+    "pickTopic": "Elige un tema",
+    "howToUse": "Cómo usarlas",
+    "howToUseBody": "Empieza por el más corto. Si te ayuda, guárdalo. Si no, prueba el siguiente.",
+    "seeAllInTopic": "Ver los {{count}} de este tema"
   },
   "habitTracker": {
     "title": "Rastreador de Hábitos",
     "description": "Construye hábitos diarios constantes. Marca cada día para ver tu progreso semanal.",
     "addPlaceholder": "p. ej., tomar medicación, caminar 15 min...",
     "emptyState": "Agrega tu primer hábito arriba para empezar a registrar",
-    "habitColumn": "Habit",
+    "habitColumn": "Hábito",
     "habitAdded": "Hábito agregado",
     "habitRemoved": "Hábito eliminado",
     "toastSaveFailedTitle": "No se pudo guardar ese cambio",
@@ -890,7 +894,7 @@
     "description": "Enfrenta gradualmente situaciones temidas, empezando por la que provoca menos ansiedad hasta la que provoca más.",
     "addStep": "Agregar Paso",
     "placeholder": "Describe la situación temida...",
-    "intensityLabel": "Intensity",
+    "intensityLabel": "Intensidad",
     "markSuccess": "Marcar como intento exitoso",
     "recordAttempt": "Registrar intento",
     "emptyState": "Aún no hay elementos. Agrega tu primer miedo para comenzar.",
@@ -921,7 +925,7 @@
     "evidenceAgainstPlaceholder": "¿Qué evidencia contradice este pensamiento? Considera...",
     "balancedPlaceholder": "Escribe una versión más equilibrada y realista del pensamiento...",
     "prev": "Previous",
-    "next": "Next",
+    "next": "Siguiente",
     "history": "Cuestionamientos Anteriores",
     "guidingQuestions": "Preguntas Guía",
     "saved": "¡Cuestionamiento de pensamiento guardado!",
@@ -1113,12 +1117,12 @@
     "completedPlaceholder": "Describe lo que completaste…",
     "distractionPlaceholder": "¿Qué te está distrayendo?",
     "start": "Iniciar Enfoque",
-    "pause": "Pause",
-    "resume": "Resume",
-    "reset": "Reset",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "reset": "Reenfocar",
     "focusTime": "Tiempo de Enfoque",
     "breakTime": "Tiempo de Descanso",
-    "distractions": "Distractions",
+    "distractions": "Distracciones",
     "toastSavedTitle": "Bloque de enfoque guardado",
     "toastSaveFailedTitle": "No se pudo guardar",
     "howToSummary": "Elige una tarea y un bloque de tiempo. Apunta las distracciones en lugar de hacerles caso.",
@@ -1159,7 +1163,7 @@
     "actionableMessage": "Has hecho un plan. Ahora da ese primer pequeño paso.",
     "releaseMessage": "Has elegido soltar lo que no puedes controlar. Eso requiere fortaleza.",
     "isActionable": "¿Esto es accionable?",
-    "yes": "Yes",
+    "yes": "Sí",
     "no": "No",
     "whatCanYouDo": "¿Qué puedes hacer al respecto?",
     "startOver": "Comenzar de Nuevo",
@@ -1476,11 +1480,11 @@
     "warningSigns": "Señales de Advertencia",
     "copingStrategies": "Estrategias de Afrontamiento",
     "trustedContacts": "Contactos de Confianza",
-    "professionals": "Professionals",
+    "professionals": "Profesionales",
     "safeEnvironment": "Entorno Seguro",
     "reasonsToLive": "Razones para Vivir",
-    "namePlaceholder": "Name",
-    "phonePlaceholder": "Phone",
+    "namePlaceholder": "Nombre",
+    "phonePlaceholder": "Teléfono",
     "serviceNamePlaceholder": "Nombre / Servicio",
     "safeEnvironmentPlaceholder": "Pasos que puedes tomar para hacer tu entorno más seguro...",
     "reasonsPlaceholder": "Qué es lo más importante para ti. personas, metas, valores...",
@@ -1558,7 +1562,7 @@
       }
     ],
     "saved": "¡Traducción guardada!",
-    "journal": "Journal",
+    "journal": "Diario",
     "innerCriticSays": "El crítico interior dice:",
     "compassionateTranslationLabel": "Traducción compasiva:",
     "tryThis": "Prueba esto:",
@@ -1592,7 +1596,7 @@
     "topicToExplorePlaceholder": "El tema, idea o sentimiento que más quieres explorar…",
     "questionsForTherapist": "Preguntas para el Terapeuta",
     "questionsPlaceholder": "Cualquier cosa que te hayas estado preguntando o quieras consultar…",
-    "save": "Save",
+    "save": "Guardar",
     "saved": "¡Preparación de sesión guardada!",
     "digestHeading": "Resumen previo a la sesión",
     "digestSubheading": "Prepárate para tu sesión de terapia. tu terapeuta puede ver estas notas",
@@ -1674,7 +1678,7 @@
     "challengesPlaceholder": "Situaciones, emociones o patrones que fueron difíciles…",
     "learningLabel": "Aprendizaje Clave",
     "learningPlaceholder": "No es autocrítica. solo un aprendizaje honesto…",
-    "save": "Save",
+    "save": "Guardar",
     "saved": "¡Reflexión guardada!",
     "subheading": "Tres preguntas para cerrar la semana con intención",
     "lastReflection": "Última reflexión {{time}}",
@@ -1701,9 +1705,9 @@
     "challengePlaceholder": "Describe tu desafío social…",
     "reflectionPlaceholder": "¿Qué pasó? ¿Qué notaste?",
     "addChallenge": "Agregar Desafío",
-    "completed": "Completed",
-    "skipped": "Skipped",
-    "pending": "Pending",
+    "completed": "Completado",
+    "skipped": "Omitido",
+    "pending": "Pendiente",
     "emptyState": "Aún no hay desafíos registrados",
     "toastAddedTitle": "Desafío añadido",
     "toastAddFailedTitle": "No se pudo guardar el desafío",
@@ -1764,9 +1768,9 @@
         "description": "Sosteniendo el progreso. manejando contratiempos y reforzando nuevos patrones."
       }
     },
-    "save": "Save",
+    "save": "Guardar",
     "saved": "¡Hoja de trabajo guardada!",
-    "history": "History",
+    "history": "Historial",
     "toastSavedTitle": "Hoja de trabajo guardada",
     "toastSaveFailedTitle": "No se pudo guardar",
     "howToSummary": "Averigua en qué punto estás ante un cambio, para dar el siguiente paso que encaje y no uno demasiado adelantado.",
@@ -1779,10 +1783,10 @@
   },
   "common": {
     "cancel": "Volver",
-    "save": "Save",
-    "back": "Back",
-    "next": "Next",
-    "delete": "Delete",
+    "save": "Guardar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "delete": "Eliminar",
     "howItWorks": "Cómo funciona"
   },
   "burnoutDiagnostic": {

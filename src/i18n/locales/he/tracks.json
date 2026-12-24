@@ -36,8 +36,8 @@
       "work-and-money": "עבודה וכסף",
       "identity-and-meaning": "זהות ומשמעות",
       "parenting": "הורות",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "לחץ ועומס",
+      "body-image-and-eating": "דימוי גוף ואכילה",
       "neurodivergence": "נוירו-מגוון",
       "addiction-and-recovery": "התמכרות והחלמה"
     },
@@ -67,7 +67,19 @@
     "weekCourseTitle": "שבוע לצאת מהתקיעות",
     "weekCourseDescription": "שאלה אחת וצעד מעשי אחד בכל יום, במשך שבעה ימים. בקצב שלכם.",
     "searching": "מחפשים…",
-    "startHereReads": "קריאה להתחלה"
+    "startHereReads": "קריאה להתחלה",
+    "pickTopic": "בחרו נושא",
+    "nextCourse": "קורס",
+    "nextExercises": "תרגילים",
+    "nextExercisesTitle": "תרגילים לנושא הזה",
+    "nextPractice": "תרגול יומי",
+    "nextPracticeTitle": "תרגול קצר לחזור עליו כל יום",
+    "takeItFurther": "להמשיך מכאן",
+    "takeItFurtherLead": "הקריאה עוזרת. לעשות איתה משהו עוזר עוד יותר.",
+    "whereToStart": "מאיפה להתחיל",
+    "whereToStartBody": "קראו משהו אחד, ואז נסו את מה שהוא מציע בסוף. כל קריאה אורכת כמה דקות.",
+    "minShort": "{{count}} דק'",
+    "seeAllArea": "לכל מה שיש ב{{area}}"
   },
   "list": {
     "recommended": "מומלץ עבורכם",

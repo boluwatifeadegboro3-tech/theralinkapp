@@ -36,8 +36,8 @@
       "work-and-money": "Trabaho at pera",
       "identity-and-meaning": "Pagkakakilanlan at kahulugan",
       "parenting": "Pagiging magulang",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "Pressure at sobrang bigat",
+      "body-image-and-eating": "Pagtingin sa katawan at pagkain",
       "neurodivergence": "Neurodivergence",
       "addiction-and-recovery": "Adiksyon at paggaling"
     },
@@ -67,7 +67,19 @@
     "weekCourseTitle": "Isang linggo para makausad",
     "weekCourseDescription": "Isang tanong at isang praktikal na hakbang bawat araw, sa loob ng pitong araw. Sa sarili mong bilis.",
     "searching": "Naghahanap…",
-    "startHereReads": "Mga panimulang babasahin"
+    "startHereReads": "Mga panimulang babasahin",
+    "pickTopic": "Pumili ng paksa",
+    "nextCourse": "Kurso",
+    "nextExercises": "Mga Ehersisyo",
+    "nextExercisesTitle": "Mga ehersisyo para dito",
+    "nextPractice": "Pang-araw-araw na practice",
+    "nextPracticeTitle": "Maikling practice na uulitin araw-araw",
+    "takeItFurther": "Ituloy pa ito",
+    "takeItFurtherLead": "Nakakatulong ang pagbabasa. Mas nakakatulong kapag isinagawa mo ito.",
+    "whereToStart": "Saan magsisimula",
+    "whereToStartBody": "Magbasa ng isa, pagkatapos ay subukan ang mungkahi nito sa dulo. Ilang minuto lang ang bawat babasahin.",
+    "minShort": "{{count}} min",
+    "seeAllArea": "Tingnan ang lahat sa {{area}}"
   },
   "list": {
     "recommended": "Inirerekomenda para sa iyo",
@@ -172,7 +184,7 @@
   "bookmarkButton": {
     "removedToast": "Inalis sa mga paborito",
     "addedToast": "Idinagdag sa mga paborito",
-    "errorTitle": "Error",
+    "errorTitle": "May error",
     "errorDescription": "May nangyaring mali. Pakisubukang muli.",
     "saved": "Naka-save",
     "ariaRemove": "Alisin sa mga paborito",
@@ -419,7 +431,7 @@
       },
       "emotionalRegulation": {
         "tippSkill": {
-          "name": "TIPP Skill",
+          "name": "Kasanayang TIPP",
           "description": "Pisyolohikal na technique ng DBT. Mabilis na bawasan ang napakatinding emosyon"
         },
         "thoughtChallenger": {

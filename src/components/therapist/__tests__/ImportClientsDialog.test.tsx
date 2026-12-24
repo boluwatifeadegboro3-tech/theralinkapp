@@ -21,7 +21,7 @@ describe('client import dialog', () => {
     const onOpenChange = vi.fn();
     render(<ImportClientsDialog open onOpenChange={onOpenChange} onImported={onImported} />);
     upload('Name,Email,Phone,Notes\nAlex,ALEX@example.com,123,Intake\nBob,invalid,,');
-    fireEvent.click(await screen.findByRole('button', { name: 'Import 1 client' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Import clients (1)' }));
     await waitFor(() => expect(onImported).toHaveBeenCalledOnce());
     expect(rpc).toHaveBeenCalledWith('import_external_clients', {
       _rows: [{ name: 'Alex', email: 'alex@example.com', phone: '123', notes: 'Intake' }],
@@ -32,7 +32,7 @@ describe('client import dialog', () => {
   it('has no accessibility violations with the actual preview and mapping controls shown', async () => {
     render(<ImportClientsDialog open onOpenChange={vi.fn()} onImported={vi.fn()} />);
     upload('Name,Email\nAlex,alex@example.com');
-    await screen.findByRole('button', { name: 'Import 1 client' });
+    await screen.findByRole('button', { name: 'Import clients (1)' });
     expect(await axe(screen.getByRole('dialog'))).toHaveNoViolations();
   });
 
@@ -41,7 +41,7 @@ describe('client import dialog', () => {
     const onImported = vi.fn();
     render(<ImportClientsDialog open onOpenChange={vi.fn()} onImported={onImported} />);
     upload('Name\nAlex');
-    const submit = await screen.findByRole('button', { name: 'Import 1 client' });
+    const submit = await screen.findByRole('button', { name: 'Import clients (1)' });
     fireEvent.click(submit);
     await waitFor(() => expect(toast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Import could not be confirmed' })));
     expect(onImported).not.toHaveBeenCalled();
@@ -66,20 +66,20 @@ describe('client import dialog', () => {
       Promise.resolve(body.externalClientId === 'e1' ? { data: { ok: true }, error: null } : { data: null, error: new Error('rate') }));
     render(<ImportClientsDialog open onOpenChange={vi.fn()} onImported={vi.fn()} />);
     upload('Name,Email\nAlex,alex@example.com\nBo,bo@example.com\nCy,');
-    await screen.findByRole('button', { name: 'Import 3 clients' });
+    await screen.findByRole('button', { name: 'Import clients (3)' });
     expect(screen.getByRole('radio', { name: /just add them to my list/i })).toBeChecked();
     fireEvent.click(screen.getByRole('radio', { name: /email each person an invitation/i }));
-    fireEvent.click(screen.getByRole('button', { name: 'Import 3 clients' }));
-    expect(await screen.findByText('1 invitation emailed.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Import clients (3)' }));
+    expect(await screen.findByText('Invitations emailed: 1')).toBeInTheDocument();
     expect(invoke).toHaveBeenCalledTimes(2);
-    expect(screen.getByText('1 invitation could not be sent:')).toBeInTheDocument();
+    expect(screen.getByText('Invitations that could not be sent: 1')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Retry failed' })).toBeInTheDocument();
   });
 
   it('imports only as many clients as the plan has room for', async () => {
     render(<ImportClientsDialog open onOpenChange={vi.fn()} onImported={vi.fn()} clientsRemaining={2} onUpgrade={vi.fn()} />);
     upload('Name\nAlex\nBo\nCy\nDee');
-    fireEvent.click(await screen.findByRole('button', { name: 'Import 2 clients' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Import clients (2)' }));
     await waitFor(() => expect(rpc).toHaveBeenCalledOnce());
     expect(rpc.mock.calls[0][1]._rows.map((r: { name: string }) => r.name)).toEqual(['Alex', 'Bo']);
     expect(screen.getByRole('button', { name: 'Upgrade plan' })).toBeInTheDocument();
@@ -90,6 +90,6 @@ describe('client import dialog', () => {
     fireEvent.click(screen.getByRole('button', { name: /paste rows instead/i }));
     fireEvent.change(screen.getByLabelText(/paste rows/i), { target: { value: 'Name\tEmail\nAlex\talex@example.com' } });
     fireEvent.click(screen.getByRole('button', { name: 'Use these rows' }));
-    expect(await screen.findByRole('button', { name: 'Import 1 client' })).toBeEnabled();
+    expect(await screen.findByRole('button', { name: 'Import clients (1)' })).toBeEnabled();
   });
 });

@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
+import { useSay } from '@/i18n/plain';
 
 const MIN_LENGTH = 30;
 const MIN_SHORT = 20;
@@ -20,6 +21,7 @@ type Missing = { how: boolean; welcome: boolean; first: boolean };
  * the console. Only the missing questions are shown. Cannot be dismissed.
  */
 export function RequiredProfileQuestions({ userId }: { userId: string }) {
+  const say = useSay();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [missing, setMissing] = useState<Missing>({ how: false, welcome: false, first: false });
@@ -89,16 +91,16 @@ export function RequiredProfileQuestions({ userId }: { userId: string }) {
     const { error } = await supabase.from('profiles').update(update as never).eq('id', userId);
     setSaving(false);
     if (error) {
-      toast({ title: "Couldn't save", description: 'Please try again.', variant: 'destructive' });
+      toast({ title: say("Couldn't save"), description: say('Please try again.'), variant: 'destructive' });
       return;
     }
-    toast({ title: 'Profile updated', description: 'Clients can now see this on your profile.' });
+    toast({ title: say('Profile updated'), description: say('Clients can now see this on your profile.') });
     setOpen(false);
   };
 
   const counter = (text: string, min: number) => (
     <p className="text-xs text-muted-foreground">
-      {text.trim().length >= min ? 'Looks good.' : `At least ${min} characters (${text.trim().length}/${min}).`}
+      {text.trim().length >= min ? say('Looks good.') : say('At least {{min}} characters ({{number}}/{{min}}).', { min, number: text.trim().length })}
     </p>
   );
 
@@ -111,50 +113,50 @@ export function RequiredProfileQuestions({ userId }: { userId: string }) {
         onInteractOutside={(e) => e.preventDefault()}
       >
         <DialogHeader>
-          <DialogTitle>A few profile questions</DialogTitle>
+          <DialogTitle>{say('A few profile questions')}</DialogTitle>
           <DialogDescription>
-            Clients read these when choosing a therapist. Please answer to continue to your console.
+            {say('Clients read these when choosing a therapist. Please answer to continue to your console.')}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-5">
           {missing.welcome && (
             <div className="space-y-2">
-              <Label htmlFor="rpq-welcome">A welcome from you</Label>
+              <Label htmlFor="rpq-welcome">{say('A welcome from you')}</Label>
               <Textarea
                 id="rpq-welcome"
                 rows={3}
                 value={welcome}
                 maxLength={400}
                 onChange={(e) => setWelcome(e.target.value)}
-                placeholder="For example: Hello, I'm glad you're here. You don't need the right words. We'll start where you are."
+                placeholder={say("For example: Hello, I'm glad you're here. You don't need the right words. We'll start where you are.")}
               />
               {counter(welcome, MIN_SHORT)}
             </div>
           )}
           {missing.how && (
             <div className="space-y-2">
-              <Label htmlFor="rpq-how">What therapy with you feels like</Label>
+              <Label htmlFor="rpq-how">{say('What therapy with you feels like')}</Label>
               <Textarea
                 id="rpq-how"
                 rows={5}
                 value={howIWork}
                 maxLength={2000}
                 onChange={(e) => setHowIWork(e.target.value)}
-                placeholder="For example: your pace, how sessions are structured, how warm or direct you are."
+                placeholder={say('For example: your pace, how sessions are structured, how warm or direct you are.')}
               />
               {counter(howIWork, MIN_LENGTH)}
             </div>
           )}
           {missing.first && (
             <div className="space-y-2">
-              <Label htmlFor="rpq-first">What to expect in the first session</Label>
+              <Label htmlFor="rpq-first">{say('What to expect in the first session')}</Label>
               <Textarea
                 id="rpq-first"
                 rows={4}
                 value={firstSession}
                 maxLength={600}
                 onChange={(e) => setFirstSession(e.target.value)}
-                placeholder="For example: we'll talk about what brings you here, what you'd like to change, and whether we're a good fit."
+                placeholder={say("For example: we'll talk about what brings you here, what you'd like to change, and whether we're a good fit.")}
               />
               {counter(firstSession, MIN_SHORT)}
             </div>
@@ -162,23 +164,23 @@ export function RequiredProfileQuestions({ userId }: { userId: string }) {
           {missing.how && (
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <Label htmlFor="rpq-sliding">Do you offer a sliding scale?</Label>
+                <Label htmlFor="rpq-sliding">{say('Do you offer a sliding scale?')}</Label>
                 <Switch id="rpq-sliding" checked={sliding} onCheckedChange={setSliding} />
               </div>
               {sliding && (
                 <Textarea
-                  aria-label="Sliding scale details"
+                  aria-label={say('Sliding scale details')}
                   rows={2}
                   maxLength={500}
                   value={slidingNote}
                   onChange={(e) => setSlidingNote(e.target.value)}
-                  placeholder="Optional: briefly explain how your sliding scale works."
+                  placeholder={say('Optional: briefly explain how your sliding scale works.')}
                 />
               )}
             </div>
           )}
           <Button className="w-full" disabled={!valid || saving} onClick={save}>
-            {saving ? 'Saving…' : 'Save and continue'}
+            {saving ? say('Saving…') : say('Save and continue')}
           </Button>
         </div>
       </DialogContent>

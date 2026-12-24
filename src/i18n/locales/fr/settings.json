@@ -5,7 +5,7 @@
   "saved": "Modifications enregistrées avec succès",
   "profile": {
     "title": "Votre Profil",
-    "email": "Email",
+    "email": "E-mail",
     "nickname": "Surnom",
     "nicknamePlaceholder": "Comment devrions-nous vous saluer?",
     "memberSince": "Membre depuis {{date}}",
@@ -582,7 +582,7 @@
       "sections": {
         "actionCompletions": "Actions terminées",
         "assessments": "Évaluations cliniques",
-        "checkIns": "Check-ins",
+        "checkIns": "Bilans",
         "focusRecommendations": "Historique du Focus du jour",
         "profile": "Profil",
         "toolEntries": "Entrées d'outils"
@@ -593,7 +593,7 @@
   },
   "privacyPage": {
     "title": "Confidentialité",
-    "checkIns": "Check-ins",
+    "checkIns": "Bilans",
     "practices": "Écrits et pratiques",
     "moments": "Moments enregistrés",
     "momentsBody": "Ce que vous avez noté pour vous en souvenir",
@@ -636,7 +636,10 @@
     "keptToast": "Thera Plus continue",
     "failed": "Cela n'a pas fonctionné. Veuillez réessayer.",
     "loadFailed": "Votre offre n'a pas pu être chargée.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "none": "Vous n'avez pas d'abonnement. Tout est inclus dans Theralink.",
+    "subscription": "Abonnement",
+    "manage": "Gérer ou résilier"
   },
   "profileOverview": {
     "you": "Toi",

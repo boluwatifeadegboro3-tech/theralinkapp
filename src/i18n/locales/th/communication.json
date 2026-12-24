@@ -116,9 +116,9 @@
       "completed": "เสร็จสิ้น",
       "skipped": "ข้ามแล้ว"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "กำลังเตรียมสายของคุณ…",
+    "linkError": "เปิดสายไม่ได้ในขณะนี้",
+    "tryAgain": "ลองอีกครั้ง",
     "therapistFallback": "นักบำบัดของคุณ",
     "days_other": "{{count}} วัน",
     "message": "ส่งข้อความถึง {{name}}",

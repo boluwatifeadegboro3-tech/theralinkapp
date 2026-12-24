@@ -636,7 +636,10 @@
     "keptToast": "Thera Plus 将继续有效",
     "failed": "操作未成功。请重试。",
     "loadFailed": "无法加载你的套餐。",
-    "retry": "重试"
+    "retry": "重试",
+    "none": "你没有订阅。Theralink 的所有内容都已包含在内。",
+    "subscription": "订阅",
+    "manage": "管理或取消"
   },
   "profileOverview": {
     "you": "你",

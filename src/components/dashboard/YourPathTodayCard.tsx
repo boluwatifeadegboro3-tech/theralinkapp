@@ -154,6 +154,7 @@ function CarryingStage({
   initialCustom: string[];
   onSaved: () => Promise<void>;
 }) {
+  const say = useSay();
   const { t, i18n } = useTranslation('dashboard');
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -502,7 +503,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const setRestingUntilTomorrow = (v: boolean) => { setRestingState(v); setRestingToday(user?.id, v); };
   const needsAlternatives = Object.values(actionFeedback).some((k) => k === 'difficult');
   const alternativesHint = needsAlternatives
-    ? "Some of today's steps felt difficult. Suggest different approaches for the same focus."
+    ? say("Some of today's steps felt difficult. Suggest different approaches for the same focus.")
     : undefined;
 
   // A fresh plan resets the "come back tomorrow" gate so it can be shown again.
@@ -758,7 +759,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                             <p className={`leading-snug ${done ? 'text-[14.5px] text-muted-foreground line-through decoration-muted-foreground/50' : isNext ? 'mt-0.5 text-[16px] font-semibold text-foreground' : 'text-[14.5px] font-medium text-foreground'}`}>
                               {r.title}
                             </p>
-                            {!done && !isNext && r.duration_min ? <p className="text-[12px] text-muted-foreground">{r.duration_min} min</p> : null}
+                            {!done && !isNext && r.duration_min ? <p className="text-[12px] text-muted-foreground">{say('{{duration_min}} min', { duration_min: r.duration_min })}</p> : null}
                             {isNext && helpedTitles.has(r.title.trim().toLowerCase()) && (
                               <span className="mt-1.5 inline-flex items-center gap-1 rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">
                                 <Check className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />

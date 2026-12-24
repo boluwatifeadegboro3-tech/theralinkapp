@@ -784,7 +784,9 @@
       "nextShort": "Tókàn",
       "planShort": "Ètò",
       "payments": "Àwọn owó sísan",
-      "payShort": "Owó"
+      "payShort": "Owó",
+      "brief": "Ṣáájú ìpàdé",
+      "briefShort": "Àkópọ̀"
     },
     "goals": {
       "title": "Àwọn Góńgó Ìtọ́jú",
@@ -865,13 +867,13 @@
     "inactive": "Kò Ṣiṣẹ́",
     "remove": "Mú Kúrò",
     "days": {
-      "0": "Sunday",
-      "1": "Monday",
-      "2": "Tuesday",
-      "3": "Wednesday",
-      "4": "Thursday",
-      "5": "Friday",
-      "6": "Saturday"
+      "0": "Àìkú",
+      "1": "Ajé",
+      "2": "Ìsẹ́gun",
+      "3": "Ọjọ́rú",
+      "4": "Ọjọ́bọ",
+      "5": "Ẹtì",
+      "6": "Àbámẹ́ta"
     },
     "saving": "Ń Fi Pamọ́…",
     "saved": "Ìgbà tí ó wà lọ́wọ́ ti di ìmúdójúiwọ̀n.",
@@ -1333,13 +1335,13 @@
     "removeWindow": "Mú Àkókò Kúrò",
     "saveError": "Kò Lè Fi Pamọ́",
     "daysShort": [
-      "Sun",
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat"
+      "Àìkú",
+      "Ajé",
+      "Ìsẹ́gun",
+      "Ọjọ́rú",
+      "Ọjọ́bọ",
+      "Ẹtì",
+      "Àbámẹ́ta"
     ],
     "suppressShort": "Dá gbogbo ìfitónilétí dúró",
     "suppressDescShort": "Kò sí ìfitónilétí fóònù tàbí í-méèlì. Àwọn àmì yóò hàn nígbà tí o bá ṣí Theralink.",
@@ -1774,7 +1776,7 @@
     "fields": {
       "displayName": "Orúkọ Tí A Fihàn",
       "pronouns": "Àwọn Arọ́pò-Orúkọ",
-      "pronounsPlaceholder": "she/her",
+      "pronounsPlaceholder": "òun/rẹ̀",
       "professionalTitle": "Orí-Orúkọ Akọ́ṣẹ́mọṣẹ́",
       "professionalTitlePlaceholder": "f.à. Olùdámọ̀ràn, Onímọ̀-Ìtọ́jú Ẹ̀mí, Dr",
       "professionalTitleHelp": "A ń lò ó nínú ìkíni àti lórí ìwé àkọsílẹ̀ rẹ. Fi sílẹ̀ ní òfo láti fihàn orúkọ rẹ fúnra rẹ̀.",
@@ -1839,7 +1841,7 @@
       "goodFitIf": "Ó Bá Mu Tí… (ọ̀kan fún ìlà)",
       "qualifications": "Àwọn Ìwé-Ẹ̀rí (ọ̀kan fún ìlà)",
       "publicPronouns": "Àwọn Arọ́pò-Orúkọ (tí a fihàn lórí ìwé àkọsílẹ̀ gbogbogbò)",
-      "publicPronounsPlaceholder": "she/her",
+      "publicPronounsPlaceholder": "òun/rẹ̀",
       "publicPronounsHelp": "A fihàn sí àwọn alábàárà tí ń wo ìwé àkọsílẹ̀ gbogbogbò rẹ.",
       "shortBio": "Ìtàn Ara Ẹni Kúkúrú",
       "shortBioPlaceholder": "Àkópọ̀ gbólóhùn kan tàbí méjì tí a fihàn lókè ìtàn ara ẹni rẹ pípé.",
@@ -2920,7 +2922,7 @@
       "clientCountries": [
         "United Kingdom",
         "Ireland",
-        "United States",
+        "Amẹ́ríkà",
         "Canada",
         "Australia",
         "New Zealand",
@@ -3276,7 +3278,23 @@
     "toastSelectDateDescription": "Jọ̀wọ́ yan ọjọ́ kan fún ìpàdé náà",
     "toastInvalidTimeTitle": "Àkókò Tí Kò Tọ́",
     "toastInvalidTimeDescription": "Jọ̀wọ́ yan ọjọ́ àti àkókò ọjọ́ iwájú",
-    "toastScheduleFailedDescription": "Kò lè ṣètò ìpàdé fídíò"
+    "toastScheduleFailedDescription": "Kò lè ṣètò ìpàdé fídíò",
+    "bookTitle": "Ṣètò ìpàdé kan",
+    "withVideo": "pẹ̀lú {{name}} · ìpè fídíò",
+    "dayLabel": "Ọjọ́",
+    "timeLabel": "Àkókò",
+    "otherTime": "Àkókò mìíràn",
+    "lengthLabel": "Gígùn",
+    "minutes": "ìṣẹ́jú",
+    "customLength": "Ìṣẹ́jú {{n}}",
+    "noteFor": "Àkọsílẹ̀ fún {{name}}",
+    "optional": "kò pọn dandan",
+    "notePlaceholder": "Ohunkóhun láti mú wá tàbí láti ronú lé lórí ṣáájú",
+    "paySummary": "{{name}} yóò san owó ìpàdé rẹ, {{fee}}, láti fìdí rẹ̀ múlẹ̀. Ìjápọ̀ fídíò yóò hàn nínú Àwọn Ìpàdé ẹ̀yin méjèèjì.",
+    "bookSummary": "Ìjápọ̀ fídíò yóò hàn nínú Àwọn Ìpàdé ẹ̀yin méjèèjì. Ẹ kò nílò áàpù kankan.",
+    "sendTo": "Fi ránṣẹ́ sí {{name}}",
+    "bookBtn": "Ṣètò ìpàdé",
+    "chooseDay": "Yan ọjọ́ kan"
   },
   "taskManager": {
     "title": "Àwọn Iṣẹ́",
@@ -3641,5 +3659,22 @@
     "secret": "Ẹnikẹ́ni tó bá ní líǹkì yìí lè rí àkókò àwọn ìpàdé rẹ, nítorí náà má fi han ẹnikẹ́ni. Bí o bá ṣèèṣì pín in, rọ́pò rẹ̀.",
     "replace": "Rọ́pò líǹkì",
     "turnOff": "Pa á"
+  },
+  "guideBrief": {
+    "checkInsFailed": "A kò lè ṣí àwọn ìyẹ̀wò-ìpò wọn. Jọ̀wọ́ gbìyànjú padà nígbà tó bá yá.",
+    "noCheckIns": "Kò sí ìyẹ̀wò-ìpò tí a pín ní ọ̀sẹ̀ díẹ̀ sẹ́yìn.",
+    "noWords": "Ṣe ìyẹ̀wò-ìpò láìkọ àkọsílẹ̀",
+    "sharingPending": "{{name}} kò tíì yan ohun tí yóò pín pẹ̀lú rẹ, nítorí náà ìsọfúnni tó wà kò pọ̀.",
+    "since": "Láti ìgbà ìpàdé tó kọjá",
+    "nothingSince": "Kò sí ohun tí a pín láti ìgbà tí ẹ ti pàdé kẹ́yìn.",
+    "points": "Àwọn kókó láti sọ̀rọ̀ lé lórí",
+    "youCouldAsk": "O lè béèrè pé",
+    "fromLast": "Láti inú ìpàdé tó kọjá",
+    "helped": "Ohun tó ṣèrànwọ́ ní ọ̀sẹ̀ yìí",
+    "checkIns": "Àwọn ìyẹ̀wò-ìpò wọn",
+    "checkInsHint": "Ṣí èyíkéyìí láti ka gbogbo ìjíròrò náà.",
+    "changed": "Ohun tó ti yí padà",
+    "recordOnly": "A kọ ọ́ tààrà láti inú ohun tí {{name}} yàn láti pín àti àwọn àkọsílẹ̀ rẹ.",
+    "footer": "Thera ló ṣàkójọ rẹ̀ láti inú ohun tí {{name}} yàn láti pín àti àwọn àkọsílẹ̀ rẹ. Fi òye tìrẹ yẹ̀ ẹ́ wò."
   }
 }

@@ -77,7 +77,7 @@
     "deleteWarning": "لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بياناتك نهائياً."
   },
   "subscription": {
-    "title": "Subscription",
+    "title": "الاشتراك",
     "description": "إدارة اشتراكك في ثيرالينك"
   },
   "moreFeatures": {
@@ -636,7 +636,10 @@
     "keptToast": "سيستمر Thera Plus",
     "failed": "لم ينجح ذلك. يرجى المحاولة مرة أخرى.",
     "loadFailed": "تعذّر تحميل خطتك.",
-    "retry": "المحاولة مرة أخرى"
+    "retry": "المحاولة مرة أخرى",
+    "none": "ليس لديك اشتراك. كل ما في Theralink متاح لك.",
+    "subscription": "الاشتراك",
+    "manage": "إدارة الاشتراك أو إلغاؤه"
   },
   "profileOverview": {
     "you": "أنت",

@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { notifySaved } from '@/lib/notifySaved';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { GuidedWorksheet } from './GuidedWorksheet';
+import { useSay } from '@/i18n/plain';
 
 export function OppositeActionPlanner() {
   return (
@@ -86,6 +87,7 @@ export function JoyMenu() {
 
 /** ACT defusion: place each thought on a leaf and watch it float away. */
 export function LeavesOnAStream() {
+  const say = useSay();
   const { user } = useAuth();
   const [text, setText] = useState('');
   const [leaves, setLeaves] = useState<{ id: number; text: string }[]>([]);
@@ -121,8 +123,8 @@ export function LeavesOnAStream() {
     <div className="mx-auto max-w-2xl space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-semibold">Leaves on a stream</CardTitle>
-          <p className="text-sm text-muted-foreground">Notice a thought, place it on a leaf, and let it float past without arguing with it.</p>
+          <CardTitle className="text-base font-semibold">{say('Leaves on a stream')}</CardTitle>
+          <p className="text-sm text-muted-foreground">{say('Notice a thought, place it on a leaf, and let it float past without arguing with it.')}</p>
         </CardHeader>
         <CardContent className="space-y-5">
           <ToolHowToCard
@@ -153,15 +155,15 @@ export function LeavesOnAStream() {
               ))}
             </AnimatePresence>
             {!leaves.length && (
-              <p className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">The stream is quiet.</p>
+              <p className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">{say('The stream is quiet.')}</p>
             )}
           </div>
           <div className="flex gap-2">
-            <Input value={text} onChange={(e) => setText(e.target.value.slice(0, 120))} onKeyDown={(e) => e.key === 'Enter' && place()} placeholder="A thought, in a few words" />
-            <Button onClick={place}>Place on a leaf</Button>
+            <Input value={text} onChange={(e) => setText(e.target.value.slice(0, 120))} onKeyDown={(e) => e.key === 'Enter' && place()} placeholder={say('A thought, in a few words')} />
+            <Button onClick={place}>{say('Place on a leaf')}</Button>
           </div>
           {released.length > 0 && (
-            <Button variant="outline" className="w-full" onClick={save}>Save the thoughts I noticed ({released.length})</Button>
+            <Button variant="outline" className="w-full" onClick={save}>{say('Save the thoughts I noticed ({{number}})', { number: released.length })}</Button>
           )}
         </CardContent>
       </Card>

@@ -42,7 +42,9 @@
     "introHint": "Karanta umarnin da ke ƙasa, sannan taɓa fara idan ka shirya. Babu gaggawa. ci gaba a saurin da ya dace da kai.",
     "timerHint": "Agogon lokaci don bin diddigi ne kawai. ɗauki lokacin da kake buƙata. Dakata a kowane lokaci.",
     "hearAgain": "Saurari umarnin kuma",
-    "doItAgain": "Sake yi"
+    "doItAgain": "Sake yi",
+    "kicker": "Atisayen yau da kullum · kusan minti {{count}}",
+    "startGuided": "Fara, mataki ɗaya bayan ɗaya"
   },
   "confidence": {
     "title": "Yadda kake jin ƴancin kai?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} cikin {{total}}",
     "minutes": "Minti {{count}}",
     "learned": "An koya",
-    "practiseToday": "Yi atisaye yau"
+    "practiseToday": "Yi atisaye yau",
+    "practisedSome": "An taɓa yin atisayen",
+    "pickTopic": "Zaɓi batu",
+    "groupLead": "Gajerun atisaye da za a maimaita. Suna ƙara sauƙi a kowane karo.",
+    "howToUse": "Yadda ake amfani",
+    "howToUseBody": "Zaɓi ɗaya ka yi shi sau ɗaya a rana har mako guda. Bayan sau biyar, yawanci yakan fara zama jiki."
   },
   "toasts": {
     "practiceLoggedTitle": "An rubuta atisaye!",

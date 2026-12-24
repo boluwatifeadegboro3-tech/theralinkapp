@@ -784,7 +784,9 @@
       "nextShort": "Nästa",
       "planShort": "Plan",
       "payments": "Betalningar",
-      "payShort": "Betala"
+      "payShort": "Betala",
+      "brief": "Före sessionen",
+      "briefShort": "Översikt"
     },
     "goals": {
       "title": "Behandlingsmål",
@@ -3276,7 +3278,23 @@
     "toastSelectDateDescription": "Välj ett datum för sessionen",
     "toastInvalidTimeTitle": "Ogiltig tid",
     "toastInvalidTimeDescription": "Välj ett framtida datum och tid",
-    "toastScheduleFailedDescription": "Det gick inte att schemalägga videosessionen"
+    "toastScheduleFailedDescription": "Det gick inte att schemalägga videosessionen",
+    "bookTitle": "Boka en session",
+    "withVideo": "med {{name}} · videosamtal",
+    "dayLabel": "Dag",
+    "timeLabel": "Tid",
+    "otherTime": "En annan tid",
+    "lengthLabel": "Längd",
+    "minutes": "minuter",
+    "customLength": "{{n}} minuter",
+    "noteFor": "Meddelande till {{name}}",
+    "optional": "valfritt",
+    "notePlaceholder": "Något att ta med eller fundera på innan",
+    "paySummary": "{{name}} betalar ditt arvode på {{fee}} för att bekräfta. Videolänken visas under Sessioner hos er båda.",
+    "bookSummary": "Videolänken visas under Sessioner hos er båda. Ingen app behövs.",
+    "sendTo": "Skicka till {{name}}",
+    "bookBtn": "Boka session",
+    "chooseDay": "Välj en dag"
   },
   "taskManager": {
     "title": "Uppgifter",
@@ -3641,5 +3659,22 @@
     "secret": "Alla som har den här länken kan se dina sessionstider, så håll den för dig själv. Om den delas av misstag, byt ut den.",
     "replace": "Byt ut länken",
     "turnOff": "Stäng av"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Det gick inte att ladda incheckningarna. Försök igen senare.",
+    "noCheckIns": "Inga incheckningar har delats de senaste veckorna.",
+    "noWords": "Checkade in utan anteckning",
+    "sharingPending": "{{name}} har inte valt vad som ska delas med dig än, så det finns inte mycket att gå på.",
+    "since": "Sedan förra sessionen",
+    "nothingSince": "Inget har delats sedan ni sågs senast.",
+    "points": "Att prata om",
+    "youCouldAsk": "Du kan fråga",
+    "fromLast": "Från förra sessionen",
+    "helped": "Vad som hjälpte den här veckan",
+    "checkIns": "Klientens incheckningar",
+    "checkInsHint": "Öppna någon av dem för att läsa hela samtalet.",
+    "changed": "Vad som har förändrats",
+    "recordOnly": "Skrivet direkt utifrån det {{name}} har valt att dela och dina anteckningar.",
+    "footer": "Sammanställt av Thera utifrån det {{name}} har valt att dela och dina anteckningar. Stäm av mot din egen bedömning."
   }
 }

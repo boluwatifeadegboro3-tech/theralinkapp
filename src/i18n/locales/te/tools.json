@@ -474,7 +474,7 @@
         "info": "సంక్షోభ క్షణాలు మరియు తిరిగి జారిపోకుండా నివారణ కోసం నిర్మాణాత్మక భద్రతా ప్రణాళికలు. ఆదర్శంగా మీ థెరపిస్ట్‌తో కలిసి పూర్తి చేయాలి.",
         "tools": {
           "crisis-plan": {
-            "title": "సంక్షోభ తట్టుకునే ప్రణాళిక",
+            "title": "భద్రతా ప్రణాళిక",
             "description": "పరిస్థితి చాలా కష్టంగా మారినప్పుడు మీ అడుగులు, మీ వ్యక్తులు",
             "time": "15 నిమి."
           },
@@ -628,48 +628,48 @@
             "time": "3 నిమి."
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "సిగ్గును తగ్గించుకోవడం",
+            "description": "సిగ్గు లేదా ఇబ్బంది వేడి అలను తగ్గించుకోండి",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "కన్నీళ్లు వచ్చేలా ఉన్నప్పుడు",
+            "description": "కన్నీళ్ల అలను సురక్షితంగా సాగిపోనివ్వండి",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "రాబోయే దాని గురించి భయం",
+            "description": "రాబోయే దాని గురించిన భయాన్ని ఒక చిన్న అడుగుగా మార్చుకోండి",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "అపరాధభావాన్ని ఎదుర్కోవడం",
+            "description": "అపరాధభావం సరైనదేనా చూడండి, తర్వాత సరిదిద్దుకోండి లేదా వదిలేయండి",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "మీ మనసు బాధపడుతున్నప్పుడు",
+            "description": "బ్రేకప్ లేదా బంధం కోల్పోయిన తర్వాత కలిగే బాధను తట్టుకోండి",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "అసూయ కలిగినప్పుడు",
+            "description": "అసూయ లేదా ఈర్ష్యను గమనించండి, దాని ప్రకారం ఏమీ చేయకుండా",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "ఇంటిపై బెంగ",
+            "description": "ఇంటి మీద బెంగ లేదా దూరంగా ఉన్నవారు గుర్తొచ్చినప్పుడు ఓదార్పు",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "పరీక్ష లేదా ఇంటర్వ్యూ కంగారు",
+            "description": "పరీక్ష, టెస్ట్ లేదా ఇంటర్వ్యూ ముందు కంగారు తగ్గించుకోండి",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "వాదన తర్వాత",
+            "description": "గొడవ తర్వాత శాంతించి, ప్రశాంతమైన తదుపరి అడుగు ఎంచుకోండి",
             "time": "3 min"
           },
           "pressure-feeling-stuck": {
@@ -844,7 +844,11 @@
       "course": "కోర్సు"
     },
     "backTo": "{{section}}కు తిరిగి వెళ్ళండి",
-    "unsavedWhat": "ఈ వ్యాయామంలో మీరు రాసినది"
+    "unsavedWhat": "ఈ వ్యాయామంలో మీరు రాసినది",
+    "pickTopic": "ఒక అంశాన్ని ఎంచుకోండి",
+    "howToUse": "ఎలా ఉపయోగించాలి",
+    "howToUseBody": "అన్నిటికంటే చిన్నదానితో మొదలుపెట్టండి. అది సహాయపడితే సేవ్ చేయండి. లేకపోతే తర్వాతిది ప్రయత్నించండి.",
+    "seeAllInTopic": "ఈ అంశంలోని మొత్తం {{count}} చూడండి"
   },
   "habitTracker": {
     "title": "అలవాట్ల ట్రాకర్",
@@ -1535,7 +1539,7 @@
     "closeTemplate": "టెంప్లేట్‌ను మూసివేయండి"
   },
   "crisisCopingPlan": {
-    "title": "సంక్షోభ తట్టుకునే ప్రణాళిక",
+    "title": "భద్రతా ప్రణాళిక",
     "description": "కష్టమైన క్షణాల కోసం వ్యక్తిగతీకరించిన భద్రతా ప్రణాళికను సృష్టించండి.",
     "introText": "దశలవారీ భద్రతా ప్రణాళిక. మీ అంతట మీరే లేదా మీ థెరపిస్ట్‌తో కలిసి నింపండి.",
     "warningSigns": "హెచ్చరిక సంకేతాలు",
@@ -1550,7 +1554,7 @@
     "safeEnvironmentPlaceholder": "మీ వాతావరణాన్ని మరింత సురక్షితంగా చేయడానికి మీరు తీసుకోగల దశలు...",
     "reasonsPlaceholder": "మీకు అత్యంత ముఖ్యమైనవి. వ్యక్తులు, లక్ష్యాలు, విలువలు...",
     "saved": "ప్రణాళిక సేవ్ చేయబడింది!",
-    "savedDesc": "మీ సంక్షోభ తట్టుకునే ప్రణాళిక నవీకరించబడింది.",
+    "savedDesc": "మీ భద్రతా ప్రణాళిక నవీకరించబడింది.",
     "sections": {
       "warningSignals": {
         "title": "1. హెచ్చరిక సంకేతాలు",

@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { useSay, withParts } from '@/i18n/plain';
 
 interface SprintDayContentProps {
   dayNumber: number;
@@ -18,6 +19,7 @@ interface SprintDayContentProps {
 }
 
 export function SprintDayContent({ dayNumber, onComplete, isCompleting, question }: SprintDayContentProps) {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const intensityLabels = [
     t('sprintDayContent.intensityLow'),
@@ -126,28 +128,27 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting, question
           {dayNumber === 2 && (
             <div className="space-y-5">
               <div>
-                <label htmlFor="hard-moment-when" className="mb-2 block text-[13px] font-medium text-muted-foreground">The moment that is hardest</label>
+                <label htmlFor="hard-moment-when" className="mb-2 block text-[13px] font-medium text-muted-foreground">{say('The moment that is hardest')}</label>
                 <Textarea
                   id="hard-moment-when"
-                  placeholder="When and where it usually happens"
+                  placeholder={say('When and where it usually happens')}
                   value={hardMoment.when}
                   onChange={e => setHardMoment(prev => ({ ...prev, when: e.target.value }))}
                   rows={2}
                 />
               </div>
               <div>
-                <label htmlFor="hard-moment-plan" className="mb-2 block text-[13px] font-medium text-muted-foreground">What I will do when it comes</label>
+                <label htmlFor="hard-moment-plan" className="mb-2 block text-[13px] font-medium text-muted-foreground">{say('What I will do when it comes')}</label>
                 <Textarea
                   id="hard-moment-plan"
-                  placeholder="The first thing I will do, who I will contact, what I will not do"
+                  placeholder={say('The first thing I will do, who I will contact, what I will not do')}
                   value={hardMoment.plan}
                   onChange={e => setHardMoment(prev => ({ ...prev, plan: e.target.value }))}
                   rows={3}
                 />
               </div>
               <p className="text-[13px] leading-relaxed text-muted-foreground">
-                If your body is tense right now and you want to settle it first, you can{' '}
-                <Link to="/emergency-calm?start=breathing" className="font-semibold text-forest underline underline-offset-2">open a two-minute breathing exercise</Link>. It is optional.
+                {withParts(say('If your body is tense right now and you want to settle it first, you can <link>open a two-minute breathing exercise</link>. It is optional.'), { link: (words) => <Link to="/emergency-calm?start=breathing" className="font-semibold text-forest underline underline-offset-2">{words}</Link> })}
               </p>
             </div>
           )}

@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Portal do Terapeuta",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Painel"
   },
   "tabs": {
     "clients": "Clientes",
@@ -119,7 +119,7 @@
     },
     "accessDeniedTitle": "Acesso negado",
     "accessDeniedDesc": "Você não tem acesso aos dados deste cliente.",
-    "insightFallback": "Insight",
+    "insightFallback": "Percepção",
     "sessionPrepUnavailableTitle": "Preparação por IA indisponível",
     "sessionPrepUnavailableDesc": "Este cliente desativou o compartilhamento de IA com o terapeuta.",
     "errorTitle": "Erro",
@@ -137,7 +137,7 @@
     "activeRiskFlagBody": "Este cliente foi sinalizado por risco potencial. Revise a atividade recente dele com atenção.",
     "stats": {
       "latestMood": "Último Humor",
-      "checkInsLabel": "Check-ins (30d)",
+      "checkInsLabel": "Check-ins (30 dias)",
       "modulesDone": "Módulos Concluídos",
       "pendingTasks": "Tarefas Pendentes"
     },
@@ -145,7 +145,7 @@
     "tabs": {
       "overview": "Visão Geral",
       "assessments": "Avaliações",
-      "chat": "Chat",
+      "chat": "Conversar",
       "checkins": "Check-ins",
       "assignments": "Tarefas",
       "notes": "Notas de Sessão",
@@ -363,16 +363,16 @@
     "themes": {
       "anxiety": "Ansiedade",
       "depression": "Depressão",
-      "stress": "Stress",
+      "stress": "Estresse",
       "relationships": "Relacionamentos",
       "selfWorth": "Autoestima",
       "copingSkills": "Competências de coping",
       "progress": "Progresso",
       "setback": "Contratempo",
-      "insight": "Insight",
+      "insight": "Percepção",
       "goalSetting": "Definição de objetivos",
       "boundaryWork": "Trabalho de limites",
-      "mindfulness": "Mindfulness",
+      "mindfulness": "Atenção Plena",
       "sleepIssues": "Problemas de sono",
       "workStress": "Stress no trabalho"
     },
@@ -484,7 +484,7 @@
     "recentCheckIns": "Check-ins Recentes",
     "noCheckInData": "Ainda não há check-ins",
     "mood": "Humor",
-    "stress": "Stress",
+    "stress": "Estresse",
     "generateReport": "Relatório Mensal",
     "generatingReport": "A gerar…",
     "reportExported": "Relatório exportado",
@@ -523,7 +523,9 @@
       "nextShort": "Seguinte",
       "planShort": "Plano",
       "payments": "Pagamentos",
-      "payShort": "Pagam."
+      "payShort": "Pagam.",
+      "brief": "Antes da sessão",
+      "briefShort": "Resumo"
     },
     "goals": {
       "title": "Objetivos de Tratamento",
@@ -1515,7 +1517,7 @@
     "sendTo": "Enviar para {{name}}"
   },
   "therapistAdminView": {
-    "title": "Admin",
+    "title": "Administrador",
     "description": "Gerencie sua assinatura e configurações de moderação."
   },
   "therapistAnalyticsView": {
@@ -3292,7 +3294,23 @@
     "toastSelectDateDescription": "Selecione uma data para a sessão",
     "toastInvalidTimeTitle": "Horário inválido",
     "toastInvalidTimeDescription": "Selecione uma data e hora futuras",
-    "toastScheduleFailedDescription": "Falha ao agendar a sessão de vídeo"
+    "toastScheduleFailedDescription": "Falha ao agendar a sessão de vídeo",
+    "bookTitle": "Marcar uma sessão",
+    "withVideo": "com {{name}} · videochamada",
+    "dayLabel": "Dia",
+    "timeLabel": "Hora",
+    "otherTime": "Outra hora",
+    "lengthLabel": "Duração",
+    "minutes": "minutos",
+    "customLength": "{{n}} minutos",
+    "noteFor": "Nota para {{name}}",
+    "optional": "opcional",
+    "notePlaceholder": "Algo para trazer ou em que pensar antes da sessão",
+    "paySummary": "{{name}} paga o seu valor de {{fee}} para confirmar. A ligação de vídeo aparece nas Sessões de ambas as partes.",
+    "bookSummary": "A ligação de vídeo aparece nas Sessões de ambas as partes. Não é preciso nenhuma aplicação.",
+    "sendTo": "Enviar a {{name}}",
+    "bookBtn": "Marcar sessão",
+    "chooseDay": "Escolha um dia"
   },
   "taskManager": {
     "title": "Tarefas",
@@ -3361,7 +3379,7 @@
   },
   "clientDetailPanel": {
     "overview": "Visão geral",
-    "chat": "Chat",
+    "chat": "Conversar",
     "chatUnavailableExternal": "O chat não está disponível para clientes externos (fora do Theralink).",
     "backAria": "Voltar"
   },
@@ -3657,5 +3675,22 @@
     "secret": "Qualquer pessoa com este link pode ver os horários das suas sessões, por isso não o partilhe com ninguém. Se for partilhado por engano, substitua-o.",
     "replace": "Substituir link",
     "turnOff": "Desativar"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Não foi possível carregar os check-ins. Tente novamente mais tarde.",
+    "noCheckIns": "Nenhum check-in partilhado nas últimas semanas.",
+    "noWords": "Check-in feito sem nota",
+    "sharingPending": "{{name}} ainda não escolheu o que partilhar consigo, por isso há pouco em que se basear.",
+    "since": "Desde a última sessão",
+    "nothingSince": "Nada partilhado desde o vosso último encontro.",
+    "points": "Pontos para conversar",
+    "youCouldAsk": "Pode perguntar",
+    "fromLast": "Da última sessão",
+    "helped": "O que ajudou esta semana",
+    "checkIns": "Check-ins da pessoa",
+    "checkInsHint": "Abra qualquer um para ler a conversa inteira.",
+    "changed": "O que mudou",
+    "recordOnly": "Escrito diretamente a partir do que {{name}} escolheu partilhar e das suas notas.",
+    "footer": "Preparado pela Thera a partir do que {{name}} escolheu partilhar e das suas notas. Confronte-o com o seu próprio juízo."
   }
 }

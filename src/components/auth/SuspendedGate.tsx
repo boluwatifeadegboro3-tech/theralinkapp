@@ -1,6 +1,7 @@
 import { ShieldOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { dateLanguage } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 
 /**
  * Full-screen lock shown whenever the signed-in account is banned or
@@ -25,28 +26,29 @@ export function SuspendedGate({
   suspendedUntil: string | null;
   onSignOut: () => void;
 }) {
+  const say = useSay();
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-6">
       <div className="w-full max-w-sm space-y-6 text-center">
         <ShieldOff className="mx-auto h-10 w-10 text-destructive" />
         <div className="space-y-2">
           <h1 className="text-xl font-semibold text-foreground">
-            {isBanned ? 'Your account has been banned' : 'Your account is temporarily suspended'}
+            {isBanned ? say('Your account has been banned') : say('Your account is temporarily suspended')}
           </h1>
           {!isBanned && suspendedUntil && (
             <p className="text-sm text-muted-foreground">
-              You'll be able to sign back in after {new Date(suspendedUntil).toLocaleString(dateLanguage())}.
+              {say("You'll be able to sign back in after {{date}}.", { date: new Date(suspendedUntil).toLocaleString(dateLanguage()) })}
             </p>
           )}
           {reason && (
-            <p className="text-sm text-muted-foreground">Reason given: {reason}</p>
+            <p className="text-sm text-muted-foreground">{say('Reason given: {{reason}}', { reason })}</p>
           )}
           <p className="text-sm text-muted-foreground">
-            If you believe this is a mistake, contact support.
+            {say('If you believe this is a mistake, contact support.')}
           </p>
         </div>
         <Button type="button" variant="outline" className="w-full" onClick={onSignOut}>
-          Sign out
+          {say('Sign out')}
         </Button>
       </div>
     </main>

@@ -116,9 +116,9 @@
       "completed": "Selesai",
       "skipped": "Dilewati"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "Menyiapkan panggilan Anda…",
+    "linkError": "Panggilan belum bisa dibuka saat ini.",
+    "tryAgain": "Coba lagi",
     "therapistFallback": "terapis Anda",
     "days_other": "{{count}} hari",
     "message": "Kirim pesan ke {{name}}",

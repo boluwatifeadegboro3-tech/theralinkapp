@@ -264,7 +264,7 @@
     "title": "Continue Sua Jornada",
     "progress": "{{percent}}% concluído",
     "nextModule": "Próximo: {{title}}",
-    "button": "Continue"
+    "button": "Continuar"
   },
   "featureInfo": {
     "checkIn": "Dedique 30 segundos para registrar como você está se sentindo. Isso ajuda a acompanhar padrões ao longo do tempo e personaliza sua experiência.",
@@ -299,29 +299,29 @@
   },
   "mood": {
     "veryLow": "Muito baixo",
-    "low": "Low",
-    "neutral": "Neutral",
-    "good": "Good",
-    "great": "Great"
+    "low": "Em baixo",
+    "neutral": "Neutro",
+    "good": "Bom",
+    "great": "Ótimo"
   },
   "stress": {
     "veryCalm": "Muito calmo",
-    "calm": "Calm",
-    "neutral": "Neutral",
-    "stressed": "Stressed",
+    "calm": "Calma",
+    "neutral": "Neutro",
+    "stressed": "Com stress",
     "veryStressed": "Muito estressado"
   },
   "feelings": {
-    "anxious": "Anxious",
-    "tired": "Tired",
-    "hopeful": "Hopeful",
-    "overwhelmed": "Overwhelmed",
-    "grateful": "Grateful",
-    "frustrated": "Frustrated",
-    "calm": "Calm",
-    "lonely": "Lonely",
-    "sad": "Sad",
-    "focused": "Focused"
+    "anxious": "Ansioso",
+    "tired": "Com cansaço",
+    "hopeful": "Esperançoso(a)",
+    "overwhelmed": "Sobrecarregado(a)",
+    "grateful": "Grato(a)",
+    "frustrated": "Frustrado(a)",
+    "calm": "Calma",
+    "lonely": "Solitário",
+    "sad": "Triste",
+    "focused": "Com foco"
   },
   "quickActions": {
     "title": "Do que você precisa agora?",
@@ -343,7 +343,7 @@
     "step2Desc": "Converse com a Thera para orientação imediata, ou experimente uma habilidade da biblioteca quando precisar de um reset rápido.",
     "step3Title": "Aprofunde-se com as Trilhas",
     "step3Desc": "Comece uma trilha guiada para construir habilidades duradouras. Cada trilha tem módulos curtos, criados por especialistas, que você pode fazer no seu próprio ritmo.",
-    "next": "Next",
+    "next": "Próximo",
     "getStarted": "Começar"
   },
   "crisisModal": {
@@ -361,13 +361,13 @@
   "weeklyProgress": {
     "title": "Progresso Semanal",
     "checkIns": "Check-ins",
-    "modules": "Modules",
-    "skills": "Skills"
+    "modules": "Módulos",
+    "skills": "Habilidades"
   },
   "trends": {
     "title": "Suas Tendências",
-    "mood": "Mood",
-    "stress": "Stress",
+    "mood": "Humor",
+    "stress": "Estresse",
     "noData": "Complete check-ins to see your trends"
   },
   "tracks": {
@@ -393,13 +393,13 @@
   "moodGoal.startBreaths": "Iniciar 3 respirações",
   "moodGoal.breathOf": "Respiração {{current}} de {{total}}",
   "moodGoal.whatFeltHard": "O que foi difícil esta semana?",
-  "moodGoal.optional": "(optional)",
+  "moodGoal.optional": "(opcional)",
   "moodGoal.noJudgment": "Sem julgamento. apenas perceba...",
   "moodGoal.whatHelped": "Qual é uma pequena coisa que ajudou?",
   "moodGoal.smallestThing": "Até a menor coisa conta...",
   "moodGoal.adjustTo": "Ajustar para {{value}}",
   "reflection.description": "Dedique um momento para refletir sobre o seu dia. O que está em sua mente?",
-  "reflection.loading": "Loading...",
+  "reflection.loading": "Carregando...",
   "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
   "reflection.goToCheckIn": "Go to check-in",
   "reflection.placeholder": "Como você está se sentindo? O que aconteceu hoje? Pelo que você é grato(a)?",
@@ -423,9 +423,9 @@
   "feedback.other": "Outro",
   "feedback.yourMessage": "Sua mensagem",
   "feedback.placeholder": "Conte-nos o que está em sua mente...",
-  "feedback.submitting": "Submitting...",
+  "feedback.submitting": "A enviar...",
   "feedback.submitted": "Seu feedback foi enviado.",
-  "feedback.error": "Error",
+  "feedback.error": "Erro",
   "feedback.errorDescription": "Não foi possível enviar o feedback.",
   "todaysFocus": {
     "carrying": {
@@ -1466,9 +1466,9 @@
         "body": "Círculos de apoio em grupo, uma biblioteca de cursos guiados, ferramentas para se aterrar ou se reiniciar, e uma forma de encontrar um terapeuta real se ainda não tiver um — tudo aqui, sempre que quiser."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "Os lembretes estão desativados",
+        "body": "Os lembretes de check-in começam desativados. Se quiser um toque gentil todos os dias, abra as configurações de notificações e ative os lembretes à hora que mais lhe convier.",
+        "actionLabel": "Abrir configurações de notificações"
       },
       "betweenSessions": {
         "actionLabel": "Abrir meu terapeuta",
@@ -2969,13 +2969,13 @@
       "oppositeAction": "Ação oposta",
       "valuesCompass": "Bússola de valores",
       "momentRestlessWrite": "Inquietação: próximo passo",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "O seu próprio Momento",
       "momentSelfDoubtWrite": "Insegurança: posta no papel",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Reflexão da Biblioteca",
+      "momentAshamedWrite": "Vergonha: palavras gentis",
+      "momentTearfulWrite": "Vontade de chorar: o que está por trás",
+      "momentDreadingWrite": "Receio: um pequeno passo",
+      "momentGuiltyWrite": "Culpa: reparar ou deixar ir",
       "momentWorstBestLikelyWrite": "Pior, melhor, mais provável",
       "momentMessageMyExWrite": "Uma mensagem que não enviei",
       "momentThinkingAboutThemWrite": "O quadro completo",

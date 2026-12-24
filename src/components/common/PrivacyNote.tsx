@@ -2,6 +2,7 @@ import { Lock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
+import { useSay } from '@/i18n/plain';
 
 interface PrivacyNoteProps {
   className?: string;
@@ -15,9 +16,10 @@ interface PrivacyNoteProps {
  * be sharing, so they are never told it is private to them alone.
  */
 export function PrivacyNote({ className, short = false }: PrivacyNoteProps) {
+  const say = useSay();
   const { t } = useTranslation('common');
   const { hasTherapist, loading } = useLinkedTherapist();
-  if (loading) return <p className={cn('text-[11.5px] leading-snug', className)} aria-hidden="true">&nbsp;</p>;
+  if (loading) return <p className={cn('text-[11.5px] leading-snug', className)} aria-hidden="true">{say(' ')}</p>;
   return (
     <p
       className={cn(

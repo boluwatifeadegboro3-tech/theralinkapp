@@ -785,7 +785,9 @@
       "nextShort": "Seterusnya",
       "planShort": "Pelan",
       "payments": "Pembayaran",
-      "payShort": "Bayar"
+      "payShort": "Bayar",
+      "brief": "Sebelum sesi",
+      "briefShort": "Ringkasan"
     },
     "goals": {
       "title": "Matlamat Rawatan",
@@ -2934,11 +2936,11 @@
         "Perancis",
         "Jerman",
         "Arab",
-        "Hindi",
-        "Urdu",
+        "Bahasa Hindi",
+        "Bahasa Urdu",
         "Portugis",
         "Itali",
-        "Mandarin"
+        "Bahasa Mandarin"
       ],
       "clientCountries": [
         "United Kingdom",
@@ -3299,7 +3301,23 @@
     "toastSelectDateDescription": "Sila pilih tarikh untuk sesi",
     "toastInvalidTimeTitle": "Masa tidak sah",
     "toastInvalidTimeDescription": "Sila pilih tarikh dan masa pada masa hadapan",
-    "toastScheduleFailedDescription": "Gagal menjadualkan sesi video"
+    "toastScheduleFailedDescription": "Gagal menjadualkan sesi video",
+    "bookTitle": "Tempah sesi",
+    "withVideo": "dengan {{name}} · panggilan video",
+    "dayLabel": "Hari",
+    "timeLabel": "Masa",
+    "otherTime": "Masa lain",
+    "lengthLabel": "Tempoh",
+    "minutes": "minit",
+    "customLength": "{{n}} minit",
+    "noteFor": "Nota untuk {{name}}",
+    "optional": "pilihan",
+    "notePlaceholder": "Apa-apa untuk dibawa atau difikirkan sebelum sesi",
+    "paySummary": "{{name}} membayar yuran anda sebanyak {{fee}} untuk mengesahkan. Pautan video muncul dalam sesi anda berdua.",
+    "bookSummary": "Pautan video muncul dalam sesi anda berdua. Tiada aplikasi diperlukan.",
+    "sendTo": "Hantar kepada {{name}}",
+    "bookBtn": "Tempah sesi",
+    "chooseDay": "Pilih hari"
   },
   "taskManager": {
     "title": "Tugas",
@@ -3664,5 +3682,22 @@
     "secret": "Sesiapa yang mempunyai pautan ini boleh melihat waktu sesi anda, jadi simpan untuk diri sendiri. Jika ia terkongsi secara tidak sengaja, gantikannya.",
     "replace": "Ganti pautan",
     "turnOff": "Matikan"
+  },
+  "guideBrief": {
+    "checkInsFailed": "Kami tidak dapat memuatkan semakan klien ini. Sila cuba lagi nanti.",
+    "noCheckIns": "Tiada semakan dikongsi dalam beberapa minggu kebelakangan ini.",
+    "noWords": "Semakan dibuat tanpa nota",
+    "sharingPending": "{{name}} belum memilih apa yang hendak dikongsi dengan anda, jadi tidak banyak yang boleh dijadikan panduan.",
+    "since": "Sejak sesi lepas",
+    "nothingSince": "Tiada apa-apa dikongsi sejak pertemuan terakhir anda.",
+    "points": "Perkara untuk dibincangkan",
+    "youCouldAsk": "Anda boleh bertanya",
+    "fromLast": "Daripada sesi lepas",
+    "helped": "Apa yang membantu minggu ini",
+    "checkIns": "Semakan klien",
+    "checkInsHint": "Buka mana-mana satu untuk membaca seluruh perbualan.",
+    "changed": "Apa yang berubah",
+    "recordOnly": "Ditulis terus daripada apa yang {{name}} pilih untuk dikongsi dan nota anda.",
+    "footer": "Disediakan oleh Thera daripada apa yang {{name}} pilih untuk dikongsi dan nota anda. Semak dengan pertimbangan anda sendiri."
   }
 }

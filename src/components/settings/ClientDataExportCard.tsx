@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { dateLanguage } from '@/lib/dateFormat';
+import { pdfDateLanguage, pdfT } from '@/lib/pdfWords';
 
 /**
  * Lets a client exercise the data-portability right the Privacy Policy
@@ -37,6 +37,7 @@ export function ClientDataExportCard() {
 
       const { default: jsPDF } = await import('jspdf');
       const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+      const words = pdfT(t);
       const pageW = doc.internal.pageSize.getWidth();
       const pageH = doc.internal.pageSize.getHeight();
       const margin = 18;
@@ -77,7 +78,7 @@ export function ClientDataExportCard() {
       const writeSection = (title: string, value: unknown) => {
         writeHeading(title);
         if (value == null || (Array.isArray(value) && value.length === 0)) {
-          writeBody(t('clientDataExportCard.pdf.noRecords'));
+          writeBody(words('clientDataExportCard.pdf.noRecords'));
         } else {
           writeBody(JSON.stringify(value, null, 2));
         }
@@ -87,22 +88,22 @@ export function ClientDataExportCard() {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(18);
       doc.setTextColor(20, 20, 20);
-      doc.text(t('clientDataExportCard.pdf.title'), margin, y);
+      doc.text(words('clientDataExportCard.pdf.title'), margin, y);
       y += 8;
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(120);
-      doc.text(t('clientDataExportCard.pdf.exported', { date: new Date().toLocaleString(dateLanguage()) }), margin, y);
+      doc.text(words('clientDataExportCard.pdf.exported', { date: new Date().toLocaleString(pdfDateLanguage()) }), margin, y);
       y += 4;
-      doc.text(t('clientDataExportCard.pdf.account', { account: user.email ?? user.id }), margin, y);
+      doc.text(words('clientDataExportCard.pdf.account', { account: user.email ?? user.id }), margin, y);
       y += 8;
 
-      writeSection(t('clientDataExportCard.pdf.sections.profile'), profile.data);
-      writeSection(t('clientDataExportCard.pdf.sections.checkIns'), checkIns.data);
-      writeSection(t('clientDataExportCard.pdf.sections.assessments'), assessments.data);
-      writeSection(t('clientDataExportCard.pdf.sections.focusRecommendations'), focusRecs.data);
-      writeSection(t('clientDataExportCard.pdf.sections.actionCompletions'), actions.data);
-      writeSection(t('clientDataExportCard.pdf.sections.toolEntries'), toolEntries.data);
+      writeSection(words('clientDataExportCard.pdf.sections.profile'), profile.data);
+      writeSection(words('clientDataExportCard.pdf.sections.checkIns'), checkIns.data);
+      writeSection(words('clientDataExportCard.pdf.sections.assessments'), assessments.data);
+      writeSection(words('clientDataExportCard.pdf.sections.focusRecommendations'), focusRecs.data);
+      writeSection(words('clientDataExportCard.pdf.sections.actionCompletions'), actions.data);
+      writeSection(words('clientDataExportCard.pdf.sections.toolEntries'), toolEntries.data);
 
       doc.save(`theralink-data-${new Date().toISOString().split('T')[0]}.pdf`);
 

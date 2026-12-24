@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { useTranslation } from 'react-i18next';
 import { Check, Ear, ListChecks, Wind } from 'lucide-react';
 import type { TheraMode } from '@/hooks/useSupportChat';
@@ -21,6 +22,7 @@ const CHOSEN: Record<TheraMode, string> = {
  */
 export function TheraModePicker({ value, onChange, disabled }: { value: TheraMode | null; onChange: (mode: TheraMode | null) => void; disabled?: boolean }) {
   const { t } = useTranslation(['support']);
+  const say = useSay();
   return (
     <fieldset>
       <legend className="mb-3 font-display text-lg text-foreground">
@@ -54,7 +56,7 @@ export function TheraModePicker({ value, onChange, disabled }: { value: TheraMod
       </div>
       <p className="mt-2.5 px-1 text-[13px] text-muted-foreground" aria-live="polite">
         {value
-          ? t(`support:modes.chosenShort.${value}`, CHOSEN[value])
+          ? say(CHOSEN[value])
           : t('support:modes.optional', 'Optional. You can also just start typing.')}
       </p>
     </fieldset>

@@ -5,9 +5,11 @@ import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useFocusActionPlan } from '@/hooks/useFocusActionPlan';
 import { advanceRightNowSequence } from '@/lib/rightNowSequence';
+import { useSay } from '@/i18n/plain';
 
 /** Real-life steps remain instructions, not fabricated in-app exercises or automatic completions. */
 export default function FocusAction() {
+  const say = useSay();
   const { id } = useParams();
   const { data, loading, complete } = useFocusActionPlan();
   const { t } = useTranslation('dashboard');
@@ -28,7 +30,7 @@ export default function FocusAction() {
             <h1 className="font-display text-2xl text-foreground">{action.title}</h1>
             <p className="whitespace-pre-wrap text-base leading-7 text-foreground">{action.body}</p>
             {action.reason && <p className="text-sm leading-6 text-muted-foreground">{action.reason}</p>}
-            {action.duration_min != null && <p className="text-sm text-muted-foreground">{action.duration_min} min</p>}
+            {action.duration_min != null && <p className="text-sm text-muted-foreground">{say('{{duration_min}} min', { duration_min: action.duration_min })}</p>}
             <Button
               disabled={action.status === 'completed'}
               onClick={() => {

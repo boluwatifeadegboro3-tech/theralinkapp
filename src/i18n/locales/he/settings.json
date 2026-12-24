@@ -629,7 +629,10 @@
     "keptToast": "Thera Plus ימשיך",
     "failed": "זה לא הצליח. נסו שוב.",
     "loadFailed": "לא ניתן היה לטעון את התוכנית שלכם.",
-    "retry": "נסו שוב"
+    "retry": "נסו שוב",
+    "none": "אין לכם מינוי. הכול ב-Theralink כלול.",
+    "subscription": "מינוי",
+    "manage": "ניהול או ביטול"
   },
   "profileOverview": {
     "you": "אתם",

@@ -788,7 +788,9 @@
       "nextShort": "הבא",
       "planShort": "תוכנית",
       "payments": "תשלומים",
-      "payShort": "תשלום"
+      "payShort": "תשלום",
+      "brief": "לפני הפגישה",
+      "briefShort": "תקציר"
     },
     "goals": {
       "title": "מטרות טיפול",
@@ -1473,7 +1475,7 @@
     "tierFree": "חינם (גישה מוקדמת)",
     "tierStarter": "Starter",
     "tierPro": "Pro",
-    "tierEnterprise": "Enterprise",
+    "tierEnterprise": "ארגונים",
     "paymentFailed": "התשלום נכשל. {{tier}} מושהה",
     "accessLimited": "הגישה מוגבלת ל-3 מתוך {{count}} הלקוחות שלכם. כל נתוני הלקוחות בטוחים.",
     "updateBilling": "עדכון פרטי החיוב",
@@ -1638,7 +1640,7 @@
       "free": "חינם",
       "starter": "Starter",
       "pro": "Pro",
-      "enterprise": "Enterprise"
+      "enterprise": "ארגונים"
     },
     "customPrice": "מותאם",
     "redirecting": "מפנה...",
@@ -3308,7 +3310,23 @@
     "toastSelectDateDescription": "אנא בחרו תאריך לפגישה",
     "toastInvalidTimeTitle": "שעה לא תקינה",
     "toastInvalidTimeDescription": "אנא בחרו תאריך ושעה עתידיים",
-    "toastScheduleFailedDescription": "קביעת פגישת הווידאו נכשלה"
+    "toastScheduleFailedDescription": "קביעת פגישת הווידאו נכשלה",
+    "bookTitle": "קביעת פגישה",
+    "withVideo": "עם {{name}} · שיחת וידאו",
+    "dayLabel": "יום",
+    "timeLabel": "שעה",
+    "otherTime": "שעה אחרת",
+    "lengthLabel": "משך",
+    "minutes": "דקות",
+    "customLength": "{{n}} דקות",
+    "noteFor": "הערה ל-{{name}}",
+    "optional": "לא חובה",
+    "notePlaceholder": "משהו להביא או לחשוב עליו לפני הפגישה",
+    "paySummary": "הפגישה תאושר לאחר תשלום של {{fee}} מ-{{name}}, לפי התעריף שלכם. קישור הווידאו מופיע בפגישות של שניכם.",
+    "bookSummary": "קישור הווידאו מופיע בפגישות של שניכם. אין צורך באפליקציה.",
+    "sendTo": "שליחה ל-{{name}}",
+    "bookBtn": "קביעת הפגישה",
+    "chooseDay": "בחרו יום"
   },
   "taskManager": {
     "title": "משימות",
@@ -3677,5 +3695,22 @@
     "secret": "כל מי שיש לו את הקישור הזה יכול לראות את שעות הפגישות שלכם, אז שמרו אותו לעצמכם. אם הוא שותף בטעות, החליפו אותו.",
     "replace": "החלפת הקישור",
     "turnOff": "כיבוי"
+  },
+  "guideBrief": {
+    "checkInsFailed": "לא הצלחנו לטעון את הצ'ק-אינים. נסו שוב מאוחר יותר.",
+    "noCheckIns": "לא שותפו צ'ק-אינים בשבועות האחרונים.",
+    "noWords": "צ'ק-אין בלי הערה",
+    "sharingPending": "עדיין אין בחירה מצד {{name}} מה לשתף אתכם, ולכן אין הרבה על מה להתבסס.",
+    "since": "מאז הפגישה האחרונה",
+    "nothingSince": "לא שותף דבר מאז שנפגשתם לאחרונה.",
+    "points": "נקודות לשיחה",
+    "youCouldAsk": "אפשר לשאול",
+    "fromLast": "מהפגישה האחרונה",
+    "helped": "מה עזר השבוע",
+    "checkIns": "הצ'ק-אינים",
+    "checkInsHint": "פתחו כל אחד מהם כדי לקרוא את השיחה המלאה.",
+    "changed": "מה השתנה",
+    "recordOnly": "נכתב ישירות מתוך מה ששותף לפי בחירת {{name}} ומתוך ההערות שלכם.",
+    "footer": "הוכן על ידי Thera מתוך מה ששותף לפי בחירת {{name}} ומתוך ההערות שלכם. בדקו אותו מול שיקול הדעת שלכם."
   }
 }

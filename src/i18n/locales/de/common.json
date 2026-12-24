@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Startseite",
-    "dashboard": "Dashboard",
+    "dashboard": "Übersicht",
     "tracks": "Kurse",
     "circles": "Kreise",
     "skills": "Fähigkeiten",
@@ -14,7 +14,7 @@
     "findTherapist": "Therapeuten finden",
     "therapistPortal": "Therapeuten-Portal",
     "moderation": "Moderation",
-    "admin": "Admin",
+    "admin": "Administrator",
     "enterprise": "Unternehmen",
     "checkIn": "Check-in",
     "clients": "Klienten",
@@ -27,17 +27,17 @@
     "growth": "Mein Fortschritt",
     "progress": "Fortschritt",
     "applyTherapist": "Als Therapeut bewerben",
-    "reflections": "Reflections",
+    "reflections": "Reflexionen",
     "history": "Verlauf",
     "getHelpNow": "Jetzt Hilfe holen",
     "talkToThera": "Darüber sprechen",
     "menu": "Menü",
     "getSupportNow": "Jetzt Hilfe holen",
-    "support": "Support",
+    "support": "Hilfe",
     "more": "Mehr",
     "talk": "Reden",
     "writeItOut": "Schreib es auf",
-    "exercises": "Toolkit",
+    "exercises": "Werkzeugkasten",
     "myTherapist": "Mein Therapeut",
     "myProgramme": "Mein Programm",
     "library": "Bibliothek",
@@ -348,7 +348,7 @@
     "requestCancelled": "Anfrage storniert",
     "couldNotCancelRequest": "Anfrage konnte nicht storniert werden.",
     "availability": "Verfügbarkeit",
-    "start": "Start",
+    "start": "Starten",
     "markComplete": "Als abgeschlossen markieren",
     "useAvailabilityTab": "Nutzen Sie den Tab „Verfügbarkeit“, um eine Sitzung anzufragen.",
     "selectSlotDesc": "Wählen Sie unten einen verfügbaren Termin, um eine Sitzung mit {{name}} anzufragen.",
@@ -633,7 +633,7 @@
           "body": "Krisentelefone für Ihr Land"
         },
         "toolkit": {
-          "title": "Toolkit",
+          "title": "Werkzeugkasten",
           "body": "Übungen aus KVT, ACT und DBT"
         },
         "checkIn": {
@@ -695,7 +695,7 @@
   },
   "becomeTherapistPage": {
     "signIn": "Anmelden",
-    "dashboard": "Dashboard",
+    "dashboard": "Übersicht",
     "heroBadge": "Treten Sie unserem verifizierten Therapeutennetzwerk bei",
     "heroTitle": "Helfen Sie Menschen zu heilen. zu Ihren Bedingungen.",
     "heroSubtitle": "Werden Sie Teil des professionellen Netzwerks von Theralink und unterstützen Sie Klienten zwischen den Sitzungen mit evidenzbasierten Werkzeugen, KI-gestützter Sitzungsvorbereitung und Einblicken in Echtzeit.",
@@ -752,7 +752,7 @@
         "description": "Führen Sie ein kurzes Verifizierungsgespräch zu Ihren Qualifikationen"
       },
       "start": {
-        "title": "Start",
+        "title": "Starten",
         "description": "Greifen Sie auf Ihre Konsole zu und beginnen Sie, sich mit Klienten zu verbinden"
       }
     },
@@ -813,7 +813,7 @@
           "body": "Ein kurzes Gespräch zu Ihren Qualifikationen."
         },
         "start": {
-          "title": "Start",
+          "title": "Starten",
           "body": "Öffnen Sie Ihre Konsole und laden Sie Klienten ein."
         }
       },
@@ -901,7 +901,7 @@
     "notificationSettings": "Benachrichtigungseinstellungen",
     "actions": {
       "review": "Prüfung",
-      "start": "Start",
+      "start": "Starten",
       "reply": "Antworten",
       "viewSession": "Sitzung ansehen"
     },
@@ -1110,7 +1110,7 @@
     "createError": "Ticket konnte nicht erstellt werden. Bitte versuche es erneut.",
     "empty": "Du hast noch keine Support-Tickets eröffnet.",
     "backToList": "Zurück zu den Tickets",
-    "supportTeam": "Support",
+    "supportTeam": "Hilfe",
     "you": "Du",
     "replyPlaceholder": "Antwort schreiben…",
     "send": "Senden",
@@ -1162,7 +1162,7 @@
     "getHelp": "Jetzt Hilfe holen",
     "talkThera": "Mit Thera darüber sprechen",
     "kindRead": "Bibliothek",
-    "start": "Start",
+    "start": "Starten",
     "metaTitle": "Suche | Theralink",
     "metaDescription": "Finde die richtige Hilfe für das, was du gerade durchmachst.",
     "kindMoment": "Moment",

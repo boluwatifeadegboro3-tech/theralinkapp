@@ -1,3 +1,5 @@
+import { useSay } from '@/i18n/plain';
+import { useReading } from '@/hooks/useReading';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SkillPracticeModal } from '@/components/skills';
@@ -44,7 +46,9 @@ const imageFor = (category: string, index: number) => {
  * over time, as opposed to the one-off tools you open in a hard moment.
  */
 export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }: { initialSearch?: string; openSkillId?: string | null; onOpened?: () => void } = {}) {
+  const { read } = useReading();
   const { t, i18n } = useTranslation('skills');
+  const say = useSay();
   const { user } = useAuth();
   const { skills, isLoading, logPractice, getSkillPracticeCount } = useSkillPractice();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
@@ -117,14 +121,14 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
         <>
           <TopicPicker
             label={t('skillsPanel.pickTopic', 'Pick a topic')}
-            items={groups.map((g) => ({ id: g.id, label: t(`skillsPanel.groups.${g.id}`, g.label), image: imageFor(g.categories[0], 0) ?? '' }))}
+            items={groups.map((g) => ({ id: g.id, label: say(g.label), image: imageFor(g.categories[0], 0) ?? '' }))}
             selected={picked?.id ?? ''}
             onSelect={setPickedGroup}
           />
           {picked && (
             <section aria-labelledby="picked-practice" className="overflow-hidden rounded-[24px] border border-card-border bg-card">
               <div className="px-5 pb-2 pt-5">
-                <h3 id="picked-practice" className="font-display text-[21px] leading-tight text-foreground">{t(`skillsPanel.groups.${picked.id}`, picked.label)}</h3>
+                <h3 id="picked-practice" className="font-display text-[21px] leading-tight text-foreground">{say(picked.label)}</h3>
                 <p className="mt-1 text-[14px] leading-snug text-muted-foreground">{t('skillsPanel.groupLead', 'Short practices to repeat. They get easier each time.')}</p>
               </div>
               <p className="mx-5 my-3 rounded-[14px] bg-sage-pale/70 px-4 py-3 text-[13.5px] leading-relaxed text-forest">
@@ -136,12 +140,12 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
                   <li key={skill.id} className="border-t border-border/50">
                     <button type="button" onClick={() => open(skill)} className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[15px] font-semibold leading-snug text-foreground">{skill.name}</span>
-                        {skill.description && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{skill.description}</span>}
+                        <span className="block text-[15px] font-semibold leading-snug text-foreground">{read(skill.name)}</span>
+                        {skill.description && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{read(skill.description)}</span>}
                         {dots(skill.id)}
                       </span>
                       <span className="shrink-0 text-[12px] text-muted-foreground">{t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' })}</span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
                     </button>
                   </li>
                 ))}

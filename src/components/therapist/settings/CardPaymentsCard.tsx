@@ -9,6 +9,7 @@ import { readFunctionError } from '@/lib/functionError';
 import { useSearchParams } from 'react-router-dom';
 import { connectState, type StripeConnectStatus } from '@/lib/stripeConnectStatus';
 import { goToPayment, isFramed } from '@/lib/goToPayment';
+import { useSay } from '@/i18n/plain';
 
 type Status = StripeConnectStatus;
 
@@ -17,6 +18,7 @@ type Status = StripeConnectStatus;
  * logged session charges then go straight to them.
  */
 export function CardPaymentsCard({ variant = 'default' }: { variant?: 'default' | 'row' } = {}) {
+  const say = useSay();
   const { toast } = useToast();
   const [status, setStatus] = useState<Status | null>(null);
   const [busy, setBusy] = useState(false);
@@ -68,7 +70,7 @@ export function CardPaymentsCard({ variant = 'default' }: { variant?: 'default' 
       body: { action, origin: window.location.origin, returnTo: `${window.location.pathname}${window.location.search}` },
     }); } catch {
       tab?.close(); setBusy(false);
-      toast({ title: "Couldn't open Stripe", description: 'Please check your connection and try again.', variant: 'destructive' });
+      toast({ title: say("Couldn't open Stripe"), description: say('Please check your connection and try again.'), variant: 'destructive' });
       return;
     }
     const { data, error } = result;
@@ -82,8 +84,8 @@ export function CardPaymentsCard({ variant = 'default' }: { variant?: 'default' 
         return;
       }
       toast({
-        title: "Couldn't open Stripe",
-        description: typeof body?.error === 'string' ? body.error : 'Please try again.',
+        title: say("Couldn't open Stripe"),
+        description: typeof body?.error === 'string' ? body.error : say('Please try again.'),
         variant: 'destructive',
       });
       return;
@@ -116,40 +118,40 @@ export function CardPaymentsCard({ variant = 'default' }: { variant?: 'default' 
         )}
         <div className="min-w-0">
           {row ? (
-            <h3 className="text-[15px] font-semibold text-foreground">Card payments</h3>
+            <h3 className="text-[15px] font-semibold text-foreground">{say('Card payments')}</h3>
           ) : (
             <p className="text-sm font-medium text-foreground flex items-center gap-2">
-              Card payments
-              {ready && <Badge variant="secondary" className="text-[10px]">Ready</Badge>}
+              {say('Card payments')}
+              {ready && <Badge variant="secondary" className="text-[10px]">{say('Ready')}</Badge>}
             </p>
           )}
           <p className={row ? 'text-[13px] text-muted-foreground' : 'text-xs text-muted-foreground'}>
-            {fetchFailed ? "We couldn't check Stripe. Your previous setup hasn't been changed."
+            {fetchFailed ? say("We couldn't check Stripe. Your previous setup hasn't been changed.")
               : notEnabled
-              ? "Card payments aren't switched on for Theralink yet. Stripe Connect needs to be turned on in the Theralink Stripe account first."
+              ? say("Card payments aren't switched on for Theralink yet. Stripe Connect needs to be turned on in the Theralink Stripe account first.")
               : ineligible
-              ? 'Only approved therapist accounts can link Stripe. Sign in with your therapist account to set this up.'
+              ? say('Only approved therapist accounts can link Stripe. Sign in with your therapist account to set this up.')
               : ready
-              ? (row ? 'Ready · money goes to your Stripe account' : 'Clients can pay the sessions you log by card. Money goes straight to your Stripe account.')
+              ? (row ? say('Ready · money goes to your Stripe account') : say('Clients can pay the sessions you log by card. Money goes straight to your Stripe account.'))
               : state === 'reviewing'
-                ? 'Stripe is reviewing your information. Card payments are not ready yet.'
+                ? say('Stripe is reviewing your information. Card payments are not ready yet.')
               : started
-                ? 'Finish your Stripe setup so clients can pay you by card.'
-                : row ? 'Connect Stripe to take cards' : 'Link your Stripe account so clients can pay the sessions you log by card, straight to you.'}
+                ? say('Finish your Stripe setup so clients can pay you by card.')
+                : row ? say('Connect Stripe to take cards') : say('Link your Stripe account so clients can pay the sessions you log by card, straight to you.')}
           </p>
           {status?.requirements && status.requirements.length > 0 && <ul className="mt-2 text-xs text-muted-foreground list-disc pl-4 space-y-1">{status.requirements.map(item => <li key={item}>{item}</li>)}</ul>}
-          {ready && status?.payouts_enabled === false && <p className="mt-2 text-xs text-muted-foreground">Card payments are enabled, but Stripe still needs information before paying out to your bank.</p>}
+          {ready && status?.payouts_enabled === false && <p className="mt-2 text-xs text-muted-foreground">{say('Card payments are enabled, but Stripe still needs information before paying out to your bank.')}</p>}
         </div>
       </div>
       <div className="flex items-center gap-1 shrink-0">
-      {(!row || started || fetchFailed) && <Button variant="ghost" size="icon" className={row ? 'h-9 w-9 rounded-full' : undefined} onClick={() => { void refresh(); }} disabled={checking} aria-label="Refresh payment status" title="Refresh payment status"><RefreshCw className="h-4 w-4" /></Button>}
+      {(!row || started || fetchFailed) && <Button variant="ghost" size="icon" className={row ? 'h-9 w-9 rounded-full' : undefined} onClick={() => { void refresh(); }} disabled={checking} aria-label={say('Refresh payment status')} title={say('Refresh payment status')}><RefreshCw className="h-4 w-4" /></Button>}
       {status === null && !fetchFailed ? (
         <BrandLoader className="h-4 w-4" />
-      ) : fetchFailed && status === null ? <Button variant="outline" onClick={() => { void refresh(); }}>Retry</Button> : ineligible ? null : ready ? (
-        <Button variant={row ? 'ghost' : 'outline'} size="sm" className={row ? 'rounded-full font-semibold' : undefined} onClick={() => open('dashboard')} disabled={busy}>Open Stripe</Button>
+      ) : fetchFailed && status === null ? <Button variant="outline" onClick={() => { void refresh(); }}>{say('Retry')}</Button> : ineligible ? null : ready ? (
+        <Button variant={row ? 'ghost' : 'outline'} size="sm" className={row ? 'rounded-full font-semibold' : undefined} onClick={() => open('dashboard')} disabled={busy}>{say('Open Stripe')}</Button>
       ) : (
         <Button size="sm" className={row ? 'rounded-full font-semibold' : undefined} onClick={() => open('onboard')} disabled={busy}>
-          {busy ? <BrandLoader className="h-3.5 w-3.5" /> : started ? 'Finish setup' : 'Set up'}
+          {busy ? <BrandLoader className="h-3.5 w-3.5" /> : started ? say('Finish setup') : say('Set up')}
         </Button>
       )}
       </div>

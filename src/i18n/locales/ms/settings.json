@@ -393,9 +393,9 @@
       "Portugis",
       "Poland",
       "Arab",
-      "Urdu",
-      "Hindi",
-      "Mandarin",
+      "Bahasa Urdu",
+      "Bahasa Hindi",
+      "Bahasa Mandarin",
       "Kantonis"
     ],
     "sessionFormats": {
@@ -629,7 +629,10 @@
     "keptToast": "Thera Plus akan diteruskan",
     "failed": "Itu tidak berjaya. Sila cuba lagi.",
     "loadFailed": "Pelan anda tidak dapat dimuatkan.",
-    "retry": "Cuba lagi"
+    "retry": "Cuba lagi",
+    "none": "Anda tiada langganan. Semua yang ada dalam Theralink disertakan.",
+    "subscription": "Langganan",
+    "manage": "Urus atau batalkan"
   },
   "profileOverview": {
     "you": "Anda",

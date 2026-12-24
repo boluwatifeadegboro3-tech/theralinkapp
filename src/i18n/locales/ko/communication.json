@@ -116,9 +116,9 @@
       "completed": "완료",
       "skipped": "건너뜀"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "통화를 준비하고 있어요…",
+    "linkError": "지금은 통화를 열 수 없었어요.",
+    "tryAgain": "다시 시도",
     "days_other": "{{count}}일",
     "message": "{{name}} 님에게 메시지",
     "therapistFallback": "담당 치료사",

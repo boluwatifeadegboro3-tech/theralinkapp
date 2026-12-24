@@ -1,10 +1,10 @@
 {
   "header": {
     "title": "Unternehmensportal",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Übersicht"
   },
   "tabs": {
-    "dashboard": "Dashboard",
+    "dashboard": "Übersicht",
     "members": "Mitglieder",
     "departments": "Abteilungen",
     "invite": "Einladen",
@@ -84,7 +84,7 @@
   "license": {
     "standard": "Standard",
     "premium": "Premium",
-    "enterprise": "Enterprise"
+    "enterprise": "Unternehmen"
   },
   "orgAnalytics": {
     "moreDataNeeded": "Mehr Daten erforderlich",
@@ -203,7 +203,7 @@
     "title": "Organisationsmitglieder",
     "memberCount_one": "{{count}} Mitglied in Ihrer Organisation",
     "memberCount_other": "{{count}} Mitglieder in Ihrer Organisation",
-    "admin": "Admin",
+    "admin": "Administrator",
     "joined": "Beigetreten am {{date}}",
     "removeAdmin": "Admin entfernen",
     "makeAdmin": "Zum Admin machen",
@@ -473,7 +473,7 @@
     "createFirstBtn": "Erste Abteilung erstellen",
     "avgMood": "Ø Stimmung",
     "avgStress": "Ø Stress",
-    "engagement": "Engagement",
+    "engagement": "Beteiligung",
     "analyticsAvailableWith": "Analysen verfügbar mit {{count}} weiteren Mitgliedern",
     "membersLabel": "Mitglieder",
     "noMembersAssigned": "Keine Mitglieder zugewiesen",

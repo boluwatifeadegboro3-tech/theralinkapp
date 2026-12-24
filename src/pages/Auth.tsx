@@ -27,6 +27,7 @@ import { captureAttribution, recordAttributionForCurrentUser } from '@/lib/signu
 import { CLIENT_TERMS_VERSION } from '@/lib/legalVersion';
 import { safeAuthDestination } from '@/lib/authDestination';
 import { classifySignInFailure } from '@/lib/signInFailure';
+import { useSay, withParts } from '@/i18n/plain';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -38,20 +39,26 @@ interface QuestionnaireResponses {
   additionalContext: string;
 }
 
+const FORM_ERRORS = {
+  email: 'Please enter a valid email address',
+  short: 'Password must be at least 6 characters',
+  mismatch: "Passwords don't match",
+};
+
 const authSchema = z.object({
-  email: z.string().trim().email('Please enter a valid email address'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
+  email: z.string().trim().email(FORM_ERRORS.email),
+  password: z.string().min(6, FORM_ERRORS.short),
 });
 
 const emailSchema = z.object({
-  email: z.string().trim().email('Please enter a valid email address'),
+  email: z.string().trim().email(FORM_ERRORS.email),
 });
 
 const passwordSchema = z.object({
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-  confirmPassword: z.string().min(6, 'Password must be at least 6 characters'),
+  password: z.string().min(6, FORM_ERRORS.short),
+  confirmPassword: z.string().min(6, FORM_ERRORS.short),
 }).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
+  message: FORM_ERRORS.mismatch,
   path: ["confirmPassword"],
 });
 
@@ -63,6 +70,7 @@ const REFERRAL_CODE_KEY = 'theralink_referral_code';
 const OAUTH_PENDING_KEY = 'theralink_oauth_pending';
 
 export default function Auth() {
+  const say = useSay();
   usePageMeta(PAGE_META.auth);
   const { t } = useTranslation('auth');
   const BRAND_FEATURES = [
@@ -669,7 +677,7 @@ export default function Auth() {
             <h1 className="mt-2 font-display text-[48px] leading-none tracking-[0.02em] text-forest">Theralink</h1>
           </Link>
           <div className="mt-14 w-full space-y-4 rounded-[28px] bg-background/75 p-5 shadow-[0_20px_60px_-30px_hsl(var(--foreground)/0.6)] backdrop-blur-md sm:mt-16">
-            <div className="grid grid-cols-2 gap-1 rounded-full bg-muted/80 p-1" role="tablist" aria-label="Sign in or create an account">
+            <div className="grid grid-cols-2 gap-1 rounded-full bg-muted/80 p-1" role="tablist" aria-label={say('Sign in or create an account')}>
               {(['login', 'signup'] as const).map((m) => (
                 <button
                   key={m}
@@ -783,13 +791,13 @@ export default function Auth() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
             <Mail className="h-6 w-6 text-primary" aria-hidden="true" />
           </div>
-          <h1 className="font-display text-3xl text-foreground">Check your inbox</h1>
+          <h1 className="font-display text-3xl text-foreground">{say('Check your inbox')}</h1>
           <p className="text-sm text-muted-foreground">
-            We sent a link to <strong className="text-foreground">{confirmEmailSentTo}</strong>. Open it to finish creating your account.
+            {withParts(say('We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.', { email: confirmEmailSentTo }), { strong: (words) => <strong className="text-foreground">{words}</strong> })}
           </p>
-          <p className="text-xs text-muted-foreground">Can't see it? Check your spam folder, or go back and check the address.</p>
+          <p className="text-xs text-muted-foreground">{say("Can't see it? Check your spam folder, or go back and check the address.")}</p>
           <Button variant="outline" className="rounded-full" onClick={() => { setConfirmEmailSentTo(null); handleModeChange('login'); }}>
-            Back to log in
+            {say('Back to log in')}
           </Button>
         </div>
       </div>
@@ -814,7 +822,7 @@ export default function Auth() {
           }}
         >
           <ArrowLeft className="h-4 w-4 mr-1" />
-          Back
+          {say('Back')}
         </Button>
       </div>
 
@@ -887,7 +895,7 @@ export default function Auth() {
                     required
                   />
                 </div>
-                {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
+                {errors.email && <p className="text-sm text-destructive">{say(errors.email)}</p>}
               </div>
             )}
 
@@ -916,7 +924,7 @@ export default function Auth() {
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                {errors.password && <p className="text-sm text-destructive">{errors.password}</p>}
+                {errors.password && <p className="text-sm text-destructive">{say(errors.password)}</p>}
               </div>
             )}
 
@@ -954,7 +962,7 @@ export default function Auth() {
                     required
                   />
                 </div>
-                {errors.confirmPassword && <p className="text-sm text-destructive">{errors.confirmPassword}</p>}
+                {errors.confirmPassword && <p className="text-sm text-destructive">{say(errors.confirmPassword)}</p>}
               </div>
             )}
 

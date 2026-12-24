@@ -166,7 +166,8 @@
       "answer": "Dari konsol ahli terapi anda, anda menghantar jemputan e-mel peribadi. Klien anda mendaftar dalam masa kurang daripada seminit dan menyertai beban kes anda. Percuma sepenuhnya untuk mereka."
     },
     "q4": {
-      "question": "Adakah ia benar-benar percuma untuk klien saya?"
+      "question": "Adakah ia benar-benar percuma untuk klien saya?",
+      "answer": "Klien anda tidak membayar apa-apa untuk menyertai anda, membuat semakan atau menghantar mesej kepada anda. Yuran sesi anda tetapkan sendiri. Lihat <pricing>harga untuk ahli terapi</pricing>."
     },
     "q5": {
       "question": "Apakah yang berlaku kepada data klien jika saya membatalkan langganan?",
@@ -183,7 +184,8 @@
         "answer": "Tidak. Theralink berfungsi sama ada anda sedang berjumpa ahli terapi atau tidak. Ia ialah ruang peribadi untuk menyemak diri anda dan mendapatkan sokongan di antara detik-detik sukar dalam hidup."
       },
       "q2": {
-        "question": "Adakah ia benar-benar percuma?"
+        "question": "Adakah ia benar-benar percuma?",
+        "answer": "Ya. Semua yang ada dalam Theralink adalah percuma, termasuk sehingga 100 balasan sehari daripada Thera, teman AI kami. Ahli terapi mungkin mengenakan bayaran untuk sesi mereka."
       },
       "q3": {
         "question": "Adakah maklumat saya peribadi?",

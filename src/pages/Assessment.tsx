@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
@@ -76,6 +77,7 @@ const CHECKUP_GROUPS: { title: string; ids: AssessmentType[] }[] = [
 
 export default function Assessment() {
   const { t } = useTranslation('assessments');
+  const say = useSay();
   const { type } = useParams<{ type: string }>();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
@@ -162,7 +164,7 @@ export default function Assessment() {
 
           {CHECKUP_GROUPS.map((group) => (
             <section key={group.title} aria-labelledby={`checkups-${group.ids[0]}`} className="mt-8">
-              <h2 id={`checkups-${group.ids[0]}`} className="font-display text-[22px] leading-tight text-foreground">{t(`assessmentsPage.groups.${group.ids[0]}`, group.title)}</h2>
+              <h2 id={`checkups-${group.ids[0]}`} className="font-display text-[22px] leading-tight text-foreground">{say(group.title)}</h2>
               <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
                 {group.ids.map((id) => {
                   const plain = PLAIN[id];
@@ -182,7 +184,7 @@ export default function Assessment() {
                         </span>
                       )}
                       <span className="relative p-3">
-                        <span className="block font-display text-[17px] leading-tight text-background">{t(`assessmentsPage.plain.${id}`, plain.name)}</span>
+                        <span className="block font-display text-[17px] leading-tight text-background">{say(plain.name)}</span>
                         <span className="mt-0.5 block text-[12px] text-background/85">{plain.minutes}</span>
                       </span>
                     </Link>

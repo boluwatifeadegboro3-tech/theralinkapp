@@ -563,48 +563,48 @@
             "time": "5 منٹ"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "شرمندگی کم کریں",
+            "description": "شرمندگی یا خجالت کی تیز لہر کو نرم کریں",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "جب آنسو قریب ہوں",
+            "description": "آنسوؤں کی لہر کو محفوظ طریقے سے گزرنے دیں",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "آنے والی بات کا ڈر",
+            "description": "آنے والی کسی بات کے ڈر کو ایک چھوٹے قدم میں بدلیں",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "احساسِ جرم سے نمٹنا",
+            "description": "دیکھیں کہ احساسِ جرم بجا ہے یا نہیں، پھر تلافی کریں یا اسے جانے دیں",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "جب دل دکھ رہا ہو",
+            "description": "بریک اپ یا رشتہ کھونے کے بعد کے درد کو سنبھالیں",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "جب حسد محسوس ہو",
+            "description": "حسد یا رشک کو محسوس کریں، مگر اس کے زیرِ اثر کوئی قدم نہ اٹھائیں",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "گھر کی یاد",
+            "description": "گھر کی یاد یا کسی دور والے کی کمی محسوس ہونے پر تسلی",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "امتحان یا انٹرویو کی گھبراہٹ",
+            "description": "امتحان، ٹیسٹ یا انٹرویو سے پہلے گھبراہٹ کم کریں",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "جھگڑے کے بعد",
+            "description": "جھگڑے کے بعد ٹھنڈے ہوں اور اگلا پرسکون قدم چنیں",
             "time": "3 min"
           },
           "come-back-to-now": {
@@ -844,7 +844,11 @@
       "course": "کورس"
     },
     "backTo": "{{section}} پر واپس",
-    "unsavedWhat": "اس مشق میں آپ نے جو لکھا ہے"
+    "unsavedWhat": "اس مشق میں آپ نے جو لکھا ہے",
+    "pickTopic": "ایک موضوع چنیں",
+    "howToUse": "استعمال کا طریقہ",
+    "howToUseBody": "سب سے مختصر مشق سے شروع کریں۔ اگر مدد ملے تو اسے محفوظ کر لیں۔ اگر نہیں، تو اگلی آزمائیں۔",
+    "seeAllInTopic": "اس موضوع کی تمام {{count}} دیکھیں"
   },
   "habitTracker": {
     "title": "عادت ٹریکر",
@@ -1444,8 +1448,8 @@
         "title": "حد طے کرنا",
         "script": "میں ہمارے تعلق کی قدر کرتا ہوں، اور مجھے آپ کے ساتھ دیانتدار ہونے کی ضرورت ہے۔ جب [صورتحال]، میں [جذبہ] محسوس کرتا ہوں۔ آگے بڑھتے ہوئے، مجھے [مخصوص حد] کی ضرورت ہے۔ مجھے امید ہے آپ سمجھ سکتے ہیں کہ یہ اپنا خیال رکھنے کے بارے میں ہے، آپ کو مسترد کرنے کے بارے میں نہیں۔",
         "placeholders": [
-          "situation",
-          "emotion",
+          "صورتحال",
+          "جذبہ",
           "مخصوص حد"
         ]
       },
@@ -1455,7 +1459,7 @@
         "title": "شائستگی سے انکار کرنا",
         "script": "میرے بارے میں سوچنے کا شکریہ۔ میں ابھی [درخواست] کرنے کے قابل نہیں ہوں۔ آپ کی سمجھ کا شکریہ۔",
         "placeholders": [
-          "request"
+          "درخواست"
         ]
       },
       {
@@ -1464,8 +1468,8 @@
         "title": "مدد مانگنا",
         "script": "میں [صورتحال] کے ساتھ جدوجہد کر رہا ہوں اور واقعی کچھ مدد استعمال کر سکتا ہوں۔ کیا آپ مجھے [مخصوص درخواست] میں مدد کر سکتے ہیں؟ اس کا میرے لیے بہت مطلب ہوگا۔",
         "placeholders": [
-          "situation",
-          "specific ask"
+          "صورتحال",
+          "واضح درخواست"
         ]
       },
       {
@@ -1474,8 +1478,8 @@
         "title": "مایوسی کا اظہار کرنا",
         "script": "میں کچھ شیئر کرنا چاہتا ہوں جو میرے ذہن میں رہا ہے۔ جب [واقعہ ہوا]، میں مایوس محسوس کیا کیونکہ میں [توقع] کی امید کر رہا تھا۔ میں آپ کو موردِ الزام نہیں ٹھہرا رہا۔ میں صرف چاہتا تھا کہ آپ جانیں کہ اس نے مجھے کیسے متاثر کیا۔",
         "placeholders": [
-          "event happened",
-          "expectation"
+          "جو واقعہ ہوا",
+          "توقع"
         ]
       },
       {
@@ -1485,7 +1489,7 @@
         "script": "میں نے [مخصوص رویہ] نوٹ کیا اور اپنا نقطہ نظر شیئر کرنا چاہتا تھا۔ میں سمجھتا ہوں [مشاہدہ/اثر]۔ اس پر آپ کی رائے کیا ہے؟ میں آپ کا نقطہ نظر سننے کے لیے کھلا ہوں۔",
         "placeholders": [
           "مخصوص رویہ",
-          "observation/impact"
+          "مشاہدہ/اثر"
         ]
       },
       {
@@ -1499,13 +1503,13 @@
         ]
       },
       {
-        "id": "need",
+        "id": "ضرورت",
         "category": "needs",
         "title": "ایک مشکل گفتگو شروع کرنا",
         "script": "کچھ ہے جو میں بتانا چاہتا رہا ہوں۔ میں [جذبہ] محسوس کر رہا ہوں کیونکہ مجھے مزید [ضرورت] کی ضرورت ہے۔ کیا آپ [مخصوص درخواست] کے لیے کھلے ہوں گے؟",
         "placeholders": [
-          "emotion",
-          "need",
+          "جذبہ",
+          "ضرورت",
           "مخصوص درخواست"
         ]
       }

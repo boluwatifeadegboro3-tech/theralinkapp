@@ -36,8 +36,8 @@
       "work-and-money": "పని మరియు డబ్బు",
       "identity-and-meaning": "గుర్తింపు మరియు అర్థం",
       "parenting": "పిల్లల పెంపకం",
-      "pressure-and-overload": "Pressure and overload",
-      "body-image-and-eating": "Body image and eating",
+      "pressure-and-overload": "ఒత్తిడి, అధిక భారం",
+      "body-image-and-eating": "శరీరంపై అభిప్రాయం, ఆహారం",
       "neurodivergence": "న్యూరోడైవర్జెన్స్",
       "addiction-and-recovery": "వ్యసనం మరియు కోలుకోవడం"
     },
@@ -67,7 +67,19 @@
     "weekCourseTitle": "ఆగిపోయిన చోటు నుండి కదలడానికి ఒక వారం",
     "weekCourseDescription": "ఏడు రోజుల పాటు, రోజుకు ఒక ప్రశ్న, ఒక ఆచరణాత్మక అడుగు. మీ సొంత వేగంతో సాగండి.",
     "searching": "వెతుకుతోంది…",
-    "startHereReads": "ఇక్కడ ప్రారంభించడానికి పఠనాలు"
+    "startHereReads": "ఇక్కడ ప్రారంభించడానికి పఠనాలు",
+    "pickTopic": "ఒక అంశాన్ని ఎంచుకోండి",
+    "nextCourse": "కోర్సు",
+    "nextExercises": "వ్యాయామాలు",
+    "nextExercisesTitle": "దీని కోసం వ్యాయామాలు",
+    "nextPractice": "రోజువారీ సాధన",
+    "nextPracticeTitle": "ప్రతిరోజూ చేయడానికి ఒక చిన్న సాధన",
+    "takeItFurther": "మరో అడుగు ముందుకు",
+    "takeItFurtherLead": "చదవడం సహాయపడుతుంది. చదివినదాన్ని ఆచరణలో పెట్టడం ఇంకా ఎక్కువ సహాయపడుతుంది.",
+    "whereToStart": "ఎక్కడ మొదలుపెట్టాలి",
+    "whereToStartBody": "ఒకటి చదవండి, తర్వాత చివర్లో అది సూచించినదాన్ని ప్రయత్నించండి. ఒక్కోటి చదవడానికి కొన్ని నిమిషాలు పడుతుంది.",
+    "minShort": "{{count}} నిమి",
+    "seeAllArea": "{{area}}లో ఉన్నవన్నీ చూడండి"
   },
   "list": {
     "recommended": "మీ కోసం సిఫార్సు చేయబడినవి",

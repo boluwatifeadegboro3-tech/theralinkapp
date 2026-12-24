@@ -14,6 +14,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
+import { useSay } from '@/i18n/plain';
 
 const SENSE_KEYS = ['see', 'hear', 'feel', 'smell'] as const;
 
@@ -23,6 +24,7 @@ interface SafePlace {
 }
 
 export function SafePlaceVisualization() {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { toast } = useToast();
@@ -56,7 +58,7 @@ export function SafePlaceVisualization() {
     setSavedPlace(place);
     const parts = SENSE_KEYS.map((k) => (place.senses[k]?.trim() ? `${t(`tools.safePlace.${k}`)}: ${place.senses[k].trim()}` : null)).filter(Boolean);
     if (parts.length) {
-      const label = place.name.trim() ? `"${place.name.trim()}"` : 'their safe place';
+      const label = place.name.trim() ? `"${place.name.trim()}"` : say('their safe place');
       import('@/lib/memory').then(({ rememberFromText }) =>
         rememberFromText({ text: `Imagined safe place, ${label} — ${parts.join('; ')}`, source_type: 'tool_entry' })
       );

@@ -1473,9 +1473,9 @@
         "body": "Кола групової підтримки, бібліотека курсів із супроводом, інструменти для «заземлення» чи перезавантаження та спосіб знайти справжнього терапевта, якщо у вас його ще немає — усе тут, коли вам це знадобиться."
       },
       "reminders": {
-        "title": "Reminders are off",
-        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
-        "actionLabel": "Open notification settings"
+        "title": "Нагадування вимкнено",
+        "body": "Нагадування про чек-іни спочатку вимкнені. Якщо вам хочеться отримувати м'яке нагадування щодня, відкрийте налаштування сповіщень і ввімкніть нагадування на зручний час.",
+        "actionLabel": "Відкрити налаштування сповіщень"
       },
       "betweenSessions": {
         "actionLabel": "Відкрити мого терапевта",
@@ -2998,13 +2998,13 @@
       "oppositeAction": "Протилежна дія",
       "valuesCompass": "Компас цінностей",
       "momentRestlessWrite": "Неспокій: наступний крок",
-      "momentCustomWrite": "Your own Moment",
+      "momentCustomWrite": "Ваш власний момент",
       "momentSelfDoubtWrite": "Сумніви: записано",
-      "libraryGuideReflection": "Library reflection",
-      "momentAshamedWrite": "Ashamed: kind words",
-      "momentTearfulWrite": "Tearful: what it is about",
-      "momentDreadingWrite": "Dreading: one small step",
-      "momentGuiltyWrite": "Guilt: repair or release",
+      "libraryGuideReflection": "Роздуми з Бібліотеки",
+      "momentAshamedWrite": "Сором: добрі слова",
+      "momentTearfulWrite": "Сльози близько: про що вони",
+      "momentDreadingWrite": "Страх перед тим, що буде: один маленький крок",
+      "momentGuiltyWrite": "Провина: виправити або відпустити",
       "momentWorstBestLikelyWrite": "Найгірше, найкраще, найімовірніше",
       "momentMessageMyExWrite": "Ненадіслане повідомлення",
       "momentThinkingAboutThemWrite": "Уся картина",
@@ -3521,7 +3521,7 @@
         "Важкі дні теж частина цього шляху. Ти з'явився(-лася) — і це має значення."
       ],
       "high_stress_checkin": [
-        "Ти зараз несеш дуже багато. Спробуй дихальний ресет — це допомагає.",
+        "Ти зараз несеш дуже багато. Спробуй дихальний перезапуск — це допомагає.",
         "Стрес відзначено. Навіть один повільний вдих може все змінити. Ти впораєшся.",
         "Дякую, що чесно відзначився(-лася). Відпочинь, коли зможеш."
       ],

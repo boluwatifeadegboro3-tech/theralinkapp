@@ -2,7 +2,7 @@
   "description": "Il tuo toolkit personale di {{count}} abilità terapeutiche. Ogni abilità è un esercizio pratico che puoi usare in qualsiasi momento per gestire lo stress, regolare le emozioni e costruire la resilienza. Tocca ogni abilità per saperne di più e iniziare a praticare.",
   "header": {
     "title": "La tua libreria di abilità",
-    "backToDashboard": "Dashboard"
+    "backToDashboard": "Cruscotto"
   },
   "search": {
     "placeholder": "Cerca per nome abilità, categoria o per cosa hai bisogno di aiuto...",
@@ -42,7 +42,9 @@
     "introHint": "Leggi le istruzioni qui sotto, quindi tocca Inizia quando sei pronto. Non c'è fretta. vai al tuo ritmo.",
     "timerHint": "Il timer serve solo per il tracciamento. prenditi tutto il tempo necessario. Pausa in qualsiasi momento.",
     "hearAgain": "Riascolta le istruzioni",
-    "doItAgain": "Rifallo"
+    "doItAgain": "Rifallo",
+    "kicker": "Pratica quotidiana · circa {{count}} min",
+    "startGuided": "Inizia, un passo alla volta"
   },
   "confidence": {
     "title": "Quanto ti senti sicuro?",
@@ -99,7 +101,12 @@
     "progressOf": "{{count}} di {{total}}",
     "minutes": "{{count}} min",
     "learned": "Imparata",
-    "practiseToday": "Esercitati oggi"
+    "practiseToday": "Esercitati oggi",
+    "practisedSome": "Già praticato",
+    "pickTopic": "Scegli un tema",
+    "groupLead": "Brevi pratiche da ripetere. Diventano più facili ogni volta.",
+    "howToUse": "Come si usa",
+    "howToUseBody": "Scegline una e falla una volta al giorno per una settimana. Dopo cinque volte di solito inizia a venire naturale."
   },
   "toasts": {
     "practiceLoggedTitle": "Pratica registrata!",

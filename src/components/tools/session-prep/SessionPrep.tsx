@@ -1,3 +1,4 @@
+import { useSay } from '@/i18n/plain';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
 import { ClipboardList, Save, ChevronDown, ChevronUp } from 'lucide-react';
@@ -25,6 +26,7 @@ interface PrepEntry {
 
 export function SessionPrep() {
   const { t } = useTranslation('tools');
+  const say = useSay();
   const { user } = useAuth();
   const { toast } = useToast();
   const [weekEvents, setWeekEvents] = useState('');
@@ -75,10 +77,10 @@ export function SessionPrep() {
   }, [history]);
 
   const composedText = [
-    weekEvents.trim() && `This week: ${weekEvents.trim()}`,
-    howFelt.trim() && `Felt: ${howFelt.trim()}`,
-    bringToSession.trim() && `Wants to bring to session: ${bringToSession.trim()}`,
-    questionsForTherapist.trim() && `Questions for therapist: ${questionsForTherapist.trim()}`,
+    weekEvents.trim() && say('This week: {{text}}', { text: weekEvents.trim() }),
+    howFelt.trim() && say('Felt: {{text}}', { text: howFelt.trim() }),
+    bringToSession.trim() && say('Wants to bring to session: {{text}}', { text: bringToSession.trim() }),
+    questionsForTherapist.trim() && say('Questions for therapist: {{text}}', { text: questionsForTherapist.trim() }),
   ].filter(Boolean).join(' ');
 
   const handleSave = async () => {

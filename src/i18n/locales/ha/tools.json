@@ -563,48 +563,48 @@
             "time": "minti 5"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Sauƙaƙa kunya",
+            "description": "Sassauta zafin kunya da ke tasowa kwatsam",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Idan hawaye sun kusa zuba",
+            "description": "Bari kukan da ke tasowa ya wuce lafiya",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Fargabar abin da ke gaba",
+            "description": "Mayar da fargabar abin da ke tafe zuwa ƙaramin mataki ɗaya",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Magance jin laifi",
+            "description": "Duba ko laifin ya dace, sannan gyara ko a bar shi ya wuce",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Idan zuciya tana ciwo",
+            "description": "Kwantar da raɗaɗin zuciya bayan rabuwa ko rasa dangantaka",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Idan kishi ya taso",
+            "description": "Lura da kishi ko hassada ba tare da aikata abin da suke sawa ba",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Kewar gida",
+            "description": "Ta'aziyya ga kewar gida ko kewar wanda ke nesa",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Fargabar jarrabawa ko hirar aiki",
+            "description": "Kwantar da fargaba kafin jarrabawa, gwaji ko hirar aiki",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Bayan jayayya",
+            "description": "Huce, sannan a zaɓi mataki na gaba cikin natsuwa bayan rikici",
             "time": "3 min"
           },
           "come-back-to-now": {
@@ -844,7 +844,11 @@
       "course": "Darasi"
     },
     "backTo": "Koma zuwa {{section}}",
-    "unsavedWhat": "abin da ka rubuta a wannan atisayen"
+    "unsavedWhat": "abin da ka rubuta a wannan atisayen",
+    "pickTopic": "Zaɓi batu",
+    "howToUse": "Yadda ake amfani",
+    "howToUseBody": "Fara da mafi gajarta. Idan ya taimaka, ajiye shi. Idan bai taimaka ba, gwada na gaba.",
+    "seeAllInTopic": "Duba duka {{count}} na wannan batu"
   },
   "habitTracker": {
     "title": "Mai Bin Diddigin Hali",

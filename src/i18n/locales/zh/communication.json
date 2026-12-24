@@ -116,9 +116,9 @@
       "completed": "已完成",
       "skipped": "已跳过"
     },
-    "preparing": "Getting your call ready…",
-    "linkError": "The call couldn’t be opened just now.",
-    "tryAgain": "Try again",
+    "preparing": "正在准备你的通话…",
+    "linkError": "暂时无法打开通话。",
+    "tryAgain": "重试",
     "therapistFallback": "您的治疗师",
     "message": "给 {{name}} 发消息",
     "days_one": "{{count}} 天",

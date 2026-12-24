@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
+import { useSay } from '@/i18n/plain';
 
 interface ChatInputProps {
   onSend: (message: string) => void;
@@ -35,6 +36,7 @@ const getErrorMessage = (error: string, t: TFunction): string => {
 };
 
 export function ChatInput({ onSend, isLoading, placeholder, initialInput, returned }: ChatInputProps) {
+  const say = useSay();
   const { t } = useTranslation('support');
   const [input, setInput] = useState(initialInput ?? '');
   const [isListening, setIsListening] = useState(false);
@@ -201,7 +203,7 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput, return
             onKeyDown={handleKeyDown}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            placeholder={placeholder || "Message Theralink..."}
+            placeholder={placeholder || say('Message Theralink...')}
             aria-label={placeholder || t('chatInput.messageLabel', 'Message')}
             enterKeyHint="send"
             className={cn(

@@ -598,48 +598,48 @@
             "time": "3 分钟"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "缓解羞愧",
+            "description": "缓和突然涌上的羞愧或尴尬",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "当眼泪快要流下来时",
+            "description": "让一阵泪水安全地流过",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "害怕即将到来的事",
+            "description": "把对即将到来的事的忐忑，化为一小步",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "梳理内疚",
+            "description": "看看内疚是否合理，然后弥补或放下",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "当你心痛时",
+            "description": "在分手或失去一段感情后，安抚心里的痛",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "当嫉妒出现时",
+            "description": "觉察嫉妒或羡慕，但不被它牵着走",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "想家",
+            "description": "想家或思念远方的人时，给自己一点安慰",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "考试或面试紧张",
+            "description": "在考试、测验或面试前平复紧张",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "争吵之后",
+            "description": "冲突过后冷静下来，选择平和的下一步",
             "time": "3 min"
           },
           "sensory-reset": {
@@ -844,14 +844,18 @@
       "course": "课程"
     },
     "backTo": "返回{{section}}",
-    "unsavedWhat": "你在这个练习中写下的内容"
+    "unsavedWhat": "你在这个练习中写下的内容",
+    "pickTopic": "选择一个主题",
+    "howToUse": "使用方法",
+    "howToUseBody": "从最短的开始。如果有帮助，就保存下来。如果没有，就试试下一个。",
+    "seeAllInTopic": "查看此主题的全部 {{count}} 项"
   },
   "habitTracker": {
     "title": "习惯追踪器",
     "description": "养成稳定的日常习惯。每天打勾，查看每周的进展。",
     "addPlaceholder": "例如：按时服药、步行15分钟...",
     "emptyState": "在上方添加你的第一个习惯，开始追踪",
-    "habitColumn": "Habit",
+    "habitColumn": "习惯",
     "habitAdded": "已添加习惯",
     "habitRemoved": "已移除习惯",
     "toastSaveFailedTitle": "无法保存该更改",
@@ -890,7 +894,7 @@
     "description": "从最不焦虑到最焦虑，逐步面对你所害怕的情境。",
     "addStep": "添加一级",
     "placeholder": "描述你害怕的情境...",
-    "intensityLabel": "Intensity",
+    "intensityLabel": "强度",
     "markSuccess": "标记为成功尝试",
     "recordAttempt": "记录一次尝试",
     "emptyState": "还没有项目。添加你的第一个恐惧，开始使用。",
@@ -921,7 +925,7 @@
     "evidenceAgainstPlaceholder": "有哪些证据与这个想法相矛盾？想一想...",
     "balancedPlaceholder": "写下一个更平衡、更符合现实的表述...",
     "prev": "Previous",
-    "next": "Next",
+    "next": "下一步",
     "history": "以往的挑战记录",
     "guidingQuestions": "引导性问题",
     "saved": "思维挑战已保存！",
@@ -1113,12 +1117,12 @@
     "completedPlaceholder": "描述你完成的内容…",
     "distractionPlaceholder": "是什么让你分心？",
     "start": "开始专注",
-    "pause": "Pause",
-    "resume": "Resume",
-    "reset": "Reset",
+    "pause": "暂停",
+    "resume": "继续",
+    "reset": "重新调整",
     "focusTime": "专注时间",
     "breakTime": "休息时间",
-    "distractions": "Distractions",
+    "distractions": "干扰",
     "toastSavedTitle": "专注时段已保存",
     "toastSaveFailedTitle": "无法保存",
     "howToSummary": "选一项任务和一个时间段。分心的念头先写下来，而不是马上行动。",
@@ -1159,8 +1163,8 @@
     "actionableMessage": "你已经制定了计划。现在迈出第一小步吧。",
     "releaseMessage": "你选择了放下无法掌控的事情，这需要勇气。",
     "isActionable": "这件事可以采取行动吗？",
-    "yes": "Yes",
-    "no": "No",
+    "yes": "是",
+    "no": "否",
     "whatCanYouDo": "你能做些什么？",
     "startOver": "重新开始",
     "identifyHeading": "你在想什么？",
@@ -1476,11 +1480,11 @@
     "warningSigns": "预警信号",
     "copingStrategies": "应对策略",
     "trustedContacts": "可信赖的联系人",
-    "professionals": "Professionals",
+    "professionals": "专业人士",
     "safeEnvironment": "安全的环境",
     "reasonsToLive": "活下去的理由",
-    "namePlaceholder": "Name",
-    "phonePlaceholder": "Phone",
+    "namePlaceholder": "名称",
+    "phonePlaceholder": "电话",
     "serviceNamePlaceholder": "姓名／服务机构",
     "safeEnvironmentPlaceholder": "让你的环境更安全的具体步骤...",
     "reasonsPlaceholder": "对你来说最重要的东西。人、目标、价值观...",
@@ -1558,7 +1562,7 @@
       }
     ],
     "saved": "转译已保存！",
-    "journal": "Journal",
+    "journal": "日记",
     "innerCriticSays": "内在批评者说：",
     "compassionateTranslationLabel": "慈悲的转译：",
     "tryThis": "试试这个：",
@@ -1592,7 +1596,7 @@
     "topicToExplorePlaceholder": "你最想探讨的主题、话题或感受…",
     "questionsForTherapist": "想问治疗师的问题",
     "questionsPlaceholder": "任何你一直在想或想问的事情…",
-    "save": "Save",
+    "save": "保存",
     "saved": "会谈准备已保存！",
     "digestHeading": "会前摘要",
     "digestSubheading": "为你的治疗会话做好准备。你的治疗师可以看到这些笔记",
@@ -1674,7 +1678,7 @@
     "challengesPlaceholder": "让你感到困难的情境、情绪或模式…",
     "learningLabel": "关键收获",
     "learningPlaceholder": "不是自我批评，只是一个真实的收获…",
-    "save": "Save",
+    "save": "保存",
     "saved": "反思已保存！",
     "subheading": "三个问题，带着意图结束这一周",
     "lastReflection": "上次反思于 {{time}}",
@@ -1701,9 +1705,9 @@
     "challengePlaceholder": "描述你面临的社交挑战…",
     "reflectionPlaceholder": "发生了什么？你注意到了什么？",
     "addChallenge": "添加挑战",
-    "completed": "Completed",
-    "skipped": "Skipped",
-    "pending": "Pending",
+    "completed": "已完成",
+    "skipped": "已跳过",
+    "pending": "待处理",
     "emptyState": "还没有记录任何挑战",
     "toastAddedTitle": "挑战已添加",
     "toastAddFailedTitle": "无法保存挑战",
@@ -1764,9 +1768,9 @@
         "description": "维持已取得的进展：应对反复，巩固新的模式。"
       }
     },
-    "save": "Save",
+    "save": "保存",
     "saved": "工作表已保存！",
-    "history": "History",
+    "history": "历史记录",
     "toastSavedTitle": "工作表已保存",
     "toastSaveFailedTitle": "无法保存",
     "howToSummary": "找到你在某项改变中所处的位置，让下一步恰到好处，而不是迈得太远。",
@@ -1779,10 +1783,10 @@
   },
   "common": {
     "cancel": "返回",
-    "save": "Save",
-    "back": "Back",
-    "next": "Next",
-    "delete": "Delete",
+    "save": "保存",
+    "back": "返回",
+    "next": "下一步",
+    "delete": "删除",
     "howItWorks": "使用原理"
   },
   "burnoutDiagnostic": {

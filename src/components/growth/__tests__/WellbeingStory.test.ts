@@ -18,7 +18,7 @@ describe('buildWellbeingStory', () => {
   it('reports activity count without calling it improvement', () => {
     const journey = [{ id: '1', date: '2026-11-20', kind: 'action' as const, label: 'Grounding', detail: '', href: null }];
     const parts = buildWellbeingStory({ ...base, journey });
-    expect(parts[0].text).toContain('completed 1 activity');
+    expect(parts[0].text).toContain('completed in this period: 1.');
     expect(parts[0].text).toContain('not a judgement about progress');
   });
 });

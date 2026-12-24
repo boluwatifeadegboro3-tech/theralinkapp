@@ -45,11 +45,11 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
   useEffect(() => { void load(); }, [load]);
 
   const errorText = (code?: string) =>
-    code === 'already_invited' ? 'You have already invited this therapist. You can send it again below.'
-    : code === 'daily_invite_limit_reached' ? 'You can invite up to three therapists a day. Please try again tomorrow.'
-    : code === 'email_not_confirmed' ? 'Please confirm your own email address first, then try again.'
-    : code === 'agreement_required' ? 'Cancel this invitation and sign a sharing agreement before sending a new one.'
-    : 'The invitation could not be sent. Please try again.';
+    code === 'already_invited' ? say('You have already invited this therapist. You can send it again below.')
+    : code === 'daily_invite_limit_reached' ? say('You can invite up to three therapists a day. Please try again tomorrow.')
+    : code === 'email_not_confirmed' ? say('Please confirm your own email address first, then try again.')
+    : code === 'agreement_required' ? say('Cancel this invitation and sign a sharing agreement before sending a new one.')
+    : say('The invitation could not be sent. Please try again.');
 
   const send = async (resendInviteId: string) => {
     setBusy(resendInviteId);

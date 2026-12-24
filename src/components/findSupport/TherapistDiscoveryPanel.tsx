@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Search } from 'lucide-react';
 import { FOCUS_AREAS } from '@/lib/therapistFocusAreas';
+import { useSay } from '@/i18n/plain';
 
 export { FOCUS_AREAS };
 
@@ -122,6 +123,7 @@ interface Props {
 export function TherapistDiscoveryPanel({
   therapists, loading, renderCard, ink, inkSoft, forestDeep, sage, cream,
 }: Props) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -298,7 +300,7 @@ export function TherapistDiscoveryPanel({
           </button>
           {activeFilterCount > 0 && (
             <button type="button" onClick={clearAll} className="text-[13px] pt-3 underline-offset-4 hover:underline" style={{ color: inkSoft }}>
-              Clear filters
+              {say('Clear filters')}
             </button>
           )}
         </div>
@@ -315,7 +317,7 @@ export function TherapistDiscoveryPanel({
               {[...countryOptions, ...UK_REGIONS].map((c) => {
                 const on = location === c;
                 return (
-                  <button key={c} type="button" aria-pressed={on} onClick={() => setLocation(on ? '' : c)} className={chipBase} style={on ? chipOn : chipOff}>{c}</button>
+                  <button key={c} type="button" aria-pressed={on} onClick={() => setLocation(on ? '' : c)} className={chipBase} style={on ? chipOn : chipOff}>{say(c)}</button>
                 );
               })}
             </div>
@@ -332,7 +334,7 @@ export function TherapistDiscoveryPanel({
                     onClick={() => toggle(focusAreas, setFocusAreas, f)}
                     className={chipBase}
                     style={on ? chipOn : chipOff}
-                  >{f}</button>
+                  >{say(f)}</button>
                 );
               })}
             </div>
@@ -350,7 +352,7 @@ export function TherapistDiscoveryPanel({
                     onClick={() => toggle(modalities, setModalities, m)}
                     className={chipBase}
                     style={on ? chipOn : chipOff}
-                  >{m}</button>
+                  >{say(m)}</button>
                 );
               })}
             </div>
@@ -368,7 +370,7 @@ export function TherapistDiscoveryPanel({
                     onClick={() => toggle(languages, setLanguages, l)}
                     className={chipBase}
                     style={on ? chipOn : chipOff}
-                  >{l}</button>
+                  >{say(l)}</button>
                 );
               })}
             </div>
@@ -392,7 +394,7 @@ export function TherapistDiscoveryPanel({
                       onClick={() => setSessionFormat(v as any)}
                       className={chipBase}
                       style={on ? chipOn : chipOff}
-                    >{l}</button>
+                    >{say(l)}</button>
                   );
                 })}
               </div>
@@ -415,7 +417,7 @@ export function TherapistDiscoveryPanel({
       {/* Results */}
       {!loading && therapists.length > 0 && (
         <p className="text-[13px] mb-3" style={{ color: inkSoft }}>
-          {filtered.length === 1 ? '1 therapist' : `${filtered.length} therapists`}
+          {filtered.length === 1 ? say('1 therapist') : say('{{number}} therapists', { number: filtered.length })}
         </p>
       )}
       {loading ? (

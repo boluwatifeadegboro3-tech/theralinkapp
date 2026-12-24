@@ -148,7 +148,8 @@
       "answer": "Terapist konsolunuzdan kişisel bir e-posta daveti gönderirsiniz. Danışanınız bir dakikadan kısa sürede kaydolur ve vaka listenize katılır. onlar için tamamen ücretsiz."
     },
     "q4": {
-      "question": "Danışanlarım için gerçekten ücretsiz mi?"
+      "question": "Danışanlarım için gerçekten ücretsiz mi?",
+      "answer": "Danışanların sana katılmak, check-in yapmak veya sana mesaj göndermek için hiçbir şey ödemez. Seans ücretlerini sen belirlersin. <pricing>Terapist fiyatlandırmasına</pricing> bak."
     },
     "q5": {
       "question": "İptal edersem danışan verilerime ne olur?",
@@ -165,7 +166,8 @@
         "answer": "Hayır. Theralink, şu anda bir terapist görsen de görmesen de çalışır. Kendinle yoklaman ve hayatın zor anları arasında destek alman için özel bir alandır."
       },
       "q2": {
-        "question": "Gerçekten ücretsiz mi?"
+        "question": "Gerçekten ücretsiz mi?",
+        "answer": "Evet. Yapay zeka arkadaşımız Thera'dan günde en fazla 100 yanıt dahil, Theralink'teki her şey ücretsiz. Terapistler kendi seansları için ücret alabilir."
       },
       "q3": {
         "question": "Bilgilerim gizli mi?",

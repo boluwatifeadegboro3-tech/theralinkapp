@@ -1,5 +1,6 @@
 import { useMemo, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { useAuth } from '@/lib/auth';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -21,6 +22,7 @@ let cacheUserId: string | null = null;
 
 export function usePersonalizedGreeting() {
   const { t } = useTranslation('support');
+  const say = useSay();
   const { user, profile } = useAuth();
   const greetingRef = useRef<string | null>(null);
   
@@ -90,28 +92,13 @@ export function usePersonalizedGreeting() {
     // Time-based fallback greeting (always available)
     const getTimeBasedGreeting = () => {
       if (isNight) {
-        return t('chat.greetings.night', {
-          name,
-          defaultValue: name
-            ? `Hey ${name}. Up late? I'm here if you need to talk.`
-            : "Up late? I'm here if you need to talk."
-        });
+        return say(name ? "Hey {{name}}. Up late? I'm here if you need to talk." : "Up late? I'm here if you need to talk.", { name });
       }
       if (isMorning) {
-        return t('chat.greetings.morning', {
-          name,
-          defaultValue: name
-            ? `Good morning, ${name}. How are you starting your day?`
-            : "Good morning. How are you starting your day?"
-        });
+        return say(name ? "Good morning, {{name}}. How are you starting your day?" : "Good morning. How are you starting your day?", { name });
       }
       if (isEvening) {
-        return t('chat.greetings.evening', {
-          name,
-          defaultValue: name
-            ? `Evening, ${name}. How are you feeling tonight?`
-            : "Evening. How are you feeling tonight?"
-        });
+        return say(name ? "Evening, {{name}}. How are you feeling tonight?" : "Evening. How are you feeling tonight?", { name });
       }
       return t('chat.welcomeTitle', {
         name,
@@ -169,84 +156,39 @@ export function usePersonalizedGreeting() {
     
     // 1. Low mood today - highest priority
     if (todayCheckIn && todayCheckIn.mood_int <= 3) {
-      result = t('chat.greetings.toughDay', {
-        name,
-        defaultValue: name 
-          ? `Hey ${name}. I saw today's been tough. Want to talk about it?`
-          : "Hey. I saw today's been tough. Want to talk about it?"
-      });
+      result = say(name ? "Hey {{name}}. I saw today's been tough. Want to talk about it?" : "Hey. I saw today's been tough. Want to talk about it?", { name });
     }
     // 2. High stress today
     else if (todayCheckIn && todayCheckIn.stress_int >= 8) {
-      result = t('chat.greetings.highStress', {
-        name,
-        defaultValue: name
-          ? `Hey ${name}. Seems like stress has been high today. I'm here.`
-          : "Hey. Seems like stress has been high today. I'm here."
-      });
+      result = say(name ? "Hey {{name}}. Seems like stress has been high today. I'm here." : "Hey. Seems like stress has been high today. I'm here.", { name });
     }
     // 3. Low mood trend over week
     else if (avgMood !== null && avgMood < 4) {
-      result = t('chat.greetings.heavyLately', {
-        name,
-        defaultValue: name
-          ? `Hey ${name}. I know things have felt heavy lately. I'm here for you.`
-          : "Hey. I know things have felt heavy lately. I'm here for you."
-      });
+      result = say(name ? "Hey {{name}}. I know things have felt heavy lately. I'm here for you." : "Hey. I know things have felt heavy lately. I'm here for you.", { name });
     }
     // 4. Anxious feelings detected
     else if (hasAnxiousFeelings && avgStress !== null && avgStress >= 6) {
-      result = t('chat.greetings.anxious', {
-        name,
-        defaultValue: name
-          ? `Hey ${name}. I noticed some anxious feelings lately. Let's talk through it.`
-          : "Hey. I noticed some anxious feelings lately. Let's talk through it."
-      });
+      result = say(name ? "Hey {{name}}. I noticed some anxious feelings lately. Let's talk through it." : "Hey. I noticed some anxious feelings lately. Let's talk through it.", { name });
     }
     // 5. Haven't chatted in a while
     else if (daysSinceChat !== null && daysSinceChat >= 3) {
-      result = t('chat.greetings.beenAWhile', {
-        name,
-        defaultValue: name
-          ? `Hey ${name}. It's been a little while. How have you been holding up?`
-          : "Hey. It's been a little while. How have you been holding up?"
-      });
+      result = say(name ? "Hey {{name}}. It's been a little while. How have you been holding up?" : "Hey. It's been a little while. How have you been holding up?", { name });
     }
     // 6. Good mood - celebrate!
     else if (todayCheckIn && todayCheckIn.mood_int >= 7) {
-      result = t('chat.greetings.goodMood', {
-        name,
-        defaultValue: name
-          ? `Hey ${name}! You seem to be in a good place today. What's on your mind?`
-          : "Hey! You seem to be in a good place today. What's on your mind?"
-      });
+      result = say(name ? "Hey {{name}}! You seem to be in a good place today. What's on your mind?" : "Hey! You seem to be in a good place today. What's on your mind?", { name });
     }
     // 7. Evening + high stress
     else if (isEvening && avgStress !== null && avgStress >= 6) {
-      result = t('chat.greetings.eveningStress', {
-        name,
-        defaultValue: name
-          ? `Evening, ${name}. How are you winding down tonight?`
-          : "Evening. How are you winding down tonight?"
-      });
+      result = say(name ? "Evening, {{name}}. How are you winding down tonight?" : "Evening. How are you winding down tonight?", { name });
     }
     // 8. Consistent check ins - acknowledge effort
     else if (hasStreak) {
-      result = t('chat.greetings.consistent', {
-        name,
-        defaultValue: name
-          ? `Hey ${name}. I've noticed you've been checking in regularly. That takes commitment.`
-          : "Hey. I've noticed you've been checking in regularly. That takes commitment."
-      });
+      result = say(name ? "Hey {{name}}. I've noticed you've been checking in regularly. That takes commitment." : "Hey. I've noticed you've been checking in regularly. That takes commitment.", { name });
     }
     // 9. Morning greeting
     else if (isMorning) {
-      result = t('chat.greetings.morning', {
-        name,
-        defaultValue: name
-          ? `Good morning, ${name}. How are you starting your day?`
-          : "Good morning. How are you starting your day?"
-      });
+      result = say(name ? "Good morning, {{name}}. How are you starting your day?" : "Good morning. How are you starting your day?", { name });
     }
     // 10. Default
     else {
@@ -263,7 +205,7 @@ export function usePersonalizedGreeting() {
     cacheUserId = user?.id || null;
 
     return result;
-  }, [profile?.nickname, recentCheckIns, lastConversation, t, isLoading, user?.id]);
+  }, [profile?.nickname, recentCheckIns, lastConversation, t, say, isLoading, user?.id]);
 
   // Update ref for stable reference
   useEffect(() => {

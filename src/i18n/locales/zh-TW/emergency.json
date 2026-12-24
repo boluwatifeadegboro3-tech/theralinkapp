@@ -1,9 +1,9 @@
 {
   "containment": {
     "messages": [
-      "I've got you.",
-      "Let's slow this down together.",
-      "You're safe here."
+      "我在這裡陪著你。",
+      "我們一起慢慢來。",
+      "你在這裡是安全的。"
     ]
   },
   "feelings": {
@@ -67,10 +67,10 @@
   "calmNow.startExercise": "開始引導練習",
   "calmNow.unableToProcess": "無法處理你的請求，請重試。",
   "calmNow.panicking": "Panicking",
-  "calmNow.overwhelmed": "Overwhelmed",
-  "calmNow.anxious": "Anxious",
-  "calmNow.sad": "Sad",
-  "calmNow.angry": "Angry",
+  "calmNow.overwhelmed": "不堪重負",
+  "calmNow.anxious": "焦慮",
+  "calmNow.sad": "難過",
+  "calmNow.angry": "生氣",
   "calmNow.cantFocus": "無法集中注意力",
   "cognitive.stuckOn": "你的腦海裡一直在想什麼？",
   "cognitive.oneSentence": "只需一句話，這有助於釋放它。",
@@ -82,7 +82,7 @@
   "spiraling.button": "我的思緒失控打轉",
   "dump.writeDown": "把發生的事情寫下來。",
   "dump.getItOut": "把它從腦海中傾訴出來。可以只留給自己，也可以與Thera分享，一起談談。",
-  "dump.contained": "Contained",
+  "dump.contained": "已收好",
   "dump.justStartTyping": "開始打字吧...",
   "dump.lockAway": "把它鎖起來",
   "dump.shareWithThera": "與Thera分享",
@@ -94,13 +94,13 @@
   "situational.whatsHappening": "現在發生了什麼？",
   "situational.helpsGuide": "這能幫助我們為你指引正確的步驟。",
   "situational.describePlaceholder": "描述正在發生的事情...",
-  "situational.back": "Back",
-  "situational.continue": "Continue",
+  "situational.back": "返回",
+  "situational.continue": "繼續",
   "situational.describeOwn": "用你自己的話描述你的情況",
   "tagExit.whatTriggered": "是什麼觸發了這次情緒？",
   "tagExit.selectAny": "選擇適用的選項，或用你自己的話描述。",
   "tagExit.describeTrigger": "或描述觸發原因...",
-  "tagExit.continue": "Continue",
+  "tagExit.continue": "繼續",
   "spiralChat.okayForNow": "我現在還好",
   "spiralChat.shareMind": "說說你心裡在想什麼...",
   "crisisEscalation": {
@@ -110,7 +110,7 @@
     "continueWithTools": "繼續使用支援工具",
     "resources": {
       "samaritans": {
-        "name": "Samaritans",
+        "name": "撒瑪利亞會（Samaritans）",
         "description": "免費、全天候、保密",
         "display": "116 123"
       },
@@ -216,21 +216,21 @@
     "bodyScanDesc": "45 秒釋放緊張感",
     "breathingHowToSummary": "一種有節奏的呼吸方式，能在三輪循環中逐漸減慢心率：吸氣、屏息、呼氣。",
     "breathingHowToSteps": [
-      "Follow the circle and the instruction on screen: breathe in, hold, then breathe out.",
-      "Repeat for three rounds. It keeps going on its own, no need to tap anything.",
-      "The exercise ends on its own after the last round."
+      "跟著螢幕上的圓圈和提示做：吸氣、屏息，然後呼氣。",
+      "這個過程會重複三輪，它會自動進行，不需要點擊任何東西。",
+      "最後一輪結束後，練習會自動結束。"
     ],
     "groundingHowToSummary": "5-4-3-2-1 技巧：依次用你的每個感官去留意一些東西，把注意力帶回當下的房間。",
     "groundingHowToSteps": [
-      "Follow each prompt as it appears. See, touch, listen, smell, then taste.",
-      "Just notice what's actually there; there's nothing to type or tap.",
-      "It moves to the next sense on its own after each prompt's short timer."
+      "按照每個提示出現的順序去做：看、觸摸、聽、嗅，然後嘗。",
+      "只需留意真實存在的東西；不需要輸入或點擊任何內容。",
+      "每個提示的短計時結束後，會自動切換到下一個感官。"
     ],
     "bodyScanHowToSummary": "一次快速的身體掃描：依次把注意力移到身體的每個部位，邊走邊釋放緊張。",
     "bodyScanHowToSteps": [
-      "Follow each prompt as it appears, moving from your feet up to your forehead.",
-      "Just notice and release tension where you're told to. Nothing to type or tap.",
-      "It moves on by itself after each short timer."
+      "按照每個提示出現的順序去做，從腳部一直到額頭。",
+      "只需在被提示的地方留意並釋放緊張，不需要輸入或點擊任何內容。",
+      "每個短計時結束後會自動進入下一步。"
     ],
     "wantToTalkInstead": "想改為聊一聊嗎？",
     "youDidIt": "你做到了",
@@ -355,11 +355,11 @@
       "name": "紮根方案",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "把雙手放在冷水下，或握住冰涼的東西。專注感受皮膚上的溫度。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "對自己說：「我正在恐慌發作。它會過去。我的身體是安全的。」"
         },
         {
@@ -371,7 +371,7 @@
           "instruction": "慢慢喝一杯冷水，感受每一口。"
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你撐過來了。你的身體正在平靜下來。安排稍後做一次簽到。"
         }
       ]
@@ -380,11 +380,11 @@
       "name": "敘事核查",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "把一隻手放在胸口。慢慢呼吸。感受心跳逐漸平穩。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "你的腦袋正在告訴你什麼故事？說出來：「我告訴自己的故事是……」"
         },
         {
@@ -396,7 +396,7 @@
           "instruction": "寫一句話，分清你實際知道的和你在猜測的。"
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你把事實和恐懼分開了。這需要勇氣。稍後再關心一下自己。"
         }
       ]
@@ -405,11 +405,11 @@
       "name": "邊界重置",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "讓肩膀下沉，遠離耳朵。鬆開下顎。放鬆雙手。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "What specifically is overwhelming you? Name just one thing. not everything."
         },
         {
@@ -421,7 +421,7 @@
           "instruction": "選一個最小的下一步。只要一個。寫下來或大聲說出來。"
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你不必一次解決所有事。一步就夠了。稍後再關心一下自己。"
         }
       ]
@@ -430,11 +430,11 @@
       "name": "危機支援",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "你在這裡。你正在呼吸。雙腳平放在地上，感受地面。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "你的感受是真實的，也很重要。你不必獨自面對。"
         },
         {
@@ -446,7 +446,7 @@
           "instruction": "Please reach out now. call Samaritans (116 123), text SHOUT to 85258, or call 999."
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你很重要。向外求助是力量，不是軟弱。"
         }
       ]
@@ -455,11 +455,11 @@
       "name": "思維解離",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "閉上眼睛。慢慢呼吸三次。感受身體在椅子上的重量。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "留意那個念頭循環。幫它貼上標籤：「我現在有個念頭是……」不要和它對抗。"
         },
         {
@@ -471,7 +471,7 @@
           "instruction": "Set a 10-minute timer. Give yourself permission to think about it later. not now."
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你打破了循環。這很有力量。幾個小時後再關心一下自己。"
         }
       ]
@@ -480,11 +480,11 @@
       "name": "自我關懷",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "用雙臂輕輕環抱自己。這叫做「自我擁抱」。呼吸。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "是誰的聲音在讓你感到羞愧？是你自己的，還是別人的？把它說出來。"
         },
         {
@@ -496,7 +496,7 @@
           "instruction": "Write one thing you did well today. however small. Own it."
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "當你把羞愧說出來，它就失去力量。你剛剛做了一件勇敢的事。"
         }
       ]
@@ -505,11 +505,11 @@
       "name": "身體釋放",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "繃緊全身每一塊肌肉 5 秒鐘，然後完全放鬆。再重複兩次。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "憤怒底下藏著什麼？受傷？害怕？挫折？說出真正在那裡的感受。"
         },
         {
@@ -521,7 +521,7 @@
           "instruction": "Move your body. walk, stretch, or shake your hands out. Release the energy physically."
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你選擇先暫停，而不是立刻反應。這是真正的力量。稍後再關心一下自己。"
         }
       ]
@@ -530,11 +530,11 @@
       "name": "連線方案",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "把一隻手放在心口。感受它的溫暖。你在這裡，而且你很重要。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "說出來：「我現在覺得很孤單。」把它說出口，能削弱它的一些力量。"
         },
         {
@@ -546,7 +546,7 @@
           "instruction": "Send a simple message to someone. even just \"Hey, thinking of you.\" Connection starts small."
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你主動聯繫了。這需要勇氣。稍後再關心一下自己。"
         }
       ]
@@ -555,11 +555,11 @@
       "name": "悲傷承載",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "讓身體靜下來。雙手放在大腿上。這裡一點都不用急。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "What are you grieving right now? Name it gently. a person, a time, a version of yourself."
         },
         {
@@ -571,7 +571,7 @@
           "instruction": "Do one gentle thing for yourself right now. a warm drink, a blanket, a moment of stillness."
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你尊重了自己的感受。現在這樣就夠了。今天對自己溫柔一點。"
         }
       ]
@@ -580,11 +580,11 @@
       "name": "身體信任",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "雙腳平放在地上。感受腳下的踏實。你的身體就在這裡，就在此刻。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "你的腦海一直盯著哪個症狀或恐懼？說出那個擔心，而不是診斷。"
         },
         {
@@ -596,7 +596,7 @@
           "instruction": "寫下一個此刻關於你健康狀況的事實。讓自己穩穩扎根在真實的事物上。"
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你把恐懼和事實分開了。這份清明很有力量。稍後再關心一下自己。"
         }
       ]
@@ -605,11 +605,11 @@
       "name": "掌控盤點",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "鬆開雙手。放下肩膀。慢慢呼吸三次。金錢壓力也會停留在身體裡。"
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "What exactly is the fear? Name the specific worry. not \"everything,\" just one thing."
         },
         {
@@ -621,7 +621,7 @@
           "instruction": "Identify the smallest next step. check a balance, make one call, write one number down."
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你選擇面對，而不是逃避。這是實實在在的進步。一步一步來。"
         }
       ]
@@ -630,11 +630,11 @@
       "name": "通用支援",
       "stages": [
         {
-          "title": "Slow Body",
+          "title": "放慢身體",
           "instruction": "Pause. Place both feet on the floor. Take three deep breaths. in through the nose, out through the mouth."
         },
         {
-          "title": "Name Emotion",
+          "title": "說出情緒",
           "instruction": "你現在感覺如何？試著用一個詞說出來。沒有錯誤的答案。"
         },
         {
@@ -646,7 +646,7 @@
           "instruction": "Choose one small thing you can do right now to care for yourself. move, drink water, step outside."
         },
         {
-          "title": "Follow-Up",
+          "title": "後續追蹤",
           "instruction": "你停下來，選擇照顧自己。這很重要。幾個小時後再關心一下自己。"
         }
       ]

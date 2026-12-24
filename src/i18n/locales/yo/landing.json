@@ -166,7 +166,8 @@
       "answer": "Láti inú ilé-iṣẹ́ onímọ̀-ìtọ́jú rẹ, o máa fi ìpè í-méèlì ara ẹni ránṣẹ́. Alábàárà rẹ yóò forúkọsílẹ̀ ní ìsàlẹ̀ ìṣẹ́jú kan, yóò sì dara pọ̀ mọ́ àwọn alábàárà rẹ. ní ọ̀fẹ́ pátápátá fún wọn."
     },
     "q4": {
-      "question": "Ṣé ó jẹ́ ọ̀fẹ́ ní tòótọ́ fún àwọn alábàárà mi?"
+      "question": "Ṣé ó jẹ́ ọ̀fẹ́ ní tòótọ́ fún àwọn alábàárà mi?",
+      "answer": "Àwọn alábàárà rẹ kì í san ohunkóhun láti darapọ̀ mọ́ ọ, láti ṣe ìyẹ̀wò-ìpò tàbí láti fi ìránṣẹ́ sí ọ. Ìwọ ni o ń pinnu owó ìpàdé rẹ. Wo <pricing>iye owó fún àwọn onímọ̀-ìtọ́jú</pricing>."
     },
     "q5": {
       "question": "Kí ló máa ṣẹlẹ̀ sí dátà alábàárà tí mo bá fagilé?",
@@ -183,7 +184,8 @@
         "answer": "Rárá. Theralink ń ṣiṣẹ́ bóyá o ń rí onímọ̀-ìtọ́jú lọ́wọ́lọ́wọ́ tàbí kò bá rí. Ó jẹ́ ààyè ìkọ̀kọ̀ láti ṣàyẹ̀wò ipò rẹ fúnra rẹ kí o sì rí ìrànlọ́wọ́ láàrin àwọn àsìkò líle ìgbésí ayé."
       },
       "q2": {
-        "question": "Ṣé ó jẹ́ ọ̀fẹ́ ní tòótọ́?"
+        "question": "Ṣé ó jẹ́ ọ̀fẹ́ ní tòótọ́?",
+        "answer": "Bẹ́ẹ̀ni. Ọ̀fẹ́ ni gbogbo ohun tó wà nínú Theralink, títí kan ìdáhùn tó tó 100 lójúmọ́ láti ọ̀dọ̀ Thera, ẹnu-ẹ̀gbẹ́ AI wa. Onímọ̀-ìtọ́jú lè gba owó fún àwọn ìpàdé rẹ̀."
       },
       "q3": {
         "question": "Ṣé àlàyé mi jẹ́ ìkọ̀kọ̀?",

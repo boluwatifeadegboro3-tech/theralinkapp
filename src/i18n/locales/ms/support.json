@@ -68,7 +68,8 @@
     "timeoutDesc": "Belum ada respons. Sila cuba lagi.",
     "retryHint": "Mesej itu tidak berjaya dihantar. Sila cuba lagi.",
     "connectionIssue": "Masalah sambungan",
-    "deleteError": "Ralat memadamkan perbualan"
+    "deleteError": "Ralat memadamkan perbualan",
+    "upgradePlus": "Balasan Thera anda bermula semula esok."
   },
   "suggestions": {
     "title": "Topik Dicadangkan",
@@ -348,5 +349,9 @@
     "urgentDescription": "Jika anda dalam krisis atau berasa tidak selamat, sila dapatkan bantuan dengan segera.",
     "getHelp": "Dapatkan Bantuan Sekarang",
     "placeholder": "Kongsikan apa yang ada dalam fikiran anda..."
+  },
+  "dailyLimit": {
+    "title": "Anda telah mencapai had balasan Thera hari ini",
+    "body": "Balasan bermula semula esok. Kit Alat, Moments dan Perpustakaan masih ada di sini untuk anda sekarang."
   }
 }

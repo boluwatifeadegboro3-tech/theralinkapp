@@ -42,7 +42,9 @@
     "introHint": "请阅读下面的说明，准备好后点击开始。不用着急. 按您自己的节奏进行。",
     "timerHint": "计时器仅供追踪. 您需要多久都可以。随时可以暂停。",
     "hearAgain": "再次收听说明",
-    "doItAgain": "再做一次"
+    "doItAgain": "再做一次",
+    "kicker": "每日练习 · 约 {{count}} 分钟",
+    "startGuided": "开始，一步一步来"
   },
   "confidence": {
     "title": "您觉得有多自信？",
@@ -99,7 +101,12 @@
     "progressOf": "{{total}} 天中的 {{count}} 天",
     "minutes": "{{count}} 分钟",
     "learned": "已学会",
-    "practiseToday": "今天练习"
+    "practiseToday": "今天练习",
+    "practisedSome": "以前练习过",
+    "pickTopic": "选择一个主题",
+    "groupLead": "可以反复做的简短练习。每做一次都会更容易一些。",
+    "howToUse": "使用方法",
+    "howToUseBody": "选一个，每天做一次，坚持一周。做过五次后，通常就会开始觉得自然。"
   },
   "toasts": {
     "practiceLoggedTitle": "练习已记录！",

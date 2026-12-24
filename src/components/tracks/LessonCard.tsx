@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { useReading } from '@/hooks/useReading';
 import { toLessonBlocks } from '@/lib/lessonText';
 import { PracticeSteps } from './PracticeSteps';
 
@@ -23,7 +24,9 @@ interface LessonCardProps {
   exercise?: Exercise | null;
 }
 
-export function LessonCard({ number, title, content, exercise }: LessonCardProps) {
+export function LessonCard({ number, title: englishTitle, content, exercise }: LessonCardProps) {
+  const { read } = useReading();
+  const title = read(englishTitle);
   const { play, pause, replayFromCache, isPlaying, isLoading, error, hasCache } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
   const { t } = useTranslation('tracks');
@@ -45,13 +48,18 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
       ? exercise.instructions.split(/\\n|\n/).filter(line => line.trim())
       : [];
 
+  // Split content into paragraphs - handle non-string content
+  const contentStr = typeof content === 'string' ? content : String(content || '');
+  const blocks = toLessonBlocks(contentStr);
+
   const getTextToRead = () => {
+    const spoken = blocks.map((block) => (block.kind === 'paragraph' ? read(block.text) : block.items.map(read).join('. '))).join('\n\n');
     const exerciseText = exercise
-      ? t('lessonCard.ttsExercisePrefix', { name: exercise.name }) +
-        (exercise.purpose ? t('lessonCard.ttsPurposePrefix', { purpose: exercise.purpose }) : '') +
-        normalizedInstructions.join('. ')
+      ? t('lessonCard.ttsExercisePrefix', { name: read(exercise.name) }) +
+        (exercise.purpose ? t('lessonCard.ttsPurposePrefix', { purpose: read(exercise.purpose) }) : '') +
+        normalizedInstructions.map(read).join('. ')
       : '';
-    return t('lessonCard.ttsLessonIntro', { number, title, content }) + exerciseText;
+    return t('lessonCard.ttsLessonIntro', { number, title, content: spoken }) + exerciseText;
   };
 
 
@@ -65,10 +73,6 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
       play(getTextToRead());
     }
   };
-
-  // Split content into paragraphs - handle non-string content
-  const contentStr = typeof content === 'string' ? content : String(content || '');
-  const blocks = toLessonBlocks(contentStr);
 
   return (
     <article className="space-y-6" aria-labelledby={`lesson-${number}-title`}>
@@ -108,14 +112,14 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
       <div className="max-w-prose space-y-4 sm:pl-11">
         {blocks.map((block, idx) =>
           block.kind === 'paragraph' ? (
-            <p key={idx} className="text-[15px] text-foreground leading-7">{block.text}</p>
+            <p key={idx} className="text-[15px] text-foreground leading-7">{read(block.text)}</p>
           ) : block.ordered ? (
             <ol key={idx} className="list-decimal pl-5 space-y-2 text-[15px] leading-7 text-foreground">
-              {block.items.map((it, i) => <li key={i}>{it}</li>)}
+              {block.items.map((it, i) => <li key={i}>{read(it)}</li>)}
             </ol>
           ) : (
             <ul key={idx} className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-foreground">
-              {block.items.map((it, i) => <li key={i}>{it}</li>)}
+              {block.items.map((it, i) => <li key={i}>{read(it)}</li>)}
             </ul>
           ),
         )}
@@ -130,19 +134,19 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
                 {t('lessonCard.exerciseLabel')}
               </span>
               <span className="text-sm font-medium text-foreground">
-                {exercise.name}
+                {read(exercise.name)}
               </span>
             </div>
 
             {exercise.purpose && (
               <p className="text-sm text-muted-foreground italic">
-                {t('lessonCard.purposeLabel', { purpose: exercise.purpose })}
+                {t('lessonCard.purposeLabel', { purpose: read(exercise.purpose) })}
               </p>
             )}
             <p className="text-xs text-muted-foreground">{t('lessonCard.optionalPractice', { defaultValue: 'Optional practice' })}</p>
 
             {normalizedInstructions.length > 0 && (
-              <PracticeSteps steps={normalizedInstructions} storageKey={`theralink:lesson-steps:${title}:${exercise.name}`} />
+              <PracticeSteps steps={normalizedInstructions.map(read)} storageKey={`theralink:lesson-steps:${englishTitle}:${exercise.name}`} />
             )}
           </CardContent>
         </Card>

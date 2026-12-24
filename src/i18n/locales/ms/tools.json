@@ -628,48 +628,48 @@
             "time": "3 min"
           },
           "shame-ease": {
-            "title": "Ease shame",
-            "description": "Soften the hot rush of shame or embarrassment",
+            "title": "Redakan rasa malu",
+            "description": "Lembutkan rasa malu atau segan yang tiba-tiba membahang",
             "time": "3 min"
           },
           "tearful-settle": {
-            "title": "When tears are close",
-            "description": "Let a wave of tears move through safely",
+            "title": "Apabila rasa mahu menangis",
+            "description": "Biarkan gelombang air mata berlalu dengan selamat",
             "time": "3 min"
           },
           "dread-step": {
-            "title": "Dreading what is ahead",
-            "description": "Turn dread about something coming up into one small step",
+            "title": "Bimbang tentang apa yang akan datang",
+            "description": "Ubah rasa bimbang tentang perkara yang akan datang kepada satu langkah kecil",
             "time": "4 min"
           },
           "guilt-check": {
-            "title": "Work through guilt",
-            "description": "Check if guilt fits, then repair or let it go",
+            "title": "Menangani rasa bersalah",
+            "description": "Semak sama ada rasa bersalah itu wajar, kemudian perbaiki atau lepaskan",
             "time": "4 min"
           },
           "heartbreak-ease": {
-            "title": "When your heart is hurting",
-            "description": "Steady the ache after a break-up or loss of a relationship",
+            "title": "Apabila hati anda terluka",
+            "description": "Tenangkan rasa pedih selepas putus atau kehilangan hubungan",
             "time": "3 min"
           },
           "jealousy-settle": {
-            "title": "When jealousy shows up",
-            "description": "Notice jealousy or envy without acting on it",
+            "title": "Apabila rasa cemburu muncul",
+            "description": "Sedari rasa cemburu atau iri hati tanpa menurutinya",
             "time": "3 min"
           },
           "homesick-comfort": {
-            "title": "Missing home",
-            "description": "Comfort for homesickness or missing someone far away",
+            "title": "Rindu kampung halaman",
+            "description": "Penghibur hati apabila rindu kampung halaman atau seseorang yang jauh",
             "time": "3 min"
           },
           "exam-nerves-steady": {
-            "title": "Exam or interview nerves",
-            "description": "Calm nerves before an exam, test or interview",
+            "title": "Gementar menghadapi peperiksaan atau temu duga",
+            "description": "Tenangkan rasa gementar sebelum peperiksaan, ujian atau temu duga",
             "time": "3 min"
           },
           "after-argument-cool": {
-            "title": "After an argument",
-            "description": "Cool down and choose a calm next step after conflict",
+            "title": "Selepas bertengkar",
+            "description": "Sejukkan hati dan pilih langkah seterusnya yang tenang selepas konflik",
             "time": "3 min"
           },
           "pressure-feeling-stuck": {
@@ -844,7 +844,11 @@
       "course": "Kursus"
     },
     "backTo": "Kembali ke {{section}}",
-    "unsavedWhat": "apa yang anda tulis dalam latihan ini"
+    "unsavedWhat": "apa yang anda tulis dalam latihan ini",
+    "pickTopic": "Pilih topik",
+    "howToUse": "Cara menggunakan",
+    "howToUseBody": "Mulakan dengan yang paling pendek. Jika ia membantu, simpan. Jika tidak, cuba yang seterusnya.",
+    "seeAllInTopic": "Lihat semua {{count}} dalam topik ini"
   },
   "habitTracker": {
     "title": "Penjejak Tabiat",

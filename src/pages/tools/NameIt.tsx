@@ -13,6 +13,7 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 
 const FEELINGS = [
   'Grief',
@@ -38,6 +39,7 @@ const PAUSE_SECONDS = 20;
  * user_tool_entries. Replaces the old (incorrect) route into /emergency-calm.
  */
 export default function NameIt() {
+  const say = useSay();
   usePageMeta({
     title: 'Name it to tame it · Theralink',
     description: 'Name what you are feeling in one word. Naming reduces its grip.',
@@ -119,7 +121,7 @@ export default function NameIt() {
           className="font-sans"
         >
           <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />
-          Back
+          {say('Back')}
         </Button>
       </header>
 
@@ -133,10 +135,9 @@ export default function NameIt() {
 
         {!word && (
           <div className="w-full space-y-5 text-center">
-            <h1 className="font-display text-2xl text-foreground">Name it to tame it</h1>
+            <h1 className="font-display text-2xl text-foreground">{say('Name it to tame it')}</h1>
             <p className="text-sm text-muted-foreground">
-              Putting one word to a feeling settles the part of the brain that is driving it.
-              What is actually here right now?
+              {say('Putting one word to a feeling settles the part of the brain that is driving it. What is actually here right now?')}
             </p>
             <ToolHowToCard foldSummary howTo={{
               summary: t('nameIt.howToSummary'),
@@ -156,7 +157,7 @@ export default function NameIt() {
             </div>
             <div className="pt-2 text-left">
               <label htmlFor="own-word" className="text-xs text-muted-foreground">
-                Or use your own word
+                {say('Or use your own word')}
               </label>
               <div className="mt-1.5 flex gap-2">
                 <Input
@@ -170,7 +171,7 @@ export default function NameIt() {
                   placeholder={t('nameIt.oneWordPlaceholder')}
                 />
                 <Button type="button" variant="secondary" onClick={submitCustom} disabled={!custom.trim()}>
-                  Use
+                  {say('Use')}
                 </Button>
               </div>
             </div>
@@ -179,11 +180,10 @@ export default function NameIt() {
 
         {word && !done && (
           <div className="w-full text-center space-y-5">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">This is</p>
+            <p className="text-xs uppercase tracking-wider text-muted-foreground">{say('This is')}</p>
             <div className="font-display text-4xl text-foreground">{word}</div>
             <p className="text-sm text-muted-foreground">
-              Say it to yourself once: “I am feeling {word.toLowerCase()}.” Let it be there without
-              fixing it.
+              {say('Say it to yourself once: “I am feeling {{word}}.” Let it be there without fixing it.', { word: word.toLowerCase() })}
             </p>
             <div className="text-5xl font-display tabular-nums text-primary">{remaining}</div>
             <button
@@ -194,7 +194,7 @@ export default function NameIt() {
               }}
               className="text-xs text-muted-foreground underline underline-offset-2"
             >
-              Skip the pause
+              {say('Skip the pause')}
             </button>
           </div>
         )}
@@ -202,12 +202,12 @@ export default function NameIt() {
         {done && (
           <div className="w-full text-center space-y-5">
             <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
-            <h2 className="font-display text-xl text-foreground">You named it.</h2>
+            <h2 className="font-display text-xl text-foreground">{say('You named it.')}</h2>
             <p className="text-sm text-muted-foreground">
-              {word} has a name now. Notice whether it feels even slightly less loud.
+              {say('{{word}} has a name now. Notice whether it feels even slightly less loud.', { word })}
             </p>
             <Button onClick={finish} className="w-full">
-              I'm done
+              {say("I'm done")}
             </Button>
             <button
               type="button"
@@ -218,7 +218,7 @@ export default function NameIt() {
               }}
               className="text-xs text-muted-foreground underline underline-offset-2"
             >
-              Name something else
+              {say('Name something else')}
             </button>
           </div>
         )}

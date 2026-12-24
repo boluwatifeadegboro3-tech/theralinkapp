@@ -14,6 +14,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { notifyTherapistOfConnectionRequest } from '@/lib/notifyConnectionRequest';
+import { useSay } from '@/i18n/plain';
 
 interface IntakeFormState {
   age: string;
@@ -53,6 +54,7 @@ interface Props {
  * client-initiated "request a connection" path.
  */
 export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, therapistName, onSubmitted }: Props) {
+  const say = useSay();
   const { t } = useTranslation(['therapist', 'dashboard']);
   const { toast } = useToast();
   const [message, setMessage] = useState('');
@@ -117,7 +119,7 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
       if (error) throw error;
       if (!data) {
         // No request is created while the therapist's client list is full.
-        toast({ title: `${therapistName} can't take new clients right now`, description: 'Their client list is full. They have been told that someone tried to connect, so you can try again later or choose another therapist.', variant: 'destructive' });
+        toast({ title: say("{{therapistName}} can't take new clients right now", { therapistName }), description: say('Their client list is full. They have been told that someone tried to connect, so you can try again later or choose another therapist.'), variant: 'destructive' });
         return;
       }
       const requestId = data as unknown as string;
@@ -130,7 +132,7 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
     } catch (error: unknown) {
       const errMessage = error instanceof Error ? error.message : typeof (error as { message?: unknown })?.message === 'string' ? (error as { message: string }).message : '';
       if (errMessage.includes('therapist_not_available')) {
-        toast({ title: `${therapistName} isn't taking new requests right now`, description: 'Their directory listing is switched off. Try again later or choose another therapist.', variant: 'destructive' });
+        toast({ title: say("{{therapistName}} isn't taking new requests right now", { therapistName }), description: say('Their directory listing is switched off. Try again later or choose another therapist.'), variant: 'destructive' });
         return;
       }
       const knownError = errMessage.includes('already_connected') || errMessage.includes('already_pending') || errMessage.includes('consent_required');

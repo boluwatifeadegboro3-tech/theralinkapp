@@ -1,3 +1,5 @@
+import i18n from 'i18next';
+
 // ISO 3166-1 alpha-2 codes for the searchable crisis-support country picker.
 // Names are resolved with Intl.DisplayNames so they follow the user's language,
 // with a plain English fallback for older runtimes.
@@ -8,16 +10,22 @@ export const COUNTRY_CODES: string[] = [
 
 const FALLBACK: Record<string, string> = { GB: 'United Kingdom', US: 'United States' };
 
-let displayNames: Intl.DisplayNames | null = null;
-try {
-  displayNames = new Intl.DisplayNames(undefined, { type: 'region' });
-} catch {
-  displayNames = null;
+const namesIn = new Map<string, Intl.DisplayNames | null>();
+function displayNames(language: string): Intl.DisplayNames | null {
+  if (!namesIn.has(language)) {
+    try {
+      namesIn.set(language, new Intl.DisplayNames([language], { type: 'region' }));
+    } catch {
+      namesIn.set(language, null);
+    }
+  }
+  return namesIn.get(language)!;
 }
 
-export function countryName(code: string): string {
+/** The name in the language Theralink is shown in, which may not be the phone's. */
+export function countryName(code: string, language = i18n.language || 'en'): string {
   try {
-    return displayNames?.of(code) ?? FALLBACK[code] ?? code;
+    return displayNames(language)?.of(code) ?? FALLBACK[code] ?? code;
   } catch {
     return FALLBACK[code] ?? code;
   }
@@ -26,8 +34,10 @@ export function countryName(code: string): string {
 export interface CountryOption {
   code: string;
   name: string;
+  /** Also found when searching, for someone who types the English name. */
+  english: string;
 }
 
-export const ALL_COUNTRIES: CountryOption[] = COUNTRY_CODES
-  .map((code) => ({ code, name: countryName(code) }))
-  .sort((a, b) => a.name.localeCompare(b.name));
+export const allCountries = (language = i18n.language || 'en'): CountryOption[] => COUNTRY_CODES
+  .map((code) => ({ code, name: countryName(code, language), english: countryName(code, 'en') }))
+  .sort((a, b) => a.name.localeCompare(b.name, language));

@@ -154,7 +154,19 @@
     "weekCourseTitle": "Takıldığın yerden çıkmak için bir hafta",
     "weekCourseDescription": "Yedi gün boyunca her gün bir soru ve bir pratik adım. Kendi hızında ilerle.",
     "searching": "Aranıyor…",
-    "startHereReads": "Başlangıç okumaları"
+    "startHereReads": "Başlangıç okumaları",
+    "pickTopic": "Bir konu seç",
+    "nextCourse": "Kurs",
+    "nextExercises": "Egzersizler",
+    "nextExercisesTitle": "Bunun için egzersizler",
+    "nextPractice": "Günlük pratik",
+    "nextPracticeTitle": "Her gün tekrarlanacak kısa bir pratik",
+    "takeItFurther": "Bir adım öteye taşı",
+    "takeItFurtherLead": "Okumak iyi gelir. Okuduğunla bir şey yapmak daha da iyi gelir.",
+    "whereToStart": "Nereden başlamalı",
+    "whereToStartBody": "Bir yazı oku, sonra sonunda önerdiği şeyi dene. Her yazı birkaç dakika sürer.",
+    "minShort": "{{count}} dk",
+    "seeAllArea": "Tümünü gör: {{area}}"
   },
   "bookmarkButton": {
     "removedToast": "Favorilerden kaldırıldı",

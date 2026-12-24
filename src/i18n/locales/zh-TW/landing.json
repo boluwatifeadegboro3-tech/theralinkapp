@@ -100,21 +100,21 @@
   "benefits": {
     "subtitle": "Theralink 幫助治療師：",
     "items": [
-      "Improve client engagement between sessions",
-      "Support emotional regulation between sessions",
-      "Reduce session catch-up time",
-      "Strengthen therapy continuity",
-      "Support therapeutic progress outside sessions"
+      "改善客戶在療程之間的參與度",
+      "支持療程之間的情緒調節",
+      "減少療程中補上近況的時間",
+      "加強治療的連續性",
+      "支持療程之外的治療進展"
     ]
   },
   "trust": {
     "title": "設計時考慮到臨床責任",
     "items": [
-      "Clients control what they share",
-      "No therapy session recordings",
-      "Not a replacement for therapy",
-      "Privacy-focused design",
-      "GDPR aware development"
+      "客戶控制他們分享的內容",
+      "不錄製療程",
+      "不能替代治療",
+      "注重隱私的設計",
+      "符合 GDPR 的開發"
     ]
   },
   "socialProof": {
@@ -166,7 +166,8 @@
       "answer": "您可以從治療師控制檯傳送個人化郵件邀請。您的客戶在一分鐘內即可完成註冊並加入您的服務名單，且對他們完全免費。"
     },
     "q4": {
-      "question": "這對我的客戶真的是免費的嗎？"
+      "question": "這對我的客戶真的是免費的嗎？",
+      "answer": "你的客戶加入你、簽到或傳訊息給你都不用付費。會談費用由你自己決定。請參閱<pricing>治療師定價</pricing>。"
     },
     "q5": {
       "question": "如果我取消帳戶，客戶資料會怎樣？",
@@ -183,7 +184,8 @@
         "answer": "不需要。無論你目前是否正在看治療師，Theralink 都可以使用。它是一個私密空間，讓你與自己對話，並在生活中更艱難的時刻之間獲得支援。"
       },
       "q2": {
-        "question": "真的是免費的嗎？"
+        "question": "真的是免費的嗎？",
+        "answer": "是的。Theralink 的所有內容都是免費的，包括我們的 AI 夥伴 Thera 每天最多 100 則回覆。治療師可能會對自己的會談收費。"
       },
       "q3": {
         "question": "我的資訊是私密的嗎？",

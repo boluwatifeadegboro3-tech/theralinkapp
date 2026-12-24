@@ -1,3 +1,4 @@
+import { keepPhoneOrder } from '@/lib/phoneDirection';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -18,10 +19,12 @@ import { OrgSupportCard } from '@/components/help/OrgSupportCard';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 import { countryName } from '@/config/countries';
 import { cleanCrisisRows, countryFlag, emergencyNumberFor, isShownInVerifiedPanel, rowsForCountry, telHref, toCountryCode, type CrisisRow } from '@/lib/crisisDirectory';
+import { useSay } from '@/i18n/plain';
 
 type Resource = CrisisRow;
 
 export default function GetHelp() {
+  const say = useSay();
   usePageMeta(PAGE_META.getHelp);
   const { t } = useTranslation(['help', 'common']);
   const [resources, setResources] = useState<Resource[]>([]);
@@ -86,7 +89,7 @@ export default function GetHelp() {
       <span className="flex min-w-0 flex-col">
         <span className="font-display text-2xl leading-none text-rust">{item.number}</span>
         <span className="text-xs font-medium text-foreground">{item.region}</span>
-        <span className="text-xs text-muted-foreground">{item.description}</span>
+        <span className="text-xs text-muted-foreground">{say(item.description ?? '')}</span>
       </span>
     </a>
   );
@@ -184,14 +187,14 @@ export default function GetHelp() {
                     <CardContent className="p-4">
                       <h3 className="font-semibold text-foreground">{resource.title}</h3>
                       {resource.description && (
-                        <p className="text-sm text-muted-foreground mt-1">{resource.description}</p>
+                        <p className="text-sm text-muted-foreground mt-1">{say(resource.description)}</p>
                       )}
                       <div className="flex flex-wrap gap-2 mt-3">
                         {resource.phone && (
                           <a href={telHref(resource.phone)}>
                             <Button variant="soft" size="sm">
                               <Phone className="h-4 w-4" />
-                              {resource.phone}
+                              {keepPhoneOrder(resource.phone)}
                             </Button>
                           </a>
                         )}
@@ -220,7 +223,7 @@ export default function GetHelp() {
               <div className="flex flex-col gap-2">
                 {Object.entries(
                   otherResources.reduce((acc, r) => {
-                    const country = r.country || 'Other';
+                    const country = r.country || say('Other');
                     if (!acc[country]) acc[country] = [];
                     acc[country].push(r);
                     return acc;
@@ -251,7 +254,7 @@ export default function GetHelp() {
                               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3.5 text-sm font-semibold text-foreground hover:bg-muted/60"
                             >
                               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                              {resource.phone}
+                              {keepPhoneOrder(resource.phone)}
                             </a>
                           )}
                           {resource.url && (
@@ -259,7 +262,7 @@ export default function GetHelp() {
                               href={resource.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`Open ${resource.title} website (opens in new tab)`}
+                              aria-label={say('Open {{title}} website (opens in new tab)', { title: resource.title })}
                             >
                               <Button variant="ghost" size="sm" className="h-6 px-2" aria-hidden="true" tabIndex={-1}>
                                 <ExternalLink className="h-3 w-3" />
@@ -299,7 +302,7 @@ export default function GetHelp() {
                   <CardContent className="p-4">
                     <h3 className="font-semibold text-foreground">{resource.title}</h3>
                     {resource.description && (
-                      <p className="text-sm text-muted-foreground mt-1">{resource.description}</p>
+                      <p className="text-sm text-muted-foreground mt-1">{say(resource.description)}</p>
                     )}
                       {resource.url && (
                         <Button variant="soft" size="sm" className="mt-3" asChild>
