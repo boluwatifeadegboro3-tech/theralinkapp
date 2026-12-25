@@ -166,7 +166,10 @@
     "whereToStart": "どこから始めるか",
     "whereToStartBody": "1つ読んで、最後に提案されていることを試してみましょう。どれも数分で読めます。",
     "minShort": "{{count}}分",
-    "seeAllArea": "{{area}}をすべて見る"
+    "seeAllArea": "{{area}}をすべて見る",
+    "nextExercise": "エクササイズ",
+    "pickedSignupShort": "あなたへ",
+    "pickedMomentsShort": "あなたのモーメント"
   },
   "bookmarkButton": {
     "removedToast": "お気に入りから削除しました",

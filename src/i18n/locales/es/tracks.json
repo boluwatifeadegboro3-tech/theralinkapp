@@ -166,7 +166,10 @@
     "whereToStart": "Por dónde empezar",
     "whereToStartBody": "Lee un artículo y luego prueba lo que sugiere al final. Cada lectura lleva unos minutos.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Ver todo en {{area}}"
+    "seeAllArea": "Ver todo en {{area}}",
+    "nextExercise": "Ejercicio",
+    "pickedSignupShort": "Para ti",
+    "pickedMomentsShort": "Tus Momentos"
   },
   "bookmarkButton": {
     "removedToast": "Quitado de favoritos",

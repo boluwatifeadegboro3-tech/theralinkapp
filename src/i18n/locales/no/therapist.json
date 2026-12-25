@@ -2283,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Generer møtelenker for videosamtaler.",
     "connected": "Tilkoblet",
-    "loadingConnectionStatus": "Laster tilkoblingsstatus…"
+    "loadingConnectionStatus": "Laster tilkoblingsstatus…",
+    "videoTitle": "Videosamtaler",
+    "videoBody": "Innebygd. Hver time har sitt eget private rom, som åpnes fra timen. Ingenting å koble til."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Varslingspreferanser",
@@ -2313,7 +2315,13 @@
         "label": "Nye klientmeldinger",
         "desc": "Send meg e-post når en aktiv klient sender en melding."
       }
-    }
+    },
+    "pushFailedTitle": "Push er ikke på",
+    "pushBlocked": "Varsler fra Theralink er blokkert i nettleserinnstillingene. Tillat dem der og prøv igjen.",
+    "pushFailed": "Nettleseren tillot det ikke. Prøv igjen.",
+    "pushDevice": "Push på denne enheten",
+    "pushUnsupported": "Denne nettleseren kan ikke vise push-varsler. På iPhone må du først legge Theralink til på Hjem-skjermen.",
+    "pushDeviceDesc": "Slå det på for hver telefon eller datamaskin du bruker. Bryterne under velger hva som kommer frem."
   },
   "console": {
     "welcomeBack": "Velkommen tilbake",

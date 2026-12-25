@@ -2283,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "為影片療程生成會議連結。",
     "connected": "已連線",
-    "loadingConnectionStatus": "正在載入連線狀態…"
+    "loadingConnectionStatus": "正在載入連線狀態…",
+    "videoTitle": "視訊通話",
+    "videoBody": "內建。每次諮商都有自己的私密房間，從諮商中開啟。不需連結任何服務。"
   },
   "therapistNotificationPreferencesCard": {
     "title": "通知偏好設定",
@@ -2313,7 +2315,13 @@
         "label": "新的客戶訊息",
         "desc": "當活躍客戶傳送訊息時透過郵件通知我。"
       }
-    }
+    },
+    "pushFailedTitle": "推播通知未開啟",
+    "pushBlocked": "瀏覽器設定中封鎖了 Theralink 的通知。請在那裡允許後再試。",
+    "pushFailed": "瀏覽器未允許。請再試一次。",
+    "pushDevice": "在此裝置上推播",
+    "pushUnsupported": "此瀏覽器無法顯示推播通知。在 iPhone 上，請先將 Theralink 加入主畫面。",
+    "pushDeviceDesc": "請在你使用的每支手機或電腦上開啟。下方的開關決定接收哪些通知。"
   },
   "console": {
     "welcomeBack": "歡迎回來",

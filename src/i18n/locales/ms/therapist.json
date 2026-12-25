@@ -2305,7 +2305,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Jana pautan mesyuarat untuk sesi video.",
     "connected": "Disambungkan",
-    "loadingConnectionStatus": "Memuatkan status sambungan…"
+    "loadingConnectionStatus": "Memuatkan status sambungan…",
+    "videoTitle": "Panggilan video",
+    "videoBody": "Terbina dalam. Setiap sesi ada bilik peribadinya sendiri, dibuka dari sesi. Tiada apa untuk disambungkan."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Keutamaan pemberitahuan",
@@ -2335,7 +2337,13 @@
         "label": "Mesej klien baharu",
         "desc": "E-mel saya apabila klien aktif menghantar mesej."
       }
-    }
+    },
+    "pushFailedTitle": "Pemberitahuan tolak tidak aktif",
+    "pushBlocked": "Pemberitahuan Theralink disekat dalam tetapan pelayar. Benarkan di sana, kemudian cuba lagi.",
+    "pushFailed": "Pelayar anda tidak membenarkannya. Cuba lagi.",
+    "pushDevice": "Pemberitahuan pada peranti ini",
+    "pushUnsupported": "Pelayar ini tidak dapat menunjukkan pemberitahuan tolak. Pada iPhone, tambah Theralink ke Skrin Utama dahulu.",
+    "pushDeviceDesc": "Hidupkan pada setiap telefon atau komputer yang anda guna. Suis di bawah memilih apa yang sampai."
   },
   "console": {
     "welcomeBack": "Selamat kembali",

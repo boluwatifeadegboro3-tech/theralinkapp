@@ -2283,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Dá àwọn ọ̀nà ìjápọ̀ ìpàdé fún àwọn ìpàdé fídíò.",
     "connected": "Ti Sopọ̀",
-    "loadingConnectionStatus": "Ń kó ìpò ìsopọ̀ jọ…"
+    "loadingConnectionStatus": "Ń kó ìpò ìsopọ̀ jọ…",
+    "videoTitle": "Ìpè fídíò",
+    "videoBody": "A ti kọ́ ọ sínú rẹ̀. Ìpàdé kọ̀ọ̀kan ní yàrá àdáni tirẹ̀, tí a ń ṣí láti inú ìpàdé náà. Kò sí ohun tí a ó so pọ̀."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Àwọn Ìfẹ́-Ọkàn Ìfitónilétí",
@@ -2313,7 +2315,13 @@
         "label": "Àwọn Ìránṣẹ́ Alábàárà Tuntun",
         "desc": "Fi í-méèlì ránṣẹ́ sí mi nígbà tí alábàárà tí ń ṣiṣẹ́ bá fi ìránṣẹ́ ránṣẹ́."
       }
-    }
+    },
+    "pushFailedTitle": "Ìfitónilétí push kò tàn",
+    "pushBlocked": "A ti dí ìfitónilétí Theralink nínú ètò aṣàwákiri rẹ. Gbà á láyè níbẹ̀, kí o sì tún gbìyànjú.",
+    "pushFailed": "Aṣàwákiri rẹ kò gbà á láyè. Jọ̀ọ́ tún gbìyànjú.",
+    "pushDevice": "Push lórí ẹ̀rọ yìí",
+    "pushUnsupported": "Aṣàwákiri yìí kò lè fi ìfitónilétí push hàn. Lórí iPhone, kọ́kọ́ fi Theralink kún Ojú-ìwé Ilé.",
+    "pushDeviceDesc": "Tàn án lórí fóònù tàbí kọ̀ǹpútà kọ̀ọ̀kan tí o ń lò. Àwọn ìyípadà ní ìsàlẹ̀ ló ń yan ohun tó máa dé."
   },
   "console": {
     "welcomeBack": "Káàbọ̀ Padà",

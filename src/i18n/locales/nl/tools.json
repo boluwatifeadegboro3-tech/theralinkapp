@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Lichaamscontrole doorbreken",
             "description": "Minder controleren, vergelijken en verbergen"
+          },
+          "imposter-check": {
+            "title": "Bedriegerscheck",
+            "description": "Leg het gevoel een bedrieger te zijn naast de feiten",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Brief aan iemand die je mist",
             "description": "Zeg wat ongezegd bleef. Wordt nooit verstuurd.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Plan voor geldzorgen",
+            "description": "Maak van geldangst één duidelijke volgende stap",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Een moeilijk gesprek op het werk voorbereiden",
+            "description": "Bereid voor wat je tegen je leidinggevende of collega zegt",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Slaapdagboek",
+            "description": "Noteer afgelopen nacht en zie je echte patroon",
+            "time": "2 min"
           }
         }
       },

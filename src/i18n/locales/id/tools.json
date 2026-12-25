@@ -117,6 +117,11 @@
             "time": "5 mnt",
             "title": "Menghentikan kebiasaan memeriksa tubuh",
             "description": "Lebih sedikit memeriksa, membandingkan, dan menyembunyikan"
+          },
+          "imposter-check": {
+            "title": "Cek perasaan penipu",
+            "description": "Letakkan perasaan seperti penipu di samping fakta",
+            "time": "5 mnt"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Surat untuk seseorang yang Anda rindukan",
             "description": "Ungkapkan yang belum terucap. Tidak pernah dikirim.",
             "time": "10 mnt"
+          },
+          "money-worry-plan": {
+            "title": "Rencana kekhawatiran uang",
+            "description": "Ubah ketakutan soal uang jadi satu langkah jelas",
+            "time": "6 mnt"
+          },
+          "work-conversation": {
+            "title": "Rencanakan percakapan sulit di tempat kerja",
+            "description": "Siapkan apa yang akan dikatakan ke atasan atau rekan",
+            "time": "8 mnt"
+          },
+          "sleep-diary": {
+            "title": "Catatan tidur",
+            "description": "Catat tadi malam untuk melihat pola sebenarnya",
+            "time": "2 mnt"
           }
         }
       },

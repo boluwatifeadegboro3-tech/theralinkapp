@@ -79,7 +79,10 @@
     "whereToStart": "Di mana hendak bermula",
     "whereToStartBody": "Baca satu, kemudian cuba apa yang dicadangkan pada akhirnya. Setiap bacaan mengambil masa beberapa minit.",
     "minShort": "{{count}} min",
-    "seeAllArea": "Lihat semua dalam {{area}}"
+    "seeAllArea": "Lihat semua dalam {{area}}",
+    "nextExercise": "Latihan",
+    "pickedSignupShort": "Untuk anda",
+    "pickedMomentsShort": "Detik anda"
   },
   "list": {
     "recommended": "Disyorkan untuk anda",

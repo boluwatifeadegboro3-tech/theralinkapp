@@ -1218,7 +1218,7 @@
     "safetyLabel": "Always show safety flags",
     "safetyDesc": "Risk and safeguarding alerts break through Quiet Mode. Recommended.",
     "windowsLabel": "Availability windows",
-    "windowsDesc": "Insights and digests only deliver inside these hours.",
+    "windowsDesc": "Push notifications only arrive inside these hours, and wait until the next window. Safety alerts come straight away.",
     "add": "Add",
     "noWindows": "No windows set. When notifications are off, all signals stay quiet until you open Theralink.",
     "to": "to",
@@ -2106,21 +2106,25 @@
   },
   "therapistNotificationPreferencesCard": {
     "title": "Notification preferences",
-    "subtitle": "Choose what you'd like to be pinged about. Crisis-language alerts always break through.",
+    "subtitle": "Choose what reaches you. Safety alerts and payments always come through.",
     "saveFailedTitle": "Could not save",
     "email": "Email",
     "rows": {
       "clientActivity": {
         "label": "Client activity",
-        "desc": "Invitation accepted/declined, new connections."
+        "desc": "New connections, intake forms and shared practices."
       },
       "messages": {
         "label": "Messages",
-        "desc": "Between-session messages from active clients."
+        "desc": "New messages from clients. The words stay in Theralink, never on your lock screen."
       },
       "systemUpdates": {
-        "label": "System updates",
-        "desc": "Product changes, policy updates, maintenance notices."
+        "label": "Theralink updates",
+        "desc": "Your listing, account and important notices."
+      },
+      "sessions": {
+        "label": "Session requests and changes",
+        "desc": "Requests, bookings, answers and cancellations."
       }
     },
     "emailRows": {

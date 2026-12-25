@@ -5,6 +5,7 @@ import { TheralinkMark } from '@/components/TheralinkMark';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { LessonCard } from './LessonCard';
+import { LessonTryThis } from './LessonTryThis';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
@@ -52,6 +53,8 @@ interface ModuleContentProps {
   initialLessonIndex?: number;
   /** Reports each page change so the position can be saved. */
   onLessonIndexChange?: (index: number) => void;
+  /** The course's English name, used to match something to try after each lesson. */
+  courseName?: string;
 }
 
 export type { Exercise as LessonExercise };
@@ -131,6 +134,7 @@ export function ModuleContent({
   onLessonState,
   initialLessonIndex = 0,
   onLessonIndexChange,
+  courseName = '',
 }: ModuleContentProps) {
   const { t } = useTranslation(['tracks', 'common']);
   const { read } = useReading();
@@ -230,6 +234,8 @@ export function ModuleContent({
           content={currentLesson.content}
           exercise={currentLesson.exercise}
         />
+
+        <LessonTryThis title={currentLesson.title} courseName={courseName} text={currentLesson.content} />
 
         {/* Navigation */}
         <div className="flex items-center justify-between pt-4 border-t border-border">

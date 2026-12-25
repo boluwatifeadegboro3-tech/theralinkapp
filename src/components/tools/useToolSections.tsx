@@ -1,4 +1,8 @@
 import { useTranslation } from 'react-i18next';
+import { EXERCISE_GROUPS } from '@/config/exerciseLibrary';
+import { LibraryExerciseView } from './new-exercises/LibraryExerciseView';
+import { useReading } from '@/hooks/useReading';
+import { useSay } from '@/i18n/plain';
 
 // Tool components
 import { ThoughtChallenger, ExposureLadder, WorryTimeScheduler } from './anxiety';
@@ -22,7 +26,7 @@ import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
 import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
-import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings } from './new-exercises/moreExercises';
+import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings, MoneyWorryPlan, ImposterCheck, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 export interface ToolDef {
   id: string;
@@ -64,6 +68,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'rejection-reframe', component: <RejectionReframe /> },
       { id: 'park-the-worry', component: <ParkTheWorry /> },
       { id: 'test-a-worry', component: <TestAWorry /> },
+      { id: 'imposter-check', component: <ImposterCheck /> },
       { id: 'comparison-check', component: <ComparisonCheck /> },
       { id: 'ride-out-a-compulsion', component: <RideOutACompulsion /> },
       { id: 'panic-record', component: <PanicRecord /> },
@@ -126,6 +131,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'relapse-plan', component: <RelapsePlan /> },
       { id: 'gambling-barriers', component: <GamblingBarriers /> },
       { id: 'screen-reset', component: <ScreenReset /> },
+      { id: 'money-worry-plan', component: <MoneyWorryPlan /> },
+      { id: 'work-conversation', component: <WorkConversation /> },
+      { id: 'sleep-diary', component: <SleepDiary /> },
       { id: 'loved-one-uses', component: <LovedOneUses /> },
       { id: 'coming-out-plan', component: <ComingOutPlan /> },
       { id: 'between-cultures', component: <BetweenCultures /> },
@@ -244,7 +252,23 @@ const SECTION_STRUCT: SectionStructDef[] = [
 ];
 
 export function useToolSections(t: (key: string) => string): Section[] {
-  return SECTION_STRUCT.map((s) => ({
+  const { read } = useReading();
+  const say = useSay();
+  // The written exercise library, one section holding every library exercise.
+  const library: Section = {
+    id: 'library',
+    label: say('Exercises'),
+    subtitle: '',
+    info: '',
+    tools: EXERCISE_GROUPS.flatMap((g) => g.exercises.map((e) => ({
+      id: e.id,
+      title: read(e.title),
+      description: read(e.summary),
+      time: read(e.time),
+      component: <LibraryExerciseView id={e.id} />,
+    }))),
+  };
+  return [...SECTION_STRUCT.map((s) => ({
     id: s.id,
     label: t(`allToolsHub.sections.${s.id}.label`),
     subtitle: t(`allToolsHub.sections.${s.id}.subtitle`),
@@ -257,7 +281,7 @@ export function useToolSections(t: (key: string) => string): Section[] {
       component: tl.component,
       externalPath: tl.externalPath,
     })),
-  }));
+  })), library];
 }
 
 /**
@@ -277,7 +301,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
     toolIds: [
       'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing', 'know-your-window', 'coming-back-to-now',
       'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
-      'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
+      'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release',
       'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'tearful-settle', 'dread-step', 'butterfly-tap', 'exam-nerves-steady',
     ],
   },
@@ -289,12 +313,12 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
-      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion', 'carrying-what-happened', 'panic-record', 'health-worry-check', 'rejection-check', 'body-checking',
+      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion', 'carrying-what-happened', 'panic-record', 'health-worry-check', 'rejection-check', 'body-checking', 'imposter-check',
     ],
   },
   {
     id: 'running-empty',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'after-job-loss', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back', 'pacing-plan', 'living-with-illness'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'after-job-loss', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back', 'pacing-plan', 'living-with-illness', 'money-worry-plan', 'work-conversation'],
   },
   {
     id: 'new-habit',
@@ -318,7 +342,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'sleep-difficulties',
-    toolIds: ['sleep-wind-down'],
+    toolIds: ['sleep-diary', 'sleep-wind-down', 'cant-sleep-settle'],
   },
   {
     id: 'rejection',
@@ -332,13 +356,23 @@ export function useNeedGroups(t: (key: string) => string): Section[] {
   for (const section of sections) {
     for (const tool of section.tools) toolById.set(tool.id, tool);
   }
-  return NEED_GROUPS.map((group) => ({
-    id: group.id,
-    label: t(`allToolsHub.needGroups.${group.id}.label`),
-    subtitle: t(`allToolsHub.needGroups.${group.id}.subtitle`),
-    info: t(`allToolsHub.needGroups.${group.id}.info`),
-    tools: group.toolIds.map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
-  }));
+  const { read } = useReading();
+  return [
+    ...NEED_GROUPS.map((group) => ({
+      id: group.id,
+      label: t(`allToolsHub.needGroups.${group.id}.label`),
+      subtitle: t(`allToolsHub.needGroups.${group.id}.subtitle`),
+      info: t(`allToolsHub.needGroups.${group.id}.info`),
+      tools: group.toolIds.map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
+    })),
+    ...EXERCISE_GROUPS.map((group) => ({
+      id: group.id,
+      label: read(group.label),
+      subtitle: read(group.subtitle),
+      info: read(group.info),
+      tools: group.exercises.map((e) => toolById.get(e.id)).filter((tool): tool is ToolDef => Boolean(tool)),
+    })),
+  ];
 }
 
 /**

@@ -117,6 +117,11 @@
             "time": "5 分鐘",
             "title": "打破身體檢查的習慣",
             "description": "少一點檢查、比較和遮掩"
+          },
+          "imposter-check": {
+            "title": "冒牌者感檢查",
+            "description": "把「我是冒牌貨」的感覺和事實放在一起看",
+            "time": "5 分鐘"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "給思念的人一封信",
             "description": "說出沒說出口的話。絕不寄出。",
             "time": "10 分鐘"
+          },
+          "money-worry-plan": {
+            "title": "金錢擔憂計畫",
+            "description": "把對錢的恐懼變成一個清楚的下一步",
+            "time": "6 分鐘"
+          },
+          "work-conversation": {
+            "title": "準備一場工作上的困難對話",
+            "description": "準備好要對主管或同事說的話",
+            "time": "8 分鐘"
+          },
+          "sleep-diary": {
+            "title": "睡眠日記",
+            "description": "記錄昨晚，看清你真正的睡眠模式",
+            "time": "2 分鐘"
           }
         }
       },

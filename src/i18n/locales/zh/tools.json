@@ -117,6 +117,11 @@
             "time": "5 分钟",
             "title": "打破身体检查习惯",
             "description": "减少检查、比较和遮掩"
+          },
+          "imposter-check": {
+            "title": "冒名顶替感检查",
+            "description": "把“我是冒牌货”的感觉和事实放在一起看",
+            "time": "5 分钟"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "写给想念之人的信",
             "description": "说出未说的话。绝不寄出。",
             "time": "10 分钟"
+          },
+          "money-worry-plan": {
+            "title": "金钱担忧计划",
+            "description": "把对钱的恐惧变成一个清晰的下一步",
+            "time": "6 分钟"
+          },
+          "work-conversation": {
+            "title": "准备一次工作中的艰难对话",
+            "description": "准备好要对上司或同事说的话",
+            "time": "8 分钟"
+          },
+          "sleep-diary": {
+            "title": "睡眠日记",
+            "description": "记录昨晚，看清你真实的睡眠规律",
+            "time": "2 分钟"
           }
         }
       },

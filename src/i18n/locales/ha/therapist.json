@@ -2283,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Ƙirƙiri hanyoyin taro don zamunan bidiyo.",
     "connected": "An Haɗu",
-    "loadingConnectionStatus": "Ana loda matsayin haɗi…"
+    "loadingConnectionStatus": "Ana loda matsayin haɗi…",
+    "videoTitle": "Kiran bidiyo",
+    "videoBody": "An gina a ciki. Kowane zama yana da ɗakinsa na sirri, wanda ake buɗewa daga zaman. Babu abin da za a haɗa."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Zaɓukan sanarwa",
@@ -2313,7 +2315,13 @@
         "label": "Sabbin saƙonnin abokin ciniki",
         "desc": "Aika mani imel lokacin da abokin ciniki mai aiki ya aika saƙo."
       }
-    }
+    },
+    "pushFailedTitle": "Sanarwar push ba ta kunne",
+    "pushBlocked": "An toshe sanarwar Theralink a saitunan burauza. Ka ba da izini a can, sannan ka sake gwadawa.",
+    "pushFailed": "Burauzarka bai ba da izini ba. Da fatan a sake gwadawa.",
+    "pushDevice": "Push a wannan na’ura",
+    "pushUnsupported": "Wannan burauza ba ya iya nuna sanarwar push. A iPhone, ka fara ƙara Theralink zuwa Allon Gida.",
+    "pushDeviceDesc": "Kunna a kowace waya ko kwamfuta da kake amfani da ita. Makunnan da ke ƙasa suna zaɓar abin da zai iso."
   },
   "console": {
     "welcomeBack": "Barka da dawowa",

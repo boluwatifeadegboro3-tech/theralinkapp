@@ -67,7 +67,9 @@ if (!g.__quietModeDelivery) {
         }
       } else if ((init?.method ?? 'GET').toUpperCase() === 'POST' && init?.headers && JSON.stringify(init.headers).toLowerCase().includes('vapid')) {
         const { data: sub } = await db().from('push_subscriptions').select('user_id').eq('endpoint', url).limit(1).maybeSingle()
-        if (sub?.user_id && (await quietModeForUser(sub.user_id)).paused) {
+        const state = sub?.user_id ? await quietModeForUser(sub.user_id) : OFF
+        const safety = (g.__safetyPushEndpoints as Set<string> | undefined)?.has(url) && state.safetyOverride
+        if (state.paused && !safety) {
           console.log('quiet mode: push held')
           return new Response(null, { status: 201 })
         }

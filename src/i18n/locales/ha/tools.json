@@ -117,6 +117,11 @@
             "time": "Minti 5",
             "title": "Rage yawan duba jiki",
             "description": "Rage dubawa, kwatantawa da ɓoyewa"
+          },
+          "imposter-check": {
+            "title": "Binciken jin kai mai yaudara",
+            "description": "Ajiye jin cewa kai mai yaudara ne kusa da gaskiya",
+            "time": "Minti 5"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Wasiƙa ga wanda kake kewa",
             "description": "Faɗi abin da ba a faɗa ba. Ba a taɓa aikawa.",
             "time": "Minti 10"
+          },
+          "money-worry-plan": {
+            "title": "Shirin damuwar kuɗi",
+            "description": "Mayar da tsoron kuɗi zuwa mataki ɗaya bayyananne",
+            "time": "Minti 6"
+          },
+          "work-conversation": {
+            "title": "Shirya tattaunawa mai wuya a wurin aiki",
+            "description": "Shirya abin da za ka faɗa wa manaja ko abokin aiki",
+            "time": "Minti 8"
+          },
+          "sleep-diary": {
+            "title": "Littafin barci",
+            "description": "Rubuta daren jiya don ganin ainihin tsarinka",
+            "time": "Minti 2"
           }
         }
       },

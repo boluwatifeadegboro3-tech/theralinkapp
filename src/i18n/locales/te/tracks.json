@@ -79,7 +79,10 @@
     "whereToStart": "ఎక్కడ మొదలుపెట్టాలి",
     "whereToStartBody": "ఒకటి చదవండి, తర్వాత చివర్లో అది సూచించినదాన్ని ప్రయత్నించండి. ఒక్కోటి చదవడానికి కొన్ని నిమిషాలు పడుతుంది.",
     "minShort": "{{count}} నిమి",
-    "seeAllArea": "{{area}}లో ఉన్నవన్నీ చూడండి"
+    "seeAllArea": "{{area}}లో ఉన్నవన్నీ చూడండి",
+    "nextExercise": "వ్యాయామం",
+    "pickedSignupShort": "మీ కోసం",
+    "pickedMomentsShort": "మీ క్షణాలు"
   },
   "list": {
     "recommended": "మీ కోసం సిఫార్సు చేయబడినవి",

@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Interrompere il controllo del corpo",
             "description": "Meno controlli, confronti e nascondersi"
+          },
+          "imposter-check": {
+            "title": "Verifica dell’impostore",
+            "description": "Metti la sensazione di essere un impostore accanto ai fatti",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Lettera a chi ti manca",
             "description": "Di' ciò che non è stato detto. Non viene mai inviata.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Piano per le preoccupazioni economiche",
+            "description": "Trasforma l’ansia per i soldi in un passo chiaro",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Prepara una conversazione difficile al lavoro",
+            "description": "Prepara cosa dire a un responsabile o a un collega",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Diario del sonno",
+            "description": "Annota la notte scorsa per vedere il tuo vero schema",
+            "time": "2 min"
           }
         }
       },

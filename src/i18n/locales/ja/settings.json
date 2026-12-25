@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "または自分で入力",
     "preferNotToSay": "言いたくない",
     "languagePrefsLabel": "言葉づかいの希望",
-    "languagePrefsHint": "最大2つまで選んでください。Theraは必ずそれに従います。特に希望がなければ空欄のままで構いません。",
+    "languagePrefsHint": "2 つまで選べます。Thera は両方を使い、あなたの話に合うほうを優先します。",
     "options": {
       "plain_language": {
         "label": "平易な言葉",
@@ -133,6 +133,10 @@
       "tough_love": {
         "label": "必要なときは厳しい本音でも構わない",
         "hint": "パターンを指摘することが慰めより役立つときは、Theraは率直に、時には厳しく伝えることがあります。安全に関わる話題では決してそうしません。"
+      },
+      "gentle": {
+        "label": "やさしく接してほしい",
+        "hint": "温かく、辛抱強く。特につらい日には。"
       }
     },
     "saveFailedTitle": "保存に失敗しました"

@@ -27,7 +27,7 @@ export const TOOLKIT_TOOL_IDS = [
   // emotions
   'breathing', 'grounding', 'tipp', 'urge-surfing', 'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'butterfly-tap', 'park-the-worry', 'one-small-win', 'reach-out',
   // added December 2026
-  'test-a-worry', 'comparison-check', 'kind-to-yourself', 'under-the-anger', 'solve-one-problem', 'three-good-things', 'letter-someone-you-miss', 'ask-for-what-you-need',
+  'test-a-worry', 'comparison-check', 'kind-to-yourself', 'under-the-anger', 'solve-one-problem', 'three-good-things', 'letter-someone-you-miss', 'ask-for-what-you-need', 'imposter-check', 'money-worry-plan', 'work-conversation', 'sleep-diary',
   'needs-you-missed', 'ride-out-a-compulsion', 'adhd-day-setup', 'energy-and-masking', 'drinking-check', 'after-betrayal',
   'know-your-window', 'coming-back-to-now', 'prepare-for-appointment', 'carrying-what-happened',
   'fertility-care-plan', 'before-goodbye', 'grief-and-life', 'after-job-loss',
@@ -59,6 +59,8 @@ export const TOOLKIT_TOOL_IDS = [
   'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
   // assessments
   'phq9', 'gad7', 'dass21', 'assessment-history',
+  // written exercise library (src/config/exerciseLibrary)
+  'grief-wave-plan', 'grief-continuing-bond', 'grief-guilt-regret', 'grief-hard-dates', 'grief-non-death-loss', 'grief-pet-loss', 'anger-early-signs', 'anger-time-out', 'anger-hot-thoughts', 'anger-say-it-calmly', 'anger-after-outburst', 'trauma-safe-now', 'trauma-trigger-map', 'trauma-window-widen', 'trauma-self-blame', 'trauma-nightmare-rescript', 'trauma-safety-people', 'mood-activity-plan', 'mood-values-steps', 'mood-rumination-switch', 'mood-evidence-hope', 'mood-morning-start', 'mood-social-step', 'worth-compassionate-letter', 'worth-core-belief', 'worth-shame-spotlight', 'worth-strengths-diary', 'worth-inner-critic-name', 'work-workload-sort', 'work-difficult-colleague', 'work-switch-off', 'study-exam-plan', 'work-meaning-check', 'money-face-the-numbers', 'money-priority-debts', 'money-shame', 'money-spending-urge', 'family-old-roles', 'parent-calm-plan', 'parent-connection-time', 'family-limits', 'family-teen-talk', 'body-neutral', 'food-hunger-check', 'food-rules', 'body-comparison-pause', 'health-pain-diary', 'health-boom-bust', 'health-diagnosis-feelings', 'health-appointment-notes', 'health-identity-illness', 'habit-pros-cons', 'habit-trigger-chain', 'habit-cut-down-plan', 'habit-lapse-learn', 'identity-parts', 'identity-not-fitting', 'identity-family-acceptance', 'identity-values-map', 'lonely-connection-map', 'lonely-thoughts', 'lonely-new-friends', 'lonely-friendship-repair', 'dating-anxiety', 'intimacy-talk', 'intimacy-low-desire', 'intimacy-boundaries', 'change-loss-and-gain', 'change-new-place', 'change-retire-redundant', 'change-uncertainty', 'decide-options', 'decide-future-self', 'decide-stuck', 'carer-own-needs', 'carer-ask-help', 'carer-mixed-feelings', 'perinatal-worries', 'birth-reflection', 'new-parent-identity', 'later-purpose', 'later-ageing-feelings', 'later-memory-worry', 'unsafe-signs', 'unsafe-safety-plan', 'nd-energy-budget', 'nd-task-start', 'nd-sensory-plan', 'perfect-good-enough', 'procrastination-why', 'perfect-mistake-test', 'discrim-process', 'discrim-response-plan', 'bullying-record',
 ] as const;
 
 export type ToolkitToolId = (typeof TOOLKIT_TOOL_IDS)[number];

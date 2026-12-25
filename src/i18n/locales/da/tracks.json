@@ -79,7 +79,10 @@
     "whereToStart": "Hvor kan du starte?",
     "whereToStartBody": "Læs en artikel, og prøv så det, den foreslår til sidst. Hver artikel tager et par minutter at læse.",
     "minShort": "{{count}} min.",
-    "seeAllArea": "Se alt i {{area}}"
+    "seeAllArea": "Se alt i {{area}}",
+    "nextExercise": "Øvelse",
+    "pickedSignupShort": "Til dig",
+    "pickedMomentsShort": "Dine øjeblikke"
   },
   "list": {
     "recommended": "Anbefalet til dig",

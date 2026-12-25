@@ -117,6 +117,11 @@
             "time": "Ìṣẹ́jú 5",
             "title": "Jíjáwọ́ nínú yíyẹ ara wò",
             "description": "Dín yíyẹ ara wò, ìfiwéra àti fífi ara pamọ́ kù"
+          },
+          "imposter-check": {
+            "title": "Àyẹ̀wò ìmọ̀lára ẹlẹ́tàn",
+            "description": "Fi ìmọ̀lára pé o jẹ́ ẹlẹ́tàn sí ẹ̀gbẹ́ òtítọ́",
+            "time": "Ìṣẹ́jú 5"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Lẹ́tà sí ẹni tí àárò rẹ̀ ń sọ ọ́",
             "description": "Sọ ohun tí o kò sọ rí. A kì í fi ránṣẹ́ láé.",
             "time": "Ìṣẹ́jú 10"
+          },
+          "money-worry-plan": {
+            "title": "Ètò fún àníyàn owó",
+            "description": "Yí ìbẹ̀rù owó padà sí ìgbésẹ̀ kan tó ṣe kedere",
+            "time": "Ìṣẹ́jú 6"
+          },
+          "work-conversation": {
+            "title": "Múra sílẹ̀ fún ìjíròrò líle níbi iṣẹ́",
+            "description": "Pèsè ohun tí o máa sọ fún ọ̀gá tàbí alábàáṣiṣẹ́",
+            "time": "Ìṣẹ́jú 8"
+          },
+          "sleep-diary": {
+            "title": "Ìwé àkọsílẹ̀ oorun",
+            "description": "Kọ alẹ́ àná sílẹ̀ láti rí ìlànà rẹ gidi",
+            "time": "Ìṣẹ́jú 2"
           }
         }
       },

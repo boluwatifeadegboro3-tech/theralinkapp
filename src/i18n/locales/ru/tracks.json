@@ -166,7 +166,10 @@
     "whereToStart": "С чего начать",
     "whereToStartBody": "Прочитайте один материал, а затем попробуйте то, что предложено в конце. Каждый занимает несколько минут.",
     "minShort": "{{count}} мин",
-    "seeAllArea": "Смотреть всё в разделе «{{area}}»"
+    "seeAllArea": "Смотреть всё в разделе «{{area}}»",
+    "nextExercise": "Упражнение",
+    "pickedSignupShort": "Для вас",
+    "pickedMomentsShort": "Ваши Моменты"
   },
   "bookmarkButton": {
     "removedToast": "Удалено из избранного",

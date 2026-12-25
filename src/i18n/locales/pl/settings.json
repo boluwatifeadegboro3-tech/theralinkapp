@@ -72,7 +72,7 @@
     "pronounsCustomPlaceholder": "Albo wpisz własne",
     "preferNotToSay": "Wolę nie podawać",
     "languagePrefsLabel": "Preferencje językowe",
-    "languagePrefsHint": "Wybierz maksymalnie 2. Thera będzie ich zawsze przestrzegać. Zostaw puste, jeśli nie masz preferencji.",
+    "languagePrefsHint": "Wybierz do 2. Thera używa obu i opiera się na tej, która pasuje do tego, co mówisz.",
     "options": {
       "plain_language": {
         "label": "Prosty język",
@@ -101,6 +101,10 @@
       "tough_love": {
         "label": "Może być twardo, dam radę",
         "hint": "Thera może być bezpośrednia, gdy nazwanie wzorca pomoże bardziej niż pocieszenie. Nigdy podczas rozmowy o bezpieczeństwie."
+      },
+      "gentle": {
+        "label": "Bądź dla mnie łagodny",
+        "hint": "Ciepło i cierpliwie, zwłaszcza w trudne dni."
       }
     },
     "saveFailedTitle": "Zapis nie powiódł się"

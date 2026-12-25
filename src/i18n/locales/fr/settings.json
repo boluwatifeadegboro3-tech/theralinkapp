@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Ou saisissez le vôtre",
     "preferNotToSay": "Je préfère ne pas le dire",
     "languagePrefsLabel": "Préférences de langage",
-    "languagePrefsHint": "Choisissez-en jusqu'à 2. Thera les suivra toujours. Laissez vide si vous n'avez pas de préférence.",
+    "languagePrefsHint": "Choisissez-en jusqu'à 2. Thera utilise les deux et s'appuie sur celle qui convient à ce que vous dites.",
     "options": {
       "plain_language": {
         "label": "Langage simple",
@@ -133,6 +133,10 @@
       "tough_love": {
         "label": "Je suis d'accord avec la franchise si nécessaire",
         "hint": "Thera peut être direct, voire brut, pour nommer un schéma quand cela aide plus que le réconfort. Jamais lors d'une conversation liée à la sécurité."
+      },
+      "gentle": {
+        "label": "Sois doux avec moi",
+        "hint": "Chaleureux et patient, surtout les jours difficiles."
       }
     },
     "saveFailedTitle": "Échec de l'enregistrement"

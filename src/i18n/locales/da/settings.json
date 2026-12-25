@@ -159,7 +159,7 @@
     "pronounsCustomPlaceholder": "Eller skriv dine egne",
     "preferNotToSay": "Foretrækker ikke at sige det",
     "languagePrefsLabel": "Sprogpræferencer",
-    "languagePrefsHint": "Vælg op til 2. Thera vil altid følge dem. Lad stå blank, hvis du ikke har en præference.",
+    "languagePrefsHint": "Vælg op til 2. Thera bruger begge og læner sig op ad den, der passer til det, du siger.",
     "options": {
       "plain_language": {
         "label": "Enkelt sprog",
@@ -188,6 +188,10 @@
       "tough_love": {
         "label": "Jeg er okay med hård kærlighed",
         "hint": "Thera kan være direkte, når det at påpege et mønster hjælper mere end trøst. Aldrig under en samtale om sikkerhed."
+      },
+      "gentle": {
+        "label": "Vær blid ved mig",
+        "hint": "Varm og tålmodig, især på svære dage."
       }
     },
     "saveFailedTitle": "Lagring mislykkedes"

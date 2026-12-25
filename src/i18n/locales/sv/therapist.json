@@ -2283,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Generera möteslänkar för videosessioner.",
     "connected": "Ansluten",
-    "loadingConnectionStatus": "Läser in anslutningsstatus…"
+    "loadingConnectionStatus": "Läser in anslutningsstatus…",
+    "videoTitle": "Videosamtal",
+    "videoBody": "Inbyggt. Varje session har ett eget privat rum som öppnas från sessionen. Inget att ansluta."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Aviseringspreferenser",
@@ -2313,7 +2315,13 @@
         "label": "Nya klientmeddelanden",
         "desc": "Mejla mig när en aktiv klient skickar ett meddelande."
       }
-    }
+    },
+    "pushFailedTitle": "Push är inte på",
+    "pushBlocked": "Aviseringar från Theralink är blockerade i webbläsarens inställningar. Tillåt dem där och försök igen.",
+    "pushFailed": "Webbläsaren tillät det inte. Försök igen.",
+    "pushDevice": "Push på den här enheten",
+    "pushUnsupported": "Den här webbläsaren kan inte visa pushaviseringar. På iPhone lägger du först till Theralink på hemskärmen.",
+    "pushDeviceDesc": "Slå på det för varje telefon eller dator du använder. Reglagen nedan väljer vad som kommer fram."
   },
   "console": {
     "welcomeBack": "Välkommen tillbaka",

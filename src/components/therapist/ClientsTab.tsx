@@ -348,7 +348,7 @@ export function ClientsTab({
         </section>
       )}
 
-      <AddClientsCard onInviteByEmail={onInviteClick} onImport={() => setImportOpen(true)} />
+      <AddClientsCard folded onInviteByEmail={onInviteClick} onImport={() => setImportOpen(true)} />
 
     </div>
     );

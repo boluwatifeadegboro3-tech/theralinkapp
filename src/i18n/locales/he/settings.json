@@ -159,7 +159,7 @@
     "pronounsCustomPlaceholder": "או כתבו משלכם",
     "preferNotToSay": "מעדיפים לא לומר",
     "languagePrefsLabel": "העדפות שפה",
-    "languagePrefsHint": "בחרו עד 2. Thera תמיד תפעל לפיהן. השאירו ריק אם אין לכם העדפה.",
+    "languagePrefsHint": "בחרו עד 2. Thera משתמשת בשתיהן ונשענת על זו שמתאימה למה שאתם אומרים.",
     "options": {
       "plain_language": {
         "label": "שפה פשוטה",
@@ -188,6 +188,10 @@
       "tough_love": {
         "label": "אני בסדר עם אהבה קשוחה",
         "hint": "Thera יכולה להיות בוטה כשהצבעה על דפוס תעזור יותר מנחמה. לעולם לא במהלך שיחה על בטיחות."
+      },
+      "gentle": {
+        "label": "תהיה עדין איתי",
+        "hint": "בחום ובסבלנות, במיוחד בימים קשים."
       }
     },
     "saveFailedTitle": "השמירה נכשלה"

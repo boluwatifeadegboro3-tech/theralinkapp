@@ -117,6 +117,11 @@
             "title": "Living alongside illness",
             "description": "Keep hold of what matters",
             "time": "6 min"
+          },
+          "imposter-check": {
+            "title": "Imposter check",
+            "description": "Put the fraud feeling next to the facts",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Cycle and mood diary",
             "description": "Spot patterns to share with your doctor",
             "time": "3 min"
+          },
+          "money-worry-plan": {
+            "title": "Money worry plan",
+            "description": "Turn money dread into one clear next step",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Plan a hard conversation at work",
+            "description": "Prepare what to say to a manager or colleague",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Sleep diary",
+            "description": "Record last night to see your real pattern",
+            "time": "2 min"
           }
         }
       },

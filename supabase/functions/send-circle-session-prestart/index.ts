@@ -1,122 +1,20 @@
 import "../_shared/admin-only-delivery.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { createWebPushSender, type PushSender } from '../_shared/push.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-async function sendWebPush(subscription: { endpoint: string; p256dh: string; auth: string }, payload: string, vapidKeys: { publicKey: string; privateKey: string; subject: string }) {
-  const { endpoint, p256dh, auth } = subscription;
-
-  // Build VAPID JWT
-  const url = new URL(endpoint);
-  const audience = `${url.protocol}//${url.hostname}`;
-  const expiration = Math.floor(Date.now() / 1000) + 12 * 3600;
-
-  const header = { alg: 'ES256', typ: 'JWT' };
-  const claims = { aud: audience, exp: expiration, sub: vapidKeys.subject };
-
-  const encode = (obj: object) => btoa(JSON.stringify(obj)).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-  const headerB64 = encode(header);
-  const claimsB64 = encode(claims);
-  const signingInput = `${headerB64}.${claimsB64}`;
-
-  // Import private key for signing
-  const privateKeyBytes = Uint8Array.from(atob(vapidKeys.privateKey.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-  const cryptoKey = await crypto.subtle.importKey(
-    'pkcs8',
-    privateKeyBytes,
-    { name: 'ECDSA', namedCurve: 'P-256' },
-    false,
-    ['sign']
-  );
-
-  const signatureBuffer = await crypto.subtle.sign(
-    { name: 'ECDSA', hash: 'SHA-256' },
-    cryptoKey,
-    new TextEncoder().encode(signingInput)
-  );
-
-  const signatureB64 = btoa(String.fromCharCode(...new Uint8Array(signatureBuffer))).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-  const jwt = `${signingInput}.${signatureB64}`;
-
-  // Encrypt payload using Web Push encryption
-  const payloadBytes = new TextEncoder().encode(payload);
-  const serverKeyPair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey', 'deriveBits']);
-  const serverPublicKeyRaw = await crypto.subtle.exportKey('raw', serverKeyPair.publicKey);
-
-  const clientPublicKeyBytes = Uint8Array.from(atob(p256dh.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-  const clientPublicKey = await crypto.subtle.importKey('raw', clientPublicKeyBytes, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
-
-  const sharedSecret = await crypto.subtle.deriveBits({ name: 'ECDH', public: clientPublicKey }, serverKeyPair.privateKey, 256);
-
-  const authBytes = Uint8Array.from(atob(auth.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-
-  // HKDF for content encryption key
-  const prk = await crypto.subtle.importKey('raw', sharedSecret, { name: 'HKDF' }, false, ['deriveKey', 'deriveBits']);
-  const serverPublicKeyRawBytes = new Uint8Array(serverPublicKeyRaw);
-
-  const authInfoLabel = new TextEncoder().encode('Content-Encoding: auth\0');
-  const authInfoFull = new Uint8Array(authInfoLabel.length + 1);
-  authInfoFull.set(authInfoLabel);
-
-  const prk2 = await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: authBytes, info: authInfoFull }, prk, 256);
-  const contentKey = await crypto.subtle.importKey('raw', prk2, { name: 'HKDF' }, false, ['deriveKey', 'deriveBits']);
-
-  const keyLabel = new TextEncoder().encode('Content-Encoding: aesgcm\0');
-  const keyInfo = new Uint8Array(keyLabel.length + 1 + 2 + serverPublicKeyRawBytes.length + 2 + clientPublicKeyBytes.length);
-  let offset = 0;
-  keyInfo.set(keyLabel, offset); offset += keyLabel.length;
-  keyInfo[offset++] = 0;
-  keyInfo[offset++] = 0;
-  keyInfo[offset++] = 65;
-  keyInfo.set(serverPublicKeyRawBytes, offset); offset += 65;
-  keyInfo[offset++] = 0;
-  keyInfo[offset++] = 65;
-  keyInfo.set(clientPublicKeyBytes, offset);
-
-  const encryptionKey = await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info: keyInfo }, contentKey, 128);
-  const aesKey = await crypto.subtle.importKey('raw', encryptionKey, 'AES-GCM', false, ['encrypt']);
-
-  const nonceLabel = new TextEncoder().encode('Content-Encoding: nonce\0');
-  const nonceInfo = new Uint8Array(nonceLabel.length + 1 + 2 + serverPublicKeyRawBytes.length + 2 + clientPublicKeyBytes.length);
-  offset = 0;
-  nonceInfo.set(nonceLabel, offset); offset += nonceLabel.length;
-  nonceInfo[offset++] = 0;
-  nonceInfo[offset++] = 0;
-  nonceInfo[offset++] = 65;
-  nonceInfo.set(serverPublicKeyRawBytes, offset); offset += 65;
-  nonceInfo[offset++] = 0;
-  nonceInfo[offset++] = 65;
-  nonceInfo.set(clientPublicKeyBytes, offset);
-
-  const nonce = await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info: nonceInfo }, contentKey, 96);
-
-  // Add padding
-  const padded = new Uint8Array(2 + payloadBytes.length);
-  padded.set(payloadBytes, 2);
-  const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, aesKey, padded);
-
-  // Build request headers
-  const serverPubKeyB64 = btoa(String.fromCharCode(...serverPublicKeyRawBytes)).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-  const saltB64 = btoa(String.fromCharCode(...salt)).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      Authorization: `vapid t=${jwt},k=${vapidKeys.publicKey}`,
-      'Content-Type': 'application/octet-stream',
-      'Content-Encoding': 'aesgcm',
-      Encryption: `salt=${saltB64}`,
-      'Crypto-Key': `dh=${serverPubKeyB64}`,
-      TTL: '86400',
-    },
-    body: encrypted,
-  });
-
-  return response.status;
+// Sends through the shared, encrypted Web Push sender (_shared/push.ts).
+let sharedPushSender: Promise<PushSender> | null = null;
+async function sendWebPush(subscription: { endpoint: string; p256dh: string; auth: string }, payload: string, _vapidKeys?: unknown) {
+  sharedPushSender ??= createWebPushSender();
+  const sender = await sharedPushSender;
+  const p = JSON.parse(payload);
+  const result = await sender.deliver({ id: '', user_id: '', ...subscription }, { title: p.title, body: p.body, url: p.url ?? '/circles', tag: 'circle-prestart' });
+  return result.stale ? 410 : result.status;
 }
 
 Deno.serve(async (req) => {

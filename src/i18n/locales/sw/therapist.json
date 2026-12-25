@@ -2283,7 +2283,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Tengeneza viungo vya mkutano kwa vipindi vya video.",
     "connected": "Umeunganika",
-    "loadingConnectionStatus": "Inapakia hali ya muunganiko…"
+    "loadingConnectionStatus": "Inapakia hali ya muunganiko…",
+    "videoTitle": "Simu za video",
+    "videoBody": "Zimejengwa ndani. Kila kipindi kina chumba chake cha faragha, kinachofunguliwa kutoka kwenye kipindi. Hakuna cha kuunganisha."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Mapendeleo ya arifa",
@@ -2313,7 +2315,13 @@
         "label": "Ujumbe mpya wa wateja",
         "desc": "Nitumie barua pepe wakati mteja hai anatuma ujumbe."
       }
-    }
+    },
+    "pushFailedTitle": "Arifa za push hazijawashwa",
+    "pushBlocked": "Arifa za Theralink zimezuiwa kwenye mipangilio ya kivinjari. Ziruhusu hapo, kisha ujaribu tena.",
+    "pushFailed": "Kivinjari chako hakikuruhusu. Tafadhali jaribu tena.",
+    "pushDevice": "Push kwenye kifaa hiki",
+    "pushUnsupported": "Kivinjari hiki hakiwezi kuonyesha arifa za push. Kwenye iPhone, ongeza kwanza Theralink kwenye Skrini ya Mwanzo.",
+    "pushDeviceDesc": "Washa kwenye kila simu au kompyuta unayotumia. Swichi zilizo hapa chini huchagua kinachofika."
   },
   "console": {
     "welcomeBack": "Karibu tena",

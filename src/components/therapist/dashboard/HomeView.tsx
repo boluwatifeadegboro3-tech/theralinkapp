@@ -318,16 +318,13 @@ export function HomeView({
         {loadingSessions ? (
           <Skeleton className="rounded-[20px] h-36" />
         ) : todaySessions.length === 0 ? (
-          <div className="rounded-[20px] border border-card-border bg-card px-5 py-6 text-center">
+          <div className="rounded-[20px] border border-card-border bg-card px-5 py-4">
             <p className="text-[15px] font-semibold text-foreground">{t('homeView.nothingToday', 'Nothing booked today')}</p>
             {nextUpcoming && (
               <p className="mt-1 text-[13.5px] text-muted-foreground">
                 {t('homeView.nextSessionLine', 'Next: {{when}} with {{name}}', { when: format(parseISO(nextUpcoming.scheduled_for), 'EEEE d MMM · h:mm a'), name: nextUpcomingClient?.profile.nickname || defaultClientName })}
               </p>
             )}
-            <button type="button" onClick={startBooking} className="mx-auto mt-2 flex min-h-11 items-center justify-center px-4 text-[14px] font-semibold text-forest hover:underline">
-              {t('homeView.bookSession', 'Book a session')}
-            </button>
           </div>
         ) : (
           <>

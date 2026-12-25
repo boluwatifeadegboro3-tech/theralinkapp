@@ -435,15 +435,13 @@ export default function TherapistClient() {
       setCheckIns(checkInData);
     }
 
-    // Recent completed actions and what tended to help — RLS already scopes
-    // this to active therapist-client connections (no separate share flag,
-    // same as the other newer between-session tables like pulse_responses).
-    const { data: actionData } = await supabase
-      .from('action_completions' as any)
-      .select('id, action_title, focus_area, completed_at, found_helpful')
-      .eq('user_id', clientId)
-      .order('completed_at', { ascending: false })
-      .limit(10);
+    // Recent completed steps and what tended to help. Read through a database
+    // function that returns only these five fields for an active connection,
+    // so the client's ratings and written response never reach this screen.
+    const { data: actionData } = await (supabase.rpc as any)('get_client_action_completions_for_therapist', {
+      p_client_id: clientId,
+      p_limit: 10,
+    });
     setActionCompletions(((actionData as any) ?? []) as ActionCompletionRow[]);
 
     // Fetch recent Thera insights for this client

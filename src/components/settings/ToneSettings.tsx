@@ -36,6 +36,7 @@ export const TONE_OPTION_KEYS = [
   'direct',
   'no_diagnosis_language',
   'shorter_replies',
+  'gentle',
   'tough_love',
 ] as const;
 

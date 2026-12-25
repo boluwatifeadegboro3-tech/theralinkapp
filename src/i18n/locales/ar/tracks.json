@@ -166,7 +166,10 @@
     "whereToStart": "من أين تبدأ",
     "whereToStartBody": "اقرأ مقالًا واحدًا، ثم جرّب ما يقترحه في نهايته. تستغرق قراءة كل مقال بضع دقائق.",
     "minShort": "{{count}} دقيقة",
-    "seeAllArea": "عرض كل ما في {{area}}"
+    "seeAllArea": "عرض كل ما في {{area}}",
+    "nextExercise": "تمرين",
+    "pickedSignupShort": "لك",
+    "pickedMomentsShort": "لحظاتك"
   },
   "bookmarkButton": {
     "removedToast": "أُزيل من المفضلة",

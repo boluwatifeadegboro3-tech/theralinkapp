@@ -166,7 +166,10 @@
     "whereToStart": "어디서 시작할까요",
     "whereToStartBody": "하나를 읽고, 끝에 제안된 것을 해 보세요. 글 하나를 읽는 데 몇 분이면 돼요.",
     "minShort": "{{count}}분",
-    "seeAllArea": "{{area}} 모두 보기"
+    "seeAllArea": "{{area}} 모두 보기",
+    "nextExercise": "연습",
+    "pickedSignupShort": "나를 위한 추천",
+    "pickedMomentsShort": "나의 순간"
   },
   "bookmarkButton": {
     "removedToast": "즐겨찾기에서 제거되었습니다",

@@ -159,7 +159,7 @@
     "pronounsCustomPlaceholder": "Ma ọ bụ pịnye nke gị",
     "preferNotToSay": "Ọ masịghị m ikwu",
     "languagePrefsLabel": "Mmasị asụsụ",
-    "languagePrefsHint": "Họrọ ihe ruo 2. Thera ga-agbaso ha mgbe niile. Hapụ ya oghere ma ọ bụrụ na ị nweghị mmasị pụrụ iche.",
+    "languagePrefsHint": "Họrọ ruo 2. Thera na-eji ha abụọ ma na-adabere n'nke kwekọrọ n'ihe ị na-ekwu.",
     "options": {
       "plain_language": {
         "label": "Asụsụ dị mfe",
@@ -188,6 +188,10 @@
       "tough_love": {
         "label": "Adị m mma na ịba aka siri ike",
         "hint": "Thera nwere ike ikwu okwu doro anya mgbe ịkpọ aha usoro ga-abara uru karịa nkasi obi. Ọ gaghị eme nke a n'oge mkparịta ụka gbasara nchekwa."
+      },
+      "gentle": {
+        "label": "Jiri nwayọọ mesoo m",
+        "hint": "Na ịhụnanya na ndidi, karịsịa n'ụbọchị siri ike."
       }
     },
     "saveFailedTitle": "Ichekwa dara"

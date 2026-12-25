@@ -4,6 +4,9 @@ import { render, waitFor } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
+vi.mock("@/hooks/usePushNotifications", () => ({
+  usePushNotifications: () => ({ isSupported: true, isSubscribed: true, loading: false, permission: "granted", subscribe: vi.fn(), unsubscribe: vi.fn() }),
+}));
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {

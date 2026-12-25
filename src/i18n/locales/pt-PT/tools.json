@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Quebrar a verificação do corpo",
             "description": "Verificar, comparar e esconder menos"
+          },
+          "imposter-check": {
+            "title": "Verificação do impostor",
+            "description": "Coloque a sensação de fraude ao lado dos factos",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Carta a alguém de quem sente saudades",
             "description": "Diga o que ficou por dizer. Nunca é enviada.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Plano para preocupações com dinheiro",
+            "description": "Transforme o medo do dinheiro num próximo passo claro",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Planeie uma conversa difícil no trabalho",
+            "description": "Prepare o que dizer à chefia ou a um colega",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Diário do sono",
+            "description": "Registe a noite passada para ver o seu padrão real",
+            "time": "2 min"
           }
         }
       },

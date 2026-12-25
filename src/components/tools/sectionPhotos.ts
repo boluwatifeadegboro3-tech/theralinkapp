@@ -1,3 +1,5 @@
+import { EXERCISE_GROUPS } from '@/config/exerciseLibrary';
+import { MOMENT_IMAGES } from '@/lib/momentImages';
 import anxiety from '@/assets/topic-anxiety.webp';
 import burnout from '@/assets/topic-burnout.webp';
 import grief from '@/assets/topic-grief.webp';
@@ -33,5 +35,6 @@ const SECTION_PHOTOS: Record<string, string> = {
 };
 
 export function sectionPhoto(sectionId: string | undefined): string {
-  return (sectionId && SECTION_PHOTOS[sectionId]) || sleep;
+  const group = sectionId ? EXERCISE_GROUPS.find((g) => g.id === sectionId) : undefined;
+  return (sectionId && SECTION_PHOTOS[sectionId]) || (group && MOMENT_IMAGES[group.photo]) || sleep;
 }

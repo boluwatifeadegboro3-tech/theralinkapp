@@ -1,0 +1,90 @@
+import "../_shared/admin-only-delivery.ts";
+import { isTrustedScheduler } from "../_shared/scheduler.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { localMinuteOfDay, localWeekday, pushToUser } from "../_shared/push.ts";
+import { decidePush, pushCategory, pushText } from "../_shared/notification-push-rules.ts";
+
+// Sends each new in-app notification as a Web Push to the devices its
+// recipient turned push on for, once. The person's switches decide which
+// kinds go (Messages, Client activity / connections, Session requests,
+// System updates); safety and payment notices always go. A therapist's
+// availability windows hold non-safety pushes until a window opens, and
+// "Pause all notifications" is applied by the delivery guard
+// (admin-only-delivery imports quiet-mode). Runs every few minutes.
+
+Deno.serve(async (req) => {
+  if (!(await isTrustedScheduler(req))) {
+    return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403 });
+  }
+  const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+  const { data: rows, error } = await supabase
+    .from("notifications")
+    .select("id, user_id, kind, title, body, route, created_at")
+    .is("pushed_at", null)
+    .order("created_at", { ascending: true })
+    .limit(200);
+  if (error) {
+    console.error("query failed", error);
+    return new Response(JSON.stringify({ error: "Internal server error" }), { status: 500 });
+  }
+
+  const mark = (id: string) =>
+    supabase.from("notifications").update({ pushed_at: new Date().toISOString() }).eq("id", id);
+
+  // One lookup per person per sweep.
+  const people = new Map<string, Promise<{ prefs: any; windows: any; timezone: string | null; hasDevice: boolean }>>();
+  const personFor = (userId: string) => {
+    if (!people.has(userId)) {
+      people.set(userId, (async () => {
+        const [{ data: prefs }, { data: prof }, { count }] = await Promise.all([
+          supabase.from("notification_preferences")
+            .select("push_messages, push_new_connection, push_session_request, push_system_updates")
+            .eq("user_id", userId).maybeSingle(),
+          supabase.from("profiles").select("therapist_quiet_mode, timezone").eq("id", userId).maybeSingle(),
+          supabase.from("push_subscriptions").select("id", { count: "exact", head: true }).eq("user_id", userId),
+        ]);
+        return {
+          prefs,
+          windows: (prof as any)?.therapist_quiet_mode?.availability_windows ?? [],
+          timezone: (prof as any)?.timezone ?? null,
+          hasDevice: (count ?? 0) > 0,
+        };
+      })());
+    }
+    return people.get(userId)!;
+  };
+
+  let sent = 0, skipped = 0, waiting = 0;
+  const now = new Date();
+  for (const n of rows ?? []) {
+    try {
+      const person = await personFor(n.user_id);
+      if (!person.hasDevice) { await mark(n.id); skipped++; continue; }
+      const decision = decidePush({
+        kind: n.kind,
+        ageMs: now.getTime() - new Date(n.created_at).getTime(),
+        prefs: person.prefs,
+        windows: person.windows,
+        weekday: localWeekday(person.timezone, now),
+        minuteOfDay: localMinuteOfDay(person.timezone, now),
+      });
+      if (decision === "wait") { waiting++; continue; }
+      if (decision === "skip") { await mark(n.id); skipped++; continue; }
+      const route = typeof n.route === "string" && n.route.startsWith("/") ? n.route : "/dashboard";
+      const devices = await pushToUser(supabase, n.user_id, {
+        ...pushText(n.kind, n.title, n.body),
+        url: route,
+        tag: `${n.kind}:${route}`, // one notice per conversation or screen, replaced by the newest
+        urgent: pushCategory(n.kind) === "safety",
+      });
+      await mark(n.id);
+      if (devices > 0) sent++; else skipped++;
+    } catch (err) {
+      // Leave it unmarked: the next sweep tries again until it is a day old.
+      console.error("push sweep item failed", err);
+    }
+  }
+
+  return new Response(JSON.stringify({ sent, skipped, waiting }), { headers: { "Content-Type": "application/json" } });
+});

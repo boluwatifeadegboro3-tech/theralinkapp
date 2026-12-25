@@ -79,7 +79,10 @@
     "whereToStart": "از کجا شروع کنید",
     "whereToStartBody": "یک مطلب را بخوانید، سپس آنچه را در پایان پیشنهاد می‌کند امتحان کنید. خواندن هر کدام چند دقیقه طول می‌کشد.",
     "minShort": "{{count}} دقیقه",
-    "seeAllArea": "دیدن همهٔ مطالب {{area}}"
+    "seeAllArea": "دیدن همهٔ مطالب {{area}}",
+    "nextExercise": "تمرین",
+    "pickedSignupShort": "برای شما",
+    "pickedMomentsShort": "لحظه‌های شما"
   },
   "list": {
     "recommended": "پیشنهادی برای شما",

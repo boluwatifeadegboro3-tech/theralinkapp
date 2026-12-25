@@ -117,6 +117,11 @@
             "time": "5 min",
             "title": "Kehon tarkkailun katkaiseminen",
             "description": "Vähemmän tarkkailua, vertailua ja piilottelua"
+          },
+          "imposter-check": {
+            "title": "Huijarintarkistus",
+            "description": "Aseta huijarin tunne tosiasioiden rinnalle",
+            "time": "5 min"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Kirje jollekulle, jota ikävöit",
             "description": "Sano se, mikä jäi sanomatta. Ei lähetetä koskaan.",
             "time": "10 min"
+          },
+          "money-worry-plan": {
+            "title": "Rahahuolten suunnitelma",
+            "description": "Muuta rahahuoli yhdeksi selkeäksi askeleeksi",
+            "time": "6 min"
+          },
+          "work-conversation": {
+            "title": "Valmistaudu vaikeaan keskusteluun töissä",
+            "description": "Valmistele, mitä sanot esihenkilölle tai kollegalle",
+            "time": "8 min"
+          },
+          "sleep-diary": {
+            "title": "Unipäiväkirja",
+            "description": "Kirjaa viime yö ja näe todellinen kaavasi",
+            "time": "2 min"
           }
         }
       },

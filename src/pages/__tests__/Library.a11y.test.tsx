@@ -51,21 +51,20 @@ const mainOf = (container: HTMLElement) => {
 };
 
 describe("Library accessibility", () => {
-  it("has no axe violations on the catalog view with recently-viewed and a bookmark already set", async () => {
+  it("has no axe violations on the catalog view with a bookmark already set", async () => {
     const { container } = render(<Library />);
-    await screen.findByText(/recently viewed/i);
+    await screen.findByRole("heading", { name: /Start here|Picked for you/ });
+    expect(screen.queryByText(/recently viewed/i)).not.toBeInTheDocument();
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
   it("shows bookmarked guides and opens only their themed collection", async () => {
     render(<Library />);
-    await screen.findByText(/recently viewed/i);
-    // The sleep guide was seeded as bookmarked; it appears once in
-    // Recently Viewed and once in the full catalog grid.
-    expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
+    await screen.findByRole("heading", { name: /Start here|Picked for you/ });
     fireEvent.click(screen.getByRole("button", { name: /^Sleep$/i }));
     fireEvent.click(screen.getByRole("button", { name: /See everything in Sleep/i }));
     expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
+    expect(screen.getByLabelText("Saved")).toBeInTheDocument();
     // Not in the sleep category and not seeded as recently-viewed, so it
     // should disappear from the (now filtered) catalog grid entirely.
     expect(screen.queryByText(/Self-compassion, not self-criticism/)).not.toBeInTheDocument();
@@ -73,7 +72,9 @@ describe("Library accessibility", () => {
 
   it('has no accessibility violations with the four actual topic controls showing', async () => {
     const { container } = render(<Library />, { initialEntries: ['/library?area=attention-neurodivergence'] });
-    await screen.findByRole('button', { name: /Executive dysfunction and task paralysis/i });
+    await screen.findByRole('link', { name: /Executive dysfunction and task paralysis/i });
+    fireEvent.click(screen.getByRole('button', { name: 'Key topics' }));
+    expect(screen.getByRole('button', { name: 'Key topics' })).toHaveAttribute('aria-pressed', 'true');
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
@@ -98,7 +99,8 @@ describe("Library accessibility", () => {
     mockProfile.value = { onboarding_goals: ["sleep"] };
     const { container } = render(<Library />);
     expect(await screen.findByRole("heading", { name: "Picked for you" })).toBeInTheDocument();
-    expect(screen.getAllByText("You chose sleep").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("sleep").length).toBeGreaterThan(0);
+    expect(screen.getByRole("list", { name: "Reads picked for you" })).toBeInTheDocument();
     expect(await axe(mainOf(container))).toHaveNoViolations();
     mockProfile.value = null;
   });

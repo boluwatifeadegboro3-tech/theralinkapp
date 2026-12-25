@@ -10,9 +10,9 @@ export interface TopicPickerItem {
  * Round topic photos in a row, like the focus-area picker: the chosen topic
  * is ringed and its contents show underneath. Scrolls sideways on phones.
  */
-export function TopicPicker({ items, selected, onSelect, label }: { items: TopicPickerItem[]; selected: string; onSelect: (id: string) => void; label: string }) {
+export function TopicPicker({ items, selected, onSelect, label, twoRows = false }: { items: TopicPickerItem[]; selected: string; onSelect: (id: string) => void; label: string; /** Long lists: two rows that scroll sideways on phones. */ twoRows?: boolean }) {
   return (
-    <div role="group" aria-label={label} className="-mx-5 flex gap-3.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
+    <div role="group" aria-label={label} className={cn('-mx-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden', twoRows ? 'grid grid-flow-col grid-rows-2 gap-x-3.5 gap-y-3 [grid-auto-columns:78px] sm:flex sm:flex-wrap sm:gap-3.5' : 'flex gap-3.5 sm:flex-wrap')}>
       {items.map((item) => {
         const on = item.id === selected;
         return (

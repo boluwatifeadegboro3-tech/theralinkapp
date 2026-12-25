@@ -1,4 +1,5 @@
 import { useSay } from '@/i18n/plain';
+import { PRACTICE_GROUP_BY_NAME, NEW_PRACTICE_GROUPS } from '@/config/practiceGroups';
 import { useReading } from '@/hooks/useReading';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +29,15 @@ const PRACTICE_GROUPS: { id: string; label: string; categories: Skill['category'
 
 /** Calm photos (the same set the Moments use), picked per group so tiles vary. */
 const GROUP_IMAGES: Record<string, string[]> = {
+  sleep: ['/moments/cant-sleep', '/moments/restless'],
+  kindness: ['/moments/too-hard-on-yourself', '/moments/ashamed'],
+  grief: ['/moments/tearful', '/moments/lonely'],
+  anger: ['/moments/anger'],
+  mood: ['/moments/low', '/moments/numb'],
+  focus: ['/moments/feeling-stuck', '/moments/overthinking-exhaustion'],
+  confidence: ['/moments/self-doubt', '/moments/not-enough'],
+  worry: ['/moments/overthinking', '/moments/dreading'],
+  pain: ['/moments/rest-guilt', '/moments/restless'],
   breathing: ['/moments/racing-heart', '/moments/anxious', '/moments/spiralling'],
   grounding: ['/moments/ground', '/moments/sensory-overload', '/moments/faraway'],
   cognitive: ['/moments/overthinking-exhaustion', '/moments/self-doubt', '/moments/worst-best-likely'],
@@ -95,10 +105,12 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
   const suggestion = skills.find((s) => { const n = getSkillPracticeCount(s.id); return n > 0 && n < LEARNED_AT; })
     ?? skills.find((s) => getSkillPracticeCount(s.id) === 0) ?? null;
 
-  const groups = PRACTICE_GROUPS.filter((g) => skills.some((s) => g.categories.includes(s.category)));
-  const suggestedGroup = suggestion ? groups.find((g) => g.categories.includes(suggestion.category))?.id : undefined;
+  // Newer practices belong to their own group by name; the rest by category.
+  const groupOf = (skill: Skill) => PRACTICE_GROUP_BY_NAME[skill.name] ?? PRACTICE_GROUPS.find((g) => g.categories.includes(skill.category))?.id;
+  const groups = [...PRACTICE_GROUPS, ...NEW_PRACTICE_GROUPS].filter((g) => skills.some((s) => groupOf(s) === g.id));
+  const suggestedGroup = suggestion ? groupOf(suggestion) : undefined;
   const picked = groups.find((g) => g.id === pickedGroup) ?? groups.find((g) => g.id === suggestedGroup) ?? groups[0];
-  const list = picked ? skills.filter((s) => picked.categories.includes(s.category)) : [];
+  const list = picked ? skills.filter((s) => groupOf(s) === picked.id) : [];
 
   const dots = (id: string) => {
     const n = Math.min(getSkillPracticeCount(id), LEARNED_AT);
@@ -121,7 +133,8 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
         <>
           <TopicPicker
             label={t('skillsPanel.pickTopic', 'Pick a topic')}
-            items={groups.map((g) => ({ id: g.id, label: say(g.label), image: imageFor(g.categories[0], 0) ?? '' }))}
+            items={groups.map((g) => ({ id: g.id, label: say(g.label), image: imageFor('categories' in g ? g.categories[0] : g.id, 0) ?? '' }))}
+            twoRows
             selected={picked?.id ?? ''}
             onSelect={setPickedGroup}
           />
@@ -163,7 +176,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
           setSelectedSkill(null);
         }}
         onComplete={handleComplete}
-        image={selectedSkill ? imageFor(selectedSkill.category, 0) ?? undefined : undefined}
+        image={selectedSkill ? imageFor(PRACTICE_GROUP_BY_NAME[selectedSkill.name] ?? selectedSkill.category, 0) ?? undefined : undefined}
       />
       <AchievementUnlockModal achievement={newlyUnlocked} onClose={dismissNewlyUnlocked} />
     </div>

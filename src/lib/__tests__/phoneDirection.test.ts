@@ -17,6 +17,14 @@ describe('phone numbers in right-to-left languages', () => {
     expect(keepPhoneOrder('116 123', 'en')).toBe('116 123');
   });
 
+  it('stays fast on a very long run of digits', () => {
+    const digits = '1'.repeat(50_000);
+    const started = performance.now();
+    expect(keepPhoneOrder(`${digits}x`, 'ar')).toBe(`${digits}x`);
+    expect(keepPhoneOrder(`12 ${digits} x`, 'ar')).toBe(`${kept(`12 ${digits}`)} x`);
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
   it('covers translated texts, and numbers put into them', () => {
     i18n.addResource('ur', 'translation', 'phoneTest', 'کال {{number}}');
     expect(i18n.t('phoneTest', { lng: 'ur', ns: 'translation', number: '116 123' })).toBe(`کال ${kept('116 123')}`);

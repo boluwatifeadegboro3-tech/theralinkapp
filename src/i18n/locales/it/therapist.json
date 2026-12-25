@@ -2299,7 +2299,9 @@
     "zoom": "Zoom",
     "generateMeetingLinks": "Genera link riunione per le sessioni video.",
     "connected": "Connesso",
-    "loadingConnectionStatus": "Caricamento stato della connessione…"
+    "loadingConnectionStatus": "Caricamento stato della connessione…",
+    "videoTitle": "Videochiamate",
+    "videoBody": "Integrate. Ogni seduta ha la sua stanza privata, aperta dalla seduta. Niente da collegare."
   },
   "therapistNotificationPreferencesCard": {
     "title": "Preferenze di notifica",
@@ -2329,7 +2331,13 @@
         "label": "Nuovi messaggi clienti",
         "desc": "Scrivimi via email quando un cliente attivo invia un messaggio."
       }
-    }
+    },
+    "pushFailedTitle": "Le notifiche push non sono attive",
+    "pushBlocked": "Le notifiche di Theralink sono bloccate nelle impostazioni del browser. Consentile lì e riprova.",
+    "pushFailed": "Il browser non lo ha consentito. Riprova.",
+    "pushDevice": "Push su questo dispositivo",
+    "pushUnsupported": "Questo browser non può mostrare notifiche push. Su iPhone aggiungi prima Theralink alla schermata Home.",
+    "pushDeviceDesc": "Attivalo su ogni telefono o computer che usi. Gli interruttori sotto scelgono cosa arriva."
   },
   "console": {
     "welcomeBack": "Bentornato",

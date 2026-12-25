@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Oder geben Sie Ihr eigenes ein",
     "preferNotToSay": "Möchte ich nicht angeben",
     "languagePrefsLabel": "Sprachliche Präferenzen",
-    "languagePrefsHint": "Wähle bis zu 2 aus. Thera hält sich immer daran. Leer lassen, wenn du keine Präferenz hast.",
+    "languagePrefsHint": "Wähle bis zu 2. Thera nutzt beide und richtet sich danach, was gerade passt.",
     "options": {
       "plain_language": {
         "label": "Einfache Sprache",
@@ -133,6 +133,10 @@
       "tough_love": {
         "label": "Ich bin mit deutlicher Ehrlichkeit einverstanden",
         "hint": "Thera darf direkt und unverblümt sein, wenn das Benennen eines Musters mehr hilft als Trost. Niemals bei sicherheitsrelevanten Themen."
+      },
+      "gentle": {
+        "label": "Sei sanft mit mir",
+        "hint": "Warm und geduldig, besonders an schweren Tagen."
       }
     },
     "saveFailedTitle": "Speichern fehlgeschlagen"

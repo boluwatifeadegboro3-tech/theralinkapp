@@ -8487,6 +8487,10 @@ export type Database = {
         Returns: string
       }
       account_exists_for_email: { Args: { _email: string }; Returns: boolean }
+      account_in_good_standing: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       add_example_client: {
         Args: { p_email?: string; p_name: string }
         Returns: Json
@@ -8792,6 +8796,16 @@ export type Database = {
           waitlist_count: number
         }[]
       }
+      get_client_action_completions_for_therapist: {
+        Args: { p_client_id: string; p_limit?: number }
+        Returns: {
+          action_title: string
+          completed_at: string
+          focus_area: string
+          found_helpful: boolean
+          id: string
+        }[]
+      }
       get_client_assessments_for_therapist: {
         Args: { p_client_id: string; p_therapist_id: string }
         Returns: {
@@ -9082,6 +9096,13 @@ export type Database = {
           id: string
           nickname: string
           strikes_count: number
+        }[]
+      }
+      get_reading_translations: {
+        Args: { p_hashes: string[]; p_language: string }
+        Returns: {
+          source_hash: string
+          translation: string
         }[]
       }
       get_requester_display_names: {

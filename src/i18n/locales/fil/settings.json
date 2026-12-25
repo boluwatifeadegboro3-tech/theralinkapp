@@ -159,7 +159,7 @@
     "pronounsCustomPlaceholder": "O i-type ang sarili mo",
     "preferNotToSay": "Mas gusto kong hindi sabihin",
     "languagePrefsLabel": "Mga kagustuhan sa wika",
-    "languagePrefsHint": "Pumili ng hanggang 2. Laging susundin ito ni Thera. Iwanang blangko kung wala kang kagustuhan.",
+    "languagePrefsHint": "Pumili ng hanggang 2. Gagamitin ni Thera ang dalawa at sasandal sa babagay sa sinasabi mo.",
     "options": {
       "plain_language": {
         "label": "Simpleng pananalita",
@@ -188,6 +188,10 @@
       "tough_love": {
         "label": "Okay lang sa akin ang tough love",
         "hint": "Maaaring maging prangka si Thera kapag mas makatutulong ang pagtukoy sa isang pattern kaysa sa pag-alo. Hindi kailanman sa usapan tungkol sa kaligtasan."
+      },
+      "gentle": {
+        "label": "Maging malumanay sa akin",
+        "hint": "Mainit at matiyaga, lalo na sa mahihirap na araw."
       }
     },
     "saveFailedTitle": "Hindi na-save"

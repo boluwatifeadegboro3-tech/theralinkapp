@@ -117,6 +117,11 @@
             "time": "Nkeji 5",
             "title": "Ịkwụsị inyocha ahụ gị ugboro ugboro",
             "description": "Ibelata inyocha, iji onwe tụnyere ndị ọzọ na izo ahụ"
+          },
+          "imposter-check": {
+            "title": "Nyocha mmetụta onye aghụghọ",
+            "description": "Tinye mmetụta na ị bụ onye aghụghọ n’akụkụ eziokwu",
+            "time": "Nkeji 5"
           }
         }
       },
@@ -406,6 +411,21 @@
             "title": "Akwụkwọ ozi nye onye agụụ ya na-agụ gị",
             "description": "Kwuo ihe a na-ekwughị. A naghị ezipụ ya ma ọlị.",
             "time": "Nkeji 10"
+          },
+          "money-worry-plan": {
+            "title": "Atụmatụ nchegbu ego",
+            "description": "Mee ka egwu ego ghọọ otu nzọụkwụ doro anya",
+            "time": "Nkeji 6"
+          },
+          "work-conversation": {
+            "title": "Kwadebe mkparịta ụka siri ike n’ọrụ",
+            "description": "Kwadebe ihe ị ga-agwa onye isi ma ọ bụ onye ọrụ ibe",
+            "time": "Nkeji 8"
+          },
+          "sleep-diary": {
+            "title": "Akwụkwọ ndekọ ụra",
+            "description": "Dee abalị ụnyaahụ ka ị hụ ezigbo usoro gị",
+            "time": "Nkeji 2"
           }
         }
       },

@@ -79,7 +79,10 @@
     "whereToStart": "কোথা থেকে শুরু করবেন",
     "whereToStartBody": "একটি পড়ুন, তারপর শেষে যা করতে বলা হয়েছে তা চেষ্টা করুন। প্রতিটি পড়তে কয়েক মিনিট লাগে।",
     "minShort": "{{count}} মিনিট",
-    "seeAllArea": "{{area}} বিষয়ে সবকিছু দেখুন"
+    "seeAllArea": "{{area}} বিষয়ে সবকিছু দেখুন",
+    "nextExercise": "অনুশীলনী",
+    "pickedSignupShort": "আপনার জন্য",
+    "pickedMomentsShort": "আপনার মুহূর্ত"
   },
   "list": {
     "recommended": "আপনার জন্য প্রস্তাবিত",
