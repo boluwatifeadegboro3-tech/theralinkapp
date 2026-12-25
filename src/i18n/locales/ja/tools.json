@@ -298,7 +298,7 @@
             "time": "3分"
           },
           "relapse-plan": {
-            "title": "再発予防プラン",
+            "title": "軌道を保つプラン",
             "time": "8分",
             "description": "続けている変化を守る"
           },
@@ -499,7 +499,7 @@
             "time": "15分"
           },
           "relapse-prevention": {
-            "title": "再発予防プラン",
+            "title": "軌道を保つプラン",
             "description": "注意サインと役立つことを知る",
             "time": "10分"
           },
@@ -2200,7 +2200,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "再発予防プラン",
+    "title": "軌道を保つプラン",
     "description": "自分のリスクを知り、順調に進むための計画を持ちましょう。セラピストと一緒に見直してください。",
     "commitmentsLabel": "私の決意",
     "commitmentsSubtitle": "何を約束しますか？自分の言葉で書いてください。",

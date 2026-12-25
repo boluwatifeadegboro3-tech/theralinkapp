@@ -368,7 +368,7 @@
             "time": "6 min"
           },
           "relapse-plan": {
-            "title": "Relapse prevention plan",
+            "title": "Staying on track plan",
             "description": "Protect the changes you are making",
             "time": "8 min"
           },
@@ -499,7 +499,7 @@
             "time": "15 min"
           },
           "relapse-prevention": {
-            "title": "Relapse prevention plan",
+            "title": "Staying on track plan",
             "description": "Know your warning signs and what helps",
             "time": "10 min"
           },
@@ -2223,14 +2223,14 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "Relapse Prevention Plan",
+    "title": "Staying on track plan",
     "description": "Know your risks and have a plan to stay on track. Review it with your therapist.",
     "commitmentsLabel": "My commitments",
     "commitmentsSubtitle": "What are you committing to? Write it in your own words.",
     "commitmentsPlaceholder": "e.g., I commit to reaching out before things get worse...",
-    "saveButton": "Save prevention plan",
+    "saveButton": "Save my plan",
     "toastSavedTitle": "Plan saved",
-    "toastSavedDesc": "Your relapse prevention plan has been updated.",
+    "toastSavedDesc": "Your staying on track plan has been updated.",
     "sections": {
       "triggers": {
         "title": "My triggers",

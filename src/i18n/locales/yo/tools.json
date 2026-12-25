@@ -298,7 +298,7 @@
             "time": "3 ìṣ"
           },
           "relapse-plan": {
-            "title": "Ètò Ìdènà Ìṣubú Padà",
+            "title": "Ètò láti dúró lójú ọ̀nà",
             "time": "Ìṣẹ́jú 8",
             "description": "Dáàbò bo àwọn ìyípadà tí o ń ṣe"
           },
@@ -499,7 +499,7 @@
             "time": "15 ìṣ"
           },
           "relapse-prevention": {
-            "title": "Ètò Ìdènà Ìṣubú Padà",
+            "title": "Ètò láti dúró lójú ọ̀nà",
             "description": "Mọ àwọn àmì ìkìlọ̀ rẹ àti ohun tó ń ràn ọ́ lọ́wọ́",
             "time": "10 ìṣ"
           },
@@ -2287,7 +2287,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "Ètò Ìdènà Ìṣubú Padà",
+    "title": "Ètò láti dúró lójú ọ̀nà",
     "description": "Mọ àwọn ewu rẹ kí o sì ní ètò láti dúró lójú ọ̀nà. Ṣe àtúnyẹ̀wò rẹ̀ pẹ̀lú onímọ̀-ìtọ́jú rẹ.",
     "commitmentsLabel": "Àwọn ìfarajìn mi",
     "commitmentsSubtitle": "Kí ni o ń fi ara rẹ jìn sí? Kọ ọ́ ní ọ̀rọ̀ tìrẹ.",

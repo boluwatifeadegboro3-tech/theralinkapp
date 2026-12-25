@@ -298,7 +298,7 @@
             "time": "dakika 3"
           },
           "relapse-plan": {
-            "title": "Mpango wa kinga ya kurudi nyuma",
+            "title": "Mpango wa kubaki kwenye njia",
             "time": "Dakika 8",
             "description": "Linda mabadiliko unayofanya"
           },
@@ -499,7 +499,7 @@
             "time": "dakika 15"
           },
           "relapse-prevention": {
-            "title": "Mpango wa kinga ya kurudi nyuma",
+            "title": "Mpango wa kubaki kwenye njia",
             "description": "Jua dalili zako za onyo na kinachosaidia",
             "time": "dakika 10"
           },
@@ -2287,7 +2287,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "Mpango wa Kinga ya Kurudi Nyuma",
+    "title": "Mpango wa kubaki kwenye njia",
     "description": "Jua hatari zako na uwe na mpango wa kubaki kwenye njia. Upitie pamoja na mtaalamu wako.",
     "commitmentsLabel": "Ahadi zangu",
     "commitmentsSubtitle": "Unajitolea nini? Liandike kwa maneno yako mwenyewe.",

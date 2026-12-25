@@ -298,7 +298,7 @@
             "time": "minti 3"
           },
           "relapse-plan": {
-            "title": "Shirin rigakafin sake faɗuwa",
+            "title": "Shirin zama a kan hanya",
             "time": "Minti 8",
             "description": "Kare canje-canjen da kake yi"
           },
@@ -499,7 +499,7 @@
             "time": "minti 15"
           },
           "relapse-prevention": {
-            "title": "Shirin rigakafin sake faɗuwa",
+            "title": "Shirin zama a kan hanya",
             "description": "San alamun gargaɗinka da abin da ke taimakawa",
             "time": "minti 10"
           },
@@ -2287,7 +2287,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "Shirin Rigakafin Sake Faɗuwa",
+    "title": "Shirin zama a kan hanya",
     "description": "San haɗarurrukanka ka yi shirin ci gaba a kan hanya. Yi bitarsa tare da mai ba ka shawarwarin kwantar da hankali.",
     "commitmentsLabel": "Alƙawaraina",
     "commitmentsSubtitle": "Me kake ƙudurtawa? Rubuta shi da kalmominka.",

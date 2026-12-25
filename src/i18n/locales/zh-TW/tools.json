@@ -298,7 +298,7 @@
             "time": "3分鐘"
           },
           "relapse-plan": {
-            "title": "復發預防計畫",
+            "title": "保持正軌計畫",
             "time": "8 分鐘",
             "description": "守護你正在做出的改變"
           },
@@ -499,7 +499,7 @@
             "time": "15分鐘"
           },
           "relapse-prevention": {
-            "title": "復發預防計畫",
+            "title": "保持正軌計畫",
             "description": "認識你的警訊和有幫助的事",
             "time": "10分鐘"
           },
@@ -2287,7 +2287,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "復發預防計畫",
+    "title": "保持正軌計畫",
     "description": "了解你的風險，並準備好維持方向的計畫。和治療師一起檢視。",
     "commitmentsLabel": "我的承諾",
     "commitmentsSubtitle": "你要承諾做到什麼？用你自己的話寫下來。",

@@ -298,7 +298,7 @@
             "time": "3 phút"
           },
           "relapse-plan": {
-            "title": "Kế hoạch phòng ngừa tái phát",
+            "title": "Kế hoạch giữ vững hướng đi",
             "time": "8 phút",
             "description": "Bảo vệ những thay đổi bạn đang tạo ra"
           },
@@ -499,7 +499,7 @@
             "time": "15 phút"
           },
           "relapse-prevention": {
-            "title": "Kế hoạch phòng ngừa tái phát",
+            "title": "Kế hoạch giữ vững hướng đi",
             "description": "Biết dấu hiệu cảnh báo của bạn và điều gì giúp ích",
             "time": "10 phút"
           },
@@ -2200,7 +2200,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "Kế hoạch Phòng ngừa Tái phát",
+    "title": "Kế hoạch giữ vững hướng đi",
     "description": "Biết những nguy cơ của bạn và có kế hoạch để giữ đúng hướng. Xem lại cùng chuyên gia trị liệu.",
     "commitmentsLabel": "Cam kết của tôi",
     "commitmentsSubtitle": "Bạn đang cam kết điều gì? Hãy viết bằng lời của chính bạn.",

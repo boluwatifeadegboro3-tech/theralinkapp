@@ -298,7 +298,7 @@
             "time": "3 min"
           },
           "relapse-plan": {
-            "title": "Plano sa pag-iwas sa relapse",
+            "title": "Plano para manatili sa tamang landas",
             "time": "8 min",
             "description": "Protektahan ang mga pagbabagong ginagawa mo"
           },
@@ -499,7 +499,7 @@
             "time": "15 min"
           },
           "relapse-prevention": {
-            "title": "Plano sa pag-iwas sa relapse",
+            "title": "Plano para manatili sa tamang landas",
             "description": "Alamin ang mga babala mo at ang nakatutulong",
             "time": "10 min"
           },
@@ -2287,7 +2287,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "Plano sa Pag-iwas sa Relapse",
+    "title": "Plano para manatili sa tamang landas",
     "description": "Alamin ang mga panganib sa iyo at magkaroon ng plano para manatili sa tamang landas. Suriin ito kasama ang therapist mo.",
     "commitmentsLabel": "Ang aking mga pangako",
     "commitmentsSubtitle": "Ano ang ipinapangako mo? Isulat ito sa sarili mong salita.",

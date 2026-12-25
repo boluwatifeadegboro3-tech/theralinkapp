@@ -298,7 +298,7 @@
             "time": "3 min"
           },
           "relapse-plan": {
-            "title": "Piano di prevenzione delle ricadute",
+            "title": "Piano per restare in carreggiata",
             "time": "8 min",
             "description": "Proteggi i cambiamenti che stai facendo"
           },
@@ -499,7 +499,7 @@
             "time": "15 min"
           },
           "relapse-prevention": {
-            "title": "Piano di prevenzione delle ricadute",
+            "title": "Piano per restare in carreggiata",
             "description": "Riconosci i tuoi segnali d'allarme e cosa aiuta",
             "time": "10 min"
           },
@@ -2200,7 +2200,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "Piano di Prevenzione delle Ricadute",
+    "title": "Piano per restare in carreggiata",
     "description": "Conosci i tuoi rischi e abbi un piano per restare in carreggiata. Rivedilo con il tuo terapeuta.",
     "commitmentsLabel": "I miei impegni",
     "commitmentsSubtitle": "A cosa ti stai impegnando? Scrivilo con parole tue.",
