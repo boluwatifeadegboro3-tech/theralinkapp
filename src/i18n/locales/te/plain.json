@@ -5863,5 +5863,8 @@
   "Then": "తర్వాత",
   "Or": "లేదా",
   "1 min": "1 నిమి.",
-  "5 min": "5 నిమి."
+  "5 min": "5 నిమి.",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "ఈ సెషన్ 24 గంటల కంటే తక్కువ సమయంలో మొదలవుతుంది. అంగీకరించిన తర్వాత మీరు రద్దు చేస్తే డబ్బు తిరిగి రాదు.",
+  "This time has passed": "ఈ సమయం దాటిపోయింది",
+  "Decline the request. If your client paid, they get a full refund.": "అభ్యర్థనను తిరస్కరించండి. మీ క్లయింట్ చెల్లించి ఉంటే, వారికి పూర్తి డబ్బు తిరిగి వస్తుంది."
 }

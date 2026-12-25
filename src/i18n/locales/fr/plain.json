@@ -5863,5 +5863,8 @@
   "Then": "Ensuite",
   "Or": "Ou",
   "1 min": "1 min",
-  "5 min": "5 min"
+  "5 min": "5 min",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Cette séance commence dans moins de 24 heures. Une fois acceptée, elle ne sera pas remboursée si tu l'annules.",
+  "This time has passed": "Cette heure est passée",
+  "Decline the request. If your client paid, they get a full refund.": "Refuse la demande. Si la séance a été payée, elle sera remboursée en totalité."
 }

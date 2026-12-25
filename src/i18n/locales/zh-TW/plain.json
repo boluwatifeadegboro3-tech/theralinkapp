@@ -5863,5 +5863,8 @@
   "Then": "然後",
   "Or": "或者",
   "1 min": "1分鐘",
-  "5 min": "5分鐘"
+  "5 min": "5分鐘",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "這次諮商將在不到24小時內開始。被接受後，如果你取消，將不予退款。",
+  "This time has passed": "這個時間已經過去",
+  "Decline the request. If your client paid, they get a full refund.": "請拒絕這項請求。如果個案已付款，將獲得全額退款。"
 }

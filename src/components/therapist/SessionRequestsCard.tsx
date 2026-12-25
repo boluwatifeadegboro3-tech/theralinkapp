@@ -379,6 +379,12 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
   };
 
   const respondClientSession = async (row: Row, action: 'confirmed' | 'declined') => {
+    // A request can wait past its own time; accepting it then would book (and
+    // charge for) a session nobody can join.
+    if (action === 'confirmed' && new Date(row.raw.proposed_time) <= new Date()) {
+      toast({ title: say('This time has passed'), description: say('Decline the request. If your client paid, they get a full refund.'), variant: 'destructive' });
+      return;
+    }
     if (!user) return;
     setBusy(row.id);
     // Paid requests are answered on the server: accepting books the session,

@@ -5863,5 +5863,8 @@
   "Then": "তারপর",
   "Or": "অথবা",
   "1 min": "1 মিনিট",
-  "5 min": "5 মিনিট"
+  "5 min": "5 মিনিট",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "এই সেশন ২৪ ঘণ্টার কম সময়ের মধ্যে শুরু হবে। এটি গৃহীত হওয়ার পর বাতিল করলে আপনি টাকা ফেরত পাবেন না।",
+  "This time has passed": "এই সময়টি পেরিয়ে গেছে",
+  "Decline the request. If your client paid, they get a full refund.": "অনুরোধটি প্রত্যাখ্যান করুন। আপনার ক্লায়েন্ট টাকা দিয়ে থাকলে পুরো টাকা ফেরত পাবেন।"
 }

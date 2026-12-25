@@ -5863,5 +5863,8 @@
   "Then": "次に",
   "Or": "または",
   "1 min": "1分",
-  "5 min": "5分"
+  "5 min": "5分",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "このセッションは24時間以内に始まります。承認された後にキャンセルしても、返金はありません。",
+  "This time has passed": "この時間は過ぎました",
+  "Decline the request. If your client paid, they get a full refund.": "リクエストを辞退してください。クライアントが支払い済みの場合は、全額返金されます。"
 }

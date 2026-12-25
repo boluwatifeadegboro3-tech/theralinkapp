@@ -5863,5 +5863,8 @@
   "Then": "Μετά",
   "Or": "Ή",
   "1 min": "1 λεπτό",
-  "5 min": "5 λεπτά"
+  "5 min": "5 λεπτά",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Αυτή η συνεδρία ξεκινά σε λιγότερο από 24 ώρες. Αφού γίνει δεκτή, δεν θα πάρεις πίσω τα χρήματά σου αν ακυρώσεις.",
+  "This time has passed": "Αυτή η ώρα έχει περάσει",
+  "Decline the request. If your client paid, they get a full refund.": "Απόρριψε το αίτημα. Αν ο πελάτης σου έχει πληρώσει, θα πάρει πίσω όλο το ποσό."
 }

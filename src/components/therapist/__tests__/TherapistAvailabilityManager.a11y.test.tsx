@@ -7,6 +7,9 @@ vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: (table: string) => {
+      if (table === "profiles") {
+        return { update: () => ({ eq: () => ({ is: () => Promise.resolve({ error: null }) }) }) };
+      }
       if (table === "therapist_availability_slots") {
         return {
           select: () => ({

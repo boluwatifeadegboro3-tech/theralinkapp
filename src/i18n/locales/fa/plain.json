@@ -5863,5 +5863,8 @@
   "Then": "سپس",
   "Or": "یا",
   "1 min": "1 دقیقه",
-  "5 min": "5 دقیقه"
+  "5 min": "5 دقیقه",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "این جلسه کمتر از ۲۴ ساعت دیگر شروع می‌شود. پس از پذیرفته شدن، اگر آن را لغو کنید پولتان بازگردانده نمی‌شود.",
+  "This time has passed": "این زمان گذشته است",
+  "Decline the request. If your client paid, they get a full refund.": "درخواست را رد کنید. اگر مراجع شما پرداخت کرده باشد، کل مبلغ به او بازگردانده می‌شود."
 }

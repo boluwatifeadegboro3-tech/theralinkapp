@@ -5863,5 +5863,8 @@
   "Then": "ثم",
   "Or": "أو",
   "1 min": "دقيقة واحدة",
-  "5 min": "5 دقائق"
+  "5 min": "5 دقائق",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "تبدأ هذه الجلسة خلال أقل من 24 ساعة. بعد قبولها، لن تسترد المبلغ إذا ألغيتها.",
+  "This time has passed": "لقد فات هذا الموعد",
+  "Decline the request. If your client paid, they get a full refund.": "ارفض الطلب. إذا كان عميلك قد دفع، فسيسترد المبلغ كاملاً."
 }

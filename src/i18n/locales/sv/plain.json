@@ -5863,5 +5863,8 @@
   "Then": "Sedan",
   "Or": "Eller",
   "1 min": "1 min",
-  "5 min": "5 min"
+  "5 min": "5 min",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Den här sessionen börjar om mindre än 24 timmar. När den har godkänts får du inte pengarna tillbaka om du avbokar.",
+  "This time has passed": "Den här tiden har passerat",
+  "Decline the request. If your client paid, they get a full refund.": "Avböj förfrågan. Om din klient har betalat får hen alla pengar tillbaka."
 }

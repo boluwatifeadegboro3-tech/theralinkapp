@@ -5863,5 +5863,8 @@
   "Then": "Sonra",
   "Or": "Ya da",
   "1 min": "1 dk",
-  "5 min": "5 dk"
+  "5 min": "5 dk",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Bu seans 24 saatten kısa süre içinde başlıyor. Kabul edildikten sonra iptal edersen paran iade edilmez.",
+  "This time has passed": "Bu saat geçti",
+  "Decline the request. If your client paid, they get a full refund.": "İsteği reddet. Danışanın ödeme yaptıysa paranın tamamı iade edilir."
 }

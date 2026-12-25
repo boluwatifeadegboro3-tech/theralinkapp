@@ -228,7 +228,7 @@ export function TherapistProfileView({
       sliding_scale_note: profile.sliding_scale_note?.trim() || null,
       therapist_available: !!profile.therapist_available,
       session_length_minutes: profile.session_length_minutes ?? null,
-      timezone: profile.timezone ?? null,
+      timezone: profile.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || null,
       response_time_hours: profile.response_time_hours ?? null,
       session_formats: Array.isArray(profile.session_formats) ? profile.session_formats : [],
     });

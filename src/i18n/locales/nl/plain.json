@@ -5863,5 +5863,8 @@
   "Then": "Daarna",
   "Or": "Of",
   "1 min": "1 min",
-  "5 min": "5 min"
+  "5 min": "5 min",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Deze sessie begint over minder dan 24 uur. Zodra die is geaccepteerd, krijg je je geld niet terug als je afzegt.",
+  "This time has passed": "Dit tijdstip is voorbij",
+  "Decline the request. If your client paid, they get a full refund.": "Wijs het verzoek af. Als je cliënt heeft betaald, wordt het volledige bedrag terugbetaald."
 }

@@ -49,6 +49,14 @@ for (let h = 6; h <= 21; h++) {
   TIME_OPTIONS.push(`${String(h).padStart(2, '0')}:30`);
 }
 
+/** Clients see weekly times on their own clock, which needs the therapist's time zone. Never replaces a saved one. */
+const saveMissingTimeZone = async (therapistId: string) =>
+  await supabase
+    .from('profiles')
+    .update({ timezone: Intl.DateTimeFormat().resolvedOptions().timeZone })
+    .eq('id', therapistId)
+    .is('timezone', null);
+
 export function TherapistAvailabilityManager({ activeClients, onNavigate }: TherapistAvailabilityManagerProps) {
   const say = useSay();
   const { user } = useAuth();
@@ -81,6 +89,8 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
     setSlotsFailed(!!error);
     if (!error) setSlots((data as AvailabilitySlot[]) || []);
     setLoadingSlots(false);
+    // Times added before this was saved; tried again on the next visit if it fails.
+    if (data?.length) await saveMissingTimeZone(user.id);
   };
 
   const fetchRequests = async () => {
@@ -121,6 +131,12 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
       return;
     }
     setSavingSlot(true);
+    const { error: zoneError } = await saveMissingTimeZone(user.id);
+    if (zoneError) {
+      toast({ title: t('availability.error'), description: t('availability.couldNotSaveSlot'), variant: 'destructive' });
+      setSavingSlot(false);
+      return;
+    }
     const { error } = await (supabase as any)
       .from('therapist_availability_slots')
       .insert({

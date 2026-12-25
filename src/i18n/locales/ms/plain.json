@@ -5863,5 +5863,8 @@
   "Then": "Kemudian",
   "Or": "Atau",
   "1 min": "1 min",
-  "5 min": "5 min"
+  "5 min": "5 min",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Sesi ini bermula dalam masa kurang daripada 24 jam. Selepas diterima, wang anda tidak akan dikembalikan jika anda membatalkannya.",
+  "This time has passed": "Masa ini telah berlalu",
+  "Decline the request. If your client paid, they get a full refund.": "Tolak permintaan ini. Jika klien anda sudah membayar, wangnya akan dikembalikan sepenuhnya."
 }

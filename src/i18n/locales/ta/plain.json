@@ -5863,5 +5863,8 @@
   "Then": "பிறகு",
   "Or": "அல்லது",
   "1 min": "1 நிமி",
-  "5 min": "5 நிமி"
+  "5 min": "5 நிமி",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "இந்த அமர்வு 24 மணி நேரத்திற்குள் தொடங்குகிறது. ஏற்கப்பட்ட பிறகு ரத்து செய்தால், பணம் திரும்பக் கிடைக்காது.",
+  "This time has passed": "இந்த நேரம் கடந்துவிட்டது",
+  "Decline the request. If your client paid, they get a full refund.": "கோரிக்கையை நிராகரிக்கவும். உங்கள் வாடிக்கையாளர் பணம் செலுத்தியிருந்தால், முழுத் தொகையும் திரும்பக் கிடைக்கும்."
 }
