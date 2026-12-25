@@ -3,6 +3,8 @@ import { deliverDuringPause } from "../_shared/quiet-mode.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isEmailSuppressed } from "../_shared/suppressed-emails.ts";
+import { isTrustedScheduler } from "../_shared/scheduler.ts";
+import { afterWarning, INACTIVITY_MONTHS, isInactive, lastSeen } from "../_shared/retention-rules.ts";
 
 // About the account itself, so it is sent even while notifications are paused.
 deliverDuringPause();
@@ -12,116 +14,119 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const INACTIVITY_MONTHS = 24;
-const GRACE_DAYS = 30;
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+/** True only when the warning really went out, not when testing mode held it back. */
+async function sendWarning(email: string, nickname: string | null): Promise<boolean> {
+  const key = Deno.env.get("RESEND_API_KEY");
+  if (!key) return false;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: "Theralink <info@theralinkapp.me>",
+      to: [email],
+      subject: "Your Theralink account will be deleted in 30 days",
+      html: `<p>Hi${nickname ? " " + escapeHtml(String(nickname).slice(0, 50)) : ""},</p>
+        <p>Your Theralink account has been inactive for over ${INACTIVITY_MONTHS} months. To protect your privacy, we will permanently delete it in 30 days.</p>
+        <p>If you'd like to keep it, simply sign in at <a href="https://theralinkapp.me">theralinkapp.me</a> within the next 30 days.</p>
+        <p style="color:#888;font-size:13px;">Questions: info@theralinkapp.me</p>`,
+    }),
+  });
+  const body = await res.json().catch(() => null);
+  return res.ok && body?.id !== "admin-only-suppressed";
+}
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    // Only callable with the service-role key or a dedicated CRON_SECRET header.
-    // The public anon key is explicitly rejected. it is embedded in the client bundle.
-    const cronSecret = Deno.env.get("CRON_SECRET");
-    const provided = req.headers.get("x-cron-secret");
-    const authHeader = req.headers.get("Authorization") || "";
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-    const isCron = cronSecret && provided === cronSecret;
-    const isService = authHeader === `Bearer ${serviceKey}`;
-    if (!isCron && !isService) {
+    // Only our own scheduler or server may run this. The public key never may.
+    if (!(await isTrustedScheduler(req))) {
       return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403, headers: corsHeaders });
     }
 
     const url = Deno.env.get("SUPABASE_URL")!;
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
 
     const now = new Date();
     const inactiveCutoff = new Date(now);
     inactiveCutoff.setMonth(inactiveCutoff.getMonth() - INACTIVITY_MONTHS);
-    const purgeCutoff = new Date(now);
-    purgeCutoff.setDate(purgeCutoff.getDate() - GRACE_DAYS);
 
-    let soft = 0;
+    let warned = 0;
+    let kept = 0;
     let purged = 0;
     const errors: string[] = [];
 
-    // 1. Soft-delete profiles inactive for INACTIVITY_MONTHS
-    const { data: toSoftDelete } = await admin
+    // Signing in counts as being active, even if the app never recorded more.
+    const seenAt = async (id: string, lastActive: string | null) => {
+      const { data, error } = await admin.auth.admin.getUserById(id);
+      if (error || !data.user) throw new Error("sign-in record not readable");
+      return lastSeen(lastActive, data.user.last_sign_in_at);
+    };
+
+    // 1. Accounts already warned: keep anyone who came back, delete the rest
+    //    once their 30 days are over.
+    const { data: warnedAccounts, error: warnedError } = await admin
+      .from("profiles")
+      .select("id, last_active_at, soft_deleted_at")
+      .not("soft_deleted_at", "is", null)
+      .limit(500);
+    if (warnedError) throw warnedError;
+
+    for (const p of warnedAccounts ?? []) {
+      try {
+        const next = afterWarning(p.soft_deleted_at, await seenAt(p.id, p.last_active_at), now);
+        if (next === "wait") continue;
+        if (next === "keep") {
+          const { error } = await admin.from("profiles").update({ soft_deleted_at: null }).eq("id", p.id);
+          if (error) throw error;
+          await admin.from("retention_log").insert({ user_id: p.id, action: "restored" });
+          kept += 1;
+          continue;
+        }
+        const { error: rpcErr } = await admin.rpc("cleanup_user_data", { target_user_id: p.id });
+        if (rpcErr) throw rpcErr;
+        const { error: delErr } = await admin.auth.admin.deleteUser(p.id);
+        if (delErr) throw delErr;
+        await admin.from("retention_log").insert({ user_id: p.id, action: "hard_purge" });
+        purged += 1;
+      } catch (e) {
+        errors.push(`after warning ${p.id}: ${(e as { message?: string })?.message ?? e}`);
+      }
+    }
+
+    // 2. Accounts inactive for 24 months: warn first, then start the 30 days.
+    //    If the warning could not be sent, nothing starts and tomorrow tries again.
+    const { data: inactive, error: inactiveError } = await admin
       .from("profiles")
       .select("id, email, nickname, last_active_at")
       .is("soft_deleted_at", null)
       .not("last_active_at", "is", null)
       .lt("last_active_at", inactiveCutoff.toISOString())
-      .limit(500);
+      .limit(200);
+    if (inactiveError) throw inactiveError;
 
-    if (toSoftDelete) {
-      for (const p of toSoftDelete) {
-        const { error } = await admin
-          .from("profiles")
-          .update({ soft_deleted_at: now.toISOString() })
-          .eq("id", p.id);
-        if (error) {
-          errors.push(`soft-delete ${p.id}: ${error.message}`);
+    for (const p of inactive ?? []) {
+      try {
+        if (!isInactive(await seenAt(p.id, p.last_active_at), now)) continue;
+        // An address that bounces can never be warned; the 30 days still apply.
+        if (p.email && !(await isEmailSuppressed(admin, p.email)) && !(await sendWarning(p.email, p.nickname))) {
+          errors.push(`warning not sent ${p.id}`);
           continue;
         }
+        const { error } = await admin.from("profiles").update({ soft_deleted_at: now.toISOString() }).eq("id", p.id);
+        if (error) throw error;
         await admin.from("retention_log").insert({
           user_id: p.id,
           action: "soft_delete",
           details: { last_active_at: p.last_active_at },
         });
-        soft += 1;
-
-        // Final warning email
-        const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-        if (RESEND_API_KEY && p.email && await isEmailSuppressed(admin, p.email)) {
-          console.warn("retention email skipped, recipient suppressed", { user_id: p.id });
-        } else if (RESEND_API_KEY && p.email) {
-          try {
-            await fetch("https://api.resend.com/emails", {
-              method: "POST",
-              headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-              body: JSON.stringify({
-                from: "Theralink <info@theralinkapp.me>",
-                to: [p.email],
-                subject: "Your Theralink account will be deleted in 30 days",
-                html: `<p>Hi${p.nickname ? " " + String(p.nickname).slice(0, 50).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;') : ""},</p>
-                <p>Your Theralink account has been inactive for over ${INACTIVITY_MONTHS} months. To protect your privacy, we will permanently delete it in 30 days.</p>
-                <p>If you'd like to keep it, simply sign in at <a href="https://theralinkapp.me">theralinkapp.me</a> within the next 30 days.</p>
-                <p style="color:#888;font-size:13px;">Questions: info@theralinkapp.me</p>`,
-              }),
-            });
-          } catch (e) {
-            console.warn("retention email failed", e);
-          }
-        }
-      }
-    }
-
-    // 2. Hard-delete profiles past grace period
-    const { data: toPurge } = await admin
-      .from("profiles")
-      .select("id")
-      .not("soft_deleted_at", "is", null)
-      .lt("soft_deleted_at", purgeCutoff.toISOString())
-      .limit(200);
-
-    if (toPurge) {
-      for (const p of toPurge) {
-        const { error: rpcErr } = await admin.rpc("cleanup_user_data", { target_user_id: p.id });
-        if (rpcErr) {
-          errors.push(`cleanup ${p.id}: ${rpcErr.message}`);
-          continue;
-        }
-        const { error: delErr } = await admin.auth.admin.deleteUser(p.id);
-        if (delErr) {
-          errors.push(`auth delete ${p.id}: ${delErr.message}`);
-          continue;
-        }
-        await admin.from("retention_log").insert({
-          user_id: p.id,
-          action: "hard_purge",
-        });
-        purged += 1;
+        warned += 1;
+      } catch (e) {
+        errors.push(`warning ${p.id}: ${(e as { message?: string })?.message ?? e}`);
       }
     }
 
@@ -130,7 +135,7 @@ serve(async (req) => {
     await admin.from("rate_limit").delete().lt("window_start", oneHourAgo);
 
     return new Response(
-      JSON.stringify({ ok: true, soft_deleted: soft, purged, errors }),
+      JSON.stringify({ ok: true, warned, kept, purged, errors }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (err) {

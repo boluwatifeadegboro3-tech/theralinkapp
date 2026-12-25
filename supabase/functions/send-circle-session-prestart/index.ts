@@ -1,6 +1,8 @@
 import "../_shared/admin-only-delivery.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { createWebPushSender, type PushSender } from '../_shared/push.ts';
+import { isTrustedScheduler } from '../_shared/scheduler.ts';
+import { nextCircleStart } from '../_shared/circle-time.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -20,14 +22,8 @@ async function sendWebPush(subscription: { endpoint: string; p256dh: string; aut
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
-  // Authorization: require CRON_SECRET header or service-role bearer
-  const _cronSecret = Deno.env.get("CRON_SECRET");
-  const _provided = req.headers.get("x-cron-secret");
-  const _authHeader = req.headers.get("Authorization") || "";
-  const _serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  const _isCron = _cronSecret && _provided === _cronSecret;
-  const _isService = _serviceKey && _authHeader === `Bearer ${_serviceKey}`;
-  if (!_isCron && !_isService) {
+  // Only our own scheduler or server may run this.
+  if (!(await isTrustedScheduler(req))) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -45,28 +41,19 @@ Deno.serve(async (req) => {
     const vapidPrivateKey = Deno.env.get('VAPID_PRIVATE_KEY')!;
     const vapidSubject = Deno.env.get('VAPID_SUBJECT')!;
 
-    // Find circles whose start_time is 28–32 minutes from now (UTC), on today's day_of_week
     const now = new Date();
-    const windowStart = new Date(now.getTime() + 28 * 60 * 1000);
-    const windowEnd = new Date(now.getTime() + 32 * 60 * 1000);
-    const todayDow = now.getUTCDay(); // 0 = Sunday
-
-    // Format as HH:MM for comparison
-    const toTimeStr = (d: Date) =>
-      `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
-
-    const windowStartStr = toTimeStr(windowStart);
-    const windowEndStr = toTimeStr(windowEnd);
-
-    const { data: circles, error: circlesError } = await supabase
+    const { data: allCircles, error: circlesError } = await supabase
       .from('circles')
-      .select('id, title, start_time, day_of_week')
-      .eq('day_of_week', todayDow)
-      .gte('start_time', windowStartStr)
-      .lte('start_time', windowEndStr);
+      .select('id, title, start_time, day_of_week, timezone')
+      .not('day_of_week', 'is', null);
 
     if (circlesError) throw circlesError;
-    if (!circles || circles.length === 0) {
+    // About half an hour away, on each circle's own clock.
+    const circles = (allCircles ?? []).filter((c) => {
+      const next = nextCircleStart(c, now);
+      return next !== null && next.minutes >= 28 && next.minutes <= 32;
+    });
+    if (circles.length === 0) {
       return new Response(JSON.stringify({ sent: 0, message: 'No circles starting soon' }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -86,8 +73,17 @@ Deno.serve(async (req) => {
 
       if (!members || members.length === 0) continue;
 
-      const userIds = members.map((m: { user_id: string }) => m.user_id);
       const memberIds = members.map((m: { id: string }) => m.id);
+
+      // The same Settings switch as the reminder on the day. No row means on.
+      const { data: prefs, error: prefsError } = await supabase
+        .from('user_preferences')
+        .select('user_id, email_circle_reminders')
+        .in('user_id', members.map((m: { user_id: string }) => m.user_id));
+      if (prefsError) throw prefsError;
+      const optedOut = new Set((prefs ?? []).filter((p) => p.email_circle_reminders === false).map((p) => p.user_id));
+      const userIds = members.map((m: { user_id: string }) => m.user_id).filter((id: string) => !optedOut.has(id));
+      if (userIds.length === 0) continue;
 
       // Get push subscriptions for these users
       const { data: subscriptions } = await supabase

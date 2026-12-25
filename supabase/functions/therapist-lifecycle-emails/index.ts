@@ -1,7 +1,10 @@
+import { isTrustedScheduler } from '../_shared/scheduler.ts';
 // Cron-driven dispatcher for therapist lifecycle nudges.
 // Sends:
 //   - therapist-walkthrough-offer ~24h after signup, if no client invited
 //   - therapist-stuck-checkin     ~7 days after signup, if no client invited
+//   - therapist-discoverability-nudge  ~3 days after signup, if not listed
+// Nobody who joined more than two weeks ago is written to.
 // Idempotent: marks profiles.lifecycle_email_state so each template is sent once.
 import { invokeAppEmail } from '../_shared/send-app-email.ts'
 
@@ -15,13 +18,8 @@ const corsHeaders = {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
-  const cronSecret = Deno.env.get("CRON_SECRET");
-  const provided = req.headers.get("x-cron-secret");
-  const authHeader = req.headers.get("Authorization") || "";
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  const isCron = cronSecret && provided === cronSecret;
-  const isService = serviceKey && authHeader === `Bearer ${serviceKey}`;
-  if (!isCron && !isService) {
+  // Only our own scheduler or server may run this.
+  if (!(await isTrustedScheduler(req))) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -42,6 +40,7 @@ Deno.serve(async (req) => {
         "id, email, nickname, created_at, lifecycle_email_state, onboarding_completed, intent_role, discoverable",
       )
       .eq("intent_role", "therapist")
+      .gt("created_at", new Date(Date.now() - 14 * 864e5).toISOString())
       .limit(500);
 
     if (error) throw error;
@@ -81,7 +80,6 @@ Deno.serve(async (req) => {
       ) => {
         if (state[template]) return false;
         const { error: invokeErr } = await invokeAppEmail({
-            headers: { "x-cron-secret": Deno.env.get("CRON_SECRET") ?? "" },
             body: {
               templateName: template,
               recipientEmail: t.email,
@@ -91,11 +89,10 @@ Deno.serve(async (req) => {
           },
         );
         if (invokeErr) return false;
+        state[template] = new Date().toISOString(); // kept if a second email follows below
         await supabase
           .from("profiles")
-          .update({
-            lifecycle_email_state: { ...state, [template]: new Date().toISOString() },
-          })
+          .update({ lifecycle_email_state: state })
           .eq("id", t.id);
         return true;
       };
