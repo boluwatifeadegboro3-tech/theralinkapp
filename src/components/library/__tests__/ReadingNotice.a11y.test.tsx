@@ -14,7 +14,7 @@ vi.stubGlobal('crypto', webcrypto);
 const invoke = vi.hoisted(() => vi.fn());
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: () => ({ select: () => ({ eq: () => ({ in: async () => ({ data: [] }) }) }) }),
+    rpc: async () => ({ data: [] }),
     auth: { getSession: async () => ({ data: { session: { user: { id: 'u1' } } } }) },
     functions: { invoke },
   },
