@@ -13,6 +13,7 @@ import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { cn } from '@/lib/utils';
 import { useSay } from '@/i18n/plain';
+import { useReading } from '@/hooks/useReading';
 
 export interface WorksheetField {
   id: string;
@@ -35,16 +36,18 @@ export interface WorksheetConfig {
  * A calm, one-question-at-a-time worksheet shared by the newer Toolkit
  * exercises. Answers save to Your saved work with a link to open them.
  */
-export function GuidedWorksheet({ config: english }: { config: WorksheetConfig }) {
+export function GuidedWorksheet({ config: english, published = false }: { config: WorksheetConfig; /** Content from the exercise library, translated like Library reads. */ published?: boolean }) {
   const say = useSay();
+  const { read } = useReading();
+  const tr = published ? read : (text: string) => say(text);
   // The whole worksheet in the reader's language, so what is saved is what they saw.
   const config: WorksheetConfig = {
     ...english,
-    title: say(english.title),
-    summary: say(english.summary),
-    howTo: english.howTo.map((step) => say(step)),
-    saveLabel: english.saveLabel && say(english.saveLabel),
-    fields: english.fields.map((f) => ({ ...f, label: say(f.label), hint: f.hint && say(f.hint), options: f.options?.map((o) => say(o)) })),
+    title: tr(english.title),
+    summary: tr(english.summary),
+    howTo: english.howTo.map((step) => tr(step)),
+    saveLabel: english.saveLabel && tr(english.saveLabel),
+    fields: english.fields.map((f) => ({ ...f, label: tr(f.label), hint: f.hint && tr(f.hint), options: f.options?.map((o) => tr(o)) })),
   };
   const { user } = useAuth();
   const [index, setIndex] = useState(0);

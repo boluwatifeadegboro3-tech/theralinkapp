@@ -14,3 +14,11 @@ describe('toolRouteInfo labels', () => {
     expect(toolRouteInfo(t, 'something_new').label).toBe('Something new');
   });
 });
+
+describe('written library exercises in saved work', () => {
+  it('shows the exercise title and opens the exercise', () => {
+    const info = toolRouteInfo(t, 'lib_grief_wave_plan');
+    expect(info.label).toBe('When a wave of grief comes');
+    expect(info.route).toBe('/tools?tool=grief-wave-plan');
+  });
+});

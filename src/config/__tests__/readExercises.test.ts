@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { readExtras } from '../readExercises';
 import { LIBRARY_LIST, PHRASE_LIST, TOPIC_LIST } from '../libraryLists';
 import tools from '@/i18n/locales/en/tools.json';
+import { EXERCISE_LIBRARY_IDS } from '../exerciseLibrary';
 
-const toolIds = new Set(
-  Object.values((tools as { allToolsHub: { sections: Record<string, { tools?: Record<string, unknown> }> } }).allToolsHub.sections)
+const toolIds = new Set([
+  ...Object.values((tools as { allToolsHub: { sections: Record<string, { tools?: Record<string, unknown> }> } }).allToolsHub.sections)
     .flatMap((s) => Object.keys(s.tools ?? {})),
-);
+  ...EXERCISE_LIBRARY_IDS,
+]);
 const COURSES = new Set([
   "A big decision you can't un-make", "A hard parenting day doesn't mean a bad parent", "A loss the world doesn't always see",
   "A partner you're not sure about", 'A pause between meetings', 'A pause for a new parent', 'A soft landing for an overstimulated day',

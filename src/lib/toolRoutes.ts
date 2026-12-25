@@ -8,9 +8,11 @@
  * `dashboard.savedWork` in src/i18n/locales/<lang>/dashboard.json.
  */
 
-import type { TFunction } from 'i18next';
+import i18next, { type TFunction } from 'i18next';
 import { getSavedMomentDestination } from '@/lib/momentPractice';
 import { TOOL_SECTION } from '@/config/readExercises';
+import { libraryExerciseForToolType } from '@/config/exerciseLibrary';
+import { translationOf, wantTranslation, isEnglish } from '@/lib/readingTranslation';
 
 /** Saved names that differ from the exercise's Toolkit id. */
 const TOOL_ID_ALIAS: Record<string, string> = { leaves_on_stream: 'leaves-stream', reach_out_draft: 'reach-out' };
@@ -186,6 +188,13 @@ export function toolRouteInfo(t: TFunction, toolType: string | null | undefined)
   if (!entry) {
     const moment = getSavedMomentDestination(key);
     if (moment) return { label: t(`moments:labels.${moment.id}`, { defaultValue: titleise(moment.id) }), route: moment.route, section: sectionLabel(t, 'moments'), isTool: true };
+    // An exercise from the written library: its title, translated like the Library.
+    const lib = libraryExerciseForToolType(key);
+    if (lib) {
+      const language = i18next.language ?? 'en';
+      if (!isEnglish(language)) wantTranslation(language, lib.title);
+      return { label: isEnglish(language) ? lib.title : translationOf(language, lib.title) ?? lib.title, route: `/tools?tool=${lib.id}`, section: sectionLabel(t, 'emotions'), isTool: true };
+    }
     // A Toolkit exercise saved under its own name: show its translated title.
     const toolId = TOOL_ID_ALIAS[key] ?? key.replace(/_/g, '-');
     const section = TOOL_SECTION[toolId];

@@ -8,7 +8,7 @@ describe('lessonExtras', () => {
   });
 
   it('falls back to the course name', () => {
-    expect(lessonExtras('Week one', 'Grief comes in waves, not stages')?.exercises[0]).toBe('grief-and-life');
+    expect(lessonExtras('Week one', 'Grief comes in waves, not stages')?.exercises[0]).toBe('grief-wave-plan');
   });
 
   it('offers nothing when nothing fits', () => {

@@ -34,6 +34,7 @@ import { formatGuideDate, guideUpdated, relatedGuides } from '@/lib/guideSeo';
 import { CircleLinks, type CircleLinkItem } from '@/components/layout/CircleLinks';
 import { sectionPhoto } from '@/components/tools/sectionPhotos';
 import { circlePhotos } from '@/lib/circlePhotos';
+import { LIBRARY_EXERCISES } from '@/config/exerciseLibrary';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import anxietyPhoto from '@/assets/topic-anxiety.webp';
 import lowMoodPhoto from '@/assets/topic-low-mood.webp';
@@ -560,7 +561,7 @@ export default function Library() {
           const extras = readExtras(guide.id, guide.category);
           const course = tracks.find((tr) => tr.name === extras.course) ?? tracks.find((tr) => next.course.test(tr.name));
           const back = encodeURIComponent(`/library/${guide.id}`);
-          const toolTitle = (id: string) => t(`tools:allToolsHub.sections.${TOOL_SECTION[id]}.tools.${id}.title`, { defaultValue: id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) });
+          const toolTitle = (id: string) => LIBRARY_EXERCISES[id]?.title ?? t(`tools:allToolsHub.sections.${TOOL_SECTION[id]}.tools.${id}.title`, { defaultValue: id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) });
           const tryItems: CircleLinkItem[] = [
             ...extras.exercises.map((id) => ({ to: `/toolkit?tool=${id}&returnTo=${back}`, label: read(toolTitle(id)), sub: t('libraryPage.nextExercise', 'Exercise'), image: sectionPhoto(next.section) })),
             { to: `/toolkit?view=skills&group=${next.practice}&returnTo=${back}`, label: say(PRACTICE_LABEL[next.practice]), sub: t('libraryPage.nextPractice', 'Daily practice'), image: areaPhoto(guide.category) ?? cosyPhoto },
