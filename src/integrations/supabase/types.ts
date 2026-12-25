@@ -9057,6 +9057,10 @@ export type Database = {
           modality: string
         }[]
       }
+      get_connected_therapist_time_zone: {
+        Args: { p_therapist_user_id: string }
+        Returns: string
+      }
       get_dashboard_data: { Args: { p_user_id: string }; Returns: Json }
       get_demographic_aggregates: {
         Args: { p_end?: string; p_start?: string }
