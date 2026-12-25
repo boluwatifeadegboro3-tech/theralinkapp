@@ -1,6 +1,7 @@
 /**
  * Practices added for the newer Daily practice groups, sorted by name
- * (supabase/migrations/20261224170000_daily_practice_groups.sql).
+ * (supabase/migrations/20261224170000_daily_practice_groups.sql and
+ * 20261225170000_more_daily_practices.sql).
  */
 export const PRACTICE_GROUP_BY_NAME: Record<string, string> = {
   "Wind-Down Hour": 'sleep',
@@ -42,6 +43,42 @@ export const PRACTICE_GROUP_BY_NAME: Record<string, string> = {
   "Pacing Check": 'pain',
   "Notice What Is Not Pain": 'pain',
   "Gentle Movement": 'pain',
+  "Six-Minute Catch-Up": 'relationships',
+  "Start Softly": 'relationships',
+  "Say What You Noticed": 'relationships',
+  "Repair a Small Rift": 'relationships',
+  "Ten Minutes They Lead": 'parenting',
+  "Pause at the Door": 'parenting',
+  "Name It for Them": 'parenting',
+  "One Good Thing Today": 'parenting',
+  "One Small Hello": 'loneliness',
+  "Send the First Message": 'loneliness',
+  "Same Place, Same Time": 'loneliness',
+  "Be Good Company to Yourself": 'loneliness',
+  "Then and Now": 'trauma',
+  "Know Your Exits": 'trauma',
+  "Press and Release": 'trauma',
+  "Choose One Thing": 'trauma',
+  "Make It Harder": 'habits',
+  "Hungry, Angry, Lonely, Tired": 'habits',
+  "After Something You Already Do": 'habits',
+  "Never Miss Twice": 'habits',
+  "Neutral Mirror": 'bodyimage',
+  "Clothes That Fit Today": 'bodyimage',
+  "Tidy Your Feed": 'bodyimage',
+  "What My Body Did": 'bodyimage',
+  "Keep One Thing the Same": 'changes',
+  "What Is Mine to Do Today": 'changes',
+  "Say Goodbye Properly": 'changes',
+  "First Week Kindness": 'changes',
+  "A Moment of Prayer or Stillness": 'meaning',
+  "Do One Thing You Believe In": 'meaning',
+  "Bigger Than Me": 'meaning',
+  "Pass Something On": 'meaning',
+  "Look Outwards": 'social-anxiety',
+  "Stay Five More Minutes": 'social-anxiety',
+  "Skip the Replay": 'social-anxiety',
+  "Be Seen Being Ordinary": 'social-anxiety',
 };
 
 export const NEW_PRACTICE_GROUPS: { id: string; label: string }[] = [
@@ -54,4 +91,13 @@ export const NEW_PRACTICE_GROUPS: { id: string; label: string }[] = [
   { id: 'confidence', label: 'Confidence' },
   { id: 'worry', label: 'Worry' },
   { id: 'pain', label: 'Pain and illness' },
+  { id: 'relationships', label: 'Relationships' },
+  { id: 'parenting', label: 'Parenting' },
+  { id: 'loneliness', label: 'Loneliness' },
+  { id: 'trauma', label: 'Trauma' },
+  { id: 'habits', label: 'Habits' },
+  { id: 'bodyimage', label: 'Body image' },
+  { id: 'changes', label: 'Big changes' },
+  { id: 'meaning', label: 'Faith and meaning' },
+  { id: 'social-anxiety', label: 'Social anxiety' },
 ];

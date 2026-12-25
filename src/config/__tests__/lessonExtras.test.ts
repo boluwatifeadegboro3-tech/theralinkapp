@@ -27,11 +27,11 @@ describe('lessons in the newer courses', () => {
     ['Saying no, or not yet', 'When work is wearing you down', 'work-conversation'],
     ['Just start', 'Study pressure and exam stress', 'exam-nerves-steady'],
     ['A kinder voice', 'Shame, guilt and being too hard on yourself', 'worth-compassionate-letter'],
-    ['Better sleep', 'Menopause, hormones and mood', 'cycle-mood-diary'],
+    ['Better sleep', 'Menopause, hormones and mood', 'hormones-pattern'],
     ['A safety plan', "When home doesn't feel safe", 'unsafe-signs'],
     ['Loneliness', 'Growing older with purpose', 'later-purpose'],
     ['Sleep loss', 'Pregnancy and early parenthood', 'new-parent-check'],
-    ['Predictions', 'Facing fears and phobias', 'exposure-ladder'],
+    ['Predictions', 'Facing fears and phobias', 'fear-first-ladder'],
   ])('%s (%s) offers a fitting exercise', (title, course, first) => {
     expect(lessonExtras(title, course, '')?.exercises[0]).toBe(first);
   });
