@@ -183,7 +183,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
             <Calendar className="h-4 w-4 text-primary" />
             {t('availability.title')}
           </CardTitle>
-          <CardDescription className="text-xs">{t('availability.description')}</CardDescription>
+          <CardDescription className="text-xs">{t('availability.description')} {say('In a longer block, they can ask for any hour that fits a session.')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Add new slot */}

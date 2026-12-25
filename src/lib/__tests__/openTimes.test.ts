@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { nextOpenTimes, tooSoonToRefund } from '../openTimes';
+import { nextOpenTimes, openDays, tooSoonToRefund } from '../openTimes';
 
 const now = new Date(2026, 5, 10, 9, 0); // a Wednesday
 const at = (id: string, day_of_week: number, start_time: string) => ({ id, day_of_week, start_time });
@@ -17,9 +17,22 @@ describe('open times a client can ask for', () => {
     expect(ids(r.filter((x) => x.start.getDate() === 10))).toEqual(['ok']);
   });
 
-  it('leaves out taken times without shortening the list', () => {
-    const r = nextOpenTimes([at('a', 3, '15:00:00'), at('b', 4, '15:00:00')], null, { now, max: 2, isTaken: (s) => s.getDate() === 10 });
-    expect(r).toHaveLength(2);
+  it('leaves out taken times', () => {
+    const r = nextOpenTimes([at('a', 3, '15:00:00'), at('b', 4, '15:00:00')], null, { now, isTaken: (s) => s.getDate() === 10 });
+    expect(r[0].slot.id).toBe('b');
+  });
+
+  it('offers every hour of a long block that a whole session fits in', () => {
+    const block = { ...at('long', 4, '09:30:00'), end_time: '13:00:00' };
+    const [thursday] = openDays(nextOpenTimes([block], null, { now }));
+    expect(thursday.times.map((x) => x.start.getHours() + ':' + x.start.getMinutes())).toEqual(['9:30', '10:30', '11:30']);
+  });
+
+  it('still offers a short block, and offers a time once when blocks overlap', () => {
+    const short = { ...at('short', 4, '09:00:00'), end_time: '09:30:00' };
+    const longer = { ...at('longer', 4, '09:00:00'), end_time: '10:00:00' };
+    const [thursday] = openDays(nextOpenTimes([short, longer], null, { now }));
+    expect(thursday.times).toHaveLength(1);
   });
 
   it('reads the slot on the therapist\'s clock', () => {

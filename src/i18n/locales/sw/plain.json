@@ -1610,7 +1610,6 @@
   "Adjustments I need": "Marekebisho ninayohitaji",
   "Looking back with new eyes": "Kutazama nyuma kwa macho mapya",
   "Difficult": "Ngumu",
-  "Staying on track plan": "Mpango wa kubaki kwenye njia",
   "Loneliness": "Upweke",
   "My early warning signs": "Dalili zangu za mapema za onyo",
   "Gambling barriers": "Vizuizi vya kamari",
@@ -5866,5 +5865,8 @@
   "5 min": "dakika 5",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Kipindi hiki kinaanza chini ya saa 24 zijazo. Kikishakubaliwa, hutarudishiwa pesa ukikighairi.",
   "This time has passed": "Muda huu umepita",
-  "Decline the request. If your client paid, they get a full refund.": "Kataa ombi hili. Ikiwa mteja wako alilipa, atarudishiwa pesa zake zote."
+  "Decline the request. If your client paid, they get a full refund.": "Kataa ombi hili. Ikiwa mteja wako alilipa, atarudishiwa pesa zake zote.",
+  "Choose a day": "Chagua siku",
+  "In a longer block, they can ask for any hour that fits a session.": "Katika muda mrefu, wanaweza kuomba saa yoyote inayotosha kikao kimoja.",
+  "Keep the change going": "Endeleza mabadiliko"
 }

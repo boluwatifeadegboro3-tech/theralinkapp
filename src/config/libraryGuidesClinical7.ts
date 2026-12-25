@@ -48,7 +48,7 @@ Addiction is not a moral failing or a lack of willpower. It is a health conditio
 
 Set a clear goal. Some people want to stop completely; others want to cut down or use more safely. Being clear about your goal helps you plan. If you are physically dependent on drugs such as benzodiazepines, opioids or high-dose alcohol alongside drugs, do not stop suddenly without medical advice, as withdrawal can be dangerous.
 
-Plan for triggers. Identify the people, places, feelings and times that lead to use, and plan what to do instead. The "Staying on track plan" exercise in the Toolkit helps with this.
+Plan for triggers. Identify the people, places, feelings and times that lead to use, and plan what to do instead. The "Keep the change going" exercise in the Toolkit helps with this.
 
 Ride out cravings. Cravings rise and fall like waves, usually peaking within about 20 to 30 minutes. Distract yourself, move, call someone, or use urge surfing: noticing the craving without acting on it.
 
@@ -98,7 +98,7 @@ Many services are free and confidential. You do not have to stop completely befo
 If you experience chest pain, seizures, hallucinations, or thoughts of harming yourself, seek emergency help straight away or use Get help now.`,
       },
     ],
-    tryIt: { label: 'Open Staying on track plan', to: '/tools?tool=relapse-plan' },
+    tryIt: { label: 'Keep the change going', to: '/tools?tool=relapse-plan' },
     talkPrompt: 'I am worried about how much I am using drugs.',
     faq: [
       { q: 'How do I know if my drug use is a problem?', a: 'Signs include using more than you meant to, finding it hard to cut down, cravings, needing more for the same effect, withdrawal, and continuing despite problems with health, relationships or work.' },
@@ -365,7 +365,7 @@ Ride out urges. Urges rise and fall. Notice them, breathe, and delay acting for 
 
 Address what lies underneath. If you are using sexual behaviour to cope with stress, loneliness, trauma or low mood, those need care too.
 
-The "Staying on track plan" exercise in the Toolkit can help you map triggers, warning signs and alternatives.`,
+The "Keep the change going" exercise in the Toolkit can help you map triggers, warning signs and alternatives.`,
       },
       {
         heading: 'An example',
@@ -398,7 +398,7 @@ Couples therapy, alongside individual therapy, can help some couples rebuild tru
 Sexual health clinics can offer testing and advice. If you have thoughts of harming yourself, please use Get help now.`,
       },
     ],
-    tryIt: { label: 'Open Staying on track plan', to: '/tools?tool=relapse-plan' },
+    tryIt: { label: 'Keep the change going', to: '/tools?tool=relapse-plan' },
     talkPrompt: 'I feel like my sexual behaviour or porn use is out of control.',
     faq: [
       { q: 'Is porn addiction real?', a: 'The World Health Organization recognises compulsive sexual behaviour disorder, which can include porn use. Watching porn is not a problem in itself; what matters is loss of control and harm.' },
@@ -452,7 +452,7 @@ A useful reminder is HALT: being Hungry, Angry, Lonely or Tired can make you mor
 - People you can contact, and what they can do
 - What you will do if you lapse
 
-Write your plan down and keep it somewhere easy to find. Share it with someone you trust. The "Staying on track plan" exercise in the Toolkit helps you build one.`,
+Write your plan down and keep it somewhere easy to find. Share it with someone you trust. The "Keep the change going" exercise in the Toolkit helps you build one.`,
       },
       {
         heading: 'Things to try',
@@ -490,7 +490,7 @@ This is a composite example.`,
 Drug and alcohol services, gambling support services, peer groups and your GP can help. If you are physically dependent on alcohol or certain drugs, speak to a doctor before stopping. If you feel unsafe or have thoughts of ending your life, please use Get help now.`,
       },
     ],
-    tryIt: { label: 'Open Staying on track plan', to: '/tools?tool=relapse-plan' },
+    tryIt: { label: 'Keep the change going', to: '/tools?tool=relapse-plan' },
     talkPrompt: 'I am in recovery and worried about relapsing.',
     faq: [
       { q: 'What is the difference between a lapse and a relapse?', a: 'A lapse is a single slip; a relapse is a return to the old pattern. How you respond to a lapse often decides whether it becomes a relapse.' },

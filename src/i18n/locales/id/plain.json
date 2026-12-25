@@ -5300,7 +5300,6 @@
   "Adjustments I need": "Penyesuaian yang saya butuhkan",
   "Looking back with new eyes": "Menengok ke belakang dengan cara pandang baru",
   "Difficult": "Sulit",
-  "Staying on track plan": "Rencana tetap di jalur",
   "Loneliness": "Kesepian",
   "My early warning signs": "Tanda peringatan dini saya",
   "Gambling barriers": "Penghalang judi",
@@ -5866,5 +5865,8 @@
   "5 min": "5 menit",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Sesi ini dimulai kurang dari 24 jam lagi. Setelah diterima, uangmu tidak akan dikembalikan jika kamu membatalkannya.",
   "This time has passed": "Waktu ini sudah lewat",
-  "Decline the request. If your client paid, they get a full refund.": "Tolak permintaan ini. Jika klienmu sudah membayar, uangnya dikembalikan sepenuhnya."
+  "Decline the request. If your client paid, they get a full refund.": "Tolak permintaan ini. Jika klienmu sudah membayar, uangnya dikembalikan sepenuhnya.",
+  "Choose a day": "Pilih hari",
+  "In a longer block, they can ask for any hour that fits a session.": "Dalam rentang waktu yang lebih panjang, mereka bisa meminta jam mana pun yang cukup untuk satu sesi.",
+  "Keep the change going": "Jaga perubahan tetap berjalan"
 }

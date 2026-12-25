@@ -1610,7 +1610,6 @@
   "Adjustments I need": "İhtiyacım olan düzenlemeler",
   "Looking back with new eyes": "Geçmişe yeni gözlerle bakmak",
   "Difficult": "Zor",
-  "Staying on track plan": "Yolda kalma planı",
   "Loneliness": "Yalnızlık",
   "My early warning signs": "Erken uyarı işaretlerim",
   "Gambling barriers": "Kumar engelleri",
@@ -5866,5 +5865,8 @@
   "5 min": "5 dk",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Bu seans 24 saatten kısa süre içinde başlıyor. Kabul edildikten sonra iptal edersen paran iade edilmez.",
   "This time has passed": "Bu saat geçti",
-  "Decline the request. If your client paid, they get a full refund.": "İsteği reddet. Danışanın ödeme yaptıysa paranın tamamı iade edilir."
+  "Decline the request. If your client paid, they get a full refund.": "İsteği reddet. Danışanın ödeme yaptıysa paranın tamamı iade edilir.",
+  "Choose a day": "Bir gün seç",
+  "In a longer block, they can ask for any hour that fits a session.": "Daha uzun bir aralıkta, bir seansın sığdığı herhangi bir saati isteyebilirler.",
+  "Keep the change going": "Değişimi sürdür"
 }

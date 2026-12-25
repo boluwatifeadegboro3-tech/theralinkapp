@@ -1610,7 +1610,6 @@
   "Adjustments I need": "Mgbanwe ndị m chọrọ",
   "Looking back with new eyes": "Ileghachi anya azụ n'anya ọhụrụ",
   "Difficult": "O siri ike",
-  "Staying on track plan": "Atụmatụ ịnọgide n'ụzọ",
   "Loneliness": "Owu Ime",
   "My early warning signs": "Ihe ịrịba ama mbụ m",
   "Gambling barriers": "Ihe mgbochi ịgba chaa chaa",
@@ -5866,5 +5865,8 @@
   "5 min": "nkeji 5",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Nnọkọ a ga-amalite n'ihe na-erughị awa 24. Ozugbo anabatara ya, a gaghị enyeghachi gị ego ma ị kagbuo ya.",
   "This time has passed": "Oge a agafeela",
-  "Decline the request. If your client paid, they get a full refund.": "Jụ arịrịọ a. Ọ bụrụ na onye ahịa gị kwụrụ ụgwọ, a ga-enyeghachi ya ego ya niile."
+  "Decline the request. If your client paid, they get a full refund.": "Jụ arịrịọ a. Ọ bụrụ na onye ahịa gị kwụrụ ụgwọ, a ga-enyeghachi ya ego ya niile.",
+  "Choose a day": "Họrọ ụbọchị",
+  "In a longer block, they can ask for any hour that fits a session.": "N'oge dị ogologo, ha nwere ike ịrịọ awa ọ bụla otu nnọkọ ga-ezu.",
+  "Keep the change going": "Mee ka mgbanwe ahụ gaa n'ihu"
 }

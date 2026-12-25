@@ -5300,7 +5300,6 @@
   "Adjustments I need": "Àwọn àtúnṣe tí mo nílò",
   "Looking back with new eyes": "Bíbojú wẹ̀yìn pẹ̀lú ojú tuntun",
   "Difficult": "Ó Le",
-  "Staying on track plan": "Ètò láti dúró lójú ọ̀nà",
   "Loneliness": "Ìdáwà",
   "My early warning signs": "Àwọn àmì ìkìlọ̀ àkọ́kọ́ mi",
   "Gambling barriers": "Ìdènà fún tẹ́tẹ́",
@@ -5866,5 +5865,8 @@
   "5 min": "5 ìṣ",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Ìpàdé yìí yóò bẹ̀rẹ̀ láàárín wákàtí tí kò tó 24. Lẹ́yìn tí wọ́n bá ti gbà á, a kò ní dá owó padà fún ọ tí o bá fagi lé e.",
   "This time has passed": "Àkókò yìí ti kọjá",
-  "Decline the request. If your client paid, they get a full refund.": "Kọ ìbéèrè náà. Tí oníbàárà rẹ bá ti sanwó, yóò gba gbogbo owó rẹ̀ padà."
+  "Decline the request. If your client paid, they get a full refund.": "Kọ ìbéèrè náà. Tí oníbàárà rẹ bá ti sanwó, yóò gba gbogbo owó rẹ̀ padà.",
+  "Choose a day": "Yan ọjọ́ kan",
+  "In a longer block, they can ask for any hour that fits a session.": "Nínú àkókò tó gùn, wọ́n lè béèrè fún wákàtí èyíkéyìí tó gba ìpàdé kan.",
+  "Keep the change going": "Jẹ́ kí ìyípadà náà máa lọ"
 }

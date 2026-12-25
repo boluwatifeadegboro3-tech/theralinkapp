@@ -5300,7 +5300,6 @@
   "Adjustments I need": "Aanpassingen die ik nodig heb",
   "Looking back with new eyes": "Terugkijken met nieuwe ogen",
   "Difficult": "Moeilijk",
-  "Staying on track plan": "Plan om op koers te blijven",
   "Loneliness": "Eenzaamheid",
   "My early warning signs": "Mijn vroege waarschuwingssignalen",
   "Gambling barriers": "Drempels tegen gokken",
@@ -5866,5 +5865,8 @@
   "5 min": "5 min",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Deze sessie begint over minder dan 24 uur. Zodra die is geaccepteerd, krijg je je geld niet terug als je afzegt.",
   "This time has passed": "Dit tijdstip is voorbij",
-  "Decline the request. If your client paid, they get a full refund.": "Wijs het verzoek af. Als je cliënt heeft betaald, wordt het volledige bedrag terugbetaald."
+  "Decline the request. If your client paid, they get a full refund.": "Wijs het verzoek af. Als je cliënt heeft betaald, wordt het volledige bedrag terugbetaald.",
+  "Choose a day": "Kies een dag",
+  "In a longer block, they can ask for any hour that fits a session.": "Binnen een langer blok kunnen ze elk uur aanvragen waarin een sessie past.",
+  "Keep the change going": "Houd de verandering vast"
 }

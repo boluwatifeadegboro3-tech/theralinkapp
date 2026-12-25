@@ -1610,7 +1610,6 @@
   "Adjustments I need": "Потрібні мені пристосування",
   "Looking back with new eyes": "Погляд назад новими очима",
   "Difficult": "Складно",
-  "Staying on track plan": "План, як не збитися зі шляху",
   "Loneliness": "Самотність",
   "My early warning signs": "Мої ранні тривожні сигнали",
   "Gambling barriers": "Бар'єри проти азартних ігор",
@@ -5866,5 +5865,8 @@
   "5 min": "5 хв",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "До початку цієї сесії менше ніж 24 години. Коли її приймуть, у разі скасування гроші не повернуться.",
   "This time has passed": "Цей час уже минув",
-  "Decline the request. If your client paid, they get a full refund.": "Відхиліть запит. Якщо клієнт заплатив, йому повернуть усю суму."
+  "Decline the request. If your client paid, they get a full refund.": "Відхиліть запит. Якщо клієнт заплатив, йому повернуть усю суму.",
+  "Choose a day": "Виберіть день",
+  "In a longer block, they can ask for any hour that fits a session.": "У довшому проміжку можна попросити будь-яку годину, у яку вміститься сесія.",
+  "Keep the change going": "Підтримуйте зміни"
 }

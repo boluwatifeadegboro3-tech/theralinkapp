@@ -20,32 +20,63 @@ export function validTimeZone(timeZone: string | null | undefined): string | nul
   }
 }
 
-export interface WeeklySlot { id: string; day_of_week: number; start_time: string }
+/** A session, and how often one can start inside a longer block such as 9:00 to 17:00. */
+const SESSION_MIN = 50;
+const STEP_MIN = 60;
+
+export interface WeeklySlot { id: string; day_of_week: number; start_time: string; end_time?: string | null }
 export interface OpenTime<S extends WeeklySlot> { slot: S; start: Date }
 
-/** Real start times of a therapist's weekly slots, today included, soonest first. */
+const minutesOf = (hhmm: string) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+};
+
+/** Every start inside a block: on the hour from its start, while a whole session still fits. */
+function startsIn(slot: WeeklySlot): number[] {
+  const first = minutesOf(slot.start_time);
+  const end = slot.end_time ? minutesOf(slot.end_time) : first;
+  const starts = [first]; // a block shorter than a session still offers its start
+  for (let m = first + STEP_MIN; m + SESSION_MIN <= end; m += STEP_MIN) starts.push(m);
+  return starts;
+}
+
+/** Real start times inside a therapist's weekly blocks, today included, soonest first. */
 export function nextOpenTimes<S extends WeeklySlot>(
   slots: S[],
   timeZone: string | null | undefined,
-  { now = new Date(), isTaken = () => false, max = 8 }: { now?: Date; isTaken?: (start: Date) => boolean; max?: number } = {},
+  { now = new Date(), isTaken = () => false }: { now?: Date; isTaken?: (start: Date) => boolean } = {},
 ): OpenTime<S>[] {
   const zone = validTimeZone(timeZone);
-  const out: OpenTime<S>[] = [];
+  const out = new Map<number, OpenTime<S>>();
   // From yesterday: the therapist's calendar day can be behind the client's.
   for (let i = -1; i <= DAYS_AHEAD; i++) {
     const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
     for (const slot of slots) {
       if (slot.day_of_week !== day.getDay()) continue;
       // The slot's HH:mm is the therapist's wall clock, not the client's.
-      const [h, m] = slot.start_time.split(':').map(Number);
-      const start = zone
-        ? zonedWallTimeToUtc(day, h, m, zone)
-        : new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
-      if (start.getTime() < now.getTime() + MIN_NOTICE_MS || isTaken(start)) continue;
-      out.push({ slot, start });
+      for (const minute of startsIn(slot)) {
+        const h = Math.floor(minute / 60);
+        const m = minute % 60;
+        const start = zone
+          ? zonedWallTimeToUtc(day, h, m, zone)
+          : new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
+        if (start.getTime() < now.getTime() + MIN_NOTICE_MS || isTaken(start)) continue;
+        out.set(start.getTime(), { slot, start }); // blocks that overlap offer a time once
+      }
     }
   }
-  return out.sort((a, b) => a.start.getTime() - b.start.getTime()).slice(0, max);
+  return [...out.values()].sort((a, b) => a.start.getTime() - b.start.getTime());
+}
+
+/** The same times under each day on the client's own calendar. */
+export function openDays<S extends WeeklySlot>(times: OpenTime<S>[]): { key: string; times: OpenTime<S>[] }[] {
+  const days = new Map<string, OpenTime<S>[]>();
+  for (const time of times) {
+    const key = time.start.toDateString();
+    days.set(key, [...(days.get(key) ?? []), time]);
+  }
+  return [...days].map(([key, list]) => ({ key, times: list }));
 }
 
 /** True when an accepted session at this time could no longer be cancelled for a refund. */

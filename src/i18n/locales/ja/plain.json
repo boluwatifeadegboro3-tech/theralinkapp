@@ -5300,7 +5300,6 @@
   "Adjustments I need": "必要な配慮",
   "Looking back with new eyes": "新しい目で振り返る",
   "Difficult": "難しかった",
-  "Staying on track plan": "軌道を保つプラン",
   "Loneliness": "孤独",
   "My early warning signs": "私の早めのサイン",
   "Gambling barriers": "ギャンブルへの歯止め",
@@ -5866,5 +5865,8 @@
   "5 min": "5分",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "このセッションは24時間以内に始まります。承認された後にキャンセルしても、返金はありません。",
   "This time has passed": "この時間は過ぎました",
-  "Decline the request. If your client paid, they get a full refund.": "リクエストを辞退してください。クライアントが支払い済みの場合は、全額返金されます。"
+  "Decline the request. If your client paid, they get a full refund.": "リクエストを辞退してください。クライアントが支払い済みの場合は、全額返金されます。",
+  "Choose a day": "日を選ぶ",
+  "In a longer block, they can ask for any hour that fits a session.": "長めの時間枠では、セッションが収まる時間ならどこでもリクエストできます。",
+  "Keep the change going": "変化を続ける"
 }

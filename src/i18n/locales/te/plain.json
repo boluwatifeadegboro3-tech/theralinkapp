@@ -2308,7 +2308,6 @@
   "Adjustments I need": "నాకు అవసరమైన సర్దుబాట్లు",
   "Looking back with new eyes": "కొత్త కళ్ళతో వెనక్కి చూడటం",
   "Difficult": "కష్టం",
-  "Staying on track plan": "సరైన దారిలో ఉండే ప్రణాళిక",
   "Loneliness": "ఒంటరితనం",
   "My early warning signs": "నా ముందస్తు హెచ్చరిక సంకేతాలు",
   "Gambling barriers": "జూదానికి అడ్డుగోడలు",
@@ -5866,5 +5865,8 @@
   "5 min": "5 నిమి.",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "ఈ సెషన్ 24 గంటల కంటే తక్కువ సమయంలో మొదలవుతుంది. అంగీకరించిన తర్వాత మీరు రద్దు చేస్తే డబ్బు తిరిగి రాదు.",
   "This time has passed": "ఈ సమయం దాటిపోయింది",
-  "Decline the request. If your client paid, they get a full refund.": "అభ్యర్థనను తిరస్కరించండి. మీ క్లయింట్ చెల్లించి ఉంటే, వారికి పూర్తి డబ్బు తిరిగి వస్తుంది."
+  "Decline the request. If your client paid, they get a full refund.": "అభ్యర్థనను తిరస్కరించండి. మీ క్లయింట్ చెల్లించి ఉంటే, వారికి పూర్తి డబ్బు తిరిగి వస్తుంది.",
+  "Choose a day": "ఒక రోజును ఎంచుకోండి",
+  "In a longer block, they can ask for any hour that fits a session.": "ఎక్కువ సమయం ఉన్నప్పుడు, ఒక సెషన్ సరిపోయే ఏ గంటనైనా వారు అడగవచ్చు.",
+  "Keep the change going": "మార్పును కొనసాగించండి"
 }

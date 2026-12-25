@@ -5300,7 +5300,6 @@
   "Adjustments I need": "내게 필요한 배려",
   "Looking back with new eyes": "새로운 눈으로 돌아보기",
   "Difficult": "힘들었어요",
-  "Staying on track plan": "꾸준히 이어가기 계획",
   "Loneliness": "외로움",
   "My early warning signs": "나의 조기 경고 신호",
   "Gambling barriers": "도박 장벽 세우기",
@@ -5866,5 +5865,8 @@
   "5 min": "5분",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "이 세션은 24시간 이내에 시작돼요. 수락된 뒤에는 취소해도 환불되지 않아요.",
   "This time has passed": "이미 지난 시간이에요",
-  "Decline the request. If your client paid, they get a full refund.": "요청을 거절해 주세요. 내담자가 결제했다면 전액 환불돼요."
+  "Decline the request. If your client paid, they get a full refund.": "요청을 거절해 주세요. 내담자가 결제했다면 전액 환불돼요.",
+  "Choose a day": "날짜 선택",
+  "In a longer block, they can ask for any hour that fits a session.": "긴 시간대에서는 세션이 들어갈 수 있는 시간이면 언제든 요청할 수 있습니다.",
+  "Keep the change going": "변화 이어가기"
 }

@@ -3122,7 +3122,6 @@
   "Adjustments I need": "मलाई चाहिने समायोजनहरू",
   "Looking back with new eyes": "नयाँ नजरले फर्केर हेर्ने",
   "Difficult": "कठिन",
-  "Staying on track plan": "सही बाटोमा रहने योजना",
   "Loneliness": "एक्लोपन",
   "My early warning signs": "मेरा सुरुका चेतावनी संकेतहरू",
   "Gambling barriers": "जुवाबाट जोगिने अवरोधहरू",
@@ -5866,5 +5865,8 @@
   "5 min": "5 मिनेट",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "यो सत्र २४ घण्टाभन्दा कम समयमा सुरु हुन्छ। स्वीकार भइसकेपछि रद्द गर्नुभयो भने पैसा फिर्ता हुँदैन।",
   "This time has passed": "यो समय बितिसक्यो",
-  "Decline the request. If your client paid, they get a full refund.": "अनुरोध अस्वीकार गर्नुहोस्। तपाईंको क्लाइन्टले पैसा तिरेको भए पूरै रकम फिर्ता पाउनुहुन्छ।"
+  "Decline the request. If your client paid, they get a full refund.": "अनुरोध अस्वीकार गर्नुहोस्। तपाईंको क्लाइन्टले पैसा तिरेको भए पूरै रकम फिर्ता पाउनुहुन्छ।",
+  "Choose a day": "एउटा दिन छान्नुहोस्",
+  "In a longer block, they can ask for any hour that fits a session.": "लामो समयमा, एउटा सत्र अट्ने जुनसुकै घण्टा उनीहरूले माग्न सक्छन्।",
+  "Keep the change going": "परिवर्तन कायम राख्नुहोस्"
 }
