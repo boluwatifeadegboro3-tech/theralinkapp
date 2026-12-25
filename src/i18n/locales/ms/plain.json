@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "Kemurungan, kebimbangan dan tekanan sepanjang minggu lalu.",
   "Covers depression, anxiety and stress together.": "Merangkumi kemurungan, kebimbangan dan tekanan bersama-sama.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Kajian di bawah adalah tentang kaedah dan soal selidik ini. Theralink sendiri belum diuji dalam kajian klinikal."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Kajian di bawah adalah tentang kaedah dan soal selidik ini. Theralink sendiri belum diuji dalam kajian klinikal.",
+  "What are you going through?": "Apa yang sedang anda lalui?",
+  "Pick a topic.": "Pilih topik.",
+  "See all {{number}} topics": "Lihat semua {{number}} topik",
+  "Understand it": "Fahami",
+  "Short reads. A few minutes each.": "Bacaan ringkas. Beberapa minit setiap satu.",
+  "Work on it": "Usahakan",
+  "Courses. One short lesson a day, step by step.": "Kursus. Satu pelajaran ringkas sehari, langkah demi langkah.",
+  "Try something now": "Cuba sekarang",
+  "Exercises for this topic.": "Latihan untuk topik ini.",
+  "All {{number}} reads": "Semua bacaan ({{number}})",
+  "All courses": "Semua kursus",
+  "{{number}} days": "{{number}} hari"
 }

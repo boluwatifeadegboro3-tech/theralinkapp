@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "Son bir haftadaki depresyon, kaygı ve stres.",
   "Covers depression, anxiety and stress together.": "Depresyon, kaygı ve stresi birlikte ele alır.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Aşağıdaki araştırmalar bu yöntemler ve anketler hakkındadır. Theralink'in kendisi henüz klinik bir çalışmada test edilmedi."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Aşağıdaki araştırmalar bu yöntemler ve anketler hakkındadır. Theralink'in kendisi henüz klinik bir çalışmada test edilmedi.",
+  "What are you going through?": "Neler yaşıyorsunuz?",
+  "Pick a topic.": "Bir konu seçin.",
+  "See all {{number}} topics": "Tüm konular ({{number}})",
+  "Understand it": "Anlayın",
+  "Short reads. A few minutes each.": "Kısa yazılar. Her biri birkaç dakika.",
+  "Work on it": "Üzerinde çalışın",
+  "Courses. One short lesson a day, step by step.": "Kurslar. Her gün kısa bir ders, adım adım.",
+  "Try something now": "Şimdi bir şey deneyin",
+  "Exercises for this topic.": "Bu konu için egzersizler.",
+  "All {{number}} reads": "Tüm yazılar ({{number}})",
+  "All courses": "Tüm kurslar",
+  "{{number}} days": "{{number}} gün"
 }

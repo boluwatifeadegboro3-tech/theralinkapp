@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "Baƙin ciki mai tsanani, fargaba da damuwa a makon da ya gabata.",
   "Covers depression, anxiety and stress together.": "Yana duba baƙin ciki mai tsanani, fargaba da damuwa tare.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Binciken da ke ƙasa game da waɗannan hanyoyi da jerin tambayoyi ne. Ba a riga an gwada Theralink kansa a binciken asibiti ba."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Binciken da ke ƙasa game da waɗannan hanyoyi da jerin tambayoyi ne. Ba a riga an gwada Theralink kansa a binciken asibiti ba.",
+  "What are you going through?": "Me kake fuskanta?",
+  "Pick a topic.": "Zaɓi wani batu.",
+  "See all {{number}} topics": "Duk batutuwa ({{number}})",
+  "Understand it": "Fahimce shi",
+  "Short reads. A few minutes each.": "Gajerun rubuce-rubuce. Mintuna kaɗan kowanne.",
+  "Work on it": "Yi aiki a kai",
+  "Courses. One short lesson a day, step by step.": "Darussa. Gajeren darasi ɗaya kowace rana, mataki-mataki.",
+  "Try something now": "Gwada wani abu yanzu",
+  "Exercises for this topic.": "Atisaye na wannan batu.",
+  "All {{number}} reads": "Duk rubuce-rubuce ({{number}})",
+  "All courses": "Duk darussa",
+  "{{number}} days": "Kwanaki: {{number}}"
 }

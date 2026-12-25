@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "افسردگی، اضطراب و استرس در هفتهٔ گذشته.",
   "Covers depression, anxiety and stress together.": "افسردگی، اضطراب و استرس را با هم می‌سنجد.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "پژوهش‌های زیر دربارهٔ این روش‌ها و پرسش‌نامه‌هاست. خود Theralink هنوز در یک مطالعهٔ بالینی آزموده نشده است."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "پژوهش‌های زیر دربارهٔ این روش‌ها و پرسش‌نامه‌هاست. خود Theralink هنوز در یک مطالعهٔ بالینی آزموده نشده است.",
+  "What are you going through?": "چه چیزی را تجربه می‌کنید؟",
+  "Pick a topic.": "یک موضوع انتخاب کنید.",
+  "See all {{number}} topics": "همه موضوع‌ها ({{number}})",
+  "Understand it": "درکش کنید",
+  "Short reads. A few minutes each.": "متن‌های کوتاه. هرکدام چند دقیقه.",
+  "Work on it": "رویش کار کنید",
+  "Courses. One short lesson a day, step by step.": "دوره‌ها. هر روز یک درس کوتاه، قدم به قدم.",
+  "Try something now": "همین حالا امتحان کنید",
+  "Exercises for this topic.": "تمرین‌هایی برای این موضوع.",
+  "All {{number}} reads": "همه متن‌ها ({{number}})",
+  "All courses": "همه دوره‌ها",
+  "{{number}} days": "تعداد روز: {{number}}"
 }

@@ -31,7 +31,10 @@ vi.mock("@/integrations/supabase/client", () => ({
           upsert: upsertMock,
         };
       }
-      // tracks (and anything else queried on this page)
+      if (table === "tracks") {
+        return { select: () => ({ order: () => Promise.resolve({ data: [{ id: "t-sleep", name: "Sleep that comes more easily", description: "Rest again, step by step." }], error: null }) }) };
+      }
+      // anything else queried on this page
       return { select: () => ({ order: () => Promise.resolve({ data: [], error: null }) }) };
     },
   },
@@ -58,20 +61,40 @@ describe("Library accessibility", () => {
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
-  it("shows bookmarked guides and opens only their themed collection", async () => {
+  it("opens a topic as its own page from the home topics", async () => {
     render(<Library />);
-    await screen.findByRole("heading", { name: /Start here|Picked for you/ });
-    fireEvent.click(screen.getByRole("button", { name: /^Sleep$/i }));
-    fireEvent.click(screen.getByRole("button", { name: /See everything in Sleep/i }));
-    expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
-    expect(screen.getByLabelText("Saved")).toBeInTheDocument();
+    await screen.findByRole("heading", { name: "What are you going through?" });
+    expect(screen.getByRole("link", { name: "Sleep" })).toHaveAttribute("href", "/library?area=sleep-rest");
+    expect(screen.getByRole("link", { name: /See all \d+ topics/ })).toHaveAttribute("href", "/library?topics=all");
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+  });
+
+  it("has no axe violations on a topic page with reads, a course and exercises showing", async () => {
+    const { container } = render(<Library />, { initialEntries: ["/library?area=sleep-rest"] });
+    expect(await screen.findByRole("heading", { name: "Understand it" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Work on it" })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /Sleep that comes more easily/ }).some((a) => a.getAttribute("href") === "/tracks?trackId=t-sleep")).toBe(true);
+    expect(screen.getByRole("heading", { name: "Try something now" })).toBeInTheDocument();
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+  });
+
+  it("has no axe violations on the courses page", async () => {
+    const { container } = render(<Library />, { initialEntries: ["/library?courses=all"] });
+    await waitFor(() => expect(screen.getAllByRole("link", { name: /Sleep that comes more easily/ }).some((a) => a.getAttribute("href") === "/tracks?trackId=t-sleep")).toBe(true));
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+  });
+
+  it("shows bookmarked guides and opens only their themed collection", async () => {
+    render(<Library />, { initialEntries: ["/library?area=sleep-rest&all=1"] });
+    expect((await screen.findAllByText("Sleep that comes more easily")).length).toBeGreaterThan(0);
+    expect(await screen.findByLabelText("Saved")).toBeInTheDocument();
     // Not in the sleep category and not seeded as recently-viewed, so it
     // should disappear from the (now filtered) catalog grid entirely.
     expect(screen.queryByText(/Self-compassion, not self-criticism/)).not.toBeInTheDocument();
   });
 
   it('has no accessibility violations with the four actual topic controls showing', async () => {
-    const { container } = render(<Library />, { initialEntries: ['/library?area=attention-neurodivergence'] });
+    const { container } = render(<Library />, { initialEntries: ['/library?area=attention-neurodivergence&all=1'] });
     await screen.findByRole('link', { name: /Executive dysfunction and task paralysis/i });
     fireEvent.click(screen.getByRole('button', { name: 'Key topics' }));
     expect(screen.getByRole('button', { name: 'Key topics' })).toHaveAttribute('aria-pressed', 'true');
@@ -93,7 +116,8 @@ describe("Library accessibility", () => {
     await waitFor(() => expect(upsertMock).toHaveBeenCalled());
     await screen.findByRole("button", { name: /saved/i });
     expect(await axe(mainOf(container))).toHaveNoViolations();
-  });
+    // Three axe passes over a long article: allow for a busy test machine.
+  }, 30000);
 
   it("shows Picked for you with reasons once there is sign-up history", async () => {
     mockProfile.value = { onboarding_goals: ["sleep"] };

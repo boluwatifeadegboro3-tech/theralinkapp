@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "Trầm cảm, lo âu và căng thẳng trong tuần qua.",
   "Covers depression, anxiety and stress together.": "Xem xét trầm cảm, lo âu và căng thẳng cùng lúc.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Nghiên cứu dưới đây nói về các phương pháp và bảng câu hỏi này. Bản thân Theralink chưa được thử nghiệm trong nghiên cứu lâm sàng."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Nghiên cứu dưới đây nói về các phương pháp và bảng câu hỏi này. Bản thân Theralink chưa được thử nghiệm trong nghiên cứu lâm sàng.",
+  "What are you going through?": "Bạn đang trải qua điều gì?",
+  "Pick a topic.": "Chọn một chủ đề.",
+  "See all {{number}} topics": "Xem tất cả {{number}} chủ đề",
+  "Understand it": "Hiểu về nó",
+  "Short reads. A few minutes each.": "Bài đọc ngắn. Mỗi bài vài phút.",
+  "Work on it": "Làm việc với nó",
+  "Courses. One short lesson a day, step by step.": "Khóa học. Mỗi ngày một bài ngắn, từng bước một.",
+  "Try something now": "Thử ngay bây giờ",
+  "Exercises for this topic.": "Bài tập cho chủ đề này.",
+  "All {{number}} reads": "Tất cả bài đọc ({{number}})",
+  "All courses": "Tất cả khóa học",
+  "{{number}} days": "{{number}} ngày"
 }

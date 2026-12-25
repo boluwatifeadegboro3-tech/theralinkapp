@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "Depresión, ansiedad y estrés durante la última semana.",
   "Covers depression, anxiety and stress together.": "Reúne depresión, ansiedad y estrés.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "La investigación de abajo trata sobre estos métodos y cuestionarios. Theralink en sí todavía no se ha probado en un estudio clínico."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "La investigación de abajo trata sobre estos métodos y cuestionarios. Theralink en sí todavía no se ha probado en un estudio clínico.",
+  "What are you going through?": "¿Qué estás viviendo?",
+  "Pick a topic.": "Elige un tema.",
+  "See all {{number}} topics": "Ver los {{number}} temas",
+  "Understand it": "Entenderlo",
+  "Short reads. A few minutes each.": "Lecturas cortas. Unos minutos cada una.",
+  "Work on it": "Trabajarlo",
+  "Courses. One short lesson a day, step by step.": "Cursos. Una lección corta al día, paso a paso.",
+  "Try something now": "Prueba algo ahora",
+  "Exercises for this topic.": "Ejercicios para este tema.",
+  "All {{number}} reads": "Todas las lecturas ({{number}})",
+  "All courses": "Todos los cursos",
+  "{{number}} days": "{{number}} días"
 }

@@ -391,6 +391,15 @@ export function readExtras(id: string, category: LibraryGuideCategory): ReadExtr
   };
 }
 
+/**
+ * Reads written for a course: those the course links to by name, or whose
+ * own rule names the course. Reads that only fall back to it are left out,
+ * so a lesson never lists reads on another subject.
+ */
+export function readsForCourse(courseName: string, ids: string[]): string[] {
+  return ids.filter((id) => COURSE_USING_READ[id] === courseName || RULES.find(([re]) => re.test(id))?.[2] === courseName);
+}
+
 /** Daily practice group that suits an exercise's subject. */
 const PRACTICE_FOR: [RegExp, 'breathing' | 'body' | 'thoughts' | 'feelings' | 'people'][] = [
   [/panic|anx|worry|fear|exam|health-worry|phobia|dread/, 'breathing'],

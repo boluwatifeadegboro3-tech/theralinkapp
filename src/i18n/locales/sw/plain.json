@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "Mfadhaiko, wasiwasi na msongo katika wiki iliyopita.",
   "Covers depression, anxiety and stress together.": "Huangalia mfadhaiko, wasiwasi na msongo kwa pamoja.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Utafiti ulio hapa chini unahusu mbinu na dodoso hizi. Theralink yenyewe bado haijajaribiwa katika utafiti wa kimatibabu."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Utafiti ulio hapa chini unahusu mbinu na dodoso hizi. Theralink yenyewe bado haijajaribiwa katika utafiti wa kimatibabu.",
+  "What are you going through?": "Unapitia nini?",
+  "Pick a topic.": "Chagua mada.",
+  "See all {{number}} topics": "Mada zote ({{number}})",
+  "Understand it": "Ielewe",
+  "Short reads. A few minutes each.": "Masomo mafupi. Dakika chache kila moja.",
+  "Work on it": "Ifanyie kazi",
+  "Courses. One short lesson a day, step by step.": "Kozi. Somo fupi moja kila siku, hatua kwa hatua.",
+  "Try something now": "Jaribu kitu sasa",
+  "Exercises for this topic.": "Mazoezi ya mada hii.",
+  "All {{number}} reads": "Masomo yote ({{number}})",
+  "All courses": "Kozi zote",
+  "{{number}} days": "Siku: {{number}}"
 }

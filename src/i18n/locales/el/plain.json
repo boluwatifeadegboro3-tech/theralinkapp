@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "Κατάθλιψη, άγχος και στρες την τελευταία εβδομάδα.",
   "Covers depression, anxiety and stress together.": "Καλύπτει μαζί την κατάθλιψη, το άγχος και το στρες.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Οι έρευνες παρακάτω αφορούν αυτές τις μεθόδους και τα ερωτηματολόγια. Το ίδιο το Theralink δεν έχει ακόμη δοκιμαστεί σε κλινική μελέτη."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Οι έρευνες παρακάτω αφορούν αυτές τις μεθόδους και τα ερωτηματολόγια. Το ίδιο το Theralink δεν έχει ακόμη δοκιμαστεί σε κλινική μελέτη.",
+  "What are you going through?": "Τι περνάτε αυτή την περίοδο;",
+  "Pick a topic.": "Επιλέξτε ένα θέμα.",
+  "See all {{number}} topics": "Όλα τα θέματα ({{number}})",
+  "Understand it": "Κατανοήστε το",
+  "Short reads. A few minutes each.": "Σύντομα κείμενα. Λίγα λεπτά το καθένα.",
+  "Work on it": "Δουλέψτε το",
+  "Courses. One short lesson a day, step by step.": "Μαθήματα. Ένα σύντομο μάθημα την ημέρα, βήμα βήμα.",
+  "Try something now": "Δοκιμάστε κάτι τώρα",
+  "Exercises for this topic.": "Ασκήσεις για αυτό το θέμα.",
+  "All {{number}} reads": "Όλα τα κείμενα ({{number}})",
+  "All courses": "Όλα τα μαθήματα",
+  "{{number}} days": "Ημέρες: {{number}}"
 }

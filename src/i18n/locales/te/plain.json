@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "గత వారంలోని డిప్రెషన్, ఆందోళన, ఒత్తిడి.",
   "Covers depression, anxiety and stress together.": "డిప్రెషన్, ఆందోళన, ఒత్తిడిని కలిపి చూస్తుంది.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "కింది పరిశోధన ఈ పద్ధతులు, ప్రశ్నావళుల గురించినది. Theralink‌ను ఇంకా ఏ క్లినికల్ అధ్యయనంలోనూ పరీక్షించలేదు."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "కింది పరిశోధన ఈ పద్ధతులు, ప్రశ్నావళుల గురించినది. Theralink‌ను ఇంకా ఏ క్లినికల్ అధ్యయనంలోనూ పరీక్షించలేదు.",
+  "What are you going through?": "మీరు దేనిని ఎదుర్కొంటున్నారు?",
+  "Pick a topic.": "ఒక అంశాన్ని ఎంచుకోండి.",
+  "See all {{number}} topics": "అన్ని అంశాలు ({{number}})",
+  "Understand it": "అర్థం చేసుకోండి",
+  "Short reads. A few minutes each.": "చిన్న వ్యాసాలు. ఒక్కొక్కటి కొన్ని నిమిషాలు.",
+  "Work on it": "దానిపై పని చేయండి",
+  "Courses. One short lesson a day, step by step.": "కోర్సులు. రోజుకో చిన్న పాఠం, అడుగు అడుగునా.",
+  "Try something now": "ఇప్పుడే ఏదైనా ప్రయత్నించండి",
+  "Exercises for this topic.": "ఈ అంశానికి వ్యాయామాలు.",
+  "All {{number}} reads": "అన్ని వ్యాసాలు ({{number}})",
+  "All courses": "అన్ని కోర్సులు",
+  "{{number}} days": "రోజులు: {{number}}"
 }

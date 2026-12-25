@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "Ịda mbà n'obi, nchekasị na nrụgide n'izu gara aga.",
   "Covers depression, anxiety and stress together.": "Ọ na-elele ịda mbà n'obi, nchekasị na nrụgide ọnụ.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Nchọcha dị n'okpuru bụ maka ụzọ na ajụjụ ndị a. A nwalebeghị Theralink n'onwe ya n'ọmụmụ ihe ahụike."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Nchọcha dị n'okpuru bụ maka ụzọ na ajụjụ ndị a. A nwalebeghị Theralink n'onwe ya n'ọmụmụ ihe ahụike.",
+  "What are you going through?": "Gịnị ka ị na-agabiga?",
+  "Pick a topic.": "Họrọ isiokwu.",
+  "See all {{number}} topics": "Isiokwu niile ({{number}})",
+  "Understand it": "Ghọta ya",
+  "Short reads. A few minutes each.": "Ọgụgụ dị mkpụmkpụ. Nkeji ole na ole nke ọ bụla.",
+  "Work on it": "Rụọ ọrụ na ya",
+  "Courses. One short lesson a day, step by step.": "Nkuzi. Otu nkuzi dị mkpụmkpụ kwa ụbọchị, nwayọ nwayọ.",
+  "Try something now": "Nwalee ihe ugbu a",
+  "Exercises for this topic.": "Mmega ahụ maka isiokwu a.",
+  "All {{number}} reads": "Ọgụgụ niile ({{number}})",
+  "All courses": "Nkuzi niile",
+  "{{number}} days": "Ụbọchị: {{number}}"
 }

@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "지난 한 주 동안의 우울, 불안, 스트레스.",
   "Covers depression, anxiety and stress together.": "우울, 불안, 스트레스를 함께 살펴봐요.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "아래 연구는 이러한 방법과 설문지에 관한 것이에요. Theralink 자체는 아직 임상 연구에서 검증되지 않았어요."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "아래 연구는 이러한 방법과 설문지에 관한 것이에요. Theralink 자체는 아직 임상 연구에서 검증되지 않았어요.",
+  "What are you going through?": "지금 어떤 일을 겪고 있나요?",
+  "Pick a topic.": "주제를 고르세요.",
+  "See all {{number}} topics": "모든 주제 보기 ({{number}})",
+  "Understand it": "이해하기",
+  "Short reads. A few minutes each.": "짧은 글. 각각 몇 분이면 읽어요.",
+  "Work on it": "실천하기",
+  "Courses. One short lesson a day, step by step.": "코스. 하루에 짧은 수업 하나씩, 한 걸음씩.",
+  "Try something now": "지금 해 보기",
+  "Exercises for this topic.": "이 주제를 위한 연습.",
+  "All {{number}} reads": "모든 글 ({{number}})",
+  "All courses": "모든 코스",
+  "{{number}} days": "{{number}}일"
 }
