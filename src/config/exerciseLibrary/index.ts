@@ -2,6 +2,8 @@ import { GROUPS_A } from './groupsA';
 import { GROUPS_B } from './groupsB';
 import { GROUPS_C } from './groupsC';
 import { GROUPS_D } from './groupsD';
+import { GROUPS_E } from './groupsE';
+import { MORE_BY_GROUP } from './moreByGroup';
 import type { ExerciseGroup, LibraryExercise } from './types';
 
 export type { ExerciseGroup, LibraryExercise } from './types';
@@ -10,7 +12,8 @@ export type { ExerciseGroup, LibraryExercise } from './types';
  * The written exercise library: Toolkit groups for the wide range of things
  * people bring to therapy. Each group shows as its own circle in Exercises.
  */
-export const EXERCISE_GROUPS: ExerciseGroup[] = [...GROUPS_A, ...GROUPS_B, ...GROUPS_C, ...GROUPS_D];
+export const EXERCISE_GROUPS: ExerciseGroup[] = [...GROUPS_A, ...GROUPS_B, ...GROUPS_C, ...GROUPS_D, ...GROUPS_E]
+  .map((g) => ({ ...g, exercises: [...g.exercises, ...(MORE_BY_GROUP[g.id] ?? [])] }));
 
 export const LIBRARY_EXERCISES: Record<string, LibraryExercise & { groupId: string }> = Object.fromEntries(
   EXERCISE_GROUPS.flatMap((g) => g.exercises.map((e) => [e.id, { ...e, groupId: g.id }])),

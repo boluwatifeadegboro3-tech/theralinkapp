@@ -111,7 +111,7 @@ describe("Library accessibility", () => {
     await screen.findByText("Why anxiety lives in the body");
     expect(screen.getByRole("heading", { level: 1, name: "Why anxiety lives in the body" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "In short" })).toBeInTheDocument();
-    expect(await screen.findByText("Try this now")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Try this now" })).toBeInTheDocument();
     expect(await axe(mainOf(container))).toHaveNoViolations();
     // The photo header (outside <main>) carries back, Listen and Save.
     const hero = screen.getByRole("heading", { level: 1 }).closest("div.relative") as HTMLElement;
