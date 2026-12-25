@@ -1,10 +1,18 @@
 import { webcrypto } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { invoke, saved, session } = vi.hoisted(() => ({ invoke: vi.fn(), saved: { rows: [] as { source_hash: string; translation: string }[] }, session: { current: {} as object | null } }));
+const { invoke, rpc, saved, session } = vi.hoisted(() => {
+  const saved = { rows: [] as { source_hash: string; translation: string }[] };
+  return {
+    invoke: vi.fn(),
+    saved,
+    session: { current: {} as object | null },
+    rpc: vi.fn(async (_name: string, args: { p_language: string; p_hashes: string[] }) => ({ data: saved.rows.filter((r) => args.p_hashes.includes(r.source_hash)) })),
+  };
+});
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: () => ({ select: () => ({ eq: () => ({ in: async (_c: string, hashes: string[]) => ({ data: saved.rows.filter((r) => hashes.includes(r.source_hash)) }) }) }) }),
+    rpc,
     functions: { invoke },
     auth: { getSession: async () => ({ data: { session: session.current } }) },
   },
@@ -24,6 +32,8 @@ describe('reading in another language', () => {
     wantTranslation('fr', 'Rest is allowed.');
     await vi.waitFor(() => expect(translationOf('fr', 'Rest is allowed.')).toBe('Le repos est permis.'));
     expect(invoke).not.toHaveBeenCalled();
+    // Saved translations are looked up by fingerprint, never listed from the table.
+    expect(rpc).toHaveBeenCalledWith('get_reading_translations', { p_language: 'fr', p_hashes: [await hash('Rest is allowed.')] });
   });
 
   it('translates what is not saved, once', async () => {

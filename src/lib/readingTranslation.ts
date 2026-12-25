@@ -83,7 +83,7 @@ async function lookUp(language: string, texts: string[]): Promise<string[]> {
   const hashes = [...byHash.keys()];
   const pages = Array.from({ length: Math.ceil(hashes.length / LOOKUP_SIZE) }, (_, i) => hashes.slice(i * LOOKUP_SIZE, (i + 1) * LOOKUP_SIZE));
   await Promise.all(pages.map(async (page) => {
-    const { data } = await supabase.from('reading_translations').select('source_hash, translation').eq('language', language).in('source_hash', page);
+    const { data } = await supabase.rpc('get_reading_translations', { p_language: language, p_hashes: page });
     for (const row of data ?? []) {
       const english = byHash.get(row.source_hash);
       if (english) known.set(english, row.translation);
