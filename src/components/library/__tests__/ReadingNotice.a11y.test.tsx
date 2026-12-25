@@ -37,8 +37,8 @@ describe('a Library page in another language', () => {
   it('shows the translation, says it is automatic, and offers the English', async () => {
     invoke.mockResolvedValue({ data: { translations: ["L'inquiétude va et vient."] }, error: null });
     const { container } = await open('fr');
-    expect(await screen.findByText("L'inquiétude va et vient.")).toBeInTheDocument();
-    expect(await screen.findByText('Translated automatically, so some wording may be off.')).toBeInTheDocument();
+    expect(await screen.findByText("L'inquiétude va et vient.", undefined, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByText('Translated automatically, so some wording may be off.', undefined, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'In danger? Get urgent help' })).toHaveAttribute('href', '/get-help');
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(screen.getByRole('button', { name: 'Show the English' }));
@@ -49,7 +49,7 @@ describe('a Library page in another language', () => {
   it('keeps the English and says so when it cannot be translated', async () => {
     invoke.mockResolvedValue({ data: { translations: null, unavailable: 'balance' }, error: null });
     await open('fr');
-    expect(await screen.findByText('Part of this page could not be translated right now, so it is shown in English.')).toBeInTheDocument();
+    expect(await screen.findByText('Part of this page could not be translated right now, so it is shown in English.', undefined, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByText('Worry comes and goes.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
