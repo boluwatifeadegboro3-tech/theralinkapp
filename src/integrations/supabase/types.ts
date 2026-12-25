@@ -7048,6 +7048,68 @@ export type Database = {
           },
         ]
       }
+      user_daily_plan_days: {
+        Row: {
+          day_number: number
+          done_steps: string[]
+          evening_note: string | null
+          first_done_on: string | null
+          plan_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          day_number: number
+          done_steps?: string[]
+          evening_note?: string | null
+          first_done_on?: string | null
+          plan_id: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          day_number?: number
+          done_steps?: string[]
+          evening_note?: string | null
+          first_done_on?: string | null
+          plan_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_daily_plans: {
+        Row: {
+          answers: Json
+          area: string
+          id: string
+          started_at: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: Json
+          area: string
+          id?: string
+          started_at?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          answers?: Json
+          area?: string
+          id?: string
+          started_at?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_feature_grants: {
         Row: {
           created_at: string | null

@@ -33,6 +33,7 @@ import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
+import { DailyPlanCard } from '@/components/dashboard/DailyPlanCard';
 
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
 
@@ -299,6 +300,10 @@ export default function Dashboard() {
                       </PageErrorBoundary>
                     </div>
                   </FadeInSection>
+                  {/* The daily plan always sits straight under Today's focus once set up. */}
+                  <PageErrorBoundary>
+                    <div className="empty:hidden"><DailyPlanCard /></div>
+                  </PageErrorBoundary>
                   <PageErrorBoundary>
                     <YesterdayStepCheck />
                   </PageErrorBoundary>
