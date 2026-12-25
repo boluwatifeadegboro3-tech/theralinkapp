@@ -82,6 +82,7 @@ const MomentSelfDoubt = lazyWithRetry(() => import("./pages/moments/SelfDoubt"))
 const MomentSensoryOverload = lazyWithRetry(() => import("./pages/moments/SensoryOverload"));
 const QuickMomentCapture = lazyWithRetry(() => import("./pages/QuickMomentCapture"));
 const Tracks = lazyWithRetry(() => import("./pages/Tracks"));
+const DailyPlanPage = lazyWithRetry(() => import("./pages/DailyPlanPage"));
 
 // Lazy load infrequently visited pages
 const Circles = lazyWithRetry(() => import("./pages/Circles"));
@@ -487,6 +488,7 @@ const router = createBrowserRouter(
         { path: "/ritual/evening", element: <RequireAuth><EveningRitual /></RequireAuth> },
         { path: "/library", element: <Library /> },
         { path: "/library/:guideId", element: <Library /> },
+        { path: "/plan/:area", element: <RequireAuth><DailyPlanPage /></RequireAuth> },
         { path: "/saved", element: <RequireAuth><Saved /></RequireAuth> },
         { path: "/subscription", element: <Subscription /> },
         { path: "/sit", element: <Navigate to="/dashboard" replace /> },

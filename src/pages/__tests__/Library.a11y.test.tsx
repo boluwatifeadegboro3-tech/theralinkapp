@@ -31,6 +31,9 @@ vi.mock("@/integrations/supabase/client", () => ({
           upsert: upsertMock,
         };
       }
+      if (table === "user_daily_plans" || table === "user_daily_plan_days") {
+        return { select: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }) };
+      }
       if (table === "tracks") {
         return { select: () => ({ order: () => Promise.resolve({ data: [{ id: "t-sleep", name: "Sleep that comes more easily", description: "Rest again, step by step." }], error: null }) }) };
       }
@@ -69,12 +72,13 @@ describe("Library accessibility", () => {
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
   });
 
-  it("has no axe violations on a topic page with reads, a course and exercises showing", async () => {
+  it("has no axe violations on a topic page with reads, a course, the daily plan and exercises showing", async () => {
     const { container } = render(<Library />, { initialEntries: ["/library?area=sleep-rest"] });
     expect(await screen.findByRole("heading", { name: "Understand it" })).toBeInTheDocument();
     expect(await screen.findByRole("heading", { name: "Work on it" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /Sleep that comes more easily/ }).some((a) => a.getAttribute("href") === "/tracks?trackId=t-sleep")).toBe(true);
-    expect(screen.getByRole("heading", { name: "Try something now" })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /Set up my plan/ })).toHaveAttribute("href", "/plan/sleep-rest");
+    expect((await screen.findAllByRole("link", { name: /Sleep that comes more easily/ })).some((a) => a.getAttribute("href") === "/tracks?trackId=t-sleep")).toBe(true);
+    expect(screen.getByRole("heading", { name: "Practise a skill" })).toBeInTheDocument();
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
