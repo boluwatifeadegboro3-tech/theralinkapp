@@ -736,7 +736,7 @@ export function RelapsePlan() {
     <GuidedWorksheet
       config={{
         toolType: 'relapse_plan',
-        title: 'Relapse prevention plan',
+        title: 'Staying on track plan',
         summary: 'Build a plan to protect the changes you are making to drinking, drugs, gambling or another habit, including what to do if you slip.',
         howTo: [
           'Write why this change matters to you.',

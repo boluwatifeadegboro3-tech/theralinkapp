@@ -298,7 +298,7 @@
             "time": "3 min"
           },
           "relapse-plan": {
-            "title": "Återfallspreventionsplan",
+            "title": "Plan för att hålla kursen",
             "time": "8 min",
             "description": "Värna förändringarna du gör"
           },
@@ -499,7 +499,7 @@
             "time": "15 min"
           },
           "relapse-prevention": {
-            "title": "Återfallspreventionsplan",
+            "title": "Plan för att hålla kursen",
             "description": "Känn till dina varningstecken och vad som hjälper",
             "time": "10 min"
           },
@@ -2287,7 +2287,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "Återfallspreventionsplan",
+    "title": "Plan för att hålla kursen",
     "description": "Känn till dina risker och ha en plan för att hålla kursen. Gå igenom den med din terapeut.",
     "commitmentsLabel": "Mina åtaganden",
     "commitmentsSubtitle": "Vad åtar du dig? Skriv det med dina egna ord.",

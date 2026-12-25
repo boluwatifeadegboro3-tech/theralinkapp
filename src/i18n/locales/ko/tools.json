@@ -298,7 +298,7 @@
             "time": "3분"
           },
           "relapse-plan": {
-            "title": "재발 방지 계획",
+            "title": "꾸준히 이어가기 계획",
             "time": "8분",
             "description": "지금 만들고 있는 변화 지키기"
           },
@@ -499,7 +499,7 @@
             "time": "15분"
           },
           "relapse-prevention": {
-            "title": "재발 방지 계획",
+            "title": "꾸준히 이어가기 계획",
             "description": "나의 경고 신호와 도움이 되는 것 알기",
             "time": "10분"
           },
@@ -2200,7 +2200,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "재발 방지 계획",
+    "title": "꾸준히 이어가기 계획",
     "description": "위험 요인을 알고 흐름을 유지할 계획을 세우세요. 치료사와 함께 검토하세요.",
     "commitmentsLabel": "나의 다짐",
     "commitmentsSubtitle": "무엇을 다짐하시겠어요? 나만의 언어로 적어보세요.",

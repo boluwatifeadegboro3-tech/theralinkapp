@@ -298,7 +298,7 @@
             "time": "3 min"
           },
           "relapse-plan": {
-            "title": "Tilbagefaldsforebyggelsesplan",
+            "title": "Plan for at holde kursen",
             "time": "8 min.",
             "description": "Beskyt de forandringer, du er i gang med"
           },
@@ -499,7 +499,7 @@
             "time": "15 min"
           },
           "relapse-prevention": {
-            "title": "Tilbagefaldsforebyggelsesplan",
+            "title": "Plan for at holde kursen",
             "description": "Kend dine advarselstegn og det, der hjælper",
             "time": "10 min"
           },
@@ -2287,7 +2287,7 @@
     ]
   },
   "relapsePreventionPlan": {
-    "title": "Tilbagefaldsforebyggelsesplan",
+    "title": "Plan for at holde kursen",
     "description": "Kend dine risici, og hav en plan for at holde kursen. Gennemgå den med din terapeut.",
     "commitmentsLabel": "Mine forpligtelser",
     "commitmentsSubtitle": "Hvad forpligter du dig til? Skriv det med dine egne ord.",

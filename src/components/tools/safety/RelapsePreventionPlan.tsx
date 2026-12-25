@@ -100,7 +100,7 @@ export function RelapsePreventionPlan() {
         <CardHeader>
           <CardTitle className="text-base font-bold flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-primary" />
-            {t('relapsePreventionPlan.title', 'Relapse Prevention Plan')}
+            {t('relapsePreventionPlan.title', 'Staying on track plan')}
           </CardTitle>
           <p className="text-sm text-muted-foreground">
             {t('relapsePreventionPlan.description', 'Identify your risks and build a plan to stay on track. Review this regularly with your therapist.')}
