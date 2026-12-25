@@ -3,7 +3,9 @@ import { safeReturnRoute, withReturnRoute } from '@/lib/returnRoute';
 import { canGoBackInApp } from '@/lib/navStack';
 import { sectionPhoto } from './sectionPhotos';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
-import { TopicPicker } from '@/components/layout/TopicPicker';
+import { FocusTopicPicker } from '@/components/toolkit/FocusTopicPicker';
+import { useFocusAreas } from '@/hooks/useFocusAreas';
+import { topicsForFocus } from '@/config/focusTopics';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useHideRepeatedToolTitle } from '@/hooks/useHideRepeatedToolTitle';
 import { Clock, ChevronRight, ArrowLeft, Star, Bookmark, BookOpen } from 'lucide-react';
@@ -318,8 +320,10 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   }, [activeSectionId, activeToolId, therapistAssignment, onActiveChange]);
 
   const activeSection = SECTIONS.find((s) => s.id === activeSectionId);
+  const { ids: focusIds, loading: focusLoading } = useFocusAreas();
+  const focusTopics = topicsForFocus(focusIds, 'exercises', SECTIONS.map((s) => s.id));
   const [pickedId, setPickedId] = useState<string | null>(null);
-  const pickedSection = SECTIONS.find((s) => s.id === pickedId) ?? SECTIONS[0];
+  const pickedSection = SECTIONS.find((s) => s.id === pickedId) ?? SECTIONS.find((s) => s.id === focusTopics[0]) ?? SECTIONS[0];
   const openFromPicker = (sectionId: string, tool: ToolDef) => {
     if (tool.externalPath) {
       const back = sectionReturn(sectionId);
@@ -487,14 +491,14 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       />
 
       {/* Pick a topic, then its exercises show underneath (like the focus areas). */}
-      <TopicPicker
+      {focusLoading ? <div className="h-[100px] animate-pulse rounded-2xl bg-muted" aria-hidden="true" /> : <FocusTopicPicker
         label={t('allToolsHub.pickTopic', 'Pick a topic')}
         items={SECTIONS.map((section) => ({ id: section.id, label: shortTopic(section.label), image: sectionPhoto(section.id) }))}
         selected={pickedSection?.id ?? ''}
         onSelect={setPickedId}
-        twoRows
-      />
-      {pickedSection && (
+        focusTopics={focusTopics}
+      />}
+      {!focusLoading && pickedSection && (
         <div>
           <section aria-labelledby="picked-topic" className="overflow-hidden rounded-[24px] border border-card-border bg-card">
             <div className="px-5 pb-2 pt-5">

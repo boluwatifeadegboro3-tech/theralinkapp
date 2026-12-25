@@ -43,6 +43,8 @@ const History = lazyWithRetry(() => import("./pages/History"));
 const FocusSteps = lazyWithRetry(() => import("./pages/FocusSteps"));
 const FocusAction = lazyWithRetry(() => import("./pages/FocusAction"));
 const Toolkit = lazyWithRetry(() => import("./pages/Toolkit"));
+const ToolkitNeeds = lazyWithRetry(() => import("./pages/ToolkitNeeds"));
+const ToolkitNeedsStart = lazyWithRetry(() => import("./pages/ToolkitNeeds").then((m) => ({ default: m.ToolkitNeedsStart })));
 const SupportChat = lazyWithRetry(() => import("./pages/SupportChat"));
 const WellbeingAreaDetail = lazyWithRetry(() => import("./pages/WellbeingAreaDetail"));
 const WellbeingGoal = lazyWithRetry(() => import("./pages/WellbeingGoal"));
@@ -411,6 +413,8 @@ const router = createBrowserRouter(
         { path: "/chat", element: <SupportChat /> },
         { path: "/skill-library", element: <Navigate to="/toolkit?view=practise" replace /> },
         { path: "/toolkit", element: <Toolkit /> },
+        { path: "/toolkit/needs", element: <RequireAuth><ToolkitNeeds /></RequireAuth> },
+        { path: "/toolkit/needs/start", element: <RequireAuth><ToolkitNeedsStart /></RequireAuth> },
         { path: "/therapist", element: <RequireTherapist><Therapist /></RequireTherapist> },
         { path: "/therapist/welcome", element: <RequireTherapist><TherapistWelcome /></RequireTherapist> },
         { path: "/therapist/demo-client", element: <RequireTherapist><TherapistDemoClient /></RequireTherapist> },

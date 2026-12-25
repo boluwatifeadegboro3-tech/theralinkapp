@@ -13,7 +13,11 @@ import { AchievementUnlockModal } from '@/components/achievements';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { finishFocusStep } from '@/lib/focusActionPlan';
 import { ChevronRight } from 'lucide-react';
-import { TopicPicker } from '@/components/layout/TopicPicker';
+import { FocusTopicPicker } from '@/components/toolkit/FocusTopicPicker';
+import { useFocusAreas } from '@/hooks/useFocusAreas';
+import { topicsForFocus } from '@/config/focusTopics';
+import { safeReturnRoute } from '@/lib/returnRoute';
+import { canGoBackInApp } from '@/lib/navStack';
 
 /** Practising a skill this many times counts it as learned. */
 const LEARNED_AT = 5;
@@ -75,6 +79,8 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
   const [params] = useSearchParams();
   // Opened from Today's Focus: finishing the practice counts the step done.
   const focusStepId = params.get('from') === 'right_now' ? params.get('step') : null;
+  const { ids: focusIds, loading: focusLoading } = useFocusAreas();
+  const returnTo = safeReturnRoute(params.get('returnTo'));
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [pickedGroup, setPickedGroup] = useState<string | null>(() => params.get('group'));
@@ -118,7 +124,8 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
   const groupOf = (skill: Skill) => PRACTICE_GROUP_BY_NAME[skill.name] ?? PRACTICE_GROUPS.find((g) => g.categories.includes(skill.category))?.id;
   const groups = [...PRACTICE_GROUPS, ...NEW_PRACTICE_GROUPS].filter((g) => skills.some((s) => groupOf(s) === g.id));
   const suggestedGroup = suggestion ? groupOf(suggestion) : undefined;
-  const picked = groups.find((g) => g.id === pickedGroup) ?? groups.find((g) => g.id === suggestedGroup) ?? groups[0];
+  const focusTopics = topicsForFocus(focusIds, 'practices', groups.map((g) => g.id));
+  const picked = groups.find((g) => g.id === pickedGroup) ?? groups.find((g) => g.id === focusTopics[0]) ?? groups.find((g) => g.id === suggestedGroup) ?? groups[0];
   const list = picked ? skills.filter((s) => groupOf(s) === picked.id) : [];
 
   const dots = (id: string) => {
@@ -133,17 +140,17 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
 
   return (
     <div className="space-y-6">
-      {isLoading ? (
+      {isLoading || focusLoading ? (
         <div className="space-y-3" aria-hidden="true">
           <div className="h-[100px] animate-pulse rounded-2xl bg-muted" />
           <div className="h-[280px] animate-pulse rounded-[24px] bg-muted" />
         </div>
       ) : (
         <>
-          <TopicPicker
+          <FocusTopicPicker
             label={t('skillsPanel.pickTopic', 'Pick a topic')}
             items={groups.map((g) => ({ id: g.id, label: say(g.label), image: imageFor('categories' in g ? g.categories[0] : g.id, 0) ?? '' }))}
-            twoRows
+            focusTopics={focusTopics}
             selected={picked?.id ?? ''}
             onSelect={setPickedGroup}
           />
@@ -183,6 +190,11 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
         onClose={() => {
           setIsModalOpen(false);
           setSelectedSkill(null);
+          // Opened from another screen: closing goes back there.
+          if (returnTo) {
+            if (canGoBackInApp()) navigate(-1);
+            else navigate(returnTo, { replace: true });
+          }
         }}
         onComplete={handleComplete}
         image={selectedSkill ? imageFor(PRACTICE_GROUP_BY_NAME[selectedSkill.name] ?? selectedSkill.category, 0) ?? undefined : undefined}

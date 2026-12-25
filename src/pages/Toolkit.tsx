@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useBackOverride } from '@/lib/backOverride';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, LayoutGrid, CalendarCheck, Headphones } from 'lucide-react';
+import { ArrowLeft, ArrowRight, LayoutGrid, CalendarCheck, Headphones } from 'lucide-react';
 import { SleepSounds } from '@/components/library/SleepSounds';
 import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
@@ -21,6 +21,7 @@ import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import TOOLKIT_HERO from '@/assets/moments/rest-guilt.webp';
 import { cn } from '@/lib/utils';
 import { useSay } from '@/i18n/plain';
+import { clearNeeds } from '@/lib/needsChoice';
 
 type View = 'exercises' | 'skills' | 'sounds';
 
@@ -166,6 +167,20 @@ export default function Toolkit() {
         {view === 'exercises' ? (
           <section className={toolOpen ? '' : 'mt-8'} aria-labelledby="toolkit-exercises">
             <h2 id="toolkit-exercises" className="sr-only">{t('toolkitPage.exercisesHeading')}</h2>
+            {!toolOpen && (
+              // Each visit starts with nothing ticked: needs change from day to day.
+              <button
+                type="button"
+                onClick={() => { clearNeeds(); navigate('/toolkit/needs'); }}
+                className="mb-7 flex w-full items-center gap-4 rounded-[22px] bg-forest p-5 text-left text-cream transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-xl leading-tight">{say('What do you need right now?')}</span>
+                  <span className="mt-1.5 block text-sm">{say("Tick it and we'll find what fits.")}</span>
+                </span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream/15" aria-hidden="true"><ArrowRight className="h-[18px] w-[18px] rtl:rotate-180" /></span>
+              </button>
+            )}
             <AllToolsHub onActiveChange={setToolOpen} onNavChange={setHubNav} />
           </section>
         ) : view === 'sounds' ? (

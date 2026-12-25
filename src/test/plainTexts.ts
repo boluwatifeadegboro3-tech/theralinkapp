@@ -20,6 +20,7 @@ const CONTENT: Record<string, Fields> = {
   'src/components/invite/InviteMyTherapistCard.tsx': { fields: [], consts: ['STATUS_LABEL', 'errorText'] },
   'src/components/settings/JoinOrganisationSection.tsx': { fields: [], consts: ['SERVER_REASONS', 'UNKNOWN_REASON'] },
   // Content kept apart from the screens that show it.
+  'src/config/needs.ts': { fields: ['label', 'title', 'time'] },
   'src/lib/firstWeekGuide.ts': { all: true },
   'src/lib/toolkitGuidance.ts': { all: true },
   'src/lib/customMomentTopics.ts': { all: true },
