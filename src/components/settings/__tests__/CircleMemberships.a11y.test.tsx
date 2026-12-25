@@ -5,14 +5,22 @@ import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
+    rpc: () =>
+      Promise.resolve({
+        data: [
+          { id: "c1", title: "Anxiety Circle", topic: "Anxiety", schedule_text: "Tuesdays 6pm" },
+          { id: "c2", title: "Grief Circle", topic: "Grief", schedule_text: null },
+        ],
+        error: null,
+      }),
     from: () => ({
       select: () => ({
         eq: () => ({
           in: () =>
             Promise.resolve({
               data: [
-                { status: "active", circles: { id: "c1", title: "Anxiety Circle", topic: "Anxiety", schedule_text: "Tuesdays 6pm" } },
-                { status: "waitlist", circles: { id: "c2", title: "Grief Circle", topic: "Grief", schedule_text: null } },
+                { status: "active", circle_id: "c1" },
+                { status: "waitlist", circle_id: "c2" },
               ],
               error: null,
             }),
