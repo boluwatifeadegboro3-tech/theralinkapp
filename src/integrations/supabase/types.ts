@@ -9084,6 +9084,13 @@ export type Database = {
           strikes_count: number
         }[]
       }
+      get_reading_translations: {
+        Args: { p_hashes: string[]; p_language: string }
+        Returns: {
+          source_hash: string
+          translation: string
+        }[]
+      }
       get_requester_display_names: {
         Args: { _client_ids: string[] }
         Returns: {

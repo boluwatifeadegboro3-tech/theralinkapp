@@ -729,6 +729,13 @@
       "when": 1797989652886,
       "tag": "0103_read_only_shared_check_ins_and_privacy_hygiene",
       "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1798158261137,
+      "tag": "0104_reading_translations_lookup_only",
+      "breakpoints": true
     }
   ]
 }
