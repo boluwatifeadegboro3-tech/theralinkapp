@@ -5300,7 +5300,6 @@
   "Adjustments I need": "Какие условия мне нужны",
   "Looking back with new eyes": "Взгляд назад по-новому",
   "Difficult": "Тяжело",
-  "Staying on track plan": "План, как не сбиться с пути",
   "Loneliness": "Одиночество",
   "My early warning signs": "Мои ранние тревожные признаки",
   "Gambling barriers": "Барьеры против азартных игр",
@@ -5866,5 +5865,8 @@
   "5 min": "5 мин",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "До начала этой сессии меньше 24 часов. Когда её примут, при отмене деньги не вернутся.",
   "This time has passed": "Это время уже прошло",
-  "Decline the request. If your client paid, they get a full refund.": "Отклоните запрос. Если клиент заплатил, ему вернут всю сумму."
+  "Decline the request. If your client paid, they get a full refund.": "Отклоните запрос. Если клиент заплатил, ему вернут всю сумму.",
+  "Choose a day": "Выберите день",
+  "In a longer block, they can ask for any hour that fits a session.": "В более длинном промежутке можно запросить любой час, в который поместится сессия.",
+  "Keep the change going": "Сохраняйте перемены"
 }

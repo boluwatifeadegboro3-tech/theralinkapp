@@ -5300,7 +5300,6 @@
   "Adjustments I need": "التعديلات التي أحتاج إليها",
   "Looking back with new eyes": "نظرة إلى الماضي بعيون جديدة",
   "Difficult": "صعب",
-  "Staying on track plan": "خطة البقاء على المسار",
   "Loneliness": "الوحدة",
   "My early warning signs": "علاماتي التحذيرية المبكرة",
   "Gambling barriers": "حواجز المقامرة",
@@ -5866,5 +5865,8 @@
   "5 min": "5 دقائق",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "تبدأ هذه الجلسة خلال أقل من 24 ساعة. بعد قبولها، لن تسترد المبلغ إذا ألغيتها.",
   "This time has passed": "لقد فات هذا الموعد",
-  "Decline the request. If your client paid, they get a full refund.": "ارفض الطلب. إذا كان عميلك قد دفع، فسيسترد المبلغ كاملاً."
+  "Decline the request. If your client paid, they get a full refund.": "ارفض الطلب. إذا كان عميلك قد دفع، فسيسترد المبلغ كاملاً.",
+  "Choose a day": "اختر يومًا",
+  "In a longer block, they can ask for any hour that fits a session.": "في الفترة الأطول، يمكنهم طلب أي ساعة تتسع لجلسة كاملة.",
+  "Keep the change going": "واصل التغيير"
 }

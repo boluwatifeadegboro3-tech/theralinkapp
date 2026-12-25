@@ -5300,7 +5300,6 @@
   "Adjustments I need": "Anpassningar jag behöver",
   "Looking back with new eyes": "Se tillbaka med nya ögon",
   "Difficult": "Svårt",
-  "Staying on track plan": "Plan för att hålla kursen",
   "Loneliness": "Ensamhet",
   "My early warning signs": "Mina tidiga varningstecken",
   "Gambling barriers": "Spärrar mot spelande",
@@ -5866,5 +5865,8 @@
   "5 min": "5 min",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Den här sessionen börjar om mindre än 24 timmar. När den har godkänts får du inte pengarna tillbaka om du avbokar.",
   "This time has passed": "Den här tiden har passerat",
-  "Decline the request. If your client paid, they get a full refund.": "Avböj förfrågan. Om din klient har betalat får hen alla pengar tillbaka."
+  "Decline the request. If your client paid, they get a full refund.": "Avböj förfrågan. Om din klient har betalat får hen alla pengar tillbaka.",
+  "Choose a day": "Välj en dag",
+  "In a longer block, they can ask for any hour that fits a session.": "I ett längre tidsblock kan de be om vilken timme som helst där en session får plats.",
+  "Keep the change going": "Håll fast vid förändringen"
 }

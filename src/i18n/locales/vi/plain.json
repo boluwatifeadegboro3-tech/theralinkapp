@@ -2609,7 +2609,6 @@
   "Adjustments I need": "Những điều chỉnh tôi cần",
   "Looking back with new eyes": "Nhìn lại bằng con mắt mới",
   "Difficult": "Khó khăn",
-  "Staying on track plan": "Kế hoạch giữ vững hướng đi",
   "Loneliness": "Cô đơn",
   "My early warning signs": "Dấu hiệu cảnh báo sớm của tôi",
   "Gambling barriers": "Rào chắn cờ bạc",
@@ -5866,5 +5865,8 @@
   "5 min": "5 phút",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Buổi này bắt đầu trong chưa đầy 24 giờ nữa. Sau khi được chấp nhận, bạn sẽ không được hoàn tiền nếu hủy.",
   "This time has passed": "Thời gian này đã qua",
-  "Decline the request. If your client paid, they get a full refund.": "Hãy từ chối yêu cầu. Nếu thân chủ của bạn đã thanh toán, họ sẽ được hoàn tiền đầy đủ."
+  "Decline the request. If your client paid, they get a full refund.": "Hãy từ chối yêu cầu. Nếu thân chủ của bạn đã thanh toán, họ sẽ được hoàn tiền đầy đủ.",
+  "Choose a day": "Chọn một ngày",
+  "In a longer block, they can ask for any hour that fits a session.": "Trong khoảng thời gian dài hơn, họ có thể yêu cầu bất kỳ giờ nào đủ cho một buổi.",
+  "Keep the change going": "Duy trì sự thay đổi"
 }

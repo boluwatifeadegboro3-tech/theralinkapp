@@ -126,3 +126,6 @@ verify_jwt = false
 
   [functions.video-room]
     verify_jwt = false
+
+  [functions.expire-session-requests]
+    verify_jwt = false

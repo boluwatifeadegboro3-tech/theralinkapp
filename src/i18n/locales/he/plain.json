@@ -5300,7 +5300,6 @@
   "Adjustments I need": "התאמות שאני צריך/ה",
   "Looking back with new eyes": "להסתכל אחורה בעיניים חדשות",
   "Difficult": "קשה",
-  "Staying on track plan": "תוכנית להישאר במסלול",
   "Loneliness": "בדידות",
   "My early warning signs": "סימני האזהרה המוקדמים שלי",
   "Gambling barriers": "מחסומים להימורים",
@@ -5866,5 +5865,8 @@
   "5 min": "5 דק'",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "המפגש הזה מתחיל בעוד פחות מ-24 שעות. אחרי שהוא יאושר, לא יינתן החזר כספי במקרה של ביטול.",
   "This time has passed": "המועד הזה כבר עבר",
-  "Decline the request. If your client paid, they get a full refund.": "יש לדחות את הבקשה. אם כבר בוצע תשלום, יינתן החזר מלא."
+  "Decline the request. If your client paid, they get a full refund.": "יש לדחות את הבקשה. אם כבר בוצע תשלום, יינתן החזר מלא.",
+  "Choose a day": "בחרו יום",
+  "In a longer block, they can ask for any hour that fits a session.": "בפרק זמן ארוך יותר, אפשר לבקש כל שעה שמפגש נכנס בה.",
+  "Keep the change going": "לשמור על השינוי"
 }

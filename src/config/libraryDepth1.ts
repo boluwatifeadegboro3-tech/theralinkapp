@@ -397,7 +397,7 @@ Using a calming tool when you are already shut down can make you feel more dista
       },
     ],
     extraReferences: [
-      'Siegel, D. J. (1999). The Developing Mind: How Relationships and the Brain Interact to Shape Who We Are. Guilford Press.',
+      'Siegel, D. J. (1999). The Developing Mind: Toward a Neurobiology of Interpersonal Experience. Guilford Press.',
     ],
   },
 

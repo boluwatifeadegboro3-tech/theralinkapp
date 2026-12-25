@@ -5300,7 +5300,6 @@
   "Adjustments I need": "Penyesuaian yang saya perlukan",
   "Looking back with new eyes": "Imbas kembali dengan pandangan baharu",
   "Difficult": "Sukar",
-  "Staying on track plan": "Pelan kekal di landasan",
   "Loneliness": "Kesunyian",
   "My early warning signs": "Tanda amaran awal saya",
   "Gambling barriers": "Penghalang perjudian",
@@ -5866,5 +5865,8 @@
   "5 min": "5 min",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Sesi ini bermula dalam masa kurang daripada 24 jam. Selepas diterima, wang anda tidak akan dikembalikan jika anda membatalkannya.",
   "This time has passed": "Masa ini telah berlalu",
-  "Decline the request. If your client paid, they get a full refund.": "Tolak permintaan ini. Jika klien anda sudah membayar, wangnya akan dikembalikan sepenuhnya."
+  "Decline the request. If your client paid, they get a full refund.": "Tolak permintaan ini. Jika klien anda sudah membayar, wangnya akan dikembalikan sepenuhnya.",
+  "Choose a day": "Pilih hari",
+  "In a longer block, they can ask for any hour that fits a session.": "Dalam tempoh yang lebih panjang, mereka boleh meminta mana-mana jam yang muat untuk satu sesi.",
+  "Keep the change going": "Teruskan perubahan"
 }

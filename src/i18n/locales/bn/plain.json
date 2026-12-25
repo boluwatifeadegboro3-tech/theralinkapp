@@ -1610,7 +1610,6 @@
   "Adjustments I need": "আমার যে সুবিধাগুলো দরকার",
   "Looking back with new eyes": "নতুন চোখে ফিরে দেখা",
   "Difficult": "কঠিন",
-  "Staying on track plan": "সঠিক পথে থাকার পরিকল্পনা",
   "Loneliness": "একাকীত্ব",
   "My early warning signs": "আমার আগাম সতর্ক সংকেত",
   "Gambling barriers": "জুয়ার পথে বাধা",
@@ -5866,5 +5865,8 @@
   "5 min": "5 মিনিট",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "এই সেশন ২৪ ঘণ্টার কম সময়ের মধ্যে শুরু হবে। এটি গৃহীত হওয়ার পর বাতিল করলে আপনি টাকা ফেরত পাবেন না।",
   "This time has passed": "এই সময়টি পেরিয়ে গেছে",
-  "Decline the request. If your client paid, they get a full refund.": "অনুরোধটি প্রত্যাখ্যান করুন। আপনার ক্লায়েন্ট টাকা দিয়ে থাকলে পুরো টাকা ফেরত পাবেন।"
+  "Decline the request. If your client paid, they get a full refund.": "অনুরোধটি প্রত্যাখ্যান করুন। আপনার ক্লায়েন্ট টাকা দিয়ে থাকলে পুরো টাকা ফেরত পাবেন।",
+  "Choose a day": "একটি দিন বেছে নিন",
+  "In a longer block, they can ask for any hour that fits a session.": "দীর্ঘ সময়ের ক্ষেত্রে, একটি সেশন ধরে এমন যেকোনো ঘণ্টা তারা চাইতে পারেন।",
+  "Keep the change going": "পরিবর্তন ধরে রাখুন"
 }

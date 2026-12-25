@@ -2609,7 +2609,6 @@
   "Adjustments I need": "Gyare-gyaren da nake buƙata",
   "Looking back with new eyes": "Waiwaye da sabon ido",
   "Difficult": "Mai Wahala",
-  "Staying on track plan": "Shirin zama a kan hanya",
   "Loneliness": "Kaɗaici",
   "My early warning signs": "Alamun gargaɗina na farko",
   "Gambling barriers": "Shingen hana caca",
@@ -5866,5 +5865,8 @@
   "5 min": "minti 5",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Wannan zaman zai fara cikin ƙasa da awa 24. Da zarar an karɓe shi, ba za a mayar maka da kuɗi ba idan ka soke.",
   "This time has passed": "Wannan lokacin ya wuce",
-  "Decline the request. If your client paid, they get a full refund.": "Ƙi buƙatar. Idan abokin hulɗarka ya biya, za a mayar masa da duka kuɗinsa."
+  "Decline the request. If your client paid, they get a full refund.": "Ƙi buƙatar. Idan abokin hulɗarka ya biya, za a mayar masa da duka kuɗinsa.",
+  "Choose a day": "Zaɓi rana",
+  "In a longer block, they can ask for any hour that fits a session.": "A lokaci mai tsawo, za su iya neman kowace sa'a da zama ɗaya zai iya shiga.",
+  "Keep the change going": "Ci gaba da canjin"
 }

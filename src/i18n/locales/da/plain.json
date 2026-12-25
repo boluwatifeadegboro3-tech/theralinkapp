@@ -1610,7 +1610,6 @@
   "Adjustments I need": "Tilpasninger, jeg har brug for",
   "Looking back with new eyes": "Se tilbage med nye øjne",
   "Difficult": "Svært",
-  "Staying on track plan": "Plan for at holde kursen",
   "Loneliness": "Ensomhed",
   "My early warning signs": "Mine tidlige advarselstegn",
   "Gambling barriers": "Barrierer mod spil",
@@ -5866,5 +5865,8 @@
   "5 min": "5 min",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Denne session starter om mindre end 24 timer. Når den er accepteret, får du ikke pengene tilbage, hvis du aflyser.",
   "This time has passed": "Dette tidspunkt er passeret",
-  "Decline the request. If your client paid, they get a full refund.": "Afvis anmodningen. Hvis din klient har betalt, får de alle pengene tilbage."
+  "Decline the request. If your client paid, they get a full refund.": "Afvis anmodningen. Hvis din klient har betalt, får de alle pengene tilbage.",
+  "Choose a day": "Vælg en dag",
+  "In a longer block, they can ask for any hour that fits a session.": "I et længere tidsrum kan de bede om enhver time, hvor der er plads til en session.",
+  "Keep the change going": "Hold fast i forandringen"
 }

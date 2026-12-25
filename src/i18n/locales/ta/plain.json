@@ -5300,7 +5300,6 @@
   "Adjustments I need": "எனக்குத் தேவையான மாற்றங்கள்",
   "Looking back with new eyes": "புதிய பார்வையுடன் திரும்பிப் பார்த்தல்",
   "Difficult": "கடினமாக இருந்தது",
-  "Staying on track plan": "சரியான பாதையில் இருக்கும் திட்டம்",
   "Loneliness": "தனிமை",
   "My early warning signs": "என் ஆரம்ப எச்சரிக்கை அறிகுறிகள்",
   "Gambling barriers": "சூதாட்டத் தடைகள்",
@@ -5866,5 +5865,8 @@
   "5 min": "5 நிமி",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "இந்த அமர்வு 24 மணி நேரத்திற்குள் தொடங்குகிறது. ஏற்கப்பட்ட பிறகு ரத்து செய்தால், பணம் திரும்பக் கிடைக்காது.",
   "This time has passed": "இந்த நேரம் கடந்துவிட்டது",
-  "Decline the request. If your client paid, they get a full refund.": "கோரிக்கையை நிராகரிக்கவும். உங்கள் வாடிக்கையாளர் பணம் செலுத்தியிருந்தால், முழுத் தொகையும் திரும்பக் கிடைக்கும்."
+  "Decline the request. If your client paid, they get a full refund.": "கோரிக்கையை நிராகரிக்கவும். உங்கள் வாடிக்கையாளர் பணம் செலுத்தியிருந்தால், முழுத் தொகையும் திரும்பக் கிடைக்கும்.",
+  "Choose a day": "ஒரு நாளைத் தேர்ந்தெடுக்கவும்",
+  "In a longer block, they can ask for any hour that fits a session.": "நீண்ட நேர இடைவெளியில், ஒரு அமர்வு பொருந்தும் எந்த மணிநேரத்தையும் அவர்கள் கேட்கலாம்.",
+  "Keep the change going": "மாற்றத்தைத் தொடருங்கள்"
 }

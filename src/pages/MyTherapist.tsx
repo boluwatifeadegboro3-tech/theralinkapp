@@ -13,7 +13,7 @@ import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import therapistPhoto from '@/assets/home-valley.webp';
 import { AddToCalendarMenu } from '@/components/communication/AddToCalendarMenu';
 import { formatDistanceToNow } from 'date-fns';
-import { MessageCircle, BookOpen, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft, CreditCard, RotateCcw, HeartHandshake } from 'lucide-react';
+import { MessageCircle, BookOpen, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft, CreditCard, RotateCcw, HeartHandshake } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 
 import { Button } from '@/components/ui/button';
@@ -27,7 +27,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { nextOpenTimes, tooSoonToRefund } from '@/lib/openTimes';
+import { nextOpenTimes, openDays, tooSoonToRefund } from '@/lib/openTimes';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { useClientUnreadMessageCount } from '@/hooks/useClientUnreadMessageCount';
@@ -123,6 +123,7 @@ export default function MyTherapist() {
   const [takenTimes, setTakenTimes] = useState<Array<{ starts_at: string; ends_at: string }>>([]);
   const [requestNote, setRequestNote] = useState('');
   const [submittingRequest, setSubmittingRequest] = useState(false);
+  const [pickedDay, setPickedDay] = useState<string | null>(null);
   const [pendingRequests, setPendingRequests] = useState<Array<{ id: string; proposed_time: string; client_note: string | null; status: string }>>([]);
   const [cancellingRequestId, setCancellingRequestId] = useState<string | null>(null);
   // Notifications and emails about exercises open straight on that section.
@@ -704,7 +705,8 @@ export default function MyTherapist() {
 
   const upcomingSessions = sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date());
   const pastSessions = sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date());
-  const openTimes = nextOpenTimes(availabilitySlots, connection.therapistTimezone, { isTaken: isSlotTaken });
+  const days = openDays(nextOpenTimes(availabilitySlots, connection.therapistTimezone, { isTaken: isSlotTaken }));
+  const openDay = days.find((d) => d.key === pickedDay) ?? days[0];
 
   return (
     <div className="min-h-screen bg-background">
@@ -999,29 +1001,42 @@ export default function MyTherapist() {
                   <div className="flex items-center justify-center py-6">
                     <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
                   </div>
-                ) : openTimes.length === 0 ? (
+                ) : !openDay ? (
                   <p className="px-1 py-2 text-sm text-muted-foreground">{t('myTherapist.noTimesShort', 'No open times yet. Message {{name}} to find one.', { name: connection.therapistName })}</p>
                 ) : (
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {openTimes.map(({ slot, start }) => {
-                      return (
-                      <button
-                        key={`${slot.id}-${start.getTime()}`}
-                        onClick={() => handleRequestSession(start)}
-                        aria-label={`${t('myTherapist.request')} ${isToday(start) ? say('Today') : format(start, 'EEEE d MMMM')} ${format(start, 'HH:mm')}`}
-                        className="flex items-center justify-between rounded-xl border border-border p-3 text-left transition-colors hover:border-forest/50 hover:bg-forest/5 group"
-                      >
-                        <div>
-                          <p className="whitespace-nowrap text-sm font-semibold text-foreground">{isToday(start) ? say('Today') : format(start, 'EEE d MMM')}</p>
-                          <p className="text-xs text-muted-foreground">{format(start, 'HH:mm')}</p>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                          <Plus className="h-3.5 w-3.5" />
-                          {t('myTherapist.request')}
-                        </div>
-                      </button>
-                      );
-                    })}
+                  <div className="space-y-4">
+                    <div role="group" aria-label={say('Choose a day')} className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none]">
+                      {days.map((d) => {
+                        const first = d.times[0].start;
+                        const picked = d.key === openDay.key;
+                        return (
+                          <button
+                            key={d.key}
+                            type="button"
+                            aria-pressed={picked}
+                            onClick={() => setPickedDay(d.key)}
+                            className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                              picked ? 'border-forest bg-forest text-forest-foreground' : 'border-border text-foreground hover:border-forest/50'
+                            }`}
+                          >
+                            {isToday(first) ? say('Today') : format(first, 'EEE d MMM')}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                      {openDay.times.map(({ start }) => (
+                        <button
+                          key={start.getTime()}
+                          type="button"
+                          onClick={() => handleRequestSession(start)}
+                          aria-label={`${t('myTherapist.request')} ${isToday(start) ? say('Today') : format(start, 'EEEE d MMMM')} ${format(start, 'HH:mm')}`}
+                          className="min-h-12 rounded-xl border border-border text-[15px] font-semibold text-foreground transition-colors hover:border-forest/50 hover:bg-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {format(start, 'HH:mm')}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
               </CardContent>

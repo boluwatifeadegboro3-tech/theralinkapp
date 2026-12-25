@@ -5300,7 +5300,6 @@
   "Adjustments I need": "Les aménagements dont j'ai besoin",
   "Looking back with new eyes": "Revoir le passé autrement",
   "Difficult": "Difficile",
-  "Staying on track plan": "Plan pour garder le cap",
   "Loneliness": "Solitude",
   "My early warning signs": "Mes signes d'alerte précoces",
   "Gambling barriers": "Barrières contre le jeu",
@@ -5866,5 +5865,8 @@
   "5 min": "5 min",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Cette séance commence dans moins de 24 heures. Une fois acceptée, elle ne sera pas remboursée si tu l'annules.",
   "This time has passed": "Cette heure est passée",
-  "Decline the request. If your client paid, they get a full refund.": "Refuse la demande. Si la séance a été payée, elle sera remboursée en totalité."
+  "Decline the request. If your client paid, they get a full refund.": "Refuse la demande. Si la séance a été payée, elle sera remboursée en totalité.",
+  "Choose a day": "Choisissez un jour",
+  "In a longer block, they can ask for any hour that fits a session.": "Sur une plage plus longue, ils peuvent demander toute heure où une séance tient.",
+  "Keep the change going": "Faire durer le changement"
 }

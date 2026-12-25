@@ -5300,7 +5300,6 @@
   "Adjustments I need": "Anpassungen, die ich brauche",
   "Looking back with new eyes": "Mit neuen Augen zurückblicken",
   "Difficult": "Schwierig",
-  "Staying on track plan": "Plan, um auf Kurs zu bleiben",
   "Loneliness": "Einsamkeit",
   "My early warning signs": "Meine Frühwarnzeichen",
   "Gambling barriers": "Hürden gegen Glücksspiel",
@@ -5866,5 +5865,8 @@
   "5 min": "5 Min.",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Diese Sitzung beginnt in weniger als 24 Stunden. Sobald sie angenommen ist, bekommst du bei einer Absage kein Geld zurück.",
   "This time has passed": "Dieser Termin ist vorbei",
-  "Decline the request. If your client paid, they get a full refund.": "Lehne die Anfrage ab. Falls bereits bezahlt wurde, wird der volle Betrag erstattet."
+  "Decline the request. If your client paid, they get a full refund.": "Lehne die Anfrage ab. Falls bereits bezahlt wurde, wird der volle Betrag erstattet.",
+  "Choose a day": "Tag auswählen",
+  "In a longer block, they can ask for any hour that fits a session.": "In einem längeren Zeitraum können sie jede Stunde anfragen, in die eine Sitzung passt.",
+  "Keep the change going": "Die Veränderung beibehalten"
 }

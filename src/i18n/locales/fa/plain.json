@@ -5300,7 +5300,6 @@
   "Adjustments I need": "سازگاری‌هایی که لازم دارم",
   "Looking back with new eyes": "نگاه به گذشته با چشمانی تازه",
   "Difficult": "دشوار",
-  "Staying on track plan": "برنامه ماندن در مسیر",
   "Loneliness": "تنهایی",
   "My early warning signs": "نشانه‌های هشدار اولیهٔ من",
   "Gambling barriers": "سدهایی در برابر قمار",
@@ -5866,5 +5865,8 @@
   "5 min": "5 دقیقه",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "این جلسه کمتر از ۲۴ ساعت دیگر شروع می‌شود. پس از پذیرفته شدن، اگر آن را لغو کنید پولتان بازگردانده نمی‌شود.",
   "This time has passed": "این زمان گذشته است",
-  "Decline the request. If your client paid, they get a full refund.": "درخواست را رد کنید. اگر مراجع شما پرداخت کرده باشد، کل مبلغ به او بازگردانده می‌شود."
+  "Decline the request. If your client paid, they get a full refund.": "درخواست را رد کنید. اگر مراجع شما پرداخت کرده باشد، کل مبلغ به او بازگردانده می‌شود.",
+  "Choose a day": "یک روز انتخاب کنید",
+  "In a longer block, they can ask for any hour that fits a session.": "در بازه‌های طولانی‌تر، می‌توانند هر ساعتی را که یک جلسه در آن جا می‌شود درخواست کنند.",
+  "Keep the change going": "تغییر را ادامه دهید"
 }

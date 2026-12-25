@@ -1610,7 +1610,6 @@
   "Adjustments I need": "Mga adjustment na kailangan ko",
   "Looking back with new eyes": "Pagbalik-tanaw nang may bagong mata",
   "Difficult": "Mahirap",
-  "Staying on track plan": "Plano para manatili sa tamang landas",
   "Loneliness": "Pag-iisa",
   "My early warning signs": "Ang mga maagang babala ko",
   "Gambling barriers": "Mga harang sa pagsusugal",
@@ -5866,5 +5865,8 @@
   "5 min": "5 min",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Magsisimula ang session na ito sa loob ng wala pang 24 na oras. Kapag tinanggap na ito, wala kang refund kung magkakansela ka.",
   "This time has passed": "Lumipas na ang oras na ito",
-  "Decline the request. If your client paid, they get a full refund.": "Tanggihan ang kahilingan. Kung nagbayad ang kliyente mo, buo ang refund na matatanggap niya."
+  "Decline the request. If your client paid, they get a full refund.": "Tanggihan ang kahilingan. Kung nagbayad ang kliyente mo, buo ang refund na matatanggap niya.",
+  "Choose a day": "Pumili ng araw",
+  "In a longer block, they can ask for any hour that fits a session.": "Sa mas mahabang oras, puwede silang humiling ng anumang oras na kasya ang isang session.",
+  "Keep the change going": "Ipagpatuloy ang pagbabago"
 }

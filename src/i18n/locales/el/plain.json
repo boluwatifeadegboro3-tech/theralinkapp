@@ -3664,7 +3664,6 @@
   "Adjustments I need": "Προσαρμογές που χρειάζομαι",
   "Looking back with new eyes": "Ματιά πίσω με νέα μάτια",
   "Difficult": "Δύσκολο",
-  "Staying on track plan": "Σχέδιο για να μείνω σε καλό δρόμο",
   "Loneliness": "Μοναξιά",
   "My early warning signs": "Τα πρώιμα προειδοποιητικά μου σημάδια",
   "Gambling barriers": "Εμπόδια στον τζόγο",
@@ -5866,5 +5865,8 @@
   "5 min": "5 λεπτά",
   "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Αυτή η συνεδρία ξεκινά σε λιγότερο από 24 ώρες. Αφού γίνει δεκτή, δεν θα πάρεις πίσω τα χρήματά σου αν ακυρώσεις.",
   "This time has passed": "Αυτή η ώρα έχει περάσει",
-  "Decline the request. If your client paid, they get a full refund.": "Απόρριψε το αίτημα. Αν ο πελάτης σου έχει πληρώσει, θα πάρει πίσω όλο το ποσό."
+  "Decline the request. If your client paid, they get a full refund.": "Απόρριψε το αίτημα. Αν ο πελάτης σου έχει πληρώσει, θα πάρει πίσω όλο το ποσό.",
+  "Choose a day": "Επιλέξτε ημέρα",
+  "In a longer block, they can ask for any hour that fits a session.": "Σε μεγαλύτερο διάστημα, μπορούν να ζητήσουν όποια ώρα χωράει μια συνεδρία.",
+  "Keep the change going": "Διατηρήστε την αλλαγή"
 }
