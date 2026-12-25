@@ -31,3 +31,11 @@ export interface DailyPlan {
   weeks: { title: string; intro: string }[];
   days: DailyPlanDay[];
 }
+
+/** One day as [title, idea, morning, action, evening], so long plans stay readable. */
+export type DayRow = [string, string, string, string, string];
+
+/** Builds a plan from compact day rows. */
+export function makePlan(p: Omit<DailyPlan, 'days'> & { days: DayRow[] }): DailyPlan {
+  return { ...p, days: p.days.map(([title, idea, morning, action, evening]) => ({ title, idea, morning, action, evening })) };
+}
