@@ -31,30 +31,25 @@ export function CircleMemberships({ userId }: CircleMembershipsProps) {
   const { toast } = useToast();
 
   const fetchCircles = async () => {
-    const { data, error } = await supabase
-      .from('circle_members')
-      .select(`
-        status,
-        circles (
-          id,
-          title,
-          topic,
-          schedule_text
-        )
-      `)
-      .eq('user_id', userId)
-      .in('status', ['active', 'waitlist']);
+    // Circle details come from get_discoverable_circles(), which leaves out
+    // who moderates a circle; members cannot read the circles table itself.
+    const [{ data, error }, { data: circleRows, error: circleError }] = await Promise.all([
+      supabase
+        .from('circle_members')
+        .select('status, circle_id')
+        .eq('user_id', userId)
+        .in('status', ['active', 'waitlist']),
+      supabase.rpc('get_discoverable_circles'),
+    ]);
 
-    if (!error && data) {
-      const formatted = data
-        .filter(item => item.circles)
-        .map(item => ({
-          id: item.circles!.id,
-          title: item.circles!.title,
-          topic: item.circles!.topic,
-          schedule_text: item.circles!.schedule_text,
-          status: item.status as 'active' | 'waitlist'
-        }));
+    if (!error && !circleError && data) {
+      const byId = new Map((circleRows ?? []).map((c) => [c.id, c]));
+      const formatted = data.flatMap((item) => {
+        const circle = byId.get(item.circle_id);
+        return circle
+          ? [{ id: circle.id, title: circle.title, topic: circle.topic, schedule_text: circle.schedule_text, status: item.status as 'active' | 'waitlist' }]
+          : [];
+      });
       setCircles(formatted);
     }
     setLoading(false);

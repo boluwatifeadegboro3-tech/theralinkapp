@@ -57,7 +57,7 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
     setLoading(true);
     try {
       // Remove from organization_members
-      // (DB trigger automatically clears profiles.organization_id)
+      // (DB triggers clear profiles.organization_id and free the seat)
       const { error } = await supabase
         .from('organization_members')
         .delete()
@@ -65,19 +65,7 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
 
       if (error) throw error;
 
-      // Decrement used_seats on the license
-      const { data: currentLicense } = await supabase
-        .from('organization_licenses')
-        .select('id, used_seats')
-        .eq('organization_id', organizationId)
-        .maybeSingle();
-
-      if (currentLicense && currentLicense.used_seats > 0) {
-        await supabase
-          .from('organization_licenses')
-          .update({ used_seats: currentLicense.used_seats - 1 })
-          .eq('id', currentLicense.id);
-      }
+      // The seat is freed by the database when the member row is removed.
 
       toast({
         title: t('orgMemberList.memberRemovedTitle'),

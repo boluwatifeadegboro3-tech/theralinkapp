@@ -12,6 +12,15 @@ const corsHeaders = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
+// The only currencies this function will look up: a caller cannot make it
+// fetch anything else.
+const CURRENCIES = new Set(("AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD " +
+  "CAD CDF CHF CLP CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD " +
+  "HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD " +
+  "MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG " +
+  "QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP STN SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS " +
+  "UAH UGX USD UYU UZS VES VND VUV WST XAF XCD XOF XPF YER ZAR ZMW ZWL").split(" "));
+
 const TTL_MS = 12 * 60 * 60 * 1000;
 const cache = new Map<string, { at: number; rates: Record<string, number> }>();
 
@@ -24,7 +33,7 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => null);
     const base = typeof body?.base === "string" ? body.base.toUpperCase() : "";
     const to = typeof body?.to === "string" ? body.to.toUpperCase() : "";
-    if (!/^[A-Z]{3}$/.test(base) || !/^[A-Z]{3}$/.test(to)) return json({ error: "invalid_currency" }, 400);
+    if (!CURRENCIES.has(base) || !CURRENCIES.has(to)) return json({ error: "invalid_currency" }, 400);
     if (base === to) return json({ rate: 1 });
 
     let hit = cache.get(base);

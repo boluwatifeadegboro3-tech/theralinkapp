@@ -28,6 +28,12 @@ Deno.serve(async (req) => {
     .select("role").eq("user_id", feed.therapist_user_id).eq("role", "therapist").maybeSingle();
   if (!role) return notFound();
 
+  // A suspended or banned therapist's link stops working until access returns.
+  const { data: standing, error: standingError } = await admin.from("profiles")
+    .select("is_banned, suspended_until").eq("id", feed.therapist_user_id).maybeSingle();
+  if (standingError) return new Response("Temporarily unavailable", { status: 503 });
+  if (standing?.is_banned || (standing?.suspended_until && new Date(standing.suspended_until) > new Date())) return notFound();
+
   const { data: links, error: linkError } = await admin.from("therapist_clients")
     .select("id").eq("therapist_user_id", feed.therapist_user_id)
     // Only current clients: once a connection ends, its appointments leave the feed.

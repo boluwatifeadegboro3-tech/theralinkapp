@@ -189,7 +189,7 @@ export function CrisisCopingPlan() {
             ))}
             <div className="flex gap-2">
               <Input placeholder={t('crisisCopingPlan.namePlaceholder')} value={contactName} onChange={e => setContactName(e.target.value)} className="text-sm" />
-              <Input type="tel" placeholder={t('crisisCopingPlan.phonePlaceholder')} value={contactPhone} onChange={e => setContactPhone(e.target.value)} className="text-sm" />
+              <Input type="tel" maxLength={40} placeholder={t('crisisCopingPlan.phonePlaceholder')} value={contactPhone} onChange={e => setContactPhone(e.target.value)} className="text-sm" />
               <Button
                 size="sm"
                 variant="ghost"
@@ -215,7 +215,7 @@ export function CrisisCopingPlan() {
             ))}
             <div className="flex gap-2">
               <Input placeholder={t('crisisCopingPlan.serviceNamePlaceholder')} value={proName} onChange={e => setProName(e.target.value)} className="text-sm" />
-              <Input type="tel" placeholder={t('crisisCopingPlan.phonePlaceholder')} value={proPhone} onChange={e => setProPhone(e.target.value)} className="text-sm" />
+              <Input type="tel" maxLength={40} placeholder={t('crisisCopingPlan.phonePlaceholder')} value={proPhone} onChange={e => setProPhone(e.target.value)} className="text-sm" />
               <Button
                 size="sm"
                 variant="ghost"
