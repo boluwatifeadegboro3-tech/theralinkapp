@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "கடந்த வாரத்தின் மனச்சோர்வு, பதற்றம் மற்றும் மன அழுத்தம்.",
   "Covers depression, anxiety and stress together.": "மனச்சோர்வு, பதற்றம், மன அழுத்தம் ஆகியவற்றை ஒன்றாகப் பார்க்கிறது.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "கீழே உள்ள ஆய்வுகள் இந்த முறைகள் மற்றும் வினாத்தாள்களைப் பற்றியவை. Theralink இன்னும் எந்த மருத்துவ ஆய்விலும் சோதிக்கப்படவில்லை."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "கீழே உள்ள ஆய்வுகள் இந்த முறைகள் மற்றும் வினாத்தாள்களைப் பற்றியவை. Theralink இன்னும் எந்த மருத்துவ ஆய்விலும் சோதிக்கப்படவில்லை.",
+  "What are you going through?": "நீங்கள் எதைக் கடந்து கொண்டிருக்கிறீர்கள்?",
+  "Pick a topic.": "ஒரு தலைப்பைத் தேர்வுசெய்யுங்கள்.",
+  "See all {{number}} topics": "எல்லா தலைப்புகளும் ({{number}})",
+  "Understand it": "புரிந்துகொள்ளுங்கள்",
+  "Short reads. A few minutes each.": "சிறு வாசிப்புகள். ஒவ்வொன்றும் சில நிமிடங்கள்.",
+  "Work on it": "இதில் வேலை செய்யுங்கள்",
+  "Courses. One short lesson a day, step by step.": "பாடநெறிகள். தினமும் ஒரு சிறு பாடம், படிப்படியாக.",
+  "Try something now": "இப்போது ஒன்றை முயலுங்கள்",
+  "Exercises for this topic.": "இந்தத் தலைப்புக்கான பயிற்சிகள்.",
+  "All {{number}} reads": "எல்லா வாசிப்புகளும் ({{number}})",
+  "All courses": "எல்லா பாடநெறிகளும்",
+  "{{number}} days": "நாட்கள்: {{number}}"
 }

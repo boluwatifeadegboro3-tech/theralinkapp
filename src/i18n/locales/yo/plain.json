@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "Ìrẹ̀wẹ̀sì ọkàn, àníyàn àti másùnmáwo ní ọ̀sẹ̀ tó kọjá.",
   "Covers depression, anxiety and stress together.": "Ó ń wo ìrẹ̀wẹ̀sì ọkàn, àníyàn àti másùnmáwo pọ̀.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Ìwádìí tó wà nísàlẹ̀ jẹ́ nípa àwọn ọ̀nà àti ìbéèrè wọ̀nyí. A kò tíì dán Theralink fúnra rẹ̀ wò nínú ìwádìí ìṣègùn."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Ìwádìí tó wà nísàlẹ̀ jẹ́ nípa àwọn ọ̀nà àti ìbéèrè wọ̀nyí. A kò tíì dán Theralink fúnra rẹ̀ wò nínú ìwádìí ìṣègùn.",
+  "What are you going through?": "Kí ni ò ń là kọjá?",
+  "Pick a topic.": "Yan àkòrí kan.",
+  "See all {{number}} topics": "Gbogbo àkòrí ({{number}})",
+  "Understand it": "Lóye rẹ̀",
+  "Short reads. A few minutes each.": "Àwọn àkọsílẹ̀ kúkúrú. Ìṣẹ́jú díẹ̀ ọ̀kọ̀ọ̀kan.",
+  "Work on it": "Ṣiṣẹ́ lórí rẹ̀",
+  "Courses. One short lesson a day, step by step.": "Àwọn ẹ̀kọ́. Ẹ̀kọ́ kúkúrú kan lójoojúmọ́, ní ìgbésẹ̀ ìgbésẹ̀.",
+  "Try something now": "Gbìyànjú nǹkan báyìí",
+  "Exercises for this topic.": "Àwọn ìdánrawò fún àkòrí yìí.",
+  "All {{number}} reads": "Gbogbo àkọsílẹ̀ ({{number}})",
+  "All courses": "Gbogbo ẹ̀kọ́",
+  "{{number}} days": "Ọjọ́: {{number}}"
 }

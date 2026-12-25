@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "דיכאון, חרדה ומתח בשבוע האחרון.",
   "Covers depression, anxiety and stress together.": "בודק דיכאון, חרדה ומתח יחד.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "המחקרים שלמטה עוסקים בשיטות ובשאלונים האלה. Theralink עצמו עדיין לא נבדק במחקר קליני."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "המחקרים שלמטה עוסקים בשיטות ובשאלונים האלה. Theralink עצמו עדיין לא נבדק במחקר קליני.",
+  "What are you going through?": "מה עובר עליך?",
+  "Pick a topic.": "בחרו נושא.",
+  "See all {{number}} topics": "כל הנושאים ({{number}})",
+  "Understand it": "להבין",
+  "Short reads. A few minutes each.": "קריאות קצרות. כמה דקות כל אחת.",
+  "Work on it": "לעבוד על זה",
+  "Courses. One short lesson a day, step by step.": "קורסים. שיעור קצר אחד ביום, צעד אחר צעד.",
+  "Try something now": "נסו משהו עכשיו",
+  "Exercises for this topic.": "תרגילים לנושא הזה.",
+  "All {{number}} reads": "כל הקריאות ({{number}})",
+  "All courses": "כל הקורסים",
+  "{{number}} days": "ימים: {{number}}"
 }

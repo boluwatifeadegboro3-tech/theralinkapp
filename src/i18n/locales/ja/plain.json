@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "この1週間の抑うつ、不安、ストレス。",
   "Covers depression, anxiety and stress together.": "抑うつ、不安、ストレスをまとめて確認できます。",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "以下の研究は、これらの方法と質問票に関するものです。Theralink自体は、まだ臨床研究で検証されていません。"
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "以下の研究は、これらの方法と質問票に関するものです。Theralink自体は、まだ臨床研究で検証されていません。",
+  "What are you going through?": "いま、どんなことで悩んでいますか？",
+  "Pick a topic.": "トピックを選んでください。",
+  "See all {{number}} topics": "すべてのトピック（{{number}}）",
+  "Understand it": "理解する",
+  "Short reads. A few minutes each.": "短い読み物。それぞれ数分で読めます。",
+  "Work on it": "取り組む",
+  "Courses. One short lesson a day, step by step.": "コース。1日1回の短いレッスンで、一歩ずつ。",
+  "Try something now": "今すぐ試す",
+  "Exercises for this topic.": "このトピックのエクササイズ。",
+  "All {{number}} reads": "すべての読み物（{{number}}）",
+  "All courses": "すべてのコース",
+  "{{number}} days": "{{number}}日間"
 }

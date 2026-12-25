@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "过去一周的抑郁、焦虑和压力。",
   "Covers depression, anxiety and stress together.": "同时涵盖抑郁、焦虑和压力。",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "以下研究针对的是这些方法和问卷。Theralink 本身尚未经过临床研究检验。"
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "以下研究针对的是这些方法和问卷。Theralink 本身尚未经过临床研究检验。",
+  "What are you going through?": "你正在经历什么？",
+  "Pick a topic.": "选择一个主题。",
+  "See all {{number}} topics": "查看全部主题（{{number}}）",
+  "Understand it": "了解它",
+  "Short reads. A few minutes each.": "短文。每篇几分钟。",
+  "Work on it": "着手改善",
+  "Courses. One short lesson a day, step by step.": "课程。每天一节短课，循序渐进。",
+  "Try something now": "现在试试",
+  "Exercises for this topic.": "适合这个主题的练习。",
+  "All {{number}} reads": "全部短文（{{number}}）",
+  "All courses": "全部课程",
+  "{{number}} days": "{{number}} 天"
 }

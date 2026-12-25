@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "Депресія, тривога та стрес за останній тиждень.",
   "Covers depression, anxiety and stress together.": "Охоплює депресію, тривогу та стрес разом.",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Дослідження нижче стосуються цих методів та опитувальників. Сам Theralink ще не перевіряли в клінічному дослідженні."
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Дослідження нижче стосуються цих методів та опитувальників. Сам Theralink ще не перевіряли в клінічному дослідженні.",
+  "What are you going through?": "Що ви зараз переживаєте?",
+  "Pick a topic.": "Оберіть тему.",
+  "See all {{number}} topics": "Усі теми ({{number}})",
+  "Understand it": "Зрозуміти",
+  "Short reads. A few minutes each.": "Короткі тексти. По кілька хвилин.",
+  "Work on it": "Працювати над цим",
+  "Courses. One short lesson a day, step by step.": "Курси. Один короткий урок на день, крок за кроком.",
+  "Try something now": "Спробуйте зараз",
+  "Exercises for this topic.": "Вправи з цієї теми.",
+  "All {{number}} reads": "Усі тексти ({{number}})",
+  "All courses": "Усі курси",
+  "{{number}} days": "Днів: {{number}}"
 }

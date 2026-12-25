@@ -5786,5 +5786,17 @@
   "DASS-21": "DASS-21",
   "Depression, anxiety and stress over the past week.": "ภาวะซึมเศร้า ความวิตกกังวล และความเครียดในสัปดาห์ที่ผ่านมา",
   "Covers depression, anxiety and stress together.": "ครอบคลุมภาวะซึมเศร้า ความวิตกกังวล และความเครียดพร้อมกัน",
-  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "งานวิจัยด้านล่างเป็นเรื่องของวิธีการและแบบสอบถามเหล่านี้ ตัว Theralink เองยังไม่ได้รับการทดสอบในการศึกษาทางคลินิก"
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "งานวิจัยด้านล่างเป็นเรื่องของวิธีการและแบบสอบถามเหล่านี้ ตัว Theralink เองยังไม่ได้รับการทดสอบในการศึกษาทางคลินิก",
+  "What are you going through?": "คุณกำลังเผชิญกับอะไรอยู่?",
+  "Pick a topic.": "เลือกหัวข้อ",
+  "See all {{number}} topics": "ดูทุกหัวข้อ ({{number}})",
+  "Understand it": "ทำความเข้าใจ",
+  "Short reads. A few minutes each.": "บทความสั้น อ่านไม่กี่นาที",
+  "Work on it": "ลงมือแก้ไข",
+  "Courses. One short lesson a day, step by step.": "คอร์ส บทเรียนสั้นวันละบท ทีละขั้น",
+  "Try something now": "ลองทำตอนนี้",
+  "Exercises for this topic.": "แบบฝึกหัดสำหรับหัวข้อนี้",
+  "All {{number}} reads": "บทความทั้งหมด ({{number}})",
+  "All courses": "คอร์สทั้งหมด",
+  "{{number}} days": "{{number}} วัน"
 }

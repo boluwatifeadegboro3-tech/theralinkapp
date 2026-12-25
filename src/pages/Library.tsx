@@ -6,9 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
 import { useReading } from '@/hooks/useReading';
 import { ReadingNotice } from '@/components/library/ReadingNotice';
-import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, ChevronDown, Clock, MessageCircle } from 'lucide-react';
+import { ArrowRight, Bookmark, BookmarkCheck, ChevronDown, Clock, MessageCircle } from 'lucide-react';
 import type { LibraryGuideCategory } from '@/config/libraryGuides';
-import { TopicPicker } from '@/components/layout/TopicPicker';
 import { READ_NEXT_STEPS } from '@/config/readNextSteps';
 import { readExtras, TOOL_SECTION } from '@/config/readExercises';
 import { LIBRARY_LIST, PHRASE_LIST, SUBTOPICS, TOPIC_LIST, WELLBEING_AREAS, type GuideListing } from '@/config/libraryLists';
@@ -142,7 +141,7 @@ interface AreaRead { id: string; title: string; detail: string; minutes?: number
  * "See everything" in one area: a short line, filter chips, then one simple
  * list. The first eight show; the rest are one tap away.
  */
-function AreaReads({ title, groups, onBack, urgent }: { title: string; groups: { heading: string; items: AreaRead[] }[]; onBack: () => void; urgent?: boolean }) {
+function AreaReads({ title, groups, urgent }: { title: string; groups: { heading: string; items: AreaRead[] }[]; urgent?: boolean }) {
   const say = useSay();
   const [filter, setFilter] = useState<string>('all');
   const [showAll, setShowAll] = useState(false);
@@ -152,10 +151,7 @@ function AreaReads({ title, groups, onBack, urgent }: { title: string; groups: {
   const shown = showAll ? list : list.slice(0, 8);
   return (
     <div>
-      <button type="button" onClick={onBack} className="-ml-1 inline-flex min-h-11 items-center gap-1 text-[14px] text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /> {say('All topics')}
-      </button>
-      <h2 className="mt-2 font-display text-[26px] leading-tight text-foreground">{title}</h2>
+      <h2 className="font-display text-[26px] leading-tight text-foreground">{title}</h2>
       <p className="mt-1.5 text-[14.5px] text-muted-foreground">{say('{{number}} reads. Not sure where to begin? Start with the first one.', { number: all.length })}</p>
       {groups.length > 1 && (
         <div role="group" aria-label={say('Filter reads')} className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
@@ -181,7 +177,7 @@ function AreaReads({ title, groups, onBack, urgent }: { title: string; groups: {
                   {r.title}
                   {r.saved && <BookmarkCheck className="h-3.5 w-3.5 shrink-0 text-primary" aria-label={say('Saved')} />}
                 </span>
-                {r.detail && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted-foreground">{r.detail}</span>}
+                {r.detail && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{r.detail}</span>}
               </span>
               {r.minutes ? <span className="shrink-0 pt-0.5 text-[12px] text-muted-foreground">{say('{{minutes}} min', { minutes: r.minutes })}</span> : null}
             </Link>
@@ -197,15 +193,6 @@ function AreaReads({ title, groups, onBack, urgent }: { title: string; groups: {
     </div>
   );
 }
-
-/** Plain names for the Daily practice groups a read can lead to. */
-const PRACTICE_LABEL: Record<string, string> = {
-  breathing: 'Breathing practices',
-  body: 'Calming the body',
-  thoughts: 'Working with thoughts',
-  feelings: 'Feelings and habits',
-  people: 'People and connection',
-};
 
 const STOP = new Set('about after again also because before being between could does doing every feel feeling feels from have having help helps into just know like living makes many more most much never often only other over really same should some still such than that their them then there these they thing things this those through very what when where which while with without would your yours yourself'.split(' '));
 const stems = (text: string) => new Set((text.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !STOP.has(w)).map((w) => w.slice(0, 6)));
@@ -233,6 +220,85 @@ function closelyRelatedReads(g: GuideListing, all: GuideListing[]): GuideListing
   return out.slice(0, 3);
 }
 
+
+type LibArea = (typeof WELLBEING_AREAS)[number];
+/** Every Library topic, in the order of its themes. */
+const LIB_AREAS: LibArea[] = LIBRARY_THEMES.flatMap((th) => th.areas).map((id) => WELLBEING_AREAS.find((a) => a.id === id)).filter((a): a is LibArea => !!a);
+/** The nine topics shown first on the Library home. */
+const HOME_AREAS = ['anxiety-fear', 'low-mood', 'sleep-rest', 'stress-overwhelm', 'grief-loss', 'relationships-love', 'thought-patterns', 'self-worth', 'trauma-recovery'];
+
+/** Round photo tiles, three to a row. Each opens that topic's own page. */
+function TopicCircles({ areas, label }: { areas: LibArea[]; label: string }) {
+  const say = useSay();
+  return (
+    <ul aria-label={label} className="mt-4 grid grid-cols-3 gap-x-2.5 gap-y-5 sm:grid-cols-4">
+      {areas.map((a) => (
+        <li key={a.id}>
+          <Link to={`/library?area=${a.id}`} className="group flex flex-col items-center gap-2 rounded-2xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <span className="block h-[76px] w-[76px] overflow-hidden rounded-full border-2 border-card shadow-[0_1px_4px_rgba(0,0,0,0.14)] transition-transform group-hover:scale-[1.03] motion-reduce:transform-none">
+              <img src={areaPhoto(a.id)} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            </span>
+            <span className="text-[12.5px] font-semibold leading-tight text-foreground">{say(AREA_SHORT[a.id] ?? a.title)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A numbered step heading on a topic page: 1 Understand it, 2 Work on it, 3 Try something now. */
+function TopicStep({ n, id, title, sub }: { n: number; id: string; title: string; sub: string }) {
+  return (
+    <div className="flex items-start gap-3">
+      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest text-[13px] font-semibold text-background" aria-hidden="true">{n}</span>
+      <div>
+        <h3 id={id} className="font-display text-[21px] leading-tight text-foreground">{title}</h3>
+        <p className="mt-0.5 text-[13.5px] text-muted-foreground">{sub}</p>
+      </div>
+    </div>
+  );
+}
+
+/** A course as a small card: photo on the left, length, name and what it helps with. */
+function CourseCard({ course, days }: { course: { id: string; name: string; description: string | null; photo: string }; days?: number }) {
+  const say = useSay();
+  const { read } = useReading();
+  return (
+    <Link to={`/tracks?trackId=${course.id}`} className="flex overflow-hidden rounded-[22px] border border-card-border bg-card transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <span className="relative w-[104px] shrink-0"><img src={course.photo} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /></span>
+      <span className="min-w-0 flex-1 p-4">
+        {days ? <span className="inline-block rounded-full bg-sage-pale px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.08em] text-forest">{say('{{number}} days', { number: days })}</span> : null}
+        <span className="mt-1.5 block font-display text-[17px] leading-tight text-foreground">{read(course.name)}</span>
+        {course.description && <span className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-muted-foreground">{read(course.description)}</span>}
+      </span>
+    </Link>
+  );
+}
+
+/**
+ * What a topic page offers: its reads, the courses those reads lead to (most
+ * often first), and the exercises they suggest. Built from the same links the
+ * reads use, so a topic never offers something unrelated.
+ */
+function topicPlan<T extends { id: string; name: string; description: string | null }>(area: LibArea, tracks: T[]) {
+  const guides = guidesInCategory(area.category).filter((g) => !g.id.startsWith('wellbeing-'));
+  const reads = guides.length
+    ? guides.map((g) => ({ title: g.title, detail: g.summary, minutes: g.minutes, to: `/library/${g.id}` }))
+    : area.topics.map((topicTitle, index) => {
+        const r = TOPIC_LIST.find((g) => g.id.startsWith(`wellbeing-${area.id}-`) && g.title === topicTitle);
+        return { title: topicTitle, detail: r?.summary ?? '', minutes: r?.minutes, to: `/library/${r?.id ?? `wellbeing-${area.id}?topic=${index}`}` };
+      });
+  const courseCount = new Map<string, number>();
+  const exerciseCount = new Map<string, number>();
+  for (const g of guides.length ? guides : [{ id: area.id }]) {
+    const extras = readExtras(g.id, area.category);
+    courseCount.set(extras.course, (courseCount.get(extras.course) ?? 0) + 1);
+    for (const id of extras.exercises) exerciseCount.set(id, (exerciseCount.get(id) ?? 0) + 1);
+  }
+  const ranked = (m: Map<string, number>) => [...m.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  const courses = ranked(courseCount).map((name) => tracks.find((tr) => tr.name === name)).filter((tr): tr is T => !!tr).slice(0, 3);
+  return { reads, total: reads.length + area.topics.length * (guides.length ? 1 : 0), courses, exercises: ranked(exerciseCount).slice(0, 4) };
+}
 
 /**
  * /library — On-demand reading. Describe what you are looking for and the
@@ -311,11 +377,15 @@ export default function Library() {
     if (topic && hasText) document.getElementById(`topic-${topic}`)?.scrollIntoView({ block: 'start' });
   }, [guide?.id, topic, hasText, params]);
   const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
-  const [section, setSection] = useState<'reads' | 'programmes'>(() => (new URLSearchParams(window.location.search).get('section') === 'programmes' ? 'programmes' : 'reads'));
-  const [activeCategory, setActiveCategory] = useState<LibraryGuideCategory | null>(null);
   const activeArea = WELLBEING_AREAS.find(area => area.id === params.get('area'));
+  const showAllReads = params.get('all') === '1';
+  // Each Library screen has its own address, so choosing a topic opens a new
+  // page and Back returns to where you were.
+  const view: 'home' | 'topics' | 'courses' | 'area' = activeArea ? 'area'
+    : params.get('topics') === 'all' ? 'topics'
+    : params.get('courses') === 'all' || params.get('section') === 'programmes' ? 'courses'
+    : 'home';
   const [readSearch, setReadSearch] = useState('');
-  const [pickedArea, setPickedArea] = useState<string | null>(null);
   const [lessonCounts, setLessonCounts] = useState<Record<string, number>>({});
   const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
 
@@ -406,7 +476,7 @@ export default function Library() {
     ...tracks.filter((tr) => !featuredIds.has(tr.id)).map((tr, i) => ({ ...tr, photo: EXTRA_PHOTOS[i % EXTRA_PHOTOS.length] })),
   ].sort((a, b) => Number(/4-week/i.test(b.name)) - Number(/4-week/i.test(a.name)));
 
-  const selectedCategory = activeArea?.category ?? activeCategory;
+  const selectedCategory = activeArea?.category ?? null;
   const visibleGuides = selectedCategory ? guidesInCategory(selectedCategory).filter(item => !item.id.startsWith('wellbeing-')) : [];
   const subtopics = selectedCategory ? SUBTOPICS[selectedCategory] : undefined;
   const guideGroups: { heading?: string; guides: GuideListing[] }[] = selectedCategory
@@ -448,7 +518,7 @@ export default function Library() {
   const spokenInEnglish = spokenParts.length === 0 || !isReady(spokenParts);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-background pb-[var(--bottom-nav-height)] md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
       {!guide && <header className="bg-background">
         <PageContainer as="div" size={guide ? 'article' : 'narrow'} insetFromShell className="h-14 flex items-center gap-3">
@@ -564,8 +634,6 @@ export default function Library() {
           const toolTitle = (id: string) => LIBRARY_EXERCISES[id]?.title ?? t(`tools:allToolsHub.sections.${TOOL_SECTION[id]}.tools.${id}.title`, { defaultValue: id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) });
           const tryItems: CircleLinkItem[] = [
             ...extras.exercises.map((id) => ({ to: `/toolkit?tool=${id}&returnTo=${back}`, label: read(toolTitle(id)), sub: t('libraryPage.nextExercise', 'Exercise'), image: sectionPhoto(next.section) })),
-            { to: `/toolkit?view=skills&group=${next.practice}&returnTo=${back}`, label: say(PRACTICE_LABEL[next.practice]), sub: t('libraryPage.nextPractice', 'Daily practice'), image: areaPhoto(guide.category) ?? cosyPhoto },
-            { to: `/toolkit?view=sounds&returnTo=${back}`, label: say('Calming sounds'), sub: say('Sound'), image: riverPhoto },
             ...(course ? [{ to: `/tracks?trackId=${course.id}`, label: read(course.name), sub: t('libraryPage.nextCourse', 'Course'), image: cosyPhoto }] : []),
           ];
           const related = closelyRelatedReads(guide, ALL_READS);
@@ -615,165 +683,168 @@ export default function Library() {
       </>
       ) : (
       <PageContainer as="main" size="narrow" insetFromShell className="flex-1 pt-2 pb-10 space-y-9 md:space-y-10">
-        <PhotoHeader
+        {view === 'home' && <PhotoHeader
           image={LIBRARY_HERO}
           title={t('libraryPage.heading')}
           subtitle={t('libraryPage.subtitlePlain', 'Short reads and courses.')}
-        />
-        <div className="grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist" aria-label={say('Library sections')}>
-          {([['reads','Short reads'],['programmes','Courses']] as const).map(([id,label]) => (
-            <button key={id} type="button" role="tab" aria-selected={section===id} onClick={() => setSection(id)}
-              className={cn('rounded-full px-3 py-2 text-sm font-medium transition-all duration-200', section===id ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
-              {say(label)}
-            </button>
-          ))}
-        </div>
-        {section === 'programmes' && (<>
-        {allProgrammes.length > 0 && (
-          <ul className="grid gap-5" aria-label={t('libraryPage.programsTitle')}>
-            {allProgrammes.map((tr) => (
-              <li key={tr.id}>
-                <Link
-                  to={`/tracks?trackId=${tr.id}`}
-                  className="group block overflow-hidden rounded-3xl border border-card-border/70 bg-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transform-none"
-                >
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <img src={tr.photo} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none" />
-                  </div>
-                  <div className="flex items-end justify-between gap-3 p-5">
-                    <div className="min-w-0">
-                      {lessonCounts[tr.id] ? (
-                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                          {/4-week/i.test(tr.name) ? say('4 weeks · {{number}} days · Course', { number: lessonCounts[tr.id] }) : say('{{number}} days · Course', { number: lessonCounts[tr.id] })}
-                        </p>
-                      ) : null}
-                      <p className="font-display text-[22px] leading-tight text-foreground">{read(tr.name)}</p>
-                      {tr.description && <p className="mt-2 text-sm leading-6 text-muted-foreground">{read(tr.description)}</p>}
-                      <p className="mt-3 text-sm font-medium text-primary">{say('See the course')}</p>
-                    </div>
-                    <ArrowRight className="h-5 w-5 shrink-0 text-foreground/70 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-
-
-        <Link
-          to="/sprint"
-          className="group block overflow-hidden rounded-3xl border border-card-border/70 bg-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transform-none"
-        >
-          <div className="aspect-[16/10] overflow-hidden">
-            <img src={momentImageForPath('/moments/starting-again')} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none" />
+        />}
+        {view === 'home' && (<>
+        <Input type="search" aria-label={say('Search Library reads')} placeholder={say('Search topics and reads')} value={readSearch} onChange={event => setReadSearch(event.target.value)} />
+        {readSearch.trim() ? (
+          <section className="space-y-3">
+            <h2 className="font-display text-xl" aria-live="polite">{!allText && !allTextFailed && searchResults.length === 0 ? t('libraryPage.searching', 'Searching…') : say('{{number}} matching reads', { number: searchResults.length })}</h2>
+            {searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${item.id}`)}><span>{read(item.title)}<span className="mt-1 block text-xs text-muted-foreground">{say('{{minutes}} min', { minutes: item.minutes })}</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}
+            {!english && <Link to={`/search?q=${encodeURIComponent(readSearch.trim())}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline">{say('Search by meaning, in your own language')}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+          </section>
+        ) : (<>
+        <section aria-labelledby="library-topics">
+          <h2 id="library-topics" className="font-display text-[22px] text-foreground">{say('What are you going through?')}</h2>
+          <p className="mt-1 text-[14px] text-muted-foreground">{say('Pick a topic.')}</p>
+          <TopicCircles areas={HOME_AREAS.map((id) => LIB_AREAS.find((a) => a.id === id)).filter((a): a is LibArea => !!a)} label={say('What are you going through?')} />
+          <Link to="/library?topics=all" className="mt-5 block w-full rounded-full border border-card-border bg-card py-3.5 text-center text-[15px] font-semibold text-forest transition-colors hover:bg-muted/40">
+            {say('See all {{number}} topics', { number: LIB_AREAS.length })}
+          </Link>
+        </section>
+        <section aria-labelledby="start-here-heading">
+          <h2 id="start-here-heading" className="font-display text-xl text-foreground">{picks.length ? t('libraryPage.pickedTitle', 'Picked for you') : t('libraryPage.startHere', 'Start here')}</h2>
+          <div className="mt-3">
+            <CircleLinks
+              label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')}
+              items={(() => {
+                const list = [
+                  ...picks,
+                  ...START_HERE_GUIDES.map((id) => LIBRARY_LIST.find((g) => g.id === id))
+                    .filter((g): g is GuideListing => !!g && !picks.some((p) => p.guide.id === g.id))
+                    .map((guide) => ({ guide, reason: '', momentPath: undefined as string | undefined })),
+                ].slice(0, 6);
+                const photos = circlePhotos(list.map((x) => x.guide.id));
+                return list.map(({ guide: g, reason, momentPath }, i) => ({
+                  to: `/library/${g.id}`,
+                  label: read(g.title),
+                  sub: reason || t('libraryPage.minShort', { count: g.minutes, defaultValue: '{{count}} min' }),
+                  image: (momentPath && momentImageForPath(momentPath)) || GUIDE_PHOTOS[g.id] || photos[i],
+                }));
+              })()}
+            />
           </div>
-          <div className="p-5">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">{t('libraryPage.firstWeekKicker', { defaultValue: '7 days · Optional' })}</p>
-            <p className="font-display text-[22px] leading-tight text-foreground">{t('libraryPage.weekCourseTitle', { defaultValue: 'A week to get unstuck' })}</p>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{t('libraryPage.weekCourseDescription', { defaultValue: 'One question and one practical step a day, for seven days. Go at your own pace.' })}</p>
-            <p className="mt-3 text-sm font-medium text-primary">{say('See the course')}</p>
-          </div>
+        </section>
+        <Link to="/library?courses=all" className="group flex items-center gap-4 overflow-hidden rounded-[22px] border border-card-border bg-card transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <img src={hillsPhoto} alt="" aria-hidden="true" loading="lazy" className="h-24 w-24 shrink-0 object-cover" />
+          <span className="min-w-0 flex-1 py-3">
+            <span className="block font-display text-[19px] leading-tight text-foreground">{say('All courses')}</span>
+            <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">{say('Courses. One short lesson a day, step by step.')}</span>
+          </span>
+          <ArrowRight className="mr-4 h-5 w-5 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
         </Link>
         </>)}
+        </>)}
 
-        {section === 'reads' && (<div id="library-reads" className="space-y-9 scroll-mt-20">
-        <section>
-          <Input type="search" aria-label={say('Search Library reads')} placeholder={say('Search topics and reads')} value={readSearch} onChange={event => setReadSearch(event.target.value)} className="mb-5" />
-          {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl" aria-live="polite">{!allText && !allTextFailed && searchResults.length === 0 ? t('libraryPage.searching', 'Searching…') : say('{{number}} matching reads', { number: searchResults.length })}</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${item.id}`)}><span>{read(item.title)}<span className="mt-1 block text-xs text-muted-foreground">{say('{{minutes}} min', { minutes: item.minutes })}</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{!english && <Link to={`/search?q=${encodeURIComponent(readSearch.trim())}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline">{say('Search by meaning, in your own language')}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}</div> : <>
-
-          {!selectedCategory ? (
-            <div className="space-y-9">
-              <section aria-labelledby="start-here-heading">
-                <h2 id="start-here-heading" className="font-display text-xl text-foreground">{picks.length ? t('libraryPage.pickedTitle', 'Picked for you') : t('libraryPage.startHere', 'Start here')}</h2>
-                <div className="mt-3">
-                  <CircleLinks
-                    label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')}
-                    items={(() => {
-                      const list = [
-                        ...picks,
-                        ...START_HERE_GUIDES.map((id) => LIBRARY_LIST.find((g) => g.id === id))
-                          .filter((g): g is GuideListing => !!g && !picks.some((p) => p.guide.id === g.id))
-                          .map((guide) => ({ guide, reason: '', momentPath: undefined as string | undefined })),
-                      ].slice(0, 6);
-                      const photos = circlePhotos(list.map((x) => x.guide.id));
-                      return list.map(({ guide: g, reason, momentPath }, i) => ({
-                        to: `/library/${g.id}`,
-                        label: read(g.title),
-                        sub: reason || t('libraryPage.minShort', { count: g.minutes, defaultValue: '{{count}} min' }),
-                        image: (momentPath && momentImageForPath(momentPath)) || GUIDE_PHOTOS[g.id] || photos[i],
-                      }));
-                    })()}
-                  />
-                </div>
+        {view === 'topics' && (
+          <div className="space-y-8">
+            <h2 className="font-display text-[26px] leading-tight text-foreground">{say('What are you going through?')}</h2>
+            {LIBRARY_THEMES.map((theme) => (
+              <section key={theme.title} aria-labelledby={themeHeadingId(theme.title)}>
+                <h3 id={themeHeadingId(theme.title)} className="text-[12px] font-bold uppercase tracking-[0.12em] text-sage">{say(theme.title)}</h3>
+                <TopicCircles areas={theme.areas.map((id) => LIB_AREAS.find((a) => a.id === id)).filter((a): a is LibArea => !!a)} label={say(theme.title)} />
               </section>
-              {(() => {
-                const areas = LIBRARY_THEMES.flatMap((th) => th.areas).map((id) => WELLBEING_AREAS.find((a) => a.id === id)).filter((a): a is (typeof WELLBEING_AREAS)[number] => !!a);
-                const area = areas.find((a) => a.id === pickedArea) ?? areas[0];
-                if (!area) return null;
-                const reads = guidesInCategory(area.category).filter((g) => !g.id.startsWith('wellbeing-'));
-                const rows = reads.length
-                  ? reads.slice(0, 5).map((g) => ({ id: g.id, title: g.title, detail: g.summary, minutes: g.minutes, to: `/library/${g.id}` }))
-                  : area.topics.slice(0, 5).map((topicTitle, index) => {
-                      const read = TOPIC_LIST.find((g) => g.id.startsWith(`wellbeing-${area.id}-`) && g.title === topicTitle);
-                      return { id: topicTitle, title: topicTitle, detail: '', minutes: read?.minutes, to: `/library/${read?.id ?? `wellbeing-${area.id}?topic=${index}`}` };
-                    });
-                return (
-                  <section aria-labelledby="library-topics">
-                    <h2 id="library-topics" className="mb-3 font-display text-xl text-foreground">{t('libraryPage.pickTopic', 'Pick a topic')}</h2>
-                    <TopicPicker
-                      label={t('libraryPage.pickTopic', 'Pick a topic')}
-                      items={areas.map((a) => ({ id: a.id, label: say(AREA_SHORT[a.id] ?? a.title), image: areaPhoto(a.id) }))}
-                      selected={area.id}
-                      onSelect={setPickedArea}
-                    />
-                    <div className="mt-4 overflow-hidden rounded-[24px] border border-card-border bg-card">
-                      <div className="px-5 pb-2 pt-5">
-                        <h3 className="font-display text-[21px] leading-tight text-foreground">{say(area.title)}</h3>
-                      </div>
-                      <p className="mx-5 my-3 rounded-[14px] bg-sage-pale/70 px-4 py-3 text-[13.5px] leading-relaxed text-forest">
-                        <span className="mb-0.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{t('libraryPage.whereToStart', 'Where to start')}</span>
-                        {t('libraryPage.whereToStartBody', 'Read one, then try what it suggests at the end. Each read takes a few minutes.')}
-                      </p>
-                      <ul>
-                        {rows.map((r) => (
-                          <li key={r.id} className="border-t border-border/50">
-                            <Link to={r.to} className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
-                              <span className="min-w-0 flex-1">
-                                <span className="block text-[15px] font-semibold leading-snug text-foreground">{read(r.title)}</span>
-                                {r.detail && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{read(r.detail)}</span>}
-                              </span>
-                              {r.minutes ? <span className="shrink-0 text-[12px] text-muted-foreground">{t('libraryPage.minShort', { count: r.minutes, defaultValue: '{{count}} min' })}</span> : null}
-                              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <button type="button" onClick={() => setParams({ area: area.id })} className="mt-3 w-full rounded-full border border-card-border bg-card py-3.5 text-[15px] font-semibold text-forest transition-colors hover:bg-muted/40">
-                      {t('libraryPage.seeAllArea', 'See everything in {{area}}', { area: say(AREA_SHORT[area.id] ?? area.title) })}
-                    </button>
-                  </section>
-                );
-              })()}
+            ))}
+          </div>
+        )}
+
+        {view === 'courses' && (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-display text-[26px] leading-tight text-foreground">{say('All courses')}</h2>
+              <p className="mt-1.5 text-[14.5px] text-muted-foreground">{say('Courses. One short lesson a day, step by step.')}</p>
             </div>
-          ) : (
-            <AreaReads
-              key={selectedCategory}
-              title={activeArea ? say(activeArea.title) : t(`libraryPage.categories.${selectedCategory}`)}
-              onBack={() => { setActiveCategory(null); setParams({}); }}
-              groups={[
-                ...(activeArea ? [{ heading: say('Key topics'), items: activeArea.topics.map((topicTitle, index) => {
-                  const r = TOPIC_LIST.find((g) => g.id.startsWith(`wellbeing-${activeArea.id}-`) && g.title === topicTitle);
-                  return { id: `t-${index}`, title: read(topicTitle), detail: r ? read(r.summary) : '', minutes: r?.minutes, to: `/library/${r?.id ?? `wellbeing-${activeArea.id}?topic=${index}`}` };
-                }) }] : []),
-                ...guideGroups.map((grp) => ({ heading: grp.heading ?? say('Reads'), items: grp.guides.map((g) => ({ id: g.id, title: read(g.title), detail: read(g.summary), minutes: g.minutes, to: `/library/${g.id}`, saved: guideState.get(g.id)?.bookmarked })) })),
-              ]}
-              urgent={activeArea?.id === 'professional-help'}
-            />
-          )}
-          </>}
-        </section>
-        </div>)}
+            <section aria-labelledby="course-topics">
+              <h3 id="course-topics" className="font-display text-xl text-foreground">{say('Pick a topic.')}</h3>
+              <TopicCircles areas={HOME_AREAS.map((id) => LIB_AREAS.find((a) => a.id === id)).filter((a): a is LibArea => !!a)} label={say('Pick a topic.')} />
+            </section>
+            <ul className="space-y-3" aria-label={t('libraryPage.programsTitle')}>
+              {allProgrammes.map((tr) => <li key={tr.id}><CourseCard course={tr} days={lessonCounts[tr.id]} /></li>)}
+              <li>
+                <Link to="/sprint" className="flex overflow-hidden rounded-[22px] border border-card-border bg-card transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <span className="relative w-[104px] shrink-0"><img src={momentImageForPath('/moments/starting-again')} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /></span>
+                  <span className="min-w-0 flex-1 p-4">
+                    <span className="inline-block rounded-full bg-sage-pale px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.08em] text-forest">{say('{{number}} days', { number: 7 })}</span>
+                    <span className="mt-1.5 block font-display text-[17px] leading-tight text-foreground">{t('libraryPage.weekCourseTitle', { defaultValue: 'A week to get unstuck' })}</span>
+                    <span className="mt-1 block text-[12.5px] leading-snug text-muted-foreground">{t('libraryPage.weekCourseDescription', { defaultValue: 'One question and one practical step a day, for seven days. Go at your own pace.' })}</span>
+                  </span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+        )}
+
+        {view === 'area' && activeArea && (showAllReads ? (
+          <AreaReads
+            key={activeArea.id}
+            title={say(activeArea.title)}
+            groups={[
+              ...(activeArea.topics.length ? [{ heading: say('Key topics'), items: activeArea.topics.map((topicTitle, index) => {
+                const r = TOPIC_LIST.find((g) => g.id.startsWith(`wellbeing-${activeArea.id}-`) && g.title === topicTitle);
+                return { id: `t-${index}`, title: read(topicTitle), detail: r ? read(r.summary) : '', minutes: r?.minutes, to: `/library/${r?.id ?? `wellbeing-${activeArea.id}?topic=${index}`}` };
+              }) }] : []),
+              ...guideGroups.map((grp) => ({ heading: grp.heading ?? say('Reads'), items: grp.guides.map((g) => ({ id: g.id, title: read(g.title), detail: read(g.summary), minutes: g.minutes, to: `/library/${g.id}`, saved: guideState.get(g.id)?.bookmarked })) })),
+            ]}
+            urgent={activeArea.id === 'professional-help'}
+          />
+        ) : (() => {
+          const plan = topicPlan(activeArea, tracks);
+          const back = encodeURIComponent(`/library?area=${activeArea.id}`);
+          const exerciseItems: CircleLinkItem[] = plan.exercises.map((id) => ({ to: `/toolkit?tool=${id}&returnTo=${back}`, label: read(LIBRARY_EXERCISES[id]?.title ?? t(`tools:allToolsHub.sections.${TOOL_SECTION[id]}.tools.${id}.title`, { defaultValue: id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) })), sub: say('Exercise'), image: '' }));
+          const photos = circlePhotos(exerciseItems.map((i) => i.to));
+          exerciseItems.forEach((item, i) => { item.image = photos[i]; });
+          return (
+            <div>
+              <div className="on-photo relative h-40 overflow-hidden rounded-[24px]">
+                <img src={areaPhoto(activeArea.id)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+                <span className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" aria-hidden="true" />
+                <h2 className="absolute bottom-4 left-5 right-5 font-display text-[27px] leading-tight text-background">{say(activeArea.title)}</h2>
+              </div>
+              {plan.reads.length > 0 && (
+                <section aria-labelledby="topic-understand" className="mt-7">
+                  <TopicStep n={1} id="topic-understand" title={say('Understand it')} sub={say('Short reads. A few minutes each.')} />
+                  <ul className="mt-3 overflow-hidden rounded-[22px] border border-card-border bg-card">
+                    {plan.reads.slice(0, 4).map((r) => (
+                      <li key={r.to} className="border-t border-border/50 first:border-t-0">
+                        <Link to={r.to} className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[15px] font-semibold leading-snug text-foreground">{read(r.title)}</span>
+                            {r.detail && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{read(r.detail)}</span>}
+                          </span>
+                          {r.minutes ? <span className="shrink-0 text-[12px] text-muted-foreground">{say('{{minutes}} min', { minutes: r.minutes })}</span> : null}
+                          <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  {plan.total > 4 && (
+                    <Link to={`/library?area=${activeArea.id}&all=1`} className="mt-3 block w-full rounded-full border border-card-border bg-card py-3.5 text-center text-[15px] font-semibold text-forest transition-colors hover:bg-muted/40">
+                      {say('All {{number}} reads', { number: plan.total })}
+                    </Link>
+                  )}
+                </section>
+              )}
+              {plan.courses.length > 0 && (
+                <section aria-labelledby="topic-work" className="mt-9">
+                  <TopicStep n={2} id="topic-work" title={say('Work on it')} sub={say('Courses. One short lesson a day, step by step.')} />
+                  <ul className="mt-3 space-y-3">
+                    {plan.courses.map((tr, i) => <li key={tr.id}><CourseCard course={{ ...tr, photo: allProgrammes.find((p) => p.id === tr.id)?.photo ?? EXTRA_PHOTOS[i % EXTRA_PHOTOS.length] }} days={lessonCounts[tr.id]} /></li>)}
+                  </ul>
+                </section>
+              )}
+              {exerciseItems.length > 0 && (
+                <section aria-labelledby="topic-try" className="mt-9">
+                  <TopicStep n={plan.courses.length > 0 ? 3 : 2} id="topic-try" title={say('Try something now')} sub={say('Exercises for this topic.')} />
+                  <div className="mt-3"><CircleLinks items={exerciseItems} label={say('Try something now')} size="sm" /></div>
+                </section>
+              )}
+              {activeArea.id === 'professional-help' && <Link to="/get-help" className="mt-6 block font-medium text-destructive underline">{say('Get urgent human support')}</Link>}
+            </div>
+          );
+        })())}
 
         <p className="text-xs text-muted-foreground text-center pt-2">
           {t('libraryPage.footer')}
