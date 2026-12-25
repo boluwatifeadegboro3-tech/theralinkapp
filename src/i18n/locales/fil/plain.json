@@ -5863,5 +5863,8 @@
   "Then": "Pagkatapos",
   "Or": "O",
   "1 min": "1 min",
-  "5 min": "5 min"
+  "5 min": "5 min",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Magsisimula ang session na ito sa loob ng wala pang 24 na oras. Kapag tinanggap na ito, wala kang refund kung magkakansela ka.",
+  "This time has passed": "Lumipas na ang oras na ito",
+  "Decline the request. If your client paid, they get a full refund.": "Tanggihan ang kahilingan. Kung nagbayad ang kliyente mo, buo ang refund na matatanggap niya."
 }

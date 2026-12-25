@@ -5863,5 +5863,8 @@
   "Then": "Затем",
   "Or": "Или",
   "1 min": "1 мин",
-  "5 min": "5 мин"
+  "5 min": "5 мин",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "До начала этой сессии меньше 24 часов. Когда её примут, при отмене деньги не вернутся.",
+  "This time has passed": "Это время уже прошло",
+  "Decline the request. If your client paid, they get a full refund.": "Отклоните запрос. Если клиент заплатил, ему вернут всю сумму."
 }

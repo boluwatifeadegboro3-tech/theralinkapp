@@ -5863,5 +5863,8 @@
   "Then": "پھر",
   "Or": "یا",
   "1 min": "1 منٹ",
-  "5 min": "5 منٹ"
+  "5 min": "5 منٹ",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "یہ سیشن 24 گھنٹے سے کم وقت میں شروع ہوگا۔ قبول ہونے کے بعد منسوخ کرنے پر آپ کو رقم واپس نہیں ملے گی۔",
+  "This time has passed": "یہ وقت گزر چکا ہے",
+  "Decline the request. If your client paid, they get a full refund.": "درخواست مسترد کریں۔ اگر آپ کے کلائنٹ نے ادائیگی کی ہے تو انہیں پوری رقم واپس ملے گی۔"
 }

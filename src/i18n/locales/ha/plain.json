@@ -5863,5 +5863,8 @@
   "Then": "Sannan",
   "Or": "Ko",
   "1 min": "minti 1",
-  "5 min": "minti 5"
+  "5 min": "minti 5",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Wannan zaman zai fara cikin ƙasa da awa 24. Da zarar an karɓe shi, ba za a mayar maka da kuɗi ba idan ka soke.",
+  "This time has passed": "Wannan lokacin ya wuce",
+  "Decline the request. If your client paid, they get a full refund.": "Ƙi buƙatar. Idan abokin hulɗarka ya biya, za a mayar masa da duka kuɗinsa."
 }

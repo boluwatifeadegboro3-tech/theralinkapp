@@ -5863,5 +5863,8 @@
   "Then": "Emechaa",
   "Or": "Ma ọ bụ",
   "1 min": "nkeji 1",
-  "5 min": "nkeji 5"
+  "5 min": "nkeji 5",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Nnọkọ a ga-amalite n'ihe na-erughị awa 24. Ozugbo anabatara ya, a gaghị enyeghachi gị ego ma ị kagbuo ya.",
+  "This time has passed": "Oge a agafeela",
+  "Decline the request. If your client paid, they get a full refund.": "Jụ arịrịọ a. Ọ bụrụ na onye ahịa gị kwụrụ ụgwọ, a ga-enyeghachi ya ego ya niile."
 }

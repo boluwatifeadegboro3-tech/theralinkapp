@@ -5863,5 +5863,8 @@
   "Then": "Depois",
   "Or": "Ou",
   "1 min": "1 min",
-  "5 min": "5 min"
+  "5 min": "5 min",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Esta sessão começa em menos de 24 horas. Depois de aceite, não recebes reembolso se cancelares.",
+  "This time has passed": "Esta hora já passou",
+  "Decline the request. If your client paid, they get a full refund.": "Recusa o pedido. Se o teu cliente pagou, recebe o reembolso total."
 }

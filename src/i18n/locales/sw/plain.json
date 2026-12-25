@@ -5863,5 +5863,8 @@
   "Then": "Kisha",
   "Or": "Au",
   "1 min": "dakika 1",
-  "5 min": "dakika 5"
+  "5 min": "dakika 5",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Kipindi hiki kinaanza chini ya saa 24 zijazo. Kikishakubaliwa, hutarudishiwa pesa ukikighairi.",
+  "This time has passed": "Muda huu umepita",
+  "Decline the request. If your client paid, they get a full refund.": "Kataa ombi hili. Ikiwa mteja wako alilipa, atarudishiwa pesa zake zote."
 }

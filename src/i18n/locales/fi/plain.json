@@ -5863,5 +5863,8 @@
   "Then": "Sitten",
   "Or": "Tai",
   "1 min": "1 min",
-  "5 min": "5 min"
+  "5 min": "5 min",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Tämä istunto alkaa alle 24 tunnin kuluttua. Kun se on hyväksytty, et saa rahojasi takaisin, jos perut sen.",
+  "This time has passed": "Tämä aika on jo mennyt",
+  "Decline the request. If your client paid, they get a full refund.": "Hylkää pyyntö. Jos asiakkaasi on maksanut, hän saa koko summan takaisin."
 }

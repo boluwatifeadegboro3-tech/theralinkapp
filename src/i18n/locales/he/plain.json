@@ -5863,5 +5863,8 @@
   "Then": "אחר כך",
   "Or": "או",
   "1 min": "1 דק'",
-  "5 min": "5 דק'"
+  "5 min": "5 דק'",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "המפגש הזה מתחיל בעוד פחות מ-24 שעות. אחרי שהוא יאושר, לא יינתן החזר כספי במקרה של ביטול.",
+  "This time has passed": "המועד הזה כבר עבר",
+  "Decline the request. If your client paid, they get a full refund.": "יש לדחות את הבקשה. אם כבר בוצע תשלום, יינתן החזר מלא."
 }

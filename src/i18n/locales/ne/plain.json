@@ -5863,5 +5863,8 @@
   "Then": "त्यसपछि",
   "Or": "वा",
   "1 min": "1 मिनेट",
-  "5 min": "5 मिनेट"
+  "5 min": "5 मिनेट",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "यो सत्र २४ घण्टाभन्दा कम समयमा सुरु हुन्छ। स्वीकार भइसकेपछि रद्द गर्नुभयो भने पैसा फिर्ता हुँदैन।",
+  "This time has passed": "यो समय बितिसक्यो",
+  "Decline the request. If your client paid, they get a full refund.": "अनुरोध अस्वीकार गर्नुहोस्। तपाईंको क्लाइन्टले पैसा तिरेको भए पूरै रकम फिर्ता पाउनुहुन्छ।"
 }

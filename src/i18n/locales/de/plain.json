@@ -5863,5 +5863,8 @@
   "Then": "Danach",
   "Or": "Oder",
   "1 min": "1 Min.",
-  "5 min": "5 Min."
+  "5 min": "5 Min.",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Diese Sitzung beginnt in weniger als 24 Stunden. Sobald sie angenommen ist, bekommst du bei einer Absage kein Geld zurück.",
+  "This time has passed": "Dieser Termin ist vorbei",
+  "Decline the request. If your client paid, they get a full refund.": "Lehne die Anfrage ab. Falls bereits bezahlt wurde, wird der volle Betrag erstattet."
 }

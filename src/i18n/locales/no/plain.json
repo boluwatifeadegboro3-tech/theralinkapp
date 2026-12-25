@@ -5863,5 +5863,8 @@
   "Then": "Deretter",
   "Or": "Eller",
   "1 min": "1 min",
-  "5 min": "5 min"
+  "5 min": "5 min",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "Denne timen starter om mindre enn 24 timer. Når den er godtatt, får du ikke pengene tilbake hvis du avlyser.",
+  "This time has passed": "Dette tidspunktet har passert",
+  "Decline the request. If your client paid, they get a full refund.": "Avslå forespørselen. Hvis klienten din har betalt, får de alle pengene tilbake."
 }

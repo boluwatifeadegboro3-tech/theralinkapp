@@ -5863,5 +5863,8 @@
   "Then": "그다음",
   "Or": "또는",
   "1 min": "1분",
-  "5 min": "5분"
+  "5 min": "5분",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "이 세션은 24시간 이내에 시작돼요. 수락된 뒤에는 취소해도 환불되지 않아요.",
+  "This time has passed": "이미 지난 시간이에요",
+  "Decline the request. If your client paid, they get a full refund.": "요청을 거절해 주세요. 내담자가 결제했다면 전액 환불돼요."
 }

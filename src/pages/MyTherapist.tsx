@@ -27,7 +27,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { zonedWallTimeToUtc } from '@/lib/timezone';
+import { nextOpenTimes, tooSoonToRefund } from '@/lib/openTimes';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { useClientUnreadMessageCount } from '@/hooks/useClientUnreadMessageCount';
@@ -43,7 +43,7 @@ import { useApproxLocalPrice, RATES_CREDIT_URL } from '@/lib/localCurrency';
 import { AboutMyTherapist } from '@/components/client/AboutMyTherapist';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 
-import { addDays, startOfWeek } from 'date-fns';
+import { isToday } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
 import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
@@ -328,7 +328,7 @@ export default function MyTherapist() {
 
     // Both only need connData.therapist_user_id — run together rather than
     // one after another.
-    const [{ data: profile }, { data: display }] = await Promise.all([
+    const [{ data: profile }, { data: display }, { data: timeZone }] = await Promise.all([
       supabase
         .from('therapist_profiles_public')
         .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties')
@@ -341,6 +341,10 @@ export default function MyTherapist() {
       (supabase.rpc as any)('get_connected_therapist_display', {
         p_therapist_user_id: connData.therapist_user_id,
       }).maybeSingle(),
+      // Their weekly times are on their clock, so booking needs their time zone.
+      (supabase.rpc as any)('get_connected_therapist_time_zone', {
+        p_therapist_user_id: connData.therapist_user_id,
+      }),
     ]);
 
     // Names for the switcher — one lookup per connection, small list.
@@ -374,7 +378,7 @@ export default function MyTherapist() {
       therapistAvatar: display?.avatar_url || profile?.therapist_avatar_url || null,
       therapistBio: profile?.therapist_bio || null,
       therapistSpecialties: profile?.therapist_specialties || null,
-      therapistTimezone: (profile as any)?.timezone || null,
+      therapistTimezone: typeof timeZone === 'string' ? timeZone : null,
       connectedAt: connData.connected_at,
     });
 
@@ -513,40 +517,6 @@ export default function MyTherapist() {
     }
   };
 
-  // Build next-occurrence dates for available slots (next 2 weeks)
-  const getNextOccurrences = (): { slot: AvailabilitySlot; date: Date }[] => {
-    const results: { slot: AvailabilitySlot; date: Date }[] = [];
-    const today = new Date();
-    const weekStart = startOfWeek(today, { weekStartsOn: 0 });
-
-    for (let week = 0; week < 2; week++) {
-      for (const slot of availabilitySlots) {
-        const date = addDays(weekStart, slot.day_of_week + week * 7);
-        if (date >= today) {
-          results.push({ slot, date });
-        }
-      }
-    }
-    return results.sort((a, b) => a.date.getTime() - b.date.getTime()).slice(0, 8);
-  };
-
-  const slotStart = (slotDate: Date, slot: AvailabilitySlot): Date => {
-    // The slot's HH:mm is the THERAPIST's local wall-clock time, not the
-    // viewer's — interpreting it in the browser's own timezone silently
-    // shifted the booked instant whenever client and therapist differ.
-    const [hh, mm] = slot.start_time.split(':');
-    const hours = parseInt(hh, 10);
-    const minutes = parseInt(mm, 10);
-    const proposed = connection?.therapistTimezone
-      ? zonedWallTimeToUtc(slotDate, hours, minutes, connection.therapistTimezone)
-      : (() => {
-          const d = new Date(slotDate);
-          d.setHours(hours, minutes, 0, 0);
-          return d;
-        })();
-    return proposed;
-  };
-
   /** A time is unavailable once the therapist has a confirmed session overlapping it. */
   const isSlotTaken = (start: Date): boolean => {
     const from = start.getTime();
@@ -554,8 +524,8 @@ export default function MyTherapist() {
     return takenTimes.some((tt) => new Date(tt.starts_at).getTime() < to && new Date(tt.ends_at).getTime() > from);
   };
 
-  const handleRequestSession = (slotDate: Date, slot: AvailabilitySlot) => {
-    setSelectedSlotTime(slotStart(slotDate, slot).toISOString());
+  const handleRequestSession = (start: Date) => {
+    setSelectedSlotTime(start.toISOString());
     setRequestDialogOpen(true);
   };
 
@@ -734,7 +704,7 @@ export default function MyTherapist() {
 
   const upcomingSessions = sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date());
   const pastSessions = sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date());
-  const nextOccurrences = getNextOccurrences().filter(({ slot, date }) => !isSlotTaken(slotStart(date, slot)));
+  const openTimes = nextOpenTimes(availabilitySlots, connection.therapistTimezone, { isTaken: isSlotTaken });
 
   return (
     <div className="min-h-screen bg-background">
@@ -1029,21 +999,21 @@ export default function MyTherapist() {
                   <div className="flex items-center justify-center py-6">
                     <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
                   </div>
-                ) : nextOccurrences.length === 0 ? (
+                ) : openTimes.length === 0 ? (
                   <p className="px-1 py-2 text-sm text-muted-foreground">{t('myTherapist.noTimesShort', 'No open times yet. Message {{name}} to find one.', { name: connection.therapistName })}</p>
                 ) : (
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {nextOccurrences.map(({ slot, date }, idx) => {
+                    {openTimes.map(({ slot, start }) => {
                       return (
                       <button
-                        key={`${slot.id}-${idx}`}
-                        onClick={() => handleRequestSession(date, slot)}
-                        aria-label={`${t('myTherapist.request')} ${format(date, 'EEEE d MMMM')} ${slot.start_time.slice(0,5)}`}
+                        key={`${slot.id}-${start.getTime()}`}
+                        onClick={() => handleRequestSession(start)}
+                        aria-label={`${t('myTherapist.request')} ${isToday(start) ? say('Today') : format(start, 'EEEE d MMMM')} ${format(start, 'HH:mm')}`}
                         className="flex items-center justify-between rounded-xl border border-border p-3 text-left transition-colors hover:border-forest/50 hover:bg-forest/5 group"
                       >
                         <div>
-                          <p className="whitespace-nowrap text-sm font-semibold text-foreground">{format(date, 'EEE d MMM')}</p>
-                          <p className="text-xs text-muted-foreground">{slot.start_time.slice(0,5)}</p>
+                          <p className="whitespace-nowrap text-sm font-semibold text-foreground">{isToday(start) ? say('Today') : format(start, 'EEE d MMM')}</p>
+                          <p className="text-xs text-muted-foreground">{format(start, 'HH:mm')}</p>
                         </div>
                         <div className="flex items-center gap-1.5 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                           <Plus className="h-3.5 w-3.5" />
@@ -1235,13 +1205,19 @@ export default function MyTherapist() {
             <ul className="mt-4 space-y-2.5 rounded-[18px] border border-card-border bg-card px-4 py-3.5 text-[13.5px] text-foreground">
               <li className="flex items-start gap-2.5">
                 <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
-                {t('myTherapist.payFirst', 'You pay now and {{name}} gets your request.', { name: connection.therapistName })}
-                {approxFee && <span className="block text-muted-foreground">{t('myTherapist.payApprox', 'About {{approx}} in your currency. Your bank converts it, so {{name}} gets the full fee.', { approx: approxFee, name: connection.therapistName })} <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t('myTherapist.ratesCredit', 'Rates by ExchangeRate-API')}</a></span>}
+                <span>{t('myTherapist.payFirst', 'You pay now and {{name}} gets your request.', { name: connection.therapistName })}
+                {approxFee && <span className="block text-muted-foreground">{t('myTherapist.payApprox', 'About {{approx}} in your currency. Your bank converts it, so {{name}} gets the full fee.', { approx: approxFee, name: connection.therapistName })} <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t('myTherapist.ratesCredit', 'Rates by ExchangeRate-API')}</a></span>}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
                 {t('myTherapist.refundIfDeclined', "If {{name}} declines, you're refunded straight away. If a booked session is cancelled by {{name}}, or by you at least 24 hours before, you're refunded too.", { name: connection.therapistName })}
               </li>
+              {selectedSlotTime && tooSoonToRefund(new Date(selectedSlotTime)) && (
+                <li className="flex items-start gap-2.5">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+                  {say("This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.")}
+                </li>
+              )}
             </ul>
           ) : (
             <p className="mt-3 text-center text-[13px] text-muted-foreground">

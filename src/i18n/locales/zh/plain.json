@@ -5863,5 +5863,8 @@
   "Then": "然后",
   "Or": "或者",
   "1 min": "1分钟",
-  "5 min": "5分钟"
+  "5 min": "5分钟",
+  "This session starts in less than 24 hours. Once it is accepted, you won't get a refund if you cancel.": "本次咨询将在不到24小时内开始。被接受后，如果你取消，将不予退款。",
+  "This time has passed": "这个时间已经过去",
+  "Decline the request. If your client paid, they get a full refund.": "请拒绝该请求。如果来访者已付款，将获得全额退款。"
 }
