@@ -80,7 +80,9 @@
     "whereToStartBody": "Baca satu, lalu coba apa yang disarankan di bagian akhir. Setiap bacaan memerlukan beberapa menit.",
     "minShort": "{{count}} mnt",
     "seeAllArea": "Lihat semua di {{area}}",
-    "nextExercise": "Latihan"
+    "nextExercise": "Latihan",
+    "pickedSignupShort": "Untukmu",
+    "pickedMomentsShort": "Momenmu"
   },
   "list": {
     "recommended": "Direkomendasikan untuk Anda",

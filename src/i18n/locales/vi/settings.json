@@ -72,7 +72,7 @@
     "pronounsCustomPlaceholder": "Hoặc tự nhập",
     "preferNotToSay": "Không muốn tiết lộ",
     "languagePrefsLabel": "Tùy chọn về cách diễn đạt",
-    "languagePrefsHint": "Chọn tối đa 2 mục. Thera sẽ luôn tuân theo. Để trống nếu bạn không có yêu cầu gì.",
+    "languagePrefsHint": "Chọn tối đa 2. Thera dùng cả hai và dựa vào cách phù hợp với điều bạn đang nói.",
     "options": {
       "plain_language": {
         "label": "Ngôn ngữ đơn giản",
@@ -101,6 +101,10 @@
       "tough_love": {
         "label": "Tôi ổn với sự thẳng thắn nghiêm khắc",
         "hint": "Thera có thể thẳng thắn khi việc chỉ ra một mẫu hình sẽ hữu ích hơn là an ủi. Không bao giờ trong một cuộc trò chuyện liên quan đến an toàn."
+      },
+      "gentle": {
+        "label": "Hãy nhẹ nhàng với tôi",
+        "hint": "Ấm áp và kiên nhẫn, nhất là vào những ngày khó khăn."
       }
     },
     "saveFailedTitle": "Lưu không thành công"

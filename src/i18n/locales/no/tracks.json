@@ -80,7 +80,9 @@
     "whereToStartBody": "Les én, og prøv så det den foreslår til slutt. Hver tekst tar noen få minutter.",
     "minShort": "{{count}} min",
     "seeAllArea": "Se alt i {{area}}",
-    "nextExercise": "Øvelse"
+    "nextExercise": "Øvelse",
+    "pickedSignupShort": "For deg",
+    "pickedMomentsShort": "Dine øyeblikk"
   },
   "list": {
     "recommended": "Anbefalt for deg",

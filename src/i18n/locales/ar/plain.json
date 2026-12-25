@@ -5762,5 +5762,21 @@
   "Pain or illness": "ألم أو مرض",
   "How rested do you feel this morning, in a few words?": "إلى أي حد تشعر بالراحة هذا الصباح، في كلمات قليلة؟",
   "For example: groggy until about 10, then fine.": "مثال: مشوّش حتى العاشرة تقريبًا، ثم بخير.",
-  "Save last night": "احفظ الليلة الماضية"
+  "Save last night": "احفظ الليلة الماضية",
+  "Try this now": "جرّب هذا الآن",
+  "Calming sounds": "أصوات مهدّئة",
+  "Sound": "صوت",
+  "All topics": "كل المواضيع",
+  "{{number}} reads. Not sure where to begin? Start with the first one.": "عدد القراءات: {{number}}. لا تعرف من أين تبدأ؟ ابدأ بالأولى.",
+  "Filter reads": "تصفية القراءات",
+  "All": "الكل",
+  "Saved": "محفوظ",
+  "Show {{number}} more": "عرض المزيد: {{number}}",
+  "Key topics": "مواضيع أساسية",
+  "Reads": "قراءات",
+  "Breathing practices": "تمارين التنفس",
+  "Working with thoughts": "التعامل مع الأفكار",
+  "Feelings and habits": "المشاعر والعادات",
+  "People and connection": "الناس والتواصل",
+  "Now try this": "الآن جرّب هذا"
 }

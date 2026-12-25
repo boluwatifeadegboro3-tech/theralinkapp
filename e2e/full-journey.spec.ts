@@ -80,9 +80,10 @@ test.describe('Full connected journey', () => {
     await page.getByRole('button', { name: 'Save' }).click();
     await expect(page.getByRole('button', { name: 'Saved' })).toBeVisible();
 
-    // A second, independent read of the same write.
+    // A second, independent read of the same write: reopening shows it saved.
     await page.goto('/library');
-    await expect(page.getByText('Recently viewed')).toBeVisible({ timeout: 15000 });
+    await page.goto('/library/thinking-traps');
+    await expect(page.getByRole('button', { name: 'Saved' })).toBeVisible({ timeout: 15000 });
 
     // --- 5. Progress shows what was actually written ------------------
     await page.goto('/progress');

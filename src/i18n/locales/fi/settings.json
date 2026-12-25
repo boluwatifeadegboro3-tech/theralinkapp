@@ -159,7 +159,7 @@
     "pronounsCustomPlaceholder": "Tai kirjoita omasi",
     "preferNotToSay": "En halua kertoa",
     "languagePrefsLabel": "Kielimieltymykset",
-    "languagePrefsHint": "Valitse enintään 2. Thera noudattaa näitä aina. Jätä tyhjäksi, jos et halua tätä.",
+    "languagePrefsHint": "Valitse enintään 2. Thera käyttää molempia ja nojaa siihen, joka sopii siihen mitä sanot.",
     "options": {
       "plain_language": {
         "label": "Selkeä kieli",
@@ -188,6 +188,10 @@
       "tough_love": {
         "label": "Minulle sopii napakka ote",
         "hint": "Thera voi olla suorasukainen, kun kaavan esiin nostaminen auttaa enemmän kuin lohdutus. Ei koskaan turvallisuuskeskustelun aikana."
+      },
+      "gentle": {
+        "label": "Ole lempeä minulle",
+        "hint": "Lämmin ja kärsivällinen, varsinkin vaikeina päivinä."
       }
     },
     "saveFailedTitle": "Tallentaminen epäonnistui"

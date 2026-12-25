@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Oppure scrivi il tuo",
     "preferNotToSay": "Preferisco non dirlo",
     "languagePrefsLabel": "Preferenze linguistiche",
-    "languagePrefsHint": "Scegli fino a 2 opzioni. Thera le seguirà sempre. Lascia vuoto se non hai preferenze.",
+    "languagePrefsHint": "Scegline fino a 2. Thera le usa entrambe e si basa su quella più adatta a ciò che dici.",
     "options": {
       "plain_language": {
         "label": "Linguaggio semplice",
@@ -133,6 +133,10 @@
       "tough_love": {
         "label": "Va bene se sei duro quando serve",
         "hint": "Thera può essere diretta, anche brusca, quando serve nominare uno schema più di quanto serva consolare. Mai in una conversazione sulla sicurezza."
+      },
+      "gentle": {
+        "label": "Sii gentile con me",
+        "hint": "Caldo e paziente, soprattutto nei giorni difficili."
       }
     },
     "saveFailedTitle": "Salvataggio non riuscito"

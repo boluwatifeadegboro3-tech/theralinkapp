@@ -167,7 +167,9 @@
     "whereToStartBody": "Đọc một bài, rồi thử điều được gợi ý ở cuối bài. Mỗi bài chỉ mất vài phút.",
     "minShort": "{{count}} phút",
     "seeAllArea": "Xem mọi thứ trong {{area}}",
-    "nextExercise": "Bài tập"
+    "nextExercise": "Bài tập",
+    "pickedSignupShort": "Dành cho bạn",
+    "pickedMomentsShort": "Khoảnh khắc của bạn"
   },
   "bookmarkButton": {
     "removedToast": "Đã xóa khỏi mục yêu thích",

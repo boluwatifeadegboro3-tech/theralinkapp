@@ -167,7 +167,9 @@
     "whereToStartBody": "Bir yazı oku, sonra sonunda önerdiği şeyi dene. Her yazı birkaç dakika sürer.",
     "minShort": "{{count}} dk",
     "seeAllArea": "Tümünü gör: {{area}}",
-    "nextExercise": "Egzersiz"
+    "nextExercise": "Egzersiz",
+    "pickedSignupShort": "Senin için",
+    "pickedMomentsShort": "Anların"
   },
   "bookmarkButton": {
     "removedToast": "Favorilerden kaldırıldı",

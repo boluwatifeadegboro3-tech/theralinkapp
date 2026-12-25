@@ -5762,5 +5762,21 @@
   "Pain or illness": "통증이나 질병",
   "How rested do you feel this morning, in a few words?": "오늘 아침 얼마나 개운한지 몇 마디로 적어 보세요",
   "For example: groggy until about 10, then fine.": "예: 10시쯤까지 멍했다가 그 뒤로는 괜찮았어요.",
-  "Save last night": "어젯밤 저장"
+  "Save last night": "어젯밤 저장",
+  "Try this now": "지금 해 보세요",
+  "Calming sounds": "마음을 가라앉히는 소리",
+  "Sound": "소리",
+  "All topics": "모든 주제",
+  "{{number}} reads. Not sure where to begin? Start with the first one.": "읽을거리 {{number}}개. 어디서 시작할지 모르겠다면 첫 번째부터 읽어 보세요.",
+  "Filter reads": "읽을거리 필터",
+  "All": "전체",
+  "Saved": "저장됨",
+  "Show {{number}} more": "{{number}}개 더 보기",
+  "Key topics": "주요 주제",
+  "Reads": "읽을거리",
+  "Breathing practices": "호흡 연습",
+  "Working with thoughts": "생각 다루기",
+  "Feelings and habits": "감정과 습관",
+  "People and connection": "사람과 관계",
+  "Now try this": "이제 이걸 해 보세요"
 }

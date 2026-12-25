@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "或输入你自己的",
     "preferNotToSay": "不想说",
     "languagePrefsLabel": "语言偏好",
-    "languagePrefsHint": "最多选择2项。Thera会始终遵循。如果没有偏好可以留空。",
+    "languagePrefsHint": "最多选 2 项。Thera 会同时使用，并根据你说的话侧重更合适的那一项。",
     "options": {
       "plain_language": {
         "label": "简单直白的语言",
@@ -133,6 +133,10 @@
       "tough_love": {
         "label": "必要时我可以接受直言不讳",
         "hint": "当指出某个模式比安慰更有帮助时，Thera 可以直接甚至坦率地表达。涉及安全的对话中绝不会这样做。"
+      },
+      "gentle": {
+        "label": "对我温柔一点",
+        "hint": "温暖而耐心，尤其是在难熬的日子里。"
       }
     },
     "saveFailedTitle": "保存失败"

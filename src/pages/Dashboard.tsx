@@ -263,7 +263,7 @@ export default function Dashboard() {
       <AppScrollContainer id="main-content" className="pt-16 md:pt-0">
         <AddToHomeBanner />
         <DesktopShell>
-          <PageContainer size="console" insetFromShell className="pt-3 pb-32 md:pb-16 2xl:max-w-[1520px]">
+          <PageContainer size="console" insetFromShell className="pt-3 pb-6 md:pb-16 2xl:max-w-[1520px]">
             <div className="min-w-0">
               <DesktopTopBar nickname={profile?.nickname} userRole={userRole} />
 

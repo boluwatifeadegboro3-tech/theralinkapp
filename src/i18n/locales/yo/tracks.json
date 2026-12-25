@@ -80,7 +80,9 @@
     "whereToStartBody": "Ka ọ̀kan, lẹ́yìn náà gbìyànjú ohun tó dábàá ní ìparí. Kíkà kọ̀ọ̀kan ń gba ìṣẹ́jú díẹ̀.",
     "minShort": "Ìṣẹ́jú {{count}}",
     "seeAllArea": "Wo gbogbo ohun tó wà nínú {{area}}",
-    "nextExercise": "Ìdánrawò"
+    "nextExercise": "Ìdánrawò",
+    "pickedSignupShort": "Fún ọ",
+    "pickedMomentsShort": "Àwọn Àkókò rẹ"
   },
   "list": {
     "recommended": "Tí A Dámọ̀ràn Fún Ọ",

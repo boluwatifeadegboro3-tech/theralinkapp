@@ -5762,5 +5762,21 @@
   "Pain or illness": "疼痛或生病",
   "How rested do you feel this morning, in a few words?": "今天早上你觉得休息得怎么样，用几个词说说？",
   "For example: groggy until about 10, then fine.": "例如：到 10 点左右都昏昏沉沉，之后还好。",
-  "Save last night": "保存昨晚"
+  "Save last night": "保存昨晚",
+  "Try this now": "现在试试这个",
+  "Calming sounds": "舒缓的声音",
+  "Sound": "声音",
+  "All topics": "所有主题",
+  "{{number}} reads. Not sure where to begin? Start with the first one.": "共 {{number}} 篇。不知道从哪里开始？从第一篇读起。",
+  "Filter reads": "筛选文章",
+  "All": "全部",
+  "Saved": "已保存",
+  "Show {{number}} more": "再显示 {{number}} 篇",
+  "Key topics": "重点主题",
+  "Reads": "文章",
+  "Breathing practices": "呼吸练习",
+  "Working with thoughts": "与想法相处",
+  "Feelings and habits": "情绪与习惯",
+  "People and connection": "人与联结",
+  "Now try this": "现在试试这个"
 }

@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Ya da kendi zamirini yaz",
     "preferNotToSay": "Belirtmek istemiyorum",
     "languagePrefsLabel": "Dil tercihleri",
-    "languagePrefsHint": "En fazla 2 tane seç. Thera bunlara her zaman uyacak. Tercihin yoksa boş bırak.",
+    "languagePrefsHint": "En fazla 2 seçin. Thera ikisini de kullanır ve söylediğinize hangisi uyuyorsa ona dayanır.",
     "options": {
       "plain_language": {
         "label": "Sade dil",
@@ -133,6 +133,10 @@
       "tough_love": {
         "label": "Gerektiğinde sert dürüstlüğe açığım",
         "hint": "Bir örüntüyü adlandırmak tesellinden daha yardımcı olacaksa Thera doğrudan, hatta sert olabilir. Güvenlikle ilgili bir konuşmada asla."
+      },
+      "gentle": {
+        "label": "Bana nazik davran",
+        "hint": "Sıcak ve sabırlı, özellikle zor günlerde."
       }
     },
     "saveFailedTitle": "Kaydetme başarısız"

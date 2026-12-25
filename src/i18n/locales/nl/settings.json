@@ -104,7 +104,7 @@
     "pronounsCustomPlaceholder": "Of typ je eigen",
     "preferNotToSay": "Zeg ik liever niet",
     "languagePrefsLabel": "Taalvoorkeuren",
-    "languagePrefsHint": "Kies maximaal 2. Thera volgt deze altijd. Laat leeg als je geen voorkeur hebt.",
+    "languagePrefsHint": "Kies er maximaal 2. Thera gebruikt beide en leunt op wat past bij wat je zegt.",
     "options": {
       "plain_language": {
         "label": "Eenvoudige taal",
@@ -133,6 +133,10 @@
       "tough_love": {
         "label": "Ik vind harde eerlijkheid oké als het nodig is",
         "hint": "Thera mag direct, zelfs bot zijn als het benoemen van een patroon meer helpt dan troost. Nooit tijdens een gesprek over veiligheid."
+      },
+      "gentle": {
+        "label": "Wees zacht voor me",
+        "hint": "Warm en geduldig, vooral op zware dagen."
       }
     },
     "saveFailedTitle": "Opslaan mislukt"

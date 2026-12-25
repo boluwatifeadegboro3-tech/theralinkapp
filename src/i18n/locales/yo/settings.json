@@ -159,7 +159,7 @@
     "pronounsCustomPlaceholder": "Tàbí kọ tìrẹ sílẹ̀",
     "preferNotToSay": "Mo fẹ́ kò sọ",
     "languagePrefsLabel": "Àwọn ìfẹ́ èdè",
-    "languagePrefsHint": "Yan títí dé méjì. Thera yóò máa tẹ̀lé wọn nígbà gbogbo. Fi sílẹ̀ ní òfo tí o kò bá ní ìfẹ́ kankan.",
+    "languagePrefsHint": "Yan tó 2. Thera ń lo méjèèjì, ó sì ń gbára lé èyí tó bá ohun tí o ń sọ mu.",
     "options": {
       "plain_language": {
         "label": "Èdè rírọrùn",
@@ -188,6 +188,10 @@
       "tough_love": {
         "label": "Ó dára fún mi pẹ̀lú ìfẹ́ tí ó le",
         "hint": "Thera lè sọ ọ̀rọ̀ tààrà nígbà tí fífi àṣà kan hàn yóò ràn lọ́wọ́ ju ìtùnú lọ. Láé nígbà ìjíròrò ààbò."
+      },
+      "gentle": {
+        "label": "Jẹ́ onírẹ̀lẹ̀ sí mi",
+        "hint": "Pẹ̀lú ìfẹ́ àti sùúrù, pàápàá ní àwọn ọjọ́ tó le."
       }
     },
     "saveFailedTitle": "Fífi pamọ́ kùnà"

@@ -159,7 +159,7 @@
     "pronounsCustomPlaceholder": "Atau taip sendiri",
     "preferNotToSay": "Lebih suka tidak menyatakan",
     "languagePrefsLabel": "Keutamaan bahasa",
-    "languagePrefsHint": "Pilih sehingga 2. Thera akan sentiasa mengikutinya. Biarkan kosong jika anda tiada keutamaan.",
+    "languagePrefsHint": "Pilih sehingga 2. Thera menggunakan kedua-duanya dan bergantung pada yang sesuai dengan apa yang anda katakan.",
     "options": {
       "plain_language": {
         "label": "Bahasa mudah",
@@ -188,6 +188,10 @@
       "tough_love": {
         "label": "Saya tidak kisah dengan kasih sayang yang tegas",
         "hint": "Thera boleh berterus terang apabila menegur sesuatu corak akan lebih membantu daripada memujuk. Tidak sekali-kali semasa perbualan tentang keselamatan."
+      },
+      "gentle": {
+        "label": "Berlembutlah dengan saya",
+        "hint": "Mesra dan sabar, terutamanya pada hari yang sukar."
       }
     },
     "saveFailedTitle": "Penyimpanan gagal"

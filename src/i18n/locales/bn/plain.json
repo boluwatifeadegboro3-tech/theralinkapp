@@ -5762,5 +5762,21 @@
   "Pain or illness": "ব্যথা বা অসুস্থতা",
   "How rested do you feel this morning, in a few words?": "আজ সকালে আপনি কতটা বিশ্রাম পেয়েছেন মনে হয়, কয়েকটি শব্দে?",
   "For example: groggy until about 10, then fine.": "যেমন: প্রায় ১০টা পর্যন্ত ঝিমঝিম, তারপর ঠিক।",
-  "Save last night": "গত রাত সংরক্ষণ করুন"
+  "Save last night": "গত রাত সংরক্ষণ করুন",
+  "Try this now": "এখনই এটা চেষ্টা করুন",
+  "Calming sounds": "শান্ত করার শব্দ",
+  "Sound": "শব্দ",
+  "All topics": "সব বিষয়",
+  "{{number}} reads. Not sure where to begin? Start with the first one.": "লেখা: {{number}}। কোথা থেকে শুরু করবেন বুঝতে পারছেন না? প্রথমটা দিয়ে শুরু করুন।",
+  "Filter reads": "লেখা ফিল্টার করুন",
+  "All": "সব",
+  "Saved": "সংরক্ষিত",
+  "Show {{number}} more": "আরও দেখুন: {{number}}",
+  "Key topics": "মূল বিষয়",
+  "Reads": "লেখা",
+  "Breathing practices": "শ্বাসের অনুশীলন",
+  "Working with thoughts": "চিন্তা নিয়ে কাজ",
+  "Feelings and habits": "অনুভূতি ও অভ্যাস",
+  "People and connection": "মানুষ ও সংযোগ",
+  "Now try this": "এবার এটা চেষ্টা করুন"
 }

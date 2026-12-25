@@ -388,3 +388,31 @@ export function readExtras(id: string, category: LibraryGuideCategory): ReadExtr
     course: COURSE_USING_READ[id] ?? rule?.[2] ?? fallbackCourse,
   };
 }
+
+/** Daily practice group that suits an exercise's subject. */
+const PRACTICE_FOR: [RegExp, 'breathing' | 'body' | 'thoughts' | 'feelings' | 'people'][] = [
+  [/panic|anx|worry|fear|exam|health-worry|phobia|dread/, 'breathing'],
+  [/trauma|now|ground|sensory|numb|sleep|body|pain|illness|pacing/, 'body'],
+  [/friend|lonel|reach|boundar|saying-no|partner|relationship|argu|communic|parent|child|ex-|heartbreak|betray|contact/, 'people'],
+  [/grief|letter|shame|kind|guilt|low-mood|feeling|emotion|anger|tearful|joy|good-things/, 'feelings'],
+];
+
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+/**
+ * Something to do after a course lesson, matched on the lesson title first,
+ * then the course name, then the lesson text. Null when nothing fits, so a
+ * lesson never offers an unrelated exercise.
+ */
+export function lessonExtras(title: string, courseName = '', text = ''): { exercises: [string, string]; practice: 'breathing' | 'body' | 'thoughts' | 'feelings' | 'people' } | null {
+  const candidates = [slug(title), slug(courseName), slug(text.slice(0, 600))];
+  let rule: Rule | undefined;
+  for (const c of candidates) {
+    rule = RULES.find(([re]) => re.test(c));
+    if (rule) break;
+  }
+  if (!rule) return null;
+  const key = rule[1].join('-');
+  const practice = PRACTICE_FOR.find(([re]) => re.test(key))?.[1] ?? 'thoughts';
+  return { exercises: rule[1], practice };
+}

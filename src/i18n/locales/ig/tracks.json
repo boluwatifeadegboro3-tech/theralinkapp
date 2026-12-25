@@ -80,7 +80,9 @@
     "whereToStartBody": "Gụọ otu, wee nwaa ihe ọ tụrụ aro na njedebe. Ọgụgụ nke ọ bụla na-ewe nkeji ole na ole.",
     "minShort": "Nkeji {{count}}",
     "seeAllArea": "Lee ihe niile dị na {{area}}",
-    "nextExercise": "Omume"
+    "nextExercise": "Omume",
+    "pickedSignupShort": "Maka gị",
+    "pickedMomentsShort": "Oge gị"
   },
   "list": {
     "recommended": "A tụrụ aro maka gị",

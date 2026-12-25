@@ -80,7 +80,9 @@
     "whereToStartBody": "先讀一篇，再試試文末的建議。每篇只需幾分鐘。",
     "minShort": "{{count}} 分鐘",
     "seeAllArea": "查看「{{area}}」的全部內容",
-    "nextExercise": "練習"
+    "nextExercise": "練習",
+    "pickedSignupShort": "為你推薦",
+    "pickedMomentsShort": "你的時刻"
   },
   "list": {
     "recommended": "為您推薦",
