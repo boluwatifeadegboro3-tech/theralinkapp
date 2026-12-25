@@ -278,11 +278,12 @@ function CourseCard({ course, days }: { course: { id: string; name: string; desc
 }
 
 /**
- * What a topic page offers: its reads, the courses those reads lead to (most
- * often first), and the exercises they suggest. Built from the same links the
- * reads use, so a topic never offers something unrelated.
+ * What a topic page offers: its reads and the exercises they suggest. Built
+ * from the same links the reads use, so a topic never offers something
+ * unrelated. Courses are not offered on topic pages: the daily plan is how a
+ * person works on a topic, so reading lives in one place.
  */
-function topicPlan<T extends { id: string; name: string; description: string | null }>(area: LibArea, tracks: T[]) {
+function topicPlan(area: LibArea) {
   const guides = guidesInCategory(area.category).filter((g) => !g.id.startsWith('wellbeing-'));
   const reads = guides.length
     ? guides.map((g) => ({ title: g.title, detail: g.summary, minutes: g.minutes, to: `/library/${g.id}` }))
@@ -290,16 +291,13 @@ function topicPlan<T extends { id: string; name: string; description: string | n
         const r = TOPIC_LIST.find((g) => g.id.startsWith(`wellbeing-${area.id}-`) && g.title === topicTitle);
         return { title: topicTitle, detail: r?.summary ?? '', minutes: r?.minutes, to: `/library/${r?.id ?? `wellbeing-${area.id}?topic=${index}`}` };
       });
-  const courseCount = new Map<string, number>();
   const exerciseCount = new Map<string, number>();
   for (const g of guides.length ? guides : [{ id: area.id }]) {
     const extras = readExtras(g.id, area.category);
-    courseCount.set(extras.course, (courseCount.get(extras.course) ?? 0) + 1);
     for (const id of extras.exercises) exerciseCount.set(id, (exerciseCount.get(id) ?? 0) + 1);
   }
   const ranked = (m: Map<string, number>) => [...m.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
-  const courses = ranked(courseCount).map((name) => tracks.find((tr) => tr.name === name)).filter((tr): tr is T => !!tr).slice(0, 3);
-  return { reads, total: reads.length + area.topics.length * (guides.length ? 1 : 0), courses, exercises: ranked(exerciseCount).slice(0, 4) };
+  return { reads, total: reads.length + area.topics.length * (guides.length ? 1 : 0), exercises: ranked(exerciseCount).slice(0, 4) };
 }
 
 /**
@@ -790,7 +788,7 @@ export default function Library() {
             urgent={activeArea.id === 'professional-help'}
           />
         ) : (() => {
-          const plan = topicPlan(activeArea, tracks);
+          const plan = topicPlan(activeArea);
           const back = encodeURIComponent(`/library?area=${activeArea.id}`);
           const exerciseItems: CircleLinkItem[] = plan.exercises.map((id) => ({ to: `/toolkit?tool=${id}&returnTo=${back}`, label: read(LIBRARY_EXERCISES[id]?.title ?? t(`tools:allToolsHub.sections.${TOOL_SECTION[id]}.tools.${id}.title`, { defaultValue: id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) })), sub: say('Exercise'), image: '' }));
           const photos = circlePhotos(exerciseItems.map((i) => i.to));
@@ -802,10 +800,10 @@ export default function Library() {
                 <span className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" aria-hidden="true" />
                 <h2 className="absolute bottom-4 left-5 right-5 font-display text-[27px] leading-tight text-background">{say(activeArea.title)}</h2>
               </div>
-              {(plan.reads.length > 0 || plan.courses.length > 0) && (
+              {plan.reads.length > 0 && (
                 <section aria-labelledby="topic-understand" className="mt-7">
-                  <TopicStep n={1} id="topic-understand" title={say('Understand it')} sub={say('Short reads and courses.')} />
-                  <ul className="mt-3 overflow-hidden empty:hidden rounded-[22px] border border-card-border bg-card">
+                  <TopicStep n={1} id="topic-understand" title={say('Understand it')} sub={say('Short reads. A few minutes each.')} />
+                  <ul className="mt-3 overflow-hidden rounded-[22px] border border-card-border bg-card">
                     {plan.reads.slice(0, 4).map((r) => (
                       <li key={r.to} className="border-t border-border/50 first:border-t-0">
                         <Link to={r.to} className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
@@ -823,14 +821,6 @@ export default function Library() {
                     <Link to={`/library?area=${activeArea.id}&all=1`} className="mt-3 block w-full rounded-full border border-card-border bg-card py-3.5 text-center text-[15px] font-semibold text-forest transition-colors hover:bg-muted/40">
                       {say('All {{number}} reads', { number: plan.total })}
                     </Link>
-                  )}
-                  {plan.courses.length > 0 && (
-                    <>
-                      <h4 className="mt-6 text-[12px] font-bold uppercase tracking-[0.12em] text-sage">{say('Courses')}</h4>
-                      <ul className="mt-3 space-y-3">
-                        {plan.courses.map((tr, i) => <li key={tr.id}><CourseCard course={{ ...tr, photo: allProgrammes.find((p) => p.id === tr.id)?.photo ?? EXTRA_PHOTOS[i % EXTRA_PHOTOS.length] }} days={lessonCounts[tr.id]} /></li>)}
-                      </ul>
-                    </>
                   )}
                 </section>
               )}

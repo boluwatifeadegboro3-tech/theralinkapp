@@ -72,12 +72,13 @@ describe("Library accessibility", () => {
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
   });
 
-  it("has no axe violations on a topic page with reads, a course, the daily plan and exercises showing", async () => {
+  it("has no axe violations on a topic page with reads, the daily plan and exercises showing", async () => {
     const { container } = render(<Library />, { initialEntries: ["/library?area=sleep-rest"] });
     expect(await screen.findByRole("heading", { name: "Understand it" })).toBeInTheDocument();
     expect(await screen.findByRole("heading", { name: "Work on it" })).toBeInTheDocument();
     expect(await screen.findByRole("link", { name: /Set up my plan/ })).toHaveAttribute("href", "/plan/sleep-rest");
-    expect((await screen.findAllByRole("link", { name: /Sleep that comes more easily/ })).some((a) => a.getAttribute("href") === "/tracks?trackId=t-sleep")).toBe(true);
+    // Courses are not offered on topic pages: reading lives under Understand it only.
+    expect(screen.queryAllByRole("link").some((a) => a.getAttribute("href")?.startsWith("/tracks"))).toBe(false);
     expect(screen.getByRole("heading", { name: "Practise a skill" })).toBeInTheDocument();
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
