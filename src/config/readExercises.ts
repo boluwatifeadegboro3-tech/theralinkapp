@@ -12,12 +12,13 @@ type Rule = [RegExp, [string, string], string?];
 
 const RULES: Rule[] = [
   [/suicid|self-harm|crisis/, ['crisis-plan', 'ask-someone']],
+  [/domestic-abuse|coercive|abusive|unsafe-at-home|controlling-relationship/, ['unsafe-signs', 'unsafe-safety-plan'], "When home doesn't feel safe"],
   [/professional-help|getting-help|therapy/, ['session-prep', 'prepare-for-appointment']],
   [/supporting-someone-eating|ed-support/, ['ed-support-plan', 'ask-someone'], 'Making peace with your body'],
   [/loved-one|someone-you-love-uses|someone-who-drinks/, ['loved-one-uses', 'boundary-builder'], 'Overcoming Addiction: Regaining Control'],
   [/psychosis|schizophren|bipolar|personality|mania/, ['early-warning-signs', 'prepare-for-appointment'], 'When old things start coming up again'],
   [/racism|discrimin|prejudice|microaggress|stigma|bully/, ['after-racism', 'kind-to-yourself'], 'Belonging as yourself'],
-  [/phobia|agoraphob|avoidance/, ['exposure-ladder', 'test-a-worry'], 'Anxiety Basics'],
+  [/phobia|agoraphob|avoidance/, ['exposure-ladder', 'test-a-worry'], 'Facing fears and phobias'],
   [/what-people-think/, ['after-social-event', 'social-confidence'], 'Easing social anxiety'],
   [/sunday-dread|dread/, ['dread-step', 'park-the-worry'], 'Anxiety Basics'],
   [/worry-vs-problem/, ['worry-tree', 'solve-one-problem'], 'Overthinking & Rumination'],
@@ -30,18 +31,18 @@ const RULES: Rule[] = [
   [/not-your-responsib/, ['boundary-builder', 'guilt-check'], 'Boundaries without guilt'],
   [/start-again|starting-again|setback/, ['pressure-starting-again', 'one-small-win'], 'Feeling flat is information, not failure'],
   [/switching-off|after-work/, ['pressure-rest-guilt', 'energy-audit'], 'A pause between meetings'],
-  [/work-stress/, ['work-conversation', 'energy-audit'], 'Burnout & Mental Fatigue'],
+  [/work-stress/, ['work-conversation', 'energy-audit'], 'When work is wearing you down'],
   [/panic/, ['panic-reset', 'panic-record'], 'Understanding and easing panic attacks'],
   [/social-anx|social-confidence|shy/, ['after-social-event', 'social-confidence'], 'Easing social anxiety'],
   [/health-anx|health-worr/, ['health-worry-check', 'test-a-worry'], "Health worries that won't settle"],
   [/ocd|intrusive|compuls/, ['ride-out-a-compulsion', 'leaves-stream'], 'Intrusive thoughts and OCD'],
-  [/exam|interview|performance|deadline/, ['exam-nerves-steady', 'performance-prep'], 'Focus, Discipline & Mental Clarity'],
+  [/exam|interview|performance|deadline/, ['exam-nerves-steady', 'performance-prep'], 'Study pressure and exam stress'],
   [/imposter/, ['imposter-check', 'self-doubt-steady'], 'Self-Worth & Confidence'],
   [/money|debt|bills|financ|spending|provide/, ['money-worry-plan', 'money-face-the-numbers'], 'When money is tight and the body feels it'],
   [/job-loss|losing-your-job|unemploy|redundan|job-search/, ['after-job-loss', 'one-small-win'], 'Life Transitions & Uncertainty'],
-  [/manager|workplace|neurodivergence-at-work|work-purpose|career|at-work/, ['work-conversation', 'energy-audit'], 'Burnout & Mental Fatigue'],
+  [/manager|workplace|neurodivergence-at-work|work-purpose|career|at-work/, ['work-conversation', 'energy-audit'], 'When work is wearing you down'],
   [/procrastin|task-paralysis|executive|coursework/, ['task-deescalator', 'focus-block'], 'Focus, Discipline & Mental Clarity'],
-  [/study|student|academic|concentration|learning/, ['focus-block', 'micro-goals'], 'Focus, Discipline & Mental Clarity'],
+  [/study|student|academic|concentration|learning/, ['focus-block', 'micro-goals'], 'Study pressure and exam stress'],
   [/adhd|attention|time-memory|organis/, ['adhd-day-setup', 'focus-block'], 'Working with your brain'],
   [/autis|masking/, ['energy-and-masking', 'sensory-profile'], 'Working with your brain'],
   [/sensory|overstim/, ['sensory-profile', 'sensory-reset'], 'A soft landing for an overstimulated day'],
@@ -50,6 +51,7 @@ const RULES: Rule[] = [
   [/anorex|restrict|bulimi|binge|eating-disorder|food-shame/, ['regular-eating', 'ed-support-plan'], 'Making peace with your body'],
   [/dysmorph|checking|mirror|photograph/, ['body-checking', 'comparison-check'], 'Making peace with your body'],
   [/eating-and-emotion|emotional-eating/, ['urge-surfing', 'regular-eating'], 'Making peace with your body'],
+  [/later-life|older-age|growing-older|retire/, ['later-purpose', 'later-ageing-feelings'], 'Growing older with purpose'],
   [/body|appearance|ageing/, ['comparison-check', 'kind-to-yourself'], 'Making peace with your body'],
   [/gender|sexuality|coming-out|disclosure/, ['identity-reflection', 'coming-out-plan'], 'Belonging as yourself'],
   [/faith|religio|spiritual/, ['faith-values', 'values-compass'], 'Belonging as yourself'],
@@ -66,7 +68,7 @@ const RULES: Rule[] = [
   [/co-parent|separation|separating|divorce/, ['co-parenting-message', 'after-argument-cool'], 'Separating well: the end of a long relationship'],
   [/estrang|no-contact|contact/, ['contact-decision', 'boundary-builder'], 'Old family patterns, present body'],
   [/childhood|neglect|family-pattern|family-childhood|parents-who/, ['needs-you-missed', 'looking-back'], 'Old family patterns, present body'],
-  [/postnatal|perinatal|new-parent|baby/, ['new-parent-check', 'reach-out'], 'A pause for a new parent'],
+  [/postnatal|perinatal|new-parent|baby|pregnan/, ['new-parent-check', 'reach-out'], 'Pregnancy and early parenthood'],
   [/carer|caring|caregiv/, ['carer-load', 'carer-own-needs'], 'When you\'re the one holding it all together'],
   [/parent|child|teen/, ['repair-with-child', 'pressure-too-hard-on-yourself'], 'A hard parenting day doesn\'t mean a bad parent'],
   [/jealous|envy/, ['jealousy-settle', 'rejection-check'], 'Relationship Stress'],
@@ -79,7 +81,8 @@ const RULES: Rule[] = [
   [/homesick|moving|new-place|relocat|new-city/, ['homesick-comfort', 'reach-out'], 'Settling into a new place'],
   [/trauma|ptsd|flashback/, ['trauma-safe-now', 'carrying-what-happened'], 'Trauma & Grounding'],
   [/dissociat|numb|disconnect/, ['numb-reconnect', 'grounding'], 'Trauma & Grounding'],
-  [/menstru|menstrual-cycle|cycle-and-mood|pmdd|menopaus|perimenopaus|hormone/, ['cycle-mood-diary', 'kind-to-yourself']],
+  [/menopaus|perimenopaus/, ['cycle-mood-diary', 'kind-to-yourself'], 'Menopause, hormones and mood'],
+  [/menstru|menstrual-cycle|cycle-and-mood|pmdd|hormone/, ['cycle-mood-diary', 'kind-to-yourself']],
   [/appointment|doctor|diagnos/, ['prepare-for-appointment', 'living-with-illness'], 'After the appointment'],
   [/illness|chronic|pain|fatigue|long-covid|health/, ['living-with-illness', 'health-boom-bust'], 'Living well with long-term illness and pain'],
   [/alcohol|drink/, ['drinking-check', 'urge-plan'], 'Overcoming Addiction: Regaining Control'],
@@ -92,8 +95,8 @@ const RULES: Rule[] = [
   [/perfection|good-enough|all-or-nothing|high-standards/, ['perfect-good-enough', 'pressure-all-or-nothing'], 'Good enough is allowed'],
   [/control/, ['pressure-control-everything', 'worry-tree'], 'Overthinking & Rumination'],
   [/compar/, ['comparison-check', 'three-good-things'], 'Self-Worth & Confidence'],
-  [/guilt/, ['guilt-check', 'kind-to-yourself'], 'Good enough is allowed'],
-  [/shame|self-compassion|kind|inner-critic|hard-on-yourself/, ['worth-compassionate-letter', 'shame-ease'], 'Good enough is allowed'],
+  [/guilt/, ['guilt-check', 'kind-to-yourself'], 'Shame, guilt and being too hard on yourself'],
+  [/shame|self-compassion|kind|inner-critic|hard-on-yourself/, ['worth-compassionate-letter', 'shame-ease'], 'Shame, guilt and being too hard on yourself'],
   [/self-worth|self-esteem|confidence|not-good-enough|self-doubt/, ['worth-core-belief', 'self-doubt-steady'], 'Self-Worth & Confidence'],
   [/overthink|rumina|loop|spiral/, ['thought-loop-break', 'rumination-timer'], 'Overthinking & Rumination'],
   [/worry|anxi|fear|dread/, ['worry-tree', 'park-the-worry'], 'Anxiety Basics'],
@@ -406,12 +409,14 @@ const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const FOCUSED_COURSES = new Set([
   'Living well with long-term illness and pain', 'Understanding and easing panic attacks', "Health worries that won't settle",
   'Intrusive thoughts and OCD', 'After a betrayal', 'Separating well: the end of a long relationship',
+  'When work is wearing you down', 'Study pressure and exam stress', 'Shame, guilt and being too hard on yourself', 'Menopause, hormones and mood', "When home doesn't feel safe", 'Growing older with purpose', 'Pregnancy and early parenthood', 'Facing fears and phobias',
 ]);
 
 export function lessonExtras(title: string, courseName = '', text = ''): { exercises: [string, string]; practice: 'breathing' | 'body' | 'thoughts' | 'feelings' | 'people' } | null {
   // Courses about one condition lead with their own exercises, so a broad word
   // in a lesson title ("Fear of fear" in the panic course) does not pull away.
-  const focused = FOCUSED_COURSES.has(courseName) ? RULES.find((r) => r[2] === courseName) : undefined;
+  const ownRules = FOCUSED_COURSES.has(courseName) ? RULES.filter((r) => r[2] === courseName) : [];
+  const focused = ownRules.find(([re]) => re.test(slug(title))) ?? ownRules[0];
   const candidates = [slug(title), slug(courseName), slug(text.slice(0, 600))];
   let rule: Rule | undefined = focused;
   for (const c of candidates) {
