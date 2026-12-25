@@ -36,7 +36,7 @@ const ROUTE_PATTERNS: string[] = [
   '/moments', '/moments/anxious', '/moments/cant-sleep', '/moments/lonely', '/moments/low',
   '/moments/numb', '/moments/overthinking', '/moments/panicky',
   '/moments/racing-heart', '/moments/restless', '/moments/custom', '/moments/ashamed', '/moments/tearful', '/moments/worst-best-likely', '/moments/heartbreak', '/moments/message-my-ex', '/moments/thinking-about-them', '/moments/jealous', '/moments/homesick', '/moments/exam-nerves', '/moments/after-argument', '/moments/dreading', '/moments/guilty', '/moments/self-doubt', '/moments/sensory-overload', '/moments/capture', '/moments/fear-of-failure', '/moments/saying-no', '/moments/rest-guilt', '/moments/feeling-stuck', '/moments/starting-again', '/moments/not-enough', '/moments/disappointing-people', '/moments/all-or-nothing', '/moments/too-hard-on-yourself', '/moments/overthinking-exhaustion', '/moments/control-everything', '/moments/asking-for-help', '/moments/life-figured-out',
-  '/toolkit', '/search', '/progress/area/:key', '/focus/goal', '/focus/new', '/focus/steps', '/focus/action/:id',
+  '/toolkit', '/toolkit/needs', '/toolkit/needs/start', '/search', '/progress/area/:key', '/focus/goal', '/focus/new', '/focus/steps', '/focus/action/:id',
   '/support', '/journal/entry/:id', '/tools/name-it', '/subscription',
   '/official-theralink', '/security/responsible-disclosure', '/mental-health-app', '/mental-health',
   '/.lovable/oauth/consent',
