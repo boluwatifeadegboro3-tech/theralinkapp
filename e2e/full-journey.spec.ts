@@ -37,6 +37,8 @@ const TRIGGER_TEXT = "I can't stop thinking about it, going over it again and ag
 
 test.describe('Full connected journey', () => {
   test('Moment -> History -> Toolkit -> Library -> Progress -> privacy', async ({ page }) => {
+    // About a dozen page loads in one test: each step keeps its own limit.
+    test.setTimeout(90_000);
     await seedAuthSession(page, CLIENT_USER);
     await installSupabaseMocks(page, {
       user: CLIENT_USER,
