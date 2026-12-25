@@ -59,3 +59,14 @@ export const isRtlLanguage = (code: string): boolean => {
 };
 
 export const supportedLanguageCodes = languages.map(lang => lang.code);
+
+/**
+ * The app language behind a device's code: 'fr-FR' and 'fr-CA' are both 'fr',
+ * while 'pt-PT' and 'zh-TW' are languages of their own. Anything the app is
+ * not available in is English, as it is on screen.
+ */
+export function appLanguageOf(code: string | null | undefined): string {
+  if (!code) return 'en';
+  const known = (value: string) => languages.find((l) => l.code.toLowerCase() === value.toLowerCase())?.code;
+  return known(code) ?? known(code.split('-')[0].replace(/^tl$/i, 'fil')) ?? 'en';
+}

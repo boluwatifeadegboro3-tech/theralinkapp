@@ -47,6 +47,17 @@ export const LANGUAGE_NAMES: Record<string, string> = {
 };
 
 /**
+ * The known code behind the one the app sent: a device may say "fr-FR" or
+ * "pt-PT", which are read as "fr" and "pt". Null when it is not one of ours.
+ */
+export function knownLanguage(code?: string | null): string | null {
+  if (typeof code !== "string" || !code) return null;
+  const known = (value: string) => Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, value);
+  const base = code.split("-")[0].toLowerCase();
+  return known(code) ? code : known(base) ? base : null;
+}
+
+/**
  * Returns an empty string for English/unset (no instruction needed — the
  * model's default output is already English) and an explicit "respond in
  * this language" instruction otherwise, for appending to a system prompt.
@@ -59,8 +70,9 @@ export const LANGUAGE_NAMES: Record<string, string> = {
 export function buildLanguageInstruction(code?: string | null, scopeNote?: string): string {
   // Only known locale codes produce an instruction; anything else is ignored
   // so request text can never be written into the system prompt.
-  if (!code || code === "en" || !Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, code)) return "";
-  const name = LANGUAGE_NAMES[code];
+  const known = knownLanguage(code);
+  if (!known || known === "en") return "";
+  const name = LANGUAGE_NAMES[known];
   const scope = scopeNote ? ` ${scopeNote}` : "";
   return `\n\n## Language\n**Important**: Respond entirely in ${name}. Keep the same tone and meaning — just written in ${name}.${scope}`;
 }
