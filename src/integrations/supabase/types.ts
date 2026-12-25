@@ -7077,11 +7077,19 @@ export type Database = {
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "user_daily_plan_days_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "user_daily_plans"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_daily_plans: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           area: string
           id: string
           started_at: string
@@ -7091,7 +7099,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           area: string
           id?: string
           started_at?: string
@@ -7100,7 +7108,7 @@ export type Database = {
           user_id?: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           area?: string
           id?: string
           started_at?: string
