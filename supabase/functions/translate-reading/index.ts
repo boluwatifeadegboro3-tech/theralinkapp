@@ -17,10 +17,11 @@ const json = (body: unknown, status = 200) =>
 
 const WATCHDOG_MS = 60000;
 const AT_ONCE = 8;
-// The second is the model most of the app's other AI features use. It takes
-// over when the first one refuses the request itself.
+// Tried in order. The next one takes over only when a request itself is
+// refused: a setting the model does not accept, or a model that was retired.
 const MODELS = [
-  { model: "google/gemini-3.6-flash", reasoning_effort: "none" },
+  { model: "google/gemini-3.8-flash", reasoning_effort: "none" },
+  { model: "google/gemini-3.8-flash" },
   { model: "google/gemini-2.5-flash" },
 ];
 const PER_PERSON_HOUR = 120;
