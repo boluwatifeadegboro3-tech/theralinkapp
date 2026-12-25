@@ -38,7 +38,7 @@ Studies of young people from families or cultures with strong expectations show 
         heading: 'What the research says',
         body: `Research by Michael Slepian found that the burden of a secret comes less from hiding it in conversation and more from how often the mind returns to it when we are alone. People typically carry many secrets at once, and those that feel shameful or isolating weigh the most.
 
-James Pennebaker's expressive writing studies showed that writing about difficult experiences for 15 to 20 minutes on a few days can improve mood and even physical health for many people. Writing privately can be a first step before telling anyone.
+James Pennebaker's expressive writing studies asked people to write about difficult experiences for 15 to 20 minutes on a few days. Later reviews found benefits on average, though they are usually small and vary from person to person. Writing privately can be a first step before telling anyone.
 
 Telling a safe person often brings relief, especially when they respond with understanding. Confiding in a therapist is protected by confidentiality, with limited exceptions around serious risk of harm.`,
       },
@@ -200,7 +200,7 @@ Being able to tolerate others' disappointment is a key part of assertiveness. As
         heading: 'What the research says',
         body: `Leon Festinger's social comparison theory proposed that people judge themselves by comparing with others. Comparing upwards, with people who seem better off, can motivate but more often leads to envy and lower mood. Comparing downwards can bring brief relief but rarely lasting contentment.
 
-Research on social media found that passive scrolling, rather than active posting or messaging, is most strongly linked with envy and lower wellbeing. People see others' highlights and compare them with their own everyday lives.
+Research on social media is mixed. Passive scrolling was once thought to be harmful for most people, but newer studies find small effects that differ a lot from person to person. What matters is how it leaves you feeling.
 
 Studies on materialism, including work by Tim Kasser, found that placing a high value on wealth, status and image is linked with lower wellbeing. Values such as relationships, growth and contribution are linked with higher wellbeing.`,
       },
@@ -318,7 +318,7 @@ Reducing the number of small decisions, through routines, defaults and simple ru
         heading: 'What the research says',
         body: `Research by Michel Dugas and colleagues found that intolerance of uncertainty, finding it very hard to live with not knowing, is a key driver of worry. People who are less tolerant of uncertainty worry more, even about unlikely events.
 
-Studies of worry show that most of the things people worry about never happen. In one study of people with generalised anxiety, the large majority of predicted bad outcomes did not occur, and when they did, people usually coped better than expected.
+In one small study, people with generalised anxiety wrote down their worries and tracked what happened. About nine in ten of those worries did not come true.
 
 Treatments that help people gradually tolerate uncertainty, rather than trying to remove it, reduce worry and anxiety.`,
       },
@@ -348,7 +348,7 @@ Treatments that help people gradually tolerate uncertainty, rather than trying t
         heading: 'What the research says',
         body: `Research on implementation intentions by Peter Gollwitzer found that deciding exactly when, where and how you will start ("At 9am at my desk I will open the document") makes people much more likely to follow through than simply intending to do something.
 
-Studies on task initiation show that the hardest part of many tasks is the first few minutes. Once people start, they often continue. This is sometimes called the Zeigarnik effect: unfinished tasks stay on the mind and pull us back to them.
+Starting also helps in itself. A 2025 review of studies found that people tend to go back to a task once they have begun it and been interrupted. This is known as the Ovsiankina effect.
 
 Breaking a big task into very small steps reduces the feeling of threat and makes starting more likely, especially when people feel anxious or low.`,
       },
@@ -368,6 +368,7 @@ Breaking a big task into very small steps reduces the feeling of threat and make
       },
     ],
     extraReferences: [
+      'Ghibellini, R. & Meier, B. (2025). Interruption, recall and resumption: a meta-analysis of the Zeigarnik and Ovsiankina effects. Humanities and Social Sciences Communications, 12.',
       'Gollwitzer, P. M. & Sheeran, P. (2006). Implementation intentions and goal achievement: a meta-analysis. Advances in Experimental Social Psychology, 38, 69 to 119.',
     ],
   },
@@ -379,7 +380,7 @@ Breaking a big task into very small steps reduces the feeling of threat and make
 
 Studies on self-criticism show that people who constantly feel they are not doing enough tend to be more critical of themselves, more anxious and less satisfied, regardless of how much they achieve.
 
-Research on rest shows that regular breaks improve focus and creativity. Productivity often rises when people work fewer, more focused hours.`,
+Rest is not the opposite of getting things done. Time to switch off helps people recover their energy for the next day.`,
       },
       {
         heading: 'Common myths',
@@ -478,9 +479,9 @@ Learning to separate what you can influence from what you cannot is central to m
     sections: [
       {
         heading: 'What the research says',
-        body: `Jeffrey Arnett's research on "emerging adulthood" describes the years from about 18 to 29 as a time of exploration, instability and uncertainty. Feeling unsure about career, relationships and identity during this time is normal, not a sign of failure.
+        body: `Jeffrey Arnett's research on "emerging adulthood" describes the late teens and twenties, especially ages 18 to 25, as a time of exploration, instability and uncertainty. Feeling unsure about career, relationships and identity during this time is normal, not a sign of failure.
 
-Studies on life satisfaction suggest that people who stay open to change and treat life as a series of experiments tend to adapt better than those who stick rigidly to a plan.
+It can help to treat this time as a series of small experiments. Trying something and changing your mind is a way of learning what suits you.
 
 Research on career paths shows that most people change jobs and even careers several times. Very few follow a straight line from school to retirement.`,
       },

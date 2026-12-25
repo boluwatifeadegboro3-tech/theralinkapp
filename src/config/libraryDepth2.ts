@@ -11,7 +11,7 @@ export const GUIDE_DEPTH_2: Record<string, GuideDepth> = {
         heading: 'What the research says',
         body: `Most people who go through a traumatic event recover without lasting problems, often over weeks to months. For a smaller group, symptoms such as flashbacks, nightmares, avoidance and feeling constantly on guard continue, and this is when specialist help makes the biggest difference.
 
-Trauma-focused cognitive behavioural therapy and EMDR (eye movement desensitisation and reprocessing) are the treatments with the strongest evidence. Clinical guidelines in the UK and US recommend them as first choices. Many people improve substantially within 8 to 16 sessions.
+Trauma-focused cognitive behavioural therapy and EMDR (eye movement desensitisation and reprocessing) are the treatments with the strongest evidence. Clinical guidelines in the UK and US recommend them as first choices. NICE guidance describes a typical course of trauma-focused CBT as 8 to 12 sessions, with more when needed, for example after several traumas.
 
 Good trauma care usually works in phases. The first phase is about safety and steadiness: sleep, routine, grounding skills and support. Only when someone feels steady enough does therapy turn towards the memories themselves, at a pace the person agrees to.`,
       },
@@ -41,7 +41,7 @@ You do not need answers to all of these. Noticing one is a start.`,
     sections: [
       {
         heading: 'What the research says',
-        body: `Exposure is one of the most studied methods in psychology. Reviews show it is effective for phobias, panic, social anxiety, obsessive-compulsive difficulties and post-traumatic stress. Its effects tend to last, because the learning happens through direct experience rather than reassurance.
+        body: `Exposure is one of the most studied methods in psychology. Reviews show it is effective for phobias, panic, social anxiety, obsessive-compulsive difficulties and post-traumatic stress. It does not work for everyone, and fear can sometimes return, which is why practising in different places and over time helps.
 
 Modern research suggests exposure works through new learning, not by simply wearing fear out. Each time you stay in a feared situation and the feared outcome does not happen, or is more manageable than expected, your brain stores a new memory: "I can cope with this." Over time that new memory competes with the old fear.
 
@@ -134,7 +134,7 @@ Prolonged grief is now recognised as a condition that can be treated. Specific t
         heading: 'What the research says',
         body: `The body's threat response is controlled largely by parts of the brain that act faster than conscious thought. When danger is detected, the amygdala signals the release of stress hormones and the body prepares to fight, run or freeze. This happens in fractions of a second, before you have time to choose.
 
-Researchers studying survivors of assault have found that freezing, sometimes called tonic immobility, is very common. In one Swedish study of women who had been sexually assaulted, the majority reported significant freezing during the assault. Freezing is an automatic survival response, not consent and not a failure to resist.
+Researchers studying survivors of assault have found that freezing, sometimes called tonic immobility, is very common. In a Swedish study of 298 women seen at an emergency clinic after rape, 70 percent reported significant freezing during the assault. Freezing is an automatic survival response, not consent and not a failure to resist.
 
 After trauma, the threat system can stay sensitive. Ordinary reminders such as a smell, a tone of voice or a time of year can trigger the same body response, even when you know you are safe now.`,
       },
@@ -163,7 +163,7 @@ After trauma, the threat system can stay sensitive. Ordinary reminders such as a
         heading: 'What the research says',
         body: `Research on assertiveness shows that clear, respectful communication of needs is linked with lower stress, better wellbeing and healthier relationships. Assertiveness training is a long-standing part of cognitive behavioural therapy and has been shown to reduce anxiety and depression in several groups.
 
-Studies of burnout among health workers, teachers and carers repeatedly find that difficulty saying no and blurred work-life boundaries predict exhaustion. Being able to protect time for rest is one of the factors that helps people recover.
+Research on recovery from work suggests that being able to switch off and protect time for rest helps people feel less exhausted. Boundaries are one practical way to make that time.
 
 Boundaries are also linked with self-respect. When people set limits and see that relationships survive, their confidence that their needs matter tends to grow.`,
       },
@@ -221,7 +221,7 @@ Research on continuing bonds shows that staying connected to the person who died
         heading: 'What the research says',
         body: `Research on trust describes it as a willingness to be vulnerable based on expectations about how another person will behave. It is built from repeated experiences of someone being reliable, honest and caring, and it can be damaged quickly by a single serious breach.
 
-Studies of couples recovering from betrayal, such as infidelity, suggest that rebuilding trust usually takes many months. It depends on the person who broke trust taking responsibility, being open, and showing consistent change over time. Apologies alone are rarely enough without changed behaviour.
+Rebuilding trust after a betrayal, such as infidelity, takes time, and there is no fixed timetable. It usually depends on the person who broke trust taking responsibility, being open, and showing consistent change over time. Apologies alone are rarely enough without changed behaviour.
 
 Being let down repeatedly, especially in childhood, can make it harder to trust anyone. This is a protective response, not a character flaw, and it can soften with safe relationships and support.`,
       },
@@ -389,7 +389,7 @@ Friendship strongly affects wellbeing. Studies link good social connections with
     sections: [
       {
         heading: 'What the research says',
-        body: `Studies by Vanessa Bohns and Francis Flynn found that people consistently underestimate how willing others are to help. In several experiments, participants guessed they would need to ask around twice as many people as they actually needed to get a yes.
+        body: `Studies by Vanessa Bohns and Francis Flynn found that people consistently underestimate how willing others are to help. In several experiments, participants expected to need to ask noticeably more people than they actually did before getting a yes.
 
 Research also shows that people who help often feel good about it. Helping is linked with a sense of connection and meaning, so asking can strengthen relationships rather than burden them.
 
@@ -418,7 +418,7 @@ Clear requests are more likely to be met than hints. In relationship research, p
     sections: [
       {
         heading: 'What the research says',
-        body: `Susan Nolen-Hoeksema's research showed that rumination, repeatedly focusing on distress and its causes, predicts the start and length of depression. People who ruminate after a stressful event tend to feel worse for longer than those who use distraction or problem-solving.
+        body: `Susan Nolen-Hoeksema's research showed that rumination, repeatedly focusing on distress and its causes, is linked with depression. It seems to predict new episodes more reliably than how long they last. People who ruminate after a stressful event tend to feel worse for longer than those who use distraction or problem-solving.
 
 Edward Watkins distinguishes between two styles of repetitive thinking. Abstract "why" thinking ("Why does this always happen to me?") tends to deepen low mood. Concrete "how" thinking ("What happened, step by step, and what could I do next?") is more helpful. Rumination-focused CBT teaches people to shift from one to the other.
 
@@ -803,7 +803,7 @@ Compassion-focused therapy and other approaches aim to reduce shame by helping p
         heading: 'What the research says',
         body: `Studies by Vanessa Bohns found that people often agree to requests they would rather refuse because saying no feels socially awkward. People also underestimate how easily others accept a refusal.
 
-Research on time pressure shows that overcommitting is linked with stress, poorer sleep and less time for things that matter. The "yes damn" effect, described by researchers Gal Zauberman and John Lynch, explains how we agree to future commitments because we imagine we will have more time later than we actually will.
+Research on time pressure shows that overcommitting is linked with stress, poorer sleep and less time for things that matter. Gal Zauberman and John Lynch found that people expect to have more spare time in the future than they do today. This helps explain why we agree to things weeks ahead and regret it when the day comes.
 
 Assertiveness training helps people say no in a clear, respectful way and is linked with lower stress and better wellbeing.`,
       },
