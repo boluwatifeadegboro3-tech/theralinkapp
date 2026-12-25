@@ -366,7 +366,6 @@ export const TOOL_SECTION: Record<string, string> = {
   "vagus-reset": "emotions",
   "values-compass": "behaviour-change",
   "weekly-reflection": "session-prep",
-  "who5": "assessments",
   "window-of-tolerance": "psychoeducation",
   "work-conversation": "patterns",
   "worry-time": "session-prep",
