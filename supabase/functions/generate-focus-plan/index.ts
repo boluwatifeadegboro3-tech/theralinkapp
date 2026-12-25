@@ -1014,8 +1014,7 @@ Rules:
       method: "POST",
       headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
       body: JSON.stringify({
-        model: "google/gemini-3.6-flash",
-        reasoning_effort: "none",
+        model: "google/gemini-3.8-flash",
         messages: [{ role: "system", content: system }, { role: "user", content: userMsg }],
         response_format: { type: "json_object" },
       }),

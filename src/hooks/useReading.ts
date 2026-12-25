@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
+import { appLanguageOf } from '@/lib/languages';
 import { isEnglish, readingStatus, readingVersion, subscribeToReading, translationOf, wantTranslation } from '@/lib/readingTranslation';
 
 let showEnglish = false;
@@ -23,7 +24,8 @@ function useShowEnglish(): [boolean, (on: boolean) => void] {
  */
 export function useReading() {
   const { i18n } = useTranslation();
-  const language = i18n.language ?? 'en';
+  // Devices say 'fr-FR'; translations are made and saved for 'fr'.
+  const language = appLanguageOf(i18n.language);
   const english = isEnglish(language);
   const [original, setOriginal] = useShowEnglish();
   const version = useSyncExternalStore(subscribeToReading, readingVersion, readingVersion);

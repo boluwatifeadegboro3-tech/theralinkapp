@@ -17,6 +17,13 @@ const json = (body: unknown, status = 200) =>
 
 const WATCHDOG_MS = 60000;
 const AT_ONCE = 8;
+// Tried in order. The next one takes over only when a request itself is
+// refused: a setting the model does not accept, or a model that was retired.
+const MODELS = [
+  { model: "google/gemini-3.8-flash", reasoning_effort: "none" },
+  { model: "google/gemini-3.8-flash" },
+  { model: "google/gemini-2.5-flash" },
+];
 const PER_PERSON_HOUR = 120;
 const EVERYONE_DAY = 6000;
 
@@ -84,14 +91,15 @@ Deno.serve(async (req) => {
     let stopped: "balance" | "busy" | null = null;
     // One text per question. Texts sent together could steer each other's
     // translations, and what is saved here is shown to everyone.
-    const translate = async (i: number) => {
+    let choice = 0;
+    const translate = async (i: number): Promise<void> => {
+      const used = choice;
       const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
         signal: controller.signal,
         body: JSON.stringify({
-          model: "google/gemini-3.6-flash",
-          reasoning_effort: "none",
+          ...MODELS[used],
           temperature: 0.2,
           messages: [
             { role: "system", content: system(NAMES[language]) },
@@ -102,7 +110,11 @@ Deno.serve(async (req) => {
       });
       if (!res.ok) {
         // Out of balance or busy is an expected state: the rest stays in English for now.
-        console.warn("translate-reading gateway", res.status);
+        console.warn("translate-reading gateway", res.status, MODELS[used].model, (await res.text().catch(() => "")).slice(0, 300));
+        if (res.status !== 402 && res.status !== 429 && used + 1 < MODELS.length) {
+          choice = Math.max(choice, used + 1);
+          return translate(i);
+        }
         stopped = res.status === 402 ? "balance" : "busy";
         return;
       }

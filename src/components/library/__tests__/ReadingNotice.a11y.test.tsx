@@ -55,6 +55,13 @@ describe('a Library page in another language', { timeout: 20000 }, () => {
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
 
+  it("asks in the app's own language when the device adds a country", async () => {
+    invoke.mockResolvedValue({ data: { translations: ["L'inquiétude va et vient."] }, error: null });
+    await open('fr-FR');
+    expect(await screen.findByText("L'inquiétude va et vient.", undefined, { timeout: 10000 })).toBeInTheDocument();
+    expect(invoke).toHaveBeenCalledWith('translate-reading', { body: { language: 'fr', texts: ['Worry comes and goes.'] } });
+  });
+
   it('asks for nothing in English', async () => {
     await open('en');
     expect(screen.queryByRole('button', { name: 'Show the English' })).not.toBeInTheDocument();
