@@ -1,3 +1,4 @@
+import { isTrustedScheduler } from '../_shared/scheduler.ts';
 import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
@@ -11,13 +12,8 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders })
   }
 
-  const cronSecret = Deno.env.get('CRON_SECRET');
-  const provided = req.headers.get('x-cron-secret');
-  const authHeader = req.headers.get('Authorization') || '';
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
-  const isCron = cronSecret && provided === cronSecret;
-  const isService = serviceKey && authHeader === `Bearer ${serviceKey}`;
-  if (!isCron && !isService) {
+  // Only our own scheduler or server may run this.
+  if (!(await isTrustedScheduler(req))) {
     return new Response(JSON.stringify({ error: 'Forbidden' }), {
       status: 403,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -25,9 +21,11 @@ Deno.serve(async (req) => {
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
   const supabase = createClient(supabaseUrl, serviceKey)
 
-  // Find unread messages older than 1 hour, not yet emailed
+  // Unread for over an hour, and not yet emailed. Anything older than two
+  // days is left alone: an email that late would only confuse.
   const { data: messages, error } = await supabase
     .from('therapist_client_messages')
     .select(
@@ -35,8 +33,11 @@ Deno.serve(async (req) => {
     )
     .is('read_at', null)
     .is('unread_email_sent_at', null)
-    .lt('created_at', new Date(Date.now() - 10 * 60 * 1000).toISOString())
-    .limit(100)
+    .eq('is_demo', false)
+    .lt('created_at', new Date(Date.now() - 60 * 60 * 1000).toISOString())
+    .gt('created_at', new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString())
+    .order('created_at', { ascending: true })
+    .limit(200)
 
   if (error) {
     console.error('Query failed', error)
@@ -49,7 +50,16 @@ Deno.serve(async (req) => {
   let sent = 0
   let skipped = 0
 
-  for (const msg of messages ?? []) {
+  // One email per conversation, however many messages are waiting in it.
+  const waiting = new Map<string, any[]>()
+  for (const m of messages ?? []) {
+    const key = `${m.therapist_client_id}:${m.sender_id}`
+    waiting.set(key, [...(waiting.get(key) ?? []), m])
+  }
+
+  for (const group of waiting.values()) {
+    const msg = group[0]
+    const ids = group.map((m) => m.id)
     const tc: any = msg.therapist_clients
     const senderId = msg.sender_id
     // Recipient is the other party
@@ -61,7 +71,7 @@ Deno.serve(async (req) => {
       await supabase
         .from('therapist_client_messages')
         .update({ unread_email_sent_at: new Date().toISOString() })
-        .eq('id', msg.id)
+        .in('id', ids)
       skipped++
       continue
     }
@@ -79,7 +89,7 @@ Deno.serve(async (req) => {
       await supabase
         .from('therapist_client_messages')
         .update({ unread_email_sent_at: new Date().toISOString() })
-        .eq('id', msg.id)
+        .in('id', ids)
       skipped++
       continue
     }
@@ -95,7 +105,7 @@ Deno.serve(async (req) => {
       await supabase
         .from('therapist_client_messages')
         .update({ unread_email_sent_at: new Date().toISOString() })
-        .eq('id', msg.id)
+        .in('id', ids)
       skipped++
       continue
     }
@@ -109,7 +119,6 @@ Deno.serve(async (req) => {
 
     try {
       const { error: invokeError } = await invokeAppEmail({
-          headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
             templateName: 'unread-message-notification',
             recipientEmail: recipient.email,
@@ -130,7 +139,7 @@ Deno.serve(async (req) => {
       await supabase
         .from('therapist_client_messages')
         .update({ unread_email_sent_at: new Date().toISOString() })
-        .eq('id', msg.id)
+        .in('id', ids)
       sent++
     } catch (e) {
       console.error('Send threw', e)

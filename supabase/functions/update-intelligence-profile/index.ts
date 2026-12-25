@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { requireAiConsent } from "../_shared/ai-consent.ts";
+import { consentAllows, getAiConsent, requireAiConsent } from "../_shared/ai-consent.ts";
+import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { writeDimensions } from "../_shared/wellbeing-dimensions.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
@@ -583,11 +584,7 @@ Deno.serve(async (req) => {
 
     const body = await req.json().catch(() => ({} as any));
     const authHeader = req.headers.get("Authorization") ?? "";
-    const cronSecret = Deno.env.get("CRON_SECRET");
-    const providedCron = req.headers.get("x-cron-secret");
-    const isCron = !!cronSecret && providedCron === cronSecret;
-    const isServiceRole = authHeader === `Bearer ${serviceKey}`;
-    const isInternal = isCron || isServiceRole;
+    const isInternal = await isTrustedScheduler(req);
 
     if (body?.all === true) {
       if (!isInternal) {
@@ -603,6 +600,7 @@ Deno.serve(async (req) => {
       let ok = 0;
       for (const uid of unique) {
         try {
+          if (!consentAllows(await getAiConsent(admin, uid), "personalization")) continue;
           const existing = await admin
             .from("user_intelligence_profile")
             .select("recent_insights, dismissed_insight_ids")

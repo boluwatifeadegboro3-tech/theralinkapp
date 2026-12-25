@@ -31,7 +31,7 @@ const UnreadMessageEmail = ({
         <Heading style={h1}>You have a new message</Heading>
         <Text style={text}>
           {senderName ? `${senderName} sent you a message` : 'You received a message'}{' '}
-          on {SITE_NAME} about an hour ago and it hasn't been opened yet.
+          on {SITE_NAME} more than an hour ago and it hasn't been opened yet.
         </Text>
         <Section style={{ textAlign: 'center', margin: '32px 0' }}>
           <Button href={url} style={button}>

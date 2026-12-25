@@ -5,6 +5,7 @@ import "../_shared/admin-only-delivery.ts";
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { isEmailSuppressed } from '../_shared/suppressed-emails.ts';
+import { isTrustedScheduler } from '../_shared/scheduler.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -34,14 +35,8 @@ async function generateUnsubscribeToken(userId: string): Promise<string> {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
-  // Authorization: require CRON_SECRET header or service-role bearer
-  const _cronSecret = Deno.env.get("CRON_SECRET");
-  const _provided = req.headers.get("x-cron-secret");
-  const _authHeader = req.headers.get("Authorization") || "";
-  const _serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  const _isCron = _cronSecret && _provided === _cronSecret;
-  const _isService = _serviceKey && _authHeader === `Bearer ${_serviceKey}`;
-  if (!_isCron && !_isService) {
+  // Only our own scheduler or server may run this.
+  if (!(await isTrustedScheduler(req))) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -64,7 +59,8 @@ Deno.serve(async (req) => {
     const { data: therapists } = await supabase
       .from('therapist_clients')
       .select('therapist_user_id')
-      .eq('status', 'active');
+      .eq('status', 'active')
+      .eq('is_demo', false);
 
     const uniqueTherapists = Array.from(new Set((therapists || []).map((r: any) => r.therapist_user_id)));
     const sent: any[] = [];
@@ -76,7 +72,8 @@ Deno.serve(async (req) => {
       .from('therapist_clients')
       .select('client_user_id')
       .in('therapist_user_id', uniqueTherapists)
-      .eq('status', 'active');
+      .eq('status', 'active')
+      .eq('is_demo', false);
     const allClientIds = Array.from(
       new Set((allActiveRels || []).map((r: any) => r.client_user_id).filter(Boolean))
     );
@@ -87,10 +84,13 @@ Deno.serve(async (req) => {
     if (allClientIds.length) {
       // Check-ins are never a reason to flag a client, and therapists never
       // see mood ratings, so only safeguarding alerts are read here.
-      const [{ data: allAlerts }, { data: allClientProfiles }] = await Promise.all([
+      const [{ data: allAlerts, error: alertsError }, { data: allClientProfiles }] = await Promise.all([
         supabase.from('safeguarding_alerts').select('client_user_id').in('client_user_id', allClientIds).gte('created_at', since),
         supabase.from('profiles').select('id, nickname').in('id', allClientIds),
       ]);
+
+      // Never send "no safeguarding alerts" when they could not be read.
+      if (alertsError) throw alertsError;
 
       for (const row of (allAlerts || []) as any[]) {
         alertCountByClient.set(row.client_user_id, (alertCountByClient.get(row.client_user_id) || 0) + 1);
@@ -127,7 +127,8 @@ Deno.serve(async (req) => {
         .from('therapist_clients')
         .select('id, client_user_id')
         .eq('therapist_user_id', therapistId)
-        .eq('status', 'active');
+        .eq('status', 'active')
+      .eq('is_demo', false);
       const clientIds = (rels || []).map((r: any) => r.client_user_id).filter(Boolean);
       const relIds = (rels || []).map((r: any) => r.id);
 
