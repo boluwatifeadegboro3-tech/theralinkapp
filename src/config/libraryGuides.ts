@@ -25,6 +25,7 @@ import { REMAINING_REWRITES_3 } from './libraryGuidesClinical21';
 import { REMAINING_REWRITES_4 } from './libraryGuidesClinical22';
 import { REMAINING_REWRITES_5 } from './libraryGuidesClinical23';
 import { REMAINING_REWRITES_6 } from './libraryGuidesClinical24';
+import { GUIDE_DEPTH_1 } from './libraryDepth1';
 const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6, ...CLINICAL_GUIDES_7, ...CLINICAL_GUIDES_8, ...CLINICAL_GUIDES_9, ...CLINICAL_GUIDES_10, ...CLINICAL_GUIDES_11, ...CLINICAL_GUIDES_12];
 const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES, ...IDENTITY_REWRITES, ...HEALTH_REWRITES, ...EVERYDAY_REWRITES_A, ...EVERYDAY_REWRITES_B, ...PRESSURE_REWRITES_A, ...PRESSURE_REWRITES_B, ...PRESSURE_REWRITES_C, ...PRESSURE_REWRITES_D, ...REMAINING_REWRITES_1, ...REMAINING_REWRITES_2, ...REMAINING_REWRITES_3, ...REMAINING_REWRITES_4, ...REMAINING_REWRITES_5, ...REMAINING_REWRITES_6 };
 /**
@@ -1473,6 +1474,18 @@ for (const guide of LIBRARY_GUIDES) {
     { heading: 'In everyday life', body: depth.everyday },
     { heading: 'When to look for more support', body: depth.support },
   );
+}
+
+// Extra depth for reads that were complete but short: new sections go just
+// before "When to look for more support", so that stays last.
+const GUIDE_DEPTH = { ...GUIDE_DEPTH_1 };
+for (const guide of LIBRARY_GUIDES) {
+  const depth = GUIDE_DEPTH[guide.id];
+  if (!depth) continue;
+  const at = guide.sections.findIndex((sec) => sec.heading === 'When to look for more support');
+  const extra = depth.sections.filter((sec) => !guide.sections.some((own) => own.heading === sec.heading));
+  guide.sections.splice(at === -1 ? guide.sections.length : at, 0, ...extra.map((sec) => ({ ...sec })));
+  for (const ref of depth.extraReferences ?? []) if (!guide.references.includes(ref)) guide.references.push(ref);
 }
 
 // Reading time comes from the words actually on the page (about 200 words a
