@@ -7,8 +7,9 @@ interface Topics { exercises: string[]; practices: string[] }
 const t = (exercises: string, practices: string): Topics => ({ exercises: exercises.split(' '), practices: practices.split(' ') });
 
 export const FOCUS_TOPICS: Record<string, Topics> = {
-  mind_wont_switch_off: t('thought-loop sleep-difficulties', 'worry sleep'),
-  cant_switch_mind_off: t('thought-loop sleep-difficulties', 'worry sleep'),
+  // Also what people who chose "anxiety" at sign-up in the older version are stored as.
+  mind_wont_switch_off: t('thought-loop sleep-difficulties anxious-now', 'worry sleep'),
+  cant_switch_mind_off: t('thought-loop sleep-difficulties anxious-now', 'worry sleep'),
   overthinking_everything: t('thought-loop anxious-now', 'worry thoughts'),
   everything_heavier: t('low-mood running-empty', 'mood kindness'),
   everything_too_much: t('running-empty anxious-now', 'body focus'),
@@ -128,9 +129,9 @@ export const FOCUS_TOPICS: Record<string, Topics> = {
 
 const MAX_TOPICS = 8;
 
-/** The closest topic of every focus area first, then the second choices. */
+/** The closest topic of every focus area first, then the second choices, and so on. */
 export function topicsForFocus(focusIds: string[], kind: keyof Topics, available: string[]): string[] {
   const lists = focusIds.map((id) => FOCUS_TOPICS[id]?.[kind] ?? []);
-  const ordered = [0, 1].flatMap((i) => lists.map((l) => l[i]).filter(Boolean));
+  const ordered = [0, 1, 2].flatMap((i) => lists.map((l) => l[i]).filter(Boolean));
   return [...new Set(ordered)].filter((id) => available.includes(id)).slice(0, MAX_TOPICS);
 }

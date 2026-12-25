@@ -3,7 +3,7 @@ import { renderHook } from '@testing-library/react';
 import { NEEDS, planForNeeds } from '../needs';
 import { FOCUS_TOPICS, topicsForFocus } from '../focusTopics';
 import { PRACTICE_GROUP_BY_NAME, NEW_PRACTICE_GROUPS } from '../practiceGroups';
-import { LIFE_EXPERIENCE_GROUPS } from '@/lib/lifeExperiences';
+import { LIFE_EXPERIENCE_GROUPS, flattenItemIds } from '@/lib/lifeExperiences';
 import { isValidAppRoute } from '@/lib/appRoutes';
 import { useNeedGroups } from '@/components/tools/useToolSections';
 
@@ -55,5 +55,9 @@ describe('topics for a focus area', () => {
   it('puts the closest topic of each focus area first, without repeats', () => {
     expect(topicsForFocus(['feel_lonely', 'burnt_out', 'work_stressing_me'], 'exercises', exercises)).toEqual(['loneliness', 'running-empty', 'work-study']);
     expect(topicsForFocus([], 'exercises', exercises)).toEqual([]);
+  });
+
+  it('still shows Anxious to people who chose anxiety on the old sign-up', () => {
+    expect(topicsForFocus(flattenItemIds(['anxiety']), 'exercises', exercises)).toContain('anxious-now');
   });
 });
