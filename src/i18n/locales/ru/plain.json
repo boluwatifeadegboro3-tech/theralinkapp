@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Не удалось загрузить ваш ежедневный план.",
   "the answers you wrote": "ответы, которые вы написали",
   "your evening answer": "ваш вечерний ответ",
-  "{{done}} of {{total}} done today": "Сделано сегодня: {{done}} из {{total}}"
+  "{{done}} of {{total}} done today": "Сделано сегодня: {{done}} из {{total}}",
+  "Day {{number}} done": "День {{number}} пройден",
+  "Well done for showing up today. Tomorrow opens with:": "Хорошо, что вы пришли сегодня. Завтра начнётся с:",
+  "Back to Home": "На главную",
+  "Done for today. The next day opens tomorrow.": "На сегодня всё. Следующий день откроется завтра."
 }

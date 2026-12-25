@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "మీ రోజువారీ ప్రణాళికను లోడ్ చేయలేకపోయాం.",
   "the answers you wrote": "మీరు రాసిన సమాధానాలు",
   "your evening answer": "మీ సాయంత్రం సమాధానం",
-  "{{done}} of {{total}} done today": "ఈ రోజు పూర్తయినవి: {{done}} / {{total}}"
+  "{{done}} of {{total}} done today": "ఈ రోజు పూర్తయినవి: {{done}} / {{total}}",
+  "Day {{number}} done": "రోజు {{number}} పూర్తయింది",
+  "Well done for showing up today. Tomorrow opens with:": "ఈ రోజు వచ్చినందుకు అభినందనలు. రేపు ఇలా మొదలవుతుంది:",
+  "Back to Home": "హోమ్‌కు తిరిగి వెళ్ళండి",
+  "Done for today. The next day opens tomorrow.": "ఈ రోజుకు పూర్తయింది. తర్వాతి రోజు రేపు తెరుచుకుంటుంది."
 }

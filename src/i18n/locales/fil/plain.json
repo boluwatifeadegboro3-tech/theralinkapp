@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Hindi ma-load ang araw-araw mong plano.",
   "the answers you wrote": "ang mga sagot na isinulat mo",
   "your evening answer": "ang sagot mo sa gabi",
-  "{{done}} of {{total}} done today": "Tapos ngayong araw: {{done}} sa {{total}}"
+  "{{done}} of {{total}} done today": "Tapos ngayong araw: {{done}} sa {{total}}",
+  "Day {{number}} done": "Tapos na ang araw {{number}}",
+  "Well done for showing up today. Tomorrow opens with:": "Magaling at nagpakita ka ngayon. Bukas ay magsisimula sa:",
+  "Back to Home": "Bumalik sa Home",
+  "Done for today. The next day opens tomorrow.": "Tapos na para ngayong araw. Bubukas bukas ang susunod na araw."
 }

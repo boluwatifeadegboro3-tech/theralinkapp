@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Nie udało się wczytać Twojego planu dnia.",
   "the answers you wrote": "odpowiedzi, które napisałeś",
   "your evening answer": "Twoja wieczorna odpowiedź",
-  "{{done}} of {{total}} done today": "Zrobione dziś: {{done}} z {{total}}"
+  "{{done}} of {{total}} done today": "Zrobione dziś: {{done}} z {{total}}",
+  "Day {{number}} done": "Dzień {{number}} ukończony",
+  "Well done for showing up today. Tomorrow opens with:": "Dobrze, że dziś się pojawiłeś. Jutro zaczynasz od:",
+  "Back to Home": "Wróć do strony głównej",
+  "Done for today. The next day opens tomorrow.": "Na dziś gotowe. Kolejny dzień otworzy się jutro."
 }

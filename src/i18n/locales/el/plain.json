@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Δεν ήταν δυνατή η φόρτωση του ημερήσιου πλάνου σας.",
   "the answers you wrote": "τις απαντήσεις που γράψατε",
   "your evening answer": "τη βραδινή σας απάντηση",
-  "{{done}} of {{total}} done today": "Ολοκληρώθηκαν σήμερα: {{done}} από {{total}}"
+  "{{done}} of {{total}} done today": "Ολοκληρώθηκαν σήμερα: {{done}} από {{total}}",
+  "Day {{number}} done": "Η ημέρα {{number}} ολοκληρώθηκε",
+  "Well done for showing up today. Tomorrow opens with:": "Μπράβο που ήσασταν εδώ σήμερα. Αύριο ξεκινά με:",
+  "Back to Home": "Πίσω στην Αρχική",
+  "Done for today. The next day opens tomorrow.": "Τελειώσατε για σήμερα. Η επόμενη ημέρα ανοίγει αύριο."
 }

@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Check } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -16,7 +16,7 @@ import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { useDailyPlan } from '@/hooks/useDailyPlan';
 import { useSay } from '@/i18n/plain';
 import { DAILY_PLANS, type DailyPlan } from '@/config/dailyPlans';
-import { currentPlanDay, fillPlanText, planFinished, PLAN_STEPS, type PlanAnswers, type PlanStep } from '@/lib/dailyPlan';
+import { currentPlanDay, fillPlanText, PLAN_STEPS, type PlanAnswers, type PlanStep } from '@/lib/dailyPlan';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { hourLabel } from '@/lib/dailyPlan';
@@ -105,6 +105,15 @@ function PlanDayView({ plan, answers, dayNumber, today, row, onToggle, onSaveNot
   const fill = (s: string) => fillPlanText(read(s), s, answers, { situation: read(plan.defaults.situation), goal: read(plan.defaults.goal) }, hourLabel(answers.time, i18n.language));
   const words = [answers.situation ?? '', answers.goal ?? ''];
   const done = (s: PlanStep) => row?.done_steps.includes(s) ?? false;
+  const allDone = PLAN_STEPS.every(done);
+  const next = plan.days[dayNumber];
+  // When the last step is ticked, bring the "day done" card into view so finishing is noticed.
+  const doneRef = useRef<HTMLDivElement>(null);
+  const wasDone = useRef(allDone);
+  useEffect(() => {
+    if (allDone && !wasDone.current) doneRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+    wasDone.current = allDone;
+  }, [allDone]);
   const labels: Record<PlanStep, string> = {
     morning: `${say('Morning')} · ${hourLabel(answers.time, i18n.language)}`,
     action: say('During your day'),
@@ -154,7 +163,29 @@ function PlanDayView({ plan, answers, dayNumber, today, row, onToggle, onSaveNot
         ))}
       </ul>
       {dayNumber < today && <Link to="?" replace className="mt-5 block w-full rounded-full border border-card-border bg-card py-3.5 text-center text-[15px] font-semibold text-forest">{say('Back to today')}</Link>}
-      <p className="mt-6 text-center text-[13px] text-muted-foreground">{say('The next day opens tomorrow. Missed a day? You carry on where you left off.')}</p>
+      {allDone && dayNumber === today ? (
+        <div ref={doneRef} role="status" className="mt-5 rounded-[22px] bg-forest p-5 text-background">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-background/15"><Check className="h-5 w-5" aria-hidden="true" /></span>
+          <p className="mt-3 font-display text-[22px] leading-snug">{say('Day {{number}} done', { number: dayNumber })}</p>
+          {next ? (
+            <>
+              <p className="mt-1 text-[14px] leading-relaxed text-background/85">{say('Well done for showing up today. Tomorrow opens with:')}</p>
+              <p className="mt-3 rounded-[14px] bg-background/10 px-4 py-3 text-[14.5px] leading-relaxed">
+                <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-background/70">{say('Day {{number}}', { number: dayNumber + 1 })}</span>
+                <span className="mt-0.5 block font-semibold">{fill(next.title)}</span>
+                <span className="mt-0.5 block text-background/80">{fill(next.idea)}</span>
+              </p>
+            </>
+          ) : (
+            <p className="mt-1 text-[14px] leading-relaxed text-background/85">{say('You finished all {{number}} days. Keep the habits that helped.', { number: plan.days.length })}</p>
+          )}
+          <Link to="/dashboard" className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-background px-5 text-[14.5px] font-semibold text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-forest">
+            {say('Back to Home')}<ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+          </Link>
+        </div>
+      ) : (
+        <p className="mt-6 text-center text-[13px] text-muted-foreground">{say('The next day opens tomorrow. Missed a day? You carry on where you left off.')}</p>
+      )}
       <Link to={`/plan/${plan.area}?setup=1`} className="mt-2 block text-center text-[13px] font-medium text-forest underline-offset-4 hover:underline">{say('Change my answers')}</Link>
     </div>
   );
@@ -204,9 +235,6 @@ export default function DailyPlanPage() {
             <>
               {mine?.status !== 'active' && (
                 <button type="button" onClick={() => void start(area, mine?.answers ?? {})} className="mb-4 w-full rounded-full border border-card-border bg-card py-3 text-[14.5px] font-semibold text-forest">{say('Make this my plan on Home')}</button>
-              )}
-              {planFinished(days, plan.days.length) && dayNumber === today && (
-                <p className="mb-4 rounded-[16px] bg-sage-pale/70 px-4 py-3 text-[14px] text-forest">{say('You finished all {{number}} days. Keep the habits that helped.', { number: plan.days.length })}</p>
               )}
               <PlanDayView
                 key={dayNumber}

@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "आपकी रोज़ की योजना लोड नहीं हो सकी।",
   "the answers you wrote": "आपके लिखे जवाब",
   "your evening answer": "आपका शाम का जवाब",
-  "{{done}} of {{total}} done today": "आज पूरे हुए: {{done}} / {{total}}"
+  "{{done}} of {{total}} done today": "आज पूरे हुए: {{done}} / {{total}}",
+  "Day {{number}} done": "दिन {{number}} पूरा",
+  "Well done for showing up today. Tomorrow opens with:": "आज आने के लिए शाबाश। कल की शुरुआत इससे होगी:",
+  "Back to Home": "होम पर वापस जाएँ",
+  "Done for today. The next day opens tomorrow.": "आज के लिए पूरा। अगला दिन कल खुलेगा।"
 }

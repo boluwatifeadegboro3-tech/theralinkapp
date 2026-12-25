@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "আপনার দৈনিক পরিকল্পনা লোড করা যায়নি।",
   "the answers you wrote": "আপনার লেখা উত্তরগুলো",
   "your evening answer": "আপনার সন্ধ্যার উত্তর",
-  "{{done}} of {{total}} done today": "আজ সম্পন্ন: {{done}} / {{total}}"
+  "{{done}} of {{total}} done today": "আজ সম্পন্ন: {{done}} / {{total}}",
+  "Day {{number}} done": "দিন {{number}} সম্পন্ন",
+  "Well done for showing up today. Tomorrow opens with:": "আজ আসার জন্য সাধুবাদ। আগামীকাল শুরু হবে:",
+  "Back to Home": "হোমে ফিরে যান",
+  "Done for today. The next day opens tomorrow.": "আজকের মতো শেষ। পরের দিন আগামীকাল খুলবে।"
 }

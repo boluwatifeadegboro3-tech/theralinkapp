@@ -5,7 +5,7 @@ export const ANXIETY_PLAN: DailyPlan = {
   title: 'Your 4-week anxiety plan',
   summary: 'Each day: one small step in the morning, one thing to do during your day, and a quick evening check. Built around the situations you name.',
   situationQuestion: 'Where does anxiety get in your way most?',
-  situations: ['Work or study', 'Social situations', 'Health', 'The future', 'At night'],
+  situations: ['Work or study', 'Social situations', 'My health', 'The future', 'Nights'],
   goalQuestion: 'What would you like to be able to do?',
   goalPlaceholder: 'For example: speak up in team meetings',
   defaults: { situation: 'the situations that make you anxious', goal: 'the things anxiety stops you doing' },

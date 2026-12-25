@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "โหลดแผนรายวันของคุณไม่ได้",
   "the answers you wrote": "คำตอบที่คุณเขียน",
   "your evening answer": "คำตอบตอนเย็นของคุณ",
-  "{{done}} of {{total}} done today": "ทำแล้ววันนี้: {{done}} จาก {{total}}"
+  "{{done}} of {{total}} done today": "ทำแล้ววันนี้: {{done}} จาก {{total}}",
+  "Day {{number}} done": "วันที่ {{number}} เสร็จแล้ว",
+  "Well done for showing up today. Tomorrow opens with:": "เยี่ยมมากที่มาวันนี้ พรุ่งนี้เริ่มด้วย:",
+  "Back to Home": "กลับไปหน้าหลัก",
+  "Done for today. The next day opens tomorrow.": "เสร็จสำหรับวันนี้แล้ว วันถัดไปจะเปิดพรุ่งนี้"
 }

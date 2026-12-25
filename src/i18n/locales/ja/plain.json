@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "毎日のプランを読み込めませんでした。",
   "the answers you wrote": "あなたが書いた回答",
   "your evening answer": "夜の回答",
-  "{{done}} of {{total}} done today": "今日の完了：{{done}}/{{total}}"
+  "{{done}} of {{total}} done today": "今日の完了：{{done}}/{{total}}",
+  "Day {{number}} done": "{{number}}日目 完了",
+  "Well done for showing up today. Tomorrow opens with:": "今日も取り組めましたね。明日はこちらから始まります：",
+  "Back to Home": "ホームに戻る",
+  "Done for today. The next day opens tomorrow.": "今日はここまで。次の日は明日開きます。"
 }

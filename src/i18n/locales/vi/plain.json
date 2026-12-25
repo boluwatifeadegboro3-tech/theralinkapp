@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Không tải được kế hoạch hằng ngày của bạn.",
   "the answers you wrote": "những câu trả lời bạn đã viết",
   "your evening answer": "câu trả lời buổi tối của bạn",
-  "{{done}} of {{total}} done today": "Đã làm hôm nay: {{done}} / {{total}}"
+  "{{done}} of {{total}} done today": "Đã làm hôm nay: {{done}} / {{total}}",
+  "Day {{number}} done": "Đã xong ngày {{number}}",
+  "Well done for showing up today. Tomorrow opens with:": "Làm tốt lắm vì đã có mặt hôm nay. Ngày mai bắt đầu với:",
+  "Back to Home": "Về Trang chủ",
+  "Done for today. The next day opens tomorrow.": "Xong cho hôm nay. Ngày tiếp theo mở vào ngày mai."
 }

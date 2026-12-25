@@ -49,18 +49,23 @@ export function useDailyPlan(area?: string) {
   }, [user, area, key, setFailed]);
 
   /** Starts (or restarts with new answers) the plan for a topic and makes it the active one. */
+  /**
+   * Starts (or restarts with new answers) the plan for a topic and makes it the
+   * active one. An existing plan is updated by id: an upsert would let the
+   * database's "pause other plans" trigger touch the same row twice and fail.
+   */
   const start = useCallback(async (topic: string, answers: PlanAnswers): Promise<boolean> => {
     if (!user) return false;
-    const { data, error } = await supabase
-      .from('user_daily_plans')
-      .upsert({ user_id: user.id, area: topic, answers: answers as never, status: 'active' }, { onConflict: 'user_id,area' })
-      .select('id, area, answers, status, started_at')
-      .single();
+    const existing = plans.find((p) => p.area === topic);
+    const query = existing
+      ? supabase.from('user_daily_plans').update({ answers: answers as never, status: 'active' }).eq('id', existing.id)
+      : supabase.from('user_daily_plans').insert({ user_id: user.id, area: topic, answers: answers as never, status: 'active' });
+    const { data, error } = await query.select('id, area, answers, status, started_at').single();
     if (error || !data) { notifyChangeFailed(); return false; }
     const row = { ...data, answers: (data.answers ?? {}) as PlanAnswers };
     setPlans((prev) => [...prev.filter((p) => p.area !== topic).map((p) => (p.status === 'active' ? { ...p, status: 'paused' } : p)), row]);
     return true;
-  }, [user]);
+  }, [user, plans]);
 
   const writeDay = useCallback(async (next: PlanDayRow, previous: PlanDayRow[], onFail: () => void) => {
     if (!user || !plan) return false;

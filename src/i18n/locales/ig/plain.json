@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Enweghị ike ibunye atụmatụ kwa ụbọchị gị.",
   "the answers you wrote": "azịza ndị i dere",
   "your evening answer": "azịza mgbede gị",
-  "{{done}} of {{total}} done today": "Emere taa: {{done}} n'ime {{total}}"
+  "{{done}} of {{total}} done today": "Emere taa: {{done}} n'ime {{total}}",
+  "Day {{number}} done": "Ụbọchị {{number}} agwụla",
+  "Well done for showing up today. Tomorrow opens with:": "Daalụ maka ịbịa taa. Echi ga-amalite na:",
+  "Back to Home": "Laghachi n'Ụlọ",
+  "Done for today. The next day opens tomorrow.": "Ọ gwụla maka taa. Ụbọchị na-esote ga-emeghe echi."
 }
