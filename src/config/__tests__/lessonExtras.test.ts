@@ -15,3 +15,16 @@ describe('lessonExtras', () => {
     expect(lessonExtras('Introduction', 'Welcome', 'Some opening words.')).toBeNull();
   });
 });
+
+describe('lessons in the newer courses', () => {
+  it.each([
+    ['Boom and bust', 'Living well with long-term illness and pain', 'living-with-illness'],
+    ['Fear of fear', 'Understanding and easing panic attacks', 'panic-reset'],
+    ['Body noise', "Health worries that won't settle", 'health-worry-check'],
+    ['Hidden compulsions', 'Intrusive thoughts and OCD', 'ride-out-a-compulsion'],
+    ['The first days and weeks', 'After a betrayal', 'after-betrayal'],
+    ['Waves of grief', 'Separating well: the end of a long relationship', 'co-parenting-message'],
+  ])('%s (%s) offers a fitting exercise', (title, course, first) => {
+    expect(lessonExtras(title, course, '')?.exercises[0]).toBe(first);
+  });
+});
