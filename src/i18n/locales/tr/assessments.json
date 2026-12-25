@@ -76,7 +76,6 @@
     "scoreLabel": "Puan: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Son 2 hafta içinde, zamanın ne kadarında...",
     "introDass21": "Geçtiğimiz hafta boyunca, aşağıdaki ifadelerin sizin için ne kadar geçerli olduğunu değerlendirin:",
     "introDefault": "Son 2 haftada, aşağıdaki sorunlardan ne sıklıkla rahatsız oldunuz:",
     "importantQuestion": "Önemli Soru",
@@ -186,13 +185,6 @@
       "6": "Kolayca sinirlenme veya öfkelenme",
       "7": "Korkunç bir şey olacakmış gibi korku hissetme"
     },
-    "who5": {
-      "1": "Neşeli ve keyifli hissettim",
-      "2": "Sakin ve rahat hissettim",
-      "3": "Aktif ve dinç hissettim",
-      "4": "Dinlenmiş ve tazelenmiş hissederek uyandım",
-      "5": "Günlük hayatım ilgimi çeken şeylerle doluydu"
-    },
     "dass21": {
       "1": "Sakinleşmeyi zor buldum",
       "2": "Ağzımın kuruduğunun farkına vardım",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Hiçbir zaman",
-      "someOfTime": "Zamanın bir kısmında",
-      "lessThanHalf": "Zamanın yarısından azında",
-      "moreThanHalf": "Zamanın yarısından fazlasında",
-      "mostOfTime": "Zamanın çoğunda",
-      "allOfTime": "Her zaman"
-    },
     "dass21": {
       "didNotApply": "Bana hiç uygulanmadı",
       "someDegree": "Bana bir dereceye kadar, ya da bazen uygulandı",

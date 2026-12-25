@@ -4799,9 +4799,6 @@
   "Widely used in primary and secondary care to track change over time.": "Laajasti käytössä perusterveydenhuollossa ja erikoissairaanhoidossa muutoksen seuraamiseen ajan mittaan.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Yleistyneen ahdistuksen oireiden vaikeusaste viimeisten kahden viikon aikana.",
   "A short, well-established screening and monitoring measure for anxiety.": "Lyhyt, vakiintunut ahdistuksen seulonta- ja seurantamittari.",
-  "WHO-5 Wellbeing Index": "WHO-5-hyvinvointi-indeksi",
-  "Subjective wellbeing over the past two weeks.": "Koettu hyvinvointi viimeisten kahden viikon aikana.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Lyhyt yleisen hyvinvoinnin mittari, joka ei leimaa sairaaksi ja soveltuu toistuvaan käyttöön.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink yhdistää vakiintuneita psykologisia lähestymistapoja ja validoituja arviointimenetelmiä mielen hyvinvoinnin tueksi. Alusta on suunniteltu tukemaan päteviä mielenterveyden ammattilaisia, ei korvaamaan heitä.",
   "Therapeutic approaches": "Terapeuttiset lähestymistavat",
   "Validated assessments": "Validoidut arvioinnit",
@@ -4910,7 +4907,6 @@
   "Prepare for each session": "Valmistaudu jokaiseen istuntoon",
   "A pre-session brief brings together what a client has logged since you last met.": "Istuntoa edeltävä kooste kokoaa yhteen, mitä asiakas on kirjannut viime tapaamisenne jälkeen.",
   "Clinical workflows in one place": "Kliininen työ yhdessä paikassa",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Istuntomuistiinpanot, validoidut arvioinnit, kuten PHQ-9, GAD-7 ja WHO-5, sekä videoistunnot.",
   "Be found by new clients": "Uudet asiakkaat löytävät sinut",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Julkinen profiili Theralinkin hakemistossa. Valitset maat, joista otat asiakkaita, työskenteletkö verkossa vai paikan päällä ja tarjoatko tulojen mukaan joustavaa palkkiota.",
   "A quick check-in puts words to how you are doing today.": "Nopea tilannekatsaus pukee sanoiksi, miten voit tänään.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Itseluottamus",
   "Worry": "Huoli",
   "Pain and illness": "Kipu ja sairaus",
-  "Exercises": "Harjoitukset"
+  "Exercises": "Harjoitukset",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Istuntomuistiinpanot, validoidut arvioinnit, kuten PHQ-9, GAD-7 ja DASS-21, sekä videoistunnot.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Masennus, ahdistus ja stressi viimeisen viikon aikana.",
+  "Covers depression, anxiety and stress together.": "Kattaa masennuksen, ahdistuksen ja stressin yhdessä.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Alla oleva tutkimus koskee näitä menetelmiä ja kyselyitä. Theralinkiä itseään ei ole vielä testattu kliinisessä tutkimuksessa."
 }

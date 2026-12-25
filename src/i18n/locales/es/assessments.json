@@ -76,7 +76,6 @@
     "scoreLabel": "Puntuación: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Durante las últimas 2 semanas, ¿qué parte del tiempo...",
     "introDass21": "Durante la última semana, por favor califica cuánto se aplicó cada afirmación a ti:",
     "introDefault": "Durante las últimas 2 semanas, ¿con qué frecuencia te ha molestado:",
     "importantQuestion": "Pregunta Importante",
@@ -186,13 +185,6 @@
       "6": "Volverse fácilmente molesto/a o irritable",
       "7": "Sentir miedo como si algo terrible fuera a pasar"
     },
-    "who5": {
-      "1": "Me he sentido alegre y de buen humor",
-      "2": "Me he sentido tranquilo/a y relajado/a",
-      "3": "Me he sentido activo/a y enérgico/a",
-      "4": "Me he despertado sintiéndome fresco/a y descansado/a",
-      "5": "Mi vida diaria ha estado llena de cosas que me interesan"
-    },
     "dass21": {
       "1": "Me costó calmarme",
       "2": "Noté que tenía la boca seca",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "En ningún momento",
-      "someOfTime": "Algunas veces",
-      "lessThanHalf": "Menos de la mitad del tiempo",
-      "moreThanHalf": "Más de la mitad del tiempo",
-      "mostOfTime": "La mayor parte del tiempo",
-      "allOfTime": "Todo el tiempo"
-    },
     "dass21": {
       "didNotApply": "No se aplicó en absoluto a mí",
       "someDegree": "Se aplicó a mí en cierto grado, o algunas veces",

@@ -2422,8 +2422,7 @@
   },
   "toolkitPage": {
     "meta": {
-      "title": "Din værktøjskasse | Theralink",
-      "description": "Evidensbaserede øvelser til svære øjeblikke, og færdigheder du kan øve igen."
+      "title": "Din værktøjskasse | Theralink"
     },
     "backAriaLabel": "Tilbage",
     "heading": "Værktøjskasse",

@@ -139,10 +139,7 @@
       "question": "Theralink è conforme al GDPR e al Data Protection Act del Regno Unito?",
       "answer": "I dati dei clienti sono protetti con crittografia in transito e a riposo, e i controlli di accesso limitano chi può vederli. Leggi la nostra <privacy>informativa sulla privacy</privacy> completa per i dettagli su ubicazione e conservazione dei dati."
     },
-    "q2": {
-      "question": "Theralink è allineato all'HIPAA?",
-      "answer": "Theralink è progettato secondo standard allineati all'HIPAA (crittografia, controlli di accesso, registrazione delle attività). Attualmente non firmiamo Business Associate Agreement, quindi le entità coperte negli USA dovrebbero verificare le proprie esigenze di conformità prima dell'uso clinico."
-    },
+    "q2": {},
     "q3": {
       "question": "Come invito i miei clienti?",
       "answer": "Dalla tua console terapeuta invii un invito email personale. Il tuo cliente si registra in meno di un minuto e si unisce al tuo elenco di clienti. completamente gratuito per lui."
@@ -365,7 +362,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Basato sull'evidenza per progettazione",
-        "body": "Gli strumenti si basano su CBT, ACT, DBT e pratiche di mindfulness, insieme a misure validate come PHQ-9, GAD-7 e WHO-5.",
+        "body": "Gli strumenti si basano su CBT, ACT, DBT e pratiche di mindfulness, insieme a misure validate come PHQ-9, GAD-7 e DASS-21.",
         "cta": "Leggi l'evidenza clinica"
       },
       "aiAssists": {

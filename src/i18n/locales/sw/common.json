@@ -1189,7 +1189,8 @@
     "makeMoment": "Tengeneza hatua zangu",
     "thinking": "Inatafuta kinachofaa zaidi…",
     "notQuite": "Si hiki hasa? Tengeneza Wakati wako mwenyewe",
-    "footnote": "Inalinganishwa kwa maana, si maneno yenyewe. Hakuna unachoandika kinachohifadhiwa."
+    "footnote": "Inalinganishwa kwa maana, si maneno yenyewe. Hakuna unachoandika kinachohifadhiwa.",
+    "footnotePlain": "Hakuna unachoandika kinachohifadhiwa."
   },
   "selfHarmHelpNote": {
     "link": "Pata msaada sasa",

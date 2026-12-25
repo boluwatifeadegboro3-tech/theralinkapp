@@ -3671,9 +3671,6 @@
   "Widely used in primary and secondary care to track change over time.": "காலப்போக்கில் மாற்றத்தைக் கண்காணிக்க, முதல்நிலை மற்றும் இரண்டாம் நிலை மருத்துவத்தில் பரவலாகப் பயன்படுத்தப்படுகிறது.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "கடந்த இரண்டு வாரங்களில் பொதுவான பதற்ற அறிகுறிகளின் தீவிரம்.",
   "A short, well-established screening and monitoring measure for anxiety.": "பதற்றத்தைக் கண்டறியவும் கண்காணிக்கவும் பயன்படும் சிறிய, நன்கு நிலைநாட்டப்பட்ட அளவீடு.",
-  "WHO-5 Wellbeing Index": "WHO-5 நல்வாழ்வுக் குறியீடு",
-  "Subjective wellbeing over the past two weeks.": "கடந்த இரண்டு வாரங்களில் ஒருவர் தாமே உணர்ந்த நல்வாழ்வு.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "பொதுவான நல்வாழ்வுக்கான சிறிய அளவீடு; நோயாக முத்திரை குத்தாதது, மீண்டும் மீண்டும் பயன்படுத்த ஏற்றது.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "மனநலத்திற்கு ஆதரவளிக்க, நிலைநாட்டப்பட்ட உளவியல் அணுகுமுறைகளையும் சரிபார்க்கப்பட்ட மதிப்பீட்டுக் கருவிகளையும் Theralink பயன்படுத்துகிறது. இந்தத் தளம் தகுதி பெற்ற மனநல நிபுணர்களுக்கு ஆதரவளிக்கவே வடிவமைக்கப்பட்டது, அவர்களுக்கு மாற்றாக அல்ல.",
   "Therapeutic approaches": "சிகிச்சை அணுகுமுறைகள்",
   "Validated assessments": "சரிபார்க்கப்பட்ட மதிப்பீடுகள்",
@@ -3782,7 +3779,6 @@
   "Prepare for each session": "ஒவ்வோர் அமர்வுக்கும் தயாராகுங்கள்",
   "A pre-session brief brings together what a client has logged since you last met.": "நீங்கள் கடைசியாகச் சந்தித்ததிலிருந்து வாடிக்கையாளர் பதிவு செய்தவற்றை, அமர்வுக்கு முந்தைய சுருக்கம் ஒன்றாகத் தருகிறது.",
   "Clinical workflows in one place": "மருத்துவப் பணிகள் ஒரே இடத்தில்",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "அமர்வுக் குறிப்புகள், PHQ-9, GAD-7, WHO-5 போன்ற சரிபார்க்கப்பட்ட மதிப்பீடுகள், மற்றும் வீடியோ அமர்வுகள்.",
   "Be found by new clients": "புதிய வாடிக்கையாளர்கள் உங்களைக் கண்டறியட்டும்",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Theralink பட்டியலில் ஒரு பொதுச் சுயவிவரம். எந்த நாடுகளிலிருந்து வாடிக்கையாளர்களை ஏற்பது, ஆன்லைனிலா நேரிலா பணியாற்றுவது, வருமானத்திற்கேற்ப மாறும் கட்டணம் வழங்குவதா என்பதை நீங்களே தேர்ந்தெடுக்கிறீர்கள்.",
   "A quick check-in puts words to how you are doing today.": "இன்று நீங்கள் எப்படி இருக்கிறீர்கள் என்பதை ஒரு விரைவான செக்-இன் வார்த்தைகளில் சொல்ல உதவும்.",
@@ -5785,5 +5781,10 @@
   "Confidence": "தன்னம்பிக்கை",
   "Worry": "கவலை",
   "Pain and illness": "வலியும் நோயும்",
-  "Exercises": "பயிற்சிகள்"
+  "Exercises": "பயிற்சிகள்",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "அமர்வுக் குறிப்புகள், PHQ-9, GAD-7, DASS-21 போன்ற சரிபார்க்கப்பட்ட மதிப்பீடுகள், மற்றும் வீடியோ அமர்வுகள்.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "கடந்த வாரத்தின் மனச்சோர்வு, பதற்றம் மற்றும் மன அழுத்தம்.",
+  "Covers depression, anxiety and stress together.": "மனச்சோர்வு, பதற்றம், மன அழுத்தம் ஆகியவற்றை ஒன்றாகப் பார்க்கிறது.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "கீழே உள்ள ஆய்வுகள் இந்த முறைகள் மற்றும் வினாத்தாள்களைப் பற்றியவை. Theralink இன்னும் எந்த மருத்துவ ஆய்விலும் சோதிக்கப்படவில்லை."
 }

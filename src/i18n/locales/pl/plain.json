@@ -3639,9 +3639,6 @@
   "Widely used in primary and secondary care to track change over time.": "Szeroko stosowany w podstawowej i specjalistycznej opiece zdrowotnej do śledzenia zmian w czasie.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Nasilenie objawów lęku uogólnionego w ciągu ostatnich dwóch tygodni.",
   "A short, well-established screening and monitoring measure for anxiety.": "Krótkie, uznane narzędzie do przesiewowej oceny i monitorowania lęku.",
-  "WHO-5 Wellbeing Index": "Wskaźnik dobrostanu WHO-5",
-  "Subjective wellbeing over the past two weeks.": "Subiektywne samopoczucie w ciągu ostatnich dwóch tygodni.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Krótka, niepatologizująca miara ogólnego dobrostanu, odpowiednia do wielokrotnego stosowania.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink łączy uznane podejścia psychologiczne i zwalidowane narzędzia oceny, aby wspierać dobrostan psychiczny. Platforma ma wspierać wykwalifikowanych specjalistów zdrowia psychicznego, a nie ich zastępować.",
   "Therapeutic approaches": "Podejścia terapeutyczne",
   "Validated assessments": "Zwalidowane kwestionariusze",
@@ -3750,7 +3747,6 @@
   "Prepare for each session": "Przygotuj się do każdej sesji",
   "A pre-session brief brings together what a client has logged since you last met.": "Podsumowanie przed sesją zbiera to, co klient zapisał od Waszego ostatniego spotkania.",
   "Clinical workflows in one place": "Praca kliniczna w jednym miejscu",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Notatki z sesji, zwalidowane kwestionariusze, takie jak PHQ-9, GAD-7 i WHO-5, oraz sesje wideo.",
   "Be found by new clients": "Daj się znaleźć nowym klientom",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Publiczny profil w katalogu Theralink. To Ty wybierasz kraje, z których przyjmujesz klientów, pracę online lub stacjonarną oraz to, czy oferujesz stawki zależne od możliwości finansowych.",
   "A quick check-in puts words to how you are doing today.": "Krótki check-in pomaga ubrać w słowa to, jak się dziś masz.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Pewność siebie",
   "Worry": "Zamartwianie się",
   "Pain and illness": "Ból i choroba",
-  "Exercises": "Ćwiczenia"
+  "Exercises": "Ćwiczenia",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Notatki z sesji, zwalidowane kwestionariusze, takie jak PHQ-9, GAD-7 i DASS-21, oraz sesje wideo.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Depresja, lęk i stres w ostatnim tygodniu.",
+  "Covers depression, anxiety and stress together.": "Obejmuje razem depresję, lęk i stres.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Poniższe badania dotyczą tych metod i kwestionariuszy. Sam Theralink nie został jeszcze sprawdzony w badaniu klinicznym."
 }

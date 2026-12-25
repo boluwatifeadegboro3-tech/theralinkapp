@@ -157,10 +157,7 @@
       "question": "Noudattaako Theralink GDPR:ää ja Yhdistyneen kuningaskunnan tietosuojalakia?",
       "answer": "Asiakastiedot on suojattu salauksella siirron ja säilytyksen aikana, ja käyttöoikeuksien hallinta rajoittaa, kuka niitä voi nähdä. Lue koko <privacy>tietosuojakäytäntömme</privacy> saadaksesi tietoa sijainnista ja säilytyksestä."
     },
-    "q2": {
-      "question": "Onko Theralink HIPAA-yhdenmukainen?",
-      "answer": "Theralink on suunniteltu HIPAA-yhdenmukaisten standardien mukaisesti (salaus, käyttöoikeuksien hallinta, tarkastusloki). Emme toistaiseksi allekirjoita Business Associate -sopimuksia, joten yhdysvaltalaisten katettujen tahojen tulisi tarkistaa omat vaatimustenmukaisuustarpeensa ennen kliinistä käyttöä."
-    },
+    "q2": {},
     "q3": {
       "question": "Miten kutsun asiakkaitani?",
       "answer": "Terapeuttikonsolistasi lähetät henkilökohtaisen sähköpostikutsun. Asiakkaasi rekisteröityy alle minuutissa ja liittyy asiakaskuntaasi. täysin maksutta hänelle."
@@ -383,7 +380,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Näyttöön perustuva suunnittelultaan",
-        "body": "Työkalut perustuvat KBT:hen, hyväksymis- ja omistautumisterapiaan, DBT:hen ja mindfulness-harjoitteisiin sekä validoituihin mittareihin, kuten PHQ-9, GAD-7 ja WHO-5.",
+        "body": "Työkalut perustuvat KBT:hen, hyväksymis- ja omistautumisterapiaan, DBT:hen ja mindfulness-harjoitteisiin sekä validoituihin mittareihin, kuten PHQ-9, GAD-7 ja DASS-21.",
         "cta": "Lue kliininen näyttö"
       },
       "aiAssists": {

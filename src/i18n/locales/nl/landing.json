@@ -139,10 +139,7 @@
       "question": "Voldoet Theralink aan de AVG en de UK-DPA?",
       "answer": "Cliëntgegevens zijn beschermd met encryptie tijdens verzending en opslag, en toegangscontroles beperken wie ze kan zien. Lees ons volledige <privacy>privacybeleid</privacy> voor details over gegevenslocatie en bewaartermijnen."
     },
-    "q2": {
-      "question": "Is Theralink HIPAA-conform?",
-      "answer": "Theralink is ontworpen volgens HIPAA-conforme standaarden (encryptie, toegangscontroles, audit-logging). We ondertekenen momenteel geen Business Associate Agreements, dus Amerikaanse covered entities dienen hun eigen compliance-behoeften te beoordelen voordat ze het klinisch inzetten."
-    },
+    "q2": {},
     "q3": {
       "question": "Hoe nodig ik mijn cliënten uit?",
       "answer": "Vanuit uw therapeutconsole stuurt u een persoonlijke e-mailuitnodiging. Uw cliënt meldt zich aan in minder dan een minuut en wordt aan uw caseload toegevoegd. volledig gratis voor hen."
@@ -365,7 +362,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Evidence-informed van ontwerp",
-        "body": "Tools putten uit CGT, ACT, DGT en mindfulness, naast gevalideerde meetinstrumenten zoals PHQ-9, GAD-7 en WHO-5.",
+        "body": "Tools putten uit CGT, ACT, DGT en mindfulness, naast gevalideerde meetinstrumenten zoals PHQ-9, GAD-7 en DASS-21.",
         "cta": "Lees het klinische bewijs"
       },
       "aiAssists": {

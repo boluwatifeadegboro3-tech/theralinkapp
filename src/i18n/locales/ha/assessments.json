@@ -76,7 +76,6 @@
     "scoreLabel": "Maki: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "A cikin makonni 2 da suka gabata, sau nawa a lokacin da...",
     "introDass21": "A cikin mako da ya gabata, don Allah ka ƙimanta yadda kowace magana ta shafi ka:",
     "introDefault": "A cikin makonni 2 da suka gabata, sau nawa waɗannan abubuwa suka dame ka:",
     "importantQuestion": "Tambaya Mai Mahimmanci",
@@ -186,13 +185,6 @@
       "6": "Saurin fushi ko haushi",
       "7": "Jin tsoro kamar wani abu mai muni zai faru"
     },
-    "who5": {
-      "1": "Ina jin farin ciki kuma a yanayin kirki",
-      "2": "Ina jin natsuwa da shakatawa",
-      "3": "Ina jin ƙarfi da ƙwazo",
-      "4": "Ina tashi daga barci ina jin sabo kuma hutawa",
-      "5": "Rayuwata ta yau da kullum ta cika da abubuwan da suke ba ni sha'awa"
-    },
     "dass21": {
       "1": "Na ga wahala wajen natsuwa",
       "2": "Na lura da ƙeƙen bakina",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Ba a kowane lokaci ba",
-      "someOfTime": "Wani lokaci",
-      "lessThanHalf": "Ƙasa da rabin lokaci",
-      "moreThanHalf": "Fiye da rabin lokaci",
-      "mostOfTime": "Mafi yawan lokaci",
-      "allOfTime": "A duk lokaci"
-    },
     "dass21": {
       "didNotApply": "Bai shafe ni kwata-kwata ba",
       "someDegree": "Ya shafe ni ƴan kaɗan, ko wani lokaci",

@@ -76,7 +76,6 @@
     "scoreLabel": "Score: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "I løbet af de sidste 2 uger, hvor stor en del af tiden...",
     "introDass21": "I løbet af den seneste uge bedes du angive, i hvilken grad hvert udsagn passede på dig:",
     "introDefault": "I løbet af de sidste 2 uger, hvor ofte har du været plaget af:",
     "importantQuestion": "Vigtigt spørgsmål",
@@ -186,13 +185,6 @@
       "6": "At blive let irriteret eller irritabel",
       "7": "Følelse af angst, som om noget frygteligt kunne ske"
     },
-    "who5": {
-      "1": "Jeg har været glad og i godt humør",
-      "2": "Jeg har følt mig rolig og afslappet",
-      "3": "Jeg har følt mig aktiv og energisk",
-      "4": "Jeg er vågnet frisk og udhvilet",
-      "5": "Min dagligdag har været fuld af ting, der interesserer mig"
-    },
     "dass21": {
       "1": "Jeg havde svært ved at falde til ro",
       "2": "Jeg var bevidst om tørhed i min mund",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "På intet tidspunkt",
-      "someOfTime": "Noget af tiden",
-      "lessThanHalf": "Mindre end halvdelen af tiden",
-      "moreThanHalf": "Mere end halvdelen af tiden",
-      "mostOfTime": "Størstedelen af tiden",
-      "allOfTime": "Hele tiden"
-    },
     "dass21": {
       "didNotApply": "Passede slet ikke på mig",
       "someDegree": "Passede på mig til en vis grad, eller noget af tiden",

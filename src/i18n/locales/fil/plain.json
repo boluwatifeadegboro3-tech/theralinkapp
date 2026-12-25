@@ -3520,9 +3520,6 @@
   "Widely used in primary and secondary care to track change over time.": "Malawakang ginagamit sa pangunahin at pangalawang antas ng pangangalaga para subaybayan ang pagbabago sa paglipas ng panahon.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Tindi ng mga sintomas ng generalised anxiety sa nakaraang dalawang linggo.",
   "A short, well-established screening and monitoring measure for anxiety.": "Isang maikli at kinikilalang sukatan sa pag-screen at pagsubaybay ng anxiety.",
-  "WHO-5 Wellbeing Index": "WHO-5 Wellbeing Index",
-  "Subjective wellbeing over the past two weeks.": "Sariling pagtingin sa wellbeing sa nakaraang dalawang linggo.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Isang maikling sukatan ng pangkalahatang wellbeing na hindi nagtuturing nito bilang sakit, angkop gamitin nang paulit-ulit.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Gumagamit ang Theralink ng mga kinikilalang sikolohikal na pamamaraan at napatunayang tool sa pagtatasa para suportahan ang mental wellbeing. Idinisenyo ang platform para suportahan, hindi palitan, ang mga kwalipikadong mental health professional.",
   "Therapeutic approaches": "Mga pamamaraan sa therapy",
   "Validated assessments": "Mga napatunayang pagtatasa",
@@ -3631,7 +3628,6 @@
   "Prepare for each session": "Maghanda para sa bawat session",
   "A pre-session brief brings together what a client has logged since you last met.": "Pinagsasama ng brief bago ang session ang mga naitala ng client mula noong huli kayong nagkita.",
   "Clinical workflows in one place": "Mga clinical na daloy ng trabaho sa iisang lugar",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Mga tala ng session, mga napatunayang pagtatasa gaya ng PHQ-9, GAD-7 at WHO-5, at mga video session.",
   "Be found by new clients": "Matagpuan ng mga bagong client",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Isang pampublikong profile sa directory ng Theralink. Ikaw ang pumipili kung sa aling mga bansa ka tatanggap ng client, kung online o harapan, at kung mag-aalok ka ng singil na nakabatay sa kakayahang magbayad.",
   "A quick check-in puts words to how you are doing today.": "Binibigyan ng salita ng mabilis na check-in kung kumusta ka ngayong araw.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Kumpiyansa",
   "Worry": "Pag-aalala",
   "Pain and illness": "Sakit at karamdaman",
-  "Exercises": "Mga ehersisyo"
+  "Exercises": "Mga ehersisyo",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Mga tala ng session, mga napatunayang pagtatasa gaya ng PHQ-9, GAD-7 at DASS-21, at mga video session.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Depresyon, pagkabalisa at stress sa nakaraang linggo.",
+  "Covers depression, anxiety and stress together.": "Sabay na sinasaklaw ang depresyon, pagkabalisa at stress.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Ang pananaliksik sa ibaba ay tungkol sa mga paraan at talatanungang ito. Ang Theralink mismo ay hindi pa nasusubok sa isang klinikal na pag-aaral."
 }

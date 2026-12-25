@@ -3686,9 +3686,6 @@
   "Widely used in primary and secondary care to track change over time.": "Hutumika sana katika huduma za msingi na za rufaa kufuatilia mabadiliko kwa muda.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Ukali wa dalili za wasiwasi wa jumla katika wiki mbili zilizopita.",
   "A short, well-established screening and monitoring measure for anxiety.": "Kipimo kifupi kilichothibitika vizuri cha kuchunguza na kufuatilia wasiwasi.",
-  "WHO-5 Wellbeing Index": "Kipimo cha Ustawi cha WHO-5",
-  "Subjective wellbeing over the past two weeks.": "Ustawi kwa maoni ya mtu mwenyewe katika wiki mbili zilizopita.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Kipimo kifupi cha ustawi wa jumla kisichouona kama ugonjwa, kinachofaa kutumiwa mara kwa mara.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink inajumuisha mbinu za kisaikolojia zilizothibitika na zana za tathmini zilizohakikiwa ili kusaidia ustawi wa akili. Jukwaa hili limeundwa kusaidia, si kuchukua nafasi ya, wataalamu wa afya ya akili wenye sifa.",
   "Therapeutic approaches": "Mbinu za tiba",
   "Validated assessments": "Tathmini zilizohakikiwa",
@@ -3797,7 +3794,6 @@
   "Prepare for each session": "Jiandae kwa kila kipindi",
   "A pre-session brief brings together what a client has logged since you last met.": "Muhtasari wa kabla ya kipindi hukusanya pamoja alichorekodi mteja tangu mlipokutana mara ya mwisho.",
   "Clinical workflows in one place": "Kazi za kitabibu mahali pamoja",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Maelezo ya vipindi, tathmini zilizohakikiwa kama PHQ-9, GAD-7 na WHO-5, na vipindi vya video.",
   "Be found by new clients": "Patikana na wateja wapya",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Wasifu wa umma kwenye saraka ya Theralink. Unachagua nchi unazopokea wateja kutoka, kazi ya mtandaoni au ya ana kwa ana, na kama unatoa ada inayotegemea kipato.",
   "A quick check-in puts words to how you are doing today.": "Kujisajili kwa haraka hukusaidia kueleza kwa maneno unavyoendelea leo.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Kujiamini",
   "Worry": "Wasiwasi",
   "Pain and illness": "Maumivu na ugonjwa",
-  "Exercises": "Mazoezi"
+  "Exercises": "Mazoezi",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Maelezo ya vipindi, tathmini zilizohakikiwa kama PHQ-9, GAD-7 na DASS-21, na vipindi vya video.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Mfadhaiko, wasiwasi na msongo katika wiki iliyopita.",
+  "Covers depression, anxiety and stress together.": "Huangalia mfadhaiko, wasiwasi na msongo kwa pamoja.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Utafiti ulio hapa chini unahusu mbinu na dodoso hizi. Theralink yenyewe bado haijajaribiwa katika utafiti wa kimatibabu."
 }

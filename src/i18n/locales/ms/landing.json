@@ -157,10 +157,7 @@
       "question": "Adakah Theralink mematuhi GDPR dan UK-DPA?",
       "answer": "Data klien dilindungi dengan penyulitan semasa transit dan semasa disimpan, dan kawalan akses mengehadkan siapa yang boleh melihatnya. Baca <privacy>dasar privasi</privacy> penuh kami untuk butiran lokasi dan penyimpanan data."
     },
-    "q2": {
-      "question": "Adakah Theralink selaras dengan HIPAA?",
-      "answer": "Theralink direka mengikut piawaian yang selaras dengan HIPAA (penyulitan, kawalan akses, pengelogan audit). Kami tidak menandatangani Perjanjian Rakan Niaga (BAA) buat masa ini, jadi entiti yang dilindungi di AS perlu menyemak keperluan pematuhan mereka sendiri sebelum penggunaan klinikal."
-    },
+    "q2": {},
     "q3": {
       "question": "Bagaimanakah cara saya menjemput klien saya?",
       "answer": "Dari konsol ahli terapi anda, anda menghantar jemputan e-mel peribadi. Klien anda mendaftar dalam masa kurang daripada seminit dan menyertai beban kes anda. Percuma sepenuhnya untuk mereka."
@@ -383,7 +380,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Bermaklumat bukti melalui reka bentuk",
-        "body": "Alat berasaskan amalan CBT, ACT, DBT dan kesedaran penuh, bersama ukuran yang disahkan seperti PHQ-9, GAD-7 dan WHO-5.",
+        "body": "Alat berasaskan amalan CBT, ACT, DBT dan kesedaran penuh, bersama ukuran yang disahkan seperti PHQ-9, GAD-7 dan DASS-21.",
         "cta": "Baca bukti klinikal"
       },
       "aiAssists": {

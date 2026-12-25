@@ -1189,7 +1189,8 @@
     "makeMoment": "Buat langkah saya",
     "thinking": "Mencari yang paling cocok…",
     "notQuite": "Kurang pas? Buat Momen Anda sendiri",
-    "footnote": "Dicocokkan berdasarkan makna, bukan kata yang persis. Apa pun yang Anda ketik tidak disimpan."
+    "footnote": "Dicocokkan berdasarkan makna, bukan kata yang persis. Apa pun yang Anda ketik tidak disimpan.",
+    "footnotePlain": "Apa pun yang Anda ketik tidak disimpan."
   },
   "selfHarmHelpNote": {
     "link": "Dapatkan bantuan sekarang",

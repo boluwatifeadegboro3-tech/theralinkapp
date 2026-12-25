@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ArrowLeft, Brain, Heart, History, Smile, Activity } from 'lucide-react';
+import { ArrowLeft, Brain, Heart, History, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -19,13 +19,13 @@ import {
 } from '@/components/assessments';
 import {
   useClinicalAssessments,
-  ASSESSMENT_TYPES,
+  OFFERED_ASSESSMENT_TYPES,
   AssessmentType,
   getAssessmentInfo,
   getSeverityLabel,
 } from '@/hooks/useClinicalAssessments';
 
-const VALID_TYPES = ASSESSMENT_TYPES;
+const VALID_TYPES = OFFERED_ASSESSMENT_TYPES;
 
 const getAssessmentTiles = (t: TFunction) => [
   {
@@ -41,13 +41,6 @@ const getAssessmentTiles = (t: TFunction) => [
     iconColor: 'text-blue-500',
     badge: t('assessmentsPage.badges.anxiety'),
     description: t('assessmentsPage.descriptions.gad7'),
-  },
-  {
-    type: 'who5' as AssessmentType,
-    icon: Smile,
-    iconColor: 'text-emerald-500',
-    badge: t('assessmentsPage.badges.wellbeing'),
-    description: t('assessmentsPage.descriptions.who5'),
   },
   {
     type: 'dass21' as AssessmentType,
@@ -71,7 +64,7 @@ const PLAIN: Record<AssessmentType, { name: string; minutes: string; photo: stri
 };
 
 const CHECKUP_GROUPS: { title: string; ids: AssessmentType[] }[] = [
-  { title: 'Quick check-ups', ids: ['phq9', 'gad7', 'who5'] },
+  { title: 'Quick check-ups', ids: ['phq9', 'gad7'] },
   { title: 'Longer check-up', ids: ['dass21'] },
 ];
 

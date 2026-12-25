@@ -1189,7 +1189,8 @@
     "makeMoment": "Skapa mina steg",
     "thinking": "Letar efter det som passar bäst…",
     "notQuite": "Inte riktigt det? Skapa en egen Stund",
-    "footnote": "Matchat efter betydelse, inte exakta ord. Inget du skriver sparas."
+    "footnote": "Matchat efter betydelse, inte exakta ord. Inget du skriver sparas.",
+    "footnotePlain": "Inget du skriver sparas."
   },
   "selfHarmHelpNote": {
     "link": "Få hjälp nu",

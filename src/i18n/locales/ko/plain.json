@@ -3199,9 +3199,6 @@
   "Widely used in primary and secondary care to track change over time.": "시간에 따른 변화를 추적하기 위해 1차 및 2차 의료에서 널리 사용돼요.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "지난 2주간 범불안 증상의 심각도.",
   "A short, well-established screening and monitoring measure for anxiety.": "불안을 선별하고 추적하는 짧고 잘 확립된 척도예요.",
-  "WHO-5 Wellbeing Index": "WHO-5 웰빙 지수",
-  "Subjective wellbeing over the past two weeks.": "지난 2주간 스스로 느낀 웰빙.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "병으로 규정하지 않고 전반적인 웰빙을 짧게 재는 척도로, 반복해서 사용하기에 알맞아요.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink는 정신적 웰빙을 돕기 위해 확립된 심리학적 접근과 타당도가 검증된 평가 도구를 사용해요. 이 플랫폼은 자격을 갖춘 정신 건강 전문가를 지원하기 위한 것이며, 대신하기 위한 것이 아니에요.",
   "Therapeutic approaches": "치료적 접근",
   "Validated assessments": "타당도가 검증된 평가",
@@ -3310,7 +3307,6 @@
   "Prepare for each session": "매 세션 준비하기",
   "A pre-session brief brings together what a client has logged since you last met.": "세션 전 요약에 지난번 만난 뒤로 내담자가 기록한 내용이 모여 있어요.",
   "Clinical workflows in one place": "임상 업무를 한곳에서",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "세션 메모, PHQ-9, GAD-7, WHO-5 같은 타당도가 검증된 평가, 영상 세션.",
   "Be found by new clients": "새 내담자에게 나를 알리기",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Theralink 목록에 실리는 공개 프로필. 내담자를 받을 국가, 온라인 또는 대면 여부, 소득별 요금 조정 제공 여부를 직접 선택해요.",
   "A quick check-in puts words to how you are doing today.": "짧은 체크인으로 오늘 어떤지 말로 표현해요.",
@@ -5785,5 +5781,10 @@
   "Confidence": "자신감",
   "Worry": "걱정",
   "Pain and illness": "통증과 질병",
-  "Exercises": "연습"
+  "Exercises": "연습",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "세션 메모, PHQ-9, GAD-7, DASS-21 같은 타당도가 검증된 평가, 영상 세션.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "지난 한 주 동안의 우울, 불안, 스트레스.",
+  "Covers depression, anxiety and stress together.": "우울, 불안, 스트레스를 함께 살펴봐요.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "아래 연구는 이러한 방법과 설문지에 관한 것이에요. Theralink 자체는 아직 임상 연구에서 검증되지 않았어요."
 }

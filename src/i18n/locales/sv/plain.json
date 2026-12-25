@@ -2764,9 +2764,6 @@
   "Widely used in primary and secondary care to track change over time.": "Används brett i primär- och specialistvård för att följa förändring över tid.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Svårighetsgraden av symtom på generaliserad ångest under de senaste två veckorna.",
   "A short, well-established screening and monitoring measure for anxiety.": "Ett kort, väletablerat mått för att upptäcka och följa ångest.",
-  "WHO-5 Wellbeing Index": "WHO-5, välbefinnandeindex",
-  "Subjective wellbeing over the past two weeks.": "Upplevt välbefinnande under de senaste två veckorna.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Ett kort mått på allmänt välbefinnande som inte sjukdomsförklarar och som passar att använda flera gånger.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink använder etablerade psykologiska metoder och validerade skattningsformulär för att stödja psykiskt välmående. Plattformen är utformad för att stödja, inte ersätta, legitimerad personal inom psykisk hälsa.",
   "Therapeutic approaches": "Terapeutiska metoder",
   "Validated assessments": "Validerade skattningar",
@@ -2875,7 +2872,6 @@
   "Prepare for each session": "Förbered varje session",
   "A pre-session brief brings together what a client has logged since you last met.": "En sammanfattning inför sessionen samlar det klienten har registrerat sedan ni sågs senast.",
   "Clinical workflows in one place": "Det kliniska arbetet på ett ställe",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Sessionsanteckningar, validerade skattningar som PHQ-9, GAD-7 och WHO-5, och videosessioner.",
   "Be found by new clients": "Bli hittad av nya klienter",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "En offentlig profil i Theralinks katalog. Du väljer vilka länder du tar emot klienter från, om du arbetar online eller på plats och om du erbjuder arvode efter inkomst.",
   "A quick check-in puts words to how you are doing today.": "En snabb incheckning sätter ord på hur du har det i dag.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Självförtroende",
   "Worry": "Oro",
   "Pain and illness": "Smärta och sjukdom",
-  "Exercises": "Övningar"
+  "Exercises": "Övningar",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Sessionsanteckningar, validerade skattningar som PHQ-9, GAD-7 och DASS-21, och videosessioner.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Depression, ångest och stress under den senaste veckan.",
+  "Covers depression, anxiety and stress together.": "Täcker depression, ångest och stress tillsammans.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Forskningen nedan handlar om dessa metoder och frågeformulär. Theralink i sig har ännu inte testats i en klinisk studie."
 }

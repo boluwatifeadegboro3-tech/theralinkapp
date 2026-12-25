@@ -2880,9 +2880,6 @@
   "Widely used in primary and secondary care to track change over time.": "A ń lò ó káàkiri nínú ìtọ́jú ìpele àkọ́kọ́ àti ìpele kejì láti tọpa ìyípadà bí àkókò ti ń lọ.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Bí àwọn àmì àníyàn gbogbogbòò ṣe le tó láàrin ọ̀sẹ̀ méjì tó kọjá.",
   "A short, well-established screening and monitoring measure for anxiety.": "Ohun èlò kúkúrú tó ti fìdí múlẹ̀ fún ṣíṣàyẹ̀wò àti títọpa àníyàn.",
-  "WHO-5 Wellbeing Index": "Atọ́ka Àlàáfíà WHO-5",
-  "Subjective wellbeing over the past two weeks.": "Àlàáfíà ọkàn bí ẹni náà ṣe rí i fúnra rẹ̀ láàrin ọ̀sẹ̀ méjì tó kọjá.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Òṣùwọ̀n kúkúrú ti àlàáfíà gbogbogbòò, tí kì í wo nǹkan bí àìsàn, tó sì yẹ fún lílo léraléra.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink ń lo àwọn ọ̀nà ìtọ́jú ọpọlọ tó ti fìdí múlẹ̀ àti àwọn ohun èlò àyẹ̀wò tí a ti fọwọ́ sí láti ti àlàáfíà ọkàn lẹ́yìn. A ṣe é láti ti àwọn amọṣẹ́dunjú ìlera ọpọlọ tó kúnjú ìwọ̀n lẹ́yìn, kì í ṣe láti rọ́pò wọn.",
   "Therapeutic approaches": "Àwọn ọ̀nà ìtọ́jú",
   "Validated assessments": "Àwọn àyẹ̀wò tí a ti fọwọ́ sí",
@@ -2991,7 +2988,6 @@
   "Prepare for each session": "Múra sílẹ̀ fún ìpàdé kọ̀ọ̀kan",
   "A pre-session brief brings together what a client has logged since you last met.": "Àkópọ̀ ṣáájú ìpàdé ń kó ohun tí alábàárà kan ti kọ sílẹ̀ jọ láti ìgbà tí ẹ ti ríra kẹ́yìn.",
   "Clinical workflows in one place": "Iṣẹ́ ìtọ́jú ní ibì kan ṣoṣo",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Àkọsílẹ̀ ìpàdé, àwọn àyẹ̀wò tí a ti fọwọ́ sí bíi PHQ-9, GAD-7 àti WHO-5, àti ìpàdé fídíò.",
   "Be found by new clients": "Jẹ́ kí àwọn alábàárà tuntun rí ọ",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Ojú-ìwé ìsọfúnni gbangba nínú àkójọ Theralink. Ìwọ lo ń yan orílẹ̀-èdè tí o ti ń gba alábàárà, iṣẹ́ orí ayélujára tàbí lójúkojú, àti bóyá o máa ń dín owó kù gẹ́gẹ́ bí agbára alábàárà.",
   "A quick check-in puts words to how you are doing today.": "Ìyẹ̀wò-ìpò kíákíá ń fi ọ̀rọ̀ sọ bí o ṣe ń ṣe lónìí.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Ìgboyà",
   "Worry": "Àníyàn",
   "Pain and illness": "Ìrora àti àìsàn",
-  "Exercises": "Àwọn ìdánrawò"
+  "Exercises": "Àwọn ìdánrawò",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Àkọsílẹ̀ ìpàdé, àwọn àyẹ̀wò tí a ti fọwọ́ sí bíi PHQ-9, GAD-7 àti DASS-21, àti ìpàdé fídíò.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Ìrẹ̀wẹ̀sì ọkàn, àníyàn àti másùnmáwo ní ọ̀sẹ̀ tó kọjá.",
+  "Covers depression, anxiety and stress together.": "Ó ń wo ìrẹ̀wẹ̀sì ọkàn, àníyàn àti másùnmáwo pọ̀.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Ìwádìí tó wà nísàlẹ̀ jẹ́ nípa àwọn ọ̀nà àti ìbéèrè wọ̀nyí. A kò tíì dán Theralink fúnra rẹ̀ wò nínú ìwádìí ìṣègùn."
 }

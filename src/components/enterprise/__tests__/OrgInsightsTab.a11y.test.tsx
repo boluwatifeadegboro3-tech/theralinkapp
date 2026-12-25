@@ -19,28 +19,23 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 const base = {
   totalMembers: 8, averageMoodScore: 6, averageStressScore: 4,
-  wellBeingDistribution: { good: 50, moderate: 30, low: 20 },
-  engagementRate: 40, assessmentCompletionRate: 25, checkInsThisWeek: 8, modulesCompletedThisWeek: 2,
+  engagementRate: 40, checkInsThisWeek: 8, modulesCompletedThisWeek: 2,
 };
 
 describe('OrgInsightsTab', () => {
-  it('hides wellbeing below 5 people, with no axe violations', async () => {
-    const { container } = render(<OrgInsightsTab organizationId="o1" organizationName="Northwind" isAdmin memberCount={8} analytics={{ ...base, peopleWithWellbeing: 2 }} />);
-    expect(await screen.findByText('Wellbeing shows once 5 people take part')).toBeInTheDocument();
-    expect(screen.getByText('2 of 5 so far. This keeps anyone from being singled out.')).toBeInTheDocument();
-    expect(screen.queryByText('Doing well')).not.toBeInTheDocument();
-    expect(screen.getByText('of 8 · 75%')).toBeInTheDocument();
+  it('shows who is active and hides small teams, with no axe violations', async () => {
+    const { container } = render(<OrgInsightsTab organizationId="o1" organizationName="Northwind" isAdmin memberCount={8} analytics={base} />);
+    expect(await screen.findByText('of 8 · 75%')).toBeInTheDocument();
     expect(screen.getByText('Up from 3 to 5 over 3 weeks')).toBeInTheDocument();
     expect(await screen.findByText('50% active')).toBeInTheDocument();
     expect(screen.getByText('Too small to show (under 5 people)')).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it('shows the wellbeing split once 5 or more people take part, with no axe violations', async () => {
+  it('counts against seats and offers invites, with no axe violations', async () => {
     const onInvite = vi.fn();
-    const { container } = render(<OrgInsightsTab organizationId="o1" organizationName="Northwind" isAdmin memberCount={8} seatCount={50} freeSeats={32} onInvite={onInvite} analytics={{ ...base, peopleWithWellbeing: 6 }} />);
-    expect(await screen.findByText('Doing well')).toBeInTheDocument();
-    expect(screen.getByText('of 50 · 12%')).toBeInTheDocument();
+    const { container } = render(<OrgInsightsTab organizationId="o1" organizationName="Northwind" isAdmin memberCount={8} seatCount={50} freeSeats={32} onInvite={onInvite} analytics={base} />);
+    expect(await screen.findByText('of 50 · 12%')).toBeInTheDocument();
     expect(screen.getByText('32 seats not used')).toBeInTheDocument();
     screen.getByRole('button', { name: /Invite/ }).click();
     expect(onInvite).toHaveBeenCalled();

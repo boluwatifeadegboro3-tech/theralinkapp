@@ -2335,8 +2335,7 @@
   },
   "toolkitPage": {
     "meta": {
-      "title": "Votre boîte à outils | Theralink",
-      "description": "Des exercices fondés sur des preuves pour les moments difficiles et des compétences que vous pouvez pratiquer encore et encore."
+      "title": "Votre boîte à outils | Theralink"
     },
     "backAriaLabel": "Retour",
     "heading": "Boîte à Outils",

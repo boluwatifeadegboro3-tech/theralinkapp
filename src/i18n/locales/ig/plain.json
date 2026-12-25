@@ -3785,9 +3785,6 @@
   "Widely used in primary and secondary care to track change over time.": "A na-ejikarị ya n'ụlọ ọgwụ nta na nnukwu ụlọ ọgwụ iji soro mgbanwe ka oge na-aga.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Ịdị njọ nke mgbaàmà nchegbu izugbe n'ime izu abụọ gara aga.",
   "A short, well-established screening and monitoring measure for anxiety.": "Ihe ọtụtụ dị mkpụmkpụ guzosiri ike maka inyocha nchegbu na isochi ya.",
-  "WHO-5 Wellbeing Index": "Ihe Ọtụtụ Ọdịmma WHO-5",
-  "Subjective wellbeing over the past two weeks.": "Otú mmadụ n'onwe ya si hụ ọdịmma ya n'ime izu abụọ gara aga.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Ihe ọtụtụ nkenke nke ọdịmma izugbe nke na-anaghị ewere mmadụ dịka onye ọrịa, dị mma iji ya ugboro ugboro.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink na-etinye usoro ọmụmụ uche guzosiri ike na ngwá nyocha akwadoro iji kwado ọdịmma uche. E mere ikpo okwu a iji kwado ndị ọkachamara ahụike uche tozuru etozu, ọ bụghị iji dochie ha.",
   "Therapeutic approaches": "Usoro ọgwụgwọ",
   "Validated assessments": "Ajụjụ nnyocha akwadoro",
@@ -3896,7 +3893,6 @@
   "Prepare for each session": "Kwadebe maka nnọkọ ọ bụla",
   "A pre-session brief brings together what a client has logged since you last met.": "Nchịkọta tupu nnọkọ na-achịkọta ihe onye ahịa dekọrọ kemgbe unu zutere ikpeazụ.",
   "Clinical workflows in one place": "Usoro ọrụ ọgwụgwọ n'otu ebe",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Ndetu nnọkọ, ajụjụ nnyocha akwadoro dịka PHQ-9, GAD-7 na WHO-5, na nnọkọ vidiyo.",
   "Be found by new clients": "Ka ndị ahịa ọhụrụ chọta gị",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Profaịlụ ọha na ndekọ Theralink. Ọ bụ gị na-ahọrọ mba ndị ị na-anabata ndị ahịa si na ha, ọrụ n'ịntanetị ma ọ bụ ihu na ihu, na ma ị na-enye ụgwọ dabere n'ego mmadụ nwere.",
   "A quick check-in puts words to how you are doing today.": "Nnyocha ngwa ngwa na-enyere gị aka ikwu otú ị dị taa.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Ntụkwasị obi n'onwe",
   "Worry": "Nchegbu",
   "Pain and illness": "Mgbu na ọrịa",
-  "Exercises": "Mmega"
+  "Exercises": "Mmega",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Ndetu nnọkọ, ajụjụ nnyocha akwadoro dịka PHQ-9, GAD-7 na DASS-21, na nnọkọ vidiyo.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Ịda mbà n'obi, nchekasị na nrụgide n'izu gara aga.",
+  "Covers depression, anxiety and stress together.": "Ọ na-elele ịda mbà n'obi, nchekasị na nrụgide ọnụ.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Nchọcha dị n'okpuru bụ maka ụzọ na ajụjụ ndị a. A nwalebeghị Theralink n'onwe ya n'ọmụmụ ihe ahụike."
 }

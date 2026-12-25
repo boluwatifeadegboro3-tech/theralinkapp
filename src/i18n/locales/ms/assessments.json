@@ -76,7 +76,6 @@
     "scoreLabel": "Skor: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Sepanjang 2 minggu yang lalu, berapa kerapkah...",
     "introDass21": "Sepanjang minggu lalu, sila nilaikan sejauh mana setiap pernyataan berkenaan dengan diri anda:",
     "introDefault": "Sepanjang 2 minggu yang lalu, berapa kerapkah anda terganggu oleh:",
     "importantQuestion": "Soalan Penting",
@@ -186,13 +185,6 @@
       "6": "Mudah berasa jengkel atau cepat marah",
       "7": "Berasa takut seolah-olah sesuatu yang buruk akan berlaku"
     },
-    "who5": {
-      "1": "Saya berasa ceria dan bersemangat",
-      "2": "Saya berasa tenang dan santai",
-      "3": "Saya berasa aktif dan bertenaga",
-      "4": "Saya bangun tidur dengan rasa segar dan cukup rehat",
-      "5": "Kehidupan harian saya dipenuhi dengan perkara-perkara yang menarik minat saya"
-    },
     "dass21": {
       "1": "Saya dapati sukar untuk bertenang",
       "2": "Saya sedar mulut saya terasa kering",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Tidak pernah",
-      "someOfTime": "Sesekali",
-      "lessThanHalf": "Kurang daripada separuh masa",
-      "moreThanHalf": "Lebih daripada separuh masa",
-      "mostOfTime": "Hampir sepanjang masa",
-      "allOfTime": "Sepanjang masa"
-    },
     "dass21": {
       "didNotApply": "Tidak berkenaan dengan saya langsung",
       "someDegree": "Berkenaan dengan saya pada tahap tertentu, atau kadang-kadang",

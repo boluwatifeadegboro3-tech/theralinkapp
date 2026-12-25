@@ -1189,7 +1189,8 @@
     "makeMoment": "Tạo các bước cho tôi",
     "thinking": "Đang tìm mục phù hợp nhất…",
     "notQuite": "Chưa đúng lắm? Tự tạo Khoảnh khắc của bạn",
-    "footnote": "Khớp theo ý nghĩa, không cần đúng từng chữ. Nội dung bạn gõ không được lưu."
+    "footnote": "Khớp theo ý nghĩa, không cần đúng từng chữ. Nội dung bạn gõ không được lưu.",
+    "footnotePlain": "Nội dung bạn gõ không được lưu."
   },
   "selfHarmHelpNote": {
     "link": "Nhận trợ giúp ngay",

@@ -3127,9 +3127,6 @@
   "Widely used in primary and secondary care to track change over time.": "Широко використовується в первинній і вторинній медичній допомозі для відстеження змін у часі.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Тяжкість симптомів генералізованої тривоги за останні два тижні.",
   "A short, well-established screening and monitoring measure for anxiety.": "Коротка, добре усталена методика скринінгу та моніторингу тривоги.",
-  "WHO-5 Wellbeing Index": "Індекс благополуччя WHO-5",
-  "Subjective wellbeing over the past two weeks.": "Суб'єктивне благополуччя за останні два тижні.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Короткий показник загального благополуччя, який не зосереджується на хворобі й підходить для повторного використання.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink поєднує усталені психологічні підходи та валідовані інструменти оцінювання для підтримки психічного благополуччя. Платформу створено, щоб підтримувати, а не замінювати кваліфікованих фахівців із психічного здоров'я.",
   "Therapeutic approaches": "Терапевтичні підходи",
   "Validated assessments": "Валідовані оцінювання",
@@ -3238,7 +3235,6 @@
   "Prepare for each session": "Готуйтеся до кожної сесії",
   "A pre-session brief brings together what a client has logged since you last met.": "Огляд перед сесією збирає разом те, що клієнт записав після вашої останньої зустрічі.",
   "Clinical workflows in one place": "Клінічна робота в одному місці",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Нотатки сесій, валідовані оцінювання, як-от PHQ-9, GAD-7 і WHO-5, та відеосесії.",
   "Be found by new clients": "Нехай вас знаходять нові клієнти",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Публічний профіль у каталозі Theralink. Ви обираєте, з яких країн приймаєте клієнтів, працюєте онлайн чи особисто та чи пропонуєте гнучку оплату залежно від доходу.",
   "A quick check-in puts words to how you are doing today.": "Швидкий чек-ін допомагає словами описати, як ви сьогодні.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Упевненість",
   "Worry": "Тривога",
   "Pain and illness": "Біль і хвороба",
-  "Exercises": "Вправи"
+  "Exercises": "Вправи",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Нотатки сесій, валідовані оцінювання, як-от PHQ-9, GAD-7 і DASS-21, та відеосесії.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Депресія, тривога та стрес за останній тиждень.",
+  "Covers depression, anxiety and stress together.": "Охоплює депресію, тривогу та стрес разом.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Дослідження нижче стосуються цих методів та опитувальників. Сам Theralink ще не перевіряли в клінічному дослідженні."
 }

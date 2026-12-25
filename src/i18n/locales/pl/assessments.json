@@ -76,7 +76,6 @@
     "scoreLabel": "Wynik: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "W ciągu ostatnich 2 tygodni, jak dużą część czasu...",
     "introDass21": "W ciągu ostatniego tygodnia oceń, w jakim stopniu każde stwierdzenie Cię dotyczyło:",
     "introDefault": "W ciągu ostatnich 2 tygodni, jak często dokuczało Ci:",
     "importantQuestion": "Ważne pytanie",
@@ -186,13 +185,6 @@
       "6": "Łatwe irytowanie się lub drażliwość",
       "7": "Uczucie strachu, jakby miało się wydarzyć coś strasznego"
     },
-    "who5": {
-      "1": "Czułem/am się radosny/a i w dobrym nastroju",
-      "2": "Czułem/am się spokojny/a i zrelaksowany/a",
-      "3": "Czułem/am się aktywny/a i pełen/pełna energii",
-      "4": "Budziłem/am się wypoczęty/a i pełen/pełna energii",
-      "5": "Moje codzienne życie było wypełnione rzeczami, które mnie interesują"
-    },
     "dass21": {
       "1": "Trudno mi było się uspokoić",
       "2": "Zauważyłem/am suchość w ustach",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Wcale",
-      "someOfTime": "Przez część czasu",
-      "lessThanHalf": "Mniej niż połowę czasu",
-      "moreThanHalf": "Więcej niż połowę czasu",
-      "mostOfTime": "Przez większość czasu",
-      "allOfTime": "Przez cały czas"
-    },
     "dass21": {
       "didNotApply": "W ogóle mnie to nie dotyczyło",
       "someDegree": "Dotyczyło mnie w pewnym stopniu, lub czasami",

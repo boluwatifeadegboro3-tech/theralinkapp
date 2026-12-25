@@ -3972,9 +3972,6 @@
   "Widely used in primary and secondary care to track change over time.": "সময়ের সাথে পরিবর্তন দেখতে প্রাথমিক ও মাধ্যমিক স্বাস্থ্যসেবায় বহুল ব্যবহৃত।",
   "Severity of generalised anxiety symptoms over the past two weeks.": "গত দুই সপ্তাহে সাধারণ উদ্বেগের উপসর্গের তীব্রতা।",
   "A short, well-established screening and monitoring measure for anxiety.": "উদ্বেগ শনাক্ত ও পর্যবেক্ষণের একটি ছোট, সুপ্রতিষ্ঠিত পরিমাপ।",
-  "WHO-5 Wellbeing Index": "WHO-5 সুস্থতা সূচক",
-  "Subjective wellbeing over the past two weeks.": "গত দুই সপ্তাহে নিজের অনুভব করা সুস্থতা।",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "সাধারণ সুস্থতার একটি ছোট পরিমাপ, যা কাউকে রোগী হিসেবে দেখে না ও বারবার ব্যবহারের উপযোগী।",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "মানসিক সুস্থতায় সহায়তা দিতে Theralink প্রতিষ্ঠিত মনস্তাত্ত্বিক পদ্ধতি ও যাচাই করা মূল্যায়ন টুল ব্যবহার করে। প্ল্যাটফর্মটি যোগ্য মানসিক স্বাস্থ্য পেশাদারদের সহায়তার জন্য তৈরি, তাদের বিকল্প হিসেবে নয়।",
   "Therapeutic approaches": "থেরাপির পদ্ধতি",
   "Validated assessments": "যাচাই করা মূল্যায়ন",
@@ -4083,7 +4080,6 @@
   "Prepare for each session": "প্রতিটি সেশনের প্রস্তুতি নিন",
   "A pre-session brief brings together what a client has logged since you last met.": "সেশনের আগের সারসংক্ষেপে শেষ দেখার পর থেকে ক্লায়েন্ট যা লিখেছেন, সব একসাথে পাওয়া যায়।",
   "Clinical workflows in one place": "ক্লিনিক্যাল কাজ এক জায়গায়",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "সেশন নোট, PHQ-9, GAD-7 ও WHO-5-এর মতো যাচাই করা মূল্যায়ন, আর ভিডিও সেশন।",
   "Be found by new clients": "নতুন ক্লায়েন্টরা আপনাকে খুঁজে পাক",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Theralink ডিরেক্টরিতে একটি পাবলিক প্রোফাইল। কোন কোন দেশের ক্লায়েন্ট নেবেন, অনলাইনে না সামনাসামনি কাজ করবেন, আর আয় অনুযায়ী কমবেশি ফি রাখবেন কি না, আপনি ঠিক করেন।",
   "A quick check-in puts words to how you are doing today.": "একটি ছোট চেক-ইন আজ আপনি কেমন আছেন, তা কথায় প্রকাশ করে।",
@@ -5785,5 +5781,10 @@
   "Confidence": "আত্মবিশ্বাস",
   "Worry": "দুশ্চিন্তা",
   "Pain and illness": "ব্যথা ও অসুস্থতা",
-  "Exercises": "অনুশীলন"
+  "Exercises": "অনুশীলন",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "সেশন নোট, PHQ-9, GAD-7 ও DASS-21-এর মতো যাচাই করা মূল্যায়ন, আর ভিডিও সেশন।",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "গত এক সপ্তাহের বিষণ্নতা, উদ্বেগ ও মানসিক চাপ।",
+  "Covers depression, anxiety and stress together.": "বিষণ্নতা, উদ্বেগ ও মানসিক চাপ একসঙ্গে দেখে।",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "নিচের গবেষণা এই পদ্ধতি ও প্রশ্নাবলি নিয়ে। Theralink নিজে এখনও কোনো ক্লিনিক্যাল গবেষণায় পরীক্ষিত হয়নি।"
 }

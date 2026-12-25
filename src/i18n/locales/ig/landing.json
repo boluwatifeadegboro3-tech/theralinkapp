@@ -157,10 +157,7 @@
       "question": "Theralink na-agbaso GDPR na UK-DPA?",
       "answer": "A na-echekwa data onye ahịa site na enkrypshọn n'oge mbufe na n'oge echekwara ya, njikwa ohere na-egbochi onye nwere ike ịhụ ya. Gụọ <privacy>amụma nzuzo</privacy> anyị zuru ezu maka nkọwa ebe data dị na ogologo oge a na-echekwa ya."
     },
-    "q2": {
-      "question": "Theralink na-agbaso ụkpụrụ HIPAA?",
-      "answer": "E mere Theralink ka ọ dabara na ụkpụrụ HIPAA (enkrypshọn, njikwa ohere, ndekọ nyocha). Anyị abanyeghị na Nkwekọrịta Ndị Otu Azụmahịa ugbu a, ya mere ndị otu US kwesịrị inyocha mkpa iwu ha tupu ha eji ya maka ọgwụgwọ."
-    },
+    "q2": {},
     "q3": {
       "question": "Kedu ka m ga-esi kpọọ ndị ahịa m ọnụ?",
       "answer": "Site na console onye nduzi gị, ị na-ezipu ọkpụkpọ ọnụ email nkeonwe. Onye ahịa gị na-edebanye aha n'ime erubeghị otu nkeji ma sonye n'ndepụta ndị ahịa gị. n'efu kpamkpam nye ha."
@@ -383,7 +380,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Emere ya dabere n'ihe akaebe",
-        "body": "Akụrụngwa na-adabere na CBT, ACT, DBT na omume ịmara onwe, tinyere ihe atụ akwadoro dịka PHQ-9, GAD-7 na WHO-5.",
+        "body": "Akụrụngwa na-adabere na CBT, ACT, DBT na omume ịmara onwe, tinyere ihe atụ akwadoro dịka PHQ-9, GAD-7 na DASS-21.",
         "cta": "Gụọ ihe akaebe dọkịta"
       },
       "aiAssists": {

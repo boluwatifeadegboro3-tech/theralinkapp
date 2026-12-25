@@ -3245,9 +3245,6 @@
   "Widely used in primary and secondary care to track change over time.": "广泛用于基层和专科医疗，以跟踪随时间的变化。",
   "Severity of generalised anxiety symptoms over the past two weeks.": "过去两周广泛性焦虑症状的严重程度。",
   "A short, well-established screening and monitoring measure for anxiety.": "一份简短而成熟的焦虑筛查与监测量表。",
-  "WHO-5 Wellbeing Index": "WHO-5 幸福感指数",
-  "Subjective wellbeing over the past two weeks.": "过去两周的主观身心状态。",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "一份简短、不带病理化色彩的整体身心状态量表，适合重复使用。",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink 采用成熟的心理学方法和经过验证的评估工具来支持心理健康。本平台旨在支持而非取代有资质的心理健康专业人士。",
   "Therapeutic approaches": "治疗方法",
   "Validated assessments": "经过验证的评估",
@@ -3356,7 +3353,6 @@
   "Prepare for each session": "为每次咨询做准备",
   "A pre-session brief brings together what a client has logged since you last met.": "咨询前简报汇总了自你们上次见面以来客户记录的内容。",
   "Clinical workflows in one place": "临床工作流程集中一处",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "咨询笔记、PHQ-9、GAD-7 和 WHO-5 等经过验证的评估，以及视频咨询。",
   "Be found by new clients": "让新客户找到你",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "在 Theralink 名录中拥有公开的个人资料。你可以选择接收哪些国家的客户、线上还是面对面，以及是否提供浮动收费。",
   "A quick check-in puts words to how you are doing today.": "快速签到，用文字说出你今天过得怎么样。",
@@ -5785,5 +5781,10 @@
   "Confidence": "自信",
   "Worry": "担忧",
   "Pain and illness": "疼痛与疾病",
-  "Exercises": "练习"
+  "Exercises": "练习",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "咨询笔记、PHQ-9、GAD-7 和 DASS-21 等经过验证的评估，以及视频咨询。",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "过去一周的抑郁、焦虑和压力。",
+  "Covers depression, anxiety and stress together.": "同时涵盖抑郁、焦虑和压力。",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "以下研究针对的是这些方法和问卷。Theralink 本身尚未经过临床研究检验。"
 }

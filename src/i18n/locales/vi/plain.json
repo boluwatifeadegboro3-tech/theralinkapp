@@ -4500,9 +4500,6 @@
   "Widely used in primary and secondary care to track change over time.": "Được dùng rộng rãi ở tuyến chăm sóc ban đầu và chuyên khoa để theo dõi thay đổi theo thời gian.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Mức độ nặng của các triệu chứng lo âu lan tỏa trong hai tuần qua.",
   "A short, well-established screening and monitoring measure for anxiety.": "Một thang đo ngắn, đã được công nhận, dùng để sàng lọc và theo dõi lo âu.",
-  "WHO-5 Wellbeing Index": "Chỉ số sức khỏe tinh thần WHO-5",
-  "Subjective wellbeing over the past two weeks.": "Cảm nhận chủ quan về sức khỏe tinh thần trong hai tuần qua.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Một thang đo ngắn về sức khỏe tinh thần nói chung, không quy thành bệnh, phù hợp để dùng nhiều lần.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink kết hợp các phương pháp tâm lý học đã được công nhận và công cụ đánh giá đã được kiểm chứng để hỗ trợ sức khỏe tinh thần. Nền tảng được thiết kế để hỗ trợ, không thay thế, các chuyên gia sức khỏe tâm thần có trình độ chuyên môn.",
   "Therapeutic approaches": "Phương pháp trị liệu",
   "Validated assessments": "Bài đánh giá đã được kiểm chứng",
@@ -4611,7 +4608,6 @@
   "Prepare for each session": "Chuẩn bị cho từng buổi trị liệu",
   "A pre-session brief brings together what a client has logged since you last met.": "Bản tóm lược trước buổi tập hợp những gì khách hàng đã ghi kể từ lần gặp trước.",
   "Clinical workflows in one place": "Quy trình lâm sàng ở cùng một nơi",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Ghi chú buổi trị liệu, các bài đánh giá đã được kiểm chứng như PHQ-9, GAD-7 và WHO-5, và buổi trị liệu qua video.",
   "Be found by new clients": "Để khách hàng mới tìm thấy bạn",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Một hồ sơ công khai trong danh bạ Theralink. Bạn chọn nhận khách hàng từ những quốc gia nào, làm việc trực tuyến hay trực tiếp, và có mức phí linh hoạt theo thu nhập hay không.",
   "A quick check-in puts words to how you are doing today.": "Một lần điểm danh nhanh giúp bạn diễn đạt hôm nay mình thế nào.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Tự tin",
   "Worry": "Lo lắng",
   "Pain and illness": "Đau và bệnh tật",
-  "Exercises": "Bài tập"
+  "Exercises": "Bài tập",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Ghi chú buổi trị liệu, các bài đánh giá đã được kiểm chứng như PHQ-9, GAD-7 và DASS-21, và buổi trị liệu qua video.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Trầm cảm, lo âu và căng thẳng trong tuần qua.",
+  "Covers depression, anxiety and stress together.": "Xem xét trầm cảm, lo âu và căng thẳng cùng lúc.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Nghiên cứu dưới đây nói về các phương pháp và bảng câu hỏi này. Bản thân Theralink chưa được thử nghiệm trong nghiên cứu lâm sàng."
 }

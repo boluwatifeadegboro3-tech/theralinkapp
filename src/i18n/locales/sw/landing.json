@@ -157,10 +157,7 @@
       "question": "Je, Theralink inazingatia GDPR na UK-DPA?",
       "answer": "Data ya mteja inalindwa kwa usimbaji wakati wa usafirishaji na wakati imehifadhiwa, na udhibiti wa ufikiaji unazuia nani anayeweza kuiona. Soma <privacy>sera yetu kamili ya faragha</privacy> kwa maelezo ya mahali data inahifadhiwa na muda wa kuihifadhi."
     },
-    "q2": {
-      "question": "Je, Theralink inazingatia HIPAA?",
-      "answer": "Theralink imebuniwa kulingana na viwango vinavyozingatia HIPAA (usimbaji, udhibiti wa ufikiaji, kurekodi ukaguzi). Kwa sasa hatutii Mikataba ya Mshirika wa Biashara, hivyo mashirika ya Marekani yanayohusika yanapaswa kukagua mahitaji yao ya kufuata sheria kabla ya matumizi ya kliniki."
-    },
+    "q2": {},
     "q3": {
       "question": "Ninawezaje kuwakaribisha wateja wangu?",
       "answer": "Kutoka dashibodi yako ya mtaalamu unatuma mwaliko wa barua pepe binafsi. Mteja wako anajisajili kwa chini ya dakika moja na anajiunga na orodha yako ya wateja. bila malipo kabisa kwao."
@@ -383,7 +380,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Yenye msingi wa ushahidi kwa muundo",
-        "body": "Zana zinatumia CBT, ACT, DBT na mazoezi ya uwepo wa akili, pamoja na vipimo vilivyothibitishwa kama PHQ-9, GAD-7 na WHO-5.",
+        "body": "Zana zinatumia CBT, ACT, DBT na mazoezi ya uwepo wa akili, pamoja na vipimo vilivyothibitishwa kama PHQ-9, GAD-7 na DASS-21.",
         "cta": "Soma ushahidi wa kliniki"
       },
       "aiAssists": {

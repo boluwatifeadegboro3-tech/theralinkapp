@@ -3770,9 +3770,6 @@
   "Widely used in primary and secondary care to track change over time.": "Zaman içindeki değişimi izlemek için birinci ve ikinci basamak sağlık hizmetlerinde yaygın olarak kullanılır.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Son iki haftadaki yaygın kaygı belirtilerinin şiddeti.",
   "A short, well-established screening and monitoring measure for anxiety.": "Kaygı için kısa, köklü bir tarama ve izleme ölçeği.",
-  "WHO-5 Wellbeing Index": "WHO-5 İyi Oluş İndeksi",
-  "Subjective wellbeing over the past two weeks.": "Son iki haftadaki öznel iyi oluş.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Tekrarlı kullanıma uygun, hastalık odaklı olmayan kısa bir genel iyi oluş ölçeği.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink, ruhsal iyi oluşu desteklemek için yerleşik psikolojik yaklaşımlardan ve geçerliği kanıtlanmış değerlendirme araçlarından yararlanır. Platform, nitelikli ruh sağlığı uzmanlarının yerini almak için değil, onları desteklemek için tasarlanmıştır.",
   "Therapeutic approaches": "Terapi yaklaşımları",
   "Validated assessments": "Geçerliği kanıtlanmış değerlendirmeler",
@@ -3881,7 +3878,6 @@
   "Prepare for each session": "Her seansa hazırlan",
   "A pre-session brief brings together what a client has logged since you last met.": "Seans öncesi özet, danışanın son görüşmenizden bu yana kaydettiklerini bir araya getirir.",
   "Clinical workflows in one place": "Klinik iş akışları tek yerde",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Seans notları, PHQ-9, GAD-7 ve WHO-5 gibi geçerliği kanıtlanmış değerlendirmeler ve görüntülü seanslar.",
   "Be found by new clients": "Yeni danışanlar seni bulsun",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Theralink rehberinde herkese açık bir profil. Hangi ülkelerden danışan kabul edeceğini, çevrimiçi ya da yüz yüze çalışacağını ve gelire göre değişen ücret sunup sunmayacağını sen seçersin.",
   "A quick check-in puts words to how you are doing today.": "Hızlı bir check-in, bugün nasıl olduğunu sözcüklere döker.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Özgüven",
   "Worry": "Endişe",
   "Pain and illness": "Ağrı ve hastalık",
-  "Exercises": "Egzersizler"
+  "Exercises": "Egzersizler",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Seans notları, PHQ-9, GAD-7 ve DASS-21 gibi geçerliği kanıtlanmış değerlendirmeler ve görüntülü seanslar.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Son bir haftadaki depresyon, kaygı ve stres.",
+  "Covers depression, anxiety and stress together.": "Depresyon, kaygı ve stresi birlikte ele alır.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Aşağıdaki araştırmalar bu yöntemler ve anketler hakkındadır. Theralink'in kendisi henüz klinik bir çalışmada test edilmedi."
 }

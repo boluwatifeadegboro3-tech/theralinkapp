@@ -76,7 +76,6 @@
     "scoreLabel": "Iskor: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Sa nakalipas na 2 linggo, gaano katagal...",
     "introDass21": "Sa nakalipas na linggo, pakimarkahan kung gaano naaangkop sa iyo ang bawat pahayag:",
     "introDefault": "Sa nakalipas na 2 linggo, gaano kadalas kang nabagabag ng:",
     "importantQuestion": "Mahalagang Tanong",
@@ -186,13 +185,6 @@
       "6": "Madaling mainis o maging iritable",
       "7": "Pakiramdam na natatakot na parang may masamang mangyayari"
     },
-    "who5": {
-      "1": "Naging masaya ako at nasa mabuting kalooban",
-      "2": "Naging kalmado at relaxed ako",
-      "3": "Naging aktibo at masigla ako",
-      "4": "Nagising akong presko at nakapagpahinga",
-      "5": "Puno ng mga bagay na interesado ako ang aking pang-araw-araw na buhay"
-    },
     "dass21": {
       "1": "Nahirapan akong magpahinga ng isip at katawan",
       "2": "Napansin kong tuyo ang aking bibig",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Hindi kailanman",
-      "someOfTime": "Paminsan-minsan",
-      "lessThanHalf": "Mas mababa sa kalahati ng oras",
-      "moreThanHalf": "Higit sa kalahati ng oras",
-      "mostOfTime": "Kadalasan",
-      "allOfTime": "Sa lahat ng oras"
-    },
     "dass21": {
       "didNotApply": "Hindi talaga naaangkop sa akin",
       "someDegree": "Naaangkop sa akin sa ilang antas, o paminsan-minsan",

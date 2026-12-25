@@ -1189,7 +1189,8 @@
     "makeMoment": "Adımlarımı oluştur",
     "thinking": "En uygun olan aranıyor…",
     "notQuite": "Tam olarak bu değil mi? Kendi Anını oluştur",
-    "footnote": "Birebir kelimelere göre değil, anlama göre eşleştirilir. Yazdığın hiçbir şey kaydedilmez."
+    "footnote": "Birebir kelimelere göre değil, anlama göre eşleştirilir. Yazdığın hiçbir şey kaydedilmez.",
+    "footnotePlain": "Yazdığın hiçbir şey kaydedilmez."
   },
   "selfHarmHelpNote": {
     "link": "Şimdi yardım al",

@@ -76,7 +76,6 @@
     "takeFirst": "Doe je eerste beoordeling"
   },
   "questionnaire": {
-    "introWho5": "Gedurende de afgelopen 2 weken, hoeveel van de tijd...",
     "introDass21": "Geef aan in hoeverre elke uitspraak de afgelopen week op jou van toepassing was:",
     "introDefault": "Hoe vaak had je de afgelopen 2 weken last van het volgende:",
     "importantQuestion": "Belangrijke vraag",
@@ -186,13 +185,6 @@
       "6": "Snel geïrriteerd of prikkelbaar worden",
       "7": "Bang zijn alsof er iets vreselijks zou kunnen gebeuren"
     },
-    "who5": {
-      "1": "Ik heb me vrolijk en goedgehumeurd gevoeld",
-      "2": "Ik heb me kalm en ontspannen gevoeld",
-      "3": "Ik heb me actief en levendig gevoeld",
-      "4": "Ik werd fris en uitgerust wakker",
-      "5": "Mijn dagelijks leven was gevuld met dingen die me interesseren"
-    },
     "dass21": {
       "1": "Ik vond het moeilijk om tot rust te komen",
       "2": "Ik merkte dat mijn mond droog was",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Nooit",
-      "someOfTime": "Een deel van de tijd",
-      "lessThanHalf": "Minder dan de helft van de tijd",
-      "moreThanHalf": "Meer dan de helft van de tijd",
-      "mostOfTime": "Het grootste deel van de tijd",
-      "allOfTime": "De hele tijd"
-    },
     "dass21": {
       "didNotApply": "Was helemaal niet op mij van toepassing",
       "someDegree": "Was in zekere mate op mij van toepassing, of soms",

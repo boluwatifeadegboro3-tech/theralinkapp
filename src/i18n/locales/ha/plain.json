@@ -3149,9 +3149,6 @@
   "Widely used in primary and secondary care to track change over time.": "Ana amfani da shi sosai a ƙananan asibitoci da manya don bibiyar canji a tsawon lokaci.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Tsananin alamun damuwa ta gaba ɗaya a makonni biyu da suka wuce.",
   "A short, well-established screening and monitoring measure for anxiety.": "Gajeren ma'auni ne da aka daɗe da amincewa da shi don gano alamun damuwa da bibiyarta.",
-  "WHO-5 Wellbeing Index": "Ma'aunin Walwala na WHO-5",
-  "Subjective wellbeing over the past two weeks.": "Yadda mutum yake jin walwalarsa a makonni biyu da suka wuce.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Gajeren ma'aunin walwala gaba ɗaya da ba ya ɗaukar mutum a matsayin mara lafiya, ya dace a yi amfani da shi akai-akai.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink yana amfani da kafaffun hanyoyin ilimin halin ɗan adam da ingantattun kayan aunawa don tallafa wa walwalar hankali. An tsara dandalin ne don tallafa wa ƙwararrun lafiyar hankali, ba don maye gurbinsu ba.",
   "Therapeutic approaches": "Hanyoyin kwantar da hankali",
   "Validated assessments": "Ingantattun jerin tambayoyi",
@@ -3260,7 +3257,6 @@
   "Prepare for each session": "Shirya don kowane zama",
   "A pre-session brief brings together what a client has logged since you last met.": "Taƙaitaccen bayani kafin zama yana tattara abin da abokin ciniki ya rubuta tun haɗuwarku ta ƙarshe.",
   "Clinical workflows in one place": "Ayyukan asibiti a wuri ɗaya",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Bayanan zama, ingantattun jerin tambayoyi kamar PHQ-9, GAD-7 da WHO-5, da zaman bidiyo.",
   "Be found by new clients": "Sababbin abokan ciniki su same ka",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Bayanin martaba na jama'a a kundin Theralink. Kai ne ke zaɓar ƙasashen da kake karɓar abokan ciniki daga cikinsu, aiki ta intanet ko ido da ido, da ko kana ba da kuɗi gwargwadon iko.",
   "A quick check-in puts words to how you are doing today.": "Gajeriyar rajista tana taimaka maka faɗin yadda kake yau.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Ƙarfin gwiwa",
   "Worry": "Damuwa",
   "Pain and illness": "Ciwo da rashin lafiya",
-  "Exercises": "Atisaye"
+  "Exercises": "Atisaye",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Bayanan zama, ingantattun jerin tambayoyi kamar PHQ-9, GAD-7 da DASS-21, da zaman bidiyo.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Baƙin ciki mai tsanani, fargaba da damuwa a makon da ya gabata.",
+  "Covers depression, anxiety and stress together.": "Yana duba baƙin ciki mai tsanani, fargaba da damuwa tare.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Binciken da ke ƙasa game da waɗannan hanyoyi da jerin tambayoyi ne. Ba a riga an gwada Theralink kansa a binciken asibiti ba."
 }

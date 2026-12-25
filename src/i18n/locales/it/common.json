@@ -1189,7 +1189,8 @@
     "makeMoment": "Crea i miei passi",
     "thinking": "Cerco l'opzione più adatta…",
     "notQuite": "Non è proprio questo? Crea il tuo Momento",
-    "footnote": "Abbinamento in base al significato, non alle parole esatte. Nulla di ciò che digiti viene salvato."
+    "footnote": "Abbinamento in base al significato, non alle parole esatte. Nulla di ciò che digiti viene salvato.",
+    "footnotePlain": "Nulla di ciò che digiti viene salvato."
   },
   "selfHarmHelpNote": {
     "link": "Chiedi aiuto ora",

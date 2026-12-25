@@ -72,7 +72,7 @@ const THERAPIST_ITEMS: Item[] = [
   {
     icon: Stethoscope,
     title: 'Clinical workflows in one place',
-    body: 'Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.',
+    body: 'Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.',
   },
   {
     icon: Search,

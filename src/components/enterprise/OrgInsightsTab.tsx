@@ -29,12 +29,9 @@ interface InsightsAnalytics {
   totalMembers: number;
   averageMoodScore: number;
   averageStressScore: number;
-  wellBeingDistribution: { good: number; moderate: number; low: number };
   engagementRate: number;
-  assessmentCompletionRate: number;
   checkInsThisWeek: number;
   modulesCompletedThisWeek: number;
-  peopleWithWellbeing?: number;
 }
 
 /** Fewer people than this and group numbers could point to one person. */
@@ -57,7 +54,7 @@ function Tile({ value, label, sub }: { value: string; label: string; sub?: strin
 
 /**
  * Organisation Insights: how many people use Theralink each week, by team,
- * and wellbeing only once enough people take part. Totals only, never a person.
+ * and no wellbeing scores. Totals only, never a person.
  */
 export function OrgInsightsTab({ organizationId, organizationName, isAdmin, analytics, memberCount, seatCount, freeSeats = 0, onInvite }: {
   organizationId: string;
@@ -113,14 +110,6 @@ export function OrgInsightsTab({ organizationId, organizationName, isAdmin, anal
   const full = rows.slice(0, -1);
   const trend = full.length >= 2 ? { from: full[0].active_members, to: full[full.length - 1].active_members, n: full.length } : null;
   const pct = (n: number) => `${Math.round(n)}%`;
-  const scored = analytics?.peopleWithWellbeing ?? 0;
-  const enoughForWellbeing = scored >= MIN_GROUP && !!analytics;
-  const dist = analytics?.wellBeingDistribution;
-  const bands = dist ? [
-    { k: 'good', label: t('orgInsights.good', 'Doing well'), v: dist.good, cls: 'bg-forest' },
-    { k: 'moderate', label: t('orgInsights.moderate', 'Getting by'), v: dist.moderate, cls: 'bg-sage' },
-    { k: 'low', label: t('orgInsights.low', 'Struggling'), v: dist.low, cls: 'bg-destructive/70' },
-  ] : [];
   const reminder = t('orgInsights.reminderText', 'A reminder that Theralink is free for you through {{org}}. It has short practices for stress, sleep and hard days, and nothing you write is ever shared with us.', { org: organizationName });
 
   const copyReminder = async () => {
@@ -164,13 +153,6 @@ export function OrgInsightsTab({ organizationId, organizationName, isAdmin, anal
       y += 4;
       line(words('orgInsights.byTeam', 'By team'), 12, true);
       teams.forEach((tm) => line(`${tm.name}: ${tm.active === null ? words('orgInsights.teamTooSmall', 'Too small to show (under 5 people)') : `${pct((tm.active / Math.max(1, tm.members)) * 100)} ${words('orgInsights.activeShort', 'active')}`}`));
-    }
-    y += 4;
-    line(words('orgInsights.wellbeingLabel', 'Wellbeing'), 12, true);
-    if (enoughForWellbeing && dist) {
-      line(`${words('orgInsights.good', 'Doing well')} ${pct(dist.good)} · ${words('orgInsights.moderate', 'Getting by')} ${pct(dist.moderate)} · ${words('orgInsights.low', 'Struggling')} ${pct(dist.low)}`);
-    } else {
-      line(words('orgInsights.notEnough', 'Not shown: fewer than 5 people took part, so no one could be singled out.'));
     }
     y += 6;
     line(words('orgInsights.privacy', 'Only totals are shown. No one’s own answers are ever visible.'), 9);
@@ -267,33 +249,6 @@ export function OrgInsightsTab({ organizationId, organizationName, isAdmin, anal
           </section>
           <p className="mt-2 px-1 text-[12px] text-muted-foreground">{t('orgInsights.teamNote', 'Active means a check-in or a finished practice in the last 7 days. Teams under 5 people stay hidden.')}</p>
         </>
-      )}
-
-      <Label id="org-wellbeing">{t('orgInsights.wellbeingLabel', 'Wellbeing')}</Label>
-      {enoughForWellbeing ? (
-        <section aria-labelledby="org-wellbeing" className="rounded-[20px] border border-border/70 bg-card p-5">
-          <div className="flex h-3.5 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
-            {bands.filter((b) => b.v > 0).map((b) => <span key={b.k} className={b.cls} style={{ width: `${b.v}%` }} />)}
-          </div>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px]">
-            {bands.map((b) => (
-              <li key={b.k} className="flex items-center gap-1.5">
-                <span className={`h-2.5 w-2.5 rounded-full ${b.cls}`} aria-hidden="true" />
-                <span className="text-foreground">{b.label}</span>
-                <span className="font-semibold tabular-nums text-foreground">{pct(b.v)}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-[12.5px] text-muted-foreground">{t('orgInsights.fromPeople', "From {{n}} people's latest wellbeing check-up.", { n: scored })}</p>
-        </section>
-      ) : (
-        <p className="flex items-start gap-3 rounded-[20px] border border-border/70 bg-card p-5">
-          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <span>
-            <span className="block text-[15px] font-semibold text-foreground">{t('orgInsights.lockedTitle', 'Wellbeing shows once 5 people take part')}</span>
-            <span className="block text-[13px] text-muted-foreground">{t('orgInsights.lockedBody', '{{n}} of 5 so far. This keeps anyone from being singled out.', { n: Math.min(scored, MIN_GROUP) })}</span>
-          </span>
-        </p>
       )}
 
       <Label id="org-actions">{t('orgInsights.actionsLabel', 'What you can do')}</Label>

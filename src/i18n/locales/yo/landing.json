@@ -157,10 +157,7 @@
       "question": "Ṣé Theralink bá GDPR àti UK-DPA mu?",
       "answer": "A dáàbòbo dátà alábàárà pẹ̀lú ìdáàmùrè nígbà ìrékọjá àti nígbà ìpamọ́, àwọn ìdènà ààyè sì ń dín ẹni tí ó lè rí wọn kù. Ka <privacy>ìlànà ìpamọ́</privacy> wa pátápátá fún àwọn àlàyé ìtọ́jú àti ipò dátà."
     },
-    "q2": {
-      "question": "Ṣé Theralink bá HIPAA mu?",
-      "answer": "A ṣe Theralink láti bá àwọn ìwọ̀n tí ó bá HIPAA mu (ìdáàmùrè, àwọn ìdènà ààyè, àkọsílẹ̀ ìyẹ̀wò) mu. A kò sí ìbuwọ́lu Àdéhùn Alábàáṣiṣẹ́ Iṣẹ́ (BAA) lọ́wọ́lọ́wọ́, nítorí náà àwọn àjọ US tí ó bá kàn yẹ kí wọ́n ṣàyẹ̀wò àwọn ìbéèrè bíbá-òfin-mu tiwọn kí wọ́n tó lò ó fún ìṣègùn."
-    },
+    "q2": {},
     "q3": {
       "question": "Báwo ni mo ṣe lè pe àwọn alábàárà mi?",
       "answer": "Láti inú ilé-iṣẹ́ onímọ̀-ìtọ́jú rẹ, o máa fi ìpè í-méèlì ara ẹni ránṣẹ́. Alábàárà rẹ yóò forúkọsílẹ̀ ní ìsàlẹ̀ ìṣẹ́jú kan, yóò sì dara pọ̀ mọ́ àwọn alábàárà rẹ. ní ọ̀fẹ́ pátápátá fún wọn."
@@ -383,7 +380,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Tí a ṣe pẹ̀lú ẹ̀rí",
-        "body": "Àwọn ohun èlò wa ń gbé ka orí CBT, ACT, DBT àti àṣà ìfọkànbalẹ̀, pẹ̀lú àwọn ìwọ̀n tí a fọwọ́sí bí PHQ-9, GAD-7 àti WHO-5.",
+        "body": "Àwọn ohun èlò wa ń gbé ka orí CBT, ACT, DBT àti àṣà ìfọkànbalẹ̀, pẹ̀lú àwọn ìwọ̀n tí a fọwọ́sí bí PHQ-9, GAD-7 àti DASS-21.",
         "cta": "Ka ẹ̀rí ìṣègùn"
       },
       "aiAssists": {

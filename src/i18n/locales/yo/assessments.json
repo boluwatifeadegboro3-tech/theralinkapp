@@ -76,7 +76,6 @@
     "scoreLabel": "Àmì: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Ní ọ̀sẹ̀ méjì tí ó kọjá, báwo ni àkókò tí...",
     "introDass21": "Ní ọ̀sẹ̀ tí ó kọjá, jọ̀wọ́ ṣàmì bí gbólóhùn kọ̀ọ̀kan ṣe kàn ọ́:",
     "introDefault": "Ní ọ̀sẹ̀ méjì tí ó kọjá, bí ìgbà mélòó ni àwọn ohun wọ̀nyí ti dààmú rẹ:",
     "importantQuestion": "Ìbéèrè Pàtàkì",
@@ -186,13 +185,6 @@
       "6": "Ríbínú tàbí ríkáàánú ní kíákíá",
       "7": "Ìmọ̀lára ìbẹ̀rù bí ẹni pé nǹkan búburú kan lè ṣẹlẹ̀"
     },
-    "who5": {
-      "1": "Mo ti nímọ̀lára ìdùnnú àti inú rere",
-      "2": "Mo ti nímọ̀lára ìbalẹ̀ àti ìsinmi",
-      "3": "Mo ti nímọ̀lára agbára àti ìṣiṣẹ́",
-      "4": "Mo jí dìde pẹ̀lú ìmọ̀lára ìtura àti ìsinmi",
-      "5": "Ìgbésí ayé mi ojoojúmọ́ ti kún fún àwọn ohun tí ó wu mí"
-    },
     "dass21": {
       "1": "Ó ṣòro fún mi láti sinmi",
       "2": "Mo mọ̀ pé ẹnu mi ń gbẹ",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Ní àkókò kankan",
-      "someOfTime": "Ní àkókò díẹ̀",
-      "lessThanHalf": "Kéré sí ìdajì àkókò",
-      "moreThanHalf": "Ju ìdajì àkókò lọ",
-      "mostOfTime": "Ní ọ̀pọ̀lọpọ̀ àkókò",
-      "allOfTime": "Ní gbogbo àkókò"
-    },
     "dass21": {
       "didNotApply": "Kò kàn mí rárá",
       "someDegree": "Ó kàn mí ní díẹ̀, tàbí ní àkókò díẹ̀",

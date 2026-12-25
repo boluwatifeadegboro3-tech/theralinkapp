@@ -3239,9 +3239,6 @@
   "Widely used in primary and secondary care to track change over time.": "در مراقبت‌های اولیه و ثانویه برای پیگیری تغییر در طول زمان به‌طور گسترده به کار می‌رود.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "شدت علائم اضطراب فراگیر در دو هفتهٔ گذشته.",
   "A short, well-established screening and monitoring measure for anxiety.": "سنجه‌ای کوتاه و شناخته‌شده برای غربالگری و پایش اضطراب.",
-  "WHO-5 Wellbeing Index": "شاخص بهزیستی WHO-5",
-  "Subjective wellbeing over the past two weeks.": "احساس بهزیستی فرد در دو هفتهٔ گذشته.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "سنجه‌ای کوتاه از بهزیستی عمومی که حال فرد را بیماری تلقی نمی‌کند و برای استفادهٔ مکرر مناسب است.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink رویکردهای روان‌شناختی شناخته‌شده و ابزارهای ارزیابی معتبر را برای پشتیبانی از بهزیستی روانی به کار می‌گیرد. این سکو برای پشتیبانی از متخصصان واجد صلاحیت سلامت روان طراحی شده است، نه جایگزینی آن‌ها.",
   "Therapeutic approaches": "رویکردهای درمانی",
   "Validated assessments": "ارزیابی‌های معتبر",
@@ -3350,7 +3347,6 @@
   "Prepare for each session": "برای هر جلسه آماده شوید",
   "A pre-session brief brings together what a client has logged since you last met.": "خلاصهٔ پیش از جلسه آنچه را مراجع از آخرین دیدارتان ثبت کرده است گرد هم می‌آورد.",
   "Clinical workflows in one place": "روند کار بالینی در یک جا",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "یادداشت‌های جلسه، ارزیابی‌های معتبر مانند PHQ-9، GAD-7 و WHO-5، و جلسات تصویری.",
   "Be found by new clients": "مراجعان جدید شما را پیدا کنند",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "نمایه‌ای عمومی در فهرست درمانگران Theralink. خودتان انتخاب می‌کنید از کدام کشورها مراجع بپذیرید، آنلاین کار کنید یا حضوری، و تعرفهٔ متناسب با درآمد ارائه دهید یا نه.",
   "A quick check-in puts words to how you are doing today.": "یک ثبت حال سریع، حال امروزتان را به کلمات درمی‌آورد.",
@@ -5785,5 +5781,10 @@
   "Confidence": "اعتمادبه‌نفس",
   "Worry": "نگرانی",
   "Pain and illness": "درد و بیماری",
-  "Exercises": "تمرین‌ها"
+  "Exercises": "تمرین‌ها",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "یادداشت‌های جلسه، ارزیابی‌های معتبر مانند PHQ-9، GAD-7 و DASS-21، و جلسات تصویری.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "افسردگی، اضطراب و استرس در هفتهٔ گذشته.",
+  "Covers depression, anxiety and stress together.": "افسردگی، اضطراب و استرس را با هم می‌سنجد.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "پژوهش‌های زیر دربارهٔ این روش‌ها و پرسش‌نامه‌هاست. خود Theralink هنوز در یک مطالعهٔ بالینی آزموده نشده است."
 }

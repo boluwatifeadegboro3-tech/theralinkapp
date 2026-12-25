@@ -1189,7 +1189,8 @@
     "makeMoment": "Créer mes étapes",
     "thinking": "Recherche de la meilleure option…",
     "notQuite": "Pas tout à fait ? Créez votre propre Moment",
-    "footnote": "Trouvé d'après le sens, pas les mots exacts. Rien de ce que vous tapez n'est enregistré."
+    "footnote": "Trouvé d'après le sens, pas les mots exacts. Rien de ce que vous tapez n'est enregistré.",
+    "footnotePlain": "Rien de ce que vous tapez n'est enregistré."
   },
   "selfHarmHelpNote": {
     "link": "Obtenir de l'aide maintenant",

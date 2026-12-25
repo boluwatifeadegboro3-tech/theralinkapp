@@ -46,9 +46,9 @@ const ASSESSMENTS = [
     why: 'A short, well-established screening and monitoring measure for anxiety.',
   },
   {
-    title: 'WHO-5 Wellbeing Index',
-    measures: 'Subjective wellbeing over the past two weeks.',
-    why: 'A brief, non-pathologising measure of general wellbeing suitable for repeated use.',
+    title: 'DASS-21',
+    measures: 'Depression, anxiety and stress over the past week.',
+    why: 'Covers depression, anxiety and stress together.',
   },
 ];
 
@@ -70,8 +70,8 @@ const REFERENCES = [
     href: 'https://pubmed.ncbi.nlm.nih.gov/16717171/',
   },
   {
-    text: 'World Health Organization. WHO-5 Wellbeing Index (1998). Regional Office for Europe.',
-    href: 'https://www.who.int/publications/m/item/WHO-UCN-MSD-MHE-2024.01',
+    text: 'Lovibond SH, Lovibond PF. Manual for the Depression Anxiety Stress Scales. 2nd ed. Psychology Foundation of Australia, 1995.',
+    href: 'https://www2.psy.unsw.edu.au/dass/',
   },
   {
     text: 'Beck AT. Cognitive Therapy and the Emotional Disorders. International Universities Press, 1976.',
@@ -107,6 +107,9 @@ export default function ClinicalEvidence() {
           <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">{say('Clinical Evidence')}</h1>
           <p className="text-muted-foreground leading-relaxed">
             {say('Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.')}
+          </p>
+          <p className="text-muted-foreground leading-relaxed">
+            {say('The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.')}
           </p>
         </header>
 

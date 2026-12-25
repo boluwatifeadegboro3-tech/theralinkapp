@@ -139,10 +139,7 @@
       "question": "Theralink GDPR ve UK-DPA uyumlu mu?",
       "answer": "Danışan verileri, iletim sırasında ve depolanırken şifreleme ile korunur; erişim kontrolleri kimlerin bu verileri görebileceğini sınırlar. Veri konumu ve saklama süreleri hakkında ayrıntılar için <privacy>tam gizlilik politikamızı</privacy> okuyun."
     },
-    "q2": {
-      "question": "Theralink HIPAA uyumlu mu?",
-      "answer": "Theralink, HIPAA uyumlu standartlara göre tasarlanmıştır (şifreleme, erişim kontrolleri, denetim kaydı). Şu anda İş Ortağı Sözleşmeleri (BAA) imzalamıyoruz, bu nedenle ABD'deki kapsanan kuruluşlar klinik kullanımdan önce kendi uyumluluk ihtiyaçlarını gözden geçirmelidir."
-    },
+    "q2": {},
     "q3": {
       "question": "Danışanlarımı nasıl davet ederim?",
       "answer": "Terapist konsolunuzdan kişisel bir e-posta daveti gönderirsiniz. Danışanınız bir dakikadan kısa sürede kaydolur ve vaka listenize katılır. onlar için tamamen ücretsiz."
@@ -364,7 +361,7 @@
     "items": {
       "evidenceInformed": {
         "title": "Tasarım gereği kanıta dayalı",
-        "body": "Araçlar; PHQ-9, GAD-7 ve WHO-5 gibi doğrulanmış ölçümlerin yanı sıra BDT, KAT ve DDT ile farkındalık uygulamalarından yararlanır.",
+        "body": "Araçlar; PHQ-9, GAD-7 ve DASS-21 gibi doğrulanmış ölçümlerin yanı sıra BDT, KAT ve DDT ile farkındalık uygulamalarından yararlanır.",
         "cta": "Klinik kanıtları okuyun"
       },
       "aiAssists": {

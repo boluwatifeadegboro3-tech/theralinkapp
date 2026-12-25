@@ -1189,7 +1189,8 @@
     "makeMoment": "Meine Schritte erstellen",
     "thinking": "Das Passende wird gesucht…",
     "notQuite": "Nicht ganz das Richtige? Erstelle deinen eigenen Moment",
-    "footnote": "Gefunden nach Bedeutung, nicht nach genauen Wörtern. Nichts, was du tippst, wird gespeichert."
+    "footnote": "Gefunden nach Bedeutung, nicht nach genauen Wörtern. Nichts, was du tippst, wird gespeichert.",
+    "footnotePlain": "Nichts, was du tippst, wird gespeichert."
   },
   "selfHarmHelpNote": {
     "link": "Jetzt Hilfe holen",

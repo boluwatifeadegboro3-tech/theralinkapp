@@ -3998,9 +3998,6 @@
   "Widely used in primary and secondary care to track change over time.": "נפוץ ברפואה ראשונית ושניונית למעקב אחרי שינוי לאורך זמן.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "חומרת תסמיני חרדה מוכללת בשבועיים האחרונים.",
   "A short, well-established screening and monitoring measure for anxiety.": "מדד קצר ומבוסס היטב לסינון חרדה ולמעקב אחריה.",
-  "WHO-5 Wellbeing Index": "מדד הרווחה הנפשית WHO-5",
-  "Subjective wellbeing over the past two weeks.": "רווחה נפשית סובייקטיבית בשבועיים האחרונים.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "מדד קצר של רווחה נפשית כללית, שלא מתמקד במחלה ומתאים לשימוש חוזר.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink משלבת גישות פסיכולוגיות מבוססות וכלי הערכה מתוקפים כדי לתמוך ברווחה הנפשית. הפלטפורמה נועדה לתמוך באנשי ובנשות מקצוע מוסמכים בתחום בריאות הנפש, ולא להחליף אותם.",
   "Therapeutic approaches": "גישות טיפוליות",
   "Validated assessments": "הערכות מתוקפות",
@@ -4109,7 +4106,6 @@
   "Prepare for each session": "להתכונן לכל פגישה",
   "A pre-session brief brings together what a client has logged since you last met.": "תקציר לפני הפגישה מרכז את מה שהלקוח/ה רשם/ה מאז הפגישה האחרונה.",
   "Clinical workflows in one place": "העבודה הקלינית במקום אחד",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "הערות פגישה, הערכות מתוקפות כמו PHQ-9,‏ GAD-7 ו-WHO-5, ופגישות וידאו.",
   "Be found by new clients": "לקוחות חדשים יכולים למצוא אתכם",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "פרופיל ציבורי במדריך של Theralink. אתם בוחרים מאילו מדינות לקבל לקוחות, אם לעבוד אונליין או פנים אל פנים, ואם להציע תעריף מותאם להכנסה.",
   "A quick check-in puts words to how you are doing today.": "צ'ק-אין מהיר עוזר למצוא מילים למה שלומכם היום.",
@@ -5785,5 +5781,10 @@
   "Confidence": "ביטחון עצמי",
   "Worry": "דאגה",
   "Pain and illness": "כאב ומחלה",
-  "Exercises": "תרגילים"
+  "Exercises": "תרגילים",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "הערות פגישה, הערכות מתוקפות כמו PHQ-9,‏ GAD-7 ו-DASS-21, ופגישות וידאו.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "דיכאון, חרדה ומתח בשבוע האחרון.",
+  "Covers depression, anxiety and stress together.": "בודק דיכאון, חרדה ומתח יחד.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "המחקרים שלמטה עוסקים בשיטות ובשאלונים האלה. Theralink עצמו עדיין לא נבדק במחקר קליני."
 }

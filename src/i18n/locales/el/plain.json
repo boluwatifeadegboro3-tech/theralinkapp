@@ -1446,9 +1446,6 @@
   "Widely used in primary and secondary care to track change over time.": "Χρησιμοποιείται ευρέως στην πρωτοβάθμια και δευτεροβάθμια φροντίδα για την παρακολούθηση της αλλαγής με τον χρόνο.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Σοβαρότητα των συμπτωμάτων γενικευμένου άγχους τις τελευταίες δύο εβδομάδες.",
   "A short, well-established screening and monitoring measure for anxiety.": "Ένα σύντομο, καθιερωμένο εργαλείο ανίχνευσης και παρακολούθησης του άγχους.",
-  "WHO-5 Wellbeing Index": "Δείκτης ευεξίας WHO-5",
-  "Subjective wellbeing over the past two weeks.": "Υποκειμενική ευεξία τις τελευταίες δύο εβδομάδες.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Ένα σύντομο μέτρο γενικής ευεξίας που δεν εστιάζει στην ασθένεια και είναι κατάλληλο για επαναλαμβανόμενη χρήση.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Το Theralink ενσωματώνει καθιερωμένες ψυχολογικές προσεγγίσεις και σταθμισμένα εργαλεία αξιολόγησης για να στηρίζει την ψυχική ευεξία. Η πλατφόρμα έχει σχεδιαστεί για να υποστηρίζει τους ειδικευμένους επαγγελματίες ψυχικής υγείας, όχι να τους αντικαθιστά.",
   "Therapeutic approaches": "Θεραπευτικές προσεγγίσεις",
   "Validated assessments": "Σταθμισμένες αξιολογήσεις",
@@ -1557,7 +1554,6 @@
   "Prepare for each session": "Προετοιμαστείτε για κάθε συνεδρία",
   "A pre-session brief brings together what a client has logged since you last met.": "Μια σύνοψη πριν από τη συνεδρία συγκεντρώνει όσα κατέγραψε ο πελάτης από την τελευταία σας συνάντηση.",
   "Clinical workflows in one place": "Η κλινική δουλειά σε ένα μέρος",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Σημειώσεις συνεδριών, σταθμισμένες αξιολογήσεις όπως PHQ-9, GAD-7 και WHO-5, και βιντεοσυνεδρίες.",
   "Be found by new clients": "Σας βρίσκουν νέοι πελάτες",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Δημόσιο προφίλ στον κατάλογο του Theralink. Εσείς επιλέγετε από ποιες χώρες δέχεστε πελάτες, αν δουλεύετε διαδικτυακά ή διά ζώσης και αν προσφέρετε αμοιβή ανάλογα με το εισόδημα.",
   "A quick check-in puts words to how you are doing today.": "Ένα γρήγορο check-in βάζει σε λόγια το πώς είστε σήμερα.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Αυτοπεποίθηση",
   "Worry": "Ανησυχία",
   "Pain and illness": "Πόνος και ασθένεια",
-  "Exercises": "Ασκήσεις"
+  "Exercises": "Ασκήσεις",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Σημειώσεις συνεδριών, σταθμισμένες αξιολογήσεις όπως PHQ-9, GAD-7 και DASS-21, και βιντεοσυνεδρίες.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Κατάθλιψη, άγχος και στρες την τελευταία εβδομάδα.",
+  "Covers depression, anxiety and stress together.": "Καλύπτει μαζί την κατάθλιψη, το άγχος και το στρες.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Οι έρευνες παρακάτω αφορούν αυτές τις μεθόδους και τα ερωτηματολόγια. Το ίδιο το Theralink δεν έχει ακόμη δοκιμαστεί σε κλινική μελέτη."
 }

@@ -3981,9 +3981,6 @@
   "Widely used in primary and secondary care to track change over time.": "కాలక్రమేణా వచ్చే మార్పును గమనించడానికి ప్రాథమిక, ద్వితీయ ఆరోగ్య సేవల్లో విస్తృతంగా ఉపయోగిస్తారు.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "గత రెండు వారాల్లో సాధారణ ఆందోళన లక్షణాల తీవ్రత.",
   "A short, well-established screening and monitoring measure for anxiety.": "ఆందోళనను పరిశీలించడానికి, గమనిస్తూ ఉండటానికి వాడే చిన్న, స్థిరపడిన కొలమానం.",
-  "WHO-5 Wellbeing Index": "WHO-5 శ్రేయస్సు సూచిక",
-  "Subjective wellbeing over the past two weeks.": "గత రెండు వారాల్లో వ్యక్తి తానే అనుభవించిన శ్రేయస్సు.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "సాధారణ శ్రేయస్సును కొలిచే చిన్న కొలమానం; అనుభవాలను జబ్బుగా చూడదు, పదే పదే ఉపయోగించడానికి అనువైనది.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "మానసిక శ్రేయస్సుకు మద్దతుగా Theralink స్థిరపడిన మానసిక శాస్త్ర విధానాలను, ధృవీకరించబడిన అంచనా సాధనాలను ఉపయోగిస్తుంది. ఈ వేదిక అర్హత కలిగిన మానసిక ఆరోగ్య నిపుణులకు మద్దతుగా రూపొందించబడింది, వారి స్థానాన్ని భర్తీ చేయడానికి కాదు.",
   "Therapeutic approaches": "థెరపీ విధానాలు",
   "Validated assessments": "ధృవీకరించబడిన అంచనాలు",
@@ -4092,7 +4089,6 @@
   "Prepare for each session": "ప్రతి సెషన్‌కు సిద్ధం అవ్వండి",
   "A pre-session brief brings together what a client has logged since you last met.": "మీరు చివరిసారి కలిసినప్పటి నుండి క్లయింట్ నమోదు చేసినవాటిని సెషన్‌కు ముందు వచ్చే సంక్షిప్త నివేదిక ఒకచోట చేర్చుతుంది.",
   "Clinical workflows in one place": "క్లినికల్ పనులన్నీ ఒకే చోట",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "సెషన్ గమనికలు, PHQ-9, GAD-7, WHO-5 వంటి ధృవీకరించబడిన అంచనాలు, వీడియో సెషన్‌లు.",
   "Be found by new clients": "కొత్త క్లయింట్‌లకు కనిపించండి",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Theralink డైరెక్టరీలో పబ్లిక్ ప్రొఫైల్. ఏ దేశాల నుండి క్లయింట్‌లను అంగీకరించాలో, ఆన్‌లైన్‌లోనా ముఖాముఖిగానా, ఆదాయాన్ని బట్టి ఫీజు అందిస్తారా లేదా అనేది మీరే ఎంచుకుంటారు.",
   "A quick check-in puts words to how you are doing today.": "ఒక త్వరిత చెక్-ఇన్ ఈరోజు మీరు ఎలా ఉన్నారో మాటల్లో పెడుతుంది.",
@@ -5785,5 +5781,10 @@
   "Confidence": "ఆత్మవిశ్వాసం",
   "Worry": "ఆందోళన",
   "Pain and illness": "నొప్పి మరియు అనారోగ్యం",
-  "Exercises": "వ్యాయామాలు"
+  "Exercises": "వ్యాయామాలు",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "సెషన్ గమనికలు, PHQ-9, GAD-7, DASS-21 వంటి ధృవీకరించబడిన అంచనాలు, వీడియో సెషన్‌లు.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "గత వారంలోని డిప్రెషన్, ఆందోళన, ఒత్తిడి.",
+  "Covers depression, anxiety and stress together.": "డిప్రెషన్, ఆందోళన, ఒత్తిడిని కలిపి చూస్తుంది.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "కింది పరిశోధన ఈ పద్ధతులు, ప్రశ్నావళుల గురించినది. Theralink‌ను ఇంకా ఏ క్లినికల్ అధ్యయనంలోనూ పరీక్షించలేదు."
 }

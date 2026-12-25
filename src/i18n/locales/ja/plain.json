@@ -1446,9 +1446,6 @@
   "Widely used in primary and secondary care to track change over time.": "地域の診療所から専門の医療機関まで、経過の変化を追うために広く使われています。",
   "Severity of generalised anxiety symptoms over the past two weeks.": "過去2週間の全般的な不安症状の重さ。",
   "A short, well-established screening and monitoring measure for anxiety.": "不安のスクリーニングと経過観察のための、短く、広く認められた尺度です。",
-  "WHO-5 Wellbeing Index": "WHO-5 精神的健康状態表",
-  "Subjective wellbeing over the past two weeks.": "過去2週間の、本人が感じるこころの健康。",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "こころの健康全般を短くはかる尺度です。病気として扱うものではなく、繰り返しの使用に適しています。",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralinkは、こころの健康を支えるために、確立された心理学的アプローチと妥当性が確認された評価ツールを取り入れています。このプラットフォームは、資格を持つメンタルヘルスの専門家を支えるためのもので、その代わりになるものではありません。",
   "Therapeutic approaches": "治療的アプローチ",
   "Validated assessments": "妥当性が確認された評価",
@@ -1557,7 +1554,6 @@
   "Prepare for each session": "毎回のセッションの準備をする",
   "A pre-session brief brings together what a client has logged since you last met.": "セッション前の概要には、前回会ってからクライアントが記録した内容がまとまっています。",
   "Clinical workflows in one place": "臨床の業務をひとつの場所で",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "セッションメモ、PHQ-9、GAD-7、WHO-5などの妥当性が確認された評価、ビデオセッション。",
   "Be found by new clients": "新しいクライアントに見つけてもらう",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Theralinkの一覧に載る公開プロフィール。クライアントを受け付ける国、オンラインか対面か、収入に応じた料金を設けるかどうかを選べます。",
   "A quick check-in puts words to how you are doing today.": "短いチェックインで、今日の調子を言葉にします。",
@@ -5785,5 +5781,10 @@
   "Confidence": "自信",
   "Worry": "心配",
   "Pain and illness": "痛みと病気",
-  "Exercises": "エクササイズ"
+  "Exercises": "エクササイズ",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "セッションメモ、PHQ-9、GAD-7、DASS-21などの妥当性が確認された評価、ビデオセッション。",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "この1週間の抑うつ、不安、ストレス。",
+  "Covers depression, anxiety and stress together.": "抑うつ、不安、ストレスをまとめて確認できます。",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "以下の研究は、これらの方法と質問票に関するものです。Theralink自体は、まだ臨床研究で検証されていません。"
 }

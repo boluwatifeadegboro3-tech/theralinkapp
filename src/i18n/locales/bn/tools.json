@@ -2422,8 +2422,7 @@
   },
   "toolkitPage": {
     "meta": {
-      "title": "আপনার টুলকিট | Theralink",
-      "description": "কঠিন মুহূর্তের জন্য প্রমাণ-ভিত্তিক অনুশীলন এবং স্কিল যা আপনি আবার অনুশীলন করতে পারেন।"
+      "title": "আপনার টুলকিট | Theralink"
     },
     "backAriaLabel": "পিছনে",
     "heading": "টুলকিট",

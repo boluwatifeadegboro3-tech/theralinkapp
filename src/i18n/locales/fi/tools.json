@@ -2422,8 +2422,7 @@
   },
   "toolkitPage": {
     "meta": {
-      "title": "Työkalupakkisi | Theralink",
-      "description": "Näyttöön perustuvia harjoituksia vaikeisiin hetkiin ja taitoja, joita voit harjoitella uudelleen."
+      "title": "Työkalupakkisi | Theralink"
     },
     "backAriaLabel": "Takaisin",
     "heading": "Työkalupakki",

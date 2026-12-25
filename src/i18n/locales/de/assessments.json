@@ -76,7 +76,6 @@
     "scoreLabel": "Wert: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "Wie oft haben Sie sich in den letzten 2 Wochen...",
     "introDass21": "Bitte bewerten Sie, wie sehr die folgenden Aussagen in der vergangenen Woche auf Sie zutrafen:",
     "introDefault": "Wie oft haben Sie sich in den letzten 2 Wochen an Folgendem gestört:",
     "importantQuestion": "Wichtige Frage",
@@ -186,13 +185,6 @@
       "6": "Leichte Reizbarkeit oder Verärgerung",
       "7": "Angst, dass etwas Schreckliches passieren könnte"
     },
-    "who5": {
-      "1": "Ich war froh und guter Laune",
-      "2": "Ich habe mich ruhig und entspannt gefühlt",
-      "3": "Ich habe mich aktiv und energiegeladen gefühlt",
-      "4": "Ich bin frisch und ausgeruht aufgewacht",
-      "5": "Mein Alltag war voller Dinge, die mich interessieren"
-    },
     "dass21": {
       "1": "Ich fand es schwer, zur Ruhe zu kommen",
       "2": "Ich bemerkte, dass mein Mund trocken war",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Zu keiner Zeit",
-      "someOfTime": "Einen Teil der Zeit",
-      "lessThanHalf": "Weniger als die Hälfte der Zeit",
-      "moreThanHalf": "Mehr als die Hälfte der Zeit",
-      "mostOfTime": "Die meiste Zeit",
-      "allOfTime": "Die ganze Zeit"
-    },
     "dass21": {
       "didNotApply": "Traf überhaupt nicht auf mich zu",
       "someDegree": "Traf in gewissem Maße auf mich zu, oder manchmal",

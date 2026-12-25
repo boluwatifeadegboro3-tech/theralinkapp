@@ -1198,7 +1198,8 @@
     "makeMoment": "Buat langkah saya",
     "thinking": "Mencari yang paling sesuai…",
     "notQuite": "Kurang tepat? Buat Detik anda sendiri",
-    "footnote": "Dipadankan mengikut maksud, bukan perkataan yang tepat. Apa yang anda taip tidak disimpan."
+    "footnote": "Dipadankan mengikut maksud, bukan perkataan yang tepat. Apa yang anda taip tidak disimpan.",
+    "footnotePlain": "Apa yang anda taip tidak disimpan."
   },
   "selfHarmHelpNote": {
     "link": "Dapatkan bantuan sekarang",

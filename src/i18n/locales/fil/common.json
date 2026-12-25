@@ -1199,7 +1199,8 @@
     "makeMoment": "Gawin ang mga hakbang ko",
     "thinking": "Hinahanap ang pinakaangkop…",
     "notQuite": "Hindi ito? Gumawa ng sarili mong Moment",
-    "footnote": "Itinugma ayon sa kahulugan, hindi sa eksaktong salita. Walang nase-save sa tina-type mo."
+    "footnote": "Itinugma ayon sa kahulugan, hindi sa eksaktong salita. Walang nase-save sa tina-type mo.",
+    "footnotePlain": "Walang nase-save sa tina-type mo."
   },
   "selfHarmHelpNote": {
     "link": "Humingi ng tulong ngayon",

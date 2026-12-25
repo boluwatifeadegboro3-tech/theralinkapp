@@ -2422,8 +2422,7 @@
   },
   "toolkitPage": {
     "meta": {
-      "title": "Din verktygslåda | Theralink",
-      "description": "Evidensbaserade övningar för svåra stunder och färdigheter du kan öva igen."
+      "title": "Din verktygslåda | Theralink"
     },
     "backAriaLabel": "Tillbaka",
     "heading": "Verktygslåda",

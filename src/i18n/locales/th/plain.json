@@ -4164,9 +4164,6 @@
   "Widely used in primary and secondary care to track change over time.": "ใช้กันแพร่หลายในบริการสุขภาพระดับปฐมภูมิและทุติยภูมิเพื่อติดตามการเปลี่ยนแปลงเมื่อเวลาผ่านไป",
   "Severity of generalised anxiety symptoms over the past two weeks.": "ความรุนแรงของอาการวิตกกังวลทั่วไปในช่วงสองสัปดาห์ที่ผ่านมา",
   "A short, well-established screening and monitoring measure for anxiety.": "แบบวัดสั้นๆ ที่เป็นที่ยอมรับ สำหรับคัดกรองและติดตามความวิตกกังวล",
-  "WHO-5 Wellbeing Index": "ดัชนีสุขภาวะ WHO-5",
-  "Subjective wellbeing over the past two weeks.": "สุขภาวะตามความรู้สึกของตนเองในช่วงสองสัปดาห์ที่ผ่านมา",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "แบบวัดสุขภาวะทั่วไปสั้นๆ ที่ไม่มองว่าเป็นโรค เหมาะสำหรับใช้ซ้ำ",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink นำแนวทางทางจิตวิทยาที่เป็นที่ยอมรับและเครื่องมือประเมินที่ผ่านการตรวจสอบความเที่ยงตรงมาใช้เพื่อช่วยดูแลสุขภาวะทางใจ แพลตฟอร์มนี้ออกแบบมาเพื่อสนับสนุน ไม่ใช่แทนที่ผู้เชี่ยวชาญด้านสุขภาพจิตที่มีคุณวุฒิ",
   "Therapeutic approaches": "แนวทางการบำบัด",
   "Validated assessments": "แบบประเมินที่ผ่านการตรวจสอบความเที่ยงตรง",
@@ -4275,7 +4272,6 @@
   "Prepare for each session": "เตรียมตัวสำหรับทุกเซสชัน",
   "A pre-session brief brings together what a client has logged since you last met.": "บทสรุปก่อนเซสชันรวบรวมสิ่งที่ผู้รับบริการบันทึกไว้ตั้งแต่พบกันครั้งล่าสุด",
   "Clinical workflows in one place": "งานทางคลินิกครบในที่เดียว",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "บันทึกเซสชัน แบบประเมินที่ผ่านการตรวจสอบความเที่ยงตรง เช่น PHQ-9, GAD-7 และ WHO-5 และเซสชันวิดีโอ",
   "Be found by new clients": "ให้ผู้รับบริการใหม่ค้นพบคุณ",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "โปรไฟล์สาธารณะในไดเรกทอรีของ Theralink คุณเลือกประเทศที่จะรับผู้รับบริการ การทำงานออนไลน์หรือพบกันโดยตรง และจะมีค่าบริการแบบปรับตามรายได้หรือไม่",
   "A quick check-in puts words to how you are doing today.": "การเช็กอินสั้นๆ ช่วยให้คุณบอกเป็นคำพูดได้ว่าวันนี้เป็นอย่างไร",
@@ -5785,5 +5781,10 @@
   "Confidence": "ความมั่นใจ",
   "Worry": "ความกังวล",
   "Pain and illness": "ความเจ็บปวดและการเจ็บป่วย",
-  "Exercises": "แบบฝึกหัด"
+  "Exercises": "แบบฝึกหัด",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "บันทึกเซสชัน แบบประเมินที่ผ่านการตรวจสอบความเที่ยงตรง เช่น PHQ-9, GAD-7 และ DASS-21 และเซสชันวิดีโอ",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "ภาวะซึมเศร้า ความวิตกกังวล และความเครียดในสัปดาห์ที่ผ่านมา",
+  "Covers depression, anxiety and stress together.": "ครอบคลุมภาวะซึมเศร้า ความวิตกกังวล และความเครียดพร้อมกัน",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "งานวิจัยด้านล่างเป็นเรื่องของวิธีการและแบบสอบถามเหล่านี้ ตัว Theralink เองยังไม่ได้รับการทดสอบในการศึกษาทางคลินิก"
 }

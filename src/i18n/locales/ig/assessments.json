@@ -76,7 +76,6 @@
     "scoreLabel": "Akara: {{score}}/{{max}}"
   },
   "questionnaire": {
-    "introWho5": "N'izu abụọ gara aga, ogo ole ka...",
     "introDass21": "N'izu gara aga, biko kpebie otu okwu ọ bụla si metụta gị:",
     "introDefault": "N'izu abụọ gara aga, ugboro ole ka ihe ndị a na-esogbu gị:",
     "importantQuestion": "Ajụjụ Dị Mkpa",
@@ -186,13 +185,6 @@
       "6": "Iwe na-ewe gị ọsọ ọsọ ma ọ bụ iru ụjụ",
       "7": "Ịnwe mmetụta ụjọ ka a ga-asị na ihe ọjọọ ga-eme"
     },
-    "who5": {
-      "1": "Enwere m obi ụtọ na mmụọ dị mma",
-      "2": "Enwere m mmetụta udo na izu ike",
-      "3": "Enwere m mmetụta ịdị arọ na ike",
-      "4": "Ana m eteta na mmetụta ọhụrụ na izu ike",
-      "5": "Ndụ m kwa ụbọchị jupụtara n'ihe na-amasị m"
-    },
     "dass21": {
       "1": "Ọ siri m ike izu ike",
       "2": "Amara m na ọnụ m dị akọ",
@@ -218,14 +210,6 @@
     }
   },
   "clinicalOptions": {
-    "who5": {
-      "atNoTime": "Mgbe ọ bụla adịghị",
-      "someOfTime": "Oge ụfọdụ",
-      "lessThanHalf": "Erubeghị ọkara oge",
-      "moreThanHalf": "Karịa ọkara oge",
-      "mostOfTime": "Ọtụtụ oge",
-      "allOfTime": "Oge niile"
-    },
     "dass21": {
       "didNotApply": "Ọ metụtaghị m ma ọlị",
       "someDegree": "Ọ metụtara m n'ogo ụfọdụ, ma ọ bụ oge ụfọdụ",

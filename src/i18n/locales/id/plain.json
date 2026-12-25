@@ -2816,9 +2816,6 @@
   "Widely used in primary and secondary care to track change over time.": "Banyak digunakan dalam layanan primer dan sekunder untuk memantau perubahan dari waktu ke waktu.",
   "Severity of generalised anxiety symptoms over the past two weeks.": "Tingkat keparahan gejala kecemasan umum selama dua minggu terakhir.",
   "A short, well-established screening and monitoring measure for anxiety.": "Alat skrining dan pemantauan kecemasan yang singkat dan sudah mapan.",
-  "WHO-5 Wellbeing Index": "Indeks Kesejahteraan WHO-5",
-  "Subjective wellbeing over the past two weeks.": "Kesejahteraan subjektif selama dua minggu terakhir.",
-  "A brief, non-pathologising measure of general wellbeing suitable for repeated use.": "Ukuran singkat kesejahteraan umum yang tidak berfokus pada penyakit dan cocok untuk dipakai berulang.",
   "Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.": "Theralink menggabungkan pendekatan psikologis yang mapan dan alat penilaian tervalidasi untuk mendukung kesejahteraan mental. Platform ini dirancang untuk mendukung, bukan menggantikan, tenaga profesional kesehatan mental yang berkualifikasi.",
   "Therapeutic approaches": "Pendekatan terapeutik",
   "Validated assessments": "Penilaian tervalidasi",
@@ -2927,7 +2924,6 @@
   "Prepare for each session": "Siapkan setiap sesi",
   "A pre-session brief brings together what a client has logged since you last met.": "Ringkasan prasesi mengumpulkan apa yang dicatat klien sejak pertemuan terakhir Anda.",
   "Clinical workflows in one place": "Alur kerja klinis di satu tempat",
-  "Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.": "Catatan sesi, penilaian tervalidasi seperti PHQ-9, GAD-7, dan WHO-5, serta sesi video.",
   "Be found by new clients": "Ditemukan oleh klien baru",
   "A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.": "Profil publik di direktori Theralink. Anda memilih dari negara mana Anda menerima klien, sesi online atau tatap muka, dan apakah Anda menawarkan tarif yang disesuaikan dengan kemampuan.",
   "A quick check-in puts words to how you are doing today.": "Check-in singkat membantu mengungkapkan keadaan Anda hari ini.",
@@ -5785,5 +5781,10 @@
   "Confidence": "Percaya diri",
   "Worry": "Kekhawatiran",
   "Pain and illness": "Nyeri dan sakit",
-  "Exercises": "Latihan"
+  "Exercises": "Latihan",
+  "Session notes, validated assessments such as PHQ-9, GAD-7 and DASS-21, and video sessions.": "Catatan sesi, penilaian tervalidasi seperti PHQ-9, GAD-7, dan DASS-21, serta sesi video.",
+  "DASS-21": "DASS-21",
+  "Depression, anxiety and stress over the past week.": "Depresi, kecemasan, dan stres selama seminggu terakhir.",
+  "Covers depression, anxiety and stress together.": "Mencakup depresi, kecemasan, dan stres sekaligus.",
+  "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Penelitian di bawah ini membahas metode dan kuesioner tersebut. Theralink sendiri belum pernah diuji dalam studi klinis."
 }
