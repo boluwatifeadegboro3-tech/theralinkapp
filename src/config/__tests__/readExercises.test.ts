@@ -21,6 +21,8 @@ const COURSES = new Set([
   'When a friendship fades quietly', 'When money is tight and the body feels it', 'When nothing feels like it matters',
   'When old things start coming up again', "When you're burnt out and can't tell anyone", "When you're the one holding it all together",
   'Who am I now?', 'Making peace with your body', 'Working with your brain', 'Belonging as yourself',
+  'Living well with long-term illness and pain', 'Understanding and easing panic attacks', "Health worries that won't settle",
+  'Intrusive thoughts and OCD', 'After a betrayal', 'Separating well: the end of a long relationship',
 ]);
 
 describe('read extras', () => {

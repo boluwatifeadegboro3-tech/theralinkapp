@@ -31,10 +31,10 @@ const RULES: Rule[] = [
   [/start-again|starting-again|setback/, ['pressure-starting-again', 'one-small-win'], 'Feeling flat is information, not failure'],
   [/switching-off|after-work/, ['pressure-rest-guilt', 'energy-audit'], 'A pause between meetings'],
   [/work-stress/, ['work-conversation', 'energy-audit'], 'Burnout & Mental Fatigue'],
-  [/panic/, ['panic-reset', 'panic-record'], 'Anxiety Basics'],
+  [/panic/, ['panic-reset', 'panic-record'], 'Understanding and easing panic attacks'],
   [/social-anx|social-confidence|shy/, ['after-social-event', 'social-confidence'], 'Easing social anxiety'],
-  [/health-anx|health-worr/, ['health-worry-check', 'test-a-worry'], 'Anxiety Basics'],
-  [/ocd|intrusive|compuls/, ['ride-out-a-compulsion', 'leaves-stream'], 'Anxiety Basics'],
+  [/health-anx|health-worr/, ['health-worry-check', 'test-a-worry'], "Health worries that won't settle"],
+  [/ocd|intrusive|compuls/, ['ride-out-a-compulsion', 'leaves-stream'], 'Intrusive thoughts and OCD'],
   [/exam|interview|performance|deadline/, ['exam-nerves-steady', 'performance-prep'], 'Focus, Discipline & Mental Clarity'],
   [/imposter/, ['imposter-check', 'self-doubt-steady'], 'Self-Worth & Confidence'],
   [/money|debt|bills|financ|spending|provide/, ['money-worry-plan', 'money-face-the-numbers'], 'When money is tight and the body feels it'],
@@ -61,9 +61,9 @@ const RULES: Rule[] = [
   [/miscarriage|pregnancy-loss|baby-loss|fertility|ivf|infertil/, ['fertility-care-plan', 'grief-and-life'], 'A loss the world doesn\'t always see'],
   [/dying|terminal|goodbye|anticipatory/, ['before-goodbye', 'grief-and-life'], 'Grief comes in waves, not stages'],
   [/grief|bereave|griev|loss|death/, ['grief-wave-plan', 'letter-someone-you-miss'], 'Grief comes in waves, not stages'],
-  [/betray|affair|infidel|cheat/, ['after-betrayal', 'contact-decision'], 'Relationship Stress'],
+  [/betray|affair|infidel|cheat/, ['after-betrayal', 'contact-decision'], 'After a betrayal'],
   [/breakup|break-up|heartbreak|divorce-and|(^|-)ex(-|$)/, ['heartbreak-ease', 'message-ex-pause'], 'It\'s allowed to still hurt'],
-  [/co-parent|separation|divorce/, ['co-parenting-message', 'after-argument-cool'], 'A hard parenting day doesn\'t mean a bad parent'],
+  [/co-parent|separation|separating|divorce/, ['co-parenting-message', 'after-argument-cool'], 'Separating well: the end of a long relationship'],
   [/estrang|no-contact|contact/, ['contact-decision', 'boundary-builder'], 'Old family patterns, present body'],
   [/childhood|neglect|family-pattern|family-childhood|parents-who/, ['needs-you-missed', 'looking-back'], 'Old family patterns, present body'],
   [/postnatal|perinatal|new-parent|baby/, ['new-parent-check', 'reach-out'], 'A pause for a new parent'],
@@ -81,7 +81,7 @@ const RULES: Rule[] = [
   [/dissociat|numb|disconnect/, ['numb-reconnect', 'grounding'], 'Trauma & Grounding'],
   [/menstru|menstrual-cycle|cycle-and-mood|pmdd|menopaus|perimenopaus|hormone/, ['cycle-mood-diary', 'kind-to-yourself']],
   [/appointment|doctor|diagnos/, ['prepare-for-appointment', 'living-with-illness'], 'After the appointment'],
-  [/illness|chronic|pain|fatigue|long-covid|health/, ['living-with-illness', 'health-boom-bust'], 'After the appointment'],
+  [/illness|chronic|pain|fatigue|long-covid|health/, ['living-with-illness', 'health-boom-bust'], 'Living well with long-term illness and pain'],
   [/alcohol|drink/, ['drinking-check', 'urge-plan'], 'Overcoming Addiction: Regaining Control'],
   [/gambl/, ['gambling-barriers', 'urge-plan'], 'Overcoming Addiction: Regaining Control'],
   [/screen|phone|social-media|digital|doomscroll|online|gaming/, ['screen-reset', 'comparison-check'], 'Focus, Discipline & Mental Clarity'],
@@ -404,12 +404,20 @@ const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
  * then the course name, then the lesson text. Null when nothing fits, so a
  * lesson never offers an unrelated exercise.
  */
+const FOCUSED_COURSES = new Set([
+  'Living well with long-term illness and pain', 'Understanding and easing panic attacks', "Health worries that won't settle",
+  'Intrusive thoughts and OCD', 'After a betrayal', 'Separating well: the end of a long relationship',
+]);
+
 export function lessonExtras(title: string, courseName = '', text = ''): { exercises: [string, string]; practice: 'breathing' | 'body' | 'thoughts' | 'feelings' | 'people' } | null {
+  // Courses about one condition lead with their own exercises, so a broad word
+  // in a lesson title ("Fear of fear" in the panic course) does not pull away.
+  const focused = FOCUSED_COURSES.has(courseName) ? RULES.find((r) => r[2] === courseName) : undefined;
   const candidates = [slug(title), slug(courseName), slug(text.slice(0, 600))];
-  let rule: Rule | undefined;
+  let rule: Rule | undefined = focused;
   for (const c of candidates) {
-    rule = RULES.find(([re]) => re.test(c));
     if (rule) break;
+    rule = RULES.find(([re]) => re.test(c));
   }
   if (!rule) return null;
   const key = rule[1].join('-');
