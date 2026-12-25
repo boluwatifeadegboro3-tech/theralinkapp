@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Non è stato possibile caricare il tuo piano quotidiano.",
   "the answers you wrote": "le risposte che hai scritto",
   "your evening answer": "la tua risposta serale",
-  "{{done}} of {{total}} done today": "{{done}} su {{total}} fatti oggi"
+  "{{done}} of {{total}} done today": "{{done}} su {{total}} fatti oggi",
+  "Day {{number}} done": "Giorno {{number}} completato",
+  "Well done for showing up today. Tomorrow opens with:": "Ottimo lavoro oggi. Domani si comincia con:",
+  "Back to Home": "Torna alla Home",
+  "Done for today. The next day opens tomorrow.": "Fatto per oggi. Il giorno successivo si apre domani."
 }

@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "לא ניתן היה לטעון את התוכנית היומית שלך.",
   "the answers you wrote": "התשובות שכתבת",
   "your evening answer": "תשובת הערב שלך",
-  "{{done}} of {{total}} done today": "בוצעו היום: {{done}} מתוך {{total}}"
+  "{{done}} of {{total}} done today": "בוצעו היום: {{done}} מתוך {{total}}",
+  "Day {{number}} done": "יום {{number}} הושלם",
+  "Well done for showing up today. Tomorrow opens with:": "כל הכבוד שהגעת היום. מחר מתחיל ב:",
+  "Back to Home": "חזרה לדף הבית",
+  "Done for today. The next day opens tomorrow.": "סיימת להיום. היום הבא נפתח מחר."
 }

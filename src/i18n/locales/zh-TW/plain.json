@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "無法載入你的每日計畫。",
   "the answers you wrote": "你寫下的回答",
   "your evening answer": "你的晚間回答",
-  "{{done}} of {{total}} done today": "今天已完成：{{done}}/{{total}}"
+  "{{done}} of {{total}} done today": "今天已完成：{{done}}/{{total}}",
+  "Day {{number}} done": "第 {{number}} 天完成",
+  "Well done for showing up today. Tomorrow opens with:": "今天堅持下來了，做得好。明天從這裡開始：",
+  "Back to Home": "返回首頁",
+  "Done for today. The next day opens tomorrow.": "今天已完成。下一天明天開放。"
 }

@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "உங்கள் தினசரி திட்டத்தை ஏற்ற முடியவில்லை.",
   "the answers you wrote": "நீங்கள் எழுதிய பதில்கள்",
   "your evening answer": "உங்கள் மாலைப் பதில்",
-  "{{done}} of {{total}} done today": "இன்று முடிந்தவை: {{done}} / {{total}}"
+  "{{done}} of {{total}} done today": "இன்று முடிந்தவை: {{done}} / {{total}}",
+  "Day {{number}} done": "நாள் {{number}} முடிந்தது",
+  "Well done for showing up today. Tomorrow opens with:": "இன்று வந்ததற்கு பாராட்டுகள். நாளை இதில் தொடங்கும்:",
+  "Back to Home": "முகப்புக்குத் திரும்பு",
+  "Done for today. The next day opens tomorrow.": "இன்றைக்கு முடிந்தது. அடுத்த நாள் நாளை திறக்கும்."
 }

@@ -37,7 +37,7 @@ export function DailyPlanCard() {
           <span className="flex gap-1" aria-hidden="true">
             {PLAN_STEPS.map((_, i) => <span key={i} className={i < doneCount ? 'h-2 w-2 rounded-full bg-background' : 'h-2 w-2 rounded-full bg-background/30'} />)}
           </span>
-          {say('{{done}} of {{total}} done today', { done: doneCount, total: PLAN_STEPS.length })}
+          {doneCount >= PLAN_STEPS.length ? say('Done for today. The next day opens tomorrow.') : say('{{done}} of {{total}} done today', { done: doneCount, total: PLAN_STEPS.length })}
         </span>
       </span>
       <ChevronRight className="h-5 w-5 shrink-0 text-background/80" aria-hidden="true" />

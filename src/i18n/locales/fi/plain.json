@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Päiväsuunnitelmaasi ei voitu ladata.",
   "the answers you wrote": "kirjoittamasi vastaukset",
   "your evening answer": "illan vastauksesi",
-  "{{done}} of {{total}} done today": "Tänään tehty: {{done}}/{{total}}"
+  "{{done}} of {{total}} done today": "Tänään tehty: {{done}}/{{total}}",
+  "Day {{number}} done": "Päivä {{number}} tehty",
+  "Well done for showing up today. Tomorrow opens with:": "Hienoa, että olit mukana tänään. Huomenna vuorossa:",
+  "Back to Home": "Takaisin Etusivulle",
+  "Done for today. The next day opens tomorrow.": "Valmis tältä päivältä. Seuraava päivä avautuu huomenna."
 }

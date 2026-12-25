@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Ba a iya loda tsarinka na yau da kullum ba.",
   "the answers you wrote": "amsoshin da ka rubuta",
   "your evening answer": "amsarka ta yamma",
-  "{{done}} of {{total}} done today": "An yi yau: {{done}} cikin {{total}}"
+  "{{done}} of {{total}} done today": "An yi yau: {{done}} cikin {{total}}",
+  "Day {{number}} done": "An kammala rana ta {{number}}",
+  "Well done for showing up today. Tomorrow opens with:": "Madalla da ka zo yau. Gobe za ta fara da:",
+  "Back to Home": "Koma Gida",
+  "Done for today. The next day opens tomorrow.": "An gama na yau. Rana ta gaba za ta buɗe gobe."
 }

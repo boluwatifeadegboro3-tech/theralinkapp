@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Mpango wako wa kila siku haukuweza kupakiwa.",
   "the answers you wrote": "majibu uliyoandika",
   "your evening answer": "jibu lako la jioni",
-  "{{done}} of {{total}} done today": "Zilizofanyika leo: {{done}} kati ya {{total}}"
+  "{{done}} of {{total}} done today": "Zilizofanyika leo: {{done}} kati ya {{total}}",
+  "Day {{number}} done": "Siku ya {{number}} imekamilika",
+  "Well done for showing up today. Tomorrow opens with:": "Hongera kwa kujitokeza leo. Kesho inaanza na:",
+  "Back to Home": "Rudi Nyumbani",
+  "Done for today. The next day opens tomorrow.": "Umemaliza kwa leo. Siku inayofuata hufunguka kesho."
 }

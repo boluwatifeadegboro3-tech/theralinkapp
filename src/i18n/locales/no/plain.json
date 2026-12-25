@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Den daglige planen din kunne ikke lastes inn.",
   "the answers you wrote": "svarene du skrev",
   "your evening answer": "kveldssvaret ditt",
-  "{{done}} of {{total}} done today": "{{done}} av {{total}} gjort i dag"
+  "{{done}} of {{total}} done today": "{{done}} av {{total}} gjort i dag",
+  "Day {{number}} done": "Dag {{number}} fullført",
+  "Well done for showing up today. Tomorrow opens with:": "Bra jobbet som møtte opp i dag. I morgen starter med:",
+  "Back to Home": "Tilbake til Hjem",
+  "Done for today. The next day opens tomorrow.": "Ferdig for i dag. Neste dag åpner i morgen."
 }

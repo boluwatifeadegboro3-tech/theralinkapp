@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "برنامه روزانه شما بارگیری نشد.",
   "the answers you wrote": "پاسخ‌هایی که نوشتید",
   "your evening answer": "پاسخ عصرگاهی شما",
-  "{{done}} of {{total}} done today": "انجام‌شده امروز: {{done}} از {{total}}"
+  "{{done}} of {{total}} done today": "انجام‌شده امروز: {{done}} از {{total}}",
+  "Day {{number}} done": "روز {{number}} انجام شد",
+  "Well done for showing up today. Tomorrow opens with:": "آفرین که امروز آمدید. فردا با این شروع می‌شود:",
+  "Back to Home": "بازگشت به صفحه اصلی",
+  "Done for today. The next day opens tomorrow.": "برای امروز تمام شد. روز بعد فردا باز می‌شود."
 }

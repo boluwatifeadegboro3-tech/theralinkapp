@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Günlük planınız yüklenemedi.",
   "the answers you wrote": "yazdığınız cevaplar",
   "your evening answer": "akşam cevabınız",
-  "{{done}} of {{total}} done today": "Bugün yapılan: {{done}} / {{total}}"
+  "{{done}} of {{total}} done today": "Bugün yapılan: {{done}} / {{total}}",
+  "Day {{number}} done": "{{number}}. gün tamam",
+  "Well done for showing up today. Tomorrow opens with:": "Bugün burada olduğunuz için tebrikler. Yarın şununla başlıyor:",
+  "Back to Home": "Ana sayfaya dön",
+  "Done for today. The next day opens tomorrow.": "Bugünlük bitti. Sonraki gün yarın açılır."
 }

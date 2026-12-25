@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Je dagplan kon niet worden geladen.",
   "the answers you wrote": "de antwoorden die je schreef",
   "your evening answer": "je avondantwoord",
-  "{{done}} of {{total}} done today": "{{done}} van {{total}} gedaan vandaag"
+  "{{done}} of {{total}} done today": "{{done}} van {{total}} gedaan vandaag",
+  "Day {{number}} done": "Dag {{number}} klaar",
+  "Well done for showing up today. Tomorrow opens with:": "Goed dat je er vandaag voor ging. Morgen begint met:",
+  "Back to Home": "Terug naar Home",
+  "Done for today. The next day opens tomorrow.": "Klaar voor vandaag. De volgende dag gaat morgen open."
 }

@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "A kò lè gbé ètò ojoojúmọ́ rẹ wá.",
   "the answers you wrote": "àwọn ìdáhùn tí o kọ",
   "your evening answer": "ìdáhùn ìrọ̀lẹ́ rẹ",
-  "{{done}} of {{total}} done today": "Tí a ṣe lónìí: {{done}} nínú {{total}}"
+  "{{done}} of {{total}} done today": "Tí a ṣe lónìí: {{done}} nínú {{total}}",
+  "Day {{number}} done": "Ọjọ́ {{number}} ti parí",
+  "Well done for showing up today. Tomorrow opens with:": "Kú iṣẹ́ pé o wá lónìí. Ọ̀la yóò bẹ̀rẹ̀ pẹ̀lú:",
+  "Back to Home": "Padà sí Ilé",
+  "Done for today. The next day opens tomorrow.": "Ó ti parí fún òní. Ọjọ́ tó kàn yóò ṣí lọ́la."
 }

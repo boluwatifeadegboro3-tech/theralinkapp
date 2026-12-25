@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "تعذّر تحميل خطتك اليومية.",
   "the answers you wrote": "الإجابات التي كتبتها",
   "your evening answer": "إجابتك المسائية",
-  "{{done}} of {{total}} done today": "المنجز اليوم: {{done}} من {{total}}"
+  "{{done}} of {{total}} done today": "المنجز اليوم: {{done}} من {{total}}",
+  "Day {{number}} done": "اكتمل اليوم {{number}}",
+  "Well done for showing up today. Tomorrow opens with:": "أحسنت لحضورك اليوم. يبدأ الغد بـ:",
+  "Back to Home": "العودة إلى الصفحة الرئيسية",
+  "Done for today. The next day opens tomorrow.": "انتهيت لهذا اليوم. يُفتح اليوم التالي غدًا."
 }

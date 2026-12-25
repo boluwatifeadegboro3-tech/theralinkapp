@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "Rencana harianmu tidak dapat dimuat.",
   "the answers you wrote": "jawaban yang kamu tulis",
   "your evening answer": "jawaban malammu",
-  "{{done}} of {{total}} done today": "Selesai hari ini: {{done}} dari {{total}}"
+  "{{done}} of {{total}} done today": "Selesai hari ini: {{done}} dari {{total}}",
+  "Day {{number}} done": "Hari ke-{{number}} selesai",
+  "Well done for showing up today. Tomorrow opens with:": "Bagus, kamu hadir hari ini. Besok dimulai dengan:",
+  "Back to Home": "Kembali ke Beranda",
+  "Done for today. The next day opens tomorrow.": "Selesai untuk hari ini. Hari berikutnya terbuka besok."
 }

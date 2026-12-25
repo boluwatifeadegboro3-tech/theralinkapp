@@ -5828,5 +5828,9 @@
   "Your daily plan could not be loaded.": "매일 계획을 불러오지 못했어요.",
   "the answers you wrote": "내가 쓴 답변",
   "your evening answer": "저녁 답변",
-  "{{done}} of {{total}} done today": "오늘 완료: {{done}}/{{total}}"
+  "{{done}} of {{total}} done today": "오늘 완료: {{done}}/{{total}}",
+  "Day {{number}} done": "{{number}}일차 완료",
+  "Well done for showing up today. Tomorrow opens with:": "오늘도 해냈어요. 내일은 이렇게 시작해요:",
+  "Back to Home": "홈으로 돌아가기",
+  "Done for today. The next day opens tomorrow.": "오늘은 완료했어요. 다음 날은 내일 열려요."
 }
