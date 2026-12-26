@@ -6,7 +6,6 @@ export { VerificationRequestsTab } from './VerificationRequestsTab';
 export { ProfileChangesTab } from './ProfileChangesTab';
 export { CredentialReviewModal } from './CredentialReviewModal';
 export { TherapistApplicationsTab } from './TherapistApplicationsTab';
-export { ApplicationFullDetail } from './ApplicationFullDetail';
 
 export * from './charts';
 

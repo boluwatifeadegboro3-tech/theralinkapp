@@ -26,6 +26,12 @@ export interface NeedsYou {
   failed: boolean;
 }
 
+/** Licences are a tab inside Applications, so its menu row stands for both. */
+const menuKey = (s: AdminSection): AdminSection => (s === 'verification' ? 'applications' : s);
+function menuCount(counts: NeedsYou['counts'], key: AdminSection): number {
+  return (counts[key as NeedsYouKey] ?? 0) + (key === 'applications' ? counts.verification ?? 0 : 0);
+}
+
 interface Item { key: AdminSection; label: string; sub?: string }
 interface Group { label: string; items: Item[] }
 
@@ -52,7 +58,6 @@ export function useAdminGroups(): Group[] {
     ] },
     { label: say('Therapists'), items: [
       { key: 'applications', label: t('adminConsole.nav.applications', 'Applications') },
-      { key: 'verification', label: say('Licences') },
       { key: 'profilechanges', label: t('adminConsole.nav.profileChanges', 'Profile changes') },
       { key: 'pilot', label: say('Free access for therapists') },
     ] },
@@ -120,17 +125,18 @@ export function AdminSideMenu({ active, counts, onSelect }: { active: AdminSecti
   const main = useAdminMain().filter((i) => i.key !== 'more');
   const groups = useAdminGroups();
   const row = ({ key, label }: Item) => {
-    const n = counts[key as NeedsYouKey];
+    const n = menuCount(counts, key);
+    const on = menuKey(active) === key;
     return (
       <li key={key}>
         <button
           type="button"
-          aria-current={active === key ? 'page' : undefined}
+          aria-current={on ? 'page' : undefined}
           onClick={() => onSelect(key)}
-          className={`flex min-h-10 w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[15px] ${active === key ? 'bg-forest text-forest-foreground' : 'text-foreground hover:bg-muted/50'}`}
+          className={`flex min-h-10 w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[15px] ${on ? 'bg-forest text-forest-foreground' : 'text-foreground hover:bg-muted/50'}`}
         >
           <span className="min-w-0 flex-1">{label}</span>
-          {!!n && active !== key && <span className="shrink-0 text-[14px] font-semibold tabular-nums text-forest dark:text-foreground">{n}</span>}
+          {n > 0 && !on && <span className="shrink-0 text-[14px] font-semibold tabular-nums text-forest dark:text-foreground">{n}</span>}
         </button>
       </li>
     );
@@ -158,7 +164,7 @@ export function AdminMore({ counts, onSelect }: { counts: NeedsYou['counts']; on
           <h2 className={adminLabel}>{g.label}</h2>
           <AdminList>
             {g.items.map(({ key, label, sub }) => (
-              <AdminRow key={key} title={label} sub={sub} value={counts[key as NeedsYouKey] || undefined} onClick={() => onSelect(key)} />
+              <AdminRow key={key} title={label} sub={sub} value={menuCount(counts, key) || undefined} onClick={() => onSelect(key)} />
             ))}
           </AdminList>
         </section>

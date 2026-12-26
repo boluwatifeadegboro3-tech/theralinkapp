@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis } from 'recharts';
 import { Activity, Users, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import type { DailyMetric } from '@/hooks/useAdminAnalytics';
@@ -88,8 +88,7 @@ export function EngagementMetrics({
           {t('engagementMetrics.averageCheckIns', { avg: avgCheckInsPerUser.toFixed(1) })}
         </div>
 
-        <ChartContainer config={chartConfig} className="h-[160px]">
-          <ResponsiveContainer width="100%" height="100%">
+        <ChartContainer config={chartConfig} className="aspect-auto w-full h-[160px]">
             <BarChart data={chartData} margin={{ top: 5, right: 5, bottom: 5, left: 0 }}>
               <XAxis 
                 dataKey="label" 
@@ -111,7 +110,6 @@ export function EngagementMetrics({
                 radius={[4, 4, 0, 0]}
               />
             </BarChart>
-          </ResponsiveContainer>
         </ChartContainer>
       </CardContent>
     </Card>

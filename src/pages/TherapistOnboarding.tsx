@@ -21,6 +21,7 @@ import { supabase } from '@/integrations/supabase/client';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import { useToast } from '@/hooks/use-toast';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
+import { useApplicationAsk } from '@/hooks/useApplicationAsk';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { THERAPIST_AGREEMENT_VERSION } from '@/lib/legalVersion';
 import { cn } from '@/lib/utils';
@@ -128,6 +129,9 @@ export default function TherapistOnboarding() {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { status: therapistAppStatus, loading: therapistAppStatusLoading } = useTherapistApplicationStatus(user?.id);
+  // An admin asked for something: the waiting application may be opened and sent again.
+  const { parts: askedParts, loading: askLoading } = useApplicationAsk(user?.id);
+  const mayChange = therapistAppStatus === 'pending' && askedParts.length > 0;
 
   const MILESTONES = useMemo(() => getMilestones(tr), [tr]);
   const CHALLENGES = useMemo(() => getChallenges(tr), [tr]);
@@ -323,12 +327,18 @@ export default function TherapistOnboarding() {
   // RLS (their row's status can't move backward from 'approved'), and a
   // pending one's resubmission is pointless noise for reviewers. Route both
   // to the screen that already represents their real state instead. Only a
-  // rejected or first-time (no row yet) applicant may render the wizard.
+  // rejected or first-time (no row yet) applicant, or one an admin asked for
+  // something, may render the wizard.
   useEffect(() => {
-    if (authLoading || !draftReady || (user && therapistAppStatusLoading)) return;
+    if (authLoading || !draftReady || (user && (therapistAppStatusLoading || askLoading))) return;
     if (therapistAppStatus === 'approved') { navigate('/therapist', { replace: true }); return; }
-    if (therapistAppStatus === 'pending') { navigate('/therapist-pending', { replace: true }); return; }
-  }, [user, authLoading, therapistAppStatus, therapistAppStatusLoading, navigate]);
+    if (therapistAppStatus === 'pending' && !mayChange) { navigate('/therapist-pending', { replace: true }); return; }
+  }, [user, authLoading, draftReady, therapistAppStatus, therapistAppStatusLoading, askLoading, mayChange, navigate]);
+  const askedStep = mayChange ? askedParts[0].step : null;
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time jump to the step that was asked for, once it is known
+    if (askedStep) setStep(askedStep);
+  }, [askedStep]);
 
   // Hydrate from any previously saved profile so therapists never re-type.
   const [hydrated, setHydrated] = useState(false);
@@ -795,10 +805,10 @@ export default function TherapistOnboarding() {
   };
 
 
-  if (authLoading || !draftReady || (user && therapistAppStatusLoading)) return <SplashScreen />;
+  if (authLoading || !draftReady || (user && (therapistAppStatusLoading || askLoading))) return <SplashScreen />;
   // The effect above is already navigating away — never flash the wizard
   // underneath it.
-  if (therapistAppStatus === 'approved' || therapistAppStatus === 'pending') return <SplashScreen />;
+  if (therapistAppStatus === 'approved' || (therapistAppStatus === 'pending' && !mayChange)) return <SplashScreen />;
 
   const activeMilestone = MILESTONES[step - 1];
   const stageIndex = Math.max(0, STAGES.findIndex((st) => st.steps.includes(step)));

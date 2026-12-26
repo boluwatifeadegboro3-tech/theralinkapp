@@ -12,7 +12,7 @@ describe("UserGrowthChart accessibility", () => {
     }));
 
     const { container } = render(
-      <UserGrowthChart data={data} totalUsers={320} newUsersThisWeek={28} growthPercent={12.5} />
+      <UserGrowthChart data={data} totalUsers={320} />
     );
 
     const results = await axe(container);

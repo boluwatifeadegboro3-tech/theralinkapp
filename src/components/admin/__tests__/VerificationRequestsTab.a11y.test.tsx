@@ -32,6 +32,7 @@ vi.mock("@/hooks/useTherapistCredentials", () => ({
   useAdminCredentials: () => ({
     credentials: [credential],
     loading: false,
+    failed: false,
     approveCredential: vi.fn(),
     rejectCredential: vi.fn(),
     refreshCredentials: vi.fn(),
@@ -45,7 +46,7 @@ describe("VerificationRequestsTab accessibility", () => {
   it("has no axe violations with the credential review modal open", async () => {
     const { container } = render(<VerificationRequestsTab />);
 
-    fireEvent.click(screen.getByRole("button", { name: /review/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Dr\. One/ }));
     const dialog = await screen.findByRole("dialog");
 
     expect(await axe(container)).toHaveNoViolations();

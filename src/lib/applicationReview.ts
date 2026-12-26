@@ -13,22 +13,6 @@ export interface ReviewCheck {
 
 export type ReviewInput = Record<string, unknown>;
 
-const MILESTONE_TITLES = [
-  'Professional profile',
-  'Credentials and identity',
-  'Practice profile',
-  'Education and training',
-  'Media and web',
-  'Practice details',
-  'Client experience',
-  'Inclusivity and specialisation',
-  'Submission',
-];
-
-export function milestoneTitle(n: number): string {
-  return MILESTONE_TITLES[n - 1] ?? `Milestone ${n}`;
-}
-
 const text = (v: unknown, min = 1) => typeof v === 'string' && v.trim().length >= min;
 const list = (v: unknown) =>
   Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x.trim()).length > 0 : text(v);
@@ -67,4 +51,22 @@ export function reviewApplication(a: ReviewInput, extras: ReviewInput = {}): Rev
 
 export function missingRequired(checks: ReviewCheck[]): ReviewCheck[] {
   return checks.filter((x) => x.required && !x.passed);
+}
+
+/** The checks as an admin and an applicant read them: eight things, not fifteen fields. */
+export const APPLICATION_PARTS = [
+  { key: 'name', step: 1, checks: ['full_name', 'professional_title'] },
+  { key: 'registration', step: 2, checks: ['license_type', 'license_number'] },
+  { key: 'experience', step: 2, checks: ['years_experience'] },
+  { key: 'photo_id', step: 2, checks: ['government_id'] },
+  { key: 'photo', step: 3, checks: ['headshot'] },
+  { key: 'about', step: 3, checks: ['bio', 'specialties', 'languages'] },
+  { key: 'training', step: 4, checks: ['education', 'training'] },
+  { key: 'between', step: 7, checks: ['between_session', 'review_cadence'] },
+] as const;
+export type ApplicationPart = (typeof APPLICATION_PARTS)[number];
+
+export function missingParts(checks: ReviewCheck[]): ApplicationPart[] {
+  const failed = new Set(missingRequired(checks).map((c) => c.id));
+  return APPLICATION_PARTS.filter((p) => p.checks.some((id) => failed.has(id)));
 }

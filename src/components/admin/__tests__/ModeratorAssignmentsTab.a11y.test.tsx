@@ -76,27 +76,28 @@ vi.mock("@/integrations/supabase/client", () => ({
 import { ModeratorAssignmentsTab } from "../ModeratorAssignmentsTab";
 
 describe("ModeratorAssignmentsTab accessibility", () => {
-  it("has no axe violations across all three tabs with real rows and icon-only action buttons", async () => {
+  it("has no axe violations across all three tabs with real rows and action buttons", async () => {
     const { container } = render(<ModeratorAssignmentsTab />);
 
-    // Assignments tab (default): pause/terminate icon-only buttons.
-    await screen.findByText("Dr. One");
+    // Assignments tab (default): one menu per circle.
+    await screen.findByText(/Dr\. One/);
     expect(await axe(container)).toHaveNoViolations();
 
-    // Sessions tab: approve/reject icon-only buttons on a pending session.
+    // Sessions tab: approve and reject on a pending session.
     const sessionsTab = screen.getByRole("tab", { name: /sessions/i });
-    fireEvent.mouseDown(sessionsTab, { button: 0 });
+    fireEvent.click(sessionsTab);
     await waitFor(() => expect(sessionsTab).toHaveAttribute("aria-selected", "true"));
     await waitFor(() => expect(screen.getByText((text) => text.includes("60"))).toBeInTheDocument());
     expect(await axe(container)).toHaveNoViolations();
 
-    // Payouts tab: has a plain-text "Mark Paid" button, no icon-only controls.
+    // Payouts tab: "Mark Paid" on a pending payout.
     const payoutsTab = screen.getByRole("tab", { name: /payouts/i });
-    fireEvent.mouseDown(payoutsTab, { button: 0 });
+    fireEvent.click(payoutsTab);
     await waitFor(() => expect(payoutsTab).toHaveAttribute("aria-selected", "true"));
     await waitFor(() => expect(screen.getByText(/mark paid/i)).toBeInTheDocument());
     expect(await axe(container)).toHaveNoViolations();
 
+    fireEvent.click(screen.getByRole("tab", { name: "Assignments" }));
     // The "assign therapist" dialog, with its selects and fields.
     fireEvent.click(screen.getByRole("button", { name: /assign therapist/i }));
     const dialog = await screen.findByRole("dialog");

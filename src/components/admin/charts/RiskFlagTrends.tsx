@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { LineChart, Line, XAxis, YAxis, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, XAxis, YAxis } from 'recharts';
 import { AlertTriangle, CheckCircle, Clock } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import type { DailyMetric } from '@/hooks/useAdminAnalytics';
@@ -76,8 +76,7 @@ export function RiskFlagTrends({
           </div>
         </div>
 
-        <ChartContainer config={chartConfig} className="h-[140px]">
-          <ResponsiveContainer width="100%" height="100%">
+        <ChartContainer config={chartConfig} className="aspect-auto w-full h-[140px]">
             <LineChart data={chartData} margin={{ top: 5, right: 5, bottom: 5, left: 0 }}>
               <XAxis 
                 dataKey="label" 
@@ -101,7 +100,6 @@ export function RiskFlagTrends({
                 dot={false}
               />
             </LineChart>
-          </ResponsiveContainer>
         </ChartContainer>
       </CardContent>
     </Card>

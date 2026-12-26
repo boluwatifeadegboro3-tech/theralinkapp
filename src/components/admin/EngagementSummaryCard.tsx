@@ -1,6 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
+import { AdminList, AdminRow, adminLabel } from './AdminList';
 
 export interface EngagementSummary {
   window_days: number;
@@ -20,12 +24,12 @@ export interface EngagementSummary {
   homework_completed: number;
 }
 
-/** "12 of 40 (30%)", or a plain dash when there's no one to measure yet. */
-export function rateLabel(r?: { cohort?: number; returned?: number } | null): string {
+/** "12 / 40 (30%)", or nothing when there's no one to measure yet. */
+export function rateLabel(r?: { cohort?: number; returned?: number } | null): string | null {
   const cohort = r?.cohort ?? 0;
   const returned = r?.returned ?? 0;
-  if (!cohort) return 'Not enough people yet';
-  return `${returned} of ${cohort} (${Math.round((returned / cohort) * 100)}%)`;
+  if (!cohort) return null;
+  return `${returned} / ${cohort} (${Math.round((returned / cohort) * 100)}%)`;
 }
 
 /**
@@ -33,7 +37,9 @@ export function rateLabel(r?: { cohort?: number; returned?: number } | null): st
  * worked out on the server from records the app already keeps.
  */
 export function EngagementSummaryCard() {
-  const { data, isLoading, error } = useQuery({
+  const { t } = useTranslation('admin');
+  const say = useSay();
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['admin-engagement-summary', 30],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('admin_engagement_summary' as never, { p_days: 30 } as never);
@@ -43,52 +49,37 @@ export function EngagementSummaryCard() {
   });
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Are people coming back?</CardTitle>
-        <CardDescription>Last 30 days, people using Theralink for themselves (therapists and admins left out). Counts only.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        {isLoading ? (
-          <p className="text-sm text-muted-foreground">Loading…</p>
-        ) : error || !data ? (
-          <p className="text-sm text-muted-foreground">Couldn't load the summary. If this is new, its database migration may not be applied yet.</p>
-        ) : (
-          <EngagementSummaryTable data={data} />
-        )}
-      </CardContent>
-    </Card>
+    <section>
+      <h2 className={adminLabel}>{t('adminConsole.comingBack')}</h2>
+      {isLoading ? <Skeleton className="h-48 w-full rounded-[22px]" />
+        : error || !data ? <LoadFailed onRetry={() => void refetch()} />
+        : <EngagementSummaryTable data={data} />}
+      <p className="mt-3 px-1 text-[15px] text-muted-foreground">{say('The last 30 days, without therapists and admins.')}</p>
+    </section>
   );
 }
 
 export function EngagementSummaryTable({ data }: { data: EngagementSummary }) {
+  const { t } = useTranslation('dashboard');
+  const say = useSay();
   const helpedTotal = (data.steps_helped ?? 0) + (data.steps_did_not_help ?? 0);
-  const rows: [string, string][] = [
-    ['Active in the last 7 days', String(data.active_7_days ?? 0)],
-    ['Active in the last 30 days', String(data.active_in_window ?? 0)],
-    ['New people', String(data.new_people ?? 0)],
-    ['Came back in their second week', rateLabel(data.return_week_2)],
-    ['Still using it a month in', rateLabel(data.return_month_1)],
-    ['Check-ins', String(data.check_ins ?? 0)],
-    ['Moments', String(data.moments ?? 0)],
-    ['Journal entries', String(data.journal_entries ?? 0)],
-    ['Steps completed', String(data.steps_completed ?? 0)],
-    ['Steps that helped', helpedTotal ? `${data.steps_helped} of ${helpedTotal} answered` : 'No answers yet'],
-    ['Thera conversations of 3+ messages', String(data.thera_conversations_3_plus ?? 0)],
-    ['Homework set by therapists', String(data.homework_set ?? 0)],
-    ['Homework completed', String(data.homework_completed ?? 0)],
-  ];
+  const none = say('Not enough people yet');
+  const count = (n?: number) => (n ?? 0).toLocaleString();
   return (
-    <table className="w-full text-sm">
-      <caption className="sr-only">Engagement over the last {data.window_days} days</caption>
-      <tbody>
-        {rows.map(([label, value]) => (
-          <tr key={label} className="border-t border-border first:border-t-0">
-            <th scope="row" className="py-2 pr-4 text-left font-normal text-muted-foreground">{label}</th>
-            <td className="py-2 text-right font-medium tabular-nums text-foreground">{value}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="space-y-4">
+      <AdminList>
+        <AdminRow title={say('Came back in their second week')} value={rateLabel(data.return_week_2) ?? none} />
+        <AdminRow title={say('Still here after a month')} value={rateLabel(data.return_month_1) ?? none} />
+        <AdminRow title={say('Steps that helped')} value={rateLabel({ cohort: helpedTotal, returned: data.steps_helped }) ?? none} />
+      </AdminList>
+      <AdminList>
+        <AdminRow title={t('dashboard:historyPage.filters.checkins')} value={count(data.check_ins)} />
+        <AdminRow title={t('dashboard:historyPage.filters.moments')} value={count(data.moments)} />
+        <AdminRow title={say('Journal entries')} value={count(data.journal_entries)} />
+        <AdminRow title={say('Steps completed')} value={count(data.steps_completed)} />
+        <AdminRow title={say('Longer chats with Thera')} value={count(data.thera_conversations_3_plus)} />
+        <AdminRow title={say('Homework finished')} value={`${count(data.homework_completed)} / ${count(data.homework_set)}`} />
+      </AdminList>
+    </div>
   );
 }
