@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
-import { render, screen, waitFor } from "@/test/test-utils";
+import { fireEvent, render, screen, waitFor } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "client-1" }));
 const listing = vi.hoisted(() => ({ listed: true, publicRow: true }));
@@ -46,7 +46,7 @@ vi.mock("@/integrations/supabase/client", () => ({
         maybeSingle: () => Promise.resolve({
           data: table === "therapist_profiles_public" && !listing.listed && listing.publicRow
             ? { id: "t1", nickname: "Amara", therapist_bio: "I work with grief and change.", therapist_specialties: ["Grief"], therapist_modalities: ["Person-centred"] }
-            : null,
+            : table === "profiles" ? { id: "t1", nickname: "Own Name", therapist_bio: "My own words.", public_accepting_clients: true } : null,
           error: null,
         }),
         insert: () => Promise.resolve({ data: null, error: null }),
@@ -70,8 +70,30 @@ describe("TherapistProfilePage accessibility", () => {
     await waitFor(() => expect(screen.getByText("Jordan Lee")).toBeInTheDocument());
     expect((await screen.findAllByRole("button", { name: /notify me when they reopen/i })).length).toBeGreaterThan(0);
 
+    screen.getAllByRole("button", { expanded: false }).filter((b) => mainOf(container).contains(b)).forEach((b) => fireEvent.click(b));
+    expect(await screen.findByText("Anxiety, Stress")).toBeInTheDocument();
     const results = await axe(mainOf(container));
     expect(results).toHaveNoViolations();
+  });
+
+  it("shows only the parts a therapist has filled in, and never a stray 0", async () => {
+    listing.listed = false;
+    const { container } = render(<TherapistProfilePage />, { initialEntries: ["/therapists/t1"] });
+    await screen.findAllByText("Amara Okafor");
+    expect(screen.queryByText("Training and registration")).not.toBeInTheDocument();
+    expect(mainOf(container).textContent).not.toMatch(/(^|\D)0(\D|$)/);
+    listing.listed = true;
+  });
+
+  it("lets a therapist who is not listed see their own profile, without a request button", async () => {
+    listing.listed = false;
+    mockUser.id = "t1";
+    render(<TherapistProfilePage />, { initialEntries: ["/therapists/t1"] });
+    expect(await screen.findByText("This is how clients see you.")).toBeInTheDocument();
+    expect(screen.getByText("My own words.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Ask to connect" })).not.toBeInTheDocument();
+    mockUser.id = "client-1";
+    listing.listed = true;
   });
 
   it("still opens the profile of a connected therapist who is not in the directory", async () => {

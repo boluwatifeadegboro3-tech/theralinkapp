@@ -3,37 +3,30 @@ import { PAGE_META } from '@/config/pageMeta';
 import { useState, useEffect } from 'react';
 import { useApproxLocalPrice, RATES_CREDIT_URL } from '@/lib/localCurrency';
 import { safeHttpUrl } from '@/lib/safeUrl';
-import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Check, Clock, Send, Globe, MapPin, Award, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon, PlayCircle, Heart, GraduationCap, X, BookOpen, BellRing, BellOff } from 'lucide-react';
-import { TheralinkMark } from '@/components/TheralinkMark';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { ArrowLeft, BadgeCheck, Check } from 'lucide-react';
+import mistyRiver from '@/assets/auth-misty-river.webp';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useSmartBack } from '@/hooks/useSmartBack';
 import { RequestConnectionDialog } from '@/components/client/RequestConnectionDialog';
 import { PageLoader } from '@/components/ui/page-loader';
 import { TherapistReviews } from '@/components/marketplace/TherapistReviews';
 import { formatSessionFee } from '@/lib/sessionFee';
+import { isTakingClients, type ProfileRow } from '@/components/therapist/profile/profileFields';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 import { useSay } from '@/i18n/plain';
+import type { ReactNode } from 'react';
 
-// Same palette/hash as the directory card avatar
-// so a therapist's initials circle is the same color on both surfaces.
-const AVATAR_COLORS = ['#7ec8a4', '#a4b8c4', '#c4a4b8', '#c4b8a4', '#a4c4b0', '#b8a4c4'];
-function avatarColorFor(id: string) {
-  let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
-  return AVATAR_COLORS[h % AVATAR_COLORS.length];
-}
 function initialsOfName(name: string) {
   return name.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0]?.toUpperCase()).join('') || '?';
 }
@@ -47,49 +40,46 @@ function ResponseTimeText({ hours }: { hours?: number | null }) {
   return <>{tr('profilePage.responseTime.withinHours', { hours })}</>;
 }
 
-function SectionCard({ title, icon: Icon, children }: any) {
+/** One folded part of the profile, so the page opens short and nothing is lost. */
+function Fold({ value, title, children }: { value: string; title: string; children: ReactNode }) {
   return (
-    <Card className="border-border/70 shadow-sm">
-      <CardContent className="p-5 sm:p-6 space-y-3">
-        <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
-          {Icon ? <Icon className="h-4 w-4 text-primary" /> : null}
-          {title}
-        </h2>
-        {children}
-      </CardContent>
-    </Card>
+    <AccordionItem value={value} className="border-border/70">
+      <AccordionTrigger className="min-h-16 text-left text-[17px] font-semibold text-foreground hover:no-underline">{title}</AccordionTrigger>
+      <AccordionContent className="space-y-5 pb-8 text-[16px] leading-7 text-foreground">{children}</AccordionContent>
+    </AccordionItem>
   );
 }
 
-const TAG_LIMIT = 8;
-
-function TagRow({ items, variant = 'secondary' }: { items?: string[] | null; variant?: 'secondary' | 'outline' | 'default' }) {
-  const say = useSay();
-  const [expanded, setExpanded] = useState(false);
-  // Long onboarding lists are de-duplicated, sorted and collapsed so the
-  // profile reads as a tidy list rather than a wall of chips.
-  const clean = Array.from(new Set((items || []).map((s) => s?.trim()).filter(Boolean) as string[]))
-    .sort((a, b) => a.localeCompare(b));
-  if (clean.length === 0) return null;
-  const visible = expanded ? clean : clean.slice(0, TAG_LIMIT);
-  const hidden = clean.length - visible.length;
+/** A small label with words under it; nothing at all when there are no words. */
+function Part({ label, children }: { label?: string; children?: ReactNode }) {
+  if (!children) return null;
   return (
-    <div>
-      <div className="flex flex-wrap gap-2">
-        {visible.map((it) => (
-          <Badge key={it} variant={variant} className="rounded-md font-normal justify-start whitespace-normal text-left py-1">
-            {it}
-          </Badge>
-        ))}
-      </div>
-      {clean.length > TAG_LIMIT && (
-        <button type="button" onClick={() => setExpanded((v) => !v)}
-          className="mt-2 text-xs font-medium text-primary hover:underline">
-          {expanded ? say('Show fewer') : say('Show all {{number}} ({{hidden}} more)', { number: clean.length, hidden })}
-        </button>
-      )}
+    <div className="max-w-[62ch]">
+      {label && <p className="text-[14px] leading-6 text-muted-foreground">{label}</p>}
+      <div className="whitespace-pre-line">{children}</div>
     </div>
   );
+}
+
+/** Lists read as one calm line of words instead of a wall of chips. */
+const words = (items?: string[] | null) => Array.from(new Set((items || []).map((s) => s?.trim()).filter(Boolean))).join(', ');
+
+/** The therapist's own saved profile, shaped the way the directory shows it. */
+function ownListing(p: ProfileRow): DiscoverableTherapist {
+  return {
+    ...p,
+    id: p.id,
+    nickname: p.nickname,
+    public_bio: p.public_bio ?? p.therapist_bio,
+    public_photo_url: p.public_photo_url ?? p.therapist_avatar_url,
+    public_display_name: p.public_display_name ?? p.nickname,
+    accreditation_body: p.discoverable_show_accreditation ? p.accreditation_body : null,
+    accreditation_number: p.discoverable_show_accreditation ? p.accreditation_number : null,
+    public_focus_areas: p.public_focus_areas ?? p.therapist_specialties,
+    public_accepting_clients: isTakingClients(p),
+    public_years_experience: p.public_years_experience ?? p.years_experience,
+    public_country: p.public_country ?? p.country,
+  } as DiscoverableTherapist;
 }
 
 function IntroVideo({ url }: { url?: string | null }) {
@@ -131,6 +121,8 @@ export default function TherapistProfilePage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
+  const { goBack } = useSmartBack('/therapists');
+  const isOwn = !!user && user.id === id;
 
   const DAY_LABELS: Array<[string, string]> = [
     ['mon', tr('profilePage.dayLabels.mon')], ['tue', tr('profilePage.dayLabels.tue')],
@@ -207,7 +199,11 @@ export default function TherapistProfilePage() {
       // A therapist someone is connected to may not be listed in the public
       // directory (not taking new clients, or not listed). Their profile
       // still opens, from the public profile view.
-      if (!match) {
+      if (!match && isOwn) {
+        const { data: own, error: ownError } = await supabase.from('profiles').select('*').eq('id', id).maybeSingle();
+        if (own) match = ownListing(own as ProfileRow);
+        else setLoadFailed(!!ownError);
+      } else if (!match) {
         const [{ data: row, error: rowError }, { data: display, error: displayError }, { data: detailsRaw }] = await Promise.all([
           supabase.from('therapist_profiles_public')
             .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties, therapist_modalities, public_session_format, therapist_how_i_work, therapist_verified, free_consultation, lgbtq_affirming, therapist_fees_note, therapist_hourly_rate, therapist_currency')
@@ -256,7 +252,7 @@ export default function TherapistProfilePage() {
       setTherapist(match);
       setLoading(false);
     })();
-  }, [id, attempt, setLoadFailed]);
+  }, [id, attempt, setLoadFailed, isOwn]);
 
   const refreshConnection = async () => {
     if (!user || !id) return;
@@ -291,7 +287,7 @@ export default function TherapistProfilePage() {
   // gated dialog inline themselves — single source of truth for the
   // atomic request-with-intake flow rather than duplicating it.
   useEffect(() => {
-    if (!loading && user && searchParams.get('request') === '1' && connectionStatus === null) {
+    if (!loading && user && !isOwn && searchParams.get('request') === '1' && connectionStatus === null) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing dialog state from the `?request=1` URL param once loading/connectionStatus are known; requestDialogOpen is also user-toggleable (closed via the dialog's own controls), so it can't be purely derived during render
       setRequestDialogOpen(true);
     }
@@ -375,650 +371,252 @@ export default function TherapistProfilePage() {
   if (!therapist) {
     return (
       <div className="min-h-dvh bg-background flex items-center justify-center">
-        <Card>
-          <CardContent className="p-8 text-center">
-            <p className="text-muted-foreground mb-4">{tr('profilePage.notFound')}</p>
-            <Button variant="outline" onClick={() => navigate('/therapists')}>{tr('profilePage.backToSearch')}</Button>
-          </CardContent>
-        </Card>
+        <div className="p-8 text-center">
+          <p className="mb-4 text-muted-foreground">{tr('profilePage.notFound')}</p>
+          <Button variant="outline" onClick={() => navigate('/therapists')}>{tr('profilePage.backToSearch')}</Button>
+        </div>
       </div>
     );
   }
 
   const t = therapist;
   const displayName = t.public_display_name || t.nickname || tr('profilePage.therapistFallback');
+  const firstName = displayName.split(' ')[0];
   const photo = t.public_photo_url || t.therapist_avatar_url;
-  const focusAreas = t.public_focus_areas || t.therapist_specialties || [];
   const modalities = t.therapist_modalities || [];
-  const languages = t.public_languages || [];
-  const clientTypes = t.public_client_types || [];
-  const styleWords = t.public_style_descriptors || [];
-  const goodFit = t.public_good_fit_if || [];
-  const qualifications = t.public_qualifications || [];
-  const therapyTypes = t.therapy_types || [];
   const acceptedCountries = t.accepted_client_countries || [];
-  const socialLinkEntries = Object.entries(t.social_links || {})
+  const socialLinks = Object.entries(t.social_links || {})
     .map(([platform, url]) => [platform, safeHttpUrl(url as string)] as const)
     .filter((e): e is readonly [string, string] => !!e[1]);
   const websiteUrl = safeHttpUrl(t.website_url);
   const practiceWebsite = safeHttpUrl(t.practice_website);
-  const insuranceAccepted = t.insurance_accepted || [];
-  const sessionFormats = t.session_formats || (t.public_session_format ? [
-    t.public_session_format === 'in_person' ? tr('profilePage.sessionFormat.inPerson')
-      : t.public_session_format === 'online' ? tr('profilePage.sessionFormat.online')
-      : tr('profilePage.sessionFormat.both')
-  ] : []);
+  const formatName = (f: string) => (/^in[ _-]?person$/i.test(f) ? tr('profilePage.sessionFormat.inPerson') : /^online$/i.test(f) ? tr('profilePage.sessionFormat.online') : /^(both|hybrid)$/i.test(f) ? tr('profilePage.sessionFormat.both') : f);
+  const formats = (t.session_formats?.length ? t.session_formats : t.public_session_format ? [t.public_session_format] : []).map(formatName);
   const accepting = t.public_accepting_clients !== false;
   const location = [t.public_city, t.public_country || t.public_region].filter(Boolean).join(', ');
+  const bio = t.public_bio?.trim() || '';
+  const line = t.short_bio?.trim() || (bio.length <= 180 ? bio : '');
+  const about = bio && bio !== line ? bio : '';
+  const expectFirst = t.first_session_expectations || t.public_what_to_expect;
+  const ages = t.min_client_age && t.max_client_age
+    ? tr('profilePage.clientAgeRangeValue', { min: t.min_client_age, max: t.max_client_age })
+    : t.min_client_age ? tr('profilePage.clientAgeMinOnly', { min: t.min_client_age })
+      : t.max_client_age ? tr('profilePage.clientAgeMaxOnly', { max: t.max_client_age }) : null;
 
-  const RequestBlock = (
-    <Card className="border-border/70 shadow-sm">
-      <CardContent className="p-5 sm:p-6">
-        {connectionStatus === 'active' ? (
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-success">
-              <Check className="w-5 h-5" />
-              <span className="text-sm">{tr('profilePage.request.connectedWith', { name: displayName })}</span>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => navigate(`/my-therapist?therapist=${id}&chat=1`)}
-            >
-              {tr('profilePage.request.openChat')}
-            </Button>
-          </div>
-        ) : connectionStatus === 'pending' ? (
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 text-warning">
-              <Clock className="w-5 h-5" />
-              <span className="text-sm">{tr('profilePage.request.pending')}</span>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-full"
-              onClick={handleCancelRequest}
-              disabled={cancelling || !pendingRequestId}
-            >
-              <X className="w-4 h-4 mr-1.5" />
-              {cancelling ? tr('profilePage.request.cancelling') : tr('profilePage.request.cancelRequest')}
-            </Button>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            <div>
-              <h3 className="text-sm font-semibold text-foreground">{tr('profilePage.request.title')}</h3>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                {tr('profilePage.request.description')}
-              </p>
-            </div>
-            <Button
-              variant="hero"
-              className="w-full"
-              onClick={() => (user ? setRequestDialogOpen(true) : signInToConnect())}
-              disabled={!accepting}
-            >
-              {tr('profilePage.request.requestConnection')}
-              <Send className="w-4 h-4 ml-2" />
-            </Button>
-            {!accepting && (
-              <div className="space-y-2">
-                <p className="text-xs text-muted-foreground text-center">
-                  {tr('profilePage.request.notAccepting')}
-                </p>
-                {onWaitlist ? (
-                  <div className="space-y-1.5">
-                    <p className="text-xs text-center text-foreground font-medium flex items-center justify-center gap-1.5">
-                      <BellRing className="w-3.5 h-3.5 text-primary" />
-                      {tr('profilePage.request.onWaitlist')}
-                    </p>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full"
-                      onClick={handleLeaveWaitlist}
-                      disabled={waitlistBusy}
-                    >
-                      <BellOff className="w-4 h-4 mr-1.5" />
-                      {tr('profilePage.request.leaveWaitlist')}
-                    </Button>
-                  </div>
-                ) : (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full"
-                    onClick={() => (user ? handleJoinWaitlist() : signInToConnect())}
-                    disabled={waitlistBusy}
-                  >
-                    <BellRing className="w-4 h-4 mr-1.5" />
-                    {tr('profilePage.request.joinWaitlist')}
-                  </Button>
-                )}
-              </div>
-            )}
-          </div>
-        )}
-      </CardContent>
-    </Card>
+  const facts: { value: string; label: string }[] = [];
+  if (listedFee) facts.push({ value: formatSessionFee(listedFee), label: t.session_length_minutes ? tr('profilePage.minutesValue', { minutes: t.session_length_minutes }) : tr('profilePage.perSession') });
+  if (t.public_years_experience) facts.push({ value: tr('therapistProfileView.yearsShort', { count: t.public_years_experience }), label: tr('profilePage.experience') });
+  if (t.accreditation_body) facts.push({ value: t.accreditation_body, label: say('registered') });
+
+  /* ---- how messaging works with this therapist ---- */
+  const model: Record<string, string> = {
+    pre_session_only: say('Messages are read before your next session.'),
+    reviews_summaries: say('They review summaries of your activity between sessions.'),
+    occasional: say('They reply to messages occasionally between sessions.'),
+    per_client: say('They agree how messaging works with each client.'),
+  };
+  const cadence: Record<string, string> = {
+    before_appointments: say('Messages are checked before appointments.'),
+    weekly: say('Messages are checked once a week.'),
+    on_demand: say('Messages are checked as they arrive, within working hours.'),
+    never: say('Messages are not reviewed between sessions.'),
+  };
+  const quiet = messaging ? (messaging.quiet_hours?.enabled ? messaging.quiet_hours : null) : boundaries?.quiet_hours;
+  const messageLines = [
+    messaging && (messaging.allowed
+      ? say('You can message this therapist right now.')
+      : messaging.reason === 'quiet_hours'
+        ? say('It is currently their quiet hours, so messages are paused.')
+        : say('Messaging is currently switched off for your connection.')),
+    boundaries?.between_session_model && model[boundaries.between_session_model],
+    boundaries?.review_cadence && cadence[boundaries.review_cadence],
+    quiet && say('Quiet hours: {{start_time}}–{{end_time}} ({{timezone}}).', { start_time: quiet.start_time, end_time: quiet.end_time, timezone: quiet.timezone }),
+    boundaries?.public_note,
+  ].filter(Boolean) as string[];
+  if (!messageLines.length) messageLines.push(say("Once you're connected, you can message this therapist between sessions."));
+
+  const wide = 'h-[52px] w-full rounded-full text-[16px] font-semibold';
+  const note = 'mt-3 text-center text-[14px] leading-6 text-muted-foreground';
+  const action = isOwn ? (
+    <p className="rounded-3xl bg-sage-pale px-5 py-4 text-center text-[15px] text-forest">{say('This is how clients see you.')}</p>
+  ) : connectionStatus === 'active' ? (
+    <>
+      <Button className={wide} onClick={() => navigate(`/my-therapist?therapist=${id}&chat=1`)}>{tr('profilePage.request.openChat')}</Button>
+      <p className={note}>{tr('profilePage.request.connectedWith', { name: displayName })}</p>
+    </>
+  ) : connectionStatus === 'pending' ? (
+    <>
+      <p className="rounded-3xl bg-sage-pale px-5 py-4 text-center text-[15px] text-forest">{tr('profilePage.request.pending')}</p>
+      <Button variant="ghost" className="mt-2 h-11 w-full rounded-full" onClick={handleCancelRequest} disabled={cancelling || !pendingRequestId}>
+        {cancelling ? tr('profilePage.request.cancelling') : tr('profilePage.request.cancelRequest')}
+      </Button>
+    </>
+  ) : accepting ? (
+    <>
+      <Button className={wide} onClick={() => (user ? setRequestDialogOpen(true) : signInToConnect())}>{say('Ask to connect')}</Button>
+      {t.free_consultation && <p className={note}>{say('The first conversation is free')}</p>}
+    </>
+  ) : onWaitlist ? (
+    <>
+      <p className="rounded-3xl bg-sage-pale px-5 py-4 text-center text-[15px] text-forest">{tr('profilePage.request.onWaitlist')}</p>
+      <Button variant="ghost" className="mt-2 h-11 w-full rounded-full" onClick={handleLeaveWaitlist} disabled={waitlistBusy}>{tr('profilePage.request.leaveWaitlist')}</Button>
+    </>
+  ) : (
+    <>
+      <Button className={wide} onClick={() => (user ? handleJoinWaitlist() : signInToConnect())} disabled={waitlistBusy}>{tr('profilePage.request.joinWaitlist')}</Button>
+      <p className={note}>{tr('profilePage.request.notAccepting')}</p>
+    </>
   );
 
+  const site = (url: string, label: string) => (
+    <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold capitalize text-forest underline-offset-4 hover:underline">{label}</a>
+  );
+  const hasAbout = !!about || t.intro_video_url || websiteUrl;
+  const hasHow = t.therapist_how_i_work || modalities.length > 0 || !!t.public_style_descriptors?.length || t.welcome_message || t.treatment_philosophy || expectFirst || !!t.therapy_types?.length;
+  const focus = words(t.public_focus_areas || t.therapist_specialties);
+  const hasHelp = focus || !!t.public_client_types?.length || t.who_i_work_with || !!t.public_good_fit_if?.length || ages || !!t.cultural_expertise?.length || t.faith_based || t.lgbtq_affirming;
+  const hasTraining = t.accreditation_body || t.years_licensed || t.education_details || !!t.public_qualifications?.length || !!t.professional_memberships?.length || t.additional_certifications || t.awards || t.publications || practiceWebsite || socialLinks.length > 0;
+  const windows = DAY_LABELS
+    .map(([day, dayLabel]) => [dayLabel, WIN_LABELS.filter(([w]) => (t.availability_windows?.[day] || []).includes(w)).map(([, l]) => l).join(', ')])
+    .filter(([, when]) => when);
+
   return (
-    <div className="min-h-dvh flex flex-col bg-background pb-28 md:pb-0">
-      <DesktopShell className="flex flex-col flex-1">
-      {/* Phones only: on tablets and computers the shell's top bar has the one Back. */}
-      <header className="border-b border-border bg-card/60 backdrop-blur-sm sticky top-0 z-40 md:hidden">
-        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <Link to="/dashboard" className="flex items-center gap-2">
-            <TheralinkLogo size="lg" />
-            <span className="text-base font-bold text-foreground">Theralink</span>
-          </Link>
-          <Button variant="ghost" size="sm" onClick={() => navigate('/therapists')}>
-            <ArrowLeft className="h-4 w-4 mr-1.5" />
-            {tr('profilePage.back')}
-          </Button>
-        </div>
-      </header>
-
-      <main className="flex-1 container mx-auto px-4 py-6 max-w-6xl">
-        <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-          {/* MAIN COLUMN */}
-          <div className="space-y-5">
-            {/* HERO */}
-            <Card className="overflow-hidden border-border/70 shadow-sm">
-              {t.profile_banner_url && (
-                <img
-                  src={t.profile_banner_url}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-32 sm:h-40 object-cover"
-                />
-              )}
-              <CardContent className="p-5 sm:p-6">
-                <div className="flex items-start gap-4 sm:gap-5">
-                  {photo ? (
-                    <img
-                      src={photo}
-                      alt={displayName}
-                      width={112}
-                      height={112}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover shrink-0 ring-1 ring-border"
-                    />
-                  ) : (
-                    <div
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center shrink-0 text-cream font-semibold text-4xl"
-                      style={{ background: avatarColorFor(t.id), fontFamily: "var(--font-display)" }}
-                    >
-                      {initialsOfName(displayName)}
-                    </div>
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start gap-2 flex-wrap">
-                      <h1 className="text-2xl font-bold text-foreground leading-tight">{displayName}</h1>
-                      {t.public_pronouns && (
-                        <span className="text-sm text-muted-foreground self-end mb-0.5">{t.public_pronouns}</span>
-                      )}
-                      {t.therapist_verified && (
-                        <Badge className="bg-success text-success-foreground gap-1 mt-1">
-                          <Check className="h-3 w-3" /> {tr('profilePage.verifiedBadge')}
-                        </Badge>
-                      )}
-                      {t.lgbtq_affirming && <LgbtqAffirmingBadge className="mt-1" />}
-                    </div>
-                    {t.professional_title && (
-                      <p className="text-sm text-muted-foreground mt-1">{t.professional_title}</p>
-                    )}
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-xs text-muted-foreground">
-                      {t.public_years_experience ? (
-                        <span className="inline-flex items-center gap-1"><Award className="h-3.5 w-3.5" /> {tr('profilePage.yearsExperience', { years: t.public_years_experience })}</span>
-                      ) : null}
-                      {location && (
-                        <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {location}</span>
-                      )}
-                      {t.public_modality && (
-                        <span className="inline-flex items-center gap-1"><TheralinkMark className="h-3.5 w-3.5" /> {t.public_modality}</span>
-                      )}
-                      {acceptedCountries.length > 0 && (
-                        <span className="inline-flex items-center gap-1"><Globe className="h-3.5 w-3.5" /> {tr('profilePage.worksWithClientsIn', { list: acceptedCountries.slice(0, 2).join(', ') + (acceptedCountries.length > 2 ? ` +${acceptedCountries.length - 2}` : '') })}</span>
-                      )}
-                      {languages.length > 0 && (
-                        <span className="inline-flex items-center gap-1"><LanguagesIcon className="h-3.5 w-3.5" /> {languages.join(', ')}</span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2 mt-4">
-                  <Badge
-                    variant={accepting ? 'default' : 'secondary'}
-                    className={accepting ? 'bg-success text-success-foreground' : ''}
-                  >
-                    {accepting ? tr('profilePage.accepting') : tr('profilePage.notCurrentlyAccepting')}
-                  </Badge>
-                  {t.sliding_scale && (
-                    <Badge variant="outline">{tr('profilePage.slidingScale')}</Badge>
-                  )}
-                  {sessionFormats.map((f) => (
-                    <Badge key={f} variant="outline" className="gap-1">
-                      {/(online|remote|virtual)/i.test(f) ? <Globe className="h-3 w-3" /> : <MapPin className="h-3 w-3" />}
-                      {f}
-                    </Badge>
-                  ))}
-                </div>
-                {websiteUrl && (
-                  <a
-                    href={websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline"
-                  >
-                    <Globe className="h-3.5 w-3.5" /> {tr('profilePage.visitPersonalWebsite')}
-                  </a>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* 2. ABOUT */}
-            {(t.short_bio || t.public_bio || t.intro_video_url) && (
-              <SectionCard title={tr('profilePage.aboutName', { firstName: displayName.split(' ')[0] })} icon={Heart}>
-                {t.short_bio && (
-                  <p className="text-sm font-medium text-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
-                    {t.short_bio}
-                  </p>
-                )}
-                {t.public_bio && (
-                  <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
-                    {t.public_bio}
-                  </p>
-                )}
-                {t.intro_video_url && (
-                  <div className="pt-2">
-                    <div className="text-xs text-muted-foreground mb-2 inline-flex items-center gap-1.5">
-                      <PlayCircle className="h-3.5 w-3.5 text-primary" /> {tr('profilePage.shortIntroduction')}
-                    </div>
-                    <IntroVideo url={t.intro_video_url} />
-                  </div>
-                )}
-              </SectionCard>
-            )}
-
-            {/* 3. AREAS I CAN HELP WITH */}
-            {(focusAreas.length > 0 || clientTypes.length > 0 || goodFit.length > 0 || t.who_i_work_with || t.min_client_age || t.max_client_age || t.faith_based || (t.cultural_expertise && t.cultural_expertise.length > 0)) && (
-              <SectionCard title={tr('profilePage.areasICanHelpWith')} icon={TheralinkMark}>
-                <TagRow items={focusAreas} variant="secondary" />
-                {clientTypes.length > 0 && (
-                  <div className="pt-1">
-                    <div className="text-xs text-muted-foreground mb-1.5 inline-flex items-center gap-1.5">
-                      <Users className="h-3.5 w-3.5" /> {tr('profilePage.whoIWorkWith')}
-                    </div>
-                    <TagRow items={clientTypes} variant="outline" />
-                  </div>
-                )}
-                {t.who_i_work_with && (
-                  <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
-                    {t.who_i_work_with}
-                  </p>
-                )}
-                {(t.min_client_age || t.max_client_age) && (
-                  <p className="text-sm text-muted-foreground pt-1">
-                    <span className="font-medium text-foreground">{tr('profilePage.clientAgeRangeLabel')} </span>
-                    {t.min_client_age && t.max_client_age
-                      ? tr('profilePage.clientAgeRangeValue', { min: t.min_client_age, max: t.max_client_age })
-                      : t.min_client_age
-                        ? tr('profilePage.clientAgeMinOnly', { min: t.min_client_age })
-                        : tr('profilePage.clientAgeMaxOnly', { max: t.max_client_age })}
-                  </p>
-                )}
-                {t.cultural_expertise && t.cultural_expertise.length > 0 && (
-                  <div className="pt-2">
-                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.culturalExpertise')}</div>
-                    <TagRow items={t.cultural_expertise} variant="outline" />
-                  </div>
-                )}
-                {t.faith_based && (
-                  <Badge variant="outline" className="gap-1 mt-1">
-                    <Heart className="h-3 w-3" /> {tr('profilePage.faithBasedPractice')}
-                  </Badge>
-                )}
-                {goodFit.length > 0 && (
-                  <div className="pt-2">
-                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.goodFitIf')}</div>
-                    <ul className="space-y-2">
-                      {goodFit.map((line) => (
-                        <li key={line} className="text-sm text-foreground flex items-start gap-2">
-                          <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                          <span>{line}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </SectionCard>
-            )}
-
-            {/* 4. HOW I WORK */}
-            {(t.therapist_how_i_work || modalities.length > 0 || styleWords.length > 0 || t.public_what_to_expect) && (
-              <SectionCard title={tr('profilePage.howIWork')} icon={MessageSquare}>
-                {t.therapist_how_i_work && (
-                  <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
-                    {t.therapist_how_i_work}
-                  </p>
-                )}
-                {modalities.length > 0 && (
-                  <div className="pt-1">
-                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.approachesIDrawOn')}</div>
-                    <TagRow items={modalities} variant="outline" />
-                  </div>
-                )}
-                {styleWords.length > 0 && (
-                  <div className="pt-1">
-                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.myStyle')}</div>
-                    <TagRow items={styleWords} variant="secondary" />
-                  </div>
-                )}
-                {t.public_what_to_expect && (
-                  <div className="rounded-lg border-l-2 border-primary bg-muted/40 px-4 py-3 mt-2">
-                    <div className="text-xs font-medium text-foreground mb-1">{tr('profilePage.whatToExpect')}</div>
-                    <p className="text-sm text-foreground whitespace-pre-line leading-relaxed">
-                      {t.public_what_to_expect}
-                    </p>
-                  </div>
-                )}
-              </SectionCard>
-            )}
-
-            {/* 4b. GETTING STARTED — only the answers the therapist has given; empty ones are left out */}
-            {(() => {
-              const gettingStarted = [
-                { label: 'A welcome from me', value: t.welcome_message, quote: true },
-                { label: tr('profilePage.firstSessionExpectationsLabel'), value: t.first_session_expectations || t.public_what_to_expect, quote: false },
-                { label: tr('profilePage.treatmentPhilosophyLabel'), value: t.treatment_philosophy || t.therapist_how_i_work, quote: false },
-              ].filter((item) => !!item.value?.trim());
-              if (gettingStarted.length === 0) return null;
-              return (
-                <SectionCard title={tr('profilePage.gettingStarted')} icon={BookOpen}>
-                  {gettingStarted.map(({ label, value, quote }) => (
-                    <div key={label} className="rounded-lg border border-border bg-muted/30 px-4 py-3">
-                      <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground mb-1.5">{label}</div>
-                      <p className={`text-sm text-foreground whitespace-pre-line leading-relaxed max-w-[65ch] ${quote ? 'italic' : ''}`}>
-                        {quote ? `"${value}"` : value}
-                      </p>
-                    </div>
-                  ))}
-                </SectionCard>
-              );
-            })()}
-
-            {/* 4c. MESSAGING & BOUNDARIES */}
-            <SectionCard title={say('Messaging between sessions')} icon={MessageSquare}>
-              {messaging ? (
-                <div className="space-y-2 text-sm">
-                  <p className="text-foreground">
-                    {messaging.allowed
-                      ? say('You can message this therapist right now.')
-                      : messaging.reason === 'quiet_hours'
-                        ? say('It is currently their quiet hours, so messages are paused.')
-                        : say('Messaging is currently switched off for your connection.')}
-                  </p>
-                  {messaging.quiet_hours?.enabled && (
-                    <p className="text-muted-foreground">
-                      {say("Quiet hours: {{start_time}}–{{end_time}} ({{timezone}}). Messages can't be sent during this time.", { start_time: messaging.quiet_hours.start_time, end_time: messaging.quiet_hours.end_time, timezone: messaging.quiet_hours.timezone })}
-                    </p>
-                  )}
-                </div>
-              ) : null}
-              {(() => {
-                const model: Record<string, string> = {
-                  pre_session_only: 'Messages are read before your next session.',
-                  reviews_summaries: 'They review summaries of your activity between sessions.',
-                  occasional: 'They reply to messages occasionally between sessions.',
-                  per_client: 'They agree how messaging works with each client.',
-                };
-                const cadence: Record<string, string> = {
-                  before_appointments: 'Messages are checked before appointments.',
-                  weekly: 'Messages are checked once a week.',
-                  on_demand: 'Messages are checked as they arrive, within working hours.',
-                  never: 'Messages are not reviewed between sessions.',
-                };
-                const lines = [
-                  boundaries?.between_session_model && model[boundaries.between_session_model],
-                  boundaries?.review_cadence && cadence[boundaries.review_cadence],
-                  !messaging && boundaries?.quiet_hours && say('Quiet hours: {{start_time}}–{{end_time}} ({{timezone}}).', { start_time: boundaries.quiet_hours.start_time, end_time: boundaries.quiet_hours.end_time, timezone: boundaries.quiet_hours.timezone }),
-                ].filter(Boolean) as string[];
-                return (
-                  <div className={`space-y-2 text-sm ${messaging ? 'mt-3' : ''}`}>
-                    {lines.map((l) => <p key={l} className="text-foreground">{l}</p>)}
-                    {boundaries?.public_note && <p className="text-muted-foreground">{boundaries.public_note}</p>}
-                    {!messaging && lines.length === 0 && (
-                      <p className="text-muted-foreground">{say("Once you're connected, you can message this therapist between sessions.")}</p>
-                    )}
-                    <p className="text-xs text-muted-foreground">{say("Messages aren't for emergencies. Use Get help if you need support now.")}</p>
-                  </div>
-                );
-              })()}
-            </SectionCard>
-
-            {/* 5. PRACTICAL INFORMATION (moved up: fee/format/availability matter more for a client deciding than credentials/awards, below) */}
-            <SectionCard title={tr('profilePage.practicalInformation')} icon={CalendarDays}>
-              <div className="grid gap-3 sm:grid-cols-2 text-sm">
-                {listedFee ? (
-                  <div>
-                    <span className="text-muted-foreground">{tr('profilePage.fee')}</span>
-                    <div className="font-medium text-primary">
-                      {formatSessionFee(listedFee)} <span className="text-xs font-normal text-muted-foreground">{tr('profilePage.perSession')}</span>
-                    </div>
-                    {approxFee && <div className="text-xs text-muted-foreground">{tr('profilePage.feeApprox', { approx: approxFee, defaultValue: 'About {{approx}} in your currency' })} · <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{tr('profilePage.ratesCredit', { defaultValue: 'Rates by ExchangeRate-API' })}</a></div>}
-                  </div>
-                ) : null}
-                {t.session_length_minutes ? (
-                  <div><span className="text-muted-foreground">{tr('profilePage.sessionLength')}</span><div className="font-medium">{tr('profilePage.minutesValue', { minutes: t.session_length_minutes })}</div></div>
-                ) : null}
-                {sessionFormats.length > 0 ? (
-                  <div><span className="text-muted-foreground">{tr('profilePage.formats')}</span><div className="font-medium">{sessionFormats.join(', ')}</div></div>
-                ) : null}
-                {t.timezone ? (
-                  <div><span className="text-muted-foreground">{tr('profilePage.timeZone')}</span><div className="font-medium">{t.timezone}</div></div>
-                ) : null}
-                {t.response_time_hours ? (
-                  <div><span className="text-muted-foreground">{tr('profilePage.responseTimeLabel')}</span><div className="font-medium"><ResponseTimeText hours={t.response_time_hours} /></div></div>
-                ) : t.avg_response_time_label ? (
-                  <div><span className="text-muted-foreground">{tr('profilePage.responseTimeLabel')}</span><div className="font-medium">{t.avg_response_time_label}</div></div>
-                ) : null}
-                {t.sliding_scale ? (
-                  <div><span className="text-muted-foreground">{tr('profilePage.slidingScale')}</span><div className="font-medium">{tr('profilePage.availableOnRequest')}</div></div>
-                ) : null}
-                {insuranceAccepted.length > 0 ? (
-                  <div><span className="text-muted-foreground">{tr('profilePage.insuranceAccepted')}</span><div className="font-medium">{insuranceAccepted.join(', ')}</div></div>
-                ) : null}
-                {t.free_consultation ? (
-                  <div><span className="text-muted-foreground">{tr('profilePage.freeConsultation')}</span><div className="font-medium">{tr('profilePage.offered')}</div></div>
-                ) : null}
-                {t.evening_weekend_availability ? (
-                  <div><span className="text-muted-foreground">{tr('profilePage.eveningWeekendAvailability')}</span><div className="font-medium">{tr('profilePage.offered')}</div></div>
-                ) : null}
-              </div>
-
-              {t.accessibility_notes && (
-                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
-                  <span className="font-medium text-foreground">{tr('profilePage.accessibilityLabel')} </span>{t.accessibility_notes}
-                </p>
-              )}
-
-              {t.therapist_fees_note && (
-                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
-                  {t.therapist_fees_note}
-                </p>
-              )}
-
-              {t.sliding_scale_note && (
-                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
-                  <span className="font-medium text-foreground">{tr('profilePage.slidingScale')} </span>{t.sliding_scale_note}
-                </p>
-              )}
-
-              {t.cancellation_policy && (
-                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
-                  <span className="font-medium text-foreground">{tr('profilePage.cancellationPolicyLabel')} </span>{t.cancellation_policy}
-                </p>
-              )}
-
-              {(acceptedCountries.length > 0 || t.client_location_note) && (
-                <div className="mt-4 rounded-lg border border-border bg-muted/30 p-3">
-                  <div className="text-xs font-medium text-foreground flex items-center gap-1.5 mb-1">
-                    <Globe className="h-3.5 w-3.5 text-primary" /> {tr('profilePage.clientLocationsAccepted')}
-                  </div>
-                  {acceptedCountries.length > 0 && (
-                    <p className="text-sm text-muted-foreground">{acceptedCountries.join(', ')}</p>
-                  )}
-                  {t.client_location_note && (
-                    <p className="text-xs text-muted-foreground mt-1 whitespace-pre-line">{t.client_location_note}</p>
-                  )}
-                </div>
-              )}
-
-              {t.availability_windows && Object.keys(t.availability_windows).length > 0 && (
-                <div className="mt-4">
-                  <div className="text-xs text-muted-foreground mb-2">{tr('profilePage.weeklyAvailability')}</div>
-                  <div className="overflow-x-auto">
-                    <table className="text-xs">
-                      <thead>
-                        <tr className="text-muted-foreground">
-                          <th className="text-left font-normal py-1 pr-3"></th>
-                          {DAY_LABELS.map(([k, l]) => <th key={k} className="font-normal px-2">{l}</th>)}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {WIN_LABELS.map(([w, wl]) => (
-                          <tr key={w}>
-                            <td className="py-1 pr-3 text-muted-foreground">{wl}</td>
-                            {DAY_LABELS.map(([d]) => {
-                              const on = (t.availability_windows?.[d] || []).includes(w);
-                              return (
-                                <td key={d} className="px-2 py-1 text-center">
-                                  <span className={`inline-block h-3 w-3 rounded-sm ${on ? 'bg-primary' : 'bg-muted'}`} />
-                                </td>
-                              );
-                            })}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
-            </SectionCard>
-
-            {/* 6. CREDENTIALS & BACKGROUND (years of experience + verified badge already shown in the hero, above) */}
-            {(t.accreditation_body || t.accreditation_number || t.years_licensed || t.education_details || qualifications.length > 0 || therapyTypes.length > 0 || (t.professional_memberships && t.professional_memberships.length > 0) || t.additional_certifications || t.awards || t.publications || t.practice_website || socialLinkEntries.length > 0) && (
-              <SectionCard title={tr('profilePage.credentialsBackground')} icon={GraduationCap}>
-                {(t.accreditation_body || t.accreditation_number || t.years_licensed) && (
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                    {t.accreditation_body && (
-                      <div>
-                        <span className="text-xs text-muted-foreground">{tr('profilePage.accreditationBody')}</span>{' '}
-                        <span className="font-medium">{t.accreditation_body}</span>
-                      </div>
-                    )}
-                    {t.accreditation_number && (
-                      <div>
-                        <span className="text-xs text-muted-foreground">{tr('profilePage.accreditationNumber')}</span>{' '}
-                        <span className="font-medium">{t.accreditation_number}</span>
-                      </div>
-                    )}
-                    {t.years_licensed && (
-                      <div>
-                        <span className="text-xs text-muted-foreground">{tr('profilePage.yearsLicensedLabel')}</span>{' '}
-                        <span className="font-medium">{t.years_licensed}</span>
-                      </div>
-                    )}
-                  </div>
-                )}
-                {t.education_details && (
-                  <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">{t.education_details}</p>
-                )}
-                {qualifications.length > 0 && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.qualifications')}</span>
-                    <TagRow items={qualifications} variant="outline" />
-                  </div>
-                )}
-                {therapyTypes.length > 0 && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.therapyTypes')}</span>
-                    <TagRow items={therapyTypes} variant="outline" />
-                  </div>
-                )}
-                {t.professional_memberships && t.professional_memberships.length > 0 && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.professionalMemberships')}</span>
-                    <TagRow items={t.professional_memberships} variant="outline" />
-                  </div>
-                )}
-                {t.additional_certifications && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.additionalCertifications')}</span>
-                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.additional_certifications}</p>
-                  </div>
-                )}
-                {t.awards && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.awardsLabel')}</span>
-                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.awards}</p>
-                  </div>
-                )}
-                {t.publications && (
-                  <div>
-                    <span className="text-xs text-muted-foreground">{tr('profilePage.publicationsLabel')}</span>
-                    <p className="text-sm whitespace-pre-line leading-relaxed">{t.publications}</p>
-                  </div>
-                )}
-                {(practiceWebsite || socialLinkEntries.length > 0) && (
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
-                    {practiceWebsite && (
-                      <a href={practiceWebsite} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
-                        {tr('profilePage.visitPracticeWebsite')}
-                      </a>
-                    )}
-                    {socialLinkEntries.map(([platform, url]) => (
-                      <a key={platform} href={url} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline capitalize">
-                        {platform}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </SectionCard>
-            )}
-
-            {/* CLIENT REVIEWS (LGBTQ+ badge already in the hero; client types already under "Areas I Can Help With" above) */}
-            <SectionCard title={tr('profilePage.clientReviews')} icon={MessageSquare}>
-              <TherapistReviews therapistId={t.id} />
-            </SectionCard>
-
-
-
-            {/* Mobile request block */}
-            <div className="lg:hidden">{RequestBlock}</div>
+    <div className="flex min-h-dvh flex-col bg-background pb-28 md:pb-0">
+      <DesktopShell className="flex flex-1 flex-col">
+        <main className="w-full flex-1 md:px-8 md:pt-6">
+          <div>
+          {/* Two levels in: wide-screen frames stretch a main's first level edge to edge. */}
+          <div className="mx-auto w-full max-w-2xl">
+          <div className="on-photo relative h-[180px] overflow-hidden md:h-[220px] md:rounded-3xl">
+            <img src={t.profile_banner_url || mistyRiver} alt="" width={1200} height={600} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+            {/* Phones only: on tablets and computers the shell's top bar has the one Back. */}
+            <button type="button" onClick={() => goBack()} aria-label={tr('profilePage.back')}
+              className="absolute left-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-card/90 text-foreground md:hidden">
+              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
           </div>
 
-          {/* SIDE RAIL (desktop only) */}
-          <aside className="hidden lg:block space-y-4">
-            <div className="sticky top-24 space-y-4">
-              {RequestBlock}
+          <div className="px-6 pb-14 md:px-4">
+            <div className="relative -mt-[54px] h-[108px] w-[108px] overflow-hidden rounded-full border-4 border-background bg-sage-pale">
+              {photo
+                ? <img src={photo} alt={displayName} width={108} height={108} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+                : <span aria-hidden="true" className="flex h-full w-full items-center justify-center font-display text-[34px] text-forest">{initialsOfName(displayName)}</span>}
             </div>
-          </aside>
-        </div>
-      </main>
+
+            <h1 className="mt-4 font-display text-[34px] leading-tight tracking-tight text-foreground">{displayName}</h1>
+            <p className="mt-1.5 text-[16px] leading-6 text-muted-foreground">
+              {[t.professional_title || modalities[0] || t.public_modality, formats.join(', '), location].filter(Boolean).join(' · ')}
+            </p>
+            {t.therapist_verified && (
+              <p className="mt-2 inline-flex items-center gap-1.5 text-[14px] font-semibold text-forest"><BadgeCheck className="h-4 w-4" aria-hidden="true" />{tr('profilePage.verifiedByTheralink')}</p>
+            )}
+            {line && <p className="mt-5 whitespace-pre-line text-[17px] leading-7 text-foreground">{line}</p>}
+
+            {facts.length > 0 && (
+              <dl className="mt-7 flex gap-7 border-y border-border/70 py-5">
+                {facts.map((f) => (
+                  <div key={f.label} className="flex min-w-0 flex-col-reverse">
+                    <dt className="text-[14px] text-muted-foreground">{f.label}</dt>
+                    <dd className={`font-display leading-tight text-foreground ${f.value.length > 12 ? 'text-[16px]' : 'text-[22px]'}`}>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {approxFee && (
+              <p className="mt-3 text-[14px] text-muted-foreground">
+                {tr('profilePage.feeApprox', { approx: approxFee, defaultValue: 'About {{approx}} in your currency' })}{' · '}
+                <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{tr('profilePage.ratesCredit', { defaultValue: 'Rates by ExchangeRate-API' })}</a>
+              </p>
+            )}
+
+            <div className="mt-7">{action}</div>
+
+            <h2 className="sr-only">{tr('profilePage.aboutName', { firstName: displayName })}</h2>
+            <Accordion type="multiple" className="mt-9 border-t border-border/70">
+              {hasAbout && (
+                <Fold value="about" title={tr('profilePage.aboutName', { firstName })}>
+                  <Part>{about}</Part>
+                  <IntroVideo url={t.intro_video_url} />
+                  {websiteUrl && site(websiteUrl, tr('profilePage.visitPersonalWebsite'))}
+                </Fold>
+              )}
+              {hasHow && (
+                <Fold value="how" title={tr('profilePage.howIWork')}>
+                  <Part>{t.therapist_how_i_work}</Part>
+                  <Part label={tr('therapistProfileView.fields.welcomeMessage')}>{t.welcome_message}</Part>
+                  <Part label={tr('profilePage.firstSessionExpectationsLabel')}>{expectFirst}</Part>
+                  <Part label={tr('profilePage.whatToExpect')}>{t.public_what_to_expect !== expectFirst && t.public_what_to_expect}</Part>
+                  <Part label={tr('profilePage.treatmentPhilosophyLabel')}>{t.treatment_philosophy}</Part>
+                  <Part label={tr('profilePage.approachesIDrawOn')}>{words(modalities)}</Part>
+                  <Part label={tr('profilePage.therapyTypes')}>{words(t.therapy_types)}</Part>
+                  <Part label={tr('profilePage.myStyle')}>{words(t.public_style_descriptors)}</Part>
+                </Fold>
+              )}
+              {hasHelp && (
+                <Fold value="help" title={tr('profilePage.areasICanHelpWith')}>
+                  <Part>{focus}</Part>
+                  <Part label={tr('profilePage.whoIWorkWith')}>{[words(t.public_client_types), t.who_i_work_with?.trim(), ages].filter(Boolean).join('\n')}</Part>
+                  {!!t.public_good_fit_if?.length && (
+                    <div>
+                      <p className="text-[14px] leading-6 text-muted-foreground">{tr('profilePage.goodFitIf')}</p>
+                      <ul className="mt-1 space-y-2">
+                        {t.public_good_fit_if.map((fit) => (
+                          <li key={fit} className="flex items-start gap-2.5"><Check className="mt-1.5 h-4 w-4 shrink-0 text-forest" aria-hidden="true" /><span>{fit}</span></li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <Part label={tr('profilePage.culturalExpertise')}>{words(t.cultural_expertise)}</Part>
+                  <Part>{t.faith_based && tr('profilePage.faithBasedPractice')}</Part>
+                  {t.lgbtq_affirming && <LgbtqAffirmingBadge />}
+                </Fold>
+              )}
+              {hasTraining && (
+                <Fold value="training" title={say('Training and registration')}>
+                  <Part label={tr('profilePage.accreditationBody')}>{[t.accreditation_body, t.accreditation_number].filter(Boolean).join(' · ')}</Part>
+                  <Part label={tr('profilePage.yearsLicensedLabel')}>{t.years_licensed}</Part>
+                  <Part>{t.education_details}</Part>
+                  <Part label={tr('profilePage.qualifications')}>{(t.public_qualifications || []).join('\n')}</Part>
+                  <Part label={tr('profilePage.professionalMemberships')}>{words(t.professional_memberships)}</Part>
+                  <Part label={tr('profilePage.additionalCertifications')}>{t.additional_certifications}</Part>
+                  <Part label={tr('profilePage.awardsLabel')}>{t.awards}</Part>
+                  <Part label={tr('profilePage.publicationsLabel')}>{t.publications}</Part>
+                  {(practiceWebsite || socialLinks.length > 0) && (
+                    <div className="flex flex-wrap gap-x-6">
+                      {practiceWebsite && site(practiceWebsite, tr('profilePage.visitPracticeWebsite'))}
+                      {socialLinks.map(([platform, url]) => site(url, platform))}
+                    </div>
+                  )}
+                </Fold>
+              )}
+              <Fold value="sessions" title={say('Sessions and messages')}>
+                <Part label={tr('profilePage.weeklyAvailability')}>{windows.map(([d, when]) => `${d}: ${when}`).join('\n')}</Part>
+                <Part>{t.evening_weekend_availability && tr('profilePage.eveningWeekendAvailability')}</Part>
+                <Part label={tr('profilePage.timeZone')}>{t.timezone}</Part>
+                <Part label={tr('profilePage.languages')}>{words(t.public_languages)}</Part>
+                <Part label={tr('profilePage.clientLocationsAccepted')}>{[acceptedCountries.join(', '), t.client_location_note?.trim()].filter(Boolean).join('\n')}</Part>
+                <Part>{t.therapist_fees_note}</Part>
+                <Part label={tr('profilePage.slidingScale')}>{t.sliding_scale_note || (t.sliding_scale && tr('profilePage.availableOnRequest'))}</Part>
+                <Part label={tr('profilePage.insuranceAccepted')}>{words(t.insurance_accepted)}</Part>
+                <Part label={tr('therapistProfileView.fields.cancellationPolicy')}>{t.cancellation_policy}</Part>
+                <Part label={tr('therapistProfileView.fields.accessibilityNotes')}>{t.accessibility_notes}</Part>
+                <Part label={say('Messaging between sessions')}>{messageLines.join('\n')}</Part>
+                <Part>{t.response_time_hours ? <ResponseTimeText hours={t.response_time_hours} /> : t.avg_response_time_label}</Part>
+                <p className="text-[14px] leading-6 text-muted-foreground">{say("Messages aren't for emergencies. Use Get help if you need support now.")}</p>
+              </Fold>
+              <Fold value="reviews" title={tr('therapistReviews.reviews')}>
+                <TherapistReviews therapistId={t.id} />
+              </Fold>
+            </Accordion>
+          </div>
+          </div>
+          </div>
+        </main>
       </DesktopShell>
 
       <MobileBottomNav />
 
-      {id && (
+      {id && !isOwn && (
         <RequestConnectionDialog
           open={requestDialogOpen}
           onOpenChange={setRequestDialogOpen}

@@ -255,7 +255,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
                       {slot.is_active ? t('availability.active') : t('availability.inactive')}
                     </Badge>
                     <span className="text-sm font-medium">{DAYS[slot.day_of_week]}</span>
-                    <span className="text-sm text-muted-foreground">{slot.start_time.slice(0, 5)}, {slot.end_time.slice(0, 5)}</span>
+                    <span className="text-sm text-muted-foreground">{slot.start_time.slice(0, 5)}–{slot.end_time.slice(0, 5)}</span>
                   </div>
                   <Button
                     variant="ghost"

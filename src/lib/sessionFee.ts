@@ -42,7 +42,7 @@ export function parseSessionFeeInput(input: string): number | null | 'invalid' {
 
 export function formatSessionFee(fee: SavedSessionFee): string {
   try {
-    return new Intl.NumberFormat(undefined, { style: 'currency', currency: fee.currency.toUpperCase() }).format(fee.amount);
+    return new Intl.NumberFormat(undefined, { style: 'currency', currency: fee.currency.toUpperCase(), ...(Number.isInteger(fee.amount) && { minimumFractionDigits: 0 }) }).format(fee.amount);
   } catch {
     // An unexpected currency must never crash the billing page.
     return `${fee.amount.toFixed(2)} ${fee.currency.toUpperCase()}`;

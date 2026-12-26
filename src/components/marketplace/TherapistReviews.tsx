@@ -68,7 +68,6 @@ export function TherapistReviews({ therapistId }: TherapistReviewsProps) {
   if (reviews.length === 0) {
     return (
       <div>
-        <h3 className="font-semibold mb-2">{t('therapistReviews.reviews')}</h3>
         <p className="text-sm text-muted-foreground">{t('therapistReviews.noReviews')}</p>
       </div>
     );
@@ -76,8 +75,7 @@ export function TherapistReviews({ therapistId }: TherapistReviewsProps) {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="font-semibold">{t('therapistReviews.reviews')}</h3>
+      <div className="mb-4">
         <div className="flex items-center gap-1">
           <Star className="w-5 h-5 text-warning fill-warning" />
           <span className="font-semibold">{stats.average.toFixed(1)}</span>

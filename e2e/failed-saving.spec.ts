@@ -53,7 +53,7 @@ test('a free time that could not be removed stays on the list', async ({ page })
   });
   const skip = page.getByRole('button', { name: /skip tour/i });
   await page.addLocatorHandler(skip, async () => { await skip.click(); });
-  const slot = page.getByText('09:00, 10:00');
+  const slot = page.getByText('09:00–10:00');
   await expect(slot).toBeVisible({ timeout: 20000 });
   await page.getByRole('button', { name: /^remove/i }).first().click();
   await expect(notSaved(page)).toBeVisible();
