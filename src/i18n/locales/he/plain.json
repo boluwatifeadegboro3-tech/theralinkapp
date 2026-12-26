@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "בדרך כלל כן, אלא אם זה עלול לסכן מישהו יותר.",
   "Contact the protection service": "ליצור קשר עם שירות ההגנה",
   "Child protection for a child, adult social care for an adult.": "הגנת הילד עבור ילד, שירותי רווחה עבור מבוגר.",
-  "What you did": "מה עשית"
+  "What you did": "מה עשית",
+  "Now, {{minutes}} min": "עכשיו, {{minutes}} דק׳",
+  "That's enough for today.": "זה מספיק להיום.",
+  "New steps come tomorrow.": "צעדים חדשים יגיעו מחר."
 }

@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Meestal wel, tenzij iemand daardoor meer gevaar loopt.",
   "Contact the protection service": "Neem contact op met de beschermingsdienst",
   "Child protection for a child, adult social care for an adult.": "Kinderbescherming voor een kind, maatschappelijke zorg voor een volwassene.",
-  "What you did": "Wat je deed"
+  "What you did": "Wat je deed",
+  "Now, {{minutes}} min": "Nu, {{minutes}} min",
+  "That's enough for today.": "Dit is genoeg voor vandaag.",
+  "New steps come tomorrow.": "Morgen komen er nieuwe stappen."
 }

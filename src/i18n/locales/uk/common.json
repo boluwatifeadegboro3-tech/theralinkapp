@@ -268,7 +268,8 @@
     "linkMentalHealthApp": "Про застосунок",
     "linkMentalHealthGuides": "Посібники з психічного здоров'я",
     "linkGuide": "Посібник користувача",
-    "linkGetHelp": "Кризова підтримка"
+    "linkGetHelp": "Кризова підтримка",
+    "linkAllLegal": "Усі юридичні сторінки"
   },
   "questionnaire": {
     "somethingElse": "Щось інше...",
@@ -873,7 +874,10 @@
       "customPlaceholder": "Додайте свій варіант…",
       "addButton": "Додати",
       "detailLabel": "Трохи докладніше про «{{label}}» (необов'язково)",
-      "detailPlaceholder": "Що відбувається і коли це зазвичай проявляється"
+      "detailPlaceholder": "Що відбувається і коли це зазвичай проявляється",
+      "moreHeading": "Хочете розповісти <em>трохи більше?</em>",
+      "moreBody": "Це допоможе нам обрати кращі перші кроки. Можна пропустити.",
+      "chosen": "Обрано: {{number}}"
     }
   },
   "notFound": {

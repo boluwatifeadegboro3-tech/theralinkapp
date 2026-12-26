@@ -901,7 +901,8 @@
     "linkMentalHealthApp": "ऐप के बारे में",
     "linkMentalHealthGuides": "मानसिक स्वास्थ्य गाइड",
     "linkGuide": "यूज़र गाइड",
-    "linkGetHelp": "संकट सहायता"
+    "linkGetHelp": "संकट सहायता",
+    "linkAllLegal": "सभी कानूनी पेज"
   },
   "inviteCodeRedeemer": {
     "connect": "जुड़ें",
@@ -999,7 +1000,10 @@
       "headingLead": "क्या",
       "subtitle": "कम से कम एक चीज़ चुनें जो अभी सच लगे। यह आपके दैनिक फ़ोकस को आकार देता है, और आप इसे कभी भी बदल सकते हैं।",
       "detailLabel": "\"{{label}}\" के बारे में थोड़ा और (वैकल्पिक)",
-      "detailPlaceholder": "क्या हो रहा है, और यह आम तौर पर कब सामने आता है"
+      "detailPlaceholder": "क्या हो रहा है, और यह आम तौर पर कब सामने आता है",
+      "moreHeading": "क्या आप <em>थोड़ा और बताना चाहेंगे?</em>",
+      "moreBody": "इससे हमें बेहतर पहले कदम चुनने में मदद मिलती है। आप इसे छोड़ सकते हैं।",
+      "chosen": "चुने गए: {{number}}"
     }
   },
   "privacyNote": {

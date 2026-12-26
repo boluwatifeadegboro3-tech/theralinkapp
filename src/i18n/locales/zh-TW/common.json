@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "關於此應用程式",
     "linkMentalHealthGuides": "心理健康指南",
     "linkGuide": "使用指南",
-    "linkGetHelp": "危機支援"
+    "linkGetHelp": "危機支援",
+    "linkAllLegal": "所有法律頁面"
   },
   "questionnaire": {
     "somethingElse": "其他...",
@@ -898,7 +899,10 @@
       "customPlaceholder": "新增您自己的內容…",
       "addButton": "新增",
       "detailLabel": "再多說一點關於「{{label}}」的情況（選填）",
-      "detailPlaceholder": "正在發生什麼，通常在什麼時候出現"
+      "detailPlaceholder": "正在發生什麼，通常在什麼時候出現",
+      "moreHeading": "願意<em>再多說一點嗎？</em>",
+      "moreBody": "這能幫我們選出更合適的第一步。你可以略過。",
+      "chosen": "已選：{{number}}"
     }
   },
   "notFound": {

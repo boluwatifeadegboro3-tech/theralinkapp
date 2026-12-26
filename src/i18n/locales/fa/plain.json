@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "معمولاً بله، مگر اینکه کسی را در خطر بیشتری قرار دهد.",
   "Contact the protection service": "با نهاد حمایت تماس بگیرید",
   "Child protection for a child, adult social care for an adult.": "حمایت از کودکان برای کودک، مددکاری اجتماعی برای بزرگسال.",
-  "What you did": "آنچه انجام دادید"
+  "What you did": "آنچه انجام دادید",
+  "Now, {{minutes}} min": "اکنون، {{minutes}} دقیقه",
+  "That's enough for today.": "برای امروز کافی است.",
+  "New steps come tomorrow.": "قدم‌های تازه فردا می‌رسند."
 }

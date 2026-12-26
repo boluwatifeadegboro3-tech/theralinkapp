@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Karaniwan oo, maliban kung may mas malalagay sa panganib.",
   "Contact the protection service": "Makipag-ugnayan sa serbisyo ng proteksyon",
   "Child protection for a child, adult social care for an adult.": "Child protection para sa bata, social services para sa nasa hustong gulang.",
-  "What you did": "Ang ginawa mo"
+  "What you did": "Ang ginawa mo",
+  "Now, {{minutes}} min": "Ngayon, {{minutes}} min",
+  "That's enough for today.": "Sapat na iyan para sa araw na ito.",
+  "New steps come tomorrow.": "May mga bagong hakbang bukas."
 }

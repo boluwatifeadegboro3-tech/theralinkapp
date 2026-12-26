@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "通常应该，除非会让某人更危险。",
   "Contact the protection service": "联系保护机构",
   "Child protection for a child, adult social care for an adult.": "儿童联系儿童保护机构，成年人联系社会服务机构。",
-  "What you did": "您做了什么"
+  "What you did": "您做了什么",
+  "Now, {{minutes}} min": "现在，{{minutes}}分钟",
+  "That's enough for today.": "今天这样就够了。",
+  "New steps come tomorrow.": "新的步骤明天到来。"
 }

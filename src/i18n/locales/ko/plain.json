@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "보통은 알립니다. 누군가 더 위험해질 수 있다면 예외입니다.",
   "Contact the protection service": "보호 기관에 연락하기",
   "Child protection for a child, adult social care for an adult.": "아동은 아동보호기관, 성인은 사회복지기관.",
-  "What you did": "내가 한 일"
+  "What you did": "내가 한 일",
+  "Now, {{minutes}} min": "지금, {{minutes}}분",
+  "That's enough for today.": "오늘은 이걸로 충분해요.",
+  "New steps come tomorrow.": "새로운 단계는 내일 와요."
 }

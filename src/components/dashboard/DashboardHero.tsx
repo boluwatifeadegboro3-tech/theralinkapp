@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { MessageCircle, NotebookPen } from 'lucide-react';
+import { HOME_ACTION, TalkIcon, WriteIcon } from '@/components/dashboard/HomeIcons';
 import { CalmNowButton } from '@/components/calm/CalmNowButton';
 import heroPhoto from '@/assets/landing-hero-forest.webp';
 
@@ -19,10 +19,9 @@ function greetingFor(t: TFunction): string {
 export function DashboardHero({ nickname }: { nickname: string | null }) {
   const { t, i18n } = useTranslation('dashboard');
   const date = new Intl.DateTimeFormat(i18n.language || undefined, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-  const glass = 'flex min-h-[64px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 text-center text-[13px] font-semibold tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
 
   return (
-    <section aria-labelledby="dashboard-greeting" className="relative isolate -mx-4 overflow-hidden text-white md:mx-0 md:mt-4 md:rounded-[28px]">
+    <section aria-labelledby="dashboard-greeting" className="on-photo relative isolate -mx-4 overflow-hidden text-white md:mx-0 md:mt-4 md:rounded-[28px]">
       <img src={heroPhoto} alt="" width={1600} height={1000} fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.05)_35%,rgba(10,30,22,.88))]" />
       <div className="flex min-h-[270px] flex-col justify-end px-4 pb-4 pt-10 md:min-h-[320px] md:px-7 md:pb-6">
@@ -31,17 +30,17 @@ export function DashboardHero({ nickname }: { nickname: string | null }) {
           <span className="sr-only">{t('heroGreeting.srDashboard')}</span>
           {greetingFor(t)}{nickname ? <>, <span className="italic font-light">{nickname}.</span></> : null}
         </h1>
-        <div data-tour="let-it-out" className="mt-4 grid max-w-xl grid-cols-3 gap-2">
-          <Link to="/thera" className={`${glass} bg-white text-forest hover:bg-white/90`}>
-            <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+        <div data-tour="let-it-out" className="mt-5 grid max-w-xl grid-cols-3 divide-x divide-card-border overflow-hidden rounded-3xl bg-[#fdfbf7] shadow-lg shadow-black/20 rtl:divide-x-reverse">
+          <Link to="/thera" className={HOME_ACTION}>
+            <TalkIcon />
             {t('dashboardPage.letItOut.talk', 'Talk it through')}
           </Link>
-          <Link to="/journal/new" className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
-            <NotebookPen className="h-[18px] w-[18px]" aria-hidden="true" />
+          <Link to="/journal/new" className={HOME_ACTION}>
+            <WriteIcon />
             {t('dashboardPage.letItOut.write', 'Write it out')}
           </Link>
           <div data-tour="calm-now" className="flex">
-            <CalmNowButton variant="glass" />
+            <CalmNowButton variant="bar" />
           </div>
         </div>
       </div>

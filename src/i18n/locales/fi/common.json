@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "Tietoa sovelluksesta",
     "linkMentalHealthGuides": "Mielenterveysoppaat",
     "linkGuide": "Käyttöopas",
-    "linkGetHelp": "Kriisituki"
+    "linkGetHelp": "Kriisituki",
+    "linkAllLegal": "Kaikki juridiset sivut"
   },
   "questionnaire": {
     "somethingElse": "Jokin muu...",
@@ -898,7 +899,10 @@
       "customPlaceholder": "Lisää omasi…",
       "addButton": "Lisää",
       "detailLabel": "Vähän lisää aiheesta ”{{label}}” (valinnainen)",
-      "detailPlaceholder": "Mitä tapahtuu ja milloin se yleensä ilmenee"
+      "detailPlaceholder": "Mitä tapahtuu ja milloin se yleensä ilmenee",
+      "moreHeading": "Haluaisitko kertoa <em>vähän lisää?</em>",
+      "moreBody": "Se auttaa meitä valitsemaan paremmat ensiaskeleet. Voit ohittaa tämän.",
+      "chosen": "Valittu: {{number}}"
     }
   },
   "notFound": {

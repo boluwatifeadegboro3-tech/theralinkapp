@@ -26,7 +26,7 @@ import stonesPhoto from '@/assets/focus-stones.webp';
 import valleyPhoto from '@/assets/home-valley.webp';
 import jettyPhoto from '@/assets/topic-overthinking.webp';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
-import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
+import { LifeExperienceMore, LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import { experienceFromLink, type UserLifeExperience } from '@/lib/lifeExperiences';
 import { readGuestDraft, writeGuestDraft, clearGuestDraft, isGuestDraftComplete, safeLocalPath } from '@/lib/guestOnboarding';
@@ -112,6 +112,8 @@ export default function Onboarding() {
   const finishingRef = useRef(false);
 
   const [step, setStep] = useState(1);
+  // "What's been on your mind?" has a second, optional screen for a few more words.
+  const [sayMore, setSayMore] = useState(false);
   // Forward steps arrive from the right, Back from the left.
   const [prevStep, setPrevStep] = useState(1);
   const [stepDir, setStepDir] = useState(1);
@@ -304,15 +306,24 @@ export default function Onboarding() {
   // Count only the steps this person will see, so 2 is never followed by 4.
   const shownStep = skipsCode && step > 3 ? step - 1 : step;
   const shownTotal = skipsCode ? TOTAL - 1 : TOTAL;
+  // Each question starts at its top, however far down the last one was read.
+  const toTop = () => window.scrollTo(0, 0);
   const goNext = () => {
+    toTop();
     // Invited people see who they will be connected to, then skip the code step.
-    if (step === 2 && skipsCode) setStep(4);
+    if (step === 4 && !sayMore) { setStepDir(1); setSayMore(true); }
+    else if (step === 2 && skipsCode) setStep(4);
     else setStep(step + 1);
   };
   const goBack = () => {
-    if (step === 4 && skipsCode) setStep(2);
+    toTop();
+    if (step === 4 && sayMore) { setStepDir(-1); setSayMore(false); }
+    else if (step === 4 && skipsCode) setStep(2);
     else setStep(step - 1);
   };
+
+  // Nothing written on the optional screen: the button says Skip.
+  const nothingAdded = step === 4 && sayMore && !lifeExperiences.some((v) => v.items.some((id) => focusDetails[id.replace(/^custom:/, '')]?.trim()));
 
   // A legacy draft may hold an age range; anything but under_18 there is an adult.
   const confirmedAdult = !!demoAge && demoAge !== 'under_18';
@@ -747,9 +758,15 @@ export default function Onboarding() {
               </motion.div>
             )}
 
-            {step === 4 && (
+            {step === 4 && !sayMore && (
               <motion.div key="s5life" {...stepMotion} custom={stepDir}>
-                <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} />
+                <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} />
+              </motion.div>
+            )}
+
+            {step === 4 && sayMore && (
+              <motion.div key="s5more" {...stepMotion} custom={stepDir}>
+                <LifeExperienceMore value={lifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} />
               </motion.div>
             )}
 
@@ -847,7 +864,7 @@ export default function Onboarding() {
               )}
               {step < TOTAL ? (
                 <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
-                  {(step === 3 && inviteCode.trim().length === 0 && !pendingInvite && !inviteConnected) ? t('onboarding.skip') : t('onboarding.continue')} <ArrowRight className="h-4 w-4" />
+                  {(nothingAdded || (step === 3 && inviteCode.trim().length === 0 && !pendingInvite && !inviteConnected)) ? t('onboarding.skip') : t('onboarding.continue')} <ArrowRight className="h-4 w-4" />
                 </Button>
               ) : (
                 <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">

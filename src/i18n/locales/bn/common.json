@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "অ্যাপ সম্পর্কে",
     "linkMentalHealthGuides": "মানসিক স্বাস্থ্য গাইড",
     "linkGuide": "ব্যবহার নির্দেশিকা",
-    "linkGetHelp": "সংকটকালীন সহায়তা"
+    "linkGetHelp": "সংকটকালীন সহায়তা",
+    "linkAllLegal": "সব আইনি পৃষ্ঠা"
   },
   "questionnaire": {
     "somethingElse": "অন্য কিছু...",
@@ -898,7 +899,10 @@
       "customPlaceholder": "আপনার নিজের যুক্ত করুন…",
       "addButton": "যুক্ত করুন",
       "detailLabel": "\"{{label}}\" নিয়ে আরেকটু (ঐচ্ছিক)",
-      "detailPlaceholder": "কী হচ্ছে, আর সাধারণত কখন দেখা দেয়"
+      "detailPlaceholder": "কী হচ্ছে, আর সাধারণত কখন দেখা দেয়",
+      "moreHeading": "আপনি কি <em>আরেকটু বলতে চান?</em>",
+      "moreBody": "এতে আমরা আরও ভালো প্রথম পদক্ষেপ বেছে নিতে পারি। চাইলে এড়িয়ে যেতে পারেন।",
+      "chosen": "বাছাই করা: {{number}}"
     }
   },
   "notFound": {

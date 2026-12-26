@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "प्रायः भन्ने, कसैलाई थप जोखिम नहुने भए।",
   "Contact the protection service": "संरक्षण सेवालाई सम्पर्क गर्नुहोस्",
   "Child protection for a child, adult social care for an adult.": "बालबालिकाका लागि बाल संरक्षण, वयस्कका लागि सामाजिक सेवा।",
-  "What you did": "तपाईंले के गर्नुभयो"
+  "What you did": "तपाईंले के गर्नुभयो",
+  "Now, {{minutes}} min": "अहिले, {{minutes}} मिनेट",
+  "That's enough for today.": "आजका लागि यति पुग्छ।",
+  "New steps come tomorrow.": "नयाँ कदमहरू भोलि आउँछन्।"
 }

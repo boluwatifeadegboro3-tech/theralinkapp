@@ -483,7 +483,8 @@
     "linkMentalHealthApp": "Uygulama hakkında",
     "linkMentalHealthGuides": "Ruh sağlığı rehberleri",
     "linkGuide": "Kullanım kılavuzu",
-    "linkGetHelp": "Kriz desteği"
+    "linkGetHelp": "Kriz desteği",
+    "linkAllLegal": "Tüm yasal sayfalar"
   },
   "contactPage": {
     "title": "Bizimle iletişime geçin",
@@ -871,7 +872,10 @@
       "addButton": "Ekle",
       "customPlaceholder": "Kendinizinkini ekleyin…",
       "detailLabel": "“{{label}}” hakkında biraz daha (isteğe bağlı)",
-      "detailPlaceholder": "Neler oluyor ve genelde ne zaman ortaya çıkıyor"
+      "detailPlaceholder": "Neler oluyor ve genelde ne zaman ortaya çıkıyor",
+      "moreHeading": "<em>Biraz daha</em> anlatmak ister misin?",
+      "moreBody": "Daha uygun ilk adımlar seçmemize yardımcı olur. Bunu atlayabilirsin.",
+      "chosen": "Seçilen: {{number}}"
     }
   },
   "notFound": {

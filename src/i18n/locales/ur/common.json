@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "ایپ کے بارے میں",
     "linkMentalHealthGuides": "ذہنی صحت کی گائیڈز",
     "linkGuide": "صارف گائیڈ",
-    "linkGetHelp": "بحرانی معاونت"
+    "linkGetHelp": "بحرانی معاونت",
+    "linkAllLegal": "تمام قانونی صفحات"
   },
   "questionnaire": {
     "somethingElse": "کوئی اور چیز...",
@@ -898,7 +899,10 @@
       "customPlaceholder": "اپنا شامل کریں…",
       "addButton": "شامل کریں",
       "detailLabel": "“{{label}}” کے بارے میں تھوڑا اور (اختیاری)",
-      "detailPlaceholder": "کیا ہو رہا ہے، اور یہ عموماً کب سامنے آتا ہے"
+      "detailPlaceholder": "کیا ہو رہا ہے، اور یہ عموماً کب سامنے آتا ہے",
+      "moreHeading": "کیا آپ <em>تھوڑا اور بتانا چاہیں گے؟</em>",
+      "moreBody": "اس سے ہمیں بہتر پہلے قدم چننے میں مدد ملتی ہے۔ آپ اسے چھوڑ سکتے ہیں۔",
+      "chosen": "منتخب: {{number}}"
     }
   },
   "notFound": {

@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Genellikle evet, birini daha fazla riske atmayacaksa.",
   "Contact the protection service": "Koruma hizmetiyle görüşün",
   "Child protection for a child, adult social care for an adult.": "Çocuk için çocuk koruma, yetişkin için sosyal hizmetler.",
-  "What you did": "Ne yaptınız"
+  "What you did": "Ne yaptınız",
+  "Now, {{minutes}} min": "Şimdi, {{minutes}} dk",
+  "That's enough for today.": "Bugünlük bu kadar yeter.",
+  "New steps come tomorrow.": "Yeni adımlar yarın geliyor."
 }

@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "Kuhusu programu",
     "linkMentalHealthGuides": "Miongozo ya afya ya akili",
     "linkGuide": "Mwongozo wa mtumiaji",
-    "linkGetHelp": "Msaada wa dharura"
+    "linkGetHelp": "Msaada wa dharura",
+    "linkAllLegal": "Kurasa zote za kisheria"
   },
   "questionnaire": {
     "somethingElse": "Kitu kingine...",
@@ -898,7 +899,10 @@
       "customPlaceholder": "Ongeza yako mwenyewe…",
       "addButton": "Ongeza",
       "detailLabel": "Maelezo zaidi kidogo kuhusu “{{label}}” (si lazima)",
-      "detailPlaceholder": "Nini kinatokea, na kwa kawaida hujitokeza lini"
+      "detailPlaceholder": "Nini kinatokea, na kwa kawaida hujitokeza lini",
+      "moreHeading": "Ungependa kusema <em>zaidi kidogo?</em>",
+      "moreBody": "Hutusaidia kuchagua hatua bora za kwanza. Unaweza kuruka hili.",
+      "chosen": "Zilizochaguliwa: {{number}}"
     }
   },
   "notFound": {

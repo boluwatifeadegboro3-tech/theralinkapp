@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "Banyere ngwa a",
     "linkMentalHealthGuides": "Nduzi ahụike uche",
     "linkGuide": "Nduzi onye ọrụ",
-    "linkGetHelp": "Nkwado mberede"
+    "linkGetHelp": "Nkwado mberede",
+    "linkAllLegal": "Ibe iwu niile"
   },
   "questionnaire": {
     "somethingElse": "Ihe ọzọ...",
@@ -898,7 +899,10 @@
       "customPlaceholder": "Tinye nke gị…",
       "addButton": "Tinye",
       "detailLabel": "Ntakịrị ọzọ banyere “{{label}}” (ọ bụghị iwu)",
-      "detailPlaceholder": "Ihe na-eme, na mgbe ọ na-apụtakarị"
+      "detailPlaceholder": "Ihe na-eme, na mgbe ọ na-apụtakarị",
+      "moreHeading": "Ị chọrọ ikwu <em>ntakịrị ọzọ?</em>",
+      "moreBody": "Ọ na-enyere anyị aka ịhọrọ nzọụkwụ mbụ ka mma. Ị nwere ike ịmafe ya.",
+      "chosen": "Ahọpụtara: {{number}}"
     }
   },
   "notFound": {

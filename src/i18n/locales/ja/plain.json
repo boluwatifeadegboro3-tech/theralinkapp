@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "通常は伝えます。ただし、誰かの危険が増す場合は別です。",
   "Contact the protection service": "保護機関に連絡する",
   "Child protection for a child, adult social care for an adult.": "子どもは児童保護機関、大人は福祉窓口へ。",
-  "What you did": "あなたがしたこと"
+  "What you did": "あなたがしたこと",
+  "Now, {{minutes}} min": "今、{{minutes}}分",
+  "That's enough for today.": "今日はこれで十分です。",
+  "New steps come tomorrow.": "新しいステップは明日届きます。"
 }

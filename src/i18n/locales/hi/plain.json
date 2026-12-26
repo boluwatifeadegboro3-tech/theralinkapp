@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "आमतौर पर हाँ, जब तक इससे किसी का खतरा न बढ़े।",
   "Contact the protection service": "सुरक्षा सेवा से संपर्क करें",
   "Child protection for a child, adult social care for an adult.": "बच्चे के लिए बाल संरक्षण, वयस्क के लिए समाज कल्याण।",
-  "What you did": "आपने क्या किया"
+  "What you did": "आपने क्या किया",
+  "Now, {{minutes}} min": "अभी, {{minutes}} मिनट",
+  "That's enough for today.": "आज के लिए इतना काफ़ी है।",
+  "New steps come tomorrow.": "नए कदम कल आएँगे।"
 }

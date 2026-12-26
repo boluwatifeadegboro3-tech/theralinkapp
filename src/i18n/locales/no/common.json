@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "Om appen",
     "linkMentalHealthGuides": "Veiledninger om psykisk helse",
     "linkGuide": "Brukerveiledning",
-    "linkGetHelp": "Krisestøtte"
+    "linkGetHelp": "Krisestøtte",
+    "linkAllLegal": "Alle juridiske sider"
   },
   "questionnaire": {
     "somethingElse": "Noe annet...",
@@ -898,7 +899,10 @@
       "customPlaceholder": "Legg til din egen…",
       "addButton": "Legg til",
       "detailLabel": "Litt mer om «{{label}}» (valgfritt)",
-      "detailPlaceholder": "Hva som skjer, og når det pleier å vise seg"
+      "detailPlaceholder": "Hva som skjer, og når det pleier å vise seg",
+      "moreHeading": "Vil du fortelle <em>litt mer?</em>",
+      "moreBody": "Det hjelper oss å velge bedre første steg. Du kan hoppe over dette.",
+      "chosen": "Valgt: {{number}}"
     }
   },
   "notFound": {

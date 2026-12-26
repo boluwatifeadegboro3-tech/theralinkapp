@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "సాధారణంగా అవును, ఎవరికైనా ప్రమాదం పెరిగితే తప్ప.",
   "Contact the protection service": "రక్షణ సేవను సంప్రదించండి",
   "Child protection for a child, adult social care for an adult.": "చిన్నారికి బాలల రక్షణ, పెద్దవారికి సామాజిక సేవలు.",
-  "What you did": "మీరు చేసినది"
+  "What you did": "మీరు చేసినది",
+  "Now, {{minutes}} min": "ఇప్పుడు, {{minutes}} నిమి",
+  "That's enough for today.": "ఈ రోజుకు ఇది చాలు.",
+  "New steps come tomorrow.": "కొత్త అడుగులు రేపు వస్తాయి."
 }

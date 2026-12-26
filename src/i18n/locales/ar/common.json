@@ -487,7 +487,8 @@
     "linkMentalHealthApp": "عن التطبيق",
     "linkMentalHealthGuides": "أدلة الصحة النفسية",
     "linkGuide": "دليل المستخدم",
-    "linkGetHelp": "دعم الأزمات"
+    "linkGetHelp": "دعم الأزمات",
+    "linkAllLegal": "جميع الصفحات القانونية"
   },
   "contactPage": {
     "title": "تواصل معنا",
@@ -875,7 +876,10 @@
       "customPlaceholder": "أضف خيارك الخاص…",
       "addButton": "إضافة",
       "detailLabel": "المزيد قليلًا عن «{{label}}» (اختياري)",
-      "detailPlaceholder": "ما الذي يحدث، ومتى يظهر عادةً"
+      "detailPlaceholder": "ما الذي يحدث، ومتى يظهر عادةً",
+      "moreHeading": "هل تود أن تقول <em>المزيد قليلاً؟</em>",
+      "moreBody": "يساعدنا ذلك على اختيار خطوات أولى أنسب لك. يمكنك التخطي.",
+      "chosen": "تم اختيار: {{number}}"
     }
   },
   "notFound": {

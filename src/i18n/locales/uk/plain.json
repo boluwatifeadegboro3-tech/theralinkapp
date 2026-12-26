@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Зазвичай так, якщо це не наражає когось на більший ризик.",
   "Contact the protection service": "Зв'яжіться зі службою захисту",
   "Child protection for a child, adult social care for an adult.": "Захист дітей для дитини, соціальна служба для дорослого.",
-  "What you did": "Що ви зробили"
+  "What you did": "Що ви зробили",
+  "Now, {{minutes}} min": "Зараз, {{minutes}} хв",
+  "That's enough for today.": "На сьогодні досить.",
+  "New steps come tomorrow.": "Нові кроки з'являться завтра."
 }

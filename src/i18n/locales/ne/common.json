@@ -267,7 +267,8 @@
     "linkMentalHealthApp": "एपको बारेमा",
     "linkMentalHealthGuides": "मानसिक स्वास्थ्य गाइडहरू",
     "linkGuide": "प्रयोगकर्ता गाइड",
-    "linkGetHelp": "संकट सहायता"
+    "linkGetHelp": "संकट सहायता",
+    "linkAllLegal": "सबै कानुनी पृष्ठहरू"
   },
   "questionnaire": {
     "somethingElse": "अरू केही...",
@@ -908,7 +909,10 @@
       "customPlaceholder": "आफ्नै थप्नुहोस्…",
       "addButton": "थप्नुहोस्",
       "detailLabel": "\"{{label}}\" बारे अलि थप (ऐच्छिक)",
-      "detailPlaceholder": "के भइरहेको छ, र यो प्रायः कहिले देखा पर्छ"
+      "detailPlaceholder": "के भइरहेको छ, र यो प्रायः कहिले देखा पर्छ",
+      "moreHeading": "के तपाईं <em>अलि बढी भन्न चाहनुहुन्छ?</em>",
+      "moreBody": "यसले हामीलाई अझ राम्रा पहिला कदम छान्न मद्दत गर्छ। तपाईं यो छोड्न सक्नुहुन्छ।",
+      "chosen": "छानिएको: {{number}}"
     }
   },
   "notFound": {

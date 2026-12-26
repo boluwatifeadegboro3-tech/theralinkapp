@@ -13,7 +13,6 @@ import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
 import { InvitationWaitingLink } from '@/components/dashboard/InvitationWaitingLink';
-import { YesterdayStepCheck } from '@/components/dashboard/YesterdayStepCheck';
 import { WelcomeFirstStepCard } from '@/components/dashboard/WelcomeFirstStepCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -303,9 +302,6 @@ export default function Dashboard() {
                   {/* The daily plan always sits straight under Today's focus once set up. */}
                   <PageErrorBoundary>
                     <div className="empty:hidden"><DailyPlanCard /></div>
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <YesterdayStepCheck />
                   </PageErrorBoundary>
                   <PageErrorBoundary>
                     <SavedWorkCard />

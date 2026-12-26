@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Som regel ja, medmindre det kan bringe nogen i større fare.",
   "Contact the protection service": "Kontakt beskyttelsesmyndigheden",
   "Child protection for a child, adult social care for an adult.": "Børnebeskyttelse for et barn, socialforvaltningen for en voksen.",
-  "What you did": "Hvad du gjorde"
+  "What you did": "Hvad du gjorde",
+  "Now, {{minutes}} min": "Nu, {{minutes}} min",
+  "That's enough for today.": "Det er nok for i dag.",
+  "New steps come tomorrow.": "Der kommer nye skridt i morgen."
 }

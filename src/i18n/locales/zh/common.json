@@ -483,7 +483,8 @@
     "linkMentalHealthApp": "关于应用",
     "linkMentalHealthGuides": "心理健康指南",
     "linkGuide": "用户指南",
-    "linkGetHelp": "危机支持"
+    "linkGetHelp": "危机支持",
+    "linkAllLegal": "所有法律页面"
   },
   "contactPage": {
     "title": "联系我们",
@@ -871,7 +872,10 @@
       "customPlaceholder": "添加您自己的内容…",
       "addButton": "添加",
       "detailLabel": "再多说一点关于“{{label}}”的情况（可选）",
-      "detailPlaceholder": "正在发生什么，通常在什么时候出现"
+      "detailPlaceholder": "正在发生什么，通常在什么时候出现",
+      "moreHeading": "愿意<em>再多说一点吗？</em>",
+      "moreBody": "这能帮我们选出更合适的第一步。你可以跳过。",
+      "chosen": "已选：{{number}}"
     }
   },
   "notFound": {

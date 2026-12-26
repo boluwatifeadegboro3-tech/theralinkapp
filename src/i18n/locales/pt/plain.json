@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Em geral sim, a menos que possa colocar alguém em mais risco.",
   "Contact the protection service": "Fale com o serviço de proteção",
   "Child protection for a child, adult social care for an adult.": "Proteção à criança para uma criança, assistência social para um adulto.",
-  "What you did": "O que você fez"
+  "What you did": "O que você fez",
+  "Now, {{minutes}} min": "Agora, {{minutes}} min",
+  "That's enough for today.": "Por hoje, é o bastante.",
+  "New steps come tomorrow.": "Novos passos chegam amanhã."
 }

@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "সাধারণত হ্যাঁ, যদি না এতে কারও ঝুঁকি বাড়ে।",
   "Contact the protection service": "সুরক্ষা সেবার সঙ্গে যোগাযোগ করুন",
   "Child protection for a child, adult social care for an adult.": "শিশুর জন্য শিশু সুরক্ষা, প্রাপ্তবয়স্কের জন্য সমাজসেবা।",
-  "What you did": "আপনি যা করেছেন"
+  "What you did": "আপনি যা করেছেন",
+  "Now, {{minutes}} min": "এখন, {{minutes}} মিনিট",
+  "That's enough for today.": "আজকের জন্য এটুকুই যথেষ্ট।",
+  "New steps come tomorrow.": "নতুন পদক্ষেপ আসবে আগামীকাল।"
 }

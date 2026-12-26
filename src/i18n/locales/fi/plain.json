@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Yleensä kyllä, ellei se voi lisätä jonkun vaaraa.",
   "Contact the protection service": "Ota yhteyttä suojelupalveluun",
   "Child protection for a child, adult social care for an adult.": "Lastensuojelu, jos kyse on lapsesta, sosiaalipalvelut, jos aikuisesta.",
-  "What you did": "Mitä teit"
+  "What you did": "Mitä teit",
+  "Now, {{minutes}} min": "Nyt, {{minutes}} min",
+  "That's enough for today.": "Tämä riittää tälle päivälle.",
+  "New steps come tomorrow.": "Uudet askeleet tulevat huomenna."
 }

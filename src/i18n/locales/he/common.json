@@ -267,7 +267,8 @@
     "linkMentalHealthApp": "אודות האפליקציה",
     "linkMentalHealthGuides": "מדריכי בריאות הנפש",
     "linkGuide": "מדריך למשתמש",
-    "linkGetHelp": "תמיכה במשבר"
+    "linkGetHelp": "תמיכה במשבר",
+    "linkAllLegal": "כל הדפים המשפטיים"
   },
   "questionnaire": {
     "somethingElse": "משהו אחר...",
@@ -908,7 +909,10 @@
       "customPlaceholder": "הוסיפו משלכם…",
       "addButton": "הוספה",
       "detailLabel": "עוד קצת על \"{{label}}\" (אופציונלי)",
-      "detailPlaceholder": "מה קורה, ומתי זה נוטה להופיע"
+      "detailPlaceholder": "מה קורה, ומתי זה נוטה להופיע",
+      "moreHeading": "רוצים לספר <em>עוד קצת?</em>",
+      "moreBody": "זה עוזר לנו לבחור צעדים ראשונים טובים יותר. אפשר לדלג.",
+      "chosen": "נבחרו: {{number}}"
     }
   },
   "notFound": {
