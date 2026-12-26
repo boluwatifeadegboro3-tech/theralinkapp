@@ -63,7 +63,7 @@ export default function EnterpriseSetup() {
   const [orgType, setOrgType] = useState('');
   const [seatCount, setSeatCount] = useState<number | 'custom' | 'contact'>(10);
   const [customSeatCount, setCustomSeatCount] = useState(MIN_CUSTOM_SEATS);
-  const [inviteCode, setInviteCode] = useState('');
+  const [inviteCode, setInviteCode] = useState(() => (searchParams.get('code') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24));
   const [loading, setLoading] = useState(false);
   const [joinError, setJoinError] = useState<string | null>(null);
   const [verifyingPayment, setVerifyingPayment] = useState(false);

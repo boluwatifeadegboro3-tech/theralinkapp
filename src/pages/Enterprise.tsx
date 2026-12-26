@@ -1,211 +1,125 @@
-import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { UserPlus } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useAuth } from '@/lib/auth';
-import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
-import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { DesktopShell } from '@/components/layout/DesktopShell';
-import { 
-  OrgDashboard, OrgMemberList, OrgInviteManager,
-  OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab 
-} from '@/components/enterprise';
-import { useEnterprise } from '@/hooks/useEnterprise';
-import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { OrgFirstDay, OrgHome } from '@/components/enterprise/OrgHome';
+import { OrgHeader } from '@/components/enterprise/OrgHeader';
 import { OrgInsightsTab } from '@/components/enterprise/OrgInsightsTab';
-import orgPhoto from '@/assets/auth-misty-river.webp';
+import { OrgMore } from '@/components/enterprise/OrgMore';
+import { ORG_PLACES, OrgBottomBar, OrgTopNav, useOrgPlaces, type OrgPlace } from '@/components/enterprise/OrgNav';
+import { OrgPeople } from '@/components/enterprise/OrgPeople';
+import { DesktopShell } from '@/components/layout/DesktopShell';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { Button } from '@/components/ui/button';
 import { PageLoader } from '@/components/ui/page-loader';
+import { useEnterprise } from '@/hooks/useEnterprise';
+import { useSay } from '@/i18n/plain';
+import { useAuth } from '@/lib/auth';
+import { useBackOverride } from '@/lib/backOverride';
+
+/** Links and bookmarks to the earlier tabs still open the right place. */
+const EARLIER: Record<string, OrgPlace> = { members: 'people', departments: 'people', analytics: 'insights', billing: 'more', settings: 'more' };
 
 export default function Enterprise() {
   const { t } = useTranslation('enterprise');
-  const { user, userRole, loading: authLoading } = useAuth();
+  const say = useSay();
+  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const { toast } = useToast();
+  const [params, setParams] = useSearchParams();
   const justCreated = (location.state as { justCreated?: boolean })?.justCreated;
   const didClearJustCreatedRef = useRef(false);
-  const [tab, setTab] = useState('dashboard');
-  const { 
-    organization, 
-    members, 
-    license, 
-    analytics, 
-    loading, 
-    isOrgAdmin,
-    refreshData 
-  } = useEnterprise();
+  const { organization, members, license, loading, failed, isOrgAdmin, refreshData } = useEnterprise();
+  const places = useOrgPlaces();
+
+  const asked = params.get('tab') ?? '';
+  const place: OrgPlace = ORG_PLACES.find((p) => p === asked) ?? EARLIER[asked] ?? 'home';
+  const go = (p: OrgPlace, extra: Record<string, string> = {}) => {
+    setParams(p === 'home' ? {} : { tab: p, ...extra }, { replace: true });
+    window.scrollTo({ top: 0 });
+  };
+  useBackOverride(isOrgAdmin && place !== 'home' ? () => go('home') : undefined);
 
   useEffect(() => {
-    if (!authLoading) {
-      if (!user) {
-        navigate('/auth');
-        return;
-      }
-    }
+    if (!authLoading && !user) navigate('/auth');
   }, [user, authLoading, navigate]);
 
-  // Redirect if no organization (skip if just created to allow data to load)
+  // Someone without an organisation goes to set one up (skipped just after creating it, while it loads).
   useEffect(() => {
     // Clear the "justCreated" navigation state once to prevent redirect loops.
-    // IMPORTANT: Using the native history API here can trigger a SecurityError if it runs repeatedly.
     if (justCreated && !didClearJustCreatedRef.current) {
       didClearJustCreatedRef.current = true;
       navigate('/enterprise', { replace: true, state: {} });
       return;
     }
-
-    if (loading) return;
-    if (!organization) navigate('/enterprise/setup', { replace: true });
-  }, [loading, organization, navigate, justCreated]);
+    if (!loading && !failed && !organization) navigate('/enterprise/setup', { replace: true });
+  }, [loading, failed, organization, navigate, justCreated]);
 
   if (authLoading || loading) {
-    return (
-      <div className="min-h-screen bg-background p-4">
-        <PageLoader variant="dashboard" />
-      </div>
-    );
+    return <div className="min-h-screen bg-background p-4"><PageLoader variant="dashboard" /></div>;
   }
+  if (!organization && !failed) return null; // Will redirect
 
-  if (!organization) {
-    return null; // Will redirect
-  }
-
+  const joined = say('{{joined}} of {{total}} people have joined', { joined: license?.used_seats ?? 0, total: license?.seat_count ?? 0 });
   const freeSeats = license ? Math.max(0, license.seat_count - license.used_seats) : 0;
-  const licenceName = license ? license.license_type.charAt(0).toUpperCase() + license.license_type.slice(1) : '';
-  const openInvite = () => {
-    setTab('members');
-    requestAnimationFrame(() => document.getElementById('org-invite')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  const nobodyYet = members.length <= 1;
+  const navLabel = say('Your organisation');
+  const homeProps = organization && {
+    organization,
+    onPeople: (tab?: 'teams') => go('people', tab ? { view: tab } : {}),
+    onMore: () => go('more', { edit: 'support' }),
   };
-  const tabItems: { value: string; label: string }[] = [
-    { value: 'dashboard', label: t('tabs.overview', 'Overview') },
-    { value: 'members', label: t('tabs.people', 'People') },
-    { value: 'departments', label: t('tabs.teams', 'Teams') },
-    { value: 'analytics', label: t('tabs.insights', 'Insights') },
-    { value: 'billing', label: t('tabs.billing') },
-    { value: 'settings', label: t('tabs.settings') },
-  ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
-      <DesktopShell className="flex flex-col flex-1">
-      <main className="mx-auto w-full max-w-5xl flex-1 px-3 pb-8 pt-3 sm:px-4">
-        <PhotoHeader
-          image={orgPhoto}
-          back={{ label: t('header.backToDashboard'), fallback: '/dashboard' }}
-          kicker={[organization.type ? organization.type.charAt(0).toUpperCase() + organization.type.slice(1) : null, license ? t('enterprisePage.licenceShort', '{{type}} licence', { type: licenceName }) : null].filter(Boolean).join(' · ')}
-          title={organization.name}
-          corner={organization.logo_url ? (
-            <img src={organization.logo_url} alt="" width={40} height={40} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-10 w-10 rounded-xl bg-card object-cover" />
-          ) : undefined}
-        />
-
-        {license && (
-          <section aria-label={t('enterprisePage.seatsLabel', 'Seats')} className="mt-3 rounded-[22px] bg-forest p-4 text-forest-foreground sm:p-5">
-            <div className="flex items-baseline justify-between gap-3">
-              <p><span className="font-display text-[30px] leading-none">{license.used_seats}</span> <span className="text-[13.5px] opacity-80">{t('enterprisePage.ofSeats', 'of {{total}} seats used', { total: license.seat_count })}</span></p>
-              <p className="text-[13.5px] opacity-80">{t('enterprisePage.free', '{{count}} free', { count: freeSeats })}</p>
+    <div className="flex min-h-screen flex-col bg-background pb-28 md:pb-0">
+      <DesktopShell className="flex flex-1 flex-col">
+        <main className="flex-1 px-4 pb-16 pt-3">
+          <div>
+            <div className="mx-auto w-full max-w-2xl">
+              {isOrgAdmin && <OrgTopNav active={place} onSelect={(p) => go(p)} label={navLabel} />}
+              {failed || !organization || !homeProps ? (
+                <LoadFailed onRetry={() => void refreshData()} className="mt-10" />
+              ) : !isOrgAdmin ? (
+                <>
+                  <OrgHeader title={organization.name || say('Your organisation')} logo={organization.logo_url} />
+                  <p className="mt-8 text-[17px] leading-relaxed text-foreground">{say('Theralink is free for you through your organisation. Your organisation never sees what you write or answer.')}</p>
+                  <Button className="mt-6 h-12 w-full rounded-full bg-forest text-[16px] text-forest-foreground hover:bg-forest/90" onClick={() => navigate('/get-help')}>{say('See the support they offer')}</Button>
+                  <Button variant="ghost" className="mt-2 h-12 w-full rounded-full text-[15px]" onClick={() => navigate('/settings/privacy')}>{t('orgSettingsTab.privacy')}</Button>
+                </>
+              ) : place === 'home' ? (
+                <>
+                  <OrgHeader title={nobodyYet ? say('Welcome to Theralink') : organization.name} subtitle={nobodyYet ? organization.name : license ? joined : undefined} logo={organization.logo_url} />
+                  <div className="mt-10">
+                    {nobodyYet ? <OrgFirstDay {...homeProps} /> : <OrgHome {...homeProps} freeSeats={freeSeats} />}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <SmartBackButton label="" size="icon" ariaLabel={t('tabs.overview')} className="-ml-2 mb-2" />
+                  <div className="mb-8 flex items-baseline justify-between gap-4">
+                    <h1 className="font-display text-[36px] leading-tight text-foreground">{places.find((p) => p.key === place)?.label}</h1>
+                    {place === 'people' && license && <span className="text-[15px] text-muted-foreground">{license.used_seats} / {license.seat_count}</span>}
+                  </div>
+                  {place === 'people' && (
+                    <OrgPeople
+                      organizationId={organization.id}
+                      members={members}
+                      freeSeats={freeSeats}
+                      view={params.get('view') === 'teams' || asked === 'departments' ? 'teams' : 'everyone'}
+                      onView={(v) => setParams(v === 'teams' ? { tab: 'people', view: 'teams' } : { tab: 'people' }, { replace: true })}
+                      onRefresh={refreshData}
+                    />
+                  )}
+                  {place === 'insights' && <OrgInsightsTab organizationId={organization.id} organizationName={organization.name} />}
+                  {place === 'more' && <OrgMore organization={organization} license={license} members={members} startWith={params.get('edit') === 'support' ? 'support' : undefined} onRefresh={refreshData} />}
+                </>
+              )}
             </div>
-            <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-white/20" aria-hidden="true">
-              <span className="block h-full rounded-full bg-white" style={{ width: `${Math.min(100, (license.used_seats / Math.max(1, license.seat_count)) * 100)}%` }} />
-            </div>
-            {isOrgAdmin && (
-              <Button onClick={openInvite} className="mt-4 h-11 w-full gap-2 rounded-full bg-white text-forest hover:bg-white/90">
-                <UserPlus className="h-4 w-4" aria-hidden="true" /> {t('enterprisePage.invitePeople', 'Invite people')}
-              </Button>
-            )}
-          </section>
-        )}
-
-        <Tabs value={tab} onValueChange={setTab} className="mt-4 space-y-5">
-          <div className="-mx-3 overflow-x-auto px-3 scrollbar-hide sm:mx-0 sm:px-0">
-            <TabsList className="inline-flex h-auto w-max gap-2 bg-transparent p-0">
-              {tabItems.map((it) => (
-                <TabsTrigger
-                  key={it.value}
-                  value={it.value}
-                  className="h-10 rounded-full border border-border/70 bg-card px-4 text-sm font-semibold text-muted-foreground data-[state=active]:border-forest data-[state=active]:bg-forest data-[state=active]:text-forest-foreground data-[state=active]:shadow-none"
-                >
-                  {it.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
           </div>
-
-          <TabsContent value="dashboard">
-            <OrgDashboard 
-              organization={organization} 
-              analytics={analytics} 
-              memberCount={members.length}
-              license={license}
-            />
-          </TabsContent>
-
-          <TabsContent value="members" className="space-y-5">
-            {isOrgAdmin && (
-              <div id="org-invite" className="scroll-mt-4">
-                <OrgInviteManager
-                  organizationId={organization.id}
-                  isAdmin={isOrgAdmin}
-                  availableSeats={freeSeats}
-                />
-              </div>
-            )}
-            <OrgMemberList 
-              members={members} 
-              isAdmin={isOrgAdmin}
-              organizationId={organization.id}
-              onRefresh={refreshData}
-            />
-          </TabsContent>
-
-          <TabsContent value="departments">
-            <OrgDepartmentsTab 
-              organizationId={organization.id}
-              members={members}
-              isAdmin={isOrgAdmin}
-              onRefresh={refreshData}
-            />
-          </TabsContent>
-
-          <TabsContent value="analytics" className="space-y-6">
-            <OrgInsightsTab
-              organizationId={organization.id}
-              organizationName={organization.name}
-              isAdmin={isOrgAdmin}
-              analytics={analytics}
-              memberCount={members.length}
-              seatCount={license?.seat_count}
-              freeSeats={freeSeats}
-              onInvite={openInvite}
-            />
-          </TabsContent>
-
-          <TabsContent value="billing">
-            <OrgBillingTab 
-              license={license} 
-              isAdmin={isOrgAdmin}
-              organizationId={organization.id}
-            />
-          </TabsContent>
-
-          <TabsContent value="settings">
-            <OrgSettingsTab
-              organization={organization}
-              isAdmin={isOrgAdmin}
-              onUpdate={refreshData}
-              members={members}
-              currentUserId={user?.id}
-              onManagePeople={() => setTab('members')}
-            />
-          </TabsContent>
-        </Tabs>
-      </main>
+        </main>
       </DesktopShell>
-
-      <MobileBottomNav />
+      {isOrgAdmin ? <OrgBottomBar active={place} onSelect={(p) => go(p)} label={navLabel} /> : <MobileBottomNav />}
     </div>
   );
 }

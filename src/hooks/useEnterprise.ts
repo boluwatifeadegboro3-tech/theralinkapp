@@ -2,19 +2,21 @@ import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
-interface Organization {
+export interface Organization {
   id: string;
   name: string;
   type: string;
   logo_url: string | null;
   settings?: {
     allow_analytics_opt_out?: boolean;
-    show_individual_engagement?: boolean;
-    require_checkin_frequency?: string;
+    support_line_name?: string;
+    support_line_contact?: string;
+    wellbeing_contact_name?: string;
+    wellbeing_contact_email?: string;
   };
 }
 
-interface OrganizationMember {
+export interface OrganizationMember {
   id: string;
   user_id: string;
   role: string;
@@ -26,7 +28,12 @@ interface OrganizationMember {
   };
 }
 
-interface OrganizationLicense {
+interface OrgMemberRow extends Omit<OrganizationMember, 'profile'> {
+  nickname: string | null;
+  email: string | null;
+}
+
+export interface OrganizationLicense {
   id: string;
   seat_count: number;
   used_seats: number;
@@ -37,256 +44,73 @@ interface OrganizationLicense {
   stripe_customer_id?: string | null;
 }
 
-interface OrgAnalytics {
-  totalMembers: number;
-  averageMoodScore: number;
-  averageStressScore: number;
-  engagementRate: number;
-  moodTrend: 'up' | 'down' | 'stable';
-  checkInsThisWeek: number;
-  modulesCompletedThisWeek: number;
-  /** Distinct people behind the week's check-ins and the wellbeing scores, for small-group hiding. */
-  peopleCheckedIn?: number;
-}
-
+/** The organisation a person belongs to. People and the plan are read only for those who look after it. */
 export function useEnterprise() {
   const { user } = useAuth();
+  const userId = user?.id;
   const [organization, setOrganization] = useState<Organization | null>(null);
   const [members, setMembers] = useState<OrganizationMember[]>([]);
   const [license, setLicense] = useState<OrganizationLicense | null>(null);
-  const [analytics, setAnalytics] = useState<OrgAnalytics | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [userOrgLoading, setUserOrgLoading] = useState(true);
   const [isOrgAdmin, setIsOrgAdmin] = useState(false);
-  const [userOrgId, setUserOrgId] = useState<string | null>(null);
-  const [forceRefresh, setForceRefresh] = useState(0);
+  const [loading, setLoading] = useState(true);
+  // A failed read must never look like "no organisation", which opens the sign-up page.
+  const [failed, setFailed] = useState(false);
 
-  // Fetch user's organization_id from profile
-  useEffect(() => {
-    async function fetchUserOrg() {
-      if (!user) {
-        setUserOrgId(null);
-        setUserOrgLoading(false);
+  const load = useCallback(async () => {
+    if (!userId) return;
+    try {
+      const { data: profile, error: profileError } = await supabase.from('profiles').select('organization_id').eq('id', userId).single();
+      if (profileError) throw profileError;
+      const orgId = profile?.organization_id;
+      if (!orgId) {
+        setOrganization(null);
+        setFailed(false);
         return;
       }
-
-      setUserOrgLoading(true);
-      try {
-        const { data, error } = await supabase
-          .from('profiles')
-          .select('organization_id')
-          .eq('id', user.id)
-          .single();
-
-        if (error) {
-          console.error('Error fetching user organization:', error);
-          setUserOrgId(null);
-          return;
-        }
-
-        setUserOrgId(data?.organization_id || null);
-      } finally {
-        setUserOrgLoading(false);
+      const [org, own] = await Promise.all([
+        supabase.from('organizations').select('id, name, type, logo_url, settings').eq('id', orgId).maybeSingle(),
+        supabase.from('organization_members').select('role').eq('organization_id', orgId).eq('user_id', userId).maybeSingle(),
+      ]);
+      if (org.error || own.error) throw org.error ?? own.error;
+      const admin = own.data?.role === 'admin';
+      if (!org.data) {
+        // Members may not be allowed to read the row; they only need to know they belong.
+        if (admin) throw new Error('Organisation not readable');
+        setIsOrgAdmin(false);
+        setOrganization({ id: orgId, name: '', type: '', logo_url: null });
+        setFailed(false);
+        return;
       }
-    }
-    fetchUserOrg();
-  }, [user, forceRefresh]);
-
-  const calculateAnalytics = async (memberIds: string[]) => {
-    const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-
-    const fourteenDaysAgo = new Date();
-    fourteenDaysAgo.setDate(fourteenDaysAgo.getDate() - 14);
-
-    // Fetch current week check ins for all members
-    const { data: checkIns } = await supabase
-      .from('check_ins')
-      .select('user_id, mood_int, stress_int, created_at')
-      .in('user_id', memberIds)
-      .gte('created_at', sevenDaysAgo.toISOString());
-
-    // Fetch previous week check ins for trend calculation
-    const { data: previousWeekCheckIns } = await supabase
-      .from('check_ins')
-      .select('mood_int')
-      .in('user_id', memberIds)
-      .gte('created_at', fourteenDaysAgo.toISOString())
-      .lt('created_at', sevenDaysAgo.toISOString());
-
-    // Fetch module completions
-    const { data: completions } = await supabase
-      .from('module_completions')
-      .select('user_id, completed_at')
-      .in('user_id', memberIds)
-      .gte('completed_at', sevenDaysAgo.toISOString());
-
-    // Calculate metrics
-    const activeUsers = new Set(checkIns?.map(c => c.user_id) || []);
-    const engagementRate = (activeUsers.size / memberIds.length) * 100;
-
-    // Average mood and stress for current week
-    const avgMood = checkIns && checkIns.length > 0
-      ? checkIns.reduce((sum, c) => sum + c.mood_int, 0) / checkIns.length
-      : 0;
-    const avgStress = checkIns && checkIns.length > 0
-      ? checkIns.reduce((sum, c) => sum + c.stress_int, 0) / checkIns.length
-      : 0;
-
-    // Calculate mood trend by comparing current week to previous week
-    const previousAvgMood = previousWeekCheckIns && previousWeekCheckIns.length > 0
-      ? previousWeekCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / previousWeekCheckIns.length
-      : 0;
-
-    let moodTrend: 'up' | 'down' | 'stable' = 'stable';
-    if (previousAvgMood > 0 && avgMood > 0) {
-      const difference = avgMood - previousAvgMood;
-      // Use 0.5 point threshold for meaningful change
-      if (difference >= 0.5) moodTrend = 'up';
-      else if (difference <= -0.5) moodTrend = 'down';
-    }
-
-    setAnalytics({
-      totalMembers: memberIds.length,
-      averageMoodScore: avgMood,
-      averageStressScore: avgStress,
-      engagementRate,
-      moodTrend,
-      checkInsThisWeek: checkIns?.length || 0,
-      modulesCompletedThisWeek: completions?.length || 0,
-      peopleCheckedIn: activeUsers.size,
-    });
-  };
-
-  const fetchData = useCallback(async () => {
-    // IMPORTANT: Don't mark the enterprise portal as "not loading" until we've
-    // actually finished checking whether the user has an organization.
-    // Otherwise Enterprise.tsx can redirect to /enterprise/setup prematurely,
-    // while EnterpriseSetup.tsx redirects back to /enterprise, causing a
-    // rapid replaceState loop and a browser SecurityError.
-    if (!user) {
-      setLoading(false);
-      return;
-    }
-
-    if (userOrgLoading) {
-      setLoading(true);
-      return;
-    }
-
-    if (!userOrgId) {
-      setOrganization(null);
-      setMembers([]);
-      setLicense(null);
-      setAnalytics(null);
-      setIsOrgAdmin(false);
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
-
-    try {
-      // Fetch organization with settings
-      const { data: orgData } = await supabase
-        .from('organizations')
-        .select('id, name, type, logo_url, settings')
-        .eq('id', userOrgId)
-        .single();
-
-      if (orgData) {
-        // Parse settings from JSON
-        const settings = typeof orgData.settings === 'object' ? orgData.settings : {};
-        
-        // Resolve logo_url to a signed URL if it's a storage path (not a full URL)
-        let resolvedLogoUrl = orgData.logo_url;
-        if (orgData.logo_url && !orgData.logo_url.startsWith('http')) {
-          const { data: signedData } = await supabase.storage
-            .from('organization-logos')
-            .createSignedUrl(orgData.logo_url, 3600);
-          resolvedLogoUrl = signedData?.signedUrl || null;
-        }
-        
-        setOrganization({
-          ...orgData,
-          logo_url: resolvedLogoUrl,
-          settings: settings as Organization['settings'],
-        });
+      if (admin) {
+        const [people, plan] = await Promise.all([
+          (supabase as any).rpc('org_members_list', { p_org_id: orgId }) as PromiseLike<{ data: OrgMemberRow[] | null; error: unknown }>,
+          supabase.from('organization_licenses').select('*').eq('organization_id', orgId).maybeSingle(),
+        ]);
+        if (people.error || plan.error) throw people.error ?? plan.error;
+        setMembers((people.data ?? []).map(({ nickname, email, ...m }) => ({ ...m, profile: { nickname, email: email ?? '' } })));
+        setLicense(plan.data ?? null);
       }
-
-      // Fetch members
-      const { data: membersData } = await supabase
-        .from('organization_members')
-        .select('*')
-        .eq('organization_id', userOrgId)
-        .order('joined_at', { ascending: false });
-
-      if (membersData) {
-        // Batch fetch all member profiles in a single query (fixes N+1)
-        const memberUserIds = membersData.map(m => m.user_id);
-        const { data: profilesData } = await supabase
-          .from('profiles')
-          .select('id, nickname, email')
-          .in('id', memberUserIds);
-
-        // Create a map for quick lookup
-        const profileMap = new Map(
-          (profilesData || []).map(p => [p.id, { nickname: p.nickname, email: p.email }])
-        );
-
-        // Enrich members with profiles using the map
-        const enrichedMembers: OrganizationMember[] = membersData.map(member => {
-          const profile = profileMap.get(member.user_id);
-
-          // Check if current user is admin
-          if (member.user_id === user.id && member.role === 'admin') {
-            setIsOrgAdmin(true);
-          }
-
-          return {
-            ...member,
-            profile: profile || undefined,
-          };
-        });
-
-        setMembers(enrichedMembers);
+      // The logo is kept in a private folder, so it needs a link that expires.
+      let logo = org.data.logo_url;
+      if (logo && !logo.startsWith('http')) {
+        const { data } = await supabase.storage.from('organization-logos').createSignedUrl(logo, 3600);
+        logo = data?.signedUrl ?? null;
       }
-
-      // Fetch license
-      const { data: licenseData } = await supabase
-        .from('organization_licenses')
-        .select('*')
-        .eq('organization_id', userOrgId)
-        .single();
-
-      if (licenseData) {
-        setLicense(licenseData);
-      }
-
-      // Calculate analytics (only if admin and enough members)
-      if (membersData && membersData.length >= 5) {
-        await calculateAnalytics(membersData.map(m => m.user_id));
-      }
+      setIsOrgAdmin(admin);
+      setOrganization({ ...org.data, logo_url: logo, settings: (org.data.settings ?? {}) as Organization['settings'] });
+      setFailed(false);
     } catch (error) {
-      console.error('Error fetching enterprise data:', error);
+      console.error('Could not load the organisation:', error);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
-  }, [user, userOrgId, userOrgLoading]);
+  }, [userId]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
-    fetchData();
-  }, [fetchData]);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- setState runs after the awaited reads
+    void load();
+  }, [load]);
 
-  return {
-    organization,
-    members,
-    license,
-    analytics,
-    loading,
-    isOrgAdmin,
-    refreshData: fetchData,
-    triggerProfileRefresh: () => setForceRefresh(prev => prev + 1),
-  };
+  return { organization, members, license, loading, failed, isOrgAdmin, refreshData: load };
 }

@@ -6,6 +6,7 @@ import type { LucideIcon } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
+import { OrgInsightsChoice } from '@/components/settings/OrgInsightsChoice';
 import { Switch } from '@/components/ui/switch';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -27,7 +28,7 @@ const ALL_OFF: Shares = { check_ins: false, practices: false, moments: false };
 export default function PrivacySettingsPage() {
   const { t } = useTranslation('settings');
   usePageMeta({ title: t('privacyPage.title', 'Privacy'), description: t('privacyPage.metaDescription', 'Choose what your therapist sees.') });
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const { toast } = useToast();
   const [shares, setShares] = useState<Shares>(ALL_ON);
   const [loading, setLoading] = useState(true);
@@ -131,6 +132,7 @@ export default function PrivacySettingsPage() {
           </p>
         </section>
       )}
+      {userId && profile?.organization_id && <OrgInsightsChoice userId={userId} />}
     </main>
   );
 }
