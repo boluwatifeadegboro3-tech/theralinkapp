@@ -1,4 +1,4 @@
-import { forwardRef, useState } from "react";
+import { forwardRef, useEffect, useState } from "react";
 import { BRAND_MASK_URL } from '@/lib/brandMask';
 
 /**
@@ -13,7 +13,20 @@ export function markInAppNavigation() {
 }
 export function resetInAppNavigationForTests() {
   hasNavigatedInApp = false;
+  marksOnScreen = 0;
+  markLastSeen = -Infinity;
 }
+
+// Signing in passes through several waits in a row (session, account, first
+// screen). Once the mark is up it stays the mark for all of them, instead of
+// changing to a blank frame and back.
+const HAND_OVER_MS = 1000;
+let marksOnScreen = 0;
+let markLastSeen = -Infinity;
+const markIsShowing = () => marksOnScreen > 0 || performance.now() - markLastSeen < HAND_OVER_MS;
+
+// Every mark beats on one shared clock, so a new one carries on mid-beat.
+const BEAT_MS = 1600;
 export function isQuietSplash() {
   return hasNavigatedInApp;
 }
@@ -35,13 +48,21 @@ type SplashScreenProps = {
  */
 export const SplashScreen = forwardRef<HTMLDivElement, SplashScreenProps>(function SplashScreen({ branded = false, caption, subcaption }, ref) {
   // Decided once per mount so a wait never switches style halfway through.
-  const [quiet] = useState(() => !branded && hasNavigatedInApp);
+  const [quiet] = useState(() => !branded && hasNavigatedInApp && !markIsShowing());
+  const [beat] = useState(() => `-${Math.round(performance.now() % BEAT_MS)}ms`);
+  useEffect(() => {
+    if (quiet) return;
+    marksOnScreen += 1;
+    return () => {
+      marksOnScreen = Math.max(0, marksOnScreen - 1);
+      markLastSeen = performance.now();
+    };
+  }, [quiet]);
   const words = caption || subcaption;
   if (quiet) {
     return (
       <div
         ref={ref}
-        className="animate-fade-in motion-reduce:animate-none"
         style={{ backgroundColor: "hsl(var(--background))", minHeight: "100dvh" }}
         aria-hidden="true"
         data-tl-splash="quiet"
@@ -58,10 +79,11 @@ export const SplashScreen = forwardRef<HTMLDivElement, SplashScreenProps>(functi
       data-tl-splash="true"
     >
       <div className="tl-beat-wrap">
-        <span className="tl-ring" />
+        <span className="tl-ring" style={{ animationDelay: beat }} />
         <span
           className="tl-splash-mark"
           style={{
+            animationDelay: beat,
             WebkitMask: `url(${BRAND_MASK_URL}) center / contain no-repeat`,
             mask: `url(${BRAND_MASK_URL}) center / contain no-repeat`,
           }}

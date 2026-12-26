@@ -53,12 +53,29 @@ export const getLanguageByCode = (code: string): Language | undefined => {
   return languages.find(lang => lang.code === code);
 };
 
-export const isRtlLanguage = (code: string): boolean => {
-  const lang = getLanguageByCode(code);
-  return lang?.rtl ?? false;
-};
+// Right to left whatever region the device adds: 'ar-EG' reads like 'ar'.
+export const isRtlLanguage = (code: string): boolean =>
+  getLanguageByCode(appLanguageOf(code))?.rtl ?? false;
 
 export const supportedLanguageCodes = languages.map(lang => lang.code);
+
+/**
+ * Devices name some of our languages differently. Norwegian phones say 'nb' or
+ * 'nn', Hong Kong, Macau and Taiwan read Traditional Chinese whichever way the
+ * device writes it, and older Android phones say 'tl' for Filipino.
+ */
+export const toAppLanguageCode = (code: string): string => code
+  .replace(/^tl(?=$|-)/i, 'fil')
+  .replace(/^(nb|nn)(?=$|-)/i, 'no')
+  .replace(/^zh-(hant(-.*)?|hk|mo)$/i, 'zh-TW');
+
+/**
+ * The language saved on an account, or null when nobody chose one. New accounts
+ * are filled in with 'en' by the database, so 'en' says nothing about the person
+ * and must never replace the language their own device asks for.
+ */
+export const chosenAccountLanguage = (saved: string | null | undefined): string | null =>
+  saved && saved !== 'en' ? saved : null;
 
 /**
  * The app language behind a device's code: 'fr-FR' and 'fr-CA' are both 'fr',
@@ -67,6 +84,7 @@ export const supportedLanguageCodes = languages.map(lang => lang.code);
  */
 export function appLanguageOf(code: string | null | undefined): string {
   if (!code) return 'en';
+  const named = toAppLanguageCode(code);
   const known = (value: string) => languages.find((l) => l.code.toLowerCase() === value.toLowerCase())?.code;
-  return known(code) ?? known(code.split('-')[0].replace(/^tl$/i, 'fil')) ?? 'en';
+  return known(named) ?? known(named.split('-')[0]) ?? 'en';
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { ensureLocaleLoaded } from '@/i18n';
+import { chosenAccountLanguage } from '@/lib/languages';
 
 /**
  * Custom hook to sync language preference with database for logged-in users.
@@ -38,10 +39,11 @@ export function useLanguageSync() {
           return;
         }
 
-        if (prefs?.language && prefs.language !== i18n.language) {
-          await ensureLocaleLoaded(prefs.language);
-          i18n.changeLanguage(prefs.language);
-          localStorage.setItem('theralink_language', prefs.language);
+        const chosen = chosenAccountLanguage(prefs?.language);
+        if (chosen && chosen !== i18n.language) {
+          await ensureLocaleLoaded(chosen);
+          i18n.changeLanguage(chosen);
+          localStorage.setItem('theralink_language', chosen);
           localStorage.setItem('theralink_language_explicit', '1');
         }
       } catch (error) {

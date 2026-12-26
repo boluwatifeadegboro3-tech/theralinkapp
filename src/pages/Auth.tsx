@@ -28,6 +28,7 @@ import { CLIENT_TERMS_VERSION } from '@/lib/legalVersion';
 import { safeAuthDestination } from '@/lib/authDestination';
 import { classifySignInFailure } from '@/lib/signInFailure';
 import { useSay, withParts } from '@/i18n/plain';
+import { loadAllEnglish } from '@/i18n';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -351,6 +352,12 @@ export default function Auth() {
       return started > 0 && Date.now() - started < 3 * 60_000;
     } catch { return false; }
   });
+  // Fetch the next screen while the account loads, not after it.
+  const arriving = oauthReturning || !!user;
+  useEffect(() => {
+    if (!arriving) return;
+    void Promise.allSettled([loadAllEnglish(), import('@/pages/Dashboard'), import('@/pages/Onboarding')]);
+  }, [arriving]);
   useEffect(() => {
     if (!oauthReturning) return;
     const clear = () => { try { sessionStorage.removeItem(OAUTH_PENDING_KEY); } catch { /* ignore */ } };
@@ -576,11 +583,12 @@ export default function Auth() {
     />
   );
 
-  if (user && !authLoading && !checkingMfa && !mfaFactorId && mode !== 'update-password' && mode !== 'reset') {
-    return <SplashScreen branded />;
-  }
-
-  if ((authLoading || oauthReturning) && !user) {
+  // One mark for the whole wait, including while someone is known but their
+  // account is still loading: that gap used to flash the sign-in form at
+  // people coming back from Google.
+  const choosingPassword = mode === 'update-password' || mode === 'reset';
+  const onTheWayIn = !!user && !checkingMfa && !mfaFactorId && !choosingPassword;
+  if (onTheWayIn || (!user && (authLoading || oauthReturning))) {
     return <SplashScreen branded />;
   }
 

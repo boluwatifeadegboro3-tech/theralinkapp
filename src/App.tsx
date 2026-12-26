@@ -176,17 +176,13 @@ const queryClient = new QueryClient({
   },
 });
 
-// Every route/auth wait uses the same immediately visible brand mark.
-// A between-page wait, not a boot/auth gate (RouteTransitionFallback is for
-// those — see AuthenticatedRedirect, SupportChat). Showing the full branded
-// splash here replaced the whole screen on every first visit to a page in a
-// session; this instead waits a beat so a fast chunk load shows nothing at
-// all, and only a genuinely slow one gets a small, quiet mark rather than a
-// dedicated loading screen.
+// Only seen while the very first page loads, under the Theralink mark, which
+// waits for `data-tl-splash` to go. Later pages keep the current screen up
+// until the next one is ready (see RouteTransition).
 const PageLoader = () => {
   const { t } = useTranslation('common');
   return (
-    <div className="min-h-[100dvh] bg-background animate-in fade-in duration-300" role="status">
+    <div className="min-h-[100dvh] bg-background " role="status" data-tl-splash="quiet">
       <span className="sr-only">{t('actions.loading')}</span>
     </div>
   );
@@ -227,7 +223,7 @@ const useIdlePrefetch = () => {
           () => import("./pages/moments/CantSleep"),
           () => import("./pages/moments/Ground"),
         ]
-      : [() => import("./pages/Auth"), loadAllEnglish];
+      : [loadAllEnglish, () => import("./pages/Onboarding"), () => import("./pages/Auth"), () => import("./pages/Dashboard")];
 
     const runNext = () => {
       if (cancelled) return;
@@ -249,6 +245,23 @@ const useIdlePrefetch = () => {
   }, []);
 };
 
+/**
+ * The current screen stays up until the next one is ready. If that takes more
+ * than a moment, a thin line along the top says the tap was heard.
+ */
+const NextPageLine = () => {
+  const { t } = useTranslation('common');
+  const { pathname } = useLocation();
+  const [heading, setHeading] = useState(pathname);
+  useEffect(() => router.subscribe((state) => setHeading(state.location.pathname)), []);
+  if (heading === pathname) return null;
+  return (
+    <div role="status" className="tl-next-page" data-testid="next-page-line">
+      <span className="sr-only">{t('actions.loading')}</span>
+    </div>
+  );
+};
+
 const RouteTransition = () => {
   const location = useLocation();
   // Once the person moves past the first screen, waits between screens are a
@@ -261,22 +274,22 @@ const RouteTransition = () => {
   return (
     <div id="route-content" className="route-frame relative z-10">
       <NavigationTracker />
-      {/* Keyed by pathname and reset per route: an error in one page's
-          render never takes the rest of the app (auth, query cache, the
-          router itself) down with it — navigating away and back retries. */}
-      <ErrorBoundary key={location.pathname}>
-        {/* The waiting state lives inside the animated frame, so arriving on a
-            screen is one continuous fade rather than a loader replacing the
-            whole page and the page then popping in. */}
-        {/* No route-wide opacity animation: starting a loaded page at zero
-            opacity created a blank frame on every navigation. Individual
-            screens own their reduced-motion-aware entrances instead. */}
-        <Suspense fallback={<PageLoader />}>
-          <div key={location.pathname}>
+      {/* Suspense stays outside everything keyed by the address. React keeps the
+          current screen up while the next page's file loads only when this
+          boundary was already on screen; a new one per page went blank on every
+          first visit. */}
+      <Suspense fallback={<PageLoader />}>
+        {/* Keyed by pathname and reset per route: an error in one page's
+            render never takes the rest of the app (auth, query cache, the
+            router itself) down with it — navigating away and back retries. */}
+        <ErrorBoundary key={location.pathname}>
+          {/* No route-wide opacity animation: starting a loaded page at zero
+              opacity created a blank frame on every navigation. */}
+          <div>
             <Outlet />
           </div>
-        </Suspense>
-      </ErrorBoundary>
+        </ErrorBoundary>
+      </Suspense>
       {(location.pathname === '/dashboard' || location.pathname === '/my-therapist') && (
         <Suspense fallback={null}><SharingChoicePrompt pathname={location.pathname} /></Suspense>
       )}
@@ -319,6 +332,7 @@ const RootLayout = () => {
         <AppShell>
           <SkipLink />
           <SavedNavListener />
+          <NextPageLine />
           <RouteTransition />
           <ResumeCheckInBanner />
           {/* Mounted once at the root (not per-page) so it survives every
