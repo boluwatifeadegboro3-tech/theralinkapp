@@ -118,8 +118,8 @@
     "momentYouChose": "Oge ị họọrọ ichekwa",
     "reflectionDefaultTitle": "Nleba anya",
     "nothingWrittenReflection": "Ọ dịghị ihe e dere na nleba anya a.",
-    "moodSummary": "Mmetụta dị {{word}} ({{score}}/10)",
-    "stressSummary": "Nrụgide dị {{word}} ({{score}}/10)",
+    "moodSummary": "Mmetụta dị {{word}}",
+    "stressSummary": "Nrụgide dị {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Ihe ọzọ pụtara",
     "noticedInBody": "A matara n'ahụ"

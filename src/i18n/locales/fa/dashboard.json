@@ -118,8 +118,8 @@
     "momentYouChose": "لحظه‌ای که خواستید نگه دارید",
     "reflectionDefaultTitle": "تأمل",
     "nothingWrittenReflection": "در این تأمل چیزی نوشته نشده است.",
-    "moodSummary": "خلق {{word}} بود ({{score}}/10)",
-    "stressSummary": "استرس {{word}} بود ({{score}}/10)",
+    "moodSummary": "خلق {{word}} بود",
+    "stressSummary": "استرس {{word}} بود",
     "summarySeparator": "؛ ",
     "alsoCameUp": "همچنین مطرح شد",
     "noticedInBody": "در بدن حس شد"

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'jest-axe';
-import { render, screen } from '@/test/test-utils';
+import { fireEvent, render, screen } from '@/test/test-utils';
 import MomentsAll, { MOMENT_GROUPS } from '@/pages/MomentsAll';
 import { isValidAppRoute } from '@/lib/appRoutes';
 
@@ -11,14 +11,15 @@ vi.mock('@/hooks/useAdaptiveOrder', () => ({ useAdaptiveOrder: () => ({ recordUs
 vi.mock('@/lib/milestones', () => ({ fireMilestone: vi.fn() }));
 
 describe('Moments page', () => {
-  it('has no axe violations with make-your-own and every Moment showing', async () => {
+  it('has no axe violations and keeps groups folded except the first, opening with a tap', async () => {
     const { container } = render(<MomentsAll />);
     expect(screen.getByRole('heading', { name: /make your own moment/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /capture a moment/i })).toBeInTheDocument();
-    // Nothing is folded away: situations and less common Moments show straight away.
+    expect(screen.getByRole('link', { name: /my heart is racing/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /i feel ashamed/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'I feel heavy' }));
+    expect(screen.getByRole('button', { name: 'I feel heavy' })).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('link', { name: /i feel ashamed/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /after a breakup/i })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /more/i })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 

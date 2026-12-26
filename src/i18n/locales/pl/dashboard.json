@@ -1825,8 +1825,8 @@
     "reflectionDefaultTitle": "Refleksja",
     "nothingWrittenReflection": "W tej refleksji nic nie napisano.",
     "conversationAriaLabel": "Rozmowa w ramach check-inu",
-    "moodSummary": "Nastrój był {{word}} ({{score}}/10)",
-    "stressSummary": "Stres był odczuwany jako {{word}} ({{score}}/10)",
+    "moodSummary": "Nastrój był {{word}}",
+    "stressSummary": "Stres był odczuwany jako {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Pojawiło się też",
     "noticedInBody": "Odczute w ciele"

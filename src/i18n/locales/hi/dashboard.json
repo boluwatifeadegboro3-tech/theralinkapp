@@ -2524,8 +2524,8 @@
     "whatYouDid": "आपने क्या किया",
     "yourCheckIn": "आपका चेक-इन",
     "conversationAriaLabel": "चेक-इन बातचीत",
-    "moodSummary": "मूड {{word}} था ({{score}}/10)",
-    "stressSummary": "तनाव {{word}} महसूस हुआ ({{score}}/10)",
+    "moodSummary": "मूड {{word}} था",
+    "stressSummary": "तनाव {{word}} महसूस हुआ",
     "summarySeparator": "; ",
     "alsoCameUp": "यह भी सामने आया",
     "noticedInBody": "शरीर में महसूस हुआ"

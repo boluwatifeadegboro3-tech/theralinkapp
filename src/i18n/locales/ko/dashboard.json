@@ -1811,8 +1811,8 @@
     "nothingWrittenReflection": "이 성찰에는 작성된 내용이 없습니다.",
     "outOf10": "10점 만점",
     "conversationAriaLabel": "체크인 대화",
-    "moodSummary": "기분은 {{word}}했어요 ({{score}}/10)",
-    "stressSummary": "스트레스는 {{word}}하게 느껴졌어요 ({{score}}/10)",
+    "moodSummary": "기분은 {{word}}했어요",
+    "stressSummary": "스트레스는 {{word}}하게 느껴졌어요",
     "summarySeparator": " · ",
     "alsoCameUp": "함께 나타난 것",
     "noticedInBody": "몸에서 느낀 것"

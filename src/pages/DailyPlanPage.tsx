@@ -14,6 +14,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useReading } from '@/hooks/useReading';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { useDailyPlan } from '@/hooks/useDailyPlan';
+import { useBackOverride } from '@/lib/backOverride';
 import { useSay } from '@/i18n/plain';
 import { DAILY_PLANS, type DailyPlan } from '@/config/dailyPlans';
 import { currentPlanDay, fillPlanText, PLAN_STEPS, type PlanAnswers, type PlanStep } from '@/lib/dailyPlan';
@@ -45,11 +46,24 @@ function PlanSetup({ plan, initial, onStart }: { plan: DailyPlan; initial: PlanA
   const dirty = !saving && (situation !== (initial.situation ?? '') || goal !== (initial.goal ?? ''));
   const guard = useUnsavedChangesGuard(dirty);
   const chip = (on: boolean) => cn('rounded-full border px-3.5 py-2 text-[13.5px] font-medium transition-colors', on ? 'border-forest bg-forest text-background' : 'border-card-border bg-card text-foreground hover:bg-muted/50');
+  // One question at a time; Back returns to the question before.
+  const [step, setStep] = useState(0);
+  const last = step === 2;
+  useBackOverride(step > 0 ? () => setStep((n) => n - 1) : null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const shown = useRef(step);
+  useEffect(() => {
+    if (shown.current === step) return;
+    shown.current = step;
+    titleRef.current?.focus();
+    window.scrollTo?.({ top: 0 });
+  }, [step]);
+  const question = [read(plan.situationQuestion), read(plan.goalQuestion), say('When suits you for your morning step?')][step];
   return (
     <form
-      className="space-y-4"
       onSubmit={async (e) => {
         e.preventDefault();
+        if (!last) { setStep(step + 1); return; }
         setSaving(true);
         guard.allowNavigation();
         const ok = await onStart({ situation: situation.trim() || (choice ? chipText(choice) : ''), goal: goal.trim(), time });
@@ -57,34 +71,30 @@ function PlanSetup({ plan, initial, onStart }: { plan: DailyPlan; initial: PlanA
       }}
     >
       <UnsavedChangesDialog guard={guard} whatIsLost={say('the answers you wrote')} />
-      <div>
-        <h1 className="font-display text-[27px] leading-tight text-foreground">{say('Make it yours')}</h1>
-        <p className="mt-1.5 text-[14.5px] text-muted-foreground">{say('Three questions so each day fits your life. You can change them later.')}</p>
+      <p className="text-[13px] font-medium text-muted-foreground">{say('Make it yours')} · {say('{{number}} of {{total}}', { number: step + 1, total: 3 })}</p>
+      <h1 ref={titleRef} tabIndex={-1} id="plan-question" className="mt-2 font-display text-[27px] leading-tight text-foreground outline-none">{question}</h1>
+      {step === 0 && <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">{say('Three questions so each day fits your life. You can change them later.')}</p>}
+      <div className="mt-6">
+        {step === 0 && (
+          <>
+            <div role="group" aria-labelledby="plan-question" className="flex flex-wrap gap-2">
+              {plan.situations.map((s) => (
+                <button key={s} type="button" aria-pressed={choice === s} onClick={() => { setChoice(s); if (!situation.trim() || plan.situations.some((x) => chipText(x) === situation)) setSituation(chipText(s)); }} className={chip(choice === s)}>{read(s)}</button>
+              ))}
+            </div>
+            <label className="mt-6 block text-[13px] text-muted-foreground" htmlFor="plan-situation">{say('In your own words')}</label>
+            <Input id="plan-situation" value={situation} maxLength={120} onChange={(e) => setSituation(e.target.value)} className="mt-1.5" />
+          </>
+        )}
+        {step === 1 && <Input id="plan-goal" aria-labelledby="plan-question" value={goal} maxLength={120} placeholder={read(plan.goalPlaceholder)} onChange={(e) => setGoal(e.target.value)} />}
+        {step === 2 && (
+          <div role="group" aria-labelledby="plan-question" className="flex flex-wrap gap-2">
+            {HOURS.map((h) => <button key={h} type="button" aria-pressed={time === h} onClick={() => setTime(h)} className={chip(time === h)}>{hourLabel(h, i18n.language)}</button>)}
+          </div>
+        )}
       </div>
-      <fieldset className="rounded-[22px] border border-card-border bg-card p-5">
-        <legend className="sr-only">{read(plan.situationQuestion)}</legend>
-        <p className="font-display text-[18px] leading-snug text-foreground" aria-hidden="true">{read(plan.situationQuestion)}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {plan.situations.map((s) => (
-            <button key={s} type="button" aria-pressed={choice === s} onClick={() => { setChoice(s); if (!situation.trim() || plan.situations.some((x) => chipText(x) === situation)) setSituation(chipText(s)); }} className={chip(choice === s)}>{read(s)}</button>
-          ))}
-        </div>
-        <label className="mt-3 block text-[13px] text-muted-foreground" htmlFor="plan-situation">{say('In your own words')}</label>
-        <Input id="plan-situation" value={situation} maxLength={120} onChange={(e) => setSituation(e.target.value)} className="mt-1" />
-      </fieldset>
-      <div className="rounded-[22px] border border-card-border bg-card p-5">
-        <label htmlFor="plan-goal" className="font-display text-[18px] leading-snug text-foreground">{read(plan.goalQuestion)}</label>
-        <Input id="plan-goal" value={goal} maxLength={120} placeholder={read(plan.goalPlaceholder)} onChange={(e) => setGoal(e.target.value)} className="mt-3" />
-      </div>
-      <fieldset className="rounded-[22px] border border-card-border bg-card p-5">
-        <legend className="sr-only">{say('When suits you for your morning step?')}</legend>
-        <p className="font-display text-[18px] leading-snug text-foreground" aria-hidden="true">{say('When suits you for your morning step?')}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {HOURS.map((h) => <button key={h} type="button" aria-pressed={time === h} onClick={() => setTime(h)} className={chip(time === h)}>{hourLabel(h, i18n.language)}</button>)}
-        </div>
-      </fieldset>
-      <button type="submit" disabled={saving} className="h-12 w-full rounded-full bg-forest text-[15px] font-semibold text-background transition-opacity disabled:opacity-60">
-        {initial.situation || initial.goal ? say('Save my answers') : say('Start Day 1')}
+      <button type="submit" disabled={saving} className="mt-8 h-12 w-full rounded-full bg-forest text-[15px] font-semibold text-background transition-opacity disabled:opacity-60">
+        {!last ? say('Next') : initial.situation || initial.goal ? say('Save my answers') : say('Start Day 1')}
       </button>
     </form>
   );

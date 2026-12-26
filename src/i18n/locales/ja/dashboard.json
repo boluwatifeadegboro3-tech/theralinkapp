@@ -1812,8 +1812,8 @@
     "reflectionDefaultTitle": "振り返り",
     "nothingWrittenReflection": "この振り返りには何も書かれていません。",
     "conversationAriaLabel": "チェックインの会話",
-    "moodSummary": "気分は{{word}}でした（{{score}}/10）",
-    "stressSummary": "ストレスは{{word}}と感じました（{{score}}/10）",
+    "moodSummary": "気分は{{word}}でした",
+    "stressSummary": "ストレスは{{word}}と感じました",
     "summarySeparator": "・",
     "alsoCameUp": "ほかに出てきたこと",
     "noticedInBody": "体で感じたこと"

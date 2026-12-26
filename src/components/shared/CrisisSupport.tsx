@@ -22,13 +22,15 @@ interface Props {
   onCountryChange?: (code: string | null) => void;
   /** Leave out the "not an emergency service" line when the page already says it. */
   hideDisclaimer?: boolean;
+  /** An emergency number the page already shows large; the same number is not shown twice. */
+  shownEmergencyNumber?: string | null;
 }
 
 /**
  * The single crisis-support surface used across the product.
  * Country selection is manual and always changeable; nothing is inferred silently.
  */
-export function CrisisSupport({ compact = false, className = '', country: controlledCountry, onCountryChange, hideDisclaimer = false }: Props) {
+export function CrisisSupport({ compact = false, className = '', country: controlledCountry, onCountryChange, hideDisclaimer = false, shownEmergencyNumber }: Props) {
   const { t, i18n } = useTranslation('support');
   const internalCrisisCountry = useCrisisCountry();
   const country = controlledCountry !== undefined ? controlledCountry : internalCrisisCountry.country;
@@ -135,7 +137,7 @@ export function CrisisSupport({ compact = false, className = '', country: contro
 
       {resolved && (
         <div className="space-y-3">
-          <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3">
+          {resolved.emergencyNumber !== shownEmergencyNumber && <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3">
             <p className="text-sm font-medium text-destructive">{t('crisisSupport.immediateDangerTitle')}</p>
             <a
               href={`tel:${resolved.emergencyNumber}`}
@@ -144,7 +146,7 @@ export function CrisisSupport({ compact = false, className = '', country: contro
               <Phone className="h-4 w-4" aria-hidden />
               {t('crisisSupport.callNumber', { number: resolved.emergencyNumber, label: t('crisisSupport.emergencyLabel', resolved.emergencyLabel) })}
             </a>
-          </div>
+          </div>}
 
           {resolved.lines.map((line) => (
             <div key={line.name} className="rounded-lg border border-border p-3">

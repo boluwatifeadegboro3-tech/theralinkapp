@@ -1811,8 +1811,8 @@
     "reflectionDefaultTitle": "Riflessione",
     "nothingWrittenReflection": "Non è stato scritto nulla in questa riflessione.",
     "conversationAriaLabel": "Conversazione del check-in",
-    "moodSummary": "L'umore era {{word}} ({{score}}/10)",
-    "stressSummary": "Lo stress era {{word}} ({{score}}/10)",
+    "moodSummary": "L'umore era {{word}}",
+    "stressSummary": "Lo stress era {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "È emerso anche",
     "noticedInBody": "Notato nel corpo"

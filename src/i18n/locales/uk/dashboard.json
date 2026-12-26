@@ -1825,8 +1825,8 @@
     "reflectionDefaultTitle": "Рефлексія",
     "nothingWrittenReflection": "У цій рефлексії нічого не написано.",
     "conversationAriaLabel": "Розмова чек-іну",
-    "moodSummary": "Настрій був {{word}} ({{score}}/10)",
-    "stressSummary": "Стрес відчувався як {{word}} ({{score}}/10)",
+    "moodSummary": "Настрій був {{word}}",
+    "stressSummary": "Стрес відчувався як {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Також помітили",
     "noticedInBody": "Відчуто в тілі"

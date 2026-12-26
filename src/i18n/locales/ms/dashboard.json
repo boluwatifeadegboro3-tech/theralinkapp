@@ -118,8 +118,8 @@
     "momentYouChose": "Detik yang anda pilih untuk disimpan",
     "reflectionDefaultTitle": "Renungan",
     "nothingWrittenReflection": "Tiada apa-apa ditulis pada renungan ini.",
-    "moodSummary": "Mood adalah {{word}} ({{score}}/10)",
-    "stressSummary": "Tekanan terasa {{word}} ({{score}}/10)",
+    "moodSummary": "Mood adalah {{word}}",
+    "stressSummary": "Tekanan terasa {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Turut timbul",
     "noticedInBody": "Disedari dalam badan"

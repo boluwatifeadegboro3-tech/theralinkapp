@@ -118,8 +118,8 @@
     "momentYouChose": "మీరు ఉంచుకోవడానికి ఎంచుకున్న ఒక క్షణం",
     "reflectionDefaultTitle": "ఆలోచన",
     "nothingWrittenReflection": "ఈ ఆలోచనలో ఏదీ రాయబడలేదు.",
-    "moodSummary": "మూడ్ {{word}}గా ఉంది ({{score}}/10)",
-    "stressSummary": "ఒత్తిడి {{word}}గా అనిపించింది ({{score}}/10)",
+    "moodSummary": "మూడ్ {{word}}గా ఉంది",
+    "stressSummary": "ఒత్తిడి {{word}}గా అనిపించింది",
     "summarySeparator": "; ",
     "alsoCameUp": "ఇంకా వచ్చినవి",
     "noticedInBody": "శరీరంలో గమనించినవి"

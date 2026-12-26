@@ -156,14 +156,10 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
           />
           {picked && (
             <section aria-labelledby="picked-practice" className="overflow-hidden rounded-[24px] border border-card-border bg-card">
-              <div className="px-5 pb-2 pt-5">
+              <div className="px-5 pb-4 pt-5">
                 <h3 id="picked-practice" className="font-display text-[21px] leading-tight text-foreground">{say(picked.label)}</h3>
                 <p className="mt-1 text-[14px] leading-snug text-muted-foreground">{t('skillsPanel.groupLead', 'Short practices to repeat. They get easier each time.')}</p>
               </div>
-              <p className="mx-5 my-3 rounded-[14px] bg-sage-pale/70 px-4 py-3 text-[13.5px] leading-relaxed text-forest">
-                <span className="mb-0.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{t('skillsPanel.howToUse', 'How to use')}</span>
-                {t('skillsPanel.howToUseBody', 'Pick one and do it once a day for a week. After five times it usually starts to feel natural.')}
-              </p>
               <ul>
                 {list.map((skill) => (
                   <li key={skill.id} className="border-t border-border/50">

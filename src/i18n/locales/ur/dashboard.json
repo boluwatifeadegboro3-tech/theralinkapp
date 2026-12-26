@@ -118,8 +118,8 @@
     "momentYouChose": "ایک لمحہ جو آپ نے رکھنے کا انتخاب کیا",
     "reflectionDefaultTitle": "عکاسی",
     "nothingWrittenReflection": "اس عکاسی میں کچھ نہیں لکھا گیا۔",
-    "moodSummary": "موڈ {{word}} تھا ({{score}}/10)",
-    "stressSummary": "تناؤ {{word}} محسوس ہوا ({{score}}/10)",
+    "moodSummary": "موڈ {{word}} تھا",
+    "stressSummary": "تناؤ {{word}} محسوس ہوا",
     "summarySeparator": "؛ ",
     "alsoCameUp": "یہ بھی سامنے آیا",
     "noticedInBody": "جسم میں محسوس ہوا"

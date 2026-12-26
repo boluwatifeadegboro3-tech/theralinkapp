@@ -1812,8 +1812,8 @@
     "reflectionDefaultTitle": "Reflexion",
     "nothingWrittenReflection": "In dieser Reflexion wurde nichts geschrieben.",
     "conversationAriaLabel": "Check-in-Gespräch",
-    "moodSummary": "Die Stimmung war {{word}} ({{score}}/10)",
-    "stressSummary": "Der Stress fühlte sich {{word}} an ({{score}}/10)",
+    "moodSummary": "Die Stimmung war {{word}}",
+    "stressSummary": "Der Stress fühlte sich {{word}} an",
     "summarySeparator": "; ",
     "alsoCameUp": "Außerdem kam auf",
     "noticedInBody": "Im Körper bemerkt"

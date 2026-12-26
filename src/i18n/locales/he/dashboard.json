@@ -118,8 +118,8 @@
     "momentYouChose": "רגע שבחרתם לשמור",
     "reflectionDefaultTitle": "התבוננות",
     "nothingWrittenReflection": "לא נכתב דבר בהתבוננות הזו.",
-    "moodSummary": "מצב הרוח היה {{word}} ({{score}}/10)",
-    "stressSummary": "הלחץ הורגש {{word}} ({{score}}/10)",
+    "moodSummary": "מצב הרוח היה {{word}}",
+    "stressSummary": "הלחץ הורגש {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "עלה גם",
     "noticedInBody": "הורגש בגוף"

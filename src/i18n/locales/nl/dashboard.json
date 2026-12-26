@@ -1811,8 +1811,8 @@
     "reflectionDefaultTitle": "Reflectie",
     "nothingWrittenReflection": "Er is niets geschreven bij deze reflectie.",
     "conversationAriaLabel": "Check-in gesprek",
-    "moodSummary": "Stemming was {{word}} ({{score}}/10)",
-    "stressSummary": "Stress voelde {{word}} ({{score}}/10)",
+    "moodSummary": "Stemming was {{word}}",
+    "stressSummary": "Stress voelde {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Ook naar voren gekomen",
     "noticedInBody": "Gemerkt in het lichaam"

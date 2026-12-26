@@ -118,8 +118,8 @@
     "momentYouChose": "您選擇保留的一個瞬間",
     "reflectionDefaultTitle": "反思",
     "nothingWrittenReflection": "這條反思中沒有寫入任何內容。",
-    "moodSummary": "心情{{word}}（{{score}}/10）",
-    "stressSummary": "壓力感覺{{word}}（{{score}}/10）",
+    "moodSummary": "心情{{word}}",
+    "stressSummary": "壓力感覺{{word}}",
     "summarySeparator": "；",
     "alsoCameUp": "同時出現的",
     "noticedInBody": "身體上感受到的"

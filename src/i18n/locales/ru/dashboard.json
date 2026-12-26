@@ -1827,8 +1827,8 @@
     "reflectionDefaultTitle": "Размышление",
     "nothingWrittenReflection": "В этом размышлении ничего не написано.",
     "conversationAriaLabel": "Беседа в рамках отметки",
-    "moodSummary": "Настроение было {{word}} ({{score}}/10)",
-    "stressSummary": "Стресс ощущался как {{word}} ({{score}}/10)",
+    "moodSummary": "Настроение было {{word}}",
+    "stressSummary": "Стресс ощущался как {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Также отметили",
     "noticedInBody": "Замечено в теле"

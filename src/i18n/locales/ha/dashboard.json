@@ -118,8 +118,8 @@
     "momentYouChose": "Lokaci da ka zaɓa riƙewa",
     "reflectionDefaultTitle": "Tunani",
     "nothingWrittenReflection": "Babu abin da aka rubuta a wannan tunani.",
-    "moodSummary": "Yanayin rai ya kasance {{word}} ({{score}}/10)",
-    "stressSummary": "Matsin lamba ya ji {{word}} ({{score}}/10)",
+    "moodSummary": "Yanayin rai ya kasance {{word}}",
+    "stressSummary": "Matsin lamba ya ji {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Haka kuma ya zo",
     "noticedInBody": "An lura dashi a jiki"

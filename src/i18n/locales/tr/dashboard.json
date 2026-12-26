@@ -1811,8 +1811,8 @@
     "stressNoticeable": "belirgin",
     "notDifferentOutcome": "fark etmedi",
     "conversationAriaLabel": "Check-in sohbeti",
-    "moodSummary": "Ruh hali {{word}} ({{score}}/10)",
-    "stressSummary": "Stres {{word}} hissedildi ({{score}}/10)",
+    "moodSummary": "Ruh hali {{word}}",
+    "stressSummary": "Stres {{word}} hissedildi",
     "summarySeparator": "; ",
     "alsoCameUp": "Ayrıca ortaya çıkanlar",
     "noticedInBody": "Vücutta fark edilenler"

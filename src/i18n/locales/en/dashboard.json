@@ -118,9 +118,9 @@
     "momentYouChose": "A moment you chose to keep",
     "reflectionDefaultTitle": "Reflection",
     "nothingWrittenReflection": "Nothing was written on this reflection.",
-    "moodSummary": "Mood was {{word}} ({{score}}/10)",
-    "stressSummary": "Stress felt {{word}} ({{score}}/10)",
-    "summarySeparator": "; ",
+    "moodSummary": "Mood was {{word}}",
+    "stressSummary": "Stress felt {{word}}",
+    "summarySeparator": ". ",
     "alsoCameUp": "Also came up",
     "noticedInBody": "Noticed in the body"
   },

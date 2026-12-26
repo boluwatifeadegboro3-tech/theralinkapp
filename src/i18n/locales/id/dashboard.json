@@ -64,8 +64,8 @@
     "reflectionDefaultTitle": "Refleksi",
     "nothingWrittenReflection": "Tidak ada yang ditulis pada refleksi ini.",
     "conversationAriaLabel": "Percakapan check-in",
-    "moodSummary": "Suasana hati terasa {{word}} ({{score}}/10)",
-    "stressSummary": "Stres terasa {{word}} ({{score}}/10)",
+    "moodSummary": "Suasana hati terasa {{word}}",
+    "stressSummary": "Stres terasa {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Juga muncul",
     "noticedInBody": "Terasa di tubuh"

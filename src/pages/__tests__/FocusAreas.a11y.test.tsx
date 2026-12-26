@@ -27,6 +27,10 @@ describe('Focus areas choices', () => {
     fireEvent.click(first!);
     expect(first).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getAllByText('1 chosen').length).toBeGreaterThan(0);
+    const rows = () => container.querySelectorAll('ul > li').length;
+    expect(rows()).toBe(6);
+    fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
+    expect(rows()).toBeGreaterThan(7);
     fireEvent.click(screen.getByRole('button', { name: 'Relationships' }));
     expect(screen.getByRole('heading', { level: 2, name: /relationships/i })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
