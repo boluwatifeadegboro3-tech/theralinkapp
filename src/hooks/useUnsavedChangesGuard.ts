@@ -11,12 +11,17 @@ export interface UnsavedChangesGuard {
  * Stops in-app navigation (links, Back, browser Back) and tab closes while a
  * form holds typed work that has not been saved. Pair with
  * <UnsavedChangesDialog guard={...} /> so the person can keep editing or
- * discard. Changes to the query string on the same screen never block.
+ * discard. Changes to the query string on the same screen never block unless
+ * `includeQuery` is set.
  *
  * `dirty` may be a function checked at the moment someone tries to leave,
  * for screens that track typing without React state.
  */
-export function useUnsavedChangesGuard(dirty: boolean | (() => boolean)): UnsavedChangesGuard {
+export function useUnsavedChangesGuard(
+  dirty: boolean | (() => boolean),
+  /** For screens whose sub-screens live in the query string: moving between them also asks. */
+  { includeQuery = false }: { includeQuery?: boolean } = {},
+): UnsavedChangesGuard {
   const dirtyRef = useRef(dirty);
   const allowRef = useRef(false);
   const isDirty = useCallback(() => {
@@ -29,9 +34,11 @@ export function useUnsavedChangesGuard(dirty: boolean | (() => boolean)): Unsave
   }, [dirty]);
 
   const shouldBlock = useCallback(
-    ({ currentLocation, nextLocation }: { currentLocation: { pathname: string }; nextLocation: { pathname: string } }) =>
-      !allowRef.current && currentLocation.pathname !== nextLocation.pathname && isDirty(),
-    [isDirty],
+    ({ currentLocation, nextLocation }: { currentLocation: { pathname: string; search: string }; nextLocation: { pathname: string; search: string } }) =>
+      !allowRef.current
+      && (currentLocation.pathname !== nextLocation.pathname || (includeQuery && currentLocation.search !== nextLocation.search))
+      && isDirty(),
+    [isDirty, includeQuery],
   );
   const blocker = useBlocker(shouldBlock);
 

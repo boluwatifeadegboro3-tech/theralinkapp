@@ -1,9 +1,8 @@
-import { BrandLoader } from '@/components/BrandLoader';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Globe, ChevronRight } from 'lucide-react';
-import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
+import { ArrowLeft, BadgeCheck, ChevronDown } from 'lucide-react';
+import { BrandLoader } from '@/components/BrandLoader';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -12,84 +11,54 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Badge } from '@/components/ui/badge';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
-import { formatSessionFee } from '@/lib/sessionFee';
-import { SessionFeeRow } from './SessionFeeRow';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
-import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
-import { LgbtqAffirmingBadge } from './LgbtqAffirmingBadge';
-import type { Client } from './types';
-import type { TherapistView } from './TherapistSidebar';
-import { announceTherapistSetupSaved } from '@/lib/tourEvents';
+import { useSmartBack } from '@/hooks/useSmartBack';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
+import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { formatSessionFee } from '@/lib/sessionFee';
+import { format } from '@/lib/dateFormat';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
+import { announceTherapistSetupSaved } from '@/lib/tourEvents';
+import { cn } from '@/lib/utils';
 import { useSay } from '@/i18n/plain';
+import { SessionFeeRow } from './SessionFeeRow';
+import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
+import type { Client } from './types';
+import type { TherapistView } from './TherapistSidebar';
+import {
+  SECTION_KEYS, changedPayload, hoursSummary, isTakingClients, toEditable, toList,
+  type HoursSlot, type ProfileRow, type SectionKey,
+} from './profile/profileFields';
 
-const CLIENT_TYPES: { value: string; labelKey: string }[] = [
-  { value: 'Adults', labelKey: 'therapistProfileView.clientTypes.adults' },
-  { value: 'Teenagers', labelKey: 'therapistProfileView.clientTypes.teenagers' },
-  { value: 'Children', labelKey: 'therapistProfileView.clientTypes.children' },
-  { value: 'Couples', labelKey: 'therapistProfileView.clientTypes.couples' },
-  { value: 'Families', labelKey: 'therapistProfileView.clientTypes.families' },
-  { value: 'Students', labelKey: 'therapistProfileView.clientTypes.students' },
-  { value: 'Professionals', labelKey: 'therapistProfileView.clientTypes.professionals' },
-  { value: 'Older adults', labelKey: 'therapistProfileView.clientTypes.olderAdults' },
+const CLIENT_TYPES = [
+  ['Adults', 'adults'], ['Teenagers', 'teenagers'], ['Children', 'children'], ['Couples', 'couples'],
+  ['Families', 'families'], ['Students', 'students'], ['Professionals', 'professionals'], ['Older adults', 'olderAdults'],
 ];
-const STYLE_DESCRIPTORS: { value: string; labelKey: string }[] = [
-  { value: 'Collaborative', labelKey: 'therapistProfileView.styleDescriptors.collaborative' },
-  { value: 'Compassionate', labelKey: 'therapistProfileView.styleDescriptors.compassionate' },
-  { value: 'Practical', labelKey: 'therapistProfileView.styleDescriptors.practical' },
-  { value: 'Reflective', labelKey: 'therapistProfileView.styleDescriptors.reflective' },
-  { value: 'Structured', labelKey: 'therapistProfileView.styleDescriptors.structured' },
-  { value: 'Warm', labelKey: 'therapistProfileView.styleDescriptors.warm' },
-  { value: 'Direct', labelKey: 'therapistProfileView.styleDescriptors.direct' },
-  { value: 'Playful', labelKey: 'therapistProfileView.styleDescriptors.playful' },
+const STYLES = [
+  ['Collaborative', 'collaborative'], ['Compassionate', 'compassionate'], ['Practical', 'practical'], ['Reflective', 'reflective'],
+  ['Structured', 'structured'], ['Warm', 'warm'], ['Direct', 'direct'], ['Playful', 'playful'],
 ];
-const SESSION_FORMATS: { value: string; labelKey: string }[] = [
-  { value: 'Online', labelKey: 'therapistProfileView.sessionFormatOptions.online' },
-  { value: 'In person', labelKey: 'therapistProfileView.sessionFormatOptions.inPerson' },
-  { value: 'Hybrid', labelKey: 'therapistProfileView.sessionFormatOptions.hybrid' },
-];
+const FORMATS = [['Online', 'online'], ['In person', 'inPerson'], ['Hybrid', 'hybrid']];
 
-type ProfileRow = Record<string, any>;
-
-function Section({ value, title, summary, missing, danger, missingLabel, children }: {
-  value: string; title: string; summary?: string; missing?: boolean; danger?: boolean; missingLabel?: string; children: ReactNode;
-}) {
+/** Less used questions stay folded so each page opens short. */
+function MoreFields({ children }: { children: ReactNode }) {
+  const say = useSay();
   return (
-    <AccordionItem value={value} id={`profile-section-${value}`} className="border-b border-border/60 px-4 last:border-b-0 scroll-mt-20">
-      <AccordionTrigger className="py-4 hover:no-underline">
-        <div className="flex min-w-0 items-start gap-3 text-left">
-          <div className="min-w-0">
-            <div className={`flex items-center gap-2 text-[15px] font-semibold ${danger ? 'text-destructive' : 'text-foreground'}`}>
-              {title}
-              {missing && <span className="h-2 w-2 shrink-0 rounded-full bg-rust" role="img" aria-label={missingLabel} />}
-            </div>
-            {summary && <div className="mt-0.5 truncate text-[13px] text-muted-foreground">{summary}</div>}
-          </div>
-        </div>
-      </AccordionTrigger>
-      <AccordionContent className="pb-5 space-y-4">{children}</AccordionContent>
-    </AccordionItem>
-  );
-}
-
-function Group({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="space-y-2.5">
-      <h3 className="px-1 font-display text-[22px] leading-tight text-foreground">{title}</h3>
-      <div className="overflow-hidden rounded-2xl border border-border/70 bg-card">{children}</div>
-    </section>
+    <details className="group rounded-3xl border border-border/70 bg-card">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+        {say('More details')}
+        <ChevronDown aria-hidden="true" className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="space-y-6 px-5 pb-6 pt-2">{children}</div>
+    </details>
   );
 }
 
 /**
- * TherapistProfileView — edit-and-save surface for the therapist's own
- * marketing profile. Credential verification lives in the Admin console;
- * this page is for editing what the therapist entered during signup and
- * onboarding, plus a delete-account section at the bottom.
+ * The therapist's own profile: one card that reads the way clients will read
+ * it, with one page per part to change it. What is missing says so in its row.
  */
 export function TherapistProfileView({
   activeClients = [],
@@ -100,671 +69,383 @@ export function TherapistProfileView({
   const { t } = useTranslation('therapist');
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
+  const { goBack } = useSmartBack('/therapist?view=profile');
   const [loading, setLoading] = useState(true);
   const { failed: loadFailed, setFailed: setLoadFailed, attempt, retry } = useLoadAttempt();
-  const [saving, setSaving] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [saved, setSaved] = useState<ProfileRow>({});
   const [profile, setProfile] = useState<ProfileRow>({});
-  const [openSection, setOpenSection] = useState<string | undefined>(initialSection);
-
-  // A caller elsewhere in the console (e.g. "Manage availability" on the
-  // Sessions or Settings view) wants this page to open directly on a given
-  // section instead of landing at the top and leaving the therapist to
-  // hunt for it. Re-fires on every change, not just mount, since this
-  // component stays mounted across repeat navigations to the same view.
-  useEffect(() => {
-    if (!initialSection) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- opening a deep-linked section, paired with the imperative scrollIntoView() below; not computable during render
-    setOpenSection(initialSection);
-    // Scroll once now and again after the profile has loaded and the section
-    // has opened, so the page lands on the section rather than above it.
-    const scroll = () => document.getElementById(`profile-section-${initialSection}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    scroll();
-    const timer = window.setTimeout(scroll, 600);
-    return () => window.clearTimeout(timer);
-  }, [initialSection]);
+  const [slots, setSlots] = useState<HoursSlot[] | null>(null);
+  const savedFee = useSavedSessionFee(user?.id);
+  const section = SECTION_KEYS.find((k) => k === initialSection);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (!user) return;
-    (async () => {
+    void (async () => {
       const { data, error } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
       if (error) { setLoadFailed(true); setLoading(false); return; }
-      // Default accepting-new-clients ON if it was never set (matches new DB default).
-      const p: ProfileRow = (data as any) || {};
-      if (p.therapist_available === null || p.therapist_available === undefined) {
-        p.therapist_available = true;
-      }
-      // welcome_message, treatment_philosophy, and cultural_expertise are
-      // admin-approval-gated: show the therapist's own latest submitted
-      // draft (the _pending twin) if one is awaiting review, else the live
-      // value. Saving always writes back to the _pending column, never live.
-      if (p.welcome_message_pending !== null && p.welcome_message_pending !== undefined) p.welcome_message = p.welcome_message_pending;
-      if (p.treatment_philosophy_pending !== null && p.treatment_philosophy_pending !== undefined) p.treatment_philosophy = p.treatment_philosophy_pending;
-      if (p.cultural_expertise_pending !== null && p.cultural_expertise_pending !== undefined) p.cultural_expertise = p.cultural_expertise_pending;
+      const p = toEditable((data as ProfileRow) || {});
+      setSaved(p);
       setProfile(p);
       setLoading(false);
     })();
   }, [user, attempt, setLoadFailed]);
 
-  const set = (k: string, v: any) => setProfile((p) => ({ ...p, [k]: v }));
+  // Read again on every return to the card, because the hours page saves itself.
+  useEffect(() => {
+    if (!user || section) return;
+    let active = true;
+    void (async () => {
+      const { data, error } = await supabase.from('therapist_availability_slots')
+        .select('day_of_week, start_time, end_time').eq('therapist_id', user.id).eq('is_active', true);
+      if (active) setSlots(error ? null : ((data as HoursSlot[]) ?? []));
+    })();
+    return () => { active = false; };
+  }, [user, section]);
 
-  const toggleInArr = (k: string, v: string) => {
-    setProfile((p) => {
-      const cur: string[] = Array.isArray(p[k]) ? p[k] : [];
-      const next = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v];
-      return { ...p, [k]: next };
-    });
-  };
+  const payload = section ? changedPayload(section, profile, saved) : {};
+  const dirty = Object.keys(payload).length > 0;
+  const guard = useUnsavedChangesGuard(dirty, { includeQuery: true });
 
-  const toArr = (v: unknown): string[] => {
-    if (Array.isArray(v)) return v.map((x) => String(x).trim()).filter(Boolean);
-    if (typeof v === 'string') return v.split(/[\n;]+/).map((s) => s.trim()).filter(Boolean);
-    return [];
-  };
+  // Opening or leaving a part starts from the top, with what is really saved.
+  const [shownSection, setShownSection] = useState(section);
+  if (shownSection !== section) {
+    setShownSection(section);
+    setProfile(saved);
+  }
+  useEffect(() => {
+    if (!section || loading) return;
+    headingRef.current?.closest('main')?.scrollTo?.({ top: 0 });
+    window.scrollTo?.({ top: 0 });
+    headingRef.current?.focus({ preventScroll: true });
+  }, [section, loading]);
 
-  const savedFee = useSavedSessionFee(user?.id);
+  const set = (k: string, v: unknown) => setProfile((p) => ({ ...p, [k]: v }));
+  const toggle = (k: string, v: string) => setProfile((p) => {
+    const cur = toList(p[k]);
+    return { ...p, [k]: cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v] };
+  });
 
-  const saveSection = async (sectionKey: string, payload: Record<string, any>) => {
+  const save = async () => {
     if (!user) return;
-    setSaving(sectionKey);
+    if (!dirty) { goBack(); return; }
+    setSaving(true);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the payload is built field by field
     const { error } = await supabase.from('profiles').update(payload as any).eq('id', user.id);
-    setSaving(null);
+    setSaving(false);
     if (error) {
-      toast({ title: t('therapistProfileView.saveFailedTitle'), description: error.message, variant: 'destructive' });
-    } else {
-      toast({
-        title: t('therapistProfileView.savedTitle'),
-        description: t('therapistProfileView.sectionSavedDesc', { label: t(`therapistProfileView.sections.${sectionKey}.title`) }),
-      });
-      // The dashboard greeting and other shared UI read profile from the
-      // auth context, not this component's own local copy — without this,
-      // a saved change (e.g. professional title) only shows up after a
-      // full reload.
-      void refreshProfile();
-      // Lets a paused app tour (the "set up how you'll work with Theralink"
-      // step) resume automatically instead of staying dismissed.
-      announceTherapistSetupSaved();
+      toast({ title: t('therapistProfileView.saveFailedTitle'), description: say('Nothing changed. Please try again.'), variant: 'destructive' });
+      return;
     }
+    setSaved({ ...profile, ...payload });
+    toast({ title: t('therapistProfileView.savedTitle') });
+    // Greetings and other shared screens read the profile from the auth context.
+    void refreshProfile();
+    // Lets a paused tour carry on.
+    announceTherapistSetupSaved();
+    guard.allowNavigation();
+    goBack();
   };
 
-  const saveIdentity = () =>
-    saveSection('identity', {
-      nickname: profile.nickname ?? null,
-      // Every dashboard and client screen shows public_display_name first,
-      // so a name change has to land there too or it never appears.
-      ...(profile.nickname?.trim() ? { public_display_name: profile.nickname.trim() } : {}),
-      professional_title: profile.professional_title?.trim() || null,
-      pronouns: profile.pronouns ?? null,
-      public_pronouns: profile.public_pronouns?.trim() || null,
-      therapist_bio: profile.therapist_bio ?? null,
-      short_bio: profile.short_bio?.trim() || null,
-      first_session_expectations: profile.first_session_expectations?.trim() || null,
-      banner_url: profile.banner_url ?? null,
-      website_url: profile.website_url?.trim() || null,
-      intro_video_url: profile.intro_video_url ?? null,
-      // welcome_message and treatment_philosophy are admin-approval-gated:
-      // write only to the _pending twin, never the live column, so a draft
-      // never reaches the public profile before an admin approves it.
-      welcome_message_pending: profile.welcome_message?.trim() || null,
-      treatment_philosophy_pending: profile.treatment_philosophy?.trim() || null,
-    });
+  const setTaking = async (on: boolean) => {
+    if (!user) return;
+    const before = saved;
+    const next = { therapist_available: on, public_accepting_clients: on };
+    setSaved((p) => ({ ...p, ...next }));
+    const { error } = await supabase.from('profiles').update(next).eq('id', user.id);
+    if (error) { setSaved(before); notifyChangeFailed(); }
+  };
 
-  const saveClinical = () =>
-    saveSection('clinical', {
-      therapist_specialties: toArr(profile.therapist_specialties),
-      therapy_types: toArr(profile.therapy_types),
-      therapist_modalities: toArr(profile.therapist_modalities),
-      therapist_how_i_work: profile.therapist_how_i_work?.trim() || null,
-      sliding_scale: !!profile.sliding_scale,
-      lgbtq_affirming: !!profile.lgbtq_affirming,
-      faith_based: !!profile.faith_based,
-      accessibility_notes: profile.accessibility_notes ?? null,
-      years_licensed: profile.years_licensed ?? null,
-    });
-
-  const saveFees = () =>
-    saveSection('fees', {
-      therapist_fees_note: profile.therapist_fees_note?.trim() || null,
-      sliding_scale_note: profile.sliding_scale_note?.trim() || null,
-      therapist_available: !!profile.therapist_available,
-      session_length_minutes: profile.session_length_minutes ?? null,
-      timezone: profile.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || null,
-      response_time_hours: profile.response_time_hours ?? null,
-      session_formats: Array.isArray(profile.session_formats) ? profile.session_formats : [],
-    });
-
-  const saveCredentials = () =>
-    saveSection('credentials', {
-      education_details: profile.education_details?.trim() || null,
-      professional_memberships: toArr(profile.professional_memberships),
-      additional_certifications: profile.additional_certifications?.trim() || null,
-      awards: profile.awards?.trim() || null,
-      publications: profile.publications?.trim() || null,
-      practice_website: profile.practice_website?.trim() || null,
-      insurance_accepted: toArr(profile.insurance_accepted),
-      cancellation_policy: profile.cancellation_policy?.trim() || null,
-      free_consultation: !!profile.free_consultation,
-      evening_weekend_availability: !!profile.evening_weekend_availability,
-      social_links: (profile.social_links && (profile.social_links.linkedin || profile.social_links.instagram || profile.social_links.twitter))
-        ? profile.social_links
-        : null,
-    });
-
-  const saveFit = () =>
-    saveSection('fit', {
-      public_client_types: Array.isArray(profile.public_client_types) ? profile.public_client_types : [],
-      public_style_descriptors: Array.isArray(profile.public_style_descriptors) ? profile.public_style_descriptors : [],
-      public_what_to_expect: profile.public_what_to_expect ?? null,
-      public_good_fit_if: toArr(profile.public_good_fit_if),
-      public_qualifications: toArr(profile.public_qualifications),
-      public_years_experience: profile.public_years_experience ?? null,
-      public_city: profile.public_city ?? null,
-      public_country: profile.public_country ?? null,
-      accepted_client_countries: toArr(profile.accepted_client_countries),
-      client_location_note: profile.client_location_note?.trim() || null,
-      who_i_work_with: profile.who_i_work_with?.trim() || null,
-      min_client_age: profile.min_client_age ?? null,
-      max_client_age: profile.max_client_age ?? null,
-      // Admin-approval-gated: write only to the _pending twin, never live.
-      cultural_expertise_pending: toArr(profile.cultural_expertise),
-    });
-
+  const pickPhoto = async (file: File | undefined) => {
+    if (!file || !user) return;
+    setUploading(true);
+    const path = `${user.id}/photo-${Date.now()}.${file.name.split('.').pop() || 'jpg'}`;
+    const { error } = await supabase.storage.from('therapist-public-photos').upload(path, file, { upsert: true });
+    setUploading(false);
+    if (error) {
+      toast({ title: t('therapistProfileView.saveFailedTitle'), description: say('Nothing changed. Please try again.'), variant: 'destructive' });
+      return;
+    }
+    set('photo', supabase.storage.from('therapist-public-photos').getPublicUrl(path).data.publicUrl);
+  };
 
   if (loadFailed) return <LoadFailed onRetry={() => { setLoading(true); retry(); }} className="m-4" />;
-  if (loading) return <div className="p-8 flex justify-center"><BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
+  if (loading) return <div className="flex justify-center p-8"><BrandLoader className="h-5 w-5 text-muted-foreground" /></div>;
 
-  const listText = (v: unknown, n = 3) => toArr(v).slice(0, n).join(', ');
-  const displayName = (profile.nickname || profile.full_name || '').trim() || t('therapistProfileView.title');
-  const initial = displayName.charAt(0).toUpperCase();
-  const years = profile.public_years_experience ?? profile.years_licensed;
-  const headerLine = [profile.professional_title, years ? t('therapistProfileView.yearsShort', '{{count}} years', { count: Number(years) }) : null].filter(Boolean).join(' · ');
-  const formats: string[] = Array.isArray(profile.session_formats) ? profile.session_formats : [];
-  const summaries = {
-    identity: [displayName, profile.professional_title].filter(Boolean).join(' · '),
-    clinical: [listText(profile.therapist_modalities, 2), listText(profile.therapist_specialties, 2)].filter(Boolean).join(' · '),
-    fit: listText(profile.public_client_types) || listText(profile.public_style_descriptors),
-    credentials: (profile.education_details || '').split('\n')[0] || listText(profile.professional_memberships, 2),
-    fees: [savedFee.fee ? formatSessionFee(savedFee.fee) : '', formats.join(', ')].filter(Boolean).join(' · '),
+  const label = (key: string) => t(`therapistProfileView.fields.${key}`);
+  const name = (saved.nickname || saved.full_name || '').trim() || t('therapistProfileView.title');
+  const titles: Record<SectionKey, string> = {
+    identity: say('About you'),
+    clinical: label('howIWork'),
+    fit: t('profilePage.areasICanHelpWith'),
+    fees: say('Session fee'),
+    availability: say('Hours'),
+    credentials: say('Training and registration'),
   };
-  // Free sessions are allowed, but most therapists want a fee; a failed read never counts as missing.
-  const feeMissing = !savedFee.loading && !savedFee.failed && !savedFee.fee;
-  const missing = {
-    identity: !profile.short_bio && !profile.therapist_bio,
-    clinical: !summaries.clinical,
-    fit: !summaries.fit,
-    credentials: !summaries.credentials,
-    fees: feeMissing || formats.length === 0,
+
+  /* ---- fields ---- */
+  const hint = (id: string, words?: string) => words && <p id={`${id}-hint`} className="text-[13px] leading-5 text-muted-foreground">{words}</p>;
+  const field = (k: string, words: string, opts: { rows?: number; number?: boolean; placeholder?: string; help?: string; max?: number } = {}) => {
+    const id = `profile-${k}`;
+    const v = profile[k];
+    const props = {
+      id, placeholder: opts.placeholder, maxLength: opts.max, 'aria-describedby': opts.help ? `${id}-hint` : undefined,
+      value: Array.isArray(v) ? v.join('\n') : v ?? '',
+    };
+    return (
+      <div className="space-y-2">
+        <Label htmlFor={id} className="text-[14px] font-semibold">{words}</Label>
+        {opts.rows
+          ? <Textarea {...props} rows={opts.rows} onChange={(e) => set(k, e.target.value)} className="rounded-2xl text-[16px] leading-6" />
+          : <Input {...props} type={opts.number ? 'number' : 'text'} className="h-12 rounded-2xl text-[16px]"
+              onChange={(e) => set(k, opts.number ? parseInt(e.target.value) || null : e.target.value)} />}
+        {hint(id, opts.help)}
+      </div>
+    );
   };
-  const checks: { done: boolean; label: string }[] = [
-    { done: !!profile.avatar_url, label: t('therapistProfileView.need.photo', 'a photo') },
-    { done: !missing.identity, label: t('therapistProfileView.need.bio', 'a short bio') },
-    { done: !missing.clinical, label: t('therapistProfileView.need.clinical', 'how you work') },
-    { done: !missing.fit, label: t('therapistProfileView.need.fit', 'who you work with') },
-    { done: !feeMissing, label: t('therapistProfileView.need.fees', 'your fees') },
-    { done: formats.length > 0, label: t('therapistProfileView.need.formats', 'your session formats') },
-    { done: !missing.credentials, label: t('therapistProfileView.need.credentials', 'your training') },
+  const toggleRow = (k: string, words: string, help?: string) => (
+    <div className="flex min-h-12 items-center justify-between gap-4">
+      <div className="space-y-1">
+        <Label htmlFor={`profile-${k}`} className="text-[15px] font-semibold">{words}</Label>
+        {hint(`profile-${k}`, help)}
+      </div>
+      <Switch id={`profile-${k}`} checked={!!profile[k]} onCheckedChange={(v) => set(k, v)} />
+    </div>
+  );
+  const chips = (k: string, words: string, options: string[][], group: string) => (
+    <fieldset className="space-y-3">
+      <legend className="text-[14px] font-semibold text-foreground">{words}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map(([value, key]) => {
+          const on = toList(profile[k]).includes(value);
+          return (
+            <button key={value} type="button" aria-pressed={on} onClick={() => toggle(k, value)}
+              className={cn('min-h-11 rounded-full border px-4 text-[14px] transition-colors', on ? 'border-forest bg-forest text-forest-foreground' : 'border-border bg-card text-foreground hover:bg-muted')}>
+              {t(`therapistProfileView.${group}.${key}`)}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+  const avatar = (url: string | null, size: string) => (
+    <span aria-hidden="true" className={cn('flex items-center justify-center overflow-hidden rounded-full bg-sage-pale font-display text-forest', size)}>
+      {url ? <img src={url} alt="" className="h-full w-full object-cover" /> : name.split(/\s+/).slice(0, 2).map((w: string) => w[0]?.toUpperCase()).join('')}
+    </span>
+  );
+  const checkedNote = label('pendingApprovalNote');
+
+  const bodies: Record<SectionKey, ReactNode> = {
+    identity: (
+      <>
+        <div className="flex items-center gap-5">
+          {avatar(profile.photo, 'h-20 w-20 shrink-0 text-[26px]')}
+          <label className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-border bg-card px-5 text-[14px] font-semibold text-forest focus-within:ring-2 focus-within:ring-ring hover:bg-muted">
+            {uploading ? t('therapistProfileView.saving') : say('Choose a photo')}
+            <input type="file" accept="image/*" className="sr-only" disabled={uploading} onChange={(e) => void pickPhoto(e.target.files?.[0])} />
+          </label>
+        </div>
+        {field('nickname', label('displayName'))}
+        {field('professional_title', label('professionalTitle'), { placeholder: label('professionalTitlePlaceholder') })}
+        {field('short_bio', label('shortBio'), { rows: 2, help: say('The first thing people read. One or two sentences.') })}
+        {field('therapist_bio', label('bio'), { rows: 6, max: saved.public_bio ? 280 : undefined })}
+        <MoreFields>
+          {field('public_pronouns', label('pronouns'), { placeholder: label('pronounsPlaceholder') })}
+          {field('public_city', label('city'), { placeholder: label('cityPlaceholder') })}
+          {field('public_country', label('country'), { placeholder: label('countryPlaceholder') })}
+          {field('intro_video_url', label('introVideoUrl'), { placeholder: 'https://' })}
+          {field('website_url', label('websiteUrl'), { placeholder: 'https://' })}
+          {field('profile_banner_url', label('bannerUrl'), { placeholder: 'https://', help: checkedNote })}
+        </MoreFields>
+      </>
+    ),
+    clinical: (
+      <>
+        {field('therapist_how_i_work', label('howIWork'), { rows: 5, placeholder: label('howIWorkPlaceholder') })}
+        {field('therapist_modalities', label('modalities'), { rows: 3, placeholder: 'CBT\nDBT\nEMDR' })}
+        {chips('public_style_descriptors', label('therapeuticStyle'), STYLES, 'styleDescriptors')}
+        {field('first_session_expectations', label('firstSessionExpectations'), { rows: 3, placeholder: label('firstSessionExpectationsPlaceholder') })}
+        <MoreFields>
+          {field('welcome_message', label('welcomeMessage'), { rows: 3, placeholder: label('welcomeMessagePlaceholder'), help: checkedNote })}
+          {field('treatment_philosophy', label('treatmentPhilosophy'), { rows: 3, placeholder: label('treatmentPhilosophyPlaceholder'), help: checkedNote })}
+          {field('public_what_to_expect', t('profilePage.whatToExpect'), { rows: 3 })}
+          {field('therapy_types', label('therapyTypes'), { rows: 3 })}
+          {field('accessibility_notes', label('accessibilityNotes'), { rows: 2, placeholder: label('accessibilityNotesPlaceholder') })}
+        </MoreFields>
+      </>
+    ),
+    fit: (
+      <>
+        {field('therapist_specialties', label('specialties'), { rows: 5 })}
+        {chips('public_client_types', label('whoYouWorkWith'), CLIENT_TYPES, 'clientTypes')}
+        {field('public_good_fit_if', label('goodFitIf'), { rows: 3 })}
+        <MoreFields>
+          {field('who_i_work_with', label('whoIWorkWith'), { rows: 2, placeholder: label('whoIWorkWithPlaceholder') })}
+          <div className="grid grid-cols-2 gap-4">
+            {field('min_client_age', label('minClientAge'), { number: true })}
+            {field('max_client_age', label('maxClientAge'), { number: true })}
+          </div>
+          {field('cultural_expertise', label('culturalExpertise'), { rows: 3, placeholder: label('culturalExpertisePlaceholder'), help: checkedNote })}
+          {toggleRow('lgbtq_affirming', label('lgbtqAffirming'), label('lgbtqAffirmingHelp'))}
+          {toggleRow('faith_based', label('faithBased'), label('faithBasedHelp'))}
+          {field('accepted_client_countries', label('acceptedCountries'), { rows: 3, help: label('acceptedCountriesHelp') })}
+          {field('client_location_note', label('clientLocationNote'), { rows: 2, placeholder: label('clientLocationNotePlaceholder') })}
+          <p className="text-[14px] text-muted-foreground">
+            {label('languagesMovedNote')}{' '}
+            <Link to="/therapist?view=settings#discoverability" className="font-semibold text-forest underline underline-offset-4">{label('languagesMovedCta')}</Link>
+          </p>
+        </MoreFields>
+      </>
+    ),
+    fees: (
+      <>
+        <SessionFeeRow saved={savedFee} className="rounded-3xl border border-border/70 bg-card px-5 py-5" />
+        <p className="text-[14px] text-muted-foreground">{say('One fee for every session. It is the same here and in Billing.')}</p>
+        {field('session_length_minutes', label('sessionLengthMinutes'), { number: true, placeholder: '50' })}
+        {chips('session_formats', label('sessionFormats'), FORMATS, 'sessionFormatOptions')}
+        {toggleRow('free_consultation', label('freeConsultation'))}
+        <MoreFields>
+          {toggleRow('sliding_scale', label('slidingScale'))}
+          {field('sliding_scale_note', label('slidingScaleNote'), { rows: 2, placeholder: label('slidingScaleNotePlaceholder') })}
+          {field('therapist_fees_note', label('feesNote'), { rows: 3 })}
+          {field('cancellation_policy', label('cancellationPolicy'), { rows: 2, placeholder: label('cancellationPolicyPlaceholder') })}
+          {field('insurance_accepted', label('insuranceAccepted'))}
+          {toggleRow('evening_weekend_availability', label('eveningWeekendAvailability'))}
+          {field('timezone', label('timeZone'), { placeholder: label('timeZonePlaceholder') })}
+          <div className="space-y-2">
+            <Label htmlFor="profile-response_time_hours" className="text-[14px] font-semibold">{label('responseTime')}</Label>
+            <select id="profile-response_time_hours" className="h-12 w-full rounded-2xl border border-input bg-background px-3 text-[16px]"
+              value={profile.response_time_hours ?? ''} onChange={(e) => set('response_time_hours', e.target.value === '' ? null : parseInt(e.target.value))}>
+              <option value="">{label('responseTimeSelect')}</option>
+              <option value="2">{label('responseTimeFewHours')}</option>
+              <option value="12">{label('responseTimeSameDay')}</option>
+              <option value="24">{label('responseTime24h')}</option>
+              <option value="48">{label('responseTime48h')}</option>
+            </select>
+          </div>
+        </MoreFields>
+      </>
+    ),
+    availability: <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />,
+    credentials: (
+      <>
+        {field('education_details', label('educationDetails'), { rows: 4, placeholder: label('educationDetailsPlaceholder') })}
+        {field('public_qualifications', label('qualifications'), { rows: 3 })}
+        {field('professional_memberships', label('professionalMemberships'), { rows: 2, placeholder: 'BACP\nUKCP' })}
+        {field('public_years_experience', label('yearsOfExperience'), { number: true })}
+        <p className="text-[14px] text-muted-foreground">
+          {say('Your registration body and number are kept in Settings.')}{' '}
+          <Link to="/therapist?view=settings#discoverability" className="font-semibold text-forest underline underline-offset-4">{label('languagesMovedCta')}</Link>
+        </p>
+        <MoreFields>
+          {field('years_licensed', label('yearsLicensed'), { number: true })}
+          {field('additional_certifications', label('additionalCertifications'), { rows: 2 })}
+          {field('awards', label('awards'), { rows: 2, placeholder: label('awardsPlaceholder') })}
+          {field('publications', label('publications'), { rows: 2, placeholder: label('publicationsPlaceholder') })}
+          {field('practice_website', label('practiceWebsite'), { placeholder: 'https://' })}
+          {([['linkedin', 'LinkedIn'], ['instagram', 'Instagram'], ['twitter', 'X']]).map(([k, words]) => (
+            <div key={k} className="space-y-2">
+              <Label htmlFor={`profile-${k}`} className="text-[14px] font-semibold">{words}</Label>
+              <Input id={`profile-${k}`} value={profile.social_links?.[k] || ''} placeholder="https://" className="h-12 rounded-2xl text-[16px]"
+                onChange={(e) => set('social_links', { ...(profile.social_links || {}), [k]: e.target.value })} />
+            </div>
+          ))}
+        </MoreFields>
+      </>
+    ),
+  };
+
+  if (section) {
+    return (
+      <div className="mx-auto w-full max-w-2xl px-5 pb-10 pt-5 sm:px-8 lg:pt-8">
+        <button type="button" onClick={() => goBack()} aria-label={t('profilePage.back')} className="-ml-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-muted">
+          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <h1 ref={headingRef} tabIndex={-1} className="mt-3 font-display text-[32px] leading-tight tracking-tight text-foreground focus-visible:!outline-none">{titles[section]}</h1>
+        <div className="mt-7 space-y-7">{bodies[section]}</div>
+        {section !== 'availability' && (
+          <Button onClick={() => void save()} disabled={saving || uploading} className="mt-8 h-12 w-full rounded-full text-[15px] font-semibold">
+            {saving ? t('therapistProfileView.saving') : dirty ? t('therapistProfileView.save') : say('Done')}
+          </Button>
+        )}
+        <UnsavedChangesDialog guard={guard} />
+      </div>
+    );
+  }
+
+  /* ---- the card ---- */
+  const first = (v: unknown, n = 3) => toList(v).slice(0, n).join(', ');
+  const formats = FORMATS.filter(([v]) => toList(saved.session_formats).includes(v)).map(([, k]) => t(`therapistProfileView.sessionFormatOptions.${k}`)).join(', ');
+  const taking = isTakingClients(saved);
+  const listed = !!saved.discoverable && saved.discoverable_status === 'approved';
+  // A Sunday, so adding the day number lands on that weekday.
+  const dayName = (d: number) => format(new Date(2026, 0, 4 + d), 'EEE');
+  // "null" is a failed or unfinished read, which must never be shown as missing.
+  const rows: { key: SectionKey; value: string | null }[] = [
+    { key: 'identity', value: saved.short_bio || saved.therapist_bio || '' },
+    { key: 'clinical', value: saved.therapist_how_i_work || first(saved.therapist_modalities) },
+    { key: 'fit', value: first(saved.therapist_specialties, 4) || first(saved.public_client_types) },
+    {
+      key: 'fees',
+      value: savedFee.failed ? say("We couldn't load your fee.") : savedFee.loading ? null
+        : savedFee.fee
+          ? saved.session_length_minutes
+            ? `${formatSessionFee(savedFee.fee)} · ${t('profilePage.minutesValue', { minutes: saved.session_length_minutes })}`
+            : say('{{formatSessionFee}} per session', { formatSessionFee: formatSessionFee(savedFee.fee) })
+          : '',
+    },
+    { key: 'availability', value: slots && hoursSummary(slots, dayName) },
+    { key: 'credentials', value: [saved.accreditation_body, (saved.education_details || '').split('\n')[0] || first(saved.public_qualifications, 2) || first(saved.professional_memberships, 2)].filter(Boolean).join(' · ') },
   ];
-  const strength = Math.round((checks.filter((c) => c.done).length / checks.length) * 100);
-  const missingNames = checks.filter((c) => !c.done).map((c) => c.label);
-  const missingLabel = t('therapistProfileView.missing', 'Something missing');
-
-  const saveLabel = (sectionKey: string) => (saving === sectionKey ? t('therapistProfileView.saving') : t('therapistProfileView.save'));
 
   return (
-    <div className="p-4 sm:p-6 space-y-8 max-w-3xl">
-      <section className="on-photo relative isolate overflow-hidden rounded-3xl text-background">
-        <img src={workspacePhoto} alt="" width={1600} height={1000} className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground/85 via-foreground/40 to-foreground/10" />
-        <div className="flex min-h-[15rem] flex-col px-5 pb-5 pt-4">
-          <div className="flex justify-end">
-            <Link
-              to="/dashboard?as=client"
-              onClick={() => { try { sessionStorage.setItem('therapist_preview_client', '1'); } catch { /* optional */ } }}
-              className="rounded-full border border-background/40 bg-background/15 px-3 py-1.5 text-[12.5px] font-semibold text-background backdrop-blur-sm hover:bg-background/25"
-            >
-              {t('therapistProfileView.clientView', 'Client view')}
-            </Link>
-          </div>
-          <div className="mt-auto flex items-end gap-4">
-            <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-background/70 bg-forest font-display text-2xl">
-              {profile.avatar_url ? <img src={profile.avatar_url} alt="" className="h-full w-full object-cover" /> : initial}
-            </span>
-            <div className="min-w-0">
-              <h1 className="truncate font-display text-[28px] leading-tight tracking-tight">{displayName}</h1>
-              {headerLine && <p className="truncate text-[14px] text-background/90">{headerLine}</p>}
-            </div>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <span className="rounded-full bg-background/15 px-3 py-1 text-[12.5px] font-semibold backdrop-blur-sm">
-              {profile.therapist_available ? t('therapistProfileView.accepting', 'Accepting new clients') : t('therapistProfileView.notAccepting', 'Not taking new clients')}
-            </span>
-            {profile.therapist_verified && (
-              <span className="rounded-full bg-background/15 px-3 py-1 text-[12.5px] font-semibold backdrop-blur-sm">{t('therapistProfileView.verified')}</span>
-            )}
-          </div>
+    <div className="mx-auto w-full max-w-2xl space-y-6 px-5 pb-10 pt-7 sm:px-8 lg:pt-10">
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="font-display text-[32px] leading-tight tracking-tight text-foreground">{say('Your profile')}</h1>
+        {user && (
+          <Link to={`/therapists/${user.id}`} className="shrink-0 py-2 text-[14px] font-semibold text-forest underline-offset-4 hover:underline">{say('See as a client')}</Link>
+        )}
+      </div>
+
+      <div className="flex items-center justify-between gap-4 rounded-3xl border border-border/70 bg-card px-5 py-4">
+        <div>
+          <Label htmlFor="taking-clients" className="text-[16px] font-semibold">{say('Taking new clients')}</Label>
+          <p className="mt-0.5 text-[14px] text-muted-foreground">
+            {!listed
+              ? <>{say('You are not in the directory yet.')}{' '}<Link to="/therapist?view=settings#discoverability" className="font-semibold text-forest underline underline-offset-4">{say('List me')}</Link></>
+              : taking ? say('People can find you') : say('New people can join your waitlist')}
+          </p>
         </div>
-      </section>
+        <Switch id="taking-clients" checked={taking} onCheckedChange={(v) => void setTaking(v)} />
+      </div>
 
-      <section aria-labelledby="profile-strength" className="rounded-2xl border border-border/70 bg-card p-4">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="profile-strength" className="text-[15px] font-semibold text-foreground">{t('therapistProfileView.strength', 'Profile strength')}</h2>
-          <span className="text-[13px] font-semibold text-foreground">{strength}%</span>
-        </div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={strength} aria-valuemin={0} aria-valuemax={100} aria-labelledby="profile-strength">
-          <div className="h-full rounded-full bg-forest" style={{ width: `${strength}%` }} />
-        </div>
-        <p className="mt-2 text-[13px] text-muted-foreground">
-          {missingNames.length
-            ? t('therapistProfileView.strengthHint', 'Add {{items}} so clients can choose with confidence.', { items: missingNames.slice(0, 2).join(t('therapistProfileView.and', ' and ')) })
-            : t('therapistProfileView.strengthDone', 'Your profile is complete.')}
-        </p>
-      </section>
-
-      {/* Directory listing is controlled in Settings → Public profile. */}
-
-
-      <Accordion type="single" collapsible value={openSection} onValueChange={setOpenSection} className="space-y-8">
-        <Group title={t('therapistProfileView.groups.clientsSee', 'What clients see')}>
-        <Section value="identity" title={t('therapistProfileView.sections.identity.title')} missingLabel={missingLabel} summary={summaries.identity} missing={missing.identity}>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.displayName')}</Label>
-              <Input value={profile.nickname || ''} onChange={(e) => set('nickname', e.target.value)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.pronouns')}</Label>
-              <Input value={profile.pronouns || ''} onChange={(e) => set('pronouns', e.target.value)} placeholder={t('therapistProfileView.fields.pronounsPlaceholder')} />
-            </div>
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.professionalTitle')}</Label>
-            <Input
-              value={profile.professional_title || ''}
-              onChange={(e) => set('professional_title', e.target.value)}
-              placeholder={t('therapistProfileView.fields.professionalTitlePlaceholder')}
-            />
-            <p className="text-[11px] text-muted-foreground">
-              {t('therapistProfileView.fields.professionalTitleHelp')}
-            </p>
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.publicPronouns')}</Label>
-            <Input value={profile.public_pronouns || ''} onChange={(e) => set('public_pronouns', e.target.value)} placeholder={t('therapistProfileView.fields.publicPronounsPlaceholder')} />
-            <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.publicPronounsHelp')}</p>
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.shortBio')}</Label>
-            <Textarea rows={2} value={profile.short_bio || ''} onChange={(e) => set('short_bio', e.target.value)} placeholder={t('therapistProfileView.fields.shortBioPlaceholder')} />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.bio')}</Label>
-            <Textarea rows={4} value={profile.therapist_bio || ''} onChange={(e) => set('therapist_bio', e.target.value)} />
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.bannerUrl')}</Label>
-              <Input value={profile.banner_url || ''} onChange={(e) => set('banner_url', e.target.value)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.introVideoUrl')}</Label>
-              <Input value={profile.intro_video_url || ''} onChange={(e) => set('intro_video_url', e.target.value)} placeholder={t('therapistProfileView.fields.introVideoUrlPlaceholder')} />
-            </div>
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.websiteUrl')}</Label>
-            <Input value={profile.website_url || ''} onChange={(e) => set('website_url', e.target.value)} placeholder="https://..." />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.firstSessionExpectations')}</Label>
-            <Textarea rows={3} value={profile.first_session_expectations || ''} onChange={(e) => set('first_session_expectations', e.target.value)} placeholder={t('therapistProfileView.fields.firstSessionExpectationsPlaceholder')} />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.welcomeMessage')}</Label>
-            <Textarea rows={2} value={profile.welcome_message || ''} onChange={(e) => set('welcome_message', e.target.value)} placeholder={t('therapistProfileView.fields.welcomeMessagePlaceholder')} />
-            <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.pendingApprovalNote')}</p>
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.treatmentPhilosophy')}</Label>
-            <Textarea rows={3} value={profile.treatment_philosophy || ''} onChange={(e) => set('treatment_philosophy', e.target.value)} placeholder={t('therapistProfileView.fields.treatmentPhilosophyPlaceholder')} />
-            <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.pendingApprovalNote')}</p>
-          </div>
-          <Button size="sm" onClick={saveIdentity} disabled={saving === 'identity'}>
-            {saveLabel('identity')}
-          </Button>
-        </Section>
-        <Section value="clinical" title={t('therapistProfileView.sections.clinical.title')} missingLabel={missingLabel} summary={summaries.clinical} missing={missing.clinical}>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.howIWork')}</Label>
-            <Textarea
-              rows={4}
-              value={profile.therapist_how_i_work || ''}
-              onChange={(e) => set('therapist_how_i_work', e.target.value)}
-              placeholder={t('therapistProfileView.fields.howIWorkPlaceholder')}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.modalities')}</Label>
-            <Textarea rows={2} value={(profile.therapist_modalities || []).join('\n')} onChange={(e) => set('therapist_modalities', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={'CBT\nDBT\nEMDR'} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="profile-specialties" className="text-xs">{t('therapistProfileView.fields.specialties')}</Label>
-            <Textarea id="profile-specialties" rows={3} value={(profile.therapist_specialties || []).join('\n')} onChange={(e) => set('therapist_specialties', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.therapyTypes')}</Label>
-            <Textarea rows={2} value={(profile.therapy_types || []).join('\n')} onChange={(e) => set('therapy_types', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={say('Individual Couples Family')} />
-          </div>
-          <div className="space-y-1.5 rounded-lg border border-border p-3">
-            <Label className="text-xs">{t('therapistProfileView.fields.languages')}</Label>
-            <p className="text-xs text-muted-foreground">
-              {t('therapistProfileView.fields.languagesMovedNote')}
-            </p>
-            <Button size="sm" variant="outline" onClick={() => onNavigate?.('settings')} disabled={!onNavigate}>
-              {t('therapistProfileView.fields.languagesMovedCta')}
-            </Button>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="profile-years-licensed" className="text-xs">{t('therapistProfileView.fields.yearsLicensed')}</Label>
-              <Input id="profile-years-licensed" type="number" value={profile.years_licensed || ''} onChange={(e) => set('years_licensed', parseInt(e.target.value) || null)} />
-            </div>
-            <div className="space-y-1.5 flex flex-col justify-end">
-              <Label htmlFor="profile-sliding-scale" className="text-xs">{t('therapistProfileView.fields.slidingScale')}</Label>
-              <Switch id="profile-sliding-scale" checked={!!profile.sliding_scale} onCheckedChange={(v) => set('sliding_scale', v)} />
-            </div>
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.accessibilityNotes')}</Label>
-            <Textarea rows={2} value={profile.accessibility_notes || ''} onChange={(e) => set('accessibility_notes', e.target.value)} placeholder={t('therapistProfileView.fields.accessibilityNotesPlaceholder')} />
-          </div>
-          <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
-            <div className="space-y-1">
-              <Label htmlFor="profile-lgbtq-affirming" className="text-xs">{t('therapistProfileView.fields.lgbtqAffirming')}</Label>
-              <p className="text-xs text-muted-foreground">{t('therapistProfileView.fields.lgbtqAffirmingHelp')}</p>
-              {profile.lgbtq_affirming && <LgbtqAffirmingBadge className="mt-1" />}
-            </div>
-            <Switch id="profile-lgbtq-affirming" checked={!!profile.lgbtq_affirming} onCheckedChange={(v) => set('lgbtq_affirming', v)} />
-          </div>
-          <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
-            <div className="space-y-1">
-              <Label htmlFor="profile-faith-based" className="text-xs">{t('therapistProfileView.fields.faithBased')}</Label>
-              <p className="text-xs text-muted-foreground">{t('therapistProfileView.fields.faithBasedHelp')}</p>
-            </div>
-            <Switch id="profile-faith-based" checked={!!profile.faith_based} onCheckedChange={(v) => set('faith_based', v)} />
-          </div>
-          <Button size="sm" onClick={saveClinical} disabled={saving === 'clinical'}>
-            {saveLabel('clinical')}
-          </Button>
-        </Section>
-        <Section value="fit" title={t('therapistProfileView.sections.fit.title')} missingLabel={missingLabel} summary={summaries.fit} missing={missing.fit}>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.yearsOfExperience')}</Label>
-              <Input type="number" value={profile.public_years_experience || ''} onChange={(e) => set('public_years_experience', parseInt(e.target.value) || null)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.city')}</Label>
-              <Input value={profile.public_city || ''} onChange={(e) => set('public_city', e.target.value)} placeholder={t('therapistProfileView.fields.cityPlaceholder')} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.country')}</Label>
-              <Input value={profile.public_country || ''} onChange={(e) => set('public_country', e.target.value)} placeholder={t('therapistProfileView.fields.countryPlaceholder')} />
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs flex items-center gap-1.5"><Globe className="h-3.5 w-3.5" /> {t('therapistProfileView.fields.acceptedCountries')}</Label>
-            <Textarea
-              rows={3}
-              value={(profile.accepted_client_countries || []).join('\n')}
-              onChange={(e) => set('accepted_client_countries', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))}
-              placeholder={say('United Kingdom Ireland United States Worldwide online')}
-            />
-            <p className="text-xs text-muted-foreground">{t('therapistProfileView.fields.acceptedCountriesHelp')}</p>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.clientLocationNote')}</Label>
-            <Textarea
-              rows={2}
-              value={profile.client_location_note || ''}
-              onChange={(e) => set('client_location_note', e.target.value)}
-              placeholder={t('therapistProfileView.fields.clientLocationNotePlaceholder')}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.whoYouWorkWith')}</Label>
-            <div className="flex flex-wrap gap-2">
-              {CLIENT_TYPES.map(({ value: ct, labelKey }) => {
-                const active = Array.isArray(profile.public_client_types) && profile.public_client_types.includes(ct);
-                return (
-                  <button key={ct} type="button" onClick={() => toggleInArr('public_client_types', ct)}
-                    className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}>
-                    {t(labelKey)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.whoIWorkWith')}</Label>
-            <Textarea rows={2} value={profile.who_i_work_with || ''} onChange={(e) => set('who_i_work_with', e.target.value)} placeholder={t('therapistProfileView.fields.whoIWorkWithPlaceholder')} />
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.minClientAge')}</Label>
-              <Input type="number" value={profile.min_client_age || ''} onChange={(e) => set('min_client_age', parseInt(e.target.value) || null)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.maxClientAge')}</Label>
-              <Input type="number" value={profile.max_client_age || ''} onChange={(e) => set('max_client_age', parseInt(e.target.value) || null)} />
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.culturalExpertise')}</Label>
-            <Textarea
-              rows={2}
-              value={(profile.cultural_expertise || []).join('\n')}
-              onChange={(e) => set('cultural_expertise', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))}
-              placeholder={t('therapistProfileView.fields.culturalExpertisePlaceholder')}
-            />
-            <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.pendingApprovalNote')}</p>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.therapeuticStyle')}</Label>
-            <div className="flex flex-wrap gap-2">
-              {STYLE_DESCRIPTORS.map(({ value: s, labelKey }) => {
-                const active = Array.isArray(profile.public_style_descriptors) && profile.public_style_descriptors.includes(s);
-                return (
-                  <button key={s} type="button" onClick={() => toggleInArr('public_style_descriptors', s)}
-                    className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}>
-                    {t(labelKey)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.whatToExpect')}</Label>
-            <Textarea rows={3} value={profile.public_what_to_expect || ''} onChange={(e) => set('public_what_to_expect', e.target.value)} placeholder={t('therapistProfileView.fields.whatToExpectPlaceholder')} />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.goodFitIf')}</Label>
-            <Textarea
-              rows={3}
-              value={(profile.public_good_fit_if || []).join('\n')}
-              onChange={(e) => set('public_good_fit_if', e.target.value.split(/\n+/).map((s: string) => s.trim()).filter(Boolean))}
-              placeholder={say('You experience anxiety or burnout You prefer structured CBT techniques You want practical tools between sessions')}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.qualifications')}</Label>
-            <Textarea
-              rows={3}
-              value={(profile.public_qualifications || []).join('\n')}
-              onChange={(e) => set('public_qualifications', e.target.value.split(/\n+/).map((s: string) => s.trim()).filter(Boolean))}
-              placeholder={say('MSc Clinical Psychology, University of X BACP Registered EMDR Level 2 Certified')}
-            />
-          </div>
-
-          <Button size="sm" onClick={saveFit} disabled={saving === 'fit'}>
-            {saveLabel('fit')}
-          </Button>
-        </Section>
-        <Section value="credentials" title={t('therapistProfileView.sections.credentials.title')} missingLabel={missingLabel} summary={summaries.credentials} missing={missing.credentials}>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.educationDetails')}</Label>
-            <Textarea rows={3} value={profile.education_details || ''} onChange={(e) => set('education_details', e.target.value)} placeholder={t('therapistProfileView.fields.educationDetailsPlaceholder')} />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.professionalMemberships')}</Label>
-            <Textarea rows={2} value={(profile.professional_memberships || []).join('\n')} onChange={(e) => set('professional_memberships', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={'BACP\nUKCP'} />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.additionalCertifications')}</Label>
-            <Textarea rows={2} value={profile.additional_certifications || ''} onChange={(e) => set('additional_certifications', e.target.value)} />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.awards')}</Label>
-            <Textarea rows={2} value={profile.awards || ''} onChange={(e) => set('awards', e.target.value)} placeholder={t('therapistProfileView.fields.awardsPlaceholder')} />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.publications')}</Label>
-            <Textarea rows={2} value={profile.publications || ''} onChange={(e) => set('publications', e.target.value)} placeholder={t('therapistProfileView.fields.publicationsPlaceholder')} />
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.practiceWebsite')}</Label>
-              <Input value={profile.practice_website || ''} onChange={(e) => set('practice_website', e.target.value)} placeholder="https://..." />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.insuranceAccepted')}</Label>
-              <Input value={(profile.insurance_accepted || []).join(', ')} onChange={(e) => set('insurance_accepted', e.target.value.split(/[,;]+/).map((s: string) => s.trim()).filter(Boolean))} />
-            </div>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <Input value={profile.social_links?.linkedin || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), linkedin: e.target.value })} placeholder="LinkedIn" />
-            <Input value={profile.social_links?.instagram || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), instagram: e.target.value })} placeholder={say('Instagram')} />
-            <Input value={profile.social_links?.twitter || ''} onChange={(e) => set('social_links', { ...(profile.social_links || {}), twitter: e.target.value })} placeholder={say('Twitter / X')} />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.cancellationPolicy')}</Label>
-            <Textarea rows={2} value={profile.cancellation_policy || ''} onChange={(e) => set('cancellation_policy', e.target.value)} placeholder={t('therapistProfileView.fields.cancellationPolicyPlaceholder')} />
-          </div>
-          <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
-            <Label htmlFor="profile-free-consultation" className="text-xs">{t('therapistProfileView.fields.freeConsultation')}</Label>
-            <Switch id="profile-free-consultation" checked={!!profile.free_consultation} onCheckedChange={(v) => set('free_consultation', v)} />
-          </div>
-          <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
-            <Label htmlFor="profile-evening-weekend" className="text-xs">{t('therapistProfileView.fields.eveningWeekendAvailability')}</Label>
-            <Switch id="profile-evening-weekend" checked={!!profile.evening_weekend_availability} onCheckedChange={(v) => set('evening_weekend_availability', v)} />
-          </div>
-          <Button size="sm" onClick={saveCredentials} disabled={saving === 'credentials'}>
-            {saveLabel('credentials')}
-          </Button>
-        </Section>
-        </Group>
-        <Group title={t('therapistProfileView.groups.sessions', 'Sessions')}>
-        <Section value="fees" title={t('therapistProfileView.sections.fees.title')} missingLabel={missingLabel} summary={summaries.fees} missing={missing.fees}>
-          <SessionFeeRow saved={savedFee} className="rounded-2xl border border-border/70 px-4 py-4" />
-          <p className="text-[13px] text-muted-foreground">{say('One fee for every session. It is the same here and in Billing.')}</p>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="profile-session-length" className="text-xs">{t('therapistProfileView.fields.sessionLengthMinutes')}</Label>
-            <Input id="profile-session-length" type="number" value={profile.session_length_minutes || ''} onChange={(e) => set('session_length_minutes', parseInt(e.target.value) || null)} placeholder="50" />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.feesNote')}</Label>
-            <Textarea
-              rows={3}
-              value={profile.therapist_fees_note || ''}
-              onChange={(e) => set('therapist_fees_note', e.target.value)}
-              placeholder={t('therapistProfileView.fields.feesNotePlaceholder')}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.slidingScaleNote')}</Label>
-            <Textarea rows={2} value={profile.sliding_scale_note || ''} onChange={(e) => set('sliding_scale_note', e.target.value)} placeholder={t('therapistProfileView.fields.slidingScaleNotePlaceholder')} />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.sessionFormats')}</Label>
-            <div className="flex flex-wrap gap-2">
-              {SESSION_FORMATS.map(({ value: fmt, labelKey }) => {
-                const active = Array.isArray(profile.session_formats) && profile.session_formats.includes(fmt);
-                return (
-                  <button
-                    key={fmt}
-                    type="button"
-                    onClick={() => toggleInArr('session_formats', fmt)}
-                    className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}
-                  >
-                    {t(labelKey)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.timeZone')}</Label>
-              <Input value={profile.timezone || ''} onChange={(e) => set('timezone', e.target.value)} placeholder={t('therapistProfileView.fields.timeZonePlaceholder')} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.responseTime')}</Label>
-              <select
-                className="h-9 rounded-md border border-input bg-background px-3 text-sm"
-                value={profile.response_time_hours ?? ''}
-                onChange={(e) => set('response_time_hours', e.target.value === '' ? null : parseInt(e.target.value))}
-              >
-                <option value="">{t('therapistProfileView.fields.responseTimeSelect')}</option>
-                <option value="2">{t('therapistProfileView.fields.responseTimeFewHours')}</option>
-                <option value="12">{t('therapistProfileView.fields.responseTimeSameDay')}</option>
-                <option value="24">{t('therapistProfileView.fields.responseTime24h')}</option>
-                <option value="48">{t('therapistProfileView.fields.responseTime48h')}</option>
-              </select>
-            </div>
-          </div>
-
-          <Button size="sm" onClick={saveFees} disabled={saving === 'fees'}>
-            {saveLabel('fees')}
-          </Button>
-        </Section>
-        <Section value="availability" title={t('therapistProfileView.sections.availability.title')} missingLabel={missingLabel} summary={t('therapistProfileView.summaries.availability', 'Your weekly times for sessions')}>
-          <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />
-        </Section>
-        </Group>
-        <Group title={t('therapistProfileView.groups.account', 'Account')}>
-          {onNavigate && (
-            <button
-              type="button"
-              onClick={() => onNavigate('admin')}
-              className="flex w-full items-center justify-between gap-3 border-b border-border/60 px-4 py-4 text-left hover:bg-muted/50"
-            >
-              <span className="min-w-0">
-                <span className="block text-[15px] font-semibold text-foreground">{t('therapistProfileView.billingRow', 'Billing and plan')}</span>
-                <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
-                  {say('Get paid and track payments.')}
-                </span>
-              </span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            </button>
+      <section aria-label={say('Your profile')} className="rounded-[28px] border border-border/70 bg-card px-6 pt-8">
+        <div className="flex flex-col items-center pb-7 text-center">
+          {avatar(saved.photo, 'h-[104px] w-[104px] text-[34px]')}
+          <h2 className="mt-4 font-display text-[27px] leading-tight text-foreground">{name}</h2>
+          <p className="mt-1 text-[15px] text-muted-foreground">{[saved.professional_title || first(saved.therapist_modalities, 1), formats].filter(Boolean).join(' · ')}</p>
+          {saved.therapist_verified && (
+            <p className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-forest"><BadgeCheck className="h-4 w-4" aria-hidden="true" />{t('therapistProfileView.verified')}</p>
           )}
-        <Section value="delete" title={t('therapistProfileView.sections.delete.title')} missingLabel={missingLabel} danger summary={t('therapistProfileView.summaries.delete', 'Remove your profile and account')}>
-          <TherapistDeleteAccountCard />
-        </Section>
-        </Group>
-      </Accordion>
+        </div>
+        <ul>
+          {rows.map(({ key, value }) => (
+            <li key={key} className="border-t border-border/60">
+              <Link to={`/therapist?view=profile&section=${key}`} className="flex items-start justify-between gap-4 py-5">
+                <span className="min-w-0">
+                  <span className="block text-[14px] text-muted-foreground">{titles[key]}</span>
+                  <span className={cn('mt-1 line-clamp-2 text-[16px] leading-6', value === '' ? 'text-rust' : 'text-foreground')}>
+                    {value === '' ? say('Not added yet') : value}
+                  </span>
+                </span>
+                <span className="shrink-0 text-[14px] font-semibold text-forest">{value === '' ? say('Add') : say('Edit')}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
