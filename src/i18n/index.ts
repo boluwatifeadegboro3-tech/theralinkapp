@@ -2,7 +2,7 @@ import { phoneOrder } from '@/lib/phoneDirection';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
-import { supportedLanguageCodes, isRtlLanguage } from '@/lib/languages';
+import { supportedLanguageCodes, isRtlLanguage, toAppLanguageCode } from '@/lib/languages';
 
 // Only the English a first visit can show is bundled. The rest of English, and
 // every other language, is fetched on demand to keep the first download small.
@@ -133,17 +133,14 @@ export function loadAllEnglish(): Promise<void> {
   return allEnglish;
 }
 
-// Older platforms still report Filipino with the retired ISO 639-1 code 'tl'
-// (e.g. 'tl-PH'); treat it as our 'fil' locale.
-const toAppLanguageCode = (lng: string) => lng.replace(/^tl(?=$|-)/i, 'fil');
-
 // A detected browser language can carry a region we have no bundle for
 // (e.g. 'fil-PH', 'sv-SE'). i18next resolves those through their base code,
 // so load the base code's bundle. Split on '-' rather than slicing two
 // letters, so 3-letter codes such as 'fil' resolve correctly.
 function resolveLoaderCode(lng: string): string | null {
-  if (lazyLocaleLoaders[lng]) return lng;
-  const base = toAppLanguageCode(lng.split('-')[0].toLowerCase());
+  const named = toAppLanguageCode(lng);
+  if (lazyLocaleLoaders[named]) return named;
+  const base = named.split('-')[0].toLowerCase();
   return lazyLocaleLoaders[base] ? base : null;
 }
 
@@ -214,9 +211,11 @@ i18n
 
 // Load the detected language (if not English) right after init so the UI
 // settles into the correct locale without blocking the initial bundle.
-if (i18n.language && i18n.language !== 'en') {
-  ensureLocaleLoaded(i18n.language);
-}
+// The Theralink mark stays up until it arrives (see main.tsx), so nobody sees
+// English turn into their own language.
+export const firstLanguageReady: Promise<void> = i18n.language && i18n.language !== 'en'
+  ? ensureLocaleLoaded(i18n.language)
+  : Promise.resolve();
 
 // Update document direction + lazy-load locale on language changes
 i18n.on('languageChanged', (lng) => {

@@ -849,3 +849,23 @@ html body[data-scroll-locked] {
   overflow-x: clip !important;
   overflow-y: visible !important;
 }
+
+/* The next page is on its way (NextPageLine in App.tsx). Hidden for the first
+   moment, so a quick page never shows it. */
+.tl-next-page {
+  position: fixed; inset: 0 0 auto 0; z-index: 9998; height: 3px;
+  margin-top: env(safe-area-inset-top);
+  overflow: hidden; pointer-events: none; opacity: 0;
+  animation: tl-next-page-in 150ms ease-out 250ms forwards;
+}
+.tl-next-page::after {
+  content: ''; position: absolute; inset: 0; background: hsl(var(--forest));
+  transform: scaleX(0); transform-origin: left;
+  animation: tl-next-page-grow 8s cubic-bezier(0.1, 0.7, 0.2, 1) 250ms forwards;
+}
+[dir='rtl'] .tl-next-page::after { transform-origin: right; }
+@keyframes tl-next-page-in { to { opacity: 1; } }
+@keyframes tl-next-page-grow { to { transform: scaleX(0.92); } }
+@media (prefers-reduced-motion: reduce) {
+  .tl-next-page::after { animation: none; transform: scaleX(0.5); }
+}

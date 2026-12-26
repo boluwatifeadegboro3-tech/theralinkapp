@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, Re
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import i18n, { ensureLocaleLoaded } from '@/i18n';
+import { chosenAccountLanguage } from '@/lib/languages';
 import { consumePendingInvite } from '@/lib/invitation';
 import { channelId } from '@/lib/realtime';
 import { toast } from '@/hooks/use-toast';
@@ -133,10 +134,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           .from('user_preferences')
           .upsert({ user_id: userId, language: localLanguage }, { onConflict: 'user_id' })
           .then(() => undefined, () => undefined);
-      } else if (prefsData?.language && prefsData.language !== i18n.language) {
-        void ensureLocaleLoaded(prefsData.language)
-          .then(() => i18n.changeLanguage(prefsData.language))
-          .catch(() => undefined);
+      } else {
+        const chosen = chosenAccountLanguage(prefsData?.language);
+        if (chosen && chosen !== i18n.language) {
+          void ensureLocaleLoaded(chosen)
+            .then(() => i18n.changeLanguage(chosen))
+            .catch(() => undefined);
+        }
       }
     } catch (e) {
       // Account details failing to load must never trap startup on the loader.

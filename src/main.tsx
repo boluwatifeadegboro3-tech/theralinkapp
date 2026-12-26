@@ -4,6 +4,7 @@ import App from "./App.tsx";
 import "./index.css";
 import { captureAttribution } from "./lib/signupAttribution";
 import { keepBakedGuideUntilAppIsReady } from "./lib/bakedGuide";
+import { firstLanguageReady } from "./i18n";
 import { logClientError } from "./lib/logClientError";
 
 // Catches crashes outside the React tree (ErrorBoundary only sees errors
@@ -87,17 +88,25 @@ createRoot(document.getElementById("root")!).render(
 
   const hasRealContent = (root: HTMLElement) =>
     root.childElementCount > 0 &&
-    !root.querySelector('[data-tl-splash="true"]') &&
+    !root.querySelector('[data-tl-splash]') &&
     (root.innerText || "").trim().length > 0;
+
+  // Nobody should watch English turn into their own language, so the mark also
+  // waits for their words. English is always there if they are slow to come.
+  const LANGUAGE_MAX_MS = 4000;
+  let wordsReady = false;
+  const wordsAreReady = () => { wordsReady = true; };
+  firstLanguageReady.then(wordsAreReady, wordsAreReady);
+  setTimeout(wordsAreReady, LANGUAGE_MAX_MS);
 
   const check = () => {
     if (removed) return;
     const root = document.getElementById("root");
-    if (root && hasRealContent(root)) {
+    if (wordsReady && root && hasRealContent(root)) {
       const wait = Math.max(0, MIN_MS - (Date.now() - shownAt));
       setTimeout(remove, wait);
     } else {
-      setTimeout(check, 100);
+      setTimeout(check, 50);
     }
   };
   check();
@@ -116,13 +125,8 @@ const idle = (cb: () => void) => {
   }
 };
 
-// Initialize i18n off the critical path.
-idle(() => {
-  import("./i18n").catch(() => {});
-});
-
 // Optional APM sink -- a true no-op unless VITE_SENTRY_DSN is set (see
-// src/lib/sentry.ts). Deferred the same way as i18n above.
+// src/lib/sentry.ts). Deferred until the browser is idle.
 idle(() => {
   import("./lib/sentry").then(({ initSentry }) => initSentry()).catch(() => {});
 });
