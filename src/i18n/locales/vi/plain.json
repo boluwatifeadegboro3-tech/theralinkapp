@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Tắt giờ yên tĩnh",
   "What for": "Về việc gì",
   "Your check-ups": "Các bài kiểm tra của bạn",
-  "Your other check-ups": "Các bài kiểm tra khác của bạn"
+  "Your other check-ups": "Các bài kiểm tra khác của bạn",
+  "Change client": "Đổi thân chủ",
+  "New since last session": "Mới từ phiên trước",
+  "Nothing new yet.": "Chưa có gì mới.",
+  "Read the brief": "Đọc bản tóm tắt",
+  "Send a practice": "Gửi một bài tập",
+  "Session": "Phiên",
+  "{{name}} has not shared anything yet.": "{{name}} chưa chia sẻ gì."
 }

@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Stille uren uitzetten",
   "What for": "Waarvoor",
   "Your check-ups": "Je check-ups",
-  "Your other check-ups": "Je andere check-ups"
+  "Your other check-ups": "Je andere check-ups",
+  "Change client": "Andere cliënt",
+  "New since last session": "Nieuw sinds de vorige sessie",
+  "Nothing new yet.": "Nog niets nieuws.",
+  "Read the brief": "Lees de samenvatting",
+  "Send a practice": "Stuur een oefening",
+  "Session": "Sessie",
+  "{{name}} has not shared anything yet.": "{{name}} heeft nog niets gedeeld."
 }

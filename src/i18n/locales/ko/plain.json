@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "조용한 시간 끄기",
   "What for": "알림 내용",
   "Your check-ups": "내 체크업",
-  "Your other check-ups": "다른 체크업"
+  "Your other check-ups": "다른 체크업",
+  "Change client": "내담자 바꾸기",
+  "New since last session": "지난 상담 이후 새 소식",
+  "Nothing new yet.": "아직 새로운 것이 없어요.",
+  "Read the brief": "요약 읽기",
+  "Send a practice": "연습 보내기",
+  "Session": "상담",
+  "{{name}} has not shared anything yet.": "{{name}} 님이 아직 공유한 것이 없어요."
 }

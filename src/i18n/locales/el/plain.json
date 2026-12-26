@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Απενεργοποίηση ωρών ησυχίας",
   "What for": "Για ποια θέματα",
   "Your check-ups": "Οι έλεγχοί σας",
-  "Your other check-ups": "Οι άλλοι έλεγχοί σας"
+  "Your other check-ups": "Οι άλλοι έλεγχοί σας",
+  "Change client": "Αλλαγή πελάτη",
+  "New since last session": "Νέα από την τελευταία συνεδρία",
+  "Nothing new yet.": "Τίποτα νέο ακόμη.",
+  "Read the brief": "Διαβάστε τη σύνοψη",
+  "Send a practice": "Στείλτε μια άσκηση",
+  "Session": "Συνεδρία",
+  "{{name}} has not shared anything yet.": "{{name}}: δεν έχει κοινοποιηθεί τίποτα ακόμη."
 }

@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "அமைதி நேரத்தை நிறுத்தவும்",
   "What for": "எதற்காக",
   "Your check-ups": "உங்கள் சோதனைகள்",
-  "Your other check-ups": "உங்கள் மற்ற சோதனைகள்"
+  "Your other check-ups": "உங்கள் மற்ற சோதனைகள்",
+  "Change client": "வாடிக்கையாளரை மாற்று",
+  "New since last session": "கடந்த அமர்வுக்குப் பின் புதியவை",
+  "Nothing new yet.": "இன்னும் புதிதாக எதுவும் இல்லை.",
+  "Read the brief": "சுருக்கத்தைப் படிக்க",
+  "Send a practice": "ஒரு பயிற்சியை அனுப்பு",
+  "Session": "அமர்வு",
+  "{{name}} has not shared anything yet.": "{{name}} இன்னும் எதையும் பகிரவில்லை."
 }

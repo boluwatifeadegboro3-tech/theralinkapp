@@ -205,7 +205,7 @@ export default function Therapist() {
       setActiveView(tabParam as TherapistView);
       if (tabParam === 'workspace' && clientParam) setWorkspaceClientId(clientParam);
       const wtab = searchParams.get('wtab');
-      if (tabParam === 'workspace' && (wtab === 'prep' || wtab === 'clinical' || wtab === 'plan' || wtab === 'messages' || wtab === 'shared' || wtab === 'payments')) setWorkspaceInitialTab(wtab);
+      if (tabParam === 'workspace' && (wtab === 'prep' || wtab === 'brief' || wtab === 'clinical' || wtab === 'plan' || wtab === 'messages' || wtab === 'shared' || wtab === 'payments')) setWorkspaceInitialTab(wtab);
       if (tabParam === 'clients' && clientParam) setClientsInitialClientId(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');

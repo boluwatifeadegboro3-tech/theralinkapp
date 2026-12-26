@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "إيقاف ساعات الهدوء",
   "What for": "لأي شيء",
   "Your check-ups": "فحوصاتك",
-  "Your other check-ups": "فحوصاتك الأخرى"
+  "Your other check-ups": "فحوصاتك الأخرى",
+  "Change client": "تغيير العميل",
+  "New since last session": "الجديد منذ الجلسة الماضية",
+  "Nothing new yet.": "لا جديد بعد.",
+  "Read the brief": "اقرأ الملخص",
+  "Send a practice": "إرسال تمرين",
+  "Session": "الجلسة",
+  "{{name}} has not shared anything yet.": "لم يشارك {{name}} شيئًا بعد."
 }

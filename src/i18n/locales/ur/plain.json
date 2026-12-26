@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "خاموش اوقات بند کریں",
   "What for": "کس لیے",
   "Your check-ups": "آپ کے چیک اپ",
-  "Your other check-ups": "آپ کے دوسرے چیک اپ"
+  "Your other check-ups": "آپ کے دوسرے چیک اپ",
+  "Change client": "کلائنٹ بدلیں",
+  "New since last session": "پچھلے سیشن کے بعد نیا",
+  "Nothing new yet.": "ابھی کچھ نیا نہیں۔",
+  "Read the brief": "خلاصہ پڑھیں",
+  "Send a practice": "مشق بھیجیں",
+  "Session": "سیشن",
+  "{{name}} has not shared anything yet.": "{{name}} نے ابھی کچھ شیئر نہیں کیا۔"
 }

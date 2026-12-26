@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Zima saa za utulivu",
   "What for": "Kwa ajili ya nini",
   "Your check-ups": "Ukaguzi wako",
-  "Your other check-ups": "Ukaguzi wako mwingine"
+  "Your other check-ups": "Ukaguzi wako mwingine",
+  "Change client": "Badilisha mteja",
+  "New since last session": "Mapya tangu kipindi kilichopita",
+  "Nothing new yet.": "Hakuna jipya bado.",
+  "Read the brief": "Soma muhtasari",
+  "Send a practice": "Tuma zoezi",
+  "Session": "Kipindi",
+  "{{name}} has not shared anything yet.": "{{name}} bado hajashiriki chochote."
 }

@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, ChevronDown, Trash2, Plus, RefreshCw } from 'lucide-react';
+import { Check, ChevronDown, Trash2, Plus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
@@ -11,7 +11,7 @@ import { format } from 'date-fns';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 import { channelId } from '@/lib/realtime';
-import { useSay, withParts } from '@/i18n/plain';
+import { useSay } from '@/i18n/plain';
 
 /** `viewer` sets the wording: clients read it about their therapist, therapists about their client. */
 export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { connectionId: string; viewer?: 'client' | 'therapist'; otherName?: string }) {
@@ -19,7 +19,7 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
   const forTherapist = viewer === 'therapist';
   const other = otherName || (forTherapist ? say('your client') : say('your care partner'));
   const { user } = useAuth(); const qc = useQueryClient(); const { toast } = useToast(); const id = useId();
-  const [text, setText] = useState(''); const [busy, setBusy] = useState(false); const [history, setHistory] = useState(false); const [open, setOpen] = useState(forTherapist);
+  const [text, setText] = useState(''); const [busy, setBusy] = useState(false); const [history, setHistory] = useState(false); const [open, setOpen] = useState(false);
   const guard = useUnsavedChangesGuard(text.trim().length > 0);
   const key = ['session-agenda', connectionId];
   const { data, isLoading, error, refetch } = useQuery({ queryKey: key, enabled: !!user, queryFn: async () => {
@@ -54,17 +54,14 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
   const seg = (active: boolean) => `flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`;
   const count = (n: number, active: boolean) => <span className={`min-w-5 rounded-full px-1.5 text-[11px] leading-5 ${active ? 'bg-forest text-forest-foreground' : 'bg-background text-muted-foreground'}`}>{n}</span>;
   return <section id="session-agenda" className="scroll-mt-4 space-y-3" aria-labelledby={`${id}-title`}>
-    {forTherapist ? <header className="flex items-center justify-between gap-3 px-1">
-      <h2 id={`${id}-title`} className="font-display text-[23px] leading-tight text-foreground">{withParts(say('Topics to <em>talk about</em>'), { em: (words) => <span className="italic font-light text-sage">{words}</span> })}</h2>
-      <Button size="icon" variant="ghost" className="h-8 w-8" aria-label={say('Refresh session agenda')} onClick={() => void refetch()}><RefreshCw className="h-3.5 w-3.5" /></Button>
-    </header> : <h2 id={`${id}-title`}>
+    <h2 id={`${id}-title`}>
       <button type="button" aria-expanded={open} aria-controls={`${id}-panel`} onClick={() => setOpen(!open)}
         className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 text-left font-sans text-[15px] font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <span className="min-w-0 flex-1">{say('Topics for next session')}</span>
         {counts.upcoming > 0 && count(counts.upcoming, true)}
         <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
-    </h2>}
+    </h2>
     <div id={`${id}-panel`} hidden={!open} className="space-y-3">
     <div role="group" aria-label={say('Show topics')} className="flex gap-1 rounded-full bg-muted p-1">
       <button type="button" aria-pressed={!history} onClick={() => setHistory(false)} className={seg(!history)}>{say('Upcoming')} {count(counts.upcoming, !history)}</button>

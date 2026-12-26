@@ -23,7 +23,7 @@ vi.mock("../PerClientMessagingToggle", () => ({ PerClientMessagingToggle: () => 
 vi.mock("../SessionChargesCard", () => ({ SessionChargesCard: () => <div data-testid="session-charges" /> }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
-    rpc: (fn: string) => Promise.resolve({ data: fn === "count_new_shared_entries_for_therapist" ? 3 : null, error: null }),
+    rpc: (fn: string) => Promise.resolve({ data: fn === "count_new_shared_entries_for_therapist" ? 3 : fn === "get_client_shared_entries_for_therapist" ? [{ id: "e1", kind: "check_in", tool_type: null, feeling_tags: [], reflection_text: "Dreading Monday", entry_data: null, created_at: "2026-12-24T10:00:00Z", before_connection: false }] : null, error: null }),
     from: () => ({
       select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { details: { goals: [], milestones: [] } }, error: null }) }) }),
       update: () => ({ eq: () => ({ eq: () => Promise.resolve({ data: null, error: null }) }) }),
@@ -73,30 +73,63 @@ describe("TherapistWorkspace accessibility", () => {
     expect(results).toHaveNoViolations();
   });
 
-  it("shows six sections, with Before the session on its own, and opens the conversation from Message, with no axe violations", async () => {
+  const show = (props: Partial<React.ComponentProps<typeof TherapistWorkspace>> = {}) => render(
+    <TherapistWorkspace
+      activeClients={clients}
+      onNavigate={vi.fn()}
+      allAssignments={assignments}
+      prepClientId={null}
+      sessionPrep={null}
+      prepLoading={false}
+      prepGeneratedAt={null}
+      onPrepClientSelect={vi.fn()}
+      onGenerateSessionPrep={vi.fn()}
+      {...props}
+    />,
+  );
+
+  it("shows four sections with what is new, and opens the conversation and the share form, with no axe violations", async () => {
     const onMessage = vi.fn();
-    const { container } = render(
-      <TherapistWorkspace
-        activeClients={clients}
-        onNavigate={vi.fn()}
-        onMessage={onMessage}
-        allAssignments={assignments}
-        prepClientId={null}
-        sessionPrep={null}
-        prepLoading={false}
-        prepGeneratedAt={null}
-        onPrepClientSelect={vi.fn()}
-        onGenerateSessionPrep={vi.fn()}
-      />,
-    );
-    expect(await screen.findByText("3 new")).toBeInTheDocument();
-    const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((t) => t.getAttribute("aria-label"))).toEqual(["Next session", "Before the session", "Shared, 3 new", "Notes", "Plan", "Payments"]);
+    const onAssign = vi.fn();
+    const { container } = show({ onMessage, onAssign });
+    expect(await screen.findByRole("tab", { name: "Shared, 3 new" })).toBeInTheDocument();
+    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Session", "Shared", "Notes", "Plan"]);
     expect(screen.getByText(/No session booked/)).toBeInTheDocument();
-    expect(screen.getByText("You shared")).toBeInTheDocument();
-    expect(screen.queryByText(/client since/i)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /message/i }));
+    expect(await screen.findByText(/Dreading Monday/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Message" }));
     expect(onMessage).toHaveBeenCalledWith({ therapistClientId: "tc-1", name: "Jordan" });
+    fireEvent.click(screen.getByRole("button", { name: "Send a practice" }));
+    expect(onAssign).toHaveBeenCalledWith("u1");
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("moves between sections with the arrow keys", async () => {
+    show();
+    fireEvent.keyDown(screen.getByRole("tab", { name: "Session" }), { key: "ArrowLeft" });
+    expect(screen.getByRole("tab", { name: "Plan" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Plan" })).toHaveFocus();
+  });
+
+  it("opens the brief on its own page, and Back returns to the person", async () => {
+    const onPrepClientSelect = vi.fn();
+    show({ onPrepClientSelect });
+    fireEvent.click(screen.getByRole("button", { name: "Prepare the brief" }));
+    expect(onPrepClientSelect).toHaveBeenCalledWith("u1");
+    expect(await screen.findByTestId("prep-tab")).toBeInTheDocument();
+    expect(screen.queryByRole("tablist")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(await screen.findByRole("tablist")).toBeInTheDocument();
+  });
+
+  it("offers a prepared brief by its first point", () => {
+    show({ prepClientId: "u1", sessionPrep: "1. Since last session\nA hard week.\n2. Points to talk about\nPoint: Work has followed Jordan to bed\nWhy: They wrote about it three times." });
+    expect(screen.getByRole("heading", { name: "Work has followed Jordan to bed" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Read the brief" })).toBeInTheDocument();
+  });
+
+  it("keeps Payments on a page of its own", async () => {
+    show({ initialTab: "payments" });
+    expect(await screen.findByTestId("session-charges")).toBeInTheDocument();
+    expect(screen.queryByRole("tablist")).toBeNull();
   });
 });

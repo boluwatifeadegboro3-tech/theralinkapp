@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "ปิดช่วงเวลาเงียบ",
   "What for": "เรื่องอะไรบ้าง",
   "Your check-ups": "แบบเช็กของคุณ",
-  "Your other check-ups": "แบบเช็กอื่นของคุณ"
+  "Your other check-ups": "แบบเช็กอื่นของคุณ",
+  "Change client": "เปลี่ยนผู้รับบริการ",
+  "New since last session": "ใหม่ตั้งแต่ครั้งก่อน",
+  "Nothing new yet.": "ยังไม่มีอะไรใหม่",
+  "Read the brief": "อ่านสรุป",
+  "Send a practice": "ส่งแบบฝึก",
+  "Session": "เซสชัน",
+  "{{name}} has not shared anything yet.": "{{name}} ยังไม่ได้แบ่งปันอะไร"
 }

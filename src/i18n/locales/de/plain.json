@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Ruhezeiten ausschalten",
   "What for": "Wofür",
   "Your check-ups": "Ihre Check-ups",
-  "Your other check-ups": "Ihre anderen Check-ups"
+  "Your other check-ups": "Ihre anderen Check-ups",
+  "Change client": "Klient wechseln",
+  "New since last session": "Neu seit der letzten Sitzung",
+  "Nothing new yet.": "Noch nichts Neues.",
+  "Read the brief": "Überblick lesen",
+  "Send a practice": "Übung senden",
+  "Session": "Sitzung",
+  "{{name}} has not shared anything yet.": "{{name}} hat noch nichts geteilt."
 }

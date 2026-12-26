@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "शांत घंटे बंद करें",
   "What for": "किस लिए",
   "Your check-ups": "आपके चेक-अप",
-  "Your other check-ups": "आपके बाकी चेक-अप"
+  "Your other check-ups": "आपके बाकी चेक-अप",
+  "Change client": "क्लाइंट बदलें",
+  "New since last session": "पिछले सत्र के बाद नया",
+  "Nothing new yet.": "अभी कुछ नया नहीं।",
+  "Read the brief": "सारांश पढ़ें",
+  "Send a practice": "अभ्यास भेजें",
+  "Session": "सत्र",
+  "{{name}} has not shared anything yet.": "{{name}} ने अभी कुछ साझा नहीं किया है।"
 }
