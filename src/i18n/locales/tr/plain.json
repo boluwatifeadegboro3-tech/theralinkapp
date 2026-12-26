@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "İsteği reddet. Danışanın ödeme yaptıysa paranın tamamı iade edilir.",
   "Choose a day": "Bir gün seç",
   "In a longer block, they can ask for any hour that fits a session.": "Daha uzun bir aralıkta, bir seansın sığdığı herhangi bir saati isteyebilirler.",
-  "Keep the change going": "Değişimi sürdür"
+  "Keep the change going": "Değişimi sürdür",
+  "Booked": "Ayırtıldı",
+  "Requested": "İstendi",
+  "Session receipt": "Seans makbuzu",
+  "Download receipt": "Makbuzu indir",
+  "Couldn't download the receipt": "Makbuz indirilemedi",
+  "Get paid and track payments.": "Ödeme alın ve ödemeleri takip edin.",
+  "Change what they can see": "Neleri görebileceğini değiştir",
+  "One fee for every session. It is the same here and in Billing.": "Her seans için tek ücret. Burada ve Faturalandırma'da aynıdır.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Bir şey zor geldiğinde kısa, yönlendirmeli adımlar. Ne yaşadığını seç, sonra birini yap.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Çoğu gün tekrarlanacak küçük beceriler; böylece ihtiyacın olduğunda kolayca gelir.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Dinlenmene, uyumana veya odaklanmana yardımcı olan sakin sesler."
 }

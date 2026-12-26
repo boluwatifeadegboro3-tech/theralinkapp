@@ -1,4 +1,5 @@
 import type { TFunction } from 'i18next';
+import { SESSION_FEE_CURRENCIES } from '@/lib/sessionFee';
 
 // A handful of majors kept as a safety net for an environment where
 // Intl.supportedValuesOf is unavailable (older browsers/runtimes) — the
@@ -98,4 +99,13 @@ export function detectDefaultCurrency(): string {
     // Intl/navigator unavailable — fall through to the default below.
   }
   return 'GBP';
+}
+
+/** The currencies a session fee can be charged in, always including the one already saved. */
+export function feeCurrencyOptions(t: TFunction, current: string): { code: string; label: string }[] {
+  return [...new Set([...SESSION_FEE_CURRENCIES, current.toLowerCase()])].map((code) => {
+    const upper = code.toUpperCase();
+    const symbol = CURRENCY_SYMBOLS[upper];
+    return { code, label: t(`therapist:currencyOptions.${upper}`, { symbol: symbol ?? upper, defaultValue: symbol ? `${upper} (${symbol})` : upper }) };
+  });
 }

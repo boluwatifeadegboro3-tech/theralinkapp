@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "Wijs het verzoek af. Als je cliënt heeft betaald, wordt het volledige bedrag terugbetaald.",
   "Choose a day": "Kies een dag",
   "In a longer block, they can ask for any hour that fits a session.": "Binnen een langer blok kunnen ze elk uur aanvragen waarin een sessie past.",
-  "Keep the change going": "Houd de verandering vast"
+  "Keep the change going": "Houd de verandering vast",
+  "Booked": "Geboekt",
+  "Requested": "Aangevraagd",
+  "Session receipt": "Sessiebon",
+  "Download receipt": "Bon downloaden",
+  "Couldn't download the receipt": "De bon kon niet worden gedownload",
+  "Get paid and track payments.": "Word betaald en volg je betalingen.",
+  "Change what they can see": "Wijzig wat diegene kan zien",
+  "One fee for every session. It is the same here and in Billing.": "Eén tarief voor elke sessie. Het is hier en bij Facturering hetzelfde.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Korte begeleide stappen voor als iets moeilijk is. Kies waar je mee zit en doe er een.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Kleine vaardigheden om bijna elke dag te herhalen, zodat ze vanzelf gaan als je ze nodig hebt.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Rustige geluiden om je te helpen ontspannen, slapen of concentreren."
 }

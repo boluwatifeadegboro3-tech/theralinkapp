@@ -5,6 +5,7 @@ import { ChevronRight, Eye, Lock, SlidersHorizontal } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useSay } from '@/i18n/plain';
 import { hasEarlierUnsharedEntries } from '@/lib/earlierEntries';
 import { Button } from '@/components/ui/button';
 import {
@@ -35,6 +36,7 @@ function Item({ icon, title, body, children }: { icon: ReactNode; title: string;
  */
 export function ShareEarlierEntriesCard({ therapistName, connectedAt }: { therapistName: string; connectedAt: string | null }) {
   const { t } = useTranslation('dashboard');
+  const say = useSay();
   const { user } = useAuth();
   const [status, setStatus] = useState<'idle' | 'saving' | 'done' | 'error'>('idle');
   const [hasEarlier, setHasEarlier] = useState<boolean | null>(null);
@@ -113,6 +115,9 @@ export function ShareEarlierEntriesCard({ therapistName, connectedAt }: { therap
           title={t('shareEarlier.controlTitle', 'You decide')}
           body={t('shareEarlier.controlBody', 'Turn whole types off in Privacy, or make one entry private from History.')}
         >
+          <Link to="/settings/privacy" className="mt-3 flex min-h-11 w-fit items-center rounded-full bg-forest px-5 text-sm font-semibold text-forest-foreground hover:bg-forest/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+            {say('Change what they can see')}
+          </Link>
           <Link to="/history" className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
             {t('shareEarlier.openHistory', 'Open History')} <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>

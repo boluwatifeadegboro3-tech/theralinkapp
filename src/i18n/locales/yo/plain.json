@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "Kọ ìbéèrè náà. Tí oníbàárà rẹ bá ti sanwó, yóò gba gbogbo owó rẹ̀ padà.",
   "Choose a day": "Yan ọjọ́ kan",
   "In a longer block, they can ask for any hour that fits a session.": "Nínú àkókò tó gùn, wọ́n lè béèrè fún wákàtí èyíkéyìí tó gba ìpàdé kan.",
-  "Keep the change going": "Jẹ́ kí ìyípadà náà máa lọ"
+  "Keep the change going": "Jẹ́ kí ìyípadà náà máa lọ",
+  "Booked": "Ti gbà",
+  "Requested": "Ti béèrè",
+  "Session receipt": "Ìwé ẹ̀rí ìsanwó ìpàdé",
+  "Download receipt": "Gba ìwé ẹ̀rí sílẹ̀",
+  "Couldn't download the receipt": "A kò lè gba ìwé ẹ̀rí náà sílẹ̀",
+  "Get paid and track payments.": "Gba owó rẹ kí o sì tọpa àwọn ìsanwó.",
+  "Change what they can see": "Yí ohun tí wọ́n lè rí padà",
+  "One fee for every session. It is the same here and in Billing.": "Iye owó kan fún gbogbo ìpàdé. Kan náà ni níbí àti nínú Ìsanwó.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Àwọn ìgbésẹ̀ kúkúrú pẹ̀lú ìtọ́sọ́nà fún ìgbà tí nǹkan bá le. Yan ohun tí o ń dojú kọ, lẹ́yìn náà ṣe ọ̀kan.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Àwọn ọgbọ́n kékeré tí a ń tún ṣe ní ọ̀pọ̀ ọjọ́, kí wọ́n lè rọrùn nígbà tí o bá nílò wọn.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Àwọn ohùn ìrọ̀rùn láti ràn ọ́ lọ́wọ́ láti sinmi, sùn tàbí pọkàn pọ̀."
 }

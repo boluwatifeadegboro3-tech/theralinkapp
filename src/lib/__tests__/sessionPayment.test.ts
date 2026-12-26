@@ -25,5 +25,8 @@ describe('session card payment ownership and confirmation', () => {
   it('uses provider minor units for the stored fee', () => {
     expect(toMinorUnits(60, 'gbp')).toBe(6000);
     expect(toMinorUnits(1200, 'jpy')).toBe(1200);
+    expect(toMinorUnits(90000, 'ngn')).toBe(9000000);
+    expect(toMinorUnits(25.5, 'kwd')).toBe(25500);
+    expect(toMinorUnits(300000, 'ugx')).toBe(30000000);
   });
 });

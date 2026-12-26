@@ -12,7 +12,11 @@ export interface SavedSessionFee {
   chargeable?: boolean;
 }
 
-export const SESSION_FEE_CURRENCIES = ['gbp', 'usd', 'eur', 'cad', 'aud'] as const;
+/** Every currency Stripe can take a card payment in, so a therapist can charge in any of them. */
+export const SESSION_FEE_CURRENCIES: readonly string[] = ('gbp usd eur cad aud nzd ngn ghs kes zar aed afn all amd ang aoa ars awg azn bam bbd bdt bgn bhd bif bmd bnd bob brl bsd bwp byn bzd ' +
+  'cdf chf clp cny cop crc cve czk djf dkk dop dzd egp etb fjd fkp gel gip gmd gnf gtq gyd hkd hnl htg huf idr ils inr isk jmd jod jpy kgs khr kmf krw kwd kyd kzt lak lbp lkr lrd lsl ' +
+  'mad mdl mga mkd mmk mnt mop mur mvr mwk mxn myr mzn nad nio nok npr omr pab pen pgk php pkr pln pyg qar ron rsd rub rwf sar sbd scr sek sgd shp sle sos srd std szl thb tjs tnd top try ttd twd tzs ' +
+  'uah ugx uyu uzs vnd vuv wst xaf xcd xof xpf yer zmw').split(' ');
 export const SESSION_FEE_MIN = 1;
 export const SESSION_FEE_MAX = 10000000;
 

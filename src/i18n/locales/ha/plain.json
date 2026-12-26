@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "Ƙi buƙatar. Idan abokin hulɗarka ya biya, za a mayar masa da duka kuɗinsa.",
   "Choose a day": "Zaɓi rana",
   "In a longer block, they can ask for any hour that fits a session.": "A lokaci mai tsawo, za su iya neman kowace sa'a da zama ɗaya zai iya shiga.",
-  "Keep the change going": "Ci gaba da canjin"
+  "Keep the change going": "Ci gaba da canjin",
+  "Booked": "An yi ajiya",
+  "Requested": "An nema",
+  "Session receipt": "Rasidin zama",
+  "Download receipt": "Sauke rasidi",
+  "Couldn't download the receipt": "An kasa sauke rasidin",
+  "Get paid and track payments.": "Karɓi kuɗinka ka bi diddigin biyan kuɗi.",
+  "Change what they can see": "Canja abin da za su iya gani",
+  "One fee for every session. It is the same here and in Billing.": "Kuɗi ɗaya ga kowane zama. Iri ɗaya ne a nan da kuma a Biyan kuɗi.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Gajerun matakai masu jagora don lokacin da abu ya yi wuya. Zaɓi abin da kake fuskanta, sannan ka yi ɗaya.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Ƙananan dabaru da za a maimaita yawancin kwanaki, domin su zo da sauƙi idan ana buƙatarsu.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Sautuka masu natsuwa don taimaka maka hutawa, barci ko mai da hankali."
 }

@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "יש לדחות את הבקשה. אם כבר בוצע תשלום, יינתן החזר מלא.",
   "Choose a day": "בחרו יום",
   "In a longer block, they can ask for any hour that fits a session.": "בפרק זמן ארוך יותר, אפשר לבקש כל שעה שמפגש נכנס בה.",
-  "Keep the change going": "לשמור על השינוי"
+  "Keep the change going": "לשמור על השינוי",
+  "Booked": "הוזמן",
+  "Requested": "התבקש",
+  "Session receipt": "קבלה על הפגישה",
+  "Download receipt": "הורדת קבלה",
+  "Couldn't download the receipt": "לא ניתן להוריד את הקבלה",
+  "Get paid and track payments.": "קבלו תשלום ועקבו אחר התשלומים.",
+  "Change what they can see": "שינוי מה שאפשר לראות",
+  "One fee for every session. It is the same here and in Billing.": "מחיר אחד לכל פגישה. הוא זהה כאן ובחיוב.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "צעדים קצרים ומודרכים לרגעים קשים. בחרו עם מה אתם מתמודדים ועשו אחד.",
+  "Small skills to repeat most days, so they come easily when you need them.": "מיומנויות קטנות לחזור עליהן ברוב הימים, כדי שיבואו בקלות כשתצטרכו אותן.",
+  "Calm sounds to help you rest, sleep or concentrate.": "צלילים רגועים שיעזרו לכם לנוח, לישון או להתרכז."
 }

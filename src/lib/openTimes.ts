@@ -69,16 +69,29 @@ export function nextOpenTimes<S extends WeeklySlot>(
   return [...out.values()].sort((a, b) => a.start.getTime() - b.start.getTime());
 }
 
-/** The same times under each day on the client's own calendar. */
-export function openDays<S extends WeeklySlot>(times: OpenTime<S>[]): { key: string; times: OpenTime<S>[] }[] {
-  const days = new Map<string, OpenTime<S>[]>();
-  for (const time of times) {
+/** True when an accepted session at this time could no longer be cancelled for a refund. */
+export const tooSoonToRefund = (start: Date, now: Date = new Date()): boolean =>
+  start.getTime() - now.getTime() < FREE_CANCEL_MS;
+
+export type OwnState = 'booked' | 'requested';
+export interface DayTime { start: Date; state?: OwnState }
+
+/**
+ * The days to choose from, with the client's own sessions and requests kept in
+ * place and marked. Without this a time vanished once it was booked, so a
+ * second booking on the same day looked as if it had not worked.
+ */
+export function bookingDays<S extends WeeklySlot>(open: OpenTime<S>[], own: { start: Date; state: OwnState }[], now: Date = new Date()): { key: string; times: DayTime[] }[] {
+  const last = now.getTime() + (DAYS_AHEAD + 1) * 24 * 3600_000;
+  const times = new Map<number, DayTime>(open.map(({ start }) => [start.getTime(), { start }]));
+  for (const mine of own) {
+    const at = mine.start.getTime();
+    if (at > now.getTime() && at <= last) times.set(at, mine);
+  }
+  const days = new Map<string, DayTime[]>();
+  for (const time of [...times.values()].sort((a, b) => a.start.getTime() - b.start.getTime())) {
     const key = time.start.toDateString();
     days.set(key, [...(days.get(key) ?? []), time]);
   }
   return [...days].map(([key, list]) => ({ key, times: list }));
 }
-
-/** True when an accepted session at this time could no longer be cancelled for a refund. */
-export const tooSoonToRefund = (start: Date, now: Date = new Date()): boolean =>
-  start.getTime() - now.getTime() < FREE_CANCEL_MS;

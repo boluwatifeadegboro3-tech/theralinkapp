@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "Відхиліть запит. Якщо клієнт заплатив, йому повернуть усю суму.",
   "Choose a day": "Виберіть день",
   "In a longer block, they can ask for any hour that fits a session.": "У довшому проміжку можна попросити будь-яку годину, у яку вміститься сесія.",
-  "Keep the change going": "Підтримуйте зміни"
+  "Keep the change going": "Підтримуйте зміни",
+  "Booked": "Заброньовано",
+  "Requested": "Запитано",
+  "Session receipt": "Квитанція за сеанс",
+  "Download receipt": "Завантажити квитанцію",
+  "Couldn't download the receipt": "Не вдалося завантажити квитанцію",
+  "Get paid and track payments.": "Отримуйте оплату й стежте за платежами.",
+  "Change what they can see": "Змінити, що може бачити ця людина",
+  "One fee for every session. It is the same here and in Billing.": "Одна ціна за кожен сеанс. Вона однакова тут і в розділі «Оплата».",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Короткі кроки з підказками для важких моментів. Виберіть, що відбувається, і зробіть один.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Невеликі навички, які варто повторювати майже щодня, щоб вони легко приходили, коли потрібно.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Спокійні звуки, які допоможуть відпочити, заснути або зосередитися."
 }

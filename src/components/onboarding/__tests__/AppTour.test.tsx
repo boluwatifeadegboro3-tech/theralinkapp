@@ -293,7 +293,7 @@ describe("AppTour", () => {
     // Only once the profile/availability screen reports an actual save does
     // the tour resume, landing on the next step.
     announceTherapistSetupSaved();
-    await waitFor(() => expect(screen.getByText("Billing & superbills")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Billing")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     await waitFor(() => expect(screen.getByText("Settings")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: "Next" }));

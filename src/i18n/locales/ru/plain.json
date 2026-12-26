@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "Отклоните запрос. Если клиент заплатил, ему вернут всю сумму.",
   "Choose a day": "Выберите день",
   "In a longer block, they can ask for any hour that fits a session.": "В более длинном промежутке можно запросить любой час, в который поместится сессия.",
-  "Keep the change going": "Сохраняйте перемены"
+  "Keep the change going": "Сохраняйте перемены",
+  "Booked": "Забронировано",
+  "Requested": "Запрошено",
+  "Session receipt": "Квитанция за сеанс",
+  "Download receipt": "Скачать квитанцию",
+  "Couldn't download the receipt": "Не удалось скачать квитанцию",
+  "Get paid and track payments.": "Получайте оплату и следите за платежами.",
+  "Change what they can see": "Изменить, что видно этому человеку",
+  "One fee for every session. It is the same here and in Billing.": "Одна цена за каждый сеанс. Она одинакова здесь и в разделе «Оплата».",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Короткие шаги с подсказками для трудных моментов. Выберите, что происходит, и сделайте один.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Небольшие навыки, которые стоит повторять почти каждый день, чтобы они легко приходили в нужный момент.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Спокойные звуки, которые помогут отдохнуть, уснуть или сосредоточиться."
 }

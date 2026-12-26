@@ -5,22 +5,20 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { BillingProfile, EMPTY_BILLING_PROFILE, isValidNpi } from '@/lib/billingProfile';
+import { BillingProfile, EMPTY_BILLING_PROFILE } from '@/lib/billingProfile';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 import { useSay } from '@/i18n/plain';
 
-const FIELDS: Array<{ key: keyof BillingProfile; label: string; hint?: string }> = [
+const FIELDS: Array<{ key: keyof BillingProfile; label: string }> = [
   { key: 'practice_name', label: 'Practice or legal name' },
-  { key: 'npi', label: 'NPI (US only)', hint: '10 digits' },
   { key: 'license_number', label: 'Registration number' },
   { key: 'license_state', label: 'Registration region' },
-  { key: 'taxonomy_code', label: 'Taxonomy code (US only)' },
   { key: 'practice_address', label: 'Practice address' },
   { key: 'practice_phone', label: 'Practice phone' },
 ];
 
-/** Therapist's own details printed on every client insurance receipt. */
+/** Therapist's own details printed on every client receipt. */
 export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: string; onSaved?: () => void }) {
   const say = useSay();
   const { toast } = useToast();
@@ -34,7 +32,7 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
     (async () => {
       const { data, error } = await supabase
         .from('therapist_billing_profiles' as any)
-        .select('practice_name, npi, license_number, license_state, taxonomy_code, practice_address, practice_phone')
+        .select('practice_name, license_number, license_state, practice_address, practice_phone')
         .eq('therapist_id', therapistId)
         .maybeSingle();
       setLoadFailed(!!error);
@@ -42,10 +40,7 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
     })();
   }, [therapistId, attempt, setLoadFailed]);
 
-  const npiOk = isValidNpi(form.npi ?? '');
-
   const save = async () => {
-    if (!npiOk) return;
     setSaving(true);
     const clean = Object.fromEntries(
       Object.entries(form).map(([k, v]) => [k, typeof v === 'string' && v.trim() ? v.trim().slice(0, 200) : null]),
@@ -71,9 +66,6 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
         </Button>
       </div>
       <div>
-        <p className="text-xs text-muted-foreground">
-          {say('Insurers usually need these on a receipt before they repay your client. Shared only with clients you have logged a charge for.')}
-        </p>
         {loadFailed ? <LoadFailed onRetry={retry} className="mt-3" /> : <>
         <dl className="mt-3 space-y-2 text-sm">
           {FIELDS.map(field => <div key={field.key} className="grid gap-1 sm:grid-cols-2"><dt className="text-muted-foreground">{say(field.label)}</dt><dd className="whitespace-pre-wrap break-words">{form[field.key] || say('Not provided')}</dd></div>)}
@@ -87,17 +79,11 @@ export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: stri
                   id={`bill-${f.key}`}
                   value={form[f.key] ?? ''}
                   maxLength={200}
-                  inputMode={f.key === 'npi' ? 'numeric' : undefined}
-                  aria-invalid={f.key === 'npi' && !npiOk}
-                  aria-describedby={f.key === 'npi' && !npiOk ? 'bill-npi-error' : undefined}
                   onChange={(e) => setForm((p) => ({ ...p, [f.key]: e.target.value }))}
                 />
-                {f.key === 'npi' && !npiOk && (
-                  <p id="bill-npi-error" className="text-xs text-destructive">{say('An NPI is 10 digits.')}</p>
-                )}
               </div>
             ))}
-            <Button size="sm" onClick={save} disabled={saving || !npiOk}>{saving ? say('Saving…') : say('Save details')}</Button>
+            <Button size="sm" onClick={save} disabled={saving}>{saving ? say('Saving…') : say('Save details')}</Button>
           </div>
         )}
         </>}

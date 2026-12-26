@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "Kataa ombi hili. Ikiwa mteja wako alilipa, atarudishiwa pesa zake zote.",
   "Choose a day": "Chagua siku",
   "In a longer block, they can ask for any hour that fits a session.": "Katika muda mrefu, wanaweza kuomba saa yoyote inayotosha kikao kimoja.",
-  "Keep the change going": "Endeleza mabadiliko"
+  "Keep the change going": "Endeleza mabadiliko",
+  "Booked": "Imewekwa",
+  "Requested": "Imeombwa",
+  "Session receipt": "Risiti ya kikao",
+  "Download receipt": "Pakua risiti",
+  "Couldn't download the receipt": "Imeshindwa kupakua risiti",
+  "Get paid and track payments.": "Lipwa na ufuatilie malipo.",
+  "Change what they can see": "Badilisha anachoweza kuona",
+  "One fee for every session. It is the same here and in Billing.": "Ada moja kwa kila kikao. Ni ile ile hapa na kwenye Malipo.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Hatua fupi zenye mwongozo wakati jambo ni gumu. Chagua unachokabiliana nacho, kisha fanya moja.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Ujuzi mdogo wa kurudia siku nyingi, ili uje kwa urahisi unapouhitaji.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Sauti tulivu za kukusaidia kupumzika, kulala au kuzingatia."
 }

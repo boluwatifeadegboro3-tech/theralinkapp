@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "درخواست را رد کنید. اگر مراجع شما پرداخت کرده باشد، کل مبلغ به او بازگردانده می‌شود.",
   "Choose a day": "یک روز انتخاب کنید",
   "In a longer block, they can ask for any hour that fits a session.": "در بازه‌های طولانی‌تر، می‌توانند هر ساعتی را که یک جلسه در آن جا می‌شود درخواست کنند.",
-  "Keep the change going": "تغییر را ادامه دهید"
+  "Keep the change going": "تغییر را ادامه دهید",
+  "Booked": "رزرو شده",
+  "Requested": "درخواست شده",
+  "Session receipt": "رسید جلسه",
+  "Download receipt": "دانلود رسید",
+  "Couldn't download the receipt": "رسید دانلود نشد",
+  "Get paid and track payments.": "دستمزد بگیرید و پرداخت‌ها را دنبال کنید.",
+  "Change what they can see": "تغییر آنچه می‌تواند ببیند",
+  "One fee for every session. It is the same here and in Billing.": "یک هزینه برای هر جلسه. اینجا و در صورت‌حساب یکسان است.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "گام‌های کوتاه و راهنمایی‌شده برای وقتی که چیزی سخت است. انتخاب کنید با چه چیزی روبه‌رو هستید و یکی را انجام دهید.",
+  "Small skills to repeat most days, so they come easily when you need them.": "مهارت‌های کوچکی که بیشتر روزها تکرار می‌کنید تا وقتی نیاز دارید به‌آسانی به سراغتان بیایند.",
+  "Calm sounds to help you rest, sleep or concentrate.": "صداهای آرام برای کمک به استراحت، خواب یا تمرکز."
 }

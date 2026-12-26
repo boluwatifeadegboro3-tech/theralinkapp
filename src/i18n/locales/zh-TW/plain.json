@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "請拒絕這項請求。如果個案已付款，將獲得全額退款。",
   "Choose a day": "選擇日期",
   "In a longer block, they can ask for any hour that fits a session.": "在較長的時段裡，他們可以申請任何能容納一次會談的時間。",
-  "Keep the change going": "讓改變持續"
+  "Keep the change going": "讓改變持續",
+  "Booked": "已預約",
+  "Requested": "已申請",
+  "Session receipt": "諮商收據",
+  "Download receipt": "下載收據",
+  "Couldn't download the receipt": "無法下載收據",
+  "Get paid and track payments.": "收取費用並追蹤付款。",
+  "Change what they can see": "更改對方能看到的內容",
+  "One fee for every session. It is the same here and in Billing.": "每次諮商統一一個價格，這裡和帳單中的價格相同。",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "遇到困難時的簡短引導步驟。選擇你正在面對的事，然後做一個。",
+  "Small skills to repeat most days, so they come easily when you need them.": "大多數日子裡重複練習的小技能，需要時就能輕鬆用上。",
+  "Calm sounds to help you rest, sleep or concentrate.": "幫助你休息、入睡或專注的平靜聲音。"
 }

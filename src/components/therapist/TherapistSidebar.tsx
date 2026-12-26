@@ -94,7 +94,7 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
       : item.key === 'messages' ? unreadMessageCount
       : item.key === 'notifications' ? unreadCount
       : 0;
-    const label = item.key === 'admin' ? say('Billing & superbills') : t(item.labelKey);
+    const label = item.key === 'admin' ? say('Billing') : t(item.labelKey);
     return (
       <SidebarMenuItem key={item.key}>
         <SidebarMenuButton

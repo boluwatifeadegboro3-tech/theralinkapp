@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "リクエストを辞退してください。クライアントが支払い済みの場合は、全額返金されます。",
   "Choose a day": "日を選ぶ",
   "In a longer block, they can ask for any hour that fits a session.": "長めの時間枠では、セッションが収まる時間ならどこでもリクエストできます。",
-  "Keep the change going": "変化を続ける"
+  "Keep the change going": "変化を続ける",
+  "Booked": "予約済み",
+  "Requested": "申請中",
+  "Session receipt": "セッションの領収書",
+  "Download receipt": "領収書をダウンロード",
+  "Couldn't download the receipt": "領収書をダウンロードできませんでした",
+  "Get paid and track payments.": "報酬を受け取り、支払いを確認できます。",
+  "Change what they can see": "相手が見られる内容を変更",
+  "One fee for every session. It is the same here and in Billing.": "セッションごとの料金は一つです。ここでも請求でも同じです。",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "つらいときのための、短いガイド付きのステップです。今の状況を選んで、一つやってみましょう。",
+  "Small skills to repeat most days, so they come easily when you need them.": "ほぼ毎日くり返す小さなスキルです。必要なときに自然と使えるようになります。",
+  "Calm sounds to help you rest, sleep or concentrate.": "休息、睡眠、集中を助ける穏やかな音です。"
 }

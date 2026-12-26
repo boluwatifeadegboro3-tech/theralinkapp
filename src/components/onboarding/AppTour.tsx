@@ -1,6 +1,7 @@
 import type React from "react";
 import { useState, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import type { TFunction } from 'i18next';
 import { motion, AnimatePresence, useReducedMotion, type Transition } from 'framer-motion';
 import { ChevronRight, ChevronLeft, CheckCircle2 } from 'lucide-react';
@@ -91,6 +92,7 @@ interface Step {
 
 export function AppTour() {
   const { t } = useTranslation('dashboard');
+  const say = useSay();
   const { profile, userRole } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -127,7 +129,7 @@ export function AppTour() {
         { title: tt('sessions.title'), body: tt('sessions.body'), cta: tt('next'), spotlight: 'therapist-sessions', route: '/therapist?view=sessions' },
         { title: tt('workspace.title'), body: tt('workspace.body'), cta: tt('next'), spotlight: 'therapist-clients', route: '/therapist?view=clients' },
         { title: tt('publicProfile.title'), body: tt('publicProfile.body'), cta: tt('next'), spotlight: 'therapist-profile', route: '/therapist?view=profile', action: { label: tt('publicProfile.actionLabel'), onClick: () => navigate('/therapist?view=profile') }, pausesTourFor: THERAPIST_SETUP_SAVED_EVENT },
-        { title: t('appTour.therapist.billingHubTitle', { defaultValue: 'Billing & superbills' }), body: t('appTour.therapist.billingHubBody', { defaultValue: 'Link Stripe to receive session card payments, add your receipt credentials and preview or download superbills. Clients find their own session receipts in My therapist. A superbill is not an insurance claim or a promise of reimbursement.' }), cta: tt('next'), spotlight: 'therapist-billing-hub', route: '/therapist?view=admin' },
+        { title: say('Billing'), body: say('Get paid and track payments.'), cta: tt('next'), spotlight: 'therapist-billing-hub', route: '/therapist?view=admin' },
         { title: tt('settings.title'), body: tt('settings.body'), cta: tt('next'), spotlight: 'therapist-settings', route: '/therapist?view=settings' },
         { title: tt('youreSetUp.title'), body: tt('youreSetUp.body'), cta: tt('youreSetUp.cta'), onCta: () => navigate('/therapist?view=dashboard') },
       ];

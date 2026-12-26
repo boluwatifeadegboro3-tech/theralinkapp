@@ -1,7 +1,17 @@
-const ZERO_DECIMAL = new Set(['bif', 'clp', 'djf', 'gnf', 'jpy', 'kmf', 'krw', 'mga', 'pyg', 'rwf', 'ugx', 'vnd', 'vuv', 'xaf', 'xof', 'xpf']);
+const ZERO_DECIMAL = new Set(['bif', 'clp', 'djf', 'gnf', 'jpy', 'kmf', 'krw', 'mga', 'pyg', 'rwf', 'vnd', 'vuv', 'xaf', 'xof', 'xpf']);
 
-export const toMinorUnits = (amount: number, currency: string) =>
-  Math.round(amount * (ZERO_DECIMAL.has(currency.toLowerCase()) ? 1 : 100));
+// Stripe wants these in thousandths, rounded to the nearest ten.
+const THREE_DECIMAL = new Set(['bhd', 'jod', 'kwd', 'omr', 'tnd']);
+// No smaller coin, but Stripe still wants hundredths, in whole units only.
+const WHOLE_UNITS = new Set(['isk', 'ugx']);
+
+export const toMinorUnits = (amount: number, currency: string) => {
+  const code = currency.toLowerCase();
+  if (ZERO_DECIMAL.has(code)) return Math.round(amount);
+  if (THREE_DECIMAL.has(code)) return Math.round(amount * 100) * 10;
+  if (WHOLE_UNITS.has(code)) return Math.round(amount) * 100;
+  return Math.round(amount * 100);
+};
 
 export interface PaymentCharge {
   id: string;

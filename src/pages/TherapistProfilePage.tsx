@@ -19,7 +19,7 @@ import { useToast } from '@/hooks/use-toast';
 import { RequestConnectionDialog } from '@/components/client/RequestConnectionDialog';
 import { PageLoader } from '@/components/ui/page-loader';
 import { TherapistReviews } from '@/components/marketplace/TherapistReviews';
-import { formatRate } from '@/lib/currencyUtils';
+import { formatSessionFee } from '@/lib/sessionFee';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 import { LoadFailed } from '@/components/common/LoadFailed';
@@ -75,7 +75,7 @@ function TagRow({ items, variant = 'secondary' }: { items?: string[] | null; var
   const hidden = clean.length - visible.length;
   return (
     <div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {visible.map((it) => (
           <Badge key={it} variant={variant} className="rounded-md font-normal justify-start whitespace-normal text-left py-1">
             {it}
@@ -144,7 +144,19 @@ export default function TherapistProfilePage() {
   ];
 
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
-  const listedFee = therapist && (therapist.therapist_hourly_rate || therapist.session_fee_min)
+  // The one saved fee clients pay. Until the database has this function, the older profile price is shown.
+  const [publicFee, setPublicFee] = useState<{ amount: number; currency: string } | null | undefined>(undefined);
+  useEffect(() => {
+    if (!id) return;
+    let active = true;
+    (supabase as any).rpc('get_public_session_fee', { p_therapist_id: id }).then(({ data, error }: any) => {
+      if (!active) return;
+      const row = Array.isArray(data) ? data[0] : data;
+      setPublicFee(error ? undefined : row ? { amount: Number(row.amount), currency: String(row.currency) } : null);
+    });
+    return () => { active = false; };
+  }, [id]);
+  const listedFee = publicFee !== undefined ? publicFee : therapist && (therapist.therapist_hourly_rate || therapist.session_fee_min)
     ? { amount: Number(therapist.therapist_hourly_rate || therapist.session_fee_min), currency: therapist.therapist_currency || 'gbp' }
     : null;
   const approxFee = useApproxLocalPrice(listedFee);
@@ -795,22 +807,11 @@ export default function TherapistProfilePage() {
             {/* 5. PRACTICAL INFORMATION (moved up: fee/format/availability matter more for a client deciding than credentials/awards, below) */}
             <SectionCard title={tr('profilePage.practicalInformation')} icon={CalendarDays}>
               <div className="grid gap-3 sm:grid-cols-2 text-sm">
-                {t.session_fee_min || t.session_fee_max ? (
-                  <div>
-                    <span className="text-muted-foreground">{tr('profilePage.feeRangeLabel')}</span>
-                    <div className="font-medium text-primary">
-                      {t.session_fee_min && t.session_fee_max
-                        ? `${formatRate(t.session_fee_min, t.therapist_currency ?? undefined)} – ${formatRate(t.session_fee_max, t.therapist_currency ?? undefined)}`
-                        : formatRate((t.session_fee_min || t.session_fee_max) ?? 0, t.therapist_currency ?? undefined)}
-                      {' '}<span className="text-xs font-normal text-muted-foreground">{tr('profilePage.perSession')}</span>
-                    </div>
-                    {approxFee && <div className="text-xs text-muted-foreground">{tr('profilePage.feeApproxFrom', { approx: approxFee, defaultValue: 'From about {{approx}} in your currency' })} · <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{tr('profilePage.ratesCredit', { defaultValue: 'Rates by ExchangeRate-API' })}</a></div>}
-                  </div>
-                ) : t.therapist_hourly_rate ? (
+                {listedFee ? (
                   <div>
                     <span className="text-muted-foreground">{tr('profilePage.fee')}</span>
                     <div className="font-medium text-primary">
-                      {formatRate(t.therapist_hourly_rate, t.therapist_currency ?? undefined)} <span className="text-xs font-normal text-muted-foreground">{tr('profilePage.perSession')}</span>
+                      {formatSessionFee(listedFee)} <span className="text-xs font-normal text-muted-foreground">{tr('profilePage.perSession')}</span>
                     </div>
                     {approxFee && <div className="text-xs text-muted-foreground">{tr('profilePage.feeApprox', { approx: approxFee, defaultValue: 'About {{approx}} in your currency' })} · <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{tr('profilePage.ratesCredit', { defaultValue: 'Rates by ExchangeRate-API' })}</a></div>}
                   </div>
