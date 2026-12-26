@@ -16,7 +16,6 @@ import {
   FunnelAnalyticsDashboard, 
   DemographicInsightsTab,
   ModeratorAssignmentsTab, 
-  VerificationRequestsTab,
   ProfileChangesTab,
   TherapistApplicationsTab,
   AdminHeader,
@@ -69,7 +68,8 @@ export default function Admin() {
   const groups = useAdminGroups();
   const main = useAdminMain();
   const [refreshKey, setRefreshKey] = useState(0);
-  const focusTicketId = searchParams.get('ticket');
+  const ticketId = activeTab === 'supportTickets' ? searchParams.get('ticket') : null;
+  const applicationId = activeTab === 'applications' ? searchParams.get('application') : null;
   const personId = activeTab === 'users' ? searchParams.get('person') : null;
 
   useEffect(() => {
@@ -130,6 +130,7 @@ export default function Admin() {
   }, [user, userRole]);
 
   const needsYou = useNeedsYou(refreshKey);
+  const recount = () => setRefreshKey((k) => k + 1);
   const refreshAll = () => { setRefreshKey((k) => k + 1); void fetchData(); };
   const selectSection = (value: AdminSection) => {
     setSearchParams((prev) => {
@@ -137,19 +138,25 @@ export default function Admin() {
       if (value === 'today') next.delete('tab'); else next.set('tab', value);
       if (value !== 'supportTickets') next.delete('ticket');
       next.delete('person');
+      next.delete('application');
+      next.delete('view');
       next.delete('search');
       return next;
     });
     window.scrollTo({ top: 0 });
   };
-  const openPerson = (id: string | null) => {
+  /** One person, application or ticket on its own page, kept in the address. */
+  const openOne = (what: 'person' | 'application' | 'ticket') => (id: string | null) => {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
-      if (id) next.set('person', id); else next.delete('person');
+      if (id) next.set(what, id); else next.delete(what);
       return next;
     });
     window.scrollTo({ top: 0 });
   };
+  const openPerson = openOne('person');
+  const openApplication = openOne('application');
+  const openTicket = openOne('ticket');
   const searchPeople = () => {
     setSearchParams({ tab: 'users', search: '1' });
     window.scrollTo({ top: 0 });
@@ -158,6 +165,8 @@ export default function Admin() {
   const underMore = !main.some((i) => i.key === activeTab);
   useBackOverride(
     personId ? () => openPerson(null)
+      : applicationId ? () => openApplication(null)
+      : ticketId ? () => openTicket(null)
       : activeTab === 'today' ? null
       : () => selectSection(underMore && window.innerWidth < 768 ? 'more' : 'today'),
   );
@@ -332,16 +341,26 @@ export default function Admin() {
     );
   }
 
+  const applicationsSection = (
+    <TherapistApplicationsTab
+      view={activeTab === 'verification' ? 'licences' : searchParams.get('view') === 'decided' ? 'decided' : 'waiting'}
+      onView={(view) => setSearchParams(view === 'licences' ? { tab: 'verification' } : view === 'decided' ? { tab: 'applications', view } : { tab: 'applications' })}
+      openId={applicationId}
+      onOpen={openApplication}
+      onChanged={recount}
+    />
+  );
+
   const sectionContent: Record<AdminSection, React.ReactNode> = {
     today: null,
     more: <AdminMore counts={needsYou.counts} onSelect={selectSection} />,
     pilot: <PilotAccessTab />,
-    analytics: <div className="space-y-6"><AnalyticsDashboard /><EngagementSummaryCard /><IntakePipelineCard /></div>,
+    analytics: <AnalyticsDashboard><EngagementSummaryCard /><IntakePipelineCard /></AnalyticsDashboard>,
     funnel: <FunnelAnalyticsDashboard />,
     insights: <DemographicInsightsTab />,
     errors: <ClientErrorsTab />,
     featureFlags: <FeatureFlagsTab />,
-    supportTickets: <SupportTicketsTab profiles={profiles} focusTicketId={focusTicketId} />,
+    supportTickets: <SupportTicketsTab openId={ticketId} onOpen={openTicket} onChanged={recount} />,
     users: (
       <PeopleTab
         roles={userRoles}
@@ -380,15 +399,16 @@ export default function Admin() {
         onRemoveTrackAssignment={handleRemoveTrackAssignment}
       />
     ),
-    applications: <TherapistApplicationsTab />,
+    applications: applicationsSection,
     marketplace: <MarketplaceTab />,
-    verification: <VerificationRequestsTab />,
+    verification: applicationsSection,
     profilechanges: <ProfileChangesTab />,
     waitlist: <CircleWaitlistTab />,
     earlyaccess: <EarlyAccessTab />,
     feedback: <FeedbackTab profiles={profiles} />,
   };
-  const sectionLabel = [...main, ...groups.flatMap((g) => g.items)].find((i) => i.key === activeTab)?.label ?? '';
+  const sectionLabel = [...main, ...groups.flatMap((g) => g.items)].find((i) => i.key === (activeTab === 'verification' ? 'applications' : activeTab))?.label ?? '';
+  const reading: AdminSection[] = ['users', 'more', 'applications', 'verification', 'supportTickets', 'funnel', 'analytics'];
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -424,8 +444,8 @@ export default function Admin() {
                 <FounderWeek refreshKey={refreshKey} />
               </div>
             ) : (
-              <div className={`space-y-6 ${activeTab === 'users' || activeTab === 'more' ? 'mx-auto max-w-2xl' : ''}`}>
-                <h1 className="font-display text-[34px] font-normal leading-tight text-foreground">{sectionLabel}</h1>
+              <div className={`space-y-6 ${reading.includes(activeTab) ? 'mx-auto max-w-2xl' : ''}`}>
+                {!applicationId && !ticketId && <h1 className="font-display text-[34px] font-normal leading-tight text-foreground">{sectionLabel}</h1>}
                 {sectionContent[activeTab]}
               </div>
             )}

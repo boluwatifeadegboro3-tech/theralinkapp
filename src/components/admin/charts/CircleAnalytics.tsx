@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
+import { PieChart, Pie, Cell } from 'recharts';
 import { Users, UserCheck, Clock } from 'lucide-react';
 import type { CircleStats } from '@/hooks/useAdminAnalytics';
 import { useTranslation } from 'react-i18next';
@@ -61,8 +61,7 @@ export function CircleAnalytics({
           {/* Pie chart */}
           <div className="w-[100px] h-[100px]">
             {statusData.length > 0 ? (
-              <ChartContainer config={chartConfig} className="h-full">
-                <ResponsiveContainer width="100%" height="100%">
+              <ChartContainer config={chartConfig} className="aspect-auto w-full h-full">
                   <PieChart>
                     <Pie
                       data={statusData}
@@ -79,7 +78,6 @@ export function CircleAnalytics({
                     </Pie>
                     <ChartTooltip content={<ChartTooltipContent />} />
                   </PieChart>
-                </ResponsiveContainer>
               </ChartContainer>
             ) : (
               <div className="h-full flex items-center justify-center text-muted-foreground text-sm">

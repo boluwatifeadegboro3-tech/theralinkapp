@@ -1,255 +1,58 @@
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { RefreshCw, TrendingDown, Users, UserPlus, ArrowRight } from 'lucide-react';
-import { useAdminFunnelAnalytics } from '@/hooks/useAdminFunnelAnalytics';
-import { Skeleton } from '@/components/ui/skeleton';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  LineChart,
-  Line,
-} from 'recharts';
 import { useTranslation } from 'react-i18next';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Skeleton } from '@/components/ui/skeleton';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useAdminFunnelAnalytics } from '@/hooks/useAdminFunnelAnalytics';
+import { useSay } from '@/i18n/plain';
 
+/** Three steps, how many people reached each, and where most stop. */
 export function FunnelAnalyticsDashboard() {
   const { t } = useTranslation('admin');
-  const [dateRange, setDateRange] = useState(30);
-  const { data, loading, error, refetch } = useAdminFunnelAnalytics(dateRange);
+  const say = useSay();
+  const [days, setDays] = useState('30');
+  const { steps, failed, retry } = useAdminFunnelAnalytics(Number(days));
 
-  if (loading && !data) {
-    return (
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <Skeleton className="h-8 w-48" />
-          <Skeleton className="h-10 w-32" />
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {[1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-32" />
-          ))}
-        </div>
-        <Skeleton className="h-80" />
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <Card>
-        <CardContent className="py-8 text-center">
-          <p className="text-destructive mb-4">{error}</p>
-          <Button variant="outline" onClick={refetch}>
-            <RefreshCw className="h-4 w-4 mr-2" />
-            {t('funnelAnalyticsDashboard.retry')}
-          </Button>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  if (!data) return null;
-
-  const conversionInsight = data.totalVisitors === 0
-    ? t('funnelAnalyticsDashboard.noVisitors')
-    : t('funnelAnalyticsDashboard.conversionInsight', {
-        count: data.totalVisitors,
-        completed: data.completedSignups,
-        total: data.totalVisitors,
-        pct: data.overallConversion.toFixed(0),
-      });
-
-  // Find biggest drop-off step
-  let biggestDropName = '';
-  let biggestDropPct = 0;
-  for (let i = 1; i < data.steps.length; i++) {
-    const drop = 100 - data.steps[i].conversionRate;
-    if (drop > biggestDropPct) {
-      biggestDropPct = drop;
-      biggestDropName = data.steps[i].name;
-    }
-  }
-  const stepInsight = biggestDropName
-    ? t('funnelAnalyticsDashboard.stepInsight', { step: biggestDropName, pct: biggestDropPct.toFixed(0) })
-    : t('funnelAnalyticsDashboard.noDropOffs');
+  const rows = steps ? [
+    { label: say('Opened the front page'), count: steps.visited },
+    { label: say('Started signing up'), count: steps.started },
+    { label: say('Finished signing up'), count: steps.finished },
+  ] : [];
+  const most = Math.max(1, ...rows.map((r) => r.count));
+  const lost = steps ? [steps.visited - steps.started, steps.started - steps.finished] : [0, 0];
+  const line = !steps ? ''
+    : steps.visited + steps.started + steps.finished === 0 ? t('funnelAnalyticsDashboard.noVisitors')
+    : lost[0] <= 0 && lost[1] <= 0 ? t('funnelAnalyticsDashboard.noDropOffs')
+    : lost[0] >= lost[1] ? say('Most people stop on the front page.')
+    : say('Most people stop on the sign-up page.');
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <TrendingDown className="h-5 w-5 text-primary" />
-          <h2 className="text-lg font-semibold">{t('funnelAnalyticsDashboard.heading')}</h2>
-        </div>
-        <div className="flex items-center gap-2">
-          <Select
-            value={dateRange.toString()}
-            onValueChange={(value) => setDateRange(parseInt(value))}
-          >
-            <SelectTrigger className="w-[140px]" aria-label={t('funnelAnalyticsDashboard.dateRangeAriaLabel')}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="7">{t('funnelAnalyticsDashboard.range7')}</SelectItem>
-              <SelectItem value="14">{t('funnelAnalyticsDashboard.range14')}</SelectItem>
-              <SelectItem value="30">{t('funnelAnalyticsDashboard.range30')}</SelectItem>
-              <SelectItem value="90">{t('funnelAnalyticsDashboard.range90')}</SelectItem>
-            </SelectContent>
-          </Select>
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={refetch}
-            disabled={loading}
-            aria-label={t('funnelAnalyticsDashboard.refreshAriaLabel')}
-          >
-            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-          </Button>
-        </div>
-      </div>
-
-      <p className="font-serif italic text-foreground/80 text-base">{conversionInsight}</p>
-
-      {/* Summary Cards */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              {t('funnelAnalyticsDashboard.landedOnSignup')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-primary" />
-              <span className="text-2xl font-bold">{data.totalVisitors}</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              {t('funnelAnalyticsDashboard.finishedSigningUp')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-2">
-              <UserPlus className="h-5 w-5 text-success" />
-              <span className="text-2xl font-bold">{data.completedSignups}</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              {t('funnelAnalyticsDashboard.outOf100Finished')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-2">
-              <TrendingDown className="h-5 w-5 text-amber-500" />
-              <span className="text-2xl font-bold">{data.overallConversion.toFixed(0)}</span>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Funnel Chart */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('funnelAnalyticsDashboard.stepByStep')}</CardTitle>
-          <p className="font-serif italic text-foreground/80 text-sm mt-2">{stepInsight}</p>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {data.steps.map((step, index) => (
-              <div key={step.name} className="flex items-center gap-4">
-                <div className="w-40 text-sm font-medium truncate" title={step.name}>
-                  {step.name}
+      <Select value={days} onValueChange={setDays}>
+        <SelectTrigger className="h-12 w-auto min-w-44 rounded-full bg-card px-5 text-[16px]" aria-label={t('funnelAnalyticsDashboard.dateRangeAriaLabel')}><SelectValue /></SelectTrigger>
+        <SelectContent>
+          {['7', '14', '30', '90'].map((d) => <SelectItem key={d} value={d}>{t(`funnelAnalyticsDashboard.range${d}`)}</SelectItem>)}
+        </SelectContent>
+      </Select>
+      {failed ? <LoadFailed onRetry={retry} /> : !steps ? <Skeleton className="h-64 w-full rounded-[22px]" /> : (
+        <div className="rounded-[22px] border border-card-border bg-card px-5 py-6 sm:px-7">
+          <p className="text-[18px] font-semibold leading-snug text-foreground">{line}</p>
+          <ol className="mt-6 space-y-6">
+            {rows.map((r) => (
+              <li key={r.label}>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-[16px] text-foreground">{r.label}</span>
+                  <span className="font-display text-[24px] tabular-nums text-foreground">{r.count.toLocaleString()}</span>
                 </div>
-                <div className="flex-1 relative">
-                  <div className="h-8 bg-muted rounded-lg overflow-hidden">
-                    <div
-                      className="h-full bg-primary/80 rounded-lg transition-all"
-                      style={{
-                        width: `${(step.count / (data.totalVisitors || 1)) * 100}%`,
-                      }}
-                    />
-                  </div>
-                  <div className="absolute inset-0 flex items-center justify-between px-3">
-                    <span className="text-xs font-medium text-primary-foreground">
-                      {step.count}
-                    </span>
-                  </div>
+                <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-sage-pale" aria-hidden="true">
+                  <div className="h-full rounded-full bg-forest dark:bg-primary" style={{ width: `${(r.count / most) * 100}%` }} />
                 </div>
-                <div className="w-16 text-right">
-                  {index > 0 && (
-                    <span className={`text-sm font-medium ${
-                      step.conversionRate < 50 ? 'text-destructive' : 'text-success'
-                    }`}>
-                      {step.conversionRate.toFixed(0)}%
-                    </span>
-                  )}
-                </div>
-                {index < data.steps.length - 1 && (
-                  <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                )}
-              </div>
+              </li>
             ))}
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Daily Events Chart */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('funnelAnalyticsDashboard.activityHeading')}</CardTitle>
-          <p className="font-serif italic text-foreground/80 text-sm mt-2">{t('funnelAnalyticsDashboard.activityDescription')}</p>
-        </CardHeader>
-        <CardContent>
-          <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data.dailyEvents}>
-                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                <XAxis
-                  dataKey="date"
-                  tick={{ fontSize: 12 }}
-                  tickFormatter={(value) => {
-                    const date = new Date(value);
-                    return `${date.getMonth() + 1}/${date.getDate()}`;
-                  }}
-                />
-                <YAxis tick={{ fontSize: 12 }} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--card))',
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px',
-                  }}
-                  labelFormatter={(value) => {
-                    const date = new Date(value as string | number);
-                    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString();
-                  }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="count"
-                  stroke="hsl(var(--primary))"
-                  strokeWidth={2}
-                  dot={false}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </CardContent>
-      </Card>
+          </ol>
+        </div>
+      )}
+      <p className="px-1 text-[15px] text-muted-foreground">{say('Only email sign-ups are counted here, not Google or Apple.')}</p>
     </div>
   );
 }

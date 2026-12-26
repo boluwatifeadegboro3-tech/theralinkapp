@@ -1,748 +1,232 @@
-import { BrandLoader } from '@/components/BrandLoader';
-import { safeHttpUrl } from '@/lib/safeUrl';
-import { useState, useEffect } from 'react';
-import { format } from '@/lib/dateFormat';
-import { CURRENCY_SYMBOLS } from '@/lib/currencyUtils';
-import { CheckCircle2, XCircle, Clock, User, Mail, RefreshCw, ChevronDown, ChevronUp, Phone, Globe, Award, GraduationCap, FileText } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Textarea } from '@/components/ui/textarea';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '@/components/ui/collapsible';
-import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
-import { useAuth } from '@/lib/auth';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { EmptyState } from '@/components/common/EmptyState';
-import {
-  ApplicationFullDetail,
-  type ApplicantProfileExtras,
-  type ApplicantCredential,
-} from './ApplicationFullDetail';
-import { ApplicationReviewPanel } from './ApplicationReviewPanel';
-import { reviewApplication, missingRequired } from '@/lib/applicationReview';
+import { Skeleton } from '@/components/ui/skeleton';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { useToast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { format, formatDistanceToNow } from '@/lib/dateFormat';
+import { missingParts } from '@/lib/applicationReview';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
+import { useSay } from '@/i18n/plain';
+import { AdminList, AdminRow } from './AdminList';
+import { AdminTabs } from './AdminTabs';
+import { ApplicationPage, applicationChecks } from './ApplicationPage';
+import type { Application } from './applicationAnswers';
+import type { ApplicantCredential } from './ApplicationDocuments';
+import { PersonInitial } from './PeopleTab';
+import { VerificationRequestsTab } from './VerificationRequestsTab';
 
-const checksFor = (a: Application) =>
-  reviewApplication(a as unknown as Record<string, unknown>, (a.extras ?? {}) as unknown as Record<string, unknown>);
+const EXTRA_COLS = [
+  'licensing_body', 'license_number', 'years_licensed', 'accreditation_body', 'accreditation_number',
+  'public_qualifications', 'therapist_modalities', 'therapist_how_i_work', 'therapist_fees_note',
+  'public_fee_amount', 'public_fee_currency', 'public_sliding_scale', 'public_availability',
+  'availability_summary', 'typical_availability', 'evening_weekend_availability',
+  'public_session_format', 'public_languages', 'therapist_bio', 'public_bio',
+  'public_years_experience', 'public_focus_areas', 'public_photo_url', 'public_region',
+  'public_display_name', 'public_modality', 'practice_modality', 'education_details',
+  'professional_memberships', 'between_session_model', 'review_cadence',
+  'current_client_count', 'between_session_challenges', 'referral_source',
+  'session_length_minutes', 'lgbtq_affirming', 'faith_based', 'free_consultation',
+  'discoverable_show_accreditation', 'social_links', 'public_accepting_clients',
+  'cancellation_policy', 'welcome_message', 'first_session_expectations', 'treatment_philosophy',
+  'cultural_expertise', 'profile_banner_url', 'practice_website', 'accessibility_info',
+  'professional_title', 'avg_response_time', 'public_pronouns', 'intro_video_url',
+  'insurance_accepted', 'additional_certifications', 'office_address',
+].join(', ');
+/** Ids travel in the address of the request, which has a length limit. */
+const IDS_PER_READ = 100;
 
+async function readApplications(adminId: string | undefined): Promise<{ apps: Application[]; asks: Record<string, string[]> }> {
+  // Applications hold private details, so every look is written down.
+  await supabase.from('audit_logs').insert({
+    table_name: 'therapist_applications',
+    operation: 'ADMIN_LIST_VIEW',
+    user_id: adminId,
+    details: { access_type: 'admin_applications_review', timestamp: new Date().toISOString() },
+  });
+  const { data, error } = await supabase.from('therapist_applications').select('*').order('submitted_at', { ascending: false });
+  if (error) throw error;
+  const rows = data ?? [];
+  const ids = rows.map((r) => r.user_id);
+  const groups = Array.from({ length: Math.ceil(ids.length / IDS_PER_READ) }, (_, i) => ids.slice(i * IDS_PER_READ, (i + 1) * IDS_PER_READ));
+  const people = new Map<string, any>();
+  const credentials = new Map<string, ApplicantCredential>();
+  await Promise.all(groups.map(async (group) => {
+    const [p, c] = await Promise.all([
+      supabase.from('profiles').select(`id, email, nickname, ${EXTRA_COLS}`).in('id', group),
+      supabase.from('therapist_credentials')
+        .select('therapist_user_id, status, reviewed_at, submitted_at, document_urls, additional_certifications, insurance_provider')
+        .in('therapist_user_id', group),
+    ]);
+    // Without these, things that were sent would be listed as missing.
+    if (p.error || c.error) throw p.error ?? c.error;
+    (p.data as any[]).forEach((row) => people.set(row.id, row));
+    (c.data as any[]).forEach((row) => credentials.set(row.therapist_user_id, row));
+  }));
+  // Extra only: without it the page still works, it just cannot say "Asked".
+  const asks: Record<string, string[]> = {};
+  const { data: askRows } = await (supabase as any).from('therapist_application_asks').select('application_id, items');
+  (askRows ?? []).forEach((r: { application_id: string; items: string[] }) => { asks[r.application_id] = r.items; });
+  const apps = rows.map((row) => {
+    const p = people.get(row.user_id);
+    return { ...row, profile: p ? { email: p.email, nickname: p.nickname } : undefined, extras: p ?? null, credential: credentials.get(row.user_id) ?? null };
+  });
+  return { apps: apps as unknown as Application[], asks };
+}
 
-interface Application {
-  id: string;
-  user_id: string;
-  status: 'pending' | 'approved' | 'rejected';
-  submitted_at: string;
-  reviewed_at: string | null;
-  reviewed_by: string | null;
-  rejection_reason: string | null;
-  // New fields
-  full_name: string | null;
-  professional_title: string | null;
-  phone: string | null;
-  website: string | null;
-  license_type: string | null;
-  license_number: string | null;
-  license_state: string | null;
-  license_expiry: string | null;
-  years_experience: number | null;
-  degree: string | null;
-  institution: string | null;
-  graduation_year: number | null;
-  specialties: string[] | null;
-  bio: string | null;
-  hourly_rate: number | null;
-  currency: string | null;
-  headshot_url: string | null;
-  government_id_url: string | null;
-  attachment_urls: string[] | null;
-  extras?: ApplicantProfileExtras | null;
-  credential?: ApplicantCredential | null;
-  profile?: {
-    email: string;
-    nickname: string | null;
+export type ApplicationsView = 'waiting' | 'licences' | 'decided';
+
+interface TherapistApplicationsTabProps {
+  view: ApplicationsView;
+  onView: (view: ApplicationsView) => void;
+  openId: string | null;
+  onOpen: (id: string | null) => void;
+  /** Something was decided, so counts elsewhere are out of date. */
+  onChanged?: () => void;
+}
+
+/** Everyone who applied to be a therapist, waiting longest first. One opens on its own page. */
+export function TherapistApplicationsTab({ view, onView, openId, onOpen, onChanged }: TherapistApplicationsTabProps) {
+  const { t } = useTranslation('admin');
+  const say = useSay();
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [state, setState] = useState<{ apps: Application[]; asks: Record<string, string[]> } | null>(null);
+  const [reloads, setReloads] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const { failed, setFailed, attempt, retry } = useLoadAttempt();
+  const adminId = user?.id;
+
+  useEffect(() => {
+    let live = true;
+    readApplications(adminId).then(
+      (next) => { if (live) { setFailed(false); setState(next); } },
+      () => { if (live) setFailed(true); },
+    );
+    return () => { live = false; };
+  }, [adminId, attempt, reloads, setFailed]);
+
+  const nameOf = (a: Application) => a.full_name || a.profile?.nickname || a.profile?.email || t('therapistApplications.noName');
+  const waiting = (state?.apps ?? []).filter((a) => a.status === 'pending').sort((a, b) => a.submitted_at.localeCompare(b.submitted_at));
+  const decided = (state?.apps ?? []).filter((a) => a.status !== 'pending');
+  const finished = () => { setReloads((n) => n + 1); onChanged?.(); onOpen(null); };
+
+  const tellThem = async (body: Record<string, unknown>) => {
+    // The decision stands even when its email cannot be sent.
+    try { await supabase.functions.invoke('send-credential-notification', { body }); } catch { /* said in the app too */ }
   };
-}
 
-
-/** Field names already rendered in the structured sections above. */
-const RENDERED_FIELDS = new Set([
-  'id', 'user_id', 'status', 'submitted_at', 'reviewed_at', 'reviewed_by', 'created_at', 'updated_at',
-  'rejection_reason', 'extras', 'credential', 'profile', 'full_name', 'professional_title', 'phone',
-  'website', 'license_type', 'license_number', 'license_state', 'license_expiry', 'years_experience',
-  'degree', 'institution', 'graduation_year', 'specialties', 'bio', 'hourly_rate', 'currency',
-  'headshot_url', 'government_id_url', 'attachment_urls',
-]);
-
-function humanLabel(key: string) {
-  return key.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
-}
-
-/** Milestone each submitted field belongs to, so answers read in order. */
-const FIELD_GROUP: Record<string, number> = {
-  nickname: 1, practice_modality: 1, current_client_count: 1, between_session_challenges: 1, referral_source: 1,
-  licensing_body: 2, years_licensed: 2, accreditation_body: 2, accreditation_number: 2, public_qualifications: 2,
-  public_years_experience: 2, discoverable_show_accreditation: 2, insurance_provider: 2,
-  public_display_name: 3, public_pronouns: 3, public_modality: 3, public_region: 3, public_bio: 3, therapist_bio: 3,
-  public_focus_areas: 3, public_languages: 3, public_session_format: 3, public_fee_amount: 3, public_fee_currency: 3,
-  public_sliding_scale: 3, public_availability: 3, public_accepting_clients: 3, public_photo_url: 3,
-  therapist_modalities: 3, therapist_how_i_work: 3, therapist_fees_note: 3, availability_summary: 3, typical_availability: 3,
-  education_details: 4, education: 4, additional_certifications: 4, professional_memberships: 4, memberships: 4,
-  intro_video_url: 5, profile_banner_url: 5, practice_website: 5, social_links: 5,
-  office_address: 6, insurance_accepted: 6, session_length_minutes: 6, cancellation_policy: 6, accessibility_info: 6,
-  avg_response_time: 6, evening_weekend_availability: 6, free_consultation: 6,
-  between_session_model: 7, review_cadence: 7, welcome_message: 7, first_session_expectations: 7, treatment_philosophy: 7,
-  lgbtq_affirming: 8, faith_based: 8, cultural_expertise: 8,
-};
-const GROUP_TITLES = ['', 'Professional profile', 'Credentials and identity', 'Practice profile', 'Education and training',
-  'Media and web', 'Practice details', 'Client experience', 'Inclusivity and specialisation', 'Other answers'];
-const SKIP_EXTRA = new Set(['id', 'email', 'licensing_body_dup']);
-
-function formatValue(value: unknown, t: (k: string) => string): string {
-  if (Array.isArray(value)) return value.join(', ');
-  if (typeof value === 'boolean') return value ? t('therapistApplications.booleanYes') : t('therapistApplications.booleanNo');
-  if (value && typeof value === 'object') {
-    return Object.entries(value as Record<string, unknown>).filter(([, v]) => v).map(([k, v]) => `${humanLabel(k)}: ${String(v)}`).join(' · ');
-  }
-  return String(value);
-}
-
-/**
- * Every answer the therapist submitted (application + profile), grouped by
- * onboarding milestone, so admins can read the whole application in order.
- */
-function AllSubmittedAnswers({ application, t }: { application: Application; t: (key: string) => string }) {
-  const merged: Record<string, unknown> = {};
-  const add = (src: Record<string, unknown> | null | undefined, skip: (k: string) => boolean) => {
-    for (const [k, v] of Object.entries(src ?? {})) {
-      if (skip(k) || v === null || v === undefined || v === '') continue;
-      if (Array.isArray(v) && v.length === 0) continue;
-      if (typeof v === 'object' && !Array.isArray(v) && Object.values(v as object).every((x) => !x)) continue;
-      if (!(k in merged)) merged[k] = v;
-    }
+  const approve = async (a: Application) => {
+    setBusy(true);
+    try {
+      // Checks the required parts again on the server, then changes role, profile and application together.
+      const { error } = await supabase.rpc('admin_approve_therapist_application' as any, { _application_id: a.id });
+      if (error) {
+        const fields = /^missing_required_fields:(.*)$/.exec(error.message)?.[1];
+        toast({
+          title: t('therapistApplications.error'),
+          description: fields ? t('therapistApplications.toastApproveMissingFields', { fields: fields.split(',').join(', ') }) : t('therapistApplications.toastApproveFailedDescription'),
+          variant: 'destructive',
+        });
+        return;
+      }
+      await tellThem({ type: 'credential_approved', therapistId: a.user_id });
+      toast({ title: t('therapistApplications.toastApprovedTitle'), description: t('therapistApplications.toastApprovedDescription') });
+      finished();
+    } catch { notifyChangeFailed(); } finally { setBusy(false); }
   };
-  add(application as unknown as Record<string, unknown>, (k) => RENDERED_FIELDS.has(k));
-  add(application.extras as unknown as Record<string, unknown>, (k) => SKIP_EXTRA.has(k) || RENDERED_FIELDS.has(k));
-  add({ insurance_provider: application.credential?.insurance_provider }, () => false);
 
-  const groups = new Map<number, [string, unknown][]>();
-  for (const entry of Object.entries(merged)) {
-    const g = FIELD_GROUP[entry[0]] ?? 9;
-    groups.set(g, [...(groups.get(g) ?? []), entry]);
-  }
-  if (groups.size === 0) return null;
+  const reject = async (a: Application, reason: string) => {
+    setBusy(true);
+    try {
+      const { error } = await supabase.from('therapist_applications')
+        .update({ status: 'rejected', reviewed_at: new Date().toISOString(), reviewed_by: adminId, rejection_reason: reason || null })
+        .eq('id', a.id);
+      if (error) { notifyChangeFailed(); return; }
+      await tellThem({ type: 'credential_rejected', therapistId: a.user_id, rejectionReason: reason || undefined });
+      toast({ title: t('therapistApplications.toastRejectedTitle'), description: t('therapistApplications.toastRejectedDescription') });
+      finished();
+    } catch { notifyChangeFailed(); } finally { setBusy(false); }
+  };
 
-  return (
-    <div className="rounded-lg border border-border">
-      <h4 className="text-sm font-semibold text-foreground px-4 py-3 border-b border-border">
-        {t('therapistApplications.allSubmittedAnswers')}
-      </h4>
-      {[...groups.keys()].sort((a, b) => a - b).map((g) => (
-        <div key={g} className="px-4 py-3 border-b border-border last:border-b-0">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
-            {g < 9 ? `${g}. ` : ''}{GROUP_TITLES[g]}
-          </p>
-          <dl className="grid sm:grid-cols-[minmax(160px,220px)_1fr] gap-x-4 gap-y-2 text-sm">
-            {groups.get(g)!.map(([key, value]) => (
-              <div key={key} className="contents">
-                <dt className="text-muted-foreground">{humanLabel(key)}</dt>
-                <dd className="text-foreground whitespace-pre-wrap break-words">{formatValue(value, t)}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      ))}
+  const ask = async (a: Application, keys: string[]) => {
+    setBusy(true);
+    try {
+      const { error } = await supabase.rpc('admin_ask_applicant' as any, { _application_id: a.id, _items: keys });
+      if (error) { notifyChangeFailed(); return; }
+      setState((s) => s && { ...s, asks: { ...s.asks, [a.id]: keys } });
+      toast({ title: say('{{name}} has been asked', { name: nameOf(a) }) });
+    } catch { notifyChangeFailed(); } finally { setBusy(false); }
+  };
+
+  const loading = (
+    <div className="space-y-3" role="status" aria-label={t('verificationRequestsTab.loading')}>
+      {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[76px] w-full rounded-[22px]" />)}
     </div>
   );
-}
 
-function ApplicationDetails({ application, t }: { application: Application; t: (key: string) => string }) {
-  const [isOpen, setIsOpen] = useState(application.status === 'pending');
-
-  const hasDetails =
-    application.full_name ||
-    application.license_type ||
-    application.bio ||
-    application.extras ||
-    application.credential ||
-    application.headshot_url ||
-    application.government_id_url ||
-    (application.attachment_urls && application.attachment_urls.length > 0);
-
-
-  if (!hasDetails) {
+  if (openId) {
+    const a = state?.apps.find((x) => x.id === openId);
+    if (failed) return <LoadFailed onRetry={retry} />;
+    if (!state) return loading;
+    if (!a) return <LoadFailed onRetry={() => onOpen(null)} message={say('This is no longer here.')} />;
+    const at = waiting.findIndex((w) => w.id === a.id);
     return (
-      <p className="text-xs text-muted-foreground italic">
-        {t('therapistApplications.noDetailedInfo')}
-      </p>
+      <ApplicationPage
+        key={a.id}
+        application={a}
+        name={nameOf(a)}
+        place={at >= 0 && waiting.length > 1 ? say('{{number}} of {{total}}', { number: at + 1, total: waiting.length }) : undefined}
+        asked={state.asks[a.id] ?? []}
+        busy={busy}
+        onAsk={(keys) => ask(a, keys)}
+        onApprove={() => approve(a)}
+        onReject={(reason) => reject(a, reason)}
+      />
     );
   }
 
-  return (
-    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-      <CollapsibleTrigger asChild>
-        <Button variant="ghost" size="sm" className="p-0 h-auto text-primary hover:text-primary/80">
-          {isOpen ? (
-            <>
-              {t('therapistApplications.hideDetails')} <ChevronUp className="ml-1 h-3 w-3" />
-            </>
-          ) : (
-            <>
-              {t('therapistApplications.viewDetails')} <ChevronDown className="ml-1 h-3 w-3" />
-            </>
-          )}
-        </Button>
-      </CollapsibleTrigger>
-      <CollapsibleContent className="mt-4 space-y-4">
-        {/* Personal Info */}
-        <div className="bg-muted/50 rounded-lg p-4">
-          <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-            <User className="h-4 w-4" />
-            {t('therapistApplications.personalInformation')}
-          </h4>
-          <div className="grid sm:grid-cols-2 gap-3 text-sm">
-            {application.full_name && (
-              <div>
-                <span className="text-muted-foreground">{t('therapistApplications.fullNameLabel')}</span>
-                <span className="ml-2 text-foreground font-medium">{application.full_name}</span>
-              </div>
-            )}
-            {application.professional_title && (
-              <div>
-                <span className="text-muted-foreground">{t('therapistApplications.titleLabel')}</span>
-                <span className="ml-2 text-foreground">{application.professional_title}</span>
-              </div>
-            )}
-            {application.phone && (
-              <div className="flex items-center gap-1">
-                <Phone className="h-3 w-3 text-muted-foreground" />
-                <span className="text-foreground">{application.phone}</span>
-              </div>
-            )}
-            {safeHttpUrl(application.website) && (
-              <div className="flex items-center gap-1">
-                <Globe className="h-3 w-3 text-muted-foreground" />
-                <a 
-                  href={safeHttpUrl(application.website)!}
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline truncate"
-                >
-                  {application.website}
-                </a>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* License Info */}
-        {(application.license_type || application.license_number) && (
-          <div className="bg-muted/50 rounded-lg p-4">
-            <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-              <FileText className="h-4 w-4" />
-              {t('therapistApplications.professionalLicense')}
-            </h4>
-            <div className="grid sm:grid-cols-2 gap-3 text-sm">
-              {application.license_type && (
-                <div className="sm:col-span-2">
-                  <span className="text-muted-foreground">{t('therapistApplications.licenseTypeLabel')}</span>
-                  <span className="ml-2 text-foreground">{application.license_type}</span>
-                </div>
-              )}
-              {application.license_number && (
-                <div>
-                  <span className="text-muted-foreground">{t('therapistApplications.licenseNumberLabel')}</span>
-                  <span className="ml-2 text-foreground font-mono">{application.license_number}</span>
-                </div>
-              )}
-              {application.license_state && (
-                <div>
-                  <span className="text-muted-foreground">{t('therapistApplications.stateLabel')}</span>
-                  <span className="ml-2 text-foreground">{application.license_state}</span>
-                </div>
-              )}
-              {application.license_expiry && (
-                <div>
-                  <span className="text-muted-foreground">{t('therapistApplications.expiresLabel')}</span>
-                  <span className="ml-2 text-foreground">
-                    {format(new Date(application.license_expiry), 'MMM d, yyyy')}
-                  </span>
-                </div>
-              )}
-              {application.years_experience !== null && (
-                <div>
-                  <span className="text-muted-foreground">{t('therapistApplications.experienceLabel')}</span>
-                  <span className="ml-2 text-foreground">{application.years_experience} {t('therapistApplications.yearsSuffix')}</span>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Education */}
-        {(application.degree || application.institution) && (
-          <div className="bg-muted/50 rounded-lg p-4">
-            <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-              <GraduationCap className="h-4 w-4" />
-              {t('therapistApplications.education')}
-            </h4>
-            <div className="grid sm:grid-cols-2 gap-3 text-sm">
-              {application.degree && (
-                <div className="sm:col-span-2">
-                  <span className="text-muted-foreground">{t('therapistApplications.degreeLabel')}</span>
-                  <span className="ml-2 text-foreground">{application.degree}</span>
-                </div>
-              )}
-              {application.institution && (
-                <div>
-                  <span className="text-muted-foreground">{t('therapistApplications.institutionLabel')}</span>
-                  <span className="ml-2 text-foreground">{application.institution}</span>
-                </div>
-              )}
-              {application.graduation_year && (
-                <div>
-                  <span className="text-muted-foreground">{t('therapistApplications.yearLabel')}</span>
-                  <span className="ml-2 text-foreground">{application.graduation_year}</span>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Specialties */}
-        {application.specialties && application.specialties.length > 0 && (
-          <div className="bg-muted/50 rounded-lg p-4">
-            <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-              <Award className="h-4 w-4" />
-              {t('therapistApplications.specialties')}
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {application.specialties.map((specialty) => (
-                <Badge key={specialty} variant="secondary" className="text-xs">
-                  {specialty}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Bio & Rate */}
-        {(application.bio || application.hourly_rate) && (
-          <div className="bg-muted/50 rounded-lg p-4">
-            <h4 className="text-sm font-semibold text-foreground mb-3">{t('therapistApplications.profileSection')}</h4>
-            {application.bio && (
-              <p className="text-sm text-foreground mb-3">{application.bio}</p>
-            )}
-            {application.hourly_rate && (
-              <div className="text-sm">
-                <span className="text-muted-foreground">{t('therapistApplications.hourlyRateLabel')}</span>
-                <span className="ml-2 text-foreground font-medium">
-                  {application.currency ? (CURRENCY_SYMBOLS[application.currency] ?? application.currency) : '$'}{application.hourly_rate}
-                </span>
-              </div>
-            )}
-          </div>
-        )}
-
-        <ApplicationFullDetail
-          extras={application.extras}
-          credential={application.credential}
-          headshotUrl={application.headshot_url}
-          governmentIdUrl={application.government_id_url}
-          attachmentUrls={application.attachment_urls}
-        />
-
-        <AllSubmittedAnswers application={application} t={t} />
-
-      </CollapsibleContent>
-    </Collapsible>
-
-  );
-}
-
-export function TherapistApplicationsTab() {
-  const { t } = useTranslation('admin');
-  const [applications, setApplications] = useState<Application[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [processingId, setProcessingId] = useState<string | null>(null);
-  const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
-  const [selectedApplication, setSelectedApplication] = useState<Application | null>(null);
-  const [rejectionReason, setRejectionReason] = useState('');
-  const { user } = useAuth();
-  const { toast } = useToast();
-
-  const fetchApplications = async () => {
-    setLoading(true);
-    try {
-      // Log admin access to sensitive therapist PII for audit compliance
-      await supabase.from('audit_logs').insert({
-        table_name: 'therapist_applications',
-        operation: 'ADMIN_LIST_VIEW',
-        user_id: user?.id,
-        details: { access_type: 'admin_applications_review', timestamp: new Date().toISOString() },
-      });
-
-      const { data: apps, error } = await supabase
-        .from('therapist_applications')
-        .select('*')
-        .order('submitted_at', { ascending: false });
-
-      if (error) throw error;
-
-      // Fetch profiles for each application
-      if (apps && apps.length > 0) {
-        const userIds = apps.map(a => a.user_id);
-        const EXTRA_COLS = [
-          'licensing_body', 'license_number', 'years_licensed', 'accreditation_body', 'accreditation_number',
-          'public_qualifications', 'therapist_modalities', 'therapist_how_i_work', 'therapist_fees_note',
-          'public_fee_amount', 'public_fee_currency', 'public_sliding_scale', 'public_availability',
-          'availability_summary', 'typical_availability', 'evening_weekend_availability',
-          'public_session_format', 'public_languages', 'therapist_bio', 'public_bio',
-          'public_years_experience', 'public_focus_areas', 'public_photo_url', 'public_region',
-          'public_display_name', 'public_modality', 'practice_modality', 'education_details',
-          'professional_memberships', 'between_session_model', 'review_cadence',
-          'current_client_count', 'between_session_challenges', 'referral_source',
-          'session_length_minutes', 'lgbtq_affirming', 'faith_based', 'free_consultation',
-          'discoverable_show_accreditation', 'social_links', 'public_accepting_clients',
-          'cancellation_policy', 'welcome_message', 'first_session_expectations', 'treatment_philosophy',
-          'cultural_expertise', 'profile_banner_url', 'practice_website', 'accessibility_info',
-          'professional_title', 'avg_response_time', 'public_pronouns', 'intro_video_url',
-          'insurance_accepted', 'additional_certifications', 'office_address',
-        ].join(', ');
-
-        const [{ data: profiles }, { data: credentials }] = await Promise.all([
-          supabase.from('profiles').select(`id, email, nickname, ${EXTRA_COLS}`).in('id', userIds),
-          supabase
-            .from('therapist_credentials')
-            .select('therapist_user_id, status, reviewed_at, submitted_at, document_urls, additional_certifications, insurance_provider')
-            .in('therapist_user_id', userIds),
-        ]);
-
-        const profileMap = new Map((profiles as any[])?.map((p: any) => [p.id, p]) || []);
-        const credentialMap = new Map(
-          (credentials as any[])?.map((c: any) => [c.therapist_user_id, c as ApplicantCredential]) || [],
-        );
-
-        const enrichedApps = apps.map(app => {
-          const p: any = profileMap.get(app.user_id);
-          return {
-            ...app,
-            profile: p ? { email: p.email, nickname: p.nickname } : undefined,
-            extras: (p ?? null) as ApplicantProfileExtras | null,
-            credential: credentialMap.get(app.user_id) ?? null,
-          };
-        });
-
-        setApplications(enrichedApps as Application[]);
-
-      } else {
-        setApplications([]);
-      }
-    } catch (error: any) {
-      toast({
-        title: t('therapistApplications.error'),
-        description: error.message || t('therapistApplications.toastFetchFailedDescription'),
-        variant: 'destructive',
-      });
-    } finally {
-      setLoading(false);
-    }
+  const row = (a: Application) => {
+    const missing = a.status === 'pending' ? missingParts(applicationChecks(a)).length : 0;
+    const asked = !!state?.asks[a.id];
+    const when = a.status === 'pending'
+      ? formatDistanceToNow(new Date(a.submitted_at), { addSuffix: true })
+      : format(new Date(a.reviewed_at ?? a.submitted_at), 'd MMM yyyy');
+    return (
+      <AdminRow
+        key={a.id}
+        lead={<PersonInitial profile={{ nickname: nameOf(a), email: '' }} />}
+        title={nameOf(a)}
+        sub={[a.professional_title, when].filter(Boolean).join(' · ')}
+        value={a.status !== 'pending' ? t(`therapistApplications.${a.status}`)
+          : missing === 0 ? say('Ready')
+          : asked ? say('Asked') : say('Missing: {{number}}', { number: missing })}
+        onClick={() => onOpen(a.id)}
+      />
+    );
   };
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited calls resolve, not synchronously in the effect
-    fetchApplications();
-  }, []);
-
-  const handleApprove = async (application: Application) => {
-    setProcessingId(application.id);
-    try {
-      // Grants the therapist role, makes the profile discoverable, and
-      // marks the application approved — all three atomically, with the
-      // same required-field floor missingRequired()/checksFor() already
-      // enforces client-side (disabling the button below) re-checked
-      // server-side, so approving an incomplete profile isn't possible
-      // just by skipping the UI and calling the old three writes directly.
-      const { error } = await supabase.rpc('admin_approve_therapist_application' as any, {
-        _application_id: application.id,
-      });
-
-      if (error) throw error;
-
-      // Send congratulations email (fire-and-forget — don't block on email errors)
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        await supabase.functions.invoke('send-credential-notification', {
-          body: { type: 'credential_approved', therapistId: application.user_id },
-          headers: session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {},
-        });
-      } catch (_emailErr) {
-        // Email failure should not block the approval success
-      }
-
-      toast({
-        title: t('therapistApplications.toastApprovedTitle'),
-        description: t('therapistApplications.toastApprovedDescription'),
-      });
-
-      await fetchApplications();
-    } catch (error: any) {
-      // Shouldn't normally be reachable — the Approve button below is
-      // already disabled while required fields are missing — but the RPC
-      // re-checks server-side regardless of how it's called, so surface a
-      // readable message rather than the raw "missing_required_fields:..."
-      // exception text if it ever is.
-      const missingMatch = typeof error?.message === 'string' && error.message.match(/^missing_required_fields:(.*)$/);
-      toast({
-        title: t('therapistApplications.error'),
-        description: missingMatch
-          ? t('therapistApplications.toastApproveMissingFields', { fields: missingMatch[1].split(',').join(', ') })
-          : error.message || t('therapistApplications.toastApproveFailedDescription'),
-        variant: 'destructive',
-      });
-    } finally {
-      setProcessingId(null);
-    }
-  };
-
-  const openRejectDialog = (application: Application) => {
-    setSelectedApplication(application);
-    setRejectionReason('');
-    setRejectDialogOpen(true);
-  };
-
-  const handleReject = async () => {
-    if (!selectedApplication) return;
-    
-    setProcessingId(selectedApplication.id);
-    try {
-      const { error } = await supabase
-        .from('therapist_applications')
-        .update({
-          status: 'rejected',
-          reviewed_at: new Date().toISOString(),
-          reviewed_by: user?.id,
-          rejection_reason: rejectionReason || null,
-        })
-        .eq('id', selectedApplication.id);
-
-      if (error) throw error;
-
-      // Send rejection email (fire-and-forget)
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        await supabase.functions.invoke('send-credential-notification', {
-          body: {
-            type: 'credential_rejected',
-            therapistId: selectedApplication.user_id,
-            rejectionReason: rejectionReason || undefined,
-          },
-          headers: session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {},
-        });
-      } catch (_emailErr) {
-        // Email failure should not block the rejection
-      }
-
-      toast({
-        title: t('therapistApplications.toastRejectedTitle'),
-        description: t('therapistApplications.toastRejectedDescription'),
-      });
-
-      setRejectDialogOpen(false);
-      await fetchApplications();
-    } catch (error: any) {
-      toast({
-        title: t('therapistApplications.error'),
-        description: error.message || t('therapistApplications.toastRejectFailedDescription'),
-        variant: 'destructive',
-      });
-    } finally {
-      setProcessingId(null);
-    }
-  };
-
-  const pendingCount = applications.filter(a => a.status === 'pending').length;
-  const approvedCount = applications.filter(a => a.status === 'approved').length;
-  const rejectedCount = applications.filter(a => a.status === 'rejected').length;
+  const list = (apps: Application[], empty: string) => failed ? <LoadFailed onRetry={retry} />
+    : !state ? loading
+    : apps.length === 0 ? <p className="py-8 text-center text-[16px] text-muted-foreground">{empty}</p>
+    : <AdminList>{apps.map(row)}</AdminList>;
 
   return (
-    <div className="space-y-6">
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
-        <Card className="border-amber-500/30 bg-amber-50/50 dark:bg-amber-950/20">
-          <CardContent className="pt-4 text-center">
-            <Clock className="h-6 w-6 mx-auto text-amber-500 mb-2" />
-            <div className="text-2xl font-bold text-foreground">{pendingCount}</div>
-            <div className="text-sm text-muted-foreground">{t('therapistApplications.pending')}</div>
-          </CardContent>
-        </Card>
-        <Card className="border-green-500/30 bg-green-50/50 dark:bg-green-950/20">
-          <CardContent className="pt-4 text-center">
-            <CheckCircle2 className="h-6 w-6 mx-auto text-green-500 mb-2" />
-            <div className="text-2xl font-bold text-foreground">{approvedCount}</div>
-            <div className="text-sm text-muted-foreground">{t('therapistApplications.approved')}</div>
-          </CardContent>
-        </Card>
-        <Card className="border-red-500/30 bg-red-50/50 dark:bg-red-950/20">
-          <CardContent className="pt-4 text-center">
-            <XCircle className="h-6 w-6 mx-auto text-red-500 mb-2" />
-            <div className="text-2xl font-bold text-foreground">{rejectedCount}</div>
-            <div className="text-sm text-muted-foreground">{t('therapistApplications.rejected')}</div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Refresh Button */}
-      <div className="flex justify-end">
-        <Button variant="outline" size="sm" onClick={fetchApplications} disabled={loading}>
-          <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
-          {t('therapistApplications.refresh')}
-        </Button>
-      </div>
-
-      {/* Applications List */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('therapistApplications.cardTitle')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {loading ? (
-            <div className="flex items-center justify-center py-8">
-              <BrandLoader className="h-8 w-8 animate-spin text-primary" />
-            </div>
-          ) : applications.length === 0 ? (
-            <EmptyState title={t('therapistApplications.noApplicationsYet')} compact />
-          ) : (
-            <div className="space-y-4">
-              {applications.map((application) => (
-                <div
-                  key={application.id}
-                  className="p-4 border border-border rounded-lg overflow-hidden"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
-                    <div className="flex items-start gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center shrink-0">
-                        <User className="h-5 w-5 text-muted-foreground" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="font-medium text-foreground truncate">
-                          {application.full_name || application.profile?.nickname || t('therapistApplications.noName')}
-                        </div>
-                        <div className="flex items-center gap-1 text-sm text-muted-foreground min-w-0">
-                          <Mail className="h-3 w-3 shrink-0" />
-                          <span className="truncate">{application.profile?.email || t('therapistApplications.unknownEmail')}</span>
-                        </div>
-                        <div className="text-xs text-muted-foreground mt-1">
-                          {t('therapistApplications.appliedLabel', { date: format(new Date(application.submitted_at), 'MMM d, yyyy HH:mm') })}
-                        </div>
-                        {application.status !== 'pending' && application.reviewed_at && (
-                          <div className="text-xs text-muted-foreground mt-0.5">
-                            {t('therapistApplications.reviewedOnLabel')}: {format(new Date(application.reviewed_at), 'MMM d, yyyy HH:mm')}
-                            {application.status === 'rejected' && application.rejection_reason && (
-                              <span> · {t('therapistApplications.rejectionReasonInlineLabel')}: {application.rejection_reason}</span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap sm:justify-end shrink-0">
-                      <Badge
-                        variant={
-                          application.status === 'pending' ? 'secondary' :
-                          application.status === 'approved' ? 'default' : 'destructive'
-                        }
-                        className="shrink-0"
-                      >
-                        {t(`therapistApplications.${application.status}`)}
-                      </Badge>
-
-                      {application.status === 'pending' && (
-                        <div className="flex gap-2 flex-wrap">
-                          <Button
-                            size="sm"
-                            variant="default"
-                            className="bg-primary hover:bg-primary/90"
-                            onClick={() => handleApprove(application)}
-                            disabled={processingId === application.id || missingRequired(checksFor(application)).length > 0}
-                            title={missingRequired(checksFor(application)).length > 0 ? 'Required items are missing' : undefined}
-                          >
-                            {processingId === application.id ? (
-                              <BrandLoader className="h-4 w-4 animate-spin" />
-                            ) : (
-                              <>
-                                <CheckCircle2 className="h-4 w-4 mr-1" />
-                                {t('therapistApplications.approve')}
-                              </>
-                            )}
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="text-destructive border-destructive/40 hover:bg-destructive/10"
-                            onClick={() => openRejectDialog(application)}
-                            disabled={processingId === application.id}
-                          >
-                            <XCircle className="h-4 w-4 mr-1" />
-                            {t('therapistApplications.reject')}
-                          </Button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {application.status === 'pending' && (
-                    <div className="mt-3"><ApplicationReviewPanel applicationId={application.id} checks={checksFor(application)} /></div>
-                  )}
-                  {/* Application Details */}
-                  <ApplicationDetails application={application} t={t} />
-                </div>
-              ))}
-            </div>
-
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Reject Dialog */}
-      <Dialog open={rejectDialogOpen} onOpenChange={setRejectDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('therapistApplications.rejectDialogTitle')}</DialogTitle>
-            <DialogDescription>
-              {t('therapistApplications.rejectDialogDescription')}
-            </DialogDescription>
-          </DialogHeader>
-          <Textarea
-            placeholder={t('therapistApplications.rejectReasonPlaceholder')}
-            value={rejectionReason}
-            onChange={(e) => setRejectionReason(e.target.value)}
-            rows={3}
-          />
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setRejectDialogOpen(false)}>
-              {t('therapistApplications.cancel')}
-            </Button>
-            <Button variant="destructive" onClick={handleReject} disabled={processingId !== null}>
-              {processingId !== null ? (
-                <BrandLoader className="h-4 w-4 animate-spin" />
-              ) : (
-                t('therapistApplications.rejectApplicationBtn')
-              )}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </div>
+    <AdminTabs
+      id="applications"
+      label={t('adminConsole.nav.applications', 'Applications')}
+      active={view}
+      onChange={onView}
+      tabs={[
+        { key: 'waiting', label: say('Waiting') },
+        { key: 'licences', label: say('Licences') },
+        { key: 'decided', label: say('Decided') },
+      ]}
+    >
+      {view === 'waiting' && list(waiting, say('Nobody is waiting.'))}
+      {view === 'licences' && <VerificationRequestsTab onChanged={onChanged} />}
+      {view === 'decided' && list(decided, say('No decisions yet.'))}
+    </AdminTabs>
   );
 }

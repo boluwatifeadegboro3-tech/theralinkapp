@@ -1,19 +1,24 @@
 import { useState, useEffect } from 'react';
-import { Users, PoundSterling, CheckCircle2, Clock, XCircle, Pause, Play } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useTranslation } from 'react-i18next';
+import { MoreHorizontal } from 'lucide-react';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { BrandLoader } from '@/components/BrandLoader';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
-import { useTranslation } from 'react-i18next';
+import { AdminList, AdminRow } from './AdminList';
+import { AdminTabs } from './AdminTabs';
 
 interface Circle {
   id: string;
@@ -89,113 +94,59 @@ export function ModeratorAssignmentsTab() {
   const [newNotes, setNewNotes] = useState('');
   const [assignDialogOpen, setAssignDialogOpen] = useState(false);
   const [assigning, setAssigning] = useState(false);
+  const [view, setView] = useState<'assignments' | 'sessions' | 'payouts'>('assignments');
+  const [ending, setEnding] = useState<Assignment | null>(null);
+
+  const { failed, setFailed, attempt, retry } = useLoadAttempt();
 
   const fetchData = async () => {
-    setLoading(true);
-    
-    // Fetch circles
-    const { data: circlesData } = await supabase
-      .from('circles')
-      .select('id, title, topic, day_of_week, start_time, circle_label')
-      .order('title');
-    if (circlesData) setCircles(circlesData);
-    
-    // Fetch therapists (users with therapist role)
-    const { data: roleData } = await supabase
-      .from('user_roles')
-      .select('user_id')
-      .eq('role', 'therapist');
-    
-    if (roleData && roleData.length > 0) {
-      const therapistIds = roleData.map(r => r.user_id);
-      const { data: profilesData } = await supabase
-        .from('profiles')
-        .select('id, email, nickname')
-        .in('id', therapistIds);
-      if (profilesData) setTherapists(profilesData);
+    setFailed(false);
+    const [circleRows, roleRows, assignmentRows, sessionRows, payoutRows] = await Promise.all([
+      supabase.from('circles').select('id, title, topic, day_of_week, start_time, circle_label').order('title'),
+      supabase.from('user_roles').select('user_id').eq('role', 'therapist'),
+      supabase.from('circle_moderator_assignments').select('*').order('assigned_at', { ascending: false }),
+      supabase.from('moderator_sessions').select('*').in('status', ['pending', 'approved']).order('session_date', { ascending: false }),
+      supabase.from('moderator_payouts').select('*').order('created_at', { ascending: false }),
+    ]);
+    const roleIds = (roleRows.data ?? []).map((r) => r.user_id);
+    const ids = [...new Set([
+      ...roleIds,
+      ...[...(assignmentRows.data ?? []), ...(sessionRows.data ?? []), ...(payoutRows.data ?? [])].map((r) => r.therapist_user_id),
+    ])];
+    const people = ids.length
+      ? await supabase.from('profiles').select('id, email, nickname').in('id', ids)
+      : { data: [] as Therapist[], error: null };
+
+    if ([circleRows, roleRows, assignmentRows, sessionRows, payoutRows, people].some((r) => r.error)) {
+      setFailed(true);
+      setLoading(false);
+      return;
     }
-    
-    // Fetch assignments
-    const { data: assignmentsData } = await supabase
-      .from('circle_moderator_assignments')
-      .select('*')
-      .order('assigned_at', { ascending: false });
-    
-    if (assignmentsData) {
-      const enrichedAssignments: Assignment[] = [];
-      for (const assignment of assignmentsData) {
-        const circle = circlesData?.find(c => c.id === assignment.circle_id);
-        const { data: therapistProfile } = await supabase
-          .from('profiles')
-          .select('id, email, nickname')
-          .eq('id', assignment.therapist_user_id)
-          .single();
-        
-        enrichedAssignments.push({
-          ...assignment,
-          circle,
-          therapist: therapistProfile || undefined,
-        });
-      }
-      setAssignments(enrichedAssignments);
-    }
-    
-    // Fetch pending sessions
-    const { data: sessionsData } = await supabase
-      .from('moderator_sessions')
-      .select('*')
-      .in('status', ['pending', 'approved'])
-      .order('session_date', { ascending: false });
-    
-    if (sessionsData) {
-      const enrichedSessions: ModeratorSession[] = [];
-      for (const session of sessionsData) {
-        const circle = circlesData?.find(c => c.id === session.circle_id);
-        const { data: therapistProfile } = await supabase
-          .from('profiles')
-          .select('id, email, nickname')
-          .eq('id', session.therapist_user_id)
-          .single();
-        
-        enrichedSessions.push({
-          ...session,
-          circle,
-          therapist: therapistProfile || undefined,
-        });
-      }
-      setSessions(enrichedSessions);
-    }
-    
-    // Fetch payouts
-    const { data: payoutsData } = await supabase
-      .from('moderator_payouts')
-      .select('*')
-      .order('created_at', { ascending: false });
-    
-    if (payoutsData) {
-      const enrichedPayouts: Payout[] = [];
-      for (const payout of payoutsData) {
-        const { data: therapistProfile } = await supabase
-          .from('profiles')
-          .select('id, email, nickname')
-          .eq('id', payout.therapist_user_id)
-          .single();
-        
-        enrichedPayouts.push({
-          ...payout,
-          therapist: therapistProfile || undefined,
-        });
-      }
-      setPayouts(enrichedPayouts);
-    }
-    
+    const circle = (id: string) => circleRows.data?.find((c) => c.id === id);
+    const therapist = (id: string) => people.data?.find((p) => p.id === id);
+    setCircles(circleRows.data ?? []);
+    setTherapists((people.data ?? []).filter((p) => roleIds.includes(p.id)));
+    setAssignments((assignmentRows.data ?? []).map((a) => ({ ...a, circle: circle(a.circle_id), therapist: therapist(a.therapist_user_id) })));
+    setSessions((sessionRows.data ?? []).map((x) => ({ ...x, circle: circle(x.circle_id), therapist: therapist(x.therapist_user_id) })));
+    setPayouts((payoutRows.data ?? []).map((x) => ({ ...x, therapist: therapist(x.therapist_user_id) })));
     setLoading(false);
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchData run after its awaited Supabase calls resolve, not synchronously in this effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads on mount and on "Try again"
     fetchData();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempt]);
+
+  const statusName = (status: string) => ({
+    active: t('moderatorAssignments.statusActive'),
+    paused: t('moderatorAssignments.statusPaused'),
+    terminated: t('moderatorAssignments.statusTerminated'),
+    pending: t('moderatorAssignments.statusPending'),
+    approved: t('moderatorAssignments.statusApproved'),
+    paid: t('moderatorAssignments.statusPaid'),
+    completed: t('moderatorAssignments.statusCompleted'),
+  }[status] ?? status);
 
   const sendNotification = async (
     type: 'assignment_created' | 'session_approved' | 'session_rejected',
@@ -265,7 +216,7 @@ export function ModeratorAssignmentsTab() {
     
     const { error } = await supabase
       .from('circle_moderator_assignments')
-      .update({ status: newStatus })
+      .update({ status: statusName(newStatus) })
       .eq('id', assignmentId);
     
     if (error) {
@@ -347,27 +298,6 @@ export function ModeratorAssignmentsTab() {
     }
   };
 
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case 'active':
-        return <Badge className="bg-emerald-500">{t('moderatorAssignments.statusActive')}</Badge>;
-      case 'paused':
-        return <Badge variant="secondary">{t('moderatorAssignments.statusPaused')}</Badge>;
-      case 'terminated':
-        return <Badge variant="destructive">{t('moderatorAssignments.statusTerminated')}</Badge>;
-      case 'pending':
-        return <Badge variant="outline" className="border-amber-500 text-amber-600">{t('moderatorAssignments.statusPending')}</Badge>;
-      case 'approved':
-        return <Badge className="bg-blue-500">{t('moderatorAssignments.statusApproved')}</Badge>;
-      case 'paid':
-        return <Badge className="bg-emerald-500">{t('moderatorAssignments.statusPaid')}</Badge>;
-      case 'completed':
-        return <Badge className="bg-emerald-500">{t('moderatorAssignments.statusCompleted')}</Badge>;
-      default:
-        return <Badge variant="outline">{status}</Badge>;
-    }
-  };
-
   const days = t('moderatorAssignments.days', { returnObjects: true }) as string[];
   const getDayName = (day: number | null) => {
     if (day === null) return '';
@@ -379,72 +309,34 @@ export function ModeratorAssignmentsTab() {
     c => !assignments.some(a => a.circle_id === c.id && a.status === 'active')
   );
 
-  const pendingSessions = sessions.filter(s => s.status === 'pending');
-  const approvedSessions = sessions.filter(s => s.status === 'approved');
+  const pendingSessions = sessions.filter((x) => x.status === 'pending');
+  const personName = (p?: Therapist) => p?.nickname || p?.email || t('moderatorAssignments.unknown');
+  const circleName = (c?: Circle) => c?.title || t('moderatorAssignments.unknown');
+  const money = (amount: number) => `£${Number(amount).toFixed(2)}`;
+  const line = (...parts: (string | null | undefined | false)[]) => parts.filter(Boolean).join(' · ');
+  const none = (text: string) => <p className="px-1 text-[16px] text-muted-foreground">{text}</p>;
 
-  if (loading) {
-    return (
-      <Card>
-        <CardContent className="py-8 text-center text-muted-foreground">
-          {t('moderatorAssignments.loading')}
-        </CardContent>
-      </Card>
-    );
-  }
+  if (failed) return <LoadFailed onRetry={retry} />;
+  if (loading) return <BrandLoader />;
 
   return (
-    <div className="space-y-6">
-      {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <div className="text-3xl font-bold text-primary">
-              {assignments.filter(a => a.status === 'active').length}
-            </div>
-            <div className="text-sm text-muted-foreground">{t('moderatorAssignments.statActiveAssignments')}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <div className="text-3xl font-bold text-amber-500">{pendingSessions.length}</div>
-            <div className="text-sm text-muted-foreground">{t('moderatorAssignments.statPendingSessions')}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <div className="text-3xl font-bold text-blue-500">{approvedSessions.length}</div>
-            <div className="text-sm text-muted-foreground">{t('moderatorAssignments.statReadyForPayout')}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <div className="text-3xl font-bold text-emerald-500">
-              £{approvedSessions.reduce((sum, s) => sum + Number(s.rate_applied), 0).toFixed(0)}
-            </div>
-            <div className="text-sm text-muted-foreground">{t('moderatorAssignments.statPendingPayouts')}</div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Tabs defaultValue="assignments" className="space-y-4">
-        <div className="flex items-center justify-between">
-          <TabsList>
-            <TabsTrigger value="assignments">{t('moderatorAssignments.tabAssignments')}</TabsTrigger>
-            <TabsTrigger value="sessions">
-              {t('moderatorAssignments.tabSessions')}
-              {pendingSessions.length > 0 && (
-                <Badge variant="destructive" className="ml-2 h-5 w-5 p-0 text-xs flex items-center justify-center">
-                  {pendingSessions.length}
-                </Badge>
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="payouts">{t('moderatorAssignments.tabPayouts')}</TabsTrigger>
-          </TabsList>
-
+    <>
+      <AdminTabs<'assignments' | 'sessions' | 'payouts'>
+        id="moderators"
+        label={t('moderatorAssignments.assignmentsCardTitle')}
+        active={view}
+        onChange={setView}
+        tabs={[
+          { key: 'assignments', label: t('moderatorAssignments.tabAssignments') },
+          { key: 'sessions', label: pendingSessions.length ? `${t('moderatorAssignments.tabSessions')} (${pendingSessions.length})` : t('moderatorAssignments.tabSessions') },
+          { key: 'payouts', label: t('moderatorAssignments.tabPayouts') },
+        ]}
+      >
+        {view === 'assignments' && (
+          <>
           <Dialog open={assignDialogOpen} onOpenChange={setAssignDialogOpen}>
             <DialogTrigger asChild>
-              <Button>
-                <Users className="h-4 w-4 mr-2" />
+              <Button className="mb-6 w-full">
                 {t('moderatorAssignments.assignTherapistBtn')}
               </Button>
             </DialogTrigger>
@@ -500,18 +392,15 @@ export function ModeratorAssignmentsTab() {
 
                 <div className="space-y-2">
                   <Label htmlFor="moderator-assignment-rate">{t('moderatorAssignments.rateLabel')}</Label>
-                  <div className="relative">
-                    <PoundSterling className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
+                                      <Input
                       id="moderator-assignment-rate"
                       type="number"
                       step="0.01"
                       min="0"
                       value={newRate}
                       onChange={(e) => setNewRate(e.target.value)}
-                      className="pl-9"
                     />
-                  </div>
+                  
                 </div>
 
                 <div className="space-y-2">
@@ -538,235 +427,88 @@ export function ModeratorAssignmentsTab() {
               </DialogFooter>
             </DialogContent>
           </Dialog>
-        </div>
+            {assignments.length === 0 ? none(t('moderatorAssignments.noAssignmentsYet')) : (
+              <AdminList>
+                {assignments.map((a) => (
+                  <AdminRow
+                    key={a.id}
+                    title={circleName(a.circle)}
+                    sub={line(personName(a.therapist), getDayName(a.circle?.day_of_week ?? null), money(a.rate_per_session), statusName(a.status))}
+                    value={a.status === 'terminated' ? null : (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="icon" className="h-11 w-11" aria-label={`${t('moderatorAssignments.colActions')}: ${circleName(a.circle)}`}>
+                            <MoreHorizontal className="h-5 w-5" aria-hidden="true" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem onSelect={() => handleToggleStatus(a.id, a.status)}>
+                            {a.status === 'active' ? t('moderatorAssignments.pauseAssignmentAria') : t('moderatorAssignments.resumeAssignmentAria')}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="text-destructive" onSelect={() => setEnding(a)}>
+                            {t('moderatorAssignments.terminateAssignmentAria')}
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
+                  />
+                ))}
+              </AdminList>
+            )}
+          </>
+        )}
 
-        {/* Assignments Tab */}
-        <TabsContent value="assignments">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-primary" />
-                {t('moderatorAssignments.assignmentsCardTitle')}
-              </CardTitle>
-              <CardDescription>
-                {t('moderatorAssignments.assignmentsCardDescription')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              {assignments.length === 0 ? (
-                <p className="text-center text-muted-foreground py-8">
-                  {t('moderatorAssignments.noAssignmentsYet')}
+        {view === 'sessions' && (sessions.length === 0 ? none(t('moderatorAssignments.noSessionsYet')) : (
+          <AdminList>
+            {sessions.map((x) => (
+              <li key={x.id} className="px-5 py-4">
+                <p className="text-[16px] font-semibold text-foreground">{circleName(x.circle)}</p>
+                <p className="mt-0.5 text-[14px] text-muted-foreground">
+                  {line(personName(x.therapist), format(new Date(x.session_date), 'MMM d, yyyy'), x.duration_minutes && `${x.duration_minutes} ${t('moderatorAssignments.minutesSuffix')}`, x.attendee_count != null && `${t('moderatorAssignments.colAttendees')}: ${x.attendee_count}`)}
                 </p>
-              ) : (
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>{t('moderatorAssignments.colCircle')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colTherapist')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colRate')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colStatus')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colAssigned')}</TableHead>
-                      <TableHead className="text-right">{t('moderatorAssignments.colActions')}</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {assignments.map(assignment => (
-                      <TableRow key={assignment.id}>
-                        <TableCell>
-                          <div>
-                            <p className="font-medium">{assignment.circle?.circle_label ? `[${assignment.circle.circle_label}] ` : ''}{assignment.circle?.title || t('moderatorAssignments.unknown')}</p>
-                            <p className="text-sm text-muted-foreground">
-                              {getDayName(assignment.circle?.day_of_week ?? null)}
-                            </p>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          {assignment.therapist?.nickname || assignment.therapist?.email || t('moderatorAssignments.unknown')}
-                        </TableCell>
-                        <TableCell>£{Number(assignment.rate_per_session).toFixed(2)}</TableCell>
-                        <TableCell>{getStatusBadge(assignment.status)}</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">
-                          {format(new Date(assignment.assigned_at), 'MMM d, yyyy')}
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex items-center justify-end gap-2">
-                            {assignment.status !== 'terminated' && (
-                              <>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => handleToggleStatus(assignment.id, assignment.status)}
-                                  aria-label={assignment.status === 'active'
-                                    ? t('moderatorAssignments.pauseAssignmentAria')
-                                    : t('moderatorAssignments.resumeAssignmentAria')}
-                                >
-                                  {assignment.status === 'active' ? (
-                                    <Pause className="h-4 w-4" />
-                                  ) : (
-                                    <Play className="h-4 w-4" />
-                                  )}
-                                </Button>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  className="text-destructive hover:text-destructive"
-                                  onClick={() => handleTerminateAssignment(assignment.id)}
-                                  aria-label={t('moderatorAssignments.terminateAssignmentAria')}
-                                >
-                                  <XCircle className="h-4 w-4" />
-                                </Button>
-                              </>
-                            )}
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
+                <p className="mt-0.5 text-[14px] text-muted-foreground">{line(money(x.rate_applied), statusName(x.status))}</p>
+                {x.status === 'pending' && (
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <Button onClick={() => handleApproveSession(x.id)}>{t('moderatorAssignments.approveSessionAria')}</Button>
+                    <Button variant="outline" onClick={() => handleRejectSession(x.id)}>{t('moderatorAssignments.rejectSessionAria')}</Button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </AdminList>
+        ))}
 
-        {/* Sessions Tab */}
-        <TabsContent value="sessions">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Clock className="h-5 w-5 text-amber-500" />
-                {t('moderatorAssignments.sessionsCardTitle')}
-              </CardTitle>
-              <CardDescription>
-                {t('moderatorAssignments.sessionsCardDescription')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              {sessions.length === 0 ? (
-                <p className="text-center text-muted-foreground py-8">
-                  {t('moderatorAssignments.noSessionsYet')}
+        {view === 'payouts' && (payouts.length === 0 ? none(t('moderatorAssignments.noPayoutsYet')) : (
+          <AdminList>
+            {payouts.map((x) => (
+              <li key={x.id} className="px-5 py-4">
+                <p className="flex justify-between gap-4 text-[16px] font-semibold text-foreground"><span className="min-w-0 break-words">{personName(x.therapist)}</span><span className="tabular-nums">{money(x.total_amount)}</span></p>
+                <p className="mt-0.5 text-[14px] text-muted-foreground">
+                  {line(`${format(new Date(x.period_start), 'MMM d')} - ${format(new Date(x.period_end), 'MMM d, yyyy')}`, `${t('moderatorAssignments.colSessions')}: ${x.total_sessions}`, statusName(x.status))}
                 </p>
-              ) : (
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>{t('moderatorAssignments.colDate')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colCircle')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colTherapist')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colDuration')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colAttendees')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colAmount')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colStatus')}</TableHead>
-                      <TableHead className="text-right">{t('moderatorAssignments.colActions')}</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {sessions.map(session => (
-                      <TableRow key={session.id}>
-                        <TableCell>
-                          {format(new Date(session.session_date), 'MMM d, yyyy')}
-                        </TableCell>
-                        <TableCell>{session.circle?.circle_label ? `[${session.circle.circle_label}] ` : ''}{session.circle?.title || t('moderatorAssignments.unknown')}</TableCell>
-                        <TableCell>
-                          {session.therapist?.nickname || session.therapist?.email || t('moderatorAssignments.unknown')}
-                        </TableCell>
-                        <TableCell>{session.duration_minutes || '-'} {t('moderatorAssignments.minutesSuffix')}</TableCell>
-                        <TableCell>{session.attendee_count || '-'}</TableCell>
-                        <TableCell>£{Number(session.rate_applied).toFixed(2)}</TableCell>
-                        <TableCell>{getStatusBadge(session.status)}</TableCell>
-                        <TableCell className="text-right">
-                          {session.status === 'pending' && (
-                            <div className="flex items-center justify-end gap-2">
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="text-emerald-600 hover:text-emerald-700"
-                                onClick={() => handleApproveSession(session.id)}
-                                aria-label={t('moderatorAssignments.approveSessionAria')}
-                              >
-                                <CheckCircle2 className="h-4 w-4" />
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="text-destructive hover:text-destructive"
-                                onClick={() => handleRejectSession(session.id)}
-                                aria-label={t('moderatorAssignments.rejectSessionAria')}
-                              >
-                                <XCircle className="h-4 w-4" />
-                              </Button>
-                            </div>
-                          )}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
+                {x.status === 'pending' && (
+                  <Button variant="outline" className="mt-4" onClick={() => handleMarkPaid(x.id)}>{t('moderatorAssignments.markPaidBtn')}</Button>
+                )}
+              </li>
+            ))}
+          </AdminList>
+        ))}
+      </AdminTabs>
 
-        {/* Payouts Tab */}
-        <TabsContent value="payouts">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <PoundSterling className="h-5 w-5 text-emerald-500" />
-                {t('moderatorAssignments.payoutsCardTitle')}
-              </CardTitle>
-              <CardDescription>
-                {t('moderatorAssignments.payoutsCardDescription')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              {payouts.length === 0 ? (
-                <p className="text-center text-muted-foreground py-8">
-                  {t('moderatorAssignments.noPayoutsYet')}
-                </p>
-              ) : (
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>{t('moderatorAssignments.colTherapist')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colPeriod')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colSessions')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colAmount')}</TableHead>
-                      <TableHead>{t('moderatorAssignments.colStatus')}</TableHead>
-                      <TableHead className="text-right">{t('moderatorAssignments.colActions')}</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {payouts.map(payout => (
-                      <TableRow key={payout.id}>
-                        <TableCell>
-                          {payout.therapist?.nickname || payout.therapist?.email || t('moderatorAssignments.unknown')}
-                        </TableCell>
-                        <TableCell className="text-sm">
-                          {format(new Date(payout.period_start), 'MMM d')} - {format(new Date(payout.period_end), 'MMM d, yyyy')}
-                        </TableCell>
-                        <TableCell>{payout.total_sessions}</TableCell>
-                        <TableCell>£{Number(payout.total_amount).toFixed(2)}</TableCell>
-                        <TableCell>{getStatusBadge(payout.status)}</TableCell>
-                        <TableCell className="text-right">
-                          {payout.status === 'pending' && (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => handleMarkPaid(payout.id)}
-                            >
-                              {t('moderatorAssignments.markPaidBtn')}
-                            </Button>
-                          )}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
-    </div>
+      <AlertDialog open={!!ending} onOpenChange={(open) => !open && setEnding(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('moderatorAssignments.terminateAssignmentAria')}</AlertDialogTitle>
+            <AlertDialogDescription>{ending && line(personName(ending.therapist), circleName(ending.circle))}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('moderatorAssignments.cancel')}</AlertDialogCancel>
+            <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={() => ending && handleTerminateAssignment(ending.id)}>
+              {t('moderatorAssignments.terminateAssignmentAria')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }

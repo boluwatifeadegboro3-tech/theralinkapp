@@ -31,6 +31,7 @@ export function useAdminCredentials() {
   const { toast } = useToast();
   const [credentials, setCredentials] = useState<(TherapistCredential & { therapist?: { nickname: string | null; email: string } })[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   const fetchAllCredentials = useCallback(async () => {
     setLoading(true);
@@ -43,23 +44,17 @@ export function useAdminCredentials() {
       if (error) throw error;
 
       // Enrich with therapist profile info
-      const enriched = [];
-      for (const cred of data || []) {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('nickname, email')
-          .eq('id', cred.therapist_user_id)
-          .single();
-
-        enriched.push({
-          ...cred,
-          therapist: profile || undefined,
-        } as TherapistCredential & { therapist?: { nickname: string | null; email: string } });
+      const rows = data || [];
+      const people = new Map<string, { nickname: string | null; email: string }>();
+      for (let i = 0; i < rows.length; i += 100) {
+        const { data: found } = await supabase.from('profiles').select('id, nickname, email').in('id', rows.slice(i, i + 100).map((c) => c.therapist_user_id));
+        (found ?? []).forEach((p) => people.set(p.id, p));
       }
-
-      setCredentials(enriched);
+      setCredentials(rows.map((cred) => ({ ...cred, therapist: people.get(cred.therapist_user_id) }) as TherapistCredential & { therapist?: { nickname: string | null; email: string } }));
+      setFailed(false);
     } catch (err: any) {
       console.error('Error fetching credentials:', err);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -205,7 +200,7 @@ export function useAdminCredentials() {
   };
 
   // Generate signed URL for secure document access (1 hour expiry)
-  const getSignedDocumentUrl = async (filePath: string): Promise<string | null> => {
+  const getSignedDocumentUrl = useCallback(async (filePath: string): Promise<string | null> => {
     try {
       const { data, error } = await supabase.storage
         .from('therapist-credentials')
@@ -217,11 +212,12 @@ export function useAdminCredentials() {
       console.error('Error generating signed URL:', err);
       return null;
     }
-  };
+  }, []);
 
   return {
     credentials,
     loading,
+    failed,
     approveCredential,
     rejectCredential,
     refreshCredentials: fetchAllCredentials,

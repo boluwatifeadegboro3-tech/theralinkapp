@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, Cell } from 'recharts';
 import { BookOpen } from 'lucide-react';
 import type { TrackStats } from '@/hooks/useAdminAnalytics';
 import { useTranslation } from 'react-i18next';
@@ -62,8 +62,7 @@ export function TrackPopularityChart({
         </div>
 
         {topTracks.length > 0 ? (
-          <ChartContainer config={chartConfig} className="h-[200px]">
-            <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer config={chartConfig} className="aspect-auto w-full h-[200px]">
               <BarChart 
                 data={topTracks} 
                 layout="vertical"
@@ -85,7 +84,6 @@ export function TrackPopularityChart({
                   ))}
                 </Bar>
               </BarChart>
-            </ResponsiveContainer>
           </ChartContainer>
         ) : (
           <div className="h-[200px] flex items-center justify-center text-muted-foreground">

@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
+import { useApplicationAsk, usePartName } from '@/hooks/useApplicationAsk';
 import { useSay } from '@/i18n/plain';
 
 export default function TherapistPending() {
@@ -18,6 +19,8 @@ export default function TherapistPending() {
   const navigate = useNavigate();
   const { user, signOut, loading: authLoading } = useAuth();
   const { status, rejectionReason, loading, refetch } = useTherapistApplicationStatus(user?.id);
+  const { parts: asked } = useApplicationAsk(user?.id, status);
+  const partName = usePartName();
 
   // Redirect unauthenticated users
   useEffect(() => {
@@ -109,6 +112,15 @@ export default function TherapistPending() {
       <main className="mx-auto max-w-2xl px-5 py-6 pb-12">
         {status === 'pending' && (
           <>
+            {asked.length > 0 && (
+              <section aria-labelledby="asked-title" className="mb-6 rounded-3xl bg-warning/15 px-5 py-5">
+                <h2 id="asked-title" className="font-sans text-[17px] font-semibold text-foreground">{say('We need a little more from you')}</h2>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] text-foreground">
+                  {asked.map((p) => <li key={p.key}>{partName(p.key)}</li>)}
+                </ul>
+                <Button className="mt-4 h-12 w-full rounded-full" onClick={() => navigate('/therapist/onboarding')}>{say('Add what is missing')}</Button>
+              </section>
+            )}
             <ol className="rounded-3xl border border-border bg-card px-5 pt-5" aria-label={k('progressLabel')}>
               {steps.map((s, i) => (
                 <li key={s.title} className="relative flex gap-4 pb-5" aria-current={s.state === 'now' ? 'step' : undefined}>

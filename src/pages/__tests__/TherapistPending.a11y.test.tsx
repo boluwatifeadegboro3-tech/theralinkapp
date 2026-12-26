@@ -5,6 +5,7 @@ import { axe } from 'jest-axe';
 import TherapistPending from '../TherapistPending';
 
 let mockStatus = 'pending';
+let mockAsked: string[] = [];
 vi.mock('@/lib/auth', () => ({
   useAuth: () => ({ user: { id: 'u1', email: 'dr@example.com' }, signOut: vi.fn(), loading: false }),
 }));
@@ -13,7 +14,9 @@ vi.mock('@/hooks/useTherapistApplicationStatus', () => ({
 }));
 vi.mock('@/integrations/supabase/client', () => {
   const ch = { on: () => ch, subscribe: () => ch };
-  return { supabase: { channel: () => ch, removeChannel: vi.fn() } };
+  const q: any = { then: (ok: any) => Promise.resolve({ data: mockAsked.length ? [{ items: mockAsked }] : [], error: null }).then(ok) };
+  for (const m of ['select', 'eq', 'limit']) q[m] = () => q;
+  return { supabase: { channel: () => ch, removeChannel: vi.fn(), from: () => q } };
 });
 
 const renderPage = () => render(<MemoryRouter><TherapistPending /></MemoryRouter>);
@@ -36,5 +39,16 @@ describe('TherapistPending', () => {
     expect(screen.getByText('Licence number did not match')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /apply/i })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('names what an admin asked for and offers to add it, with no violations', async () => {
+    mockStatus = 'pending';
+    mockAsked = ['photo_id', 'photo'];
+    const { container } = renderPage();
+    expect(await screen.findByText('Photo ID')).toBeInTheDocument();
+    expect(screen.getByText('Profile photo')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add what is missing' })).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+    mockAsked = [];
   });
 });

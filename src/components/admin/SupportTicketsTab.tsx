@@ -1,17 +1,21 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, LifeBuoy, RotateCcw, Send } from 'lucide-react';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
-import { EmptyState } from '@/components/common/EmptyState';
+import { Textarea } from '@/components/ui/textarea';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { format } from '@/lib/dateFormat';
-import type { Profile } from './types';
+import { format, formatDistanceToNow } from '@/lib/dateFormat';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
+import { useSay } from '@/i18n/plain';
+import { AdminList, AdminRow } from './AdminList';
+import { AdminTabs } from './AdminTabs';
+import { PersonInitial } from './PeopleTab';
 
 interface TicketRow {
   id: string;
@@ -21,241 +25,168 @@ interface TicketRow {
   status: 'open' | 'in_progress' | 'resolved';
   updated_at: string;
 }
+interface MessageRow { id: string; sender_role: 'user' | 'admin'; body: string; created_at: string }
+type Person = { id: string; email: string; nickname: string | null };
 
-interface MessageRow {
-  id: string;
-  sender_role: 'user' | 'admin';
-  body: string;
-  created_at: string;
-}
-
-type Filter = 'active' | 'open' | 'in_progress' | 'resolved' | 'all';
-const FILTERS: { key: Filter; label: string }[] = [
-  { key: 'active', label: 'Needs attention' },
-  { key: 'open', label: 'Open' },
-  { key: 'in_progress', label: 'In progress' },
-  { key: 'resolved', label: 'Closed' },
-  { key: 'all', label: 'All' },
-];
-
-function statusTone(status: TicketRow['status']) {
-  if (status === 'resolved') return 'secondary';
-  if (status === 'in_progress') return 'default';
-  return 'outline';
-}
+/** Ids travel in the address of the request, which has a length limit. */
+const IDS_PER_READ = 100;
 
 interface SupportTicketsTabProps {
-  profiles: Pick<Profile, 'id' | 'email' | 'nickname'>[];
-  /** Ticket id to open, e.g. from a support-ticket notification's deep link. */
-  focusTicketId?: string | null;
+  /** The ticket on screen; it lives in the address, so a notification can open it. */
+  openId: string | null;
+  onOpen: (id: string | null) => void;
+  onChanged?: () => void;
 }
 
-/** Admin support inbox: ticket list on the left, full conversation with
- * reply and close/reopen on the right. */
-export function SupportTicketsTab({ profiles, focusTicketId }: SupportTicketsTabProps) {
-  const { t } = useTranslation('admin');
+/** Messages to Support: the list, or one conversation. */
+export function SupportTicketsTab({ openId, onOpen, onChanged }: SupportTicketsTabProps) {
+  const { t } = useTranslation(['admin', 'common']);
+  const say = useSay();
   const { user } = useAuth();
   const { toast } = useToast();
-  const [tickets, setTickets] = useState<TicketRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [filter, setFilter] = useState<Filter>('active');
-  const [messages, setMessages] = useState<MessageRow[]>([]);
-  const [threadLoading, setThreadLoading] = useState(false);
-  const [reply, setReply] = useState('');
+  const [tickets, setTickets] = useState<TicketRow[] | null>(null);
+  const [people, setPeople] = useState<Record<string, Person>>({});
+  const [view, setView] = useState<'waiting' | 'closed'>('waiting');
+  const [thread, setThread] = useState<{ id: string; messages: MessageRow[] } | null>(null);
+  // Kept per ticket, so stepping back to the list never loses a half-written reply.
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [sending, setSending] = useState(false);
-
-  const loadTickets = async () => {
-    const { data, error } = await (supabase as any)
-      .from('support_tickets')
-      .select('id, user_id, subject, category, status, updated_at')
-      .order('updated_at', { ascending: false });
-    if (error) toast({ title: 'Could not load tickets', description: error.message, variant: 'destructive' });
-    setTickets((data as TicketRow[]) || []);
-    setLoading(false);
-  };
+  const list = useLoadAttempt();
+  const conversation = useLoadAttempt();
+  const { setFailed: setListFailed, attempt: listAttempt } = list;
+  const { setFailed: setThreadFailed, attempt: threadAttempt } = conversation;
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
-    loadTickets();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    let live = true;
+    void (async () => {
+      const { data, error } = await (supabase as any).from('support_tickets')
+        .select('id, user_id, subject, category, status, updated_at').order('updated_at', { ascending: false });
+      if (!live) return;
+      setListFailed(!!error);
+      if (error) return;
+      const rows = (data as TicketRow[]) ?? [];
+      setTickets(rows);
+      const ids = [...new Set(rows.map((r) => r.user_id))];
+      for (let i = 0; i < ids.length && live; i += IDS_PER_READ) {
+        const { data: found } = await supabase.from('profiles').select('id, email, nickname').in('id', ids.slice(i, i + IDS_PER_READ));
+        if (live) setPeople((p) => ({ ...p, ...Object.fromEntries((found ?? []).map((x) => [x.id, x as Person])) }));
+      }
+    })().catch(() => { if (live) setListFailed(true); });
+    return () => { live = false; };
+  }, [listAttempt, setListFailed]);
 
   useEffect(() => {
-    if (focusTicketId && tickets.some((tk) => tk.id === focusTicketId)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to tickets arriving asynchronously from loadTickets, not a simple render-derivable value
-      setFilter('all');
-      setSelectedId(focusTicketId);
-    }
-  }, [focusTicketId, tickets]);
+    if (!openId) return;
+    let live = true;
+    (supabase as any).from('support_ticket_messages').select('id, sender_role, body, created_at')
+      .eq('ticket_id', openId).order('created_at', { ascending: true })
+      .then(({ data, error }: { data: MessageRow[] | null; error: unknown }) => {
+        if (!live) return;
+        setThreadFailed(!!error);
+        if (!error) setThread({ id: openId, messages: data ?? [] });
+      }, () => { if (live) setThreadFailed(true); });
+    return () => { live = false; };
+  }, [openId, threadAttempt, setThreadFailed]);
 
-  useEffect(() => {
-    if (!selectedId) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch keyed by selectedId; setState runs after the awaited call resolves, not synchronously in the effect
-    setThreadLoading(true);
-    setReply('');
-    (supabase as any)
-      .from('support_ticket_messages')
-      .select('id, sender_role, body, created_at')
-      .eq('ticket_id', selectedId)
-      .order('created_at', { ascending: true })
-      .then(({ data, error }: any) => {
-        if (error) toast({ title: 'Could not load ticket', description: error.message, variant: 'destructive' });
-        setMessages((data as MessageRow[]) || []);
-        setThreadLoading(false);
-      });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedId]);
-
-  const userLabel = (userId: string) => {
-    const p = profiles.find((pr) => pr.id === userId);
-    return p?.nickname || p?.email || t('supportTicketsTab.unknownUser', 'Unknown user');
-  };
-  const userEmail = (userId: string) => profiles.find((pr) => pr.id === userId)?.email;
-
-  const visible = useMemo(() => tickets.filter((tk) =>
-    filter === 'all' ? true : filter === 'active' ? tk.status !== 'resolved' : tk.status === filter), [tickets, filter]);
-  const counts = useMemo(() => ({
-    active: tickets.filter((x) => x.status !== 'resolved').length,
-    open: tickets.filter((x) => x.status === 'open').length,
-    in_progress: tickets.filter((x) => x.status === 'in_progress').length,
-    resolved: tickets.filter((x) => x.status === 'resolved').length,
-    all: tickets.length,
-  }), [tickets]);
-  const selected = tickets.find((x) => x.id === selectedId) || null;
+  const nameOf = (id: string) => people[id]?.nickname || people[id]?.email || t('supportTicketsTab.unknownUser');
+  const category = (key: string) => t(`supportTicketsTab.category.${key}`, key);
+  const selected = tickets?.find((x) => x.id === openId);
+  const reply = (openId && drafts[openId]) || '';
 
   const setStatus = async (ticket: TicketRow, status: TicketRow['status']) => {
-    const { error } = await (supabase as any).from('support_tickets').update({ status }).eq('id', ticket.id);
-    if (error) {
-      toast({ title: 'Could not update ticket', description: error.message, variant: 'destructive' });
-      return;
-    }
-    setTickets((prev) => prev.map((x) => (x.id === ticket.id ? { ...x, status } : x)));
-    toast({ title: status === 'resolved' ? 'Ticket closed' : 'Ticket reopened' });
+    try {
+      const { error } = await (supabase as any).from('support_tickets').update({ status }).eq('id', ticket.id);
+      if (error) { notifyChangeFailed(); return false; }
+    } catch { notifyChangeFailed(); return false; }
+    setTickets((all) => all && all.map((x) => (x.id === ticket.id ? { ...x, status } : x)));
+    onChanged?.();
+    return true;
   };
 
-  const sendReply = async (closeAfter: boolean) => {
+  const send = async (closeAfter: boolean) => {
     if (!user || !selected || !reply.trim()) return;
     setSending(true);
     try {
-      const { data, error } = await (supabase as any)
-        .from('support_ticket_messages')
+      const { data, error } = await (supabase as any).from('support_ticket_messages')
         .insert({ ticket_id: selected.id, sender_id: user.id, sender_role: 'admin', body: reply.trim() })
-        .select('id, sender_role, body, created_at')
-        .single();
-      if (error) {
-        toast({ title: 'Could not send reply', description: error.message, variant: 'destructive' });
-        return;
-      }
-      setMessages((m) => [...m, data as MessageRow]);
-      setReply('');
-      const nextStatus = closeAfter ? 'resolved' : selected.status === 'open' ? 'in_progress' : selected.status;
-      if (nextStatus !== selected.status) await setStatus(selected, nextStatus);
-      else toast({ title: 'Reply sent' });
-      loadTickets();
-    } finally {
-      setSending(false);
-    }
+        .select('id, sender_role, body, created_at').single();
+      if (error) { notifySaveFailed(); return; }
+      setThread((th) => th && th.id === selected.id ? { ...th, messages: [...th.messages, data as MessageRow] } : th);
+      setDrafts((d) => ({ ...d, [selected.id]: '' }));
+      const next = closeAfter ? 'resolved' : 'in_progress';
+      if (next !== selected.status && !(await setStatus(selected, next))) return;
+      toast({ title: say('Reply sent') });
+      if (closeAfter) onOpen(null);
+    } catch { notifySaveFailed(); } finally { setSending(false); }
   };
 
-  return (
-    <Card className="overflow-hidden">
-      <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-        <LifeBuoy className="h-4 w-4 text-primary" />
-        <h3 className="text-sm font-semibold">Support tickets</h3>
-        <span className="text-xs text-muted-foreground">{counts.active} need attention</span>
-      </div>
-      <div className="grid md:grid-cols-[minmax(0,320px)_1fr] min-h-[520px]">
-        {/* List */}
-        <div className={`border-r border-border ${selected ? 'hidden md:block' : ''}`}>
-          <div className="flex flex-wrap gap-1.5 p-3 border-b border-border">
-            {FILTERS.map((f) => (
-              <button
-                key={f.key}
-                type="button"
-                onClick={() => setFilter(f.key)}
-                className={`rounded-full px-2.5 py-1 text-xs transition-colors ${filter === f.key ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'}`}
-              >
-                {f.label} <span className="opacity-70">{counts[f.key]}</span>
-              </button>
-            ))}
-          </div>
-          {loading ? (
-            <div className="space-y-2 p-3">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-14 w-full" />)}</div>
-          ) : visible.length === 0 ? (
-            <EmptyState title="No tickets here." compact />
-          ) : (
-            <ul className="max-h-[600px] overflow-y-auto">
-              {visible.map((tk) => (
-                <li key={tk.id}>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedId(tk.id)}
-                    className={`w-full text-left px-4 py-3 border-b border-border transition-colors ${selectedId === tk.id ? 'bg-primary/5' : 'hover:bg-muted/50'}`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-medium text-foreground truncate">{tk.subject}</p>
-                      <Badge variant={statusTone(tk.status)} className="shrink-0 text-[10px]">{tk.status === 'resolved' ? 'Closed' : tk.status === 'in_progress' ? 'In progress' : 'Open'}</Badge>
-                    </div>
-                    <p className="text-xs text-muted-foreground mt-1 truncate">
-                      {userLabel(tk.user_id)} · {t(`supportTicketsTab.category.${tk.category}`, tk.category)} · {format(new Date(tk.updated_at), 'd MMM')}
-                    </p>
-                  </button>
+  const loading = <div role="status" aria-label={t('common:actions.loading')} className="space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-[76px] w-full rounded-[22px]" />)}</div>;
+  if (list.failed) return <LoadFailed onRetry={list.retry} />;
+  if (!tickets) return loading;
+
+  if (openId) {
+    if (!selected) return <LoadFailed onRetry={() => onOpen(null)} message={say('This is no longer here.')} />;
+    const email = people[selected.user_id]?.email;
+    return (
+      <article className="space-y-6">
+        <header>
+          <h1 className="break-words font-display text-[30px] font-normal leading-tight text-foreground">{selected.subject}</h1>
+          <p className="mt-2 break-words text-[15px] text-muted-foreground">{[nameOf(selected.user_id), email !== nameOf(selected.user_id) && email, category(selected.category)].filter(Boolean).join(' · ')}</p>
+        </header>
+        {conversation.failed ? <LoadFailed onRetry={conversation.retry} />
+          : thread?.id !== selected.id ? loading
+          : (
+            <ol className="space-y-4">
+              {thread.messages.map((m) => (
+                <li key={m.id} className={`max-w-[88%] rounded-[22px] px-5 py-4 ${m.sender_role === 'admin' ? 'ml-auto bg-sage-pale' : 'border border-card-border bg-card'}`}>
+                  <p className="whitespace-pre-wrap break-words text-[16px] leading-relaxed text-foreground">{m.body}</p>
+                  <p className="mt-2 text-[14px] text-muted-foreground dark:text-foreground/80">
+                    {m.sender_role === 'admin' ? t('supportTicketsTab.supportTeam') : nameOf(selected.user_id)} · {format(new Date(m.created_at), 'd MMM, HH:mm')}
+                  </p>
                 </li>
               ))}
-            </ul>
+            </ol>
           )}
+        <div className="space-y-3">
+          <Label htmlFor="support-reply" className="text-[15px]">{t('common:notificationsPage.actions.reply')}</Label>
+          <Textarea id="support-reply" rows={4} value={reply} onChange={(e) => { const text = e.target.value; setDrafts((d) => ({ ...d, [selected.id]: text })); }} placeholder={t('supportTicketsTab.replyPlaceholder')} />
+          <Button className="h-14 w-full rounded-full text-[16px]" disabled={sending || !reply.trim()} onClick={() => void send(false)}>{t('common:supportTickets.send')}</Button>
+          {selected.status === 'resolved'
+            ? <Button variant="outline" className="h-14 w-full rounded-full text-[16px]" disabled={sending} onClick={() => void setStatus(selected, 'open')}>{say('Open again')}</Button>
+            : <Button variant="outline" className="h-14 w-full rounded-full text-[16px]" disabled={sending} onClick={() => { if (reply.trim()) void send(true); else void setStatus(selected, 'resolved').then((ok) => { if (ok) onOpen(null); }); }}>{reply.trim() ? say('Send and close') : t('common:actions.close', 'Close')}</Button>}
         </div>
+      </article>
+    );
+  }
 
-        {/* Detail */}
-        <div className={`flex flex-col ${selected ? '' : 'hidden md:flex'}`}>
-          {!selected ? (
-            <div className="flex-1 flex items-center justify-center text-sm text-muted-foreground p-8">Choose a ticket to read and reply.</div>
-          ) : (
-            <>
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-5 py-4">
-                <div className="min-w-0">
-                  <button type="button" className="md:hidden text-xs text-primary mb-1" onClick={() => setSelectedId(null)}>Back to tickets</button>
-                  <h4 className="text-base font-semibold text-foreground">{selected.subject}</h4>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    {userLabel(selected.user_id)}{userEmail(selected.user_id) ? ` (${userEmail(selected.user_id)})` : ''} · {t(`supportTicketsTab.category.${selected.category}`, selected.category)}
-                  </p>
-                </div>
-                {selected.status === 'resolved' ? (
-                  <Button size="sm" variant="outline" className="gap-1.5" onClick={() => setStatus(selected, 'open')}>
-                    <RotateCcw className="h-3.5 w-3.5" /> Reopen
-                  </Button>
-                ) : (
-                  <Button size="sm" variant="outline" className="gap-1.5" onClick={() => setStatus(selected, 'resolved')}>
-                    <CheckCircle2 className="h-3.5 w-3.5" /> Close ticket
-                  </Button>
-                )}
-              </div>
-              <div className="flex-1 space-y-3 overflow-y-auto bg-muted/20 px-5 py-4 max-h-[440px]">
-                {threadLoading ? <Skeleton className="h-20 w-full" /> : messages.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">No messages yet.</p>
-                ) : messages.map((m) => (
-                  <div key={m.id} className={`rounded-xl p-3 max-w-[85%] ${m.sender_role === 'admin' ? 'bg-primary/10 ml-auto' : 'bg-card border border-border mr-auto'}`}>
-                    <p className="text-[11px] text-muted-foreground mb-1">
-                      {m.sender_role === 'admin' ? 'Support team' : userLabel(selected.user_id)} · {format(new Date(m.created_at), 'd MMM, h:mm a')}
-                    </p>
-                    <p className="text-sm text-foreground whitespace-pre-wrap">{m.body}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="border-t border-border p-4 space-y-2">
-                <Textarea value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Write a reply. The user is notified." rows={3} className="text-sm" />
-                <div className="flex flex-wrap justify-end gap-2">
-                  <Button size="sm" variant="outline" disabled={sending || !reply.trim()} onClick={() => sendReply(true)}>Reply and close</Button>
-                  <Button size="sm" className="gap-1.5" disabled={sending || !reply.trim()} onClick={() => sendReply(false)}>
-                    <Send className="h-3.5 w-3.5" /> Send reply
-                  </Button>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-    </Card>
+  // Unanswered first, longest waiting at the top; then the ones already answered.
+  const waiting = tickets.filter((x) => x.status !== 'resolved')
+    .sort((a, b) => (a.status === b.status ? a.updated_at.localeCompare(b.updated_at) : a.status === 'open' ? -1 : 1));
+  const shown = view === 'waiting' ? waiting : tickets.filter((x) => x.status === 'resolved');
+  return (
+    <AdminTabs<'waiting' | 'closed'>
+      id="support"
+      label={t('common:nav.support', 'Support')}
+      active={view}
+      onChange={setView}
+      tabs={[{ key: 'waiting', label: say('Waiting') }, { key: 'closed', label: t('supportTicketsTab.status.resolved') }]}
+    >
+      {shown.length === 0
+        ? <p className="py-8 text-center text-[16px] text-muted-foreground">{view === 'waiting' ? say('Nobody is waiting.') : t('supportTicketsTab.none')}</p>
+        : (
+          <AdminList>
+            {shown.map((x) => (
+              <AdminRow
+                key={x.id}
+                lead={<PersonInitial profile={{ nickname: nameOf(x.user_id), email: '' }} />}
+                title={x.subject}
+                sub={[nameOf(x.user_id), formatDistanceToNow(new Date(x.updated_at), { addSuffix: true })].join(' · ')}
+                value={x.status === 'open' ? t('common:notificationsPage.actions.reply') : x.status === 'in_progress' ? t('supportTicketsTab.status.in_progress') : undefined}
+                onClick={() => onOpen(x.id)}
+              />
+            ))}
+          </AdminList>
+        )}
+    </AdminTabs>
   );
 }

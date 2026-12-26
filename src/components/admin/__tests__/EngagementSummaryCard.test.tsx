@@ -13,13 +13,13 @@ const data: EngagementSummary = {
 describe("EngagementSummaryTable", () => {
   it("shows return rates honestly, including when there is no cohort yet", async () => {
     const { container } = render(<EngagementSummaryTable data={data} />);
-    expect(screen.getByText("5 of 20 (25%)")).toBeInTheDocument();
+    expect(screen.getByText("5 / 20 (25%)")).toBeInTheDocument();
     expect(screen.getByText("Not enough people yet")).toBeInTheDocument();
-    expect(screen.getByText("12 of 16 answered")).toBeInTheDocument();
+    expect(screen.getByText("12 / 16 (75%)")).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 
   it("formats rates", () => {
-    expect(rateLabel({ cohort: 3, returned: 1 })).toBe("1 of 3 (33%)");
+    expect(rateLabel({ cohort: 3, returned: 1 })).toBe("1 / 3 (33%)");
   });
 });

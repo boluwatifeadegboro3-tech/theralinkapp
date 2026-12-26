@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { format } from '@/lib/dateFormat';
 import { useSay } from '@/i18n/plain';
 import { AdminList, AdminRow } from './AdminList';
+import { AdminTabs } from './AdminTabs';
 import type { Profile, UserRole } from './types';
 
 export type PeopleGroup = 'everyone' | 'clients' | 'therapists' | 'staff';
@@ -104,14 +105,6 @@ export function PeopleTab({ roles, rolesFailed, onRetryRoles, roleOf, refreshKey
     staff: say('Staff'),
   };
   const choose = (g: PeopleGroup) => { setGroup(g); setShown(PAGE); setPeople(null); };
-  const move = (e: KeyboardEvent) => {
-    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (!step) return;
-    e.preventDefault();
-    const next = GROUPS[(GROUPS.indexOf(group) + step + GROUPS.length) % GROUPS.length];
-    choose(next);
-    document.getElementById(`people-tab-${next}`)?.focus();
-  };
   const about = (p: Profile) => {
     const state = p.is_banned ? t('userCard.banned')
       : p.suspended_until && new Date(p.suspended_until) > new Date() ? t('userCard.suspendedUntil', { date: format(new Date(p.suspended_until), 'd MMM') })
@@ -131,24 +124,7 @@ export function PeopleTab({ roles, rolesFailed, onRetryRoles, roleOf, refreshKey
         aria-label={say('Search by name or email')}
         className="h-14 rounded-full border-card-border bg-card px-6 text-[16px]"
       />
-      <div role="tablist" aria-label={t('adminConsole.nav.people', 'People')} onKeyDown={move} className="flex gap-6 overflow-x-auto border-b border-border">
-        {GROUPS.map((g) => (
-          <button
-            key={g}
-            id={`people-tab-${g}`}
-            type="button"
-            role="tab"
-            aria-selected={group === g}
-            aria-controls="people-panel"
-            tabIndex={group === g ? 0 : -1}
-            onClick={() => choose(g)}
-            className={`-mb-px min-h-12 whitespace-nowrap border-b-2 text-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${group === g ? 'border-forest font-semibold text-forest dark:text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
-          >
-            {names[g]}
-          </button>
-        ))}
-      </div>
-      <div id="people-panel" role="tabpanel" aria-labelledby={`people-tab-${group}`} tabIndex={0} className="focus-visible:outline-none">
+      <AdminTabs id="people" label={t('adminConsole.nav.people', 'People')} tabs={GROUPS.map((key) => ({ key, label: names[key] }))} active={group} onChange={choose}>
         {failed || rolesFailed ? <LoadFailed onRetry={rolesFailed ? onRetryRoles : retry} />
           : people === null ? <div className="space-y-3">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[72px] w-full rounded-[22px]" />)}</div>
           : people.length === 0 ? <p className="px-1 text-[16px] text-foreground">{say('No one found.')}</p>
@@ -164,7 +140,7 @@ export function PeopleTab({ roles, rolesFailed, onRetryRoles, roleOf, refreshKey
               )}
             </>
           )}
-      </div>
+      </AdminTabs>
     </div>
   );
 }

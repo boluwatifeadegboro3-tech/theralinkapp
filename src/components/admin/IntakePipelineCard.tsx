@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
-import { Card, CardContent } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { AdminList, AdminRow, adminLabel } from './AdminList';
 
 interface PipelineStats {
   invited_total: number;
@@ -18,14 +21,17 @@ interface PipelineStats {
 export function IntakePipelineCard() {
   const { t } = useTranslation('admin');
   const [stats, setStats] = useState<PipelineStats | null>(null);
-  const [error, setError] = useState(false);
+  const { failed, setFailed, attempt, retry } = useLoadAttempt();
 
   useEffect(() => {
+    let live = true;
     (supabase.rpc as any)('admin_intake_pipeline_stats').then(({ data, error }: any) => {
-      if (error) setError(true);
+      if (!live) return;
+      if (error) setFailed(true);
       else setStats(data as PipelineStats);
-    });
-  }, []);
+    }, () => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [attempt, setFailed]);
 
   const oldestDays = stats?.requests_oldest_pending
     // eslint-disable-next-line react-hooks/purity -- display-only "days ago" calc; correctly varies with wall-clock time across renders, never used as a memoization/dependency key
@@ -55,28 +61,13 @@ export function IntakePipelineCard() {
     : [];
 
   return (
-    <Card className="mb-8">
-    <CardContent className="p-5">
-      <h2 className="text-base font-semibold text-foreground">{t('intakePipelineCard.title')}</h2>
-      <p className="text-sm text-muted-foreground mb-4">{t('intakePipelineCard.subtitle')}</p>
-      {error ? (
-        <p className="text-sm text-muted-foreground">{t('intakePipelineCard.loadError')}</p>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {(stats ? items : [0, 1, 2]).map((item, i) =>
-            typeof item === 'number' ? (
-              <div key={i} className="h-16 rounded-lg bg-muted animate-pulse" />
-            ) : (
-              <div key={item.label} className="rounded-lg bg-muted/50 p-4">
-                <div className="text-2xl font-bold text-foreground">{item.value}</div>
-                <div className="text-sm font-medium text-foreground">{item.label}</div>
-                <div className="text-xs text-muted-foreground mt-1">{item.note}</div>
-              </div>
-            ),
-          )}
-        </div>
+    <section>
+      <h2 className={adminLabel}>{t('intakePipelineCard.title')}</h2>
+      {failed ? <LoadFailed onRetry={retry} /> : !stats ? <Skeleton className="h-48 w-full rounded-[22px]" /> : (
+        <AdminList>
+          {items.map((item) => <AdminRow key={item.label} title={item.label} sub={item.note} value={item.value} />)}
+        </AdminList>
       )}
-    </CardContent>
-    </Card>
+    </section>
   );
 }
