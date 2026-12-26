@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { BrowserRouter, MemoryRouter, useLocation } from "react-router-dom";
 
+vi.mock("@/hooks/useSafetySteps", () => ({ useSafetySteps: () => false }));
 vi.mock("../ImportClientsDialog", () => ({
   ImportClientsDialog: ({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) =>
     open ? <div role="dialog" aria-label="Import clients"><button onClick={() => onOpenChange(false)}>Close import</button></div> : null,

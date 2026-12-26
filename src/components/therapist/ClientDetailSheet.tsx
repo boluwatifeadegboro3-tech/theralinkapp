@@ -15,6 +15,8 @@ import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { FlagConcernDialog } from './FlagConcernDialog';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
+import { useSafetySteps } from '@/hooks/useSafetySteps';
+import { useSay } from '@/i18n/plain';
 import { LoadFailed } from '@/components/common/LoadFailed';
 
 interface AssignmentRow { id: string; status: string; due_date: string | null }
@@ -35,6 +37,8 @@ interface ClientDetailSheetProps {
 export function ClientDetailSheet({ client, open, onOpenChange, onChat }: ClientDetailSheetProps) {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
+  const say = useSay();
+  const safetyOn = useSafetySteps();
   const navigate = useNavigate();
   const { toast } = useToast();
   const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
@@ -144,7 +148,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
     { key: 'exercises', icon: ClipboardCheck, title: t('clientDetail.panel.exercises', 'Exercises'), line: exercisesLine, onClick: () => goTo(workspaceUrl('prep')) },
     {
       key: 'coping', icon: Shield,
-      title: t('clientDetail.panel.copingPlan', 'Coping plan'),
+      title: safetyOn ? say('Safety plan') : t('clientDetail.panel.copingPlan', 'Coping plan'),
       line: hasCopingPlan ? t('clientDetail.panel.copingWritten', 'Written') : t('clientDetail.panel.copingNotYet', 'Not written yet'),
       onClick: () => goTo(workspaceUrl('plan')),
     },

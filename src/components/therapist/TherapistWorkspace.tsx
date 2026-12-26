@@ -20,6 +20,8 @@ import { CopingPlanEditor } from '@/components/coping/CopingPlanEditor';
 import { format } from '@/lib/dateFormat';
 import { TreatmentPlanEditor } from './TreatmentPlanEditor';
 import { SessionChargesCard } from './SessionChargesCard';
+import { SafetyPage } from './safety/SafetyPage';
+import { useSafetySteps } from '@/hooks/useSafetySteps';
 import { FlagConcernDialog } from './FlagConcernDialog';
 import { NewFromClient } from './NewFromClient';
 import { BriefCard } from './BriefCard';
@@ -29,7 +31,7 @@ import { videoJoinState } from '@/lib/videoJoinWindow';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import type { TherapistView } from './TherapistSidebar';
-import { CheckCircle2, Trash2, Video, CalendarPlus, Flag, Download, MoreHorizontal, CreditCard, ChevronDown } from 'lucide-react';
+import { CheckCircle2, Trash2, Video, CalendarPlus, Flag, Download, MoreHorizontal, CreditCard, ChevronDown, ChevronRight, Shield } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
@@ -60,7 +62,7 @@ interface TherapistWorkspaceProps {
   /** Pre-select this client (e.g. arriving via a "?tab=workspace&client=" deep link) instead of defaulting to the first active client. */
   initialClientId?: string | null;
   /** Open directly on a given tab (e.g. 'prep' when arriving to generate session prep for a specific client). */
-  initialTab?: 'clinical' | 'plan' | 'messages' | 'prep' | 'brief' | 'activity' | 'shared' | 'payments' | null;
+  initialTab?: 'clinical' | 'plan' | 'messages' | 'prep' | 'brief' | 'activity' | 'shared' | 'payments' | 'safety' | null;
   allAssignments: Assignment[];
   prepClientId: string | null;
   sessionPrep: string | null;
@@ -111,13 +113,18 @@ export function TherapistWorkspace({
   // Private notes used to live on the Plan; the box stays only for clients where some were already written.
   const [hadObservations, setHadObservations] = useState(false);
   const [saving, setSaving] = useState(false);
-  // Four sections, plus two pages of their own: the brief (opened from Session) and Payments (from
-  // More options). Older links that ask for "activity" or "messages" land on Session.
-  type WorkspaceTab = 'prep' | 'brief' | 'shared' | 'clinical' | 'plan' | 'payments';
+  // Four sections, plus pages of their own: the brief (opened from Session), Payments (from More
+  // options) and Safety (from Notes). Older links that ask for "activity" or "messages" land on Session.
+  type WorkspaceTab = 'prep' | 'brief' | 'shared' | 'clinical' | 'plan' | 'payments' | 'safety';
   const toTab = (tab: NonNullable<TherapistWorkspaceProps['initialTab']>): WorkspaceTab => (tab === 'activity' || tab === 'messages' ? 'prep' : tab);
   const urlTab = searchParams.get('view') === 'workspace' ? searchParams.get('wtab') : null;
-  const savedTab: WorkspaceTab | null = urlTab === 'prep' || urlTab === 'brief' || urlTab === 'shared' || urlTab === 'clinical' || urlTab === 'plan' || urlTab === 'payments' ? urlTab : null;
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : savedTab ?? 'prep');
+  const savedTab: WorkspaceTab | null = urlTab === 'prep' || urlTab === 'brief' || urlTab === 'shared' || urlTab === 'clinical' || urlTab === 'plan' || urlTab === 'payments' || urlTab === 'safety' ? urlTab : null;
+  const safetyOn = useSafetySteps();
+  const [chosenTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : savedTab ?? 'prep');
+  // Until the safety steps are switched on, a link to them lands on Notes.
+  const activeTab: WorkspaceTab = chosenTab === 'safety' && !safetyOn ? 'clinical' : chosenTab;
+  const [openPlan, setOpenPlan] = useState(false);
+  const openSafety = (plan = false) => { setOpenPlan(plan); setActiveTab('safety'); };
   useEffect(() => {
     if (initialTab) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- activeTab is independently settable by the tab UI, so this is a real state-correction sync (apply a caller-requested initial tab once), not derivable purely from props during render
@@ -128,9 +135,9 @@ export function TherapistWorkspace({
     // to be a stable setter and must not re-trigger this on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialTab]);
-  const ownPage = activeTab === 'brief' || activeTab === 'payments';
-  // Back from the brief or Payments returns to this person, not out of them.
-  useBackOverride(ownPage ? () => setActiveTab('prep') : null);
+  const ownPage = activeTab === 'brief' || activeTab === 'payments' || activeTab === 'safety';
+  // Back from one of these returns to this person, not out of them.
+  useBackOverride(ownPage ? () => setActiveTab(activeTab === 'safety' ? 'clinical' : 'prep') : null);
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const [flagConcernOpen, setFlagConcernOpen] = useState(false);
   const [flagConcernDraft, setFlagConcernDraft] = useState('');
@@ -326,6 +333,13 @@ export function TherapistWorkspace({
     .sort((a, b) => a.scheduled_for.localeCompare(b.scheduled_for))[0] ?? null;
   const clientAssignments = allAssignments.filter((a) => a.client_id === selectedClientId);
   const nextSessionWhen = nextSession ? format(new Date(nextSession.scheduled_for), "EEEE d MMM, HH:mm") : null;
+  const safetyRow = (title: string, detail: string, onClick: () => void) => (
+    <button type="button" onClick={onClick} className="flex min-h-[64px] w-full items-center gap-3.5 rounded-[20px] border border-card-border bg-card px-5 py-3 text-left hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <Shield className="h-5 w-5 shrink-0 text-forest dark:text-foreground" aria-hidden="true" />
+      <span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold text-foreground">{title}</span><span className="block text-[13.5px] text-muted-foreground">{detail}</span></span>
+      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+    </button>
+  );
   const foldSummary = 'flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden';
 
 
@@ -334,7 +348,9 @@ export function TherapistWorkspace({
       <header>
         <div className="flex min-h-11 items-center justify-between gap-2">
           <SmartBackButton fallback="/therapist" label="" ariaLabel={t('common:actions.back')} size="icon" className="-ml-2 h-11 w-11 rounded-full" />
-          <div className="flex items-center gap-1">
+          {/* On the safety pages only the name shows, so the first thing to do is at the top. */}
+          {activeTab === 'safety' && <p className="mr-auto min-w-0 truncate text-[15px] text-muted-foreground">{personName}</p>}
+          <div className={activeTab === 'safety' ? 'hidden' : 'flex items-center gap-1'}>
             {saving && <span className="text-[13px] text-muted-foreground">{t('workspace.saving')}</span>}
             {activeClients.length > 1 && (
               <Select value={selectedClientId} onValueChange={handleClientChange}>
@@ -363,6 +379,11 @@ export function TherapistWorkspace({
                 <DropdownMenuItem onSelect={() => setActiveTab('payments')} disabled={!selectedClientId}>
                   <CreditCard className="mr-2 h-4 w-4" /> {t('workspace.tabs.payments', 'Payments')}
                 </DropdownMenuItem>
+                {safetyOn && (
+                  <DropdownMenuItem onSelect={() => openSafety()} disabled={!selectedTCId}>
+                    <Shield className="mr-2 h-4 w-4" /> {say('Safety')}
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem onSelect={handleExportSummary} disabled={!selectedClientId || exportingSummary}>
                   <Download className="mr-2 h-4 w-4" /> {exportingSummary ? t('workspace.exporting') : t('workspace.exportSummary')}
                 </DropdownMenuItem>
@@ -373,7 +394,7 @@ export function TherapistWorkspace({
             </DropdownMenu>
           </div>
         </div>
-        <div className="mt-3 flex items-center gap-4">
+        {activeTab !== 'safety' && <div className="mt-3 flex items-center gap-4">
           <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-sage-pale font-display text-[24px] text-forest dark:text-foreground" aria-hidden="true">{(selectedClient?.profile.nickname || say('Client')).charAt(0).toUpperCase()}</span>
           <div className="min-w-0">
             <h1 className="truncate font-display text-[30px] font-normal leading-tight text-foreground">{selectedClient?.profile.nickname || say('Client')}</h1>
@@ -386,7 +407,7 @@ export function TherapistWorkspace({
               )}
             </p>
           </div>
-        </div>
+        </div>}
       </header>
 
       {!ownPage && (
@@ -502,6 +523,7 @@ export function TherapistWorkspace({
               setFlagConcernOpen(true);
             }}
           />
+          {safetyOn && selectedTCId && safetyRow(say('Safety'), [say('Safety conversation'), say('Safety plan'), say('Safeguarding')].join(', '), () => openSafety())}
           <SessionNotesHistory
             therapistId={user.id}
             clientId={selectedClientId}
@@ -514,7 +536,13 @@ export function TherapistWorkspace({
       {activeTab === 'plan' && user && selectedClientId && (
         <TreatmentPlanEditor key={selectedClientId} therapistId={user.id} clientId={selectedClientId} clientName={selectedClient?.profile.nickname || 'your client'} />
       )}
-      {activeTab === 'plan' && selectedClientId && (
+      {/* Safety: one page for a safety conversation, the shared safety plan and safeguarding. */}
+      {activeTab === 'safety' && user && selectedTCId && (
+        <SafetyPage key={`safety-${selectedTCId}`} connectionId={selectedTCId} clientUserId={selectedClient?.is_external ? null : selectedClientId} therapistId={user.id} name={personName} openPlan={openPlan} />
+      )}
+      {/* With the safety steps on, the coping plan is the safety plan and lives there. */}
+      {activeTab === 'plan' && safetyOn && selectedTCId && !selectedClient?.is_external && safetyRow(say('Safety plan'), say('What to do when it gets hard, made together'), () => openSafety(true))}
+      {activeTab === 'plan' && !safetyOn && selectedClientId && (
         <details className="group min-w-0 rounded-[20px] border border-card-border bg-card">
           <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 px-5 [&::-webkit-details-marker]:hidden">
             <span className="min-w-0">
