@@ -483,7 +483,10 @@ export default function TherapistProfilePage() {
   return (
     <div className="flex min-h-dvh flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-1 flex-col">
-        <main className="mx-auto w-full max-w-2xl flex-1 md:px-8 md:pt-6">
+        <main className="w-full flex-1 md:px-8 md:pt-6">
+          <div>
+          {/* Two levels in: wide-screen frames stretch a main's first level edge to edge. */}
+          <div className="mx-auto w-full max-w-2xl">
           <div className="on-photo relative h-[180px] overflow-hidden md:h-[220px] md:rounded-3xl">
             <img src={t.profile_banner_url || mistyRiver} alt="" width={1200} height={600} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
             {/* Phones only: on tablets and computers the shell's top bar has the one Back. */}
@@ -605,6 +608,8 @@ export default function TherapistProfilePage() {
                 <TherapistReviews therapistId={t.id} />
               </Fold>
             </Accordion>
+          </div>
+          </div>
           </div>
         </main>
       </DesktopShell>
