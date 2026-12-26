@@ -11,6 +11,10 @@ import type { LibraryGuideCategory } from './libraryGuides';
 type Rule = [RegExp, [string, string], string?];
 
 const RULES: Rule[] = [
+  [/intergenerational/, ['family-old-roles', 'looking-back'], 'Old family patterns, present body'],
+  [/codependen/, ['boundary-builder', 'pleasing-own-wants'], 'Boundaries without guilt'],
+  [/sibling/, ['family-old-roles', 'family-limits'], 'Old family patterns, present body'],
+  [/empty-nest/, ['change-loss-and-gain', 'values-compass'], 'Life Transitions & Uncertainty'],
   [/suicid|self-harm|crisis/, ['crisis-plan', 'ask-someone']],
   [/domestic-abuse|coercive|abusive|unsafe-at-home|controlling-relationship/, ['unsafe-signs', 'unsafe-safety-plan'], "When home doesn't feel safe"],
   [/professional-help|getting-help|therapy/, ['session-prep', 'prepare-for-appointment']],
