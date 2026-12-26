@@ -7,8 +7,8 @@ import "../_shared/admin-only-delivery.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
-import { inReminderWindow, localWeekday } from "../_shared/push.ts";
-import { shouldStayQuiet, usualReminderTime } from "../_shared/reminder-timing.ts";
+import { localWeekday } from "../_shared/push.ts";
+import { REMINDER_REPEAT_GUARD_MINUTES, reminderIsDue, shouldStayQuiet, usualReminderTime } from "../_shared/reminder-timing.ts";
 
 interface PlannedNotice {
   kind: "focus_review" | "weekly_progress_summary" | "self_reminder" | "progress_milestone";
@@ -117,6 +117,17 @@ serve(async (req) => {
     const lastReminderAt = new Map<string, string>();
     for (const r of recentReminders || []) if (!lastReminderAt.has(r.user_id)) lastReminderAt.set(r.user_id, r.created_at);
 
+    // Reminders stay due for a few runs in case one is lost, so whoever got one
+    // just now is left out. If this can't be read, nobody is reminded this run.
+    const { data: justSent, error: justSentError } = await supabase
+      .from("notifications")
+      .select("user_id")
+      .in("user_id", userIds)
+      .in("kind", ["self_reminder", "weekly_progress_summary", "focus_review"])
+      .gte("created_at", new Date(now.getTime() - REMINDER_REPEAT_GUARD_MINUTES * 60000).toISOString());
+    if (justSentError) throw justSentError;
+    const justReminded = new Set((justSent || []).map((r: any) => r.user_id));
+
     const weekCounts = new Map<string, number>();
     for (const c of recentCheckIns || []) {
       weekCounts.set(c.user_id, (weekCounts.get(c.user_id) || 0) + 1);
@@ -158,7 +169,7 @@ serve(async (req) => {
       // check-in reminder and the weekly progress nudge below, so "a gentle
       // nudge at a time they choose" applies consistently to both.
       const learnedTime = profile?.reminder_time_chosen ? null : usualReminderTime(checkInTimes.get(pref.user_id) ?? [], tz);
-      const dueNow = inReminderWindow(learnedTime ?? profile?.reminder_time, tz, now);
+      const dueNow = !justReminded.has(pref.user_id) && reminderIsDue(learnedTime ?? profile?.reminder_time, tz, now);
 
       const goal: any = goalByUser.get(pref.user_id);
       const daysLeft = goal?.ends_on
@@ -170,14 +181,15 @@ serve(async (req) => {
       // 1. Focus reminder — only when the focus is finishing. Now that this
       // function runs every 5 minutes (not hourly) to support exact-time
       // delivery below, `hour === targetHour` alone would fire 12 times in
-      // the matching hour — narrowed to the same 5-minute window check.
+      // the matching hour — narrowed to the same time check.
       if (
         pref.push_goal_reminders &&
         goal &&
         !recentlyAskedToReview.has(pref.user_id) &&
         daysLeft !== null &&
         daysLeft <= 0 &&
-        inReminderWindow(`${String(targetHour).padStart(2, "0")}:00`, tz, now)
+        !justReminded.has(pref.user_id) &&
+        reminderIsDue(`${String(targetHour).padStart(2, "0")}:00`, tz, now)
       ) {
         planned.set(pref.user_id, {
           kind: "focus_review",
