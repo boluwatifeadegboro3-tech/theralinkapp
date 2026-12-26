@@ -28,6 +28,13 @@ const COURSES = new Set([
 
 describe('read extras', () => {
   const reads = [...LIBRARY_LIST, ...TOPIC_LIST, ...PHRASE_LIST];
+  it('gives the family and brain reads their own exercises', () => {
+    expect(readExtras('codependency', 'relationships').exercises).toEqual(['boundary-builder', 'pleasing-own-wants']);
+    expect(readExtras('memory-worries', 'life-transitions').exercises[0]).toBe('later-memory-worry');
+    for (const id of ['intergenerational-trauma', 'codependency', 'adult-sibling-conflict', 'empty-nest', 'tourettes-and-tics', 'dyscalculia-dysgraphia', 'memory-worries', 'impulsivity', 'neurological-conditions']) {
+      expect(LIBRARY_LIST.some((g) => g.id === id), id).toBe(true);
+    }
+  });
   it.each(reads.map((r) => [r.id, r.category] as const))('%s leads to real exercises and a known course', (id, category) => {
     const x = readExtras(id, category);
     expect(x.exercises[0]).not.toBe(x.exercises[1]);

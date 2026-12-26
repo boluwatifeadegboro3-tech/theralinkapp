@@ -15,6 +15,7 @@ export const FAMILY_GUIDES: LibraryGuide[] = [
     title: 'Intergenerational trauma: what families pass down',
     summary: 'Pain that was never spoken about can still shape how a family loves, argues, worries and stays silent. Seeing where a pattern began can help you decide what stops with you.',
     minutes: 8,
+    updated: '2026-12-26',
     sections: [
       {
         heading: 'What it is',
@@ -126,6 +127,7 @@ Go gently with your searching if you feel overwhelmed. If you are in danger or h
     title: 'Codependency: when caring for someone means losing yourself',
     summary: 'Caring deeply is not a problem. It becomes painful when another person\'s mood, choices or crises decide how you feel, what you do and whether you are allowed to rest.',
     minutes: 8,
+    updated: '2026-12-26',
     sections: [
       {
         heading: 'What it is',
@@ -248,6 +250,7 @@ If you feel unsafe or have thoughts of ending your life, please use Get help now
     title: 'Conflict with a brother or sister',
     summary: 'Few people know how to hurt or comfort you like a sibling. Old roles, favouritism and caring for parents can keep adults in arguments that began in childhood.',
     minutes: 7,
+    updated: '2026-12-26',
     sections: [
       {
         heading: 'What it is',
@@ -373,6 +376,7 @@ If someone is threatening you or you feel unsafe, please use Get help now.`,
     title: 'Empty nest: when your children leave home',
     summary: 'You worked for years towards this moment, and it can still ache. Pride, relief, sadness and a strange quiet can all live in the same house while you find out what comes next.',
     minutes: 7,
+    updated: '2026-12-26',
     sections: [
       {
         heading: 'What it is',
