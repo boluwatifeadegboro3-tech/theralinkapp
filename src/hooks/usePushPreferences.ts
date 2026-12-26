@@ -21,13 +21,6 @@ const DEFAULTS: PushPreferences = {
   push_prompt_dismissed_at: null,
 };
 
-export const REMINDER_HOURS = [6, 7, 8, 9, 10, 12, 14, 17, 18, 19, 20, 21];
-
-export function formatHour(hour: number) {
-  const h = hour % 12 === 0 ? 12 : hour % 12;
-  return `${h}:00 ${hour < 12 ? 'am' : 'pm'}`;
-}
-
 export function usePushPreferences() {
   const { user } = useAuth();
   const [prefs, setPrefs] = useState<PushPreferences>(DEFAULTS);

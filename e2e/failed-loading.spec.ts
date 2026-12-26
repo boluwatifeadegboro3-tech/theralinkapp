@@ -77,7 +77,7 @@ test('circles do not claim there are none when they could not load', async ({ pa
 test('notification choices that did not load cannot be changed or overwritten', async ({ page }) => {
   const state = await open(page, 'user', '/settings/notifications', ['user_preferences']);
   await expect(failed(page)).toBeVisible({ timeout: 20000 });
-  await expect(page.getByRole('switch', { name: /weekly progress summary/i })).toHaveCount(0);
+  await expect(page.getByRole('switch', { name: /your week/i })).toHaveCount(0);
   expect(state.writes).toEqual([]);
 });
 

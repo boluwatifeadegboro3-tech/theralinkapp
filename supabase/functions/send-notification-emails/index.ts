@@ -13,7 +13,6 @@ const DEDICATED = new Set([
   'therapist_invitation',
   // These already get their own detailed email, so the generic copy is skipped.
   'therapist_application',          // notify-admins-therapist-application (admins only)
-  'self_reminder',                  // send-daily-reminder sends the detailed check-in email
   'discoverability_decision',       // send-credential-notification emails the decision
   'therapist_shared',               // notify-client-assignment emails the assignment
 ])

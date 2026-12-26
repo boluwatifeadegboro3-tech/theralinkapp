@@ -12,6 +12,12 @@ export interface PushPrefs {
 
 export interface AvailabilityWindow { day: number; start: string; end: string }
 
+/** The hours someone asked not to be disturbed (user_preferences.quiet_from / quiet_until). Empty means never. */
+export interface QuietHours { from?: string | null; until?: string | null }
+
+/** Sent at a time the person picked themselves, so quiet hours never hold them. */
+const AT_THEIR_OWN_TIME = new Set(['self_reminder', 'daily_quote', 'weekly_progress_summary'])
+
 /** Notifications older than this are never pushed: news that late is just noise. */
 export const PUSH_MAX_AGE_MS = 24 * 60 * 60 * 1000
 
@@ -42,7 +48,8 @@ export function pushAllowedByPrefs(kind: string, prefs: PushPrefs | null | undef
 }
 
 function minutes(hhmm: string): number | null {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm ?? '')
+  // Postgres sends a time as HH:MM:SS.
+  const m = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(hhmm ?? '')
   if (!m) return null
   return Number(m[1]) * 60 + Number(m[2])
 }
@@ -63,23 +70,35 @@ export function insideAvailability(windows: AvailabilityWindow[] | null | undefi
   })
 }
 
+/** True inside the person's quiet hours, which usually run past midnight. */
+export function insideQuietHours(quiet: QuietHours | null | undefined, minuteOfDay: number): boolean {
+  const from = minutes(quiet?.from ?? '')
+  const until = minutes(quiet?.until ?? '')
+  if (from === null || until === null || from === until) return false
+  return from < until
+    ? minuteOfDay >= from && minuteOfDay < until
+    : minuteOfDay >= from || minuteOfDay < until
+}
+
 export type PushDecision = 'send' | 'wait' | 'skip'
 
 /**
- * send: push now. wait: outside the person's availability windows, try on a
- * later sweep. skip: never push this one (switched off, or too old).
+ * send: push now. wait: inside quiet hours or outside a therapist's
+ * availability windows, try on a later sweep. skip: never push this one (switched off, or too old).
  */
 export function decidePush(input: {
   kind: string
   ageMs: number
   prefs: PushPrefs | null | undefined
   windows?: AvailabilityWindow[] | null
+  quiet?: QuietHours | null
   weekday: number
   minuteOfDay: number
 }): PushDecision {
   if (input.ageMs > PUSH_MAX_AGE_MS) return 'skip'
   if (!pushAllowedByPrefs(input.kind, input.prefs)) return 'skip'
   if (pushCategory(input.kind) === 'safety') return 'send'
+  if (!AT_THEIR_OWN_TIME.has(input.kind) && insideQuietHours(input.quiet, input.minuteOfDay)) return 'wait'
   return insideAvailability(input.windows, input.weekday, input.minuteOfDay) ? 'send' : 'wait'
 }
 

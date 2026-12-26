@@ -3,8 +3,7 @@ import "../_shared/admin-only-delivery.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
-import { base64UrlEncode, createWebPushSender, type PushSender } from "../_shared/push.ts";
-import { inReminderWindow, isAllowedPushEndpoint, localDateKey } from "../_shared/push.ts";
+import { inReminderWindow, localDateKey } from "../_shared/push.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -75,102 +74,6 @@ function getQuoteForUser(goals: string[] = []): { text: string; author: string; 
   return { ...quotes[dayOfYear % quotes.length], category };
 }
 
-// --- Web Push helpers ---
-
-async function importVapidKeys(publicKeyB64: string, privateKeyB64: string) {
-  // Decode public key from base64url to raw
-  const padding = '='.repeat((4 - (publicKeyB64.length % 4)) % 4);
-  const b64 = (publicKeyB64 + padding).replace(/-/g, '+').replace(/_/g, '/');
-  const rawPublic = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-
-  // Import private key as JWK (d parameter)
-  const privateKey = await crypto.subtle.importKey(
-    "jwk",
-    {
-      kty: "EC", crv: "P-256",
-      x: base64UrlEncode(rawPublic.slice(1, 33)),
-      y: base64UrlEncode(rawPublic.slice(33, 65)),
-      d: privateKeyB64,
-    },
-    { name: "ECDSA", namedCurve: "P-256" },
-    false,
-    ["sign"]
-  );
-
-  return { privateKey, publicKeyRaw: rawPublic };
-}
-
-async function createVapidAuthHeader(
-  endpoint: string,
-  subject: string,
-  publicKeyRaw: Uint8Array,
-  privateKey: CryptoKey,
-) {
-  const audience = new URL(endpoint).origin;
-  const now = Math.floor(Date.now() / 1000);
-
-  const header = { typ: "JWT", alg: "ES256" };
-  const payload = { aud: audience, exp: now + 12 * 3600, sub: subject };
-
-  const encoder = new TextEncoder();
-  const headerB64 = base64UrlEncode(encoder.encode(JSON.stringify(header)));
-  const payloadB64 = base64UrlEncode(encoder.encode(JSON.stringify(payload)));
-  const unsignedToken = `${headerB64}.${payloadB64}`;
-
-  const signature = await crypto.subtle.sign(
-    { name: "ECDSA", hash: "SHA-256" },
-    privateKey,
-    encoder.encode(unsignedToken),
-  );
-
-  // Convert DER signature to raw r||s (64 bytes)
-  const sigBytes = new Uint8Array(signature);
-  let r: Uint8Array, s: Uint8Array;
-  
-  if (sigBytes.length === 64) {
-    r = sigBytes.slice(0, 32);
-    s = sigBytes.slice(32, 64);
-  } else {
-    // DER format
-    const rLen = sigBytes[3];
-    const rStart = 4;
-    const rBytes = sigBytes.slice(rStart, rStart + rLen);
-    const sLen = sigBytes[rStart + rLen + 1];
-    const sBytes = sigBytes.slice(rStart + rLen + 2, rStart + rLen + 2 + sLen);
-    r = rBytes.length > 32 ? rBytes.slice(rBytes.length - 32) : new Uint8Array([...new Array(32 - rBytes.length).fill(0), ...rBytes]);
-    s = sBytes.length > 32 ? sBytes.slice(sBytes.length - 32) : new Uint8Array([...new Array(32 - sBytes.length).fill(0), ...sBytes]);
-  }
-
-  const rawSig = new Uint8Array(64);
-  rawSig.set(r, 0);
-  rawSig.set(s, 32);
-
-  const jwt = `${unsignedToken}.${base64UrlEncode(rawSig)}`;
-  const vapidKey = base64UrlEncode(publicKeyRaw);
-
-  return { authorization: `vapid t=${jwt}, k=${vapidKey}` };
-}
-
-// Sends through the shared, encrypted Web Push sender (_shared/push.ts).
-// The VAPID arguments are kept so the call sites below stay unchanged.
-async function sendPushNotification(
-  subscription: { endpoint: string; p256dh: string; auth: string },
-  payload: object,
-  _vapidSubject?: string,
-  _publicKeyRaw?: Uint8Array,
-  _privateKey?: CryptoKey,
-): Promise<{ success: boolean; status: number }> {
-  sharedPushSender ??= createWebPushSender();
-  const sender = await sharedPushSender;
-  const p = payload as Record<string, string>;
-  const result = await sender.deliver(
-    { id: '', user_id: '', ...subscription },
-    { title: p.title ?? 'Theralink', body: p.body ?? '', url: p.url ?? '/dashboard', tag: p.tag ?? 'theralink', icon: p.icon },
-  );
-  return { success: result.success, status: result.stale ? 410 : result.status };
-}
-let sharedPushSender: Promise<PushSender> | null = null;
-
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -187,16 +90,10 @@ serve(async (req) => {
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const vapidPublicKey = Deno.env.get("VAPID_PUBLIC_KEY")!;
-    const vapidPrivateKey = Deno.env.get("VAPID_PRIVATE_KEY")!;
-    const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "mailto:support@theralinkapp.lovable.app";
-    
+
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     console.log("Starting daily quote notification job...");
-
-    // Import VAPID keys
-    const { privateKey, publicKeyRaw } = await importVapidKeys(vapidPublicKey, vapidPrivateKey);
 
     const now = new Date();
     // Loose DB-side filter (a user whose quote already went out in roughly
@@ -230,7 +127,7 @@ serve(async (req) => {
 
     if (due.length === 0) {
       return new Response(
-        JSON.stringify({ success: true, sent: 0, push: 0, skipped: 0, message: "nothing due" }),
+        JSON.stringify({ success: true, sent: 0, skipped: 0, message: "nothing due" }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
@@ -246,55 +143,12 @@ serve(async (req) => {
     console.log(`Found ${users.length} users due a quote this run (${due.length} in window, ${due.length - users.length} not opted in)`);
 
     let sentCount = 0;
-    let pushCount = 0;
     const skippedCount = due.length - users.length;
 
     for (const user of users) {
       const quote = getQuoteForUser(user.onboarding_goals || []);
 
-      // Send push notifications
-      const { data: subscriptions } = await supabase
-        .from('push_subscriptions')
-        .select('id, endpoint, p256dh, auth')
-        .eq('user_id', user.id);
-
-      if (subscriptions && subscriptions.length > 0) {
-        for (const sub of subscriptions) {
-          try {
-            const result = await sendPushNotification(
-              { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
-              {
-                title: "A moment for today",
-                body: `${quote.text} Tap to check in.`,
-                icon: "/favicon.ico",
-                tag: "daily-quote",
-                url: "/dashboard",
-              },
-              vapidSubject,
-              publicKeyRaw,
-              privateKey,
-            );
-
-            if (result.success) {
-              pushCount++;
-            } else if (result.status === 404 || result.status === 410) {
-              // Subscription expired, clean up
-              console.log(`Removing stale subscription ${sub.id} (status ${result.status})`);
-              await supabase.from('push_subscriptions').delete().eq('id', sub.id);
-            } else {
-              console.error(`Push failed for sub ${sub.id}: status ${result.status}`);
-            }
-          } catch (pushErr) {
-            console.error(`Push error for sub ${sub.id}:`, pushErr);
-          }
-        }
-      }
-
-      // The preference check above already gates this correctly, but
-      // delivery was push-only — anyone without a browser subscription (or
-      // with email_all_notifications on instead) never got a quote at all.
-      // Writing to notifications is what lets send-notification-emails pick
-      // it up and email it.
+      // The push and email sweeps deliver this row, once each, by the person's own switches.
       const { error: notifyError } = await supabase.from('notifications').insert({
         user_id: user.id,
         kind: 'daily_quote',
@@ -302,7 +156,11 @@ serve(async (req) => {
         body: `"${quote.text}" — ${quote.author}`,
         route: '/dashboard',
       });
-      if (notifyError) console.error(`daily quote notification insert failed for ${user.id}:`, notifyError);
+      if (notifyError) {
+        // Not marked as sent, so the next run inside the window tries again.
+        console.error(`daily quote notification insert failed for ${user.id}:`, notifyError);
+        continue;
+      }
 
       // Update last_quote_notification
       await supabase
@@ -313,15 +171,14 @@ serve(async (req) => {
       sentCount++;
     }
 
-    console.log(`Job complete. Sent: ${sentCount}, Push: ${pushCount}, Skipped: ${skippedCount}`);
+    console.log(`Job complete. Sent: ${sentCount}, Skipped: ${skippedCount}`);
 
     return new Response(
       JSON.stringify({
         success: true,
         sent: sentCount,
-        push: pushCount,
         skipped: skippedCount,
-        message: `Sent ${sentCount} daily quote notifications (${pushCount} push)`,
+        message: `Sent ${sentCount} daily quote notifications`,
       }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );

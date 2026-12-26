@@ -1,6 +1,6 @@
 import { createECDH, createDecipheriv, createHmac, randomBytes, webcrypto } from 'node:crypto';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { decidePush, insideAvailability, pushAllowedByPrefs, pushCategory, pushText } from '../../../supabase/functions/_shared/notification-push-rules';
+import { decidePush, insideAvailability, insideQuietHours, pushAllowedByPrefs, pushCategory, pushText } from '../../../supabase/functions/_shared/notification-push-rules';
 import { encryptPushPayload } from '../../../supabase/functions/_shared/push-encrypt';
 
 const hkdf = (salt: Buffer, ikm: Buffer, info: Buffer, len: number) => {
@@ -78,5 +78,29 @@ describe('which notifications become a push', () => {
     expect(pushText('client_message', 'New message from a client', 'I feel awful today')).toEqual({ title: 'New message from a client', body: 'Open Theralink to read it.' });
     expect(pushText('risk_flag', 'Client risk alert', 'mentions self-harm').body).toBe('Open Theralink to read it.');
     expect(pushText('session_request_accepted', 'Session confirmed', 'Tue 3pm').body).toBe('Tue 3pm');
+  });
+});
+
+describe('quiet hours', () => {
+  const night = { from: '22:00:00', until: '08:00:00' };
+  const at = (h: number, m = 0) => h * 60 + m;
+  const input = { ageMs: 0, prefs: {}, weekday: 1, quiet: night };
+
+  it('run past midnight, and mean nothing until both ends are set', () => {
+    expect([at(21, 59), at(22), at(3), at(7, 59), at(8)].map((m) => insideQuietHours(night, m))).toEqual([false, true, true, true, false]);
+    expect(insideQuietHours({ from: '13:00', until: '14:00' }, at(13, 30))).toBe(true);
+    expect(insideQuietHours(null, at(3))).toBe(false);
+    expect(insideQuietHours({ from: '22:00', until: null }, at(23))).toBe(false);
+  });
+
+  it('hold ordinary alerts until they end, then send them', () => {
+    expect(decidePush({ ...input, kind: 'therapist_message', minuteOfDay: at(3) })).toBe('wait');
+    expect(decidePush({ ...input, kind: 'therapist_message', minuteOfDay: at(8) })).toBe('send');
+  });
+
+  it('never hold safety alerts or a reminder at the time someone chose', () => {
+    for (const kind of ['risk_flag', 'self_reminder', 'daily_quote', 'weekly_progress_summary']) {
+      expect(decidePush({ ...input, kind, minuteOfDay: at(23) })).toBe('send');
+    }
   });
 });

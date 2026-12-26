@@ -34,7 +34,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 vi.mock("@/components/settings/ProfileSection", () => ({ ProfileSection: () => <div>ProfileSection stub</div> }));
 vi.mock("@/components/settings/LocationSection", () => ({ LocationSection: () => <div>LocationSection stub</div> }));
-vi.mock("@/components/settings/NotificationSettings", () => ({ NotificationSettings: () => <div>NotificationSettings stub</div> }));
+vi.mock("@/components/settings/NotificationChoices", () => ({ NotificationChoices: () => <div>NotificationSettings stub</div> }));
 vi.mock("@/components/settings/AppearanceSettings", () => ({ AppearanceSettings: () => <div>AppearanceSettings stub</div> }));
 vi.mock("@/components/settings/PrivacySettings", () => ({ PrivacySettings: () => <div>PrivacySettings stub</div> }));
 vi.mock("@/components/settings/SecuritySettings", () => ({ SecuritySettings: () => <div>SecuritySettings stub</div> }));
@@ -43,7 +43,6 @@ vi.mock("@/components/settings/ToneSettings", () => ({ ToneSettings: () => <div>
 vi.mock("@/components/settings/AiConsentSettings", () => ({ AiConsentSettings: () => <div>AiConsentSettings stub</div> }));
 vi.mock("@/components/settings/ClientDataExportCard", () => ({ ClientDataExportCard: () => <div>ClientDataExportCard stub</div> }));
 vi.mock("@/components/settings/LanguageSettings", () => ({ LanguageSettings: () => <div>LanguageSettings stub</div> }));
-vi.mock("@/components/settings/NudgeTimeCard", () => ({ NudgeTimeCard: () => <div>NudgeTimeCard stub</div> }));
 vi.mock("@/components/settings/ConnectTherapistCard", () => ({ ConnectTherapistCard: () => <div>ConnectTherapistCard stub</div> }));
 vi.mock("@/components/achievements/AchievementsList", () => ({ AchievementsList: () => <div>AchievementsList stub</div> }));
 vi.mock("@/components/FeedbackButton", () => ({ FeedbackCard: () => <div>FeedbackCard stub</div> }));
