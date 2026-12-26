@@ -120,9 +120,10 @@ export function TherapistInsightsView({ activeClients }: TherapistInsightsViewPr
           <div className="mt-3"><Button variant="outline" size="sm" className="rounded-full" onClick={() => void load()}>{t('therapistInsightsView.retry', 'Try again')}</Button></div>
         </div>
       ) : shown.length === 0 ? (
-        <p className="rounded-2xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">
-          {t('therapistInsightsView.emptyShort', 'Nothing stands out right now.')}
-        </p>
+        <div className="rounded-2xl border border-border bg-card p-8 text-center">
+          <p className="text-[15px] font-semibold text-foreground">{t('therapistInsightsView.emptyShort', 'Nothing stands out right now.')}</p>
+          <p className="mx-auto mt-1.5 max-w-md text-sm leading-6 text-muted-foreground">{say('This page tells you when a client goes quiet, has overdue practices, has a safety flag, or finishes a practice.')}</p>
+        </div>
       ) : (
         shown.map((section) => (
           <section key={section.tone} aria-labelledby={`insights-${section.tone}`} className="space-y-3">

@@ -173,15 +173,30 @@ function GoalProgressSection() {
 const fmtShort = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(dateLanguage(), { day: 'numeric', month: 'short' });
 
 /** One section card: a title, one plain line saying what it shows, then the content. */
-function Section({ id, title, explain, action, children }: { id: string; title: string; explain: string; action?: ReactNode; children: ReactNode }) {
+function Section({ id, title, explain, children }: { id: string; title: string; explain: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
-      <div className="flex items-start justify-between gap-3">
-        <h2 id={id} className="font-display text-xl leading-tight text-foreground">{title}</h2>
-        {action}
-      </div>
+      <h2 id={id} className="font-display text-xl leading-tight text-foreground">{title}</h2>
       <p className="mt-1 text-[14px] leading-6 text-muted-foreground">{explain}</p>
       <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+/** The same card folded to its title, so the page opens on one chart and people unfold what they want. */
+function FoldedSection({ id, title, explain, children }: { id: string; title: string; explain: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id}>
+      <details className="group rounded-2xl border border-border/70 bg-card">
+        <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-6 [&::-webkit-details-marker]:hidden">
+          <h2 id={id} className="font-display text-lg leading-tight text-foreground">{title}</h2>
+          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+          <p className="text-[14px] leading-6 text-muted-foreground">{explain}</p>
+          <div className="mt-4">{children}</div>
+        </div>
+      </details>
     </section>
   );
 }
@@ -196,7 +211,7 @@ function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: 
   );
 }
 
-/** Mood: the change, three plain numbers, and a chart with labelled axes. */
+/** Mood: one sentence on the change, and a chart with labelled axes. */
 function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; sessionDates: string[]; rangeLabel: string }) {
   const say = useSay();
   const rated = daily.filter((d) => d.value != null) as (DayPoint & { value: number })[];
@@ -210,9 +225,6 @@ function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; s
       ? { text: 'About the same as earlier', tone: 'flat' }
       : { text: say(diff > 0 ? 'Up {{number}} since earlier' : 'Down {{number}} since earlier', { number: Math.abs(diff) }), tone: diff > 0 ? 'up' : 'down' };
   }
-  const best = rated.length ? rated.reduce((a, d) => (d.value > a.value ? d : a)) : null;
-  const hardest = rated.length ? rated.reduce((a, d) => (d.value < a.value ? d : a)) : null;
-  const avg = rated.length ? Math.round((rated.reduce((x, d) => x + d.value, 0) / rated.length) * 10) / 10 : null;
   return (
     <Section id="mood-heading" title={say('Your mood')} explain="0 is very low, 10 is very good.">
       {change && (
@@ -220,34 +232,38 @@ function MoodSection({ daily, sessionDates, rangeLabel }: { daily: DayPoint[]; s
           <span aria-hidden="true">{change.tone === 'up' ? '▲' : change.tone === 'down' ? '▼' : '●'}</span>{say(change.text)}
         </p>
       )}
-      {avg != null && best && hardest && (
-        <div className="mb-4 grid grid-cols-3 gap-2">
-          <Stat label={say('Average')} value={<>{avg}<span className="text-xs text-muted-foreground"> /10</span></>} />
-          <Stat label={say('Best day')} value={<>{best.value}<span className="text-xs text-muted-foreground"> /10</span></>} hint={fmtShort(best.date)} />
-          <Stat label={say('Hardest day')} value={<>{hardest.value}<span className="text-xs text-muted-foreground"> /10</span></>} hint={fmtShort(hardest.date)} />
-        </div>
-      )}
       <MoodTrendChart daily={daily} sessionDates={sessionDates} />
     </Section>
   );
 }
 
-/** Your days: counts that show how often you checked in and how the days felt. */
+/** Your days: how often you checked in, how the days felt, and the best and hardest one. */
 function DaysSection({ daily, sessionCount }: { daily: DayPoint[]; sessionCount: number }) {
   const say = useSay();
   const counted = daily.filter((d) => d.entries > 0);
+  const rated = daily.filter((d) => d.value != null) as (DayPoint & { value: number })[];
+  const best = rated.length ? rated.reduce((a, d) => (d.value > a.value ? d : a)) : null;
+  const hardest = rated.length ? rated.reduce((a, d) => (d.value < a.value ? d : a)) : null;
+  const avg = rated.length ? Math.round((rated.reduce((x, d) => x + d.value, 0) / rated.length) * 10) / 10 : null;
   const good = counted.filter((d) => d.state === 'steady').length;
   const okay = counted.filter((d) => d.state === 'mixed').length;
   const hard = counted.filter((d) => d.state === 'hard').length;
   return (
-    <Section id="days-heading" title={say('Your days')} explain="Days you checked in, and how they felt.">
+    <FoldedSection id="days-heading" title={say('Your days')} explain="Days you checked in, and how they felt.">
       <p className="text-[13px] text-muted-foreground">{say('Checked in')}</p>
       <p className="mt-1 font-display text-[28px] leading-none text-foreground">{`${counted.length} of ${daily.length}`}</p>
       <p className="mt-2 text-[14px] text-muted-foreground">
         {say('Good days')} {good} · {say('Okay days')} {okay} · {say('Hard days')} {hard}
       </p>
+      {avg != null && best && hardest && (
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          <Stat label={say('Average')} value={<>{avg}<span className="text-xs text-muted-foreground"> /10</span></>} />
+          <Stat label={say('Best day')} value={<>{best.value}<span className="text-xs text-muted-foreground"> /10</span></>} hint={fmtShort(best.date)} />
+          <Stat label={say('Hardest day')} value={<>{hardest.value}<span className="text-xs text-muted-foreground"> /10</span></>} hint={fmtShort(hardest.date)} />
+        </div>
+      )}
       {sessionCount > 0 && <p className="mt-3 text-[13px] text-muted-foreground">{say('Therapy sessions in this time: {{number}}', { number: sessionCount })}</p>}
-    </Section>
+    </FoldedSection>
   );
 }
 
@@ -258,7 +274,7 @@ function ScoreSection({ score, previousScore, checkInCount, previousCheckInCount
   const band = score != null ? bandFor100(score) : null;
   const delta = score != null && previousScore != null && checkInCount >= 3 && previousCheckInCount >= 3 ? score - previousScore : null;
   return (
-    <Section id="score-heading" title={say('Wellbeing score')} explain="0 to 100, from your mood, stress, sleep and energy.">
+    <FoldedSection id="score-heading" title={say('Wellbeing score')} explain="0 to 100, from your mood, stress, sleep and energy.">
       <div className="flex items-center gap-5">
         <div role="img" aria-label={score != null && band ? say('{{score}} out of 100, {{bandLabel}}', { score, bandLabel: bandLabel(t, band) }) : say('No score yet')}>
           <ScoreRing score={score} band={band} />
@@ -276,7 +292,7 @@ function ScoreSection({ score, previousScore, checkInCount, previousCheckInCount
           )}
         </div>
       </div>
-    </Section>
+    </FoldedSection>
   );
 }
 
@@ -287,11 +303,10 @@ function WordsSection({ journey }: { journey: JourneyItem[] }) {
   const say = useSay();
   const items = journey.filter((e) => e.kind !== 'action' && e.detail.trim()).slice(0, 3);
   return (
-    <Section
+    <FoldedSection
       id="words-heading"
       title={say('Your words')}
       explain="The last things you wrote."
-      action={<Link to="/history" className="shrink-0 rounded text-sm font-medium text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">{say('See all')}</Link>}
     >
       {items.length === 0 ? (
         <p className="text-[14px] text-muted-foreground">{say('Nothing written yet. What you write in check-ins, Moments and your journal shows here.')}</p>
@@ -316,7 +331,8 @@ function WordsSection({ journey }: { journey: JourneyItem[] }) {
           })}
         </ul>
       )}
-    </Section>
+      <Link to="/history" className="mt-4 inline-block rounded text-sm font-medium text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">{say('See all')}</Link>
+    </FoldedSection>
   );
 }
 
@@ -325,7 +341,7 @@ function ChangesSection({ changes }: { changes: ChangeItem[] }) {
   const say = useSay();
   if (changes.length === 0) return null;
   return (
-    <Section id="changes-heading" title={say('What changed')} explain="Compared with the time before this one.">
+    <FoldedSection id="changes-heading" title={say('What changed')} explain="Compared with the time before this one.">
       <ul className="space-y-2">
         {changes.map((m) => (
           <li key={m.key} className="flex items-start gap-2.5 text-[14px] text-foreground">
@@ -334,7 +350,7 @@ function ChangesSection({ changes }: { changes: ChangeItem[] }) {
           </li>
         ))}
       </ul>
-    </Section>
+    </FoldedSection>
   );
 }
 
@@ -390,12 +406,14 @@ export default function Growth() {
       {isError && !data ? <LoadFailed onRetry={() => { void refetch(); }} /> : isLoading || !data ? <BrandLoader /> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
         <ProgressTabs value={tab} onValueChange={selectTab}>
 
-        <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">
+        <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
           <MoodSection daily={data.daily} sessionDates={data.sessionDates} rangeLabel={rangeLabel} />
+          <div className="space-y-3">
           <DaysSection daily={data.daily} sessionCount={data.sessionDates.length} />
           <ScoreSection score={data.wellbeingScore} previousScore={data.previousWellbeingScore} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} />
           <ChangesSection changes={data.changes.filter((c) => !c.specific)} />
           <WordsSection journey={data.journey} />
+          </div>
         </TabsContent>
 
         <TabsContent value="life" forceMount hidden={tab !== 'life'} className="scroll-mt-20 space-y-8 motion-reduce:animate-none">

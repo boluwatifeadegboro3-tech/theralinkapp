@@ -6063,5 +6063,6 @@
   "See the support they offer": "उनकी दी हुई सहायता देखें",
   "Welcome to Theralink": "Theralink में आपका स्वागत है",
   "Count me in the totals": "मुझे कुल संख्या में गिनें",
-  "{{org}} sees only how many people use Theralink, never who.": "{{org}} सिर्फ़ देखता है कि कितने लोग Theralink इस्तेमाल करते हैं, कौन करता है यह कभी नहीं।"
+  "{{org}} sees only how many people use Theralink, never who.": "{{org}} सिर्फ़ देखता है कि कितने लोग Theralink इस्तेमाल करते हैं, कौन करता है यह कभी नहीं।",
+  "This page tells you when a client goes quiet, has overdue practices, has a safety flag, or finishes a practice.": "जब कोई क्लाइंट चुप हो जाए, उसके अभ्यास की तारीख निकल जाए, सुरक्षा चेतावनी हो या वह कोई अभ्यास पूरा करे, तो यह पेज आपको बताता है।"
 }

@@ -6063,5 +6063,6 @@
   "See the support they offer": "查看他们提供的支持",
   "Welcome to Theralink": "欢迎使用 Theralink",
   "Count me in the totals": "将我计入总数",
-  "{{org}} sees only how many people use Theralink, never who.": "{{org}} 只能看到有多少人使用 Theralink，永远看不到是谁。"
+  "{{org}} sees only how many people use Theralink, never who.": "{{org}} 只能看到有多少人使用 Theralink，永远看不到是谁。",
+  "This page tells you when a client goes quiet, has overdue practices, has a safety flag, or finishes a practice.": "当来访者一段时间没有动静、练习逾期、出现安全提醒或完成练习时，此页面会告诉您。"
 }

@@ -27,11 +27,19 @@ import { fireEvent } from "@/test/test-utils";
 import { CompactDirectories } from "../DirectoriesSection";
 
 describe("CompactDirectories", () => {
+  it("stays folded until opened, but starts open when the page points to it", async () => {
+    const { container, rerender } = render(<main><CompactDirectories /></main>);
+    expect(screen.queryAllByRole("link")).toHaveLength(0);
+    expect(await axe(container)).toHaveNoViolations();
+    rerender(<main><CompactDirectories startOpen /></main>);
+    expect(screen.getAllByRole("link").length).toBeGreaterThan(0);
+  });
+
   it("lists one region as rows and switches region from Other countries, with no axe violations", async () => {
     const { container } = render(<main><CompactDirectories /></main>);
-    expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /directories/i }));
     fireEvent.click(screen.getByRole("button", { name: /other countries/i }));
-    const buttons = screen.getAllByRole("button").filter((b) => !/other countries/i.test(b.textContent ?? ""));
+    const buttons = screen.getAllByRole("button").filter((b) => !/other countries|directories/i.test(b.textContent ?? ""));
     expect(buttons.length).toBeGreaterThan(0);
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(buttons[0]);

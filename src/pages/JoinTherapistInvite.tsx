@@ -149,6 +149,12 @@ export default function JoinTherapistInvite() {
           </CardDescription>
         </CardHeader>
 
+        {!info?.found && (
+          <CardContent>
+            <Button className="w-full" onClick={() => navigate(user ? '/dashboard' : '/')}>{t('invitationPage.goToHome')}</Button>
+          </CardContent>
+        )}
+
         {info?.found && (
           <CardContent className="space-y-4">
             {info.note && (

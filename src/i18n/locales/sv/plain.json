@@ -6063,5 +6063,6 @@
   "See the support they offer": "Se stödet de erbjuder",
   "Welcome to Theralink": "Välkommen till Theralink",
   "Count me in the totals": "Räkna med mig i totalerna",
-  "{{org}} sees only how many people use Theralink, never who.": "{{org}} ser bara hur många som använder Theralink, aldrig vem."
+  "{{org}} sees only how many people use Theralink, never who.": "{{org}} ser bara hur många som använder Theralink, aldrig vem.",
+  "This page tells you when a client goes quiet, has overdue practices, has a safety flag, or finishes a practice.": "Den här sidan berättar när en klient blir tyst, har försenade övningar, har en säkerhetsflagga eller blir klar med en övning."
 }

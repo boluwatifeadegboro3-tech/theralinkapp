@@ -6063,5 +6063,6 @@
   "See the support they offer": "Voir le soutien proposé",
   "Welcome to Theralink": "Bienvenue sur Theralink",
   "Count me in the totals": "Me compter dans les totaux",
-  "{{org}} sees only how many people use Theralink, never who.": "{{org}} voit seulement combien de personnes utilisent Theralink, jamais qui."
+  "{{org}} sees only how many people use Theralink, never who.": "{{org}} voit seulement combien de personnes utilisent Theralink, jamais qui.",
+  "This page tells you when a client goes quiet, has overdue practices, has a safety flag, or finishes a practice.": "Cette page vous prévient quand un client ne donne plus de nouvelles, a des exercices en retard, a une alerte de sécurité ou termine un exercice."
 }

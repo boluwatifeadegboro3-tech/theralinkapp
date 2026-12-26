@@ -6063,5 +6063,6 @@
   "See the support they offer": "Посмотреть предлагаемую поддержку",
   "Welcome to Theralink": "Добро пожаловать в Theralink",
   "Count me in the totals": "Учитывать меня в общих числах",
-  "{{org}} sees only how many people use Theralink, never who.": "{{org}} видит только, сколько людей пользуются Theralink, но не кто именно."
+  "{{org}} sees only how many people use Theralink, never who.": "{{org}} видит только, сколько людей пользуются Theralink, но не кто именно.",
+  "This page tells you when a client goes quiet, has overdue practices, has a safety flag, or finishes a practice.": "Эта страница сообщает, когда клиент перестаёт выходить на связь, просрочил упражнения, получил отметку безопасности или завершил упражнение."
 }

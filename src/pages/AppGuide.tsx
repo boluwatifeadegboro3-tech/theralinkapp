@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  ArrowRight, BookOpen, CircleCheck, HeartHandshake, LifeBuoy, MessageCircle, Target, TrendingUp, UserSearch, Users, Wrench,
+  ArrowRight, BookOpen, ChevronDown, CircleCheck, HeartHandshake, LifeBuoy, MessageCircle, Target, TrendingUp, UserSearch, Users, Wrench,
   type LucideIcon,
 } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -22,38 +22,47 @@ const FEELINGS: { key: string; fallback: string; to: string }[] = [
 ];
 
 type Feature = { key: string; icon: LucideIcon; to: string; title: string; body: string };
-type Group = { key: string; title: string; items: Feature[] };
+/** The four things worth knowing first; everything else is folded below them. */
+const FIRST: Feature[] = [
+  { key: 'checkIn', icon: CircleCheck, to: '/check-in', title: 'Check-in', body: "Write what's on your mind. About a minute." },
+  { key: 'focus', icon: Target, to: '/focus/steps', title: "Today's focus", body: 'Two or three small steps chosen for you' },
+  { key: 'moments', icon: HeartHandshake, to: '/moments', title: 'Moments', body: "Short, practical steps for what you're facing" },
+  { key: 'thera', icon: MessageCircle, to: '/thera', title: 'Talk to Thera', body: 'Think it through, any time' },
+];
 
-const GROUPS: Group[] = [
-  {
-    key: 'everyDay', title: 'Every day', items: [
-      { key: 'checkIn', icon: CircleCheck, to: '/check-in', title: 'Check-in', body: "Write what's on your mind. About a minute." },
-      { key: 'focus', icon: Target, to: '/focus/steps', title: "Today's focus", body: 'Two or three small steps chosen for you' },
-      { key: 'thera', icon: MessageCircle, to: '/thera', title: 'Talk to Thera', body: 'Think it through, any time' },
-    ],
-  },
-  {
-    key: 'hardMoments', title: 'Hard moments', items: [
-      { key: 'moments', icon: HeartHandshake, to: '/moments', title: 'Moments', body: "Short, practical steps for what you're facing" },
-      { key: 'getHelp', icon: LifeBuoy, to: '/get-help', title: 'Get help now', body: 'Crisis lines for your country' },
-    ],
-  },
-  {
-    key: 'learn', title: 'Learn and practise', items: [
-      { key: 'library', icon: BookOpen, to: '/library', title: 'Library and courses', body: 'Short reads and step-by-step courses' },
-      { key: 'toolkit', icon: Wrench, to: '/toolkit', title: 'Toolkit', body: 'Exercises from CBT, ACT and DBT' },
-    ],
-  },
-  {
-    key: 'people', title: 'People and progress', items: [
-      { key: 'findTherapist', icon: UserSearch, to: '/find-support', title: 'Find a therapist', body: 'Verified therapists, only if you want one' },
-      { key: 'circles', icon: Users, to: '/circles', title: 'Peer circles', body: 'Small, moderated groups' },
-      { key: 'progress', icon: TrendingUp, to: '/progress', title: 'Progress', body: "What's changing, and what helps" },
-    ],
-  },
+const MORE: Feature[] = [
+  { key: 'getHelp', icon: LifeBuoy, to: '/get-help', title: 'Get help now', body: 'Crisis lines for your country' },
+  { key: 'library', icon: BookOpen, to: '/library', title: 'Library and courses', body: 'Short reads and step-by-step courses' },
+  { key: 'toolkit', icon: Wrench, to: '/toolkit', title: 'Toolkit', body: 'Exercises from CBT, ACT and DBT' },
+  { key: 'findTherapist', icon: UserSearch, to: '/find-support', title: 'Find a therapist', body: 'Verified therapists, only if you want one' },
+  { key: 'circles', icon: Users, to: '/circles', title: 'Peer circles', body: 'Small, moderated groups' },
+  { key: 'progress', icon: TrendingUp, to: '/progress', title: 'Progress', body: "What's changing, and what helps" },
 ];
 
 const SECTION_LABEL = 'mx-1 mb-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground';
+
+function FeatureList({ items, label }: { items: Feature[]; label: (key: string, fallback: string) => string }) {
+  return (
+    <ul className="divide-y divide-border/70 overflow-hidden rounded-3xl border border-border bg-card">
+      {items.map((item) => (
+        <li key={item.key}>
+          <Link
+            to={item.to}
+            className="flex items-center gap-3.5 p-4 transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10" aria-hidden="true">
+              <item.icon className="h-5 w-5 text-forest" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold text-foreground">{label(`items.${item.key}.title`, item.title)}</span>
+              <span className="block text-sm text-muted-foreground">{label(`items.${item.key}.body`, item.body)}</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function AppGuide() {
   const { t } = useTranslation('common');
@@ -76,7 +85,9 @@ export default function AppGuide() {
           />
 
           <div className="mx-auto max-w-3xl px-5 pt-6">
-            <section aria-labelledby="guide-feel-heading">
+            <FeatureList items={FIRST} label={g} />
+
+            <section aria-labelledby="guide-feel-heading" className="mt-7">
               <h2 id="guide-feel-heading" className={SECTION_LABEL}>{g('feelHeading', 'How do you feel right now?')}</h2>
               <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                 {FEELINGS.map((f) => (
@@ -96,34 +107,13 @@ export default function AppGuide() {
               </ul>
             </section>
 
-            <section aria-labelledby="guide-all-heading" className="mt-8">
-              <h2 id="guide-all-heading" className={SECTION_LABEL}>{g('allHeading', 'Everything in the app')}</h2>
-              <div className="grid gap-x-4 md:grid-cols-2">
-                {GROUPS.map((group) => (
-                  <div key={group.key} className="mt-3">
-                    <h3 className="mx-1 mb-1.5 font-sans text-sm font-semibold text-forest">{g(`groups.${group.key}`, group.title)}</h3>
-                    <ul className="overflow-hidden rounded-3xl border border-border bg-card divide-y divide-border/70">
-                      {group.items.map((item) => (
-                        <li key={item.key}>
-                          <Link
-                            to={item.to}
-                            className="flex items-center gap-3.5 p-4 transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                          >
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10" aria-hidden="true">
-                              <item.icon className="h-5 w-5 text-forest" />
-                            </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="block font-semibold text-foreground">{g(`items.${item.key}.title`, item.title)}</span>
-                              <span className="block text-sm text-muted-foreground">{g(`items.${item.key}.body`, item.body)}</span>
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </section>
+            <details className="group mt-6">
+              <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 text-[15px] font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                {g('allHeading', 'Everything in the app')}
+                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <div className="mt-2.5"><FeatureList items={MORE} label={g} /></div>
+            </details>
 
             <Link
               to="/get-help"

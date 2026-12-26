@@ -82,6 +82,7 @@ export function ClientsTab({
   const [sortBy, setSortBy] = useState<ClientSortOption>('last-active');
   const [detailClient, setDetailClient] = useState<Client | null>(null);
   const [invitesOpen, setInvitesOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
   const [importOpenState, setImportOpenState] = useState(false);
   // The setup steps link here with ?import=1: the link itself opens the
   // import window, and closing it removes the marker so it opens only once.
@@ -240,11 +241,12 @@ export function ClientsTab({
           ? t('clientsTab.headerSummaryAttention', '{{count}} active · {{attention}} need attention', { count: activeClients.length, attention: activeClients.filter(c => c.hasRiskFlag).length })
           : t('clientsTab.headerSummary', '{{count}} active', { count: activeClients.length })}
         corner={
-          <button type="button" onClick={onInviteClick} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-forest px-4 text-sm font-semibold text-forest-foreground">
+          <button type="button" aria-expanded={addOpen} onClick={() => setAddOpen((v) => !v)} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-forest px-4 text-sm font-semibold text-forest-foreground">
             <Plus className="h-4 w-4" aria-hidden="true" /> {t('clientsTab.addShort', 'Add')}
           </button>
         }
       />
+      {addOpen && <AddClientsCard onInviteByEmail={onInviteClick} onImport={() => setImportOpen(true)} />}
       {pendingStrip}
 
       {/* Search + filters */}
@@ -347,8 +349,6 @@ export function ClientsTab({
           </div>
         </section>
       )}
-
-      <AddClientsCard folded onInviteByEmail={onInviteClick} onImport={() => setImportOpen(true)} />
 
     </div>
     );

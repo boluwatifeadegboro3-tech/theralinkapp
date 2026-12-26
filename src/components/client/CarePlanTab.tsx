@@ -1,3 +1,4 @@
+import { LoadFailed } from '@/components/common/LoadFailed';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -65,6 +66,8 @@ export function CarePlanTab({ connectionId, therapistUserId, therapistName, conn
   const [treatmentAt, setTreatmentAt] = useState<string | null>(null);
   const [copingAt, setCopingAt] = useState<string | null>(null);
   const [receipts, setReceipts] = useState(0);
+  const [plans, setPlans] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!user) return;
@@ -82,11 +85,11 @@ export function CarePlanTab({ connectionId, therapistUserId, therapistName, conn
       const cp = coping?.data as Record<string, string | null> | null;
       setCopingAt(cp && COPING_PLAN_FIELDS.some((f) => (cp[f.key] ?? '').trim()) ? (cp.updated_at as string) : null);
       setReceipts(charges?.count ?? 0);
-    })().catch((e) => console.error(e));
+      setPlans(treatment?.error || coping?.error ? 'failed' : 'ready');
+    })().catch((e) => { console.error(e); if (active) setPlans('failed'); });
     return () => { active = false; };
-  }, [user, connectionId, therapistUserId]);
+  }, [user, connectionId, therapistUserId, attempt]);
 
-  const notShared = t('myTherapist.care.notShared', 'Not shared yet');
   const updated = (d: string) => t('myTherapist.care.updated', 'Updated {{date}}', { date: format(new Date(d), 'd MMM') });
   const sinceDate = connectedAt ? format(new Date(connectedAt), 'd MMM yyyy') : '';
   const titles: Record<Exclude<Panel, null>, string> = {
@@ -99,13 +102,15 @@ export function CarePlanTab({ connectionId, therapistUserId, therapistName, conn
 
   return (
     <div className="space-y-6">
-      <Group id="care-plan" label={t('myTherapist.care.planGroup', 'Your plan')}>
-        <Row icon={<FileText className="h-4 w-4" />} title={titles.treatment} detail={treatmentAt ? updated(treatmentAt) : notShared} disabled={!treatmentAt} onClick={() => setPanel('treatment')} />
-        <Row icon={<ShieldCheck className="h-4 w-4" />} title={titles.coping} detail={copingAt ? updated(copingAt) : notShared} disabled={!copingAt} onClick={() => setPanel('coping')} />
+      {plans === 'failed' && <LoadFailed onRetry={() => { setPlans('loading'); setAttempt((n) => n + 1); }} />}
+      {/* A plan shows only once the therapist has shared it. */}
+      {(treatmentAt || copingAt || intakeAt) && <Group id="care-plan" label={t('myTherapist.care.planGroup', 'Your plan')}>
+        {treatmentAt && <Row icon={<FileText className="h-4 w-4" />} title={titles.treatment} detail={updated(treatmentAt)} onClick={() => setPanel('treatment')} />}
+        {copingAt && <Row icon={<ShieldCheck className="h-4 w-4" />} title={titles.coping} detail={updated(copingAt)} onClick={() => setPanel('coping')} />}
         {intakeAt && (
           <Row icon={<Check className="h-4 w-4" />} title={t('myTherapist.care.intakeTitle', 'Your intake form')} detail={t('myTherapist.care.intakeSent', 'Sent {{date}} · Edit', { date: format(new Date(intakeAt), 'd MMM') })} onClick={() => navigate(`/intake/${connectionId}`)} />
         )}
-      </Group>
+      </Group>}
 
       {afterPlan}
 

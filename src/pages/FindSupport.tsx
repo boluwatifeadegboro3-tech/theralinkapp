@@ -262,7 +262,7 @@ export default function FindSupport() {
           )}
         </section>
 
-        <CompactDirectories country={chosenCountry ?? profile?.country} />
+        <CompactDirectories country={chosenCountry ?? profile?.country} startOpen={!loading && (loadFailed || therapists.length === 0)} />
 
         <Link to="/get-help" className="mt-6 flex items-center justify-between rounded-2xl border border-destructive/20 bg-destructive/[0.06] px-4 py-3.5 text-[15px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive">
           {t('findSupportPage.inCrisisShort', 'In crisis right now?')}

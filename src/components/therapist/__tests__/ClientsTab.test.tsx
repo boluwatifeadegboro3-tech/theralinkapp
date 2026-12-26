@@ -56,6 +56,13 @@ describe("ClientsTab", () => {
     expect(screen.getByRole("heading", { name: /Active Clients/i })).toBeInTheDocument();
   });
 
+  it("keeps the ways to add someone behind the one Add button", () => {
+    renderWithRouter(<ClientsTab {...defaultProps} activeClients={activeClients} pendingClients={[]} />);
+    expect(screen.queryByRole("button", { name: /Import a list/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Add$/ }));
+    for (const name of [/Invite by email/i, /Share your invite link/i, /Import a list/i]) expect(screen.getByRole("button", { name })).toBeInTheDocument();
+  });
+
   it("shows a quiet strip for pending invitations", () => {
     renderWithRouter(
       <ClientsTab {...defaultProps} activeClients={[]} pendingClients={pendingClients} />

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { AlertTriangle, Check, MessageCircle, Plus, Trash2 } from 'lucide-react';
+import { AlertTriangle, Check, Plus, Trash2 } from 'lucide-react';
 import type { Client } from './types';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
@@ -57,7 +57,7 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
     if (user) saveTasks(user.id, tasks);
   }, [user, tasks]);
 
-  // Suggestions from the caseload, hidden once the same task is on the list.
+  // Suggestions from the caseload (people waiting for a reply are listed in Messages), hidden once the same task is on the list.
   const taken = new Set(tasks.map(task => task.text));
   const suggestions: Suggestion[] = [];
   clients.forEach(c => {
@@ -65,9 +65,6 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
     if (c.hasRiskFlag) suggestions.push({ key: `risk-${c.id}`, client: name, icon: AlertTriangle,
       text: t('taskManager.suggestCheckOn', 'Check on {{name}}', { name }),
       reason: t('taskManager.reasonRisk', 'Flagged for attention') });
-    if ((c.unreadMessages ?? 0) > 0) suggestions.push({ key: `reply-${c.id}`, client: name, icon: MessageCircle,
-      text: t('taskManager.suggestReply', 'Reply to {{name}}', { name }),
-      reason: t('taskManager.reasonReply', 'Sent you a message') });
   });
   const openSuggestions = suggestions.filter(s => !taken.has(s.text)).slice(0, 5);
 

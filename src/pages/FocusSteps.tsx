@@ -116,14 +116,15 @@ export default function FocusSteps() {
               {data.map((rec, idx) => {
                 const done = rec.status === 'completed';
                 const isNext = rec === next;
+                const small = !isNext;
                 const img = (rec.route && momentImageForPath(rec.route)) || savedWorkImage({ id: rec.id, kind: 'tool' });
                 const opens = !!rec.route && !rec.route.startsWith('/focus/action/');
-                const detail = rec.reason || rec.body;
+                // Only the next step explains itself; the others stay one line until it is their turn.
                 const line = done
-                  ? [t('focusStepsPage.donePrefix', 'Done'), detail].filter(Boolean).join(' · ')
+                  ? t('focusStepsPage.donePrefix', 'Done')
                   : isNext
-                    ? detail
-                    : [rec.duration_min ? t('focusStepsPage.minutes', { count: rec.duration_min, defaultValue: '{{count}} min' }) : null, detail].filter(Boolean).join(' · ');
+                    ? rec.reason || rec.body
+                    : rec.duration_min ? t('focusStepsPage.minutes', { count: rec.duration_min, defaultValue: '{{count}} min' }) : null;
                 return (
                   <li key={rec.id} className={`flex items-center gap-3 rounded-3xl border p-2.5 ${isNext ? 'border-forest/30 bg-sage-pale' : 'border-card-border bg-card'}`}>
                     <button
@@ -132,18 +133,16 @@ export default function FocusSteps() {
                       disabled={!rec.route}
                       className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest disabled:cursor-default"
                     >
-                      <span className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl bg-muted">
+                      <span className={`relative shrink-0 ${small ? 'h-12 w-12' : 'h-[72px] w-[72px]'} overflow-hidden rounded-2xl bg-muted`}>
                         {img && <img src={img} alt="" width={144} height={144} className={`h-full w-full object-cover ${done ? 'opacity-60' : ''}`} />}
                       </span>
                       <span className="min-w-0">
-                        {(isNext || rec.concern) && (
-                          <span className={`mb-0.5 block truncate text-[11px] font-semibold uppercase tracking-[0.08em] ${isNext ? 'text-forest' : 'text-muted-foreground'}`}>
+                        {isNext && (
+                          <span className={`mb-0.5 block truncate text-[11px] font-semibold uppercase tracking-[0.08em] text-forest`}>
                             {[
-                              isNext
-                                ? (rec.duration_min
-                                  ? t('focusStepsPage.nextWithMinutes', { count: rec.duration_min, defaultValue: 'Next · {{count}} min' })
-                                  : t('focusStepsPage.next', 'Next'))
-                                : null,
+                              rec.duration_min
+                                ? t('focusStepsPage.nextWithMinutes', { count: rec.duration_min, defaultValue: 'Next · {{count}} min' })
+                                : t('focusStepsPage.next', 'Next'),
                               rec.concern ? t('focusStepsPage.forArea', { area: rec.concern.trim().slice(0, 40), defaultValue: 'For {{area}}' }) : null,
                             ].filter(Boolean).join(' · ')}
                           </span>

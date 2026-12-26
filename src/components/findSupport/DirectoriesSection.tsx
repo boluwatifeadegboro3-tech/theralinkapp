@@ -239,17 +239,23 @@ export function directoryRegionFor(country?: string | null): string {
 }
 
 /** One region's directories as a short list of rows; other regions sit behind "Other countries". */
-export function CompactDirectories({ country }: { country?: string | null }) {
+export function CompactDirectories({ country, startOpen = false }: { country?: string | null; /** Open when there is nobody to choose on Theralink, because the page then points here. */ startOpen?: boolean }) {
   const { t } = useTranslation('findSupport');
   const [picked, setRegion] = useState<string | null>(null);
   const region = picked ?? directoryRegionFor(country);
   const [showOthers, setShowOthers] = useState(false);
+  const [chosenOpen, setChosenOpen] = useState<boolean | null>(null);
+  const open = chosenOpen ?? startOpen;
   const current = WORLD_DIRECTORIES.find((r) => r.id === region) ?? WORLD_DIRECTORIES[0];
   return (
     <section aria-labelledby="directories-heading" className="mt-7">
-      <h2 id="directories-heading" className="mb-2 px-1 text-[13px] font-semibold text-muted-foreground">
-        {t('directoriesSection.compactHeading', { place: t(`directoriesSection.regions.${current.regionKey}.label`), defaultValue: 'Directories: {{place}}' })}
+      <h2 id="directories-heading">
+        <button type="button" aria-expanded={open} aria-controls="directories-list" onClick={() => setChosenOpen(!open)} className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-card-border bg-card px-4 text-left text-[15px] font-semibold text-foreground hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">
+          {t('directoriesSection.compactHeading', { place: t(`directoriesSection.regions.${current.regionKey}.label`), defaultValue: 'Directories: {{place}}' })}
+          <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
       </h2>
+      <div id="directories-list" hidden={!open} className="mt-2.5">
       <ul className="overflow-hidden rounded-3xl border border-card-border bg-card">
         {current.directories.map((d) => (
           <li key={d.name + d.href} className="border-t border-card-border first:border-t-0">
@@ -277,6 +283,7 @@ export function CompactDirectories({ country }: { country?: string | null }) {
           ))}
         </div>
       )}
+      </div>
     </section>
   );
 }

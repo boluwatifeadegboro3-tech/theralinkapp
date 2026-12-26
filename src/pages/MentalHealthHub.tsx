@@ -11,7 +11,7 @@ import { useSay, withParts } from '@/i18n/plain';
 
 const META = PUBLIC_SHARE_META['/mental-health'];
 const FIRST_QUESTIONS = 6;
-const FIRST_AREAS = 8;
+const FIRST_AREAS = 6;
 
 /**
  * Public mental health guide hub. Crawlers read a separate baked copy listing every

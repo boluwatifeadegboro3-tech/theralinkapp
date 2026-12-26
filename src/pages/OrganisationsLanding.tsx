@@ -29,7 +29,7 @@ function SectionHead({ id, label, title, accent }: { id: string; label: string; 
 
 function IconTile({ icon: Icon }: { icon: LucideIcon }) {
   return (
-    <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest/10 text-forest">
+    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10 text-forest">
       <Icon className="h-5 w-5" strokeWidth={1.75} />
     </span>
   );
@@ -100,7 +100,7 @@ export default function OrganisationsLanding() {
             <SectionHead id="org-who" label={k('whoLabel', "Who it's for")} title={k('whoTitle', 'Built for')} accent={k('whoAccent', 'your community')} />
             <ul className="mt-4 grid grid-cols-3 gap-2.5 md:gap-4">
               {WHO.map(({ icon, label }) => (
-                <li key={label} className="flex flex-col items-center gap-2 rounded-[18px] border border-border/70 bg-card px-2 py-4 text-center text-[13.5px] font-semibold md:py-6 md:text-[15px]">
+                <li key={label} className="flex flex-col items-center gap-2 px-1 text-center text-[13.5px] font-semibold md:text-[15px]">
                   <IconTile icon={icon} />
                   {label}
                 </li>
@@ -111,12 +111,14 @@ export default function OrganisationsLanding() {
           {/* What you get */}
           <section aria-labelledby="org-get" className="mt-10">
             <SectionHead id="org-get" label={k('getLabel', 'What you get')} title={k('getTitle', 'Everything in')} accent={k('getAccent', 'one private place')} />
-            <ul className="mt-4 grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-4">
+            <ul className="mt-5 grid gap-5 md:grid-cols-2 md:gap-x-10 md:gap-y-7">
               {GET.map(({ icon, title, body }) => (
-                <li key={title} className="rounded-[20px] border border-border/70 bg-card p-4">
+                <li key={title} className="flex items-start gap-3.5 px-1">
                   <IconTile icon={icon} />
-                  <h3 className="mt-3 text-[15px] font-semibold text-foreground">{title}</h3>
-                  <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{body}</p>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-[15.5px] font-semibold text-foreground">{title}</h3>
+                    <p className="mt-0.5 text-[14px] leading-snug text-muted-foreground">{body}</p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -126,7 +128,7 @@ export default function OrganisationsLanding() {
             {/* How it works */}
             <section aria-labelledby="org-how">
               <SectionHead id="org-how" label={k('howLabel', 'How it works')} title={k('howTitle', 'Live')} accent={k('howAccent', 'today')} />
-              <ol className="mt-4 divide-y divide-border/60 rounded-[20px] border border-border/70 bg-card px-4">
+              <ol className="mt-3 divide-y divide-border/60 px-1">
                 {STEPS.map((s, i) => (
                   <li key={s.title} className="flex gap-3 py-3.5">
                     <span aria-hidden="true" className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-forest text-[13px] font-bold text-forest-foreground">{i + 1}</span>

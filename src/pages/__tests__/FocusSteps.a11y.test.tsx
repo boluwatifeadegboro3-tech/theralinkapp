@@ -24,7 +24,10 @@ describe("Today's steps", () => {
       expect.stringContaining('Write the loop down'),
       expect.stringContaining('Close the day'),
     ]);
-    expect(items[0]).toHaveTextContent('Done · Calms a busy mind');
+    expect(items[0]).toHaveTextContent('Done');
+    // Only the next step explains itself.
+    expect(screen.getAllByText('Calms a busy mind')).toHaveLength(1);
+    expect(items[1]).toHaveTextContent('Calms a busy mind');
     expect(items[1]).toHaveTextContent('Next · 3 min');
     expect(within(items[2]).getByRole('button', { name: 'Mark Close the day done' })).toHaveTextContent('3');
     expect(screen.getByRole('img', { name: '1 of 3 done' })).toBeInTheDocument();

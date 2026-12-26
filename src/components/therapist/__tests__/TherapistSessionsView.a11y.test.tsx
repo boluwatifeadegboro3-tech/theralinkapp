@@ -64,4 +64,19 @@ describe("TherapistSessionsView accessibility", () => {
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
+
+  it("offers Book a session where nothing is booked, and asks for a client first when there is none", async () => {
+    const onAddClient = vi.fn();
+    const { container } = render(<TherapistSessionsView activeClients={[]} onAddClient={onAddClient} />);
+    // The list opens on Past here, because the only session was yesterday.
+    await screen.findByRole("button", { name: /mark complete/i });
+    fireEvent.click(screen.getByRole("tab", { name: /upcoming/i }));
+    const book = await screen.findByRole("button", { name: "Book a session" });
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(book);
+    fireEvent.click(await screen.findByRole("button", { name: "Add a client" }));
+    expect(onAddClient).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("tab", { name: /past/i }));
+    expect(screen.queryByRole("button", { name: "Book a session" })).not.toBeInTheDocument();
+  });
 });

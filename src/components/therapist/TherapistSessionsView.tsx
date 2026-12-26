@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { TherapistSessionCard } from './TherapistSessionCard';
 import type { VideoSession } from '@/hooks/useVideoSessions';
 import type { Client } from './types';
+import { useBookSession } from './useBookSession';
 import type { TherapistView } from './TherapistSidebar';
 import { LoadFailed } from '@/components/common/LoadFailed';
 
@@ -23,6 +24,7 @@ interface TherapistSessionsViewProps {
   onNavigate?: (view: TherapistView) => void;
   /** Jumps straight to the Availability section of Profile, open and scrolled into view. */
   onManageAvailability?: () => void;
+  onAddClient?: () => void;
   /** Jump to Workspace's Notes tab for this client, after marking a session complete. */
   onOpenSessionNotes?: (clientId: string) => void;
 }
@@ -35,7 +37,7 @@ const TABS: Bucket[] = ['today', 'upcoming', 'past'];
  * Every session across the whole caseload — today, upcoming and past —
  * with the join link opening 10 minutes before the start time.
  */
-export function TherapistSessionsView({ activeClients, onNavigate, onManageAvailability, onOpenSessionNotes }: TherapistSessionsViewProps) {
+export function TherapistSessionsView({ activeClients, onNavigate, onManageAvailability, onAddClient, onOpenSessionNotes }: TherapistSessionsViewProps) {
   const navigate = useNavigate();
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
@@ -46,6 +48,7 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
   const [loadFailed, setLoadFailed] = useState(false);
   const [tab, setTab] = useState<Bucket>('today');
   const [touched, setTouched] = useState(false);
+  const { startBooking, bookingDialogs } = useBookSession(activeClients, onAddClient);
 
   const defaultClientName = t('therapistSessionsView.defaultClientName');
 
@@ -239,9 +242,14 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
       ) : loadFailed && sessions.length === 0 ? (
         <LoadFailed onRetry={() => { void load(); }} />
       ) : list.length === 0 ? (
-        <p className="text-sm text-muted-foreground py-6 text-center">
-          {tab === 'past' ? t('therapistSessionsView.noPastSessions') : t('therapistSessionsView.nothingBooked')}
-        </p>
+        <div className="py-6 text-center">
+          <p className="text-sm text-muted-foreground">
+            {tab === 'past' ? t('therapistSessionsView.noPastSessions') : t('therapistSessionsView.nothingBooked')}
+          </p>
+          {tab !== 'past' && (
+            <Button type="button" onClick={startBooking} className="mt-4 rounded-full px-6">{t('homeView.bookSession', 'Book a session')}</Button>
+          )}
+        </div>
       ) : (
         <div className="space-y-6">
           {groups.map((g) => (
@@ -278,6 +286,7 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
           ))}
         </div>
       )}
+      {bookingDialogs}
     </div>
   );
 }
