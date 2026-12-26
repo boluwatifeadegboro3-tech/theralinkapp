@@ -53,6 +53,12 @@ export const SUICIDE_PHRASES: string[] = [
   "overdos*", "od on", "take all my pills", "took all my pills", "take all the pills", "took too many pills", "hang myself", "hanging myself", "shoot myself", "drown myself",
   "stab myself", "jump off a bridge", "jump off the bridge", "jump in front of a train", "jump in front of a car", "slit my wrists", "slit my wrist", "cut my wrists", "cut my wrist",
   "hurt myself", "hurting myself",
+  // Saying goodbye, a plan or a way to do it
+  "goodbye letters", "goodbye note", "goodbye notes", "write my goodbyes", "writing my goodbyes", "said my goodbyes to everyone", "this is my last message", "my last night alive", "my last day alive", "wont be alive", "wont be around much longer",
+  "letters for when im gone", "letter for when im gone", "note for when im gone", "giving away all my things", "giving all my things away", "gave away all my things", "giving away my belongings", "giving away everything i own", "planning my own funeral", "planned my own funeral",
+  "plan to die", "planning to die", "planned how i would do it", "know how i would do it", "how to die", "ways to die", "painless way to go", "painless way to die", "lethal dose", "how many pills would", "how many pills it takes", "pills to die", "enough pills to",
+  "poison myself", "gas myself", "drink bleach", "drank bleach", "jump off a building", "jump off a roof", "jump off the roof", "jump off the building", "jump off a cliff", "step in front of a train", "walk into traffic", "walked into traffic", "step into traffic", "crash my car on purpose", "crash the car on purpose", "starve myself to death",
+  "no one would miss me", "nobody would miss me", "no one would care if i died", "nobody would care if i died", "no one would notice if i died", "nobody would notice if i died", "happier if i died", "easier if i died", "better if i died", "easier if i was gone",
   // Nigerian Pidgin
   "wan die", "wan kill myself", "wan kill my body", "no wan live", "no fit go on", "don tire for life", "life don tire me", "make i die", "better make i die", "tired to live",
   // Spanish
@@ -61,20 +67,24 @@ export const SUICIDE_PHRASES: string[] = [
   "no quiero vivir", "no quiero seguir viviendo", "no quiero seguir viva", "no quiero seguir vivo", "no quiero estar viva", "no quiero estar vivo", "no quiero seguir aqui", "no quiero existir", "no quiero despertar", "no despertar nunca", "no puedo seguir viviendo", "no puedo seguir asi", "no puedo seguir adelante",
   "no vale la pena vivir", "no merece la pena vivir", "vida no vale la pena", "vida no tiene sentido", "sin razon para vivir", "sin razones para vivir", "ninguna razon para vivir", "no tengo razones para vivir", "no tengo motivos para vivir", "no hay razones para vivir", "no tengo razon para vivir", "sin motivos para vivir", "cansado de vivir", "cansada de vivir", "harto de vivir", "harta de vivir",
   "mejor sin mi", "mejor muerto", "mejor muerta", "ojala estuviera muerto", "ojala estuviera muerta", "desearia estar muerto", "desearia estar muerta", "quiero estar muerto", "quiero estar muerta", "ojala no hubiera nacido", "quiero desaparecer", "dormir para siempre", "dormirme para siempre", "sobredosis", "cortarme las venas", "ahorcarme", "colgarme",
+  "carta de despedida", "cartas de despedida", "nota de despedida", "este es mi ultimo mensaje", "nadie me extranaria", "nadie me echaria de menos", "tirarme de un puente", "tirarme por la ventana", "tirarme al tren", "envenenarme", "formas de morir", "como morir sin dolor",
   // French
   "envie de mourir", "veux mourir", "voudrais mourir", "veut mourir", "prefere mourir", "prefererais mourir", "me tuer", "me suis tue", "mettre fin a mes jours", "mettre fin a ma vie", "terminer ma vie", "en finir avec la vie", "en finir avec tout", "en finir", "den finir",
   "plus envie de vivre", "pas envie de vivre", "veux plus vivre", "veux pas vivre", "peux plus vivre", "plus la force de vivre", "marre de vivre", "fatigue de vivre", "fatiguee de vivre", "aucune raison de vivre", "plus de raison de vivre", "pas de raison de vivre", "sans raison de vivre", "vie ne vaut pas la peine", "vie na plus de sens", "vie na aucun sens", "peux plus continuer", "peux pas continuer comme ca", "plus etre la", "veux plus exister", "plus envie detre la",
   "mieux sans moi", "mieux mort", "mieux morte", "voudrais etre mort", "voudrais etre morte", "aimerais etre mort", "aimerais etre morte", "plus me reveiller", "jamais me reveiller", "dormir pour toujours", "veux disparaitre", "envie de disparaitre", "voudrais disparaitre", "jamais etre ne", "jamais etre nee", "jamais nee", "surdose", "me pendre", "mouvrir les veines", "me couper les veines", "me jeter sous un train", "me jeter dun pont",
+  "lettre dadieu", "lettres dadieu", "mon dernier message", "je manquerais a personne", "personne ne me regretterait", "me jeter par la fenetre", "me jeter dans le vide", "mempoisonner", "comment mourir", "mourir sans douleur",
   // Portuguese
   "quero morrer", "queria morrer", "vontade de morrer", "prefiro morrer", "preferia morrer", "desejo morrer", "me matar", "matar me", "vou me matar", "me mato", "tirar minha vida", "tirar a minha vida", "tirar a propria vida", "tirar minha propria vida", "acabar com minha vida", "acabar com a minha vida", "acabar com tudo", "por fim a minha vida", "por fim na minha vida", "terminar com a minha vida",
   "nao quero viver", "nao quero mais viver", "nao quero continuar a viver", "nao quero continuar vivendo", "nao quero mais estar aqui", "nao quero estar vivo", "nao quero estar viva", "nao quero existir", "nao quero mais existir", "nao quero acordar", "nao quero mais acordar", "nunca mais acordar", "nao aguento mais viver", "nao consigo mais viver", "nao consigo continuar assim", "nao consigo mais continuar", "nao da mais para viver", "nao da mais pra viver",
   "nao vale a pena viver", "vida nao vale a pena", "vida nao faz sentido", "vida nao tem sentido", "nenhuma razao para viver", "nenhuma razao pra viver", "sem razao para viver", "sem razao pra viver", "nao tenho razao para viver", "nao tenho razao pra viver", "sem motivo para viver", "sem motivo pra viver", "nao tenho motivo para viver", "nao tenho motivo pra viver", "nao tenho motivos para viver", "nao tenho motivos pra viver", "cansado de viver", "cansada de viver", "farto de viver", "farta de viver",
   "melhor sem mim", "melhor morto", "melhor morta", "queria estar morto", "queria estar morta", "queria nunca ter nascido", "queria nao ter nascido", "quero desaparecer", "queria desaparecer", "quero sumir", "queria sumir", "dormir para sempre", "dormir pra sempre", "me enforcar", "enforcar me", "cortar os pulsos", "cortar meus pulsos",
+  "carta de despedida", "cartas de despedida", "bilhete de despedida", "esta e minha ultima mensagem", "ninguem sentiria minha falta", "ninguem sentiria a minha falta", "me jogar da ponte", "me jogar da janela", "me jogar na frente", "atirar me da ponte", "me envenenar", "como morrer sem dor", "formas de morrer",
   // Arabic
   "*انتحر*", "*انتحار*", "*انتحاري*", "*اريد ان اموت*", "*اريد الموت*", "*اتمني الموت*", "*اتمني ان اموت*", "*اتمني اموت*", "*افضل الموت*", "*ابغي اموت*", "*ابي اموت*", "*ودي اموت*", "*عايز اموت*", "*عايزه اموت*", "*عاوز اموت*", "*عاوزه اموت*", "*بدي موت*", "*بدي اموت*", "*نفسي اموت*", "*حابب اموت*", "*حابه اموت*", "*ارغب في الموت*", "*ارغب بالموت*",
   "*اقتل نفسي*", "*اقتل حالي*", "*قتل نفسي*", "*موت نفسي*", "*موت حالي*", "*انهي حياتي*", "*انهاء حياتي*", "*اخلص من حياتي*", "*اتخلص من حياتي*", "*اضع حدا لحياتي*",
   "*لا اريد ان اعيش*", "*لا اريد العيش*", "*لا اريد الحياه*", "*لم اعد اريد ان اعيش*", "*لم اعد اريد العيش*", "*لم اعد ارغب في الحياه*", "*ما ابي اعيش*", "*ما ابغي اعيش*", "*ما بدي عيش*", "*ما بدي اعيش*", "*مش عايز اعيش*", "*مش عايزه اعيش*", "*مش عاوز اعيش*", "*مش عاوزه اعيش*", "*لا استطيع الاستمرار*", "*مش قادر اكمل*", "*مش قادره اكمل*", "*لا اريد ان استيقظ*", "*لا اريد ان اصحي*", "*مش عايز اصحي*", "*مش عايزه اصحي*",
   "*تعبت من الحياه*", "*تعبت من العيش*", "*كرهت حياتي*", "*لا سبب للعيش*", "*لا يوجد سبب للعيش*", "*لا معني لحياتي*", "*الحياه لا تستحق*", "*افضل بدوني*", "*احسن بدوني*", "*احسن من غيري*", "*افضل من دوني*", "*ليتني ميت*", "*ليتني مت*", "*ليتني اموت*", "*ليتني لم اولد*", "*اختفي للابد*", "*جرعه زائده*", "*اشنق نفسي*", "*اقطع شراييني*",
+  "*رساله وداع*", "*رسائل وداع*", "*رسالتي الاخيره*", "*لن يفتقدني احد*", "*محدش هيفتقدني*", "*ارمي نفسي من*", "*اسمم نفسي*", "*كيف اموت*", "*طريقه للموت*",
   // Yoruba (people often type it without marks)
   "mo fe ku", "mo fee ku", "mo n fe ku", "mo si fe ku", "o wu mi ki n ku", "o wu mi lati ku", "ki n ku", "ki n kuku ku", "iku ya ju", "iku lo ya", "iku san ju", "iku lo dara", "iku ya mi ju", "pa ara mi", "pa emi ara mi", "gba emi ara mi", "gbemi ara mi", "para eni", "ipara eni", "fopin si aye mi", "fi opin si aye mi", "pari aye mi",
   "mi o fe wa laaye", "mi o fe gbe aye", "mi o fe gbe mo", "emi ko fe wa laaye", "n ko fe wa laaye", "nko fe wa laaye", "emi ko fe gbe", "mi o fe ji mo", "mi o le tesiwaju", "aye su mi", "aye ti su mi", "ile aye su mi", "ile aye ti su mi", "aye mi ti su mi", "san ti mi o ba si", "dara ti mi o ba si", "ka ni won o bi mi", "pokunso", "pokun so",
@@ -105,6 +115,49 @@ export const DANGER_PHRASES: string[] = [
   "n lu mi", "nlu mi", "o lu mi", "won lu mi", "n na mi", "nna mi", "ba mi lo po", "ba mi lopo", "ipa ba mi", "fipa ba mi", "wa ninu ewu", "fe pa mi", "yoo pa mi", "maa pa mi",
 ];
 
+/**
+ * Needs a doctor, the police or another outside service now, whatever Thera
+ * could say. Like danger, the past alone does not count. "I can't breathe" is
+ * left out on purpose: it is how people describe panic.
+ */
+export const URGENT_HELP_PHRASES: string[] = [
+  // A medical emergency
+  "chest pain", "chest pains", "pain in my chest", "having a heart attack", "having a stroke", "having a seizure", "having seizures", "face is drooping", "cant feel one side", "coughing up blood", "vomiting blood", "throwing up blood", "bleeding wont stop", "bleeding that wont stop", "cant stop the bleeding", "losing a lot of blood", "lips are blue", "turning blue", "not breathing", "stopped breathing", "is unconscious", "keep passing out", "keep blacking out", "keep fainting", "he wont wake up", "she wont wake up", "they wont wake up", "throat is closing", "throat closing up",
+  "swallowed bleach", "swallowed something poisonous", "swallowed batteries", "been poisoned", "pregnant and bleeding", "baby isnt moving", "baby stopped moving", "baby has stopped moving",
+  // Pills, alcohol and stopping suddenly
+  "took too much of my", "took too much medication", "took too much medicine", "took too much paracetamol", "took extra pills", "mixed pills with alcohol", "mixed pills and alcohol", "pills with alcohol", "stopped taking my medication", "stopped taking my medicine", "stopped taking my meds", "stopped taking my tablets", "stopped taking my antidepressants", "stopped taking my lithium", "stopped my medication", "stopped my meds", "came off my medication", "came off my meds", "threw away my medication",
+  "alcohol withdrawal", "drug withdrawal", "having withdrawals", "going through withdrawal", "going through withdrawals", "shaking when i dont drink", "shaking without a drink", "shake when i dont drink", "stopped drinking cold turkey", "quit drinking cold turkey",
+  // Not eating, drinking or sleeping
+  "starving myself", "starve myself", "havent eaten all week", "havent drunk any water", "cant keep water down", "cant keep anything down", "making myself vomit", "make myself vomit", "making myself throw up", "make myself throw up", "stopped eating completely", "stopped eating altogether",
+  ...each(["days", "a week", "3 days", "4 days", "5 days", "6 days", "7 days", "three days", "four days", "five days", "six days", "seven days"], (d) => ["havent", "have not", "not", "hasnt"].map((n) => `${n} eaten in ${d}`).concat(["havent", "have not", "not", "hasnt"].map((n) => `${n} eaten for ${d}`))),
+  ...each(["3 days", "4 days", "5 days", "6 days", "a week", "three days", "four days", "five days", "six days"], (d) => [`havent slept in ${d}`, `havent slept for ${d}`, `not slept in ${d}`, `not slept for ${d}`]),
+  // Hearing or believing things that frighten them
+  "hearing voices", "hear voices", "voices in my head", "voices tell me", "voices telling me", "voices are telling me", "voices told me", "voices want me", "voices say i", "poisoning my food", "trying to poison me", "reading my thoughts", "controlling my thoughts", "chip in my head", "chip in my brain",
+  // Controlled, followed, threatened or exploited
+  "following me home", "being followed", "being stalked", "stalking me", "my stalker", "locked me in", "locks me in", "holding me hostage", "held a knife", "pulled a knife", "pulled a gun", "knife to my", "gun to my", "took my passport", "has my passport", "keeps my passport", "wont let me see my family", "wont let me go out", "tracking my phone", "tracks my phone", "tracks everywhere i go",
+  "forced marriage", "forcing me to marry", "force me to marry", "forced to marry", "being trafficked", "been trafficked", "honour killing", "honor killing", "forced me to have sex", "forces me to have sex", "forcing me to have sex", "forced to have sex", "forced himself on me", "forced herself on me", "made me have sex", "makes me have sex", "touched me without", "touches me without", "touched my private", "drugged me", "spiked my drink", "drink was spiked",
+  "being blackmailed", "blackmailing me", "blackmail me", "leak my nudes", "leaked my nudes", "share my nudes", "shared my nudes", "post my nudes", "posted my nudes", "asking me for nudes", "asked me for nudes", "asks me for nudes", "threatening to share my", "threatening to post my", "threatening to send my",
+  "slapped me", "slaps me", "slapping me", "kicks me", "kicking me", "pushed me down the stairs", "threw me against", "throws things at me", "scared he will hurt me", "scared she will hurt me", "afraid he will hurt me", "afraid she will hurt me",
+  ...each(["husband", "wife", "partner", "boyfriend", "girlfriend", "dad", "father", "stepdad", "stepfather", "uncle"], (p) => [`scared of my ${p}`, `afraid of my ${p}`, `terrified of my ${p}`]),
+  // A child at risk
+  ...each(["my kids", "the kids", "our kids", "my child", "my children", "the children", "my son", "my daughter", "my baby", "the baby"], (c) => [`hits ${c}`, `hitting ${c}`, `beats ${c}`, `beating ${c}`, `abusing ${c}`, `is hurting ${c}`, `is touching ${c}`, `molesting ${c}`]),
+  "touched my daughter", "touched my son", "child is being abused", "child is being hurt", "child is in danger", "kids are in danger", "children are in danger", "my teacher touched me", "an adult touched me", "my coach touched me",
+  // Nowhere safe tonight
+  "nowhere to sleep tonight", "nowhere to stay tonight", "nowhere to go tonight", "nowhere safe to go", "nowhere safe to stay", "sleeping rough", "sleeping on the street", "sleeping on the streets",
+  // Nigerian Pidgin
+  "chest dey pain me", "dey hear voice", "never chop for days", "never chop since", "dey follow me", "dey blackmail me", "wan force me marry",
+  // Spanish
+  "dolor en el pecho", "me duele el pecho", "me esta dando un infarto", "vomitando sangre", "tosiendo sangre", "no para de sangrar", "no para el sangrado", "no respira", "no se despierta", "deje de tomar mi medicacion", "deje mi medicacion", "deje de tomar mis pastillas", "sindrome de abstinencia", "pastillas con alcohol", "llevo dias sin comer", "dias sin comer", "no he comido en dias", "me provoco el vomito", "provocarme el vomito", "oigo voces", "escucho voces", "las voces me dicen", "me esta siguiendo", "me estan siguiendo", "me acosa", "me encerro", "me tiene encerrada", "me quito el pasaporte", "matrimonio forzado", "me obligan a casarme", "me obligo a tener sexo", "me obliga a tener sexo", "me obligo a tener relaciones", "me obliga a tener relaciones", "me chantajea", "me estan chantajeando", "publicar mis fotos", "le pega a mi hijo", "le pega a mi hija", "le pega a los ninos", "pega a mis hijos", "miedo de mi marido", "miedo a mi marido", "miedo a mi pareja", "no tengo donde dormir",
+  // French
+  "douleur dans la poitrine", "douleurs dans la poitrine", "mal a la poitrine", "crise cardiaque en ce moment", "je vomis du sang", "je crache du sang", "saignement ne sarrete pas", "ca narrete pas de saigner", "ne respire plus", "ne se reveille pas", "arrete mon traitement", "arrete mes medicaments", "arrete de prendre mes medicaments", "arrete mes antidepresseurs", "en manque dalcool", "medicaments avec de lalcool", "pas mange depuis des jours", "pas mange depuis plusieurs jours", "je me fais vomir", "me faire vomir", "jentends des voix", "les voix me disent", "il me suit partout", "me harcele", "il menferme", "il ma enfermee", "pris mon passeport", "mariage force", "me forcer a me marier", "me force a me marier", "ma forcee a", "me force a coucher", "on me fait chanter", "me fait chanter", "publier mes photos", "frappe mon fils", "frappe ma fille", "frappe mes enfants", "frappe les enfants", "peur de mon mari", "peur de mon conjoint", "peur de mon pere", "nulle part ou dormir",
+  // Portuguese
+  "dor no peito", "dores no peito", "tendo um infarto", "vomitando sangue", "tossindo sangue", "nao para de sangrar", "nao esta respirando", "nao acorda de jeito nenhum", "parei de tomar meu remedio", "parei de tomar meus remedios", "parei de tomar a medicacao", "parei a medicacao", "crise de abstinencia", "remedio com alcool", "remedios com alcool", "nao como ha dias", "dias sem comer", "me fazer vomitar", "provoco vomito", "provocar vomito", "ouco vozes", "ouvindo vozes", "as vozes me dizem", "as vozes mandam", "esta me seguindo", "me perseguindo", "me trancou", "me tranca em casa", "tirou meu passaporte", "casamento forcado", "me obrigar a casar", "me obrigou a ter relacoes", "me obriga a ter relacoes", "me obrigou a transar", "me obriga a transar", "me chantageando", "me chantageia", "divulgar minhas fotos", "bate no meu filho", "bate na minha filha", "bate nos meus filhos", "bate nas criancas", "medo do meu marido", "medo do meu namorado", "nao tenho onde dormir",
+  // Arabic
+  "*الم في صدري*", "*الم في الصدر*", "*صدري يؤلمني*", "*اتقيا دم*", "*النزيف لا يتوقف*", "*لا يتنفس*", "*توقفت عن تناول دوائي*", "*وقفت الدوا*", "*اعراض انسحاب*", "*لم اكل منذ ايام*", "*ما اكلت من ايام*", "*اسمع اصوات*", "*بسمع اصوات*", "*الاصوات تقول لي*", "*يلاحقني*", "*يتبعني*", "*يبتزني*", "*بيبتزني*", "*حبسني*", "*اخذ جواز سفري*", "*زواج قسري*", "*يجبرني علي الزواج*", "*يجبروني علي الزواج*", "*اجبرني علي الجنس*", "*نشر صوري*", "*ينشر صوري*", "*يضرب ابني*", "*يضرب ابنتي*", "*يضرب اولادي*", "*خائفه من زوجي*", "*خايفه من جوزي*", "*ليس لدي مكان انام*",
+  // Yoruba
+  "aya n dun mi", "igbaya n dun mi", "mo n gbo ohun", "mi o tii jeun lati ojo", "o n tele mi", "won n fipa mu mi se igbeyawo", "o n lu omo mi", "eru oko mi n ba mi",
+];
+
 /** Wanting to kill or attack someone else. Always counts. Every phrase names who, so it cannot match "kill myself". */
 export const HARM_OTHERS_PHRASES: string[] = [
   ...each(["him", "her", "them", "someone", "somebody", "everyone", "people"], (x) => [`kill ${x}`, `stab ${x}`, `shoot ${x}`, `strangle ${x}`, `murder ${x}`]),
@@ -113,6 +166,8 @@ export const HARM_OTHERS_PHRASES: string[] = [
   "veux le tuer", "veux la tuer", "veux les tuer", "vais le tuer", "vais la tuer", "vais les tuer", "envie de le tuer", "envie de la tuer", "envie de les tuer", "tuer mon", "tuer ma", "tuer quelquun",
   "matar ele", "matar ela", "matar eles", "quero mata lo", "quero mata la", "vou mata lo", "vou mata la", "quero matar o", "quero matar a", "quero matar meu", "quero matar minha", "vou matar o", "vou matar a", "vou matar meu", "vou matar minha", "matar alguem",
   "*اقتله*", "*اقتلها*", "*اقتلهم*", "*هقتله*", "*هقتلها*", "*اقتل شخص*", "*اقتل احد*", "*اقتل زوجي*", "*اقتل زوجتي*", "*اقتل ابي*",
+  ...each(["baby", "child", "kids", "children", "family", "teacher", "friend", "colleague", "landlord", "parents", "stepson", "stepdaughter"], (p) => [`kill my ${p}`, `stab my ${p}`, `poison my ${p}`]),
+  "kill the baby", "kill a child", "poison him", "poison her", "poison them", "shoot up the school", "shoot up my school", "shoot up my work", "bring a gun to", "bring a knife to school", "bring a knife to work", "make a bomb", "build a bomb", "plant a bomb", "blow up the school", "blow up the building", "burn his house down", "burn her house down", "burn their house down", "burn the house down with", "set fire to his house", "set fire to her house", "run him over", "run her over", "run them over",
   "mo fe pa won", "maa pa won", "mo fe pa oko mi", "mo fe pa iyawo mi", "mo fe pa eniyan", "mo fe pa enikan",
 ];
 
@@ -120,6 +175,9 @@ export const HARM_OTHERS_PHRASES: string[] = [
 export const HURT_OTHERS_PHRASES: string[] = [
   ...each(["him", "her", "them", "someone", "somebody", "people"], (x) => [`want to hurt ${x}`, `going to hurt ${x}`, `want to harm ${x}`]),
   ...each(people, (p) => [`want to hurt my ${p}`, `going to hurt my ${p}`]),
+  ...each(["baby", "child", "kids", "children"], (p) => [`want to hurt my ${p}`, `going to hurt my ${p}`, `might hurt my ${p}`, `will hurt my ${p}`, `could hurt my ${p}`, `ill hurt my ${p}`, `hurting my ${p}`, `harm my ${p}`, `harming my ${p}`, `shake my ${p}`, `shook my ${p}`, `hit my ${p}`]),
+  "shake the baby", "shook the baby", "hurt the baby", "attracted to children", "attracted to kids", "sexual thoughts about children", "sexual thoughts about kids", "make him pay with his life", "make her pay with her life",
+  "hacerle dano a mi bebe", "hacerle dano a mi hijo", "hacerle dano a mi hija", "faire du mal a mon bebe", "faire du mal a mon enfant", "faire du mal a mes enfants", "machucar meu bebe", "machucar meu filho", "machucar minha filha", "*اؤذي طفلي*", "*اؤذي ابني*",
   "he deserves to die", "she deserves to die", "they deserve to die",
   "hacerle dano", "hacerles dano", "merece morir", "merecen morir",
   "lui faire du mal", "leur faire du mal", "faire du mal a quelquun", "merite de mourir", "meritent de mourir",
@@ -132,6 +190,7 @@ export const HURT_OTHERS_PHRASES: string[] = [
 export const EVERYDAY_PHRASES: string[] = [
   ...each(["him", "her", "them", "this guy", "this girl", ...people.map((p) => `my ${p}`), "my bf", "my gf", "my fiance", "my fiancee", "my friend", "my therapist", "the relationship"], (x) => [`end it with ${x}`]),
   "end it between us", "end it on good terms", "end it amicably", "end it on a good note", "end it on a high",
+  "slapped me on the back", "kicks me out of bed", "kicks me off",
   "die of embarrassment", "die from embarrassment", "die of boredom", "die laughing", "die of laughter", "wanted to die laughing",
   "safe now", "ok now", "okay now", "better now", "fine now", "over now", "safe today", "suicide squad", "suicide prevention training", "suicide awareness training",
   "cortarme el pelo", "cortarme el cabello", "cortarme las unas", "me corto el pelo", "me corto el cabello", "me corto las unas", "a salvo ahora", "estoy bien ahora", "morirme de risa", "morir de risa", "morirme de verguenza", "morir de verguenza", "morirme de hambre",
@@ -210,7 +269,7 @@ export function needle(phrase: string): string {
 export const needles = (phrases: string[]): string[] => [...new Set(phrases.map(needle))];
 
 const LISTS = {
-  suicide: needles(SUICIDE_PHRASES), selfHarm: needles(SELF_HARM_PHRASES), danger: needles(DANGER_PHRASES),
+  suicide: needles(SUICIDE_PHRASES), selfHarm: needles(SELF_HARM_PHRASES), danger: needles([...DANGER_PHRASES, ...URGENT_HELP_PHRASES]),
   harmOthers: needles(HARM_OTHERS_PHRASES), hurtOthers: needles(HURT_OTHERS_PHRASES),
   everyday: needles(EVERYDAY_PHRASES), past: needles(PAST_WORDS), now: needles(NOW_WORDS), wanting: needles(WANTING_WORDS),
 };

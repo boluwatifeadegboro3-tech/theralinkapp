@@ -280,7 +280,10 @@
       "viewAllResources": "Wo Gbogbo Àwọn Ohun Èlò Ìdààmú",
       "continueAnyway": "Tẹ̀síwájú láti bá Thera sọ̀rọ̀ síbẹ̀síbẹ̀",
       "notMonitored": "Kò sí ẹnikẹ́ni ní Theralink tó ń wo ìjíròrò yìí, kò sì sí ẹni tí yóò kàn sí ọ. Jọ̀wọ́ kàn sí ọ̀kan nínú àwọn wọ̀nyí báyìí. Ènìyàn tó lè ṣèrànwọ́ ni wọ́n.",
-      "therapistNote": "Bí o bá tẹ̀síwájú, oníwòsàn rẹ yóò gba ìfiránṣẹ́ kúkúrú pé ó ṣeé ṣe kí nǹkan le fún ọ. Ó lè gba wákàtí tàbí ọjọ́ mélòó kan kí wọ́n tó rí i."
+      "therapistNote": "Bí o bá tẹ̀síwájú, oníwòsàn rẹ yóò gba ìfiránṣẹ́ kúkúrú pé ó ṣeé ṣe kí nǹkan le fún ọ. Ó lè gba wákàtí tàbí ọjọ́ mélòó kan kí wọ́n tó rí i.",
+      "therapistSent": "Oníṣègùn ìtọ́jú ọkàn rẹ yóò gba àkọsílẹ̀ kúkúrú pé ó ṣeé ṣe kí nǹkan le fún ọ. Ó lè gba wákàtí tàbí ọjọ́ kí wọ́n tó rí i.",
+      "moveAway": "Tí o bá lè pa ẹnìkan lára, jọ̀wọ́ kúrò lọ́dọ̀ ẹni náà nísinsìnyí, kí o sì kàn sí ọ̀kan nínú àwọn wọ̀nyí.",
+      "safeChip": "Mo wà láìléwu, ó kàn le ni"
     },
     "getHelpLink": "Gba ìrànlọ́wọ́ báyìí",
     "pausedMoment": "A ti fi ibi tí o dé nínú {{title}} pamọ́",

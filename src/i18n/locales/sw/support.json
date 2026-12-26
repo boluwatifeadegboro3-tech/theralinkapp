@@ -280,7 +280,10 @@
       "viewAllResources": "Tazama Rasilimali Zote za Dharura",
       "continueAnyway": "Endelea kuongea na Thera hata hivyo",
       "notMonitored": "Hakuna mtu Theralink anayefuatilia mazungumzo haya, na hakuna atakayewasiliana nawe. Tafadhali wasiliana na mmoja wa hawa sasa. Ni watu wanaoweza kusaidia.",
-      "therapistNote": "Ukiendelea, mtaalamu wako wa tiba atapata ujumbe mfupi kwamba huenda unapitia wakati mgumu. Huenda asiuone kwa saa au siku kadhaa."
+      "therapistNote": "Ukiendelea, mtaalamu wako wa tiba atapata ujumbe mfupi kwamba huenda unapitia wakati mgumu. Huenda asiuone kwa saa au siku kadhaa.",
+      "therapistSent": "Mtaalamu wako wa tiba atapata ujumbe mfupi kwamba huenda unapitia wakati mgumu. Huenda asiuone kwa saa au siku kadhaa.",
+      "moveAway": "Ikiwa unaweza kumuumiza mtu, ondoka karibu naye sasa na uwasiliane na mojawapo ya huduma hizi.",
+      "safeChip": "Niko salama, ni vigumu tu"
     },
     "getHelpLink": "Pata msaada sasa",
     "pausedMoment": "Mahali ulipoishia kwenye {{title}} pamehifadhiwa",

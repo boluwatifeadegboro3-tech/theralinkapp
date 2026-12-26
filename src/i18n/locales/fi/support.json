@@ -280,7 +280,10 @@
       "viewAllResources": "Näytä kaikki kriisiresurssit",
       "continueAnyway": "Jatka siitä huolimatta keskustelua Theran kanssa",
       "notMonitored": "Kukaan Theralinkissä ei seuraa tätä keskustelua, eikä kukaan ota sinuun yhteyttä. Ota nyt yhteyttä johonkin näistä. He voivat auttaa.",
-      "therapistNote": "Jos jatkat, terapeuttisi saa lyhyen viestin, että sinulla voi olla vaikeaa. Voi kestää tunteja tai päiviä, ennen kuin hän näkee sen."
+      "therapistNote": "Jos jatkat, terapeuttisi saa lyhyen viestin, että sinulla voi olla vaikeaa. Voi kestää tunteja tai päiviä, ennen kuin hän näkee sen.",
+      "therapistSent": "Terapeuttisi saa lyhyen viestin siitä, että sinulla saattaa olla vaikeaa. Voi kestää tunteja tai päiviä, ennen kuin hän näkee sen.",
+      "moveAway": "Jos saatat satuttaa jotakuta, siirry nyt pois hänen luotaan ja ota yhteyttä johonkin näistä.",
+      "safeChip": "Olen turvassa, on vain vaikeaa"
     },
     "getHelpLink": "Hae apua nyt",
     "pausedMoment": "Kohtasi on tallennettu: {{title}}",

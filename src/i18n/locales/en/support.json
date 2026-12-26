@@ -280,7 +280,10 @@
       "notMonitored": "No one at Theralink is watching this conversation, and no one will reach out. Please contact one of these now. They're people who can help.",
       "therapistNote": "If you carry on, your therapist will get a short note that you may be struggling. They may not see it for hours or days.",
       "viewAllResources": "View All Crisis Resources",
-      "continueAnyway": "Continue chatting with Thera anyway"
+      "continueAnyway": "Continue chatting with Thera anyway",
+      "therapistSent": "Your therapist will get a short note that you may be struggling. They may not see it for hours or days.",
+      "moveAway": "If you might hurt someone, please move away from them now and contact one of these.",
+      "safeChip": "I'm safe, just struggling"
     },
     "notCrisisNote": "Thera isn't a crisis service, and no one monitors it.",
     "getHelpLink": "Get help now",

@@ -280,7 +280,10 @@
       "viewAllResources": "Lihat Semua Sumber Krisis",
       "continueAnyway": "Teruskan bersembang dengan Thera juga",
       "notMonitored": "Tiada sesiapa di Theralink memantau perbualan ini, dan tiada sesiapa akan menghubungi anda. Sila hubungi salah satu daripada ini sekarang. Mereka orang yang boleh membantu.",
-      "therapistNote": "Jika anda teruskan, ahli terapi anda akan menerima nota ringkas bahawa anda mungkin sedang bergelut. Mereka mungkin hanya melihatnya selepas beberapa jam atau hari."
+      "therapistNote": "Jika anda teruskan, ahli terapi anda akan menerima nota ringkas bahawa anda mungkin sedang bergelut. Mereka mungkin hanya melihatnya selepas beberapa jam atau hari.",
+      "therapistSent": "Ahli terapi anda akan menerima nota ringkas bahawa anda mungkin sedang bergelut. Ia mungkin mengambil masa berjam-jam atau berhari-hari sebelum dilihat.",
+      "moveAway": "Jika anda mungkin mencederakan seseorang, jauhkan diri daripada orang itu sekarang dan hubungi salah satu perkhidmatan ini.",
+      "safeChip": "Saya selamat, cuma sukar sekarang"
     },
     "getHelpLink": "Dapatkan bantuan sekarang",
     "pausedMoment": "Kedudukan anda dalam {{title}} disimpan",

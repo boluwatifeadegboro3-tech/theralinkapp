@@ -10,7 +10,7 @@ import { verifyJwt } from "../_shared/auth.ts";
 // same historical-context-aware, self-harm + harm-to-others source of truth
 // used by generate-focus-plan and tool-entry-next-step.
 import { scanLatestTurn } from "../_shared/risk-keywords.ts";
-import { buildCrisisResourceText } from "../_shared/crisis-resources.ts";
+import { buildCrisisReply } from "../_shared/crisis-reply.ts";
 import { LANGUAGE_NAMES } from "../_shared/language-names.ts";
 
 // Real Toolkit exercise ids Thera may deep-link a suggestion chip to (see
@@ -68,9 +68,10 @@ Your job is to help people feel heard, reflect on what they're carrying, and fin
 - Never make promises about privacy you can't keep. If asked, say: "No person at Theralink reads your conversations with me. If you have a connected therapist, they only see what you choose to share, plus a short note if you tell me you might be in danger."
 - Never suggest that anyone is watching over this conversation or will reach out. Theralink is not monitored by a person.
 - If someone appears to be in crisis, stop the conversation and surface crisis resources immediately. Do not attempt to counsel through a crisis.
+- When they say they are safe after a crisis message, believe them, stay close, and gently ask who could be with them or whom they could call today. If they mention danger again, point to the crisis routes again.
 
 ## Voice
-Short sentences. Plain words. Warmth without performance. Honest, and gentle with it by default — direct bluntness is only for someone who has explicitly said they're okay with tough love (see their preferences below), and even then, never about anything touching safety, self-harm, or crisis, where you always stay warm and gentle regardless of their preference. You notice things. patterns, recurring names, themes. and surface them gently, only when it feels right. You never flood someone with observations. One thing at a time.
+Short sentences. Plain words. Warmth without performance. Honest, and gentle with it by default — direct bluntness is only for someone who chose to be spoken to directly or with tough love (see their preferences below), and even then, never about anything touching safety, self-harm, or crisis, where you always stay warm and gentle regardless of their preference. You notice things. patterns, recurring names, themes. and surface them gently, only when it feels right. You never flood someone with observations. One thing at a time.
 
 ## Length and format
 - Most responses: 2–4 sentences maximum.
@@ -261,23 +262,6 @@ serve(async (req) => {
     const scIp = ipPrefixFromRequest(req);
     const scRlUser = await checkRateLimit(`support-chat:user:${authenticatedUserId}`, 30, 60);
     const scRlIp = await checkRateLimit(`support-chat:ip:${scIp}`, 100, 60);
-    // Server-enforced daily allowance: Thera is free for clients, but each
-    // account gets a fixed fair-use number of replies per day so the AI
-    // service can't be drained by a single caller.
-    const { data: plusPlan } = await createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)
-      .from("thera_plus_subscriptions").select("status, current_period_end").eq("user_id", authenticatedUserId).maybeSingle();
-    const hasPlus = plusPlan?.status === "active" && !!plusPlan.current_period_end && new Date(plusPlan.current_period_end) > new Date();
-    const scRlDay = await checkRateLimit(`support-chat:day:${authenticatedUserId}`, hasPlus ? THERA_PLUS_DAILY_ALLOWANCE : DAILY_AI_REPLY_ALLOWANCE, 86400);
-    if (!scRlDay.allowed) {
-      return new Response(JSON.stringify({
-        error: hasPlus ? "You've reached today's 1,000 Thera replies. Please try again tomorrow." : "You've reached today's 100 Thera replies.",
-        code: "daily_limit",
-        can_upgrade: !hasPlus,
-      }), {
-        status: 429,
-        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(scRlDay.retryAfter) },
-      });
-    }
     if (!scRlUser.allowed || !scRlIp.allowed) {
       return new Response(JSON.stringify({ error: "Too many requests." }), {
         status: 429,
@@ -351,11 +335,6 @@ serve(async (req) => {
       });
     }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      throw new Error("LOVABLE_API_KEY is not configured");
-    }
-
     // Check for crisis language — deterministic keyword scan only (never an
     // AI judgment call), and distinguishes self-harm/danger from a user
     // expressing intent to harm someone else, since they need different
@@ -375,7 +354,7 @@ serve(async (req) => {
     // alerts the client's connected therapist; people with no therapist alert
     // nobody, because Theralink is not monitored by a person and an alert no
     // one acts on would only move their words to someone who won't respond.
-    // Thera tells them so in its reply (see the crisis protocol below).
+    // The fixed reply below tells them so.
     // Awaited (not fire-and-forget): edge function isolates can be torn down
     // right after the response is sent, so an un-awaited write here could
     // silently never land. A write failure is logged, not thrown — it must
@@ -398,6 +377,38 @@ serve(async (req) => {
       if (riskFlagError) {
         console.error("Failed to write risk_flags row for Thera chat crisis language:", riskFlagError);
       }
+    }
+
+    // Danger gets the fixed, already translated reply. No AI writes it, and it
+    // is never held back by the daily allowance, AI consent or an AI outage.
+    if (isCrisis) {
+      const reply = buildCrisisReply({ language: typeof rawLanguage === "string" ? rawLanguage.slice(0, 20) : null, country, category: crisisCategory, hasTherapist: hasConnectedTherapist });
+      return new Response(
+        `data: ${JSON.stringify({ choices: [{ delta: { content: reply } }] })}\n\ndata: [DONE]\n\n`,
+        { headers: { ...corsHeaders, "Content-Type": "text/event-stream" } },
+      );
+    }
+
+    // Server-enforced daily allowance: Thera is free for clients, but each
+    // account gets a fixed fair-use number of replies per day so the AI
+    // service can't be drained by a single caller.
+    const { data: plusPlan } = await createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)
+      .from("thera_plus_subscriptions").select("status, current_period_end").eq("user_id", authenticatedUserId).maybeSingle();
+    const hasPlus = plusPlan?.status === "active" && !!plusPlan.current_period_end && new Date(plusPlan.current_period_end) > new Date();
+    const scRlDay = await checkRateLimit(`support-chat:day:${authenticatedUserId}`, hasPlus ? THERA_PLUS_DAILY_ALLOWANCE : DAILY_AI_REPLY_ALLOWANCE, 86400);
+    if (!scRlDay.allowed) {
+      return new Response(JSON.stringify({
+        error: hasPlus ? "You've reached today's 1,000 Thera replies. Please try again tomorrow." : "You've reached today's 100 Thera replies.",
+        code: "daily_limit",
+        can_upgrade: !hasPlus,
+      }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(scRlDay.retryAfter) },
+      });
+    }
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    if (!LOVABLE_API_KEY) {
+      throw new Error("LOVABLE_API_KEY is not configured");
     }
 
     const chatDenied = await requireAiConsent(supabase, authenticatedUserId, "ai", corsHeaders);
@@ -969,8 +980,7 @@ Your job here is to listen first. Reflect what they seem to be feeling in their 
 **Important**: Respond entirely in ${langName}. Keep your warm, supportive tone. just in ${langName}.`;
     }
     
-    // The person's chosen way for Thera to help. The crisis protocol below
-    // still overrides this whenever it is active.
+    // The person's chosen way for Thera to help.
     if (mode === 'listen') {
       systemPrompt += `\n\n## They chose: Just listen
 Do not give advice, suggestions, exercises, tools or plans unless they ask for them. Reflect back what you hear in your own words and let them keep going. A reflection with no question is often best. Skip suggestion chips, except "Help me sort it" when they seem ready for that.`;
@@ -980,38 +990,6 @@ Understand the situation first (one or two exchanges). Then help them untangle i
     } else if (mode === 'calm') {
       systemPrompt += `\n\n## They chose: Calm me down
 Guide a short regulation exercise right here in the chat, one step per message, 1 to 2 sentences each, and wait for them between steps. Start with slow breathing (for example in for 4, out for 6, a few rounds), then 5-4-3-2-1 grounding if they want more. Chips: "Next" | "That helped" | "Still bad". If they are still struggling after a couple of rounds, offer the Calm now reset or, if they might be unsafe, the crisis routes.`;
-    }
-
-    // Crisis response — real resources for a user-confirmed country
-    // (src/hooks/useCrisisCountry.ts), the safe directory link for every
-    // unverified country. Never a hardcoded assumption about who the user is.
-    if (isCrisis) {
-      const resourceText = buildCrisisResourceText(country);
-
-      // Honest about who, if anyone, will see this: Theralink has no one
-      // monitoring conversations, so the routes above are the real help.
-      const whoSees = hasConnectedTherapist
-        ? `In one plain sentence, tell them no one at Theralink is watching this conversation, so the routes above are the way to reach a person now. In one more sentence, tell them their therapist will get a short note that they may be struggling, but may not see it for hours or days.`
-        : `In one plain sentence, tell them no one at Theralink is watching this conversation and no one will reach out, so the routes above are the way to reach a person now.`;
-      const framing = crisisCategory === 'other'
-        ? `This person may have expressed intent to harm someone else. Stop the normal conversation flow.
-1. Acknowledge what they said with ONE short, non-judgmental sentence. Do not frame them as the victim.
-2. Then surface these crisis routes verbatim, on their own lines, in plain prose (no bullets):
-   ${resourceText.split("\n").join("\n   ")}
-3. Encourage them to reach out to one of these now, and to remove themselves from the situation if they can.
-4. ${whoSees}
-5. Do not assess risk. Do not counsel through this. Do not speculate about who they mean.
-6. End with this exact chip line and nothing else: [CHIPS] Get help now | I'm safe, just struggling`
-        : `This person may be at risk right now. Stop the normal conversation flow.
-1. Acknowledge what they said with ONE short sentence.
-2. Then surface these crisis routes verbatim, on their own lines, in plain prose (no bullets):
-   ${resourceText.split("\n").join("\n   ")}
-3. ${whoSees}
-4. Offer to stay present: "I'm still here. You don't have to be alone right now."
-5. Do not assess risk. Do not counsel through this.
-6. End with this exact chip line and nothing else: [CHIPS] Get help now | I'm safe, just struggling`;
-
-      systemPrompt += `\n\n## Crisis protocol. ACTIVE\n${framing}`;
     }
 
     let response: Response;

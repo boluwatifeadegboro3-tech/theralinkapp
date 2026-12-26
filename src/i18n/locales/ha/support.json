@@ -280,7 +280,10 @@
       "viewAllResources": "Duba Dukkan Albarkatun Gaggawa",
       "continueAnyway": "Ci gaba da hira da Thera duk da haka",
       "notMonitored": "Babu wani a Theralink da ke lura da wannan tattaunawa, kuma babu wanda zai tuntuɓe ka. Da fatan ka tuntuɓi ɗaya daga cikin waɗannan yanzu. Mutane ne da za su iya taimakawa.",
-      "therapistNote": "Idan ka ci gaba, likitan kwantar da hankalinka zai sami gajeren saƙo cewa mai yiwuwa kana shan wahala. Yana iya ɗaukar sa'o'i ko kwanaki kafin ya gani."
+      "therapistNote": "Idan ka ci gaba, likitan kwantar da hankalinka zai sami gajeren saƙo cewa mai yiwuwa kana shan wahala. Yana iya ɗaukar sa'o'i ko kwanaki kafin ya gani.",
+      "therapistSent": "Mai ba ka magani zai samu gajeren saƙo cewa wataƙila kana cikin wahala. Yana iya ɗaukar sa'o'i ko kwanaki kafin ya gani.",
+      "moveAway": "Idan za ka iya cutar da wani, ka nisanci mutumin yanzu ka tuntuɓi ɗaya daga cikin waɗannan.",
+      "safeChip": "Ina lafiya, kawai yana da wuya"
     },
     "getHelpLink": "Nemi taimako yanzu",
     "pausedMoment": "An ajiye wurin da ka tsaya a {{title}}",

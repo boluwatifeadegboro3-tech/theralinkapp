@@ -287,7 +287,10 @@
       "viewAllResources": "Zobacz wszystkie zasoby kryzysowe",
       "continueAnyway": "Mimo to kontynuuj rozmowę z Thera",
       "notMonitored": "Nikt w Theralink nie śledzi tej rozmowy i nikt się z Tobą nie skontaktuje. Skontaktuj się teraz z jednym z tych miejsc. Są tam ludzie, którzy mogą pomóc.",
-      "therapistNote": "Jeśli będziesz kontynuować, Twój terapeuta dostanie krótką notatkę, że być może jest Ci ciężko. Może ją zobaczyć dopiero po kilku godzinach lub dniach."
+      "therapistNote": "Jeśli będziesz kontynuować, Twój terapeuta dostanie krótką notatkę, że być może jest Ci ciężko. Może ją zobaczyć dopiero po kilku godzinach lub dniach.",
+      "therapistSent": "Twój terapeuta lub terapeutka dostanie krótką wiadomość, że możesz przeżywać trudny czas. Może minąć wiele godzin lub dni, zanim ją zobaczy.",
+      "moveAway": "Jeśli możesz kogoś skrzywdzić, odsuń się teraz od tej osoby i skontaktuj się z jednym z tych miejsc.",
+      "safeChip": "Nic mi nie grozi, jest mi tylko ciężko"
     },
     "newChatLabel": "Nowa rozmowa",
     "historyLabel": "Historia",

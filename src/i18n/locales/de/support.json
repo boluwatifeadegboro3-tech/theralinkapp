@@ -287,7 +287,10 @@
       "viewAllResources": "Alle Krisenressourcen anzeigen",
       "continueAnyway": "Trotzdem mit Thera weiterchatten",
       "notMonitored": "Niemand bei Theralink verfolgt dieses Gespräch, und niemand wird sich melden. Bitte wende dich jetzt an eine dieser Stellen. Dort sind Menschen, die helfen können.",
-      "therapistNote": "Wenn du weitermachst, bekommt deine Therapeutin oder dein Therapeut eine kurze Notiz, dass es dir vielleicht schlecht geht. Es kann Stunden oder Tage dauern, bis sie gesehen wird."
+      "therapistNote": "Wenn du weitermachst, bekommt deine Therapeutin oder dein Therapeut eine kurze Notiz, dass es dir vielleicht schlecht geht. Es kann Stunden oder Tage dauern, bis sie gesehen wird.",
+      "therapistSent": "Deine Therapeutin oder dein Therapeut bekommt eine kurze Notiz, dass es dir vielleicht nicht gut geht. Es kann Stunden oder Tage dauern, bis sie gelesen wird.",
+      "moveAway": "Wenn du jemanden verletzen könntest, geh jetzt auf Abstand und wende dich an eine dieser Stellen.",
+      "safeChip": "Ich bin sicher, es ist nur schwer"
     },
     "newChatLabel": "Neuer Chat",
     "historyLabel": "Verlauf",

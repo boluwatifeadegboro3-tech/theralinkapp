@@ -287,7 +287,10 @@
       "viewAllResources": "Voir toutes les ressources de crise",
       "continueAnyway": "Continuer à discuter avec Thera quand même",
       "notMonitored": "Personne chez Theralink ne suit cette conversation et personne ne vous contactera. Veuillez contacter l'un de ces services maintenant. Ce sont des personnes qui peuvent aider.",
-      "therapistNote": "Si vous continuez, votre thérapeute recevra une courte note indiquant que vous traversez peut-être un moment difficile. Il peut s'écouler des heures ou des jours avant qu'elle soit lue."
+      "therapistNote": "Si vous continuez, votre thérapeute recevra une courte note indiquant que vous traversez peut-être un moment difficile. Il peut s'écouler des heures ou des jours avant qu'elle soit lue.",
+      "therapistSent": "Votre thérapeute recevra une courte note indiquant que vous traversez peut-être un moment difficile. Il peut s'écouler des heures ou des jours avant qu'elle soit lue.",
+      "moveAway": "Si vous risquez de faire du mal à quelqu'un, éloignez-vous de cette personne maintenant et contactez l'un de ces services.",
+      "safeChip": "Je suis en sécurité, c'est juste dur"
     },
     "newChatLabel": "Nouveau chat",
     "historyLabel": "Historique",

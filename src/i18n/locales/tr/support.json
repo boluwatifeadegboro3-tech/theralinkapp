@@ -287,7 +287,10 @@
       "viewAllResources": "Tüm Kriz Kaynaklarını Gör",
       "continueAnyway": "Yine de Thera ile sohbete devam et",
       "notMonitored": "Theralink'te kimse bu konuşmayı izlemiyor ve kimse sizinle iletişime geçmeyecek. Lütfen şimdi bunlardan biriyle iletişime geçin. Yardım edebilecek insanlardır.",
-      "therapistNote": "Devam ederseniz terapistiniz, zorlanıyor olabileceğinize dair kısa bir not alacak. Notu saatler ya da günler boyunca görmeyebilir."
+      "therapistNote": "Devam ederseniz terapistiniz, zorlanıyor olabileceğinize dair kısa bir not alacak. Notu saatler ya da günler boyunca görmeyebilir.",
+      "therapistSent": "Terapistin, zorlanıyor olabileceğine dair kısa bir not alacak. Notu görmesi saatler veya günler sürebilir.",
+      "moveAway": "Birine zarar verebilecek durumdaysan şimdi o kişiden uzaklaş ve bu yerlerden birine ulaş.",
+      "safeChip": "Güvendeyim, sadece zorlanıyorum"
     },
     "newChatLabel": "Yeni sohbet",
     "historyLabel": "Geçmiş",

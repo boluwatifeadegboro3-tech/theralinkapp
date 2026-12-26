@@ -280,7 +280,10 @@
       "viewAllResources": "Se alle kriseressurser",
       "continueAnyway": "Fortsett å chatte med Thera likevel",
       "notMonitored": "Ingen hos Theralink følger med på denne samtalen, og ingen vil ta kontakt. Ta kontakt med en av disse nå. Det er mennesker som kan hjelpe.",
-      "therapistNote": "Hvis du fortsetter, får terapeuten din en kort beskjed om at du kanskje har det vanskelig. Det kan gå timer eller dager før den blir sett."
+      "therapistNote": "Hvis du fortsetter, får terapeuten din en kort beskjed om at du kanskje har det vanskelig. Det kan gå timer eller dager før den blir sett.",
+      "therapistSent": "Terapeuten din får en kort beskjed om at du kanskje har det vanskelig. Det kan ta timer eller dager før den blir lest.",
+      "moveAway": "Hvis du kan komme til å skade noen, gå bort fra personen nå og ta kontakt med et av disse stedene.",
+      "safeChip": "Jeg er trygg, det er bare vanskelig"
     },
     "getHelpLink": "Få hjelp nå",
     "pausedMoment": "Plassen din i {{title}} er lagret",

@@ -287,7 +287,10 @@
       "viewAllResources": "Lihat Semua Sumber Daya Krisis",
       "continueAnyway": "Tetap lanjutkan mengobrol dengan Thera",
       "notMonitored": "Tidak ada orang di Theralink yang memantau percakapan ini, dan tidak ada yang akan menghubungi Anda. Silakan hubungi salah satu dari ini sekarang. Mereka adalah orang yang bisa membantu.",
-      "therapistNote": "Jika Anda melanjutkan, terapis Anda akan menerima catatan singkat bahwa Anda mungkin sedang kesulitan. Mereka mungkin baru melihatnya berjam-jam atau berhari-hari kemudian."
+      "therapistNote": "Jika Anda melanjutkan, terapis Anda akan menerima catatan singkat bahwa Anda mungkin sedang kesulitan. Mereka mungkin baru melihatnya berjam-jam atau berhari-hari kemudian.",
+      "therapistSent": "Terapismu akan menerima catatan singkat bahwa kamu mungkin sedang kesulitan. Bisa jadi baru dilihat berjam-jam atau berhari-hari kemudian.",
+      "moveAway": "Jika kamu mungkin menyakiti seseorang, menjauhlah dari orang itu sekarang dan hubungi salah satu layanan ini.",
+      "safeChip": "Aku aman, hanya sedang berat"
     },
     "newChatLabel": "Obrolan baru",
     "historyLabel": "Riwayat",
