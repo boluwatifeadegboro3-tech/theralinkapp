@@ -1,164 +1,50 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Lock, Globe } from 'lucide-react';
-import { useSay } from '@/i18n/plain';
 
+const LINK = 'inline-flex min-h-10 items-center text-[15px] text-muted-foreground transition-colors hover:text-primary';
+
+function Column({ title, links, wide }: { title: string; links: [to: string, label: string][]; wide?: boolean }) {
+  return (
+    <div className={wide ? 'col-span-2 border-t border-card-border pt-6 md:col-span-1 md:border-0 md:pt-0' : ''}>
+      <h2 className="mb-1.5 font-sans text-[14.5px] font-semibold tracking-normal text-foreground">{title}</h2>
+      <ul className={wide ? 'grid grid-cols-2 gap-x-5 md:grid-cols-1' : ''}>
+        {links.map(([to, label]) => <li key={to}><Link to={to} className={LINK}>{label}</Link></li>)}
+      </ul>
+    </div>
+  );
+}
+
+/** Every other policy lives in the Trust Centre's list of documents, one tap from "All legal pages". */
 export function Footer() {
-  const say = useSay();
   const { t } = useTranslation('common');
-  const year = new Date().getFullYear();
-
-  const linkClass = 'text-[15px] font-sans text-muted-foreground transition-colors hover:text-primary';
-  const labelClass = 'eyebrow mb-4';
 
   return (
-    <footer className="mt-auto py-16 px-6 md:px-12 bg-surface-warm border-t border-card-border">
-      <div className="max-w-[1200px] mx-auto">
-        {/* Top: brand + columns */}
-        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1fr_1fr] gap-12 md:gap-10 mb-12">
-          {/* Brand */}
-          <div>
-            <div className="font-display font-normal leading-none mb-3 text-[32px] text-foreground">
-              Thera<span className="text-primary">link</span>
-            </div>
-            <p className="font-sans text-sm text-muted-foreground">
-              {t('footer.brandTagline', 'Small steps for steadier days')}
-            </p>
+    <footer className="mt-auto border-t border-card-border bg-surface-warm px-5 py-11 font-sans md:px-12 md:py-16">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-10">
+          <div className="col-span-2 md:col-span-1">
+            <p className="font-display text-[28px] leading-none text-foreground md:text-[32px]">Thera<span className="text-primary">link</span></p>
+            <p className="mt-2.5 text-[15px] text-muted-foreground">{t('footer.brandTagline', 'Small steps for steadier days')}</p>
           </div>
-
-          {/* For Clients */}
-          <div>
-            <div className={labelClass}>{t('footer.colClients', 'For Clients')}</div>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/mental-health-app" className={linkClass}>
-                  {t('footer.linkMentalHealthApp', 'About the app')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/mental-health" className={linkClass}>
-                  {t('footer.linkMentalHealthGuides', 'Mental health guides')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/#how-it-works" className={linkClass}>
-                  {t('footer.linkHowItWorks', 'How it works')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/guide" className={linkClass}>
-                  {t('footer.linkGuide', 'User guide')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/onboarding" className={linkClass}>
-                  {t('footer.linkGetStarted', 'Get started')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/get-help" className={linkClass}>
-                  {t('footer.linkGetHelp', 'Crisis support')}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* For Therapists */}
-          <div>
-            <div className={labelClass}>{t('footer.colTherapists', 'For Therapists')}</div>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/become-therapist" className={linkClass}>
-                  {t('footer.linkTherapistPage', 'Become a therapist')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/become-therapist#how-it-works" className={linkClass}>
-                  {t('footer.linkTherapistHowItWorks', 'How it works')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/become-therapist#pricing" className={linkClass}>
-                  {t('footer.linkTherapistPricing', 'Pricing')}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <div className={labelClass}>{t('footer.colLegal', 'Legal')}</div>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/trust" className={linkClass}>
-                  {t('footer.linkTrustCentre', 'Trust Centre')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/official-theralink" className={linkClass}>
-                  {t('footer.linkOfficialTheralink', 'Official Theralink')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/security-privacy" className={linkClass}>
-                  {t('footer.linkSecurityPrivacy', 'Security & Privacy')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/clinical-evidence" className={linkClass}>
-                  {t('footer.linkClinicalEvidence', 'Clinical Evidence')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/ai-transparency" className={linkClass}>
-                  {t('footer.linkAiTransparency', 'AI Transparency')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/privacy-policy" className={linkClass}>
-                  {t('footer.linkPrivacyPolicy', 'Privacy Policy')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/dpa" className={linkClass}>
-                  {t('footer.linkGdpr', 'GDPR Statement')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms" className={linkClass}>
-                  {t('footer.linkTerms', 'Terms of Use')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/dpia" className={linkClass}>
-                  {t('footer.linkDpia', 'DPIA')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/security/incident-response" className={linkClass}>
-                  {t('footer.linkIncidentResponse', 'Incident Response')}
-                </Link>
-              </li>
-            </ul>
-
-          </div>
+          <Column title={t('footer.colClients', 'For Clients')} links={[
+            ['/mental-health-app', t('footer.linkMentalHealthApp', 'About the app')],
+            ['/mental-health', t('footer.linkMentalHealthGuides', 'Mental health guides')],
+            ['/guide', t('footer.linkGuide', 'User guide')],
+            ['/get-help', t('footer.linkGetHelp', 'Crisis support')],
+          ]} />
+          <Column title={t('footer.colTherapists', 'For Therapists')} links={[
+            ['/become-therapist', t('footer.linkTherapistPage', 'Become a therapist')],
+            ['/become-therapist#how-it-works', t('footer.linkTherapistHowItWorks', 'How it works')],
+            ['/become-therapist#pricing', t('footer.linkTherapistPricing', 'Pricing')],
+          ]} />
+          <Column wide title={t('footer.colLegal', 'Legal')} links={[
+            ['/trust', t('footer.linkTrustCentre', 'Trust Centre')],
+            ['/privacy-policy', t('footer.linkPrivacyPolicy', 'Privacy Policy')],
+            ['/terms', t('footer.linkTerms', 'Terms of Use')],
+            ['/trust#trust-docs', t('footer.linkAllLegal', 'All legal pages')],
+          ]} />
         </div>
-
-        {/* Divider */}
-        <div className="w-full h-px mb-8 bg-card-border" />
-
-        {/* Bottom row */}
-        <div className="flex flex-col items-center gap-4 text-center">
-          <p className="font-sans text-[13px] text-muted-foreground">© {year} Theralink</p>
-          <div className="flex items-center justify-center gap-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill border border-card-border text-muted-foreground text-[13px] font-sans">
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" /> {t('footer.badgeGdpr', 'GDPR')}
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill border border-card-border text-muted-foreground text-[13px] font-sans">
-              <Globe className="h-3.5 w-3.5" aria-hidden="true" /> {t('footer.badgeUk', 'UK')}
-            </span>
-          </div>
-        </div>
+        <p className="mt-7 border-t border-card-border pt-5 text-[14px] text-muted-foreground md:mt-10">© {new Date().getFullYear()} Theralink</p>
       </div>
     </footer>
   );

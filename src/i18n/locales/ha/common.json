@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "Game da manhajar",
     "linkMentalHealthGuides": "Jagororin lafiyar hankali",
     "linkGuide": "Jagorar mai amfani",
-    "linkGetHelp": "Tallafin gaggawa"
+    "linkGetHelp": "Tallafin gaggawa",
+    "linkAllLegal": "Duk shafukan shari'a"
   },
   "questionnaire": {
     "somethingElse": "Wani abu dabam...",
@@ -898,7 +899,10 @@
       "customPlaceholder": "Ƙara naka…",
       "addButton": "Ƙara",
       "detailLabel": "Ƙarin bayani kaɗan game da “{{label}}” (na zaɓi)",
-      "detailPlaceholder": "Abin da yake faruwa, da lokacin da yakan bayyana"
+      "detailPlaceholder": "Abin da yake faruwa, da lokacin da yakan bayyana",
+      "moreHeading": "Kana so ka ƙara faɗar <em>wani abu kaɗan?</em>",
+      "moreBody": "Yana taimaka mana mu zaɓi matakan farko da suka fi dacewa. Za ka iya tsallakewa.",
+      "chosen": "An zaɓa: {{number}}"
     }
   },
   "notFound": {

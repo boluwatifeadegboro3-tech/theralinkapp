@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "Σχετικά με την εφαρμογή",
     "linkMentalHealthGuides": "Οδηγοί ψυχικής υγείας",
     "linkGuide": "Οδηγός χρήσης",
-    "linkGetHelp": "Υποστήριξη σε κρίση"
+    "linkGetHelp": "Υποστήριξη σε κρίση",
+    "linkAllLegal": "Όλες οι νομικές σελίδες"
   },
   "questionnaire": {
     "somethingElse": "Κάτι άλλο...",
@@ -898,7 +899,10 @@
       "customPlaceholder": "Προσθέστε το δικό σας…",
       "addButton": "Προσθήκη",
       "detailLabel": "Λίγα ακόμη για το «{{label}}» (προαιρετικό)",
-      "detailPlaceholder": "Τι συμβαίνει και πότε εμφανίζεται συνήθως"
+      "detailPlaceholder": "Τι συμβαίνει και πότε εμφανίζεται συνήθως",
+      "moreHeading": "Θέλετε να πείτε <em>λίγα περισσότερα;</em>",
+      "moreBody": "Μας βοηθά να επιλέξουμε καλύτερα πρώτα βήματα. Μπορείτε να το παραλείψετε.",
+      "chosen": "Επιλεγμένα: {{number}}"
     }
   },
   "notFound": {

@@ -15,4 +15,12 @@ describe('ClientLanding', () => {
     expect(onAudienceChange).toHaveBeenCalledWith('therapist');
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it('says what someone is feeling and what helps, then follows one week', () => {
+    render(<ClientLanding onAudienceChange={vi.fn()} />);
+    expect(screen.getByRole('heading', { name: 'Say it here first.' })).toBeInTheDocument();
+    const week = document.getElementById('how-it-works')!;
+    expect([...week.querySelectorAll('li h3')].map((h) => h.textContent)).toHaveLength(4);
+    expect(week).toHaveTextContent("You can see what's helping you.");
+  });
 });

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Wind, Droplets, Hand, LifeBuoy, Waves } from 'lucide-react';
+import { CalmIcon, HOME_ACTION } from '@/components/dashboard/HomeIcons';
 import { useAuth } from '@/lib/auth';
 import { useSay } from '@/i18n/plain';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -21,7 +22,7 @@ const RESETS = [
   { to: '/moments/ground', label: '5-4-3-2-1 grounding', hint: 'Come back to the room', Icon: Hand },
 ];
 
-export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' | 'tile' | 'glass' } = {}) {
+export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' | 'tile' | 'bar' } = {}) {
   const { user } = useAuth();
   const say = useSay();
   const location = useLocation();
@@ -47,13 +48,13 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
 
   return (
     <>
-      {variant === 'glass' ? (
+      {variant === 'bar' ? (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex min-h-[64px] w-full flex-col items-center justify-center gap-1.5 rounded-2xl border border-white/40 bg-white/15 px-2 text-center text-[13px] font-semibold text-white backdrop-blur-sm tactile hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className={HOME_ACTION}
         >
-          <Wind className="h-[18px] w-[18px]" aria-hidden="true" />
+          <CalmIcon />
           {say('Calm now')}
         </button>
       ) : variant === 'tile' ? (

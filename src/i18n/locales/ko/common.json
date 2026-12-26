@@ -483,7 +483,8 @@
     "linkMentalHealthApp": "앱 소개",
     "linkMentalHealthGuides": "정신건강 가이드",
     "linkGuide": "사용 안내",
-    "linkGetHelp": "위기 지원"
+    "linkGetHelp": "위기 지원",
+    "linkAllLegal": "모든 법적 고지 페이지"
   },
   "contactPage": {
     "title": "문의하기",
@@ -871,7 +872,10 @@
       "customPlaceholder": "직접 추가하기…",
       "addButton": "추가",
       "detailLabel": "“{{label}}”에 대해 조금 더 (선택)",
-      "detailPlaceholder": "어떤 일이 일어나고 있고, 주로 언제 나타나는지"
+      "detailPlaceholder": "어떤 일이 일어나고 있고, 주로 언제 나타나는지",
+      "moreHeading": "<em>조금 더</em> 이야기해 주시겠어요?",
+      "moreBody": "더 알맞은 첫걸음을 고르는 데 도움이 돼요. 건너뛰어도 괜찮아요.",
+      "chosen": "선택: {{number}}"
     }
   },
   "notFound": {

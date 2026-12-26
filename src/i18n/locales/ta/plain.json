@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "பொதுவாக ஆம், யாருக்காவது ஆபத்து அதிகரிக்கும் என்றால் தவிர.",
   "Contact the protection service": "பாதுகாப்புச் சேவையைத் தொடர்புகொள்ளுங்கள்",
   "Child protection for a child, adult social care for an adult.": "குழந்தைக்கு குழந்தைகள் பாதுகாப்பு, பெரியவருக்கு சமூக நலச் சேவை.",
-  "What you did": "நீங்கள் செய்தது"
+  "What you did": "நீங்கள் செய்தது",
+  "Now, {{minutes}} min": "இப்போது, {{minutes}} நிமி",
+  "That's enough for today.": "இன்றைக்கு இது போதும்.",
+  "New steps come tomorrow.": "புதிய படிகள் நாளை வரும்."
 }

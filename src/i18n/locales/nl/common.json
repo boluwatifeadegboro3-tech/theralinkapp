@@ -483,7 +483,8 @@
     "linkMentalHealthApp": "Over de app",
     "linkMentalHealthGuides": "Gidsen over mentale gezondheid",
     "linkGuide": "Gebruikersgids",
-    "linkGetHelp": "Crisisondersteuning"
+    "linkGetHelp": "Crisisondersteuning",
+    "linkAllLegal": "Alle juridische pagina's"
   },
   "contactPage": {
     "title": "Neem contact op",
@@ -871,7 +872,10 @@
       "customPlaceholder": "Voeg je eigen antwoord toe…",
       "addButton": "Toevoegen",
       "detailLabel": "Iets meer over \"{{label}}\" (optioneel)",
-      "detailPlaceholder": "Wat er speelt, en wanneer het meestal opkomt"
+      "detailPlaceholder": "Wat er speelt, en wanneer het meestal opkomt",
+      "moreHeading": "Wil je er <em>iets meer over vertellen?</em>",
+      "moreBody": "Zo kunnen we betere eerste stappen kiezen. Je kunt dit overslaan.",
+      "chosen": "Gekozen: {{number}}"
     }
   },
   "notFound": {

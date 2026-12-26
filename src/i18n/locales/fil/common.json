@@ -267,7 +267,8 @@
     "linkMentalHealthApp": "Tungkol sa app",
     "linkMentalHealthGuides": "Mga gabay sa kalusugang pangkaisipan",
     "linkGuide": "Gabay ng user",
-    "linkGetHelp": "Suporta sa krisis"
+    "linkGetHelp": "Suporta sa krisis",
+    "linkAllLegal": "Lahat ng legal na pahina"
   },
   "questionnaire": {
     "somethingElse": "Iba pa...",
@@ -908,7 +909,10 @@
       "customPlaceholder": "Magdagdag ng sarili mo…",
       "addButton": "Idagdag",
       "detailLabel": "Kaunti pa tungkol sa “{{label}}” (opsyonal)",
-      "detailPlaceholder": "Ano ang nangyayari, at kung kailan ito madalas lumitaw"
+      "detailPlaceholder": "Ano ang nangyayari, at kung kailan ito madalas lumitaw",
+      "moreHeading": "Gusto mo bang magsabi ng <em>kaunti pa?</em>",
+      "moreBody": "Nakakatulong ito sa pagpili namin ng mas angkop na unang hakbang. Puwede mo itong laktawan.",
+      "chosen": "Napili: {{number}}"
     }
   },
   "notFound": {

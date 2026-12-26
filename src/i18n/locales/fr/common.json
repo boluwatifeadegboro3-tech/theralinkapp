@@ -483,7 +483,8 @@
     "linkMentalHealthApp": "À propos de l'application",
     "linkMentalHealthGuides": "Guides de santé mentale",
     "linkGuide": "Guide d'utilisation",
-    "linkGetHelp": "Aide en cas de crise"
+    "linkGetHelp": "Aide en cas de crise",
+    "linkAllLegal": "Toutes les pages légales"
   },
   "contactPage": {
     "title": "Nous contacter",
@@ -871,7 +872,10 @@
       "customPlaceholder": "Ajoutez le vôtre…",
       "addButton": "Ajouter",
       "detailLabel": "Quelques mots de plus sur « {{label}} » (facultatif)",
-      "detailPlaceholder": "Ce qui se passe, et quand cela a tendance à apparaître"
+      "detailPlaceholder": "Ce qui se passe, et quand cela a tendance à apparaître",
+      "moreHeading": "Souhaitez-vous en dire <em>un peu plus ?</em>",
+      "moreBody": "Cela nous aide à choisir de meilleurs premiers pas. Vous pouvez passer.",
+      "chosen": "Choix : {{number}}"
     }
   },
   "notFound": {

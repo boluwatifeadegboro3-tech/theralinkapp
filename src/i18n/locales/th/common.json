@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "เกี่ยวกับแอป",
     "linkMentalHealthGuides": "คู่มือสุขภาพจิต",
     "linkGuide": "คู่มือผู้ใช้",
-    "linkGetHelp": "การช่วยเหลือในภาวะวิกฤต"
+    "linkGetHelp": "การช่วยเหลือในภาวะวิกฤต",
+    "linkAllLegal": "หน้ากฎหมายทั้งหมด"
   },
   "questionnaire": {
     "somethingElse": "อย่างอื่น...",
@@ -871,7 +872,10 @@
       "customPlaceholder": "เพิ่มของคุณเอง…",
       "addButton": "เพิ่ม",
       "detailLabel": "เล่าเพิ่มอีกนิดเกี่ยวกับ “{{label}}” (ไม่บังคับ)",
-      "detailPlaceholder": "เกิดอะไรขึ้น และมักเป็นขึ้นมาเมื่อไร"
+      "detailPlaceholder": "เกิดอะไรขึ้น และมักเป็นขึ้นมาเมื่อไร",
+      "moreHeading": "อยากเล่า<em>เพิ่มอีกสักนิดไหม</em>",
+      "moreBody": "ช่วยให้เราเลือกก้าวแรกที่เหมาะกับคุณมากขึ้น คุณข้ามได้",
+      "chosen": "เลือกแล้ว: {{number}}"
     }
   },
   "notFound": {

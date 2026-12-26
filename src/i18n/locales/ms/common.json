@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "Tentang aplikasi",
     "linkMentalHealthGuides": "Panduan kesihatan mental",
     "linkGuide": "Panduan pengguna",
-    "linkGetHelp": "Sokongan krisis"
+    "linkGetHelp": "Sokongan krisis",
+    "linkAllLegal": "Semua halaman undang-undang"
   },
   "questionnaire": {
     "somethingElse": "Perkara lain...",
@@ -907,7 +908,10 @@
       "customPlaceholder": "Tambah sendiri…",
       "addButton": "Tambah",
       "detailLabel": "Sedikit lagi tentang “{{label}}” (pilihan)",
-      "detailPlaceholder": "Apa yang berlaku, dan bila ia biasanya muncul"
+      "detailPlaceholder": "Apa yang berlaku, dan bila ia biasanya muncul",
+      "moreHeading": "Mahu berkongsi <em>sedikit lagi?</em>",
+      "moreBody": "Ini membantu kami memilih langkah pertama yang lebih baik. Anda boleh langkau.",
+      "chosen": "Dipilih: {{number}}"
     }
   },
   "notFound": {

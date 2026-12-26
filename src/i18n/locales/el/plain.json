@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Συνήθως ναι, εκτός αν βάλει κάποιον σε μεγαλύτερο κίνδυνο.",
   "Contact the protection service": "Επικοινωνήστε με την υπηρεσία προστασίας",
   "Child protection for a child, adult social care for an adult.": "Παιδική προστασία για παιδί, κοινωνικές υπηρεσίες για ενήλικα.",
-  "What you did": "Τι κάνατε"
+  "What you did": "Τι κάνατε",
+  "Now, {{minutes}} min": "Τώρα, {{minutes}} λεπτά",
+  "That's enough for today.": "Αρκετά για σήμερα.",
+  "New steps come tomorrow.": "Νέα βήματα έρχονται αύριο."
 }

@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "نعم عادةً، ما لم يعرّض ذلك أحدًا لخطر أكبر.",
   "Contact the protection service": "تواصل مع جهة الحماية",
   "Child protection for a child, adult social care for an adult.": "حماية الطفل للطفل، والرعاية الاجتماعية للبالغ.",
-  "What you did": "ما فعلته"
+  "What you did": "ما فعلته",
+  "Now, {{minutes}} min": "الآن، {{minutes}} د",
+  "That's enough for today.": "هذا يكفي لليوم.",
+  "New steps come tomorrow.": "خطوات جديدة تأتي غداً."
 }

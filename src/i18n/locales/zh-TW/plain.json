@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "通常應該，除非會讓某人更危險。",
   "Contact the protection service": "聯絡保護機構",
   "Child protection for a child, adult social care for an adult.": "兒童聯絡兒童保護機構，成年人聯絡社會服務機構。",
-  "What you did": "您做了什麼"
+  "What you did": "您做了什麼",
+  "Now, {{minutes}} min": "現在，{{minutes}}分鐘",
+  "That's enough for today.": "今天這樣就夠了。",
+  "New steps come tomorrow.": "新的步驟明天到來。"
 }

@@ -238,7 +238,8 @@
     "builtFor": "Built for therapists and their clients · United Kingdom",
     "badgeGdpr": "GDPR",
     "badgeUk": "UK",
-    "linkMentalHealthApp": "About the app"
+    "linkMentalHealthApp": "About the app",
+    "linkAllLegal": "All legal pages"
   },
   "questionnaire": {
     "somethingElse": "Something else...",
@@ -871,7 +872,10 @@
       "headingEmphasis": "on your mind?",
       "subtitle": "Pick at least one thing that feels true right now. This shapes your daily focus, and you can change it any time.",
       "customPlaceholder": "Add your own…",
-      "addButton": "Add"
+      "addButton": "Add",
+      "moreHeading": "Would you like to say <em>a little more?</em>",
+      "moreBody": "It helps us choose better first steps. You can skip this.",
+      "chosen": "Chosen: {{number}}"
     }
   },
   "notFound": {

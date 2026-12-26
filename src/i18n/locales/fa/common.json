@@ -266,7 +266,8 @@
     "linkMentalHealthApp": "دربارهٔ اپلیکیشن",
     "linkMentalHealthGuides": "راهنماهای سلامت روان",
     "linkGuide": "راهنمای کاربر",
-    "linkGetHelp": "پشتیبانی بحران"
+    "linkGetHelp": "پشتیبانی بحران",
+    "linkAllLegal": "همه‌ی صفحه‌های حقوقی"
   },
   "questionnaire": {
     "somethingElse": "چیز دیگری...",
@@ -907,7 +908,10 @@
       "customPlaceholder": "مورد خودتان را اضافه کنید…",
       "addButton": "افزودن",
       "detailLabel": "کمی بیشتر دربارهٔ «{{label}}» (اختیاری)",
-      "detailPlaceholder": "چه اتفاقی می‌افتد، و معمولاً چه وقت سراغتان می‌آید"
+      "detailPlaceholder": "چه اتفاقی می‌افتد، و معمولاً چه وقت سراغتان می‌آید",
+      "moreHeading": "می‌خواهید <em>کمی بیشتر بگویید؟</em>",
+      "moreBody": "به ما کمک می‌کند قدم‌های اول بهتری انتخاب کنیم. می‌توانید رد شوید.",
+      "chosen": "انتخاب‌شده: {{number}}"
     }
   },
   "notFound": {

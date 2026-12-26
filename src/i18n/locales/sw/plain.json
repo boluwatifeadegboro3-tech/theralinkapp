@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Kwa kawaida ndiyo, isipokuwa ikiwa inaweza kumweka mtu hatarini zaidi.",
   "Contact the protection service": "Wasiliana na huduma ya ulinzi",
   "Child protection for a child, adult social care for an adult.": "Ulinzi wa watoto kwa mtoto, huduma za jamii kwa mtu mzima.",
-  "What you did": "Ulichofanya"
+  "What you did": "Ulichofanya",
+  "Now, {{minutes}} min": "Sasa, dak {{minutes}}",
+  "That's enough for today.": "Hiyo inatosha kwa leo.",
+  "New steps come tomorrow.": "Hatua mpya zinakuja kesho."
 }

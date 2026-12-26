@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "โดยทั่วไปควรบอก เว้นแต่จะทำให้ใครเสี่ยงมากขึ้น",
   "Contact the protection service": "ติดต่อหน่วยงานคุ้มครอง",
   "Child protection for a child, adult social care for an adult.": "หน่วยงานคุ้มครองเด็กสำหรับเด็ก บริการสังคมสำหรับผู้ใหญ่",
-  "What you did": "สิ่งที่คุณทำ"
+  "What you did": "สิ่งที่คุณทำ",
+  "Now, {{minutes}} min": "ตอนนี้ {{minutes}} นาที",
+  "That's enough for today.": "วันนี้พอแค่นี้ก็ดีแล้ว",
+  "New steps come tomorrow.": "ก้าวใหม่จะมาพรุ่งนี้"
 }

@@ -268,7 +268,8 @@
     "linkMentalHealthApp": "O aplikacji",
     "linkMentalHealthGuides": "Przewodniki o zdrowiu psychicznym",
     "linkGuide": "Instrukcja obsługi",
-    "linkGetHelp": "Pomoc w kryzysie"
+    "linkGetHelp": "Pomoc w kryzysie",
+    "linkAllLegal": "Wszystkie strony prawne"
   },
   "questionnaire": {
     "somethingElse": "Coś innego...",
@@ -873,7 +874,10 @@
       "customPlaceholder": "Dodaj własną…",
       "addButton": "Dodaj",
       "detailLabel": "Trochę więcej o „{{label}}” (opcjonalnie)",
-      "detailPlaceholder": "Co się dzieje i kiedy zwykle się to pojawia"
+      "detailPlaceholder": "Co się dzieje i kiedy zwykle się to pojawia",
+      "moreHeading": "Chcesz powiedzieć <em>trochę więcej?</em>",
+      "moreBody": "To pomaga nam wybrać lepsze pierwsze kroki. Możesz to pominąć.",
+      "chosen": "Wybrano: {{number}}"
     }
   },
   "notFound": {

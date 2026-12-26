@@ -483,7 +483,8 @@
     "linkMentalHealthApp": "アプリについて",
     "linkMentalHealthGuides": "メンタルヘルスのガイド",
     "linkGuide": "ユーザーガイド",
-    "linkGetHelp": "危機サポート"
+    "linkGetHelp": "危機サポート",
+    "linkAllLegal": "法的情報のページ一覧"
   },
   "contactPage": {
     "title": "お問い合わせ",
@@ -871,7 +872,10 @@
       "customPlaceholder": "自由に入力…",
       "addButton": "追加",
       "detailLabel": "「{{label}}」についてもう少し（任意）",
-      "detailPlaceholder": "どんなことが起きていて、どんなときに現れやすいか"
+      "detailPlaceholder": "どんなことが起きていて、どんなときに現れやすいか",
+      "moreHeading": "<em>もう少し</em>聞かせていただけますか？",
+      "moreBody": "より合った最初の一歩を選ぶのに役立ちます。スキップしてもかまいません。",
+      "chosen": "選択済み：{{number}}"
     }
   },
   "notFound": {

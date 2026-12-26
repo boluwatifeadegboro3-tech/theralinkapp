@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Check, ChevronDown, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { withEmphasis } from '@/i18n/plain';
 import { cn } from '@/lib/utils';
 import {
   LIFE_EXPERIENCE_GROUPS,
   getGroupTitle,
-  getGroupSubtitle,
   getItemLabel,
   type LifeExperienceGroup,
   type LifeExperienceGroupDef,
@@ -17,23 +17,13 @@ import { SELF_HARM_ITEM_ID } from '@/lib/lifeExperiences';
 interface Props {
   value: UserLifeExperience[];
   onChange: (next: UserLifeExperience[]) => void;
-  /** Optional note per selected item, keyed like Focus Areas' context. */
-  details?: Record<string, string>;
-  onDetailsChange?: (next: Record<string, string>) => void;
 }
 
-export function LifeExperienceStep({ value, onChange, details = {}, onDetailsChange }: Props) {
+export function LifeExperienceStep({ value, onChange }: Props) {
   const { t } = useTranslation('common');
   // Only one group open at a time — opening another closes the last. A choice
   // made earlier starts open, so it is seen and can be changed.
   const [openGroup, setOpenGroup] = useState<LifeExperienceGroup | null>(() => value[0]?.group ?? null);
-  // Bring an earlier choice into view inside the list, without moving the page.
-  const listRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const list = listRef.current;
-    const chosen = list?.querySelector('[aria-pressed="true"]');
-    if (list && chosen) list.scrollTop += chosen.getBoundingClientRect().top - list.getBoundingClientRect().top - 72;
-  }, []);
   const byGroup = useMemo(() => {
     const map = new Map<LifeExperienceGroup, Set<string>>();
     value.forEach((v) => map.set(v.group, new Set(v.items)));
@@ -62,12 +52,12 @@ export function LifeExperienceStep({ value, onChange, details = {}, onDetailsCha
           {t('onboarding.lifeExperience.headingLead')}{' '}
           <em className="text-gold-ink not-italic italic">{t('onboarding.lifeExperience.headingEmphasis')}</em>
         </h2>
-        <p className="text-xs text-muted-foreground mt-2">
+        <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
           {t('onboarding.lifeExperience.subtitle')}
         </p>
       </div>
 
-      <div ref={listRef} className="space-y-5 max-h-[55vh] overflow-y-auto pr-1 -mr-1">
+      <div className="divide-y divide-border border-b border-border">
         {LIFE_EXPERIENCE_GROUPS.map((group, i) => (
           <GroupBlock
             key={group.id}
@@ -77,8 +67,6 @@ export function LifeExperienceStep({ value, onChange, details = {}, onDetailsCha
             toggle={toggle}
             open={openGroup === group.id}
             onToggleOpen={() => setOpenGroup((cur) => (cur === group.id ? null : group.id))}
-            details={details}
-            onDetailsChange={onDetailsChange}
           />
         ))}
       </div>
@@ -93,12 +81,10 @@ interface GroupBlockProps {
   toggle: (group: LifeExperienceGroup, itemId: string) => void;
   open: boolean;
   onToggleOpen: () => void;
-  details: Record<string, string>;
-  onDetailsChange?: (next: Record<string, string>) => void;
   index?: number;
 }
 
-function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen, details, onDetailsChange }: GroupBlockProps) {
+function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen }: GroupBlockProps) {
   const { t } = useTranslation('common');
   const [custom, setCustom] = useState('');
   const items = byGroup.get(group.id);
@@ -109,96 +95,104 @@ function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen, det
     toggle(group.id, `custom:${v}`);
     setCustom('');
   };
+  const rows = [
+    ...group.items.map((item) => ({ id: item.id, label: getItemLabel(t, group.id, item.id) })),
+    ...customItems.map((id) => ({ id, label: noteKey(id) })),
+  ];
+  // Opening one group closes another above it, so keep the one just opened in view.
+  const headRef = useRef<HTMLButtonElement>(null);
+  const openedByTap = useRef(false);
+  useEffect(() => {
+    if (open && openedByTap.current) headRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [open]);
   return (
-    <div style={{ '--i': index } as CSSProperties} className="tl-opt-in rounded-2xl border border-card-border/70 bg-card px-4">
+    <div style={{ '--i': index } as CSSProperties} className="tl-opt-in">
       <button
+        ref={headRef}
         type="button"
-        onClick={onToggleOpen}
-        className="flex w-full items-center justify-between gap-3 py-4 text-left"
+        onClick={() => { openedByTap.current = true; onToggleOpen(); }}
+        className="flex min-h-[60px] w-full scroll-mt-4 items-center gap-3 py-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-expanded={open}
       >
-        <span>
-          <span className="block text-[15px] font-medium text-foreground">{getGroupTitle(t, group.id)}</span>
-          <span className="block text-[12.5px] text-muted-foreground">{getGroupSubtitle(t, group.id)}</span>
-        </span>
-        <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
+        <span className="min-w-0 flex-1 text-[17px] font-medium text-foreground">{getGroupTitle(t, group.id)}</span>
+        {!!items?.size && <span className="shrink-0 text-[14px] font-semibold text-sage">{t('onboarding.lifeExperience.chosen', { number: items.size, defaultValue: 'Chosen: {{number}}' })}</span>}
+        <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} aria-hidden="true" />
       </button>
-      {open && <div className="tl-step-enter space-y-2 pb-3">
-      <div className="grid grid-cols-1 gap-1.5">
-        {group.items.map((item, i) => {
-          const active = byGroup.get(group.id)?.has(item.id) ?? false;
-          return (
+      {open && (
+        <div className="tl-step-enter pb-5 ps-3.5">
+          <div className="divide-y divide-border/70">
+            {rows.map((row) => {
+              const active = items?.has(row.id) ?? false;
+              return (
+                <button
+                  key={row.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => toggle(group.id, row.id)}
+                  className="flex min-h-[52px] w-full items-center gap-3 py-2.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span className={cn('min-w-0 flex-1 break-words text-[16px] leading-snug', active ? 'font-semibold text-forest dark:text-foreground' : 'text-foreground')}>{row.label}</span>
+                  <span aria-hidden="true" className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors duration-300', active ? 'bg-forest text-forest-foreground' : 'border-[1.5px] border-muted-foreground/50')}>
+                    {active && <Check className="h-3.5 w-3.5" strokeWidth={2.6} />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-3 flex min-w-0 items-center gap-2">
+            <input
+              value={custom}
+              onChange={(e) => setCustom(e.target.value.slice(0, 200))}
+              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
+              placeholder={t('onboarding.lifeExperience.customPlaceholder')}
+              aria-label={t('onboarding.lifeExperience.customPlaceholder')}
+              className="h-12 min-w-0 flex-1 rounded-full border border-card-border bg-card px-4 text-[16px] text-foreground outline-none placeholder:text-muted-foreground focus:border-primary/60"
+            />
             <button
-              key={item.id}
               type="button"
-              aria-pressed={active}
-              onClick={() => toggle(group.id, item.id)}
-              style={{ '--i': i } as CSSProperties}
-              className={cn(
-                'tl-opt-in w-full flex items-center gap-2 text-left px-4 py-3 rounded-xl border text-sm font-medium font-sans transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
-                active
-                  ? 'border-forest bg-forest text-forest-foreground'
-                  : 'border-card-border bg-muted/40 text-foreground hover:border-forest/40',
-              )}
+              onClick={addCustom}
+              disabled={!custom.trim()}
+              className="inline-flex h-12 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-4 text-[15px] font-semibold text-forest dark:text-foreground hover:bg-muted disabled:opacity-40"
             >
-              {active && <Check className="h-3.5 w-3.5 shrink-0" />}
-              {getItemLabel(t, group.id, item.id)}
+              <Plus className="h-4 w-4" aria-hidden="true" /> {t('onboarding.lifeExperience.addButton')}
             </button>
-          );
-        })}
-        {customItems.map((id) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={true}
-            onClick={() => toggle(group.id, id)}
-            className="w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border border-primary bg-primary/10 text-xs font-medium text-foreground"
-          >
-            <Check className="h-3 w-3 shrink-0 text-primary" />
-            {id.replace(/^custom:/, '')}
-          </button>
-        ))}
-      </div>
-      {onDetailsChange && items && items.size > 0 && (
-        <div className="space-y-2 pt-1">
-          {Array.from(items).map((id) => {
-            const label = id.startsWith('custom:') ? id.replace(/^custom:/, '') : getItemLabel(t, group.id, id);
-            const key = id.startsWith('custom:') ? id.replace(/^custom:/, '') : id;
-            return (
-              <label key={id} className="block">
-                <span className="block text-[11px] text-muted-foreground mb-1">
-                  {t('onboarding.lifeExperience.detailLabel', { label, defaultValue: 'A little more about “{{label}}” (optional)' })}
-                </span>
-                <textarea
-                  value={details[key] ?? ''}
-                  onChange={(e) => onDetailsChange({ ...details, [key]: e.target.value.slice(0, 300) })}
-                  rows={2}
-                  placeholder={t('onboarding.lifeExperience.detailPlaceholder', 'What is happening, and when it tends to show up')}
-                  className="w-full rounded-xl border border-card-border bg-card px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
-                />
-              </label>
-            );
-          })}
+          </div>
         </div>
       )}
-      <div className="flex items-center gap-2 pt-1 min-w-0">
-        <input
-          value={custom}
-          onChange={(e) => setCustom(e.target.value.slice(0, 200))}
-          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
-          placeholder={t('onboarding.lifeExperience.customPlaceholder')}
-          className="flex-1 min-w-0 h-9 px-3 rounded-full border border-card-border bg-card text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
-        />
-        <button
-          type="button"
-          onClick={addCustom}
-          disabled={!custom.trim()}
-          className="shrink-0 whitespace-nowrap h-9 px-3 rounded-full border border-primary/40 bg-primary/10 text-xs text-foreground inline-flex items-center gap-1 disabled:opacity-40"
-        >
-          <Plus className="h-3 w-3" /> {t('onboarding.lifeExperience.addButton')}
-        </button>
+    </div>
+  );
+}
+
+/** Notes are kept under the item's id, or under the person's own words. */
+const noteKey = (id: string) => id.replace(/^custom:/, '');
+
+/** Straight after choosing, on its own screen: a few words about each choice, only if they want to. */
+export function LifeExperienceMore({ value, details, onDetailsChange }: { value: UserLifeExperience[]; details: Record<string, string>; onDetailsChange: (next: Record<string, string>) => void }) {
+  const { t } = useTranslation('common');
+  const chosen = value.flatMap((v) => v.items.map((id) => ({ id, label: id.startsWith('custom:') ? noteKey(id) : getItemLabel(t, v.group, id) })));
+  return (
+    <div className="space-y-7">
+      <div>
+        <h2 className="font-display text-[34px] leading-[1.1] tracking-tight text-foreground [&_em]:text-gold-ink">
+          {withEmphasis(t('onboarding.lifeExperience.moreHeading', 'Would you like to say <em>a little more?</em>'))}
+        </h2>
+        <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
+          {t('onboarding.lifeExperience.moreBody', 'It helps us choose better first steps. You can skip this.')}
+        </p>
       </div>
-      </div>}
+      {chosen.map(({ id, label }) => (
+        <label key={id} className="block">
+          <span className="mb-2.5 block break-words text-[17px] font-semibold text-forest dark:text-foreground">{label}</span>
+          <textarea
+            value={details[noteKey(id)] ?? ''}
+            onChange={(e) => onDetailsChange({ ...details, [noteKey(id)]: e.target.value.slice(0, 300) })}
+            rows={chosen.length > 1 ? 3 : 5}
+            placeholder={t('onboarding.lifeExperience.detailPlaceholder', 'What is happening, and when it tends to show up')}
+            className="w-full rounded-[18px] border border-card-border bg-card px-4 py-3.5 text-[16px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus:border-primary/60"
+          />
+        </label>
+      ))}
+      {value.some((v) => v.items.includes(SELF_HARM_ITEM_ID)) && <SelfHarmHelpNote />}
     </div>
   );
 }

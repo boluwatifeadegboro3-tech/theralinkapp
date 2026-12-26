@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Обычно да, если это не подвергает кого-то большему риску.",
   "Contact the protection service": "Свяжитесь со службой защиты",
   "Child protection for a child, adult social care for an adult.": "Защита детей для ребёнка, социальная служба для взрослого.",
-  "What you did": "Что вы сделали"
+  "What you did": "Что вы сделали",
+  "Now, {{minutes}} min": "Сейчас, {{minutes}} мин",
+  "That's enough for today.": "На сегодня достаточно.",
+  "New steps come tomorrow.": "Новые шаги появятся завтра."
 }

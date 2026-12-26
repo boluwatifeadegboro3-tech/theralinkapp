@@ -6167,5 +6167,8 @@
   "Usually yes, unless it could put someone at more risk.": "Oftast ja, om det inte kan utsätta någon för större risk.",
   "Contact the protection service": "Kontakta skyddstjänsten",
   "Child protection for a child, adult social care for an adult.": "Barnskydd för ett barn, socialtjänst för en vuxen.",
-  "What you did": "Vad du gjorde"
+  "What you did": "Vad du gjorde",
+  "Now, {{minutes}} min": "Nu, {{minutes}} min",
+  "That's enough for today.": "Det räcker för i dag.",
+  "New steps come tomorrow.": "Nya steg kommer i morgon."
 }

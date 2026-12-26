@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bot, ChevronRight, EyeOff, FileCheck, Lock, ShieldCheck, Trash2, UserCheck, BookOpenCheck } from 'lucide-react';
@@ -12,7 +12,14 @@ export default function Trust() {
   const say = useSay();
   const { t } = useTranslation('landing');
   usePageMeta({ title: t('trustCentre.meta.title'), description: t('trustCentre.meta.description') });
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  const { hash } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (!hash) return;
+    // "All legal pages" in the footer opens straight at the documents, once the app's own reset to the top has run.
+    const raf = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+    return () => cancelAnimationFrame(raf);
+  }, [hash]);
 
   const promises = [
     { icon: Lock, label: t('trustCentre.promises.encrypted', 'Encrypted, in transit and at rest') },
@@ -74,7 +81,7 @@ export default function Trust() {
         </section>
 
         <section aria-labelledby="trust-docs" className="mt-8">
-          <h2 id="trust-docs" className="font-display text-[22px] text-foreground">{t('trustCentre.docsTitle', 'Documents')}</h2>
+          <h2 id="trust-docs" className="scroll-mt-24 font-display text-[22px] text-foreground">{t('trustCentre.docsTitle', 'Documents')}</h2>
           <ul className="mt-3 overflow-hidden rounded-[18px] border border-border/70 bg-card">
             {docs.map((d, i) => (
               <li key={d.to} className={i ? 'border-t border-border/60' : ''}>

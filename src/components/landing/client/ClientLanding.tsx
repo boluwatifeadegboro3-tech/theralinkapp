@@ -2,7 +2,7 @@ import { useRef, type CSSProperties, type ReactNode } from 'react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, Footprints, LifeBuoy, MessagesSquare, Timer } from 'lucide-react';
+import { ChevronRight, LifeBuoy } from 'lucide-react';
 import heroForest from '@/assets/landing-hero-forest.webp';
 import heroForestPhone from '@/assets/landing-hero-forest-phone.webp';
 import anxiety from '@/assets/topic-anxiety.webp';
@@ -39,16 +39,18 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { id: 'lowMood', img: lowMood, label: t('clientLanding.tileLowMood', 'Low mood'), to: '/onboarding?for=low-mood' },
     { id: 'stress', img: stress, label: t('clientLanding.tileStress', 'Stress'), to: '/onboarding?for=stress' },
   ];
+  // What someone is feeling, then what Theralink does about it. No promise of a cure or a date.
   const whatItIs = [
-    { icon: Timer, when: t('clientLanding.w1When', 'In a hard moment'), title: t('clientLanding.w1Title', 'Help that takes two minutes'), body: t('clientLanding.w1Short', 'Practical steps for panic, spiralling thoughts, anger or a sleepless night.') },
-    { icon: Footprints, when: t('clientLanding.w2When', 'Day to day'), title: t('clientLanding.w2Title', 'One small step, chosen for today'), body: t('clientLanding.w2Short', 'A 30-second check-in and one step built around what you want help with.') },
-    { icon: MessagesSquare, when: t('clientLanding.w3When', 'With your therapist'), title: t('clientLanding.w3Title', 'Stay connected between sessions'), body: t('clientLanding.w3Short', 'They send practices and see only what you choose to share.') },
+    { when: t('clientLanding.for1When', 'When it all feels too much'), title: t('clientLanding.for1Title', 'Get through the next two minutes.'), body: t('clientLanding.for1Body', 'We stay with you, one small step at a time. Any hour, day or night.') },
+    { when: t('clientLanding.for2When', "When you haven't felt like yourself"), title: t('clientLanding.for2Title', "Work out what's weighing on you."), body: t('clientLanding.for2Body', 'Then start to change it, with one thing you can do today.') },
+    { when: t('clientLanding.for3When', "When you haven't told anyone"), title: t('clientLanding.for3Title', 'Say it here first.'), body: t('clientLanding.for3Body', 'Write it down or talk it through. You choose who sees it.') },
   ];
-  const steps = [
-    { title: t('clientLanding.hw1Title', 'Tell it what is going on'), body: t('clientLanding.hw1Body', 'Choose what you are dealing with, from a breakup to burnout, or write it in your own words. Everything after this is built around it.') },
-    { title: t('clientLanding.hw4Title', 'Talk it through with Thera'), body: t('clientLanding.hw4BodyCbt', 'Thera is the AI companion that knows what you chose. It helps you work out what to say, what to do next and which CBT, ACT or DBT exercise fits.') },
-    { title: t('clientLanding.hw5Title', 'See what is actually helping'), body: t('clientLanding.hw5Body', 'A 30-second check-in. Over the weeks you see what lifts you and what sets things off, in your own words.') },
-    { title: t('clientLanding.hw6Title', 'Bring your therapist in'), body: t('clientLanding.hw6Body', 'If you have one, invite them. They see what you choose to share, send you practices and start each session where you really are.') },
+  // One person's week, with the kind of thing Theralink says at each point.
+  const week = [
+    { when: t('clientLanding.week1When', 'Tuesday, 2:40 at night'), title: t('clientLanding.week1Title', "You're awake, going over it again."), quote: t('clientLanding.week1Quote', "Write down the thought that keeps coming back. Then the first thing you'll do about it tomorrow.") },
+    { when: t('clientLanding.week2When', 'Wednesday morning'), title: t('clientLanding.week2Title', "The thing you've been putting off gets smaller."), quote: t('clientLanding.week2Quote', 'You only need one line: can we talk about the deadline before lunch?') },
+    { when: t('clientLanding.week3When', 'Friday evening'), title: t('clientLanding.week3Title', 'It comes back. This time you know what to do.'), quote: t('clientLanding.week3Quote', 'Writing it down helped on Tuesday. Shall we start there?') },
+    { when: t('clientLanding.week4When', 'Sunday'), title: t('clientLanding.week4Title', "You can see what's helping you."), quote: t('clientLanding.week4Quote', 'You slept better on the two nights you wrote things down.') },
   ];
   const privacy = [
     t('clientLanding.p1', 'Encrypted. Never used to train AI.'),
@@ -119,18 +121,12 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         {/* Straight after the first screen: what Theralink is, in plain words. */}
         <section aria-labelledby="landing-what" className="pt-16 md:pt-28">
           <Heading id="landing-what">{t('clientLanding.what1', 'What Theralink')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.what2', 'is for.')}</span></Heading>
-          <p className="tl-reveal mt-4 max-w-2xl text-[16.5px] leading-relaxed text-muted-foreground md:text-[18px]">
-            {t('clientLanding.whatLeadSteps', 'Real-life steps that help you feel better, whether it is a breakup, anxiety, stress or whatever you are going through. Use it on your own, or alongside therapy.')}
-          </p>
-          <ul className="mt-8 divide-y divide-border/70 overflow-hidden rounded-[22px] border border-border/70 bg-card md:mt-10 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
-            {whatItIs.map(({ icon: Icon, when, title, body }, i) => (
-              <li key={title} style={{ '--i': i } as CSSProperties} className="tl-reveal flex gap-4 p-5 md:flex-col md:gap-5 md:p-8">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sage-pale text-forest" aria-hidden="true"><Icon className="h-5 w-5" /></span>
-                <div className="min-w-0">
-                  <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-sage">{when}</p>
-                  <h3 className="mt-1 font-display text-[19px] leading-snug text-foreground md:text-[21px]">{title}</h3>
-                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">{body}</p>
-                </div>
+          <ul className="mt-7 border-y border-border md:mt-10 md:grid md:grid-cols-3 md:gap-10 md:border-b-0">
+            {whatItIs.map(({ when, title, body }, i) => (
+              <li key={title} style={{ '--i': i } as CSSProperties} className="tl-reveal border-t border-border py-6 first:border-t-0 md:border-t-0 md:py-9">
+                <p className="text-[15px] font-semibold text-sage">{when}</p>
+                <h3 className="mt-1.5 text-balance font-display text-[25px] leading-[1.2] tracking-tight text-foreground md:text-[28px]">{title}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">{body}</p>
               </li>
             ))}
           </ul>
@@ -159,13 +155,15 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
 
         <section id="how-it-works" aria-labelledby="landing-how" className="scroll-mt-20 pt-16 md:pt-28">
           <Heading id="landing-how">{t('clientLanding.hwTitle1', 'From a hard moment')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.hwTitle2', 'to a better week.')}</span></Heading>
-          <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-muted-foreground md:text-[18px]">{t('clientLanding.hwLead', 'Here is what happens when you use Theralink, step by step.')}</p>
-          <ol className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-4 lg:gap-5">
-            {steps.map((s, i) => (
-              <li key={s.title} style={{ '--i': i } as CSSProperties} className="tl-reveal rounded-[22px] border border-border/70 bg-card p-6 md:p-8 lg:p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-forest font-display text-[18px] text-forest-foreground" aria-hidden="true">{i + 1}</span>
-                <h3 className="mt-5 font-display text-[21px] leading-snug text-foreground">{s.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{s.body}</p>
+          <ol className="mt-9 md:mt-12 lg:grid lg:grid-cols-4 lg:gap-7">
+            {week.map((d, i) => (
+              <li key={d.when} style={{ '--i': i } as CSSProperties} className="tl-reveal relative pb-10 ps-8 last:pb-0 lg:pb-0 lg:ps-0 lg:pt-8">
+                {/* The line joins this day to the next one, so it always stops at Sunday. */}
+                {i < week.length - 1 && <span aria-hidden="true" className="absolute -bottom-2 start-[5px] top-2 w-[1.5px] bg-sage/30 lg:-end-7 lg:bottom-auto lg:start-0 lg:top-[5px] lg:h-[1.5px] lg:w-auto" />}
+                <span aria-hidden="true" className="absolute start-0 top-1.5 h-3 w-3 rounded-full bg-forest lg:top-0" />
+                <p className="text-[15px] font-semibold text-sage">{d.when}</p>
+                <h3 className="mt-1 text-balance font-display text-[23px] leading-[1.22] tracking-tight text-foreground">{d.title}</h3>
+                <p className="mt-3 rounded-[18px] bg-sage-pale px-[18px] py-4 text-[16px] leading-relaxed text-forest dark:text-foreground md:max-w-xl"><q>{d.quote}</q></p>
               </li>
             ))}
           </ol>
