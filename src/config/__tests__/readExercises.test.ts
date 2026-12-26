@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { HUMAN_HELP_FIRST } from '../humanHelpFirst';
 import { readExtras } from '../readExercises';
 import { LIBRARY_LIST, PHRASE_LIST, TOPIC_LIST } from '../libraryLists';
 import tools from '@/i18n/locales/en/tools.json';
@@ -31,7 +32,7 @@ describe('read extras', () => {
   it('gives reads with their own list their own exercises', () => {
     expect(readExtras('codependency', 'relationships').exercises).toEqual(['boundary-builder', 'pleasing-own-wants']);
     expect(readExtras('memory-worries', 'life-transitions').exercises[0]).toBe('later-memory-worry');
-    for (const id of ['intergenerational-trauma', 'codependency', 'adult-sibling-conflict', 'empty-nest', 'tourettes-and-tics', 'dyscalculia-dysgraphia', 'memory-worries', 'impulsivity', 'neurological-conditions', 'cancer-and-feelings', 'long-term-tiredness', 'seasonal-low-mood', 'prescription-medicine-dependence', 'intimacy-and-closeness', 'separation-anxiety', 'retirement']) {
+    for (const id of ['intergenerational-trauma', 'codependency', 'adult-sibling-conflict', 'empty-nest', 'tourettes-and-tics', 'dyscalculia-dysgraphia', 'memory-worries', 'impulsivity', 'neurological-conditions', 'cancer-and-feelings', 'long-term-tiredness', 'seasonal-low-mood', 'prescription-medicine-dependence', 'intimacy-and-closeness', 'separation-anxiety', 'retirement', ...HUMAN_HELP_FIRST]) {
       expect(LIBRARY_LIST.some((g) => g.id === id), id).toBe(true);
     }
   });

@@ -137,9 +137,18 @@ describe("Library accessibility", () => {
     const { container } = render(<Library />, { initialEntries: ["/library?guide=how-to-stop-overthinking"] });
     expect(await screen.findByText("Common questions")).toBeInTheDocument();
     expect(screen.getByText("Related reads")).toBeInTheDocument();
-    expect(screen.getByText("Last reviewed")).toBeInTheDocument();
+    expect(screen.getByText("Last updated")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Why do I overthink everything\?/ }));
     expect(await screen.findByText(/trying to feel safe or in control/)).toBeInTheDocument();
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
+
+  it("offers a person, not Thera, on a read about harm", async () => {
+    const { container } = render(<Library />, { initialEntries: ["/library?guide=thoughts-of-harming-others"] });
+    expect(await screen.findByRole("heading", { name: "If someone could be hurt now" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Get urgent human support" })).toHaveAttribute("href", "/get-help");
+    expect(screen.getByRole("link", { name: "Find a therapist" })).toHaveAttribute("href", "/therapists");
+    expect(screen.queryByText("Talk it through with Thera")).not.toBeInTheDocument();
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+  }, 30000);
 });
