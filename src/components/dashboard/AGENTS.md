@@ -1,1 +1,1 @@
-- Home's situation list is `SITUATIONS`/`orderSituations` in RightNowDeck and only links to existing Moments; situation Moments must not contain a breath step (`situationMoments.test.ts` fails if one returns), per the owner's real-life-help standard.
+- Situation lists only link to existing Moments; situation Moments must not contain a breath step (`situationMoments.test.ts` fails if one returns), per the owner's real-life-help standard.

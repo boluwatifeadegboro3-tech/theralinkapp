@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -93,13 +93,11 @@ interface MomentsGridProps {
   showCrisisTile?: boolean;
   /** Even, compact tiles (photo + name) so every Moment fits open on the dashboard. */
   compact?: boolean;
-  /** Phone: one swipeable row of compact tiles (a grid from tablet up). */
-  rail?: boolean;
-  /** A last tile after the Moments, e.g. "Make your own". */
-  trailing?: ReactNode;
+  /** Home: a photo and a name only, two on a phone and four from tablet up. */
+  home?: boolean;
 }
 
-export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile = false, compact = false, rail = false, trailing }: MomentsGridProps = {}) {
+export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile = false, home = false, compact = home }: MomentsGridProps = {}) {
   const { t } = useTranslation('moments');
   const { t: tDashboard } = useTranslation('dashboard');
   const { t: tEmergency } = useTranslation('emergency');
@@ -136,7 +134,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
           <p className="text-xs text-muted-foreground">{t('grid.subtitle')}</p>
         </div>
       )}
-      <div className={compact && rail ? '-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-4 md:gap-3 md:overflow-visible md:px-0' : compact ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 items-stretch' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 items-stretch'}>
+      <div className={home ? 'grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-4 [&>*:nth-child(n+3)]:hidden md:[&>*:nth-child(n+3)]:flex' : compact ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 items-stretch' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 items-stretch'}>
         {showCrisisTile && (
           <button
             type="button"
@@ -164,7 +162,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
               key={m.id}
               to={`${m.to}${m.to.includes('?') ? '&' : '?'}from=moment_${m.id}`}
               onClick={() => { recordUse(m.id); void fireMilestone('first_moment'); }}
-              className={`on-photo tap group relative flex aspect-[4/5] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${rail ? 'w-[150px] shrink-0 snap-start md:w-auto' : ''}`}
+              className={`on-photo tap group relative flex min-w-0 flex-col justify-end overflow-hidden border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${home ? 'aspect-[10/9] rounded-[22px]' : 'aspect-[4/5] rounded-2xl'}`}
             >
               {img ? (
                 <img src={img} alt="" width={400} height={500} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
@@ -174,7 +172,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
               <span className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/20 to-transparent" aria-hidden="true" />
               <span className="relative p-3">
                 <span className="block break-words font-display text-[17px] leading-tight text-background">{t(`grid.${m.labelKey}`)}</span>
-                {!rail && <span className="mt-1 line-clamp-2 block text-[11.5px] leading-snug text-background/85">{t(`grid.desc.${m.id}`, { defaultValue: '' })}</span>}
+                {!home && <span className="mt-1 line-clamp-2 block text-[11.5px] leading-snug text-background/85">{t(`grid.desc.${m.id}`, { defaultValue: '' })}</span>}
               </span>
             </Link>
           );
@@ -218,7 +216,6 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
             </Link>
           );
         })}
-        {!loading && trailing}
       </div>
       {showCrisisTile && <SpiralSessionModal open={crisisOpen} onOpenChange={setCrisisOpen} />}
     </motion.section>

@@ -1,9 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Heart, ChevronRight } from 'lucide-react';
-import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { SplashScreen } from '@/components/SplashScreen';
@@ -11,32 +8,17 @@ import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
-import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
-import { InvitationWaitingLink } from '@/components/dashboard/InvitationWaitingLink';
-import { YesterdayStepCheck } from '@/components/dashboard/YesterdayStepCheck';
-import { WelcomeFirstStepCard } from '@/components/dashboard/WelcomeFirstStepCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { markDashboardPainted } from '@/lib/tourEvents';
 import { useWebMCP } from 'use-webmcp-tool';
 import { runWebMCPTool } from '@/lib/webmcp-telemetry';
-import { riseIn } from '@/lib/motion';
 
 import { DashboardHeader, DesktopTopBar } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 
-import { DashboardHero } from '@/components/dashboard/DashboardHero';
+import { HomeScreen } from '@/components/dashboard/HomeScreen';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
-
-
-
-import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
-import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
-import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
-import { DailyPlanCard } from '@/components/dashboard/DailyPlanCard';
-
-import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
-
 
 // WeeklyRecapCard removed — Progress page is the single source.
 import { useTherapistSuggestions } from '@/hooks/useTherapistSuggestions';
@@ -46,14 +28,6 @@ import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { useSay } from '@/i18n/plain';
 
-/**
- * Staggered entrance so the dashboard's main sections settle into place on
- * load instead of appearing all at once — the page previously had no motion
- * anywhere, which read as static rather than a living product. Respects
- * prefers-reduced-motion (renders with no animation at all for those users).
- * Sourced from the shared riseIn token (lib/motion.ts) rather than hand-tuned
- * duration/easing values, with a per-index stagger offset on top.
- */
 // Pop-ups that are rarely shown load after Home has painted, so they never
 // hold up the first screen.
 const SubscriptionSuccessModal = lazy(() =>
@@ -62,23 +36,6 @@ const SubscriptionSuccessModal = lazy(() =>
 const Day14RecheckModal = lazy(() =>
   import('@/components/dashboard/Day14RecheckModal').then((m) => ({ default: m.Day14RecheckModal })),
 );
-
-function FadeInSection({ index, children }: { index: number; children: React.ReactNode }) {
-  const reduceMotion = useReducedMotion();
-  if (reduceMotion) return <>{children}</>;
-  return (
-    <motion.div
-      initial={riseIn.initial}
-      animate={riseIn.animate}
-      transition={{ ...riseIn.transition, delay: index * 0.07 }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/** Set once the sign-up welcome has been picked up on this page load. */
-let welcomeSeenThisLoad = false;
 
 export default function Dashboard() {
   const say = useSay();
@@ -94,7 +51,6 @@ export default function Dashboard() {
   // shell mount an empty, fixed-width `<aside>` whenever the client has no
   // pending therapist suggestions (the common case).
   const { suggestions: therapistSuggestions, loading: therapistSuggestionsLoading } = useTherapistSuggestions(user?.id);
-  const { hasTherapist, loading: therapistLinkLoading } = useLinkedTherapist();
   const checkIns = dashboardData?.checkIns || [];
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
@@ -134,23 +90,12 @@ export default function Dashboard() {
     navigate(dest, { replace: true });
   }, [user, profile, userRole, authLoading, therapistStatus, therapistStatusLoading, navigate]);
 
-  // First arrival from sign-up: show what was made from their answers. Read
-  // once, before the effect below clears the flag.
-  const [justJoined, setJustJoined] = useState(() => {
-    if (welcomeSeenThisLoad) return true;
-    try { return sessionStorage.getItem('theralink_welcome_confetti') === '1'; } catch { return false; }
-  });
-
   // Arriving straight from sign-up: no confetti (many people sign up on a hard
   // day), but the flags still tell AppTour when home first appeared.
   useEffect(() => {
     let pending = false;
     try { pending = sessionStorage.getItem('theralink_welcome_confetti') === '1'; } catch {}
     if (!pending) return;
-    // Home can mount more than once on arrival (account checks, lazy
-    // loading). Remember the welcome for this page load so a remount after
-    // the flag is cleared still shows it.
-    welcomeSeenThisLoad = true;
     try {
       sessionStorage.removeItem('theralink_welcome_confetti');
       // The tour waits for this moment's confetti to settle, including when
@@ -158,7 +103,6 @@ export default function Dashboard() {
       sessionStorage.setItem('theralink_confetti_fired_at', String(Date.now() + 250));
     } catch {}
   }, []);
-
 
   const handleSignOut = async () => { await signOut(); navigate('/auth'); };
 
@@ -191,7 +135,6 @@ export default function Dashboard() {
   });
 
   // Daily reflection — personalised to what the user is facing right now
-
 
   // Prevent dashboard flash for therapist applicants while their post-auth route
   // resolves. We wait for BOTH profile and role to be known, and we also block
@@ -246,13 +189,11 @@ export default function Dashboard() {
     return <SplashScreen />;
   }
 
-
   return (
     <div className="flex flex-col bg-background min-h-[100dvh]">
       <Suspense fallback={null}>
         <SubscriptionSuccessModal />
       </Suspense>
-
 
       <DashboardHeader
         userRole={userRole}
@@ -268,80 +209,9 @@ export default function Dashboard() {
             <div className="min-w-0">
               <DesktopTopBar nickname={profile?.nickname} userRole={userRole} />
 
-              {/* Photo greeting with the three things anyone carrying something can do right away. */}
               <PageErrorBoundary>
-                <DashboardHero nickname={profile?.nickname || null} />
+                <HomeScreen hasRiskFlag={hasRiskFlag} />
               </PageErrorBoundary>
-              {/* Shows only while a therapist's invitation is waiting for an answer. */}
-              <PageErrorBoundary>
-                <div className="mt-6 empty:hidden"><InvitationWaitingLink /></div>
-              </PageErrorBoundary>
-
-              <div className="mt-6 space-y-4 empty:hidden">
-                {/* Push matters for therapist messages and homework, so it's only asked for then. */}
-                <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-              </div>
-
-              <div className="mt-8 space-y-10 md:mt-10 md:space-y-12">
-                {/* YOUR DAY: the therapist's work first (when connected), then one
-                    check-in prompt until it's done, then today's steps. */}
-                <div className="min-w-0 grid gap-7 md:gap-8">
-                  {justJoined && (
-                    <WelcomeFirstStepCard
-                      nickname={profile?.nickname}
-                      onShowSteps={() => { document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); welcomeSeenThisLoad = false; setJustJoined(false); }}
-                      onDismiss={() => { welcomeSeenThisLoad = false; setJustJoined(false); }}
-                    />
-                  )}
-                  <FadeInSection index={2}>
-                    <div id="todays-steps" data-tour="focus-today" className="scroll-mt-24">
-                      <PageErrorBoundary>
-                        <YourPathTodayCard />
-                      </PageErrorBoundary>
-                    </div>
-                  </FadeInSection>
-                  {/* The daily plan always sits straight under Today's focus once set up. */}
-                  <PageErrorBoundary>
-                    <div className="empty:hidden"><DailyPlanCard /></div>
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <YesterdayStepCheck />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <SavedWorkCard />
-                  </PageErrorBoundary>
-                </div>
-
-                {/* YOUR CARE, then the feelings grid for later moments. */}
-                <FadeInSection index={3}>
-                <div className="min-w-0 flex flex-col gap-6 md:gap-8">
-                  <div className="min-w-0 w-full">
-                    <PageErrorBoundary>
-                      <RightNowDeck />
-                    </PageErrorBoundary>
-                  </div>
-                  {/* The only therapist item on Home: one link. Everything else lives in My therapist. */}
-                  {!therapistLinkLoading && (
-                    <Link
-                      to={hasTherapist ? '/my-therapist' : '/find-support'}
-                      className="flex min-h-[60px] items-center gap-3.5 rounded-2xl border border-card-border bg-card px-5 text-[15px] font-medium text-foreground tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <Heart className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-                      <span className="min-w-0 flex-1">
-                        {hasTherapist
-                          ? tCommon('dashboardPage.myTherapistLink', { ns: 'dashboard', defaultValue: 'My therapist' })
-                          : tCommon('dashboardPage.findTherapistLink', { ns: 'dashboard', defaultValue: 'Find a therapist' })}
-                      </span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
-                </FadeInSection>
-                <Link to="/get-help" className="mx-auto flex min-h-11 w-fit items-center gap-1 text-center text-[13.5px] text-muted-foreground hover:text-foreground">
-                  {tCommon('dashboardPage.dangerLead', { ns: 'dashboard', defaultValue: 'In danger now?' })}{' '}
-                  <span className="font-semibold text-destructive">{tCommon('dashboardPage.dangerLink', { ns: 'dashboard', defaultValue: 'Get help now' })} →</span>
-                </Link>
-              </div>
             </div>
           </PageContainer>
         </DesktopShell>
@@ -349,7 +219,6 @@ export default function Dashboard() {
           <Day14RecheckModal />
         </Suspense>
       </AppScrollContainer>
-
 
       {/* Modals & overlays */}
 

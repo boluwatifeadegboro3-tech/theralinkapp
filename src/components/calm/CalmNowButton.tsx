@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Wind, Droplets, Hand, LifeBuoy, Waves } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { useSay } from '@/i18n/plain';
+import { HomeRowText, homeRowClass } from '@/components/dashboard/HomeRow';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 /**
@@ -21,7 +22,7 @@ const RESETS = [
   { to: '/moments/ground', label: '5-4-3-2-1 grounding', hint: 'Come back to the room', Icon: Hand },
 ];
 
-export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' | 'tile' | 'glass' } = {}) {
+export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' | 'tile' | 'round' | 'row' } = {}) {
   const { user } = useAuth();
   const say = useSay();
   const location = useLocation();
@@ -47,14 +48,19 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
 
   return (
     <>
-      {variant === 'glass' ? (
+      {variant === 'round' ? (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex min-h-[64px] w-full flex-col items-center justify-center gap-1.5 rounded-2xl border border-white/40 bg-white/15 px-2 text-center text-[13px] font-semibold text-white backdrop-blur-sm tactile hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          aria-label={say('Calm now')}
+          className="w-full rounded-2xl py-1 text-center text-[14.5px] font-medium text-foreground tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <Wind className="h-[18px] w-[18px]" aria-hidden="true" />
-          {say('Calm now')}
+          <span className="mx-auto mb-2 flex h-[58px] w-[58px] items-center justify-center rounded-full bg-sage-pale text-forest"><Wind className="h-[22px] w-[22px]" strokeWidth={1.7} aria-hidden="true" /></span>
+          {say('Calm')}
+        </button>
+      ) : variant === 'row' ? (
+        <button type="button" onClick={() => setOpen(true)} className={homeRowClass}>
+          <HomeRowText title={say('Calm now')} hint={say('When it feels like too much')} />
         </button>
       ) : variant === 'tile' ? (
         <button
