@@ -38,3 +38,20 @@ export function shouldStayQuiet(lastCheckInAt: string | null, lastReminderAt: st
   if (sinceCheckIn < 3 * DAY) return false;
   return now.getTime() - new Date(lastReminderAt).getTime() < 7 * DAY;
 }
+
+/** How far back a sent reminder counts as today's, so a catch-up run never repeats it. */
+export const REMINDER_REPEAT_GUARD_MINUTES = 30;
+
+/**
+ * True from a chosen time ("HH:MM") until 20 minutes after it, on five-minute
+ * steps. The timer runs every five minutes and a run can be lost, so the later
+ * runs catch up. Callers must check that nothing went out in the last
+ * REMINDER_REPEAT_GUARD_MINUTES. It never carries on past midnight.
+ */
+export function reminderIsDue(time: string | null | undefined, timezone: string | null | undefined, now = new Date()): boolean {
+  const match = /^(\d{1,2}):(\d{2})/.exec(time ?? "");
+  if (!match) return false;
+  const start = Math.floor((Number(match[1]) * 60 + Number(match[2])) / 5) * 5;
+  const late = localMinuteOfDay(timezone, now) - start;
+  return late >= 0 && late < 20;
+}

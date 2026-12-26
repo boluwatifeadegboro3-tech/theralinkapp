@@ -3,7 +3,8 @@ import "../_shared/admin-only-delivery.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
-import { inReminderWindow, localDateKey } from "../_shared/push.ts";
+import { localDateKey } from "../_shared/push.ts";
+import { REMINDER_REPEAT_GUARD_MINUTES, reminderIsDue } from "../_shared/reminder-timing.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -99,7 +100,7 @@ serve(async (req) => {
     // Loose DB-side filter (a user whose quote already went out in roughly
     // the last day can't be due again) — the real "is it actually their
     // chosen time, in their own timezone, today" check happens per-user
-    // below via inReminderWindow + localDateKey, since this function now
+    // below via reminderIsDue + localDateKey, since this function now
     // runs every 5 minutes rather than once at a fixed UTC hour.
     const cutoff = new Date(now.getTime() - 20 * 3600 * 1000).toISOString();
 
@@ -114,10 +115,8 @@ serve(async (req) => {
     }
 
     const due = (candidates || []).filter((candidate) => {
-      if (!inReminderWindow(candidate.reminder_time, candidate.timezone, now)) return false;
-      // Defence-in-depth against a double-send within the same local day
-      // (e.g. a missed/overlapping cron tick) — the window check above
-      // should already make this a no-op in the normal case.
+      if (!reminderIsDue(candidate.reminder_time, candidate.timezone, now)) return false;
+      // The time stays due for a few runs in case one is lost: one a day.
       if (candidate.last_quote_notification) {
         const sentDay = localDateKey(candidate.timezone, new Date(candidate.last_quote_notification));
         if (sentDay === localDateKey(candidate.timezone, now)) return false;
@@ -139,8 +138,18 @@ serve(async (req) => {
     // Opt-in only: someone who never switched this on in Settings gets nothing.
     const optedIn = new Set((prefRows || []).filter((p) => p.daily_quote_enabled === true).map((p) => p.user_id));
 
-    const users = due.filter((u) => optedIn.has(u.id));
-    console.log(`Found ${users.length} users due a quote this run (${due.length} in window, ${due.length - users.length} not opted in)`);
+    // Also skip anyone whose quote went out but could not be marked as sent.
+    const { data: justSent, error: justSentError } = await supabase
+      .from('notifications')
+      .select('user_id')
+      .in('user_id', due.map((u) => u.id))
+      .eq('kind', 'daily_quote')
+      .gte('created_at', new Date(now.getTime() - REMINDER_REPEAT_GUARD_MINUTES * 60000).toISOString());
+    if (justSentError) throw justSentError;
+    const alreadySent = new Set((justSent || []).map((r) => r.user_id));
+
+    const users = due.filter((u) => optedIn.has(u.id) && !alreadySent.has(u.id));
+    console.log(`Found ${users.length} users due a quote this run (${due.length} in window, ${due.length - users.length} not opted in or already sent)`);
 
     let sentCount = 0;
     const skippedCount = due.length - users.length;

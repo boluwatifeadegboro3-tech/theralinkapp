@@ -240,37 +240,6 @@ export function localDateKey(timezone: string | null | undefined, at = new Date(
   }
 }
 
-/** Parses a 'HH:MM' or 'HH:MM:SS' time-of-day string into minutes since midnight. */
-export function parseHHMM(value: string | null | undefined): number | null {
-  if (!value) return null;
-  const match = /^(\d{1,2}):(\d{2})/.exec(value);
-  if (!match) return null;
-  const hour = Number(match[1]);
-  const minute = Number(match[2]);
-  if (!Number.isFinite(hour) || !Number.isFinite(minute)) return null;
-  return hour * 60 + minute;
-}
-
-/**
- * True when `at` (in `timezone`) falls in the same `windowMinutes`-wide
- * bucket of the day as `reminderTime` — e.g. with a 5-minute window, a
- * 09:03 preference matches any run between 09:00 and 09:04:59. The cron
- * driving these reminder functions runs every `windowMinutes` on the same
- * boundaries, so each bucket is visited exactly once: this is what turns
- * "pick an exact time" into real delivery without needing per-second cron.
- */
-export function inReminderWindow(
-  reminderTime: string | null | undefined,
-  timezone: string | null | undefined,
-  at = new Date(),
-  windowMinutes = 5,
-): boolean {
-  const target = parseHHMM(reminderTime);
-  if (target == null) return false;
-  const nowMinute = localMinuteOfDay(timezone, at);
-  return Math.floor(target / windowMinutes) === Math.floor(nowMinute / windowMinutes);
-}
-
 let sharedSender: Promise<PushSender> | null = null;
 
 /**
