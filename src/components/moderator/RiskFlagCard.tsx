@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Textarea } from '@/components/ui/textarea';
 import type { RiskFlag } from './types';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { dateLanguage } from '@/lib/dateFormat';
 
 interface RiskFlagCardProps {
@@ -27,6 +28,7 @@ export function RiskFlagCard({
   onSetResolvingId,
   onSetResolveNotes,
 }: RiskFlagCardProps) {
+  const say = useSay();
   const { t } = useTranslation('moderator');
 
   return (
@@ -42,10 +44,11 @@ export function RiskFlagCard({
             <p className="text-xs text-muted-foreground">
               {t('flags.userMeta', { id: flag.user_id.slice(0, 8), date: new Date(flag.created_at).toLocaleDateString(dateLanguage()) })}
             </p>
+            {flag.has_therapist && <p className="mt-2 text-sm text-foreground">{say('Their therapist looks after this one.')}</p>}
           </div>
           <div className="flex items-center gap-2">
             <Badge variant="destructive">{t('flags.active')}</Badge>
-            <Dialog open={resolvingFlagId === flag.id} onOpenChange={(open) => !open && onSetResolvingId(null)}>
+            {!flag.has_therapist && <Dialog open={resolvingFlagId === flag.id} onOpenChange={(open) => !open && onSetResolvingId(null)}>
               <DialogTrigger asChild>
                 <Button
                   variant="outline"
@@ -81,7 +84,7 @@ export function RiskFlagCard({
                   </Button>
                 </DialogFooter>
               </DialogContent>
-            </Dialog>
+            </Dialog>}
           </div>
         </div>
       </CardContent>

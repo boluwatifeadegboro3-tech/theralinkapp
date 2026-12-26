@@ -1,7 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { RiskFlagCard } from './RiskFlagCard';
 import type { RiskFlag } from './types';
-import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 
 interface ModeratorFlagsTabProps {
   riskFlags: RiskFlag[];
@@ -22,13 +22,13 @@ export function ModeratorFlagsTab({
   onSetResolvingId,
   onSetResolveNotes,
 }: ModeratorFlagsTabProps) {
-  const { t } = useTranslation('moderator');
+  const say = useSay();
 
   if (riskFlags.length === 0) {
     return (
       <Card>
         <CardContent className="py-8 text-center text-muted-foreground">
-          {t('moderatorFlagsTab.noFlags')}
+          <p>{say('No safety flags in your circles.')}</p>
         </CardContent>
       </Card>
     );
@@ -36,6 +36,7 @@ export function ModeratorFlagsTab({
 
   return (
     <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">{say('Only people in circles you run show here.')}</p>
       {riskFlags.map((flag) => (
         <RiskFlagCard
           key={flag.id}
