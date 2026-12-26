@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "নীরব সময় বন্ধ করুন",
   "What for": "কী কী জানাব",
   "Your check-ups": "আপনার চেক-আপ",
-  "Your other check-ups": "আপনার অন্যান্য চেক-আপ"
+  "Your other check-ups": "আপনার অন্যান্য চেক-আপ",
+  "Change client": "ক্লায়েন্ট বদলান",
+  "New since last session": "গত সেশনের পর নতুন",
+  "Nothing new yet.": "এখনও নতুন কিছু নেই।",
+  "Read the brief": "সারসংক্ষেপ পড়ুন",
+  "Send a practice": "একটি অনুশীলন পাঠান",
+  "Session": "সেশন",
+  "{{name}} has not shared anything yet.": "{{name}} এখনও কিছু শেয়ার করেননি।"
 }

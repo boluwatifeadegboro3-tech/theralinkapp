@@ -5,7 +5,7 @@ import { riseIn } from '@/lib/motion';
 import { rememberWorkspaceClient } from '@/lib/lastWorkspaceClient';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { SessionNotesEditor } from './SessionNotesEditor';
@@ -21,19 +21,20 @@ import { format } from '@/lib/dateFormat';
 import { TreatmentPlanEditor } from './TreatmentPlanEditor';
 import { SessionChargesCard } from './SessionChargesCard';
 import { FlagConcernDialog } from './FlagConcernDialog';
-import { SuggestResourceDialog } from './SuggestResourceDialog';
+import { NewFromClient } from './NewFromClient';
+import { BriefCard } from './BriefCard';
 import { ScheduleVideoModal } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { videoJoinState } from '@/lib/videoJoinWindow';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import type { TherapistView } from './TherapistSidebar';
-import { CheckCircle2, Trash2, Target, Notebook, Video, CalendarPlus, MessageCircle, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Lock, CreditCard, ClipboardList, ChevronDown, Inbox, FileText } from 'lucide-react';
+import { CheckCircle2, Trash2, Video, CalendarPlus, Flag, Download, MoreHorizontal, CreditCard, ChevronDown } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
 import type { Client, Assignment } from './types';
-import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
+import { useBackOverride } from '@/lib/backOverride';
 import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
@@ -110,8 +111,8 @@ export function TherapistWorkspace({
   // Private notes used to live on the Plan; the box stays only for clients where some were already written.
   const [hadObservations, setHadObservations] = useState(false);
   const [saving, setSaving] = useState(false);
-  // Five sections. Older links that ask for "activity" or "messages" land on Next session
-  // (messages open from the Message button instead).
+  // Four sections, plus two pages of their own: the brief (opened from Session) and Payments (from
+  // More options). Older links that ask for "activity" or "messages" land on Session.
   type WorkspaceTab = 'prep' | 'brief' | 'shared' | 'clinical' | 'plan' | 'payments';
   const toTab = (tab: NonNullable<TherapistWorkspaceProps['initialTab']>): WorkspaceTab => (tab === 'activity' || tab === 'messages' ? 'prep' : tab);
   const urlTab = searchParams.get('view') === 'workspace' ? searchParams.get('wtab') : null;
@@ -127,9 +128,11 @@ export function TherapistWorkspace({
     // to be a stable setter and must not re-trigger this on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialTab]);
+  const ownPage = activeTab === 'brief' || activeTab === 'payments';
+  // Back from the brief or Payments returns to this person, not out of them.
+  useBackOverride(ownPage ? () => setActiveTab('prep') : null);
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const [flagConcernOpen, setFlagConcernOpen] = useState(false);
-  const [suggestOpen, setSuggestOpen] = useState(false);
   const [flagConcernDraft, setFlagConcernDraft] = useState('');
   const [exportingSummary, setExportingSummary] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -298,153 +301,121 @@ export function TherapistWorkspace({
 
   const personName = selectedClient?.profile.nickname || t('workspace.thisPerson', 'this person');
   const tabs = [
-    { id: 'prep', label: t('workspace.tabs.nextSession', 'Next session'), short: t('workspace.tabs.nextShort', 'Next'), icon: ClipboardList },
-    { id: 'brief', label: t('workspace.tabs.brief', 'Before the session'), short: t('workspace.tabs.briefShort', 'Brief'), icon: FileText },
-    { id: 'shared', label: t('workspace.tabs.sharedShort', 'Shared'), short: t('workspace.tabs.sharedShort', 'Shared'), icon: Inbox },
-    { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes'), short: t('workspace.tabs.notesShort', 'Notes'), icon: Notebook },
-    { id: 'plan', label: t('workspace.tabs.planShort', 'Plan'), short: t('workspace.tabs.planShort', 'Plan'), icon: Target },
-    { id: 'payments', label: t('workspace.tabs.payments', 'Payments'), short: t('workspace.tabs.payShort', 'Pay'), icon: CreditCard },
-  ];
+    { id: 'prep', label: say('Session') },
+    { id: 'shared', label: t('workspace.tabs.sharedShort', 'Shared') },
+    { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes') },
+    { id: 'plan', label: t('workspace.tabs.planShort', 'Plan') },
+  ] as const;
+  const moveTab = (e: React.KeyboardEvent) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = tabs[(tabs.findIndex((tab) => tab.id === activeTab) + step + tabs.length) % tabs.length];
+    setActiveTab(next.id);
+    document.getElementById(`client-tab-${next.id}`)?.focus();
+  };
+  // The latest session that has already started: what counts as new is measured from it.
+  const lastSessionAt = sessions
+    .filter((s) => s.status !== 'cancelled' && new Date(s.scheduled_for).getTime() < now.getTime())
+    .map((s) => s.scheduled_for).sort().pop() ?? null;
+  // A brief prepared earlier in this visit is kept on the client (see handleGenerateSessionPrep).
+  const savedBrief = (prepClientId === selectedClientId && sessionPrep)
+    || (selectedClient as { settings?: { lastPrepSummary?: { content?: string } } } | undefined)?.settings?.lastPrepSummary?.content || null;
   const nextSession = sessions
     .filter((s) => s.status === 'scheduled' && new Date(s.scheduled_for).getTime() > now.getTime() - 2 * 3600_000)
     .sort((a, b) => a.scheduled_for.localeCompare(b.scheduled_for))[0] ?? null;
   const clientAssignments = allAssignments.filter((a) => a.client_id === selectedClientId);
   const nextSessionWhen = nextSession ? format(new Date(nextSession.scheduled_for), "EEEE d MMM, HH:mm") : null;
-  const glass = 'relative flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 text-center text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60';
-  const sectionHeading = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
   const foldSummary = 'flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden';
 
 
   return (
-    <div className="space-y-6 min-w-0">
-      {/* Where you are: one person's page inside Clients. */}
-      <nav aria-label={t('workspace.breadcrumbAria', 'Breadcrumb')} className="hidden text-[13.5px] text-muted-foreground md:block">
-        <button type="button" onClick={() => onNavigate?.('clients')} className="hover:text-foreground hover:underline">{t('therapistSidebar.items.clients', 'Clients')}</button>
-        <span aria-hidden="true" className="mx-1.5 opacity-60">/</span>
-        <span aria-current="page" className="font-semibold text-foreground">{selectedClient?.profile.nickname || personName}</span>
-      </nav>
-      {/* Photo header: the person, private to you, and the three things a therapist does most. */}
-      <section aria-labelledby="workspace-client-name" className="relative isolate -mx-5 overflow-hidden text-white md:mx-0 md:rounded-[28px]">
-        <img src={workspacePhoto} alt="" width={1600} height={1000} className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2)_35%,rgba(10,30,22,.9))]" />
-        <div className="flex min-h-[290px] flex-col px-5 pb-4 pt-4 md:min-h-[300px] md:px-7 md:pb-6">
-          <div className="flex items-center justify-between gap-2">
-            <SmartBackButton fallback="/therapist" className="text-white hover:bg-white/15 hover:text-white" />
-            <p className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/15 px-3 py-1.5 text-[12.5px] font-semibold backdrop-blur-sm">
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />{t('workspace.privateLine', 'Private to you')}{saving && <span> · {t('workspace.saving')}</span>}
-            </p>
-            <div className="flex items-center gap-2">
-              {activeClients.length > 1 && (
-                <Select value={selectedClientId} onValueChange={handleClientChange}>
-                  <SelectTrigger className="h-9 w-auto min-w-[7rem] max-w-[11rem] gap-1.5 rounded-full border-0 bg-white px-3 text-[13px] font-semibold text-forest" aria-label={t('clients.selectClient')}>
-                    <SelectValue placeholder={t('clients.selectClient')} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {activeClients.map((c) => (
-                      <SelectItem key={c.client_user_id} value={c.client_user_id}>
-                        {c.profile.nickname || say('Client')}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button type="button" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-white/15 backdrop-blur-sm hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label={t('workspace.showMoreOptionsAriaLabel', 'More options')}>
-                    <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem onSelect={() => setSuggestOpen(true)} disabled={!selectedClientId}>
-                    <Lightbulb className="mr-2 h-3.5 w-3.5" /> {t('workspace.suggestResource', 'Suggest a resource')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onSelect={handleExportSummary} disabled={!selectedClientId || exportingSummary}>
-                    <Download className="mr-2 h-3.5 w-3.5" /> {exportingSummary ? t('workspace.exporting') : t('workspace.exportSummary')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem className="text-destructive focus:text-destructive" disabled={!selectedClientId} onSelect={() => { setFlagConcernDraft(''); setFlagConcernOpen(true); }}>
-                    <Flag className="mr-2 h-3.5 w-3.5" /> {t('workspace.flagConcern')}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-          </div>
-          <div className="mt-auto">
-            <div className="flex items-center gap-3">
-              <span className="flex h-12 w-12 md:h-[54px] md:w-[54px] shrink-0 items-center justify-center rounded-full border-2 border-white/60 bg-sage font-display text-[22px]" aria-hidden="true">{(selectedClient?.profile.nickname || say('Client')).charAt(0).toUpperCase()}</span>
-              <div className="min-w-0">
-                <h2 id="workspace-client-name" className="truncate font-display text-[30px] leading-[1.08] tracking-tight md:text-[38px]">{selectedClient?.profile.nickname || say('Client')}</h2>
-                {selectedClient && (
-                  <p className="mt-0.5 truncate text-[13.5px] text-white/90 md:text-[14px]">
-                    {selectedClient.connected_at && <>{t('workspace.sinceLine', { month: format(new Date(selectedClient.connected_at), 'MMM yyyy'), defaultValue: 'Since {{month}}' })}{' · '}</>}
-                    {nextSessionWhen
-                      ? t('workspace.nextSessionLine', { when: nextSessionWhen, defaultValue: 'Next session {{when}}' })
-                      : t('workspace.noSessionLine', 'No session booked')}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="mt-4 grid max-w-xl grid-cols-3 gap-2">
-              {joinableSession ? (
-                <button type="button" onClick={() => navigate(`/session/${joinableSession.id}`)} className={`${glass} bg-white text-forest hover:bg-white/90`}>
-                  <Video className="h-[18px] w-[18px]" aria-hidden="true" />{t('workspace.joinNow', 'Join video')}
-                </button>
-              ) : (
-                <button type="button" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId} className={`${glass} bg-white text-forest hover:bg-white/90`}>
-                  <CalendarPlus className="h-[18px] w-[18px]" aria-hidden="true" />{t('workspace.book', 'Book')}
-                </button>
-              )}
-              <button type="button" onClick={() => selectedClientId && onAssign?.(selectedClientId)} disabled={!selectedClientId || !onAssign} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
-                <ClipboardPlus className="h-[18px] w-[18px]" aria-hidden="true" />{t('workspace.share', 'Share')}
-              </button>
-              <button type="button" onClick={() => selectedTCId && onMessage?.({ therapistClientId: selectedTCId, name: selectedClient?.profile.nickname || personName })} disabled={!selectedTCId || !onMessage} className={`${glass} border border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>
-                <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />{t('workspace.message', 'Message')}
-              </button>
-            </div>
-            {joinableSession && (
-              <button type="button" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId} className="mt-2 text-[13px] font-semibold text-white/90 underline-offset-4 hover:underline">
-                {t('workspace.bookAnother', 'Book another session')}
-              </button>
+    <div className="mx-auto min-w-0 max-w-3xl space-y-7">
+      <header>
+        <div className="flex min-h-11 items-center justify-between gap-2">
+          <SmartBackButton fallback="/therapist" label="" ariaLabel={t('common:actions.back')} size="icon" className="-ml-2 h-11 w-11 rounded-full" />
+          <div className="flex items-center gap-1">
+            {saving && <span className="text-[13px] text-muted-foreground">{t('workspace.saving')}</span>}
+            {activeClients.length > 1 && (
+              <Select value={selectedClientId} onValueChange={handleClientChange}>
+                <SelectTrigger className="h-11 w-auto gap-1.5 rounded-full border-0 bg-transparent px-3 text-[14px] text-muted-foreground" aria-label={t('clients.selectClient')}>
+                  {say('Change client')}
+                </SelectTrigger>
+                <SelectContent>
+                  {activeClients.map((c) => (
+                    <SelectItem key={c.client_user_id} value={c.client_user_id}>
+                      {c.profile.nickname || say('Client')}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             )}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button type="button" className="flex h-11 w-11 items-center justify-center rounded-full text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={t('workspace.showMoreOptionsAriaLabel', 'More options')}>
+                  <MoreHorizontal className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onSelect={() => setScheduleOpen(true)} disabled={!selectedTCId}>
+                  <CalendarPlus className="mr-2 h-4 w-4" /> {nextSession ? t('workspace.bookAnother', 'Book another session') : t('workspace.book', 'Book')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => setActiveTab('payments')} disabled={!selectedClientId}>
+                  <CreditCard className="mr-2 h-4 w-4" /> {t('workspace.tabs.payments', 'Payments')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={handleExportSummary} disabled={!selectedClientId || exportingSummary}>
+                  <Download className="mr-2 h-4 w-4" /> {exportingSummary ? t('workspace.exporting') : t('workspace.exportSummary')}
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-destructive focus:text-destructive" disabled={!selectedClientId} onSelect={() => { setFlagConcernDraft(''); setFlagConcernOpen(true); }}>
+                  <Flag className="mr-2 h-4 w-4" /> {t('workspace.flagConcern')}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
-      </section>
+        <div className="mt-3 flex items-center gap-4">
+          <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-sage-pale font-display text-[24px] text-forest dark:text-foreground" aria-hidden="true">{(selectedClient?.profile.nickname || say('Client')).charAt(0).toUpperCase()}</span>
+          <div className="min-w-0">
+            <h1 className="truncate font-display text-[30px] font-normal leading-tight text-foreground">{selectedClient?.profile.nickname || say('Client')}</h1>
+            <p className="mt-0.5 text-[15px] text-muted-foreground">
+              {nextSessionWhen
+                ? t('workspace.nextSessionLine', { when: nextSessionWhen, defaultValue: 'Next session {{when}}' })
+                : t('workspace.noSessionLine', 'No session booked')}
+              {!nextSession && selectedTCId && (
+                <button type="button" onClick={() => setScheduleOpen(true)} className="ml-1 inline-flex min-h-6 items-center px-2 font-semibold text-forest underline-offset-4 hover:underline">{t('workspace.book', 'Book')}</button>
+              )}
+            </p>
+          </div>
+        </div>
+      </header>
 
-      {selectedClientId && (
-        <SuggestResourceDialog
-          open={suggestOpen}
-          onOpenChange={setSuggestOpen}
-          clientId={selectedClientId}
-          clientName={selectedClient?.profile.nickname || 'Client'}
-        />
+      {!ownPage && (
+        <div role="tablist" aria-label={t('workspace.sectionsAria', 'Workspace sections')} className="flex gap-6 border-b border-border" onKeyDown={moveTab}>
+          {tabs.map((tab) => {
+            const on = activeTab === tab.id;
+            const fresh = tab.id === 'shared' && newShared > 0 && !on;
+            return (
+              <button
+                key={tab.id}
+                id={`client-tab-${tab.id}`}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-controls="client-panel"
+                tabIndex={on ? 0 : -1}
+                aria-label={fresh ? `${tab.label}, ${t('workspace.newCount', { count: newShared, defaultValue: '{{count}} new' })}` : undefined}
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative -mb-px flex min-h-12 items-center gap-1.5 whitespace-nowrap border-b-2 text-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  on ? 'border-forest font-semibold text-forest dark:text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {tab.label}
+                {fresh && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-secondary" />}
+              </button>
+            );
+          })}
+        </div>
       )}
-
-      <div role="tablist" aria-label={t('workspace.sectionsAria', 'Workspace sections')} className="grid grid-cols-6 gap-1 rounded-full bg-muted p-1">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tab.id}
-            aria-label={tab.id === 'shared' && newShared > 0 && activeTab !== 'shared' ? `${tab.label}, ${t('workspace.newCount', { count: newShared, defaultValue: '{{count}} new' })}` : tab.label}
-            onClick={() => setActiveTab(tab.id as typeof activeTab)}
-            className={`relative flex h-10 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1 text-[13px] md:text-[13.5px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              activeTab === tab.id ? 'bg-card text-forest shadow-sm' : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
-            }`}
-          >
-            <tab.icon className="hidden h-4 w-4 shrink-0 lg:block" aria-hidden="true" />
-            <span aria-hidden="true" className="md:hidden">{tab.short}</span>
-            <span aria-hidden="true" className="hidden md:inline">{tab.label}</span>
-            {tab.id === 'shared' && newShared > 0 && activeTab !== 'shared' && (
-              <>
-                <span aria-hidden="true" className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-secondary md:hidden" />
-                <span aria-hidden="true" className="hidden md:inline md:rounded-full md:bg-sage-pale md:px-1.5 md:py-0.5 md:text-[11px] md:font-semibold md:text-forest">
-                  {t('workspace.newCount', { count: newShared, defaultValue: '{{count}} new' })}
-                </span>
-              </>
-            )}
-          </button>
-        ))}
-      </div>
 
       {/* Tab content swap. Kept as the same conditional blocks each tab already
           used (not switched to a mount-preserving pattern — see TherapistWorkspace
@@ -452,41 +423,54 @@ export function TherapistWorkspace({
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTab}
+          {...(ownPage ? {} : { id: 'client-panel', role: 'tabpanel', 'aria-labelledby': `client-tab-${activeTab}` })}
           initial={reduceMotion ? false : riseIn.initial}
           animate={riseIn.animate}
           exit={reduceMotion ? undefined : riseIn.exit}
           transition={reduceMotion ? { duration: 0 } : riseIn.transition}
-          className={activeTab === 'prep' || activeTab === 'brief' || activeTab === 'shared' || activeTab === 'clinical' ? 'space-y-10 pt-2' : 'space-y-10 pt-2 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0'}
+          className={activeTab === 'plan' ? 'space-y-10 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0' : 'space-y-10'}
         >
-      {/* Next session: topics to talk about on one side, what you shared on the other. */}
+      {/* Session: join or prepare, what is new, then the two things a therapist does most. */}
       {activeTab === 'prep' && selectedClientId && (
-        <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-8">
-          <div className="min-w-0 space-y-10">
+        <div className="space-y-8">
+          {joinableSession && (
+            <Button className="h-14 w-full rounded-full text-[16px]" onClick={() => navigate(`/session/${joinableSession.id}`)}>
+              <Video className="mr-2 h-5 w-5" aria-hidden="true" />{t('workspace.joinNow', 'Join video')}
+            </Button>
+          )}
+          <BriefCard brief={savedBrief} onOpen={() => { onPrepClientSelect(selectedClientId); setActiveTab('brief'); }} />
+          {!selectedClient?.is_external && (
+            <NewFromClient key={`new-${selectedClientId}`} clientId={selectedClientId} clientName={personName} since={lastSessionAt} onOpenShared={() => setActiveTab('shared')} />
+          )}
+          <div className="grid grid-cols-2 gap-3">
+            <Button variant="outline" className="h-auto min-h-[52px] whitespace-normal rounded-full" onClick={() => selectedTCId && onMessage?.({ therapistClientId: selectedTCId, name: personName })} disabled={!selectedTCId || !onMessage}>{t('workspace.message', 'Message')}</Button>
+            <Button variant="outline" className="h-auto min-h-[52px] whitespace-normal rounded-full" onClick={() => onAssign?.(selectedClientId)} disabled={!onAssign}>{say('Send a practice')}</Button>
+          </div>
+          <div className="space-y-3">
             {selectedTCId && (
               <SessionAgenda key={`agenda-${selectedTCId}`} connectionId={selectedTCId} viewer="therapist" otherName={selectedClient?.profile.nickname || undefined} />
             )}
+            <details className="group rounded-2xl border border-border bg-card">
+              <summary className="flex min-h-[56px] cursor-pointer list-none items-center gap-3 px-4 text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0 flex-1">{t('workspace.sections.youShared', 'You shared')}</span>
+                {clientAssignments.length > 0 && <span className="min-w-5 rounded-full bg-muted px-1.5 text-center text-[11px] leading-5 text-muted-foreground">{clientAssignments.length}</span>}
+                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <div className="px-3 pb-3"><BetweenSessionActivity assignments={clientAssignments} compact /></div>
+            </details>
           </div>
-          <section className="min-w-0 space-y-2.5" aria-labelledby="practices-sent-title">
-            <div className="flex items-baseline justify-between gap-3 px-1">
-              <h2 id="practices-sent-title" className="font-display text-[23px] leading-tight text-foreground">{t('workspace.sections.youShared', 'You shared')}</h2>
-              {onAssign && (
-                <button type="button" onClick={() => onAssign(selectedClientId)} className="text-[13.5px] font-semibold text-forest hover:underline">+ {t('workspace.shareSomething', 'Share something')}</button>
-              )}
-            </div>
-            <BetweenSessionActivity assignments={clientAssignments} compact />
-          </section>
         </div>
       )}
 
       {/* Before the session: Thera's hand-over, on its own. */}
       {activeTab === 'brief' && selectedClientId && (
-        <div className="mx-auto max-w-3xl">
+        <div>
           <SessionPrepTab
             activeClients={selectedClient ? [selectedClient] : []}
             selectedClientId={selectedClientId}
             onClientSelect={onPrepClientSelect}
             onGenerate={() => onGenerateSessionPrep(selectedClientId)}
-            sessionPrep={prepClientId === selectedClientId ? sessionPrep : null}
+            sessionPrep={savedBrief}
             isLoading={prepClientId === selectedClientId ? prepLoading : false}
             generatedAt={prepClientId === selectedClientId ? prepGeneratedAt : null}
           />
@@ -601,10 +585,7 @@ export function TherapistWorkspace({
 
       {/* Payments for this person */}
       {activeTab === 'payments' && user && selectedClientId && (
-        <section className="space-y-3">
-          <h4 className={sectionHeading}>{t('workspace.sections.paymentsFrom', { name: personName, defaultValue: 'Payments from {{name}}' })}</h4>
-          <SessionChargesCard key={selectedClientId} therapistId={user.id} clientId={selectedClientId} />
-        </section>
+        <SessionChargesCard key={selectedClientId} therapistId={user.id} clientId={selectedClientId} />
       )}
 
 

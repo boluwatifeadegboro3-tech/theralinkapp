@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "నిశ్శబ్ద వేళలను ఆపివేయండి",
   "What for": "దేని కోసం",
   "Your check-ups": "మీ చెకప్‌లు",
-  "Your other check-ups": "మీ ఇతర చెకప్‌లు"
+  "Your other check-ups": "మీ ఇతర చెకప్‌లు",
+  "Change client": "క్లయింట్‌ను మార్చండి",
+  "New since last session": "గత సెషన్ తర్వాత కొత్తవి",
+  "Nothing new yet.": "ఇంకా కొత్తవి ఏమీ లేవు.",
+  "Read the brief": "సారాంశం చదవండి",
+  "Send a practice": "ఒక సాధన పంపండి",
+  "Session": "సెషన్",
+  "{{name}} has not shared anything yet.": "{{name}} ఇంకా ఏమీ పంచుకోలేదు."
 }

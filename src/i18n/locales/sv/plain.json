@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Stäng av tysta timmar",
   "What for": "Vad det gäller",
   "Your check-ups": "Dina avstämningar",
-  "Your other check-ups": "Dina andra avstämningar"
+  "Your other check-ups": "Dina andra avstämningar",
+  "Change client": "Byt klient",
+  "New since last session": "Nytt sedan förra sessionen",
+  "Nothing new yet.": "Inget nytt än.",
+  "Read the brief": "Läs sammanfattningen",
+  "Send a practice": "Skicka en övning",
+  "Session": "Session",
+  "{{name}} has not shared anything yet.": "{{name}} har inte delat något än."
 }

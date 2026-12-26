@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "خاموش کردن ساعت‌های سکوت",
   "What for": "برای چه چیزهایی",
   "Your check-ups": "بررسی‌های شما",
-  "Your other check-ups": "بررسی‌های دیگر شما"
+  "Your other check-ups": "بررسی‌های دیگر شما",
+  "Change client": "تغییر مراجع",
+  "New since last session": "تازه‌ها از جلسهٔ پیش",
+  "Nothing new yet.": "هنوز چیز تازه‌ای نیست.",
+  "Read the brief": "خواندن خلاصه",
+  "Send a practice": "فرستادن تمرین",
+  "Session": "جلسه",
+  "{{name}} has not shared anything yet.": "{{name}} هنوز چیزی به اشتراک نگذاشته است."
 }

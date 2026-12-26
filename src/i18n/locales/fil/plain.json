@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "I-off ang mga oras ng katahimikan",
   "What for": "Para saan",
   "Your check-ups": "Mga check-up mo",
-  "Your other check-ups": "Iba mo pang check-up"
+  "Your other check-ups": "Iba mo pang check-up",
+  "Change client": "Palitan ang kliyente",
+  "New since last session": "Bago mula noong huling sesyon",
+  "Nothing new yet.": "Wala pang bago.",
+  "Read the brief": "Basahin ang buod",
+  "Send a practice": "Magpadala ng ehersisyo",
+  "Session": "Sesyon",
+  "{{name}} has not shared anything yet.": "Wala pang ibinabahagi si {{name}}."
 }

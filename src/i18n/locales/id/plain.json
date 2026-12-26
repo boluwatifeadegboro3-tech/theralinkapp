@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Matikan jam tenang",
   "What for": "Untuk apa",
   "Your check-ups": "Pemeriksaanmu",
-  "Your other check-ups": "Pemeriksaanmu yang lain"
+  "Your other check-ups": "Pemeriksaanmu yang lain",
+  "Change client": "Ganti klien",
+  "New since last session": "Baru sejak sesi terakhir",
+  "Nothing new yet.": "Belum ada yang baru.",
+  "Read the brief": "Baca ringkasan",
+  "Send a practice": "Kirim latihan",
+  "Session": "Sesi",
+  "{{name}} has not shared anything yet.": "{{name}} belum membagikan apa pun."
 }

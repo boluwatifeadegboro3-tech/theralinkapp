@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Вимкнути тихі години",
   "What for": "Про що сповіщати",
   "Your check-ups": "Ваші перевірки",
-  "Your other check-ups": "Інші ваші перевірки"
+  "Your other check-ups": "Інші ваші перевірки",
+  "Change client": "Змінити клієнта",
+  "New since last session": "Нове з минулої сесії",
+  "Nothing new yet.": "Поки нічого нового.",
+  "Read the brief": "Прочитати огляд",
+  "Send a practice": "Надіслати вправу",
+  "Session": "Сесія",
+  "{{name}} has not shared anything yet.": "{{name}}: ще нічим не поділилися."
 }

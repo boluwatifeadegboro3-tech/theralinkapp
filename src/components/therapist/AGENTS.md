@@ -17,3 +17,4 @@
 
 - The example client is a real `external_clients` row flagged `is_demo` (made only by `add_example_client`, no email address stored, removed by `dismiss_demo_client`); every client count and capacity check excludes `is_demo`, so it never uses a plan place or sends an email.
 - A `client_message` notification opens `/therapist?chat=<relationship id>`; `/therapist/client/:id` takes a client's user id, never a relationship id.
+- One client's page (`TherapistWorkspace`) has four sections: Session, Shared, Notes, Plan. The brief (`wtab=brief`, opened from the green card on Session) and Payments (`wtab=payments`, under More options) are pages of their own that Back steps out of, so the first screen stays short. Payments never show or ask for clinical codes.

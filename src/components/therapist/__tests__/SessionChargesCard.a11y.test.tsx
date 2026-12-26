@@ -14,7 +14,8 @@ vi.mock("@/integrations/supabase/client", () => ({
               limit: () =>
                 Promise.resolve({
                   data: [
-                    { id: "ch1", session_date: new Date().toISOString(), amount: 120, currency: "usd", cpt_code: "90834", diagnosis_code: null, paid_status: "paid" },
+                    { id: "ch1", session_date: new Date().toISOString(), amount: 120, currency: "usd", paid_status: "paid", paid_via: "card" },
+                    { id: "ch2", session_date: "2026-12-01", amount: 50, currency: "gbp", paid_status: "unpaid", paid_via: null },
                   ],
                   error: null,
                 }),
@@ -40,7 +41,11 @@ describe("SessionChargesCard accessibility", () => {
   });
   it("has no axe violations with a logged charge and the log-charge dialog open", async () => {
     const { container } = render(<SessionChargesCard therapistId="t1" clientId="c1" />);
-    await waitFor(() => expect(screen.getByText(/90834/)).toBeInTheDocument());
+    expect(await screen.findByText(/1 December 2026/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /refund/i })).toBeInTheDocument();
+    // A card payment is a fact, never a switch.
+    expect(screen.queryByRole("button", { name: /card/i })).toBeNull();
+    expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(screen.getByRole("button", { name: /log a charge/i }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
 

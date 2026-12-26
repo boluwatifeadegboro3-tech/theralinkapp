@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "כיבוי שעות השקט",
   "What for": "על מה",
   "Your check-ups": "הבדיקות שלך",
-  "Your other check-ups": "הבדיקות האחרות שלך"
+  "Your other check-ups": "הבדיקות האחרות שלך",
+  "Change client": "החלפת מטופל",
+  "New since last session": "חדש מאז הפגישה הקודמת",
+  "Nothing new yet.": "אין עדיין חדש.",
+  "Read the brief": "לקריאת התקציר",
+  "Send a practice": "שליחת תרגול",
+  "Session": "פגישה",
+  "{{name}} has not shared anything yet.": "{{name}}: עדיין לא שותף דבר."
 }

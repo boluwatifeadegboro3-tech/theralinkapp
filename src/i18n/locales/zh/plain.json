@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "关闭安静时段",
   "What for": "提醒内容",
   "Your check-ups": "您的自测",
-  "Your other check-ups": "您的其他自测"
+  "Your other check-ups": "您的其他自测",
+  "Change client": "更换来访者",
+  "New since last session": "上次咨询后的新内容",
+  "Nothing new yet.": "暂无新内容。",
+  "Read the brief": "阅读简报",
+  "Send a practice": "发送练习",
+  "Session": "咨询",
+  "{{name}} has not shared anything yet.": "{{name}} 还没有分享任何内容。"
 }

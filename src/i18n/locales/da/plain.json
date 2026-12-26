@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Slå stille timer fra",
   "What for": "Hvad det gælder",
   "Your check-ups": "Dine tjek",
-  "Your other check-ups": "Dine andre tjek"
+  "Your other check-ups": "Dine andre tjek",
+  "Change client": "Skift klient",
+  "New since last session": "Nyt siden sidste session",
+  "Nothing new yet.": "Intet nyt endnu.",
+  "Read the brief": "Læs oplægget",
+  "Send a practice": "Send en øvelse",
+  "Session": "Session",
+  "{{name}} has not shared anything yet.": "{{name}} har ikke delt noget endnu."
 }

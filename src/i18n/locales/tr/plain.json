@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Sessiz saatleri kapat",
   "What for": "Ne için",
   "Your check-ups": "Değerlendirmelerin",
-  "Your other check-ups": "Diğer değerlendirmelerin"
+  "Your other check-ups": "Diğer değerlendirmelerin",
+  "Change client": "Danışanı değiştir",
+  "New since last session": "Son seanstan beri yeni",
+  "Nothing new yet.": "Henüz yeni bir şey yok.",
+  "Read the brief": "Özeti oku",
+  "Send a practice": "Bir uygulama gönder",
+  "Session": "Seans",
+  "{{name}} has not shared anything yet.": "{{name}} henüz bir şey paylaşmadı."
 }

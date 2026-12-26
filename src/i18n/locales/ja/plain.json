@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "おやすみ時間をオフにする",
   "What for": "お知らせの内容",
   "Your check-ups": "あなたのチェック",
-  "Your other check-ups": "ほかのチェック"
+  "Your other check-ups": "ほかのチェック",
+  "Change client": "クライアントを変更",
+  "New since last session": "前回のセッション以降の新着",
+  "Nothing new yet.": "まだ新着はありません。",
+  "Read the brief": "まとめを読む",
+  "Send a practice": "練習を送る",
+  "Session": "セッション",
+  "{{name}} has not shared anything yet.": "{{name}}さんからの共有はまだありません。"
 }

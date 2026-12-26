@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Kashe sa'o'in shiru",
   "What for": "Don me",
   "Your check-ups": "Gwaje-gwajenka",
-  "Your other check-ups": "Sauran gwaje-gwajenka"
+  "Your other check-ups": "Sauran gwaje-gwajenka",
+  "Change client": "Canja abokin hulɗa",
+  "New since last session": "Sabo tun zaman ƙarshe",
+  "Nothing new yet.": "Babu wani sabon abu tukuna.",
+  "Read the brief": "Karanta taƙaitawa",
+  "Send a practice": "Aika atisaye",
+  "Session": "Zama",
+  "{{name}} has not shared anything yet.": "{{name}} bai raba komai ba tukuna."
 }

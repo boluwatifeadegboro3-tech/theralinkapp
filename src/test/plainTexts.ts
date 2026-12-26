@@ -56,7 +56,6 @@ const CONTENT: Record<string, Fields> = {
   'src/components/tracks/MilestoneModal.tsx': { fields: ['title', 'subtitle'] },
   'src/components/therapist/TreatmentPlanEditor.tsx': { fields: ['label', 'placeholder'] },
   'src/components/therapist/BillingDetailsCard.tsx': { fields: ['label', 'hint'] },
-  'src/components/therapist/WorkspaceEmptyState.tsx': { fields: ['title', 'text'] },
   'src/components/therapist/ImportClientsDialog.tsx': { fields: ['label'] },
   'src/components/therapist/dashboard/SetupChecklist.tsx': { fields: ['label', 'action'] },
   'src/components/tools/focus/FocusBlockScheduler.tsx': { fields: ['label'] },

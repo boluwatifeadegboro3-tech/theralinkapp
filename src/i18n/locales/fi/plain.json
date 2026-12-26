@@ -5938,5 +5938,12 @@
   "Turn off quiet hours": "Poista hiljaiset tunnit käytöstä",
   "What for": "Mistä ilmoitamme",
   "Your check-ups": "Kartoituksesi",
-  "Your other check-ups": "Muut kartoituksesi"
+  "Your other check-ups": "Muut kartoituksesi",
+  "Change client": "Vaihda asiakasta",
+  "New since last session": "Uutta viime tapaamisen jälkeen",
+  "Nothing new yet.": "Ei vielä mitään uutta.",
+  "Read the brief": "Lue yhteenveto",
+  "Send a practice": "Lähetä harjoitus",
+  "Session": "Tapaaminen",
+  "{{name}} has not shared anything yet.": "{{name}} ei ole vielä jakanut mitään."
 }
