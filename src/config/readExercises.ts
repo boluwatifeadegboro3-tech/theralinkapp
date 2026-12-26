@@ -24,6 +24,13 @@ const OWN: Record<string, [[string, string], string]> = {
   'memory-worries': [['later-memory-worry', 'health-appointment-notes'], 'After the appointment'],
   impulsivity: [['urge-ten-minutes', 'habit-trigger-chain'], 'Emotional Regulation'],
   'neurological-conditions': [['health-identity-illness', 'pacing-plan'], 'Living well with long-term illness and pain'],
+  'cancer-and-feelings': [['health-diagnosis-feelings', 'prepare-for-appointment'], 'After the appointment'],
+  'long-term-tiredness': [['health-boom-bust', 'energy-audit'], 'Living well with long-term illness and pain'],
+  'seasonal-low-mood': [['mood-activity-plan', 'mood-morning-start'], 'Low Mood & Depression: Rebuilding Momentum'],
+  'prescription-medicine-dependence': [['change-readiness', 'prepare-for-appointment'], 'Overcoming Addiction: Regaining Control'],
+  'intimacy-and-closeness': [['intimacy-talk', 'intimacy-boundaries'], 'Relationship Stress'],
+  'separation-anxiety': [['fear-first-ladder', 'reassurance-swap'], 'Anxiety Basics'],
+  retirement: [['change-retire-redundant', 'later-purpose'], 'Growing older with purpose'],
 };
 
 const RULES: Rule[] = [
