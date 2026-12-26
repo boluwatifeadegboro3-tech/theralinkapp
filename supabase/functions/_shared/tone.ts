@@ -35,7 +35,10 @@ export function buildTonePrompt(profile: {
     .map((key) => TONE_RULES[key])
     .filter(Boolean);
 
-  const pronouns = typeof profile.pronouns === "string" ? profile.pronouns.trim() : "";
+  // Pronouns are typed by the person, so only letters and a few separators reach the instructions.
+  const pronouns = typeof profile.pronouns === "string"
+    ? profile.pronouns.replace(/[^\p{L}\p{M} /,'’-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 40).trim()
+    : "";
   const lines: string[] = [];
 
   if (pronouns && pronouns.toLowerCase() !== "prefer not to say") {

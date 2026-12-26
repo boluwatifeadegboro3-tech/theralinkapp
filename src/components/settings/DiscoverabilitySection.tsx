@@ -153,8 +153,19 @@ export function DiscoverabilitySection() {
       public_accepting_clients: false,
       discoverable_show_accreditation: false,
     } as any).eq('id', user.id);
+    // Take the stored photos down too, so an old link stops showing them.
+    let photoErr: { message: string } | null = null;
+    if (!unlistErr && !error) {
+      const bucket = supabase.storage.from('therapist-public-photos');
+      const { data: files, error: listErr } = await bucket.list(user.id, { limit: 1000 });
+      photoErr = listErr;
+      if (!listErr && files && files.length > 0) {
+        const { error: removeErr } = await bucket.remove(files.map((f) => `${user.id}/${f.name}`));
+        photoErr = removeErr;
+      }
+    }
     setSaving(false);
-    const failure = unlistErr || error;
+    const failure = unlistErr || error || photoErr;
     if (failure) { toast({ title: t('discoverabilitySection.toasts.errorTitle'), description: failure.message, variant: 'destructive' }); return; }
     setDiscoverable(false);
     setLive(false);

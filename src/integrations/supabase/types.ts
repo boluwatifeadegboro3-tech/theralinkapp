@@ -9402,6 +9402,7 @@ export type Database = {
           members: number
         }[]
       }
+      org_license_current: { Args: { p_org_id: string }; Returns: boolean }
       org_team_activity: {
         Args: { p_days?: number; p_org_id: string }
         Returns: {

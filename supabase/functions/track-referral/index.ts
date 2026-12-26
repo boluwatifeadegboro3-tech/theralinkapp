@@ -61,13 +61,27 @@ serve(async (req) => {
     // Service role client for database operations
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    const { referralCode } = await req.json();
-    logStep('Processing referral', { referralCode, referredUserId: authenticatedUserId });
+    const body = await req.json().catch(() => ({}));
+    const referralCode = typeof body?.referralCode === 'string' ? body.referralCode.trim() : '';
+    logStep('Processing referral', { referredUserId: authenticatedUserId });
 
-    if (!referralCode) {
+    if (!/^[A-Za-z0-9_-]{4,40}$/.test(referralCode)) {
       return new Response(
         JSON.stringify({ error: 'Missing referral code' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // A welcome bonus is for a real, new account: a confirmed sign-in made in the
+    // last two weeks. Older accounts cannot claim one later with someone's code.
+    const { data: caller } = await supabase.auth.admin.getUserById(authenticatedUserId);
+    const createdAt = caller?.user?.created_at ? new Date(caller.user.created_at).getTime() : 0;
+    const confirmed = !!(caller?.user?.email_confirmed_at || caller?.user?.phone_confirmed_at);
+    if (!confirmed || !createdAt || Date.now() - createdAt > 14 * 24 * 60 * 60 * 1000) {
+      logStep('Referral refused: not a new confirmed account', { referredUserId: authenticatedUserId });
+      return new Response(
+        JSON.stringify({ error: 'Referral codes are for new accounts' }),
+        { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
@@ -77,11 +91,14 @@ serve(async (req) => {
     // Find the referral code in profiles
     const { data: referrerProfile, error: referrerError } = await supabase
       .from('profiles')
-      .select('id, referral_code')
+      .select('id, referral_code, is_banned, suspended_until')
       .eq('referral_code', referralCode)
       .single();
 
-    if (referrerError || !referrerProfile) {
+    const referrerBlocked = !!referrerProfile && (referrerProfile.is_banned === true
+      || (!!referrerProfile.suspended_until && new Date(referrerProfile.suspended_until).getTime() > Date.now()));
+
+    if (referrerError || !referrerProfile || referrerBlocked) {
       logStep('Invalid referral code', { referralCode });
       return new Response(
         JSON.stringify({ error: 'Invalid referral code' }),

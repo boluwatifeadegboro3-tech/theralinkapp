@@ -24,7 +24,15 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}))
     const therapistId = typeof body.therapistId === 'string' ? body.therapistId : ''
     const decision = body.decision === 'approved' ? 'approved' : body.decision === 'rejected' ? 'rejected' : null
-    const reason = typeof body.reason === 'string' ? body.reason.slice(0, 1000) : ''
+    // The note is plain words only: no links, markup or hidden characters go out under Theralink's name.
+    const reason = typeof body.reason === 'string'
+      ? body.reason
+          .replace(/[\u0000-\u0008\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+          .replace(/[<>]/g, '')
+          .replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link removed]')
+          .slice(0, 600)
+          .trim()
+      : ''
     if (!/^[0-9a-f-]{36}$/i.test(therapistId) || !decision) return json({ error: 'Invalid input' }, 400)
 
     const { data: p } = await admin.from('profiles')
