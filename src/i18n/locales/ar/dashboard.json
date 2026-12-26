@@ -1843,8 +1843,8 @@
     "reflectionDefaultTitle": "تأمل",
     "nothingWrittenReflection": "لم يُكتب شيء في هذا التأمل.",
     "conversationAriaLabel": "محادثة تسجيل الحالة",
-    "moodSummary": "كان المزاج {{word}} ({{score}}/10)",
-    "stressSummary": "كان التوتر {{word}} ({{score}}/10)",
+    "moodSummary": "كان المزاج {{word}}",
+    "stressSummary": "كان التوتر {{word}}",
     "summarySeparator": "؛ ",
     "alsoCameUp": "كما ظهر",
     "noticedInBody": "لوحظ في الجسم"

@@ -25,6 +25,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
+import { act } from '@testing-library/react';
+import { runBackOverride } from '@/lib/backOverride';
 import DailyPlanPage from '../DailyPlanPage';
 import { localDate } from '@/lib/dailyPlan';
 
@@ -37,10 +39,19 @@ describe('Daily plan page', () => {
 
   it('shows the set-up questions with no axe violations, and starts the plan with the person\'s answers', async () => {
     const { container } = renderAt('/plan/anxiety-fear');
-    expect(await screen.findByRole('heading', { name: 'Make it yours' })).toBeInTheDocument();
+    expect(await screen.findByText('Make it yours · 1 of 3')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Work or study' }));
     expect(screen.getByRole('button', { name: 'Work or study' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByLabelText('What would you like to be able to do?')).not.toBeInTheDocument();
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     fireEvent.change(screen.getByLabelText('What would you like to be able to do?'), { target: { value: 'speak up in meetings' } });
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    // Stepping back keeps every answer.
+    act(() => { runBackOverride(); });
+    expect(screen.getByLabelText('What would you like to be able to do?')).toHaveValue('speak up in meetings');
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     expect(await axe(mainOf(container))).toHaveNoViolations();
     fireEvent.click(screen.getByRole('button', { name: 'Start Day 1' }));
     await waitFor(() => expect(state.upserts[0]?.table).toBe('user_daily_plans'));
@@ -66,6 +77,8 @@ describe('Daily plan page', () => {
     state.plans = [{ id: 'plan-1', area: 'anxiety-fear', status: 'active', started_at: '2026-12-25', answers: { situation: 'nights', goal: '', time: '8' } }];
     renderAt('/plan/anxiety-fear?setup=1');
     fireEvent.click(await screen.findByRole('button', { name: 'Social situations' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     fireEvent.click(screen.getByRole('button', { name: 'Save my answers' }));
     await waitFor(() => expect(state.upserts[0]).toMatchObject({ table: 'user_daily_plans', kind: 'update' }));
   });

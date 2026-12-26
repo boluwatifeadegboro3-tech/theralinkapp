@@ -118,8 +118,8 @@
     "momentYouChose": "Wakati ulichagua kuuhifadhi",
     "reflectionDefaultTitle": "Tafakari",
     "nothingWrittenReflection": "Hakuna kilichoandikwa kwenye tafakari hii.",
-    "moodSummary": "Hisia ilikuwa {{word}} ({{score}}/10)",
-    "stressSummary": "Msongo ulihisi {{word}} ({{score}}/10)",
+    "moodSummary": "Hisia ilikuwa {{word}}",
+    "stressSummary": "Msongo ulihisi {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Pia kuliibuka",
     "noticedInBody": "Imetambuliwa mwilini"

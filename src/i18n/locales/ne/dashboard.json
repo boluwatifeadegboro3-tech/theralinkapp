@@ -118,8 +118,8 @@
     "momentYouChose": "तपाईंले राख्न रोजेको एउटा क्षण",
     "reflectionDefaultTitle": "चिन्तन",
     "nothingWrittenReflection": "यो चिन्तनमा केही लेखिएको थिएन।",
-    "moodSummary": "मुड {{word}} थियो ({{score}}/10)",
-    "stressSummary": "तनाव {{word}} लाग्यो ({{score}}/10)",
+    "moodSummary": "मुड {{word}} थियो",
+    "stressSummary": "तनाव {{word}} लाग्यो",
     "summarySeparator": "; ",
     "alsoCameUp": "यो पनि आयो",
     "noticedInBody": "शरीरमा याद गरिएको"

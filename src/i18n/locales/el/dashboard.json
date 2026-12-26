@@ -118,8 +118,8 @@
     "momentYouChose": "Μια στιγμή που επιλέξατε να κρατήσετε",
     "reflectionDefaultTitle": "Αναστοχασμός",
     "nothingWrittenReflection": "Δεν γράφτηκε τίποτα σε αυτόν τον αναστοχασμό.",
-    "moodSummary": "Η διάθεση ήταν {{word}} ({{score}}/10)",
-    "stressSummary": "Το στρες ήταν {{word}} ({{score}}/10)",
+    "moodSummary": "Η διάθεση ήταν {{word}}",
+    "stressSummary": "Το στρες ήταν {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Προέκυψαν επίσης",
     "noticedInBody": "Παρατηρήθηκε στο σώμα"

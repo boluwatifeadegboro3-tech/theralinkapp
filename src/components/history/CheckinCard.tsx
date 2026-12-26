@@ -1,3 +1,4 @@
+import { moodStressSentence } from '@/lib/checkInWords';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -63,11 +64,11 @@ export function buildTurns(entry: Entry, t: TFunction): Turn[] {
   return fallback;
 }
 
-/** What a quick check-in actually saved: mood, stress and feeling words. */
+/** What a quick check-in actually saved: mood and stress in words, and feeling words. */
 export function quickSummary(entry: Entry, t: TFunction): string {
   const parts: string[] = [];
-  if (typeof entry.mood_int === 'number') parts.push(t('checkinCard.moodValue', { value: entry.mood_int, defaultValue: 'Mood {{value}}/10' }));
-  if (typeof entry.stress_int === 'number') parts.push(t('checkinCard.stressValue', { value: entry.stress_int, defaultValue: 'Stress {{value}}/10' }));
+  const felt = moodStressSentence(entry.mood_int, entry.stress_int, t);
+  if (felt) parts.push(felt);
   const words = [...(entry.mood_words ?? []), ...(entry.feeling_tags ?? [])]
     .filter((w) => w && w !== 'evening_ritual')
     .map((w) => w.replace(/_/g, ' '));

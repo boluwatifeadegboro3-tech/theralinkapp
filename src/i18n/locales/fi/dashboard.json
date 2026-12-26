@@ -118,8 +118,8 @@
     "momentYouChose": "Hetki, jonka valitsit säilyttää",
     "reflectionDefaultTitle": "Pohdinta",
     "nothingWrittenReflection": "Tähän pohdintaan ei kirjoitettu mitään.",
-    "moodSummary": "Mieliala oli {{word}} ({{score}}/10)",
-    "stressSummary": "Stressi tuntui: {{word}} ({{score}}/10)",
+    "moodSummary": "Mieliala oli {{word}}",
+    "stressSummary": "Stressi tuntui: {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Esiin nousi myös",
     "noticedInBody": "Huomattu kehossa"

@@ -1812,8 +1812,8 @@
     "reflectionDefaultTitle": "反思",
     "nothingWrittenReflection": "这条反思中没有写入任何内容。",
     "conversationAriaLabel": "打卡对话",
-    "moodSummary": "心情{{word}}（{{score}}/10）",
-    "stressSummary": "压力感觉{{word}}（{{score}}/10）",
+    "moodSummary": "心情{{word}}",
+    "stressSummary": "压力感觉{{word}}",
     "summarySeparator": "；",
     "alsoCameUp": "同时出现的",
     "noticedInBody": "身体上感受到的"

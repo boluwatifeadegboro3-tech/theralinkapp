@@ -1809,8 +1809,8 @@
     "reflectionDefaultTitle": "Suy ngẫm",
     "nothingWrittenReflection": "Không có gì được viết trong suy ngẫm này.",
     "conversationAriaLabel": "Cuộc trò chuyện check-in",
-    "moodSummary": "Tâm trạng cảm thấy {{word}} ({{score}}/10)",
-    "stressSummary": "Căng thẳng cảm thấy {{word}} ({{score}}/10)",
+    "moodSummary": "Tâm trạng cảm thấy {{word}}",
+    "stressSummary": "Căng thẳng cảm thấy {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Cũng xuất hiện",
     "noticedInBody": "Cảm nhận trên cơ thể"

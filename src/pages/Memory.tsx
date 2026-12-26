@@ -177,6 +177,11 @@ export default function Memory() {
       .sort((a, b) => Number(b.user_pinned) - Number(a.user_pinned));
   }, [facts, situations]);
 
+  // One line until there is something to show, never a list of empty headings.
+  const reading = loading || factsLoading;
+  const nothingYet = !reading && !loadFailed && !factsFailed && !narrative
+    && !captured.length && !facts.length && !topThemes.length && !longReflections.length;
+
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell>
@@ -201,16 +206,14 @@ export default function Memory() {
 
         {(loadFailed || factsFailed) && <LoadFailed onRetry={() => { if (loadFailed) retry(); if (factsFailed) void reloadFacts(); }} />}
 
+        {reading && <Skeleton className="h-32 w-full rounded-2xl" />}
+        {nothingYet && (
+          <p className="rounded-2xl border border-card-border bg-card p-6 text-center text-[15px] leading-relaxed text-muted-foreground">{t('memoryPage.facts.empty')}</p>
+        )}
+
         {/* Things you captured. anchor target for CaptureFab toast */}
-        <section id="captured" className="scroll-mt-20">
+        {captured.length > 0 && <section id="captured" className="scroll-mt-20">
           <SectionTitle>{t('memoryPage.thingsCaptured')}</SectionTitle>
-          {loading ? (
-            <Skeleton className="h-24 w-full" />
-          ) : captured.length === 0 ? (
-            loadFailed ? null : <p className="text-sm text-muted-foreground">
-              {t('memoryPage.captureEmpty')}
-            </p>
-          ) : (
             <div className="space-y-2">
               {captured.map((c) => (
                 <div
@@ -236,8 +239,7 @@ export default function Memory() {
                 </div>
               ))}
             </div>
-          )}
-        </section>
+        </section>}
 
 
         {situations.length > 0 && (
@@ -272,13 +274,8 @@ export default function Memory() {
           </section>
         )}
 
-        <section>
+        {standaloneFacts.length > 0 && <section>
           <SectionTitle>{t('memoryPage.facts.heading')}</SectionTitle>
-          {factsLoading ? (
-            <Skeleton className="h-24 w-full" />
-          ) : standaloneFacts.length === 0 ? (
-            factsFailed ? null : <p className="text-sm text-muted-foreground">{t('memoryPage.facts.empty')}</p>
-          ) : (
             <div className="space-y-2">
               {standaloneFacts.map((f) => (
                 <div key={f.id} className="group rounded-xl border border-card-border bg-card p-3.5 flex items-start gap-3">
@@ -341,8 +338,7 @@ export default function Memory() {
                 </div>
               ))}
             </div>
-          )}
-        </section>
+        </section>}
 
         {experienceLabels.length > 0 && (
           <section>
@@ -359,11 +355,8 @@ export default function Memory() {
         )}
 
         {/* Recurring themes */}
-        <section>
+        {topThemes.length > 0 && <section>
           <SectionTitle>{t('memoryPage.recurringThemes')}</SectionTitle>
-          {loading ? <Skeleton className="h-20 w-full" /> : topThemes.length === 0 ? (
-            loadFailed ? null : <p className="text-sm text-muted-foreground">{t('memoryPage.themesEmpty')}</p>
-          ) : (
             <div className="flex flex-wrap gap-2">
               {topThemes.map(([theme, n]) => (
                 <span key={theme} className="rounded-full bg-card border border-card-border px-3 py-1.5 text-xs text-foreground">
@@ -371,15 +364,11 @@ export default function Memory() {
                 </span>
               ))}
             </div>
-          )}
-        </section>
+        </section>}
 
         {/* Things you've written */}
-        <section>
+        {longReflections.length > 0 && <section>
           <SectionTitle>{t('memoryPage.thingsWritten')}</SectionTitle>
-          {loading ? <Skeleton className="h-32 w-full" /> : longReflections.length === 0 ? (
-            loadFailed ? null : <p className="text-sm text-muted-foreground">{t('memoryPage.writtenEmpty')}</p>
-          ) : (
             <div className="space-y-3">
               {longReflections.map((r) => (
                 <div key={r.id} className="rounded-xl border border-card-border bg-card p-4">
@@ -390,8 +379,7 @@ export default function Memory() {
                 </div>
               ))}
             </div>
-          )}
-        </section>
+        </section>}
       </main>
 
       <AlertDialog open={!!forgetTarget} onOpenChange={(open) => !open && setForgetTarget(null)}>

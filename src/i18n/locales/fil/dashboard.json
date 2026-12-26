@@ -118,8 +118,8 @@
     "momentYouChose": "Isang sandaling pinili mong itago",
     "reflectionDefaultTitle": "Pagninilay",
     "nothingWrittenReflection": "Walang naisulat sa pagninilay na ito.",
-    "moodSummary": "Ang mood ay {{word}} ({{score}}/10)",
-    "stressSummary": "Ang stress ay {{word}} ({{score}}/10)",
+    "moodSummary": "Ang mood ay {{word}}",
+    "stressSummary": "Ang stress ay {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Lumitaw din",
     "noticedInBody": "Napansin sa katawan"

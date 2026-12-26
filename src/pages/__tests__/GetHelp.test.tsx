@@ -22,6 +22,7 @@ describe('Get help page', () => {
     localStorage.setItem('theralink_crisis_country', 'NG');
     const { container } = render(<GetHelp />);
     expect(await screen.findByRole('link', { name: /call 112/i })).toHaveAttribute('href', 'tel:112');
+    expect(document.querySelectorAll('a[href="tel:112"]:not(details a)')).toHaveLength(1);
     expect(await screen.findByText('Resources in Nigeria')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /800 078 7746/ })).toHaveAttribute('href', 'tel:+2348000787746');
     expect(await axe(container)).toHaveNoViolations();

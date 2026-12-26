@@ -118,8 +118,8 @@
     "momentYouChose": "আপনি রাখার জন্য বেছে নেওয়া একটি মুহূর্ত",
     "reflectionDefaultTitle": "প্রতিফলন",
     "nothingWrittenReflection": "এই প্রতিফলনে কিছু লেখা হয়নি।",
-    "moodSummary": "মুড ছিল {{word}} ({{score}}/১০)",
-    "stressSummary": "স্ট্রেস অনুভূত হয়েছিল {{word}} ({{score}}/১০)",
+    "moodSummary": "মুড ছিল {{word}}",
+    "stressSummary": "স্ট্রেস অনুভূত হয়েছিল {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "এটাও উঠে এসেছিল",
     "noticedInBody": "শরীরে লক্ষ্য করা হয়েছিল"

@@ -501,14 +501,10 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       {!focusLoading && pickedSection && (
         <div>
           <section aria-labelledby="picked-topic" className="overflow-hidden rounded-[24px] border border-card-border bg-card">
-            <div className="px-5 pb-2 pt-5">
+            <div className="px-5 pb-4 pt-5">
               <h3 id="picked-topic" className="font-display text-[21px] leading-tight text-foreground">{pickedSection.label}</h3>
               <p className="mt-1 text-[14px] leading-snug text-muted-foreground">{pickedSection.subtitle}</p>
             </div>
-            <p className="mx-5 my-3 rounded-[14px] bg-sage-pale/70 px-4 py-3 text-[13.5px] leading-relaxed text-forest">
-              <span className="mb-0.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-sage">{t('allToolsHub.howToUse', 'How to use')}</span>
-              {t('allToolsHub.howToUseBody', 'Start with the shortest one. If it helps, save it. If not, try the next.')}
-            </p>
             <ul>
               {pickedSection.tools.slice(0, 5).map((tool) => (
                 <li key={tool.id} className="border-t border-border/50">

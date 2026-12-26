@@ -118,8 +118,8 @@
     "momentYouChose": "Et øjeblik, du valgte at gemme",
     "reflectionDefaultTitle": "Reflektion",
     "nothingWrittenReflection": "Der blev ikke skrevet noget i denne reflektion.",
-    "moodSummary": "Humøret var {{word}} ({{score}}/10)",
-    "stressSummary": "Stressen føltes {{word}} ({{score}}/10)",
+    "moodSummary": "Humøret var {{word}}",
+    "stressSummary": "Stressen føltes {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Kom også op",
     "noticedInBody": "Bemærket i kroppen"

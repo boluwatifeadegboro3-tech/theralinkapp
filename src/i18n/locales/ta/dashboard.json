@@ -118,8 +118,8 @@
     "momentYouChose": "நீங்கள் வைத்துக்கொள்ளத் தேர்ந்தெடுத்த ஒரு தருணம்",
     "reflectionDefaultTitle": "சிந்தனைக் குறிப்பு",
     "nothingWrittenReflection": "இந்தச் சிந்தனைக் குறிப்பில் எதுவும் எழுதப்படவில்லை.",
-    "moodSummary": "மனநிலை {{word}} ஆக இருந்தது ({{score}}/10)",
-    "stressSummary": "மன அழுத்தம் {{word}} ஆக உணரப்பட்டது ({{score}}/10)",
+    "moodSummary": "மனநிலை {{word}} ஆக இருந்தது",
+    "stressSummary": "மன அழுத்தம் {{word}} ஆக உணரப்பட்டது",
     "summarySeparator": "; ",
     "alsoCameUp": "இவையும் வந்தன",
     "noticedInBody": "உடலில் கவனிக்கப்பட்டது"

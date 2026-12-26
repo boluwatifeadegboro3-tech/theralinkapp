@@ -471,9 +471,10 @@ export default function Circles() {
             subtitle={t('circlesPage.heroSub', 'Small groups, led by a trained moderator.')}
           />
 
+          {/* Nothing joined yet needs no box of its own: the circles to join are right below. */}
+          {showMyCircles && (
           <div className="mt-8">
             <h2 className={sectionLabel}>{t('circlesPage.yourCircle', 'Your circle')}</h2>
-            {showMyCircles ? (
               <MyCirclesSection
                 memberships={memberships}
                 circles={circles}
@@ -492,12 +493,8 @@ export default function Circles() {
                   onSubmit: handleReport,
                 }}
               />
-            ) : (
-              <p className="rounded-[20px] border border-border/70 bg-card p-4 text-center text-[14px] text-muted-foreground">
-                {t('circlesPage.noneJoined', "You haven't joined a circle yet.")}
-              </p>
-            )}
           </div>
+          )}
 
           {hasRiskFlag && (
             <div className="mt-6 rounded-[20px] border border-destructive/30 bg-destructive/10 p-4">

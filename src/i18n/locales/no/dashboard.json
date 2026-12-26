@@ -118,8 +118,8 @@
     "momentYouChose": "Et øyeblikk du valgte å ta vare på",
     "reflectionDefaultTitle": "Refleksjon",
     "nothingWrittenReflection": "Ingenting ble skrevet i denne refleksjonen.",
-    "moodSummary": "Humøret var {{word}} ({{score}}/10)",
-    "stressSummary": "Stresset føltes {{word}} ({{score}}/10)",
+    "moodSummary": "Humøret var {{word}}",
+    "stressSummary": "Stresset føltes {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Kom også opp",
     "noticedInBody": "Merket i kroppen"

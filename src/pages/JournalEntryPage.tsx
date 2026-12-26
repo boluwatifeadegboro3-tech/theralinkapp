@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { moodStressSentence } from '@/lib/checkInWords';
 import type { TFunction } from 'i18next';
 import { ArrowLeft, Check, Moon, Trash2, MessageCircle, HeartPulse, ListChecks, CheckCircle2 } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
@@ -199,22 +200,6 @@ function checkInHeading(entry: Entry, t: TFunction): string {
   if (hour < 17) return t('journalEntryPage.afternoonCheckIn');
   if (hour < 21) return t('journalEntryPage.eveningCheckIn');
   return t('journalEntryPage.nightCheckIn');
-}
-
-/** Words that make a 1-10 number readable without inventing a score. */
-function scaleWord(value: number, kind: 'mood' | 'stress', t: TFunction): string {
-  if (kind === 'mood') {
-    return value <= 3 ? t('journalEntryPage.moodLow') : value <= 6 ? t('journalEntryPage.moodMixed') : t('journalEntryPage.moodSteady');
-  }
-  return value <= 3 ? t('journalEntryPage.stressLow') : value <= 6 ? t('journalEntryPage.stressNoticeable') : t('journalEntryPage.stressHigh');
-}
-
-/** Mood + stress as one readable line instead of two disconnected rows. */
-function moodStressSentence(mood: number | null | undefined, stress: number | null | undefined, t: TFunction): string {
-  const parts: string[] = [];
-  if (mood != null) parts.push(t('journalEntryPage.moodSummary', { word: scaleWord(mood, 'mood', t), score: mood }));
-  if (stress != null) parts.push(t('journalEntryPage.stressSummary', { word: scaleWord(stress, 'stress', t), score: stress }));
-  return parts.join(t('journalEntryPage.summarySeparator'));
 }
 
 /** The same question asked twice in one check-in reads once, with both answers. */

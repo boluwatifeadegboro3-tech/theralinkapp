@@ -118,8 +118,8 @@
     "momentYouChose": "Ett ögonblick du valde att behålla",
     "reflectionDefaultTitle": "Reflektion",
     "nothingWrittenReflection": "Inget skrevs i denna reflektion.",
-    "moodSummary": "Humöret var {{word}} ({{score}}/10)",
-    "stressSummary": "Stressen kändes {{word}} ({{score}}/10)",
+    "moodSummary": "Humöret var {{word}}",
+    "stressSummary": "Stressen kändes {{word}}",
     "summarySeparator": "; ",
     "alsoCameUp": "Kom också upp",
     "noticedInBody": "Noterat i kroppen"

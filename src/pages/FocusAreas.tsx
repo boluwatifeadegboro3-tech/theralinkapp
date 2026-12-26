@@ -47,6 +47,8 @@ const GROUP_IMAGE: Partial<Record<LifeExperienceGroup, string>> = {
   habits_and_coping: MOMENT_IMAGES['restless'],
   belonging_and_identity: MOMENT_IMAGES['lonely'],
 };
+/** A long list starts with this many; the rest opens with a tap. */
+const SHOWN_FIRST = 6;
 const GROUP_SHORT: Partial<Record<LifeExperienceGroup, string>> = {
   daily_life_and_self: 'Daily life',
   relationships: 'Relationships',
@@ -279,6 +281,10 @@ export default function FocusAreas() {
     window.scrollTo({ top: 0 });
   };
 
+  // Areas whose full list is open. One with a tick further down opens in full, so nothing chosen is hidden.
+  const [fullLists, setFullLists] = useState<LifeExperienceGroup[]>([]);
+  const showFullList = (id: LifeExperienceGroup) => setFullLists((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  const focusOnOpen = useRef(false);
   const [activeGroup, setActiveGroup] = useState<LifeExperienceGroup>(LIFE_EXPERIENCE_GROUPS[0].id);
   const contextRefs = useRef<Record<string, HTMLTextAreaElement | null>>({});
   const scrollToContext = (key: string) => {
@@ -352,6 +358,7 @@ export default function FocusAreas() {
             {(() => {
               const group = LIFE_EXPERIENCE_GROUPS.find((g) => g.id === activeGroup) ?? LIFE_EXPERIENCE_GROUPS[0];
               const count = group.items.filter((i) => selected.has(i.id)).length;
+              const full = group.items.length <= SHOWN_FIRST + 1 || fullLists.includes(group.id) || group.items.slice(SHOWN_FIRST).some((i) => selected.has(i.id));
               return (
                 <section aria-labelledby="focus-group-title" className="mt-4 max-w-2xl overflow-hidden rounded-3xl border border-card-border bg-card">
                   <div className="flex items-center justify-between px-4 pb-2 pt-4">
@@ -359,14 +366,15 @@ export default function FocusAreas() {
                     {count > 0 && <span className="text-[12px] font-semibold text-forest">{t('focusAreasPage.chosenCount', { count, defaultValue: '{{count}} chosen' })}</span>}
                   </div>
                   <ul>
-                    {group.items.map((item) => {
+                    {(full ? group.items : group.items.slice(0, SHOWN_FIRST)).map((item, index) => {
                       const isSelected = selected.has(item.id);
                       return (
                         <li key={item.id} className="border-t border-card-border">
                           <button
                             type="button"
                             aria-pressed={isSelected}
-                            onClick={() => toggle(item.id)}
+                            ref={index === SHOWN_FIRST ? (el) => { if (el && focusOnOpen.current) { focusOnOpen.current = false; el.focus(); } } : undefined}
+                            onClick={() => { if (index >= SHOWN_FIRST) showFullList(group.id); toggle(item.id); }}
                             className={cn(
                               'flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-left text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest',
                               isSelected ? 'bg-forest/[0.07] font-medium text-foreground' : 'text-foreground hover:bg-muted/50',
@@ -384,6 +392,15 @@ export default function FocusAreas() {
                       );
                     })}
                   </ul>
+                  {!full && (
+                    <button
+                      type="button"
+                      onClick={() => { focusOnOpen.current = true; showFullList(group.id); }}
+                      className="flex min-h-[52px] w-full items-center justify-center border-t border-card-border text-[15px] font-semibold text-forest hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"
+                    >
+                      {say('Show more')}
+                    </button>
+                  )}
                 </section>
               );
             })()}
