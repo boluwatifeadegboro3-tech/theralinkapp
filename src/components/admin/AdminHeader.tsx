@@ -1,51 +1,39 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { runBackOverride } from '@/lib/backOverride';
-import { Shield, RefreshCw, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, RefreshCw, Search } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { useTranslation } from 'react-i18next';
 
 interface AdminHeaderProps {
   loading: boolean;
   onRefresh: () => void;
+  /** On Today there is nothing to go back to: the name leads to the app instead. */
+  atHome: boolean;
+  onSearch: () => void;
 }
 
-export function AdminHeader({ loading, onRefresh }: AdminHeaderProps) {
-  const { t } = useTranslation('admin');
-  const navigate = useNavigate();
-
+export function AdminHeader({ loading, onRefresh, atHome, onSearch }: AdminHeaderProps) {
+  const { t } = useTranslation(['admin', 'common']);
   return (
-    <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-      <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
-        <Link to="/dashboard" className="flex items-center gap-2">
-          <TheralinkLogo size="lg" />
-          <span className="text-base font-bold text-foreground hidden sm:inline">{t('adminHeader.brand')}</span>
-        </Link>
-        <div className="flex items-center gap-1 sm:gap-2">
-          <Badge className="gradient-calm text-primary-foreground text-xs">
-            <Shield className="h-3 w-3 mr-1" />
-            {t('adminHeader.roleLabel')}
-          </Badge>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onRefresh}
-            disabled={loading}
-            className="h-8 w-8"
-            aria-label={t('adminHeader.refreshAriaLabel')}
-          >
-            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+    <header className="sticky top-0 z-40 bg-background/95 px-5 backdrop-blur-sm">
+      <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center justify-between gap-2 py-2">
+        {atHome ? (
+          <Link to="/dashboard" className="flex min-h-11 items-center gap-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <TheralinkLogo size="sm" />
+            <span className="font-display text-[22px] text-foreground">{t('adminHeader.brand')}</span>
+          </Link>
+        ) : (
+          <Button variant="ghost" size="icon" className="-ml-2.5 h-11 w-11 rounded-full" aria-label={t('adminHeader.back', 'Back')} onClick={() => { runBackOverride(); }}>
+            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-8 px-2 sm:px-3"
-            aria-label={t('adminHeader.back', 'Back')}
-            onClick={() => { if (!runBackOverride()) navigate('/dashboard'); }}
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline ml-2">{t('adminHeader.back', 'Back')}</span>
+        )}
+        <div className="flex items-center">
+          <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full" onClick={onSearch} aria-label={t('common:dashboardHeader.searchOpen', 'Search')}>
+            <Search className="h-5 w-5" aria-hidden="true" />
+          </Button>
+          <Button variant="ghost" size="icon" className="-mr-2.5 h-11 w-11 rounded-full" onClick={onRefresh} disabled={loading} aria-label={t('adminHeader.refreshAriaLabel')}>
+            <RefreshCw className={`h-5 w-5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           </Button>
         </div>
       </div>

@@ -51,33 +51,6 @@ export interface TrackAssignment {
   moderator_user_id: string;
 }
 
-export interface AdminStats {
-  totalUsers: number;
-  activeCheckIns: number;
-  activeCircleMembers: number;
-  unresolvedFlags: number;
-}
-
-export type RoleFilter = 'all' | 'user' | 'moderator' | 'therapist' | 'enterprise_admin' | 'partner' | 'admin';
-
-export interface RoleCounts {
-  all: number;
-  user: number;
-  moderator: number;
-  therapist: number;
-  enterprise_admin: number;
-  partner: number;
-  admin: number;
-}
-
-export const ROLE_BADGE_STYLES: Record<string, string> = {
-  admin: 'bg-primary text-primary-foreground',
-  moderator: 'bg-secondary text-secondary-foreground',
-  therapist: 'bg-sage text-cream',
-  enterprise_admin: 'bg-forest text-cream',
-  partner: 'bg-gold text-ink',
-};
-
 export const PHASE_LABELS: Record<string, string> = {
   phase_1: 'Phase 1',
   phase_2: 'Phase 2',
