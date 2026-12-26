@@ -2856,6 +2856,44 @@ export type Database = {
         }
         Relationships: []
       }
+      org_insights_opt_outs: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_insights_opt_outs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_insights_opt_outs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_insights_opt_outs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       org_invite_codes: {
         Row: {
           code: string
@@ -5461,6 +5499,46 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      therapist_application_asks: {
+        Row: {
+          application_id: string
+          asked_at: string
+          asked_by: string | null
+          items: string[]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_id: string
+          asked_at?: string
+          asked_by?: string | null
+          items: string[]
+          user_id: string
+        }
+        Update: {
+          application_id?: string
+          asked_at?: string
+          asked_by?: string | null
+          items?: string[]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_application_asks_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: true
+            referencedRelation: "therapist_applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_application_asks_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: true
+            referencedRelation: "therapist_applications_safe"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       therapist_applications: {
         Row: {
@@ -8575,6 +8653,10 @@ export type Database = {
         Args: { _application_id: string }
         Returns: undefined
       }
+      admin_ask_applicant: {
+        Args: { _application_id: string; _items: string[] }
+        Returns: undefined
+      }
       admin_demote_therapist: {
         Args: {
           _new_role: Database["public"]["Enums"]["app_role"]
@@ -8689,6 +8771,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      admin_weekly_active: { Args: Record<PropertyKey, never>; Returns: Json }
       advance_circle_waitlist: {
         Args: { p_circle_id: string }
         Returns: undefined
@@ -9374,6 +9457,10 @@ export type Database = {
         Args: { p_flag_id: string; p_notes?: string }
         Returns: undefined
       }
+      my_org_insights_choice: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       not_their_therapist: { Args: { p_owner: string }; Returns: boolean }
       notify_admins: {
         Args: {
@@ -9403,6 +9490,18 @@ export type Database = {
         }[]
       }
       org_license_current: { Args: { p_org_id: string }; Returns: boolean }
+      org_members_list: {
+        Args: { p_org_id: string }
+        Returns: {
+          department_id: string
+          email: string
+          id: string
+          joined_at: string
+          nickname: string
+          role: string
+          user_id: string
+        }[]
+      }
       org_team_activity: {
         Args: { p_days?: number; p_org_id: string }
         Returns: {
@@ -9411,6 +9510,10 @@ export type Database = {
           members: number
           name: string
         }[]
+      }
+      org_update_details: {
+        Args: { p_changes: Json; p_org_id: string }
+        Returns: undefined
       }
       org_wellbeing_trend: {
         Args: { p_org_id: string; p_weeks?: number }
