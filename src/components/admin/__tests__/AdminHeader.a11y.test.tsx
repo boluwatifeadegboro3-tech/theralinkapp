@@ -6,7 +6,7 @@ import { AdminHeader } from "../AdminHeader";
 
 describe("AdminHeader accessibility", () => {
   it("has no axe violations while loading (spinning refresh icon-only button)", async () => {
-    const { container } = render(<AdminHeader loading={true} onRefresh={vi.fn()} />);
+    const { container } = render(<AdminHeader loading={true} onRefresh={vi.fn()} atHome={false} onSearch={vi.fn()} />);
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

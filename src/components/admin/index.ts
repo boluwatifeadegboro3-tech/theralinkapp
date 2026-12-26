@@ -12,10 +12,8 @@ export * from './charts';
 
 // Refactored components
 export { AdminHeader } from './AdminHeader';
-export { AdminStatsGrid } from './AdminStatsGrid';
-export { RoleFilterBar } from './RoleFilterBar';
-export { UserCard } from './UserCard';
-export { UsersTab } from './UsersTab';
+export { PeopleTab } from './PeopleTab';
+export { PersonPage } from './PersonPage';
 export { RiskFlagsTab } from './RiskFlagsTab';
 export { AgendasTab } from './AgendasTab';
 export { CirclesTab } from './CirclesTab';
@@ -36,7 +34,4 @@ export type {
   Circle,
   Track,
   TrackAssignment,
-  AdminStats,
-  RoleFilter,
-  RoleCounts,
 } from './types';
