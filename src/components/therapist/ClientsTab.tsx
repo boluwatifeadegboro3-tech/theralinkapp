@@ -16,6 +16,7 @@ import { ClientDetailPanel } from './ClientDetailPanel';
 import { AddClientsCard } from './AddClientsCard';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import clientsPhoto from '@/assets/focus-stones.webp';
+import { PastSafetyRecords } from './safety/PastSafetyRecords';
 import { ImportClientsDialog } from './ImportClientsDialog';
 import { riseIn } from '@/lib/motion';
 import type { Client } from './types';
@@ -350,6 +351,7 @@ export function ClientsTab({
         </section>
       )}
 
+      <PastSafetyRecords activeConnectionIds={activeClients.map((c) => c.therapistClientId ?? c.id)} />
     </div>
     );
   }

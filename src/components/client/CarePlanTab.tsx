@@ -1,6 +1,6 @@
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useEffect, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, ChevronRight, FileText, Lock, Receipt, ShieldCheck, Star, Check } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -10,6 +10,11 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { COPING_PLAN_FIELDS } from '@/components/coping/copingPlanFields';
 import { SharedTreatmentPlanCard } from './SharedTreatmentPlanCard';
 import { CopingPlanCard } from '@/components/coping/CopingPlanCard';
+import { SafetyPlan } from '@/components/coping/SafetyPlan';
+import { hasPlan, toPlanValues } from '@/components/coping/safetyPlan';
+import { DiscardChangesDialog } from '@/components/common/UnsavedChangesDialog';
+import { useSafetySteps } from '@/hooks/useSafetySteps';
+import { useSay } from '@/i18n/plain';
 import { ShareEarlierEntriesCard } from './ShareEarlierEntriesCard';
 import { BillingReceiptsCard } from './BillingReceiptsCard';
 import { RateTherapistCard } from './RateTherapistCard';
@@ -61,7 +66,14 @@ export function CarePlanTab({ connectionId, therapistUserId, therapistName, conn
   const { t } = useTranslation('common');
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [panel, setPanel] = useState<Panel>(null);
+  const say = useSay();
+  const safetyOn = useSafetySteps();
+  const [searchParams] = useSearchParams();
+  // Get help opens the plan directly.
+  const [panel, setPanel] = useState<Panel>(searchParams.get('plan') === 'safety' ? 'coping' : null);
+  const [typing, setTyping] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const closePanel = () => { setPanel(null); setTyping(false); setLeaving(false); setAttempt((n) => n + 1); };
   const [intakeAt, setIntakeAt] = useState<string | null | undefined>(undefined);
   const [treatmentAt, setTreatmentAt] = useState<string | null>(null);
   const [copingAt, setCopingAt] = useState<string | null>(null);
@@ -83,18 +95,18 @@ export function CarePlanTab({ connectionId, therapistUserId, therapistName, conn
       setIntakeAt(intake?.data?.submitted_at ?? null);
       setTreatmentAt(treatment?.data?.updated_at ?? null);
       const cp = coping?.data as Record<string, string | null> | null;
-      setCopingAt(cp && COPING_PLAN_FIELDS.some((f) => (cp[f.key] ?? '').trim()) ? (cp.updated_at as string) : null);
+      setCopingAt(cp && (COPING_PLAN_FIELDS.some((f) => (cp[f.key] ?? '').trim()) || (safetyOn && hasPlan(toPlanValues(cp)))) ? (cp.updated_at as string) : null);
       setReceipts(charges?.count ?? 0);
       setPlans(treatment?.error || coping?.error ? 'failed' : 'ready');
     })().catch((e) => { console.error(e); if (active) setPlans('failed'); });
     return () => { active = false; };
-  }, [user, connectionId, therapistUserId, attempt]);
+  }, [user, connectionId, therapistUserId, attempt, safetyOn]);
 
   const updated = (d: string) => t('myTherapist.care.updated', 'Updated {{date}}', { date: format(new Date(d), 'd MMM') });
   const sinceDate = connectedAt ? format(new Date(connectedAt), 'd MMM yyyy') : '';
   const titles: Record<Exclude<Panel, null>, string> = {
     treatment: t('myTherapist.care.treatment', 'Treatment plan'),
-    coping: t('myTherapist.care.coping', 'Coping plan'),
+    coping: safetyOn ? say('My safety plan') : t('myTherapist.care.coping', 'Coping plan'),
     privacy: t('myTherapist.care.privacy', 'What {{name}} can see', { name: therapistName }),
     receipts: t('myTherapist.care.receipts', 'Receipts'),
     rate: t('myTherapist.care.rate', 'Rate {{name}}', { name: therapistName }),
@@ -133,13 +145,15 @@ export function CarePlanTab({ connectionId, therapistUserId, therapistName, conn
         </div>
       </details>
 
-      <Sheet open={panel !== null} onOpenChange={(o) => !o && setPanel(null)}>
-        <SheetContent side="bottom" className="rounded-t-3xl">
+      <Sheet open={panel !== null} onOpenChange={(o) => { if (o) return; if (typing) setLeaving(true); else closePanel(); }}>
+        <SheetContent side="bottom" className={panel === 'coping' && safetyOn ? 'max-h-[92dvh] overflow-y-auto rounded-t-3xl' : 'rounded-t-3xl'}>
           {panel && (
             <>
               <SheetHeader className="mb-3 text-left"><SheetTitle>{titles[panel]}</SheetTitle></SheetHeader>
               {panel === 'treatment' && user && <SharedTreatmentPlanCard therapistUserId={therapistUserId} clientUserId={user.id} />}
-              {panel === 'coping' && <CopingPlanCard therapistUserId={therapistUserId} />}
+              {panel === 'coping' && (safetyOn && user
+                ? <SafetyPlan viewer="client" therapistId={therapistUserId} clientId={user.id} otherName={therapistName} onTyping={setTyping} />
+                : <CopingPlanCard therapistUserId={therapistUserId} />)}
               {panel === 'privacy' && <ShareEarlierEntriesCard therapistName={therapistName} connectedAt={connectedAt} />}
               {panel === 'receipts' && <BillingReceiptsCard therapistUserId={therapistUserId} therapistName={therapistName} />}
               {panel === 'rate' && <RateTherapistCard therapistUserId={therapistUserId} therapistName={therapistName} />}
@@ -147,6 +161,7 @@ export function CarePlanTab({ connectionId, therapistUserId, therapistName, conn
           )}
         </SheetContent>
       </Sheet>
+      <DiscardChangesDialog open={leaving} onKeepEditing={() => setLeaving(false)} onDiscard={closePanel} />
     </div>
   );
 }

@@ -15,6 +15,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { fireMilestone } from '@/lib/milestones';
 import { CrisisSupport } from '@/components/shared/CrisisSupport';
 import { SafetyPlanCard } from '@/components/help/SafetyPlanCard';
+import { SharedSafetyPlanLink } from '@/components/help/SharedSafetyPlanLink';
 import { OrgSupportCard } from '@/components/help/OrgSupportCard';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 import { countryName } from '@/config/countries';
@@ -161,6 +162,8 @@ export default function GetHelp() {
           </Card>
 
           <SafetyPlanCard key={user?.id ?? 'guest'} userId={user?.id} />
+
+          <SharedSafetyPlanLink userId={user?.id} />
 
           <OrgSupportCard enabled={!!profile?.organization_id} />
 

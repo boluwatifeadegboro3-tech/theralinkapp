@@ -3,6 +3,7 @@ import { axe } from "jest-axe";
 import { render, screen, waitFor } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
+vi.mock("@/hooks/useSafetySteps", () => ({ useSafetySteps: () => false }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock("./ProposeSessionDialog", () => ({ ProposeSessionDialog: () => null }));

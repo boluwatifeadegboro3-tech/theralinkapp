@@ -21,6 +21,10 @@ const CONTENT: Record<string, Fields> = {
   'src/components/settings/JoinOrganisationSection.tsx': { fields: [], consts: ['SERVER_REASONS', 'UNKNOWN_REASON'] },
   // Content kept apart from the screens that show it.
   'src/lib/checkups.ts': { fields: ['name'] },
+  'src/config/safetySteps.ts': { fields: ['label', 'hint'] },
+  'src/components/coping/safetyPlan.ts': { fields: ['label', 'hint'] },
+  'src/components/therapist/safety/SafetyPage.tsx': { consts: ['KIND_TITLE'] },
+  'src/components/therapist/safety/SafetyRecordView.tsx': { consts: ['KIND_TITLE'] },
   'src/config/needs.ts': { fields: ['label', 'title', 'time'] },
   'src/lib/firstWeekGuide.ts': { all: true },
   'src/lib/toolkitGuidance.ts': { all: true },
