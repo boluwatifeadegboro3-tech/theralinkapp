@@ -1,3 +1,4 @@
+import { LESSON_EXERCISES } from './lessonExercises';
 import type { LibraryGuideCategory } from './libraryGuides';
 
 /**
@@ -25,10 +26,10 @@ const OWN: Record<string, [[string, string], string]> = {
   impulsivity: [['urge-ten-minutes', 'habit-trigger-chain'], 'Emotional Regulation'],
   'neurological-conditions': [['health-identity-illness', 'pacing-plan'], 'Living well with long-term illness and pain'],
   'cancer-and-feelings': [['health-diagnosis-feelings', 'prepare-for-appointment'], 'After the appointment'],
-  'long-term-tiredness': [['health-boom-bust', 'energy-audit'], 'Living well with long-term illness and pain'],
+  'long-term-tiredness': [['health-boom-bust', 'energy-audit'], 'Living with long-term tiredness'],
   'seasonal-low-mood': [['mood-activity-plan', 'mood-morning-start'], 'Low Mood & Depression: Rebuilding Momentum'],
   'prescription-medicine-dependence': [['change-readiness', 'prepare-for-appointment'], 'Overcoming Addiction: Regaining Control'],
-  'intimacy-and-closeness': [['intimacy-talk', 'intimacy-boundaries'], 'Relationship Stress'],
+  'intimacy-and-closeness': [['intimacy-talk', 'intimacy-boundaries'], 'Sex and closeness without pressure'],
   'separation-anxiety': [['fear-first-ladder', 'reassurance-swap'], 'Anxiety Basics'],
   'thoughts-of-harming-others': [['anger-time-out', 'urge-ten-minutes'], 'Emotional Control in Conflict'],
   'being-exploited': [['unsafe-one-person', 'unsafe-safety-plan'], "When home doesn't feel safe"],
@@ -37,7 +38,9 @@ const OWN: Record<string, [[string, string], string]> = {
 };
 
 const RULES: Rule[] = [
-  [/suicid|self-harm|crisis/, ['crisis-plan', 'ask-someone']],
+  [/bereaved-by-suicide|losing-someone-to-suicide/, ['grief-wave-plan', 'ask-someone'], 'After losing someone to suicide'],
+  [/self-harm/, ['crisis-plan', 'ask-someone'], 'Recovering from self-harm'],
+  [/suicid|crisis/, ['crisis-plan', 'ask-someone']],
   [/domestic-abuse|coercive|abusive|unsafe-at-home|controlling-relationship/, ['unsafe-signs', 'unsafe-safety-plan'], "When home doesn't feel safe"],
   [/professional-help|getting-help|therapy/, ['session-prep', 'prepare-for-appointment']],
   [/supporting-someone-eating|ed-support/, ['ed-support-plan', 'ask-someone'], 'Making peace with your body'],
@@ -99,8 +102,10 @@ const RULES: Rule[] = [
   [/childhood|neglect|family-pattern|family-childhood|parents-who/, ['needs-you-missed', 'looking-back'], 'Old family patterns, present body'],
   [/postnatal|perinatal|new-parent|baby|pregnan/, ['new-parent-check', 'reach-out'], 'Pregnancy and early parenthood'],
   [/carer|caring|caregiv/, ['carer-load', 'carer-own-needs'], 'When you\'re the one holding it all together'],
-  [/parent|child|teen/, ['repair-with-child', 'pressure-too-hard-on-yourself'], 'A hard parenting day doesn\'t mean a bad parent'],
-  [/jealous|envy/, ['jealousy-settle', 'rejection-check'], 'Relationship Stress'],
+  [/adopt|foster/, ['parent-connection-time', 'parent-calm-plan'], 'Adoption and fostering: building a family'],
+  [/teen|adolescen/, ['family-teen-talk', 'parent-calm-plan'], 'Parenting a teenager'],
+  [/parent|child/, ['repair-with-child', 'pressure-too-hard-on-yourself'], 'A hard parenting day doesn\'t mean a bad parent'],
+  [/jealous|envy/, ['jealousy-settle', 'rejection-check'], 'Jealousy and insecurity in love'],
   [/conflict|argu|anger|irritab|rage/, ['anger-early-signs', 'under-the-anger'], 'Anger you don\'t know what to do with'],
   [/people-pleas/, ['pleasing-pause', 'pleasing-small-no'], 'Boundaries without guilt'],
   [/boundar|saying-no/, ['boundary-builder', 'pressure-saying-no'], 'Boundaries without guilt'],
@@ -116,7 +121,7 @@ const RULES: Rule[] = [
   [/appointment|doctor|diagnos/, ['prepare-for-appointment', 'living-with-illness'], 'After the appointment'],
   [/illness|chronic|pain|fatigue|long-covid|health/, ['living-with-illness', 'health-boom-bust'], 'Living well with long-term illness and pain'],
   [/alcohol|drink/, ['drinking-check', 'urge-plan'], 'Overcoming Addiction: Regaining Control'],
-  [/gambl/, ['gambling-barriers', 'urge-plan'], 'Overcoming Addiction: Regaining Control'],
+  [/gambl/, ['gambling-barriers', 'urge-plan'], 'When gambling has taken hold'],
   [/screen|phone|social-media|digital|doomscroll|online|gaming/, ['screen-reset', 'comparison-check'], 'Focus, Discipline & Mental Clarity'],
   [/relapse/, ['relapse-plan', 'early-warning-signs'], 'Overcoming Addiction: Regaining Control'],
   [/addict|recover|substance|drug|urge|habits-compulsions/, ['urge-plan', 'relapse-plan'], 'Overcoming Addiction: Regaining Control'],
@@ -439,6 +444,8 @@ const PRACTICE_FOR: [RegExp, 'breathing' | 'body' | 'thoughts' | 'feelings' | 'p
   [/grief|letter|shame|kind|guilt|low-mood|feeling|emotion|anger|tearful|joy|good-things/, 'feelings'],
 ];
 
+const practiceFor = (exercises: [string, string]) => PRACTICE_FOR.find(([re]) => re.test(exercises.join('-')))?.[1] ?? 'thoughts';
+
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /**
@@ -455,6 +462,8 @@ const FOCUSED_COURSES = new Set([
 export function lessonExtras(title: string, courseName = '', text = ''): { exercises: [string, string]; practice: 'breathing' | 'body' | 'thoughts' | 'feelings' | 'people' } | null {
   // Courses about one condition lead with their own exercises, so a broad word
   // in a lesson title ("Fear of fear" in the panic course) does not pull away.
+  const picked = LESSON_EXERCISES[courseName]?.[title];
+  if (picked) return { exercises: picked, practice: practiceFor(picked) };
   const ownRules = FOCUSED_COURSES.has(courseName) ? RULES.filter((r) => r[2] === courseName) : [];
   const focused = ownRules.find(([re]) => re.test(slug(title))) ?? ownRules[0];
   const candidates = [slug(title), slug(courseName), slug(text.slice(0, 600))];
@@ -464,7 +473,5 @@ export function lessonExtras(title: string, courseName = '', text = ''): { exerc
     rule = RULES.find(([re]) => re.test(c));
   }
   if (!rule) return null;
-  const key = rule[1].join('-');
-  const practice = PRACTICE_FOR.find(([re]) => re.test(key))?.[1] ?? 'thoughts';
-  return { exercises: rule[1], practice };
+  return { exercises: rule[1], practice: practiceFor(rule[1]) };
 }
