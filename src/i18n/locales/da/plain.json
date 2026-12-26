@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "Afvis anmodningen. Hvis din klient har betalt, får de alle pengene tilbage.",
   "Choose a day": "Vælg en dag",
   "In a longer block, they can ask for any hour that fits a session.": "I et længere tidsrum kan de bede om enhver time, hvor der er plads til en session.",
-  "Keep the change going": "Hold fast i forandringen"
+  "Keep the change going": "Hold fast i forandringen",
+  "Booked": "Booket",
+  "Requested": "Anmodet",
+  "Session receipt": "Kvittering for session",
+  "Download receipt": "Hent kvittering",
+  "Couldn't download the receipt": "Kvitteringen kunne ikke hentes",
+  "Get paid and track payments.": "Få betaling, og følg dine betalinger.",
+  "Change what they can see": "Skift, hvad personen kan se",
+  "One fee for every session. It is the same here and in Billing.": "Ét honorar for hver session. Det er det samme her og under Fakturering.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Korte guidede trin til, når noget er svært. Vælg, hvad du står med, og lav et af dem.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Små færdigheder, du gentager de fleste dage, så de falder let, når du har brug for dem.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Rolige lyde, der hjælper dig med at hvile, sove eller koncentrere dig."
 }

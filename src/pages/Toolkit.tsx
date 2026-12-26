@@ -160,7 +160,11 @@ export default function Toolkit() {
                 );
               })}
             </div>
-
+            <p className="mt-5 px-1 text-[15px] leading-relaxed text-muted-foreground">
+              {view === 'exercises' ? say("Short guided steps for when something is hard. Choose what you're dealing with, then do one.")
+                : view === 'sounds' ? say('Calm sounds to help you rest, sleep or concentrate.')
+                : say('Small skills to repeat most days, so they come easily when you need them.')}
+            </p>
           </>
         )}
 

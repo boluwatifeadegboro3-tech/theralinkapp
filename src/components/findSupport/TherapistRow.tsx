@@ -8,15 +8,13 @@ function initialsOf(name: string) {
 }
 
 /**
- * One quiet row per therapist on Find a therapist: who they are, how they
- * work and what they help with. The whole row opens their profile, where a
- * session is requested, so the list never repeats a button on every card.
+ * One quiet row per therapist on Find a therapist: their name, their approach
+ * and how they meet. Everything else is on their profile, one tap away.
  */
 export function TherapistRow({ t: therapist }: { t: DiscoverableTherapist }) {
   const { t } = useTranslation('therapist');
   const name = therapist.public_display_name || therapist.nickname || t('therapistRow.therapist', 'Therapist');
   const photo = therapist.public_photo_url || therapist.therapist_avatar_url;
-  const years = therapist.public_years_experience;
   const format = (therapist.public_session_format || '').toString();
   const formatLabel = format === 'online'
     ? t('therapistRow.video', 'Video')
@@ -27,10 +25,8 @@ export function TherapistRow({ t: therapist }: { t: DiscoverableTherapist }) {
         : '';
   const meta = [
     therapist.public_modality,
-    years ? t('therapistRow.years', { count: years, defaultValue: '{{count}} years' }) : '',
     formatLabel,
   ].filter(Boolean).join(' · ');
-  const topics = (therapist.public_focus_areas ?? []).slice(0, 3).join(', ');
   const closed = therapist.public_accepting_clients === false;
 
   return (
@@ -47,8 +43,7 @@ export function TherapistRow({ t: therapist }: { t: DiscoverableTherapist }) {
       )}
       <span className="min-w-0 flex-1">
         <span className="block font-display text-[19px] leading-tight text-foreground">{name}</span>
-        {meta && <span className="mt-0.5 block text-[13px] text-muted-foreground">{meta}</span>}
-        {topics && <span className="mt-1.5 block text-[13.5px] leading-5 text-foreground/80">{topics}</span>}
+        {meta && <span className="mt-1 block text-[13.5px] text-muted-foreground">{meta}</span>}
         {closed && <span className="mt-1 block text-[12.5px] font-medium text-muted-foreground">{t('therapistRow.notTaking', 'Not taking new clients')}</span>}
       </span>
       <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />

@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "கோரிக்கையை நிராகரிக்கவும். உங்கள் வாடிக்கையாளர் பணம் செலுத்தியிருந்தால், முழுத் தொகையும் திரும்பக் கிடைக்கும்.",
   "Choose a day": "ஒரு நாளைத் தேர்ந்தெடுக்கவும்",
   "In a longer block, they can ask for any hour that fits a session.": "நீண்ட நேர இடைவெளியில், ஒரு அமர்வு பொருந்தும் எந்த மணிநேரத்தையும் அவர்கள் கேட்கலாம்.",
-  "Keep the change going": "மாற்றத்தைத் தொடருங்கள்"
+  "Keep the change going": "மாற்றத்தைத் தொடருங்கள்",
+  "Booked": "முன்பதிவு செய்யப்பட்டது",
+  "Requested": "கோரப்பட்டது",
+  "Session receipt": "அமர்வு ரசீது",
+  "Download receipt": "ரசீதைப் பதிவிறக்கு",
+  "Couldn't download the receipt": "ரசீதைப் பதிவிறக்க முடியவில்லை",
+  "Get paid and track payments.": "கட்டணம் பெறுங்கள், பணம் வருவதைக் கண்காணியுங்கள்.",
+  "Change what they can see": "அவர் எதைப் பார்க்கலாம் என்பதை மாற்று",
+  "One fee for every session. It is the same here and in Billing.": "ஒவ்வொரு அமர்வுக்கும் ஒரே கட்டணம். இங்கும் பில்லிங்கிலும் அது ஒன்றே.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "ஏதாவது கடினமாக இருக்கும்போது உதவும் சிறிய வழிகாட்டப்பட்ட படிகள். நீங்கள் எதிர்கொள்வதைத் தேர்ந்தெடுத்து, ஒன்றைச் செய்யுங்கள்.",
+  "Small skills to repeat most days, so they come easily when you need them.": "பெரும்பாலான நாட்களில் மீண்டும் செய்யும் சிறிய திறன்கள்; தேவைப்படும்போது அவை எளிதாக வரும்.",
+  "Calm sounds to help you rest, sleep or concentrate.": "ஓய்வெடுக்க, தூங்க அல்லது கவனம் செலுத்த உதவும் அமைதியான ஒலிகள்."
 }

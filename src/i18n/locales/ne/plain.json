@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "अनुरोध अस्वीकार गर्नुहोस्। तपाईंको क्लाइन्टले पैसा तिरेको भए पूरै रकम फिर्ता पाउनुहुन्छ।",
   "Choose a day": "एउटा दिन छान्नुहोस्",
   "In a longer block, they can ask for any hour that fits a session.": "लामो समयमा, एउटा सत्र अट्ने जुनसुकै घण्टा उनीहरूले माग्न सक्छन्।",
-  "Keep the change going": "परिवर्तन कायम राख्नुहोस्"
+  "Keep the change going": "परिवर्तन कायम राख्नुहोस्",
+  "Booked": "बुक भयो",
+  "Requested": "अनुरोध गरियो",
+  "Session receipt": "सत्रको रसिद",
+  "Download receipt": "रसिद डाउनलोड गर्नुहोस्",
+  "Couldn't download the receipt": "रसिद डाउनलोड गर्न सकिएन",
+  "Get paid and track payments.": "भुक्तानी पाउनुहोस् र भुक्तानीहरू हेर्नुहोस्।",
+  "Change what they can see": "उहाँले के देख्न सक्नुहुन्छ बदल्नुहोस्",
+  "One fee for every session. It is the same here and in Billing.": "हरेक सत्रको एउटै शुल्क। यहाँ र बिलिङमा यो उस्तै हो।",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "केही गाह्रो हुँदा छोटा निर्देशित चरणहरू। तपाईं केसँग जुधिरहनुभएको छ छान्नुहोस्, अनि एउटा गर्नुहोस्।",
+  "Small skills to repeat most days, so they come easily when you need them.": "धेरैजसो दिन दोहोर्‍याउने साना सीपहरू, ताकि चाहिँदा सजिलै आऊन्।",
+  "Calm sounds to help you rest, sleep or concentrate.": "आराम, निद्रा वा एकाग्रतामा मद्दत गर्ने शान्त ध्वनिहरू।"
 }

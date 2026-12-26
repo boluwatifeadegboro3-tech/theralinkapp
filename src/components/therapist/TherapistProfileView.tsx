@@ -13,8 +13,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { currencyOptions } from '@/lib/currencyUtils';
+import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
+import { formatSessionFee } from '@/lib/sessionFee';
+import { SessionFeeRow } from './SessionFeeRow';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
@@ -160,6 +161,8 @@ export function TherapistProfileView({
     return [];
   };
 
+  const savedFee = useSavedSessionFee(user?.id);
+
   const saveSection = async (sectionKey: string, payload: Record<string, any>) => {
     if (!user) return;
     setSaving(sectionKey);
@@ -220,11 +223,7 @@ export function TherapistProfileView({
 
   const saveFees = () =>
     saveSection('fees', {
-      therapist_hourly_rate: profile.therapist_hourly_rate ?? null,
-      therapist_currency: profile.therapist_currency ?? null,
       therapist_fees_note: profile.therapist_fees_note?.trim() || null,
-      session_fee_min: profile.session_fee_min ?? null,
-      session_fee_max: profile.session_fee_max ?? null,
       sliding_scale_note: profile.sliding_scale_note?.trim() || null,
       therapist_available: !!profile.therapist_available,
       session_length_minutes: profile.session_length_minutes ?? null,
@@ -284,21 +283,23 @@ export function TherapistProfileView({
     clinical: [listText(profile.therapist_modalities, 2), listText(profile.therapist_specialties, 2)].filter(Boolean).join(' · '),
     fit: listText(profile.public_client_types) || listText(profile.public_style_descriptors),
     credentials: (profile.education_details || '').split('\n')[0] || listText(profile.professional_memberships, 2),
-    fees: [profile.therapist_hourly_rate ? `${profile.therapist_currency || ''} ${profile.therapist_hourly_rate}`.trim() : '', formats.join(', ')].filter(Boolean).join(' · '),
+    fees: [savedFee.fee ? formatSessionFee(savedFee.fee) : '', formats.join(', ')].filter(Boolean).join(' · '),
   };
+  // Free sessions are allowed, but most therapists want a fee; a failed read never counts as missing.
+  const feeMissing = !savedFee.loading && !savedFee.failed && !savedFee.fee;
   const missing = {
     identity: !profile.short_bio && !profile.therapist_bio,
     clinical: !summaries.clinical,
     fit: !summaries.fit,
     credentials: !summaries.credentials,
-    fees: !profile.therapist_hourly_rate || formats.length === 0,
+    fees: feeMissing || formats.length === 0,
   };
   const checks: { done: boolean; label: string }[] = [
     { done: !!profile.avatar_url, label: t('therapistProfileView.need.photo', 'a photo') },
     { done: !missing.identity, label: t('therapistProfileView.need.bio', 'a short bio') },
     { done: !missing.clinical, label: t('therapistProfileView.need.clinical', 'how you work') },
     { done: !missing.fit, label: t('therapistProfileView.need.fit', 'who you work with') },
-    { done: !!profile.therapist_hourly_rate, label: t('therapistProfileView.need.fees', 'your fees') },
+    { done: !feeMissing, label: t('therapistProfileView.need.fees', 'your fees') },
     { done: formats.length > 0, label: t('therapistProfileView.need.formats', 'your session formats') },
     { done: !missing.credentials, label: t('therapistProfileView.need.credentials', 'your training') },
   ];
@@ -672,28 +673,12 @@ export function TherapistProfileView({
         </Group>
         <Group title={t('therapistProfileView.groups.sessions', 'Sessions')}>
         <Section value="fees" title={t('therapistProfileView.sections.fees.title')} missingLabel={missingLabel} summary={summaries.fees} missing={missing.fees}>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.hourlyRate')}</Label>
-              <Input type="number" value={profile.therapist_hourly_rate || ''} onChange={(e) => set('therapist_hourly_rate', parseInt(e.target.value) || null)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.currency')}</Label>
-              <Select value={profile.therapist_currency || ''} onValueChange={(v) => set('therapist_currency', v)}>
-                <SelectTrigger>
-                  <SelectValue placeholder={t('therapistProfileView.fields.currencyPlaceholder')} />
-                </SelectTrigger>
-                <SelectContent>
-                  {currencyOptions(t).map(({ code, label }) => (
-                    <SelectItem key={code} value={code}>{label}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.sessionLengthMinutes')}</Label>
-              <Input type="number" value={profile.session_length_minutes || ''} onChange={(e) => set('session_length_minutes', parseInt(e.target.value) || null)} placeholder="50" />
-            </div>
+          <SessionFeeRow saved={savedFee} className="rounded-2xl border border-border/70 px-4 py-4" />
+          <p className="text-[13px] text-muted-foreground">{say('One fee for every session. It is the same here and in Billing.')}</p>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="profile-session-length" className="text-xs">{t('therapistProfileView.fields.sessionLengthMinutes')}</Label>
+            <Input id="profile-session-length" type="number" value={profile.session_length_minutes || ''} onChange={(e) => set('session_length_minutes', parseInt(e.target.value) || null)} placeholder="50" />
           </div>
 
           <div className="space-y-1.5">
@@ -705,18 +690,6 @@ export function TherapistProfileView({
               placeholder={t('therapistProfileView.fields.feesNotePlaceholder')}
             />
           </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.feeRangeMin')}</Label>
-              <Input type="number" value={profile.session_fee_min || ''} onChange={(e) => set('session_fee_min', parseFloat(e.target.value) || null)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.feeRangeMax')}</Label>
-              <Input type="number" value={profile.session_fee_max || ''} onChange={(e) => set('session_fee_max', parseFloat(e.target.value) || null)} />
-            </div>
-          </div>
-          <p className="text-[11px] text-muted-foreground">{t('therapistProfileView.fields.feeRangeHelp')}</p>
 
           <div className="space-y-1.5">
             <Label className="text-xs">{t('therapistProfileView.fields.slidingScaleNote')}</Label>
@@ -781,7 +754,7 @@ export function TherapistProfileView({
               <span className="min-w-0">
                 <span className="block text-[15px] font-semibold text-foreground">{t('therapistProfileView.billingRow', 'Billing and plan')}</span>
                 <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
-                  {t('therapistProfileView.billingSummary', '{{count}} active clients · plans, invoices and superbills', { count: activeClients.length })}
+                  {say('Get paid and track payments.')}
                 </span>
               </span>
               <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />

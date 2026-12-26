@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "ارفض الطلب. إذا كان عميلك قد دفع، فسيسترد المبلغ كاملاً.",
   "Choose a day": "اختر يومًا",
   "In a longer block, they can ask for any hour that fits a session.": "في الفترة الأطول، يمكنهم طلب أي ساعة تتسع لجلسة كاملة.",
-  "Keep the change going": "واصل التغيير"
+  "Keep the change going": "واصل التغيير",
+  "Booked": "محجوز",
+  "Requested": "تم الطلب",
+  "Session receipt": "إيصال الجلسة",
+  "Download receipt": "تنزيل الإيصال",
+  "Couldn't download the receipt": "تعذّر تنزيل الإيصال",
+  "Get paid and track payments.": "احصل على أجرك وتابع المدفوعات.",
+  "Change what they can see": "تغيير ما يمكنه رؤيته",
+  "One fee for every session. It is the same here and in Billing.": "رسوم واحدة لكل جلسة، وهي نفسها هنا وفي الفوترة.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "خطوات قصيرة وموجّهة عندما يصعب عليك أمر ما. اختر ما تمر به ثم نفّذ واحدة.",
+  "Small skills to repeat most days, so they come easily when you need them.": "مهارات صغيرة تكررها معظم الأيام، لتأتيك بسهولة عندما تحتاجها.",
+  "Calm sounds to help you rest, sleep or concentrate.": "أصوات هادئة تساعدك على الراحة أو النوم أو التركيز."
 }

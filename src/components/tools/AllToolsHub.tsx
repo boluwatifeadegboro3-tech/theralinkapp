@@ -169,9 +169,9 @@ function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void
                 <span className="font-semibold">{say('Use it when:')} </span>{whenToUse}
               </p>
             )}
-            <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[11px] text-secondary-foreground">
+            {tool.time && <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[11px] text-secondary-foreground">
               <Clock className="h-3 w-3" aria-hidden /> {tool.time}
-            </span>
+            </span>}
           </div>
           <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180 transition-colors group-hover:text-primary" aria-hidden />
         </div>
@@ -391,7 +391,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       <div className="space-y-5">
         <PhotoHeader
           image={sectionPhoto(activeSection.id)}
-          kicker={`${activeTool.time} · ${activeSection.label}`}
+          kicker={[activeTool.time, activeSection.label].filter(Boolean).join(' · ')}
           title={activeTool.title}
           subtitle={activeTool.description}
           back={{ label: t('allToolsHub.backTo', { defaultValue: 'Back to {{section}}', section: activeSection.label }), onClick: backFromTool }}
@@ -521,7 +521,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
                       <span className="block text-[15px] font-semibold leading-snug text-foreground">{tool.title}</span>
                       <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{tool.description}</span>
                     </span>
-                    <span className="shrink-0 text-[12px] text-muted-foreground">{tool.time}</span>
+                    {tool.time && <span className="max-w-24 shrink-0 text-right text-[12px] text-muted-foreground">{tool.time}</span>}
                     <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
                   </button>
                 </li>

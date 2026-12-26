@@ -27,7 +27,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { nextOpenTimes, openDays, tooSoonToRefund } from '@/lib/openTimes';
+import { bookingDays, nextOpenTimes, tooSoonToRefund } from '@/lib/openTimes';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { useClientUnreadMessageCount } from '@/hooks/useClientUnreadMessageCount';
@@ -705,8 +705,12 @@ export default function MyTherapist() {
 
   const upcomingSessions = sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date());
   const pastSessions = sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date());
-  const days = openDays(nextOpenTimes(availabilitySlots, connection.therapistTimezone, { isTaken: isSlotTaken }));
-  const openDay = days.find((d) => d.key === pickedDay) ?? days[0];
+  const openTimes = nextOpenTimes(availabilitySlots, connection.therapistTimezone, { isTaken: isSlotTaken });
+  const days = openTimes.length === 0 ? [] : bookingDays(openTimes, [
+    ...upcomingSessions.map((s) => ({ start: new Date(s.scheduled_for), state: 'booked' as const })),
+    ...pendingRequests.map((r) => ({ start: new Date(r.proposed_time), state: 'requested' as const })),
+  ]);
+  const openDay = days.find((d) => d.key === pickedDay) ?? days.find((d) => d.times.some((time) => !time.state)) ?? days[0];
 
   return (
     <div className="min-h-screen bg-background">
@@ -909,24 +913,16 @@ export default function MyTherapist() {
                     <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{tT('workspace.sessions.upcoming')}</p>
                     <div className="space-y-2">
                       {upcomingSessions.slice(1).map(session => (
-                        <div key={session.id}>
-                          <VideoSessionCard
-                            session={session}
-                            onJoin={(session) => navigate(`/session/${session.id}`)}
-                            onCancel={cancelConfirmedSession}
-                            showCancelButton
-                          />
-                          <button
-                            type="button"
-                            className="mt-1 text-xs text-primary hover:underline"
-                            onClick={() => {
-                              setRescheduleOriginalSession(session);
-                              openBooking();
-                            }}
-                          >
-                            {t('myTherapist.requestReschedule')}
-                          </button>
-                        </div>
+                        <VideoSessionCard
+                          key={session.id}
+                          session={session}
+                          onJoin={(session) => navigate(`/session/${session.id}`)}
+                          onCancel={cancelConfirmedSession}
+                          onReschedule={() => {
+                            setRescheduleOriginalSession(session);
+                            openBooking();
+                          }}
+                        />
                       ))}
                     </div>
                   </div>
@@ -1025,7 +1021,12 @@ export default function MyTherapist() {
                       })}
                     </div>
                     <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                      {openDay.times.map(({ start }) => (
+                      {openDay.times.map(({ start, state }) => state ? (
+                        <p key={start.getTime()} className="flex min-h-12 flex-col items-center justify-center rounded-xl bg-forest/10 text-forest">
+                          <span className="text-[15px] font-semibold leading-tight">{format(start, 'HH:mm')}</span>
+                          <span className="text-[11.5px] leading-tight">{state === 'booked' ? say('Booked') : say('Requested')}</span>
+                        </p>
+                      ) : (
                         <button
                           key={start.getTime()}
                           type="button"

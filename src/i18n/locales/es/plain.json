@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "Rechaza la solicitud. Si tu cliente pagó, recibirá el reembolso completo.",
   "Choose a day": "Elige un día",
   "In a longer block, they can ask for any hour that fits a session.": "En un bloque más largo, pueden pedir cualquier hora en la que quepa una sesión.",
-  "Keep the change going": "Mantén el cambio"
+  "Keep the change going": "Mantén el cambio",
+  "Booked": "Reservado",
+  "Requested": "Solicitado",
+  "Session receipt": "Recibo de la sesión",
+  "Download receipt": "Descargar recibo",
+  "Couldn't download the receipt": "No se pudo descargar el recibo",
+  "Get paid and track payments.": "Cobra y sigue tus pagos.",
+  "Change what they can see": "Cambiar lo que puede ver",
+  "One fee for every session. It is the same here and in Billing.": "Una sola tarifa para cada sesión. Es la misma aquí y en Facturación.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Pasos breves y guiados para cuando algo es difícil. Elige lo que te pasa y haz uno.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Pequeñas habilidades para repetir casi cada día, para que te salgan con facilidad cuando las necesites.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Sonidos tranquilos para ayudarte a descansar, dormir o concentrarte."
 }

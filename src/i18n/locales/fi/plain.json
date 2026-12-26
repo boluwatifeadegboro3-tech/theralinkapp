@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "Hylkää pyyntö. Jos asiakkaasi on maksanut, hän saa koko summan takaisin.",
   "Choose a day": "Valitse päivä",
   "In a longer block, they can ask for any hour that fits a session.": "Pidemmältä ajalta he voivat pyytää mitä tahansa tuntia, johon istunto mahtuu.",
-  "Keep the change going": "Pidä muutos yllä"
+  "Keep the change going": "Pidä muutos yllä",
+  "Booked": "Varattu",
+  "Requested": "Pyydetty",
+  "Session receipt": "Istunnon kuitti",
+  "Download receipt": "Lataa kuitti",
+  "Couldn't download the receipt": "Kuittia ei voitu ladata",
+  "Get paid and track payments.": "Vastaanota maksuja ja seuraa niitä.",
+  "Change what they can see": "Muuta, mitä hän voi nähdä",
+  "One fee for every session. It is the same here and in Billing.": "Yksi hinta jokaisesta istunnosta. Se on sama täällä ja laskutuksessa.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Lyhyitä ohjattuja vaiheita vaikeisiin hetkiin. Valitse, mikä sinua painaa, ja tee yksi.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Pieniä taitoja, joita toistetaan lähes joka päivä, jotta ne tulevat helposti, kun tarvitset niitä.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Rauhallisia ääniä, jotka auttavat lepäämään, nukkumaan tai keskittymään."
 }

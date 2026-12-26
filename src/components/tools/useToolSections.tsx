@@ -277,7 +277,8 @@ export function useToolSections(t: (key: string) => string): Section[] {
       id: tl.id,
       title: t(`allToolsHub.sections.${s.id}.tools.${tl.id}.title`),
       description: t(`allToolsHub.sections.${s.id}.tools.${tl.id}.description`),
-      time: t(`allToolsHub.sections.${s.id}.tools.${tl.id}.time`),
+      // Past results has no length. An empty text comes back as its own name, so never show that.
+      time: tl.id === 'assessment-history' ? '' : t(`allToolsHub.sections.${s.id}.tools.${tl.id}.time`),
       component: tl.component,
       externalPath: tl.externalPath,
     })),

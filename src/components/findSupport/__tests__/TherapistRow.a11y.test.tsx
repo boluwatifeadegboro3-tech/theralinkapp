@@ -16,8 +16,8 @@ describe('Find a therapist list and Help me choose', () => {
     const { container } = render(<ul><li><TherapistRow t={amara} /></li><li><TherapistRow t={{ ...amara, id: 't2', public_display_name: 'Sam Doe', public_accepting_clients: false }} /></li></ul>);
     const row = screen.getByRole('link', { name: /amara okafor/i });
     expect(row).toHaveAttribute('href', '/therapists/t1');
-    expect(row).toHaveTextContent('CBT · 9 years · Video');
-    expect(row).toHaveTextContent('Anxiety, Sleep, Stress');
+    expect(row).toHaveTextContent('CBT · Video');
+    expect(row).not.toHaveTextContent('Anxiety');
     expect(screen.getByText('Not taking new clients')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /request a session/i })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();

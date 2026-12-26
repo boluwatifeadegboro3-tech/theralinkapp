@@ -1,16 +1,14 @@
 
 import { pdfDateLanguage } from '@/lib/pdfWords';
 
-interface SuperbillInput {
+interface ReceiptInput {
   therapistName: string;
   clientName: string;
   sessionDate: string;
   amount: number;
   currency: string;
-  cptCode: string | null;
-  diagnosisCode: string | null;
   paidStatus: string;
-  /** Practitioner credentials rows, e.g. [['NPI','123…']]. */
+  /** Practitioner credentials rows, e.g. [['Address','…']]. */
   practitionerRows?: Array<[string, string]>;
   copy: {
     title: string;
@@ -18,22 +16,20 @@ interface SuperbillInput {
     therapist: string;
     client: string;
     sessionDate: string;
-    cptCode: string;
-    diagnosisCode: string;
     amount: string;
     paymentStatus: string;
-    disclaimer: string;
+    disclaimer?: string;
   };
 }
 
 /**
- * Generates a one-page superbill-style receipt PDF for a single session
+ * Generates a one-page receipt PDF for a single session
  * charge, reusing the same lazy-jsPDF + margin/heading/body helper pattern
  * already established in ClientDataExportCard.tsx. Entirely client-side —
  * no new edge function, since RLS already lets the client read everything
  * this needs.
  */
-export async function generateSuperbillPdf(input: SuperbillInput) {
+export async function generateReceiptPdf(input: ReceiptInput) {
   const { default: jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const pageW = doc.internal.pageSize.getWidth();
@@ -87,15 +83,13 @@ export async function generateSuperbillPdf(input: SuperbillInput) {
   writeHeading(input.copy.sessionDate);
   writeRow(input.copy.sessionDate, input.sessionDate);
   writeRow(input.copy.amount, `${input.amount.toFixed(2)} ${input.currency.toUpperCase()}`);
-  if (input.cptCode) writeRow(input.copy.cptCode, input.cptCode);
-  if (input.diagnosisCode) writeRow(input.copy.diagnosisCode, input.diagnosisCode);
   writeRow(input.copy.paymentStatus, input.paidStatus);
   y += 4;
 
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(8);
   doc.setTextColor(130);
-  const lines = doc.splitTextToSize(input.copy.disclaimer, usableW);
+  const lines = doc.splitTextToSize(input.copy.disclaimer ?? '', usableW);
   for (const line of lines) {
     doc.text(line, margin, y);
     y += 4;

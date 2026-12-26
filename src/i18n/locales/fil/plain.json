@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "Tanggihan ang kahilingan. Kung nagbayad ang kliyente mo, buo ang refund na matatanggap niya.",
   "Choose a day": "Pumili ng araw",
   "In a longer block, they can ask for any hour that fits a session.": "Sa mas mahabang oras, puwede silang humiling ng anumang oras na kasya ang isang session.",
-  "Keep the change going": "Ipagpatuloy ang pagbabago"
+  "Keep the change going": "Ipagpatuloy ang pagbabago",
+  "Booked": "Naka-book",
+  "Requested": "Hiniling",
+  "Session receipt": "Resibo ng session",
+  "Download receipt": "I-download ang resibo",
+  "Couldn't download the receipt": "Hindi ma-download ang resibo",
+  "Get paid and track payments.": "Mabayaran at subaybayan ang mga bayad.",
+  "Change what they can see": "Baguhin ang puwede nilang makita",
+  "One fee for every session. It is the same here and in Billing.": "Iisang bayad sa bawat session. Pareho ito rito at sa Billing.",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "Maiikling hakbang na may gabay kapag may mahirap. Piliin ang pinagdaraanan mo, saka gawin ang isa.",
+  "Small skills to repeat most days, so they come easily when you need them.": "Maliliit na kasanayang uulitin halos araw-araw, para madali itong lumabas kapag kailangan mo.",
+  "Calm sounds to help you rest, sleep or concentrate.": "Mahinahong tunog para tulungan kang magpahinga, matulog o mag-concentrate."
 }

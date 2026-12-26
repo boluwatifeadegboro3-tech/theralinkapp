@@ -5868,5 +5868,16 @@
   "Decline the request. If your client paid, they get a full refund.": "অনুরোধটি প্রত্যাখ্যান করুন। আপনার ক্লায়েন্ট টাকা দিয়ে থাকলে পুরো টাকা ফেরত পাবেন।",
   "Choose a day": "একটি দিন বেছে নিন",
   "In a longer block, they can ask for any hour that fits a session.": "দীর্ঘ সময়ের ক্ষেত্রে, একটি সেশন ধরে এমন যেকোনো ঘণ্টা তারা চাইতে পারেন।",
-  "Keep the change going": "পরিবর্তন ধরে রাখুন"
+  "Keep the change going": "পরিবর্তন ধরে রাখুন",
+  "Booked": "বুক করা হয়েছে",
+  "Requested": "অনুরোধ করা হয়েছে",
+  "Session receipt": "সেশনের রসিদ",
+  "Download receipt": "রসিদ ডাউনলোড করুন",
+  "Couldn't download the receipt": "রসিদ ডাউনলোড করা যায়নি",
+  "Get paid and track payments.": "পারিশ্রমিক নিন এবং পেমেন্টের হিসাব রাখুন।",
+  "Change what they can see": "তিনি কী দেখতে পারেন তা বদলান",
+  "One fee for every session. It is the same here and in Billing.": "প্রতিটি সেশনের জন্য একটিই ফি। এখানে ও বিলিংয়ে তা একই।",
+  "Short guided steps for when something is hard. Choose what you're dealing with, then do one.": "কিছু কঠিন লাগলে ছোট নির্দেশিত ধাপ। আপনি কীসের মধ্য দিয়ে যাচ্ছেন তা বেছে নিন, তারপর একটি করুন।",
+  "Small skills to repeat most days, so they come easily when you need them.": "ছোট দক্ষতা, যা বেশির ভাগ দিন অনুশীলন করলে দরকারের সময় সহজে আসে।",
+  "Calm sounds to help you rest, sleep or concentrate.": "বিশ্রাম, ঘুম বা মনোযোগে সাহায্য করার শান্ত শব্দ।"
 }

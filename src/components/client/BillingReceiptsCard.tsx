@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { generateSuperbillPdf } from '@/lib/generateSuperbillPdf';
+import { generateReceiptPdf } from '@/lib/generateReceiptPdf';
 import { pdfT } from '@/lib/pdfWords';
 import { billingProfileRows, type BillingProfile } from '@/lib/billingProfile';
 import { useSay } from '@/i18n/plain';
@@ -21,8 +21,6 @@ interface SessionCharge {
   session_date: string;
   amount: number;
   currency: string;
-  cpt_code: string | null;
-  diagnosis_code: string | null;
   paid_status: 'unpaid' | 'paid' | 'waived';
 }
 
@@ -33,7 +31,7 @@ interface BillingReceiptsCardProps {
 
 /**
  * Lets a connected client see what their therapist charged them and
- * download a receipt they can submit to their own insurance. Self-reported
+ * download a receipt.
  * When the therapist has linked Stripe, unpaid charges can be paid by card
  * and the money goes straight to the therapist.
  */
@@ -104,7 +102,7 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
       try {
         const { data, error } = await supabase
           .from('session_charges' as any)
-          .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status')
+          .select('id, session_date, amount, currency, paid_status')
           .eq('client_id', user.id)
           .eq('therapist_id', therapistUserId)
           // Unpaid booking holds are paid from the session time picker, not here.
@@ -143,21 +141,19 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
     const [{ data: billing }, { data: me }] = await Promise.all([
       supabase
         .from('therapist_billing_profiles' as any)
-        .select('practice_name, npi, license_number, license_state, taxonomy_code, practice_address, practice_phone')
+        .select('practice_name, license_number, license_state, practice_address, practice_phone')
         .eq('therapist_id', therapistUserId)
         .maybeSingle(),
       supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle(),
     ]);
     const pdfText = pdfT(t);
-    generateSuperbillPdf({
+    generateReceiptPdf({
       therapistName,
       clientName: ((me as { full_name?: string | null } | null)?.full_name || user.email) ?? '',
       practitionerRows: billingProfileRows(billing as unknown as BillingProfile | null),
       sessionDate: charge.session_date,
       amount: charge.amount,
       currency: charge.currency,
-      cptCode: charge.cpt_code,
-      diagnosisCode: charge.diagnosis_code,
       paidStatus: statusLabel(charge.paid_status),
       copy: {
         title: pdfText('billingReceiptsCard.pdf.title'),
@@ -165,8 +161,6 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
         therapist: pdfText('billingReceiptsCard.pdf.therapist'),
         client: pdfText('billingReceiptsCard.pdf.client'),
         sessionDate: pdfText('billingReceiptsCard.pdf.sessionDate'),
-        cptCode: pdfText('billingReceiptsCard.pdf.cptCode'),
-        diagnosisCode: pdfText('billingReceiptsCard.pdf.diagnosisCode'),
         amount: pdfText('billingReceiptsCard.pdf.amount'),
         paymentStatus: pdfText('billingReceiptsCard.pdf.paymentStatus'),
         disclaimer: pdfText('billingReceiptsCard.pdf.disclaimer'),
