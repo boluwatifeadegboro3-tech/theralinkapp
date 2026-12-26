@@ -2,6 +2,7 @@
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import Stripe from 'https://esm.sh/stripe@18.5.0'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -66,6 +67,33 @@ Deno.serve(async (req) => {
     if (!isAdmin) {
       return new Response(JSON.stringify({ error: 'Only org admins can delete' }), {
         status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    // Stop the payments first. If that fails nothing is deleted, because the
+    // licence row is the only record of which subscription to cancel.
+    const { data: plan, error: planError } = await supabaseAdmin
+      .from('organization_licenses')
+      .select('stripe_subscription_id')
+      .eq('organization_id', organization_id)
+      .maybeSingle()
+    let paymentsStopped = !planError
+    if (plan?.stripe_subscription_id) {
+      try {
+        const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, { apiVersion: '2025-08-27.basil' })
+        const sub = await stripe.subscriptions.retrieve(plan.stripe_subscription_id)
+        if (sub.status !== 'canceled' && sub.status !== 'incomplete_expired') await stripe.subscriptions.cancel(sub.id)
+      } catch (e) {
+        if ((e as { code?: string })?.code !== 'resource_missing') {
+          console.error('Could not cancel the subscription:', e)
+          paymentsStopped = false
+        }
+      }
+    }
+    if (!paymentsStopped) {
+      return new Response(JSON.stringify({ error: 'Failed to delete organization' }), {
+        status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
