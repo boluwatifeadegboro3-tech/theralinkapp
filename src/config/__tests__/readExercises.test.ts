@@ -25,6 +25,14 @@ const COURSES = new Set([
   'Living well with long-term illness and pain', 'Understanding and easing panic attacks', "Health worries that won't settle",
   'Intrusive thoughts and OCD', 'After a betrayal', 'Separating well: the end of a long relationship',
   'When work is wearing you down', 'Study pressure and exam stress', 'Shame, guilt and being too hard on yourself', 'Menopause, hormones and mood', "When home doesn't feel safe", 'Growing older with purpose', 'Pregnancy and early parenthood', 'Facing fears and phobias',
+  "When gambling has taken hold",
+  "Recovering from self-harm",
+  "Jealousy and insecurity in love",
+  "Parenting a teenager",
+  "Adoption and fostering: building a family",
+  "Sex and closeness without pressure",
+  "Living with long-term tiredness",
+  "After losing someone to suicide",
 ]);
 
 describe('read extras', () => {
