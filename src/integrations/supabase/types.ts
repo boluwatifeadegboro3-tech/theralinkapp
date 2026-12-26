@@ -7607,6 +7607,8 @@ export type Database = {
           push_prompt_dismissed_at: string | null
           push_reminder_hour: number
           push_weekly_progress: boolean
+          quiet_from: string | null
+          quiet_until: string | null
           share_everything_with_therapist: boolean
           share_history_on_connect: boolean
           text_size: string
@@ -7641,6 +7643,8 @@ export type Database = {
           push_prompt_dismissed_at?: string | null
           push_reminder_hour?: number
           push_weekly_progress?: boolean
+          quiet_from?: string | null
+          quiet_until?: string | null
           share_everything_with_therapist?: boolean
           share_history_on_connect?: boolean
           text_size?: string
@@ -7674,6 +7678,8 @@ export type Database = {
           push_prompt_dismissed_at?: string | null
           push_reminder_hour?: number
           push_weekly_progress?: boolean
+          quiet_from?: string | null
+          quiet_until?: string | null
           share_everything_with_therapist?: boolean
           share_history_on_connect?: boolean
           text_size?: string

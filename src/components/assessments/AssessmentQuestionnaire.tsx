@@ -16,6 +16,7 @@ import {
   getAssessmentInfo,
   useClinicalAssessments, isSelfHarmQuestion } from '@/hooks/useClinicalAssessments';
 import { toast } from '@/hooks/use-toast';
+import { useBackOverride } from '@/lib/backOverride';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 
 interface AssessmentQuestionnaireProps {
@@ -62,6 +63,8 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
       setCurrentQuestion(prev => prev - 1);
     }
   };
+
+  useBackOverride(currentQuestion > 0 ? handleBack : onCancel);
 
   const handleSubmit = async () => {
     if (!allAnswered) return;

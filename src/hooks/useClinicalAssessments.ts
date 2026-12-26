@@ -325,6 +325,8 @@ export function useClinicalAssessments(clientId?: string) {
   const { t } = useTranslation('assessments');
   const [assessments, setAssessments] = useState<ClinicalAssessment[]>([]);
   const [loading, setLoading] = useState(true);
+  /** The past results could not be read: never show that as "none yet". */
+  const [failed, setFailed] = useState(false);
 
   const targetUserId = clientId || user?.id;
 
@@ -332,6 +334,7 @@ export function useClinicalAssessments(clientId?: string) {
     if (!targetUserId) return;
 
     setLoading(true);
+    setFailed(false);
     try {
       const { data, error } = await supabase
         .from('clinical_assessments')
@@ -350,6 +353,7 @@ export function useClinicalAssessments(clientId?: string) {
       setAssessments(parsed);
     } catch (err: any) {
       console.error('Failed to fetch assessments:', err);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -392,14 +396,7 @@ export function useClinicalAssessments(clientId?: string) {
 
     setAssessments(prev => [newAssessment, ...prev]);
 
-    toast({
-      title: t('toasts.assessmentCompletedTitle'),
-      description: t('toasts.assessmentCompletedDescription', {
-        name: info.name,
-        score: totalScore,
-        severity: getSeverityLabel(t, severity),
-      }),
-    });
+    toast({ title: t('toasts.assessmentCompletedTitle') });
 
     return newAssessment;
   }, [user, toast, t]);
@@ -468,6 +465,7 @@ export function useClinicalAssessments(clientId?: string) {
   return {
     assessments,
     loading,
+    failed,
     submitAssessment,
     getLatestAssessment,
     getAssessmentsByType,

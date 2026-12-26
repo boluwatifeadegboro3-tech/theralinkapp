@@ -19,7 +19,6 @@ import { useSmartBack } from '@/hooks/useSmartBack';
 import {
   ProfileSection,
   LocationSection,
-  NotificationSettings,
   AppearanceSettings,
   PrivacySettings,
   SecuritySettings,
@@ -29,7 +28,7 @@ import {
   ClientDataExportCard
 } from '@/components/settings';
 import { LanguageSettings } from '@/components/settings/LanguageSettings';
-import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
+import { NotificationChoices } from '@/components/settings/NotificationChoices';
 import { ConnectTherapistCard } from '@/components/settings/ConnectTherapistCard';
 import { JoinOrganisationSection } from '@/components/settings/JoinOrganisationSection';
 
@@ -57,29 +56,13 @@ let themeSyncedFromServerThisSession = false;
 interface UserPreferences {
   theme: string;
   text_size: TextSize;
-  checkin_reminder_enabled: boolean;
-  email_circle_reminders: boolean;
-  email_weekly_summary: boolean;
-  email_progress_milestones: boolean;
-  daily_quote_enabled: boolean;
   default_capacity_level: string;
-  morning_stabilization_enabled: boolean;
-  midday_reset_enabled: boolean;
-  night_intercept_enabled: boolean;
 }
 
 const defaultPreferences: UserPreferences = {
   theme: 'light',
   text_size: 'medium',
-  checkin_reminder_enabled: false,
-  email_circle_reminders: true,
-  email_weekly_summary: true,
-  email_progress_milestones: true,
-  daily_quote_enabled: false,
   default_capacity_level: 'moderate',
-  morning_stabilization_enabled: false,
-  midday_reset_enabled: false,
-  night_intercept_enabled: false,
 };
 
 // Reusable collapsible section wrapper
@@ -213,15 +196,7 @@ export default function Profile() {
         setPreferences({
           theme: nextTheme,
           text_size: nextTextSize,
-          checkin_reminder_enabled: data.checkin_reminder_enabled ?? false,
-          email_circle_reminders: data.email_circle_reminders ?? true,
-          email_weekly_summary: data.email_weekly_summary ?? true,
-          email_progress_milestones: data.email_progress_milestones ?? true,
-          daily_quote_enabled: data.daily_quote_enabled ?? false,
           default_capacity_level: data.default_capacity_level || 'moderate',
-          morning_stabilization_enabled: (data as any).morning_stabilization_enabled ?? false,
-          midday_reset_enabled: (data as any).midday_reset_enabled ?? false,
-          night_intercept_enabled: (data as any).night_intercept_enabled ?? false,
         });
         // Sync DB-stored theme into next-themes once per session (not on
         // every Profile visit — next-themes already persists the live theme
@@ -300,10 +275,6 @@ export default function Profile() {
         .upsert({
           user_id: user.id,
           theme: preferences.theme,
-          checkin_reminder_enabled: preferences.checkin_reminder_enabled,
-          email_circle_reminders: preferences.email_circle_reminders,
-          email_weekly_summary: preferences.email_weekly_summary,
-          email_progress_milestones: preferences.email_progress_milestones,
           default_capacity_level: preferences.default_capacity_level,
         }, { onConflict: 'user_id' });
 
@@ -358,14 +329,7 @@ export default function Profile() {
 
   const panels: Record<SettingsPanel, { title: string; body: ReactNode }> = {
     notifications: { title: t('settings:notifications.title', 'Notifications'), body: (
-      <>
-        <NotificationSettings
-          preferences={preferences}
-          onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
-          showCheckInReminder={userRole !== 'therapist' && userRole !== 'admin'}
-        />
-        <div className="mt-4"><NudgeTimeCard /></div>
-      </>
+      <NotificationChoices showCheckIn={userRole !== 'therapist' && userRole !== 'admin'} />
     ) },
     appearance: { title: t('settings:list.appearance', 'Appearance and text size'), body: (
       <AppearanceSettings

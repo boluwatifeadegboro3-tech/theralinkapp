@@ -1,315 +1,167 @@
-import { useSay } from '@/i18n/plain';
-import { BrandLoader } from '@/components/BrandLoader';
-import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useState, type ReactNode } from 'react';
+import { ChevronRight } from 'lucide-react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
-import { ArrowLeft, Brain, Heart, History, Activity } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useAuth } from '@/lib/auth';
+import { useSay } from '@/i18n/plain';
+import { format } from '@/lib/dateFormat';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { BrandLoader } from '@/components/BrandLoader';
+import { Button } from '@/components/ui/button';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
+import { AssessmentQuestionnaire } from '@/components/assessments/AssessmentQuestionnaire';
+import { CheckupResult } from '@/components/assessments/CheckupResult';
+import { CHECKUPS } from '@/lib/checkups';
 import {
-  AssessmentQuestionnaire,
-  AssessmentResults,
-  AssessmentHistory,
-} from '@/components/assessments';
-import {
-  useClinicalAssessments,
-  OFFERED_ASSESSMENT_TYPES,
-  AssessmentType,
-  getAssessmentInfo,
-  getSeverityLabel,
+  getSeverityLabel, OFFERED_ASSESSMENT_TYPES, reportsSelfHarm, useClinicalAssessments, type ClinicalAssessment, type AssessmentType,
 } from '@/hooks/useClinicalAssessments';
 
-const VALID_TYPES = OFFERED_ASSESSMENT_TYPES;
+const TITLE = 'mt-3 font-display text-[34px] font-normal leading-tight text-foreground';
+const LIST = 'overflow-hidden rounded-[22px] border border-card-border bg-card';
+const ITEM = 'tap flex min-h-[72px] items-center justify-between gap-4 border-b border-border/60 px-5 py-3.5 last:border-0 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring';
 
-const getAssessmentTiles = (t: TFunction) => [
-  {
-    type: 'phq9' as AssessmentType,
-    icon: Heart,
-    iconColor: 'text-rose-500',
-    badge: t('assessmentsPage.badges.depression'),
-    description: t('assessmentsPage.descriptions.phq9'),
-  },
-  {
-    type: 'gad7' as AssessmentType,
-    icon: Brain,
-    iconColor: 'text-blue-500',
-    badge: t('assessmentsPage.badges.anxiety'),
-    description: t('assessmentsPage.descriptions.gad7'),
-  },
-  {
-    type: 'dass21' as AssessmentType,
-    icon: Activity,
-    iconColor: 'text-violet-500',
-    badge: t('assessmentsPage.badges.dass21'),
-    description: t('assessmentsPage.descriptions.dass21'),
-  },
-];
-
-import { PhotoHeader } from '@/components/layout/PhotoHeader';
-import CHECKUPS_HERO from '@/assets/moments/saying-no.webp';
-import { momentImageForPath } from '@/lib/momentImages';
-
-/** Plain names for each check-up, with a calm photo and how long it takes. */
-const PLAIN: Record<AssessmentType, { name: string; minutes: string; photo: string }> = {
-  phq9: { name: 'Mood check', minutes: '2 to 3 min', photo: 'low' },
-  gad7: { name: 'Anxiety check', minutes: '2 min', photo: 'anxious' },
-  who5: { name: 'Wellbeing check', minutes: '1 min', photo: 'starting-again' },
-  dass21: { name: 'Mood, anxiety and stress', minutes: '5 min', photo: 'overwhelmed' },
-};
-
-const CHECKUP_GROUPS: { title: string; ids: AssessmentType[] }[] = [
-  { title: 'Quick check-ups', ids: ['phq9', 'gad7'] },
-  { title: 'Longer check-up', ids: ['dass21'] },
-];
-
+/** Check-ups: the newest result in one sentence, one page per check-up, and every past result. */
 export default function Assessment() {
   const { t } = useTranslation('assessments');
   const say = useSay();
   const { type } = useParams<{ type: string }>();
-  const navigate = useNavigate();
-  const { user, loading: authLoading } = useAuth();
-  const [showQuestionnaire, setShowQuestionnaire] = useState(false);
-  const [justCompleted, setJustCompleted] = useState(false);
-  const ASSESSMENT_TILES = getAssessmentTiles(t);
+  const [params] = useSearchParams();
+  const [answering, setAnswering] = useState(false);
+  const { assessments, loading, failed, refetch } = useClinicalAssessments();
 
-  const isHistoryView = type === 'history';
-  const assessmentType = VALID_TYPES.includes(type as AssessmentType)
-    ? (type as AssessmentType)
-    : null;
+  const isHistory = type === 'history';
+  const one = OFFERED_ASSESSMENT_TYPES.find((id) => id === type);
+  const name = (id: AssessmentType) => say(CHECKUPS[id].name);
+  /** The level and the date, or only the date after an answer about self-harm. */
+  const summary = (a: ClinicalAssessment, pattern: string) => [
+    reportsSelfHarm(a.assessment_type, a.responses) ? null : getSeverityLabel(t, a.severity, a.assessment_type === 'who5'),
+    format(new Date(a.created_at), pattern),
+  ].filter(Boolean).join(' · ');
+  const title = isHistory ? t('assessmentsPage.pastResults', 'Past results') : one ? name(one) : say('Your check-ups');
+  usePageMeta({ title, description: t('assessmentsPage.metaDescription') });
 
-  const { assessments, loading, getLatestAssessment, getAssessmentsByType, refetch } = useClinicalAssessments();
+  const guide = <p className="text-center text-[14px] text-muted-foreground">{say('A check-up is a guide, not a diagnosis.')}</p>;
 
-  usePageMeta({
-    title: isHistoryView
-      ? t('assessmentsPage.historyTitle')
-      : assessmentType
-      ? t('assessmentsPage.assessmentMetaTitle', { name: getAssessmentInfo(t, assessmentType).name })
-      : t('title'),
-    description: t('assessmentsPage.metaDescription'),
-  });
+  const content = (): ReactNode => {
+    if (loading) return <div className="flex justify-center py-20"><BrandLoader className="h-8 w-8" /></div>;
+    if (failed) return <LoadFailed className="mt-6" onRetry={refetch} />;
 
-  useEffect(() => {
-    if (!authLoading && !user) {
-      navigate('/auth');
+    if (isHistory) {
+      const picked = assessments.find((a) => a.id === params.get('result'));
+      if (picked) return <div className="mt-4 space-y-6"><CheckupResult result={picked} all={assessments} full heading="h1" />{guide}</div>;
+      return (
+        <>
+          <h1 className={TITLE}>{title}</h1>
+          {assessments.length === 0 ? (
+            <div className="mt-7 space-y-4">
+              <p className="text-[16px] text-muted-foreground">{say('Nothing here yet. Your results stay here after each check-up.')}</p>
+              <Button asChild className="h-12 rounded-full px-6"><Link to="/assessment" replace>{say('Your check-ups')}</Link></Button>
+            </div>
+          ) : (
+            <div className={`${LIST} mt-7`}>
+              {assessments.map((a) => (
+                <Link key={a.id} to={`/assessment/history?result=${a.id}`} className={ITEM}>
+                  <span className="min-w-0">
+                    <span className="block text-[16px] font-semibold text-foreground">{name(a.assessment_type)}</span>
+                    <span className="mt-0.5 block text-[14px] text-muted-foreground">{summary(a, 'd MMMM yyyy')}</span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+          )}
+        </>
+      );
     }
-  }, [user, authLoading, navigate]);
 
-  if (authLoading || loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <BrandLoader className="h-8 w-8" />
-      </div>
-    );
-  }
-
-  if (!user) return null;
-
-  // History view
-  if (isHistoryView) {
-    return (
-      <div className="min-h-screen bg-background pb-28 md:pb-8">
-        <DesktopShell>
-        <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
-          <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Link to="/dashboard">
-                <Button variant="ghost" size="icon">
-                  <ArrowLeft className="h-5 w-5" />
-                </Button>
-              </Link>
-              <TheralinkLogo size="sm" />
-            </div>
-            <h1 className="text-base font-bold text-primary">{t('assessmentsPage.historyTitle')}</h1>
+    if (one) {
+      const latest = assessments.find((a) => a.assessment_type === one);
+      if (latest) {
+        return (
+          <div className="mt-4 space-y-6">
+            <CheckupResult result={latest} all={assessments} full heading="h1">
+              <Button className="h-12 w-full rounded-full" onClick={() => setAnswering(true)}>{say('Take it again')}</Button>
+            </CheckupResult>
+            {guide}
           </div>
-        </header>
-        <main className="container mx-auto px-4 py-6">
-          <AssessmentHistory assessments={assessments} />
-        </main>
-        </DesktopShell>
-        <MobileBottomNav />
-      </div>
-    );
-  }
+        );
+      }
+      return (
+        <>
+          <h1 className={TITLE}>{title}</h1>
+          <p className="mt-3 text-[16px] leading-relaxed text-foreground/85">{say('A few questions about how you have been lately. It takes about {{minutes}} minutes.', { minutes: CHECKUPS[one].minutes })}</p>
+          <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{t('assessmentsPage.privacyNote')}</p>
+          <Button className="mb-6 mt-7 h-12 w-full rounded-full" onClick={() => setAnswering(true)}>{say('Start')}</Button>
+          {guide}
+        </>
+      );
+    }
 
-  // Assessment list (index)
-  if (!assessmentType) {
+    // Results from a check-up we no longer offer stay under past results.
+    const newest = assessments.find((a) => OFFERED_ASSESSMENT_TYPES.includes(a.assessment_type));
+    const others = OFFERED_ASSESSMENT_TYPES.filter((id) => id !== newest?.assessment_type);
     return (
-      <div className="min-h-screen bg-background pb-28 md:pb-8">
-        <DesktopShell>
-        <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
-          <PhotoHeader
-            image={CHECKUPS_HERO}
-            title={t('assessmentsPage.titlePlain', 'Check-ups')}
-            subtitle={t('assessmentsPage.introPlain2', 'A few questions to see how you are doing.')}
-            back={{ fallback: '/dashboard', label: t('assessmentsPage.back', 'Back') }}
-          >
-            <Link to="/assessment/history" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-card px-4 text-[14px] font-semibold text-foreground hover:bg-muted">
-              <History className="h-4 w-4" aria-hidden="true" />
-              {t('assessmentsPage.pastResults', 'Past results')}
-            </Link>
-          </PhotoHeader>
-
-          {CHECKUP_GROUPS.map((group) => (
-            <section key={group.title} aria-labelledby={`checkups-${group.ids[0]}`} className="mt-8">
-              <h2 id={`checkups-${group.ids[0]}`} className="font-display text-[22px] leading-tight text-foreground">{say(group.title)}</h2>
-              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-                {group.ids.map((id) => {
-                  const plain = PLAIN[id];
-                  const latest = getLatestAssessment(id);
-                  const img = momentImageForPath(`/moments/${plain.photo}`);
-                  return (
-                    <Link
-                      key={id}
-                      to={`/assessment/${id}`}
-                      className="on-photo tap group relative flex h-[150px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {img && <img src={img} alt="" width={400} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
-                      <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/25 to-transparent" aria-hidden="true" />
-                      {latest && (
-                        <span className="absolute left-3 top-3 max-w-[85%] truncate rounded-lg bg-card px-2 py-0.5 text-[11px] font-semibold text-forest">
-                          {t('assessmentsPage.lastResult', { result: getSeverityLabel(t, latest.severity, id === 'who5'), defaultValue: 'Last: {{result}}' })}
-                        </span>
-                      )}
-                      <span className="relative p-3">
-                        <span className="block font-display text-[17px] leading-tight text-background">{say(plain.name)}</span>
-                        <span className="mt-0.5 block text-[12px] text-background/85">{plain.minutes}</span>
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          ))}
-        </main>
-        </DesktopShell>
-
-        <MobileBottomNav />
-      </div>
-    );
-  }
-
-  // Specific assessment view
-  const info = getAssessmentInfo(t, assessmentType);
-  const latestAssessment = getLatestAssessment(assessmentType);
-  const previousAssessments = getAssessmentsByType(assessmentType);
-  const previousAssessment = previousAssessments.length > 1 ? previousAssessments[1] : undefined;
-
-  const handleComplete = () => {
-    setShowQuestionnaire(false);
-    setJustCompleted(true);
-    refetch();
-  };
-
-  const tile = ASSESSMENT_TILES.find((t) => t.type === assessmentType);
-  const Icon = tile?.icon ?? Brain;
-  const iconColor = tile?.iconColor ?? 'text-primary';
-
-  return (
-    <div className="min-h-screen bg-background pb-28 md:pb-8">
-      <DesktopShell>
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link to="/assessment">
-              <Button variant="ghost" size="icon">
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-            </Link>
-            <TheralinkLogo size="sm" />
-          </div>
-          <h1 className="text-base font-bold text-primary">{info.name}</h1>
-        </div>
-      </header>
-
-      <main className="container mx-auto px-4 py-6">
-        {showQuestionnaire ? (
-          <AssessmentQuestionnaire
-            type={assessmentType}
-            onComplete={handleComplete}
-            onCancel={() => setShowQuestionnaire(false)}
-          />
-        ) : justCompleted && latestAssessment ? (
-          <div className="max-w-2xl mx-auto space-y-6">
-            <AssessmentResults
-              assessment={latestAssessment}
-              previousAssessment={previousAssessment}
-              onRetake={() => setShowQuestionnaire(true)}
-            />
-            <div className="flex justify-center gap-4">
-              <Link to="/dashboard">
-                <Button variant="outline">{t('backToDashboard')}</Button>
-              </Link>
-              <Link to="/assessment/history">
-                <Button variant="outline">
-                  <History className="h-4 w-4 mr-2" />
-                  {t('assessmentsPage.viewHistory')}
-                </Button>
-              </Link>
-            </div>
+      <>
+        <h1 className={TITLE}>{title}</h1>
+        {newest ? (
+          <div className="mt-7">
+            <CheckupResult result={newest} all={assessments}>
+              <Button asChild className="h-12 w-full rounded-full"><Link to={`/assessment/${newest.assessment_type}`}>{say('See the full result')}</Link></Button>
+            </CheckupResult>
           </div>
         ) : (
-          <div className="max-w-2xl mx-auto">
-            <Card>
-              <CardHeader className="text-center">
-                <div className="mx-auto mb-4 p-4 rounded-full bg-primary/10 w-fit">
-                  <Icon className={`h-8 w-8 ${iconColor}`} />
-                </div>
-                <CardTitle className="text-base font-bold">{info.fullName}</CardTitle>
-                <CardDescription className="max-w-md mx-auto text-sm">
-                  {info.description}. {t('assessmentsPage.takesAbout', { minutes: info.questions.length <= 10 ? '2–3' : '5' })}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="bg-muted/50 p-4 rounded-xl space-y-2 text-sm">
-                  <p>
-                    {/* no-dashes-allow (numeric range 0–max) */}
-                    <strong>{t('assessmentsPage.questionsCount', { count: info.questions.length })}</strong>. {t('assessmentsPage.scoredRange', { max: info.responseOptions[info.responseOptions.length - 1].value, maxScore: info.maxScore })}
-                    {info.isInverted && ` ${t('assessmentsPage.higherScoresBetter')}`}
-                    {info.isDASS21 && ` ${t('assessmentsPage.threeSubscales')}`}
-                  </p>
-                  <p className="text-muted-foreground text-xs">
-                    {t('assessmentsPage.privacyNote')}
-                  </p>
-                </div>
-
-                {latestAssessment && (
-                  <Card>
-                  <CardContent className="p-4">
-                    <p className="text-xs text-muted-foreground mb-1">{t('assessmentsPage.previousResult')}</p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm">
-                        {t('results.score')}: <strong>{latestAssessment.total_score}/{info.maxScore}</strong>
-                        <span className="ml-2 text-muted-foreground capitalize">({latestAssessment.severity.replace('_', ' ')})</span>
-                      </span>
-                      <Link to="/assessment/history">
-                        <Button variant="link" size="sm" className="text-xs">{t('results.history')}</Button>
-                      </Link>
-                    </div>
-                  </CardContent>
-                  </Card>
-                )}
-
-                <div className="flex justify-center gap-4">
-                  <Link to="/assessment">
-                    <Button variant="outline">{t('assessmentsPage.cancel')}</Button>
-                  </Link>
-                  <Button onClick={() => setShowQuestionnaire(true)}>
-                    {latestAssessment ? t('retake') : t('start')}
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <p className="mt-2 text-[16px] text-muted-foreground">{t('assessmentsPage.introPlain2', 'A few questions to see how you are doing.')}</p>
         )}
-      </main>
-      </DesktopShell>
+        <section aria-labelledby="checkups-other" className="mt-8">
+          <h2 id="checkups-other" className={newest ? 'mb-2.5 text-[15px] text-muted-foreground' : 'sr-only'}>{say('Your other check-ups')}</h2>
+          <div className={LIST}>
+            {others.map((id) => {
+              const last = assessments.find((a) => a.assessment_type === id);
+              return (
+                <Link key={id} to={`/assessment/${id}`} className={ITEM}>
+                  <span className="min-w-0">
+                    <span className="block text-[16px] font-semibold text-foreground">{name(id)}</span>
+                    <span className="mt-0.5 block text-[14px] text-muted-foreground">
+                      {last ? summary(last, 'd MMMM') : say('Not taken yet')}
+                    </span>
+                  </span>
+                  {last ? <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" /> : <span className="shrink-0 text-[15px] font-semibold text-forest">{say('Start')}</span>}
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+        <div className="mt-6 space-y-5 text-center">
+          {assessments.length > 0 && (
+            <Link to="/assessment/history" className="inline-flex min-h-11 items-center text-[15px] font-semibold text-forest">{t('assessmentsPage.pastResults', 'Past results')}</Link>
+          )}
+          {guide}
+        </div>
+      </>
+    );
+  };
 
+  return (
+    <div className="min-h-screen bg-background pb-28 md:pb-10">
+      <DesktopShell>
+        <main className="px-5 py-5">
+          <div>
+            {/* Two levels in: wide-screen frames stretch a main's first level edge to edge. */}
+            <div className="mx-auto w-full max-w-xl">
+              {answering && one ? (
+                <AssessmentQuestionnaire type={one} onCancel={() => setAnswering(false)} onComplete={() => { setAnswering(false); refetch(); window.scrollTo(0, 0); }} />
+              ) : (
+                <>
+                  <SmartBackButton fallback={type ? '/assessment' : '/dashboard'} label="" ariaLabel={t('common:actions.back')} size="icon" className="-ml-2 h-11 w-11 rounded-full" />
+                  {content()}
+                </>
+              )}
+            </div>
+          </div>
+        </main>
+      </DesktopShell>
       <MobileBottomNav />
     </div>
   );
