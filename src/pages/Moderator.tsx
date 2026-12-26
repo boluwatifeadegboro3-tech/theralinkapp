@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { LoadFailed } from '@/components/common/LoadFailed';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import {
   ModeratorHeader,
@@ -27,6 +28,7 @@ import type {
 export default function Moderator() {
   const { t } = useTranslation('moderator');
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
+  const [flagsFailed, setFlagsFailed] = useState(false);
   const [logs, setLogs] = useState<ModerationLog[]>([]);
   const [circles, setCircles] = useState<CircleWithMembers[]>([]);
   const [usersWithStrikes, setUsersWithStrikes] = useState<ProfileWithStrikes[]>([]);
@@ -78,12 +80,9 @@ export default function Moderator() {
       { data: circleData, error: circleError },
       { data: strikeData },
     ] = await Promise.all([
-      supabase
-        .from('risk_flags')
-        .select('*')
-        .eq('resolved', false)
-        .order('created_at', { ascending: false })
-        .limit(20),
+      // Only people in circles this moderator runs, without the matched words
+      // and without therapists' private concerns; the function enforces it.
+      (supabase.rpc as any)('get_moderator_risk_flags') as Promise<{ data: RiskFlag[] | null; error: unknown }>,
       supabase
         .from('moderation_logs')
         .select('*')
@@ -94,6 +93,7 @@ export default function Moderator() {
     ]);
 
     reportError(t('moderatorPage.riskFlagsLoadLabel'), flagError);
+    setFlagsFailed(!!flagError);
     if (flagData) setRiskFlags(flagData);
 
     reportError(t('moderatorPage.moderationLogsLoadLabel'), logError);
@@ -281,7 +281,7 @@ export default function Moderator() {
             </div>
 
             <TabsContent value="flags" className="space-y-4">
-              <ModeratorFlagsTab
+              {flagsFailed ? <LoadFailed onRetry={() => void fetchData()} /> : <ModeratorFlagsTab
                 riskFlags={riskFlags}
                 resolvingFlagId={resolvingFlagId}
                 resolveNotes={resolveNotes}
@@ -289,7 +289,7 @@ export default function Moderator() {
                 onResolveFlag={handleResolveFlag}
                 onSetResolvingId={setResolvingFlagId}
                 onSetResolveNotes={setResolveNotes}
-              />
+              />}
             </TabsContent>
 
             <TabsContent value="circles" className="space-y-4">

@@ -4,6 +4,8 @@ export interface RiskFlag {
   reason: string;
   resolved: boolean;
   created_at: string;
+  /** This person has a therapist, who is the only one to close the flag. */
+  has_therapist?: boolean;
 }
 
 export interface ModerationLog {
