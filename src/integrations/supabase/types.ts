@@ -7607,6 +7607,8 @@ export type Database = {
           push_prompt_dismissed_at: string | null
           push_reminder_hour: number
           push_weekly_progress: boolean
+          quiet_from: string | null
+          quiet_until: string | null
           share_everything_with_therapist: boolean
           share_history_on_connect: boolean
           text_size: string
@@ -7641,6 +7643,8 @@ export type Database = {
           push_prompt_dismissed_at?: string | null
           push_reminder_hour?: number
           push_weekly_progress?: boolean
+          quiet_from?: string | null
+          quiet_until?: string | null
           share_everything_with_therapist?: boolean
           share_history_on_connect?: boolean
           text_size?: string
@@ -7674,6 +7678,8 @@ export type Database = {
           push_prompt_dismissed_at?: string | null
           push_reminder_hour?: number
           push_weekly_progress?: boolean
+          quiet_from?: string | null
+          quiet_until?: string | null
           share_everything_with_therapist?: boolean
           share_history_on_connect?: boolean
           text_size?: string
@@ -9141,6 +9147,17 @@ export type Database = {
           therapist_verified: boolean
         }[]
       }
+      get_moderator_risk_flags: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          has_therapist: boolean
+          id: string
+          reason: string
+          resolved: boolean
+          user_id: string
+        }[]
+      }
       get_my_organization_support: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -9170,6 +9187,13 @@ export type Database = {
           id: string
           nickname: string
           strikes_count: number
+        }[]
+      }
+      get_public_session_fee: {
+        Args: { p_therapist_id: string }
+        Returns: {
+          amount: number
+          currency: string
         }[]
       }
       get_reading_translations: {
@@ -9439,6 +9463,7 @@ export type Database = {
         Returns: undefined
       }
       rotate_invite_token: { Args: Record<PropertyKey, never>; Returns: string }
+      runs_circle_with: { Args: { p_user_id: string }; Returns: boolean }
       save_therapist_client_private_details: {
         Args: { p_changes: Json; p_therapist_client_id: string }
         Returns: undefined
