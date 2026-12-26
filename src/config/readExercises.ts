@@ -30,6 +30,9 @@ const OWN: Record<string, [[string, string], string]> = {
   'prescription-medicine-dependence': [['change-readiness', 'prepare-for-appointment'], 'Overcoming Addiction: Regaining Control'],
   'intimacy-and-closeness': [['intimacy-talk', 'intimacy-boundaries'], 'Relationship Stress'],
   'separation-anxiety': [['fear-first-ladder', 'reassurance-swap'], 'Anxiety Basics'],
+  'thoughts-of-harming-others': [['anger-time-out', 'urge-ten-minutes'], 'Emotional Control in Conflict'],
+  'being-exploited': [['unsafe-one-person', 'unsafe-safety-plan'], "When home doesn't feel safe"],
+  'self-neglect': [['one-small-win', 'reach-out'], 'Low Mood & Depression: Rebuilding Momentum'],
   retirement: [['change-retire-redundant', 'later-purpose'], 'Growing older with purpose'],
 };
 

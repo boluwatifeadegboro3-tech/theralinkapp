@@ -9,6 +9,7 @@ import { ReadingNotice } from '@/components/library/ReadingNotice';
 import { ArrowRight, Bookmark, BookmarkCheck, ChevronDown, Clock, MessageCircle } from 'lucide-react';
 import type { LibraryGuideCategory } from '@/config/libraryGuides';
 import { READ_NEXT_STEPS } from '@/config/readNextSteps';
+import { HUMAN_HELP_FIRST } from '@/config/humanHelpFirst';
 import { readExtras, TOOL_SECTION } from '@/config/readExercises';
 import { LIBRARY_LIST, PHRASE_LIST, SUBTOPICS, TOPIC_LIST, WELLBEING_AREAS, type GuideListing } from '@/config/libraryLists';
 import { tookOverBakedGuide } from '@/lib/bakedGuide';
@@ -566,8 +567,9 @@ export default function Library() {
         <section aria-labelledby="in-short" className="rounded-3xl border border-card-border bg-card p-4">
           <h2 id="in-short" className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{t('libraryPage.inShort', 'In short')}</h2>
           <p className="mt-1.5 text-[16px] leading-7 text-foreground">{read(guide.summary)}</p>
-          <p className="mt-2 text-[12.5px] text-muted-foreground">{t('libraryPage.lastReviewed', 'Last reviewed')} <time dateTime={guideUpdated(guide)}>{formatGuideDate(guideUpdated(guide))}</time></p>
+          <p className="mt-2 text-[12.5px] text-muted-foreground">{say('Last updated')} <time dateTime={guideUpdated(guide)}>{formatGuideDate(guideUpdated(guide))}</time></p>
         </section>
+        {HUMAN_HELP_FIRST.has(guide.id) && <Link to="/get-help" className="mt-4 flex items-center justify-between rounded-full bg-destructive px-6 py-4 font-semibold text-destructive-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2">{say('Get urgent human support')} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
         {guideText ? <>
         <div className="mt-8 space-y-8">
           {guideText.sections.map((sec, secIndex) => (
@@ -660,10 +662,10 @@ export default function Library() {
           );
         })()}
         <Link
-          to={guide.id === 'wellbeing-professional-help' ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guideText?.talkPrompt ? read(guideText.talkPrompt) : say('I just read "{{title}}". Can we talk about it?', { title: read(guide.title) }))}`}
+          to={guide.id === 'wellbeing-professional-help' || HUMAN_HELP_FIRST.has(guide.id) ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guideText?.talkPrompt ? read(guideText.talkPrompt) : say('I just read "{{title}}". Can we talk about it?', { title: read(guide.title) }))}`}
           className="mt-4 flex items-center justify-between rounded-full border border-border px-6 py-4 text-foreground font-medium transition-colors hover:border-primary/40"
         >
-          {guide.id === 'wellbeing-professional-help' ? say('Find a therapist') : say('Talk it through with Thera')} <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          {guide.id === 'wellbeing-professional-help' || HUMAN_HELP_FIRST.has(guide.id) ? say('Find a therapist') : say('Talk it through with Thera')} <MessageCircle className="h-4 w-4" aria-hidden="true" />
         </Link>
         <Button variant="outline" className="mt-4 w-full rounded-full h-12" onClick={() => (guideId ? navigate('/library') : setParams({}, { replace: false }))}>
           {say('Go back')}

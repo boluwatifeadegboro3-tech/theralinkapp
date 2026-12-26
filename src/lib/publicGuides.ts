@@ -6,6 +6,7 @@
  *
  * Node-safe: imported by vite.config.ts, so only plain config imports here.
  */
+import { HUMAN_HELP_FIRST } from '../config/humanHelpFirst';
 import { LIBRARY_GUIDES, type LibraryGuide } from '../config/libraryGuides';
 import { WELLBEING_TOPIC_GUIDES } from '../config/humanWellbeingMap';
 import { SEARCH_PHRASE_GUIDES } from '../config/searchPhraseGuides';
@@ -44,7 +45,7 @@ export function renderGuideArticle(g: LibraryGuide): string {
     // Same bar and gutters as the app on wide screens, so the swap does not move the words.
     + `<div class="hidden h-[69px] items-center justify-center border-b border-border font-display text-xl text-foreground md:flex">Theralink</div><div class="lg:px-6 xl:px-8">`
     + `<header class="relative h-[330px] w-full overflow-hidden bg-forest sm:h-[380px]"><div class="absolute inset-x-0 bottom-0 mx-auto max-w-2xl px-5 pb-5 text-background"><p class="flex items-center gap-1.5 text-[13px] opacity-90">${g.minutes} min read</p><h1 class="mt-1.5 font-display text-[32px] leading-[1.1] tracking-tight md:text-[40px]">${esc(g.title)}</h1></div></header>`
-    + `<div class="mx-auto w-full max-w-2xl px-5 py-6 sm:px-6 md:max-w-none lg:px-0"><section class="rounded-3xl border border-card-border bg-card p-4"><p class="font-display text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">In short</p><p class="mt-1.5 text-[16px] leading-7 text-foreground">${esc(g.summary)}</p><p class="mt-2 text-[12.5px] text-muted-foreground">Last reviewed <time datetime="${updated}">${formatGuideDate(updated)}</time></p></section>`
+    + `<div class="mx-auto w-full max-w-2xl px-5 py-6 sm:px-6 md:max-w-none lg:px-0"><section class="rounded-3xl border border-card-border bg-card p-4"><p class="font-display text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">In short</p><p class="mt-1.5 text-[16px] leading-7 text-foreground">${esc(g.summary)}</p><p class="mt-2 text-[12.5px] text-muted-foreground">Last updated <time datetime="${updated}">${formatGuideDate(updated)}</time></p></section>${HUMAN_HELP_FIRST.has(g.id) ? '<a class="mt-4 block rounded-full bg-destructive px-6 py-4 font-semibold text-destructive-foreground" href="/get-help">Get urgent human support</a>' : ''}`
     + `<div class="mt-8 space-y-8">${sections}</div>${faq}${relatedHtml}${refs}`
     + `<p class="mt-4 text-xs italic text-muted-foreground">For learning only. It does not replace advice from your therapist or doctor. If you are in danger now, visit <a class="underline" href="/get-help">Get help now</a>.</p><p class="mt-4"><a class="font-semibold text-forest underline" href="/library">More reads in the Theralink Library</a></p></div></div></article>`;
 }
