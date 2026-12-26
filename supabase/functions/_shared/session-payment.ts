@@ -5,6 +5,15 @@ const THREE_DECIMAL = new Set(['bhd', 'jod', 'kwd', 'omr', 'tnd']);
 // No smaller coin, but Stripe still wants hundredths, in whole units only.
 const WHOLE_UNITS = new Set(['isk', 'ugx']);
 
+/**
+ * Stripe shows the price in the client's own currency where it supports that
+ * currency, adds its conversion cost to the client's price and pays the
+ * therapist the exact fee. Never convert a fee ourselves. On the pinned API
+ * version `amount_total` and `currency` stay in the therapist's currency, so
+ * the checks below still compare against the fee.
+ */
+export const PAY_IN_OWN_CURRENCY = { adaptive_pricing: { enabled: true } } as const;
+
 export const toMinorUnits = (amount: number, currency: string) => {
   const code = currency.toLowerCase();
   if (ZERO_DECIMAL.has(code)) return Math.round(amount);

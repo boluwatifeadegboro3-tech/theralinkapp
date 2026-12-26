@@ -4,8 +4,9 @@ import { supabase } from '@/integrations/supabase/client';
 /**
  * Best guess at the client's own currency, from the device time zone first
  * (it follows where someone actually is) and the language region second.
- * Only used to show an approximate price; the card is always charged in the
- * therapist's currency and the client's bank converts it.
+ * Only used to show an approximate price before payment. On the payment page
+ * Stripe shows the exact price in the client's currency where it can; elsewhere
+ * the card is charged in the therapist's currency and the bank converts it.
  */
 const ZONE_CURRENCY: Record<string, string> = {
   'Africa/Lagos': 'NGN', 'Africa/Accra': 'GHS', 'Africa/Nairobi': 'KES', 'Africa/Johannesburg': 'ZAR',

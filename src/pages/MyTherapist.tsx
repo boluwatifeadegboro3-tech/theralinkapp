@@ -1222,7 +1222,7 @@ export default function MyTherapist() {
               <li className="flex items-start gap-2.5">
                 <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
                 <span>{t('myTherapist.payFirst', 'You pay now and {{name}} gets your request.', { name: connection.therapistName })}
-                {approxFee && <span className="block text-muted-foreground">{t('myTherapist.payApprox', 'About {{approx}} in your currency. Your bank converts it, so {{name}} gets the full fee.', { approx: approxFee, name: connection.therapistName })} <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t('myTherapist.ratesCredit', 'Rates by ExchangeRate-API')}</a></span>}</span>
+                {approxFee && <span className="block text-muted-foreground">{tT('profilePage.feeApprox', { approx: approxFee, defaultValue: 'About {{approx}} in your currency' })}. {say('Paying from another country can cost a little more, because your money is converted. You see the price before you pay.')} <a href={RATES_CREDIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t('myTherapist.ratesCredit', 'Rates by ExchangeRate-API')}</a></span>}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />

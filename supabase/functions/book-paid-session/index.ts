@@ -10,7 +10,7 @@ import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { refundSessionCharge } from '../_shared/refund-session-charge.ts';
 import { paymentReturnOrigin } from '../_shared/payment-return-origin.ts';
-import { toMinorUnits, checkoutMatchesCharge } from '../_shared/session-payment.ts';
+import { PAY_IN_OWN_CURRENCY, toMinorUnits, checkoutMatchesCharge } from '../_shared/session-payment.ts';
 import { fulfillPaidBooking } from '../_shared/paid-booking.ts';
 
 const json = (body: unknown, status = 200) =>
@@ -152,6 +152,7 @@ Deno.serve(async (req) => {
       const whenText = when.toUTCString().replace(/:00 GMT$/, " UTC");
       const session = await stripe.checkout.sessions.create({
         mode: "payment",
+      ...PAY_IN_OWN_CURRENCY,
         customer_email: user.email ?? undefined,
         line_items: [{ quantity: 1, price_data: { currency, unit_amount: amountMinor, product_data: { name: `Therapy session request, ${whenText}`, description: "Refunded in full if your therapist declines." } } }],
         payment_intent_data: { metadata: { charge_id: charge.id }, ...(user.email ? { receipt_email: user.email } : {}) },
@@ -253,6 +254,7 @@ Deno.serve(async (req) => {
     const when = new Date(slot).toUTCString().replace(/:00 GMT$/, " UTC");
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      ...PAY_IN_OWN_CURRENCY,
       customer_email: user.email ?? undefined,
       line_items: [{ quantity: 1, price_data: { currency, unit_amount: amountMinor, product_data: { name: `Therapy session, ${when}` } } }],
       payment_intent_data: { metadata: { charge_id: charge.id }, ...(user.email ? { receipt_email: user.email } : {}) },

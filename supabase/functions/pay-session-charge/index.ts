@@ -10,7 +10,7 @@ import { z } from "npm:zod@3.23.8";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { paymentReturnOrigin } from '../_shared/payment-return-origin.ts';
-import { toMinorUnits, mayAccessCharge, checkoutMatchesCharge, verifiedCardPayment } from '../_shared/session-payment.ts';
+import { PAY_IN_OWN_CURRENCY, toMinorUnits, mayAccessCharge, checkoutMatchesCharge, verifiedCardPayment } from '../_shared/session-payment.ts';
 
 // Theralink's share of each card payment, in percent. 0 = therapist keeps it all.
 const PLATFORM_FEE_PERCENT = 0;
@@ -91,6 +91,7 @@ Deno.serve(async (req) => {
     const fee = Math.floor((amountMinor * PLATFORM_FEE_PERCENT) / 100);
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      ...PAY_IN_OWN_CURRENCY,
       customer_email: user.email ?? undefined,
       line_items: [{
         quantity: 1,
@@ -108,7 +109,7 @@ Deno.serve(async (req) => {
       metadata: { charge_id: charge.id },
       success_url: `${origin}/my-therapist?paid=${charge.id}`,
       cancel_url: `${origin}/my-therapist`,
-    }, { stripeAccount: acct.stripe_account_id, idempotencyKey: `session-charge:${charge.id}:${charge.stripe_checkout_session_id ?? 'first'}:${amountMinor}:${charge.currency}` });
+    }, { stripeAccount: acct.stripe_account_id, idempotencyKey: `session-charge-own-currency:${charge.id}:${charge.stripe_checkout_session_id ?? 'first'}:${amountMinor}:${charge.currency}` });
     const { error: saveError } = await admin.from("session_charges").update({ stripe_checkout_session_id: session.id }).eq("id", charge.id).eq('paid_status', 'unpaid');
     if (saveError) throw new Error('Could not save Checkout reference');
     return json({ url: session.url });
