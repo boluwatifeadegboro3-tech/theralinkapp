@@ -6063,5 +6063,6 @@
   "See the support they offer": "ดูความช่วยเหลือที่องค์กรมีให้",
   "Welcome to Theralink": "ยินดีต้อนรับสู่ Theralink",
   "Count me in the totals": "นับฉันรวมในยอดรวม",
-  "{{org}} sees only how many people use Theralink, never who.": "{{org}} เห็นเพียงจำนวนคนที่ใช้ Theralink ไม่เห็นว่าเป็นใคร"
+  "{{org}} sees only how many people use Theralink, never who.": "{{org}} เห็นเพียงจำนวนคนที่ใช้ Theralink ไม่เห็นว่าเป็นใคร",
+  "This page tells you when a client goes quiet, has overdue practices, has a safety flag, or finishes a practice.": "หน้านี้จะบอกคุณเมื่อผู้รับบริการเงียบไป มีแบบฝึกเลยกำหนด มีการแจ้งเตือนด้านความปลอดภัย หรือทำแบบฝึกเสร็จ"
 }

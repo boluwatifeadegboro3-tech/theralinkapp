@@ -6063,5 +6063,6 @@
   "See the support they offer": "Sundukları desteği gör",
   "Welcome to Theralink": "Theralink’e hoş geldiniz",
   "Count me in the totals": "Beni toplamlara dahil et",
-  "{{org}} sees only how many people use Theralink, never who.": "{{org}} yalnızca kaç kişinin Theralink kullandığını görür, kim olduğunu asla."
+  "{{org}} sees only how many people use Theralink, never who.": "{{org}} yalnızca kaç kişinin Theralink kullandığını görür, kim olduğunu asla.",
+  "This page tells you when a client goes quiet, has overdue practices, has a safety flag, or finishes a practice.": "Bu sayfa, bir danışan sessizleştiğinde, gecikmiş uygulaması olduğunda, güvenlik uyarısı olduğunda ya da bir uygulamayı bitirdiğinde size haber verir."
 }

@@ -174,7 +174,7 @@ export default function SupportTickets() {
             ) : (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <h1 className="text-lg font-semibold text-foreground">{ticket.subject}</h1>
+                  <h2 className="text-lg font-semibold text-foreground">{ticket.subject}</h2>
                   <Badge variant={statusTone(ticket.status)}>{t(`supportTickets.status.${ticket.status}`)}</Badge>
                 </div>
                 <div className="space-y-3">
@@ -220,12 +220,7 @@ export default function SupportTickets() {
       <DesktopShell><PageHeader title={t('supportTickets.title')} />
         <main className="w-full px-4 py-6 max-w-2xl mx-auto space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <div>
-              <h1 className="text-xl font-semibold text-foreground flex items-center gap-2">
-                <LifeBuoy className="h-5 w-5 text-primary" /> {t('supportTickets.title')}
-              </h1>
-              <p className="text-sm text-muted-foreground mt-1">{t('supportTickets.description')}</p>
-            </div>
+            <p className="text-sm text-muted-foreground">{t('supportTickets.description')}</p>
             <Dialog open={createOpen} onOpenChange={setCreateOpen}>
               <DialogTrigger asChild>
                 <Button size="sm" className="shrink-0 gap-1.5">

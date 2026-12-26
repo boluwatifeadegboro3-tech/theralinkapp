@@ -996,6 +996,7 @@ export default function Therapist() {
             activeClients={activeClients}
             onNavigate={goToView}
             onManageAvailability={() => goToProfileSection('availability')}
+            onAddClient={() => setInviteOpen(true)}
             onOpenSessionNotes={(clientId) => { setWorkspaceClientId(clientId); goToView('workspace'); }}
           />
         );
