@@ -33,6 +33,9 @@ import { REMAINING_REWRITES_6 } from './libraryGuidesClinical24';
 import { GUIDE_DEPTH_1 } from './libraryDepth1';
 import { GUIDE_DEPTH_2 } from './libraryDepth2';
 import { GUIDE_DEPTH_3 } from './libraryDepth3';
+import { TOPIC_SUMMARIES } from './libraryTopicSummaries';
+import { GUIDE_DEPTH_4 } from './libraryDepth4';
+import { GUIDE_DEPTH_5 } from './libraryDepth5';
 const CLINICAL_GUIDES = [...CLINICAL_1, ...CLINICAL_GUIDES_2, ...CLINICAL_GUIDES_3, ...CLINICAL_GUIDES_4, ...CLINICAL_GUIDES_5, ...CLINICAL_GUIDES_6, ...CLINICAL_GUIDES_7, ...CLINICAL_GUIDES_8, ...CLINICAL_GUIDES_9, ...CLINICAL_GUIDES_10, ...CLINICAL_GUIDES_11, ...CLINICAL_GUIDES_12, ...FAMILY_GUIDES, ...BRAIN_GUIDES, ...HEALTH_GUIDES, ...CLOSENESS_GUIDES, ...SAFETY_GUIDES];
 const GUIDE_REWRITES = { ...BASE_REWRITES, ...ANXIETY_REWRITES, ...FAMILY_REWRITES, ...EATING_REWRITES, ...IDENTITY_REWRITES, ...HEALTH_REWRITES, ...EVERYDAY_REWRITES_A, ...EVERYDAY_REWRITES_B, ...PRESSURE_REWRITES_A, ...PRESSURE_REWRITES_B, ...PRESSURE_REWRITES_C, ...PRESSURE_REWRITES_D, ...REMAINING_REWRITES_1, ...REMAINING_REWRITES_2, ...REMAINING_REWRITES_3, ...REMAINING_REWRITES_4, ...REMAINING_REWRITES_5, ...REMAINING_REWRITES_6 };
 /**
@@ -1485,11 +1488,13 @@ for (const guide of LIBRARY_GUIDES) {
 
 // Extra depth for reads that were complete but short: new sections go just
 // before "When to look for more support", so that stays last.
-const GUIDE_DEPTH = { ...GUIDE_DEPTH_1, ...GUIDE_DEPTH_2, ...GUIDE_DEPTH_3 };
+const GUIDE_DEPTH = { ...GUIDE_DEPTH_1, ...GUIDE_DEPTH_2, ...GUIDE_DEPTH_3, ...GUIDE_DEPTH_4, ...GUIDE_DEPTH_5 };
 for (const guide of LIBRARY_GUIDES) {
   const depth = GUIDE_DEPTH[guide.id];
   if (!depth) continue;
-  const at = guide.sections.findIndex((sec) => sec.heading === 'When to look for more support');
+  const at = guide.sections.findIndex((sec) => sec.heading === 'When to look for more support' || sec.heading === 'Choosing the right support');
+  if (GUIDE_DEPTH_4[guide.id] || GUIDE_DEPTH_5[guide.id]) guide.updated = '2026-12-26';
+  if (TOPIC_SUMMARIES[guide.id]) guide.summary = TOPIC_SUMMARIES[guide.id];
   const extra = depth.sections.filter((sec) => !guide.sections.some((own) => own.heading === sec.heading));
   guide.sections.splice(at === -1 ? guide.sections.length : at, 0, ...extra.map((sec) => ({ ...sec })));
   for (const ref of depth.extraReferences ?? []) if (!guide.references.includes(ref)) guide.references.push(ref);
