@@ -10,11 +10,23 @@ import type { LibraryGuideCategory } from './libraryGuides';
  */
 type Rule = [RegExp, [string, string], string?];
 
+/**
+ * Reads with their own exercises and course, by exact id. Kept out of RULES,
+ * because courses and their lessons also choose from RULES, in order.
+ */
+const OWN: Record<string, [[string, string], string]> = {
+  'intergenerational-trauma': [['family-old-roles', 'looking-back'], 'Old family patterns, present body'],
+  codependency: [['boundary-builder', 'pleasing-own-wants'], 'Boundaries without guilt'],
+  'adult-sibling-conflict': [['family-old-roles', 'family-limits'], 'Old family patterns, present body'],
+  'empty-nest': [['change-loss-and-gain', 'values-compass'], 'Life Transitions & Uncertainty'],
+  'tourettes-and-tics': [['neuro-explain', 'adjustments-plan'], 'Working with your brain'],
+  'dyscalculia-dysgraphia': [['adjustments-plan', 'neuro-explain'], 'Working with your brain'],
+  'memory-worries': [['later-memory-worry', 'health-appointment-notes'], 'After the appointment'],
+  impulsivity: [['urge-ten-minutes', 'habit-trigger-chain'], 'Emotional Regulation'],
+  'neurological-conditions': [['health-identity-illness', 'pacing-plan'], 'Living well with long-term illness and pain'],
+};
+
 const RULES: Rule[] = [
-  [/intergenerational/, ['family-old-roles', 'looking-back'], 'Old family patterns, present body'],
-  [/codependen/, ['boundary-builder', 'pleasing-own-wants'], 'Boundaries without guilt'],
-  [/sibling/, ['family-old-roles', 'family-limits'], 'Old family patterns, present body'],
-  [/empty-nest/, ['change-loss-and-gain', 'values-compass'], 'Life Transitions & Uncertainty'],
   [/suicid|self-harm|crisis/, ['crisis-plan', 'ask-someone']],
   [/domestic-abuse|coercive|abusive|unsafe-at-home|controlling-relationship/, ['unsafe-signs', 'unsafe-safety-plan'], "When home doesn't feel safe"],
   [/professional-help|getting-help|therapy/, ['session-prep', 'prepare-for-appointment']],
@@ -391,6 +403,7 @@ export interface ReadExtras {
 }
 
 export function readExtras(id: string, category: LibraryGuideCategory): ReadExtras {
+  if (OWN[id]) return { exercises: OWN[id][0], course: OWN[id][1] };
   const rule = RULES.find(([re]) => re.test(id));
   const [fallbackExercises, fallbackCourse] = FALLBACK[category] ?? FALLBACK.anxiety;
   return {
@@ -405,7 +418,7 @@ export function readExtras(id: string, category: LibraryGuideCategory): ReadExtr
  * so a lesson never lists reads on another subject.
  */
 export function readsForCourse(courseName: string, ids: string[]): string[] {
-  return ids.filter((id) => COURSE_USING_READ[id] === courseName || RULES.find(([re]) => re.test(id))?.[2] === courseName);
+  return ids.filter((id) => COURSE_USING_READ[id] === courseName || (OWN[id]?.[1] ?? RULES.find(([re]) => re.test(id))?.[2]) === courseName);
 }
 
 /** Daily practice group that suits an exercise's subject. */
