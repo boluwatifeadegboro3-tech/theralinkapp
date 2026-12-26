@@ -280,7 +280,10 @@
       "viewAllResources": "Visa alla krisresurser",
       "continueAnyway": "Fortsätt chatta med Thera trots allt",
       "notMonitored": "Ingen på Theralink följer det här samtalet, och ingen kommer att höra av sig. Kontakta någon av dessa nu. Det är människor som kan hjälpa.",
-      "therapistNote": "Om du fortsätter får din terapeut ett kort meddelande om att du kanske har det svårt. Det kan dröja timmar eller dagar innan det blir läst."
+      "therapistNote": "Om du fortsätter får din terapeut ett kort meddelande om att du kanske har det svårt. Det kan dröja timmar eller dagar innan det blir läst.",
+      "therapistSent": "Din terapeut får en kort notis om att du kanske har det svårt. Det kan ta timmar eller dagar innan den läses.",
+      "moveAway": "Om du riskerar att skada någon, gå bort från personen nu och kontakta något av dessa ställen.",
+      "safeChip": "Jag är trygg, det är bara tungt"
     },
     "getHelpLink": "Få hjälp nu",
     "pausedMoment": "Din plats i {{title}} är sparad",

@@ -287,7 +287,10 @@
       "viewAllResources": "Bekijk Alle Crisishulpbronnen",
       "continueAnyway": "Toch verdergaan met chatten met Thera",
       "notMonitored": "Niemand bij Theralink kijkt mee met dit gesprek en niemand neemt contact met je op. Neem nu contact op met een van deze. Het zijn mensen die kunnen helpen.",
-      "therapistNote": "Als je doorgaat, krijgt je therapeut een kort bericht dat je het misschien moeilijk hebt. Het kan uren of dagen duren voor dat gezien wordt."
+      "therapistNote": "Als je doorgaat, krijgt je therapeut een kort bericht dat je het misschien moeilijk hebt. Het kan uren of dagen duren voor dat gezien wordt.",
+      "therapistSent": "Je therapeut krijgt een korte melding dat je het misschien moeilijk hebt. Het kan uren of dagen duren voordat die wordt gelezen.",
+      "moveAway": "Als je iemand iets zou kunnen aandoen, ga dan nu bij die persoon weg en neem contact op met een van deze diensten.",
+      "safeChip": "Ik ben veilig, het is gewoon zwaar"
     },
     "newChatLabel": "Nieuwe chat",
     "historyLabel": "Geschiedenis",

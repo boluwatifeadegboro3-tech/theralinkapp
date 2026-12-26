@@ -23,6 +23,13 @@ interface ChatMessageProps {
   offerSessionTopic?: boolean;
 }
 
+/** The two chips under Thera's fixed crisis reply arrive in English and are shown in the person's language. */
+function crisisChipLabel(chip: string, t: (key: string) => string): string | null {
+  if (chip === 'Get help now') return t('support:chatContainer.getHelpLink');
+  if (chip === "I'm safe, just struggling") return t('support:chatContainer.crisisDialog.safeChip');
+  return null;
+}
+
 export function ChatMessage({ message, analysis, onChipClick, offerSessionTopic }: ChatMessageProps) {
   const say = useSay();
   const { t } = useTranslation('support');
@@ -161,7 +168,7 @@ export function ChatMessage({ message, analysis, onChipClick, offerSessionTopic 
                     {/* A tool-linked chip carries a "::tool:<id>" marker (and a
                         Moment link a "::moment:<slug>" marker) for
                         onChipClick to parse — never shown to the user. */}
-                    {parseToolChip(parseMomentChip(chip).label).label}
+                    {crisisChipLabel(chip, t) ?? parseToolChip(parseMomentChip(chip).label).label}
                   </button>
                 ))}
               </div>

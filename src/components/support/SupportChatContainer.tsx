@@ -232,7 +232,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
       return;
     }
     if (c.includes('safe') && c.includes('struggling')) {
-      void doSend("I'm safe, just struggling. Can you stay with me?");
+      void doSend(t('support:chatContainer.crisisDialog.safeChip'));
       return;
     }
     if (c.includes('journal')) {

@@ -280,7 +280,10 @@
       "viewAllResources": "Hụ Akụrụngwa Mberede Niile",
       "continueAnyway": "Gaa n'ihu kparịta ụka na Thera na agbanyeghị",
       "notMonitored": "Ọ nweghị onye nọ na Theralink na-ele mkparịta ụka a, ọ nweghịkwa onye ga-akpọtụrụ gị. Biko kpọtụrụ otu n'ime ndị a ugbu a. Ha bụ ndị nwere ike inye aka.",
-      "therapistNote": "Ọ bụrụ na ị gaa n'ihu, onye na-agwọ gị ga-enweta obere ozi na ọ nwere ike ịbụ na ihe na-esiri gị ike. Ọ nwere ike were ọtụtụ awa ma ọ bụ ụbọchị tupu ọ hụ ya."
+      "therapistNote": "Ọ bụrụ na ị gaa n'ihu, onye na-agwọ gị ga-enweta obere ozi na ọ nwere ike ịbụ na ihe na-esiri gị ike. Ọ nwere ike were ọtụtụ awa ma ọ bụ ụbọchị tupu ọ hụ ya.",
+      "therapistSent": "Onye na-agwọ gị ga-enweta obere ozi na ọ nwere ike ihe na-esiri gị ike. O nwere ike were awa ma ọ bụ ụbọchị tupu ha ahụ ya.",
+      "moveAway": "Ọ bụrụ na ị nwere ike imerụ mmadụ ahụ, pụọ n'ebe onye ahụ nọ ugbu a ma kpọtụrụ otu n'ime ndị a.",
+      "safeChip": "Anọ m na nchekwa, ọ na-esiri m ike"
     },
     "getHelpLink": "Nweta enyemaka ugbu a",
     "pausedMoment": "Echekwala ebe i ruru na {{title}}",

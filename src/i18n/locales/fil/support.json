@@ -280,7 +280,10 @@
       "viewAllResources": "Tingnan ang Lahat ng Resource para sa Krisis",
       "continueAnyway": "Ituloy pa rin ang pakikipag-chat kay Thera",
       "notMonitored": "Walang sinuman sa Theralink ang nagbabantay sa usapang ito, at walang tatawag sa iyo. Makipag-ugnayan sa isa sa mga ito ngayon. Mga tao silang makakatulong.",
-      "therapistNote": "Kung magpapatuloy ka, makakatanggap ang therapist mo ng maikling tala na maaaring nahihirapan ka. Maaaring abutin ng ilang oras o araw bago nila ito makita."
+      "therapistNote": "Kung magpapatuloy ka, makakatanggap ang therapist mo ng maikling tala na maaaring nahihirapan ka. Maaaring abutin ng ilang oras o araw bago nila ito makita.",
+      "therapistSent": "Makakatanggap ang therapist mo ng maikling tala na maaaring nahihirapan ka. Maaaring abutin ng ilang oras o araw bago nila ito makita.",
+      "moveAway": "Kung maaari kang makasakit ng iba, lumayo ka na sa taong iyon ngayon at makipag-ugnayan sa isa sa mga ito.",
+      "safeChip": "Ligtas ako, nahihirapan lang"
     },
     "getHelpLink": "Humingi ng tulong ngayon",
     "pausedMoment": "Naka-save kung nasaan ka sa {{title}}",
