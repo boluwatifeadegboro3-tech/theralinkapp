@@ -572,22 +572,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Recognising anger before acting",
-        "body": "Anger can indicate a boundary, hurt or injustice, but it does not establish what another person intended. Notice early signs such as tension, rapid speech or an urge to send a message. If safe, pause the interaction before deciding how to respond. The goal is not to erase anger; it is to avoid acting in a way that harms you or someone else."
+        "body": "Anger can be useful. It tells you that something matters, or that something is not fair. The trouble starts when it decides for you: the message you wish you had not sent, the words you cannot take back. This read helps you notice it sooner, while you still have a choice."
       },
       {
         "title": "Bottling up and resentment",
-        "body": "Repeatedly agreeing while feeling unable to object can build resentment. Identify the specific unmet need or limit rather than collecting evidence that someone always disappoints you. A later, planned conversation may be clearer than an explosion. Some situations involve genuine unfairness that needs practical action. Feeling angry does not make you unreasonable for wanting change."
+        "body": "You say it is fine. It is not fine, and part of you is keeping count. Resentment often grows where something needed to be said and was not. This read is about finding out what that was, and saying it before it comes out as something else."
       },
       {
         "title": "Arguments, repair and safer communication",
-        "body": "During a safe disagreement, state the facts and a concrete request. Avoid threats, insults or trying to settle every past conflict at once. If you said something hurtful, acknowledge that specific action without blaming the emotion or demanding immediate forgiveness. A pause should include a plan to return when appropriate. Where violence is possible, create distance and seek help instead."
+        "body": "People who love each other argue. What matters is how it is done, and what happens afterwards. This read is about disagreeing without hurting each other, and about making up. It is not for a relationship where you are afraid. If you are, go to the last part of this page, or use Get help."
       },
       {
         "title": "Anger at yourself and forgiveness",
-        "body": "Self-directed anger can make a mistake feel like a permanent identity. Consider what repair or learning is proportionate, then avoid adding suffering as proof of remorse. Forgiveness of another person is optional and does not require renewed contact. You can protect yourself while still carrying unresolved feelings. Fairness and safety matter more than reaching an approved emotional ending."
+        "body": "You did something you regret, and you will not let yourself forget it. Being hard on yourself can feel like the right punishment, but it seldom puts anything right. This read is about what does, and about forgiving other people, which you never have to do."
       }
     ],
-    "support": "Seek help if anger leads to threats, violence or unsafe urges. If someone is at immediate risk, use emergency support rather than continuing an exercise.",
+    "support": "If you have threatened or hurt someone, or you are afraid that you might, talk to a doctor or a specialist service now. You can be helped to stop. If anyone is in danger at this moment, call your local emergency number.",
     "references": [
       "Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press."
     ]

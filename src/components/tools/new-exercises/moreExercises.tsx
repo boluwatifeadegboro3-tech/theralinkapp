@@ -87,32 +87,6 @@ export function SolveOneProblem() {
   );
 }
 
-/** Anger iceberg (Gottman Institute): the feelings under the anger. */
-export function UnderTheAnger() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'under_the_anger',
-        title: 'What is under the anger',
-        summary: 'Anger often sits on top of quieter feelings. Find them, then decide what to do.',
-        howTo: [
-          'Write what set the anger off.',
-          'Look for the feelings underneath it.',
-          'Name what you needed in that moment.',
-          'Choose one calm way to ask for it or look after it.',
-        ],
-        fields: [
-          { id: 'trigger', label: 'What set the anger off?' },
-          { id: 'under', label: 'What else might be underneath it?', options: ['Hurt', 'Embarrassed', 'Ignored', 'Scared', 'Let down', 'Tired', 'Disrespected'] },
-          { id: 'need', label: 'What did you need in that moment?', hint: 'For example: to be listened to, some help, a bit of space.' },
-          { id: 'next', label: 'One calm thing you could do about it', hint: 'For example: wait an hour, then say "I felt ignored when…".' },
-        ],
-        saveLabel: 'Save',
-      }}
-    />
-  );
-}
-
 /** Unsent letter (grief and loss work): say what was left unsaid. */
 export function LetterToSomeoneYouMiss() {
   return (
