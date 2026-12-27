@@ -76,7 +76,6 @@ const CONTENT: Record<string, Fields> = {
   'src/components/toolkit/SkillsPanel.tsx': { fields: ['label'] },
   'src/components/support/TheraModePicker.tsx': { consts: ['CHOSEN'] },
   'src/components/therapist/SessionRequestsCard.tsx': { consts: ['STATUS_LABEL'] },
-  'src/components/tools/psychoeducation/CognitiveDistortionsGuide.tsx': { fields: ['name', 'example', 'fix'] },
   'src/config/libraryThemes.ts': { fields: ['title'] },
   'src/pages/FocusAreas.tsx': { consts: ['GROUP_SHORT'] },
   'src/pages/Assessment.tsx': { fields: ['title', 'name'] },

@@ -5,6 +5,7 @@ import { EXERCISE_INTROS } from '../realExercises/intros';
 import { FINDINGS, FACTOR_CHANGES } from '../realExercises/sleepDiary';
 import { REAL_EXERCISES } from '../realExercises';
 import { PRACTICE_GUIDES } from '../practiceGuides';
+import { scanForCrisisLanguage } from '@/lib/riskDetection';
 import { FACTORS } from '@/lib/sleepDiary';
 
 const list = Object.values(REAL_EXERCISES);
@@ -31,6 +32,11 @@ describe('exercises people take into real life', () => {
     const { by, texts } = ex.found.next;
     if (by) expect(texts).toHaveLength(steps.find((s) => s.id === by)!.options!.length);
     else expect(texts).toHaveLength(1);
+  });
+
+  it('never open the crisis window because of an answer that is only tapped', () => {
+    const set = list.flatMap((e) => [...e.ask.flat(), ...(e.after ?? []).flat()].flatMap((q) => (q.options ?? []).filter((o) => scanForCrisisLanguage(o).flagged).map((o) => `${e.id}: ${o}`)));
+    expect(set).toEqual([]);
   });
 
   it('are all in the Toolkit', () => {

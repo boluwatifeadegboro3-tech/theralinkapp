@@ -12,22 +12,18 @@ import { useSay } from '@/i18n/plain';
 // Tool components
 import { ThoughtChallenger, ExposureLadder, WorryTimeScheduler } from './anxiety';
 import { WorryTree } from './overthinking';
-import { BurnoutDiagnostic } from './burnout';
 import { BehavioralActivationLog } from './depression';
 import { RuminationTimer } from './overthinking';
 import { BoundaryBuilder, CommunicationTemplates } from './relationships';
-import { TIPPSkillTool, SafePlaceVisualization, SelfSoothingKit } from './emotional-regulation';
+import { TIPPSkillTool } from './emotional-regulation';
 import { FocusBlockScheduler } from './focus';
-import { ChangeReadinessWorksheet } from './transitions';
 import { UrgeSurfingTimer } from './recovery';
-import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
-import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplainer, AttachmentStylesGuide, WindowOfToleranceExplainer } from './psychoeducation';
-import { HabitTracker, MicroTaskGoals } from './behaviour-change';
-import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
+import { HabitTracker } from './behaviour-change';
+import { CrisisCopingPlan } from './safety';
 import { LeavesOnAStream, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
 import { ButterflyTap, ParkTheWorry } from './new-exercises/quickReliefExtra';
-import { PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep } from './new-exercises/clinicalExercises';
 import { TestAWorry, SolveOneProblem, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
@@ -100,8 +96,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'grounding', component: null, externalPath: '/emergency-calm?start=grounding' },
       { id: 'tipp', component: <TIPPSkillTool /> },
       { id: 'urge-surfing', component: <UrgeSurfingTimer /> },
-      { id: 'safe-place', component: <SafePlaceVisualization /> },
-      { id: 'self-soothing', component: <SelfSoothingKit /> },
+      { id: 'safe-place', component: null },
+      { id: 'self-soothing', component: null },
       { id: 'opposite-action', component: null },
       { id: 'vagus-reset', component: <VagusNerveReset /> },
       { id: 'butterfly-tap', component: <ButterflyTap /> },
@@ -125,7 +121,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
     tools: [
       { id: 'behaviour-log', component: <BehavioralActivationLog /> },
       { id: 'rumination-timer', component: <RuminationTimer /> },
-      { id: 'trigger-tracker', component: <TriggerTracker /> },
+      { id: 'trigger-tracker', component: null },
       { id: 'energy-audit', component: null },
       { id: 'boundary-builder', component: <BoundaryBuilder /> },
       { id: 'joy-menu', component: null },
@@ -164,18 +160,18 @@ const SECTION_STRUCT: SectionStructDef[] = [
   {
     id: 'psychoeducation',
     tools: [
-      { id: 'anxiety-cycle', component: <AnxietyCycleExplainer /> },
-      { id: 'cognitive-distortions', component: <CognitiveDistortionsGuide /> },
-      { id: 'stress-response', component: <StressResponseExplainer /> },
-      { id: 'attachment-styles', component: <AttachmentStylesGuide /> },
-      { id: 'window-of-tolerance', component: <WindowOfToleranceExplainer /> },
+      { id: 'anxiety-cycle', component: null },
+      { id: 'cognitive-distortions', component: null },
+      { id: 'stress-response', component: null },
+      { id: 'attachment-styles', component: null },
+      { id: 'window-of-tolerance', component: null },
     ],
   },
   {
     id: 'behaviour-change',
     tools: [
       { id: 'habit-tracker', component: <HabitTracker /> },
-      { id: 'micro-goals', component: <MicroTaskGoals /> },
+      { id: 'micro-goals', component: null },
       { id: 'values-compass', component: null },
       { id: 'task-deescalator', component: <TaskDeescalator /> },
     ],
@@ -184,19 +180,19 @@ const SECTION_STRUCT: SectionStructDef[] = [
     id: 'safety',
     tools: [
       { id: 'crisis-plan', component: <CrisisCopingPlan /> },
-      { id: 'relapse-prevention', component: <RelapsePreventionPlan /> },
-      { id: 'early-warning-signs', component: <EarlyWarningSigns /> },
-      { id: 'urge-plan', component: <UrgePlan /> },
-      { id: 'ask-someone', component: <AskSomeone /> },
+      { id: 'relapse-prevention', component: null },
+      { id: 'early-warning-signs', component: null },
+      { id: 'urge-plan', component: null },
+      { id: 'ask-someone', component: null },
     ],
   },
   {
     id: 'session-prep',
     tools: [
-      { id: 'session-prep', component: <SessionPrep /> },
-      { id: 'weekly-reflection', component: <WeeklyReflection /> },
+      { id: 'session-prep', component: null },
+      { id: 'weekly-reflection', component: null },
       { id: 'worry-time', component: <WorryTimeScheduler /> },
-      { id: 'change-readiness', component: <ChangeReadinessWorksheet /> },
+      { id: 'change-readiness', component: null },
       { id: 'communication-templates', component: <CommunicationTemplates /> },
       { id: 'ask-for-what-you-need', component: null },
       { id: 'social-confidence', component: null },
@@ -247,7 +243,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
 
 
       { id: 'focus-block', component: <FocusBlockScheduler /> },
-      { id: 'burnout-check', component: <BurnoutDiagnostic /> },
+      { id: 'burnout-check', component: null },
     ],
   },
   {

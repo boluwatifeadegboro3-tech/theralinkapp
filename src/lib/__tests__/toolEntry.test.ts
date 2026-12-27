@@ -19,6 +19,7 @@ vi.mock("@/integrations/supabase/client", () => ({
   supabase: { from },
 }));
 
+import { CRISIS_WORDS_EVENT, resetCrisisWatch } from "../crisisWatch";
 import { saveToolEntry } from "../toolEntry";
 
 describe("saveToolEntry", () => {
@@ -58,5 +59,17 @@ describe("saveToolEntry", () => {
     expect(insert).toHaveBeenCalledWith(
       expect.objectContaining({ completed_at: "2026-01-01T00:00:00.000Z" }),
     );
+  });
+
+  it("reads the person's words for the crisis check, not the exercise's own title", async () => {
+    resetCrisisWatch();
+    const opened = vi.fn();
+    window.addEventListener(CRISIS_WORDS_EVENT, opened);
+    const title = "What helps when I hear voices";
+    await saveToolEntry({ userId: "u", toolType: "x", entryData: { title, answers: { say: "Washing-up now" }, state: {} } });
+    expect(opened).not.toHaveBeenCalled();
+    await saveToolEntry({ userId: "u", toolType: "x", entryData: { title, answers: { say: "I want to kill myself" }, state: {} } });
+    expect(opened).toHaveBeenCalledTimes(1);
+    window.removeEventListener(CRISIS_WORDS_EVENT, opened);
   });
 });

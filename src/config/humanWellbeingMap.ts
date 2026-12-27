@@ -990,22 +990,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "When ordinary self-help is not enough",
-        "body": "Severe depression, anxiety, panic or difficulty functioning deserves qualified assessment. You do not need to complete more exercises first. Describe the effects on sleep, eating, work, relationships and safety as clearly as you can. This area helps you seek care; it does not diagnose a condition or manage a serious problem through AI alone."
+        "body": "You have been breathing, writing, walking and drinking enough water. You are now a very well-hydrated person who is not doing well. This read is about when it is time to get help, about what happens then, and about what you can say when the door closes behind you."
       },
       {
         "title": "OCD, trauma and eating concerns",
-        "body": "Compulsions, repeated flashbacks and eating-disorder concerns may need specialised treatment. Generic reassurance or exposure tasks can be unhelpful or unsafe. Seek a professional who can assess the pattern and discuss evidence-based options. Eating concerns may require medical monitoring regardless of body size. Trauma support should respect choice and avoid forcing detailed retelling."
+        "body": "These three have one thing in common: from outside they often look like something else. Tidy. Touchy. Disciplined. This read is about OCD, about trauma and about eating disorders, about how you recognise them, and about why there is very good help for exactly these."
       },
       {
         "title": "Bipolar, psychosis and medication questions",
-        "body": "Marked changes in sleep, energy, behaviour or perception need professional assessment, especially if there is confusion, risk or loss of functioning. Do not diagnose yourself from a list or change prescribed medication based on app content. Contact your treating team or local urgent services when symptoms escalate. A trusted person may help you communicate and access care."
+        "body": "For three weeks you were the cleverest person you had ever met. Or you noticed that the newsreader meant you. This read is about very high and very low moods, about experiences that others do not share, and about the questions on medicine that you may not dare to ask."
       },
       {
         "title": "Self-harm, suicidal thoughts and immediate safety",
-        "body": "If you may act on thoughts of harming yourself, cannot stay safe or someone is in immediate danger, contact local emergency or crisis support now. Use Get help and manually choose your country for appropriate contacts. Ask a trusted person to stay with you if possible. Do not wait for an AI response, finish a check-in or rely on a self-help exercise as the only response."
+        "body": "If you are reading this because it is about you: We are glad that you are here. If you are in danger at this moment, stop reading and ring somebody. The button for it is above. The page will still be here afterwards."
       }
     ],
-    "support": "Get help provides the dedicated safety pathway. For non-urgent care, a qualified clinician can explain treatment options and help you prepare for an appointment.",
+    "support": "If you are in danger or may harm yourself or somebody else, call emergency services or a crisis line now. For anything on this page that has lasted for more than two weeks, or is getting worse, talk to a doctor. You do not have to be sure, and you do not have to have tried everything first.",
     "references": [
       "NICE. Mental health and wellbeing guidance. https://www.nice.org.uk/guidance/conditions-and-diseases/mental-health-and-behavioural-conditions"
     ]

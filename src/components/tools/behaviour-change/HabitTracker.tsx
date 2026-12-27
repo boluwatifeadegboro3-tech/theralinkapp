@@ -1,7 +1,6 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Plus, X, Check } from 'lucide-react';
@@ -12,7 +11,8 @@ import { useToast } from '@/hooks/use-toast';
 import { startOfWeek, addDays, isSameDay } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
-import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { planInput } from '@/components/plan/PlanParts';
+import { cn } from '@/lib/utils';
 
 interface Habit {
   id: string;
@@ -141,90 +141,53 @@ export function HabitTracker() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-4">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base font-bold">{t('habitTracker.title')}</CardTitle>
-          <p className="text-sm text-muted-foreground">
-            {t('habitTracker.description')}
-          </p>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <ToolHowToCard foldSummary howTo={{
-            summary: t('habitTracker.howToSummary'),
-            steps: t('habitTracker.howToSteps', { returnObjects: true }) as string[],
-          }} />
-          {/* Add habit */}
-          <div className="flex gap-2">
-            <Input
-              placeholder={t('habitTracker.addPlaceholder')}
-              value={newHabit}
-              onChange={e => setNewHabit(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && addHabit()}
-              className="text-sm"
-            />
-            <Button size="sm" onClick={addHabit} disabled={!newHabit.trim()} aria-label={t('habitTracker.addHabitAriaLabel', 'Add habit')}>
-              <Plus className="h-4 w-4" />
-            </Button>
-          </div>
+    <div className="mx-auto w-full max-w-2xl">
+      <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void addHabit(); }}>
+        <Input
+          placeholder={t('habitTracker.addPlaceholder')}
+          aria-label={t('habitTracker.addHabitAriaLabel', 'Add habit')}
+          value={newHabit}
+          maxLength={80}
+          onChange={e => setNewHabit(e.target.value)}
+          className={planInput}
+        />
+        <Button type="submit" size="icon" disabled={!newHabit.trim()} aria-label={t('habitTracker.addHabitAriaLabel', 'Add habit')} className="h-[54px] w-[54px] shrink-0 rounded-full">
+          <Plus className="h-5 w-5" aria-hidden="true" />
+        </Button>
+      </form>
 
-          {habits.length === 0 ? (
-            <p className="text-sm text-muted-foreground text-center py-6">
-              {t('habitTracker.emptyState')}
-            </p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr>
-                    <th className="text-left text-xs text-muted-foreground font-medium pb-2 pr-2 min-w-[120px]">{t('habitTracker.habitColumn')}</th>
-                    {weekDays.map(d => (
-                      <th key={d.toISOString()} className={`text-center text-xs font-medium pb-2 px-1 ${isSameDay(d, new Date()) ? 'text-primary' : 'text-muted-foreground'}`}>
-                        {format(d, 'EEE')}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {habits.map(habit => (
-                    <tr key={habit.id} className="border-t border-border/30">
-                      <td className="py-2 pr-2">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-sm text-foreground truncate">{habit.name}</span>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => removeHabit(habit.id)}
-                            className="h-6 w-6 text-muted-foreground hover:text-destructive shrink-0"
-                            aria-label={t('habitTracker.removeHabitAriaLabel', 'Remove {{name}}', { name: habit.name })}
-                          >
-                            <X className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </td>
-                      {weekDays.map(d => {
-                        const done = isCompleted(habit.id, d);
-                        return (
-                          <td key={d.toISOString()} className="text-center py-2 px-1">
-                            <button
-                              onClick={() => toggleEntry(habit.id, d)}
-                              className={`w-7 h-7 rounded-md border transition-all ${done ? 'bg-primary text-primary-foreground border-primary' : 'border-border/50 hover:border-primary/30'}`}
-                              aria-pressed={done}
-                              aria-label={t('habitTracker.toggleDayAriaLabel', '{{habit}} on {{day}}', { habit: habit.name, day: format(d, 'EEEE') })}
-                            >
-                              {done && <Check className="h-3.5 w-3.5 mx-auto" />}
-                            </button>
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      {habits.length === 0 ? (
+        <p className="mt-8 text-[16px] text-muted-foreground">{t('habitTracker.emptyState')}</p>
+      ) : (
+        <ul className="mt-7 divide-y divide-card-border">
+          {habits.map(habit => (
+            <li key={habit.id} className="py-5 first:pt-0">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="break-words text-[17px] font-semibold leading-snug text-foreground">{habit.name}</h3>
+                <button type="button" onClick={() => removeHabit(habit.id)} aria-label={t('habitTracker.removeHabitAriaLabel', 'Remove {{name}}', { name: habit.name })}
+                  className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+              <div className="mt-2 grid max-w-md grid-cols-7 gap-1.5">
+                {weekDays.map(d => {
+                  const done = isCompleted(habit.id, d);
+                  const today = isSameDay(d, new Date());
+                  return (
+                    <button key={d.toISOString()} type="button" onClick={() => toggleEntry(habit.id, d)} aria-pressed={done}
+                      aria-label={t('habitTracker.toggleDayAriaLabel', '{{habit}} on {{day}}', { habit: habit.name, day: format(d, 'EEEE') })}
+                      className={cn('flex min-h-[58px] flex-col items-center justify-center gap-1 rounded-2xl border text-[12.5px] transition-colors',
+                        done ? 'border-forest bg-forest text-background' : today ? 'border-forest bg-card text-foreground' : 'border-card-border bg-card text-muted-foreground hover:bg-muted')}>
+                      <span>{format(d, 'EEE')}</span>
+                      <Check className={cn('h-4 w-4', !done && 'opacity-0')} aria-hidden="true" />
+                    </button>
+                  );
+                })}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

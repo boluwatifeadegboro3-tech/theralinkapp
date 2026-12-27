@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { X } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { mainButton, PlanActions, quietButton } from '@/components/plan/PlanParts';
@@ -11,6 +12,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { format } from '@/lib/dateFormat';
 import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
+import { noticeWriting } from '@/lib/crisisWatch';
+import { keepsNothing, NEUTRAL_PAGE } from '@/lib/privateExercises';
 import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { chosenThings, dayFrom, followUpAt, liftedGroups, localDay, nextText, noPicks, pageAnswered, readEntry, type Picks } from '@/lib/realExercise';
 import { saveToolEntry, updateToolEntry } from '@/lib/toolEntry';
@@ -24,7 +27,20 @@ type Screen = { at: 'loading' | 'failed' | 'intro' | 'plan' | 'found' } | { at: 
 /** An exercise people take into real life and come back to; see src/config/realExercises. */
 export function RealExerciseView({ id, title }: { id: string; title: string }) {
   const ex = REAL_EXERCISES[id];
-  return <Exercise key={id} ex={ex} title={title} />;
+  if (!keepsNothing(id)) return <Exercise key={id} ex={ex} title={title} />;
+  return <><LeaveQuickly /><Exercise key={id} ex={ex} title={title} /></>;
+}
+
+/** Always in the same corner, on every page of an exercise that keeps nothing. */
+function LeaveQuickly() {
+  const say = useSay();
+  return (
+    <div className="flex justify-end">
+      <button type="button" onClick={() => window.location.replace(NEUTRAL_PAGE)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-card-border bg-card px-4 text-[15px] font-semibold text-foreground hover:bg-muted">
+        <X className="h-4 w-4" aria-hidden="true" />{say('Leave quickly')}
+      </button>
+    </div>
+  );
 }
 
 function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
@@ -33,12 +49,14 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
   const { user } = useAuth();
   const [params] = useSearchParams();
   const [entryId] = useState(() => params.get('entryId'));
-  const [screen, setScreen] = useState<Screen>({ at: 'loading' });
+  const keep = !keepsNothing(ex.id);
+  const [screen, setScreen] = useState<Screen>({ at: keep ? 'loading' : 'intro' });
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [state, setState] = useState<Picks>(noPicks);
   /** The saved plan being carried out; empty until it is saved. */
   const [saved, setSaved] = useState<{ id: string; ask: Date | null } | null>(null);
-  const [unsaved, setUnsaved] = useState(false);
+  const [changed, setUnsaved] = useState(false);
+  const unsaved = keep && changed;
   const [saving, setSaving] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [now] = useState(() => new Date());
@@ -46,7 +64,7 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
   // The plan still waiting for its second part, or the one a link points to.
   const userId = user?.id;
   useEffect(() => {
-    if (!userId) return;
+    if (!userId || !keep) return;
     let gone = false;
     const rows = supabase.from('user_tool_entries').select('id, entry_data, completed_at, follow_up_at').eq('user_id', userId).eq('tool_type', ex.toolType).is('dismissed_at', null);
     const ask = entryId ? rows.eq('id', entryId) : rows.is('completed_at', null).order('created_at', { ascending: false });
@@ -63,7 +81,7 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
       setScreen(row.completed_at ? { at: 'found' } : ask && ask <= new Date() && ex.after ? { at: 'after', page: 0 } : { at: 'plan' });
     });
     return () => { gone = true; };
-  }, [userId, ex, entryId, attempt]);
+  }, [userId, ex, entryId, attempt, keep]);
 
   const frame = useToolFrame(screen.at === 'intro' ? 'intro' : screen.at === 'found' ? 'done' : 'steps', unsaved);
 
@@ -100,6 +118,8 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
   const startAgain = () => { setAnswers({}); setState(noPicks()); setSaved(null); setUnsaved(false); setScreen({ at: 'ask', page: 0 }); };
 
   const save = async (done: boolean) => {
+    // Still pointed to human help if their words need it; that check stays on this screen.
+    if (!keep) { noticeWriting(answers); setScreen({ at: 'found' }); return; }
     if (!user || saving) return;
     setSaving(true);
     const ask = done ? null : followUpAt(ex, state, new Date());

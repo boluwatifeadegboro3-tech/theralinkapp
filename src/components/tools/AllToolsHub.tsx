@@ -28,6 +28,7 @@ import { useTypedWorkTracker } from '@/hooks/useTypedWorkTracker';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { DiscardChangesDialog, UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 import { useSay } from '@/i18n/plain';
+import { keepsNothing } from '@/lib/privateExercises';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
@@ -404,7 +405,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
           title={activeTool.title}
           subtitle={activeTool.description}
           back={{ label: t('allToolsHub.backTo', { defaultValue: 'Back to {{section}}', section: activeSection.label }), onClick: backFromTool }}
-          corner={
+          corner={keepsNothing(activeTool.id) ? undefined :
             <div className="rounded-full bg-card/90 [&_button]:h-10 [&_button]:rounded-full">
               <BookmarkButton
                 toolType={activeTool.id}
@@ -415,8 +416,8 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
             </div>
           }
         />}
-        <div onInputCapture={onInputCapture} ref={toolFrameRef}><ToolFrame.Provider value={toolFrame}>{activeTool.component}</ToolFrame.Provider></div>
-        {(!toolStage || toolStage === 'done') && <div key={activeTool.id} className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+        <div onInputCapture={keepsNothing(activeTool.id) ? undefined : onInputCapture} ref={toolFrameRef}><ToolFrame.Provider value={toolFrame}>{activeTool.component}</ToolFrame.Provider></div>
+        {(!toolStage || toolStage === 'done') && !keepsNothing(activeTool.id) && <div key={activeTool.id} className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
           <ExerciseFeedback onSubmit={(response) => submitToolFeedback(activeTool.id, response)} onComment={(response, comment) => submitToolComment(activeTool.id, response, comment)} />
         </div>}
         {libraryGuide && (!toolStage || toolStage === 'done') && (

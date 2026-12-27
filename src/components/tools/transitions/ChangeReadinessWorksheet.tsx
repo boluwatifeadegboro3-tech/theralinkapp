@@ -118,7 +118,8 @@ export function ChangeReadinessWorksheet() {
       .eq('tool_type', 'change_readiness')
       .order('created_at', { ascending: false })
       .limit(10);
-    return (data || []).map(row => {
+    // The Toolkit's own version is saved under the same type, in another shape.
+    return (data || []).filter((row) => (row.entry_data as EntryData | null)?.transition).map(row => {
       const d = row.entry_data as EntryData;
       return {
         id: row.id,
