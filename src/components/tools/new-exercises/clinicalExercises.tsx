@@ -198,32 +198,6 @@ export function PerformancePrep() {
   );
 }
 
-/** Carers: see what you carry and what could be shared. */
-export function CarerLoad() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'carer_load',
-        title: 'What I carry',
-        summary: 'List what you do as a carer, notice what is wearing you down, and choose something to share or a break to protect.',
-        howTo: [
-          'Write who you care for.',
-          'Tick the things you do.',
-          'Pick one task someone else could take on.',
-          'Choose one break or thing just for you.',
-        ],
-        fields: [
-          { id: 'who', label: 'Who do I care for?', hint: 'For example: my mum, who has dementia.' },
-          { id: 'tasks', label: 'What I do', options: ['Personal care', 'Medication', 'Appointments', 'Shopping and meals', 'Money and paperwork', 'Emotional support', 'Night-time care', 'Constant worrying'] },
-          { id: 'share', label: 'One task someone else could take, and who I could ask', hint: 'For example: my brother could do the weekly shop.' },
-          { id: 'break', label: 'One break or thing just for me', options: ['A walk', 'Time with a friend', 'A class or hobby', 'Respite care', 'A carers\' group', 'My own doctor\'s appointment'] },
-        ],
-        saveLabel: 'Save',
-      }}
-    />
-  );
-}
-
 /** Sensory differences: map what drains and restores you. */
 export function SensoryProfile() {
   return (
@@ -535,32 +509,6 @@ export function AfterRacism() {
           { id: 'restore', label: 'Something to restore me', hint: 'For example: time with friends, music, rest, being with my community.' },
         ],
         saveLabel: 'Save',
-      }}
-    />
-  );
-}
-
-/** PMDD and perimenopause: track mood with the cycle to share with a doctor. */
-export function CycleMoodDiary() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'cycle_mood_diary',
-        title: 'Cycle and mood diary',
-        summary: 'Note your mood and symptoms alongside your cycle, so you can spot patterns and share them with your doctor. Save one entry a day for at least two cycles.',
-        howTo: [
-          'Note where you are in your cycle.',
-          'Choose how you feel today.',
-          'Note body symptoms and sleep.',
-          'Add anything else that stood out.',
-        ],
-        fields: [
-          { id: 'cycle', label: 'Where I am in my cycle', options: ['Period', 'Week after my period', 'Middle of my cycle', 'Week before my period', 'Periods irregular', 'Periods have stopped'] },
-          { id: 'mood', label: 'How I feel today', options: ['Calm', 'Low', 'Anxious', 'Irritable', 'Tearful', 'Hopeless', 'Overwhelmed', 'Foggy'] },
-          { id: 'body', label: 'Body and sleep', options: ['Hot flushes', 'Night sweats', 'Poor sleep', 'Bloating', 'Headache', 'Very tired', 'Sore breasts'] },
-          { id: 'notes', label: 'Anything else that stood out', hint: 'For example: snapped at my partner, cried at work, felt like myself again.' },
-        ],
-        saveLabel: 'Save today',
       }}
     />
   );

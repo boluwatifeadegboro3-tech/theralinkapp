@@ -27,7 +27,7 @@ import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { LeavesOnAStream, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
 import { ButterflyTap, ParkTheWorry } from './new-exercises/quickReliefExtra';
-import { AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
 import { TestAWorry, SolveOneProblem, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
@@ -152,11 +152,11 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'regular-eating', component: null },
       { id: 'new-food-steps', component: null },
       { id: 'pacing-plan', component: null },
-      { id: 'cycle-mood-diary', component: <CycleMoodDiary /> },
+      { id: 'cycle-mood-diary', component: null },
       { id: 'prepare-for-appointment', component: null },
       { id: 'after-job-loss', component: null },
       { id: 'new-parent-check', component: null },
-      { id: 'carer-load', component: <CarerLoad /> },
+      { id: 'carer-load', component: null },
       { id: 'sensory-profile', component: <SensoryProfile /> },
       { id: 'adjustments-plan', component: <AdjustmentsPlan /> },
     ],
