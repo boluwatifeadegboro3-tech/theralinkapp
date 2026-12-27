@@ -11,8 +11,19 @@ export const ENGLISH_READER: Reader = { language: 'en', timezone: null }
 
 const RIGHT_TO_LEFT = new Set(['ar', 'he', 'fa', 'ur'])
 
-const fill = (text: string, values: Values) =>
-  text.replace(/{{(\w+)}}/g, (whole, name) => (name in values ? String(values[name]) : whole))
+/** Used where a name is not known. German keeps its capital: "Ihr" there means "your", said politely. */
+const UNNAMED = ['Your therapist', 'The therapist', 'A therapist', 'Your client', 'A client', 'A new client', 'Someone']
+
+/** "Your therapist" loses its capital inside a sentence; a person's name never does. */
+function fillNames(text: string, values: Values, words: EmailWords | undefined, language: string): string {
+  const unnamed = new Set(UNNAMED.map((name) => words?.[name] ?? name))
+  return text.replace(/{{(\w+)}}/g, (whole, name, at: number) => {
+    if (!(name in values)) return whole
+    const value = String(values[name])
+    const starts = /(^|[.!?…¿¡:]\s*["“„«»‘’”]*\s*)$/.test(text.slice(0, at))
+    return starts || language === 'de' || !unnamed.has(value) ? value : value[0].toLocaleLowerCase(language) + value.slice(1)
+  })
+}
 
 /** The app language behind a saved code: 'fr-FR' is 'fr', 'zh-HK' is 'zh-TW'. English when it is not one of ours. */
 export function emailLanguage(code: string | null | undefined, available: readonly string[]): string {
@@ -115,7 +126,7 @@ export function storedText(text: string, words: EmailWords | undefined, language
       const value = found[i + 1]
       values[name] = listItems(value.split(', '), words) ?? dayInWords(value, language)
     })
-    return fill(words[english], values)
+    return fillNames(words[english], values, words, language)
   }
   return text
 }
@@ -139,7 +150,7 @@ export interface EmailVoice {
 export function voiceFor(reader: Reader, words?: EmailWords): EmailVoice {
   const lang = words ? reader.language : 'en'
   const dir = RIGHT_TO_LEFT.has(lang) ? 'rtl' : 'ltr'
-  const say = (english: string, values: Values = {}) => fill(words?.[english] ?? english, values)
+  const say = (english: string, values: Values = {}) => fillNames(words?.[english] ?? english, values, words, lang)
   const date = (iso: string | null | undefined, zone: string | null, options: Intl.DateTimeFormatOptions) => {
     const at = /^\d{4}-\d{2}-\d{2}/.test(iso ?? '') ? new Date(iso!) : null
     return at && Number.isFinite(at.getTime()) ? dateText(at, lang, zone, options) : ''

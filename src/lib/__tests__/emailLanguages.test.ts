@@ -58,7 +58,7 @@ describe('emails in every language', () => {
     const seen = (text: string) => storedText(text, fr, 'fr');
     expect(seen('Invitation accepted')).toBe(fr['Invitation accepted']);
     expect(seen('Sam declined your invitation.')).toBe(fr['{{name}} declined your invitation.'].replace('{{name}}', 'Sam'));
-    expect(seen('A client declined your invitation.')).toContain(fr['A client']);
+    expect(seen('A client declined your invitation.').toLowerCase()).toContain(fr['A client'].toLowerCase());
     const paid = seen('Sam paid £50.00 for the session on 5 Jan 2027.');
     expect(paid).toContain('5 janvier 2027');
     expect(paid).toContain('£50.00');
@@ -74,6 +74,14 @@ describe('emails in every language', () => {
     expect(voiceFor({ language: 'fr', timezone: 'Europe/Paris' }, EMAIL_WORDS.fr).when(at)).toMatch(/5 janvier.*16:00/);
     expect(voiceFor({ language: 'fr', timezone: 'Not/AZone' }, EMAIL_WORDS.fr).when(at)).toMatch(/15:00/);
     expect(ENGLISH_VOICE.when(null)).toBe('');
+  });
+
+  it('writes "your therapist" like any other words inside a sentence, and names as they are', () => {
+    const connect = (therapist: string) => ENGLISH_VOICE.say('Connect with {{therapist}}', { therapist });
+    expect(connect('Your therapist')).toBe('Connect with your therapist');
+    expect(connect('Dr Osei')).toBe('Connect with Dr Osei');
+    expect(ENGLISH_VOICE.say('{{therapist}} confirmed your session', { therapist: 'Your therapist' })).toBe('Your therapist confirmed your session');
+    expect(ENGLISH_VOICE.say('Good news. {{therapist}} has accepted your request through Theralink.', { therapist: 'Your therapist' })).toContain('news. Your');
   });
 
   it('greets people with and without a name, and reads right to left where the language does', () => {
