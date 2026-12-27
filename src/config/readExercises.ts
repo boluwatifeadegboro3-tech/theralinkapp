@@ -16,6 +16,14 @@ type Rule = [RegExp, [string, string], string?];
  * because courses and their lessons also choose from RULES, in order.
  */
 const OWN: Record<string, [[string, string], string]> = {
+  'wellbeing-relationships-love-dating-rejection-and-uncertainty': [['dating-after-hurt', 'rejection-check'], 'Relationship Stress'],
+  'wellbeing-relationships-love-trust-jealousy-and-attachment': [['ask-for-what-you-need', 'jealousy-settle'], 'Jealousy and insecurity in love'],
+  'wellbeing-relationships-love-communication-conflict-and-repair': [['ask-for-what-you-need', 'anger-time-out'], 'Relationship Stress'],
+  'wellbeing-relationships-love-breakups-betrayal-and-letting-go': [['breakup-first-days', 'after-betrayal'], "It's allowed to still hurt"],
+  'wellbeing-boundaries-saying-yes-when-you-mean-no': [['pleasing-pause', 'pleasing-small-no'], 'Boundaries without guilt'],
+  'wellbeing-boundaries-guilt-and-responsibility-for-others': [['pleasing-cost', 'pleasing-own-wants'], 'Boundaries without guilt'],
+  'wellbeing-boundaries-speaking-up-without-overexplaining': [['ask-for-what-you-need', 'boundary-builder'], 'Boundaries without guilt'],
+  'wellbeing-boundaries-unsafe-reactions-and-protective-limits': [['unsafe-one-person', 'unsafe-safety-plan'], "When home doesn't feel safe"],
   'intergenerational-trauma': [['family-old-roles', 'looking-back'], 'Old family patterns, present body'],
   codependency: [['boundary-builder', 'pleasing-own-wants'], 'Boundaries without guilt'],
   'adult-sibling-conflict': [['family-old-roles', 'family-limits'], 'Old family patterns, present body'],

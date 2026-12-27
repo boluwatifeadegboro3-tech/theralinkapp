@@ -103,4 +103,25 @@ export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
       { label: 'In the break', text: 'I stood at the window instead of checking messages.' },
     ],
   },
+  'boundary-builder': {
+    why: 'A boundary is about what you will do, not about making someone else change. Knowing the words beforehand makes it easier to keep.',
+    careful: 'If you are afraid of what someone will do when you set a limit, talk to a domestic abuse service first. Keeping quiet can be the safer choice for now.',
+    basis: 'Assertiveness training',
+    example: [
+      { label: 'Where', text: 'Family' },
+      { label: 'The boundary', text: 'I do not talk about my weight.' },
+      { label: 'What to say', text: '“I would rather not talk about that. How is the garden?”' },
+      { label: 'If it goes on', text: '“I am going to go now. I will ring you on Sunday.” And then ring on Sunday.' },
+    ],
+  },
+  'communication-templates': {
+    why: 'When you are upset, the words are hard to find. Starting from a sentence that works, and changing it until it sounds like you, is much easier.',
+    careful: 'If you are afraid of this person, do not use these with them. Talk to someone safe first.',
+    basis: 'Assertiveness training',
+    example: [
+      { label: 'What I wanted to say', text: 'You never help me.' },
+      { label: 'What I said', text: 'I am worn out this week. Could you do bedtime tonight and tomorrow?' },
+      { label: 'Why it worked', text: 'It was about this week, and it was something he could say yes to.' },
+    ],
+  },
 };

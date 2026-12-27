@@ -143,33 +143,6 @@ export function DrinkingCheck() {
   );
 }
 
-/** Infidelity: sort what you know, what you need now and what can wait (trauma-informed couples work). */
-export function AfterBetrayal() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'after_betrayal',
-        title: 'After a betrayal',
-        summary: 'Sort what you know, what you need right now and what can wait, so you are not trying to decide everything at once.',
-        howTo: [
-          'Write down what you know so far, as plainly as you can.',
-          'Name what hurts most.',
-          'Decide what you need right now to feel steadier and safer.',
-          'Choose what can wait until the shock has settled.',
-        ],
-        fields: [
-          { id: 'know', label: 'What do you know so far?', hint: 'Just the facts you are sure of.' },
-          { id: 'hurts', label: 'What hurts most?', options: ['The lying', 'Feeling replaced', 'Not knowing what was real', 'Feeling foolish', 'What it means for our future', 'What it means for our family'] },
-          { id: 'need', label: 'What do you need right now?', options: ['Space', 'Honest answers', 'Support from a friend', 'Contact with the other person to end', 'Sleep and food', 'Professional support'] },
-          { id: 'wait', label: 'What can wait until you feel steadier?', hint: 'For example: deciding whether to stay, telling my family.' },
-          { id: 'today', label: 'One thing you will do for yourself today', hint: 'For example: call my friend, go to bed early, eat a proper meal.' },
-        ],
-        saveLabel: 'Save my notes',
-      }}
-    />
-  );
-}
-
 /** Complex trauma: map your window of tolerance (phase-based trauma work, Siegel). */
 export function KnowYourWindow() {
   return (

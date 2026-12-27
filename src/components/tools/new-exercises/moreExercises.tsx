@@ -139,33 +139,6 @@ export function ComparisonCheck() {
   );
 }
 
-/** DEAR MAN (DBT interpersonal effectiveness): build a clear, kind request. */
-export function AskForWhatYouNeed() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'ask_for_what_you_need',
-        title: 'Ask for what you need',
-        summary: 'Build a short, clear message to ask for something or say no.',
-        howTo: [
-          'Describe the situation in plain facts.',
-          'Say how you feel about it.',
-          'Ask clearly for one thing.',
-          'Say why it helps, and stay open to a middle ground.',
-        ],
-        fields: [
-          { id: 'facts', label: 'What is happening, in plain facts?', hint: 'For example: Plans have changed at the last minute three times this month.' },
-          { id: 'feel', label: 'How do you feel about it?', options: ['Stressed', 'Hurt', 'Frustrated', 'Worried', 'Left out'] },
-          { id: 'ask', label: 'What exactly are you asking for?', hint: 'One clear request: "Could you let me know a day before?"' },
-          { id: 'why', label: 'Why would it help you both?' },
-          { id: 'middle', label: 'What middle ground could you accept?', hint: 'Optional.' },
-        ],
-        saveLabel: 'Save my message',
-      }}
-    />
-  );
-}
-
 /** Three good things (positive psychology): notice what went right today. */
 export function ThreeGoodThings() {
   return (
