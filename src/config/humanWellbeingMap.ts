@@ -295,22 +295,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Safety and present-day choice",
-        "body": "Trauma-informed support begins with choice, not with asking you to tell the whole story. You can keep your eyes open, change position, stop an exercise or decline a question. A reminder may produce a strong response without meaning you are currently in danger, but real danger must not be dismissed. First consider the actual environment and whether practical safety support is needed."
+        "body": "Something happened that was too much. Now you are jumpy, or numb, or both, and everybody seems to have advice. This read is about the first thing that helps: being safe, and having a say again. You do not have to tell your story here, and you can stop reading at any point."
       },
       {
         "title": "Triggers, hypervigilance and body responses",
-        "body": "A trigger is a reminder that can activate a response associated with a painful experience. It may be a sound, date, smell or interaction. Not every strong reaction proves trauma, and you do not need to identify an exact cause to ask for care. If comfortable, orient to a few ordinary things in the present. Avoid intentionally seeking triggering material or treating distress as a test to pass."
+        "body": "A door slams, and before you know it your heart is racing and your back is against the wall. Your mind says that it was only a door. Your body does not believe it. This read is about why that happens, and how your body can slowly learn that it is over."
       },
       {
         "title": "Dissociation, flashbacks and feeling far away",
-        "body": "Feeling disconnected or as though a memory is happening now can be frightening. Gentle orientation, a familiar object or a trusted person may support you. Do not force eyes-closed visualisation or detailed retelling. If grounding increases distress, stop and seek another form of support. New confusion, loss of consciousness or other concerning symptoms may also require medical assessment rather than being labelled as dissociation."
+        "body": "For a moment you are not here. You are back there, with the smell and the sound of it. Or the room turns flat, and your own hands look like somebody else’s. Both are frightening, and both have a name. This read explains them, and shows you ways to come back."
       },
       {
         "title": "Trust, shame and professional recovery",
-        "body": "Shame after mistreatment does not establish responsibility for what happened. Rebuilding trust can be gradual and include clear limits about what you share. Trauma-focused treatments should be delivered by appropriately qualified professionals, at a pace agreed with you. This collection provides orientation and present-focused support, not exposure therapy or memory processing. Learning about trauma does not oblige you to begin treatment immediately."
+        "body": "You have not told anybody, because you are ashamed, although you did not do anything wrong. Or you did tell somebody, and it went badly. This read is about shame that belongs to someone else, about learning to trust again, and about what really happens in trauma therapy."
       }
     ],
-    "support": "Trauma processing and specialist exercises require qualified oversight. Seek professional assessment for repeated flashbacks, nightmares or impaired functioning; use Get help if unsafe.",
+    "support": "Talk to your doctor or a trauma therapist if memories, nightmares or fear are still strong after a month, or if they keep you from living your life. There are treatments that work. If you are not safe, or think about ending your life, get help now.",
     "references": [
       "SAMHSA (2014). SAMHSA's Concept of Trauma and Guidance for a Trauma-Informed Approach.",
       "NICE NG116. Post-traumatic stress disorder."
