@@ -1,3 +1,5 @@
+import { voiceForUser } from "../_shared/email-reader.ts";
+import type { EmailVoice } from "../_shared/email-say.ts";
 import "../_shared/admin-only-delivery.ts";
 import { deliverDuringPause } from "../_shared/quiet-mode.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
@@ -60,15 +62,15 @@ const FOREST = "#2f6b4f";
 const INK = "#1f2a24";
 const MUTED = "#5f6b64";
 
-const row = (text: string) => `
+const row = (text: string, end: string) => `
   <tr>
-    <td valign="top" style="padding:0 12px 14px 0;width:20px;">
+    <td valign="top" style="padding:0 0 14px;padding-${end}:12px;width:20px;">
       <div style="width:8px;height:8px;border-radius:8px;background:${FOREST};margin-top:8px;"></div>
     </td>
     <td valign="top" style="padding:0 0 14px 0;font-family:${FONT};font-size:15px;line-height:24px;color:${INK};">${text}</td>
   </tr>`;
 
-const layout = (opts: {
+const layout = ({ say, lang, dir, start }: EmailVoice, opts: {
   preview: string;
   kicker: string;
   heading: string;
@@ -81,8 +83,10 @@ const layout = (opts: {
   buttonLabel: string;
   buttonUrl: string;
   closing: string;
-}) => `<!DOCTYPE html>
-<html lang="en">
+}) => {
+  const end = start === "left" ? "right" : "left";
+  return `<!DOCTYPE html>
+<html lang="${lang}" dir="${dir}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -108,7 +112,7 @@ const layout = (opts: {
                 <tr>
                   <td style="padding:22px 22px 8px;">
                     <p style="margin:0 0 14px;font-family:${FONT};font-size:13px;line-height:18px;letter-spacing:0.6px;text-transform:uppercase;font-weight:600;color:${MUTED};">${opts.panelTitle}</p>
-                    ${opts.panelRows ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${opts.panelRows.map(row).join("")}</table>` : ""}
+                    ${opts.panelRows ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${opts.panelRows.map((text) => row(text, end)).join("")}</table>` : ""}
                     ${opts.panelText ? `<p style="margin:0 0 14px;font-family:${FONT};font-size:15px;line-height:24px;color:${INK};">${opts.panelText}</p>` : ""}
                   </td>
                 </tr>
@@ -117,7 +121,7 @@ const layout = (opts: {
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 ${opts.steps.map((step, i) => `
                 <tr>
-                  <td valign="top" style="padding:0 12px 14px 0;width:26px;font-family:${SERIF};font-size:18px;line-height:24px;color:${FOREST};">${i + 1}</td>
+                  <td valign="top" style="padding:0 0 14px;padding-${end}:12px;width:26px;font-family:${SERIF};font-size:18px;line-height:24px;color:${FOREST};">${i + 1}</td>
                   <td valign="top" style="padding:0 0 14px;font-family:${FONT};font-size:15px;line-height:24px;color:${INK};">${step}</td>
                 </tr>`).join("")}
               </table>
@@ -129,14 +133,13 @@ const layout = (opts: {
                 </tr>
               </table>
               <p style="margin:0;font-family:${FONT};font-size:14px;line-height:22px;color:${MUTED};">${opts.closing}</p>
-              <p style="margin:22px 0 0;font-family:${FONT};font-size:15px;line-height:24px;color:${INK};">The Theralink team</p>
+              <p style="margin:22px 0 0;font-family:${FONT};font-size:15px;line-height:24px;color:${INK};">${say('The Theralink team')}</p>
             </td>
           </tr>
           <tr>
             <td style="padding:24px 4px 0;font-family:${FONT};font-size:12px;line-height:19px;color:#8a938d;">
-              Theralink, the operating system for modern mental healthcare.<br>
               <a href="https://theralinkapp.me" style="color:#8a938d;">theralinkapp.me</a> &nbsp;·&nbsp; <a href="mailto:info@theralinkapp.me" style="color:#8a938d;">info@theralinkapp.me</a><br>
-              You are receiving this because you submitted professional credentials for verification.
+              ${say('You are receiving this because you submitted professional credentials for verification.')}
             </td>
           </tr>
         </table>
@@ -145,66 +148,69 @@ const layout = (opts: {
   </table>
 </body>
 </html>`;
+};
 
 export const getEmailTemplate = (
+  voice: EmailVoice,
   type: string,
   data: {
     therapistName: string;
     rejectionReason?: string;
   }
 ) => {
+  const { say, hi } = voice;
   switch (type) {
     case "credential_approved":
       return {
-        subject: "Your credentials are verified",
-        html: layout({
-          preview: "Your professional credentials have been reviewed and approved.",
-          kicker: "Credentials verified",
-          heading: `Welcome aboard, ${data.therapistName}`,
+        subject: say("Your credentials are verified"),
+        html: layout(voice, {
+          preview: say("Your professional credentials have been reviewed and approved."),
+          kicker: say("Credentials verified"),
+          heading: say('Welcome aboard, {{name}}', { name: data.therapistName }),
           intro: [
-            "We have reviewed your professional credentials and approved them. Your Theralink practice is ready to use.",
+            say("We have reviewed your professional credentials and approved them. Your Theralink practice is ready to use."),
           ],
-          panelTitle: "What is now switched on",
+          panelTitle: say("What is now switched on"),
           panelRows: [
-            "A <strong>verified</strong> mark on your profile, so clients know your registration was checked.",
-            "Your profile can appear in <strong>Find a therapist</strong>, where new clients can ask to work with you.",
-            "You can invite your own clients and connect with them straight away.",
-            "You can be considered as a paid moderator for peer support circles.",
+            say("A verified mark on your profile, so clients know your registration was checked."),
+            say("Your profile can appear in Find a therapist, where new clients can ask to work with you."),
+            say("You can invite your own clients and connect with them straight away."),
+            say("You can be considered as a paid moderator for peer support circles."),
           ],
-          stepsTitle: "Your first three steps",
+          stepsTitle: say("Your first three steps"),
           steps: [
-            "Finish your profile: a short bio, what you work with and how sessions with you feel.",
-            "Set your session fee and connect card payments, so clients can pay when they book.",
-            "Invite your first client, or add an example client to see how the workspace works.",
+            say("Finish your profile: a short bio, what you work with and how sessions with you feel."),
+            say("Set your session fee and connect card payments, so clients can pay when they book."),
+            say("Invite your first client, or add an example client to see how the workspace works."),
           ],
-          buttonLabel: "Open your therapist console",
+          buttonLabel: say("Open your therapist console"),
           buttonUrl: "https://theralinkapp.me/therapist?utm_source=email&utm_campaign=credential_approved",
-          closing: "If anything looks wrong, or you need a hand getting set up, reply to this email and a person will answer.",
+          closing: say("If anything looks wrong, or you need a hand getting set up, reply to this email and a person will answer."),
         }),
       };
 
     case "credential_rejected":
       return {
-        subject: "An update on your credential verification",
-        html: layout({
-          preview: "We could not verify your credentials yet. Here is what to do next.",
-          kicker: "Verification update",
-          heading: "We could not verify your credentials yet",
+        subject: say("An update on your credential verification"),
+        html: layout(voice, {
+          preview: say("We could not verify your credentials yet. Here is what to do next."),
+          kicker: say("Verification update"),
+          heading: say("We could not verify your credentials yet"),
           intro: [
-            `Hello ${data.therapistName},`,
-            "Thank you for sending your credentials. After reviewing them, we were not able to approve your application at this stage. You are welcome to send them again.",
+            hi(data.therapistName),
+            say("Thank you for sending your credentials. After reviewing them, we were not able to approve your application at this stage. You are welcome to send them again."),
           ],
-          panelTitle: "Why",
-          panelText: data.rejectionReason || "Please reply to this email and we will explain what was missing.",
-          stepsTitle: "What you can do",
+          panelTitle: say("Why"),
+          panelText: data.rejectionReason || say("Please reply to this email and we will explain what was missing."),
+          stepsTitle: say("What you can do"),
           steps: [
-            "Check that every document is clear, complete and easy to read.",
-            "Check that your registration number and professional body match your documents.",
-            "Send your credentials again once those are in place.",
+            say("Check that every document is clear, complete and easy to read."),
+            say("Check that your registration number and professional body match your documents."),
+            say("Send your credentials again once those are in place."),
           ],
-          buttonLabel: "Update and send again",
+          buttonLabel: say("Update and send again"),
           buttonUrl: "https://theralinkapp.me/become-therapist",
-          closing: "If you think this decision is a mistake, reply to this email and a person will look at it again.",
+          closing: say("If you think this decision is a mistake, reply to this email and a person will look at it again."),
         }),
       };
 
@@ -290,7 +296,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const therapistEmail = profileData.email;
-    const therapistName = escapeHtml(profileData.nickname || "Therapist");
+    const therapistName = escapeHtml(profileData.nickname || "");
     logStep("Found therapist", { therapistId });
 
     if (await isEmailSuppressed(supabaseClient, therapistEmail)) {
@@ -302,7 +308,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // Get email template (rejectionReason is also user/admin-supplied text)
-    const template = getEmailTemplate(type, {
+    const template = getEmailTemplate(await voiceForUser(therapistId), type, {
       therapistName,
       rejectionReason: rejectionReason ? escapeHtml(rejectionReason) : undefined,
     });

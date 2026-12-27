@@ -1,3 +1,4 @@
+import { voiceForUser } from "../_shared/email-reader.ts";
 import "../_shared/admin-only-delivery.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
@@ -84,7 +85,8 @@ serve(async (req) => {
       const escapeHtml = (s: string) =>
         s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      const name = escapeHtml(String(user.nickname || 'there').slice(0, 50));
+      const name = escapeHtml(String(user.nickname || '').slice(0, 50));
+      const { say, hi, lang, dir } = await voiceForUser(user.id);
       const unsubscribeToken = await generateUnsubscribeToken(user.id);
       const unsubscribeUrl = `https://theralinkapp.lovable.app/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;
 
@@ -98,14 +100,14 @@ serve(async (req) => {
           body: JSON.stringify({
             from: "Theralink <info@theralinkapp.me>",
             to: [user.email],
-            subject: `Hey ${name}. we've been thinking about you`,
+            subject: say('Theralink is here whenever you are ready'),
             html: `
 <!DOCTYPE html>
-<html lang="en">
+<html lang="${lang}" dir="${dir}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>We miss you. Theralink</title>
+  <title>Theralink</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f4f0f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f0f9;padding:40px 20px;">
@@ -131,7 +133,7 @@ serve(async (req) => {
                 <tr>
                   <td style="padding-bottom:20px;">
                     <h1 style="margin:0;font-size:22px;font-weight:700;color:#1a1a2e;line-height:1.3;">
-                      Hey ${name}, we've been thinking about you
+                      ${hi(name)}
                     </h1>
                   </td>
                 </tr>
@@ -140,14 +142,14 @@ serve(async (req) => {
                 <tr>
                   <td style="padding-bottom:16px;">
                     <p style="margin:0;font-size:15px;line-height:1.7;color:#4a4a6a;">
-                      Life gets busy. and sometimes taking care of your mental wellbeing is the first thing that gets pushed aside. That's okay. You don't have to have it all figured out.
+                      ${say('Life gets busy, and taking care of your mental wellbeing can be the first thing that gets pushed aside. That is okay. You do not have to have it all figured out.')}
                     </p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding-bottom:28px;">
                     <p style="margin:0;font-size:15px;line-height:1.7;color:#4a4a6a;">
-                      Whenever you're ready, Theralink is here. no pressure, no judgement. Even a small check-in can make a real difference.
+                      ${say('Whenever you are ready, Theralink is here, with no pressure and no judgement.')}
                     </p>
                   </td>
                 </tr>
@@ -158,27 +160,27 @@ serve(async (req) => {
                     <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f0f9;border-radius:12px;padding:20px 20px;">
                       <tr>
                         <td style="padding-bottom:12px;">
-                          <p style="margin:0;font-size:13px;font-weight:600;color:#7c5cbf;text-transform:uppercase;letter-spacing:0.5px;">Pick up where you left off</p>
+                          <p style="margin:0;font-size:13px;font-weight:600;color:#7c5cbf;text-transform:uppercase;letter-spacing:0.5px;">${say('Pick up where you left off')}</p>
                         </td>
                       </tr>
                       <tr>
                         <td style="padding-bottom:8px;">
                           <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
-                            <strong>Mood check-in</strong>. track how you're feeling today
+                            ${say('Check in: note how you are feeling today')}
                           </p>
                         </td>
                       </tr>
                       <tr>
                         <td style="padding-bottom:8px;">
                           <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
-                            <strong>Thera chat</strong>. talk through what's on your mind
+                            ${say('Talk to Thera: talk through what is on your mind')}
                           </p>
                         </td>
                       </tr>
                       <tr>
                         <td>
                           <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
-                            <strong>Guided tracks</strong>. structured support at your own pace
+                            ${say('Guided tracks: structured support at your own pace')}
                           </p>
                         </td>
                       </tr>
@@ -191,7 +193,7 @@ serve(async (req) => {
                   <td align="center" style="padding-bottom:28px;">
                     <a href="https://theralinkapp.me/check-in"
                        style="display:inline-block;background-color:#7c5cbf;color:#ffffff;padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:0.2px;">
-                      Come back to Theralink →
+                      ${say('Open Theralink')}
                     </a>
                   </td>
                 </tr>
@@ -200,7 +202,7 @@ serve(async (req) => {
                 <tr>
                   <td>
                     <p style="margin:0;font-size:14px;line-height:1.7;color:#888;text-align:center;">
-                      You deserve to feel good. We'll be here whenever you need us.
+                      ${say('We will be here whenever you need us.')}
                     </p>
                   </td>
                 </tr>
@@ -212,8 +214,8 @@ serve(async (req) => {
           <tr>
             <td style="padding-top:24px;">
               <p style="margin:0;font-size:12px;color:#aaa;text-align:center;line-height:1.6;">
-                You're receiving this because you signed up for Theralink.<br/>
-                <a href="${unsubscribeUrl}" style="color:#aaa;text-decoration:underline;">Unsubscribe from reminder emails</a>
+                ${say('You are receiving this because you created a Theralink account.')}<br/>
+                <a href="${unsubscribeUrl}" style="color:#aaa;text-decoration:underline;">${say('Unsubscribe from reminder emails')}</a>
               </p>
             </td>
           </tr>

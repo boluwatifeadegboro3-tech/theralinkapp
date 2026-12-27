@@ -1,4 +1,5 @@
 import { useSay } from '@/i18n/plain';
+import { useStoredText } from '@/i18n/storedText';
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -76,6 +77,7 @@ function bucketFor(d: Date): 'today' | 'week' | 'earlier' {
 
 export default function Notifications() {
   const say = useSay();
+  const stored = useStoredText();
   const { t } = useTranslation('common');
   usePageMeta({
     title: t('notificationsPage.pageTitle'),
@@ -236,10 +238,10 @@ export default function Notifications() {
                           <span className="min-w-0 flex-1">
                             <span className={`block leading-snug text-foreground ${unread ? 'font-semibold' : 'font-medium text-foreground/85'}`}>
                               {unread && <span className="sr-only">{t('notificationsPage.unread', 'Unread')}: </span>}
-                              {n.title}
+                              {stored(n.title)}
                             </span>
                             {n.body && (
-                              <span className="mt-0.5 block line-clamp-2 text-sm text-muted-foreground">{n.body}</span>
+                              <span className="mt-0.5 block line-clamp-2 text-sm text-muted-foreground">{stored(n.body)}</span>
                             )}
                             <span className="mt-2 flex items-center gap-2.5">
                               {action && (

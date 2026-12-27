@@ -4,6 +4,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { isAdminEmail } from './admin-only-delivery.ts'
 import { heldByQuietMode, quietModeForEmail, type PauseExempt } from './quiet-mode.ts'
+import { voiceForEmail } from './email-reader.ts'
 import { sendTemplateEmail } from './transactional-email-templates/send-email.ts'
 
 interface AppEmailBody {
@@ -13,6 +14,8 @@ interface AppEmailBody {
   templateData?: Record<string, any>
   /** 'always': still sent while the recipient paused notifications; 'safety': sent unless they also turned off safety flags. */
   pauseExempt?: PauseExempt
+  /** User id of whoever invites someone without an account: their language is used. */
+  invitedBy?: string | null
 }
 
 async function log(row: Record<string, unknown>) {
@@ -37,7 +40,8 @@ export async function invokeAppEmail(
     return { data: { success: false, reason: 'quiet_mode' }, error: null }
   }
   try {
-    const result = await sendTemplateEmail(templateName, recipientEmail, { templateData, idempotencyKey })
+    const voice = await voiceForEmail(recipientEmail, opts.body.invitedBy)
+    const result = await sendTemplateEmail(templateName, recipientEmail, { templateData, idempotencyKey, voice })
     if (result.sent) {
       await log({ ...base, status: 'sent' })
       return { data: { success: true }, error: null }

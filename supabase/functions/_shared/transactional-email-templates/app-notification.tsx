@@ -1,37 +1,44 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Heading, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-interface Props {
+interface Props { 
   title?: string
   body?: string
+  /** Fills {{name}} style gaps in `body`; `at` fills {{when}} in the reader's own time. */
+  values?: Record<string, string>
+  at?: string
   url?: string
-  cta?: string
+  voice?: EmailVoice
 }
 
-const AppNotificationEmail = ({ title, body, cta, url = 'https://theralinkapp.me' }: Props) => (
-  <Html lang="en" dir="ltr">
-    <Head />
-    <Preview>{title || 'You have a new notification on Theralink'}</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>{title || 'You have a new notification'}</Heading>
-        {body ? <Text style={text}>{body}</Text> : null}
-        <Section style={{ textAlign: 'center', margin: '32px 0' }}>
-          <Button href={url} style={button}>{cta || "Open in Theralink"}</Button>
-        </Section>
-        <Text style={footer}>Or open this link: {url}</Text>
-        <Text style={footer}>
-          You can choose which emails you get in Theralink under Settings, Notifications.
-        </Text>
-      </Container>
-    </Body>
-  </Html>
-)
+const Email = ({ title, body, values = {}, at, url = 'https://theralinkapp.me', voice = ENGLISH_VOICE }: Props) => {
+  const { say } = voice
+  const named = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, voice.stored(value)]))
+  const message = !body ? '' : at || Object.keys(values).length ? say(body, { ...named, when: voice.when(at) }) : voice.stored(body)
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{title ? voice.stored(title) : say('You have a new notification on Theralink')}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{title ? voice.stored(title) : say('You have a new notification')}</Heading>
+          {message ? <Text style={text}>{message}</Text> : null}
+          <Section style={{ textAlign: 'center', margin: '32px 0' }}>
+            <Button href={url} style={button}>{say('Open in Theralink')}</Button>
+          </Section>
+          <Text style={footer}>{say('Or open this link:')} {url}</Text>
+          <Text style={footer}>{say('You can choose which emails you get in Theralink under Settings, Notifications.')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
+}
 
 export const template = {
-  component: AppNotificationEmail,
-  subject: (d: Record<string, any>) => (d?.title ? `${d.title}` : 'New notification on Theralink'),
+  component: Email,
+  subject: (d: Record<string, any>, { say, stored }: EmailVoice) => (d?.title ? stored(String(d.title)) : say('New notification on Theralink')),
   displayName: 'App notification',
   previewData: { title: 'Your therapist accepted your invitation', body: 'You can now message each other.', url: 'https://theralinkapp.me/dashboard' },
 } satisfies TemplateEntry

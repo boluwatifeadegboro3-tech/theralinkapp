@@ -1,30 +1,37 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Container, Head, Heading, Hr, Html, Preview, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE = 'Theralink'
+interface Props { requesterName?: string; therapistName?: string; note?: string; voice?: EmailVoice }
 
-interface Props { requesterName?: string; therapistName?: string; note?: string }
-
-const Email = ({ requesterName = 'there', therapistName = 'The therapist', note = '' }: Props) => (
-  <Html lang="en"><Head /><Preview>Update on your session request</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>An update on your request</Heading>
-        <Text style={text}>Hi {requesterName}, thanks for reaching out through {SITE}.</Text>
-        <Text style={text}>Unfortunately, {therapistName} isn't taking new clients right now.</Text>
-        {note && <Text style={text}>{note}</Text>}
-        <Text style={text}>You may want to try one of the UK directories at <a href="https://theralinkapp.me/find-support" style={{ color: '#2d4a3a' }}>theralinkapp.me/find-support</a>. they list far more therapists than we currently do.</Text>
-        <Hr style={hr} />
-        <Text style={footer}>Wishing you well. {SITE}.</Text>
-      </Container>
-    </Body>
-  </Html>
-)
+const Email = ({ requesterName, therapistName, note = '', voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
+  const therapist = therapistName || say('Your therapist')
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('Update on your session request')}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{say('An update on your request')}</Heading>
+          <Text style={text}>{hi(requesterName)}</Text>
+          <Text style={text}>{say('Thanks for reaching out through Theralink.')}</Text>
+          <Text style={text}>{say('Unfortunately, {{therapist}} is not taking new clients right now.', { therapist })}</Text>
+          {note ? <Text style={text}>{note}</Text> : null}
+          <Text style={text}>{say('You may want to try one of the UK directories, which list far more therapists than we do yet:')}</Text>
+          <Text style={text}><a href="https://theralinkapp.me/find-support" style={{ color: '#2d4a3a' }}>theralinkapp.me/find-support</a></Text>
+          <Hr style={hr} />
+          <Text style={footer}>{say('Wishing you well, the Theralink team')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
+}
 
 export const template = {
   component: Email,
-  subject: 'Update on your session request',
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('Update on your session request'),
   displayName: 'Client. session request declined',
   previewData: { requesterName: 'Alex', therapistName: 'Dr. Sarah Johnson', note: '' },
 } satisfies TemplateEntry

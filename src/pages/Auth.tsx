@@ -29,6 +29,7 @@ import { safeAuthDestination } from '@/lib/authDestination';
 import { classifySignInFailure } from '@/lib/signInFailure';
 import { useSay, withParts } from '@/i18n/plain';
 import { loadAllEnglish } from '@/i18n';
+import { appLanguageOf, withEmailLanguage } from '@/lib/languages';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -73,7 +74,7 @@ const OAUTH_PENDING_KEY = 'theralink_oauth_pending';
 export default function Auth() {
   const say = useSay();
   usePageMeta(PAGE_META.auth);
-  const { t } = useTranslation('auth');
+  const { t, i18n } = useTranslation('auth');
   const BRAND_FEATURES = [
     { icon: Lock, title: t('authPage.brandFeatures.privateSafe.title'), desc: t('authPage.brandFeatures.privateSafe.desc') },
     { icon: BookOpenCheck, title: t('authPage.brandFeatures.evidenceBased.title'), desc: t('authPage.brandFeatures.evidenceBased.desc') },
@@ -149,10 +150,10 @@ export default function Auth() {
     if (mode !== 'signup') return;
     if (!emailSchema.safeParse({ email }).success) return;
     const t = setTimeout(() => {
-      supabase.functions.invoke('record-partial-signup', { body: { email } }).catch(() => {});
+      supabase.functions.invoke('record-partial-signup', { body: { email, language: appLanguageOf(i18n.language) } }).catch(() => {});
     }, 1500);
     return () => clearTimeout(t);
-  }, [mode, email]);
+  }, [mode, email, i18n.language]);
 
   // If account details are still not back well after signing in, move on to
   // the dashboard: its own guard keeps waiting, then offers Try again, rather
@@ -331,7 +332,7 @@ export default function Auth() {
     if (dest) sessionStorage.setItem('theralink_oauth_redirect', dest);
     const { error } = await supabase.auth.signInWithOtp({
       email: address,
-      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/auth` },
+      options: { shouldCreateUser: false, emailRedirectTo: withEmailLanguage(`${window.location.origin}/auth`, i18n.language) },
     });
     setSendingLink(false);
     const failure = error ? classifySignInFailure(error) : null;
@@ -396,7 +397,7 @@ export default function Auth() {
         }
       } else if (mode === 'reset') {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: `${window.location.origin}/reset-password`,
+          redirectTo: withEmailLanguage(`${window.location.origin}/reset-password`, i18n.language),
         });
         if (error) {
           toast({ title: t('errors.generic'), description: error.message, variant: 'destructive' });

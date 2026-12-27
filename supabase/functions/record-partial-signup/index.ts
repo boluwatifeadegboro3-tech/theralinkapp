@@ -32,6 +32,9 @@ Deno.serve(async (req) => {
     const email = typeof body?.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : "";
     if (!email || !EMAIL_RE.test(email)) return ok();
 
+    // The language of the page they were on, so the reminder is in it too.
+    const language = typeof body?.language === "string" && /^[A-Za-z]{2,3}(-[A-Za-z]{2,4})?$/.test(body.language) ? body.language : null;
+
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
@@ -47,9 +50,12 @@ Deno.serve(async (req) => {
     // Insert-only: an address that is already recorded is left untouched,
     // so an anonymous caller can never modify an existing row (including
     // its timestamps or reminder state) just by naming its email.
-    await supabase
+    const save = (row: Record<string, unknown>) => supabase
       .from("pending_signups")
-      .upsert({ email }, { onConflict: "email", ignoreDuplicates: true });
+      .upsert(row, { onConflict: "email", ignoreDuplicates: true });
+    const { error } = await save({ email, language });
+    // Until the language column exists, the reminder still goes out, in English.
+    if (error) await save({ email });
 
     return ok();
   } catch (e) {

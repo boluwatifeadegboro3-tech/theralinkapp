@@ -2,46 +2,29 @@
 
 import * as React from 'npm:react@18.3.1'
 
-import {
-  Body,
-  Button,
-  Container,
-  Head,
-  Heading,
-  Html,
-  Preview,
-  Text,
-} from 'npm:@react-email/components@0.0.22'
+import { Body, Button, Container, Head, Heading, Html, Preview, Text } from 'npm:@react-email/components@0.0.22'
 
-interface MagicLinkEmailProps {
-  siteName: string
-  confirmationUrl: string
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
+
+interface MagicLinkEmailProps { confirmationUrl: string; voice?: EmailVoice }
+
+export const MagicLinkEmail = ({ confirmationUrl, voice = ENGLISH_VOICE }: MagicLinkEmailProps) => {
+  const { say } = voice
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('Your sign-in link')}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{say('Your sign-in link')}</Heading>
+          <Text style={text}>{say('Use the button below to sign in to Theralink. This link will expire shortly.')}</Text>
+          <Button style={button} href={confirmationUrl}>{say('Sign in')}</Button>
+          <Text style={footer}>{say('If you did not ask for this link, you can safely ignore this email.')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
 }
-
-export const MagicLinkEmail = ({
-  siteName,
-  confirmationUrl,
-}: MagicLinkEmailProps) => (
-  <Html lang="en" dir="ltr">
-    <Head />
-    <Preview>Your login link for {siteName}</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>Your login link</Heading>
-        <Text style={text}>
-          Click the button below to log in to {siteName}. This link will expire
-          shortly.
-        </Text>
-        <Button style={button} href={confirmationUrl}>
-          Log In
-        </Button>
-        <Text style={footer}>
-          If you didn't request this link, you can safely ignore this email.
-        </Text>
-      </Container>
-    </Body>
-  </Html>
-)
 
 export default MagicLinkEmail
 

@@ -799,7 +799,7 @@
       "candidates": {
         "breathe_now": {
           "title": "Dwie minuty powolnego oddychania",
-          "detail": "Twoje ciało trzyma napięcie. Krótki reset może złagodzić następną godzinę.",
+          "detail": "Krótki reset może złagodzić następną godzinę.",
           "cta": "Zacznij oddychać"
         },
         "spiral_tool": {

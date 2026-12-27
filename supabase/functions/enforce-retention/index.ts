@@ -3,6 +3,7 @@ import { deliverDuringPause } from "../_shared/quiet-mode.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isEmailSuppressed } from "../_shared/suppressed-emails.ts";
+import { voiceForUser } from "../_shared/email-reader.ts";
 import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { afterWarning, INACTIVITY_MONTHS, isInactive, lastSeen } from "../_shared/retention-rules.ts";
 
@@ -18,20 +19,23 @@ const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 /** True only when the warning really went out, not when testing mode held it back. */
-async function sendWarning(email: string, nickname: string | null): Promise<boolean> {
+async function sendWarning(userId: string, email: string, nickname: string | null): Promise<boolean> {
   const key = Deno.env.get("RESEND_API_KEY");
   if (!key) return false;
+  const { say, hi, lang, dir } = await voiceForUser(userId);
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: "Theralink <info@theralinkapp.me>",
       to: [email],
-      subject: "Your Theralink account will be deleted in 30 days",
-      html: `<p>Hi${nickname ? " " + escapeHtml(String(nickname).slice(0, 50)) : ""},</p>
-        <p>Your Theralink account has been inactive for over ${INACTIVITY_MONTHS} months. To protect your privacy, we will permanently delete it in 30 days.</p>
-        <p>If you'd like to keep it, simply sign in at <a href="https://theralinkapp.me">theralinkapp.me</a> within the next 30 days.</p>
-        <p style="color:#888;font-size:13px;">Questions: info@theralinkapp.me</p>`,
+      subject: say('Your Theralink account will be deleted in 30 days'),
+      html: `<html lang="${lang}" dir="${dir}"><body>
+        <p>${hi(nickname ? escapeHtml(String(nickname).slice(0, 50)) : null)}</p>
+        <p>${say('Your Theralink account has not been used for over {{months}} months. To protect your privacy, we will permanently delete it in 30 days.', { months: INACTIVITY_MONTHS })}</p>
+        <p>${say('If you would like to keep it, sign in within the next 30 days:')} <a href="https://theralinkapp.me">theralinkapp.me</a></p>
+        <p style="color:#666;font-size:13px;">${say('Questions?')} info@theralinkapp.me</p>
+      </body></html>`,
     }),
   });
   const body = await res.json().catch(() => null);
@@ -113,7 +117,7 @@ serve(async (req) => {
       try {
         if (!isInactive(await seenAt(p.id, p.last_active_at), now)) continue;
         // An address that bounces can never be warned; the 30 days still apply.
-        if (p.email && !(await isEmailSuppressed(admin, p.email)) && !(await sendWarning(p.email, p.nickname))) {
+        if (p.email && !(await isEmailSuppressed(admin, p.email)) && !(await sendWarning(p.id, p.email, p.nickname))) {
           errors.push(`warning not sent ${p.id}`);
           continue;
         }

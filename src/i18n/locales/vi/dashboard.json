@@ -799,7 +799,7 @@
       "candidates": {
         "breathe_now": {
           "title": "Hai phút thở chậm",
-          "detail": "Cơ thể bạn đang giữ căng thẳng. Một sự đặt lại ngắn có thể làm dịu giờ tiếp theo.",
+          "detail": "Một sự đặt lại ngắn có thể làm dịu giờ tiếp theo.",
           "cta": "Bắt đầu thở"
         },
         "spiral_tool": {

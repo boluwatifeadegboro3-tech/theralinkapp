@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, Re
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import i18n, { ensureLocaleLoaded } from '@/i18n';
-import { chosenAccountLanguage } from '@/lib/languages';
+import { chosenAccountLanguage, withEmailLanguage } from '@/lib/languages';
 import { consumePendingInvite } from '@/lib/invitation';
 import { channelId } from '@/lib/realtime';
 import { toast } from '@/hooks/use-toast';
@@ -400,8 +400,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user, profile?.created_at, profile?.onboarding_completed, userRole]);
 
   const signUp = async (email: string, password: string) => {
-    const redirectUrl = `${window.location.origin}/`;
-    
+    const redirectUrl = withEmailLanguage(`${window.location.origin}/`, i18n.language);
+
     const { error, data } = await supabase.auth.signUp({
       email,
       password,

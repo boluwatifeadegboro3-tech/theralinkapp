@@ -1,55 +1,35 @@
 import * as React from 'npm:react@18.3.1'
-import {
-  Body,
-  Button,
-  Container,
-  Head,
-  Heading,
-  Html,
-  Preview,
-  Section,
-  Text,
-} from 'npm:@react-email/components@0.0.22'
+import { Body, Button, Container, Head, Heading, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'Theralink'
+interface Props { senderName?: string; url?: string; voice?: EmailVoice }
 
-interface UnreadMessageProps {
-  senderName?: string
-  url?: string
+const Email = ({ senderName, url = 'https://theralinkapp.me', voice = ENGLISH_VOICE }: Props) => {
+  const { say } = voice
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('You have an unread message on Theralink')}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{say('You have a new message')}</Heading>
+          <Text style={text}>{senderName
+            ? say('{{name}} sent you a message on Theralink more than an hour ago and it has not been opened yet.', { name: senderName })
+            : say('You received a message on Theralink more than an hour ago and it has not been opened yet.')}</Text>
+          <Section style={{ textAlign: 'center', margin: '32px 0' }}>
+            <Button href={url} style={button}>{say('Open Theralink')}</Button>
+          </Section>
+          <Text style={footer}>{say('You are receiving this because a message in your Theralink inbox went unread for over an hour.')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
 }
 
-const UnreadMessageEmail = ({
-  senderName,
-  url = 'https://theralinkapp.me',
-}: UnreadMessageProps) => (
-  <Html lang="en" dir="ltr">
-    <Head />
-    <Preview>You have an unread message on {SITE_NAME}</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>You have a new message</Heading>
-        <Text style={text}>
-          {senderName ? `${senderName} sent you a message` : 'You received a message'}{' '}
-          on {SITE_NAME} more than an hour ago and it hasn't been opened yet.
-        </Text>
-        <Section style={{ textAlign: 'center', margin: '32px 0' }}>
-          <Button href={url} style={button}>
-            Open {SITE_NAME}
-          </Button>
-        </Section>
-        <Text style={footer}>
-          You're receiving this because a message in your {SITE_NAME} inbox went
-          unread for over an hour.
-        </Text>
-      </Container>
-    </Body>
-  </Html>
-)
-
 export const template = {
-  component: UnreadMessageEmail,
-  subject: 'You have an unread message on Theralink',
+  component: Email,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('You have an unread message on Theralink'),
   displayName: 'Unread message notification',
   previewData: {
     senderName: 'Dr. Sarah Mitchell',

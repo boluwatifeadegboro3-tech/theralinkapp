@@ -1,57 +1,44 @@
 /// <reference types="npm:@types/react@18.3.1" />
 import * as React from 'npm:react@18.3.1'
-import {
-  Body,
-  Button,
-  Container,
-  Head,
-  Heading,
-  Html,
-  Preview,
-  Text,
-} from 'npm:@react-email/components@0.0.22'
+import { Body, Button, Container, Head, Heading, Html, Preview, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-interface Props {
-  clientName?: string
-  therapistName?: string
-  title?: string
-  instructions?: string
-  dueDate?: string
-  openUrl?: string
-}
+interface Props { clientName?: string; therapistName?: string; title?: string; instructions?: string; dueDate?: string; openUrl?: string; voice?: EmailVoice }
 
-const Email = ({ clientName, therapistName, title, instructions, dueDate, openUrl }: Props) => (
-  <Html lang="en" dir="ltr">
-    <Head />
-    <Preview>{therapistName || 'Your therapist'} shared something for you on Theralink</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Text style={eyebrow}>Theralink</Text>
-        <Heading style={h1}>You have something new to work on</Heading>
-        <Text style={text}>
-          {clientName ? `Hi ${clientName},` : 'Hi there,'} {therapistName || 'Your therapist'} has
-          shared a new piece of work with you.
-        </Text>
-        <Text style={card}>
-          <strong>{title || 'New assignment'}</strong>
-          {instructions ? <><br />{instructions}</> : null}
-          {dueDate ? <><br />Due {dueDate}</> : null}
-        </Text>
-        <Button style={button} href={openUrl || 'https://theralinkapp.me/my-therapist?tab=care'}>
-          Open in Theralink
-        </Button>
-        <Text style={muted}>
-          Take it at your own pace. Anything you write stays private unless you choose to share it.
-        </Text>
-      </Container>
-    </Body>
-  </Html>
-)
+const Email = ({ clientName, therapistName, title, instructions, dueDate, openUrl, voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
+  const therapist = therapistName || say('Your therapist')
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('{{therapist}} shared something for you on Theralink', { therapist })}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Text style={eyebrow}>Theralink</Text>
+          <Heading style={h1}>{say('You have something new to work on')}</Heading>
+          <Text style={text}>{hi(clientName)}</Text>
+          <Text style={text}>{say('{{therapist}} has shared a new piece of work with you.', { therapist })}</Text>
+          <Text style={card}>
+            <strong>{title || say('New assignment')}</strong>
+            {instructions ? <><br />{instructions}</> : null}
+            {dueDate ? <><br />{say('Due {{date}}', { date: voice.day(dueDate) || dueDate })}</> : null}
+          </Text>
+          <Button style={button} href={openUrl || 'https://theralinkapp.me/my-therapist?tab=care'}>
+            {say('Open in Theralink')}
+          </Button>
+          <Text style={muted}>
+            {say('Take it at your own pace. Anything you write stays private unless you choose to share it.')}
+          </Text>
+        </Container>
+      </Body>
+    </Html>
+  )
+}
 
 export const template = {
   component: Email,
-  subject: 'Your therapist shared something new with you',
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('Your therapist shared something new with you'),
   displayName: 'Client: new assignment',
   previewData: {
     clientName: 'Sam',

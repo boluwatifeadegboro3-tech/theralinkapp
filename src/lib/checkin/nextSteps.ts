@@ -101,10 +101,10 @@ export function buildNextStepsPlan(signals: CheckInSignals, t: TFunction): NextS
   // statement below — never compared against translated text.
   let themeKey = 'default';
 
-  // 1. High stress / body tension → breathing reset right now.
+  // 1. High stress, worry or named body tension → breathing reset right now.
   if (
     (stressInt != null && stressInt >= 7) ||
-    zones.has('throat_chest') || zones.has('shoulders')
+    tone === 'anxious' || zones.has('throat_chest') || zones.has('shoulders')
   ) {
     themeKey = 'settleBody';
     candidates.push({

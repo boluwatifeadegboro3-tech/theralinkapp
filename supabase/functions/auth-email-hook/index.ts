@@ -1,12 +1,14 @@
 import * as React from 'npm:react@18.3.1'
 import { renderAsync } from 'npm:@react-email/components@0.0.22'
-import { createAuthEmailHandler } from 'npm:@lovable.dev/email-js@0.3.1'
+import { createAuthEmailHandler, type AuthEmailHookData } from 'npm:@lovable.dev/email-js@0.3.1'
 import { SignupEmail } from '../_shared/email-templates/signup.tsx'
 import { InviteEmail } from '../_shared/email-templates/invite.tsx'
 import { MagicLinkEmail } from '../_shared/email-templates/magic-link.tsx'
 import { RecoveryEmail } from '../_shared/email-templates/recovery.tsx'
 import { EmailChangeEmail } from '../_shared/email-templates/email-change.tsx'
 import { ReauthenticationEmail } from '../_shared/email-templates/reauthentication.tsx'
+import { languageInLink, type EmailVoice } from '../_shared/email-say.ts'
+import { voiceForEmail, voiceInLanguage } from '../_shared/email-reader.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -17,9 +19,7 @@ const corsHeaders = {
 // Configuration
 const SITE_NAME = "Theralink"
 const SENDER_DOMAIN = "notify.theralinkapp.me"
-const ROOT_DOMAIN = "theralinkapp.me"
 const FROM_DOMAIN = "theralinkapp.me"
-const SITE_URL = `https://${ROOT_DOMAIN}`
 
 // Template mapping for preview mode
 const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
@@ -40,28 +40,20 @@ const SAMPLE_PROJECT_URL = "https://theralinkapp.lovable.app"
 const SAMPLE_EMAIL = "user@example.test"
 const SAMPLE_DATA: Record<string, object> = {
   signup: {
-    siteName: SITE_NAME,
-    siteUrl: SAMPLE_PROJECT_URL,
     recipient: SAMPLE_EMAIL,
     confirmationUrl: SAMPLE_PROJECT_URL,
   },
   magiclink: {
-    siteName: SITE_NAME,
     confirmationUrl: SAMPLE_PROJECT_URL,
   },
   recovery: {
-    siteName: SITE_NAME,
     confirmationUrl: SAMPLE_PROJECT_URL,
   },
   invite: {
-    siteName: SITE_NAME,
-    siteUrl: SAMPLE_PROJECT_URL,
     confirmationUrl: SAMPLE_PROJECT_URL,
   },
   email_change: {
-    siteName: SITE_NAME,
     oldEmail: SAMPLE_EMAIL,
-    email: SAMPLE_EMAIL,
     newEmail: SAMPLE_EMAIL,
     confirmationUrl: SAMPLE_PROJECT_URL,
   },
@@ -120,6 +112,30 @@ async function handlePreview(req: Request): Promise<Response> {
   })
 }
 
+/**
+ * The language someone is reading Theralink in right now is in their link's
+ * return address (`?lang=fr`, added by the sign-in screens). A new account is
+ * not saved yet when its first email goes out, so that comes first.
+ */
+async function voiceForSignIn(data: AuthEmailHookData): Promise<EmailVoice> {
+  const chosen = languageInLink(data.url, data.callback_url)
+  if (chosen) return voiceInLanguage(chosen)
+  // While an address is being changed, the account is still under the old one.
+  return await voiceForEmail(data.old_email || data.email)
+}
+
+const email = <Props extends { voice?: EmailVoice }>(
+  subject: string,
+  component: React.ComponentType<Props>,
+  props: (data: AuthEmailHookData) => Omit<Props, 'voice'>,
+) => async (data: AuthEmailHookData) => {
+  const voice = await voiceForSignIn(data)
+  return {
+    subject: voice.say(subject),
+    element: React.createElement(component, { ...props(data), voice } as Props),
+  }
+}
+
 // The SDK handler owns verification, dispatch, and retry semantics; this file
 // owns only the email decisions: subjects, templates, and per-type props.
 const handler = createAuthEmailHandler({
@@ -128,57 +144,16 @@ const handler = createAuthEmailHandler({
   senderDomain: SENDER_DOMAIN,
   sendUrl: Deno.env.get('LOVABLE_SEND_URL'),
   emails: {
-    signup: {
-      subject: 'Confirm your email',
-      render: (data) =>
-        React.createElement(SignupEmail, {
-          siteName: SITE_NAME,
-          siteUrl: SITE_URL,
-          recipient: data.email,
-          confirmationUrl: data.url,
-        }),
-    },
-    invite: {
-      subject: "You've been invited",
-      render: (data) =>
-        React.createElement(InviteEmail, {
-          siteName: SITE_NAME,
-          siteUrl: SITE_URL,
-          confirmationUrl: data.url,
-        }),
-    },
-    magiclink: {
-      subject: 'Your login link',
-      render: (data) =>
-        React.createElement(MagicLinkEmail, {
-          siteName: SITE_NAME,
-          confirmationUrl: data.url,
-        }),
-    },
-    recovery: {
-      subject: 'Reset your password',
-      render: (data) =>
-        React.createElement(RecoveryEmail, {
-          siteName: SITE_NAME,
-          confirmationUrl: data.url,
-        }),
-    },
-    email_change: {
-      subject: 'Confirm your new email',
-      render: (data) =>
-        React.createElement(EmailChangeEmail, {
-          siteName: SITE_NAME,
-          oldEmail: data.old_email ?? '',
-          email: data.email,
-          newEmail: data.new_email ?? '',
-          confirmationUrl: data.url,
-        }),
-    },
-    reauthentication: {
-      subject: 'Your verification code',
-      render: (data) =>
-        React.createElement(ReauthenticationEmail, { token: data.token ?? '' }),
-    },
+    signup: email('Confirm your email', SignupEmail, (data) => ({ recipient: data.email, confirmationUrl: data.url })),
+    invite: email('You have been invited', InviteEmail, (data) => ({ confirmationUrl: data.url })),
+    magiclink: email('Your sign-in link', MagicLinkEmail, (data) => ({ confirmationUrl: data.url })),
+    recovery: email('Reset your password', RecoveryEmail, (data) => ({ confirmationUrl: data.url })),
+    email_change: email('Confirm your new email', EmailChangeEmail, (data) => ({
+      oldEmail: data.old_email ?? '',
+      newEmail: data.new_email ?? '',
+      confirmationUrl: data.url,
+    })),
+    reauthentication: email('Your verification code', ReauthenticationEmail, (data) => ({ token: data.token ?? '' })),
   },
 })
 

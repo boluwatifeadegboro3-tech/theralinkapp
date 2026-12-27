@@ -1132,7 +1132,7 @@
       "candidates": {
         "breathe_now": {
           "title": "Kaksi minuuttia hidasta hengitystä",
-          "detail": "Kehosi pitää sisällään jännitystä. Lyhyt palautus voi pehmentää seuraavaa tuntia.",
+          "detail": "Lyhyt palautus voi pehmentää seuraavaa tuntia.",
           "cta": "Aloita hengitys"
         },
         "spiral_tool": {

@@ -1,5 +1,6 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Hr, Html, Link, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 import { dailyInvitation } from '../daily-invitation.ts'
 
@@ -9,41 +10,44 @@ interface Props {
   url?: string
   settingsUrl?: string
   date?: string
+  voice?: EmailVoice
 }
 
-const DailyMomentEmail = ({ quote, author, date = '2026-01-01', url = 'https://theralinkapp.me/check-in', settingsUrl = 'https://theralinkapp.me/settings' }: Props) => (
-  <Html lang="en" dir="ltr">
-    <Head />
-    <Preview>{dailyInvitation(date).body}</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Text style={brand}>Theralink</Text>
-        <Text style={eyebrow}>A moment for today</Text>
-        <Text style={heading}>{dailyInvitation(date).heading}</Text>
-        {quote ? (
-          <Section style={card}>
-            <Text style={quoteText}>{quote}</Text>
-            {author && author !== 'Unknown' ? <Text style={authorText}>{author}</Text> : null}
+const Email = ({ quote, author, date = '2026-01-01', url = 'https://theralinkapp.me/check-in', settingsUrl = 'https://theralinkapp.me/settings', voice = ENGLISH_VOICE }: Props) => {
+  const { say } = voice
+  const invitation = dailyInvitation(date)
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say(invitation.body)}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Text style={brand}>Theralink</Text>
+          <Text style={eyebrow}>{say('A moment for today')}</Text>
+          <Text style={heading}>{say(invitation.heading)}</Text>
+          {quote ? (
+            <Section style={card}>
+              <Text style={quoteText}>{quote}</Text>
+              {author && author !== 'Unknown' ? <Text style={authorText}>{author}</Text> : null}
+            </Section>
+          ) : null}
+          <Text style={text}>{say(invitation.body)}</Text>
+          <Section style={{ margin: '28px 0 8px' }}>
+            <Button href={url} style={button}>{say('Check in now')}</Button>
           </Section>
-        ) : null}
-        <Text style={text}>
-          {dailyInvitation(date).body}
-        </Text>
-        <Section style={{ margin: '28px 0 8px' }}>
-          <Button href={url} style={button}>Check in now</Button>
-        </Section>
-        <Hr style={hr} />
-        <Text style={footer}>
-          You get this because daily reflections are on. <Link href={settingsUrl} style={footerLink}>Change in Settings</Link>
-        </Text>
-      </Container>
-    </Body>
-  </Html>
-)
+          <Hr style={hr} />
+          <Text style={footer}>
+            {say('You get this because daily reflections are on.')} <Link href={settingsUrl} style={footerLink}>{say('Change in Settings')}</Link>
+          </Text>
+        </Container>
+      </Body>
+    </Html>
+  )
+}
 
 export const template = {
-  component: DailyMomentEmail,
-  subject: (data: Record<string, unknown>) => dailyInvitation(typeof data.date === 'string' ? data.date : '2026-01-01').subject,
+  component: Email,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say(dailyInvitation(typeof d.date === 'string' ? d.date : '2026-01-01').subject),
   displayName: 'Daily moment',
   previewData: { quote: 'Progress, not perfection.', author: '' },
 } satisfies TemplateEntry

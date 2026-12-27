@@ -1,9 +1,10 @@
 /// <reference types="npm:@types/react@18.3.1" />
 import * as React from 'npm:react@18.3.1'
+import type { EmailVoice } from '../email-say.ts'
 
 export interface TemplateEntry {
   component: React.ComponentType<any>
-  subject: string | ((data: Record<string, any>) => string)
+  subject: string | ((data: Record<string, any>, voice: EmailVoice) => string)
   to?: string
   displayName?: string
   previewData?: Record<string, any>

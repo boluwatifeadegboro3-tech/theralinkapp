@@ -1,6 +1,7 @@
 import * as React from 'npm:react@18.3.1'
 import { renderAsync } from 'npm:@react-email/components@0.0.22'
 import { EmailAPIError, sendLovableEmail } from 'npm:@lovable.dev/email-js@0.3.1'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import { TEMPLATES } from './registry.ts'
 
 // Server-only: reads LOVABLE_API_KEY. Import from edge functions only — never
@@ -15,6 +16,8 @@ const SENDER_DOMAIN = "notify.theralinkapp.me"
 // Can be the root domain when display_from_root is enabled — this is cosmetic only.
 const FROM_DOMAIN = "theralinkapp.me"
 
+const UNNAMED = new Set<unknown>(['Your therapist', 'The therapist', 'A therapist', 'Your client', 'A client', 'A new client', 'Someone'])
+
 export type SendTemplateEmailResult =
   | { sent: true }
   | { sent: false; reason: 'recipient_suppressed' }
@@ -24,6 +27,8 @@ export interface SendTemplateEmailOptions {
   /** Dedupes retries of the same logical send; defaults to a random UUID (no dedupe). */
   idempotencyKey?: string
   replyTo?: string
+  /** The recipient's language and time zone (see email-reader.ts). English when left out. */
+  voice?: EmailVoice
 }
 
 /**
@@ -57,13 +62,18 @@ export async function sendTemplateEmail(
     throw new Error('Recipient is required (the template defines no fixed recipient)')
   }
 
-  const templateData = options.templateData ?? {}
+  const voice = options.voice ?? ENGLISH_VOICE
+  const templateData: Record<string, any> = { ...options.templateData, voice }
+  // Senders name an unknown person in English ("A client"); say that in the reader's language.
+  for (const [key, value] of Object.entries(templateData)) {
+    if (UNNAMED.has(value)) templateData[key] = voice.say(value)
+  }
   const element = React.createElement(template.component, templateData)
   const html = await renderAsync(element)
   const text = await renderAsync(element, { plainText: true })
   const subject =
     typeof template.subject === 'function'
-      ? template.subject(templateData)
+      ? template.subject(templateData, voice)
       : template.subject
 
   try {
