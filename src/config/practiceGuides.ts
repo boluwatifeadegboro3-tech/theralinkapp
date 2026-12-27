@@ -18,6 +18,7 @@ const CBTI = 'CBT for insomnia, the first treatment sleep doctors recommend';
 const ACTIVATION = 'Behavioural activation, a treatment NICE recommends for depression';
 const WORRY = 'CBT for worry';
 const ANGER = 'CBT for anger, and research showing that calming the body lowers anger';
+const COUPLES = 'Couples therapy, and research on how close relationships last';
 const POSITIVE = 'Research on positive emotion. The effects are real but modest';
 
 const windDown: PracticeGuide = {
@@ -350,5 +351,49 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     stuck: 'You may find only anger, and that is a fair answer. Ask what was unfair, and what you would like to be different.',
     skip: 'If you are still boiling, calm down first and come back to this later.',
     basis: 'Emotion-focused therapy',
+  },
+  'Six-Minute Catch-Up': {
+    steps: [
+      'Sit down with someone close, or ring them. Put your phone out of sight.',
+      'Ask one real question, such as “What was the hardest part of today?” Then listen for three minutes without solving anything.',
+      'Now tell them something about your own day that you would normally leave out.',
+    ],
+    why: 'People drift apart when they only talk about shopping and lifts. A few minutes of real attention, most days, helps you stay close.',
+    stuck: 'If they say “fine”, answer the question yourself first. It is easier to open up to someone who already has.',
+    skip: 'Leave it if one of you is exhausted or upset. Six minutes tomorrow is better than six bad ones tonight.',
+    basis: COUPLES,
+  },
+  'Start Softly': {
+    steps: [
+      'Pick one small thing that bothers you, not the whole list.',
+      'Put it in this order: what happened, how it was for you, what you would like.',
+      'Take out “always” and “never”, and say it at a calm moment.',
+    ],
+    why: 'How a hard talk begins has a lot to do with how it ends. A gentle start gives the other person less to defend against.',
+    stuck: 'If it still sounds like an accusation, begin with “I” and say one feeling. “I felt alone on Saturday” is hard to argue with.',
+    skip: 'If you are afraid of how this person will react, do not raise it. Talk to a domestic abuse service or someone safe.',
+    basis: COUPLES,
+  },
+  'Say What You Noticed': {
+    steps: [
+      'Think of something a person did for you this week, however small.',
+      'Tell them what it was, and what it meant to you.',
+      'Stop there. Do not add a request, or a “but”.',
+    ],
+    why: 'Feeling noticed brings people closer, and couples who feel grateful tend to feel better about each other the next day.',
+    stuck: 'If it feels awkward to say, send it as a message. One sentence is enough.',
+    skip: 'If someone treats you badly, you do not have to look for something to thank them for.',
+    basis: 'Research on gratitude in close relationships',
+  },
+  'Repair a Small Rift': {
+    steps: [
+      'Think of a recent moment when you were short with someone.',
+      'Say what you did, without “but”: “I snapped at you this morning. I am sorry.”',
+      'Say what you will do next time. Then let them answer when they are ready.',
+    ],
+    why: 'Everyone gets it wrong with the people they love. Going back soon stops a small hurt from turning into distance.',
+    stuck: 'If you want to explain why, wait. Being sorry first, and explaining later if they ask, works better.',
+    skip: 'Do not apologise to keep yourself safe, or for something that was done to you. Get support instead.',
+    basis: 'Research on what makes an apology work',
   },
 };

@@ -211,22 +211,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Dating, rejection and uncertainty",
-        "body": "Early connection often leaves unanswered questions. Notice the difference between uncertainty and evidence of mistreatment. A delayed reply alone cannot tell you someone’s motives. Consider what communication you need and whether the relationship can offer it. Rejection can hurt without proving that you are unlovable. You are allowed to step away from a situation that repeatedly leaves your needs unclear."
+        "body": "Getting to know someone means not knowing for a while. A slow reply can fill a whole evening. This read is about living with that, about the sting of being turned down, and about telling the difference between someone who is unsure and someone who does not treat you well."
       },
       {
         "title": "Trust, jealousy and attachment",
-        "body": "Attachment ideas can describe tendencies, but they should not label every partner or predict a relationship’s future. Jealousy is a feeling; surveillance and control are choices with consequences. Discuss specific agreements rather than seeking unlimited access to someone’s phone or whereabouts. Trust develops through consistent behaviour and honest boundaries, not through an app assigning a style to either person."
+        "body": "Nearly everyone is jealous sometimes. It is a feeling, and it does not make you a bad partner. What you do with it is what matters. This read looks at where it comes from, how trust grows, and where care ends and control begins."
       },
       {
         "title": "Communication, conflict and repair",
-        "body": "Describe what happened, how it affected you and what you are asking for. A request is clearer than a claim that the other person always or never behaves a certain way. During a safe disagreement, a time-limited pause may help. Agree when to return rather than disappearing indefinitely. Repair means acknowledging a specific harm and changing behaviour, not just asking the other person to stop being upset."
+        "body": "You know what you want to say, and it comes out as something else. Most couples have a few arguments they never quite finish. This read is about starting a hard talk well, listening when you would rather defend yourself, and finding your way back afterwards."
       },
       {
         "title": "Breakups, betrayal and letting go",
-        "body": "Relationship loss can include grief, relief, anger and self-doubt at the same time. Practical boundaries around contact and social media may protect space to recover. You do not have to forgive, reconcile or find a lesson immediately. If a relationship involves coercion, threats or violence, prioritise specialist safety support; communication exercises and couples work are not a substitute for protection."
+        "body": "It can feel as if part of you is missing, and it can hurt in your body too. You may be sad, furious and relieved in the same hour. This read is about the first days, about what helps with the longing, and about what to do when someone has broken your trust."
       }
     ],
-    "support": "Individual or relationship therapy may help with recurring difficulties. Where there is abuse or coercion, choose specialist support and safety planning rather than joint confrontation.",
+    "support": "A therapist can help if the same problems keep coming back, on your own or as a couple. If your partner frightens, controls or hurts you, contact a domestic abuse service instead of couples therapy.",
     "references": [
       "Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
@@ -517,22 +517,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Saying yes when you mean no",
-        "body": "An immediate yes can relieve fear of disappointing someone while creating pressure later. A holding line, such as I need to check what I can manage, creates room to decide. You do not need a perfect excuse to decline. Consider your capacity before negotiating a smaller commitment. An agreement made from fear can be revisited when it is safe to do so."
+        "body": "Someone asks, and you hear yourself say yes. The regret comes a few seconds later. If that happens a lot, you are not weak. You have learned to keep the peace very quickly. This read is about finding the small gap where you can decide."
       },
       {
         "title": "Guilt and responsibility for others",
-        "body": "Care does not make you responsible for preventing every disappointment. Ask what is yours to do, what you can support and what belongs to the other person. Guilt can remain after a reasonable limit; it does not automatically show the limit was wrong. Supporting someone need not mean taking over their entire problem or abandoning your own needs."
+        "body": "You said no, and now you feel terrible. It is easy to think that the guilt proves you were wrong. Often it only proves that this is new. This read helps you work out what is yours to carry and what belongs to someone else."
       },
       {
         "title": "Speaking up without overexplaining",
-        "body": "A boundary describes your participation: when you are available, what you can offer or when you will leave a conversation. Keep the statement specific and avoid making promises you cannot keep. You can repeat it calmly rather than producing more reasons each time. Assertiveness is not aggression, and being considerate does not require giving unlimited access to your time."
+        "body": "You prepare three reasons, and they have an answer to every one of them. Explaining feels polite, but it can turn a decision into a debate. This read is about saying what you want to say, kindly and once."
       },
       {
         "title": "Unsafe reactions and protective limits",
-        "body": "Some people react to limits with threats, control or violence. In that situation, ordinary assertiveness practice may be unsafe. Seek confidential specialist advice and consider a practical safety plan before confronting the person. A quiet protective action can be a boundary too. Your safety matters more than demonstrating that you can deliver a confident speech."
+        "body": "Most advice about boundaries assumes that the other person will respect them, or at worst sulk. Some people react with threats, punishment or violence. If that is your life, you do not need to be more confident. You need to be safe, and there are people who can help you plan it."
       }
     ],
-    "support": "Seek support where saying no brings fear or coercion. Skills practice is for reasonably safe situations, not a substitute for protection.",
+    "support": "If saying no to someone feels dangerous, talk to a domestic abuse service in confidence. If you are in danger now, call your local emergency number.",
     "references": [
       "Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.",
       "Speed, B. C. et al. (2018). Assertiveness training. Clinical Psychology: Science and Practice, 25, e12216."
