@@ -76,6 +76,18 @@ describe('check-ups', () => {
     expect(store.refetch).toHaveBeenCalled();
   });
 
+  it('keeps the mood check reachable and repeatable after a self-harm answer', async () => {
+    store.assessments = [one('sh', 'phq9', [0, 0, 0, 0, 0, 0, 0, 0, 1], 'minimal', '21'), before];
+    show('/assessment');
+    const link = screen.getByRole('link', { name: 'See the full result' });
+    expect(link).toHaveAttribute('href', '/assessment/phq9');
+    fireEvent.click(link);
+    const again = await screen.findByRole('button', { name: 'Take it again' });
+    expect(screen.getByRole('link', { name: /crisis help/i })).toHaveAttribute('href', '/get-help');
+    fireEvent.click(again);
+    expect(await screen.findByText('Little interest or pleasure in doing things')).toBeInTheDocument();
+  });
+
   it('calls a small difference the same, and reads the WHO-5 the other way up', () => {
     const phq = (n: number) => ({ ...now, total_score: n });
     expect([checkupChange(phq(10), phq(14)), checkupChange(phq(10), phq(15)), checkupChange(phq(15), phq(10)), checkupChange(phq(5), undefined)]).toEqual(['same', 'lighter', 'heavier', null]);

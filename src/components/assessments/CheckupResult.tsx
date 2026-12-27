@@ -48,6 +48,7 @@ export function CheckupResult({ result, all, full = false, heading: Heading = 'h
           <Heading className="font-display text-[24px] font-normal leading-tight text-foreground">{t('results.selfHarmTitle', 'You told us you have had thoughts of hurting yourself')}</Heading>
           <p className="mt-3 text-[15px] leading-relaxed text-foreground/85">{t('results.selfHarmBody', 'Thank you for being honest. You deserve support with this, whatever your score says. Please talk to someone today. If you might act on these thoughts, call emergency services now.')}</p>
           <Button asChild className="mt-5 h-auto min-h-12 w-full whitespace-normal rounded-full"><Link to="/get-help">{t('results.selfHarmPlan', 'Open crisis help and my safety plan')}</Link></Button>
+          {children && <div className="mt-5">{children}</div>}
         </article>
       ))}
       {!selfHarm && <article className="rounded-[26px] border border-card-border bg-card px-6 py-6">
