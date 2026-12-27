@@ -597,19 +597,20 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const visibleCarryingItems = carryingItems.slice(0, 3);
   const { user } = useAuth();
   const { i18n } = useTranslation();
+  const userId = user?.id;
   const removeCarrying = useCallback(async (item: { id: string; custom: boolean }) => {
-    if (!user?.id) return;
+    if (!userId) return;
     const nextIds = item.custom ? carryingIds : carryingIds.filter((x) => x !== item.id);
     const nextCustom = item.custom ? carryingCustom.filter((x) => x !== item.id) : carryingCustom;
     const { error } = await supabase
       .from('profiles')
       .update({ life_experiences: nextIds as any, custom_focus_areas: nextCustom as any, focus_areas_updated_at: new Date().toISOString() } as any)
-      .eq('id', user.id);
+      .eq('id', userId);
     if (error) { toast({ variant: 'destructive', title: t('todaysFocus.carrying.saveErrorTitle'), description: error.message }); return; }
     await refreshCarrying();
     if (nextIds.length === 0 && nextCustom.length === 0) { onEditLifeContext(); return; }
     void regeneratePlan({ lifeExperienceIds: nextIds, customEntries: nextCustom });
-  }, [user?.id, carryingIds, carryingCustom, refreshCarrying, regeneratePlan, onEditLifeContext, t]);
+  }, [userId, carryingIds, carryingCustom, refreshCarrying, regeneratePlan, onEditLifeContext, t]);
   void i18n;
   const [carryingOpen, setCarryingOpen] = useState(false);
 

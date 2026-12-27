@@ -9,6 +9,7 @@ import { useSay } from '@/i18n/plain';
 import { chosenThings, dayFrom, localDay, type Picks } from '@/lib/realExercise';
 import { planInput } from '@/components/plan/PlanParts';
 import { chipClass } from './Parts';
+import { keepsNothing } from '@/lib/privateExercises';
 import { StuckIdeas } from '../StuckIdeas';
 
 interface Props {
@@ -88,7 +89,8 @@ export function AskField({ ex, step, alone, text, onText, state, onState }: Prop
       {step.kind === 'write' && (
         <Textarea {...labelled} aria-describedby={step.hint ? `${id}-hint` : undefined} value={text} rows={3} maxLength={1000} onChange={(e) => onText(e.target.value)} className={`${planInput} mt-3 min-h-[104px] bg-card leading-relaxed`} />
       )}
-      {step.kind === 'write' && (
+      {/* General tips such as "find a calm time to talk" can be dangerous with someone violent. */}
+      {step.kind === 'write' && !keepsNothing(ex.id) && (
         <StuckIdeas answer={text} question={step.ask} about={`${ex.id.replace(/[-_]/g, ' ')} ${step.ask}`} example={step.eg ? read(step.eg) : undefined} onUse={onText} />
       )}
 
