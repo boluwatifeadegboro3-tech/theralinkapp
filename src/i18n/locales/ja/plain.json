@@ -6261,5 +6261,8 @@
   "Seven nights are written down.": "7日分の夜を記録しました。",
   "Light off {{off}}, up {{up}}": "消灯 {{off}}、起床 {{up}}",
   "See what stands out": "目立つことを見る",
-  "Change last night": "昨夜の記録を変更"
+  "Change last night": "昨夜の記録を変更",
+  "Your steps for today are built from what you write here.": "今日のステップは、ここに書いた内容をもとに作られます。",
+  "Since you said you don't know, here is something to try. Tap one to use it.": "「わからない」とのことなので、試せることをご提案します。使いたいものをタップしてください。",
+  "Add another": "もう一つ追加する"
 }

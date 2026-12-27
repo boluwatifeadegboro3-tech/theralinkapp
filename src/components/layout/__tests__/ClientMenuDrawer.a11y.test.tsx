@@ -16,9 +16,9 @@ describe('ClientMenuDrawer', () => {
       </MemoryRouter>,
     );
     expect(screen.queryByRole('link', { name: /Worry Tree/ })).toBeNull();
-    // History is reached from Progress ("Look back"), not listed separately.
+    // History has its own line under Your progress, as the owner asked (2026-12-27).
     expect(screen.getByRole('link', { name: 'Progress' })).toHaveAttribute('href', '/progress');
-    expect(screen.queryByRole('link', { name: 'History' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'History' })).toHaveAttribute('href', '/history');
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
     expect(screen.queryByRole('link', { name: 'Home' })).toBeNull();
     // Circles are hidden until there are live sessions to join.
