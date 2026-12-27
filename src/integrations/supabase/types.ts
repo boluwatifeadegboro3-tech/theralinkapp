@@ -6207,6 +6207,7 @@ export type Database = {
           people_to_contact: string | null
           professional_contacts: string | null
           reasons_to_keep_going: string | null
+          safer_space: string | null
           therapist_user_id: string
           updated_at: string
           warning_signs: string | null
@@ -6221,6 +6222,7 @@ export type Database = {
           people_to_contact?: string | null
           professional_contacts?: string | null
           reasons_to_keep_going?: string | null
+          safer_space?: string | null
           therapist_user_id: string
           updated_at?: string
           warning_signs?: string | null
@@ -6234,6 +6236,7 @@ export type Database = {
           people_to_contact?: string | null
           professional_contacts?: string | null
           reasons_to_keep_going?: string | null
+          safer_space?: string | null
           therapist_user_id?: string
           updated_at?: string
           warning_signs?: string | null
@@ -6680,6 +6683,87 @@ export type Database = {
             columns: ["therapist_user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      therapist_safety_record_additions: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          record_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id: string
+          record_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          record_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_safety_record_additions_record_id_fkey"
+            columns: ["record_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_safety_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      therapist_safety_records: {
+        Row: {
+          client_label: string
+          content: NonNullable<Json>
+          created_at: string
+          id: string
+          kind: string
+          review_on: string | null
+          review_reminded_at: string | null
+          saved_at: string | null
+          therapist_client_id: string | null
+          therapist_user_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_label?: string
+          content?: NonNullable<Json>
+          created_at?: string
+          id: string
+          kind: string
+          review_on?: string | null
+          review_reminded_at?: string | null
+          saved_at?: string | null
+          therapist_client_id?: string | null
+          therapist_user_id: string
+          updated_at?: string
+        }
+        Update: {
+          client_label?: string
+          content?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          kind?: string
+          review_on?: string | null
+          review_reminded_at?: string | null
+          saved_at?: string | null
+          therapist_client_id?: string | null
+          therapist_user_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_safety_records_therapist_client_id_fkey"
+            columns: ["therapist_client_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_clients"
             referencedColumns: ["id"]
           },
         ]
@@ -8658,6 +8742,10 @@ export type Database = {
         Args: { p_email?: string; p_name: string }
         Returns: Json
       }
+      add_to_safety_record: {
+        Args: { p_body: string; p_id: string; p_record_id: string }
+        Returns: undefined
+      }
       admin_approve_therapist_application: {
         Args: { _application_id: string }
         Returns: undefined
@@ -8885,6 +8973,7 @@ export type Database = {
         }[]
       }
       decline_client_invitation: { Args: { _token: string }; Returns: Json }
+      delete_safety_draft: { Args: { p_id: string }; Returns: undefined }
       dismiss_demo_client: {
         Args: { p_therapist_id: string }
         Returns: undefined
@@ -9484,6 +9573,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      notify_safety_reviews: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       notify_sessions_tomorrow: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -9577,6 +9670,19 @@ export type Database = {
       }
       rotate_invite_token: { Args: Record<PropertyKey, never>; Returns: string }
       runs_circle_with: { Args: { p_user_id: string }; Returns: boolean }
+      safety_steps_on: { Args: Record<PropertyKey, never>; Returns: boolean }
+      save_safety_record: {
+        Args: {
+          p_client_label: string
+          p_content: Json
+          p_finish?: boolean
+          p_id: string
+          p_kind: string
+          p_review_on?: string
+          p_therapist_client_id: string
+        }
+        Returns: string
+      }
       save_therapist_client_private_details: {
         Args: { p_changes: Json; p_therapist_client_id: string }
         Returns: undefined
@@ -9677,6 +9783,10 @@ export type Database = {
           p_dismissed?: boolean
           p_insight_id: string
         }
+        Returns: undefined
+      }
+      update_my_safety_plan: {
+        Args: { p_changes: Json; p_therapist_user_id: string }
         Returns: undefined
       }
       user_is_active_member_of_circle: {
