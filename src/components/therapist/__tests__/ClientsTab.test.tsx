@@ -71,6 +71,12 @@ describe("ClientsTab", () => {
     expect(screen.getByText("1 invitation awaiting a response")).toBeInTheDocument();
   });
 
+  it("does not count an accepted invitation as waiting", () => {
+    const row = { id: "i1", invited_email: "a@example.com", status: "accepted", expires_at: "2099-01-01T00:00:00Z", created_at: "2026-12-23T00:00:00Z", message: null };
+    renderWithRouter(<ClientsTab {...defaultProps} activeClients={activeClients} pendingClients={[]} pendingInvitations={[row]} />);
+    expect(screen.queryByText(/awaiting a response/)).not.toBeInTheDocument();
+  });
+
   it("calls onInviteClick when invite button clicked in empty state", () => {
     renderWithRouter(
       <ClientsTab {...defaultProps} activeClients={[]} pendingClients={[]} />

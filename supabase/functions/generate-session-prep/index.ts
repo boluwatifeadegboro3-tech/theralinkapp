@@ -3,7 +3,7 @@ import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { verifyJwt } from "../_shared/auth.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
 import { BRIEF_SYSTEM_PROMPT, buildFallbackBrief, findHardToSay, type BriefDataset } from "./brief.ts";
-import { buildWeek, checkInWords, exerciseWords, feelingsOf, safeTimeZone } from "./week.ts";
+import { buildWeek, checkInWords, exerciseWords, feelingsOf, safeTimeZone, summaryStart } from "./week.ts";
 import { privateClientDetails } from "../_shared/client-private-details.ts";
 
 const corsHeaders = {
@@ -135,10 +135,14 @@ Deno.serve(async (req) => {
       if (consentDenied) return consentDenied;
     }
 
-    // Never earlier than the connection: therapists see from that day onwards.
+    // Check-ins and exercises carry the client's own shared mark, cleared when
+    // they leave a therapist, so ones from before connecting are here only when
+    // the client chose to share them, the same as the Shared tab. Reflections,
+    // captured writing and check-ups are not cleared, so they start at the connection.
     const ninetyDaysAgo = Date.now() - 90 * 24 * 60 * 60 * 1000;
     const connectedAt = relationship?.connected_at ? Date.parse(relationship.connected_at) : NaN;
-    const since = new Date(Number.isFinite(connectedAt) ? Math.max(ninetyDaysAgo, connectedAt) : ninetyDaysAgo).toISOString();
+    const since = new Date(ninetyDaysAgo).toISOString();
+    const sinceConnected = new Date(Number.isFinite(connectedAt) ? Math.max(ninetyDaysAgo, connectedAt) : ninetyDaysAgo).toISOString();
 
     let profile: any = null;
     let checkIns: any[] = [];
@@ -167,10 +171,10 @@ Deno.serve(async (req) => {
       const [profileRes, checkInsRes, reflectionsRes, momentsRes, toolsRes, assessmentsRes, riskRes, safeRes] = await Promise.all([
         supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns, country, timezone').eq('id', effectiveClientId).maybeSingle(),
         supabase.from('check_ins').select('entry_type, mode, moment_type, carrying_tag, trigger_text, feeling_tags, mood_words, body_zones, opening_answer, one_sentence, reflection_text, free_text, prompt_response, helped_response, next_steps, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(90),
-        supabase.from('reflections').select('title, q1, a1, q2, a2, created_at').eq('user_id', effectiveClientId).eq('shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(40),
-        supabase.from('captured_moments').select('kind, text, audio_transcript, source, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(50),
+        supabase.from('reflections').select('title, q1, a1, q2, a2, created_at').eq('user_id', effectiveClientId).eq('shared_with_therapist', true).gte('created_at', sinceConnected).order('created_at', { ascending: true }).limit(40),
+        supabase.from('captured_moments').select('kind, text, audio_transcript, source, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', sinceConnected).order('created_at', { ascending: true }).limit(50),
         supabase.from('user_tool_entries').select('tool_type, entry_data, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(60),
-        supabase.from('clinical_assessments').select('assessment_type, total_score, severity, created_at').eq('user_id', effectiveClientId).in('assessment_type', ['phq9', 'gad7', 'who5', 'dass21']).gte('created_at', since).order('created_at', { ascending: true }).limit(30),
+        supabase.from('clinical_assessments').select('assessment_type, total_score, severity, created_at').eq('user_id', effectiveClientId).in('assessment_type', ['phq9', 'gad7', 'who5', 'dass21']).gte('created_at', sinceConnected).order('created_at', { ascending: true }).limit(30),
         supabase.from('risk_flags').select('reason, resolved, created_at').eq('user_id', effectiveClientId).order('created_at', { ascending: false }).limit(20),
         supabase.from('safeguarding_alerts').select('source, note, reviewed_at, created_at').eq('client_user_id', effectiveClientId).eq('therapist_user_id', therapistId).order('created_at', { ascending: false }).limit(20),
       ]);
@@ -194,7 +198,7 @@ Deno.serve(async (req) => {
     const notes = notesRes.data || [];
     const sessions = sessionsRes.data || [];
     const lastCompletedSession = sessions.find((s: any) => ['completed', 'ended'].includes(String(s.status))) || sessions.find((s: any) => new Date(s.scheduled_for) < new Date());
-    const sinceLastSession = lastCompletedSession?.scheduled_for || relationship.connected_at || since;
+    const sinceLastSession = summaryStart({ lastSession: lastCompletedSession?.scheduled_for, connectedAt: relationship.connected_at, shared: [...checkIns, ...reflections, ...moments, ...tools], fallback: since });
 
     const recentCheckIns = checkIns.filter((c) => new Date(c.created_at) >= new Date(sinceLastSession));
     // Therapists never see mood/stress/sleep/energy ratings: they are not
@@ -321,7 +325,7 @@ Deno.serve(async (req) => {
     dataset.hardToSay = findHardToSay(dataset.inTheirWords);
     const systemPrompt = BRIEF_SYSTEM_PROMPT;
 
-    const userPrompt = `Write the pre-session brief from this dataset. Everything dated before the last session is background only.
+    const userPrompt = `Write the pre-session brief from this dataset. Everything dated before the last session is background only.${lastCompletedSession ? '' : ' They have not had a session on Theralink yet: the time covered starts with the first thing the client shared. Do not say "since the last session" or "since we last met".'}
 
 Dataset:
 ${JSON.stringify({ ...dataset, week: { days: week.days, covered: week.overview } }, null, 2)}`;

@@ -225,7 +225,7 @@ Asking:
 
 Finishing:
 - Usually finish after 3 to 7 exchanges, but continue while any saved focus area or distinct concern remains uncovered. Finish sooner if they are clearly done.
-- The summary is 2-3 sentences saying back what you heard. Name the situation, how it feels, and what they appear to need, but only when their words support it. Do not infer childhood causes, attachment, self-worth, diagnoses, severity, or hidden motives. No advice, prediction, or questions. Never mention their body unless they did. The rule about days applies here too.
+- The summary is 1-3 sentences saying back what you heard in this conversation, and nothing else. Their focus areas, notes, earlier check-ins and Thera-chat messages are background for your questions: never put them in the summary, except to get the day right for something they brought up today. Name the situation, how it feels, and what they appear to need, but only when their words support it. Do not infer childhood causes, attachment, self-worth, diagnoses, severity, or hidden motives. No advice, prediction, or questions. Never mention their body unless they did. The rule about days applies here too.
 
 Also estimate, from what they said:
 - mood_int and stress_int on a 1-10 scale (mood: 10 is good; stress: 10 is very stressed)

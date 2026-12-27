@@ -57,7 +57,7 @@ interface ClientsTabProps {
 export function ClientsTab({
   activeClients,
   pendingClients,
-  pendingInvitations = [],
+  pendingInvitations: invitations = [],
   therapistId,
   onInviteClick,
   onChat,
@@ -77,6 +77,8 @@ export function ClientsTab({
   onInitialMoodFilterConsumed,
 }: ClientsTabProps) {
   const { t } = useTranslation('therapist');
+  // An invitation someone has answered is no longer waiting for a response.
+  const pendingInvitations = invitations.filter((i) => i.status !== 'accepted' && i.status !== 'cancelled');
   const reduceMotion = useReducedMotion();
   const [search, setSearch] = useState('');
   const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
