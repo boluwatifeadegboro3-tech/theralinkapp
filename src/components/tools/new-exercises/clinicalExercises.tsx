@@ -89,33 +89,6 @@ export function DrinkingCheck() {
   );
 }
 
-/** Medical trauma: prepare for an appointment and ask for what helps. */
-export function PrepareForAppointment() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'prepare_for_appointment',
-        title: 'Prepare for an appointment',
-        summary: 'Plan what you want to say and ask, and what will help you feel more in control, before a medical appointment or procedure.',
-        howTo: [
-          'Write what the appointment is for.',
-          'Note what worries you most.',
-          'Decide what you want to tell the staff and ask them.',
-          'Choose what will help you stay steady.',
-        ],
-        fields: [
-          { id: 'what', label: 'What is the appointment?', hint: 'For example: a blood test, a scan, a check-up after surgery.' },
-          { id: 'worry', label: 'What worries me most', options: ['Pain', 'Bad news', 'Not being listened to', 'Feeling out of control', 'Reminders of last time', 'The smell or sounds'] },
-          { id: 'tell', label: 'What I want to tell them', hint: 'For example: I had a frightening experience last time, please explain each step before you do it.' },
-          { id: 'ask', label: 'Questions I want to ask', hint: 'Write them down so you do not have to remember them.' },
-          { id: 'help', label: 'What will help me stay steady', options: ['Bringing someone with me', 'Agreeing a signal to pause', 'Music or headphones', 'Slow breathing', 'Holding something familiar', 'Seeing my notes afterwards'] },
-        ],
-        saveLabel: 'Save my plan',
-      }}
-    />
-  );
-}
-
 /** Panic: record each attack to collect evidence (Clark's cognitive model). */
 export function PanicRecord() {
   return (
@@ -435,111 +408,6 @@ export function LovedOneUses() {
   );
 }
 
-/** Eating disorders: plan who to tell and how to get help. */
-export function EdSupportPlan() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'ed_support_plan',
-        title: 'Eating disorder support plan',
-        summary: 'Plan who to tell, what to say and how to get professional help, for yourself or someone you are worried about.',
-        howTo: [
-          'Name what you have noticed.',
-          'Choose who you will tell or talk to.',
-          'Write what you want to say.',
-          'Choose your first step towards help.',
-        ],
-        fields: [
-          { id: 'noticed', label: 'What I have noticed', options: ['Skipping meals or eating very little', 'Eating a lot and feeling out of control', 'Making myself sick or using laxatives', 'Exercising when I should rest', 'Constant thoughts about food or body', 'Avoiding eating with others'] },
-          { id: 'who', label: 'Who I will tell', options: ['A friend', 'A family member', 'My partner', 'My GP', 'My therapist', 'A helpline'] },
-          { id: 'say', label: 'What I want to say', hint: 'For example: I have been struggling with food and I am scared. Could you help me book a doctor\'s appointment?' },
-          { id: 'step', label: 'My first step towards help', options: ['Book a GP appointment', 'Call a helpline', 'Tell my therapist', 'Look up an eating disorder service'] },
-        ],
-        saveLabel: 'Save my plan',
-      }}
-    />
-  );
-}
-
-/** Bulimia and binge eating: plan regular eating times (CBT-ED), never amounts. */
-export function RegularEating() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'regular_eating',
-        title: 'Regular eating plan',
-        summary: 'Plan when you will eat through the day, without long gaps. Regular eating is one of the first steps in treatment for binge eating and bulimia. This plan is about times, not amounts.',
-        howTo: [
-          'Choose rough times for meals and snacks.',
-          'Notice the times that are hardest.',
-          'Plan what helps after eating.',
-          'Decide what you will do after a hard moment.',
-        ],
-        fields: [
-          { id: 'times', label: 'When I plan to eat', hint: 'For example: breakfast 8, snack 10.30, lunch 1, snack 4, dinner 7, snack 9.' },
-          { id: 'hard', label: 'The hardest times', options: ['Mornings', 'Afternoons at work', 'Evenings alone', 'Late at night', 'Weekends', 'After stress'] },
-          { id: 'after', label: 'What helps after eating', options: ['Talk to someone', 'Go for a gentle walk', 'Watch something', 'Write down my feelings', 'Stay in a shared space'] },
-          { id: 'reset', label: 'After a hard moment, I will', hint: 'For example: eat my next planned meal as normal, rather than skipping it.' },
-        ],
-        saveLabel: 'Save my plan',
-      }}
-    />
-  );
-}
-
-/** ARFID: small, gradual steps with a new food (food chaining and exposure). */
-export function NewFoodSteps() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'new_food_steps',
-        title: 'Trying a new food',
-        summary: 'Plan small, gradual steps towards a new food, building on foods that already feel safe.',
-        howTo: [
-          'Choose a food close to one you already eat.',
-          'Pick a small step.',
-          'Notice what made it hard.',
-          'Plan the next step.',
-        ],
-        fields: [
-          { id: 'safe', label: 'A safe food I already eat', hint: 'For example: plain pasta.' },
-          { id: 'new', label: 'A similar food to try', hint: 'For example: a different pasta shape.' },
-          { id: 'step', label: 'My step', options: ['Look at it', 'Touch it', 'Smell it', 'Lick it', 'Taste a tiny amount', 'Eat a small amount'] },
-          { id: 'hard', label: 'What made it hard', options: ['Texture', 'Smell', 'Taste', 'Fear of choking', 'Fear of being sick', 'Not hungry'] },
-          { id: 'next', label: 'Next step', hint: 'For example: repeat this three more times, then try tasting it.' },
-        ],
-        saveLabel: 'Save',
-      }}
-    />
-  );
-}
-
-/** Body image and BDD: notice and reduce checking, comparing and hiding. */
-export function BodyChecking() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'body_checking',
-        title: 'Breaking body checking',
-        summary: 'Notice the ways you check, compare or hide your body, and choose one to cut back on, so the worry gets less attention.',
-        howTo: [
-          'Name what you do.',
-          'Notice how you feel afterwards.',
-          'Choose one to cut back on.',
-          'Choose what you will do instead.',
-        ],
-        fields: [
-          { id: 'do', label: 'What I do', options: ['Checking mirrors', 'Pinching or measuring', 'Weighing', 'Comparing with others', 'Asking how I look', 'Hiding with clothes or make-up', 'Avoiding mirrors or photos'] },
-          { id: 'after', label: 'How I feel afterwards', options: ['Briefly relieved', 'Worse', 'Anxious', 'Ashamed', 'Want to check again'] },
-          { id: 'cut', label: 'One I will cut back on, and how', hint: 'For example: only use the mirror for brushing teeth.' },
-          { id: 'instead', label: 'What I will do instead', hint: 'For example: when I want to check, I will leave the room and text a friend.' },
-        ],
-        saveLabel: 'Save',
-      }}
-    />
-  );
-}
-
 /** Identity: reflect on who you are, at your own pace. */
 export function IdentityReflection() {
   return (
@@ -665,58 +533,6 @@ export function AfterRacism() {
           { id: 'felt', label: 'How it affected me', options: ['Angry', 'Hurt', 'Shocked', 'Afraid', 'Exhausted', 'Doubting myself', 'Numb'] },
           { id: 'respond', label: 'How I want to respond', options: ['Talk to someone who understands', 'Report it', 'Raise it at work', 'Keep a record', 'Get legal advice', 'Not engage, and protect my energy'] },
           { id: 'restore', label: 'Something to restore me', hint: 'For example: time with friends, music, rest, being with my community.' },
-        ],
-        saveLabel: 'Save',
-      }}
-    />
-  );
-}
-
-/** Chronic pain and fatigue: pace activity to break boom and bust. */
-export function PacingPlan() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'pacing_plan',
-        title: 'Pacing my energy',
-        summary: 'Plan a steady amount of activity each day, with breaks before you need them, so good days do not turn into crashes.',
-        howTo: [
-          'Notice your boom and bust pattern.',
-          'Choose activities to break into smaller pieces.',
-          'Plan breaks before pain or tiredness build.',
-          'Choose a small, steady starting point.',
-        ],
-        fields: [
-          { id: 'pattern', label: 'My pattern on good days', options: ['I do everything at once', 'I catch up on chores', 'I skip breaks', 'I say yes to everything', 'I pay for it later'] },
-          { id: 'activities', label: 'Activities I will break into smaller pieces', hint: 'For example: housework in 15-minute chunks across the day.' },
-          { id: 'breaks', label: 'How I will take breaks', options: ['Set a timer', 'Rest before I need to', 'Change position', 'Short lie down', 'Relaxation or breathing'] },
-          { id: 'start', label: 'My steady starting point', hint: 'For example: a 10-minute walk every day, good day or bad, for two weeks.' },
-        ],
-        saveLabel: 'Save my plan',
-      }}
-    />
-  );
-}
-
-/** Long-term illness: make room for illness and keep hold of what matters (ACT). */
-export function LivingWithIllness() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'living_with_illness',
-        title: 'Living alongside illness',
-        summary: 'Name what your condition has taken and what it asks of you, and choose how to keep hold of what matters most.',
-        howTo: [
-          'Name what feels hardest right now.',
-          'Notice what you can and cannot control.',
-          'Choose what matters most to you.',
-          'Pick one small way to do some of it.',
-        ],
-        fields: [
-          { id: 'hardest', label: 'What feels hardest right now', options: ['Symptoms', 'Fatigue', 'Appointments and treatment', 'Uncertainty', 'Not being understood', 'What I have lost', 'Work or money'] },
-          { id: 'control', label: 'What I can influence', options: ['Sleep', 'Pacing', 'Asking for help', 'Questions for my team', 'How I speak to myself', 'Time with people'] },
-          { id: 'matters', label: 'What matters most to me', options: ['Family', 'Friends', 'Work', 'Creativity', 'Faith', 'Being outdoors', 'Learning', 'Helping others'] },
-          { id: 'step', label: 'One small, adapted way to do some of it', hint: 'For example: a short video call with a friend instead of going out.' },
         ],
         saveLabel: 'Save',
       }}

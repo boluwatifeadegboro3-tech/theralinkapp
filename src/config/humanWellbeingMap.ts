@@ -599,22 +599,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Appearance worries and comparison",
-        "body": "Appearance concerns often become louder in environments that rank or edit bodies. Reduce exposure to material that worsens distress if you can, while avoiding a new rule that you must feel beautiful. Body neutrality means ordinary care without requiring a positive opinion of every feature. Your body does not need to be compared with someone else’s before it deserves nourishment and respect."
+        "body": "You walk into the room, and before you have said hello, you have already worked out where you stand. Thinner than her. Older than him. This read is about the sums that you do all day long about your looks, why they never come out right, and how you can stop doing them."
       },
       {
         "title": "Photographs, mirrors and repeated checking",
-        "body": "Repeatedly inspecting a feature or retaking photos may bring brief relief while keeping attention fixed on the concern. This collection does not offer rating exercises, before-and-after images or checking tasks. Notice how much time the pattern takes and whether it interferes with life. If it is distressing, seek assessment; professional support can address the pattern without reinforcing the search for a perfect appearance."
+        "body": "You only wanted to brush your teeth. That was twenty minutes ago. This read is about checking: mirrors, scales, photos, the feel of a waistband. And about why it does not calm you down, although it feels as if it were just about to."
       },
       {
         "title": "Ageing, change and being in your body",
-        "body": "Changes in appearance or ability can involve grief, frustration and identity questions. You do not have to turn them into gratitude immediately. Choose clothing, environments and care that support comfort and participation rather than correction. Accessible body care matters regardless of shape or ability. Avoid treating discomfort as evidence that weight loss or cosmetic change is required."
+        "body": "One day there is a hand on the steering wheel, and it is your mother’s. It is yours. This read is about bodies that change: through the years, a birth, an operation, medicines, the menopause. And about how you can move back into yours."
       },
       {
         "title": "Food, shame and specialist support",
-        "body": "Regular nourishment is care, not a reward for exercise or achievement. Restricting, bingeing, purging or compensating for food deserves specialist support rather than a self-control challenge. Theralink does not prescribe calories, weight targets or body-checking routines. If eating concerns affect physical health, seek medical assessment promptly. Help is appropriate even if you do not fit a stereotype of an eating disorder."
+        "body": "You have eaten the thing, and now you are standing at the bin and pressing the packaging down under the coffee grounds. This read is about eating with a guilty conscience, about the point where it becomes an illness, and about how to get help even if you think that you are not ill enough."
       }
     ],
-    "support": "Seek qualified assessment for persistent appearance preoccupation or eating concerns. This collection does not replace specialist care or medical monitoring.",
+    "support": "Talk to a doctor if thoughts about your looks, your weight or food take up much of your day, or if you eat very little, binge, make yourself sick or exercise although you are hurt. Your weight does not decide whether you may have help. If you do not want to live in this body any more, get help now.",
     "references": [
       "NICE NG69. Eating disorders: recognition and treatment.",
       "NICE CG31. Obsessive-compulsive disorder and body dysmorphic disorder."

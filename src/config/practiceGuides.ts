@@ -883,4 +883,92 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     skip: 'If you often lose touch with where you are, talk to a therapist about it.',
     basis: 'Acceptance and commitment therapy (ACT)',
   },
+  'Neutral Mirror': {
+    steps: [
+      'Stand at arm’s length from the mirror, in ordinary light.',
+      'Describe what you see as if for a drawing: colours, lines, shapes. Leave out good and bad.',
+      'Look at the whole of you once, and then walk away.',
+    ],
+    why: 'In front of the mirror we often look only for the one thing we dislike. Looking at everything, calmly, makes that one thing smaller again.',
+    stuck: 'If a mean word comes up, put a plain one in its place: “ugly” becomes “round” or “red”.',
+    skip: 'Leave this out if you have or had an eating disorder, or cannot get away from the mirror. Do it with a therapist.',
+    basis: 'Mirror work from CBT for body image',
+  },
+  'Clothes That Fit Today': {
+    steps: [
+      'Take out the clothes that pinch or that you keep for another body.',
+      'Put them in a bag, out of sight. You do not have to throw anything away.',
+      'Put on something that you can sit, breathe and eat in.',
+    ],
+    why: 'A waistband that cuts in comments on you all day. Something that fits lets you forget your body for a while.',
+    stuck: 'If the wardrobe is too much, start with one drawer.',
+    skip: 'If getting dressed regularly makes you cry or stay at home, tell someone about it.',
+    basis: 'CBT for body image',
+  },
+  'Tidy Your Feed': {
+    steps: [
+      'Scroll for two minutes, and watch your mood.',
+      'Mute whatever made you feel smaller. You do not need a reason.',
+      'Follow one thing that has nothing to do with bodies: birds, bread, trains.',
+    ],
+    why: 'You did not choose most of what you see. After this, a little more of it is yours.',
+    stuck: 'If you are afraid of offending a friend, mute them. They will not be told.',
+    skip: 'If you keep looking for pictures that hurt you, or for tips on losing weight, please talk to someone.',
+    basis: 'Research on social media and body image',
+  },
+  'What My Body Did': {
+    steps: [
+      'In the evening, think back through your day from the feet up.',
+      'Name three things your body made possible.',
+      'Say “thank you”, or simply “noted”.',
+    ],
+    why: 'You practise looking at your body from inside, as something that you live in, and not as something that others look at.',
+    stuck: 'If it was a bad day for your body, small things count: breathing, blinking, holding a cup.',
+    skip: 'If you are angry with your body because it is ill, you may be. Leave it for today.',
+    basis: 'Research on what the body can do',
+  },
+  'Breathing with Pain': {
+    steps: [
+      'Make yourself as comfortable as you can.',
+      'Breathe in gently, and breathe out slowly, as if through a straw.',
+      'With each breath out, let go of one place that does not hurt: forehead, hands, tongue.',
+    ],
+    why: 'Pain makes us tense, and tension makes pain worse. You cannot order the pain to go, but you can loosen what has tightened around it.',
+    stuck: 'If you notice the pain more, look at something in the room and only count the breaths out.',
+    skip: 'New or very strong pain, or pain in the chest, needs a doctor now.',
+    basis: 'Pain management programmes',
+  },
+  'Pacing Check': {
+    steps: [
+      'Stop in the middle of what you are doing.',
+      'Ask, “Could I still do this if today were a bad day?”',
+      'If not, stop now, or cut the rest in half.',
+    ],
+    why: 'The body often reports too late. A short check in between catches you before you have to pay for it.',
+    stuck: 'Set a quiet alarm. Once you are in the middle of it, you will not think of it by yourself.',
+    skip: 'With ME/CFS or long Covid, stay below your limit even if you feel well.',
+    basis: 'Pacing, from pain and fatigue care',
+  },
+  'Notice What Is Not Pain': {
+    steps: [
+      'Say, “There is pain there.” You do not have to like it.',
+      'Look for a place that feels neutral or pleasant: an earlobe, a warm foot.',
+      'Stay there for a few breaths. Go back and forth between the two if you like.',
+    ],
+    why: 'Pain pulls all your attention to itself. It does not go away through this, but it becomes one thing among several.',
+    stuck: 'If nothing feels neutral, take something outside of you: the blanket, a sound.',
+    skip: 'If going inwards makes it worse, stop, and do something with your eyes open.',
+    basis: 'Mindfulness for long-term pain',
+  },
+  'Gentle Movement': {
+    steps: [
+      'Choose a movement that you like and that feels safe: circling your shoulders, walking to the corner.',
+      'Do half of what you think you can do.',
+      'Notice how it feels while you are doing it, and an hour later.',
+    ],
+    why: 'If you are afraid of pain, you move less, and then you get stiffer. Small movements that go well give you back some trust.',
+    stuck: 'If it hurts a little more for a short time, that is often harmless. If it lasts until the next day, do less.',
+    skip: 'Ask your doctor first after an operation or injury, with a heart problem, or if exercise makes you ill for days afterwards.',
+    basis: 'NICE guideline on long-term pain',
+  },
 };

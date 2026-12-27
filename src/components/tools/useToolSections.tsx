@@ -27,7 +27,7 @@ import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { LeavesOnAStream, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
 import { ButterflyTap, ParkTheWorry } from './new-exercises/quickReliefExtra';
-import { AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PrepareForAppointment, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
 import { TestAWorry, SolveOneProblem, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
@@ -87,10 +87,10 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'performance-prep', component: <PerformancePrep /> },
       { id: 'rejection-check', component: null },
       { id: 'looking-back', component: <LookingBack /> },
-      { id: 'body-checking', component: <BodyChecking /> },
+      { id: 'body-checking', component: null },
       { id: 'identity-reflection', component: <IdentityReflection /> },
       { id: 'faith-values', component: <FaithValues /> },
-      { id: 'living-with-illness', component: <LivingWithIllness /> },
+      { id: 'living-with-illness', component: null },
     ],
   },
   {
@@ -148,12 +148,12 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'coming-out-plan', component: <ComingOutPlan /> },
       { id: 'between-cultures', component: <BetweenCultures /> },
       { id: 'after-racism', component: <AfterRacism /> },
-      { id: 'ed-support-plan', component: <EdSupportPlan /> },
-      { id: 'regular-eating', component: <RegularEating /> },
-      { id: 'new-food-steps', component: <NewFoodSteps /> },
-      { id: 'pacing-plan', component: <PacingPlan /> },
+      { id: 'ed-support-plan', component: null },
+      { id: 'regular-eating', component: null },
+      { id: 'new-food-steps', component: null },
+      { id: 'pacing-plan', component: null },
       { id: 'cycle-mood-diary', component: <CycleMoodDiary /> },
-      { id: 'prepare-for-appointment', component: <PrepareForAppointment /> },
+      { id: 'prepare-for-appointment', component: null },
       { id: 'after-job-loss', component: null },
       { id: 'new-parent-check', component: null },
       { id: 'carer-load', component: <CarerLoad /> },
