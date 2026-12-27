@@ -46,7 +46,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     go: {
       title: 'Eat, and notice',
       rows: [
-        { label: 'You are', from: 'before' },
+        { label: 'Your hunger', from: 'before' },
         { label: 'What makes it calmer', from: 'meal' },
         { label: 'You may always eat', text: 'If you are hungry, eat enough. If you are sad as well, you may still eat, and then look after the sadness.' },
       ],

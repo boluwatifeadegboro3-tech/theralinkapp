@@ -627,22 +627,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Symptoms and uncertainty",
-        "body": "Waiting for information can leave the mind searching for certainty. Follow a clinician’s plan for symptoms and follow-up rather than using an app to decide whether you are ill. Note questions for an appointment and distinguish new information from repeated online searching. Emotional support can help you tolerate the waiting, but must not dismiss symptoms or promise that everything is harmless."
+        "body": "It is ten past two at night, and you have typed “tingling left hand” into your phone. By quarter past, you have three illnesses. This read is about symptoms that nobody has explained yet, about waiting, and about how you can live while you do not know."
       },
       {
         "title": "Appointments, tests and medical experiences",
-        "body": "A medical appointment can involve fear, vulnerability and past experiences of not being heard. Bring a short question list or a support person if permitted and useful. Ask for explanations and adaptations you need. You can say that a procedure or environment is distressing. Planning for support is different from predicting every possible result or rehearsing the appointment repeatedly."
+        "body": "You have waited for seven weeks. You get eleven minutes. On the bus home you remember the one question for which you went. This read is about appointments, tests and hospitals, about being afraid of them, and about how you can get what you need there."
       },
       {
         "title": "Diagnosis, treatment and chronic illness",
-        "body": "A diagnosis can change routines, identity and expectations. There is no requirement to respond with positivity. Practical pacing, accessible activities and support may matter more than pushing through. Coordinate treatment and medication questions with qualified clinicians. Do not change prescribed medication because of self-help content. Emotional coping should fit the illness, not compete with its management."
+        "body": "There is a before and an after, and in between there is a sentence that somebody says in a small room. This read is about the time after a diagnosis, about treatments that are supposed to help and cost you a lot, and about living with something that does not go away."
       },
       {
         "title": "Disability, ability changes and being understood",
-        "body": "Distress may come from symptoms, inaccessible environments, financial pressure or others’ attitudes. It should not all be placed inside the person as a mindset problem. Ask what accommodation or practical support would help. You can grieve a change while valuing your life. An affirming clinician or peer community may offer understanding that generic reassurance cannot."
+        "body": "“But you do not look ill.” You have heard it so often that you could sing it. This read is about bodies and minds that can do something different from most, about having to explain it all the time, and about how you can ask for what you need without apologising."
       }
     ],
-    "support": "Medical diagnosis and medication decisions belong with qualified clinicians. Seek urgent medical help for new severe or concerning symptoms.",
+    "support": "Tell your care team how you are feeling as well as how your body is. Low mood and fear are common with illness, and they can be treated. For new, sudden or severe symptoms, get medical help straight away. If you do not want to go on living with this, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "NICE CG91. Depression in adults with a chronic physical health problem."
