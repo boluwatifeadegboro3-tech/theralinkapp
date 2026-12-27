@@ -1026,4 +1026,103 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     skip: 'If you get dizzy, breathe normally for a while.',
     basis: 'Slow breathing exercises',
   },
+  'Keep One Thing the Same': {
+    steps: [
+      'Choose one small thing that stays as it always was: the cup, the Sunday call, the walk.',
+      'Protect it this week, especially on messy days.',
+      'While you are doing it, notice that you are still the same person.',
+    ],
+    why: 'When everything is moving, you need something to hold on to. It does not have to be big. It only has to come back.',
+    stuck: 'If the old thing is no longer possible, begin a new one, and do it three times.',
+    skip: 'If you hold on to everything and cannot bear any change at all, talk to someone about it.',
+    basis: 'Work on life transitions',
+  },
+  'Say Goodbye Properly': {
+    steps: [
+      'Name out loud what is ending.',
+      'Say what you will miss, and what you are glad to leave behind.',
+      'Do something that marks it: a last walk, a photo, handing back a key.',
+    ],
+    why: 'Things without an ending go on running in the background. A small ritual closes the door gently.',
+    stuck: 'If you missed the goodbye, do it now. A letter that you do not send counts.',
+    skip: 'If it was a death or a violent ending, do not do it alone.',
+    basis: 'Work on loss and transitions',
+  },
+  'First Week Kindness': {
+    steps: [
+      'Ask in the morning, “What am I allowed to do badly today?”',
+      'Leave out one thing that can wait.',
+      'In the evening, go to bed half an hour earlier than you think you need to.',
+    ],
+    why: 'When everything is new, even ordinary things use up strength: which switch, which door, which name. You are not weak. You are learning all day long.',
+    stuck: 'If others expect more, say, “I am still in my first week.” You can also say that in the fourth.',
+    skip: 'If you are not sleeping or eating after some weeks, or cry a lot, talk to a doctor.',
+    basis: 'Work on life transitions',
+  },
+  'Bigger Than Me': {
+    steps: [
+      'Find something that is much bigger or much older than you: sky, sea, a tree, a cathedral, music.',
+      'Look or listen for some minutes. Do not take a photo.',
+      'Look at your worry again. Is it the same size?',
+    ],
+    why: 'Your worries are not unimportant. They only take up less of the picture for a moment.',
+    stuck: 'If you cannot get out, take a photo from space or a piece of music, with your eyes closed.',
+    skip: 'If it makes you feel lost or worthless and not calm, stop, and ring somebody.',
+    basis: 'Research on awe',
+  },
+  'Do One Thing You Believe In': {
+    steps: [
+      'Choose one word that matters to you: honest, brave, fair, warm.',
+      'Ask, “What would that be, today, in ten minutes?”',
+      'Do it, even if nobody sees.',
+    ],
+    why: 'Values are not in what you think. They are in what you do on a Tuesday.',
+    stuck: 'If it feels too big, make it smaller. One sentence can be brave.',
+    skip: 'Do not choose anything that puts you in danger.',
+    basis: 'Acceptance and commitment therapy (ACT)',
+  },
+  'A Moment of Prayer or Stillness': {
+    steps: [
+      'Find a place where nobody will disturb you for five minutes.',
+      'Pray, read a few lines that matter to you, or be quiet.',
+      'Bring along one worry and one thank you. Then get up slowly.',
+    ],
+    why: 'You put down for a moment what you cannot solve yourself. Many traditions do that, and you do not have to believe in anything in order to be quiet.',
+    stuck: 'If your thoughts wander, that is part of it. Come back to one word or one breath.',
+    skip: 'If faith has hurt you, you may leave this one out. If you hear voices that order you to do something, talk to a doctor soon.',
+    basis: 'Spiritual and reflective practice',
+  },
+  'Look Up at the Sky': {
+    steps: [
+      'Go to a window or outside.',
+      'Look up for a whole minute. What is moving?',
+      'Drop your shoulders, and only then look at your phone again.',
+    ],
+    why: 'Your eyes have spent all day on things that are an arm’s length away. Looking far lets them rest, and something else as well.',
+    stuck: 'If you only see a grey ceiling of cloud, look for the brightest place.',
+    skip: 'Never look straight into the sun.',
+    basis: 'Grounding exercises',
+  },
+  'Mindful Drink': {
+    steps: [
+      'Hold the cup in both hands. How warm is it?',
+      'Take the first three sips without doing anything else.',
+      'When your thoughts are gone, come back with the next sip.',
+    ],
+    why: 'You drink something several times a day anyway. So you do not need any extra time for it.',
+    stuck: 'If you forget it, always do it with the same drink, such as the first one in the morning.',
+    skip: 'If you do it with alcohol in order to calm down, choose something else, and look at why.',
+    basis: 'Mindfulness',
+  },
+  'Memory Moment': {
+    steps: [
+      'Take a photo or a thing that belonged to them.',
+      'Remember one day exactly: where were you, what were they wearing, what did they say?',
+      'Say something to them, out loud or silently.',
+    ],
+    why: 'You do not have to let go in order to go on living. You may take them with you.',
+    stuck: 'If only the last days come, look at a photo from long before that.',
+    skip: 'If the memories overwhelm you or are of something terrible, do this with somebody beside you or a therapist.',
+    basis: 'Continuing bonds, from grief support',
+  },
 };

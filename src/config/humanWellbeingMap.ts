@@ -740,22 +740,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Moving and becoming independent",
-        "body": "A change in place can also change routines, language, finances and relationships. Keep a few reliable anchors while exploring the new setting gradually. Missing home does not mean the move was wrong. Independence can include asking for practical support. You do not have to adapt to every aspect at once or compare your pace with someone else’s."
+        "body": "The boxes are unpacked, the pictures are up, and you are sitting there feeling like a visitor. This read is about moving away, about your first own front door, and about why homesickness can hit you even though you wanted all of it."
       },
       {
         "title": "Marriage, separation and becoming a parent",
-        "body": "Transitions can contain joy and loss together. A wanted change may still involve grief for an earlier role or routine. Talk about expectations and practical responsibilities before interpreting strain as a failure of love. Major relationship or parenting decisions may need specialist advice and human support. An app should not tell you whether to leave, marry or have a child."
+        "body": "There are photos of it. You are smiling. And at night you are lying awake next to somebody, or next to nobody, or next to a cot, and thinking, “So that is me now.” This read is about the days that turn everything upside down, and about the time after the congratulations or the cards."
       },
       {
         "title": "Career change, retirement and identity",
-        "body": "Leaving a role can remove structure and recognition as well as demands. Consider what the role provided and which parts you want to carry forward differently. A new identity does not have to be resolved immediately. Financial and legal questions deserve appropriate advice. Meaning can be built in ordinary relationships and activities without immediately replacing one achievement with another."
+        "body": "“And what do you do?” somebody asks at a party, and you open your mouth, and nothing comes out. This read is about the time when the job that explained who you were has ended, whether you wanted it to or not, and about who is left then."
       },
       {
         "title": "Difficult decisions and starting over",
-        "body": "Separate facts, values, risks and uncertainties. Some decisions need more information; others remain uncertain even after good preparation. Ask which parts are reversible and where expert advice matters. You can choose a next step without predicting the whole future. After a change, allow a review period rather than judging the decision by the first difficult day."
+        "body": "You have made a list with two columns. You have made it four times. Both sides are equally long, and it is ten past one at night. This read is about decisions that nobody can take from you, and about beginning again when you would rather have carried on."
       }
     ],
-    "support": "Seek practical and professional support when a transition affects housing, safety, finances or functioning. Mixed feelings are not proof that you made the wrong choice.",
+    "support": "Talk to a doctor or therapist if you cannot sleep, eat or cope with your days for more than a few weeks after a change. Changes are among the times when people most often need help, and that includes good ones. If you do not want to go on living, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
     ]
@@ -795,22 +795,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Purpose without a single answer",
-        "body": "Purpose need not be a career or a final mission statement. It can appear in how you care, learn, create or participate. Ask what qualities matter to you in ordinary choices rather than demanding certainty about your whole life. Values can guide action while doubts remain. You are not failing because you cannot sum up your purpose in one sentence."
+        "body": "Somebody on a stage says that you have to find your purpose. You have looked. Behind the sofa, in three jobs, on a mountain. This read is for people who have not got one big answer, and it says why you may not need one."
       },
       {
         "title": "Fear of death and existential uncertainty",
-        "body": "Questions about mortality can bring anxiety without a simple answer. Repeatedly trying to solve uncertainty may increase distress. You can acknowledge the question and return attention to a meaningful present activity. Spiritual or philosophical conversation may help if it respects your beliefs. If fear dominates daily life, seek professional support rather than forcing yourself to contemplate frightening material alone."
+        "body": "It mostly comes at night. Not as a thought, more like a lift that drops. One day I will not be here any more. This read is about the fear of dying, your own and that of the people you love, and about how others live with it."
       },
       {
         "title": "Feeling empty despite achievement",
-        "body": "A goal may provide excitement while leaving other needs unmet. Consider connection, rest, autonomy and values instead of immediately raising the next target. Emptiness is information to explore, not proof that success is meaningless or that you should feel grateful. If the feeling is persistent with low mood or loss of enjoyment, a clinician can help assess what is happening."
+        "body": "You have got there. The certificate, the house, the title, the number on the account. You waited for the feeling. It dropped in briefly, and left without its coat. This read is about being successful and empty, and about what may be missing."
       },
       {
         "title": "Faith, values and changing direction",
-        "body": "Beliefs can change with experience, grief or new understanding. You can explore without requiring an immediate declaration. Choose people who can discuss questions respectfully rather than pressure you toward an answer. A meaningful life can include uncertainty. If a belief community is unsafe or coercive, seek confidential support that recognises your cultural and personal context."
+        "body": "You are sitting where you have always sat, you know the words, and all at once you no longer believe them. Or it is the other way round, and you have begun to believe something, and nobody at home may know. This read is about what happens when the ground moves that everything was standing on."
       }
     ],
-    "support": "Seek respectful spiritual, community or clinical support as appropriate. Questions about meaning must not be confused with a diagnosis; safety concerns need direct human help.",
+    "support": "Talk to someone if everything has seemed pointless for more than two weeks. That can be depression, and depression makes things look empty that are not. If thoughts about death become thoughts about killing yourself, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
     ]
@@ -822,22 +822,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Enjoying the present without forcing it",
-        "body": "Savouring is noticing something pleasant or meaningful, not ordering yourself to feel happy. A conversation, comfortable temperature or ordinary view can be enough to acknowledge. Neutral days do not require correction. If nothing feels enjoyable for a sustained period, seek assessment rather than blaming yourself for failing to appreciate life."
+        "body": "The sun is shining, everybody is here, the cake has turned out well. You are thinking, “I must enjoy this now.” And it is gone. This read is about why joy is shy, and about how you can leave the door open for it without standing in the doorway."
       },
       {
         "title": "Contentment and wanting change",
-        "body": "You can appreciate aspects of your life and still want something different. Separate your own needs from a comparison-driven demand for more. Ask what a change would support and what practical cost it carries. Contentment is not a requirement to accept harmful conditions, and ambition does not need to become constant dissatisfaction."
+        "body": "You have enough. You know that. And something in you is scratching at the door. This read is about whether you should be content with what there is, or go and change something, and about why that is often not the right question."
       },
       {
         "title": "Achievements and invisible progress",
-        "body": "An achievement can include a difficult conversation, asking for help or setting a limit. Notice only what actually happened; progress should not be invented from app use. You may have handled something differently without feeling better immediately. Acknowledging that detail is different from claiming that every hardship made you stronger. You can leave some experiences unresolved."
+        "body": "In the evening somebody asks, “So, what did you do today?” You say, “Nothing.” You have been on your feet since six. This read is about everything that does not count because nobody sees it, and about how you can learn to see it yourself."
       },
       {
         "title": "Joy, meaning and a fresh start",
-        "body": "Consider experiences that fit your values rather than an ideal lifestyle image. Small experiments can reveal preferences without requiring a complete reinvention. Make room for connection, play and rest as well as goals. If a fresh start involves a major decision, gather practical advice. A new place or routine cannot guarantee happiness, but choices can support a life that feels more like yours."
+        "body": "For a long time it was only about getting through. Now it is a bit lighter, and you do not know what to do with your hands. This read is about the time after a hard time, about being allowed to be happy again, and about beginning with something small and a bit silly."
       }
     ],
-    "support": "Persistent dissatisfaction with low mood or reduced functioning deserves support. Calm and good feelings can be recorded without turning them into more work.",
+    "support": "Talk to a doctor if nothing has given you pleasure for more than two weeks, even things that you used to love. Not being able to feel joy is one of the main signs of depression, and it can be treated. If you do not want to go on living, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "Seligman, M. E. P. (2011). Flourish. Free Press."
