@@ -1224,4 +1224,59 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     skip: 'You do not have to find a good reason for somebody hurting you.',
     basis: 'Dialectical behaviour therapy (DBT) skills',
   },
+  'Loving-Kindness Meditation': {
+    steps: [
+      'Think of somebody whom it is easy to like. A child, a grandmother, a dog.',
+      'Wish them something, silently: “May you be safe. May it be easy for you.”',
+      'Then wish the same for yourself, even if it feels stiff.',
+    ],
+    why: 'You are practising a tone of voice. If you wish others something kind often enough, it becomes easier to speak to yourself like that.',
+    stuck: 'If nothing comes when it is your turn, stay with the dog. That counts.',
+    skip: 'If you get very sad or old hurt comes up, stop, and look at something in the room.',
+    basis: 'Compassion training',
+  },
+  'Unhooking From a Thought': {
+    steps: [
+      'Catch the sentence that is dragging you along: “I ruin everything.”',
+      'Put this in front of it: “I am having the thought that...”',
+      'Say it once more, more slowly, and then do what you were about to do.',
+    ],
+    why: 'The thought may stay. It only does not get to drive.',
+    stuck: 'If it comes back at once, greet it like a neighbour: “Oh, it is you again.”',
+    skip: 'If it is a thought of killing yourself, do not practise with it. Tell somebody.',
+    basis: 'Acceptance and commitment therapy (ACT)',
+  },
+  'Cognitive Defusion': {
+    steps: [
+      'Take a thought that comes often.',
+      'Sing it to the tune of “Happy Birthday”, or let a cartoon character say it.',
+      'Notice: it is the same sentence. What has changed?',
+    ],
+    why: 'It is not about making fun of your pain. You hear for a moment that a thought consists of words.',
+    stuck: 'If singing feels silly, write the sentence on a piece of paper and look at it from two metres away.',
+    skip: 'Do not do it with memories of something terrible. Those need a person.',
+    basis: 'Acceptance and commitment therapy (ACT)',
+  },
+  'Thought Challenging': {
+    steps: [
+      'Write the thought down, word for word.',
+      'Ask, “What speaks for it, and what against it?” Only things that a camera would have seen.',
+      'Write a sentence that includes both.',
+    ],
+    why: 'You are not looking for a nice thought. You are looking for a true one, and that is usually less bad.',
+    stuck: 'If you do not find anything against it, ask, “What would I say to a friend?”',
+    skip: 'If the thought is true and something really is bad, you do not need another thought. You need help with the thing.',
+    basis: 'Cognitive behavioural therapy (CBT)',
+  },
+  'Decatastrophizing': {
+    steps: [
+      'What is the worst that could happen? Write it down to the end.',
+      'What is the best? And what is the most likely?',
+      'If the worst did happen: what would you do on the first day, and who would help?',
+    ],
+    why: 'Fear stops the film at the worst place. If you let it run on, there is mostly a day after.',
+    stuck: 'If you get stuck in the worst, go straight to the question, “Who would help me?”',
+    skip: 'If there is a real danger, do not calm yourself down. Make yourself safe.',
+    basis: 'Cognitive behavioural therapy (CBT)',
+  },
 };

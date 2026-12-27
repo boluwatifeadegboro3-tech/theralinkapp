@@ -906,22 +906,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Fear of appearing weak",
-        "body": "Keeping feelings private may have been protective in some settings. Opening up now should be a choice rather than proof of strength. You can begin with a limited statement about what you need, such as wanting someone to listen. Not every person or context is suitable for disclosure. A careful boundary can support vulnerability rather than contradict it."
+        "body": "You are fine. You have been fine since 2009. This read is about people who carry everything and do not let anyone see that their arms are shaking, about where that comes from, and about what could happen if somebody saw it."
       },
       {
         "title": "Trust through behaviour",
-        "body": "Trust is supported by consistent respect for boundaries, confidentiality and repair. An intense first conversation does not establish that someone is safe. Share gradually if that suits you and observe how the person responds to a limit. You do not owe deeper details because someone listened once. Past harm may affect trust without making you incapable of connection."
+        "body": "“You just have to trust me.” When someone says that, it is worth checking the date on it. This read is about how trust really comes about, about how you can test it in small amounts, and about what you can do if it was broken once."
       },
       {
         "title": "Expressing needs and receiving help",
-        "body": "A specific request is easier to understand than hoping someone guesses: company, practical help, a pause or a confidential conversation. Receiving help may feel uncomfortable without being wrong. You can clarify what you are and are not asking for. Another person may have limits too; their inability to help in one moment need not mean your need is unreasonable."
+        "body": "You are standing at the bus stop with four bags. Somebody asks, “Can I help you?” and you say, “No, thank you, I have got it,” and a tin rolls into the road. This read is about needing something, about saying it, and about the odd art of accepting it."
       },
       {
         "title": "Secrets, shame and being understood",
-        "body": "Some thoughts and experiences feel difficult to say aloud. A qualified professional can offer a setting with clear confidentiality boundaries. You can ask about those boundaries before disclosing. Unwanted thoughts do not automatically reveal intent or character. If there is an immediate safety concern, tell a human directly rather than relying on an AI companion to infer the risk."
+        "body": "You have never told this to anybody. While you are reading this sentence, you know straight away what it is. This read is about the thing at the back of the drawer, about why it gets heavier there, and about how you can take it out without it falling on your foot."
       }
     ],
-    "support": "Use trusted or professional support with clear confidentiality limits. You never need to disclose traumatic detail to complete a lesson.",
+    "support": "Talk to a therapist if you cannot let anybody near you, or if trusting always ends in being hurt. If you do not feel safe with somebody, that is not a lack of trust. Get advice from a specialist service. If you are carrying something so heavy that you do not want to live, tell someone now.",
     "references": [
       "Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
@@ -934,22 +934,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Patterns without a blaming label",
-        "body": "Self-sabotage is a broad label, not an explanation. Describe the actual behaviour: postponing, withdrawing, picking a fight or dropping a plan. Ask what happened before it and what relief or protection it offered. That does not excuse harm, but it makes change more specific. A pattern can be understandable without being useful now."
+        "body": "You have done it again. You knew it while you were doing it, and you watched yourself, as if through a shop window. This read is about the things that you do again and again against your own will, and about why “self-sabotage” is the wrong word for it."
       },
       {
         "title": "Avoidance and fear of change",
-        "body": "Avoiding a conversation or opportunity may reduce uncertainty briefly. Consider the realistic cost of avoiding and the smallest safe step toward the situation. Significant changes deserve preparation and support, not impulsive action to prove courage. If the situation is harmful, avoidance may be protective. The context determines what a useful response looks like."
+        "body": "The envelope is still there. It has moved from the hall to the kitchen, from the kitchen to under the fruit bowl. The bananas have been eaten. This read is about not opening it, about how good that feels for a short time, and about how you can open it anyway."
       },
       {
         "title": "Relationships and familiar pain",
-        "body": "Repeated relationship difficulties should not be reduced to choosing pain or having the wrong attachment style. Look at specific behaviours, needs, boundaries and power. Seek support if you are controlled or mistreated. Understanding a recurring response can give you more options without making you responsible for another person’s abuse. Change may involve leaving a pattern, not trying harder inside it."
+        "body": "Different name, different hair, different town. And by the third argument at the latest, you know the text. This read is about why you may keep ending up with the same kind of person, and why that has nothing to do with bad taste."
       },
       {
         "title": "Commitments and a different next attempt",
-        "body": "After a broken commitment, examine whether the plan was realistic and what support was missing. Repair where needed and adjust the next attempt. Shame can encourage hiding or another all-or-nothing promise. A smaller reliable commitment may be more useful than a dramatic restart. Record what actually changes rather than interpreting an intention as completed progress."
+        "body": "The gym has had your money since January and has seen you twice. You are practically a patron of the arts. This read is about promises that you make to yourself, about why they fall over, and about how you can build the next attempt differently, and not only more strictly."
       }
     ],
-    "support": "A therapist can help explore recurring patterns without shaming or diagnosing you. Unsafe relationships and urges need direct human support.",
+    "support": "Talk to a therapist if the same thing happens to you again and again although you do not want it. That is what therapy is good at. If you are staying with someone who hurts you, it is not because you are sabotaging yourself. Get advice from a specialist service. If you want to harm yourself, get help now.",
     "references": [
       "Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond (3rd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
@@ -962,22 +962,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Setbacks and recovery that is not linear",
-        "body": "A difficult day after a steadier period does not erase what you learned. Consider what changed in the situation and which support is available now. Recovery can include returning to an earlier skill or asking for more help. You do not need to compare yourself with an ideal upward line. Honest records can hold improvement, no change and setbacks together."
+        "body": "You were well for four months. You had already told people about it. And now you are lying there again and looking at the same crack in the ceiling. This read is about relapses, about why they do not mean that you are back at the beginning, and about what you can do in the first week."
       },
       {
         "title": "Confidence after failure",
-        "body": "A setback provides information about one attempt and its conditions. Identify what can be adjusted without judging your entire ability. A smaller trial, clearer instruction or another person’s help may be useful. Confidence can grow through supported experience, but it is not guaranteed by forcing repeated attempts. Resting or choosing a different goal can also be reasonable."
+        "body": "The shop has closed. You did not pass the exam. The marriage lasted for four years, and the party had cost more than the car. This read is about the time after something has gone wrong, when everybody looks a bit to the side, and about how you can learn to trust yourself again."
       },
       {
         "title": "Self-compassion and coping choices",
-        "body": "Self-compassion means responding fairly to difficulty rather than excusing everything or demanding positivity. Ask what you would say to someone with the same circumstances. Choose a coping strategy because it fits and has been helpful for you, not because an app says it should work. You can stop or change an exercise that increases distress."
+        "body": "You would not talk to a dog like that. You would not talk like that to somebody who had just run into your car. But when you spill the milk, the voice is there. This read is about being less hard on yourself, and about what you reach for when things get tight."
       },
       {
         "title": "Recognising real progress and finding hope",
-        "body": "Look for concrete differences: asking for help sooner, recovering after a conflict or making room for rest. Those details can matter even when mood has not improved. Do not turn every painful event into a growth story. Hope may be supported by a trusted person or a realistic next step when you cannot feel it yourself. Safety concerns deserve urgent support."
+        "body": "“It will get better.” You would like to throw something at everybody who says that. This read is about hope for people who do not have any at the moment: what it is made of, how you recognise it when it is very small, and what you can do until it comes back."
       }
     ],
-    "support": "Professional and community support can help rebuilding. Recognising progress must be grounded in your own experience, never invented from streaks or activity.",
+    "support": "Talk to your doctor or therapist if you have slipped back, or if the hope has gone. Going back is common, and coming back early helps. If you do not want to live, or feel that it will never get better, get help now. Losing hope is a symptom, and symptoms can be treated.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "Neff, K. D. (2003). Self-compassion. Self and Identity, 2, 85–101."
