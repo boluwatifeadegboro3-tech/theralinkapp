@@ -12,7 +12,7 @@ import { useSay } from '@/i18n/plain';
 // Tool components
 import { ThoughtChallenger, ExposureLadder, WorryTimeScheduler } from './anxiety';
 import { WorryTree } from './overthinking';
-import { BurnoutDiagnostic, EnergyAudit } from './burnout';
+import { BurnoutDiagnostic } from './burnout';
 import { BehavioralActivationLog } from './depression';
 import { RuminationTimer } from './overthinking';
 import { BoundaryBuilder, CommunicationTemplates } from './relationships';
@@ -129,7 +129,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'behaviour-log', component: <BehavioralActivationLog /> },
       { id: 'rumination-timer', component: <RuminationTimer /> },
       { id: 'trigger-tracker', component: <TriggerTracker /> },
-      { id: 'energy-audit', component: <EnergyAudit /> },
+      { id: 'energy-audit', component: null },
       { id: 'boundary-builder', component: <BoundaryBuilder /> },
       { id: 'joy-menu', component: <JoyMenu /> },
       { id: 'sleep-wind-down', component: <SleepWindDown /> },

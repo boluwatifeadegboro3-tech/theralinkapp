@@ -64,6 +64,23 @@ export const GROUPS_B: ExerciseGroup[] = [
         ],
       },
       {
+        id: 'work-rest-plan',
+        title: 'Rest that really rests you',
+        summary: 'Find the kind of rest you are short of, and give it a place in your day.',
+        time: '5 min',
+        basis: 'Recovery research (Sonnentag and Fritz)',
+        howTo: [
+          'Choose what you are most short of.',
+          'Plan a small amount of it, and protect it.',
+          'Come back and note how you were afterwards.',
+        ],
+        fields: [
+          q('short_of', 'What are you most short of?'),
+          q('rest', 'What would give you a little of that?'),
+          q('protect', 'How will you protect it?'),
+        ],
+      },
+      {
         id: 'study-exam-plan',
         title: 'Revision that works',
         summary: 'Plan revision using methods that research shows actually stick.',

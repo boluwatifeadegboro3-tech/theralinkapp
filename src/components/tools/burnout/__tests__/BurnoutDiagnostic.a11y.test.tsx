@@ -19,8 +19,6 @@ import { BurnoutDiagnostic } from "../BurnoutDiagnostic";
 describe("BurnoutDiagnostic accessibility", () => {
   it("has no axe violations once an answer is selected on a question screen", async () => {
     const { container } = render(<BurnoutDiagnostic />);
-    fireEvent.click(await screen.findByRole("button", { name: /Start Assessment/i }));
-
     fireEvent.click(await screen.findByText("Sometimes"));
 
     const results = await axe(container);

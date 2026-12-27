@@ -1,11 +1,12 @@
 import { ANXIETY_EXERCISES } from './anxiety';
 import { LOW_MOOD_EXERCISES } from './lowMood';
 import { SLEEP_EXERCISES } from './sleep';
+import { STRESS_EXERCISES } from './stress';
 import type { RealExercise } from './types';
 
 export type { AskStep, RealExercise, Row } from './types';
 
 /** Exercises people carry into real life and come back to, by Toolkit id. */
 export const REAL_EXERCISES: Record<string, RealExercise> = Object.fromEntries(
-  [...ANXIETY_EXERCISES, ...LOW_MOOD_EXERCISES, ...SLEEP_EXERCISES].map((e) => [e.id, e]),
+  [...ANXIETY_EXERCISES, ...LOW_MOOD_EXERCISES, ...SLEEP_EXERCISES, ...STRESS_EXERCISES].map((e) => [e.id, e]),
 );
