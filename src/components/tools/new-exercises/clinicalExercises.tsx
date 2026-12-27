@@ -7,33 +7,6 @@ import { GuidedWorksheet } from './GuidedWorksheet';
  * other exercise, and each ends with something practical to do.
  */
 
-/** OCD: delay or drop one compulsion and record what happens (exposure and response prevention). */
-export function RideOutACompulsion() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'ride_out_a_compulsion',
-        title: 'Ride out a compulsion',
-        summary: 'Notice an intrusive thought, delay or drop one compulsion, and see what happens to the anxiety.',
-        howTo: [
-          'Name the thought as an intrusive thought. You do not need to argue with it.',
-          'Notice the urge to check, wash, ask, count or go over it.',
-          'Choose a small step: delay it, shorten it, or skip it once.',
-          'Afterwards, write what happened to the anxiety over time.',
-        ],
-        fields: [
-          { id: 'thought', label: 'What is the intrusive thought, in a few words?', hint: 'You can keep it vague. For example: a harm thought about someone I love.' },
-          { id: 'urge', label: 'What does it push you to do?', options: ['Check', 'Wash or clean', 'Ask for reassurance', 'Go over it in my head', 'Count, tap or repeat', 'Avoid something'] },
-          { id: 'step', label: 'Your step this time', options: ['Wait 5 minutes before doing it', 'Wait 15 minutes', 'Do it once only', 'Not do it this time'] },
-          { id: 'say', label: 'What will you say to yourself instead?', hint: 'For example: Maybe, maybe not. That is OCD, and I can carry on.' },
-          { id: 'result', label: 'What happened to the anxiety? (fill in afterwards)', hint: 'Many people find it rises, peaks, then falls on its own.' },
-        ],
-        saveLabel: 'Save my practice',
-      }}
-    />
-  );
-}
-
 /** ADHD: plan one day around interest, urgency and external structure. Neuro-affirming. */
 export function AdhdDaySetup() {
   return (
