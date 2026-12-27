@@ -27,7 +27,7 @@ import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { LeavesOnAStream, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
 import { ButterflyTap, ParkTheWorry } from './new-exercises/quickReliefExtra';
-import { PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, LookingBack, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
 import { TestAWorry, SolveOneProblem, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
@@ -86,10 +86,10 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'after-social-event', component: <AfterSocialEvent /> },
       { id: 'performance-prep', component: <PerformancePrep /> },
       { id: 'rejection-check', component: null },
-      { id: 'looking-back', component: <LookingBack /> },
+      { id: 'looking-back', component: null },
       { id: 'body-checking', component: null },
-      { id: 'identity-reflection', component: <IdentityReflection /> },
-      { id: 'faith-values', component: <FaithValues /> },
+      { id: 'identity-reflection', component: null },
+      { id: 'faith-values', component: null },
       { id: 'living-with-illness', component: null },
     ],
   },
@@ -145,9 +145,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'work-conversation', component: <WorkConversation /> },
       { id: 'sleep-diary', component: <SleepDiary /> },
       { id: 'loved-one-uses', component: null },
-      { id: 'coming-out-plan', component: <ComingOutPlan /> },
-      { id: 'between-cultures', component: <BetweenCultures /> },
-      { id: 'after-racism', component: <AfterRacism /> },
+      { id: 'coming-out-plan', component: null },
+      { id: 'between-cultures', component: null },
+      { id: 'after-racism', component: null },
       { id: 'ed-support-plan', component: null },
       { id: 'regular-eating', component: null },
       { id: 'new-food-steps', component: null },
