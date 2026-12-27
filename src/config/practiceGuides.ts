@@ -575,4 +575,59 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     skip: 'If you are always the one who gives, do the opposite today, and ask for something.',
     basis: 'Research on helping others',
   },
+  'Then and Now': {
+    steps: [
+      'Say today’s date, how old you are, and where you are. Say it out loud if you can.',
+      'Find three things around you that were not there then.',
+      'Touch one of them, and stay with it until your breath is slower.',
+    ],
+    why: 'A strong reminder can make your body behave as if it were happening again. Looking for what is different shows it that today is a different day.',
+    stuck: 'If words do not work, use your hands. Hold something cold, or put both feet on the floor.',
+    skip: 'If you are not safe now, do not calm yourself down. Get to where you are safe, and get help.',
+    basis: 'Trauma-focused CBT',
+  },
+  'Know Your Exits': {
+    steps: [
+      'When you come into a room, look around it slowly.',
+      'Notice the door, and choose a seat where you feel all right.',
+      'Tell yourself “I can leave if I want to.” Then look at something you like, and stay with that.',
+    ],
+    why: 'It is easier to stay somewhere when you know that you can go. One calm look is enough. You do not have to keep watch.',
+    stuck: 'If your eyes keep going back to the door, ask yourself what you can hear. Then name three colours.',
+    skip: 'If checking takes longer and longer, or you cannot go anywhere without it, leave this one out, and talk to a therapist.',
+    basis: 'Grounding, from trauma therapy',
+  },
+  'Soothing Touch': {
+    steps: [
+      'Try out what feels good: a hand on your cheek, your arms around yourself, or your hands around a warm cup.',
+      'Stay with it for a few breaths, and feel how warm it is.',
+      'Remember the one you liked best. You can do it anywhere, and nobody will notice.',
+    ],
+    why: 'Warmth and gentle pressure can calm the body, even when they come from your own hand.',
+    stuck: 'If it feels silly, use a blanket, a scarf or a cushion instead.',
+    skip: 'If touch brings back bad memories, leave it out. Look out of the window or listen to music.',
+    basis: 'Self-compassion',
+  },
+  'Press and Release': {
+    steps: [
+      'Keep your eyes open. Press your feet into the floor for five seconds, and let go.',
+      'Now press your palms together for five seconds, and let go.',
+      'Do it five times. Notice the difference between tight and loose.',
+    ],
+    why: 'When you are frozen or far away, using your muscles can help you to feel your body again, and where it is.',
+    stuck: 'If you hardly feel anything, stand up and push against a wall.',
+    skip: 'Leave out any part that is painful or injured, and stop if it brings back memories.',
+    basis: 'Grounding, from trauma therapy',
+  },
+  'Hand on Heart': {
+    steps: [
+      'Put a hand on your chest, or wherever it feels good.',
+      'Feel the warmth, and let your breath go out a little longer than it came in.',
+      'Say something that is true and kind, such as “This is hard, and I am here.”',
+    ],
+    why: 'When you are upset, the first impulse is often to be hard on yourself. This gives you a moment before that starts.',
+    stuck: 'If you cannot find a kind sentence, just say what is there: “I am sad.”',
+    skip: 'If you have chest pain, do not breathe it away. Get medical help.',
+    basis: 'Self-compassion',
+  },
 };

@@ -27,7 +27,7 @@ import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
 import { ButterflyTap, ParkTheWorry, OneSmallWin } from './new-exercises/quickReliefExtra';
-import { RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PrepareForAppointment, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
 import { TestAWorry, SolveOneProblem, ThreeGoodThings, MoneyWorryPlan, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
@@ -112,9 +112,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'contact-decision', component: null },
       { id: 'co-parenting-message', component: null },
       { id: 'repair-with-child', component: null },
-      { id: 'know-your-window', component: <KnowYourWindow /> },
-      { id: 'coming-back-to-now', component: <ComingBackToNow /> },
-      { id: 'carrying-what-happened', component: <CarryingWhatHappened /> },
+      { id: 'know-your-window', component: null },
+      { id: 'coming-back-to-now', component: null },
+      { id: 'carrying-what-happened', component: null },
       { id: 'before-goodbye', component: null },
       { id: 'grief-and-life', component: null },
       { id: 'fertility-care-plan', component: null },
@@ -310,7 +310,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   {
     id: 'anxious-now',
     toolIds: [
-      'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing', 'know-your-window', 'coming-back-to-now',
+      'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing', 'know-your-window',
       'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
       'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release',
       'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'tearful-settle', 'dread-step', 'butterfly-tap', 'exam-nerves-steady',
@@ -324,7 +324,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
-      'test-a-worry', 'ride-out-a-compulsion', 'carrying-what-happened', 'panic-record', 'health-worry-check', 'rejection-check', 'body-checking',
+      'test-a-worry', 'ride-out-a-compulsion', 'panic-record', 'health-worry-check', 'rejection-check', 'body-checking',
     ],
   },
   {
@@ -364,6 +364,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
 /** Older exercises that belong under one of the written library's topics. */
 const JOINS_TOPIC: Record<string, string[]> = {
   'self-worth': ['belief-examination', 'kind-to-yourself', 'comparison-check', 'imposter-check'],
+  'hard-memories': ['coming-back-to-now', 'carrying-what-happened'],
   loneliness: ['reach-out', 'lonely-ease'],
   'grief-loss': ['letter-someone-you-miss', 'before-goodbye', 'grief-and-life'],
   'fertility-baby-loss': ['fertility-care-plan'],
