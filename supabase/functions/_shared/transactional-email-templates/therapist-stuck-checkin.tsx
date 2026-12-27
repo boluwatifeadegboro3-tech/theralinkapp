@@ -1,46 +1,32 @@
 import * as React from 'npm:react@18.3.1'
-import {
-  Body, Container, Head, Heading, Html, Preview, Text,
-} from 'npm:@react-email/components@0.0.22'
+import { Body, Container, Head, Heading, Html, Preview, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'Theralink'
+interface Props { therapistFirstName?: string; voice?: EmailVoice }
 
-interface Props {
-  therapistFirstName?: string
+const Email = ({ therapistFirstName, voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('What got in the way?')}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{hi(therapistFirstName)}</Heading>
+          <Text style={text}>{say('You signed up a week ago and have not added a client yet. That is completely normal. We just wanted to ask one honest question: what got in the way?')}</Text>
+          <Text style={text}>{say('Was it the price? Time? Something about how Theralink looked? We read every reply, and your answer shapes what we build next.')}</Text>
+          <Text style={text}>{say('If you would rather not have another tool buzzing at you, Quiet Mode in your settings mutes everything except safety alerts.')}</Text>
+          <Text style={footer}>{say('The Theralink team')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
 }
 
-const TherapistStuckCheckinEmail = ({ therapistFirstName }: Props) => (
-  <Html lang="en" dir="ltr">
-    <Head />
-    <Preview>What got in the way?</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>
-          {therapistFirstName ? `Hi ${therapistFirstName},` : 'Hi there,'}
-        </Heading>
-        <Text style={text}>
-          You signed up a week ago but haven&apos;t added a client yet. totally normal,
-          and not the kind of thing I&apos;d hassle you about. I just wanted to ask one
-          honest question: <strong>what got in the way?</strong>
-        </Text>
-        <Text style={text}>
-          Was it pricing? Time? Something about how {SITE_NAME} looked? I read every
-          reply personally and your answer genuinely shapes what we build next.
-        </Text>
-        <Text style={text}>
-          Quiet Mode is now live too. if &quot;another tool buzzing at me&quot; is the
-          blocker, you can mute everything except safety flags from your settings.
-        </Text>
-        <Text style={footer}>. The {SITE_NAME} team</Text>
-      </Container>
-    </Body>
-  </Html>
-)
-
 export const template = {
-  component: TherapistStuckCheckinEmail,
-  subject: 'What got in the way?',
+  component: Email,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('What got in the way?'),
   displayName: 'Therapist. 7d stuck check-in',
   previewData: { therapistFirstName: 'Sam' },
 } satisfies TemplateEntry

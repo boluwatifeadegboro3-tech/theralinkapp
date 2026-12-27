@@ -1,3 +1,4 @@
+import { voiceInLanguage } from "../_shared/email-reader.ts";
 import "../_shared/admin-only-delivery.ts";
 // Cron-invoked (every 15 minutes, see migration 20261008130000). Emails
 // anyone who typed a valid email into the signup form 45+ minutes ago and
@@ -51,7 +52,7 @@ serve(async (req) => {
 
     const { data: candidates, error: queryError } = await supabase
       .from("pending_signups")
-      .select("id, email")
+      .select("*")
       .is("reminder_sent_at", null)
       .lte("first_entered_at", cutoffRecent)
       .gte("first_entered_at", cutoffOld)
@@ -93,6 +94,7 @@ serve(async (req) => {
 
       const resumeUrl = `https://theralinkapp.me/auth?mode=signup&email=${encodeURIComponent(row.email)}`;
       const safeEmail = escapeHtml(row.email);
+      const { say, lang, dir } = voiceInLanguage(row.language);
 
       try {
         const emailResponse = await fetch("https://api.resend.com/emails", {
@@ -104,14 +106,14 @@ serve(async (req) => {
           body: JSON.stringify({
             from: "Theralink <info@theralinkapp.me>",
             to: [row.email],
-            subject: "Finish setting up your Theralink account",
+            subject: say('Finish setting up your Theralink account'),
             html: `
 <!DOCTYPE html>
-<html lang="en">
+<html lang="${lang}" dir="${dir}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finish setting up Theralink</title>
+  <title>${say('Finish setting up your Theralink account')}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f4f0f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f0f9;padding:40px 20px;">
@@ -133,21 +135,21 @@ serve(async (req) => {
                 <tr>
                   <td style="padding-bottom:20px;">
                     <h1 style="margin:0;font-size:22px;font-weight:700;color:#1a1a2e;line-height:1.3;">
-                      You're almost there
+                      ${say('You are almost there')}
                     </h1>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding-bottom:16px;">
                     <p style="margin:0;font-size:15px;line-height:1.7;color:#4a4a6a;">
-                      You started creating a Theralink account with <strong>${safeEmail}</strong> but didn't finish. No rush — your spot is still here whenever you're ready.
+                      ${say('You started creating a Theralink account with {{email}} but did not finish. There is no rush. You can carry on whenever you are ready.', { email: safeEmail })}
                     </p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding-bottom:28px;">
                     <p style="margin:0;font-size:15px;line-height:1.7;color:#4a4a6a;">
-                      This link picks up right where you left off, with your email already filled in.
+                      ${say('This link takes you back to where you left off, with your email already filled in.')}
                     </p>
                   </td>
                 </tr>
@@ -156,7 +158,7 @@ serve(async (req) => {
                   <td align="center" style="padding-bottom:28px;">
                     <a href="${resumeUrl}"
                        style="display:inline-block;background-color:#7c5cbf;color:#ffffff;padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:0.2px;">
-                      Finish creating my account →
+                      ${say('Finish creating my account')}
                     </a>
                   </td>
                 </tr>
@@ -164,7 +166,7 @@ serve(async (req) => {
                 <tr>
                   <td>
                     <p style="margin:0;font-size:14px;line-height:1.7;color:#888;text-align:center;">
-                      If this wasn't you, or you've changed your mind, you can safely ignore this email.
+                      ${say('If this was not you, or you have changed your mind, you can safely ignore this email.')}
                     </p>
                   </td>
                 </tr>
@@ -175,7 +177,7 @@ serve(async (req) => {
           <tr>
             <td style="padding-top:24px;">
               <p style="margin:0;font-size:12px;color:#aaa;text-align:center;line-height:1.6;">
-                You're receiving this one-time email because this address was entered on the Theralink signup page.
+                ${say('You are receiving this one-time email because this address was entered on the Theralink sign-up page.')}
               </p>
             </td>
           </tr>

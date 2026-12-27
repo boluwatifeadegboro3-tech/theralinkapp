@@ -1,70 +1,50 @@
 import * as React from 'npm:react@18.3.1'
-import {
-  Body,
-  Button,
-  Container,
-  Head,
-  Heading,
-  Html,
-  Preview,
-  Section,
-  Text,
-} from 'npm:@react-email/components@0.0.22'
+import { Body, Button, Container, Head, Heading, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'Theralink'
+interface Props { therapistName?: string; clientName?: string; connectUrl?: string; voice?: EmailVoice }
 
-interface ExternalClientInviteProps {
-  therapistName?: string
-  clientName?: string
-  connectUrl?: string
+const Email = ({ therapistName, clientName = '', connectUrl = 'https://theralinkapp.me', voice = ENGLISH_VOICE }: Props) => {
+  const { say } = voice
+  const therapist = therapistName || say('Your therapist')
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('{{therapist}} invited you to Theralink', { therapist })}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>
+            {clientName ? say('{{name}}, you are invited to Theralink', { name: clientName }) : say('You are invited to Theralink')}
+          </Heading>
+          <Text style={text}>
+            {say('{{therapist}} has invited you to use Theralink, a private space to track how you are doing between sessions and share what helps with your therapist.', { therapist })}
+          </Text>
+          <Text style={text}>
+            {say('Use the button below to create your free account. You will be connected to {{therapist}} automatically, with no codes to copy.', { therapist })}
+          </Text>
+          <Section style={{ textAlign: 'center', margin: '32px 0' }}>
+            <Button href={connectUrl} style={button}>{say('Accept invitation')}</Button>
+          </Section>
+          <Text style={smallText}>
+            {say('If the button does not work, paste this link into your browser:')}
+            <br />
+            <span style={{ color: '#357a5b', wordBreak: 'break-all' }}>{connectUrl}</span>
+          </Text>
+          <Text style={footer}>
+            {say('Clients use Theralink for free. You choose what you share with {{therapist}}.', { therapist })}
+            <br />
+            {say('The Theralink team')}
+          </Text>
+        </Container>
+      </Body>
+    </Html>
+  )
 }
 
-const ExternalClientInviteEmail = ({
-  therapistName = 'Your therapist',
-  clientName = '',
-  connectUrl = 'https://theralinkapp.me',
-}: ExternalClientInviteProps) => (
-  <Html lang="en" dir="ltr">
-    <Head />
-    <Preview>{therapistName} invited you to Theralink</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>
-          {clientName ? `${clientName}, ` : ''}you're invited to Theralink
-        </Heading>
-        <Text style={text}>
-          {therapistName} has invited you to use {SITE_NAME}. a private space
-          to track how you're doing between sessions and share the right context
-          with your therapist.
-        </Text>
-        <Text style={text}>
-          Tap the button below to create your free account. You'll be connected
-          to {therapistName} automatically. no codes to copy.
-        </Text>
-        <Section style={{ textAlign: 'center', margin: '32px 0' }}>
-          <Button href={connectUrl} style={button}>
-            Accept invitation
-          </Button>
-        </Section>
-        <Text style={smallText}>
-          If the button doesn't work, paste this link into your browser:
-          <br />
-          <span style={{ color: '#357a5b', wordBreak: 'break-all' }}>{connectUrl}</span>
-        </Text>
-        <Text style={footer}>
-          Clients use {SITE_NAME} for free. Your information is private and
-          only shared with {therapistName}.. The {SITE_NAME} team
-        </Text>
-      </Container>
-    </Body>
-  </Html>
-)
-
 export const template = {
-  component: ExternalClientInviteEmail,
-  subject: (data: Record<string, any>) =>
-    `${data.therapistName || 'Your therapist'} invited you to Theralink`,
+  component: Email,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('{{therapist}} invited you to Theralink', { therapist: d.therapistName || say('Your therapist') }),
   displayName: 'External client invitation',
   previewData: {
     therapistName: 'Dr. Alex Rivera',

@@ -7,62 +7,28 @@
 //   - The unsubscribe footer is appended by the system.
 
 import * as React from 'npm:react@18.3.1'
-import {
-  Body,
-  Container,
-  Head,
-  Html,
-  Link,
-  Preview,
-  Text,
-} from 'npm:@react-email/components@0.0.22'
+import { Body, Container, Head, Html, Link, Preview, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-interface Props {
-  therapistName?: string
-  clientName?: string
-  connectUrl?: string
-  note?: string
-  existingAccount?: boolean
-}
+interface Props { therapistName?: string; clientName?: string; connectUrl?: string; note?: string; existingAccount?: boolean; voice?: EmailVoice }
 
-const Email = ({
-  therapistName = 'Your therapist',
-  clientName = '',
-  connectUrl = 'https://theralinkapp.me',
-  note = '',
-  existingAccount = false,
-}: Props) => {
-  const greetingName = clientName ? clientName.split(' ')[0] : 'there'
-
+const Email = ({ therapistName, clientName = '', connectUrl = 'https://theralinkapp.me', note = '', voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
   return (
-    <Html lang="en" dir="ltr">
+    <Html lang={voice.lang} dir={voice.dir}>
       <Head />
-      <Preview>You're invited to connect on Theralink</Preview>
+      <Preview>{say('You are invited to connect on Theralink')}</Preview>
       <Body style={main}>
         <Container style={container}>
-          <Text style={text}>Hi {greetingName},</Text>
-
-          <Text style={text}>
-            {therapistName} has invited you to join Theralink.
-          </Text>
-
-          <Text style={text}>
-            Connect securely, access your mental health tools, and begin using Theralink with your therapist.
-          </Text>
-
-          <Text style={text}>
-            Your privacy comes first — you're always in control of what you share.
-          </Text>
-
-          {note && (<Text style={quote}>"{note}"</Text>)}
-
-          <Text style={text}>
-            <Link href={connectUrl} style={link}>Accept invitation</Link>
-          </Text>
-
-          <Text style={text}>We look forward to welcoming you.</Text>
-          <Text style={text}>The Theralink Team</Text>
+          <Text style={text}>{hi(clientName.split(' ')[0])}</Text>
+          <Text style={text}>{say('{{therapist}} has invited you to join Theralink.', { therapist: therapistName || say('Your therapist') })}</Text>
+          <Text style={text}>{say('Connect securely, use your mental health tools, and begin using Theralink with your therapist.')}</Text>
+          <Text style={text}>{say('Your privacy comes first. You are always in control of what you share.')}</Text>
+          {note ? <Text style={quote}>"{note}"</Text> : null}
+          <Text style={text}><Link href={connectUrl} style={link}>{say('Accept invitation')}</Link></Text>
+          <Text style={text}>{say('We look forward to welcoming you.')}</Text>
+          <Text style={text}>{say('The Theralink team')}</Text>
         </Container>
       </Body>
     </Html>
@@ -71,7 +37,7 @@ const Email = ({
 
 export const template = {
   component: Email,
-  subject: () => `You're invited to connect on Theralink`,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('You are invited to connect on Theralink'),
   displayName: 'Therapist -> client invite',
   previewData: {
     therapistName: 'Dr. Alex Rivera',

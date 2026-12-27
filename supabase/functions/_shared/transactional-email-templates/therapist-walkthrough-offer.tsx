@@ -1,47 +1,34 @@
 import * as React from 'npm:react@18.3.1'
-import {
-  Body, Button, Container, Head, Heading, Html, Preview, Section, Text,
-} from 'npm:@react-email/components@0.0.22'
+import { Body, Button, Container, Head, Heading, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'Theralink'
+interface Props { therapistFirstName?: string; voice?: EmailVoice }
 
-interface Props {
-  therapistFirstName?: string
+const Email = ({ therapistFirstName, voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('A quick offer: 10 minutes to walk you through Theralink')}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{hi(therapistFirstName)}</Heading>
+          <Text style={text}>{say('You signed up to Theralink yesterday. We would love to give you a 10-minute walkthrough of how to prepare for a session and add your first client.')}</Text>
+          <Section style={{ margin: '24px 0' }}>
+            <Button href={"https://theralinkapp.me/therapist"} style={button}>{say('Open my dashboard')}</Button>
+          </Section>
+          <Text style={text}>{say('If a quick call would help, just reply to this email and we will send a few times.')}</Text>
+          <Text style={footer}>{say('The Theralink team')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
 }
 
-const TherapistWalkthroughOfferEmail = ({ therapistFirstName }: Props) => (
-  <Html lang="en" dir="ltr">
-    <Head />
-    <Preview>A quick offer. 10 minutes to walk you through Theralink</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>
-          {therapistFirstName ? `Hi ${therapistFirstName},` : 'Hi there,'}
-        </Heading>
-        <Text style={text}>
-          Saw you signed up to {SITE_NAME} yesterday. I&apos;d love to give you a 10-minute
-          walkthrough. show you exactly how the pre-session digest works and how to
-          add your first client without any friction.
-        </Text>
-        <Section style={{ margin: '24px 0' }}>
-          <Button href="https://theralinkapp.me/therapist" style={button}>
-            Open my dashboard
-          </Button>
-        </Section>
-        <Text style={text}>
-          If a quick call would help, just reply to this email and I&apos;ll send a couple
-          of times that work for you.
-        </Text>
-        <Text style={footer}>. The {SITE_NAME} team</Text>
-      </Container>
-    </Body>
-  </Html>
-)
-
 export const template = {
-  component: TherapistWalkthroughOfferEmail,
-  subject: 'A quick 10-minute walkthrough?',
+  component: Email,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('A quick 10-minute walkthrough?'),
   displayName: 'Therapist. 24h walkthrough offer',
   previewData: { therapistFirstName: 'Sam' },
 } satisfies TemplateEntry

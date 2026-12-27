@@ -1,46 +1,34 @@
 import * as React from 'npm:react@18.3.1'
-import {
-  Body, Button, Container, Head, Heading, Html, Preview, Section, Text,
-} from 'npm:@react-email/components@0.0.22'
+import { Body, Button, Container, Head, Heading, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'Theralink'
+interface Props { therapistFirstName?: string; voice?: EmailVoice }
 
-interface Props {
-  therapistFirstName?: string
+const Email = ({ therapistFirstName, voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('Clients cannot find you on Theralink yet')}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{hi(therapistFirstName)}</Heading>
+          <Text style={text}>{say('Your public listing on Theralink is off, so you do not appear when people search the Find a therapist page. Turning it on takes a moment, and you stay in full control of what is shown.')}</Text>
+          <Section style={{ margin: '24px 0' }}>
+            <Button href={"https://theralinkapp.me/therapist?view=profile"} style={button}>{say('Turn on your listing')}</Button>
+          </Section>
+          <Text style={text}>{say('You can switch it off again at any time from Settings.')}</Text>
+          <Text style={footer}>{say('The Theralink team')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
 }
 
-const TherapistDiscoverabilityNudgeEmail = ({ therapistFirstName }: Props) => (
-  <Html lang="en" dir="ltr">
-    <Head />
-    <Preview>Clients can't find you on {SITE_NAME} yet</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>
-          {therapistFirstName ? `Hi ${therapistFirstName},` : 'Hi there,'}
-        </Heading>
-        <Text style={text}>
-          Your {SITE_NAME} public listing is currently off, which means you won't
-          appear when people search the Find a Therapist directory. Turning it on
-          takes a moment, and you stay in full control of what's shown.
-        </Text>
-        <Section style={{ margin: '24px 0' }}>
-          <Button href="https://theralinkapp.me/therapist?view=profile" style={button}>
-            Turn on discoverability
-          </Button>
-        </Section>
-        <Text style={text}>
-          You can switch it back off any time from Settings.
-        </Text>
-        <Text style={footer}>. The {SITE_NAME} team</Text>
-      </Container>
-    </Body>
-  </Html>
-)
-
 export const template = {
-  component: TherapistDiscoverabilityNudgeEmail,
-  subject: "Clients can't find you yet on Theralink",
+  component: Email,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('Clients cannot find you on Theralink yet'),
   displayName: 'Therapist. discoverability nudge',
   previewData: { therapistFirstName: 'Sam' },
 } satisfies TemplateEntry

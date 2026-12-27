@@ -1,3 +1,5 @@
+import type { EmailVoice } from "../_shared/email-say.ts";
+import { voiceForUser } from "../_shared/email-reader.ts";
 import "../_shared/admin-only-delivery.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
@@ -52,195 +54,101 @@ const logStep = (step: string, data?: unknown) => {
   console.log(`[send-moderator-notification] ${step}`, data ? JSON.stringify(redactForLog(data)) : "");
 };
 
-const getDayName = (day: number | null): string => {
-  if (day === null) return "Not scheduled";
-  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  return days[day] || "Unknown";
-};
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-const formatTime = (time: string | null): string => {
-  if (!time) return "";
-  try {
-    const [hours, minutes] = time.split(":");
-    const hour = parseInt(hours);
-    const ampm = hour >= 12 ? "PM" : "AM";
-    const hour12 = hour % 12 || 12;
-    return `${hour12}:${minutes} ${ampm}`;
-  } catch {
-    return time;
-  }
-};
+const formatTime = (time: string | null): string => (time ?? "").slice(0, 5);
 
-const getEmailTemplate = (
-  type: string,
-  data: {
-    therapistName: string;
-    circleName?: string;
-    circleTopic?: string;
-    circleDay?: string;
-    circleTime?: string;
-    rate?: number;
-    sessionDate?: string;
-    amount?: number;
-    pendingTotal?: number;
-    approvedTotal?: number;
-  }
-) => {
-  const baseStyles = `
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    line-height: 1.6;
-    color: #333;
-  `;
+interface ModeratorEmail {
+  therapistName: string;
+  circleName?: string;
+  circleTopic?: string;
+  circleDay?: string;
+  circleTime?: string;
+  rate?: number;
+  sessionDate?: string;
+  amount?: number;
+  pendingTotal?: number;
+  approvedTotal?: number;
+}
 
-  const buttonStyles = `
-    display: inline-block;
-    background-color: #6366f1;
-    color: white;
-    padding: 12px 24px;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: 500;
-  `;
+const pounds = (amount: number | undefined) => `£${(Number(amount) || 0).toFixed(2)}`;
+
+/** Every value in `data` that a person typed is already escaped. */
+const getEmailTemplate = (voice: EmailVoice, type: string, data: ModeratorEmail) => {
+  const { say, hi, lang, dir } = voice;
+  const text = (words: string) => `<p style="margin:0 0 16px;">${words}</p>`;
+  const detail = (label: string, value: string) => `<p style="margin:8px 0;"><strong>${label}</strong> ${value}</p>`;
+  const card = (title: string | undefined, rows: string[]) =>
+    `<div style="background:#f3f7f4;border-radius:12px;padding:16px 20px;margin:0 0 20px;">${title ? `<h2 style="margin:0 0 8px;font-size:17px;color:#1f5c3e;">${title}</h2>` : ""}${rows.join("")}</div>`;
+  const list = (items: string[]) => `<ul style="margin:0 0 20px;padding:0 20px;">${items.map((item) => `<li style="margin:0 0 6px;">${item}</li>`).join("")}</ul>`;
+  const page = (heading: string, body: string, button: string) => `<html lang="${lang}" dir="${dir}"><body>
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.6;color:#1f2a24;max-width:600px;margin:0 auto;padding:24px 20px;">
+      <p style="margin:0 0 20px;font-size:20px;font-weight:600;color:#1f5c3e;">Theralink</p>
+      <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;">${heading}</h1>
+      ${text(hi(data.therapistName))}
+      ${body}
+      <p style="margin:28px 0;"><a href="https://theralinkapp.me/therapist" style="display:inline-block;background:#2f7d56;color:#ffffff;padding:12px 24px;text-decoration:none;border-radius:999px;font-weight:600;">${button}</a></p>
+      <p style="margin:0;color:#5f6b64;font-size:13px;">${say("You are receiving this because you are a registered therapist on Theralink.")}</p>
+    </div>
+  </body></html>`;
 
   switch (type) {
     case "assignment_created":
       return {
-        subject: `You've been assigned to moderate "${data.circleName}"`,
-        html: `
-          <div style="${baseStyles}">
-            <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-              <div style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #6366f1; margin: 0;">Theralink</h1>
-              </div>
-              
-              <h2 style="color: #333;">New Circle Assignment</h2>
-              
-              <p>Hi ${data.therapistName},</p>
-              
-              <p>Great news! You've been assigned as a paid moderator for a peer support circle.</p>
-              
-              <div style="background-color: #f8fafc; border-radius: 8px; padding: 20px; margin: 20px 0;">
-                <h3 style="margin-top: 0; color: #6366f1;">${data.circleName}</h3>
-                <p style="margin: 8px 0;"><strong>Topic:</strong> ${data.circleTopic || "General Support"}</p>
-                <p style="margin: 8px 0;"><strong>Schedule:</strong> ${data.circleDay}${data.circleTime ? ` at ${data.circleTime}` : ""}</p>
-                <p style="margin: 8px 0;"><strong>Rate:</strong> £${data.rate?.toFixed(2)} per session</p>
-              </div>
-              
-              <p><strong>What's next?</strong></p>
-              <ul>
-                <li>Sessions will appear in your Therapist Portal under "Moderation"</li>
-                <li>After each session, log your attendance for payment processing</li>
-                <li>Payments are processed after admin approval</li>
-              </ul>
-              
-              <div style="text-align: center; margin: 30px 0;">
-                <a href="https://theralinkapp.me/therapist" style="${buttonStyles}">
-                  View in Therapist Portal
-                </a>
-              </div>
-              
-              <p style="color: #666; font-size: 14px;">
-                If you have any questions about this assignment, please contact the admin team.
-              </p>
-              
-              <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
-              
-              <p style="color: #999; font-size: 12px; text-align: center;">
-                This email was sent by Theralink. You received this because you are a registered therapist.
-              </p>
-            </div>
-          </div>
-        `,
+        subject: say('You have been assigned to moderate "{{circle}}"', { circle: data.circleName ?? "" }),
+        html: page(
+          say("New circle assignment"),
+          text(say("You have been assigned as a paid moderator for a peer support circle.")) +
+            card(data.circleName, [
+              detail(say("Topic:"), data.circleTopic || say("General support")),
+              detail(say("Schedule:"), `${data.circleDay ? say(data.circleDay) : say("Not scheduled")}${data.circleTime ? `, ${data.circleTime}` : ""}`),
+              detail(say("Rate per session:"), pounds(data.rate)),
+            ]) +
+            text(`<strong>${say("What happens next")}</strong>`) +
+            list([
+              say("Sessions appear in your therapist workspace under Moderation."),
+              say("After each session, log your attendance so payment can be processed."),
+              say("Payments are made once the Theralink team has approved them."),
+            ]) +
+            text(say("If you have any questions about this assignment, please contact the Theralink team.")),
+          say("Open your workspace"),
+        ),
       };
 
     case "session_approved":
       return {
-        subject: `Session Approved - £${data.amount?.toFixed(2)} added to your balance`,
-        html: `
-          <div style="${baseStyles}">
-            <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-              <div style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #6366f1; margin: 0;">Theralink</h1>
-              </div>
-              
-              <h2 style="color: #22c55e;">✓ Session Approved</h2>
-              
-              <p>Hi ${data.therapistName},</p>
-              
-              <p>Your moderation session has been approved for payment.</p>
-              
-              <div style="background-color: #f0fdf4; border-radius: 8px; padding: 20px; margin: 20px 0; border-left: 4px solid #22c55e;">
-                <h3 style="margin-top: 0; color: #333;">${data.circleName}</h3>
-                <p style="margin: 8px 0;"><strong>Session Date:</strong> ${data.sessionDate}</p>
-                <p style="margin: 8px 0;"><strong>Amount Approved:</strong> £${data.amount?.toFixed(2)}</p>
-              </div>
-              
-              <div style="background-color: #f8fafc; border-radius: 8px; padding: 20px; margin: 20px 0;">
-                <h4 style="margin-top: 0;">Your Earnings Summary</h4>
-                <p style="margin: 8px 0;"><strong>Pending Review:</strong> £${data.pendingTotal?.toFixed(2) || "0.00"}</p>
-                <p style="margin: 8px 0;"><strong>Approved (Awaiting Payout):</strong> £${data.approvedTotal?.toFixed(2) || "0.00"}</p>
-              </div>
-              
-              <div style="text-align: center; margin: 30px 0;">
-                <a href="https://theralinkapp.me/therapist" style="${buttonStyles}">
-                  View Earnings
-                </a>
-              </div>
-              
-              <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
-              
-              <p style="color: #999; font-size: 12px; text-align: center;">
-                This email was sent by Theralink. You received this because you are a registered therapist.
-              </p>
-            </div>
-          </div>
-        `,
+        subject: say("Session approved: {{amount}} added to your balance", { amount: pounds(data.amount) }),
+        html: page(
+          say("Session approved"),
+          text(say("Your moderation session has been approved for payment.")) +
+            card(data.circleName, [
+              detail(say("Session date:"), voice.day(data.sessionDate)),
+              detail(say("Amount approved:"), pounds(data.amount)),
+            ]) +
+            card(say("Your earnings"), [
+              detail(say("Waiting for review:"), pounds(data.pendingTotal)),
+              detail(say("Approved, waiting to be paid:"), pounds(data.approvedTotal)),
+            ]),
+          say("View earnings"),
+        ),
       };
 
     case "session_rejected":
       return {
-        subject: "Session Review Update - Action May Be Required",
-        html: `
-          <div style="${baseStyles}">
-            <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-              <div style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #6366f1; margin: 0;">Theralink</h1>
-              </div>
-              
-              <h2 style="color: #f59e0b;">Session Review Update</h2>
-              
-              <p>Hi ${data.therapistName},</p>
-              
-              <p>We wanted to let you know that a session you submitted for review was not approved at this time.</p>
-              
-              <div style="background-color: #fffbeb; border-radius: 8px; padding: 20px; margin: 20px 0; border-left: 4px solid #f59e0b;">
-                <h3 style="margin-top: 0; color: #333;">${data.circleName}</h3>
-                <p style="margin: 8px 0;"><strong>Session Date:</strong> ${data.sessionDate}</p>
-              </div>
-              
-              <p>This could be due to:</p>
-              <ul>
-                <li>Missing or incomplete session information</li>
-                <li>Discrepancy in attendance records</li>
-                <li>Administrative review requirements</li>
-              </ul>
-              
-              <p>If you believe this was in error or have questions, please reach out to the admin team for clarification.</p>
-              
-              <div style="text-align: center; margin: 30px 0;">
-                <a href="https://theralinkapp.me/therapist" style="${buttonStyles}">
-                  View Session History
-                </a>
-              </div>
-              
-              <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
-              
-              <p style="color: #999; font-size: 12px; text-align: center;">
-                This email was sent by Theralink. You received this because you are a registered therapist.
-              </p>
-            </div>
-          </div>
-        `,
+        subject: say("An update on a session you submitted"),
+        html: page(
+          say("An update on a session you submitted"),
+          text(say("A session you submitted for review was not approved this time.")) +
+            card(data.circleName, [detail(say("Session date:"), voice.day(data.sessionDate))]) +
+            text(say("This could be because:")) +
+            list([
+              say("some information about the session was missing"),
+              say("the attendance record did not match"),
+              say("the Theralink team needs to check something else"),
+            ]) +
+            text(say("If you think this is a mistake or have questions, please contact the Theralink team.")),
+          say("View your sessions"),
+        ),
       };
 
     default:
@@ -360,7 +268,7 @@ const handler = async (req: Request): Promise<Response> => {
     logStep("Received request", { type, therapistId, circleId, rate, sessionId });
 
     let therapistEmail: string | null = null;
-    let therapistName: string = "Therapist";
+    let therapistName = "";
     let circleName: string | undefined;
     let circleTopic: string | undefined;
     let circleDay: string | undefined;
@@ -389,12 +297,7 @@ const handler = async (req: Request): Promise<Response> => {
 
       finalTherapistId = sessionData.therapist_user_id;
       amount = sessionData.rate_applied;
-      sessionDate = new Date(sessionData.session_date).toLocaleDateString("en-GB", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      });
+      sessionDate = sessionData.session_date;
 
       // Get circle info from session
       const { data: circleData } = await supabaseClient
@@ -423,7 +326,7 @@ const handler = async (req: Request): Promise<Response> => {
       }
 
       therapistEmail = profileData.email;
-      therapistName = escapeHtml(profileData.nickname || "Therapist");
+      therapistName = escapeHtml(profileData.nickname || "");
       logStep("Found therapist");
     }
 
@@ -442,7 +345,7 @@ const handler = async (req: Request): Promise<Response> => {
 
       circleName = escapeHtml(circleData.title || "");
       circleTopic = circleData.topic ? escapeHtml(circleData.topic) : undefined;
-      circleDay = getDayName(circleData.day_of_week);
+      circleDay = DAYS[circleData.day_of_week as number];
       circleTime = formatTime(circleData.start_time);
     }
 
@@ -471,7 +374,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // Get email template
-    const template = getEmailTemplate(type, {
+    const template = getEmailTemplate(await voiceForUser(finalTherapistId!), type, {
       therapistName,
       circleName,
       circleTopic,

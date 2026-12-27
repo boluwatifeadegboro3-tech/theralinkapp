@@ -88,3 +88,16 @@ export function appLanguageOf(code: string | null | undefined): string {
   const known = (value: string) => languages.find((l) => l.code.toLowerCase() === value.toLowerCase())?.code;
   return known(named) ?? known(named.split('-')[0]) ?? 'en';
 }
+
+/**
+ * Adds the language on screen to a sign-in link's return address. The email
+ * that carries the link is written in it: a new account has nowhere saved yet
+ * to look the language up (see auth-email-hook).
+ */
+export function withEmailLanguage(url: string, code: string | null | undefined): string {
+  const language = appLanguageOf(code);
+  if (language === 'en') return url;
+  const address = new URL(url);
+  address.searchParams.set('lang', language);
+  return address.toString();
+}

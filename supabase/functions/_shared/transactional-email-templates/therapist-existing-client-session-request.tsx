@@ -1,42 +1,42 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE = 'Theralink'
+interface Props { therapistName?: string; clientName?: string; at?: string; note?: string; openUrl?: string; voice?: EmailVoice }
 
-interface Props {
-  therapistName?: string
-  clientName?: string
-  proposedTime?: string
-  note?: string
-  openUrl?: string
+const Email = ({ therapistName, clientName, at, note = '', openUrl = 'https://theralinkapp.me/therapist?tab=requests', voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
+  const client = clientName || say('Your client')
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('{{client}} asked for a session', { client })}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{say('New session request')}</Heading>
+          <Text style={text}>{hi(therapistName)}</Text>
+          <Text style={text}>{say('{{client}} asked for a session', { client })}</Text>
+          {at || note ? <Section style={card}>
+            {at ? <><Text style={label}>{say('Requested time')}</Text><Text style={value}>{voice.when(at)}</Text></> : null}
+            {note ? <><Text style={label}>{say('Their note')}</Text><Text style={value}>{note}</Text></> : null}
+          </Section> : null}
+          <Section style={{ textAlign: 'center', margin: '28px 0' }}>
+            <Button href={openUrl} style={button}>{say('Confirm or decline')}</Button>
+          </Section>
+          <Hr style={hr} />
+          <Text style={footer}>{say('Theralink. Clinical responsibility stays with you.')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
 }
-
-const Email = ({ therapistName = 'there', clientName = 'Your client', proposedTime = '', note = '', openUrl = 'https://theralinkapp.me/therapist?tab=requests' }: Props) => (
-  <Html lang="en"><Head /><Preview>{clientName} requested a session time</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>New session request</Heading>
-        <Text style={text}>Hi {therapistName}, {clientName} has requested a session time.</Text>
-        <Section style={card}>
-          {proposedTime && (<><Text style={label}>Requested time</Text><Text style={value}>{proposedTime}</Text></>)}
-          {note && (<><Text style={label}>Their note</Text><Text style={value}>{note}</Text></>)}
-        </Section>
-        <Section style={{ textAlign: 'center', margin: '28px 0' }}>
-          <Button href={openUrl} style={button}>Confirm or decline</Button>
-        </Section>
-        <Hr style={hr} />
-        <Text style={footer}>{SITE}. Clinical responsibility stays with you.</Text>
-      </Container>
-    </Body>
-  </Html>
-)
 
 export const template = {
   component: Email,
-  subject: (d: Record<string, any>) => `${d?.clientName ?? 'A client'} requested a session time`,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('{{client}} asked for a session', { client: d?.clientName || say('A client') }),
   displayName: 'Therapist. existing client session request',
-  previewData: { therapistName: 'Sarah', clientName: 'Alex', proposedTime: 'Tue, 14 Sep, 3:00 PM', note: 'Could we do a bit earlier if possible?', openUrl: 'https://theralinkapp.me/therapist?tab=requests' },
+  previewData: { therapistName: 'Sarah', clientName: 'Alex', at: '2027-09-14T15:00:00Z', note: 'Could we do a bit earlier if possible?', openUrl: 'https://theralinkapp.me/therapist?tab=requests' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }

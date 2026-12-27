@@ -1,3 +1,4 @@
+import { voiceForUser } from "../_shared/email-reader.ts";
 import "../_shared/admin-only-delivery.ts";
 // Sunday morning weekly review email for therapists.
 // "Here's how your week looks. You have 14 sessions. 3 clients have had a heavier-than-usual week.
@@ -156,26 +157,28 @@ Deno.serve(async (req) => {
       const escapeHtml = (s: string) =>
         s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      const tName = escapeHtml(String((tProfile as any)?.nickname || 'there').slice(0, 50));
+      const tName = escapeHtml(String((tProfile as any)?.nickname || '').slice(0, 50));
       const safeHeavier = heavierNicknames.slice(0, 6).map(n => escapeHtml(String(n).slice(0, 50)));
+      const { say, hi, lang, dir } = await voiceForUser(therapistId);
       const heavyLine = heavierNicknames.length === 0
-        ? "No safeguarding alerts this week."
-        : `${heavierNicknames.length} client${heavierNicknames.length === 1 ? ' has' : 's have'} a safeguarding alert from this week to review: ${safeHeavier.join(', ')}${heavierNicknames.length > 6 ? '…' : ''}.`;
+        ? say('No safeguarding alerts this week.')
+        : `${say('Safeguarding alerts from this week to review:')} ${safeHeavier.join(', ')}${heavierNicknames.length > 6 ? '…' : ''}`;
 
       const unsubscribeToken = await generateUnsubscribeToken(therapistId);
       const unsubscribeUrl = `https://theralinkapp.me/email-unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;
 
       const html = `
+        <html lang="${lang}" dir="${dir}"><body>
         <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;color:#1a1a1a;line-height:1.55;">
-          <p style="font-size:13px;color:#7a7a7a;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 20px;">Sunday morning · Theralink</p>
-          <h1 style="font-family:Georgia,serif;font-weight:300;font-size:26px;margin:0 0 18px;line-height:1.25;">Good morning, ${tName}.</h1>
-          <p style="font-size:15px;margin:0 0 14px;">Here's how your week is shaping up.</p>
-          <p style="font-size:15px;margin:0 0 14px;">You have <strong>${sessionCount} session${sessionCount === 1 ? '' : 's'}</strong> on the calendar this week, across ${clientIds.length} client${clientIds.length === 1 ? '' : 's'}.</p>
+          <h1 style="font-family:Georgia,serif;font-weight:300;font-size:26px;margin:0 0 18px;line-height:1.25;">${hi(tName)}</h1>
+          <p style="font-size:15px;margin:0 0 14px;">${say('Here is how your week is shaping up.')}</p>
+          <p style="font-size:15px;margin:0 0 4px;">${say('Sessions this week: {{count}}', { count: sessionCount })}</p>
+          <p style="font-size:15px;margin:0 0 14px;">${say('Active clients: {{count}}', { count: clientIds.length })}</p>
           <p style="font-size:15px;margin:0 0 22px;">${heavyLine}</p>
-          <p style="font-size:14px;color:#5a5a5a;margin:0 0 22px;">No need to do anything now. When you next log in, the people who'd most appreciate a closer look will be at the top of your client list.</p>
-          <a href="https://theralinkapp.me/therapist" style="display:inline-block;background:#3a7563;color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;">Open Monday's view</a>
-          <p style="font-size:11px;color:#9a9a9a;margin:32px 0 0;">You're receiving this because you have active clients on Theralink. <a href="${unsubscribeUrl}" style="color:#9a9a9a;">Unsubscribe</a>.</p>
+          <a href="https://theralinkapp.me/therapist" style="display:inline-block;background:#3a7563;color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;">${say('Open your workspace')}</a>
+          <p style="font-size:12px;color:#6a6a6a;margin:32px 0 0;">${say('You are receiving this because you have active clients on Theralink.')} <a href="${unsubscribeUrl}" style="color:#6a6a6a;">${say('Unsubscribe')}</a></p>
         </div>
+        </body></html>
       `;
 
       if (!RESEND_API_KEY) {
@@ -189,7 +192,7 @@ Deno.serve(async (req) => {
         body: JSON.stringify({
           from: FROM,
           to: [email],
-          subject: `Your week. ${sessionCount} session${sessionCount === 1 ? '' : 's'}, ${heavierNicknames.length} to glance at`,
+          subject: say('Your week on Theralink'),
           html,
         }),
       });

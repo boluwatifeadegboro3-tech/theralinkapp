@@ -171,21 +171,27 @@ Deno.serve(async (req) => {
     const whenText = sessionTime
       ? new Date(sessionTime).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
       : ''
-    const verb = reason === 'reschedule' ? 'reschedule' : 'cancel'
+    // Written out in full so each language can order it its own way (see email-words).
+    const sentence = reason === 'reschedule'
+      ? '{{name}} asked to reschedule the session on {{when}}.'
+      : '{{name}} asked to cancel the session on {{when}}.'
+    const inApp = (name: string) => sentence.replace('{{name}}', name).replace('{{when}}', whenText)
 
+    let emailed = false
     if (isClient) {
       const title = reason === 'reschedule' ? 'Your client requested a reschedule' : 'A session was cancelled'
-      const body = `${client?.nickname || 'Your client'} asked to ${verb} the session on ${whenText}.`
+      const body = inApp(client?.nickname || 'Your client')
       if (therapist?.email) {
-        await invokeAppEmail({
+        const { error: mailError } = await invokeAppEmail({
           headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
           body: {
             templateName: 'app-notification',
             recipientEmail: therapist.email,
             idempotencyKey: `cancel-session-${reqRow?.id ?? vsRow?.id}-therapist`,
-            templateData: { title, body, url: 'https://theralinkapp.me/therapist?tab=sessions' },
+            templateData: { title, body: sentence, values: { name: client?.nickname || 'Your client' }, at: sessionTime ?? undefined, url: 'https://theralinkapp.me/therapist?tab=sessions' },
           },
         })
+        emailed = !mailError
       }
       await admin.from('notifications').insert({
         user_id: tc.therapist_user_id,
@@ -193,21 +199,23 @@ Deno.serve(async (req) => {
         title,
         body,
         route: '/therapist?tab=sessions',
+        emailed_at: emailed ? new Date().toISOString() : null, // otherwise the email sweep sends it
         data: { request_id: reqRow?.id ?? null },
       })
     } else {
       const title = reason === 'reschedule' ? 'Your therapist requested a reschedule' : 'A session was cancelled'
-      const body = `${therapist?.nickname || 'Your therapist'} asked to ${verb} the session on ${whenText}.`
+      const body = inApp(therapist?.nickname || 'Your therapist')
       if (client?.email) {
-        await invokeAppEmail({
+        const { error: mailError } = await invokeAppEmail({
           headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
           body: {
             templateName: 'app-notification',
             recipientEmail: client.email,
             idempotencyKey: `cancel-session-${reqRow?.id ?? vsRow?.id}-client`,
-            templateData: { title, body, url: 'https://theralinkapp.me/my-therapist' },
+            templateData: { title, body: sentence, values: { name: therapist?.nickname || 'Your therapist' }, at: sessionTime ?? undefined, url: 'https://theralinkapp.me/my-therapist' },
           },
         })
+        emailed = !mailError
       }
       await admin.from('notifications').insert({
         user_id: tc.client_user_id,
@@ -215,6 +223,7 @@ Deno.serve(async (req) => {
         title,
         body,
         route: '/my-therapist',
+        emailed_at: emailed ? new Date().toISOString() : null, // otherwise the email sweep sends it
         data: { request_id: reqRow?.id ?? null },
       })
     }

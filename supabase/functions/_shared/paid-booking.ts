@@ -72,7 +72,6 @@ async function emailTherapistOfPaidRequest(admin: any, charge: any, requestId: s
     admin.from("notification_preferences").select("email_client_requests").eq("user_id", charge.therapist_id).maybeSingle(),
   ]);
   if (!therapist?.email || prefs?.email_client_requests === false) return;
-  const proposedTime = new Date(charge.request_time).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
   await invokeAppEmail({
     headers: { "x-cron-secret": Deno.env.get("CRON_SECRET") ?? "" },
     body: {
@@ -82,7 +81,7 @@ async function emailTherapistOfPaidRequest(admin: any, charge: any, requestId: s
       templateData: {
         therapistName: therapist.public_display_name || therapist.nickname || "there",
         clientName: client?.nickname || "Your client",
-        proposedTime,
+        at: charge.request_time,
         note: String(charge.request_note || "").replace(/<[^>]*>/g, " ").replace(/https?:\/\/\S+/gi, "").replace(/\bwww\.\S+/gi, "").replace(/\s+/g, " ").trim().slice(0, 300),
         openUrl: "https://theralinkapp.me/therapist?tab=requests",
       },

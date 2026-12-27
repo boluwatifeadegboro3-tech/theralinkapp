@@ -2,67 +2,33 @@
 
 import * as React from 'npm:react@18.3.1'
 
-import {
-  Body,
-  Button,
-  Container,
-  Head,
-  Heading,
-  Html,
-  Link,
-  Preview,
-  Text,
-} from 'npm:@react-email/components@0.0.22'
+import { Body, Button, Container, Head, Heading, Html, Preview, Text } from 'npm:@react-email/components@0.0.22'
 
-interface EmailChangeEmailProps {
-  siteName: string
-  // oldEmail is the user's current address (HookData.OldEmail). For the
-  // NEW-recipient half of a secure email_change fanout, `email` equals the
-  // recipient (NEW), so the "from" line must render oldEmail to read
-  // "from OLD to NEW" instead of "from NEW to NEW".
-  oldEmail: string
-  email: string
-  newEmail: string
-  confirmationUrl: string
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
+
+interface EmailChangeEmailProps { 
+  // The address on the account today. The copy sent to the new address must
+  // still say "from old to new", so `email` (the recipient) is not used here.
+  oldEmail: string; newEmail: string; confirmationUrl: string; voice?: EmailVoice }
+
+export const EmailChangeEmail = ({ oldEmail, newEmail, confirmationUrl, voice = ENGLISH_VOICE }: EmailChangeEmailProps) => {
+  const { say } = voice
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('Confirm your email change')}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{say('Confirm your email change')}</Heading>
+          <Text style={text}>{say('You asked to change the email address on your Theralink account from {{old}} to {{new}}.', { old: oldEmail, new: newEmail })}</Text>
+          <Text style={text}>{say('Use the button below to confirm this change:')}</Text>
+          <Button style={button} href={confirmationUrl}>{say('Confirm email change')}</Button>
+          <Text style={footer}>{say('If you did not ask for this change, please secure your account straight away.')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
 }
-
-export const EmailChangeEmail = ({
-  siteName,
-  oldEmail,
-  newEmail,
-  confirmationUrl,
-}: EmailChangeEmailProps) => (
-  <Html lang="en" dir="ltr">
-    <Head />
-    <Preview>Confirm your email change for {siteName}</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>Confirm your email change</Heading>
-        <Text style={text}>
-          You requested to change your email address for {siteName} from{' '}
-          <Link href={`mailto:${oldEmail}`} style={link}>
-            {oldEmail}
-          </Link>{' '}
-          to{' '}
-          <Link href={`mailto:${newEmail}`} style={link}>
-            {newEmail}
-          </Link>
-          .
-        </Text>
-        <Text style={text}>
-          Click the button below to confirm this change:
-        </Text>
-        <Button style={button} href={confirmationUrl}>
-          Confirm Email Change
-        </Button>
-        <Text style={footer}>
-          If you didn't request this change, please secure your account
-          immediately.
-        </Text>
-      </Container>
-    </Body>
-  </Html>
-)
 
 export default EmailChangeEmail
 

@@ -151,6 +151,7 @@ Deno.serve(async (req) => {
         body: {
           templateName: 'external-client-invite',
           recipientEmail,
+          invitedBy: user.id,
           idempotencyKey: `ext-invite-${extClient.id}-${tok.token.slice(0, 8)}`,
           templateData: {
             therapistName,

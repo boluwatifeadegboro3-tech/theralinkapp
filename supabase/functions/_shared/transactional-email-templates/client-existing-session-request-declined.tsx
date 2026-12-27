@@ -1,32 +1,38 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE = 'Theralink'
+interface Props { clientName?: string; therapistName?: string; note?: string; openUrl?: string; voice?: EmailVoice }
 
-interface Props { clientName?: string; therapistName?: string; note?: string; openUrl?: string }
-
-const Email = ({ clientName = 'there', therapistName = 'Your therapist', note = '', openUrl = 'https://theralinkapp.me/my-therapist' }: Props) => (
-  <Html lang="en"><Head /><Preview>An update on your session request</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>That time didn't work</Heading>
-        <Text style={text}>Hi {clientName}, {therapistName} isn't able to make the time you requested.</Text>
-        {note && <Text style={text}>"{note}"</Text>}
-        <Text style={text}>You can request a different time from your therapist page.</Text>
-        <Section style={{ textAlign: 'center', margin: '28px 0' }}>
-          <Button href={openUrl} style={button}>Request another time</Button>
-        </Section>
-        <Hr style={hr} />
-        <Text style={footer}>{SITE}. A quieter place for the days between sessions.</Text>
-      </Container>
-    </Body>
-  </Html>
-)
+const Email = ({ clientName, therapistName, note = '', openUrl = 'https://theralinkapp.me/my-therapist', voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
+  const therapist = therapistName || say('Your therapist')
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('An update on your session request')}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{say('That time did not work')}</Heading>
+          <Text style={text}>{hi(clientName)}</Text>
+          <Text style={text}>{say('{{therapist}} is not able to make the time you asked for.', { therapist })}</Text>
+          {note ? <Text style={text}>"{note}"</Text> : null}
+          <Text style={text}>{say('You can ask for a different time from your therapist page.')}</Text>
+          <Section style={{ textAlign: 'center', margin: '28px 0' }}>
+            <Button href={openUrl} style={button}>{say('Request another time')}</Button>
+          </Section>
+          <Hr style={hr} />
+          <Text style={footer}>{say('Theralink, a quieter place for the days between sessions.')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
+}
 
 export const template = {
   component: Email,
-  subject: () => `An update on your session request`,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('An update on your session request'),
   displayName: 'Client. existing session request declined',
   previewData: { clientName: 'Alex', therapistName: 'Dr. Sarah Johnson', note: 'That slot no longer works. can we find another time?', openUrl: 'https://theralinkapp.me/my-therapist' },
 } satisfies TemplateEntry
