@@ -850,22 +850,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Discovering who you are",
-        "body": "Identity can be explored through preferences, relationships and values rather than fixed labels. You can be unsure and still know some things that matter. Notice where you feel able to participate without performing a different self. There is no deadline for a final answer, and an app should not infer your identity from a pattern of activity."
+        "body": "Somebody asks you to say a few words about yourself. You say your name and what you do, and then you stop. This read is about not knowing who you are, at fifteen, at thirty or at sixty, and about how you can find out without having to decide by Friday."
       },
       {
         "title": "Culture and competing expectations",
-        "body": "Living between cultures can bring connection and conflict. You may value family traditions while wanting a different path in some areas. Both can be real. Consider the specific expectation and the practical or relational consequences of a choice. Support should respect your culture rather than assuming independence always means distance from family."
+        "body": "At your parents’ house you take your shoes off, and a few other things as well. Your opinion, for example. This read is about living with two sets of rules, about guilt that speaks two languages, and about how something of your own can come of it."
       },
       {
         "title": "Privacy, disclosure and acceptance",
-        "body": "Opening up can be meaningful when the setting is safe. It is not compulsory. You can choose who knows what and when, especially where disclosure may bring discrimination or danger. Privacy does not mean you are ashamed or failing to accept yourself. A trusted, affirming person can help you consider options without pressuring you to reveal more."
+        "body": "You have rehearsed the sentence in the shower. It is only a few words long. You have carried it past the breakfast table, on two holidays and through one Christmas. This read is about whether you want to tell something about yourself, to whom, and about what comes after."
       },
       {
         "title": "Finding people who understand",
-        "body": "Belonging can develop in communities with shared interests, experiences or identity. Look for respectful moderation and clear boundaries, particularly online. You do not have to represent an entire group or explain yourself repeatedly to deserve inclusion. If a space consistently dismisses your experience, another space may fit better. Support should affirm you without making promises about everyone’s reactions."
+        "body": "There were forty people at the party, and you talked to six of them. On the way home you felt as if you had spent the evening behind glass. This read is about being understood, about where such people are to be found, and about why it often takes longer than you would like."
       }
     ],
-    "support": "Choose affirming, culturally respectful support. If identity-related rejection affects safety, seek practical protection as well as emotional care.",
+    "support": "Talk to someone if you hate yourself for who you are, if you are hiding all the time, or if home is not safe. Look for a counsellor who does not want to change who you are. If you do not want to live, get help now. There are people who are there for exactly this.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "World Health Organization (2022). World mental health report."
@@ -878,22 +878,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Recognising mistreatment without self-blame",
-        "body": "Discrimination and unfair treatment are not merely distorted thoughts. Describe what happened and its effect without requiring yourself to prove that you were unaffected. A strong reaction may make sense in context. Emotional support can help you process the experience, but responsibility for prejudice belongs to those causing it, not to the person who was targeted."
+        "body": "It was only one sentence. Everybody laughed. You laughed too, and since then you have been sitting on it like on a stone. This read is about unfair treatment that is hard to prove, about the question “Is it me?”, and about how you can trust yourself again."
       },
       {
         "title": "Bullying, workplace and institutional barriers",
-        "body": "Repeated mistreatment may need documentation, advocacy or specialist advice. Consider what is safe to record and who can help you understand options. Direct confrontation is not always the safest or most effective step. A calming tool cannot replace an accessible workplace or fair process. Practical protection and emotional support can be pursued together."
+        "body": "On Sunday at about five it begins, in your stomach. Tomorrow you have to go back. This read is about bullying at school, at work and by offices that pass you round, and about what you can do when it is not one person but a whole building."
       },
       {
         "title": "Confidence after rejection",
-        "body": "Being stereotyped or excluded can make you question yourself. Separate someone else’s treatment from an accurate account of your abilities or worth. Seek people who can recognise the context without minimising it. You do not need to respond perfectly to mistreatment before deserving care. A pause, a boundary or asking for support can be reasonable choices."
+        "body": "“We have decided on another candidate.” “I think of you more as a friend.” “Unfortunately.” You have read it seven times to see if there is something else in it. This read is about being turned down, about what it does to you, and about how you get up again, a bit crooked at first."
       },
       {
         "title": "Belonging, allies and recovery",
-        "body": "Trusted allies or communities can reduce the burden of explaining an experience repeatedly. Ask for specific support, such as listening, accompanying you or helping with a complaint. Choose what you disclose and retain control over the process. Recovery does not require forgiveness or proving resilience. Safety and dignity matter even when the system has not yet changed."
+        "body": "You have been strong. Everybody says so. They mean it kindly, and you would like to throw the word out of the window. This read is about the time after being hurt and in between, about people who stand next to you, and about resting without having to earn it."
       }
     ],
-    "support": "Seek appropriate advocacy, legal or workplace advice where relevant. Culturally competent clinical support should not reinterpret real discrimination as a personal thinking error.",
+    "support": "Talk to someone if you are on guard all the time, cannot sleep, or have begun to believe what they say about you. Look for a therapist to whom you do not have to prove that it happened. If you are being threatened or attacked, call the police or emergency services. If you do not want to live, get help now.",
     "references": [
       "World Health Organization (2022). World mental health report.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."

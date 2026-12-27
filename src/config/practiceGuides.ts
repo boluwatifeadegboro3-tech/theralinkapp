@@ -1125,4 +1125,103 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     skip: 'If the memories overwhelm you or are of something terrible, do this with somebody beside you or a therapist.',
     basis: 'Continuing bonds, from grief support',
   },
+  'Look Outwards': {
+    steps: [
+      'When you notice that you are watching yourself, look at the other person.',
+      'Find out one thing about them: a colour, a mood, what makes them smile.',
+      'Ask a question about what they have just said.',
+    ],
+    why: 'Shyness turns the camera on you. If you turn it round, there is less of you to worry about, and the other person feels seen.',
+    stuck: 'If your thoughts jump back to you, that is normal. Look out again, as often as you need to.',
+    skip: 'If someone is making you feel unsafe, look for the exit and not at their face.',
+    basis: 'CBT for social anxiety',
+  },
+  'Stay Five More Minutes': {
+    steps: [
+      'You want to leave. Check first: am I in danger, or am I nervous?',
+      'If you are only nervous, stay for five more minutes. Look at the clock.',
+      'Do something simple with your hands: get a drink, carry plates.',
+    ],
+    why: 'Nerves climb, and then they get tired. If you always leave at the top, you never find out about the way down.',
+    stuck: 'If five is too much, take two. Then you may leave, and it still counts.',
+    skip: 'Leave at once if somebody is putting pressure on you, or you feel unsafe.',
+    basis: 'Graded exposure, from CBT',
+  },
+  'Boundary Setting': {
+    steps: [
+      'Notice where it gets too much. Your body often knows first.',
+      'Say it in one sentence, without an explanation: “I cannot do that this week.”',
+      'Say what will happen if it goes on: “Then I will hang up.” And do it.',
+    ],
+    why: 'A boundary does not say what the other person has to do. It says what you will do. That is why you can keep to it.',
+    stuck: 'If you feel guilty, you are doing something new, and not something wrong. Wait for a day before you take it back.',
+    skip: 'If you are afraid of how they will react, do not set it alone. Get advice first.',
+    basis: 'Assertiveness training',
+  },
+  'Assertive "I" Statements': {
+    steps: [
+      'Say what happened, as a camera would see it: “You came at nine.”',
+      'Say what it did to you: “I was worried.”',
+      'Say what you would like: “Please send me a message next time.”',
+    ],
+    why: '“You always...” makes people defend themselves. There is little to argue with in “I was worried.”',
+    stuck: 'If it turns into “I feel that you are an idiot”, that is a “you” in disguise. Look for the feeling.',
+    skip: 'With someone who uses your feelings against you, it is better to say less.',
+    basis: 'Assertiveness training',
+  },
+  'Asking for What You Need': {
+    steps: [
+      'Finish this for yourself first: “What I really need is...”',
+      'Ask for one thing, with a time: “Could you take the children on Saturday, from ten to twelve?”',
+      'Then be quiet, and wait for the answer.',
+    ],
+    why: 'People often say yes more readily than we expect. But they cannot answer a sigh.',
+    stuck: 'If it is hard to say, write it. If they say no, ask, “What would be possible?”',
+    skip: 'If asking for something puts you in danger, talk to a helpline or a friend first.',
+    basis: 'Assertiveness and interpersonal skills',
+  },
+  'DEAR MAN': {
+    steps: [
+      'Write it down first: what happened, how you feel, what you would like, and what is good about it for both of you.',
+      'Say it. If they change the subject, calmly say the same thing again.',
+      'Have something ready that you could give way on.',
+    ],
+    why: 'It is a shopping list for difficult conversations. If you have a list, you do not come out with only biscuits.',
+    stuck: 'If you forget half of it, keep to one sentence: “I would like...”',
+    skip: 'Do not do it in the middle of a row, or if someone has been drinking.',
+    basis: 'Dialectical behaviour therapy (DBT) skills',
+  },
+  'GIVE Skills': {
+    steps: [
+      'Be gentle: no threats, no eye-rolling.',
+      'Be interested. Let them finish, even if you know the end.',
+      'Show that you understand it, then make it lighter, with a smile or a softer voice.',
+    ],
+    why: 'It is for conversations in which the person matters more than being right.',
+    stuck: 'If you are too angry to be gentle, take a break and say when you will be back.',
+    skip: 'You do not have to be gentle with somebody who hurts you.',
+    basis: 'Dialectical behaviour therapy (DBT) skills',
+  },
+  'Active Listening': {
+    steps: [
+      'Put your phone away, face down is not away.',
+      'Listen in order to understand, and not in order to answer.',
+      'Say in your own words what you have heard, and ask, “Is that right?”',
+    ],
+    why: 'Most of us get answers all day long. Being heard is rarer, and often it is already the help.',
+    stuck: 'If a piece of advice is burning on your tongue, ask, “Do you want an idea, or do you want me to listen?”',
+    skip: 'If it gets too heavy for you, say so. You do not have to be anybody’s therapist.',
+    basis: 'Listening skills from counselling',
+  },
+  'Validation Practice': {
+    steps: [
+      'Look for the part of it that you can understand.',
+      'Say that part: “Of course you were angry. You had been looking forward to it.”',
+      'Leave out the “but”. Count to five.',
+    ],
+    why: 'Understanding someone does not mean agreeing with them. When people feel understood, they calm down enough to think.',
+    stuck: 'If you do not understand anything at all, say, “Tell me more. I want to understand it.”',
+    skip: 'You do not have to find a good reason for somebody hurting you.',
+    basis: 'Dialectical behaviour therapy (DBT) skills',
+  },
 };
