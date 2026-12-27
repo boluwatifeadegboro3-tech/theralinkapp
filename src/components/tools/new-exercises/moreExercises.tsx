@@ -87,32 +87,6 @@ export function SolveOneProblem() {
   );
 }
 
-/** Unsent letter (grief and loss work): say what was left unsaid. */
-export function LetterToSomeoneYouMiss() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'letter_someone_you_miss',
-        title: 'Letter to someone you miss',
-        summary: 'Write to a person you have lost or are apart from. It is never sent.',
-        howTo: [
-          'Choose who you are writing to.',
-          'Tell them what you miss.',
-          'Say anything that was left unsaid.',
-          'End with what you want to carry with you.',
-        ],
-        fields: [
-          { id: 'who', label: 'Who are you writing to?', hint: 'A person who died, someone you are no longer close to, or someone far away.' },
-          { id: 'miss', label: 'What do you miss about them?' },
-          { id: 'unsaid', label: 'What would you like them to know?' },
-          { id: 'carry', label: 'What do you want to carry with you from them?' },
-        ],
-        saveLabel: 'Keep my letter',
-      }}
-    />
-  );
-}
-
 /** Social comparison check: from their highlight reel back to your own path. */
 export function ComparisonCheck() {
   return (

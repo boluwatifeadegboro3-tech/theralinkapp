@@ -30,8 +30,8 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
-import { KindToYourself, TestAWorry, SolveOneProblem, LetterToSomeoneYouMiss, ComparisonCheck, ThreeGoodThings, MoneyWorryPlan, ImposterCheck, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
+import { RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { KindToYourself, TestAWorry, SolveOneProblem, ComparisonCheck, ThreeGoodThings, MoneyWorryPlan, ImposterCheck, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
 function componentFor(id: string, title: string, component: React.ReactNode): React.ReactNode {
@@ -118,9 +118,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'know-your-window', component: <KnowYourWindow /> },
       { id: 'coming-back-to-now', component: <ComingBackToNow /> },
       { id: 'carrying-what-happened', component: <CarryingWhatHappened /> },
-      { id: 'before-goodbye', component: <BeforeGoodbye /> },
-      { id: 'grief-and-life', component: <GriefAndLife /> },
-      { id: 'fertility-care-plan', component: <FertilityCarePlan /> },
+      { id: 'before-goodbye', component: null },
+      { id: 'grief-and-life', component: null },
+      { id: 'fertility-care-plan', component: null },
     ],
   },
   {
@@ -137,7 +137,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'reach-out', component: <ReachOutDraft /> },
       { id: 'solve-one-problem', component: <SolveOneProblem /> },
       { id: 'three-good-things', component: <ThreeGoodThings /> },
-      { id: 'letter-someone-you-miss', component: <LetterToSomeoneYouMiss /> },
+      { id: 'letter-someone-you-miss', component: null },
       { id: 'adhd-day-setup', component: <AdhdDaySetup /> },
       { id: 'energy-and-masking', component: <EnergyAndMasking /> },
       { id: 'drinking-check', component: <DrinkingCheck /> },
@@ -360,9 +360,15 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'rejection',
-    toolIds: ['rejection-reframe', 'heartbreak-ease', 'message-ex-pause', 'ex-on-my-mind', 'letter-someone-you-miss', 'before-goodbye', 'grief-and-life', 'fertility-care-plan'],
+    toolIds: ['rejection-reframe', 'heartbreak-ease', 'message-ex-pause', 'ex-on-my-mind'],
   },
 ];
+
+/** Older exercises that belong under one of the written library's topics. */
+const JOINS_TOPIC: Record<string, string[]> = {
+  'grief-loss': ['letter-someone-you-miss', 'before-goodbye', 'grief-and-life'],
+  'fertility-baby-loss': ['fertility-care-plan'],
+};
 
 export function useNeedGroups(t: (key: string) => string): Section[] {
   const sections = useToolSections(t);
@@ -384,7 +390,7 @@ export function useNeedGroups(t: (key: string) => string): Section[] {
       label: read(group.label),
       subtitle: read(group.subtitle),
       info: read(group.info),
-      tools: group.exercises.map((e) => toolById.get(e.id)).filter((tool): tool is ToolDef => Boolean(tool)),
+      tools: [...group.exercises.map((e) => e.id), ...(JOINS_TOPIC[group.id] ?? [])].map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
     })),
   ];
 }

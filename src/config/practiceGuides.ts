@@ -20,6 +20,7 @@ const WORRY = 'CBT for worry';
 const ANGER = 'CBT for anger, and research showing that calming the body lowers anger';
 const COUPLES = 'Couples therapy, and research on how close relationships last';
 const PARENTING = 'Child-led play and calm limits, used in parenting programmes';
+const GRIEF = 'The dual process model of grief';
 const POSITIVE = 'Research on positive emotion. The effects are real but modest';
 
 const windDown: PracticeGuide = {
@@ -440,5 +441,38 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     stuck: 'If you cannot find one, look smaller. They ate something. You came when they called.',
     skip: 'If most days feel hopeless, do not only write. Tell your doctor, health visitor or therapist.',
     basis: POSITIVE,
+  },
+  'Grief Check-In': {
+    steps: [
+      'Stop for a moment, and ask yourself how grief is today: quiet, near, or very close.',
+      'Notice where you feel it, such as in your throat, your chest or your legs.',
+      'Ask what you need: to feel it for a while, or to have a rest from it. Then do one small thing for that.',
+    ],
+    why: 'Grief changes from day to day. If you notice what kind of day it is, you can ask less of yourself when it is a hard one.',
+    stuck: 'If you feel nothing, that is an answer too. Numb days are common, and they do not mean you have stopped caring.',
+    skip: 'If you are thinking about ending your life, or about being with them, do not sit with this alone. Use Get help now.',
+    basis: GRIEF,
+  },
+  'Light a Candle': {
+    steps: [
+      'Light a candle, or do another small thing that suits you, such as opening a window or putting out their cup.',
+      'Say their name. Tell them one thing about your day, or remember one thing about them.',
+      'When you are ready, blow out the candle, and go and do something ordinary.',
+    ],
+    why: 'Grief often has no place in the day. A small ritual gives it one, with a beginning and an end.',
+    stuck: 'If you feel silly, do it without words. Lighting it is enough.',
+    skip: 'Do not leave a candle burning when you go to bed or leave the room. If it hurts too much today, leave it.',
+    basis: 'Continuing bonds, from grief research',
+  },
+  'Oscillate Gently': {
+    steps: [
+      'Ask yourself where you have been this week: mostly with the grief, or mostly keeping busy.',
+      'If it was mostly grief, do something ordinary for a while that needs your hands or your head.',
+      'If you were mostly busy, take ten minutes for them: a photo, a song, or a talk with someone who knew them.',
+    ],
+    why: 'Most people move back and forth between grief and ordinary life. Both are part of it, and a break from one makes the other easier to bear.',
+    stuck: 'If you feel guilty about the ordinary part, remember that resting from grief is not forgetting.',
+    skip: 'In the first days, you do not have to balance anything. Eat, sleep and let people help you.',
+    basis: GRIEF,
   },
 };

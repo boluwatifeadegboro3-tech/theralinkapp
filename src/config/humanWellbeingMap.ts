@@ -323,22 +323,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Bereavement and continuing bonds",
-        "body": "Grief does not require a fixed sequence of stages. You may move between remembering the loss and attending to ordinary life, sometimes within the same hour. A continuing bond through a ritual, memory or value can be meaningful without preventing adjustment. Feeling okay for a while is not betrayal. The right way to remember someone depends on your relationship, culture and preferences."
+        "body": "Someone has died, and the post still comes, and people still ask what you want for lunch. You may be crying, or making lists, or feeling nothing at all. There is no right way to do this, and there is no order that you have to do it in. This read is about what grief can be like, and about how the person can still have a place in your life."
       },
       {
         "title": "Pet, friendship and relationship loss",
-        "body": "Some losses are minimised by others even though they affect daily life deeply. Losing a pet, friendship, relationship or hoped-for future can involve grief. You do not need to compare the loss with someone else’s before acknowledging it. Practical changes may be painful reminders. Give yourself room to explain what has changed to a person who can listen without ranking your experience."
+        "body": "Some losses come without a funeral. A dog, a best friend, a home, the child you hoped for, the person you were before you got ill. People may say “at least”, or say nothing. This read is for grief that other people do not always see, and it takes it seriously."
       },
       {
         "title": "Anticipatory grief and mixed feelings",
-        "body": "Grief can begin before a death or another expected loss. You may feel sadness, worry, irritation, exhaustion or relief, and those feelings do not measure how much you care. Consider support for the practical situation as well as emotional space. You do not have to spend every moment preparing yourself. Time away from the subject can be part of coping rather than avoidance."
+        "body": "You are losing someone, and they are still here. You sit beside the bed and think about the funeral, and then you hate yourself for it. You may be sad, bored, tender, angry, and longing for it to be over. This read is about grieving before the end, and about the feelings that nobody mentions."
       },
       {
         "title": "Waves, anniversaries and life after loss",
-        "body": "A date, song or ordinary place may bring grief back after a steadier period. That does not mean recovery has failed. Plan support around known difficult dates if that feels useful, while leaving room to change the plan. Moving forward need not mean forgetting. If grief substantially prevents you from functioning or you feel unable to stay safe, seek professional or urgent support."
+        "body": "You had a good week. Then you found their glasses in a coat pocket. Grief does not get smaller in a straight line, and a hard day after two years does not mean that you are back at the start. This read is about waves, about the days in the calendar that you dread, and about how life slowly grows around it."
       }
     ],
-    "support": "Bereavement support can help at any stage. There is no timetable you must meet; persistent severe disruption deserves an individual assessment.",
+    "support": "A bereavement service or a therapist can help at any time, whether it was last week or ten years ago. If you are thinking about ending your life, or about being with the person who died, get help now.",
     "references": [
       "Stroebe, M. & Schut, H. (1999). The dual process model of coping with bereavement. Death Studies, 23, 197–224."
     ]

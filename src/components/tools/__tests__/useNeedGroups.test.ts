@@ -23,7 +23,7 @@ describe('useNeedGroups keeps every tool from useToolSections, once each', () =>
 
   it('shows the written exercise library as its own topics', () => {
     const groups = renderHook(() => useNeedGroups(t)).result.current;
-    expect(groups.find((g) => g.id === 'grief-loss')?.tools.map((tool) => tool.id)).toContain('grief-wave-plan');
+    expect(groups.find((g) => g.id === 'grief-loss')?.tools.map((tool) => tool.id)).toEqual(expect.arrayContaining(['grief-wave-plan', 'before-goodbye', 'letter-someone-you-miss']));
     expect(groups.length).toBeGreaterThan(30);
   });
 });
