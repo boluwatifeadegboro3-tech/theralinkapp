@@ -239,22 +239,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Old roles and parental expectations",
-        "body": "Family contact can bring back a familiar role: the capable one, the quiet one or the person who keeps the peace. That role may once have protected you without fitting your adult needs now. Notice the expectation before deciding whether to accept it. You can value your family and still disagree with their hopes for your work, relationships or lifestyle."
+        "body": "You walk into your parents’ house as an adult, and within ten minutes you are the helpful one again, or the difficult one. Maybe there is also a life they had in mind for you, and you are living another one. This read is about seeing the old part you were given, and choosing what to do with it now."
       },
       {
         "title": "Emotional neglect and parentification",
-        "body": "Some children learn to manage adults’ emotions or responsibilities before they have support for their own. In adulthood, that can make asking for help feel unfamiliar. This possibility should be explored with care rather than assumed from being responsible. What you need now matters regardless of the label. You do not have to prove that childhood was bad enough before seeking support."
+        "body": "Perhaps nothing terrible happened. You had food and clean clothes. But nobody asked how you were, or you were the one who asked everybody else. It can be hard to explain what was missing. This read is about growing up too early or too much alone, and about what you can still have now."
       },
       {
         "title": "Conflict, siblings and difficult dynamics",
-        "body": "A disagreement may involve different memories, loyalties and power. Focus on the specific interaction and what you can control rather than diagnosing a relative. Decide which topics, visits or requests you can manage. When conflict is unsafe, a direct boundary conversation may not be the best first step. Confidential advice and a practical exit plan can be more appropriate."
+        "body": "Families can fight for years about a wedding, a will or a sentence from 1998. Underneath there is often something older, such as who was believed, who was helped, and who was left with the work. This read is about getting through family conflict without losing yourself in it."
       },
       {
         "title": "Distance, guilt and cultural obligations",
-        "body": "Family obligations can carry personal, cultural and financial meaning. A boundary does not need to deny those values. Consider a limit that reflects both care and capacity, such as a predictable call time or a contribution you can afford. Guilt may persist even when a limit is reasonable. You do not have to resolve every family member’s feelings before protecting your own wellbeing."
+        "body": "You love them and you need space from them, and both are true every day. Maybe you live far away, or send money, or have stopped answering. This read is for anyone trying to be a good daughter, son or relative without disappearing."
       }
     ],
-    "support": "A therapist can help explore family experiences without forcing confrontation or retelling. If there is abuse or risk, use confidential specialist support.",
+    "support": "A therapist can help you look at your family without making you confront anyone. If a relative frightens or hurts you, now or in the past, a specialist service can talk to you in confidence.",
     "references": [
       "Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
@@ -767,22 +767,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Parenting stress and guilt",
-        "body": "Caring for a child can involve love, irritation and exhaustion at the same time. A hard moment does not determine your whole identity as a parent. Focus on what happened and what repair or support is needed. Apologising appropriately after a sharp response can model accountability. Children’s safety and needs matter, and so does the caregiver’s need for rest and help."
+        "body": "You promised yourself that you would never shout like that. Then it was ten to eight, nobody had shoes on, and you did. If you lie awake afterwards going over it, you are in very large company. This read is about why it happens, how to put it right, and how to make tomorrow a little easier."
       },
       {
         "title": "New-parent anxiety and emotional changes",
-        "body": "Sleep disruption, physical recovery and new responsibility can affect feelings after a birth or adoption. You do not need to pretend that the experience is only joyful. Speak to a qualified professional about persistent low mood, frightening thoughts or severe anxiety. Sudden confusion, hallucinations or unusual beliefs after childbirth require urgent medical care. Theralink is not a substitute for perinatal assessment."
+        "body": "Everyone says congratulations, and you are crying in the bathroom. Or you check the baby’s breathing for the ninth time tonight. The first year can be lovely and frightening in the same hour. This read helps you tell what is common, what needs help, and what needs help today."
       },
       {
         "title": "Caregiver exhaustion and shared responsibility",
-        "body": "Practical support needs specific agreements: who manages appointments, provides a break or handles meals? Invisible planning can be as demanding as visible tasks. Respite, community services and medical teams may offer options. Asking for help does not mean you are abandoning someone. If you cannot provide safe care, contact an appropriate service rather than trying to cope alone."
+        "body": "You know the names of all the pills. You sleep with one ear open. When someone asks how you are, you tell them how the other person is. This read is for people who look after someone who is ill, disabled or getting old, and who are getting tired themselves."
       },
       {
         "title": "Identity, relationships and family expectations",
-        "body": "Caregiving can crowd out other parts of life. A small period for your own interests may matter even when longer time is unavailable. Discuss realistic responsibilities and boundaries, taking cultural and financial circumstances into account. You can care deeply without accepting every family expectation. Relationship strain may need joint practical changes, not just a calmer individual response."
+        "body": "You used to be a person with opinions about films. Now you are someone who knows where the clean socks are. You can love your family and still wonder where you went. This read is about keeping a bit of yourself, and about sharing the work that nobody sees."
       }
     ],
-    "support": "Seek perinatal, caregiver or family support when needed. Immediate risk to a child or caregiver follows urgent human-support pathways.",
+    "support": "Tell a doctor, midwife, health visitor or carers’ service if it is getting too much. If you or someone you look after is in danger, call your local emergency number.",
     "references": [
       "NICE CG192. Antenatal and postnatal mental health.",
       "NICE NG150. Supporting adult carers."
