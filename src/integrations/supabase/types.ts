@@ -9579,6 +9579,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      notify_exercise_follow_ups: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       notify_safety_reviews: {
         Args: Record<PropertyKey, never>
         Returns: number
