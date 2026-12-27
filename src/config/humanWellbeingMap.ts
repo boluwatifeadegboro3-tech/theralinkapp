@@ -45,22 +45,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Replaying conversations and regret",
-        "body": "Rumination revisits the same event, often asking why you said something or what it means about you. Reflection is different: it identifies something useful and eventually stops. Try distinguishing what happened from what you are assuming. A short reply is an observable fact; being hated is an interpretation. If a repair is genuinely needed, choose a proportionate one. Replaying the scene for hours is not a more complete apology."
+        "body": "It is two in the morning, and you are back at the dinner table, saying it better this time. Nobody else remembers the sentence. You know it by heart. This read is about why the mind plays the same scene over and over, how to tell it apart from thinking something through, and how to get out of it."
       },
       {
         "title": "What-if thinking and catastrophising",
-        "body": "A possible outcome is not automatically the likely outcome. When your mind builds a worst-case story, consider what you know, what remains unknown and what you could do if the difficulty actually arose. The goal is not to replace every negative thought with optimism. It is to restore proportion and make room for more than one outcome. You can acknowledge a risk without mentally living through it all day."
+        "body": "They are ten minutes late. In your head you have already rung the hospitals. Your mind can get from a headache to a funeral in four steps. This read is about how what-ifs work, why arguing with them does not help much, and what you can do with a worry instead."
       },
       {
         "title": "Analysis paralysis and second-guessing",
-        "body": "Some choices cannot offer certainty before you make them. More research eventually stops changing the decision and starts delaying it. Separate reversible choices from those with significant consequences. For a reversible choice, define a reasonable amount of information, select an option and arrange a review later. Important legal, financial or medical decisions deserve appropriate advice. Choosing a stopping point is not careless when you have already gathered what you need."
+        "body": "You have forty tabs open, and it is about a washing machine. Or it is about your life, and you have been making lists for a year. When you finally choose, you wonder if the other one would have been better. This read is about why deciding can be so hard, and how you can get to “good enough, and done”."
       },
       {
         "title": "Intrusive thoughts and mental checking",
-        "body": "An unwanted thought is not a wish, prediction or confession. Repeatedly checking whether it reveals something about you can give it more attention. You do not have to debate the thought or prove your character each time it appears. If thoughts come with time-consuming rituals, repeated checking or avoidance, seek assessment for the pattern rather than diagnosing yourself. OCD treatment is specialised; reassurance loops and unplanned exposure tasks are not a substitute."
+        "body": "You are standing on the platform, and a thought says, “You could push someone.” You are horrified. What kind of person thinks that? Nearly every kind. This read is about thoughts that you do not want, why they stick to some people, and why checking makes them stronger."
       }
     ],
-    "support": "Talk to a therapist if loops take up hours, rituals expand or unwanted thoughts cause substantial distress. CBT, metacognitive approaches or specialist OCD treatment may be relevant after assessment.",
+    "support": "Talk to a doctor or therapist if thoughts go round for hours a day, keep you from sleeping, or make you check, wash or ask again and again. This can be treated well. If your thoughts turn to ending your life, get help now.",
     "references": [
       "Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond (3rd ed.). Guilford Press.",
       "NICE CG31. Obsessive-compulsive disorder and body dysmorphic disorder."
@@ -128,22 +128,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Fear of failure and proving yourself",
-        "body": "Perfectionism can make a task feel like a test of your worth. The cost is often avoidance, overworking or never feeling finished. Separate standards that help the task from rules that punish the person. A rough draft is not the same as a final submission; learning requires versions that are incomplete. You can care about quality without requiring every attempt to prove you are enough."
+        "body": "You get ninety-four out of a hundred, and you think about the six. You work late on something that nobody will read closely. When people praise you, you think that you have fooled them again. This read is about what happens when your worth depends on your results, and how you can keep caring without paying so much for it."
       },
       {
         "title": "Procrastination and unfinished-task guilt",
-        "body": "Avoidance often relieves discomfort briefly and increases pressure later. Before calling yourself lazy, ask whether the barrier is uncertainty, fear, fatigue, missing resources or a task that is too large. Choose a concrete starting action and a stopping point. An unfinished task is information about a plan, not a moral failure. Sometimes the useful response is renegotiating the task rather than pushing harder."
+        "body": "You have cleaned the oven, answered old messages and looked up how long tortoises live. The one thing you had to do is still there. This read is about why clever, hard-working people put things off, why being hard on yourself makes it worse, and how you can begin anyway."
       },
       {
         "title": "Feeling behind and unrealistic timelines",
-        "body": "The idea that life must be settled by a certain age often ignores money, health, family duties and opportunity. Comparison shows another person’s visible outcome, not the conditions that made it possible. Ask whether the goal is yours and whether its pace fits your present circumstances. You can want change without describing your current life as a failure. A different timeline is not evidence of less potential."
+        "body": "Somebody has bought a house. Somebody is having a second child. Somebody has been made a partner, and you have just worked out how to use the bins. This read is about the feeling of being late in your own life: whose timetable that is, and how you can find your own."
       },
       {
         "title": "Rest guilt and all-or-nothing effort",
-        "body": "Rest does not need to be earned through exhaustion. All-or-nothing rules can make a missed day become an abandoned plan. Define a smaller version for limited-capacity days and allow recovery days with no task at all. Useful consistency includes adjustment; it does not mean doing the same amount regardless of illness or stress. Missing a step is not a debt that must be repaid."
+        "body": "You sit down, and after four minutes you hear it: “Should you not be doing something?” Or you miss one run, and with it goes the whole plan. This read is about why rest can feel like stealing, and about the wide, useful land between everything and nothing."
       }
     ],
-    "support": "If rigid standards lead to compulsive overwork, panic, disordered eating or self-punishment, seek qualified support rather than a stricter routine.",
+    "support": "Talk to a therapist if your standards make you ill, if you cannot rest, or if you punish yourself with food, work or pain. Therapy for perfectionism works. If you feel that you do not deserve to live unless you succeed, get help now.",
     "references": [
       "Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond (3rd ed.). Guilford Press.",
       "Shafran, R., Cooper, Z. & Fairburn, C. G. (2002). Clinical perfectionism. Behaviour Research and Therapy, 40, 773–791."

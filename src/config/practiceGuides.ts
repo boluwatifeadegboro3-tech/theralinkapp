@@ -630,4 +630,81 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     skip: 'If you have chest pain, do not breathe it away. Get medical help.',
     basis: 'Self-compassion',
   },
+  'Skip the Replay': {
+    steps: [
+      'Write down one thing that went well, and one that you would do differently.',
+      'Say, “I have looked at it. That is enough.”',
+      'When it starts again, do something with your hands: wash up, fold, water the plants.',
+    ],
+    why: 'Going over a conversation feels like working on it. But after the first time you seldom find anything new. You only feel worse.',
+    stuck: 'If something really does need putting right, do that: one short message. Then it is finished.',
+    skip: 'If it was threatening or abusive, do not skip it. Tell someone about it.',
+    basis: 'CBT for rumination',
+  },
+  'Choose One Thing': {
+    steps: [
+      'Look for something small that you can decide right now: tea or water, which song, which chair.',
+      'Choose without weighing it up for long.',
+      'Say “I am choosing this” while you do it.',
+    ],
+    why: 'When a lot is decided over your head, small choices remind you that you still have a say.',
+    stuck: 'If you cannot choose, toss a coin. Notice if you hoped that it would land on the other side.',
+    skip: 'If somebody else decides what you eat, wear or spend, it is not practice that you need, but support. Use Get help now.',
+    basis: 'Trauma-informed care',
+  },
+  'Evidence Log': {
+    steps: [
+      'In the evening, write down one thing that you managed today.',
+      'Add how you did it: “I rang, although my voice was shaking.”',
+      'When doubt comes, read the last five.',
+    ],
+    why: 'Doubt has an excellent memory for everything that went wrong. This is the other half of the record.',
+    stuck: 'If nothing comes to mind, ask what would not have happened without you today.',
+    skip: 'If it turns into a list of achievements, write down something kind instead.',
+    basis: 'CBT for low self-esteem',
+  },
+  'Be Seen Being Ordinary': {
+    steps: [
+      'Choose something harmless, such as asking the way when you know it, or dropping your keys.',
+      'Do it without explaining or saying sorry.',
+      'Look at what people really do.',
+    ],
+    why: 'Most of us think that others notice our mistakes far more than they do. You only believe it once you have seen it.',
+    stuck: 'If it is too much, start where nobody knows you.',
+    skip: 'Nothing that puts anybody in danger, costs money or makes fun of others.',
+    basis: 'Behavioural experiments, from CBT',
+  },
+  'Celebrate a Small Win': {
+    steps: [
+      'Think of one thing that you got done today, however small.',
+      'Stay with it for three breaths before you go on to the next thing.',
+      'Tell someone about it, or tell yourself out loud.',
+    ],
+    why: 'If you are strict with yourself, you tick things off and rush on. The good part never arrives. Three breaths are enough for it to arrive.',
+    stuck: 'If you hear “That was nothing”, answer, “It was still me who did it.”',
+    skip: 'On a really bad day it is enough to have got through it. That is the win.',
+    basis: 'Behavioural activation',
+  },
+  'Never Miss Twice': {
+    steps: [
+      'You missed a day. Say “That was yesterday”, and leave it there.',
+      'Do the smallest version today: one minute, one page, one stretch.',
+      'Then stop, with a clear conscience.',
+    ],
+    why: 'One missed day hardly changes anything. What often ends a habit is the thought that it is all over now.',
+    stuck: 'If you keep missing it, the habit is too big, or the time of day is wrong. Change that, and not yourself.',
+    skip: 'If you are ill or worn out, rest. A habit can wait for a week.',
+    basis: 'Research on how habits form',
+  },
+  'What Is Mine to Do Today': {
+    steps: [
+      'Write down everything that is on your mind, just as it comes.',
+      'Circle what you can do something about today. Leave the rest.',
+      'Do one of the circled things. Write a day next to the others.',
+    ],
+    why: 'In your head everything seems equally urgent. On paper you can see how little of it is for today.',
+    stuck: 'If nothing can be circled, then today is for waiting. Do something that is good for you.',
+    skip: 'If the list frightens you, ask somebody to look at it with you.',
+    basis: 'Problem-solving therapy',
+  },
 };

@@ -27,7 +27,7 @@ import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
 import { ButterflyTap, ParkTheWorry, OneSmallWin } from './new-exercises/quickReliefExtra';
-import { RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PrepareForAppointment, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PrepareForAppointment, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
 import { TestAWorry, SolveOneProblem, ThreeGoodThings, MoneyWorryPlan, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
@@ -80,7 +80,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'test-a-worry', component: <TestAWorry /> },
       { id: 'imposter-check', component: null },
       { id: 'comparison-check', component: null },
-      { id: 'ride-out-a-compulsion', component: <RideOutACompulsion /> },
+      { id: 'ride-out-a-compulsion', component: null },
       { id: 'panic-record', component: <PanicRecord /> },
       { id: 'health-worry-check', component: <HealthWorryCheck /> },
       { id: 'after-social-event', component: <AfterSocialEvent /> },
@@ -324,7 +324,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
-      'test-a-worry', 'ride-out-a-compulsion', 'panic-record', 'health-worry-check', 'rejection-check', 'body-checking',
+      'test-a-worry', 'panic-record', 'health-worry-check', 'rejection-check', 'body-checking',
     ],
   },
   {
@@ -365,6 +365,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
 const JOINS_TOPIC: Record<string, string[]> = {
   'self-worth': ['belief-examination', 'kind-to-yourself', 'comparison-check', 'imposter-check'],
   'hard-memories': ['coming-back-to-now', 'carrying-what-happened'],
+  'intrusive-thoughts': ['ride-out-a-compulsion'],
   loneliness: ['reach-out', 'lonely-ease'],
   'grief-loss': ['letter-someone-you-miss', 'before-goodbye', 'grief-and-life'],
   'fertility-baby-loss': ['fertility-care-plan'],

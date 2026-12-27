@@ -298,7 +298,7 @@ export const GROUPS_D: ExerciseGroup[] = [
       {
         id: 'perfect-good-enough',
         title: 'What is good enough?',
-        summary: 'Decide in advance what "done" looks like, so you can stop.',
+        summary: 'Choose what deserves your best, and let one other thing be good enough.',
         time: '5 min',
         basis: 'CBT for perfectionism (Shafran, Egan, Wade)',
         howTo: [
