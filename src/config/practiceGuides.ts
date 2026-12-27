@@ -17,6 +17,7 @@ export interface PracticeGuide {
 const CBTI = 'CBT for insomnia, the first treatment sleep doctors recommend';
 const ACTIVATION = 'Behavioural activation, a treatment NICE recommends for depression';
 const WORRY = 'CBT for worry';
+const ANGER = 'CBT for anger, and research showing that calming the body lowers anger';
 const POSITIVE = 'Research on positive emotion. The effects are real but modest';
 
 const windDown: PracticeGuide = {
@@ -305,5 +306,49 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     stuck: 'If you can think of nothing, getting through the day is the thing.',
     skip: 'If evenings are when dark thoughts come, talk to someone instead. Get help now is always open.',
     basis: 'Self-compassion work',
+  },
+  'Cool Down Count': {
+    steps: [
+      'Put down what you are holding, and sit or lean against something.',
+      'Breathe in gently, then breathe out for longer than you breathed in. Count that as ten.',
+      'Count each breath out, down to one. Then ask yourself: do I still want to say it?',
+    ],
+    why: 'It is hard to stay furious in a body that is slowing down. Counting also keeps your mind off your next reply.',
+    stuck: 'If you lose count, start again from ten. If you are still boiling at one, do it again somewhere else, away from the person.',
+    skip: 'If watching your breath makes you feel worse, count the tiles or the cars instead. If you are in danger, get away first.',
+    basis: ANGER,
+  },
+  'Anger Thermometer': {
+    steps: [
+      'Ask yourself where you are: cool, warm, hot or boiling.',
+      'If you are warm, slow down and speak more quietly.',
+      'If you are hot or boiling, stop talking. Say when you will be back, and go somewhere calmer.',
+    ],
+    why: 'Most of us notice anger only when it is boiling. Warm is the point where you can still choose easily.',
+    stuck: 'If you go straight to boiling, check at quiet times too, such as before you go home. You may have been warm all day.',
+    skip: 'If you are being threatened or hurt, your anger is not the problem to solve. Get somewhere safe.',
+    basis: ANGER,
+  },
+  'Physical Release': {
+    steps: [
+      'Get away from what made you angry, and move gently: walk, climb some stairs, shake out your arms.',
+      'Look around you while you move. If the argument starts up again in your head, name five things you can see.',
+      'Slow down for the last minute. Then decide whether anything still needs to be said.',
+    ],
+    why: 'Anger gets your body ready to act. Easy movement gives it something to do while the anger goes down.',
+    stuck: 'Hitting a pillow or running hard feels good, but on average it does not lower anger. Go slower, or do something playful, such as kicking a ball about.',
+    skip: 'Do not drive to calm down. If moving hurts, breathe out slowly and loosen your hands and jaw instead.',
+    basis: ANGER,
+  },
+  'What Lies Underneath': {
+    steps: [
+      'Say what you are angry about, in one sentence.',
+      'Imagine the anger turned down. What else is there: hurt, fear, shame, tiredness?',
+      'Finish this sentence: “What I need is…”',
+    ],
+    why: 'Anger tells you that something matters. The feeling underneath often tells you what it is.',
+    stuck: 'You may find only anger, and that is a fair answer. Ask what was unfair, and what you would like to be different.',
+    skip: 'If you are still boiling, calm down first and come back to this later.',
+    basis: 'Emotion-focused therapy',
   },
 };

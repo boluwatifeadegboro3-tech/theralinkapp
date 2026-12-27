@@ -31,7 +31,7 @@ import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
 import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
-import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings, MoneyWorryPlan, ImposterCheck, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
+import { KindToYourself, TestAWorry, SolveOneProblem, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings, MoneyWorryPlan, ImposterCheck, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
 function componentFor(id: string, title: string, component: React.ReactNode): React.ReactNode {
@@ -109,7 +109,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'vagus-reset', component: <VagusNerveReset /> },
       { id: 'butterfly-tap', component: <ButterflyTap /> },
       { id: 'kind-to-yourself', component: <KindToYourself /> },
-      { id: 'under-the-anger', component: <UnderTheAnger /> },
+      { id: 'under-the-anger', component: null },
       { id: 'needs-you-missed', component: <NeedsYouMissed /> },
       { id: 'after-betrayal', component: <AfterBetrayal /> },
       { id: 'contact-decision', component: <ContactDecision /> },
