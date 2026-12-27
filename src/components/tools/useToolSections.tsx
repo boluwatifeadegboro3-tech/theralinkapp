@@ -24,11 +24,11 @@ import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
 import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplainer, AttachmentStylesGuide, WindowOfToleranceExplainer } from './psychoeducation';
 import { HabitTracker, MicroTaskGoals } from './behaviour-change';
 import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
-import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNerveReset, TaskDeescalator } from './new-exercises';
+import { LeavesOnAStream, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
-import { ButterflyTap, ParkTheWorry, OneSmallWin } from './new-exercises/quickReliefExtra';
+import { ButterflyTap, ParkTheWorry } from './new-exercises/quickReliefExtra';
 import { AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PrepareForAppointment, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
-import { TestAWorry, SolveOneProblem, ThreeGoodThings, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
+import { TestAWorry, SolveOneProblem, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
 function componentFor(id: string, title: string, component: React.ReactNode): React.ReactNode {
@@ -102,7 +102,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'urge-surfing', component: <UrgeSurfingTimer /> },
       { id: 'safe-place', component: <SafePlaceVisualization /> },
       { id: 'self-soothing', component: <SelfSoothingKit /> },
-      { id: 'opposite-action', component: <OppositeActionPlanner /> },
+      { id: 'opposite-action', component: null },
       { id: 'vagus-reset', component: <VagusNerveReset /> },
       { id: 'butterfly-tap', component: <ButterflyTap /> },
       { id: 'kind-to-yourself', component: null },
@@ -128,12 +128,12 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'trigger-tracker', component: <TriggerTracker /> },
       { id: 'energy-audit', component: null },
       { id: 'boundary-builder', component: <BoundaryBuilder /> },
-      { id: 'joy-menu', component: <JoyMenu /> },
+      { id: 'joy-menu', component: null },
       { id: 'sleep-wind-down', component: <SleepWindDown /> },
-      { id: 'one-small-win', component: <OneSmallWin /> },
+      { id: 'one-small-win', component: null },
       { id: 'reach-out', component: null },
       { id: 'solve-one-problem', component: <SolveOneProblem /> },
-      { id: 'three-good-things', component: <ThreeGoodThings /> },
+      { id: 'three-good-things', component: null },
       { id: 'letter-someone-you-miss', component: null },
       { id: 'adhd-day-setup', component: <AdhdDaySetup /> },
       { id: 'energy-and-masking', component: <EnergyAndMasking /> },
@@ -176,7 +176,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
     tools: [
       { id: 'habit-tracker', component: <HabitTracker /> },
       { id: 'micro-goals', component: <MicroTaskGoals /> },
-      { id: 'values-compass', component: <ValuesCompass /> },
+      { id: 'values-compass', component: null },
       { id: 'task-deescalator', component: <TaskDeescalator /> },
     ],
   },

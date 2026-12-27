@@ -156,22 +156,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Naming mixed and hard-to-describe feelings",
-        "body": "You can feel relief and sadness together, or anger with fear underneath it. Naming one emotion is a starting point, not a demand to simplify the whole experience. Notice sensations, thoughts and urges separately. A tight jaw may accompany frustration but does not prove its cause. Plain words such as unsettled, flat or not myself are valid when more precise labels do not fit."
+        "body": "“How are you?” “Fine.” “No, really.” And then you stand there and do not know. Something is there. It sits under your ribs, and it does not have a name. This read is about feelings that you cannot describe, or that contradict each other, and about why it is worth looking for the word."
       },
       {
         "title": "Strong feelings and urges",
-        "body": "An emotion can arrive with an urge to shout, withdraw, check or act quickly. The urge is not an instruction. If it is safe, create a little space before acting: put down the phone, step away from conflict or ask for a pause. Choose support that suits your body; forceful breathing and cold exposure are not necessary. Safety comes first when you feel at risk of hurting yourself or someone else."
+        "body": "You have typed the message. Your thumb is hanging over the button. Your heart is pounding, and you know that you will regret it, and you want to press it all the same. This read is about the minutes when a feeling is stronger than you are, and about what you can do in those minutes."
       },
       {
         "title": "Shame, guilt, envy and disappointment",
-        "body": "Difficult emotions are not evidence of being a bad person. Guilt may point toward a repair, while shame often turns an event into a label about the whole self. Envy can indicate a longing without requiring resentment toward someone else. Describe the facts and consider a proportionate response. Feeling disappointed does not mean you must immediately change the feeling or justify it."
+        "body": "There are feelings that you can talk about at a party, and there are these. Nobody says, “I am so envious at the moment.” This read is about the four that people like to keep quiet about, what they are trying to tell you, and how you can listen without believing everything."
       },
       {
         "title": "Suppression, expression and repair",
-        "body": "Suppressing every feeling can make it harder to understand what you need, but expressing everything immediately can create harm. Aim for an honest, safe expression at a suitable time. Describe the feeling and request without accusing the other person of causing your entire inner state. If you reacted sharply, repair the specific action without using your emotion as an excuse or condemning yourself."
+        "body": "You smile and say, “It is fine.” You have been saying it since Thursday. On Saturday you explode over a teaspoon. This read is about holding feelings back, letting them out, and about what you can do when they came out in the wrong place."
       }
     ],
-    "support": "Frequent intense swings, unsafe urges or substantial relationship disruption deserve professional assessment. Skills can help, but this collection does not determine a diagnosis.",
+    "support": "Talk to a therapist if your feelings often run away with you, if you feel nothing at all for weeks, or if you hurt yourself to cope. Dialectical behaviour therapy was made for exactly this. If you want to hurt yourself or end your life, get help now.",
     "references": [
       "Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press."
     ]
@@ -489,22 +489,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Low drive and low energy",
-        "body": "Motivation and energy are related but not identical. Wanting to do something while lacking the capacity to begin is different from not valuing it. Check whether rest, food, support or a health assessment is needed before adding a stricter routine. One manageable action may help, but recovery is sometimes the more appropriate first step."
+        "body": "You are sitting on the edge of the bed with one sock in your hand. You have been sitting there for eleven minutes. You are not thinking about anything. This read is about days without any drive: where it goes, why “Pull yourself together” does not work, and how you can get a little of it back."
       },
       {
         "title": "Starting and reducing barriers",
-        "body": "Define the smallest concrete action rather than the entire outcome. Set out materials, ask one question or do the first two minutes. Decide in advance that stopping is allowed. The purpose is to make the entry point accessible, not to trick yourself into completing a large task. If the barrier remains, change the plan rather than condemning yourself."
+        "body": "The trainers are in the hall. You step over them every day. You know that it would be good for you, and you even want to. And yet. This read is about the metre between wanting and doing, and about why it is easier to move the shoes than yourself."
       },
       {
         "title": "Habits, inconsistency and avoidance",
-        "body": "Habits develop through repeated cues and manageable actions, with considerable variation between people. Missing a day does not erase earlier learning. Notice whether the cue is reliable and whether the action fits your circumstances. Avoidance can also be a response to fear, pain or sensory strain. Understanding the function helps you choose support that fits instead of calling every difficulty laziness."
+        "body": "Day one: euphoria. Day four: a photo of the salad. Day nine: “Tomorrow, then.” Day thirty: you find the app and delete it. This read is about why good intentions run dry, how habits really come about, and how you can go on after a gap instead of starting from nought."
       },
       {
         "title": "Direction, setbacks and starting again",
-        "body": "Feeling stuck may mean the old goal no longer fits. Consider what matters now and what can be explored without a large commitment. After a setback, review what made the plan difficult and make an adjustment. Do not increase punishment to compensate for missing a step. Momentum can be small and uneven while still reflecting a meaningful choice."
+        "body": "You were on your way. Then came the letter, the diagnosis, the separation, or just a no. Now you are standing there with a map of a city that does not exist any more. This read is about how it goes on after a setback, and about how you find a direction when you cannot see a goal."
       }
     ],
-    "support": "Persistent loss of motivation with low mood, fatigue or impaired functioning deserves professional assessment. Habit support does not diagnose or treat those causes.",
+    "support": "Talk to a doctor if you have had no drive for more than two weeks, or if nothing gives you pleasure any more. It can be depression, burnout or something physical, and all of these can be treated. If you see no point in living, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "Lally, P. et al. (2010). How are habits formed? European Journal of Social Psychology, 40, 998–1009."

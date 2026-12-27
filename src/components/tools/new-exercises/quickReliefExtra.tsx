@@ -49,27 +49,3 @@ export function ParkTheWorry() {
   );
 }
 
-/** One small win: shrink a stuck day to a single five-minute task. */
-export function OneSmallWin() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'one_small_win',
-        title: 'One small win',
-        summary: 'When everything feels like too much, pick one task you can finish in about five minutes.',
-        howTo: [
-          'List what is weighing on you, without sorting it.',
-          'Pick the one that would take about five minutes.',
-          'Do only that, then stop if you want to.',
-          'Notice that you finished something, however small.',
-        ],
-        fields: [
-          { id: 'list', label: 'What is on your mind to do?', hint: 'A quick list is fine.' },
-          { id: 'pick', label: 'Which one could you finish in about five minutes?' },
-          { id: 'after', label: 'Once it is done, how do you feel?', options: ['A bit lighter', 'About the same', 'Ready for one more', 'I did not get to it, and that is okay'] },
-        ],
-      }}
-    />
-  );
-}
-

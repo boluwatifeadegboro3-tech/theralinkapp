@@ -61,32 +61,6 @@ export function SolveOneProblem() {
   );
 }
 
-/** Three good things (positive psychology): notice what went right today. */
-export function ThreeGoodThings() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'three_good_things',
-        title: 'Three good things',
-        summary: 'At the end of the day, write down three things that went well and why.',
-        howTo: [
-          'Think back over today.',
-          'Write three things that went well, big or small.',
-          'For one of them, note what you did to help it happen.',
-          'Try it for a week and look back.',
-        ],
-        fields: [
-          { id: 'one', label: 'One thing that went well today' },
-          { id: 'two', label: 'A second good thing' },
-          { id: 'three', label: 'A third good thing', hint: 'Small counts: a good cup of tea, a kind message.' },
-          { id: 'why', label: 'Pick one. What did you do to help it happen?' },
-        ],
-        saveLabel: 'Save today\'s good things',
-      }}
-    />
-  );
-}
-
 /** A hard conversation at work: plan what to say, what to ask for and how to stay steady (assertiveness, DEAR MAN). */
 export function WorkConversation() {
   return (
