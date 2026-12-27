@@ -27,7 +27,7 @@ import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { LeavesOnAStream, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
 import { ButterflyTap, ParkTheWorry } from './new-exercises/quickReliefExtra';
-import { AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, LookingBack, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
 import { TestAWorry, SolveOneProblem, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
@@ -135,16 +135,16 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'solve-one-problem', component: <SolveOneProblem /> },
       { id: 'three-good-things', component: null },
       { id: 'letter-someone-you-miss', component: null },
-      { id: 'adhd-day-setup', component: <AdhdDaySetup /> },
-      { id: 'energy-and-masking', component: <EnergyAndMasking /> },
-      { id: 'drinking-check', component: <DrinkingCheck /> },
-      { id: 'relapse-plan', component: <RelapsePlan /> },
-      { id: 'gambling-barriers', component: <GamblingBarriers /> },
-      { id: 'screen-reset', component: <ScreenReset /> },
+      { id: 'adhd-day-setup', component: null },
+      { id: 'energy-and-masking', component: null },
+      { id: 'drinking-check', component: null },
+      { id: 'relapse-plan', component: null },
+      { id: 'gambling-barriers', component: null },
+      { id: 'screen-reset', component: null },
       { id: 'money-worry-plan', component: null },
       { id: 'work-conversation', component: <WorkConversation /> },
       { id: 'sleep-diary', component: <SleepDiary /> },
-      { id: 'loved-one-uses', component: <LovedOneUses /> },
+      { id: 'loved-one-uses', component: null },
       { id: 'coming-out-plan', component: <ComingOutPlan /> },
       { id: 'between-cultures', component: <BetweenCultures /> },
       { id: 'after-racism', component: <AfterRacism /> },
@@ -157,8 +157,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'after-job-loss', component: null },
       { id: 'new-parent-check', component: null },
       { id: 'carer-load', component: null },
-      { id: 'sensory-profile', component: <SensoryProfile /> },
-      { id: 'adjustments-plan', component: <AdjustmentsPlan /> },
+      { id: 'sensory-profile', component: null },
+      { id: 'adjustments-plan', component: null },
     ],
   },
   {
