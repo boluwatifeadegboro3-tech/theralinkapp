@@ -214,7 +214,7 @@ export function CrisisCopingPlan() {
           {PAGES.map((page, i) => (
             <li key={page.key} className="flex items-start gap-3 py-4 first:pt-0">
               <div className="min-w-0 flex-1">
-                <h3 className="text-[14.5px] text-muted-foreground">{words[page.key].title}</h3>
+                <h3 className="font-sans text-[14.5px] font-normal text-muted-foreground">{words[page.key].title}</h3>
                 <div className="mt-1 break-words text-[17px] leading-[1.45] text-foreground">
                   {page.kind === 'text' ? <p className="whitespace-pre-line">{plan[page.key]}</p>
                     : plan[page.key].map((item, n) => <p key={n}>{typeof item === 'string' ? item : <>{item.name}<CallLink phone={item.phone} /></>}</p>)}

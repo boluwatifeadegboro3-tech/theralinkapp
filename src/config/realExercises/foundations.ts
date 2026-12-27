@@ -247,9 +247,9 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     go: {
       title: 'What goes in the box',
       rows: [
-        { label: 'To touch and to smell', from: 'touch' },
+        { label: 'To touch', from: 'touch' },
+        { label: 'To smell', from: 'smell' },
         { label: 'To hear', from: 'hear' },
-        { label: 'To look at', from: 'see' },
         { label: 'It is kept', from: 'where' },
       ],
       askInDays: 7,
@@ -261,9 +261,8 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     found: {
       title: 'Your box',
       rows: [
-        { label: 'To touch', from: 'touch' },
-        { label: 'To smell', from: 'smell' },
         { label: 'To taste', from: 'taste' },
+        { label: 'To look at', from: 'see' },
         { label: 'The best thing in it', from: 'best' },
       ],
       next: {
@@ -377,7 +376,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
       rows: [
         { label: 'After a free day', from: 'empty' },
         { label: 'The people', from: 'cold' },
-        { label: 'What you do', from: 'use' },
+        { label: 'Is it of any use?', from: 'use' },
         { label: 'What weighs most', from: 'cause' },
       ],
       next: {
