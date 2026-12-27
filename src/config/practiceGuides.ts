@@ -971,4 +971,59 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     skip: 'Ask your doctor first after an operation or injury, with a heart problem, or if exercise makes you ill for days afterwards.',
     basis: 'NICE guideline on long-term pain',
   },
+  'Make It Harder': {
+    steps: [
+      'Pick one habit, and ask what the last step before it is.',
+      'Put something in the way there: log out, another room, a locked drawer.',
+      'Decide what is easy to reach instead.',
+    ],
+    why: 'An urge is often short. An obstacle of one minute is sometimes all it takes.',
+    stuck: 'If you keep going round the obstacle, ask somebody else to look after the key, the card or the password.',
+    skip: 'If you drink a lot every day or take tranquillisers, do not stop suddenly. Ask a doctor first.',
+    basis: 'Relapse prevention, and behaviour change research',
+  },
+  'Hungry, Angry, Lonely, Tired': {
+    steps: [
+      'When something pulls at you, stop at the door.',
+      'Ask, “Am I hungry, angry, lonely or tired?”',
+      'Look after that first: eat, say it, ring someone, lie down.',
+    ],
+    why: 'An urge often wears a mask. Behind “I need a drink” there is sometimes “I have not eaten since breakfast”.',
+    stuck: 'If it is all four, begin with eating. It is the quickest.',
+    skip: 'If you still cannot resist, that is not a failure. Tell somebody today.',
+    basis: 'Relapse prevention',
+  },
+  'Phone-Free First Ten Minutes': {
+    steps: [
+      'In the evening, charge your phone outside the bedroom.',
+      'In the morning, first open the curtains, drink something, and wash your face.',
+      'After ten minutes, decide yourself what you will look at.',
+    ],
+    why: 'Otherwise the first thing you hear in the morning is what other people want from you. For ten minutes it is your day.',
+    stuck: 'If you need the alarm, buy a cheap clock.',
+    skip: 'If somebody has to be able to reach you, leave the ringer on, and the screen face down.',
+    basis: 'Research on limiting phone use',
+  },
+  'Soft Gaze Reset': {
+    steps: [
+      'Look straight ahead at one point, without staring.',
+      'Without moving your eyes, notice what is at the edges, left and right.',
+      'Stay like that for a minute, and breathe out slowly.',
+    ],
+    why: 'Under stress we look as if through a tube. If you widen your view, a part of the tension often goes as well.',
+    stuck: 'If it makes you dizzy, look at something far away through the window instead.',
+    skip: 'Do not do this while you are driving.',
+    basis: 'Attention and grounding exercises',
+  },
+  'Humming Reset': {
+    steps: [
+      'Breathe in through your nose.',
+      'Hum as you breathe out, as deep as is comfortable, until the breath is finished.',
+      'Five times. Feel where it vibrates.',
+    ],
+    why: 'You cannot hum and hold your breath. It makes your breath out longer, all by itself.',
+    stuck: 'If you are embarrassed, do it under the shower or with the radio on.',
+    skip: 'If you get dizzy, breathe normally for a while.',
+    basis: 'Slow breathing exercises',
+  },
 };

@@ -655,22 +655,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Executive dysfunction and task paralysis",
-        "body": "Knowing what to do does not guarantee being able to begin, sequence or finish it. External structure may help: visible steps, a clear first action or a person working alongside you. These supports are accommodations, not evidence that you lack character. Difficulties can have several causes, and Theralink does not diagnose ADHD or another condition from a task pattern."
+        "body": "You are sitting on the sofa and you want to get up. You really want to. Inside you are shouting, “Now!” And you stay sitting. This read is about the invisible wall between you and quite ordinary things, and about doors in it that you may not have tried yet."
       },
       {
         "title": "Sensory overload and transitions",
-        "body": "Noise, light, touch or rapid changes can use substantial energy. Reducing input and allowing transition time may support you better than a demand to tolerate more. Ask what can be changed in the environment. You can stop a breathing or body-awareness exercise if it increases strain. Predictability, choice and sensory comfort are legitimate needs, not rewards for behaving calmly."
+        "body": "The fridge is humming, the jumper is scratching, somebody is eating a crisp. And then you are supposed to stop what you are doing and go somewhere else, straight away. This read is about too much for the senses, about the hard bit in between two things, and about what you can do before it overflows."
       },
       {
         "title": "Time, memory and organising",
-        "body": "A visible reminder, timer or consistent place for essentials may reduce the work of holding everything in mind. Choose tools that fit you rather than collecting a complicated system. Forgetting is not automatically a sign that you do not care. If difficulties persist across daily life, seek assessment and relevant support. Different brains may need different environments and strategies."
+        "body": "You were going to leave “in a minute”. That was forty minutes ago, and you were not doing anything during them, you could swear to it. This read is about time that slips away, about keys, dates and piles, and about aids that think along with you."
       },
       {
         "title": "Masking, burnout and self-understanding",
-        "body": "Hiding differences to fit social expectations can be costly for some people. Consider where you can safely reduce performance demands or ask for accommodations. You do not need to disclose an identity or diagnosis everywhere. Autistic burnout and ADHD-related distress require informed support; this collection provides non-diagnostic orientation, not a treatment plan or a way to confirm a condition."
+        "body": "Everybody says that you come across as so confident. Nobody sees you afterwards, sitting in the car, unable to turn the key. This read is about pretending to be like the others, about the kind of exhaustion that a weekend does not cure, and about getting to know yourself again."
       }
     ],
-    "support": "Seek a qualified assessment if you want to understand persistent difficulties. Neurodivergent-affirming support should respect autonomy and avoid forcing normalisation.",
+    "support": "Talk to a doctor if difficulties with attention, senses or energy have made your life hard for a long time. You do not need a diagnosis in order to use what helps. If you cannot do everyday things any more, or do not want to live, get help soon.",
     "references": [
       "NICE NG87. Attention deficit hyperactivity disorder.",
       "NICE CG142. Autism spectrum disorder in adults."
@@ -683,22 +683,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Habits as responses to a need",
-        "body": "A habit can provide stimulation, comfort, escape or social contact. Understanding what it offers makes a change more realistic than simply removing it. Notice the cue, action and immediate effect without shaming yourself. For ordinary digital habits, a small environment change may help. If the behaviour causes substantial harm or feels uncontrollable, seek specialist support rather than treating it as a routine-building problem."
+        "body": "You have decided to stop it at least two hundred times. It cannot be because of the deciding. This read is about habits that you do not like, about what they do for you all the same, and about why it is worth asking them before you fight them."
       },
       {
         "title": "Checking and reassurance loops",
-        "body": "Repeated checking can briefly ease uncertainty and strengthen the urge to check again. That pattern may occur in several conditions and cannot be diagnosed here. This collection does not prescribe unsupervised exposure or ask you to ignore real safety obligations. A clinician can help distinguish necessary checking from a distressing ritual and agree an evidence-based approach."
+        "body": "You have locked the door. You know it. You felt the click. And now you are at the bus stop, and you are no longer sure. This read is about checking and asking that never ends, about why it makes the doubt bigger, and about how you can get out of it."
       },
       {
         "title": "Substances, gambling and recovery",
-        "body": "Problematic use can affect health, relationships and finances. Professional and peer recovery support may address different needs. Stopping some substances suddenly can be medically dangerous; seek advice before withdrawal or major changes in use. Gambling distress may also require practical financial protections. Theralink does not provide a detox plan or promise that willpower alone will resolve dependence."
+        "body": "“I have got it under control.” You say this mostly to yourself, mostly at night. This read is about alcohol, drugs, tablets and gambling. It is without a raised finger, with a warning in the right place, and with what is known about how people get out of it."
       },
       {
         "title": "Shame, relapse and eating concerns",
-        "body": "A setback is important information about support, context and risk, not evidence that you are beyond help. Reconnect with a treatment or recovery plan and seek medical care where needed. Eating-related compulsions require specialist assessment, not weight goals or compensatory rules. Safety and honest support matter more than an unbroken record. Avoid hiding a problem because you fear losing a streak."
+        "body": "Forty-one days. And then this evening. This read is about the hours after a relapse, no matter whether it was alcohol, food, gambling, cutting or your ex. About what shame makes of it. And about how one evening stays one evening."
       }
     ],
-    "support": "Compulsions, addiction and eating concerns require appropriate specialist review. If withdrawal, overdose or physical illness is possible, seek urgent medical support.",
+    "support": "Talk to a doctor or an addiction service if you cannot stop although it harms you. If you drink a lot every day, or take tranquillisers or opioids, do not stop suddenly without medical advice. If you are thinking of ending your life, get help now.",
     "references": [
       "NICE CG115. Alcohol-use disorders.",
       "NICE CG31. Obsessive-compulsive disorder.",
@@ -712,22 +712,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Comparison and online validation",
-        "body": "A feed selects visible moments rather than showing the conditions of someone’s whole life. Notice what particular accounts do to your mood and consider muting them. Posting can be enjoyable without making reaction counts a measure of worth. The need for approval is human, but an algorithm cannot provide a stable account of who you are."
+        "body": "You posted it eleven minutes ago. Four likes. You look again. Still four, and one of them is your aunt. This read is about the small number under the picture, about lives that look better than yours, and about how you can get your own yardstick back."
       },
       {
         "title": "Doomscrolling and information overload",
-        "body": "Continued searching may feel like staying prepared while increasing helplessness. Choose a reliable source and an intentional stopping point when appropriate. Distinguish information you can use from repeated exposure to the same distress. You can care about an issue without consuming updates continuously. If practical action is possible, one considered step may be more useful than another hour of scrolling."
+        "body": "You only wanted to see if it is going to rain. Now it is midnight, and you know everything about a flood on another continent. This read is about bad news that you cannot stop reading, about a head that is too full, and about how you can be informed without going under."
       },
       {
         "title": "Cyberbullying, arguments and privacy",
-        "body": "Online mistreatment can have real effects. Save evidence when useful, use reporting or blocking options and seek support rather than proving yourself in an escalating argument. Do not share sensitive information to obtain reassurance from strangers. If threats involve immediate danger, contact appropriate local services. Emotional regulation tools can support you, but the responsibility for harassment belongs to the person causing it."
+        "body": "The phone buzzes, and your stomach drops. There are more of them than before. This read is about hatred, threats and mockery on the internet, about pictures that somebody has shared without asking you, and about what you can do today."
       },
       {
         "title": "Dating apps, notifications and disconnecting",
-        "body": "Apps can make every interaction feel immediately actionable. Decide which interruptions genuinely need attention and which can wait. Dating-app fatigue may call for a pause or a different approach, not a better profile performance. Digital boundaries should support sleep, relationships and attention while respecting practical duties. The aim is useful choice, not a perfect screen-time number."
+        "body": "You have matched with eleven people and are lying on the sofa alone. Your phone lights up, and it is a discount on shoes. This read is about swiping, about being ghosted, about a phone that wants something all the time, and about how you can be unreachable without vanishing."
       }
     ],
-    "support": "Seek support for harassment, threats or digital behaviour that substantially affects functioning. This collection does not provide legal or cybersecurity advice.",
+    "support": "Tell someone if things online are frightening you, keeping you awake or making you feel worthless. Threats, blackmail and pictures shared without your consent are for the police and for reporting services, and you have done nothing wrong. If you are thinking about ending your life, get help now.",
     "references": [
       "Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond (3rd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
