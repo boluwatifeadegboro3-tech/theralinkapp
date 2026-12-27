@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "Wiki tulivu. Angalia mambo yalipofikia.",
   "A full week of check-ins": "Wiki nzima ya kujisajili",
   "Seven days in a row — a real milestone. See how the week looked.": "Siku saba mfululizo: hayo ni mafanikio ya kweli. Tazama wiki ilivyokuwa.",
+  "How did it go?": "Ilikwendaje?",
+  "Tell us what happened, and see what to try next.": "Tuambie kilichotokea, na uone cha kujaribu baadaye.",
   "A moment for today": "Muda mfupi kwa ajili ya leo",
   "Morning Stabilization": "Utulivu wa Asubuhi",
   "Before today gets loud. take 60 seconds to stabilize.": "Kabla kelele za leo hazijaanza, chukua sekunde 60 kujituliza.",

@@ -62,6 +62,7 @@ export const STORED_WORDING: readonly string[] = [
   'Your focus is ready to review', '"{{focus}}" — see what changed.',
   'Your week in review', '1 check-in this week. See what they show.', '{{count}} check-ins this week. See what they show.', 'A quiet week. Take a look at where things stand.',
   'A full week of check-ins', 'Seven days in a row — a real milestone. See how the week looked.',
+  'How did it go?', 'Tell us what happened, and see what to try next.',
   'A moment for today',
   'Morning Stabilization', 'Before today gets loud. take 60 seconds to stabilize.',
   'Midday Reset', 'Quick reset before the afternoon takes over.',

@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "Sakin bir hafta. İşlerin ne durumda olduğuna bir göz at.",
   "A full week of check-ins": "Check-in’lerle dolu bir hafta",
   "Seven days in a row — a real milestone. See how the week looked.": "Üst üste yedi gün, gerçek bir dönüm noktası. Haftanın nasıl geçtiğine bak.",
+  "How did it go?": "Nasıl geçti?",
+  "Tell us what happened, and see what to try next.": "Bize ne olduğunu anlat ve sırada ne deneyebileceğini gör.",
   "A moment for today": "Bugün için bir an",
   "Morning Stabilization": "Sabah Dengesi",
   "Before today gets loud. take 60 seconds to stabilize.": "Günün gürültüsü başlamadan dengeni bulmak için 60 saniye ayır.",

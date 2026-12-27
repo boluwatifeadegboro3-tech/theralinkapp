@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "शान्त हप्ता रह्यो। अहिले अवस्था कस्तो छ, एकचोटि हेर्नुहोस्।",
   "A full week of check-ins": "पूरै हप्ता चेक-इन",
   "Seven days in a row — a real milestone. See how the week looked.": "लगातार सात दिन, यो साँच्चै ठूलो उपलब्धि हो। हप्ता कस्तो रह्यो, हेर्नुहोस्।",
+  "How did it go?": "कस्तो भयो?",
+  "Tell us what happened, and see what to try next.": "के भयो हामीलाई भन्नुहोस्, र अब के प्रयास गर्ने हेर्नुहोस्।",
   "A moment for today": "आजका लागि एक क्षण",
   "Morning Stabilization": "बिहानको स्थिरता",
   "Before today gets loud. take 60 seconds to stabilize.": "दिनको हल्लाखल्ला सुरु हुनुअघि, आफूलाई स्थिर बनाउन 60 सेकेन्ड लिनुहोस्।",
