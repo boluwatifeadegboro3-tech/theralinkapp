@@ -5,11 +5,24 @@ import { fireEvent, render, screen, waitFor } from '@/test/test-utils';
 const h = vi.hoisted(() => ({
   recs: [] as Record<string, unknown>[],
   toRate: null as { id: string; action_title: string } | null,
+  areas: { ids: ['burnt_out'] as string[], customEntries: [] as string[], context: { burnt_out: 'Covering two jobs since March.' } as Record<string, string> | null },
+  update: vi.fn(), invoke: vi.fn(async () => ({})),
   complete: vi.fn(), regenerate: vi.fn(), log: vi.fn(async () => 'c9'), answer: vi.fn(), notNow: vi.fn(), navigate: vi.fn(), checkedIn: true,
 }));
 vi.mock('react-router-dom', async (load) => ({ ...(await load<object>()), useNavigate: () => h.navigate }));
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
-vi.mock('@/hooks/useFocusAreas', () => ({ useFocusAreas: () => ({ ids: ['burnt_out'], customEntries: [], hasAny: true, loading: false, refresh: vi.fn() }) }));
+vi.mock('@/hooks/useFocusAreas', () => ({ useFocusAreas: () => ({ ...h.areas, hasAny: h.areas.ids.length + h.areas.customEntries.length > 0, loading: false, refresh: vi.fn() }) }));
+vi.mock('@/hooks/useLinkedTherapist', () => ({ useLinkedTherapist: () => ({ therapistClientId: null, hasTherapist: false, loading: false }) }));
+vi.mock('@/lib/invokeFn', () => ({ invokeFn: h.invoke }));
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    functions: { invoke: vi.fn(async () => ({})) },
+    from: () => ({
+      select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { focus_area_context: { __my_day: 'Up at six.', old_area: 'Earlier words.' } }, error: null }) }) }),
+      update: (values: unknown) => { h.update(values); return { eq: () => ({ select: async () => ({ data: [{ id: 'u1' }], error: null }) }) }; },
+    }),
+  },
+}));
 vi.mock('@/hooks/useFocusActionPlan', () => ({ useFocusActionPlan: () => ({ data: h.recs, loading: false, generating: false, complete: h.complete, regeneratePlan: h.regenerate }) }));
 vi.mock('@/hooks/useHasCheckedIn', () => ({ useHasCheckedIn: () => h.checkedIn }));
 vi.mock('@/hooks/useHelpedStepTitles', () => ({ useHelpedStepTitles: () => new Set() }));
@@ -24,6 +37,7 @@ describe('Today\'s focus on Home', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     h.toRate = null; h.checkedIn = true;
+    h.areas = { ids: ['burnt_out'], customEntries: [], context: { burnt_out: 'Covering two jobs since March.' } };
     h.recs = [rec('a', 'Message one person'), rec('b', 'Ten minutes outside'), rec('c', 'Write it down')];
   });
 
@@ -70,5 +84,51 @@ describe('Today\'s focus on Home', () => {
     fireEvent.click(screen.getByRole('button', { name: /Shape more steps/ }));
     expect(h.regenerate).toHaveBeenCalled();
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('asks what is happening with a tapped topic and builds the steps only from those words', async () => {
+    h.areas = { ids: [], customEntries: [], context: {} };
+    const { container } = render(<YourPathTodayCard />);
+    expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Work' }));
+    const box = await screen.findByRole('textbox', { name: "What's happening right now with this?" });
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.change(box, { target: { value: 'My manager moved the deadline to Friday.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    await waitFor(() => expect(h.invoke).toHaveBeenCalledWith('generate-focus-plan', expect.objectContaining({ force: true, life_experiences: ['work_stressing_me'] })));
+    expect(h.update).toHaveBeenCalledWith(expect.objectContaining({
+      life_experiences: ['work_stressing_me'],
+      focus_area_context: { __my_day: 'Up at six.', work_stressing_me: 'My manager moved the deadline to Friday.' },
+    }));
+  });
+
+  it('leaves a tapped topic unchosen when nothing is written about it', async () => {
+    h.areas = { ids: [], customEntries: [], context: {} };
+    render(<YourPathTodayCard />);
+    fireEvent.click(screen.getByRole('button', { name: 'Grief' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Back' }));
+    expect(await screen.findByRole('button', { name: 'Grief' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull();
+  });
+
+  it('asks before showing steps when areas were chosen with nothing written about them', async () => {
+    h.areas = { ids: ['burnt_out'], customEntries: [], context: {} };
+    render(<YourPathTodayCard />);
+    expect(screen.queryByRole('heading', { level: 4 })).toBeNull();
+    const box = screen.getByRole('textbox', { name: "What's happening right now with this?" });
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
+    fireEvent.change(box, { target: { value: 'No day off in three weeks.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    await waitFor(() => expect(h.update).toHaveBeenCalledWith(expect.objectContaining({
+      focus_area_context: { __my_day: 'Up at six.', old_area: 'Earlier words.', burnt_out: 'No day off in three weeks.' },
+    })));
+    expect(h.update.mock.calls[0][0]).not.toHaveProperty('life_experiences');
+  });
+
+  it('does not ask again while what was written is still being read', () => {
+    h.areas = { ids: ['burnt_out'], customEntries: [], context: null };
+    render(<YourPathTodayCard />);
+    expect(screen.getAllByRole('heading', { level: 4 })).toHaveLength(1);
   });
 });

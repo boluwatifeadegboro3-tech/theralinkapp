@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { BrandLoader } from '@/components/BrandLoader';
 import { orderFocusSteps, interleaveByArea, nextFocusStep } from '@/lib/focusStepOrder';
 import { invokeFn } from "@/lib/invokeFn";
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, ChevronRight, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Sunrise, Sun, CloudSun, Moon, Pencil, X, MessageCircle, UserRound, Compass, TrendingUp } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -28,6 +28,7 @@ import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 import { isRestingToday, setRestingToday, FOCUS_REST_EVENT } from '@/lib/focusRest';
 import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequence';
 import { duration, easeSnap } from '@/lib/motion';
+import { noticeWriting } from '@/lib/crisisWatch';
 import focusStones from '@/assets/focus-stones.webp';
 
 
@@ -41,7 +42,7 @@ import focusStones from '@/assets/focus-stones.webp';
  * their daily focus, and the dedicated /check-in page still exists for full check ins.
  */
 
-type Stage = 'life_context' | 'path';
+type Stage = 'life_context' | 'context' | 'path';
 
 interface Chip {
   key: string;
@@ -88,11 +89,89 @@ const MAX_FOCUS_AREAS = 25;
 // in the JSX condition) keeps this from tripping no-constant-binary-expression.
 const SHOW_INLINE_CARRYING_CHIPS = false;
 
+/** A line this short says nothing Today's focus could build a step from. */
+const MIN_CONTEXT = 3;
+const MAX_CONTEXT = 300;
+const hasContext = (text: string | undefined) => (text?.trim().length ?? 0) >= MIN_CONTEXT;
+/** At most this many areas are asked about in one go; the rest can be added under Focus areas. */
+const MAX_ASKED = 3;
+
+type CarryingItem = { id: string; label: string; custom: boolean };
+
+/** The chosen focus areas that still exist, each once, with the name shown for it. */
+function carryingItemsOf(t: (key: string) => string, ids: string[], customs: string[]): CarryingItem[] {
+  const items: CarryingItem[] = [];
+  for (const id of ids) {
+    const chip = CHIPS.find((c) => c.experienceId === id);
+    if (chip) items.push({ id, label: t(`todaysFocus.carrying.chips.${chip.key}`), custom: false });
+    else if (isKnownExperienceId(id)) items.push({ id, label: focusAreaLabel(t as never, id), custom: false });
+  }
+  for (const c of customs) if (c) items.push({ id: c, label: c, custom: true });
+  const seen = new Set<string>();
+  return items.filter((i) => (seen.has(i.label) ? false : (seen.add(i.label), true)));
+}
+
+/** Saves what was written about the areas and has today's steps written again from it. */
+async function saveContextAndRebuild(userId: string, language: string, change: {
+  ids: string[]; customs: string[]; written: Record<string, string>;
+  /** True when the areas themselves were chosen just now, so earlier notes on other areas go. */
+  replaceAreas: boolean;
+}) {
+  const { data: current, error: readError } = await supabase.from('profiles').select('focus_area_context').eq('id', userId).maybeSingle();
+  if (readError) throw readError;
+  const stored = (current as { focus_area_context?: unknown } | null)?.focus_area_context;
+  const before: Record<string, string> = {};
+  if (stored && typeof stored === 'object' && !Array.isArray(stored)) {
+    for (const [key, value] of Object.entries(stored)) {
+      if (typeof value === 'string' && value.trim() && (!change.replaceAreas || key === '__my_day')) before[key] = value;
+    }
+  }
+  const { data: updated, error } = await supabase
+    .from('profiles')
+    .update({
+      ...(change.replaceAreas ? {
+        life_experiences: change.ids as any,
+        custom_focus_areas: change.customs as any,
+        life_experiences_prompted_at: new Date().toISOString(),
+      } : {}),
+      focus_area_context: { ...before, ...change.written } as any,
+      focus_areas_updated_at: new Date().toISOString(),
+    } as any)
+    .eq('id', userId)
+    .select('id');
+  if (error) throw error;
+  if (!updated?.length) throw new Error('not saved');
+  noticeWriting(change.written);
+
+  // Mark today's cached plan stale so a returning person does not see the
+  // steps written before they said what is happening.
+  try {
+    localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
+  } catch { /* ignore */ }
+
+  // Write the steps again before the plan is shown, so it opens on steps
+  // shaped by these words.
+  await invokeFn('generate-focus-plan', {
+    force: true,
+    local_hour: new Date().getHours(),
+    custom_text: change.customs[0],
+    life_experiences: change.ids,
+    custom_focus_areas: change.customs,
+    language,
+  });
+  supabase.functions.invoke('update-intelligence-profile', { body: {} }).catch(() => {});
+}
+
 export function YourPathTodayCard() {
   const { t } = useTranslation('dashboard');
-  const { ids, customEntries, hasAny, loading: faLoading, refresh: refreshFA } = useFocusAreas();
+  const { ids, customEntries, context, hasAny, loading: faLoading, refresh: refreshFA } = useFocusAreas();
 
-  const baseStage: Stage = !hasAny ? 'life_context' : 'path';
+  // Today's focus is only written from what the person said is happening, so
+  // someone who chose areas without saying anything about them is asked first.
+  const toAsk = useMemo(() => carryingItemsOf(t, ids, customEntries).slice(0, MAX_ASKED), [t, ids, customEntries]);
+  const needsContext = hasAny && context !== null && toAsk.length > 0
+    && ![...ids, ...customEntries].some((key) => hasContext(context[key]));
+  const baseStage: Stage = !hasAny ? 'life_context' : needsContext ? 'context' : 'path';
   const [overrideStage, setOverrideStage] = useState<Stage | null>(null);
   const stage: Stage = overrideStage ?? baseStage;
 
@@ -127,6 +206,19 @@ export function YourPathTodayCard() {
             key="life_context"
             initialIds={ids}
             initialCustom={customEntries}
+            initialContext={context ?? {}}
+            onSaved={async () => {
+              await refreshFA();
+              setOverrideStage('path');
+            }}
+          />
+        )}
+        {stage === 'context' && (
+          <ContextStage
+            key="context"
+            areas={toAsk}
+            ids={ids}
+            customs={customEntries}
             onSaved={async () => {
               await refreshFA();
               setOverrideStage('path');
@@ -145,176 +237,287 @@ export function YourPathTodayCard() {
   );
 }
 
+/* ---------------------- "What is happening with it?" ---------------------- */
+
+/** One area and one required question about it. Slides in from the right. */
+function ContextAsk({ area, value, onChange, position, onBack, primary, secondary, busy, autoFocus }: {
+  area: string;
+  value: string;
+  onChange: (text: string) => void;
+  /** "2 of 3" when several areas are asked about. */
+  position?: string;
+  onBack?: () => void;
+  primary: { label: string; onClick: () => void };
+  secondary?: { label: string; onClick: () => void } | null;
+  busy: boolean;
+  autoFocus?: boolean;
+}) {
+  const say = useSay();
+  const { t } = useTranslation('dashboard');
+  const reduce = useReducedMotion();
+  const fieldId = useId();
+  const ready = hasContext(value);
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: reduce ? 0 : 32 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: reduce ? 0 : -32 }}
+      transition={{ duration: duration.base, ease: easeSnap }}
+    >
+      {(onBack || position) && (
+        <div className="-ml-2 -mt-2 mb-2 flex min-h-11 items-center justify-between gap-3">
+          {onBack ? (
+            <button type="button" onClick={onBack} disabled={busy} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[14.5px] font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />{say('Back')}
+            </button>
+          ) : <span />}
+          {position && <span className="text-[13.5px] tabular-nums text-muted-foreground">{position}</span>}
+        </div>
+      )}
+      <p className="eyebrow break-words" style={{ color: SAGE }}>{truncateLabel(area, 60)}</p>
+      <label htmlFor={fieldId} className="mt-1.5 block font-display text-[22px] font-light leading-tight text-foreground md:text-[26px]">
+        {t('focusAreasPage.contextPlaceholder', "What's happening right now with this?")}
+      </label>
+      <textarea
+        id={fieldId}
+        value={value}
+        // eslint-disable-next-line jsx-a11y/no-autofocus -- the person just tapped this topic; the box is the only thing to do next
+        autoFocus={autoFocus}
+        onChange={(e) => onChange(e.target.value.slice(0, MAX_CONTEXT))}
+        maxLength={MAX_CONTEXT}
+        rows={3}
+        required
+        aria-describedby={`${fieldId}-why`}
+        placeholder={t('todaysFocus.carrying.customPlaceholder')}
+        className="mt-4 block min-h-[104px] w-full rounded-2xl border border-border bg-background px-4 py-3 text-[16px] leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      />
+      <p id={`${fieldId}-why`} className="mt-2.5 text-[14.5px] leading-relaxed text-muted-foreground">
+        {say('Your steps for today are built from what you write here.')}
+      </p>
+      <button
+        type="button"
+        disabled={!ready || busy}
+        onClick={primary.onClick}
+        className="mt-5 inline-flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl bg-primary px-4 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <span>{busy ? t('todaysFocus.carrying.saving') : primary.label}</span>
+        {busy ? <BrandLoader className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+      </button>
+      {secondary && (
+        <button type="button" disabled={!ready || busy} onClick={secondary.onClick} className="mt-2 flex min-h-11 w-full items-center justify-center rounded-xl text-[14.5px] font-semibold text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 dark:text-foreground">
+          {secondary.label}
+        </button>
+      )}
+    </motion.div>
+  );
+}
+
 /* -------------------------- Stage A: Carrying -------------------------- */
 
 function CarryingStage({
   initialIds,
   initialCustom,
+  initialContext,
   onSaved,
 }: {
   initialIds: string[];
   initialCustom: string[];
+  initialContext: Record<string, string>;
   onSaved: () => Promise<void>;
 }) {
   const say = useSay();
   const { t, i18n } = useTranslation('dashboard');
   const { user } = useAuth();
-  const navigate = useNavigate();
-  const initiallySelected = useMemo(() => {
-    const set = new Set<string>();
-    for (const c of CHIPS) {
-      if (c.experienceId && initialIds.includes(c.experienceId)) set.add(c.key);
-    }
-    if (initialCustom.length > 0) set.add('other');
-    return set;
-  }, [initialIds, initialCustom]);
+  const reduce = useReducedMotion();
 
-  const [selected, setSelected] = useState<Set<string>>(initiallySelected);
-  const [customText, setCustomText] = useState(initialCustom[0] ?? '');
+  // What was written about each topic, by chip. A topic counts as chosen only
+  // once something is written about it.
+  const [written, setWritten] = useState<Record<string, string>>(() => {
+    const start: Record<string, string> = {};
+    for (const c of CHIPS) {
+      if (c.experienceId && initialIds.includes(c.experienceId) && hasContext(initialContext[c.experienceId])) start[c.key] = initialContext[c.experienceId];
+    }
+    const own = initialCustom[0];
+    if (own) start.other = hasContext(initialContext[own]) ? initialContext[own] : own;
+    return start;
+  });
+  /** The topic being written about; null shows the list of topics. */
+  const [editing, setEditing] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const toggle = (key: string) => {
-    setSelected((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
+  const chosen = CHIPS.filter((c) => hasContext(written[c.key]));
+  const canContinue = chosen.length > 0;
+
+  const closeTopic = () => {
+    // Nothing written means the topic was not chosen after all.
+    setWritten((prev) => {
+      if (!editing || hasContext(prev[editing])) return prev;
+      const next = { ...prev };
+      delete next[editing];
       return next;
     });
+    setEditing(null);
   };
-
-  const canContinue = selected.size > 0 && !(selected.has('other') && customText.trim().length === 0);
 
   const handleContinue = async () => {
     if (!user || !canContinue || saving) return;
     setSaving(true);
     try {
       // Replace, don't merge. the user's current pick IS the truth.
-      const experienceIds = CHIPS
-        .filter((c) => selected.has(c.key) && c.experienceId)
-        .map((c) => c.experienceId!);
-      const customs = selected.has('other') && customText.trim()
-        ? [customText.trim().slice(0, 80)]
-        : [];
-      const eventDetail = {
-        customText: customs[0],
-        lifeExperienceIds: experienceIds,
-        customEntries: customs,
-      };
+      const experienceIds = chosen.filter((c) => c.experienceId).map((c) => c.experienceId!);
+      const own = hasContext(written.other) ? written.other.trim() : '';
+      const customs = own ? [own.slice(0, 80)] : [];
+      const context: Record<string, string> = {};
+      for (const c of chosen) if (c.experienceId) context[c.experienceId] = written[c.key].trim().slice(0, MAX_CONTEXT);
+      if (own) context[customs[0]] = own.slice(0, MAX_CONTEXT);
 
-      const { error } = await supabase
-        .from('profiles')
-        .update({
-          life_experiences: experienceIds as any,
-          custom_focus_areas: customs as any,
-          life_experiences_prompted_at: new Date().toISOString(),
-          focus_areas_updated_at: new Date().toISOString(),
-        } as any)
-        .eq('id', user.id);
-      if (error) throw error;
-
-      // Mark today's cached plan stale so useFocusActionPlan's own load()
-      // path (e.g. a returning user with an existing cache hit) re-fetches
-      // instead of showing yesterday's plan — same key QuickCheckInCard sets
-      // after a check-in.
+      await saveContextAndRebuild(user.id, i18n.language, { ids: experienceIds, customs, written: context, replaceAreas: true });
       try {
-        localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
-      } catch { /* ignore */ }
-
-      // Regenerate before switching stages so the path opens with actions
-      // shaped around the new carrying tags, not yesterday's cached plan.
-      await invokeFn('generate-focus-plan', {
-          force: true,
-          local_hour: new Date().getHours(),
-          custom_text: customs[0],
-          life_experiences: experienceIds,
-          custom_focus_areas: customs,
-          language: i18n.language,
-      });
-      // Refresh the shared intelligence profile so downstream surfaces see
-      // the updated carrying snapshot immediately.
-      supabase.functions
-        .invoke('update-intelligence-profile', { body: {} })
-        .catch(() => {});
-      try {
-        window.dispatchEvent(new CustomEvent('theralink:life-context-saved', { detail: eventDetail }));
+        window.dispatchEvent(new CustomEvent('theralink:life-context-saved', {
+          detail: { customText: customs[0], lifeExperienceIds: experienceIds, customEntries: customs },
+        }));
       } catch {}
-
 
       await onSaved();
     } catch (e: any) {
       toast({
         variant: 'destructive',
         title: t('todaysFocus.carrying.saveErrorTitle'),
-        description: e?.message ?? t('todaysFocus.carrying.pleaseTryAgain'),
+        description: t('todaysFocus.carrying.pleaseTryAgain'),
       });
     } finally {
       setSaving(false);
     }
   };
 
+  const topic = CHIPS.find((c) => c.key === editing);
 
   return (
-    <div>
-      <div className="flex items-center gap-3 mb-3">
-        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-          <TheralinkLogo size="sm" />
-        </div>
-        <div className="min-w-0">
-          <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('todaysFocus.carrying.eyebrow')}</p>
-          <h3 className="font-display font-light text-lg text-foreground leading-tight">
-            <Trans i18nKey="todaysFocus.carrying.heading" t={t}>
-              What are you <em className="text-gold-ink not-italic italic">carrying?</em>
-            </Trans>
-          </h3>
-        </div>
-      </div>
-
-      <p className="text-sm text-foreground/85 leading-snug mb-4">
-        {t('todaysFocus.carrying.subtitle')}
-      </p>
-
-      <div className="flex flex-wrap gap-2 mb-3">
-        {CHIPS.map((chip) => {
-          const active = selected.has(chip.key);
-          return (
-            <button
-              key={chip.key}
-              type="button"
-              onClick={() => (chip.custom ? navigate('/profile/focus-areas?returnTo=/dashboard') : toggle(chip.key))}
-              className={`px-3.5 py-2 rounded-full text-sm transition-all border ${
-                active
-                  ? 'bg-primary text-primary-foreground border-primary shadow-sm'
-                  : 'bg-background/70 text-foreground/80 border-border/60 hover:border-primary/40'
-              }`}
-            >
-              {active && <Check className="h-3.5 w-3.5 inline -mt-0.5 mr-1" />}
-              {t(`todaysFocus.carrying.chips.${chip.key}`)}
-            </button>
-          );
-        })}
-      </div>
-
-      {selected.has('other') && (
-        <input
-          type="text"
-          value={customText}
-          onChange={(e) => setCustomText(e.target.value.slice(0, 80))}
-          placeholder={t('todaysFocus.carrying.customPlaceholder')}
-          className="w-full rounded-lg border border-border/60 bg-background/80 px-3 py-2 text-sm mb-3 focus:outline-none focus:border-primary"
-          maxLength={80}
+    <AnimatePresence mode="wait" initial={false}>
+      {topic ? (
+        <ContextAsk
+          key={topic.key}
+          area={t(`todaysFocus.carrying.chips.${topic.key}`)}
+          value={written[topic.key] ?? ''}
+          onChange={(text) => setWritten((prev) => ({ ...prev, [topic.key]: text }))}
+          onBack={closeTopic}
+          primary={{ label: t('todaysFocus.carrying.continue'), onClick: () => void handleContinue() }}
+          secondary={{ label: say('Add another'), onClick: closeTopic }}
+          busy={saving}
+          autoFocus
         />
-      )}
+      ) : (
+        <motion.div
+          key="topics"
+          initial={{ opacity: 0, x: reduce ? 0 : -32 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: reduce ? 0 : -32 }}
+          transition={{ duration: duration.base, ease: easeSnap }}
+        >
+          <div className="mb-4 flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+              <TheralinkLogo size="sm" />
+            </div>
+            <div className="min-w-0">
+              <p className="eyebrow" style={{ color: SAGE }}>{t('todaysFocus.carrying.eyebrow')}</p>
+              <h3 className="font-display text-lg font-light leading-tight text-foreground">
+                <Trans i18nKey="todaysFocus.carrying.heading" t={t}>
+                  What are you <em className="text-gold-ink not-italic italic">carrying?</em>
+                </Trans>
+              </h3>
+            </div>
+          </div>
 
-      <button
-        type="button"
-        disabled={!canContinue || saving}
-        onClick={handleContinue}
-        className="w-full inline-flex items-center justify-between gap-3 rounded-xl bg-primary text-primary-foreground px-4 py-3 text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        <span>{saving ? t('todaysFocus.carrying.saving') : t('todaysFocus.carrying.continue')}</span>
-        {saving ? <BrandLoader className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
-      </button>
-    </div>
+          <p className="mb-5 text-[15px] leading-relaxed text-foreground/85">
+            {t('todaysFocus.carrying.subtitle')}
+          </p>
+
+          <div className="mb-5 flex flex-wrap gap-2.5">
+            {CHIPS.map((chip) => {
+              const active = hasContext(written[chip.key]);
+              return (
+                <button
+                  key={chip.key}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setEditing(chip.key)}
+                  className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[15px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                    active
+                      ? 'border-primary bg-primary text-primary-foreground shadow-sm'
+                      : 'border-border/60 bg-background/70 text-foreground/80 hover:border-primary/40'
+                  }`}
+                >
+                  {active && <Check className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />}
+                  {t(`todaysFocus.carrying.chips.${chip.key}`)}
+                </button>
+              );
+            })}
+          </div>
+
+          {canContinue && (
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => void handleContinue()}
+              className="inline-flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl bg-primary px-4 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <span>{saving ? t('todaysFocus.carrying.saving') : t('todaysFocus.carrying.continue')}</span>
+              {saving ? <BrandLoader className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            </button>
+          )}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/* ------------- Areas chosen earlier with nothing written yet ------------- */
+
+function ContextStage({ areas, ids, customs, onSaved }: {
+  areas: CarryingItem[];
+  ids: string[];
+  customs: string[];
+  onSaved: () => Promise<void>;
+}) {
+  const say = useSay();
+  const { t, i18n } = useTranslation('dashboard');
+  const { user } = useAuth();
+  const [index, setIndex] = useState(0);
+  const [written, setWritten] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
+  const area = areas[Math.min(index, areas.length - 1)];
+  const last = index >= areas.length - 1;
+
+  const finish = async () => {
+    if (!user || saving) return;
+    setSaving(true);
+    try {
+      const context: Record<string, string> = {};
+      for (const a of areas) if (hasContext(written[a.id])) context[a.id] = written[a.id].trim().slice(0, MAX_CONTEXT);
+      await saveContextAndRebuild(user.id, i18n.language, { ids, customs, written: context, replaceAreas: false });
+      await onSaved();
+    } catch {
+      toast({ variant: 'destructive', title: t('todaysFocus.carrying.saveErrorTitle'), description: t('todaysFocus.carrying.pleaseTryAgain') });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <ContextAsk
+        key={area.id}
+        area={area.label}
+        value={written[area.id] ?? ''}
+        onChange={(text) => setWritten((prev) => ({ ...prev, [area.id]: text }))}
+        position={areas.length > 1 ? say('{{number}} of {{total}}', { number: index + 1, total: areas.length }) : undefined}
+        onBack={index > 0 ? () => setIndex(index - 1) : undefined}
+        primary={last
+          ? { label: t('todaysFocus.carrying.continue'), onClick: () => void finish() }
+          : { label: say('Next'), onClick: () => setIndex(index + 1) }}
+        busy={saving}
+      />
+    </AnimatePresence>
   );
 }
 
@@ -389,17 +592,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
   // Only ids that still exist in the taxonomy are shown — legacy ids left on
   // old profiles were being counted too, which is what produced "+89 more".
-  const carryingItems = useMemo(() => {
-    const items: { id: string; label: string; custom: boolean }[] = [];
-    for (const id of carryingIds) {
-      const chip = CHIPS.find((c) => c.experienceId === id);
-      if (chip) items.push({ id, label: t(`todaysFocus.carrying.chips.${chip.key}`), custom: false });
-      else if (isKnownExperienceId(id)) items.push({ id, label: focusAreaLabel(t, id), custom: false });
-    }
-    for (const c of carryingCustom) if (c) items.push({ id: c, label: c, custom: true });
-    const seen = new Set<string>();
-    return items.filter((i) => (seen.has(i.label) ? false : (seen.add(i.label), true)));
-  }, [carryingIds, carryingCustom, t]);
+  const carryingItems = useMemo(() => carryingItemsOf(t, carryingIds, carryingCustom), [carryingIds, carryingCustom, t]);
   const carryingLabels = carryingItems.map((i) => i.label);
   const visibleCarryingItems = carryingItems.slice(0, 3);
   const { user } = useAuth();

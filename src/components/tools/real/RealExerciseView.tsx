@@ -17,6 +17,7 @@ import { keepsNothing, NEUTRAL_PAGE } from '@/lib/privateExercises';
 import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { chosenThings, dayFrom, followUpAt, liftedGroups, localDay, nextText, noPicks, pageAnswered, readEntry, type Picks } from '@/lib/realExercise';
 import { saveToolEntry, updateToolEntry } from '@/lib/toolEntry';
+import { markToolWorkSaved } from '@/lib/toolWorkSaved';
 import { useToolFrame } from '../toolFrame';
 import { AskField } from './AskFields';
 import { IntroPage } from './IntroPage';
@@ -142,6 +143,7 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
     if (!saved) return;
     const { data, error } = await supabase.from('user_tool_entries').update({ dismissed_at: new Date().toISOString() }).eq('id', saved.id).select('id');
     if (error || !data?.length) { notifyChangeFailed(); return; }
+    markToolWorkSaved();
     setAnswers({}); setState(noPicks()); setSaved(null); setUnsaved(false);
     setScreen({ at: 'intro' });
   };

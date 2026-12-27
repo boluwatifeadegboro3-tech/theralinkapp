@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toolEntryPreview, toolEntryRoute, toolRouteInfo } from '@/lib/toolRoutes';
-import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
+import { loadDismissals, recordDismissal } from '@/lib/dismissals';
+import { TOOL_WORK_SAVED, toolWorkVersion } from '@/lib/toolWorkSaved';
 import { resolveSuggestionRoute } from '@/lib/appRoutes';
 
 export interface SavedWorkItem {
@@ -67,6 +68,21 @@ const journalDraftKeys = (userId: string) => ({
 // browsing / blocked storage must not break the hook, only skip the
 // shortcut; load() below still always runs and quietly refreshes it.
 const savedWorkCache = new Map<string, SavedWorkItem[]>();
+/** The save count the kept lists were read at; a later save makes them out of date. */
+let cacheVersion = 0;
+const cacheIsCurrent = () => cacheVersion === toolWorkVersion();
+
+/**
+ * Whether a "done" or "removed" record hides this item. An exercise can be
+ * started again, so its record only hides work begun before it was made;
+ * otherwise one finished plan would hide every later plan from that exercise.
+ */
+export function hiddenByRecord(item: Pick<SavedWorkItem, 'kind' | 'createdAt'>, recordedAt: string | undefined): boolean {
+  if (recordedAt === undefined) return false;
+  if (item.kind === 'track' || item.kind === 'journal') return true;
+  const at = Date.parse(recordedAt);
+  return Number.isNaN(at) || Date.parse(item.createdAt) <= at;
+}
 function localCacheKey(userId: string, limit: number) {
   return `theralink_saved_work:${userId}:${limit}`;
 }
@@ -93,7 +109,7 @@ export function useSavedWork(limit = 50) {
   const { user } = useAuth();
   const { t } = useTranslation('dashboard');
   const cacheKey = user?.id ? `${user.id}:${limit}` : undefined;
-  const cached = cacheKey ? savedWorkCache.get(cacheKey) ?? (user ? readLocalCache(user.id, limit) : null) ?? undefined : undefined;
+  const cached = cacheKey && cacheIsCurrent() ? savedWorkCache.get(cacheKey) ?? (user ? readLocalCache(user.id, limit) : null) ?? undefined : undefined;
   const [items, setItems] = useState<SavedWorkItem[]>(cached ?? []);
   const [loading, setLoading] = useState(!cached);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -104,7 +120,8 @@ export function useSavedWork(limit = 50) {
       setLoading(false);
       return;
     }
-    const existing = savedWorkCache.get(`${user.id}:${limit}`) ?? readLocalCache(user.id, limit);
+    const readAtVersion = toolWorkVersion();
+    const existing = cacheIsCurrent() ? savedWorkCache.get(`${user.id}:${limit}`) ?? readLocalCache(user.id, limit) : null;
     if (!existing) setLoading(true);
 
     const merged: SavedWorkItem[] = [];
@@ -145,7 +162,7 @@ export function useSavedWork(limit = 50) {
         .eq('user_id', user.id)
         .eq('is_active', true),
       // Dismissal keys don't depend on anything built above.
-      loadDismissedKeys('saved_work'),
+      loadDismissals('saved_work'),
     ]);
 
     // Never remember a failed read as "nothing in progress".
@@ -276,13 +293,13 @@ export function useSavedWork(limit = 50) {
     // Anything already marked done or removed never comes back, even after a
     // refresh or on another device. Legacy keys stored the full deep link
     // (including the module id), so normalise those to the stable signature.
-    const resolved = new Set<string>();
-    for (const key of rawResolved) {
-      resolved.add(key);
+    const resolved = new Map<string, string>();
+    for (const [key, at] of rawResolved) {
+      resolved.set(key, at);
       const [kind, rest = ''] = key.split('|');
       if (kind === 'track') {
         const trackId = new URLSearchParams(rest.split('?')[1] ?? '').get('trackId');
-        if (trackId) resolved.add(`track|${trackId}`);
+        if (trackId) resolved.set(`track|${trackId}`, at);
       }
     }
 
@@ -291,7 +308,7 @@ export function useSavedWork(limit = 50) {
     const seen = new Set<string>();
     const deduped = merged.filter((item) => {
       const signature = savedWorkSignature(item);
-      if (resolved.has(signature)) return false;
+      if (hiddenByRecord(item, resolved.get(signature))) return false;
       if (seen.has(signature)) return false;
       seen.add(signature);
       return true;
@@ -299,6 +316,7 @@ export function useSavedWork(limit = 50) {
 
 
     const finalItems = deduped.slice(0, limit);
+    if (readAtVersion !== cacheVersion) { savedWorkCache.clear(); cacheVersion = readAtVersion; }
     savedWorkCache.set(`${user.id}:${limit}`, finalItems);
     writeLocalCache(user.id, limit, finalItems);
     setItems(finalItems);
@@ -310,6 +328,13 @@ export function useSavedWork(limit = 50) {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     load();
+  }, [load]);
+
+  // A plan or exercise saved while this list is open shows straight away.
+  useEffect(() => {
+    const onSaved = () => { void load(); };
+    window.addEventListener(TOOL_WORK_SAVED, onSaved);
+    return () => window.removeEventListener(TOOL_WORK_SAVED, onSaved);
   }, [load]);
 
   /** Mark an entry done or remove it from the list. The entry itself is kept. */

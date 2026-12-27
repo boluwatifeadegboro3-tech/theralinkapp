@@ -11,13 +11,15 @@ export interface FocusAreasState {
   ids: string[]; // flat v2 ids
   grouped: UserLifeExperience[];
   customEntries: string[];
+  /** What the person wrote about each area, by its id or its own words; null until read. */
+  context: Record<string, string> | null;
   updatedAt: string | null;
   loading: boolean;
   hasAny: boolean;
   refresh: () => Promise<void>;
 }
 
-type CachedFocusAreas = Pick<FocusAreasState, 'ids' | 'grouped' | 'customEntries' | 'updatedAt'>;
+type CachedFocusAreas = Pick<FocusAreasState, 'ids' | 'grouped' | 'customEntries' | 'updatedAt'> & { context?: Record<string, string> | null };
 const focusAreasCache = new Map<string, CachedFocusAreas>();
 
 // The in-memory Map above only survives in-app navigation — it's empty again
@@ -62,6 +64,7 @@ export function useFocusAreas(): FocusAreasState {
   const [ids, setIds] = useState<string[]>(cached?.ids ?? []);
   const [grouped, setGrouped] = useState<UserLifeExperience[]>(cached?.grouped ?? []);
   const [customEntries, setCustomEntries] = useState<string[]>(cached?.customEntries ?? []);
+  const [context, setContext] = useState<Record<string, string> | null>(cached?.context ?? null);
   const [updatedAt, setUpdatedAt] = useState<string | null>(cached?.updatedAt ?? null);
   const [loading, setLoading] = useState(!cached);
 
@@ -71,6 +74,7 @@ export function useFocusAreas(): FocusAreasState {
       setIds([]);
       setGrouped([]);
       setCustomEntries([]);
+      setContext(null);
       setLoading(false);
       return;
     }
@@ -79,7 +83,7 @@ export function useFocusAreas(): FocusAreasState {
     try {
       const { data, error } = await supabase
         .from('profiles')
-        .select('life_experiences, custom_focus_areas, focus_areas_updated_at, life_experiences_prompted_at, onboarding_goals')
+        .select('life_experiences, custom_focus_areas, focus_area_context, focus_areas_updated_at, life_experiences_prompted_at, onboarding_goals')
         .eq('id', user.id)
         .maybeSingle();
       // Keep what is known; never remember a failed read as "none chosen".
@@ -95,7 +99,13 @@ export function useFocusAreas(): FocusAreasState {
       if (flat.length === 0 && !promptedAt && customs.length === 0 && Array.isArray(data?.onboarding_goals)) {
         flat = flattenItemIds(data.onboarding_goals);
       }
+      const stored = (data as any)?.focus_area_context;
+      const written: Record<string, string> = {};
+      if (stored && typeof stored === 'object' && !Array.isArray(stored)) {
+        for (const [key, value] of Object.entries(stored)) if (typeof value === 'string' && value.trim()) written[key] = value;
+      }
       const next = {
+        context: written,
         ids: flat,
         grouped: normalised,
         customEntries: customs,
@@ -106,6 +116,7 @@ export function useFocusAreas(): FocusAreasState {
       setIds(next.ids);
       setGrouped(next.grouped);
       setCustomEntries(next.customEntries);
+      setContext(next.context);
       setUpdatedAt(next.updatedAt);
     } catch (e) {
       console.error('Failed to load focus areas:', e);
@@ -123,6 +134,7 @@ export function useFocusAreas(): FocusAreasState {
     ids,
     grouped,
     customEntries,
+    context,
     updatedAt,
     loading,
     hasAny: ids.length > 0 || customEntries.length > 0,

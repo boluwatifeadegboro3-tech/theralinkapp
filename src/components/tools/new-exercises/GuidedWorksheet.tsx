@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { notifySaved } from '@/lib/notifySaved';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { StuckIdeas } from '@/components/tools/StuckIdeas';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { cn } from '@/lib/utils';
 import { useSay } from '@/i18n/plain';
@@ -58,6 +59,8 @@ export function GuidedWorksheet({ config: english, published = false }: { config
   const value = answers[field.id] ?? '';
 
   const set = (v: string) => setAnswers((a) => ({ ...a, [field.id]: v }));
+  // A hint written as "For example: …" is this question's worked example.
+  const workedExample = /^For example:/i.test(english.fields[index].hint ?? '') ? field.hint?.split(/[:：]\s*/).slice(1).join(': ').trim() : undefined;
 
   const composedText = config.fields
     .map((f) => answers[f.id]?.trim())
@@ -120,6 +123,9 @@ export function GuidedWorksheet({ config: english, published = false }: { config
                 </div>
               )}
               <Textarea value={value} onChange={(e) => set(e.target.value.slice(0, 500))} rows={3} placeholder={say('Write a few words…')} />
+              {!field.options && (
+                <StuckIdeas answer={value} question={english.fields[index].label} about={`${english.title} ${english.fields[index].label}`} example={workedExample} onUse={set} />
+              )}
             </SoftTransition>
           </AnimatePresence>
 

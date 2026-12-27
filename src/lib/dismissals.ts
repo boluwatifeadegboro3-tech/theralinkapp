@@ -16,6 +16,16 @@ export async function loadDismissedKeys(surface: DismissalSurface): Promise<Set<
   return new Set(((data ?? []) as any[]).map((r) => String(r.item_key)));
 }
 
+/** Each attended-to key with the time it was last attended to. */
+export async function loadDismissals(surface: DismissalSurface): Promise<Map<string, string>> {
+  const { data, error } = await (supabase as any)
+    .from('dismissals')
+    .select('item_key, created_at, updated_at')
+    .eq('surface', surface);
+  if (error) return new Map();
+  return new Map(((data ?? []) as any[]).map((r) => [String(r.item_key), String(r.updated_at ?? r.created_at ?? '')]));
+}
+
 export async function recordDismissal(
   surface: DismissalSurface,
   itemKey: string,
@@ -27,7 +37,7 @@ export async function recordDismissal(
   await (supabase as any)
     .from('dismissals')
     .upsert(
-      { user_id: userId, surface, item_key: itemKey, resolution },
+      { user_id: userId, surface, item_key: itemKey, resolution, updated_at: new Date().toISOString() },
       { onConflict: 'user_id,surface,item_key' },
     );
 }
