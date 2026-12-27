@@ -267,22 +267,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Making and maintaining friendships",
-        "body": "Friendship often grows through repeated ordinary contact rather than instant deep disclosure. Shared activities provide a natural reason to meet again. Consider a small invitation with an easy way to decline. People have different capacities and rhythms; a quiet period is not automatically rejection. The goal is reciprocal connection, not collecting contacts or proving that everyone likes you."
+        "body": "As a child you asked someone, “Do you want to play?”, and that was that. Now everyone has a full calendar, and you do not know how people do it. This read is about how friendships really start when you are grown up, how long they take, and how you can keep them going when life is busy."
       },
       {
         "title": "Exclusion and feeling like an outsider",
-        "body": "Being left out hurts, and sometimes exclusion is real. Separate what you observed from what you are guessing, without dismissing mistreatment. You can ask for clarity or choose a different setting. Belonging should not require changing every part of yourself. If a group consistently demeans you, the useful response may be protection and another community rather than more self-improvement."
+        "body": "The conversation stops when you come in. Or you see a photo of an evening that nobody told you about. Being left out hurts in the body, almost like being hit. This read is about what to do with that hurt, how to find out what is really going on, and when to look for other people."
       },
       {
         "title": "One-sided friendships and boundaries",
-        "body": "Consider the pattern across time: who initiates, listens and makes room for the other person’s needs? A temporarily uneven friendship during illness or stress differs from a persistent expectation that you provide everything. Express a specific need and observe the response. You can reduce effort without announcing a dramatic ending. Boundaries help you decide how to participate, not force reciprocity."
+        "body": "You ring, you remember, you listen, you drive. If you stopped, you are not sure that you would ever hear from them again. This read is about friendships that lean to one side: how to tell a hard patch from a habit, how to say something about it, and how to give a little less without a big scene."
       },
       {
         "title": "Drifting apart and friendship loss",
-        "body": "A friendship can change without a clear argument or anyone being at fault. Grief may be difficult when others do not recognise the loss. You can value what the friendship was while accepting that its current shape is different. Reaching out once, marking the loss privately or investing in another connection are options, not instructions. There is no requirement to replace someone quickly."
+        "body": "There was no argument. The answers got slower, and one day you noticed that you had not told them your big news. Losing a friend can hurt as much as a break-up, but there is hardly a word for it. This read is about why friendships fade, and what you can do with what is left."
       }
     ],
-    "support": "If isolation or rejection is affecting your health, seek support from a trusted person, community service or therapist. Persistent bullying deserves protection, not self-blame.",
+    "support": "If being left out or losing a friend takes up most of your days, a therapist can help. If people bully you, tell someone who can step in. It is not your fault, and you do not have to sort it out alone.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "Hawkley, L. C. & Cacioppo, J. T. (2010). Loneliness matters. Annals of Behavioral Medicine, 40, 218–227."
@@ -545,22 +545,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Alone, lonely or emotionally unseen",
-        "body": "Being alone and feeling lonely are different experiences. You can enjoy solitude or feel lonely among many people. Ask what kind of connection is missing: company, understanding, shared identity or practical support. The answer may guide a more suitable step than simply increasing social activity. Wanting to be heard is a valid need even when other people are already around."
+        "body": "You can be alone all weekend and be perfectly content. You can also lie next to somebody and feel that nobody in the world knows you. Loneliness is not about how many people there are. It is about whether anyone reaches you. This read helps you find out what kind of closeness you are missing."
       },
       {
         "title": "Small contact and deeper friendships",
-        "body": "Regular low-pressure contact can create room for connection over time. A short message or shared activity may feel more manageable than a long personal disclosure. You can express a specific wish to talk without requiring the other person to solve everything. Observe reciprocity and safety. Friendship is not guaranteed by effort, and someone’s unavailability is not a verdict on your worth."
+        "body": "The woman in the bakery knows that you like the dark loaf. It is not friendship, but it is not nothing either. This read is about the small contacts that hold a day together, and about how an acquaintance can slowly become somebody you could ring at night."
       },
       {
         "title": "New places and missing home",
-        "body": "Moving can remove ordinary familiarity as well as close relationships. Keep a connection with home while building a few local anchors at your pace. A familiar shop, route or activity can make a place less anonymous. Cultural and language differences may affect belonging and deserve respectful support. Adjustment is not a competition to become independent as quickly as possible."
+        "body": "You have learned where the bread is and which bus to take. And then you hear your own language in the street, and you have to stop for a moment. Missing home does not mean that you made a mistake. This read is about living with two places, and about how a strange town can slowly start to know you."
       },
       {
         "title": "Social isolation and asking for companionship",
-        "body": "When isolation has lasted, reaching out can feel unusually risky. Consider a specific request to a trusted person or a moderated community. You do not need to disclose everything at once. If loneliness comes with thoughts of not wanting to live, seek human support promptly. An AI companion can offer conversation, but cannot replace real relationships or urgent safety care."
+        "body": "It is Sunday evening and you realise that you have not spoken since Friday. When you have been alone for a long time, people begin to feel like hard work, and it seems easier to stay in. This read is about how that happens, and about the way back, in steps that are small enough."
       }
     ],
-    "support": "Seek community and professional support if isolation persists or affects health. Use Get help if loneliness is connected to immediate safety concerns.",
+    "support": "If you have felt alone for a long time, tell your doctor or a therapist. It affects your health, and it is a good reason to ask for help. If you feel so alone that you think about ending your life, get help now. There is someone there at any hour.",
     "references": [
       "Hawkley, L. C. & Cacioppo, J. T. (2010). Loneliness matters. Annals of Behavioral Medicine, 40, 218–227."
     ]

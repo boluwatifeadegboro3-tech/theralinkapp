@@ -411,33 +411,6 @@ export function SensoryProfile() {
   );
 }
 
-/** Rejection sensitivity: check the facts before acting on the wave. */
-export function RejectionCheck() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'rejection_check',
-        title: 'Did they really reject me?',
-        summary: 'When criticism or rejection hits hard, slow down, check the facts, and decide what to do once the wave has eased.',
-        howTo: [
-          'Write what actually happened, just the facts.',
-          'Name what you felt and what you assumed.',
-          'Think of other explanations.',
-          'Decide what to do, after waiting a while.',
-        ],
-        fields: [
-          { id: 'facts', label: 'What actually happened?', hint: 'Just what was said or done. For example: she replied "ok" to my message.' },
-          { id: 'felt', label: 'What I felt', options: ['Shame', 'Hurt', 'Anger', 'Panic', 'Wanting to disappear', 'Wanting to quit'] },
-          { id: 'assumed', label: 'What I assumed it meant', hint: 'For example: she is annoyed with me.' },
-          { id: 'other', label: 'Other explanations', options: ['They were busy', 'They were tired or stressed', 'It was about the task, not me', 'They did not mean it that way', 'I cannot know yet'] },
-          { id: 'do', label: 'What I will do, once the wave has eased', options: ['Wait until tomorrow', 'Ask them gently', 'Let it go', 'Talk to someone I trust', 'Do something soothing first'] },
-        ],
-        saveLabel: 'Save',
-      }}
-    />
-  );
-}
-
 /** Neurodivergence at work or study: identify and ask for adjustments. */
 export function AdjustmentsPlan() {
   return (

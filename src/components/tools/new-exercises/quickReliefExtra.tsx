@@ -73,25 +73,3 @@ export function OneSmallWin() {
   );
 }
 
-/** Reach out: draft a short, low-pressure message to someone you trust. */
-export function ReachOutDraft() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'reach_out_draft',
-        title: 'Reach out',
-        summary: 'Draft a short, low-pressure message to someone, so getting back in touch feels easier.',
-        howTo: [
-          'Think of one person who feels safe to contact.',
-          'Pick how much you want to share. A simple hello is enough.',
-          'Write the message here, then copy it to send when you are ready.',
-        ],
-        fields: [
-          { id: 'who', label: 'Who would you like to reach out to?' },
-          { id: 'kind', label: 'What kind of message?', options: ['Just saying hello', 'Suggesting we meet up', 'Telling them I am finding things hard', 'Saying thank you'] },
-          { id: 'message', label: 'Write your message', hint: 'For example: "Hey, I was thinking of you. Fancy a catch-up this week?"' },
-        ],
-      }}
-    />
-  );
-}

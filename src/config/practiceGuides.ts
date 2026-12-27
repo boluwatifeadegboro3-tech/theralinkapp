@@ -21,6 +21,7 @@ const ANGER = 'CBT for anger, and research showing that calming the body lowers 
 const COUPLES = 'Couples therapy, and research on how close relationships last';
 const PARENTING = 'Child-led play and calm limits, used in parenting programmes';
 const GRIEF = 'The dual process model of grief';
+const TIES = 'Research on small daily contact';
 const POSITIVE = 'Research on positive emotion. The effects are real but modest';
 
 const windDown: PracticeGuide = {
@@ -507,5 +508,71 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     stuck: 'You do not have to feel confident. You only have to say the first sentence.',
     skip: 'If standing hurts, do it sitting or lying down. The slow breath out is the part that matters most.',
     basis: 'Attention and breathing, used in CBT for social nerves',
+  },
+  'One Kind Message': {
+    steps: [
+      'Think of someone who did something good for you, today or years ago.',
+      'Write what it was, in one or two lines. Be exact: “You waited with me at the hospital.”',
+      'Send it, and put your phone away. It does not need an answer.',
+    ],
+    why: 'We think that people will find a message like this odd. In studies, they were happier to get one than the sender had expected.',
+    stuck: 'If nobody comes to mind, think of whoever made your day a bit easier this week. A colleague or a neighbour is fine.',
+    skip: 'Do not send it to someone who hurt you, or in order to win someone back.',
+    basis: 'Research on getting in touch',
+  },
+  'One Small Hello': {
+    steps: [
+      'Choose a place where it is easy: the shop, the lift, the bus stop.',
+      'Look up, say hello, and add one small thing, about the weather, the dog or the queue.',
+      'Whatever comes back, you have done it.',
+    ],
+    why: 'It is not only close friends who do us good. On days when people talk to more acquaintances and strangers, they tend to feel that they belong.',
+    stuck: 'If your heart is pounding, start with a nod, or with the person at the till. They are used to it.',
+    skip: 'Leave it if the place or the person does not feel safe.',
+    basis: TIES,
+  },
+  'Send the First Message': {
+    steps: [
+      'Pick someone who has crossed your mind lately.',
+      'Write two lines: “I thought of you because…”, and one simple question.',
+      'Send it before you read it a third time.',
+    ],
+    why: 'Often both people are waiting for the other one to write. Somebody has to go first, and it is usually welcome.',
+    stuck: 'If it has been years, say so in half a sentence: “It has been far too long.” Then carry on.',
+    skip: 'If this person has asked you not to write, respect that, and choose someone else.',
+    basis: 'Research on getting in touch',
+  },
+  'Same Place, Same Time': {
+    steps: [
+      'Choose a place you can reach easily, such as a café, a class, a park or a place of worship.',
+      'Go at the same time every week. Sit or stand in about the same spot.',
+      'Go four times before you decide. By then, try to know one name.',
+    ],
+    why: 'We come to like people whom we see again and again. If you always go somewhere new, you are always a stranger.',
+    stuck: 'If the first time is awkward, that is normal. You only have to come back.',
+    skip: 'If getting out is hard because of illness or money, a weekly online group or phone call works in the same way.',
+    basis: 'Research on how friendships form',
+  },
+  'Be Good Company to Yourself': {
+    steps: [
+      'Choose something that you would offer a guest: a proper meal, a film, a walk to the nice place.',
+      'Prepare it as if someone were coming. Use the good plate. Leave your phone in the other room.',
+      'Afterwards, say what was good about it.',
+    ],
+    why: 'Being alone and being lonely are two different things. Time on your own feels better when you have chosen it, and planned something for it.',
+    stuck: 'If it gets sad and quiet, put on a voice: the radio, a podcast or an audiobook.',
+    skip: 'If you have been alone for days, you need people more than practice. Ring someone first.',
+    basis: 'Research on being alone by choice',
+  },
+  'Pass Something On': {
+    steps: [
+      'Think of something that you know or have too much of: a recipe, a plant cutting, a trick for the washing machine.',
+      'Ask one person if they would like it.',
+      'Give it to them, and let them thank you.',
+    ],
+    why: 'When you feel lonely, you may think that you have nothing to offer. Being useful to someone reminds you that you do.',
+    stuck: 'If you cannot think of anything, ask someone “Can I give you a hand with that?”',
+    skip: 'If you are always the one who gives, do the opposite today, and ask for something.',
+    basis: 'Research on helping others',
   },
 };

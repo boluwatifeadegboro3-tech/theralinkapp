@@ -37,6 +37,10 @@ describe('exercises people take into real life', () => {
     for (const id of [...Object.keys(REAL_EXERCISES), ...Object.keys(EXERCISE_INTROS)]) expect(toolIds.includes(`'${id}'`), id).toBe(true);
   });
 
+  it('save under a type the "How did it go?" reminder can turn back into the exercise', () => {
+    for (const e of list) expect(e.toolType.replace(/^lib_/, '').replace(/_/g, '-'), e.id).toBe(e.id);
+  });
+
   it('never tell anyone to spend less time in bed, and send poor sleep to a doctor', () => {
     const words = JSON.stringify([REAL_EXERCISES['sleep-wind-down'], FINDINGS, FACTOR_CHANGES]).toLowerCase();
     expect(words).not.toMatch(/sleep restriction|stay in bed for only|less time in bed/);
