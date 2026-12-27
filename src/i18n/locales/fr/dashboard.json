@@ -799,7 +799,7 @@
       "candidates": {
         "breathe_now": {
           "title": "Deux minutes de respiration lente",
-          "detail": "Votre corps retient de la tension. Une courte pause peut adoucir la prochaine heure.",
+          "detail": "Une courte pause peut adoucir la prochaine heure.",
           "cta": "Commencer à respirer"
         },
         "spiral_tool": {

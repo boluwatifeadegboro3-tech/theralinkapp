@@ -1132,7 +1132,7 @@
       "candidates": {
         "breathe_now": {
           "title": "To minutters langsom vejrtrækning",
-          "detail": "Din krop holder på spænding. En kort nulstilling kan blødgøre den næste time.",
+          "detail": "En kort nulstilling kan blødgøre den næste time.",
           "cta": "Start vejrtrækning"
         },
         "spiral_tool": {

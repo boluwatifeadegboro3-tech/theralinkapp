@@ -31,7 +31,7 @@ import {
   type CheckInAnalysis,
 } from './check-in-flow/constants';
 import {
-  analyzeCheckInText, distressSignal, getTimeBand, openingQuestionFor, unique,
+  analyzeCheckInText, distressSignal, getTimeBand, localTimezone, openingQuestionFor, unique,
 } from './check-in-flow/logic';
 import { Header } from './check-in-flow/components/shared';
 import { RatingSteps, ScaleButtons, type RatingItem } from '@/components/checkin/RatingSteps';
@@ -316,7 +316,7 @@ export default function CheckInFlow() {
 
     try {
       const { data, error } = await supabase.functions.invoke('converse-checkin', {
-        body: { turns: history, time_band: band, finish: opts?.finish === true, language: i18n.language },
+        body: { turns: history, time_band: band, finish: opts?.finish === true, language: i18n.language, timezone: localTimezone() },
       });
       const d = (data ?? {}) as any;
       if (error || d.source !== 'ai') throw new Error('unavailable');
@@ -325,7 +325,7 @@ export default function CheckInFlow() {
         setAiTags(unique(d.feeling_tags as string[]).slice(0, 8));
       }
       if (Array.isArray(d.themes) && d.themes.length) setAiThemes(d.themes);
-      if (Array.isArray(d.body_zones) && d.body_zones.length) setAiZones(d.body_zones);
+      if (Array.isArray(d.body_zones)) setAiZones(d.body_zones);
       if (Array.isArray(d.concerns)) setAiConcerns(d.concerns);
       if (typeof d.carrying_tag === 'string' && d.carrying_tag && carryingSource !== 'user') {
         setCarryingTag(d.carrying_tag);
@@ -644,6 +644,7 @@ export default function CheckInFlow() {
           feeling_state: distressed ? 'struggling' : 'okay',
           concerns: aiConcerns,
           local_hour: new Date().getHours(),
+          timezone: localTimezone(),
           language: i18n.language,
           // Guided tracks are weeks of work, so only offer them when a theme
           // keeps coming back across recent check-ins.
@@ -691,6 +692,7 @@ export default function CheckInFlow() {
           feeling_state: mode === 'alternatives' ? 'struggling' : (distressed ? 'struggling' : 'okay'),
           concerns: aiConcerns,
           local_hour: new Date().getHours(),
+          timezone: localTimezone(),
           track_eligible: trackEligibleRef.current,
           language: i18n.language,
 

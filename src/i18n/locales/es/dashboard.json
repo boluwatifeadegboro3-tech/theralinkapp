@@ -799,7 +799,7 @@
       "candidates": {
         "breathe_now": {
           "title": "Dos minutos de respiración lenta",
-          "detail": "Tu cuerpo está reteniendo tensión. Un breve reinicio puede suavizar la próxima hora.",
+          "detail": "Un breve reinicio puede suavizar la próxima hora.",
           "cta": "Empezar a respirar"
         },
         "spiral_tool": {

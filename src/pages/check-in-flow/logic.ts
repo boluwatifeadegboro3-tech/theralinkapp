@@ -63,7 +63,6 @@ export function analyzeCheckInText(text: string): CheckInAnalysis {
   if (has(['anxious', 'anxiety', 'panic', 'worried', 'worry', 'overthink', 'overthinking', 'spiral', 'nervous'])) {
     moodWords.push('anxious', 'restless');
     themes.push('worry', 'overthinking');
-    bodyZones.push('throat_chest', 'stomach');
     moodInt -= 1;
     stressInt += 4;
     tone = 'anxious';
@@ -71,7 +70,6 @@ export function analyzeCheckInText(text: string): CheckInAnalysis {
   if (has(['sad', 'low', 'depressed', 'empty', 'hopeless', 'cry', 'grief', 'loss', 'heavy'])) {
     moodWords.push('heavy', 'raw');
     themes.push('heaviness');
-    bodyZones.push('throat_chest');
     moodInt -= 3;
     stressInt += 1;
     tone = 'low';
@@ -79,7 +77,6 @@ export function analyzeCheckInText(text: string): CheckInAnalysis {
   if (has(['angry', 'mad', 'irritated', 'frustrated', 'rage', 'resentful'])) {
     moodWords.push('raw', 'restless');
     themes.push('frustration');
-    bodyZones.push('shoulders', 'hands');
     moodInt -= 2;
     stressInt += 3;
     tone = 'angry';
@@ -87,7 +84,6 @@ export function analyzeCheckInText(text: string): CheckInAnalysis {
   if (has(['tired', 'exhausted', 'burnt out', 'burned out', 'drained', 'no energy', 'fatigue'])) {
     moodWords.push('tired', 'heavy');
     themes.push('depletion');
-    bodyZones.push('shoulders', 'legs');
     moodInt -= 2;
     stressInt += 2;
     tone = 'tired';
@@ -99,12 +95,14 @@ export function analyzeCheckInText(text: string): CheckInAnalysis {
     stressInt -= 2;
     tone = 'positive';
   }
-  if (has(['head', 'mind', 'thoughts', 'thinking'])) bodyZones.push('head');
-  if (has(['chest', 'heart', 'tight', 'breath', 'breathing'])) bodyZones.push('throat_chest');
-  if (has(['stomach', 'gut', 'nauseous', 'sick', 'butterflies'])) bodyZones.push('stomach');
-  if (has(['shoulder', 'neck', 'upper back', 'back'])) bodyZones.push('shoulders');
-  if (has(['hands', 'fingers', 'shaky'])) bodyZones.push('hands');
-  if (has(['legs', 'feet', 'restless legs', 'walking'])) bodyZones.push('legs');
+  // Only parts of the body the person names. A feeling never adds one: this is
+  // saved with the check-in, and a therapist may read it.
+  if (/\b(headaches?|migraines?|my head)\b/.test(lower)) bodyZones.push('head');
+  if (/\b(chest|throat|heart (is |was )?(racing|pounding)|short of breath|can'?t breathe)\b/.test(lower)) bodyZones.push('throat_chest');
+  if (/\b(stomach|tummy|belly|nausea|nauseous|butterflies)\b/.test(lower)) bodyZones.push('stomach');
+  if (/\b(shoulders?|my neck|upper back|my back|back ?ache)\b/.test(lower)) bodyZones.push('shoulders');
+  if (/\b(my hands|hands (are|were|keep|kept)|fingers)\b/.test(lower)) bodyZones.push('hands');
+  if (/\b(my legs|restless legs|my feet)\b/.test(lower)) bodyZones.push('legs');
 
   const cleanedMoods = unique(moodWords).filter((m) => MOOD_WORDS.includes(m)).slice(0, 6);
   return {
@@ -115,6 +113,15 @@ export function analyzeCheckInText(text: string): CheckInAnalysis {
     themes: unique(themes).slice(0, 4),
     tone,
   };
+}
+
+/** Lets the check-in work out which day "tomorrow" was. */
+export function localTimezone(): string | undefined {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    return undefined;
+  }
 }
 
 export function getTimeBand(): TimeBand {
