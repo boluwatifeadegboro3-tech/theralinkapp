@@ -1,10 +1,33 @@
 /** Rules for daily plans: which day someone is on, and filling in their own words. */
+import type { PersonalStep, PlanOutcome, WeekReview } from '../../supabase/functions/_shared/personal-plan';
 
 export const PLAN_STEPS = ['morning', 'action', 'evening'] as const;
 export type PlanStep = (typeof PLAN_STEPS)[number];
 
-export interface PlanAnswers { situation?: string; goal?: string; time?: string }
-export interface PlanDayRow { day_number: number; done_steps: string[]; evening_note: string | null; first_done_on: string | null }
+/** Set-up answers. Plans begun before the story question have `situation` and `time` instead. */
+export interface PlanAnswers { story?: string; when?: string; goal?: string; situation?: string; time?: string }
+
+/** The step written for one day, with what the person did to it. */
+export interface StoredStep extends PersonalStep {
+  /** The day it was written for (YYYY-MM-DD) and the language it is in. */
+  date: string;
+  language: string;
+  /** Written after "Make it easier today", and shown once `eased`. */
+  easier?: PersonalStep;
+  eased?: boolean;
+  /** What they wrote in the step's own box. */
+  written?: string;
+}
+export interface PlanOutline {
+  /** What each of the four weeks is about, for this person. */
+  weeks?: string[];
+  /** The look back at the end of each week, by week number. */
+  reviews?: Record<string, WeekReview & { agreed?: boolean }>;
+}
+export interface PlanDayRow {
+  day_number: number; done_steps: string[]; evening_note: string | null; first_done_on: string | null;
+  step?: StoredStep | null; outcome?: PlanOutcome | null;
+}
 
 /** Today as YYYY-MM-DD in the person's own time zone. */
 export function localDate(d = new Date()): string {
@@ -25,10 +48,35 @@ export function currentPlanDay(rows: PlanDayRow[], totalDays: number, today = lo
   return Math.min(totalDays, last.day_number + 1);
 }
 
-/** True once every step of the last day is done. */
+/** A day is answered once the person said how it went (or, on older plans, ticked everything). */
+export function dayAnswered(row: PlanDayRow | undefined): boolean {
+  return !!row && (!!row.outcome || PLAN_STEPS.every((s) => row.done_steps.includes(s)));
+}
+
+/** True once the last day is answered. */
 export function planFinished(rows: PlanDayRow[], totalDays: number): boolean {
-  const last = rows.find((r) => r.day_number === totalDays);
-  return !!last && PLAN_STEPS.every((s) => last.done_steps.includes(s));
+  return dayAnswered(rows.find((r) => r.day_number === totalDays));
+}
+
+/** The week to look back on before today's step opens, or null. A week nobody answered is not looked back on. */
+export function weekToReview(rows: PlanDayRow[], today: number, outline: PlanOutline | null): number | null {
+  const week = (today - 1) / 7;
+  if (!Number.isInteger(week) || week < 1 || outline?.reviews?.[week]?.agreed) return null;
+  if (dayAnswered(rows.find((r) => r.day_number === today))) return null;
+  return rows.some((r) => r.day_number > (week - 1) * 7 && r.day_number <= week * 7 && (r.outcome || r.evening_note)) ? week : null;
+}
+
+/** Whether a written step still fits: right day and language, unless the person has already used it. */
+export function stepIsCurrent(row: PlanDayRow | undefined, date: string, language: string): boolean {
+  const step = row?.step;
+  if (!row || !step) return false;
+  return !!row.outcome || !!step.written || (step.date === date && step.language === language);
+}
+
+/** The day after a YYYY-MM-DD date. */
+export function dayAfter(date: string): string {
+  const [y, m, d] = date.split('-').map(Number);
+  return localDate(new Date(y, m - 1, d + 1));
 }
 
 /**

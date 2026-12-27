@@ -28,12 +28,13 @@ test('Moments open one group first, and Back from a Moment finds the opened grou
   await expect(heavy).toHaveAttribute('aria-expanded', 'true', { timeout: 20000 });
 });
 
-test('a daily plan asks one question at a time, and Back returns to the question before with its answer', async ({ page }) => {
+test('a 4-week plan asks one thing at a time, and Back returns to the question before with its answer', async ({ page }) => {
   await open(page, '/plan/anxiety-fear');
-  await page.getByRole('button', { name: 'Nights' }).click({ timeout: 20000 });
+  const story = page.getByLabel('Tell us about the last time anxiety got in the way.');
+  await story.fill('I went quiet in a meeting.', { timeout: 20000 });
   await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What would you like to be able to do?');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('When could it happen again?');
   await page.getByRole('button', { name: 'Back', exact: true }).filter({ visible: true }).first().click();
-  await expect(page.getByLabel('In your own words')).toHaveValue('nights');
+  await expect(story).toHaveValue('I went quiet in a meeting.');
   await expect(page).toHaveURL(/\/plan\/anxiety-fear$/);
 });

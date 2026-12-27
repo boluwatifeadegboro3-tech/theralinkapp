@@ -7132,7 +7132,9 @@ export type Database = {
           done_steps: string[]
           evening_note: string | null
           first_done_on: string | null
+          outcome: string | null
           plan_id: string
+          step: Json | null
           updated_at: string
           user_id: string
         }
@@ -7142,7 +7144,9 @@ export type Database = {
           done_steps?: string[]
           evening_note?: string | null
           first_done_on?: string | null
+          outcome?: string | null
           plan_id: string
+          step?: Json | null
           updated_at?: string
           user_id?: string
         }
@@ -7151,7 +7155,9 @@ export type Database = {
           done_steps?: string[]
           evening_note?: string | null
           first_done_on?: string | null
+          outcome?: string | null
           plan_id?: string
+          step?: Json | null
           updated_at?: string
           user_id?: string
         }
@@ -7170,6 +7176,7 @@ export type Database = {
           answers: NonNullable<Json>
           area: string
           id: string
+          outline: Json | null
           started_at: string
           status: string
           updated_at: string
@@ -7180,6 +7187,7 @@ export type Database = {
           answers?: NonNullable<Json>
           area: string
           id?: string
+          outline?: Json | null
           started_at?: string
           status?: string
           updated_at?: string
@@ -7189,6 +7197,7 @@ export type Database = {
           answers?: NonNullable<Json>
           area?: string
           id?: string
+          outline?: Json | null
           started_at?: string
           status?: string
           updated_at?: string
