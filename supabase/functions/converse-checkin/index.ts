@@ -16,6 +16,7 @@ import { recentMomentWriting, formatMomentWriting } from "../_shared/moment-writ
 import { verifyJwt } from "../_shared/auth.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { DAY_RULE, dayName, namedBodyZones, whenSaid } from "../_shared/said-in-words.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
@@ -111,7 +112,7 @@ Deno.serve(async (req) => {
     const recent = ((checkinRes.data as any[]) ?? []).filter(Boolean);
 
     const recentConvIds = ((chatConvRes.data as any[]) ?? []).map((c) => c?.id).filter(Boolean);
-    let recentChatMessages: string[] = [];
+    let recentChatMessages: { text: string; at: unknown }[] = [];
     if (recentConvIds.length) {
       const { data: msgRows } = await admin
         .from("chat_messages")
@@ -121,8 +122,8 @@ Deno.serve(async (req) => {
         .order("created_at", { ascending: false })
         .limit(8);
       recentChatMessages = ((msgRows as any[]) ?? [])
-        .map((m) => (typeof m?.content === "string" ? m.content.trim() : ""))
-        .filter(Boolean);
+        .map((m) => ({ text: typeof m?.content === "string" ? m.content.trim() : "", at: m?.created_at }))
+        .filter((m) => m.text);
     }
 
     const selectedFocus = (Array.isArray(profile?.life_experiences) ? profile.life_experiences : [])
@@ -161,14 +162,16 @@ Deno.serve(async (req) => {
       return typeof v === "string" && v.trim() ? v.trim() : null;
     };
     const withSnippets = recent
-      .map((r) => ({ snippet: snippetOf(r), tag: typeof r.carrying_tag === "string" ? r.carrying_tag.trim() : "" }))
+      .map((r) => ({ snippet: snippetOf(r), at: r.created_at, tag: typeof r.carrying_tag === "string" ? r.carrying_tag.trim() : "" }))
       .filter((r) => r.snippet);
     const prioritized = recurringTag
       ? [...withSnippets.filter((r) => r.tag === recurringTag[0]), ...withSnippets.filter((r) => r.tag !== recurringTag[0])]
       : withSnippets;
-    const recentSnippets = prioritized.slice(0, 3).map((r) => r.snippet as string);
+    const recentSnippets = prioritized.slice(0, 3).map((r) => ({ text: r.snippet as string, at: r.at }));
 
-    const context: string[] = [`Time of day: ${String(band).replace("_", " ")}.`];
+    const timezone = body?.timezone;
+    const dated = (s: { text: string; at: unknown }) => `- (${whenSaid(s.at, timezone)}) "${s.text.slice(0, 220)}"`;
+    const context: string[] = [`Today is ${dayName(new Date(), timezone)}. Time of day: ${String(band).replace("_", " ")}.`];
     if (profile?.nickname) context.push(`They go by: ${profile.nickname}.`);
     if (focusAreas.length) {
       context.push(`What they are working on: ${focusAreas.map((f) => String(f).replace(/[_-]+/g, " ")).join(", ")}.`);
@@ -183,14 +186,14 @@ Deno.serve(async (req) => {
       context.push(`Recurring theme in recent check-ins: ${recurringTag[0].replace(/[_-]+/g, " ")} (mentioned ${recurringTag[1]} of the last ${recent.length} check-ins).`);
     }
     if (recentSnippets.length) {
-      context.push(`Things they wrote in recent check-ins, most relevant first:\n${recentSnippets.map((s) => `- "${s.slice(0, 220)}"`).join("\n")}`);
+      context.push(`Things they wrote in recent check-ins, most relevant first:\n${recentSnippets.map(dated).join("\n")}`);
     }
     if (recentChatMessages.length) {
-      context.push(`Things they've told Thera-chat recently, most relevant first:\n${recentChatMessages.map((s) => `- "${s.slice(0, 220)}"`).join("\n")}`);
+      context.push(`Things they've told Thera-chat recently, most relevant first:\n${recentChatMessages.map(dated).join("\n")}`);
     }
     context.push(
       turns.length
-        ? `Conversation so far:\n${turns.map((t) => `Q: ${t.question}\nA: ${t.answer}`).join("\n")}`
+        ? `Conversation so far, all said today:\n${turns.map((t) => `Q: ${t.question}\nA: ${t.answer}`).join("\n")}`
         : "The conversation has not started yet.",
     );
     {
@@ -214,6 +217,7 @@ Asking:
 - 5-18 words, second person, plain warm English, ends with a question mark. No jargon, no emojis, no quotation marks, no lists.
 - If nothing has been said yet, open with a question shaped by what they are working on, the time of day, and — when given — the recurring theme, a recent check-in snippet, or something they told Thera-chat recently, so it reads as a real continuation rather than a generic prompt. Never fabricate a detail that was not actually given to you. When you know what they go by, use their name in this opening question about half the time — enough to feel like someone who knows them, not so often it feels scripted.
 - NEVER start a question with "Since" and never use a "Since you…/Since that…" clause anywhere. Vary how questions begin (e.g. "How has…", "What's…", "When…", "Is there…"), and do not reuse the opening structure of any earlier question in this conversation.
+- ${DAY_RULE}
 - Never link two things the person mentioned as cause and effect (e.g. tense shoulders and an argument) unless they made that link themselves. Ask about one thing at a time, in their own words.
 - Things they've told Thera-chat recently are the same kind of signal as a recurring check-in theme — weave them in naturally when relevant, the way you'd remember a real conversation, never as "I see in our records" or similar.
 - Write every question like a specific, curious follow-up a person who has actually been listening would ask — never a generic template question that could apply to anyone.
@@ -221,19 +225,19 @@ Asking:
 
 Finishing:
 - Usually finish after 3 to 7 exchanges, but continue while any saved focus area or distinct concern remains uncovered. Finish sooner if they are clearly done.
-- The summary is 2-3 sentences saying back what you heard. Name the situation, how it feels, and what they appear to need, but only when their words support it. Do not infer childhood causes, attachment, self-worth, diagnoses, severity, or hidden motives. No advice, prediction, or questions.
+- The summary is 2-3 sentences saying back what you heard. Name the situation, how it feels, and what they appear to need, but only when their words support it. Do not infer childhood causes, attachment, self-worth, diagnoses, severity, or hidden motives. No advice, prediction, or questions. Never mention their body unless they did. The rule about days applies here too.
 
 Also estimate, from what they said:
 - mood_int and stress_int on a 1-10 scale (mood: 10 is good; stress: 10 is very stressed)
 - feeling_tags: 1-5 single lower-case feeling words they expressed
 - themes: 1-4 short lower-case topic words (e.g. work, sleep, grief)
-- body_zones: any of head, throat_chest, stomach, shoulders, hands, legs that they mentioned
+- body_zones: only parts of the body they named themselves today. Each item has zone (one of head, throat_chest, stomach, shoulders, hands, legs) and words (their exact words naming that part, copied from their answer). A feeling such as nervous, sad or tired is not a part of the body. Return [] when they named none.
 - concerns: every distinct issue they selected or wrote about. Each item has a stable lower-case id, a plain label, a short verbatim-or-close evidence phrase, and covered=true only when the conversation understood its emotional impact or immediate need.
 - uncovered_concerns: ids of concerns that still need one follow-up question
 - carrying_tag: which ONE of their saved focus areas today's check-in is mostly about. Use the exact string from the list of what they are working on. When a recurring theme is given and it plausibly connects to what they said today, prefer it over guessing — but still return null rather than force a fit when none of the saved focus areas genuinely matches what they said. Never invent a new one.
 
 Return ONLY JSON:
-{"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":string[],"concerns":[{"id":string,"label":string,"evidence":string,"covered":boolean}],"uncovered_concerns":string[],"carrying_tag":string|null}${buildTonePrompt(profile)}${buildLanguageInstruction(body?.language, "Only \"question\", \"summary\" and \"suggestions\" are shown to the person and must be in that language. Every other field (feeling_tags, themes, body_zones, concerns[].id, carrying_tag) is an internal category value matched elsewhere in the app by its exact English string — always keep those in English, in the vocabulary already specified above, regardless of the response language.")}`;
+{"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":[{"zone":string,"words":string}],"concerns":[{"id":string,"label":string,"evidence":string,"covered":boolean}],"uncovered_concerns":string[],"carrying_tag":string|null}${buildTonePrompt(profile)}${buildLanguageInstruction(body?.language, "Only \"question\", \"summary\" and \"suggestions\" are shown to the person and must be in that language. Every other field (feeling_tags, themes, body_zones, concerns[].id, carrying_tag) is an internal category value matched elsewhere in the app by its exact English string — always keep those in English, in the vocabulary already specified above, regardless of the response language.")}`;
 
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -315,9 +319,7 @@ Return ONLY JSON:
       carrying_tag: carryingTag,
       focus_areas: focusAreas,
       focus_areas_updated_at: profile?.focus_areas_updated_at ?? null,
-      body_zones: strArr(parsed.body_zones, 6).filter((z: string) =>
-        ["head", "throat_chest", "stomach", "shoulders", "hands", "legs"].includes(z)
-      ),
+      body_zones: namedBodyZones(parsed.body_zones, turns.map((t) => t.answer), strArr(parsed.feeling_tags, 5)),
     });
   } catch (e) {
     console.error("converse-checkin error", e);

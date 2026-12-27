@@ -799,7 +799,7 @@
       "candidates": {
         "breathe_now": {
           "title": "İki dakikalık yavaş nefes",
-          "detail": "Bedenin gerginlik taşıyor. Kısa bir sıfırlama sonraki saati yumuşatabilir.",
+          "detail": "Kısa bir sıfırlama sonraki saati yumuşatabilir.",
           "cta": "Nefes almaya başla"
         },
         "spiral_tool": {

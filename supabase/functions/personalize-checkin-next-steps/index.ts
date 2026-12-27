@@ -16,6 +16,7 @@ import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 import { buildTonePrompt } from "../_shared/tone.ts";
+import { claimsBodyTension, DAY_RULE, dayName } from "../_shared/said-in-words.ts";
 import { parseCheckinExclusions } from "../_shared/checkin-exclusions.ts";
 
 
@@ -153,7 +154,12 @@ You will receive a JSON object with:
 - "exclude_ids": step ids already tried that did not help (only when the user said they feel the same or worse)
 - "concerns": every distinct concern identified in this check in
 - "local_hour": the person's current local hour
+- "today": the day this check in was written
 Return ONLY JSON: { "theme": string, "steps": [...] }.
+
+Say only what they said:
+- Never state how their body feels, or name a part of it, unless signals.bodyZones lists it or their own words name it. A feeling such as nervous does not mean a tight chest or stomach.
+- ${DAY_RULE}
 
 Rules for the in-app steps you were given:
 - Keep every "id", "cta", "route", "tool", "when", "durationMin" EXACTLY as given (durationMin is deterministic, never write your own). Only rewrite "title" and "detail".
@@ -185,6 +191,7 @@ ${isAlternativeRound ? `- The user already tried the step ids in the JSON exclud
       feeling_state: feelingState,
       exclude_ids: excludeIds,
       local_hour: localHour,
+      today: dayName(new Date(), body?.timezone),
       concerns: concernList,
       theralink_catalogue: catalogue,
 
@@ -318,7 +325,7 @@ ${isAlternativeRound ? `- The user already tried the step ids in the JSON exclud
       return {
         ...s,
         title: typeof p?.title === "string" && p.title.trim() ? p.title.trim() : s.title,
-        detail: typeof p?.detail === "string" && p.detail.trim() ? p.detail.trim() : s.detail,
+        detail: typeof p?.detail === "string" && p.detail.trim() && (bodyZones.length > 0 || !claimsBodyTension(p.detail)) ? p.detail.trim() : s.detail,
         concern: typeof p?.concern === "string" ? p.concern : undefined,
       };
     });

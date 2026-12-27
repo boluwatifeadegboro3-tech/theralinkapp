@@ -1132,7 +1132,7 @@
       "candidates": {
         "breathe_now": {
           "title": "Två minuter av långsam andning",
-          "detail": "Din kropp håller spänning. En kort återställning kan mjuka upp nästa timme.",
+          "detail": "En kort återställning kan mjuka upp nästa timme.",
           "cta": "Starta andning"
         },
         "spiral_tool": {
