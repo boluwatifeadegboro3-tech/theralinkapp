@@ -17,19 +17,19 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Worry and uncertainty",
-        "body": "Worry tries to prepare you for what might happen. Preparation produces a decision or action; worry often returns to the same question without new information. Ask whether there is a specific problem you can influence today. An unanswered question can remain unanswered for now. This does not mean pretending that money, health or safety concerns are imaginary. It means separating a real difficulty from the extra work of rehearsing every possible outcome."
+        "body": "Worry tries to get you ready for what might happen. When it ends in a decision or a step, it has done its job. When it brings you back to the same question for the third time, it has stopped helping. This read is about telling the two apart, and about living with a question that has no answer yet."
       },
       {
         "title": "Social and performance anxiety",
-        "body": "Being watched or evaluated can make attention turn inward: monitoring your voice, face, hands and every word. That monitoring may make a conversation harder. In a safe, low-stakes interaction, bring attention to what the other person is saying instead of checking how you appear. Avoid turning a conversation into a test of whether you seemed perfectly confident. Confidence and discomfort can exist together; you do not have to eliminate nerves to participate."
+        "body": "When you feel watched, your attention turns to yourself: your voice, your hands, your face. That makes it harder to follow what is going on, and harder to enjoy it. You do not have to stop being nervous before you can take part. This read looks at what keeps the fear going, and at small ways to test it."
       },
       {
         "title": "Panic and physical sensations",
-        "body": "Anxiety can produce a racing heart, trembling, dizziness and stomach changes. These sensations can feel alarming, especially when you begin watching for them. Gentle natural breathing and orienting to the room may be more comfortable than taking large forced breaths. New chest pain, fainting or severe breathlessness should not be assumed to be anxiety: seek medical assessment. If panic repeats, a professional can help you understand the pattern and choose an appropriate treatment."
+        "body": "A racing heart, dizziness, tingling and shaking can all come from panic. They are frightening, and they pass. If you have new chest pain, faint or find it very hard to breathe, get medical help first and do not assume it is anxiety. If a doctor has checked you and the panic keeps coming back, this read can help you understand it."
       },
       {
         "title": "Health fears and repeated reassurance",
-        "body": "Checking symptoms and asking for reassurance can give brief relief while making uncertainty harder to tolerate later. Appropriate medical care is different from repeatedly seeking certainty after an assessment. Agree a clear follow-up plan with a clinician rather than ignoring symptoms or repeatedly searching online. For anxiety about leaving home, safety or death, work at your pace with support. Self-help must not ask you to enter danger or dismiss a genuine health concern."
+        "body": "It is right to have a new symptom checked. It is different when you have been checked and the fear comes back within hours. Looking things up and asking again brings relief, but the relief gets shorter each time. This read is about how that happens, and about how to agree a clear plan with your doctor so you can stop checking alone."
       }
     ],
     "support": "If fear is shrinking your life, disrupting sleep or causing repeated panic, speak to a qualified clinician. Evidence-based treatment can be tailored to the type of anxiety; this collection does not diagnose it.",
@@ -73,19 +73,19 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Sadness, emptiness and numbness",
-        "body": "Low mood can feel like sadness, but it can also feel flat, irritable or disconnected. Not everyone cries or can explain a cause. Describe the experience in your own words before deciding what it means. Recent change, illness, grief and ongoing pressure can all matter, but none should be inferred from one feeling. Emotional numbness deserves care rather than a demand to feel grateful or look on the bright side."
+        "body": "Low mood is not always sadness. It can be flatness, irritation, or a feeling that everything is behind glass. You may not know why, and you do not have to. You also do not have to look on the bright side. This read describes what it can be like, what may be behind it, and what tends to help."
       },
       {
         "title": "Energy, motivation and getting through the day",
-        "body": "When ordinary tasks feel heavy, reduce their size and protect basic needs. Eating something accessible, opening the curtains or asking for practical help can be an appropriate step. Behavioural activation involves choosing manageable activities and observing their effects, not forcing yourself to stay busy. If you cannot get out of bed, this is information to share with a clinician, not proof that you need more discipline."
+        "body": "When you feel low, ordinary things get heavy: washing your hair, opening a letter, making food. It is not laziness, and trying harder is rarely the answer. Making things smaller often is. If you cannot get out of bed on most days, tell a doctor. That is something they need to know."
       },
       {
         "title": "Losing enjoyment and feeling disconnected",
-        "body": "Enjoyment may return unevenly. A familiar activity might feel neutral rather than pleasurable at first, and that does not make the attempt pointless. Consider activities that provide connection, comfort or a sense of usefulness rather than expecting instant happiness. Record what actually happened if you want to notice change. Do not turn a lack of improvement after one activity into a verdict on whether recovery is possible."
+        "body": "You do the things you used to love and feel nothing. It can be frightening, and it can make you stop trying. For many people the feeling comes back slowly and unevenly, and often after they have started doing things again, not before. One flat evening does not tell you how this will end."
       },
       {
         "title": "Hopelessness and feeling like a burden",
-        "body": "The feeling that nothing matters or that others would be better without you can become convincing during depression. It deserves human support, not a debate with an app. You can say directly that you are struggling and need someone to stay with you. If you might harm yourself or cannot stay safe, use Get help and contact local emergency or crisis support. Do not wait to finish a programme."
+        "body": "If you think the people around you would be better off without you, please tell someone today. Depression makes that thought feel like a fact. It is not one. You can say it simply: \"I am not safe on my own. Can you stay with me?\" If you might hurt yourself, use Get help or call your local emergency number now. You do not need to finish reading first."
       }
     ],
     "support": "Persistent low mood, loss of interest or difficulty functioning warrants professional assessment. Urgent safety concerns follow the dedicated Get help pathway, not an AI conversation alone.",
@@ -100,19 +100,19 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Too much to hold at once",
-        "body": "Overload can make every demand feel equally urgent. Working memory has limits; it is harder to compare options when you are exhausted. Put the demands somewhere visible and separate what genuinely needs attention from what is simply loud. One useful step can be cancelling, delegating or reducing a demand rather than completing it faster. A plan that ignores capacity is not a kinder plan."
+        "body": "When you are carrying too much, everything shouts equally loudly. You cannot tell what matters because you cannot see past it. Doing it all faster is not the way out. Getting it out of your head and putting something down often is. This read shows you how to begin."
       },
       {
         "title": "Work, study and family pressure",
-        "body": "Pressure is not only a thinking problem. Deadlines, unsafe workloads, exams and caring responsibilities may be real. Ask what adjustments are available and who can share responsibility. A manager, tutor or family member may need concrete information about what you can and cannot manage. Calming exercises can support you while you seek changes; they should not be used to make an unreasonable situation acceptable."
+        "body": "Some pressure cannot be thought away. The deadlines are real, and so are the exams, the bills and the people who need you. Calming down can help you get through the day, but it should not make you put up with something unfair. This read is about seeing the whole of what you carry, and asking for something to change."
       },
       {
         "title": "Decision fatigue and constant urgency",
-        "body": "Many small decisions can use up attention before an important one arrives. Simple defaults may help with repeated low-stakes choices. For a task that feels urgent, identify the actual deadline, likely consequence of waiting and whose responsibility it is. A notification is not automatically an emergency. Giving yourself permission to respond later can protect attention without ignoring something important."
+        "body": "By the end of some days, even choosing what to eat is too much. You have been answering, deciding and switching since you woke up. This read looks at what science does and does not know about that, and at how to have fewer things to decide."
       },
       {
         "title": "Accumulated stress and lack of downtime",
-        "body": "Recovery needs room in ordinary life, not only a holiday after exhaustion. Consider sensory quiet, a clear stopping time or a period without being available to everyone. Rest is not an additional performance goal. If a break does not help, investigate the demands and any physical health factors rather than assuming you rested incorrectly. Support and practical changes may be needed alongside self-care."
+        "body": "Stress does its harm when it never stops. One hard week is something your body can handle. Months without a gap are different, and you may not notice until something small tips you over. This read is about finding small gaps now, instead of waiting for a holiday."
       }
     ],
     "support": "Seek practical and professional support if pressure is affecting your health or basic functioning. Financial, workplace and caregiving problems may need specialist advice as well as emotional support.",
@@ -350,19 +350,19 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Difficulty falling asleep",
-        "body": "Trying harder to sleep can increase frustration and alertness. A gentle wind-down and a reasonably steady waking time may support sleep, but not everyone controls their schedule. If lying awake is becoming a struggle, consider a quiet activity elsewhere and return when sleepy if it is safe and accessible. Avoid watching the clock as a test of whether you are doing sleep correctly."
+        "body": "The harder you try to fall asleep, the more awake you become. Sleep is one of the few things that effort makes worse. This read explains why your bed can start to feel like a place for being awake, and what sleep specialists suggest instead. If you work shifts or have a small child, take what fits."
       },
       {
         "title": "Night waking and racing thoughts",
-        "body": "Thoughts can feel louder at night when distractions are fewer. Important worries may be better considered earlier with a specific next step, rather than solved in bed. A brief written reminder can let you postpone planning without pretending the concern does not matter. Night waking is not automatically a sign of failure. If symptoms are persistent, assessment can identify appropriate support."
+        "body": "Everybody wakes in the night. Usually you do not remember it. It becomes a problem when your mind starts working and you cannot get it to stop. Things also look worse at three in the morning than they do at ten. This read is about what to do then, and what to do earlier in the day."
       },
       {
         "title": "Nightmares, fear and night-time loneliness",
-        "body": "Fear of sleep or repeated nightmares needs a different approach from ordinary sleep-habit advice. Orient to where you are after waking and choose support that feels safe. Do not force yourself into a distressing visualisation or replay the nightmare alone as an exercise. A trusted person, clinician or trauma-informed professional may help you agree a night-time plan that respects your circumstances."
+        "body": "If you are afraid to go to sleep, the usual advice about sleep is not enough. When you wake from a nightmare, begin by finding out where you are: turn on a light, touch something, say the date. You do not have to go back over the dream alone. There is good treatment for nightmares, and this read tells you about it."
       },
       {
         "title": "Exhaustion, oversleeping and unrefreshing sleep",
-        "body": "Being tired despite sleep can have mental and physical causes. It should not be reduced to poor discipline. Discuss persistent daytime sleepiness, breathing changes during sleep or significant fatigue with a clinician. Intensive sleep restriction is not offered here; it may be unsuitable with some health conditions or responsibilities. Rest can include quiet, reduced demands and company, not only a perfect night."
+        "body": "You sleep eight, nine, ten hours and still wake up tired. It is easy to blame yourself, but there is often a reason, and some of the reasons are physical. If you snore loudly, stop breathing in your sleep or feel sleepy while driving, see a doctor. This read goes through what may be behind it."
       }
     ],
     "support": "Persistent insomnia or severe daytime sleepiness warrants assessment. Ask about CBT for insomnia; discuss adaptations for your health, medication and circumstances.",
@@ -378,19 +378,19 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Recognising depletion",
-        "body": "Exhaustion, growing distance from work and reduced confidence can occur under sustained demand. Burnout is an occupational concept, while similar feelings in caring or study deserve attention without forcing the same label. Notice changes in functioning and capacity over time. One tired day does not establish burnout, and persistent exhaustion can also require a medical assessment."
+        "body": "One tired week is not burnout. Burnout is what can happen when you give more than you get back for a long time, until you feel empty, distant and no good at what you used to do well. This read helps you recognise it, tells you what else can feel the same, and suggests where to start."
       },
       {
         "title": "Work, study and social exhaustion",
-        "body": "Recovery may require changing demands, not becoming better at tolerating them. Identify what drains you and what adjustments are possible: workload, interruptions, masking, travel or availability. A calming tool cannot remove an unsafe workplace. Write down concrete effects if you need to request support. You do not have to wait until you are unable to function before discussing a change."
+        "body": "You can be worn out by people as much as by work. If you have nothing left at the end of the day, even for those you love, it does not mean that you have stopped caring. This read helps you work out what is tiring you, and find the kind of rest that fits."
       },
       {
         "title": "Caregiver fatigue and invisible work",
-        "body": "Caring can involve attention, logistics and responsibility that others do not see. Compassion and resentment can coexist when support is insufficient. Ask who can take a specific task, and consider respite or services where available. A vague offer to help is less useful than an agreed responsibility. Your need for recovery does not mean you care less about the person you support."
+        "body": "Looking after someone is work, even when you do it out of love. Much of it is never seen: the remembering, the planning, the listening out at night. You can love someone and be angry, tired and lonely at the same time. This read is for you, not for the person you look after."
       },
       {
         "title": "Returning without recreating the overload",
-        "body": "A return plan should reflect present capacity rather than your previous maximum output. Agree manageable demands, review points and boundaries. Feeling a little better is not a reason to resume everything immediately. Recovery can be uneven. Observe what supports functioning rather than demanding a fixed deadline. If work or study conditions remain unchanged, further adjustments may be needed."
+        "body": "Going back after burnout is not the end of it. If you return to the same amount of work in the same way, you may well end up in the same place. This read is about what to agree before you go back, how to take it slowly, and what to do at the first sign of trouble."
       }
     ],
     "support": "Seek medical and practical support if exhaustion persists or ordinary tasks become difficult. Recovery is not a test of resilience.",
@@ -1064,6 +1064,8 @@ export const WELLBEING_TOPIC_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.flatMa
       minutes: Math.max(1, Math.ceil(sections.reduce((n, sec) => n + sec.body.split(/\s+/).length, 0) / 200)),
       sections,
       references: detail?.references ?? area.references,
+      // Reads rewritten with sources of their own.
+      ...(detail?.references ? { updated: '2026-12-27' } : {}),
       ...(area.id === 'professional-help' ? { tryIt: { label: 'Get human support', to: '/get-help' } } : {}),
     };
   }),

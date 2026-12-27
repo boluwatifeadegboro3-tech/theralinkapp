@@ -73,5 +73,34 @@ export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
       { label: 'After', text: 'Still tired, but a little lighter.' },
       { label: 'What I learned', text: 'Going out early is easier than after lunch.' },
     ],
+  },  'burnout-check': {
+    why: 'Burnout builds slowly, so it is easy to miss in yourself. These questions look at how much you carry, how much you recover and whether it still means something.',
+    careful: 'This is not a diagnosis. Long tiredness can also come from depression, poor sleep or a physical illness. If it has lasted more than a few weeks, see a doctor.',
+    basis: 'Written by Theralink from what research says about burnout. It is not a medical test',
+    example: [
+      { label: 'What I thought', text: 'I am just being lazy.' },
+      { label: 'What it showed', text: 'I had taken on a second person’s work, and I had not had a proper day off since spring.' },
+      { label: 'What I did', text: 'I wrote down everything I was doing and asked my manager what should come off.' },
+    ],
+  },
+  'task-deescalator': {
+    why: 'Putting something off is often about how it makes you feel, not about laziness. A two-minute start is small enough to get past that feeling.',
+    basis: 'Graded tasks, from cognitive behavioural therapy (CBT)',
+    example: [
+      { label: 'What I keep avoiding', text: 'A letter from the tax office.' },
+      { label: 'What makes it hard', text: 'I am scared of what it says.' },
+      { label: 'My two-minute start', text: 'Open it and put it on the table. Nothing else today.' },
+      { label: 'What happened', text: 'It was a form with four questions.' },
+    ],
+  },
+  'focus-block': {
+    why: 'Each time you switch, part of your attention stays with the last thing. One task, for a set time, lets all of it arrive.',
+    basis: 'Research on switching between tasks, and on short breaks',
+    example: [
+      { label: 'One task', text: 'The first page of my essay.' },
+      { label: 'What I put away', text: 'My phone, in the other room.' },
+      { label: 'When something else came to mind', text: 'I wrote it on a scrap of paper and carried on.' },
+      { label: 'In the break', text: 'I stood at the window instead of checking messages.' },
+    ],
   },
 };

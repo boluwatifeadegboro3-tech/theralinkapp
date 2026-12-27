@@ -14,7 +14,6 @@ import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
-import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { dateLanguage } from '@/lib/dateFormat';
 
 interface Assessment {
@@ -63,7 +62,7 @@ const RESPONSE_OPTION_KEYS: Record<string, string> = {
 export function BurnoutDiagnostic() {
   const { t } = useTranslation(['tools', 'common']);
   const { user } = useAuth();
-  const [step, setStep] = useState(-1); // -1 = intro, 0-8 = questions, 9 = results
+  const [step, setStep] = useState(0); // 0-8 = questions, 9 = results
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [results, setResults] = useState<Assessment | null>(null);
   const [history, setHistory] = useState<Assessment[]>([]);
@@ -206,7 +205,7 @@ export function BurnoutDiagnostic() {
   };
 
   const reset = () => {
-    setStep(-1);
+    setStep(0);
     setAnswers({});
     setResults(null);
   };
@@ -241,75 +240,14 @@ export function BurnoutDiagnostic() {
                         {new Date(assessment.created_at).toLocaleDateString(dateLanguage())}
                       </span>
                       <Badge variant="outline" className={level.color}>
-                        {level.label} ({assessment.total_score}%)
+                        {level.label}
                       </Badge>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2 text-xs">
-                      <div className="text-center p-2 bg-muted/50 rounded">
-                        <div className="font-medium">{assessment.overload_score}%</div>
-                        <div className="text-muted-foreground">{t('burnoutDiagnostic.dimensions.overload.label', 'Overload')}</div>
-                      </div>
-                      <div className="text-center p-2 bg-muted/50 rounded">
-                        <div className="font-medium">{assessment.under_recovery_score}%</div>
-                        <div className="text-muted-foreground">{t('burnoutDiagnostic.dimensions.underRecovery.label', 'Under-recovery')}</div>
-                      </div>
-                      <div className="text-center p-2 bg-muted/50 rounded">
-                        <div className="font-medium">{assessment.meaning_erosion_score}%</div>
-                        <div className="text-muted-foreground">{t('burnoutDiagnostic.historyMeaningShort', 'Meaning')}</div>
-                      </div>
                     </div>
                   </div>
                 );
               })}
             </div>
           )}
-        </CardContent>
-      </Card>
-    );
-  }
-
-  // Intro screen
-  if (step === -1) {
-    return (
-      <Card className="border-primary/20">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Battery className="h-5 w-5 text-primary" />
-            {t('burnoutDiagnostic.title', 'Burnout Diagnostic')}
-          </CardTitle>
-          <CardDescription>
-            {t('burnoutDiagnostic.description', 'A 2-3 minute assessment to understand your current burnout risk.')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <ToolHowToCard foldSummary howTo={{
-            summary: t('burnoutDiagnostic.howToSummary', 'This assessment measures burnout across three dimensions so you can see what is actually driving it, not just that you feel burnt out.'),
-            steps: t('burnoutDiagnostic.howToSteps', { returnObjects: true, defaultValue: [
-              'Answer honestly based on how you have felt recently, not how you think you should feel.',
-              'Go through all nine questions — each one feeds into one of the three dimensions below.',
-              'Review your results and the recommended next steps for your primary dimension.',
-              'Retake it periodically and check your history to see whether things are improving.',
-            ] }) as string[],
-          }} />
-          <div className="p-4 bg-muted/50 rounded-lg text-sm">
-            <p className="font-medium mb-2">{t('burnoutDiagnostic.introListLabel', 'This assessment evaluates three burnout dimensions:')}</p>
-            <ul className="space-y-1 text-muted-foreground">
-              <li><strong>{t('burnoutDiagnostic.dimensions.overload.label', 'Overload')}:</strong> {t('burnoutDiagnostic.dimensions.overload.desc', 'Too much demand, too little capacity')}</li>
-              <li><strong>{t('burnoutDiagnostic.dimensions.underRecovery.label', 'Under-recovery')}:</strong> {t('burnoutDiagnostic.dimensions.underRecovery.desc', 'Insufficient rest and restoration')}</li>
-              <li><strong>{t('burnoutDiagnostic.dimensions.meaningErosion.label', 'Meaning erosion')}:</strong> {t('burnoutDiagnostic.dimensions.meaningErosion.desc', 'Disconnection from purpose')}</li>
-            </ul>
-          </div>
-
-          <div className="flex gap-2">
-            <Button className="flex-1" onClick={() => setStep(0)}>
-              {t('burnoutDiagnostic.startAssessment', 'Start Assessment')}
-            </Button>
-            {history.length > 0 && (
-              <Button variant="outline" onClick={() => setShowHistory(true)}>
-                <History className="h-4 w-4" />
-              </Button>
-            )}
-          </div>
         </CardContent>
       </Card>
     );
@@ -331,7 +269,6 @@ export function BurnoutDiagnostic() {
           <div className="text-center p-6 bg-muted/30 rounded-lg">
             <LevelIcon className={`h-12 w-12 mx-auto mb-2 ${level.color}`} />
             <div className={`text-2xl font-bold ${level.color}`}>{level.label}</div>
-            <div className="text-4xl font-bold text-foreground mt-1">{results.total_score}%</div>
             <p className="text-sm text-muted-foreground mt-2">{t('burnoutDiagnostic.overallRisk', 'Overall burnout risk')}</p>
             <p className="text-sm text-foreground mt-3 max-w-sm mx-auto">{level.desc}</p>
           </div>
@@ -345,9 +282,8 @@ export function BurnoutDiagnostic() {
                 <div key={key} className="space-y-1">
                   <div className="flex justify-between text-sm">
                     <span>{t(info.labelKey, info.fallbackLabel)}</span>
-                    <span className="font-medium">{score}%</span>
                   </div>
-                  <Progress value={score} className="h-2" />
+                  <Progress value={score} className="h-2" aria-label={t(info.labelKey, info.fallbackLabel)} />
                   <p className="text-xs text-muted-foreground">{t(info.descKey, info.fallbackDesc)}</p>
                 </div>
               );
@@ -390,9 +326,11 @@ export function BurnoutDiagnostic() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg">{t('burnoutDiagnostic.questionProgress', 'Question {{current}} of {{total}}', { current: step + 1, total: QUESTIONS.length })}</CardTitle>
-          <Badge variant="outline">
-            {Math.round(((step + 1) / QUESTIONS.length) * 100)}%
-          </Badge>
+          {step === 0 && history.length > 0 && (
+            <Button variant="ghost" size="sm" onClick={() => setShowHistory(true)}>
+              {t('burnoutDiagnostic.historyTitle', 'Assessment History')}
+            </Button>
+          )}
         </div>
       </CardHeader>
       <CardContent className="space-y-6">
