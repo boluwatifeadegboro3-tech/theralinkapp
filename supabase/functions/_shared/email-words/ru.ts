@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "Тихая неделя. Взгляните, как обстоят дела.",
   "A full week of check-ins": "Целая неделя отметок",
   "Seven days in a row — a real milestone. See how the week looked.": "Семь дней подряд, это настоящее достижение. Посмотрите, какой была неделя.",
+  "How did it go?": "Как всё прошло?",
+  "Tell us what happened, and see what to try next.": "Расскажите, что произошло, и посмотрите, что попробовать дальше.",
   "A moment for today": "Минута для сегодняшнего дня",
   "Morning Stabilization": "Утренняя опора",
   "Before today gets loud. take 60 seconds to stabilize.": "Пока день не стал шумным, уделите 60 секунд, чтобы обрести опору.",

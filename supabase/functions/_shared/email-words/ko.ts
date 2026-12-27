@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "조용한 한 주였어요. 지금 어떤 상태인지 살펴보세요.",
   "A full week of check-ins": "한 주를 꽉 채운 체크인",
   "Seven days in a row — a real milestone. See how the week looked.": "7일 연속, 정말 뜻깊은 이정표예요. 한 주가 어땠는지 확인해 보세요.",
+  "How did it go?": "어땠나요?",
+  "Tell us what happened, and see what to try next.": "어떤 일이 있었는지 알려주시고, 다음에 해 볼 것을 확인하세요.",
   "A moment for today": "오늘을 위한 잠깐의 시간",
   "Morning Stabilization": "아침 안정 시간",
   "Before today gets loud. take 60 seconds to stabilize.": "오늘 하루가 소란스러워지기 전에, 60초만 내어 마음을 안정시켜 보세요.",

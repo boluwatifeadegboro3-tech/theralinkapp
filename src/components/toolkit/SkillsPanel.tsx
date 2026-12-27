@@ -1,3 +1,5 @@
+import { saveToolEntry } from '@/lib/toolEntry';
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { useSay } from '@/i18n/plain';
 import { PRACTICE_GROUP_BY_NAME, NEW_PRACTICE_GROUPS } from '@/config/practiceGroups';
 import { useReading } from '@/hooks/useReading';
@@ -101,6 +103,10 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
   const handleComplete = async (data: { skillId: string; durationSeconds: number; notes?: string; confidenceRating?: number }) => {
     await logPractice(data);
     if (!user) return;
+    // Done, so tomorrow's "How did it go?" is no longer needed.
+    const { error } = await supabase.from('user_tool_entries').update({ completed_at: new Date().toISOString() })
+      .eq('user_id', user.id).eq('tool_type', 'practice_plan').is('completed_at', null).eq('entry_data->>skill_id', data.skillId);
+    if (error) console.warn('practice plan not closed', error);
     if (focusStepId) {
       const next = await finishFocusStep(focusStepId, user.id);
       navigate(next ?? '/dashboard');
@@ -110,6 +116,21 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
       skillCount: new Set(practiceLogs?.map((p) => p.skill_id) || []).size,
       skillPractice: practiceLogs?.length || 0,
     });
+  };
+
+  /** Asks about it at nine the next morning. */
+  const plan = async (skill: Skill): Promise<boolean> => {
+    if (!user) return false;
+    const at = new Date();
+    at.setDate(at.getDate() + 1);
+    at.setHours(9, 0, 0, 0);
+    // Planned again: the newer plan replaces the older one, so we only ask once.
+    const older = await supabase.from('user_tool_entries').update({ dismissed_at: new Date().toISOString() })
+      .eq('user_id', user.id).eq('tool_type', 'practice_plan').is('completed_at', null).eq('entry_data->>skill_id', skill.id);
+    if (older.error) { notifySaveFailed(); return false; }
+    const { error } = await saveToolEntry({ userId: user.id, toolType: 'practice_plan', inProgress: true, followUpAt: at, entryData: { title: read(skill.name), skill_id: skill.id } });
+    if (error) notifySaveFailed();
+    return !error;
   };
 
   const open = (skill: Skill) => {
@@ -193,6 +214,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
           }
         }}
         onComplete={handleComplete}
+        onPlan={plan}
         image={selectedSkill ? imageFor(PRACTICE_GROUP_BY_NAME[selectedSkill.name] ?? selectedSkill.category, 0) ?? undefined : undefined}
       />
       <AchievementUnlockModal achievement={newlyUnlocked} onClose={dismissNewlyUnlocked} />

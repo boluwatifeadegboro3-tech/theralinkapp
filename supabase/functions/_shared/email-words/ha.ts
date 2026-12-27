@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "Mako mai shiru. Duba inda al'amura suke.",
   "A full week of check-ins": "Cikakken mako na rajista",
   "Seven days in a row — a real milestone. See how the week looked.": "Kwana bakwai a jere: babbar nasara ce ta gaske. Duba yadda makon ya kasance.",
+  "How did it go?": "Yaya ya kasance?",
+  "Tell us what happened, and see what to try next.": "Gaya mana abin da ya faru, ka ga abin da za ka gwada na gaba.",
   "A moment for today": "Ɗan lokaci don yau",
   "Morning Stabilization": "Natsuwar Safe",
   "Before today gets loud. take 60 seconds to stabilize.": "Kafin hayaniyar yau ta fara, ɗauki daƙiƙa 60 ka natsu.",

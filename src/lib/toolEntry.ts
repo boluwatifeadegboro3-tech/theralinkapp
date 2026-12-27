@@ -20,16 +20,19 @@ export interface SaveToolEntryParams {
   completedAt?: string;
   /** True only for a practice stopped before the end; it then stays in Saved Work. */
   inProgress?: boolean;
+  /** When to ask how it went; the database sends that notification. */
+  followUpAt?: Date | null;
 }
 
 /** Returns the same shape a direct `.from('user_tool_entries').insert()`
  * call did, so call sites can migrate with a minimal diff. */
-export async function saveToolEntry({ userId, toolType, entryData, completedAt, inProgress }: SaveToolEntryParams) {
+export async function saveToolEntry({ userId, toolType, entryData, completedAt, inProgress, followUpAt }: SaveToolEntryParams) {
   const result = await supabase.from("user_tool_entries").insert({
     user_id: userId,
     tool_type: toolType,
     entry_data: entryData as Json,
     ...(inProgress ? {} : { completed_at: completedAt ?? new Date().toISOString() }),
+    ...(followUpAt ? { follow_up_at: followUpAt.toISOString() } : {}),
   }).select("id");
   if (!result.error && typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent(TOOL_ENTRY_SAVED, { detail: { toolType } }));
@@ -37,6 +40,24 @@ export async function saveToolEntry({ userId, toolType, entryData, completedAt, 
     noticeWriting(entryData);
   }
   return result;
+}
+
+/** Adds to an entry already saved: the second part of an exercise, or a new time for it. */
+export async function updateToolEntry(id: string, { toolType, entryData, done, followUpAt }: { toolType: string; entryData: object; done: boolean; followUpAt?: Date | null }) {
+  const result = await supabase.from("user_tool_entries").update({
+    entry_data: entryData as Json,
+    updated_at: new Date().toISOString(),
+    completed_at: done ? new Date().toISOString() : null,
+    ...(followUpAt ? { follow_up_at: followUpAt.toISOString(), follow_up_sent_at: null } : {}),
+  }).eq("id", id).select("id");
+  // No row back means nothing was changed, which is a failure to the person.
+  const error = result.error ?? (result.data?.length ? null : new Error("not found"));
+  if (!error) {
+    window.dispatchEvent(new CustomEvent(TOOL_ENTRY_SAVED, { detail: { toolType } }));
+    markToolWorkSaved();
+    noticeWriting(entryData);
+  }
+  return { error };
 }
 
 /** Fired after any Toolkit/Moment save succeeds; Today's Focus uses it to finish the open step. */

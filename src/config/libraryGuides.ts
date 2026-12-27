@@ -1041,7 +1041,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     tryIt: { label: 'Open the panicky moment', to: '/moments/panicky' },
     references: [
       'Clark, D. M. (1986). A cognitive approach to panic. Behaviour Research and Therapy, 24(4), 461 to 470.',
-      'Craske, M. G. & Barlow, D. H. (2007). Mastery of Your Anxiety and Panic (4th ed.). Oxford University Press.',
       'National Institute for Health and Care Excellence (2011). Generalised anxiety disorder and panic disorder in adults: management (CG113).',
     ],
   },
@@ -1061,7 +1060,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     references: [
       'Craske, M. G. et al. (2014). Maximizing exposure therapy: an inhibitory learning approach. Behaviour Research and Therapy, 58, 10 to 23.',
       'Abramowitz, J. S., Deacon, B. J. & Whiteside, S. P. H. (2019). Exposure Therapy for Anxiety (2nd ed.). Guilford Press.',
-      'Salkovskis, P. M. (1991). The importance of behaviour in the maintenance of anxiety and panic. Behavioural Psychotherapy, 19(1), 6 to 19.',
     ],
   },
   {

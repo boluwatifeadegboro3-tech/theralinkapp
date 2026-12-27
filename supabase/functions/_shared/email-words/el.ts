@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "Μια ήσυχη εβδομάδα. Ρίξτε μια ματιά στο πού βρίσκονται τα πράγματα.",
   "A full week of check-ins": "Μια ολόκληρη εβδομάδα με check-in",
   "Seven days in a row — a real milestone. See how the week looked.": "Επτά μέρες στη σειρά: ένα πραγματικό ορόσημο. Δείτε πώς ήταν η εβδομάδα.",
+  "How did it go?": "Πώς πήγε;",
+  "Tell us what happened, and see what to try next.": "Πείτε μας τι συνέβη και δείτε τι να δοκιμάσετε μετά.",
   "A moment for today": "Μια στιγμή για σήμερα",
   "Morning Stabilization": "Πρωινή ηρεμία",
   "Before today gets loud. take 60 seconds to stabilize.": "Πριν η μέρα γίνει θορυβώδης, πάρτε 60 δευτερόλεπτα για να ηρεμήσετε.",

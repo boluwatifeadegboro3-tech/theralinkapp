@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "Minggu yang tenang. Lihat bagaimana keadaannya sekarang.",
   "A full week of check-ins": "Seminggu penuh check-in",
   "Seven days in a row — a real milestone. See how the week looked.": "Tujuh hari berturut-turut, pencapaian yang nyata. Lihat bagaimana minggu Anda.",
+  "How did it go?": "Bagaimana hasilnya?",
+  "Tell us what happened, and see what to try next.": "Ceritakan apa yang terjadi, dan lihat apa yang bisa dicoba berikutnya.",
   "A moment for today": "Sejenak untuk hari ini",
   "Morning Stabilization": "Menenangkan Diri di Pagi Hari",
   "Before today gets loud. take 60 seconds to stabilize.": "Sebelum hari ini menjadi riuh, luangkan 60 detik untuk menenangkan diri.",

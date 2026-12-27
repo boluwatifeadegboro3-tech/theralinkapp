@@ -167,6 +167,8 @@ const MAP: Record<string, ToolRouteEntry> = {
   before_goodbye: { itemKey: 'exercise', route: '/tools?tool=before-goodbye', category: 'emotions', isTool: true },
   grief_and_life: { itemKey: 'exercise', route: '/tools?tool=grief-and-life', category: 'emotions', isTool: true },
   after_job_loss: { itemKey: 'exercise', route: '/tools?tool=after-job-loss', category: 'behaviourChange', isTool: true },
+  sleep_change: { itemKey: 'exercise', route: '/tools?tool=sleep-diary', category: 'behaviourChange', isTool: false },
+  practice_plan: { itemKey: 'exercise', route: '/toolkit?view=skills', category: 'toolkit', isTool: false },
   // Not therapeutic tool work.
   focus_path: { itemKey: 'focusPath', route: '/', category: 'home', isTool: false },
 };

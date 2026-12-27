@@ -1,7 +1,7 @@
 import type { LibraryGuide, LibraryGuideCategory } from './libraryGuides';
 import TOPIC_DETAILS from './wellbeingTopicDetails.json';
 
-type TopicDetail = { summary: string; sections: { heading: string; body: string }[] };
+type TopicDetail = { references?: string[]; summary: string; sections: { heading: string; body: string }[] };
 const DETAILS = TOPIC_DETAILS as Record<string, TopicDetail>;
 
 export interface WellbeingArea {
@@ -1063,7 +1063,7 @@ export const WELLBEING_TOPIC_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.flatMa
       summary: detail?.summary ?? snippet(topic.body),
       minutes: Math.max(1, Math.ceil(sections.reduce((n, sec) => n + sec.body.split(/\s+/).length, 0) / 200)),
       sections,
-      references: area.references,
+      references: detail?.references ?? area.references,
       ...(area.id === 'professional-help' ? { tryIt: { label: 'Get human support', to: '/get-help' } } : {}),
     };
   }),

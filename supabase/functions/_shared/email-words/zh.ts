@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "安静的一周。看看目前的情况吧。",
   "A full week of check-ins": "整整一周的签到",
   "Seven days in a row — a real milestone. See how the week looked.": "连续七天，真是一个里程碑。看看这一周过得怎么样。",
+  "How did it go?": "进行得怎么样？",
+  "Tell us what happened, and see what to try next.": "告诉我们发生了什么，看看接下来可以试什么。",
   "A moment for today": "今天的片刻时光",
   "Morning Stabilization": "晨间安定",
   "Before today gets loud. take 60 seconds to stabilize.": "在今天变得喧闹之前，花 60 秒让自己安定下来。",

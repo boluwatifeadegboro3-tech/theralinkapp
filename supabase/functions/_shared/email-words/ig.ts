@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "Izu dị jụụ. Lelee ebe ihe ruru.",
   "A full week of check-ins": "Izu dum nke nnyocha",
   "Seven days in a row — a real milestone. See how the week looked.": "Ụbọchị asaa n'usoro: ezigbo ihe ịga nke ọma. Hụ otú izu ahụ dị.",
+  "How did it go?": "Kedu ka o siri gaa?",
+  "Tell us what happened, and see what to try next.": "Gwa anyị ihe mere, ma hụ ihe ị ga-anwale ọzọ.",
   "A moment for today": "Obere oge maka taa",
   "Morning Stabilization": "Ịdajụ Onwe n'Ụtụtụ",
   "Before today gets loud. take 60 seconds to stabilize.": "Tupu mkpọtụ nke taa amalite, were sekọnd 60 mee ka obi ruo gị ala.",

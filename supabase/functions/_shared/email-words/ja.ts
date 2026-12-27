@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "静かな1週間でした。今の状況を見てみましょう。",
   "A full week of check-ins": "1週間、毎日チェックイン",
   "Seven days in a row — a real milestone. See how the week looked.": "7日連続は、大きな節目です。どんな1週間だったか見てみましょう。",
+  "How did it go?": "どうでしたか？",
+  "Tell us what happened, and see what to try next.": "何があったか教えてください。次に試すことも見てみましょう。",
   "A moment for today": "今日のひととき",
   "Morning Stabilization": "朝の安定タイム",
   "Before today gets loud. take 60 seconds to stabilize.": "今日が慌ただしくなる前に、60秒で心を落ち着けましょう。",

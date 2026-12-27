@@ -1,5 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { EXERCISE_GROUPS } from '@/config/exerciseLibrary';
+import { REAL_EXERCISES } from '@/config/realExercises';
+import { EXERCISE_INTROS } from '@/config/realExercises/intros';
+import { RealExerciseView } from './real/RealExerciseView';
+import { SleepDiaryView } from './real/SleepDiaryView';
+import { WithIntro } from './real/WithIntro';
 import { LibraryExerciseView } from './new-exercises/LibraryExerciseView';
 import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';
@@ -27,6 +32,14 @@ import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
 import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, AfterBetrayal, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, UnderTheAnger, LetterToSomeoneYouMiss, ComparisonCheck, AskForWhatYouNeed, ThreeGoodThings, MoneyWorryPlan, ImposterCheck, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
+
+/** The exercise's own screen, or the newer step-by-step one when it has been written. */
+function componentFor(id: string, title: string, component: React.ReactNode): React.ReactNode {
+  if (id === 'sleep-diary') return <SleepDiaryView title={title} />;
+  if (REAL_EXERCISES[id]) return <RealExerciseView id={id} title={title} />;
+  if (EXERCISE_INTROS[id]) return <WithIntro key={id} intro={EXERCISE_INTROS[id]}>{component}</WithIntro>;
+  return component;
+}
 
 export interface ToolDef {
   id: string;
@@ -265,7 +278,7 @@ export function useToolSections(t: (key: string) => string): Section[] {
       title: read(e.title),
       description: read(e.summary),
       time: read(e.time),
-      component: <LibraryExerciseView id={e.id} />,
+      component: componentFor(e.id, read(e.title), <LibraryExerciseView id={e.id} />),
     }))),
   };
   return [...SECTION_STRUCT.map((s) => ({
@@ -279,7 +292,7 @@ export function useToolSections(t: (key: string) => string): Section[] {
       description: t(`allToolsHub.sections.${s.id}.tools.${tl.id}.description`),
       // Past results has no length. An empty text comes back as its own name, so never show that.
       time: tl.id === 'assessment-history' ? '' : t(`allToolsHub.sections.${s.id}.tools.${tl.id}.time`),
-      component: tl.component,
+      component: componentFor(tl.id, t(`allToolsHub.sections.${s.id}.tools.${tl.id}.title`), tl.component),
       externalPath: tl.externalPath,
     })),
   })), library];

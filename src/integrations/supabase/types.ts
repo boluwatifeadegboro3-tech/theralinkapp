@@ -7904,6 +7904,8 @@ export type Database = {
           created_at: string | null
           dismissed_at: string | null
           entry_data: NonNullable<Json>
+          follow_up_at: string | null
+          follow_up_sent_at: string | null
           id: string
           is_shared_with_therapist: boolean
           tool_type: string
@@ -7916,6 +7918,8 @@ export type Database = {
           created_at?: string | null
           dismissed_at?: string | null
           entry_data?: NonNullable<Json>
+          follow_up_at?: string | null
+          follow_up_sent_at?: string | null
           id?: string
           is_shared_with_therapist?: boolean
           tool_type: string
@@ -7927,6 +7931,8 @@ export type Database = {
           created_at?: string | null
           dismissed_at?: string | null
           entry_data?: NonNullable<Json>
+          follow_up_at?: string | null
+          follow_up_sent_at?: string | null
           id?: string
           is_shared_with_therapist?: boolean
           tool_type?: string

@@ -6,7 +6,7 @@ import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import { FocusTopicPicker } from '@/components/toolkit/FocusTopicPicker';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { topicsForFocus } from '@/config/focusTopics';
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useHideRepeatedToolTitle } from '@/hooks/useHideRepeatedToolTitle';
 import { Clock, ChevronRight, ArrowLeft, Star, Bookmark, BookOpen } from 'lucide-react';
 import { FeatureInfo } from '@/components/ui/feature-info';
@@ -16,6 +16,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ToolFrame, type ToolStage } from './toolFrame';
+import { FollowUpCard } from './real/FollowUpCard';
 import { useNeedGroups, type ToolDef } from './useToolSections';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 import { BookmarkButton } from '@/components/tracks/BookmarkButton';
@@ -203,7 +205,12 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   const fromPicker = useRef(false);
   // Each exercise keeps its own typed state, so the hub watches typing inside
   // the open exercise and asks before anything would throw it away.
-  const { onInputCapture, hasUnsavedWork, reset: resetTypedWork } = useTypedWorkTracker();
+  const { onInputCapture, hasUnsavedWork: hasTypedWork, reset: resetTypedWork } = useTypedWorkTracker();
+  // Step-by-step exercises say which page they are on and whether answers wait to be saved.
+  const [toolStage, setToolStage] = useState<ToolStage | null>(null);
+  const unsavedAnswers = useRef(false);
+  const setUnsaved = useCallback((unsaved: boolean) => { unsavedAnswers.current = unsaved; }, []);
+  const hasUnsavedWork = useCallback(() => unsavedAnswers.current || hasTypedWork(), [hasTypedWork]);
   const toolGuard = useUnsavedChangesGuard(hasUnsavedWork);
   const [pendingLeave, setPendingLeave] = useState<(() => void) | null>(null);
   const leaveTool = useCallback((action: () => void) => {
@@ -218,6 +225,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     const action = pendingLeave;
     setPendingLeave(null);
     resetTypedWork();
+    unsavedAnswers.current = false;
     action?.();
   };
   const returnTo = safeReturnRoute(searchParams.get('returnTo'));
@@ -234,6 +242,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       if (fromPicker.current) { fromPicker.current = false; setActiveSectionId(null); }
     }
   }), [leaveTool, openedDirectly, returnTo, navigate]);
+  const toolFrame = useMemo(() => ({ setStage: setToolStage, setUnsaved, leave: backFromTool }), [setUnsaved, backFromTool]);
   const sectionReturn = (sectionId: string) => {
     const params = new URLSearchParams(searchParams);
     params.delete('tool');
@@ -389,7 +398,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     const libraryGuide = TOOL_READS[activeTool.id];
     return (
       <div className="space-y-5">
-        <PhotoHeader
+        {(!toolStage || toolStage === 'intro') && <PhotoHeader
           image={sectionPhoto(activeSection.id)}
           kicker={[activeTool.time, activeSection.label].filter(Boolean).join(' · ')}
           title={activeTool.title}
@@ -405,12 +414,12 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
               />
             </div>
           }
-        />
-        <div onInputCapture={onInputCapture} ref={toolFrameRef}>{activeTool.component}</div>
-        <div key={activeTool.id} className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+        />}
+        <div onInputCapture={onInputCapture} ref={toolFrameRef}><ToolFrame.Provider value={toolFrame}>{activeTool.component}</ToolFrame.Provider></div>
+        {(!toolStage || toolStage === 'done') && <div key={activeTool.id} className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
           <ExerciseFeedback onSubmit={(response) => submitToolFeedback(activeTool.id, response)} onComment={(response, comment) => submitToolComment(activeTool.id, response, comment)} />
-        </div>
-        {libraryGuide && (
+        </div>}
+        {libraryGuide && (!toolStage || toolStage === 'done') && (
           <Link
             to={withReturnRoute(`/library?guide=${libraryGuide.id}`, `/toolkit?tool=${activeTool.id}`)}
             className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
@@ -474,6 +483,8 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   // Hub overview
   return (
     <div className="space-y-8">
+      <FollowUpCard onOpen={(toolId) => { const section = SECTIONS.find((x) => x.tools.some((tl) => tl.id === toolId)); if (section) { fromPicker.current = true; setActiveSectionId(section.id); setActiveToolId(toolId); } }} />
+
       {/* Therapist-assigned tools */}
       <TherapistAssignedSection onOpen={(assignment) => { if (opensExternally(assignment)) { window.open(externalAssignmentUrl(assignment)!, '_blank', 'noopener,noreferrer'); return; } navigate(assignmentRoute(assignment)); }} />
 

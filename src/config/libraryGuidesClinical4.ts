@@ -101,7 +101,7 @@ If the phobia is limiting their life, gently encourage them to seek treatment. I
 - You are avoiding necessary medical or dental care
 - You have several fears, or panic attacks as well
 
-Psychological therapy services can offer exposure-based CBT, often without a long wait. If you feel unsafe, please use Get help now.`,
+Psychological therapy services can offer exposure-based CBT, and it often needs only a few sessions. If you feel unsafe, please use Get help now.`,
       },
     ],
     tryIt: { label: 'Open Fear ladder', to: '/tools?tool=exposure-ladder' },

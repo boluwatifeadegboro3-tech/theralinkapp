@@ -196,6 +196,8 @@ const words: Record<string, string> = {
   "A quiet week. Take a look at where things stand.": "En lugn vecka. Ta en titt på hur läget är.",
   "A full week of check-ins": "En hel vecka med incheckningar",
   "Seven days in a row — a real milestone. See how the week looked.": "Sju dagar i rad, en riktig milstolpe. Se hur veckan såg ut.",
+  "How did it go?": "Hur gick det?",
+  "Tell us what happened, and see what to try next.": "Berätta vad som hände och se vad du kan prova härnäst.",
   "A moment for today": "En stund för dagen",
   "Morning Stabilization": "Stadig morgon",
   "Before today gets loud. take 60 seconds to stabilize.": "Ta 60 sekunder för att hitta stadigheten innan dagen drar i gång.",
