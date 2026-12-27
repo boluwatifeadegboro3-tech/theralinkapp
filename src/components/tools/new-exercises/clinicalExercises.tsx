@@ -116,32 +116,6 @@ export function PrepareForAppointment() {
   );
 }
 
-/** Job loss: feelings, money, routine and what matters next. */
-export function AfterJobLoss() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'after_job_loss',
-        title: 'After losing a job',
-        summary: 'Sort out how you feel, the practical next steps and what you want next, one piece at a time.',
-        howTo: [
-          'Name how you are feeling about it.',
-          'Pick the first practical step, especially about money.',
-          'Set a simple daily routine.',
-          'Remind yourself what you bring, beyond a job title.',
-        ],
-        fields: [
-          { id: 'feel', label: 'How I am feeling', options: ['Shocked', 'Angry', 'Worried about money', 'Ashamed', 'Relieved', 'Lost'] },
-          { id: 'first', label: 'The first practical step', options: ['Look at my money and bills', 'Get free money or benefits advice', 'Update my CV', 'Tell people I am looking', 'Check my redundancy rights'] },
-          { id: 'routine', label: 'My simple daily routine', hint: 'For example: up at 7, walk, two hours of applications, call a friend.' },
-          { id: 'bring', label: 'What I bring, beyond my job title', hint: 'For example: I am reliable, good with people, I can fix things.' },
-        ],
-        saveLabel: 'Save my plan',
-      }}
-    />
-  );
-}
-
 /** Panic: record each attack to collect evidence (Clark's cognitive model). */
 export function PanicRecord() {
   return (

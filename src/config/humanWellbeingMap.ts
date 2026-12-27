@@ -405,22 +405,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Workplace anxiety and difficult managers",
-        "body": "Distinguish a feared evaluation from actual mistreatment. Prepare for a conversation by identifying facts, effects and a concrete request. If bullying or discrimination is present, consider confidential advice and documentation rather than simply challenging your thoughts. Professional confidence does not require accepting disrespect. Practical workplace support and emotional support can address different parts of the same situation."
+        "body": "It is Sunday, half past four, and the weekend is over in your stomach. You hear the sound of your manager’s message in the supermarket, although your phone is switched off. This read is about being afraid at work: how to tell nerves from bad treatment, and what you can do about each."
       },
       {
         "title": "Unemployment and job-search pressure",
-        "body": "Repeated applications and uncertain income can create shame and fatigue. A rejection usually provides limited information about your overall ability. Consider a realistic amount of job-search work and a stopping time rather than making every waking hour an application period. Seek practical advice about benefits, debt or training where relevant. Rest is not proof that you are insufficiently committed to finding work."
+        "body": "You have sent sixty applications. Eleven people have written “unfortunately”. The others have not written at all. Somebody at a party asks what you do, and you go to the toilet. This read is about being without work: what it does to people, and how to get through it without losing yourself."
       },
       {
         "title": "Imposter feelings and starting something new",
-        "body": "Being new involves not knowing things. Ask what is genuinely expected at this stage and which skills require practice or instruction. Keep feedback specific rather than turning it into a judgment about belonging. If expectations are unclear, ask for priorities. Confidence may develop through experience; it does not have to arrive before you begin."
+        "body": "It is your third week. Everyone uses abbreviations. You nod. In your head you are already packing your things, because any moment now somebody is going to say, “There has been a mistake.” This read is about feeling like a fraud, and about the uncomfortable but perfectly normal stage of not knowing how things work yet."
       },
       {
         "title": "Career change, dissatisfaction and meaning",
-        "body": "A job can provide income without satisfying every value. Explore whether the issue is the role, workplace conditions, current capacity or a broader change in priorities. Significant changes need practical planning, especially when others depend on your income. You can investigate an option without committing immediately. Purpose can also come from relationships and life outside paid work."
+        "body": "On paper it is a good job. Your mother is proud of it. And at half past two in the afternoon you look out of the window and think, “Thirty more years?” This read is about being unhappy at work without a good reason, or with a very good one, and about how to find out what needs to change."
       }
     ],
-    "support": "Use employment, legal or financial advice for practical decisions. A therapist may help with emotional strain, but cannot replace those specialist services.",
+    "support": "If work is making you ill, talk to your doctor, and to someone who knows employment law where you live, such as a union or a free advice service. A therapist can help with what it does to you. If you think about ending your life, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "World Health Organization (2022). Guidelines on mental health at work."
@@ -433,22 +433,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Bills, debt and uncertainty",
-        "body": "Money distress is often about a real resource gap, not simply a negative mindset. Separate immediate essentials from longer-term concerns and seek qualified debt or benefits advice. Looking at one account or document at an agreed time may be more manageable than repeated checking. Avoid making major financial commitments to relieve a feeling quickly. Practical options depend on where you live and your circumstances."
+        "body": "There is a drawer in the kitchen. Everybody in the house knows about it. You put the envelopes in it, the ones with the little window. This read is about money worries: why it is so hard to look, what really comes first, and how to get from fear to a plan, or at least to a phone call."
       },
       {
         "title": "Money shame and comparison",
-        "body": "Financial circumstances reflect opportunity, health, family duties and many factors beyond effort. Shame can make it harder to ask for advice or open letters. Describe the situation factually rather than labelling yourself irresponsible or behind. Comparing visible spending tells you little about someone else’s debt or support. You deserve respectful advice regardless of how the situation began."
+        "body": "Your friends want to split the bill equally. You had the soup. You say “Sure!”, and do the sums under the table. This read is about being ashamed of money, about what other people’s kitchens and holidays do to us, and about how it gets easier when one person knows."
       },
       {
         "title": "Pressure to provide and financial dependence",
-        "body": "Supporting others can create a conflict between care and capacity. Consider what you can reliably provide, what belongs to another person and where outside assistance is needed. Dependence may involve power and safety, especially if someone controls access to money. Confidential specialist support may be needed before confronting financial control. A boundary must account for real risk, not only confidence."
+        "body": "Every month on the fifth you send money home. Nobody asks what is left over. Or it is the other way round: you have to ask for money each time you need shoes. This read is about both ends of the same rope: having to provide for others, and having to depend on somebody."
       },
       {
         "title": "Spending guilt and money disagreements",
-        "body": "A disagreement can involve different values and different levels of security. Discuss specific commitments and limits rather than moral labels about spending. Basic care is not an indulgence that must be justified through suffering. If buying or gambling feels difficult to control, seek support for that pattern instead of relying on stricter self-punishment. This collection does not provide investment recommendations."
+        "body": "One of you turns the lights off behind the other. One of you says, “We only live once.” It is about a coffee machine, and it is not about a coffee machine. This read is about feeling guilty when you spend, about arguing over money, and about what is usually underneath."
       }
     ],
-    "support": "Contact a qualified debt, welfare or financial-abuse service for practical help. If distress affects safety, use Get help rather than trying to solve the finances alone.",
+    "support": "For debts, rent and benefits, a free debt or welfare advice service can do more than any exercise. If somebody controls your money, contact a domestic abuse service. If money makes you think about ending your life, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "Money and Pensions Service. Money worries and mental health resources. https://www.moneyhelper.org.uk/"
@@ -461,22 +461,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Exams and academic expectations",
-        "body": "An exam measures performance under particular conditions, not your worth or entire intelligence. Prepare with specific priorities and realistic blocks rather than trying to cover everything at once. If anxiety becomes overwhelming, speak to a tutor or student support service about adjustments. A calming exercise can support preparation but is not a replacement for time, resources or appropriate academic accommodations."
+        "body": "You have read the same page four times. On the desk there are three different coloured pens and a cold cup of tea. In your head you are already explaining to your parents why you failed. This read is about being afraid of exams: what it does, how you can learn so that it stays, and what helps on the day itself."
       },
       {
         "title": "Procrastination and coursework overload",
-        "body": "Clarify the first visible action: opening instructions, choosing one question or asking for guidance. Avoid repeatedly rewriting the whole plan instead of beginning. Tasks may be difficult because instructions are unclear, energy is low or support is missing. Those barriers deserve attention. A small start is an option, not a demand to work through illness or exhaustion."
+        "body": "Four deadlines, all on Friday. You made a wonderful timetable, with colours. It took you all afternoon. This read is about when there is too much work for your course and you cannot begin: how to find the end of the thread, and what you may drop."
       },
       {
         "title": "Concentration and learning frustration",
-        "body": "Trouble concentrating can be affected by sleep, stress, environment, health or learning needs. It should not be taken as evidence that you are unintelligent. Try a more accessible format or a lower-distraction setting if available. Ask about learning support when difficulties persist. Theralink cannot determine ADHD, a learning disability or another diagnosis from how studying feels."
+        "body": "Your eyes have reached the bottom of the page. You yourself got off at line three. You read it again. A bird, a message, a thought about lunch. This read is about not being able to concentrate, and about how learning feels when it is hard for you: what may be behind it, and what you can change."
       },
       {
         "title": "Student loneliness and uncertain direction",
-        "body": "Moving into education can change identity, support and routine at the same time. An activity with repeated contact may make connection easier than a large social event. Decisions about courses or careers can remain exploratory. Talk to a qualified adviser and consider practical constraints alongside interests. You do not need to know your entire future before asking for help with this term."
+        "body": "These are supposed to be the best years of your life. You are eating toast in your room, and through the wall you can hear other people laughing. You are not even sure that you picked the right subject. This read is about being lonely among thousands of people, and about not knowing where all this is going."
       }
     ],
-    "support": "Student support, disability services, tutors and clinicians can help with different aspects of learning. Ask early rather than waiting for grades to deteriorate.",
+    "support": "Talk to a tutor, a student support service or a doctor early, and not only when the marks drop. They can change deadlines, find out about learning difficulties and get you treatment. If you think about ending your life, get help now. No exam is worth that.",
     "references": [
       "Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond (3rd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."

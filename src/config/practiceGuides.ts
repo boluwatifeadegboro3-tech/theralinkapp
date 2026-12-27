@@ -707,4 +707,59 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     skip: 'If the list frightens you, ask somebody to look at it with you.',
     basis: 'Problem-solving therapy',
   },
+  'Five-Step Problem-Solving': {
+    steps: [
+      'Write the problem down as one sentence: what, when, with whom.',
+      'List five ways out, silly ones too. Do not judge them yet.',
+      'Choose one, do the first step today, and look at it again in a week.',
+    ],
+    why: 'In your head, a problem is a fog. On paper it has edges, and you can take hold of it somewhere.',
+    stuck: 'If you cannot think of any way out, ask what you would tell a friend, or ask a friend.',
+    skip: 'If nothing can be done about it, this is not the right practice. Go for something that comforts you.',
+    basis: 'Problem-solving therapy',
+  },
+  '3-Minute Breathing Space': {
+    steps: [
+      'For one minute, notice what is there: thoughts, mood, body. You do not have to change it.',
+      'For one minute, follow only your breath.',
+      'For one minute, feel your whole body again, and then go back to what is next.',
+    ],
+    why: 'It interrupts the rush. You do not come out of it relaxed, but you do come out of it awake.',
+    stuck: 'If the breath makes you uneasy, feel your feet on the floor instead.',
+    skip: 'If you feel far away or unreal when you look inwards, look around the room, and name what you see.',
+    basis: 'Mindfulness-based cognitive therapy',
+  },
+  'Speak Up Once': {
+    steps: [
+      'Before the meeting or the meal, write down one sentence that you want to say, or one question.',
+      'Say it in the first ten minutes. The longer you wait, the bigger it gets.',
+      'Afterwards, write down what happened. Not how you sounded.',
+    ],
+    why: 'Each time that you wait, your silence proves to you that you had nothing to say. One sentence is enough to break that.',
+    stuck: 'If your voice shakes, let it shake. Speak a little slower, and to one friendly face.',
+    skip: 'If you are punished for speaking up, the problem is not your confidence. Get advice first.',
+    basis: 'Behavioural experiments, from CBT',
+  },
+  'Morning Intention': {
+    steps: [
+      'Before you pick up your phone, ask, “How do I want to be with people today?”',
+      'Choose one word: patient, honest, slow, brave.',
+      'Think of one moment today when you will need it.',
+    ],
+    why: 'A to-do list says what you will do. This says who you will be while you do it, and that is often what stays with you.',
+    stuck: 'If no word comes, take yesterday’s.',
+    skip: 'On a very bad morning, the only intention is to get up. That will do.',
+    basis: 'Acceptance and commitment therapy',
+  },
+  'Power of Small Brave Acts': {
+    steps: [
+      'Choose something that makes your stomach flutter a little. A little, not a lot.',
+      'Do it today, before you have thought about it for too long.',
+      'Then ask yourself, “What do I know now that I did not know this morning?”',
+    ],
+    why: 'We often wait for confidence, so that we can begin. It mostly works the other way round. First you do it, shaking, and then the confidence comes.',
+    stuck: 'If you keep putting it off, halve it.',
+    skip: 'Brave does not mean dangerous. If somebody could hurt you, do not practise on them.',
+    basis: 'Exposure, from CBT',
+  },
 };

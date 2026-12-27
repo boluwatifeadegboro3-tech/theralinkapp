@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Slider } from '@/components/ui/slider';
 import { supabase } from '@/integrations/supabase/client';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
@@ -23,7 +22,6 @@ type Outcome = 'done' | 'avoided' | 'partial';
 interface Challenge {
   id: string;
   description: string;
-  difficulty: number;
   outcome: Outcome | null;
   reflection: string;
   created_at: string;
@@ -53,7 +51,6 @@ export function SocialConfidenceTracker() {
   const [loading, setLoading] = useState(true);
   const [addingNew, setAddingNew] = useState(false);
   const [newDesc, setNewDesc] = useState('');
-  const [newDifficulty, setNewDifficulty] = useState(5);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -71,7 +68,6 @@ export function SocialConfidenceTracker() {
       return {
         id: row.id,
         description: (d?.description as string) || '',
-        difficulty: (d?.difficulty as number) || 5,
         outcome: (d?.outcome as Outcome | null) || null,
         reflection: (d?.reflection as string) || '',
         created_at: row.created_at,
@@ -95,12 +91,11 @@ export function SocialConfidenceTracker() {
     const { error } = await saveToolEntry({
       userId: user.id,
       toolType: 'social_confidence',
-      entryData: { description: newDesc.trim(), difficulty: newDifficulty, outcome: null, reflection: '' },
+      entryData: { description: newDesc.trim(), outcome: null, reflection: '' },
     });
     if (!error) {
       setChallenges(await fetchChallenges(user.id));
       setNewDesc('');
-      setNewDifficulty(5);
       setAddingNew(false);
       triggerIntelligenceUpdate();
       notifySaved(t('socialConfidence.toastAddedTitle'));
@@ -121,7 +116,6 @@ export function SocialConfidenceTracker() {
       .update({
         entry_data: {
           description: updated.description,
-          difficulty: updated.difficulty,
           outcome: updated.outcome,
           reflection: updated.reflection,
         },
@@ -187,13 +181,6 @@ export function SocialConfidenceTracker() {
               onChange={e => setNewDesc(e.target.value)}
               autoFocus
             />
-            <div className="space-y-1">
-              <div className="flex justify-between text-xs text-muted-foreground">
-                <span>{t('socialConfidence.difficultyLabel', { value: newDifficulty })}</span>
-                <span>{newDifficulty <= 3 ? t('socialConfidence.difficultyLow') : newDifficulty <= 6 ? t('socialConfidence.difficultyMedium') : t('socialConfidence.difficultyHigh')}</span>
-              </div>
-              <Slider value={[newDifficulty]} onValueChange={([v]) => setNewDifficulty(v)} min={1} max={10} step={1} className="py-1" aria-label={t('socialConfidence.difficultyLabel', { value: newDifficulty })} />
-            </div>
             <div className="flex gap-2">
               <Button size="sm" onClick={addChallenge} disabled={saving || !newDesc.trim()} className="flex-1">
                 {saving ? t('socialConfidence.saving') : t('socialConfidence.addChallenge')}
@@ -242,7 +229,6 @@ export function SocialConfidenceTracker() {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{c.description}</p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-xs text-muted-foreground">{t('socialConfidence.difficultyShort', { value: c.difficulty })}</span>
                         {c.outcome && (
                           <span className={`text-xs px-1.5 py-0.5 rounded border ${outcomeColors[c.outcome]}`}>
                             {outcomeLabels[c.outcome]}

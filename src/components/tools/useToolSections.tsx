@@ -27,8 +27,8 @@ import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
 import { ButterflyTap, ParkTheWorry, OneSmallWin } from './new-exercises/quickReliefExtra';
-import { AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PrepareForAppointment, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
-import { TestAWorry, SolveOneProblem, ThreeGoodThings, MoneyWorryPlan, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
+import { AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PrepareForAppointment, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { TestAWorry, SolveOneProblem, ThreeGoodThings, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
 function componentFor(id: string, title: string, component: React.ReactNode): React.ReactNode {
@@ -141,7 +141,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'relapse-plan', component: <RelapsePlan /> },
       { id: 'gambling-barriers', component: <GamblingBarriers /> },
       { id: 'screen-reset', component: <ScreenReset /> },
-      { id: 'money-worry-plan', component: <MoneyWorryPlan /> },
+      { id: 'money-worry-plan', component: null },
       { id: 'work-conversation', component: <WorkConversation /> },
       { id: 'sleep-diary', component: <SleepDiary /> },
       { id: 'loved-one-uses', component: <LovedOneUses /> },
@@ -154,7 +154,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'pacing-plan', component: <PacingPlan /> },
       { id: 'cycle-mood-diary', component: <CycleMoodDiary /> },
       { id: 'prepare-for-appointment', component: <PrepareForAppointment /> },
-      { id: 'after-job-loss', component: <AfterJobLoss /> },
+      { id: 'after-job-loss', component: null },
       { id: 'new-parent-check', component: null },
       { id: 'carer-load', component: <CarerLoad /> },
       { id: 'sensory-profile', component: <SensoryProfile /> },
@@ -329,7 +329,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'running-empty',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'after-job-loss', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back', 'pacing-plan', 'living-with-illness', 'money-worry-plan', 'work-conversation'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back', 'pacing-plan', 'living-with-illness', 'work-conversation'],
   },
   {
     id: 'new-habit',
@@ -369,6 +369,8 @@ const JOINS_TOPIC: Record<string, string[]> = {
   loneliness: ['reach-out', 'lonely-ease'],
   'grief-loss': ['letter-someone-you-miss', 'before-goodbye', 'grief-and-life'],
   'fertility-baby-loss': ['fertility-care-plan'],
+  money: ['money-worry-plan'],
+  'work-study': ['after-job-loss'],
 };
 
 export function useNeedGroups(t: (key: string) => string): Section[] {

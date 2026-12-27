@@ -87,35 +87,6 @@ export function ThreeGoodThings() {
   );
 }
 
-/** Money worry: turn a cloud of dread into one known number and one next step (problem-solving therapy). */
-export function MoneyWorryPlan() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'money_worry_plan',
-        title: 'Money worry plan',
-        summary: 'Look at one money worry clearly, separate what you know from what you fear, and choose one step you can take this week.',
-        howTo: [
-          'Pick the one money worry that takes up most of your head right now.',
-          'Write down what you actually know, including any numbers, even rough ones.',
-          'Notice what your mind is predicting will happen.',
-          'Choose one small, specific step and when you will take it.',
-        ],
-        fields: [
-          { id: 'worry', label: 'The money worry taking up most space', hint: 'For example: I am behind on my energy bill and I do not know how far.' },
-          { id: 'kind', label: 'What kind of worry is it?', options: ['A bill or debt', 'Not enough coming in', 'An unexpected cost', 'Supporting someone else', 'Spending I feel bad about', 'Not knowing where I stand'] },
-          { id: 'known', label: 'What do you actually know? Put in any numbers you have', hint: 'For example: last bill was £186, due on the 28th. I have £90 until payday.' },
-          { id: 'fear', label: 'What is your mind telling you will happen?', hint: 'For example: they will cut me off and I will never catch up.' },
-          { id: 'step', label: 'One step you could take', options: ['Check the exact amount owed', 'Call or message the company about a payment plan', 'Speak to a free debt advice service', 'List what comes in and goes out this month', 'Tell someone I trust', 'Pause one regular cost'] },
-          { id: 'when', label: 'When will you do it?', hint: 'A day and a time. For example: Tuesday at 10, before work.' },
-          { id: 'after', label: 'How did it feel once you had done it? (fill in afterwards)', hint: 'Many people find the worry shrinks once the real number is known.' },
-        ],
-        saveLabel: 'Save my plan',
-      }}
-    />
-  );
-}
-
 /** A hard conversation at work: plan what to say, what to ask for and how to stay steady (assertiveness, DEAR MAN). */
 export function WorkConversation() {
   return (
