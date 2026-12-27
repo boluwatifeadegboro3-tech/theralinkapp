@@ -1,0 +1,199 @@
+/**
+ * Fuller guidance for a daily practice, by its name in the database: three
+ * clear steps, why it helps, what to do when it isn't working and when to
+ * leave it out. Shown through read(). A practice without a guide keeps the
+ * instructions stored with it.
+ */
+export interface PracticeGuide {
+  steps: string[];
+  why: string;
+  stuck: string;
+  skip: string;
+  basis: string;
+  /** For a practice that happens later (tonight, tomorrow morning): do it, then come back. */
+  later?: true;
+}
+
+const CBTI = 'CBT for insomnia, the first treatment sleep doctors recommend';
+const ACTIVATION = 'Behavioural activation, a treatment NICE recommends for depression';
+const WORRY = 'CBT for worry';
+const POSITIVE = 'Research on positive emotion. The effects are real but modest';
+
+const windDown: PracticeGuide = {
+  steps: [
+    'About an hour before bed, dim the lights and put your phone out of reach.',
+    'Do one or two slow things, such as a warm shower or an easy book.',
+    'Go to bed when your eyes are heavy, not because of the clock.',
+  ],
+  why: 'Sleep comes when your body is sleepy and your mind has stopped working. A slower hour gives both a chance.',
+  stuck: 'Do not turn it into a list to get right. Keep the one part that feels best, and give it a week.',
+  skip: 'If you have a baby or work shifts, ten slow minutes are enough. If you gasp in your sleep, see a doctor.',
+  basis: CBTI, later: true,
+};
+const worryTime: PracticeGuide = {
+  steps: [
+    'Choose 15 minutes later today for worrying, not close to bedtime.',
+    'When a worry comes early, write down two or three words and go back to what you were doing.',
+    'At your worry time, read the list. Plan one step for anything you can change, and let the rest go for today.',
+  ],
+  why: 'A worry is easier to put down when it has a time of its own. Many are smaller, or gone, by the time you get there.',
+  stuck: 'If worries keep pushing in, that is normal in the first week. Write the words down again each time. It is the coming back that you are practising.',
+  skip: 'If the worry is about someone being in danger, do not put it off. Get help now.',
+  basis: WORRY, later: true,
+};
+const oneThing: PracticeGuide = {
+  steps: [
+    'Pick one thing that takes under five minutes, such as rinsing the cups.',
+    'Do only that. Put your phone down while you do it.',
+    'Stop and notice that it is done. Then rest, or do one more.',
+  ],
+  why: 'Low mood waits for energy before it starts. Starting small often brings a little of that energy with it.',
+  stuck: 'Make it smaller: one cup, not the sink. Two minutes still count.',
+  skip: 'If you are ill or worn out, rest is the right thing. If you have felt this way for two weeks or more, tell a doctor or therapist.',
+  basis: ACTIVATION,
+};
+const savour: PracticeGuide = {
+  steps: [
+    'Choose one pleasant thing you are about to have anyway: a hot drink, sun on your face, a song.',
+    'Slow down. Notice what you see, smell, hear and feel.',
+    'Stay with it for three more breaths than you normally would.',
+  ],
+  why: 'Good moments pass quickly when you are low or busy. Staying a little longer gives them time to reach you.',
+  stuck: 'If you feel nothing, that can be part of low mood, not a failure. Notice one plain detail, such as the warmth, and leave it there.',
+  skip: 'If slowing down brings up painful memories, choose something active instead, such as a walk.',
+  basis: POSITIVE,
+};
+const threeThings: PracticeGuide = {
+  steps: [
+    'Think of three things from today that were good, or less bad. Small ones count.',
+    'For each one, say what part you or someone else played in it.',
+    'Stay with the best one for a moment before you move on.',
+  ],
+  why: 'A tired or low mind keeps the bad parts of a day and drops the rest. This puts some of the rest back.',
+  stuck: 'If nothing comes, name one thing that was bearable. Two or three times a week can work better than every day.',
+  skip: 'If it feels like pretending, or makes you feel guilty, leave it out. You do not have to be grateful for something that hurt you.',
+  basis: POSITIVE,
+};
+
+export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
+  'Same Wake-Up Time': {
+    steps: [
+      'Pick a time you can keep every day, weekends too.',
+      'Get up when the alarm goes, even after a bad night.',
+      'Get daylight soon after. A window works if you cannot go out.',
+    ],
+    why: 'Your body clock is set by your morning, not your evening. A steady morning helps you feel sleepy at about the same time each night.',
+    stuck: 'The first few days can feel worse. That is common. Keep the time, and go to bed when you feel sleepy, not just tired.',
+    skip: 'If you work nights, have a new baby, or have bipolar disorder or epilepsy, ask your doctor or therapist what fits you.',
+    basis: CBTI, later: true,
+  },
+  'Wind-Down Hour': windDown,
+  'Wind-Down for Sleep': windDown,
+  'Back to Bed Rule': {
+    steps: [
+      'If you have been awake for what feels like 20 minutes, get up. Do not check the clock.',
+      'Sit somewhere with low light and do something quiet and a little dull.',
+      'Go back to bed when your eyes are heavy. Do it again if you need to.',
+    ],
+    why: 'Hours of lying awake teach your body that bed is for being awake. Getting up breaks that link, and going back sleepy builds a better one.',
+    stuck: 'It can mean less sleep for the first few nights. Put a blanket and a book ready in the evening, so getting up is easier.',
+    skip: 'If getting up at night is not safe for you, because of falls, pain, pregnancy or dizziness, stay in bed and listen to something calm. If you have bipolar disorder or epilepsy, ask your doctor first.',
+    basis: CBTI, later: true,
+  },
+  'Body Scan for Sleep': {
+    steps: [
+      'Lie down comfortably. Bring your attention to your feet and let them go heavy.',
+      'Move slowly upwards: legs, belly, chest, hands, arms, shoulders, face.',
+      'When your mind wanders, go back to the last part you remember. There is no need to finish.',
+    ],
+    why: 'Trying to sleep keeps you awake. Giving your attention something plain to rest on takes the trying away.',
+    stuck: 'Do not use it to make sleep come. Think of it as resting. Trying it in the daytime first can help.',
+    skip: 'If paying attention to your body makes you anxious or brings back memories, open your eyes and listen to a quiet sound instead.',
+    basis: 'Relaxation, one part of treatment for insomnia',
+  },
+  'Cognitive Shuffle': {
+    steps: [
+      'Think of an ordinary word, such as “garden”.',
+      'For the first letter, picture things that start with it, one at a time: a grape, a goat, a guitar.',
+      'When you run out, take the next letter. Lose your place as often as you like.',
+    ],
+    why: 'Worry needs a story. Pictures that do not belong together give your mind nothing to build one from.',
+    stuck: 'If words are hard, picture walking slowly through a place you know well.',
+    skip: 'If you have been awake a long time, get up for a while instead.',
+    basis: 'Early research on imagery at bedtime. It helps some people, and it is not a treatment for insomnia',
+  },
+  'Worry Postponement': worryTime,
+  'Worry Time': worryTime,
+  'What Can I Control?': {
+    steps: [
+      'Say the worry in one sentence.',
+      'Split it: what can I do something about, and what is not up to me?',
+      'Do one thing from the first part today. For the second part, say “not mine to solve today”.',
+    ],
+    why: 'Worry mixes the two together, so everything feels urgent. Separating them shows you where your effort can count.',
+    stuck: 'If everything seems out of your control, look for the smallest part that is yours: who you ask, or what you do in the next hour.',
+    skip: 'If someone is hurting or controlling you, it is not yours to manage better. Get help from a person.',
+    basis: WORRY,
+  },
+  'Five Senses Reset': {
+    steps: [
+      'Look around and name five things you can see.',
+      'Name four you can touch and three you can hear. Touch or listen to each one.',
+      'Name two you can smell and one you can taste. Then notice where your feet are.',
+    ],
+    why: 'Worry lives in what might happen. Your senses only know what is here now.',
+    stuck: 'Go slower, and use detail: not “a chair” but “a green chair with a scratch”.',
+    skip: 'If you use it to push every worry away, try “Worry Postponement” instead. If you have a new or strong pain, or cannot breathe well, get medical help.',
+    basis: 'Grounding, used in many therapies to come back to the present',
+  },
+  'Worst, Best, Most Likely': {
+    steps: [
+      'Say the worst that could happen, then the best that could happen.',
+      'Now say what is most likely, going by what has happened before.',
+      'Decide how you would handle the most likely one, and who could help.',
+    ],
+    why: 'Anxiety shows you only the worst ending. Putting the others beside it makes the picture fairer.',
+    stuck: 'If the worst still feels most likely, ask yourself what you would tell a friend with the same worry.',
+    skip: 'If the worst has already happened to you, this one may hurt. Talk to a therapist about it instead.',
+    basis: 'Cognitive therapy for anxiety',
+  },
+  'Ten-Minute Walk Outside': {
+    steps: [
+      'Put your shoes on and step outside, before you decide whether you feel like it.',
+      'Walk for five minutes, then turn round. Any speed is fine.',
+      'When you are back, notice how you feel compared with before.',
+    ],
+    why: 'Moving, daylight and a change of place each lift mood a little. Together they are one of the most reliable small things you can do.',
+    stuck: 'Go as far as the door, or the end of the street. If outside is too much today, stand at an open window for five minutes.',
+    skip: 'If it is not safe outside, or moving makes you more ill, choose something indoors. If walking has become a rule you cannot break, talk to someone about it.',
+    basis: ACTIVATION,
+  },
+  'Music Lift': {
+    steps: [
+      'Start with a song that matches how you feel now.',
+      'Then play one that is a little lighter.',
+      'Then one that usually moves you. Hum, tap or dance if you want to.',
+    ],
+    why: 'Going straight to happy music can feel wrong when you are low. Starting where you are lets your mood come along.',
+    stuck: 'If sad songs pull you down, skip the first step and start with something neutral.',
+    skip: 'If a song belongs to a painful memory, leave it for another day.',
+    basis: 'Studies of music and mood. The effects are real but modest',
+  },
+  'Do One Thing': oneThing,
+  'Behavioral Activation': oneThing,
+  'Plan One Pleasant Thing': {
+    steps: [
+      'Think of something you used to enjoy, or that is just pleasant enough.',
+      'Choose a day and a time, and tell someone or write it down.',
+      'Do it even if you do not feel like it. Notice how you feel afterwards, not before.',
+    ],
+    why: 'Low mood says “not worth it” before you start. Planning means you do not have to wait for the wish to come back.',
+    stuck: 'If you did not enjoy it, that does not mean it failed. Enjoyment often comes back later than doing.',
+    skip: 'If your week is already too full, take something out instead of adding this.',
+    basis: ACTIVATION, later: true,
+  },
+  'Savour a Moment': savour,
+  'Savouring a Good Moment': savour,
+  'Gratitude Three': threeThings,
+  'Three Good Things': threeThings,
+};

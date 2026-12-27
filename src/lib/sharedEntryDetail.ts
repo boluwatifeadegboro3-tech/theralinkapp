@@ -37,7 +37,7 @@ export interface SharedCaptureDetail {
 export type SharedEntryDetail = SharedCheckInDetail | SharedToolDetail | SharedCaptureDetail;
 
 /** Keys that are bookkeeping, never something the client wrote. */
-const HIDDEN_KEY = /(^id$|_id$|Id$|^version$|^source$|^step$|^stage$|^route$|^slug$|^status$|^completed$|^in_progress$|^started_at$|^updated_at$|^created_at$|^timestamp$|^mood_after$|score|^mood$|^stress|^sleep|^energy|_int$)/i;
+const HIDDEN_KEY = /(^id$|_id$|Id$|^version$|^state$|^source$|^step$|^stage$|^route$|^slug$|^status$|^completed$|^in_progress$|^started_at$|^updated_at$|^created_at$|^timestamp$|^mood_after$|score|^mood$|^stress|^sleep|^energy|_int$)/i;
 
 /** "nextMove" / "next_move" -> "Next move". */
 export function humaniseKey(key: string): string {

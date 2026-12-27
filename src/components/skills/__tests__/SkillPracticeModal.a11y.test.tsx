@@ -29,4 +29,15 @@ describe('skill practice accessibility', () => {
     fireEvent.click(screen.getByRole('button', { name: /save and log/i }));
     expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ skillId: 'test-practice', notes: 'I feel steadier.', confidenceRating: 4 }));
   });
+
+  it('shows a guided practice in three steps with the rest folded, and plans one for later', async () => {
+    const onPlan = vi.fn().mockResolvedValue(true);
+    render(<SkillPracticeModal skill={{ ...skill, name: 'Same Wake-Up Time' }} isOpen onClose={vi.fn()} onComplete={vi.fn()} onPlan={onPlan} />);
+    fireEvent.click(await screen.findByText("If it isn't working"));
+    expect(await axe(screen.getByRole('dialog'))).toHaveNoViolations();
+    fireEvent.click(screen.getByRole('button', { name: 'Do it today' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('We will ask you tomorrow');
+    fireEvent.click(screen.getByRole('button', { name: 'I have done it' }));
+    expect(await screen.findByRole('button', { name: '4 / 5' })).toBeInTheDocument();
+  });
 });

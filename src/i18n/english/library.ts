@@ -3,6 +3,12 @@
 // than they need.
 import lifeExperiences from '../locales/en/lifeExperiences.json';
 import tracks from '../locales/en/tracks.json';
+// Only the exercises' names, for "Try this now"; the rest of tools.json is large.
+import exerciseNames from './exerciseNames.json';
 import { addEnglish } from '../index';
 
-addEnglish({ lifeExperiences, tracks });
+const sections = Object.fromEntries(Object.entries(exerciseNames).map(([section, names]) => [
+  section, { tools: Object.fromEntries(Object.entries(names).map(([id, title]) => [id, { title }])) },
+]));
+
+addEnglish({ lifeExperiences, tracks, tools: { allToolsHub: { sections } } });

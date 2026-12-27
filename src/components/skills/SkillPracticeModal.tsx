@@ -10,6 +10,8 @@ import { cn } from '@/lib/utils';
 import type { Skill } from '@/hooks/useSkillPractice';
 import { GuidedSteps } from './GuidedSteps';
 import { useSay } from '@/i18n/plain';
+import { PRACTICE_GUIDES } from '@/config/practiceGuides';
+import { PracticeGuideIntro } from './PracticeGuideIntro';
 
 interface SkillPracticeModalProps {
   skill: Skill | null;
@@ -17,6 +19,8 @@ interface SkillPracticeModalProps {
   onClose: () => void;
   /** A calm photo for the top of the practice. */
   image?: string;
+  /** Saves a practice for later today; true once we have a time to ask about it. */
+  onPlan?: (skill: Skill) => Promise<boolean>;
   onComplete: (data: {
     skillId: string;
     durationSeconds: number;
@@ -33,6 +37,7 @@ export function SkillPracticeModal({
   onClose, 
   onComplete,
   image,
+  onPlan,
 }: SkillPracticeModalProps) {
   const { read } = useReading();
   const say = useSay();
@@ -119,11 +124,12 @@ export function SkillPracticeModal({
     return null;
   }
 
-  const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean).map((line) => read(line));
+  const guide = PRACTICE_GUIDES[skill.name];
+  const instructionSteps = (guide?.steps ?? skill.instructions.split(/\\n|\n/).filter(Boolean)).map((line) => read(line));
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="block max-h-[92dvh] max-w-md overflow-y-auto rounded-[28px] bg-background p-0 [&>button:last-child]:z-10 [&>button:last-child]:rounded-full [&>button:last-child]:bg-card [&>button:last-child]:p-2 [&>button:last-child]:opacity-100 [&>button:last-child]:shadow-sm">
+      <DialogContent tabIndex={-1} style={{ outline: 'none' }} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} className="block max-h-[92dvh] max-w-md overflow-y-auto rounded-[28px] bg-background p-0 [&>button:last-child]:z-10 [&>button:last-child]:rounded-full [&>button:last-child]:bg-card [&>button:last-child]:p-2 [&>button:last-child]:opacity-100 [&>button:last-child]:shadow-sm">
         {image && step === 'intro' && (
           <div className="h-36 w-full overflow-hidden rounded-t-[28px]" aria-hidden="true">
             <img src={image} alt="" className="h-full w-full object-cover" />
@@ -148,6 +154,7 @@ export function SkillPracticeModal({
               className="mt-3 space-y-5"
             >
               {skill.description && <p className="text-[15px] leading-relaxed text-foreground/85">{read(skill.description)}</p>}
+              {guide ? <PracticeGuideIntro guide={guide} onStart={() => setStep('guide')} onPlan={onPlan && (() => onPlan(skill))} onDone={() => setStep('reflect')} /> : <>
               <ol className="rounded-[20px] border border-card-border bg-card px-4 py-1">
                 {instructionSteps.map((s, i) => (
                   <li key={i} className="flex gap-3 border-t border-border/50 py-3 text-[14.5px] leading-relaxed first:border-t-0">
@@ -159,6 +166,7 @@ export function SkillPracticeModal({
               <Button onClick={() => setStep('guide')} className="h-12 w-full rounded-full bg-forest text-[15px] font-semibold text-forest-foreground hover:bg-forest/90">
                 {t('practice.startGuided', 'Start, one step at a time')}
               </Button>
+              </>}
             </motion.div>
           )}
 
@@ -261,9 +269,9 @@ export function SkillPracticeModal({
               <div className="text-center py-4">
                 <CheckCircle className="w-12 h-12 text-primary mx-auto mb-2" />
                 <h3 className="font-medium">{t('practice.niceWork')}</h3>
-                <p className="text-sm text-muted-foreground">
+                {elapsedSeconds > 0 && <p className="text-sm text-muted-foreground">
                   {t('practice.practicedFor', { time: formatTime(elapsedSeconds) })}
-                </p>
+                </p>}
               </div>
 
               {/* Confidence rating */}
