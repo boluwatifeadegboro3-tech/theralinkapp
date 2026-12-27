@@ -475,4 +475,37 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     skip: 'In the first days, you do not have to balance anything. Eat, sleep and let people help you.',
     basis: GRIEF,
   },
+  'Kind Voice Practice': {
+    steps: [
+      'Catch one hard sentence that you are saying to yourself, and write it down or whisper it.',
+      'Picture a friend in the same spot. What would you say to them, and in what tone?',
+      'Say that to yourself, with your own name in front of it.',
+    ],
+    why: 'Most of us have two voices, one for friends and one for ourselves. You already know how to use the kind one.',
+    stuck: 'If kind words feel false, use plain ones: “This is hard, and I am doing what I can.” They only need to be true.',
+    skip: 'If the voice says that you should not be here, do not answer it alone. Use Get help now.',
+    basis: 'Compassion-focused therapy',
+  },
+  'Self-Compassion Break': {
+    steps: [
+      'Say what is there, in plain words: “This hurts”, or “This is a hard moment.”',
+      'Remind yourself that other people feel this as well. You are not the only one, and it does not mean that something is wrong with you.',
+      'Put a hand on your chest or your arm, and ask yourself what you need to hear. Say it.',
+    ],
+    why: 'In studies, learning to treat yourself kindly eases low mood, worry and stress. It takes a minute, and you can do it on a bus.',
+    stuck: 'If a hand on your chest feels strange, hold a warm cup instead, or press your feet into the floor.',
+    skip: 'If kindness brings up a lot of pain, stop, look around the room, and do this one with a therapist.',
+    basis: 'Self-compassion, by Kristin Neff',
+  },
+  'Confident Posture': {
+    steps: [
+      'Put both feet on the floor, and let your shoulders drop.',
+      'Look up from your phone or your shoes, and find three things in the room.',
+      'Breathe out slowly, once or twice. Then say your first sentence, a little slower than you want to.',
+    ],
+    why: 'Standing in a certain way does not make you a different person. But it gets your attention off yourself and onto the room, and that makes it easier to begin.',
+    stuck: 'You do not have to feel confident. You only have to say the first sentence.',
+    skip: 'If standing hurts, do it sitting or lying down. The slow breath out is the part that matters most.',
+    basis: 'Attention and breathing, used in CBT for social nerves',
+  },
 };

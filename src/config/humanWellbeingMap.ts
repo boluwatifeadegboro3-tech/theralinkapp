@@ -183,22 +183,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Self-doubt and harsh inner rules",
-        "body": "An internal criticism can feel factual because it is familiar. Ask what the statement actually describes: one mistake, someone’s opinion or a lifelong rule you were taught. Fair language need not be enthusiastically positive. I struggled with this today is more precise than I am useless. Accountability and kindness can coexist without requiring you to approve of every decision you make."
+        "body": "You get nine kind comments and one that is not, and at night you think about the one. Somewhere inside there is a voice that keeps the score, and it never seems to be on your side. This read is about where that voice comes from, why it sounds so sure of itself, and how you can answer it without having to pretend that you are wonderful."
       },
       {
         "title": "Approval, validation and compliments",
-        "body": "Wanting acceptance is human. It becomes costly when every decision depends on someone else confirming that you are okay. Practice noticing your own view before seeking another opinion. Receiving a compliment does not require agreeing completely; a simple thank you can be enough. You do not need to list flaws to balance it. External approval can be welcome without becoming your only source of direction."
+        "body": "You send the message and then you check, and check again, to see whether they have answered. When they like it, you like it. When they do not, the day is spoiled. Everybody wants to be liked. This read is about what happens when other people hold the pen, and how you can take it back, a little at a time."
       },
       {
         "title": "Comparison and imposter feelings",
-        "body": "Seeing someone else’s confidence gives you little information about their doubts, resources or experience. Imposter feelings often turn ordinary learning into evidence that you do not belong. Identify the specific skill or support you need instead of judging your whole identity. Ask clear questions and allow yourself to be new. Belonging is not reserved for people who never need help."
+        "body": "Everyone else in the room seems to know what they are doing. You are waiting for somebody to stand up and say that you should not be here. This read is about comparing yourself with others and feeling like a fraud, why both are so common, and what helps when it happens to you."
       },
       {
         "title": "Self-respect and being yourself",
-        "body": "Self-respect can include taking your needs seriously, acknowledging limits and choosing relationships in which you do not have to disappear. Identity can change with life transitions, culture and new understanding. You do not have to declare a final version of yourself. When openness could bring discrimination or danger, privacy is a valid protective choice rather than a failure of confidence."
+        "body": "You laugh at a joke that is not funny. You say “I do not mind” when you do. On the way home you wonder who that was. Self-respect is quieter than confidence. It is about how you treat yourself when you are not at your best, and how much of you is allowed to be in the room."
       }
     ],
-    "support": "Seek affirming support if shame, worthlessness or rejection is affecting your daily life or safety. Your worth is not calculated from your achievements or app activity.",
+    "support": "If you feel worthless on most days, or if shame keeps you from living your life, a therapist can help you with it. If you think that others would be better off without you, get help now. That thought is a sign of pain, and it is not true.",
     "references": [
       "Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond (3rd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."

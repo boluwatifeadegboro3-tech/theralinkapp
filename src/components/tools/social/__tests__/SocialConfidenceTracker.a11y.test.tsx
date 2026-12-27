@@ -24,6 +24,11 @@ vi.mock("@/integrations/supabase/client", () => ({
                       entry_data: { description: "Say hi to a new coworker", difficulty: 4, outcome: null, reflection: "" },
                       created_at: new Date().toISOString(),
                     },
+                    {
+                      id: "newer-plan",
+                      entry_data: { answers: { fear: "I will go red" }, state: {} },
+                      created_at: new Date().toISOString(),
+                    },
                   ],
                   error: null,
                 }),
@@ -48,5 +53,11 @@ describe("SocialConfidenceTracker accessibility", () => {
     });
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  it("leaves out plans from the newer exercise, whose words a tap here would erase", async () => {
+    render(<SocialConfidenceTracker />);
+    await screen.findByText("Say hi to a new coworker");
+    expect(screen.getByText("0/1 done")).toBeInTheDocument();
   });
 });
