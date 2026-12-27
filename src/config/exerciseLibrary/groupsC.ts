@@ -237,6 +237,40 @@ export const GROUPS_C: ExerciseGroup[] = [
           q('when', 'When will you send it?'),
         ],
       },
+      {
+        id: 'friend-left-out',
+        title: 'When you were left out',
+        summary: 'Work out what happened, and what you want to do about it.',
+        time: '6 min',
+        basis: 'CBT, and assertive communication',
+        howTo: [
+          'Write what happened, and how often it does.',
+          'Name what you would have liked.',
+          'Choose what to do: say something, invite someone yourself, or turn to other people.',
+        ],
+        fields: [
+          q('what', 'What happened?'),
+          q('want', 'What would you have liked?'),
+          q('do', 'What would you like to do now?'),
+        ],
+      },
+      {
+        id: 'friend-one-sided',
+        title: 'When a friendship is one-sided',
+        summary: 'Say what you would like to be different, and see what happens.',
+        time: '7 min',
+        basis: 'Assertive communication',
+        howTo: [
+          'Look at what you give and what you get back.',
+          'Name one thing you would like to be different.',
+          'Say it once, clearly and kindly, and leave it with them for a while.',
+        ],
+        fields: [
+          q('give', 'What do you give, and what do you get back?'),
+          q('ask', 'What is one thing you would like to be different?'),
+          q('say', 'How will you say it?'),
+        ],
+      },
     ],
   },
   {

@@ -26,9 +26,8 @@ import { HabitTracker, MicroTaskGoals } from './behaviour-change';
 import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
-import { RejectionReframe } from './rejection';
-import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { ButterflyTap, ParkTheWorry, OneSmallWin } from './new-exercises/quickReliefExtra';
+import { RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
 import { TestAWorry, SolveOneProblem, ThreeGoodThings, MoneyWorryPlan, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
@@ -76,7 +75,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'worry-tree', component: <WorryTree /> },
       { id: 'exposure-ladder', component: <ExposureLadder /> },
       { id: 'leaves-stream', component: <LeavesOnAStream /> },
-      { id: 'rejection-reframe', component: <RejectionReframe /> },
+      { id: 'rejection-reframe', component: null },
       { id: 'park-the-worry', component: <ParkTheWorry /> },
       { id: 'test-a-worry', component: <TestAWorry /> },
       { id: 'imposter-check', component: null },
@@ -86,7 +85,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'health-worry-check', component: <HealthWorryCheck /> },
       { id: 'after-social-event', component: <AfterSocialEvent /> },
       { id: 'performance-prep', component: <PerformancePrep /> },
-      { id: 'rejection-check', component: <RejectionCheck /> },
+      { id: 'rejection-check', component: null },
       { id: 'looking-back', component: <LookingBack /> },
       { id: 'body-checking', component: <BodyChecking /> },
       { id: 'identity-reflection', component: <IdentityReflection /> },
@@ -132,7 +131,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'joy-menu', component: <JoyMenu /> },
       { id: 'sleep-wind-down', component: <SleepWindDown /> },
       { id: 'one-small-win', component: <OneSmallWin /> },
-      { id: 'reach-out', component: <ReachOutDraft /> },
+      { id: 'reach-out', component: null },
       { id: 'solve-one-problem', component: <SolveOneProblem /> },
       { id: 'three-good-things', component: <ThreeGoodThings /> },
       { id: 'letter-someone-you-miss', component: null },
@@ -338,7 +337,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'relationships',
-    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'after-social-event', 'performance-prep', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger', 'after-betrayal', 'needs-you-missed', 'contact-decision', 'co-parenting-message', 'repair-with-child', 'loved-one-uses', 'coming-out-plan', 'between-cultures', 'after-racism'],
+    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'after-social-event', 'performance-prep', 'attachment-styles', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort', 'ask-for-what-you-need', 'under-the-anger', 'after-betrayal', 'needs-you-missed', 'contact-decision', 'co-parenting-message', 'repair-with-child', 'loved-one-uses', 'coming-out-plan', 'between-cultures', 'after-racism'],
   },
   {
     id: 'therapy-prep',
@@ -365,6 +364,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
 /** Older exercises that belong under one of the written library's topics. */
 const JOINS_TOPIC: Record<string, string[]> = {
   'self-worth': ['belief-examination', 'kind-to-yourself', 'comparison-check', 'imposter-check'],
+  loneliness: ['reach-out', 'lonely-ease'],
   'grief-loss': ['letter-someone-you-miss', 'before-goodbye', 'grief-and-life'],
   'fertility-baby-loss': ['fertility-care-plan'],
 };
