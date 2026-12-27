@@ -1,3 +1,4 @@
+import { voiceInLanguage } from '../_shared/email-reader.ts';
 import "../_shared/admin-only-delivery.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { createWebPushSender, type PushSender } from '../_shared/push.ts';
@@ -78,7 +79,7 @@ Deno.serve(async (req) => {
       // The same Settings switch as the reminder on the day. No row means on.
       const { data: prefs, error: prefsError } = await supabase
         .from('user_preferences')
-        .select('user_id, email_circle_reminders')
+        .select('user_id, email_circle_reminders, language')
         .in('user_id', members.map((m: { user_id: string }) => m.user_id));
       if (prefsError) throw prefsError;
       const optedOut = new Set((prefs ?? []).filter((p) => p.email_circle_reminders === false).map((p) => p.user_id));
@@ -93,17 +94,21 @@ Deno.serve(async (req) => {
 
       if (!subscriptions || subscriptions.length === 0) continue;
 
-      const payload = JSON.stringify({
-        title: 'Session Starting Soon',
-        body: `Your circle "${circle.title}" begins in 30 minutes.`,
-        url: '/circles',
-      });
+      const languageOf = new Map((prefs ?? []).map((p) => [p.user_id, p.language]));
+      const payloadFor = (userId: string) => {
+        const { say } = voiceInLanguage(languageOf.get(userId));
+        return JSON.stringify({
+          title: say('Your circle starts soon'),
+          body: say('Your circle "{{circle}}" begins in 30 minutes.', { circle: circle.title }),
+          url: '/circles',
+        });
+      };
 
       for (const sub of subscriptions) {
         try {
           await sendWebPush(
             { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
-            payload,
+            payloadFor(sub.user_id),
             { publicKey: vapidPublicKey, privateKey: vapidPrivateKey, subject: vapidSubject }
           );
           totalSent++;

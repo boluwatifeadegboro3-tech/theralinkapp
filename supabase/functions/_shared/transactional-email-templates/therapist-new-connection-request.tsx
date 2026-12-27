@@ -1,52 +1,41 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE = 'Theralink'
+interface Props { therapistName?: string; clientName?: string; clientEmail?: string; note?: string; openUrl?: string; voice?: EmailVoice }
 
-interface Props {
-  therapistName?: string
-  clientName?: string
-  clientEmail?: string
-  note?: string
-  openUrl?: string
+const Email = ({ therapistName, clientName, clientEmail = '', note = '', openUrl = 'https://theralinkapp.me/therapist?tab=requests', voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
+  const client = clientName || say('A new client')
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('{{client}} would like to connect with you on Theralink', { client })}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{say('New connection request')}</Heading>
+          <Text style={text}>{hi(therapistName)}</Text>
+          <Text style={text}>{say('{{client}} would like to connect with you on Theralink', { client })}</Text>
+          <Section style={card}>
+            <Text style={label}>{say('From')}</Text><Text style={value}>{client}{clientEmail ? `, ${clientEmail}` : ''}</Text>
+            {note ? <><Text style={label}>{say('Their note')}</Text><Text style={value}>{note}</Text></> : null}
+          </Section>
+          <Section style={{ textAlign: 'center', margin: '28px 0' }}>
+            <Button href={openUrl} style={button}>{say('Review request')}</Button>
+          </Section>
+          <Text style={text}>{say('You can accept or decline this request from your therapist console. Clients only see what you share.')}</Text>
+          <Hr style={hr} />
+          <Text style={footer}>{say('Theralink. Clinical responsibility stays with you.')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
 }
-
-const Email = ({
-  therapistName = 'there',
-  clientName = 'Someone',
-  clientEmail = '',
-  note = '',
-  openUrl = 'https://theralinkapp.me/therapist?tab=requests',
-}: Props) => (
-  <Html lang="en"><Head /><Preview>{clientName} wants to connect with you on {SITE}</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>New connection request</Heading>
-        <Text style={text}>
-          Hi {therapistName}, {clientName} would like to connect with you on {SITE}.
-        </Text>
-        <Section style={card}>
-          <Text style={label}>From</Text>
-          <Text style={value}>{clientName}{clientEmail ? `. ${clientEmail}` : ''}</Text>
-          {note && (<><Text style={label}>Their note</Text><Text style={value}>{note}</Text></>)}
-        </Section>
-        <Section style={{ textAlign: 'center', margin: '28px 0' }}>
-          <Button href={openUrl} style={button}>Review request</Button>
-        </Section>
-        <Text style={text}>
-          You can accept or decline this request from your therapist console. Clients only see what you share.
-        </Text>
-        <Hr style={hr} />
-        <Text style={footer}>{SITE}. Clinical responsibility stays with you.</Text>
-      </Container>
-    </Body>
-  </Html>
-)
 
 export const template = {
   component: Email,
-  subject: (d: Record<string, any>) => `${d?.clientName ?? 'A new client'} wants to connect with you on ${SITE}`,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('{{client}} would like to connect with you on Theralink', { client: d?.clientName || say('A new client') }),
   displayName: 'Therapist. new connection request',
   previewData: {
     therapistName: 'Sarah',

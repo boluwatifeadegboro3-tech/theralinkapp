@@ -74,9 +74,6 @@ Deno.serve(async (req) => {
 
     const therapistName = therapist.public_display_name || therapist.nickname || 'there'
     const clientName = client?.nickname || 'Your client'
-    const proposedTime = reqRow.proposed_time
-      ? new Date(reqRow.proposed_time).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
-      : ''
 
     await invokeAppEmail({
       headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
@@ -87,7 +84,7 @@ Deno.serve(async (req) => {
         templateData: {
           therapistName,
           clientName,
-          proposedTime,
+          at: reqRow.proposed_time ?? undefined,
           note: String(reqRow.client_note || '').replace(/<[^>]*>/g, ' ').replace(/https?:\/\/\S+/gi, '').replace(/\bwww\.\S+/gi, '').replace(/\s+/g, ' ').trim().slice(0, 300),
           openUrl: `https://theralinkapp.me/therapist?tab=requests`,
         },

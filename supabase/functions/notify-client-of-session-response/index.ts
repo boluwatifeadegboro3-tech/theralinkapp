@@ -67,9 +67,6 @@ Deno.serve(async (req) => {
 
     const clientName = client.nickname || 'there'
     const therapistName = therapist?.nickname || 'Your therapist'
-    const proposedTime = reqRow.proposed_time
-      ? new Date(reqRow.proposed_time).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
-      : ''
 
     if (parsed.data.action === 'confirmed') {
       await invokeAppEmail({
@@ -78,7 +75,7 @@ Deno.serve(async (req) => {
           templateName: 'client-existing-session-request-accepted',
           recipientEmail: client.email,
           idempotencyKey: `sr-accept-${reqRow.id}`,
-          templateData: { clientName, therapistName, proposedTime, openUrl: 'https://theralinkapp.me/my-therapist' },
+          templateData: { clientName, therapistName, at: reqRow.proposed_time ?? undefined, openUrl: 'https://theralinkapp.me/my-therapist' },
         },
       })
     } else {

@@ -1,3 +1,5 @@
+import { voiceInLanguage } from "../_shared/email-reader.ts";
+import type { EmailVoice } from "../_shared/email-say.ts";
 import "../_shared/admin-only-delivery.ts";
 import { isTrustedScheduler } from "../_shared/scheduler.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -43,7 +45,7 @@ Deno.serve(async (req) => {
     supabase.from("notifications").update({ pushed_at: new Date().toISOString() }).eq("id", id);
 
   // One lookup per person per sweep.
-  const people = new Map<string, Promise<{ prefs: any; windows: any; quiet: { from?: string | null; until?: string | null }; timezone: string | null; hasDevice: boolean }>>();
+  const people = new Map<string, Promise<{ prefs: any; windows: any; quiet: { from?: string | null; until?: string | null }; timezone: string | null; hasDevice: boolean; voice: EmailVoice }>>();
   const personFor = (userId: string) => {
     if (!people.has(userId)) {
       people.set(userId, (async () => {
@@ -53,7 +55,7 @@ Deno.serve(async (req) => {
             .eq("user_id", userId).maybeSingle(),
           supabase.from("profiles").select("therapist_quiet_mode, timezone").eq("id", userId).maybeSingle(),
           supabase.from("push_subscriptions").select("id", { count: "exact", head: true }).eq("user_id", userId),
-          supabase.from("user_preferences").select("quiet_from, quiet_until").eq("user_id", userId).maybeSingle(),
+          supabase.from("user_preferences").select("quiet_from, quiet_until, language").eq("user_id", userId).maybeSingle(),
         ]);
         return {
           prefs,
@@ -61,6 +63,7 @@ Deno.serve(async (req) => {
           quiet: { from: (own as any)?.quiet_from, until: (own as any)?.quiet_until },
           timezone: (prof as any)?.timezone ?? null,
           hasDevice: (count ?? 0) > 0,
+          voice: voiceInLanguage((own as any)?.language),
         };
       })());
     }
@@ -85,8 +88,10 @@ Deno.serve(async (req) => {
       if (decision === "wait") { waiting++; continue; }
       if (decision === "skip") { await mark(n.id); skipped++; continue; }
       const route = typeof n.route === "string" && n.route.startsWith("/") ? n.route : "/dashboard";
+      const words = pushText(n.kind, n.title, n.body);
       const devices = await pushToUser(supabase, n.user_id, {
-        ...pushText(n.kind, n.title, n.body),
+        title: person.voice.stored(words.title),
+        body: person.voice.stored(words.body),
         url: route,
         tag: `${n.kind}:${route}`, // one notice per conversation or screen, replaced by the newest
         urgent: pushCategory(n.kind) === "safety",

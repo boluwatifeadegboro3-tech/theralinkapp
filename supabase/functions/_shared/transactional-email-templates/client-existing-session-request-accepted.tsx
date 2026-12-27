@@ -1,32 +1,39 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE = 'Theralink'
+interface Props { clientName?: string; therapistName?: string; at?: string; openUrl?: string; voice?: EmailVoice }
 
-interface Props { clientName?: string; therapistName?: string; proposedTime?: string; openUrl?: string }
-
-const Email = ({ clientName = 'there', therapistName = 'Your therapist', proposedTime = '', openUrl = 'https://theralinkapp.me/my-therapist' }: Props) => (
-  <Html lang="en"><Head /><Preview>{therapistName} confirmed your session</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>Your session is confirmed</Heading>
-        <Text style={text}>Hi {clientName}, {therapistName} confirmed your requested session{proposedTime ? ` for ${proposedTime}` : ''}.</Text>
-        <Section style={{ textAlign: 'center', margin: '28px 0' }}>
-          <Button href={openUrl} style={button}>View session details</Button>
-        </Section>
-        <Hr style={hr} />
-        <Text style={footer}>{SITE}. A quieter place for the days between sessions.</Text>
-      </Container>
-    </Body>
-  </Html>
-)
+const Email = ({ clientName, therapistName, at, openUrl = 'https://theralinkapp.me/my-therapist', voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
+  const therapist = therapistName || say('Your therapist')
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('{{therapist}} confirmed your session', { therapist })}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{say('Your session is confirmed')}</Heading>
+          <Text style={text}>{hi(clientName)}</Text>
+          <Text style={text}>{say('{{therapist}} confirmed the session you asked for.', { therapist })}</Text>
+          {at ? <Text style={text}><strong>{voice.when(at)}</strong></Text> : null}
+          <Section style={{ textAlign: 'center', margin: '28px 0' }}>
+            <Button href={openUrl} style={button}>{say('View session details')}</Button>
+          </Section>
+          <Hr style={hr} />
+          <Text style={footer}>{say('Theralink, a quieter place for the days between sessions.')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
+}
 
 export const template = {
   component: Email,
-  subject: (d: Record<string, any>) => `${d?.therapistName ?? 'Your therapist'} confirmed your session`,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('{{therapist}} confirmed your session', { therapist: d.therapistName || say('Your therapist') }),
   displayName: 'Client. existing session request accepted',
-  previewData: { clientName: 'Alex', therapistName: 'Dr. Sarah Johnson', proposedTime: 'Tue, 14 Sep, 3:00 PM', openUrl: 'https://theralinkapp.me/my-therapist' },
+  previewData: { clientName: 'Alex', therapistName: 'Dr. Sarah Johnson', at: '2027-09-14T15:00:00Z', openUrl: 'https://theralinkapp.me/my-therapist' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }

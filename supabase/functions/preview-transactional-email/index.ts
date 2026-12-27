@@ -1,3 +1,4 @@
+import { ENGLISH_VOICE } from '../_shared/email-say.ts'
 import * as React from 'npm:react@18.3.1'
 import { renderAsync } from 'npm:@react-email/components@0.0.22'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
@@ -63,7 +64,7 @@ Deno.serve(async (req) => {
       )
       const resolvedSubject =
         typeof entry.subject === 'function'
-          ? entry.subject(entry.previewData)
+          ? entry.subject(entry.previewData, ENGLISH_VOICE)
           : entry.subject
 
       results.push({

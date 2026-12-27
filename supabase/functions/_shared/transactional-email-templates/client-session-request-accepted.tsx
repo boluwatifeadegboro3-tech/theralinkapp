@@ -1,31 +1,37 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { ENGLISH_VOICE, type EmailVoice } from '../email-say.ts'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE = 'Theralink'
+interface Props { requesterName?: string; therapistName?: string; connectUrl?: string; voice?: EmailVoice }
 
-interface Props { requesterName?: string; therapistName?: string; connectUrl?: string }
-
-const Email = ({ requesterName = 'there', therapistName = 'Your therapist', connectUrl = 'https://theralinkapp.me' }: Props) => (
-  <Html lang="en"><Head /><Preview>{therapistName} accepted your session request</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>{therapistName} would like to connect</Heading>
-        <Text style={text}>Hi {requesterName}, good news. {therapistName} has accepted your request through {SITE}.</Text>
-        <Text style={text}>Use the link below to set up your free {SITE} account (clients are always free) and connect with them. They'll be in touch by email to schedule your first session.</Text>
-        <Section style={{ textAlign: 'center', margin: '28px 0' }}>
-          <Button href={connectUrl} style={button}>Connect with {therapistName}</Button>
-        </Section>
-        <Hr style={hr} />
-        <Text style={footer}>{SITE}. A quieter place for the days between sessions.</Text>
-      </Container>
-    </Body>
-  </Html>
-)
+const Email = ({ requesterName, therapistName, connectUrl = 'https://theralinkapp.me', voice = ENGLISH_VOICE }: Props) => {
+  const { say, hi } = voice
+  const therapist = therapistName || say('Your therapist')
+  return (
+    <Html lang={voice.lang} dir={voice.dir}>
+      <Head />
+      <Preview>{say('{{therapist}} accepted your session request', { therapist })}</Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{say('{{therapist}} would like to connect', { therapist })}</Heading>
+          <Text style={text}>{hi(requesterName)}</Text>
+          <Text style={text}>{say('Good news. {{therapist}} has accepted your request through Theralink.', { therapist })}</Text>
+          <Text style={text}>{say('Use the link below to set up your free Theralink account and connect with them. Clients never pay for Theralink. They will be in touch by email to schedule your first session.')}</Text>
+          <Section style={{ textAlign: 'center', margin: '28px 0' }}>
+            <Button href={connectUrl} style={button}>{say('Connect with {{therapist}}', { therapist })}</Button>
+          </Section>
+          <Hr style={hr} />
+          <Text style={footer}>{say('Theralink, a quieter place for the days between sessions.')}</Text>
+        </Container>
+      </Body>
+    </Html>
+  )
+}
 
 export const template = {
   component: Email,
-  subject: (d: Record<string, any>) => `${d?.therapistName ?? 'Your therapist'} accepted your session request`,
+  subject: (d: Record<string, any>, { say }: EmailVoice) => say('{{therapist}} accepted your session request', { therapist: d.therapistName || say('Your therapist') }),
   displayName: 'Client. session request accepted',
   previewData: { requesterName: 'Alex', therapistName: 'Dr. Sarah Johnson', connectUrl: 'https://theralinkapp.me/invite/abc' },
 } satisfies TemplateEntry

@@ -1,3 +1,4 @@
+import { voiceForUser } from '../_shared/email-reader.ts';
 import "../_shared/admin-only-delivery.ts";
 import { deliverDuringPause } from "../_shared/quiet-mode.ts";
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
@@ -114,7 +115,8 @@ serve(async (req) => {
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const rawNick = typeof profile?.nickname === 'string' ? profile.nickname.slice(0, 50) : '';
     const safeNick = escapeHtml(rawNick);
-    const firstName = safeNick || 'there';
+    const { say, hi, lang, dir, start } = await voiceForUser(userId);
+    const end = start === 'left' ? 'right' : 'left';
 
     const forest = '#358d61';
     const forestDeep = '#1f5c3e';
@@ -133,10 +135,10 @@ serve(async (req) => {
         <tr><td style="padding:0 0 10px;">
           <table width="100%" cellpadding="0" cellspacing="0" style="background-color:${mint};border-radius:12px;">
             <tr>
-              <td width="44" style="padding:16px 0 16px 16px;vertical-align:top;">
+              <td width="44" style="padding:16px;padding-${end}:0;vertical-align:top;">
                 <table width="28" height="28" cellpadding="0" cellspacing="0" style="background-color:${forest};border-radius:50%;"><tr><td align="center" style="color:#ffffff;font-size:13px;font-weight:700;line-height:28px;">${i + 1}</td></tr></table>
               </td>
-              <td style="padding:14px 16px 14px 4px;vertical-align:top;">
+              <td style="padding:14px 16px;padding-${start}:4px;vertical-align:top;">
                 <p style="margin:0 0 2px;color:${forestDeep};font-size:15px;font-weight:600;">${title}</p>
                 <p style="margin:0;color:${muted};font-size:13px;line-height:1.55;">${desc}</p>
               </td>
@@ -154,50 +156,50 @@ serve(async (req) => {
 
     const signoff = `
       <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${line};"><tr><td style="padding-top:20px;">
-        <p style="margin:0 0 4px;color:${ink};font-size:14px;">Thank you for choosing Theralink.</p>
-        <p style="margin:0;color:${muted};font-size:14px;">The Theralink team</p>
+        <p style="margin:0 0 4px;color:${ink};font-size:14px;">${say('Thank you for choosing Theralink.')}</p>
+        <p style="margin:0;color:${muted};font-size:14px;">${say('The Theralink team')}</p>
       </td></tr></table>`;
 
     const isTherapist = role === 'therapist';
-    const bandTitle = isTherapist ? 'Welcome to the Theralink network' : 'Your private space is ready';
+    const bandTitle = isTherapist ? say('Welcome to the Theralink network') : say('Your private space is ready');
     const bandSub = isTherapist
-      ? 'Continuity of care between sessions, without the admin.'
-      : 'Support for everyday mental wellbeing, in your own words.';
+      ? say('Continuity of care between sessions, without the admin.')
+      : say('Support for everyday mental wellbeing, in your own words.');
 
     const therapistBody = `
-      ${p(`Hi ${firstName},`)}
-      ${p(`We&rsquo;re glad you&rsquo;ve joined Theralink. It gives you a clear view of how clients are doing between sessions, so you can walk into each appointment prepared.`)}
-      ${p(`Clients decide what they share with you, and everything is encrypted and kept private.`, 20)}
+      ${p(hi(safeNick))}
+      ${p(say('We are glad you have joined Theralink. It gives you a clear view of how clients are doing between sessions, so you can walk into each appointment prepared.'))}
+      ${p(say('Clients decide what they share with you, and everything is encrypted and kept private.'), 20)}
       ${steps([
-        ['Complete your profile', 'Add your approach, specialties and availability.'],
-        ['Invite your first client', 'Share your code or link so they can connect.'],
-        ['Review before sessions', 'See shared check-ins and homework in one place.'],
+        [say('Complete your profile'), say('Add your approach, specialties and availability.')],
+        [say('Invite your first client'), say('Share your code or link so they can connect.')],
+        [say('Review before sessions'), say('See shared check-ins and homework in one place.')],
       ])}
-      ${ctaButton('https://theralinkapp.me/therapist', 'Open your workspace')}
+      ${ctaButton('https://theralinkapp.me/therapist', say('Open your workspace'))}
       ${signoff}
     `;
 
     const clientBody = `
-      ${p(`Hi ${firstName},`)}
-      ${p(`Welcome to Theralink, a private place to check in with yourself, calm your body when things feel heavy, and notice what helps over time.`)}
-      ${p(`It&rsquo;s free, whether or not you see a therapist. If you do, you choose exactly what to share.`, 20)}
+      ${p(hi(safeNick))}
+      ${p(say('Welcome to Theralink, a private place to check in with yourself, calm your body when things feel heavy, and notice what helps over time.'))}
+      ${p(say('It is free, whether or not you see a therapist. If you do, you choose exactly what to share.'), 20)}
       ${steps([
-        ['Do your first check-in', 'A minute to note how you are today.'],
-        ['Try a Right Now moment', 'Short, guided steps for when things feel a lot.'],
-        ["Open Today's Focus", 'Small, practical steps based on what you shared.'],
+        [say('Do your first check-in'), say('A minute to note how you are today.')],
+        [say('Try a Right Now moment'), say('Short, guided steps for when things feel a lot.')],
+        [say("Open Today's Focus"), say('Small, practical steps based on what you shared.')],
       ])}
-      ${ctaButton('https://theralinkapp.me/dashboard', 'Open Theralink')}
-      <p style="margin:0 0 24px;color:${muted};font-size:12px;line-height:1.6;">Theralink isn&rsquo;t an emergency service. If you&rsquo;re in danger, contact your local emergency number.</p>
+      ${ctaButton('https://theralinkapp.me/dashboard', say('Open Theralink'))}
+      <p style="margin:0 0 24px;color:${muted};font-size:12px;line-height:1.6;">${say('Theralink is not an emergency service. If you are in danger, contact your local emergency number.')}</p>
       ${signoff}
     `;
 
     const htmlContent = `
 <!DOCTYPE html>
-<html lang="en">
+<html lang="${lang}" dir="${dir}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to Theralink</title>
+  <title>${say('Welcome to Theralink')}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:${cream};padding:32px 16px;">
@@ -205,7 +207,7 @@ serve(async (req) => {
       <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background-color:#ffffff;border:1px solid ${line};border-radius:16px;overflow:hidden;">
         <tr><td style="background-color:${forestDeep};padding:28px 36px;">
           <table cellpadding="0" cellspacing="0"><tr>
-            <td style="padding-right:10px;vertical-align:middle;"><img src="https://theralinkapp.me/theralink-logo.png" alt="" width="36" height="36" style="height:36px;width:36px;display:block;border-radius:8px;background-color:#ffffff;" /></td>
+            <td style="padding-${end}:10px;vertical-align:middle;"><img src="https://theralinkapp.me/theralink-logo.png" alt="" width="36" height="36" style="height:36px;width:36px;display:block;border-radius:8px;background-color:#ffffff;" /></td>
             <td style="vertical-align:middle;color:#ffffff;font-size:20px;font-weight:600;letter-spacing:0.2px;">Theralink</td>
           </tr></table>
           <h1 style="margin:24px 0 6px;color:#ffffff;font-size:24px;font-weight:600;line-height:1.3;">${bandTitle}</h1>
@@ -215,7 +217,7 @@ serve(async (req) => {
           ${isTherapist ? therapistBody : clientBody}
         </td></tr>
       </table>
-      <p style="margin:20px 0 0;color:#8a948e;font-size:12px;line-height:1.6;">The operating system for modern mental healthcare &middot; You&rsquo;re receiving this because you created a Theralink account.</p>
+      <p style="margin:20px 0 0;color:#8a948e;font-size:12px;line-height:1.6;">${say('You are receiving this because you created a Theralink account.')}</p>
     </td></tr>
   </table>
 </body>
@@ -230,7 +232,7 @@ serve(async (req) => {
       body: JSON.stringify({
         from: 'Theralink <info@theralinkapp.me>',
         to: [email],
-        subject: isTherapist ? 'Welcome to Theralink, your practice workspace is ready' : 'Welcome to Theralink',
+        subject: isTherapist ? say('Welcome to Theralink, your practice workspace is ready') : say('Welcome to Theralink'),
         html: htmlContent,
       }),
     });

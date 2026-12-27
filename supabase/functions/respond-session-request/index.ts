@@ -62,6 +62,7 @@ Deno.serve(async (req) => {
         body: {
           templateName: 'client-session-request-accepted',
           recipientEmail: reqRow.requester_email,
+          invitedBy: user.id,
           idempotencyKey: `psr-accept-${reqRow.id}`,
           templateData: { requesterName: reqRow.requester_name, therapistName, connectUrl },
         },
@@ -76,6 +77,7 @@ Deno.serve(async (req) => {
         body: {
           templateName: 'client-session-request-declined',
           recipientEmail: reqRow.requester_email,
+          invitedBy: user.id,
           idempotencyKey: `psr-decline-${reqRow.id}`,
           templateData: { requesterName: reqRow.requester_name, therapistName, note },
         },

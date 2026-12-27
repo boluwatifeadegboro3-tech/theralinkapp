@@ -8,12 +8,13 @@ import { supabase } from '@/integrations/supabase/client';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useSay } from '@/i18n/plain';
+import { appLanguageOf } from '@/lib/languages';
 
 const ROLE_KEY = 'theralink_role_intent';
 
 export default function RoleSelect() {
   const say = useSay();
-  const { t } = useTranslation('auth');
+  const { t, i18n } = useTranslation('auth');
   usePageMeta({ title: t('roleSelect.pageTitle'), description: t('roleSelect.pageDescription') });
   const { user, profile, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
@@ -40,6 +41,15 @@ export default function RoleSelect() {
         const sentKey = `theralink_welcome_sent_${user.id}`;
         if (!localStorage.getItem(sentKey)) {
           localStorage.setItem(sentKey, '1');
+          // Someone reading in their phone's language never picked one, so nothing
+          // is saved yet. Save it first: every email is written in it.
+          const language = appLanguageOf(i18n.language);
+          if (language !== 'en') {
+            const { error: languageError } = await supabase
+              .from('user_preferences')
+              .upsert({ user_id: user.id, language }, { onConflict: 'user_id' });
+            if (languageError) console.error('Failed to save language:', languageError.message);
+          }
           void supabase.functions.invoke('send-welcome-email', { body: { role } }).catch(() => {});
         }
       } catch { /* storage unavailable */ }

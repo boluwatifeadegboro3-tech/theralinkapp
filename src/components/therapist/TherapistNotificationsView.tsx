@@ -7,6 +7,7 @@ import {
   Bell, Calendar, MessageCircle, UserPlus, CheckCircle2, Share2, Megaphone,
   AlarmClock, Settings, X, ClipboardEdit, ClipboardCheck, ShieldAlert, BarChart3,
 } from 'lucide-react';
+import { useStoredText } from '@/i18n/storedText';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import notificationsPhoto from '@/assets/circle-hills.webp';
@@ -87,6 +88,7 @@ function bucketFor(d: Date): 'today' | 'week' | 'earlier' {
 
 export function TherapistNotificationsView() {
   const { t } = useTranslation('common');
+  const stored = useStoredText();
   const { t: tt } = useTranslation('therapist');
   const navigate = useNavigate();
   const { notifications, isLoading, unreadCount, markRead, markAllRead, dismiss } = useNotifications();
@@ -182,9 +184,9 @@ export function TherapistNotificationsView() {
                         <span className="min-w-0 flex-1">
                           <span className={`block text-[15px] leading-snug text-foreground ${unread ? 'font-semibold' : 'font-medium'}`}>
                             <span className="sr-only">{unread ? t('notificationsPage.unread', 'Unread') + ': ' : ''}</span>
-                            {n.title}
+                            {stored(n.title)}
                           </span>
-                          {n.body && <span className="mt-0.5 block text-[13px] text-muted-foreground line-clamp-2">{n.body}</span>}
+                          {n.body && <span className="mt-0.5 block text-[13px] text-muted-foreground line-clamp-2">{stored(n.body)}</span>}
                           <span className="mt-1 block text-xs text-muted-foreground/80">
                             {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
                           </span>

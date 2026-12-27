@@ -200,6 +200,7 @@ Deno.serve(async (req) => {
         body: {
         templateName: 'client-invites-therapist',
         recipientEmail: therapistEmail,
+        invitedBy: user.id,
         idempotencyKey: `client-invites-therapist-${invite.id}${resendInvite ? `-r${Date.now()}` : ''}`,
         templateData: {
           therapistName: therapistName || 'there',
