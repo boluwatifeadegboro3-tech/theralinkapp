@@ -7,32 +7,6 @@ import { GuidedWorksheet } from './GuidedWorksheet';
  * the comment) and stays practical: it ends with something to do.
  */
 
-/** Self-compassion break (Neff): notice, common humanity, kindness. */
-export function KindToYourself() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'kind_to_yourself',
-        title: 'Be kind to yourself',
-        summary: 'Talk to yourself the way you would talk to a friend having a hard time.',
-        howTo: [
-          'Name what is hard right now, in a few words.',
-          'Remember that struggling is part of being human, not proof something is wrong with you.',
-          'Write what you would say to a friend in the same spot.',
-          'Choose one kind thing to do for yourself today.',
-        ],
-        fields: [
-          { id: 'hard', label: 'What is hard right now?', hint: 'For example: I messed up at work and I keep replaying it.' },
-          { id: 'common', label: 'Who else might feel this way?', options: ['Anyone who cares about doing well', 'Most people at some point', 'Other people in my situation'] },
-          { id: 'friend', label: 'What would you say to a friend feeling this?', hint: 'Write it the way you would say it out loud.' },
-          { id: 'act', label: 'One kind thing you will do for yourself today', options: ['Take a proper break', 'Eat something nourishing', 'Go to bed a bit earlier', 'Tell someone how I feel'] },
-        ],
-        saveLabel: 'Save my kind words',
-      }}
-    />
-  );
-}
-
 /** Behavioural experiment (CBT): test a feared prediction instead of arguing with it. */
 export function TestAWorry() {
   return (
@@ -82,32 +56,6 @@ export function SolveOneProblem() {
           { id: 'when', label: 'When will you do it?', options: ['Right now', 'Later today', 'Tomorrow morning'] },
         ],
         saveLabel: 'Save my plan',
-      }}
-    />
-  );
-}
-
-/** Social comparison check: from their highlight reel back to your own path. */
-export function ComparisonCheck() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'comparison_check',
-        title: 'Comparison check',
-        summary: 'When someone else seems ahead, step back and look at the whole picture.',
-        howTo: [
-          'Name who you are comparing yourself with, and what about.',
-          'Notice what you cannot see of their life.',
-          'Look at how far you have come yourself.',
-          'Choose one thing that matters to you this week.',
-        ],
-        fields: [
-          { id: 'who', label: 'Who or what are you comparing yourself with?', hint: 'For example: a friend\'s new job I saw online.' },
-          { id: 'unseen', label: 'What might you not be seeing?', options: ['Their struggles', 'How long it took', 'Help they had', 'What they gave up'] },
-          { id: 'mine', label: 'Something you have done or got through in the last year' },
-          { id: 'focus', label: 'One thing that matters to you this week', hint: 'Your own aim, not theirs.' },
-        ],
-        saveLabel: 'Save',
       }}
     />
   );
@@ -163,34 +111,6 @@ export function MoneyWorryPlan() {
           { id: 'after', label: 'How did it feel once you had done it? (fill in afterwards)', hint: 'Many people find the worry shrinks once the real number is known.' },
         ],
         saveLabel: 'Save my plan',
-      }}
-    />
-  );
-}
-
-/** Imposter feelings: weigh the feeling against the evidence and name what you bring (CBT evidence log). */
-export function ImposterCheck() {
-  return (
-    <GuidedWorksheet
-      config={{
-        toolType: 'imposter_check',
-        title: 'Imposter check',
-        summary: 'When you feel like a fraud, put the feeling next to the facts and name what you actually bring.',
-        howTo: [
-          'Name the moment the imposter feeling showed up.',
-          'Write the story it tells you, word for word.',
-          'List the evidence: how you got here and what you have done.',
-          'Write a fairer sentence you can take into the next moment.',
-        ],
-        fields: [
-          { id: 'moment', label: 'When did the feeling show up?', hint: 'For example: before presenting to the senior team.' },
-          { id: 'story', label: 'What does it say about you?', options: ['I got lucky', 'They will find out I do not know enough', 'Everyone else is more capable', 'I only got here because someone was kind', 'One mistake will prove it'] },
-          { id: 'evidence', label: 'How did you actually get here?', hint: 'Training, experience, work you finished, people who chose you. For example: I was picked from twelve applicants and passed probation.' },
-          { id: 'praise', label: 'Feedback or results you tend to brush off', hint: 'For example: my manager said the report was the clearest she had read.' },
-          { id: 'learning', label: 'What are you still learning, and is that normal for this stage?', hint: 'For example: I am new to budgeting meetings. Most people take a year to feel at home in them.' },
-          { id: 'fairer', label: 'A fairer sentence to carry with you', hint: 'For example: I am new to this and still learning, and I was chosen for good reasons.' },
-        ],
-        saveLabel: 'Save my check',
       }}
     />
   );

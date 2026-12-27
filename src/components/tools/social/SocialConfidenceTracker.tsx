@@ -65,7 +65,8 @@ export function SocialConfidenceTracker() {
       .eq('tool_type', 'social_confidence')
       .order('created_at', { ascending: false })
       .limit(20);
-    return (data || []).map(row => {
+    // Plans from the newer exercise share this type; shown here, a tap would erase their words.
+    return (data || []).filter(row => typeof (row.entry_data as EntryData)?.description === 'string').map(row => {
       const d = row.entry_data as EntryData;
       return {
         id: row.id,

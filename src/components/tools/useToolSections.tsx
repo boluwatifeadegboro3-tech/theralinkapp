@@ -16,9 +16,7 @@ import { BurnoutDiagnostic } from './burnout';
 import { BehavioralActivationLog } from './depression';
 import { RuminationTimer } from './overthinking';
 import { BoundaryBuilder, CommunicationTemplates } from './relationships';
-import { InnerCriticTranslator } from './self-worth';
 import { TIPPSkillTool, SafePlaceVisualization, SelfSoothingKit } from './emotional-regulation';
-import { SocialConfidenceTracker } from './social';
 import { FocusBlockScheduler } from './focus';
 import { ChangeReadinessWorksheet } from './transitions';
 import { UrgeSurfingTimer } from './recovery';
@@ -31,7 +29,7 @@ import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
 import { RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
-import { KindToYourself, TestAWorry, SolveOneProblem, ComparisonCheck, ThreeGoodThings, MoneyWorryPlan, ImposterCheck, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
+import { TestAWorry, SolveOneProblem, ThreeGoodThings, MoneyWorryPlan, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
 function componentFor(id: string, title: string, component: React.ReactNode): React.ReactNode {
@@ -74,15 +72,15 @@ const SECTION_STRUCT: SectionStructDef[] = [
     id: 'thinking',
     tools: [
       { id: 'thought-challenge', component: <ThoughtChallenger /> },
-      { id: 'belief-examination', component: <InnerCriticTranslator /> },
+      { id: 'belief-examination', component: null },
       { id: 'worry-tree', component: <WorryTree /> },
       { id: 'exposure-ladder', component: <ExposureLadder /> },
       { id: 'leaves-stream', component: <LeavesOnAStream /> },
       { id: 'rejection-reframe', component: <RejectionReframe /> },
       { id: 'park-the-worry', component: <ParkTheWorry /> },
       { id: 'test-a-worry', component: <TestAWorry /> },
-      { id: 'imposter-check', component: <ImposterCheck /> },
-      { id: 'comparison-check', component: <ComparisonCheck /> },
+      { id: 'imposter-check', component: null },
+      { id: 'comparison-check', component: null },
       { id: 'ride-out-a-compulsion', component: <RideOutACompulsion /> },
       { id: 'panic-record', component: <PanicRecord /> },
       { id: 'health-worry-check', component: <HealthWorryCheck /> },
@@ -108,7 +106,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'opposite-action', component: <OppositeActionPlanner /> },
       { id: 'vagus-reset', component: <VagusNerveReset /> },
       { id: 'butterfly-tap', component: <ButterflyTap /> },
-      { id: 'kind-to-yourself', component: <KindToYourself /> },
+      { id: 'kind-to-yourself', component: null },
       { id: 'under-the-anger', component: null },
       { id: 'needs-you-missed', component: null },
       { id: 'after-betrayal', component: null },
@@ -202,7 +200,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'change-readiness', component: <ChangeReadinessWorksheet /> },
       { id: 'communication-templates', component: <CommunicationTemplates /> },
       { id: 'ask-for-what-you-need', component: null },
-      { id: 'social-confidence', component: <SocialConfidenceTracker /> },
+      { id: 'social-confidence', component: null },
     ],
   },
   {
@@ -322,12 +320,12 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   {
     id: 'thought-loop',
     toolIds: [
-      'thought-challenge', 'belief-examination', 'worry-tree',
+      'thought-challenge', 'worry-tree',
       'exposure-ladder', 'rumination-timer', 'cognitive-distortions', 'leaves-stream',
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
-      'test-a-worry', 'kind-to-yourself', 'comparison-check', 'ride-out-a-compulsion', 'carrying-what-happened', 'panic-record', 'health-worry-check', 'rejection-check', 'body-checking', 'imposter-check',
+      'test-a-worry', 'ride-out-a-compulsion', 'carrying-what-happened', 'panic-record', 'health-worry-check', 'rejection-check', 'body-checking',
     ],
   },
   {
@@ -366,6 +364,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
 
 /** Older exercises that belong under one of the written library's topics. */
 const JOINS_TOPIC: Record<string, string[]> = {
+  'self-worth': ['belief-examination', 'kind-to-yourself', 'comparison-check', 'imposter-check'],
   'grief-loss': ['letter-someone-you-miss', 'before-goodbye', 'grief-and-life'],
   'fertility-baby-loss': ['fertility-care-plan'],
 };
