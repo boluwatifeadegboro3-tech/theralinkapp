@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { applyWeek, buildWeek, checkInWords, exerciseWords, weekLines } from '../../../supabase/functions/generate-session-prep/week';
+import { applyWeek, buildWeek, checkInWords, exerciseWords, summaryStart, weekLines } from '../../../supabase/functions/generate-session-prep/week';
 import { buildFallbackBrief } from '../../../supabase/functions/generate-session-prep/brief';
 import { parseGuideBrief, parseSessionBrief } from '@/lib/sessionBrief';
 
@@ -97,5 +97,25 @@ describe('their week, day by day', () => {
     expect(day).toContain('The app suggested: Slow breathing.');
     expect(day).not.toMatch(/planned/i);
     expect(w.overview).toContain('1 check-in and 1 piece of writing');
+  });
+});
+
+describe('where the summary starts', () => {
+  const fallback = '2026-09-28T00:00:00.000Z';
+  const connectedAt = '2026-12-27T04:38:00.000Z';
+  const checkIn = { created_at: '2026-12-27T03:49:00.000Z', entry_type: 'check_in', opening_answer: 'Nervous about the presentation' };
+  it('includes something the client shared from before connecting', () => {
+    const since = summaryStart({ connectedAt, shared: [checkIn], fallback });
+    expect(since).toBe(checkIn.created_at);
+    const week = buildWeek({ checkIns: [checkIn], reflections: [], writing: [], tools: [], assignments: [], since, now: '2026-12-27T05:00:00.000Z' });
+    expect(week.days).toHaveLength(1);
+    expect(week.overview).toContain('1 check-in');
+  });
+  it('starts at the last session once they have met', () => {
+    expect(summaryStart({ lastSession: '2026-12-20T10:00:00.000Z', connectedAt, shared: [checkIn], fallback })).toBe('2026-12-20T10:00:00.000Z');
+  });
+  it('starts at the connection when nothing is shared', () => {
+    expect(summaryStart({ connectedAt, shared: [], fallback })).toBe(connectedAt);
+    expect(summaryStart({ shared: [], fallback })).toBe(fallback);
   });
 });

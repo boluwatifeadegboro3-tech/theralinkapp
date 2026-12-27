@@ -44,6 +44,17 @@ export interface WeekInput {
   timeZone?: string | null;
 }
 
+/**
+ * Where the summary starts: the last session, or, when they have not met yet,
+ * the first thing the client shared, even if they shared it from before connecting.
+ */
+export function summaryStart(o: { lastSession?: string | null; connectedAt?: string | null; shared: Row[]; fallback: string }): string {
+  if (o.lastSession) return o.lastSession;
+  const times = [...o.shared.map((r) => r.created_at), o.connectedAt]
+    .map((v) => (typeof v === 'string' ? Date.parse(v) : NaN)).filter((n) => Number.isFinite(n));
+  return times.length ? new Date(Math.min(...times)).toISOString() : o.fallback;
+}
+
 const MAX_DAYS = 14;
 const DAY_MS = 86_400_000;
 const text = (v: unknown, max = 420): string => {
