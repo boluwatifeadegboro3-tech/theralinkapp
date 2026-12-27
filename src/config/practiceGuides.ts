@@ -19,6 +19,7 @@ const ACTIVATION = 'Behavioural activation, a treatment NICE recommends for depr
 const WORRY = 'CBT for worry';
 const ANGER = 'CBT for anger, and research showing that calming the body lowers anger';
 const COUPLES = 'Couples therapy, and research on how close relationships last';
+const PARENTING = 'Child-led play and calm limits, used in parenting programmes';
 const POSITIVE = 'Research on positive emotion. The effects are real but modest';
 
 const windDown: PracticeGuide = {
@@ -395,5 +396,49 @@ export const PRACTICE_GUIDES: Record<string, PracticeGuide> = {
     stuck: 'If you want to explain why, wait. Being sorry first, and explaining later if they ask, works better.',
     skip: 'Do not apologise to keep yourself safe, or for something that was done to you. Get support instead.',
     basis: 'Research on what makes an apology work',
+  },
+  'Ten Minutes They Lead': {
+    steps: [
+      'Put your phone in another room, and tell your child that you have ten minutes just for them.',
+      'Let them choose and lead. Say what you see, such as “You made it really high”, and leave out teaching and correcting.',
+      'Finish warmly, and tell them when the next time is.',
+    ],
+    why: 'Children look for attention in all sorts of ways. When they can count on some of it every day, they often have less need to fight for it.',
+    stuck: 'If you get bored, that is normal. Try to find out one new thing about how they think. With a teenager, sit down next to whatever they are doing.',
+    skip: 'If you are furious or worn out, wait. Five kind minutes tomorrow are better.',
+    basis: PARENTING,
+  },
+  'Pause at the Door': {
+    steps: [
+      'Stop before you go in. If you work at home, stop before you leave your desk.',
+      'Notice what you are bringing with you, such as a bad meeting or a sore head.',
+      'Decide how you want to greet the first person you see. Then go in, and do only that.',
+    ],
+    why: 'It is easy to bring the day home and hand it to the first person who speaks. One minute in between gives you a choice.',
+    stuck: 'If someone is on you before your coat is off, say hello first and then ask for five minutes.',
+    skip: 'If you are afraid of what is behind the door, this is not the right practice. Talk to a domestic abuse service.',
+    basis: 'Recovery from work stress',
+  },
+  'Name It for Them': {
+    steps: [
+      'First make sure that everyone is safe, and get down to their height.',
+      'Say what you see in a few words: “You are angry that it is time to stop.”',
+      'Keep the limit, kindly: “You can be angry. I will not let you hit.” Then stay close.',
+    ],
+    why: 'Young children feel things before they have words for them. Hearing the word from you helps them learn it, and shows that you understood.',
+    stuck: 'If it makes them angrier, stop talking and just stay there. The words can come later.',
+    skip: 'If you are about to shout, look after yourself first. Put them somewhere safe, and step away for a minute.',
+    basis: PARENTING,
+  },
+  'One Good Thing Today': {
+    steps: [
+      'Think of one moment today when you were kind, patient or simply there.',
+      'Write it down in one sentence, exactly as it happened.',
+      'If there is something to put right, write down one sentence for tomorrow. Then let today be over.',
+    ],
+    why: 'After a hard day, your mind plays back the moment you shouted. The other moments happened too, and they are worth remembering.',
+    stuck: 'If you cannot find one, look smaller. They ate something. You came when they called.',
+    skip: 'If most days feel hopeless, do not only write. Tell your doctor, health visitor or therapist.',
+    basis: POSITIVE,
   },
 };

@@ -30,7 +30,7 @@ import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNe
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
-import { NeedsYouMissed, RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, ContactDecision, CoParentingMessage, NewParentCheck, RepairWithChild, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
+import { RideOutACompulsion, AdhdDaySetup, EnergyAndMasking, DrinkingCheck, KnowYourWindow, ComingBackToNow, PrepareForAppointment, CarryingWhatHappened, FertilityCarePlan, BeforeGoodbye, GriefAndLife, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, RejectionCheck, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
 import { KindToYourself, TestAWorry, SolveOneProblem, LetterToSomeoneYouMiss, ComparisonCheck, ThreeGoodThings, MoneyWorryPlan, ImposterCheck, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
@@ -110,11 +110,11 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'butterfly-tap', component: <ButterflyTap /> },
       { id: 'kind-to-yourself', component: <KindToYourself /> },
       { id: 'under-the-anger', component: null },
-      { id: 'needs-you-missed', component: <NeedsYouMissed /> },
+      { id: 'needs-you-missed', component: null },
       { id: 'after-betrayal', component: null },
-      { id: 'contact-decision', component: <ContactDecision /> },
-      { id: 'co-parenting-message', component: <CoParentingMessage /> },
-      { id: 'repair-with-child', component: <RepairWithChild /> },
+      { id: 'contact-decision', component: null },
+      { id: 'co-parenting-message', component: null },
+      { id: 'repair-with-child', component: null },
       { id: 'know-your-window', component: <KnowYourWindow /> },
       { id: 'coming-back-to-now', component: <ComingBackToNow /> },
       { id: 'carrying-what-happened', component: <CarryingWhatHappened /> },
@@ -158,7 +158,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'cycle-mood-diary', component: <CycleMoodDiary /> },
       { id: 'prepare-for-appointment', component: <PrepareForAppointment /> },
       { id: 'after-job-loss', component: <AfterJobLoss /> },
-      { id: 'new-parent-check', component: <NewParentCheck /> },
+      { id: 'new-parent-check', component: null },
       { id: 'carer-load', component: <CarerLoad /> },
       { id: 'sensory-profile', component: <SensoryProfile /> },
       { id: 'adjustments-plan', component: <AdjustmentsPlan /> },
