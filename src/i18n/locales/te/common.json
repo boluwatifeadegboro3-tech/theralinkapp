@@ -1379,7 +1379,10 @@
     "viewResources": "వనరులను చూడండి"
   },
   "languagePicker": {
-    "label": "భాష: {{language}}"
+    "label": "భాష: {{language}}",
+    "title": "మీ భాషను ఎంచుకోండి",
+    "search": "మీ దేశం లేదా భాషను వెతకండి",
+    "empty": "సరిపోలే భాష లేదా దేశం లేదు."
   },
   "unsaved": {
     "title": "సేవ్ చేయకుండా వెళ్ళాలా?",

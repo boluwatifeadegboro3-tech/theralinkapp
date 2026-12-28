@@ -1369,7 +1369,10 @@
     "viewResources": "Wo àwọn ohun ìrànwọ́"
   },
   "languagePicker": {
-    "label": "Èdè: {{language}}"
+    "label": "Èdè: {{language}}",
+    "title": "Yan èdè rẹ",
+    "search": "Wá orílẹ̀-èdè tàbí èdè rẹ",
+    "empty": "Kò sí èdè tàbí orílẹ̀-èdè tó bá a mu."
   },
   "unsaved": {
     "title": "Ṣé wàá kúrò láìfi pamọ́?",

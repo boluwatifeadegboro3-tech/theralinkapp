@@ -1377,7 +1377,10 @@
     "viewResources": "عرض الموارد"
   },
   "languagePicker": {
-    "label": "اللغة: {{language}}"
+    "label": "اللغة: {{language}}",
+    "title": "اختر لغتك",
+    "search": "ابحث عن بلدك أو لغتك",
+    "empty": "لا توجد لغة أو دولة مطابقة."
   },
   "unsaved": {
     "title": "المغادرة دون حفظ؟",

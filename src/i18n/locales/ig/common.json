@@ -1369,7 +1369,10 @@
     "viewResources": "Lee ihe enyemaka"
   },
   "languagePicker": {
-    "label": "Asụsụ: {{language}}"
+    "label": "Asụsụ: {{language}}",
+    "title": "Họrọ asụsụ gị",
+    "search": "Chọọ obodo ma ọ bụ asụsụ gị",
+    "empty": "Ọ nweghị asụsụ ma ọ bụ obodo dabara."
   },
   "unsaved": {
     "title": "Pụọ n'echekwaghị?",

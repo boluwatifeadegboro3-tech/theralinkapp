@@ -1369,7 +1369,10 @@
     "viewResources": "지원 자료 보기"
   },
   "languagePicker": {
-    "label": "언어: {{language}}"
+    "label": "언어: {{language}}",
+    "title": "언어 선택",
+    "search": "국가 또는 언어 검색",
+    "empty": "일치하는 언어나 국가가 없어요."
   },
   "unsaved": {
     "title": "저장하지 않고 나갈까요?",

@@ -1369,7 +1369,10 @@
     "viewResources": "Se ressourcer"
   },
   "languagePicker": {
-    "label": "Sprog: {{language}}"
+    "label": "Sprog: {{language}}",
+    "title": "Vælg dit sprog",
+    "search": "Søg efter dit land eller sprog",
+    "empty": "Intet sprog eller land matcher."
   },
   "unsaved": {
     "title": "Vil du forlade siden uden at gemme?",

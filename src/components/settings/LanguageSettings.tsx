@@ -3,38 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
 import { Check, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { languages } from '@/lib/languages';
+import { appLanguageOf } from '@/lib/languages';
+import { LANGUAGE_COUNTRIES, searchLanguages } from '@/lib/languageSearch';
 import { useLanguageSync } from '@/hooks/useLanguageSync';
 import { cn } from '@/lib/utils';
-
-// Countries where each language is commonly used, so people can find
-// their language by searching their country too.
-const LANGUAGE_COUNTRIES: Record<string, string[]> = {
-  en: ['United Kingdom', 'Ireland', 'Nigeria', 'Ghana', 'Kenya', 'South Africa', 'Australia', 'New Zealand', 'India'],
-  'en-US': ['United States', 'Canada', 'Philippines'],
-  es: ['Spain', 'Mexico', 'Argentina', 'Colombia', 'Chile', 'Peru'],
-  fr: ['France', 'Belgium', 'Switzerland', 'Canada', 'Senegal', "Côte d'Ivoire", 'Cameroon'],
-  pt: ['Brazil'],
-  'pt-PT': ['Portugal', 'Angola', 'Mozambique'],
-  de: ['Germany', 'Austria', 'Switzerland'],
-  ar: ['Saudi Arabia', 'Egypt', 'UAE', 'Morocco', 'Jordan'],
-  zh: ['China', 'Singapore'],
-  hi: ['India'],
-  ja: ['Japan'],
-  ko: ['South Korea'],
-  ru: ['Russia', 'Kazakhstan'],
-  tr: ['Turkey'],
-  it: ['Italy'],
-  nl: ['Netherlands', 'Belgium'],
-  id: ['Indonesia'],
-  vi: ['Vietnam'],
-  th: ['Thailand'],
-  pl: ['Poland'],
-  uk: ['Ukraine'],
-  bn: ['Bangladesh', 'India'],
-  fa: ['Iran', 'Afghanistan', 'Tajikistan'],
-  te: ['India'],
-};
 
 export function LanguageSettings() {
   const say = useSay();
@@ -42,13 +14,8 @@ export function LanguageSettings() {
   const { saveLanguage } = useLanguageSync();
   const [query, setQuery] = useState('');
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return languages;
-    return languages.filter((l) =>
-      [l.name, l.nativeName, ...(LANGUAGE_COUNTRIES[l.code] ?? [])].some((v) => v.toLowerCase().includes(q)),
-    );
-  }, [query]);
+  const filtered = useMemo(() => searchLanguages(query), [query]);
+  const current = appLanguageOf(i18n.language);
 
   return (
     <div className="space-y-3">
@@ -65,7 +32,7 @@ export function LanguageSettings() {
       </div>
       <ul className="max-h-80 overflow-y-auto rounded-2xl border border-border divide-y divide-border" aria-label={say('Languages')}>
         {filtered.map((lang) => {
-          const active = i18n.language === lang.code;
+          const active = current === lang.code;
           const countries = LANGUAGE_COUNTRIES[lang.code] ?? [];
           return (
             <li key={lang.code}>

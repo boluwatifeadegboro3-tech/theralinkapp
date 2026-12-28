@@ -1380,7 +1380,10 @@
     "viewResources": "צפייה במשאבים"
   },
   "languagePicker": {
-    "label": "שפה: {{language}}"
+    "label": "שפה: {{language}}",
+    "title": "בחירת שפה",
+    "search": "חפשו את המדינה או השפה שלכם",
+    "empty": "לא נמצאה שפה או מדינה מתאימה."
   },
   "unsaved": {
     "title": "לצאת בלי לשמור?",

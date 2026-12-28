@@ -1167,5 +1167,11 @@
     "notQuite": "Not quite it? Make your own Moment",
     "footnote": "Matched by meaning, not exact words. Nothing you type is saved.",
     "footnotePlain": "Nothing you type is saved."
+  },
+  "languagePicker": {
+    "label": "Language: {{language}}",
+    "title": "Choose your language",
+    "search": "Search your country or language",
+    "empty": "No matching language or country."
   }
 }

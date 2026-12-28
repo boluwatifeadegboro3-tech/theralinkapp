@@ -1369,7 +1369,10 @@
     "viewResources": "查看资源"
   },
   "languagePicker": {
-    "label": "语言：{{language}}"
+    "label": "语言: {{language}}",
+    "title": "选择你的语言",
+    "search": "搜索你的国家或语言",
+    "empty": "没有匹配的语言或国家。"
   },
   "unsaved": {
     "title": "不保存就离开？",

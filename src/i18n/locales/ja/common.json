@@ -1369,7 +1369,10 @@
     "viewResources": "相談先を見る"
   },
   "languagePicker": {
-    "label": "言語：{{language}}"
+    "label": "言語: {{language}}",
+    "title": "言語を選ぶ",
+    "search": "国または言語を検索",
+    "empty": "一致する言語や国がありません。"
   },
   "unsaved": {
     "title": "保存せずに離れますか？",

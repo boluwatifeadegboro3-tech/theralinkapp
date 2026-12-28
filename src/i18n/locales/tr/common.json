@@ -1369,7 +1369,10 @@
     "viewResources": "Kaynakları görüntüle"
   },
   "languagePicker": {
-    "label": "Dil: {{language}}"
+    "label": "Dil: {{language}}",
+    "title": "Dilini seç",
+    "search": "Ülkeni veya dilini ara",
+    "empty": "Eşleşen dil veya ülke yok."
   },
   "unsaved": {
     "title": "Kaydetmeden çıkılsın mı?",

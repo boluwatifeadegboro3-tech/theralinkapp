@@ -1369,7 +1369,10 @@
     "viewResources": "Näytä tukipalvelut"
   },
   "languagePicker": {
-    "label": "Kieli: {{language}}"
+    "label": "Kieli: {{language}}",
+    "title": "Valitse kielesi",
+    "search": "Hae maata tai kieltä",
+    "empty": "Hakua vastaavaa kieltä tai maata ei löytynyt."
   },
   "unsaved": {
     "title": "Poistutaanko tallentamatta?",
