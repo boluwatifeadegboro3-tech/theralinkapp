@@ -771,6 +771,13 @@
       "when": 1798268397674,
       "tag": "0109_moderators_see_circles_they_run",
       "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "7",
+      "when": 1798491083093,
+      "tag": "0110_standing_and_two_step_on_own_rows",
+      "breakpoints": true
     }
   ]
 }
