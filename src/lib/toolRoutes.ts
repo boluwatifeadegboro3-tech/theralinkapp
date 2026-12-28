@@ -248,6 +248,7 @@ export function toolEntryPreview(t: TFunction, toolType: string | null | undefin
     case 'behavioral_activation':
       return d.activity ? `${d.activity}${d.completed ? ' · done' : ''}` : t('dashboard:savedWork.preview.activityLogged');
     case 'micro_goals': {
+      if (d.answers) return t('dashboard:savedWork.preview.savedEntry');
       const goals = Array.isArray(d.goals) ? d.goals : [];
       if (!goals.length) return t('dashboard:savedWork.preview.noGoalsYet');
       const titles = goals.map((g: any) => g?.title).filter(Boolean);

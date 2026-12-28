@@ -31,9 +31,6 @@ export * from './transitions';
 // Addiction Recovery track tools
 export * from './recovery';
 
-// Psychoeducation tools
-export * from './psychoeducation';
-
 // Behaviour Change tools
 export * from './behaviour-change';
 

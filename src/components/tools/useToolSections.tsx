@@ -12,23 +12,19 @@ import { useSay } from '@/i18n/plain';
 // Tool components
 import { ThoughtChallenger, ExposureLadder, WorryTimeScheduler } from './anxiety';
 import { WorryTree } from './overthinking';
-import { BurnoutDiagnostic } from './burnout';
 import { BehavioralActivationLog } from './depression';
 import { RuminationTimer } from './overthinking';
 import { BoundaryBuilder, CommunicationTemplates } from './relationships';
-import { TIPPSkillTool, SafePlaceVisualization, SelfSoothingKit } from './emotional-regulation';
+import { TIPPSkillTool } from './emotional-regulation';
 import { FocusBlockScheduler } from './focus';
-import { ChangeReadinessWorksheet } from './transitions';
 import { UrgeSurfingTimer } from './recovery';
-import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
-import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplainer, AttachmentStylesGuide, WindowOfToleranceExplainer } from './psychoeducation';
-import { HabitTracker, MicroTaskGoals } from './behaviour-change';
-import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
-import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNerveReset, TaskDeescalator } from './new-exercises';
+import { HabitTracker } from './behaviour-change';
+import { CrisisCopingPlan } from './safety';
+import { LeavesOnAStream, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
-import { ButterflyTap, ParkTheWorry, OneSmallWin } from './new-exercises/quickReliefExtra';
-import { AdhdDaySetup, EnergyAndMasking, DrinkingCheck, PrepareForAppointment, AfterJobLoss, PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep, CarerLoad, SensoryProfile, AdjustmentsPlan, LookingBack, RelapsePlan, GamblingBarriers, ScreenReset, LovedOneUses, EdSupportPlan, RegularEating, NewFoodSteps, BodyChecking, IdentityReflection, ComingOutPlan, FaithValues, BetweenCultures, AfterRacism, PacingPlan, LivingWithIllness, CycleMoodDiary, EarlyWarningSigns, UrgePlan, AskSomeone } from './new-exercises/clinicalExercises';
-import { TestAWorry, SolveOneProblem, ThreeGoodThings, MoneyWorryPlan, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
+import { ButterflyTap, ParkTheWorry } from './new-exercises/quickReliefExtra';
+import { PanicRecord, AfterSocialEvent, HealthWorryCheck, PerformancePrep } from './new-exercises/clinicalExercises';
+import { TestAWorry, SolveOneProblem, WorkConversation, SleepDiary } from './new-exercises/moreExercises';
 
 /** The exercise's own screen, or the newer step-by-step one when it has been written. */
 function componentFor(id: string, title: string, component: React.ReactNode): React.ReactNode {
@@ -86,11 +82,11 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'after-social-event', component: <AfterSocialEvent /> },
       { id: 'performance-prep', component: <PerformancePrep /> },
       { id: 'rejection-check', component: null },
-      { id: 'looking-back', component: <LookingBack /> },
-      { id: 'body-checking', component: <BodyChecking /> },
-      { id: 'identity-reflection', component: <IdentityReflection /> },
-      { id: 'faith-values', component: <FaithValues /> },
-      { id: 'living-with-illness', component: <LivingWithIllness /> },
+      { id: 'looking-back', component: null },
+      { id: 'body-checking', component: null },
+      { id: 'identity-reflection', component: null },
+      { id: 'faith-values', component: null },
+      { id: 'living-with-illness', component: null },
     ],
   },
   {
@@ -100,9 +96,9 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'grounding', component: null, externalPath: '/emergency-calm?start=grounding' },
       { id: 'tipp', component: <TIPPSkillTool /> },
       { id: 'urge-surfing', component: <UrgeSurfingTimer /> },
-      { id: 'safe-place', component: <SafePlaceVisualization /> },
-      { id: 'self-soothing', component: <SelfSoothingKit /> },
-      { id: 'opposite-action', component: <OppositeActionPlanner /> },
+      { id: 'safe-place', component: null },
+      { id: 'self-soothing', component: null },
+      { id: 'opposite-action', component: null },
       { id: 'vagus-reset', component: <VagusNerveReset /> },
       { id: 'butterfly-tap', component: <ButterflyTap /> },
       { id: 'kind-to-yourself', component: null },
@@ -125,58 +121,58 @@ const SECTION_STRUCT: SectionStructDef[] = [
     tools: [
       { id: 'behaviour-log', component: <BehavioralActivationLog /> },
       { id: 'rumination-timer', component: <RuminationTimer /> },
-      { id: 'trigger-tracker', component: <TriggerTracker /> },
+      { id: 'trigger-tracker', component: null },
       { id: 'energy-audit', component: null },
       { id: 'boundary-builder', component: <BoundaryBuilder /> },
-      { id: 'joy-menu', component: <JoyMenu /> },
+      { id: 'joy-menu', component: null },
       { id: 'sleep-wind-down', component: <SleepWindDown /> },
-      { id: 'one-small-win', component: <OneSmallWin /> },
+      { id: 'one-small-win', component: null },
       { id: 'reach-out', component: null },
       { id: 'solve-one-problem', component: <SolveOneProblem /> },
-      { id: 'three-good-things', component: <ThreeGoodThings /> },
+      { id: 'three-good-things', component: null },
       { id: 'letter-someone-you-miss', component: null },
-      { id: 'adhd-day-setup', component: <AdhdDaySetup /> },
-      { id: 'energy-and-masking', component: <EnergyAndMasking /> },
-      { id: 'drinking-check', component: <DrinkingCheck /> },
-      { id: 'relapse-plan', component: <RelapsePlan /> },
-      { id: 'gambling-barriers', component: <GamblingBarriers /> },
-      { id: 'screen-reset', component: <ScreenReset /> },
-      { id: 'money-worry-plan', component: <MoneyWorryPlan /> },
+      { id: 'adhd-day-setup', component: null },
+      { id: 'energy-and-masking', component: null },
+      { id: 'drinking-check', component: null },
+      { id: 'relapse-plan', component: null },
+      { id: 'gambling-barriers', component: null },
+      { id: 'screen-reset', component: null },
+      { id: 'money-worry-plan', component: null },
       { id: 'work-conversation', component: <WorkConversation /> },
       { id: 'sleep-diary', component: <SleepDiary /> },
-      { id: 'loved-one-uses', component: <LovedOneUses /> },
-      { id: 'coming-out-plan', component: <ComingOutPlan /> },
-      { id: 'between-cultures', component: <BetweenCultures /> },
-      { id: 'after-racism', component: <AfterRacism /> },
-      { id: 'ed-support-plan', component: <EdSupportPlan /> },
-      { id: 'regular-eating', component: <RegularEating /> },
-      { id: 'new-food-steps', component: <NewFoodSteps /> },
-      { id: 'pacing-plan', component: <PacingPlan /> },
-      { id: 'cycle-mood-diary', component: <CycleMoodDiary /> },
-      { id: 'prepare-for-appointment', component: <PrepareForAppointment /> },
-      { id: 'after-job-loss', component: <AfterJobLoss /> },
+      { id: 'loved-one-uses', component: null },
+      { id: 'coming-out-plan', component: null },
+      { id: 'between-cultures', component: null },
+      { id: 'after-racism', component: null },
+      { id: 'ed-support-plan', component: null },
+      { id: 'regular-eating', component: null },
+      { id: 'new-food-steps', component: null },
+      { id: 'pacing-plan', component: null },
+      { id: 'cycle-mood-diary', component: null },
+      { id: 'prepare-for-appointment', component: null },
+      { id: 'after-job-loss', component: null },
       { id: 'new-parent-check', component: null },
-      { id: 'carer-load', component: <CarerLoad /> },
-      { id: 'sensory-profile', component: <SensoryProfile /> },
-      { id: 'adjustments-plan', component: <AdjustmentsPlan /> },
+      { id: 'carer-load', component: null },
+      { id: 'sensory-profile', component: null },
+      { id: 'adjustments-plan', component: null },
     ],
   },
   {
     id: 'psychoeducation',
     tools: [
-      { id: 'anxiety-cycle', component: <AnxietyCycleExplainer /> },
-      { id: 'cognitive-distortions', component: <CognitiveDistortionsGuide /> },
-      { id: 'stress-response', component: <StressResponseExplainer /> },
-      { id: 'attachment-styles', component: <AttachmentStylesGuide /> },
-      { id: 'window-of-tolerance', component: <WindowOfToleranceExplainer /> },
+      { id: 'anxiety-cycle', component: null },
+      { id: 'cognitive-distortions', component: null },
+      { id: 'stress-response', component: null },
+      { id: 'attachment-styles', component: null },
+      { id: 'window-of-tolerance', component: null },
     ],
   },
   {
     id: 'behaviour-change',
     tools: [
       { id: 'habit-tracker', component: <HabitTracker /> },
-      { id: 'micro-goals', component: <MicroTaskGoals /> },
-      { id: 'values-compass', component: <ValuesCompass /> },
+      { id: 'micro-goals', component: null },
+      { id: 'values-compass', component: null },
       { id: 'task-deescalator', component: <TaskDeescalator /> },
     ],
   },
@@ -184,19 +180,19 @@ const SECTION_STRUCT: SectionStructDef[] = [
     id: 'safety',
     tools: [
       { id: 'crisis-plan', component: <CrisisCopingPlan /> },
-      { id: 'relapse-prevention', component: <RelapsePreventionPlan /> },
-      { id: 'early-warning-signs', component: <EarlyWarningSigns /> },
-      { id: 'urge-plan', component: <UrgePlan /> },
-      { id: 'ask-someone', component: <AskSomeone /> },
+      { id: 'relapse-prevention', component: null },
+      { id: 'early-warning-signs', component: null },
+      { id: 'urge-plan', component: null },
+      { id: 'ask-someone', component: null },
     ],
   },
   {
     id: 'session-prep',
     tools: [
-      { id: 'session-prep', component: <SessionPrep /> },
-      { id: 'weekly-reflection', component: <WeeklyReflection /> },
+      { id: 'session-prep', component: null },
+      { id: 'weekly-reflection', component: null },
       { id: 'worry-time', component: <WorryTimeScheduler /> },
-      { id: 'change-readiness', component: <ChangeReadinessWorksheet /> },
+      { id: 'change-readiness', component: null },
       { id: 'communication-templates', component: <CommunicationTemplates /> },
       { id: 'ask-for-what-you-need', component: null },
       { id: 'social-confidence', component: null },
@@ -247,7 +243,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
 
 
       { id: 'focus-block', component: <FocusBlockScheduler /> },
-      { id: 'burnout-check', component: <BurnoutDiagnostic /> },
+      { id: 'burnout-check', component: null },
     ],
   },
   {
@@ -329,7 +325,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'running-empty',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'after-job-loss', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back', 'pacing-plan', 'living-with-illness', 'money-worry-plan', 'work-conversation'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back', 'pacing-plan', 'living-with-illness', 'work-conversation'],
   },
   {
     id: 'new-habit',
@@ -369,6 +365,8 @@ const JOINS_TOPIC: Record<string, string[]> = {
   loneliness: ['reach-out', 'lonely-ease'],
   'grief-loss': ['letter-someone-you-miss', 'before-goodbye', 'grief-and-life'],
   'fertility-baby-loss': ['fertility-care-plan'],
+  money: ['money-worry-plan'],
+  'work-study': ['after-job-loss'],
 };
 
 export function useNeedGroups(t: (key: string) => string): Section[] {

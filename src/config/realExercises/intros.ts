@@ -11,6 +11,17 @@ export interface ExerciseIntro {
 }
 
 export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
+  'habit-tracker': {
+    why: 'A habit does not come from wanting it very much. It comes from doing the same small thing at the same point in the day. Ticking it off helps you to see that it is happening.',
+    careful: 'If counting and ticking makes you strict with yourself, or it is about food or weight, leave this one out.',
+    basis: 'Research on how habits form',
+    example: [
+      { label: 'The habit', text: 'Take my tablets.' },
+      { label: 'Hung on to', text: 'Next to the coffee tin.' },
+      { label: 'On Wednesday', text: 'Forgotten. The coffee was finished.' },
+      { label: 'On Thursday', text: 'Taken again. One missed day does not undo anything.' },
+    ],
+  },
   'thought-challenge': {
     why: 'When you are anxious or low, the first thought that comes feels true. Looking at what supports it, and what does not, gives you a fairer one.',
     careful: 'If the thought is about ending your life, please use Get help now instead.',

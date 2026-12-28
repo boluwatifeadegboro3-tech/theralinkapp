@@ -5,7 +5,7 @@ import { SkillPracticeModal } from '../SkillPracticeModal';
 import type { Skill } from '@/hooks/useSkillPractice';
 
 const skill: Skill = {
-  id: 'test-practice', name: 'Alternate Nostril Breathing', description: 'A gentle guided practice.',
+  id: 'test-practice', name: 'A practice without a guide', description: 'A gentle guided practice.',
   category: 'breathing', difficulty: 'beginner', duration_minutes: 5,
   instructions: 'Sit comfortably.', icon: null, track_id: null,
 };

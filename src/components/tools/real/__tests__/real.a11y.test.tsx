@@ -28,6 +28,8 @@ vi.mock('@/integrations/supabase/client', () => {
 import { RealExerciseView } from '../RealExerciseView';
 import { SleepDiaryView } from '../SleepDiaryView';
 import { FollowUpCard } from '../FollowUpCard';
+import { REAL_EXERCISES } from '@/config/realExercises';
+import { keepsNothing } from '@/lib/privateExercises';
 import { notifySaveFailed } from '@/lib/notifySaveFailed';
 
 const button = (name: string | RegExp) => screen.findByRole('button', { name });
@@ -78,6 +80,31 @@ describe('exercises people take into real life', () => {
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(tell);
     expect(onOpen).toHaveBeenCalledWith('mood-activity-plan');
+  });
+});
+
+describe('exercises for people who may be unsafe at home', () => {
+  it('never saves or asks later, and always shows a way to leave', async () => {
+    const { container } = render(<RealExerciseView id="unsafe-one-person" title="One person who knows" />);
+    fireEvent.click(await button('Begin'));
+    const onward = () => screen.queryByRole('button', { name: /^(Next|See what you found)$/ });
+    for (let i = 0; i < 8 && onward(); i++) {
+      expect(screen.getByRole('button', { name: 'Leave quickly' })).toBeInTheDocument();
+      screen.queryAllByRole('textbox').forEach((box) => fireEvent.change(box, { target: { value: 'M. from work' } }));
+      screen.queryAllByRole('group').forEach((g) => { const chip = g.querySelector('button[aria-pressed="false"]'); if (chip) fireEvent.click(chip); });
+      expect(await axe(container)).toHaveNoViolations();
+      fireEvent.click(onward()!);
+    }
+    await screen.findAllByText('M. from work');
+    expect(h.saved).toEqual([]);
+    expect(screen.getByRole('button', { name: 'Leave quickly' })).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('has no plan or reminder in any of them', () => {
+    const quiet = Object.values(REAL_EXERCISES).filter((e) => keepsNothing(e.id));
+    expect(quiet).toHaveLength(3);
+    quiet.forEach((e) => { expect(e.go).toBeUndefined(); expect(e.after).toBeUndefined(); });
   });
 });
 

@@ -156,22 +156,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Naming mixed and hard-to-describe feelings",
-        "body": "You can feel relief and sadness together, or anger with fear underneath it. Naming one emotion is a starting point, not a demand to simplify the whole experience. Notice sensations, thoughts and urges separately. A tight jaw may accompany frustration but does not prove its cause. Plain words such as unsettled, flat or not myself are valid when more precise labels do not fit."
+        "body": "“How are you?” “Fine.” “No, really.” And then you stand there and do not know. Something is there. It sits under your ribs, and it does not have a name. This read is about feelings that you cannot describe, or that contradict each other, and about why it is worth looking for the word."
       },
       {
         "title": "Strong feelings and urges",
-        "body": "An emotion can arrive with an urge to shout, withdraw, check or act quickly. The urge is not an instruction. If it is safe, create a little space before acting: put down the phone, step away from conflict or ask for a pause. Choose support that suits your body; forceful breathing and cold exposure are not necessary. Safety comes first when you feel at risk of hurting yourself or someone else."
+        "body": "You have typed the message. Your thumb is hanging over the button. Your heart is pounding, and you know that you will regret it, and you want to press it all the same. This read is about the minutes when a feeling is stronger than you are, and about what you can do in those minutes."
       },
       {
         "title": "Shame, guilt, envy and disappointment",
-        "body": "Difficult emotions are not evidence of being a bad person. Guilt may point toward a repair, while shame often turns an event into a label about the whole self. Envy can indicate a longing without requiring resentment toward someone else. Describe the facts and consider a proportionate response. Feeling disappointed does not mean you must immediately change the feeling or justify it."
+        "body": "There are feelings that you can talk about at a party, and there are these. Nobody says, “I am so envious at the moment.” This read is about the four that people like to keep quiet about, what they are trying to tell you, and how you can listen without believing everything."
       },
       {
         "title": "Suppression, expression and repair",
-        "body": "Suppressing every feeling can make it harder to understand what you need, but expressing everything immediately can create harm. Aim for an honest, safe expression at a suitable time. Describe the feeling and request without accusing the other person of causing your entire inner state. If you reacted sharply, repair the specific action without using your emotion as an excuse or condemning yourself."
+        "body": "You smile and say, “It is fine.” You have been saying it since Thursday. On Saturday you explode over a teaspoon. This read is about holding feelings back, letting them out, and about what you can do when they came out in the wrong place."
       }
     ],
-    "support": "Frequent intense swings, unsafe urges or substantial relationship disruption deserve professional assessment. Skills can help, but this collection does not determine a diagnosis.",
+    "support": "Talk to a therapist if your feelings often run away with you, if you feel nothing at all for weeks, or if you hurt yourself to cope. Dialectical behaviour therapy was made for exactly this. If you want to hurt yourself or end your life, get help now.",
     "references": [
       "Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press."
     ]
@@ -405,22 +405,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Workplace anxiety and difficult managers",
-        "body": "Distinguish a feared evaluation from actual mistreatment. Prepare for a conversation by identifying facts, effects and a concrete request. If bullying or discrimination is present, consider confidential advice and documentation rather than simply challenging your thoughts. Professional confidence does not require accepting disrespect. Practical workplace support and emotional support can address different parts of the same situation."
+        "body": "It is Sunday, half past four, and the weekend is over in your stomach. You hear the sound of your manager’s message in the supermarket, although your phone is switched off. This read is about being afraid at work: how to tell nerves from bad treatment, and what you can do about each."
       },
       {
         "title": "Unemployment and job-search pressure",
-        "body": "Repeated applications and uncertain income can create shame and fatigue. A rejection usually provides limited information about your overall ability. Consider a realistic amount of job-search work and a stopping time rather than making every waking hour an application period. Seek practical advice about benefits, debt or training where relevant. Rest is not proof that you are insufficiently committed to finding work."
+        "body": "You have sent sixty applications. Eleven people have written “unfortunately”. The others have not written at all. Somebody at a party asks what you do, and you go to the toilet. This read is about being without work: what it does to people, and how to get through it without losing yourself."
       },
       {
         "title": "Imposter feelings and starting something new",
-        "body": "Being new involves not knowing things. Ask what is genuinely expected at this stage and which skills require practice or instruction. Keep feedback specific rather than turning it into a judgment about belonging. If expectations are unclear, ask for priorities. Confidence may develop through experience; it does not have to arrive before you begin."
+        "body": "It is your third week. Everyone uses abbreviations. You nod. In your head you are already packing your things, because any moment now somebody is going to say, “There has been a mistake.” This read is about feeling like a fraud, and about the uncomfortable but perfectly normal stage of not knowing how things work yet."
       },
       {
         "title": "Career change, dissatisfaction and meaning",
-        "body": "A job can provide income without satisfying every value. Explore whether the issue is the role, workplace conditions, current capacity or a broader change in priorities. Significant changes need practical planning, especially when others depend on your income. You can investigate an option without committing immediately. Purpose can also come from relationships and life outside paid work."
+        "body": "On paper it is a good job. Your mother is proud of it. And at half past two in the afternoon you look out of the window and think, “Thirty more years?” This read is about being unhappy at work without a good reason, or with a very good one, and about how to find out what needs to change."
       }
     ],
-    "support": "Use employment, legal or financial advice for practical decisions. A therapist may help with emotional strain, but cannot replace those specialist services.",
+    "support": "If work is making you ill, talk to your doctor, and to someone who knows employment law where you live, such as a union or a free advice service. A therapist can help with what it does to you. If you think about ending your life, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "World Health Organization (2022). Guidelines on mental health at work."
@@ -433,22 +433,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Bills, debt and uncertainty",
-        "body": "Money distress is often about a real resource gap, not simply a negative mindset. Separate immediate essentials from longer-term concerns and seek qualified debt or benefits advice. Looking at one account or document at an agreed time may be more manageable than repeated checking. Avoid making major financial commitments to relieve a feeling quickly. Practical options depend on where you live and your circumstances."
+        "body": "There is a drawer in the kitchen. Everybody in the house knows about it. You put the envelopes in it, the ones with the little window. This read is about money worries: why it is so hard to look, what really comes first, and how to get from fear to a plan, or at least to a phone call."
       },
       {
         "title": "Money shame and comparison",
-        "body": "Financial circumstances reflect opportunity, health, family duties and many factors beyond effort. Shame can make it harder to ask for advice or open letters. Describe the situation factually rather than labelling yourself irresponsible or behind. Comparing visible spending tells you little about someone else’s debt or support. You deserve respectful advice regardless of how the situation began."
+        "body": "Your friends want to split the bill equally. You had the soup. You say “Sure!”, and do the sums under the table. This read is about being ashamed of money, about what other people’s kitchens and holidays do to us, and about how it gets easier when one person knows."
       },
       {
         "title": "Pressure to provide and financial dependence",
-        "body": "Supporting others can create a conflict between care and capacity. Consider what you can reliably provide, what belongs to another person and where outside assistance is needed. Dependence may involve power and safety, especially if someone controls access to money. Confidential specialist support may be needed before confronting financial control. A boundary must account for real risk, not only confidence."
+        "body": "Every month on the fifth you send money home. Nobody asks what is left over. Or it is the other way round: you have to ask for money each time you need shoes. This read is about both ends of the same rope: having to provide for others, and having to depend on somebody."
       },
       {
         "title": "Spending guilt and money disagreements",
-        "body": "A disagreement can involve different values and different levels of security. Discuss specific commitments and limits rather than moral labels about spending. Basic care is not an indulgence that must be justified through suffering. If buying or gambling feels difficult to control, seek support for that pattern instead of relying on stricter self-punishment. This collection does not provide investment recommendations."
+        "body": "One of you turns the lights off behind the other. One of you says, “We only live once.” It is about a coffee machine, and it is not about a coffee machine. This read is about feeling guilty when you spend, about arguing over money, and about what is usually underneath."
       }
     ],
-    "support": "Contact a qualified debt, welfare or financial-abuse service for practical help. If distress affects safety, use Get help rather than trying to solve the finances alone.",
+    "support": "For debts, rent and benefits, a free debt or welfare advice service can do more than any exercise. If somebody controls your money, contact a domestic abuse service. If money makes you think about ending your life, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "Money and Pensions Service. Money worries and mental health resources. https://www.moneyhelper.org.uk/"
@@ -461,22 +461,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Exams and academic expectations",
-        "body": "An exam measures performance under particular conditions, not your worth or entire intelligence. Prepare with specific priorities and realistic blocks rather than trying to cover everything at once. If anxiety becomes overwhelming, speak to a tutor or student support service about adjustments. A calming exercise can support preparation but is not a replacement for time, resources or appropriate academic accommodations."
+        "body": "You have read the same page four times. On the desk there are three different coloured pens and a cold cup of tea. In your head you are already explaining to your parents why you failed. This read is about being afraid of exams: what it does, how you can learn so that it stays, and what helps on the day itself."
       },
       {
         "title": "Procrastination and coursework overload",
-        "body": "Clarify the first visible action: opening instructions, choosing one question or asking for guidance. Avoid repeatedly rewriting the whole plan instead of beginning. Tasks may be difficult because instructions are unclear, energy is low or support is missing. Those barriers deserve attention. A small start is an option, not a demand to work through illness or exhaustion."
+        "body": "Four deadlines, all on Friday. You made a wonderful timetable, with colours. It took you all afternoon. This read is about when there is too much work for your course and you cannot begin: how to find the end of the thread, and what you may drop."
       },
       {
         "title": "Concentration and learning frustration",
-        "body": "Trouble concentrating can be affected by sleep, stress, environment, health or learning needs. It should not be taken as evidence that you are unintelligent. Try a more accessible format or a lower-distraction setting if available. Ask about learning support when difficulties persist. Theralink cannot determine ADHD, a learning disability or another diagnosis from how studying feels."
+        "body": "Your eyes have reached the bottom of the page. You yourself got off at line three. You read it again. A bird, a message, a thought about lunch. This read is about not being able to concentrate, and about how learning feels when it is hard for you: what may be behind it, and what you can change."
       },
       {
         "title": "Student loneliness and uncertain direction",
-        "body": "Moving into education can change identity, support and routine at the same time. An activity with repeated contact may make connection easier than a large social event. Decisions about courses or careers can remain exploratory. Talk to a qualified adviser and consider practical constraints alongside interests. You do not need to know your entire future before asking for help with this term."
+        "body": "These are supposed to be the best years of your life. You are eating toast in your room, and through the wall you can hear other people laughing. You are not even sure that you picked the right subject. This read is about being lonely among thousands of people, and about not knowing where all this is going."
       }
     ],
-    "support": "Student support, disability services, tutors and clinicians can help with different aspects of learning. Ask early rather than waiting for grades to deteriorate.",
+    "support": "Talk to a tutor, a student support service or a doctor early, and not only when the marks drop. They can change deadlines, find out about learning difficulties and get you treatment. If you think about ending your life, get help now. No exam is worth that.",
     "references": [
       "Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond (3rd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
@@ -489,22 +489,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Low drive and low energy",
-        "body": "Motivation and energy are related but not identical. Wanting to do something while lacking the capacity to begin is different from not valuing it. Check whether rest, food, support or a health assessment is needed before adding a stricter routine. One manageable action may help, but recovery is sometimes the more appropriate first step."
+        "body": "You are sitting on the edge of the bed with one sock in your hand. You have been sitting there for eleven minutes. You are not thinking about anything. This read is about days without any drive: where it goes, why “Pull yourself together” does not work, and how you can get a little of it back."
       },
       {
         "title": "Starting and reducing barriers",
-        "body": "Define the smallest concrete action rather than the entire outcome. Set out materials, ask one question or do the first two minutes. Decide in advance that stopping is allowed. The purpose is to make the entry point accessible, not to trick yourself into completing a large task. If the barrier remains, change the plan rather than condemning yourself."
+        "body": "The trainers are in the hall. You step over them every day. You know that it would be good for you, and you even want to. And yet. This read is about the metre between wanting and doing, and about why it is easier to move the shoes than yourself."
       },
       {
         "title": "Habits, inconsistency and avoidance",
-        "body": "Habits develop through repeated cues and manageable actions, with considerable variation between people. Missing a day does not erase earlier learning. Notice whether the cue is reliable and whether the action fits your circumstances. Avoidance can also be a response to fear, pain or sensory strain. Understanding the function helps you choose support that fits instead of calling every difficulty laziness."
+        "body": "Day one: euphoria. Day four: a photo of the salad. Day nine: “Tomorrow, then.” Day thirty: you find the app and delete it. This read is about why good intentions run dry, how habits really come about, and how you can go on after a gap instead of starting from nought."
       },
       {
         "title": "Direction, setbacks and starting again",
-        "body": "Feeling stuck may mean the old goal no longer fits. Consider what matters now and what can be explored without a large commitment. After a setback, review what made the plan difficult and make an adjustment. Do not increase punishment to compensate for missing a step. Momentum can be small and uneven while still reflecting a meaningful choice."
+        "body": "You were on your way. Then came the letter, the diagnosis, the separation, or just a no. Now you are standing there with a map of a city that does not exist any more. This read is about how it goes on after a setback, and about how you find a direction when you cannot see a goal."
       }
     ],
-    "support": "Persistent loss of motivation with low mood, fatigue or impaired functioning deserves professional assessment. Habit support does not diagnose or treat those causes.",
+    "support": "Talk to a doctor if you have had no drive for more than two weeks, or if nothing gives you pleasure any more. It can be depression, burnout or something physical, and all of these can be treated. If you see no point in living, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "Lally, P. et al. (2010). How are habits formed? European Journal of Social Psychology, 40, 998–1009."
@@ -599,22 +599,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Appearance worries and comparison",
-        "body": "Appearance concerns often become louder in environments that rank or edit bodies. Reduce exposure to material that worsens distress if you can, while avoiding a new rule that you must feel beautiful. Body neutrality means ordinary care without requiring a positive opinion of every feature. Your body does not need to be compared with someone else’s before it deserves nourishment and respect."
+        "body": "You walk into the room, and before you have said hello, you have already worked out where you stand. Thinner than her. Older than him. This read is about the sums that you do all day long about your looks, why they never come out right, and how you can stop doing them."
       },
       {
         "title": "Photographs, mirrors and repeated checking",
-        "body": "Repeatedly inspecting a feature or retaking photos may bring brief relief while keeping attention fixed on the concern. This collection does not offer rating exercises, before-and-after images or checking tasks. Notice how much time the pattern takes and whether it interferes with life. If it is distressing, seek assessment; professional support can address the pattern without reinforcing the search for a perfect appearance."
+        "body": "You only wanted to brush your teeth. That was twenty minutes ago. This read is about checking: mirrors, scales, photos, the feel of a waistband. And about why it does not calm you down, although it feels as if it were just about to."
       },
       {
         "title": "Ageing, change and being in your body",
-        "body": "Changes in appearance or ability can involve grief, frustration and identity questions. You do not have to turn them into gratitude immediately. Choose clothing, environments and care that support comfort and participation rather than correction. Accessible body care matters regardless of shape or ability. Avoid treating discomfort as evidence that weight loss or cosmetic change is required."
+        "body": "One day there is a hand on the steering wheel, and it is your mother’s. It is yours. This read is about bodies that change: through the years, a birth, an operation, medicines, the menopause. And about how you can move back into yours."
       },
       {
         "title": "Food, shame and specialist support",
-        "body": "Regular nourishment is care, not a reward for exercise or achievement. Restricting, bingeing, purging or compensating for food deserves specialist support rather than a self-control challenge. Theralink does not prescribe calories, weight targets or body-checking routines. If eating concerns affect physical health, seek medical assessment promptly. Help is appropriate even if you do not fit a stereotype of an eating disorder."
+        "body": "You have eaten the thing, and now you are standing at the bin and pressing the packaging down under the coffee grounds. This read is about eating with a guilty conscience, about the point where it becomes an illness, and about how to get help even if you think that you are not ill enough."
       }
     ],
-    "support": "Seek qualified assessment for persistent appearance preoccupation or eating concerns. This collection does not replace specialist care or medical monitoring.",
+    "support": "Talk to a doctor if thoughts about your looks, your weight or food take up much of your day, or if you eat very little, binge, make yourself sick or exercise although you are hurt. Your weight does not decide whether you may have help. If you do not want to live in this body any more, get help now.",
     "references": [
       "NICE NG69. Eating disorders: recognition and treatment.",
       "NICE CG31. Obsessive-compulsive disorder and body dysmorphic disorder."
@@ -627,22 +627,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Symptoms and uncertainty",
-        "body": "Waiting for information can leave the mind searching for certainty. Follow a clinician’s plan for symptoms and follow-up rather than using an app to decide whether you are ill. Note questions for an appointment and distinguish new information from repeated online searching. Emotional support can help you tolerate the waiting, but must not dismiss symptoms or promise that everything is harmless."
+        "body": "It is ten past two at night, and you have typed “tingling left hand” into your phone. By quarter past, you have three illnesses. This read is about symptoms that nobody has explained yet, about waiting, and about how you can live while you do not know."
       },
       {
         "title": "Appointments, tests and medical experiences",
-        "body": "A medical appointment can involve fear, vulnerability and past experiences of not being heard. Bring a short question list or a support person if permitted and useful. Ask for explanations and adaptations you need. You can say that a procedure or environment is distressing. Planning for support is different from predicting every possible result or rehearsing the appointment repeatedly."
+        "body": "You have waited for seven weeks. You get eleven minutes. On the bus home you remember the one question for which you went. This read is about appointments, tests and hospitals, about being afraid of them, and about how you can get what you need there."
       },
       {
         "title": "Diagnosis, treatment and chronic illness",
-        "body": "A diagnosis can change routines, identity and expectations. There is no requirement to respond with positivity. Practical pacing, accessible activities and support may matter more than pushing through. Coordinate treatment and medication questions with qualified clinicians. Do not change prescribed medication because of self-help content. Emotional coping should fit the illness, not compete with its management."
+        "body": "There is a before and an after, and in between there is a sentence that somebody says in a small room. This read is about the time after a diagnosis, about treatments that are supposed to help and cost you a lot, and about living with something that does not go away."
       },
       {
         "title": "Disability, ability changes and being understood",
-        "body": "Distress may come from symptoms, inaccessible environments, financial pressure or others’ attitudes. It should not all be placed inside the person as a mindset problem. Ask what accommodation or practical support would help. You can grieve a change while valuing your life. An affirming clinician or peer community may offer understanding that generic reassurance cannot."
+        "body": "“But you do not look ill.” You have heard it so often that you could sing it. This read is about bodies and minds that can do something different from most, about having to explain it all the time, and about how you can ask for what you need without apologising."
       }
     ],
-    "support": "Medical diagnosis and medication decisions belong with qualified clinicians. Seek urgent medical help for new severe or concerning symptoms.",
+    "support": "Tell your care team how you are feeling as well as how your body is. Low mood and fear are common with illness, and they can be treated. For new, sudden or severe symptoms, get medical help straight away. If you do not want to go on living with this, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "NICE CG91. Depression in adults with a chronic physical health problem."
@@ -655,22 +655,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Executive dysfunction and task paralysis",
-        "body": "Knowing what to do does not guarantee being able to begin, sequence or finish it. External structure may help: visible steps, a clear first action or a person working alongside you. These supports are accommodations, not evidence that you lack character. Difficulties can have several causes, and Theralink does not diagnose ADHD or another condition from a task pattern."
+        "body": "You are sitting on the sofa and you want to get up. You really want to. Inside you are shouting, “Now!” And you stay sitting. This read is about the invisible wall between you and quite ordinary things, and about doors in it that you may not have tried yet."
       },
       {
         "title": "Sensory overload and transitions",
-        "body": "Noise, light, touch or rapid changes can use substantial energy. Reducing input and allowing transition time may support you better than a demand to tolerate more. Ask what can be changed in the environment. You can stop a breathing or body-awareness exercise if it increases strain. Predictability, choice and sensory comfort are legitimate needs, not rewards for behaving calmly."
+        "body": "The fridge is humming, the jumper is scratching, somebody is eating a crisp. And then you are supposed to stop what you are doing and go somewhere else, straight away. This read is about too much for the senses, about the hard bit in between two things, and about what you can do before it overflows."
       },
       {
         "title": "Time, memory and organising",
-        "body": "A visible reminder, timer or consistent place for essentials may reduce the work of holding everything in mind. Choose tools that fit you rather than collecting a complicated system. Forgetting is not automatically a sign that you do not care. If difficulties persist across daily life, seek assessment and relevant support. Different brains may need different environments and strategies."
+        "body": "You were going to leave “in a minute”. That was forty minutes ago, and you were not doing anything during them, you could swear to it. This read is about time that slips away, about keys, dates and piles, and about aids that think along with you."
       },
       {
         "title": "Masking, burnout and self-understanding",
-        "body": "Hiding differences to fit social expectations can be costly for some people. Consider where you can safely reduce performance demands or ask for accommodations. You do not need to disclose an identity or diagnosis everywhere. Autistic burnout and ADHD-related distress require informed support; this collection provides non-diagnostic orientation, not a treatment plan or a way to confirm a condition."
+        "body": "Everybody says that you come across as so confident. Nobody sees you afterwards, sitting in the car, unable to turn the key. This read is about pretending to be like the others, about the kind of exhaustion that a weekend does not cure, and about getting to know yourself again."
       }
     ],
-    "support": "Seek a qualified assessment if you want to understand persistent difficulties. Neurodivergent-affirming support should respect autonomy and avoid forcing normalisation.",
+    "support": "Talk to a doctor if difficulties with attention, senses or energy have made your life hard for a long time. You do not need a diagnosis in order to use what helps. If you cannot do everyday things any more, or do not want to live, get help soon.",
     "references": [
       "NICE NG87. Attention deficit hyperactivity disorder.",
       "NICE CG142. Autism spectrum disorder in adults."
@@ -683,22 +683,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Habits as responses to a need",
-        "body": "A habit can provide stimulation, comfort, escape or social contact. Understanding what it offers makes a change more realistic than simply removing it. Notice the cue, action and immediate effect without shaming yourself. For ordinary digital habits, a small environment change may help. If the behaviour causes substantial harm or feels uncontrollable, seek specialist support rather than treating it as a routine-building problem."
+        "body": "You have decided to stop it at least two hundred times. It cannot be because of the deciding. This read is about habits that you do not like, about what they do for you all the same, and about why it is worth asking them before you fight them."
       },
       {
         "title": "Checking and reassurance loops",
-        "body": "Repeated checking can briefly ease uncertainty and strengthen the urge to check again. That pattern may occur in several conditions and cannot be diagnosed here. This collection does not prescribe unsupervised exposure or ask you to ignore real safety obligations. A clinician can help distinguish necessary checking from a distressing ritual and agree an evidence-based approach."
+        "body": "You have locked the door. You know it. You felt the click. And now you are at the bus stop, and you are no longer sure. This read is about checking and asking that never ends, about why it makes the doubt bigger, and about how you can get out of it."
       },
       {
         "title": "Substances, gambling and recovery",
-        "body": "Problematic use can affect health, relationships and finances. Professional and peer recovery support may address different needs. Stopping some substances suddenly can be medically dangerous; seek advice before withdrawal or major changes in use. Gambling distress may also require practical financial protections. Theralink does not provide a detox plan or promise that willpower alone will resolve dependence."
+        "body": "“I have got it under control.” You say this mostly to yourself, mostly at night. This read is about alcohol, drugs, tablets and gambling. It is without a raised finger, with a warning in the right place, and with what is known about how people get out of it."
       },
       {
         "title": "Shame, relapse and eating concerns",
-        "body": "A setback is important information about support, context and risk, not evidence that you are beyond help. Reconnect with a treatment or recovery plan and seek medical care where needed. Eating-related compulsions require specialist assessment, not weight goals or compensatory rules. Safety and honest support matter more than an unbroken record. Avoid hiding a problem because you fear losing a streak."
+        "body": "Forty-one days. And then this evening. This read is about the hours after a relapse, no matter whether it was alcohol, food, gambling, cutting or your ex. About what shame makes of it. And about how one evening stays one evening."
       }
     ],
-    "support": "Compulsions, addiction and eating concerns require appropriate specialist review. If withdrawal, overdose or physical illness is possible, seek urgent medical support.",
+    "support": "Talk to a doctor or an addiction service if you cannot stop although it harms you. If you drink a lot every day, or take tranquillisers or opioids, do not stop suddenly without medical advice. If you are thinking of ending your life, get help now.",
     "references": [
       "NICE CG115. Alcohol-use disorders.",
       "NICE CG31. Obsessive-compulsive disorder.",
@@ -712,22 +712,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Comparison and online validation",
-        "body": "A feed selects visible moments rather than showing the conditions of someone’s whole life. Notice what particular accounts do to your mood and consider muting them. Posting can be enjoyable without making reaction counts a measure of worth. The need for approval is human, but an algorithm cannot provide a stable account of who you are."
+        "body": "You posted it eleven minutes ago. Four likes. You look again. Still four, and one of them is your aunt. This read is about the small number under the picture, about lives that look better than yours, and about how you can get your own yardstick back."
       },
       {
         "title": "Doomscrolling and information overload",
-        "body": "Continued searching may feel like staying prepared while increasing helplessness. Choose a reliable source and an intentional stopping point when appropriate. Distinguish information you can use from repeated exposure to the same distress. You can care about an issue without consuming updates continuously. If practical action is possible, one considered step may be more useful than another hour of scrolling."
+        "body": "You only wanted to see if it is going to rain. Now it is midnight, and you know everything about a flood on another continent. This read is about bad news that you cannot stop reading, about a head that is too full, and about how you can be informed without going under."
       },
       {
         "title": "Cyberbullying, arguments and privacy",
-        "body": "Online mistreatment can have real effects. Save evidence when useful, use reporting or blocking options and seek support rather than proving yourself in an escalating argument. Do not share sensitive information to obtain reassurance from strangers. If threats involve immediate danger, contact appropriate local services. Emotional regulation tools can support you, but the responsibility for harassment belongs to the person causing it."
+        "body": "The phone buzzes, and your stomach drops. There are more of them than before. This read is about hatred, threats and mockery on the internet, about pictures that somebody has shared without asking you, and about what you can do today."
       },
       {
         "title": "Dating apps, notifications and disconnecting",
-        "body": "Apps can make every interaction feel immediately actionable. Decide which interruptions genuinely need attention and which can wait. Dating-app fatigue may call for a pause or a different approach, not a better profile performance. Digital boundaries should support sleep, relationships and attention while respecting practical duties. The aim is useful choice, not a perfect screen-time number."
+        "body": "You have matched with eleven people and are lying on the sofa alone. Your phone lights up, and it is a discount on shoes. This read is about swiping, about being ghosted, about a phone that wants something all the time, and about how you can be unreachable without vanishing."
       }
     ],
-    "support": "Seek support for harassment, threats or digital behaviour that substantially affects functioning. This collection does not provide legal or cybersecurity advice.",
+    "support": "Tell someone if things online are frightening you, keeping you awake or making you feel worthless. Threats, blackmail and pictures shared without your consent are for the police and for reporting services, and you have done nothing wrong. If you are thinking about ending your life, get help now.",
     "references": [
       "Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond (3rd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
@@ -740,22 +740,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Moving and becoming independent",
-        "body": "A change in place can also change routines, language, finances and relationships. Keep a few reliable anchors while exploring the new setting gradually. Missing home does not mean the move was wrong. Independence can include asking for practical support. You do not have to adapt to every aspect at once or compare your pace with someone else’s."
+        "body": "The boxes are unpacked, the pictures are up, and you are sitting there feeling like a visitor. This read is about moving away, about your first own front door, and about why homesickness can hit you even though you wanted all of it."
       },
       {
         "title": "Marriage, separation and becoming a parent",
-        "body": "Transitions can contain joy and loss together. A wanted change may still involve grief for an earlier role or routine. Talk about expectations and practical responsibilities before interpreting strain as a failure of love. Major relationship or parenting decisions may need specialist advice and human support. An app should not tell you whether to leave, marry or have a child."
+        "body": "There are photos of it. You are smiling. And at night you are lying awake next to somebody, or next to nobody, or next to a cot, and thinking, “So that is me now.” This read is about the days that turn everything upside down, and about the time after the congratulations or the cards."
       },
       {
         "title": "Career change, retirement and identity",
-        "body": "Leaving a role can remove structure and recognition as well as demands. Consider what the role provided and which parts you want to carry forward differently. A new identity does not have to be resolved immediately. Financial and legal questions deserve appropriate advice. Meaning can be built in ordinary relationships and activities without immediately replacing one achievement with another."
+        "body": "“And what do you do?” somebody asks at a party, and you open your mouth, and nothing comes out. This read is about the time when the job that explained who you were has ended, whether you wanted it to or not, and about who is left then."
       },
       {
         "title": "Difficult decisions and starting over",
-        "body": "Separate facts, values, risks and uncertainties. Some decisions need more information; others remain uncertain even after good preparation. Ask which parts are reversible and where expert advice matters. You can choose a next step without predicting the whole future. After a change, allow a review period rather than judging the decision by the first difficult day."
+        "body": "You have made a list with two columns. You have made it four times. Both sides are equally long, and it is ten past one at night. This read is about decisions that nobody can take from you, and about beginning again when you would rather have carried on."
       }
     ],
-    "support": "Seek practical and professional support when a transition affects housing, safety, finances or functioning. Mixed feelings are not proof that you made the wrong choice.",
+    "support": "Talk to a doctor or therapist if you cannot sleep, eat or cope with your days for more than a few weeks after a change. Changes are among the times when people most often need help, and that includes good ones. If you do not want to go on living, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
     ]
@@ -795,22 +795,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Purpose without a single answer",
-        "body": "Purpose need not be a career or a final mission statement. It can appear in how you care, learn, create or participate. Ask what qualities matter to you in ordinary choices rather than demanding certainty about your whole life. Values can guide action while doubts remain. You are not failing because you cannot sum up your purpose in one sentence."
+        "body": "Somebody on a stage says that you have to find your purpose. You have looked. Behind the sofa, in three jobs, on a mountain. This read is for people who have not got one big answer, and it says why you may not need one."
       },
       {
         "title": "Fear of death and existential uncertainty",
-        "body": "Questions about mortality can bring anxiety without a simple answer. Repeatedly trying to solve uncertainty may increase distress. You can acknowledge the question and return attention to a meaningful present activity. Spiritual or philosophical conversation may help if it respects your beliefs. If fear dominates daily life, seek professional support rather than forcing yourself to contemplate frightening material alone."
+        "body": "It mostly comes at night. Not as a thought, more like a lift that drops. One day I will not be here any more. This read is about the fear of dying, your own and that of the people you love, and about how others live with it."
       },
       {
         "title": "Feeling empty despite achievement",
-        "body": "A goal may provide excitement while leaving other needs unmet. Consider connection, rest, autonomy and values instead of immediately raising the next target. Emptiness is information to explore, not proof that success is meaningless or that you should feel grateful. If the feeling is persistent with low mood or loss of enjoyment, a clinician can help assess what is happening."
+        "body": "You have got there. The certificate, the house, the title, the number on the account. You waited for the feeling. It dropped in briefly, and left without its coat. This read is about being successful and empty, and about what may be missing."
       },
       {
         "title": "Faith, values and changing direction",
-        "body": "Beliefs can change with experience, grief or new understanding. You can explore without requiring an immediate declaration. Choose people who can discuss questions respectfully rather than pressure you toward an answer. A meaningful life can include uncertainty. If a belief community is unsafe or coercive, seek confidential support that recognises your cultural and personal context."
+        "body": "You are sitting where you have always sat, you know the words, and all at once you no longer believe them. Or it is the other way round, and you have begun to believe something, and nobody at home may know. This read is about what happens when the ground moves that everything was standing on."
       }
     ],
-    "support": "Seek respectful spiritual, community or clinical support as appropriate. Questions about meaning must not be confused with a diagnosis; safety concerns need direct human help.",
+    "support": "Talk to someone if everything has seemed pointless for more than two weeks. That can be depression, and depression makes things look empty that are not. If thoughts about death become thoughts about killing yourself, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
     ]
@@ -822,22 +822,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Enjoying the present without forcing it",
-        "body": "Savouring is noticing something pleasant or meaningful, not ordering yourself to feel happy. A conversation, comfortable temperature or ordinary view can be enough to acknowledge. Neutral days do not require correction. If nothing feels enjoyable for a sustained period, seek assessment rather than blaming yourself for failing to appreciate life."
+        "body": "The sun is shining, everybody is here, the cake has turned out well. You are thinking, “I must enjoy this now.” And it is gone. This read is about why joy is shy, and about how you can leave the door open for it without standing in the doorway."
       },
       {
         "title": "Contentment and wanting change",
-        "body": "You can appreciate aspects of your life and still want something different. Separate your own needs from a comparison-driven demand for more. Ask what a change would support and what practical cost it carries. Contentment is not a requirement to accept harmful conditions, and ambition does not need to become constant dissatisfaction."
+        "body": "You have enough. You know that. And something in you is scratching at the door. This read is about whether you should be content with what there is, or go and change something, and about why that is often not the right question."
       },
       {
         "title": "Achievements and invisible progress",
-        "body": "An achievement can include a difficult conversation, asking for help or setting a limit. Notice only what actually happened; progress should not be invented from app use. You may have handled something differently without feeling better immediately. Acknowledging that detail is different from claiming that every hardship made you stronger. You can leave some experiences unresolved."
+        "body": "In the evening somebody asks, “So, what did you do today?” You say, “Nothing.” You have been on your feet since six. This read is about everything that does not count because nobody sees it, and about how you can learn to see it yourself."
       },
       {
         "title": "Joy, meaning and a fresh start",
-        "body": "Consider experiences that fit your values rather than an ideal lifestyle image. Small experiments can reveal preferences without requiring a complete reinvention. Make room for connection, play and rest as well as goals. If a fresh start involves a major decision, gather practical advice. A new place or routine cannot guarantee happiness, but choices can support a life that feels more like yours."
+        "body": "For a long time it was only about getting through. Now it is a bit lighter, and you do not know what to do with your hands. This read is about the time after a hard time, about being allowed to be happy again, and about beginning with something small and a bit silly."
       }
     ],
-    "support": "Persistent dissatisfaction with low mood or reduced functioning deserves support. Calm and good feelings can be recorded without turning them into more work.",
+    "support": "Talk to a doctor if nothing has given you pleasure for more than two weeks, even things that you used to love. Not being able to feel joy is one of the main signs of depression, and it can be treated. If you do not want to go on living, get help now.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "Seligman, M. E. P. (2011). Flourish. Free Press."
@@ -850,22 +850,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Discovering who you are",
-        "body": "Identity can be explored through preferences, relationships and values rather than fixed labels. You can be unsure and still know some things that matter. Notice where you feel able to participate without performing a different self. There is no deadline for a final answer, and an app should not infer your identity from a pattern of activity."
+        "body": "Somebody asks you to say a few words about yourself. You say your name and what you do, and then you stop. This read is about not knowing who you are, at fifteen, at thirty or at sixty, and about how you can find out without having to decide by Friday."
       },
       {
         "title": "Culture and competing expectations",
-        "body": "Living between cultures can bring connection and conflict. You may value family traditions while wanting a different path in some areas. Both can be real. Consider the specific expectation and the practical or relational consequences of a choice. Support should respect your culture rather than assuming independence always means distance from family."
+        "body": "At your parents’ house you take your shoes off, and a few other things as well. Your opinion, for example. This read is about living with two sets of rules, about guilt that speaks two languages, and about how something of your own can come of it."
       },
       {
         "title": "Privacy, disclosure and acceptance",
-        "body": "Opening up can be meaningful when the setting is safe. It is not compulsory. You can choose who knows what and when, especially where disclosure may bring discrimination or danger. Privacy does not mean you are ashamed or failing to accept yourself. A trusted, affirming person can help you consider options without pressuring you to reveal more."
+        "body": "You have rehearsed the sentence in the shower. It is only a few words long. You have carried it past the breakfast table, on two holidays and through one Christmas. This read is about whether you want to tell something about yourself, to whom, and about what comes after."
       },
       {
         "title": "Finding people who understand",
-        "body": "Belonging can develop in communities with shared interests, experiences or identity. Look for respectful moderation and clear boundaries, particularly online. You do not have to represent an entire group or explain yourself repeatedly to deserve inclusion. If a space consistently dismisses your experience, another space may fit better. Support should affirm you without making promises about everyone’s reactions."
+        "body": "There were forty people at the party, and you talked to six of them. On the way home you felt as if you had spent the evening behind glass. This read is about being understood, about where such people are to be found, and about why it often takes longer than you would like."
       }
     ],
-    "support": "Choose affirming, culturally respectful support. If identity-related rejection affects safety, seek practical protection as well as emotional care.",
+    "support": "Talk to someone if you hate yourself for who you are, if you are hiding all the time, or if home is not safe. Look for a counsellor who does not want to change who you are. If you do not want to live, get help now. There are people who are there for exactly this.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "World Health Organization (2022). World mental health report."
@@ -878,22 +878,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Recognising mistreatment without self-blame",
-        "body": "Discrimination and unfair treatment are not merely distorted thoughts. Describe what happened and its effect without requiring yourself to prove that you were unaffected. A strong reaction may make sense in context. Emotional support can help you process the experience, but responsibility for prejudice belongs to those causing it, not to the person who was targeted."
+        "body": "It was only one sentence. Everybody laughed. You laughed too, and since then you have been sitting on it like on a stone. This read is about unfair treatment that is hard to prove, about the question “Is it me?”, and about how you can trust yourself again."
       },
       {
         "title": "Bullying, workplace and institutional barriers",
-        "body": "Repeated mistreatment may need documentation, advocacy or specialist advice. Consider what is safe to record and who can help you understand options. Direct confrontation is not always the safest or most effective step. A calming tool cannot replace an accessible workplace or fair process. Practical protection and emotional support can be pursued together."
+        "body": "On Sunday at about five it begins, in your stomach. Tomorrow you have to go back. This read is about bullying at school, at work and by offices that pass you round, and about what you can do when it is not one person but a whole building."
       },
       {
         "title": "Confidence after rejection",
-        "body": "Being stereotyped or excluded can make you question yourself. Separate someone else’s treatment from an accurate account of your abilities or worth. Seek people who can recognise the context without minimising it. You do not need to respond perfectly to mistreatment before deserving care. A pause, a boundary or asking for support can be reasonable choices."
+        "body": "“We have decided on another candidate.” “I think of you more as a friend.” “Unfortunately.” You have read it seven times to see if there is something else in it. This read is about being turned down, about what it does to you, and about how you get up again, a bit crooked at first."
       },
       {
         "title": "Belonging, allies and recovery",
-        "body": "Trusted allies or communities can reduce the burden of explaining an experience repeatedly. Ask for specific support, such as listening, accompanying you or helping with a complaint. Choose what you disclose and retain control over the process. Recovery does not require forgiveness or proving resilience. Safety and dignity matter even when the system has not yet changed."
+        "body": "You have been strong. Everybody says so. They mean it kindly, and you would like to throw the word out of the window. This read is about the time after being hurt and in between, about people who stand next to you, and about resting without having to earn it."
       }
     ],
-    "support": "Seek appropriate advocacy, legal or workplace advice where relevant. Culturally competent clinical support should not reinterpret real discrimination as a personal thinking error.",
+    "support": "Talk to someone if you are on guard all the time, cannot sleep, or have begun to believe what they say about you. Look for a therapist to whom you do not have to prove that it happened. If you are being threatened or attacked, call the police or emergency services. If you do not want to live, get help now.",
     "references": [
       "World Health Organization (2022). World mental health report.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
@@ -906,22 +906,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Fear of appearing weak",
-        "body": "Keeping feelings private may have been protective in some settings. Opening up now should be a choice rather than proof of strength. You can begin with a limited statement about what you need, such as wanting someone to listen. Not every person or context is suitable for disclosure. A careful boundary can support vulnerability rather than contradict it."
+        "body": "You are fine. You have been fine since 2009. This read is about people who carry everything and do not let anyone see that their arms are shaking, about where that comes from, and about what could happen if somebody saw it."
       },
       {
         "title": "Trust through behaviour",
-        "body": "Trust is supported by consistent respect for boundaries, confidentiality and repair. An intense first conversation does not establish that someone is safe. Share gradually if that suits you and observe how the person responds to a limit. You do not owe deeper details because someone listened once. Past harm may affect trust without making you incapable of connection."
+        "body": "“You just have to trust me.” When someone says that, it is worth checking the date on it. This read is about how trust really comes about, about how you can test it in small amounts, and about what you can do if it was broken once."
       },
       {
         "title": "Expressing needs and receiving help",
-        "body": "A specific request is easier to understand than hoping someone guesses: company, practical help, a pause or a confidential conversation. Receiving help may feel uncomfortable without being wrong. You can clarify what you are and are not asking for. Another person may have limits too; their inability to help in one moment need not mean your need is unreasonable."
+        "body": "You are standing at the bus stop with four bags. Somebody asks, “Can I help you?” and you say, “No, thank you, I have got it,” and a tin rolls into the road. This read is about needing something, about saying it, and about the odd art of accepting it."
       },
       {
         "title": "Secrets, shame and being understood",
-        "body": "Some thoughts and experiences feel difficult to say aloud. A qualified professional can offer a setting with clear confidentiality boundaries. You can ask about those boundaries before disclosing. Unwanted thoughts do not automatically reveal intent or character. If there is an immediate safety concern, tell a human directly rather than relying on an AI companion to infer the risk."
+        "body": "You have never told this to anybody. While you are reading this sentence, you know straight away what it is. This read is about the thing at the back of the drawer, about why it gets heavier there, and about how you can take it out without it falling on your foot."
       }
     ],
-    "support": "Use trusted or professional support with clear confidentiality limits. You never need to disclose traumatic detail to complete a lesson.",
+    "support": "Talk to a therapist if you cannot let anybody near you, or if trusting always ends in being hurt. If you do not feel safe with somebody, that is not a lack of trust. Get advice from a specialist service. If you are carrying something so heavy that you do not want to live, tell someone now.",
     "references": [
       "Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
@@ -934,22 +934,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Patterns without a blaming label",
-        "body": "Self-sabotage is a broad label, not an explanation. Describe the actual behaviour: postponing, withdrawing, picking a fight or dropping a plan. Ask what happened before it and what relief or protection it offered. That does not excuse harm, but it makes change more specific. A pattern can be understandable without being useful now."
+        "body": "You have done it again. You knew it while you were doing it, and you watched yourself, as if through a shop window. This read is about the things that you do again and again against your own will, and about why “self-sabotage” is the wrong word for it."
       },
       {
         "title": "Avoidance and fear of change",
-        "body": "Avoiding a conversation or opportunity may reduce uncertainty briefly. Consider the realistic cost of avoiding and the smallest safe step toward the situation. Significant changes deserve preparation and support, not impulsive action to prove courage. If the situation is harmful, avoidance may be protective. The context determines what a useful response looks like."
+        "body": "The envelope is still there. It has moved from the hall to the kitchen, from the kitchen to under the fruit bowl. The bananas have been eaten. This read is about not opening it, about how good that feels for a short time, and about how you can open it anyway."
       },
       {
         "title": "Relationships and familiar pain",
-        "body": "Repeated relationship difficulties should not be reduced to choosing pain or having the wrong attachment style. Look at specific behaviours, needs, boundaries and power. Seek support if you are controlled or mistreated. Understanding a recurring response can give you more options without making you responsible for another person’s abuse. Change may involve leaving a pattern, not trying harder inside it."
+        "body": "Different name, different hair, different town. And by the third argument at the latest, you know the text. This read is about why you may keep ending up with the same kind of person, and why that has nothing to do with bad taste."
       },
       {
         "title": "Commitments and a different next attempt",
-        "body": "After a broken commitment, examine whether the plan was realistic and what support was missing. Repair where needed and adjust the next attempt. Shame can encourage hiding or another all-or-nothing promise. A smaller reliable commitment may be more useful than a dramatic restart. Record what actually changes rather than interpreting an intention as completed progress."
+        "body": "The gym has had your money since January and has seen you twice. You are practically a patron of the arts. This read is about promises that you make to yourself, about why they fall over, and about how you can build the next attempt differently, and not only more strictly."
       }
     ],
-    "support": "A therapist can help explore recurring patterns without shaming or diagnosing you. Unsafe relationships and urges need direct human support.",
+    "support": "Talk to a therapist if the same thing happens to you again and again although you do not want it. That is what therapy is good at. If you are staying with someone who hurts you, it is not because you are sabotaging yourself. Get advice from a specialist service. If you want to harm yourself, get help now.",
     "references": [
       "Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond (3rd ed.). Guilford Press.",
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press."
@@ -962,22 +962,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "Setbacks and recovery that is not linear",
-        "body": "A difficult day after a steadier period does not erase what you learned. Consider what changed in the situation and which support is available now. Recovery can include returning to an earlier skill or asking for more help. You do not need to compare yourself with an ideal upward line. Honest records can hold improvement, no change and setbacks together."
+        "body": "You were well for four months. You had already told people about it. And now you are lying there again and looking at the same crack in the ceiling. This read is about relapses, about why they do not mean that you are back at the beginning, and about what you can do in the first week."
       },
       {
         "title": "Confidence after failure",
-        "body": "A setback provides information about one attempt and its conditions. Identify what can be adjusted without judging your entire ability. A smaller trial, clearer instruction or another person’s help may be useful. Confidence can grow through supported experience, but it is not guaranteed by forcing repeated attempts. Resting or choosing a different goal can also be reasonable."
+        "body": "The shop has closed. You did not pass the exam. The marriage lasted for four years, and the party had cost more than the car. This read is about the time after something has gone wrong, when everybody looks a bit to the side, and about how you can learn to trust yourself again."
       },
       {
         "title": "Self-compassion and coping choices",
-        "body": "Self-compassion means responding fairly to difficulty rather than excusing everything or demanding positivity. Ask what you would say to someone with the same circumstances. Choose a coping strategy because it fits and has been helpful for you, not because an app says it should work. You can stop or change an exercise that increases distress."
+        "body": "You would not talk to a dog like that. You would not talk like that to somebody who had just run into your car. But when you spill the milk, the voice is there. This read is about being less hard on yourself, and about what you reach for when things get tight."
       },
       {
         "title": "Recognising real progress and finding hope",
-        "body": "Look for concrete differences: asking for help sooner, recovering after a conflict or making room for rest. Those details can matter even when mood has not improved. Do not turn every painful event into a growth story. Hope may be supported by a trusted person or a realistic next step when you cannot feel it yourself. Safety concerns deserve urgent support."
+        "body": "“It will get better.” You would like to throw something at everybody who says that. This read is about hope for people who do not have any at the moment: what it is made of, how you recognise it when it is very small, and what you can do until it comes back."
       }
     ],
-    "support": "Professional and community support can help rebuilding. Recognising progress must be grounded in your own experience, never invented from streaks or activity.",
+    "support": "Talk to your doctor or therapist if you have slipped back, or if the hope has gone. Going back is common, and coming back early helps. If you do not want to live, or feel that it will never get better, get help now. Losing hope is a symptom, and symptoms can be treated.",
     "references": [
       "Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.",
       "Neff, K. D. (2003). Self-compassion. Self and Identity, 2, 85–101."
@@ -990,22 +990,22 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "topics": [
       {
         "title": "When ordinary self-help is not enough",
-        "body": "Severe depression, anxiety, panic or difficulty functioning deserves qualified assessment. You do not need to complete more exercises first. Describe the effects on sleep, eating, work, relationships and safety as clearly as you can. This area helps you seek care; it does not diagnose a condition or manage a serious problem through AI alone."
+        "body": "You have been breathing, writing, walking and drinking enough water. You are now a very well-hydrated person who is not doing well. This read is about when it is time to get help, about what happens then, and about what you can say when the door closes behind you."
       },
       {
         "title": "OCD, trauma and eating concerns",
-        "body": "Compulsions, repeated flashbacks and eating-disorder concerns may need specialised treatment. Generic reassurance or exposure tasks can be unhelpful or unsafe. Seek a professional who can assess the pattern and discuss evidence-based options. Eating concerns may require medical monitoring regardless of body size. Trauma support should respect choice and avoid forcing detailed retelling."
+        "body": "These three have one thing in common: from outside they often look like something else. Tidy. Touchy. Disciplined. This read is about OCD, about trauma and about eating disorders, about how you recognise them, and about why there is very good help for exactly these."
       },
       {
         "title": "Bipolar, psychosis and medication questions",
-        "body": "Marked changes in sleep, energy, behaviour or perception need professional assessment, especially if there is confusion, risk or loss of functioning. Do not diagnose yourself from a list or change prescribed medication based on app content. Contact your treating team or local urgent services when symptoms escalate. A trusted person may help you communicate and access care."
+        "body": "For three weeks you were the cleverest person you had ever met. Or you noticed that the newsreader meant you. This read is about very high and very low moods, about experiences that others do not share, and about the questions on medicine that you may not dare to ask."
       },
       {
         "title": "Self-harm, suicidal thoughts and immediate safety",
-        "body": "If you may act on thoughts of harming yourself, cannot stay safe or someone is in immediate danger, contact local emergency or crisis support now. Use Get help and manually choose your country for appropriate contacts. Ask a trusted person to stay with you if possible. Do not wait for an AI response, finish a check-in or rely on a self-help exercise as the only response."
+        "body": "If you are reading this because it is about you: We are glad that you are here. If you are in danger at this moment, stop reading and ring somebody. The button for it is above. The page will still be here afterwards."
       }
     ],
-    "support": "Get help provides the dedicated safety pathway. For non-urgent care, a qualified clinician can explain treatment options and help you prepare for an appointment.",
+    "support": "If you are in danger or may harm yourself or somebody else, call emergency services or a crisis line now. For anything on this page that has lasted for more than two weeks, or is getting worse, talk to a doctor. You do not have to be sure, and you do not have to have tried everything first.",
     "references": [
       "NICE. Mental health and wellbeing guidance. https://www.nice.org.uk/guidance/conditions-and-diseases/mental-health-and-behavioural-conditions"
     ]

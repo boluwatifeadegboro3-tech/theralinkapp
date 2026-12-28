@@ -24,6 +24,11 @@ export interface SaveToolEntryParams {
   followUpAt?: Date | null;
 }
 
+/** An exercise's title is ours ("What helps when I hear voices"), so the crisis check must not read it as theirs. */
+function ownWords(entryData: object): object {
+  return 'answers' in entryData && 'title' in entryData ? { ...entryData, title: undefined } : entryData;
+}
+
 /** Returns the same shape a direct `.from('user_tool_entries').insert()`
  * call did, so call sites can migrate with a minimal diff. */
 export async function saveToolEntry({ userId, toolType, entryData, completedAt, inProgress, followUpAt }: SaveToolEntryParams) {
@@ -37,7 +42,7 @@ export async function saveToolEntry({ userId, toolType, entryData, completedAt, 
   if (!result.error && typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent(TOOL_ENTRY_SAVED, { detail: { toolType } }));
     markToolWorkSaved();
-    noticeWriting(entryData);
+    noticeWriting(ownWords(entryData));
   }
   return result;
 }
@@ -55,7 +60,7 @@ export async function updateToolEntry(id: string, { toolType, entryData, done, f
   if (!error) {
     window.dispatchEvent(new CustomEvent(TOOL_ENTRY_SAVED, { detail: { toolType } }));
     markToolWorkSaved();
-    noticeWriting(entryData);
+    noticeWriting(ownWords(entryData));
   }
   return { error };
 }
