@@ -101,13 +101,17 @@ describe("Onboarding Page", () => {
   });
 
   it("asks about a therapist next and needs an answer to continue", async () => {
-    render(<Onboarding />, { initialEntries: ["/onboarding"] });
+    const { container } = render(<Onboarding />, { initialEntries: ["/onboarding"] });
     await goPastName();
 
     expect(screen.getAllByText("Step 2 of 5").length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /continue/i })).toBeDisabled();
+    expect(screen.getByRole("group", { name: "Do you have a therapist?" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
+    expect(screen.getByRole("button", { name: "Not yet", pressed: true })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Yes", pressed: false })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /continue/i })).not.toBeDisabled();
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it("skips the invite step when the person has no therapist", async () => {
