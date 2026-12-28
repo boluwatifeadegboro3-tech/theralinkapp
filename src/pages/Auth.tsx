@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { readGuestDraft } from '@/lib/guestOnboarding';
 import { Trans, useTranslation } from 'react-i18next';
 import { Mail, Lock, Eye, EyeOff, ArrowLeft, Users, BookOpenCheck } from 'lucide-react';
@@ -77,9 +77,11 @@ export default function Auth() {
   const [mode, setMode] = useState<AuthMode>(
     searchParams.get('mode') === 'signup' ? 'signup' : searchParams.get('mode') === 'reset' ? 'reset' : 'login'
   );
+  // Coming from "Your new password is saved": only the password is left to type.
+  const savedPasswordFor = (useLocation().state as { email?: string } | null)?.email ?? '';
   // Resume-signup links (from the abandoned-signup reminder email) carry the
   // email the person already entered, so they only need to set a password.
-  const [email, setEmail] = useState(() => (searchParams.get('email') || '').trim().slice(0, 254));
+  const [email, setEmail] = useState(() => (searchParams.get('email') || savedPasswordFor).trim().slice(0, 254));
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -92,7 +94,7 @@ export default function Auth() {
   const [checkingMfa, setCheckingMfa] = useState(false);
   // The first screen only offers Google, Apple or email. Invite links that
   // already carry an email go straight to the email form.
-  const [showEmail, setShowEmail] = useState(() => !!searchParams.get('email'));
+  const [showEmail, setShowEmail] = useState(() => !!searchParams.get('email') || !!savedPasswordFor);
 
   const { signIn, signUp, verifyMfa, user, userRole, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();

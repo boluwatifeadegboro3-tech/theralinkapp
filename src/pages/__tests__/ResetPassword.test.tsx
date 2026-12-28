@@ -5,7 +5,14 @@ import { mockSupabaseClient } from '@/test/mocks/supabase';
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: mockSupabaseClient }));
 
+import { useLocation } from 'react-router-dom';
 import ResetPassword from '../ResetPassword';
+
+/** Shows where the person was sent, and what went with them. */
+const Where = () => {
+  const { pathname, search, state } = useLocation();
+  return <output>{`${pathname}${search} ${state?.email ?? ''}`}</output>;
+};
 
 describe('an old password link', () => {
   it('says so calmly, offers a new one and human help, and has no accessibility faults', async () => {
@@ -49,17 +56,30 @@ describe('a working password link', () => {
     expect(screen.getByLabelText('New password')).toHaveValue('sunflower9');
   });
 
-  it('saves the new password', async () => {
-    await open();
-    mockSupabaseClient.auth.updateUser.mockResolvedValueOnce({ error: null });
+  it('saves the new password, signs out everywhere and waits for the person to go on', async () => {
+    const { container } = await open();
+    mockSupabaseClient.auth.updateUser.mockResolvedValueOnce({ data: { user: { email: 'ada@example.com' } }, error: null });
     save('sunflower9');
     await waitFor(() => expect(mockSupabaseClient.auth.updateUser).toHaveBeenCalledWith({ password: 'sunflower9' }));
-    expect(await screen.findByText('Password Updated')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Your new password is saved' })).toHaveFocus();
+    expect(mockSupabaseClient.auth.signOut).toHaveBeenCalledWith();
+    expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it('signs out on this device when someone goes back without saving', async () => {
     await open();
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     await waitFor(() => expect(mockSupabaseClient.auth.signOut).toHaveBeenCalledWith({ scope: 'local' }));
+  });
+
+  it('takes the email along to sign in, but never in the address', async () => {
+    mockSupabaseClient.auth.getSession.mockResolvedValueOnce({ data: { session: { user: { id: 'u1' } } }, error: null });
+    render(<><ResetPassword /><Where /></>);
+    await screen.findByRole('heading', { name: 'Choose a new password' });
+    mockSupabaseClient.auth.updateUser.mockResolvedValueOnce({ data: { user: { email: 'ada@example.com' } }, error: null });
+    save('sunflower9');
+    fireEvent.click(await screen.findByRole('button', { name: 'Sign in' }));
+    expect(screen.getByRole('status')).toHaveTextContent('/auth?mode=login ada@example.com');
   });
 });
