@@ -143,7 +143,7 @@ describe("Auth Integration Tests", () => {
           options: { shouldCreateUser: false, emailRedirectTo: expect.stringContaining("/auth") },
         });
       });
-      expect(await screen.findByText(/sign-in link is on its way/i)).toBeInTheDocument();
+      expect(await screen.findByText(/your link is on its way/i)).toBeInTheDocument();
     });
 
     it("shows password toggle functionality", async () => {

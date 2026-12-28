@@ -240,6 +240,21 @@ describe("Auth Page", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("a sent password link gets the same screen, and Back returns to forgot password", async () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn: vi.fn(), signUp: vi.fn() });
+    mockSupabaseClient.auth.resetPasswordForEmail.mockResolvedValueOnce({ error: null });
+    renderAuth({ initialEntries: ["/auth?mode=reset"] });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: " ada@example.com " } });
+    fireEvent.click(screen.getByRole("button", { name: "Email me the link" }));
+    expect(await screen.findByRole("heading", { name: "Check your inbox" })).toBeInTheDocument();
+    expect(screen.getByText("ada@example.com")).toBeInTheDocument();
+    expect(screen.getByText(/If you have an account/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByRole("heading", { name: "Forgot your password?" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Email")).toHaveValue("ada@example.com");
+  });
+
   it("Back from a direct forgot-password link opens the sign-in form", () => {
     mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn: vi.fn(), signUp: vi.fn() });
     render(<Auth />, { initialEntries: ["/auth?mode=reset"] });

@@ -95,7 +95,6 @@ export default function Auth() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [resetSent, setResetSent] = useState(false);
   const [passwordUpdated, setPasswordUpdated] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string; terms?: string }>({});
   const [agreedToTerms, setAgreedToTerms] = useState(false);
@@ -353,6 +352,21 @@ export default function Auth() {
     }
     setLinkSentTo(address);
   };
+  const sendPasswordLink = async () => {
+    const address = email.trim();
+    setFormError(null);
+    const { error } = await supabase.auth.resetPasswordForEmail(address, {
+      redirectTo: withEmailLanguage(`${window.location.origin}/reset-password`, i18n.language),
+    });
+    if (error) {
+      const failure = classifySignInFailure(error);
+      setFormError(failure === 'rate-limit' ? t('errors.rateLimited.description')
+        : failure === 'network' ? say('Please check your connection and try again.')
+        : t('errors.generic'));
+      return;
+    }
+    setLinkSentTo(address);
+  };
   // Coming back from Google/Apple, the session lands a moment after the page
   // does. Hold the branded loading screen for that moment so the sign-in
   // form never flashes in between.
@@ -405,18 +419,7 @@ export default function Auth() {
           toast({ title: t('updatePassword.success.title'), description: t('updatePassword.success.message') });
         }
       } else if (mode === 'reset') {
-        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: withEmailLanguage(`${window.location.origin}/reset-password`, i18n.language),
-        });
-        if (error) {
-          const failure = classifySignInFailure(error);
-          setFormError(failure === 'rate-limit' ? t('errors.rateLimited.description')
-            : failure === 'network' ? say('Please check your connection and try again.')
-            : t('errors.generic'));
-        } else {
-          setResetSent(true);
-          toast({ title: t('reset.success.title'), description: t('reset.success.message') });
-        }
+        await sendPasswordLink();
       } else if (mode === 'signup') {
         track({ eventName: 'signup_started' });
         const { error, data } = await signUp(email.trim(), password);
@@ -573,7 +576,6 @@ export default function Auth() {
     setFormError(null);
     setCredentialsFailed(false);
     setLinkSentTo(null);
-    setResetSent(false);
     setPasswordUpdated(false);
   };
 
@@ -637,38 +639,6 @@ export default function Auth() {
     );
   }
 
-  if (resetSent) {
-    return (
-      <div className="auth-page min-h-screen flex flex-col bg-background">
-        <div className="flex-1 flex items-center justify-center p-4">
-          <div className="w-full max-w-md">
-            <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-              <TheralinkLogo size="lg" />
-              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
-            </Link>
-            <Card className="border-border shadow-medium animate-scale-in">
-              <CardHeader className="text-center">
-                <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
-                  <Mail className="h-8 w-8 text-success" />
-                </div>
-                <CardTitle className="font-display font-light text-2xl">{t('reset.success.title')}</CardTitle>
-                <CardDescription>{t('reset.success.message')}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground text-center mb-6">{t('reset.subtitle')}</p>
-                <Button variant="outline" className="w-full" onClick={() => handleModeChange('login')}>
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  {t('reset.backToLogin')}
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // ── First screen: full photo with Google, Apple or email ──
   if ((mode === 'login' || mode === 'signup') && !mfaFactorId && !showEmail) {
     return (
       <div className="auth-page relative min-h-[100dvh] w-full overflow-hidden bg-background">
@@ -893,14 +863,11 @@ export default function Auth() {
 
       {/* Form panel */}
       <div className="relative z-10 -mt-8 flex flex-1 flex-col items-center rounded-t-[28px] bg-background px-6 pb-10 pt-8 lg:mt-0 lg:justify-center lg:rounded-none lg:p-12">
-        {linkSentTo && mode === 'login' && !mfaFactorId ? (
+        {linkSentTo && (mode === 'login' || mode === 'reset') && !mfaFactorId ? (
           <CheckInbox
-            message={withParts(
-              t('authPage.signInLinkSent', { email: `<strong>${linkSentTo}</strong>`, interpolation: { escapeValue: false }, defaultValue: 'If {{email}} has a Theralink account, a sign-in link is on its way. Open it on this device.' }),
-              { strong: (words) => <strong className="break-words font-semibold text-foreground"><bdi>{words}</bdi></strong> },
-            )}
+            address={linkSentTo}
             problem={formError}
-            onSendAgain={sendSignInLink}
+            onSendAgain={mode === 'reset' ? sendPasswordLink : sendSignInLink}
           />
         ) : (
         <div className="w-full max-w-md">
