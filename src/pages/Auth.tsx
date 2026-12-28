@@ -785,8 +785,12 @@ export default function Auth() {
 
           </div>
 
-          <p className="mt-8 text-sm text-forest-foreground/85">
-            {t('authPage.alwaysWithinReach', 'Mental wellbeing support, always within reach.')}
+          {/* Someone in crisis may be signed out: help never needs an account. */}
+          <p className="mt-6 text-[15px] text-forest-foreground">
+            {t('onboarding.step1.dangerLine')}{' '}
+            <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground">
+              {t('onboarding.step1.dangerLink')}
+            </Link>
           </p>
         </main>
       </div>
