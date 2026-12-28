@@ -895,7 +895,8 @@
     "lifeExperience": {
       "headingLead": "Hva har vært",
       "headingEmphasis": "på sinnet ditt?",
-      "subtitle": "Velg minst én ting som føles sant akkurat nå. Dette former ditt daglige fokus, og du kan endre det når som helst.",
+      "subtitle": "Velg alt som føles sant.",
+      "somethingElse": "Noe annet",
       "customPlaceholder": "Legg til din egen…",
       "addButton": "Legg til",
       "detailLabel": "Litt mer om «{{label}}» (valgfritt)",

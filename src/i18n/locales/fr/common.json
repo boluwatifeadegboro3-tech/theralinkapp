@@ -868,7 +868,8 @@
     "lifeExperience": {
       "headingLead": "Qu'est-ce qui vous",
       "headingEmphasis": "occupe l'esprit ?",
-      "subtitle": "Choisissez au moins une chose qui vous semble vraie en ce moment. Cela détermine votre focus quotidien, et vous pourrez le changer à tout moment.",
+      "subtitle": "Choisissez tout ce qui vous semble vrai.",
+      "somethingElse": "Autre chose",
       "customPlaceholder": "Ajoutez le vôtre…",
       "addButton": "Ajouter",
       "detailLabel": "Quelques mots de plus sur « {{label}} » (facultatif)",

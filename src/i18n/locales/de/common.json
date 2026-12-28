@@ -868,7 +868,8 @@
     "lifeExperience": {
       "headingLead": "Was beschäftigt",
       "headingEmphasis": "Sie gerade?",
-      "subtitle": "Wählen Sie mindestens eine Sache, die sich gerade wahr anfühlt. Das prägt Ihren täglichen Fokus, und Sie können es jederzeit ändern.",
+      "subtitle": "Wählen Sie alles aus, was sich gerade wahr anfühlt.",
+      "somethingElse": "Etwas anderes",
       "customPlaceholder": "Eigenen Eintrag hinzufügen…",
       "addButton": "Hinzufügen",
       "detailLabel": "Etwas mehr zu „{{label}}“ (optional)",

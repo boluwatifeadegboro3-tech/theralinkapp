@@ -868,7 +868,8 @@
     "lifeExperience": {
       "headingLead": "Waar houdt je",
       "headingEmphasis": "bezig?",
-      "subtitle": "Kies minstens één ding dat nu waar aanvoelt. Dit bepaalt je dagelijkse focus, en je kunt het altijd wijzigen.",
+      "subtitle": "Kies alles wat op dit moment waar aanvoelt.",
+      "somethingElse": "Iets anders",
       "customPlaceholder": "Voeg je eigen antwoord toe…",
       "addButton": "Toevoegen",
       "detailLabel": "Iets meer over \"{{label}}\" (optioneel)",

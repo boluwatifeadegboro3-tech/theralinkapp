@@ -895,7 +895,8 @@
     "lifeExperience": {
       "headingLead": "Nini kimekuwa",
       "headingEmphasis": "akilini mwako?",
-      "subtitle": "Chagua angalau kitu kimoja kinachohisi cha kweli sasa hivi. Hii inaunda lengo lako la kila siku, na unaweza kukibadilisha wakati wowote.",
+      "subtitle": "Chagua chochote kinachohisi cha kweli.",
+      "somethingElse": "Kitu kingine",
       "customPlaceholder": "Ongeza yako mwenyewe…",
       "addButton": "Ongeza",
       "detailLabel": "Maelezo zaidi kidogo kuhusu “{{label}}” (si lazima)",

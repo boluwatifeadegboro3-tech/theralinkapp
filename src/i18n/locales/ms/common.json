@@ -904,7 +904,8 @@
     "lifeExperience": {
       "headingLead": "Apakah yang",
       "headingEmphasis": "bermain di fikiran anda?",
-      "subtitle": "Pilih sekurang-kurangnya satu perkara yang terasa benar sekarang. Ini membentuk fokus harian anda, dan anda boleh mengubahnya bila-bila masa.",
+      "subtitle": "Pilih apa sahaja yang terasa benar.",
+      "somethingElse": "Perkara lain",
       "customPlaceholder": "Tambah sendiri…",
       "addButton": "Tambah",
       "detailLabel": "Sedikit lagi tentang “{{label}}” (pilihan)",

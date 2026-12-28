@@ -895,7 +895,8 @@
     "lifeExperience": {
       "headingLead": "Mikä on ollut",
       "headingEmphasis": "mielessäsi?",
-      "subtitle": "Valitse ainakin yksi asia, joka tuntuu todelta juuri nyt. Tämä muokkaa päivittäistä painopistettäsi, ja voit muuttaa sitä milloin tahansa.",
+      "subtitle": "Valitse mikä tahansa, joka tuntuu todelta.",
+      "somethingElse": "Jokin muu",
       "customPlaceholder": "Lisää omasi…",
       "addButton": "Lisää",
       "detailLabel": "Vähän lisää aiheesta ”{{label}}” (valinnainen)",

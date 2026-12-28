@@ -868,7 +868,8 @@
     "lifeExperience": {
       "headingLead": "最近",
       "headingEmphasis": "在想什么？",
-      "subtitle": "选择至少一项此刻真实感受到的内容。这将影响您的每日关注重点，您可以随时更改。",
+      "subtitle": "选择任何符合您真实感受的内容。",
+      "somethingElse": "其他",
       "customPlaceholder": "添加您自己的内容…",
       "addButton": "添加",
       "detailLabel": "再多说一点关于“{{label}}”的情况（可选）",

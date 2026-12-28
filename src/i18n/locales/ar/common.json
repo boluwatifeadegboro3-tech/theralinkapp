@@ -872,7 +872,8 @@
     "lifeExperience": {
       "headingLead": "ما الذي",
       "headingEmphasis": "يشغل بالك؟",
-      "subtitle": "اختر شيئاً واحداً على الأقل يبدو صحيحاً الآن. هذا يشكّل تركيزك اليومي، ويمكنك تغييره في أي وقت.",
+      "subtitle": "اختر أي شيء يبدو صحيحاً.",
+      "somethingElse": "شيء آخر",
       "customPlaceholder": "أضف خيارك الخاص…",
       "addButton": "إضافة",
       "detailLabel": "المزيد قليلًا عن «{{label}}» (اختياري)",

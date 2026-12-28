@@ -895,7 +895,8 @@
     "lifeExperience": {
       "headingLead": "Me ya kasance",
       "headingEmphasis": "a zuga hankalinka?",
-      "subtitle": "Zaɓi aƙalla abu guda wanda yake jin gaskiya yanzu. Wannan yana tsara mayar hankalinka ta yau da kullum, kuma za ka iya canza shi a kowane lokaci.",
+      "subtitle": "Zaɓi duk abin da yake jin gaskiya.",
+      "somethingElse": "Wani abu dabam",
       "customPlaceholder": "Ƙara naka…",
       "addButton": "Ƙara",
       "detailLabel": "Ƙarin bayani kaɗan game da “{{label}}” (na zaɓi)",

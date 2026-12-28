@@ -870,7 +870,8 @@
     "lifeExperience": {
       "headingLead": "Co ostatnio masz",
       "headingEmphasis": "na myśli?",
-      "subtitle": "Wybierz przynajmniej jedną rzecz, która wydaje Ci się teraz prawdziwa. To kształtuje Twoje codzienne skupienie i możesz to zmienić w dowolnym momencie.",
+      "subtitle": "Wybierz wszystko, co wydaje Ci się prawdziwe.",
+      "somethingElse": "Coś innego",
       "customPlaceholder": "Dodaj własną…",
       "addButton": "Dodaj",
       "detailLabel": "Trochę więcej o „{{label}}” (opcjonalnie)",

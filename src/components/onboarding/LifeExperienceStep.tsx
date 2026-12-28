@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { withEmphasis } from '@/i18n/plain';
 import { cn } from '@/lib/utils';
 import {
+  COMMON_EXPERIENCES,
   LIFE_EXPERIENCE_GROUPS,
   getGroupTitle,
   getItemLabel,
@@ -14,6 +15,8 @@ import {
 import { SelfHarmHelpNote } from './SelfHarmHelpNote';
 import { SELF_HARM_ITEM_ID } from '@/lib/lifeExperiences';
 
+const COMMON_IDS = new Set(COMMON_EXPERIENCES.map((c) => c.id));
+
 interface Props {
   value: UserLifeExperience[];
   onChange: (next: UserLifeExperience[]) => void;
@@ -21,9 +24,19 @@ interface Props {
 
 export function LifeExperienceStep({ value, onChange }: Props) {
   const { t } = useTranslation('common');
+  // Choices that are not among the common ones live under "Something else";
+  // when there are any, it starts open so they are seen and can be changed.
+  const elsewhere = value.flatMap((v) => v.items.filter((id) => !COMMON_IDS.has(id)).map(() => v.group));
+  const [showAll, setShowAll] = useState(elsewhere.length > 0);
+  // The headings open below the edge of a phone, so bring them up when tapped.
+  const allRef = useRef<HTMLButtonElement>(null);
+  const allByTap = useRef(false);
+  useEffect(() => {
+    if (showAll && allByTap.current) allRef.current?.scrollIntoView?.({ block: 'start' });
+  }, [showAll]);
   // Only one group open at a time — opening another closes the last. A choice
   // made earlier starts open, so it is seen and can be changed.
-  const [openGroup, setOpenGroup] = useState<LifeExperienceGroup | null>(() => value[0]?.group ?? null);
+  const [openGroup, setOpenGroup] = useState<LifeExperienceGroup | null>(elsewhere[0] ?? null);
   const byGroup = useMemo(() => {
     const map = new Map<LifeExperienceGroup, Set<string>>();
     value.forEach((v) => map.set(v.group, new Set(v.items)));
@@ -52,26 +65,66 @@ export function LifeExperienceStep({ value, onChange }: Props) {
           {t('onboarding.lifeExperience.headingLead')}{' '}
           <em className="text-gold-ink not-italic italic">{t('onboarding.lifeExperience.headingEmphasis')}</em>
         </h2>
-        <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mt-2.5 text-base leading-relaxed text-muted-foreground">
           {t('onboarding.lifeExperience.subtitle')}
         </p>
       </div>
 
-      <div className="divide-y divide-border border-b border-border">
-        {LIFE_EXPERIENCE_GROUPS.map((group, i) => (
-          <GroupBlock
-            key={group.id}
-            index={i}
-            group={group}
-            byGroup={byGroup}
-            toggle={toggle}
-            open={openGroup === group.id}
-            onToggleOpen={() => setOpenGroup((cur) => (cur === group.id ? null : group.id))}
-          />
-        ))}
+      <div>
+        <div className="divide-y divide-border border-b border-border">
+          {COMMON_EXPERIENCES.map(({ group, id }, i) => (
+            <div key={id} style={{ '--i': i } as CSSProperties} className="tl-opt-in">
+              <ChoiceRow label={getItemLabel(t, group, id)} active={byGroup.get(group)?.has(id) ?? false} onClick={() => toggle(group, id)} />
+            </div>
+          ))}
+        </div>
+        <button
+          ref={allRef}
+          type="button"
+          aria-expanded={showAll}
+          aria-controls={showAll ? 'onb-all-topics' : undefined}
+          onClick={() => { allByTap.current = true; setShowAll((v) => !v); }}
+          className="flex min-h-[60px] w-full scroll-mt-4 items-center gap-3 py-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="min-w-0 flex-1 text-base font-semibold text-forest dark:text-foreground">{t('onboarding.lifeExperience.somethingElse')}</span>
+          {!showAll && elsewhere.length > 0 && <span className="shrink-0 text-[14px] font-semibold text-sage">{t('onboarding.lifeExperience.chosen', { number: elsewhere.length, defaultValue: 'Chosen: {{number}}' })}</span>}
+          <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', showAll && 'rotate-180')} aria-hidden="true" />
+        </button>
+        {showAll && (
+        <div id="onb-all-topics" className="tl-step-enter divide-y divide-border border-y border-border">
+          {LIFE_EXPERIENCE_GROUPS.map((group, i) => (
+            <GroupBlock
+              key={group.id}
+              index={i}
+              group={group}
+              byGroup={byGroup}
+              toggle={toggle}
+              open={openGroup === group.id}
+              onToggleOpen={() => setOpenGroup((cur) => (cur === group.id ? null : group.id))}
+            />
+          ))}
+        </div>
+        )}
       </div>
       {value.some((v) => v.items.includes(SELF_HARM_ITEM_ID)) && <SelfHarmHelpNote />}
     </div>
+  );
+}
+
+/** One thing to choose: its words, and a circle that fills when chosen. */
+function ChoiceRow({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className="flex min-h-[52px] w-full items-center gap-3 py-2.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span className={cn('min-w-0 flex-1 break-words text-[16px] leading-snug', active ? 'font-semibold text-forest dark:text-foreground' : 'text-foreground')}>{label}</span>
+      <span aria-hidden="true" className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors duration-300', active ? 'bg-forest text-forest-foreground' : 'border-[1.5px] border-muted-foreground/50')}>
+        {active && <Check className="h-3.5 w-3.5" strokeWidth={2.6} />}
+      </span>
+    </button>
   );
 }
 
@@ -87,8 +140,9 @@ interface GroupBlockProps {
 function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen }: GroupBlockProps) {
   const { t } = useTranslation('common');
   const [custom, setCustom] = useState('');
-  const items = byGroup.get(group.id);
-  const customItems: string[] = Array.from(items ?? []).filter((id) => id.startsWith('custom:'));
+  // The common ones are already offered above, so they are neither repeated nor counted here.
+  const items = new Set(Array.from(byGroup.get(group.id) ?? []).filter((id) => !COMMON_IDS.has(id)));
+  const customItems: string[] = Array.from(items).filter((id) => id.startsWith('custom:'));
   const addCustom = () => {
     const v = custom.trim();
     if (!v) return;
@@ -96,7 +150,7 @@ function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen }: G
     setCustom('');
   };
   const rows = [
-    ...group.items.map((item) => ({ id: item.id, label: getItemLabel(t, group.id, item.id) })),
+    ...group.items.filter((item) => !COMMON_IDS.has(item.id)).map((item) => ({ id: item.id, label: getItemLabel(t, group.id, item.id) })),
     ...customItems.map((id) => ({ id, label: noteKey(id) })),
   ];
   // Opening one group closes another above it, so keep the one just opened in view.
@@ -115,29 +169,15 @@ function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen }: G
         aria-expanded={open}
       >
         <span className="min-w-0 flex-1 text-[17px] font-medium text-foreground">{getGroupTitle(t, group.id)}</span>
-        {!!items?.size && <span className="shrink-0 text-[14px] font-semibold text-sage">{t('onboarding.lifeExperience.chosen', { number: items.size, defaultValue: 'Chosen: {{number}}' })}</span>}
+        {items.size > 0 && <span className="shrink-0 text-[14px] font-semibold text-sage">{t('onboarding.lifeExperience.chosen', { number: items.size, defaultValue: 'Chosen: {{number}}' })}</span>}
         <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} aria-hidden="true" />
       </button>
       {open && (
         <div className="tl-step-enter pb-5 ps-3.5">
           <div className="divide-y divide-border/70">
-            {rows.map((row) => {
-              const active = items?.has(row.id) ?? false;
-              return (
-                <button
-                  key={row.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => toggle(group.id, row.id)}
-                  className="flex min-h-[52px] w-full items-center gap-3 py-2.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <span className={cn('min-w-0 flex-1 break-words text-[16px] leading-snug', active ? 'font-semibold text-forest dark:text-foreground' : 'text-foreground')}>{row.label}</span>
-                  <span aria-hidden="true" className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors duration-300', active ? 'bg-forest text-forest-foreground' : 'border-[1.5px] border-muted-foreground/50')}>
-                    {active && <Check className="h-3.5 w-3.5" strokeWidth={2.6} />}
-                  </span>
-                </button>
-              );
-            })}
+            {rows.map((row) => (
+              <ChoiceRow key={row.id} label={row.label} active={items.has(row.id)} onClick={() => toggle(group.id, row.id)} />
+            ))}
           </div>
           <div className="mt-3 flex min-w-0 items-center gap-2">
             <input

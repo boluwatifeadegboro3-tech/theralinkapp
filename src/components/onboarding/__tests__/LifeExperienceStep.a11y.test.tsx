@@ -17,8 +17,26 @@ function More({ value }: { value: UserLifeExperience[] }) {
 }
 
 describe("LifeExperienceStep accessibility", () => {
-  it("has no axe violations with every group collapsed (the default)", async () => {
+  it("offers six common feelings first, with the headings closed behind Something else", async () => {
     const { container } = render(<Wrapper />);
+    expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(6);
+    expect(screen.queryByText("Daily life and self")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Sleep has stopped working" }));
+    expect(screen.getByRole("button", { name: "Sleep has stopped working", pressed: true })).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("starts open where an earlier choice is, and says how many when closed", () => {
+    render(<LifeExperienceStep value={[{ group: "daily_life_and_self", items: ["feel_overwhelmed"] }, { group: "anxiety_and_fear", items: ["panic_attacks"] }]} onChange={() => {}} />);
+    expect(screen.getByRole("button", { name: /panic attacks/i, pressed: true })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Something else" }));
+    expect(screen.queryByRole("button", { name: /panic attacks/i })).toBeNull();
+    expect(screen.getByText("Chosen: 1")).toBeInTheDocument();
+  });
+
+  it("has no axe violations with every group collapsed", async () => {
+    const { container } = render(<Wrapper />);
+    fireEvent.click(screen.getByRole("button", { name: "Something else" }));
     expect(screen.getByText("Daily life and self")).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -28,12 +46,15 @@ describe("LifeExperienceStep accessibility", () => {
 
     // Open the first group — its items and the custom-add row only exist
     // in the DOM once expanded, which is where violations hide.
+    fireEvent.click(screen.getByRole("button", { name: "Something else" }));
     fireEvent.click(screen.getByText("Daily life and self"));
-    const item = await screen.findByText("My mind feels busy and won't switch off");
+    // The common ones are offered once, above, and not repeated in their heading.
+    expect(screen.getAllByText("My mind feels busy and won't switch off")).toHaveLength(1);
+    const item = await screen.findByText("I feel stuck");
 
     // Choosing never opens a writing box here: a few more words have their own screen.
     fireEvent.click(item);
-    expect(screen.getByRole("button", { name: "My mind feels busy and won't switch off" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "I feel stuck" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByPlaceholderText(/What is happening/i)).toBeNull();
     expect(screen.getByText("Chosen: 1")).toBeInTheDocument();
 

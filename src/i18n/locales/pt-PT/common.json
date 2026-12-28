@@ -868,7 +868,8 @@
     "lifeExperience": {
       "headingLead": "O que tem passado",
       "headingEmphasis": "pela sua cabeça?",
-      "subtitle": "Escolha pelo menos uma coisa que parece verdadeira agora. Isso molda seu foco diário, e você pode mudar a qualquer momento.",
+      "subtitle": "Escolha qualquer coisa que pareça verdadeira.",
+      "somethingElse": "Outra coisa",
       "customPlaceholder": "Adicione o seu…",
       "addButton": "Adicionar",
       "detailLabel": "Um pouco mais sobre “{{label}}” (opcional)",

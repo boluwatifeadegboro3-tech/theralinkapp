@@ -221,6 +221,16 @@ export const LIFE_EXPERIENCE_GROUPS: LifeExperienceGroupDef[] = [
   },
 ];
 
+/** Shown first at sign-up, before any heading, so most people can choose in one tap. */
+export const COMMON_EXPERIENCES: ReadonlyArray<{ group: LifeExperienceGroup; id: string }> = [
+  { group: 'daily_life_and_self', id: 'feel_overwhelmed' },
+  { group: 'daily_life_and_self', id: 'mind_wont_switch_off' },
+  { group: 'daily_life_and_self', id: 'sleep_stopped_working' },
+  { group: 'daily_life_and_self', id: 'everything_heavier' },
+  { group: 'relationships', id: 'feel_lonely' },
+  { group: 'relationships', id: 'breakup_or_divorce' },
+];
+
 export interface UserLifeExperience {
   group: LifeExperienceGroup;
   items: string[];

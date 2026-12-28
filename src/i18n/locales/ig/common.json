@@ -895,7 +895,8 @@
     "lifeExperience": {
       "headingLead": "Gịnị dị",
       "headingEmphasis": "n'uche gị?",
-      "subtitle": "Họrọ opekata mpe otu ihe dị eziokwu ugbu a. Nke a na-akpụzi ilekwasị anya gị kwa ụbọchị, ị nwekwara ike ịgbanwe ya mgbe ọ bụla.",
+      "subtitle": "Họrọ ihe ọ bụla dị eziokwu.",
+      "somethingElse": "Ihe ọzọ",
       "customPlaceholder": "Tinye nke gị…",
       "addButton": "Tinye",
       "detailLabel": "Ntakịrị ọzọ banyere “{{label}}” (ọ bụghị iwu)",
