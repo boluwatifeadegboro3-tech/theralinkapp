@@ -314,9 +314,12 @@ export default function Auth() {
   };
 
   const [formError, setFormError] = useState<string | null>(null);
-  // A wrong-password error offers the two ways back in, since an account made
-  // with Google or Apple has no password to type.
+  // After a wrong password the form keeps only what helps: the message, Forgot
+  // password, and a sign-in link, which also works for accounts made with
+  // Google or Apple that have no password to type.
   const [credentialsFailed, setCredentialsFailed] = useState(false);
+  // A new key each time, so screen readers hear the message again.
+  const [failedTries, setFailedTries] = useState(0);
   // A sign-in link works for every account, including ones made with Google
   // or Apple that have no password. The reply is the same whether or not an
   // account exists, so this never reveals who uses Theralink.
@@ -458,18 +461,17 @@ export default function Auth() {
         const { error, mfaRequired, factorId } = await signIn(email.trim(), password);
         if (error) {
           const failure = classifySignInFailure(error);
-          const message = failure === 'credentials'
-            ? t('errors.passwordRecoveryHint', { defaultValue: 'Email or password not recognised. Try the Google or Apple option you used to join, or choose Forgot password to set a new password.' })
-            : failure === 'confirmation'
-              ? t('errors.confirmEmailFirst', { defaultValue: 'Please confirm your email using the link sent when you signed up, then try again.' })
-              : failure === 'rate-limit'
-                ? t('errors.signInRateLimit', { defaultValue: 'Too many sign-in attempts. Please wait a few minutes before trying again.' })
-                : failure === 'network'
-                  ? t('errors.signInConnection', { defaultValue: 'Sign-in could not connect. Check your connection and try again shortly.' })
-                  : t('errors.generic');
-          setFormError(message);
+          // One message, beside the boxes: a wrong password shows under the
+          // password, anything else above the button.
           setCredentialsFailed(failure === 'credentials');
-          toast({ title: t('login.title'), description: message, variant: 'destructive' });
+          if (failure === 'credentials') setFailedTries((n) => n + 1);
+          else setFormError(failure === 'confirmation'
+            ? t('errors.confirmEmailFirst', { defaultValue: 'Please confirm your email using the link sent when you signed up, then try again.' })
+            : failure === 'rate-limit'
+              ? t('errors.signInRateLimit', { defaultValue: 'Too many sign-in attempts. Please wait a few minutes before trying again.' })
+              : failure === 'network'
+                ? t('errors.signInConnection', { defaultValue: 'Sign-in could not connect. Check your connection and try again shortly.' })
+                : t('errors.generic'));
         } else if (mfaRequired && factorId) {
           setMfaFactorId(factorId);
           setMfaCode('');
@@ -564,6 +566,8 @@ export default function Auth() {
   const handleModeChange = (newMode: AuthMode) => {
     setMode(newMode);
     setErrors({});
+    setFormError(null);
+    setCredentialsFailed(false);
     setResetSent(false);
     setPasswordUpdated(false);
   };
@@ -823,6 +827,7 @@ export default function Auth() {
   }
 
   // ── Email form: split layout on desktop, stacked on mobile ──
+  const wrongPassword = credentialsFailed && mode === 'login' && !mfaFactorId;
   return (
     <div className="auth-page min-h-screen flex flex-col lg:flex-row bg-background">
       {/* Always a way back to the landing page, even when this screen was
@@ -835,7 +840,7 @@ export default function Auth() {
           className="rounded-full bg-background/80 text-foreground backdrop-blur-sm hover:bg-background"
           onClick={() => {
             if (mfaFactorId) { setMfaFactorId(null); setMfaCode(''); return; }
-            if (mode === 'login' || mode === 'signup') { setShowEmail(false); return; }
+            if (mode === 'login' || mode === 'signup') { setFormError(null); setCredentialsFailed(false); setShowEmail(false); return; }
             navigate('/');
           }}
         >
@@ -932,13 +937,13 @@ export default function Auth() {
                   <Input
                     id="password"
                     autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                    aria-invalid={!!errors.password}
-                    aria-describedby={errors.password ? 'password-error' : undefined}
+                    aria-invalid={!!errors.password || wrongPassword}
+                    aria-describedby={errors.password ? 'password-error' : wrongPassword ? 'wrong-password' : undefined}
                     type={showPassword ? 'text' : 'password'}
                     placeholder={t('login.passwordPlaceholder')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className={cn(authField, 'pe-14', errors.password && 'border-destructive')}
+                    className={cn(authField, 'pe-14', (errors.password || wrongPassword) && 'border-destructive')}
                     required
                   />
                   <button
@@ -951,6 +956,18 @@ export default function Auth() {
                   </button>
                 </div>
                 {errors.password && <p id="password-error" role="alert" className="text-sm text-destructive">{say(errors.password)}</p>}
+                {wrongPassword && (
+                  <div className="pt-1 text-[15px]">
+                    {!errors.password && <p key={failedTries} id="wrong-password" role="alert" className="text-destructive">{t('errors.noMatch')}</p>}
+                    <button
+                      type="button"
+                      onClick={() => handleModeChange('reset')}
+                      className="min-h-11 rounded text-start font-medium text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {t('login.forgotPassword')}
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
@@ -995,7 +1012,7 @@ export default function Auth() {
 
 
 
-            {mode === 'login' && !mfaFactorId && (
+            {mode === 'login' && !mfaFactorId && !wrongPassword && (
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <Checkbox
@@ -1041,19 +1058,6 @@ export default function Auth() {
             {formError && (
               <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
                 <p>{formError}</p>
-                {credentialsFailed && mode === 'login' && (
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    <Button type="button" size="sm" variant="outline" className="rounded-full bg-background text-foreground" disabled={sendingLink} onClick={() => void sendSignInLink()}>
-                      {t('authPage.emailSignInLink', { defaultValue: 'Email me a sign-in link' })}
-                    </Button>
-                    <Button type="button" size="sm" variant="outline" className="rounded-full bg-background text-foreground" disabled={!!oauthLoading} onClick={() => handleOAuth('google')}>
-                      {t('authPage.continueWithGoogle', { defaultValue: 'Continue with Google' })}
-                    </Button>
-                    <Button type="button" size="sm" variant="outline" className="rounded-full bg-background text-foreground" onClick={() => { setCredentialsFailed(false); setFormError(null); setMode('reset'); }}>
-                      {t('authPage.setNewPassword', { defaultValue: 'Email me a link to set a password' })}
-                    </Button>
-                  </div>
-                )}
               </div>
             )}
             <Button type="submit" className="h-auto min-h-[54px] w-full whitespace-normal rounded-full bg-forest text-base font-semibold text-forest-foreground hover:bg-forest/90" disabled={loading}>
@@ -1065,7 +1069,7 @@ export default function Auth() {
                 : mode === 'signup' ? t('signup.submit')
                 : t('login.submit')}
             </Button>
-            {mode === 'login' && !mfaFactorId && !credentialsFailed && (
+            {mode === 'login' && !mfaFactorId && (
               linkSentTo ? (
                 <p role="status" className="flex items-start gap-2 rounded-xl bg-sage-pale px-3 py-2.5 text-sm text-foreground">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
@@ -1097,7 +1101,7 @@ export default function Auth() {
                   {t('reset.backToLogin')}
                 </button>
               ) : (
-                <>
+                !wrongPassword && <>
                   <button
                     type="button"
                     onClick={() => handleModeChange(mode === 'signup' ? 'login' : 'signup')}
@@ -1122,7 +1126,7 @@ export default function Auth() {
                 </>
               )}
               {/* Someone in crisis may be locked out: help never needs an account. */}
-              <p className="-mt-2 text-[15px] text-muted-foreground">
+              <p className={cn('text-[15px] text-muted-foreground', wrongPassword ? 'mt-8' : '-mt-2')}>
                 {t('onboarding.step1.dangerLine')}{' '}
                 <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   {t('onboarding.step1.dangerLink')}
