@@ -4,7 +4,7 @@ import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { stepMotion, CALM_EASE } from '@/lib/calmMotion';
 import { useTranslation, Trans } from 'react-i18next';
-import { ArrowRight, ArrowLeft, Lock, Check } from 'lucide-react';
+import { ArrowLeft, Lock, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,6 +16,7 @@ import { getPendingInvite, clearPendingInvite, acceptPendingInvitation } from '@
 import { invokeFn } from '@/lib/invokeFn';
 import { clearFocusPlanDirty, setFocusRegenInFlight } from '@/lib/focusPlanDirty';
 import { useToast } from '@/hooks/use-toast';
+import { LanguageSelector } from '@/components/LanguageSelector';
 import { CrisisSupport } from '@/components/shared/CrisisSupport';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -35,6 +36,11 @@ import { useSay, withParts } from '@/i18n/plain';
 const ROLE_KEY = 'theralink_role_intent';
 // Name, therapist (+ their code), what's on your mind, then one agreement screen.
 const TOTAL = 5;
+
+const MAIN_BUTTON = 'h-auto min-h-[54px] w-full whitespace-normal rounded-full bg-forest py-2.5 text-base font-semibold text-forest-foreground hover:bg-forest/90';
+
+/** Start in the name box only where that doesn't bring a phone keyboard up over the page. */
+const HAS_KEYBOARD = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches;
 
 /** One quiet photo per step (name, therapist, invite, goals, about you, on your mind, safety). */
 const STEP_PHOTOS = [riverPhoto, cosyPhoto, hillsPhoto, stonesPhoto, valleyPhoto, jettyPhoto, lakePhoto];
@@ -539,12 +545,29 @@ export default function Onboarding() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.2 }}
-      className="min-h-screen bg-background lg:flex"
+      className="relative min-h-screen bg-background lg:flex"
     >
-      {/* Desktop photo panel — starts on the sign-in page's photo so the
-          arrival journey feels continuous, then fades to a calm photo for
-          each step. Phones get a slim photo strip above the progress bar. */}
-      <div className="relative hidden lg:block w-[460px] shrink-0 overflow-hidden">
+      {/* The one Back on this page: a step back, or home from the first step. */}
+      {(isGuest || step > 1) && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="absolute start-4 top-4 z-50 rounded-full bg-background/80 text-foreground backdrop-blur-sm hover:bg-background"
+          onClick={() => (step > 1 ? goBack() : navigate('/'))}
+        >
+          <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+          {t('onboarding.back')}
+        </Button>
+      )}
+      <div className="absolute end-4 top-4 z-50 rounded-full bg-background/80 backdrop-blur-sm">
+        <LanguageSelector />
+      </div>
+
+      {/* Each step has its own calm photo: across the top on phones and
+          tablets, down the side on computers. It starts on the sign-in
+          page's kind of photo so arriving feels continuous. */}
+      <div className="on-photo relative h-[216px] shrink-0 overflow-hidden [@media(min-height:640px)]:h-[248px] lg:sticky lg:top-0 lg:!h-screen lg:w-[460px]">
         <AnimatePresence initial={false}>
           <motion.img
             key={step}
@@ -554,57 +577,24 @@ export default function Onboarding() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ opacity: { duration: 0.9, ease: CALM_EASE }, scale: { duration: 7, ease: CALM_EASE } }}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
           />
         </AnimatePresence>
-      </div>
-      <div className="flex-1 py-8 px-5 lg:flex lg:items-center lg:justify-center">
-      <div className="max-w-md mx-auto w-full">
-        <div className="flex items-center justify-between mb-8">
-          <span className="font-display text-[28px] tracking-tight text-forest">Theralink</span>
-          {isGuest ? (
-            <Link to="/auth" className="text-[12px] text-muted-foreground hover:text-foreground underline-offset-2 hover:underline">
-              {t('onboarding.guest.haveAccount', 'Already have an account? Log in')}
-            </Link>
-          ) : (
-          <button
-            type="button"
-            onClick={() => {
-              if (window.confirm(t('onboarding.signOutConfirm'))) void signOut();
-            }}
-            className="text-[11px] text-muted-foreground hover:text-foreground underline-offset-2 hover:underline"
-          >
-            {t('onboarding.signOut')}
-          </button>
-          )}
-        </div>
-
-        <div className="on-photo relative mb-7 h-40 overflow-hidden rounded-3xl lg:hidden">
-          <AnimatePresence initial={false}>
-            <motion.img
-              key={step}
-              src={STEP_PHOTOS[step - 1] ?? riverPhoto}
-              alt=""
-              initial={{ opacity: 0, scale: 1.03 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ opacity: { duration: 0.9, ease: CALM_EASE }, scale: { duration: 7, ease: CALM_EASE } }}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </AnimatePresence>
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" aria-hidden="true" />
-          <div className="absolute inset-x-4 bottom-4 space-y-2">
-            <p className="text-[13px] font-semibold tracking-wide text-background">{t('onboarding.stepOf', { step: shownStep, total: shownTotal })}</p>
-            <div className="flex gap-1" aria-hidden="true">
-              {Array.from({ length: shownTotal }).map((_, i) => (
-                <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-background/35">
-                  <span className="block h-full origin-left rounded-full bg-background transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]" style={{ transform: `scaleX(${i < shownStep ? 1 : 0})` }} />
-                </div>
-              ))}
-            </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/50 to-foreground/45" aria-hidden="true" />
+        <p className="absolute inset-x-0 top-16 text-center font-display text-[32px] leading-none tracking-tight text-background [@media(min-height:640px)]:top-[88px] [@media(min-height:640px)]:text-[40px]">Theralink</p>
+        <div className="absolute inset-x-6 bottom-12 mx-auto max-w-md space-y-2 lg:hidden">
+          <p className="text-sm font-semibold text-background">{t('onboarding.stepOf', { step: shownStep, total: shownTotal })}</p>
+          <div className="flex gap-1.5" aria-hidden="true">
+            {Array.from({ length: shownTotal }).map((_, i) => (
+              <div key={i} className="h-[5px] flex-1 overflow-hidden rounded-full bg-background/40">
+                <span className="block h-full origin-left rounded-full bg-background transition-transform duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)] rtl:origin-right" style={{ transform: `scaleX(${i < shownStep ? 1 : 0})` }} />
+              </div>
+            ))}
           </div>
         </div>
-
+      </div>
+      <div className="relative z-10 -mt-7 flex-1 rounded-t-[28px] bg-background px-6 pb-8 pt-8 lg:mt-0 lg:flex lg:items-center lg:justify-center lg:rounded-none lg:py-20">
+      <div className="max-w-md mx-auto w-full">
         {/* Progress (larger screens, beside the photo panel) */}
         <div className="mb-8 hidden space-y-2.5 lg:block">
           <p className="text-[15px] text-foreground/80">{t('onboarding.stepOf', { step: shownStep, total: shownTotal })}</p>
@@ -627,12 +617,12 @@ export default function Onboarding() {
                 </h2>
                 <div className="space-y-2">
                   <Label htmlFor="onb-first-name">{t('onboarding.step1.firstNameLabel')}</Label>
-                  <Input id="onb-first-name" autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder={t('onboarding.step1.firstNamePlaceholder')} maxLength={40} autoFocus />
-                  <p className="text-xs text-muted-foreground">{t('onboarding.step1.firstNameHelper')}</p>
+                  <Input id="onb-first-name" autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder={t('onboarding.step1.firstNamePlaceholder')} maxLength={40} autoFocus={HAS_KEYBOARD} enterKeyHint="next" onKeyDown={(e) => { if (e.key === 'Enter' && canNext && !e.nativeEvent.isComposing) goNext(); }} className="h-[54px] rounded-full px-5 text-[17px] md:text-[17px]" />
+                  <p className="ps-1 text-sm text-muted-foreground">{t('onboarding.step1.firstNameHelper')}</p>
                 </div>
-                <p className="text-[13px] text-muted-foreground">
+                <p className="ps-1 text-[15px] text-muted-foreground">
                   {t('onboarding.step1.dangerLine', 'In danger right now?')}{' '}
-                  <Link to="/get-help" className="font-semibold text-forest underline underline-offset-2">{t('onboarding.step1.dangerLink', 'Get help now')}</Link>
+                  <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t('onboarding.step1.dangerLink', 'Get help now')}</Link>
                 </p>
               </motion.div>
             )}
@@ -665,7 +655,7 @@ export default function Onboarding() {
                       onClick={() => setHasTherapist(opt.id as 'yes' | 'no')}
                       style={{ '--i': i } as CSSProperties}
                       className={cn(
-                        'tl-opt-in h-16 rounded-2xl border text-[16px] font-medium font-sans text-left px-5 transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
+                        'tl-opt-in h-16 rounded-2xl border text-[16px] font-medium font-sans text-start px-5 transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
                         hasTherapist === opt.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                       )}
                     >
@@ -698,7 +688,7 @@ export default function Onboarding() {
                       onClick={() => setInviteMode(opt.id)}
                       style={{ '--i': i } as CSSProperties}
                       className={cn(
-                        'tl-opt-in min-h-14 rounded-2xl border px-5 text-left text-[15px] font-medium transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
+                        'tl-opt-in min-h-14 rounded-2xl border px-5 text-start text-[15px] font-medium transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
                         inviteMode === opt.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                       )}
                     >
@@ -849,30 +839,44 @@ export default function Onboarding() {
             )}
           </AnimatePresence>
 
-          <div className="sticky bottom-0 z-10 -mx-5 mt-7 border-t border-border bg-background/95 px-5 pb-[max(env(safe-area-inset-bottom),16px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none">
-            {isGuest && (
-              <p className="mb-3 flex items-center justify-center gap-1.5 text-[12px] text-muted-foreground">
-                <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                {t('onboarding.guest.storedNote')}
-              </p>
+          {/* The long steps keep the button in reach while scrolling; on the
+              short ones it follows the answer, so it can never cover it. */}
+          <div className={cn('mt-8', step >= 4 && 'sticky bottom-0 z-10 -mx-6 bg-background/95 px-6 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none')}>
+            {step < TOTAL ? (
+              <Button onClick={goNext} disabled={!canNext} className={MAIN_BUTTON}>
+                {(nothingAdded || (step === 3 && inviteCode.trim().length === 0 && !pendingInvite && !inviteConnected)) ? t('onboarding.skip') : t('onboarding.continue')}
+              </Button>
+            ) : (
+              <Button onClick={handleComplete} disabled={!canNext || submitting} className={MAIN_BUTTON}>
+                {submitting ? t('onboarding.settingUp') : isGuest ? t('onboarding.guest.createAccount', 'Create my account') : t('onboarding.enterTheralink')}
+              </Button>
             )}
-            <div className="flex items-center gap-3">
-              {step > 1 && (
-                <Button variant="outline" onClick={goBack} className="flex-1">
-                  <ArrowLeft className="h-4 w-4" /> {t('onboarding.back')}
-                </Button>
-              )}
-              {step < TOTAL ? (
-                <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
-                  {(nothingAdded || (step === 3 && inviteCode.trim().length === 0 && !pendingInvite && !inviteConnected)) ? t('onboarding.skip') : t('onboarding.continue')} <ArrowRight className="h-4 w-4" />
-                </Button>
-              ) : (
-                <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">
-                  {submitting ? t('onboarding.settingUp') : isGuest ? t('onboarding.guest.createAccount', 'Create my account') : t('onboarding.enterTheralink')} <ArrowRight className="h-4 w-4" />
-                </Button>
-              )}
-            </div>
           </div>
+          {isGuest && (
+            <p className="mt-3 text-balance text-center text-sm text-muted-foreground">{t('onboarding.guest.storedNote')}</p>
+          )}
+
+          {isGuest && step === 1 && (
+            <p className="mt-4 text-center text-[15px] text-muted-foreground">
+              {t('signup.hasAccount')}{' '}
+              <Link to="/auth" className="inline-block rounded py-2.5 font-semibold text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                {t('login.submit')}
+              </Link>
+            </p>
+          )}
+          {!isGuest && (
+            <p className="mt-4 text-center">
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm(t('onboarding.signOutConfirm'))) void signOut();
+                }}
+                className="min-h-11 rounded px-3 text-[15px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {t('onboarding.signOut')}
+              </button>
+            </p>
+          )}
         </div>
       </div>
       </div>
