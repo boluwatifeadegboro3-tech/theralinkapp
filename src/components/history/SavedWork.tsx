@@ -71,6 +71,9 @@ export function SavedWork() {
     );
   };
 
+  // One message for the whole page: the saved list loads afresh once this recovers.
+  if (!loading && loadFailed && items.length === 0) return <LoadFailed onRetry={() => { void refresh(); }} />;
+
   return (
     <div className="space-y-10">
       <section aria-labelledby="saved-in-progress-heading">
@@ -78,9 +81,7 @@ export function SavedWork() {
 
         {loading && <div className="space-y-3" aria-hidden="true">{[0, 1].map((i) => <div key={i} data-tl-splash className="h-36 animate-pulse rounded-3xl bg-muted/50" />)}</div>}
 
-        {!loading && loadFailed && items.length === 0 && <LoadFailed onRetry={() => { void refresh(); }} />}
-
-        {!loading && !loadFailed && items.length === 0 && (
+        {!loading && items.length === 0 && (
           <div className="overflow-hidden rounded-3xl border border-card-border bg-card text-center">
             <img src={EMPTY} alt="" width={800} height={400} className="h-36 w-full object-cover" />
             <div className="p-6">

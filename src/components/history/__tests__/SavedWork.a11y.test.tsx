@@ -3,10 +3,10 @@ import { axe } from 'jest-axe';
 import { fireEvent, render, screen } from '@/test/test-utils';
 import '@/i18n';
 
-const items = vi.hoisted(() => ({ list: [] as unknown[], markDone: vi.fn(), remove: vi.fn(), excluded: undefined as Set<string> | undefined }));
-vi.mock('@/hooks/useSavedWork', () => ({ useSavedWork: () => ({ loading: false, loadFailed: false, refresh: vi.fn(), items: items.list, markDone: items.markDone, remove: items.remove }) }));
+const items = vi.hoisted(() => ({ list: [] as unknown[], failed: false, refresh: vi.fn(), lists: 0, markDone: vi.fn(), remove: vi.fn(), excluded: undefined as Set<string> | undefined }));
+vi.mock('@/hooks/useSavedWork', () => ({ useSavedWork: () => ({ loading: false, loadFailed: items.failed, refresh: items.refresh, items: items.list, markDone: items.markDone, remove: items.remove }) }));
 vi.mock('@/components/history/SavedExercisesList', () => ({
-  SavedExercisesList: ({ excludeIds }: { excludeIds?: Set<string> }) => { items.excluded = excludeIds; return null; },
+  SavedExercisesList: ({ excludeIds }: { excludeIds?: Set<string> }) => { items.lists += 1; items.excluded = excludeIds; return null; },
 }));
 import { SavedWork } from '../SavedWork';
 
@@ -14,7 +14,7 @@ const base = { kind: 'tool', preview: '', source: 'Toolkit', route: '/tools?tool
 const show = () => render(<main><SavedWork /></main>, { initialEntries: ['/history?tab=saved'] });
 
 describe('Saved work under History', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => { vi.clearAllMocks(); items.failed = false; items.lists = 0; });
   it.each(['Mark finished', 'Remove'])('allows %s from an open card menu', async (action) => {
     const item = { ...base, id: 'tool-a', label: 'Worry tree', createdAt: new Date().toISOString() };
     items.list = [item];
@@ -41,6 +41,16 @@ describe('Saved work under History', () => {
     const { container } = show();
     expect(screen.getByText('Nothing in progress. Anything you start and leave will wait here.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Browse the Toolkit' })).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+  it('shows one message for the whole page when it could not load, never "nothing in progress"', async () => {
+    items.list = [];
+    items.failed = true;
+    const { container } = show();
+    expect(screen.queryByText(/nothing in progress/i)).not.toBeInTheDocument();
+    expect(items.lists).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: /try again/i }));
+    expect(items.refresh).toHaveBeenCalledOnce();
     expect(await axe(container)).toHaveNoViolations();
   });
 });
