@@ -158,17 +158,17 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
 
       </div>
 
-      <section aria-labelledby="landing-privacy" className="mt-16 bg-[#24221e] py-14 text-[#f3efe7] md:mt-28 md:py-24">
+      <section aria-labelledby="landing-privacy" className="mt-16 bg-sage-pale py-14 text-forest dark:text-foreground md:mt-28 md:py-24">
         <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
           <h2 id="landing-privacy" className="tl-reveal font-display text-[30px] leading-[1.12] tracking-tight md:text-[38px]">
-            {t('clientLanding.private1', 'Your thoughts are yours.')} <span className="italic font-light text-[#d6b378]">{t('clientLanding.private2', 'Full stop.')}</span>
+            {t('clientLanding.private1', 'Your thoughts are yours.')} <span className="italic font-light text-[#3d6a54] dark:text-sage">{t('clientLanding.private2', 'Full stop.')}</span>
           </h2>
           <ol className="mt-8 grid gap-5 text-[16px] leading-relaxed md:grid-cols-3 md:gap-8">
             {privacy.map((p, i) => (
-              <li key={p} style={{ '--i': i } as CSSProperties} className="tl-reveal flex gap-2.5"><span className="shrink-0 text-[#d6b378]" aria-hidden="true">0{i + 1}</span>{p}</li>
+              <li key={p} style={{ '--i': i } as CSSProperties} className="tl-reveal flex gap-2.5"><span className="shrink-0 text-[#3d6a54] dark:text-sage" aria-hidden="true">0{i + 1}</span>{p}</li>
             ))}
           </ol>
-          <Link to="/trust" className="mt-8 inline-flex min-h-11 items-center text-[15px] text-[#d6b378] underline underline-offset-4">{t('clientLanding.protect', 'How we protect you')} →</Link>
+          <Link to="/trust" className="mt-8 inline-flex min-h-11 items-center text-[15px] text-[#3d6a54] dark:text-sage underline underline-offset-4">{t('clientLanding.protect', 'How we protect you')} →</Link>
         </div>
       </section>
 
