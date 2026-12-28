@@ -895,7 +895,8 @@
     "lifeExperience": {
       "headingLead": "Hvad har fyldt",
       "headingEmphasis": "dine tanker?",
-      "subtitle": "Vælg mindst én ting, der føles sand lige nu. Dette former dit daglige fokus, og du kan ændre det når som helst.",
+      "subtitle": "Vælg alt, der føles sandt.",
+      "somethingElse": "Noget andet",
       "customPlaceholder": "Tilføj din egen…",
       "addButton": "Tilføj",
       "detailLabel": "Lidt mere om \"{{label}}\" (valgfrit)",

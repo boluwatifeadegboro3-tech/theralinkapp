@@ -905,7 +905,8 @@
     "lifeExperience": {
       "headingLead": "Ano ang",
       "headingEmphasis": "nasa isip mo?",
-      "subtitle": "Pumili ng hindi bababa sa isang bagay na totoo para sa iyo ngayon. Hinuhubog nito ang iyong pang-araw-araw na focus, at maaari mo itong palitan anumang oras.",
+      "subtitle": "Pumili ng anumang totoo para sa iyo.",
+      "somethingElse": "Iba pa",
       "customPlaceholder": "Magdagdag ng sarili mo…",
       "addButton": "Idagdag",
       "detailLabel": "Kaunti pa tungkol sa “{{label}}” (opsyonal)",

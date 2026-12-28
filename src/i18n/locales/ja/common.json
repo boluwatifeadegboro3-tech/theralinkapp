@@ -868,7 +868,8 @@
     "lifeExperience": {
       "headingLead": "最近",
       "headingEmphasis": "気になっていることは？",
-      "subtitle": "今、本当だと感じるものを少なくとも1つ選んでください。これによって毎日のフォーカスが変わり、いつでも変更できます。",
+      "subtitle": "本当だと感じるものを何でも選んでください。",
+      "somethingElse": "その他",
       "customPlaceholder": "自由に入力…",
       "addButton": "追加",
       "detailLabel": "「{{label}}」についてもう少し（任意）",

@@ -895,7 +895,8 @@
     "lifeExperience": {
       "headingLead": "Kí ló wà",
       "headingEmphasis": "lọ́kàn rẹ?",
-      "subtitle": "Yan ohun kan ó kéré tán tí ó dàbí òótọ́ báyìí. Èyí ń ṣe àwòṣe àfojúsùn ojoojúmọ́ rẹ, o sì lè yí i padà nígbàkigbà.",
+      "subtitle": "Yan ohunkóhun tí ó dàbí òótọ́.",
+      "somethingElse": "Nǹkan mìíràn",
       "customPlaceholder": "Fi tìrẹ kún…",
       "addButton": "Fi Kún",
       "detailLabel": "Díẹ̀ sí i nípa “{{label}}” (kò pọndandan)",

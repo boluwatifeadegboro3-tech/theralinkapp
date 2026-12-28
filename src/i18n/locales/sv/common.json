@@ -895,7 +895,8 @@
     "lifeExperience": {
       "headingLead": "Vad har varit",
       "headingEmphasis": "på ditt sinne?",
-      "subtitle": "Välj minst en sak som känns sann just nu. Detta formar ditt dagliga fokus, och du kan ändra det när du vill.",
+      "subtitle": "Välj allt som känns sant.",
+      "somethingElse": "Något annat",
       "customPlaceholder": "Lägg till din egen…",
       "addButton": "Lägg till",
       "detailLabel": "Lite mer om ”{{label}}” (valfritt)",

@@ -905,7 +905,8 @@
     "lifeExperience": {
       "headingLead": "מה מעסיק",
       "headingEmphasis": "אתכם?",
-      "subtitle": "בחרו לפחות דבר אחד שמרגיש נכון עכשיו. זה מעצב את המיקוד היומי שלכם, ותוכלו לשנות זאת בכל עת.",
+      "subtitle": "בחרו כל דבר שמרגיש נכון.",
+      "somethingElse": "משהו אחר",
       "customPlaceholder": "הוסיפו משלכם…",
       "addButton": "הוספה",
       "detailLabel": "עוד קצת על \"{{label}}\" (אופציונלי)",
