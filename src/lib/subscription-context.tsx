@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { SubscriptionStatus, SubscriptionTier } from '@/lib/subscription';
@@ -19,6 +19,21 @@ interface SubscriptionContextType extends ExtendedSubscriptionStatus {
   isOrgMember: boolean;
 }
 
+// The server allows only a few checks a minute per account. Screens, tabs and
+// sign-in refreshes all ask, so automatic checks are spaced out, one request
+// is shared by everyone asking at once, and a "too many requests" answer is
+// waited out instead of being asked again.
+const AUTO_CHECK_GAP_MS = 30_000;
+const DEFAULT_WAIT_MS = 60_000;
+
+/** How long the server asked us to wait, or null when the error is not a 429. */
+export async function tooManyRequestsWaitMs(err: unknown): Promise<number | null> {
+  const response = (err as { context?: Response } | null)?.context;
+  if (!response || response.status !== 429) return null;
+  const seconds = Number(response.headers?.get?.('Retry-After'));
+  return Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : DEFAULT_WAIT_MS;
+}
+
 const SubscriptionContext = createContext<SubscriptionContextType | undefined>(undefined);
 
 export function SubscriptionProvider({ children }: { children: ReactNode }) {
@@ -36,83 +51,105 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
   const [isModerator, setIsModerator] = useState(false);
   const [isOrgMember, setIsOrgMember] = useState(false);
 
-  const checkSubscription = useCallback(async () => {
-    if (!user || !session) {
-      setStatus({
-        subscribed: false,
-        tier: 'free',
-        subscriptionEnd: null,
-        productId: null,
-        bonusDaysRemaining: 0,
-      });
+  const userId = user?.id ?? null;
+  const signedIn = !!user && !!session;
+  const inFlight = useRef<Promise<void> | null>(null);
+  const lastChecked = useRef<{ userId: string; at: number } | null>(null);
+  const waitUntil = useRef(0);
+
+  const runCheck = useCallback(async (force: boolean) => {
+    const free: ExtendedSubscriptionStatus = {
+      subscribed: false, tier: 'free', subscriptionEnd: null, productId: null,
+      bonusDaysRemaining: 0,
+    };
+    if (!userId || !signedIn) {
+      lastChecked.current = null;
+      setStatus(free);
       setLoading(false);
       return;
     }
 
-    try {
-      setError(null);
+    if (inFlight.current) return inFlight.current;
+    const now = Date.now();
+    const last = lastChecked.current;
+    const sameUser = last?.userId === userId;
+    // The server asked us to wait: keep what we already know.
+    if (sameUser && now < waitUntil.current) return;
+    if (!force && sameUser && now - last.at < AUTO_CHECK_GAP_MS) return;
 
-      const { data: sessionData } = await supabase.auth.getSession();
-      const freshToken = sessionData?.session?.access_token;
-      if (!freshToken) {
-        setStatus({
-          subscribed: false, tier: 'free', subscriptionEnd: null, productId: null,
-          bonusDaysRemaining: 0,
+    const request = (async () => {
+      lastChecked.current = { userId, at: now };
+      try {
+        setError(null);
+
+        const { data: sessionData } = await supabase.auth.getSession();
+        const freshToken = sessionData?.session?.access_token;
+        if (!freshToken) {
+          setStatus(free);
+          return;
+        }
+
+        const { data, error: fnError } = await supabase.functions.invoke('check-subscription', {
+          headers: {
+            Authorization: `Bearer ${freshToken}`,
+          },
         });
+
+        if (fnError) throw fnError;
+
+        const checkedAt = new Date();
+
+        const { data: rewards } = await supabase
+          .from('referral_rewards')
+          .select('premium_days, expires_at')
+          .eq('user_id', userId)
+          .gt('expires_at', checkedAt.toISOString());
+
+        const bonusDaysRemaining = (rewards || []).reduce((sum, r) => {
+          const expiresAt = new Date(r.expires_at);
+          const daysLeft = Math.max(0, Math.ceil((expiresAt.getTime() - checkedAt.getTime()) / (1000 * 60 * 60 * 24)));
+          return sum + Math.min(daysLeft, r.premium_days);
+        }, 0);
+
+        const hasSubscription = data.subscribed;
+
+        setStatus({
+          subscribed: hasSubscription,
+          tier: hasSubscription ? ((data.tier as SubscriptionTier) || 'free') : 'free',
+          subscriptionEnd: data.subscription_end,
+          productId: data.product_id,
+          bonusDaysRemaining,
+        });
+      } catch (err) {
+        const waitMs = await tooManyRequestsWaitMs(err);
+        if (waitMs !== null) {
+          // Asked too often. What we last learned is still true, so keep it
+          // (never drop a subscriber to free) and ask again later.
+          waitUntil.current = Date.now() + waitMs;
+          setError(null);
+          return;
+        }
+        // Edge runtime can return transient 503s (SUPABASE_EDGE_RUNTIME_SERVICE_DEGRADED).
+        // Silently fall back to free tier. clients are free anyway, so this is non-blocking.
+        const msg = err instanceof Error ? err.message : String(err);
+        if (!/non-2xx|503|degraded/i.test(msg)) {
+          console.warn('Subscription check failed, defaulting to free tier:', msg);
+        }
+        setError(null);
+        setStatus(free);
+      } finally {
         setLoading(false);
-        return;
+        inFlight.current = null;
       }
+    })();
+    inFlight.current = request;
+    return request;
+  }, [userId, signedIn]);
 
-      const { data, error: fnError } = await supabase.functions.invoke('check-subscription', {
-        headers: {
-          Authorization: `Bearer ${freshToken}`,
-        },
-      });
-
-      if (fnError) throw fnError;
-
-      const now = new Date();
-
-      const { data: rewards } = await supabase
-        .from('referral_rewards')
-        .select('premium_days, expires_at')
-        .eq('user_id', user.id)
-        .gt('expires_at', now.toISOString());
-
-      const bonusDaysRemaining = (rewards || []).reduce((sum, r) => {
-        const expiresAt = new Date(r.expires_at);
-        const daysLeft = Math.max(0, Math.ceil((expiresAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
-        return sum + Math.min(daysLeft, r.premium_days);
-      }, 0);
-
-      const hasSubscription = data.subscribed;
-
-      setStatus({
-        subscribed: hasSubscription,
-        tier: hasSubscription ? ((data.tier as SubscriptionTier) || 'free') : 'free',
-        subscriptionEnd: data.subscription_end,
-        productId: data.product_id,
-        bonusDaysRemaining,
-      });
-    } catch (err) {
-      // Edge runtime can return transient 503s (SUPABASE_EDGE_RUNTIME_SERVICE_DEGRADED).
-      // Silently fall back to free tier. clients are free anyway, so this is non-blocking.
-      const msg = err instanceof Error ? err.message : String(err);
-      if (!/non-2xx|503|degraded/i.test(msg)) {
-        console.warn('Subscription check failed, defaulting to free tier:', msg);
-      }
-      setError(null);
-      setStatus({
-        subscribed: false,
-        tier: 'free',
-        subscriptionEnd: null,
-        productId: null,
-        bonusDaysRemaining: 0,
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [user, session]);
+  // Screens that ask by name (after a payment, after adding a client) always
+  // get a fresh answer; the automatic checks below are spaced out.
+  const checkSubscription = useCallback(() => runCheck(true), [runCheck]);
+  const autoCheck = useCallback(() => runCheck(false), [runCheck]);
 
   // Check if user has admin or moderator role
   useEffect(() => {
@@ -188,7 +225,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
 
       // If org membership is confirmed, force a subscription re-check so isPremium is updated immediately
       if (orgMember) {
-        checkSubscription();
+        void checkSubscription();
       }
     };
 
@@ -228,16 +265,16 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
   // Check subscription on mount and when user changes
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
-    checkSubscription();
-  }, [checkSubscription]);
+    void autoCheck();
+  }, [autoCheck]);
 
   // Refresh subscription status periodically (every 60 seconds)
   useEffect(() => {
     if (!user) return;
 
-    const interval = setInterval(checkSubscription, 60000);
+    const interval = setInterval(() => { void autoCheck(); }, 60000);
     return () => clearInterval(interval);
-  }, [user, checkSubscription]);
+  }, [user, autoCheck]);
 
   // All client users are now free. isPremium is always true
   const isPremiumFinal = true;
