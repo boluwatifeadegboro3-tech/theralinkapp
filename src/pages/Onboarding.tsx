@@ -641,10 +641,11 @@ export default function Onboarding() {
                   </>
                 ) : (
                 <>
-                <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
+                <h2 id="onb-therapist-question" className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                   <Trans i18nKey="onboarding.step2.heading" t={t} components={{ 1: <em className="text-gold-ink not-italic italic" /> }} />
                 </h2>
-                <div className="grid grid-cols-1 gap-2">
+                <p className="!mt-3 text-base leading-relaxed text-muted-foreground">{t('onboarding.step2.lead')}</p>
+                <div className="grid grid-cols-1 gap-2" role="group" aria-labelledby="onb-therapist-question">
                   {[
                     { id: 'yes', label: t('onboarding.step2.yes') },
                     { id: 'no', label: t('onboarding.step2.notYet') },
@@ -652,14 +653,16 @@ export default function Onboarding() {
                     <button
                       key={opt.id}
                       type="button"
+                      aria-pressed={hasTherapist === opt.id}
                       onClick={() => setHasTherapist(opt.id as 'yes' | 'no')}
                       style={{ '--i': i } as CSSProperties}
                       className={cn(
-                        'tl-opt-in h-16 rounded-2xl border text-[16px] font-medium font-sans text-start px-5 transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
+                        'tl-opt-in flex min-h-16 items-center justify-between gap-3 rounded-2xl border text-[16px] font-medium font-sans text-start px-5 transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
                         hasTherapist === opt.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                       )}
                     >
                       {opt.label}
+                      {hasTherapist === opt.id && <Check className="h-5 w-5 shrink-0" aria-hidden="true" />}
                     </button>
                   ))}
                 </div>
