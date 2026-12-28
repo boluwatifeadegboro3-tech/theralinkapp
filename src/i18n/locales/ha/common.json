@@ -1369,7 +1369,10 @@
     "viewResources": "Duba albarkatu"
   },
   "languagePicker": {
-    "label": "Harshe: {{language}}"
+    "label": "Harshe: {{language}}",
+    "title": "Zaɓi harshenka",
+    "search": "Nemi ƙasarka ko harshenka",
+    "empty": "Babu harshe ko ƙasar da ta dace."
   },
   "unsaved": {
     "title": "A fita ba tare da ajiyewa ba?",

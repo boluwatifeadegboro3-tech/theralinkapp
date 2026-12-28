@@ -1369,7 +1369,10 @@
     "viewResources": "Ver recursos"
   },
   "languagePicker": {
-    "label": "Idioma: {{language}}"
+    "label": "Idioma: {{language}}",
+    "title": "Escolha o seu idioma",
+    "search": "Procure o seu país ou idioma",
+    "empty": "Nenhum idioma ou país encontrado."
   },
   "unsaved": {
     "title": "Sair sem guardar?",

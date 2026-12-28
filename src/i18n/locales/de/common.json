@@ -1369,7 +1369,10 @@
     "viewResources": "Hilfsangebote ansehen"
   },
   "languagePicker": {
-    "label": "Sprache: {{language}}"
+    "label": "Sprache: {{language}}",
+    "title": "Wähle deine Sprache",
+    "search": "Suche dein Land oder deine Sprache",
+    "empty": "Keine passende Sprache und kein passendes Land gefunden."
   },
   "unsaved": {
     "title": "Ohne Speichern verlassen?",

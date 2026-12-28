@@ -1369,7 +1369,10 @@
     "viewResources": "Xem tài liệu"
   },
   "languagePicker": {
-    "label": "Ngôn ngữ: {{language}}"
+    "label": "Ngôn ngữ: {{language}}",
+    "title": "Chọn ngôn ngữ của bạn",
+    "search": "Tìm quốc gia hoặc ngôn ngữ của bạn",
+    "empty": "Không có ngôn ngữ hoặc quốc gia phù hợp."
   },
   "unsaved": {
     "title": "Rời đi mà không lưu?",

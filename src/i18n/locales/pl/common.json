@@ -1373,7 +1373,10 @@
     "viewResources": "Zobacz materiały"
   },
   "languagePicker": {
-    "label": "Język: {{language}}"
+    "label": "Język: {{language}}",
+    "title": "Wybierz swój język",
+    "search": "Wyszukaj swój kraj lub język",
+    "empty": "Brak pasującego języka lub kraju."
   },
   "unsaved": {
     "title": "Wyjść bez zapisywania?",

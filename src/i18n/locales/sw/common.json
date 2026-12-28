@@ -1369,7 +1369,10 @@
     "viewResources": "Tazama nyenzo"
   },
   "languagePicker": {
-    "label": "Lugha: {{language}}"
+    "label": "Lugha: {{language}}",
+    "title": "Chagua lugha yako",
+    "search": "Tafuta nchi au lugha yako",
+    "empty": "Hakuna lugha au nchi inayolingana."
   },
   "unsaved": {
     "title": "Uondoke bila kuhifadhi?",

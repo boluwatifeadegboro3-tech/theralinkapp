@@ -1369,7 +1369,10 @@
     "viewResources": "Bronnen bekijken"
   },
   "languagePicker": {
-    "label": "Taal: {{language}}"
+    "label": "Taal: {{language}}",
+    "title": "Kies je taal",
+    "search": "Zoek je land of taal",
+    "empty": "Geen taal of land gevonden."
   },
   "unsaved": {
     "title": "Weggaan zonder op te slaan?",

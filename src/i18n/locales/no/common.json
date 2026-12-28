@@ -1369,7 +1369,10 @@
     "viewResources": "Se ressurser"
   },
   "languagePicker": {
-    "label": "Språk: {{language}}"
+    "label": "Språk: {{language}}",
+    "title": "Velg språk",
+    "search": "Søk etter land eller språk",
+    "empty": "Ingen språk eller land passer med søket."
   },
   "unsaved": {
     "title": "Gå uten å lagre?",

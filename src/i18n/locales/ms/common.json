@@ -1378,7 +1378,10 @@
     "viewResources": "Lihat sumber"
   },
   "languagePicker": {
-    "label": "Bahasa: {{language}}"
+    "label": "Bahasa: {{language}}",
+    "title": "Pilih bahasa anda",
+    "search": "Cari negara atau bahasa anda",
+    "empty": "Tiada bahasa atau negara yang sepadan."
   },
   "unsaved": {
     "title": "Keluar tanpa menyimpan?",

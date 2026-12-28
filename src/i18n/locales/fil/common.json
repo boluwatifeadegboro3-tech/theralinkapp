@@ -1379,7 +1379,10 @@
     "viewResources": "Tingnan ang mga resource"
   },
   "languagePicker": {
-    "label": "Wika: {{language}}"
+    "label": "Wika: {{language}}",
+    "title": "Piliin ang wika mo",
+    "search": "Hanapin ang bansa o wika mo",
+    "empty": "Walang tumugmang wika o bansa."
   },
   "unsaved": {
     "title": "Umalis nang hindi nagse-save?",
