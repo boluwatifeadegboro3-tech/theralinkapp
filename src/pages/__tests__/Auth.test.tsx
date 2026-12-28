@@ -152,4 +152,23 @@ describe("Auth Page", () => {
     expect(screen.getByRole("link", { name: "Get help now" })).toHaveAttribute("href", "/get-help");
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it("the email form is ready for saved passwords and free of accessibility faults", async () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn: vi.fn(), signUp: vi.fn() });
+    const { container } = renderAuth({ initialEntries: ["/auth"] });
+    expect(screen.getByLabelText("Email")).toHaveAttribute("autocomplete", "username");
+    expect(screen.getByLabelText("Password")).toHaveAttribute("autocomplete", "current-password");
+    expect(screen.getByRole("link", { name: "Get help now" })).toHaveAttribute("href", "/get-help");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("asking for a sign-in link without an email says so and goes to the email box", async () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn: vi.fn(), signUp: vi.fn() });
+    const { container } = renderAuth({ initialEntries: ["/auth"] });
+    fireEvent.click(screen.getByRole("button", { name: "Email me a sign-in link" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/valid email/i);
+    expect(screen.getByLabelText("Email")).toHaveFocus();
+    expect(screen.getByLabelText("Email")).toHaveAccessibleDescription(/valid email/i);
+    expect(await axe(container)).toHaveNoViolations();
+  });
 });

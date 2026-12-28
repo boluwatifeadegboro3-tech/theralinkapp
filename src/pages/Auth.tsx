@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { readGuestDraft } from '@/lib/guestOnboarding';
 import { Trans, useTranslation } from 'react-i18next';
@@ -30,6 +30,9 @@ import { classifySignInFailure } from '@/lib/signInFailure';
 import { useSay, withParts } from '@/i18n/plain';
 import { loadAllEnglish } from '@/i18n';
 import { appLanguageOf, withEmailLanguage } from '@/lib/languages';
+import { cn } from '@/lib/utils';
+
+const authField = 'h-[52px] rounded-full px-5 placeholder:not-italic md:text-base';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -319,10 +322,12 @@ export default function Auth() {
   // account exists, so this never reveals who uses Theralink.
   const [linkSentTo, setLinkSentTo] = useState<string | null>(null);
   const [sendingLink, setSendingLink] = useState(false);
+  const emailRef = useRef<HTMLInputElement>(null);
   const sendSignInLink = async () => {
     const address = email.trim();
     if (!emailSchema.shape.email.safeParse(address).success) {
       setErrors((prev) => ({ ...prev, email: t('errors.invalidEmail', { defaultValue: 'Enter a valid email address.' }) }));
+      emailRef.current?.focus();
       return;
     }
     setSendingLink(true);
@@ -845,7 +850,7 @@ export default function Auth() {
       </div>
 
       {/* Photo brand panel: full height on desktop, a banner on phones */}
-      <div className="relative w-full h-[38vh] min-h-[260px] lg:h-auto lg:min-h-screen lg:w-1/2 overflow-hidden">
+      <div className="relative w-full h-[210px] shrink-0 lg:h-auto lg:min-h-screen lg:w-1/2 overflow-hidden">
         <img
           src={authForestLake}
           alt=""
@@ -856,9 +861,9 @@ export default function Auth() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-forest/30 via-forest/35 to-forest/90" aria-hidden="true" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-8 pb-10 pt-14 text-center text-forest-foreground lg:items-start lg:justify-between lg:p-12 lg:text-left">
+        <div className="relative z-10 flex h-full flex-col items-center justify-center px-8 pb-7 pt-12 text-center text-forest-foreground lg:items-start lg:justify-between lg:p-12 lg:text-left">
           <Link to="/" className="flex flex-col items-center gap-2 lg:mt-12 lg:flex-row lg:gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground">
-            <TheralinkLogo size="md" />
+            <span className="hidden lg:block"><TheralinkLogo size="md" /></span>
             <span className="font-display text-[40px] leading-none tracking-tight lg:text-3xl">Theralink</span>
           </Link>
           <div className="hidden lg:block max-w-md space-y-5">
@@ -878,18 +883,19 @@ export default function Auth() {
       <div className="relative z-10 -mt-8 flex flex-1 flex-col items-center rounded-t-[28px] bg-background px-6 pb-10 pt-8 lg:mt-0 lg:justify-center lg:rounded-none lg:p-12">
         <div className="w-full max-w-md">
           <div className="mb-6 text-center lg:text-left">
-            <h2 className="font-display text-3xl md:text-4xl text-foreground tracking-tight leading-tight">
+            <h2 className="font-display text-3xl min-[360px]:text-[34px] md:text-4xl text-foreground tracking-tight leading-tight">
               {mode === 'update-password' ? t('updatePassword.title')
                 : mode === 'reset' ? t('reset.title')
                 : mode === 'signup' ? <Trans t={t} i18nKey="authPage.createYourAccount" components={{ em: <em className="text-gold-ink not-italic italic font-light" /> }} />
                 : <Trans t={t} i18nKey="authPage.welcomeBack" components={{ em: <em className="text-gold-ink not-italic italic font-light" /> }} />}
             </h2>
-            <p className="text-muted-foreground mt-1 text-sm">
-              {mode === 'update-password' ? t('updatePassword.subtitle')
-                : mode === 'reset' ? t('reset.subtitle')
-                : mode === 'signup' ? t('authPage.startJourneyToday')
-                : t('authPage.signInToContinue')}
-            </p>
+            {mode !== 'login' && (
+              <p className="text-muted-foreground mt-1 text-sm">
+                {mode === 'update-password' ? t('updatePassword.subtitle')
+                  : mode === 'reset' ? t('reset.subtitle')
+                  : t('authPage.startJourneyToday')}
+              </p>
+            )}
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -897,18 +903,23 @@ export default function Auth() {
               <div className="space-y-2">
                 <Label htmlFor="email">{t('login.email')}</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
+                    ref={emailRef}
                     id="email"
                     type="email"
+                    autoComplete={mode === 'signup' ? 'email' : 'username'}
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
                     placeholder={t('login.emailPlaceholder')}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className={`pl-10 ${errors.email ? 'border-destructive' : ''}`}
+                    className={cn(authField, errors.email && 'border-destructive')}
                     required
                   />
                 </div>
-                {errors.email && <p className="text-sm text-destructive">{say(errors.email)}</p>}
+                {errors.email && <p id="email-error" role="alert" className="text-sm text-destructive">{say(errors.email)}</p>}
               </div>
             )}
 
@@ -918,26 +929,28 @@ export default function Auth() {
                   {mode === 'update-password' ? t('updatePassword.password') : t('login.password')}
                 </Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="password"
+                    autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                    aria-invalid={!!errors.password}
+                    aria-describedby={errors.password ? 'password-error' : undefined}
                     type={showPassword ? 'text' : 'password'}
                     placeholder={t('login.passwordPlaceholder')}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className={`pl-10 pr-10 ${errors.password ? 'border-destructive' : ''}`}
+                    className={cn(authField, 'pe-14', errors.password && 'border-destructive')}
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? t('login.hidePassword', 'Hide password') : t('login.showPassword', 'Show password')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute end-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? <EyeOff className="h-5 w-5" aria-hidden="true" /> : <Eye className="h-5 w-5" aria-hidden="true" />}
                   </button>
                 </div>
-                {errors.password && <p className="text-sm text-destructive">{say(errors.password)}</p>}
+                {errors.password && <p id="password-error" role="alert" className="text-sm text-destructive">{say(errors.password)}</p>}
               </div>
             )}
 
@@ -964,14 +977,14 @@ export default function Auth() {
               <div className="space-y-2">
                 <Label htmlFor="confirmPassword">{t('updatePassword.confirmPassword')}</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="confirmPassword"
+                    autoComplete="new-password"
                     type={showPassword ? 'text' : 'password'}
                     placeholder={t('updatePassword.confirmPasswordPlaceholder')}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className={`pl-10 ${errors.confirmPassword ? 'border-destructive' : ''}`}
+                    className={cn(authField, errors.confirmPassword && 'border-destructive')}
                     required
                   />
                 </div>
@@ -983,21 +996,21 @@ export default function Auth() {
 
 
             {mode === 'login' && !mfaFactorId && (
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
                   <Checkbox
                     id="remember-me"
                     checked={rememberMe}
                     onCheckedChange={(checked) => setRememberMe(checked === true)}
                   />
-                  <Label htmlFor="remember-me" className="text-sm font-normal cursor-pointer">
+                  <Label htmlFor="remember-me" className="cursor-pointer py-3 text-[15px] font-normal">
                     {t('login.rememberMe')}
                   </Label>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleModeChange('reset')}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="min-h-11 rounded text-end text-[15px] font-medium text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {t('login.forgotPassword')}
                 </button>
@@ -1043,7 +1056,7 @@ export default function Auth() {
                 )}
               </div>
             )}
-            <Button type="submit" className="w-full h-12 rounded-full bg-forest text-forest-foreground hover:bg-forest/90" disabled={loading}>
+            <Button type="submit" className="h-auto min-h-[54px] w-full whitespace-normal rounded-full bg-forest text-base font-semibold text-forest-foreground hover:bg-forest/90" disabled={loading}>
               {loading
                 ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })
                 : mode === 'update-password' ? t('updatePassword.submit')
@@ -1051,29 +1064,29 @@ export default function Auth() {
                 : mfaFactorId ? t('authPage.mfa.verifyAndContinue')
                 : mode === 'signup' ? t('signup.submit')
                 : t('login.submit')}
-              <ArrowRight className="h-4 w-4" />
             </Button>
-            {mode === 'login' && !mfaFactorId && (
+            {mode === 'login' && !mfaFactorId && !credentialsFailed && (
               linkSentTo ? (
                 <p role="status" className="flex items-start gap-2 rounded-xl bg-sage-pale px-3 py-2.5 text-sm text-foreground">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
                   {t('authPage.signInLinkSent', { email: linkSentTo, defaultValue: 'If {{email}} has a Theralink account, a sign-in link is on its way. Open it on this device.' })}
                 </p>
               ) : (
-                <button
+                <Button
                   type="button"
+                  variant="outline"
                   onClick={() => void sendSignInLink()}
                   disabled={sendingLink}
-                  className="w-full text-center text-sm font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
+                  className="-mt-1 h-auto min-h-[54px] w-full py-2.5 whitespace-normal rounded-full border-border bg-card text-base font-semibold text-foreground"
                 >
-                  {t('authPage.noPasswordLink', { defaultValue: 'No password? Email me a sign-in link' })}
-                </button>
+                  {t('authPage.emailSignInLink', { defaultValue: 'Email me a sign-in link' })}
+                </Button>
               )
             )}
           </form>
 
           {mode !== 'update-password' && (
-            <div className="mt-6 text-center space-y-3">
+            <div className="mt-4 text-center space-y-3">
               {mode === 'reset' ? (
                 <button
                   type="button"
@@ -1088,11 +1101,12 @@ export default function Auth() {
                   <button
                     type="button"
                     onClick={() => handleModeChange(mode === 'signup' ? 'login' : 'signup')}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                    className="min-h-11 rounded text-[15px] text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    {mode === 'signup'
-                      ? t('signup.hasAccount') + ' ' + t('signup.loginLink')
-                      : t('login.noAccount') + ' ' + t('login.signupLink')}
+                    {mode === 'signup' ? t('signup.hasAccount') : t('login.noAccount')}{' '}
+                    <span className="font-semibold text-forest underline-offset-4 hover:underline">
+                      {mode === 'signup' ? t('signup.loginLink') : t('login.signupLink')}
+                    </span>
                   </button>
                   {/* Therapist sign-up link */}
                   {mode === 'signup' && (
@@ -1107,6 +1121,13 @@ export default function Auth() {
                   )}
                 </>
               )}
+              {/* Someone in crisis may be locked out: help never needs an account. */}
+              <p className="-mt-2 text-[15px] text-muted-foreground">
+                {t('onboarding.step1.dangerLine')}{' '}
+                <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  {t('onboarding.step1.dangerLink')}
+                </Link>
+              </p>
             </div>
           )}
         </div>
