@@ -8900,6 +8900,7 @@ export type Database = {
         Args: { _profile_id: string; _viewer_id: string }
         Returns: boolean
       }
+      can_view_therapist_photo: { Args: { _owner: string }; Returns: boolean }
       check_org_seat_availability: {
         Args: { p_organization_id: string }
         Returns: {

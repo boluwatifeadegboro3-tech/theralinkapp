@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown } from 'lucide-react';
@@ -51,7 +52,6 @@ export function ApplicationPage({ application: a, name, place, asked, busy, onAs
   const partName = usePartName();
   const [open, setOpen] = useState<'approve' | 'reject' | null>(null);
   const [reason, setReason] = useState('');
-  const [photoBroken, setPhotoBroken] = useState(false);
   const x = (a.extras ?? {}) as Record<string, any>;
   const photo: string | null = a.headshot_url || x.public_photo_url || null;
   const checks = applicationChecks(a);
@@ -86,9 +86,12 @@ export function ApplicationPage({ application: a, name, place, asked, busy, onAs
     <article className="space-y-9">
       <header className="text-center">
         {place && <p className="mb-2 text-right text-[15px] text-muted-foreground">{place}</p>}
-        {photo && !photoBroken
-          ? <img src={photo} alt="" onError={() => setPhotoBroken(true)} className="mx-auto h-24 w-24 rounded-full object-cover" />
-          : <span className="flex justify-center"><PersonInitial large profile={{ nickname: name, email: a.profile?.email ?? '' }} /></span>}
+        <TherapistPhotoImg
+          src={photo}
+          alt=""
+          className="mx-auto h-24 w-24 rounded-full object-cover"
+          fallback={<span className="flex justify-center"><PersonInitial large profile={{ nickname: name, email: a.profile?.email ?? '' }} /></span>}
+        />
         <h1 className="mt-4 break-words font-display text-[30px] font-normal leading-tight text-foreground">{name}</h1>
         <p className="mt-1 text-[16px] text-muted-foreground">{first(a.professional_title || x.professional_title, x.public_region)}</p>
         {a.profile?.email && <p className="mt-1 break-words text-[15px] text-muted-foreground">{a.profile.email}</p>}

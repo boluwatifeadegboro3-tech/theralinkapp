@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useState, useEffect } from 'react';
@@ -498,9 +499,15 @@ export default function TherapistProfilePage() {
 
           <div className="px-6 pb-14 md:px-4">
             <div className="relative -mt-[54px] h-[108px] w-[108px] overflow-hidden rounded-full border-4 border-background bg-sage-pale">
-              {photo
-                ? <img src={photo} alt={displayName} width={108} height={108} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
-                : <span aria-hidden="true" className="flex h-full w-full items-center justify-center font-display text-[34px] text-forest">{initialsOfName(displayName)}</span>}
+              <TherapistPhotoImg
+                src={photo}
+                alt={displayName}
+                width={108}
+                height={108}
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover"
+                fallback={<span aria-hidden="true" className="flex h-full w-full items-center justify-center font-display text-[34px] text-forest">{initialsOfName(displayName)}</span>}
+              />
             </div>
 
             <h1 className="mt-4 font-display text-[34px] leading-tight tracking-tight text-foreground">{displayName}</h1>

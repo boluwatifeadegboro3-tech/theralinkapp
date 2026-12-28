@@ -1,3 +1,4 @@
+import { useTherapistPhoto } from '@/components/common/TherapistPhoto';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight } from 'lucide-react';
@@ -14,7 +15,13 @@ function initialsOf(name: string) {
   return name.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0]?.toUpperCase()).join('') || '?';
 }
 
-export function TherapistAvatar({
+/** A therapist's photo is private, so it is shown through a short-lived link; initials until then. */
+export function TherapistAvatar(props: { name: string; src?: string | null; id: string; size?: number }) {
+  const link = useTherapistPhoto(props.src);
+  return <TherapistAvatarView {...props} src={link} />;
+}
+
+function TherapistAvatarView({
   name, src, id, size = 52,
 }: { name: string; src?: string | null; id: string; size?: number }) {
   if (src) {

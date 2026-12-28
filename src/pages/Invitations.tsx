@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { useSay } from '@/i18n/plain';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState, useCallback } from 'react';
@@ -116,13 +117,14 @@ export default function Invitations() {
               {waiting.map((r) => (
                 <li key={r.id} className="rounded-3xl border border-border bg-card p-5">
                   <div className="flex items-center gap-3.5">
-                    {r.therapist?.public_photo_url ? (
-                      <img src={r.therapist.public_photo_url} alt="" className="h-[52px] w-[52px] shrink-0 rounded-full object-cover" />
-                    ) : (
-                      <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-forest font-serif text-xl text-primary-foreground" aria-hidden="true">
+                    <TherapistPhotoImg
+                      src={r.therapist?.public_photo_url}
+                      alt=""
+                      className="h-[52px] w-[52px] shrink-0 rounded-full object-cover"
+                      fallback={<span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-forest font-serif text-xl text-primary-foreground" aria-hidden="true">
                         {initialOf(r)}
-                      </span>
-                    )}
+                      </span>}
+                    />
                     <div className="min-w-0">
                       <h3 className="truncate font-sans text-lg font-semibold text-foreground">{nameOf(r)}</h3>
                       {r.therapist?.public_modality && <p className="text-sm text-muted-foreground">{r.therapist.public_modality}</p>}

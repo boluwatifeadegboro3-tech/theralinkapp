@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { useEffect, useState, useCallback } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
@@ -129,11 +130,14 @@ export function PendingInvitationsCard({
               onClick={() => navigate(`/invite/${r.token}`)}
               className="h-auto w-full justify-start gap-3 whitespace-normal p-3 rounded-lg bg-card text-left"
             >
-              {r.therapist?.public_photo_url
-                ? <img src={r.therapist.public_photo_url} alt="" className="w-10 h-10 rounded-full object-cover shrink-0" />
-                : <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+              <TherapistPhotoImg
+                src={r.therapist?.public_photo_url}
+                alt=""
+                className="w-10 h-10 rounded-full object-cover shrink-0"
+                fallback={<div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                     <UserPlus className="h-5 w-5 text-primary" />
                   </div>}
+              />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-foreground truncate">{name}</p>
                 <p className="text-xs text-muted-foreground truncate">

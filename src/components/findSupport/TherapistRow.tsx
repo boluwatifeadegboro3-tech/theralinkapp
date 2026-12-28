@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight } from 'lucide-react';
@@ -34,13 +35,19 @@ export function TherapistRow({ t: therapist }: { t: DiscoverableTherapist }) {
       to={`/therapists/${therapist.id}`}
       className="flex min-h-[88px] items-center gap-4 rounded-2xl border border-card-border bg-card p-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      {photo ? (
-        <img src={photo} alt="" width={56} height={56} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-14 w-14 shrink-0 rounded-full object-cover" />
-      ) : (
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sage-pale font-display text-[19px] text-forest" aria-hidden="true">
+      <TherapistPhotoImg
+        src={photo}
+        alt=""
+        width={56}
+        height={56}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        className="h-14 w-14 shrink-0 rounded-full object-cover"
+        fallback={<span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sage-pale font-display text-[19px] text-forest" aria-hidden="true">
           {initialsOf(name)}
-        </span>
-      )}
+        </span>}
+      />
       <span className="min-w-0 flex-1">
         <span className="block font-display text-[19px] leading-tight text-foreground">{name}</span>
         {meta && <span className="mt-1 block text-[13.5px] text-muted-foreground">{meta}</span>}

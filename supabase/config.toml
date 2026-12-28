@@ -129,3 +129,5 @@ verify_jwt = false
 
   [functions.expire-session-requests]
     verify_jwt = false
+  [functions.therapist-photo]
+    verify_jwt = false

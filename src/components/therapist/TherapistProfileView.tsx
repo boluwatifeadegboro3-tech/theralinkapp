@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -232,7 +233,7 @@ export function TherapistProfileView({
   );
   const avatar = (url: string | null, size: string) => (
     <span aria-hidden="true" className={cn('flex items-center justify-center overflow-hidden rounded-full bg-sage-pale font-display text-forest', size)}>
-      {url ? <img src={url} alt="" className="h-full w-full object-cover" /> : name.split(/\s+/).slice(0, 2).map((w: string) => w[0]?.toUpperCase()).join('')}
+      <TherapistPhotoImg src={url} alt="" className="h-full w-full object-cover" fallback={name.split(/\s+/).slice(0, 2).map((w: string) => w[0]?.toUpperCase()).join('')} />
     </span>
   );
   const checkedNote = label('pendingApprovalNote');

@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
@@ -513,23 +514,22 @@ function AfterAccepting({ children }: { children: React.ReactNode }) {
 
 function InviteHeader({ invite, children }: { invite: VerifyRow; children: React.ReactNode }) {
   const say = useSay();
-  const [imgOk, setImgOk] = useState(!!invite.therapist_photo_url);
+  const { token } = useParams<{ token: string }>();
   const initials = (invite.therapist_display_name || 'T').replace(/^(Dr|Mr|Mrs|Ms|Mx|Prof)\.?\s+/i, '').charAt(0).toUpperCase() || 'T';
   return (
     <div className="space-y-5">
       <div className="text-center space-y-3">
-        {invite.therapist_photo_url && imgOk ? (
-          <img
-            src={invite.therapist_photo_url}
-            alt={invite.therapist_display_name}
-            onError={() => setImgOk(false)}
-            className="mx-auto h-20 w-20 rounded-full border-4 border-background object-cover"
-          />
-        ) : (
+        <TherapistPhotoImg
+          src={invite.therapist_photo_url}
+          inviteToken={token}
+          alt={invite.therapist_display_name}
+          className="mx-auto h-20 w-20 rounded-full border-4 border-background object-cover"
+          fallback={
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-4 border-background bg-forest" aria-hidden="true">
             <span className="font-serif text-3xl text-primary-foreground">{initials}</span>
           </div>
-        )}
+          }
+        />
         <div>
           <p className="text-sm text-muted-foreground">{say('Invitation from')}</p>
           <h1 className="mt-0.5 font-serif text-3xl font-normal text-foreground">

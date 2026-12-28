@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { readGuestTherapistFile, saveGuestTherapistFile, clearGuestTherapistFiles } from '@/lib/guestTherapistFiles';
 import { readGuestTherapistDraft, writeGuestTherapistDraft, clearGuestTherapistDraft, missingTherapistItems } from '@/lib/guestTherapistOnboarding';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -1044,7 +1045,7 @@ export default function TherapistOnboarding() {
                 <>
                   <Field label={tr('onboarding.step3.photoLabel')}>
                     <>
-                    {photoUrl && <img src={photoUrl} alt="" className="w-20 h-20 rounded-full object-cover mb-2" />}
+                    <TherapistPhotoImg src={photoUrl} alt="" className="w-20 h-20 rounded-full object-cover mb-2" />
                     <div className="flex items-center gap-2">
                       <Input type="file" accept="image/*" disabled={photoUploading}
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) handlePhoto(f); }} />
@@ -1370,7 +1371,7 @@ export default function TherapistOnboarding() {
                       <>
                         <div className="flex items-center gap-3 rounded-3xl border border-card-border bg-card p-4">
                           <span className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-muted">
-                            {photoUrl && <img src={photoUrl} alt="" className="h-full w-full object-cover" />}
+                            <TherapistPhotoImg src={photoUrl} alt="" className="h-full w-full object-cover" />
                           </span>
                           <span className="min-w-0 flex-1">
                             <span className="block truncate font-display text-lg leading-tight text-foreground">{displayName || name || say('Your name')}</span>

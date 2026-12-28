@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { useEffect, useState } from 'react';
 import { Globe, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -281,7 +282,7 @@ export function DiscoverabilitySection() {
 
             <div className="space-y-1.5">
               <Label htmlFor="d-photo">{t('discoverabilitySection.photoLabel')}</Label>
-              {form.public_photo_url && <img src={form.public_photo_url} alt="" className="w-20 h-20 rounded-full object-cover" />}
+              <TherapistPhotoImg src={form.public_photo_url} alt="" className="w-20 h-20 rounded-full object-cover" />
               <Input id="d-photo" type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; if (f) handlePhoto(f); }} />
             </div>
 

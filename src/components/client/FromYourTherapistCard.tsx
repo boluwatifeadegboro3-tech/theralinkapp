@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarClock, ChevronRight, ExternalLink, MessageCircle, NotebookPen } from 'lucide-react';
@@ -84,11 +85,12 @@ export function FromYourTherapistCard() {
   return (
     <section aria-labelledby="from-therapist-heading" className="rounded-3xl border border-card-border bg-card p-5 shadow-soft">
       <div className="flex items-center gap-3">
-        {data.avatar ? (
-          <img src={data.avatar} alt="" className="h-12 w-12 shrink-0 rounded-full object-cover" />
-        ) : (
-          <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 font-display text-lg text-primary">{initial}</span>
-        )}
+        <TherapistPhotoImg
+          src={data.avatar}
+          alt=""
+          className="h-12 w-12 shrink-0 rounded-full object-cover"
+          fallback={<span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 font-display text-lg text-primary">{initial}</span>}
+        />
         <div className="min-w-0 flex-1">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{say('From your therapist')}</p>
           <h2 id="from-therapist-heading" className="truncate font-display text-xl text-foreground">{data.name}</h2>
