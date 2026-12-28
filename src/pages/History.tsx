@@ -1,4 +1,7 @@
 import { SavedExercisesList } from '@/components/history/SavedExercisesList';
+import { UnfinishedLine, UnfinishedWork } from '@/components/history/UnfinishedWork';
+import { useSavedWork } from '@/hooks/useSavedWork';
+import { useSay } from '@/i18n/plain';
 import { DailyPracticeHistory } from '@/components/history/DailyPracticeHistory';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -45,14 +48,15 @@ interface Row extends JournalEntryRow {
   free_text?: string | null;
 }
 
-type Filter = 'all' | 'checkins' | 'guides' | 'journal' | 'ritual' | 'toolkit' | 'moments' | 'saved';
+const TABS = ['all', 'unfinished', 'checkins', 'moments', 'journal', 'ritual', 'toolkit', 'guides', 'saved'] as const;
+type Filter = (typeof TABS)[number];
 
 /** Which group of the history an entry belongs to. Reflections saved from a
  * Toolkit tool or a chosen Moment get their own "Toolkit" group instead of
  * being folded into the generic check-ins bucket; a Moment flow's own
  * check_ins row (THERALINK_MOMENTS_IMPLEMENTATION_PLAN.md) gets its own
  * "Moments" group rather than reading as an ordinary check-in. */
-function categoryFor(r: Row): Exclude<Filter, 'saved' | 'guides' | 'all'> {
+function categoryFor(r: Row): Exclude<Filter, 'saved' | 'unfinished' | 'guides' | 'all'> {
   const kind = historyEntryKind(r);
   if (kind === 'moment') return 'moments';
   if (kind === 'journal') return 'journal';
@@ -105,6 +109,7 @@ function groupByDay(rows: Row[], t: TFunction) {
 export default function History() {
   usePageMeta(PAGE_META.journal);
   const { t } = useTranslation('dashboard');
+  const say = useSay();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -112,10 +117,8 @@ export default function History() {
   const { toast } = useToast();
 
   const tabParam = searchParams.get('tab');
-  const initialFilter: Filter =
-    tabParam === 'all' || tabParam === 'guides' || tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'ritual' || tabParam === 'toolkit' || tabParam === 'moments' || tabParam === 'saved'
-      ? tabParam
-      : 'all';
+  const initialFilter: Filter = TABS.find((id) => id === tabParam) ?? 'all';
+  const unfinished = useSavedWork(100);
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [rows, setRows] = useState<Row[]>([]);
@@ -214,6 +217,7 @@ export default function History() {
   // first, then the three smaller ones.
   const FILTERS: { id: Filter; label: string }[] = [
     { id: 'all', label: t('historyPage.filters.all', 'All') },
+    { id: 'unfinished', label: say('Unfinished') },
     { id: 'checkins', label: t('historyPage.filters.checkins') },
     { id: 'moments', label: t('historyPage.filters.moments') },
     { id: 'journal', label: t('historyPage.filters.journal') },
@@ -267,12 +271,14 @@ export default function History() {
             </div>
           </div>
 
+          {filter === 'all' && <UnfinishedLine work={unfinished} onOpen={() => setFilter('unfinished')} />}
+          {filter === 'unfinished' && <UnfinishedWork work={unfinished} />}
           {filter === 'saved' && <SavedExercisesList />}
           {filter === 'guides' && <GuideReflectionsSection />}
           {filter === 'toolkit' && <DailyPracticeHistory />}
 
           {/* Timeline */}
-          {filter === 'saved' || filter === 'guides' ? null : loading ? (
+          {filter === 'saved' || filter === 'guides' || filter === 'unfinished' ? null : loading ? (
             <p className="font-display italic text-sm text-ink-muted text-center py-10">
               {t('historyPage.gathering')}
             </p>

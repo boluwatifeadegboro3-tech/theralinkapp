@@ -143,7 +143,6 @@ const IncidentResponse = lazyWithRetry(() => import("./pages/IncidentResponse"))
 const ResponsibleDisclosure = lazyWithRetry(() => import("./pages/ResponsibleDisclosure"));
 const DPIA = lazyWithRetry(() => import("./pages/DPIA"));
 const Library = lazyWithRetry(() => import("./pages/Library"), FIRST_SCREEN);
-const Saved = lazyWithRetry(() => import("./pages/Saved"));
 const MomentsAll = lazyWithRetry(() => import("./pages/MomentsAll"));
 const SmartSearch = lazyWithRetry(() => import("./pages/Search"));
 const Subscription = lazyWithRetry(() => import("./pages/Subscription"));
@@ -507,7 +506,7 @@ const router = createBrowserRouter(
         { path: "/library", element: <Library /> },
         { path: "/library/:guideId", element: <Library /> },
         { path: "/plan/:area", element: <RequireAuth><DailyPlanPage /></RequireAuth> },
-        { path: "/saved", element: <RequireAuth><Saved /></RequireAuth> },
+        { path: "/saved", element: <Navigate to="/history?tab=unfinished" replace /> },
         { path: "/subscription", element: <Subscription /> },
         { path: "/sit", element: <Navigate to="/dashboard" replace /> },
         { path: "/find-support", element: <FindSupport /> },

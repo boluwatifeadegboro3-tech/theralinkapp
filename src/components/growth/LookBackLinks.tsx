@@ -12,7 +12,7 @@ export function LookBackLinks({ onMonthInReview }: { onMonthInReview?: () => voi
   const linkClass = 'flex min-h-14 items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
   const items = [
     { to: '/history', icon: History, title: t('lookBack.history', 'Everything you wrote and did'), hint: t('lookBack.historyHint', 'Check-ins, writing, Moments and practices') },
-    { to: '/saved', icon: Bookmark, title: t('lookBack.saved', 'Saved practices'), hint: t('lookBack.savedHint', 'Exercises you finished and kept') },
+    { to: '/history?tab=saved', icon: Bookmark, title: t('lookBack.saved', 'Saved practices'), hint: t('lookBack.savedHint', 'Exercises you finished and kept') },
     { to: '/memory', icon: Brain, title: t('lookBack.memory', 'What Thera remembers'), hint: t('lookBack.memoryHint', 'See, change or delete it') },
   ];
   return (

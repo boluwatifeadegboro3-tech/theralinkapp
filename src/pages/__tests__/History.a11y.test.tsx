@@ -12,6 +12,7 @@ vi.mock('@/lib/auth', () => ({ useAuth: () => auth }));
 vi.mock('@/hooks/usePageMeta', () => ({ usePageMeta: vi.fn() }));
 vi.mock('@/components/MobileBottomNav', () => ({ MobileBottomNav: () => null }));
 vi.mock('@/components/layout/DesktopShell', () => ({ DesktopShell: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock('@/hooks/useSavedWork', () => ({ useSavedWork: () => ({ loading: false, loadFailed: false, items: [{ id: 'w', kind: 'tool', label: 'Worry tree', preview: '', source: 'Toolkit', route: '/toolkit?tool=worry-tree', createdAt: new Date().toISOString() }] }) }));
 vi.mock('@/integrations/supabase/client', () => {
   const chain: Record<string, unknown> = {};
   for (const k of ['select', 'eq', 'order']) chain[k] = () => chain;
@@ -25,10 +26,18 @@ describe('History', () => {
     const { container } = render(<History />, { initialEntries: ['/history'] });
     expect(await screen.findByText(/Sunday thoughts/)).toBeInTheDocument();
     const tabs = screen.getAllByRole('tab');
-    expect(tabs.map((t) => t.textContent)).toEqual(['All', 'Check-ins', 'Moments', 'Journal', 'Daily practice', 'Reflections', 'Saved']);
+    expect(tabs.map((t) => t.textContent)).toEqual(['All', 'Unfinished', 'Check-ins', 'Moments', 'Journal', 'Daily practice', 'Reflections', 'Saved']);
     expect(screen.getByRole('tab', { name: 'All' })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tab', { name: 'Saved' })).toHaveAttribute('aria-selected', 'false');
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('leads from one line on All to the Unfinished tab', async () => {
+    render(<History />, { initialEntries: ['/history'] });
+    fireEvent.click(await screen.findByRole('button', { name: /pick up where you left off/i }));
+    expect(screen.getByRole('tab', { name: 'Unfinished' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('button', { name: /worry tree.*continue/i })).toBeInTheDocument();
+    expect(screen.queryByText(/Sunday thoughts/)).not.toBeInTheDocument();
   });
 
   it('Journal shows only journal entries', async () => {

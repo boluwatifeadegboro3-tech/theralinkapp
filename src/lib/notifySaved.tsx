@@ -15,14 +15,14 @@ export const SAVED_NAV_EVENT = 'theralink:navigate';
  * primitives it depends on into the main entry chunk instead of staying
  * behind the normal lazy-loaded screens.
  */
-export function notifySaved(title?: string, route = '/saved') {
+export function notifySaved(title?: string, route = '/history?tab=saved') {
   markToolWorkSaved();
   const t = i18n.t.bind(i18n);
   const openLabel = t('tools:savedNotice.open', 'Open');
   import('@/components/ui/toast').then(({ ToastAction }) => {
     toast({
       title: title || t('tools:savedNotice.title', 'Saved'),
-      description: t('tools:savedNotice.where', 'Saved to Your saved work.'),
+      description: t('You will find it in History.', { ns: 'plain', keySeparator: false, nsSeparator: false }),
       duration: 6000,
       action: (
         <ToastAction
