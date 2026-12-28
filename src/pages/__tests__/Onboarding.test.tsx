@@ -68,6 +68,28 @@ describe("Onboarding Page", () => {
     expect(screen.getByRole("link", { name: "Get help now" })).toHaveAttribute("href", "/get-help");
   });
 
+  it("gives a visitor one Back, a way to sign in, and moves on with Enter", async () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, refreshProfile: vi.fn() });
+    const { container } = render(<Onboarding />, { initialEntries: ["/onboarding"] });
+    expect(screen.getAllByRole("button", { name: "Back" })).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/auth");
+    expect(await axe(container)).toHaveNoViolations();
+
+    const name = screen.getByLabelText("First name");
+    fireEvent.keyDown(name, { key: "Enter" });
+    expect(screen.queryByRole("button", { name: "Not yet" })).not.toBeInTheDocument();
+    fireEvent.change(name, { target: { value: "Sam" } });
+    fireEvent.keyDown(name, { key: "Enter" });
+    expect(await screen.findByRole("button", { name: "Not yet" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Back" })).toHaveLength(1);
+  });
+
+  it("lets someone with an account sign out, with no Back on their first step", () => {
+    render(<Onboarding />, { initialEntries: ["/onboarding"] });
+    expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Sign out" })).toBeInTheDocument();
+  });
+
   it("keeps Continue disabled until a first name is entered", () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
 
@@ -126,7 +148,7 @@ describe("Onboarding Page", () => {
     render(<Onboarding />, { initialEntries: ["/onboarding?next=%2Ffind-support"] });
 
     expect(screen.getAllByText("Step 1 of 5").length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: /already have an account/i })).toHaveAttribute("href", "/auth");
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/auth");
     fireEvent.change(screen.getByPlaceholderText("e.g. Alex"), { target: { value: "Ada" } });
     await waitFor(() => expect(localStorage.getItem(GUEST_DRAFT_KEY)).toContain("Ada"));
   });
