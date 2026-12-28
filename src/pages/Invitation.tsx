@@ -139,7 +139,7 @@ export default function Invitation() {
       if (invite.status === 'cancelled') {
         let hasAccount = !!user;
         if (!user && invite.invited_email) {
-          const { data: exists } = await supabase.rpc('account_exists_for_email', { _email: invite.invited_email });
+          const { data: exists } = await supabase.rpc('invitation_has_account', { _token: token });
           hasAccount = exists === true;
         }
         show({ kind: 'cancelled', invite, hasAccount });
@@ -152,7 +152,7 @@ export default function Invitation() {
         // account are asked to sign in, everyone else to create one.
         let hasAccount: boolean | undefined;
         if (invite.invited_email) {
-          const { data: exists, error: existsError } = await supabase.rpc('account_exists_for_email', { _email: invite.invited_email });
+          const { data: exists, error: existsError } = await supabase.rpc('invitation_has_account', { _token: token });
           if (!existsError) hasAccount = exists === true;
         }
         show({ kind: 'login-required', invite, hasAccount });

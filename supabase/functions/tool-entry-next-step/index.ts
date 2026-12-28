@@ -189,12 +189,14 @@ Deno.serve(async (req) => {
       .maybeSingle();
     const tonePrompt = buildTonePrompt(toneProfile);
 
-    const readyHint = READY_HINTS[entry.tool_type] ??
+    // The exercise name is saved by the person, so only a plain name may reach the instructions.
+    const exerciseName = /^[a-z0-9_-]{1,60}$/i.test(String(entry.tool_type ?? "")) ? String(entry.tool_type) : "exercise";
+    const readyHint = (Object.hasOwn(READY_HINTS, exerciseName) ? READY_HINTS[exerciseName] : undefined) ??
       'one short, practical thing they can use or keep, built from what they wrote. label: "Something to keep"';
     const system = `${THERA_CORE}
 
 Right now you are responding after an exercise they just finished, so they get something useful back from what they wrote.
-The user just saved an entry in the "${entry.tool_type}" exercise. Respond with ONLY JSON:
+The user just saved an entry in the "${exerciseName}" exercise. Respond with ONLY JSON:
 {"stands_out": string, "worth_knowing": string, "ready": {"label": string, "text": string}, "this_week": string, "next_step": {"label": string, "route": string}}
 Rules:
 - stands_out: 1-2 short sentences on what their writing shows, using their own words where possible. Specific, not generic. Never diagnose.

@@ -9496,6 +9496,7 @@ export type Database = {
         Args: { p_key: string; p_window_start: string }
         Returns: number
       }
+      invitation_has_account: { Args: { _token: string }; Returns: boolean }
       is_active_circle_member: {
         Args: { _circle_id: string; _user_id: string }
         Returns: boolean
@@ -9513,6 +9514,7 @@ export type Database = {
         Args: { p_therapist_client_id: string }
         Returns: boolean
       }
+      is_founder: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_org_admin: {
         Args: { check_org_id: string; check_user_id: string }
         Returns: boolean
