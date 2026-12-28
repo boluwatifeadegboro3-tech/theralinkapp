@@ -15,7 +15,7 @@ export const SAVED_NAV_EVENT = 'theralink:navigate';
  * primitives it depends on into the main entry chunk instead of staying
  * behind the normal lazy-loaded screens.
  */
-export function notifySaved(title?: string, route = '/saved') {
+export function notifySaved(title?: string, route = '/history?tab=saved') {
   markToolWorkSaved();
   const t = i18n.t.bind(i18n);
   const openLabel = t('tools:savedNotice.open', 'Open');

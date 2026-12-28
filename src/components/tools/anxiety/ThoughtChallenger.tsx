@@ -23,6 +23,7 @@ import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { dateLanguage } from '@/lib/dateFormat';
 import { useSay } from '@/i18n/plain';
+import { StuckIdeas } from '@/components/tools/StuckIdeas';
 
 interface ThoughtChallenge {
   id: string;
@@ -255,6 +256,13 @@ export function ThoughtChallenger() {
               value={balancedThought}
               onChange={(e) => setBalancedThought(e.target.value)}
               className="min-h-[100px]"
+            />
+            <StuckIdeas
+              answer={balancedThought}
+              question="What is a more balanced way to see it?"
+              about={`${situation} ${automaticThought}`}
+              example={say("e.g., Even if I stumble, most people will be supportive. I've prepared well and know my material...").replace(/^e\.g\.,?\s*/i, '').replace(/\.{3}$/, '.')}
+              onUse={setBalancedThought}
             />
             <div className="space-y-2">
               <div className="flex justify-between text-sm">

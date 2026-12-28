@@ -1,7 +1,7 @@
-import { SavedExercisesList } from '@/components/history/SavedExercisesList';
+import { SavedWork } from '@/components/history/SavedWork';
 import { DailyPracticeHistory } from '@/components/history/DailyPracticeHistory';
-import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useAuth } from '@/lib/auth';
@@ -61,6 +61,7 @@ function categoryFor(r: Row): Exclude<Filter, 'saved' | 'guides' | 'all'> {
   return 'checkins';
 }
 
+const EMPTY_ACTION = 'mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-7 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 const INITIAL_PAGE = 10;
 const PAGE_SIZE = 20;
 const DB_FETCH_BATCH = 500;
@@ -161,6 +162,18 @@ export default function History() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter]);
 
+  // The chosen section stays in view in the sliding row, including when a
+  // link opens History straight on a later one (Saved, Reflections).
+  const tabRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = tabRow.current;
+    const chosen = row?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!row || !chosen) return;
+    const r = row.getBoundingClientRect();
+    const c = chosen.getBoundingClientRect();
+    if (c.left < r.left || c.right > r.right) row.scrollLeft += c.left - r.left - (r.width - c.width) / 2;
+  }, [filter, authLoading]);
+
   useEffect(() => {
     if (!user) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside loadFirstPage run after its awaited Supabase call resolves, not synchronously in this effect
@@ -241,7 +254,7 @@ export default function History() {
             />
           </div>
 
-          <div className="-mx-5 mb-7 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div ref={tabRow} className="-mx-5 mb-8 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div
               role="tablist"
               aria-label={t('historyPage.filterAria')}
@@ -267,7 +280,7 @@ export default function History() {
             </div>
           </div>
 
-          {filter === 'saved' && <SavedExercisesList />}
+          {filter === 'saved' && <SavedWork />}
           {filter === 'guides' && <GuideReflectionsSection />}
           {filter === 'toolkit' && <DailyPracticeHistory />}
 
@@ -290,9 +303,19 @@ export default function History() {
               </button>
             </div>
           ) : filtered.length === 0 ? (
-            <p className="font-display italic text-lg text-ink-soft text-center py-12 px-4 leading-relaxed">
-              {t('historyPage.emptyState')}
-            </p>
+            <div className="px-4 py-12 text-center">
+              <p className="font-display italic text-lg text-ink-soft leading-relaxed">
+                {t('historyPage.emptyState')}
+              </p>
+              {/* Never a dead end: one way to make the first entry of this kind. */}
+              {filter === 'journal' ? (
+                <Link to="/journal/new" className={EMPTY_ACTION}>{t('dashboardPage.letItOut.write', 'Write it out')}</Link>
+              ) : filter === 'moments' ? (
+                <Link to="/moments" className={EMPTY_ACTION}>{t('dashboardPage.rightNow', 'Moments')}</Link>
+              ) : filter === 'toolkit' ? null : (
+                <Link to="/check-in" className={EMPTY_ACTION}>{t('dashboardPage.checkInPrompt.cta', 'Check in')}</Link>
+              )}
+            </div>
           ) : (
             <>
               {grouped.map((group, gi) => (

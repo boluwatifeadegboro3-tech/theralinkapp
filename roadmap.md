@@ -1,5 +1,13 @@
 # Roadmap
 
+## Current request (Dec 28): Saved work in History, calmer screens, no dead ends
+- [x] Saved work removed from Home; the full list (Continue, Mark finished, Remove) is under History, Saved; the old Saved page opens there
+- [x] History: the chosen section stays in view on phones; an empty History offers one next step
+- [x] "Since you said you don't know" suggestions added to Thought Challenger, Worry time and Change readiness
+- [x] Library reads checked: each already ends with "Try this now"
+- [ ] "I don't know" suggestions for Boundary builder, Inner critic and Communication templates: each needs its own written example before it can suggest anything fitting
+- [ ] Spacing pass on screens beyond Home, History, Toolkit and Library (not opened this time)
+
 ## Live updates (Dec 23)
 - [x] Apply the three pending daily-practice, directory and messaging migrations from main unchanged
 - [x] Deploy support-chat and spiral-chat from main

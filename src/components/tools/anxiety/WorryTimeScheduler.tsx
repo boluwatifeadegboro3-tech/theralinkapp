@@ -19,6 +19,7 @@ import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { useSay } from '@/i18n/plain';
+import { StuckIdeas } from '@/components/tools/StuckIdeas';
 
 type WorryEntry = {
   id: string;
@@ -361,6 +362,7 @@ export function WorryTimeScheduler() {
                   placeholder={t('worryTimeScheduler.processPlaceholder')}
                   rows={3}
                 />
+                <StuckIdeas answer={resolution} question="What can you do about it?" about={processingWorry?.worry ?? ''} onUse={setResolution} />
               </div>
               {processingWorry && resolution.trim() && (
                 <div className="flex justify-center">

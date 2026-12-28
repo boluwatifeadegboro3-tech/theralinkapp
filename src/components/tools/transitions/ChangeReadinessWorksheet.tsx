@@ -15,6 +15,7 @@ import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { useSay } from '@/i18n/plain';
+import { StuckIdeas } from '@/components/tools/StuckIdeas';
 
 type Stage =
   | 'pre-contemplation'
@@ -287,6 +288,12 @@ export function ChangeReadinessWorksheet() {
                   }}
                   rows={2}
                   className="resize-none text-sm"
+                />
+                <StuckIdeas
+                  answer={responses[i] || ''}
+                  question={stage ? STAGES[stage].prompts[i] ?? '' : ''}
+                  about={`${transition} ${stage ? STAGES[stage].prompts[i] ?? '' : ''}`}
+                  onUse={(text) => { const updated = [...responses]; updated[i] = text; setResponses(updated); }}
                 />
               </div>
             ))}
