@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { LoadFailed } from '@/components/common/LoadFailed';
@@ -18,12 +19,13 @@ import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { chosenThings, dayFrom, followUpAt, liftedGroups, localDay, nextText, noPicks, pageAnswered, readEntry, type Picks } from '@/lib/realExercise';
 import { saveToolEntry, updateToolEntry } from '@/lib/toolEntry';
 import { markToolWorkSaved } from '@/lib/toolWorkSaved';
+import { legacyExerciseRows } from '@/lib/legacyExercise';
 import { useToolFrame } from '../toolFrame';
 import { AskField } from './AskFields';
 import { IntroPage } from './IntroPage';
 import { Lines, StepScreen } from './Parts';
 
-type Screen = { at: 'loading' | 'failed' | 'intro' | 'plan' | 'found' } | { at: 'ask' | 'after'; page: number };
+type Screen = { at: 'loading' | 'failed' | 'intro' | 'plan' | 'found' } | { at: 'legacy'; data: object } | { at: 'ask' | 'after'; page: number };
 
 /** An exercise people take into real life and come back to; see src/config/realExercises. */
 export function RealExerciseView({ id, title }: { id: string; title: string }) {
@@ -46,10 +48,11 @@ function LeaveQuickly() {
 
 function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
   const say = useSay();
+  const { t } = useTranslation('tools');
   const { read } = useReading();
   const { user } = useAuth();
   const [params] = useSearchParams();
-  const [entryId] = useState(() => params.get('entryId'));
+  const entryId = params.get('entryId');
   const keep = !keepsNothing(ex.id);
   const [screen, setScreen] = useState<Screen>({ at: keep ? 'loading' : 'intro' });
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -67,14 +70,20 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
   useEffect(() => {
     if (!userId || !keep) return;
     let gone = false;
-    const rows = supabase.from('user_tool_entries').select('id, entry_data, completed_at, follow_up_at').eq('user_id', userId).eq('tool_type', ex.toolType).is('dismissed_at', null);
+    const types = ex.toolType === 'self_soothing' ? ['self_soothing', 'self_soothing_kit'] : [ex.toolType];
+    const rows = supabase.from('user_tool_entries').select('id, entry_data, completed_at, follow_up_at').eq('user_id', userId).in('tool_type', types).is('dismissed_at', null);
     const ask = entryId ? rows.eq('id', entryId) : rows.is('completed_at', null).order('created_at', { ascending: false });
     void ask.limit(1).then(({ data, error }) => {
       if (gone) return;
       if (error) { setScreen({ at: 'failed' }); return; }
       const row = data?.[0];
       const entry = readEntry(row?.entry_data);
-      if (!row || !entry) { setScreen({ at: 'intro' }); return; }
+      if (!row) { setScreen({ at: entryId ? 'failed' : 'intro' }); return; }
+      if (!entry) {
+        const old = legacyExerciseRows(row.entry_data, ex.toolType, (key) => t(key), title);
+        setScreen(old.length ? { at: 'legacy', data: row.entry_data as object } : { at: 'failed' });
+        return;
+      }
       setAnswers(entry.answers);
       setState(entry.state);
       const ask = row.follow_up_at ? new Date(row.follow_up_at) : null;
@@ -150,6 +159,16 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
 
   if (screen.at === 'loading') return <div className="flex justify-center py-24" role="status" aria-label={say('Loading')}><BrandLoader size="lg" className="text-primary" /></div>;
   if (screen.at === 'failed') return <LoadFailed onRetry={() => { setScreen({ at: 'loading' }); setAttempt((n) => n + 1); }} />;
+
+  if (screen.at === 'legacy') return (
+    <StepScreen onBack={frame.leave} title={title}>
+      <Lines rows={legacyExerciseRows(screen.data, ex.toolType, (key) => t(key), title)} />
+      <PlanActions>
+        <button type="button" onClick={frame.leave} className={mainButton}>{say('Done')}</button>
+        <button type="button" onClick={startAgain} className={quietButton}>{say('Begin')}</button>
+      </PlanActions>
+    </StepScreen>
+  );
 
   if (screen.at === 'intro') {
     const example = steps.filter((s) => s.eg).map((s) => ({ label: s.ask, text: s.eg! }));

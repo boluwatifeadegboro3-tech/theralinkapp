@@ -8,17 +8,18 @@ vi.mock('@/lib/auth', async (orig) => ({ ...(await orig<object>()), useAuth: () 
 vi.mock('@/lib/notifySaveFailed', () => ({ notifySaveFailed: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => {
   const query = (table: string) => {
-    let type = ''; let change: Record<string, unknown> | null = null;
+    let types: string[] = []; let change: Record<string, unknown> | null = null;
     const q: Record<string, unknown> = {};
     for (const m of ['select', 'is', 'order', 'limit', 'lte', 'gte', 'in', 'maybeSingle', 'single']) q[m] = () => q;
-    q.eq = (c: string, v: string) => { if (c === 'tool_type') type = v; return q; };
+    q.eq = (c: string, v: string) => { if (c === 'tool_type') types = [v]; return q; };
+    q.in = (c: string, v: string[]) => { if (c === 'tool_type') types = v; return q; };
     q.insert = (row: Record<string, unknown>) => { change = row; return q; };
     q.update = (row: Record<string, unknown>) => { change = row; return q; };
     q.then = (ok: (r: unknown) => unknown) => {
       if (table !== 'user_tool_entries') return Promise.resolve({ data: [], error: null }).then(ok);
       if (h.fail) return Promise.resolve({ data: null, error: { message: 'offline' } }).then(ok);
       if (change) { h.saved.push(change); return Promise.resolve({ data: [{ id: 'e1' }], error: null }).then(ok); }
-      return Promise.resolve({ data: h.rows.filter((r) => !type || r.tool_type === type), error: null }).then(ok);
+      return Promise.resolve({ data: h.rows.filter((r) => !types.length || types.includes(String(r.tool_type))), error: null }).then(ok);
     };
     return q;
   };
@@ -36,6 +37,26 @@ const button = (name: string | RegExp) => screen.findByRole('button', { name });
 beforeEach(() => { h.rows = []; h.fail = false; h.saved = []; vi.mocked(notifySaveFailed).mockClear(); });
 
 describe('exercises people take into real life', () => {
+  it.each([
+    ['relapse-prevention', 'relapse_prevention', { triggers: ['A difficult weekend'], earlyWarningSignals: ['Missing lunch'], copingStrategies: ['Call Jo'], supportContacts: ['My sister'], commitments: 'Reach out early' }],
+    ['session-prep', 'session_prep', { week_events: 'A difficult weekend', how_felt: 'Worried', bring_to_session: 'Work', questions_for_therapist: 'Where can I start?' }],
+    ['trigger-tracker', 'trigger_tracker', { situation: 'A difficult weekend', emotion: 'Sad', intensity: 7, response: 'Called Jo' }],
+    ['weekly-reflection', 'weekly_reflection', { went_well: 'A difficult weekend', challenged: 'Work', do_over: 'Ask for help' }],
+    ['self-soothing', 'self_soothing_kit', { sight: ['A difficult weekend'], touch: ['A soft blanket'] }],
+    ['safe-place', 'safe_place', { name: 'A difficult weekend', senses: { see: 'The sea', hear: 'Waves' } }],
+  ])('opens earlier %s words without overwriting them', async (id, type, data) => {
+    h.rows = [{ id: 'old', tool_type: type, completed_at: new Date().toISOString(), entry_data: data }];
+    const { container } = render(<RealExerciseView id={id as string} title="Saved exercise" />);
+    await screen.findByText('A difficult weekend');
+    const words = Object.values(data as object).flatMap((v) => typeof v === 'object' && !Array.isArray(v) ? Object.values(v) : v);
+    words.forEach((word) => expect(screen.getByText(String(word))).toBeInTheDocument());
+    expect(h.saved).toEqual([]);
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(await button('Begin'));
+    expect(h.saved).toEqual([]);
+    expect(h.rows[0].entry_data).toEqual(data);
+  });
+
   it('goes from why, to a question, to a saved plan with a time to ask, without violations', async () => {
     const { container } = render(<RealExerciseView id="mood-morning-start" title="Morning start" />);
     const begin = await button('Begin');
