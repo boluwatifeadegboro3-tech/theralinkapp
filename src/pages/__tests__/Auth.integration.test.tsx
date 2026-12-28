@@ -254,7 +254,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.click(forgotLink);
       
       await waitFor(() => {
-        expect(screen.getByText("Reset Password")).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Forgot your password?" })).toBeInTheDocument();
       });
     });
 
@@ -265,13 +265,13 @@ describe("Auth Integration Tests", () => {
       fireEvent.click(forgotLink);
       
       await waitFor(() => {
-        expect(screen.getByText("Reset Password")).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Forgot your password?" })).toBeInTheDocument();
       });
       
       const emailInput = screen.getByLabelText(/email/i);
       fireEvent.change(emailInput, { target: { value: "not-an-email" } });
       
-      const submitButton = screen.getByRole("button", { name: /reset|send/i });
+      const submitButton = screen.getByRole("button", { name: "Email me the link" });
       fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {
@@ -288,13 +288,13 @@ describe("Auth Integration Tests", () => {
       fireEvent.click(forgotLink);
       
       await waitFor(() => {
-        expect(screen.getByText("Reset Password")).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Forgot your password?" })).toBeInTheDocument();
       });
       
       const emailInput = screen.getByLabelText(/email/i);
       fireEvent.change(emailInput, { target: { value: "reset@example.com" } });
       
-      const submitButton = screen.getByRole("button", { name: /reset|send/i });
+      const submitButton = screen.getByRole("button", { name: "Email me the link" });
       fireEvent.submit(submitButton.closest("form")!);
       
       await waitFor(() => {

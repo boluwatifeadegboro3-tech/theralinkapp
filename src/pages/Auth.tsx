@@ -86,7 +86,7 @@ export default function Auth() {
   ];
   const [searchParams] = useSearchParams();
   const [mode, setMode] = useState<AuthMode>(
-    searchParams.get('mode') === 'signup' ? 'signup' : 'login'
+    searchParams.get('mode') === 'signup' ? 'signup' : searchParams.get('mode') === 'reset' ? 'reset' : 'login'
   );
   // Resume-signup links (from the abandoned-signup reminder email) carry the
   // email the person already entered, so they only need to set a password.
@@ -409,7 +409,10 @@ export default function Auth() {
           redirectTo: withEmailLanguage(`${window.location.origin}/reset-password`, i18n.language),
         });
         if (error) {
-          toast({ title: t('errors.generic'), description: error.message, variant: 'destructive' });
+          const failure = classifySignInFailure(error);
+          setFormError(failure === 'rate-limit' ? t('errors.rateLimited.description')
+            : failure === 'network' ? say('Please check your connection and try again.')
+            : t('errors.generic'));
         } else {
           setResetSent(true);
           toast({ title: t('reset.success.title'), description: t('reset.success.message') });
@@ -844,6 +847,7 @@ export default function Auth() {
             if (mfaFactorId) { setMfaFactorId(null); setMfaCode(''); return; }
             if (linkSentTo) { setLinkSentTo(null); setFormError(null); return; }
             if (mode === 'login' || mode === 'signup') { setFormError(null); setCredentialsFailed(false); setShowEmail(false); return; }
+            if (mode === 'reset') { handleModeChange('login'); setShowEmail(true); return; }
             navigate('/');
           }}
         >
@@ -903,14 +907,14 @@ export default function Auth() {
           <div className="mb-6 text-center lg:text-left">
             <h2 className="font-display text-3xl min-[360px]:text-[34px] md:text-4xl text-foreground tracking-tight leading-tight">
               {mode === 'update-password' ? t('updatePassword.title')
-                : mode === 'reset' ? t('reset.title')
+                : mode === 'reset' ? <Trans t={t} i18nKey="reset.title" components={{ em: <em className="text-gold-ink not-italic font-light" /> }} />
                 : mode === 'signup' ? <Trans t={t} i18nKey="authPage.createYourAccount" components={{ em: <em className="text-gold-ink not-italic italic font-light" /> }} />
                 : <Trans t={t} i18nKey="authPage.welcomeBack" components={{ em: <em className="text-gold-ink not-italic italic font-light" /> }} />}
             </h2>
             {mode !== 'login' && (
-              <p className="text-muted-foreground mt-1 text-sm">
+              <p className={cn('text-muted-foreground', mode === 'reset' ? 'mt-3 text-[17px] leading-relaxed' : 'mt-1 text-sm')}>
                 {mode === 'update-password' ? t('updatePassword.subtitle')
-                  : mode === 'reset' ? t('reset.subtitle')
+                  : mode === 'reset' ? t('reset.intro')
                   : t('authPage.startJourneyToday')}
               </p>
             )}
@@ -1097,17 +1101,8 @@ export default function Auth() {
 
           {mode !== 'update-password' && (
             <div className="mt-4 text-center space-y-3">
-              {mode === 'reset' ? (
-                <button
-                  type="button"
-                  onClick={() => handleModeChange('login')}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <ArrowLeft className="h-4 w-4 inline mr-1" />
-                  {t('reset.backToLogin')}
-                </button>
-              ) : (
-                !wrongPassword && <>
+              {mode !== 'reset' && !wrongPassword && (
+                <>
                   <button
                     type="button"
                     onClick={() => handleModeChange(mode === 'signup' ? 'login' : 'signup')}
@@ -1132,7 +1127,7 @@ export default function Auth() {
                 </>
               )}
               {/* Someone in crisis may be locked out: help never needs an account. */}
-              <p className={cn('text-[15px] text-muted-foreground', wrongPassword ? 'mt-8' : '-mt-2')}>
+              <p className={cn('text-[15px] text-muted-foreground', wrongPassword || mode === 'reset' ? 'mt-8' : '-mt-2')}>
                 {t('onboarding.step1.dangerLine')}{' '}
                 <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   {t('onboarding.step1.dangerLink')}

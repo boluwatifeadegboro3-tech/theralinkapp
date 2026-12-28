@@ -219,4 +219,31 @@ describe("Auth Page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
     expect(screen.getByLabelText("Email")).toHaveValue("ada@example.com");
   });
+
+  it("forgot password keeps the email, has one way back, and says plainly what went wrong", async () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn: vi.fn(), signUp: vi.fn() });
+    mockSupabaseClient.auth.resetPasswordForEmail.mockResolvedValueOnce({ error: { name: "AuthRetryableFetchError", status: 0, message: "Failed to fetch" } });
+    const { container } = renderAuth({ initialEntries: ["/auth"] });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: "Forgot password?" }));
+    expect(screen.getByRole("heading", { name: "Forgot your password?" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Email")).toHaveValue("ada@example.com");
+    expect(screen.queryByText("Back to login")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Email me the link" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Please check your connection and try again.");
+    expect(await axe(container)).toHaveNoViolations();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByLabelText("Password")).toBeInTheDocument();
+    expect(screen.getByLabelText("Email")).toHaveValue("ada@example.com");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("Back from a direct forgot-password link opens the sign-in form", () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn: vi.fn(), signUp: vi.fn() });
+    render(<Auth />, { initialEntries: ["/auth?mode=reset"] });
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByLabelText("Password")).toBeInTheDocument();
+  });
 });
