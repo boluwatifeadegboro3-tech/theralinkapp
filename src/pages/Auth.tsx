@@ -18,6 +18,7 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useAnalytics } from '@/hooks/useAnalytics';
+import { CheckInbox } from '@/components/auth/CheckInbox';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
@@ -568,6 +569,7 @@ export default function Auth() {
     setErrors({});
     setFormError(null);
     setCredentialsFailed(false);
+    setLinkSentTo(null);
     setResetSent(false);
     setPasswordUpdated(false);
   };
@@ -840,6 +842,7 @@ export default function Auth() {
           className="rounded-full bg-background/80 text-foreground backdrop-blur-sm hover:bg-background"
           onClick={() => {
             if (mfaFactorId) { setMfaFactorId(null); setMfaCode(''); return; }
+            if (linkSentTo) { setLinkSentTo(null); setFormError(null); return; }
             if (mode === 'login' || mode === 'signup') { setFormError(null); setCredentialsFailed(false); setShowEmail(false); return; }
             navigate('/');
           }}
@@ -886,6 +889,16 @@ export default function Auth() {
 
       {/* Form panel */}
       <div className="relative z-10 -mt-8 flex flex-1 flex-col items-center rounded-t-[28px] bg-background px-6 pb-10 pt-8 lg:mt-0 lg:justify-center lg:rounded-none lg:p-12">
+        {linkSentTo && mode === 'login' && !mfaFactorId ? (
+          <CheckInbox
+            message={withParts(
+              t('authPage.signInLinkSent', { email: `<strong>${linkSentTo}</strong>`, interpolation: { escapeValue: false }, defaultValue: 'If {{email}} has a Theralink account, a sign-in link is on its way. Open it on this device.' }),
+              { strong: (words) => <strong className="break-words font-semibold text-foreground"><bdi>{words}</bdi></strong> },
+            )}
+            problem={formError}
+            onSendAgain={sendSignInLink}
+          />
+        ) : (
         <div className="w-full max-w-md">
           <div className="mb-6 text-center lg:text-left">
             <h2 className="font-display text-3xl min-[360px]:text-[34px] md:text-4xl text-foreground tracking-tight leading-tight">
@@ -1070,22 +1083,15 @@ export default function Auth() {
                 : t('login.submit')}
             </Button>
             {mode === 'login' && !mfaFactorId && (
-              linkSentTo ? (
-                <p role="status" className="flex items-start gap-2 rounded-xl bg-sage-pale px-3 py-2.5 text-sm text-foreground">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
-                  {t('authPage.signInLinkSent', { email: linkSentTo, defaultValue: 'If {{email}} has a Theralink account, a sign-in link is on its way. Open it on this device.' })}
-                </p>
-              ) : (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => void sendSignInLink()}
-                  disabled={sendingLink}
-                  className="-mt-1 h-auto min-h-[54px] w-full py-2.5 whitespace-normal rounded-full border-border bg-card text-base font-semibold text-foreground"
-                >
-                  {t('authPage.emailSignInLink', { defaultValue: 'Email me a sign-in link' })}
-                </Button>
-              )
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => void sendSignInLink()}
+                disabled={sendingLink}
+                className="-mt-1 h-auto min-h-[54px] w-full py-2.5 whitespace-normal rounded-full border-border bg-card text-base font-semibold text-foreground"
+              >
+                {t('authPage.emailSignInLink', { defaultValue: 'Email me a sign-in link' })}
+              </Button>
             )}
           </form>
 
@@ -1135,6 +1141,7 @@ export default function Auth() {
             </div>
           )}
         </div>
+        )}
       </div>
     </div>
   );
