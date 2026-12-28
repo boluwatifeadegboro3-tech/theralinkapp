@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor, act } from '@testing-library/react';
+import { render, screen, waitFor, act, fireEvent } from '@testing-library/react';
 
 const invoke = vi.fn();
 const auth = { user: { id: 'u1' }, session: { access_token: 't' }, userRole: 'client', profile: null };
@@ -16,11 +16,11 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 import { SubscriptionProvider, useSubscriptionContext, tooManyRequestsWaitMs } from '@/lib/subscription-context';
 
-let ctx: ReturnType<typeof useSubscriptionContext>;
 function Probe() {
-  ctx = useSubscriptionContext();
-  return <p>{ctx.loading ? 'loading' : ctx.tier}</p>;
+  const { loading, tier, checkSubscription } = useSubscriptionContext();
+  return <><p>{loading ? 'loading' : tier}</p><button type="button" onClick={() => void checkSubscription()}>Check again</button></>;
 }
+const checkAgain = () => act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Check again' })); });
 
 const paid = { data: { subscribed: true, tier: 'premium', subscription_end: null, product_id: 'p' }, error: null };
 const tooMany = () => ({
@@ -52,11 +52,11 @@ describe('subscription check stays inside the server limit', () => {
     await waitFor(() => expect(screen.getByText('premium')).toBeInTheDocument());
 
     invoke.mockResolvedValueOnce(tooMany());
-    await act(async () => { await ctx.checkSubscription(); });
-    expect(invoke).toHaveBeenCalledTimes(2);
+    await checkAgain();
+    await waitFor(() => expect(invoke).toHaveBeenCalledTimes(2));
     expect(screen.getByText('premium')).toBeInTheDocument();
 
-    await act(async () => { await ctx.checkSubscription(); });
+    await checkAgain();
     expect(invoke).toHaveBeenCalledTimes(2);
   });
 });
