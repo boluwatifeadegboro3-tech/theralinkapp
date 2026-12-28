@@ -1,9 +1,9 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { z } from 'zod';
-import { Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Lock, ArrowRight, Eye, EyeOff, CheckCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,6 +13,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { AuthPhotoFrame } from '@/components/auth/AuthPhotoFrame';
 import { useSay } from '@/i18n/plain';
 
 const FORM_ERRORS = {
@@ -165,39 +166,26 @@ export default function ResetPassword() {
   // ── Invalid / expired ────────────────────────────────────────────────────
   if (status === 'invalid') {
     return (
-      <div className="min-h-screen flex flex-col bg-background">
-        <div className="flex-1 flex items-center justify-center p-4">
-          <div className="w-full max-w-md">
-            <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-              <TheralinkLogo size="lg" />
-              <span className="font-display font-light text-2xl tracking-tight text-foreground">
-                Thera<span className="text-primary">link</span>
-              </span>
+      <AuthPhotoFrame onBack={() => navigate('/auth', { replace: true })}>
+        <div className="w-full max-w-md pt-2 text-center lg:pt-0 [@media(min-height:740px)]:max-lg:pt-20">
+          <h1 className="font-display text-3xl leading-tight tracking-tight text-foreground min-[360px]:text-[34px] md:text-4xl">
+            <Trans t={t} i18nKey="resetLink.invalidTitle" components={{ em: <em className="font-light not-italic text-gold-ink" /> }} />
+          </h1>
+          <p className="mx-auto mt-4 max-w-[19rem] text-balance text-[17px] leading-relaxed text-muted-foreground">{t('resetLink.invalidDescription')}</p>
+          <Button
+            className="mt-8 h-auto min-h-[54px] w-full whitespace-normal rounded-full bg-forest py-2.5 text-base font-semibold text-forest-foreground hover:bg-forest/90"
+            onClick={() => navigate('/auth?mode=reset', { replace: true })}
+          >
+            {t('resetLink.requestNewLink')}
+          </Button>
+          <p className="mt-14 text-[15px] text-muted-foreground [@media(min-height:740px)]:max-lg:mt-32">
+            {t('onboarding.step1.dangerLine')}{' '}
+            <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {t('onboarding.step1.dangerLink')}
             </Link>
-            <Card className="border-border shadow-medium animate-scale-in">
-              <CardHeader className="text-center">
-                <div className="w-16 h-16 rounded-full bg-warning/10 flex items-center justify-center mx-auto mb-4">
-                  <AlertTriangle className="h-8 w-8 text-warning" />
-                </div>
-                <CardTitle className="font-display font-light text-2xl">{t('resetLink.invalidTitle')}</CardTitle>
-                <CardDescription>
-                  {t('resetLink.invalidDescription')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Button variant="hero" className="w-full" onClick={() => navigate('/auth?mode=reset', { replace: true })}>
-                  {t('resetLink.requestNewLink')}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-                <Button variant="outline" className="w-full" onClick={() => navigate('/auth', { replace: true })}>
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  {t('reset.backToLogin')}
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+          </p>
         </div>
-      </div>
+      </AuthPhotoFrame>
     );
   }
 
