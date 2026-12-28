@@ -80,7 +80,6 @@ const CONTENT: Record<string, Fields> = {
   'src/pages/FocusAreas.tsx': { consts: ['GROUP_SHORT'] },
   'src/pages/Assessment.tsx': { fields: ['title', 'name'] },
   'src/pages/Auth.tsx': { consts: ['FORM_ERRORS'] },
-  'src/pages/ResetPassword.tsx': { consts: ['FORM_ERRORS'] },
   'src/pages/Growth.tsx': { fields: ['text', 'explain'], consts: ['KIND_LABEL'] },
 };
 for (const file of readdirSync('src/components/tools/new-exercises').filter((f) => f.endsWith('.tsx'))) {
