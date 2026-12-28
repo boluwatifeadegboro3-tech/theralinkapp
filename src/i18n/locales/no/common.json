@@ -902,7 +902,7 @@
       "detailLabel": "Litt mer om «{{label}}» (valgfritt)",
       "detailPlaceholder": "Hva som skjer, og når det pleier å vise seg",
       "moreHeading": "Vil du fortelle <em>litt mer?</em>",
-      "moreBody": "Det hjelper oss å velge bedre første steg. Du kan hoppe over dette.",
+      "moreBody": "Det hjelper oss å velge bedre første steg.",
       "chosen": "Valgt: {{number}}"
     }
   },

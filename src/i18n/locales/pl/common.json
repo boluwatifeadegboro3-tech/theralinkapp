@@ -877,7 +877,7 @@
       "detailLabel": "Trochę więcej o „{{label}}” (opcjonalnie)",
       "detailPlaceholder": "Co się dzieje i kiedy zwykle się to pojawia",
       "moreHeading": "Chcesz powiedzieć <em>trochę więcej?</em>",
-      "moreBody": "To pomaga nam wybrać lepsze pierwsze kroki. Możesz to pominąć.",
+      "moreBody": "To pomaga nam wybrać lepsze pierwsze kroki.",
       "chosen": "Wybrano: {{number}}"
     }
   },

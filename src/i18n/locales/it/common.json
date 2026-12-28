@@ -875,7 +875,7 @@
       "detailLabel": "Qualcosa in più su \"{{label}}\" (opzionale)",
       "detailPlaceholder": "Cosa succede, e quando tende a presentarsi",
       "moreHeading": "Vuoi dire <em>qualcosa in più?</em>",
-      "moreBody": "Ci aiuta a scegliere primi passi migliori. Puoi saltare.",
+      "moreBody": "Ci aiuta a scegliere primi passi migliori.",
       "chosen": "Scelti: {{number}}"
     }
   },

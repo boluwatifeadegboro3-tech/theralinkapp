@@ -911,7 +911,7 @@
       "detailLabel": "Sedikit lagi tentang “{{label}}” (pilihan)",
       "detailPlaceholder": "Apa yang berlaku, dan bila ia biasanya muncul",
       "moreHeading": "Mahu berkongsi <em>sedikit lagi?</em>",
-      "moreBody": "Ini membantu kami memilih langkah pertama yang lebih baik. Anda boleh langkau.",
+      "moreBody": "Ini membantu kami memilih langkah pertama yang lebih baik.",
       "chosen": "Dipilih: {{number}}"
     }
   },

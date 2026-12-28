@@ -27,6 +27,7 @@ import stonesPhoto from '@/assets/focus-stones.webp';
 import valleyPhoto from '@/assets/home-valley.webp';
 import jettyPhoto from '@/assets/topic-overthinking.webp';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
+import { answersNeedHelp } from '@/lib/signUpSafety';
 import { LifeExperienceMore, LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import { experienceFromLink, type UserLifeExperience } from '@/lib/lifeExperiences';
@@ -342,11 +343,16 @@ export default function Onboarding() {
   // Nothing written on the optional screen: the button says Skip.
   const nothingAdded = step === 4 && sayMore && !lifeExperiences.some((v) => v.items.some((id) => focusDetails[id.replace(/^custom:/, '')]?.trim()));
 
+  const helpShown = step === 4 && answersNeedHelp(lifeExperiences, sayMore ? focusDetails : {});
   // Connecting is optional: until something is filled in, the button offers to skip, quietly.
   const skipsConnecting = step === 3 && !chosenCode && !inviteConnected && !(inviteMode === 'invite' && invTherapistEmail.trim());
   const connectNote = inviteMode === 'invite' ? t('onboarding.step3.nothingSentYet')
     : inviteMode === 'have' && isGuest ? t('onboarding.guest.codeLater')
     : t('onboarding.step3.connectLater', { place: t('common:nav.myTherapist') });
+
+  const skips = skipsConnecting || nothingAdded;
+  // Quiet while skipping, and while help is on screen so that stands out most.
+  const quietButton = skips || helpShown;
 
   // A legacy draft may hold an age range; anything but under_18 there is an adult.
   const confirmedAdult = !!demoAge && demoAge !== 'under_18';
@@ -865,8 +871,8 @@ export default function Onboarding() {
               short ones it follows the answer, so it can never cover it. */}
           <div className={cn('mt-8', step >= 4 && 'sticky bottom-0 z-10 -mx-6 bg-background/95 px-6 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none')}>
             {step < TOTAL ? (
-              <Button onClick={goNext} disabled={!canNext} className={cn(MAIN_BUTTON, skipsConnecting && 'border border-card-border bg-card text-foreground hover:bg-card hover:border-primary/40')}>
-                {skipsConnecting ? t('common:inviteCodeRedeemer.skipForNow') : nothingAdded ? t('onboarding.skip') : t('onboarding.continue')}
+              <Button onClick={goNext} disabled={!canNext} className={cn(MAIN_BUTTON, quietButton && 'border border-card-border bg-card text-foreground hover:bg-card hover:border-primary/40')}>
+                {skips ? t('common:inviteCodeRedeemer.skipForNow') : t('onboarding.continue')}
               </Button>
             ) : (
               <Button onClick={handleComplete} disabled={!canNext || submitting} className={MAIN_BUTTON}>

@@ -875,7 +875,7 @@
       "customPlaceholder": "Add your own…",
       "addButton": "Add",
       "moreHeading": "Would you like to say <em>a little more?</em>",
-      "moreBody": "It helps us choose better first steps. You can skip this.",
+      "moreBody": "It helps us choose better first steps.",
       "chosen": "Chosen: {{number}}"
     }
   },

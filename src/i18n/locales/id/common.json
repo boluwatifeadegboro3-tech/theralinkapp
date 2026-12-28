@@ -875,7 +875,7 @@
       "detailLabel": "Sedikit lebih banyak tentang “{{label}}” (opsional)",
       "detailPlaceholder": "Apa yang terjadi, dan kapan biasanya muncul",
       "moreHeading": "Ingin bercerita <em>sedikit lagi?</em>",
-      "moreBody": "Ini membantu kami memilih langkah awal yang lebih baik. Anda boleh melewatinya.",
+      "moreBody": "Ini membantu kami memilih langkah awal yang lebih baik.",
       "chosen": "Dipilih: {{number}}"
     }
   },

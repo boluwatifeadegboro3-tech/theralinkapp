@@ -875,7 +875,7 @@
       "detailLabel": "Um pouco mais sobre “{{label}}” (opcional)",
       "detailPlaceholder": "O que está acontecendo e quando costuma aparecer",
       "moreHeading": "Quer contar <em>um pouco mais?</em>",
-      "moreBody": "Isso nos ajuda a escolher primeiros passos melhores. Você pode pular.",
+      "moreBody": "Isso nos ajuda a escolher primeiros passos melhores.",
       "chosen": "Escolhidos: {{number}}"
     }
   },

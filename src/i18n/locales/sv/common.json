@@ -902,7 +902,7 @@
       "detailLabel": "Lite mer om ”{{label}}” (valfritt)",
       "detailPlaceholder": "Vad som händer, och när det brukar visa sig",
       "moreHeading": "Vill du berätta <em>lite mer?</em>",
-      "moreBody": "Det hjälper oss att välja bättre första steg. Du kan hoppa över det här.",
+      "moreBody": "Det hjälper oss att välja bättre första steg.",
       "chosen": "Valda: {{number}}"
     }
   },

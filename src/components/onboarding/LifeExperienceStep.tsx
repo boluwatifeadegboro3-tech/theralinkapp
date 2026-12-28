@@ -13,7 +13,7 @@ import {
   type UserLifeExperience,
 } from '@/lib/lifeExperiences';
 import { SelfHarmHelpNote } from './SelfHarmHelpNote';
-import { SELF_HARM_ITEM_ID } from '@/lib/lifeExperiences';
+import { choiceNeedsHelp, soundsLikeDanger } from '@/lib/signUpSafety';
 
 const COMMON_IDS = new Set(COMMON_EXPERIENCES.map((c) => c.id));
 
@@ -57,6 +57,10 @@ export function LifeExperienceStep({ value, onChange }: Props) {
       })),
     );
   };
+
+  // Help sits beside the words that call for it; at the end when that heading is closed.
+  const helpInOpenGroup = showAll && value.some((v) => v.group === openGroup && v.items.some(choiceNeedsHelp));
+  const helpAtEnd = !helpInOpenGroup && value.some((v) => v.items.some(choiceNeedsHelp));
 
   return (
     <div className="space-y-5">
@@ -106,7 +110,7 @@ export function LifeExperienceStep({ value, onChange }: Props) {
         </div>
         )}
       </div>
-      {value.some((v) => v.items.includes(SELF_HARM_ITEM_ID)) && <SelfHarmHelpNote />}
+      <div role="status">{helpAtEnd && <SelfHarmHelpNote />}</div>
     </div>
   );
 }
@@ -197,6 +201,9 @@ function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen }: G
               <Plus className="h-4 w-4" aria-hidden="true" /> {t('onboarding.lifeExperience.addButton')}
             </button>
           </div>
+          <div role="status">
+            {(soundsLikeDanger(custom) || Array.from(items).some(choiceNeedsHelp)) && <div className="mt-4"><SelfHarmHelpNote /></div>}
+          </div>
         </div>
       )}
     </div>
@@ -210,29 +217,55 @@ const noteKey = (id: string) => id.replace(/^custom:/, '');
 export function LifeExperienceMore({ value, details, onDetailsChange }: { value: UserLifeExperience[]; details: Record<string, string>; onDetailsChange: (next: Record<string, string>) => void }) {
   const { t } = useTranslation('common');
   const chosen = value.flatMap((v) => v.items.map((id) => ({ id, label: id.startsWith('custom:') ? noteKey(id) : getItemLabel(t, v.group, id) })));
+  const wrote = (id: string) => details[noteKey(id)]?.trim() ?? '';
+  // One box at a time; the others wait as a line each, with what was written.
+  const [openId, setOpenId] = useState<string | null>(chosen[0]?.id ?? null);
+  const boxRef = useRef<HTMLTextAreaElement>(null);
+  const openedByTap = useRef(false);
+  useEffect(() => { if (openedByTap.current) boxRef.current?.focus(); }, [openId]);
+  const helpFor = chosen.find(({ id }) => soundsLikeDanger(wrote(id)))?.id ?? chosen.find(({ id }) => choiceNeedsHelp(id))?.id;
   return (
-    <div className="space-y-7">
+    <div className="space-y-6">
       <div>
-        <h2 className="font-display text-[34px] leading-[1.1] tracking-tight text-foreground [&_em]:text-gold-ink">
+        <h2 className="font-display text-[34px] leading-[1.1] tracking-tight text-foreground [&_em]:not-italic [&_em]:text-gold-ink">
           {withEmphasis(t('onboarding.lifeExperience.moreHeading', 'Would you like to say <em>a little more?</em>'))}
         </h2>
-        <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
-          {t('onboarding.lifeExperience.moreBody', 'It helps us choose better first steps. You can skip this.')}
-        </p>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{t('onboarding.lifeExperience.moreBody')}</p>
       </div>
-      {chosen.map(({ id, label }) => (
-        <label key={id} className="block">
-          <span className="mb-2.5 block break-words text-[17px] font-semibold text-forest dark:text-foreground">{label}</span>
-          <textarea
-            value={details[noteKey(id)] ?? ''}
-            onChange={(e) => onDetailsChange({ ...details, [noteKey(id)]: e.target.value.slice(0, 300) })}
-            rows={chosen.length > 1 ? 3 : 5}
-            placeholder={t('onboarding.lifeExperience.detailPlaceholder', 'What is happening, and when it tends to show up')}
-            className="w-full rounded-[18px] border border-card-border bg-card px-4 py-3.5 text-[16px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus:border-primary/60"
-          />
-        </label>
-      ))}
-      {value.some((v) => v.items.includes(SELF_HARM_ITEM_ID)) && <SelfHarmHelpNote />}
+      <div>
+        {chosen.map(({ id, label }) => (
+          <div key={id} className={cn(openId === id ? 'pb-4 pt-1' : 'border-b border-border')}>
+            {openId === id ? (
+              <label className="block">
+                <span className="mb-2.5 block break-words text-[17px] font-semibold text-forest dark:text-foreground">{label}</span>
+                <textarea
+                  ref={boxRef}
+                  value={details[noteKey(id)] ?? ''}
+                  onChange={(e) => onDetailsChange({ ...details, [noteKey(id)]: e.target.value.slice(0, 300) })}
+                  rows={chosen.length > 1 ? 4 : 5}
+                  placeholder={t('onboarding.lifeExperience.detailPlaceholder', 'What is happening, and when it tends to show up')}
+                  className="block w-full resize-none rounded-[18px] border border-card-border bg-card px-4 py-3.5 text-[16px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus:border-primary/60"
+                />
+              </label>
+            ) : (
+              <button
+                type="button"
+                onClick={() => { openedByTap.current = true; setOpenId(id); }}
+                className="flex min-h-[60px] w-full items-center gap-3 py-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block break-words text-[16px] font-medium leading-snug text-foreground">{label}</span>
+                  {wrote(id) && <span className="mt-0.5 block truncate text-sm text-muted-foreground">{wrote(id)}</span>}
+                </span>
+                {wrote(id)
+                  ? <Check className="h-5 w-5 shrink-0 text-forest dark:text-foreground" aria-hidden="true" />
+                  : <Plus className="h-5 w-5 shrink-0 text-forest dark:text-foreground" aria-hidden="true" />}
+              </button>
+            )}
+            <div role="status">{helpFor === id && <div className={openId === id ? 'pt-3' : 'pb-4'}><SelfHarmHelpNote /></div>}</div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
