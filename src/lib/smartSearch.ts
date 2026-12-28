@@ -7,7 +7,7 @@
  * and can only choose keys that exist in this catalog, so a result can never
  * point at a screen that does not exist.
  */
-import { MOMENT_GROUPS } from '@/pages/MomentsAll';
+import { MOMENT_GROUPS } from '@/config/momentGroups';
 import { LIBRARY_LIST } from '@/config/libraryLists';
 import { TOOLKIT_TOOL_IDS, resolveToolkitToolRoute } from '@/lib/toolkitTools';
 

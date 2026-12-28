@@ -7,6 +7,7 @@ import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { SplashScreen } from '@/components/SplashScreen';
+import { useKeptGuestMoment } from '@/hooks/useKeptGuestMoment';
 import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
@@ -131,6 +132,8 @@ export default function Dashboard() {
     // dashboard right now, and must redirect every time.
     navigate(dest, { replace: true });
   }, [user, profile, userRole, authLoading, therapistStatus, therapistStatusLoading, navigate]);
+
+  useKeptGuestMoment(profile?.onboarding_completed ? user?.id : undefined);
 
   // First arrival from sign-up: show what was made from their answers. Read
   // once, before the effect below clears the flag.

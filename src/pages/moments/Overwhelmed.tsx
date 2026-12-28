@@ -1,6 +1,6 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Plus, ArrowLeft, MessageCircle } from 'lucide-react';
@@ -8,6 +8,7 @@ import { theraFromMoment } from '@/lib/momentContinuity';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
+import type { GuestAnswer } from '@/components/moments/GuestMomentEnd';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -31,6 +32,7 @@ export default function Overwhelmed() {
   });
   const navigate = useMomentNavigate();
   const { user } = useAuth();
+  const [guestEnded, setGuestEnded] = useState<GuestAnswer | null>(null);
   const [searchParams] = useSearchParams();
 
   const [step, setStep] = useMomentState<Step>('step', 'offload');
@@ -149,7 +151,8 @@ export default function Overwhelmed() {
 
   return (
     <MomentChrome
-      hero={{
+      strongCrisisLink={guestEnded === 'worse'}
+      hero={guestEnded ? undefined : {
         title: step === 'plan' ? t('overwhelmed.planHeading')
           : step === 'parked' ? t('overwhelmed.parkedHeading')
           : <>{t('overwhelmed.offloadHeadingPlain')} <em>{t('overwhelmed.offloadHeadingEmphasis')}</em>{t('overwhelmed.offloadHeadingTail')}</>,
@@ -309,10 +312,10 @@ export default function Overwhelmed() {
 
       {step === 'parked' && (
         <SoftTransition key="parked" intent="crisis" className="flex-1 flex flex-col items-center justify-center text-center">
-          <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
+          {!guestEnded && <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {t('overwhelmed.parkedBody')}
-          </p>
-          <MomentReflection momentId="overwhelmed" engaged={items.some((s) => !!s.trim())} theraRef={items.map((s) => s.trim()).filter(Boolean).join('\n')} />
+          </p>}
+          <MomentReflection momentId="overwhelmed" onGuestEnd={(answer) => { setGuestEnded(answer); window.scrollTo(0, 0); }} engaged={items.some((s) => !!s.trim())} theraRef={items.map((s) => s.trim()).filter(Boolean).join('\n')} />
         </SoftTransition>
       )}
       </AnimatePresence>

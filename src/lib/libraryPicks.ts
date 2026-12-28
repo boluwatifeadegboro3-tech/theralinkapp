@@ -6,7 +6,7 @@
  * used to pick reads (those point to human help elsewhere).
  */
 import { LIBRARY_LIST, type GuideListing } from '@/config/libraryLists';
-import { MOMENT_GROUPS } from '@/pages/MomentsAll';
+import { MOMENT_GROUPS } from '@/config/momentGroups';
 import { buildCatalog, keywordSearch } from '@/lib/smartSearch';
 import { scanForCrisisLanguage } from '@/lib/riskDetection';
 

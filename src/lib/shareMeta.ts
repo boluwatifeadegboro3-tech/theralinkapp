@@ -25,6 +25,10 @@ export const PUBLIC_SHARE_META: Record<string, ShareMeta> = {
     title: 'Get Help Now',
     description: 'Need help now? Find emergency and crisis contacts for your country, steps to stay safe in the next few minutes, and grounding techniques for right now.',
   },
+  '/try': {
+    title: 'Try It Now, No Account',
+    description: 'Feeling panicky, low, angry, lonely or unable to sleep? Tap how you feel and do a few short guided steps. Free, with no account needed.',
+  },
   '/become-therapist': {
     title: 'For Therapists',
     description: "Join Theralink's therapist network. Support clients between sessions with AI-powered session prep, assignable tools, and real-time insights. Free to apply.",

@@ -14,7 +14,7 @@ const STEP_FIELDS = ['label', 'body', 'placeholder', 'doneLabel', 'options', 'op
 const CONTENT: Record<string, Fields> = {
   'src/components/therapist/GuideBriefView.tsx': { consts: ['TAG_WORDS'] },
   'src/lib/momentVariants.ts': { fields: STEP_FIELDS, calls: { v: [0, 1] } },
-  'src/pages/MomentsAll.tsx': { fields: ['title', 'label'], calls: { m: [1] } },
+  'src/config/momentGroups.ts': { fields: ['title', 'label'], calls: { m: [1] } },
   'src/pages/QuickMomentCapture.tsx': { fields: ['title', 'prompt'] },
   'src/components/calm/CalmNowButton.tsx': { fields: ['label', 'hint'] },
   'src/components/invite/InviteMyTherapistCard.tsx': { fields: [], consts: ['STATUS_LABEL', 'errorText'] },

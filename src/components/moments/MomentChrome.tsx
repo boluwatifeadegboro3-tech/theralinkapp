@@ -19,6 +19,8 @@ interface MomentChromeProps {
   hero?: { title: ReactNode; kicker?: string; step?: number; total?: number; compact?: boolean };
   /** Hide the bottom urgent-help link when the screen already shows a safety row with the same link. */
   hideCrisisLink?: boolean;
+  /** Make the urgent-help link stand out, for someone who feels worse. */
+  strongCrisisLink?: boolean;
 }
 
 /**
@@ -26,7 +28,7 @@ interface MomentChromeProps {
  * cream page, back chevron, "RIGHT NOW" label, a calm closing card and an
  * always-visible urgent-help link.
  */
-export function MomentChrome({ children, hero, hideCrisisLink = false }: MomentChromeProps) {
+export function MomentChrome({ children, hero, hideCrisisLink = false, strongCrisisLink = false }: MomentChromeProps) {
   const { t } = useTranslation('moments');
   const { close } = useMomentClose();
   const reduce = useReducedMotion();
@@ -106,7 +108,7 @@ export function MomentChrome({ children, hero, hideCrisisLink = false }: MomentC
         {!hideCrisisLink && <div className="pt-2 text-center">
           <Link
             to="/get-help"
-            className="inline-block py-2 text-xs tracking-wide text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className={`inline-block py-2 underline-offset-4 hover:underline ${strongCrisisLink ? 'text-[16px] font-semibold text-destructive' : 'text-xs tracking-wide text-muted-foreground hover:text-foreground'}`}
           >
             {t('chrome.crisisLink')}
           </Link>

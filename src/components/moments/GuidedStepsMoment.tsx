@@ -6,6 +6,7 @@ import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
+import type { GuestAnswer } from '@/components/moments/GuestMomentEnd';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { WhatYouGetBack, type GetBackResponse } from '@/components/moments/WhatYouGetBack';
 import { BreathingVisual } from '@/components/BreathingVisual';
@@ -13,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { useAuth } from '@/lib/auth';
+import { noticeWriting } from '@/lib/crisisWatch';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { supabase } from '@/integrations/supabase/client';
 import { isValidAppRoute } from '@/lib/appRoutes';
@@ -99,7 +101,9 @@ export function GuidedStepsMoment({
   const say = useSay();
   const resumeTitle = say(englishTitle);
   const momentNavigate = useMomentNavigate();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
+  const isGuest = !user && !authLoading;
+  const [guestEnded, setGuestEnded] = useState<GuestAnswer | null>(null);
   // A fresh version of each step on every visit, chosen by what helped last time.
   const [savedVersions, setSavedVersions] = useMomentState<number[] | null>('versions', null);
   const { versions, lastHelped, isReturn } = useMomentVersions(momentId, baseSteps, savedVersions);
@@ -192,6 +196,8 @@ export function GuidedStepsMoment({
     const written = Object.fromEntries(
       Object.entries(answerSnapshot).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v),
     );
+    // Nothing is saved without an account, but crisis words still bring up human help.
+    if (!user) noticeWriting(written);
     if (user?.id && toolType && Object.keys(written).length > 0) {
       setSaving(true);
       setSaveError(false);
@@ -293,7 +299,8 @@ export function GuidedStepsMoment({
 
   return (
     <MomentChrome
-      hero={{
+      strongCrisisLink={guestEnded === 'worse'}
+      hero={guestEnded ? undefined : {
         title: withEmphasis(say(`${headingPlain} <em>${headingEmphasis}</em>`)),
         // After the first step the photo shrinks to a slim bar so the step fills the screen.
         compact: done || stage > 0,
@@ -495,7 +502,7 @@ export function GuidedStepsMoment({
                               : <>{t('newMoments.next', 'Next')}<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" /></>}
                   </Button>
                 </div>
-                {(current.kind === 'choice' || current.kind === 'write') && (
+                {!isGuest && (current.kind === 'choice' || current.kind === 'write') && (
                   <p className="mt-4 text-center text-[13px] text-muted-foreground">
                     {t('newMoments.ratherTalk', 'Rather talk it through?')}{' '}
                     <button
@@ -517,13 +524,14 @@ export function GuidedStepsMoment({
             </AnimatePresence>
           </SoftTransition>
         ) : (
-          <SoftTransition key="done" intent="crisis" className="flex flex-1 flex-col items-center justify-center pt-8 text-center">
-            {!engagedSteps.length && <p className="font-display text-[20px] italic text-forest">{t('newMoments.paused', 'You can stop here. No need to force an exercise.')}</p>}
+          <SoftTransition key="done" intent="crisis" className={`flex flex-1 flex-col items-center text-center ${guestEnded ? '' : 'justify-center pt-8'}`}>
+            {!engagedSteps.length && !isGuest && <p className="font-display text-[20px] italic text-forest">{t('newMoments.paused', 'You can stop here. No need to force an exercise.')}</p>}
             <WhatYouGetBack response={writingResponse} loading={awaitingResponse} toolType={toolType} />
             <MomentReflection
               momentId={momentId}
               theraRef={theraRef || undefined}
               engaged={engagedSteps.length > 0}
+              onGuestEnd={(answer) => { setGuestEnded(answer); window.scrollTo(0, 0); }}
               sessionDetail={{
                 did: didLabels,
                 // Each answer under the step that asked for it, in the order the steps came.
@@ -534,7 +542,7 @@ export function GuidedStepsMoment({
               pillText="hsl(var(--forest))"
               accentColor="hsl(var(--forest))"
             />
-            {didLabels.length > 0 && (
+            {didLabels.length > 0 && !isGuest && (
               <p className="mx-auto mt-5 w-full max-w-md rounded-2xl bg-forest/[0.07] px-4 py-3.5 text-left text-[14px] leading-relaxed text-foreground">
                 <span className="font-semibold">{t('newMoments.youDid', 'You did:')}</span> {didLabels.join(', ')}.
               </p>
