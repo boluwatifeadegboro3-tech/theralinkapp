@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { useSay } from '@/i18n/plain';
+import { StuckIdeas } from '@/components/tools/StuckIdeas';
 
 interface Template {
   id: string;
@@ -204,6 +205,8 @@ export function CommunicationTemplates() {
                 className="min-h-[150px] resize-none"
                 placeholder={t('communicationTemplates.customizePlaceholder')}
               />
+              <StuckIdeas answer={customizedScript} question="Customize your script" about={selectedTemplate.title}
+                example={selectedTemplate.script} onUse={setCustomizedScript} />
 
               <div className="flex gap-2">
                 <Button

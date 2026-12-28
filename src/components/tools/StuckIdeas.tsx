@@ -11,6 +11,8 @@ interface Props {
   about: string;
   /** The worked example for this exact question, already in the reader's language. */
   example?: string;
+  /** Several of the exercise's own examples, when it has more than one that fits. */
+  examples?: string[];
   onUse: (text: string) => void;
 }
 
@@ -19,11 +21,12 @@ interface Props {
  * example for that question, and first steps that fit what they are working on.
  * Tapping one puts it in the box, where it can still be changed.
  */
-export function StuckIdeas({ answer, question, about, example, onUse }: Props) {
+export function StuckIdeas({ answer, question, about, example, examples, onUse }: Props) {
   const say = useSay();
   if (!saysDontKnow(answer)) return null;
   const steps = asksWhatToDo(question) ? worryTreeIdeas(about).map((idea) => say(idea)) : [];
-  const ideas = [...(example?.trim() ? [example.trim()] : []), ...steps].slice(0, 3);
+  const own = [example, ...(examples ?? [])].map((e) => e?.trim()).filter((e): e is string => !!e);
+  const ideas = [...new Set([...own, ...steps])].slice(0, 3);
   if (!ideas.length) return null;
   return (
     <div role="status" className="mt-3 rounded-[18px] border border-card-border bg-card p-4">

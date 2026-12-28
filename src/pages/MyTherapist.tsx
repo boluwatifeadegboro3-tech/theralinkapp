@@ -678,20 +678,27 @@ export default function MyTherapist() {
         <UserCheck className="h-12 w-12 text-muted-foreground" />
         <h1 className="text-xl font-semibold">{t('myTherapist.noConnection')}</h1>
         <p className="text-muted-foreground max-w-sm">{t('myTherapist.noConnectionDesc')}</p>
+        {/* One column for everything below, so the form, the folded list and Back
+            share an edge on tablets and computers instead of the form alone
+            stretching across the screen. */}
+        <div className="flex w-full justify-center">
+        <div className="w-full max-w-lg space-y-4">
         {/* Invitations and connection requests (formerly "Your support") live here too. */}
-        <div className="w-full max-w-lg space-y-3 text-left empty:hidden">
+        <div className="space-y-3 text-left empty:hidden">
           <PendingInvitationsCard />
           <ConnectionsCard />
         </div>
-        <div className="w-full max-w-lg text-left"><InviteMyTherapistCard /></div>
+        <div className="text-left"><InviteMyTherapistCard /></div>
         {/* Requests and history (formerly the Connections page). */}
-        <details id="requests" open={typeof window !== 'undefined' && window.location.hash === '#requests'} className="group w-full max-w-lg rounded-2xl border border-border bg-card text-left">
+        <details id="requests" open={typeof window !== 'undefined' && window.location.hash === '#requests'} className="group w-full rounded-2xl border border-border bg-card text-left">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-[15px] font-semibold text-foreground">
             {t('myTherapist.requestsAndHistory', 'Requests and history')}
             <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
           <div className="border-t border-border px-4 pb-4 pt-2"><ConnectionsPanel /></div>
         </details>
+        </div>
+        </div>
         <Button onClick={() => goBack()} variant="outline">
           <ArrowLeft className="h-4 w-4 mr-2" />
           {t('actions.back')}

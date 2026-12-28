@@ -5,8 +5,10 @@
 - [x] History: the chosen section stays in view on phones; an empty History offers one next step
 - [x] "Since you said you don't know" suggestions added to Thought Challenger, Worry time and Change readiness
 - [x] Library reads checked: each already ends with "Try this now"
-- [ ] "I don't know" suggestions for Boundary builder, Inner critic and Communication templates: each needs its own written example before it can suggest anything fitting
-- [ ] Spacing pass on screens beyond Home, History, Toolkit and Library (not opened this time)
+- [x] "I don't know" suggestions in Boundary builder, Inner critic and Communication scripts, from each exercise's own examples (Boundary builder and Communication scripts tried in the running app; Inner critic tested)
+- [x] Library topic reads: each read's "A small step for today" now sits inside "Try this now", above the exercises (viewed on phone and computer sizes)
+- [x] Spacing pass on fifteen more screens at phone, tablet and computer sizes: nothing cut off; "No therapist connected" form kept to one column; My programme edges lined up
+- [ ] My therapist, Find a therapist, Focus areas and Privacy have no Menu bar on tablets and computers (only their own Back): needs the owner's yes, since it changes how those screens are framed
 
 ## Live updates (Dec 23)
 - [x] Apply the three pending daily-practice, directory and messaging migrations from main unchanged
@@ -45,7 +47,7 @@
 - [x] Situation Moments rewritten without breathing steps (breakup, argument, exam, jealousy, guilt, messaging an ex, thinking about them, three pressure Moments)
 - [x] Today's focus: steps for a situation must act on the situation
 - [x] Home leads with real-life situations
-- [ ] Library guides: 93 of 144 topic reads still end on a breathing "small step"; each needs rewriting by hand for its topic
+- [x] Library topic reads: all 144 now have their own written step for today, none of them a breathing step (checked Dec 28)
 - [ ] Remaining feeling Moments (Anger, Grief, Lonely, Low, Overwhelmed and others) not yet gone through against the standard
 
 ## Current request (Dec 14, later): invitations, landing, brief and real-life help

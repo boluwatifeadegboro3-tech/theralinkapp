@@ -31,6 +31,11 @@ describe('ideas when someone writes "I don\'t know"', () => {
     expect(screen.getByRole('button', { name: 'The man with the greyhound.' })).toBeInTheDocument();
   });
 
+  it("offers the exercise's own examples, closest first, without repeats", () => {
+    render(<StuckIdeas answer="I don't know" question="My boundary" about="boundary Work" examples={['No work emails after 7pm', 'Need notice for visits', 'No work emails after 7pm']} onUse={() => {}} />);
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['No work emails after 7pm', 'Need notice for visits']);
+  });
+
   it('stays out of the way for a real answer, or a question with nothing to suggest', () => {
     const { container, rerender } = render(<StuckIdeas answer="Call my sister" question="What will you do first?" about="family" onUse={() => {}} />);
     expect(container).toBeEmptyDOMElement();

@@ -106,6 +106,17 @@ describe("Library accessibility", () => {
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
+  it('puts a topic read\'s step for today inside "Try this now", above the exercises', async () => {
+    render(<Library />, { initialEntries: ["/library?guide=wellbeing-anxiety-fear-worry-and-uncertainty"] });
+    const step = await screen.findByRole("heading", { name: "A small step for today" });
+    const tryNow = screen.getByRole("heading", { name: "Try this now" }).closest("section") as HTMLElement;
+    expect(tryNow).toContainElement(step);
+    expect(tryNow).toHaveTextContent(/Take the worry that is loudest/);
+    // Once only: it is no longer also a part of the article above.
+    expect(screen.getAllByRole("heading", { name: "A small step for today" })).toHaveLength(1);
+    expect(screen.getAllByText(/Take the worry that is loudest/)).toHaveLength(1);
+  });
+
   it("has no axe violations on a guide's detail view, bookmarked and not", async () => {
     const { container } = render(<Library />, { initialEntries: ["/library?guide=anxiety-body"] });
     await screen.findByText("Why anxiety lives in the body");

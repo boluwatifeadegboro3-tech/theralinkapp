@@ -20,6 +20,8 @@ import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { useSay } from '@/i18n/plain';
+import { StuckIdeas } from '@/components/tools/StuckIdeas';
+import { kinderExampleOrder } from '@/lib/stuckAnswer';
 
 interface Translation {
   id: string;
@@ -225,6 +227,8 @@ export function InnerCriticTranslator() {
                   onChange={(e) => setCriticStatement(e.target.value)}
                   className="resize-none min-h-[80px]"
                 />
+                <StuckIdeas answer={criticStatement} question="Inner critic says" about="inner critic"
+                  examples={exampleTranslations.map((ex) => ex.critic)} onUse={setCriticStatement} />
               </div>
 
               {/* Translation prompt */}
@@ -254,6 +258,14 @@ export function InnerCriticTranslator() {
                   onChange={(e) => setTranslation(e.target.value)}
                   className="resize-none min-h-[80px]"
                 />
+                <StuckIdeas answer={translation} question="Compassionate translation" about={criticStatement}
+                  examples={(() => {
+                    // The kinder line for the harsh words they wrote comes first.
+                    const same = exampleTranslations.find((ex) => ex.critic.trim() === criticStatement.trim());
+                    if (same) return [same.compassionate];
+                    return kinderExampleOrder(criticStatement).map((i) => exampleTranslations[i]?.compassionate).filter(Boolean);
+                  })()}
+                  onUse={setTranslation} />
               </div>
 
               <Button

@@ -50,7 +50,7 @@ export function ProgrammeList({ tracks, started, getTrackModules, getTrackProgre
           subtitle={currentInfo ? say('Pick up where you left off.') : say('Short courses, one lesson at a time.')}
           back={{ fallback: '/dashboard', label: say('Back') }}
         />
-        <div className="mx-auto max-w-3xl px-5 pt-6">
+        <div className="mx-auto max-w-3xl px-5 pt-6 lg:px-0">
           {currentInfo ? (
             <>
               <section aria-labelledby="continue-heading">

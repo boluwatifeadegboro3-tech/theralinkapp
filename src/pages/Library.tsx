@@ -57,6 +57,9 @@ import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import LIBRARY_HERO from '@/assets/moments/too-hard-on-yourself.webp';
 import cosyPhoto from '@/assets/circle-everyday.webp';
 
+/** The heading every Wellbeing Map topic read gives its one practical step. */
+const TODAY_STEP_HEADING = 'A small step for today';
+
 /** Core programmes shown as photo cards, matched to real programme names. */
 const FEATURED_PROGRAMMES: { match: RegExp; photo: string }[] = [
   { match: /^anxiety/i, photo: anxietyPhoto },
@@ -374,6 +377,11 @@ export default function Library() {
   useEffect(() => { if (!tookOverBakedGuide()) window.scrollTo({ top: 0 }); }, [guide?.id, params]);
   // A link to one part of a read can only be followed once its text is there.
   const hasText = guideText !== null;
+  // A read's own step for today sits with "Try this now" at the end, above the
+  // exercises, so the practical part is in one place instead of mid-article.
+  const todayStep = guide && guideText && READ_NEXT_STEPS[guide.category] && guide.id !== 'wellbeing-professional-help'
+    ? guideText.sections.find((sec) => sec.heading === TODAY_STEP_HEADING) ?? null
+    : null;
   useEffect(() => {
     if (topic && hasText) document.getElementById(`topic-${topic}`)?.scrollIntoView({ block: 'start' });
   }, [guide?.id, topic, hasText, params]);
@@ -572,7 +580,7 @@ export default function Library() {
         {HUMAN_HELP_FIRST.has(guide.id) && <Link to="/get-help" className="mt-4 flex items-center justify-between rounded-full bg-destructive px-6 py-4 font-semibold text-destructive-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2">{say('Get urgent human support')} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
         {guideText ? <>
         <div className="mt-8 space-y-8">
-          {guideText.sections.map((sec, secIndex) => (
+          {guideText.sections.map((sec, secIndex) => (todayStep && sec === todayStep ? null :
             <Fragment key={sec.heading}>
             <section id={`topic-${secIndex}`}>
               <h3 className="font-display text-[22px] text-foreground mb-2">{read(sec.heading)}</h3>
@@ -646,6 +654,18 @@ export default function Library() {
             <div className="mt-10 border-t border-border pt-6">
               <section aria-labelledby="try-this-now">
                 <h2 id="try-this-now" className="mb-3 font-display text-[19px] text-foreground">{say('Try this now')}</h2>
+                {todayStep && (
+                  <div className="mb-5 rounded-3xl border border-card-border bg-card p-5">
+                    <h3 className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{read(todayStep.heading)}</h3>
+                    <div className="mt-2 space-y-3">
+                      {toLessonBlocks(todayStep.body).map((block, i) => block.kind === 'paragraph'
+                        ? <p key={i} className="font-display text-[18px] leading-8 text-foreground">{read(block.text)}</p>
+                        : block.ordered
+                          ? <ol key={i} className="list-decimal space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ol>
+                          : <ul key={i} className="list-disc space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ul>)}
+                    </div>
+                  </div>
+                )}
                 <CircleLinks items={tryItems} label={say('Try this now')} size="sm" />
               </section>
               {related.length > 0 && (

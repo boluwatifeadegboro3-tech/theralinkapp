@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { StuckIdeas } from '@/components/tools/StuckIdeas';
 
 type Boundary = {
   id: string;
@@ -57,6 +58,8 @@ export function BoundaryBuilder() {
   const [selectedArea, setSelectedArea] = useState('');
   const [boundary, setBoundary] = useState('');
   const [responseScript, setResponseScript] = useState('');
+  // The exercise's own examples, the one for the chosen area first.
+  const examplesFirst = [...EXAMPLE_BOUNDARIES].sort((a, b) => Number(b.area === selectedArea) - Number(a.area === selectedArea));
 
   // Fetch boundaries
   const { data: boundaries = [], isLoading } = useQuery({
@@ -184,6 +187,13 @@ export function BoundaryBuilder() {
                 onChange={(e) => setBoundary(e.target.value)}
                 placeholder={t('boundaryBuilder.boundaryPlaceholder')}
               />
+              <StuckIdeas answer={boundary} question="My boundary" about={`boundary ${selectedArea}`}
+                examples={examplesFirst.map((ex) => ex.boundary)}
+                onUse={(text) => {
+                  const ex = EXAMPLE_BOUNDARIES.find((e) => e.boundary === text);
+                  setBoundary(text);
+                  if (ex && !selectedArea) setSelectedArea(ex.area);
+                }} />
             </div>
 
             <div>
@@ -194,6 +204,9 @@ export function BoundaryBuilder() {
                 placeholder={t('boundaryBuilder.responsePlaceholder')}
                 rows={2}
               />
+              <StuckIdeas answer={responseScript} question="What I will say" about={`boundary ${selectedArea} ${boundary}`}
+                examples={[...EXAMPLE_BOUNDARIES].sort((a, b) => Number(b.boundary === boundary) - Number(a.boundary === boundary) || Number(b.area === selectedArea) - Number(a.area === selectedArea)).map((ex) => ex.response)}
+                onUse={setResponseScript} />
             </div>
 
             <div className="flex gap-2">
