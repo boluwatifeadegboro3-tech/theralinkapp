@@ -752,6 +752,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "مساعدة في اللحظات الصعبة، وخطوة صغيرة كل يوم، وطريقة للبقاء قريبًا من معالجك.",
+    "tryNow": "جرّبه الآن، بلا حساب",
     "forTherapists": "أنا معالج",
     "forOrganisations": "للمؤسسات",
     "orgsTitle": "للمؤسسات",

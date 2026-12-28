@@ -57,9 +57,17 @@ export default function Landing() {
   }, [searchParams]);
 
 
+  // On phones the top holds one action: Sign in while the big Start free button
+  // is on screen, then Start free once it has scrolled away.
+  const [pastFirstScreen, setPastFirstScreen] = useState(false);
+  useEffect(() => {
+    const read = () => setPastFirstScreen(window.scrollY > window.innerHeight * 0.8);
+    read();
+    window.addEventListener('scroll', read, { passive: true });
+    return () => window.removeEventListener('scroll', read);
+  }, []);
+
   // Links such as /#how-it-works arrive from other pages before this one has drawn.
-  // Chinese, Japanese and Korean letters are about twice as wide.
-  const longNavLabels = `${t('nav.signIn')}${t('nav.signUp')}`.replace(/[\u3040-\u9fff\uac00-\ud7af]/g, '00').length > 13;
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
@@ -84,8 +92,7 @@ export default function Landing() {
 
         <Link to="/" className="flex shrink-0 items-center gap-2 font-display text-[21px] md:text-[24px] tracking-tight" style={{ color: 'hsl(var(--forest))' }}>
           <TheralinkLogo size="sm" className="h-7 md:h-8" />
-          {/* Longer languages need the room on a phone, or the sign-up button is cut off. */}
-          <span className={longNavLabels ? 'sr-only sm:not-sr-only' : undefined}>Theralink</span>
+          <span>Theralink</span>
         </Link>
         <div className="hidden lg:flex items-center gap-8">
           {[
@@ -118,22 +125,25 @@ export default function Landing() {
           </Link>
         </div>
         <div className="md:hidden flex items-center gap-2">
-          <LanguageSelector className="h-9 w-9" />
-          <Link
-            to="/auth"
-            className={`inline-flex items-center justify-center h-9 px-3.5 rounded-full text-[13px] font-medium border whitespace-nowrap ${tapScaleClass}`}
-            style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)', ...tapStyle }}
-          >
-            {t('nav.signIn')}
-          </Link>
-          <Link
-            to={audience === 'therapist' ? '/auth?mode=signup' : '/onboarding'}
-            onClick={() => { try { localStorage.setItem('theralink_role_intent', audience); } catch { /* optional */ } }}
-            className={`inline-flex items-center justify-center h-9 px-4 rounded-full text-[13px] font-medium whitespace-nowrap ${tapScaleClass}`}
-            style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--forest-foreground))', ...tapStyle }}
-          >
-            {t('nav.signUp')}
-          </Link>
+          <LanguageSelector className="h-11 w-11" />
+          {pastFirstScreen ? (
+            <Link
+              to={audience === 'therapist' ? '/auth?mode=signup' : '/onboarding'}
+              onClick={() => { try { localStorage.setItem('theralink_role_intent', audience); } catch { /* optional */ } }}
+              className={`inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full px-4 text-[14px] font-semibold ${tapScaleClass}`}
+              style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--forest-foreground))', ...tapStyle }}
+            >
+              {t('clientLanding.startFree', 'Start free')}
+            </Link>
+          ) : (
+            <Link
+              to="/auth"
+              className={`inline-flex h-11 items-center justify-center whitespace-nowrap ps-2 text-[15.5px] font-semibold ${tapScaleClass}`}
+              style={{ color: 'hsl(var(--forest))', ...tapStyle }}
+            >
+              {t('nav.signIn')}
+            </Link>
+          )}
         </div>
 
       </nav>

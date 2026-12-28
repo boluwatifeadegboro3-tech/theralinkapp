@@ -625,6 +625,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "在艱難時刻得到幫助，每天一小步，並與你的治療師保持聯繫。",
+    "tryNow": "立即體驗，無需帳號",
     "forTherapists": "我是治療師",
     "forOrganisations": "面向機構",
     "orgsTitle": "面向機構",

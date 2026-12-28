@@ -666,6 +666,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "Zor bir anda yardım, her gün küçük bir adım ve terapistinize yakın kalmanın bir yolu.",
+    "tryNow": "Hesap açmadan şimdi deneyin",
     "forTherapists": "Ben bir terapistim",
     "forOrganisations": "Kurumlar için",
     "orgsTitle": "Kurumlar için",

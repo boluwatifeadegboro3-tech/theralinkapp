@@ -625,6 +625,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "Hjälp i en svår stund, ett litet steg varje dag och ett sätt att hålla kontakten med din terapeut.",
+    "tryNow": "Prova nu, utan konto",
     "forTherapists": "Jag är terapeut",
     "forOrganisations": "För organisationer",
     "orgsTitle": "För organisationer",

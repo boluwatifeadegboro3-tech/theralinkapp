@@ -665,6 +665,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "Apua vaikeaan hetkeen, yksi pieni askel joka päivä ja tapa pysyä lähellä terapeuttiasi.",
+    "tryNow": "Kokeile nyt ilman tiliä",
     "forTherapists": "Olen terapeutti",
     "forOrganisations": "Organisaatioille",
     "orgsTitle": "Organisaatioille",

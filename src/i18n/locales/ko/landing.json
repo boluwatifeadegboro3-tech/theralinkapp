@@ -666,6 +666,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "힘든 순간의 도움, 매일 작은 한 걸음, 그리고 상담사와 가까이 이어지는 방법.",
+    "tryNow": "계정 없이 지금 해보기",
     "forOrganisations": "조직용",
     "orgsTitle": "조직용",
     "therapistsTitle": "치료사를 위해",

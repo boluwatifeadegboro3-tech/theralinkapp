@@ -666,6 +666,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "Ajuda nos momentos difíceis, um pequeno passo por dia e uma forma de se manter perto do seu terapeuta.",
+    "tryNow": "Experimente agora, sem conta",
     "forTherapists": "Sou terapeuta",
     "forOrganisations": "Para organizações",
     "orgsTitle": "Para organizações",

@@ -666,6 +666,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "つらいときの助け、毎日ひとつの小さな一歩、そしてセラピストとつながり続ける方法。",
+    "tryNow": "今すぐ試す（登録不要）",
     "forTherapists": "セラピストです",
     "forOrganisations": "組織向け",
     "orgsTitle": "組織向け",

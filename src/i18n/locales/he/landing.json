@@ -665,6 +665,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "עזרה ברגע קשה, צעד קטן אחד בכל יום, ודרך להישאר קרובים למטפל שלך.",
+    "tryNow": "לנסות עכשיו, בלי חשבון",
     "forTherapists": "אני מטפל/ת",
     "forOrganisations": "לארגונים",
     "orgsTitle": "לארגונים",

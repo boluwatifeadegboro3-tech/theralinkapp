@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { Link } from 'react-router-dom';
+import { AudiencePicker } from '@/components/landing/AudiencePicker';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, LifeBuoy } from 'lucide-react';
 import heroForest from '@/assets/landing-hero-forest.webp';
@@ -57,13 +58,6 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     t('clientLanding.p2', 'You choose who sees it.'),
     t('clientLanding.p3', 'Delete it any time.'),
   ];
-  const audiences: { key: string; label: string; active?: boolean; onClick?: () => void; to?: string }[] = [
-    { key: 'client', label: t('clientLanding.forMe', 'For me'), active: true },
-    { key: 'therapist', label: t('clientLanding.forTherapists', "I'm a therapist"), onClick: () => onAudienceChange('therapist') },
-    { key: 'org', label: t('clientLanding.forOrganisations', 'For organisations'), to: '/organisations' },
-  ];
-  // One row on every phone: the three choices sit side by side and never wrap.
-  const pill = 'inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-3 text-[12.5px] font-semibold transition-colors min-[400px]:px-4 min-[400px]:text-[13.5px]';
 
   return (
     // A wrapper (not a fragment) so the app-wide 'fill the width' rule for main > div skips these bounded sections.
@@ -79,39 +73,24 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         {/* Pale mist sits behind the headline on wide screens; shade that side so the words stay readable. */}
         <span aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(10,30,22,.62),rgba(10,30,22,.3)_45%,transparent_72%)] md:block" />
         <div className="mx-auto w-full max-w-6xl px-5 pt-6 md:px-8">
-          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">{t('clientLanding.chooseOne', 'Choose one to start')}</p>
-          <div role="group" aria-label={t('clientLanding.chooseOne', 'Choose one to start')} className="mt-3 flex flex-nowrap gap-1.5 min-[400px]:gap-2">
-            {audiences.map((a) => a.to ? (
-              <Link key={a.key} to={a.to} className={`${pill} border-white/45 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>{a.label}</Link>
-            ) : (
-              <button
-                key={a.key}
-                type="button"
-                aria-pressed={!!a.active}
-                onClick={a.onClick}
-                className={`${pill} ${a.active ? 'border-white bg-white text-forest' : 'border-white/45 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25'}`}
-              >
-                {a.label}
-              </button>
-            ))}
-          </div>
+          <AudiencePicker active="client" onChange={onAudienceChange} />
         </div>
         <div className="mx-auto mt-auto w-full max-w-6xl px-5 pb-10 pt-10 md:px-8 md:pb-16">
           <div className="max-w-[580px]">
-            <p className="tl-rise-in mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-white/90">{t('clientLanding.eyebrow', 'A free, private mental wellbeing app')}</p>
             <h1 id="landing-title" style={{ '--i': 1 } as CSSProperties} className="tl-rise-in font-display text-[40px] leading-[1.06] tracking-tight md:text-[54px] lg:text-[64px]">
               {t('clientLanding.title1', 'Mental wellbeing support,')} <span className="italic font-light text-white">{t('clientLanding.title2', 'always within reach.')}</span>
             </h1>
             <p style={{ '--i': 2 } as CSSProperties} className="tl-rise-in mt-4 max-w-[560px] text-[16.5px] leading-relaxed text-white/95 md:text-[18px]">
-              {t('clientLanding.subtitleClear', 'Theralink helps you look after your mind: two-minute help when a moment is hard, one small step each day, and a way to stay close to your therapist between sessions if you have one.')}
+              {t('clientLanding.subtitleShort', 'Help for a hard moment, one small step each day, and a way to stay close to your therapist.')}
             </p>
             <div style={{ '--i': 3 } as CSSProperties} className="tl-rise-in mt-7 flex flex-col gap-3 sm:flex-row">
               <Link to="/onboarding" onClick={() => setIntent('client')} className="inline-flex h-[54px] items-center justify-center rounded-full bg-white px-7 text-base font-semibold text-forest hover:bg-white/90">
                 {t('clientLanding.startFree', 'Start free')}
               </Link>
-              <a href="#how-it-works" className="inline-flex h-[50px] items-center justify-center rounded-full border border-white/60 px-6 text-[15px] font-semibold text-white hover:bg-white/10 sm:h-[54px]">
-                {t('clientLanding.howItWorks', 'How it works')}
-              </a>
+              {/* Help before sign-up: the calm-down steps open without an account. */}
+              <Link to="/reset" className="inline-flex h-[54px] items-center justify-center rounded-full border border-white/60 px-6 text-base font-semibold text-white hover:bg-white/10">
+                {t('clientLanding.tryNow', 'Try it now, no account')}
+              </Link>
             </div>
           </div>
         </div>

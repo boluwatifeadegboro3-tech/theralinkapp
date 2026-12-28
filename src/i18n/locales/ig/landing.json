@@ -625,6 +625,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "Enyemaka n’oge ihe siri ike, otu obere nzọụkwụ kwa ụbọchị, na ụzọ ị ga-esi nọrọ nso na onye na-agwọ gị.",
+    "tryNow": "Nwaa ya ugbu a, enweghị akaụntụ",
     "forTherapists": "Abụ m onye nduzi",
     "forOrganisations": "Maka ụlọ ọrụ",
     "orgsTitle": "Maka ụlọ ọrụ",

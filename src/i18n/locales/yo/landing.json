@@ -625,6 +625,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "Ìrànlọ́wọ́ ní àkókò líle, ìgbésẹ̀ kékeré kan lójoojúmọ́, àti ọ̀nà láti wà nítòsí oníṣègùn ọpọlọ rẹ.",
+    "tryNow": "Gbìyànjú rẹ̀ báyìí, láìsí àkántì",
     "forTherapists": "Onímọ̀-ìtọ́jú ni mi",
     "forOrganisations": "Fún àwọn àjọ",
     "orgsTitle": "Fún àwọn àjọ",

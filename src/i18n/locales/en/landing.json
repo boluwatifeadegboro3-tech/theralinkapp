@@ -665,6 +665,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "Help for a hard moment, one small step each day, and a way to stay close to your therapist.",
+    "tryNow": "Try it now, no account",
     "tileAnxiety": "Anxiety",
     "tileSleep": "Sleep",
     "tileLowMood": "Low mood",

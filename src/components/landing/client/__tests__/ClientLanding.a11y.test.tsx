@@ -10,6 +10,9 @@ describe('ClientLanding', () => {
     const { container } = render(<ClientLanding onAudienceChange={onAudienceChange} />);
     expect(screen.getByRole('heading', { level: 1, name: /Mental wellbeing support, always within reach/ })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Start free' })[0]).toHaveAttribute('href', '/onboarding');
+    expect(screen.getByRole('link', { name: 'Try it now, no account' })).toHaveAttribute('href', '/reset');
+    expect(screen.getByRole('button', { name: 'For me' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('link', { name: 'For organisations' })).toHaveAttribute('href', '/organisations');
     expect(screen.getByRole('link', { name: /Need help now/ })).toHaveAttribute('href', '/get-help');
     fireEvent.click(screen.getByRole('button', { name: "I'm a therapist" }));
     expect(onAudienceChange).toHaveBeenCalledWith('therapist');

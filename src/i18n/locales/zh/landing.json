@@ -666,6 +666,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "在艰难时刻得到帮助，每天一小步，并与你的治疗师保持联系。",
+    "tryNow": "立即体验，无需账号",
     "forTherapists": "我是治疗师",
     "forOrganisations": "面向机构",
     "orgsTitle": "面向机构",

@@ -752,6 +752,8 @@
     }
   },
   "clientLanding": {
+    "subtitleShort": "De l’aide dans les moments difficiles, un petit pas chaque jour et un moyen de rester proche de votre thérapeute.",
+    "tryNow": "Essayer maintenant, sans compte",
     "forTherapists": "Je suis thérapeute",
     "forOrganisations": "Pour les organisations",
     "orgsTitle": "Pour les organisations",
