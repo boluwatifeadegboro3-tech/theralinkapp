@@ -13,6 +13,9 @@
 // punctuation, emoji, stretched letters ("dieee") and filler words ("just").
 // Phrases match whole words, so "rape" does not match "therapeutic".
 // "*" at the start or end allows more letters there: "suicid*".
+// The app's other languages are in risk-phrases-more.ts.
+
+import { more } from "./risk-phrases-more.ts";
 
 export type RiskCategory = "self" | "other" | null;
 
@@ -242,14 +245,28 @@ export const FILLER_WORDS: string[] = ["just", "really", "fucking", "fuckin", "f
 
 // Character sets, written so that JavaScript and Postgres read them the same way.
 // eslint-disable-next-line no-misleading-character-class -- accents are listed on purpose, to remove them
-const MARKS = /[\u0300-\u036f\u0610-\u061a\u0640\u064b-\u065f\u0670\u200b-\u200f\u00ad\ufeff\ufe00-\ufe0f]/g;
+const MARKS = /[\u0300-\u036f\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u0610-\u061a\u0640\u064b-\u065f\u0670\u093c\u0981\u09bc\u200b-\u200f\u00ad\ufeff\ufe00-\ufe0f]/g;
 const APOSTROPHES = /['`\u00b4\u2018\u2019\u201b\u02b9\u02bb\u02bc\u02bd\u2032\uff07]/g;
-const SENTENCE_END = /[.!?\n\r\u061f\u2026]+/;
+const SENTENCE_END = /[.!?\n\r\u061f\u06d4\u0964\u2026\u3002\uff01\uff0e\uff1f]+/;
 // eslint-disable-next-line no-control-regex -- control characters count as spaces
-const NOT_WORDS = /[\u0001-\u002f\u003a-\u0040\u005b-\u0060\u007b-\u00bf\u060c\u061b\u2000-\u206f\u2190-\u2bff\u3000-\u303f\u{1f000}-\u{1faff}]+/gu;
+const NOT_WORDS = /[\u0001-\u002f\u003a-\u0040\u005b-\u0060\u007b-\u00bf\u05be\u060c\u061b\u2000-\u206f\u2190-\u2bff\u3000-\u303f\uff08\uff09\uff0c\uff1a\uff1b\u{1f000}-\u{1faff}]+/gu;
 
-const clean = (text: string): string =>
-  text.normalize("NFD").replace(MARKS, "").toLowerCase().replace(APOSTROPHES, "").replace(/\u0649/g, "\u064a").replace(/\u0629/g, "\u0647").replace(/\u0671/g, "\u0627");
+/**
+ * Letters people swap when typing, read as one. In order: Arabic, Persian and
+ * Urdu forms of the same letter; the Hindi and Nepali nasal sign; Greek final
+ * sigma; Danish, Polish, Vietnamese, Turkish and Hausa letters typed plain.
+ */
+export const SAME_LETTERS: [string, string][] = [
+  ["\u0649", "\u064a"], ["\u0629", "\u0647"], ["\u0671", "\u0627"], ["\u06cc", "\u064a"], ["\u06a9", "\u0643"], ["\u06c1", "\u0647"],
+  ["\u0901", "\u0902"], ["\u03c2", "\u03c3"],
+  ["\u00f8", "o"], ["\u0142", "l"], ["\u0111", "d"], ["\u0131", "i"], ["\u0199", "k"], ["\u0257", "d"], ["\u0253", "b"], ["\u01b4", "y"],
+];
+
+const clean = (text: string): string => {
+  let s = text.normalize("NFD").replace(MARKS, "").toLowerCase().replace(APOSTROPHES, "");
+  for (const [from, to] of SAME_LETTERS) s = s.split(from).join(to);
+  return s;
+};
 
 /** One sentence as " word word ", with spellings made equal and fillers gone. */
 function words(sentence: string): string {
@@ -269,9 +286,11 @@ export function needle(phrase: string): string {
 export const needles = (phrases: string[]): string[] => [...new Set(phrases.map(needle))];
 
 const LISTS = {
-  suicide: needles(SUICIDE_PHRASES), selfHarm: needles(SELF_HARM_PHRASES), danger: needles([...DANGER_PHRASES, ...URGENT_HELP_PHRASES]),
-  harmOthers: needles(HARM_OTHERS_PHRASES), hurtOthers: needles(HURT_OTHERS_PHRASES),
-  everyday: needles(EVERYDAY_PHRASES), past: needles(PAST_WORDS), now: needles(NOW_WORDS), wanting: needles(WANTING_WORDS),
+  suicide: needles([...SUICIDE_PHRASES, ...more("suicide")]), selfHarm: needles([...SELF_HARM_PHRASES, ...more("selfHarm")]),
+  danger: needles([...DANGER_PHRASES, ...URGENT_HELP_PHRASES, ...more("danger")]),
+  harmOthers: needles([...HARM_OTHERS_PHRASES, ...more("harmOthers")]), hurtOthers: needles([...HURT_OTHERS_PHRASES, ...more("hurtOthers")]),
+  everyday: needles([...EVERYDAY_PHRASES, ...more("everyday")]), past: needles([...PAST_WORDS, ...more("past")]),
+  now: needles([...NOW_WORDS, ...more("now")]), wanting: needles([...WANTING_WORDS, ...more("wanting")]),
 };
 export const RISK_LISTS: Readonly<typeof LISTS> = LISTS;
 

@@ -3,15 +3,21 @@ import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { scanForCrisisLanguage } from '@/lib/riskDetection';
 import { MUST_FLAG, MUST_NOT_FLAG } from '../phrases';
+import { MUST_FLAG_MORE, MUST_NOT_FLAG_MORE } from '../phrasesMore';
+import { languages } from '@/lib/languages';
 import { crisisCheckSql } from '../sql';
 
-describe.each(Object.entries(MUST_FLAG))('crisis check, must notice: %s', (_language, lines) => {
+describe.each(Object.entries({ ...MUST_FLAG, ...MUST_FLAG_MORE }))('crisis check, must notice: %s', (_language, lines) => {
   it.each(lines)('%s', (line) => { expect(scanForCrisisLanguage(line).flagged).toBe(true); });
 });
-describe.each(Object.entries(MUST_NOT_FLAG))('crisis check, ordinary writing: %s', (_language, lines) => {
+describe.each(Object.entries({ ...MUST_NOT_FLAG, ...MUST_NOT_FLAG_MORE }))('crisis check, ordinary writing: %s', (_language, lines) => {
   it.each(lines)('%s', (line) => { expect(scanForCrisisLanguage(line).terms).toEqual([]); });
 });
 describe('crisis check', () => {
+  it('covers every language the app offers', () => {
+    const named = new Set([...Object.keys(MUST_FLAG), ...Object.keys(MUST_FLAG_MORE)]);
+    for (const { name } of languages) expect(named, name).toContain(name.replace(/ \(.*/, '').toLowerCase());
+  });
   it('ignores how an apostrophe is typed', () => {
     for (const a of ["'", '’', '‘', '`', 'ʼ', '′', '']) expect(scanForCrisisLanguage(`I can${a}t go on`).flagged).toBe(true);
   });
