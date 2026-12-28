@@ -3,11 +3,9 @@ import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { readGuestDraft } from '@/lib/guestOnboarding';
 import { Trans, useTranslation } from 'react-i18next';
 import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, Users, BookOpenCheck } from 'lucide-react';
-import { TheralinkMark } from '@/components/TheralinkMark';
 import { lovable } from '@/integrations/lovable/index';
 import { Checkbox } from '@/components/ui/checkbox';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
-import authForestLake from '@/assets/auth-forest-lake.webp';
 import authMistyRiver from '@/assets/auth-misty-river.webp';
 
 import { Button } from '@/components/ui/button';
@@ -18,6 +16,7 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useAnalytics } from '@/hooks/useAnalytics';
+import { AuthPhotoFrame } from '@/components/auth/AuthPhotoFrame';
 import { CheckInbox } from '@/components/auth/CheckInbox';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { supabase } from '@/integrations/supabase/client';
@@ -804,65 +803,15 @@ export default function Auth() {
   // ── Email form: split layout on desktop, stacked on mobile ──
   const wrongPassword = credentialsFailed && mode === 'login' && !mfaFactorId;
   return (
-    <div className="auth-page min-h-screen flex flex-col lg:flex-row bg-background">
-      {/* Always a way back to the landing page, even when this screen was
-          opened in a fresh tab and the browser has no history to go back to. */}
-      <div className="absolute top-4 left-4 z-50">
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="rounded-full bg-background/80 text-foreground backdrop-blur-sm hover:bg-background"
-          onClick={() => {
-            if (mfaFactorId) { setMfaFactorId(null); setMfaCode(''); return; }
-            if (linkSentTo) { setLinkSentTo(null); setFormError(null); return; }
-            if (mode === 'login' || mode === 'signup') { setFormError(null); setCredentialsFailed(false); setShowEmail(false); return; }
-            if (mode === 'reset') { handleModeChange('login'); setShowEmail(true); return; }
-            navigate('/');
-          }}
-        >
-          <ArrowLeft className="h-4 w-4 mr-1" />
-          {say('Back')}
-        </Button>
-      </div>
-
-      {/* Language selector */}
-      <div className="absolute top-4 right-4 z-50 rounded-full bg-background/80 backdrop-blur-sm">
-        <LanguageSelector />
-      </div>
-
-      {/* Photo brand panel: full height on desktop, a banner on phones */}
-      <div className="relative w-full h-[210px] shrink-0 lg:h-auto lg:min-h-screen lg:w-1/2 overflow-hidden">
-        <img
-          src={authForestLake}
-          alt=""
-          width={900}
-          height={1575}
-          loading="eager"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-forest/30 via-forest/35 to-forest/90" aria-hidden="true" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-8 pb-7 pt-12 text-center text-forest-foreground lg:items-start lg:justify-between lg:p-12 lg:text-left">
-          <Link to="/" className="flex flex-col items-center gap-2 lg:mt-12 lg:flex-row lg:gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground">
-            <span className="hidden lg:block"><TheralinkLogo size="md" /></span>
-            <span className="font-display text-[40px] leading-none tracking-tight lg:text-3xl">Theralink</span>
-          </Link>
-          <div className="hidden lg:block max-w-md space-y-5">
-            <p className="text-base leading-relaxed text-forest-foreground/85">
-              {t('authPage.brandSubtitle')}
-            </p>
-          </div>
-
-          <p className="hidden lg:flex items-center gap-2 text-sm text-forest-foreground/80">
-            <TheralinkMark className="h-4 w-4" />
-            {t('authPage.trustedByThousands')}
-          </p>
-        </div>
-      </div>
-
-      {/* Form panel */}
-      <div className="relative z-10 -mt-8 flex flex-1 flex-col items-center rounded-t-[28px] bg-background px-6 pb-10 pt-8 lg:mt-0 lg:justify-center lg:rounded-none lg:p-12">
+    <AuthPhotoFrame
+      onBack={() => {
+        if (mfaFactorId) { setMfaFactorId(null); setMfaCode(''); return; }
+        if (linkSentTo) { setLinkSentTo(null); setFormError(null); return; }
+        if (mode === 'login' || mode === 'signup') { setFormError(null); setCredentialsFailed(false); setShowEmail(false); return; }
+        if (mode === 'reset') { handleModeChange('login'); setShowEmail(true); return; }
+        navigate('/');
+      }}
+    >
         {linkSentTo && (mode === 'login' || mode === 'reset') && !mfaFactorId ? (
           <CheckInbox
             address={linkSentTo}
@@ -1104,7 +1053,6 @@ export default function Auth() {
           )}
         </div>
         )}
-      </div>
-    </div>
+    </AuthPhotoFrame>
   );
 }
