@@ -124,6 +124,40 @@ describe("Onboarding Page", () => {
     expect((await screen.findAllByText("Step 3 of 4")).length).toBeGreaterThan(0);
   });
 
+  it("offers two ways to connect, opens only what the chosen one needs, and never drops a mistyped email", async () => {
+    const { container } = render(<Onboarding />, { initialEntries: ["/onboarding"] });
+    await goPastName();
+    fireEvent.click(screen.getByRole("button", { name: "Yes" }));
+    fireEvent.click(screen.getByRole("button", { name: /continue/i }));
+
+    // Nothing is chosen for them.
+    await screen.findByRole("group", { name: "How would you like to connect?" });
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.getByRole("button", { name: "Skip for now" })).toBeInTheDocument();
+    expect(screen.getByText("You can connect later from My therapist.")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "I have an invite link" }));
+    fireEvent.change(screen.getByLabelText("Invite link or code"), { target: { value: "AB12-CD34" } });
+    expect(screen.getByRole("button", { name: "Continue" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Invite my therapist" }));
+    expect(screen.queryByLabelText("Invite link or code")).toBeNull();
+    // The code typed before switching no longer counts.
+    expect(screen.getByRole("button", { name: "Skip for now" })).toBeInTheDocument();
+    expect(screen.getByText(/Nothing is sent until/)).toBeInTheDocument();
+
+    const email = screen.getByLabelText("Therapist's email");
+    fireEvent.change(email, { target: { value: "sam@clinic" } });
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("does not look right");
+    expect(email).toHaveFocus();
+    expect(await axe(container)).toHaveNoViolations();
+
+    fireEvent.change(email, { target: { value: "sam@clinic.org" } });
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect((await screen.findAllByText("Step 4 of 5")).length).toBeGreaterThan(0);
+  });
+
   it("goes back to the therapist question from step 4 when there is no therapist", async () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
     await goPastName();
