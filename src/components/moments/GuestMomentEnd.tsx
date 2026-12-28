@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check } from 'lucide-react';
+import { CalendarDays, Check, MessageCircle, UserRound, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSay, withEmphasis } from '@/i18n/plain';
 import { keepGuestMoment } from '@/lib/guestMoment';
@@ -22,12 +22,12 @@ const WIDE = 'h-14 w-full rounded-full text-[16px]';
 
 /**
  * How a Moment ends for a visitor without an account: they choose whether to
- * keep it, instead of being dropped on the sign-in page. Feeling worse leads
- * to a person, never to a sign-up.
+ * keep it, instead of being dropped on the sign-in page. Feeling worse shows
+ * what else could help with an account, with urgent help at the foot.
  */
 export function GuestMomentEnd({ momentId, answer, engaged, did, answers }: GuestMomentEndProps) {
   const say = useSay();
-  const { t } = useTranslation(['moments', 'common']);
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const tryAnother = (
     <Button asChild variant="outline" className={`${WIDE} mt-3 bg-card`}>
@@ -35,13 +35,26 @@ export function GuestMomentEnd({ momentId, answer, engaged, did, answers }: Gues
     </Button>
   );
 
+  const listOf = (rows: [string, LucideIcon][]) => (
+    <ul className="mt-6 divide-y divide-card-border overflow-hidden rounded-3xl border border-card-border bg-card">
+      {rows.map(([label, Icon]) => (
+        <li key={label} className="flex items-center gap-4 px-5 py-3.5 text-[16px] font-medium">
+          <Icon className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+          {label}
+        </li>
+      ))}
+    </ul>
+  );
+
+  // The Moment's own "In crisis. Get help now" stays at the foot of this screen, made stronger.
   if (answer === 'worse') {
     return (
       <div className="mx-auto w-full max-w-md text-left">
         <h1 className={HEADING}>{t('reflection.worseTitle')}</h1>
-        <p className="mb-7 mt-4 text-[17px] leading-relaxed">{say('Talking to a real person can help more than another exercise.')}</p>
-        <Button asChild variant="destructive" className={WIDE}>
-          <Link to="/get-help">{t('common:nav.getHelpNow')}</Link>
+        <p className="mt-4 text-[17px] leading-relaxed">{say('Something else may help you more. Sign up free to see it.')}</p>
+        {listOf([[t('newMoments.talkToThera'), MessageCircle], [say('A small plan for each day'), CalendarDays], [say('Find a therapist'), UserRound]])}
+        <Button asChild className={`${WIDE} mt-7`}>
+          <Link to="/onboarding">{say('Sign up free')}</Link>
         </Button>
         {tryAnother}
       </div>
@@ -75,16 +88,7 @@ export function GuestMomentEnd({ momentId, answer, engaged, did, answers }: Gues
           ? say('If nothing has changed yet, another one may fit better.')
           : say('Keep these steps for next time, and see what helps you most.')}
       </p>
-      {kept.length > 0 && (
-        <ul className="mt-6 divide-y divide-card-border overflow-hidden rounded-3xl border border-card-border bg-card">
-          {kept.map((label) => (
-            <li key={label} className="flex items-center gap-4 px-5 py-3.5 text-[16px] font-medium">
-              <Check className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
-              {label}
-            </li>
-          ))}
-        </ul>
-      )}
+      {kept.length > 0 && listOf(kept.map((label) => [label, Check]))}
       <Button type="button" className={`${WIDE} mt-7`} onClick={keep}>{say('Keep it, free')}</Button>
       {tryAnother}
       <p className="mt-6 text-center text-[14px] text-muted-foreground">{say('If you leave now, nothing is kept.')}</p>

@@ -6,6 +6,7 @@ import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
+import type { GuestAnswer } from '@/components/moments/GuestMomentEnd';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { WhatYouGetBack, type GetBackResponse } from '@/components/moments/WhatYouGetBack';
 import { BreathingVisual } from '@/components/BreathingVisual';
@@ -102,7 +103,7 @@ export function GuidedStepsMoment({
   const momentNavigate = useMomentNavigate();
   const { user, loading: authLoading } = useAuth();
   const isGuest = !user && !authLoading;
-  const [guestEnded, setGuestEnded] = useState(false);
+  const [guestEnded, setGuestEnded] = useState<GuestAnswer | null>(null);
   // A fresh version of each step on every visit, chosen by what helped last time.
   const [savedVersions, setSavedVersions] = useMomentState<number[] | null>('versions', null);
   const { versions, lastHelped, isReturn } = useMomentVersions(momentId, baseSteps, savedVersions);
@@ -298,6 +299,7 @@ export function GuidedStepsMoment({
 
   return (
     <MomentChrome
+      strongCrisisLink={guestEnded === 'worse'}
       hero={guestEnded ? undefined : {
         title: withEmphasis(say(`${headingPlain} <em>${headingEmphasis}</em>`)),
         // After the first step the photo shrinks to a slim bar so the step fills the screen.
@@ -529,7 +531,7 @@ export function GuidedStepsMoment({
               momentId={momentId}
               theraRef={theraRef || undefined}
               engaged={engagedSteps.length > 0}
-              onGuestEnd={() => { setGuestEnded(true); window.scrollTo(0, 0); }}
+              onGuestEnd={(answer) => { setGuestEnded(answer); window.scrollTo(0, 0); }}
               sessionDetail={{
                 did: didLabels,
                 // Each answer under the step that asked for it, in the order the steps came.

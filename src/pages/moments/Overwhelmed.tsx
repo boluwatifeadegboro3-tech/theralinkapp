@@ -8,6 +8,7 @@ import { theraFromMoment } from '@/lib/momentContinuity';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
+import type { GuestAnswer } from '@/components/moments/GuestMomentEnd';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -31,7 +32,7 @@ export default function Overwhelmed() {
   });
   const navigate = useMomentNavigate();
   const { user } = useAuth();
-  const [guestEnded, setGuestEnded] = useState(false);
+  const [guestEnded, setGuestEnded] = useState<GuestAnswer | null>(null);
   const [searchParams] = useSearchParams();
 
   const [step, setStep] = useMomentState<Step>('step', 'offload');
@@ -150,6 +151,7 @@ export default function Overwhelmed() {
 
   return (
     <MomentChrome
+      strongCrisisLink={guestEnded === 'worse'}
       hero={guestEnded ? undefined : {
         title: step === 'plan' ? t('overwhelmed.planHeading')
           : step === 'parked' ? t('overwhelmed.parkedHeading')
@@ -313,7 +315,7 @@ export default function Overwhelmed() {
           {!guestEnded && <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {t('overwhelmed.parkedBody')}
           </p>}
-          <MomentReflection momentId="overwhelmed" onGuestEnd={() => { setGuestEnded(true); window.scrollTo(0, 0); }} engaged={items.some((s) => !!s.trim())} theraRef={items.map((s) => s.trim()).filter(Boolean).join('\n')} />
+          <MomentReflection momentId="overwhelmed" onGuestEnd={(answer) => { setGuestEnded(answer); window.scrollTo(0, 0); }} engaged={items.some((s) => !!s.trim())} theraRef={items.map((s) => s.trim()).filter(Boolean).join('\n')} />
         </SoftTransition>
       )}
       </AnimatePresence>

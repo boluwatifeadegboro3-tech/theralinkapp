@@ -48,7 +48,7 @@ interface MomentReflectionProps {
   settleFirst?: boolean;
   /** What they did and wrote in this Moment, so "Bring to my next session" can save it in detail. */
   /** Called when a visitor without an account reaches the end, so the Moment can clear the screen around it. */
-  onGuestEnd?: () => void;
+  onGuestEnd?: (answer: GuestAnswer) => void;
   sessionDetail?: { did?: string[]; wrote?: { label: string; value: string }[] };
 }
 
@@ -238,7 +238,7 @@ export function MomentReflection({
   const { user, loading: authLoading } = useAuth();
   const isGuest = !user && !authLoading;
   const [guestEnd, setGuestEnd] = useState<GuestAnswer | null>(null);
-  const endForGuest = (answer: GuestAnswer) => { setGuestEnd(answer); onGuestEnd?.(); };
+  const endForGuest = (answer: GuestAnswer) => { setGuestEnd(answer); onGuestEnd?.(answer); };
   const { logCompletion, logOutcome } = useActionCompletion();
   const [answered, setAnswered] = useState<Answer | null>(null);
   const [submitting, setSubmitting] = useState(false);

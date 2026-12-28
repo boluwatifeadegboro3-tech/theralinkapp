@@ -14,6 +14,14 @@ test('someone without an account tries a Moment and chooses what happens next', 
   await page.getByRole('link', { name: 'Try another' }).click();
   await expect(page).toHaveURL(/\/try$/);
 
+  // Feeling worse: more help with an account, and urgent help always on the screen.
+  await page.getByRole('link', { name: 'Angry' }).click();
+  await skipToReflection(page);
+  await page.getByRole('button', { name: 'Worse' }).click();
+  await expect(page.getByRole('link', { name: 'Sign up free' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'In crisis. Get help now' })).toHaveAttribute('href', '/get-help');
+  await page.getByRole('link', { name: 'Try another' }).click();
+
   await page.getByRole('link', { name: 'Low', exact: true }).click();
   await page.getByRole('button', { name: 'Back' }).click();
   await expect(page).toHaveURL(/\/try$/);

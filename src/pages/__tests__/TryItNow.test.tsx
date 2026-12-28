@@ -41,10 +41,11 @@ describe('Try it now, no account', () => {
     expect(insert).not.toHaveBeenCalled();
   });
 
-  it('feeling worse leads to a person, not to signing up', async () => {
+  it('feeling worse shows what else could help with an account, and claims nothing', async () => {
     const { container } = render(<MomentReflection momentId="panicky" sessionDetail={did} />);
     fireEvent.click(screen.getByRole('button', { name: 'Worse' }));
-    expect(screen.getByRole('link', { name: 'Get help now' })).toHaveAttribute('href', '/get-help');
+    expect(screen.getByRole('link', { name: 'Sign up free' })).toHaveAttribute('href', '/onboarding');
+    expect(screen.getByText('Find a therapist')).toBeInTheDocument();
     expect(screen.queryByText(/got through/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Keep it, free' })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
