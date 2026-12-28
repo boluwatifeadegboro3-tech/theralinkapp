@@ -171,4 +171,36 @@ describe("Auth Page", () => {
     expect(screen.getByLabelText("Email")).toHaveAccessibleDescription(/valid email/i);
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  const failSignIn = async (error: object) => {
+    const signIn = vi.fn().mockResolvedValue({ error });
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn, signUp: vi.fn() });
+    const { container } = renderAuth({ initialEntries: ["/auth"] });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
+    fireEvent.change(screen.getByLabelText("Password"), { target: { value: "wrongpass" } });
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    await screen.findByRole("alert");
+    return container;
+  };
+
+  it("a wrong password says so once, beside the box, and keeps only what helps", async () => {
+    const container = await failSignIn({ code: "invalid_credentials", status: 400 });
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect(screen.getByLabelText("Password")).toHaveAccessibleDescription("That email and password don't match.");
+    expect(screen.getByRole("button", { name: "Email me a sign-in link" })).toBeInTheDocument();
+    expect(screen.queryByText("Remember me")).not.toBeInTheDocument();
+    expect(screen.queryByText(/don't have an account/i)).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+
+    fireEvent.click(screen.getByRole("button", { name: "Forgot password?" }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Password")).not.toBeInTheDocument();
+  });
+
+  it("no connection is never called a wrong password", async () => {
+    await failSignIn({ name: "AuthRetryableFetchError", status: 0 });
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect(screen.getByRole("alert")).toHaveTextContent(/could not connect/i);
+    expect(screen.getByText("Remember me")).toBeInTheDocument();
+  });
 });
