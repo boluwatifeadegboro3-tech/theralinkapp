@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { axe } from 'jest-axe';
 import { fireEvent } from '@testing-library/react';
 import { render, screen } from '@/test/test-utils';
+import { experienceFromLink } from '@/lib/lifeExperiences';
 import { ClientLanding } from '../ClientLanding';
 
 describe('ClientLanding', () => {
@@ -21,7 +22,11 @@ describe('ClientLanding', () => {
 
   it('says what someone is feeling and what helps, then follows one week', () => {
     render(<ClientLanding onAudienceChange={vi.fn()} />);
-    expect(screen.getByRole('heading', { name: 'Say it here first.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: "You've held it in long enough." })).toBeInTheDocument();
+    expect(screen.getByText("I'm fine.")).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: "Tell us what's going on" })).toHaveAttribute('href', '/onboarding');
+    expect(screen.getByRole('link', { name: 'Heartbreak' })).toHaveAttribute('href', '/onboarding?for=heartbreak');
+    expect(experienceFromLink('heartbreak')?.items).toEqual(['breakup_or_divorce']);
     const week = document.getElementById('how-it-works')!;
     expect([...week.querySelectorAll('li h3')].map((h) => h.textContent)).toHaveLength(4);
     expect(week).toHaveTextContent("You can see what's helping you.");

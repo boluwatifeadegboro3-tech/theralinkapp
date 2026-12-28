@@ -67,6 +67,11 @@ export default function Landing() {
     return () => window.removeEventListener('scroll', read);
   }, []);
 
+  // Longer languages need the room for that button on a phone, so the hearts stand in for the name.
+  // Chinese, Japanese and Korean letters are about twice as wide.
+  const lettersWide = (text: string) => text.replace(/[\u3040-\u9fff\uac00-\ud7af]/g, '00').length;
+  const nameSteppingAside = pastFirstScreen ? lettersWide(t('clientLanding.startFree', 'Start free')) > 11 : lettersWide(t('nav.signIn')) > 14;
+
   // Links such as /#how-it-works arrive from other pages before this one has drawn.
   const { hash } = useLocation();
   useEffect(() => {
@@ -92,7 +97,7 @@ export default function Landing() {
 
         <Link to="/" className="flex shrink-0 items-center gap-2 font-display text-[21px] md:text-[24px] tracking-tight" style={{ color: 'hsl(var(--forest))' }}>
           <TheralinkLogo size="sm" className="h-7 md:h-8" />
-          <span>Theralink</span>
+          <span className={nameSteppingAside ? 'sr-only sm:not-sr-only' : undefined}>Theralink</span>
         </Link>
         <div className="hidden lg:flex items-center gap-8">
           {[

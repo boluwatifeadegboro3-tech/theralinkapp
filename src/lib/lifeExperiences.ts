@@ -231,6 +231,7 @@ const LINK_TOPICS: Record<string, UserLifeExperience> = {
   sleep: { group: 'daily_life_and_self', items: ['sleep_stopped_working'] },
   'low-mood': { group: 'daily_life_and_self', items: ['everything_heavier'] },
   stress: { group: 'daily_life_and_self', items: ['feel_overwhelmed'] },
+  heartbreak: { group: 'relationships', items: ['breakup_or_divorce'] },
 };
 export const experienceFromLink = (topic: string | null | undefined): UserLifeExperience | null =>
   topic && Object.prototype.hasOwnProperty.call(LINK_TOPICS, topic) ? LINK_TOPICS[topic] : null;

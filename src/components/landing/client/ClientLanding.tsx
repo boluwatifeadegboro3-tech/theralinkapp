@@ -9,7 +9,7 @@ import heroForestPhone from '@/assets/landing-hero-forest-phone.webp';
 import anxiety from '@/assets/topic-anxiety.webp';
 import sleep from '@/assets/topic-sleep.webp';
 import lowMood from '@/assets/topic-low-mood.webp';
-import stress from '@/assets/topic-burnout.webp';
+import heartbreak from '@/assets/topic-grief.webp';
 
 type Audience = 'therapist' | 'client';
 
@@ -38,13 +38,13 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { id: 'anxiety', img: anxiety, label: t('clientLanding.tileAnxiety', 'Anxiety'), to: '/reset' },
     { id: 'sleep', img: sleep, label: t('clientLanding.tileSleep', 'Sleep'), to: '/onboarding?for=sleep' },
     { id: 'lowMood', img: lowMood, label: t('clientLanding.tileLowMood', 'Low mood'), to: '/onboarding?for=low-mood' },
-    { id: 'stress', img: stress, label: t('clientLanding.tileStress', 'Stress'), to: '/onboarding?for=stress' },
+    { id: 'heartbreak', img: heartbreak, label: t('clientLanding.tileHeartbreak', 'Heartbreak'), to: '/onboarding?for=heartbreak' },
   ];
-  // What someone is feeling, then what Theralink does about it. No promise of a cure or a date.
-  const whatItIs = [
-    { when: t('clientLanding.for1When', 'When it all feels too much'), title: t('clientLanding.for1Title', 'Get through the next two minutes.'), body: t('clientLanding.for1Body', 'We stay with you, one small step at a time. Any hour, day or night.') },
-    { when: t('clientLanding.for2When', "When you haven't felt like yourself"), title: t('clientLanding.for2Title', "Work out what's weighing on you."), body: t('clientLanding.for2Body', 'Then start to change it, with one thing you can do today.') },
-    { when: t('clientLanding.for3When', "When you haven't told anyone"), title: t('clientLanding.for3Title', 'Say it here first.'), body: t('clientLanding.for3Body', 'Write it down or talk it through. You choose who sees it.') },
+  // What people say to themselves, and how Theralink answers. No promise of a cure or a date.
+  const talk = [
+    { say: t('clientLanding.say1', "It's all too much."), answer: t('clientLanding.answer1', "Let's get through the next two minutes together. One small step, then the next.") },
+    { say: t('clientLanding.say2', "I'm fine."), answer: t('clientLanding.answer2', "You don't have to be fine here. Say it as it is. You choose who sees it.") },
+    { say: t('clientLanding.say3', "I don't know what's wrong."), answer: t('clientLanding.answer3', 'Start with how today feels. We help you find what sits underneath, and one thing to do about it.') },
   ];
   // One person's week, with the kind of thing Theralink says at each point.
   const week = [
@@ -97,18 +97,22 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
       </section>
 
       <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
-        {/* Straight after the first screen: what Theralink is, in plain words. */}
-        <section aria-labelledby="landing-what" className="pt-16 md:pt-28">
-          <Heading id="landing-what">{t('clientLanding.what1', 'What Theralink')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.what2', 'is for.')}</span></Heading>
-          <ul className="mt-7 border-y border-border md:mt-10 md:grid md:grid-cols-3 md:gap-10 md:border-b-0">
-            {whatItIs.map(({ when, title, body }, i) => (
-              <li key={title} style={{ '--i': i } as CSSProperties} className="tl-reveal border-t border-border py-6 first:border-t-0 md:border-t-0 md:py-9">
-                <p className="text-[15px] font-semibold text-sage">{when}</p>
-                <h3 className="mt-1.5 text-balance font-display text-[25px] leading-[1.2] tracking-tight text-foreground md:text-[28px]">{title}</h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">{body}</p>
+        {/* Straight after the first screen: their own words, then what helps, set out like a conversation. */}
+        <section aria-labelledby="landing-talk" className="pt-16 md:pt-28">
+          <h2 id="landing-talk" className="tl-reveal text-balance font-display text-[36px] leading-[1.1] tracking-tight text-foreground md:text-[48px]">
+            {t('clientLanding.held1', "You've held it in")} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.held2', 'long enough.')}</span>
+          </h2>
+          <ul className="mt-9 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-8">
+            {talk.map(({ say, answer }, i) => (
+              <li key={say} style={{ '--i': i } as CSSProperties} className="tl-reveal flex flex-col">
+                <p className="ms-14 self-end rounded-[22px] rounded-ee-[6px] bg-forest px-5 py-4 font-display text-[21px] leading-[1.25] text-forest-foreground md:ms-8"><q className="[quotes:none]">{say}</q></p>
+                <p className="me-10 mt-2.5 self-start rounded-[22px] rounded-es-[6px] bg-sage-pale px-5 py-4 text-[16.5px] leading-relaxed text-forest dark:text-foreground md:me-4">{answer}</p>
               </li>
             ))}
           </ul>
+          <Link to="/onboarding" onClick={() => setIntent('client')} className="mt-9 flex h-[54px] items-center justify-center rounded-full bg-forest px-8 text-base font-semibold text-forest-foreground hover:bg-forest/90 md:mt-12 md:inline-flex">
+            {t('clientLanding.tellUs', "Tell us what's going on")}
+          </Link>
         </section>
 
         <section aria-labelledby="landing-mind" className="pt-16 md:pt-28">
