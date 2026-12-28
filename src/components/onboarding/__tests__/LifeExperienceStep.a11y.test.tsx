@@ -70,9 +70,14 @@ describe("LifeExperienceStep accessibility", () => {
   it("asks for a few more words on its own screen, one box per choice, with no axe violations", async () => {
     const { container } = render(<More value={[{ group: "daily_life_and_self", items: ["mind_wont_switch_off", "custom:The night shifts"] }]} />);
     expect(screen.getByRole("heading", { name: "Would you like to say a little more?" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "The night shifts" }));
     fireEvent.change(screen.getByLabelText("The night shifts"), { target: { value: "Since May." } });
     expect(screen.getByLabelText("The night shifts")).toHaveValue("Since May.");
+    fireEvent.click(screen.getByRole("button", { name: /My mind feels busy/ }));
     expect(screen.getByLabelText("My mind feels busy and won't switch off")).toHaveValue("");
+    // One box at a time; what was written stays on its line.
+    expect(screen.getAllByRole("textbox")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: /The night shifts/ })).toHaveTextContent("Since May.");
     expect(await axe(container)).toHaveNoViolations();
   });
 });

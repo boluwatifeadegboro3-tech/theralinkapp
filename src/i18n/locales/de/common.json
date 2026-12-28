@@ -875,7 +875,7 @@
       "detailLabel": "Etwas mehr zu „{{label}}“ (optional)",
       "detailPlaceholder": "Was gerade los ist und wann es meist auftritt",
       "moreHeading": "Möchten Sie <em>etwas mehr erzählen?</em>",
-      "moreBody": "So können wir bessere erste Schritte auswählen. Sie können das überspringen.",
+      "moreBody": "So können wir bessere erste Schritte auswählen.",
       "chosen": "Ausgewählt: {{number}}"
     }
   },

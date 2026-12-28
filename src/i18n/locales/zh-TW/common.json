@@ -902,7 +902,7 @@
       "detailLabel": "再多說一點關於「{{label}}」的情況（選填）",
       "detailPlaceholder": "正在發生什麼，通常在什麼時候出現",
       "moreHeading": "願意<em>再多說一點嗎？</em>",
-      "moreBody": "這能幫我們選出更合適的第一步。你可以略過。",
+      "moreBody": "這能幫我們選出更合適的第一步。",
       "chosen": "已選：{{number}}"
     }
   },

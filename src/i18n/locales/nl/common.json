@@ -875,7 +875,7 @@
       "detailLabel": "Iets meer over \"{{label}}\" (optioneel)",
       "detailPlaceholder": "Wat er speelt, en wanneer het meestal opkomt",
       "moreHeading": "Wil je er <em>iets meer over vertellen?</em>",
-      "moreBody": "Zo kunnen we betere eerste stappen kiezen. Je kunt dit overslaan.",
+      "moreBody": "Zo kunnen we betere eerste stappen kiezen.",
       "chosen": "Gekozen: {{number}}"
     }
   },

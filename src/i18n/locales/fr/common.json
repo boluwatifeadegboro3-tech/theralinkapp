@@ -875,7 +875,7 @@
       "detailLabel": "Quelques mots de plus sur « {{label}} » (facultatif)",
       "detailPlaceholder": "Ce qui se passe, et quand cela a tendance à apparaître",
       "moreHeading": "Souhaitez-vous en dire <em>un peu plus ?</em>",
-      "moreBody": "Cela nous aide à choisir de meilleurs premiers pas. Vous pouvez passer.",
+      "moreBody": "Cela nous aide à choisir de meilleurs premiers pas.",
       "chosen": "Choix : {{number}}"
     }
   },

@@ -875,7 +875,7 @@
       "detailLabel": "“{{label}}” hakkında biraz daha (isteğe bağlı)",
       "detailPlaceholder": "Neler oluyor ve genelde ne zaman ortaya çıkıyor",
       "moreHeading": "<em>Biraz daha</em> anlatmak ister misin?",
-      "moreBody": "Daha uygun ilk adımlar seçmemize yardımcı olur. Bunu atlayabilirsin.",
+      "moreBody": "Daha uygun ilk adımlar seçmemize yardımcı olur.",
       "chosen": "Seçilen: {{number}}"
     }
   },

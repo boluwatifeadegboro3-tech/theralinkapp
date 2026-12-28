@@ -902,7 +902,7 @@
       "detailLabel": "Vähän lisää aiheesta ”{{label}}” (valinnainen)",
       "detailPlaceholder": "Mitä tapahtuu ja milloin se yleensä ilmenee",
       "moreHeading": "Haluaisitko kertoa <em>vähän lisää?</em>",
-      "moreBody": "Se auttaa meitä valitsemaan paremmat ensiaskeleet. Voit ohittaa tämän.",
+      "moreBody": "Se auttaa meitä valitsemaan paremmat ensiaskeleet.",
       "chosen": "Valittu: {{number}}"
     }
   },

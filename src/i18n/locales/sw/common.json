@@ -902,7 +902,7 @@
       "detailLabel": "Maelezo zaidi kidogo kuhusu “{{label}}” (si lazima)",
       "detailPlaceholder": "Nini kinatokea, na kwa kawaida hujitokeza lini",
       "moreHeading": "Ungependa kusema <em>zaidi kidogo?</em>",
-      "moreBody": "Hutusaidia kuchagua hatua bora za kwanza. Unaweza kuruka hili.",
+      "moreBody": "Hutusaidia kuchagua hatua bora za kwanza.",
       "chosen": "Zilizochaguliwa: {{number}}"
     }
   },

@@ -912,7 +912,7 @@
       "detailLabel": "Kaunti pa tungkol sa “{{label}}” (opsyonal)",
       "detailPlaceholder": "Ano ang nangyayari, at kung kailan ito madalas lumitaw",
       "moreHeading": "Gusto mo bang magsabi ng <em>kaunti pa?</em>",
-      "moreBody": "Nakakatulong ito sa pagpili namin ng mas angkop na unang hakbang. Puwede mo itong laktawan.",
+      "moreBody": "Nakakatulong ito sa pagpili namin ng mas angkop na unang hakbang.",
       "chosen": "Napili: {{number}}"
     }
   },

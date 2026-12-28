@@ -875,7 +875,7 @@
       "detailLabel": "Thêm một chút về “{{label}}” (không bắt buộc)",
       "detailPlaceholder": "Điều gì đang diễn ra, và thường xuất hiện khi nào",
       "moreHeading": "Bạn có muốn kể <em>thêm một chút?</em>",
-      "moreBody": "Điều này giúp chúng tôi chọn những bước đầu phù hợp hơn. Bạn có thể bỏ qua.",
+      "moreBody": "Điều này giúp chúng tôi chọn những bước đầu phù hợp hơn.",
       "chosen": "Đã chọn: {{number}}"
     }
   },

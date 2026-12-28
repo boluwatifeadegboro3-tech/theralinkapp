@@ -902,7 +902,7 @@
       "detailLabel": "Ƙarin bayani kaɗan game da “{{label}}” (na zaɓi)",
       "detailPlaceholder": "Abin da yake faruwa, da lokacin da yakan bayyana",
       "moreHeading": "Kana so ka ƙara faɗar <em>wani abu kaɗan?</em>",
-      "moreBody": "Yana taimaka mana mu zaɓi matakan farko da suka fi dacewa. Za ka iya tsallakewa.",
+      "moreBody": "Yana taimaka mana mu zaɓi matakan farko da suka fi dacewa.",
       "chosen": "An zaɓa: {{number}}"
     }
   },
