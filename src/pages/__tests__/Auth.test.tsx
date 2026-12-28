@@ -203,4 +203,20 @@ describe("Auth Page", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(/could not connect/i);
     expect(screen.getByText("Remember me")).toBeInTheDocument();
   });
+
+  it("a sent sign-in link gets its own screen, and Back returns to the form", async () => {
+    const send = vi.fn().mockResolvedValue({ error: null });
+    (mockSupabaseClient.auth as unknown as { signInWithOtp: typeof send }).signInWithOtp = send;
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn: vi.fn(), signUp: vi.fn() });
+    renderAuth({ initialEntries: ["/auth"] });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: "Email me a sign-in link" }));
+    expect(await screen.findByRole("heading", { name: "Check your inbox" })).toBeInTheDocument();
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ email: "ada@example.com" }));
+    expect(screen.getByText("ada@example.com")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Password")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByLabelText("Email")).toHaveValue("ada@example.com");
+  });
 });
