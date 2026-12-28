@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { Link } from 'react-router-dom';
+import { WhatHelps } from './WhatHelps';
 import { AudiencePicker } from '@/components/landing/AudiencePicker';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, LifeBuoy } from 'lucide-react';
@@ -45,13 +46,6 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { say: t('clientLanding.say1', "It's all too much."), answer: t('clientLanding.answer1', "Let's get through the next two minutes together. One small step, then the next.") },
     { say: t('clientLanding.say2', "I'm fine."), answer: t('clientLanding.answer2', "You don't have to be fine here. Say it as it is. You choose who sees it.") },
     { say: t('clientLanding.say3', "I don't know what's wrong."), answer: t('clientLanding.answer3', 'Start with how today feels. We help you find what sits underneath, and one thing to do about it.') },
-  ];
-  // One person's week, with the kind of thing Theralink says at each point.
-  const week = [
-    { when: t('clientLanding.week1When', 'Tuesday, 2:40 at night'), title: t('clientLanding.week1Title', "You're awake, going over it again."), quote: t('clientLanding.week1Quote', "Write down the thought that keeps coming back. Then the first thing you'll do about it tomorrow.") },
-    { when: t('clientLanding.week2When', 'Wednesday morning'), title: t('clientLanding.week2Title', "The thing you've been putting off gets smaller."), quote: t('clientLanding.week2Quote', 'You only need one line: can we talk about the deadline before lunch?') },
-    { when: t('clientLanding.week3When', 'Friday evening'), title: t('clientLanding.week3Title', 'It comes back. This time you know what to do.'), quote: t('clientLanding.week3Quote', 'Writing it down helped on Tuesday. Shall we start there?') },
-    { when: t('clientLanding.week4When', 'Sunday'), title: t('clientLanding.week4Title', "You can see what's helping you."), quote: t('clientLanding.week4Quote', 'You slept better on the two nights you wrote things down.') },
   ];
   const privacy = [
     t('clientLanding.p1', 'Encrypted. Never used to train AI.'),
@@ -140,21 +134,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         </section>
 
 
-        <section id="how-it-works" aria-labelledby="landing-how" className="scroll-mt-20 pt-16 md:pt-28">
-          <Heading id="landing-how">{t('clientLanding.hwTitle1', 'From a hard moment')} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.hwTitle2', 'to a better week.')}</span></Heading>
-          <ol className="mt-9 md:mt-12 lg:grid lg:grid-cols-4 lg:gap-7">
-            {week.map((d, i) => (
-              <li key={d.when} style={{ '--i': i } as CSSProperties} className="tl-reveal relative pb-10 ps-8 last:pb-0 lg:pb-0 lg:ps-0 lg:pt-8">
-                {/* The line joins this day to the next one, so it always stops at Sunday. */}
-                {i < week.length - 1 && <span aria-hidden="true" className="absolute -bottom-2 start-[5px] top-2 w-[1.5px] bg-sage/30 lg:-end-7 lg:bottom-auto lg:start-0 lg:top-[5px] lg:h-[1.5px] lg:w-auto" />}
-                <span aria-hidden="true" className="absolute start-0 top-1.5 h-3 w-3 rounded-full bg-forest lg:top-0" />
-                <p className="text-[15px] font-semibold text-sage">{d.when}</p>
-                <h3 className="mt-1 text-balance font-display text-[23px] leading-[1.22] tracking-tight text-foreground">{d.title}</h3>
-                <p className="mt-3 rounded-[18px] bg-sage-pale px-[18px] py-4 text-[16px] leading-relaxed text-forest dark:text-foreground md:max-w-xl"><q>{d.quote}</q></p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <WhatHelps />
 
       </div>
 

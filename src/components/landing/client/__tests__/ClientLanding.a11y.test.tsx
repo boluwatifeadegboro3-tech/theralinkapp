@@ -20,15 +20,16 @@ describe('ClientLanding', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it('says what someone is feeling and what helps, then follows one week', () => {
+  it('says what someone is feeling and what helps, then shows what is inside', () => {
     render(<ClientLanding onAudienceChange={vi.fn()} />);
     expect(screen.getByRole('heading', { name: "You've held it in long enough." })).toBeInTheDocument();
     expect(screen.getByText("I'm fine.")).toBeInTheDocument();
     expect(screen.getByRole('link', { name: "Tell us what's going on" })).toHaveAttribute('href', '/onboarding');
     expect(screen.getByRole('link', { name: 'Heartbreak' })).toHaveAttribute('href', '/onboarding?for=heartbreak');
     expect(experienceFromLink('heartbreak')?.items).toEqual(['breakup_or_divorce']);
-    const week = document.getElementById('how-it-works')!;
-    expect([...week.querySelectorAll('li h3')].map((h) => h.textContent)).toHaveLength(4);
-    expect(week).toHaveTextContent("You can see what's helping you.");
+    const inside = document.getElementById('how-it-works')!;
+    expect([...inside.querySelectorAll('li h3')].map((h) => h.textContent)).toEqual(["When it's too much", 'For today', 'With your therapist']);
+    // The phones are pictures of the app, so nobody hears made-up steps or a made-up therapist.
+    expect(inside.querySelectorAll('li')[1].querySelector('[aria-hidden="true"]')).toHaveTextContent('10 minutes outside');
   });
 });
