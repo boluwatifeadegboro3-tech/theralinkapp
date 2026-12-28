@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'jest-axe';
 import { fireEvent, render, screen } from '@/test/test-utils';
-import MomentsAll, { MOMENT_GROUPS } from '@/pages/MomentsAll';
+import MomentsAll from '@/pages/MomentsAll';
+import { MOMENT_GROUPS } from '@/config/momentGroups';
 import { isValidAppRoute } from '@/lib/appRoutes';
 
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'user-1' }, loading: false }) }));

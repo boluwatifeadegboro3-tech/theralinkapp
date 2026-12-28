@@ -19,6 +19,7 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { completeFocusRecommendation } from '@/lib/focusActionPlan';
 import { advanceRightNowSequence } from '@/lib/rightNowSequence';
 import { clearMomentState, withMomentReturn } from '@/lib/momentContinuity';
+import { GuestMomentEnd, type GuestAnswer } from '@/components/moments/GuestMomentEnd';
 import { SettleBreath } from './SettleBreath';
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 import { buildSessionTopicDetail } from '@/lib/sessionTopics';
@@ -46,6 +47,8 @@ interface MomentReflectionProps {
    * Moments still end with the body settling. */
   settleFirst?: boolean;
   /** What they did and wrote in this Moment, so "Bring to my next session" can save it in detail. */
+  /** Called when a visitor without an account reaches the end, so the Moment can clear the screen around it. */
+  onGuestEnd?: () => void;
   sessionDetail?: { did?: string[]; wrote?: { label: string; value: string }[] };
 }
 
@@ -221,6 +224,7 @@ export function MomentReflection({
   accentColor = 'hsl(var(--sage))',
   engaged = true,
   settleFirst = false,
+  onGuestEnd,
   sessionDetail,
 }: MomentReflectionProps) {
   const say = useSay();
@@ -231,7 +235,10 @@ export function MomentReflection({
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const [savingReflection, setSavingReflection] = useState(false);
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
+  const isGuest = !user && !authLoading;
+  const [guestEnd, setGuestEnd] = useState<GuestAnswer | null>(null);
+  const endForGuest = (answer: GuestAnswer) => { setGuestEnd(answer); onGuestEnd?.(); };
   const { logCompletion, logOutcome } = useActionCompletion();
   const [answered, setAnswered] = useState<Answer | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -306,6 +313,7 @@ export function MomentReflection({
   };
 
   const log = async (answer: Answer) => {
+    if (isGuest) { endForGuest(answer); return; }
     if (submittingRef.current) return;
     submittingRef.current = true;
     setSubmitting(true);
@@ -409,6 +417,10 @@ export function MomentReflection({
         {t('reflection.movingOn', 'Saved. Opening your next step…')}
       </p>
     );
+  }
+
+  if (guestEnd) {
+    return <GuestMomentEnd momentId={momentId} answer={guestEnd} engaged={engaged} did={sessionDetail?.did ?? []} answers={wroteLines.length ? wroteLines : ownWords ? [{ label: say('What I wrote'), value: ownWords }] : []} />;
   }
 
   if (!settled) {
@@ -574,7 +586,7 @@ export function MomentReflection({
       <div className="flex items-center justify-center gap-4">
         <button
           type="button"
-          onClick={() => close()}
+          onClick={() => (isGuest ? endForGuest('skipped') : close())}
           className="text-[12px] underline-offset-4 hover:underline"
           style={{ color: textColor, opacity: 0.7 }}
         >

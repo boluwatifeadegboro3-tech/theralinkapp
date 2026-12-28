@@ -84,7 +84,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
                 {t('clientLanding.startFree', 'Start free')}
               </Link>
               {/* Help before sign-up: the calm-down steps open without an account. */}
-              <Link to="/reset" className="inline-flex h-[54px] items-center justify-center rounded-full border border-white/60 px-6 text-base font-semibold text-white hover:bg-white/10">
+              <Link to="/try" className="inline-flex h-[54px] items-center justify-center rounded-full border border-white/60 px-6 text-base font-semibold text-white hover:bg-white/10">
                 {t('clientLanding.tryNow', 'Try it now, no account')}
               </Link>
             </div>

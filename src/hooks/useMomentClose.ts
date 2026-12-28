@@ -16,7 +16,8 @@ import { markScrollRestoreFor } from '@/hooks/useScrollRestoration';
  * would replay that real browser history and land back on the journal
  * instead of closing. Close always means "take me away from this", so it
  * goes to a fixed destination: the check-in step list when this Moment was
- * opened from one (so that context isn't lost), otherwise the dashboard.
+ * opened from one (so that context isn't lost), otherwise the dashboard. A
+ * visitor without an account goes back to choosing how they feel, never to sign-in.
  */
 export function useMomentClose() {
   const navigate = useNavigate();
@@ -27,7 +28,7 @@ export function useMomentClose() {
     const rawReturn = new URLSearchParams(window.location.search).get('returnTo');
     const returnTo = momentReturnRoute(rawReturn) ?? safeReturnRoute(rawReturn);
     const checkInRoute = consumeCheckInReturn(window.location.pathname);
-    const destination = returnTo ?? checkInRoute ?? lastNonMomentRoute() ?? '/dashboard';
+    const destination = returnTo ?? checkInRoute ?? lastNonMomentRoute() ?? (user?.id ? '/dashboard' : '/try');
     // A replace navigation reads as a "fresh visit" to useScrollRestoration
     // (which only restores on a POP), so closing a Moment otherwise always
     // scrolled the destination back to the top instead of where the person
