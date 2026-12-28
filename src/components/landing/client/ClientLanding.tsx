@@ -72,6 +72,8 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.08)_35%,rgba(10,30,22,.85))]" />
         {/* Pale mist sits behind the headline on wide screens; shade that side so the words stay readable. */}
         <span aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(10,30,22,.62),rgba(10,30,22,.3)_45%,transparent_72%)] md:block" />
+        {/* The forest darkens into the section below, so the two read as one. */}
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-[#12291f]" />
         <div className="mx-auto w-full max-w-6xl px-5 pt-6 md:px-8">
           <AudiencePicker active="client" onChange={onAudienceChange} />
         </div>
@@ -96,25 +98,27 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
-        {/* Straight after the first screen: their own words, then what helps, set out like a conversation. */}
-        <section aria-labelledby="landing-talk" className="pt-16 md:pt-28">
-          <h2 id="landing-talk" className="tl-reveal text-balance font-display text-[36px] leading-[1.1] tracking-tight text-foreground md:text-[48px]">
-            {t('clientLanding.held1', "You've held it in")} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.held2', 'long enough.')}</span>
+      {/* Straight after the first screen: what people say to themselves, and Theralink's answer. */}
+      <section aria-labelledby="landing-talk" className="bg-[#12291f] text-[#f7f3ee]">
+        <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pb-24 md:pt-20">
+          <h2 id="landing-talk" className="tl-reveal text-balance font-display text-[38px] leading-[1.1] tracking-tight md:text-[54px]">
+            {t('clientLanding.held1', "You've held it in")} <span className="italic font-light text-[#a9cbb7]">{t('clientLanding.held2', 'long enough.')}</span>
           </h2>
-          <ul className="mt-9 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-8">
+          <ul className="mt-11 grid gap-11 md:mt-14 md:grid-cols-3 md:gap-12">
             {talk.map(({ say, answer }, i) => (
-              <li key={say} style={{ '--i': i } as CSSProperties} className="tl-reveal flex flex-col">
-                <p className="ms-14 self-end rounded-[22px] rounded-ee-[6px] bg-forest px-5 py-4 font-display text-[21px] leading-[1.25] text-forest-foreground md:ms-8"><q className="[quotes:none]">{say}</q></p>
-                <p className="me-10 mt-2.5 self-start rounded-[22px] rounded-es-[6px] bg-sage-pale px-5 py-4 text-[16.5px] leading-relaxed text-forest dark:text-foreground md:me-4">{answer}</p>
+              <li key={say} style={{ '--i': i } as CSSProperties} className="tl-reveal">
+                <p className="text-balance font-display text-[29px] italic leading-[1.18] md:text-[30px]"><q>{say}</q></p>
+                <p className="mt-3 text-[17px] leading-relaxed text-[#d3ddd6]">{answer}</p>
               </li>
             ))}
           </ul>
-          <Link to="/onboarding" onClick={() => setIntent('client')} className="mt-9 flex h-[54px] items-center justify-center rounded-full bg-forest px-8 text-base font-semibold text-forest-foreground hover:bg-forest/90 md:mt-12 md:inline-flex">
+          <Link to="/onboarding" onClick={() => setIntent('client')} className="mt-12 flex min-h-[54px] items-center justify-center rounded-full bg-white px-8 py-2 text-center text-base font-semibold text-forest hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#12291f] md:mt-14 md:inline-flex">
             {t('clientLanding.tellUs', "Tell us what's going on")}
           </Link>
-        </section>
+        </div>
+      </section>
 
+      <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
         <section aria-labelledby="landing-mind" className="pt-16 md:pt-28">
           <Heading id="landing-mind">{t('clientLanding.mind1', "Whatever you're")} <span className="italic font-light text-[#4b7a63]">{t('clientLanding.mind2', 'carrying.')}</span></Heading>
           <ul className="mt-8 grid grid-cols-2 gap-3.5 md:mt-10 md:grid-cols-4 md:gap-5">
