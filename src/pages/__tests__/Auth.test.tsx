@@ -1,3 +1,4 @@
+import { axe } from "jest-axe";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
 import { mockSupabaseClient } from "@/test/mocks/supabase";
@@ -142,5 +143,13 @@ describe("Auth Page", () => {
   it("shows remember me checkbox", () => {
     renderAuth({ initialEntries: ["/auth"] });
     expect(screen.getByText("Remember me")).toBeInTheDocument();
+  });
+
+  it("offers urgent help without signing in, with no accessibility faults", async () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn: vi.fn(), signUp: vi.fn() });
+    const { container } = render(<Auth />, { initialEntries: ["/auth"] });
+    expect(screen.getByText(/In danger right now\?/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Get help now" })).toHaveAttribute("href", "/get-help");
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
