@@ -131,10 +131,11 @@ export default function Onboarding() {
   const [hasTherapist, setHasTherapist] = useState<'yes' | 'no' | null>(null);
   const [inviteCode, setInviteCode] = useState('');
   const [inviteConnected, setInviteConnected] = useState(false);
-  const [inviteMode, setInviteMode] = useState<'have' | 'invite'>('have');
+  const [inviteMode, setInviteMode] = useState<'have' | 'invite' | null>(null);
   const [invTherapistName, setInvTherapistName] = useState('');
   const [invTherapistEmail, setInvTherapistEmail] = useState('');
   const [invNote, setInvNote] = useState('');
+  const [invEmailWrong, setInvEmailWrong] = useState(false);
   const [goals, setGoals] = useState<string[]>([]);
   const [customGoals, setCustomGoals] = useState<string[]>([]);
   const [lifeExperiences, setLifeExperiences] = useState<UserLifeExperience[]>([]);
@@ -185,7 +186,10 @@ export default function Onboarding() {
     draftRestoredRef.current = owner;
     let draft: OnboardingDraft | null;
     if (!user) {
-      draft = readGuestDraft();
+      const saved = readGuestDraft();
+      draft = saved;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring from an external store (on-device guest draft) on mount
+      if (saved?.inviteCode) { setInviteCode(saved.inviteCode); setInviteMode('have'); }
       const next = safeLocalPath(searchParams.get('next'));
       if (next) {
         try { sessionStorage.setItem('theralink_post_onboarding_redirect', next); } catch { /* optional */ }
@@ -196,8 +200,7 @@ export default function Onboarding() {
       if (guest) {
         clearGuestDraft();
         draft = guest;
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring from an external store (on-device guest draft) on mount, not derivable from render
-        if (guest.inviteCode) setInviteCode(guest.inviteCode);
+        if (guest.inviteCode) { setInviteCode(guest.inviteCode); setInviteMode('have'); }
         const after = safeLocalPath(guest.redirectAfter);
         if (after) {
           try { sessionStorage.setItem('theralink_post_onboarding_redirect', after); } catch { /* optional */ }
@@ -235,6 +238,8 @@ export default function Onboarding() {
   const pendingInvite = hasTherapist === 'yes' && inviteMode === 'invite' && EMAIL_RE.test(invTherapistEmail.trim())
     ? { name: invTherapistName.trim(), email: invTherapistEmail.trim(), note: invNote.trim() }
     : undefined;
+  // Only the way they chose counts: a code typed before switching is not used.
+  const chosenCode = inviteMode === 'have' ? inviteCode.trim() : '';
   const pendingInviteKey = pendingInvite ? `${pendingInvite.name}|${pendingInvite.email}|${pendingInvite.note}` : '';
 
   // Quietly autosave as they go — see OnboardingDraft above for why.
@@ -248,12 +253,12 @@ export default function Onboarding() {
     if (!user) {
       // Nothing typed yet: don't leave an empty draft behind.
       if (!firstName.trim() && step === 1) return;
-      writeGuestDraft({ ...draft, inviteCode, savedAt: Date.now() });
+      writeGuestDraft({ ...draft, inviteCode: chosenCode, savedAt: Date.now() });
       return;
     }
     writeOnboardingDraft(user.id, draft);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- pendingInvite is rebuilt each render; its key carries the same values
-  }, [authLoading, inviteCode, user, step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails, demoAge, demoTherapyType, demoRegion, eligibility, pendingInviteKey]);
+  }, [authLoading, chosenCode, user, step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails, demoAge, demoTherapyType, demoRegion, eligibility, pendingInviteKey]);
 
   // Detect an invite-link arrival: a stored pending token, or an already
   // attached therapist connection created moments ago at signup.
@@ -315,6 +320,12 @@ export default function Onboarding() {
   // Each question starts at its top, however far down the last one was read.
   const toTop = () => window.scrollTo(0, 0);
   const goNext = () => {
+    // A mistyped address must not quietly drop the invitation.
+    if (step === 3 && inviteMode === 'invite' && invTherapistEmail.trim() && !pendingInvite) {
+      setInvEmailWrong(true);
+      document.getElementById('onb-therapist-email')?.focus();
+      return;
+    }
     toTop();
     // Invited people see who they will be connected to, then skip the code step.
     if (step === 4 && !sayMore) { setStepDir(1); setSayMore(true); }
@@ -330,6 +341,12 @@ export default function Onboarding() {
 
   // Nothing written on the optional screen: the button says Skip.
   const nothingAdded = step === 4 && sayMore && !lifeExperiences.some((v) => v.items.some((id) => focusDetails[id.replace(/^custom:/, '')]?.trim()));
+
+  // Connecting is optional: until something is filled in, the button offers to skip, quietly.
+  const skipsConnecting = step === 3 && !chosenCode && !inviteConnected && !(inviteMode === 'invite' && invTherapistEmail.trim());
+  const connectNote = inviteMode === 'invite' ? t('onboarding.step3.nothingSentYet')
+    : inviteMode === 'have' && isGuest ? t('onboarding.guest.codeLater')
+    : t('onboarding.step3.connectLater', { place: t('common:nav.myTherapist') });
 
   // A legacy draft may hold an age range; anything but under_18 there is an adult.
   const confirmedAdult = !!demoAge && demoAge !== 'under_18';
@@ -352,7 +369,7 @@ export default function Onboarding() {
         step: TOTAL, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails,
         demoAge, demoTherapyType, demoRegion, eligibility,
         therapistInvite: pendingInvite,
-        inviteCode: inviteCode.trim(), ready: true, redirectAfter: next, savedAt: Date.now(),
+        inviteCode: chosenCode, ready: true, redirectAfter: next, savedAt: Date.now(),
       });
       try { localStorage.setItem(ROLE_KEY, 'client'); } catch { /* optional */ }
       navigate(`/auth?mode=signup${invitedEmail ? `&email=${encodeURIComponent(invitedEmail)}` : ''}${next ? `&redirect=${encodeURIComponent(next)}` : ''}`);
@@ -449,13 +466,13 @@ export default function Onboarding() {
 
       // The code is normally redeemed inline on the invite step. This is the
       // safety net for anyone who typed one and pressed straight through.
-      if (hasTherapist === 'yes' && !inviteConnected && inviteCode.trim().length > 0) {
+      if (hasTherapist === 'yes' && !inviteConnected && chosenCode.length > 0) {
         // This is a best-effort safety net, not the main account write
         // above — a failure here (bad code, network blip) must never skip
         // scheduling the redirect below and leave the person stuck on the
         // "taking you to your space" screen with no way forward.
         try {
-          const { data } = await supabase.rpc('redeem_invite_code' as any, { _code: inviteCode.trim() });
+          const { data } = await supabase.rpc('redeem_invite_code' as any, { _code: chosenCode });
           const res = (data ?? {}) as { ok?: boolean; therapist_name?: string | null };
           if (res.ok) {
             toast({
@@ -677,77 +694,79 @@ export default function Onboarding() {
                   <Trans i18nKey="onboarding.step3.heading" t={t} components={{ 1: <em className="text-gold-ink not-italic italic" /> }} />
                 </h2>
 
-                <p className="text-[15px] leading-relaxed text-muted-foreground">{t('onboarding.step3.lead', 'Connecting lets your therapist see how the time between sessions is going and send you things to practise. You choose what they see.')}</p>
+                <p className="!mt-3 text-base leading-relaxed text-muted-foreground">{t('onboarding.step3.lead')}</p>
 
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="group" aria-label={t('onboarding.step3.chooseHow', 'How would you like to connect?')}>
+                <div className="space-y-2" role="group" aria-label={t('onboarding.step3.chooseHow')}>
                   {([
                     { id: 'have', label: t('onboarding.step3.haveInviteLink') },
                     { id: 'invite', label: t('onboarding.step3.inviteMyTherapist') },
                   ] as const).map((opt, i) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={inviteMode === opt.id}
-                      onClick={() => setInviteMode(opt.id)}
-                      style={{ '--i': i } as CSSProperties}
-                      className={cn(
-                        'tl-opt-in min-h-14 rounded-2xl border px-5 text-start text-[15px] font-medium transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
-                        inviteMode === opt.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
+                    <div key={opt.id}>
+                      <button
+                        type="button"
+                        aria-pressed={inviteMode === opt.id}
+                        onClick={() => setInviteMode(opt.id)}
+                        style={{ '--i': i } as CSSProperties}
+                        className={cn(
+                          'tl-opt-in flex min-h-16 w-full items-center justify-between gap-3 rounded-2xl border px-5 py-3 text-start text-base font-medium transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.99]',
+                          inviteMode === opt.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
+                        )}
+                      >
+                        {opt.label}
+                        {inviteMode === opt.id && <Check className="h-5 w-5 shrink-0" aria-hidden="true" />}
+                      </button>
+                      {/* What they need opens right under the way they chose. */}
+                      {inviteMode === opt.id && (
+                        <div className="pb-3 pt-4">
+                          {opt.id === 'have' ? (
+                              isGuest ? (
+                                <div className="space-y-2">
+                                  <Label htmlFor="guest-invite-code">{t('onboarding.step3.inviteLinkLabel')}</Label>
+                                  <Input
+                                    id="guest-invite-code"
+                                    value={inviteCode}
+                                    onChange={(e) => setInviteCode(e.target.value.slice(0, 300))}
+                                    autoComplete="off"
+                                    maxLength={300}
+                                  />
+                                </div>
+                              ) : (
+                                <InviteCodeRedeemer
+                                  label={t('onboarding.step3.inviteLinkLabel')}
+                                  helper=""
+                                  onCodeChange={setInviteCode}
+                                  onConnected={() => {
+                                    setInviteConnected(true);
+                                    setInviteCode('');
+                                  }}
+                                  onSkip={() => {
+                                    setInviteCode('');
+                                    goNext();
+                                  }}
+                                />
+                              )
+                          ) : (
+                              <div className="space-y-4">
+                                <div className="space-y-2">
+                                  <Label htmlFor="onb-therapist-name">{t('onboarding.step3.therapistNameLabel')}</Label>
+                                  <Input id="onb-therapist-name" value={invTherapistName} onChange={(e) => setInvTherapistName(e.target.value)} placeholder={t('onboarding.step3.therapistNamePlaceholder')} maxLength={120} />
+                                </div>
+                                <div className="space-y-2">
+                                  <Label htmlFor="onb-therapist-email">{t('onboarding.step3.therapistEmailLabel')}</Label>
+                                  <Input id="onb-therapist-email" type="email" inputMode="email" autoComplete="off" value={invTherapistEmail} onChange={(e) => { setInvTherapistEmail(e.target.value); setInvEmailWrong(false); }} aria-invalid={invEmailWrong} aria-describedby={invEmailWrong ? 'onb-therapist-email-wrong' : undefined} placeholder={t('onboarding.step3.therapistEmailPlaceholder')} maxLength={200} />
+                                  {invEmailWrong && <p id="onb-therapist-email-wrong" role="alert" className="text-sm text-destructive">{t('onboarding.step3.invalidEmailDescription')}</p>}
+                                </div>
+                                <div className="space-y-2">
+                                  <Label htmlFor="onb-therapist-note">{t('onboarding.step3.personalNoteLabel')} <span className="text-muted-foreground font-normal">{t('onboarding.step3.optional')}</span></Label>
+                                  <Input id="onb-therapist-note" value={invNote} onChange={(e) => setInvNote(e.target.value)} placeholder={t('onboarding.step3.personalNotePlaceholder')} maxLength={280} />
+                                </div>
+                              </div>
+                          )}
+                        </div>
                       )}
-                    >
-                      {opt.label}
-                    </button>
+                    </div>
                   ))}
                 </div>
-
-                {inviteMode === 'have' ? (
-                  isGuest ? (
-                    <div className="space-y-2">
-                      <Label htmlFor="guest-invite-code">{t('onboarding.step3.inviteLinkLabel')}</Label>
-                      <Input
-                        id="guest-invite-code"
-                        value={inviteCode}
-                        onChange={(e) => setInviteCode(e.target.value.slice(0, 300))}
-                        autoComplete="off"
-                        maxLength={300}
-                      />
-                      <p className="text-xs text-muted-foreground">{t('onboarding.guest.codeLater', "We'll connect you once your account is created.")}</p>
-                    </div>
-                  ) : (
-                    <InviteCodeRedeemer
-                      label={t('onboarding.step3.inviteLinkLabel')}
-                      helper={t('onboarding.step3.inviteLinkHelper')}
-                      onCodeChange={setInviteCode}
-                      onConnected={() => {
-                        setInviteConnected(true);
-                        setInviteCode('');
-                      }}
-                      onSkip={() => {
-                        setInviteCode('');
-                        goNext();
-                      }}
-                    />
-                  )
-                ) : (
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="onb-therapist-name">{t('onboarding.step3.therapistNameLabel')}</Label>
-                      <Input id="onb-therapist-name" value={invTherapistName} onChange={(e) => setInvTherapistName(e.target.value)} placeholder={t('onboarding.step3.therapistNamePlaceholder')} maxLength={120} />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="onb-therapist-email">{t('onboarding.step3.therapistEmailLabel')}</Label>
-                      <Input id="onb-therapist-email" type="email" inputMode="email" autoComplete="off" value={invTherapistEmail} onChange={(e) => setInvTherapistEmail(e.target.value)} placeholder={t('onboarding.step3.therapistEmailPlaceholder')} maxLength={200} />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="onb-therapist-note">{t('onboarding.step3.personalNoteLabel')} <span className="text-muted-foreground font-normal">{t('onboarding.step3.optional')}</span></Label>
-                      <Input id="onb-therapist-note" value={invNote} onChange={(e) => setInvNote(e.target.value)} placeholder={t('onboarding.step3.personalNotePlaceholder')} maxLength={280} />
-                    </div>
-                    <p className="rounded-2xl bg-muted/50 p-4 text-[13.5px] leading-relaxed text-muted-foreground">
-                      {t('onboarding.step3.inviteAfterSetup', 'Nothing is sent yet. When your setup is finished we show you exactly what your therapist will be able to see, and the invitation goes out only when you agree.')}
-                    </p>
-                  </div>
-                )}
-                <p className="text-xs text-muted-foreground">{t('onboarding.step3.skipNote', 'Not ready? Leave this empty and carry on. You can connect later from My therapist.')}</p>
               </motion.div>
             )}
 
@@ -846,8 +865,8 @@ export default function Onboarding() {
               short ones it follows the answer, so it can never cover it. */}
           <div className={cn('mt-8', step >= 4 && 'sticky bottom-0 z-10 -mx-6 bg-background/95 px-6 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none')}>
             {step < TOTAL ? (
-              <Button onClick={goNext} disabled={!canNext} className={MAIN_BUTTON}>
-                {(nothingAdded || (step === 3 && inviteCode.trim().length === 0 && !pendingInvite && !inviteConnected)) ? t('onboarding.skip') : t('onboarding.continue')}
+              <Button onClick={goNext} disabled={!canNext} className={cn(MAIN_BUTTON, skipsConnecting && 'border border-card-border bg-card text-foreground hover:bg-card hover:border-primary/40')}>
+                {skipsConnecting ? t('common:inviteCodeRedeemer.skipForNow') : nothingAdded ? t('onboarding.skip') : t('onboarding.continue')}
               </Button>
             ) : (
               <Button onClick={handleComplete} disabled={!canNext || submitting} className={MAIN_BUTTON}>
@@ -855,8 +874,8 @@ export default function Onboarding() {
               </Button>
             )}
           </div>
-          {isGuest && (
-            <p className="mt-3 text-balance text-center text-sm text-muted-foreground">{t('onboarding.guest.storedNote')}</p>
+          {(isGuest || step === 3) && (
+            <p className="mt-3 text-balance text-center text-sm text-muted-foreground">{step === 3 ? connectNote : t('onboarding.guest.storedNote')}</p>
           )}
 
           {isGuest && step === 1 && (

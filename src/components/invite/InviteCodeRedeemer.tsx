@@ -155,7 +155,7 @@ export function InviteCodeRedeemer({
           placeholder={t('inviteCodeRedeemer.placeholder')}
           maxLength={200}
           aria-invalid={!!error}
-          aria-describedby={error ? 'invite-code-error' : 'invite-code-helper'}
+          aria-describedby={error ? 'invite-code-error' : helper !== '' ? 'invite-code-helper' : undefined}
         />
         <Button type="button" onClick={redeem} disabled={busy || code.trim().length === 0}>
           {busy ? <BrandLoader className="h-4 w-4 animate-spin" /> : t('inviteCodeRedeemer.connect')}
@@ -178,7 +178,7 @@ export function InviteCodeRedeemer({
             )}
           </div>
         </div>
-      ) : (
+      ) : helper !== '' && (
         <p id="invite-code-helper" className="text-xs text-muted-foreground">
           {helper ?? t('inviteCodeRedeemer.helper')}
         </p>
