@@ -1,9 +1,8 @@
 import { BrandLoader } from '@/components/BrandLoader';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { z } from 'zod';
-import { Lock, ArrowRight, Eye, EyeOff, CheckCircle } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, CheckCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,23 +13,11 @@ import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { AuthPhotoFrame } from '@/components/auth/AuthPhotoFrame';
+import { classifySignInFailure } from '@/lib/signInFailure';
+import { cn } from '@/lib/utils';
 import { useSay } from '@/i18n/plain';
 
-const FORM_ERRORS = {
-  email: 'Please enter a valid email address',
-  short: 'Password must be at least 6 characters',
-  mismatch: "Passwords don't match",
-};
-
-const passwordSchema = z
-  .object({
-    password: z.string().min(6, FORM_ERRORS.short),
-    confirmPassword: z.string().min(6, FORM_ERRORS.short),
-  })
-  .refine((d) => d.password === d.confirmPassword, {
-    message: FORM_ERRORS.mismatch,
-    path: ['confirmPassword'],
-  });
+const MIN_LENGTH = 6;
 
 type Status = 'verifying' | 'ready' | 'invalid' | 'updated';
 
@@ -52,9 +39,9 @@ export default function ResetPassword() {
 
   const [status, setStatus] = useState<Status>('verifying');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [errors, setErrors] = useState<{ password?: string; confirmPassword?: string }>({});
+  const [problem, setProblem] = useState<string | null>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -103,37 +90,33 @@ export default function ResetPassword() {
     };
   }, []);
 
-  const validate = () => {
-    try {
-      passwordSchema.parse({ password, confirmPassword });
-      setErrors({});
-      return true;
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        const fieldErrors: { password?: string; confirmPassword?: string } = {};
-        error.issues.forEach((err) => {
-          if (err.path[0] === 'password') fieldErrors.password = t('errors.passwordTooShort');
-          if (err.path[0] === 'confirmPassword') fieldErrors.confirmPassword = t('errors.passwordsMismatch');
-        });
-        setErrors(fieldErrors);
-      }
-      return false;
-    }
+  // The link signs the person in just to change the password, so leaving
+  // without saving signs them out again.
+  const leave = async () => {
+    await supabase.auth.signOut({ scope: 'local' });
+    navigate('/auth', { replace: true });
+  };
+
+  const showProblem = (words: string) => {
+    setProblem(words);
+    passwordRef.current?.focus();
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (password.length < MIN_LENGTH) {
+      showProblem(t('errors.passwordTooShort'));
+      return;
+    }
+    setProblem(null);
     setSubmitting(true);
     try {
       const { error } = await supabase.auth.updateUser({ password });
       if (error) {
-        console.error('updateUser failed', error);
-        toast({
-          title: t('errors.generic'),
-          description: t('errors.generic'),
-          variant: 'destructive',
-        });
+        showProblem(error.code === 'same_password' ? t('updatePassword.samePassword')
+          : error.code === 'weak_password' ? t('updatePassword.weakPassword')
+          : classifySignInFailure(error) === 'network' ? say('Please check your connection and try again.')
+          : t('errors.generic'));
         return;
       }
       // Invalidate the recovery session so the same email link cannot be
@@ -178,12 +161,7 @@ export default function ResetPassword() {
           >
             {t('resetLink.requestNewLink')}
           </Button>
-          <p className="mt-14 text-[15px] text-muted-foreground [@media(min-height:740px)]:max-lg:mt-32">
-            {t('onboarding.step1.dangerLine')}{' '}
-            <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              {t('onboarding.step1.dangerLink')}
-            </Link>
-          </p>
+          <HelpLine />
         </div>
       </AuthPhotoFrame>
     );
@@ -222,86 +200,65 @@ export default function ResetPassword() {
     );
   }
 
-  // ── Ready — show the new-password form ───────────────────────────────────
+  // ── Ready: choose the new password ───────────────────────────────────────
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <div className="flex-1 flex items-center justify-center p-4">
-        <div className="w-full max-w-md">
-          <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-            <TheralinkLogo size="lg" />
-            <span className="font-display font-light text-2xl tracking-tight text-foreground">
-              Thera<span className="text-primary">link</span>
-            </span>
-          </Link>
-          <Card className="border-border shadow-medium animate-scale-in">
-            <CardHeader>
-              <CardTitle className="font-display font-light text-2xl">{t('updatePassword.title')}</CardTitle>
-              <CardDescription>{t('updatePassword.subtitle')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="password">{t('updatePassword.password')}</Label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      placeholder={t('updatePassword.passwordPlaceholder')}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className={`pl-10 pr-10 ${errors.password ? 'border-destructive' : ''}`}
-                      required
-                      autoComplete="new-password"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                      aria-label={showPassword ? t('updatePassword.hidePassword') : t('updatePassword.showPassword')}
-                    >
-                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
-                  </div>
-                  {errors.password && <p className="text-sm text-destructive">{say(errors.password)}</p>}
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="confirmPassword">{t('updatePassword.confirmPassword')}</Label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      id="confirmPassword"
-                      type={showPassword ? 'text' : 'password'}
-                      placeholder={t('updatePassword.confirmPasswordPlaceholder')}
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      className={`pl-10 ${errors.confirmPassword ? 'border-destructive' : ''}`}
-                      required
-                      autoComplete="new-password"
-                    />
-                  </div>
-                  {errors.confirmPassword && <p className="text-sm text-destructive">{say(errors.confirmPassword)}</p>}
-                </div>
-
-                <Button type="submit" variant="hero" className="w-full" disabled={submitting}>
-                  {submitting ? (
-                    <>
-                      <BrandLoader className="h-4 w-4 animate-spin" />
-                      {t('updatePassword.updating')}
-                    </>
-                  ) : (
-                    <>
-                      {t('updatePassword.submit')}
-                      <ArrowRight className="h-4 w-4" />
-                    </>
-                  )}
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
-        </div>
+    <AuthPhotoFrame onBack={() => void leave()}>
+      <div className="w-full max-w-md pt-2 lg:pt-0 [@media(min-height:740px)]:max-lg:pt-6">
+        <h1 className="mx-auto mb-7 max-w-[17rem] text-balance text-center font-display text-3xl leading-tight tracking-tight text-foreground min-[360px]:text-[34px] md:text-4xl lg:mx-0 lg:max-w-none lg:text-start">
+          <Trans t={t} i18nKey="updatePassword.title" components={{ em: <em className="font-light not-italic text-gold-ink" /> }} />
+        </h1>
+        <form onSubmit={handleSubmit} noValidate>
+          <Label htmlFor="password">{t('updatePassword.password')}</Label>
+          <div className="relative mt-2">
+            <Input
+              ref={passwordRef}
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={cn('h-[52px] rounded-full px-5 pe-14 md:text-base', problem && 'border-destructive')}
+              required
+              autoComplete="new-password"
+              autoCapitalize="none"
+              spellCheck={false}
+              aria-invalid={!!problem}
+              aria-describedby="password-note"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute end-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              aria-label={showPassword ? t('updatePassword.hidePassword') : t('updatePassword.showPassword')}
+            >
+              {showPassword ? <EyeOff className="h-5 w-5" aria-hidden="true" /> : <Eye className="h-5 w-5" aria-hidden="true" />}
+            </button>
+          </div>
+          <p id="password-note" role={problem ? 'alert' : undefined} className={cn('mt-2 ps-1 text-sm', problem ? 'text-destructive' : 'text-muted-foreground')}>
+            {problem ?? t('updatePassword.hint')}
+          </p>
+          <Button
+            type="submit"
+            disabled={submitting}
+            className="mt-6 h-auto min-h-[54px] w-full whitespace-normal rounded-full bg-forest py-2.5 text-base font-semibold text-forest-foreground hover:bg-forest/90"
+          >
+            {submitting ? t('updatePassword.updating') : t('updatePassword.submit')}
+          </Button>
+        </form>
+        <HelpLine />
       </div>
-    </div>
+    </AuthPhotoFrame>
+  );
+}
+
+/** Someone in crisis may be locked out: help never needs an account. */
+function HelpLine() {
+  const { t } = useTranslation('auth');
+  return (
+    <p className="mt-14 text-center text-[15px] text-muted-foreground [@media(min-height:740px)]:max-lg:mt-24">
+      {t('onboarding.step1.dangerLine')}{' '}
+      <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        {t('onboarding.step1.dangerLink')}
+      </Link>
+    </p>
   );
 }

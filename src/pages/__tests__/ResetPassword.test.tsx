@@ -1,6 +1,6 @@
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@/test/test-utils';
+import { fireEvent, render, screen, waitFor } from '@/test/test-utils';
 import { mockSupabaseClient } from '@/test/mocks/supabase';
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: mockSupabaseClient }));
@@ -16,5 +16,50 @@ describe('an old password link', () => {
     expect(screen.getByRole('button', { name: 'Back' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Get help now' })).toHaveAttribute('href', '/get-help');
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('a working password link', () => {
+  const open = async () => {
+    mockSupabaseClient.auth.getSession.mockResolvedValueOnce({ data: { session: { user: { id: 'u1' } } }, error: null });
+    const result = render(<ResetPassword />);
+    await screen.findByRole('heading', { name: 'Choose a new password' });
+    return result;
+  };
+  const save = (password: string) => {
+    fireEvent.change(screen.getByLabelText('New password'), { target: { value: password } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save password' }));
+  };
+
+  it('says the rule from the start and refuses a short password on the page', async () => {
+    const { container } = await open();
+    expect(screen.getByText('At least 6 characters')).toBeInTheDocument();
+    save('abc');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Password must be at least 6 characters');
+    expect(screen.getByLabelText('New password')).toHaveFocus();
+    expect(mockSupabaseClient.auth.updateUser).not.toHaveBeenCalled();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('keeps what was typed when saving fails, and says why', async () => {
+    await open();
+    mockSupabaseClient.auth.updateUser.mockResolvedValueOnce({ error: { code: 'same_password', status: 422, message: 'x' } });
+    save('sunflower9');
+    expect(await screen.findByRole('alert')).toHaveTextContent("That's already your password.");
+    expect(screen.getByLabelText('New password')).toHaveValue('sunflower9');
+  });
+
+  it('saves the new password', async () => {
+    await open();
+    mockSupabaseClient.auth.updateUser.mockResolvedValueOnce({ error: null });
+    save('sunflower9');
+    await waitFor(() => expect(mockSupabaseClient.auth.updateUser).toHaveBeenCalledWith({ password: 'sunflower9' }));
+    expect(await screen.findByText('Password Updated')).toBeInTheDocument();
+  });
+
+  it('signs out on this device when someone goes back without saving', async () => {
+    await open();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    await waitFor(() => expect(mockSupabaseClient.auth.signOut).toHaveBeenCalledWith({ scope: 'local' }));
   });
 });

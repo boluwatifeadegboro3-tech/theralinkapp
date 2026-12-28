@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { readGuestDraft } from '@/lib/guestOnboarding';
 import { Trans, useTranslation } from 'react-i18next';
-import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, Users, BookOpenCheck } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ArrowLeft, Users, BookOpenCheck } from 'lucide-react';
 import { lovable } from '@/integrations/lovable/index';
 import { Checkbox } from '@/components/ui/checkbox';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -11,7 +11,6 @@ import authMistyRiver from '@/assets/auth-misty-river.webp';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { SplashScreen } from '@/components/SplashScreen';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -47,7 +46,6 @@ interface QuestionnaireResponses {
 const FORM_ERRORS = {
   email: 'Please enter a valid email address',
   short: 'Password must be at least 6 characters',
-  mismatch: "Passwords don't match",
 };
 
 const authSchema = z.object({
@@ -59,15 +57,7 @@ const emailSchema = z.object({
   email: z.string().trim().email(FORM_ERRORS.email),
 });
 
-const passwordSchema = z.object({
-  password: z.string().min(6, FORM_ERRORS.short),
-  confirmPassword: z.string().min(6, FORM_ERRORS.short),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: FORM_ERRORS.mismatch,
-  path: ["confirmPassword"],
-});
-
-type AuthMode = 'login' | 'signup' | 'reset' | 'update-password';
+type AuthMode = 'login' | 'signup' | 'reset';
 
 const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
@@ -91,11 +81,9 @@ export default function Auth() {
   // email the person already entered, so they only need to set a password.
   const [email, setEmail] = useState(() => (searchParams.get('email') || '').trim().slice(0, 254));
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [passwordUpdated, setPasswordUpdated] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string; terms?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; password?: string; terms?: string }>({});
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [referralCode] = useState(() => localStorage.getItem(REFERRAL_CODE_KEY) || '');
@@ -161,7 +149,7 @@ export default function Auth() {
   // the dashboard: its own guard keeps waiting, then offers Try again, rather
   // than leaving the sign-in form sitting there looking frozen.
   useEffect(() => {
-    if (authLoading || !user || profile || checkingMfa || mfaFactorId || mode === 'update-password') return;
+    if (authLoading || !user || profile || checkingMfa || mfaFactorId) return;
     const t = window.setTimeout(() => {
       const redirectParam = searchParams.get('redirect') || sessionStorage.getItem('theralink_oauth_redirect');
       const safe = safeAuthDestination(redirectParam) || '/dashboard';
@@ -187,7 +175,7 @@ export default function Auth() {
 
   useEffect(() => {
     let cancelled = false;
-    if (!authLoading && user && !checkingMfa && !mfaFactorId && mode !== 'update-password') {
+    if (!authLoading && user && !checkingMfa && !mfaFactorId) {
       if (profile !== null) {
         const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
         if (storedRef && !profile.onboarding_completed) processReferralCode(user.id);
@@ -254,7 +242,6 @@ export default function Auth() {
   const validateForm = () => {
     try {
       if (mode === 'reset') emailSchema.parse({ email });
-      else if (mode === 'update-password') passwordSchema.parse({ password, confirmPassword });
       else if (mode === 'login') z.object({ email: emailSchema.shape.email, password: z.string().min(1) }).parse({ email, password });
       else authSchema.parse({ email, password });
       if (mode === 'signup' && !agreedToTerms) {
@@ -272,11 +259,10 @@ export default function Auth() {
       return true;
     } catch (error) {
       if (error instanceof z.ZodError) {
-        const fieldErrors: { email?: string; password?: string; confirmPassword?: string } = {};
+        const fieldErrors: { email?: string; password?: string } = {};
         error.issues.forEach((err) => {
           if (err.path[0] === 'email') fieldErrors.email = t('errors.invalidEmail');
           if (err.path[0] === 'password') fieldErrors.password = t('errors.passwordTooShort');
-          if (err.path[0] === 'confirmPassword') fieldErrors.confirmPassword = t('errors.passwordsMismatch');
         });
         setErrors(fieldErrors);
       }
@@ -409,15 +395,7 @@ export default function Auth() {
     if (!validateForm()) return;
     setLoading(true);
     try {
-      if (mode === 'update-password') {
-        const { error } = await supabase.auth.updateUser({ password });
-        if (error) {
-          toast({ title: t('errors.generic'), description: error.message, variant: 'destructive' });
-        } else {
-          setPasswordUpdated(true);
-          toast({ title: t('updatePassword.success.title'), description: t('updatePassword.success.message') });
-        }
-      } else if (mode === 'reset') {
+      if (mode === 'reset') {
         await sendPasswordLink();
       } else if (mode === 'signup') {
         track({ eventName: 'signup_started' });
@@ -575,7 +553,6 @@ export default function Auth() {
     setFormError(null);
     setCredentialsFailed(false);
     setLinkSentTo(null);
-    setPasswordUpdated(false);
   };
 
   // Signed in and on the way to the right screen: show the calm branded
@@ -602,40 +579,10 @@ export default function Auth() {
   // One mark for the whole wait, including while someone is known but their
   // account is still loading: that gap used to flash the sign-in form at
   // people coming back from Google.
-  const choosingPassword = mode === 'update-password' || mode === 'reset';
+  const choosingPassword = mode === 'reset';
   const onTheWayIn = !!user && !checkingMfa && !mfaFactorId && !choosingPassword;
   if (onTheWayIn || (!user && (authLoading || oauthReturning))) {
     return <SplashScreen branded />;
-  }
-
-  if (passwordUpdated) {
-    return (
-      <div className="auth-page min-h-screen flex flex-col bg-background">
-        <div className="flex-1 flex items-center justify-center p-4">
-          <div className="w-full max-w-md">
-            <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-              <TheralinkLogo size="lg" />
-              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
-            </Link>
-            <Card className="border-border shadow-medium animate-scale-in">
-              <CardHeader className="text-center">
-                <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle className="h-8 w-8 text-success" />
-                </div>
-                <CardTitle className="font-display font-light text-2xl">{t('updatePassword.success.title')}</CardTitle>
-                <CardDescription>{t('updatePassword.success.message')}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button variant="hero" className="w-full" onClick={() => navigate('/dashboard')}>
-                  {t('continue', { ns: 'common', defaultValue: 'Continue to Dashboard' })}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
-    );
   }
 
   if ((mode === 'login' || mode === 'signup') && !mfaFactorId && !showEmail) {
@@ -822,22 +769,20 @@ export default function Auth() {
         <div className="w-full max-w-md">
           <div className="mb-6 text-center lg:text-left">
             <h2 className="font-display text-3xl min-[360px]:text-[34px] md:text-4xl text-foreground tracking-tight leading-tight">
-              {mode === 'update-password' ? t('updatePassword.title')
-                : mode === 'reset' ? <Trans t={t} i18nKey="reset.title" components={{ em: <em className="text-gold-ink not-italic font-light" /> }} />
+              {mode === 'reset' ? <Trans t={t} i18nKey="reset.title" components={{ em: <em className="text-gold-ink not-italic font-light" /> }} />
                 : mode === 'signup' ? <Trans t={t} i18nKey="authPage.createYourAccount" components={{ em: <em className="text-gold-ink not-italic italic font-light" /> }} />
                 : <Trans t={t} i18nKey="authPage.welcomeBack" components={{ em: <em className="text-gold-ink not-italic italic font-light" /> }} />}
             </h2>
             {mode !== 'login' && (
               <p className={cn('text-muted-foreground', mode === 'reset' ? 'mt-3 text-[17px] leading-relaxed' : 'mt-1 text-sm')}>
-                {mode === 'update-password' ? t('updatePassword.subtitle')
-                  : mode === 'reset' ? t('reset.intro')
+                {mode === 'reset' ? t('reset.intro')
                   : t('authPage.startJourneyToday')}
               </p>
             )}
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {mode !== 'update-password' && !mfaFactorId && (
+            {!mfaFactorId && (
               <div className="space-y-2">
                 <Label htmlFor="email">{t('login.email')}</Label>
                 <div className="relative">
@@ -861,10 +806,10 @@ export default function Auth() {
               </div>
             )}
 
-            {!mfaFactorId && (mode === 'login' || mode === 'signup' || mode === 'update-password') && (
+            {!mfaFactorId && (mode === 'login' || mode === 'signup') && (
               <div className="space-y-2">
                 <Label htmlFor="password">
-                  {mode === 'update-password' ? t('updatePassword.password') : t('login.password')}
+                  {t('login.password')}
                 </Label>
                 <div className="relative">
                   <Input
@@ -923,28 +868,6 @@ export default function Auth() {
               </div>
             )}
 
-            {mode === 'update-password' && (
-              <div className="space-y-2">
-                <Label htmlFor="confirmPassword">{t('updatePassword.confirmPassword')}</Label>
-                <div className="relative">
-                  <Input
-                    id="confirmPassword"
-                    autoComplete="new-password"
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder={t('updatePassword.confirmPasswordPlaceholder')}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className={cn(authField, errors.confirmPassword && 'border-destructive')}
-                    required
-                  />
-                </div>
-                {errors.confirmPassword && <p className="text-sm text-destructive">{say(errors.confirmPassword)}</p>}
-              </div>
-            )}
-
-
-
-
             {mode === 'login' && !mfaFactorId && !wrongPassword && (
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
@@ -996,7 +919,6 @@ export default function Auth() {
             <Button type="submit" className="h-auto min-h-[54px] w-full whitespace-normal rounded-full bg-forest text-base font-semibold text-forest-foreground hover:bg-forest/90" disabled={loading}>
               {loading
                 ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })
-                : mode === 'update-password' ? t('updatePassword.submit')
                 : mode === 'reset' ? t('reset.submit')
                 : mfaFactorId ? t('authPage.mfa.verifyAndContinue')
                 : mode === 'signup' ? t('signup.submit')
@@ -1015,42 +937,40 @@ export default function Auth() {
             )}
           </form>
 
-          {mode !== 'update-password' && (
-            <div className="mt-4 text-center space-y-3">
-              {mode !== 'reset' && !wrongPassword && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => handleModeChange(mode === 'signup' ? 'login' : 'signup')}
-                    className="min-h-11 rounded text-[15px] text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {mode === 'signup' ? t('signup.hasAccount') : t('login.noAccount')}{' '}
-                    <span className="font-semibold text-forest underline-offset-4 hover:underline">
-                      {mode === 'signup' ? t('signup.loginLink') : t('login.signupLink')}
-                    </span>
-                  </button>
-                  {/* Therapist sign-up link */}
-                  {mode === 'signup' && (
-                    <div className="pt-2 border-t border-border">
-                      <p className="text-xs text-muted-foreground">
-                        {t('authPage.areYouTherapist')}{' '}
-                        <Link to="/become-therapist" className="text-primary hover:underline font-medium">
-                          {t('authPage.applyToJoinAsProfessional')}
-                        </Link>
-                      </p>
-                    </div>
-                  )}
-                </>
-              )}
-              {/* Someone in crisis may be locked out: help never needs an account. */}
-              <p className={cn('text-[15px] text-muted-foreground', wrongPassword || mode === 'reset' ? 'mt-8' : '-mt-2')}>
-                {t('onboarding.step1.dangerLine')}{' '}
-                <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  {t('onboarding.step1.dangerLink')}
-                </Link>
-              </p>
-            </div>
-          )}
+          <div className="mt-4 text-center space-y-3">
+            {mode !== 'reset' && !wrongPassword && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleModeChange(mode === 'signup' ? 'login' : 'signup')}
+                  className="min-h-11 rounded text-[15px] text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {mode === 'signup' ? t('signup.hasAccount') : t('login.noAccount')}{' '}
+                  <span className="font-semibold text-forest underline-offset-4 hover:underline">
+                    {mode === 'signup' ? t('signup.loginLink') : t('login.signupLink')}
+                  </span>
+                </button>
+                {/* Therapist sign-up link */}
+                {mode === 'signup' && (
+                  <div className="pt-2 border-t border-border">
+                    <p className="text-xs text-muted-foreground">
+                      {t('authPage.areYouTherapist')}{' '}
+                      <Link to="/become-therapist" className="text-primary hover:underline font-medium">
+                        {t('authPage.applyToJoinAsProfessional')}
+                      </Link>
+                    </p>
+                  </div>
+                )}
+              </>
+            )}
+            {/* Someone in crisis may be locked out: help never needs an account. */}
+            <p className={cn('text-[15px] text-muted-foreground', wrongPassword || mode === 'reset' ? 'mt-8' : '-mt-2')}>
+              {t('onboarding.step1.dangerLine')}{' '}
+              <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                {t('onboarding.step1.dangerLink')}
+              </Link>
+            </p>
+          </div>
         </div>
         )}
     </AuthPhotoFrame>
