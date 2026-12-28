@@ -2,14 +2,11 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { ArrowRight, Eye, EyeOff, CheckCircle } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
-import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { AuthPhotoFrame } from '@/components/auth/AuthPhotoFrame';
@@ -35,7 +32,6 @@ export default function ResetPassword() {
   usePageMeta(PAGE_META.auth);
   const { t } = useTranslation('auth');
   const navigate = useNavigate();
-  const { toast } = useToast();
 
   const [status, setStatus] = useState<Status>('verifying');
   const [password, setPassword] = useState('');
@@ -43,6 +39,13 @@ export default function ResetPassword() {
   const [problem, setProblem] = useState<string | null>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [savedFor, setSavedFor] = useState('');
+  const savedRef = useRef<HTMLHeadingElement>(null);
+
+  // The form has gone, so say the new heading to anyone listening.
+  useEffect(() => {
+    if (status === 'updated') savedRef.current?.focus();
+  }, [status]);
 
   useEffect(() => {
     let cancelled = false;
@@ -111,7 +114,7 @@ export default function ResetPassword() {
     setProblem(null);
     setSubmitting(true);
     try {
-      const { error } = await supabase.auth.updateUser({ password });
+      const { data, error } = await supabase.auth.updateUser({ password });
       if (error) {
         showProblem(error.code === 'same_password' ? t('updatePassword.samePassword')
           : error.code === 'weak_password' ? t('updatePassword.weakPassword')
@@ -119,16 +122,13 @@ export default function ResetPassword() {
           : t('errors.generic'));
         return;
       }
-      // Invalidate the recovery session so the same email link cannot be
-      // reused to change the password again.
-      await supabase.auth.signOut();
+      // Sign out on every device, so whoever else had got in is out and this
+      // email link's session cannot change the password again. If the server
+      // cannot be reached, at least this device forgets it.
+      const { error: signOutError } = await supabase.auth.signOut();
+      if (signOutError) await supabase.auth.signOut({ scope: 'local' });
+      setSavedFor(data.user?.email ?? '');
       setStatus('updated');
-      toast({
-        title: t('updatePassword.success.title'),
-        description: t('updatePassword.success.message'),
-      });
-      // Send the user back to sign in with the new password.
-      setTimeout(() => navigate('/auth?mode=login', { replace: true }), 1500);
     } finally {
       setSubmitting(false);
     }
@@ -169,34 +169,24 @@ export default function ResetPassword() {
 
   // ── Success ──────────────────────────────────────────────────────────────
   if (status === 'updated') {
+    // The email travels in history state, never in the address.
+    const signIn = () => navigate('/auth?mode=login', { replace: true, state: { email: savedFor } });
     return (
-      <div className="min-h-screen flex flex-col bg-background">
-        <div className="flex-1 flex items-center justify-center p-4">
-          <div className="w-full max-w-md">
-            <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-              <TheralinkLogo size="lg" />
-              <span className="font-display font-light text-2xl tracking-tight text-foreground">
-                Thera<span className="text-primary">link</span>
-              </span>
-            </Link>
-            <Card className="border-border shadow-medium animate-scale-in">
-              <CardHeader className="text-center">
-                <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle className="h-8 w-8 text-success" />
-                </div>
-                <CardTitle className="font-display font-light text-2xl">{t('updatePassword.success.title')}</CardTitle>
-                <CardDescription>{t('updatePassword.success.message')}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button variant="hero" className="w-full" onClick={() => navigate('/auth?mode=login', { replace: true })}>
-                  {t('resetLink.continueToSignIn')}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+      <AuthPhotoFrame onBack={signIn}>
+        <div className="w-full max-w-md pt-2 text-center lg:pt-0 [@media(min-height:740px)]:max-lg:pt-20">
+          <h1 ref={savedRef} tabIndex={-1} className="text-wrap font-display text-3xl leading-tight tracking-tight text-foreground outline-none min-[360px]:text-[34px] md:text-4xl">
+            <Trans t={t} i18nKey="updatePassword.success.title" components={{ em: <em className="inline-block font-light not-italic text-gold-ink" /> }} />
+          </h1>
+          <p className="mx-auto mt-4 max-w-[19rem] text-balance text-[17px] leading-relaxed text-muted-foreground">{t('updatePassword.success.message')}</p>
+          <Button
+            className="mt-8 h-auto min-h-[54px] w-full whitespace-normal rounded-full bg-forest py-2.5 text-base font-semibold text-forest-foreground hover:bg-forest/90"
+            onClick={signIn}
+          >
+            {t('login.submit')}
+          </Button>
+          <HelpLine />
         </div>
-      </div>
+      </AuthPhotoFrame>
     );
   }
 
