@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { AudiencePicker } from '@/components/landing/AudiencePicker';
 import { useTranslation } from 'react-i18next';
 import { BellRing, Layers, Search, ShieldCheck } from 'lucide-react';
 import workspaceHero from '@/assets/therapist-workspace-hero.webp';
@@ -60,13 +61,6 @@ export function TherapistLanding({ onAudienceChange, faq }: { onAudienceChange: 
     t('therapistLanding.p2', 'AI summarises. It never diagnoses or decides.'),
     t('therapistLanding.p3', 'You see only what clients choose to share.'),
   ];
-  const audiences: { key: string; label: string; active?: boolean; onClick?: () => void; to?: string }[] = [
-    { key: 'client', label: t('clientLanding.forMe', 'For me'), onClick: () => onAudienceChange('client') },
-    { key: 'therapist', label: t('clientLanding.forTherapists', "I'm a therapist"), active: true },
-    { key: 'org', label: t('clientLanding.forOrganisations', 'For organisations'), to: '/organisations' },
-  ];
-  // One row on every phone: the three choices sit side by side and never wrap.
-  const pill = 'inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-3 text-[12.5px] font-semibold transition-colors min-[400px]:px-4 min-[400px]:text-[13.5px]';
 
   return (
     // A wrapper (not a fragment) so the app-wide 'fill the width' rule for main > div skips these bounded sections.
@@ -75,22 +69,7 @@ export function TherapistLanding({ onAudienceChange, faq }: { onAudienceChange: 
         <img src={workspaceHero} alt="" width={1600} height={1000} fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.3)_40%,rgba(10,30,22,.9))]" />
         <div className="mx-auto w-full max-w-6xl px-5 pt-6 md:px-8">
-          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">{t('clientLanding.chooseOne', 'Choose one to start')}</p>
-          <div role="group" aria-label={t('clientLanding.chooseOne', 'Choose one to start')} className="mt-3 flex flex-nowrap gap-1.5 min-[400px]:gap-2">
-            {audiences.map((a) => a.to ? (
-              <Link key={a.key} to={a.to} className={`${pill} border-white/45 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25`}>{a.label}</Link>
-            ) : (
-              <button
-                key={a.key}
-                type="button"
-                aria-pressed={!!a.active}
-                onClick={a.onClick}
-                className={`${pill} ${a.active ? 'border-white bg-white text-forest' : 'border-white/45 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25'}`}
-              >
-                {a.label}
-              </button>
-            ))}
-          </div>
+          <AudiencePicker active="therapist" onChange={onAudienceChange} />
         </div>
         <div className="mx-auto mt-auto w-full max-w-6xl px-5 pb-10 pt-10 md:px-8 md:pb-16">
           <div className="max-w-[600px]">
