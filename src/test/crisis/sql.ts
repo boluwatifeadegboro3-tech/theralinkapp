@@ -1,4 +1,4 @@
-import { FILLER_WORDS, RISK_LISTS, SAME_WORDS } from '../../../supabase/functions/_shared/risk-keywords.ts';
+import { FILLER_WORDS, RISK_LISTS, SAME_LETTERS, SAME_WORDS } from '../../../supabase/functions/_shared/risk-keywords.ts';
 
 /**
  * The database copy of the crisis check, written from the same lists the app
@@ -18,12 +18,14 @@ const array = (xs: readonly string[]) => {
   return `ARRAY[\n    ${lines.join(',\n    ')}\n  ]::text[]`;
 };
 
+const letters = (side: 0 | 1) => `U&'${SAME_LETTERS.map((p) => `\\${p[side].charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')}`).join('')}'`;
+
 export function crisisCheckSql(): string {
   const L = RISK_LISTS;
   return `CREATE OR REPLACE FUNCTION public.crisis_words(p_sentence text)
 RETURNS text LANGUAGE plpgsql IMMUTABLE SET search_path = public AS $fn$
 DECLARE
-  v_s text := ' ' || btrim(regexp_replace(p_sentence, '[\\u0001-\\u002f\\u003a-\\u0040\\u005b-\\u0060\\u007b-\\u00bf\\u060c\\u061b\\u2000-\\u206f\\u2190-\\u2bff\\u3000-\\u303f\\U0001f000-\\U0001faff]+', ' ', 'g')) || ' ';
+  v_s text := ' ' || btrim(regexp_replace(p_sentence, '[\\u0001-\\u002f\\u003a-\\u0040\\u005b-\\u0060\\u007b-\\u00bf\\u05be\\u060c\\u061b\\u2000-\\u206f\\u2190-\\u2bff\\u3000-\\u303f\\uff08\\uff09\\uff0c\\uff1a\\uff1b\\U0001f000-\\U0001faff]+', ' ', 'g')) || ' ';
   v_fillers CONSTANT text[] := ${array(FILLER_WORDS)};
   v_from CONSTANT text[] := ${array(SAME_WORDS.map(([a]) => a))};
   v_to CONSTANT text[] := ${array(SAME_WORDS.map(([, b]) => b))};
@@ -62,11 +64,11 @@ BEGIN
     RETURN;
   END IF;
 
-  v_clean := lower(regexp_replace(normalize(p_text, NFD), '[\\u0300-\\u036f\\u0610-\\u061a\\u0640\\u064b-\\u065f\\u0670\\u200b-\\u200f\\u00ad\\ufeff\\ufe00-\\ufe0f]', '', 'g'));
+  v_clean := lower(regexp_replace(normalize(p_text, NFD), '[\\u0300-\\u036f\\u0591-\\u05bd\\u05bf\\u05c1\\u05c2\\u05c4\\u05c5\\u05c7\\u0610-\\u061a\\u0640\\u064b-\\u065f\\u0670\\u093c\\u0981\\u09bc\\u200b-\\u200f\\u00ad\\ufeff\\ufe00-\\ufe0f]', '', 'g'));
   v_clean := regexp_replace(v_clean, '[''\`\\u00b4\\u2018\\u2019\\u201b\\u02b9\\u02bb\\u02bc\\u02bd\\u2032\\uff07]', '', 'g');
-  v_clean := translate(v_clean, U&'\\0649\\0629\\0671', U&'\\064A\\0647\\0627');
+  v_clean := translate(v_clean, ${letters(0)}, ${letters(1)});
 
-  FOREACH v_raw IN ARRAY regexp_split_to_array(v_clean, '[.!?\\n\\r\\u061f\\u2026]+') LOOP
+  FOREACH v_raw IN ARRAY regexp_split_to_array(v_clean, '[.!?\\n\\r\\u061f\\u06d4\\u0964\\u2026\\u3002\\uff01\\uff0e\\uff1f]+') LOOP
     CONTINUE WHEN btrim(v_raw) = '';
     v_s := public.crisis_words(v_raw);
     IF v_s ~ '([^ ])\\1\\1' THEN
