@@ -67,11 +67,23 @@ describe("Auth Page", () => {
     expect(screen.getByLabelText("Password")).toBeInTheDocument();
   });
 
-  it("renders signup form when mode=signup", () => {
-    renderAuth({ initialEntries: ["/auth?mode=signup"] });
-    // Use getAllByText since title and button both say "Create Account"
-    const elements = screen.getAllByText("Create Account");
-    expect(elements.length).toBeGreaterThan(0);
+  it("asks only for an email and password once the terms are ticked on the screen before", async () => {
+    localStorage.setItem("theralink_draft_onboarding_guest", JSON.stringify({ step: 5, firstName: "Ada", demoAge: "adult", eligibility: true, ready: true, savedAt: Date.now() }));
+    const { container } = renderAuth({ initialEntries: ["/auth?mode=signup"] });
+    expect(screen.getByRole("heading", { level: 2, name: "Create your account" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Create account" })).toBeEnabled();
+    expect(screen.queryByRole("checkbox")).toBeNull();
+    expect(screen.queryByText(/are you a therapist/i)).toBeNull();
+    expect(await axe(container)).toHaveNoViolations();
+    localStorage.clear();
+  });
+
+  it("still asks for the terms, and leaves the box there once ticked, when the form was opened to sign in", () => {
+    renderAuth({ initialEntries: ["/auth?email=ada@example.com"] });
+    fireEvent.click(screen.getByText(/don't have an account/i));
+    fireEvent.click(document.getElementById("agree-to-terms")!);
+    expect(screen.getByRole("checkbox")).toBeChecked();
+    expect(screen.getByText(/already have an account/i)).toHaveTextContent("Sign in");
   });
 
   it("keeps sign-up closed until the Terms and Privacy agreement is ticked", () => {

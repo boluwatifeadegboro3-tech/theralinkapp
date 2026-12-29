@@ -11,7 +11,6 @@ import anxiety from '@/assets/topic-anxiety.webp';
 import sleep from '@/assets/topic-sleep.webp';
 import lowMood from '@/assets/topic-low-mood.webp';
 import heartbreak from '@/assets/topic-grief.webp';
-import { useSay } from '@/i18n/plain';
 
 type Audience = 'therapist' | 'client';
 
@@ -33,7 +32,6 @@ function Heading({ id, children }: { id: string; children: ReactNode }) {
  */
 export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audience) => void }) {
   const { t } = useTranslation('landing');
-  const say = useSay();
   const rootRef = useRef<HTMLDivElement>(null);
   useScrollReveal(rootRef);
 
@@ -41,7 +39,6 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
     { id: 'anxiety', img: anxiety, label: t('clientLanding.tileAnxiety', 'Anxiety'), to: '/reset' },
     { id: 'sleep', img: sleep, label: t('clientLanding.tileSleep', 'Sleep'), to: '/moments/cant-sleep' },
     { id: 'lowMood', img: lowMood, label: t('clientLanding.tileLowMood', 'Low mood'), to: '/moments/low' },
-    { id: 'stress', img: anxiety, label: say('Stress'), to: '/moments/overwhelmed' },
     { id: 'heartbreak', img: heartbreak, label: t('clientLanding.tileHeartbreak', 'Heartbreak'), to: '/moments/heartbreak' },
   ];
   // What people say to themselves, and how Theralink answers. No promise of a cure or a date.
