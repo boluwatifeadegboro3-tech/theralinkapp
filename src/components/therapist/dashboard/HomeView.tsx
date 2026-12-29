@@ -1,3 +1,4 @@
+import { WaitingRequestsNudge } from '../WaitingRequestsNudge';
 import { useBookSession } from '../useBookSession';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -246,16 +247,7 @@ export function HomeView({
         </div>
       </section>
 
-      {pendingRequests > 0 && (
-        <Link
-          to="/therapist?tab=requests"
-          className="flex items-center gap-2.5 rounded-2xl border border-card-border bg-card px-4 py-3 text-[14px] text-foreground hover:bg-muted/40"
-        >
-          <span className="h-2 w-2 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
-          <span className="min-w-0 flex-1">{t('homeView.newRequests', { count: pendingRequests, defaultValue_one: '{{count}} new request waiting for you', defaultValue_other: '{{count}} new requests waiting for you' })}</span>
-          <span className="shrink-0 text-[13.5px] font-semibold text-forest">{t('homeView.review', 'Review')}</span>
-        </Link>
-      )}
+      <WaitingRequestsNudge />
 
       <CredentialReverificationBanner />
 

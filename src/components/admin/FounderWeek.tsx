@@ -1,3 +1,4 @@
+import { ProductEvidence } from './ProductEvidence';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
@@ -125,6 +126,8 @@ export function FounderWeek({ refreshKey = 0 }: { refreshKey?: number }) {
           </AdminList>
         </div>
       </section>
+
+      <ProductEvidence refreshKey={refreshKey} />
 
       <section aria-labelledby="founder-events">
         <h2 id="founder-events" className={adminLabel}>{say('Just happened')}</h2>
