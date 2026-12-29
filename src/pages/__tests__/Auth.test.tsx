@@ -254,6 +254,11 @@ describe("Auth Page", () => {
       fireEvent.click(screen.getByRole("button", { name: "Back" }));
       expect(screen.getByLabelText("Email")).toHaveValue("ada@example.com");
       expect(screen.queryByRole("alert")).toBeNull();
+
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Create account" })); });
+      fireEvent.click(screen.getByRole("button", { name: "Already have an account? Sign in" }));
+      expect(screen.getByRole("button", { name: "Sign in" })).toBeInTheDocument();
+      expect(screen.getByLabelText("Email")).toHaveValue("ada@example.com");
     } finally { vi.useRealTimers(); }
   });
 

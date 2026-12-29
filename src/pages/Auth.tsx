@@ -769,6 +769,7 @@ export default function Auth() {
             key="confirm"
             problem={formError}
             onSendAgain={resendConfirmation}
+            onSignIn={() => { setConfirmEmailSentTo(null); handleModeChange('login'); }}
             message={withParts(say('Open the link we sent to <strong>{{email}}</strong> to finish creating your account.', { email: confirmEmailSentTo }), {
               strong: (words) => <strong className="block break-words font-semibold text-foreground"><bdi>{words}</bdi></strong>,
             })}
