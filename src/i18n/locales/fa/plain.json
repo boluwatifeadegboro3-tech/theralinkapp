@@ -3391,8 +3391,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "فهرست مراجعان درمانگرتان در حال حاضر پر است. به او اطلاع داده شده و دعوت شما باز می‌ماند تا وقتی جا باز شد متصل شوید.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "اکنون نتوانستیم شما را به درمانگرتان متصل کنیم. برای اتصال، پیوند ایمیل دعوت را دوباره باز کنید.",
   "You'll be connected with <em>{{name}}</em>": "به <em>{{name}}</em> متصل خواهید شد",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} شما را به Theralink دعوت کرد. به‌محض ساخته شدن حسابتان متصل می‌شوید و لازم نیست چیز دیگری را بپذیرید.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "شما انتخاب می‌کنید درمانگر چه چیزی را ببیند. نوشته‌هایتان خصوصی می‌ماند مگر اینکه به اشتراک بگذارید، و هر زمان می‌توانید از «درمانگر من» اتصال را قطع کنید.",
   "Save a feeling, event, difficult moment, thought or personal win.": "یک احساس، رویداد، لحظهٔ سخت، فکر یا موفقیت شخصی را ذخیره کنید.",
   "60-second calm reset | Theralink": "آرام‌سازی ۶۰ ثانیه‌ای | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "یک بازنشانی رایگان و راهنمای ۶۰ ثانیه‌ای با تنفس و زمین‌گیری برای وحشت و اضطراب. بدون نیاز به ثبت‌نام.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "بیش از یک روز در انتظار است. هر وقت توانستی مرور کن و پاسخ بده.",
   "Requests waiting more than a day: {{number}}": "درخواست‌هایی که بیش از یک روز منتظرند: {{number}}",
   "Requests waiting for you: {{number}}": "درخواست‌های منتظر تو: {{number}}",
-  "Review requests": "مرور درخواست‌ها"
+  "Review requests": "مرور درخواست‌ها",
+  "This happens when you create your account.": "این هنگام ساختن حسابتان انجام می‌شود.",
+  "You choose what they see.": "شما انتخاب می‌کنید درمانگر چه چیزی را ببیند.",
+  "You can disconnect at any time.": "هر زمان می‌توانید اتصال را قطع کنید."
 }

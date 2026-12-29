@@ -1598,8 +1598,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "セラピストのクライアント枠は現在いっぱいです。セラピストには伝えてあり、招待は有効なままですので、空きができたらつながることができます。",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "今はセラピストとつながることができませんでした。招待メールのリンクをもう一度開いて、つながってください。",
   "You'll be connected with <em>{{name}}</em>": "<em>{{name}}</em>とつながります",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}}があなたをTheralinkに招待しました。アカウントを作成するとすぐにつながり、ほかに承諾するものはありません。",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "何を見せるかは、あなたが選びます。あなたの記録は、共有しないかぎり非公開です。「担当セラピスト」から、いつでもつながりを解除できます。",
   "Save a feeling, event, difficult moment, thought or personal win.": "気持ち、出来事、つらかった瞬間、考え、自分なりの達成を保存できます。",
   "60-second calm reset | Theralink": "60秒の心を静めるリセット | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "パニックや不安のための、無料のガイド付き60秒呼吸・グラウンディングリセット。登録は不要です。",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "1日以上待っています。できるときに確認して返信しましょう。",
   "Requests waiting more than a day: {{number}}": "1日以上待っているリクエスト：{{number}}",
   "Requests waiting for you: {{number}}": "あなたの返信を待っているリクエスト：{{number}}",
-  "Review requests": "リクエストを確認"
+  "Review requests": "リクエストを確認",
+  "This happens when you create your account.": "アカウントを作成するとつながります。",
+  "You choose what they see.": "何を見せるかは、あなたが選びます。",
+  "You can disconnect at any time.": "いつでもつながりを解除できます。"
 }

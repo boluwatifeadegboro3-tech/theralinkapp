@@ -4696,8 +4696,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "你的治療師的客戶名額目前已滿。系統已告知對方，你的邀請仍然有效，一有空位你就可以建立連結。",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "我們剛才無法讓你和你的治療師建立連結。請再次打開邀請郵件中的連結來建立連結。",
   "You'll be connected with <em>{{name}}</em>": "你將和 <em>{{name}}</em> 建立連結",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} 邀請你加入 Theralink。你的帳號一建立，你們就會建立連結，不需要再接受其他內容。",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "對方看得到什麼由你選擇。除非你分享，否則你的記錄都是私人的；你可以隨時到「我的治療師」中斷連結。",
   "Save a feeling, event, difficult moment, thought or personal win.": "記下一種感受、一件事、一個艱難時刻、一個想法或一次個人的小成功。",
   "60-second calm reset | Theralink": "60 秒平靜重置 | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "免費的 60 秒引導式呼吸與穩定重置，用於恐慌和焦慮。不需註冊。",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "已等待超過一天。方便時請查看並回覆。",
   "Requests waiting more than a day: {{number}}": "等待超過一天的請求：{{number}}",
   "Requests waiting for you: {{number}}": "等待你處理的請求：{{number}}",
-  "Review requests": "查看請求"
+  "Review requests": "查看請求",
+  "This happens when you create your account.": "建立帳號時就會連結。",
+  "You choose what they see.": "對方看得到什麼由你選擇。",
+  "You can disconnect at any time.": "你可以隨時中斷連結。"
 }

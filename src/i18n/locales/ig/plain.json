@@ -3936,8 +3936,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Ndepụta ndị ahịa onye ndụmọdụ gị ejula ugbu a. Agwala ya, òkù gị ga-anọgide meghere ka i jikọọ mgbe ohere dị.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Anyị enweghị ike ijikọ gị na onye ndụmọdụ gị ugbu a. Mepee njikọ dị n'email òkù gị ọzọ ka i jikọọ.",
   "You'll be connected with <em>{{name}}</em>": "A ga-ejikọ gị na <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} kpọrọ gị òkù na Theralink. Ozugbo emepere akaụntụ gị, ejikọla gị, o nweghịkwa ihe ọzọ a ga-anabata.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Ọ bụ gị na-ahọrọ ihe ọ na-ahụ. Ihe ndị i dere na-anọgide na nzuzo belụsọ ma i kesara ha, i nwekwara ike ịkwụsị njikọ mgbe ọ bụla site n'Onye ndụmọdụ m.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Chekwaa mmetụta, ihe merenụ, oge siri ike, echiche ma ọ bụ mmeri gị.",
   "60-second calm reset | Theralink": "Nhazigharị obi jụụ nke sekọnd 60 | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Nhazigharị nduzi n'efu nke sekọnd 60, iku ume na idozi onwe, maka oke ụjọ na nchegbu. Ndebanye aha adịghị mkpa.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Ọ na-eche karịa otu ụbọchị. Lelee ma zaa mgbe i nwere ike.",
   "Requests waiting more than a day: {{number}}": "Arịrịọ na-eche karịa otu ụbọchị: {{number}}",
   "Requests waiting for you: {{number}}": "Arịrịọ na-eche gị: {{number}}",
-  "Review requests": "Lelee arịrịọ"
+  "Review requests": "Lelee arịrịọ",
+  "This happens when you create your account.": "Nke a na-eme mgbe ị mepere akaụntụ gị.",
+  "You choose what they see.": "Ọ bụ gị na-ahọrọ ihe ọ na-ahụ.",
+  "You can disconnect at any time.": "Ị nwere ike ịkwụsị njikọ mgbe ọ bụla."
 }

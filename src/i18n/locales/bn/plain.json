@@ -4123,8 +4123,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "আপনার থেরাপিস্টের ক্লায়েন্ট তালিকা এখন পূর্ণ। তাকে জানানো হয়েছে, আর জায়গা হলে যাতে যুক্ত হতে পারেন সেজন্য আপনার আমন্ত্রণ খোলা থাকবে।",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "এইমাত্র আপনাকে থেরাপিস্টের সাথে যুক্ত করা যায়নি। যুক্ত হতে আমন্ত্রণের ইমেইলের লিংকটি আবার খুলুন।",
   "You'll be connected with <em>{{name}}</em>": "আপনি <em>{{name}}</em>-এর সাথে যুক্ত হবেন",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} আপনাকে Theralink-এ আমন্ত্রণ জানিয়েছেন। অ্যাকাউন্ট তৈরি হলেই আপনি যুক্ত হয়ে যাবেন, আর কিছু গ্রহণ করতে হবে না।",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "তিনি কী দেখবেন, আপনি ঠিক করেন। আপনি শেয়ার না করলে আপনার লেখাগুলো ব্যক্তিগত থাকে, আর \"আমার থেরাপিস্ট\" থেকে যেকোনো সময় সংযোগ বিচ্ছিন্ন করতে পারেন।",
   "Save a feeling, event, difficult moment, thought or personal win.": "কোনো অনুভূতি, ঘটনা, কঠিন মুহূর্ত, চিন্তা বা নিজের কোনো সাফল্য সংরক্ষণ করুন।",
   "60-second calm reset | Theralink": "৬০ সেকেন্ডের শান্ত রিসেট | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "আতঙ্ক ও উদ্বেগের জন্য শ্বাস ও গ্রাউন্ডিংয়ের একটি বিনামূল্যের, গাইডেড ৬০ সেকেন্ডের রিসেট। সাইন আপ লাগবে না।",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "এক দিনের বেশি সময় ধরে অপেক্ষায়। যখন পারেন দেখে উত্তর দিন।",
   "Requests waiting more than a day: {{number}}": "এক দিনের বেশি অপেক্ষমাণ অনুরোধ: {{number}}",
   "Requests waiting for you: {{number}}": "আপনার অপেক্ষায় থাকা অনুরোধ: {{number}}",
-  "Review requests": "অনুরোধগুলো দেখুন"
+  "Review requests": "অনুরোধগুলো দেখুন",
+  "This happens when you create your account.": "আপনি অ্যাকাউন্ট তৈরি করলেই এটি হবে।",
+  "You choose what they see.": "তিনি কী দেখবেন, আপনি ঠিক করেন।",
+  "You can disconnect at any time.": "আপনি যেকোনো সময় সংযোগ বিচ্ছিন্ন করতে পারেন।"
 }

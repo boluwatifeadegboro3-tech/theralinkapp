@@ -4152,8 +4152,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Din terapeuts klientliste er fuld lige nu. Terapeuten har fået besked, og din invitation er fortsat åben, så du kan oprette forbindelse, når der er plads.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Der kunne ikke oprettes forbindelse til din terapeut lige nu. Åbn linket i din invitationsmail igen for at oprette forbindelse.",
   "You'll be connected with <em>{{name}}</em>": "Du får forbindelse til <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} har inviteret dig til Theralink. Så snart din konto er oprettet, har I forbindelse, og du skal ikke acceptere mere.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Du vælger, hvad terapeuten ser. Dine notater forbliver private, medmindre du deler dem, og du kan afbryde forbindelsen når som helst fra Min terapeut.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Gem en følelse, en begivenhed, et svært øjeblik, en tanke eller en personlig sejr.",
   "60-second calm reset | Theralink": "Rolig nulstilling på 60 sekunder | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "En gratis, guidet nulstilling på 60 sekunder med vejrtrækning og jordforbindelse mod panik og angst. Ingen tilmelding.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Har ventet mere end en dag. Gennemgå og svar, når du kan.",
   "Requests waiting more than a day: {{number}}": "Anmodninger, der har ventet mere end en dag: {{number}}",
   "Requests waiting for you: {{number}}": "Anmodninger, der venter på dig: {{number}}",
-  "Review requests": "Gennemgå anmodninger"
+  "Review requests": "Gennemgå anmodninger",
+  "This happens when you create your account.": "Det sker, når du opretter din konto.",
+  "You choose what they see.": "Du vælger, hvad terapeuten ser.",
+  "You can disconnect at any time.": "Du kan afbryde forbindelsen når som helst."
 }

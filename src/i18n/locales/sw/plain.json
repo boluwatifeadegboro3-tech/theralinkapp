@@ -3837,8 +3837,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Orodha ya wateja ya mtaalamu wako wa tiba imejaa kwa sasa. Ameambiwa, na mwaliko wako unabaki wazi ili uweze kuunganishwa kutakapokuwa na nafasi.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Hatukuweza kukuunganisha na mtaalamu wako wa tiba sasa hivi. Fungua tena kiungo kwenye barua pepe yako ya mwaliko ili uunganishwe.",
   "You'll be connected with <em>{{name}}</em>": "Utaunganishwa na <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} amekualika kwenye Theralink. Mara tu akaunti yako itakapofunguliwa utakuwa umeunganishwa, bila kitu kingine cha kukubali.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Unachagua anachoona. Unachoandika kinabaki kuwa cha faragha isipokuwa ukishiriki, na unaweza kukata muunganisho wakati wowote kutoka Mtaalamu wangu wa tiba.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Hifadhi hisia, tukio, wakati mgumu, wazo au ushindi wako binafsi.",
   "60-second calm reset | Theralink": "Urejeshaji wa utulivu wa sekunde 60 | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Urejeshaji wa bure wenye mwongozo wa sekunde 60 wa kupumua na kujituliza kwa hofu kubwa na wasiwasi. Huhitaji kujiandikisha.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Inasubiri zaidi ya siku moja. Angalia na ujibu unapoweza.",
   "Requests waiting more than a day: {{number}}": "Maombi yanayosubiri zaidi ya siku moja: {{number}}",
   "Requests waiting for you: {{number}}": "Maombi yanayokusubiri: {{number}}",
-  "Review requests": "Angalia maombi"
+  "Review requests": "Angalia maombi",
+  "This happens when you create your account.": "Hili hutokea unapofungua akaunti yako.",
+  "You choose what they see.": "Unachagua anachoona.",
+  "You can disconnect at any time.": "Unaweza kukata muunganisho wakati wowote."
 }

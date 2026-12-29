@@ -3791,8 +3791,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Lista klientów Twojego terapeuty jest teraz pełna. Terapeuta otrzymał o tym informację, a Twoje zaproszenie pozostaje otwarte, więc połączysz się, gdy zwolni się miejsce.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Nie udało się teraz połączyć Cię z terapeutą. Aby się połączyć, otwórz ponownie link z e-maila z zaproszeniem.",
   "You'll be connected with <em>{{name}}</em>": "Twoje połączenie: <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} zaprasza Cię do Theralink. Połączenie powstanie od razu po założeniu konta i niczego więcej nie trzeba akceptować.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "To Ty wybierasz, co widzi terapeuta. Twoje wpisy są prywatne, dopóki ich nie udostępnisz, a połączenie możesz zakończyć w każdej chwili w sekcji Mój terapeuta.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Zapisz uczucie, wydarzenie, trudną chwilę, myśl lub osobisty sukces.",
   "60-second calm reset | Theralink": "60-sekundowy spokojny reset | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Bezpłatny, prowadzony 60-sekundowy reset z oddechem i uziemieniem na panikę i lęk. Bez rejestracji.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Czeka ponad dobę. Przejrzyj i odpowiedz, kiedy możesz.",
   "Requests waiting more than a day: {{number}}": "Prośby czekające ponad dobę: {{number}}",
   "Requests waiting for you: {{number}}": "Prośby, które na Ciebie czekają: {{number}}",
-  "Review requests": "Przejrzyj prośby"
+  "Review requests": "Przejrzyj prośby",
+  "This happens when you create your account.": "Stanie się to po założeniu konta.",
+  "You choose what they see.": "To Ty wybierasz, co widzi terapeuta.",
+  "You can disconnect at any time.": "Połączenie możesz zakończyć w każdej chwili."
 }

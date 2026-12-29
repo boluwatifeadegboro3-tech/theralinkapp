@@ -3633,8 +3633,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "آپ کے معالج کے کلائنٹس کی فہرست اس وقت بھری ہوئی ہے۔ انہیں بتا دیا گیا ہے، اور آپ کی دعوت کھلی ہے تاکہ جگہ بنتے ہی آپ جڑ سکیں۔",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "ہم ابھی آپ کو آپ کے معالج سے نہیں جوڑ سکے۔ جڑنے کے لیے اپنی دعوتی ای میل کا لنک دوبارہ کھولیں۔",
   "You'll be connected with <em>{{name}}</em>": "آپ <em>{{name}}</em> سے جڑ جائیں گے",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} نے آپ کو Theralink پر مدعو کیا ہے۔ اکاؤنٹ بنتے ہی آپ جڑ جائیں گے، مزید کچھ قبول کرنے کی ضرورت نہیں۔",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "وہ کیا دیکھیں، یہ آپ چنتے ہیں۔ جب تک آپ شیئر نہ کریں آپ کی تحریریں نجی رہتی ہیں، اور آپ \"میرے معالج\" سے کسی بھی وقت رابطہ ختم کر سکتے ہیں۔",
   "Save a feeling, event, difficult moment, thought or personal win.": "کوئی احساس، واقعہ، مشکل لمحہ، خیال یا ذاتی کامیابی محفوظ کریں۔",
   "60-second calm reset | Theralink": "60 سیکنڈ کا سکون کا ریسیٹ | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "گھبراہٹ اور بے چینی کے لیے سانس اور گراؤنڈنگ کا 60 سیکنڈ کا مفت، گائیڈڈ ریسیٹ۔ سائن اَپ کی ضرورت نہیں۔",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "ایک دن سے زیادہ سے انتظار میں۔ جب ہو سکے دیکھیں اور جواب دیں۔",
   "Requests waiting more than a day: {{number}}": "ایک دن سے زیادہ سے منتظر درخواستیں: {{number}}",
   "Requests waiting for you: {{number}}": "آپ کی منتظر درخواستیں: {{number}}",
-  "Review requests": "درخواستیں دیکھیں"
+  "Review requests": "درخواستیں دیکھیں",
+  "This happens when you create your account.": "یہ آپ کا اکاؤنٹ بنتے ہی ہوگا۔",
+  "You choose what they see.": "وہ کیا دیکھیں، یہ آپ چنتے ہیں۔",
+  "You can disconnect at any time.": "آپ کسی بھی وقت رابطہ ختم کر سکتے ہیں۔"
 }

@@ -4950,8 +4950,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Terapeuttisi asiakaslista on juuri nyt täynnä. Hän on saanut siitä tiedon, ja kutsusi pysyy avoinna, joten voit yhdistää, kun tilaa vapautuu.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Yhteyttä terapeuttiisi ei voitu juuri nyt muodostaa. Yhdistä avaamalla kutsusähköpostisi linkki uudelleen.",
   "You'll be connected with <em>{{name}}</em>": "Saat yhteyden: <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} kutsui sinut Theralinkiin. Yhteys muodostuu heti, kun tilisi on luotu, eikä sinun tarvitse hyväksyä mitään muuta.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Sinä valitset, mitä terapeutti näkee. Merkintäsi pysyvät yksityisinä, ellet jaa niitä, ja voit katkaista yhteyden milloin tahansa Oma terapeutti -sivulla.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Tallenna tunne, tapahtuma, vaikea hetki, ajatus tai oma onnistuminen.",
   "60-second calm reset | Theralink": "60 sekunnin rauhoittuminen | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Maksuton, ohjattu 60 sekunnin hengitys- ja maadoitushetki paniikkiin ja ahdistukseen. Rekisteröitymistä ei tarvita.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Odottanut yli päivän. Käy läpi ja vastaa, kun voit.",
   "Requests waiting more than a day: {{number}}": "Yli päivän odottaneita pyyntöjä: {{number}}",
   "Requests waiting for you: {{number}}": "Sinua odottavia pyyntöjä: {{number}}",
-  "Review requests": "Käy pyynnöt läpi"
+  "Review requests": "Käy pyynnöt läpi",
+  "This happens when you create your account.": "Tämä tapahtuu, kun luot tilisi.",
+  "You choose what they see.": "Sinä valitset, mitä terapeutti näkee.",
+  "You can disconnect at any time.": "Voit katkaista yhteyden milloin tahansa."
 }

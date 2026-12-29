@@ -2593,8 +2593,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "La lista de clientes de tu terapeuta está completa ahora mismo. Ya lo sabe, y tu invitación sigue abierta para que puedas conectar cuando haya sitio.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "No pudimos conectarte con tu terapeuta en este momento. Vuelve a abrir el enlace de tu correo de invitación para conectar.",
   "You'll be connected with <em>{{name}}</em>": "Conectarás con <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} te invitó a Theralink. En cuanto se cree tu cuenta tendrás la conexión, sin nada más que aceptar.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Tú eliges lo que ve. Tus entradas siguen siendo privadas a menos que las compartas, y puedes desconectarte en cualquier momento desde Mi terapeuta.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Guarda un sentimiento, un suceso, un momento difícil, un pensamiento o un logro personal.",
   "60-second calm reset | Theralink": "Reinicio de calma de 60 segundos | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Un reinicio gratuito y guiado de 60 segundos con respiración y anclaje para el pánico y la ansiedad. No hace falta registrarse.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "En espera desde hace más de un día. Revísala y responde cuando puedas.",
   "Requests waiting more than a day: {{number}}": "Solicitudes en espera desde hace más de un día: {{number}}",
   "Requests waiting for you: {{number}}": "Solicitudes que te esperan: {{number}}",
-  "Review requests": "Revisar solicitudes"
+  "Review requests": "Revisar solicitudes",
+  "This happens when you create your account.": "Esto ocurre cuando creas tu cuenta.",
+  "You choose what they see.": "Tú eliges lo que ve.",
+  "You can disconnect at any time.": "Puedes desconectarte en cualquier momento."
 }

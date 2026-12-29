@@ -4666,8 +4666,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "قائمة عملاء معالجك ممتلئة حاليًا. وقد تم إبلاغه، وتبقى دعوتك مفتوحة ليتم الارتباط عندما يتوفر مكان.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "تعذّر ربطك بمعالجك الآن. افتح الرابط في رسالة الدعوة مرة أخرى ليتم الارتباط.",
   "You'll be connected with <em>{{name}}</em>": "سيتم ربطك بـ <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "دعاك {{invitedTherapistName}} إلى Theralink. فور إنشاء حسابك يتم الارتباط، دون الحاجة إلى قبول أي شيء آخر.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "أنت تختار ما يراه المعالج. تبقى مدخلاتك خاصة ما لم تشاركها، ويمكنك إنهاء الارتباط في أي وقت من «معالجي».",
   "Save a feeling, event, difficult moment, thought or personal win.": "احفظ شعورًا أو حدثًا أو لحظة صعبة أو فكرة أو إنجازًا شخصيًا.",
   "60-second calm reset | Theralink": "تهدئة في 60 ثانية | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "تمرين مجاني موجّه للتنفس والتأريض مدته 60 ثانية للهلع والقلق. دون حاجة إلى التسجيل.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "في الانتظار منذ أكثر من يوم. راجع الطلب ورُدّ عندما تستطيع.",
   "Requests waiting more than a day: {{number}}": "طلبات تنتظر منذ أكثر من يوم: {{number}}",
   "Requests waiting for you: {{number}}": "طلبات في انتظارك: {{number}}",
-  "Review requests": "مراجعة الطلبات"
+  "Review requests": "مراجعة الطلبات",
+  "This happens when you create your account.": "يحدث ذلك عند إنشاء حسابك.",
+  "You choose what they see.": "أنت تختار ما يراه المعالج.",
+  "You can disconnect at any time.": "يمكنك إنهاء الارتباط في أي وقت."
 }

@@ -28,12 +28,13 @@ import valleyPhoto from '@/assets/home-valley.webp';
 import jettyPhoto from '@/assets/topic-overthinking.webp';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
 import { answersNeedHelp } from '@/lib/signUpSafety';
+import { InvitedStep } from '@/components/onboarding/InvitedStep';
 import { FirstStep } from '@/components/onboarding/FirstStep';
 import { LifeExperienceMore, LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import { experienceFromLink, type UserLifeExperience } from '@/lib/lifeExperiences';
 import { readGuestDraft, writeGuestDraft, clearGuestDraft, isGuestDraftComplete, safeLocalPath } from '@/lib/guestOnboarding';
-import { useSay, withParts } from '@/i18n/plain';
+import { useSay } from '@/i18n/plain';
 
 const ROLE_KEY = 'theralink_role_intent';
 // Name, therapist (+ their code), what's on your mind, then one agreement screen.
@@ -660,15 +661,7 @@ export default function Onboarding() {
             {step === 2 && (
               <motion.div key="s2" {...stepMotion} custom={stepDir} className="space-y-5">
                 {cameFromInvite ? (
-                  <>
-                    <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                      {withParts(say("You'll be connected with <em>{{name}}</em>", { name: invitedTherapistName }), { em: (words) => <em className="text-gold-ink italic">{words}</em> })}
-                    </h2>
-                    <div className="space-y-3 rounded-2xl border border-primary/30 bg-primary/5 p-5 text-[15px] leading-relaxed text-foreground">
-                      <p>{say('{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.', { invitedTherapistName })}</p>
-                      <p className="text-muted-foreground">{say('You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.')}</p>
-                    </div>
-                  </>
+                  <InvitedStep therapistName={invitedTherapistName} />
                 ) : (
                 <>
                 <h2 id="onb-therapist-question" className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">

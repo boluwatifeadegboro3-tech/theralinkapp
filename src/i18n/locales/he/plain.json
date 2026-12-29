@@ -4150,8 +4150,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "רשימת הלקוחות של המטפל/ת מלאה כרגע. המטפל/ת קיבל/ה הודעה, וההזמנה שלכם נשארת פתוחה כדי שתוכלו להתחבר כשיתפנה מקום.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "לא הצלחנו לחבר אתכם למטפל/ת כרגע. פתחו שוב את הקישור באימייל ההזמנה כדי להתחבר.",
   "You'll be connected with <em>{{name}}</em>": "תתחברו ל-<em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "קיבלתם הזמנה ל-Theralink מ-{{invitedTherapistName}}. ברגע שהחשבון שלכם נוצר אתם מחוברים, ואין שום דבר נוסף לאשר.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "אתם בוחרים מה המטפל/ת רואה. הרשומות שלכם נשארות פרטיות אלא אם תשתפו אותן, ואפשר להתנתק בכל עת דרך \"המטפל/ת שלי\".",
   "Save a feeling, event, difficult moment, thought or personal win.": "שמרו רגש, אירוע, רגע קשה, מחשבה או הצלחה אישית.",
   "60-second calm reset | Theralink": "איפוס מרגיע של 60 שניות | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "איפוס מודרך בחינם של 60 שניות עם נשימה וקרקוע, לפאניקה ולחרדה. בלי הרשמה.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "בהמתנה יותר מיום. אפשר לעבור על הבקשה ולהשיב כשמתאפשר.",
   "Requests waiting more than a day: {{number}}": "בקשות שממתינות יותר מיום: {{number}}",
   "Requests waiting for you: {{number}}": "בקשות שמחכות לך: {{number}}",
-  "Review requests": "מעבר על הבקשות"
+  "Review requests": "מעבר על הבקשות",
+  "This happens when you create your account.": "זה קורה כשאתם יוצרים חשבון.",
+  "You choose what they see.": "אתם בוחרים מה המטפל/ת רואה.",
+  "You can disconnect at any time.": "אפשר להתנתק בכל עת."
 }

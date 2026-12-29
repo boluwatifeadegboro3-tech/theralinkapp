@@ -3300,8 +3300,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Jerin abokan cinikin mai ba ka shawara ya cika yanzu. An sanar da su, kuma gayyatarka tana nan a buɗe don ka haɗu da zarar an samu wuri.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Ba mu iya haɗa ka da mai ba ka shawara yanzu ba. Sake buɗe hanyar haɗin da ke cikin imel ɗin gayyatarka don haɗuwa.",
   "You'll be connected with <em>{{name}}</em>": "Za a haɗa ka da <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} ya gayyace ka zuwa Theralink. Da zarar an buɗe asusunka an haɗa ku, babu wani abu kuma da za a karɓa.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Kai ne ke zaɓar abin da suke gani. Rubuce-rubucenka suna zama na sirri sai dai idan ka raba su, kuma za ka iya katse haɗin a kowane lokaci daga Mai ba ni shawara.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Ajiye wani ji, abin da ya faru, lokaci mai wuya, tunani ko nasararka.",
   "60-second calm reset | Theralink": "Sake samun natsuwa cikin daƙiƙoƙi 60 | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Atisayen numfashi da natsuwa na daƙiƙoƙi 60 mai jagora, kyauta, don firgita da damuwa. Babu buƙatar buɗe asusu.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Ya wuce kwana ɗaya yana jira. Duba ka amsa idan ka sami dama.",
   "Requests waiting more than a day: {{number}}": "Buƙatun da suka wuce kwana ɗaya suna jira: {{number}}",
   "Requests waiting for you: {{number}}": "Buƙatun da ke jiranka: {{number}}",
-  "Review requests": "Duba buƙatun"
+  "Review requests": "Duba buƙatun",
+  "This happens when you create your account.": "Hakan zai faru idan ka buɗe asusunka.",
+  "You choose what they see.": "Kai ne ke zaɓar abin da suke gani.",
+  "You can disconnect at any time.": "Za ka iya katse haɗin a kowane lokaci."
 }

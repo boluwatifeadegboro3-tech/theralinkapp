@@ -4132,8 +4132,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "మీ థెరపిస్ట్ క్లయింట్‌ల జాబితా ప్రస్తుతం నిండిపోయింది. వారికి తెలియజేశాము, మీ ఆహ్వానం తెరిచే ఉంటుంది, చోటు ఏర్పడిన తర్వాత మీరు కనెక్ట్ కావచ్చు.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "ఇప్పుడు మిమ్మల్ని మీ థెరపిస్ట్‌తో కనెక్ట్ చేయలేకపోయాము. కనెక్ట్ కావడానికి మీ ఆహ్వాన ఇమెయిల్‌లోని లింక్‌ను మళ్ళీ తెరవండి.",
   "You'll be connected with <em>{{name}}</em>": "మీరు <em>{{name}}</em>తో కనెక్ట్ అవుతారు",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} మిమ్మల్ని Theralinkకు ఆహ్వానించారు. మీ ఖాతా సృష్టించబడగానే మీరు కనెక్ట్ అవుతారు, ఇంకేమీ అంగీకరించాల్సిన అవసరం లేదు.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "వారు ఏమి చూడాలో మీరే ఎంచుకుంటారు. మీరు పంచుకుంటే తప్ప మీరు రాసినవి ప్రైవేట్‌గా ఉంటాయి, ‘నా థెరపిస్ట్’ నుండి ఎప్పుడైనా డిస్‌కనెక్ట్ చేయవచ్చు.",
   "Save a feeling, event, difficult moment, thought or personal win.": "ఒక భావన, సంఘటన, కష్టమైన క్షణం, ఆలోచన లేదా వ్యక్తిగత విజయాన్ని సేవ్ చేయండి.",
   "60-second calm reset | Theralink": "60-సెకన్ల ప్రశాంత రీసెట్ | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "భయాందోళన, ఆందోళన కోసం ఉచిత, మార్గదర్శక 60-సెకన్ల శ్వాస, గ్రౌండింగ్ రీసెట్. సైన్ అప్ అవసరం లేదు.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "ఒక రోజు కంటే ఎక్కువగా వేచి ఉంది. వీలైనప్పుడు చూసి సమాధానం ఇవ్వండి.",
   "Requests waiting more than a day: {{number}}": "ఒక రోజు కంటే ఎక్కువగా వేచి ఉన్న అభ్యర్థనలు: {{number}}",
   "Requests waiting for you: {{number}}": "మీ కోసం వేచి ఉన్న అభ్యర్థనలు: {{number}}",
-  "Review requests": "అభ్యర్థనలు చూడండి"
+  "Review requests": "అభ్యర్థనలు చూడండి",
+  "This happens when you create your account.": "మీరు ఖాతా సృష్టించినప్పుడు ఇది జరుగుతుంది.",
+  "You choose what they see.": "వారు ఏమి చూడాలో మీరే ఎంచుకుంటారు.",
+  "You can disconnect at any time.": "మీరు ఎప్పుడైనా డిస్‌కనెక్ట్ చేయవచ్చు."
 }

@@ -3391,8 +3391,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Senarai klien ahli terapi anda penuh sekarang. Ahli terapi anda telah dimaklumkan, dan jemputan anda kekal terbuka supaya anda boleh berhubung apabila ada tempat.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Kami tidak dapat menghubungkan anda dengan ahli terapi anda sebentar tadi. Buka semula pautan dalam e-mel jemputan anda untuk berhubung.",
   "You'll be connected with <em>{{name}}</em>": "Anda akan berhubung dengan <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} menjemput anda ke Theralink. Sebaik sahaja akaun anda dibuat, anda terus berhubung, tanpa perlu menerima apa-apa lagi.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Anda memilih apa yang dilihat oleh ahli terapi anda. Catatan anda kekal peribadi melainkan anda mengongsikannya, dan anda boleh memutuskan sambungan pada bila-bila masa dari Ahli terapi saya.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Simpan perasaan, peristiwa, saat sukar, fikiran atau kejayaan peribadi.",
   "60-second calm reset | Theralink": "Set semula tenang 60 saat | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Set semula pernafasan dan membumikan diri berpandu selama 60 saat, percuma, untuk panik dan kecemasan. Tidak perlu mendaftar.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Menunggu lebih daripada sehari. Semak dan balas apabila boleh.",
   "Requests waiting more than a day: {{number}}": "Permintaan yang menunggu lebih daripada sehari: {{number}}",
   "Requests waiting for you: {{number}}": "Permintaan yang menunggu anda: {{number}}",
-  "Review requests": "Semak permintaan"
+  "Review requests": "Semak permintaan",
+  "This happens when you create your account.": "Ini berlaku apabila anda membuat akaun.",
+  "You choose what they see.": "Anda memilih apa yang dilihat oleh ahli terapi anda.",
+  "You can disconnect at any time.": "Anda boleh memutuskan sambungan pada bila-bila masa."
 }
