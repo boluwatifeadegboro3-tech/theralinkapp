@@ -87,6 +87,9 @@ export default function Auth() {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; terms?: string }>({});
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  // Ticked on the screen before the email form, so it is not asked twice. Kept
+  // apart from the tick itself: the box must not vanish as someone ticks it here.
+  const [agreedBeforeForm, setAgreedBeforeForm] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [referralCode] = useState(() => localStorage.getItem(REFERRAL_CODE_KEY) || '');
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
@@ -682,7 +685,11 @@ export default function Auth() {
 
             <button
               type="button"
-              onClick={() => { if (requireTermsForSignup()) setShowEmail(true); }}
+              onClick={() => {
+                if (!requireTermsForSignup()) return;
+                setAgreedBeforeForm(mode === 'signup');
+                setShowEmail(true);
+              }}
               disabled={mode === 'signup' && !agreedToTerms}
               className="flex h-14 w-full items-center justify-center gap-3 rounded-full border border-border bg-card/90 px-5 text-[16px] font-medium text-foreground transition-transform duration-200 active:scale-[0.99] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
@@ -775,12 +782,7 @@ export default function Auth() {
                 : mode === 'signup' ? <Trans t={t} i18nKey="authPage.createYourAccount" components={{ em: <em className="text-gold-ink not-italic italic font-light" /> }} />
                 : <Trans t={t} i18nKey="authPage.welcomeBack" components={{ em: <em className="text-gold-ink not-italic italic font-light" /> }} />}
             </h2>
-            {mode !== 'login' && (
-              <p className={cn('text-muted-foreground', mode === 'reset' ? 'mt-3 text-[17px] leading-relaxed' : 'mt-1 text-sm')}>
-                {mode === 'reset' ? t('reset.intro')
-                  : t('authPage.startJourneyToday')}
-              </p>
-            )}
+            {mode === 'reset' && <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">{t('reset.intro')}</p>}
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -892,7 +894,7 @@ export default function Auth() {
               </div>
             )}
 
-            {mode === 'signup' && (
+            {mode === 'signup' && !agreedBeforeForm && (
               <div className="space-y-1.5">
                 <div className="flex items-start space-x-2">
                   <Checkbox
@@ -949,11 +951,11 @@ export default function Auth() {
                 >
                   {mode === 'signup' ? t('signup.hasAccount') : t('login.noAccount')}{' '}
                   <span className="font-semibold text-forest underline-offset-4 hover:underline">
-                    {mode === 'signup' ? t('signup.loginLink') : t('login.signupLink')}
+                    {mode === 'signup' ? t('login.submit') : t('login.signupLink')}
                   </span>
                 </button>
-                {/* Therapist sign-up link */}
-                {mode === 'signup' && (
+                {/* Not for someone who has just answered the client questions. */}
+                {mode === 'signup' && !readGuestDraft()?.ready && (
                   <div className="pt-2 border-t border-border">
                     <p className="text-xs text-muted-foreground">
                       {t('authPage.areYouTherapist')}{' '}

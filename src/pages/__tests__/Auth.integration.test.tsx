@@ -169,7 +169,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.click(signupLink);
       
       await waitFor(() => {
-        expect(screen.getByText("Create Account")).toBeInTheDocument();
+        expect(screen.getByText("Create account")).toBeInTheDocument();
       });
     });
 
@@ -181,7 +181,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.click(signupLink);
       
       await waitFor(() => {
-        expect(screen.getByText("Create Account")).toBeInTheDocument();
+        expect(screen.getByText("Create account")).toBeInTheDocument();
       });
       
       // Try to submit without filling fields
@@ -208,7 +208,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.click(signupLink);
       
       await waitFor(() => {
-        expect(screen.getByText("Create Account")).toBeInTheDocument();
+        expect(screen.getByText("Create account")).toBeInTheDocument();
       });
       
       const emailInput = screen.getByLabelText(/email/i);
@@ -234,7 +234,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.click(signupLink);
       
       await waitFor(() => {
-        expect(screen.getByText("Create Account")).toBeInTheDocument();
+        expect(screen.getByText("Create account")).toBeInTheDocument();
       });
       
       // Look for referral input if visible
@@ -371,7 +371,7 @@ describe("Auth Integration Tests", () => {
       fireEvent.click(signupLink);
       
       await waitFor(() => {
-        expect(screen.getByText("Create Account")).toBeInTheDocument();
+        expect(screen.getByText("Create account")).toBeInTheDocument();
       });
       
       const emailInput = screen.getByLabelText(/email/i);
