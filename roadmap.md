@@ -1,5 +1,34 @@
 # Roadmap
 
+## Current request (Dec 29, 03:46): check-in and focus
+- [x] Use Claude Opus 5.6 for check-in and focus generation (real synthetic model check passed)
+- [x] Check-in: complete concern coverage, no premature timer fallback (browser-checked)
+- [x] Focus: full written context, relevant real-life steps and validated in-app destinations (tested)
+- [x] Verify rules, deploy functions and check the running check-in
+- [x] Owner chose ask-first; preserve the existing explicit Add to Today's Focus offer
+
+## Held by owner (Dec 29): deliver and prove the two promises
+- [x] Preview images of each planned change and where it sits (four images in Files; building waits for the owner's yes)
+- [ ] Pre-session brief: "How their week went" section, and a one-tap "was this brief useful?" answer
+- [ ] Therapist Session view: shared exercises show done and whether the client said it helped
+- [ ] Therapist Requests: how long each request has waited, with a gentle nudge
+- [ ] Client landing: Sleep, Low mood and Stress tiles open a real exercise without an account
+- [ ] After "didn't help": offer a different option straight away
+- [ ] Admin Feedback: ranked "What actually helps"
+- [ ] Admin weekly summary: week-1 return, helpfulness rate, typical reply time, brief usefulness
+
+## Current request (Dec 29): Admin-reported Home and sign-in errors
+- [x] Confirm Home's hook-order report came during a preview update; fresh signed-in Home and Menu pass without it
+- [x] Lower the published JavaScript syntax target for the reported Chrome 90 Android browser; all 613 release files pass the ES2021 parser check
+- [x] 27 regression checks pass; release sign-in opens its email form in Chromium; historical error reports unchanged
+- [ ] Confirm on the original Chrome 90 Android WebView after publishing (that device is not available here; the original report has no failed script or stack)
+
+## Current request (Dec 29): remove Thera Plus and instant pause status
+- [x] Remove Thera Plus from Settings and refuse new paid upgrades; preserve payment records
+- [x] Mark links and cards to paused parts with a faded padlock
+- [x] Deliver pause changes to already-open apps immediately
+- [x] Verify pause changes, links, and removal
+
 ## Current request (Dec 28): Saved work in History, calmer screens, no dead ends
 - [x] Saved work removed from Home; the full list (Continue, Mark finished, Remove) is under History, Saved; the old Saved page opens there
 - [x] History: the chosen section stays in view on phones; an empty History offers one next step

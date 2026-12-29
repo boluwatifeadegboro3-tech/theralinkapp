@@ -387,6 +387,22 @@ export type Database = {
         }
         Relationships: []
       }
+      app_pause_state: {
+        Row: {
+          enabled: boolean
+          key: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          key: string
+        }
+        Update: {
+          enabled?: boolean
+          key?: string
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           accessed_at: string | null
@@ -415,6 +431,34 @@ export type Database = {
           record_id?: string | null
           table_name?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      brief_feedback: {
+        Row: {
+          answer: string
+          brief_key: string
+          client_id: string
+          created_at: string
+          id: string
+          therapist_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer: string
+          brief_key: string
+          client_id: string
+          created_at?: string
+          id?: string
+          therapist_id: string
+        }
+        Update: {
+          answer?: string
+          brief_key?: string
+          client_id?: string
+          created_at?: string
+          id?: string
+          therapist_id?: string
         }
         Relationships: []
       }
@@ -4716,6 +4760,7 @@ export type Database = {
           proposed_time: string
           requested_by: string
           rescheduled_from_id: string | null
+          responded_at: string | null
           status: string
           therapist_client_id: string
           therapist_note: string | null
@@ -4730,6 +4775,7 @@ export type Database = {
           proposed_time: string
           requested_by: string
           rescheduled_from_id?: string | null
+          responded_at?: string | null
           status?: string
           therapist_client_id: string
           therapist_note?: string | null
@@ -4743,6 +4789,7 @@ export type Database = {
           proposed_time?: string
           requested_by?: string
           rescheduled_from_id?: string | null
+          responded_at?: string | null
           status?: string
           therapist_client_id?: string
           therapist_note?: string | null
@@ -8442,6 +8489,34 @@ export type Database = {
         }
         Relationships: []
       }
+      product_helpfulness: {
+        Row: {
+          answer: string | null
+          created_at: string | null
+          feature: string | null
+          feedback_type: string | null
+          id: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: never
+          created_at?: string | null
+          feature?: never
+          feedback_type?: string | null
+          id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          answer?: never
+          created_at?: string | null
+          feature?: never
+          feedback_type?: string | null
+          id?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       therapist_applications_safe: {
         Row: {
           bio: string | null
@@ -8778,6 +8853,10 @@ export type Database = {
           quiet_7d_count: number
         }[]
       }
+      admin_helpfulness_ranking: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       admin_intake_pipeline_stats: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -8793,6 +8872,10 @@ export type Database = {
           therapist_id: string
           tier: string
         }[]
+      }
+      admin_product_evidence: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       admin_set_pilot_access: {
         Args: {
@@ -8900,6 +8983,7 @@ export type Database = {
         Args: { _profile_id: string; _viewer_id: string }
         Returns: boolean
       }
+      can_view_therapist_photo: { Args: { _owner: string }; Returns: boolean }
       check_org_seat_availability: {
         Args: { p_organization_id: string }
         Returns: {
@@ -9496,6 +9580,7 @@ export type Database = {
         Args: { p_key: string; p_window_start: string }
         Returns: number
       }
+      invitation_has_account: { Args: { _token: string }; Returns: boolean }
       is_active_circle_member: {
         Args: { _circle_id: string; _user_id: string }
         Returns: boolean
@@ -9513,6 +9598,7 @@ export type Database = {
         Args: { p_therapist_client_id: string }
         Returns: boolean
       }
+      is_founder: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_org_admin: {
         Args: { check_org_id: string; check_user_id: string }
         Returns: boolean
@@ -9681,6 +9767,10 @@ export type Database = {
       rotate_invite_token: { Args: Record<PropertyKey, never>; Returns: string }
       runs_circle_with: { Args: { p_user_id: string }; Returns: boolean }
       safety_steps_on: { Args: Record<PropertyKey, never>; Returns: boolean }
+      save_brief_feedback: {
+        Args: { p_answer: string; p_brief_key: string; p_client_id: string }
+        Returns: undefined
+      }
       save_safety_record: {
         Args: {
           p_client_label: string
@@ -9794,6 +9884,10 @@ export type Database = {
           p_insight_id: string
         }
         Returns: undefined
+      }
+      therapist_waiting_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       update_my_safety_plan: {
         Args: { p_changes: Json; p_therapist_user_id: string }

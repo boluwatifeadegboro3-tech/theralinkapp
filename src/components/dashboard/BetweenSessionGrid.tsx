@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Stethoscope, Wind, Wrench, Layers, Users, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';

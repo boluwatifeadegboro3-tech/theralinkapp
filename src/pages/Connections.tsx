@@ -1,3 +1,4 @@
+import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -401,13 +402,15 @@ export function ConnectionsPanel() {
 }
 
 function Avatar({ t }: { t?: Therapist }) {
-  if (t?.therapist_avatar_url) {
-    return <img src={t.therapist_avatar_url} alt="" className="w-10 h-10 rounded-full object-cover" />;
-  }
   return (
-    <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+    <TherapistPhotoImg
+      src={t?.therapist_avatar_url}
+      alt=""
+      className="w-10 h-10 rounded-full object-cover"
+      fallback={<div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
       <UserRound className="w-5 h-5 text-muted-foreground" />
-    </div>
+    </div>}
+    />
   );
 }
 

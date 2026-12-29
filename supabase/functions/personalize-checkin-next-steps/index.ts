@@ -1,3 +1,6 @@
+import { nextStepsInput } from "../_shared/guidance-input.ts";
+import { opusText } from "../_shared/opus.ts";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 // Personalize the rule-based check in next-step plan using the user's own words.
 // Keeps routes/tools/timing fixed for app steps; rewrites title/detail.
 // Can also add real-life steps (things to do away from the app) and, when the
@@ -20,12 +23,8 @@ import { claimsBodyTension, DAY_RULE, dayName } from "../_shared/said-in-words.t
 import { parseCheckinExclusions } from "../_shared/checkin-exclusions.ts";
 
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
 
-const WATCHDOG_MS = 9000;
+
 
 // Routes the AI may point an in-app step at come from one shared catalogue
 // (toolkit tools, skills, guided tracks, library reads and core surfaces).
@@ -66,7 +65,9 @@ serve(async (req) => {
       });
     }
 
-    const body = await req.json();
+    const input = nextStepsInput.safeParse(await req.json().catch(() => ({})));
+    if (!input.success) return new Response(JSON.stringify({ error: 'Invalid guidance request' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    const body = input.data;
     const { theme, steps, signals, exclude_ids, feeling_state, concerns } = body || {};
     let excludeIds: string[];
     try {
@@ -80,13 +81,6 @@ serve(async (req) => {
 
     if (!Array.isArray(steps) || steps.length === 0) {
       return new Response(JSON.stringify({ theme, steps: [] }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      return new Response(JSON.stringify({ theme, steps }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -114,8 +108,8 @@ serve(async (req) => {
       .maybeSingle();
     const tonePrompt = buildTonePrompt(toneProfile);
 
-    const openingText = String(signals?.openingText ?? "").slice(0, 800);
-    const oneSentence = String(signals?.oneSentence ?? "").slice(0, 400);
+    const openingText = String(signals?.openingText ?? "");
+    const oneSentence = String(signals?.oneSentence ?? "");
     const moodWords = Array.isArray(signals?.moodWords) ? signals.moodWords.slice(0, 6) : [];
     const bodyZones = Array.isArray(signals?.bodyZones) ? signals.bodyZones.slice(0, 4) : [];
     const moodInt = signals?.moodInt ?? null;
@@ -131,7 +125,7 @@ serve(async (req) => {
     const concernList = Array.isArray(concerns)
       ? concerns
           .filter((item: any) => item && typeof item.label === "string")
-          .slice(0, 12)
+          .slice(0, 40)
           .map((item: any, index: number) => ({
             id: String(item.id || `concern_${index + 1}`).slice(0, 60),
             label: String(item.label).slice(0, 80),
@@ -169,7 +163,8 @@ Rules for the in-app steps you were given:
 - If signals.recurringMoodWords is non-empty, at most one step's detail may open by naming the pattern plainly (e.g. "You've mentioned feeling overwhelmed a few times recently") — still bound by the "never invent facts" rule above; only name words actually present in that list, and never frame it as a diagnosis.
 
 Rules for ADDED real-life steps:
-- Add 1-3 extra steps for things the user can do in real life, away from the app, that directly address what they wrote (e.g. a short walk, texting one person, drinking water, stepping away from a screen, writing a list on paper, going to bed earlier).
+- Give every concern a concrete real-life step addressing the actual situation: what to prepare, decide, find out, ask, say, change, or arrange. Do not substitute walking, drinking water or breathing for solving work, money, family or relationship problems.
+- Where a catalogue activity genuinely fits, pair it with the real-life step for that concern. Never force an irrelevant app activity. Ask for context instead of inventing people, resources, money or motives.
 - Every concern must be covered by at least one step. Put that concern's id in the step's "concern" field. Add as many steps as needed for complete coverage; do not silently drop a concern.
 - A real-life step has: "id": "real_<short_slug>", "when": "Right now" | "Today" | "Tonight", "tool": "real_life", "route": "", "cta": "Mark as done".
 - If feeling_state is "okay", steps should MAINTAIN their wellbeing (protect the routine, savour what worked, rest), not fix problems.
@@ -198,39 +193,12 @@ ${isAlternativeRound ? `- The user already tried the step ids in the JSON exclud
       signals: { openingText, oneSentence, moodWords, bodyZones, moodInt, stressInt, recentHelpful, recentUnhelpful, recurringMoodWords },
     };
 
-    const controller = new AbortController();
-    const watchdog = setTimeout(() => controller.abort(), WATCHDOG_MS);
-
     let personalized: any = null;
     try {
-      const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: "google/gemini-3.1-flash-lite",
-          messages: [
-            { role: "system", content: sys },
-            { role: "user", content: JSON.stringify(userPayload) },
-          ],
-          response_format: { type: "json_object" },
-          max_tokens: 900,
-          stream: false,
-        }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const raw = data.choices?.[0]?.message?.content ?? "";
-        try { personalized = JSON.parse(raw.replace(/```json\n?|\n?```/g, "").trim()); }
-        catch { personalized = null; }
-      }
-    } catch (e) {
-      console.warn("personalize watchdog/error", e);
-    } finally {
-      clearTimeout(watchdog);
+      personalized = JSON.parse(await opusText(sys, JSON.stringify(userPayload)));
+    } catch {
+      // Preserve written fallback on a final failure; never abort or replay a billed call.
+      console.warn("Check-in next steps unavailable");
     }
 
     const sanitizeStep = (s: any): any | null => {

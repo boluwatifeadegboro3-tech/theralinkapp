@@ -22,6 +22,8 @@ import { parseGuideBrief, parseSessionBrief } from '@/lib/sessionBrief';
 import { GuideBriefView } from './GuideBriefView';
 import { SessionBriefView } from './SessionBriefView';
 import { useSay } from '@/i18n/plain';
+import { BriefWeek } from './BriefWeek';
+import { BriefFeedback } from './BriefFeedback';
 
 interface SessionPrepTabProps {
   activeClients: Client[];
@@ -243,6 +245,7 @@ export function SessionPrepTab({
             <div className="p-8 text-center">
               <BrandLoader className="h-8 w-8   mx-auto mb-4" />
               <p className="text-muted-foreground text-sm">{t('sessionPrep.analysingData')}</p>
+              {selectedClient?.client_user_id && <BriefFeedback key={`${selectedClient.client_user_id}:${generatedAt?.toISOString() ?? 'saved'}`} clientId={selectedClient.client_user_id} briefKey={generatedAt?.toISOString() ?? 'saved'} />}
             </div>
           )}
 
@@ -289,6 +292,7 @@ export function SessionPrepTab({
                 </div>
               </div>
 
+              {selectedClient?.client_user_id && <BriefWeek key={selectedClient.client_user_id} clientId={selectedClient.client_user_id} />}
               {guide ? (
                 <GuideBriefView brief={guide} clientId={selectedClient?.client_user_id ?? null} clientName={clientName} />
               ) : brief ? (
@@ -327,6 +331,7 @@ export function SessionPrepTab({
                   <p className="text-sm text-muted-foreground whitespace-pre-wrap">{sessionPrep}</p>
                 </div>
               )}
+              {selectedClient?.client_user_id && <BriefFeedback key={`${selectedClient.client_user_id}:${generatedAt?.toISOString() ?? 'saved'}`} clientId={selectedClient.client_user_id} briefKey={generatedAt?.toISOString() ?? 'saved'} />}
             </div>
           )}
 

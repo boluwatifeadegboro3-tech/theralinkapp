@@ -1,3 +1,4 @@
+import { HelpfulnessRanking } from './HelpfulnessRanking';
 import { useEffect, useState } from 'react';
 import { MessageSquare, Bug, Lightbulb, HelpCircle, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -36,9 +37,11 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<FilterType>('all');
   const [search, setSearch] = useState('');
+  const [refreshKey, setRefreshKey] = useState(0);
   const [error, setError] = useState(false);
 
   const fetchFeedback = async () => {
+    setRefreshKey(k => k + 1);
     setLoading(true);
     setError(false);
     const { data, error: fetchError } = await supabase
@@ -100,6 +103,7 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
 
   return (
     <div className="space-y-4">
+      <HelpfulnessRanking refreshKey={refreshKey} />
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold flex items-center gap-2">
           <MessageSquare className="h-5 w-5" />

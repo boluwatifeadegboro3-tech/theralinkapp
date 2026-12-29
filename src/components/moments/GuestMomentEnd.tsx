@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useSay, withEmphasis } from '@/i18n/plain';
 import { keepGuestMoment } from '@/lib/guestMoment';
 import { currentReturnRoute } from '@/lib/returnRoute';
+import { AnotherMoment } from './AnotherMoment';
 import { buildSessionTopicDetail } from '@/lib/sessionTopics';
 
 export type GuestAnswer = 'better' | 'same' | 'worse' | 'skipped';
@@ -55,7 +56,8 @@ export function GuestMomentEnd({ momentId, answer, engaged, did, answers }: Gues
     return (
       <div className="mx-auto w-full max-w-md text-left">
         <h1 className={HEADING}>{t('reflection.worseTitle')}</h1>
-        <p className="mt-4 text-[17px] leading-relaxed">{say('Something else may help you more. Sign up free to see it.')}</p>
+        <p className="mt-4 text-[17px] leading-relaxed">{say('Something else may fit better. You can try it without an account.')}</p>
+        <AnotherMoment momentId={momentId} />
         {listOf([[t('newMoments.talkToThera'), MessageCircle], [say('A small plan for each day'), CalendarDays], [say('Find a therapist'), UserRound]])}
         <Button asChild className={`${WIDE} mt-7`}>
           <Link to={signUp ?? '/onboarding'}>{say('Sign up free')}</Link>
@@ -94,6 +96,7 @@ export function GuestMomentEnd({ momentId, answer, engaged, did, answers }: Gues
       </p>
       {kept.length > 0 && listOf(kept.map((label) => [label, Check]))}
       <Button type="button" className={`${WIDE} mt-7`} onClick={keep}>{say('Keep it, free')}</Button>
+      {answer === 'same' && <AnotherMoment momentId={momentId} />}
       {tryAnother}
       <p className="mt-6 text-center text-[14px] text-muted-foreground">{say('If you leave now, nothing is kept.')}</p>
     </div>

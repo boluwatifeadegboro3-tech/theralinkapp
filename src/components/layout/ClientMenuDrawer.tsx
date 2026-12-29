@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { NavLink, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Shield, Stethoscope, Building2, UserPlus, LogOut, ChevronRight } from 'lucide-react';
+import { Shield, Stethoscope, Building2, UserPlus, LogOut, ChevronRight, Lock } from 'lucide-react';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
 import { MENU_GROUPS } from './clientNav';
+import { usePausedAreas } from '@/hooks/usePausedAreas';
+import { useSay } from '@/i18n/plain';
 
 interface Props {
   open: boolean;
@@ -23,6 +25,13 @@ export function ClientMenuDrawer({ open, onOpenChange, side = 'bottom', hidePrim
   const { t } = useTranslation('common');
   const { userRole, profile, signOut } = useAuth();
   const navigate = useNavigate();
+  const say = useSay();
+  // A part an admin has paused stays in its place, faded with a padlock; its screen shows the notice.
+  const { isMarkedPaused } = usePausedAreas();
+  const pausedLabel = (name: string) => say('{{name}}, paused for now', { name });
+  const trail = (paused: boolean) => (paused
+    ? <Lock className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+    : <ChevronRight className="h-4 w-4 text-muted-foreground/60" aria-hidden="true" />);
   const close = () => onOpenChange(false);
   const location = useLocation();
   const navType = useNavigationType();
@@ -74,19 +83,24 @@ export function ClientMenuDrawer({ open, onOpenChange, side = 'bottom', hidePrim
             <section key={group.id}>
               <h3 className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t(group.labelKey, group.fallback)}</h3>
               <div className="overflow-hidden rounded-2xl border border-card-border bg-card divide-y divide-card-border">
-                {group.items.map(({ to, icon: Icon, labelKey, fallback }) => (
-                  <NavLink
-                    key={to}
-                    to={to}
-                    end={to === '/profile'}
-                    onClick={openFromMenu}
-                    className={({ isActive }) => cn(row, isActive ? 'bg-primary/5 font-medium text-primary' : 'text-foreground hover:bg-muted/60')}
-                  >
-                    <span className={chip}><Icon className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" /></span>
-                    <span className="min-w-0 flex-1 truncate">{t(labelKey, fallback)}</span>
-                    <ChevronRight className="h-4 w-4 text-muted-foreground/60" aria-hidden="true" />
-                  </NavLink>
-                ))}
+                {group.items.map(({ to, icon: Icon, labelKey, fallback }) => {
+                  const paused = isMarkedPaused(to);
+                  return (
+                    <NavLink
+                      key={to}
+                      to={to}
+                      end={to === '/profile'}
+                      onClick={openFromMenu}
+                      data-paused={paused || undefined}
+                      aria-label={paused ? pausedLabel(t(labelKey, fallback)) : undefined}
+                      className={({ isActive }) => cn(row, paused ? 'text-muted-foreground hover:bg-muted/60' : isActive ? 'bg-primary/5 font-medium text-primary' : 'text-foreground hover:bg-muted/60')}
+                    >
+                      <span className={cn(chip, paused && 'opacity-50 grayscale')}><Icon className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" /></span>
+                      <span className="min-w-0 flex-1 truncate">{t(labelKey, fallback)}</span>
+                      {trail(paused)}
+                    </NavLink>
+                  );
+                })}
               </div>
             </section>
           ))}
@@ -94,13 +108,16 @@ export function ClientMenuDrawer({ open, onOpenChange, side = 'bottom', hidePrim
           <section>
             <h3 className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('nav.group.account', 'Account')}</h3>
             <div className="overflow-hidden rounded-2xl border border-card-border bg-card divide-y divide-card-border">
-              {portals.map(({ to, label, Icon }) => (
-                <NavLink key={to} to={to} onClick={openFromMenu} className={cn(row, 'text-foreground hover:bg-muted/60')}>
-                  <span className={chip}><Icon className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" /></span>
-                  <span className="min-w-0 flex-1 truncate">{label}</span>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground/60" aria-hidden="true" />
-                </NavLink>
-              ))}
+              {portals.map(({ to, label, Icon }) => {
+                const paused = isMarkedPaused(to);
+                return (
+                  <NavLink key={to} to={to} onClick={openFromMenu} data-paused={paused || undefined} aria-label={paused ? pausedLabel(label) : undefined} className={cn(row, 'hover:bg-muted/60', paused ? 'text-muted-foreground' : 'text-foreground')}>
+                    <span className={cn(chip, paused && 'opacity-50 grayscale')}><Icon className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" /></span>
+                    <span className="min-w-0 flex-1 truncate">{label}</span>
+                    {trail(paused)}
+                  </NavLink>
+                );
+              })}
               <button type="button" onClick={async () => { close(); await signOut(); navigate('/'); }} className={cn(row, 'w-full text-left text-foreground hover:bg-muted/60')}>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground"><LogOut className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" /></span>
                 <span className="flex-1">{t('dashboardHeader.signOut', 'Sign out')}</span>

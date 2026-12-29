@@ -1,6 +1,7 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate, Link, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Check, Shield, KeyRound, ChevronRight, Plus } from 'lucide-react';

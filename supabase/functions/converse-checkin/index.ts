@@ -1,3 +1,7 @@
+import { checkInInput } from "../_shared/guidance-input.ts";
+import { checkInCoverage } from "../_shared/checkin-coverage.ts";
+import { opusText } from "../_shared/opus.ts";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 // converse-checkin
 // Thera's side of the check-in conversation.
 //
@@ -19,10 +23,6 @@ import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { DAY_RULE, dayName, namedBodyZones, whenSaid } from "../_shared/said-in-words.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
 
 type Turn = { question: string; answer: string };
 type Concern = { id: string; label: string; evidence: string; covered: boolean };
@@ -58,22 +58,20 @@ Deno.serve(async (req) => {
       return json({ error: "Too many requests." }, 429);
     }
 
-    const body = await req.json().catch(() => ({}));
+    const input = checkInInput.safeParse(await req.json().catch(() => ({})));
+    if (!input.success) return new Response(JSON.stringify({ error: 'Invalid guidance request' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    const body = input.data;
     const rawTurns = Array.isArray(body?.turns) ? body.turns : [];
     const turns: Turn[] = rawTurns
       .filter((t: any) => t && typeof t.question === "string" && typeof t.answer === "string")
-      .slice(0, 10)
+      .slice(0, 40)
       .map((t: any) => ({
-        question: String(t.question).slice(0, 300),
-        answer: String(t.answer).slice(0, 1500),
+        question: String(t.question).slice(0, 1000),
+        answer: String(t.answer).slice(0, 10000),
       }));
-    const band = ["morning", "afternoon", "evening", "late_night"].includes(body?.time_band)
-      ? body.time_band
-      : "afternoon";
-    const forceFinish = body?.finish === true || turns.length >= 8;
+    const band = body.time_band ?? "afternoon";
+    const forceFinish = body?.finish === true;
 
-    const key = Deno.env.get("LOVABLE_API_KEY");
-    if (!key) return json({ source: "no_key" });
 
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -137,7 +135,7 @@ Deno.serve(async (req) => {
     const focusAreas: string[] = [...selectedFocus, ...(Array.isArray(profile?.custom_focus_areas) ? profile.custom_focus_areas : [])]
       .map((value) => String(value).trim())
       .filter(Boolean)
-      .slice(0, 16);
+      .slice(0, 40);
 
     const moods = recent.map((r) => r.mood_int).filter((m): m is number => typeof m === "number");
     const trend = trendOf(moods);
@@ -170,13 +168,13 @@ Deno.serve(async (req) => {
     const recentSnippets = prioritized.slice(0, 3).map((r) => ({ text: r.snippet as string, at: r.at }));
 
     const timezone = body?.timezone;
-    const dated = (s: { text: string; at: unknown }) => `- (${whenSaid(s.at, timezone)}) "${s.text.slice(0, 220)}"`;
+    const dated = (s: { text: string; at: unknown }) => `- (${whenSaid(s.at, timezone)}) "${s.text}"`;
     const context: string[] = [`Today is ${dayName(new Date(), timezone)}. Time of day: ${String(band).replace("_", " ")}.`];
     if (profile?.nickname) context.push(`They go by: ${profile.nickname}.`);
     if (focusAreas.length) {
       context.push(`What they are working on: ${focusAreas.map((f) => String(f).replace(/[_-]+/g, " ")).join(", ")}.`);
       const fctx = profile?.focus_area_context && typeof profile.focus_area_context === "object" ? profile.focus_area_context as Record<string, unknown> : {};
-      const fnotes = Object.entries(fctx).filter(([, v]) => typeof v === "string" && (v as string).trim()).map(([k, v]) => `${k.replace(/[_-]+/g, " ")}: "${String(v).slice(0, 200)}"`).slice(0, 8);
+      const fnotes = Object.entries(fctx).filter(([, v]) => typeof v === "string" && (v as string).trim()).map(([k, v]) => `${k.replace(/[_-]+/g, " ")}: "${String(v)}"`);
       if (fnotes.length) context.push(`Their own notes about these areas (follow up on these specific situations; cover each area they chose before finishing): ${fnotes.join("; ")}.`);
     }
     if (profile?.focus_areas_updated_at) context.push(`Their focus areas were last updated at ${profile.focus_areas_updated_at}.`);
@@ -210,11 +208,12 @@ Your job on each call: either ask ONE next question, or finish.
 
 Asking:
 - The question must follow what they actually just said. If they mention their sister, ask about that. If they mention not sleeping, ask about sleep. Never ask something they already answered.
-- Treat what they say today as the strongest signal, but EVERY question must connect to at least one of their saved focus areas (what they are working on) and their own notes about it. Never ask a question unrelated to their focus areas.
-- Across the check-in, cover ALL of their saved focus areas, one at a time, using their own notes for each. Do not finish until each focus area has had at least one question, unless they clearly ask to stop. If there are many areas, combine closely related ones naturally in one question.
+- Treat what they say today as the strongest signal, but EVERY question must connect to at least one of their saved focus areas (what they are working on) and their own notes about it. A new concern they raise today matters even when it does not fit a saved focus area; never force it into one.
+- Across the check-in, cover ALL of their saved focus areas, one at a time, using their own notes for each. Do not finish until each focus area has had at least one question, unless they clearly ask to stop. Keep one question at a time. An area already clearly answered can be marked addressed without asking again. Let them skip or stop; never turn coverage into an interrogation.
 - The opening question must name or clearly refer to one of their focus areas (the one most relevant to recent signals).
 - Track every distinct concern they mention. Before finishing, make sure each concern has been acknowledged and understood enough to offer one relevant next step. Ask about an uncovered concern before asking for more detail on an already-covered one.
-- 5-18 words, second person, plain warm English, ends with a question mark. No jargon, no emojis, no quotation marks, no lists.
+- Acknowledge the detail they just shared briefly when helpful, then ask one curious question. Do not claim to be human, a friend, or their clinician.
+- 5-30 words, second person, plain warm English, ends with a question mark. No jargon, no emojis, no quotation marks, no lists.
 - If nothing has been said yet, open with a question shaped by what they are working on, the time of day, and — when given — the recurring theme, a recent check-in snippet, or something they told Thera-chat recently, so it reads as a real continuation rather than a generic prompt. Never fabricate a detail that was not actually given to you. When you know what they go by, use their name in this opening question about half the time — enough to feel like someone who knows them, not so often it feels scripted.
 - NEVER start a question with "Since" and never use a "Since you…/Since that…" clause anywhere. Vary how questions begin (e.g. "How has…", "What's…", "When…", "Is there…"), and do not reuse the opening structure of any earlier question in this conversation.
 - ${DAY_RULE}
@@ -232,39 +231,15 @@ Also estimate, from what they said:
 - feeling_tags: 1-5 single lower-case feeling words they expressed
 - themes: 1-4 short lower-case topic words (e.g. work, sleep, grief)
 - body_zones: only parts of the body they named themselves today. Each item has zone (one of head, throat_chest, stomach, shoulders, hands, legs) and words (their exact words naming that part, copied from their answer). A feeling such as nervous, sad or tired is not a part of the body. Return [] when they named none.
+- addressed_focus_areas: exact saved area ids explicitly discussed, already answered, or explicitly skipped in TODAY'S conversation. Background notes alone do not count as discussed.
 - concerns: every distinct issue they selected or wrote about. Each item has a stable lower-case id, a plain label, a short verbatim-or-close evidence phrase, and covered=true only when the conversation understood its emotional impact or immediate need.
 - uncovered_concerns: ids of concerns that still need one follow-up question
 - carrying_tag: which ONE of their saved focus areas today's check-in is mostly about. Use the exact string from the list of what they are working on. When a recurring theme is given and it plausibly connects to what they said today, prefer it over guessing — but still return null rather than force a fit when none of the saved focus areas genuinely matches what they said. Never invent a new one.
 
 Return ONLY JSON:
-{"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":[{"zone":string,"words":string}],"concerns":[{"id":string,"label":string,"evidence":string,"covered":boolean}],"uncovered_concerns":string[],"carrying_tag":string|null}${buildTonePrompt(profile)}${buildLanguageInstruction(body?.language, "Only \"question\", \"summary\" and \"suggestions\" are shown to the person and must be in that language. Every other field (feeling_tags, themes, body_zones, concerns[].id, carrying_tag) is an internal category value matched elsewhere in the app by its exact English string — always keep those in English, in the vocabulary already specified above, regardless of the response language.")}`;
+{"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":[{"zone":string,"words":string}],"concerns":[{"id":string,"label":string,"evidence":string,"covered":boolean}],"uncovered_concerns":string[],"addressed_focus_areas":string[],"carrying_tag":string|null}${buildTonePrompt(profile)}${buildLanguageInstruction(body?.language, "Only \"question\", \"summary\" and \"suggestions\" are shown to the person and must be in that language. Every other field (feeling_tags, themes, body_zones, concerns[].id, carrying_tag) is an internal category value matched elsewhere in the app by its exact English string — always keep those in English, in the vocabulary already specified above, regardless of the response language.")}`;
 
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
-      body: JSON.stringify({
-        // Lite model: this is a short, tightly-scoped JSON reply and the
-        // person is waiting on it between every question.
-        model: "google/gemini-3.1-flash-lite",
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: context.join("\n") },
-        ],
-        temperature: 0.7,
-        max_tokens: 400,
-        response_format: { type: "json_object" },
-      }),
-    });
-
-    if (!res.ok) {
-      console.warn("converse-checkin gateway", res.status, await res.text().catch(() => ""));
-      // 200 on purpose: the check-in has a built-in question fallback, so an
-      // AI outage (incl. 402 out of credits) must never surface as an error.
-      return json({ source: res.status === 429 ? "rate_limited" : res.status === 402 ? "credits_exhausted" : "gateway_error" }, 200);
-    }
-
-    const data = await res.json();
-    const raw = data?.choices?.[0]?.message?.content ?? "{}";
+    const raw = await opusText(system, context.join("\n"));
     let parsed: any = {};
     try {
       parsed = JSON.parse(String(raw).replace(/^```(?:json)?|```$/g, "").trim());
@@ -298,7 +273,9 @@ Return ONLY JSON:
     const carryingTag = focusAreas.find(
       (f) => f.toLowerCase() === rawCarrying.toLowerCase(),
     ) ?? null;
-    const done = forceFinish || ((parsed.done === true || !question) && uncovered.length === 0);
+    const coverage = checkInCoverage(focusAreas, parsed.addressed_focus_areas, concerns, forceFinish);
+    const done = forceFinish || (parsed.done === true && uncovered.length === 0 && coverage.canFinish);
+    if (!done && !question) return json({ source: "incomplete_coverage", missing_areas: coverage.missingAreas });
 
     return json({
       source: "ai",
@@ -315,7 +292,8 @@ Return ONLY JSON:
       feeling_tags: strArr(parsed.feeling_tags, 5),
       themes: strArr(parsed.themes, 4),
       concerns,
-      uncovered_concerns: uncovered,
+      uncovered_concerns: [...new Set([...uncovered, ...coverage.missingConcerns])],
+      unaddressed_focus_areas: coverage.missingAreas,
       carrying_tag: carryingTag,
       focus_areas: focusAreas,
       focus_areas_updated_at: profile?.focus_areas_updated_at ?? null,

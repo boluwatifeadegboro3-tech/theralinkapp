@@ -1,3 +1,4 @@
+import { TherapistAvatarImage } from '@/components/common/TherapistPhoto';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { CarePlanTab } from '@/components/client/CarePlanTab';
@@ -19,7 +20,7 @@ import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
@@ -745,7 +746,7 @@ export default function MyTherapist() {
                     }`}
                   >
                     <Avatar className="h-6 w-6">
-                      <AvatarImage src={c.avatar || ''} />
+                      <TherapistAvatarImage src={c.avatar} />
                       <AvatarFallback className="text-[10px]">{c.name.slice(0, 2).toUpperCase()}</AvatarFallback>
                     </Avatar>
                     {c.name}

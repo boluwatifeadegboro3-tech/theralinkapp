@@ -126,10 +126,14 @@ Deno.serve(async (req) => {
     }
 
     if (vsRow) {
-      await admin.from('therapist_client_video_sessions')
+      const { data: closed } = await admin.from('therapist_client_video_sessions')
         .update({ status: 'cancelled' })
         .eq('id', vsRow.id)
         .eq('status', 'scheduled')
+        .select('id')
+      // Nothing changed and no request was closed either: someone already
+      // cancelled this, so nobody is refunded or told a second time.
+      if (!reqRow && (!closed || closed.length === 0)) return json({ error: 'already_handled' }, 409)
     }
 
     // Paid booking refund policy: therapist cancels -> full refund; client cancels

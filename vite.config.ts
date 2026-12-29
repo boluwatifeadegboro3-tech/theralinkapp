@@ -329,6 +329,9 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
+    // Android in-app browsers can still run Chrome 90. Vite's default
+    // baseline (Chrome 111+) leaves newer syntax that they cannot parse.
+    target: ["chrome90", "edge90", "firefox90", "safari14"],
     cssCodeSplit: true,
     // NOTE: manual chunking and the modulePreload dependency filter were
     // removed deliberately. Splitting react / react-dom / react-router-dom

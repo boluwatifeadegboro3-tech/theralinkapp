@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useTranslation } from 'react-i18next';
 import { Activity, Check, ChevronRight, CircleCheck, Heart, MessageSquare, Moon, PenLine, Phone, Search, Shield, Split, Users, type LucideIcon } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';

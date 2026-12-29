@@ -1,3 +1,4 @@
+import { TherapistAvatarImage } from '@/components/common/TherapistPhoto';
 import { useState, useEffect } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
@@ -6,7 +7,7 @@ import { UserCheck, MessageCircle, Clock, CheckCircle2, XCircle, ChevronDown } f
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -231,7 +232,7 @@ export function MyTherapistCard({
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-3 text-base">
                 <Avatar className="h-9 w-9 shrink-0">
-                  {therapist.therapistAvatar && <AvatarImage src={therapist.therapistAvatar} />}
+                  <TherapistAvatarImage src={therapist.therapistAvatar} />
                   <AvatarFallback className="bg-primary/10 text-primary text-sm font-semibold">{initials}</AvatarFallback>
                 </Avatar>
                 <span className="flex-1 min-w-0">

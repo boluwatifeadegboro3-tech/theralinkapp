@@ -815,11 +815,12 @@ function RequestRow(p: RowProps) {
           <p className="truncate text-[13px] text-muted-foreground">{subline}</p>
         </div>
         {isNew ? (
-          <span className="shrink-0 rounded-full bg-[#fbe9e1] px-2.5 py-1 text-xs font-bold text-[#a24b2a]">{t('sessionRequestsCard.new', 'New')}</span>
+          <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-foreground">{say('Waiting {{time}}', { time: formatDistanceToNow(new Date(row.createdAt)) })}</span>
         ) : (
           <Badge variant="outline" className={`shrink-0 rounded-full text-[11px] ${STATUS_STYLE[row.status] ?? ''}`}>{statusLabel}</Badge>
         )}
       </div>
+      {isNew && Date.now() - Date.parse(row.createdAt) >= 86_400_000 && <p className="text-sm font-medium text-foreground">{say('Waiting more than a day. Review and reply when you can.')}</p>}
       {(row.topGoal || row.ageRange) && (
         <dl className="space-y-2 rounded-2xl bg-muted/50 px-4 py-3">
           {row.topGoal && (

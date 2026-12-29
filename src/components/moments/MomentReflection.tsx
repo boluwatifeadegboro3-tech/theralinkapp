@@ -1,3 +1,4 @@
+import { AnotherMoment } from './AnotherMoment';
 import { useReading } from '@/hooks/useReading';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
@@ -554,6 +555,7 @@ export function MomentReflection({
               {t('reflection.justClose')}
             </button>
           </div>
+          <AnotherMoment momentId={momentId} />
           <BringToSessionButton text={sessionTopic} source="moment" className="mt-4" />
         </div>
       </div>

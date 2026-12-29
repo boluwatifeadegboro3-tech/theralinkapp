@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { PausableLink } from '@/components/layout/PausableLink';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import { X, BookOpen, Users, Wrench, MessageCircle, Target, ClipboardList, NotebookPen } from 'lucide-react';
@@ -46,7 +46,6 @@ function writeLastShown() {
  */
 export function FeatureDiscoveryCard() {
   const { t } = useTranslation('dashboard');
-  const navigate = useNavigate();
   const undiscovered = useUndiscoveredFeatures();
   const reduceMotion = useReducedMotion();
   const [dismissed, setDismissed] = useState(false);
@@ -71,7 +70,6 @@ export function FeatureDiscoveryCard() {
 
   const handleExplore = () => {
     writeLastShown();
-    navigate(route);
   };
 
   return (
@@ -109,9 +107,9 @@ export function FeatureDiscoveryCard() {
           <X className="h-4 w-4" />
         </Button>
       </div>
-      <Button size="sm" className="mt-3" onClick={handleExplore}>
+      <Button size="sm" className="mt-3" asChild><PausableLink to={route} onClick={handleExplore}>
         {t(`featureDiscoveryCard.features.${pick}.cta`)}
-      </Button>
+      </PausableLink></Button>
     </motion.section>
   );
 }

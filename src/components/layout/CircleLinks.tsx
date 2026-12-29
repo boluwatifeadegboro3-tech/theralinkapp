@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { PausableLink as Link } from './PausableLink';
 
 export interface CircleLinkItem {
   to: string;
