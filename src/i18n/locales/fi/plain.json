@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "Portaali työnantajille ja organisaatioille. Heidän jäsenensä jatkavat sovelluksen käyttöä.",
   "Guided programmes of lessons.": "Ohjatut oppituntiohjelmat.",
   "Library": "Kirjasto",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "Sovelluksen artikkeliluettelo. Hausta tai linkistä avattu artikkeli avautuu edelleen."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Sovelluksen artikkeliluettelo. Hausta tai linkistä avattu artikkeli avautuu edelleen.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, tässä on <em>ensimmäinen askeleesi</em>",
+  "You chose: {{what}}": "Valitsit: {{what}}",
+  "Settle one thought": "Selvitä yksi ajatus",
+  "Write down what you keep going over, then choose what to do about it for now.": "Kirjoita ylös, mitä pyörittelet mielessäsi, ja valitse sitten, mitä teet sille juuri nyt.",
+  "Find the one thing to start with": "Löydä se yksi asia, josta aloittaa",
+  "Write down what is weighing on you, then get help choosing just one.": "Kirjoita ylös, mikä sinua painaa, ja saat apua vain yhden asian valitsemiseen.",
+  "Try it now": "Kokeile nyt"
 }

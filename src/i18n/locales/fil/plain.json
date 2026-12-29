@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "Ang portal para sa mga employer at organisasyon. Patuloy na magagamit ng kanilang mga miyembro ang app.",
   "Guided programmes of lessons.": "Mga ginagabayang programa ng mga aralin.",
   "Library": "Library",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "Ang listahan ng mga babasahin sa loob ng app. Mabubuksan pa rin ang babasahing binuksan mula sa paghahanap o link."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Ang listahan ng mga babasahin sa loob ng app. Mabubuksan pa rin ang babasahing binuksan mula sa paghahanap o link.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, narito ang <em>iyong unang hakbang</em>",
+  "You chose: {{what}}": "Pinili mo: {{what}}",
+  "Settle one thought": "Ayusin ang isang iniisip",
+  "Write down what you keep going over, then choose what to do about it for now.": "Isulat ang paulit-ulit mong iniisip, saka piliin kung ano ang gagawin mo rito sa ngayon.",
+  "Find the one thing to start with": "Hanapin ang isang bagay na sisimulan",
+  "Write down what is weighing on you, then get help choosing just one.": "Isulat ang nagpapabigat sa iyo, saka magpatulong na pumili ng isa lang.",
+  "Try it now": "Subukan ngayon"
 }

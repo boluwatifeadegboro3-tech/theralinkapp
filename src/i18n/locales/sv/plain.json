@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "Portalen för arbetsgivare och organisationer. Deras medlemmar kan fortsätta använda appen.",
   "Guided programmes of lessons.": "Guidade program med lektioner.",
   "Library": "Bibliotek",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "Listan över artiklar i appen. En artikel som öppnas via en sökning eller en länk kan fortfarande öppnas."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Listan över artiklar i appen. En artikel som öppnas via en sökning eller en länk kan fortfarande öppnas.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, här är <em>ditt första steg</em>",
+  "You chose: {{what}}": "Du valde: {{what}}",
+  "Settle one thought": "Red ut en tanke",
+  "Write down what you keep going over, then choose what to do about it for now.": "Skriv ner det du går och tänker på och välj sedan vad du ska göra med det just nu.",
+  "Find the one thing to start with": "Hitta en enda sak att börja med",
+  "Write down what is weighing on you, then get help choosing just one.": "Skriv ner det som tynger dig och få sedan hjälp att välja bara en sak.",
+  "Try it now": "Prova nu"
 }

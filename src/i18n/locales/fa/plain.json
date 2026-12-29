@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "درگاه ویژه کارفرمایان و سازمان‌ها. اعضای آن‌ها همچنان می‌توانند از برنامه استفاده کنند.",
   "Guided programmes of lessons.": "برنامه‌های آموزشی هدایت‌شده.",
   "Library": "کتابخانه",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "فهرست مقاله‌های درون برنامه. مقاله‌ای که از طریق جستجو یا پیوند باز شود همچنان نمایش داده می‌شود."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "فهرست مقاله‌های درون برنامه. مقاله‌ای که از طریق جستجو یا پیوند باز شود همچنان نمایش داده می‌شود.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}، این <em>اولین قدم توست</em>",
+  "You chose: {{what}}": "انتخاب تو: {{what}}",
+  "Settle one thought": "تکلیف یک فکر را روشن کن",
+  "Write down what you keep going over, then choose what to do about it for now.": "چیزی را که مدام به آن فکر می‌کنی بنویس، بعد انتخاب کن که فعلاً با آن چه کنی.",
+  "Find the one thing to start with": "یک چیز را برای شروع پیدا کن",
+  "Write down what is weighing on you, then get help choosing just one.": "آنچه رویت سنگینی می‌کند را بنویس، بعد برای انتخاب فقط یکی کمک بگیر.",
+  "Try it now": "همین حالا امتحان کن"
 }

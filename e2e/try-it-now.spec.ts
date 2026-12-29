@@ -44,3 +44,24 @@ test('a Moment kept before signing up is saved once Home opens', async ({ page }
   await saved;
   await expect.poll(() => page.evaluate(() => localStorage.getItem('theralink_draft_moment_guest'))).toBeNull();
 });
+
+test('the first step at sign-up opens without an account and comes back with the answers still there', async ({ page }) => {
+  await installSupabaseMocks(page);
+  await page.goto('/onboarding');
+  await page.getByPlaceholder('e.g. Alex').fill('Ada');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Not yet' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: "My mind feels busy and won't switch off" }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: /skip/i }).click();
+  await expect(page.getByRole('heading', { name: 'Ada, here is your first step' })).toBeVisible();
+  await page.getByRole('link', { name: 'Try it now' }).click();
+  await expect(page).toHaveURL(/\/moments\/overthinking/);
+  await skipToReflection(page);
+  await page.getByRole('button', { name: 'Better' }).click();
+  await page.getByRole('link', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { name: 'Ada, here is your first step' })).toBeVisible();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('button', { name: "I'm 18 or over" })).toBeVisible();
+});

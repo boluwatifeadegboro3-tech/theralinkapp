@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "El portal para empleadores y organizaciones. Sus miembros siguen usando la app.",
   "Guided programmes of lessons.": "Programas guiados de lecciones.",
   "Library": "Biblioteca",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "La lista de artículos dentro de la app. Un artículo abierto desde una búsqueda o un enlace se seguirá abriendo."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "La lista de artículos dentro de la app. Un artículo abierto desde una búsqueda o un enlace se seguirá abriendo.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, este es <em>tu primer paso</em>",
+  "You chose: {{what}}": "Elegiste: {{what}}",
+  "Settle one thought": "Resuelve un pensamiento",
+  "Write down what you keep going over, then choose what to do about it for now.": "Escribe eso a lo que no dejas de darle vueltas y luego elige qué hacer con ello por ahora.",
+  "Find the one thing to start with": "Encuentra por dónde empezar",
+  "Write down what is weighing on you, then get help choosing just one.": "Escribe lo que te pesa y luego recibe ayuda para elegir solo una cosa.",
+  "Try it now": "Pruébalo ahora"
 }

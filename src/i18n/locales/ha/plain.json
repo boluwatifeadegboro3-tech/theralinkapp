@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "Dandali ga masu ɗaukar ma'aikata da ƙungiyoyi. Membobinsu za su ci gaba da amfani da manhajar.",
   "Guided programmes of lessons.": "Tsarukan darussa masu jagoranci.",
   "Library": "Laburare",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "Jerin rubuce-rubuce a cikin manhajar. Rubutun da aka buɗe ta hanyar bincike ko mahaɗi zai buɗe har yanzu."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Jerin rubuce-rubuce a cikin manhajar. Rubutun da aka buɗe ta hanyar bincike ko mahaɗi zai buɗe har yanzu.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, ga <em>matakinka na farko</em>",
+  "You chose: {{what}}": "Ka zaɓi: {{what}}",
+  "Settle one thought": "Warware tunani guda",
+  "Write down what you keep going over, then choose what to do about it for now.": "Rubuta abin da kake ta maimaita tunani a kai, sannan ka zaɓi abin da za ka yi game da shi a yanzu.",
+  "Find the one thing to start with": "Nemo abu ɗaya da za ka fara da shi",
+  "Write down what is weighing on you, then get help choosing just one.": "Rubuta abin da ke damunka, sannan ka sami taimako wajen zaɓar guda ɗaya kawai.",
+  "Try it now": "Gwada yanzu"
 }

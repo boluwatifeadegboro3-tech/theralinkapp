@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, Check, MessageCircle, UserRound, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSay, withEmphasis } from '@/i18n/plain';
 import { keepGuestMoment } from '@/lib/guestMoment';
+import { currentReturnRoute } from '@/lib/returnRoute';
 import { AnotherMoment } from './AnotherMoment';
 import { buildSessionTopicDetail } from '@/lib/sessionTopics';
 
@@ -30,9 +32,11 @@ export function GuestMomentEnd({ momentId, answer, engaged, did, answers }: Gues
   const say = useSay();
   const { t } = useTranslation('moments');
   const navigate = useNavigate();
+  // Someone trying their first step while signing up goes back to it, with their answers still there.
+  const [signUp] = useState(() => { const from = currentReturnRoute(); return from?.startsWith('/onboarding') ? from : null; });
   const tryAnother = (
     <Button asChild variant="outline" className={`${WIDE} mt-3 bg-card`}>
-      <Link to="/try">{say('Try another')}</Link>
+      <Link to={signUp ?? '/try'}>{signUp ? say('Continue') : say('Try another')}</Link>
     </Button>
   );
 
@@ -56,9 +60,9 @@ export function GuestMomentEnd({ momentId, answer, engaged, did, answers }: Gues
         <AnotherMoment momentId={momentId} />
         {listOf([[t('newMoments.talkToThera'), MessageCircle], [say('A small plan for each day'), CalendarDays], [say('Find a therapist'), UserRound]])}
         <Button asChild className={`${WIDE} mt-7`}>
-          <Link to="/onboarding">{say('Sign up free')}</Link>
+          <Link to={signUp ?? '/onboarding'}>{say('Sign up free')}</Link>
         </Button>
-        {tryAnother}
+        {!signUp && tryAnother}
       </div>
     );
   }
@@ -78,7 +82,7 @@ export function GuestMomentEnd({ momentId, answer, engaged, did, answers }: Gues
       text: buildSessionTopicDetail({ title: '', lines: [{ label: say('What I did'), value: did.join(', ') }, ...answers] }),
       helped: answer === 'skipped' ? null : answer,
     });
-    navigate('/onboarding');
+    navigate(signUp ?? '/onboarding');
   };
   const kept = [...did.map((label) => label.charAt(0).toUpperCase() + label.slice(1)), ...(answers.length ? [say('Your answers')] : [])];
 

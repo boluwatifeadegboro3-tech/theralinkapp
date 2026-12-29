@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "고용주 및 조직을 위한 포털입니다. 소속 구성원은 계속해서 앱을 이용할 수 있습니다.",
   "Guided programmes of lessons.": "안내에 따라 진행하는 레슨 프로그램입니다.",
   "Library": "라이브러리",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "앱 내 글 목록입니다. 검색이나 링크를 통해 연 글은 계속 확인할 수 있습니다."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "앱 내 글 목록입니다. 검색이나 링크를 통해 연 글은 계속 확인할 수 있습니다.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}님, <em>첫걸음이에요</em>",
+  "You chose: {{what}}": "선택한 것: {{what}}",
+  "Settle one thought": "생각 하나 정리하기",
+  "Write down what you keep going over, then choose what to do about it for now.": "자꾸 떠오르는 생각을 적고, 지금은 어떻게 할지 골라 보세요.",
+  "Find the one thing to start with": "먼저 시작할 한 가지 찾기",
+  "Write down what is weighing on you, then get help choosing just one.": "마음을 짓누르는 일을 적고, 하나만 고르는 데 도움을 받아 보세요.",
+  "Try it now": "지금 해보기"
 }

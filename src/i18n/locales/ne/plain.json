@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "रोजगारदाता र संस्थाहरूका लागि पोर्टल। उनीहरूका सदस्यहरूले एप प्रयोग गरिरहन सक्छन्।",
   "Guided programmes of lessons.": "पाठहरूका निर्देशित कार्यक्रमहरू।",
   "Library": "पुस्तकालय",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "एपभित्रका लेखहरूको सूची। खोजी वा लिङ्कबाट खोलिएका लेखहरू अझै पनि खुल्नेछन्।"
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "एपभित्रका लेखहरूको सूची। खोजी वा लिङ्कबाट खोलिएका लेखहरू अझै पनि खुल्नेछन्।",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, यो <em>तपाईंको पहिलो कदम</em> हो",
+  "You chose: {{what}}": "तपाईंले छान्नुभयो: {{what}}",
+  "Settle one thought": "एउटा विचार टुङ्ग्याउनुहोस्",
+  "Write down what you keep going over, then choose what to do about it for now.": "बारम्बार सोचिरहने कुरा लेख्नुहोस्, अनि अहिलेलाई त्यसका बारेमा के गर्ने छान्नुहोस्।",
+  "Find the one thing to start with": "सुरु गर्ने एउटा कुरा भेट्टाउनुहोस्",
+  "Write down what is weighing on you, then get help choosing just one.": "तपाईंलाई भारी लागिरहेको कुरा लेख्नुहोस्, अनि एउटा मात्र छान्न मद्दत लिनुहोस्।",
+  "Try it now": "अहिले प्रयास गर्नुहोस्"
 }

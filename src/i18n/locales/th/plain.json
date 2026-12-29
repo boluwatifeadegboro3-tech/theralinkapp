@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "พอร์ทัลสำหรับนายจ้างและองค์กร สมาชิกยังคงใช้งานแอปได้ตามปกติ",
   "Guided programmes of lessons.": "โปรแกรมบทเรียนพร้อมคำแนะนำ",
   "Library": "คลังบทความ",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "รายการบทความภายในแอป บทความที่เปิดจากการค้นหาหรือผ่านลิงก์จะยังคงเปิดอ่านได้ตามปกติ"
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "รายการบทความภายในแอป บทความที่เปิดจากการค้นหาหรือผ่านลิงก์จะยังคงเปิดอ่านได้ตามปกติ",
+  "{{name}}, here is <em>your first step</em>": "{{name}} นี่คือ<em>ก้าวแรกของคุณ</em>",
+  "You chose: {{what}}": "คุณเลือก: {{what}}",
+  "Settle one thought": "จัดการความคิดหนึ่งเรื่อง",
+  "Write down what you keep going over, then choose what to do about it for now.": "เขียนสิ่งที่คุณคิดวนไปวนมา แล้วเลือกว่าตอนนี้จะทำอย่างไรกับมัน",
+  "Find the one thing to start with": "หาสิ่งเดียวที่จะเริ่มก่อน",
+  "Write down what is weighing on you, then get help choosing just one.": "เขียนสิ่งที่หนักใจคุณ แล้วรับความช่วยเหลือในการเลือกเพียงเรื่องเดียว",
+  "Try it now": "ลองเลย"
 }

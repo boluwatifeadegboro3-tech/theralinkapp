@@ -28,6 +28,7 @@ import valleyPhoto from '@/assets/home-valley.webp';
 import jettyPhoto from '@/assets/topic-overthinking.webp';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
 import { answersNeedHelp } from '@/lib/signUpSafety';
+import { FirstStep } from '@/components/onboarding/FirstStep';
 import { LifeExperienceMore, LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import { experienceFromLink, type UserLifeExperience } from '@/lib/lifeExperiences';
@@ -63,8 +64,14 @@ if (typeof window !== 'undefined') {
  */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** The screens of "What's been on your mind?": choosing, a few more words, then one first step to try. */
+const MIND_SCREENS = ['choose', 'more', 'first'] as const;
+type MindScreen = typeof MIND_SCREENS[number];
+
 export interface OnboardingDraft {
   step: number;
+  /** Which of those screens was open, so coming back from a Moment or Get help returns to it. */
+  mindScreen?: MindScreen;
   firstName: string;
   hasTherapist: 'yes' | 'no' | null;
   goals: string[];
@@ -119,8 +126,7 @@ export default function Onboarding() {
   const finishingRef = useRef(false);
 
   const [step, setStep] = useState(1);
-  // "What's been on your mind?" has a second, optional screen for a few more words.
-  const [sayMore, setSayMore] = useState(false);
+  const [mindScreen, setMindScreen] = useState<MindScreen>('choose');
   // Forward steps arrive from the right, Back from the left.
   const [prevStep, setPrevStep] = useState(1);
   const [stepDir, setStepDir] = useState(1);
@@ -217,6 +223,7 @@ export default function Onboarding() {
     if (fromLink && !draft?.lifeExperiences?.length) setLifeExperiences([fromLink]);
     if (!draft) return;
     if (typeof draft.step === 'number' && draft.step >= 1) setStep(Math.min(draft.step, TOTAL));
+    if (draft.mindScreen && MIND_SCREENS.includes(draft.mindScreen) && draft.lifeExperiences?.length) setMindScreen(draft.mindScreen);
     if (typeof draft.firstName === 'string') setFirstName(draft.firstName);
     if (draft.hasTherapist === 'yes' || draft.hasTherapist === 'no') setHasTherapist(draft.hasTherapist);
     if (Array.isArray(draft.goals)) setGoals(draft.goals);
@@ -247,7 +254,7 @@ export default function Onboarding() {
   useEffect(() => {
     if (authLoading || draftRestoredRef.current !== (user?.id ?? 'guest')) return;
     const draft = {
-      step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails,
+      step, mindScreen, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails,
       demoAge, demoTherapyType, demoRegion, eligibility,
       therapistInvite: pendingInvite,
     };
@@ -259,7 +266,7 @@ export default function Onboarding() {
     }
     writeOnboardingDraft(user.id, draft);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- pendingInvite is rebuilt each render; its key carries the same values
-  }, [authLoading, chosenCode, user, step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails, demoAge, demoTherapyType, demoRegion, eligibility, pendingInviteKey]);
+  }, [authLoading, chosenCode, user, step, mindScreen, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails, demoAge, demoTherapyType, demoRegion, eligibility, pendingInviteKey]);
 
   // Detect an invite-link arrival: a stored pending token, or an already
   // attached therapist connection created moments ago at signup.
@@ -329,21 +336,21 @@ export default function Onboarding() {
     }
     toTop();
     // Invited people see who they will be connected to, then skip the code step.
-    if (step === 4 && !sayMore) { setStepDir(1); setSayMore(true); }
+    if (step === 4 && mindScreen !== 'first') { setStepDir(1); setMindScreen(mindScreen === 'choose' ? 'more' : 'first'); }
     else if (step === 2 && skipsCode) setStep(4);
     else setStep(step + 1);
   };
   const goBack = () => {
     toTop();
-    if (step === 4 && sayMore) { setStepDir(-1); setSayMore(false); }
+    if (step === 4 && mindScreen !== 'choose') { setStepDir(-1); setMindScreen(mindScreen === 'first' ? 'more' : 'choose'); }
     else if (step === 4 && skipsCode) setStep(2);
     else setStep(step - 1);
   };
 
   // Nothing written on the optional screen: the button says Skip.
-  const nothingAdded = step === 4 && sayMore && !lifeExperiences.some((v) => v.items.some((id) => focusDetails[id.replace(/^custom:/, '')]?.trim()));
+  const nothingAdded = step === 4 && mindScreen === 'more' && !lifeExperiences.some((v) => v.items.some((id) => focusDetails[id.replace(/^custom:/, '')]?.trim()));
 
-  const helpShown = step === 4 && answersNeedHelp(lifeExperiences, sayMore ? focusDetails : {});
+  const helpShown = step === 4 && answersNeedHelp(lifeExperiences, mindScreen === 'choose' ? {} : focusDetails);
   // Connecting is optional: until something is filled in, the button offers to skip, quietly.
   const skipsConnecting = step === 3 && !chosenCode && !inviteConnected && !(inviteMode === 'invite' && invTherapistEmail.trim());
   const connectNote = inviteMode === 'invite' ? t('onboarding.step3.nothingSentYet')
@@ -351,8 +358,8 @@ export default function Onboarding() {
     : t('onboarding.step3.connectLater', { place: t('common:nav.myTherapist') });
 
   const skips = skipsConnecting || nothingAdded;
-  // Quiet while skipping, and while help is on screen so that stands out most.
-  const quietButton = skips || helpShown;
+  // Quiet while skipping, and while help or the first step is on screen so that stands out most.
+  const quietButton = skips || helpShown || (step === 4 && mindScreen === 'first');
 
   // A legacy draft may hold an age range; anything but under_18 there is an adult.
   const confirmedAdult = !!demoAge && demoAge !== 'under_18';
@@ -776,15 +783,21 @@ export default function Onboarding() {
               </motion.div>
             )}
 
-            {step === 4 && !sayMore && (
+            {step === 4 && mindScreen === 'choose' && (
               <motion.div key="s5life" {...stepMotion} custom={stepDir}>
                 <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} />
               </motion.div>
             )}
 
-            {step === 4 && sayMore && (
+            {step === 4 && mindScreen === 'more' && (
               <motion.div key="s5more" {...stepMotion} custom={stepDir}>
                 <LifeExperienceMore value={lifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} />
+              </motion.div>
+            )}
+
+            {step === 4 && mindScreen === 'first' && (
+              <motion.div key="s5first" {...stepMotion} custom={stepDir}>
+                <FirstStep name={firstName} value={lifeExperiences} needsHelp={helpShown} />
               </motion.div>
             )}
 
@@ -869,7 +882,7 @@ export default function Onboarding() {
 
           {/* The long steps keep the button in reach while scrolling; on the
               short ones it follows the answer, so it can never cover it. */}
-          <div className={cn('mt-8', step >= 4 && 'sticky bottom-0 z-10 -mx-6 bg-background/95 px-6 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none')}>
+          <div className={cn('mt-8', step >= 4 && !(step === 4 && mindScreen === 'first') && 'sticky bottom-0 z-10 -mx-6 bg-background/95 px-6 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none')}>
             {step < TOTAL ? (
               <Button onClick={goNext} disabled={!canNext} className={cn(MAIN_BUTTON, quietButton && 'border border-card-border bg-card text-foreground hover:bg-card hover:border-primary/40')}>
                 {skips ? t('common:inviteCodeRedeemer.skipForNow') : t('onboarding.continue')}

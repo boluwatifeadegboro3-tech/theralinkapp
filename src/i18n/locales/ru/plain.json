@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "Портал для работодателей и организаций. Их участники продолжают пользоваться приложением.",
   "Guided programmes of lessons.": "Пошаговые программы занятий.",
   "Library": "Библиотека",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "Список статей в приложении. Статьи по-прежнему открываются через поиск или по ссылке."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Список статей в приложении. Статьи по-прежнему открываются через поиск или по ссылке.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, вот <em>ваш первый шаг</em>",
+  "You chose: {{what}}": "Вы выбрали: {{what}}",
+  "Settle one thought": "Разобраться с одной мыслью",
+  "Write down what you keep going over, then choose what to do about it for now.": "Запишите то, о чём всё время думаете, а потом выберите, что с этим делать сейчас.",
+  "Find the one thing to start with": "Найти то одно, с чего начать",
+  "Write down what is weighing on you, then get help choosing just one.": "Запишите, что вас тяготит, а потом получите помощь, чтобы выбрать только одно.",
+  "Try it now": "Попробовать сейчас"
 }

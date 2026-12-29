@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "பணியமர்த்துபவர்கள் மற்றும் நிறுவனங்களுக்கான தளம். அவர்களின் உறுப்பினர்கள் செயலியைத் தொடர்ந்து பயன்படுத்தலாம்.",
   "Guided programmes of lessons.": "வழிகாட்டப்பட்ட பாடத் திட்டங்கள்.",
   "Library": "நூலகம்",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "செயலியிலுள்ள வாசிப்புக் கட்டுரைகளின் பட்டியல். தேடலிலிருந்தோ அல்லது இணைப்பிலிருந்தோ திறக்கப்படும் கட்டுரை தொடர்ந்து வழக்கம் போல் திறக்கும்."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "செயலியிலுள்ள வாசிப்புக் கட்டுரைகளின் பட்டியல். தேடலிலிருந்தோ அல்லது இணைப்பிலிருந்தோ திறக்கப்படும் கட்டுரை தொடர்ந்து வழக்கம் போல் திறக்கும்.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, இதோ <em>உங்கள் முதல் படி</em>",
+  "You chose: {{what}}": "நீங்கள் தேர்ந்தெடுத்தது: {{what}}",
+  "Settle one thought": "ஒரு எண்ணத்தைத் தீர்க்கவும்",
+  "Write down what you keep going over, then choose what to do about it for now.": "நீங்கள் திரும்பத் திரும்ப நினைப்பதை எழுதுங்கள், பிறகு இப்போதைக்கு அதற்கு என்ன செய்வது என்று தேர்ந்தெடுங்கள்.",
+  "Find the one thing to start with": "தொடங்க வேண்டிய ஒன்றைக் கண்டறியவும்",
+  "Write down what is weighing on you, then get help choosing just one.": "உங்களை அழுத்துவதை எழுதுங்கள், பிறகு ஒன்றை மட்டும் தேர்ந்தெடுக்க உதவி பெறுங்கள்.",
+  "Try it now": "இப்போது முயற்சிக்கவும்"
 }

@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "İşverenler ve kurumlar için portal. Üyeleri uygulamayı kullanmaya devam eder.",
   "Guided programmes of lessons.": "Rehberli ders programları.",
   "Library": "Kütüphane",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "Uygulama içindeki yazıların listesi. Arama veya bağlantı üzerinden erişilen bir yazı yine de açılır."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Uygulama içindeki yazıların listesi. Arama veya bağlantı üzerinden erişilen bir yazı yine de açılır.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, işte <em>ilk adımın</em>",
+  "You chose: {{what}}": "Seçimin: {{what}}",
+  "Settle one thought": "Bir düşünceyi çöz",
+  "Write down what you keep going over, then choose what to do about it for now.": "Aklından çıkmayan şeyi yaz, sonra şimdilik onunla ne yapacağını seç.",
+  "Find the one thing to start with": "Başlayacağın tek şeyi bul",
+  "Write down what is weighing on you, then get help choosing just one.": "Sana ağır gelenleri yaz, sonra yalnızca birini seçmek için yardım al.",
+  "Try it now": "Şimdi dene"
 }

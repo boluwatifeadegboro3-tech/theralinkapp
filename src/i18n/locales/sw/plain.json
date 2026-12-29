@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "Lango la waajiri na mashirika. Wanachama wao wanaendelea kutumia programu.",
   "Guided programmes of lessons.": "Programu za mafunzo zinazoongozwa.",
   "Library": "Maktaba",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "Orodha ya makala ndani ya programu. Makala iliyofunguliwa kutokana na utafutaji au kiungo bado itafunguka."
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Orodha ya makala ndani ya programu. Makala iliyofunguliwa kutokana na utafutaji au kiungo bado itafunguka.",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, hii ni <em>hatua yako ya kwanza</em>",
+  "You chose: {{what}}": "Umechagua: {{what}}",
+  "Settle one thought": "Tuliza wazo moja",
+  "Write down what you keep going over, then choose what to do about it for now.": "Andika jambo unalolifikiria tena na tena, kisha uchague la kufanya kulihusu kwa sasa.",
+  "Find the one thing to start with": "Tafuta jambo moja la kuanza nalo",
+  "Write down what is weighing on you, then get help choosing just one.": "Andika kinachokulemea, kisha upate msaada wa kuchagua moja tu.",
+  "Try it now": "Jaribu sasa"
 }

@@ -6292,5 +6292,12 @@
   "The portal for employers and organisations. Their members keep using the app.": "供雇主與機構使用的入口。其成員仍可繼續使用應用程式。",
   "Guided programmes of lessons.": "循序漸進的引導課程。",
   "Library": "文章庫",
-  "The list of reads inside the app. A read opened from a search or a link still opens.": "應用程式內部的文章列表。透過搜尋或連結開啟的文章仍可正常讀取。"
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "應用程式內部的文章列表。透過搜尋或連結開啟的文章仍可正常讀取。",
+  "{{name}}, here is <em>your first step</em>": "{{name}}，這是<em>你的第一步</em>",
+  "You chose: {{what}}": "你選擇了：{{what}}",
+  "Settle one thought": "理清一個念頭",
+  "Write down what you keep going over, then choose what to do about it for now.": "寫下你反覆在想的事，然後選擇眼下怎麼處理它。",
+  "Find the one thing to start with": "找到最先開始的那件事",
+  "Write down what is weighing on you, then get help choosing just one.": "寫下壓在你心上的事，然後在協助下只選一件。",
+  "Try it now": "現在試試"
 }
