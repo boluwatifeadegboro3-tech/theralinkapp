@@ -1,5 +1,15 @@
 # Roadmap
 
+## Current request (Dec 29, 03:26): deliver and prove the two promises
+- [x] Preview images of each planned change and where it sits (four images in Files; building waits for the owner's yes)
+- [ ] Pre-session brief: "How their week went" section, and a one-tap "was this brief useful?" answer
+- [ ] Therapist Session view: shared exercises show done and whether the client said it helped
+- [ ] Therapist Requests: how long each request has waited, with a gentle nudge
+- [ ] Client landing: Sleep, Low mood and Stress tiles open a real exercise without an account
+- [ ] After "didn't help": offer a different option straight away
+- [ ] Admin Feedback: ranked "What actually helps"
+- [ ] Admin weekly summary: week-1 return, helpfulness rate, typical reply time, brief usefulness
+
 ## Current request (Dec 29): Admin-reported Home and sign-in errors
 - [x] Confirm Home's hook-order report came during a preview update; fresh signed-in Home and Menu pass without it
 - [x] Lower the published JavaScript syntax target for the reported Chrome 90 Android browser; all 613 release files pass the ES2021 parser check
