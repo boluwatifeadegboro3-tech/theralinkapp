@@ -4,11 +4,10 @@ import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { stepMotion, CALM_EASE } from '@/lib/calmMotion';
 import { useTranslation, Trans } from 'react-i18next';
-import { ArrowLeft, Lock, Check } from 'lucide-react';
+import { ArrowLeft, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -17,7 +16,6 @@ import { invokeFn } from '@/lib/invokeFn';
 import { clearFocusPlanDirty, setFocusRegenInFlight } from '@/lib/focusPlanDirty';
 import { useToast } from '@/hooks/use-toast';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { CrisisSupport } from '@/components/shared/CrisisSupport';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import riverPhoto from '@/assets/auth-misty-river.webp';
@@ -28,6 +26,7 @@ import valleyPhoto from '@/assets/home-valley.webp';
 import jettyPhoto from '@/assets/topic-overthinking.webp';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
 import { answersNeedHelp } from '@/lib/signUpSafety';
+import { PrivateStep } from '@/components/onboarding/PrivateStep';
 import { InvitedStep } from '@/components/onboarding/InvitedStep';
 import { FirstStep } from '@/components/onboarding/FirstStep';
 import { LifeExperienceMore, LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
@@ -362,6 +361,13 @@ export default function Onboarding() {
   // Quiet while skipping, and while help or the first step is on screen so that stands out most.
   const quietButton = skips || helpShown || (step === 4 && mindScreen === 'first');
 
+  const dangerLink = (
+    <>
+      {t('onboarding.step1.dangerLine', 'In danger right now?')}{' '}
+      <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t('onboarding.step1.dangerLink', 'Get help now')}</Link>
+    </>
+  );
+
   // A legacy draft may hold an age range; anything but under_18 there is an adult.
   const confirmedAdult = !!demoAge && demoAge !== 'under_18';
   const canNext =
@@ -651,10 +657,7 @@ export default function Onboarding() {
                   <Input id="onb-first-name" autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder={t('onboarding.step1.firstNamePlaceholder')} maxLength={40} autoFocus={HAS_KEYBOARD} enterKeyHint="next" onKeyDown={(e) => { if (e.key === 'Enter' && canNext && !e.nativeEvent.isComposing) goNext(); }} className="h-[54px] rounded-full px-5 text-[17px] md:text-[17px]" />
                   <p className="ps-1 text-sm text-muted-foreground">{t('onboarding.step1.firstNameHelper')}</p>
                 </div>
-                <p className="ps-1 text-[15px] text-muted-foreground">
-                  {t('onboarding.step1.dangerLine', 'In danger right now?')}{' '}
-                  <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t('onboarding.step1.dangerLink', 'Get help now')}</Link>
-                </p>
+                <p className="ps-1 text-[15px] text-muted-foreground">{dangerLink}</p>
               </motion.div>
             )}
 
@@ -795,87 +798,20 @@ export default function Onboarding() {
             )}
 
             {step === 5 && (
-              <motion.div key="s8" {...stepMotion} custom={stepDir} className="space-y-5">
-                <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                  <Trans i18nKey="onboarding.step7.heading" t={t} components={{ 1: <em className="text-gold-ink not-italic italic" /> }} />
-                </h2>
-                <ul className="space-y-3 rounded-3xl border border-card-border bg-card p-5">
-                  {(['private', 'therapist', 'safe'] as const).map((k) => (
-                    <li key={k} className="flex items-start gap-3 text-[14.5px] leading-snug text-foreground">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-forest/10 text-forest" aria-hidden="true">
-                        {k === 'safe' ? <Lock className="h-3.5 w-3.5" /> : <Check className="h-3.5 w-3.5" />}
-                      </span>
-                      <span>{t(`onboarding.step7.points.${k}`)}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <fieldset className="space-y-2">
-                  <legend className="mb-2 text-sm font-medium text-foreground">{t('onboarding.step7.ageQuestion', 'How old are you?')}</legend>
-                  <div className="grid grid-cols-2 gap-2">
-                    {([
-                      { id: 'adult', label: t('onboarding.step7.ageAdult', "I'm 18 or over") },
-                      { id: 'under_18', label: t('onboarding.step7.ageUnder18', "I'm under 18") },
-                    ] as const).map((opt) => {
-                      const selected = opt.id === 'adult' ? confirmedAdult : demoAge === 'under_18';
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          aria-pressed={selected}
-                          onClick={() => setDemoAge(opt.id)}
-                          className={`min-h-12 rounded-2xl border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selected ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-forest/50'}`}
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-                {demoAge === 'under_18' && (
-                  <div role="status" className="space-y-3 rounded-2xl border border-card-border bg-card p-4">
-                    <p className="text-sm font-medium text-foreground">
-                      {t('onboarding.step6.under18Title', 'Theralink is for people aged 18 and over')}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      {t('onboarding.step6.under18Body', "We're sorry we can't make you an account. If something is weighing on you, please talk to an adult you trust, like a parent, teacher or school counsellor. If you need someone right now, these services can help.")}
-                    </p>
-                    <CrisisSupport compact />
-                  </div>
-                )}
-
-                <div
-                  className="flex items-start gap-3 p-4 rounded-2xl border border-card-border bg-card cursor-pointer"
-                  onClick={() => setEligibility(!eligibility)}
-                >
-                  <Checkbox
-                    id="eligibility"
-                    checked={eligibility}
-                    onCheckedChange={(c) => setEligibility(c as boolean)}
-                  />
-                  <Label htmlFor="eligibility" className="text-xs leading-relaxed cursor-pointer">
-                    {t('onboarding.step7.eligibilityLabel')}
-                  </Label>
-                </div>
-
-                <p className="text-xs text-muted-foreground px-1">
-                  <Trans
-                    i18nKey="onboarding.crisisNote"
-                    t={t}
-                    defaults="If you're ever in danger, call <1>112</1> or see <3>crisis support</3>."
-                    components={{
-                      1: <a href="tel:112" className="font-medium text-foreground underline underline-offset-2" onClick={(e) => e.stopPropagation()} />,
-                      3: <Link to="/get-help" className="font-medium text-foreground underline underline-offset-2" onClick={(e) => e.stopPropagation()} />,
-                    }}
-                  />
-                </p>
+              <motion.div key="s8" {...stepMotion} custom={stepDir}>
+                <PrivateStep
+                  adult={demoAge ? confirmedAdult : null}
+                  onAdult={(adult) => setDemoAge(adult ? 'adult' : 'under_18')}
+                  understood={eligibility}
+                  onUnderstood={setEligibility}
+                />
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* The long steps keep the button in reach while scrolling; on the
+          {/* The long lists keep the button in reach while scrolling; on the
               short ones it follows the answer, so it can never cover it. */}
-          <div className={cn('mt-8', step >= 4 && !(step === 4 && mindScreen === 'first') && 'sticky bottom-0 z-10 -mx-6 bg-background/95 px-6 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none')}>
+          <div className={cn('mt-8', step === 4 && mindScreen !== 'first' && 'sticky bottom-0 z-10 -mx-6 bg-background/95 px-6 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none')}>
             {step < TOTAL ? (
               <Button onClick={goNext} disabled={!canNext} className={cn(MAIN_BUTTON, quietButton && 'border border-card-border bg-card text-foreground hover:bg-card hover:border-primary/40')}>
                 {skips ? t('common:inviteCodeRedeemer.skipForNow') : t('onboarding.continue')}
@@ -886,7 +822,9 @@ export default function Onboarding() {
               </Button>
             )}
           </div>
-          {(isGuest || step === 3) && (
+          {step === TOTAL ? (
+            <p className="mt-3 text-center text-[15px] text-muted-foreground">{dangerLink}</p>
+          ) : (isGuest || step === 3) && (
             <p className="mt-3 text-balance text-center text-sm text-muted-foreground">{step === 3 ? connectNote : t('onboarding.guest.storedNote')}</p>
           )}
 

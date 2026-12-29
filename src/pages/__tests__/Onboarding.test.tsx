@@ -216,7 +216,7 @@ describe("Onboarding Page", () => {
     fireEvent.click(await screen.findByRole("button", { name: /skip/i }));
     expect(await screen.findByRole("link", { name: "Try it now" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    expect(await screen.findByRole("button", { name: "I'm 18 or over" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "18 or over" })).toBeInTheDocument();
   });
 
   it("asks for an 18-or-over confirmation on the last screen before the account can be made", async () => {
@@ -231,8 +231,8 @@ describe("Onboarding Page", () => {
     const finish = await screen.findByRole("button", { name: /create my account/i });
     expect(finish).toBeDisabled();
     // The restored step animates in after the first screen leaves.
-    fireEvent.click(await screen.findByRole("button", { name: "I'm 18 or over" }));
-    expect(screen.getByRole("button", { name: "I'm 18 or over" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(await screen.findByRole("button", { name: "18 or over" }));
+    expect(screen.getByRole("button", { name: "18 or over" })).toHaveAttribute("aria-pressed", "true");
     expect(finish).toBeEnabled();
     expect(await axe(container)).toHaveNoViolations();
   });
