@@ -3,7 +3,7 @@ import { installSupabaseMocks, seedAuthSession } from './support/mockSupabase';
 
 const USER = { id: 'e2e-clear', email: 'clear@example.com' };
 
-test('the box for making your own Moment is big enough to tap, and photo titles stay light in dark mode', async ({ page }) => {
+test('the button for making your own Moment is big enough to tap and leads to the writing page, and photo titles stay light in dark mode', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
   await seedAuthSession(page, USER);
   await installSupabaseMocks(page, { user: USER, tables: {
@@ -12,15 +12,20 @@ test('the box for making your own Moment is big enough to tap, and photo titles 
     user_preferences: [{ user_id: USER.id, language: 'en' }],
   } });
   await page.goto('/moments');
-  const box = page.locator('#make-own-input');
-  await expect(box).toBeVisible({ timeout: 15000 });
-  expect((await box.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const own = page.getByRole('link', { name: /make your own moment/i });
+  await expect(own).toBeVisible({ timeout: 15000 });
+  expect((await own.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await expect(page.locator('html')).toHaveClass(/dark/);
   const lightness = await page.getByRole('heading', { level: 1 }).first().evaluate((el) => {
     const [r, g, b] = getComputedStyle(el).color.match(/[\d.]+/g)!.map(Number);
     return (r + g + b) / 3;
   });
   expect(lightness).toBeGreaterThan(200);
+
+  await own.click();
+  await expect(page).toHaveURL(/\/moments\/custom$/);
+  await page.getByLabel(/what's going on/i).fill('my girlfriend dumped me');
+  await expect(page.getByRole('link', { name: /after a breakup/i })).toBeVisible();
 });
 
 test('sign-up counts only the steps someone will see', async ({ page }) => {
