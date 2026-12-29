@@ -25,6 +25,8 @@ export function useScrollRestoration() {
   const location = useLocation();
   const navType = useNavigationType();
   const isFirstRunRef = useRef(true);
+  // The Library's topics and lists share one path, so each keeps its own place.
+  const place = location.pathname === '/library' ? location.pathname + location.search : location.pathname;
 
   useEffect(() => {
     // React Router reports 'POP' for the very first location on any fresh
@@ -39,7 +41,7 @@ export function useScrollRestoration() {
       if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
     } catch { /* ignore */ }
 
-    const key = `theralink:scroll:${location.pathname}`;
+    const key = `theralink:scroll:${place}`;
 
     let flagged = false;
     try {
@@ -53,9 +55,9 @@ export function useScrollRestoration() {
     // cancel/close/back button that pushes or replaces) is a return too, so
     // the person lands where they were instead of at the top.
     const prevPath = recentPaths[recentPaths.length - 2];
-    if (!isFirstRun && navType !== 'POP' && prevPath === location.pathname) flagged = true;
-    if (recentPaths[recentPaths.length - 1] !== location.pathname) {
-      recentPaths.push(location.pathname);
+    if (!isFirstRun && navType !== 'POP' && prevPath === place) flagged = true;
+    if (recentPaths[recentPaths.length - 1] !== place) {
+      recentPaths.push(place);
       if (recentPaths.length > 5) recentPaths.shift();
     }
 
@@ -135,6 +137,6 @@ export function useScrollRestoration() {
       window.removeEventListener('pointerdown', stopRestoring);
       window.removeEventListener('wheel', stopRestoring);
     };
-  }, [location.pathname, navType]);
+  }, [place, location.pathname, navType]);
 }
 
