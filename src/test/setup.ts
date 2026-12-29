@@ -5,6 +5,13 @@ import { loadAllEnglish } from "@/i18n"; // real i18next init so t() resolves re
 
 await loadAllEnglish();
 
+// Which parts of the app are paused is read live from the database by many
+// links. Tests start with nothing paused; the pause tests call vi.unmock.
+vi.mock("@/hooks/usePauseStatus", () => ({
+  PAUSE_STATUS_KEY: ["pause-status"],
+  usePauseStatus: () => ({ data: [], isLoading: false }),
+}));
+
 // Phase 8 (THERALINK_MASTER_ROADMAP.md priority 16): no automated
 // accessibility regression coverage existed anywhere in this codebase
 // before this. Registered globally so any test file can call

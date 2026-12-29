@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor, act } from '@/test/test-utils';
 import { axe } from 'jest-axe';
 const state = vi.hoisted(() => ({ rows: [] as { key: string; enabled: boolean }[], callbacks: [] as (() => void)[], channel: vi.fn(), remove: vi.fn(), reads: vi.fn(), signedIn: true }));
+vi.unmock('@/hooks/usePauseStatus');
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: state.signedIn ? { id: 'client' } : null, userRole: 'user' }) }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {
   from: () => ({ select: () => ({ in: async () => { state.reads(); return { data: [...state.rows], error: null }; } }) }),

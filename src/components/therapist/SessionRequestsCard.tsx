@@ -789,6 +789,7 @@ interface RowProps {
 
 function RequestRow(p: RowProps) {
   const say = useSay();
+  const [openedAt] = useState(() => Date.now());
   const { t } = useTranslation('therapist');
   const { row } = p;
   const KindIcon = row.kind === 'connection' ? UserPlus : CalendarClock;
@@ -820,7 +821,7 @@ function RequestRow(p: RowProps) {
           <Badge variant="outline" className={`shrink-0 rounded-full text-[11px] ${STATUS_STYLE[row.status] ?? ''}`}>{statusLabel}</Badge>
         )}
       </div>
-      {isNew && Date.now() - Date.parse(row.createdAt) >= 86_400_000 && <p className="text-sm font-medium text-foreground">{say('Waiting more than a day. Review and reply when you can.')}</p>}
+      {isNew && openedAt - Date.parse(row.createdAt) >= 86_400_000 && <p className="text-sm font-medium text-foreground">{say('Waiting more than a day. Review and reply when you can.')}</p>}
       {(row.topGoal || row.ageRange) && (
         <dl className="space-y-2 rounded-2xl bg-muted/50 px-4 py-3">
           {row.topGoal && (

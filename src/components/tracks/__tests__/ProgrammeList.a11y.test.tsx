@@ -42,7 +42,7 @@ describe('ProgrammeList', () => {
   it('offers popular courses when none is started, with no violations', async () => {
     const { container } = renderList([]);
     expect(screen.getByRole('button', { name: /Anxiety: 4-week course, 4 modules/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'See all programmes' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'See all programmes' })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 });

@@ -5,6 +5,7 @@ import { render, screen, fireEvent, waitFor } from '@/test/test-utils';
 const flags = vi.hoisted(() => ({ rows: [] as { key: string; enabled: boolean }[], upsert: vi.fn() }));
 const auth = vi.hoisted(() => ({ userRole: 'user' as string }));
 
+vi.unmock('@/hooks/usePauseStatus');
 vi.mock('@/lib/auth', () => ({
   useAuth: () => ({ user: { id: 'u1' }, userRole: auth.userRole, loading: false, profile: null, signOut: vi.fn() }),
 }));

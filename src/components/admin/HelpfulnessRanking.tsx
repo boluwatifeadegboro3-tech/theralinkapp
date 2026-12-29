@@ -22,7 +22,7 @@ export function HelpfulnessRanking({ refreshKey = 0 }: { refreshKey?: number }) 
       {q.data.map(r => <li key={r.feature} className="py-4">
         <div className="flex flex-wrap justify-between gap-3"><h3 className="font-semibold">{r.feature}</h3><span className="font-semibold text-forest">{r.rate}%</span></div>
         <p className="mt-2 text-sm text-muted-foreground">{say('Answers: {{answers}}. People: {{people}}. Helped: {{helped}}. Partly: {{partly}}. Did not help: {{no}}.', { answers: r.answers, people: r.people, helped: r.helped, partly: r.partly, no: r.not_helped })}</p>
-        <p className="mt-2 text-sm font-medium">{evidenceStrength(r) === 'early' ? say('Too early: fewer than 10 people answered.') : evidenceStrength(r) === 'needs-work' ? say('Needs work: review the feedback before promoting it.') : say('Keep watching: promising, not clinically proven.')}</p>
+        <p className="mt-2 text-sm font-medium">{evidenceStrength(r) === 'early' ? say('Too early: fewer than 10 people answered.') : evidenceStrength(r) === 'needs-work' ? say('Needs work: review the feedback before promoting it.') : say('Keep watching: promising, but not yet proven in clinical studies.')}</p>
       </li>)}
     </ol>}
     <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{say('Use the improvement notes below to decide what to strengthen. Do not remove an exercise or claim it works from a small sample.')}</p>
