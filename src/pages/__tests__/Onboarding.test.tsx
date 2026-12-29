@@ -277,13 +277,17 @@ describe("Onboarding Page", () => {
       demoAge: "under_18", demoTherapyType: "", demoRegion: "United Kingdom", eligibility: true,
       ready: true, savedAt: Date.now(),
     }));
+    localStorage.setItem("theralink_crisis_country", "GB");
     localStorage.setItem("theralink_role_intent", "client");
 
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
 
-    expect(await screen.findByText("Theralink is for people aged 18 and over")).toBeInTheDocument();
-    // The agreement screen's finish button stays disabled for under-18s.
-    expect(screen.getByRole("button", { name: /enter theralink|create my account/i })).toBeDisabled();
+    expect(await screen.findByRole("heading", { name: "You deserve real support" })).toBeInTheDocument();
+    // There is no way on from here, only Back to the age question.
+    expect(screen.queryByRole("button", { name: /enter theralink|create my account/i })).toBeNull();
+    expect(screen.queryByText(/Step \d of \d/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(await screen.findByRole("button", { name: "Under 18" })).toHaveAttribute("aria-pressed", "false");
     expect(update).not.toHaveBeenCalled();
   });
 });

@@ -1,12 +1,11 @@
 import { Lock, UserRound } from 'lucide-react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Checkbox } from '@/components/ui/checkbox';
-import { CrisisSupport } from '@/components/shared/CrisisSupport';
 import { cn } from '@/lib/utils';
 import { useSay } from '@/i18n/plain';
 
 type Props = {
-  /** Null until answered. */
+  /** Null until answered. Under 18 opens its own screen (Under18Step). */
   adult: boolean | null;
   onAdult: (adult: boolean) => void;
   understood: boolean;
@@ -55,15 +54,6 @@ export function PrivateStep({ adult, onAdult, understood, onUnderstood }: Props)
           ))}
         </div>
       </fieldset>
-      {adult === false && (
-        <div role="status" className="mt-4 space-y-3 rounded-2xl border border-card-border bg-card p-4">
-          <p className="text-sm font-medium text-foreground">{t('onboarding.step6.under18Title', 'Theralink is for people aged 18 and over')}</p>
-          <p className="text-sm text-muted-foreground">
-            {t('onboarding.step6.under18Body', "We're sorry we can't make you an account. If something is weighing on you, please talk to an adult you trust, like a parent, teacher or school counsellor. If you need someone right now, these services can help.")}
-          </p>
-          <CrisisSupport compact />
-        </div>
-      )}
 
       <label htmlFor="eligibility" className="mt-5 flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-foreground">
         <Checkbox id="eligibility" className="mt-0.5 border-muted-foreground" checked={understood} onCheckedChange={(c) => onUnderstood(c === true)} />
