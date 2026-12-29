@@ -2968,8 +2968,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Daftar klien terapis Anda sedang penuh. Terapis Anda sudah diberi tahu, dan undangan Anda tetap terbuka supaya Anda bisa terhubung begitu ada tempat.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Kami tidak dapat menghubungkan Anda dengan terapis Anda barusan. Buka lagi tautan di email undangan Anda untuk terhubung.",
   "You'll be connected with <em>{{name}}</em>": "Anda akan terhubung dengan <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} mengundang Anda ke Theralink. Begitu akun Anda dibuat, Anda langsung terhubung, tanpa perlu menerima apa pun lagi.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Anda memilih apa yang dilihat terapis Anda. Catatan Anda tetap pribadi kecuali Anda membagikannya, dan Anda bisa memutuskan koneksi kapan saja dari Terapis saya.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Simpan perasaan, peristiwa, saat sulit, pikiran, atau keberhasilan pribadi.",
   "60-second calm reset | Theralink": "Reset tenang 60 detik | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Reset pernapasan dan grounding terpandu selama 60 detik, gratis, untuk panik dan kecemasan. Tanpa perlu mendaftar.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Sudah menunggu lebih dari sehari. Tinjau dan balas saat kamu bisa.",
   "Requests waiting more than a day: {{number}}": "Permintaan yang menunggu lebih dari sehari: {{number}}",
   "Requests waiting for you: {{number}}": "Permintaan yang menunggumu: {{number}}",
-  "Review requests": "Tinjau permintaan"
+  "Review requests": "Tinjau permintaan",
+  "This happens when you create your account.": "Ini terjadi saat Anda membuat akun.",
+  "You choose what they see.": "Anda memilih apa yang dilihat terapis Anda.",
+  "You can disconnect at any time.": "Anda bisa memutuskan koneksi kapan saja."
 }

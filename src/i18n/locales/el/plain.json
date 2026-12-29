@@ -1598,8 +1598,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Η λίστα πελατών του θεραπευτή σας είναι γεμάτη αυτή τη στιγμή. Έχει ενημερωθεί και η πρόσκλησή σας μένει ανοιχτή, για να συνδεθείτε μόλις υπάρξει θέση.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Δεν μπορέσαμε να σας συνδέσουμε με τον θεραπευτή σας αυτή τη στιγμή. Ανοίξτε ξανά τον σύνδεσμο στο email της πρόσκλησής σας για να συνδεθείτε.",
   "You'll be connected with <em>{{name}}</em>": "Θα συνδεθείτε με: <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "Ο/Η {{invitedTherapistName}} σας προσκάλεσε στο Theralink. Μόλις δημιουργηθεί ο λογαριασμός σας, θα είστε συνδεδεμένοι, χωρίς να χρειάζεται να αποδεχτείτε κάτι άλλο.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Εσείς επιλέγετε τι βλέπει. Οι καταχωρίσεις σας μένουν ιδιωτικές, εκτός αν τις κοινοποιήσετε, και μπορείτε να αποσυνδεθείτε οποιαδήποτε στιγμή από το «Ο θεραπευτής μου».",
   "Save a feeling, event, difficult moment, thought or personal win.": "Αποθηκεύστε ένα συναίσθημα, ένα γεγονός, μια δύσκολη στιγμή, μια σκέψη ή μια προσωπική νίκη.",
   "60-second calm reset | Theralink": "Επαναφορά ηρεμίας 60 δευτερολέπτων | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Μια δωρεάν, καθοδηγούμενη επαναφορά 60 δευτερολέπτων με αναπνοή και γείωση, για πανικό και άγχος. Χωρίς εγγραφή.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Σε αναμονή πάνω από μία ημέρα. Δες το και απάντησε όταν μπορείς.",
   "Requests waiting more than a day: {{number}}": "Αιτήματα σε αναμονή πάνω από μία ημέρα: {{number}}",
   "Requests waiting for you: {{number}}": "Αιτήματα που σε περιμένουν: {{number}}",
-  "Review requests": "Δες τα αιτήματα"
+  "Review requests": "Δες τα αιτήματα",
+  "This happens when you create your account.": "Αυτό γίνεται όταν δημιουργήσετε τον λογαριασμό σας.",
+  "You choose what they see.": "Εσείς επιλέγετε τι βλέπει.",
+  "You can disconnect at any time.": "Μπορείτε να αποσυνδεθείτε οποιαδήποτε στιγμή."
 }

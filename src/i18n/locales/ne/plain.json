@@ -1598,8 +1598,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "तपाईंको थेरापिस्टको क्लाइन्ट सूची अहिले भरिएको छ। उहाँलाई जानकारी दिइएको छ, र ठाउँ भएपछि तपाईं जोडिन सक्नुहोस् भनेर तपाईंको निम्तो खुला रहन्छ।",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "हामीले अहिले तपाईंलाई तपाईंको थेरापिस्टसँग जोड्न सकेनौं। जोडिन आफ्नो निम्तो इमेलको लिंक फेरि खोल्नुहोस्।",
   "You'll be connected with <em>{{name}}</em>": "तपाईं <em>{{name}}</em> सँग जोडिनुहुनेछ",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} ले तपाईंलाई Theralink मा निम्तो दिनुभयो। खाता बन्नेबित्तिकै तपाईं जोडिनुहुन्छ, अरू केही स्वीकार गर्नु पर्दैन।",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "उहाँले के देख्ने भन्ने तपाईं छान्नुहुन्छ। तपाईंले साझा नगरेसम्म तपाईंका लेखाइ निजी रहन्छन्, र \"मेरो थेरापिस्ट\" बाट जुनसुकै बेला जडान हटाउन सक्नुहुन्छ।",
   "Save a feeling, event, difficult moment, thought or personal win.": "कुनै भावना, घटना, गाह्रो क्षण, विचार वा आफ्नो जित सुरक्षित गर्नुहोस्।",
   "60-second calm reset | Theralink": "60 सेकेन्डको शान्त रिसेट | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "आत्तिँदा र चिन्ता लाग्दाका लागि सास र ग्राउन्डिङको निःशुल्क, निर्देशित 60 सेकेन्डको रिसेट। साइन अप चाहिँदैन।",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "एक दिनभन्दा बढीदेखि पर्खिरहेको छ। सकेको बेला हेरेर जवाफ दिनुहोस्।",
   "Requests waiting more than a day: {{number}}": "एक दिनभन्दा बढी पर्खिरहेका अनुरोध: {{number}}",
   "Requests waiting for you: {{number}}": "तपाईंलाई पर्खिरहेका अनुरोध: {{number}}",
-  "Review requests": "अनुरोधहरू हेर्नुहोस्"
+  "Review requests": "अनुरोधहरू हेर्नुहोस्",
+  "This happens when you create your account.": "तपाईंले खाता बनाएपछि यो हुन्छ।",
+  "You choose what they see.": "उहाँले के देख्ने भन्ने तपाईं छान्नुहुन्छ।",
+  "You can disconnect at any time.": "तपाईं जुनसुकै बेला जडान हटाउन सक्नुहुन्छ।"
 }

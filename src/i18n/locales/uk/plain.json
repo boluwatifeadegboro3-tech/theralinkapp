@@ -3278,8 +3278,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Список клієнтів вашого терапевта зараз заповнений. Терапевту про це повідомили, а ваше запрошення залишається відкритим, щоб ви могли приєднатися, коли з'явиться місце.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Зараз не вдалося з'єднати вас із терапевтом. Щоб приєднатися, відкрийте посилання з листа-запрошення ще раз.",
   "You'll be connected with <em>{{name}}</em>": "Ви будете на зв'язку: <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} запрошує вас до Theralink. Щойно ваш обліковий запис буде створено, вас буде з'єднано, і більше нічого приймати не потрібно.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Ви обираєте, що побачить терапевт. Ваші записи лишаються приватними, якщо ви ними не поділитеся, і ви можете від'єднатися будь-коли в розділі «Мій терапевт».",
   "Save a feeling, event, difficult moment, thought or personal win.": "Збережіть почуття, подію, важкий момент, думку чи особисту перемогу.",
   "60-second calm reset | Theralink": "Заспокійливе перезавантаження за 60 секунд | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Безкоштовне 60-секундне перезавантаження із супроводом: дихання й заземлення при паніці та тривозі. Реєстрація не потрібна.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Очікує понад добу. Перегляньте й дайте відповідь, коли зможете.",
   "Requests waiting more than a day: {{number}}": "Запити, що очікують понад добу: {{number}}",
   "Requests waiting for you: {{number}}": "Запити, що чекають на вас: {{number}}",
-  "Review requests": "Переглянути запити"
+  "Review requests": "Переглянути запити",
+  "This happens when you create your account.": "Це станеться, коли ви створите обліковий запис.",
+  "You choose what they see.": "Ви обираєте, що побачить терапевт.",
+  "You can disconnect at any time.": "Ви можете від'єднатися будь-коли."
 }

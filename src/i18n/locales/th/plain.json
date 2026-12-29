@@ -4315,8 +4315,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "ตอนนี้รายชื่อผู้รับบริการของนักบำบัดคุณเต็มแล้ว เราแจ้งนักบำบัดแล้ว และคำเชิญของคุณยังเปิดอยู่ คุณจึงเชื่อมต่อได้เมื่อมีที่ว่าง",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "เชื่อมต่อคุณกับนักบำบัดไม่ได้ในตอนนี้ เปิดลิงก์ในอีเมลคำเชิญอีกครั้งเพื่อเชื่อมต่อ",
   "You'll be connected with <em>{{name}}</em>": "คุณจะเชื่อมต่อกับ <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} เชิญคุณมาที่ Theralink ทันทีที่สร้างบัญชี คุณจะเชื่อมต่อกันโดยไม่ต้องยอมรับอะไรเพิ่ม",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "คุณเลือกว่านักบำบัดจะเห็นอะไร บันทึกของคุณเป็นส่วนตัวเว้นแต่คุณจะแชร์ และคุณยกเลิกการเชื่อมต่อได้ทุกเมื่อจากนักบำบัดของฉัน",
   "Save a feeling, event, difficult moment, thought or personal win.": "บันทึกความรู้สึก เหตุการณ์ ช่วงเวลาที่ยาก ความคิด หรือความสำเร็จของคุณ",
   "60-second calm reset | Theralink": "รีเซ็ตความสงบ 60 วินาที | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "การรีเซ็ตด้วยการหายใจและการตั้งหลัก 60 วินาทีแบบมีคำแนะนำ ฟรี สำหรับอาการแพนิกและความวิตกกังวล ไม่ต้องสมัคร",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "รอมานานกว่าหนึ่งวัน ดูและตอบเมื่อคุณพร้อม",
   "Requests waiting more than a day: {{number}}": "คำขอที่รอนานกว่าหนึ่งวัน: {{number}}",
   "Requests waiting for you: {{number}}": "คำขอที่รอคุณอยู่: {{number}}",
-  "Review requests": "ดูคำขอ"
+  "Review requests": "ดูคำขอ",
+  "This happens when you create your account.": "จะเชื่อมต่อเมื่อคุณสร้างบัญชี",
+  "You choose what they see.": "คุณเลือกว่านักบำบัดจะเห็นอะไร",
+  "You can disconnect at any time.": "คุณยกเลิกการเชื่อมต่อได้ทุกเมื่อ"
 }

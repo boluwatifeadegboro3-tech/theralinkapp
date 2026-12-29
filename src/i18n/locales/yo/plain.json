@@ -3032,8 +3032,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Àkójọ alábàárà onímọ̀-ìtọ́jú rẹ ti kún báyìí. A ti sọ fún wọn, ìpè rẹ sì ṣì wà ní ṣíṣí kí o lè sopọ̀ nígbà tí ààyè bá wà.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "A kò lè so ọ́ pọ̀ mọ́ onímọ̀-ìtọ́jú rẹ báyìí. Tún ìlínkì inú ímeèlì ìpè rẹ ṣí láti sopọ̀.",
   "You'll be connected with <em>{{name}}</em>": "Wàá sopọ̀ mọ́ <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} pè ọ́ sí Theralink. Ní kété tí a bá ṣí àkáǹtì rẹ, ẹ ti sopọ̀, kò sí ohun mìíràn láti gbà.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Ìwọ lo ń yan ohun tí wọ́n lè rí. Àwọn àkọsílẹ̀ rẹ jẹ́ àdáni àyàfi bí o bá pín wọn, o sì lè já ìsopọ̀ nígbàkigbà láti Onímọ̀-ìtọ́jú mi.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Fi ìmọ̀lára, ìṣẹ̀lẹ̀, àkókò tó nira, èrò tàbí àṣeyọrí rẹ pamọ́.",
   "60-second calm reset | Theralink": "Àtúnṣe ìfọ̀kànbalẹ̀ ìṣẹ́jú-ààyá 60 | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Àtúnṣe ọ̀fẹ́ tí a darí, ìṣẹ́jú-ààyá 60 ti mímí àti ìdúróṣinṣin fún ìpayà àti àníyàn. Kò nílò ìforúkọsílẹ̀.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Ó ti ń dúró ju ọjọ́ kan lọ. Wò ó kí o sì dáhùn nígbà tí o bá lè ṣe é.",
   "Requests waiting more than a day: {{number}}": "Àwọn ìbéèrè tó ti dúró ju ọjọ́ kan lọ: {{number}}",
   "Requests waiting for you: {{number}}": "Àwọn ìbéèrè tó ń dúró dè ọ́: {{number}}",
-  "Review requests": "Wo àwọn ìbéèrè"
+  "Review requests": "Wo àwọn ìbéèrè",
+  "This happens when you create your account.": "Èyí máa ṣẹlẹ̀ nígbà tí o bá ṣí àkáǹtì rẹ.",
+  "You choose what they see.": "Ìwọ lo ń yan ohun tí wọ́n lè rí.",
+  "You can disconnect at any time.": "O lè já ìsopọ̀ nígbàkigbà."
 }

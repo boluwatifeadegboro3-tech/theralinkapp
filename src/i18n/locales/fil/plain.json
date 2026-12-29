@@ -3671,8 +3671,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Puno na sa ngayon ang listahan ng client ng therapist mo. Naabisuhan na siya, at mananatiling bukas ang imbitasyon mo para makakonekta ka kapag may puwang na.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Hindi ka namin maikonekta sa therapist mo ngayon. Buksan muli ang link sa email ng imbitasyon mo para kumonekta.",
   "You'll be connected with <em>{{name}}</em>": "Makokonekta ka kay <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "Inimbitahan ka ni {{invitedTherapistName}} sa Theralink. Sa sandaling magawa ang account mo, nakakonekta ka na, at wala nang ibang kailangang tanggapin.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Ikaw ang pumipili ng makikita niya. Mananatiling pribado ang mga entry mo maliban kung ibahagi mo ang mga ito, at puwede mong putulin ang koneksyon anumang oras mula sa Aking therapist.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Mag-save ng damdamin, pangyayari, mahirap na sandali, iniisip o personal na tagumpay.",
   "60-second calm reset | Theralink": "60-segundong pampakalmang reset | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Isang libre at gabay na 60-segundong reset sa paghinga at grounding para sa panic at anxiety. Hindi kailangang mag-sign up.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Mahigit isang araw nang naghihintay. Suriin at sumagot kapag kaya mo.",
   "Requests waiting more than a day: {{number}}": "Mga kahilingang mahigit isang araw nang naghihintay: {{number}}",
   "Requests waiting for you: {{number}}": "Mga kahilingang naghihintay sa iyo: {{number}}",
-  "Review requests": "Suriin ang mga kahilingan"
+  "Review requests": "Suriin ang mga kahilingan",
+  "This happens when you create your account.": "Mangyayari ito kapag ginawa mo ang account mo.",
+  "You choose what they see.": "Ikaw ang pumipili ng makikita niya.",
+  "You can disconnect at any time.": "Puwede mong putulin ang koneksyon anumang oras."
 }

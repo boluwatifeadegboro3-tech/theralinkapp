@@ -2977,8 +2977,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "De cliëntenlijst van je therapeut is nu vol. Je therapeut heeft bericht gekregen en je uitnodiging blijft open, zodat je verbinding kunt maken zodra er plek is.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Verbinden met je therapeut lukte nu even niet. Open de link in je uitnodigingsmail nog een keer om verbinding te maken.",
   "You'll be connected with <em>{{name}}</em>": "Je wordt verbonden met <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} heeft je uitgenodigd voor Theralink. Zodra je account is aangemaakt, zijn jullie verbonden. Je hoeft verder niets te accepteren.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Jij kiest wat je therapeut ziet. Je notities blijven privé, tenzij je ze deelt, en je kunt de verbinding altijd verbreken via Mijn therapeut.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Bewaar een gevoel, gebeurtenis, moeilijk moment, gedachte of persoonlijke overwinning.",
   "60-second calm reset | Theralink": "In 60 seconden rustiger | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Een gratis, begeleide reset van 60 seconden met ademhalen en aarden, voor paniek en angst. Je hoeft je niet aan te melden.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Wacht al langer dan een dag. Bekijk het en reageer wanneer je kunt.",
   "Requests waiting more than a day: {{number}}": "Verzoeken die langer dan een dag wachten: {{number}}",
   "Requests waiting for you: {{number}}": "Verzoeken die op je wachten: {{number}}",
-  "Review requests": "Verzoeken bekijken"
+  "Review requests": "Verzoeken bekijken",
+  "This happens when you create your account.": "Dit gebeurt zodra je je account aanmaakt.",
+  "You choose what they see.": "Jij kiest wat je therapeut ziet.",
+  "You can disconnect at any time.": "Je kunt de verbinding altijd verbreken."
 }

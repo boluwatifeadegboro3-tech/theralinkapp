@@ -3351,8 +3351,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "치료사의 내담자 정원이 지금 가득 찼어요. 치료사에게 알렸고, 초대는 계속 유효해서 자리가 나면 연결할 수 있어요.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "지금은 치료사와 연결하지 못했어요. 초대 이메일의 링크를 다시 열어 연결하세요.",
   "You'll be connected with <em>{{name}}</em>": "<em>{{name}}</em> 님과 연결될 거예요",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} 님이 Theralink로 초대했어요. 계정이 만들어지면 바로 연결되고, 따로 수락할 것은 없어요.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "치료사가 무엇을 볼지는 직접 선택해요. 기록은 공유하지 않는 한 비공개이고, '내 치료사'에서 언제든 연결을 해제할 수 있어요.",
   "Save a feeling, event, difficult moment, thought or personal win.": "감정, 사건, 힘든 순간, 생각, 나만의 성취를 저장하세요.",
   "60-second calm reset | Theralink": "60초 진정 리셋 | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "공황과 불안을 위한 무료 60초 호흡·그라운딩 안내 리셋. 가입이 필요 없어요.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "하루 넘게 기다리고 있어요. 가능할 때 살펴보고 답해 주세요.",
   "Requests waiting more than a day: {{number}}": "하루 넘게 기다리는 요청: {{number}}",
   "Requests waiting for you: {{number}}": "답을 기다리는 요청: {{number}}",
-  "Review requests": "요청 살펴보기"
+  "Review requests": "요청 살펴보기",
+  "This happens when you create your account.": "계정을 만들면 연결돼요.",
+  "You choose what they see.": "치료사가 무엇을 볼지는 직접 선택해요.",
+  "You can disconnect at any time.": "언제든 연결을 해제할 수 있어요."
 }

@@ -5067,8 +5067,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Die Klientenliste deines Therapeuten ist gerade voll. Dein Therapeut wurde informiert, und deine Einladung bleibt offen, sodass du dich verbinden kannst, sobald Platz ist.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Die Verbindung mit deinem Therapeuten hat gerade nicht geklappt. Öffne den Link in deiner Einladungs-E-Mail noch einmal, um dich zu verbinden.",
   "You'll be connected with <em>{{name}}</em>": "Du wirst mit <em>{{name}}</em> verbunden",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} hat dich zu Theralink eingeladen. Sobald dein Konto erstellt ist, seid ihr verbunden. Du musst nichts weiter annehmen.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Du entscheidest, was sichtbar ist. Deine Einträge bleiben privat, es sei denn, du teilst sie, und du kannst die Verbindung jederzeit unter „Mein Therapeut“ trennen.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Speichere ein Gefühl, ein Ereignis, einen schwierigen Moment, einen Gedanken oder einen persönlichen Erfolg.",
   "60-second calm reset | Theralink": "In 60 Sekunden ruhiger | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Eine kostenlose, geführte 60-Sekunden-Übung mit Atmung und Erdung bei Panik und Angst. Ohne Anmeldung.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Wartet seit mehr als einem Tag. Sieh es dir an und antworte, wenn du kannst.",
   "Requests waiting more than a day: {{number}}": "Anfragen, die länger als einen Tag warten: {{number}}",
   "Requests waiting for you: {{number}}": "Anfragen, die auf dich warten: {{number}}",
-  "Review requests": "Anfragen ansehen"
+  "Review requests": "Anfragen ansehen",
+  "This happens when you create your account.": "Das passiert, sobald du dein Konto erstellst.",
+  "You choose what they see.": "Du entscheidest, was sichtbar ist.",
+  "You can disconnect at any time.": "Du kannst die Verbindung jederzeit trennen."
 }

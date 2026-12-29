@@ -2916,8 +2916,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Din terapeuts klientlista är full just nu. Terapeuten har fått veta det, och din inbjudan är fortfarande öppen så att du kan ansluta när det finns plats.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Vi kunde inte ansluta dig till din terapeut just nu. Öppna länken i inbjudningsmejlet igen för att ansluta.",
   "You'll be connected with <em>{{name}}</em>": "Du kommer att anslutas till <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} har bjudit in dig till Theralink. Så snart ditt konto är skapat är du ansluten, utan att behöva godkänna något mer.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Du väljer vad din terapeut ser. Dina anteckningar är privata om du inte delar dem, och du kan koppla från när som helst från Min terapeut.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Spara en känsla, en händelse, en svår stund, en tanke eller en personlig vinst.",
   "60-second calm reset | Theralink": "Lugn på 60 sekunder | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "En gratis guidad övning i andning och jordning på 60 sekunder vid panik och ångest. Ingen registrering behövs.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Har väntat mer än en dag. Titta och svara när du kan.",
   "Requests waiting more than a day: {{number}}": "Förfrågningar som väntat mer än en dag: {{number}}",
   "Requests waiting for you: {{number}}": "Förfrågningar som väntar på dig: {{number}}",
-  "Review requests": "Visa förfrågningar"
+  "Review requests": "Visa förfrågningar",
+  "This happens when you create your account.": "Det sker när du skapar ditt konto.",
+  "You choose what they see.": "Du väljer vad din terapeut ser.",
+  "You can disconnect at any time.": "Du kan koppla från när som helst."
 }

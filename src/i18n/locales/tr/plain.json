@@ -3921,8 +3921,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Terapistinin danışan listesi şu anda dolu. Kendisine bildirildi; davetin açık kalıyor, yer açıldığında bağlanabilirsin.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Şu anda seni terapistinle bağlayamadık. Bağlanmak için davet e-postandaki bağlantıyı yeniden aç.",
   "You'll be connected with <em>{{name}}</em>": "<em>{{name}}</em> ile bağlantı kuracaksın",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} seni Theralink'e davet etti. Hesabın oluşturulur oluşturulmaz bağlantınız kurulur, ayrıca kabul etmen gereken bir şey yok.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Neleri göreceğini sen seçersin. Paylaşmadığın sürece kayıtların gizli kalır ve Terapistim bölümünden istediğin zaman bağlantıyı kesebilirsin.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Bir duyguyu, olayı, zor bir anı, düşünceyi ya da kişisel bir başarıyı kaydet.",
   "60-second calm reset | Theralink": "60 saniyelik sakinleşme molası | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Panik ve kaygı için ücretsiz, rehberli, 60 saniyelik nefes ve topraklanma egzersizi. Kayıt gerekmez.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Bir günden uzun süredir bekliyor. Uygun olduğunda incele ve yanıtla.",
   "Requests waiting more than a day: {{number}}": "Bir günden uzun süredir bekleyen istekler: {{number}}",
   "Requests waiting for you: {{number}}": "Seni bekleyen istekler: {{number}}",
-  "Review requests": "İstekleri incele"
+  "Review requests": "İstekleri incele",
+  "This happens when you create your account.": "Bu, hesabını oluşturduğunda gerçekleşir.",
+  "You choose what they see.": "Neleri göreceğini sen seçersin.",
+  "You can disconnect at any time.": "İstediğin zaman bağlantıyı kesebilirsin."
 }

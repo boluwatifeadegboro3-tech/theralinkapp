@@ -5348,8 +5348,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "La lista clienti del tuo terapeuta è piena in questo momento. Ha ricevuto un avviso e il tuo invito resta aperto, così potrai collegarti quando ci sarà posto.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Al momento non è stato possibile collegarti con il tuo terapeuta. Per collegarti, apri di nuovo il link nell'email di invito.",
   "You'll be connected with <em>{{name}}</em>": "Il tuo collegamento sarà con <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} ti ha invitato su Theralink. Appena il tuo account è creato, il collegamento è attivo e non devi accettare altro.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Scegli tu cosa può vedere. Le tue voci restano private a meno che tu non le condivida, e puoi scollegarti in qualsiasi momento da Il mio terapeuta.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Salva un'emozione, un evento, un momento difficile, un pensiero o un successo personale.",
   "60-second calm reset | Theralink": "Reset di calma in 60 secondi | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Un reset gratuito e guidato di 60 secondi, con respirazione e radicamento, per panico e ansia. Senza registrazione.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "In attesa da più di un giorno. Guarda e rispondi quando puoi.",
   "Requests waiting more than a day: {{number}}": "Richieste in attesa da più di un giorno: {{number}}",
   "Requests waiting for you: {{number}}": "Richieste che ti aspettano: {{number}}",
-  "Review requests": "Vedi le richieste"
+  "Review requests": "Vedi le richieste",
+  "This happens when you create your account.": "Succede quando crei il tuo account.",
+  "You choose what they see.": "Scegli tu cosa può vedere.",
+  "You can disconnect at any time.": "Puoi scollegarti in qualsiasi momento."
 }

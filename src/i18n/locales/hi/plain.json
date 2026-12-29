@@ -5067,8 +5067,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "आपके थेरेपिस्ट की क्लाइंट सूची अभी भरी हुई है। उन्हें बता दिया गया है, और आपका आमंत्रण खुला रहेगा ताकि जगह बनने पर आप जुड़ सकें।",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "हम आपको अभी आपके थेरेपिस्ट से जोड़ नहीं सके। जुड़ने के लिए अपने आमंत्रण ईमेल का लिंक फिर से खोलें।",
   "You'll be connected with <em>{{name}}</em>": "आप <em>{{name}}</em> से जुड़ जाएँगे",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} ने आपको Theralink पर आमंत्रित किया है। आपका खाता बनते ही आप जुड़ जाएँगे, और कुछ स्वीकार नहीं करना होगा।",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "वे क्या देखें, यह आप चुनते हैं। आपकी एंट्री निजी रहती हैं जब तक आप उन्हें साझा न करें, और आप \"मेरे थेरेपिस्ट\" से कभी भी जुड़ाव खत्म कर सकते हैं।",
   "Save a feeling, event, difficult moment, thought or personal win.": "कोई भावना, घटना, मुश्किल पल, विचार या अपनी कोई जीत सहेजें।",
   "60-second calm reset | Theralink": "60 सेकंड का शांत रीसेट | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "घबराहट और चिंता के लिए साँस और ग्राउंडिंग का 60 सेकंड का मुफ़्त, निर्देशित रीसेट। साइन अप की ज़रूरत नहीं।",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "एक दिन से ज़्यादा से इंतज़ार में। जब हो सके देखें और जवाब दें।",
   "Requests waiting more than a day: {{number}}": "एक दिन से ज़्यादा से इंतज़ार कर रहे अनुरोध: {{number}}",
   "Requests waiting for you: {{number}}": "आपका इंतज़ार कर रहे अनुरोध: {{number}}",
-  "Review requests": "अनुरोध देखें"
+  "Review requests": "अनुरोध देखें",
+  "This happens when you create your account.": "यह आपका खाता बनाते ही होगा।",
+  "You choose what they see.": "वे क्या देखें, यह आप चुनते हैं।",
+  "You can disconnect at any time.": "आप कभी भी जुड़ाव खत्म कर सकते हैं।"
 }

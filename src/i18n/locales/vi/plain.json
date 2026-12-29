@@ -4651,8 +4651,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "Danh sách khách hàng của chuyên gia trị liệu của bạn hiện đã đầy. Họ đã được thông báo, và lời mời của bạn vẫn còn mở để bạn kết nối khi có chỗ.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "Hiện chúng tôi chưa thể kết nối bạn với chuyên gia trị liệu của bạn. Hãy mở lại liên kết trong email mời để kết nối.",
   "You'll be connected with <em>{{name}}</em>": "Bạn sẽ được kết nối với <em>{{name}}</em>",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} đã mời bạn tham gia Theralink. Ngay khi tài khoản được tạo, bạn sẽ được kết nối mà không cần chấp nhận thêm gì.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "Bạn chọn những gì họ thấy. Các mục của bạn vẫn riêng tư trừ khi bạn chia sẻ, và bạn có thể ngắt kết nối bất cứ lúc nào từ Chuyên gia trị liệu của tôi.",
   "Save a feeling, event, difficult moment, thought or personal win.": "Lưu một cảm xúc, sự kiện, lúc khó khăn, suy nghĩ hoặc thành quả của riêng bạn.",
   "60-second calm reset | Theralink": "Làm dịu trong 60 giây | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "Bài hít thở và tiếp đất miễn phí, có hướng dẫn, dài 60 giây cho lúc hoảng loạn và lo âu. Không cần đăng ký.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "Đã chờ hơn một ngày. Hãy xem và trả lời khi bạn có thể.",
   "Requests waiting more than a day: {{number}}": "Yêu cầu đã chờ hơn một ngày: {{number}}",
   "Requests waiting for you: {{number}}": "Yêu cầu đang chờ bạn: {{number}}",
-  "Review requests": "Xem các yêu cầu"
+  "Review requests": "Xem các yêu cầu",
+  "This happens when you create your account.": "Điều này diễn ra khi bạn tạo tài khoản.",
+  "You choose what they see.": "Bạn chọn những gì họ thấy.",
+  "You can disconnect at any time.": "Bạn có thể ngắt kết nối bất cứ lúc nào."
 }

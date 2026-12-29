@@ -3823,8 +3823,6 @@
   "Your therapist's client list is full right now. They have been told, and your invitation stays open so you can connect once there is room.": "உங்கள் சிகிச்சையாளரின் வாடிக்கையாளர் பட்டியல் இப்போது நிரம்பியுள்ளது. அவருக்குத் தெரிவிக்கப்பட்டுள்ளது; இடம் கிடைத்ததும் நீங்கள் இணைய, உங்கள் அழைப்பு திறந்தே இருக்கும்.",
   "We could not connect you to your therapist just now. Open the link in your invitation email again to connect.": "இப்போது உங்களை உங்கள் சிகிச்சையாளருடன் இணைக்க முடியவில்லை. இணைய, உங்கள் அழைப்பு மின்னஞ்சலில் உள்ள இணைப்பை மீண்டும் திறங்கள்.",
   "You'll be connected with <em>{{name}}</em>": "நீங்கள் <em>{{name}}</em> உடன் இணைக்கப்படுவீர்கள்",
-  "{{invitedTherapistName}} invited you to Theralink. As soon as your account is created you are connected, with nothing else to accept.": "{{invitedTherapistName}} உங்களை Theralink-க்கு அழைத்துள்ளார். உங்கள் கணக்கு உருவாக்கப்பட்டவுடனேயே நீங்கள் இணைக்கப்படுவீர்கள்; வேறு எதையும் ஏற்க வேண்டியதில்லை.",
-  "You choose what they see. Your entries stay private unless you share them, and you can disconnect at any time from My therapist.": "அவர் எதைப் பார்க்கலாம் என்பதை நீங்களே தேர்ந்தெடுக்கிறீர்கள். நீங்கள் பகிராத வரை உங்கள் பதிவுகள் தனிப்பட்டவை; ‘என் சிகிச்சையாளர்’ பகுதியிலிருந்து எப்போது வேண்டுமானாலும் இணைப்பைத் துண்டிக்கலாம்.",
   "Save a feeling, event, difficult moment, thought or personal win.": "ஓர் உணர்வு, நிகழ்வு, கடினமான தருணம், எண்ணம் அல்லது தனிப்பட்ட வெற்றியைச் சேமியுங்கள்.",
   "60-second calm reset | Theralink": "60 விநாடி அமைதி மீட்டமைப்பு | Theralink",
   "A free, guided 60-second breathing and grounding reset for panic and anxiety. No sign-up needed.": "பீதிக்கும் பதற்றத்திற்குமான இலவச, வழிகாட்டப்பட்ட 60 விநாடிச் சுவாச, நிலைப்படுத்தல் மீட்டமைப்பு. பதிவு தேவையில்லை.",
@@ -6338,5 +6336,8 @@
   "Waiting more than a day. Review and reply when you can.": "ஒரு நாளுக்கும் மேலாகக் காத்திருக்கிறது. முடியும்போது பார்த்துப் பதிலளியுங்கள்.",
   "Requests waiting more than a day: {{number}}": "ஒரு நாளுக்கும் மேலாகக் காத்திருக்கும் கோரிக்கைகள்: {{number}}",
   "Requests waiting for you: {{number}}": "உங்களுக்காகக் காத்திருக்கும் கோரிக்கைகள்: {{number}}",
-  "Review requests": "கோரிக்கைகளைப் பார்க்கவும்"
+  "Review requests": "கோரிக்கைகளைப் பார்க்கவும்",
+  "This happens when you create your account.": "நீங்கள் கணக்கை உருவாக்கும்போது இது நடக்கும்.",
+  "You choose what they see.": "அவர் எதைப் பார்க்கலாம் என்பதை நீங்களே தேர்ந்தெடுக்கிறீர்கள்.",
+  "You can disconnect at any time.": "எப்போது வேண்டுமானாலும் இணைப்பைத் துண்டிக்கலாம்."
 }
