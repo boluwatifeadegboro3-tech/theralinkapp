@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Kembali",
-    "allExercises": "Semua latihan",
     "fromYourTherapist": "Daripada ahli terapi anda",
     "savedExercises": "Latihan yang disimpan",
     "evidenceBasedSubtitle": "Latihan berasaskan bukti yang digunakan antara sesi",
@@ -865,7 +864,6 @@
     },
     "backTo": "Kembali ke {{section}}",
     "unsavedWhat": "apa yang anda tulis dalam latihan ini",
-    "pickTopic": "Pilih topik",
     "howToUse": "Cara menggunakan",
     "howToUseBody": "Mulakan dengan yang paling pendek. Jika ia membantu, simpan. Jika tidak, cuba yang seterusnya.",
     "seeAllInTopic": "Lihat semua {{count}} dalam topik ini"

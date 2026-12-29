@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Tillbaka",
-    "allExercises": "Alla övningar",
     "fromYourTherapist": "Från din terapeut",
     "savedExercises": "Sparade övningar",
     "evidenceBasedSubtitle": "Evidensbaserade övningar som används mellan sessioner",
@@ -865,7 +864,6 @@
     },
     "backTo": "Tillbaka till {{section}}",
     "unsavedWhat": "det du har skrivit i den här övningen",
-    "pickTopic": "Välj ett ämne",
     "howToUse": "Så använder du det här",
     "howToUseBody": "Börja med den kortaste. Om den hjälper, spara den. Om inte, prova nästa.",
     "seeAllInTopic": "Visa alla {{count}} i det här ämnet"

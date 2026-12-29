@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Quay lại",
-    "allExercises": "Tất cả bài tập",
     "fromYourTherapist": "Từ nhà trị liệu của bạn",
     "savedExercises": "Bài tập đã lưu",
     "feedback": {
@@ -865,7 +864,6 @@
     },
     "backTo": "Quay lại {{section}}",
     "unsavedWhat": "những gì bạn đã viết trong bài tập này",
-    "pickTopic": "Chọn một chủ đề",
     "howToUse": "Cách sử dụng",
     "howToUseBody": "Bắt đầu với bài ngắn nhất. Nếu thấy có ích, hãy lưu lại. Nếu không, hãy thử bài tiếp theo.",
     "seeAllInTopic": "Xem tất cả {{count}} mục trong chủ đề này"

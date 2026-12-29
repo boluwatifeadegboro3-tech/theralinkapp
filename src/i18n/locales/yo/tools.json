@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Padà",
-    "allExercises": "Gbogbo eré ìdárayá",
     "fromYourTherapist": "Láti ọ̀dọ̀ onímọ̀-ìtọ́jú rẹ",
     "savedExercises": "Àwọn eré ìdárayá tí a fi pamọ́",
     "evidenceBasedSubtitle": "Àwọn eré ìdárayá tí a dá lórí ẹ̀rí tí a ń lò láàrin àwọn ìpàdé",
@@ -865,7 +864,6 @@
     },
     "backTo": "Padà sí {{section}}",
     "unsavedWhat": "ohun tí o ti kọ nínú ìdánrawò yìí",
-    "pickTopic": "Yan àkòrí kan",
     "howToUse": "Bí a ṣe ń lò ó",
     "howToUseBody": "Bẹ̀rẹ̀ pẹ̀lú èyí tó kúrú jù lọ. Bí ó bá ṣèrànwọ́, fi í pamọ́. Bí kò bá ṣèrànwọ́, gbìyànjú èyí tó tẹ̀ lé e.",
     "seeAllInTopic": "Wo gbogbo {{count}} tó wà nínú àkòrí yìí"

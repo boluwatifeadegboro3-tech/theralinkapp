@@ -3,10 +3,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useBackOverride } from '@/lib/backOverride';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, LayoutGrid, CalendarCheck, Headphones } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SleepSounds } from '@/components/library/SleepSounds';
-import { Button } from '@/components/ui/button';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
@@ -44,12 +42,15 @@ export default function Toolkit() {
   const [params, setParams] = useSearchParams();
   const { skills } = useSkillPractice();
   const [toolOpen, setToolOpen] = useState(false);
+  const [practiceTopicOpen, setPracticeTopicOpen] = useState(false);
   const [hubNav, setHubNav] = useState<HubNav | null>(null);
 
   const rawView = params.get('view');
   const view: View = rawView === 'sounds' ? 'sounds' : rawView === 'skills' || rawView === 'practise' ? 'skills' : 'exercises';
   // Inside a group or exercise, every Back steps out to the Toolkit first.
   useBackOverride(hubNav && view === 'exercises' ? hubNav.back : null);
+  // Inside a topic, exercise or practice list the page's own photo and tabs step aside.
+  const inside = view === 'exercises' ? toolOpen : view === 'skills' && practiceTopicOpen;
   const skillSearch = params.get('skill') ?? '';
   const openSkillId = params.get('openSkill');
 
@@ -105,41 +106,28 @@ export default function Toolkit() {
   return (
     <div className="flex min-h-screen flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      {!(hubNav?.hero && view === 'exercises') && <header className="border-b border-border/50 bg-background md:hidden">
-        <PageContainer as="div" size="wide" insetFromShell className="flex h-14 items-center gap-3">
-          {hubNav && view === 'exercises' ? (
-            <Button type="button" variant="ghost" size="icon" className="shrink-0" onClick={hubNav.back} aria-label={t('toolkitPage.backAriaLabel')}>
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          ) : (
-            <SmartBackButton label="" size="icon" ariaLabel={t('toolkitPage.backAriaLabel')} className="shrink-0" />
-          )}
-          <p className="truncate text-sm text-muted-foreground">{hubNav && view === 'exercises' ? hubNav.title : t('toolkitPage.heading')}</p>
-        </PageContainer>
-      </header>}
-
       <PageContainer as="main" id="main-content" size="wide" insetFromShell className="flex-1 py-6" role="main" aria-label={t('toolkitPage.mainAriaLabel')}>
-        {!toolOpen && (
+        {!inside && (
           <>
-            <div className="mb-8">
+            <div className="mb-[18px]">
               <PhotoHeader
                 image={TOOLKIT_HERO}
                 title={t('toolkitPage.titlePlain', 'Toolkit')}
                 subtitle={t('toolkitPage.subtitleSkills', 'Skills to build between hard moments.')}
+                back={{ label: t('toolkitPage.backAriaLabel') }}
               />
             </div>
 
             <div
-              className="grid grid-cols-3 gap-1 rounded-3xl border border-border/60 bg-muted/50 p-1"
+              className="grid grid-cols-3 gap-1 rounded-full bg-muted p-1"
               role="tablist"
               aria-label={t('toolkitPage.sectionsAriaLabel')}
             >
               {([
-                { id: 'exercises' as View, icon: LayoutGrid, label: t('toolkitPage.tabExercises', 'Exercises'), hint: t('toolkitPage.tabExercisesHint', 'Skills by topic') },
-                { id: 'skills' as View, icon: CalendarCheck, label: 'Daily practice', hint: 'Build calm over time' },
-                { id: 'sounds' as View, icon: Headphones, label: 'Sounds', hint: 'Rain, sea and wind-downs' },
+                { id: 'exercises' as View, label: t('toolkitPage.tabExercises', 'Exercises'), hint: t('toolkitPage.tabExercisesHint', 'Skills by topic') },
+                { id: 'skills' as View, label: 'Daily practice', hint: 'Build calm over time' },
+                { id: 'sounds' as View, label: 'Sounds', hint: 'Rain, sea and wind-downs' },
               ]).map((tab) => {
-                const Icon = tab.icon;
                 const active = view === tab.id;
                 return (
                   <button
@@ -149,53 +137,47 @@ export default function Toolkit() {
                     aria-selected={active}
                     onClick={() => setView(tab.id)}
                     className={cn(
-                      'flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center text-[13px] font-medium leading-tight sm:text-sm transition-all duration-200',
-                      active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+                      'flex min-h-[46px] items-center justify-center rounded-full px-1 py-1.5 text-center text-[15px] font-medium leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                      active ? 'bg-card font-semibold text-forest shadow-sm' : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                    <span className="whitespace-nowrap">{say(tab.label)}</span>
+                    <span>{say(tab.label)}</span>
                     <span className="sr-only">{say(tab.hint)}</span>
                   </button>
                 );
               })}
             </div>
-            <p className="mt-5 px-1 text-[15px] leading-relaxed text-muted-foreground">
-              {view === 'exercises' ? say("Short guided steps for when something is hard. Choose what you're dealing with, then do one.")
-                : view === 'sounds' ? say('Calm sounds to help you rest, sleep or concentrate.')
-                : say('Small skills to repeat most days, so they come easily when you need them.')}
-            </p>
           </>
         )}
 
         {view === 'exercises' ? (
-          <section className={toolOpen ? '' : 'mt-8'} aria-labelledby="toolkit-exercises">
+          <section className={toolOpen ? '' : 'mt-5'} aria-labelledby="toolkit-exercises">
             <h2 id="toolkit-exercises" className="sr-only">{t('toolkitPage.exercisesHeading')}</h2>
             {!toolOpen && (
               // Each visit starts with nothing ticked: needs change from day to day.
               <button
                 type="button"
                 onClick={() => { clearNeeds(); navigate('/toolkit/needs'); }}
-                className="mb-7 flex w-full items-center gap-4 rounded-[22px] bg-forest p-5 text-left text-cream transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="mb-7 flex w-full items-center gap-2 rounded-[22px] bg-forest py-[18px] pe-[18px] ps-5 text-start text-cream transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block font-display text-xl leading-tight">{say('What do you need right now?')}</span>
-                  <span className="mt-1.5 block text-sm">{say("Tick it and we'll find what fits.")}</span>
+                  <span className="block font-display text-[19.5px] leading-tight">{say('What do you need right now?')}</span>
+                  <span className="mt-1 block text-[15px]">{say("Tick it and we'll find what fits.")}</span>
                 </span>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream/15" aria-hidden="true"><ArrowRight className="h-[18px] w-[18px] rtl:rotate-180" /></span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream/15" aria-hidden="true"><ArrowRight className="h-[18px] w-[18px] rtl:rotate-180" /></span>
               </button>
             )}
             <AllToolsHub onActiveChange={setToolOpen} onNavChange={setHubNav} />
           </section>
         ) : view === 'sounds' ? (
-          <section className="mt-8" aria-labelledby="toolkit-sounds">
+          <section className="mt-6" aria-labelledby="toolkit-sounds">
             <h2 id="toolkit-sounds" className="sr-only">{say('Sounds')}</h2>
             <SleepSounds />
           </section>
         ) : (
-          <section className="mt-8" aria-labelledby="toolkit-skills">
+          <section className={practiceTopicOpen ? '' : 'mt-6'} aria-labelledby="toolkit-skills">
             <h2 id="toolkit-skills" className="sr-only">{t('toolkitPage.skillsHeading')}</h2>
-            <SkillsPanel initialSearch={skillSearch} openSkillId={openSkillId} onOpened={clearOpenSkill} />
+            <SkillsPanel initialSearch={skillSearch} openSkillId={openSkillId} onOpened={clearOpenSkill} onActiveChange={setPracticeTopicOpen} />
           </section>
         )}
       </PageContainer>

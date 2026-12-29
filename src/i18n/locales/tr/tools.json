@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Geri",
-    "allExercises": "Tüm egzersizler",
     "fromYourTherapist": "Terapistinizden",
     "savedExercises": "Kaydedilen alıştırmalar",
     "feedback": {
@@ -865,7 +864,6 @@
     },
     "backTo": "{{section}} bölümüne dön",
     "unsavedWhat": "bu egzersizde yazdıkların",
-    "pickTopic": "Bir konu seç",
     "howToUse": "Nasıl kullanılır",
     "howToUseBody": "En kısasıyla başla. İyi gelirse kaydet. Gelmezse sıradakini dene.",
     "seeAllInTopic": "Bu konudakilerin tümünü gör ({{count}})"

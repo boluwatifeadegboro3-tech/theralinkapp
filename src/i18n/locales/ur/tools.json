@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "واپس",
-    "allExercises": "تمام مشقیں",
     "fromYourTherapist": "آپ کے معالج سے",
     "savedExercises": "محفوظ کردہ مشقیں",
     "evidenceBasedSubtitle": "سیشنز کے درمیان استعمال ہونے والی ثبوت پر مبنی مشقیں",
@@ -865,7 +864,6 @@
     },
     "backTo": "{{section}} پر واپس",
     "unsavedWhat": "اس مشق میں آپ نے جو لکھا ہے",
-    "pickTopic": "ایک موضوع چنیں",
     "howToUse": "استعمال کا طریقہ",
     "howToUseBody": "سب سے مختصر مشق سے شروع کریں۔ اگر مدد ملے تو اسے محفوظ کر لیں۔ اگر نہیں، تو اگلی آزمائیں۔",
     "seeAllInTopic": "اس موضوع کی تمام {{count}} دیکھیں"

@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Laghachi",
-    "allExercises": "Mmega Ahụ Niile",
     "fromYourTherapist": "Site n'aka onye nduzi gị",
     "savedExercises": "Mmega Ahụ Echekwara",
     "evidenceBasedSubtitle": "Mmega ahụ dabere n'ihe akwadoro a na-eji n'etiti nnọkọ",
@@ -865,7 +864,6 @@
     },
     "backTo": "Laghachi na {{section}}",
     "unsavedWhat": "ihe i dere na mmega a",
-    "pickTopic": "Họrọ isiokwu",
     "howToUse": "Otu esi eji ya",
     "howToUseBody": "Malite na nke kacha dị mkpụmkpụ. Ọ bụrụ na o nyere aka, chekwaa ya. Ọ bụrụ na o nyeghị, nwaa nke na-esote.",
     "seeAllInTopic": "Lee {{count}} niile dị n'isiokwu a"

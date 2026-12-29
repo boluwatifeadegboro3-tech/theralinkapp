@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "戻る",
-    "allExercises": "すべてのエクササイズ",
     "fromYourTherapist": "セラピストからのおすすめ",
     "savedExercises": "保存した練習",
     "feedback": {
@@ -865,7 +864,6 @@
     },
     "backTo": "{{section}}に戻る",
     "unsavedWhat": "このエクササイズで書いた内容",
-    "pickTopic": "トピックを選ぶ",
     "howToUse": "使い方",
     "howToUseBody": "いちばん短いものから始めましょう。役に立ったら保存を。合わなければ、次を試してみてください。",
     "seeAllInTopic": "このトピックの{{count}}件をすべて見る"

@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "वापस",
-    "allExercises": "सभी अभ्यास",
     "fromYourTherapist": "आपके थेरेपिस्ट की ओर से",
     "savedExercises": "सहेजे गए अभ्यास",
     "feedback": {
@@ -865,7 +864,6 @@
     },
     "backTo": "{{section}} पर वापस",
     "unsavedWhat": "इस अभ्यास में आपका लिखा हुआ",
-    "pickTopic": "एक विषय चुनें",
     "howToUse": "कैसे इस्तेमाल करें",
     "howToUseBody": "सबसे छोटे से शुरू करें। अगर इससे मदद मिले, तो इसे सहेज लें। अगर नहीं, तो अगला आज़माएँ।",
     "seeAllInTopic": "इस विषय के सभी {{count}} देखें"

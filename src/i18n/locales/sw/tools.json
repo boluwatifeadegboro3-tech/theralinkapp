@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Rudi",
-    "allExercises": "Mazoezi yote",
     "fromYourTherapist": "Kutoka mtaalamu wako",
     "savedExercises": "Mazoezi yaliyohifadhiwa",
     "evidenceBasedSubtitle": "Mazoezi yenye msingi wa ushahidi yanayotumika kati ya vipindi",
@@ -865,7 +864,6 @@
     },
     "backTo": "Rudi kwenye {{section}}",
     "unsavedWhat": "ulichoandika kwenye zoezi hili",
-    "pickTopic": "Chagua mada",
     "howToUse": "Jinsi ya kutumia",
     "howToUseBody": "Anza na lile fupi zaidi. Likisaidia, lihifadhi. Lisiposaidia, jaribu linalofuata.",
     "seeAllInTopic": "Tazama yote {{count}} katika mada hii"

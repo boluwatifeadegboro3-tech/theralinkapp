@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "חזרה",
-    "allExercises": "כל התרגילים",
     "fromYourTherapist": "מהמטפל/ת שלכם",
     "savedExercises": "תרגילים שמורים",
     "evidenceBasedSubtitle": "תרגילים מבוססי ראיות לשימוש בין הפגישות",
@@ -865,7 +864,6 @@
     },
     "backTo": "חזרה אל {{section}}",
     "unsavedWhat": "מה שכתבתם בתרגיל הזה",
-    "pickTopic": "בחרו נושא",
     "howToUse": "איך משתמשים",
     "howToUseBody": "התחילו מהקצר ביותר. אם הוא עוזר, שמרו אותו. אם לא, נסו את הבא.",
     "seeAllInTopic": "לכל ה-{{count}} בנושא הזה"

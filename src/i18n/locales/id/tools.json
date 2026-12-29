@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Kembali",
-    "allExercises": "Semua latihan",
     "fromYourTherapist": "Dari terapis Anda",
     "savedExercises": "Latihan tersimpan",
     "feedback": {
@@ -865,7 +864,6 @@
     },
     "backTo": "Kembali ke {{section}}",
     "unsavedWhat": "yang sudah Anda tulis di latihan ini",
-    "pickTopic": "Pilih topik",
     "howToUse": "Cara menggunakan",
     "howToUseBody": "Mulailah dari yang paling singkat. Jika membantu, simpan. Jika tidak, coba yang berikutnya.",
     "seeAllInTopic": "Lihat semua {{count}} dalam topik ini"
