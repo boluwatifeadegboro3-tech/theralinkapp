@@ -6339,5 +6339,10 @@
   "Review requests": "요청 살펴보기",
   "This happens when you create your account.": "계정을 만들면 연결돼요.",
   "You choose what they see.": "치료사가 무엇을 볼지는 직접 선택해요.",
-  "You can disconnect at any time.": "언제든 연결을 해제할 수 있어요."
+  "You can disconnect at any time.": "언제든 연결을 해제할 수 있어요.",
+  "We only read what you write if safety or the law requires it.": "안전이나 법에 따라 필요한 경우에만 작성한 내용을 읽어요.",
+  "You choose what you share with a therapist.": "치료사와 무엇을 공유할지는 직접 선택해요.",
+  "18 or over": "만 18세 이상",
+  "Under 18": "만 18세 미만",
+  "I understand Theralink is not a crisis service or a replacement for professional care, and no one monitors it.": "Theralink는 위기 대응 서비스나 전문적인 치료를 대신하는 것이 아니며, 아무도 모니터링하지 않는다는 것을 이해합니다."
 }

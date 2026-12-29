@@ -63,5 +63,8 @@ test('the first step at sign-up opens without an account and comes back with the
   await page.getByRole('link', { name: 'Continue' }).click();
   await expect(page.getByRole('heading', { name: 'Ada, here is your first step' })).toBeVisible();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByRole('button', { name: "I'm 18 or over" })).toBeVisible();
+  await page.getByRole('button', { name: '18 or over' }).click();
+  await page.getByRole('checkbox', { name: /not a crisis service/ }).click();
+  await page.getByRole('button', { name: 'Create my account' }).click();
+  await expect(page).toHaveURL(/\/auth\?mode=signup/);
 });
