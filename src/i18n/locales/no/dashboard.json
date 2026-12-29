@@ -996,7 +996,6 @@
         "Godt",
         "Svært godt"
       ],
-      "needOverall": "Velg hvordan du har det for å fortsette.",
       "eyebrow": "Daglig innsjekking",
       "honest": "Vær ærlig med deg selv. Det finnes ikke noe riktig eller galt svar."
     },
@@ -1105,7 +1104,6 @@
       "writeWhatsOnMind": "Skriv det jeg har på hjertet"
     },
     "closing": {
-      "eyebrow": "Jeg hører deg",
       "defaultSummary": "Takk for at du ble værende med det. Jeg har fått med meg det du delte, og jeg tar vare på alt.",
       "feltMostlyAbout": "Dette føltes mest som det handlet om",
       "notSureWhichArea": "Ikke sikker på hvilket område dette hører til.",
@@ -1115,7 +1113,7 @@
       "twoQuickOnesLeft": "To raske igjen, så foreslår jeg hva som kan hjelpe akkurat nå.",
       "feelingQuestion": "Alt i alt, hvordan føler du deg?",
       "seeWhatMightHelp": "Se hva som kan hjelpe",
-      "addMoreDetail": "Legg til flere detaljer (søvn, stress og mer)"
+      "addMoreDetail": "Legg til flere detaljer"
     },
     "nextSteps": {
       "themes": {
@@ -1233,6 +1231,43 @@
     },
     "detail": {
       "kicker": "Flere detaljer · {{n}} av {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Veldig bra",
+        "Bra",
+        "Greit",
+        "Ikke bra",
+        "Veldig tungt"
+      ],
+      "stress": [
+        "Ikke i det hele tatt",
+        "Litt",
+        "Noe",
+        "Veldig",
+        "Ekstremt"
+      ],
+      "sleep": [
+        "Veldig bra",
+        "Bra",
+        "Greit",
+        "Ikke bra",
+        "Veldig dårlig"
+      ],
+      "functioning": [
+        "Lett",
+        "Stort sett lett",
+        "Overkommelig",
+        "Vanskelig",
+        "For mye"
+      ],
+      "coping": [
+        "Veldig bra",
+        "Bra",
+        "Greit",
+        "Ikke bra",
+        "Så vidt"
+      ]
     }
   },
   "progress": {

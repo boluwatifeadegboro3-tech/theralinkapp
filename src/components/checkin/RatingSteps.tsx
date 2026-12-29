@@ -1,19 +1,43 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
+import { closestChoice, type WordChoice } from './wordScales';
 
 export interface RatingItem {
   key: string;
   question: string;
-  /** 0-10 scale labels. Ignored when `options` is given. */
+  /** 0-10 scale labels. Ignored when `choices` is given. */
   low?: string;
   high?: string;
-  /** Word choices (saved as 1..n) instead of a 0-10 scale. */
-  options?: string[];
+  /** Words to choose from instead of a 0-10 scale. */
+  choices?: WordChoice[];
 }
 
-/** A 0-10 scale as large tap targets. Used inside the check-in and the weekly check-up. */
-export function ScaleButtons({ label, value, onPick, low, high }: { label: string; value: number | null; onPick: (v: number) => void; low?: string; high?: string }) {
+/** Answers in words, easiest first. */
+export function WordChoices({ label, choices, value, onPick }: { label: string; choices: WordChoice[]; value: number | null; onPick: (v: number) => void }) {
+  const chosen = closestChoice(choices, value);
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap gap-2.5">
+      {choices.map((c) => (
+        <button
+          key={c.value}
+          type="button"
+          aria-pressed={chosen === c}
+          onClick={() => onPick(c.value)}
+          className={cn(
+            'min-h-12 rounded-full border-[1.5px] px-5 py-2.5 text-start text-[17px] font-medium leading-snug transition-colors tap-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            chosen === c ? 'border-forest bg-[hsl(var(--sage-pale))] text-forest' : 'border-foreground/15 bg-card text-foreground hover:border-forest/50',
+          )}
+        >
+          {c.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** A 0-10 scale as large tap targets, used in the weekly check-up. */
+function ScaleButtons({ label, value, onPick, low, high }: { label: string; value: number | null; onPick: (v: number) => void; low?: string; high?: string }) {
   const { t } = useTranslation('dashboard');
   return (
     <div>
@@ -74,54 +98,42 @@ export function RatingSteps({ items, values, onChange, onDone, kicker, doneLabel
     if (!last) timer.current = window.setTimeout(next, autoAdvanceMs);
   };
   const value = values[item.key] ?? null;
+  const words = !!item.choices;
 
   return (
-    <div className="text-center">
+    <div className={words ? 'text-start' : 'text-center'}>
       <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-forest">{kicker(index, items.length)}</p>
-      <h2 ref={headingRef} tabIndex={-1} className="mx-auto mt-4 max-w-sm font-display text-[27px] leading-tight text-foreground outline-none">
+      <h2 ref={headingRef} tabIndex={-1} className={cn('font-display text-foreground outline-none', words ? 'mt-3 text-[30px] leading-[1.2] tracking-tight' : 'mx-auto mt-4 max-w-sm text-[27px] leading-tight')}>
         {item.question}
       </h2>
-      <div className="mt-7 text-left">
-        {item.options ? (
-          <div role="group" aria-label={item.question} className="flex flex-wrap justify-center gap-2">
-            {item.options.map((opt, i) => (
-              <button
-                key={opt}
-                type="button"
-                aria-pressed={value === i + 1}
-                onClick={() => pick(i + 1)}
-                className={cn(
-                  'min-h-12 rounded-full border px-5 text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  value === i + 1 ? 'border-forest bg-forest text-forest-foreground' : 'border-border bg-card text-foreground',
-                )}
-              >
-                {opt}
-              </button>
-            ))}
-          </div>
+      <div className="mt-6 text-start">
+        {item.choices ? (
+          <WordChoices label={item.question} choices={item.choices} value={value} onPick={pick} />
         ) : (
           <ScaleButtons label={item.question} value={value} onPick={pick} low={item.low} high={item.high} />
         )}
       </div>
-      <p className="mt-6 h-7 font-display text-[20px] italic text-foreground" aria-live="polite">
-        {value !== null && !item.options ? t('ratingSteps.outOfTen', '{{value}} out of 10', { value }) : ''}
-      </p>
-      <div className="mt-6 flex flex-col items-center gap-3">
+      {!words && (
+        <p className="mt-6 h-7 font-display text-[20px] italic text-foreground" aria-live="polite">
+          {value !== null ? t('ratingSteps.outOfTen', '{{value}} out of 10', { value }) : ''}
+        </p>
+      )}
+      <div className="mt-8 flex flex-col items-center gap-3">
         {last ? (
-          <button type="button" onClick={onDone} disabled={busy} className="flex h-14 w-full max-w-sm items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-forest-foreground disabled:opacity-60">
+          <button type="button" onClick={onDone} disabled={busy} className="flex h-14 w-full max-w-md items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-forest-foreground disabled:opacity-60">
             {doneLabel}
           </button>
         ) : (
-          <p className="text-[13px] text-muted-foreground">{t('ratingSteps.tapToGoOn', 'Tap an answer to go on')}</p>
+          <p className="text-[14px] text-muted-foreground">{t('ratingSteps.tapToGoOn', 'Tap an answer to go on')}</p>
         )}
         <div className="flex gap-6">
           {index > 0 && (
-            <button type="button" onClick={() => setIndex((i) => i - 1)} className="text-[14px] font-semibold text-muted-foreground underline-offset-4 hover:underline">
+            <button type="button" onClick={() => setIndex((i) => i - 1)} className="min-h-11 text-[15px] font-semibold text-muted-foreground underline-offset-4 hover:underline">
               {t('ratingSteps.previous', 'Previous')}
             </button>
           )}
           {!last && (
-            <button type="button" onClick={next} className="text-[14px] font-semibold text-forest underline-offset-4 hover:underline">
+            <button type="button" onClick={next} className="min-h-11 text-[15px] font-semibold text-forest underline-offset-4 hover:underline">
               {t('ratingSteps.skip', 'Skip this one')}
             </button>
           )}

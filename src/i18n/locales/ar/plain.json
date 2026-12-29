@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "الموعد النهائي: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "يوم صعب يوم {{day}}، المزاج {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "سأستمع فقط. اكتب في الأسفل عندما تكون الكلمات جاهزة.",
   "We'll sort it out together. Type below when you're ready.": "سنرتّب الأمر معًا. اكتب في الأسفل في الوقت الذي يناسبك.",
   "We'll calm things down first. Type below when you're ready.": "سنهدّئ الأمور أولًا. اكتب في الأسفل في الوقت الذي يناسبك.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "يُرجى إدخال عنوان بريد إلكتروني صالح",
   "Password must be at least 6 characters": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
   "Passwords don't match": "كلمتا المرور غير متطابقتين",
-  "Hard day on {{day}}, feeling {{score}}/10": "يوم صعب يوم {{day}}، الشعور {{score}}/10",
   "Daily life": "الحياة اليومية",
   "Loss": "الفقدان",
   "Work & money": "العمل والمال",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "مزيد من المساعدة أو تغيير البلد",
   "Call": "اتصل",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "افتح الرابط الذي أرسلناه إلى <strong>{{email}}</strong> لإكمال إنشاء حسابك.",
-  "Today's steps could not be made.": "تعذّر إعداد خطوات اليوم."
+  "Today's steps could not be made.": "تعذّر إعداد خطوات اليوم.",
+  "Hard day on {{day}}": "يوم صعب يوم {{day}}"
 }

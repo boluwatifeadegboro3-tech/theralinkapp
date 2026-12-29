@@ -5532,7 +5532,6 @@
   "Write your message": "Rubuta saƙonka",
   "For example: \"Hey, I was thinking of you. Fancy a catch-up this week?\"": "Misali: \"Sannu, ina tunaninka. Mu haɗu mu yi hira wannan makon?\"",
   "Due {{date}}": "Ranar ƙarshe {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Rana mai wuya a {{day}}, yanayin zuciya {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Zan saurara kawai. Rubuta a ƙasa idan an shirya.",
   "We'll sort it out together. Type below when you're ready.": "Za mu warware shi tare. Rubuta a ƙasa idan an shirya.",
   "We'll calm things down first. Type below when you're ready.": "Za mu fara kwantar da hankali tukuna. Rubuta a ƙasa idan an shirya.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Da fatan za a shigar da adireshin imel mai inganci",
   "Password must be at least 6 characters": "Dole kalmar sirri ta kai aƙalla haruffa 6",
   "Passwords don't match": "Kalmomin sirri ba su dace da juna ba",
-  "Hard day on {{day}}, feeling {{score}}/10": "Rana mai wuya a {{day}}, ji {{score}}/10",
   "Daily life": "Rayuwar yau da kullum",
   "Loss": "Rashi",
   "Work & money": "Aiki da kuɗi",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Ƙarin taimako, ko canza ƙasa",
   "Call": "Kira",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Buɗe hanyar haɗin da muka aika zuwa <strong>{{email}}</strong> don kammala buɗe asusunka.",
-  "Today's steps could not be made.": "Ba a iya shirya matakan yau ba."
+  "Today's steps could not be made.": "Ba a iya shirya matakan yau ba.",
+  "Hard day on {{day}}": "Rana mai wuya a {{day}}"
 }

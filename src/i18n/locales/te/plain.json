@@ -5532,7 +5532,6 @@
   "Note where you are in your cycle.": "మీ నెలసరి చక్రంలో మీరు ఎక్కడ ఉన్నారో రాసుకోండి.",
   "Choose how you feel today.": "ఈరోజు మీకు ఎలా అనిపిస్తోందో ఎంచుకోండి.",
   "Due {{date}}": "గడువు: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "{{day}}: కష్టమైన రోజు, మూడ్ {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "నేను వింటాను, అంతే. మీరు సిద్ధమైనప్పుడు కింద రాయండి.",
   "We'll sort it out together. Type below when you're ready.": "దీన్ని మనం కలిసి పరిష్కరిద్దాం. మీరు సిద్ధమైనప్పుడు కింద రాయండి.",
   "We'll calm things down first. Type below when you're ready.": "ముందు కాస్త ప్రశాంతంగా అవుదాం. మీరు సిద్ధమైనప్పుడు కింద రాయండి.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "దయచేసి సరైన ఈమెయిల్ చిరునామా ఇవ్వండి",
   "Password must be at least 6 characters": "పాస్‌వర్డ్‌లో కనీసం 6 అక్షరాలు ఉండాలి",
   "Passwords don't match": "పాస్‌వర్డ్‌లు సరిపోలడం లేదు",
-  "Hard day on {{day}}, feeling {{score}}/10": "{{day}}: కష్టమైన రోజు, మనసు స్థితి {{score}}/10",
   "Daily life": "రోజువారీ జీవితం",
   "Loss": "కోల్పోవడం",
   "Work & money": "పని, డబ్బు",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "మరింత సహాయం, లేదా దేశం మార్చండి",
   "Call": "కాల్ చేయండి",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong>కు పంపిన లింక్‌ను తెరిచి మీ ఖాతాను సృష్టించడం పూర్తి చేయండి.",
-  "Today's steps could not be made.": "ఈ రోజు దశలను తయారు చేయలేకపోయాము."
+  "Today's steps could not be made.": "ఈ రోజు దశలను తయారు చేయలేకపోయాము.",
+  "Hard day on {{day}}": "{{day}}: కష్టమైన రోజు"
 }

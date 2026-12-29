@@ -663,7 +663,6 @@
         "Bene",
         "Molto bene"
       ],
-      "needOverall": "Scegli come stai per continuare.",
       "eyebrow": "Check-in quotidiano",
       "honest": "Sii onesto con te stesso. Non esistono risposte giuste o sbagliate."
     },
@@ -772,7 +771,6 @@
       "writeWhatsOnMind": "Scrivi cosa ho in mente"
     },
     "closing": {
-      "eyebrow": "Ti ascolto",
       "defaultSummary": "Grazie per essere rimasto con questo. Ho ricevuto ciò che hai condiviso, e lo custodisco tutto.",
       "feltMostlyAbout": "Questo riguardava soprattutto",
       "notSureWhichArea": "Non sono sicuro a quale area appartenga questo.",
@@ -782,7 +780,7 @@
       "twoQuickOnesLeft": "Ancora due domande veloci, poi ti suggerirò cosa potrebbe aiutare in questo momento.",
       "feelingQuestion": "Nel complesso, come ti senti?",
       "seeWhatMightHelp": "Vedi cosa potrebbe aiutare",
-      "addMoreDetail": "Aggiungi dettagli (sonno, stress e altro)"
+      "addMoreDetail": "Aggiungi dettagli"
     },
     "nextSteps": {
       "themes": {
@@ -900,6 +898,43 @@
     },
     "detail": {
       "kicker": "Altri dettagli · {{n}} di {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Molto bene",
+        "Bene",
+        "Così così",
+        "Non bene",
+        "Molto difficile"
+      ],
+      "stress": [
+        "Per niente",
+        "Un po'",
+        "Abbastanza",
+        "Molto",
+        "Moltissimo"
+      ],
+      "sleep": [
+        "Molto bene",
+        "Bene",
+        "Così così",
+        "Non bene",
+        "Molto male"
+      ],
+      "functioning": [
+        "Facile",
+        "Per lo più facile",
+        "Gestibile",
+        "Difficile",
+        "Troppo pesante"
+      ],
+      "coping": [
+        "Molto bene",
+        "Bene",
+        "Così così",
+        "Non bene",
+        "A malapena"
+      ]
     }
   },
   "progress": {

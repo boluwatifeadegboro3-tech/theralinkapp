@@ -1000,7 +1000,6 @@
         "Well",
         "Very well"
       ],
-      "needOverall": "Pick how you are doing to carry on.",
       "eyebrow": "Daily check-in",
       "honest": "Be honest with yourself. There is no right or wrong answer."
     },
@@ -1108,7 +1107,6 @@
       "writeWhatsOnMind": "Write what is on my mind"
     },
     "closing": {
-      "eyebrow": "I hear you",
       "defaultSummary": "Thank you for staying with that. I've got what you shared, and I'm keeping all of it.",
       "feltMostlyAbout": "This felt mostly about",
       "notSureWhichArea": "Not sure which area this belongs to.",
@@ -1117,7 +1115,7 @@
       "noneOfThese": "None of these",
       "feelingQuestion": "Overall, how are you feeling?",
       "seeWhatMightHelp": "See what might help",
-      "addMoreDetail": "Add more detail (sleep, stress and more)"
+      "addMoreDetail": "Add more detail"
     },
     "nextSteps": {
       "themes": {
@@ -1224,6 +1222,43 @@
     },
     "detail": {
       "kicker": "More detail · {{n}} of {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Very good",
+        "Good",
+        "Okay",
+        "Not good",
+        "Very hard"
+      ],
+      "stress": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "Very",
+        "Extremely"
+      ],
+      "sleep": [
+        "Very good",
+        "Good",
+        "Okay",
+        "Not good",
+        "Very bad"
+      ],
+      "functioning": [
+        "Easy",
+        "Mostly easy",
+        "Manageable",
+        "Hard",
+        "Too much"
+      ],
+      "coping": [
+        "Very well",
+        "Well",
+        "Okay",
+        "Not well",
+        "Barely"
+      ]
     }
   },
   "progress": {

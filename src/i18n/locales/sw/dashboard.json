@@ -996,7 +996,6 @@
         "Vizuri",
         "Vizuri Sana"
       ],
-      "needOverall": "Chagua jinsi unavyoendelea kuendelea.",
       "eyebrow": "Kujisajili kwa siku",
       "honest": "Kuwa wa kweli na nafsi yako. Hakuna jibu sahihi au lisilo sahihi."
     },
@@ -1105,7 +1104,6 @@
       "writeWhatsOnMind": "Andika kilicho akilini mwangu"
     },
     "closing": {
-      "eyebrow": "Nakusikia",
       "defaultSummary": "Asante kwa kukaa na hilo. Nina ulichoshiriki, na ninakihifadhi kote.",
       "feltMostlyAbout": "Hili lilihisi zaidi kuhusu",
       "notSureWhichArea": "Sina hakika eneo hili linafaa wapi.",
@@ -1115,7 +1113,7 @@
       "twoQuickOnesLeft": "Mawili ya haraka yamebaki, kisha nitapendekeza kinachoweza kusaidia sasa hivi.",
       "feelingQuestion": "Kwa ujumla, unajisikiaje?",
       "seeWhatMightHelp": "Tazama kinachoweza kusaidia",
-      "addMoreDetail": "Ongeza maelezo zaidi (usingizi, msongo na mengineyo)"
+      "addMoreDetail": "Ongeza maelezo zaidi"
     },
     "nextSteps": {
       "themes": {
@@ -1233,6 +1231,43 @@
     },
     "detail": {
       "kicker": "Maelezo zaidi · {{n}} kati ya {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Vizuri sana",
+        "Vizuri",
+        "Wastani",
+        "Si vizuri",
+        "Vigumu sana"
+      ],
+      "stress": [
+        "Hapana kabisa",
+        "Kidogo",
+        "Kiasi",
+        "Sana",
+        "Kupita kiasi"
+      ],
+      "sleep": [
+        "Vizuri sana",
+        "Vizuri",
+        "Wastani",
+        "Si vizuri",
+        "Vibaya sana"
+      ],
+      "functioning": [
+        "Rahisi",
+        "Rahisi kwa kiasi kikubwa",
+        "Yanawezekana",
+        "Magumu",
+        "Yamenizidi"
+      ],
+      "coping": [
+        "Vizuri sana",
+        "Vizuri",
+        "Wastani",
+        "Si vizuri",
+        "Kwa shida"
+      ]
     }
   },
   "progress": {

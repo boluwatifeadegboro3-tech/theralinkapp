@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "Frist: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Tung dag: {{day}}, humør {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Jeg bare lytter. Skriv nedenfor når du er klar.",
   "We'll sort it out together. Type below when you're ready.": "Vi finner ut av det sammen. Skriv nedenfor når du er klar.",
   "We'll calm things down first. Type below when you're ready.": "Vi roer ting ned først. Skriv nedenfor når du er klar.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Skriv inn en gyldig e-postadresse",
   "Password must be at least 6 characters": "Passordet må ha minst 6 tegn",
   "Passwords don't match": "Passordene er ikke like",
-  "Hard day on {{day}}, feeling {{score}}/10": "Tung dag: {{day}}, dagsform {{score}}/10",
   "Daily life": "Hverdagen",
   "Loss": "Tap",
   "Work & money": "Jobb og penger",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Mer hjelp, eller bytt land",
   "Call": "Ring",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Åpne lenken vi har sendt til <strong>{{email}}</strong> for å gjøre ferdig kontoen din.",
-  "Today's steps could not be made.": "Dagens steg kunne ikke lages."
+  "Today's steps could not be made.": "Dagens steg kunne ikke lages.",
+  "Hard day on {{day}}": "Tung dag: {{day}}"
 }

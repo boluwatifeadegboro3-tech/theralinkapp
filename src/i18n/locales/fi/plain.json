@@ -5532,7 +5532,6 @@
   "Ask them gently": "Kysyn häneltä lempeästi",
   "Talk to someone I trust": "Puhun jollekulle, johon luotan",
   "Due {{date}}": "Määräaika: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Raskas päivä: {{day}}, mieliala {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Minä vain kuuntelen. Kirjoita alle, kun olet valmis.",
   "We'll sort it out together. Type below when you're ready.": "Selvitetään tämä yhdessä. Kirjoita alle, kun olet valmis.",
   "We'll calm things down first. Type below when you're ready.": "Rauhoitetaan ensin tilannetta. Kirjoita alle, kun olet valmis.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Anna kelvollinen sähköpostiosoite",
   "Password must be at least 6 characters": "Salasanassa on oltava vähintään 6 merkkiä",
   "Passwords don't match": "Salasanat eivät täsmää",
-  "Hard day on {{day}}, feeling {{score}}/10": "Raskas päivä: {{day}}, vointi {{score}}/10",
   "Daily life": "Arki",
   "Loss": "Menetys",
   "Work & money": "Työ ja raha",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Lisää apua tai vaihda maata",
   "Call": "Soita",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Avaa linkki, jonka lähetimme osoitteeseen <strong>{{email}}</strong>, niin tilisi luominen valmistuu.",
-  "Today's steps could not be made.": "Tämän päivän askelia ei voitu luoda."
+  "Today's steps could not be made.": "Tämän päivän askelia ei voitu luoda.",
+  "Hard day on {{day}}": "Raskas päivä: {{day}}"
 }

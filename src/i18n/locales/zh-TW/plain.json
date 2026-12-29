@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "截止日期：{{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "難熬的一天：{{day}}，心情 {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "我會好好聽你說。準備好了就在下面輸入。",
   "We'll sort it out together. Type below when you're ready.": "我們一起理出頭緒。準備好了就在下面輸入。",
   "We'll calm things down first. Type below when you're ready.": "我們先讓自己平靜下來。準備好了就在下面輸入。",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "請輸入有效的電子郵件地址",
   "Password must be at least 6 characters": "密碼至少需要 6 個字元",
   "Passwords don't match": "兩次輸入的密碼不一致",
-  "Hard day on {{day}}, feeling {{score}}/10": "難熬的一天：{{day}}，感受 {{score}}/10",
   "Daily life": "日常生活",
   "Loss": "喪親與失落",
   "Work & money": "工作與金錢",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "更多協助，或更改國家",
   "Call": "撥打",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "打開我們寄到 <strong>{{email}}</strong> 的連結，就能完成帳號建立。",
-  "Today's steps could not be made.": "今天的步驟未能產生。"
+  "Today's steps could not be made.": "今天的步驟未能產生。",
+  "Hard day on {{day}}": "難熬的一天：{{day}}"
 }

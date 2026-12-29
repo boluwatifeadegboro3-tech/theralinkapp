@@ -663,7 +663,6 @@
         "Bien",
         "Très bien"
       ],
-      "needOverall": "Choisis comment tu te sens pour continuer.",
       "eyebrow": "Point du jour",
       "honest": "Soyez honnête avec vous-même. Il n’y a pas de bonne ou de mauvaise réponse."
     },
@@ -772,7 +771,6 @@
       "writeWhatsOnMind": "Écrire ce qui me préoccupe"
     },
     "closing": {
-      "eyebrow": "Je vous entends",
       "defaultSummary": "Merci d'être resté avec cela. J'ai bien noté ce que vous avez partagé, et je garde tout.",
       "feltMostlyAbout": "Cela concernait surtout",
       "notSureWhichArea": "Pas sûr de savoir à quel domaine cela appartient.",
@@ -782,7 +780,7 @@
       "twoQuickOnesLeft": "Encore deux questions rapides, puis je suggérerai ce qui pourrait aider en ce moment.",
       "feelingQuestion": "Dans l'ensemble, comment vous sentez-vous ?",
       "seeWhatMightHelp": "Voir ce qui pourrait aider",
-      "addMoreDetail": "Ajouter des détails (sommeil, stress et autres)"
+      "addMoreDetail": "Ajouter des détails"
     },
     "nextSteps": {
       "themes": {
@@ -900,6 +898,43 @@
     },
     "detail": {
       "kicker": "Plus de détails · {{n}} sur {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Très bien",
+        "Bien",
+        "Ça va",
+        "Pas bien",
+        "Très difficile"
+      ],
+      "stress": [
+        "Pas du tout",
+        "Un peu",
+        "Assez",
+        "Très",
+        "Extrêmement"
+      ],
+      "sleep": [
+        "Très bien",
+        "Bien",
+        "Ça va",
+        "Pas bien",
+        "Très mal"
+      ],
+      "functioning": [
+        "Facile",
+        "Plutôt facile",
+        "Gérable",
+        "Difficile",
+        "Trop lourde"
+      ],
+      "coping": [
+        "Très bien",
+        "Bien",
+        "Ça va",
+        "Pas bien",
+        "À peine"
+      ]
     }
   },
   "progress": {

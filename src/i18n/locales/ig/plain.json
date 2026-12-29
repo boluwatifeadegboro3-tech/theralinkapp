@@ -5532,7 +5532,6 @@
   "Write your message": "Dee ozi gị",
   "For example: \"Hey, I was thinking of you. Fancy a catch-up this week?\"": "Dịka: \"Ndewo, anọ m na-eche banyere gị. Ànyị nwere ike ikwurịta okwu n'izu a?\"",
   "Due {{date}}": "Ụbọchị ngwụcha {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Ụbọchị siri ike na {{day}}, ọnọdụ obi {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "M ga-ege gị ntị naanị. Dee n'okpuru mgbe ị dị njikere.",
   "We'll sort it out together. Type below when you're ready.": "Anyị ga-edozi ya ọnụ. Dee n'okpuru mgbe ị dị njikere.",
   "We'll calm things down first. Type below when you're ready.": "Anyị ga-ebu ụzọ mee ka obi dajụọ. Dee n'okpuru mgbe ị dị njikere.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Biko tinye adreesị ozi-e ziri ezi",
   "Password must be at least 6 characters": "Okwuntughe ga-enwerịrị opekata mpe mkpụrụ edemede 6",
   "Passwords don't match": "Okwuntughe abụọ ahụ adabaghị",
-  "Hard day on {{day}}, feeling {{score}}/10": "Ụbọchị siri ike na {{day}}, mmetụta {{score}}/10",
   "Daily life": "Ndụ kwa ụbọchị",
   "Loss": "Mfu",
   "Work & money": "Ọrụ na ego",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Enyemaka ọzọ, ma ọ bụ gbanwee obodo",
   "Call": "Kpọọ",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Mepee njikọ anyị zigara na <strong>{{email}}</strong> iji mechaa imepe akaụntụ gị.",
-  "Today's steps could not be made.": "Enweghị ike ịkwadebe usoro nke taa."
+  "Today's steps could not be made.": "Enweghị ike ịkwadebe usoro nke taa.",
+  "Hard day on {{day}}": "Ụbọchị siri ike na {{day}}"
 }

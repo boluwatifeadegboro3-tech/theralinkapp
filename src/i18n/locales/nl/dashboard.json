@@ -663,7 +663,6 @@
         "Goed",
         "Heel goed"
       ],
-      "needOverall": "Kies hoe het met je gaat om verder te gaan.",
       "eyebrow": "Dagelijkse check-in",
       "honest": "Wees eerlijk tegen jezelf. Er is geen goed of fout antwoord."
     },
@@ -772,7 +771,6 @@
       "writeWhatsOnMind": "Schrijf wat me bezighoudt"
     },
     "closing": {
-      "eyebrow": "Ik hoor je",
       "defaultSummary": "Bedankt dat je hierbij bent gebleven. Ik heb wat je hebt gedeeld, en ik bewaar het allemaal.",
       "feltMostlyAbout": "Dit ging vooral over",
       "notSureWhichArea": "Niet zeker bij welk gebied dit hoort.",
@@ -782,7 +780,7 @@
       "twoQuickOnesLeft": "Nog twee korte vragen, dan stel ik voor wat nu zou kunnen helpen.",
       "feelingQuestion": "Hoe voel je je over het geheel genomen?",
       "seeWhatMightHelp": "Bekijk wat kan helpen",
-      "addMoreDetail": "Meer details toevoegen (slaap, stress en meer)"
+      "addMoreDetail": "Meer details toevoegen"
     },
     "nextSteps": {
       "themes": {
@@ -900,6 +898,43 @@
     },
     "detail": {
       "kicker": "Meer details · {{n}} van {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Heel goed",
+        "Goed",
+        "Gaat wel",
+        "Niet goed",
+        "Heel zwaar"
+      ],
+      "stress": [
+        "Helemaal niet",
+        "Een beetje",
+        "Enigszins",
+        "Erg",
+        "Extreem"
+      ],
+      "sleep": [
+        "Heel goed",
+        "Goed",
+        "Gaat wel",
+        "Niet goed",
+        "Heel slecht"
+      ],
+      "functioning": [
+        "Makkelijk",
+        "Meestal makkelijk",
+        "Te doen",
+        "Zwaar",
+        "Te veel"
+      ],
+      "coping": [
+        "Heel goed",
+        "Goed",
+        "Gaat wel",
+        "Niet goed",
+        "Nauwelijks"
+      ]
     }
   },
   "progress": {

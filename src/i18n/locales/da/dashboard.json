@@ -996,7 +996,6 @@
         "Godt",
         "Rigtig godt"
       ],
-      "needOverall": "Vælg, hvordan du har det, for at fortsætte.",
       "eyebrow": "Dagligt tjek-ind",
       "honest": "Vær ærlig over for dig selv. Der er intet rigtigt eller forkert svar."
     },
@@ -1105,7 +1104,6 @@
       "writeWhatsOnMind": "Skriv, hvad der fylder mine tanker"
     },
     "closing": {
-      "eyebrow": "Jeg hører dig",
       "defaultSummary": "Tak, fordi du blev ved det. Jeg har modtaget det, du delte, og jeg gemmer det hele.",
       "feltMostlyAbout": "Det føltes mest som om, det handlede om",
       "notSureWhichArea": "Ikke sikker på, hvilket område dette hører til.",
@@ -1115,7 +1113,7 @@
       "twoQuickOnesLeft": "To hurtige spørgsmål tilbage, så foreslår jeg, hvad der kan hjælpe lige nu.",
       "feelingQuestion": "Hvordan har du det alt i alt?",
       "seeWhatMightHelp": "Se, hvad der kan hjælpe",
-      "addMoreDetail": "Tilføj flere detaljer (søvn, stress og mere)"
+      "addMoreDetail": "Tilføj flere detaljer"
     },
     "nextSteps": {
       "themes": {
@@ -1233,6 +1231,43 @@
     },
     "detail": {
       "kicker": "Flere detaljer · {{n}} af {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Rigtig godt",
+        "Godt",
+        "Okay",
+        "Ikke så godt",
+        "Meget svært"
+      ],
+      "stress": [
+        "Slet ikke",
+        "Lidt",
+        "Noget",
+        "Meget",
+        "Ekstremt"
+      ],
+      "sleep": [
+        "Rigtig godt",
+        "Godt",
+        "Okay",
+        "Ikke så godt",
+        "Meget dårligt"
+      ],
+      "functioning": [
+        "Let",
+        "For det meste let",
+        "Til at klare",
+        "Svært",
+        "For meget"
+      ],
+      "coping": [
+        "Rigtig godt",
+        "Godt",
+        "Okay",
+        "Ikke så godt",
+        "Kun lige"
+      ]
     }
   },
   "progress": {

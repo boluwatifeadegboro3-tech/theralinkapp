@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "Senast {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Tuff dag: {{day}}, humör {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Jag bara lyssnar. Skriv nedan när du är redo.",
   "We'll sort it out together. Type below when you're ready.": "Vi reder ut det tillsammans. Skriv nedan när du är redo.",
   "We'll calm things down first. Type below when you're ready.": "Vi börjar med att lugna ner allt. Skriv nedan när du är redo.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Ange en giltig e-postadress",
   "Password must be at least 6 characters": "Lösenordet måste ha minst 6 tecken",
   "Passwords don't match": "Lösenorden stämmer inte överens",
-  "Hard day on {{day}}, feeling {{score}}/10": "Tuff dag: {{day}}, mående {{score}}/10",
   "Daily life": "Vardagen",
   "Loss": "Förlust",
   "Work & money": "Jobb och pengar",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Mer hjälp, eller byt land",
   "Call": "Ring",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Öppna länken vi har skickat till <strong>{{email}}</strong> för att skapa klart ditt konto.",
-  "Today's steps could not be made.": "Dagens steg kunde inte skapas."
+  "Today's steps could not be made.": "Dagens steg kunde inte skapas.",
+  "Hard day on {{day}}": "Tuff dag: {{day}}"
 }

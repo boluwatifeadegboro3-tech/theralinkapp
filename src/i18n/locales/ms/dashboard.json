@@ -996,7 +996,6 @@
         "Lena",
         "Sangat lena"
       ],
-      "needOverall": "Pilih keadaan anda untuk meneruskan.",
       "eyebrow": "Semakan harian",
       "honest": "Berterus teranglah dengan diri sendiri. Tiada jawapan yang betul atau salah."
     },
@@ -1105,7 +1104,6 @@
       "writeWhatsOnMind": "Tulis apa yang ada dalam fikiran saya"
     },
     "closing": {
-      "eyebrow": "Saya mendengar anda",
       "defaultSummary": "Terima kasih kerana kekal bersamanya. Saya telah menerima apa yang anda kongsi, dan saya menyimpan semuanya.",
       "feltMostlyAbout": "Ini terasa kebanyakannya tentang",
       "notSureWhichArea": "Tidak pasti bidang mana perkara ini termasuk.",
@@ -1115,7 +1113,7 @@
       "twoQuickOnesLeft": "Dua soalan ringkas lagi, kemudian saya akan mencadangkan apa yang mungkin membantu sekarang.",
       "feelingQuestion": "Secara keseluruhan, bagaimana perasaan anda?",
       "seeWhatMightHelp": "Lihat apa yang mungkin membantu",
-      "addMoreDetail": "Tambah butiran (tidur, tekanan dan lain-lain)"
+      "addMoreDetail": "Tambah butiran"
     },
     "nextSteps": {
       "themes": {
@@ -1233,6 +1231,43 @@
     },
     "detail": {
       "kicker": "Butiran lanjut · {{n}} daripada {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Sangat baik",
+        "Baik",
+        "Biasa sahaja",
+        "Kurang baik",
+        "Sangat sukar"
+      ],
+      "stress": [
+        "Tidak langsung",
+        "Sedikit",
+        "Agak",
+        "Sangat",
+        "Teramat sangat"
+      ],
+      "sleep": [
+        "Sangat baik",
+        "Baik",
+        "Biasa sahaja",
+        "Kurang baik",
+        "Sangat teruk"
+      ],
+      "functioning": [
+        "Mudah",
+        "Kebanyakannya mudah",
+        "Boleh diurus",
+        "Sukar",
+        "Terlalu berat"
+      ],
+      "coping": [
+        "Sangat baik",
+        "Baik",
+        "Biasa sahaja",
+        "Kurang baik",
+        "Hampir tidak"
+      ]
     }
   },
   "progress": {

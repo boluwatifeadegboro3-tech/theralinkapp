@@ -5532,7 +5532,6 @@
   "What is taking up the most room in your head: one big thing, or lots of small ones piling up?": "तपाईंको दिमागमा सबैभन्दा धेरै ठाउँ केले लिइरहेको छ: एउटा ठूलो कुराले, कि थुप्रिँदै गएका धेरै साना कुराले?",
   "Empty it onto the page, everything, in any order. Then mark the one item that would bring the most relief if it were dealt with.": "सबै कुरा पानामा उतार्नुहोस्, जुनसुकै क्रममा। अनि समाधान भए सबैभन्दा बढी राहत दिने एउटा कुरामा चिनो लगाउनुहोस्।",
   "Due {{date}}": "अन्तिम मिति: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "{{day}} गाह्रो दिन, मुड {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "म सुन्न मात्र बस्छु। तयार भएपछि तल लेख्नुहोस्।",
   "We'll sort it out together. Type below when you're ready.": "हामी मिलेर यसलाई सुल्झाउनेछौं। तयार भएपछि तल लेख्नुहोस्।",
   "We'll calm things down first. Type below when you're ready.": "पहिले अलि शान्त बनौं। तयार भएपछि तल लेख्नुहोस्।",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "कृपया मान्य इमेल ठेगाना राख्नुहोस्",
   "Password must be at least 6 characters": "पासवर्ड कम्तीमा ६ अक्षरको हुनुपर्छ",
   "Passwords don't match": "पासवर्डहरू मिलेनन्",
-  "Hard day on {{day}}, feeling {{score}}/10": "{{day}} गाह्रो दिन, मनको अवस्था {{score}}/10",
   "Daily life": "दैनिक जीवन",
   "Loss": "गुमाउनुको पीडा",
   "Work & money": "काम र पैसा",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "थप सहयोग, वा देश बदल्नुहोस्",
   "Call": "फोन गर्नुहोस्",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> मा पठाएको लिंक खोलेर खाता बनाउने काम पूरा गर्नुहोस्।",
-  "Today's steps could not be made.": "आजका कदमहरू तयार गर्न सकिएन।"
+  "Today's steps could not be made.": "आजका कदमहरू तयार गर्न सकिएन।",
+  "Hard day on {{day}}": "{{day}} गाह्रो दिन"
 }

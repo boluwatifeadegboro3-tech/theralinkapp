@@ -996,7 +996,6 @@
         "Mma",
         "Mma nke ukwuu"
       ],
-      "needOverall": "Họrọ otú ị na-eme iji gaa n'ihu.",
       "eyebrow": "Nnyocha kwa ụbọchị",
       "honest": "Nwee eziokwu n'ebe onwe gị nọ. Ọ nweghị azịza ziri ezi ma ọ bụ nke ezighị ezi."
     },
@@ -1105,7 +1104,6 @@
       "writeWhatsOnMind": "Dee ihe nọ m n'uche"
     },
     "closing": {
-      "eyebrow": "Anụrụ m gị",
       "defaultSummary": "Daalụ maka ịnọnyere ihe ahụ. Enwetara m ihe i kesara, ana m edebe ha niile.",
       "feltMostlyAbout": "Nke a dị ka ọ gbasara",
       "notSureWhichArea": "Amaghị m mpaghara nke a bụ nke ya.",
@@ -1115,7 +1113,7 @@
       "twoQuickOnesLeft": "Abụọ ngwa ngwa fọdụrụ, mgbe ahụ m ga-atụ aro ihe nwere ike inyere aka ugbu a.",
       "feelingQuestion": "N'ozuzu, kedu ka ọ dị gị?",
       "seeWhatMightHelp": "Lee ihe nwere ike inye aka",
-      "addMoreDetail": "Tinyekwuo nkọwa (ụra, nrụgide na ndị ọzọ)"
+      "addMoreDetail": "Tinyekwuo nkọwa"
     },
     "nextSteps": {
       "themes": {
@@ -1233,6 +1231,43 @@
     },
     "detail": {
       "kicker": "Nkọwa ndị ọzọ · {{n}} n'ime {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Ọ dị ezigbo mma",
+        "Ọ dị mma",
+        "Ọ dịtụ mma",
+        "Ọ dịghị mma",
+        "O siri ezigbo ike"
+      ],
+      "stress": [
+        "Ọ dịghị ma ọlị",
+        "Ntakịrị",
+        "Ọ dịtụ",
+        "Nke ukwuu",
+        "Karịrị akarị"
+      ],
+      "sleep": [
+        "Ọ dị ezigbo mma",
+        "Ọ dị mma",
+        "Ọ dịtụ mma",
+        "Ọ dịghị mma",
+        "Ọ jọrọ ezigbo njọ"
+      ],
+      "functioning": [
+        "Ọ dị mfe",
+        "Ọ na-adịkarị mfe",
+        "Enwere m ike ijikwa ya",
+        "O siri ike",
+        "Ọ karịrị m"
+      ],
+      "coping": [
+        "Nke ọma ezigbo",
+        "Nke ọma",
+        "Ọ dịtụ mma",
+        "Ọ bụghị nke ọma",
+        "Site n'ike n'ike"
+      ]
     }
   },
   "progress": {

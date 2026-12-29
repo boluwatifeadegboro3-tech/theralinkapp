@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "Срок: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Тяжёлый день: {{day}}, настроение {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Я просто послушаю. Напишите ниже, когда будете готовы.",
   "We'll sort it out together. Type below when you're ready.": "Разберёмся вместе. Напишите ниже, когда будете готовы.",
   "We'll calm things down first. Type below when you're ready.": "Сначала немного успокоимся. Напишите ниже, когда будете готовы.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Введите действительный адрес электронной почты",
   "Password must be at least 6 characters": "Пароль должен содержать не менее 6 символов",
   "Passwords don't match": "Пароли не совпадают",
-  "Hard day on {{day}}, feeling {{score}}/10": "Тяжёлый день: {{day}}, самочувствие {{score}}/10",
   "Daily life": "Повседневная жизнь",
   "Loss": "Утрата",
   "Work & money": "Работа и деньги",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Другая помощь или смена страны",
   "Call": "Позвонить",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Откройте ссылку, которую мы отправили на <strong>{{email}}</strong>, чтобы завершить создание аккаунта.",
-  "Today's steps could not be made.": "Не удалось подготовить шаги на сегодня."
+  "Today's steps could not be made.": "Не удалось подготовить шаги на сегодня.",
+  "Hard day on {{day}}": "Тяжёлый день: {{day}}"
 }

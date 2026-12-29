@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "期限：{{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "つらかった日：{{day}}、気分 {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "ただ聞いています。準備ができたら、下に入力してください。",
   "We'll sort it out together. Type below when you're ready.": "一緒に整理していきましょう。準備ができたら、下に入力してください。",
   "We'll calm things down first. Type below when you're ready.": "まずは気持ちを落ち着けましょう。準備ができたら、下に入力してください。",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "有効なメールアドレスを入力してください",
   "Password must be at least 6 characters": "パスワードは6文字以上にしてください",
   "Passwords don't match": "パスワードが一致しません",
-  "Hard day on {{day}}, feeling {{score}}/10": "つらかった日：{{day}}、気分 {{score}}/10",
   "Daily life": "日常生活",
   "Loss": "死別と喪失",
   "Work & money": "仕事とお金",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "ほかの支援・国を変更",
   "Call": "電話する",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "次のアドレスに送ったリンクを開いて、アカウントの作成を完了してください。<strong>{{email}}</strong>",
-  "Today's steps could not be made.": "今日のステップを作成できませんでした。"
+  "Today's steps could not be made.": "今日のステップを作成できませんでした。",
+  "Hard day on {{day}}": "つらかった日：{{day}}"
 }

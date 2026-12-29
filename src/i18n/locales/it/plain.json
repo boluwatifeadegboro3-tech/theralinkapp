@@ -5532,7 +5532,6 @@
   "What do you tell yourself when you have to rest or cancel?": "Cosa ti dici quando devi riposare o annullare qualcosa?",
   "Write it, then what you would say to a friend with the same body. Write one thing you will stop apologising for.": "Scrivilo, poi scrivi cosa diresti a una persona amica con lo stesso corpo. Scrivi una cosa per cui smetterai di chiedere scusa.",
   "Due {{date}}": "Scadenza: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Giornata difficile: {{day}}, umore {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Ti ascolto e basta. Scrivi qui sotto quando vuoi.",
   "We'll sort it out together. Type below when you're ready.": "Ne veniamo a capo insieme. Scrivi qui sotto quando vuoi.",
   "We'll calm things down first. Type below when you're ready.": "Prima calmiamo un po' le cose. Scrivi qui sotto quando vuoi.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Inserisci un indirizzo email valido",
   "Password must be at least 6 characters": "La password deve avere almeno 6 caratteri",
   "Passwords don't match": "Le password non coincidono",
-  "Hard day on {{day}}, feeling {{score}}/10": "Giornata difficile: {{day}}, umore {{score}}/10",
   "Daily life": "Vita quotidiana",
   "Loss": "Lutto e perdite",
   "Work & money": "Lavoro e soldi",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Altro aiuto, o cambia paese",
   "Call": "Chiama",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Apri il link che abbiamo inviato a <strong>{{email}}</strong> per completare la creazione del tuo account.",
-  "Today's steps could not be made.": "Non è stato possibile preparare i passi di oggi."
+  "Today's steps could not be made.": "Non è stato possibile preparare i passi di oggi.",
+  "Hard day on {{day}}": "Giornata difficile: {{day}}"
 }

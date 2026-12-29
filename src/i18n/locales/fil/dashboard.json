@@ -996,7 +996,6 @@
         "Maayos",
         "Napakaayos"
       ],
-      "needOverall": "Piliin kung kumusta ka para magpatuloy.",
       "eyebrow": "Pang-araw-araw na check-in",
       "honest": "Maging tapat sa sarili. Walang tama o maling sagot."
     },
@@ -1105,7 +1104,6 @@
       "writeWhatsOnMind": "Isulat ang nasa isip ko"
     },
     "closing": {
-      "eyebrow": "Naririnig kita",
       "defaultSummary": "Salamat sa pananatili rito. Natanggap ko ang ibinahagi mo, at iniingatan ko ang lahat ng ito.",
       "feltMostlyAbout": "Pangunahing tungkol ito sa",
       "notSureWhichArea": "Hindi sigurado kung saang bahagi ito nabibilang.",
@@ -1115,7 +1113,7 @@
       "twoQuickOnesLeft": "Dalawang mabilis na tanong pa, pagkatapos ay magmumungkahi ako ng maaaring makatulong ngayon.",
       "feelingQuestion": "Sa kabuuan, kumusta ang pakiramdam mo?",
       "seeWhatMightHelp": "Tingnan kung ano ang maaaring makatulong",
-      "addMoreDetail": "Magdagdag ng detalye (tulog, stress at iba pa)"
+      "addMoreDetail": "Magdagdag ng detalye"
     },
     "nextSteps": {
       "themes": {
@@ -1233,6 +1231,43 @@
     },
     "detail": {
       "kicker": "Dagdag na detalye · {{n}} sa {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Napakabuti",
+        "Mabuti",
+        "Ayos lang",
+        "Hindi mabuti",
+        "Napakahirap"
+      ],
+      "stress": [
+        "Hindi talaga",
+        "Kaunti",
+        "Medyo",
+        "Labis",
+        "Sobra-sobra"
+      ],
+      "sleep": [
+        "Napakabuti",
+        "Mabuti",
+        "Ayos lang",
+        "Hindi mabuti",
+        "Napakasama"
+      ],
+      "functioning": [
+        "Madali",
+        "Kadalasang madali",
+        "Kaya naman",
+        "Mahirap",
+        "Sobra na"
+      ],
+      "coping": [
+        "Napakahusay",
+        "Mahusay",
+        "Ayos lang",
+        "Hindi gaanong mahusay",
+        "Halos hindi"
+      ]
     }
   },
   "progress": {
