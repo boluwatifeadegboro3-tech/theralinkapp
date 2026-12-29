@@ -996,7 +996,6 @@
         "Bra",
         "Mycket bra"
       ],
-      "needOverall": "Välj hur du mår för att fortsätta.",
       "eyebrow": "Daglig incheckning",
       "honest": "Var ärlig med dig själv. Det finns inget rätt eller fel svar."
     },
@@ -1105,7 +1104,6 @@
       "writeWhatsOnMind": "Skriv vad som är på mitt sinne"
     },
     "closing": {
-      "eyebrow": "Jag hör dig",
       "defaultSummary": "Tack för att du stannade med det. Jag har det du delade, och jag behåller allt av det.",
       "feltMostlyAbout": "Detta kändes mestadels handla om",
       "notSureWhichArea": "Inte säker på vilket område detta hör till.",
@@ -1115,7 +1113,7 @@
       "twoQuickOnesLeft": "Två snabba kvar, sedan föreslår jag vad som kan hjälpa just nu.",
       "feelingQuestion": "Hur mår du på det hela taget?",
       "seeWhatMightHelp": "Se vad som kan hjälpa",
-      "addMoreDetail": "Lägg till fler detaljer (sömn, stress och mer)"
+      "addMoreDetail": "Lägg till fler detaljer"
     },
     "nextSteps": {
       "themes": {
@@ -1233,6 +1231,43 @@
     },
     "detail": {
       "kicker": "Fler detaljer · {{n}} av {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Mycket bra",
+        "Bra",
+        "Helt okej",
+        "Inte bra",
+        "Mycket tungt"
+      ],
+      "stress": [
+        "Inte alls",
+        "Lite",
+        "Ganska",
+        "Mycket",
+        "Extremt"
+      ],
+      "sleep": [
+        "Mycket bra",
+        "Bra",
+        "Helt okej",
+        "Inte bra",
+        "Mycket dåligt"
+      ],
+      "functioning": [
+        "Lätt",
+        "Mestadels lätt",
+        "Hanterbart",
+        "Svårt",
+        "För mycket"
+      ],
+      "coping": [
+        "Mycket bra",
+        "Bra",
+        "Helt okej",
+        "Inte bra",
+        "Nätt och jämnt"
+      ]
     }
   },
   "progress": {

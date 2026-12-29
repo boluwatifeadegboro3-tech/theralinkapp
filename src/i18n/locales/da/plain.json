@@ -5532,7 +5532,6 @@
   "What happened, briefly": "Hvad der skete, kort",
   "One or two sentences is enough.": "En eller to sætninger er nok.",
   "Due {{date}}": "Frist: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Svær dag: {{day}}, humør {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Jeg lytter bare. Skriv nedenfor, når du er klar.",
   "We'll sort it out together. Type below when you're ready.": "Vi finder ud af det sammen. Skriv nedenfor, når du er klar.",
   "We'll calm things down first. Type below when you're ready.": "Vi får først lidt ro på. Skriv nedenfor, når du er klar.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Skriv en gyldig e-mailadresse",
   "Password must be at least 6 characters": "Adgangskoden skal være på mindst 6 tegn",
   "Passwords don't match": "Adgangskoderne er ikke ens",
-  "Hard day on {{day}}, feeling {{score}}/10": "Svær dag: {{day}}, dagsform {{score}}/10",
   "Daily life": "Hverdagen",
   "Loss": "Tab",
   "Work & money": "Arbejde og penge",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Mere hjælp, eller skift land",
   "Call": "Ring",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Åbn linket, vi har sendt til <strong>{{email}}</strong>, for at gøre din konto færdig.",
-  "Today's steps could not be made.": "Dagens trin kunne ikke laves."
+  "Today's steps could not be made.": "Dagens trin kunne ikke laves.",
+  "Hard day on {{day}}": "Svær dag: {{day}}"
 }

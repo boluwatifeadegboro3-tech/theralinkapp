@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "Échéance : {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Journée difficile : {{day}}, humeur {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Je vais simplement t'écouter. Écris ci-dessous quand tu veux.",
   "We'll sort it out together. Type below when you're ready.": "On va démêler ça ensemble. Écris ci-dessous quand tu veux.",
   "We'll calm things down first. Type below when you're ready.": "On va d'abord faire redescendre la pression. Écris ci-dessous quand tu veux.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Saisis une adresse e-mail valide",
   "Password must be at least 6 characters": "Le mot de passe doit contenir au moins 6 caractères",
   "Passwords don't match": "Les mots de passe ne correspondent pas",
-  "Hard day on {{day}}, feeling {{score}}/10": "Journée difficile : {{day}}, ressenti {{score}}/10",
   "Daily life": "Vie quotidienne",
   "Loss": "Deuil et pertes",
   "Work & money": "Travail et argent",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Plus d'aide, ou changer de pays",
   "Call": "Appeler",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ouvre le lien envoyé à <strong>{{email}}</strong> pour terminer la création de ton compte.",
-  "Today's steps could not be made.": "Les étapes du jour n'ont pas pu être préparées."
+  "Today's steps could not be made.": "Les étapes du jour n'ont pas pu être préparées.",
+  "Hard day on {{day}}": "Journée difficile : {{day}}"
 }

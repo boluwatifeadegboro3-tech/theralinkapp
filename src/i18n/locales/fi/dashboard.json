@@ -996,7 +996,6 @@
         "Hyvin",
         "Erittäin hyvin"
       ],
-      "needOverall": "Valitse, miten voit, jatkaaksesi.",
       "eyebrow": "Päivittäinen tilannekatsaus",
       "honest": "Ole rehellinen itsellesi. Oikeaa tai väärää vastausta ei ole."
     },
@@ -1105,7 +1104,6 @@
       "writeWhatsOnMind": "Kirjoita, mitä mielessäni on"
     },
     "closing": {
-      "eyebrow": "Kuulen sinua",
       "defaultSummary": "Kiitos, että pysyit sen äärellä. Sain sen, mitä jaoit, ja pidän siitä kaikesta huolta.",
       "feltMostlyAbout": "Tämä tuntui liittyvän lähinnä aiheeseen",
       "notSureWhichArea": "En ole varma, mihin alueeseen tämä kuuluu.",
@@ -1115,7 +1113,7 @@
       "twoQuickOnesLeft": "Kaksi nopeaa jäljellä, sitten ehdotan, mikä voisi auttaa juuri nyt.",
       "feelingQuestion": "Miltä sinusta tuntuu kaiken kaikkiaan?",
       "seeWhatMightHelp": "Katso, mikä voisi auttaa",
-      "addMoreDetail": "Lisää tarkempia tietoja (uni, stressi ja muuta)"
+      "addMoreDetail": "Lisää tarkempia tietoja"
     },
     "nextSteps": {
       "themes": {
@@ -1233,6 +1231,43 @@
     },
     "detail": {
       "kicker": "Tarkempia tietoja · {{n}}/{{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Erittäin hyvin",
+        "Hyvin",
+        "Ihan ok",
+        "Ei kovin hyvin",
+        "Todella raskasta"
+      ],
+      "stress": [
+        "En lainkaan",
+        "Vähän",
+        "Jonkin verran",
+        "Paljon",
+        "Erittäin paljon"
+      ],
+      "sleep": [
+        "Erittäin hyvin",
+        "Hyvin",
+        "Ihan ok",
+        "Ei kovin hyvin",
+        "Erittäin huonosti"
+      ],
+      "functioning": [
+        "Helpolta",
+        "Enimmäkseen helpolta",
+        "Hallittavalta",
+        "Raskaalta",
+        "Liialliselta"
+      ],
+      "coping": [
+        "Erittäin hyvin",
+        "Hyvin",
+        "Ihan ok",
+        "En kovin hyvin",
+        "Hädin tuskin"
+      ]
     }
   },
   "progress": {

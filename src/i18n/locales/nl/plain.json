@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "Uiterlijk {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Zware dag: {{day}}, stemming {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Ik luister gewoon. Typ hieronder als je er klaar voor bent.",
   "We'll sort it out together. Type below when you're ready.": "We komen er samen uit. Typ hieronder als je er klaar voor bent.",
   "We'll calm things down first. Type below when you're ready.": "We brengen eerst wat rust. Typ hieronder als je er klaar voor bent.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Vul een geldig e-mailadres in",
   "Password must be at least 6 characters": "Het wachtwoord moet minstens 6 tekens lang zijn",
   "Passwords don't match": "De wachtwoorden komen niet overeen",
-  "Hard day on {{day}}, feeling {{score}}/10": "Zware dag: {{day}}, gevoel {{score}}/10",
   "Daily life": "Dagelijks leven",
   "Loss": "Rouw en verlies",
   "Work & money": "Werk en geld",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Meer hulp, of ander land kiezen",
   "Call": "Bellen",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Open de link die we hebben gestuurd naar <strong>{{email}}</strong> om je account af te maken.",
-  "Today's steps could not be made.": "De stappen voor vandaag konden niet worden gemaakt."
+  "Today's steps could not be made.": "De stappen voor vandaag konden niet worden gemaakt.",
+  "Hard day on {{day}}": "Zware dag: {{day}}"
 }

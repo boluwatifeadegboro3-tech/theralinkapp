@@ -35,7 +35,8 @@ import {
 } from './check-in-flow/logic';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { Header } from './check-in-flow/components/shared';
-import { RatingSteps, ScaleButtons, type RatingItem } from '@/components/checkin/RatingSteps';
+import { RatingSteps, WordChoices, type RatingItem } from '@/components/checkin/RatingSteps';
+import { wordChoices, type WordScale } from '@/components/checkin/wordScales';
 import { Conversation, type Turn } from './check-in-flow/components/Conversation';
 import { Step5 } from './check-in-flow/components/Step5';
 import { ShortCheckInOffer } from './check-in-flow/components/ShortCheckInOffer';
@@ -266,13 +267,17 @@ export default function CheckInFlow() {
   const feelingOkay = !distressed && ((aiMoodInt ?? (analysis as any)?.moodInt ?? 5) >= 6);
   const [wantsStepsAnyway, setWantsStepsAnyway] = useState(false);
   const wouldHelp = wouldHelpAnswers.join(', ') || null;
-  const detailItems: RatingItem[] = useMemo(() => [
-    { key: 'stress', question: t('checkInFlow.ratings.stress', 'How stressed or overwhelmed do you feel?'), low: t('checkInFlow.ratings.stressLow', 'Not at all'), high: t('checkInFlow.ratings.stressHigh', 'Extremely') },
-    { key: 'sleep', question: t('checkInFlow.ratings.sleep', 'How was your sleep and rest?'), low: t('checkInFlow.ratings.sleepLow', 'Very poor'), high: t('checkInFlow.ratings.sleepHigh', 'Very restorative') },
-    { key: 'functioning', question: t('checkInFlow.ratings.functioning', 'How manageable does everyday life feel?'), low: t('checkInFlow.ratings.functioningLow', 'Not manageable'), high: t('checkInFlow.ratings.functioningHigh', 'Very manageable') },
-    { key: 'coping', question: t('checkInFlow.ratings.coping', 'How well do you feel you have coped?'), low: t('checkInFlow.ratings.copingLow', 'Very difficult'), high: t('checkInFlow.ratings.copingHigh', 'Very well') },
-    { key: 'energy', question: t('checkInFlow.ratings.energy', 'Your energy right now? (optional)'), options: t('checkInFlow.vitals.energyOptions', { returnObjects: true }) as string[] },
-  ], [t]);
+  const feelingChoices = useMemo(() => wordChoices('feeling', t('checkInFlow.words.feeling', { returnObjects: true }) as string[]), [t]);
+  const detailItems: RatingItem[] = useMemo(() => {
+    const words = (scale: WordScale) => wordChoices(scale, t(`checkInFlow.words.${scale}`, { returnObjects: true }) as string[]);
+    return [
+      { key: 'stress', question: t('checkInFlow.ratings.stress', 'How stressed or overwhelmed do you feel?'), choices: words('stress') },
+      { key: 'sleep', question: t('checkInFlow.ratings.sleep', 'How was your sleep and rest?'), choices: words('sleep') },
+      { key: 'functioning', question: t('checkInFlow.ratings.functioning', 'How manageable does everyday life feel?'), choices: words('functioning') },
+      { key: 'coping', question: t('checkInFlow.ratings.coping', 'How well do you feel you have coped?'), choices: words('coping') },
+      { key: 'energy', question: t('checkInFlow.ratings.energy', 'Your energy right now? (optional)'), choices: wordChoices('energy', t('checkInFlow.vitals.energyOptions', { returnObjects: true }) as string[]) },
+    ];
+  }, [t]);
 
   // --- Conversation -------------------------------------------------------
   // How many answers have been given, read inside async callbacks so a slow
@@ -926,49 +931,40 @@ export default function CheckInFlow() {
               )}
 
               {phase === 'closing' && (
-                <div className="text-center">
-                  <p className="eyebrow" style={{ color: FOREST }}>{t('checkInFlow.closing.eyebrow')}</p>
-                  <p
-                    className="mx-auto mt-4 max-w-[520px] px-2 italic"
-                    style={{ fontFamily: 'var(--font-display)', color: FOREST_DEEP, fontSize: 22, lineHeight: 1.45 }}
-                  >
+                <div>
+                  <p className="text-[17px] leading-normal text-muted-foreground">
                     {aiSummary || t('checkInFlow.closing.defaultSummary')}
                   </p>
-                  <div className="mx-auto my-7 h-px max-w-sm bg-border" />
-                  <h2 className="font-display text-[24px] leading-tight text-foreground">
+                  <h1 className="mb-5 mt-7 font-display text-[30px] leading-[1.2] tracking-tight text-foreground">
                     {t('checkInFlow.closing.feelingQuestion', 'Overall, how are you feeling?')}
-                  </h2>
-                  <div className="mt-5 text-left">
-                    <ScaleButtons
-                      label={t('checkInFlow.closing.feelingQuestion', 'Overall, how are you feeling?')}
-                      value={wellbeing}
-                      onPick={setWellbeing}
-                      low={t('checkInFlow.ratings.emotionalLow', 'Very difficult')}
-                      high={t('checkInFlow.ratings.emotionalHigh', 'Very well')}
-                    />
+                  </h1>
+                  <WordChoices
+                    label={t('checkInFlow.closing.feelingQuestion', 'Overall, how are you feeling?')}
+                    choices={feelingChoices}
+                    value={wellbeing}
+                    onPick={setWellbeing}
+                  />
+                  <div className="mt-9 flex flex-col items-center gap-3 text-center">
+                    <button
+                      type="button"
+                      onClick={() => void finishAndSave()}
+                      disabled={wellbeing === null || saving}
+                      className="flex h-14 w-full max-w-md items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-forest-foreground disabled:opacity-50"
+                    >
+                      {t('checkInFlow.closing.seeWhatMightHelp', 'See what might help')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPhase('scale')}
+                      disabled={wellbeing === null}
+                      className="min-h-11 text-[15px] font-semibold text-forest underline-offset-4 hover:underline disabled:opacity-50"
+                    >
+                      {t('checkInFlow.closing.addMoreDetail', 'Add more detail')}
+                    </button>
+                    {sharesCheckIns && (
+                      <p className="text-[13px] text-muted-foreground">{say(SESSION_LINE)}</p>
+                    )}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => void finishAndSave()}
-                    disabled={wellbeing === null || saving}
-                    className="mt-8 flex h-14 w-full items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-forest-foreground disabled:opacity-50"
-                  >
-                    {t('checkInFlow.closing.seeWhatMightHelp', 'See what might help')}
-                  </button>
-                  {wellbeing === null && (
-                    <p className="mt-3 text-[12.5px]" style={{ color: INK_SOFT }}>{t('checkInFlow.vitals.needOverall', 'Pick how you are doing to carry on.')}</p>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setPhase('scale')}
-                    disabled={wellbeing === null}
-                    className="mt-4 text-[14px] font-semibold text-forest underline-offset-4 hover:underline disabled:opacity-50"
-                  >
-                    {t('checkInFlow.closing.addMoreDetail', 'Add more detail (sleep, stress and more)')}
-                  </button>
-                  {sharesCheckIns && (
-                    <p className="mt-5 text-[13px]" style={{ color: INK_SOFT }}>{say(SESSION_LINE)}</p>
-                  )}
                 </div>
               )}
 
@@ -1123,7 +1119,7 @@ export default function CheckInFlow() {
                   className="mt-6"
                   prompt={t('checkInFlow.bringToSession', 'Want to remember this for your next session?')}
                   source="check_in"
-                  text={say('Hard day on {{day}}, feeling {{score}}/10', { day: new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' }), score: wellbeing })}
+                  text={say('Hard day on {{day}}', { day: new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' }) })}
                 />
               )}
             </motion.div>

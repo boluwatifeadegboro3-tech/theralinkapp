@@ -114,16 +114,16 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     const finish = await screen.findByText("That's everything for now");
     fireEvent.click(finish);
 
-    // --- "I hear you": one feeling rating, then the optional extra detail ---
-    await screen.findByText("I hear you");
-    fireEvent.click(screen.getByRole("button", { name: "Overall, how are you feeling?: 7 out of 10" }));
+    // --- What was heard: one feeling rating, then the optional extra detail ---
+    await screen.findByRole("heading", { name: "Overall, how are you feeling?" });
+    fireEvent.click(screen.getByRole("button", { name: "Good" }));
     fireEvent.click(screen.getByRole("button", { name: /Add more detail/ }));
 
     // --- More detail, one question per screen ---
-    fireEvent.click(await screen.findByRole("button", { name: "How stressed or overwhelmed do you feel?: 5 out of 10" }));
-    fireEvent.click(await screen.findByRole("button", { name: "How was your sleep and rest?: 7 out of 10" }, { timeout: 3000 }));
-    fireEvent.click(await screen.findByRole("button", { name: "How manageable does everyday life feel?: 6 out of 10" }, { timeout: 3000 }));
-    fireEvent.click(await screen.findByRole("button", { name: "How well do you feel you have coped?: 6 out of 10" }, { timeout: 3000 }));
+    fireEvent.click(await screen.findByRole("button", { name: "Somewhat" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Good" }, { timeout: 3000 }));
+    fireEvent.click(await screen.findByRole("button", { name: "Manageable" }, { timeout: 3000 }));
+    fireEvent.click(await screen.findByRole("button", { name: "Well" }, { timeout: 3000 }));
     fireEvent.click(await screen.findByRole("button", { name: "High" }, { timeout: 3000 }));
     fireEvent.click(screen.getByRole("button", { name: "See what might help" }));
 
@@ -141,6 +141,10 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     expect(payload.mood_int).toBeLessThanOrEqual(10);
     expect(payload.stress_int).toBeGreaterThanOrEqual(1);
     expect(payload.stress_int).toBeLessThanOrEqual(10);
+    // Words on screen, exact ratings underneath.
+    expect(insertedPayloads.check_ins[0]).toMatchObject({
+      wellbeing_inputs: { emotional: 8, stress: 5, sleep: 8, functioning: 5, coping: 8 }, energy_level_int: 4,
+    });
     // The conversation itself is stored so History can read it back.
     expect(payload.additional_notes.turns.length).toBeGreaterThanOrEqual(2);
   });
@@ -188,10 +192,10 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
       fireEvent.change(box2, { target: { value: "I rang my sister." } });
       fireEvent.click(screen.getByRole("button", { name: "Continue" }));
       fireEvent.click(await screen.findByText("That's everything for now"));
-      await screen.findByText("I hear you");
+      await screen.findByRole("heading", { name: "Overall, how are you feeling?" });
       // Not sharing check-ins, so the app must not say the therapist sees it.
       expect(screen.queryByText(/Your therapist can see this check-in/)).toBeNull();
-      fireEvent.click(screen.getByRole("button", { name: "Overall, how are you feeling?: 7 out of 10" }));
+      fireEvent.click(screen.getByRole("button", { name: "Good" }));
       fireEvent.click(screen.getByRole("button", { name: "See what might help" }));
       await waitFor(() => expect(screen.getByText('What I heard')).toBeInTheDocument(), { timeout: 5000 });
       expect(insertedPayloads.check_ins ?? []).toHaveLength(inserts);

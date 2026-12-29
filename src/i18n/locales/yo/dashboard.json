@@ -996,7 +996,6 @@
         "Dáradára",
         "Dáradára Gidigidi"
       ],
-      "needOverall": "Yan bí o ṣe rí láti tẹ̀síwájú.",
       "eyebrow": "Ìyẹ̀wò-Ìpò Ojoojúmọ́",
       "honest": "Jẹ́ olóòótọ́ pẹ̀lú ara rẹ. Kò sí ìdáhùn tí ó tọ́ tàbí tí kò tọ́."
     },
@@ -1105,7 +1104,6 @@
       "writeWhatsOnMind": "Kọ Ohun Tí Ó Wà Lọ́kàn Mi"
     },
     "closing": {
-      "eyebrow": "Mo Gbọ́ Ọ",
       "defaultSummary": "A dúpẹ́ fún dúró pẹ̀lú ìyẹn. Mo ní ohun tí o pín, mo sì ń tọ́jú gbogbo rẹ̀.",
       "feltMostlyAbout": "Èyí dà bí ó jẹ́ nípa",
       "notSureWhichArea": "Kò dájú irú agbègbè tí èyí jẹ́ ti rẹ̀.",
@@ -1115,7 +1113,7 @@
       "twoQuickOnesLeft": "Méjì kíá kù, lẹ́yìn náà màá dámọ̀ràn ohun tí ó lè ràn lọ́wọ́ ní báyìí.",
       "feelingQuestion": "Lápapọ̀, báwo ni o ṣe nímọ̀lára?",
       "seeWhatMightHelp": "Wo ohun tó lè ràn ọ́ lọ́wọ́",
-      "addMoreDetail": "Fi àlàyé síi kún un (oorun, másùnmáwo àti síi)"
+      "addMoreDetail": "Fi àlàyé síi kún un"
     },
     "nextSteps": {
       "themes": {
@@ -1233,6 +1231,43 @@
     },
     "detail": {
       "kicker": "Àlàyé síi · {{n}} nínú {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Ó dára gan-an",
+        "Ó dára",
+        "Kò burú",
+        "Kò dára",
+        "Ó le gan-an"
+      ],
+      "stress": [
+        "Rárá o",
+        "Díẹ̀",
+        "Ní ìwọ̀nba",
+        "Púpọ̀",
+        "Ó pọ̀ jù"
+      ],
+      "sleep": [
+        "Ó dára gan-an",
+        "Ó dára",
+        "Kò burú",
+        "Kò dára",
+        "Ó burú gan-an"
+      ],
+      "functioning": [
+        "Ó rọrùn",
+        "Ó sábà máa ń rọrùn",
+        "Ó ṣeé bójú tó",
+        "Ó le",
+        "Ó ju agbára mi lọ"
+      ],
+      "coping": [
+        "Dáadáa gan-an",
+        "Dáadáa",
+        "Kò burú",
+        "Kò dára",
+        "Pẹ̀lú ìṣòro"
+      ]
     }
   },
   "progress": {

@@ -663,7 +663,6 @@
         "Dobrze",
         "Bardzo dobrze"
       ],
-      "needOverall": "Wybierz, jak się czujesz, aby kontynuować.",
       "eyebrow": "Codzienne sprawdzenie",
       "honest": "Bądź wobec siebie szczery. Nie ma dobrych ani złych odpowiedzi."
     },
@@ -772,7 +771,6 @@
       "writeWhatsOnMind": "Napisz, co mam na myśli"
     },
     "closing": {
-      "eyebrow": "Słyszę Cię",
       "defaultSummary": "Dziękuję, że przy tym wytrwałeś/aś. Mam to, czym się podzieliłeś/aś, i zachowuję to wszystko.",
       "feltMostlyAbout": "To dotyczyło głównie",
       "notSureWhichArea": "Nie jestem pewien/pewna, do jakiego obszaru to należy.",
@@ -782,7 +780,7 @@
       "twoQuickOnesLeft": "Zostały jeszcze dwa szybkie pytania, a potem zaproponuję, co może teraz pomóc.",
       "feelingQuestion": "Ogólnie, jak się czujesz?",
       "seeWhatMightHelp": "Zobacz, co może pomóc",
-      "addMoreDetail": "Dodaj więcej szczegółów (sen, stres i inne)"
+      "addMoreDetail": "Dodaj więcej szczegółów"
     },
     "nextSteps": {
       "themes": {
@@ -900,6 +898,43 @@
     },
     "detail": {
       "kicker": "Więcej szczegółów · {{n}} z {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Bardzo dobrze",
+        "Dobrze",
+        "Tak sobie",
+        "Niedobrze",
+        "Bardzo ciężko"
+      ],
+      "stress": [
+        "Wcale",
+        "Trochę",
+        "Umiarkowanie",
+        "Bardzo",
+        "Skrajnie"
+      ],
+      "sleep": [
+        "Bardzo dobrze",
+        "Dobrze",
+        "Tak sobie",
+        "Niedobrze",
+        "Bardzo źle"
+      ],
+      "functioning": [
+        "Łatwe",
+        "Raczej łatwe",
+        "Do ogarnięcia",
+        "Trudne",
+        "Ponad siły"
+      ],
+      "coping": [
+        "Bardzo dobrze",
+        "Dobrze",
+        "Tak sobie",
+        "Niedobrze",
+        "Ledwo"
+      ]
     }
   },
   "progress": {

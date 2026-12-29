@@ -5532,7 +5532,6 @@
   "Your mind jumps to the worst possible outcome.": "Το μυαλό σας πηδάει στη χειρότερη δυνατή έκβαση.",
   "Fact or Feeling Check": "Έλεγχος: γεγονός ή συναίσθημα",
   "Due {{date}}": "Προθεσμία: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Δύσκολη μέρα: {{day}}, διάθεση {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Απλώς θα ακούσω. Γράψτε παρακάτω όποτε θέλετε.",
   "We'll sort it out together. Type below when you're ready.": "Θα βρούμε άκρη μαζί. Γράψτε παρακάτω όποτε θέλετε.",
   "We'll calm things down first. Type below when you're ready.": "Πρώτα θα ηρεμήσουμε λίγο. Γράψτε παρακάτω όποτε θέλετε.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Εισαγάγετε μια έγκυρη διεύθυνση email",
   "Password must be at least 6 characters": "Ο κωδικός πρέπει να έχει τουλάχιστον 6 χαρακτήρες",
   "Passwords don't match": "Οι κωδικοί δεν ταιριάζουν",
-  "Hard day on {{day}}, feeling {{score}}/10": "Δύσκολη μέρα: {{day}}, γενική αίσθηση {{score}}/10",
   "Daily life": "Καθημερινή ζωή",
   "Loss": "Απώλεια",
   "Work & money": "Δουλειά και χρήματα",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Περισσότερη βοήθεια ή αλλαγή χώρας",
   "Call": "Κλήση",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ανοίξτε τον σύνδεσμο που στείλαμε στο <strong>{{email}}</strong> για να ολοκληρώσετε τη δημιουργία του λογαριασμού σας.",
-  "Today's steps could not be made.": "Τα σημερινά βήματα δεν μπόρεσαν να δημιουργηθούν."
+  "Today's steps could not be made.": "Τα σημερινά βήματα δεν μπόρεσαν να δημιουργηθούν.",
+  "Hard day on {{day}}": "Δύσκολη μέρα: {{day}}"
 }

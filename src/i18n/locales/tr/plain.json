@@ -5532,7 +5532,6 @@
   "Read: rebuilding yourself after a breakup": "Oku: ayrılıktan sonra kendini yeniden kurmak",
   "Small, steady ways to feel more like yourself again, at your own pace.": "Yeniden kendin gibi hissetmenin küçük, istikrarlı yolları; kendi hızında.",
   "Due {{date}}": "Son tarih: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Zor bir gün: {{day}}, ruh hali {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Sadece dinleyeceğim. Hazır olduğunda aşağıya yaz.",
   "We'll sort it out together. Type below when you're ready.": "Bunu birlikte çözeceğiz. Hazır olduğunda aşağıya yaz.",
   "We'll calm things down first. Type below when you're ready.": "Önce biraz sakinleşelim. Hazır olduğunda aşağıya yaz.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Lütfen geçerli bir e-posta adresi gir",
   "Password must be at least 6 characters": "Şifre en az 6 karakter olmalı",
   "Passwords don't match": "Şifreler eşleşmiyor",
-  "Hard day on {{day}}, feeling {{score}}/10": "Zor bir gün: {{day}}, genel his {{score}}/10",
   "Daily life": "Günlük yaşam",
   "Loss": "Kayıp",
   "Work & money": "İş ve para",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Daha fazla yardım veya ülke değiştir",
   "Call": "Ara",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Hesabını oluşturmayı tamamlamak için şu adrese gönderdiğimiz bağlantıyı aç: <strong>{{email}}</strong>",
-  "Today's steps could not be made.": "Bugünün adımları hazırlanamadı."
+  "Today's steps could not be made.": "Bugünün adımları hazırlanamadı.",
+  "Hard day on {{day}}": "Zor bir gün: {{day}}"
 }

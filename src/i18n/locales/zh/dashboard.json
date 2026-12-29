@@ -664,7 +664,6 @@
         "好",
         "很好"
       ],
-      "needOverall": "选择你现在的状态以继续。",
       "eyebrow": "每日签到",
       "honest": "对自己诚实一点。没有对错之分。"
     },
@@ -773,7 +772,6 @@
       "writeWhatsOnMind": "写下我心里想的事情"
     },
     "closing": {
-      "eyebrow": "我听到了",
       "defaultSummary": "谢谢你一直坚持说下去。我已经记下了你分享的一切，并会一直保存它们。",
       "feltMostlyAbout": "这主要关于",
       "notSureWhichArea": "不确定这属于哪个领域。",
@@ -783,7 +781,7 @@
       "twoQuickOnesLeft": "还剩两个简短的问题，之后我会为你建议现在可能有帮助的方法。",
       "feelingQuestion": "总体来说，你感觉如何？",
       "seeWhatMightHelp": "看看什么可能有帮助",
-      "addMoreDetail": "添加更多详情（睡眠、压力等）"
+      "addMoreDetail": "添加更多详情"
     },
     "nextSteps": {
       "themes": {
@@ -901,6 +899,43 @@
     },
     "detail": {
       "kicker": "更多详情 · 第 {{n}}/{{total}} 项"
+    },
+    "words": {
+      "feeling": [
+        "很好",
+        "不错",
+        "一般",
+        "不太好",
+        "非常难受"
+      ],
+      "stress": [
+        "完全没有",
+        "有一点",
+        "有些",
+        "很大",
+        "极大"
+      ],
+      "sleep": [
+        "很好",
+        "不错",
+        "一般",
+        "不太好",
+        "很差"
+      ],
+      "functioning": [
+        "轻松",
+        "大多轻松",
+        "应付得来",
+        "吃力",
+        "承受不了"
+      ],
+      "coping": [
+        "很好",
+        "不错",
+        "一般",
+        "不太好",
+        "勉强撑住"
+      ]
     }
   },
   "progress": {

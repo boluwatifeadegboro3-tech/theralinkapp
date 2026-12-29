@@ -663,7 +663,6 @@
         "Tốt",
         "Rất tốt"
       ],
-      "needOverall": "Chọn tình trạng của bạn để tiếp tục.",
       "eyebrow": "Check-in hằng ngày",
       "honest": "Hãy thành thật với bản thân. Không có câu trả lời đúng hay sai."
     },
@@ -772,7 +771,6 @@
       "writeWhatsOnMind": "Viết điều đang trong tâm trí tôi"
     },
     "closing": {
-      "eyebrow": "Tôi nghe bạn rồi",
       "defaultSummary": "Cảm ơn bạn đã ở lại với điều đó. Tôi đã nắm được những gì bạn chia sẻ, và tôi sẽ giữ toàn bộ điều đó.",
       "feltMostlyAbout": "Điều này chủ yếu là về",
       "notSureWhichArea": "Không chắc điều này thuộc lĩnh vực nào.",
@@ -782,7 +780,7 @@
       "twoQuickOnesLeft": "Còn hai câu nhanh nữa, sau đó tôi sẽ gợi ý điều có thể giúp ích ngay bây giờ.",
       "feelingQuestion": "Nhìn chung, bạn đang cảm thấy thế nào?",
       "seeWhatMightHelp": "Xem điều gì có thể giúp",
-      "addMoreDetail": "Thêm chi tiết (giấc ngủ, căng thẳng và hơn nữa)"
+      "addMoreDetail": "Thêm chi tiết"
     },
     "nextSteps": {
       "themes": {
@@ -900,6 +898,43 @@
     },
     "detail": {
       "kicker": "Thêm chi tiết · {{n}}/{{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Rất tốt",
+        "Tốt",
+        "Bình thường",
+        "Không tốt",
+        "Rất khó khăn"
+      ],
+      "stress": [
+        "Không hề",
+        "Một chút",
+        "Phần nào",
+        "Rất nhiều",
+        "Cực kỳ"
+      ],
+      "sleep": [
+        "Rất tốt",
+        "Tốt",
+        "Bình thường",
+        "Không tốt",
+        "Rất tệ"
+      ],
+      "functioning": [
+        "Dễ dàng",
+        "Phần lớn dễ dàng",
+        "Xoay xở được",
+        "Khó khăn",
+        "Quá sức"
+      ],
+      "coping": [
+        "Rất tốt",
+        "Tốt",
+        "Bình thường",
+        "Không tốt",
+        "Chật vật lắm mới qua"
+      ]
     }
   },
   "progress": {

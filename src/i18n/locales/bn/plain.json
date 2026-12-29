@@ -5532,7 +5532,6 @@
   "What is taking up the most room in your head: one big thing, or lots of small ones piling up?": "আপনার মাথায় সবচেয়ে বেশি জায়গা নিচ্ছে কী: একটি বড় বিষয়, নাকি জমে ওঠা অনেক ছোট বিষয়?",
   "Empty it onto the page, everything, in any order. Then mark the one item that would bring the most relief if it were dealt with.": "সবকিছু পাতায় নামিয়ে দিন, যেকোনো ক্রমে। তারপর যে একটি বিষয় মিটলে সবচেয়ে বেশি স্বস্তি হতো, তা চিহ্নিত করুন।",
   "Due {{date}}": "শেষ তারিখ: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "{{day}} কঠিন দিন, মেজাজ {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "আমি শুধু শুনব। যখন তৈরি থাকবেন, নিচে লিখুন।",
   "We'll sort it out together. Type below when you're ready.": "আমরা একসাথে এর একটা পথ বের করব। যখন তৈরি থাকবেন, নিচে লিখুন।",
   "We'll calm things down first. Type below when you're ready.": "আগে একটু শান্ত হওয়া যাক। যখন তৈরি থাকবেন, নিচে লিখুন।",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "অনুগ্রহ করে সঠিক ইমেল ঠিকানা দিন",
   "Password must be at least 6 characters": "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে",
   "Passwords don't match": "পাসওয়ার্ড দুটি মিলছে না",
-  "Hard day on {{day}}, feeling {{score}}/10": "{{day}} কঠিন দিন, মনের অবস্থা {{score}}/10",
   "Daily life": "দৈনন্দিন জীবন",
   "Loss": "হারানোর কষ্ট",
   "Work & money": "কাজ ও টাকাপয়সা",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "আরও সহায়তা, বা দেশ বদলান",
   "Call": "কল করুন",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> ঠিকানায় পাঠানো লিংকটি খুলে অ্যাকাউন্ট তৈরি শেষ করুন।",
-  "Today's steps could not be made.": "আজকের ধাপগুলো তৈরি করা যায়নি।"
+  "Today's steps could not be made.": "আজকের ধাপগুলো তৈরি করা যায়নি।",
+  "Hard day on {{day}}": "{{day}} কঠিন দিন"
 }

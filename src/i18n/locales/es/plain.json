@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "Para el {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Día difícil: {{day}}, ánimo {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Solo voy a escucharte. Escribe abajo cuando quieras.",
   "We'll sort it out together. Type below when you're ready.": "Vamos a resolverlo paso a paso, contigo. Escribe abajo cuando quieras.",
   "We'll calm things down first. Type below when you're ready.": "Primero vamos a calmar las cosas. Escribe abajo cuando quieras.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Introduce un correo electrónico válido",
   "Password must be at least 6 characters": "La contraseña debe tener al menos 6 caracteres",
   "Passwords don't match": "Las contraseñas no coinciden",
-  "Hard day on {{day}}, feeling {{score}}/10": "Día difícil: {{day}}, ánimo {{score}}/10",
   "Daily life": "Vida diaria",
   "Loss": "Duelo y pérdidas",
   "Work & money": "Trabajo y dinero",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Más ayuda o cambiar de país",
   "Call": "Llamar",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Abre el enlace que enviamos a <strong>{{email}}</strong> para terminar de crear tu cuenta.",
-  "Today's steps could not be made.": "No se pudieron preparar los pasos de hoy."
+  "Today's steps could not be made.": "No se pudieron preparar los pasos de hoy.",
+  "Hard day on {{day}}": "Día difícil: {{day}}"
 }

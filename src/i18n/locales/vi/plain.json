@@ -5532,7 +5532,6 @@
   "Building psychological flexibility through acceptance, defusion and values-led action, rather than trying to eliminate difficult thoughts.": "Xây dựng sự linh hoạt tâm lý thông qua chấp nhận, tách khỏi suy nghĩ và hành động theo giá trị, thay vì cố loại bỏ những suy nghĩ khó chịu.",
   "Dialectical Behaviour Therapy (DBT)": "Liệu pháp Hành vi Biện chứng (DBT)",
   "Due {{date}}": "Hạn: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "{{day}} là một ngày khó khăn, tâm trạng {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Mình sẽ chỉ lắng nghe. Hãy nhập bên dưới khi bạn sẵn sàng.",
   "We'll sort it out together. Type below when you're ready.": "Chúng ta sẽ cùng nhau tháo gỡ. Hãy nhập bên dưới khi bạn sẵn sàng.",
   "We'll calm things down first. Type below when you're ready.": "Trước hết, chúng ta sẽ làm mọi thứ dịu lại. Hãy nhập bên dưới khi bạn sẵn sàng.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Vui lòng nhập địa chỉ email hợp lệ",
   "Password must be at least 6 characters": "Mật khẩu phải có ít nhất 6 ký tự",
   "Passwords don't match": "Mật khẩu không khớp",
-  "Hard day on {{day}}, feeling {{score}}/10": "{{day}} là một ngày khó khăn, cảm thấy {{score}}/10",
   "Daily life": "Đời sống hằng ngày",
   "Loss": "Mất mát",
   "Work & money": "Công việc và tiền bạc",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Thêm trợ giúp, hoặc đổi quốc gia",
   "Call": "Gọi",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Mở liên kết chúng tôi đã gửi đến <strong>{{email}}</strong> để hoàn tất việc tạo tài khoản.",
-  "Today's steps could not be made.": "Không thể tạo các bước cho hôm nay."
+  "Today's steps could not be made.": "Không thể tạo các bước cho hôm nay.",
+  "Hard day on {{day}}": "{{day}} là một ngày khó khăn"
 }

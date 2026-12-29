@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "Ọjọ́ ìparí: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Ọjọ́ líle ní {{day}}, ipò ọkàn {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Màá kàn máa gbọ́ ọ. Kọ ọ̀rọ̀ sísàlẹ̀ nígbà tí o bá ṣetán.",
   "We'll sort it out together. Type below when you're ready.": "A ó jọ yanjú rẹ̀. Kọ ọ̀rọ̀ sísàlẹ̀ nígbà tí o bá ṣetán.",
   "We'll calm things down first. Type below when you're ready.": "A ó kọ́kọ́ fara balẹ̀ ná. Kọ ọ̀rọ̀ sísàlẹ̀ nígbà tí o bá ṣetán.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Jọ̀wọ́ tẹ àdírẹ́sì ímeèlì tó tọ́",
   "Password must be at least 6 characters": "Ọ̀rọ̀ aṣínà gbọ́dọ̀ ní ó kéré tán àmì 6",
   "Passwords don't match": "Àwọn ọ̀rọ̀ aṣínà kò bára mu",
-  "Hard day on {{day}}, feeling {{score}}/10": "Ọjọ́ líle ní {{day}}, ìmọ̀lára {{score}}/10",
   "Daily life": "Ìgbé ayé ojoojúmọ́",
   "Loss": "Ìpàdánù",
   "Work & money": "Iṣẹ́ àti owó",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Ìrànlọ́wọ́ síi, tàbí yí orílẹ̀-èdè padà",
   "Call": "Pè",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ṣí ìlínkì tí a fi ránṣẹ́ sí <strong>{{email}}</strong> láti parí ṣíṣí àkáǹtì rẹ.",
-  "Today's steps could not be made.": "A kò lè ṣètò àwọn ìgbésẹ̀ òní."
+  "Today's steps could not be made.": "A kò lè ṣètò àwọn ìgbésẹ̀ òní.",
+  "Hard day on {{day}}": "Ọjọ́ líle ní {{day}}"
 }

@@ -663,7 +663,6 @@
         "İyi",
         "Çok iyi"
       ],
-      "needOverall": "Devam etmek için nasıl olduğunu seç.",
       "eyebrow": "Günlük kontrol",
       "honest": "Kendine karşı dürüst ol. Doğru ya da yanlış cevap yok."
     },
@@ -772,7 +771,6 @@
       "writeWhatsOnMind": "Aklımdakini yaz"
     },
     "closing": {
-      "eyebrow": "Seni duyuyorum",
       "defaultSummary": "Bununla kaldığın için teşekkürler. Paylaştıklarını aldım ve hepsini saklıyorum.",
       "feltMostlyAbout": "Bu daha çok şununla ilgili hissettirdi",
       "notSureWhichArea": "Bunun hangi alana ait olduğundan emin değilim.",
@@ -782,7 +780,7 @@
       "twoQuickOnesLeft": "İki hızlı soru daha kaldı, sonra şu anda neyin yardımcı olabileceğini önereceğim.",
       "feelingQuestion": "Genel olarak nasıl hissediyorsun?",
       "seeWhatMightHelp": "Neyin iyi gelebileceğine bak",
-      "addMoreDetail": "Daha fazla ayrıntı ekle (uyku, stres ve diğerleri)"
+      "addMoreDetail": "Daha fazla ayrıntı ekle"
     },
     "nextSteps": {
       "themes": {
@@ -900,6 +898,43 @@
     },
     "detail": {
       "kicker": "Daha fazla ayrıntı · {{n}}/{{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Çok iyi",
+        "İyi",
+        "Şöyle böyle",
+        "İyi değil",
+        "Çok zor"
+      ],
+      "stress": [
+        "Hiç",
+        "Biraz",
+        "Bir ölçüde",
+        "Çok",
+        "Aşırı"
+      ],
+      "sleep": [
+        "Çok iyi",
+        "İyi",
+        "Şöyle böyle",
+        "İyi değil",
+        "Çok kötü"
+      ],
+      "functioning": [
+        "Kolay",
+        "Çoğunlukla kolay",
+        "İdare edilebilir",
+        "Zor",
+        "Çok ağır"
+      ],
+      "coping": [
+        "Çok iyi",
+        "İyi",
+        "Şöyle böyle",
+        "İyi değil",
+        "Zar zor"
+      ]
     }
   },
   "progress": {

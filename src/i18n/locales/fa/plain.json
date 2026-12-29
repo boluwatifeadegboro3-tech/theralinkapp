@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "مهلت: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "روز سخت در {{day}}، خلق‌وخو {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "فقط گوش می‌دهم. هر وقت آماده بودید، پایین بنویسید.",
   "We'll sort it out together. Type below when you're ready.": "با هم درستش می‌کنیم. هر وقت آماده بودید، پایین بنویسید.",
   "We'll calm things down first. Type below when you're ready.": "اول کمی آرام می‌شویم. هر وقت آماده بودید، پایین بنویسید.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "لطفاً یک نشانی ایمیل معتبر وارد کنید",
   "Password must be at least 6 characters": "گذرواژه باید دست‌کم ۶ نویسه داشته باشد",
   "Passwords don't match": "گذرواژه‌ها یکسان نیستند",
-  "Hard day on {{day}}, feeling {{score}}/10": "روز سخت در {{day}}، حال {{score}}/10",
   "Daily life": "زندگی روزمره",
   "Loss": "فقدان",
   "Work & money": "کار و پول",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "کمک بیشتر، یا تغییر کشور",
   "Call": "تماس",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "پیوندی را که به <strong>{{email}}</strong> فرستادیم باز کنید تا ساخت حسابتان کامل شود.",
-  "Today's steps could not be made.": "گام‌های امروز آماده نشد."
+  "Today's steps could not be made.": "گام‌های امروز آماده نشد.",
+  "Hard day on {{day}}": "روز سخت در {{day}}"
 }

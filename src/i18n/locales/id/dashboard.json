@@ -942,7 +942,6 @@
         "Baik",
         "Sangat baik"
       ],
-      "needOverall": "Pilih bagaimana keadaanmu untuk melanjutkan.",
       "eyebrow": "Check-in harian",
       "honest": "Jujurlah pada dirimu. Tidak ada jawaban benar atau salah."
     },
@@ -1051,7 +1050,6 @@
       "writeWhatsOnMind": "Tulis apa yang ada di pikiran saya"
     },
     "closing": {
-      "eyebrow": "Saya mendengar Anda",
       "defaultSummary": "Terima kasih telah bertahan dengan itu. Saya sudah mendapatkan apa yang Anda bagikan, dan saya menyimpan semuanya.",
       "feltMostlyAbout": "Ini terasa paling berkaitan dengan",
       "notSureWhichArea": "Belum yakin area mana ini termasuk.",
@@ -1061,7 +1059,7 @@
       "twoQuickOnesLeft": "Dua pertanyaan cepat lagi, lalu saya akan menyarankan apa yang mungkin membantu sekarang.",
       "feelingQuestion": "Secara keseluruhan, bagaimana perasaan Anda?",
       "seeWhatMightHelp": "Lihat apa yang mungkin membantu",
-      "addMoreDetail": "Tambahkan detail (tidur, stres, dan lainnya)"
+      "addMoreDetail": "Tambahkan detail"
     },
     "nextSteps": {
       "themes": {
@@ -1179,6 +1177,43 @@
     },
     "detail": {
       "kicker": "Detail tambahan · {{n}} dari {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Sangat baik",
+        "Baik",
+        "Lumayan",
+        "Kurang baik",
+        "Sangat berat"
+      ],
+      "stress": [
+        "Tidak sama sekali",
+        "Sedikit",
+        "Cukup",
+        "Sangat",
+        "Luar biasa"
+      ],
+      "sleep": [
+        "Sangat baik",
+        "Baik",
+        "Lumayan",
+        "Kurang baik",
+        "Sangat buruk"
+      ],
+      "functioning": [
+        "Mudah",
+        "Sebagian besar mudah",
+        "Bisa dijalani",
+        "Berat",
+        "Terlalu berat"
+      ],
+      "coping": [
+        "Sangat baik",
+        "Baik",
+        "Lumayan",
+        "Kurang baik",
+        "Nyaris tidak"
+      ]
     }
   },
   "progress": {

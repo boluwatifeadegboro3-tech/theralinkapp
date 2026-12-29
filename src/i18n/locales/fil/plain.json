@@ -5532,7 +5532,6 @@
   "e.g. Write report introduction, Study chapter 3…": "hal. Isulat ang panimula ng report, Pag-aralan ang kabanata 3…",
   "Start focus block": "Simulan ang focus block",
   "Due {{date}}": "Hanggang {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Mahirap na araw noong {{day}}, mood {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Makikinig lang ako. Mag-type sa ibaba kapag handa ka na.",
   "We'll sort it out together. Type below when you're ready.": "Aayusin natin ito nang magkasama. Mag-type sa ibaba kapag handa ka na.",
   "We'll calm things down first. Type below when you're ready.": "Pakalmahin muna natin ang lahat. Mag-type sa ibaba kapag handa ka na.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Maglagay ng wastong email address",
   "Password must be at least 6 characters": "Dapat may hindi bababa sa 6 na character ang password",
   "Passwords don't match": "Hindi magkatugma ang mga password",
-  "Hard day on {{day}}, feeling {{score}}/10": "Mahirap na araw noong {{day}}, pakiramdam {{score}}/10",
   "Daily life": "Pang-araw-araw na buhay",
   "Loss": "Pagkawala",
   "Work & money": "Trabaho at pera",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Higit pang tulong, o palitan ang bansa",
   "Call": "Tumawag",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Buksan ang link na ipinadala namin sa <strong>{{email}}</strong> para matapos ang paggawa ng iyong account.",
-  "Today's steps could not be made.": "Hindi nagawa ang mga hakbang para sa araw na ito."
+  "Today's steps could not be made.": "Hindi nagawa ang mga hakbang para sa araw na ito.",
+  "Hard day on {{day}}": "Mahirap na araw noong {{day}}"
 }

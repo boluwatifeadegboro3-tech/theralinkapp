@@ -5532,7 +5532,6 @@
   "What happened, briefly": "Kilichotokea, kwa ufupi",
   "One or two sentences is enough.": "Sentensi moja au mbili zinatosha.",
   "Due {{date}}": "Mwisho {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Siku ngumu {{day}}, hali ya moyo {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Nitasikiliza tu. Andika hapa chini ukiwa tayari.",
   "We'll sort it out together. Type below when you're ready.": "Tutalitatua pamoja. Andika hapa chini ukiwa tayari.",
   "We'll calm things down first. Type below when you're ready.": "Tutatuliza mambo kwanza. Andika hapa chini ukiwa tayari.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Tafadhali weka barua pepe sahihi",
   "Password must be at least 6 characters": "Nenosiri lazima liwe na angalau herufi 6",
   "Passwords don't match": "Manenosiri hayalingani",
-  "Hard day on {{day}}, feeling {{score}}/10": "Siku ngumu {{day}}, hisia {{score}}/10",
   "Daily life": "Maisha ya kila siku",
   "Loss": "Kupoteza",
   "Work & money": "Kazi na pesa",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Msaada zaidi, au badilisha nchi",
   "Call": "Piga simu",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Fungua kiungo tulichotuma kwa <strong>{{email}}</strong> ili umalize kufungua akaunti yako.",
-  "Today's steps could not be made.": "Hatukuweza kuandaa hatua za leo."
+  "Today's steps could not be made.": "Hatukuweza kuandaa hatua za leo.",
+  "Hard day on {{day}}": "Siku ngumu {{day}}"
 }

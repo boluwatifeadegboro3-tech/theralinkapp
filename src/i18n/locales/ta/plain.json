@@ -5532,7 +5532,6 @@
   "Need to talk? 1737": "Need to talk? 1737",
   "Línea 113 Salud": "Línea 113 Salud",
   "Due {{date}}": "கடைசி நாள்: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "{{day}}: கடினமான நாள், மனநிலை {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "நான் கவனமாகக் கேட்கிறேன், அவ்வளவுதான். தயாரானதும் கீழே எழுதுங்கள்.",
   "We'll sort it out together. Type below when you're ready.": "இதை நாம் சேர்ந்து சரிசெய்வோம். தயாரானதும் கீழே எழுதுங்கள்.",
   "We'll calm things down first. Type below when you're ready.": "முதலில் கொஞ்சம் அமைதியாவோம். தயாரானதும் கீழே எழுதுங்கள்.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்",
   "Password must be at least 6 characters": "கடவுச்சொல்லில் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்",
   "Passwords don't match": "கடவுச்சொற்கள் பொருந்தவில்லை",
-  "Hard day on {{day}}, feeling {{score}}/10": "{{day}}: கடினமான நாள், உணர்வு {{score}}/10",
   "Daily life": "அன்றாட வாழ்க்கை",
   "Loss": "இழப்பு",
   "Work & money": "வேலையும் பணமும்",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "மேலும் உதவி, அல்லது நாட்டை மாற்று",
   "Call": "அழைக்க",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> முகவரிக்கு அனுப்பிய இணைப்பைத் திறந்து உங்கள் கணக்கை உருவாக்கி முடிக்கவும்.",
-  "Today's steps could not be made.": "இன்றைய படிகளை உருவாக்க முடியவில்லை."
+  "Today's steps could not be made.": "இன்றைய படிகளை உருவாக்க முடியவில்லை.",
+  "Hard day on {{day}}": "{{day}}: கடினமான நாள்"
 }

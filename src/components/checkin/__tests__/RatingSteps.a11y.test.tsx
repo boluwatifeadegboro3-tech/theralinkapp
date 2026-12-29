@@ -6,7 +6,7 @@ import { RatingSteps } from '../RatingSteps';
 
 const items = [
   { key: 'stress', question: 'How stressed do you feel?', low: 'Not at all', high: 'Extremely' },
-  { key: 'energy', question: 'Your energy?', options: ['Low', 'High'] },
+  { key: 'energy', question: 'Your energy?', choices: [{ label: 'High', value: 5 }, { label: 'Low', value: 1 }] },
 ];
 
 describe('RatingSteps', () => {
@@ -21,8 +21,12 @@ describe('RatingSteps', () => {
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(screen.getByRole('button', { name: /7 out of 10/ }));
     await act(async () => { vi.advanceTimersByTime(50); });
-    rerender(<RatingSteps items={items} values={{ ...values }} onChange={() => {}} onDone={onDone} kicker={(i, n) => `${i + 1} of ${n}`} doneLabel="Finish" autoAdvanceMs={10} />);
+    rerender(<RatingSteps items={items} values={{ ...values }} onChange={(k, v) => { values[k] = v; }} onDone={onDone} kicker={(i, n) => `${i + 1} of ${n}`} doneLabel="Finish" autoAdvanceMs={10} />);
     expect(screen.getByRole('heading', { name: /energy/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'High' }));
+    expect(values.energy).toBe(5);
+    rerender(<RatingSteps items={items} values={{ ...values }} onChange={() => {}} onDone={onDone} kicker={(i, n) => `${i + 1} of ${n}`} doneLabel="Finish" autoAdvanceMs={10} />);
+    expect(screen.getByRole('button', { name: 'High' })).toHaveAttribute('aria-pressed', 'true');
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
     expect(onDone).toHaveBeenCalled();

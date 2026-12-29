@@ -996,7 +996,6 @@
         "Da kyau",
         "Da kyau sosai"
       ],
-      "needOverall": "Zaɓi yadda kake yi don ci gaba.",
       "eyebrow": "Rajista ta yau da kullum",
       "honest": "Ka kasance da gaskiya da kanka. Babu amsa daidai ko kuskure."
     },
@@ -1105,7 +1104,6 @@
       "writeWhatsOnMind": "Rubuta abin da ke zuga hankalina"
     },
     "closing": {
-      "eyebrow": "Ina jinka",
       "defaultSummary": "Na gode da zama tare da hakan. Na samu abin da ka raba, kuma zan riƙe duka.",
       "feltMostlyAbout": "Wannan ya kasance galibi game da",
       "notSureWhichArea": "Ban tabbata wane sashe wannan yake dashi ba.",
@@ -1115,7 +1113,7 @@
       "twoQuickOnesLeft": "Biyu masu sauri sun rage, sai in shawarta abin da zai iya taimakawa yanzu.",
       "feelingQuestion": "Gaba ɗaya, yaya kake ji?",
       "seeWhatMightHelp": "Duba abin da zai iya taimakawa",
-      "addMoreDetail": "Ƙara bayani (barci, matsin lamba da sauransu)"
+      "addMoreDetail": "Ƙara bayani"
     },
     "nextSteps": {
       "themes": {
@@ -1233,6 +1231,43 @@
     },
     "detail": {
       "kicker": "Ƙarin bayani · {{n}} cikin {{total}}"
+    },
+    "words": {
+      "feeling": [
+        "Da kyau sosai",
+        "Da kyau",
+        "Ba laifi",
+        "Ba kyau",
+        "Da wuya sosai"
+      ],
+      "stress": [
+        "Ko kaɗan",
+        "Kaɗan",
+        "Ɗan yawa",
+        "Sosai",
+        "Matuƙa"
+      ],
+      "sleep": [
+        "Da kyau sosai",
+        "Da kyau",
+        "Ba laifi",
+        "Ba kyau",
+        "Mara kyau sosai"
+      ],
+      "functioning": [
+        "Da sauƙi",
+        "Yawanci da sauƙi",
+        "Ana iya jurewa",
+        "Da wuya",
+        "Ya fi ƙarfina"
+      ],
+      "coping": [
+        "Da kyau sosai",
+        "Da kyau",
+        "Ba laifi",
+        "Ba da kyau ba",
+        "Da ƙyar"
+      ]
     }
   },
   "progress": {

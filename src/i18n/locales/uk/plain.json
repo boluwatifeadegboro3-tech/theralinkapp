@@ -5532,7 +5532,6 @@
   "What do you tell yourself when you have to rest or cancel?": "Що ви кажете собі, коли доводиться відпочити чи щось скасувати?",
   "Write it, then what you would say to a friend with the same body. Write one thing you will stop apologising for.": "Напишіть це, а потім те, що сказали б другові з таким самим тілом. Напишіть одну річ, за яку перестанете вибачатися.",
   "Due {{date}}": "Термін: {{date}}",
-  "Hard day on {{day}}, mood {{mood}}/10": "Важкий день: {{day}}, настрій {{mood}}/10",
   "I'll just listen. Type below when you're ready.": "Я просто послухаю. Напишіть нижче, коли будете готові.",
   "We'll sort it out together. Type below when you're ready.": "Розберемося разом. Напишіть нижче, коли будете готові.",
   "We'll calm things down first. Type below when you're ready.": "Спершу трохи заспокоїмося. Напишіть нижче, коли будете готові.",
@@ -5634,7 +5633,6 @@
   "Please enter a valid email address": "Введіть дійсну адресу електронної пошти",
   "Password must be at least 6 characters": "Пароль має містити щонайменше 6 символів",
   "Passwords don't match": "Паролі не збігаються",
-  "Hard day on {{day}}, feeling {{score}}/10": "Важкий день: {{day}}, самопочуття {{score}}/10",
   "Daily life": "Повсякденне життя",
   "Loss": "Втрата",
   "Work & money": "Робота й гроші",
@@ -6348,5 +6346,6 @@
   "More help, or change country": "Інша допомога або зміна країни",
   "Call": "Подзвонити",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Відкрийте посилання, яке ми надіслали на <strong>{{email}}</strong>, щоб завершити створення облікового запису.",
-  "Today's steps could not be made.": "Не вдалося підготувати кроки на сьогодні."
+  "Today's steps could not be made.": "Не вдалося підготувати кроки на сьогодні.",
+  "Hard day on {{day}}": "Важкий день: {{day}}"
 }
