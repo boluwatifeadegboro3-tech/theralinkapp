@@ -13,6 +13,8 @@ import { CrisisSupport } from '@/components/shared/CrisisSupport';
 interface Props {
   label?: string;
   className?: string;
+  /** The line used at the foot of a screen: "In danger right now? Get help now". */
+  footer?: boolean;
   /**
    * Bump this to a new, higher number to force the dialog open once (e.g.
    * when a deterministic crisis-keyword scan finds something new). This is
@@ -26,8 +28,8 @@ interface Props {
  * A quiet, always-available way to reach crisis support from any surface.
  * Never gated behind product logic — real emergencies must never depend on it.
  */
-export function CrisisSupportLink({ label, className = '', openSignal }: Props) {
-  const { t } = useTranslation('support');
+export function CrisisSupportLink({ label, className = '', footer = false, openSignal }: Props) {
+  const { t } = useTranslation(['support', 'auth']);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -37,6 +39,16 @@ export function CrisisSupportLink({ label, className = '', openSignal }: Props) 
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
+      {footer ? (
+        <p className={`text-[15px] text-muted-foreground ${className}`}>
+          {t('auth:onboarding.step1.dangerLine')}{' '}
+          <DialogTrigger asChild>
+            <button type="button" className="inline-block min-h-11 rounded font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-foreground">
+              {t('auth:onboarding.step1.dangerLink')}
+            </button>
+          </DialogTrigger>
+        </p>
+      ) : (
       <DialogTrigger asChild>
         <button
           type="button"
@@ -46,6 +58,7 @@ export function CrisisSupportLink({ label, className = '', openSignal }: Props) 
           {label ?? t('crisisSupportLink.defaultLabel')}
         </button>
       </DialogTrigger>
+      )}
       <DialogContent className="max-w-md max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t('crisisSupportLink.dialogTitle')}</DialogTitle>
