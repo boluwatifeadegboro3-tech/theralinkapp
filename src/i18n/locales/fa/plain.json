@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "اگر هنوز چیزی تغییر نکرده، شاید یکی دیگر مناسب‌تر باشد.",
   "Something else may help you more. Sign up free to see it.": "شاید چیز دیگری بیشتر کمکت کند. برای دیدنش رایگان ثبت‌نام کن.",
   "A small plan for each day": "یک برنامهٔ کوچک برای هر روز",
-  "Sign up free": "ثبت‌نام رایگان"
+  "Sign up free": "ثبت‌نام رایگان",
+  "{{name}}, here is <em>your first step</em>": "{{name}}، این <em>اولین قدم توست</em>",
+  "You chose: {{what}}": "انتخاب تو: {{what}}",
+  "Settle one thought": "تکلیف یک فکر را روشن کن",
+  "Write down what you keep going over, then choose what to do about it for now.": "چیزی را که مدام به آن فکر می‌کنی بنویس، بعد انتخاب کن که فعلاً با آن چه کنی.",
+  "Find the one thing to start with": "یک چیز را برای شروع پیدا کن",
+  "Write down what is weighing on you, then get help choosing just one.": "آنچه رویت سنگینی می‌کند را بنویس، بعد برای انتخاب فقط یکی کمک بگیر.",
+  "Try it now": "همین حالا امتحان کن"
 }

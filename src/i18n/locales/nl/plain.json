@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "Is er nog niets veranderd? Misschien past een andere beter.",
   "Something else may help you more. Sign up free to see it.": "Iets anders helpt je misschien meer. Meld je gratis aan om het te zien.",
   "A small plan for each day": "Een klein plan voor elke dag",
-  "Sign up free": "Gratis aanmelden"
+  "Sign up free": "Gratis aanmelden",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, dit is <em>je eerste stap</em>",
+  "You chose: {{what}}": "Je koos: {{what}}",
+  "Settle one thought": "Rond één gedachte af",
+  "Write down what you keep going over, then choose what to do about it for now.": "Schrijf op waar je over blijft piekeren en kies dan wat je er voorlopig mee doet.",
+  "Find the one thing to start with": "Vind het ene ding om mee te beginnen",
+  "Write down what is weighing on you, then get help choosing just one.": "Schrijf op wat op je drukt en krijg dan hulp om er maar één te kiezen.",
+  "Try it now": "Probeer het nu"
 }

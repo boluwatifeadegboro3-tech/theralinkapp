@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "Se nada mudou ainda, talvez outro combine mais com você.",
   "Something else may help you more. Sign up free to see it.": "Outra coisa pode ajudar mais você. Cadastre-se grátis para ver.",
   "A small plan for each day": "Um pequeno plano para cada dia",
-  "Sign up free": "Cadastre-se grátis"
+  "Sign up free": "Cadastre-se grátis",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, este é <em>seu primeiro passo</em>",
+  "You chose: {{what}}": "Você escolheu: {{what}}",
+  "Settle one thought": "Resolva um pensamento",
+  "Write down what you keep going over, then choose what to do about it for now.": "Escreva aquilo em que você não para de pensar e depois escolha o que fazer com isso por enquanto.",
+  "Find the one thing to start with": "Encontre por onde começar",
+  "Write down what is weighing on you, then get help choosing just one.": "Escreva o que está pesando em você e depois receba ajuda para escolher só uma coisa.",
+  "Try it now": "Experimente agora"
 }

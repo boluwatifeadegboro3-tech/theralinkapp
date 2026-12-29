@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "Hvis ingenting har endret seg ennå, passer kanskje en annen bedre.",
   "Something else may help you more. Sign up free to see it.": "Noe annet kan hjelpe deg mer. Registrer deg gratis for å se det.",
   "A small plan for each day": "En liten plan for hver dag",
-  "Sign up free": "Registrer deg gratis"
+  "Sign up free": "Registrer deg gratis",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, her er <em>ditt første steg</em>",
+  "You chose: {{what}}": "Du valgte: {{what}}",
+  "Settle one thought": "Få ro på én tanke",
+  "Write down what you keep going over, then choose what to do about it for now.": "Skriv ned det du stadig tenker på, og velg så hva du vil gjøre med det akkurat nå.",
+  "Find the one thing to start with": "Finn den ene tingen å begynne med",
+  "Write down what is weighing on you, then get help choosing just one.": "Skriv ned det som tynger deg, og få så hjelp til å velge bare én ting.",
+  "Try it now": "Prøv nå"
 }

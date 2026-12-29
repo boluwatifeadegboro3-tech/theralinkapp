@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "아직 달라진 것이 없다면 다른 것이 더 잘 맞을 수 있어요.",
   "Something else may help you more. Sign up free to see it.": "다른 방법이 더 도움이 될 수 있어요. 무료로 가입하고 확인해 보세요.",
   "A small plan for each day": "매일을 위한 작은 계획",
-  "Sign up free": "무료로 가입하기"
+  "Sign up free": "무료로 가입하기",
+  "{{name}}, here is <em>your first step</em>": "{{name}}님, <em>첫걸음이에요</em>",
+  "You chose: {{what}}": "선택한 것: {{what}}",
+  "Settle one thought": "생각 하나 정리하기",
+  "Write down what you keep going over, then choose what to do about it for now.": "자꾸 떠오르는 생각을 적고, 지금은 어떻게 할지 골라 보세요.",
+  "Find the one thing to start with": "먼저 시작할 한 가지 찾기",
+  "Write down what is weighing on you, then get help choosing just one.": "마음을 짓누르는 일을 적고, 하나만 고르는 데 도움을 받아 보세요.",
+  "Try it now": "지금 해보기"
 }

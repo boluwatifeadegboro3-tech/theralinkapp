@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "இன்னும் எதுவும் மாறவில்லை என்றால், வேறொன்று சிறப்பாகப் பொருந்தலாம்.",
   "Something else may help you more. Sign up free to see it.": "வேறு ஏதாவது உங்களுக்கு அதிகம் உதவலாம். அதைக் காண இலவசமாகப் பதிவு செய்யுங்கள்.",
   "A small plan for each day": "ஒவ்வொரு நாளுக்கும் ஒரு சிறிய திட்டம்",
-  "Sign up free": "இலவசமாகப் பதிவு செய்யுங்கள்"
+  "Sign up free": "இலவசமாகப் பதிவு செய்யுங்கள்",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, இதோ <em>உங்கள் முதல் படி</em>",
+  "You chose: {{what}}": "நீங்கள் தேர்ந்தெடுத்தது: {{what}}",
+  "Settle one thought": "ஒரு எண்ணத்தைத் தீர்க்கவும்",
+  "Write down what you keep going over, then choose what to do about it for now.": "நீங்கள் திரும்பத் திரும்ப நினைப்பதை எழுதுங்கள், பிறகு இப்போதைக்கு அதற்கு என்ன செய்வது என்று தேர்ந்தெடுங்கள்.",
+  "Find the one thing to start with": "தொடங்க வேண்டிய ஒன்றைக் கண்டறியவும்",
+  "Write down what is weighing on you, then get help choosing just one.": "உங்களை அழுத்துவதை எழுதுங்கள், பிறகு ஒன்றை மட்டும் தேர்ந்தெடுக்க உதவி பெறுங்கள்.",
+  "Try it now": "இப்போது முயற்சிக்கவும்"
 }

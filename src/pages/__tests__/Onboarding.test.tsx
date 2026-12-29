@@ -202,6 +202,23 @@ describe("Onboarding Page", () => {
     expect(screen.getByRole("button", { name: /continue/i })).toBeEnabled();
   });
 
+  it("comes back to the first step after trying it, and Back and Continue lead on from there", async () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, refreshProfile: vi.fn() });
+    localStorage.setItem(GUEST_DRAFT_KEY, JSON.stringify({
+      step: 4, mindScreen: "first", firstName: "Ada", hasTherapist: "no", goals: [], customGoals: [],
+      lifeExperiences: [{ group: "daily_life_and_self", items: ["mind_wont_switch_off"] }], focusDetails: {},
+      demoAge: "", demoTherapyType: "", demoRegion: "", eligibility: false, savedAt: Date.now(),
+    }));
+    render(<Onboarding />, { initialEntries: ["/onboarding"] });
+    expect(await screen.findByRole("link", { name: "Try it now" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    await waitFor(() => expect(localStorage.getItem(GUEST_DRAFT_KEY)).toContain('"mindScreen":"more"'));
+    fireEvent.click(await screen.findByRole("button", { name: /skip/i }));
+    expect(await screen.findByRole("link", { name: "Try it now" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(await screen.findByRole("button", { name: "I'm 18 or over" })).toBeInTheDocument();
+  });
+
   it("asks for an 18-or-over confirmation on the last screen before the account can be made", async () => {
     mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, refreshProfile: vi.fn() });
     localStorage.setItem(GUEST_DRAFT_KEY, JSON.stringify({

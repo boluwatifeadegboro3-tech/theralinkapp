@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "Якщо поки нічого не змінилося, можливо, інше підійде краще.",
   "Something else may help you more. Sign up free to see it.": "Можливо, вам більше допоможе щось інше. Зареєструйтеся безкоштовно, щоб побачити.",
   "A small plan for each day": "Невеликий план на кожен день",
-  "Sign up free": "Зареєструватися безкоштовно"
+  "Sign up free": "Зареєструватися безкоштовно",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, ось <em>ваш перший крок</em>",
+  "You chose: {{what}}": "Ви вибрали: {{what}}",
+  "Settle one thought": "Розібратися з однією думкою",
+  "Write down what you keep going over, then choose what to do about it for now.": "Запишіть те, про що постійно думаєте, а потім виберіть, що з цим робити зараз.",
+  "Find the one thing to start with": "Знайти те одне, з чого почати",
+  "Write down what is weighing on you, then get help choosing just one.": "Запишіть, що вас гнітить, а потім отримайте допомогу, щоб вибрати лише одне.",
+  "Try it now": "Спробувати зараз"
 }

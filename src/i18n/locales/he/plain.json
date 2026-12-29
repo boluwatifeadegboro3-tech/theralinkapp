@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "אם עדיין לא השתנה דבר, אולי תרגיל אחר יתאים יותר.",
   "Something else may help you more. Sign up free to see it.": "אולי משהו אחר יעזור לך יותר. אפשר להירשם בחינם ולראות.",
   "A small plan for each day": "תוכנית קטנה לכל יום",
-  "Sign up free": "הרשמה בחינם"
+  "Sign up free": "הרשמה בחינם",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, זה <em>הצעד הראשון שלך</em>",
+  "You chose: {{what}}": "הבחירה שלך: {{what}}",
+  "Settle one thought": "לסגור מחשבה אחת",
+  "Write down what you keep going over, then choose what to do about it for now.": "אפשר לכתוב את מה שחוזר שוב ושוב בראש, ואז לבחור מה לעשות עם זה בינתיים.",
+  "Find the one thing to start with": "למצוא את הדבר האחד להתחיל בו",
+  "Write down what is weighing on you, then get help choosing just one.": "אפשר לכתוב מה מכביד עליך, ואז לקבל עזרה בבחירת דבר אחד בלבד.",
+  "Try it now": "לנסות עכשיו"
 }

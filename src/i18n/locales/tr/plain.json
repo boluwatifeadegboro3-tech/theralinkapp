@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "Henüz bir şey değişmediyse, başka biri daha uygun olabilir.",
   "Something else may help you more. Sign up free to see it.": "Başka bir şey sana daha iyi gelebilir. Görmek için ücretsiz kaydol.",
   "A small plan for each day": "Her gün için küçük bir plan",
-  "Sign up free": "Ücretsiz kaydol"
+  "Sign up free": "Ücretsiz kaydol",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, işte <em>ilk adımın</em>",
+  "You chose: {{what}}": "Seçimin: {{what}}",
+  "Settle one thought": "Bir düşünceyi çöz",
+  "Write down what you keep going over, then choose what to do about it for now.": "Aklından çıkmayan şeyi yaz, sonra şimdilik onunla ne yapacağını seç.",
+  "Find the one thing to start with": "Başlayacağın tek şeyi bul",
+  "Write down what is weighing on you, then get help choosing just one.": "Sana ağır gelenleri yaz, sonra yalnızca birini seçmek için yardım al.",
+  "Try it now": "Şimdi dene"
 }

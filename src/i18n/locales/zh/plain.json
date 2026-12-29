@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "如果还没有变化，换一个也许更合适。",
   "Something else may help you more. Sign up free to see it.": "也许别的方式对你更有帮助。免费注册即可查看。",
   "A small plan for each day": "每天一个小计划",
-  "Sign up free": "免费注册"
+  "Sign up free": "免费注册",
+  "{{name}}, here is <em>your first step</em>": "{{name}}，这是<em>你的第一步</em>",
+  "You chose: {{what}}": "你选择了：{{what}}",
+  "Settle one thought": "理清一个念头",
+  "Write down what you keep going over, then choose what to do about it for now.": "写下你反复在想的事，然后选择眼下怎么处理它。",
+  "Find the one thing to start with": "找到最先开始的那件事",
+  "Write down what is weighing on you, then get help choosing just one.": "写下压在你心上的事，然后在帮助下只选一件。",
+  "Try it now": "现在试试"
 }

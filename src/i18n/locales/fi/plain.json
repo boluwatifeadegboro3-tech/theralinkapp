@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "Jos mikään ei ole vielä muuttunut, jokin toinen voi sopia paremmin.",
   "Something else may help you more. Sign up free to see it.": "Jokin muu voi auttaa sinua enemmän. Rekisteröidy maksutta, niin näet sen.",
   "A small plan for each day": "Pieni suunnitelma joka päivälle",
-  "Sign up free": "Rekisteröidy maksutta"
+  "Sign up free": "Rekisteröidy maksutta",
+  "{{name}}, here is <em>your first step</em>": "{{name}}, tässä on <em>ensimmäinen askeleesi</em>",
+  "You chose: {{what}}": "Valitsit: {{what}}",
+  "Settle one thought": "Selvitä yksi ajatus",
+  "Write down what you keep going over, then choose what to do about it for now.": "Kirjoita ylös, mitä pyörittelet mielessäsi, ja valitse sitten, mitä teet sille juuri nyt.",
+  "Find the one thing to start with": "Löydä se yksi asia, josta aloittaa",
+  "Write down what is weighing on you, then get help choosing just one.": "Kirjoita ylös, mikä sinua painaa, ja saat apua vain yhden asian valitsemiseen.",
+  "Try it now": "Kokeile nyt"
 }

@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "إذا لم يتغير شيء بعد، فقد يناسبك تمرين آخر أكثر.",
   "Something else may help you more. Sign up free to see it.": "قد يساعدك شيء آخر أكثر. سجّل مجانًا لتراه.",
   "A small plan for each day": "خطة صغيرة لكل يوم",
-  "Sign up free": "سجّل مجانًا"
+  "Sign up free": "سجّل مجانًا",
+  "{{name}}, here is <em>your first step</em>": "{{name}}، هذه <em>خطوتك الأولى</em>",
+  "You chose: {{what}}": "اخترت: {{what}}",
+  "Settle one thought": "حسم فكرة واحدة",
+  "Write down what you keep going over, then choose what to do about it for now.": "اكتب ما تستمر في التفكير فيه، ثم اختر ما ستفعله بشأنه الآن.",
+  "Find the one thing to start with": "العثور على الشيء الذي تبدأ به",
+  "Write down what is weighing on you, then get help choosing just one.": "اكتب ما يثقل عليك، ثم احصل على مساعدة في اختيار شيء واحد فقط.",
+  "Try it now": "جرّبها الآن"
 }

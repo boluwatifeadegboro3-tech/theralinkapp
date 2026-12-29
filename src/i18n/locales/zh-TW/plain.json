@@ -6277,5 +6277,12 @@
   "If nothing has changed yet, another one may fit better.": "如果還沒有變化，換一個也許更合適。",
   "Something else may help you more. Sign up free to see it.": "也許別的方式對你更有幫助。免費註冊即可查看。",
   "A small plan for each day": "每天一個小計畫",
-  "Sign up free": "免費註冊"
+  "Sign up free": "免費註冊",
+  "{{name}}, here is <em>your first step</em>": "{{name}}，這是<em>你的第一步</em>",
+  "You chose: {{what}}": "你選擇了：{{what}}",
+  "Settle one thought": "理清一個念頭",
+  "Write down what you keep going over, then choose what to do about it for now.": "寫下你反覆在想的事，然後選擇眼下怎麼處理它。",
+  "Find the one thing to start with": "找到最先開始的那件事",
+  "Write down what is weighing on you, then get help choosing just one.": "寫下壓在你心上的事，然後在協助下只選一件。",
+  "Try it now": "現在試試"
 }
