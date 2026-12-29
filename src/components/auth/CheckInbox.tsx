@@ -8,11 +8,13 @@ import { useSay } from '@/i18n/plain';
 const WAIT_SECONDS = 60;
 
 /** "Check your inbox", in place of the form once an email is on its way. */
-export function CheckInbox({ message, problem, onSendAgain }: {
+export function CheckInbox({ message, problem, onSendAgain, onSignIn }: {
   /** What was sent, and to which address. */
   message: ReactNode;
   problem: string | null;
   onSendAgain: () => Promise<void>;
+  /** After sign-up only: an address that already has an account may never get the email. */
+  onSignIn?: () => void;
 }) {
   const { t } = useTranslation('auth');
   const say = useSay();
@@ -56,7 +58,17 @@ export function CheckInbox({ message, problem, onSendAgain }: {
         {sending ? say('Sending…') : say('Send again')}
         {!sending && wait > 0 && <span className="tabular-nums" aria-hidden="true">({wait})</span>}
       </Button>
-      <p className="mt-14 text-[15px] [@media(min-height:740px)]:max-lg:mt-32 text-muted-foreground">
+      {onSignIn && (
+        <button
+          type="button"
+          onClick={onSignIn}
+          className="mt-4 min-h-11 rounded text-[15px] text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {t('signup.hasAccount')}{' '}
+          <span className="font-semibold text-forest underline-offset-4 hover:underline">{t('login.submit')}</span>
+        </button>
+      )}
+      <p className={`${onSignIn ? 'mt-6 [@media(min-height:740px)]:max-lg:mt-20' : 'mt-14 [@media(min-height:740px)]:max-lg:mt-32'} text-[15px] text-muted-foreground`}>
         {t('onboarding.step1.dangerLine')}{' '}
         <Link to="/get-help" className="inline-block rounded py-2.5 font-semibold text-forest underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           {t('onboarding.step1.dangerLink')}

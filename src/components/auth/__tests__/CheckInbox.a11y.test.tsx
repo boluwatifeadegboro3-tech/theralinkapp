@@ -14,6 +14,16 @@ describe('the "Check your inbox" screen', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it('offers sign-in only after sign-up, for an address that already has an account', async () => {
+    const signIn = vi.fn();
+    const { container, rerender } = render(<CheckInbox message="Open the link" problem={null} onSendAgain={vi.fn()} onSignIn={signIn} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Already have an account? Sign in' }));
+    expect(signIn).toHaveBeenCalledTimes(1);
+    expect(await axe(container)).toHaveNoViolations();
+    rerender(<CheckInbox message="Open the link" problem={null} onSendAgain={vi.fn()} />);
+    expect(screen.queryByText(/Already have an account/)).toBeNull();
+  });
+
   it('sends again only after a minute, then waits again', async () => {
     vi.useFakeTimers();
     const send = vi.fn().mockResolvedValue(undefined);
