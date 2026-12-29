@@ -617,11 +617,6 @@
       "anxiousOrRestless": "Şunu tamamla: en çok endişelendiğim şey şu…",
       "default": "Şunu tamamla: bugün şöyle hissediyorum…"
     },
-    "fallbackReflection": {
-      "heavy": "Bugün bir ağırlıkla geldin. Onu adlandırmak zaten küçük bir öz-bakım eylemi. Bu akşam biraz daha yumuşak olsun.",
-      "lighter": "Bugün bir şey değişti — bunu fark etmeye değer. O hafifliğin yanında biraz daha kalmayı dene.",
-      "small": "Buraya kadar geldiğin için teşekkürler. Küçük bir check-in bile önemli. Bugünün görüldü."
-    },
     "toasts": {
       "saveFailedTitle": "Kaydedilemedi",
       "saveFailedDesc": "Lütfen tekrar deneyin.",
@@ -674,34 +669,15 @@
     },
     "patternNote": "Son zamanlarda birkaç kez düşük enerji ve kötü uyku belirttin — bunların senin için nasıl bağlantılı olduğunu takip etmeye değer.",
     "result": {
-      "whatWeHeard": "Duyduklarımız",
-      "oneMoment": "bir dakika…",
-      "whatWeNoticed": "İşte fark ettiklerimiz",
-      "patternWorthNaming": "Adlandırmaya değer bir örüntü",
-      "validatedTitle": "Doğrulanmış bir iyi oluş kontrolü",
-      "validatedBody": "Birkaç hafta oldu — kısa, doğrulanmış bir iyi oluş ölçümü olan WHO-5'i yapmak ister misin? Bugünkü check-in'den ayrı.",
-      "takeWho5": "WHO-5'i yap (5 soru)",
       "doingOkay": "Bugün iyi gidiyorsun. Check-in yapmaya devam et.",
       "shapingNextSteps": "Sonraki adımların hazırlanıyor…",
       "findingDifferent": "Farklı bir şey bulunuyor…",
-      "whatMightHelpNext": "Sırada ne yardımcı olabilir",
-      "done": "Tamamlandı",
-      "doItAgain": "Tekrar yap",
-      "doneForTodayEyebrow": "Bugünlük tamamlandı.",
       "howDidThatFeel": "Bu nasıl hissettirdi?",
       "notShiftingHeading": "Bir şeyler değişmiyor gibi görünüyor",
       "notShiftingBody": "Birkaç şey denedin ve hâlâ aynı ya da daha kötü hissediyorsun. Sana hızlıca ulaşabilecek bir desteği hak ediyorsun — bir kriz hattına ya da güvendiğin birine ulaşmayı düşün.",
       "seeSupportOptions": "Destek seçeneklerini gör",
       "talkToTheraAboutThis": "Bunu Thera ile konuş",
-      "viewMyWellbeing": "Bu senin başlangıç noktan → İyi oluşumu görüntüle",
-      "doneForTodayButton": "Bugünlük tamamlandı",
       "durationMin": "{{minutes}} dk",
-      "exitWithoutActionButton": "Şimdilik atla",
-      "whatIHeard": "Duyduğum şey",
-      "chosenForWhatYouShared": "Paylaştıklarına göre seçildi",
-      "forConcern": "{{concern}} için",
-      "whyThisFits": "Bu neden uyuyor: {{concern}} ile ilgili kısmı destekliyor.",
-      "talkWithTherapist": "Bir terapistle konuş",
       "when": {
         "rightNow": "Şimdi",
         "today": "Bugün",
@@ -709,10 +685,6 @@
         "whenReady": "Hazır olduğunda"
       },
       "differentThemeFallback": "Denemek için birkaç farklı şey",
-      "whatNext": "Şimdi ne yapmak istersin?",
-      "continueWithFocus": "Odağımla devam et",
-      "getOtherRecommendation": "Başka öneri al",
-      "comeBackTomorrow": "Yarın tekrar gel",
       "sameWorseAck": "Söylediğin için teşekkürler. Bunun bir şeyleri değiştirmemiş olması sorun değil. Farklı günler farklı şeyler ister, o yüzden başka bir şey deneyelim."
     },
     "noticedLabels": {

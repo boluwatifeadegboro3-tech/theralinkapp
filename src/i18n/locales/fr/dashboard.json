@@ -617,11 +617,6 @@
       "anxiousOrRestless": "Terminez ceci : ce qui m'inquiète le plus, c'est…",
       "default": "Terminez ceci : aujourd'hui je me sens…"
     },
-    "fallbackReflection": {
-      "heavy": "Vous êtes arrivé avec du poids aujourd'hui. Le nommer est déjà un petit acte de soin. Que cette soirée soit un peu plus douce.",
-      "lighter": "Quelque chose a changé aujourd'hui — cela mérite d'être remarqué. Essayez de rester avec cette légèreté encore un instant.",
-      "small": "Merci d'être venu jusqu'ici. Même un petit bilan compte. Votre journée a été vue."
-    },
     "toasts": {
       "saveFailedTitle": "Impossible d'enregistrer",
       "saveFailedDesc": "Veuillez réessayer.",
@@ -674,34 +669,15 @@
     },
     "patternNote": "Vous avez mentionné un manque d'énergie et un sommeil de mauvaise qualité plusieurs fois récemment — cela vaut la peine de surveiller comment ces éléments sont liés pour vous.",
     "result": {
-      "whatWeHeard": "Ce que nous avons entendu",
-      "oneMoment": "un instant…",
-      "whatWeNoticed": "Voici ce que nous avons remarqué",
-      "patternWorthNaming": "Un schéma qui mérite d'être nommé",
-      "validatedTitle": "Un bilan de bien-être validé",
-      "validatedBody": "Cela fait quelques semaines — voulez-vous faire le WHO-5, une courte mesure de bien-être validée ? C'est distinct du bilan d'aujourd'hui.",
-      "takeWho5": "Faire le WHO-5 (5 questions)",
       "doingOkay": "Vous vous en sortez bien aujourd'hui. Continuez à faire vos bilans.",
       "shapingNextSteps": "Préparation de vos prochaines étapes…",
       "findingDifferent": "Recherche de quelque chose de différent…",
-      "whatMightHelpNext": "Ce qui pourrait aider ensuite",
-      "done": "Fait",
-      "doItAgain": "Refaire",
-      "doneForTodayEyebrow": "Terminé pour aujourd'hui.",
       "howDidThatFeel": "Comment cela s'est-il senti ?",
       "notShiftingHeading": "Les choses ne semblent pas évoluer",
       "notShiftingBody": "Vous avez essayé plusieurs choses et vous vous sentez toujours pareil ou pire. Vous méritez un soutien qui peut vous atteindre rapidement — envisagez de contacter une ligne de crise ou une personne de confiance.",
       "seeSupportOptions": "Voir les options de soutien",
       "talkToTheraAboutThis": "Parler à Thera de cela",
-      "viewMyWellbeing": "C'est votre point de départ → Voir mon bien-être",
-      "doneForTodayButton": "Terminé pour aujourd'hui",
       "durationMin": "{{minutes}} min",
-      "exitWithoutActionButton": "Ignorer pour l’instant",
-      "whatIHeard": "Ce que j'ai entendu",
-      "chosenForWhatYouShared": "Choisi en fonction de ce que vous avez partagé",
-      "forConcern": "Pour {{concern}}",
-      "whyThisFits": "Pourquoi cela convient : cela soutient la partie sur {{concern}}.",
-      "talkWithTherapist": "Parlez à un(e) thérapeute",
       "when": {
         "rightNow": "Maintenant",
         "today": "Aujourd'hui",
@@ -709,10 +685,6 @@
         "whenReady": "Quand vous serez prêt(e)"
       },
       "differentThemeFallback": "Quelques idées différentes à essayer",
-      "whatNext": "Que veux-tu faire ensuite ?",
-      "continueWithFocus": "Continuer avec mon focus",
-      "getOtherRecommendation": "Obtenir une autre recommandation",
-      "comeBackTomorrow": "Revenir demain",
       "sameWorseAck": "Merci de l'avoir dit. Ce n'est pas grave si cela n'a rien changé cette fois. Chaque jour demande des choses différentes, essayons donc autre chose."
     },
     "noticedLabels": {

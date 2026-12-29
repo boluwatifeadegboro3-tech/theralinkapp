@@ -128,7 +128,7 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     fireEvent.click(screen.getByRole("button", { name: "See what might help" }));
 
     // --- Result screen ---
-    await waitFor(() => expect(screen.getByText('What I heard')).toBeInTheDocument(), { timeout: 5000 });
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Talk to Thera about this' })).toBeInTheDocument(), { timeout: 5000 });
 
     // The check-in must actually save, with usable scores.
     expect(insertedPayloads.check_ins).toHaveLength(1);
@@ -147,6 +147,21 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     });
     // The conversation itself is stored so History can read it back.
     expect(payload.additional_notes.turns.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("offers a step, never \"doing okay\", to someone who says it is not good", async () => {
+    localStorage.clear();
+    render(<CheckInFlow />, { initialEntries: ["/check-in"] });
+    fireEvent.click(await screen.findByRole('button', { name: 'Write what is on my mind' }));
+    for (const words of ["Went to the shop.", "Then home."]) {
+      fireEvent.change(await screen.findByPlaceholderText(/Say as much or as little/i), { target: { value: words } });
+      fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    }
+    fireEvent.click(await screen.findByText("That's everything for now"));
+    fireEvent.click(await screen.findByRole("button", { name: "Not good" }));
+    fireEvent.click(screen.getByRole("button", { name: "See what might help" }));
+    expect(await screen.findByRole("heading", { name: "One small step for now" }, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.queryByText(/doing okay today/)).toBeNull();
   });
 
   it("keeps what was written when the person leaves before finishing", async () => {
@@ -197,7 +212,7 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
       expect(screen.queryByText(/Your therapist can see this check-in/)).toBeNull();
       fireEvent.click(screen.getByRole("button", { name: "Good" }));
       fireEvent.click(screen.getByRole("button", { name: "See what might help" }));
-      await waitFor(() => expect(screen.getByText('What I heard')).toBeInTheDocument(), { timeout: 5000 });
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Talk to Thera about this' })).toBeInTheDocument(), { timeout: 5000 });
       expect(insertedPayloads.check_ins ?? []).toHaveLength(inserts);
       expect((updatedPayloads.check_ins ?? []).filter((p) => "opening_answer" in (p as object))).toHaveLength(updates);
     } finally {

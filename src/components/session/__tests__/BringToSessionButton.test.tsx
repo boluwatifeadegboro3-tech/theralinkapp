@@ -42,6 +42,13 @@ describe("BringToSessionButton", () => {
     expect(screen.getByText("Want to remember this for your next session?")).toBeInTheDocument();
   });
 
+  it("can be a plain line in a list", async () => {
+    const { container } = render(<BringToSessionButton row text="Hard day" source="check_in" />);
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(screen.getByRole("button", { name: "Bring to my next session" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Added for your next session" })).toBeDisabled());
+  });
+
   it("saves a shared note with its source for connected people", async () => {
     const { container } = render(<BringToSessionButton text="  Exams   next week " source="worry_tree" />);
     const button = screen.getByRole("button", { name: "Bring to my next session" });

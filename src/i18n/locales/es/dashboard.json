@@ -617,11 +617,6 @@
       "anxiousOrRestless": "Termina esto: lo que más me preocupa es…",
       "default": "Termina esto: hoy me siento…"
     },
-    "fallbackReflection": {
-      "heavy": "Llegaste con peso hoy. Nombrarlo ya es un pequeño acto de cuidado. Que esta noche sea un poco más suave.",
-      "lighter": "Algo cambió hoy — vale la pena notarlo. Intenta quedarte con esa ligereza un momento más.",
-      "small": "Gracias por venir hasta aquí. Incluso un pequeño registro cuenta. Tu día ha sido visto."
-    },
     "toasts": {
       "saveFailedTitle": "No se pudo guardar",
       "saveFailedDesc": "Inténtalo de nuevo.",
@@ -674,34 +669,15 @@
     },
     "patternNote": "Has mencionado poca energía y mal sueño varias veces recientemente — vale la pena vigilar cómo se conectan para ti.",
     "result": {
-      "whatWeHeard": "Lo que escuchamos",
-      "oneMoment": "un momento…",
-      "whatWeNoticed": "Esto es lo que notamos",
-      "patternWorthNaming": "Un patrón que vale la pena nombrar",
-      "validatedTitle": "Una evaluación de bienestar validada",
-      "validatedBody": "Han pasado un par de semanas — ¿quieres hacer el WHO-5, una breve medida de bienestar validada? Es independiente del check-in de hoy.",
-      "takeWho5": "Hacer el WHO-5 (5 preguntas)",
       "doingOkay": "Vas bien hoy. Sigue registrando.",
       "shapingNextSteps": "Preparando tus próximos pasos…",
       "findingDifferent": "Buscando algo diferente…",
-      "whatMightHelpNext": "Qué podría ayudar después",
-      "done": "Hecho",
-      "doItAgain": "Hazlo de nuevo",
-      "doneForTodayEyebrow": "Terminado por hoy.",
       "howDidThatFeel": "¿Cómo se sintió eso?",
       "notShiftingHeading": "Las cosas no parecen estar cambiando",
       "notShiftingBody": "Has probado algunas cosas y aún te sientes igual o peor. Mereces un apoyo que pueda llegarte rápido — considera contactar a una línea de crisis o a alguien de confianza.",
       "seeSupportOptions": "Ver opciones de apoyo",
       "talkToTheraAboutThis": "Habla con Thera sobre esto",
-      "viewMyWellbeing": "Este es tu punto de partida → Ver mi bienestar",
-      "doneForTodayButton": "Terminado por hoy",
       "durationMin": "{{minutes}} min",
-      "exitWithoutActionButton": "Omitir por ahora",
-      "whatIHeard": "Lo que escuché",
-      "chosenForWhatYouShared": "Elegido para lo que compartiste",
-      "forConcern": "Para {{concern}}",
-      "whyThisFits": "Por qué encaja: apoya la parte sobre {{concern}}.",
-      "talkWithTherapist": "Habla con un terapeuta",
       "when": {
         "rightNow": "Ahora mismo",
         "today": "Hoy",
@@ -709,10 +685,6 @@
         "whenReady": "Cuando estés listo/a"
       },
       "differentThemeFallback": "Algunas cosas diferentes para probar",
-      "whatNext": "¿Qué te gustaría hacer ahora?",
-      "continueWithFocus": "Continuar con mi enfoque",
-      "getOtherRecommendation": "Obtener otra recomendación",
-      "comeBackTomorrow": "Volver mañana",
       "sameWorseAck": "Gracias por decirlo. Está bien que esta vez no haya cambiado las cosas. Cada día pide cosas distintas, así que probemos otra cosa."
     },
     "noticedLabels": {

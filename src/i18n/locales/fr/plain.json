@@ -2155,8 +2155,6 @@
   "What's been taking up the most space today?": "Qu'est-ce qui a pris le plus de place aujourd'hui ?",
   "How has that been sitting with you?": "Comment vis-tu cela intérieurement ?",
   "What's quietly helped, even a little?": "Qu'est-ce qui a aidé discrètement, même un peu ?",
-  "Unable to add steps": "Impossible d'ajouter les étapes",
-  "Your check-in is saved. Please try again.": "Ton bilan est enregistré. Réessaie.",
   "Sharing with your therapist | Theralink": "Partager avec ton thérapeute | Theralink",
   "Choose whether to share your history with your own therapist.": "Choisis de partager ou non ton historique avec ton propre thérapeute.",
   "Theralink member": "Membre de Theralink",
@@ -2529,12 +2527,6 @@
   "You'll be able to sign back in after {{date}}.": "Tu pourras te reconnecter après le {{date}}.",
   "Reason given: {{reason}}": "Motif indiqué : {{reason}}",
   "If you believe this is a mistake, contact support.": "Si tu penses qu'il s'agit d'une erreur, contacte l'assistance.",
-  "Add these steps to Today's Focus?": "Ajouter ces étapes à ta Priorité du jour ?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Tes étapes actuelles restent telles quelles. Ce bilan est déjà enregistré dans ton Historique.",
-  "Added to Today's Focus.": "Ajouté à ta Priorité du jour.",
-  "Adding…": "Ajout…",
-  "Add to Today's Focus": "Ajouter à ma Priorité du jour",
-  "Added to Today's Focus": "Ajouté à ta Priorité du jour",
   "Back to your check-in plan": "Retour au plan de ton bilan",
   "days": "jours",
   "Conflict": "Conflit",
@@ -6347,5 +6339,8 @@
   "Call": "Appeler",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ouvre le lien envoyé à <strong>{{email}}</strong> pour terminer la création de ton compte.",
   "Today's steps could not be made.": "Les étapes du jour n'ont pas pu être préparées.",
-  "Hard day on {{day}}": "Journée difficile : {{day}}"
+  "Hard day on {{day}}": "Journée difficile : {{day}}",
+  "One small step for now": "Un petit pas pour maintenant",
+  "Or try": "Ou essayez",
+  "Show me something else": "Montrez-moi autre chose"
 }

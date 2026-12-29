@@ -1865,12 +1865,6 @@
   "You'll be able to sign back in after {{date}}.": "Ị ga-enwe ike ịbanye ọzọ mgbe {{date}} gachara.",
   "Reason given: {{reason}}": "Ihe kpatara ya: {{reason}}",
   "If you believe this is a mistake, contact support.": "Ọ bụrụ na i chere na nke a bụ mmehie, kpọtụrụ ndị nkwado.",
-  "Add these steps to Today's Focus?": "Tinye nzọụkwụ ndị a n'Ihe Ịtụkwasị Uche Taa?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Nzọụkwụ ndị i nwebuola ga-anọ otú ha dị. Echekwaala nnyocha a n'Akụkọ Mbụ.",
-  "Added to Today's Focus.": "Etinyela ya n'Ihe Ịtụkwasị Uche Taa.",
-  "Adding…": "Na-etinye…",
-  "Add to Today's Focus": "Tinye n'Ihe Ịtụkwasị Uche Taa",
-  "Added to Today's Focus": "Etinyela n'Ihe Ịtụkwasị Uche Taa",
   "Back to your check-in plan": "Laghachi n'atụmatụ nnyocha gị",
   "days": "ụbọchị",
   "Conflict": "Esemokwu",
@@ -3548,8 +3542,6 @@
   "What's been taking up the most space today?": "Gịnị kacha were ohere n'uche gị taa?",
   "How has that been sitting with you?": "Kedu otú nke ahụ dị gị n'obi?",
   "What's quietly helped, even a little?": "Gịnị ji nwayọọ nyere gị aka, ọbụlagodi ntakịrị?",
-  "Unable to add steps": "Enweghị ike itinye nzọụkwụ",
-  "Your check-in is saved. Please try again.": "Echekwara nnyocha gị. Biko nwaa ọzọ.",
   "Sharing with your therapist | Theralink": "Ikesa onye ndụmọdụ gị ozi | Theralink",
   "Choose whether to share your history with your own therapist.": "Họrọ ma ị ga-ekesa onye ndụmọdụ nke gị akụkọ gị.",
   "Theralink member": "Onye otu Theralink",
@@ -6347,5 +6339,8 @@
   "Call": "Kpọọ",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Mepee njikọ anyị zigara na <strong>{{email}}</strong> iji mechaa imepe akaụntụ gị.",
   "Today's steps could not be made.": "Enweghị ike ịkwadebe usoro nke taa.",
-  "Hard day on {{day}}": "Ụbọchị siri ike na {{day}}"
+  "Hard day on {{day}}": "Ụbọchị siri ike na {{day}}",
+  "One small step for now": "Otu obere nzọụkwụ maka ugbu a",
+  "Or try": "Ma ọ bụ nwalee",
+  "Show me something else": "Gosi m ihe ọzọ"
 }

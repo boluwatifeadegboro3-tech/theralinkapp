@@ -1455,12 +1455,6 @@
   "You'll be able to sign back in after {{date}}.": "Ponowne logowanie będzie możliwe po {{date}}.",
   "Reason given: {{reason}}": "Podany powód: {{reason}}",
   "If you believe this is a mistake, contact support.": "Jeśli uważasz, że to pomyłka, skontaktuj się z pomocą techniczną.",
-  "Add these steps to Today's Focus?": "Dodać te kroki do sekcji „Na dziś”?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Twoje dotychczasowe kroki się nie zmienią. Ten check-in jest już zapisany w Historii.",
-  "Added to Today's Focus.": "Dodano do sekcji „Na dziś”.",
-  "Adding…": "Dodawanie…",
-  "Add to Today's Focus": "Dodaj do „Na dziś”",
-  "Added to Today's Focus": "Dodano do „Na dziś”",
   "Back to your check-in plan": "Wróć do planu z check-inu",
   "days": "dni",
   "Conflict": "Konflikt",
@@ -4085,8 +4079,6 @@
   "What's been taking up the most space today?": "Co zajmowało dziś najwięcej miejsca?",
   "How has that been sitting with you?": "Jak się z tym czujesz?",
   "What's quietly helped, even a little?": "Co po cichu pomogło, choćby trochę?",
-  "Unable to add steps": "Nie udało się dodać kroków",
-  "Your check-in is saved. Please try again.": "Twój check-in jest zapisany. Spróbuj ponownie.",
   "Sharing with your therapist | Theralink": "Udostępnianie terapeucie | Theralink",
   "Choose whether to share your history with your own therapist.": "Zdecyduj, czy chcesz udostępnić swoją historię swojemu terapeucie.",
   "Theralink member": "Użytkownik Theralink",
@@ -6347,5 +6339,8 @@
   "Call": "Zadzwoń",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Otwórz link wysłany na adres <strong>{{email}}</strong>, aby dokończyć zakładanie konta.",
   "Today's steps could not be made.": "Nie udało się przygotować dzisiejszych kroków.",
-  "Hard day on {{day}}": "Trudny dzień: {{day}}"
+  "Hard day on {{day}}": "Trudny dzień: {{day}}",
+  "One small step for now": "Jeden mały krok na teraz",
+  "Or try": "Albo spróbuj",
+  "Show me something else": "Pokaż mi coś innego"
 }

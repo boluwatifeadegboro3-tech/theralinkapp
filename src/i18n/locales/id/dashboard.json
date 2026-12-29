@@ -896,11 +896,6 @@
       "anxiousOrRestless": "Lengkapi ini: yang paling aku khawatirkan adalah…",
       "default": "Lengkapi ini: hari ini aku merasa…"
     },
-    "fallbackReflection": {
-      "heavy": "Kamu datang dengan beban hari ini. Menyebutkannya saja sudah menjadi bentuk kepedulian kecil. Semoga malam ini terasa sedikit lebih lembut.",
-      "lighter": "Ada yang berubah hari ini — itu patut diperhatikan. Coba tetap dengan rasa ringan itu sebentar lagi.",
-      "small": "Terima kasih sudah berusaha sejauh ini. Bahkan check-in kecil pun berarti. Harimu telah dilihat."
-    },
     "toasts": {
       "saveFailedTitle": "Tidak dapat menyimpan",
       "saveFailedDesc": "Silakan coba lagi.",
@@ -954,34 +949,15 @@
     "patternNote": "Kamu telah menyebutkan energi rendah dan tidur buruk beberapa kali belakangan ini — layak untuk diperhatikan bagaimana keduanya terhubung bagimu.",
     "recurringMoodNote": "Kamu sudah beberapa kali menyebutkan merasa {{words}} akhir-akhir ini.",
     "result": {
-      "whatWeHeard": "Apa yang kami dengar",
-      "oneMoment": "sebentar…",
       "durationMin": "{{minutes}} mnt",
-      "whatWeNoticed": "Ini yang kami perhatikan",
-      "patternWorthNaming": "Pola yang layak disebutkan",
-      "validatedTitle": "Pemeriksaan kesejahteraan tervalidasi",
-      "validatedBody": "Sudah beberapa minggu — ingin melakukan WHO-5, pengukuran kesejahteraan singkat yang tervalidasi? Ini terpisah dari check-in hari ini.",
-      "takeWho5": "Lakukan WHO-5 (5 pertanyaan)",
       "doingOkay": "Kamu baik-baik saja hari ini. Terus lakukan check-in.",
       "shapingNextSteps": "Menyiapkan langkah selanjutnya…",
       "findingDifferent": "Mencari sesuatu yang berbeda…",
-      "whatMightHelpNext": "Apa yang mungkin membantu selanjutnya",
-      "done": "Selesai",
-      "doItAgain": "Lakukan lagi",
-      "doneForTodayEyebrow": "Selesai untuk hari ini.",
       "howDidThatFeel": "Bagaimana rasanya itu?",
       "notShiftingHeading": "Sepertinya belum ada perubahan",
       "notShiftingBody": "Kamu sudah mencoba beberapa hal dan masih merasa sama atau lebih buruk. Kamu pantas mendapatkan dukungan yang bisa menjangkaumu dengan cepat — pertimbangkan untuk menghubungi layanan krisis atau seseorang yang kamu percaya.",
       "seeSupportOptions": "Lihat opsi dukungan",
       "talkToTheraAboutThis": "Bicarakan ini dengan Thera",
-      "viewMyWellbeing": "Ini titik awalmu → Lihat kesejahteraanku",
-      "doneForTodayButton": "Selesai untuk hari ini",
-      "exitWithoutActionButton": "Lewati untuk sekarang",
-      "whatIHeard": "Yang saya dengar",
-      "chosenForWhatYouShared": "Dipilih berdasarkan apa yang kamu bagikan",
-      "forConcern": "Untuk {{concern}}",
-      "whyThisFits": "Mengapa ini cocok: ini mendukung bagian tentang {{concern}}.",
-      "talkWithTherapist": "Bicara dengan terapis",
       "when": {
         "rightNow": "Sekarang",
         "today": "Hari ini",
@@ -989,10 +965,6 @@
         "whenReady": "Saat kamu siap"
       },
       "differentThemeFallback": "Beberapa hal berbeda untuk dicoba",
-      "whatNext": "Apa yang ingin kamu lakukan selanjutnya?",
-      "continueWithFocus": "Lanjutkan dengan fokusku",
-      "getOtherRecommendation": "Dapatkan rekomendasi lain",
-      "comeBackTomorrow": "Kembali besok",
       "sameWorseAck": "Terima kasih sudah mengatakannya. Tidak apa-apa jika yang ini tidak mengubah keadaan. Hari yang berbeda butuh hal yang berbeda, jadi mari coba hal lain."
     },
     "noticedLabels": {

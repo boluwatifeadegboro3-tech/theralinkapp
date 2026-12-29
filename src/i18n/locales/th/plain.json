@@ -2162,12 +2162,6 @@
   "You'll be able to sign back in after {{date}}.": "คุณจะเข้าสู่ระบบได้อีกครั้งหลังวันที่ {{date}}",
   "Reason given: {{reason}}": "เหตุผลที่แจ้ง: {{reason}}",
   "If you believe this is a mistake, contact support.": "หากคุณเชื่อว่านี่เป็นความผิดพลาด โปรดติดต่อฝ่ายสนับสนุน",
-  "Add these steps to Today's Focus?": "เพิ่มขั้นตอนเหล่านี้ลงในโฟกัสวันนี้ไหม",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "ขั้นตอนเดิมของคุณยังอยู่เหมือนเดิม การเช็กอินนี้บันทึกไว้ในประวัติแล้ว",
-  "Added to Today's Focus.": "เพิ่มลงในโฟกัสวันนี้แล้ว",
-  "Adding…": "กำลังเพิ่ม…",
-  "Add to Today's Focus": "เพิ่มลงในโฟกัสวันนี้",
-  "Added to Today's Focus": "เพิ่มลงในโฟกัสวันนี้แล้ว",
   "Back to your check-in plan": "กลับไปที่แผนจากการเช็กอินของคุณ",
   "days": "วัน",
   "Conflict": "ความขัดแย้ง",
@@ -2781,8 +2775,6 @@
   "What's been taking up the most space today?": "วันนี้อะไรกินพื้นที่ในใจคุณมากที่สุด",
   "How has that been sitting with you?": "เรื่องนั้นทำให้คุณรู้สึกอย่างไร",
   "What's quietly helped, even a little?": "อะไรช่วยคุณอยู่เงียบๆ แม้เพียงนิดเดียว",
-  "Unable to add steps": "เพิ่มขั้นตอนไม่ได้",
-  "Your check-in is saved. Please try again.": "บันทึกการเช็กอินของคุณแล้ว โปรดลองอีกครั้ง",
   "Sharing with your therapist | Theralink": "การแชร์กับนักบำบัดของคุณ | Theralink",
   "Choose whether to share your history with your own therapist.": "เลือกว่าจะแชร์ประวัติของคุณกับนักบำบัดของคุณเองหรือไม่",
   "Theralink member": "สมาชิก Theralink",
@@ -6347,5 +6339,8 @@
   "Call": "โทร",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "เปิดลิงก์ที่เราส่งไปที่ <strong>{{email}}</strong> เพื่อสร้างบัญชีให้เสร็จ",
   "Today's steps could not be made.": "ไม่สามารถสร้างขั้นตอนของวันนี้ได้",
-  "Hard day on {{day}}": "{{day}}เป็นวันที่หนัก"
+  "Hard day on {{day}}": "{{day}}เป็นวันที่หนัก",
+  "One small step for now": "ก้าวเล็ก ๆ หนึ่งก้าวสำหรับตอนนี้",
+  "Or try": "หรือลอง",
+  "Show me something else": "แสดงอย่างอื่น"
 }

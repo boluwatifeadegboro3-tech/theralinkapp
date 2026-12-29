@@ -1455,12 +1455,6 @@
   "You'll be able to sign back in after {{date}}.": "Du kan logge inn igjen etter {{date}}.",
   "Reason given: {{reason}}": "Oppgitt grunn: {{reason}}",
   "If you believe this is a mistake, contact support.": "Kontakt brukerstøtte hvis du mener dette er en feil.",
-  "Add these steps to Today's Focus?": "Vil du legge til disse stegene i Dagens fokus?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Stegene du allerede har, blir som de er. Denne innsjekkingen er allerede lagret i Historikk.",
-  "Added to Today's Focus.": "Lagt til i Dagens fokus.",
-  "Adding…": "Legger til…",
-  "Add to Today's Focus": "Legg til i Dagens fokus",
-  "Added to Today's Focus": "Lagt til i Dagens fokus",
   "Back to your check-in plan": "Tilbake til planen fra innsjekkingen",
   "days": "dager",
   "Conflict": "Konflikt",
@@ -3069,8 +3063,6 @@
   "What's been taking up the most space today?": "Hva har tatt mest plass i dag?",
   "How has that been sitting with you?": "Hvordan har det vært for deg?",
   "What's quietly helped, even a little?": "Hva har hjulpet i det stille, om så bare litt?",
-  "Unable to add steps": "Kunne ikke legge til stegene",
-  "Your check-in is saved. Please try again.": "Innsjekkingen din er lagret. Prøv igjen.",
   "Sharing with your therapist | Theralink": "Deling med terapeuten din | Theralink",
   "Choose whether to share your history with your own therapist.": "Velg om du vil dele historikken din med din egen terapeut.",
   "Theralink member": "Medlem i Theralink",
@@ -6347,5 +6339,8 @@
   "Call": "Ring",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Åpne lenken vi har sendt til <strong>{{email}}</strong> for å gjøre ferdig kontoen din.",
   "Today's steps could not be made.": "Dagens steg kunne ikke lages.",
-  "Hard day on {{day}}": "Tung dag: {{day}}"
+  "Hard day on {{day}}": "Tung dag: {{day}}",
+  "One small step for now": "Ett lite steg akkurat nå",
+  "Or try": "Eller prøv",
+  "Show me something else": "Vis meg noe annet"
 }

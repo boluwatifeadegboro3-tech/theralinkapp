@@ -2038,8 +2038,6 @@
   "What's been taking up the most space today?": "Что сегодня занимало больше всего места?",
   "How has that been sitting with you?": "Как вам с этим?",
   "What's quietly helped, even a little?": "Что незаметно помогло, хотя бы немного?",
-  "Unable to add steps": "Не удалось добавить шаги",
-  "Your check-in is saved. Please try again.": "Ваша отметка сохранена. Попробуйте снова.",
   "Sharing with your therapist | Theralink": "Доступ для вашего терапевта | Theralink",
   "Choose whether to share your history with your own therapist.": "Решите, делиться ли своей историей со своим терапевтом.",
   "Theralink member": "Пользователь Theralink",
@@ -2989,12 +2987,6 @@
   "You'll be able to sign back in after {{date}}.": "Вы сможете снова войти после {{date}}.",
   "Reason given: {{reason}}": "Указанная причина: {{reason}}",
   "If you believe this is a mistake, contact support.": "Если вы считаете, что это ошибка, свяжитесь с поддержкой.",
-  "Add these steps to Today's Focus?": "Добавить эти шаги в раздел «На сегодня»?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Ваши текущие шаги останутся без изменений. Эта отметка уже сохранена в Истории.",
-  "Added to Today's Focus.": "Добавлено в раздел «На сегодня».",
-  "Adding…": "Добавление…",
-  "Add to Today's Focus": "Добавить в «На сегодня»",
-  "Added to Today's Focus": "Добавлено в «На сегодня»",
   "Back to your check-in plan": "Вернуться к плану из отметки",
   "days": "дни",
   "Conflict": "Конфликт",
@@ -6347,5 +6339,8 @@
   "Call": "Позвонить",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Откройте ссылку, которую мы отправили на <strong>{{email}}</strong>, чтобы завершить создание аккаунта.",
   "Today's steps could not be made.": "Не удалось подготовить шаги на сегодня.",
-  "Hard day on {{day}}": "Тяжёлый день: {{day}}"
+  "Hard day on {{day}}": "Тяжёлый день: {{day}}",
+  "One small step for now": "Один маленький шаг на сейчас",
+  "Or try": "Или попробуйте",
+  "Show me something else": "Показать что-то другое"
 }

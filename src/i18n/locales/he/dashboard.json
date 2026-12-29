@@ -950,11 +950,6 @@
       "anxiousOrRestless": "השלימו: מה שהכי מדאיג אותי הוא…",
       "default": "השלימו: היום אני מרגיש/ה…"
     },
-    "fallbackReflection": {
-      "heavy": "הגעתם היום עם משקל. לתת לו שם זה כבר מעשה קטן של דאגה. תנו לערב הזה להיות קצת רך יותר.",
-      "lighter": "משהו השתנה היום. כדאי לשים לב לזה. נסו להישאר עם הקלילות עוד רגע.",
-      "small": "תודה שהגעתם לזה. גם צ'ק-אין קטן נחשב. היום שלכם נראה."
-    },
     "toasts": {
       "saveFailedTitle": "לא ניתן היה לשמור",
       "saveFailedDesc": "נסו שוב.",
@@ -1008,34 +1003,15 @@
     "patternNote": "הזכרתם לאחרונה כמה פעמים אנרגיה נמוכה ושינה גרועה. כדאי לשים לב איך הם קשורים אצלכם.",
     "recurringMoodNote": "הזכרתם לאחרונה כמה פעמים שאתם מרגישים {{words}}.",
     "result": {
-      "whatWeHeard": "מה ששמענו",
-      "oneMoment": "רק רגע…",
       "durationMin": "{{minutes}} דק'",
-      "whatWeNoticed": "הנה מה ששמנו לב אליו",
-      "patternWorthNaming": "דפוס שכדאי לתת לו שם",
-      "validatedTitle": "בדיקת רווחה מתוקפת",
-      "validatedBody": "עברו כמה שבועות. רוצים לבצע את WHO-5, מדד רווחה קצר ומתוקף? הוא נפרד מהצ'ק-אין של היום.",
-      "takeWho5": "ביצוע WHO-5 (5 שאלות)",
       "doingOkay": "אתם בסדר היום. המשיכו לבצע צ'ק-אין.",
       "shapingNextSteps": "מעצבים את הצעדים הבאים שלכם…",
       "findingDifferent": "מחפשים משהו אחר…",
-      "whatMightHelpNext": "מה עשוי לעזור עכשיו",
-      "done": "סיום",
-      "doItAgain": "לעשות שוב",
-      "doneForTodayEyebrow": "סיימנו להיום.",
       "howDidThatFeel": "איך זה הרגיש?",
       "notShiftingHeading": "נראה שהדברים לא זזים",
       "notShiftingBody": "ניסיתם כמה דברים ועדיין מרגישים אותו דבר או גרוע יותר. מגיעה לכם תמיכה שיכולה להגיע אליכם מהר. אנא שקלו לפנות לקו משבר או למישהו שאתם סומכים עליו.",
       "seeSupportOptions": "צפייה באפשרויות תמיכה",
       "talkToTheraAboutThis": "דברו עם Thera על זה",
-      "viewMyWellbeing": "זו נקודת ההתחלה שלכם ← צפייה ברווחה שלי",
-      "doneForTodayButton": "סיימנו להיום",
-      "exitWithoutActionButton": "דילוג בינתיים",
-      "whatIHeard": "מה ששמעתי",
-      "chosenForWhatYouShared": "נבחר לפי מה ששיתפתם",
-      "forConcern": "עבור {{concern}}",
-      "whyThisFits": "למה זה מתאים: זה תומך בחלק של {{concern}}.",
-      "talkWithTherapist": "דברו עם מטפל/ת",
       "when": {
         "rightNow": "עכשיו",
         "today": "היום",
@@ -1043,10 +1019,6 @@
         "whenReady": "כשתהיו מוכנים"
       },
       "differentThemeFallback": "כמה דברים שונים לנסות",
-      "whatNext": "מה תרצו לעשות עכשיו?",
-      "continueWithFocus": "המשך עם המיקוד שלי",
-      "getOtherRecommendation": "קבלת המלצה אחרת",
-      "comeBackTomorrow": "לחזור מחר",
       "sameWorseAck": "תודה שאמרתם. זה בסדר שהפעם זה לא שינה את ההרגשה. ימים שונים צריכים דברים שונים, אז בואו ננסה משהו אחר."
     },
     "noticedLabels": {

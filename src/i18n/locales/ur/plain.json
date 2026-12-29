@@ -3088,12 +3088,6 @@
   "You'll be able to sign back in after {{date}}.": "آپ {{date}} کے بعد دوبارہ سائن اِن کر سکیں گے۔",
   "Reason given: {{reason}}": "بتائی گئی وجہ: {{reason}}",
   "If you believe this is a mistake, contact support.": "اگر آپ کے خیال میں یہ غلطی ہے تو سپورٹ سے رابطہ کریں۔",
-  "Add these steps to Today's Focus?": "کیا یہ قدم آج کے فوکس میں شامل کریں؟",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "آپ کے موجودہ قدم ویسے ہی رہیں گے۔ یہ چیک ان پہلے ہی ہسٹری میں محفوظ ہے۔",
-  "Added to Today's Focus.": "آج کے فوکس میں شامل ہو گیا۔",
-  "Adding…": "شامل ہو رہا ہے…",
-  "Add to Today's Focus": "آج کے فوکس میں شامل کریں",
-  "Added to Today's Focus": "آج کے فوکس میں شامل ہو گیا",
   "Back to your check-in plan": "اپنے چیک ان کے منصوبے پر واپس جائیں",
   "days": "دن",
   "Conflict": "تنازع",
@@ -4811,8 +4805,6 @@
   "What's been taking up the most space today?": "آج کس بات نے آپ کے ذہن میں سب سے زیادہ جگہ لی؟",
   "How has that been sitting with you?": "اس سے آپ کو کیسا محسوس ہوتا رہا ہے؟",
   "What's quietly helped, even a little?": "کس چیز نے چپکے سے، ذرا سی بھی، مدد کی؟",
-  "Unable to add steps": "قدم شامل نہیں ہو سکے",
-  "Your check-in is saved. Please try again.": "آپ کا چیک ان محفوظ ہے۔ براہِ کرم دوبارہ کوشش کریں۔",
   "Sharing with your therapist | Theralink": "اپنے معالج کے ساتھ شیئر کرنا | Theralink",
   "Choose whether to share your history with your own therapist.": "چنیں کہ آپ اپنی ہسٹری اپنے معالج کے ساتھ شیئر کرنا چاہتے ہیں یا نہیں۔",
   "Theralink member": "Theralink کے رکن",
@@ -6347,5 +6339,8 @@
   "Call": "کال کریں",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> پر بھیجا گیا لنک کھولیں اور اپنا اکاؤنٹ مکمل کریں۔",
   "Today's steps could not be made.": "آج کے قدم تیار نہیں ہو سکے۔",
-  "Hard day on {{day}}": "{{day}} کو مشکل دن"
+  "Hard day on {{day}}": "{{day}} کو مشکل دن",
+  "One small step for now": "ابھی کے لیے ایک چھوٹا قدم",
+  "Or try": "یا آزمائیں",
+  "Show me something else": "کچھ اور دکھائیں"
 }

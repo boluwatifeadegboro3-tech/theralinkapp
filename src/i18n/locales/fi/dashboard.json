@@ -950,11 +950,6 @@
       "anxiousOrRestless": "Täydennä: eniten olen huolissani…",
       "default": "Täydennä: tänään tunnen…"
     },
-    "fallbackReflection": {
-      "heavy": "Saavuit tänään painon kanssa. Sen nimeäminen on jo pieni huolenpidon teko. Olkoon tämä ilta hieman pehmeämpi.",
-      "lighter": "Jokin muuttui tänään. Se kannattaa huomata. Yritä viipyä keveyden äärellä vielä hetki.",
-      "small": "Kiitos, että tulit tähän. Pienikin tilannekatsaus lasketaan. Päiväsi on tullut nähdyksi."
-    },
     "toasts": {
       "saveFailedTitle": "Tallentaminen epäonnistui",
       "saveFailedDesc": "Yritä uudelleen.",
@@ -1008,34 +1003,15 @@
     "patternNote": "Olet maininnut matalan energian ja huonon unen useita kertoja viime aikoina. Kannattaa seurata, miten ne liittyvät toisiinsa kohdallasi.",
     "recurringMoodNote": "Olet maininnut tunteen \"{{words}}\" useita kertoja viime aikoina.",
     "result": {
-      "whatWeHeard": "Mitä kuulimme",
-      "oneMoment": "hetki…",
       "durationMin": "{{minutes}} min",
-      "whatWeNoticed": "Tätä huomasimme",
-      "patternWorthNaming": "Kaava, joka kannattaa nimetä",
-      "validatedTitle": "Validoitu hyvinvoinnin tarkistus",
-      "validatedBody": "On kulunut pari viikkoa. Haluatko tehdä WHO-5:n, lyhyen ja validoidun hyvinvoinnin mittarin? Se on erillinen tämän päivän tilannekatsauksesta.",
-      "takeWho5": "Tee WHO-5 (5 kysymystä)",
       "doingOkay": "Voit tänään ihan hyvin. Jatka tilannekatsausten tekemistä.",
       "shapingNextSteps": "Muotoillaan seuraavia askeliasi…",
       "findingDifferent": "Etsitään jotain erilaista…",
-      "whatMightHelpNext": "Mikä voisi auttaa seuraavaksi",
-      "done": "Valmis",
-      "doItAgain": "Tee uudelleen",
-      "doneForTodayEyebrow": "Valmista tältä päivältä.",
       "howDidThatFeel": "Miltä se tuntui?",
       "notShiftingHeading": "Asiat eivät näytä muuttuvan",
       "notShiftingBody": "Olet kokeillut muutamia asioita ja olosi on yhä sama tai huonompi. Ansaitset tukea, joka tavoittaa sinut nopeasti. Harkitse yhteydenottoa kriisilinjaan tai johonkuhun, johon luotat.",
       "seeSupportOptions": "Katso tukivaihtoehdot",
       "talkToTheraAboutThis": "Keskustele tästä Theran kanssa",
-      "viewMyWellbeing": "Tämä on lähtökohtasi → Näytä hyvinvointini",
-      "doneForTodayButton": "Valmista tältä päivältä",
-      "exitWithoutActionButton": "Ohita toistaiseksi",
-      "whatIHeard": "Mitä kuulin",
-      "chosenForWhatYouShared": "Valittu jakamasi perusteella",
-      "forConcern": "Aiheeseen: {{concern}}",
-      "whyThisFits": "Miksi tämä sopii: se tukee osaa, joka koskee aihetta {{concern}}.",
-      "talkWithTherapist": "Puhu terapeutin kanssa",
       "when": {
         "rightNow": "Juuri nyt",
         "today": "Tänään",
@@ -1043,10 +1019,6 @@
         "whenReady": "Kun olet valmis"
       },
       "differentThemeFallback": "Muutama erilainen kokeiltava asia",
-      "whatNext": "Mitä haluaisit tehdä seuraavaksi?",
-      "continueWithFocus": "Jatka painopisteeni parissa",
-      "getOtherRecommendation": "Hae toinen suositus",
-      "comeBackTomorrow": "Palaa huomenna",
       "sameWorseAck": "Kiitos, että kerroit. Ei haittaa, ettei tämä muuttanut asioita. Eri päivinä tarvitaan eri asioita, joten kokeillaan jotain muuta."
     },
     "noticedLabels": {

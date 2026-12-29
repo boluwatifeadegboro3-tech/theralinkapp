@@ -1865,12 +1865,6 @@
   "You'll be able to sign back in after {{date}}.": "Şu tarihten sonra yeniden giriş yapabilirsin: {{date}}.",
   "Reason given: {{reason}}": "Belirtilen neden: {{reason}}",
   "If you believe this is a mistake, contact support.": "Bunun bir hata olduğunu düşünüyorsan destek ekibiyle iletişime geç.",
-  "Add these steps to Today's Focus?": "Bu adımlar Bugünün Odağı'na eklensin mi?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Mevcut adımların olduğu gibi kalır. Bu check-in zaten Geçmiş'e kaydedildi.",
-  "Added to Today's Focus.": "Bugünün Odağı'na eklendi.",
-  "Adding…": "Ekleniyor…",
-  "Add to Today's Focus": "Bugünün Odağı'na ekle",
-  "Added to Today's Focus": "Bugünün Odağı'na eklendi",
   "Back to your check-in plan": "Check-in planına dön",
   "days": "gün",
   "Conflict": "Çatışma",
@@ -4214,8 +4208,6 @@
   "What's been taking up the most space today?": "Bugün zihninde en çok yer kaplayan şey ne oldu?",
   "How has that been sitting with you?": "Bu sana nasıl geliyor?",
   "What's quietly helped, even a little?": "Azıcık da olsa, sessizce iyi gelen ne oldu?",
-  "Unable to add steps": "Adımlar eklenemedi",
-  "Your check-in is saved. Please try again.": "Check-in'in kaydedildi. Lütfen tekrar dene.",
   "Sharing with your therapist | Theralink": "Terapistinle paylaşım | Theralink",
   "Choose whether to share your history with your own therapist.": "Geçmişini kendi terapistinle paylaşıp paylaşmayacağını seç.",
   "Theralink member": "Theralink üyesi",
@@ -6347,5 +6339,8 @@
   "Call": "Ara",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Hesabını oluşturmayı tamamlamak için şu adrese gönderdiğimiz bağlantıyı aç: <strong>{{email}}</strong>",
   "Today's steps could not be made.": "Bugünün adımları hazırlanamadı.",
-  "Hard day on {{day}}": "Zor bir gün: {{day}}"
+  "Hard day on {{day}}": "Zor bir gün: {{day}}",
+  "One small step for now": "Şimdilik küçük bir adım",
+  "Or try": "Ya da deneyin",
+  "Show me something else": "Başka bir şey göster"
 }

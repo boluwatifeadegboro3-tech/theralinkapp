@@ -3603,12 +3603,6 @@
   "You'll be able to sign back in after {{date}}.": "{{date}} 之后你可以重新登录。",
   "Reason given: {{reason}}": "给出的原因：{{reason}}",
   "If you believe this is a mistake, contact support.": "如果你认为这是误判，请联系客服。",
-  "Add these steps to Today's Focus?": "要把这些步骤加入“今日重点”吗？",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "你已有的步骤保持不变。这次签到已经保存在历史记录中。",
-  "Added to Today's Focus.": "已加入“今日重点”。",
-  "Adding…": "正在添加…",
-  "Add to Today's Focus": "加入“今日重点”",
-  "Added to Today's Focus": "已加入“今日重点”",
   "Back to your check-in plan": "回到你的签到计划",
   "days": "天",
   "Conflict": "冲突",
@@ -4222,8 +4216,6 @@
   "What's been taking up the most space today?": "今天什么事最占据你的心思？",
   "How has that been sitting with you?": "它给你带来了怎样的感受？",
   "What's quietly helped, even a little?": "有什么悄悄帮到了你，哪怕只有一点点？",
-  "Unable to add steps": "无法添加步骤",
-  "Your check-in is saved. Please try again.": "你的签到已保存。请重试。",
   "Sharing with your therapist | Theralink": "与你的治疗师共享 | Theralink",
   "Choose whether to share your history with your own therapist.": "选择是否与你自己的治疗师共享你的历史记录。",
   "Theralink member": "Theralink 会员",
@@ -6347,5 +6339,8 @@
   "Call": "拨打",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "打开我们发送到 <strong>{{email}}</strong> 的链接，即可完成账号创建。",
   "Today's steps could not be made.": "今天的步骤未能生成。",
-  "Hard day on {{day}}": "艰难的一天：{{day}}"
+  "Hard day on {{day}}": "艰难的一天：{{day}}",
+  "One small step for now": "现在的一小步",
+  "Or try": "或者试试",
+  "Show me something else": "换一个看看"
 }

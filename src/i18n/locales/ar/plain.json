@@ -2962,8 +2962,6 @@
   "What's been taking up the most space today?": "ما الذي شغل أكبر مساحة من يومك؟",
   "How has that been sitting with you?": "كيف كان وقع ذلك عليك؟",
   "What's quietly helped, even a little?": "ما الذي ساعدك بهدوء، ولو قليلًا؟",
-  "Unable to add steps": "تعذّرت إضافة الخطوات",
-  "Your check-in is saved. Please try again.": "تسجيلك محفوظ. يُرجى المحاولة مرة أخرى.",
   "Sharing with your therapist | Theralink": "المشاركة مع معالجك | Theralink",
   "Choose whether to share your history with your own therapist.": "اختر ما إذا كنت تريد مشاركة سجلّك مع معالجك.",
   "Theralink member": "عضو في Theralink",
@@ -4739,12 +4737,6 @@
   "You'll be able to sign back in after {{date}}.": "ستتمكن من تسجيل الدخول مجددًا بعد {{date}}.",
   "Reason given: {{reason}}": "السبب المذكور: {{reason}}",
   "If you believe this is a mistake, contact support.": "إذا كنت ترى أن هذا خطأ، فتواصل مع الدعم.",
-  "Add these steps to Today's Focus?": "هل تريد إضافة هذه الخطوات إلى «تركيز اليوم»؟",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "ستبقى خطواتك الحالية كما هي. هذا التسجيل محفوظ بالفعل في السجل.",
-  "Added to Today's Focus.": "تمت الإضافة إلى «تركيز اليوم».",
-  "Adding…": "جارٍ الإضافة…",
-  "Add to Today's Focus": "إضافة إلى «تركيز اليوم»",
-  "Added to Today's Focus": "تمت الإضافة إلى «تركيز اليوم»",
   "Back to your check-in plan": "العودة إلى خطة تسجيلك",
   "days": "أيام",
   "Conflict": "الخلاف",
@@ -6347,5 +6339,8 @@
   "Call": "اتصل",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "افتح الرابط الذي أرسلناه إلى <strong>{{email}}</strong> لإكمال إنشاء حسابك.",
   "Today's steps could not be made.": "تعذّر إعداد خطوات اليوم.",
-  "Hard day on {{day}}": "يوم صعب يوم {{day}}"
+  "Hard day on {{day}}": "يوم صعب يوم {{day}}",
+  "One small step for now": "خطوة صغيرة واحدة الآن",
+  "Or try": "أو جرّب",
+  "Show me something else": "أرني شيئًا آخر"
 }

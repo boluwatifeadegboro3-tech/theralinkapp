@@ -2055,8 +2055,6 @@
   "What's been taking up the most space today?": "Τι έπιασε τον περισσότερο χώρο σήμερα;",
   "How has that been sitting with you?": "Πώς σας κάθεται αυτό;",
   "What's quietly helped, even a little?": "Τι βοήθησε σιωπηλά, έστω και λίγο;",
-  "Unable to add steps": "Δεν ήταν δυνατή η προσθήκη βημάτων",
-  "Your check-in is saved. Please try again.": "Το check-in σας αποθηκεύτηκε. Δοκιμάστε ξανά.",
   "Sharing with your therapist | Theralink": "Κοινοποίηση στον θεραπευτή σας | Theralink",
   "Choose whether to share your history with your own therapist.": "Επιλέξτε αν θα κοινοποιήσετε το ιστορικό σας στον δικό σας θεραπευτή.",
   "Theralink member": "Μέλος του Theralink",
@@ -2375,12 +2373,6 @@
   "You'll be able to sign back in after {{date}}.": "Θα μπορείτε να συνδεθείτε ξανά μετά τις {{date}}.",
   "Reason given: {{reason}}": "Αιτία που δόθηκε: {{reason}}",
   "If you believe this is a mistake, contact support.": "Αν πιστεύετε ότι πρόκειται για λάθος, επικοινωνήστε με την υποστήριξη.",
-  "Add these steps to Today's Focus?": "Να προστεθούν αυτά τα βήματα στη Σημερινή εστίαση;",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Τα βήματα που έχετε ήδη μένουν όπως είναι. Αυτό το check-in έχει ήδη αποθηκευτεί στο Ιστορικό.",
-  "Added to Today's Focus.": "Προστέθηκε στη Σημερινή εστίαση.",
-  "Adding…": "Προσθήκη…",
-  "Add to Today's Focus": "Προσθήκη στη Σημερινή εστίαση",
-  "Added to Today's Focus": "Προστέθηκε στη Σημερινή εστίαση",
   "Back to your check-in plan": "Πίσω στο σχέδιο του check-in σας",
   "days": "ημέρες",
   "Conflict": "Σύγκρουση",
@@ -6347,5 +6339,8 @@
   "Call": "Κλήση",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ανοίξτε τον σύνδεσμο που στείλαμε στο <strong>{{email}}</strong> για να ολοκληρώσετε τη δημιουργία του λογαριασμού σας.",
   "Today's steps could not be made.": "Τα σημερινά βήματα δεν μπόρεσαν να δημιουργηθούν.",
-  "Hard day on {{day}}": "Δύσκολη μέρα: {{day}}"
+  "Hard day on {{day}}": "Δύσκολη μέρα: {{day}}",
+  "One small step for now": "Ένα μικρό βήμα για τώρα",
+  "Or try": "Ή δοκίμασε",
+  "Show me something else": "Δείξε μου κάτι άλλο"
 }

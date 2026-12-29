@@ -1882,12 +1882,6 @@
   "You'll be able to sign back in after {{date}}.": "תוכלו להתחבר שוב אחרי {{date}}.",
   "Reason given: {{reason}}": "הסיבה שנמסרה: {{reason}}",
   "If you believe this is a mistake, contact support.": "אם לדעתכם זו טעות, פנו לתמיכה.",
-  "Add these steps to Today's Focus?": "להוסיף את הצעדים האלה למיקוד של היום?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "הצעדים הקיימים שלכם נשארים כמו שהם. הצ'ק-אין הזה כבר נשמר בהיסטוריה.",
-  "Added to Today's Focus.": "נוסף למיקוד של היום.",
-  "Adding…": "מוסיפים…",
-  "Add to Today's Focus": "הוספה למיקוד של היום",
-  "Added to Today's Focus": "נוסף למיקוד של היום",
   "Back to your check-in plan": "חזרה לתוכנית מהצ'ק-אין",
   "days": "ימים",
   "Conflict": "קונפליקט",
@@ -3600,8 +3594,6 @@
   "What's been taking up the most space today?": "מה תפס הכי הרבה מקום היום?",
   "How has that been sitting with you?": "איך זה יושב עליכם?",
   "What's quietly helped, even a little?": "מה עזר בשקט, אפילו קצת?",
-  "Unable to add steps": "לא הצלחנו להוסיף את הצעדים",
-  "Your check-in is saved. Please try again.": "הצ'ק-אין שלכם נשמר. נסו שוב.",
   "Sharing with your therapist | Theralink": "שיתוף עם המטפל/ת שלכם | Theralink",
   "Choose whether to share your history with your own therapist.": "בחרו אם לשתף את ההיסטוריה שלכם עם המטפל/ת שלכם.",
   "Theralink member": "חבר/ה ב-Theralink",
@@ -6347,5 +6339,8 @@
   "Call": "התקשרות",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "פתחו את הקישור ששלחנו אל <strong>{{email}}</strong> כדי להשלים את יצירת החשבון.",
   "Today's steps could not be made.": "לא הצלחנו להכין את הצעדים להיום.",
-  "Hard day on {{day}}": "יום קשה: {{day}}"
+  "Hard day on {{day}}": "יום קשה: {{day}}",
+  "One small step for now": "צעד קטן אחד לעכשיו",
+  "Or try": "או אפשר לנסות",
+  "Show me something else": "הראו לי משהו אחר"
 }

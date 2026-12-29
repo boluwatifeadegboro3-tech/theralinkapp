@@ -950,11 +950,6 @@
       "anxiousOrRestless": "Mechaa nke a: ihe kacha echegbu m bụ…",
       "default": "Mechaa nke a: taa, mmetụta m bụ…"
     },
-    "fallbackReflection": {
-      "heavy": "Ị bịara na ibu taa. Ịkpọ aha ya bụzi obere nlekọta onwe. Ka mgbede a dịrị ntakịrị nro.",
-      "lighter": "Ihe gbanwere taa. Nke ahụ kwesịrị ịmata. Gbalịa nọgide na mfe ahụ obere oge ọzọ.",
-      "small": "Daalụ maka ịbịa ide nke a. Ọbụlagodi nnyocha dị nta na-agụ. Ụbọchị gị ahụla."
-    },
     "toasts": {
       "saveFailedTitle": "Enweghị ike ichekwa",
       "saveFailedDesc": "Biko nwaa ọzọ.",
@@ -1008,34 +1003,15 @@
     "patternNote": "I kwuru maka ike na-adịghị na ụra na-adịghị mma ọtụtụ oge n'oge na-adịbeghị anya. O kwesịrị ịhụ otú ha jikọtara.",
     "recurringMoodNote": "I kwuru na ị na-enwe mmetụta {{words}} ọtụtụ oge n'oge na-adịbeghị anya.",
     "result": {
-      "whatWeHeard": "Ihe anyị nụrụ",
-      "oneMoment": "otu ntabi anya…",
       "durationMin": "{{minutes}} nkeji",
-      "whatWeNoticed": "Nke a bụ ihe anyị matara",
-      "patternWorthNaming": "Usoro kwesịrị ịkpọ aha",
-      "validatedTitle": "Nleba ọdịmma e nwaputara",
-      "validatedBody": "Ọ bụrụla izu abụọ. Ị chọrọ ime WHO-5, nlele ọdịmma dị mkpụmkpụ e nwaputara? Ọ dị iche na nnyocha taa.",
-      "takeWho5": "Mee WHO-5 (ajụjụ ise)",
       "doingOkay": "Ị na-eme nke ọma taa. Nọgide na-enyocha.",
       "shapingNextSteps": "Na-ehazi nzọụkwụ ọzọ gị…",
       "findingDifferent": "Na-achọta ihe dị iche…",
-      "whatMightHelpNext": "Ihe nwere ike inyere aka ọzọ",
-      "done": "Emechaala",
-      "doItAgain": "Mee ya ọzọ",
-      "doneForTodayEyebrow": "Emeela maka taa.",
       "howDidThatFeel": "Olee otú nke ahụ dị?",
       "notShiftingHeading": "Ihe yiri ka ọ na-agbanweghị",
       "notShiftingBody": "I nwaworo ihe ole na ole ma ị ka nwere otu mmetụta ahụ ma ọ bụ ihe ka njọ. Ị kwesịrị nkwado nwere ike iru gị ngwa ngwa. Biko tụlee ịgwa oyi ihe mberede ma ọ bụ onye ị tụkwasịrị obi okwu.",
       "seeSupportOptions": "Lelee nhọrọ nkwado",
       "talkToTheraAboutThis": "Gwa Thera okwu maka nke a",
-      "viewMyWellbeing": "Nke a bụ ebe mbido gị → Lelee ọdịmma m",
-      "doneForTodayButton": "Emeela maka taa",
-      "exitWithoutActionButton": "Gafee ugbu a",
-      "whatIHeard": "Ihe m nụrụ",
-      "chosenForWhatYouShared": "Ahọrọ maka ihe i kesara",
-      "forConcern": "Maka {{concern}}",
-      "whyThisFits": "Ihe mere nke a si adaba: ọ na-akwado akụkụ ahụ gbasara {{concern}}.",
-      "talkWithTherapist": "Gwa onye nduzi okwu",
       "when": {
         "rightNow": "Ugbu a",
         "today": "Taa",
@@ -1043,10 +1019,6 @@
         "whenReady": "Mgbe ị dị njikere"
       },
       "differentThemeFallback": "Ihe dị iche ole na ole ị ga-anwa",
-      "whatNext": "Gịnị ka ị chọrọ ime ọzọ?",
-      "continueWithFocus": "Gaa n'ihu na ihe lekwasịrị anya m",
-      "getOtherRecommendation": "Nweta aro ọzọ",
-      "comeBackTomorrow": "Laghachi echi",
       "sameWorseAck": "Daalụ maka ikwu ya. Ọ dị mma na nke a agbanweghị ihe. Ụbọchị dị iche iche chọrọ ihe dị iche iche, ya mere ka anyị nwaa ihe ọzọ."
     },
     "noticedLabels": {

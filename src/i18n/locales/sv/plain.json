@@ -1455,12 +1455,6 @@
   "You'll be able to sign back in after {{date}}.": "Du kan logga in igen efter {{date}}.",
   "Reason given: {{reason}}": "Angiven orsak: {{reason}}",
   "If you believe this is a mistake, contact support.": "Kontakta supporten om du tror att det här är ett misstag.",
-  "Add these steps to Today's Focus?": "Vill du lägga till de här stegen i Dagens fokus?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Dina befintliga steg ligger kvar som de är. Den här incheckningen är redan sparad i Historik.",
-  "Added to Today's Focus.": "Tillagt i Dagens fokus.",
-  "Adding…": "Lägger till…",
-  "Add to Today's Focus": "Lägg till i Dagens fokus",
-  "Added to Today's Focus": "Tillagt i Dagens fokus",
   "Back to your check-in plan": "Tillbaka till din incheckningsplan",
   "days": "dagar",
   "Conflict": "Konflikt",
@@ -4906,8 +4900,6 @@
   "What's been taking up the most space today?": "Vad har tagit mest plats i dag?",
   "How has that been sitting with you?": "Hur har det känts för dig?",
   "What's quietly helped, even a little?": "Vad har hjälpt i det tysta, om så bara lite?",
-  "Unable to add steps": "Stegen kunde inte läggas till",
-  "Your check-in is saved. Please try again.": "Din incheckning är sparad. Försök igen.",
   "Sharing with your therapist | Theralink": "Dela med din terapeut | Theralink",
   "Choose whether to share your history with your own therapist.": "Välj om du vill dela din historik med din egen terapeut.",
   "Theralink member": "Medlem i Theralink",
@@ -6347,5 +6339,8 @@
   "Call": "Ring",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Öppna länken vi har skickat till <strong>{{email}}</strong> för att skapa klart ditt konto.",
   "Today's steps could not be made.": "Dagens steg kunde inte skapas.",
-  "Hard day on {{day}}": "Tuff dag: {{day}}"
+  "Hard day on {{day}}": "Tuff dag: {{day}}",
+  "One small step for now": "Ett litet steg just nu",
+  "Or try": "Eller prova",
+  "Show me something else": "Visa mig något annat"
 }

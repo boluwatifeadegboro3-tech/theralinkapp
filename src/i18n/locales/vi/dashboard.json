@@ -617,11 +617,6 @@
       "anxiousOrRestless": "Hoàn thành câu này: điều tôi lo lắng nhất là…",
       "default": "Hoàn thành câu này: hôm nay tôi cảm thấy…"
     },
-    "fallbackReflection": {
-      "heavy": "Hôm nay bạn đã đến với một gánh nặng. Việc gọi tên nó đã là một hành động chăm sóc nhỏ. Hãy để buổi tối này nhẹ nhàng hơn một chút.",
-      "lighter": "Có điều gì đó đã thay đổi hôm nay — điều đó đáng được ghi nhận. Hãy cố gắng ở lại với sự nhẹ nhõm này thêm một lúc nữa.",
-      "small": "Cảm ơn bạn đã dành thời gian cho việc này. Ngay cả một lần điểm danh nhỏ cũng đáng tính. Ngày của bạn đã được nhìn thấy."
-    },
     "toasts": {
       "saveFailedTitle": "Không thể lưu",
       "saveFailedDesc": "Vui lòng thử lại.",
@@ -675,34 +670,15 @@
     "patternNote": "Gần đây bạn đã nhắc đến năng lượng thấp và giấc ngủ kém nhiều lần — đáng để theo dõi xem chúng liên quan với nhau như thế nào đối với bạn.",
     "recurringMoodNote": "Gần đây bạn đã nhắc đến cảm giác {{words}} nhiều lần.",
     "result": {
-      "whatWeHeard": "Điều chúng tôi đã nghe được",
-      "oneMoment": "chờ một chút…",
       "durationMin": "{{minutes}} phút",
-      "whatWeNoticed": "Đây là điều chúng tôi nhận thấy",
-      "patternWorthNaming": "Một mẫu hình đáng được gọi tên",
-      "validatedTitle": "Một bài kiểm tra sức khỏe tinh thần đã được xác thực",
-      "validatedBody": "Đã được vài tuần rồi — bạn có muốn làm bài WHO-5, một thước đo sức khỏe tinh thần ngắn và đã được xác thực không? Nó tách biệt với lần điểm danh hôm nay.",
-      "takeWho5": "Làm bài WHO-5 (5 câu hỏi)",
       "doingOkay": "Hôm nay bạn đang làm tốt. Hãy tiếp tục điểm danh.",
       "shapingNextSteps": "Đang xây dựng các bước tiếp theo của bạn…",
       "findingDifferent": "Đang tìm điều gì đó khác…",
-      "whatMightHelpNext": "Điều gì có thể giúp ích tiếp theo",
-      "done": "Xong",
-      "doItAgain": "Làm lại",
-      "doneForTodayEyebrow": "Xong cho hôm nay.",
       "howDidThatFeel": "Điều đó cảm thấy thế nào?",
       "notShiftingHeading": "Mọi thứ dường như chưa thay đổi",
       "notShiftingBody": "Bạn đã thử vài điều mà vẫn cảm thấy như cũ hoặc tệ hơn. Bạn xứng đáng được hỗ trợ có thể tiếp cận bạn nhanh chóng — hãy cân nhắc liên hệ đường dây khủng hoảng hoặc ai đó bạn tin tưởng.",
       "seeSupportOptions": "Xem các lựa chọn hỗ trợ",
       "talkToTheraAboutThis": "Nói chuyện với Thera về điều này",
-      "viewMyWellbeing": "Đây là điểm khởi đầu của bạn → Xem sức khỏe tinh thần của tôi",
-      "doneForTodayButton": "Xong cho hôm nay",
-      "exitWithoutActionButton": "Bỏ qua lúc này",
-      "whatIHeard": "Điều mình đã nghe",
-      "chosenForWhatYouShared": "Được chọn dựa trên những gì bạn đã chia sẻ",
-      "forConcern": "Dành cho {{concern}}",
-      "whyThisFits": "Tại sao điều này phù hợp: nó hỗ trợ phần liên quan đến {{concern}}.",
-      "talkWithTherapist": "Nói chuyện với nhà trị liệu",
       "when": {
         "rightNow": "Ngay bây giờ",
         "today": "Hôm nay",
@@ -710,10 +686,6 @@
         "whenReady": "Khi bạn sẵn sàng"
       },
       "differentThemeFallback": "Một vài điều khác để thử",
-      "whatNext": "Bạn muốn làm gì tiếp theo?",
-      "continueWithFocus": "Tiếp tục với trọng tâm của tôi",
-      "getOtherRecommendation": "Nhận đề xuất khác",
-      "comeBackTomorrow": "Quay lại vào ngày mai",
       "sameWorseAck": "Cảm ơn bạn đã nói ra. Lần này chưa thay đổi được gì cũng không sao. Những ngày khác nhau cần những điều khác nhau, nên mình hãy thử cách khác."
     },
     "noticedLabels": {

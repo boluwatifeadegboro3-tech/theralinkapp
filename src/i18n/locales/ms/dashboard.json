@@ -950,11 +950,6 @@
       "anxiousOrRestless": "Lengkapkan ini: apa yang paling saya bimbangkan ialah…",
       "default": "Lengkapkan ini: hari ini saya berasa…"
     },
-    "fallbackReflection": {
-      "heavy": "Anda datang dengan beban hari ini. Menamakannya sudah pun satu tindakan kecil menjaga diri. Biarkan petang ini terasa sedikit lebih lembut.",
-      "lighter": "Sesuatu telah berubah hari ini. Itu wajar disedari. Cuba kekal bersama rasa ringan itu sedikit lebih lama.",
-      "small": "Terima kasih kerana hadir untuk ini. Semakan yang kecil pun dikira. Hari anda telah dilihat."
-    },
     "toasts": {
       "saveFailedTitle": "Tidak dapat menyimpan",
       "saveFailedDesc": "Sila cuba lagi.",
@@ -1008,34 +1003,15 @@
     "patternNote": "Anda telah menyebut tenaga rendah dan tidur yang tidak lena beberapa kali baru-baru ini. Wajar memerhatikan bagaimana kedua-duanya berkait bagi anda.",
     "recurringMoodNote": "Anda telah menyebut berasa {{words}} beberapa kali baru-baru ini.",
     "result": {
-      "whatWeHeard": "Apa yang kami dengar",
-      "oneMoment": "sebentar…",
       "durationMin": "{{minutes}} min",
-      "whatWeNoticed": "Inilah yang kami perasan",
-      "patternWorthNaming": "Corak yang wajar dinamakan",
-      "validatedTitle": "Semakan kesejahteraan yang disahkan",
-      "validatedBody": "Sudah beberapa minggu. Mahu mengambil WHO-5, ukuran kesejahteraan ringkas yang disahkan? Ia berasingan daripada semakan hari ini.",
-      "takeWho5": "Ambil WHO-5 (5 soalan)",
       "doingOkay": "Anda baik-baik sahaja hari ini. Teruskan membuat semakan.",
       "shapingNextSteps": "Membentuk langkah seterusnya anda…",
       "findingDifferent": "Mencari sesuatu yang berbeza…",
-      "whatMightHelpNext": "Apa yang mungkin membantu seterusnya",
-      "done": "Selesai",
-      "doItAgain": "Lakukan sekali lagi",
-      "doneForTodayEyebrow": "Selesai untuk hari ini.",
       "howDidThatFeel": "Bagaimana rasanya?",
       "notShiftingHeading": "Keadaan nampaknya tidak berubah",
       "notShiftingBody": "Anda telah mencuba beberapa perkara dan masih berasa sama atau lebih teruk. Anda layak mendapat sokongan yang dapat sampai kepada anda dengan cepat. Sila pertimbangkan untuk menghubungi talian krisis atau seseorang yang anda percayai.",
       "seeSupportOptions": "Lihat pilihan sokongan",
       "talkToTheraAboutThis": "Bercakap dengan Thera tentang ini",
-      "viewMyWellbeing": "Ini titik permulaan anda → Lihat kesejahteraan saya",
-      "doneForTodayButton": "Selesai untuk hari ini",
-      "exitWithoutActionButton": "Langkau buat masa ini",
-      "whatIHeard": "Apa yang saya dengar",
-      "chosenForWhatYouShared": "Dipilih berdasarkan apa yang anda kongsi",
-      "forConcern": "Untuk {{concern}}",
-      "whyThisFits": "Mengapa ini sesuai: ia menyokong bahagian tentang {{concern}}.",
-      "talkWithTherapist": "Bercakap dengan ahli terapi",
       "when": {
         "rightNow": "Sekarang",
         "today": "Hari ini",
@@ -1043,10 +1019,6 @@
         "whenReady": "Apabila anda bersedia"
       },
       "differentThemeFallback": "Beberapa perkara berbeza untuk dicuba",
-      "whatNext": "Apakah yang anda mahu lakukan seterusnya?",
-      "continueWithFocus": "Teruskan dengan fokus saya",
-      "getOtherRecommendation": "Dapatkan cadangan lain",
-      "comeBackTomorrow": "Kembali esok",
       "sameWorseAck": "Terima kasih kerana memberitahu. Tidak mengapa jika yang ini tidak mengubah keadaan. Hari yang berbeza memerlukan perkara yang berbeza, jadi mari cuba sesuatu yang lain."
     },
     "noticedLabels": {

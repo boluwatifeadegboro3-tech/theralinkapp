@@ -2882,8 +2882,6 @@
   "What's been taking up the most space today?": "இன்று உங்கள் மனதில் அதிக இடம் பிடித்திருப்பது எது?",
   "How has that been sitting with you?": "அது உங்களுக்குள் எப்படி இருந்துவருகிறது?",
   "What's quietly helped, even a little?": "சிறிதளவாவது, சத்தமில்லாமல் உதவியது எது?",
-  "Unable to add steps": "படிகளைச் சேர்க்க முடியவில்லை",
-  "Your check-in is saved. Please try again.": "உங்கள் செக்-இன் சேமிக்கப்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்.",
   "Sharing with your therapist | Theralink": "உங்கள் சிகிச்சையாளருடன் பகிர்தல் | Theralink",
   "Choose whether to share your history with your own therapist.": "உங்கள் வரலாற்றை உங்கள் சொந்தச் சிகிச்சையாளருடன் பகிர்வதா என்று தேர்ந்தெடுங்கள்.",
   "Theralink member": "Theralink உறுப்பினர்",
@@ -3896,12 +3894,6 @@
   "You'll be able to sign back in after {{date}}.": "{{date}}-க்குப் பிறகு நீங்கள் மீண்டும் உள்நுழையலாம்.",
   "Reason given: {{reason}}": "கூறப்பட்ட காரணம்: {{reason}}",
   "If you believe this is a mistake, contact support.": "இது தவறு என்று நீங்கள் நினைத்தால், ஆதரவுக் குழுவைத் தொடர்புகொள்ளுங்கள்.",
-  "Add these steps to Today's Focus?": "இந்தப் படிகளை ‘இன்றைய கவனம்’ பகுதியில் சேர்க்கவா?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "ஏற்கெனவே உள்ள உங்கள் படிகள் அப்படியே இருக்கும். இந்தச் செக்-இன் ஏற்கெனவே வரலாற்றில் சேமிக்கப்பட்டுள்ளது.",
-  "Added to Today's Focus.": "‘இன்றைய கவனம்’ பகுதியில் சேர்க்கப்பட்டது.",
-  "Adding…": "சேர்க்கப்படுகிறது…",
-  "Add to Today's Focus": "‘இன்றைய கவனம்’ பகுதியில் சேர்",
-  "Added to Today's Focus": "‘இன்றைய கவனம்’ பகுதியில் சேர்க்கப்பட்டது",
   "Back to your check-in plan": "உங்கள் செக்-இன் திட்டத்திற்குத் திரும்புங்கள்",
   "days": "நாட்கள்",
   "Conflict": "கருத்து மோதல்",
@@ -6347,5 +6339,8 @@
   "Call": "அழைக்க",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> முகவரிக்கு அனுப்பிய இணைப்பைத் திறந்து உங்கள் கணக்கை உருவாக்கி முடிக்கவும்.",
   "Today's steps could not be made.": "இன்றைய படிகளை உருவாக்க முடியவில்லை.",
-  "Hard day on {{day}}": "{{day}}: கடினமான நாள்"
+  "Hard day on {{day}}": "{{day}}: கடினமான நாள்",
+  "One small step for now": "இப்போதைக்கு ஒரு சிறிய படி",
+  "Or try": "அல்லது முயற்சிக்கவும்",
+  "Show me something else": "வேறு ஏதாவது காட்டவும்"
 }

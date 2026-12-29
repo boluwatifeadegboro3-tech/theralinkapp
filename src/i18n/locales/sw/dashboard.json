@@ -950,11 +950,6 @@
       "anxiousOrRestless": "Kamilisha hili: kinachonihangaisha zaidi ni…",
       "default": "Kamilisha hili: leo ninahisi…"
     },
-    "fallbackReflection": {
-      "heavy": "Umefika na uzito leo. Kuutaja ni kitendo kidogo cha kujitunza tayari. Acha jioni hii iwe laini zaidi kidogo.",
-      "lighter": "Kitu kimebadilika leo. Hilo linastahili kutambuliwa. Jaribu kukaa na unyepesi huo kwa dakika zaidi.",
-      "small": "Asante kwa kujitokeza kwa hili. Hata kujisajili kidogo kunahesabika. Siku yako imeonwa."
-    },
     "toasts": {
       "saveFailedTitle": "Imeshindwa kuhifadhi",
       "saveFailedDesc": "Tafadhali jaribu tena.",
@@ -1008,34 +1003,15 @@
     "patternNote": "Umetaja nguvu ya chini na usingizi mbaya mara kadhaa hivi karibuni. Inastahili kufuatilia jinsi vinavyounganika kwako.",
     "recurringMoodNote": "Umetaja kujihisi {{words}} mara kadhaa hivi karibuni.",
     "result": {
-      "whatWeHeard": "Tulichosikia",
-      "oneMoment": "dakika moja…",
       "durationMin": "dakika {{minutes}}",
-      "whatWeNoticed": "Hiki ndicho tulichotambua",
-      "patternWorthNaming": "Mwelekeo unaostahili kutajwa",
-      "validatedTitle": "Ukaguzi wa ustawi uliothibitishwa",
-      "validatedBody": "Zimepita wiki mbili. Unataka kufanya WHO-5, kipimo kifupi, kilichothibitishwa cha ustawi? Kiko tofauti na kujisajili cha leo.",
-      "takeWho5": "Fanya WHO-5 (maswali 5)",
       "doingOkay": "Unaendelea sawa leo. Endelea kujisajili.",
       "shapingNextSteps": "Inabuni hatua zako zinazofuata…",
       "findingDifferent": "Inatafuta kitu tofauti…",
-      "whatMightHelpNext": "Kinachoweza kusaidia baadaye",
-      "done": "Imekamilika",
-      "doItAgain": "Fanya tena",
-      "doneForTodayEyebrow": "Imekamilika kwa leo.",
       "howDidThatFeel": "Hilo lilihisi vipi?",
       "notShiftingHeading": "Mambo hayaonekani kubadilika",
       "notShiftingBody": "Umejaribu mambo machache na bado unajihisi sawa au vibaya zaidi. Unastahili msaada unaoweza kukufikia haraka. Tafadhali zingatia kuwasiliana na simu ya dharura au mtu unayemwamini.",
       "seeSupportOptions": "Tazama chaguo za msaada",
       "talkToTheraAboutThis": "Ongea na Thera kuhusu hili",
-      "viewMyWellbeing": "Hii ni mahali pako pa kuanzia → Tazama ustawi wangu",
-      "doneForTodayButton": "Imekamilika kwa leo",
-      "exitWithoutActionButton": "Ruka kwa sasa",
-      "whatIHeard": "Nilichosikia",
-      "chosenForWhatYouShared": "Imechaguliwa kwa ulichoshiriki",
-      "forConcern": "Kwa {{concern}}",
-      "whyThisFits": "Kwa nini hii inafaa: inasaidia sehemu kuhusu {{concern}}.",
-      "talkWithTherapist": "Ongea na mtaalamu",
       "when": {
         "rightNow": "Sasa hivi",
         "today": "Leo",
@@ -1043,10 +1019,6 @@
         "whenReady": "Utakapokuwa tayari"
       },
       "differentThemeFallback": "Mambo machache tofauti kujaribu",
-      "whatNext": "Ungependa kufanya nini sasa?",
-      "continueWithFocus": "Endelea na lengo langu",
-      "getOtherRecommendation": "Pata pendekezo lingine",
-      "comeBackTomorrow": "Rudi kesho",
       "sameWorseAck": "Asante kwa kusema hivyo. Ni sawa kwamba hili halikubadilisha mambo. Siku tofauti zinahitaji mambo tofauti, kwa hiyo tujaribu kitu kingine."
     },
     "noticedLabels": {

@@ -618,11 +618,6 @@
       "anxiousOrRestless": "完成这句话：我最担心的是……",
       "default": "完成这句话：今天我感觉……"
     },
-    "fallbackReflection": {
-      "heavy": "你今天带着沉重而来。把它说出来已经是一种小小的关怀。愿今晚能柔和一些。",
-      "lighter": "今天有些东西发生了变化——这值得被注意到。试着再多停留在这份轻松里一会儿。",
-      "small": "谢谢你走到这一步。即使是很小的记录也很重要。你的这一天被看见了。"
-    },
     "toasts": {
       "saveFailedTitle": "保存失败",
       "saveFailedDesc": "请再试一次。",
@@ -675,34 +670,15 @@
     },
     "patternNote": "你最近多次提到精力不足和睡眠不佳——值得留意一下这两者对你来说是如何关联的。",
     "result": {
-      "whatWeHeard": "我们听到的",
-      "oneMoment": "稍等片刻…",
-      "whatWeNoticed": "我们注意到的",
-      "patternWorthNaming": "一个值得说出的规律",
-      "validatedTitle": "一次经过验证的健康状况检测",
-      "validatedBody": "已经过去几周了——要不要做一下 WHO-5，一个简短、经过验证的健康状况测量？这与今天的记录是分开的。",
-      "takeWho5": "进行 WHO-5（5 个问题）",
       "doingOkay": "你今天状态不错。继续保持记录的习惯吧。",
       "shapingNextSteps": "正在为你准备接下来的步骤…",
       "findingDifferent": "正在寻找不同的方式…",
-      "whatMightHelpNext": "接下来什么可能有帮助",
-      "done": "已完成",
-      "doItAgain": "再做一次",
-      "doneForTodayEyebrow": "今天就到这里了。",
       "howDidThatFeel": "那感觉怎么样？",
       "notShiftingHeading": "情况似乎没有变化",
       "notShiftingBody": "你已经尝试了一些方法，但仍然感觉一样甚至更糟。你值得获得能迅速联系到你的支持——考虑联系危机热线或你信任的人。",
       "seeSupportOptions": "查看支持选项",
       "talkToTheraAboutThis": "和 Thera 聊聊这件事",
-      "viewMyWellbeing": "这是你的起点 → 查看我的健康状况",
-      "doneForTodayButton": "今天就到这里",
       "durationMin": "{{minutes}} 分钟",
-      "exitWithoutActionButton": "暂时跳过",
-      "whatIHeard": "我听到的",
-      "chosenForWhatYouShared": "根据你分享的内容挑选",
-      "forConcern": "针对 {{concern}}",
-      "whyThisFits": "为什么合适：这支持了关于 {{concern}} 的部分。",
-      "talkWithTherapist": "与治疗师交谈",
       "when": {
         "rightNow": "现在",
         "today": "今天",
@@ -710,10 +686,6 @@
         "whenReady": "准备好的时候"
       },
       "differentThemeFallback": "一些不同的尝试",
-      "whatNext": "接下来你想做什么？",
-      "continueWithFocus": "继续我的重点",
-      "getOtherRecommendation": "获取其他建议",
-      "comeBackTomorrow": "明天再来",
       "sameWorseAck": "谢谢你告诉我。这次没有让情况改变，也没关系。不同的日子需要不同的东西，我们换一个试试吧。"
     },
     "noticedLabels": {

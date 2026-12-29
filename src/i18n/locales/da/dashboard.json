@@ -950,11 +950,6 @@
       "anxiousOrRestless": "Afslut sætningen: det, jeg er mest bekymret for, er…",
       "default": "Afslut sætningen: i dag føler jeg mig…"
     },
-    "fallbackReflection": {
-      "heavy": "Du kom med en tyngde i dag. At sætte ord på den er allerede en lille omsorgshandling. Lad denne aften være lidt blidere.",
-      "lighter": "Noget ændrede sig i dag. Det er værd at bemærke. Prøv at blive i lettheden et øjeblik længere.",
-      "small": "Tak, fordi du mødte op til dette. Selv et lille tjek-ind tæller. Din dag er blevet set."
-    },
     "toasts": {
       "saveFailedTitle": "Kunne ikke gemme",
       "saveFailedDesc": "Prøv venligst igen.",
@@ -1008,34 +1003,15 @@
     "patternNote": "Du har nævnt lav energi og dårlig søvn flere gange for nylig. Det er værd at holde øje med, hvordan de hænger sammen for dig.",
     "recurringMoodNote": "Du har nævnt, at du føler dig {{words}}, flere gange for nylig.",
     "result": {
-      "whatWeHeard": "Hvad vi hørte",
-      "oneMoment": "et øjeblik…",
       "durationMin": "{{minutes}} min.",
-      "whatWeNoticed": "Her er, hvad vi lagde mærke til",
-      "patternWorthNaming": "Et mønster, der er værd at nævne",
-      "validatedTitle": "Et valideret velværetjek",
-      "validatedBody": "Det er et par uger siden. Vil du tage WHO-5, et kort, valideret mål for velvære? Det er adskilt fra dagens tjek-ind.",
-      "takeWho5": "Tag WHO-5 (5 spørgsmål)",
       "doingOkay": "Du har det okay i dag. Bliv ved med at tjekke ind.",
       "shapingNextSteps": "Former dine næste skridt…",
       "findingDifferent": "Finder noget andet…",
-      "whatMightHelpNext": "Hvad der kan hjælpe nu",
-      "done": "Færdig",
-      "doItAgain": "Gør det igen",
-      "doneForTodayEyebrow": "Færdig for i dag.",
       "howDidThatFeel": "Hvordan føltes det?",
       "notShiftingHeading": "Tingene ser ikke ud til at ændre sig",
       "notShiftingBody": "Du har prøvet et par ting og har det stadig på samme måde eller værre. Du fortjener støtte, der kan nå dig hurtigt. Overvej venligst at kontakte en krisetelefon eller en, du har tillid til.",
       "seeSupportOptions": "Se støttemuligheder",
       "talkToTheraAboutThis": "Tal med Thera om dette",
-      "viewMyWellbeing": "Dette er dit udgangspunkt → Se min velvære",
-      "doneForTodayButton": "Færdig for i dag",
-      "exitWithoutActionButton": "Spring over for nu",
-      "whatIHeard": "Hvad jeg hørte",
-      "chosenForWhatYouShared": "Valgt ud fra det, du delte",
-      "forConcern": "Til {{concern}}",
-      "whyThisFits": "Hvorfor dette passer: det støtter den del, der handler om {{concern}}.",
-      "talkWithTherapist": "Tal med en terapeut",
       "when": {
         "rightNow": "Lige nu",
         "today": "I dag",
@@ -1043,10 +1019,6 @@
         "whenReady": "Når du er klar"
       },
       "differentThemeFallback": "Et par forskellige ting at prøve",
-      "whatNext": "Hvad vil du gerne gøre nu?",
-      "continueWithFocus": "Fortsæt med mit fokus",
-      "getOtherRecommendation": "Få en anden anbefaling",
-      "comeBackTomorrow": "Kom tilbage i morgen",
       "sameWorseAck": "Tak, fordi du siger det. Det er okay, at denne ikke ændrede noget. Forskellige dage kræver forskellige ting, så lad os prøve noget andet."
     },
     "noticedLabels": {
