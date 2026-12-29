@@ -2035,9 +2035,6 @@
   "The inner critic": "Внутренний критик",
   "Short reads": "Короткие тексты",
   "Sign in or create an account": "Войдите или создайте аккаунт",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Мы отправили ссылку на <strong>{{email}}</strong>. Откройте её, чтобы завершить создание аккаунта.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Не видите письма? Проверьте папку «Спам» или вернитесь и проверьте адрес.",
-  "Back to log in": "Вернуться ко входу",
   "What's been taking up the most space today?": "Что сегодня занимало больше всего места?",
   "How has that been sitting with you?": "Как вам с этим?",
   "What's quietly helped, even a little?": "Что незаметно помогло, хотя бы немного?",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "Пауза для заземления",
   "Sleep sounds": "Звуки для сна",
   "Find one starting point": "Найти, с чего начать",
-  "Check your inbox": "Проверьте почту",
   "Therapist": "Терапевт",
   "Therapist's name": "Имя терапевта",
   "Therapist's email": "Email терапевта",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Бесплатно, днём и ночью",
   "If you are in danger": "Если тебе угрожает опасность",
   "More help, or change country": "Другая помощь или смена страны",
-  "Call": "Позвонить"
+  "Call": "Позвонить",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Откройте ссылку, которую мы отправили на <strong>{{email}}</strong>, чтобы завершить создание аккаунта."
 }

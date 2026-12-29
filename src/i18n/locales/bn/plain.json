@@ -1783,7 +1783,6 @@
   "A grounding pause": "একটি গ্রাউন্ডিং বিরতি",
   "Sleep sounds": "ঘুমের শব্দ",
   "Find one starting point": "শুরু করার একটি জায়গা খুঁজুন",
-  "Check your inbox": "আপনার ইনবক্স দেখুন",
   "Therapist": "থেরাপিস্ট",
   "Therapist's name": "থেরাপিস্টের নাম",
   "Therapist's email": "থেরাপিস্টের ইমেইল",
@@ -4414,9 +4413,6 @@
   "The inner critic": "ভেতরের সমালোচক",
   "Short reads": "ছোট লেখা",
   "Sign in or create an account": "সাইন ইন করুন বা অ্যাকাউন্ট খুলুন",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "<strong>{{email}}</strong> ঠিকানায় একটি লিংক পাঠিয়েছি। অ্যাকাউন্ট খোলা শেষ করতে সেটি খুলুন।",
-  "Can't see it? Check your spam folder, or go back and check the address.": "দেখতে পাচ্ছেন না? স্প্যাম ফোল্ডার দেখুন, অথবা ফিরে গিয়ে ঠিকানাটি মিলিয়ে নিন।",
-  "Back to log in": "লগ ইনে ফিরে যান",
   "What's been taking up the most space today?": "আজ মনের সবচেয়ে বেশি জায়গা জুড়ে কী ছিল?",
   "How has that been sitting with you?": "সেটা আপনার মনে কেমন লাগছে?",
   "What's quietly helped, even a little?": "চুপিসারে একটু হলেও কী সাহায্য করেছে?",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "বিনামূল্যে, দিন বা রাত",
   "If you are in danger": "আপনি যদি বিপদে থাকেন",
   "More help, or change country": "আরও সহায়তা, বা দেশ বদলান",
-  "Call": "কল করুন"
+  "Call": "কল করুন",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> ঠিকানায় পাঠানো লিংকটি খুলে অ্যাকাউন্ট তৈরি শেষ করুন।"
 }

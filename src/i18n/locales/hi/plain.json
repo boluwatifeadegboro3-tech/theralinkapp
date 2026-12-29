@@ -2639,9 +2639,6 @@
   "The inner critic": "अंदर का आलोचक",
   "Short reads": "छोटे लेख",
   "Sign in or create an account": "साइन इन करें या खाता बनाएँ",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "हमने <strong>{{email}}</strong> पर एक लिंक भेजा है। अपना खाता पूरा बनाने के लिए उसे खोलें।",
-  "Can't see it? Check your spam folder, or go back and check the address.": "नहीं दिख रहा? अपना स्पैम फ़ोल्डर देखें, या वापस जाकर पता जाँचें।",
-  "Back to log in": "लॉग इन पर वापस जाएँ",
   "What's been taking up the most space today?": "आज आपके मन में सबसे ज़्यादा जगह किस बात ने घेरी है?",
   "How has that been sitting with you?": "इससे आपको अंदर कैसा महसूस हो रहा है?",
   "What's quietly helped, even a little?": "चुपचाप किस चीज़ से मदद मिली है, थोड़ी-सी ही सही?",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "ग्राउंडिंग के लिए एक ठहराव",
   "Sleep sounds": "नींद की ध्वनियाँ",
   "Find one starting point": "शुरुआत का एक सिरा ढूँढें",
-  "Check your inbox": "अपना इनबॉक्स देखें",
   "Therapist": "थेरेपिस्ट",
   "Therapist's name": "थेरेपिस्ट का नाम",
   "Therapist's email": "थेरेपिस्ट का ईमेल",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "मुफ़्त, दिन हो या रात",
   "If you are in danger": "अगर आप ख़तरे में हैं",
   "More help, or change country": "और मदद, या देश बदलें",
-  "Call": "कॉल करें"
+  "Call": "कॉल करें",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> पर भेजा गया लिंक खोलें और अपना खाता बनाना पूरा करें।"
 }

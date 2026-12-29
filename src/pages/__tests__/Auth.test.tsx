@@ -1,6 +1,6 @@
 import { axe } from "jest-axe";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
+import { act, render, screen, fireEvent, waitFor } from "@/test/test-utils";
 import { mockSupabaseClient } from "@/test/mocks/supabase";
 
 // Mock supabase client
@@ -230,6 +230,31 @@ describe("Auth Page", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
     expect(screen.getByLabelText("Email")).toHaveValue("ada@example.com");
+  });
+
+  it("after sign-up, the confirmation email can be sent again, and Back keeps the address", async () => {
+    vi.useFakeTimers();
+    try {
+      const resend = vi.fn().mockResolvedValue({ error: { name: "AuthRetryableFetchError", status: 0, message: "Failed to fetch" } });
+      (mockSupabaseClient.auth as unknown as { resend: typeof resend }).resend = resend;
+      const signUp = vi.fn().mockResolvedValue({ error: null, data: { user: null, session: null } });
+      mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn: vi.fn(), signUp });
+      renderAuth({ initialEntries: ["/auth?mode=signup&role=client"] });
+      fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
+      fireEvent.change(screen.getByLabelText("Password"), { target: { value: "quiet-river-29" } });
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Create account" })); });
+      expect(screen.getByRole("heading", { name: "Check your inbox" })).toBeInTheDocument();
+      expect(screen.getByText(/to finish creating your account/)).toHaveTextContent("ada@example.com");
+
+      for (let i = 0; i < 60; i += 1) act(() => { vi.advanceTimersByTime(1000); });
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Send again" })); });
+      expect(resend).toHaveBeenCalledWith(expect.objectContaining({ type: "signup", email: "ada@example.com" }));
+      expect(screen.getByRole("alert")).toHaveTextContent("Please check your connection and try again.");
+
+      fireEvent.click(screen.getByRole("button", { name: "Back" }));
+      expect(screen.getByLabelText("Email")).toHaveValue("ada@example.com");
+      expect(screen.queryByRole("alert")).toBeNull();
+    } finally { vi.useRealTimers(); }
   });
 
   it("forgot password keeps the email, has one way back, and says plainly what went wrong", async () => {

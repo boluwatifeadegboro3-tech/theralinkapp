@@ -2509,9 +2509,6 @@
   "The inner critic": "Pengkritik dalaman",
   "Short reads": "Bacaan ringkas",
   "Sign in or create an account": "Log masuk atau buat akaun",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Kami telah menghantar pautan ke <strong>{{email}}</strong>. Buka pautan itu untuk selesai membuat akaun anda.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Tidak nampak? Semak folder spam anda, atau kembali dan semak alamat itu.",
-  "Back to log in": "Kembali ke log masuk",
   "What's been taking up the most space today?": "Apa yang paling banyak mengambil ruang hari ini?",
   "How has that been sitting with you?": "Bagaimana rasanya bagi anda?",
   "What's quietly helped, even a little?": "Apa yang diam-diam membantu, walaupun sedikit?",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "Jeda untuk kembali tenang",
   "Sleep sounds": "Bunyi untuk tidur",
   "Find one starting point": "Cari satu titik permulaan",
-  "Check your inbox": "Semak peti masuk anda",
   "Therapist": "Ahli terapi",
   "Therapist's name": "Nama ahli terapi",
   "Therapist's email": "E-mel ahli terapi",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Percuma, siang dan malam",
   "If you are in danger": "Jika anda dalam bahaya",
   "More help, or change country": "Bantuan lain, atau tukar negara",
-  "Call": "Telefon"
+  "Call": "Telefon",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Buka pautan yang kami hantar ke <strong>{{email}}</strong> untuk selesai membuat akaun anda."
 }

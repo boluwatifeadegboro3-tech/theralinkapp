@@ -1783,7 +1783,6 @@
   "A grounding pause": "Sandaling pag-ground",
   "Sleep sounds": "Mga tunog pantulog",
   "Find one starting point": "Humanap ng isang panimula",
-  "Check your inbox": "Tingnan ang iyong inbox",
   "Therapist": "Therapist",
   "Therapist's name": "Pangalan ng therapist",
   "Therapist's email": "Email ng therapist",
@@ -2081,9 +2080,6 @@
   "The inner critic": "Ang mapanuring boses sa loob",
   "Short reads": "Mga maikling babasahin",
   "Sign in or create an account": "Mag-sign in o gumawa ng account",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Nagpadala kami ng link sa <strong>{{email}}</strong>. Buksan ito para matapos ang paggawa ng iyong account.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Hindi mo makita? Tingnan ang spam folder mo, o bumalik at suriin ang address.",
-  "Back to log in": "Bumalik sa pag-log in",
   "What's been taking up the most space today?": "Ano ang pinakaokupado sa isip mo ngayong araw?",
   "How has that been sitting with you?": "Kumusta ang pakiramdam mo rito?",
   "What's quietly helped, even a little?": "Ano ang tahimik na nakatulong, kahit kaunti?",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Libre, araw o gabi",
   "If you are in danger": "Kung nasa panganib ka",
   "More help, or change country": "Higit pang tulong, o palitan ang bansa",
-  "Call": "Tumawag"
+  "Call": "Tumawag",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Buksan ang link na ipinadala namin sa <strong>{{email}}</strong> para matapos ang paggawa ng iyong account."
 }

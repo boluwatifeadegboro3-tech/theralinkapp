@@ -4701,9 +4701,6 @@
   "The inner critic": "A voz crítica interior",
   "Short reads": "Leituras curtas",
   "Sign in or create an account": "Iniciar sessão ou criar uma conta",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Enviámos uma ligação para <strong>{{email}}</strong>. Abra-a para terminar de criar a sua conta.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Não a encontra? Veja a pasta de spam ou volte atrás e confirme o endereço.",
-  "Back to log in": "Voltar ao início de sessão",
   "What's been taking up the most space today?": "O que tem ocupado mais espaço hoje?",
   "How has that been sitting with you?": "Como tem lidado com isso cá dentro?",
   "What's quietly helped, even a little?": "O que ajudou, discretamente, mesmo que pouco?",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "Uma pausa de ancoragem",
   "Sleep sounds": "Sons para dormir",
   "Find one starting point": "Encontrar um ponto de partida",
-  "Check your inbox": "Verifique sua caixa de entrada",
   "Therapist": "Terapeuta",
   "Therapist's name": "Nome do terapeuta",
   "Therapist's email": "E-mail do terapeuta",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Grátis, de dia e de noite",
   "If you are in danger": "Se estiveres em perigo",
   "More help, or change country": "Mais ajuda ou mudar de país",
-  "Call": "Ligar"
+  "Call": "Ligar",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Abra a ligação que enviámos para <strong>{{email}}</strong> para terminar de criar a sua conta."
 }

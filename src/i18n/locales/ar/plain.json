@@ -2959,9 +2959,6 @@
   "The inner critic": "الناقد الداخلي",
   "Short reads": "قراءات قصيرة",
   "Sign in or create an account": "سجّل الدخول أو أنشئ حسابًا",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "أرسلنا رابطًا إلى <strong>{{email}}</strong>. افتحه لإكمال إنشاء حسابك.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "لا تجده؟ تحقّق من مجلد الرسائل غير المرغوب فيها، أو ارجع وتأكد من العنوان.",
-  "Back to log in": "العودة إلى تسجيل الدخول",
   "What's been taking up the most space today?": "ما الذي شغل أكبر مساحة من يومك؟",
   "How has that been sitting with you?": "كيف كان وقع ذلك عليك؟",
   "What's quietly helped, even a little?": "ما الذي ساعدك بهدوء، ولو قليلًا؟",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "وقفة لاستعادة التوازن",
   "Sleep sounds": "أصوات للنوم",
   "Find one starting point": "ابحث عن نقطة بداية واحدة",
-  "Check your inbox": "تفقد بريدك الوارد",
   "Therapist": "المعالج",
   "Therapist's name": "اسم المعالج",
   "Therapist's email": "البريد الإلكتروني للمعالج",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "مجاني، ليلًا ونهارًا",
   "If you are in danger": "إذا كنت في خطر",
   "More help, or change country": "مزيد من المساعدة أو تغيير البلد",
-  "Call": "اتصل"
+  "Call": "اتصل",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "افتح الرابط الذي أرسلناه إلى <strong>{{email}}</strong> لإكمال إنشاء حسابك."
 }

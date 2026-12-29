@@ -2052,9 +2052,6 @@
   "The inner critic": "Ο εσωτερικός κριτής",
   "Short reads": "Σύντομα κείμενα",
   "Sign in or create an account": "Συνδεθείτε ή δημιουργήστε λογαριασμό",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Στείλαμε έναν σύνδεσμο στο <strong>{{email}}</strong>. Ανοίξτε τον για να ολοκληρώσετε τη δημιουργία του λογαριασμού σας.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Δεν το βλέπετε; Κοιτάξτε στα ανεπιθύμητα ή γυρίστε πίσω και ελέγξτε τη διεύθυνση.",
-  "Back to log in": "Πίσω στη σύνδεση",
   "What's been taking up the most space today?": "Τι έπιασε τον περισσότερο χώρο σήμερα;",
   "How has that been sitting with you?": "Πώς σας κάθεται αυτό;",
   "What's quietly helped, even a little?": "Τι βοήθησε σιωπηλά, έστω και λίγο;",
@@ -3835,7 +3832,6 @@
   "A grounding pause": "Μια παύση γείωσης",
   "Sleep sounds": "Ήχοι ύπνου",
   "Find one starting point": "Βρείτε ένα σημείο εκκίνησης",
-  "Check your inbox": "Ελέγξτε τα εισερχόμενά σας",
   "Therapist": "Θεραπευτής",
   "Therapist's name": "Όνομα θεραπευτή",
   "Therapist's email": "Email θεραπευτή",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Δωρεάν, μέρα και νύχτα",
   "If you are in danger": "Αν βρίσκεσαι σε κίνδυνο",
   "More help, or change country": "Περισσότερη βοήθεια ή αλλαγή χώρας",
-  "Call": "Κλήση"
+  "Call": "Κλήση",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ανοίξτε τον σύνδεσμο που στείλαμε στο <strong>{{email}}</strong> για να ολοκληρώσετε τη δημιουργία του λογαριασμού σας."
 }

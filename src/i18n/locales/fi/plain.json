@@ -2782,7 +2782,6 @@
   "A grounding pause": "Maadoittava tauko",
   "Sleep sounds": "Uniäänet",
   "Find one starting point": "Löydä yksi aloituskohta",
-  "Check your inbox": "Tarkista sähköpostisi",
   "Therapist": "Terapeutti",
   "Therapist's name": "Terapeutin nimi",
   "Therapist's email": "Terapeutin sähköposti",
@@ -4420,9 +4419,6 @@
   "The inner critic": "Sisäinen arvostelija",
   "Short reads": "Lyhyet lukukappaleet",
   "Sign in or create an account": "Kirjaudu sisään tai luo tili",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Lähetimme linkin osoitteeseen <strong>{{email}}</strong>. Avaa se, niin tilisi luominen valmistuu.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Etkö löydä viestiä? Katso roskapostikansiosta tai palaa takaisin ja tarkista osoite.",
-  "Back to log in": "Takaisin kirjautumiseen",
   "What's been taking up the most space today?": "Mikä on vienyt tänään eniten tilaa?",
   "How has that been sitting with you?": "Miltä se on sinusta tuntunut?",
   "What's quietly helped, even a little?": "Mikä on kaikessa hiljaisuudessa auttanut, edes vähän?",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Maksuton, päivin ja öin",
   "If you are in danger": "Jos olet vaarassa",
   "More help, or change country": "Lisää apua tai vaihda maata",
-  "Call": "Soita"
+  "Call": "Soita",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Avaa linkki, jonka lähetimme osoitteeseen <strong>{{email}}</strong>, niin tilisi luominen valmistuu."
 }

@@ -1783,7 +1783,6 @@
   "A grounding pause": "Nkwụsịtụ iji dozie onwe gị",
   "Sleep sounds": "Ụda ụra",
   "Find one starting point": "Chọta otu ebe ị ga-amalite",
-  "Check your inbox": "Lelee igbe ozi gị",
   "Therapist": "Onye Nduzi",
   "Therapist's name": "Aha onye nduzi",
   "Therapist's email": "Email onye nduzi",
@@ -3546,9 +3545,6 @@
   "The inner critic": "Olu na-akatọ gị n'ime",
   "Short reads": "Ihe ọgụgụ nkenke",
   "Sign in or create an account": "Banye ma ọ bụ mepee akaụntụ",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Anyị zigara njikọ na <strong>{{email}}</strong>. Mepee ya iji mechaa imepe akaụntụ gị.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Ị hụghị ya? Lelee folda spam gị, ma ọ bụ laghachi ma lelee adreesị ahụ.",
-  "Back to log in": "Laghachi na nbanye",
   "What's been taking up the most space today?": "Gịnị kacha were ohere n'uche gị taa?",
   "How has that been sitting with you?": "Kedu otú nke ahụ dị gị n'obi?",
   "What's quietly helped, even a little?": "Gịnị ji nwayọọ nyere gị aka, ọbụlagodi ntakịrị?",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "N'efu, ehihie na abalị",
   "If you are in danger": "Ọ bụrụ na ị nọ n'ihe egwu",
   "More help, or change country": "Enyemaka ọzọ, ma ọ bụ gbanwee obodo",
-  "Call": "Kpọọ"
+  "Call": "Kpọọ",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Mepee njikọ anyị zigara na <strong>{{email}}</strong> iji mechaa imepe akaụntụ gị."
 }

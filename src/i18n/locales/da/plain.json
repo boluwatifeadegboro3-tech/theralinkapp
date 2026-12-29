@@ -1783,7 +1783,6 @@
   "A grounding pause": "En pause med jordforbindelse",
   "Sleep sounds": "Søvnlyde",
   "Find one starting point": "Find ét sted at starte",
-  "Check your inbox": "Tjek din indbakke",
   "Therapist": "Terapeut",
   "Therapist's name": "Terapeutens navn",
   "Therapist's email": "Terapeutens e-mail",
@@ -4808,9 +4807,6 @@
   "The inner critic": "Den indre kritiker",
   "Short reads": "Korte læsninger",
   "Sign in or create an account": "Log ind, eller opret en konto",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Vi har sendt et link til <strong>{{email}}</strong>. Åbn det for at gøre din konto færdig.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Kan du ikke se den? Tjek din spammappe, eller gå tilbage og tjek adressen.",
-  "Back to log in": "Tilbage til login",
   "What's been taking up the most space today?": "Hvad har fyldt mest i dag?",
   "How has that been sitting with you?": "Hvordan har du haft det med det?",
   "What's quietly helped, even a little?": "Hvad har stille og roligt hjulpet, bare lidt?",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Gratis, dag og nat",
   "If you are in danger": "Hvis du er i fare",
   "More help, or change country": "Mere hjælp, eller skift land",
-  "Call": "Ring"
+  "Call": "Ring",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Åbn linket, vi har sendt til <strong>{{email}}</strong>, for at gøre din konto færdig."
 }

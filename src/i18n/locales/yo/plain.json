@@ -2071,9 +2071,6 @@
   "The inner critic": "Lámèyítọ́ inú",
   "Short reads": "Àwọn kíkà kúkúrú",
   "Sign in or create an account": "Wọlé tàbí ṣí àkáǹtì",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "A ti fi ìlínkì ránṣẹ́ sí <strong>{{email}}</strong>. Ṣí i láti parí ṣíṣí àkáǹtì rẹ.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Ṣé o kò rí i? Wo àpótí spam rẹ, tàbí padà lọ yẹ àdírẹ́sì náà wò.",
-  "Back to log in": "Padà sí ìwọlé",
   "What's been taking up the most space today?": "Kí ló ti gba ọkàn rẹ jùlọ lónìí?",
   "How has that been sitting with you?": "Báwo ni ìyẹn ṣe ń rí lára rẹ?",
   "What's quietly helped, even a little?": "Kí ló ti ràn ọ́ lọ́wọ́ ní ìdákẹ́jẹ́, kódà bó ṣe díẹ̀?",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "Ìdánudúró láti fìdí balẹ̀",
   "Sleep sounds": "Ohùn fún oorun",
   "Find one starting point": "Wá ibi kan láti bẹ̀rẹ̀",
-  "Check your inbox": "Ṣàyẹ̀wò àpótí ìránṣẹ́ rẹ",
   "Therapist": "Onímọ̀-Ìtọ́jú",
   "Therapist's name": "Orúkọ onímọ̀-ìtọ́jú",
   "Therapist's email": "Í-méèlì onímọ̀-ìtọ́jú",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Ọ̀fẹ́ ni, lọ́sàn-án àti lóru",
   "If you are in danger": "Tí o bá wà nínú ewu",
   "More help, or change country": "Ìrànlọ́wọ́ síi, tàbí yí orílẹ̀-èdè padà",
-  "Call": "Pè"
+  "Call": "Pè",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ṣí ìlínkì tí a fi ránṣẹ́ sí <strong>{{email}}</strong> láti parí ṣíṣí àkáǹtì rẹ."
 }

@@ -2782,7 +2782,6 @@
   "A grounding pause": "Một phút dừng để tiếp đất",
   "Sleep sounds": "Âm thanh giúp ngủ",
   "Find one starting point": "Tìm một điểm bắt đầu",
-  "Check your inbox": "Kiểm tra hộp thư của bạn",
   "Therapist": "Nhà trị liệu",
   "Therapist's name": "Tên chuyên gia trị liệu",
   "Therapist's email": "Email chuyên gia trị liệu",
@@ -5477,9 +5476,6 @@
   "The inner critic": "Tiếng nói phê phán bên trong",
   "Short reads": "Bài đọc ngắn",
   "Sign in or create an account": "Đăng nhập hoặc tạo tài khoản",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Chúng tôi đã gửi một liên kết đến <strong>{{email}}</strong>. Hãy mở liên kết đó để hoàn tất việc tạo tài khoản.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Không thấy email? Hãy kiểm tra thư mục thư rác, hoặc quay lại và kiểm tra địa chỉ.",
-  "Back to log in": "Quay lại đăng nhập",
   "What's been taking up the most space today?": "Hôm nay điều gì chiếm nhiều chỗ nhất trong bạn?",
   "How has that been sitting with you?": "Bạn cảm thấy thế nào khi mang điều đó theo mình?",
   "What's quietly helped, even a little?": "Điều gì đã âm thầm giúp ích, dù chỉ một chút?",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Miễn phí, cả ngày lẫn đêm",
   "If you are in danger": "Nếu bạn đang gặp nguy hiểm",
   "More help, or change country": "Thêm trợ giúp, hoặc đổi quốc gia",
-  "Call": "Gọi"
+  "Call": "Gọi",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Mở liên kết chúng tôi đã gửi đến <strong>{{email}}</strong> để hoàn tất việc tạo tài khoản."
 }

@@ -342,6 +342,20 @@ export default function Auth() {
     }
     setLinkSentTo(address);
   };
+  const resendConfirmation = async () => {
+    if (!confirmEmailSentTo) return;
+    setFormError(null);
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: confirmEmailSentTo,
+      options: { emailRedirectTo: withEmailLanguage(`${window.location.origin}/`, i18n.language) },
+    });
+    if (!error) return;
+    const failure = classifySignInFailure(error);
+    setFormError(failure === 'rate-limit' ? t('errors.rateLimited.description')
+      : failure === 'network' ? say('Please check your connection and try again.')
+      : t('errors.generic'));
+  };
   const sendPasswordLink = async () => {
     const address = email.trim();
     setFormError(null);
@@ -736,41 +750,35 @@ export default function Auth() {
     );
   }
 
-  if (confirmEmailSentTo) {
-    return (
-      <div className="auth-page min-h-screen flex items-center justify-center bg-background px-6">
-        <div className="w-full max-w-md rounded-3xl border border-border bg-card p-8 text-center shadow-sm space-y-4">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-            <Mail className="h-6 w-6 text-primary" aria-hidden="true" />
-          </div>
-          <h1 className="font-display text-3xl text-foreground">{say('Check your inbox')}</h1>
-          <p className="text-sm text-muted-foreground">
-            {withParts(say('We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.', { email: confirmEmailSentTo }), { strong: (words) => <strong className="text-foreground">{words}</strong> })}
-          </p>
-          <p className="text-xs text-muted-foreground">{say("Can't see it? Check your spam folder, or go back and check the address.")}</p>
-          <Button variant="outline" className="rounded-full" onClick={() => { setConfirmEmailSentTo(null); handleModeChange('login'); }}>
-            {say('Back to log in')}
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
   // ── Email form: split layout on desktop, stacked on mobile ──
   const wrongPassword = credentialsFailed && mode === 'login' && !mfaFactorId;
   return (
     <AuthPhotoFrame
       onBack={() => {
         if (mfaFactorId) { setMfaFactorId(null); setMfaCode(''); return; }
+        // Back to the form as they left it, so a mistyped address is quick to fix.
+        if (confirmEmailSentTo) { setConfirmEmailSentTo(null); setFormError(null); return; }
         if (linkSentTo) { setLinkSentTo(null); setFormError(null); return; }
         if (mode === 'login' || mode === 'signup') { setFormError(null); setCredentialsFailed(false); setShowEmail(false); return; }
         if (mode === 'reset') { handleModeChange('login'); setShowEmail(true); return; }
         navigate('/');
       }}
     >
-        {linkSentTo && (mode === 'login' || mode === 'reset') && !mfaFactorId ? (
+        {confirmEmailSentTo ? (
           <CheckInbox
-            address={linkSentTo}
+            key="confirm"
+            problem={formError}
+            onSendAgain={resendConfirmation}
+            message={withParts(say('Open the link we sent to <strong>{{email}}</strong> to finish creating your account.', { email: confirmEmailSentTo }), {
+              strong: (words) => <strong className="block break-words font-semibold text-foreground"><bdi>{words}</bdi></strong>,
+            })}
+          />
+        ) : linkSentTo && (mode === 'login' || mode === 'reset') && !mfaFactorId ? (
+          <CheckInbox
+            message={<>
+              {t('authPage.linkOnItsWay')}{' '}
+              <strong className="block break-words font-semibold text-foreground"><bdi>{linkSentTo}</bdi></strong>
+            </>}
             problem={formError}
             onSendAgain={mode === 'reset' ? sendPasswordLink : sendSignInLink}
           />

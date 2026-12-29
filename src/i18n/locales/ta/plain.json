@@ -2879,9 +2879,6 @@
   "The inner critic": "உள்விமர்சகர்",
   "Short reads": "சிறு வாசிப்புகள்",
   "Sign in or create an account": "உள்நுழையுங்கள் அல்லது கணக்கை உருவாக்குங்கள்",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "<strong>{{email}}</strong> முகவரிக்கு ஓர் இணைப்பை அனுப்பியுள்ளோம். உங்கள் கணக்கை உருவாக்கி முடிக்க அதைத் திறங்கள்.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "காணவில்லையா? உங்கள் ஸ்பேம் கோப்புறையைப் பாருங்கள், அல்லது பின்சென்று முகவரியைச் சரிபாருங்கள்.",
-  "Back to log in": "உள்நுழைவுக்குத் திரும்பு",
   "What's been taking up the most space today?": "இன்று உங்கள் மனதில் அதிக இடம் பிடித்திருப்பது எது?",
   "How has that been sitting with you?": "அது உங்களுக்குள் எப்படி இருந்துவருகிறது?",
   "What's quietly helped, even a little?": "சிறிதளவாவது, சத்தமில்லாமல் உதவியது எது?",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "நிலைப்படுத்தும் ஒரு சிறு இடைவேளை",
   "Sleep sounds": "தூக்கத்துக்கான ஒலிகள்",
   "Find one starting point": "தொடங்க ஒரு இடத்தைக் கண்டறியுங்கள்",
-  "Check your inbox": "உங்கள் இன்பாக்ஸைச் சரிபாருங்கள்",
   "Therapist": "சிகிச்சையாளர்",
   "Therapist's name": "சிகிச்சையாளரின் பெயர்",
   "Therapist's email": "சிகிச்சையாளரின் மின்னஞ்சல்",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "இலவசம், பகலும் இரவும்",
   "If you are in danger": "நீங்கள் ஆபத்தில் இருந்தால்",
   "More help, or change country": "மேலும் உதவி, அல்லது நாட்டை மாற்று",
-  "Call": "அழைக்க"
+  "Call": "அழைக்க",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> முகவரிக்கு அனுப்பிய இணைப்பைத் திறந்து உங்கள் கணக்கை உருவாக்கி முடிக்கவும்."
 }
