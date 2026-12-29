@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Binciken da ke ƙasa game da waɗannan hanyoyi da jerin tambayoyi ne. Ba a riga an gwada Theralink kansa a binciken asibiti ba.",
   "What are you going through?": "Me kake fuskanta?",
   "Pick a topic.": "Zaɓi wani batu.",
-  "See all {{number}} topics": "Duk batutuwa ({{number}})",
   "Understand it": "Fahimce shi",
   "Short reads. A few minutes each.": "Gajerun rubuce-rubuce. Mintuna kaɗan kowanne.",
   "Work on it": "Yi aiki a kai",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Rana mai wuya a {{day}}",
   "One small step for now": "Ƙaramin mataki ɗaya a yanzu",
   "Or try": "Ko gwada",
-  "Show me something else": "Nuna min wani abu dabam"
+  "Show me something else": "Nuna min wani abu dabam",
+  "Short reads for what you're going through.": "Gajerun rubuce-rubuce kan abin da kake fuskanta."
 }

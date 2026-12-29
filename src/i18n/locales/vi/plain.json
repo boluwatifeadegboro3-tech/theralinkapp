@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Nghiên cứu dưới đây nói về các phương pháp và bảng câu hỏi này. Bản thân Theralink chưa được thử nghiệm trong nghiên cứu lâm sàng.",
   "What are you going through?": "Bạn đang trải qua điều gì?",
   "Pick a topic.": "Chọn một chủ đề.",
-  "See all {{number}} topics": "Xem tất cả {{number}} chủ đề",
   "Understand it": "Hiểu về nó",
   "Short reads. A few minutes each.": "Bài đọc ngắn. Mỗi bài vài phút.",
   "Work on it": "Làm việc với nó",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "{{day}} là một ngày khó khăn",
   "One small step for now": "Một bước nhỏ cho lúc này",
   "Or try": "Hoặc thử",
-  "Show me something else": "Cho tôi xem cách khác"
+  "Show me something else": "Cho tôi xem cách khác",
+  "Short reads for what you're going through.": "Những bài đọc ngắn cho điều bạn đang trải qua."
 }

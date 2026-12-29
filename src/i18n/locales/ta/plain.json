@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "கீழே உள்ள ஆய்வுகள் இந்த முறைகள் மற்றும் வினாத்தாள்களைப் பற்றியவை. Theralink இன்னும் எந்த மருத்துவ ஆய்விலும் சோதிக்கப்படவில்லை.",
   "What are you going through?": "நீங்கள் எதைக் கடந்து கொண்டிருக்கிறீர்கள்?",
   "Pick a topic.": "ஒரு தலைப்பைத் தேர்வுசெய்யுங்கள்.",
-  "See all {{number}} topics": "எல்லா தலைப்புகளும் ({{number}})",
   "Understand it": "புரிந்துகொள்ளுங்கள்",
   "Short reads. A few minutes each.": "சிறு வாசிப்புகள். ஒவ்வொன்றும் சில நிமிடங்கள்.",
   "Work on it": "இதில் வேலை செய்யுங்கள்",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "{{day}}: கடினமான நாள்",
   "One small step for now": "இப்போதைக்கு ஒரு சிறிய படி",
   "Or try": "அல்லது முயற்சிக்கவும்",
-  "Show me something else": "வேறு ஏதாவது காட்டவும்"
+  "Show me something else": "வேறு ஏதாவது காட்டவும்",
+  "Short reads for what you're going through.": "நீங்கள் கடந்து செல்வதற்கான சிறு வாசிப்புகள்."
 }

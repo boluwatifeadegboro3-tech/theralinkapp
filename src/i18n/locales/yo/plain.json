@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Ìwádìí tó wà nísàlẹ̀ jẹ́ nípa àwọn ọ̀nà àti ìbéèrè wọ̀nyí. A kò tíì dán Theralink fúnra rẹ̀ wò nínú ìwádìí ìṣègùn.",
   "What are you going through?": "Kí ni ò ń là kọjá?",
   "Pick a topic.": "Yan àkòrí kan.",
-  "See all {{number}} topics": "Gbogbo àkòrí ({{number}})",
   "Understand it": "Lóye rẹ̀",
   "Short reads. A few minutes each.": "Àwọn àkọsílẹ̀ kúkúrú. Ìṣẹ́jú díẹ̀ ọ̀kọ̀ọ̀kan.",
   "Work on it": "Ṣiṣẹ́ lórí rẹ̀",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Ọjọ́ líle ní {{day}}",
   "One small step for now": "Ìgbésẹ̀ kékeré kan fún báyìí",
   "Or try": "Tàbí gbìyànjú",
-  "Show me something else": "Fi nǹkan mìíràn hàn mí"
+  "Show me something else": "Fi nǹkan mìíràn hàn mí",
+  "Short reads for what you're going through.": "Àwọn àkọsílẹ̀ kúkúrú fún ohun tí ò ń là kọjá."
 }

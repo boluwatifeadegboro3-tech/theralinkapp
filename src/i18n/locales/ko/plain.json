@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "아래 연구는 이러한 방법과 설문지에 관한 것이에요. Theralink 자체는 아직 임상 연구에서 검증되지 않았어요.",
   "What are you going through?": "지금 어떤 일을 겪고 있나요?",
   "Pick a topic.": "주제를 고르세요.",
-  "See all {{number}} topics": "모든 주제 보기 ({{number}})",
   "Understand it": "이해하기",
   "Short reads. A few minutes each.": "짧은 글. 각각 몇 분이면 읽어요.",
   "Work on it": "실천하기",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "{{day}}, 힘든 하루",
   "One small step for now": "지금 할 수 있는 작은 한 걸음",
   "Or try": "또는 이렇게 해보세요",
-  "Show me something else": "다른 것 보기"
+  "Show me something else": "다른 것 보기",
+  "Short reads for what you're going through.": "지금 겪고 있는 일을 위한 짧은 글."
 }

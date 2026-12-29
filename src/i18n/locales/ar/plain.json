@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "الأبحاث أدناه تتناول هذه الأساليب والاستبيانات. أما Theralink نفسه فلم يُختبر بعد في دراسة سريرية.",
   "What are you going through?": "ما الذي تمر به؟",
   "Pick a topic.": "اختر موضوعًا.",
-  "See all {{number}} topics": "عرض كل المواضيع ({{number}})",
   "Understand it": "افهمه",
   "Short reads. A few minutes each.": "قراءات قصيرة. بضع دقائق لكل منها.",
   "Work on it": "اعمل عليه",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "يوم صعب يوم {{day}}",
   "One small step for now": "خطوة صغيرة واحدة الآن",
   "Or try": "أو جرّب",
-  "Show me something else": "أرني شيئًا آخر"
+  "Show me something else": "أرني شيئًا آخر",
+  "Short reads for what you're going through.": "قراءات قصيرة لما تمر به."
 }

@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "तलको अनुसन्धान यी विधि र प्रश्नावलीबारे हो। Theralink आफैंलाई अझै कुनै क्लिनिकल अध्ययनमा परीक्षण गरिएको छैन।",
   "What are you going through?": "तपाईं के भोगिरहनुभएको छ?",
   "Pick a topic.": "एउटा विषय छान्नुहोस्।",
-  "See all {{number}} topics": "सबै विषय ({{number}})",
   "Understand it": "बुझ्नुहोस्",
   "Short reads. A few minutes each.": "छोटा लेख। प्रत्येक केही मिनेटको।",
   "Work on it": "यसमा काम गर्नुहोस्",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "{{day}} गाह्रो दिन",
   "One small step for now": "अहिलेका लागि एउटा सानो कदम",
   "Or try": "वा यो प्रयास गर्नुहोस्",
-  "Show me something else": "अरू केही देखाउनुहोस्"
+  "Show me something else": "अरू केही देखाउनुहोस्",
+  "Short reads for what you're going through.": "तपाईंले भोगिरहनुभएको कुराका लागि छोटा लेख।"
 }

@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Alla oleva tutkimus koskee näitä menetelmiä ja kyselyitä. Theralinkiä itseään ei ole vielä testattu kliinisessä tutkimuksessa.",
   "What are you going through?": "Mitä käyt läpi?",
   "Pick a topic.": "Valitse aihe.",
-  "See all {{number}} topics": "Näytä kaikki aiheet ({{number}})",
   "Understand it": "Ymmärrä",
   "Short reads. A few minutes each.": "Lyhyitä tekstejä. Muutama minuutti kukin.",
   "Work on it": "Työstä",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Raskas päivä: {{day}}",
   "One small step for now": "Yksi pieni askel juuri nyt",
   "Or try": "Tai kokeile",
-  "Show me something else": "Näytä jotain muuta"
+  "Show me something else": "Näytä jotain muuta",
+  "Short reads for what you're going through.": "Lyhyitä tekstejä siihen, mitä käyt läpi."
 }

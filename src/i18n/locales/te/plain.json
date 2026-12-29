@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "కింది పరిశోధన ఈ పద్ధతులు, ప్రశ్నావళుల గురించినది. Theralink‌ను ఇంకా ఏ క్లినికల్ అధ్యయనంలోనూ పరీక్షించలేదు.",
   "What are you going through?": "మీరు దేనిని ఎదుర్కొంటున్నారు?",
   "Pick a topic.": "ఒక అంశాన్ని ఎంచుకోండి.",
-  "See all {{number}} topics": "అన్ని అంశాలు ({{number}})",
   "Understand it": "అర్థం చేసుకోండి",
   "Short reads. A few minutes each.": "చిన్న వ్యాసాలు. ఒక్కొక్కటి కొన్ని నిమిషాలు.",
   "Work on it": "దానిపై పని చేయండి",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "{{day}}: కష్టమైన రోజు",
   "One small step for now": "ప్రస్తుతానికి ఒక చిన్న అడుగు",
   "Or try": "లేదా ప్రయత్నించండి",
-  "Show me something else": "మరేదైనా చూపించండి"
+  "Show me something else": "మరేదైనా చూపించండి",
+  "Short reads for what you're going through.": "మీరు ఎదుర్కొంటున్న వాటి కోసం చిన్న వ్యాసాలు."
 }

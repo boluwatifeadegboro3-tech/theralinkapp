@@ -43,6 +43,9 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
+const focus = vi.hoisted(() => ({ ids: [] as string[] }));
+vi.mock("@/hooks/useFocusAreas", () => ({ useFocusAreas: () => ({ ids: focus.ids, loading: false }) }));
+
 import Library from "../Library";
 
 // DesktopShell renders both its own and the mobile nav at once in jsdom
@@ -68,8 +71,21 @@ describe("Library accessibility", () => {
     render(<Library />);
     await screen.findByRole("heading", { name: "What are you going through?" });
     expect(screen.getByRole("link", { name: "Sleep" })).toHaveAttribute("href", "/library?area=sleep-rest");
-    expect(screen.getByRole("link", { name: /See all \d+ topics/ })).toHaveAttribute("href", "/library?topics=all");
+    expect(screen.getByRole("link", { name: "All topics" })).toHaveAttribute("href", "/library?topics=all");
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+  });
+
+  it("opens on two reads and the topics matching someone's focus, and search replaces both", async () => {
+    focus.ids = ["burnt_out", "sleep_stopped_working"];
+    const { container } = render(<Library />);
+    const topics = await screen.findByRole("list", { name: "For your focus" });
+    expect(topics.querySelectorAll("a")).toHaveLength(3);
+    expect(screen.getByRole("link", { name: "Burnout" })).toHaveAttribute("href", "/library?area=burnout-recovery");
+    expect(screen.getByRole("list", { name: /Start here reads|Reads picked for you/ }).querySelectorAll("a")).toHaveLength(2);
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "sleep" } });
+    expect(screen.queryByRole("list", { name: "For your focus" })).not.toBeInTheDocument();
+    focus.ids = [];
   });
 
   it("has no axe violations on a topic page with reads, the daily plan and exercises showing", async () => {
@@ -135,11 +151,10 @@ describe("Library accessibility", () => {
     // Three axe passes over a long article: allow for a busy test machine.
   }, 30000);
 
-  it("shows Picked for you with reasons once there is sign-up history", async () => {
+  it("shows Picked for you once there is sign-up history", async () => {
     mockProfile.value = { onboarding_goals: ["sleep"] };
     const { container } = render(<Library />);
     expect(await screen.findByRole("heading", { name: "Picked for you" })).toBeInTheDocument();
-    expect(screen.getAllByText("sleep").length).toBeGreaterThan(0);
     expect(screen.getByRole("list", { name: "Reads picked for you" })).toBeInTheDocument();
     expect(await axe(mainOf(container))).toHaveNoViolations();
     mockProfile.value = null;

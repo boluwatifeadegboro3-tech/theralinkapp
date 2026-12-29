@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Utafiti ulio hapa chini unahusu mbinu na dodoso hizi. Theralink yenyewe bado haijajaribiwa katika utafiti wa kimatibabu.",
   "What are you going through?": "Unapitia nini?",
   "Pick a topic.": "Chagua mada.",
-  "See all {{number}} topics": "Mada zote ({{number}})",
   "Understand it": "Ielewe",
   "Short reads. A few minutes each.": "Masomo mafupi. Dakika chache kila moja.",
   "Work on it": "Ifanyie kazi",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Siku ngumu {{day}}",
   "One small step for now": "Hatua moja ndogo kwa sasa",
   "Or try": "Au jaribu",
-  "Show me something else": "Nionyeshe kitu kingine"
+  "Show me something else": "Nionyeshe kitu kingine",
+  "Short reads for what you're going through.": "Masomo mafupi kuhusu unayopitia."
 }
