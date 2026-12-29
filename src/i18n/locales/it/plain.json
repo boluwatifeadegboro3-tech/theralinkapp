@@ -2166,12 +2166,6 @@
   "You'll be able to sign back in after {{date}}.": "Potrai accedere di nuovo dopo il {{date}}.",
   "Reason given: {{reason}}": "Motivo indicato: {{reason}}",
   "If you believe this is a mistake, contact support.": "Se pensi che si tratti di un errore, contatta l'assistenza.",
-  "Add these steps to Today's Focus?": "Aggiungere questi passi al Focus di oggi?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "I passi che hai già restano come sono. Questo check-in è già salvato nella Cronologia.",
-  "Added to Today's Focus.": "Aggiunto al Focus di oggi.",
-  "Adding…": "Aggiunta in corso…",
-  "Add to Today's Focus": "Aggiungi al Focus di oggi",
-  "Added to Today's Focus": "Aggiunto al Focus di oggi",
   "Back to your check-in plan": "Torna al piano del tuo check-in",
   "days": "giorni",
   "Conflict": "Conflitto",
@@ -2785,8 +2779,6 @@
   "What's been taking up the most space today?": "Cosa ha occupato più spazio oggi?",
   "How has that been sitting with you?": "Come ti sei sentito/a al riguardo?",
   "What's quietly helped, even a little?": "Cosa ti ha aiutato in silenzio, anche solo un po'?",
-  "Unable to add steps": "Impossibile aggiungere i passi",
-  "Your check-in is saved. Please try again.": "Il tuo check-in è salvato. Riprova.",
   "Sharing with your therapist | Theralink": "Condividere con il tuo terapeuta | Theralink",
   "Choose whether to share your history with your own therapist.": "Scegli se condividere la tua cronologia con il tuo terapeuta.",
   "Theralink member": "Utente Theralink",
@@ -6347,5 +6339,8 @@
   "Call": "Chiama",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Apri il link che abbiamo inviato a <strong>{{email}}</strong> per completare la creazione del tuo account.",
   "Today's steps could not be made.": "Non è stato possibile preparare i passi di oggi.",
-  "Hard day on {{day}}": "Giornata difficile: {{day}}"
+  "Hard day on {{day}}": "Giornata difficile: {{day}}",
+  "One small step for now": "Un piccolo passo per ora",
+  "Or try": "Oppure prova",
+  "Show me something else": "Mostrami qualcos'altro"
 }

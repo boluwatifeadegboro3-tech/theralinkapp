@@ -38,11 +38,10 @@ import { Header } from './check-in-flow/components/shared';
 import { RatingSteps, WordChoices, type RatingItem } from '@/components/checkin/RatingSteps';
 import { wordChoices, type WordScale } from '@/components/checkin/wordScales';
 import { Conversation, type Turn } from './check-in-flow/components/Conversation';
-import { Step5 } from './check-in-flow/components/Step5';
+import { WhatMightHelp } from './check-in-flow/components/WhatMightHelp';
 import { ShortCheckInOffer } from './check-in-flow/components/ShortCheckInOffer';
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 import { isLowMoodForTopic } from '@/lib/sessionTopics';
-import { checkInFocusRows } from '@/lib/checkin/addToFocus';
 import { dateLanguage } from '@/lib/dateFormat';
 import { useSay } from '@/i18n/plain';
 
@@ -193,8 +192,6 @@ export default function CheckInFlow() {
   }, [phase]);
 
   // --- Result state -------------------------------------------------------
-  const [reflection, setReflection] = useState<string>('');
-  const [reflectionLoading, setReflectionLoading] = useState(false);
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
   const [resumeNotFound, setResumeNotFound] = useState(false);
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
@@ -202,30 +199,6 @@ export default function CheckInFlow() {
   const [analysis, setAnalysis] = useState<CheckInAnalysis | null>(null);
   const [nextPlan, setNextPlan] = useState<NextStepsPlan | null>(null);
   const [planPersonalizing, setPlanPersonalizing] = useState(false);
-  const [addingToFocus, setAddingToFocus] = useState(false);
-  const [addedToFocus, setAddedToFocus] = useState(false);
-
-  const addPlanToFocus = async () => {
-    const checkInId = savedRowId ?? resumeId;
-    if (!user || !checkInId || !nextPlan || addingToFocus) return;
-    setAddingToFocus(true);
-    try {
-      const date = new Date().toISOString().slice(0, 10);
-      const { data: existing, error: readError } = await supabase.from('focus_recommendations').select('slot, note').eq('user_id', user.id).eq('focus_date', date);
-      if (readError) throw readError;
-      const rows = checkInFocusRows(user.id, checkInId, nextPlan, existing ?? [], [...completedStepIds, ...doneRealLifeIds], i18n.language, date);
-      if (rows.length) {
-        const { error } = await supabase.from('focus_recommendations').insert(rows);
-        if (error) throw error;
-      }
-      setAddedToFocus(true);
-      window.dispatchEvent(new CustomEvent('theralink:focus-plan-ready'));
-      toast({ title: say("Added to Today's Focus") });
-    } catch {
-      toast({ title: say('Unable to add steps'), description: say('Your check-in is saved. Please try again.'), variant: 'destructive' });
-    } finally { setAddingToFocus(false); }
-  };
-
   // Once every step in the plan has been done, the "Back to your check-in
   // plan" banner has nothing left to take you back to, so retire it.
   useEffect(() => {
@@ -264,8 +237,9 @@ export default function CheckInFlow() {
   const allMoods = useMemo(() => unique(aiTags.filter(Boolean)), [aiTags]);
   const distressed = useMemo(() => distressSignal(allMoods, analysis), [allMoods, analysis]);
   // A check-in that says the person is okay ends with acknowledgement, not tasks.
-  const feelingOkay = !distressed && ((aiMoodInt ?? (analysis as any)?.moodInt ?? 5) >= 6);
-  const [wantsStepsAnyway, setWantsStepsAnyway] = useState(false);
+  // What they answered counts before anything read from their words.
+  const struggling = distressed || isLowMoodForTopic(wellbeing);
+  const feelingOkay = !struggling && ((wellbeing ?? aiMoodInt ?? analysis?.moodInt ?? 5) >= 6);
   const wouldHelp = wouldHelpAnswers.join(', ') || null;
   const feelingChoices = useMemo(() => wordChoices('feeling', t('checkInFlow.words.feeling', { returnObjects: true }) as string[]), [t]);
   const detailItems: RatingItem[] = useMemo(() => {
@@ -490,7 +464,7 @@ export default function CheckInFlow() {
       // `distressed` above, which is derived from the `analysis` state and
       // would still reflect the previous render here (setAnalysis above
       // hasn't committed yet).
-      distressed: distressSignal(allMoods, currentAnalysis),
+      distressed: distressSignal(allMoods, currentAnalysis) || isLowMoodForTopic(wellbeing),
     }, t);
 
     const payload: any = {
@@ -609,13 +583,16 @@ export default function CheckInFlow() {
   ) => {
     trackEligibleRef.current = (history?.recurringMoodWords?.length ?? 0) > 0;
     setPlanPersonalizing(true);
+    // The first steps wait for this, so it never takes long: after that the written steps show.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12_000);
 
     try {
       const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {
         body: {
           theme: plan.theme,
           steps: plan.steps,
-          feeling_state: distressed ? 'struggling' : 'okay',
+          feeling_state: struggling ? 'struggling' : 'okay',
           concerns: aiConcerns,
           local_hour: new Date().getHours(),
           timezone: localTimezone(),
@@ -636,16 +613,17 @@ export default function CheckInFlow() {
             recurringMoodWords: history?.recurringMoodWords ?? [],
           },
         },
+        signal: controller.signal,
       });
       if (!error && (data as any)?.steps?.length) {
         const next: NextStepsPlan = { theme: (data as any).theme ?? plan.theme, steps: (data as any).steps };
         setNextPlan(next);
-        setAddedToFocus(false);
         if (rowId) await supabase.from('check_ins').update({ next_steps: next as any }).eq('id', rowId);
       }
     } catch (e) {
       console.warn('personalize plan failed', e);
     } finally {
+      clearTimeout(timeout);
       setPlanPersonalizing(false);
     }
   };
@@ -663,7 +641,7 @@ export default function CheckInFlow() {
           theme: current.theme,
           steps: current.steps,
           exclude_ids: tried,
-          feeling_state: mode === 'alternatives' ? 'struggling' : (distressed ? 'struggling' : 'okay'),
+          feeling_state: mode === 'alternatives' ? 'struggling' : (struggling ? 'struggling' : 'okay'),
           concerns: aiConcerns,
           local_hour: new Date().getHours(),
           timezone: localTimezone(),
@@ -686,7 +664,6 @@ export default function CheckInFlow() {
           : current.theme;
         const next: NextStepsPlan = { theme: (data as any).theme ?? fallbackTheme, steps: (data as any).steps };
         setNextPlan(next);
-        setAddedToFocus(false);
         setActionFeedback(null);
         if (mode === 'continue') {
           setCompletedStepIds([]);
@@ -694,9 +671,10 @@ export default function CheckInFlow() {
         }
         const rowId = savedRowId ?? resumeId;
         if (rowId) await supabase.from('check_ins').update({ next_steps: next as any }).eq('id', rowId);
-      }
+      } else throw error ?? new Error('no steps');
     } catch (e) {
       console.warn('next steps request failed', e);
+      toast({ title: t('checkInFlow.toasts.continueFailedTitle'), description: say('Please try again.'), variant: 'destructive' });
     } finally {
       setLoadingAlternatives(false);
       setPlanPersonalizing(false);
@@ -738,12 +716,6 @@ export default function CheckInFlow() {
     }
   };
 
-  const fallbackReflection = () => {
-    if (allMoods.includes('heavy') || allMoods.includes('raw')) return t('checkInFlow.fallbackReflection.heavy');
-    if (allMoods.includes('lighter') || allMoods.includes('grateful')) return t('checkInFlow.fallbackReflection.lighter');
-    return t('checkInFlow.fallbackReflection.small');
-  };
-
   // Resume: hydrate the result screen from the saved row.
   useEffect(() => {
     if (!resumeId || !user) return;
@@ -751,7 +723,7 @@ export default function CheckInFlow() {
     (async () => {
       const { data, error } = await supabase
         .from('check_ins')
-        .select('id, reflection, reflection_text, next_steps, opening_answer, one_sentence, mood_words, body_zones, additional_notes')
+        .select('id, reflection, reflection_text, next_steps, opening_answer, one_sentence, mood_words, body_zones, additional_notes, wellbeing_inputs')
         .eq('id', resumeId)
         .eq('user_id', user.id)
         .maybeSingle();
@@ -769,8 +741,8 @@ export default function CheckInFlow() {
       const savedTurns = (data as any).additional_notes?.turns;
       if (Array.isArray(savedTurns)) setTurns(savedTurns as Turn[]);
       if (Array.isArray((data as any).mood_words)) setAiTags((data as any).mood_words);
-      const r = cleanAiText((data as any).reflection || (data as any).reflection_text || '');
-      setReflection(r || fallbackReflection());
+      const saved = (data as { wellbeing_inputs?: { emotional?: number | null } | null }).wellbeing_inputs?.emotional;
+      if (typeof saved === 'number') setWellbeing(saved);
       setPhase('result');
       setActiveCheckInPlan(data.id);
     })();
@@ -778,8 +750,8 @@ export default function CheckInFlow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resumeId, user?.id]);
 
-  const generateReflection = async (rowId: string | null) => {
-    setReflectionLoading(true);
+  /** Without Thera's summary, a short reflection is written for the saved entry in History. */
+  const generateReflection = async (rowId: string) => {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12_000);
     try {
@@ -797,17 +769,12 @@ export default function CheckInFlow() {
         signal: controller.signal,
       });
       if (!error && (data as any)?.reflection) {
-        const r = cleanAiText((data as any).reflection);
-        setReflection(r);
-        if (rowId) await supabase.from('check_ins').update({ reflection: r }).eq('id', rowId);
-      } else {
-        setReflection(fallbackReflection());
+        await supabase.from('check_ins').update({ reflection: cleanAiText((data as any).reflection) }).eq('id', rowId);
       }
     } catch {
-      setReflection(fallbackReflection());
+      /* the entry is complete without it */
     } finally {
       clearTimeout(timeout);
-      setReflectionLoading(false);
     }
   };
 
@@ -822,10 +789,7 @@ export default function CheckInFlow() {
       if (plan) setNextPlan(plan);
       setPhase('result');
       setActiveCheckInPlan(id);
-      // Thera's own summary is what we heard — only fall back to the
-      // separate reflection service when the conversation didn't produce one.
-      if (aiSummary) setReflection(aiSummary);
-      else void generateReflection(id);
+      if (!aiSummary) void generateReflection(id);
       if (plan && a) void personalizePlan(id, plan, a, { recentHelpful, recentUnhelpful, recurringMoodWords });
     } catch (e) {
       console.error('check-in save failed', e);
@@ -859,17 +823,19 @@ export default function CheckInFlow() {
     exit();
   };
 
+  const doneIds = unique([...completedStepIds, ...doneRealLifeIds]);
+
   const stepIdx = phase === 'result' ? 4 : phase === 'scale' || phase === 'closing' ? 1 : 0;
 
   // --- Render --------------------------------------------------------------
   return (
     <div className="min-h-screen flex flex-col" style={{ background: CREAM, color: INK }}>
-      <Header stepIdx={stepIdx} path={[0, 1]} onExit={exit} onBack={back} />
+      <Header stepIdx={stepIdx} path={[0, 1]} onExit={phase === 'result' ? () => navigate('/dashboard', { replace: true }) : exit} onBack={back} />
 
       {/* Top-anchored, not vertically centred: centring re-positioned the
           whole screen every time the question text, suggestions or the
           finish link changed height, which read as the screen vibrating. */}
-      <main className="flex-1 flex items-start justify-center px-6 pt-[8vh] pb-12">
+      <main className={`flex-1 flex items-start justify-center px-6 ${phase === 'result' ? 'pt-[4vh] pb-6' : 'pt-[8vh] pb-12'}`}>
         <div className="w-full max-w-xl">
           {/* initial={false}: the page-level RouteTransition (App.tsx) already
               fades this screen in on entry — animating this phase transition
@@ -1018,24 +984,24 @@ export default function CheckInFlow() {
               )}
 
               {phase === 'result' && !resumeNotFound && (
-                <Step5
-                  addingToFocus={addingToFocus}
-                  addedToFocus={addedToFocus}
-                  onAddToFocus={() => void addPlanToFocus()}
-                  reflection={reflection}
-                  loading={reflectionLoading}
-                  plan={feelingOkay && !wantsStepsAnyway ? null : nextPlan}
-                  personalizing={planPersonalizing}
-                  showFeedback={(() => { const steps = (feelingOkay && !wantsStepsAnyway) ? [] : (nextPlan?.steps ?? []); const done = new Set([...completedStepIds, ...doneRealLifeIds]); return steps.length > 0 && steps.every((s) => done.has(s.id)); })()}
+                <WhatMightHelp
+                  plan={feelingOkay ? null : nextPlan}
+                  shaping={planPersonalizing && !feelingOkay}
+                  loadingOthers={loadingAlternatives}
+                  doneIds={doneIds}
                   feedback={actionFeedback}
                   onFeedback={recordActionFeedback}
-                  completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}
-                  loadingAlternatives={loadingAlternatives}
-                  showCrisis={sameWorseCount >= 3}
+                  notShifting={sameWorseCount >= 3}
                   onGetHelp={() => navigate('/get-help')}
-                  onContinueWithFocus={() => void requestSteps('continue')}
-                  onGetOtherRecommendation={() => void requestSteps('alternatives')}
-                  sameWorse={actionFeedback === 'No different' || actionFeedback === 'Difficult'}
+                  onMoreSteps={() => void requestSteps('continue')}
+                  onOtherSteps={() => void requestSteps('alternatives')}
+                  sessionRow={isLowMoodForTopic(wellbeing) ? (
+                    <BringToSessionButton
+                      row
+                      source="check_in"
+                      text={say('Hard day on {{day}}', { day: new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' }) })}
+                    />
+                  ) : null}
                   onPickStep={(step) => {
                     const persistCompletion = () => {
                       const focusArea = nextPlan?.theme ?? 'general';
@@ -1066,10 +1032,12 @@ export default function CheckInFlow() {
                         route: step.route || null,
                       }).then((completionId) => {
                         if (completionId) {
-                          setPickedStepCompletionIds((prev) => ({ ...prev, [step.id]: completionId }));
+                          setPickedStepCompletionIds({ [step.id]: completionId });
                         }
                       });
                     };
+                    // The next "How did that feel?" is about this step only.
+                    setActionFeedback(null);
                     if (step.tool === 'real_life' || !step.route) {
                       setDoneRealLifeIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
                       persistCompletion();
@@ -1095,31 +1063,10 @@ export default function CheckInFlow() {
                     navigate(actualRoute);
                   }}
                   onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
-                   onTalkToTherapist={async () => {
-                     if (!user) return;
-                     const { data } = await supabase
-                       .from('therapist_clients')
-                       .select('id')
-                       .eq('client_user_id', user.id)
-                       .eq('status', 'active')
-                       .order('connected_at', { ascending: true })
-                       .limit(1)
-                       .maybeSingle();
-                      navigate(data?.id ? `/my-therapist?connection=${encodeURIComponent(data.id)}&chat=1` : '/find-support');
-                   }}
                   onDone={() => {
                      finishCheckInPlan(savedRowId ?? resumeId);
                     navigate('/dashboard', { replace: true });
                   }}
-                />
-              )}
-              {phase === 'result' && !resumeNotFound && isLowMoodForTopic(wellbeing) && (
-                // A hard day is worth remembering for the next session; shown only to people connected to a therapist.
-                <BringToSessionButton
-                  className="mt-6"
-                  prompt={t('checkInFlow.bringToSession', 'Want to remember this for your next session?')}
-                  source="check_in"
-                  text={say('Hard day on {{day}}', { day: new Date().toLocaleDateString(dateLanguage(), { weekday: 'long' }) })}
                 />
               )}
             </motion.div>
@@ -1128,8 +1075,8 @@ export default function CheckInFlow() {
       </main>
 
       {/* One link for the whole check-in, so help opened by the safety check stays open when the
-          screen moves on. It sits at the foot, and at the top of the longer last screen. */}
-      <div className={`flex justify-center px-5 text-center ${phase === 'result' ? 'order-first pt-4' : 'pb-[calc(env(safe-area-inset-bottom)+2rem)]'}`}>
+          screen moves on. */}
+      <div className="flex justify-center px-5 pb-[calc(env(safe-area-inset-bottom)+2rem)] text-center">
         <CrisisSupportLink footer openSignal={crisisSignal} />
       </div>
     </div>

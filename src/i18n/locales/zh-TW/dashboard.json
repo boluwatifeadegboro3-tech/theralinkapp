@@ -950,11 +950,6 @@
       "anxiousOrRestless": "完成這句話：我最擔心的是……",
       "default": "完成這句話：今天我感覺……"
     },
-    "fallbackReflection": {
-      "heavy": "你今天帶著沉重而來。把它說出來已經是一種小小的關懷。願今晚能柔和一些。",
-      "lighter": "今天有些東西發生了變化——這值得被注意到。試著再多停留在這份輕鬆裡一會兒。",
-      "small": "謝謝你走到這一步。即使是很小的記錄也很重要。你的這一天被看見了。"
-    },
     "toasts": {
       "saveFailedTitle": "儲存失敗",
       "saveFailedDesc": "請再試一次。",
@@ -1008,34 +1003,15 @@
     "patternNote": "你最近多次提到精力不足和睡眠不佳——值得留意一下這兩者對你來說是如何關聯的。",
     "recurringMoodNote": "你最近多次提到感覺{{words}}。",
     "result": {
-      "whatWeHeard": "我們聽到的",
-      "oneMoment": "稍等片刻…",
       "durationMin": "{{minutes}} 分鐘",
-      "whatWeNoticed": "我們注意到的",
-      "patternWorthNaming": "一個值得說出的規律",
-      "validatedTitle": "一次經過驗證的健康狀況檢測",
-      "validatedBody": "已經過去幾周了——要不要做一下 WHO-5，一個簡短、經過驗證的健康狀況測量？這與今天的記錄是分開的。",
-      "takeWho5": "進行 WHO-5（5 個問題）",
       "doingOkay": "你今天狀態不錯。繼續保持記錄的習慣吧。",
       "shapingNextSteps": "正在為你準備接下來的步驟…",
       "findingDifferent": "正在尋找不同的方式…",
-      "whatMightHelpNext": "接下來什麼可能有幫助",
-      "done": "已完成",
-      "doItAgain": "再做一次",
-      "doneForTodayEyebrow": "今天就到這裡了。",
       "howDidThatFeel": "那感覺怎麼樣？",
       "notShiftingHeading": "情況似乎沒有變化",
       "notShiftingBody": "你已經嘗試了一些方法，但仍然感覺一樣甚至更糟。你值得獲得能迅速聯絡到你的支援——考慮聯絡危機熱線或你信任的人。",
       "seeSupportOptions": "檢視支援選項",
       "talkToTheraAboutThis": "和 Thera 聊聊這件事",
-      "viewMyWellbeing": "這是你的起點 → 檢視我的健康狀況",
-      "doneForTodayButton": "今天就到這裡",
-      "exitWithoutActionButton": "暫時跳過",
-      "whatIHeard": "我聽到的",
-      "chosenForWhatYouShared": "根據你分享的內容挑選",
-      "forConcern": "針對 {{concern}}",
-      "whyThisFits": "為什麼合適：這支援了關於 {{concern}} 的部分。",
-      "talkWithTherapist": "與治療師交談",
       "when": {
         "rightNow": "現在",
         "today": "今天",
@@ -1043,10 +1019,6 @@
         "whenReady": "準備好的時候"
       },
       "differentThemeFallback": "一些不同的嘗試",
-      "whatNext": "接下來你想做什麼？",
-      "continueWithFocus": "繼續我的重點",
-      "getOtherRecommendation": "獲取其他建議",
-      "comeBackTomorrow": "明天再來",
       "sameWorseAck": "謝謝你說出來。這次沒有帶來改變也沒關係。不同的日子需要不同的東西，我們試試別的。"
     },
     "noticedLabels": {

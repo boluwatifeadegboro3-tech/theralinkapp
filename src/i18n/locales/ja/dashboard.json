@@ -618,11 +618,6 @@
       "anxiousOrRestless": "次を完成させてください：一番心配していることは…",
       "default": "次を完成させてください：今日私は…と感じています"
     },
-    "fallbackReflection": {
-      "heavy": "今日は重さを抱えてやってきましたね。それを言葉にすることは、すでに小さな思いやりの行為です。今夜が少し柔らかいものになりますように。",
-      "lighter": "今日、何かが変わりました — それは気づく価値のあることです。その軽さともう少し一緒にいてみてください。",
-      "small": "ここまで来てくださってありがとうございます。小さなチェックインでも意味があります。あなたの一日は見てもらえました。"
-    },
     "toasts": {
       "saveFailedTitle": "保存できませんでした",
       "saveFailedDesc": "もう一度お試しください。",
@@ -675,34 +670,15 @@
     },
     "patternNote": "最近、エネルギー不足と睡眠不足について何度か触れていますね — それらがどう関連しているか、注意しておく価値があります。",
     "result": {
-      "whatWeHeard": "私たちが聞いたこと",
-      "oneMoment": "少々お待ちください…",
-      "whatWeNoticed": "気づいたこと",
-      "patternWorthNaming": "名付ける価値のあるパターン",
-      "validatedTitle": "検証済みのウェルビーイングチェック",
-      "validatedBody": "2週間ほど経ちました — WHO-5、短くて検証済みのウェルビーイング測定をしてみませんか？今日のチェックインとは別のものです。",
-      "takeWho5": "WHO-5を行う（5つの質問）",
       "doingOkay": "今日はうまくやっています。チェックインを続けましょう。",
       "shapingNextSteps": "次のステップを準備しています…",
       "findingDifferent": "別のものを探しています…",
-      "whatMightHelpNext": "次に助けになりそうなこと",
-      "done": "完了",
-      "doItAgain": "もう一度やる",
-      "doneForTodayEyebrow": "今日は終わりです。",
       "howDidThatFeel": "それはどんな感じでしたか？",
       "notShiftingHeading": "状況が変わっていないようです",
       "notShiftingBody": "いくつか試してみても、まだ同じか悪化していますね。すぐに手を差し伸べてくれるサポートを受ける価値があります — 危機ラインや信頼できる人に連絡することを検討してください。",
       "seeSupportOptions": "サポートの選択肢を見る",
       "talkToTheraAboutThis": "このことについてTheraと話す",
-      "viewMyWellbeing": "これがあなたの出発点です → 自分のウェルビーイングを見る",
-      "doneForTodayButton": "今日は終わり",
       "durationMin": "{{minutes}}分",
-      "exitWithoutActionButton": "今はスキップ",
-      "whatIHeard": "私が聞いたこと",
-      "chosenForWhatYouShared": "あなたが共有してくれた内容に基づいて選択",
-      "forConcern": "{{concern}}のために",
-      "whyThisFits": "これが合う理由：{{concern}}に関する部分をサポートします。",
-      "talkWithTherapist": "セラピストと話す",
       "when": {
         "rightNow": "今すぐ",
         "today": "今日",
@@ -710,10 +686,6 @@
         "whenReady": "準備ができたときに"
       },
       "differentThemeFallback": "試してみる別のこと",
-      "whatNext": "次に何をしたいですか？",
-      "continueWithFocus": "このフォーカスを続ける",
-      "getOtherRecommendation": "別のおすすめを見る",
-      "comeBackTomorrow": "明日また来る",
       "sameWorseAck": "話してくれてありがとうございます。今回は変化がなくても大丈夫です。日によって必要なことは違うので、別のことを試してみましょう。"
     },
     "noticedLabels": {

@@ -79,6 +79,8 @@ export function ResumeCheckInBanner() {
   if (!plan) return null;
   const path = location.pathname;
   if (HIDDEN_PATHS.some((p) => path === p || path.startsWith(p + '/'))) return null;
+  // The step itself already goes back to the check-in when closed, and this would cover its controls.
+  if (getCheckInReturn()?.stepPath === path) return null;
 
   return (
     <div

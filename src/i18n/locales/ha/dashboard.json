@@ -950,11 +950,6 @@
       "anxiousOrRestless": "Kammala wannan: abin da nake damuwa dashi fiye shine…",
       "default": "Kammala wannan: yau ina ji…"
     },
-    "fallbackReflection": {
-      "heavy": "Ka iso da nauyi yau. Ambatawarsa kyautatuwa ce ƙanana ga kanka. Bari wannan yamma ta zama mai sauƙi kaɗan.",
-      "lighter": "Wani abu ya canza yau. Hakan na cancanci lura. Ƙoƙari zauna da sauƙin dan lokaci ƙari.",
-      "small": "Na gode da zuwa don wannan. Ko da ƙanana rajista na da ƙima. An ga ranarka."
-    },
     "toasts": {
       "saveFailedTitle": "Ba a iya ajiyewa ba",
       "saveFailedDesc": "Don Allah a sake gwadawa.",
@@ -1008,34 +1003,15 @@
     "patternNote": "Ka ambaci ƙarfi ƙasa da rashin barci sosai sau da yawa kwanan nan. Ya cancanci kula da yadda suke haɗuwa gareka.",
     "recurringMoodNote": "Ka ambaci jin {{words}} sau da yawa kwanan nan.",
     "result": {
-      "whatWeHeard": "Abin da muka ji",
-      "oneMoment": "ɗan lokaci…",
       "durationMin": "minti {{minutes}}",
-      "whatWeNoticed": "Ga abin da muka lura dashi",
-      "patternWorthNaming": "Alama wacce ta cancanci ambatawa",
-      "validatedTitle": "Rajistar lafiyar rai da aka tabbatar",
-      "validatedBody": "Makonni biyu sun shude. Kana son yin WHO-5, gajeren auna lafiyar rai da aka tabbatar? Ya dabam da rajistar yau.",
-      "takeWho5": "Yi WHO-5 (tambayoyi 5)",
       "doingOkay": "Kana yi lafiya yau. Ci gaba da yin rajista.",
       "shapingNextSteps": "Ana tsara matakanka na gaba…",
       "findingDifferent": "Ana neman wani abu dabam…",
-      "whatMightHelpNext": "Abin da zai iya taimakawa na gaba",
-      "done": "An Kammala",
-      "doItAgain": "Yi shi kuma",
-      "doneForTodayEyebrow": "An kammala don yau.",
       "howDidThatFeel": "Yaya hakan ya ji?",
       "notShiftingHeading": "Abubuwa ba su yi kamar suna canzawa ba",
       "notShiftingBody": "Ka gwada ƴan abubuwa kuma har yanzu kake jin daidai ko mafi muni. Ka cancanci tallafin da zai iya kaiwa gareka da sauri. Don Allah ka yi la'akari da tuntuɓar layin gaggawa ko wanda ka amince dashi.",
       "seeSupportOptions": "Duba zaɓuɓɓukan tallafi",
       "talkToTheraAboutThis": "Yi magana da Thera akan wannan",
-      "viewMyWellbeing": "Wannan shine farawarka → Duba lafiyar raini",
-      "doneForTodayButton": "An kammala don yau",
-      "exitWithoutActionButton": "Tsallake na yanzu",
-      "whatIHeard": "Abin da na ji",
-      "chosenForWhatYouShared": "An zaɓa don abin da ka raba",
-      "forConcern": "Don {{concern}}",
-      "whyThisFits": "Dalilin da ya dace: na tallafawa sashen game da {{concern}}.",
-      "talkWithTherapist": "Yi magana da mai ba da shawarwarin kwantar da hankali",
       "when": {
         "rightNow": "Yanzu Haka",
         "today": "Yau",
@@ -1043,10 +1019,6 @@
         "whenReady": "Lokacin da ka shirya"
       },
       "differentThemeFallback": "Ƴan abubuwa dabam don gwadawa",
-      "whatNext": "Me kake son yi na gaba?",
-      "continueWithFocus": "Ci gaba da mayar hankalina",
-      "getOtherRecommendation": "Samu wata shawara",
-      "comeBackTomorrow": "Koma gobe",
       "sameWorseAck": "Na gode da ka faɗa. Ba komai idan wannan bai canja abubuwa ba. Ranaku daban-daban suna buƙatar abubuwa daban-daban, don haka bari mu gwada wani abu."
     },
     "noticedLabels": {

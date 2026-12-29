@@ -2729,12 +2729,6 @@
   "You'll be able to sign back in after {{date}}.": "{{date}} 之後你就可以重新登入。",
   "Reason given: {{reason}}": "提供的原因：{{reason}}",
   "If you believe this is a mistake, contact support.": "如果你認為這是誤判，請聯絡客服。",
-  "Add these steps to Today's Focus?": "要把這些步驟加入「今日重點」嗎？",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "你原有的步驟會維持不變。這次簽到已經儲存在歷史記錄中。",
-  "Added to Today's Focus.": "已加入「今日重點」。",
-  "Adding…": "加入中…",
-  "Add to Today's Focus": "加入「今日重點」",
-  "Added to Today's Focus": "已加入「今日重點」",
   "Back to your check-in plan": "回到你的簽到計畫",
   "days": "天",
   "Conflict": "衝突",
@@ -3348,8 +3342,6 @@
   "What's been taking up the most space today?": "今天什麼事最占據你的心思？",
   "How has that been sitting with you?": "它給你帶來什麼樣的感受？",
   "What's quietly helped, even a little?": "有什麼悄悄幫到了你，哪怕只有一點點？",
-  "Unable to add steps": "無法加入步驟",
-  "Your check-in is saved. Please try again.": "你的簽到已儲存。請再試一次。",
   "Sharing with your therapist | Theralink": "和你的治療師分享 | Theralink",
   "Choose whether to share your history with your own therapist.": "選擇是否要和你自己的治療師分享你的歷史記錄。",
   "Theralink member": "Theralink 會員",
@@ -6347,5 +6339,8 @@
   "Call": "撥打",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "打開我們寄到 <strong>{{email}}</strong> 的連結，就能完成帳號建立。",
   "Today's steps could not be made.": "今天的步驟未能產生。",
-  "Hard day on {{day}}": "難熬的一天：{{day}}"
+  "Hard day on {{day}}": "難熬的一天：{{day}}",
+  "One small step for now": "現在的一小步",
+  "Or try": "或者試試",
+  "Show me something else": "換一個看看"
 }

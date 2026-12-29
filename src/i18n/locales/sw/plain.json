@@ -2463,12 +2463,6 @@
   "You'll be able to sign back in after {{date}}.": "Utaweza kuingia tena baada ya {{date}}.",
   "Reason given: {{reason}}": "Sababu iliyotolewa: {{reason}}",
   "If you believe this is a mistake, contact support.": "Ikiwa unaamini hili ni kosa, wasiliana na huduma ya usaidizi.",
-  "Add these steps to Today's Focus?": "Ungependa kuongeza hatua hizi kwenye Lengo la Leo?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Hatua zako za sasa zitabaki kama zilivyo. Kujisajili huku tayari kumehifadhiwa kwenye Historia.",
-  "Added to Today's Focus.": "Imeongezwa kwenye Lengo la Leo.",
-  "Adding…": "Inaongeza…",
-  "Add to Today's Focus": "Ongeza kwenye Lengo la Leo",
-  "Added to Today's Focus": "Imeongezwa kwenye Lengo la Leo",
   "Back to your check-in plan": "Rudi kwenye mpango wako wa kujisajili",
   "days": "siku",
   "Conflict": "Mgogoro",
@@ -4130,8 +4124,6 @@
   "What's been taking up the most space today?": "Ni nini kimechukua nafasi kubwa zaidi akilini mwako leo?",
   "How has that been sitting with you?": "Umekuwa ukijisikiaje kuhusu hilo?",
   "What's quietly helped, even a little?": "Ni nini kimesaidia kimyakimya, hata kidogo?",
-  "Unable to add steps": "Imeshindwa kuongeza hatua",
-  "Your check-in is saved. Please try again.": "Kujisajili kwako kumehifadhiwa. Tafadhali jaribu tena.",
   "Sharing with your therapist | Theralink": "Kushiriki na mtaalamu wako wa tiba | Theralink",
   "Choose whether to share your history with your own therapist.": "Chagua kama utashiriki historia yako na mtaalamu wako mwenyewe wa tiba.",
   "Theralink member": "Mwanachama wa Theralink",
@@ -6347,5 +6339,8 @@
   "Call": "Piga simu",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Fungua kiungo tulichotuma kwa <strong>{{email}}</strong> ili umalize kufungua akaunti yako.",
   "Today's steps could not be made.": "Hatukuweza kuandaa hatua za leo.",
-  "Hard day on {{day}}": "Siku ngumu {{day}}"
+  "Hard day on {{day}}": "Siku ngumu {{day}}",
+  "One small step for now": "Hatua moja ndogo kwa sasa",
+  "Or try": "Au jaribu",
+  "Show me something else": "Nionyeshe kitu kingine"
 }

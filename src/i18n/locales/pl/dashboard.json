@@ -617,11 +617,6 @@
       "anxiousOrRestless": "Dokończ to: to, czym najbardziej się martwię, to…",
       "default": "Dokończ to: dzisiaj czuję…"
     },
-    "fallbackReflection": {
-      "heavy": "Przyszedłeś/przyszłaś dziś z ciężarem. Nazwanie go to już mały akt troski o siebie. Niech ten wieczór będzie trochę łagodniejszy.",
-      "lighter": "Coś się dziś zmieniło — warto to zauważyć. Spróbuj zostać z tą lekkością jeszcze przez chwilę.",
-      "small": "Dziękujemy, że tu dziś jesteś. Nawet mały check-in się liczy. Twój dzień został zauważony."
-    },
     "toasts": {
       "saveFailedTitle": "Nie udało się zapisać",
       "saveFailedDesc": "Spróbuj ponownie.",
@@ -675,34 +670,15 @@
     "patternNote": "Ostatnio kilka razy wspominałeś/aś o niskiej energii i słabym śnie — warto zwrócić uwagę, jak są dla Ciebie powiązane.",
     "recurringMoodNote": "Ostatnio kilka razy wspominałeś/aś o tym, że czujesz się {{words}}.",
     "result": {
-      "whatWeHeard": "Co usłyszeliśmy",
-      "oneMoment": "chwileczkę…",
       "durationMin": "{{minutes}} min",
-      "whatWeNoticed": "Oto, co zauważyliśmy",
-      "patternWorthNaming": "Wzorzec warty nazwania",
-      "validatedTitle": "Zwalidowane badanie dobrostanu",
-      "validatedBody": "Minęło już parę tygodni — chcesz zrobić WHO-5, krótki, zwalidowany pomiar dobrostanu? To odrębne od dzisiejszego check-inu.",
-      "takeWho5": "Zrób WHO-5 (5 pytań)",
       "doingOkay": "Radzisz sobie dziś dobrze. Rób check-in dalej.",
       "shapingNextSteps": "Przygotowujemy Twoje kolejne kroki…",
       "findingDifferent": "Szukamy czegoś innego…",
-      "whatMightHelpNext": "Co może teraz pomóc",
-      "done": "Zrobione",
-      "doItAgain": "Zrób to jeszcze raz",
-      "doneForTodayEyebrow": "Zrobione na dzisiaj.",
       "howDidThatFeel": "Jak to się czuło?",
       "notShiftingHeading": "Wygląda na to, że nic się nie zmienia",
       "notShiftingBody": "Wypróbowałeś/aś kilka rzeczy, a mimo to czujesz się tak samo lub gorzej. Zasługujesz na wsparcie, które szybko do Ciebie dotrze — rozważ skontaktowanie się z telefonem zaufania lub kimś, komu ufasz.",
       "seeSupportOptions": "Zobacz opcje wsparcia",
       "talkToTheraAboutThis": "Porozmawiaj o tym z Therą",
-      "viewMyWellbeing": "To Twój punkt wyjścia → Zobacz mój dobrostan",
-      "doneForTodayButton": "Zrobione na dzisiaj",
-      "exitWithoutActionButton": "Pomiń na razie",
-      "whatIHeard": "Co usłyszałem/am",
-      "chosenForWhatYouShared": "Wybrane na podstawie tego, co udostępniłeś/aś",
-      "forConcern": "Dla {{concern}}",
-      "whyThisFits": "Dlaczego to pasuje: wspiera część dotyczącą {{concern}}.",
-      "talkWithTherapist": "Porozmawiaj z terapeutą",
       "when": {
         "rightNow": "Teraz",
         "today": "Dzisiaj",
@@ -710,10 +686,6 @@
         "whenReady": "Kiedy będziesz gotowy/a"
       },
       "differentThemeFallback": "Kilka innych rzeczy do wypróbowania",
-      "whatNext": "Co chciałbyś zrobić dalej?",
-      "continueWithFocus": "Kontynuuj z moim focusem",
-      "getOtherRecommendation": "Uzyskaj inną rekomendację",
-      "comeBackTomorrow": "Wróć jutro",
       "sameWorseAck": "Dziękujemy, że to mówisz. To w porządku, że tym razem nic się nie zmieniło. Różne dni wymagają różnych rzeczy, więc spróbujmy czegoś innego."
     },
     "noticedLabels": {

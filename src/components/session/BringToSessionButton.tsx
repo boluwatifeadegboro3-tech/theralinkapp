@@ -16,6 +16,8 @@ interface BringToSessionButtonProps {
   className?: string;
   /** A short question shown above the button, in a framed box. Hidden with the button. */
   prompt?: string;
+  /** A plain line in a list instead of a button. */
+  row?: boolean;
 }
 
 /**
@@ -24,7 +26,7 @@ interface BringToSessionButtonProps {
  * optional question above it is hidden with it, so nobody without a
  * therapist is asked about a session they do not have.
  */
-export function BringToSessionButton({ text, source, className, prompt }: BringToSessionButtonProps) {
+export function BringToSessionButton({ text, source, className, prompt, row }: BringToSessionButtonProps) {
   const say = useSay();
   const { user } = useAuth();
   const { hasTherapist, loading } = useLinkedTherapist();
@@ -46,6 +48,16 @@ export function BringToSessionButton({ text, source, className, prompt }: BringT
     qc.invalidateQueries({ queryKey: ['week-snapshot', user.id] });
   };
 
+  const words = state === 'saved' ? say('Added for your next session') : state === 'saving' ? say('Saving…') : say('Bring to my next session');
+  const Icon = state === 'saved' ? Check : Bookmark;
+  if (row) {
+    return (
+      <button type="button" onClick={save} disabled={state !== 'idle'} aria-live="polite" className={cn('flex min-h-14 w-full items-center justify-between gap-4 py-3.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', className)}>
+        <span className="text-[17px] font-medium leading-snug text-foreground">{words}</span>
+        <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      </button>
+    );
+  }
   const button = (
     <Button
       type="button"
@@ -56,8 +68,8 @@ export function BringToSessionButton({ text, source, className, prompt }: BringT
       aria-live="polite"
       className={cn('min-h-11 gap-2', prompt ? 'mt-3' : className)}
     >
-      {state === 'saved' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Bookmark className="h-4 w-4" aria-hidden="true" />}
-      {state === 'saved' ? say('Added for your next session') : state === 'saving' ? say('Saving…') : say('Bring to my next session')}
+      <Icon className="h-4 w-4" aria-hidden="true" />
+      {words}
     </Button>
   );
   if (!prompt) return button;

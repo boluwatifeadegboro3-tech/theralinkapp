@@ -14,17 +14,13 @@ export function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; pat
   const dots = path && path.length ? path : [0, 1, 2, 3, 4];
   return (
     <header className="w-full px-5 pt-5 pb-3">
-      {/* On the result screen, "Done for today" is the one exit that
-          matters — back/X and step dots are dropped so it stays the single,
-          prominent way out rather than competing with nav chrome. */}
-      {stepIdx !== 4 && (
         <div className="flex items-center justify-between">
         {/* On the very first screen, onBack falls through to the same exit
             as the X button — showing both reads as two close buttons doing
             the same thing. The arrow only has real "go back one step"
             behavior from step 1 on, so it's only shown there; a same-size
             spacer keeps the dots centered either way. */}
-        {stepIdx > 0 ? (
+        {stepIdx > 0 && stepIdx !== 4 ? (
           <Button
             variant="ghost"
             size="icon"
@@ -39,7 +35,8 @@ export function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; pat
           <span className="w-10 h-10" aria-hidden="true" />
         )}
         <div className="flex items-center gap-2">
-          {dots.map((i) => (
+          {/* The questions are over on the last screen, so only the way out is left. */}
+          {stepIdx !== 4 && dots.map((i) => (
             <span
               key={i}
               className="w-2 h-2 rounded-full transition-colors"
@@ -59,7 +56,6 @@ export function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; pat
           <X className="w-5 h-5" />
         </Button>
         </div>
-      )}
     </header>
   );
 }

@@ -617,11 +617,6 @@
       "anxiousOrRestless": "Maak deze zin af: waar ik me het meest zorgen over maak is…",
       "default": "Maak deze zin af: vandaag voel ik me…"
     },
-    "fallbackReflection": {
-      "heavy": "Je kwam vandaag met een last aan. Die benoemen is al een kleine daad van zorg. Laat deze avond wat zachter zijn.",
-      "lighter": "Er is vandaag iets verschoven — dat is het opmerken waard. Probeer nog even bij die lichtheid te blijven.",
-      "small": "Bedankt dat je hier bent gekomen. Ook een kleine check-in telt. Jouw dag is gezien."
-    },
     "toasts": {
       "saveFailedTitle": "Kon niet opslaan",
       "saveFailedDesc": "Probeer het opnieuw.",
@@ -674,34 +669,15 @@
     },
     "patternNote": "Je hebt de laatste tijd meerdere keren weinig energie en slechte slaap genoemd — het is de moeite waard om in de gaten te houden hoe die voor jou samenhangen.",
     "result": {
-      "whatWeHeard": "Wat we hoorden",
-      "oneMoment": "een moment…",
-      "whatWeNoticed": "Dit merkten we op",
-      "patternWorthNaming": "Een patroon dat het benoemen waard is",
-      "validatedTitle": "Een gevalideerde welzijnscheck",
-      "validatedBody": "Het is een paar weken geleden — wil je de WHO-5 doen, een korte, gevalideerde welzijnsmeting? Dat staat los van de check-in van vandaag.",
-      "takeWho5": "Doe de WHO-5 (5 vragen)",
       "doingOkay": "Het gaat vandaag goed met je. Blijf inchecken.",
       "shapingNextSteps": "Je volgende stappen worden voorbereid…",
       "findingDifferent": "Op zoek naar iets anders…",
-      "whatMightHelpNext": "Wat verder zou kunnen helpen",
-      "done": "Klaar",
-      "doItAgain": "Doe het opnieuw",
-      "doneForTodayEyebrow": "Klaar voor vandaag.",
       "howDidThatFeel": "Hoe voelde dat?",
       "notShiftingHeading": "Het lijkt niet te veranderen",
       "notShiftingBody": "Je hebt een paar dingen geprobeerd en voelt je nog steeds hetzelfde of slechter. Je verdient hulp die je snel kan bereiken — overweeg contact op te nemen met een crisislijn of iemand die je vertrouwt.",
       "seeSupportOptions": "Bekijk hulpopties",
       "talkToTheraAboutThis": "Praat hierover met Thera",
-      "viewMyWellbeing": "Dit is je startpunt → Bekijk mijn welzijn",
-      "doneForTodayButton": "Klaar voor vandaag",
       "durationMin": "{{minutes}} min",
-      "exitWithoutActionButton": "Voorlopig overslaan",
-      "whatIHeard": "Wat ik hoorde",
-      "chosenForWhatYouShared": "Gekozen op basis van wat je deelde",
-      "forConcern": "Voor {{concern}}",
-      "whyThisFits": "Waarom dit past: het ondersteunt het deel over {{concern}}.",
-      "talkWithTherapist": "Praat met een therapeut",
       "when": {
         "rightNow": "Nu meteen",
         "today": "Vandaag",
@@ -709,10 +685,6 @@
         "whenReady": "Wanneer je er klaar voor bent"
       },
       "differentThemeFallback": "Een paar andere dingen om te proberen",
-      "whatNext": "Wat wil je nu doen?",
-      "continueWithFocus": "Doorgaan met mijn focus",
-      "getOtherRecommendation": "Andere aanbeveling krijgen",
-      "comeBackTomorrow": "Kom morgen terug",
       "sameWorseAck": "Dank je dat je het zegt. Het is oké dat dit niets veranderde. Verschillende dagen vragen verschillende dingen, dus laten we iets anders proberen."
     },
     "noticedLabels": {

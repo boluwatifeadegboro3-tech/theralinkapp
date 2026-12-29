@@ -2162,12 +2162,6 @@
   "You'll be able to sign back in after {{date}}.": "{{date}}-এর পর আপনি আবার সাইন ইন করতে পারবেন।",
   "Reason given: {{reason}}": "জানানো কারণ: {{reason}}",
   "If you believe this is a mistake, contact support.": "এটি ভুল মনে হলে সাপোর্টে যোগাযোগ করুন।",
-  "Add these steps to Today's Focus?": "এই ধাপগুলো আজকের ফোকাসে যোগ করবেন?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "আপনার আগের ধাপগুলো যেমন আছে তেমনই থাকবে। এই চেক-ইন ইতিহাসে আগেই সংরক্ষিত হয়েছে।",
-  "Added to Today's Focus.": "আজকের ফোকাসে যোগ হয়েছে।",
-  "Adding…": "যোগ হচ্ছে…",
-  "Add to Today's Focus": "আজকের ফোকাসে যোগ করুন",
-  "Added to Today's Focus": "আজকের ফোকাসে যোগ হয়েছে",
   "Back to your check-in plan": "আপনার চেক-ইন পরিকল্পনায় ফিরে যান",
   "days": "দিন",
   "Conflict": "দ্বন্দ্ব",
@@ -4416,8 +4410,6 @@
   "What's been taking up the most space today?": "আজ মনের সবচেয়ে বেশি জায়গা জুড়ে কী ছিল?",
   "How has that been sitting with you?": "সেটা আপনার মনে কেমন লাগছে?",
   "What's quietly helped, even a little?": "চুপিসারে একটু হলেও কী সাহায্য করেছে?",
-  "Unable to add steps": "ধাপগুলো যোগ করা যায়নি",
-  "Your check-in is saved. Please try again.": "আপনার চেক-ইন সংরক্ষিত হয়েছে। আবার চেষ্টা করুন।",
   "Sharing with your therapist | Theralink": "থেরাপিস্টের সাথে শেয়ার করা | Theralink",
   "Choose whether to share your history with your own therapist.": "নিজের থেরাপিস্টের সাথে আপনার ইতিহাস শেয়ার করবেন কি না, বেছে নিন।",
   "Theralink member": "Theralink সদস্য",
@@ -6347,5 +6339,8 @@
   "Call": "কল করুন",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> ঠিকানায় পাঠানো লিংকটি খুলে অ্যাকাউন্ট তৈরি শেষ করুন।",
   "Today's steps could not be made.": "আজকের ধাপগুলো তৈরি করা যায়নি।",
-  "Hard day on {{day}}": "{{day}} কঠিন দিন"
+  "Hard day on {{day}}": "{{day}} কঠিন দিন",
+  "One small step for now": "এখনকার জন্য একটি ছোট পদক্ষেপ",
+  "Or try": "অথবা চেষ্টা করুন",
+  "Show me something else": "অন্য কিছু দেখান"
 }

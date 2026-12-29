@@ -950,11 +950,6 @@
       "anxiousOrRestless": "Parí èyí: ohun tí mo ń ṣàníyàn jùlọ nípa rẹ̀ ni…",
       "default": "Parí èyí: lónìí mo nímọ̀lára…"
     },
-    "fallbackReflection": {
-      "heavy": "O dé pẹ̀lú ẹrù lónìí. Dárúkọ rẹ̀ ti jẹ́ ìgbésẹ̀ ìtọ́jú kékeré kan tẹ́lẹ̀. Jẹ́ kí alẹ́ yìí jẹ́ fúyẹ́ díẹ̀ síi.",
-      "lighter": "Ohun kan yí padà lónìí. Ó yẹ kí a ṣàkíyèsí rẹ̀. Gbìyànjú láti dúró pẹ̀lú ìmọ̀lára fúyẹ́ náà fún ìgbà díẹ̀ síi.",
-      "small": "A dúpẹ́ fún farahàn sí èyí. Kódà ìyẹ̀wò-ìpò kékeré kan ní iye. A ti rí ọjọ́ rẹ."
-    },
     "toasts": {
       "saveFailedTitle": "Kò Lè Fi Pamọ́",
       "saveFailedDesc": "Jọ̀wọ́ gbìyànjú padà.",
@@ -1008,34 +1003,15 @@
     "patternNote": "O ti mẹ́nu kan agbára kéré àti oorun burú ní ìgbà púpọ̀ ní àìpẹ́ yìí. Ó yẹ kí a kíyèsí bí wọ́n ṣe so mọ́ ara wọn fún ọ.",
     "recurringMoodNote": "O ti mẹ́nu kan ìmọ̀lára {{words}} ní ìgbà púpọ̀ ní àìpẹ́ yìí.",
     "result": {
-      "whatWeHeard": "Ohun Tí A Gbọ́",
-      "oneMoment": "ìṣẹ́jú kan…",
       "durationMin": "Ìṣẹ́jú {{minutes}}",
-      "whatWeNoticed": "Ìhìn Ohun Tí A Ṣàkíyèsí",
-      "patternWorthNaming": "Ìlànà Tí Ó Yẹ Kí A Dárúkọ",
-      "validatedTitle": "Àyẹ̀wò Ìlera Tí A Fọwọ́sí",
-      "validatedBody": "Ó ti jẹ́ ọ̀sẹ̀ bíi méjì. Ṣé o fẹ́ ṣe WHO-5, àyẹ̀wò ìlera kékeré kan tí a fọwọ́sí? Ó yàtọ̀ sí ìyẹ̀wò-ìpò lónìí.",
-      "takeWho5": "Ṣe WHO-5 (ìbéèrè 5)",
       "doingOkay": "O ń ṣe dáradára lónìí. Máa ṣe ìyẹ̀wò-ìpò.",
       "shapingNextSteps": "Ń Ṣe Àwọn Ìgbésẹ̀ Tókàn Rẹ…",
       "findingDifferent": "Ń Wá Ohun Tí Ó Yàtọ̀…",
-      "whatMightHelpNext": "Ohun Tí Ó Lè Ràn Lọ́wọ́ Tókàn",
-      "done": "Ti Parí",
-      "doItAgain": "Ṣe É Padà",
-      "doneForTodayEyebrow": "Ti Parí Fún Lónìí.",
       "howDidThatFeel": "Báwo ni èyí ṣe rí?",
       "notShiftingHeading": "Àwọn Nǹkan Dà Bí Kò Yí Padà",
       "notShiftingBody": "O ti gbìyànjú àwọn nǹkan díẹ̀ ṣùgbọ́n o ṣì nímọ̀lára bákan náà tàbí burú síi. O yẹ fún ìtìlẹ́yìn tí ó lè kàn sí ọ kíá. Jọ̀wọ́ gbé èrò sí kíkàn sí ìlà pàjáwìrì tàbí ẹnìkan tí o gbẹ́kẹ̀lé.",
       "seeSupportOptions": "Wo Àwọn Àṣàyàn Ìtìlẹ́yìn",
       "talkToTheraAboutThis": "Bá Thera Sọ̀rọ̀ Nípa Èyí",
-      "viewMyWellbeing": "Èyí ni ibi ìbẹ̀rẹ̀ rẹ → Wo Ìlera Mi",
-      "doneForTodayButton": "Ti Parí Fún Lónìí",
-      "exitWithoutActionButton": "Fo Lọ Fún Báyìí",
-      "whatIHeard": "Ohun Tí Mo Gbọ́",
-      "chosenForWhatYouShared": "A Yàn Fún Ohun Tí O Pín",
-      "forConcern": "Fún {{concern}}",
-      "whyThisFits": "Ìdí tí èyí fi bá a mu: ó ń tì apá tí ó kàn {{concern}} lẹ́yìn.",
-      "talkWithTherapist": "Bá Onímọ̀-Ìtọ́jú Kan Sọ̀rọ̀",
       "when": {
         "rightNow": "Ní Báyìí",
         "today": "Lónìí",
@@ -1043,10 +1019,6 @@
         "whenReady": "Nígbà Tí O Bá Ṣetán"
       },
       "differentThemeFallback": "Àwọn Nǹkan Tí Ó Yàtọ̀ Díẹ̀ Láti Gbìyànjú",
-      "whatNext": "Kí ni o fẹ́ ṣe tókàn?",
-      "continueWithFocus": "Tẹ̀síwájú Pẹ̀lú Ìdojúkọ Mi",
-      "getOtherRecommendation": "Gba Àbá Mìíràn",
-      "comeBackTomorrow": "Padà Wá Ní Ọ̀la",
       "sameWorseAck": "O ṣeun pé o sọ bẹ́ẹ̀. Kò sí ohun tó burú pé èyí kò yí nǹkan padà. Ọjọ́ ọ̀tọ̀ọ̀tọ̀ nílò ohun ọ̀tọ̀ọ̀tọ̀, nítorí náà jẹ́ ká gbìyànjú ohun mìíràn."
     },
     "noticedLabels": {

@@ -617,11 +617,6 @@
       "anxiousOrRestless": "أكمل هذه الجملة: أكثر ما يقلقني هو…",
       "default": "أكمل هذه الجملة: اليوم أشعر…"
     },
-    "fallbackReflection": {
-      "heavy": "أتيت اليوم وأنت تحمل ثقلاً. تسميته هو بالفعل عمل رعاية صغير. فلتكن هذه الأمسية أكثر لطفًا قليلاً.",
-      "lighter": "تغيّر شيء ما اليوم — يستحق ذلك أن يُلاحظ. حاول البقاء مع هذه الخفة للحظة أطول.",
-      "small": "شكرًا لوصولك إلى هنا. حتى أصغر تسجيل حالة له قيمته. لقد رُئي يومك."
-    },
     "toasts": {
       "saveFailedTitle": "تعذّر الحفظ",
       "saveFailedDesc": "يرجى المحاولة مرة أخرى.",
@@ -674,34 +669,15 @@
     },
     "patternNote": "لقد ذكرت انخفاض الطاقة وسوء النوم عدة مرات مؤخرًا — يستحق الأمر متابعة كيفية ارتباط هذين الأمرين بالنسبة لك.",
     "result": {
-      "whatWeHeard": "ما سمعناه",
-      "oneMoment": "لحظة واحدة…",
-      "whatWeNoticed": "إليك ما لاحظناه",
-      "patternWorthNaming": "نمط يستحق أن يُسمّى",
-      "validatedTitle": "فحص معتمد للرفاهية",
-      "validatedBody": "لقد مرّ أسبوعان تقريبًا — هل تود إجراء WHO-5، وهو مقياس رفاهية قصير ومعتمد؟ إنه منفصل عن تسجيل اليوم.",
-      "takeWho5": "إجراء WHO-5 (5 أسئلة)",
       "doingOkay": "أنت بخير اليوم. استمر في التسجيل.",
       "shapingNextSteps": "جارٍ تجهيز خطواتك التالية…",
       "findingDifferent": "جارٍ إيجاد شيء مختلف…",
-      "whatMightHelpNext": "ما قد يساعد بعد ذلك",
-      "done": "تم",
-      "doItAgain": "افعلها مرة أخرى",
-      "doneForTodayEyebrow": "انتهيت لهذا اليوم.",
       "howDidThatFeel": "كيف كان شعورك بذلك؟",
       "notShiftingHeading": "يبدو أن الأمور لا تتغيّر",
       "notShiftingBody": "لقد جربت بعض الأشياء وما زلت تشعر بنفس الشعور أو أسوأ. أنت تستحق دعمًا يمكنه الوصول إليك بسرعة — فكّر في التواصل مع خط أزمات أو شخص تثق به.",
       "seeSupportOptions": "عرض خيارات الدعم",
       "talkToTheraAboutThis": "تحدّث مع Thera حول هذا",
-      "viewMyWellbeing": "هذه نقطة انطلاقك ← عرض رفاهيتي",
-      "doneForTodayButton": "انتهيت لهذا اليوم",
       "durationMin": "{{minutes}} د",
-      "exitWithoutActionButton": "تخطي الآن",
-      "whatIHeard": "ما سمعته",
-      "chosenForWhatYouShared": "اختير بناءً على ما شاركته",
-      "forConcern": "من أجل {{concern}}",
-      "whyThisFits": "لماذا يناسب هذا: إنه يدعم الجزء المتعلق بـ {{concern}}.",
-      "talkWithTherapist": "تحدث مع معالج",
       "when": {
         "rightNow": "الآن",
         "today": "اليوم",
@@ -709,10 +685,6 @@
         "whenReady": "عندما تكون مستعدًا"
       },
       "differentThemeFallback": "بعض الأشياء المختلفة لتجربتها",
-      "whatNext": "ماذا تود أن تفعل الآن؟",
-      "continueWithFocus": "المتابعة مع تركيزي",
-      "getOtherRecommendation": "احصل على توصية أخرى",
-      "comeBackTomorrow": "العودة غدًا",
       "sameWorseAck": "شكرًا لأنك قلت ذلك. لا بأس أن هذا لم يغيّر شيئًا. تحتاج الأيام المختلفة إلى أشياء مختلفة، فلنجرّب شيئًا آخر."
     },
     "noticedLabels": {

@@ -4185,8 +4185,6 @@
   "What's been taking up the most space today?": "Що сьогодні займало найбільше місця у ваших думках?",
   "How has that been sitting with you?": "Як вам із цим?",
   "What's quietly helped, even a little?": "Що тихо допомогло, хоча б трохи?",
-  "Unable to add steps": "Не вдалося додати кроки",
-  "Your check-in is saved. Please try again.": "Ваш чек-ін збережено. Спробуйте ще раз.",
   "Sharing with your therapist | Theralink": "Надання доступу терапевту | Theralink",
   "Choose whether to share your history with your own therapist.": "Вирішіть, чи ділитися своєю історією з власним терапевтом.",
   "Theralink member": "Учасник(ця) Theralink",
@@ -4559,12 +4557,6 @@
   "You'll be able to sign back in after {{date}}.": "Ви зможете знову ввійти після {{date}}.",
   "Reason given: {{reason}}": "Вказана причина: {{reason}}",
   "If you believe this is a mistake, contact support.": "Якщо ви вважаєте, що це помилка, зверніться до служби підтримки.",
-  "Add these steps to Today's Focus?": "Додати ці кроки до «Фокусу на сьогодні»?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Ваші наявні кроки залишаться без змін. Цей чек-ін уже збережено в Історії.",
-  "Added to Today's Focus.": "Додано до «Фокусу на сьогодні».",
-  "Adding…": "Додавання…",
-  "Add to Today's Focus": "Додати до «Фокусу на сьогодні»",
-  "Added to Today's Focus": "Додано до «Фокусу на сьогодні»",
   "Back to your check-in plan": "Назад до плану з чек-іну",
   "days": "дн.",
   "Conflict": "Конфлікт",
@@ -6347,5 +6339,8 @@
   "Call": "Подзвонити",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Відкрийте посилання, яке ми надіслали на <strong>{{email}}</strong>, щоб завершити створення облікового запису.",
   "Today's steps could not be made.": "Не вдалося підготувати кроки на сьогодні.",
-  "Hard day on {{day}}": "Важкий день: {{day}}"
+  "Hard day on {{day}}": "Важкий день: {{day}}",
+  "One small step for now": "Один маленький крок на зараз",
+  "Or try": "Або спробуйте",
+  "Show me something else": "Показати щось інше"
 }

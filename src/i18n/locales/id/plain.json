@@ -2751,8 +2751,6 @@
   "What's been taking up the most space today?": "Apa yang paling menyita pikiran Anda hari ini?",
   "How has that been sitting with you?": "Bagaimana rasanya bagi Anda?",
   "What's quietly helped, even a little?": "Apa yang diam-diam membantu, meski sedikit?",
-  "Unable to add steps": "Tidak dapat menambahkan langkah",
-  "Your check-in is saved. Please try again.": "Check-in Anda tersimpan. Silakan coba lagi.",
   "Sharing with your therapist | Theralink": "Berbagi dengan terapis Anda | Theralink",
   "Choose whether to share your history with your own therapist.": "Pilih apakah akan membagikan riwayat Anda kepada terapis Anda sendiri.",
   "Theralink member": "Anggota Theralink",
@@ -3171,12 +3169,6 @@
   "You'll be able to sign back in after {{date}}.": "Anda bisa masuk lagi setelah {{date}}.",
   "Reason given: {{reason}}": "Alasan yang diberikan: {{reason}}",
   "If you believe this is a mistake, contact support.": "Jika menurut Anda ini keliru, hubungi dukungan.",
-  "Add these steps to Today's Focus?": "Tambahkan langkah-langkah ini ke Fokus Hari Ini?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Langkah yang sudah ada tidak berubah. Check-in ini sudah tersimpan di Riwayat.",
-  "Added to Today's Focus.": "Ditambahkan ke Fokus Hari Ini.",
-  "Adding…": "Menambahkan…",
-  "Add to Today's Focus": "Tambahkan ke Fokus Hari Ini",
-  "Added to Today's Focus": "Ditambahkan ke Fokus Hari Ini",
   "Back to your check-in plan": "Kembali ke rencana check-in Anda",
   "days": "hari",
   "Conflict": "Konflik",
@@ -6347,5 +6339,8 @@
   "Call": "Telepon",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Buka tautan yang kami kirim ke <strong>{{email}}</strong> untuk menyelesaikan pembuatan akun Anda.",
   "Today's steps could not be made.": "Langkah hari ini tidak dapat dibuat.",
-  "Hard day on {{day}}": "Hari berat pada {{day}}"
+  "Hard day on {{day}}": "Hari berat pada {{day}}",
+  "One small step for now": "Satu langkah kecil untuk saat ini",
+  "Or try": "Atau coba",
+  "Show me something else": "Tunjukkan yang lain"
 }

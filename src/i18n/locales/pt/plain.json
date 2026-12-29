@@ -2651,8 +2651,6 @@
   "What's been taking up the most space today?": "O que tem ocupado mais espaço hoje?",
   "How has that been sitting with you?": "Como isso tem mexido com você?",
   "What's quietly helped, even a little?": "O que ajudou em silêncio, mesmo que só um pouco?",
-  "Unable to add steps": "Não foi possível adicionar os passos",
-  "Your check-in is saved. Please try again.": "Seu check-in está salvo. Tente novamente.",
   "Sharing with your therapist | Theralink": "Compartilhar com seu terapeuta | Theralink",
   "Choose whether to share your history with your own therapist.": "Escolha se quer compartilhar seu histórico com seu próprio terapeuta.",
   "Theralink member": "Membro do Theralink",
@@ -4073,12 +4071,6 @@
   "You'll be able to sign back in after {{date}}.": "Você poderá entrar novamente depois de {{date}}.",
   "Reason given: {{reason}}": "Motivo informado: {{reason}}",
   "If you believe this is a mistake, contact support.": "Se você acha que isso é um engano, fale com o suporte.",
-  "Add these steps to Today's Focus?": "Adicionar estes passos ao Foco de hoje?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Os passos que você já tem continuam como estão. Este check-in já está salvo no Histórico.",
-  "Added to Today's Focus.": "Adicionado ao Foco de hoje.",
-  "Adding…": "Adicionando…",
-  "Add to Today's Focus": "Adicionar ao Foco de hoje",
-  "Added to Today's Focus": "Adicionado ao Foco de hoje",
   "Back to your check-in plan": "Voltar ao plano do seu check-in",
   "days": "dias",
   "Conflict": "Conflito",
@@ -6347,5 +6339,8 @@
   "Call": "Ligar",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Abra o link que enviamos para <strong>{{email}}</strong> para terminar de criar sua conta.",
   "Today's steps could not be made.": "Não foi possível preparar os passos de hoje.",
-  "Hard day on {{day}}": "Dia difícil: {{day}}"
+  "Hard day on {{day}}": "Dia difícil: {{day}}",
+  "One small step for now": "Um pequeno passo para agora",
+  "Or try": "Ou experimente",
+  "Show me something else": "Mostre outra coisa"
 }

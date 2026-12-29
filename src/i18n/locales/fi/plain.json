@@ -1455,12 +1455,6 @@
   "You'll be able to sign back in after {{date}}.": "Voit kirjautua taas sisään tämän jälkeen: {{date}}.",
   "Reason given: {{reason}}": "Annettu syy: {{reason}}",
   "If you believe this is a mistake, contact support.": "Jos uskot, että tämä on virhe, ota yhteyttä tukeen.",
-  "Add these steps to Today's Focus?": "Lisätäänkö nämä askeleet Päivän painopisteeseen?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Nykyiset askeleesi pysyvät ennallaan. Tämä tilannekatsaus on jo tallennettu Historiaan.",
-  "Added to Today's Focus.": "Lisätty Päivän painopisteeseen.",
-  "Adding…": "Lisätään…",
-  "Add to Today's Focus": "Lisää Päivän painopisteeseen",
-  "Added to Today's Focus": "Lisätty Päivän painopisteeseen",
   "Back to your check-in plan": "Takaisin tilannekatsauksesi suunnitelmaan",
   "days": "päivää",
   "Conflict": "Ristiriita",
@@ -4422,8 +4416,6 @@
   "What's been taking up the most space today?": "Mikä on vienyt tänään eniten tilaa?",
   "How has that been sitting with you?": "Miltä se on sinusta tuntunut?",
   "What's quietly helped, even a little?": "Mikä on kaikessa hiljaisuudessa auttanut, edes vähän?",
-  "Unable to add steps": "Askelia ei voitu lisätä",
-  "Your check-in is saved. Please try again.": "Tilannekatsauksesi on tallennettu. Yritä uudelleen.",
   "Sharing with your therapist | Theralink": "Tietojen jakaminen terapeutillesi | Theralink",
   "Choose whether to share your history with your own therapist.": "Valitse, jaatko historiasi oman terapeuttisi kanssa.",
   "Theralink member": "Theralinkin jäsen",
@@ -6347,5 +6339,8 @@
   "Call": "Soita",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Avaa linkki, jonka lähetimme osoitteeseen <strong>{{email}}</strong>, niin tilisi luominen valmistuu.",
   "Today's steps could not be made.": "Tämän päivän askelia ei voitu luoda.",
-  "Hard day on {{day}}": "Raskas päivä: {{day}}"
+  "Hard day on {{day}}": "Raskas päivä: {{day}}",
+  "One small step for now": "Yksi pieni askel juuri nyt",
+  "Or try": "Tai kokeile",
+  "Show me something else": "Näytä jotain muuta"
 }

@@ -1674,12 +1674,6 @@
   "You'll be able to sign back in after {{date}}.": "तपाईं {{date}} पछि फेरि साइन इन गर्न सक्नुहुनेछ।",
   "Reason given: {{reason}}": "दिइएको कारण: {{reason}}",
   "If you believe this is a mistake, contact support.": "यो गल्तीले भएको हो जस्तो लागेमा, सहायता टोलीलाई सम्पर्क गर्नुहोस्।",
-  "Add these steps to Today's Focus?": "यी कदमहरू \"आजको फोकस\" मा थप्ने?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "तपाईंका अहिलेका कदमहरू जस्ताको तस्तै रहन्छन्। यो चेक-इन इतिहासमा सुरक्षित भइसकेको छ।",
-  "Added to Today's Focus.": "\"आजको फोकस\" मा थपियो।",
-  "Adding…": "थपिँदैछ…",
-  "Add to Today's Focus": "\"आजको फोकस\" मा थप्नुहोस्",
-  "Added to Today's Focus": "\"आजको फोकस\" मा थपियो",
   "Back to your check-in plan": "आफ्नो चेक-इन योजनामा फर्कनुहोस्",
   "days": "दिन",
   "Conflict": "द्वन्द्व",
@@ -2293,8 +2287,6 @@
   "What's been taking up the most space today?": "आज सबैभन्दा धेरै ठाउँ कुन कुराले ओगटेको छ?",
   "How has that been sitting with you?": "त्यसले तपाईंलाई भित्र कस्तो महसुस गराइरहेको छ?",
   "What's quietly helped, even a little?": "चुपचाप केले मद्दत गर्‍यो, अलिकति मात्र भए पनि?",
-  "Unable to add steps": "कदमहरू थप्न सकिएन",
-  "Your check-in is saved. Please try again.": "तपाईंको चेक-इन सुरक्षित छ। कृपया फेरि प्रयास गर्नुहोस्।",
   "Sharing with your therapist | Theralink": "आफ्नो थेरापिस्टसँग साझा गर्ने | Theralink",
   "Choose whether to share your history with your own therapist.": "आफ्नो इतिहास आफ्नै थेरापिस्टसँग साझा गर्ने कि नगर्ने, छान्नुहोस्।",
   "Theralink member": "Theralink सदस्य",
@@ -6347,5 +6339,8 @@
   "Call": "फोन गर्नुहोस्",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> मा पठाएको लिंक खोलेर खाता बनाउने काम पूरा गर्नुहोस्।",
   "Today's steps could not be made.": "आजका कदमहरू तयार गर्न सकिएन।",
-  "Hard day on {{day}}": "{{day}} गाह्रो दिन"
+  "Hard day on {{day}}": "{{day}} गाह्रो दिन",
+  "One small step for now": "अहिलेका लागि एउटा सानो कदम",
+  "Or try": "वा यो प्रयास गर्नुहोस्",
+  "Show me something else": "अरू केही देखाउनुहोस्"
 }

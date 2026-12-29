@@ -950,11 +950,6 @@
       "anxiousOrRestless": "Tapusin ito: ang pinakaikinababahala ko ay…",
       "default": "Tapusin ito: ngayong araw, nararamdaman kong…"
     },
-    "fallbackReflection": {
-      "heavy": "May bigat kang dala ngayong araw. Isa nang maliit na pag-aalaga ang pagpapangalan dito. Hayaang mas malambot nang kaunti ang gabing ito.",
-      "lighter": "May nagbago ngayong araw. Sulit iyang mapansin. Subukang manatili sa gaan nang kaunti pang sandali.",
-      "small": "Salamat sa pagdalo rito. Mahalaga kahit ang maliit na check-in. Nakita ang iyong araw."
-    },
     "toasts": {
       "saveFailedTitle": "Hindi ma-save",
       "saveFailedDesc": "Pakisubukang muli.",
@@ -1008,34 +1003,15 @@
     "patternNote": "Ilang beses mo nang nabanggit kamakailan ang mababang enerhiya at hindi magandang tulog. Sulit bantayan kung paano magkaugnay ang mga ito para sa iyo.",
     "recurringMoodNote": "Ilang beses mo nang nabanggit kamakailan na pakiramdam mo ay {{words}}.",
     "result": {
-      "whatWeHeard": "Ang narinig namin",
-      "oneMoment": "sandali lang…",
       "durationMin": "{{minutes}} min",
-      "whatWeNoticed": "Narito ang napansin namin",
-      "patternWorthNaming": "Isang pattern na sulit pangalanan",
-      "validatedTitle": "Isang validated na pagsusuri sa kagalingan",
-      "validatedBody": "Ilang linggo na. Gusto mo bang sagutan ang WHO-5, isang maikli at validated na sukatan ng kagalingan? Hiwalay ito sa check-in ngayong araw.",
-      "takeWho5": "Sagutan ang WHO-5 (5 tanong)",
       "doingOkay": "Okay ka ngayong araw. Patuloy na mag-check in.",
       "shapingNextSteps": "Hinuhubog ang iyong mga susunod na hakbang…",
       "findingDifferent": "Naghahanap ng iba…",
-      "whatMightHelpNext": "Ang maaaring makatulong susunod",
-      "done": "Tapos",
-      "doItAgain": "Gawin itong muli",
-      "doneForTodayEyebrow": "Tapos na para ngayong araw.",
       "howDidThatFeel": "Ano ang naramdaman mo roon?",
       "notShiftingHeading": "Mukhang hindi nagbabago ang mga bagay",
       "notShiftingBody": "Nakasubok ka na ng ilang bagay at pareho o mas malala pa rin ang pakiramdam mo. Karapat-dapat ka sa suportang mabilis kang maaabot. Pakiusap na isaalang-alang ang pakikipag-ugnayan sa isang crisis line o sa isang taong pinagkakatiwalaan mo.",
       "seeSupportOptions": "Tingnan ang mga opsyon para sa suporta",
       "talkToTheraAboutThis": "Makipag-usap kay Thera tungkol dito",
-      "viewMyWellbeing": "Ito ang iyong panimula → Tingnan ang aking kagalingan",
-      "doneForTodayButton": "Tapos na para ngayong araw",
-      "exitWithoutActionButton": "Laktawan muna",
-      "whatIHeard": "Ang narinig ko",
-      "chosenForWhatYouShared": "Pinili para sa ibinahagi mo",
-      "forConcern": "Para sa {{concern}}",
-      "whyThisFits": "Bakit ito angkop: sinusuportahan nito ang bahagi tungkol sa {{concern}}.",
-      "talkWithTherapist": "Makipag-usap sa isang therapist",
       "when": {
         "rightNow": "Ngayon din",
         "today": "Ngayong araw",
@@ -1043,10 +1019,6 @@
         "whenReady": "Kapag handa ka na"
       },
       "differentThemeFallback": "Ilang iba't ibang bagay na susubukan",
-      "whatNext": "Ano ang gusto mong gawin susunod?",
-      "continueWithFocus": "Ituloy ang aking focus",
-      "getOtherRecommendation": "Kumuha ng ibang rekomendasyon",
-      "comeBackTomorrow": "Bumalik bukas",
       "sameWorseAck": "Salamat sa pagsasabi. Ayos lang na hindi ito nakapagpabago. Iba-iba ang kailangan sa iba't ibang araw, kaya sumubok tayo ng iba."
     },
     "noticedLabels": {

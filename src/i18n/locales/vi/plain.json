@@ -2053,12 +2053,6 @@
   "You'll be able to sign back in after {{date}}.": "Bạn có thể đăng nhập lại sau ngày {{date}}.",
   "Reason given: {{reason}}": "Lý do được đưa ra: {{reason}}",
   "If you believe this is a mistake, contact support.": "Nếu bạn cho rằng đây là nhầm lẫn, hãy liên hệ bộ phận hỗ trợ.",
-  "Add these steps to Today's Focus?": "Thêm các bước này vào Trọng tâm hôm nay?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Các bước hiện có của bạn vẫn giữ nguyên. Lần điểm danh này đã được lưu trong Lịch sử.",
-  "Added to Today's Focus.": "Đã thêm vào Trọng tâm hôm nay.",
-  "Adding…": "Đang thêm…",
-  "Add to Today's Focus": "Thêm vào Trọng tâm hôm nay",
-  "Added to Today's Focus": "Đã thêm vào Trọng tâm hôm nay",
   "Back to your check-in plan": "Quay lại kế hoạch từ lần điểm danh của bạn",
   "days": "ngày",
   "Conflict": "Xung đột",
@@ -5479,8 +5473,6 @@
   "What's been taking up the most space today?": "Hôm nay điều gì chiếm nhiều chỗ nhất trong bạn?",
   "How has that been sitting with you?": "Bạn cảm thấy thế nào khi mang điều đó theo mình?",
   "What's quietly helped, even a little?": "Điều gì đã âm thầm giúp ích, dù chỉ một chút?",
-  "Unable to add steps": "Không thể thêm bước",
-  "Your check-in is saved. Please try again.": "Lần điểm danh của bạn đã được lưu. Vui lòng thử lại.",
   "Sharing with your therapist | Theralink": "Chia sẻ với chuyên gia trị liệu của bạn | Theralink",
   "Choose whether to share your history with your own therapist.": "Chọn có chia sẻ lịch sử của bạn với chuyên gia trị liệu của riêng bạn hay không.",
   "Theralink member": "Thành viên Theralink",
@@ -6347,5 +6339,8 @@
   "Call": "Gọi",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Mở liên kết chúng tôi đã gửi đến <strong>{{email}}</strong> để hoàn tất việc tạo tài khoản.",
   "Today's steps could not be made.": "Không thể tạo các bước cho hôm nay.",
-  "Hard day on {{day}}": "{{day}} là một ngày khó khăn"
+  "Hard day on {{day}}": "{{day}} là một ngày khó khăn",
+  "One small step for now": "Một bước nhỏ cho lúc này",
+  "Or try": "Hoặc thử",
+  "Show me something else": "Cho tôi xem cách khác"
 }

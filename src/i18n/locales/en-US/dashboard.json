@@ -954,11 +954,6 @@
       "anxiousOrRestless": "Finish this: what I'm most worried about is…",
       "default": "Finish this: today I feel…"
     },
-    "fallbackReflection": {
-      "heavy": "You arrived with weight today. Naming it is already a small act of care. Let this evening be a little softer.",
-      "lighter": "Something shifted today. That's worth noticing. Try to stay with the lightness for a moment longer.",
-      "small": "Thank you for showing up to this. Even a small check in counts. Your day has been seen."
-    },
     "toasts": {
       "saveFailedTitle": "Could not save",
       "saveFailedDesc": "Please try again.",
@@ -1012,45 +1007,22 @@
     "patternNote": "You've mentioned low energy and poor sleep several times recently. Worth keeping an eye on how they're connected for you.",
     "recurringMoodNote": "You've mentioned feeling {{words}} several times recently.",
     "result": {
-      "whatWeHeard": "What we heard",
-      "oneMoment": "one moment…",
       "durationMin": "{{minutes}} min",
-      "whatWeNoticed": "Here's what we noticed",
-      "patternWorthNaming": "A pattern worth naming",
-      "validatedTitle": "A validated wellbeing check",
-      "validatedBody": "It's been a couple of weeks. Want to do the WHO-5, a short, validated wellbeing measure? It's separate from today's check-in.",
-      "takeWho5": "Take the WHO-5 (5 questions)",
       "doingOkay": "You're doing okay today. Keep checking in.",
       "shapingNextSteps": "Shaping your next steps…",
       "findingDifferent": "Finding something different…",
-      "whatMightHelpNext": "What might help next",
-      "done": "Done",
-      "doItAgain": "Do it again",
-      "doneForTodayEyebrow": "Done for today.",
       "howDidThatFeel": "How did that feel?",
       "notShiftingHeading": "Things don't seem to be shifting",
       "notShiftingBody": "You've tried a few things and still feel the same or worse. You deserve support that can reach you quickly. Please consider reaching out to a crisis line or someone you trust.",
       "seeSupportOptions": "See support options",
       "talkToTheraAboutThis": "Talk to Thera about this",
-      "viewMyWellbeing": "This is your starting point → View my wellbeing",
-      "doneForTodayButton": "Done for today",
-      "exitWithoutActionButton": "Skip for now",
-      "whatIHeard": "What I heard",
-      "chosenForWhatYouShared": "Chosen for what you shared",
-      "forConcern": "For {{concern}}",
-      "whyThisFits": "Why this fits: it supports the part about {{concern}}.",
-      "talkWithTherapist": "Talk with a therapist",
       "when": {
         "rightNow": "Right now",
         "today": "Today",
         "tonight": "Tonight",
         "whenReady": "When you are ready"
       },
-      "differentThemeFallback": "A few different things to try",
-      "whatNext": "What would you like to do next?",
-      "continueWithFocus": "Continue with my focus",
-      "getOtherRecommendation": "Get other recommendation",
-      "comeBackTomorrow": "Come back tomorrow"
+      "differentThemeFallback": "A few different things to try"
     },
     "noticedLabels": {
       "overall": "Overall",

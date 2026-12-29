@@ -1673,8 +1673,6 @@
   "What's been taking up the most space today?": "امروز چه چیزی بیشترین جا را گرفته است؟",
   "How has that been sitting with you?": "این با شما چه کرده است؟",
   "What's quietly helped, even a little?": "چه چیزی بی‌سروصدا کمک کرده است، حتی کمی؟",
-  "Unable to add steps": "افزودن گام‌ها ممکن نشد",
-  "Your check-in is saved. Please try again.": "ثبت حال شما ذخیره شده است. لطفاً دوباره تلاش کنید.",
   "Sharing with your therapist | Theralink": "اشتراک‌گذاری با درمانگرتان | Theralink",
   "Choose whether to share your history with your own therapist.": "انتخاب کنید که سابقهٔ خود را با درمانگرتان به اشتراک بگذارید یا نه.",
   "Theralink member": "عضو Theralink",
@@ -1744,12 +1742,6 @@
   "You'll be able to sign back in after {{date}}.": "پس از {{date}} می‌توانید دوباره وارد شوید.",
   "Reason given: {{reason}}": "دلیل اعلام‌شده: {{reason}}",
   "If you believe this is a mistake, contact support.": "اگر فکر می‌کنید این یک اشتباه است، با پشتیبانی تماس بگیرید.",
-  "Add these steps to Today's Focus?": "این گام‌ها به «تمرکز امروز» اضافه شوند؟",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "گام‌های کنونی‌تان همان‌طور می‌مانند. این ثبت حال از قبل در سابقه ذخیره شده است.",
-  "Added to Today's Focus.": "به «تمرکز امروز» اضافه شد.",
-  "Adding…": "در حال افزودن…",
-  "Add to Today's Focus": "افزودن به «تمرکز امروز»",
-  "Added to Today's Focus": "به «تمرکز امروز» اضافه شد",
   "Back to your check-in plan": "بازگشت به برنامهٔ ثبت حالتان",
   "days": "روز",
   "Conflict": "اختلاف",
@@ -6347,5 +6339,8 @@
   "Call": "تماس",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "پیوندی را که به <strong>{{email}}</strong> فرستادیم باز کنید تا ساخت حسابتان کامل شود.",
   "Today's steps could not be made.": "گام‌های امروز آماده نشد.",
-  "Hard day on {{day}}": "روز سخت در {{day}}"
+  "Hard day on {{day}}": "روز سخت در {{day}}",
+  "One small step for now": "یک قدم کوچک برای الان",
+  "Or try": "یا امتحان کنید",
+  "Show me something else": "چیز دیگری نشانم بده"
 }

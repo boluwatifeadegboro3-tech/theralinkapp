@@ -950,11 +950,6 @@
       "anxiousOrRestless": "Avsluta detta: vad jag är mest orolig för är…",
       "default": "Avsluta detta: idag känner jag…"
     },
-    "fallbackReflection": {
-      "heavy": "Du anlände med tyngd idag. Att namnge det är redan en liten handling av omtanke. Låt denna kväll vara lite mjukare.",
-      "lighter": "Något förändrades idag. Det är värt att notera. Försök stanna med lättheten en stund längre.",
-      "small": "Tack för att du dök upp till detta. Även en liten incheckning räknas. Din dag har blivit sedd."
-    },
     "toasts": {
       "saveFailedTitle": "Det gick inte att spara",
       "saveFailedDesc": "Försök igen.",
@@ -1008,34 +1003,15 @@
     "patternNote": "Du har nämnt låg energi och dålig sömn flera gånger på senare tid. Värt att hålla ett öga på hur de är kopplade för dig.",
     "recurringMoodNote": "Du har nämnt att känna dig {{words}} flera gånger på senare tid.",
     "result": {
-      "whatWeHeard": "Vad vi hörde",
-      "oneMoment": "ett ögonblick…",
       "durationMin": "{{minutes}} min",
-      "whatWeNoticed": "Här är vad vi märkte",
-      "patternWorthNaming": "Ett mönster värt att namnge",
-      "validatedTitle": "En validerad välmåendekontroll",
-      "validatedBody": "Det har gått ett par veckor. Vill du göra WHO-5, ett kort, validerat välmåendemått? Det är separat från dagens incheckning.",
-      "takeWho5": "Gör WHO-5 (5 frågor)",
       "doingOkay": "Du mår okej idag. Fortsätt checka in.",
       "shapingNextSteps": "Formar dina nästa steg…",
       "findingDifferent": "Hittar något annat…",
-      "whatMightHelpNext": "Vad kan hjälpa härnäst",
-      "done": "Klar",
-      "doItAgain": "Gör det igen",
-      "doneForTodayEyebrow": "Klar för idag.",
       "howDidThatFeel": "Hur kändes det?",
       "notShiftingHeading": "Saker verkar inte förändras",
       "notShiftingBody": "Du har provat några saker och känner fortfarande samma eller sämre. Du förtjänar stöd som kan nå dig snabbt. Överväg att höra av dig till en krislinje eller någon du litar på.",
       "seeSupportOptions": "Se stödalternativ",
       "talkToTheraAboutThis": "Prata med Thera om detta",
-      "viewMyWellbeing": "Detta är din utgångspunkt → Visa mitt välmående",
-      "doneForTodayButton": "Klar för idag",
-      "exitWithoutActionButton": "Hoppa över för nu",
-      "whatIHeard": "Vad jag hörde",
-      "chosenForWhatYouShared": "Valt för vad du delade",
-      "forConcern": "För {{concern}}",
-      "whyThisFits": "Varför detta passar: det stödjer delen om {{concern}}.",
-      "talkWithTherapist": "Prata med en terapeut",
       "when": {
         "rightNow": "Just nu",
         "today": "Idag",
@@ -1043,10 +1019,6 @@
         "whenReady": "När du är redo"
       },
       "differentThemeFallback": "Några olika saker att prova",
-      "whatNext": "Vad vill du göra härnäst?",
-      "continueWithFocus": "Fortsätt med mitt fokus",
-      "getOtherRecommendation": "Få en annan rekommendation",
-      "comeBackTomorrow": "Kom tillbaka imorgon",
       "sameWorseAck": "Tack för att du säger det. Det är okej att det här inte förändrade något. Olika dagar kräver olika saker, så vi provar något annat."
     },
     "noticedLabels": {

@@ -1455,12 +1455,6 @@
   "You'll be able to sign back in after {{date}}.": "Wàá lè wọlé padà lẹ́yìn {{date}}.",
   "Reason given: {{reason}}": "Ìdí tí a fi ṣe é: {{reason}}",
   "If you believe this is a mistake, contact support.": "Bí o bá gbà pé àṣìṣe ni èyí, kàn sí ẹ̀ka ìrànlọ́wọ́.",
-  "Add these steps to Today's Focus?": "Ṣé kí a fi àwọn ìgbésẹ̀ wọ̀nyí kún Àfojúsùn Òní?",
-  "Your existing steps stay as they are. This check-in is already saved in History.": "Àwọn ìgbésẹ̀ tí o ti ní tẹ́lẹ̀ kò ní yí padà. A ti fi ìyẹ̀wò-ìpò yìí pamọ́ sínú Ìtàn.",
-  "Added to Today's Focus.": "A ti fi kún Àfojúsùn Òní.",
-  "Adding…": "Ń fi kún un…",
-  "Add to Today's Focus": "Fi kún Àfojúsùn Òní",
-  "Added to Today's Focus": "A ti fi kún Àfojúsùn Òní",
   "Back to your check-in plan": "Padà sí ètò ìyẹ̀wò-ìpò rẹ",
   "days": "ọjọ́",
   "Conflict": "Èdèkòyédè",
@@ -2074,8 +2068,6 @@
   "What's been taking up the most space today?": "Kí ló ti gba ọkàn rẹ jùlọ lónìí?",
   "How has that been sitting with you?": "Báwo ni ìyẹn ṣe ń rí lára rẹ?",
   "What's quietly helped, even a little?": "Kí ló ti ràn ọ́ lọ́wọ́ ní ìdákẹ́jẹ́, kódà bó ṣe díẹ̀?",
-  "Unable to add steps": "A kò lè fi àwọn ìgbésẹ̀ kún un",
-  "Your check-in is saved. Please try again.": "A ti fi ìyẹ̀wò-ìpò rẹ pamọ́. Jọ̀wọ́ gbìyànjú padà.",
   "Sharing with your therapist | Theralink": "Pípín pẹ̀lú onímọ̀-ìtọ́jú rẹ | Theralink",
   "Choose whether to share your history with your own therapist.": "Yan bóyá wàá pín ìtàn rẹ pẹ̀lú onímọ̀-ìtọ́jú tìrẹ.",
   "Theralink member": "Ọmọ ẹgbẹ́ Theralink",
@@ -6347,5 +6339,8 @@
   "Call": "Pè",
   "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ṣí ìlínkì tí a fi ránṣẹ́ sí <strong>{{email}}</strong> láti parí ṣíṣí àkáǹtì rẹ.",
   "Today's steps could not be made.": "A kò lè ṣètò àwọn ìgbésẹ̀ òní.",
-  "Hard day on {{day}}": "Ọjọ́ líle ní {{day}}"
+  "Hard day on {{day}}": "Ọjọ́ líle ní {{day}}",
+  "One small step for now": "Ìgbésẹ̀ kékeré kan fún báyìí",
+  "Or try": "Tàbí gbìyànjú",
+  "Show me something else": "Fi nǹkan mìíràn hàn mí"
 }
