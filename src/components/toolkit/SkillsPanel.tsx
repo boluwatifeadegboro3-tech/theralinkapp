@@ -14,8 +14,8 @@ import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { finishFocusStep } from '@/lib/focusActionPlan';
-import { ChevronRight } from 'lucide-react';
 import { FocusTopicPicker } from '@/components/toolkit/FocusTopicPicker';
+import { TopicPage } from '@/components/toolkit/TopicPage';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { topicsForFocus } from '@/config/focusTopics';
 import { safeReturnRoute } from '@/lib/returnRoute';
@@ -70,7 +70,7 @@ const imageFor = (category: string, index: number) => {
  * The "practise again" half of the Toolkit: repeatable skills you build up
  * over time, as opposed to the one-off tools you open in a hard moment.
  */
-export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }: { initialSearch?: string; openSkillId?: string | null; onOpened?: () => void } = {}) {
+export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened, onActiveChange }: { initialSearch?: string; openSkillId?: string | null; onOpened?: () => void; /** A topic is open, so the page around it steps aside. */ onActiveChange?: (active: boolean) => void } = {}) {
   const { read } = useReading();
   const { t, i18n } = useTranslation('skills');
   const say = useSay();
@@ -86,6 +86,8 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [pickedGroup, setPickedGroup] = useState<string | null>(() => params.get('group'));
+  const [allTopics, setAllTopics] = useState(false);
+  const [wholeTopic, setWholeTopic] = useState<string | null>(null);
 
   // Opening a skill straight from the finder: start the practice itself
   // rather than dropping the person into a filtered list.
@@ -137,17 +139,20 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
     setSelectedSkill(skill);
     setIsModalOpen(true);
   };
-  // One skill to start with: something already begun, otherwise the first not yet tried.
-  const suggestion = skills.find((s) => { const n = getSkillPracticeCount(s.id); return n > 0 && n < LEARNED_AT; })
-    ?? skills.find((s) => getSkillPracticeCount(s.id) === 0) ?? null;
-
   // Newer practices belong to their own group by name; the rest by category.
   const groupOf = (skill: Skill) => PRACTICE_GROUP_BY_NAME[skill.name] ?? PRACTICE_GROUPS.find((g) => g.categories.includes(skill.category))?.id;
   const groups = [...PRACTICE_GROUPS, ...NEW_PRACTICE_GROUPS].filter((g) => skills.some((s) => groupOf(s) === g.id));
-  const suggestedGroup = suggestion ? groupOf(suggestion) : undefined;
   const focusTopics = topicsForFocus(focusIds, 'practices', groups.map((g) => g.id));
-  const picked = groups.find((g) => g.id === pickedGroup) ?? groups.find((g) => g.id === focusTopics[0]) ?? groups.find((g) => g.id === suggestedGroup) ?? groups[0];
+  const picked = groups.find((g) => g.id === pickedGroup);
   const list = picked ? skills.filter((s) => groupOf(s) === picked.id) : [];
+
+  const groupImage = (g: (typeof groups)[number]) => imageFor('categories' in g ? g.categories[0] : g.id, 0) ?? '';
+  const topicOpen = Boolean(picked);
+  useEffect(() => {
+    onActiveChange?.(topicOpen);
+    if (topicOpen) window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [topicOpen, onActiveChange]);
+  useEffect(() => () => onActiveChange?.(false), [onActiveChange]);
 
   const dots = (id: string) => {
     const n = Math.min(getSkillPracticeCount(id), LEARNED_AT);
@@ -163,42 +168,28 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
     <div className="space-y-6">
       {isLoading || focusLoading ? (
         <div className="space-y-3" aria-hidden="true">
-          <div className="h-[100px] animate-pulse rounded-2xl bg-muted" />
-          <div className="h-[280px] animate-pulse rounded-[24px] bg-muted" />
+          <div className="h-[190px] animate-pulse rounded-2xl bg-muted" />
         </div>
+      ) : picked ? (
+        <TopicPage
+          image={groupImage(picked)}
+          title={say(picked.label)}
+          subtitle={t('skillsPanel.groupLead', 'Short practices to repeat. They get easier each time.')}
+          backLabel={t('tools:allToolsHub.back')}
+          onBack={() => setPickedGroup(null)}
+          rows={list.map((skill) => ({ id: skill.id, title: read(skill.name), time: t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' }), mark: dots(skill.id) }))}
+          showAll={wholeTopic === picked.id}
+          onShowAll={() => setWholeTopic(picked.id)}
+          onOpen={(id) => { const skill = list.find((x) => x.id === id); if (skill) open(skill); }}
+        />
       ) : (
-        <>
-          <FocusTopicPicker
-            label={t('skillsPanel.pickTopic', 'Pick a topic')}
-            items={groups.map((g) => ({ id: g.id, label: say(g.label), image: imageFor('categories' in g ? g.categories[0] : g.id, 0) ?? '' }))}
-            focusTopics={focusTopics}
-            selected={picked?.id ?? ''}
-            onSelect={setPickedGroup}
-          />
-          {picked && (
-            <section aria-labelledby="picked-practice" className="overflow-hidden rounded-[24px] border border-card-border bg-card">
-              <div className="px-5 pb-4 pt-5">
-                <h3 id="picked-practice" className="font-display text-[21px] leading-tight text-foreground">{say(picked.label)}</h3>
-                <p className="mt-1 text-[14px] leading-snug text-muted-foreground">{t('skillsPanel.groupLead', 'Short practices to repeat. They get easier each time.')}</p>
-              </div>
-              <ul>
-                {list.map((skill) => (
-                  <li key={skill.id} className="border-t border-border/50">
-                    <button type="button" onClick={() => open(skill)} className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[15px] font-semibold leading-snug text-foreground">{read(skill.name)}</span>
-                        {skill.description && <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{read(skill.description)}</span>}
-                        {dots(skill.id)}
-                      </span>
-                      <span className="shrink-0 text-[12px] text-muted-foreground">{t('skillsPanel.minutes', { count: skill.duration_minutes, defaultValue: '{{count}} min' })}</span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </>
+        <FocusTopicPicker
+          items={groups.map((g) => ({ id: g.id, label: say(g.label), image: groupImage(g) }))}
+          focusTopics={focusTopics}
+          showAll={allTopics}
+          onShowAll={setAllTopics}
+          onSelect={setPickedGroup}
+        />
       )}
 
       <SkillPracticeModal

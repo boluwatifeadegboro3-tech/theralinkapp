@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "رجوع",
-    "allExercises": "كل التمارين",
     "fromYourTherapist": "من معالجك",
     "savedExercises": "التمارين المحفوظة",
     "feedback": {
@@ -865,7 +864,6 @@
     },
     "backTo": "العودة إلى {{section}}",
     "unsavedWhat": "ما كتبته في هذا التمرين",
-    "pickTopic": "اختر موضوعًا",
     "howToUse": "طريقة الاستخدام",
     "howToUseBody": "ابدأ بالأقصر. إذا ساعدك، فاحفظه. وإذا لم يساعدك، فجرّب التالي.",
     "seeAllInTopic": "عرض الكل في هذا الموضوع ({{count}})"

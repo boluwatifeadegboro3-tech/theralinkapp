@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Назад",
-    "allExercises": "Усі вправи",
     "fromYourTherapist": "Від твого терапевта",
     "savedExercises": "Збережені вправи",
     "feedback": {
@@ -865,7 +864,6 @@
     },
     "backTo": "Назад до розділу «{{section}}»",
     "unsavedWhat": "написане в цій вправі",
-    "pickTopic": "Виберіть тему",
     "howToUse": "Як користуватися",
     "howToUseBody": "Почніть із найкоротшої. Якщо допомагає, збережіть її. Якщо ні, спробуйте наступну.",
     "seeAllInTopic": "Переглянути всі в цій темі ({{count}})"

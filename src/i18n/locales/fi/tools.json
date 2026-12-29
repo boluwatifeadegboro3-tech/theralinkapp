@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Takaisin",
-    "allExercises": "Kaikki harjoitukset",
     "fromYourTherapist": "Terapeutiltasi",
     "savedExercises": "Tallennetut harjoitukset",
     "evidenceBasedSubtitle": "Näyttöön perustuvia harjoituksia istuntojen välillä käytettäväksi",
@@ -865,7 +864,6 @@
     },
     "backTo": "Takaisin: {{section}}",
     "unsavedWhat": "tähän harjoitukseen kirjoittamasi",
-    "pickTopic": "Valitse aihe",
     "howToUse": "Näin käytät",
     "howToUseBody": "Aloita lyhimmästä. Jos se auttaa, tallenna se. Jos ei, kokeile seuraavaa.",
     "seeAllInTopic": "Näytä kaikki {{count}} tästä aiheesta"

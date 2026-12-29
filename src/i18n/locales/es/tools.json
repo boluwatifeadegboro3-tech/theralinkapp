@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Atrás",
-    "allExercises": "Todos los ejercicios",
     "fromYourTherapist": "De tu terapeuta",
     "savedExercises": "Ejercicios guardados",
     "feedback": {
@@ -865,7 +864,6 @@
     },
     "backTo": "Volver a {{section}}",
     "unsavedWhat": "lo que has escrito en este ejercicio",
-    "pickTopic": "Elige un tema",
     "howToUse": "Cómo usarlas",
     "howToUseBody": "Empieza por el más corto. Si te ayuda, guárdalo. Si no, prueba el siguiente.",
     "seeAllInTopic": "Ver los {{count}} de este tema"

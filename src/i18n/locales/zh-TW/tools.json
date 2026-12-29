@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "返回",
-    "allExercises": "所有練習",
     "fromYourTherapist": "來自你的治療師",
     "savedExercises": "已儲存的練習",
     "evidenceBasedSubtitle": "基於循證的練習，供兩次諮詢之間使用",
@@ -865,7 +864,6 @@
     },
     "backTo": "返回{{section}}",
     "unsavedWhat": "你在此練習中寫下的內容",
-    "pickTopic": "選一個主題",
     "howToUse": "使用方式",
     "howToUseBody": "從最短的開始。如果有幫助，就儲存下來。如果沒有，就試試下一個。",
     "seeAllInTopic": "查看此主題的全部 {{count}} 項"

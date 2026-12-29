@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Baya",
-    "allExercises": "Dukkan atisaye",
     "fromYourTherapist": "Daga mai ba ka shawarwarin kwantar da hankali",
     "savedExercises": "Atisayen da aka ajiye",
     "evidenceBasedSubtitle": "Atisaye da aka tabbatar da shaida da ake amfani dasu tsakanin zamuna",
@@ -865,7 +864,6 @@
     },
     "backTo": "Koma zuwa {{section}}",
     "unsavedWhat": "abin da ka rubuta a wannan atisayen",
-    "pickTopic": "Zaɓi batu",
     "howToUse": "Yadda ake amfani",
     "howToUseBody": "Fara da mafi gajarta. Idan ya taimaka, ajiye shi. Idan bai taimaka ba, gwada na gaba.",
     "seeAllInTopic": "Duba duka {{count}} na wannan batu"

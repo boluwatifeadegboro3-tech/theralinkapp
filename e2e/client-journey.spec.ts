@@ -38,12 +38,13 @@ test.describe('Client journey', () => {
     // signed-out visitor would get.
     await expect(page.getByRole('heading', { level: 1, name: 'Toolkit' })).toBeVisible({ timeout: 15000 });
 
-    // Pick the "Anxious" topic, then a tool from the list under it, the
-    // same two taps a client would make.
+    // Open the "Anxious" topic, then a tool from its page, the same taps a
+    // client would make.
     const topic = page.getByRole('button', { name: 'Anxious', exact: true });
     await expect(topic).toBeVisible({ timeout: 15000 });
     await topic.click();
-    await expect(topic).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { level: 1, name: /anxious/i })).toBeVisible();
+    await page.getByRole('button', { name: /^see all/i }).click();
 
     const toolCard = page.getByRole('button', { name: /tipp/i }).first();
     await expect(toolCard).toBeVisible();

@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "بازگشت",
-    "allExercises": "همهٔ تمرین‌ها",
     "fromYourTherapist": "از طرف درمانگرتان",
     "savedExercises": "تمرین‌های ذخیره‌شده",
     "evidenceBasedSubtitle": "تمرین‌های مبتنی بر شواهد برای استفاده بین جلسات",
@@ -865,7 +864,6 @@
     },
     "backTo": "بازگشت به {{section}}",
     "unsavedWhat": "آنچه در این تمرین نوشته‌اید",
-    "pickTopic": "یک موضوع انتخاب کنید",
     "howToUse": "روش استفاده",
     "howToUseBody": "با کوتاه‌ترین شروع کنید. اگر کمک کرد، ذخیره‌اش کنید. اگر نه، بعدی را امتحان کنید.",
     "seeAllInTopic": "دیدن هر {{count}} مورد این موضوع"

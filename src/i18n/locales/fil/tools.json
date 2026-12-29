@@ -1,7 +1,6 @@
 {
   "allToolsHub": {
     "back": "Bumalik",
-    "allExercises": "Lahat ng ehersisyo",
     "fromYourTherapist": "Mula sa iyong therapist",
     "savedExercises": "Mga naka-save na ehersisyo",
     "evidenceBasedSubtitle": "Mga ehersisyong batay sa ebidensya na ginagamit sa pagitan ng mga session",
@@ -865,7 +864,6 @@
     },
     "backTo": "Bumalik sa {{section}}",
     "unsavedWhat": "ang isinulat mo sa ehersisyong ito",
-    "pickTopic": "Pumili ng paksa",
     "howToUse": "Paano gamitin",
     "howToUseBody": "Magsimula sa pinakamaikli. Kung makatulong, i-save ito. Kung hindi, subukan ang susunod.",
     "seeAllInTopic": "Tingnan ang lahat ng {{count}} sa paksang ito"
