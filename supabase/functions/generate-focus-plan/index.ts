@@ -1,3 +1,7 @@
+import { focusInput } from "../_shared/guidance-input.ts";
+import { focusCheckInText, matchFocusConcern, focusWrittenConcerns } from "../_shared/focus-context.ts";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { opusText } from "../_shared/opus.ts";
 
 import { recentMomentWriting, formatMomentWriting } from "../_shared/moment-writing.ts";
 import { habitAdjustment, habitSummary, type StepFeedback } from "./habits.ts";
@@ -16,10 +20,6 @@ import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
 
 type Slot = "right_now" | "later_today" | "this_afternoon" | "tonight" | `extra_${number}`;
 const SLOTS: Slot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
@@ -455,8 +455,7 @@ async function classifyCustomText(
   text: string,
   categories: string[],
 ): Promise<{ inferred_tags: string[]; categories: string[] }> {
-  const key = Deno.env.get("LOVABLE_API_KEY");
-  if (!key || !text?.trim()) return { inferred_tags: [], categories: [] };
+  if (!text?.trim()) return { inferred_tags: [], categories: [] };
 
   const knownTriggers = [
     "anxiety", "panic", "overwhelm", "stress", "overthinking", "sleep",
@@ -472,28 +471,7 @@ Return ONLY compact JSON: {"inferred_tags": string[], "categories": string[]}.
 - Include 1-4 items per list. If nothing fits, return empty arrays.`;
 
   try {
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Lovable-API-Key": key,
-      },
-      body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: text.trim().slice(0, 300) },
-        ],
-        response_format: { type: "json_object" },
-        temperature: 0.2,
-      }),
-    });
-    if (!res.ok) {
-      console.warn("classifyCustomText gateway error", res.status);
-      return { inferred_tags: [], categories: [] };
-    }
-    const data = await res.json();
-    const raw = data?.choices?.[0]?.message?.content ?? "{}";
+    const raw = await opusText(system, text.trim());
     const parsed = JSON.parse(raw);
     const tags = Array.isArray(parsed.inferred_tags) ? parsed.inferred_tags.filter((t: any) => typeof t === "string" && knownTriggers.includes(t)) : [];
     const cats = Array.isArray(parsed.categories) ? parsed.categories.filter((c: any) => typeof c === "string" && categories.includes(c)) : [];
@@ -873,8 +851,7 @@ async function classifySituation(
     severity: (stress !== null && stress >= 9) || (mood !== null && mood <= 2) ? 3 : triggers.length ? 2 : 1,
     title: fallbackTitle(triggers, mood, language),
   };
-  const key = Deno.env.get("LOVABLE_API_KEY");
-  if (!key) return heuristic;
+
 
   const system = `You classify how serious a person's current situation is inside a mental health app. Reply with ONLY JSON:
 {"severity": 1|2|3|4, "title": string}
@@ -888,19 +865,8 @@ title: a short warm heading (max 5 words) that reflects their situation, e.g. "F
   const userMsg = `Carrying: ${carrying.join(", ") || "none"}\nSignals: ${triggers.join(", ") || "none"}\nMood: ${mood ?? "unknown"}/10, Stress: ${stress ?? "unknown"}/10\nThey wrote: ${text || "(nothing)"}`;
 
   try {
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
-      body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
-        messages: [{ role: "system", content: system }, { role: "user", content: userMsg }],
-        response_format: { type: "json_object" },
-        temperature: 0.2,
-      }),
-    });
-    if (!res.ok) return heuristic;
-    const data = await res.json();
-    const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
+    const raw = await opusText(system, userMsg);
+    const parsed = JSON.parse(raw);
     const sev = Number(parsed?.severity);
     const title = typeof parsed?.title === "string" ? parsed.title.slice(0, 60) : heuristic.title;
     return {
@@ -991,8 +957,7 @@ async function extractConcerns(
     urgency: 3 - i,
   }));
 
-  const key = Deno.env.get("LOVABLE_API_KEY");
-  if (!key) return heuristic;
+
 
   const system = `You read what someone is carrying inside a mental health app and list EVERY distinct concern they mention.
 Reply with ONLY JSON: {"concerns": [{"label": string, "categories": string[], "triggers": string[], "urgency": 1-5}]}
@@ -1010,18 +975,8 @@ Rules:
   const userMsg = `Carrying tags: ${carrying.join(", ") || "none"}\nSignals: ${triggers.join(", ") || "none"}\nMood: ${mood ?? "unknown"}/10, Stress: ${stress ?? "unknown"}/10\nThey wrote: ${text || "(nothing)"}`;
 
   try {
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
-      body: JSON.stringify({
-        model: "google/gemini-3.8-flash",
-        messages: [{ role: "system", content: system }, { role: "user", content: userMsg }],
-        response_format: { type: "json_object" },
-      }),
-    });
-    if (!res.ok) return heuristic;
-    const data = await res.json();
-    const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
+    const raw = await opusText(system, userMsg);
+    const parsed = JSON.parse(raw);
     const list = Array.isArray(parsed?.concerns) ? parsed.concerns : [];
     const out: Concern[] = [];
     for (const c of list) {
@@ -1157,28 +1112,13 @@ async function writeReasons(
   honestyNote = "",
   language?: string | null,
 ): Promise<Record<string, string>> {
-  const key = Deno.env.get("LOVABLE_API_KEY");
-  if (!key) return {};
+
   const system = `You explain why each suggested action fits this person's situation. Reply with ONLY JSON:
 {"reasons": {"<slot>": "<one sentence>"}}
 Rules: one short sentence per slot, plain English, starts with "This", written in the second person ("you", "your"). Never use he/she/they or "the client". Never restate a diagnosis or label back at them. Warm and specific, never diagnose, no emojis.${honestyNote}${buildLanguageInstruction(language, "The sentences are shown to the user and must be in that language; keep each object key (the slot name) exactly as given, in English.")}`;
   try {
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
-      body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
-        messages: [
-          { role: "system", content: system + tonePrompt },
-          { role: "user", content: `Situation: ${context}\nActions: ${JSON.stringify(actions)}` },
-        ],
-        response_format: { type: "json_object" },
-        temperature: 0.4,
-      }),
-    });
-    if (!res.ok) return {};
-    const data = await res.json();
-    const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
+    const raw = await opusText(system + tonePrompt, `Situation: ${context}\nActions: ${JSON.stringify(actions)}`);
+    const parsed = JSON.parse(raw);
     const reasons = parsed?.reasons ?? {};
     const out: Record<string, string> = {};
     for (const [k, v] of Object.entries(reasons)) {
@@ -1287,8 +1227,7 @@ async function composePlanActions(args: {
   habits?: string;
   today?: string;
 }): Promise<ComposedAction[]> {
-  const key = Deno.env.get("LOVABLE_API_KEY");
-  if (!key || (!args.situationText.trim() && args.concerns.length === 0)) return [];
+  if (!args.situationText.trim() && args.concerns.length === 0) return [];
 
   const system = `You build one person's plan for today inside Theralink, a mental health app.
 
@@ -1297,22 +1236,23 @@ Reply with ONLY JSON:
 
 Rules:
 - Match each step to how they feel and what they're dealing with, so it is genuinely useful today rather than a generic task: if they are overwhelmed, help them simplify the day (choose one thing, drop or postpone the rest); if anxious about something specific, help with that thing (what they can find out, decide, say or prepare), and offer a calming exercise for the body only when what they describe is physical (panic, a racing heart, being unable to settle); if sleep is a struggle, offer something concrete for tonight; if unmotivated or low on energy, give one small, manageable starting point (two minutes or less to begin). Never shame, never push productivity.
-- Cover EVERYTHING the person wrote. Every distinct concern needs AT LEAST TWO distinct actions (e.g. one for now, one for later today or tonight), more when it helps. Never drop a concern because the list is getting long.
+- Cover EVERYTHING the person wrote. Every distinct concern needs a relevant practical action, plus an in-app practice only when it genuinely helps. Never drop a concern because the list is getting long.
 - Give each concern as many actions as YOU judge will genuinely help — there is no fixed number. A light concern may need one step; a heavy, situational or context-rich one may need several (e.g. a practical step for the situation now, a second one later today, then something for tonight). Decide per concern from what they wrote, its context and today's signals. Never pad with steps that don't help, and never let one concern's steps crowd out another concern having at least one of its own.
 - duration_min: a realistic whole number of minutes the step takes (1-15). Keep steps short and time-conscious, matched to how they feel and the time of day.
 - Every concern, including each thing the person typed in their own words, must get at least one concrete, doable step that can help them feel a little better today (under 15 minutes). Never write "nothing specific today", "just notice it" or any placeholder. Never silently skip a concern.
 - When a concern is a real-life situation (a breakup or divorce, an argument, a decision, work, money, family, parenting, a loss, loneliness, or anything else that needs sorting out), every step for it must act on the situation itself: a message to draft without sending, a conversation to prepare, a boundary to set, a figure to write down, a person to contact, a plan for the hardest hour of the day. Never give breathing, grounding, relaxation or "take a reset" as the step for a situation like that. Across the whole plan, at most one step may be a breathing or calming exercise, and only when the person describes their body or asks to calm down.
-- Between 3 and ${MAX_ACTIONS} actions, ordered so the most pressing comes first.
+- Between 1 and ${MAX_ACTIONS} actions, ordered so the most pressing comes first.
 - Today is a new day (${args.today ?? "today"}). When "Recently given" lists steps already given in the last couple of weeks, do not repeat any of them and do not give a close variant of one (same action, reworded) — find a genuinely different concrete step for that concern instead. This applies even when the concern itself hasn't changed; the person living with the same concern for several days still deserves fresh steps, not the same one on a loop.
 - Mix two kinds of action: real-life, time-conscious steps the person does away from their phone (name a rough time of day or a natural moment, e.g. "before you open your laptop", "on the walk home"), and Theralink actions taken from the candidate list.
 - Every action must aim to help them feel a little better today, and be concrete and doable in under 15 minutes: say exactly what to do (a specific movement, sentence to write, person to message, thing to drink or eat, place to go). Never vague advice like "practise self-care" or "be kind to yourself".
 - Be specific to what THIS person actually wrote or chose — reuse their own words/details where natural (who, what, when) instead of a generic restatement of the category. Two different people with the same labeled concern should not get the same canned step.
 - When a concern has a "context" field, it is the person's own words answering a question asked specifically to make this concern's step less generic — ground that concern's action in those specific details instead of the label alone.
-- When a concern has "forGoal": true, it is the one focus the person deliberately chose and set a timeframe for. Its "context" leads with what they said "better" would actually look like for them, then what they wrote about their day-to-day (work, routine, people, times, plans). EVERY action for it must visibly build on both — point toward the "better" they described, grounded in their own routine moments, times or situations named in the title or body (e.g. "on your 8am commute", "after the kids are in bed"). Never give it a generic grounding, breathing, or reset exercise unless their own "context" text asks for one. Give it at least three distinct actions spread across the day — three is a floor, not a target: when their own context, the day's signals, or the goal's pace genuinely support it, give it four or more spread across right now, later today, this afternoon and tonight, the same way any other rich concern would earn extra steps under the rule above. Every OTHER concern still gets at least two distinct steps of its own — a goal never reduces another concern to one step.
+- When a concern has "forGoal": true, it is the one focus the person deliberately chose and set a timeframe for. Its "context" leads with what they said "better" would actually look like for them, then what they wrote about their day-to-day (work, routine, people, times, plans). EVERY action for it must visibly build on both — point toward the "better" they described, grounded in their own routine moments, times or situations named in the title or body (e.g. "on your 8am commute", "after the kids are in bed"). Never give it a generic grounding, breathing, or reset exercise unless their own "context" text asks for one. Give it at least three distinct actions spread across the day — three is a floor, not a target: when their own context, the day's signals, or the goal's pace genuinely support it, give it four or more spread across right now, later today, this afternoon and tonight, the same way any other rich concern would earn extra steps under the rule above. Every OTHER concern still gets its own practical action; do not add extra actions merely to reach a count.
 - Respect the local hour (${args.hour}) and each action's own natural time: never suggest something that only makes sense at a time of day that has already passed, and say roughly when today to do it. Never write a clock time ("at 4am", "right now at 11pm") or "right now" into a title or body: steps stay on screen for hours, so describe the moment ("before bed", "after lunch") instead.
 - Set "concern" to the exact label of the concern the action is for, so each step shows which thing it helps with.
 - To use a Theralink candidate, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
-- At least one action must be a real-life step, and at least one must be a Theralink candidate when candidates exist.
+- For each concern give one concrete real-life action. Also offer a matching Theralink candidate for that concern when one genuinely fits; do not force an app activity or add filler to satisfy a count.
+- Explain the practical mechanism: what this action changes in the situation. Merely quoting their words or adding a category label does not make a step personal. Respect what they can control, available time, money, safety, and what already failed.
 ${args.feelingSameOrWorse ? `- Include one action titled "Talk to Thera" with route "/support-chat" and action_id null, inviting them to say how they feel now.` : ""}
 - title: max 8 words, plain English, no punctuation at the end. body: one or two short sentences, second person ("you", "your"), concrete and doable today.
 - concern: REQUIRED. The exact label of the concern this action answers, copied from the concern list. Never null, never a general theme like "General", "Self-care" or "Mental health", and never merge two concerns into one.
@@ -1334,28 +1274,8 @@ ${args.recentTitles?.length ? `Recently given (do not repeat or give a close var
 ${args.habits ?? ""}`;
 
   try {
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
-      body: JSON.stringify({
-        model: "google/gemini-3.7-flash",
-        messages: [
-          { role: "system", content: system + args.tonePrompt },
-          { role: "user", content: user },
-        ],
-        response_format: { type: "json_object" },
-        // Slightly lower than a fully creative 0.6 — reduces run-to-run
-        // swings in how many actions a given concern gets (see the depth
-        // top-up above), while still varying wording/specificity per person.
-        temperature: 0.45,
-      }),
-    });
-    if (!res.ok) {
-      console.warn("composePlanActions gateway error", res.status, await res.text());
-      return [];
-    }
-    const data = await res.json();
-    const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
+    const raw = await opusText(system + args.tonePrompt, user);
+    const parsed = JSON.parse(raw);
     const byId = new Map(args.candidates.map((c) => [c.id, c]));
     // The model is told to copy a concern's exact label into "concern", but
     // nothing enforced that — it could write any string. Snapping to the
@@ -1363,15 +1283,7 @@ ${args.habits ?? ""}`;
     // invented umbrella word like "stress" from silently merging several
     // distinct concerns into one client-side section.
     const concernLabels = args.concerns.map((c) => c.label);
-    const matchConcern = (raw: string): string | null => {
-      const value = raw.trim().toLowerCase();
-      if (!value) return null;
-      for (const label of concernLabels) {
-        const normalized = label.trim().toLowerCase();
-        if (normalized === value || normalized.includes(value) || value.includes(normalized)) return label;
-      }
-      return null;
-    };
+    const matchConcern = (raw: string) => matchFocusConcern(raw, concernLabels);
     // Parse every action the model returned — unlike before, nothing is
     // dropped here just for arriving late in the response. MAX_ACTIONS is
     // only applied below, after breadth (one action per concern) has
@@ -1388,8 +1300,8 @@ ${args.habits ?? ""}`;
       const id = typeof raw?.action_id === "string" && byId.has(raw.action_id) ? raw.action_id : null;
       const known = id ? byId.get(id)! : null;
       const rawRoute = typeof raw?.route === "string" && raw.route.startsWith("/") ? raw.route : null;
-      const candidateRoute = rawRoute && isKnownRoute(rawRoute) ? rawRoute : null;
-      const route = candidateRoute ?? known?.route ?? null;
+      const candidateRoute = rawRoute && args.candidates.find((candidate) => candidate.route === rawRoute);
+      const route = known?.route ?? candidateRoute?.route ?? null;
       // Shared-catalogue candidates are not library rows, so their id must not
       // be written to the action_id foreign key.
       const isLibraryId = !!id && /^[0-9a-f-]{36}$/i.test(id);
@@ -1407,19 +1319,8 @@ ${args.habits ?? ""}`;
       });
     }
 
-    // No general steps: any action the model didn't tie to a concern is
-    // reassigned to whichever selected concern currently has the fewest.
-    if (concernLabels.length > 0) {
-      const counts = new Map(concernLabels.map((l) => [l, 0]));
-      for (const a of parsedActions) if (a.concern) counts.set(a.concern, (counts.get(a.concern) ?? 0) + 1);
-      for (const a of parsedActions) {
-        if (a.concern) continue;
-        let best = concernLabels[0];
-        for (const l of concernLabels) if ((counts.get(l) ?? 0) < (counts.get(best) ?? 0)) best = l;
-        a.concern = best;
-        counts.set(best, (counts.get(best) ?? 0) + 1);
-      }
-    }
+    // Unmatched steps are discarded, never relabelled as if they addressed a selected concern.
+    for (let i = parsedActions.length - 1; i >= 0; i--) if (!parsedActions[i].concern) parsedActions.splice(i, 1);
 
     const out: ComposedAction[] = [];
     const includedIndexes = new Set<number>();
@@ -1441,7 +1342,7 @@ ${args.habits ?? ""}`;
       includedIndexes.add(i);
     });
 
-    if (out.length < 3) return [];
+    if (out.length === 0) return [];
     // "Never drop a concern" is a prompt instruction only — nothing
     // previously re-checked the response against it. Any selected concern
     // with zero matched actions gets a real, already-scored library action
@@ -1456,40 +1357,6 @@ ${args.habits ?? ""}`;
       }
     }
 
-    // Depth top-up: every concern the person chose or wrote down should get
-    // more than one step, not just a bare floor of one. Walk each concern's
-    // own count in `out` (not just the plan's aggregate total — a plan with
-    // plenty of actions overall can still leave individual concerns at
-    // exactly one if the AI front-loaded depth onto a few) and give any
-    // concern sitting at one a second real, already-scored action from the
-    // round-robin pass, when one is available. This also keeps the total
-    // from swinging on AI variance alone (e.g. right after the person adds
-    // one more focus area), which used to silently drop the dashboard's
-    // "view more" control.
-    // When a goal is active, only the goal concern gets topped up to 2 here
-    // — other concerns keep whatever the AI already gave them (usually 1).
-    // This is what actually makes the goal's share of the plan larger
-    // rather than every concern independently climbing to the same floor.
-    const hasGoal = args.concerns.some((c) => c.isGoal);
-    const isGoalLabel = new Set(args.concerns.filter((c) => c.isGoal).map((c) => c.label));
-    if (args.secondaryFallbackByConcern && out.length < MAX_ACTIONS) {
-      const usedIds = new Set(out.map((a) => a.action_id).filter(Boolean) as string[]);
-      const countByConcern = new Map<string, number>();
-      for (const a of out) {
-        if (a.concern) countByConcern.set(a.concern, (countByConcern.get(a.concern) ?? 0) + 1);
-      }
-      for (const label of concernLabels) {
-        if (out.length >= MAX_ACTIONS) break;
-        void hasGoal; void isGoalLabel;
-        if ((countByConcern.get(label) ?? 0) >= 2) continue;
-        const extra = args.secondaryFallbackByConcern.get(label);
-        if (!extra) continue;
-        if (extra.action_id && usedIds.has(extra.action_id)) continue;
-        out.push(extra);
-        if (extra.action_id) usedIds.add(extra.action_id);
-        countByConcern.set(label, (countByConcern.get(label) ?? 0) + 1);
-      }
-    }
     return out;
   } catch (e) {
     console.warn("composePlanActions failed", e);
@@ -1522,7 +1389,7 @@ function contextualSteps(c: Concern, hour: number): ContextStep[] {
   }
   if (has(/\b(too much|overwhelm\w*|swamped|drowning)\b/)) {
     out.push({ title: "Empty your head onto paper", body: `Write down everything on your mind about ${about} for two minutes, then circle the one thing that matters most today.`, reason: `This makes ${about} smaller by getting it out of your head and onto one page.`, duration: 3, route: null, category: "practical" });
-    out.push({ title: "Take a 3-minute overwhelm reset", body: `When ${about} starts to build, stop and follow the short overwhelm reset before you carry on.`, reason: `This lowers the pressure in your body before you decide what to do next.`, duration: 3, route: "/moments/overwhelmed", category: "body" });
+    out.push({ title: "Choose one thing to postpone", body: `From your list about ${about}, choose one nonessential task to move or ask someone to help with.`, reason: `This reduces what you have to carry today rather than adding another task.`, duration: 3, route: null, category: "practical" });
   }
   if (has(/\b(stuck|motivat\w*|procrastinat\w*|can't start|cannot start|no energy to start)\b/)) {
     out.push({ title: "Do just the first two minutes", body: `Pick one thing you've been putting off around ${about} and do only the first two minutes of it. Stopping after that is fine.`, reason: `Starting tiny gets you moving without needing motivation first.`, duration: 2, route: null, category: "practical" });
@@ -1593,7 +1460,9 @@ Deno.serve(async (req) => {
       });
     }
 
-    const body = await req.json().catch(() => ({}));
+    const input = focusInput.safeParse(await req.json().catch(() => ({})));
+    if (!input.success) return new Response(JSON.stringify({ error: 'Invalid guidance request' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    const body = input.data;
     const force: boolean = !!body?.force;
     const customText: string | undefined = typeof body?.custom_text === "string" ? body.custom_text : undefined;
     const bodyLifeExperiences: string[] | null = Array.isArray(body?.life_experiences)
@@ -1694,7 +1563,7 @@ Deno.serve(async (req) => {
       .from("check_ins")
       .select("mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, free_text, reflection_text, additional_notes, created_at")
       .eq("user_id", user.id)
-      .gte("created_at", `${today}T00:00:00.000Z`)
+      .gte("created_at", new Date(Date.now() - 7 * 86400000).toISOString())
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
@@ -1711,16 +1580,7 @@ Deno.serve(async (req) => {
     }
     // Today's check-in feelings matter as much as the long-term Carrying tags
     // when working out what the plan should actually address.
-    const notes = ((lastCheckin as any)?.additional_notes ?? {}) as Record<string, unknown>;
-    const checkInText = [
-      (lastCheckin as any)?.opening_answer,
-      (lastCheckin as any)?.one_sentence,
-      (lastCheckin as any)?.free_text,
-      typeof notes.context_answer === "string" ? notes.context_answer : null,
-      typeof notes.duration === "string" ? `This has been going on for ${notes.duration}.` : null,
-      typeof notes.manageability === "string" ? `It feels ${notes.manageability}.` : null,
-      typeof notes.would_help === "string" ? `What may help: ${notes.would_help}.` : null,
-    ].filter((value): value is string => typeof value === "string" && value.trim().length > 0).join(" ").slice(0, 1600);
+    const checkInText = focusCheckInText(lastCheckin as Record<string, unknown> | null);
     // Concerns come STRICTLY from what the person has selected or written as
     // their focus areas. Today's check-in colours the wording (it is passed as
     // context further down) but must never add a focus area of its own — that
@@ -1754,15 +1614,10 @@ Deno.serve(async (req) => {
     let boostedCategories: string[] = [];
 
     // Analyze free-text "Something else" input via Lovable AI
-    const currentSituationText = customText?.trim() || checkInText;
+    const currentSituationText = [customText?.trim(), checkInText].filter(Boolean).join("\n");
     const effectiveCustom = currentSituationText
       ? currentSituationText
       : bodyCustomFocusAreas?.[0] || ((profile as any)?.custom_focus_areas?.[0] as string | undefined);
-    if (effectiveCustom && effectiveCustom.trim()) {
-      const cls = await classifyCustomText(effectiveCustom, allCategories);
-      for (const t of cls.inferred_tags) if (!triggers.includes(t)) triggers.unshift(t);
-      boostedCategories = cls.categories;
-    }
 
     // Numeric check-in signals supplement, rather than replace, written/tagged
     // concerns so poor sleep or low energy are never lost in a multi-concern plan.
@@ -1806,6 +1661,13 @@ Deno.serve(async (req) => {
       });
     }
 
+
+
+    if (effectiveCustom && effectiveCustom.trim()) {
+      const cls = await classifyCustomText(effectiveCustom, allCategories);
+      for (const t of cls.inferred_tags) if (!triggers.includes(t)) triggers.unshift(t);
+      boostedCategories = cls.categories;
+    }
 
 
     // Recently shown ids (14 days) for novelty
@@ -1894,7 +1756,7 @@ Deno.serve(async (req) => {
     const concerns: Concern[] = selectedAreas.length > 0
       ? selectedAreas.filter((area) => !NO_AI_CONCERN_IDS.has(area)).slice(0, MAX_CONCERNS).map((area, i) => {
           const mapped = CARRY_TO_TRIGGER[area] ?? [];
-          const areaContext = typeof focusAreaContext[area] === "string" ? focusAreaContext[area].trim().slice(0, 300) : "";
+          const areaContext = typeof focusAreaContext[area] === "string" ? focusAreaContext[area].trim() : "";
           return {
             label: humanFocusLabel(area),
             categories: [],
@@ -1911,6 +1773,12 @@ Deno.serve(async (req) => {
           mood,
           stress,
         );
+
+    // Today's explicitly written problems also matter; never invent them from ratings.
+    for (const written of focusWrittenConcerns(lastCheckin as Record<string, unknown> | null, concerns.map((c) => c.label))) {
+      if (concerns.length >= MAX_CONCERNS) break;
+      concerns.push({ ...written, triggers: [], categories: [], urgency: 4 });
+    }
 
     // The person's own set wellbeing goal gets a guaranteed concern slot,
     // first in line, for as long as the goal runs — see buildGoalConcern().
@@ -2012,7 +1880,7 @@ Deno.serve(async (req) => {
       }
       // High distress (severity 3): the first step must be a grounding or
       // safety action before anything else — stabilise first, then the rest.
-      if (idx === 0 && cls.severity === 3 && scored.length > 0) {
+      if (idx === 0 && cls.severity === 3 && /panic|racing heart|can.t breathe|calm down/i.test(situationText) && scored.length > 0) {
         const steady = scored.find((x) =>
           x.a.triggers.some((t) => t === "trauma" || t === "panic") ||
           GROUNDING_RE.test(`${x.a.title} ${x.a.body} ${x.a.category}`),
@@ -2062,7 +1930,7 @@ Deno.serve(async (req) => {
       const concern = assignment[idx];
       if (!concern || fallbackByConcern.has(concern.label)) return;
       const picked = chosen.get(slot);
-      if (!picked) return;
+      if (!picked || picked.concern?.label !== concern.label) return;
       fallbackByConcern.set(concern.label, {
         title: picked.action.title,
         body: picked.action.body,
@@ -2157,7 +2025,7 @@ Deno.serve(async (req) => {
           energy,
           hour: signals.hour,
           momentWriting: formatMomentWriting(await recentMomentWriting(admin, userData.user.id, 7, 6).catch(() => [])),
-          myDay: typeof focusAreaContext["__my_day"] === "string" ? focusAreaContext["__my_day"].trim().slice(0, 500) : "",
+          myDay: typeof focusAreaContext["__my_day"] === "string" ? focusAreaContext["__my_day"].trim() : "",
           feelingSameOrWorse,
           tonePrompt: buildTonePrompt(profile as any),
           traumaHonestyNote,
@@ -2173,7 +2041,7 @@ Deno.serve(async (req) => {
 
     const rows: any[] = [];
 
-    if (composed.length >= 3) {
+    if (composed.length > 0) {
       // Any concern the AI left uncovered gets a real, matched library step
       // (never a "nothing specific today" placeholder).
       const usedIds = new Set(composed.map((c) => c.action_id).filter(Boolean) as string[]);
@@ -2188,9 +2056,7 @@ Deno.serve(async (req) => {
           .map((a) => ({ a, s: scoreAction(a, { ...signals, triggers: [...ctrig, ...signals.triggers] }, "right_now", seenIds, skipCountByCat, stepFeedback) }))
           .sort((x, y) => y.s - x.s);
         const pick =
-          ranked.find((x) => x.a.triggers.some((t) => ctrig.includes(t)))?.a ??
-          ranked.find((x) => GROUNDING_RE.test(`${x.a.title} ${x.a.body} ${x.a.category}`))?.a ??
-          ranked[0]?.a;
+          ranked.find((x) => x.a.triggers.some((t) => ctrig.includes(t)))?.a;
         if (pick) {
           usedIds.add(pick.id);
           composed[i] = {
@@ -2283,99 +2149,24 @@ Deno.serve(async (req) => {
 
 
 
-    // Final guarantee (both AI and rule-based paths): no step without a
-    // focus area, and every selected or typed area gets at least two
-    // distinct steps, filled from the person's own words when short.
-    if (concerns.length > 0 && cls.severity < 4) {
-      const labels = concerns.map((c) => c.label);
-      const counts = new Map(labels.map((l) => [l, 0]));
-      for (const r of rows) if (r.concern && counts.has(r.concern)) counts.set(r.concern, counts.get(r.concern)! + 1);
-      for (const r of rows) {
-        if (r.concern && counts.has(r.concern)) continue;
-        let best = labels[0];
-        for (const l of labels) if (counts.get(l)! < counts.get(best)!) best = l;
-        r.concern = best;
-        counts.set(best, counts.get(best)! + 1);
-      }
-      const usedSlots = new Set(rows.map((r) => r.slot));
-      const usedTitles = new Set(rows.map((r) => String(r.title).toLowerCase()));
+    // No count padding or invented links between a generic card and a concern.
+    // Keep only matched rows. When the model is unavailable, offer one relevant
+    // written step per missing concern rather than a long list of generic resets.
+    for (let i = rows.length - 1; i >= 0; i--) if (!rows[i].concern) rows.splice(i, 1);
+    const usedSlots = new Set(rows.map((r) => r.slot));
+    for (const c of concerns) {
+      if (rows.some((r) => r.concern === c.label)) continue;
+      const step = contextualSteps(c, signals.hour).find((s) => !isPastItsTime(`${s.title} ${s.body}`, signals.hour));
+      if (!step) continue;
       let extra = 1;
-      const nextSlot = () => { while (usedSlots.has(`extra_${extra}`)) extra++; const s = `extra_${extra}`; usedSlots.add(s); return s; };
-      for (const c of concerns) {
-        const minSteps = c.isGoal ? 3 : 2;
-        const options = contextualSteps(c, signals.hour).filter((s) => !usedTitles.has(s.title.toLowerCase()));
-        while ((counts.get(c.label) ?? 0) < minSteps && options.length) {
-          const s = options.shift()!;
-          usedTitles.add(s.title.toLowerCase());
-          rows.push({
-            user_id: user.id, focus_date: today, language: requestedLanguage, slot: nextSlot(),
-            action_id: null, title: s.title, body: s.body, category: s.category, reason: s.reason,
-            route: s.route && isKnownRoute(s.route) ? s.route : null, status: "pending", severity: cls.severity, plan_title: cls.title,
-            plan_summary: acknowledgement, concern: c.label,
-            is_goal: !!goalConcern && c.label === goalConcern.label, duration_min: s.duration,
-          });
-          counts.set(c.label, (counts.get(c.label) ?? 0) + 1);
-        }
-      }
-    }
-
-    // Hard guarantee: every selected or written focus area ends with at
-    // least two steps, whichever path built the plan.
-    {
-      const counts = new Map<string, number>();
-      for (const r of rows) if (r.concern) counts.set(r.concern, (counts.get(r.concern) ?? 0) + 1);
-      const usedSlots = new Set(rows.map((r) => r.slot));
-      const usedTitles = new Set(rows.map((r) => String(r.title).toLowerCase()));
-      let extra = 1;
-      const nextSlot = () => { while (usedSlots.has(`extra_${extra}`)) extra++; const s = `extra_${extra}`; usedSlots.add(s); return s; };
-      for (const c of concerns) {
-        const minSteps = c.isGoal ? 3 : 2;
-        const options = contextualSteps(c, signals.hour)
-          .filter((s) => !usedTitles.has(s.title.toLowerCase()) && !isPastItsTime(`${s.title} ${s.body}`, signals.hour));
-        while ((counts.get(c.label) ?? 0) < minSteps && options.length) {
-          const s = options.shift()!;
-          usedTitles.add(s.title.toLowerCase());
-          rows.push({
-            user_id: user.id, focus_date: today, language: requestedLanguage, slot: nextSlot(),
-            action_id: null, title: s.title, body: s.body, category: s.category, reason: s.reason,
-            route: s.route && isKnownRoute(s.route) ? s.route : null, status: "pending", severity: cls.severity, plan_title: cls.title,
-            plan_summary: acknowledgement, concern: c.label,
-            is_goal: !!goalConcern && c.label === goalConcern.label, duration_min: s.duration,
-          });
-          counts.set(c.label, (counts.get(c.label) ?? 0) + 1);
-        }
-      }
-    }
-
-    // "Tell us a little more" guarantee: when someone wrote details for an
-    // area, at least one of that area's steps must visibly use their words.
-    // If none does, the person's own context drives one extra step.
-    {
-      const STOP = new Set(["the","and","that","with","this","have","just","about","when","what","from","they","them","been","feel","really","into","there","their","because","would","could","some","more","very","like","dont","cant","im","its"]);
-      const words = (t: string) => t.toLowerCase().replace(/[^a-z0-9\s']/g, " ").split(/\s+/).map((w) => w.replace(/'/g, "")).filter((w) => w.length > 3 && !STOP.has(w));
-      const usedSlots = new Set(rows.map((r) => r.slot));
-      const usedTitles = new Set(rows.map((r) => String(r.title).toLowerCase()));
-      let extra = 1;
-      const nextSlot = () => { while (usedSlots.has(`extra_${extra}`)) extra++; const s = `extra_${extra}`; usedSlots.add(s); return s; };
-      for (const c of concerns) {
-        const ctx = (c.context ?? "").trim();
-        if (!ctx) continue;
-        const ctxWords = new Set(words(ctx));
-        if (ctxWords.size === 0) continue;
-        const own = rows.filter((r) => r.concern === c.label);
-        const uses = own.some((r) => words(`${r.title} ${r.body} ${r.reason ?? ""}`).some((w) => ctxWords.has(w)));
-        if (uses) continue;
-        const s = contextualSteps(c, signals.hour).find((x) => !usedTitles.has(x.title.toLowerCase()) && !isPastItsTime(`${x.title} ${x.body}`, signals.hour));
-        if (!s) continue;
-        usedTitles.add(s.title.toLowerCase());
-        rows.push({
-          user_id: user.id, focus_date: today, language: requestedLanguage, slot: nextSlot(),
-          action_id: null, title: s.title, body: s.body, category: s.category, reason: s.reason,
-          route: s.route && isKnownRoute(s.route) ? s.route : null, status: "pending", severity: cls.severity, plan_title: cls.title,
-          plan_summary: acknowledgement, concern: c.label,
-          is_goal: !!goalConcern && c.label === goalConcern.label, duration_min: s.duration,
-        });
-      }
+      while (usedSlots.has(`extra_${extra}`)) extra++;
+      const slot = `extra_${extra}`;
+      usedSlots.add(slot);
+      rows.push({ user_id: user.id, focus_date: today, language: requestedLanguage, slot,
+        action_id: null, title: step.title, body: step.body, category: step.category, reason: step.reason,
+        route: step.route && isKnownRoute(step.route) ? step.route : null, status: 'pending',
+        severity: cls.severity, plan_title: cls.title, plan_summary: acknowledgement,
+        concern: c.label, is_goal: !!c.isGoal, duration_min: step.duration });
     }
 
     // See NO_AI_CONCERN_IDS above: this carrying tag never reached `concerns`,

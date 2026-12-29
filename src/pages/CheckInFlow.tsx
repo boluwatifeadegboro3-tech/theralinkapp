@@ -286,34 +286,9 @@ export default function CheckInFlow() {
     const forIndex = history.length;
     setThinking(true);
 
-    // Nobody should sit looking at "One moment…" forever. A generic question
-    // goes up if the real one is taking unusually long, and the AI one
-    // quietly replaces it if it still arrives in time. converse-checkin
-    // routinely runs several DB queries plus an LLM call server-side, so
-    // these need real headroom — too tight and the generic, non-personalized
-    // fallback wins the race on nearly every turn instead of rarely.
-    let showedFallback = false;
+    // Keep the current question/answer intact while Opus is running. A timer
+    // must not replace a genuine follow-up with a generic question.
     const stillOnThisQuestion = () => turnsLenRef.current === forIndex;
-    const showFallback = () => {
-      if (opts?.finish) return;
-      // If the person already answered and moved on to a later turn before
-      // this call's own fallback timer fired (this call is just slow, not
-      // stuck), writing the fallback now would silently swap the question
-      // they're currently answering for a stale one from a turn already
-      // behind them — and anything they then typed would get attached to
-      // the wrong question/turn pairing sent back to the AI.
-      if (!stillOnThisQuestion()) return;
-      const q = forIndex === 0
-        ? openingQuestionFor(t, lifeContext, band)
-        : say(FALLBACK_QUESTIONS[forIndex - 1] ?? '');
-      if (!q) return;
-      showedFallback = true;
-      setCurrentQuestion(q);
-      setSuggestions([]);
-      setThinking(false);
-    };
-    const timer = window.setTimeout(showFallback, forIndex === 0 ? 5000 : 6000);
-
     try {
       const { data, error } = await supabase.functions.invoke('converse-checkin', {
         body: { turns: history, time_band: band, finish: opts?.finish === true, language: i18n.language, timezone: localTimezone() },
@@ -335,12 +310,7 @@ export default function CheckInFlow() {
 
       if (d.done) {
         if (d.summary) setAiSummary(cleanAiText(String(d.summary)));
-        // A fallback question already on screen is one the user is actively
-        // reading/answering — advancing to closing here (as opts?.finish
-        // does not require) would yank it away before they can respond.
-        // Mirrors the same guard already applied to the "ask next question"
-        // branch below.
-        if (opts?.finish || (stillOnThisQuestion() && !showedFallback)) {
+        if (opts?.finish || (stillOnThisQuestion())) {
           setSuggestions([]);
           setPhase('closing');
         }
@@ -348,13 +318,12 @@ export default function CheckInFlow() {
       }
       // Only swap the question in if they have not already answered the one
       // showing — otherwise this is a late reply to a question now behind us.
-      if (stillOnThisQuestion() && !showedFallback) {
+      if (stillOnThisQuestion()) {
         setCurrentQuestion(String(d.question));
         setSuggestions(Array.isArray(d.suggestions) ? d.suggestions : []);
       }
     } catch {
       // Deterministic fallback so the check-in never dead-ends.
-      if (showedFallback) return;
       // Same staleness guard as showFallback above: a late error for a turn
       // the person has already moved past must not yank them off whatever
       // they're now looking at (unless they explicitly asked to finish).
@@ -374,7 +343,6 @@ export default function CheckInFlow() {
       setCurrentQuestion(next);
       setSuggestions([]);
     } finally {
-      window.clearTimeout(timer);
       setThinking(false);
     }
   }, [band, lifeContext, t, i18n.language]);

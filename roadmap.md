@@ -1,6 +1,13 @@
 # Roadmap
 
-## Current request (Dec 29, 03:26): deliver and prove the two promises
+## Current request (Dec 29, 03:46): check-in and focus
+- [x] Use Claude Opus 5.6 for check-in and focus generation (real synthetic model check passed)
+- [x] Check-in: complete concern coverage, no premature timer fallback (browser-checked)
+- [x] Focus: full written context, relevant real-life steps and validated in-app destinations (tested)
+- [x] Verify rules, deploy functions and check the running check-in
+- [x] Owner chose ask-first; preserve the existing explicit Add to Today's Focus offer
+
+## Held by owner (Dec 29): deliver and prove the two promises
 - [x] Preview images of each planned change and where it sits (four images in Files; building waits for the owner's yes)
 - [ ] Pre-session brief: "How their week went" section, and a one-tap "was this brief useful?" answer
 - [ ] Therapist Session view: shared exercises show done and whether the client said it helped

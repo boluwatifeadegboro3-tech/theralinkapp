@@ -9,3 +9,5 @@
 - An AI service that is out of balance or busy is an expected state: functions called automatically (narration, spiral opening, progress insights, memory extraction, chat analysis) answer 200 with no content and a reason, so screens use their written fallback and no error surfaces.
 
 - The pre-session brief's headings, model instructions and no-AI fallback live together in `generate-session-prep/brief.ts`; change them there so the written and fallback briefs keep the same sections.
+
+- Check-in and focus inference uses the shared streamed Claude Opus Messages adapter; accept only completed non-refused responses so partial JSON and ambiguous billed calls never cause a replay.
