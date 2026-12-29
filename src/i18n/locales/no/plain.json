@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Hvis ingenting har endret seg ennå, passer kanskje en annen bedre.",
   "Something else may help you more. Sign up free to see it.": "Noe annet kan hjelpe deg mer. Registrer deg gratis for å se det.",
   "A small plan for each day": "En liten plan for hver dag",
-  "Sign up free": "Registrer deg gratis"
+  "Sign up free": "Registrer deg gratis",
+  "Pause parts of the app": "Sett deler av appen på pause",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "En del som er satt på pause forblir i menyen, nedtonet med en hengelås, og åpner i stedet en kort melding. Ingenting folk har lagret blir fjernet, og administratorer kan fortsatt åpne den.",
+  "Open to everyone": "Åpen for alle",
+  "Pause {{name}}": "Sett {{name}} på pause",
+  "{{name}}, paused for now": "{{name}}, satt på pause for øyeblikket",
+  "Paused for now": "Satt på pause for øyeblikket",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Denne delen av Theralink er satt på pause for øyeblikket. Ingenting du har lagret har blitt fjernet.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Katalogen der folk ser etter en ny terapeut. Klienter beholder terapeuten de allerede har.",
+  "Peer circles": "Likepersongrupper",
+  "Group sessions led by a moderator.": "Gruppesamlinger ledet av en moderator.",
+  "Organisation portal": "Organisasjonsportal",
+  "The portal for employers and organisations. Their members keep using the app.": "Portalen for arbeidsgivere og organisasjoner. Medlemmene deres fortsetter å bruke appen.",
+  "Guided programmes of lessons.": "Veilede programmer med leksjoner.",
+  "Library": "Bibliotek",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Listen over artikler i appen. En artikkel som åpnes fra et søk eller en lenke, kan fortsatt åpnes."
 }

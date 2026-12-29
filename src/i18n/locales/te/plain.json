@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "ఇంకా ఏమీ మారకపోతే, మరొకటి బాగా సరిపోవచ్చు.",
   "Something else may help you more. Sign up free to see it.": "మరొకటి మీకు ఎక్కువగా సహాయపడవచ్చు. చూడటానికి ఉచితంగా సైన్ అప్ చేయండి.",
   "A small plan for each day": "ప్రతి రోజుకు ఒక చిన్న ప్రణాళిక",
-  "Sign up free": "ఉచితంగా సైన్ అప్ చేయండి"
+  "Sign up free": "ఉచితంగా సైన్ అప్ చేయండి",
+  "Pause parts of the app": "యాప్‌లోని విభాగాలను పాజ్ చేయండి",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "పాజ్ చేయబడిన విభాగం మెనూలోనే ఉంటుంది, తాళం గుర్తుతో మసకగా కనిపిస్తుంది మరియు దాని బదులుగా ఒక చిన్న నోటీసు తెరుచుకుంటుంది. వ్యక్తులు సేవ్ చేసినవేవీ తొలగించబడవు, అడ్మిన్‌లు ఇప్పటికీ దాన్ని తెరవగలరు.",
+  "Open to everyone": "అందరికీ అందుబాటులో ఉంది",
+  "Pause {{name}}": "{{name}}ను పాజ్ చేయండి",
+  "{{name}}, paused for now": "{{name}}, ప్రస్తుతానికి పాజ్ చేయబడింది",
+  "Paused for now": "ప్రస్తుతానికి పాజ్ చేయబడింది",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Theralinkలోని ఈ విభాగం ప్రస్తుతానికి పాజ్ చేయబడింది. మీరు సేవ్ చేసినవేవీ తొలగించబడలేదు.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "వ్యక్తులు కొత్త థెరపిస్ట్ కోసం చూసే డైరెక్టరీ. క్లయింట్లు తమ ప్రస్తుత థెరపిస్ట్‌లను కొనసాగించవచ్చు.",
+  "Peer circles": "పీర్ సర్కిల్స్",
+  "Group sessions led by a moderator.": "మోడరేటర్ ఆధ్వర్యంలో జరిగే గ్రూప్ సెషన్‌లు.",
+  "Organisation portal": "సంస్థ పోర్టల్",
+  "The portal for employers and organisations. Their members keep using the app.": "యాజమాన్యాలు మరియు సంస్థల కోసం పోర్టల్. వారి సభ్యులు యాప్‌ను ఉపయోగించడాన్ని కొనసాగించవచ్చు.",
+  "Guided programmes of lessons.": "గైడెడ్ పాఠాల ప్రోగ్రామ్‌లు.",
+  "Library": "లైబ్రరీ",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "యాప్‌లోని కథనాల జాబితా. సెర్చ్ లేదా లింక్ ద్వారా తెరిచిన కథనం ఇప్పటికీ తెరుచుకుంటుంది."
 }

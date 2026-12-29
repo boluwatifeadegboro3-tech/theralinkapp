@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Henüz bir şey değişmediyse, başka biri daha uygun olabilir.",
   "Something else may help you more. Sign up free to see it.": "Başka bir şey sana daha iyi gelebilir. Görmek için ücretsiz kaydol.",
   "A small plan for each day": "Her gün için küçük bir plan",
-  "Sign up free": "Ücretsiz kaydol"
+  "Sign up free": "Ücretsiz kaydol",
+  "Pause parts of the app": "Uygulamanın bazı bölümlerini duraklatın",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "Duraklatılan bir bölüm menüde kilit simgesiyle soluk görünür ve bunun yerine kısa bir bildirim açılır. Kişilerin kaydettiği hiçbir şey silinmez ve yöneticiler bu bölümü açmaya devam edebilir.",
+  "Open to everyone": "Herkese açık",
+  "Pause {{name}}": "{{name}} bölümünü duraklat",
+  "{{name}}, paused for now": "{{name}}, şimdilik duraklatıldı",
+  "Paused for now": "Şimdilik duraklatıldı",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Theralink'in bu bölümü şimdilik duraklatıldı. Kaydettiğiniz hiçbir şey silinmedi.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Kişilerin yeni bir terapist aradığı dizin. Danışanlar mevcut terapistleriyle devam eder.",
+  "Peer circles": "Akran çemberleri",
+  "Group sessions led by a moderator.": "Bir moderatör eşliğinde grup oturumları.",
+  "Organisation portal": "Kurum portalı",
+  "The portal for employers and organisations. Their members keep using the app.": "İşverenler ve kurumlar için portal. Üyeleri uygulamayı kullanmaya devam eder.",
+  "Guided programmes of lessons.": "Rehberli ders programları.",
+  "Library": "Kütüphane",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Uygulama içindeki yazıların listesi. Arama veya bağlantı üzerinden erişilen bir yazı yine de açılır."
 }

@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogT
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { PAUSE_FLAG_PREFIX } from '@/config/pausedAreas';
 
 interface FeatureFlagRow {
   id: string;
@@ -30,7 +31,8 @@ function useAdminFeatureFlags() {
         .select('id, key, name, description, enabled, rollout_percentage')
         .order('created_at', { ascending: false });
       if (error) throw error;
-      return (data ?? []) as FeatureFlagRow[];
+      // Pause switches have their own card (PausePartsCard), where on means paused.
+      return ((data ?? []) as FeatureFlagRow[]).filter((flag) => !flag.key.startsWith(PAUSE_FLAG_PREFIX));
     },
     staleTime: 10_000,
   });

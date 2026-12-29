@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "如果还没有变化，换一个也许更合适。",
   "Something else may help you more. Sign up free to see it.": "也许别的方式对你更有帮助。免费注册即可查看。",
   "A small plan for each day": "每天一个小计划",
-  "Sign up free": "免费注册"
+  "Sign up free": "免费注册",
+  "Pause parts of the app": "暂停应用的部分功能",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "被暂停的部分仍会留在菜单中，呈浅灰色并带有挂锁图标，点击后会显示简短提示。用户保存的所有内容均不会被移除，管理员仍可正常打开。",
+  "Open to everyone": "对所有人开放",
+  "Pause {{name}}": "暂停{{name}}",
+  "{{name}}, paused for now": "{{name}}，目前已暂停",
+  "Paused for now": "目前已暂停",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Theralink 的这部分功能目前已暂停。您保存的内容均未被删除。",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "供人们寻找新心理咨询师的名录。来访者已有的咨询师将继续保留。",
+  "Peer circles": "同伴互助圈",
+  "Group sessions led by a moderator.": "由主持人带领的小组交流。",
+  "Organisation portal": "机构门户",
+  "The portal for employers and organisations. Their members keep using the app.": "供雇主和机构使用的门户。其成员可继续使用本应用。",
+  "Guided programmes of lessons.": "循序渐进的引导式课程。",
+  "Library": "资料库",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "应用内的文章列表。通过搜索或链接打开的文章仍可正常阅读。"
 }

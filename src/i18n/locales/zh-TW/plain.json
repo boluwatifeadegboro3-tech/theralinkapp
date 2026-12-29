@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "如果還沒有變化，換一個也許更合適。",
   "Something else may help you more. Sign up free to see it.": "也許別的方式對你更有幫助。免費註冊即可查看。",
   "A small plan for each day": "每天一個小計畫",
-  "Sign up free": "免費註冊"
+  "Sign up free": "免費註冊",
+  "Pause parts of the app": "暫停應用程式部分功能",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "已暫停的部分仍會保留在選單中，顯示為淡出並附帶鎖頭圖示，開啟時改為顯示簡短說明。使用者儲存的內容均不會被移除，管理員仍可開啟。",
+  "Open to everyone": "開放給所有人",
+  "Pause {{name}}": "暫停 {{name}}",
+  "{{name}}, paused for now": "{{name}}，目前已暫停",
+  "Paused for now": "目前已暫停",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Theralink 的這個部分目前已暫停。你儲存的內容並未被移除。",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "供尋找新心理師的名錄。案主仍會保留現有的心理師。",
+  "Peer circles": "同儕圈",
+  "Group sessions led by a moderator.": "由引導者帶領的團體聚會。",
+  "Organisation portal": "機構專區",
+  "The portal for employers and organisations. Their members keep using the app.": "供雇主與機構使用的入口。其成員仍可繼續使用應用程式。",
+  "Guided programmes of lessons.": "循序漸進的引導課程。",
+  "Library": "文章庫",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "應用程式內部的文章列表。透過搜尋或連結開啟的文章仍可正常讀取。"
 }

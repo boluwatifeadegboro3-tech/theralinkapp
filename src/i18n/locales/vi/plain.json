@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Nếu chưa có gì thay đổi, có thể một bài khác sẽ hợp hơn.",
   "Something else may help you more. Sign up free to see it.": "Điều khác có thể giúp bạn nhiều hơn. Đăng ký miễn phí để xem.",
   "A small plan for each day": "Một kế hoạch nhỏ cho mỗi ngày",
-  "Sign up free": "Đăng ký miễn phí"
+  "Sign up free": "Đăng ký miễn phí",
+  "Pause parts of the app": "Tạm dừng một số phần của ứng dụng",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "Một phần bị tạm dừng vẫn hiển thị trong menu, bị làm mờ kèm biểu tượng ổ khóa và sẽ mở ra một thông báo ngắn. Mọi nội dung người dùng đã lưu không bị xóa, và quản trị viên vẫn có thể mở phần này.",
+  "Open to everyone": "Mở cho tất cả mọi người",
+  "Pause {{name}}": "Tạm dừng {{name}}",
+  "{{name}}, paused for now": "{{name}}, hiện đang tạm dừng",
+  "Paused for now": "Hiện đang tạm dừng",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Phần này của Theralink hiện đang tạm dừng. Mọi nội dung bạn đã lưu đều được giữ nguyên.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Danh bạ nơi mọi người tìm chuyên gia trị liệu mới. Thân chủ vẫn tiếp tục làm việc với chuyên gia hiện tại của mình.",
+  "Peer circles": "Nhóm đồng hành",
+  "Group sessions led by a moderator.": "Các buổi gặp gỡ nhóm do người điều phối dẫn dắt.",
+  "Organisation portal": "Cổng thông tin tổ chức",
+  "The portal for employers and organisations. Their members keep using the app.": "Cổng thông tin dành cho nhà tuyển dụng và các tổ chức. Thành viên của họ vẫn tiếp tục sử dụng ứng dụng.",
+  "Guided programmes of lessons.": "Các chương trình bài học có hướng dẫn.",
+  "Library": "Thư viện",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Danh sách các bài đọc trong ứng dụng. Bài đọc được mở từ kết quả tìm kiếm hoặc liên kết vẫn mở bình thường."
 }

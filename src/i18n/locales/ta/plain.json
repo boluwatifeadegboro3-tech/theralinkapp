@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "இன்னும் எதுவும் மாறவில்லை என்றால், வேறொன்று சிறப்பாகப் பொருந்தலாம்.",
   "Something else may help you more. Sign up free to see it.": "வேறு ஏதாவது உங்களுக்கு அதிகம் உதவலாம். அதைக் காண இலவசமாகப் பதிவு செய்யுங்கள்.",
   "A small plan for each day": "ஒவ்வொரு நாளுக்கும் ஒரு சிறிய திட்டம்",
-  "Sign up free": "இலவசமாகப் பதிவு செய்யுங்கள்"
+  "Sign up free": "இலவசமாகப் பதிவு செய்யுங்கள்",
+  "Pause parts of the app": "செயலியின் பகுதிகளை இடைநிறுத்துங்கள்",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "இடைநிறுத்தப்பட்ட பகுதி மெனுவில் பூட்டுக்குறியுடன் மங்கலாகத் தோன்றும்; அதற்குப் பதிலாக ஒரு சிறிய அறிவிப்பு மட்டுமே திறக்கும். பயனர்கள் சேமித்த எதுவும் நீக்கப்படாது, நிர்வாகிகளால் அதைத் தொடர்ந்து திறக்க முடியும்.",
+  "Open to everyone": "அனைவருக்கும் கிடைக்கும்",
+  "Pause {{name}}": "{{name}}-ஐ இடைநிறுத்துங்கள்",
+  "{{name}}, paused for now": "{{name}}, இப்போது இடைநிறுத்தப்பட்டுள்ளது",
+  "Paused for now": "இப்போது இடைநிறுத்தப்பட்டுள்ளது",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Theralink-இன் இந்தப் பகுதி இப்போது இடைநிறுத்தப்பட்டுள்ளது. நீங்கள் சேமித்தவை எதுவும் நீக்கப்படவில்லை.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "புதிய சிகிச்சையாளரைத் தேடுவதற்கான வழிகாட்டிப் பட்டியல். பயனர்கள் தங்களிடம் ஏற்கனவே உள்ள சிகிச்சையாளருடன் தொடர்ந்து தொடர்பில் இருக்கலாம்.",
+  "Peer circles": "சக வட்டங்கள்",
+  "Group sessions led by a moderator.": "ஒரு நடுவரால் வழிநடத்தப்படும் குழு அமர்வுகள்.",
+  "Organisation portal": "நிறுவனங்களுக்கான தளம்",
+  "The portal for employers and organisations. Their members keep using the app.": "பணியமர்த்துபவர்கள் மற்றும் நிறுவனங்களுக்கான தளம். அவர்களின் உறுப்பினர்கள் செயலியைத் தொடர்ந்து பயன்படுத்தலாம்.",
+  "Guided programmes of lessons.": "வழிகாட்டப்பட்ட பாடத் திட்டங்கள்.",
+  "Library": "நூலகம்",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "செயலியிலுள்ள வாசிப்புக் கட்டுரைகளின் பட்டியல். தேடலிலிருந்தோ அல்லது இணைப்பிலிருந்தோ திறக்கப்படும் கட்டுரை தொடர்ந்து வழக்கம் போல் திறக்கும்."
 }

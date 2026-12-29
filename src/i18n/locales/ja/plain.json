@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "まだ変化がなければ、別のもののほうが合うかもしれません。",
   "Something else may help you more. Sign up free to see it.": "ほかの方法のほうが助けになるかもしれません。無料登録して見てみましょう。",
   "A small plan for each day": "毎日の小さなプラン",
-  "Sign up free": "無料で登録"
+  "Sign up free": "無料で登録",
+  "Pause parts of the app": "アプリの一部を一時停止する",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "一時停止された項目はメニューに薄く鍵マーク付きで表示され、開くと短いお知らせが表示されます。保存された内容は削除されず、管理者は引き続きアクセスできます。",
+  "Open to everyone": "どなたでも利用可能",
+  "Pause {{name}}": "{{name}}を一時停止する",
+  "{{name}}, paused for now": "{{name}}（現在一時停止中）",
+  "Paused for now": "現在は一時停止中",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Theralinkのこの機能は現在一時停止しています。保存された内容は削除されていません。",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "新しいセラピストを探すための名簿です。すでに担当セラピストがいるクライアントは、そのまま継続して利用できます。",
+  "Peer circles": "ピアサークル",
+  "Group sessions led by a moderator.": "モデレーターが進行するグループセッション。",
+  "Organisation portal": "組織用ポータル",
+  "The portal for employers and organisations. Their members keep using the app.": "雇用主や組織向けのポータルです。所属メンバーは引き続きアプリを利用できます。",
+  "Guided programmes of lessons.": "レッスン形式のガイド付きプログラム。",
+  "Library": "ライブラリ",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "アプリ内の記事一覧です。検索やリンクから開いた記事は、引き続き表示されます。"
 }

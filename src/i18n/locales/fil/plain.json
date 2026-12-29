@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Kung wala pang nagbabago, baka mas bagay ang iba.",
   "Something else may help you more. Sign up free to see it.": "Baka may ibang mas makakatulong sa iyo. Mag-sign up nang libre para makita ito.",
   "A small plan for each day": "Maliit na plano para sa bawat araw",
-  "Sign up free": "Mag-sign up nang libre"
+  "Sign up free": "Mag-sign up nang libre",
+  "Pause parts of the app": "I-pause ang mga bahagi ng app",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "Ang naka-pause na bahagi ay mananatili sa menu, malabo at may padlock, at magpapakita ng maikling paunawa sa halip. Walang tinanggal sa mga na-save ng mga tao, at mabubuksan pa rin ito ng mga admin.",
+  "Open to everyone": "Bukas para sa lahat",
+  "Pause {{name}}": "I-pause ang {{name}}",
+  "{{name}}, paused for now": "{{name}}, pansamantalang naka-pause",
+  "Paused for now": "Pansamantalang naka-pause",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Pansamantalang naka-pause ang bahaging ito ng Theralink. Walang tinanggal sa mga na-save mo.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Ang direktoryo kung saan naghahanap ang mga tao ng bagong therapist. Mananatili sa mga kliyente ang kasalukuyan nilang therapist.",
+  "Peer circles": "Peer circles",
+  "Group sessions led by a moderator.": "Mga panggrupong sesyon na pinangungunahan ng isang moderator.",
+  "Organisation portal": "Portal ng organisasyon",
+  "The portal for employers and organisations. Their members keep using the app.": "Ang portal para sa mga employer at organisasyon. Patuloy na magagamit ng kanilang mga miyembro ang app.",
+  "Guided programmes of lessons.": "Mga ginagabayang programa ng mga aralin.",
+  "Library": "Library",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Ang listahan ng mga babasahin sa loob ng app. Mabubuksan pa rin ang babasahing binuksan mula sa paghahanap o link."
 }

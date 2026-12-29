@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Tí nǹkan kò bá tíì yí padà, òmíràn lè bá ọ mu jù.",
   "Something else may help you more. Sign up free to see it.": "Nǹkan míì lè ràn ọ́ lọ́wọ́ jù. Forúkọ sílẹ̀ lọ́fẹ̀ẹ́ láti rí i.",
   "A small plan for each day": "Ètò kékeré fún ọjọ́ kọ̀ọ̀kan",
-  "Sign up free": "Forúkọ sílẹ̀ lọ́fẹ̀ẹ́"
+  "Sign up free": "Forúkọ sílẹ̀ lọ́fẹ̀ẹ́",
+  "Pause parts of the app": "Dá àwọn apá kan nínú àpù dúró",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "Apá tí a dá dúró yóò wà nínú àkójọ, yóò rẹ̀ pẹ̀lú àmì àgbeléka, yóò sì ṣí àkíyèsí kúkúrú dípò rẹ̀. Kò sí ohun tí àwọn ènìyàn fi pamọ́ tí a yọ kúrò, àwọn alábòójútó sì ṣì lè ṣí i.",
+  "Open to everyone": "Ṣíṣí sílẹ̀ fún gbogbo ènìyàn",
+  "Pause {{name}}": "Dá {{name}} dúró",
+  "{{name}}, paused for now": "{{name}}, a dá a dúró fún ìgbà díẹ̀",
+  "Paused for now": "A dá a dúró fún ìgbà díẹ̀",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "A dá apá yìí nínú Theralink dúró fún ìgbà díẹ̀. Kò sí ohun tí o fi pamọ́ tí a yọ kúrò.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Ibùdó àkọsílẹ̀ tí àwọn ènìyàn ti ń wá olùtọ́jú tuntun. Àwọn oníbàárà yóò pa olùtọ́jú tí wọ́n ní tẹ́lẹ̀ mọ́.",
+  "Peer circles": "Àwọn àyíká ẹlẹgbẹ́",
+  "Group sessions led by a moderator.": "Àwọn ìkójọpọ̀ àjọṣe tí alábòójútó ń darí.",
+  "Organisation portal": "Ojú-ọ̀nà àjọ",
+  "The portal for employers and organisations. Their members keep using the app.": "Ojú-ọ̀nà fún àwọn agbanisíṣẹ́ àti àwọn àjọ. Àwọn ọmọ ẹgbẹ́ wọn yóò máa bá a lọ láti lo àpù náà.",
+  "Guided programmes of lessons.": "Àwọn ètò ẹ̀kọ́ tí a ṣe amọ̀nà fún.",
+  "Library": "Ilé ìkàwé",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Àkójọ àwọn àkọsílẹ̀ inú àpù náà. Àkọsílẹ̀ tí a ṣí láti ibi ìwárí tàbí àjápọ̀ yóò ṣì ṣí sílẹ̀."
 }

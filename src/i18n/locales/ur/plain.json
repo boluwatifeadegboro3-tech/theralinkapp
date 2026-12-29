@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "اگر ابھی کچھ نہیں بدلا، تو شاید کوئی اور بہتر رہے۔",
   "Something else may help you more. Sign up free to see it.": "کوئی اور چیز آپ کی زیادہ مدد کر سکتی ہے۔ دیکھنے کے لیے مفت سائن اپ کریں۔",
   "A small plan for each day": "ہر دن کے لیے ایک چھوٹا منصوبہ",
-  "Sign up free": "مفت سائن اپ کریں"
+  "Sign up free": "مفت سائن اپ کریں",
+  "Pause parts of the app": "ایپ کے حصوں کو عارضی طور پر روکیں",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "روکا گیا حصہ مینو میں تالے کے نشان کے ساتھ مدہم حالت میں موجود رہتا ہے، اور اس پر کلک کرنے سے ایک مختصر اطلاع کھلتی ہے۔ لوگوں کا محفوظ کردہ کوئی بھی مواد نہیں ہٹایا جاتا، اور ایڈمنز اب بھی اسے کھول سکتے ہیں۔",
+  "Open to everyone": "سب کے لیے دستیاب",
+  "Pause {{name}}": "{{name}} کو عارضی طور پر روکیں",
+  "{{name}}, paused for now": "{{name}}، فی الحال روکا گیا ہے",
+  "Paused for now": "فی الحال روکا گیا ہے",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Theralink کا یہ حصہ فی الحال روکا گیا ہے۔ آپ کی محفوظ کردہ کوئی بھی چیز نہیں ہٹائی گئی ہے۔",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "وہ ڈائریکٹری جہاں لوگ نیا تھراپسٹ تلاش کرتے ہیں۔ کلائنٹس کے موجودہ تھراپسٹ برقرار رہیں گے۔",
+  "Peer circles": "پیئر سرکلز",
+  "Group sessions led by a moderator.": "ایک ناظم کی زیرِ نگرانی گروپ سیشنز۔",
+  "Organisation portal": "تنظیمی پورٹل",
+  "The portal for employers and organisations. Their members keep using the app.": "آجروں اور تنظیموں کے لیے پورٹل۔ ان کے اراکین ایپ کا استعمال جاری رکھ سکتے ہیں۔",
+  "Guided programmes of lessons.": "اسباق پر مبنی رہنمائی کے پروگرام۔",
+  "Library": "لائبریری",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "ایپ میں موجود مضامین کی فہرست۔ تلاش یا لنک کے ذریعے کھولا جانے والا مضمون بدستور کھلتا رہے گا۔"
 }

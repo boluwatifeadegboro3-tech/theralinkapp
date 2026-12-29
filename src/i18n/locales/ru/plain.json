@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Если пока ничего не изменилось, возможно, другое подойдёт лучше.",
   "Something else may help you more. Sign up free to see it.": "Возможно, вам больше поможет что-то другое. Зарегистрируйтесь бесплатно, чтобы увидеть.",
   "A small plan for each day": "Небольшой план на каждый день",
-  "Sign up free": "Зарегистрироваться бесплатно"
+  "Sign up free": "Зарегистрироваться бесплатно",
+  "Pause parts of the app": "Приостановить разделы приложения",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "Приостановленный раздел остается в меню: он отображается бледнее со значком замка и открывает короткое уведомление. Сохраненные данные пользователей не удаляются, а администраторы по-прежнему могут его открыть.",
+  "Open to everyone": "Доступно всем",
+  "Pause {{name}}": "Приостановить {{name}}",
+  "{{name}}, paused for now": "{{name}}, временно приостановлено",
+  "Paused for now": "Временно приостановлено",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Этот раздел Theralink временно приостановлен. Ничего из сохраненного вами не удалено.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Каталог, где люди ищут нового психотерапевта. У клиентов остается специалист, с которым они уже работают.",
+  "Peer circles": "Круги поддержки",
+  "Group sessions led by a moderator.": "Групповые встречи с модератором.",
+  "Organisation portal": "Портал для организаций",
+  "The portal for employers and organisations. Their members keep using the app.": "Портал для работодателей и организаций. Их участники продолжают пользоваться приложением.",
+  "Guided programmes of lessons.": "Пошаговые программы занятий.",
+  "Library": "Библиотека",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Список статей в приложении. Статьи по-прежнему открываются через поиск или по ссылке."
 }

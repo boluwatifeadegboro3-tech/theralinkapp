@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "अझै केही बदलिएको छैन भने, अर्को बढी मिल्न सक्छ।",
   "Something else may help you more. Sign up free to see it.": "अरू केहीले तपाईंलाई बढी मद्दत गर्न सक्छ। हेर्न निःशुल्क साइन अप गर्नुहोस्।",
   "A small plan for each day": "हरेक दिनका लागि सानो योजना",
-  "Sign up free": "निःशुल्क साइन अप गर्नुहोस्"
+  "Sign up free": "निःशुल्क साइन अप गर्नुहोस्",
+  "Pause parts of the app": "एपका केही भागहरू रोक्नुहोस्",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "रोकिएको भाग मेनुमा ताल्चाको चिह्नसहित मधुरो रूपमा रहन्छ, र खोल्दा यसको सट्टा छोटो सूचना देखिन्छ। प्रयोगकर्ताहरूले सुरक्षित गरेको कुनै पनि कुरा हट्दैन, र एडमिनहरूले यसलाई अझै खोल्न सक्छन्।",
+  "Open to everyone": "सबैका लागि खुला",
+  "Pause {{name}}": "{{name}} रोक्नुहोस्",
+  "{{name}}, paused for now": "{{name}}, अहिलेका लागि रोकिएको छ",
+  "Paused for now": "अहिलेका लागि रोकिएको छ",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Theralink को यो भाग अहिलेका लागि रोकिएको छ। तपाईंले सुरक्षित गर्नुभएको कुनै पनि कुरा हटाइएको छैन।",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "मानिसहरूले नयाँ थेरापिस्ट खोज्ने डाइरेक्टरी। सेवाग्राहीहरूले आफूसँग पहिलेदेखि नै भएका थेरापिस्टसँग जारी राख्न सक्छन्।",
+  "Peer circles": "पियर सर्कलहरू",
+  "Group sessions led by a moderator.": "सहजकर्ताद्वारा सञ्चालन गरिने समूह सत्रहरू।",
+  "Organisation portal": "संस्था पोर्टल",
+  "The portal for employers and organisations. Their members keep using the app.": "रोजगारदाता र संस्थाहरूका लागि पोर्टल। उनीहरूका सदस्यहरूले एप प्रयोग गरिरहन सक्छन्।",
+  "Guided programmes of lessons.": "पाठहरूका निर्देशित कार्यक्रमहरू।",
+  "Library": "पुस्तकालय",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "एपभित्रका लेखहरूको सूची। खोजी वा लिङ्कबाट खोलिएका लेखहरू अझै पनि खुल्नेछन्।"
 }

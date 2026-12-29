@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Idan babu abin da ya canza tukuna, wani zai iya fin dacewa.",
   "Something else may help you more. Sign up free to see it.": "Wani abu dabam zai iya taimaka maka fiye. Yi rajista kyauta don ganinsa.",
   "A small plan for each day": "Ƙaramin shiri na kowace rana",
-  "Sign up free": "Yi rajista kyauta"
+  "Sign up free": "Yi rajista kyauta",
+  "Pause parts of the app": "Dakatar da sassan manhaja",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "Sashen da aka dakatar yana zama a jerin zaɓuɓɓuka, a dishe tare da alamar kwaɗo, kuma yana buɗe gajeriyar sanarwa a maimakon haka. Ba a cire abin da mutane suka ajiye ba, kuma masu gudanarwa za su iya buɗe shi har yanzu.",
+  "Open to everyone": "A buɗe ga kowa",
+  "Pause {{name}}": "Dakatar da {{name}}",
+  "{{name}}, paused for now": "{{name}}, an dakatar a yanzu",
+  "Paused for now": "An dakatar a yanzu",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "An dakatar da wannan sashe na Theralink a yanzu. Ba a cire wani abu da kuka ajiye ba.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Kundin da mutane ke neman sabon mai ilimin kwantar da hankali. Masu amfani za su ci gaba da riƙe mai ba da kulawar da suke da shi a yanzu.",
+  "Peer circles": "Rukunonin abokan juna",
+  "Group sessions led by a moderator.": "Zaman rukuni ƙarƙashin jagorancin mai gudanarwa.",
+  "Organisation portal": "Dandalin ƙungiyoyi",
+  "The portal for employers and organisations. Their members keep using the app.": "Dandali ga masu ɗaukar ma'aikata da ƙungiyoyi. Membobinsu za su ci gaba da amfani da manhajar.",
+  "Guided programmes of lessons.": "Tsarukan darussa masu jagoranci.",
+  "Library": "Laburare",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Jerin rubuce-rubuce a cikin manhajar. Rubutun da aka buɗe ta hanyar bincike ko mahaɗi zai buɗe har yanzu."
 }

@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "अगर अभी कुछ नहीं बदला, तो शायद कोई और बेहतर रहे।",
   "Something else may help you more. Sign up free to see it.": "कुछ और आपकी ज़्यादा मदद कर सकता है। देखने के लिए मुफ़्त साइन अप करें।",
   "A small plan for each day": "हर दिन के लिए एक छोटी योजना",
-  "Sign up free": "मुफ़्त साइन अप करें"
+  "Sign up free": "मुफ़्त साइन अप करें",
+  "Pause parts of the app": "ऐप के कुछ हिस्सों को रोकें",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "रोका गया हिस्सा मेन्यू में ताले के निशान के साथ धुंधला दिखाई देता है, और इसके बदले एक संक्षिप्त सूचना खुलती है। लोगों द्वारा सहेजी गई कोई भी चीज़ हटाई नहीं जाती है, और व्यवस्थापक इसे अब भी खोल सकते हैं।",
+  "Open to everyone": "सभी के लिए खुला",
+  "Pause {{name}}": "{{name}} को रोकें",
+  "{{name}}, paused for now": "{{name}}, फ़िलहाल रोका गया है",
+  "Paused for now": "फ़िलहाल रोका गया है",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Theralink का यह हिस्सा फ़िलहाल रोका गया है। आपके द्वारा सहेजी गई कोई भी चीज़ हटाई नहीं गई है।",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "वह डायरेक्टरी जहाँ लोग नया थेरेपिस्ट खोजते हैं। क्लाइंट्स अपने मौजूदा थेरेपिस्ट के साथ जुड़े रहते हैं।",
+  "Peer circles": "पीयर सर्कल्स",
+  "Group sessions led by a moderator.": "एक मॉडरेटर के नेतृत्व में होने वाले समूह सत्र।",
+  "Organisation portal": "संगठन पोर्टल",
+  "The portal for employers and organisations. Their members keep using the app.": "नियोक्ताओं और संगठनों के लिए पोर्टल। उनके सदस्य ऐप का उपयोग जारी रखते हैं।",
+  "Guided programmes of lessons.": "पाठों के निर्देशित कार्यक्रम।",
+  "Library": "लाइब्रेरी",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "ऐप के अंदर उपलब्ध लेखों की सूची। खोज या किसी लिंक से खोला गया लेख अब भी खुलता है।"
 }

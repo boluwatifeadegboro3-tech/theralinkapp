@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Jika belum ada yang berubah, mungkin yang lain lebih cocok.",
   "Something else may help you more. Sign up free to see it.": "Hal lain mungkin lebih membantumu. Daftar gratis untuk melihatnya.",
   "A small plan for each day": "Rencana kecil untuk setiap hari",
-  "Sign up free": "Daftar gratis"
+  "Sign up free": "Daftar gratis",
+  "Pause parts of the app": "Jeda bagian aplikasi",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "Bagian yang dijeda tetap ada di menu, tampak samar dengan ikon gembok, dan akan menampilkan pemberitahuan singkat saat dibuka. Tidak ada data tersimpan yang dihapus, dan admin tetap dapat membukanya.",
+  "Open to everyone": "Terbuka untuk semua orang",
+  "Pause {{name}}": "Jeda {{name}}",
+  "{{name}}, paused for now": "{{name}}, dijeda untuk saat ini",
+  "Paused for now": "Dijeda untuk saat ini",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Bagian dari Theralink ini sedang dijeda untuk saat ini. Tidak ada data yang Anda simpan yang dihapus.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Direktori tempat orang mencari terapis baru. Klien tetap terhubung dengan terapis yang sudah mereka miliki.",
+  "Peer circles": "Lingkar sebaya",
+  "Group sessions led by a moderator.": "Sesi kelompok yang dipandu oleh moderator.",
+  "Organisation portal": "Portal organisasi",
+  "The portal for employers and organisations. Their members keep using the app.": "Portal untuk pemberi kerja dan organisasi. Anggota mereka tetap dapat menggunakan aplikasi.",
+  "Guided programmes of lessons.": "Program materi terpandu.",
+  "Library": "Pustaka",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Daftar bacaan di dalam aplikasi. Bacaan yang dibuka dari pencarian atau tautan tetap dapat dibuka."
 }

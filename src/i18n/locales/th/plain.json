@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "ถ้ายังไม่มีอะไรเปลี่ยน อย่างอื่นอาจเหมาะกว่า",
   "Something else may help you more. Sign up free to see it.": "อย่างอื่นอาจช่วยคุณได้มากกว่า สมัครฟรีเพื่อดู",
   "A small plan for each day": "แผนเล็ก ๆ สำหรับแต่ละวัน",
-  "Sign up free": "สมัครฟรี"
+  "Sign up free": "สมัครฟรี",
+  "Pause parts of the app": "หยุดบางส่วนของแอปไว้ชั่วคราว",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "ส่วนที่หยุดไว้จะยังแสดงในเมนูในลักษณะสีจางพร้อมรูปแม่กุญแจ และจะแสดงข้อความแจ้งสั้นๆ แทน ข้อมูลที่บันทึกไว้จะไม่ถูกลบออก และผู้ดูแลระบบยังคงเปิดใช้งานได้",
+  "Open to everyone": "เปิดให้ทุกคนเข้าถึง",
+  "Pause {{name}}": "หยุด {{name}} ไว้ชั่วคราว",
+  "{{name}}, paused for now": "{{name}} หยุดไว้ชั่วคราว",
+  "Paused for now": "หยุดไว้ชั่วคราว",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "ส่วนนี้ของ Theralink ถูกหยุดไว้ชั่วคราว ข้อมูลทั้งหมดที่คุณบันทึกไว้จะไม่ถูกลบออก",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "รายชื่อสำหรับค้นหานักบำบัดคนใหม่ ผู้รับบริการจะยังคงมีนักบำบัดคนเดิมอยู่เช่นเดิม",
+  "Peer circles": "วงสนทนาเพื่อนช่วยเพื่อน",
+  "Group sessions led by a moderator.": "เซสชันกลุ่มที่ดำเนินโดยผู้ดูแล",
+  "Organisation portal": "พอร์ทัลสำหรับองค์กร",
+  "The portal for employers and organisations. Their members keep using the app.": "พอร์ทัลสำหรับนายจ้างและองค์กร สมาชิกยังคงใช้งานแอปได้ตามปกติ",
+  "Guided programmes of lessons.": "โปรแกรมบทเรียนพร้อมคำแนะนำ",
+  "Library": "คลังบทความ",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "รายการบทความภายในแอป บทความที่เปิดจากการค้นหาหรือผ่านลิงก์จะยังคงเปิดอ่านได้ตามปกติ"
 }

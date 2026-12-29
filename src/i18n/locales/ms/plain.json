@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Jika belum ada yang berubah, mungkin yang lain lebih sesuai.",
   "Something else may help you more. Sign up free to see it.": "Sesuatu yang lain mungkin lebih membantu anda. Daftar percuma untuk melihatnya.",
   "A small plan for each day": "Pelan kecil untuk setiap hari",
-  "Sign up free": "Daftar percuma"
+  "Sign up free": "Daftar percuma",
+  "Pause parts of the app": "Jeda bahagian aplikasi",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "Bahagian yang dijeda kekal dalam menu, dipudarkan bersama ikon mangga, dan memaparkan notis ringkas. Tiada apa-apa yang disimpan dipadamkan, dan pentadbir masih boleh membukanya.",
+  "Open to everyone": "Terbuka kepada semua",
+  "Pause {{name}}": "Jeda {{name}}",
+  "{{name}}, paused for now": "{{name}}, dijeda buat masa ini",
+  "Paused for now": "Dijeda buat masa ini",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Bahagian Theralink ini dijeda buat masa ini. Tiada apa-apa yang anda simpan telah dipadamkan.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Direktori tempat orang ramai mencari ahli terapi baharu. Klien mengekalkan ahli terapi sedia ada mereka.",
+  "Peer circles": "Bulatan rakan sebaya",
+  "Group sessions led by a moderator.": "Sesi kumpulan yang dikendalikan oleh moderator.",
+  "Organisation portal": "Portal organisasi",
+  "The portal for employers and organisations. Their members keep using the app.": "Portal untuk majikan dan organisasi. Ahli mereka terus menggunakan aplikasi ini.",
+  "Guided programmes of lessons.": "Program pembelajaran berpandu.",
+  "Library": "Perpustakaan",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Senarai bahan bacaan di dalam aplikasi. Bahan bacaan yang dibuka daripada carian atau pautan masih boleh dibuka."
 }

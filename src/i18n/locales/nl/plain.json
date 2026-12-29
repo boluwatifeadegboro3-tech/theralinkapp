@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Is er nog niets veranderd? Misschien past een andere beter.",
   "Something else may help you more. Sign up free to see it.": "Iets anders helpt je misschien meer. Meld je gratis aan om het te zien.",
   "A small plan for each day": "Een klein plan voor elke dag",
-  "Sign up free": "Gratis aanmelden"
+  "Sign up free": "Gratis aanmelden",
+  "Pause parts of the app": "Onderdelen van de app pauzeren",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "Een gepauzeerd onderdeel blijft zichtbaar in het menu, vervaagd met een hangslot, en toont in plaats daarvan een kort bericht. Opgeslagen inhoud wordt niet verwijderd en beheerders kunnen het nog steeds openen.",
+  "Open to everyone": "Toegankelijk voor iedereen",
+  "Pause {{name}}": "{{name}} pauzeren",
+  "{{name}}, paused for now": "{{name}}, tijdelijk gepauzeerd",
+  "Paused for now": "Tijdelijk gepauzeerd",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Dit onderdeel van Theralink is tijdelijk gepauzeerd. Er is niets verwijderd van wat je hebt opgeslagen.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Het overzicht waarin mensen naar een nieuwe therapeut zoeken. Cliënten behouden de therapeut die ze al hebben.",
+  "Peer circles": "Peer circles",
+  "Group sessions led by a moderator.": "Groepssessies onder leiding van een moderator.",
+  "Organisation portal": "Organisatieportaal",
+  "The portal for employers and organisations. Their members keep using the app.": "Het portaal voor werkgevers en organisaties. Hun leden blijven de app gebruiken.",
+  "Guided programmes of lessons.": "Begeleide programma's met lessen.",
+  "Library": "Bibliotheek",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Het overzicht van artikelen in de app. Een artikel dat via een zoekopdracht of link wordt geopend, opent nog steeds."
 }

@@ -17,6 +17,7 @@ import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
 import { RequireTherapist } from "@/components/auth/RequireTherapist";
 import { RequireOnboarding } from "@/components/auth/RequireOnboarding";
 import { RequireAuth } from "@/components/auth/RequireAuth";
+import { PausedGate } from "@/components/layout/PausedGate";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import { loadAllEnglish } from "@/i18n";
@@ -367,8 +368,8 @@ const router = createBrowserRouter(
         { path: "/dashboard", element: <RequireOnboarding><Dashboard /></RequireOnboarding> },
         { path: "/check-in", element: <RequireOnboarding><CheckIn /></RequireOnboarding> },
         { path: "/check-up", element: <RequireOnboarding><WeeklyCheckUp /></RequireOnboarding> },
-        { path: "/tracks", element: <RequireAuth><Tracks /></RequireAuth> },
-        { path: "/circles", element: <Circles /> },
+        { path: "/tracks", element: <RequireAuth><PausedGate area="programme"><Tracks /></PausedGate></RequireAuth> },
+        { path: "/circles", element: <PausedGate area="circles"><Circles /></PausedGate> },
         { path: "/get-help", element: <GetHelp /> },
         { path: "/profile", element: <RequireOnboarding><Profile /></RequireOnboarding> },
         { path: "/settings", element: <RequireOnboarding><Profile /></RequireOnboarding> },
@@ -435,14 +436,14 @@ const router = createBrowserRouter(
         { path: "/therapist/demo-client-experience", element: <RequireTherapist><TherapistDemoClientExperience /></RequireTherapist> },
         { path: "/therapist/client/:clientId", element: <RequireTherapist><TherapistClient /></RequireTherapist> },
         { path: "/session/:sessionId", element: <RequireAuth><SessionRoom /></RequireAuth> },
-        { path: "/therapists", element: <FindSupport /> },
+        { path: "/therapists", element: <PausedGate area="find-therapist"><FindSupport /></PausedGate> },
         { path: "/therapists/:id", element: <TherapistProfilePage /> },
         { path: "/become-therapist", element: <BecomeTherapist /> },
         { path: "/therapist-signup", element: <Navigate to="/therapist/onboarding" replace /> },
         { path: "/therapist-pending", element: <TherapistPending /> },
         { path: "/organisations", element: <OrganisationsLanding /> },
-        { path: "/enterprise", element: <Enterprise /> },
-        { path: "/enterprise/setup", element: <EnterpriseSetup /> },
+        { path: "/enterprise", element: <PausedGate area="organisations"><Enterprise /></PausedGate> },
+        { path: "/enterprise/setup", element: <PausedGate area="organisations"><EnterpriseSetup /></PausedGate> },
         { path: "/assessment/:type", element: <RequireAuth><Assessment /></RequireAuth> },
         { path: "/assessment", element: <RequireAuth><Assessment /></RequireAuth> },
         { path: "/guide", element: <AppGuide /> },
@@ -505,13 +506,13 @@ const router = createBrowserRouter(
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <RequireAuth><Memory /></RequireAuth> },
         { path: "/ritual/evening", element: <RequireAuth><EveningRitual /></RequireAuth> },
-        { path: "/library", element: <Library /> },
+        { path: "/library", element: <PausedGate area="library"><Library /></PausedGate> },
         { path: "/library/:guideId", element: <Library /> },
         { path: "/plan/:area", element: <RequireAuth><DailyPlanPage /></RequireAuth> },
         { path: "/saved", element: <Navigate to="/history?tab=saved" replace /> },
         { path: "/subscription", element: <Subscription /> },
         { path: "/sit", element: <Navigate to="/dashboard" replace /> },
-        { path: "/find-support", element: <FindSupport /> },
+        { path: "/find-support", element: <PausedGate area="find-therapist"><FindSupport /></PausedGate> },
         { path: "/tools/cold-reset", element: <ColdReset /> },
         { path: "/tools/tipp", element: <TIPP /> },
         { path: "/tools/name-it", element: <NameIt /> },

@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "אם עדיין לא השתנה דבר, אולי תרגיל אחר יתאים יותר.",
   "Something else may help you more. Sign up free to see it.": "אולי משהו אחר יעזור לך יותר. אפשר להירשם בחינם ולראות.",
   "A small plan for each day": "תוכנית קטנה לכל יום",
-  "Sign up free": "הרשמה בחינם"
+  "Sign up free": "הרשמה בחינם",
+  "Pause parts of the app": "השהיית חלקים באפליקציה",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "חלק שהושהה נשאר בתפריט, מעומעם ועם סמל מנעול, ופותח במקום זאת הודעה קצרה. שום דבר שאנשים שמרו אינו נמחק, ומנהלי מערכת עדיין יכולים לפתוח אותו.",
+  "Open to everyone": "פתוח לכולם",
+  "Pause {{name}}": "השהיית {{name}}",
+  "{{name}}, paused for now": "{{name}}, מושהה כרגע",
+  "Paused for now": "מושהה כרגע",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "חלק זה ב-Theralink מושהה כרגע. שום דבר ששמרת לא נמחק.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "האינדקס שבו אנשים מחפשים מטפל חדש. מטופלים שומרים על המטפל שכבר יש להם.",
+  "Peer circles": "מעגלי עמיתים",
+  "Group sessions led by a moderator.": "מפגשים קבוצתיים בהנחיית מנחה.",
+  "Organisation portal": "פורטל ארגונים",
+  "The portal for employers and organisations. Their members keep using the app.": "הפורטל למעסיקים ולארגונים. החברים בהם ממשיכים להשתמש באפליקציה כרגיל.",
+  "Guided programmes of lessons.": "תוכניות מודרכות של שיעורים.",
+  "Library": "ספרייה",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "רשימת המאמרים באפליקציה. מאמר שנפתח מחיפוש או מקישור עדיין ייפתח."
 }

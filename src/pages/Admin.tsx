@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MarketplaceTab } from '@/components/admin/MarketplaceTab';
 import { PilotAccessTab } from '@/components/admin/PilotAccessTab';
+import { PausePartsCard } from '@/components/admin/PausePartsCard';
 import { IntakePipelineCard } from '@/components/admin/IntakePipelineCard';
 import { FounderWeek } from '@/components/admin/FounderWeek';
 import { 
@@ -359,7 +360,7 @@ export default function Admin() {
     funnel: <FunnelAnalyticsDashboard />,
     insights: <DemographicInsightsTab />,
     errors: <ClientErrorsTab />,
-    featureFlags: <FeatureFlagsTab />,
+    featureFlags: <div className="space-y-6"><PausePartsCard /><FeatureFlagsTab /></div>,
     supportTickets: <SupportTicketsTab openId={ticketId} onOpen={openTicket} onChanged={recount} />,
     users: (
       <PeopleTab

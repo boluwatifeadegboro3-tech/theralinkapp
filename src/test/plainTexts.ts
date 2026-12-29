@@ -26,6 +26,7 @@ const CONTENT: Record<string, Fields> = {
   'src/components/therapist/safety/SafetyPage.tsx': { consts: ['KIND_TITLE'] },
   'src/components/therapist/safety/SafetyRecordView.tsx': { consts: ['KIND_TITLE'] },
   'src/config/needs.ts': { fields: ['label', 'title', 'time'] },
+  'src/config/pausedAreas.ts': { fields: ['name', 'hint'] },
   'src/lib/firstWeekGuide.ts': { all: true },
   'src/lib/toolkitGuidance.ts': { all: true },
   'src/lib/customMomentTopics.ts': { all: true },

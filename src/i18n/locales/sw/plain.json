@@ -6277,5 +6277,20 @@
   "If nothing has changed yet, another one may fit better.": "Ikiwa hakuna kilichobadilika bado, nyingine inaweza kukufaa zaidi.",
   "Something else may help you more. Sign up free to see it.": "Kitu kingine kinaweza kukusaidia zaidi. Jisajili bila malipo ili kukiona.",
   "A small plan for each day": "Mpango mdogo kwa kila siku",
-  "Sign up free": "Jisajili bila malipo"
+  "Sign up free": "Jisajili bila malipo",
+  "Pause parts of the app": "Sitisha sehemu za programu",
+  "A paused part stays in the menu, faded with a padlock, and opens a short notice instead. Nothing people saved is removed, and admins can still open it.": "Sehemu iliyositishwa hubaki kwenye menyu ikiwa imefifia na kufuli, na badala yake hufungua taarifa fupi. Hakuna kilichohifadhiwa na watu kinachoondolewa, na wasimamizi bado wanaweza kuifungua.",
+  "Open to everyone": "Wazi kwa kila mtu",
+  "Pause {{name}}": "Sitisha {{name}}",
+  "{{name}}, paused for now": "{{name}}, imesitishwa kwa sasa",
+  "Paused for now": "Imesitishwa kwa sasa",
+  "This part of Theralink is paused for now. Nothing you saved has been removed.": "Sehemu hii ya Theralink imesitishwa kwa sasa. Hakuna ulichohifadhi kilichoondolewa.",
+  "The directory where people look for a new therapist. Clients keep the therapist they already have.": "Orodha ambapo watu hutafuta mtaalamu mpya wa tiba. Wateja wanaendelea kubaki na mtaalamu waliye naye tayari.",
+  "Peer circles": "Miduara ya wenza",
+  "Group sessions led by a moderator.": "Vipindi vya kikundi vinavyoongozwa na mwezeshaji.",
+  "Organisation portal": "Lango la mashirika",
+  "The portal for employers and organisations. Their members keep using the app.": "Lango la waajiri na mashirika. Wanachama wao wanaendelea kutumia programu.",
+  "Guided programmes of lessons.": "Programu za mafunzo zinazoongozwa.",
+  "Library": "Maktaba",
+  "The list of reads inside the app. A read opened from a search or a link still opens.": "Orodha ya makala ndani ya programu. Makala iliyofunguliwa kutokana na utafutaji au kiungo bado itafunguka."
 }
