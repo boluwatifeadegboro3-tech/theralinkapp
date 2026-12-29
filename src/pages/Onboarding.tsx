@@ -27,6 +27,7 @@ import jettyPhoto from '@/assets/topic-overthinking.webp';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
 import { answersNeedHelp } from '@/lib/signUpSafety';
 import { PrivateStep } from '@/components/onboarding/PrivateStep';
+import { Under18Step } from '@/components/onboarding/Under18Step';
 import { InvitedStep } from '@/components/onboarding/InvitedStep';
 import { FirstStep } from '@/components/onboarding/FirstStep';
 import { LifeExperienceMore, LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
@@ -322,6 +323,8 @@ export default function Onboarding() {
 
   // Derive step flow — step 3 (invite code) is skipped if hasTherapist === 'no'
   const skipsCode = cameFromInvite || hasTherapist === 'no';
+  // Under 18 there is no account to make: only people to call, and Back.
+  const under18 = step === TOTAL && demoAge === 'under_18';
   // Count only the steps this person will see, so 2 is never followed by 4.
   const shownStep = skipsCode && step > 3 ? step - 1 : step;
   const shownTotal = skipsCode ? TOTAL - 1 : TOTAL;
@@ -342,7 +345,8 @@ export default function Onboarding() {
   };
   const goBack = () => {
     toTop();
-    if (step === 4 && mindScreen !== 'choose') { setStepDir(-1); setMindScreen(mindScreen === 'first' ? 'more' : 'choose'); }
+    if (under18) setDemoAge('');
+    else if (step === 4 && mindScreen !== 'choose') { setStepDir(-1); setMindScreen(mindScreen === 'first' ? 'more' : 'choose'); }
     else if (step === 4 && skipsCode) setStep(2);
     else setStep(step - 1);
   };
@@ -619,6 +623,7 @@ export default function Onboarding() {
         </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/50 to-foreground/45" aria-hidden="true" />
         <p className="absolute inset-x-0 top-16 text-center font-display text-[32px] leading-none tracking-tight text-background [@media(min-height:640px)]:top-[88px] [@media(min-height:640px)]:text-[40px]">Theralink</p>
+        {!under18 && (
         <div className="absolute inset-x-6 bottom-12 mx-auto max-w-md space-y-2 lg:hidden">
           <p className="text-sm font-semibold text-background">{t('onboarding.stepOf', { step: shownStep, total: shownTotal })}</p>
           <div className="flex gap-1.5" aria-hidden="true">
@@ -629,10 +634,12 @@ export default function Onboarding() {
             ))}
           </div>
         </div>
+        )}
       </div>
       <div className="relative z-10 -mt-7 flex-1 rounded-t-[28px] bg-background px-6 pb-8 pt-8 lg:mt-0 lg:flex lg:items-center lg:justify-center lg:rounded-none lg:py-20">
       <div className="max-w-md mx-auto w-full">
         {/* Progress (larger screens, beside the photo panel) */}
+        {!under18 && (
         <div className="mb-8 hidden space-y-2.5 lg:block">
           <p className="text-[15px] text-foreground/80">{t('onboarding.stepOf', { step: shownStep, total: shownTotal })}</p>
           <div className="flex gap-1">
@@ -643,6 +650,7 @@ export default function Onboarding() {
             ))}
           </div>
         </div>
+        )}
 
         <div>
 
@@ -797,11 +805,20 @@ export default function Onboarding() {
               </motion.div>
             )}
 
-            {step === 5 && (
+            {under18 && (
+              <motion.div key="under18" {...stepMotion} custom={stepDir}>
+                <Under18Step />
+              </motion.div>
+            )}
+
+            {step === 5 && !under18 && (
               <motion.div key="s8" {...stepMotion} custom={stepDir}>
                 <PrivateStep
                   adult={demoAge ? confirmedAdult : null}
-                  onAdult={(adult) => setDemoAge(adult ? 'adult' : 'under_18')}
+                  onAdult={(adult) => {
+                    if (!adult) toTop();
+                    setDemoAge(adult ? 'adult' : 'under_18');
+                  }}
                   understood={eligibility}
                   onUnderstood={setEligibility}
                 />
@@ -811,6 +828,7 @@ export default function Onboarding() {
 
           {/* The long lists keep the button in reach while scrolling; on the
               short ones it follows the answer, so it can never cover it. */}
+          {!under18 && (
           <div className={cn('mt-8', step === 4 && mindScreen !== 'first' && 'sticky bottom-0 z-10 -mx-6 bg-background/95 px-6 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none')}>
             {step < TOTAL ? (
               <Button onClick={goNext} disabled={!canNext} className={cn(MAIN_BUTTON, quietButton && 'border border-card-border bg-card text-foreground hover:bg-card hover:border-primary/40')}>
@@ -822,7 +840,8 @@ export default function Onboarding() {
               </Button>
             )}
           </div>
-          {step === TOTAL ? (
+          )}
+          {under18 ? null : step === TOTAL ? (
             <p className="mt-3 text-center text-[15px] text-muted-foreground">{dangerLink}</p>
           ) : (isGuest || step === 3) && (
             <p className="mt-3 text-balance text-center text-sm text-muted-foreground">{step === 3 ? connectNote : t('onboarding.guest.storedNote')}</p>

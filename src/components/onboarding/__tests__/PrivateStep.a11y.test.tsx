@@ -16,11 +16,4 @@ describe('PrivateStep', () => {
     expect(onUnderstood).toHaveBeenCalledExactlyOnceWith(true);
     expect(await axe(container)).toHaveNoViolations();
   });
-
-  it('shows human help to someone under 18', async () => {
-    const { container } = render(<PrivateStep adult={false} onAdult={vi.fn()} understood={false} onUnderstood={vi.fn()} />);
-    expect(screen.getByRole('button', { name: 'Under 18', pressed: true })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Theralink is for people aged 18 and over');
-    expect(await axe(container)).toHaveNoViolations();
-  });
 });
