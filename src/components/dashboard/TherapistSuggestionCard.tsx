@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Heart, ArrowRight, Check } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { DashboardCardSkeleton } from './DashboardCardSkeleton';
 import { riseIn } from '@/lib/motion';
 

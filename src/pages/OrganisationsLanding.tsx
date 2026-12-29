@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useTranslation } from 'react-i18next';
 import type { LucideIcon } from 'lucide-react';
 import {

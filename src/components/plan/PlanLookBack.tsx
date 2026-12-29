@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { Input } from '@/components/ui/input';
 import { useSay } from '@/i18n/plain';
 import type { DailyPlan } from '@/config/dailyPlans';

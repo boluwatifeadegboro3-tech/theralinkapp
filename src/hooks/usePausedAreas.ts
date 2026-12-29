@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useAuth } from '@/lib/auth';
-import { useFeatureFlags } from '@/hooks/useFeatureFlags';
+import { usePauseStatus } from '@/hooks/usePauseStatus';
 import { isPausedFor, pausableAreaForPath, pausedAreaIds, type PausableArea } from '@/config/pausedAreas';
 
 /**
@@ -10,13 +10,13 @@ import { isPausedFor, pausableAreaForPath, pausedAreaIds, type PausableArea } fr
  */
 export function usePausedAreas() {
   const { user, userRole } = useAuth();
-  const { data, isLoading } = useFeatureFlags();
+  const { data, isLoading } = usePauseStatus();
   const paused = useMemo(() => pausedAreaIds(data), [data]);
   const viewer = useMemo(() => ({ signedIn: !!user, isAdmin: userRole === 'admin' }), [user, userRole]);
   return useMemo(() => ({
     isLoading,
     /** Paused by an admin, whoever is looking (admins see the padlock too). */
-    isMarkedPaused: (path: string) => { const area = pausableAreaForPath(path); return !!area && paused.has(area.id); },
+    isMarkedPaused: (path: string) => { const area = pausableAreaForPath(path); return !!area && (!area.signedInOnly || viewer.signedIn) && paused.has(area.id); },
     /** This person gets the notice instead of the screen. */
     isClosedFor: (area: PausableArea) => isPausedFor(area, paused, viewer),
   }), [isLoading, paused, viewer]);

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { Wind, Droplets, Hand, LifeBuoy, Waves } from 'lucide-react';
 import { CalmIcon, HOME_ACTION } from '@/components/dashboard/HomeIcons';
 import { useAuth } from '@/lib/auth';

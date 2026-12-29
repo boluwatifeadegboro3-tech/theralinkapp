@@ -10,6 +10,8 @@ vi.mock('@/lib/auth', () => ({
 }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    channel: () => ({ on() { return this; }, subscribe() { return this; } }),
+    removeChannel: vi.fn(),
     rpc: () => Promise.resolve({ data: flags.rows.filter((r) => r.enabled).map((r) => ({ ...r, rollout_percentage: 100 })), error: null }),
     from: () => ({
       select: () => ({ in: () => Promise.resolve({ data: flags.rows, error: null }) }),

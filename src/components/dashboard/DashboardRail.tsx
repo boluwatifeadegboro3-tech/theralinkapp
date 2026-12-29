@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useTranslation } from 'react-i18next';
 import { startOfWeek, addDays, isSameDay, subDays, startOfDay } from 'date-fns';
 import { Area, AreaChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';

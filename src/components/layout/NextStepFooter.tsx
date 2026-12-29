@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { PausableLink } from './PausableLink';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, PenLine, Activity, ClipboardCheck, Users, LayoutDashboard } from 'lucide-react';
 
@@ -34,7 +34,6 @@ interface NextStepFooterProps {
  */
 export function NextStepFooter({ currentPage, prefer, prompt }: NextStepFooterProps) {
   const { t } = useTranslation('layout');
-  const navigate = useNavigate();
   let ordered = POOL.filter((s) => s.key !== currentPage);
   if (prefer && prefer.length) {
     const preferSet = new Set(prefer);
@@ -51,10 +50,9 @@ export function NextStepFooter({ currentPage, prefer, prompt }: NextStepFooterPr
       <p className="text-sm text-foreground/85 mb-4">{prompt ?? t('nextStep.defaultPrompt')}</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {items.map(({ key, labelKey, to, Icon }) => (
-          <button
+          <PausableLink
             key={key}
-            type="button"
-            onClick={() => navigate(to)}
+            to={to}
             className="group flex items-center justify-between gap-3 rounded-xl border border-card-border bg-card px-4 py-3 text-left text-sm font-medium text-foreground hover:border-primary/50 hover:bg-primary/5 transition-colors"
           >
             <span className="inline-flex items-center gap-2.5">
@@ -62,7 +60,7 @@ export function NextStepFooter({ currentPage, prefer, prompt }: NextStepFooterPr
               {t(labelKey)}
             </span>
             <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-          </button>
+          </PausableLink>
         ))}
       </div>
     </section>

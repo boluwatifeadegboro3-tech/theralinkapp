@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Users, Clock, LogOut, ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';

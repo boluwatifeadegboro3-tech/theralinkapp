@@ -54,6 +54,7 @@ export function PausePartsCard() {
       return next;
     });
     queryClient.invalidateQueries({ queryKey: ['feature-flags'] });
+    queryClient.invalidateQueries({ queryKey: ['pause-status'] });
     queryClient.invalidateQueries({ queryKey: ['admin-feature-flags'] });
   };
 

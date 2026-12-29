@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current request (Dec 29): remove Thera Plus and instant pause status
+- [x] Remove Thera Plus from Settings and refuse new paid upgrades; preserve payment records
+- [x] Mark links and cards to paused parts with a faded padlock
+- [x] Deliver pause changes to already-open apps immediately
+- [x] Verify pause changes, links, and removal
+
 ## Current request (Dec 28): Saved work in History, calmer screens, no dead ends
 - [x] Saved work removed from Home; the full list (Continue, Mark finished, Remove) is under History, Saved; the old Saved page opens there
 - [x] History: the chosen section stays in view on phones; an empty History offers one next step

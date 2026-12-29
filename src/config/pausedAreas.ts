@@ -64,6 +64,8 @@ const clean = (path: string) => (path.split(/[?#]/)[0].replace(/\/+$/, '') || '/
 /** The pausable part a screen belongs to, if any. */
 export function pausableAreaForPath(path: string): PausableArea | undefined {
   const at = clean(path);
+  // An individual read stays public, including older ?guide= links.
+  if (at === '/library' && new URLSearchParams(path.split('?')[1]?.split('#')[0]).has('guide')) return undefined;
   return PAUSABLE_AREAS.find((area) => area.routes.includes(at));
 }
 

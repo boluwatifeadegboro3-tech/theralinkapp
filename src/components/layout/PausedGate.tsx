@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { useSay } from '@/i18n/plain';
@@ -42,11 +42,13 @@ export function PausedNotice({ name }: { name: string }) {
  * screen straight back.
  */
 export function PausedGate({ area: id, children }: { area: PausableArea['id']; children: ReactNode }) {
+  const location = useLocation();
+  const individualRead = id === 'library' && new URLSearchParams(location.search).has('guide');
   const area = PAUSABLE_AREAS.find((a) => a.id === id)!;
   const { loading } = useAuth();
   const { isLoading, isClosedFor } = usePausedAreas();
   // Reads stay instant for visitors; the other parts wait so the screen never flashes before the notice.
   if (!area.signedInOnly && (isLoading || loading)) return <SplashScreen />;
-  if (isClosedFor(area)) return <PausedNotice name={area.name} />;
+  if (!individualRead && isClosedFor(area)) return <PausedNotice name={area.name} />;
   return <>{children}</>;
 }

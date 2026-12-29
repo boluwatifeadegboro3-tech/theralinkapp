@@ -23,6 +23,8 @@ describe('pausing parts of the app', () => {
     expect(isPausedFor(area('library'), paused, client)).toBe(true);
     expect(isPausedFor(area('library'), paused, { signedIn: false, isAdmin: false })).toBe(false);
     expect(pausableAreaForPath('/library/sleep-basics')).toBeUndefined();
+    expect(pausableAreaForPath('/library?guide=sleep-basics')).toBeUndefined();
+    expect(pausableAreaForPath('/library?topics=all')?.id).toBe('library');
   });
 
   it.each(['/get-help', '/emergency-calm', '/settings/privacy', '/my-therapist', '/therapist', '/check-in', '/dashboard', '/thera', '/toolkit'])(

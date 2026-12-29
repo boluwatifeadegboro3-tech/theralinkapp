@@ -1,3 +1,4 @@
+import { PausableLink } from '@/components/layout/PausableLink';
 import { useSay } from '@/i18n/plain';
 import { useReading } from '@/hooks/useReading';
 import { Button } from '@/components/ui/button';
@@ -144,13 +145,12 @@ export function ProgrammeList({ tracks, started, getTrackModules, getTrackProgre
           )}
 
           <p className="mt-6 text-center">
-            <button
-              type="button"
-              onClick={() => onBrowse()}
+            <PausableLink
+              to="/library?section=programmes"
               className="text-sm font-semibold text-forest underline-offset-4 hover:underline"
             >
               {currentInfo ? say('Browse more programmes') : say('See all programmes')}
-            </button>
+            </PausableLink>
           </p>
         </div>
       </>

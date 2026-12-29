@@ -1,6 +1,6 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { Trans, useTranslation } from 'react-i18next';
 import { Target, Settings, ArrowRight, TrendingUp, TrendingDown, Minus, ChevronDown, ChevronUp, Lightbulb, Calendar, Zap, CheckCircle2, Activity } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';

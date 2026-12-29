@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, ChevronDown, Search } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';

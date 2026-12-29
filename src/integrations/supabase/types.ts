@@ -387,6 +387,22 @@ export type Database = {
         }
         Relationships: []
       }
+      app_pause_state: {
+        Row: {
+          enabled: boolean
+          key: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          key: string
+        }
+        Update: {
+          enabled?: boolean
+          key?: string
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           accessed_at: string | null
