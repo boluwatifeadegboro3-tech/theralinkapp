@@ -1967,9 +1967,6 @@
   "The inner critic": "De innerlijke criticus",
   "Short reads": "Korte teksten",
   "Sign in or create an account": "Log in of maak een account aan",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "We hebben een link gestuurd naar <strong>{{email}}</strong>. Open die om je account af te maken.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Zie je hem niet? Kijk in je spammap, of ga terug en controleer het adres.",
-  "Back to log in": "Terug naar inloggen",
   "What's been taking up the most space today?": "Wat heeft vandaag de meeste ruimte ingenomen?",
   "How has that been sitting with you?": "Hoe was dat voor je?",
   "What's quietly helped, even a little?": "Wat heeft stilletjes geholpen, al was het maar een beetje?",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "Een moment om te aarden",
   "Sleep sounds": "Slaapgeluiden",
   "Find one starting point": "Vind één beginpunt",
-  "Check your inbox": "Controleer je inbox",
   "Therapist": "Therapeut",
   "Therapist's name": "Naam van uw therapeut",
   "Therapist's email": "E-mailadres van uw therapeut",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Gratis, dag en nacht",
   "If you are in danger": "Als je in gevaar bent",
   "More help, or change country": "Meer hulp, of ander land kiezen",
-  "Call": "Bellen"
+  "Call": "Bellen",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Open de link die we hebben gestuurd naar <strong>{{email}}</strong> om je account af te maken."
 }

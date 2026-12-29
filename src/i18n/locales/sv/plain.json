@@ -4903,9 +4903,6 @@
   "The inner critic": "Den inre kritikern",
   "Short reads": "Korta läsningar",
   "Sign in or create an account": "Logga in eller skapa ett konto",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Vi har skickat en länk till <strong>{{email}}</strong>. Öppna den för att skapa klart ditt konto.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Ser du den inte? Kolla skräpposten, eller gå tillbaka och kontrollera adressen.",
-  "Back to log in": "Tillbaka till inloggningen",
   "What's been taking up the most space today?": "Vad har tagit mest plats i dag?",
   "How has that been sitting with you?": "Hur har det känts för dig?",
   "What's quietly helped, even a little?": "Vad har hjälpt i det tysta, om så bara lite?",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "En jordningspaus",
   "Sleep sounds": "Sömnljud",
   "Find one starting point": "Hitta en startpunkt",
-  "Check your inbox": "Kolla din inkorg",
   "Therapist": "Terapeut",
   "Therapist's name": "Terapeutens namn",
   "Therapist's email": "Terapeutens e-post",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Gratis, dag och natt",
   "If you are in danger": "Om du är i fara",
   "More help, or change country": "Mer hjälp, eller byt land",
-  "Call": "Ring"
+  "Call": "Ring",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Öppna länken vi har skickat till <strong>{{email}}</strong> för att skapa klart ditt konto."
 }

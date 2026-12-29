@@ -3345,9 +3345,6 @@
   "The inner critic": "內心的批評者",
   "Short reads": "簡短閱讀",
   "Sign in or create an account": "登入或建立帳號",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "我們已寄出一個連結到 <strong>{{email}}</strong>。打開它就能完成帳號建立。",
-  "Can't see it? Check your spam folder, or go back and check the address.": "沒看到嗎？請檢查垃圾郵件資料夾，或返回確認電子郵件地址。",
-  "Back to log in": "返回登入",
   "What's been taking up the most space today?": "今天什麼事最占據你的心思？",
   "How has that been sitting with you?": "它給你帶來什麼樣的感受？",
   "What's quietly helped, even a little?": "有什麼悄悄幫到了你，哪怕只有一點點？",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "暫停一下，穩住自己",
   "Sleep sounds": "助眠聲音",
   "Find one starting point": "找出一個起點",
-  "Check your inbox": "請檢視您的收件箱",
   "Therapist": "治療師",
   "Therapist's name": "治療師姓名",
   "Therapist's email": "治療師郵箱",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "免費，日夜都可撥打",
   "If you are in danger": "如果你有危險",
   "More help, or change country": "更多協助，或更改國家",
-  "Call": "撥打"
+  "Call": "撥打",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "打開我們寄到 <strong>{{email}}</strong> 的連結，就能完成帳號建立。"
 }

@@ -1783,7 +1783,6 @@
   "A grounding pause": "Пауза для заземлення",
   "Sleep sounds": "Звуки для сну",
   "Find one starting point": "Знайти одну точку опори",
-  "Check your inbox": "Перевір свою пошту",
   "Therapist": "Терапевт",
   "Therapist's name": "Ім'я терапевта",
   "Therapist's email": "Email терапевта",
@@ -4183,9 +4182,6 @@
   "The inner critic": "Внутрішній критик",
   "Short reads": "Короткі тексти",
   "Sign in or create an account": "Увійти або створити обліковий запис",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Ми надіслали посилання на <strong>{{email}}</strong>. Відкрийте його, щоб завершити створення облікового запису.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Не бачите листа? Перевірте папку зі спамом або поверніться й перевірте адресу.",
-  "Back to log in": "Назад до входу",
   "What's been taking up the most space today?": "Що сьогодні займало найбільше місця у ваших думках?",
   "How has that been sitting with you?": "Як вам із цим?",
   "What's quietly helped, even a little?": "Що тихо допомогло, хоча б трохи?",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Безкоштовно, вдень і вночі",
   "If you are in danger": "Якщо тобі загрожує небезпека",
   "More help, or change country": "Інша допомога або зміна країни",
-  "Call": "Подзвонити"
+  "Call": "Подзвонити",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Відкрийте посилання, яке ми надіслали на <strong>{{email}}</strong>, щоб завершити створення облікового запису."
 }

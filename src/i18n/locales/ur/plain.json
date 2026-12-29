@@ -1783,7 +1783,6 @@
   "A grounding pause": "خود کو سنبھالنے کا ایک وقفہ",
   "Sleep sounds": "نیند کی آوازیں",
   "Find one starting point": "ایک ابتدائی مقام تلاش کریں",
-  "Check your inbox": "اپنا ان باکس چیک کریں",
   "Therapist": "معالج",
   "Therapist's name": "معالج کا نام",
   "Therapist's email": "معالج کا ای میل",
@@ -4809,9 +4808,6 @@
   "The inner critic": "اندر کا نقاد",
   "Short reads": "مختصر مطالعے",
   "Sign in or create an account": "سائن اِن کریں یا اکاؤنٹ بنائیں",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "ہم نے <strong>{{email}}</strong> پر ایک لنک بھیجا ہے۔ اپنا اکاؤنٹ مکمل کرنے کے لیے اسے کھولیں۔",
-  "Can't see it? Check your spam folder, or go back and check the address.": "نظر نہیں آ رہا؟ اپنا اسپام فولڈر دیکھیں، یا واپس جا کر پتہ چیک کریں۔",
-  "Back to log in": "لاگ اِن پر واپس جائیں",
   "What's been taking up the most space today?": "آج کس بات نے آپ کے ذہن میں سب سے زیادہ جگہ لی؟",
   "How has that been sitting with you?": "اس سے آپ کو کیسا محسوس ہوتا رہا ہے؟",
   "What's quietly helped, even a little?": "کس چیز نے چپکے سے، ذرا سی بھی، مدد کی؟",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "مفت، دن ہو یا رات",
   "If you are in danger": "اگر آپ خطرے میں ہیں",
   "More help, or change country": "مزید مدد، یا ملک بدلیں",
-  "Call": "کال کریں"
+  "Call": "کال کریں",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> پر بھیجا گیا لنک کھولیں اور اپنا اکاؤنٹ مکمل کریں۔"
 }

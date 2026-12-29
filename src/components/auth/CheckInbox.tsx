@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -8,8 +8,9 @@ import { useSay } from '@/i18n/plain';
 const WAIT_SECONDS = 60;
 
 /** "Check your inbox", in place of the form once an email is on its way. */
-export function CheckInbox({ address, problem, onSendAgain }: {
-  address: string;
+export function CheckInbox({ message, problem, onSendAgain }: {
+  /** What was sent, and to which address. */
+  message: ReactNode;
   problem: string | null;
   onSendAgain: () => Promise<void>;
 }) {
@@ -42,8 +43,7 @@ export function CheckInbox({ address, problem, onSendAgain }: {
         <Trans t={t} i18nKey="authPage.checkInbox" components={{ em: <em className="font-light not-italic text-gold-ink" /> }} />
       </h2>
       <p className="mx-auto mt-4 max-w-[19rem] text-balance text-[17px] leading-relaxed text-muted-foreground">
-        {t('authPage.linkOnItsWay')}{' '}
-        <strong className="block break-words font-semibold text-foreground"><bdi>{address}</bdi></strong>
+        {message}
       </p>
       {problem && <p role="alert" className="mt-5 text-[15px] text-destructive">{problem}</p>}
       <Button

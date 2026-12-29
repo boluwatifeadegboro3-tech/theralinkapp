@@ -1783,7 +1783,6 @@
   "A grounding pause": "หยุดพักเพื่อดึงสติ",
   "Sleep sounds": "เสียงช่วยให้นอนหลับ",
   "Find one starting point": "หาจุดเริ่มต้นสักจุด",
-  "Check your inbox": "ตรวจสอบกล่องข้อความของคุณ",
   "Therapist": "นักบำบัด",
   "Therapist's name": "ชื่อนักบำบัด",
   "Therapist's email": "อีเมลนักบำบัด",
@@ -2779,9 +2778,6 @@
   "The inner critic": "เสียงตำหนิในใจ",
   "Short reads": "บทความสั้นๆ",
   "Sign in or create an account": "เข้าสู่ระบบหรือสร้างบัญชี",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "เราส่งลิงก์ไปที่ <strong>{{email}}</strong> แล้ว เปิดลิงก์เพื่อสร้างบัญชีให้เสร็จ",
-  "Can't see it? Check your spam folder, or go back and check the address.": "ไม่เห็นใช่ไหม ดูในโฟลเดอร์สแปม หรือย้อนกลับไปตรวจสอบที่อยู่อีเมล",
-  "Back to log in": "กลับไปที่การเข้าสู่ระบบ",
   "What's been taking up the most space today?": "วันนี้อะไรกินพื้นที่ในใจคุณมากที่สุด",
   "How has that been sitting with you?": "เรื่องนั้นทำให้คุณรู้สึกอย่างไร",
   "What's quietly helped, even a little?": "อะไรช่วยคุณอยู่เงียบๆ แม้เพียงนิดเดียว",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "ฟรี ทั้งกลางวันและกลางคืน",
   "If you are in danger": "หากคุณตกอยู่ในอันตราย",
   "More help, or change country": "ความช่วยเหลือเพิ่มเติม หรือเปลี่ยนประเทศ",
-  "Call": "โทร"
+  "Call": "โทร",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "เปิดลิงก์ที่เราส่งไปที่ <strong>{{email}}</strong> เพื่อสร้างบัญชีให้เสร็จ"
 }

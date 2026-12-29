@@ -4219,9 +4219,6 @@
   "The inner critic": "内心的批评声",
   "Short reads": "简短阅读",
   "Sign in or create an account": "登录或创建账号",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "我们已向 <strong>{{email}}</strong> 发送了一个链接。打开它即可完成账号创建。",
-  "Can't see it? Check your spam folder, or go back and check the address.": "没看到？请检查垃圾邮件文件夹，或返回核对邮箱地址。",
-  "Back to log in": "返回登录",
   "What's been taking up the most space today?": "今天什么事最占据你的心思？",
   "How has that been sitting with you?": "它给你带来了怎样的感受？",
   "What's quietly helped, even a little?": "有什么悄悄帮到了你，哪怕只有一点点？",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "停下来稳一稳",
   "Sleep sounds": "助眠声音",
   "Find one starting point": "找到一个起点",
-  "Check your inbox": "请查看您的收件箱",
   "Therapist": "治疗师",
   "Therapist's name": "治疗师姓名",
   "Therapist's email": "治疗师邮箱",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "免费，日夜都可拨打",
   "If you are in danger": "如果你有危险",
   "More help, or change country": "更多帮助，或更改国家",
-  "Call": "拨打"
+  "Call": "拨打",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "打开我们发送到 <strong>{{email}}</strong> 的链接，即可完成账号创建。"
 }

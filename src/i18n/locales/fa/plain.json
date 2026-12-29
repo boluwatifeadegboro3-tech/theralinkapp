@@ -1670,9 +1670,6 @@
   "The inner critic": "منتقد درون",
   "Short reads": "متن‌های کوتاه",
   "Sign in or create an account": "وارد شوید یا حساب بسازید",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "پیوندی به <strong>{{email}}</strong> فرستادیم. برای تکمیل ساخت حسابتان آن را باز کنید.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "آن را نمی‌بینید؟ پوشهٔ هرزنامه را بررسی کنید، یا برگردید و نشانی را بررسی کنید.",
-  "Back to log in": "بازگشت به ورود",
   "What's been taking up the most space today?": "امروز چه چیزی بیشترین جا را گرفته است؟",
   "How has that been sitting with you?": "این با شما چه کرده است؟",
   "What's quietly helped, even a little?": "چه چیزی بی‌سروصدا کمک کرده است، حتی کمی؟",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "مکثی برای برگشتن به لحظهٔ حال",
   "Sleep sounds": "صداهای خواب",
   "Find one starting point": "یک نقطهٔ شروع پیدا کنید",
-  "Check your inbox": "صندوق ورودی خود را بررسی کنید",
   "Therapist": "درمانگر",
   "Therapist's name": "نام درمانگر",
   "Therapist's email": "ایمیل درمانگر",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "رایگان، شب و روز",
   "If you are in danger": "اگر در خطر هستی",
   "More help, or change country": "کمک بیشتر، یا تغییر کشور",
-  "Call": "تماس"
+  "Call": "تماس",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "پیوندی را که به <strong>{{email}}</strong> فرستادیم باز کنید تا ساخت حسابتان کامل شود."
 }

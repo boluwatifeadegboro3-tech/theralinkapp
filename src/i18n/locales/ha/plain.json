@@ -2782,7 +2782,6 @@
   "A grounding pause": "Ɗan hutu na kwantar da hankali",
   "Sleep sounds": "Sautukan barci",
   "Find one starting point": "Nemo wurin farawa ɗaya",
-  "Check your inbox": "Duba akwatin saƙonkanka",
   "Therapist": "Mai Ba Da Shawarwarin Kwantar Da Hankali",
   "Therapist's name": "Sunan mai ba da shawarwarin kwantar da hankali",
   "Therapist's email": "Imel na mai ba da shawarwarin kwantar da hankali",
@@ -3080,9 +3079,6 @@
   "The inner critic": "Mai sukar ciki",
   "Short reads": "Gajerun karatu",
   "Sign in or create an account": "Shiga ko buɗe asusu",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Mun aika hanyar haɗi zuwa <strong>{{email}}</strong>. Buɗe ta don kammala buɗe asusunka.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Ba ka gan shi ba? Duba babban fayil na spam, ko ka koma ka duba adireshin.",
-  "Back to log in": "Koma zuwa shiga",
   "What's been taking up the most space today?": "Me ya fi ɗaukar hankalinka yau?",
   "How has that been sitting with you?": "Yaya kake jin wannan a ranka?",
   "What's quietly helped, even a little?": "Me ya taimaka a hankali, ko da kaɗan?",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Kyauta, dare da rana",
   "If you are in danger": "Idan kana cikin haɗari",
   "More help, or change country": "Ƙarin taimako, ko canza ƙasa",
-  "Call": "Kira"
+  "Call": "Kira",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Buɗe hanyar haɗin da muka aika zuwa <strong>{{email}}</strong> don kammala buɗe asusunka."
 }

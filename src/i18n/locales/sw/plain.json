@@ -1783,7 +1783,6 @@
   "A grounding pause": "Pumziko la kutuliza",
   "Sleep sounds": "Sauti za usingizi",
   "Find one starting point": "Tafuta mahali pamoja pa kuanzia",
-  "Check your inbox": "Angalia sanduku lako la barua pepe",
   "Therapist": "Mtaalamu",
   "Therapist's name": "Jina la mtaalamu",
   "Therapist's email": "Barua pepe ya mtaalamu",
@@ -4128,9 +4127,6 @@
   "The inner critic": "Mkosoaji wa ndani",
   "Short reads": "Makala fupi",
   "Sign in or create an account": "Ingia au fungua akaunti",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Tumetuma kiungo kwa <strong>{{email}}</strong>. Kifungue ili umalize kufungua akaunti yako.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Huioni? Angalia folda yako ya barua taka, au rudi uhakikishe anwani.",
-  "Back to log in": "Rudi kuingia",
   "What's been taking up the most space today?": "Ni nini kimechukua nafasi kubwa zaidi akilini mwako leo?",
   "How has that been sitting with you?": "Umekuwa ukijisikiaje kuhusu hilo?",
   "What's quietly helped, even a little?": "Ni nini kimesaidia kimyakimya, hata kidogo?",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Bila malipo, mchana na usiku",
   "If you are in danger": "Ikiwa uko hatarini",
   "More help, or change country": "Msaada zaidi, au badilisha nchi",
-  "Call": "Piga simu"
+  "Call": "Piga simu",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Fungua kiungo tulichotuma kwa <strong>{{email}}</strong> ili umalize kufungua akaunti yako."
 }

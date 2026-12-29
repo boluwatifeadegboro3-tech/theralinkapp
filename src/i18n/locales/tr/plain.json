@@ -1783,7 +1783,6 @@
   "A grounding pause": "Topraklanma molası",
   "Sleep sounds": "Uyku sesleri",
   "Find one starting point": "Bir başlangıç noktası bul",
-  "Check your inbox": "Gelen kutunuzu kontrol edin",
   "Therapist": "Terapist",
   "Therapist's name": "Terapistin adı",
   "Therapist's email": "Terapistin e-postası",
@@ -4212,9 +4211,6 @@
   "The inner critic": "İç eleştirmen",
   "Short reads": "Kısa okumalar",
   "Sign in or create an account": "Giriş yap ya da hesap oluştur",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "<strong>{{email}}</strong> adresine bir bağlantı gönderdik. Hesabını oluşturmayı tamamlamak için onu aç.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Göremiyor musun? İstenmeyen posta klasörüne bak ya da geri dönüp adresi kontrol et.",
-  "Back to log in": "Girişe dön",
   "What's been taking up the most space today?": "Bugün zihninde en çok yer kaplayan şey ne oldu?",
   "How has that been sitting with you?": "Bu sana nasıl geliyor?",
   "What's quietly helped, even a little?": "Azıcık da olsa, sessizce iyi gelen ne oldu?",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Ücretsiz, gece gündüz",
   "If you are in danger": "Tehlikedeysen",
   "More help, or change country": "Daha fazla yardım veya ülke değiştir",
-  "Call": "Ara"
+  "Call": "Ara",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Hesabını oluşturmayı tamamlamak için şu adrese gönderdiğimiz bağlantıyı aç: <strong>{{email}}</strong>"
 }

@@ -2152,9 +2152,6 @@
   "The inner critic": "La critique intérieure",
   "Short reads": "Courtes lectures",
   "Sign in or create an account": "Connecte-toi ou crée un compte",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "Nous avons envoyé un lien à <strong>{{email}}</strong>. Ouvre-le pour terminer la création de ton compte.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "Tu ne le vois pas ? Regarde dans tes spams, ou reviens en arrière et vérifie l'adresse.",
-  "Back to log in": "Retour à la connexion",
   "What's been taking up the most space today?": "Qu'est-ce qui a pris le plus de place aujourd'hui ?",
   "How has that been sitting with you?": "Comment vis-tu cela intérieurement ?",
   "What's quietly helped, even a little?": "Qu'est-ce qui a aidé discrètement, même un peu ?",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "Une pause d'ancrage",
   "Sleep sounds": "Sons pour dormir",
   "Find one starting point": "Trouver un point de départ",
-  "Check your inbox": "Vérifiez votre boîte de réception",
   "Therapist": "Thérapeute",
   "Therapist's name": "Nom du thérapeute",
   "Therapist's email": "Email du thérapeute",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "Gratuit, jour et nuit",
   "If you are in danger": "Si tu es en danger",
   "More help, or change country": "Plus d'aide, ou changer de pays",
-  "Call": "Appeler"
+  "Call": "Appeler",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ouvre le lien envoyé à <strong>{{email}}</strong> pour terminer la création de ton compte."
 }

@@ -2290,9 +2290,6 @@
   "The inner critic": "भित्री आलोचक",
   "Short reads": "छोटा पठन",
   "Sign in or create an account": "साइन इन गर्नुहोस् वा खाता बनाउनुहोस्",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "हामीले <strong>{{email}}</strong> मा लिंक पठायौं। खाता बनाउने काम पूरा गर्न त्यो खोल्नुहोस्।",
-  "Can't see it? Check your spam folder, or go back and check the address.": "भेटिएन? आफ्नो स्प्याम फोल्डर हेर्नुहोस्, वा पछाडि गएर ठेगाना जाँच्नुहोस्।",
-  "Back to log in": "लग इनमा फर्कनुहोस्",
   "What's been taking up the most space today?": "आज सबैभन्दा धेरै ठाउँ कुन कुराले ओगटेको छ?",
   "How has that been sitting with you?": "त्यसले तपाईंलाई भित्र कस्तो महसुस गराइरहेको छ?",
   "What's quietly helped, even a little?": "चुपचाप केले मद्दत गर्‍यो, अलिकति मात्र भए पनि?",
@@ -3293,7 +3290,6 @@
   "A grounding pause": "मन स्थिर पार्ने विश्राम",
   "Sleep sounds": "निद्राका लागि ध्वनिहरू",
   "Find one starting point": "सुरु गर्ने एउटा ठाउँ खोज्नुहोस्",
-  "Check your inbox": "आफ्नो इनबक्स जाँच गर्नुहोस्",
   "Therapist": "थेरापिस्ट",
   "Therapist's name": "थेरापिस्टको नाम",
   "Therapist's email": "थेरापिस्टको इमेल",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "निःशुल्क, दिन वा रात",
   "If you are in danger": "तपाईं खतरामा हुनुहुन्छ भने",
   "More help, or change country": "थप सहयोग, वा देश बदल्नुहोस्",
-  "Call": "फोन गर्नुहोस्"
+  "Call": "फोन गर्नुहोस्",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> मा पठाएको लिंक खोलेर खाता बनाउने काम पूरा गर्नुहोस्।"
 }

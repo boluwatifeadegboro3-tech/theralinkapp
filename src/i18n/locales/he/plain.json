@@ -3597,9 +3597,6 @@
   "The inner critic": "המבקר הפנימי",
   "Short reads": "קריאות קצרות",
   "Sign in or create an account": "התחברות או יצירת חשבון",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "שלחנו קישור אל <strong>{{email}}</strong>. פתחו אותו כדי להשלים את יצירת החשבון.",
-  "Can't see it? Check your spam folder, or go back and check the address.": "לא רואים אותו? בדקו בתיקיית הספאם, או חזרו ובדקו את הכתובת.",
-  "Back to log in": "חזרה להתחברות",
   "What's been taking up the most space today?": "מה תפס הכי הרבה מקום היום?",
   "How has that been sitting with you?": "איך זה יושב עליכם?",
   "What's quietly helped, even a little?": "מה עזר בשקט, אפילו קצת?",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "הפוגת קרקוע",
   "Sleep sounds": "צלילים לשינה",
   "Find one starting point": "למצוא נקודת התחלה אחת",
-  "Check your inbox": "בדקו את תיבת הדואר",
   "Therapist": "מטפל/ת",
   "Therapist's name": "שם המטפל/ת",
   "Therapist's email": "הדוא\"ל של המטפל/ת",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "חינם, ביום ובלילה",
   "If you are in danger": "אם יש סכנה",
   "More help, or change country": "עוד עזרה, או שינוי מדינה",
-  "Call": "התקשרות"
+  "Call": "התקשרות",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "פתחו את הקישור ששלחנו אל <strong>{{email}}</strong> כדי להשלים את יצירת החשבון."
 }

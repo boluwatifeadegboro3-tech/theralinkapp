@@ -2290,9 +2290,6 @@
   "The inner critic": "内なる批判の声",
   "Short reads": "短い読み物",
   "Sign in or create an account": "サインインまたはアカウント作成",
-  "We sent a link to <strong>{{email}}</strong>. Open it to finish creating your account.": "<strong>{{email}}</strong>にリンクを送りました。開いてアカウントの作成を完了してください。",
-  "Can't see it? Check your spam folder, or go back and check the address.": "見つかりませんか？迷惑メールフォルダを確認するか、戻ってアドレスを確かめてください。",
-  "Back to log in": "ログインに戻る",
   "What's been taking up the most space today?": "今日、心の中でいちばん大きかったことは何ですか？",
   "How has that been sitting with you?": "それを、どんなふうに感じてきましたか？",
   "What's quietly helped, even a little?": "少しでも、そっと助けになったものは何ですか？",
@@ -5471,7 +5468,6 @@
   "A grounding pause": "グラウンディングのひと休み",
   "Sleep sounds": "眠りのための音",
   "Find one starting point": "最初の一歩を見つける",
-  "Check your inbox": "受信トレイをご確認ください",
   "Therapist": "セラピスト",
   "Therapist's name": "セラピストの名前",
   "Therapist's email": "セラピストのメールアドレス",
@@ -6350,5 +6346,6 @@
   "Free, day or night": "無料、昼も夜も",
   "If you are in danger": "危険がせまっているとき",
   "More help, or change country": "ほかの支援・国を変更",
-  "Call": "電話する"
+  "Call": "電話する",
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "次のアドレスに送ったリンクを開いて、アカウントの作成を完了してください。<strong>{{email}}</strong>"
 }
