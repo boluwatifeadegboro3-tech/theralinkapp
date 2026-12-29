@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Penelitian di bawah ini membahas metode dan kuesioner tersebut. Theralink sendiri belum pernah diuji dalam studi klinis.",
   "What are you going through?": "Apa yang sedang kamu alami?",
   "Pick a topic.": "Pilih topik.",
-  "See all {{number}} topics": "Lihat semua {{number}} topik",
   "Understand it": "Pahami",
   "Short reads. A few minutes each.": "Bacaan singkat. Masing-masing beberapa menit.",
   "Work on it": "Kerjakan",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Hari berat pada {{day}}",
   "One small step for now": "Satu langkah kecil untuk saat ini",
   "Or try": "Atau coba",
-  "Show me something else": "Tunjukkan yang lain"
+  "Show me something else": "Tunjukkan yang lain",
+  "Short reads for what you're going through.": "Bacaan singkat untuk apa yang sedang kamu alami."
 }

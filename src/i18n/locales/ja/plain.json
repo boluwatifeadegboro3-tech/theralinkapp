@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "以下の研究は、これらの方法と質問票に関するものです。Theralink自体は、まだ臨床研究で検証されていません。",
   "What are you going through?": "いま、どんなことで悩んでいますか？",
   "Pick a topic.": "トピックを選んでください。",
-  "See all {{number}} topics": "すべてのトピック（{{number}}）",
   "Understand it": "理解する",
   "Short reads. A few minutes each.": "短い読み物。それぞれ数分で読めます。",
   "Work on it": "取り組む",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "つらかった日：{{day}}",
   "One small step for now": "今できる小さな一歩",
   "Or try": "ほかに試すなら",
-  "Show me something else": "別のものを見る"
+  "Show me something else": "別のものを見る",
+  "Short reads for what you're going through.": "いまの悩みに合わせた、短い読み物。"
 }

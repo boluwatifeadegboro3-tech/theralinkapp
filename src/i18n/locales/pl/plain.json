@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Poniższe badania dotyczą tych metod i kwestionariuszy. Sam Theralink nie został jeszcze sprawdzony w badaniu klinicznym.",
   "What are you going through?": "Z czym się zmagasz?",
   "Pick a topic.": "Wybierz temat.",
-  "See all {{number}} topics": "Zobacz wszystkie tematy ({{number}})",
   "Understand it": "Zrozum to",
   "Short reads. A few minutes each.": "Krótkie teksty. Kilka minut każdy.",
   "Work on it": "Popracuj nad tym",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Trudny dzień: {{day}}",
   "One small step for now": "Jeden mały krok na teraz",
   "Or try": "Albo spróbuj",
-  "Show me something else": "Pokaż mi coś innego"
+  "Show me something else": "Pokaż mi coś innego",
+  "Short reads for what you're going through.": "Krótkie teksty o tym, z czym się zmagasz."
 }

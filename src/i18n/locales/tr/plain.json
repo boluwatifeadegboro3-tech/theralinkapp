@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Aşağıdaki araştırmalar bu yöntemler ve anketler hakkındadır. Theralink'in kendisi henüz klinik bir çalışmada test edilmedi.",
   "What are you going through?": "Neler yaşıyorsunuz?",
   "Pick a topic.": "Bir konu seçin.",
-  "See all {{number}} topics": "Tüm konular ({{number}})",
   "Understand it": "Anlayın",
   "Short reads. A few minutes each.": "Kısa yazılar. Her biri birkaç dakika.",
   "Work on it": "Üzerinde çalışın",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Zor bir gün: {{day}}",
   "One small step for now": "Şimdilik küçük bir adım",
   "Or try": "Ya da deneyin",
-  "Show me something else": "Başka bir şey göster"
+  "Show me something else": "Başka bir şey göster",
+  "Short reads for what you're going through.": "Yaşadıklarınız için kısa yazılar."
 }

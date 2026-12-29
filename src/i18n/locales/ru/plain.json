@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Исследования ниже посвящены этим методам и опросникам. Сам Theralink ещё не проходил проверку в клиническом исследовании.",
   "What are you going through?": "Что вы сейчас переживаете?",
   "Pick a topic.": "Выберите тему.",
-  "See all {{number}} topics": "Все темы ({{number}})",
   "Understand it": "Понять",
   "Short reads. A few minutes each.": "Короткие тексты. По несколько минут.",
   "Work on it": "Работать над этим",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Тяжёлый день: {{day}}",
   "One small step for now": "Один маленький шаг на сейчас",
   "Or try": "Или попробуйте",
-  "Show me something else": "Показать что-то другое"
+  "Show me something else": "Показать что-то другое",
+  "Short reads for what you're going through.": "Короткие тексты о том, что вы сейчас переживаете."
 }

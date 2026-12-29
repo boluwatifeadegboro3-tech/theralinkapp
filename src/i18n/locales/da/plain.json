@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Forskningen nedenfor handler om disse metoder og spørgeskemaer. Theralink selv er endnu ikke afprøvet i et klinisk studie.",
   "What are you going through?": "Hvad står du i?",
   "Pick a topic.": "Vælg et emne.",
-  "See all {{number}} topics": "Se alle {{number}} emner",
   "Understand it": "Forstå det",
   "Short reads. A few minutes each.": "Korte tekster. Et par minutter hver.",
   "Work on it": "Arbejd med det",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Svær dag: {{day}}",
   "One small step for now": "Ét lille skridt lige nu",
   "Or try": "Eller prøv",
-  "Show me something else": "Vis mig noget andet"
+  "Show me something else": "Vis mig noget andet",
+  "Short reads for what you're going through.": "Korte tekster om det, du står i."
 }

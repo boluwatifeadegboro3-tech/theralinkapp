@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "งานวิจัยด้านล่างเป็นเรื่องของวิธีการและแบบสอบถามเหล่านี้ ตัว Theralink เองยังไม่ได้รับการทดสอบในการศึกษาทางคลินิก",
   "What are you going through?": "คุณกำลังเผชิญกับอะไรอยู่?",
   "Pick a topic.": "เลือกหัวข้อ",
-  "See all {{number}} topics": "ดูทุกหัวข้อ ({{number}})",
   "Understand it": "ทำความเข้าใจ",
   "Short reads. A few minutes each.": "บทความสั้น อ่านไม่กี่นาที",
   "Work on it": "ลงมือแก้ไข",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "{{day}}เป็นวันที่หนัก",
   "One small step for now": "ก้าวเล็ก ๆ หนึ่งก้าวสำหรับตอนนี้",
   "Or try": "หรือลอง",
-  "Show me something else": "แสดงอย่างอื่น"
+  "Show me something else": "แสดงอย่างอื่น",
+  "Short reads for what you're going through.": "บทความสั้นสำหรับสิ่งที่คุณกำลังเผชิญ"
 }

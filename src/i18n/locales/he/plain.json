@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "המחקרים שלמטה עוסקים בשיטות ובשאלונים האלה. Theralink עצמו עדיין לא נבדק במחקר קליני.",
   "What are you going through?": "מה עובר עליך?",
   "Pick a topic.": "בחרו נושא.",
-  "See all {{number}} topics": "כל הנושאים ({{number}})",
   "Understand it": "להבין",
   "Short reads. A few minutes each.": "קריאות קצרות. כמה דקות כל אחת.",
   "Work on it": "לעבוד על זה",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "יום קשה: {{day}}",
   "One small step for now": "צעד קטן אחד לעכשיו",
   "Or try": "או אפשר לנסות",
-  "Show me something else": "הראו לי משהו אחר"
+  "Show me something else": "הראו לי משהו אחר",
+  "Short reads for what you're going through.": "קריאות קצרות על מה שעובר עליך."
 }

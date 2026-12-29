@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "নিচের গবেষণা এই পদ্ধতি ও প্রশ্নাবলি নিয়ে। Theralink নিজে এখনও কোনো ক্লিনিক্যাল গবেষণায় পরীক্ষিত হয়নি।",
   "What are you going through?": "আপনি কীসের মধ্য দিয়ে যাচ্ছেন?",
   "Pick a topic.": "একটি বিষয় বেছে নিন।",
-  "See all {{number}} topics": "সব বিষয় ({{number}})",
   "Understand it": "বুঝুন",
   "Short reads. A few minutes each.": "ছোট লেখা। প্রতিটি কয়েক মিনিটের।",
   "Work on it": "এ নিয়ে কাজ করুন",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "{{day}} কঠিন দিন",
   "One small step for now": "এখনকার জন্য একটি ছোট পদক্ষেপ",
   "Or try": "অথবা চেষ্টা করুন",
-  "Show me something else": "অন্য কিছু দেখান"
+  "Show me something else": "অন্য কিছু দেখান",
+  "Short reads for what you're going through.": "আপনি যার মধ্য দিয়ে যাচ্ছেন, তা নিয়ে ছোট লেখা।"
 }

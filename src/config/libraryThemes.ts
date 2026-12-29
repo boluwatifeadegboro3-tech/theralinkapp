@@ -24,18 +24,17 @@ export const AREA_SHORT: Record<string, string> = {
   'professional-help': 'Serious struggles and help',
 };
 
+/** One photo each, so topics shown side by side never repeat a picture. */
 const PHOTO: Record<string, string> = {
-  'anxiety-fear': 'panicky', 'thought-patterns': 'overthinking-exhaustion', 'low-mood': 'numb', 'emotional-regulation': 'racing-heart',
-  'anger-conflict': 'anger', 'grief-loss': 'tearful', 'trauma-recovery': 'ashamed', 'hope-rebuilding': 'starting-again',
-  'stress-overwhelm': 'sensory-overload', 'burnout-recovery': 'rest-guilt', 'perfectionism': 'too-hard-on-yourself', 'work-purpose': 'fear-of-failure',
+  'anxiety-fear': 'anxious', 'thought-patterns': 'overthinking', 'low-mood': 'low', 'emotional-regulation': 'racing-heart',
+  'anger-conflict': 'anger', 'grief-loss': 'grief', 'trauma-recovery': 'guilty', 'hope-rebuilding': 'starting-again',
+  'stress-overwhelm': 'sensory-overload', 'burnout-recovery': 'overwhelmed', 'perfectionism': 'all-or-nothing', 'work-purpose': 'fear-of-failure',
   'study-learning': 'self-doubt', 'money-anxiety': 'control-everything', 'motivation-stuck': 'feeling-stuck', 'digital-life': 'restless',
-  'relationships-love': 'disappointing-people', 'family-childhood': 'asking-for-help', 'friendships': 'saying-no', 'loneliness-connection': 'lonely',
-  'boundaries': 'saying-no', 'parenting-caregiving': 'guilty', 'vulnerability-trust': 'asking-for-help',
-  'self-worth': 'not-enough', 'body-image': 'too-hard-on-yourself', 'identity-belonging': 'self-doubt', 'discrimination': 'ashamed',
-  'meaning-existential': 'life-figured-out', 'happiness-fulfilment': 'life-figured-out', 'life-transitions': 'dreading',
-  'destructive-patterns': 'all-or-nothing', 'habits-compulsions': 'restless',
-  'sleep-rest': 'tearful', 'health-illness': 'racing-heart', 'attention-neurodivergence': 'sensory-overload',
-  'professional-help': 'asking-for-help',
+  'relationships-love': 'disappointing-people', 'family-childhood': 'homesick', 'friendships': 'after-argument', 'loneliness-connection': 'lonely',
+  'boundaries': 'saying-no', 'parenting-caregiving': 'ashamed', 'vulnerability-trust': 'asking-for-help', 'self-worth': 'not-enough',
+  'body-image': 'too-hard-on-yourself', 'identity-belonging': 'exam-nerves', 'discrimination': 'worst-best-likely', 'meaning-existential': 'life-figured-out',
+  'happiness-fulfilment': 'rest-guilt', 'life-transitions': 'dreading', 'destructive-patterns': 'jealous', 'habits-compulsions': 'ground',
+  'sleep-rest': 'cant-sleep', 'health-illness': 'panicky', 'attention-neurodivergence': 'faraway', 'professional-help': 'spiralling',
 };
 
 export const areaPhoto = (id: string): string | undefined => MOMENT_IMAGES[PHOTO[id] ?? 'starting-again'];

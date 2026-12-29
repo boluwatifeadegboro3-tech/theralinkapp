@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
 import { useReading } from '@/hooks/useReading';
 import { ReadingNotice } from '@/components/library/ReadingNotice';
-import { ArrowRight, Bookmark, BookmarkCheck, ChevronDown, Clock, MessageCircle } from 'lucide-react';
+import { ArrowRight, Bookmark, BookmarkCheck, ChevronDown, ChevronRight, Clock, MessageCircle, Search } from 'lucide-react';
 import type { LibraryGuideCategory } from '@/config/libraryGuides';
 import { READ_NEXT_STEPS } from '@/config/readNextSteps';
 import { HUMAN_HELP_FIRST } from '@/config/humanHelpFirst';
@@ -30,6 +30,9 @@ import { DAILY_PLANS } from '@/config/dailyPlans';
 import { DailyPlanOffer } from '@/components/library/DailyPlanOffer';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
 import { pickLibraryReads } from '@/lib/libraryPicks';
+import { libraryAreasForFocus } from '@/config/libraryFocus';
+import { useFocusAreas } from '@/hooks/useFocusAreas';
+import { TopicTiles } from '@/components/toolkit/TopicTiles';
 import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { toLessonBlocks } from '@/lib/lessonText';
@@ -231,7 +234,7 @@ function closelyRelatedReads(g: GuideListing, all: GuideListing[]): GuideListing
 type LibArea = (typeof WELLBEING_AREAS)[number];
 /** Every Library topic, in the order of its themes. */
 const LIB_AREAS: LibArea[] = LIBRARY_THEMES.flatMap((th) => th.areas).map((id) => WELLBEING_AREAS.find((a) => a.id === id)).filter((a): a is LibArea => !!a);
-/** The nine topics shown first on the Library home. */
+/** Everyday topics, in the order they are offered to someone with no focus areas yet. */
 const HOME_AREAS = ['anxiety-fear', 'low-mood', 'sleep-rest', 'stress-overwhelm', 'grief-loss', 'relationships-love', 'thought-patterns', 'self-worth', 'trauma-recovery'];
 
 /** Round photo tiles, three to a row. Each opens that topic's own page. */
@@ -396,6 +399,8 @@ export default function Library() {
     : params.get('courses') === 'all' || params.get('section') === 'programmes' ? 'courses'
     : 'home';
   const [readSearch, setReadSearch] = useState('');
+  const { ids: focusIds, loading: focusLoading } = useFocusAreas();
+  const focusAreas = useMemo(() => libraryAreasForFocus(focusIds), [focusIds]);
   const [lessonCounts, setLessonCounts] = useState<Record<string, number>>({});
   const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
 
@@ -527,10 +532,16 @@ export default function Library() {
     : [];
   const spokenInEnglish = spokenParts.length === 0 || !isReady(spokenParts);
 
+  // Two at most, so the Library opens on a choice, not a wall. Calm first reads fill any gap.
+  const firstReads = [...new Map([
+    ...picks.map((p) => p.guide),
+    ...START_HERE_GUIDES.map((id) => LIBRARY_LIST.find((g) => g.id === id)).filter((g): g is GuideListing => !!g),
+  ].map((g) => [g.id, g])).values()].slice(0, 2);
+
   return (
     <div className="min-h-screen flex flex-col bg-background pb-[var(--bottom-nav-height)] md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      {!guide && <header className="bg-background">
+      {!guide && view !== 'home' && <header className="bg-background">
         <PageContainer as="div" size={guide ? 'article' : 'narrow'} insetFromShell className="h-14 flex items-center gap-3">
           {guide ? (
             <SmartBackButton label={say('Back')} ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 px-2 text-muted-foreground" />
@@ -705,42 +716,20 @@ export default function Library() {
       </PageContainer>
       </>
       ) : (
-      <PageContainer as="main" size="narrow" insetFromShell className="flex-1 pt-2 pb-10 space-y-9 md:space-y-10">
-        {view === 'home' && <PhotoHeader
-          image={LIBRARY_HERO}
-          title={t('libraryPage.heading')}
-          subtitle={t('libraryPage.subtitlePlain', 'Short reads and courses.')}
-        />}
-        {view === 'home' && !readSearch.trim() && (() => {
-          const list = [
-            ...picks,
-            ...START_HERE_GUIDES.map((id) => LIBRARY_LIST.find((g) => g.id === id))
-              .filter((g): g is GuideListing => !!g && !picks.some((p) => p.guide.id === g.id))
-              .map((guide) => ({ guide, reason: '', momentPath: undefined as string | undefined })),
-          ].slice(0, 4);
-          const photos = circlePhotos(list.map((x) => x.guide.id));
-          return (
-            <section aria-labelledby="start-here-heading">
-              <h2 id="start-here-heading" className="font-display text-[22px] text-foreground">{picks.length ? t('libraryPage.pickedTitle', 'Picked for you') : t('libraryPage.startHere', 'Start here')}</h2>
-              <ul aria-label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')} className="mt-3 overflow-hidden rounded-[22px] border border-card-border bg-card">
-                {list.map(({ guide: g, reason, momentPath }, i) => (
-                  <li key={g.id} className="border-t border-border/50 first:border-t-0">
-                    <Link to={`/library/${g.id}`} className="flex items-center gap-3.5 px-4 py-3.5 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
-                      <img src={(momentPath && momentImageForPath(momentPath)) || GUIDE_PHOTOS[g.id] || photos[i]} alt="" aria-hidden="true" loading="lazy" className="h-12 w-12 shrink-0 rounded-full object-cover" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[15px] font-semibold leading-snug text-foreground">{read(g.title)}</span>
-                        <span className="mt-0.5 block truncate text-[12.5px] text-muted-foreground">{reason || t('libraryPage.minShort', { count: g.minutes, defaultValue: '{{count}} min' })}</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })()}
+      <PageContainer as="main" size="narrow" insetFromShell className={cn('flex-1 pb-10', view === 'home' ? 'space-y-8 pt-6' : 'space-y-9 pt-2 md:space-y-10')}>
         {view === 'home' && (<>
-        <Input type="search" aria-label={say('Search Library reads')} placeholder={say('Search topics and reads')} value={readSearch} onChange={event => setReadSearch(event.target.value)} />
+        <div className="space-y-[18px]">
+          <PhotoHeader
+            image={LIBRARY_HERO}
+            title={t('libraryPage.heading')}
+            subtitle={say("Short reads for what you're going through.")}
+            back={{ label: t('libraryPage.backAriaLabel') }}
+          />
+          <div className="relative">
+            <Search className="pointer-events-none absolute start-[18px] top-1/2 h-5 w-5 -translate-y-1/2 text-forest" strokeWidth={1.8} aria-hidden="true" />
+            <Input type="search" aria-label={say('Search Library reads')} placeholder={say('Search topics and reads')} value={readSearch} onChange={event => setReadSearch(event.target.value)} className="h-[52px] rounded-full pe-5 ps-12 placeholder:not-italic md:text-base" />
+          </div>
+        </div>
         {readSearch.trim() ? (
           <section className="space-y-3">
             <h2 className="font-display text-xl" aria-live="polite">{!allText && !allTextFailed && searchResults.length === 0 ? t('libraryPage.searching', 'Searching…') : say('{{number}} matching reads', { number: searchResults.length })}</h2>
@@ -748,13 +737,30 @@ export default function Library() {
             {!english && <Link to={`/search?q=${encodeURIComponent(readSearch.trim())}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline">{say('Search by meaning, in your own language')}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
           </section>
         ) : (<>
+        <section aria-labelledby="start-here-heading">
+          <h2 id="start-here-heading" className="px-1 font-display text-[21px] leading-tight text-foreground">{picks.length ? t('libraryPage.pickedTitle', 'Picked for you') : t('libraryPage.startHere', 'Start here')}</h2>
+          <ul aria-label={picks.length ? t('libraryPage.pickedReads', 'Reads picked for you') : t('libraryPage.startHereReads', 'Start here reads')} className="mt-1 divide-y divide-border px-1">
+            {firstReads.map((g) => (
+              <li key={g.id}>
+                <Link to={`/library/${g.id}`} className="flex min-h-[62px] items-center justify-between gap-3 py-3 text-[17px] font-medium leading-snug text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <span className="min-w-0">{read(g.title)}</span>
+                  <ChevronRight className="h-[18px] w-[18px] shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section aria-labelledby="library-topics">
-          <h2 id="library-topics" className="font-display text-[22px] text-foreground">{say('What are you going through?')}</h2>
-          <p className="mt-1 text-[14px] text-muted-foreground">{say('Pick a topic.')}</p>
-          <TopicCircles areas={HOME_AREAS.map((id) => LIB_AREAS.find((a) => a.id === id)).filter((a): a is LibArea => !!a)} label={say('What are you going through?')} />
-          <Link to="/library?topics=all" className="mt-5 block w-full rounded-full border border-card-border bg-card py-3.5 text-center text-[15px] font-semibold text-forest transition-colors hover:bg-muted/40">
-            {say('See all {{number}} topics', { number: LIB_AREAS.length })}
-          </Link>
+          <div className="mb-2 flex min-h-11 items-center justify-between gap-3 px-1">
+            <h2 id="library-topics" className="font-display text-[21px] leading-tight text-foreground">{focusAreas.length || focusLoading ? say('For your focus') : say('What are you going through?')}</h2>
+            <Link to="/library?topics=all" className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-1 text-[15px] font-semibold text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{say('All topics')}</Link>
+          </div>
+          {focusLoading ? <div className="h-[132px] animate-pulse rounded-[20px] bg-muted" aria-hidden="true" /> : (
+            <TopicTiles
+              labelledBy="library-topics"
+              items={(focusAreas.length ? focusAreas : HOME_AREAS.slice(0, 4)).map((id) => ({ id, label: say(AREA_SHORT[id]), image: areaPhoto(id) ?? '', to: `/library?area=${id}` }))}
+            />
+          )}
         </section>
         </>)}
         </>)}

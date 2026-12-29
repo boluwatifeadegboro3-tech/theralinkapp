@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Het onderzoek hieronder gaat over deze methoden en vragenlijsten. Theralink zelf is nog niet getest in een klinische studie.",
   "What are you going through?": "Waar loop je tegenaan?",
   "Pick a topic.": "Kies een onderwerp.",
-  "See all {{number}} topics": "Alle {{number}} onderwerpen bekijken",
   "Understand it": "Begrijpen",
   "Short reads. A few minutes each.": "Korte teksten. Een paar minuten per stuk.",
   "Work on it": "Ermee aan de slag",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Zware dag: {{day}}",
   "One small step for now": "Eén kleine stap voor nu",
   "Or try": "Of probeer",
-  "Show me something else": "Laat me iets anders zien"
+  "Show me something else": "Laat me iets anders zien",
+  "Short reads for what you're going through.": "Korte teksten over waar je tegenaan loopt."
 }

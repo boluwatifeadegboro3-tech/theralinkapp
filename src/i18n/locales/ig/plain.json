@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "Nchọcha dị n'okpuru bụ maka ụzọ na ajụjụ ndị a. A nwalebeghị Theralink n'onwe ya n'ọmụmụ ihe ahụike.",
   "What are you going through?": "Gịnị ka ị na-agabiga?",
   "Pick a topic.": "Họrọ isiokwu.",
-  "See all {{number}} topics": "Isiokwu niile ({{number}})",
   "Understand it": "Ghọta ya",
   "Short reads. A few minutes each.": "Ọgụgụ dị mkpụmkpụ. Nkeji ole na ole nke ọ bụla.",
   "Work on it": "Rụọ ọrụ na ya",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "Ụbọchị siri ike na {{day}}",
   "One small step for now": "Otu obere nzọụkwụ maka ugbu a",
   "Or try": "Ma ọ bụ nwalee",
-  "Show me something else": "Gosi m ihe ọzọ"
+  "Show me something else": "Gosi m ihe ọzọ",
+  "Short reads for what you're going through.": "Ọgụgụ dị mkpụmkpụ maka ihe ị na-agabiga."
 }

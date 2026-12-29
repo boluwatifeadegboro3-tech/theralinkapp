@@ -5772,7 +5772,6 @@
   "The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.": "以下研究針對的是這些方法和問卷。Theralink 本身尚未經過臨床研究檢驗。",
   "What are you going through?": "你正在經歷什麼？",
   "Pick a topic.": "選擇一個主題。",
-  "See all {{number}} topics": "查看全部主題（{{number}}）",
   "Understand it": "了解它",
   "Short reads. A few minutes each.": "短文。每篇幾分鐘。",
   "Work on it": "著手改善",
@@ -6339,5 +6338,6 @@
   "Hard day on {{day}}": "難熬的一天：{{day}}",
   "One small step for now": "現在的一小步",
   "Or try": "或者試試",
-  "Show me something else": "換一個看看"
+  "Show me something else": "換一個看看",
+  "Short reads for what you're going through.": "為你正在經歷的事準備的短文。"
 }
