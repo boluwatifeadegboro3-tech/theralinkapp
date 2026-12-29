@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current request (Dec 29): Admin-reported Home and sign-in errors
+- [x] Confirm Home's hook-order report came during a preview update; fresh signed-in Home and Menu pass without it
+- [x] Lower the published JavaScript syntax target for the reported Chrome 90 Android browser; all 613 release files pass the ES2021 parser check
+- [x] 27 regression checks pass; release sign-in opens its email form in Chromium; historical error reports unchanged
+- [ ] Confirm on the original Chrome 90 Android WebView after publishing (that device is not available here; the original report has no failed script or stack)
+
 ## Current request (Dec 29): remove Thera Plus and instant pause status
 - [x] Remove Thera Plus from Settings and refuse new paid upgrades; preserve payment records
 - [x] Mark links and cards to paused parts with a faded padlock
