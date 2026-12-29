@@ -42,7 +42,7 @@ function MomentTile({ item, onOpen }: { item: MomentItem; onOpen: () => void }) 
   );
 }
 
-/** Every Moment in one place: make your own first, then every Moment grouped by how you feel. */
+/** Every Moment in one place: grouped by how you feel, then a way to make your own. */
 export default function MomentsAll() {
   const { t } = useTranslation('dashboard');
   const say = useSay();
@@ -67,12 +67,9 @@ export default function MomentsAll() {
             back={{ label: t('momentsAll.back', 'Home') }}
           />
 
-
-          <MakeOwnMoment variant="panel" className="mt-6" />
-
           <Link
             to="/moments/capture"
-            className="group mt-3 flex min-h-16 items-center gap-3 rounded-2xl border border-card-border bg-card p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group mt-6 flex min-h-16 items-center gap-3 rounded-2xl border border-card-border bg-card p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-pale text-forest"><Plus className="h-4 w-4" aria-hidden="true" /></span>
             <span className="min-w-0 flex-1">
@@ -113,9 +110,11 @@ export default function MomentsAll() {
           ))}
           </div>
 
+          <MakeOwnMoment variant="button" className="mt-6" />
+
           <Link
             to="/get-help"
-            className="mt-8 flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-destructive/30 bg-card px-4 text-[15px] font-semibold text-destructive hover:bg-destructive/5"
+            className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-destructive/30 bg-card px-4 text-[15px] font-semibold text-destructive hover:bg-destructive/5"
           >
             <LifeBuoy className="h-4 w-4" aria-hidden="true" />
             {t('momentsAll.urgent', 'Need urgent help?')}

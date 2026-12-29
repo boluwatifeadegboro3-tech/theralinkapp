@@ -32,6 +32,13 @@ describe('Make your own Moment', () => {
     expect(screen.getByText('Your first call')).toBeInTheDocument();
   });
 
+  it('shows a Moment that already fits while they write', async () => {
+    const { container } = render(<CustomMoment />);
+    fireEvent.change(screen.getByLabelText(/what's going on/i), { target: { value: 'my girlfriend dumped me' } });
+    expect(screen.getByRole('link', { name: /after a breakup/i })).toHaveAttribute('href', '/moments/heartbreak?from=moment_finder');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it('uses steps for their situation when the function cannot help', async () => {
     invoke.mockRejectedValue(new Error('offline'));
     render(<CustomMoment />);

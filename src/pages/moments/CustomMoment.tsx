@@ -6,7 +6,7 @@ import { CheckCircle2, Compass, LifeBuoy, ListChecks, MessageCircle, PenLine, Ph
 import { BrandLoader } from '@/components/BrandLoader';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { GuidedStepsMoment, type GuidedStep } from '@/components/moments/GuidedStepsMoment';
-import { CUSTOM_MOMENT_MAX, CUSTOM_MOMENT_ROUTE } from '@/components/moments/MakeOwnMoment';
+import { CUSTOM_MOMENT_MAX, CUSTOM_MOMENT_ROUTE, MomentMatches } from '@/components/moments/MakeOwnMoment';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -143,6 +143,7 @@ export default function CustomMoment() {
             placeholder={t('makeOwn.placeholder', 'e.g. My landlord wants me out by Friday')}
             className="mt-4 w-full resize-none rounded-2xl border border-card-border bg-card p-4 text-[15px] leading-relaxed text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
+          <MomentMatches about={about} />
           <button
             type="submit"
             disabled={!about.trim()}

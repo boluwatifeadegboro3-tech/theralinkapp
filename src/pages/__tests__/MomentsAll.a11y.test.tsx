@@ -14,7 +14,10 @@ vi.mock('@/lib/milestones', () => ({ fireMilestone: vi.fn() }));
 describe('Moments page', () => {
   it('has no axe violations and keeps groups folded except the first, opening with a tap', async () => {
     const { container } = render(<MomentsAll />);
-    expect(screen.getByRole('heading', { name: /make your own moment/i })).toBeInTheDocument();
+    const own = screen.getByRole('link', { name: /make your own moment/i });
+    expect(own).toHaveAttribute('href', '/moments/custom');
+    // The list comes first: nobody scrolls past a form to reach help.
+    expect(screen.getByRole('button', { name: "I can't sleep" }).compareDocumentPosition(own) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByRole('link', { name: /capture a moment/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /my heart is racing/i })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /i feel ashamed/i })).not.toBeInTheDocument();
