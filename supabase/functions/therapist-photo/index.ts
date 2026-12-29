@@ -30,13 +30,12 @@ Deno.serve(async (req) => {
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const now = new Date().toISOString();
 
-  let therapistId: string | null = null;
   const { data: invitation } = await admin
     .from("client_invitations")
     .select("therapist_user_id")
     .eq("token", token).eq("status", "pending").gt("expires_at", now)
     .maybeSingle();
-  therapistId = invitation?.therapist_user_id ?? null;
+  let therapistId: string | null = invitation?.therapist_user_id ?? null;
   if (!therapistId) {
     const { data: code } = await admin
       .from("therapist_invite_tokens")

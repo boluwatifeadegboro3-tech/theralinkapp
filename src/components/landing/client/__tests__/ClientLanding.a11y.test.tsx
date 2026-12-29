@@ -25,7 +25,7 @@ describe('ClientLanding', () => {
     expect(screen.getByRole('heading', { name: "You've held it in long enough." })).toBeInTheDocument();
     expect(screen.getByText("I'm fine.")).toBeInTheDocument();
     expect(screen.getByRole('link', { name: "Tell us what's going on" })).toHaveAttribute('href', '/onboarding');
-    expect(screen.getByRole('link', { name: 'Heartbreak' })).toHaveAttribute('href', '/onboarding?for=heartbreak');
+    expect(screen.getByRole('link', { name: 'Heartbreak' })).toHaveAttribute('href', '/moments/heartbreak');
     expect(experienceFromLink('heartbreak')?.items).toEqual(['breakup_or_divorce']);
     const inside = document.getElementById('how-it-works')!;
     expect([...inside.querySelectorAll('li h3')].map((h) => h.textContent)).toEqual(["When it's too much", 'For today', 'With your therapist']);
