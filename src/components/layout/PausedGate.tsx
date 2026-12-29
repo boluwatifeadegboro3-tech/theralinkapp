@@ -13,7 +13,7 @@ export function PausedNotice({ name }: { name: string }) {
   const { user } = useAuth();
   return (
     <main className="flex min-h-[80dvh] items-center justify-center bg-background px-6 py-16">
-      <div className="w-full max-w-md rounded-3xl border border-card-border bg-card px-6 py-10 text-center">
+      <div className="w-full max-w-[28rem] rounded-3xl border border-card-border bg-card px-6 py-10 text-center">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
           <Lock className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
         </span>
