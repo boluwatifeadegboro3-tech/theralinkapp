@@ -3,13 +3,13 @@ import { useRef, useState } from 'react';
 import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { CARD_BORDER, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, SAGE_PALE, WHITE } from '../constants';
 import { transcribeAudio } from '../logic';
 
 // --- Header --------------------------------------------------------------
-export function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void; crisisSignal?: number }) {
+export function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void }) {
   const { t } = useTranslation('dashboard');
   const dots = path && path.length ? path : [0, 1, 2, 3, 4];
   return (
@@ -60,9 +60,6 @@ export function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepId
         </Button>
         </div>
       )}
-      <div className="w-full flex justify-center pt-2">
-        <CrisisSupportLink openSignal={crisisSignal} />
-      </div>
     </header>
   );
 }
@@ -189,13 +186,12 @@ export function TextWithVoice({
               onSubmit();
             }
           }}
-          className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-[box-shadow,height] duration-150 resize-none overflow-hidden"
+          className="w-full px-4 py-3.5 pe-16 rounded-2xl border border-foreground/15 focus:border-forest focus:outline-none focus:ring-2 focus:ring-ring/30 transition-[box-shadow,height] duration-150 resize-none overflow-hidden"
           style={{
             background: WHITE,
-            borderColor: `${SAGE}55`,
             color: INK,
             fontFamily: "var(--font-sans)",
-            fontSize: 14,
+            fontSize: 17,
             lineHeight: 1.5,
           }}
         />
@@ -204,7 +200,7 @@ export function TextWithVoice({
           onClick={toggleRecording}
           disabled={busy}
           aria-label={recording ? t('checkInFlow.voice.stopRecording') : t('checkInFlow.voice.startRecording')}
-          className="absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-colors"
+          className="absolute bottom-3 end-3 w-11 h-11 rounded-full flex items-center justify-center transition-colors"
           style={{ background: recording ? SAGE : SAGE_PALE, color: recording ? WHITE : FOREST_DEEP }}
         >
           {recording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -254,13 +250,13 @@ export function TextWithVoice({
 }
 
 // --- Continue button -----------------------------------------------------
-export function ContinueButton({ onClick, disabled, label, loading }: { onClick: () => void; disabled?: boolean; label?: string; loading?: boolean }) {
+export function ContinueButton({ onClick, disabled, label, loading, className }: { onClick: () => void; disabled?: boolean; label?: string; loading?: boolean; className?: string }) {
   const { t } = useTranslation('dashboard');
   return (
     <button
       onClick={onClick}
       disabled={disabled || loading}
-      className="mt-8 mx-auto flex h-14 w-full max-w-md items-center justify-center gap-2 px-6 rounded-full transition-all disabled:opacity-40"
+      className={cn('mt-8 mx-auto flex h-14 w-full max-w-md items-center justify-center gap-2 px-6 rounded-full transition-all disabled:opacity-40', className)}
       style={{
         background: FOREST_DEEP,
         color: 'hsl(var(--cream))',

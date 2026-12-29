@@ -33,6 +33,7 @@ import {
 import {
   analyzeCheckInText, distressSignal, getTimeBand, localTimezone, openingQuestionFor, unique,
 } from './check-in-flow/logic';
+import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { Header } from './check-in-flow/components/shared';
 import { RatingSteps, ScaleButtons, type RatingItem } from '@/components/checkin/RatingSteps';
 import { Conversation, type Turn } from './check-in-flow/components/Conversation';
@@ -858,7 +859,7 @@ export default function CheckInFlow() {
   // --- Render --------------------------------------------------------------
   return (
     <div className="min-h-screen flex flex-col" style={{ background: CREAM, color: INK }}>
-      <Header stepIdx={stepIdx} path={[0, 1]} onExit={exit} onBack={back} crisisSignal={crisisSignal} />
+      <Header stepIdx={stepIdx} path={[0, 1]} onExit={exit} onBack={back} />
 
       {/* Top-anchored, not vertically centred: centring re-positioned the
           whole screen every time the question text, suggestions or the
@@ -1129,6 +1130,12 @@ export default function CheckInFlow() {
           </AnimatePresence>
         </div>
       </main>
+
+      {/* One link for the whole check-in, so help opened by the safety check stays open when the
+          screen moves on. It sits at the foot, and at the top of the longer last screen. */}
+      <div className={`flex justify-center px-5 text-center ${phase === 'result' ? 'order-first pt-4' : 'pb-[calc(env(safe-area-inset-bottom)+2rem)]'}`}>
+        <CrisisSupportLink footer openSignal={crisisSignal} />
+      </div>
     </div>
   );
 }

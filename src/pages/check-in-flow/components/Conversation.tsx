@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CARD_BORDER, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE_PALE, WHITE } from '../constants';
+import { CARD_BORDER, FOREST, INK, INK_SOFT, WHITE } from '../constants';
 import { ContinueButton, TextWithVoice } from './shared';
 
 export interface Turn {
@@ -28,7 +28,14 @@ export function Conversation({
 }) {
   const { t } = useTranslation('dashboard');
   const endRef = useRef<HTMLDivElement | null>(null);
+  const boxRef = useRef<HTMLDivElement | null>(null);
   const isFirstRunRef = useRef(true);
+
+  /** With nothing written yet, take them to the box instead of doing nothing. */
+  const send = () => {
+    if (value.trim()) onSend();
+    else boxRef.current?.querySelector('textarea')?.focus();
+  };
 
   useEffect(() => {
     // Skip the very first run (screen just mounted) — smooth-scrolling the
@@ -51,11 +58,11 @@ export function Conversation({
         <div className="space-y-4">
           {turns.map((turn, i) => (
             <div key={`${i}-${turn.question}`} className="space-y-1">
-              <p className="text-[12.5px]" style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}>
+              <p className="text-[14px]" style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}>
                 {turn.question}
               </p>
               <div
-                className="rounded-2xl px-4 py-3 text-[14px]"
+                className="rounded-2xl px-4 py-3 text-[16px]"
                 style={{ background: WHITE, color: INK, border: `1px solid ${CARD_BORDER}`, fontFamily: "var(--font-sans)" }}
               >
                 {turn.answer}
@@ -65,10 +72,10 @@ export function Conversation({
         </div>
       )}
 
-      <div className="text-center pt-2">
+      <div className="pt-2">
+        {/* A long question steps down a size so it never pushes the box off a phone screen. */}
         <h1
-          className="italic px-2 min-h-[60px] flex items-center justify-center"
-          style={{ fontFamily: "var(--font-display)", color: FOREST_DEEP, fontSize: 22, lineHeight: 1.35 }}
+          className={`font-display leading-[1.2] tracking-tight text-foreground ${question.length > 90 ? 'text-[25px]' : 'text-[30px]'}`}
           aria-live="polite"
         >
           {/* Every turn of every check-in swaps this text - without a
@@ -90,14 +97,13 @@ export function Conversation({
       </div>
 
       {!thinking && suggestions.length > 0 && (
-        <div className="flex flex-wrap justify-center gap-2">
+        <div className="flex flex-wrap gap-2.5">
           {suggestions.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => onSend(s)}
-              className="rounded-full px-4 py-2 text-[13px] tap-press"
-              style={{ background: SAGE_PALE, color: FOREST_DEEP, fontFamily: "var(--font-sans)" }}
+              className="min-h-12 rounded-full border border-foreground/15 bg-card px-[18px] py-2.5 text-start text-[16px] font-medium leading-snug text-foreground tap-press hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {s}
             </button>
@@ -105,17 +111,19 @@ export function Conversation({
         </div>
       )}
 
+      <div ref={boxRef}>
       <TextWithVoice
         value={value}
         onChange={onChange}
         onVoiceFilled={onVoiceFilled}
         placeholder={t('checkInFlow.conversation.placeholder', 'Say as much or as little as you like…')}
-        rows={4}
-        onSubmit={() => onSend()}
+        rows={6}
+        onSubmit={send}
       />
+      </div>
 
       <div className="flex justify-center">
-        <ContinueButton onClick={() => onSend()} />
+        <ContinueButton onClick={send} className="mt-0" />
       </div>
 
       {turns.length >= 2 && (
@@ -123,7 +131,7 @@ export function Conversation({
           <button
             type="button"
             onClick={onFinish}
-            className="text-[13px] underline-offset-4 hover:underline"
+            className="min-h-11 text-[15px] underline-offset-4 hover:underline"
             style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}
           >
             {t('checkInFlow.conversation.finish', "That's everything for now")}
