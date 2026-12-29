@@ -6347,5 +6347,6 @@
   "If you are in danger": "Tehlikedeysen",
   "More help, or change country": "Daha fazla yardım veya ülke değiştir",
   "Call": "Ara",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Hesabını oluşturmayı tamamlamak için şu adrese gönderdiğimiz bağlantıyı aç: <strong>{{email}}</strong>"
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Hesabını oluşturmayı tamamlamak için şu adrese gönderdiğimiz bağlantıyı aç: <strong>{{email}}</strong>",
+  "Today's steps could not be made.": "Bugünün adımları hazırlanamadı."
 }

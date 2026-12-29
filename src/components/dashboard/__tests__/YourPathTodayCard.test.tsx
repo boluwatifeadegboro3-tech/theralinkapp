@@ -4,6 +4,7 @@ import { fireEvent, render, screen, waitFor } from '@/test/test-utils';
 
 const h = vi.hoisted(() => ({
   recs: [] as Record<string, unknown>[],
+  plan: { generating: false, failed: false }, reload: vi.fn(),
   toRate: null as { id: string; action_title: string } | null,
   areas: { ids: ['burnt_out'] as string[], customEntries: [] as string[], context: { burnt_out: 'Covering two jobs since March.' } as Record<string, string> | null },
   update: vi.fn(), invoke: vi.fn(async () => ({})),
@@ -23,7 +24,7 @@ vi.mock('@/integrations/supabase/client', () => ({
     }),
   },
 }));
-vi.mock('@/hooks/useFocusActionPlan', () => ({ useFocusActionPlan: () => ({ data: h.recs, loading: false, generating: false, complete: h.complete, regeneratePlan: h.regenerate }) }));
+vi.mock('@/hooks/useFocusActionPlan', () => ({ useFocusActionPlan: () => ({ data: h.recs, loading: false, ...h.plan, reload: h.reload, complete: h.complete, regeneratePlan: h.regenerate }) }));
 vi.mock('@/hooks/useHasCheckedIn', () => ({ useHasCheckedIn: () => h.checkedIn }));
 vi.mock('@/hooks/useHelpedStepTitles', () => ({ useHelpedStepTitles: () => new Set() }));
 vi.mock('@/hooks/useActionCompletion', () => ({ useActionCompletion: () => ({ logCompletion: h.log }) }));
@@ -36,7 +37,7 @@ const rec = (id: string, title: string, over = {}) => ({ id, title, body: 'Why t
 describe('Today\'s focus on Home', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    h.toRate = null; h.checkedIn = true;
+    h.toRate = null; h.checkedIn = true; h.plan = { generating: false, failed: false };
     h.areas = { ids: ['burnt_out'], customEntries: [], context: { burnt_out: 'Covering two jobs since March.' } };
     h.recs = [rec('a', 'Message one person'), rec('b', 'Ten minutes outside'), rec('c', 'Write it down')];
   });
@@ -47,6 +48,21 @@ describe('Today\'s focus on Home', () => {
     fireEvent.click(screen.getByRole('button', { name: /See all/ }));
     expect(h.navigate).toHaveBeenCalledWith('/focus/steps');
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('says the steps are being made instead of leaving a gap', () => {
+    h.recs = []; h.plan = { generating: true, failed: false };
+    render(<YourPathTodayCard />);
+    expect(screen.getByRole('heading', { level: 4 })).toHaveTextContent('Your steps for today are being made.');
+  });
+
+  it('says when the steps could not be made and offers another try', async () => {
+    h.recs = []; h.plan = { generating: false, failed: true };
+    const { container } = render(<YourPathTodayCard />);
+    expect(screen.getByRole('heading', { level: 4 })).toHaveTextContent("Today's steps could not be made.");
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(h.reload).toHaveBeenCalledTimes(1);
   });
 
   it('asks whether a finished step helped and saves the answer on that step', async () => {

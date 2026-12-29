@@ -6347,5 +6347,6 @@
   "If you are in danger": "Nếu bạn đang gặp nguy hiểm",
   "More help, or change country": "Thêm trợ giúp, hoặc đổi quốc gia",
   "Call": "Gọi",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Mở liên kết chúng tôi đã gửi đến <strong>{{email}}</strong> để hoàn tất việc tạo tài khoản."
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Mở liên kết chúng tôi đã gửi đến <strong>{{email}}</strong> để hoàn tất việc tạo tài khoản.",
+  "Today's steps could not be made.": "Không thể tạo các bước cho hôm nay."
 }

@@ -6347,5 +6347,6 @@
   "If you are in danger": "หากคุณตกอยู่ในอันตราย",
   "More help, or change country": "ความช่วยเหลือเพิ่มเติม หรือเปลี่ยนประเทศ",
   "Call": "โทร",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "เปิดลิงก์ที่เราส่งไปที่ <strong>{{email}}</strong> เพื่อสร้างบัญชีให้เสร็จ"
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "เปิดลิงก์ที่เราส่งไปที่ <strong>{{email}}</strong> เพื่อสร้างบัญชีให้เสร็จ",
+  "Today's steps could not be made.": "ไม่สามารถสร้างขั้นตอนของวันนี้ได้"
 }

@@ -54,6 +54,8 @@ interface State {
   data: FocusRecommendation[];
   loading: boolean;
   generating: boolean;
+  /** Today's steps could not be made or read; only worth saying when there are none to show. */
+  failed?: boolean;
 }
 
 /* Module-level cache so returning to the dashboard renders instantly from
@@ -94,6 +96,15 @@ const planCache = new PersistedPlanCache();
  * so the card never flickers or briefly empties. */
 const planFetchedAt = new Map<string, number>();
 const PLAN_FRESH_MS = 60_000;
+/** Asks for today's steps. The call answers with an error instead of throwing, so an empty answer counts as a failure too. */
+async function makePlan(body: Record<string, unknown>): Promise<FocusRecommendation[]> {
+  const { data, error } = await invokeFn("generate-focus-plan", body);
+  if (error) throw error;
+  const rows = (data as { recommendations?: FocusRecommendation[] } | null)?.recommendations;
+  if (!rows?.length) throw new Error("No steps came back");
+  return sortRecs(rows);
+}
+
 function planCacheKey(userId: string, date: string) {
   return `${userId}:${date}`;
 }
@@ -124,7 +135,7 @@ export function useFocusActionPlan() {
   const today0 = todayISO();
   const cached = user?.id ? planCache.get(planCacheKey(user.id, today0)) : undefined;
   const [state, setState] = useState<State>(
-    cached ? { data: cached, loading: false, generating: false } : { data: [], loading: true, generating: false },
+    cached?.length ? { data: cached, loading: false, generating: false } : { data: [], loading: true, generating: false },
   );
 
   // eslint-disable-next-line react-hooks/preserve-manual-memoization -- reviewed: deps array already captures every component-scope value this closure uses (user?.id, i18n.language); everything else is a module-level import
@@ -151,12 +162,12 @@ export function useFocusActionPlan() {
     const matchesLanguage = (rows: FocusRecommendation[]) =>
       rows.every((r) => base(r.language) === base(i18n.language));
     // Cache hit — render instantly, refresh quietly in the background.
-    if (hit && !dirty && matchesLanguage(hit)) {
+    if (hit?.length && !dirty && matchesLanguage(hit)) {
       setState({ data: hit, loading: false, generating: false });
       const fetchedAt = planFetchedAt.get(planCacheKey(user.id, today)) ?? 0;
       if (Date.now() - fetchedAt < PLAN_FRESH_MS) return;
     } else {
-      setState((s) => ({ ...s, loading: true }));
+      setState((s) => ({ ...s, loading: true, failed: false }));
     }
 
     const { data } = await supabase
@@ -203,15 +214,14 @@ export function useFocusActionPlan() {
       // function's own cache check (keyed only on `force`/custom text/a
       // newer check-in) has no idea the client-side flag exists, so without
       // forcing it here it happily serves back the pre-edit cached plan.
-      const { data: fnData } = await invokeFn("generate-focus-plan", { force: dirty, local_hour: new Date().getHours(), language: i18n.language });
-      const fresh = sortRecs(((fnData as any)?.recommendations ?? []) as FocusRecommendation[]);
+      const fresh = await makePlan({ force: dirty, local_hour: new Date().getHours(), language: i18n.language });
       planCache.set(planCacheKey(user.id, today), fresh);
       planFetchedAt.set(planCacheKey(user.id, today), Date.now());
       setState({ data: fresh, loading: false, generating: false });
       clearFocusPlanDirty();
     } catch (e) {
       console.warn("[useFocusActionPlan] generate failed", e);
-      setState((s) => ({ ...s, data: s.data.length ? s.data : sortRecs(rows), loading: false, generating: false }));
+      setState((s) => ({ ...s, data: s.data.length ? s.data : sortRecs(rows), loading: false, generating: false, failed: true }));
     }
   }, [user?.id, i18n.language]);
 
@@ -228,7 +238,7 @@ export function useFocusActionPlan() {
       const today = todayISO();
       const { data } = await supabase.from("focus_recommendations" as any).select("*").eq("user_id", user.id).eq("focus_date", today);
       const rows = ((data as any) ?? []) as FocusRecommendation[];
-      if (!rows.length) { setState((s) => ({ ...s, loading: false, generating: false })); return; }
+      if (!rows.length) { setState((s) => ({ ...s, loading: false, generating: false, failed: true })); return; }
       const sorted = sortRecs(rows);
       planCache.set(planCacheKey(user.id, today), sorted);
       planFetchedAt.set(planCacheKey(user.id, today), Date.now());
@@ -287,7 +297,7 @@ export function useFocusActionPlan() {
       try { window.dispatchEvent(new CustomEvent("theralink:focus-areas-changed")); } catch { /* ignore */ }
       setState((s) => ({ ...s, generating: true }));
       try {
-        const { data: fnData } = await invokeFn("generate-focus-plan", {
+        const fresh = await makePlan({
             force: true,
             local_hour: new Date().getHours(),
             custom_text: opts?.customText,
@@ -295,7 +305,6 @@ export function useFocusActionPlan() {
             custom_focus_areas: opts?.customEntries,
             language: i18n.language,
         });
-        const fresh = sortRecs(((fnData as any)?.recommendations ?? []) as FocusRecommendation[]);
         const today = todayISO();
         if (user?.id) planCache.set(planCacheKey(user.id, today), fresh);
         setState({ data: fresh, loading: false, generating: false });

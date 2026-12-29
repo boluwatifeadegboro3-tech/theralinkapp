@@ -6347,5 +6347,6 @@
   "If you are in danger": "अगर आप ख़तरे में हैं",
   "More help, or change country": "और मदद, या देश बदलें",
   "Call": "कॉल करें",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> पर भेजा गया लिंक खोलें और अपना खाता बनाना पूरा करें।"
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> पर भेजा गया लिंक खोलें और अपना खाता बनाना पूरा करें।",
+  "Today's steps could not be made.": "आज के कदम तैयार नहीं हो सके।"
 }

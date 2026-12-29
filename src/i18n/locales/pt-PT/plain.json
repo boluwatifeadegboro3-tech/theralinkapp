@@ -6347,5 +6347,6 @@
   "If you are in danger": "Se estiveres em perigo",
   "More help, or change country": "Mais ajuda ou mudar de país",
   "Call": "Ligar",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Abra a ligação que enviámos para <strong>{{email}}</strong> para terminar de criar a sua conta."
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Abra a ligação que enviámos para <strong>{{email}}</strong> para terminar de criar a sua conta.",
+  "Today's steps could not be made.": "Não foi possível preparar os passos de hoje."
 }

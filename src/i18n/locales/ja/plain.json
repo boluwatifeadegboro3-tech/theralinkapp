@@ -6347,5 +6347,6 @@
   "If you are in danger": "危険がせまっているとき",
   "More help, or change country": "ほかの支援・国を変更",
   "Call": "電話する",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "次のアドレスに送ったリンクを開いて、アカウントの作成を完了してください。<strong>{{email}}</strong>"
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "次のアドレスに送ったリンクを開いて、アカウントの作成を完了してください。<strong>{{email}}</strong>",
+  "Today's steps could not be made.": "今日のステップを作成できませんでした。"
 }
