@@ -6347,5 +6347,6 @@
   "If you are in danger": "Kung nasa panganib ka",
   "More help, or change country": "Higit pang tulong, o palitan ang bansa",
   "Call": "Tumawag",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Buksan ang link na ipinadala namin sa <strong>{{email}}</strong> para matapos ang paggawa ng iyong account."
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Buksan ang link na ipinadala namin sa <strong>{{email}}</strong> para matapos ang paggawa ng iyong account.",
+  "Today's steps could not be made.": "Hindi nagawa ang mga hakbang para sa araw na ito."
 }

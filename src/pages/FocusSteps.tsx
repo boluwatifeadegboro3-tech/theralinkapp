@@ -4,6 +4,7 @@ import { fullStepList } from '@/lib/focusStepOrder';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { Check } from 'lucide-react';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -25,8 +26,9 @@ import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequenc
 export default function FocusSteps() {
   usePageMeta(PAGE_META.focusSteps);
   const { t } = useTranslation('dashboard');
+  const say = useSay();
   const navigate = useNavigate();
-  const { data: rawData, loading, complete, reload } = useFocusActionPlan();
+  const { data: rawData, loading, generating, failed, complete, reload } = useFocusActionPlan();
   const { steps: data, next } = useMemo(() => fullStepList(rawData), [rawData]);
   const { ids, customEntries } = useFocusAreas();
 
@@ -103,8 +105,8 @@ export default function FocusSteps() {
           <div className="mt-6 overflow-hidden rounded-3xl border border-card-border bg-card text-center">
             <img src={EMPTY} alt="" width={800} height={400} className="h-36 w-full object-cover" />
             <div className="p-6">
-              <p className="text-[15px] leading-6 text-foreground">{t('focusStepsPage.emptyPlain', 'Your steps for today are being made.')}</p>
-              <Button onClick={() => reload()} className="mt-4 rounded-full px-6">{t('focusStepsPage.refresh', 'Refresh')}</Button>
+              <p className="text-[15px] leading-6 text-foreground">{failed && !generating ? say("Today's steps could not be made.") : t('focusStepsPage.emptyPlain', 'Your steps for today are being made.')}</p>
+              <Button onClick={() => reload()} className="mt-4 rounded-full px-6">{failed && !generating ? say('Try again') : t('focusStepsPage.refresh', 'Refresh')}</Button>
             </div>
           </div>
         )}

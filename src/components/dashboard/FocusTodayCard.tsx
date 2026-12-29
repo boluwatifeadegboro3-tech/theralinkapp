@@ -25,19 +25,21 @@ const button = 'flex min-h-[52px] items-center justify-center rounded-full px-4 
 export function FocusTodayCard({ eyebrow, title, body, primary, secondary, quiet, disabled, progress, children }: Props) {
   return (
     <div className="on-photo rounded-[28px] bg-forest px-6 py-6 text-forest-foreground md:px-8 md:py-8">
-      <div className="flex min-h-5 items-center justify-between gap-3 text-[14.5px] text-forest-foreground/80">
-        <p>{eyebrow}</p>
-        {progress && progress.total > 1 && (progress.total <= 6 ? (
-          <span role="img" aria-label={progress.label} className="flex shrink-0 gap-1.5">
-            {Array.from({ length: progress.total }, (_, i) => (
-              <span key={i} className={`h-2 w-2 rounded-full transition-colors duration-500 ${i < progress.done ? 'bg-white' : 'bg-white/30'}`} />
-            ))}
-          </span>
-        ) : <span className="shrink-0">{progress.label}</span>)}
-      </div>
+      {(eyebrow || (progress && progress.total > 1)) && (
+        <div className="flex min-h-5 items-center justify-between gap-3 text-[14.5px] text-forest-foreground/80">
+          <p>{eyebrow}</p>
+          {progress && progress.total > 1 && (progress.total <= 6 ? (
+            <span role="img" aria-label={progress.label} className="flex shrink-0 gap-1.5">
+              {Array.from({ length: progress.total }, (_, i) => (
+                <span key={i} className={`h-2 w-2 rounded-full transition-colors duration-500 ${i < progress.done ? 'bg-white' : 'bg-white/30'}`} />
+              ))}
+            </span>
+          ) : <span className="shrink-0">{progress.label}</span>)}
+        </div>
+      )}
       {/* Read out when the card moves from a step to its question, and on to the next step. */}
       <div aria-live="polite">
-        <h4 className="mt-2 break-words font-display text-[27px] leading-[1.18] tracking-tight md:text-[32px]">{title}</h4>
+        <h4 className={`${eyebrow ? 'mt-2 ' : ''}break-words font-display text-[27px] leading-[1.18] tracking-tight md:text-[32px]`}>{title}</h4>
         {body && <p className="mt-2.5 max-w-2xl text-[16px] leading-relaxed text-forest-foreground/90">{body}</p>}
       </div>
       {children}

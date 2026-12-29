@@ -6347,5 +6347,6 @@
   "If you are in danger": "Ikiwa uko hatarini",
   "More help, or change country": "Msaada zaidi, au badilisha nchi",
   "Call": "Piga simu",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Fungua kiungo tulichotuma kwa <strong>{{email}}</strong> ili umalize kufungua akaunti yako."
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Fungua kiungo tulichotuma kwa <strong>{{email}}</strong> ili umalize kufungua akaunti yako.",
+  "Today's steps could not be made.": "Hatukuweza kuandaa hatua za leo."
 }

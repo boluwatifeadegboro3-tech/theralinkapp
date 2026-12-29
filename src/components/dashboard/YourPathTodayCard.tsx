@@ -528,7 +528,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const { t } = useTranslation('dashboard');
   const helpedTitles = useHelpedStepTitles();
   const navigate = useNavigate();
-  const { data: recs, loading: recsLoading, generating, complete, regeneratePlan } = useFocusActionPlan();
+  const { data: recs, loading: recsLoading, generating, failed, reload, complete, regeneratePlan } = useFocusActionPlan();
   const { ids: carryingIds, customEntries: carryingCustom, refresh: refreshCarrying } = useFocusAreas();
   const { therapistClientId, hasTherapist } = useLinkedTherapist();
   const { logCompletion } = useActionCompletion();
@@ -646,7 +646,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   return (
     <div>
       {/* Header: theme + compassionate opener */}
-      <div data-tour="focus-today-head" className="flex items-start justify-between gap-3 mb-4">
+      <div data-tour="focus-today-head" className="flex items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="font-display text-[23px] md:text-[28px] leading-tight tracking-tight text-foreground">
             {t('todaysFocus.path.titleShort', "Today's focus")}
@@ -799,6 +799,18 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   ? { customText: say("Some of today's steps felt difficult. Suggest different approaches for the same focus.") }
                   : undefined),
               }}
+            />
+          );
+        }
+        // Never a heading with nothing under it: say the steps are being made, or that it failed.
+        if (!card && generating) {
+          card = <FocusTodayCard title={t('focusStepsPage.emptyPlain', 'Your steps for today are being made.')} />;
+        } else if (!card && failed) {
+          card = (
+            <FocusTodayCard
+              title={say("Today's steps could not be made.")}
+              body={say('Please try again in a moment.')}
+              primary={{ label: say('Try again'), onClick: () => void reload() }}
             />
           );
         }

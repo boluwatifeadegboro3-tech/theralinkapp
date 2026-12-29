@@ -6347,5 +6347,6 @@
   "If you are in danger": "Hvis du er i fare",
   "More help, or change country": "Mere hjælp, eller skift land",
   "Call": "Ring",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Åbn linket, vi har sendt til <strong>{{email}}</strong>, for at gøre din konto færdig."
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Åbn linket, vi har sendt til <strong>{{email}}</strong>, for at gøre din konto færdig.",
+  "Today's steps could not be made.": "Dagens trin kunne ikke laves."
 }

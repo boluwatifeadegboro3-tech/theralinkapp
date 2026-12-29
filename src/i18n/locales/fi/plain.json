@@ -6347,5 +6347,6 @@
   "If you are in danger": "Jos olet vaarassa",
   "More help, or change country": "Lisää apua tai vaihda maata",
   "Call": "Soita",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Avaa linkki, jonka lähetimme osoitteeseen <strong>{{email}}</strong>, niin tilisi luominen valmistuu."
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Avaa linkki, jonka lähetimme osoitteeseen <strong>{{email}}</strong>, niin tilisi luominen valmistuu.",
+  "Today's steps could not be made.": "Tämän päivän askelia ei voitu luoda."
 }

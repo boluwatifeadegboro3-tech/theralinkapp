@@ -6347,5 +6347,6 @@
   "If you are in danger": "நீங்கள் ஆபத்தில் இருந்தால்",
   "More help, or change country": "மேலும் உதவி, அல்லது நாட்டை மாற்று",
   "Call": "அழைக்க",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> முகவரிக்கு அனுப்பிய இணைப்பைத் திறந்து உங்கள் கணக்கை உருவாக்கி முடிக்கவும்."
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "<strong>{{email}}</strong> முகவரிக்கு அனுப்பிய இணைப்பைத் திறந்து உங்கள் கணக்கை உருவாக்கி முடிக்கவும்.",
+  "Today's steps could not be made.": "இன்றைய படிகளை உருவாக்க முடியவில்லை."
 }

@@ -6347,5 +6347,6 @@
   "If you are in danger": "Αν βρίσκεσαι σε κίνδυνο",
   "More help, or change country": "Περισσότερη βοήθεια ή αλλαγή χώρας",
   "Call": "Κλήση",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ανοίξτε τον σύνδεσμο που στείλαμε στο <strong>{{email}}</strong> για να ολοκληρώσετε τη δημιουργία του λογαριασμού σας."
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Ανοίξτε τον σύνδεσμο που στείλαμε στο <strong>{{email}}</strong> για να ολοκληρώσετε τη δημιουργία του λογαριασμού σας.",
+  "Today's steps could not be made.": "Τα σημερινά βήματα δεν μπόρεσαν να δημιουργηθούν."
 }

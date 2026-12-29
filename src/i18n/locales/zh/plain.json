@@ -6347,5 +6347,6 @@
   "If you are in danger": "如果你有危险",
   "More help, or change country": "更多帮助，或更改国家",
   "Call": "拨打",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "打开我们发送到 <strong>{{email}}</strong> 的链接，即可完成账号创建。"
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "打开我们发送到 <strong>{{email}}</strong> 的链接，即可完成账号创建。",
+  "Today's steps could not be made.": "今天的步骤未能生成。"
 }

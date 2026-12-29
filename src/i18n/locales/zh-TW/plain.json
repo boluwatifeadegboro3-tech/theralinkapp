@@ -6347,5 +6347,6 @@
   "If you are in danger": "如果你有危險",
   "More help, or change country": "更多協助，或更改國家",
   "Call": "撥打",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "打開我們寄到 <strong>{{email}}</strong> 的連結，就能完成帳號建立。"
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "打開我們寄到 <strong>{{email}}</strong> 的連結，就能完成帳號建立。",
+  "Today's steps could not be made.": "今天的步驟未能產生。"
 }

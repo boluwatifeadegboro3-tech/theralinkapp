@@ -6347,5 +6347,6 @@
   "If you are in danger": "위험한 상황이라면",
   "More help, or change country": "더 많은 도움 또는 국가 변경",
   "Call": "전화하기",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "아래 주소로 보낸 링크를 열어 계정 만들기를 완료하세요. <strong>{{email}}</strong>"
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "아래 주소로 보낸 링크를 열어 계정 만들기를 완료하세요. <strong>{{email}}</strong>",
+  "Today's steps could not be made.": "오늘의 단계를 만들지 못했어요."
 }

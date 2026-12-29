@@ -6347,5 +6347,6 @@
   "If you are in danger": "Якщо тобі загрожує небезпека",
   "More help, or change country": "Інша допомога або зміна країни",
   "Call": "Подзвонити",
-  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Відкрийте посилання, яке ми надіслали на <strong>{{email}}</strong>, щоб завершити створення облікового запису."
+  "Open the link we sent to <strong>{{email}}</strong> to finish creating your account.": "Відкрийте посилання, яке ми надіслали на <strong>{{email}}</strong>, щоб завершити створення облікового запису.",
+  "Today's steps could not be made.": "Не вдалося підготувати кроки на сьогодні."
 }
