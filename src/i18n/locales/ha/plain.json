@@ -1813,11 +1813,9 @@
   "Pick up where you left off.": "Ci gaba daga inda ka tsaya.",
   "Short courses, one lesson at a time.": "Gajerun kwasa-kwasai, darasi ɗaya a lokaci guda.",
   "Finished": "An gama",
-  "Module {{number}} of {{total}}": "Darasi {{number}} cikin {{total}}",
   "Up next": "Na gaba",
   "Page {{number}}": "Shafi {{number}}",
   "Also started": "An kuma fara",
-  "{{number}} modules": "Darussa {{number}}",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Ba ka fara ko ɗaya ba tukuna. Zaɓi kwas, zai kasance a nan, don ka iya ci gaba a kowane lokaci.",
   "Popular to start with": "Waɗanda aka fi farawa da su",
   "Browse more programmes": "Duba ƙarin shirye-shirye",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Ƙaramin mataki ɗaya a yanzu",
   "Or try": "Ko gwada",
   "Show me something else": "Nuna min wani abu dabam",
-  "Short reads for what you're going through.": "Gajerun rubuce-rubuce kan abin da kake fuskanta."
+  "Short reads for what you're going through.": "Gajerun rubuce-rubuce kan abin da kake fuskanta.",
+  "Short lessons: {{number}}": "Gajerun darussa: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Darussan da aka gama: {{number}} cikin {{total}}",
+  "Carry on with lesson {{number}}": "Ci gaba da darasi na {{number}}",
+  "Exercises for this course": "Atisaye na wannan kwas",
+  "This is self-help, not therapy or medical care.": "Wannan taimakon kai ne, ba maganin tunani ko kulawar likita ba.",
+  "Lesson {{number}} of {{total}}": "Darasi {{number}} cikin {{total}}"
 }

@@ -3790,11 +3790,9 @@
   "Pick up where you left off.": "ทำต่อจากที่ค้างไว้",
   "Short courses, one lesson at a time.": "คอร์สสั้นๆ ทีละบทเรียน",
   "Finished": "เสร็จแล้ว",
-  "Module {{number}} of {{total}}": "บทเรียน {{number}} จาก {{total}}",
   "Up next": "ถัดไป",
   "Page {{number}}": "หน้า {{number}}",
   "Also started": "ที่เริ่มไว้ด้วย",
-  "{{number}} modules": "{{number}} บทเรียน",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "คุณยังไม่ได้เริ่มคอร์สใด เลือกหนึ่งคอร์สแล้วคอร์สจะอยู่ที่นี่ ให้คุณทำต่อได้ทุกเมื่อ",
   "Popular to start with": "คอร์สยอดนิยมสำหรับเริ่มต้น",
   "Browse more programmes": "ดูโปรแกรมเพิ่มเติม",
@@ -6276,5 +6274,11 @@
   "One small step for now": "ก้าวเล็ก ๆ หนึ่งก้าวสำหรับตอนนี้",
   "Or try": "หรือลอง",
   "Show me something else": "แสดงอย่างอื่น",
-  "Short reads for what you're going through.": "บทความสั้นสำหรับสิ่งที่คุณกำลังเผชิญ"
+  "Short reads for what you're going through.": "บทความสั้นสำหรับสิ่งที่คุณกำลังเผชิญ",
+  "Short lessons: {{number}}": "บทเรียนสั้นๆ: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "บทเรียนที่ทำแล้ว: {{number}} จาก {{total}}",
+  "Carry on with lesson {{number}}": "ไปต่อที่บทเรียน {{number}}",
+  "Exercises for this course": "แบบฝึกสำหรับคอร์สนี้",
+  "This is self-help, not therapy or medical care.": "นี่คือการช่วยเหลือตนเอง ไม่ใช่การบำบัดหรือการรักษาทางการแพทย์",
+  "Lesson {{number}} of {{total}}": "บทเรียน {{number}} จาก {{total}}"
 }

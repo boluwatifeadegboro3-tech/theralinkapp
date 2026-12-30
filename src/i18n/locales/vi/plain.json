@@ -1813,11 +1813,9 @@
   "Pick up where you left off.": "Tiếp tục từ chỗ bạn đã dừng.",
   "Short courses, one lesson at a time.": "Khóa học ngắn, mỗi lần một bài.",
   "Finished": "Đã xong",
-  "Module {{number}} of {{total}}": "Học phần {{number}} trên {{total}}",
   "Up next": "Tiếp theo",
   "Page {{number}}": "Trang {{number}}",
   "Also started": "Cũng đã bắt đầu",
-  "{{number}} modules": "{{number}} học phần",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Bạn chưa bắt đầu khóa nào. Chọn một khóa và nó sẽ ở lại đây, để bạn tiếp tục bất cứ lúc nào.",
   "Popular to start with": "Thường được chọn để bắt đầu",
   "Browse more programmes": "Xem thêm chương trình",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Một bước nhỏ cho lúc này",
   "Or try": "Hoặc thử",
   "Show me something else": "Cho tôi xem cách khác",
-  "Short reads for what you're going through.": "Những bài đọc ngắn cho điều bạn đang trải qua."
+  "Short reads for what you're going through.": "Những bài đọc ngắn cho điều bạn đang trải qua.",
+  "Short lessons: {{number}}": "Bài học ngắn: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Bài đã học xong: {{number}} trên {{total}}",
+  "Carry on with lesson {{number}}": "Tiếp tục với bài {{number}}",
+  "Exercises for this course": "Bài tập cho khóa học này",
+  "This is self-help, not therapy or medical care.": "Đây là nội dung tự giúp mình, không phải trị liệu hay chăm sóc y tế.",
+  "Lesson {{number}} of {{total}}": "Bài {{number}} trên {{total}}"
 }

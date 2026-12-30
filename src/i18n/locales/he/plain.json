@@ -2455,11 +2455,9 @@
   "Pick up where you left off.": "המשיכו מהמקום שבו עצרתם.",
   "Short courses, one lesson at a time.": "קורסים קצרים, שיעור אחד בכל פעם.",
   "Finished": "הסתיים",
-  "Module {{number}} of {{total}}": "יחידה {{number}} מתוך {{total}}",
   "Up next": "הבא בתור",
   "Page {{number}}": "עמוד {{number}}",
   "Also started": "התחלתם גם",
-  "{{number}} modules": "{{number}} יחידות",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "עוד לא התחלתם קורס. בחרו אחד והוא יישאר כאן, כדי שתוכלו להמשיך בכל עת.",
   "Popular to start with": "פופולריים להתחלה",
   "Browse more programmes": "עיון בעוד תוכניות",
@@ -6276,5 +6274,11 @@
   "One small step for now": "צעד קטן אחד לעכשיו",
   "Or try": "או אפשר לנסות",
   "Show me something else": "הראו לי משהו אחר",
-  "Short reads for what you're going through.": "קריאות קצרות על מה שעובר עליך."
+  "Short reads for what you're going through.": "קריאות קצרות על מה שעובר עליך.",
+  "Short lessons: {{number}}": "שיעורים קצרים: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "שיעורים שהושלמו: {{number}} מתוך {{total}}",
+  "Carry on with lesson {{number}}": "להמשיך עם שיעור {{number}}",
+  "Exercises for this course": "תרגילים לקורס הזה",
+  "This is self-help, not therapy or medical care.": "זו עזרה עצמית, לא טיפול נפשי או רפואי.",
+  "Lesson {{number}} of {{total}}": "שיעור {{number}} מתוך {{total}}"
 }

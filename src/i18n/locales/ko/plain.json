@@ -4005,11 +4005,9 @@
   "Pick up where you left off.": "멈춘 곳부터 이어서 하세요.",
   "Short courses, one lesson at a time.": "한 번에 한 수업씩, 짧은 과정이에요.",
   "Finished": "마침",
-  "Module {{number}} of {{total}}": "모듈 {{total}}개 중 {{number}}번째",
   "Up next": "다음 순서",
   "Page {{number}}": "{{number}}쪽",
   "Also started": "시작한 다른 과정",
-  "{{number}} modules": "모듈 {{number}}개",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "아직 시작한 과정이 없어요. 과정을 고르면 여기에 남아 언제든 이어서 할 수 있어요.",
   "Popular to start with": "처음 시작하기 좋은 인기 과정",
   "Browse more programmes": "프로그램 더 둘러보기",
@@ -6276,5 +6274,11 @@
   "One small step for now": "지금 할 수 있는 작은 한 걸음",
   "Or try": "또는 이렇게 해보세요",
   "Show me something else": "다른 것 보기",
-  "Short reads for what you're going through.": "지금 겪고 있는 일을 위한 짧은 글."
+  "Short reads for what you're going through.": "지금 겪고 있는 일을 위한 짧은 글.",
+  "Short lessons: {{number}}": "짧은 레슨: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "완료한 레슨: {{total}}개 중 {{number}}개",
+  "Carry on with lesson {{number}}": "레슨 {{number}}부터 이어서 하기",
+  "Exercises for this course": "이 코스의 연습",
+  "This is self-help, not therapy or medical care.": "이것은 자기 돌봄 자료이며, 치료나 의료가 아닙니다.",
+  "Lesson {{number}} of {{total}}": "레슨 {{number}} / {{total}}"
 }

@@ -3271,11 +3271,9 @@
   "Pick up where you left off.": "Mach da weiter, wo du aufgehört hast.",
   "Short courses, one lesson at a time.": "Kurze Kurse, eine Lektion nach der anderen.",
   "Finished": "Beendet",
-  "Module {{number}} of {{total}}": "Modul {{number}} von {{total}}",
   "Up next": "Als Nächstes",
   "Page {{number}}": "Seite {{number}}",
   "Also started": "Ebenfalls begonnen",
-  "{{number}} modules": "{{number}} Module",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Du hast noch keinen begonnen. Such dir einen Kurs aus. Er bleibt dann hier, und du kannst jederzeit weitermachen.",
   "Popular to start with": "Beliebt für den Einstieg",
   "Browse more programmes": "Weitere Programme entdecken",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Ein kleiner Schritt für jetzt",
   "Or try": "Oder versuche",
   "Show me something else": "Zeig mir etwas anderes",
-  "Short reads for what you're going through.": "Kurze Texte zu dem, was dich gerade beschäftigt."
+  "Short reads for what you're going through.": "Kurze Texte zu dem, was dich gerade beschäftigt.",
+  "Short lessons: {{number}}": "Kurze Lektionen: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Abgeschlossene Lektionen: {{number}} von {{total}}",
+  "Carry on with lesson {{number}}": "Weiter mit Lektion {{number}}",
+  "Exercises for this course": "Übungen zu diesem Kurs",
+  "This is self-help, not therapy or medical care.": "Das ist Selbsthilfe, keine Therapie oder medizinische Behandlung.",
+  "Lesson {{number}} of {{total}}": "Lektion {{number}} von {{total}}"
 }

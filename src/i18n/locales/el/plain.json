@@ -2829,11 +2829,9 @@
   "Pick up where you left off.": "Συνεχίστε από εκεί που σταματήσατε.",
   "Short courses, one lesson at a time.": "Σύντομα μαθήματα, ένα κάθε φορά.",
   "Finished": "Ολοκληρωμένα",
-  "Module {{number}} of {{total}}": "Ενότητα {{number}} από {{total}}",
   "Up next": "Επόμενο",
   "Page {{number}}": "Σελίδα {{number}}",
   "Also started": "Έχετε ξεκινήσει επίσης",
-  "{{number}} modules": "{{number}} ενότητες",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Δεν έχετε ξεκινήσει κάποιο ακόμη. Διαλέξτε ένα μάθημα και θα μείνει εδώ, για να συνεχίζετε όποτε θέλετε.",
   "Popular to start with": "Δημοφιλή για αρχή",
   "Browse more programmes": "Δείτε περισσότερα προγράμματα",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Ένα μικρό βήμα για τώρα",
   "Or try": "Ή δοκίμασε",
   "Show me something else": "Δείξε μου κάτι άλλο",
-  "Short reads for what you're going through.": "Σύντομα κείμενα για αυτό που περνάτε."
+  "Short reads for what you're going through.": "Σύντομα κείμενα για αυτό που περνάτε.",
+  "Short lessons: {{number}}": "Σύντομα μαθήματα: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Ολοκληρωμένα μαθήματα: {{number}} από {{total}}",
+  "Carry on with lesson {{number}}": "Συνέχεια με το μάθημα {{number}}",
+  "Exercises for this course": "Ασκήσεις για αυτή τη σειρά μαθημάτων",
+  "This is self-help, not therapy or medical care.": "Αυτό είναι αυτοβοήθεια, όχι θεραπεία ή ιατρική φροντίδα.",
+  "Lesson {{number}} of {{total}}": "Μάθημα {{number}} από {{total}}"
 }

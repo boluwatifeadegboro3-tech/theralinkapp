@@ -3109,11 +3109,9 @@
   "Pick up where you left off.": "Ga verder waar je gebleven was.",
   "Short courses, one lesson at a time.": "Korte cursussen, één les tegelijk.",
   "Finished": "Afgerond",
-  "Module {{number}} of {{total}}": "Module {{number}} van {{total}}",
   "Up next": "Hierna",
   "Page {{number}}": "Pagina {{number}}",
   "Also started": "Ook begonnen",
-  "{{number}} modules": "{{number}} modules",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Je bent er nog geen begonnen. Kies een cursus en die blijft hier staan, zodat je altijd verder kunt.",
   "Popular to start with": "Populair om mee te beginnen",
   "Browse more programmes": "Meer programma's bekijken",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Eén kleine stap voor nu",
   "Or try": "Of probeer",
   "Show me something else": "Laat me iets anders zien",
-  "Short reads for what you're going through.": "Korte teksten over waar je tegenaan loopt."
+  "Short reads for what you're going through.": "Korte teksten over waar je tegenaan loopt.",
+  "Short lessons: {{number}}": "Korte lessen: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Lessen gedaan: {{number}} van {{total}}",
+  "Carry on with lesson {{number}}": "Verder met les {{number}}",
+  "Exercises for this course": "Oefeningen bij deze cursus",
+  "This is self-help, not therapy or medical care.": "Dit is zelfhulp, geen therapie of medische zorg.",
+  "Lesson {{number}} of {{total}}": "Les {{number}} van {{total}}"
 }

@@ -2921,11 +2921,9 @@
   "Pick up where you left off.": "Gaa n'ihu site n'ebe ị kwụsịrị.",
   "Short courses, one lesson at a time.": "Ọmụmụ nkenke, otu ihe ọmụmụ n'otu oge.",
   "Finished": "Agwụla",
-  "Module {{number}} of {{total}}": "Ihe ọmụmụ {{number}} n'ime {{total}}",
   "Up next": "Nke na-abịa",
   "Page {{number}}": "Ibe {{number}}",
   "Also started": "Ndị ọzọ ị malitere",
-  "{{number}} modules": "Ihe ọmụmụ {{number}}",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Ị malitebeghị nke ọ bụla. Họrọ otu ọmụmụ, ọ ga-anọ ebe a, ka i nwee ike ịga n'ihu mgbe ọ bụla.",
   "Popular to start with": "Ndị a na-ebukarị ụzọ amalite",
   "Browse more programmes": "Lelekwuo mmemme ndị ọzọ",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Otu obere nzọụkwụ maka ugbu a",
   "Or try": "Ma ọ bụ nwalee",
   "Show me something else": "Gosi m ihe ọzọ",
-  "Short reads for what you're going through.": "Ọgụgụ dị mkpụmkpụ maka ihe ị na-agabiga."
+  "Short reads for what you're going through.": "Ọgụgụ dị mkpụmkpụ maka ihe ị na-agabiga.",
+  "Short lessons: {{number}}": "Ihe ọmụmụ dị mkpirikpi: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Ihe ọmụmụ emechara: {{number}} n’ime {{total}}",
+  "Carry on with lesson {{number}}": "Gaa n’ihu n’ihe ọmụmụ {{number}}",
+  "Exercises for this course": "Mmega ahụ maka ọmụmụ a",
+  "This is self-help, not therapy or medical care.": "Nke a bụ inyere onwe gị aka, ọ bụghị ọgwụgwọ uche ma ọ bụ nlekọta ahụike.",
+  "Lesson {{number}} of {{total}}": "Ihe ọmụmụ {{number}} n’ime {{total}}"
 }

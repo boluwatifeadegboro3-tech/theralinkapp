@@ -1882,11 +1882,9 @@
   "Pick up where you left off.": "從上次停下的地方繼續。",
   "Short courses, one lesson at a time.": "簡短的課程，一次一課。",
   "Finished": "已結束",
-  "Module {{number}} of {{total}}": "第 {{number}} 單元，共 {{total}} 單元",
   "Up next": "接下來",
   "Page {{number}}": "第 {{number}} 頁",
   "Also started": "其他已開始的",
-  "{{number}} modules": "{{number}} 個單元",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "你還沒有開始任何課程。選一個，它就會留在這裡，你隨時都可以繼續。",
   "Popular to start with": "適合入門的熱門課程",
   "Browse more programmes": "瀏覽更多課程",
@@ -6276,5 +6274,11 @@
   "One small step for now": "現在的一小步",
   "Or try": "或者試試",
   "Show me something else": "換一個看看",
-  "Short reads for what you're going through.": "為你正在經歷的事準備的短文。"
+  "Short reads for what you're going through.": "為你正在經歷的事準備的短文。",
+  "Short lessons: {{number}}": "短課：{{number}}",
+  "Lessons done: {{number}} of {{total}}": "已完成課程：{{number}} / {{total}}",
+  "Carry on with lesson {{number}}": "繼續第 {{number}} 課",
+  "Exercises for this course": "本課程的練習",
+  "This is self-help, not therapy or medical care.": "這是自助內容，不是心理治療或醫療服務。",
+  "Lesson {{number}} of {{total}}": "第 {{number}} 課，共 {{total}} 課"
 }

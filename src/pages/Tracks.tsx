@@ -27,6 +27,7 @@ import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { createProgrammePositionSaver, programmeLessonIndex } from '@/lib/programmePosition';
+import { programmePhotoMap } from '@/lib/programmePhotos';
 import { ProgrammeList } from '@/components/tracks/ProgrammeList';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useSay } from '@/i18n/plain';
@@ -62,7 +63,6 @@ export default function Tracks() {
   // My programme = the one course the person is actively taking.
   // undefined = still loading, null = none started yet.
   const [activeTrackId, setActiveTrackId] = useState<string | null | undefined>(undefined);
-  const autoOpenedRef = useRef(true); // My programme now lists every started course
   type Started = { track_id: string; last_module_id: string | null; last_lesson_index: number; last_active_at: string | null };
   const [started, setStarted] = useState<Started[]>([]);
   const [resumeLessonIndex, setResumeLessonIndex] = useState(0);
@@ -80,9 +80,10 @@ export default function Tracks() {
   const { trigger: triggerThera } = useTheraMoment();
   const { goBack } = useSmartBack('/dashboard');
   const { logCompletion, logOutcome } = useActionCompletion();
-  // True when the current track/module view was opened via a ?trackId= deep link,
-  // so back should leave the page instead of showing the tracks list.
-  const deepLinkedRef = useRef(false);
+  // The course the address names. It stays in the address while a course is
+  // open, so coming back from one of its exercises returns to it.
+  const courseInAddress = useRef<string | null>(null);
+  // True when a lesson was opened by a link, so Back leaves the page.
   const deepLinkedModuleRef = useRef(false);
 
   const [loadFailed, setLoadFailed] = useState(false);
@@ -208,16 +209,33 @@ export default function Tracks() {
     const requestedModule = moduleId ? modules.find((m) => m.id === moduleId) : undefined;
     const trackId = searchParams.get('trackId') ?? requestedModule?.track_id;
 
-    if (!trackId || tracks.length === 0) return;
+    if (!trackId) {
+      // Back went from an open course to the list behind it.
+      if (courseInAddress.current && !moduleId) {
+        courseInAddress.current = null;
+        setSelectedModule(null);
+        setSelectedTrack(null);
+        setViewState('tracks-list');
+      }
+      return;
+    }
+    if (tracks.length === 0) return;
     const track = tracks.find(t => t.id === trackId);
-    if (!track) return;
+    if (!track) {
+      // A link to a course that no longer exists shows the list, not a blank page.
+      setSearchParams({}, { replace: true });
+      return;
+    }
 
     if (moduleId) {
       if (modules.length === 0) return;
       const module = modules.find(m => m.id === moduleId);
-      if (!module) return;
+      if (!module) {
+        setSearchParams({ trackId }, { replace: true });
+        return;
+      }
+      courseInAddress.current = null;
       setSearchParams({}, { replace: true });
-      deepLinkedRef.current = true;
       deepLinkedModuleRef.current = true;
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing selection + clearing the deep-link URL param together; a genuine external-sync effect, not state derivable during render
       setSelectedTrack(track);
@@ -232,30 +250,14 @@ export default function Tracks() {
       return;
     }
 
-    setSearchParams({}, { replace: true });
-    deepLinkedRef.current = true;
+    if (courseInAddress.current === trackId) return;
+    courseInAddress.current = trackId;
     deepLinkedModuleRef.current = false;
     setSelectedTrack(track);
     fetchTrackProgress(track.id);
     fetchHelpfulActions(track.id);
     setViewState('track-detail');
   }, [tracks, modules, searchParams]);
-
-  // Without a deep link, open the active course straight away.
-  useEffect(() => {
-    if (autoOpenedRef.current || activeTrackId === undefined || tracks.length === 0) return;
-    if (searchParams.get('trackId') || searchParams.get('moduleId')) return;
-    autoOpenedRef.current = true;
-    const track = activeTrackId ? tracks.find((t) => t.id === activeTrackId) : undefined;
-    if (!track) return;
-    deepLinkedRef.current = true; // Back leaves My programme rather than showing a list
-    deepLinkedModuleRef.current = false;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time open of the loaded active course
-    setSelectedTrack(track);
-    fetchTrackProgress(track.id);
-    fetchHelpfulActions(track.id);
-    setViewState('track-detail');
-  }, [activeTrackId, tracks, searchParams]);
 
   const getTrackModules = useCallback((trackId: string) => {
     return modules.filter((m) => m.track_id === trackId);
@@ -274,14 +276,18 @@ export default function Tracks() {
     return completions.some((c) => c.module_id === moduleId);
   }, [completions]);
 
-  const handleSelectTrack = async (track: Track) => {
-    deepLinkedRef.current = false;
-    deepLinkedModuleRef.current = false;
-    setSelectedTrack(track);
-
-    await fetchTrackProgress(track.id);
-    await fetchHelpfulActions(track.id);
+  /** Show the page of the course already in use, and name it in the address. */
+  const showCourse = (track: Track) => {
+    setSelectedModule(null);
     setViewState('track-detail');
+    if (courseInAddress.current === track.id) return;
+    const replace = courseInAddress.current !== null;
+    courseInAddress.current = track.id;
+    setSearchParams({ trackId: track.id }, { replace });
+  };
+
+  const handleSelectTrack = (track: Track) => {
+    setSearchParams({ trackId: track.id }, { replace: courseInAddress.current !== null });
   };
 
   const handleStartModule = async (lightModule: Module, explicitIndex?: number) => {
@@ -291,6 +297,12 @@ export default function Tracks() {
     setResumeLessonIndex(lessonIndex);
     setSelectedModule(module);
     setViewState('module-view');
+    window.scrollTo({ top: 0 });
+    // Kept here too, so the course page offers the right lesson on the way back.
+    setStarted((prev) => {
+      const row = { track_id: module.track_id, last_module_id: module.id, last_lesson_index: lessonIndex, last_active_at: new Date().toISOString() };
+      return [row, ...prev.filter((r) => r.track_id !== module.track_id)];
+    });
     if (user) {
       await positionSaver.current({ userId: user.id, trackId: module.track_id, moduleId: module.id, lessonIndex })
         .catch(() => toast({ title: say('Your place could not be saved'), description: say('Check your connection before leaving this lesson.'), variant: 'destructive' }));
@@ -308,7 +320,6 @@ export default function Tracks() {
   const resumeTrack = async (row: Started) => {
     const track = tracks.find((t) => t.id === row.track_id);
     if (!track) return;
-    deepLinkedRef.current = false;
     setSelectedTrack(track);
     await fetchTrackProgress(track.id);
     void fetchHelpfulActions(track.id);
@@ -319,7 +330,7 @@ export default function Tracks() {
       const index = module.id === row.last_module_id ? row.last_lesson_index : 0;
       await handleStartModule(module, index);
     } else {
-      setViewState('track-detail');
+      showCourse(track);
     }
   };
 
@@ -512,7 +523,7 @@ export default function Tracks() {
 
   const handleTrackCompletionAction = (action: 'repeat' | 'next' | 'circle') => {
     if (action === 'repeat') {
-      setViewState('track-detail');
+      if (selectedTrack) showCourse(selectedTrack);
     } else if (action === 'next' && recommendedTrack) {
       handleSelectTrack(recommendedTrack);
     } else if (action === 'circle') {
@@ -619,12 +630,10 @@ export default function Tracks() {
           onBack={() => {
             if (deepLinkedModuleRef.current) {
               deepLinkedModuleRef.current = false;
-              deepLinkedRef.current = false;
               goBack('/dashboard');
               return;
             }
-            setSelectedModule(null);
-            setViewState('track-detail');
+            showCourse(selectedTrack);
           }}
           onComplete={() => handleCompleteModule(selectedModule.id)}
           onSilentTimer={handleSilentTimer}
@@ -658,20 +667,12 @@ export default function Tracks() {
       <>
         <TrackDetailView
           track={selectedTrack}
+          photo={programmePhotoMap(tracks).get(selectedTrack.id) ?? ''}
           modules={getTrackModules(selectedTrack.id)}
           trackProgress={trackProgress}
-          progress={getTrackProgress(selectedTrack.id)}
+          lastModuleId={started.find((r) => r.track_id === selectedTrack.id)?.last_module_id ?? null}
           isModuleCompleted={isModuleCompleted}
-          onBack={() => {
-            if (deepLinkedRef.current) {
-              deepLinkedRef.current = false;
-              goBack('/dashboard');
-              return;
-            }
-            setSelectedTrack(null);
-            setViewState('tracks-list');
-          }}
-          onStartModule={handleStartModule}
+          onStartModule={(module, lessonIndex) => { void handleStartModule(module, lessonIndex); }}
         />
         {milestoneToShow !== null && (
           <MilestoneModal

@@ -4218,11 +4218,9 @@
   "Pick up where you left off.": "Fortsett der du slapp.",
   "Short courses, one lesson at a time.": "Korte kurs, én leksjon om gangen.",
   "Finished": "Fullført",
-  "Module {{number}} of {{total}}": "Modul {{number}} av {{total}}",
   "Up next": "Neste",
   "Page {{number}}": "Side {{number}}",
   "Also started": "Også påbegynt",
-  "{{number}} modules": "{{number}} moduler",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Du har ikke begynt på noe ennå. Velg et kurs, så blir det liggende her, og du kan fortsette når som helst.",
   "Popular to start with": "Populære å begynne med",
   "Browse more programmes": "Se flere programmer",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Ett lite steg akkurat nå",
   "Or try": "Eller prøv",
   "Show me something else": "Vis meg noe annet",
-  "Short reads for what you're going through.": "Korte tekster om det du står i."
+  "Short reads for what you're going through.": "Korte tekster om det du står i.",
+  "Short lessons: {{number}}": "Korte leksjoner: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Fullførte leksjoner: {{number}} av {{total}}",
+  "Carry on with lesson {{number}}": "Fortsett med leksjon {{number}}",
+  "Exercises for this course": "Øvelser til dette kurset",
+  "This is self-help, not therapy or medical care.": "Dette er selvhjelp, ikke terapi eller medisinsk behandling.",
+  "Lesson {{number}} of {{total}}": "Leksjon {{number}} av {{total}}"
 }

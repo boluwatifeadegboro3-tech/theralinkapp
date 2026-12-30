@@ -4892,11 +4892,9 @@
   "Pick up where you left off.": "前回の続きから始めましょう。",
   "Short courses, one lesson at a time.": "短いコースを、1レッスンずつ。",
   "Finished": "終了",
-  "Module {{number}} of {{total}}": "モジュール {{number}} / {{total}}",
   "Up next": "次はこちら",
   "Page {{number}}": "{{number}}ページ",
   "Also started": "始めたほかのコース",
-  "{{number}} modules": "{{number}}モジュール",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "まだ始めたコースはありません。コースを選ぶとここに残り、いつでも続きから進められます。",
   "Popular to start with": "最初の一歩に人気",
   "Browse more programmes": "ほかのプログラムを見る",
@@ -6276,5 +6274,11 @@
   "One small step for now": "今できる小さな一歩",
   "Or try": "ほかに試すなら",
   "Show me something else": "別のものを見る",
-  "Short reads for what you're going through.": "いまの悩みに合わせた、短い読み物。"
+  "Short reads for what you're going through.": "いまの悩みに合わせた、短い読み物。",
+  "Short lessons: {{number}}": "短いレッスン：{{number}}",
+  "Lessons done: {{number}} of {{total}}": "完了したレッスン：{{total}}中{{number}}",
+  "Carry on with lesson {{number}}": "レッスン{{number}}から続ける",
+  "Exercises for this course": "このコースのエクササイズ",
+  "This is self-help, not therapy or medical care.": "これはセルフヘルプであり、セラピーや医療ではありません。",
+  "Lesson {{number}} of {{total}}": "レッスン {{number}} / {{total}}"
 }

@@ -31,7 +31,7 @@ describe('ProgrammeList', () => {
       { track_id: 't1', last_module_id: 'm13', last_lesson_index: 1 },
       { track_id: 't3', last_module_id: 'm31', last_lesson_index: 0 },
     ]);
-    expect(screen.getByText('Module 3 of 4')).toBeInTheDocument();
+    expect(screen.getByText('Lesson 3 of 4')).toBeInTheDocument();
     expect(screen.getByText('Anxiety module 3')).toBeInTheDocument();
     expect(screen.getByText('Page 2')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument();
@@ -41,7 +41,7 @@ describe('ProgrammeList', () => {
 
   it('offers popular courses when none is started, with no violations', async () => {
     const { container } = renderList([]);
-    expect(screen.getByRole('button', { name: /Anxiety: 4-week course, 4 modules/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Anxiety: 4-week course, Short lessons: 4/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'See all programmes' })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
