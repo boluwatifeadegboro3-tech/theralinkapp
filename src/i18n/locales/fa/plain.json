@@ -4882,11 +4882,7 @@
   "{{milestone}}% Complete": "{{milestone}}٪ تکمیل شد",
   "{{done}} of {{total}} modules completed": "{{done}} از {{total}} بخش تکمیل شد",
   "References": "منابع",
-  "Steps: {{done}} of {{total}} done": "گام‌ها: {{done}} از {{total}} انجام شد",
   "Practice complete. Nice work taking the time.": "تمرین تمام شد. آفرین که برایش وقت گذاشتید.",
-  "Practice timer": "زمان‌سنج تمرین",
-  "Timer length": "مدت زمان‌سنج",
-  "Time is up": "وقت تمام شد",
   "See all {{number}} steps": "دیدن هر {{number}} گام",
   "Your courses": "دوره‌های شما",
   "Pick up where you left off.": "از همان‌جا که ماندید ادامه دهید.",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "کاربرگ آمادگی برای تغییر",
   "Loading…": "در حال بارگذاری…",
   "Start": "شروع",
-  "Reset": "بازنشانی",
   "My programme": "برنامهٔ من",
   "Overall wellbeing": "بهزیستی کلی",
   "Wellbeing": "بهزیستی",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "کار با افکار",
   "Feelings and habits": "احساسات و عادت‌ها",
   "People and connection": "آدم‌ها و ارتباط",
-  "Now try this": "حالا این را امتحان کن",
   "Self-kindness": "مهربانی با خود",
   "Mood lifters": "بالا بردن حال",
   "Focus and work": "تمرکز و کار",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "ادامه با درس {{number}}",
   "Exercises for this course": "تمرین‌های این دوره",
   "This is self-help, not therapy or medical care.": "این خودیاری است، نه درمان روانی یا مراقبت پزشکی.",
-  "Lesson {{number}} of {{total}}": "درس {{number}} از {{total}}"
+  "Lesson {{number}} of {{total}}": "درس {{number}} از {{total}}",
+  "Try it, if you like": "اگر دوست دارید امتحانش کنید",
+  "Finish lesson": "پایان درس",
+  "Sources": "منابع"
 }

@@ -1689,7 +1689,6 @@
   "Change Readiness Worksheet": "Forandringsberedskab-arbejdsark",
   "Loading…": "Indlæser…",
   "Start": "Start",
-  "Reset": "Nulstil",
   "My programme": "Mit program",
   "Overall wellbeing": "Samlet velvære",
   "Wellbeing": "Velvære",
@@ -1916,11 +1915,7 @@
   "{{milestone}}% Complete": "{{milestone}} % gennemført",
   "{{done}} of {{total}} modules completed": "{{done}} af {{total}} moduler gennemført",
   "References": "Kilder",
-  "Steps: {{done}} of {{total}} done": "Trin: {{done}} af {{total}} gjort",
   "Practice complete. Nice work taking the time.": "Øvelsen er gennemført. Godt, at du tog dig tiden.",
-  "Practice timer": "Øvelsestimer",
-  "Timer length": "Timerens længde",
-  "Time is up": "Tiden er gået",
   "See all {{number}} steps": "Se alle {{number}} trin",
   "Your courses": "Dine kurser",
   "Pick up where you left off.": "Fortsæt, hvor du slap.",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Arbejd med tanker",
   "Feelings and habits": "Følelser og vaner",
   "People and connection": "Mennesker og forbindelse",
-  "Now try this": "Prøv nu dette",
   "Self-kindness": "Venlighed mod dig selv",
   "Mood lifters": "Humørløftere",
   "Focus and work": "Fokus og arbejde",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Fortsæt med lektion {{number}}",
   "Exercises for this course": "Øvelser til dette kursus",
   "This is self-help, not therapy or medical care.": "Dette er selvhjælp, ikke terapi eller lægehjælp.",
-  "Lesson {{number}} of {{total}}": "Lektion {{number}} af {{total}}"
+  "Lesson {{number}} of {{total}}": "Lektion {{number}} af {{total}}",
+  "Try it, if you like": "Prøv det, hvis du har lyst",
+  "Finish lesson": "Afslut lektionen",
+  "Sources": "Kilder"
 }

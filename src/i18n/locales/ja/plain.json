@@ -4882,11 +4882,7 @@
   "{{milestone}}% Complete": "{{milestone}}%完了",
   "{{done}} of {{total}} modules completed": "{{total}}モジュール中{{done}}モジュール完了",
   "References": "参考文献",
-  "Steps: {{done}} of {{total}} done": "ステップ：{{total}}中{{done}}完了",
   "Practice complete. Nice work taking the time.": "練習を終えました。時間をとって、よく取り組みましたね。",
-  "Practice timer": "練習用タイマー",
-  "Timer length": "タイマーの長さ",
-  "Time is up": "時間になりました",
   "See all {{number}} steps": "全{{number}}ステップを見る",
   "Your courses": "あなたのコース",
   "Pick up where you left off.": "前回の続きから始めましょう。",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "変化への準備ワークシート",
   "Loading…": "読み込んでいます…",
   "Start": "開始",
-  "Reset": "リセット",
   "My programme": "マイプログラム",
   "Overall wellbeing": "全体的なウェルビーイング",
   "Wellbeing": "ウェルビーイング",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "考えとの付き合い方",
   "Feelings and habits": "気持ちと習慣",
   "People and connection": "人とのつながり",
-  "Now try this": "さあ、これを試してみよう",
   "Self-kindness": "自分へのやさしさ",
   "Mood lifters": "気分を上げる",
   "Focus and work": "集中と仕事",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "レッスン{{number}}から続ける",
   "Exercises for this course": "このコースのエクササイズ",
   "This is self-help, not therapy or medical care.": "これはセルフヘルプであり、セラピーや医療ではありません。",
-  "Lesson {{number}} of {{total}}": "レッスン {{number}} / {{total}}"
+  "Lesson {{number}} of {{total}}": "レッスン {{number}} / {{total}}",
+  "Try it, if you like": "よければ試してみましょう",
+  "Finish lesson": "レッスンを終える",
+  "Sources": "出典"
 }

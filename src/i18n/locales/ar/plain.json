@@ -3623,11 +3623,7 @@
   "{{milestone}}% Complete": "اكتمل {{milestone}}%",
   "{{done}} of {{total}} modules completed": "اكتمل {{done}} من {{total}} من الوحدات",
   "References": "المراجع",
-  "Steps: {{done}} of {{total}} done": "الخطوات: اكتمل {{done}} من {{total}}",
   "Practice complete. Nice work taking the time.": "اكتمل التمرين. أحسنت بتخصيص هذا الوقت.",
-  "Practice timer": "مؤقت التمرين",
-  "Timer length": "مدة المؤقت",
-  "Time is up": "انتهى الوقت",
   "See all {{number}} steps": "عرض كل الخطوات ({{number}})",
   "Your courses": "دوراتك",
   "Pick up where you left off.": "تابع من حيث توقفت.",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "ورقة عمل الاستعداد للتغيير",
   "Loading…": "جارٍ التحميل…",
   "Start": "البدء",
-  "Reset": "إعادة ضبط",
   "My programme": "برنامجي",
   "Overall wellbeing": "الرفاهية العامة",
   "Wellbeing": "الرفاهية",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "التعامل مع الأفكار",
   "Feelings and habits": "المشاعر والعادات",
   "People and connection": "الناس والتواصل",
-  "Now try this": "الآن جرّب هذا",
   "Self-kindness": "اللطف بالنفس",
   "Mood lifters": "لتحسين المزاج",
   "Focus and work": "التركيز والعمل",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "تابع من الدرس {{number}}",
   "Exercises for this course": "تمارين لهذه الدورة",
   "This is self-help, not therapy or medical care.": "هذه مساعدة ذاتية، وليست علاجًا نفسيًا أو رعاية طبية.",
-  "Lesson {{number}} of {{total}}": "الدرس {{number}} من {{total}}"
+  "Lesson {{number}} of {{total}}": "الدرس {{number}} من {{total}}",
+  "Try it, if you like": "جرّبه إن أردت",
+  "Finish lesson": "إنهاء الدرس",
+  "Sources": "المصادر"
 }

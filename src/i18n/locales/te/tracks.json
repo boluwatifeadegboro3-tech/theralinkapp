@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "ముందుకు వెళ్ళే ముందు స్థిరపడదాం.",
-    "slowMessage": "మనం నెమ్మదిగా వెళ్తున్నాము. అది పర్వాలేదు.",
-    "lowDaysCount": "తక్కువ శక్తి ఉన్న రోజులు కూడా లెక్కలోకి వస్తాయి. ఈరోజుకు ఇది సరిపోతుంది."
+    "slowMessage": "మనం నెమ్మదిగా వెళ్తున్నాము. అది పర్వాలేదు."
   },
   "trackDetailView": {
     "crisisNoteBody": "మీరు సంక్షోభంలో ఉంటే లేదా స్వీయ-హాని గురించి ఆలోచిస్తుంటే, తక్షణ మద్దతు కోసం దయచేసి <1>ఇప్పుడే సహాయం పొందండి</1> పేజీని ఉపయోగించండి.",
@@ -184,69 +183,22 @@
     "ariaRemove": "ఇష్టమైనవి నుండి తీసివేయండి",
     "ariaAdd": "ఇష్టమైనవికి జోడించండి"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "సౌకర్యవంతమైన స్థితిని కనుగొనండి. మీ భుజాలను వదులుగా వదలండి.",
-      "t15": "మీ శ్వాసను గమనించడం ప్రారంభించండి. దాన్ని మార్చాల్సిన అవసరం లేదు.",
-      "t30": "ప్రతి శ్వాస వదిలేటప్పుడు, మరికొంత వదిలిపెట్టండి.",
-      "t45": "మీరు చాలా బాగా చేస్తున్నారు. కేవలం ఇక్కడ ఉండండి.",
-      "t60": "సగం పూర్తయింది. ఇప్పుడు మీ శరీరం ఎలా అనిపిస్తోందో గమనించండి.",
-      "t75": "ఏవైనా ఆలోచనలను మేఘాల్లా దాటిపోనివ్వండి.",
-      "t90": "మీ దృష్టిని ఈ క్షణానికి తిరిగి తీసుకొస్తున్నారు.",
-      "t105": "దాదాపు పూర్తయింది. మీరు దానితోనే ఉన్నారు."
-    },
-    "practiceComplete": "సాధన పూర్తయింది",
-    "stayedPresent": "మీరు {{minutes}} నిమిషాల పాటు వర్తమానంలో ఉన్నారు. దానికి బలం కావాలి.",
-    "breatheIn": "శ్వాస లోపలికి పీల్చండి...",
-    "hold": "ఆపండి...",
-    "breatheOut": "శ్వాస బయటకు వదలండి...",
-    "noPressure": "ఒత్తిడి లేదు. ఎప్పుడైనా మూసివేయండి.",
-    "finish": "ముగించండి",
-    "stepOf": "దశ {{current}} / {{total}}",
-    "nextStep": "తదుపరి దశ"
-  },
   "lessonCard": {
     "audioIssueTitle": "ఆడియో ప్లేబ్యాక్ సమస్య",
-    "srLessonNumber": "పాఠం {{number}}: ",
     "ttsLessonIntro": "పాఠం {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " వ్యాయామం: {{name}}. ",
     "ttsPurposePrefix": "ఉద్దేశ్యం: {{purpose}}. ",
     "ariaLoadingAudio": "ఆడియో లోడ్ అవుతోంది",
     "ariaPauseAudio": "ఆడియోను పాజ్ చేయండి",
-    "ariaPlayAudio": "ఈ పాఠం కోసం ఆడియోను ప్లే చేయండి",
-    "exerciseLabel": "వ్యాయామం",
-    "purposeLabel": "ఉద్దేశ్యం: {{purpose}}",
-    "instructionsLabel": "సూచనలు",
-    "optionalPractice": "ఐచ్ఛిక సాధన"
+    "ariaPlayAudio": "ఈ పాఠం కోసం ఆడియోను ప్లే చేయండి"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "ఉదయం",
-      "midday": "మధ్యాహ్నం",
-      "evening": "సాయంత్రం",
-      "anytime": "ఎప్పుడైనా"
-    },
-    "audioIssueTitle": "ఆడియో ప్లేబ్యాక్ సమస్య",
-    "lessonFallbackTitle": "పాఠం {{number}}",
-    "lessonProgress": "పాఠం {{current}} / {{total}}",
-    "goToLesson": "పాఠం {{number}}కు వెళ్ళండి",
     "previous": "మునుపటి",
     "next": "తదుపరి",
-    "takeYourTime": "ప్రతి పాఠానికి మీ సమయం తీసుకోండి.",
-    "whyThisHappens": "ఇది ఎందుకు జరుగుతుంది",
-    "whatToDo": "ఏమి చేయాలి",
-    "suggestedTime": "సూచించిన సమయం: {{time}}",
-    "estimatedDuration": "~5 నిమి.",
     "todaysAction": "ఈరోజు చర్య",
     "lowEnergyPrefix": "ఈరోజు భారంగా అనిపిస్తే, ఇది కూడా లెక్కలోకి వస్తుంది:",
-    "buildingPattern": "మీరు దీన్ని సాధన చేసిన ప్రతిసారీ, మీ మనసు ఆధారపడగల ఒక నమూనాను మీరు నిర్మిస్తున్నారు.",
-    "enoughForNow": "ప్రస్తుతానికి ఇది సరిపోతుంది.",
-    "pause": "పాజ్ చేయండి",
-    "listen": "వినండి",
-    "ttsWhyThisHappens": "ఇది ఎందుకు జరుగుతుంది.",
     "ttsWhatToDo": "ఏమి చేయాలి.",
-    "ttsLowEnergyPrefix": "ఈరోజు భారంగా అనిపిస్తే, ఇది కూడా లెక్కలోకి వస్తుంది: {{option}}",
-    "references": "మూలాలు మరియు మరింత చదవడానికి"
+    "ttsLowEnergyPrefix": "ఈరోజు భారంగా అనిపిస్తే, ఇది కూడా లెక్కలోకి వస్తుంది: {{option}}"
   },
   "moduleFeedback": {
     "question": "ఈరోజు ఇది సహాయపడిందా?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "{{trackName}}కు తిరిగి వెళ్ళండి",
-    "trackLessonProgress": "{{trackName}} · పాఠం {{current}} / {{total}}",
-    "practiceWithGuidance": "మార్గదర్శకత్వంతో సాధన చేయండి (2 నిమి.)",
-    "completed": "పూర్తయింది",
-    "markAsComplete": "పూర్తయినట్లు గుర్తించండి",
-    "completeAndContinue": "మాడ్యూల్‌ను పూర్తి చేసి కొనసాగండి",
-    "finishLessonsFirst": "ఈ మాడ్యూల్‌ను పూర్తి చేయడానికి ప్రతి పాఠాన్ని చదవండి."
+    "completed": "పూర్తయింది"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "ఇంతకుముందు ఇది కష్టంగా ఉన్నప్పుడు, ఇది సహాయపడింది"
-  },
-  "timeAnchorBadge": {
-    "morning": "ఉదయపు యాంకర్",
-    "midday": "మధ్యాహ్న రీసెట్",
-    "evening": "సాయంత్రపు విశ్రాంతి",
-    "anytime": "ఎప్పుడైనా"
   },
   "trackCompletionScreen": {
     "title": "మీరు ఈ ట్రాక్‌ను పూర్తి చేశారు",

@@ -175,69 +175,22 @@
     "ariaRemove": "Usuń z ulubionych",
     "ariaAdd": "Dodaj do ulubionych"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Znajdź wygodną pozycję. Opuść ramiona.",
-      "t15": "Zacznij zauważać swój oddech. Nie musisz go zmieniać.",
-      "t30": "Z każdym wydechem uwalniaj się trochę bardziej.",
-      "t45": "Świetnie Ci idzie. Po prostu bądź tutaj.",
-      "t60": "Jesteś w połowie drogi. Zauważ, jak teraz czuje się Twoje ciało.",
-      "t75": "Pozwól, by myśli przepływały jak chmury.",
-      "t90": "Wracasz uwagą do tej chwili.",
-      "t105": "Już prawie. Wytrwałeś/aś przy tym."
-    },
-    "practiceComplete": "Praktyka ukończona",
-    "stayedPresent": "Byłeś/aś obecny/a przez {{minutes}} minut. To wymaga siły.",
-    "breatheIn": "Wdech...",
-    "hold": "Zatrzymaj...",
-    "breatheOut": "Wydech...",
-    "noPressure": "Bez presji. Zamknij, kiedy chcesz.",
-    "finish": "Zakończ",
-    "stepOf": "Krok {{current}} z {{total}}",
-    "nextStep": "Następny krok"
-  },
   "lessonCard": {
     "audioIssueTitle": "Problem z odtwarzaniem audio",
-    "srLessonNumber": "Lekcja {{number}}: ",
     "ttsLessonIntro": "Lekcja {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Ćwiczenie: {{name}}. ",
     "ttsPurposePrefix": "Cel: {{purpose}}. ",
     "ariaLoadingAudio": "Wczytywanie audio",
     "ariaPauseAudio": "Wstrzymaj audio",
-    "ariaPlayAudio": "Odtwórz audio dla tej lekcji",
-    "exerciseLabel": "Ćwiczenie",
-    "purposeLabel": "Cel: {{purpose}}",
-    "instructionsLabel": "Instrukcje",
-    "optionalPractice": "Ćwiczenie dodatkowe"
+    "ariaPlayAudio": "Odtwórz audio dla tej lekcji"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Rano",
-      "midday": "W ciągu dnia",
-      "evening": "Wieczorem",
-      "anytime": "Dowolna pora"
-    },
-    "audioIssueTitle": "Problem z odtwarzaniem audio",
-    "lessonFallbackTitle": "Lekcja {{number}}",
-    "lessonProgress": "Lekcja {{current}} z {{total}}",
-    "goToLesson": "Przejdź do lekcji {{number}}",
     "previous": "Wstecz",
     "next": "Dalej",
-    "takeYourTime": "Nie spiesz się z żadną lekcją.",
-    "whyThisHappens": "Dlaczego tak się dzieje",
-    "whatToDo": "Co robić",
-    "suggestedTime": "Sugerowany czas: {{time}}",
     "todaysAction": "Dzisiejsze działanie",
     "lowEnergyPrefix": "Jeśli dziś jest ciężko, to nadal się liczy:",
-    "buildingPattern": "Za każdym razem, gdy to ćwiczysz, budujesz wzorzec, na którym Twój umysł może polegać.",
-    "enoughForNow": "To wystarczy na teraz.",
-    "pause": "Pauza",
-    "listen": "Słuchaj",
-    "ttsWhyThisHappens": "Dlaczego tak się dzieje.",
     "ttsWhatToDo": "Co robić.",
-    "ttsLowEnergyPrefix": "Jeśli dziś jest ciężko, to nadal się liczy: {{option}}",
-    "estimatedDuration": "~5 min",
-    "references": "Źródła i dalsza lektura"
+    "ttsLowEnergyPrefix": "Jeśli dziś jest ciężko, to nadal się liczy: {{option}}"
   },
   "moduleFeedback": {
     "question": "Czy to dziś pomogło?",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "Powrót do {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Lekcja {{current}} z {{total}}",
-    "practiceWithGuidance": "Ćwicz z przewodnikiem (2 min)",
-    "completed": "Ukończono",
-    "markAsComplete": "Oznacz jako ukończone",
-    "completeAndContinue": "Ukończ moduł i przejdź dalej",
-    "finishLessonsFirst": "Przeczytaj wszystkie lekcje, aby ukończyć ten moduł."
+    "completed": "Ukończono"
   },
   "outcomeStatement": {
     "position": {
@@ -265,12 +213,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Gdy było już wcześniej trudno, to pomogło"
-  },
-  "timeAnchorBadge": {
-    "morning": "Poranny punkt zaczepienia",
-    "midday": "Reset w ciągu dnia",
-    "evening": "Wieczorne wyciszenie",
-    "anytime": "Dowolna pora"
   },
   "trackCompletionScreen": {
     "title": "Ukończyłeś/aś tę ścieżkę",
@@ -328,8 +270,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Ustabilizujmy się, zanim pójdziemy dalej.",
-    "slowMessage": "Zwalniamy tempo. To w porządku.",
-    "lowDaysCount": "Trudne dni też się liczą. To wystarczy na dziś."
+    "slowMessage": "Zwalniamy tempo. To w porządku."
   },
   "trackDetailView": {
     "crisisNoteBody": "Jeśli przeżywasz kryzys lub masz myśli o samookaleczeniu, skorzystaj ze strony <1>Uzyskaj pomoc teraz</1>, aby uzyskać natychmiastowe wsparcie.",

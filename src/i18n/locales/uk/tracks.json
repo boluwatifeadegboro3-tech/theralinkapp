@@ -175,69 +175,22 @@
     "ariaRemove": "Видалити з улюблених",
     "ariaAdd": "Додати до улюблених"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Знайдіть зручне положення. Дозвольте плечам опуститися.",
-      "t15": "Почніть помічати своє дихання. Не потрібно його змінювати.",
-      "t30": "З кожним видихом відпускайте трохи більше.",
-      "t45": "У вас чудово виходить. Просто будьте тут.",
-      "t60": "Половина шляху позаду. Зверніть увагу, як тепер почувається ваше тіло.",
-      "t75": "Дозвольте будь-яким думкам пропливати, як хмари.",
-      "t90": "Поверніть свою увагу до цього моменту.",
-      "t105": "Майже готово. Ви залишилися з цим."
-    },
-    "practiceComplete": "Практику завершено",
-    "stayedPresent": "Ви залишалися присутні {{minutes}} хвилин. Для цього потрібна сила.",
-    "breatheIn": "Вдихніть...",
-    "hold": "Затримайте...",
-    "breatheOut": "Видихніть...",
-    "noPressure": "Без тиску. Закрийте будь-коли.",
-    "finish": "Завершити",
-    "stepOf": "Крок {{current}} з {{total}}",
-    "nextStep": "Наступний крок"
-  },
   "lessonCard": {
     "audioIssueTitle": "Проблема з відтворенням аудіо",
-    "srLessonNumber": "Урок {{number}}: ",
     "ttsLessonIntro": "Урок {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Вправа: {{name}}. ",
     "ttsPurposePrefix": "Мета: {{purpose}}. ",
     "ariaLoadingAudio": "Завантаження аудіо",
     "ariaPauseAudio": "Призупинити аудіо",
-    "ariaPlayAudio": "Відтворити аудіо для цього уроку",
-    "exerciseLabel": "Вправа",
-    "purposeLabel": "Мета: {{purpose}}",
-    "instructionsLabel": "Інструкції",
-    "optionalPractice": "Необов'язкова практика"
+    "ariaPlayAudio": "Відтворити аудіо для цього уроку"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Вранці",
-      "midday": "Опівдні",
-      "evening": "Ввечері",
-      "anytime": "Будь-коли"
-    },
-    "audioIssueTitle": "Проблема з відтворенням аудіо",
-    "lessonFallbackTitle": "Урок {{number}}",
-    "lessonProgress": "Урок {{current}} з {{total}}",
-    "goToLesson": "Перейти до уроку {{number}}",
     "previous": "Назад",
     "next": "Далі",
-    "takeYourTime": "Не поспішайте з кожним уроком.",
-    "whyThisHappens": "Чому це відбувається",
-    "whatToDo": "Що робити",
-    "suggestedTime": "Рекомендований час: {{time}}",
-    "estimatedDuration": "~5 хв",
     "todaysAction": "Дія на сьогодні",
     "lowEnergyPrefix": "Якщо сьогодні важко, це все одно рахується:",
-    "buildingPattern": "Кожного разу, коли ви практикуєте це, ви створюєте патерн, на який може покладатися ваш розум.",
-    "enoughForNow": "Цього достатньо на зараз.",
-    "pause": "Пауза",
-    "listen": "Слухати",
-    "ttsWhyThisHappens": "Чому це відбувається.",
     "ttsWhatToDo": "Що робити.",
-    "ttsLowEnergyPrefix": "Якщо сьогодні важко, це все одно рахується: {{option}}",
-    "references": "Джерела та додаткове читання"
+    "ttsLowEnergyPrefix": "Якщо сьогодні важко, це все одно рахується: {{option}}"
   },
   "moduleFeedback": {
     "question": "Це допомогло вам сьогодні?",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "Назад до {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Урок {{current}} з {{total}}",
-    "practiceWithGuidance": "Практика з підказками (2 хв)",
-    "completed": "Завершено",
-    "markAsComplete": "Позначити як завершене",
-    "completeAndContinue": "Завершити модуль і продовжити",
-    "finishLessonsFirst": "Прочитайте всі уроки, щоб завершити цей модуль."
+    "completed": "Завершено"
   },
   "outcomeStatement": {
     "position": {
@@ -265,12 +213,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Коли раніше було важко, це допомогло"
-  },
-  "timeAnchorBadge": {
-    "morning": "Ранкова опора",
-    "midday": "Обіднє перезавантаження",
-    "evening": "Вечірнє завершення дня",
-    "anytime": "Будь-коли"
   },
   "trackCompletionScreen": {
     "title": "Ви завершили цей маршрут",
@@ -328,8 +270,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Давай стабілізуємося, перш ніж рухатися далі.",
-    "slowMessage": "Ми зараз сповільнюємося. Це нормально.",
-    "lowDaysCount": "Важкі дні теж мають значення. Цього достатньо на сьогодні."
+    "slowMessage": "Ми зараз сповільнюємося. Це нормально."
   },
   "trackDetailView": {
     "crisisNoteBody": "Якщо ти переживаєш кризу або думаєш про самоушкодження, будь ласка, скористайся сторінкою <1>Отримати допомогу зараз</1> для негайної підтримки.",

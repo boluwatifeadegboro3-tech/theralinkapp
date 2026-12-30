@@ -1689,7 +1689,6 @@
   "Change Readiness Worksheet": "Робочий аркуш готовності до змін",
   "Loading…": "Завантаження…",
   "Start": "Початок",
-  "Reset": "Перезавантажити",
   "My programme": "Моя програма",
   "Overall wellbeing": "Загальне благополуччя",
   "Wellbeing": "Благополуччя",
@@ -2767,11 +2766,7 @@
   "{{milestone}}% Complete": "Завершено {{milestone}}%",
   "{{done}} of {{total}} modules completed": "Завершено модулів: {{done}} із {{total}}",
   "References": "Джерела",
-  "Steps: {{done}} of {{total}} done": "Кроки: виконано {{done}} із {{total}}",
   "Practice complete. Nice work taking the time.": "Практику завершено. Чудово, що ви знайшли на це час.",
-  "Practice timer": "Таймер практики",
-  "Timer length": "Тривалість таймера",
-  "Time is up": "Час вийшов",
   "See all {{number}} steps": "Переглянути всі кроки ({{number}})",
   "Your courses": "Ваші курси",
   "Pick up where you left off.": "Продовжте з того місця, де зупинилися.",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Робота з думками",
   "Feelings and habits": "Почуття та звички",
   "People and connection": "Люди та близькість",
-  "Now try this": "Тепер спробуйте це",
   "Self-kindness": "Доброта до себе",
   "Mood lifters": "Для настрою",
   "Focus and work": "Фокус і робота",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Продовжити з уроку {{number}}",
   "Exercises for this course": "Вправи до цього курсу",
   "This is self-help, not therapy or medical care.": "Це самодопомога, а не терапія чи медична допомога.",
-  "Lesson {{number}} of {{total}}": "Урок {{number}} з {{total}}"
+  "Lesson {{number}} of {{total}}": "Урок {{number}} з {{total}}",
+  "Try it, if you like": "Спробуйте, якщо хочете",
+  "Finish lesson": "Завершити урок",
+  "Sources": "Джерела"
 }

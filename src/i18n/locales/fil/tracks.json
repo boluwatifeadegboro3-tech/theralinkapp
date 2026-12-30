@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Magpakatatag muna tayo bago magpatuloy.",
-    "slowMessage": "Dahan-dahan muna tayo. Okay lang iyon.",
-    "lowDaysCount": "Mahalaga rin ang mabibigat na araw. Sapat na ito para ngayong araw."
+    "slowMessage": "Dahan-dahan muna tayo. Okay lang iyon."
   },
   "trackDetailView": {
     "crisisNoteBody": "Kung ikaw ay nasa krisis o nag-iisip na saktan ang iyong sarili, pakigamit ang pahinang <1>Humingi ng Tulong Ngayon</1> para sa agarang suporta.",
@@ -184,69 +183,22 @@
     "ariaRemove": "Alisin sa mga paborito",
     "ariaAdd": "Idagdag sa mga paborito"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Humanap ng komportableng posisyon. Hayaang bumaba ang iyong mga balikat.",
-      "t15": "Simulang pansinin ang iyong paghinga. Hindi kailangang baguhin ito.",
-      "t30": "Sa bawat pagbuga, bumitaw nang kaunti pa.",
-      "t45": "Ang galing mo. Narito ka lang.",
-      "t60": "Nasa kalahati ka na. Pansinin ang nararamdaman ng iyong katawan ngayon.",
-      "t75": "Hayaang dumaan ang anumang iniisip na parang mga ulap.",
-      "t90": "Ibinabalik ang iyong atensyon sa sandaling ito.",
-      "t105": "Malapit na. Nanatili ka rito."
-    },
-    "practiceComplete": "Tapos na ang Pagsasanay",
-    "stayedPresent": "Nanatili kang presente nang {{minutes}} minuto. Nangangailangan iyon ng lakas.",
-    "breatheIn": "Lumanghap...",
-    "hold": "Pigilan...",
-    "breatheOut": "Bumuga...",
-    "noPressure": "Walang pressure. Isara anumang oras.",
-    "finish": "Tapusin",
-    "stepOf": "Hakbang {{current}} sa {{total}}",
-    "nextStep": "Susunod na hakbang"
-  },
   "lessonCard": {
     "audioIssueTitle": "Problema sa pag-play ng audio",
-    "srLessonNumber": "Aralin {{number}}:",
     "ttsLessonIntro": "Aralin {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Ehersisyo: {{name}}.",
     "ttsPurposePrefix": "Layunin: {{purpose}}.",
     "ariaLoadingAudio": "Nilo-load ang audio",
     "ariaPauseAudio": "I-pause ang audio",
-    "ariaPlayAudio": "I-play ang audio para sa araling ito",
-    "exerciseLabel": "Ehersisyo",
-    "purposeLabel": "Layunin: {{purpose}}",
-    "instructionsLabel": "Mga Tagubilin",
-    "optionalPractice": "Opsyonal na practice"
+    "ariaPlayAudio": "I-play ang audio para sa araling ito"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Umaga",
-      "midday": "Tanghali",
-      "evening": "Gabi",
-      "anytime": "Anumang oras"
-    },
-    "audioIssueTitle": "Problema sa pag-play ng audio",
-    "lessonFallbackTitle": "Aralin {{number}}",
-    "lessonProgress": "Aralin {{current}} sa {{total}}",
-    "goToLesson": "Pumunta sa aralin {{number}}",
     "previous": "Nakaraan",
     "next": "Susunod",
-    "takeYourTime": "Huwag magmadali sa bawat aralin.",
-    "whyThisHappens": "Bakit ito nangyayari",
-    "whatToDo": "Ano ang gagawin",
-    "suggestedTime": "Iminumungkahing oras: {{time}}",
-    "estimatedDuration": "~5 min",
     "todaysAction": "Ang aksyon ngayong araw",
     "lowEnergyPrefix": "Kung mabigat ang pakiramdam ngayong araw, mahalaga pa rin ito:",
-    "buildingPattern": "Sa bawat pagsasanay mo nito, bumubuo ka ng pattern na maaasahan ng iyong isip.",
-    "enoughForNow": "Sapat na ito sa ngayon.",
-    "pause": "I-pause",
-    "listen": "Makinig",
-    "ttsWhyThisHappens": "Bakit ito nangyayari.",
     "ttsWhatToDo": "Ano ang gagawin.",
-    "ttsLowEnergyPrefix": "Kung mabigat ang pakiramdam ngayong araw, mahalaga pa rin ito: {{option}}",
-    "references": "Mga sanggunian at karagdagang babasahin"
+    "ttsLowEnergyPrefix": "Kung mabigat ang pakiramdam ngayong araw, mahalaga pa rin ito: {{option}}"
   },
   "moduleFeedback": {
     "question": "Nakatulong ba ito ngayong araw?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "Bumalik sa {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Aralin {{current}} sa {{total}}",
-    "practiceWithGuidance": "Magsanay nang may Gabay (2 min)",
-    "completed": "Tapos na",
-    "markAsComplete": "Markahang Tapos",
-    "completeAndContinue": "Kumpletuhin ang module at magpatuloy",
-    "finishLessonsFirst": "Basahin ang bawat aralin para matapos ang module na ito."
+    "completed": "Tapos na"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Noong naging mahirap ito dati, ito ang nakatulong"
-  },
-  "timeAnchorBadge": {
-    "morning": "Angkla sa umaga",
-    "midday": "Reset sa tanghali",
-    "evening": "Pagpapahinga sa gabi",
-    "anytime": "Anumang oras"
   },
   "trackCompletionScreen": {
     "title": "Natapos mo ang track na ito",

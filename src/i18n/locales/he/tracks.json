@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "בואו נתייצב לפני שנתקדם.",
-    "slowMessage": "אנחנו לוקחים את זה לאט יותר. זה בסדר.",
-    "lowDaysCount": "גם ימים קשים נחשבים. זה מספיק להיום."
+    "slowMessage": "אנחנו לוקחים את זה לאט יותר. זה בסדר."
   },
   "trackDetailView": {
     "crisisNoteBody": "אם אתם במשבר או חושבים על פגיעה עצמית, אנא השתמשו בדף <1>קבלו עזרה עכשיו</1> לתמיכה מיידית.",
@@ -184,69 +183,22 @@
     "ariaRemove": "הסרה מהמועדפים",
     "ariaAdd": "הוספה למועדפים"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "מצאו תנוחה נוחה. תנו לכתפיים לרדת.",
-      "t15": "התחילו לשים לב לנשימה שלכם. אין צורך לשנות אותה.",
-      "t30": "עם כל נשיפה, שחררו עוד קצת.",
-      "t45": "אתם עושים עבודה נהדרת. פשוט היו כאן.",
-      "t60": "עברנו חצי דרך. שימו לב איך הגוף שלכם מרגיש עכשיו.",
-      "t75": "תנו למחשבות לחלוף כמו עננים.",
-      "t90": "מחזירים את תשומת הלב לרגע הזה.",
-      "t105": "כמעט שם. נשארתם עם זה."
-    },
-    "practiceComplete": "התרגול הושלם",
-    "stayedPresent": "נשארתם נוכחים במשך {{minutes}} דקות. זה דורש כוח.",
-    "breatheIn": "שאפו...",
-    "hold": "החזיקו...",
-    "breatheOut": "נשפו...",
-    "noPressure": "בלי לחץ. אפשר לסגור בכל עת.",
-    "finish": "סיום",
-    "stepOf": "שלב {{current}} מתוך {{total}}",
-    "nextStep": "השלב הבא"
-  },
   "lessonCard": {
     "audioIssueTitle": "בעיה בהשמעת השמע",
-    "srLessonNumber": "שיעור {{number}}: ",
     "ttsLessonIntro": "שיעור {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " תרגיל: {{name}}. ",
     "ttsPurposePrefix": "מטרה: {{purpose}}. ",
     "ariaLoadingAudio": "טוען שמע",
     "ariaPauseAudio": "השהיית השמע",
-    "ariaPlayAudio": "השמעת השמע של השיעור הזה",
-    "exerciseLabel": "תרגיל",
-    "purposeLabel": "מטרה: {{purpose}}",
-    "instructionsLabel": "הוראות",
-    "optionalPractice": "תרגול לבחירה"
+    "ariaPlayAudio": "השמעת השמע של השיעור הזה"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "בוקר",
-      "midday": "צהריים",
-      "evening": "ערב",
-      "anytime": "בכל עת"
-    },
-    "audioIssueTitle": "בעיה בהשמעת השמע",
-    "lessonFallbackTitle": "שיעור {{number}}",
-    "lessonProgress": "שיעור {{current}} מתוך {{total}}",
-    "goToLesson": "מעבר לשיעור {{number}}",
     "previous": "הקודם",
     "next": "הבא",
-    "takeYourTime": "קחו את הזמן עם כל שיעור.",
-    "whyThisHappens": "למה זה קורה",
-    "whatToDo": "מה לעשות",
-    "suggestedTime": "זמן מוצע: {{time}}",
-    "estimatedDuration": "~5 דק'",
     "todaysAction": "הפעולה של היום",
     "lowEnergyPrefix": "אם היום מרגיש כבד, גם זה נחשב:",
-    "buildingPattern": "בכל פעם שאתם מתרגלים את זה, אתם בונים דפוס שהמוח שלכם יכול לסמוך עליו.",
-    "enoughForNow": "זה מספיק לעכשיו.",
-    "pause": "השהיה",
-    "listen": "האזנה",
-    "ttsWhyThisHappens": "למה זה קורה.",
     "ttsWhatToDo": "מה לעשות.",
-    "ttsLowEnergyPrefix": "אם היום מרגיש כבד, גם זה נחשב: {{option}}",
-    "references": "מקורות וקריאה נוספת"
+    "ttsLowEnergyPrefix": "אם היום מרגיש כבד, גם זה נחשב: {{option}}"
   },
   "moduleFeedback": {
     "question": "האם זה עזר היום?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "חזרה אל {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · שיעור {{current}} מתוך {{total}}",
-    "practiceWithGuidance": "תרגול מודרך (2 דק')",
-    "completed": "הושלם",
-    "markAsComplete": "סימון כהושלם",
-    "completeAndContinue": "סיום היחידה והמשך",
-    "finishLessonsFirst": "קראו את כל השיעורים כדי לסיים את היחידה הזו."
+    "completed": "הושלם"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "כשזה היה קשה בעבר, זה עזר"
-  },
-  "timeAnchorBadge": {
-    "morning": "עוגן בוקר",
-    "midday": "איפוס צהריים",
-    "evening": "הירגעות ערב",
-    "anytime": "בכל עת"
   },
   "trackCompletionScreen": {
     "title": "השלמתם את המסלול הזה",

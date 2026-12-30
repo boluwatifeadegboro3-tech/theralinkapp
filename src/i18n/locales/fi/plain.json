@@ -2198,11 +2198,7 @@
   "{{milestone}}% Complete": "{{milestone}} % valmiina",
   "{{done}} of {{total}} modules completed": "{{done}}/{{total}} osiota valmiina",
   "References": "Lähteet",
-  "Steps: {{done}} of {{total}} done": "Vaiheet: {{done}}/{{total}} tehty",
   "Practice complete. Nice work taking the time.": "Harjoitus valmis. Hienoa, että annoit sille aikaa.",
-  "Practice timer": "Harjoituksen ajastin",
-  "Timer length": "Ajastimen kesto",
-  "Time is up": "Aika loppui",
   "See all {{number}} steps": "Näytä kaikki {{number}} vaihetta",
   "Your courses": "Kurssisi",
   "Pick up where you left off.": "Jatka siitä, mihin jäit.",
@@ -2680,7 +2676,6 @@
   "Change Readiness Worksheet": "Muutosvalmiuden työkirja",
   "Loading…": "Ladataan…",
   "Start": "Aloitus",
-  "Reset": "Palauta",
   "My programme": "Oma ohjelma",
   "Overall wellbeing": "Kokonaishyvinvointi",
   "Wellbeing": "Hyvinvointi",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Ajatusten kanssa työskentely",
   "Feelings and habits": "Tunteet ja tavat",
   "People and connection": "Ihmiset ja yhteys",
-  "Now try this": "Kokeile nyt tätä",
   "Self-kindness": "Lempeys itseä kohtaan",
   "Mood lifters": "Mielialan nostajat",
   "Focus and work": "Keskittyminen ja työ",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Jatka oppitunnista {{number}}",
   "Exercises for this course": "Harjoituksia tälle kurssille",
   "This is self-help, not therapy or medical care.": "Tämä on omahoitoa, ei terapiaa tai lääketieteellistä hoitoa.",
-  "Lesson {{number}} of {{total}}": "Oppitunti {{number}}/{{total}}"
+  "Lesson {{number}} of {{total}}": "Oppitunti {{number}}/{{total}}",
+  "Try it, if you like": "Kokeile, jos haluat",
+  "Finish lesson": "Päätä oppitunti",
+  "Sources": "Lähteet"
 }

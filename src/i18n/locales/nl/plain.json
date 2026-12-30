@@ -3099,11 +3099,7 @@
   "{{milestone}}% Complete": "{{milestone}}% voltooid",
   "{{done}} of {{total}} modules completed": "{{done}} van {{total}} modules voltooid",
   "References": "Bronnen",
-  "Steps: {{done}} of {{total}} done": "Stappen: {{done}} van {{total}} gedaan",
   "Practice complete. Nice work taking the time.": "Oefening afgerond. Fijn dat je er de tijd voor nam.",
-  "Practice timer": "Oefentimer",
-  "Timer length": "Duur van de timer",
-  "Time is up": "De tijd is om",
   "See all {{number}} steps": "Alle {{number}} stappen bekijken",
   "Your courses": "Je cursussen",
   "Pick up where you left off.": "Ga verder waar je gebleven was.",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "Werkblad Veranderbereidheid",
   "Loading…": "Laden…",
   "Start": "Starten",
-  "Reset": "Reset",
   "My programme": "Mijn programma",
   "Overall wellbeing": "Algeheel welzijn",
   "Wellbeing": "Welzijn",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Werken met gedachten",
   "Feelings and habits": "Gevoelens en gewoontes",
   "People and connection": "Mensen en verbinding",
-  "Now try this": "Probeer dit nu",
   "Self-kindness": "Mild voor jezelf",
   "Mood lifters": "Stemmingsoppeppers",
   "Focus and work": "Focus en werk",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Verder met les {{number}}",
   "Exercises for this course": "Oefeningen bij deze cursus",
   "This is self-help, not therapy or medical care.": "Dit is zelfhulp, geen therapie of medische zorg.",
-  "Lesson {{number}} of {{total}}": "Les {{number}} van {{total}}"
+  "Lesson {{number}} of {{total}}": "Les {{number}} van {{total}}",
+  "Try it, if you like": "Probeer het, als je wilt",
+  "Finish lesson": "Les afronden",
+  "Sources": "Bronnen"
 }

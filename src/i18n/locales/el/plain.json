@@ -2819,11 +2819,7 @@
   "{{milestone}}% Complete": "Ολοκληρώθηκε {{milestone}}%",
   "{{done}} of {{total}} modules completed": "Ολοκληρώθηκαν {{done}} από {{total}} ενότητες",
   "References": "Πηγές",
-  "Steps: {{done}} of {{total}} done": "Βήματα: έγιναν {{done}} από {{total}}",
   "Practice complete. Nice work taking the time.": "Η εξάσκηση ολοκληρώθηκε. Μπράβο που αφιερώσατε χρόνο.",
-  "Practice timer": "Χρονόμετρο εξάσκησης",
-  "Timer length": "Διάρκεια χρονομέτρου",
-  "Time is up": "Ο χρόνος τελείωσε",
   "See all {{number}} steps": "Δείτε και τα {{number}} βήματα",
   "Your courses": "Τα μαθήματά σας",
   "Pick up where you left off.": "Συνεχίστε από εκεί που σταματήσατε.",
@@ -3728,7 +3724,6 @@
   "Change Readiness Worksheet": "Φύλλο Ετοιμότητας για Αλλαγή",
   "Loading…": "Φόρτωση…",
   "Start": "Έναρξη",
-  "Reset": "Επαναφορά",
   "My programme": "Το πρόγραμμά μου",
   "Overall wellbeing": "Συνολική ευεξία",
   "Wellbeing": "Ευεξία",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Δουλεύοντας με τις σκέψεις",
   "Feelings and habits": "Συναισθήματα και συνήθειες",
   "People and connection": "Άνθρωποι και σύνδεση",
-  "Now try this": "Τώρα δοκίμασε αυτό",
   "Self-kindness": "Καλοσύνη στον εαυτό",
   "Mood lifters": "Για τη διάθεση",
   "Focus and work": "Συγκέντρωση και δουλειά",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Συνέχεια με το μάθημα {{number}}",
   "Exercises for this course": "Ασκήσεις για αυτή τη σειρά μαθημάτων",
   "This is self-help, not therapy or medical care.": "Αυτό είναι αυτοβοήθεια, όχι θεραπεία ή ιατρική φροντίδα.",
-  "Lesson {{number}} of {{total}}": "Μάθημα {{number}} από {{total}}"
+  "Lesson {{number}} of {{total}}": "Μάθημα {{number}} από {{total}}",
+  "Try it, if you like": "Δοκιμάστε το, αν θέλετε",
+  "Finish lesson": "Ολοκλήρωση μαθήματος",
+  "Sources": "Πηγές"
 }

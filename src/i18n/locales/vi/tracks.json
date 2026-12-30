@@ -175,69 +175,22 @@
     "ariaRemove": "Xóa khỏi mục yêu thích",
     "ariaAdd": "Thêm vào mục yêu thích"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Tìm một tư thế thoải mái. Để vai bạn thả lỏng xuống.",
-      "t15": "Bắt đầu chú ý đến hơi thở của bạn. Không cần thay đổi nó.",
-      "t30": "Với mỗi lần thở ra, hãy buông bỏ thêm một chút.",
-      "t45": "Bạn đang làm rất tốt. Chỉ cần ở đây thôi.",
-      "t60": "Đã đi được nửa chặng đường. Hãy để ý cơ thể bạn cảm thấy thế nào bây giờ.",
-      "t75": "Hãy để mọi suy nghĩ trôi qua như những đám mây.",
-      "t90": "Đưa sự chú ý của bạn trở lại khoảnh khắc này.",
-      "t105": "Sắp xong rồi. Bạn đã kiên trì với nó."
-    },
-    "practiceComplete": "Đã hoàn thành bài luyện tập",
-    "stayedPresent": "Bạn đã hiện diện trong {{minutes}} phút. Điều đó cần sự kiên cường.",
-    "breatheIn": "Hít vào...",
-    "hold": "Giữ hơi...",
-    "breatheOut": "Thở ra...",
-    "noPressure": "Không áp lực. Đóng lại bất cứ lúc nào.",
-    "finish": "Hoàn tất",
-    "stepOf": "Bước {{current}}/{{total}}",
-    "nextStep": "Bước tiếp theo"
-  },
   "lessonCard": {
     "audioIssueTitle": "Sự cố phát âm thanh",
-    "srLessonNumber": "Bài {{number}}: ",
     "ttsLessonIntro": "Bài {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Bài tập: {{name}}. ",
     "ttsPurposePrefix": "Mục đích: {{purpose}}. ",
     "ariaLoadingAudio": "Đang tải âm thanh",
     "ariaPauseAudio": "Tạm dừng âm thanh",
-    "ariaPlayAudio": "Phát âm thanh cho bài học này",
-    "exerciseLabel": "Bài tập",
-    "purposeLabel": "Mục đích: {{purpose}}",
-    "instructionsLabel": "Hướng dẫn",
-    "optionalPractice": "Bài thực hành không bắt buộc"
+    "ariaPlayAudio": "Phát âm thanh cho bài học này"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Buổi sáng",
-      "midday": "Giữa trưa",
-      "evening": "Buổi tối",
-      "anytime": "Bất cứ lúc nào"
-    },
-    "audioIssueTitle": "Sự cố phát âm thanh",
-    "lessonFallbackTitle": "Bài {{number}}",
-    "lessonProgress": "Bài {{current}}/{{total}}",
-    "goToLesson": "Đến bài {{number}}",
     "previous": "Trước",
     "next": "Tiếp theo",
-    "takeYourTime": "Hãy dành thời gian cho mỗi bài học.",
-    "whyThisHappens": "Vì sao điều này xảy ra",
-    "whatToDo": "Nên làm gì",
-    "suggestedTime": "Thời gian gợi ý: {{time}}",
-    "estimatedDuration": "~5 phút",
     "todaysAction": "Hành động hôm nay",
     "lowEnergyPrefix": "Nếu hôm nay cảm thấy nặng nề, điều này vẫn có giá trị:",
-    "buildingPattern": "Mỗi lần bạn luyện tập điều này, bạn đang xây dựng một khuôn mẫu mà tâm trí bạn có thể tin cậy.",
-    "enoughForNow": "Như vậy là đủ cho lúc này.",
-    "pause": "Tạm dừng",
-    "listen": "Nghe",
-    "ttsWhyThisHappens": "Vì sao điều này xảy ra.",
     "ttsWhatToDo": "Nên làm gì.",
-    "ttsLowEnergyPrefix": "Nếu hôm nay cảm thấy nặng nề, điều này vẫn có giá trị: {{option}}",
-    "references": "Tài liệu tham khảo và đọc thêm"
+    "ttsLowEnergyPrefix": "Nếu hôm nay cảm thấy nặng nề, điều này vẫn có giá trị: {{option}}"
   },
   "moduleFeedback": {
     "question": "Điều này có giúp ích hôm nay không?",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "Quay lại {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Bài {{current}}/{{total}}",
-    "practiceWithGuidance": "Luyện tập có hướng dẫn (2 phút)",
-    "completed": "Đã hoàn thành",
-    "markAsComplete": "Đánh dấu đã hoàn thành",
-    "completeAndContinue": "Hoàn thành học phần và tiếp tục",
-    "finishLessonsFirst": "Đọc hết các bài học để hoàn thành học phần này."
+    "completed": "Đã hoàn thành"
   },
   "outcomeStatement": {
     "position": {
@@ -265,12 +213,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Khi điều này khó khăn trước đây, đây là điều đã giúp ích"
-  },
-  "timeAnchorBadge": {
-    "morning": "Mốc buổi sáng",
-    "midday": "Tái lập giữa trưa",
-    "evening": "Thư giãn buổi tối",
-    "anytime": "Bất cứ lúc nào"
   },
   "trackCompletionScreen": {
     "title": "Bạn đã hoàn thành hành trình này",
@@ -326,8 +268,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Hãy ổn định trước khi tiếp tục tiến lên.",
-    "slowMessage": "Chúng ta đang đi chậm lại. Điều đó không sao cả.",
-    "lowDaysCount": "Những ngày khó khăn cũng có giá trị. Như vậy là đủ cho hôm nay."
+    "slowMessage": "Chúng ta đang đi chậm lại. Điều đó không sao cả."
   },
   "trackDetailView": {
     "crisisNoteBody": "Nếu bạn đang trong tình trạng khủng hoảng hoặc có ý nghĩ tự làm hại bản thân, vui lòng sử dụng trang <1>Nhận trợ giúp ngay</1> để được hỗ trợ ngay lập tức.",

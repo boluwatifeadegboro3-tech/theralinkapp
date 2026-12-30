@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Tutulie kabla ya kuendelea mbele.",
-    "slowMessage": "Tunachukua hatua pole pole. Hiyo ni sawa.",
-    "lowDaysCount": "Siku za nguvu kidogo zinahesabika. Hii inatosha kwa leo."
+    "slowMessage": "Tunachukua hatua pole pole. Hiyo ni sawa."
   },
   "trackDetailView": {
     "crisisNoteBody": "Ikiwa uko katika dharura au unafikiria kujidhuru, tafadhali tumia ukurasa wa <1>Pata Msaada Sasa</1> kwa msaada wa haraka.",
@@ -184,69 +183,22 @@
     "ariaRemove": "Ondoa kwenye vipendwa",
     "ariaAdd": "Ongeza kwenye vipendwa"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Tafuta nafasi ya kustarehe. Acha mabega yako yalegee.",
-      "t15": "Anza kuangalia upumuaji wako. Hakuna haja ya kuubadilisha.",
-      "t30": "Kwa kila pumzi unayotoa, legea kidogo zaidi.",
-      "t45": "Unafanya vizuri sana. Kuwa hapa tu.",
-      "t60": "Umefika katikati. Angalia jinsi mwili wako unavyojisikia sasa.",
-      "t75": "Acha mawazo yoyote yapite kama mawingu.",
-      "t90": "Rudisha umakini wako kwenye wakati huu.",
-      "t105": "Karibu kufika. Umedumu nalo."
-    },
-    "practiceComplete": "Mazoezi Yamekamilika",
-    "stayedPresent": "Umedumu ukiwa hapa kwa dakika {{minutes}}. Hilo linahitaji nguvu.",
-    "breatheIn": "Vuta pumzi...",
-    "hold": "Shikilia...",
-    "breatheOut": "Toa pumzi...",
-    "noPressure": "Hakuna shinikizo. Funga wakati wowote.",
-    "finish": "Maliza",
-    "stepOf": "Hatua ya {{current}} kati ya {{total}}",
-    "nextStep": "Hatua inayofuata"
-  },
   "lessonCard": {
     "audioIssueTitle": "Tatizo la kucheza sauti",
-    "srLessonNumber": "Somo {{number}}: ",
     "ttsLessonIntro": "Somo {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Zoezi: {{name}}. ",
     "ttsPurposePrefix": "Lengo: {{purpose}}. ",
     "ariaLoadingAudio": "Inapakia sauti",
     "ariaPauseAudio": "Simamisha sauti",
-    "ariaPlayAudio": "Cheza sauti kwa somo hili",
-    "exerciseLabel": "Zoezi",
-    "purposeLabel": "Lengo: {{purpose}}",
-    "instructionsLabel": "Maelekezo",
-    "optionalPractice": "Zoezi la hiari"
+    "ariaPlayAudio": "Cheza sauti kwa somo hili"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Asubuhi",
-      "midday": "Mchana",
-      "evening": "Jioni",
-      "anytime": "Wakati Wowote"
-    },
-    "audioIssueTitle": "Tatizo la kucheza sauti",
-    "lessonFallbackTitle": "Somo {{number}}",
-    "lessonProgress": "Somo {{current}} la {{total}}",
-    "goToLesson": "Enda kwenye somo {{number}}",
     "previous": "Iliyotangulia",
     "next": "Inayofuata",
-    "takeYourTime": "Chukua muda wako na kila somo.",
-    "whyThisHappens": "Kwa nini hii hutokea",
-    "whatToDo": "Nini cha kufanya",
-    "suggestedTime": "Muda unaopendekezwa: {{time}}",
-    "estimatedDuration": "~dakika 5",
     "todaysAction": "Hatua ya leo",
     "lowEnergyPrefix": "Ikiwa leo inahisi nzito, hii bado inahesabika:",
-    "buildingPattern": "Kila wakati unapofanya mazoezi ya hili, unajenga mfumo akili yako inaweza kuutegemea.",
-    "enoughForNow": "Hii inatosha kwa sasa.",
-    "pause": "Simamisha",
-    "listen": "Sikiliza",
-    "ttsWhyThisHappens": "Kwa nini hii hutokea.",
     "ttsWhatToDo": "Nini cha kufanya.",
-    "ttsLowEnergyPrefix": "Ikiwa leo inahisi nzito, hii bado inahesabika: {{option}}",
-    "references": "Marejeo na usomaji zaidi"
+    "ttsLowEnergyPrefix": "Ikiwa leo inahisi nzito, hii bado inahesabika: {{option}}"
   },
   "moduleFeedback": {
     "question": "Je, hii ilisaidia leo?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "Rudi kwa {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Somo {{current}} la {{total}}",
-    "practiceWithGuidance": "Fanya Mazoezi na Mwongozo (dakika 2)",
-    "completed": "Imekamilika",
-    "markAsComplete": "Weka Alama Imekamilika",
-    "completeAndContinue": "Kamilisha moduli na uendelee",
-    "finishLessonsFirst": "Soma kila somo ili kumaliza moduli hii."
+    "completed": "Imekamilika"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Hili lilisaidia hapo awali ilipokuwa ngumu"
-  },
-  "timeAnchorBadge": {
-    "morning": "Nukta ya asubuhi",
-    "midday": "Urejeshaji wa mchana",
-    "evening": "Upumzishaji wa jioni",
-    "anytime": "Wakati wowote"
   },
   "trackCompletionScreen": {
     "title": "Umekamilisha njia hii",

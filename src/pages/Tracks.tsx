@@ -11,7 +11,6 @@ import { toast } from '@/hooks/use-toast';
 
 import {
   ModuleFeedback,
-  GuidedPracticeTimer,
   TrackCompletionScreen,
   
   MilestoneModal,
@@ -511,16 +510,6 @@ export default function Tracks() {
     }
   };
 
-  const [practiceExercise, setPracticeExercise] = useState<{ name: string; purpose?: string; instructions: string[] | string } | null>(null);
-  const handleSilentTimer = (exercise?: { name: string; purpose?: string; instructions: string[] | string }) => {
-    setPracticeExercise(exercise ?? null);
-    setViewState('silent-timer');
-  };
-
-  const handleSilentTimerComplete = () => {
-    setViewState('module-view');
-  };
-
   const handleTrackCompletionAction = (action: 'repeat' | 'next' | 'circle') => {
     if (action === 'repeat') {
       if (selectedTrack) showCourse(selectedTrack);
@@ -581,23 +570,6 @@ export default function Tracks() {
     );
   }
 
-  // Guided Practice Timer View
-  if (viewState === 'silent-timer' && selectedModule) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <div className="max-w-md w-full">
-          <GuidedPracticeTimer
-            onComplete={handleSilentTimerComplete}
-            onCancel={() => setViewState('module-view')}
-            exerciseText={selectedModule.exercise_text}
-            exercise={practiceExercise ?? undefined}
-            duration={120}
-          />
-        </div>
-      </div>
-    );
-  }
-
   // Module Feedback View
   if (viewState === 'module-feedback' && selectedModule) {
     return (
@@ -621,7 +593,6 @@ export default function Tracks() {
           track={selectedTrack}
           module={selectedModule}
           trackModules={getTrackModules(selectedTrack.id)}
-          trackProgress={trackProgress}
           helpfulActions={helpfulActions}
           bookmarkedModules={bookmarkedModules}
           isCompleted={isModuleCompleted(selectedModule.id)}
@@ -636,7 +607,6 @@ export default function Tracks() {
             showCourse(selectedTrack);
           }}
           onComplete={() => handleCompleteModule(selectedModule.id)}
-          onSilentTimer={handleSilentTimer}
           onBookmarkToggle={(isBookmarked) => {
             setBookmarkedModules(prev => {
               const newSet = new Set(prev);

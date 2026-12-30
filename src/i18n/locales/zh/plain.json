@@ -4882,11 +4882,7 @@
   "{{milestone}}% Complete": "已完成 {{milestone}}%",
   "{{done}} of {{total}} modules completed": "{{total}} 个单元中已完成 {{done}} 个",
   "References": "参考资料",
-  "Steps: {{done}} of {{total}} done": "步骤：{{total}} 步中已完成 {{done}} 步",
   "Practice complete. Nice work taking the time.": "练习完成。愿意花这段时间，做得很好。",
-  "Practice timer": "练习计时器",
-  "Timer length": "计时长度",
-  "Time is up": "时间到",
   "See all {{number}} steps": "查看全部 {{number}} 个步骤",
   "Your courses": "你的课程",
   "Pick up where you left off.": "从上次停下的地方继续。",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "改变准备度评估表",
   "Loading…": "正在加载…",
   "Start": "开始",
-  "Reset": "重新调整",
   "My programme": "我的计划",
   "Overall wellbeing": "整体健康状况",
   "Wellbeing": "幸福感",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "与想法相处",
   "Feelings and habits": "情绪与习惯",
   "People and connection": "人与联结",
-  "Now try this": "现在试试这个",
   "Self-kindness": "善待自己",
   "Mood lifters": "提振情绪",
   "Focus and work": "专注与工作",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "继续第 {{number}} 课",
   "Exercises for this course": "本课程的练习",
   "This is self-help, not therapy or medical care.": "这是自助内容，不是心理治疗或医疗服务。",
-  "Lesson {{number}} of {{total}}": "第 {{number}} 课，共 {{total}} 课"
+  "Lesson {{number}} of {{total}}": "第 {{number}} 课，共 {{total}} 课",
+  "Try it, if you like": "愿意的话，可以试试",
+  "Finish lesson": "完成本课",
+  "Sources": "来源"
 }

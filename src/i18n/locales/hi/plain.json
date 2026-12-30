@@ -2174,11 +2174,7 @@
   "{{milestone}}% Complete": "{{milestone}}% पूरा",
   "{{done}} of {{total}} modules completed": "{{total}} में से {{done}} मॉड्यूल पूरे हुए",
   "References": "संदर्भ",
-  "Steps: {{done}} of {{total}} done": "चरण: {{total}} में से {{done}} पूरे",
   "Practice complete. Nice work taking the time.": "अभ्यास पूरा हुआ। समय निकालने के लिए शाबाश।",
-  "Practice timer": "अभ्यास टाइमर",
-  "Timer length": "टाइमर की अवधि",
-  "Time is up": "समय पूरा हुआ",
   "See all {{number}} steps": "सभी {{number}} कदम देखें",
   "Your courses": "आपके कोर्स",
   "Pick up where you left off.": "जहाँ छोड़ा था, वहीं से शुरू करें।",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "बदलाव तत्परता वर्कशीट",
   "Loading…": "लोड हो रहा है…",
   "Start": "शुरुआत",
-  "Reset": "रीसेट करें",
   "My programme": "मेरा प्रोग्राम",
   "Overall wellbeing": "समग्र सेहत",
   "Wellbeing": "भलाई",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "विचारों के साथ काम",
   "Feelings and habits": "भावनाएँ और आदतें",
   "People and connection": "लोग और जुड़ाव",
-  "Now try this": "अब यह आज़माएँ",
   "Self-kindness": "खुद के प्रति दया",
   "Mood lifters": "मूड बेहतर करने वाले",
   "Focus and work": "ध्यान और काम",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "पाठ {{number}} से आगे बढ़ें",
   "Exercises for this course": "इस कोर्स के अभ्यास",
   "This is self-help, not therapy or medical care.": "यह स्व-सहायता है, थेरेपी या चिकित्सा देखभाल नहीं।",
-  "Lesson {{number}} of {{total}}": "पाठ {{number}} / {{total}}"
+  "Lesson {{number}} of {{total}}": "पाठ {{number}} / {{total}}",
+  "Try it, if you like": "चाहें तो आज़माएँ",
+  "Finish lesson": "पाठ पूरा करें",
+  "Sources": "स्रोत"
 }

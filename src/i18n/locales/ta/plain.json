@@ -4340,11 +4340,7 @@
   "{{milestone}}% Complete": "{{milestone}}% முடிந்தது",
   "{{done}} of {{total}} modules completed": "{{total}} தொகுதிகளில் {{done}} முடிந்தன",
   "References": "மேற்கோள்கள்",
-  "Steps: {{done}} of {{total}} done": "படிகள்: {{total}}-இல் {{done}} முடிந்தன",
   "Practice complete. Nice work taking the time.": "பயிற்சி முடிந்தது. நேரம் ஒதுக்கியது நல்ல விஷயம்.",
-  "Practice timer": "பயிற்சி நேரங்காட்டி",
-  "Timer length": "நேரங்காட்டியின் கால அளவு",
-  "Time is up": "நேரம் முடிந்தது",
   "See all {{number}} steps": "{{number}} படிகளையும் காண்க",
   "Your courses": "உங்கள் பாடநெறிகள்",
   "Pick up where you left off.": "விட்ட இடத்திலிருந்து தொடருங்கள்.",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "மாற்றத்திற்கான தயார்நிலைப் பணித்தாள்",
   "Loading…": "ஏற்றப்படுகிறது…",
   "Start": "தொடக்கம்",
-  "Reset": "மீட்டமை",
   "My programme": "என் திட்டம்",
   "Overall wellbeing": "ஒட்டுமொத்த நல்வாழ்வு",
   "Wellbeing": "நல்வாழ்வு",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "எண்ணங்களுடன் வேலை",
   "Feelings and habits": "உணர்வுகளும் பழக்கங்களும்",
   "People and connection": "மனிதர்களும் இணைப்பும்",
-  "Now try this": "இப்போது இதை முயலுங்கள்",
   "Self-kindness": "தன்னிடம் கனிவு",
   "Mood lifters": "மனநிலை உயர்த்திகள்",
   "Focus and work": "கவனமும் வேலையும்",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "பாடம் {{number}}-இலிருந்து தொடரவும்",
   "Exercises for this course": "இந்தப் பாடநெறிக்கான பயிற்சிகள்",
   "This is self-help, not therapy or medical care.": "இது சுய உதவி, சிகிச்சையோ மருத்துவப் பராமரிப்போ அல்ல.",
-  "Lesson {{number}} of {{total}}": "பாடம் {{number}} / {{total}}"
+  "Lesson {{number}} of {{total}}": "பாடம் {{number}} / {{total}}",
+  "Try it, if you like": "விரும்பினால் முயன்று பாருங்கள்",
+  "Finish lesson": "பாடத்தை முடிக்கவும்",
+  "Sources": "ஆதாரங்கள்"
 }

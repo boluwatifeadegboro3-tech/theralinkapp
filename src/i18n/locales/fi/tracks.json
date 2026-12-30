@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Vakautetaan tilanne ennen etenemistä.",
-    "slowMessage": "Etenemme hitaammin. Se on ok.",
-    "lowDaysCount": "Matalammat päivät lasketaan. Tämä riittää tälle päivälle."
+    "slowMessage": "Etenemme hitaammin. Se on ok."
   },
   "trackDetailView": {
     "crisisNoteBody": "Jos olet kriisissä tai ajattelet itsesi vahingoittamista, käytä <1>Hae apua nyt</1> -sivua saadaksesi välitöntä tukea.",
@@ -184,69 +183,22 @@
     "ariaRemove": "Poista suosikeista",
     "ariaAdd": "Lisää suosikkeihin"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Etsi mukava asento. Anna hartioidesi laskeutua.",
-      "t15": "Ala huomata hengityksesi. Sitä ei tarvitse muuttaa.",
-      "t30": "Anna itsesi rentoutua hiukan enemmän joka uloshengityksellä.",
-      "t45": "Teet hienoa työtä. Ole vain tässä.",
-      "t60": "Puolimatkassa. Huomaa, miltä kehossasi tuntuu nyt.",
-      "t75": "Anna ajatusten kulkea ohi kuin pilvien.",
-      "t90": "Palauta huomiosi tähän hetkeen.",
-      "t105": "Melkein perillä. Pysyit sen äärellä."
-    },
-    "practiceComplete": "Harjoitus suoritettu",
-    "stayedPresent": "Pysyit läsnä {{minutes}} minuutin ajan. Se vaatii voimaa.",
-    "breatheIn": "Hengitä sisään...",
-    "hold": "Pidätä...",
-    "breatheOut": "Hengitä ulos...",
-    "noPressure": "Ei painetta. Sulje milloin tahansa.",
-    "finish": "Lopeta",
-    "stepOf": "Vaihe {{current}}/{{total}}",
-    "nextStep": "Seuraava vaihe"
-  },
   "lessonCard": {
     "audioIssueTitle": "Äänentoisto-ongelma",
-    "srLessonNumber": "Oppitunti {{number}}: ",
     "ttsLessonIntro": "Oppitunti {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Harjoitus: {{name}}. ",
     "ttsPurposePrefix": "Tarkoitus: {{purpose}}. ",
     "ariaLoadingAudio": "Ladataan äänitystä",
     "ariaPauseAudio": "Keskeytä äänitys",
-    "ariaPlayAudio": "Toista tämän oppitunnin äänitys",
-    "exerciseLabel": "Harjoitus",
-    "purposeLabel": "Tarkoitus: {{purpose}}",
-    "instructionsLabel": "Ohjeet",
-    "optionalPractice": "Valinnainen harjoitus"
+    "ariaPlayAudio": "Toista tämän oppitunnin äänitys"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Aamu",
-      "midday": "Keskipäivä",
-      "evening": "Ilta",
-      "anytime": "Milloin tahansa"
-    },
-    "audioIssueTitle": "Äänentoisto-ongelma",
-    "lessonFallbackTitle": "Oppitunti {{number}}",
-    "lessonProgress": "Oppitunti {{current}}/{{total}}",
-    "goToLesson": "Siirry oppitunnille {{number}}",
     "previous": "Edellinen",
     "next": "Seuraava",
-    "takeYourTime": "Käytä aikaa joka oppitunnin kanssa.",
-    "whyThisHappens": "Miksi näin tapahtuu",
-    "whatToDo": "Mitä tehdä",
-    "suggestedTime": "Ehdotettu ajankohta: {{time}}",
-    "estimatedDuration": "~5 min",
     "todaysAction": "Tämän päivän toimi",
     "lowEnergyPrefix": "Jos tämä päivä tuntuu raskaalta, tämäkin lasketaan:",
-    "buildingPattern": "Joka kerta kun harjoittelet tätä, rakennat kaavaa, johon mielesi voi luottaa.",
-    "enoughForNow": "Tämä riittää toistaiseksi.",
-    "pause": "Keskeytä",
-    "listen": "Kuuntele",
-    "ttsWhyThisHappens": "Miksi näin tapahtuu.",
     "ttsWhatToDo": "Mitä tehdä.",
-    "ttsLowEnergyPrefix": "Jos tämä päivä tuntuu raskaalta, tämäkin lasketaan: {{option}}",
-    "references": "Lähteet ja lisälukemista"
+    "ttsLowEnergyPrefix": "Jos tämä päivä tuntuu raskaalta, tämäkin lasketaan: {{option}}"
   },
   "moduleFeedback": {
     "question": "Auttoiko tämä tänään?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "Takaisin polkuun {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Oppitunti {{current}}/{{total}}",
-    "practiceWithGuidance": "Harjoittele ohjatusti (2 min)",
-    "completed": "Suoritettu",
-    "markAsComplete": "Merkitse valmiiksi",
-    "completeAndContinue": "Suorita osio ja jatka",
-    "finishLessonsFirst": "Lue kaikki oppitunnit, niin saat tämän osion valmiiksi."
+    "completed": "Suoritettu"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Kun tämä oli vaikeaa aiemmin, tämä auttoi"
-  },
-  "timeAnchorBadge": {
-    "morning": "Aamuankkuri",
-    "midday": "Keskipäivän palautuminen",
-    "evening": "Illan rauhoittuminen",
-    "anytime": "Milloin tahansa"
   },
   "trackCompletionScreen": {
     "title": "Suoritit tämän polun",

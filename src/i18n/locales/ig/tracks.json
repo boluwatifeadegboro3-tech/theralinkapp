@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Ka anyị dozie onwe anyị tupu anyị aga n'ihu.",
-    "slowMessage": "Anyị na-eme ya nwayọọ. Nke ahụ dị mma.",
-    "lowDaysCount": "Ụbọchị ndị ike na-ala bara uru. Nke a ezuola maka taa."
+    "slowMessage": "Anyị na-eme ya nwayọọ. Nke ahụ dị mma."
   },
   "trackDetailView": {
     "crisisNoteBody": "Ọ bụrụ na ị nọ n'ihe mberede ma ọ bụ na-eche echiche imerụ onwe gị ahụ́, biko jiri peeji <1>Nweta Enyemaka Ugbu A</1> maka nkwado ngwa ngwa.",
@@ -184,69 +183,22 @@
     "ariaRemove": "Wepụ n'ihe a hụrụ n'anya",
     "ariaAdd": "Gbakwunye n'ihe a hụrụ n'anya"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Chọta ọnọdụ dị mma. Kwere ka ubu gị dakpuo.",
-      "t15": "Malite ịmata iku ume gị. Ọ dịghị mkpa ịgbanwe ya.",
-      "t30": "Mgbe ọ bụla ị kupụrụ ume, hapụ ntakịrị ọzọ.",
-      "t45": "Ị na-eme nke ọma. Naanị nọrọ ebe a.",
-      "t60": "Ọkara agafeela. Chọpụta ka ahụ́ gị dị ugbu a.",
-      "t75": "Kwere ka echiche ọ bụla gafee dịka igwe ojii.",
-      "t90": "Na-eweghachi nlebara anya gị n'oge a.",
-      "t105": "Fọrọ nke nta. Ị nọnyeere ya."
-    },
-    "practiceComplete": "Emezuru Omume",
-    "stayedPresent": "Ị nọnyere nkeji {{minutes}}. Nke ahụ chọrọ ike.",
-    "breatheIn": "Kuru ume...",
-    "hold": "Jide ya...",
-    "breatheOut": "Kupụ ume...",
-    "noPressure": "Enweghị nrụgide. Mechie ya mgbe ọ bụla.",
-    "finish": "Mechaa",
-    "stepOf": "Nzọụkwụ {{current}} n'ime {{total}}",
-    "nextStep": "Nzọụkwụ ọzọ"
-  },
   "lessonCard": {
     "audioIssueTitle": "Nsogbu ịkpọ ụda",
-    "srLessonNumber": "Nkuzi {{number}}: ",
     "ttsLessonIntro": "Nkuzi {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Mmega Ahụ: {{name}}. ",
     "ttsPurposePrefix": "Ebumnuche: {{purpose}}. ",
     "ariaLoadingAudio": "Na-ebubata ụda",
     "ariaPauseAudio": "Kwụsị ụda nwa oge",
-    "ariaPlayAudio": "Kpọọ ụda maka nkuzi a",
-    "exerciseLabel": "Mmega Ahụ",
-    "purposeLabel": "Ebumnuche: {{purpose}}",
-    "instructionsLabel": "Ntụziaka",
-    "optionalPractice": "Mmega ị nwere ike ịhọrọ"
+    "ariaPlayAudio": "Kpọọ ụda maka nkuzi a"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Ụtụtụ",
-      "midday": "Ehihie",
-      "evening": "Mgbede",
-      "anytime": "Oge Ọ Bụla"
-    },
-    "audioIssueTitle": "Nsogbu ịkpọ ụda",
-    "lessonFallbackTitle": "Nkuzi {{number}}",
-    "lessonProgress": "Nkuzi {{current}} nke {{total}}",
-    "goToLesson": "Gaa na nkuzi {{number}}",
     "previous": "Gara Aga",
     "next": "Na-esote",
-    "takeYourTime": "Were oge gị na nkuzi ọ bụla.",
-    "whyThisHappens": "Ihe mere nke a si eme",
-    "whatToDo": "Ihe ị ga-eme",
-    "suggestedTime": "Oge a tụrụ aro: {{time}}",
-    "estimatedDuration": "~nkeji 5",
     "todaysAction": "Omume taa",
     "lowEnergyPrefix": "Ọ bụrụ na taa adị arọ, nke a ka ga-aba uru:",
-    "buildingPattern": "Oge ọ bụla ị na-eme nke a, ị na-ewulite usoro uche gị nwere ike ịdabere na ya.",
-    "enoughForNow": "Nke a ezuola maka ugbu a.",
-    "pause": "Kwụsị Nwa Oge",
-    "listen": "Gee Ntị",
-    "ttsWhyThisHappens": "Ihe mere nke a si eme.",
     "ttsWhatToDo": "Ihe ị ga-eme.",
-    "ttsLowEnergyPrefix": "Ọ bụrụ na taa adị arọ, nke a ka ga-aba uru: {{option}}",
-    "references": "Ebe e si nweta ozi na ihe ọgụgụ ndị ọzọ"
+    "ttsLowEnergyPrefix": "Ọ bụrụ na taa adị arọ, nke a ka ga-aba uru: {{option}}"
   },
   "moduleFeedback": {
     "question": "Nke a nyere aka taa?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "Laghachi na {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Nkuzi {{current}} nke {{total}}",
-    "practiceWithGuidance": "Mee ya na Nduzi (nkeji 2)",
-    "completed": "Emechara",
-    "markAsComplete": "Kaa dịka Emezuru",
-    "completeAndContinue": "Mechaa akụkụ a ma gaa n'ihu",
-    "finishLessonsFirst": "Gụọ ihe ọmụmụ niile iji mechaa akụkụ a."
+    "completed": "Emechara"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Mgbe nke a siri ike na mbụ, nke a nyeere aka"
-  },
-  "timeAnchorBadge": {
-    "morning": "Ebe ntinye ụtụtụ",
-    "midday": "Nmalitegharị ehihie",
-    "evening": "Izu ike mgbede",
-    "anytime": "Oge Ọ Bụla"
   },
   "trackCompletionScreen": {
     "title": "Ị mezuola ụzọ a",

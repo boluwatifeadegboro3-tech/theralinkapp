@@ -175,69 +175,22 @@
     "ariaRemove": "从收藏中移除",
     "ariaAdd": "添加到收藏"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "找一个舒适的姿势，让肩膀放松下沉。",
-      "t15": "开始留意你的呼吸，无需刻意改变它。",
-      "t30": "每一次呼气，都让自己再多放松一点。",
-      "t45": "你做得很好，只需安住于此刻。",
-      "t60": "已经过半了，留意一下你身体现在的感觉。",
-      "t75": "让任何念头像云一样飘过。",
-      "t90": "把注意力带回到这一刻。",
-      "t105": "快到了，你一直坚持了下来。"
-    },
-    "practiceComplete": "练习完成",
-    "stayedPresent": "你保持专注了 {{minutes}} 分钟，这需要力量。",
-    "breatheIn": "吸气...",
-    "hold": "屏息...",
-    "breatheOut": "呼气...",
-    "noPressure": "没有压力，随时可以关闭。",
-    "finish": "完成",
-    "stepOf": "第 {{current}} 步，共 {{total}} 步",
-    "nextStep": "下一步"
-  },
   "lessonCard": {
     "audioIssueTitle": "音频播放出现问题",
-    "srLessonNumber": "第 {{number}} 课：",
     "ttsLessonIntro": "第 {{number}} 课。{{title}}。{{content}}。",
     "ttsExercisePrefix": " 练习：{{name}}。",
     "ttsPurposePrefix": "目的：{{purpose}}。",
     "ariaLoadingAudio": "正在加载音频",
     "ariaPauseAudio": "暂停音频",
-    "ariaPlayAudio": "播放本课音频",
-    "exerciseLabel": "练习",
-    "purposeLabel": "目的：{{purpose}}",
-    "instructionsLabel": "操作说明",
-    "optionalPractice": "可选练习"
+    "ariaPlayAudio": "播放本课音频"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "早晨",
-      "midday": "中午",
-      "evening": "傍晚",
-      "anytime": "任意时间"
-    },
-    "audioIssueTitle": "音频播放出现问题",
-    "lessonFallbackTitle": "第 {{number}} 课",
-    "lessonProgress": "第 {{current}} 课，共 {{total}} 课",
-    "goToLesson": "前往第 {{number}} 课",
     "previous": "上一课",
     "next": "下一课",
-    "takeYourTime": "每一课都请慢慢来。",
-    "whyThisHappens": "为什么会这样",
-    "whatToDo": "该怎么做",
-    "suggestedTime": "建议时间：{{time}}",
-    "estimatedDuration": "约 5 分钟",
     "todaysAction": "今日行动",
     "lowEnergyPrefix": "如果今天感觉特别沉重，做到这一点也算数：",
-    "buildingPattern": "每次练习，你都在为自己的心智建立一种可以依靠的模式。",
-    "enoughForNow": "现在做到这些就足够了。",
-    "pause": "暂停",
-    "listen": "收听",
-    "ttsWhyThisHappens": "为什么会这样。",
     "ttsWhatToDo": "该怎么做。",
-    "ttsLowEnergyPrefix": "如果今天感觉特别沉重，做到这一点也算数：{{option}}",
-    "references": "参考文献与延伸阅读"
+    "ttsLowEnergyPrefix": "如果今天感觉特别沉重，做到这一点也算数：{{option}}"
   },
   "moduleFeedback": {
     "question": "今天这个对你有帮助吗？",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "返回{{trackName}}",
-    "trackLessonProgress": "{{trackName}} · 第 {{current}} 课，共 {{total}} 课",
-    "practiceWithGuidance": "引导练习（2 分钟）",
-    "completed": "已完成",
-    "markAsComplete": "标记为完成",
-    "completeAndContinue": "完成模块并继续",
-    "finishLessonsFirst": "阅读全部课文即可完成此模块。"
+    "completed": "已完成"
   },
   "outcomeStatement": {
     "position": {
@@ -265,12 +213,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "上次遇到困难时，这个方法帮助过你"
-  },
-  "timeAnchorBadge": {
-    "morning": "晨间锚点",
-    "midday": "午间重置",
-    "evening": "夜间放松",
-    "anytime": "任意时间"
   },
   "trackCompletionScreen": {
     "title": "你完成了这门课程",
@@ -326,8 +268,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "让我们先稳定下来，再继续前进。",
-    "slowMessage": "我们正在放慢节奏，这没关系。",
-    "lowDaysCount": "状态不佳的日子也算数，今天做到这样就足够了。"
+    "slowMessage": "我们正在放慢节奏，这没关系。"
   },
   "trackDetailView": {
     "crisisNoteBody": "如果您正处于危机中或有自我伤害的想法，请前往<1>立即获取帮助</1>页面获取即时支持。",

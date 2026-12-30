@@ -175,69 +175,22 @@
     "ariaRemove": "นำออกจากรายการโปรด",
     "ariaAdd": "เพิ่มในรายการโปรด"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "หาท่าทางที่สบาย ปล่อยไหล่ลง",
-      "t15": "เริ่มสังเกตลมหายใจของคุณ ไม่จำเป็นต้องเปลี่ยนแปลงมัน",
-      "t30": "ทุกครั้งที่หายใจออก ปล่อยวางลงอีกเล็กน้อย",
-      "t45": "คุณทำได้ดีมาก แค่อยู่ตรงนี้",
-      "t60": "มาถึงครึ่งทางแล้ว สังเกตว่าตอนนี้ร่างกายของคุณรู้สึกอย่างไร",
-      "t75": "ปล่อยให้ความคิดใด ๆ ผ่านไปเหมือนก้อนเมฆ",
-      "t90": "นำความสนใจของคุณกลับมาสู่ช่วงเวลานี้",
-      "t105": "ใกล้จะเสร็จแล้ว คุณอยู่กับมันมาตลอด"
-    },
-    "practiceComplete": "ฝึกฝนเสร็จสมบูรณ์",
-    "stayedPresent": "คุณอยู่กับปัจจุบันมาแล้ว {{minutes}} นาที นั่นต้องใช้ความเข้มแข็ง",
-    "breatheIn": "หายใจเข้า...",
-    "hold": "กลั้นไว้...",
-    "breatheOut": "หายใจออก...",
-    "noPressure": "ไม่มีแรงกดดัน ปิดได้ทุกเมื่อ",
-    "finish": "เสร็จ",
-    "stepOf": "ขั้นที่ {{current}} จาก {{total}}",
-    "nextStep": "ขั้นถัดไป"
-  },
   "lessonCard": {
     "audioIssueTitle": "ปัญหาการเล่นเสียง",
-    "srLessonNumber": "บทเรียนที่ {{number}}: ",
     "ttsLessonIntro": "บทเรียนที่ {{number}} {{title}} {{content}}",
     "ttsExercisePrefix": " แบบฝึกหัด: {{name}} ",
     "ttsPurposePrefix": "จุดประสงค์: {{purpose}} ",
     "ariaLoadingAudio": "กำลังโหลดเสียง",
     "ariaPauseAudio": "หยุดเสียงชั่วคราว",
-    "ariaPlayAudio": "เล่นเสียงสำหรับบทเรียนนี้",
-    "exerciseLabel": "แบบฝึกหัด",
-    "purposeLabel": "จุดประสงค์: {{purpose}}",
-    "instructionsLabel": "คำแนะนำ",
-    "optionalPractice": "การฝึกเสริม (ไม่บังคับ)"
+    "ariaPlayAudio": "เล่นเสียงสำหรับบทเรียนนี้"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "เช้า",
-      "midday": "กลางวัน",
-      "evening": "เย็น",
-      "anytime": "เวลาใดก็ได้"
-    },
-    "audioIssueTitle": "ปัญหาการเล่นเสียง",
-    "lessonFallbackTitle": "บทเรียนที่ {{number}}",
-    "lessonProgress": "บทเรียนที่ {{current}} จาก {{total}}",
-    "goToLesson": "ไปที่บทเรียนที่ {{number}}",
     "previous": "ก่อนหน้า",
     "next": "ถัดไป",
-    "takeYourTime": "ใช้เวลาของคุณกับแต่ละบทเรียน",
-    "whyThisHappens": "ทำไมสิ่งนี้จึงเกิดขึ้น",
-    "whatToDo": "สิ่งที่ควรทำ",
-    "suggestedTime": "เวลาที่แนะนำ: {{time}}",
-    "estimatedDuration": "~5 นาที",
     "todaysAction": "สิ่งที่ควรทำวันนี้",
     "lowEnergyPrefix": "หากวันนี้รู้สึกหนักอึ้ง สิ่งนี้ก็ยังนับด้วย:",
-    "buildingPattern": "ทุกครั้งที่คุณฝึกสิ่งนี้ คุณกำลังสร้างรูปแบบที่จิตใจของคุณสามารถพึ่งพาได้",
-    "enoughForNow": "เท่านี้ก็เพียงพอแล้วสำหรับตอนนี้",
-    "pause": "หยุดชั่วคราว",
-    "listen": "ฟัง",
-    "ttsWhyThisHappens": "ทำไมสิ่งนี้จึงเกิดขึ้น",
     "ttsWhatToDo": "สิ่งที่ควรทำ",
-    "ttsLowEnergyPrefix": "หากวันนี้รู้สึกหนักอึ้ง สิ่งนี้ก็ยังนับด้วย: {{option}}",
-    "references": "เอกสารอ้างอิงและอ่านเพิ่มเติม"
+    "ttsLowEnergyPrefix": "หากวันนี้รู้สึกหนักอึ้ง สิ่งนี้ก็ยังนับด้วย: {{option}}"
   },
   "moduleFeedback": {
     "question": "วันนี้สิ่งนี้ช่วยคุณได้หรือไม่?",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "กลับไปที่ {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · บทเรียนที่ {{current}} จาก {{total}}",
-    "practiceWithGuidance": "ฝึกฝนพร้อมคำแนะนำ (2 นาที)",
-    "completed": "เสร็จสมบูรณ์",
-    "markAsComplete": "ทำเครื่องหมายว่าเสร็จสมบูรณ์",
-    "completeAndContinue": "จบโมดูลและดำเนินการต่อ",
-    "finishLessonsFirst": "อ่านทุกบทเรียนเพื่อจบโมดูลนี้"
+    "completed": "เสร็จสมบูรณ์"
   },
   "outcomeStatement": {
     "position": {
@@ -265,12 +213,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "ตอนที่สิ่งนี้ยากลำบากมาก่อน สิ่งนี้ช่วยได้"
-  },
-  "timeAnchorBadge": {
-    "morning": "จุดยึดยามเช้า",
-    "midday": "รีเซ็ตกลางวัน",
-    "evening": "ผ่อนคลายยามเย็น",
-    "anytime": "เวลาใดก็ได้"
   },
   "trackCompletionScreen": {
     "title": "คุณทำ track นี้เสร็จสมบูรณ์แล้ว",
@@ -326,8 +268,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "มาทำให้มั่นคงก่อนที่จะเดินหน้าต่อกันนะ",
-    "slowMessage": "เรากำลังไปช้าลงหน่อย ไม่เป็นไรเลย",
-    "lowDaysCount": "วันที่ยากลำบากก็มีความหมาย แค่นี้ก็เพียงพอแล้วสำหรับวันนี้"
+    "slowMessage": "เรากำลังไปช้าลงหน่อย ไม่เป็นไรเลย"
   },
   "trackDetailView": {
     "crisisNoteBody": "หากคุณกำลังอยู่ในภาวะวิกฤตหรือกำลังคิดทำร้ายตัวเอง โปรดใช้หน้า <1>ขอความช่วยเหลือตอนนี้</1> เพื่อรับการสนับสนุนโดยทันที",

@@ -175,69 +175,22 @@
     "ariaRemove": "お気に入りから削除",
     "ariaAdd": "お気に入りに追加"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "楽な姿勢を見つけてください。肩の力を抜きましょう。",
-      "t15": "呼吸に意識を向けはじめましょう。変える必要はありません。",
-      "t30": "息を吐くたびに、少しずつ力を抜いていきましょう。",
-      "t45": "うまくできています。ただここにいてください。",
-      "t60": "半分まで来ました。今、体がどう感じているか意識してみましょう。",
-      "t75": "浮かんでくる考えは、雲のように流れていくままにしましょう。",
-      "t90": "意識をこの瞬間に戻していきましょう。",
-      "t105": "もうすぐ終わりです。よくここまで続けられました。"
-    },
-    "practiceComplete": "練習完了",
-    "stayedPresent": "{{minutes}}分間、今この瞬間にとどまりました。それには強さが必要です。",
-    "breatheIn": "息を吸って...",
-    "hold": "止めて...",
-    "breatheOut": "息を吐いて...",
-    "noPressure": "プレッシャーは不要です。いつでも閉じて構いません。",
-    "finish": "終える",
-    "stepOf": "ステップ{{current}}/{{total}}",
-    "nextStep": "次のステップ"
-  },
   "lessonCard": {
     "audioIssueTitle": "音声再生の問題",
-    "srLessonNumber": "レッスン{{number}}：",
     "ttsLessonIntro": "レッスン{{number}}。{{title}}。{{content}}。",
     "ttsExercisePrefix": " エクササイズ：{{name}}。",
     "ttsPurposePrefix": "目的：{{purpose}}。",
     "ariaLoadingAudio": "音声を読み込んでいます",
     "ariaPauseAudio": "音声を一時停止",
-    "ariaPlayAudio": "このレッスンの音声を再生",
-    "exerciseLabel": "エクササイズ",
-    "purposeLabel": "目的：{{purpose}}",
-    "instructionsLabel": "手順",
-    "optionalPractice": "任意の練習"
+    "ariaPlayAudio": "このレッスンの音声を再生"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "朝",
-      "midday": "昼",
-      "evening": "夜",
-      "anytime": "いつでも"
-    },
-    "audioIssueTitle": "音声再生の問題",
-    "lessonFallbackTitle": "レッスン{{number}}",
-    "lessonProgress": "レッスン{{current}}/{{total}}",
-    "goToLesson": "レッスン{{number}}へ移動",
     "previous": "前へ",
     "next": "次へ",
-    "takeYourTime": "各レッスンに、じっくり取り組んでください。",
-    "whyThisHappens": "なぜこれが起きるのか",
-    "whatToDo": "どうすればいいか",
-    "suggestedTime": "おすすめの時間帯：{{time}}",
-    "estimatedDuration": "約5分",
     "todaysAction": "今日のアクション",
     "lowEnergyPrefix": "今日がつらく感じるときも、これは十分に意味があります：",
-    "buildingPattern": "これを練習するたびに、心が頼りにできるパターンを築いています。",
-    "enoughForNow": "今はこれで十分です。",
-    "pause": "一時停止",
-    "listen": "聞く",
-    "ttsWhyThisHappens": "なぜこれが起きるのか。",
     "ttsWhatToDo": "どうすればいいか。",
-    "ttsLowEnergyPrefix": "今日がつらく感じるときも、これは十分に意味があります：{{option}}",
-    "references": "参考文献と関連資料"
+    "ttsLowEnergyPrefix": "今日がつらく感じるときも、これは十分に意味があります：{{option}}"
   },
   "moduleFeedback": {
     "question": "今日、これは役に立ちましたか？",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "{{trackName}}に戻る",
-    "trackLessonProgress": "{{trackName}} · レッスン{{current}}/{{total}}",
-    "practiceWithGuidance": "ガイド付き練習（2分）",
-    "completed": "完了",
-    "markAsComplete": "完了にする",
-    "completeAndContinue": "モジュールを完了して次へ",
-    "finishLessonsFirst": "このモジュールを完了するには、すべてのレッスンを読んでください。"
+    "completed": "完了"
   },
   "outcomeStatement": {
     "position": {
@@ -265,12 +213,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "以前これがつらかったとき、これが助けになりました"
-  },
-  "timeAnchorBadge": {
-    "morning": "朝の習慣",
-    "midday": "昼のリセット",
-    "evening": "夜のクールダウン",
-    "anytime": "いつでも"
   },
   "trackCompletionScreen": {
     "title": "このトラックを完了しました",
@@ -326,8 +268,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "先に進む前に、まず落ち着きましょう。",
-    "slowMessage": "少しペースを落としています。それで大丈夫です。",
-    "lowDaysCount": "つらい日も大切な記録です。今日はこれで十分です。"
+    "slowMessage": "少しペースを落としています。それで大丈夫です。"
   },
   "trackDetailView": {
     "crisisNoteBody": "危機的な状況にある、または自傷について考えている場合は、すぐに<1>今すぐ助けを求める</1>ページをご利用ください。",

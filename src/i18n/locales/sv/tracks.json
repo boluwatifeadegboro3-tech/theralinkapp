@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Låt oss stabilisera innan vi går vidare.",
-    "slowMessage": "Vi tar det långsammare. Det är okej.",
-    "lowDaysCount": "Låga dagar räknas. Detta räcker för idag."
+    "slowMessage": "Vi tar det långsammare. Det är okej."
   },
   "trackDetailView": {
     "crisisNoteBody": "Om du befinner dig i en krissituation eller tänker på att skada dig själv, använd sidan <1>Få hjälp nu</1> för omedelbart stöd.",
@@ -184,69 +183,22 @@
     "ariaRemove": "Ta bort från favoriter",
     "ariaAdd": "Lägg till i favoriter"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Hitta en bekväm position. Låt dina axlar sjunka ner.",
-      "t15": "Börja lägga märke till din andning. Inget behov av att ändra den.",
-      "t30": "Vid varje utandning, släpp lite mer.",
-      "t45": "Du gör ett bra jobb. Var bara här.",
-      "t60": "Halvvägs dit. Lägg märke till hur din kropp känns nu.",
-      "t75": "Låt alla tankar passera som moln.",
-      "t90": "Återför din uppmärksamhet till detta ögonblick.",
-      "t105": "Nästan framme. Du stannade kvar med det."
-    },
-    "practiceComplete": "Övning slutförd",
-    "stayedPresent": "Du stannade närvarande i {{minutes}} minuter. Det kräver styrka.",
-    "breatheIn": "Andas in...",
-    "hold": "Håll...",
-    "breatheOut": "Andas ut...",
-    "noPressure": "Ingen press. Stäng när som helst.",
-    "finish": "Avsluta",
-    "stepOf": "Steg {{current}} av {{total}}",
-    "nextStep": "Nästa steg"
-  },
   "lessonCard": {
     "audioIssueTitle": "Problem med ljuduppspelning",
-    "srLessonNumber": "Lektion {{number}}: ",
     "ttsLessonIntro": "Lektion {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Övning: {{name}}. ",
     "ttsPurposePrefix": "Syfte: {{purpose}}. ",
     "ariaLoadingAudio": "Läser in ljud",
     "ariaPauseAudio": "Pausa ljud",
-    "ariaPlayAudio": "Spela ljud för denna lektion",
-    "exerciseLabel": "Övning",
-    "purposeLabel": "Syfte: {{purpose}}",
-    "instructionsLabel": "Instruktioner",
-    "optionalPractice": "Valfri övning"
+    "ariaPlayAudio": "Spela ljud för denna lektion"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Morgon",
-      "midday": "Mitt på dagen",
-      "evening": "Kväll",
-      "anytime": "När som helst"
-    },
-    "audioIssueTitle": "Problem med ljuduppspelning",
-    "lessonFallbackTitle": "Lektion {{number}}",
-    "lessonProgress": "Lektion {{current}} av {{total}}",
-    "goToLesson": "Gå till lektion {{number}}",
     "previous": "Föregående",
     "next": "Nästa",
-    "takeYourTime": "Ta din tid med varje lektion.",
-    "whyThisHappens": "Varför detta händer",
-    "whatToDo": "Vad du ska göra",
-    "suggestedTime": "Föreslagen tid: {{time}}",
-    "estimatedDuration": "~5 min",
     "todaysAction": "Dagens åtgärd",
     "lowEnergyPrefix": "Om idag känns tungt räknas detta fortfarande:",
-    "buildingPattern": "Varje gång du övar på detta bygger du ett mönster ditt sinne kan lita på.",
-    "enoughForNow": "Detta räcker för nu.",
-    "pause": "Pausa",
-    "listen": "Lyssna",
-    "ttsWhyThisHappens": "Varför detta händer.",
     "ttsWhatToDo": "Vad du ska göra.",
-    "ttsLowEnergyPrefix": "Om idag känns tungt räknas detta fortfarande: {{option}}",
-    "references": "Referenser och vidare läsning"
+    "ttsLowEnergyPrefix": "Om idag känns tungt räknas detta fortfarande: {{option}}"
   },
   "moduleFeedback": {
     "question": "Hjälpte detta idag?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "Tillbaka till {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Lektion {{current}} av {{total}}",
-    "practiceWithGuidance": "Öva med vägledning (2 min)",
-    "completed": "Slutförd",
-    "markAsComplete": "Markera som klar",
-    "completeAndContinue": "Slutför modulen och fortsätt",
-    "finishLessonsFirst": "Läs alla lektioner för att slutföra den här modulen."
+    "completed": "Slutförd"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "När detta var svårt förr, hjälpte detta"
-  },
-  "timeAnchorBadge": {
-    "morning": "Morgonankare",
-    "midday": "Återställning mitt på dagen",
-    "evening": "Nedvarvning på kvällen",
-    "anytime": "När som helst"
   },
   "trackCompletionScreen": {
     "title": "Du slutförde detta spår",

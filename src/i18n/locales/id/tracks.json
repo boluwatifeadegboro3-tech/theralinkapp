@@ -175,69 +175,22 @@
     "ariaRemove": "Hapus dari favorit",
     "ariaAdd": "Tambahkan ke favorit"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Temukan posisi yang nyaman. Biarkan bahu Anda turun rileks.",
-      "t15": "Mulai perhatikan napas Anda. Tidak perlu mengubahnya.",
-      "t30": "Dengan setiap embusan napas, lepaskan sedikit lebih banyak.",
-      "t45": "Anda melakukannya dengan baik. Cukup berada di sini.",
-      "t60": "Sudah setengah jalan. Perhatikan bagaimana rasanya tubuh Anda sekarang.",
-      "t75": "Biarkan pikiran apa pun berlalu seperti awan.",
-      "t90": "Kembalikan perhatian Anda ke momen ini.",
-      "t105": "Hampir sampai. Anda bertahan dengan ini."
-    },
-    "practiceComplete": "Latihan Selesai",
-    "stayedPresent": "Anda tetap hadir selama {{minutes}} menit. Itu membutuhkan kekuatan.",
-    "breatheIn": "Tarik napas...",
-    "hold": "Tahan...",
-    "breatheOut": "Hembuskan napas...",
-    "noPressure": "Tanpa tekanan. Tutup kapan saja.",
-    "finish": "Selesai",
-    "stepOf": "Langkah {{current}} dari {{total}}",
-    "nextStep": "Langkah berikutnya"
-  },
   "lessonCard": {
     "audioIssueTitle": "Masalah pemutaran audio",
-    "srLessonNumber": "Pelajaran {{number}}: ",
     "ttsLessonIntro": "Pelajaran {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Latihan: {{name}}. ",
     "ttsPurposePrefix": "Tujuan: {{purpose}}. ",
     "ariaLoadingAudio": "Memuat audio",
     "ariaPauseAudio": "Jeda audio",
-    "ariaPlayAudio": "Putar audio untuk pelajaran ini",
-    "exerciseLabel": "Latihan",
-    "purposeLabel": "Tujuan: {{purpose}}",
-    "instructionsLabel": "Petunjuk",
-    "optionalPractice": "Latihan opsional"
+    "ariaPlayAudio": "Putar audio untuk pelajaran ini"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Pagi",
-      "midday": "Siang",
-      "evening": "Malam",
-      "anytime": "Kapan saja"
-    },
-    "audioIssueTitle": "Masalah pemutaran audio",
-    "lessonFallbackTitle": "Pelajaran {{number}}",
-    "lessonProgress": "Pelajaran {{current}} dari {{total}}",
-    "goToLesson": "Ke pelajaran {{number}}",
     "previous": "Sebelumnya",
     "next": "Berikutnya",
-    "takeYourTime": "Ambil waktu Anda untuk setiap pelajaran.",
-    "whyThisHappens": "Mengapa ini terjadi",
-    "whatToDo": "Apa yang harus dilakukan",
-    "suggestedTime": "Waktu yang disarankan: {{time}}",
-    "estimatedDuration": "~5 mnt",
     "todaysAction": "Tindakan hari ini",
     "lowEnergyPrefix": "Jika hari ini terasa berat, ini tetap dihitung:",
-    "buildingPattern": "Setiap kali Anda melatih ini, Anda sedang membangun pola yang dapat diandalkan oleh pikiran Anda.",
-    "enoughForNow": "Ini sudah cukup untuk saat ini.",
-    "pause": "Jeda",
-    "listen": "Dengarkan",
-    "ttsWhyThisHappens": "Mengapa ini terjadi.",
     "ttsWhatToDo": "Apa yang harus dilakukan.",
-    "ttsLowEnergyPrefix": "Jika hari ini terasa berat, ini tetap dihitung: {{option}}",
-    "references": "Referensi dan bacaan lanjutan"
+    "ttsLowEnergyPrefix": "Jika hari ini terasa berat, ini tetap dihitung: {{option}}"
   },
   "moduleFeedback": {
     "question": "Apakah ini membantu hari ini?",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "Kembali ke {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Pelajaran {{current}} dari {{total}}",
-    "practiceWithGuidance": "Berlatih dengan Panduan (2 mnt)",
-    "completed": "Selesai",
-    "markAsComplete": "Tandai Selesai",
-    "completeAndContinue": "Selesaikan modul dan lanjutkan",
-    "finishLessonsFirst": "Baca semua pelajaran untuk menyelesaikan modul ini."
+    "completed": "Selesai"
   },
   "outcomeStatement": {
     "position": {
@@ -265,12 +213,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Saat ini pernah terasa sulit sebelumnya, ini membantu"
-  },
-  "timeAnchorBadge": {
-    "morning": "Jangkar pagi",
-    "midday": "Reset siang",
-    "evening": "Penenang malam",
-    "anytime": "Kapan saja"
   },
   "trackCompletionScreen": {
     "title": "Anda telah menyelesaikan jalur ini",
@@ -326,8 +268,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Mari stabilkan dulu sebelum melangkah maju.",
-    "slowMessage": "Kita sedang memperlambat langkah. Itu tidak apa-apa.",
-    "lowDaysCount": "Hari-hari yang berat itu penting. Ini sudah cukup untuk hari ini."
+    "slowMessage": "Kita sedang memperlambat langkah. Itu tidak apa-apa."
   },
   "trackDetailView": {
     "crisisNoteBody": "Jika Anda sedang dalam krisis atau berpikir untuk menyakiti diri sendiri, silakan gunakan halaman <1>Dapatkan Bantuan Sekarang</1> untuk dukungan segera.",

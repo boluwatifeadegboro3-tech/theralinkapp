@@ -4348,11 +4348,7 @@
   "{{milestone}}% Complete": "{{milestone}}% Selesai",
   "{{done}} of {{total}} modules completed": "{{done}} daripada {{total}} modul selesai",
   "References": "Rujukan",
-  "Steps: {{done}} of {{total}} done": "Langkah: {{done}} daripada {{total}} selesai",
   "Practice complete. Nice work taking the time.": "Latihan selesai. Syabas kerana meluangkan masa.",
-  "Practice timer": "Pemasa latihan",
-  "Timer length": "Tempoh pemasa",
-  "Time is up": "Masa tamat",
   "See all {{number}} steps": "Lihat kesemua {{number}} langkah",
   "Your courses": "Kursus anda",
   "Pick up where you left off.": "Sambung dari tempat anda berhenti.",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "Lembaran Kerja Kesediaan Berubah",
   "Loading…": "Memuatkan…",
   "Start": "Mula",
-  "Reset": "Set Semula",
   "My programme": "Program saya",
   "Overall wellbeing": "Kesejahteraan keseluruhan",
   "Wellbeing": "Kesejahteraan",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Mengurus fikiran",
   "Feelings and habits": "Perasaan dan tabiat",
   "People and connection": "Orang dan hubungan",
-  "Now try this": "Sekarang cuba ini",
   "Self-kindness": "Berbaik dengan diri",
   "Mood lifters": "Penaik semangat",
   "Focus and work": "Fokus dan kerja",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Teruskan dengan pelajaran {{number}}",
   "Exercises for this course": "Latihan untuk kursus ini",
   "This is self-help, not therapy or medical care.": "Ini bantuan kendiri, bukan terapi atau rawatan perubatan.",
-  "Lesson {{number}} of {{total}}": "Pelajaran {{number}} daripada {{total}}"
+  "Lesson {{number}} of {{total}}": "Pelajaran {{number}} daripada {{total}}",
+  "Try it, if you like": "Cubalah, jika anda mahu",
+  "Finish lesson": "Tamatkan pelajaran",
+  "Sources": "Sumber"
 }

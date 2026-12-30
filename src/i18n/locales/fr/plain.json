@@ -4493,11 +4493,7 @@
   "{{milestone}}% Complete": "{{milestone}} % terminé",
   "{{done}} of {{total}} modules completed": "{{done}} modules terminés sur {{total}}",
   "References": "Références",
-  "Steps: {{done}} of {{total}} done": "Étapes : {{done}} sur {{total}} faites",
   "Practice complete. Nice work taking the time.": "Pratique terminée. Bravo d'avoir pris ce temps.",
-  "Practice timer": "Minuteur de pratique",
-  "Timer length": "Durée du minuteur",
-  "Time is up": "Le temps est écoulé",
   "See all {{number}} steps": "Voir les {{number}} étapes",
   "Your courses": "Tes cours",
   "Pick up where you left off.": "Reprends là où tu en étais.",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "Fiche de Préparation au Changement",
   "Loading…": "Chargement…",
   "Start": "Démarrer",
-  "Reset": "Réinitialiser",
   "My programme": "Mon programme",
   "Overall wellbeing": "Bien-être général",
   "Wellbeing": "Bien-être",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Travailler avec ses pensées",
   "Feelings and habits": "Émotions et habitudes",
   "People and connection": "Relations et lien",
-  "Now try this": "Maintenant, essayez ceci",
   "Self-kindness": "Bienveillance envers soi",
   "Mood lifters": "Remonter le moral",
   "Focus and work": "Concentration et travail",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Continuer avec la leçon {{number}}",
   "Exercises for this course": "Exercices pour ce cours",
   "This is self-help, not therapy or medical care.": "Il s’agit d’auto-assistance, pas d’une thérapie ni de soins médicaux.",
-  "Lesson {{number}} of {{total}}": "Leçon {{number}} sur {{total}}"
+  "Lesson {{number}} of {{total}}": "Leçon {{number}} sur {{total}}",
+  "Try it, if you like": "Essayez, si vous le souhaitez",
+  "Finish lesson": "Terminer la leçon",
+  "Sources": "Sources"
 }

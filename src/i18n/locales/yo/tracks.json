@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Jẹ́ ká dúróṣinṣin kí á tó tẹ̀síwájú.",
-    "slowMessage": "A ń lọ dẹ̀dẹ̀ sí i. Ó dára bẹ́ẹ̀.",
-    "lowDaysCount": "Àwọn ọjọ́ kékeré ka. Èyí tó fún òní."
+    "slowMessage": "A ń lọ dẹ̀dẹ̀ sí i. Ó dára bẹ́ẹ̀."
   },
   "trackDetailView": {
     "crisisNoteBody": "Tí o bá wà nínú ìdààmú tàbí tí o ń rò nípa ìpalára-ara-ẹni, jọ̀wọ́ lo ojú-ìwé <1>Gba Ìrànlọ́wọ́ Báyìí</1> fún ìrànlọ́wọ́ lójúkanná.",
@@ -184,69 +183,22 @@
     "ariaRemove": "Mú kúrò nínú àwọn ìfẹ́",
     "ariaAdd": "Fi kún àwọn ìfẹ́"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Wá ipò tí ó rọrùn. Jẹ́ kí àbọ̀ rẹ sinmi.",
-      "t15": "Bẹ̀rẹ̀ láti ṣàkíyèsí mímí rẹ. Kò nílò láti yí i padà.",
-      "t30": "Pẹ̀lú mímí jáde kọ̀ọ̀kan, jọ̀wọ́ sílẹ̀ díẹ̀ sí i.",
-      "t45": "O ń ṣe dáradára. Kàn wà níbí.",
-      "t60": "Àárín ọ̀nà. Ṣàkíyèsí bí ara rẹ ṣe nímọ̀lára báyìí.",
-      "t75": "Jẹ́ kí àwọn ìrònú kọjá bí àwọsánmà.",
-      "t90": "Ń mú àfiyèsí rẹ padà sí àsìkò yìí.",
-      "t105": "Ó fẹ́rẹ̀ẹ́ parí. O dúró pẹ̀lú rẹ̀."
-    },
-    "practiceComplete": "Àṣà Ti Parí",
-    "stayedPresent": "O dúró lọ́kàn fún ìṣẹ́jú {{minutes}}. Ó nílò agbára.",
-    "breatheIn": "Mí sí inú...",
-    "hold": "Dúró...",
-    "breatheOut": "Mí jáde...",
-    "noPressure": "Kò sí ìkánjú. Tì nígbàkigbà.",
-    "finish": "Parí",
-    "stepOf": "Ìgbésẹ̀ {{current}} nínú {{total}}",
-    "nextStep": "Ìgbésẹ̀ tókàn"
-  },
   "lessonCard": {
     "audioIssueTitle": "Ìṣòro ìkọ̀wé ohùn",
-    "srLessonNumber": "Ẹ̀kọ́ {{number}}: ",
     "ttsLessonIntro": "Ẹ̀kọ́ {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Eré Ìdárayá: {{name}}. ",
     "ttsPurposePrefix": "Góńgó: {{purpose}}. ",
     "ariaLoadingAudio": "Ń kó ohùn jọ",
     "ariaPauseAudio": "Dúró ohùn",
-    "ariaPlayAudio": "Ṣe ohùn fún ẹ̀kọ́ yìí",
-    "exerciseLabel": "Eré Ìdárayá",
-    "purposeLabel": "Góńgó: {{purpose}}",
-    "instructionsLabel": "Àwọn Ìtọ́nisọ́nà",
-    "optionalPractice": "Ìdánrawò tí kò pọn dandan"
+    "ariaPlayAudio": "Ṣe ohùn fún ẹ̀kọ́ yìí"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Òwúrọ̀",
-      "midday": "Ọ̀sán",
-      "evening": "Alẹ́",
-      "anytime": "Nígbàkigbà"
-    },
-    "audioIssueTitle": "Ìṣòro ìkọ̀wé ohùn",
-    "lessonFallbackTitle": "Ẹ̀kọ́ {{number}}",
-    "lessonProgress": "Ẹ̀kọ́ {{current}} nínú {{total}}",
-    "goToLesson": "Lọ sí ẹ̀kọ́ {{number}}",
     "previous": "Tẹ́lẹ̀",
     "next": "Tókàn",
-    "takeYourTime": "Gbà àkókò rẹ pẹ̀lú ẹ̀kọ́ kọ̀ọ̀kan.",
-    "whyThisHappens": "Kí nìdí tí èyí fi ń ṣẹlẹ̀",
-    "whatToDo": "Ohun tí o óò ṣe",
-    "suggestedTime": "Àkókò tí a dámọ̀ràn: {{time}}",
-    "estimatedDuration": "~ìṣẹ́jú 5",
     "todaysAction": "Ìgbésẹ̀ òní",
     "lowEnergyPrefix": "Tí òní bá wúwo, èyí ṣì ka:",
-    "buildingPattern": "Ìgbà kọ̀ọ̀kan tí o bá ṣe àṣà yìí, o ń kọ́ àṣà tí ọpọlọ rẹ lè gbẹ́kẹ̀lé.",
-    "enoughForNow": "Èyí tó fún báyìí.",
-    "pause": "Dúró",
-    "listen": "Gbọ́",
-    "ttsWhyThisHappens": "Kí nìdí tí èyí fi ń ṣẹlẹ̀.",
     "ttsWhatToDo": "Ohun tí o óò ṣe.",
-    "ttsLowEnergyPrefix": "Tí òní bá wúwo, èyí ṣì ka: {{option}}",
-    "references": "Àwọn ìtọ́kasí àti ìwé síi láti kà"
+    "ttsLowEnergyPrefix": "Tí òní bá wúwo, èyí ṣì ka: {{option}}"
   },
   "moduleFeedback": {
     "question": "Ṣé èyí ṣe ìrànlọ́wọ́ lónìí?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "Padà Sí {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Ẹ̀kọ́ {{current}} nínú {{total}}",
-    "practiceWithGuidance": "Ṣe Àṣà Pẹ̀lú Ìdarí (ìṣẹ́jú 2)",
-    "completed": "Ti Parí",
-    "markAsComplete": "Ṣàmì Rẹ̀ Bí Tí Ó Parí",
-    "completeAndContinue": "Parí module kí o sì tẹ̀síwájú",
-    "finishLessonsFirst": "Ka gbogbo ẹ̀kọ́ láti parí module yìí."
+    "completed": "Ti Parí"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Nígbà tí èyí le tẹ́lẹ̀, èyí ràn ọ́ lọ́wọ́"
-  },
-  "timeAnchorBadge": {
-    "morning": "Ìdúró Òwúrọ̀",
-    "midday": "Ìbẹ̀rẹ̀ Padà Ọ̀sán",
-    "evening": "Ìsinmi Alẹ́",
-    "anytime": "Nígbàkigbà"
   },
   "trackCompletionScreen": {
     "title": "O parí ìtọ́nisọ́nà yìí",

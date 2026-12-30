@@ -99,40 +99,14 @@
     "removedToast": "पसंदीदा से हटाया गया",
     "saved": "सहेजा गया"
   },
-  "guidedPracticeTimer": {
-    "breatheIn": "सांस अंदर लें...",
-    "breatheOut": "सांस बाहर छोड़ें...",
-    "guidance": {
-      "t0": "एक आरामदायक स्थिति खोजें। अपने कंधों को ढीला होने दें।",
-      "t105": "लगभग हो गया। आप इसके साथ बने रहे।",
-      "t15": "अपनी सांसों पर ध्यान देना शुरू करें। इसे बदलने की ज़रूरत नहीं।",
-      "t30": "हर सांस छोड़ने के साथ, थोड़ा और छोड़ दें।",
-      "t45": "आप बहुत अच्छा कर रहे हैं। बस यहां रहें।",
-      "t60": "आधा हो गया। अभी अपने शरीर को कैसा महसूस हो रहा है, इस पर ध्यान दें।",
-      "t75": "किसी भी विचार को बादलों की तरह गुज़रने दें।",
-      "t90": "अपना ध्यान इस पल पर वापस लाएं।"
-    },
-    "hold": "रोकें...",
-    "noPressure": "कोई दबाव नहीं। कभी भी बंद करें।",
-    "practiceComplete": "अभ्यास पूरा हुआ",
-    "stayedPresent": "आप {{minutes}} मिनट तक उपस्थित रहे। इसके लिए हिम्मत चाहिए।",
-    "finish": "समाप्त करें",
-    "stepOf": "कदम {{current}} / {{total}}",
-    "nextStep": "अगला कदम"
-  },
   "lessonCard": {
     "ariaLoadingAudio": "ऑडियो लोड हो रहा है",
     "ariaPauseAudio": "ऑडियो रोकें",
     "ariaPlayAudio": "इस पाठ के लिए ऑडियो चलाएं",
     "audioIssueTitle": "ऑडियो चलाने में समस्या",
-    "exerciseLabel": "अभ्यास",
-    "instructionsLabel": "निर्देश",
-    "purposeLabel": "उद्देश्य: {{purpose}}",
-    "srLessonNumber": "पाठ {{number}}: ",
     "ttsExercisePrefix": " अभ्यास: {{name}}। ",
     "ttsLessonIntro": "पाठ {{number}}। {{title}}। {{content}}।",
-    "ttsPurposePrefix": "उद्देश्य: {{purpose}}। ",
-    "optionalPractice": "वैकल्पिक अभ्यास"
+    "ttsPurposePrefix": "उद्देश्य: {{purpose}}। "
   },
   "libraryPage": {
     "backAriaLabel": "वापस",
@@ -211,33 +185,12 @@
     "pickedMomentsShort": "आपके पल"
   },
   "moduleContent": {
-    "audioIssueTitle": "ऑडियो चलाने में समस्या",
-    "buildingPattern": "हर बार जब आप इसका अभ्यास करते हैं, तो आप अपने मन के लिए एक भरोसेमंद पैटर्न बना रहे होते हैं।",
-    "enoughForNow": "अभी के लिए इतना ही काफ़ी है।",
-    "estimatedDuration": "~5 मिनट",
-    "goToLesson": "पाठ {{number}} पर जाएं",
-    "lessonFallbackTitle": "पाठ {{number}}",
-    "lessonProgress": "पाठ {{current}} / {{total}}",
-    "listen": "सुनें",
     "lowEnergyPrefix": "अगर आज भारी लग रहा है, तो भी यह मायने रखता है:",
     "next": "अगला",
-    "pause": "रोकें",
     "previous": "पिछला",
-    "suggestedTime": "सुझाया गया समय: {{time}}",
-    "takeYourTime": "हर पाठ के साथ अपना समय लें।",
-    "timeAnchor": {
-      "anytime": "कभी भी",
-      "evening": "शाम",
-      "midday": "दोपहर",
-      "morning": "सुबह"
-    },
     "todaysAction": "आज का कदम",
     "ttsLowEnergyPrefix": "अगर आज भारी लग रहा है, तो भी यह मायने रखता है: {{option}}",
-    "ttsWhatToDo": "क्या करें।",
-    "ttsWhyThisHappens": "यह क्यों होता है।",
-    "whatToDo": "क्या करें",
-    "whyThisHappens": "यह क्यों होता है",
-    "references": "संदर्भ और आगे पढ़ने की सामग्री"
+    "ttsWhatToDo": "क्या करें।"
   },
   "moduleFeedback": {
     "no": "नहीं",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "{{trackName}} पर वापस जाएं",
-    "completed": "पूरा हुआ",
-    "markAsComplete": "पूर्ण के रूप में चिह्नित करें",
-    "practiceWithGuidance": "मार्गदर्शन के साथ अभ्यास करें (2 मिनट)",
-    "trackLessonProgress": "{{trackName}} · पाठ {{current}} / {{total}}",
-    "completeAndContinue": "मॉड्यूल पूरा करें और आगे बढ़ें",
-    "finishLessonsFirst": "यह मॉड्यूल पूरा करने के लिए हर पाठ पढ़ें।"
+    "completed": "पूरा हुआ"
   },
   "outcomeStatement": {
     "position": {
@@ -281,12 +229,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "जब पहले यह कठिन था, तब इसने मदद की थी"
-  },
-  "timeAnchorBadge": {
-    "anytime": "कभी भी",
-    "evening": "शाम की विश्रांति",
-    "midday": "दोपहर का रीसेट",
-    "morning": "सुबह का आधार"
   },
   "trackCompletionScreen": {
     "circleLabel": "सर्कल {{label}}",
@@ -326,8 +268,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "आगे बढ़ने से पहले आइए स्थिर हो जाएं।",
-    "slowMessage": "हम थोड़ा धीरे चल रहे हैं। यह ठीक है।",
-    "lowDaysCount": "कम अच्छे दिन भी गिनती में आते हैं। आज के लिए यह काफी है।"
+    "slowMessage": "हम थोड़ा धीरे चल रहे हैं। यह ठीक है।"
   },
   "trackDetailView": {
     "crisisNoteBody": "अगर आप संकट में हैं या खुद को नुकसान पहुंचाने के बारे में सोच रहे हैं, तो कृपया तुरंत सहायता के लिए <1>अभी मदद पाएं</1> पेज का उपयोग करें।",

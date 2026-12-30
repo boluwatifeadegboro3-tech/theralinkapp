@@ -1689,7 +1689,6 @@
   "Change Readiness Worksheet": "Değişime Hazır Olma Çalışma Sayfası",
   "Loading…": "Yükleniyor…",
   "Start": "Başlayın",
-  "Reset": "Sıfırla",
   "My programme": "Programım",
   "Overall wellbeing": "Genel iyi oluş",
   "Wellbeing": "İyi oluş",
@@ -3521,11 +3520,7 @@
   "{{milestone}}% Complete": "%{{milestone}} tamamlandı",
   "{{done}} of {{total}} modules completed": "{{total}} modülden {{done}} tanesi tamamlandı",
   "References": "Kaynaklar",
-  "Steps: {{done}} of {{total}} done": "Adımlar: {{done}} / {{total}} tamamlandı",
   "Practice complete. Nice work taking the time.": "Alıştırma tamamlandı. Zaman ayırman çok güzel.",
-  "Practice timer": "Alıştırma sayacı",
-  "Timer length": "Sayaç süresi",
-  "Time is up": "Süre doldu",
   "See all {{number}} steps": "{{number}} adımın tümünü gör",
   "Your courses": "Kursların",
   "Pick up where you left off.": "Kaldığın yerden devam et.",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Düşüncelerle çalışmak",
   "Feelings and habits": "Duygular ve alışkanlıklar",
   "People and connection": "İnsanlar ve bağ",
-  "Now try this": "Şimdi bunu dene",
   "Self-kindness": "Kendine nezaket",
   "Mood lifters": "Moral yükselticiler",
   "Focus and work": "Odak ve iş",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "{{number}}. dersle devam et",
   "Exercises for this course": "Bu kurs için egzersizler",
   "This is self-help, not therapy or medical care.": "Bu bir kendi kendine yardım içeriğidir; terapi veya tıbbi bakım değildir.",
-  "Lesson {{number}} of {{total}}": "Ders {{number}} / {{total}}"
+  "Lesson {{number}} of {{total}}": "Ders {{number}} / {{total}}",
+  "Try it, if you like": "İsterseniz deneyin",
+  "Finish lesson": "Dersi bitir",
+  "Sources": "Kaynaklar"
 }

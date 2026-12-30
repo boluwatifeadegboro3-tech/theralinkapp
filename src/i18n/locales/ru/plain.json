@@ -4031,11 +4031,7 @@
   "{{milestone}}% Complete": "Пройдено {{milestone}}%",
   "{{done}} of {{total}} modules completed": "Пройдено модулей: {{done}} из {{total}}",
   "References": "Источники",
-  "Steps: {{done}} of {{total}} done": "Шаги: выполнено {{done}} из {{total}}",
   "Practice complete. Nice work taking the time.": "Практика завершена. Хорошо, что вы нашли на неё время.",
-  "Practice timer": "Таймер практики",
-  "Timer length": "Длительность таймера",
-  "Time is up": "Время вышло",
   "See all {{number}} steps": "Показать все шаги ({{number}})",
   "Your courses": "Ваши курсы",
   "Pick up where you left off.": "Продолжите с того места, где остановились.",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "Рабочий лист готовности к переменам",
   "Loading…": "Загрузка…",
   "Start": "Начало",
-  "Reset": "Сброс",
   "My programme": "Моя программа",
   "Overall wellbeing": "Общее самочувствие",
   "Wellbeing": "Благополучие",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Работа с мыслями",
   "Feelings and habits": "Чувства и привычки",
   "People and connection": "Люди и близость",
-  "Now try this": "Теперь попробуйте это",
   "Self-kindness": "Доброта к себе",
   "Mood lifters": "Для настроения",
   "Focus and work": "Фокус и работа",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Продолжить с урока {{number}}",
   "Exercises for this course": "Упражнения к этому курсу",
   "This is self-help, not therapy or medical care.": "Это самопомощь, а не терапия и не медицинская помощь.",
-  "Lesson {{number}} of {{total}}": "Урок {{number}} из {{total}}"
+  "Lesson {{number}} of {{total}}": "Урок {{number}} из {{total}}",
+  "Try it, if you like": "Попробуйте, если хотите",
+  "Finish lesson": "Завершить урок",
+  "Sources": "Источники"
 }

@@ -1803,11 +1803,7 @@
   "{{milestone}}% Complete": "Hoàn thành {{milestone}}%",
   "{{done}} of {{total}} modules completed": "Đã hoàn thành {{done}} trên {{total}} học phần",
   "References": "Tài liệu tham khảo",
-  "Steps: {{done}} of {{total}} done": "Các bước: đã làm {{done}} trên {{total}}",
   "Practice complete. Nice work taking the time.": "Đã luyện tập xong. Thật tốt vì bạn đã dành thời gian cho mình.",
-  "Practice timer": "Đồng hồ luyện tập",
-  "Timer length": "Thời lượng hẹn giờ",
-  "Time is up": "Hết giờ",
   "See all {{number}} steps": "Xem cả {{number}} bước",
   "Your courses": "Các khóa học của bạn",
   "Pick up where you left off.": "Tiếp tục từ chỗ bạn đã dừng.",
@@ -2680,7 +2676,6 @@
   "Change Readiness Worksheet": "Bảng đánh giá Sẵn sàng Thay đổi",
   "Loading…": "Đang tải…",
   "Start": "Bắt đầu",
-  "Reset": "Đặt lại",
   "My programme": "Chương trình của tôi",
   "Overall wellbeing": "Sức khỏe tinh thần tổng thể",
   "Wellbeing": "Sức khỏe tinh thần",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Làm việc với suy nghĩ",
   "Feelings and habits": "Cảm xúc và thói quen",
   "People and connection": "Con người và sự gắn kết",
-  "Now try this": "Giờ hãy thử điều này",
   "Self-kindness": "Tử tế với bản thân",
   "Mood lifters": "Nâng tâm trạng",
   "Focus and work": "Tập trung và công việc",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Tiếp tục với bài {{number}}",
   "Exercises for this course": "Bài tập cho khóa học này",
   "This is self-help, not therapy or medical care.": "Đây là nội dung tự giúp mình, không phải trị liệu hay chăm sóc y tế.",
-  "Lesson {{number}} of {{total}}": "Bài {{number}} trên {{total}}"
+  "Lesson {{number}} of {{total}}": "Bài {{number}} trên {{total}}",
+  "Try it, if you like": "Hãy thử, nếu bạn muốn",
+  "Finish lesson": "Hoàn thành bài học",
+  "Sources": "Nguồn"
 }

@@ -2407,11 +2407,7 @@
   "{{milestone}}% Complete": "{{milestone}}% पूरा",
   "{{done}} of {{total}} modules completed": "{{total}} मध्ये {{done}} मोड्युल पूरा",
   "References": "सन्दर्भहरू",
-  "Steps: {{done}} of {{total}} done": "चरण: {{total}} मध्ये {{done}} पूरा",
   "Practice complete. Nice work taking the time.": "अभ्यास पूरा भयो। समय निकाल्नुभयो, स्याबास।",
-  "Practice timer": "अभ्यासको टाइमर",
-  "Timer length": "टाइमरको अवधि",
-  "Time is up": "समय सकियो",
   "See all {{number}} steps": "सबै {{number}} चरण हेर्नुहोस्",
   "Your courses": "तपाईंका कोर्सहरू",
   "Pick up where you left off.": "जहाँ छोड्नुभएको थियो, त्यहीँबाट सुरु गर्नुहोस्।",
@@ -3186,7 +3182,6 @@
   "Change Readiness Worksheet": "परिवर्तन तयारी कार्यपत्र",
   "Loading…": "लोड हुँदैछ…",
   "Start": "सुरुवात",
-  "Reset": "रिसेट गर्नुहोस्",
   "My programme": "मेरो कार्यक्रम",
   "Overall wellbeing": "समग्र कल्याण",
   "Wellbeing": "कल्याण",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "विचारसँग काम",
   "Feelings and habits": "भावना र बानी",
   "People and connection": "मान्छे र सम्बन्ध",
-  "Now try this": "अब यो प्रयास गर्नुहोस्",
   "Self-kindness": "आफूप्रति दया",
   "Mood lifters": "मुड उकास्ने",
   "Focus and work": "ध्यान र काम",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "पाठ {{number}} बाट जारी राख्नुहोस्",
   "Exercises for this course": "यो कोर्सका अभ्यासहरू",
   "This is self-help, not therapy or medical care.": "यो आत्म-सहायता हो, थेरापी वा चिकित्सा सेवा होइन।",
-  "Lesson {{number}} of {{total}}": "पाठ {{number}} / {{total}}"
+  "Lesson {{number}} of {{total}}": "पाठ {{number}} / {{total}}",
+  "Try it, if you like": "मन लागे प्रयास गर्नुहोस्",
+  "Finish lesson": "पाठ पूरा गर्नुहोस्",
+  "Sources": "स्रोतहरू"
 }

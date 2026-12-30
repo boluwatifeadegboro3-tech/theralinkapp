@@ -176,69 +176,22 @@
     "ariaRemove": "Verwijderen uit favorieten",
     "ariaAdd": "Toevoegen aan favorieten"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Zoek een comfortabele houding. Laat je schouders zakken.",
-      "t15": "Begin je ademhaling op te merken. Je hoeft niets te veranderen.",
-      "t30": "Laat bij elke uitademing een beetje meer los.",
-      "t45": "Je doet het geweldig. Wees er gewoon.",
-      "t60": "Halverwege. Merk op hoe je lichaam nu voelt.",
-      "t75": "Laat gedachten voorbijtrekken als wolken.",
-      "t90": "Breng je aandacht terug naar dit moment.",
-      "t105": "Bijna klaar. Je bent erbij gebleven."
-    },
-    "practiceComplete": "Oefening voltooid",
-    "stayedPresent": "Je bleef {{minutes}} minuten aanwezig. Dat vraagt kracht.",
-    "breatheIn": "Adem in...",
-    "hold": "Vasthouden...",
-    "breatheOut": "Adem uit...",
-    "noPressure": "Geen druk. Sluit dit wanneer je wilt.",
-    "finish": "Afronden",
-    "stepOf": "Stap {{current}} van {{total}}",
-    "nextStep": "Volgende stap"
-  },
   "lessonCard": {
     "audioIssueTitle": "Probleem met audioweergave",
-    "srLessonNumber": "Les {{number}}: ",
     "ttsLessonIntro": "Les {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Oefening: {{name}}. ",
     "ttsPurposePrefix": "Doel: {{purpose}}. ",
     "ariaLoadingAudio": "Audio laden",
     "ariaPauseAudio": "Audio pauzeren",
-    "ariaPlayAudio": "Audio afspelen voor deze les",
-    "exerciseLabel": "Oefening",
-    "purposeLabel": "Doel: {{purpose}}",
-    "instructionsLabel": "Instructies",
-    "optionalPractice": "Optionele oefening"
+    "ariaPlayAudio": "Audio afspelen voor deze les"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Ochtend",
-      "midday": "Middag",
-      "evening": "Avond",
-      "anytime": "Altijd"
-    },
-    "audioIssueTitle": "Probleem met audioweergave",
-    "lessonFallbackTitle": "Les {{number}}",
-    "lessonProgress": "Les {{current}} van {{total}}",
-    "goToLesson": "Ga naar les {{number}}",
     "previous": "Vorige",
     "next": "Volgende",
-    "takeYourTime": "Neem de tijd voor elke les.",
-    "whyThisHappens": "Waarom dit gebeurt",
-    "whatToDo": "Wat te doen",
-    "suggestedTime": "Voorgestelde tijd: {{time}}",
-    "estimatedDuration": "~5 min",
     "todaysAction": "Actie van vandaag",
     "lowEnergyPrefix": "Als vandaag zwaar voelt, telt dit nog steeds mee:",
-    "buildingPattern": "Elke keer dat je dit oefent, bouw je aan een patroon waar je geest op kan vertrouwen.",
-    "enoughForNow": "Dit is voor nu genoeg.",
-    "pause": "Pauzeren",
-    "listen": "Luisteren",
-    "ttsWhyThisHappens": "Waarom dit gebeurt.",
     "ttsWhatToDo": "Wat te doen.",
-    "ttsLowEnergyPrefix": "Als vandaag zwaar voelt, telt dit nog steeds mee: {{option}}",
-    "references": "Bronnen en verder lezen"
+    "ttsLowEnergyPrefix": "Als vandaag zwaar voelt, telt dit nog steeds mee: {{option}}"
   },
   "moduleFeedback": {
     "question": "Heeft dit vandaag geholpen?",
@@ -250,12 +203,7 @@
   },
   "moduleView": {
     "backToTrack": "Terug naar {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Les {{current}} van {{total}}",
-    "practiceWithGuidance": "Oefen met begeleiding (2 min)",
-    "completed": "Voltooid",
-    "markAsComplete": "Markeren als voltooid",
-    "completeAndContinue": "Module afronden en doorgaan",
-    "finishLessonsFirst": "Lees elke les om deze module af te ronden."
+    "completed": "Voltooid"
   },
   "outcomeStatement": {
     "position": {
@@ -266,12 +214,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Toen dit eerder moeilijk was, hielp dit"
-  },
-  "timeAnchorBadge": {
-    "morning": "Ochtendanker",
-    "midday": "Middagreset",
-    "evening": "Avondafsluiting",
-    "anytime": "Altijd"
   },
   "trackCompletionScreen": {
     "title": "Je hebt dit traject voltooid",
@@ -327,8 +269,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Laten we eerst stabiliseren voordat we verdergaan.",
-    "slowMessage": "We gaan het wat rustiger aan doen. Dat is oké.",
-    "lowDaysCount": "Mindere dagen tellen ook mee. Dit is genoeg voor vandaag."
+    "slowMessage": "We gaan het wat rustiger aan doen. Dat is oké."
   },
   "trackDetailView": {
     "crisisNoteBody": "Als je in crisis bent of aan zelfbeschadiging denkt, gebruik dan de pagina <1>Nu Hulp Krijgen</1> voor directe ondersteuning.",

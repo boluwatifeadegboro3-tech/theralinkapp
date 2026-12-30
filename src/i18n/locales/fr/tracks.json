@@ -175,69 +175,22 @@
     "ariaRemove": "Retirer des favoris",
     "ariaAdd": "Ajouter aux favoris"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Trouvez une position confortable. Laissez tomber vos épaules.",
-      "t15": "Commencez à remarquer votre respiration. Pas besoin de la changer.",
-      "t30": "À chaque expiration, relâchez un peu plus.",
-      "t45": "Vous vous en sortez très bien. Soyez simplement ici.",
-      "t60": "À mi-chemin. Remarquez comment votre corps se sent maintenant.",
-      "t75": "Laissez passer vos pensées comme des nuages.",
-      "t90": "Ramenez votre attention à cet instant.",
-      "t105": "Presque terminé. Vous êtes resté avec cela."
-    },
-    "practiceComplete": "Pratique Terminée",
-    "stayedPresent": "Vous êtes resté présent pendant {{minutes}} minutes. Cela demande de la force.",
-    "breatheIn": "Inspirez...",
-    "hold": "Retenez...",
-    "breatheOut": "Expirez...",
-    "noPressure": "Aucune pression. Fermez à tout moment.",
-    "finish": "Terminer",
-    "stepOf": "Étape {{current}} sur {{total}}",
-    "nextStep": "Étape suivante"
-  },
   "lessonCard": {
     "audioIssueTitle": "Problème de lecture audio",
-    "srLessonNumber": "Leçon {{number}} : ",
     "ttsLessonIntro": "Leçon {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Exercice : {{name}}. ",
     "ttsPurposePrefix": "Objectif : {{purpose}}. ",
     "ariaLoadingAudio": "Chargement de l'audio",
     "ariaPauseAudio": "Mettre l'audio en pause",
-    "ariaPlayAudio": "Lire l'audio de cette leçon",
-    "exerciseLabel": "Exercice",
-    "purposeLabel": "Objectif : {{purpose}}",
-    "instructionsLabel": "Instructions",
-    "optionalPractice": "Pratique facultative"
+    "ariaPlayAudio": "Lire l'audio de cette leçon"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Matin",
-      "midday": "Midi",
-      "evening": "Soir",
-      "anytime": "N'importe quand"
-    },
-    "audioIssueTitle": "Problème de lecture audio",
-    "lessonFallbackTitle": "Leçon {{number}}",
-    "lessonProgress": "Leçon {{current}} sur {{total}}",
-    "goToLesson": "Aller à la leçon {{number}}",
     "previous": "Précédent",
     "next": "Suivant",
-    "takeYourTime": "Prenez votre temps avec chaque leçon.",
-    "whyThisHappens": "Pourquoi cela arrive",
-    "whatToDo": "Que faire",
-    "suggestedTime": "Durée suggérée : {{time}}",
-    "estimatedDuration": "~5 min",
     "todaysAction": "Action du jour",
     "lowEnergyPrefix": "Si aujourd'hui semble lourd, cela compte quand même :",
-    "buildingPattern": "Chaque fois que vous pratiquez ceci, vous construisez un schéma sur lequel votre esprit peut s'appuyer.",
-    "enoughForNow": "C'est suffisant pour l'instant.",
-    "pause": "Faire une pause",
-    "listen": "Écouter",
-    "ttsWhyThisHappens": "Pourquoi cela arrive.",
     "ttsWhatToDo": "Que faire.",
-    "ttsLowEnergyPrefix": "Si aujourd'hui semble lourd, cela compte quand même : {{option}}",
-    "references": "Références et lectures complémentaires"
+    "ttsLowEnergyPrefix": "Si aujourd'hui semble lourd, cela compte quand même : {{option}}"
   },
   "moduleFeedback": {
     "question": "Cela vous a-t-il aidé aujourd'hui ?",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "Retour à {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Leçon {{current}} sur {{total}}",
-    "practiceWithGuidance": "Pratiquer avec Guidage (2 min)",
-    "completed": "Terminé",
-    "markAsComplete": "Marquer comme Terminé",
-    "completeAndContinue": "Terminer le module et continuer",
-    "finishLessonsFirst": "Lisez toutes les leçons pour terminer ce module."
+    "completed": "Terminé"
   },
   "outcomeStatement": {
     "position": {
@@ -265,12 +213,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Quand c'était difficile auparavant, cela a aidé"
-  },
-  "timeAnchorBadge": {
-    "morning": "Ancrage du matin",
-    "midday": "Réinitialisation de midi",
-    "evening": "Détente du soir",
-    "anytime": "N'importe quand"
   },
   "trackCompletionScreen": {
     "title": "Vous avez terminé ce parcours",
@@ -326,8 +268,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Stabilisons-nous avant d'avancer.",
-    "slowMessage": "On y va plus doucement. C'est normal.",
-    "lowDaysCount": "Les jours difficiles comptent aussi. C'est suffisant pour aujourd'hui."
+    "slowMessage": "On y va plus doucement. C'est normal."
   },
   "trackDetailView": {
     "crisisNoteBody": "Si tu es en crise ou que tu penses à te faire du mal, utilise la page <1>Obtenir de l'aide maintenant</1> pour un soutien immédiat.",

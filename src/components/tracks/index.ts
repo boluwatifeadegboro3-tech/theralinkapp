@@ -1,12 +1,7 @@
 export { ModuleFeedback } from './ModuleFeedback';
-export { GuidedPracticeTimer } from './GuidedPracticeTimer';
 export { OutcomeStatement } from './OutcomeStatement';
 export { PastSuccessRecall } from './PastSuccessRecall';
 export { TrackCompletionScreen } from './TrackCompletionScreen';
-export { AdaptivePacingBanner } from './AdaptivePacingBanner';
-export { TimeAnchorBadge } from './TimeAnchorBadge';
-export { ModuleContent } from './ModuleContent';
-export { LessonCard } from './LessonCard';
 export { TrackProgressBar } from './TrackProgressBar';
 export { MilestoneModal } from './MilestoneModal';
 export { BookmarkButton } from './BookmarkButton';
