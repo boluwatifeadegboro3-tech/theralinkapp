@@ -68,7 +68,6 @@
     "searching": "Inatafuta…",
     "startHereReads": "Makala za kuanzia",
     "pickTopic": "Chagua mada",
-    "nextCourse": "Kozi",
     "nextExercises": "Mazoezi",
     "nextExercisesTitle": "Mazoezi kwa ajili ya hili",
     "nextPractice": "Zoezi la kila siku",
@@ -79,7 +78,6 @@
     "whereToStartBody": "Soma moja, kisha jaribu inachopendekeza mwishoni. Kila makala huchukua dakika chache.",
     "minShort": "Dakika {{count}}",
     "seeAllArea": "Tazama kila kitu katika {{area}}",
-    "nextExercise": "Zoezi",
     "pickedSignupShort": "Kwa ajili yako",
     "pickedMomentsShort": "Nyakati zako"
   },

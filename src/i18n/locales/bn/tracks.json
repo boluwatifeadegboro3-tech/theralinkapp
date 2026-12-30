@@ -68,7 +68,6 @@
     "searching": "খোঁজা হচ্ছে…",
     "startHereReads": "শুরু করার মতো লেখা",
     "pickTopic": "একটি বিষয় বেছে নিন",
-    "nextCourse": "কোর্স",
     "nextExercises": "অনুশীলন",
     "nextExercisesTitle": "এর জন্য অনুশীলন",
     "nextPractice": "দৈনিক অনুশীলন",
@@ -79,7 +78,6 @@
     "whereToStartBody": "একটি পড়ুন, তারপর শেষে যা করতে বলা হয়েছে তা চেষ্টা করুন। প্রতিটি পড়তে কয়েক মিনিট লাগে।",
     "minShort": "{{count}} মিনিট",
     "seeAllArea": "{{area}} বিষয়ে সবকিছু দেখুন",
-    "nextExercise": "অনুশীলনী",
     "pickedSignupShort": "আপনার জন্য",
     "pickedMomentsShort": "আপনার মুহূর্ত"
   },

@@ -68,7 +68,6 @@
     "searching": "تلاش جاری ہے…",
     "startHereReads": "شروعات کے مطالعے",
     "pickTopic": "ایک موضوع چنیں",
-    "nextCourse": "کورس",
     "nextExercises": "مشقیں",
     "nextExercisesTitle": "اس کے لیے مشقیں",
     "nextPractice": "روزانہ مشق",
@@ -79,7 +78,6 @@
     "whereToStartBody": "ایک تحریر پڑھیں، پھر آخر میں دیا گیا مشورہ آزمائیں۔ ہر تحریر پڑھنے میں چند منٹ لگتے ہیں۔",
     "minShort": "{{count}} منٹ",
     "seeAllArea": "{{area}} میں سب کچھ دیکھیں",
-    "nextExercise": "مشق",
     "pickedSignupShort": "آپ کے لیے",
     "pickedMomentsShort": "آپ کے لمحات"
   },

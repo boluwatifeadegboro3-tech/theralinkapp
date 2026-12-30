@@ -68,7 +68,6 @@
     "searching": "در حال جست‌وجو…",
     "startHereReads": "مطالب برای شروع",
     "pickTopic": "یک موضوع انتخاب کنید",
-    "nextCourse": "دوره",
     "nextExercises": "تمرین‌ها",
     "nextExercisesTitle": "تمرین‌هایی برای این موضوع",
     "nextPractice": "تمرین روزانه",
@@ -79,7 +78,6 @@
     "whereToStartBody": "یک مطلب را بخوانید، سپس آنچه را در پایان پیشنهاد می‌کند امتحان کنید. خواندن هر کدام چند دقیقه طول می‌کشد.",
     "minShort": "{{count}} دقیقه",
     "seeAllArea": "دیدن همهٔ مطالب {{area}}",
-    "nextExercise": "تمرین",
     "pickedSignupShort": "برای شما",
     "pickedMomentsShort": "لحظه‌های شما"
   },

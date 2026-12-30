@@ -155,7 +155,6 @@
     "searching": "جارٍ البحث…",
     "startHereReads": "قراءات «ابدأ من هنا»",
     "pickTopic": "اختر موضوعًا",
-    "nextCourse": "دورة",
     "nextExercises": "تمارين",
     "nextExercisesTitle": "تمارين لهذا الموضوع",
     "nextPractice": "الممارسة اليومية",
@@ -166,7 +165,6 @@
     "whereToStartBody": "اقرأ مقالًا واحدًا، ثم جرّب ما يقترحه في نهايته. تستغرق قراءة كل مقال بضع دقائق.",
     "minShort": "{{count}} دقيقة",
     "seeAllArea": "عرض كل ما في {{area}}",
-    "nextExercise": "تمرين",
     "pickedSignupShort": "لك",
     "pickedMomentsShort": "لحظاتك"
   },

@@ -68,7 +68,6 @@
     "searching": "Söker…",
     "startHereReads": "Texter att börja med",
     "pickTopic": "Välj ett ämne",
-    "nextCourse": "Kurs",
     "nextExercises": "Övningar",
     "nextExercisesTitle": "Övningar för det här",
     "nextPractice": "Daglig övning",
@@ -79,7 +78,6 @@
     "whereToStartBody": "Läs en text och prova sedan det den föreslår i slutet. Varje text tar några minuter.",
     "minShort": "{{count}} min",
     "seeAllArea": "Visa allt inom {{area}}",
-    "nextExercise": "Övning",
     "pickedSignupShort": "För dig",
     "pickedMomentsShort": "Dina stunder"
   },

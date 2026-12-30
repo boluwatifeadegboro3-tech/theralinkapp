@@ -155,7 +155,6 @@
     "searching": "正在搜索…",
     "startHereReads": "入门读物",
     "pickTopic": "选择一个主题",
-    "nextCourse": "课程",
     "nextExercises": "练习",
     "nextExercisesTitle": "相关练习",
     "nextPractice": "每日练习",
@@ -166,7 +165,6 @@
     "whereToStartBody": "先读一篇，再试试文末的建议。每篇只需几分钟。",
     "minShort": "{{count}} 分钟",
     "seeAllArea": "查看“{{area}}”的全部内容",
-    "nextExercise": "练习",
     "pickedSignupShort": "为你推荐",
     "pickedMomentsShort": "你的时刻"
   },

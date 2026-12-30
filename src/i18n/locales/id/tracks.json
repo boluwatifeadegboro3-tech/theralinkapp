@@ -68,7 +68,6 @@
     "searching": "Mencari…",
     "startHereReads": "Bacaan untuk memulai",
     "pickTopic": "Pilih topik",
-    "nextCourse": "Kursus",
     "nextExercises": "Latihan",
     "nextExercisesTitle": "Latihan untuk ini",
     "nextPractice": "Praktik harian",
@@ -79,7 +78,6 @@
     "whereToStartBody": "Baca satu, lalu coba apa yang disarankan di bagian akhir. Setiap bacaan memerlukan beberapa menit.",
     "minShort": "{{count}} mnt",
     "seeAllArea": "Lihat semua di {{area}}",
-    "nextExercise": "Latihan",
     "pickedSignupShort": "Untukmu",
     "pickedMomentsShort": "Momenmu"
   },

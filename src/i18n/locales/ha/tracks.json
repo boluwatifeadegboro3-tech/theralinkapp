@@ -68,7 +68,6 @@
     "searching": "Ana bincike…",
     "startHereReads": "Karatun farawa",
     "pickTopic": "Zaɓi batu",
-    "nextCourse": "Darasi",
     "nextExercises": "Atisaye",
     "nextExercisesTitle": "Atisaye don wannan",
     "nextPractice": "Atisayen yau da kullum",
@@ -79,7 +78,6 @@
     "whereToStartBody": "Karanta ɗaya, sannan ka gwada abin da ya ba da shawara a ƙarshe. Kowane karatu yana ɗaukar 'yan mintuna.",
     "minShort": "Minti {{count}}",
     "seeAllArea": "Duba komai a {{area}}",
-    "nextExercise": "Atisaye",
     "pickedSignupShort": "Domin kai",
     "pickedMomentsShort": "Lokutanka"
   },

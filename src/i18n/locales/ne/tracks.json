@@ -68,7 +68,6 @@
     "searching": "खोज्दै…",
     "startHereReads": "यहाँबाट सुरु गर्ने पाठ्यसामग्री",
     "pickTopic": "विषय छान्नुहोस्",
-    "nextCourse": "कोर्स",
     "nextExercises": "अभ्यासहरू",
     "nextExercisesTitle": "यसका लागि अभ्यासहरू",
     "nextPractice": "दैनिक अभ्यास",
@@ -79,7 +78,6 @@
     "whereToStartBody": "एउटा पढ्नुहोस्, अनि अन्त्यमा सुझाइएको कुरा गरेर हेर्नुहोस्। हरेक लेख पढ्न केही मिनेट लाग्छ।",
     "minShort": "{{count}} मिनेट",
     "seeAllArea": "{{area}} का सबै कुरा हेर्नुहोस्",
-    "nextExercise": "अभ्यास",
     "pickedSignupShort": "तपाईंका लागि",
     "pickedMomentsShort": "तपाईंका पलहरू"
   },

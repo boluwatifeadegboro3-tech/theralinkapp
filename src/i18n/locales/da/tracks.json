@@ -68,7 +68,6 @@
     "searching": "Søger…",
     "startHereReads": "Læsning til at starte med",
     "pickTopic": "Vælg et emne",
-    "nextCourse": "Kursus",
     "nextExercises": "Øvelser",
     "nextExercisesTitle": "Øvelser til dette",
     "nextPractice": "Daglig øvelse",
@@ -79,7 +78,6 @@
     "whereToStartBody": "Læs en artikel, og prøv så det, den foreslår til sidst. Hver artikel tager et par minutter at læse.",
     "minShort": "{{count}} min.",
     "seeAllArea": "Se alt i {{area}}",
-    "nextExercise": "Øvelse",
     "pickedSignupShort": "Til dig",
     "pickedMomentsShort": "Dine øjeblikke"
   },

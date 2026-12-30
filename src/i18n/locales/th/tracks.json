@@ -68,7 +68,6 @@
     "searching": "กำลังค้นหา…",
     "startHereReads": "บทอ่านสำหรับเริ่มต้น",
     "pickTopic": "เลือกหัวข้อ",
-    "nextCourse": "คอร์ส",
     "nextExercises": "แบบฝึกหัด",
     "nextExercisesTitle": "แบบฝึกหัดสำหรับเรื่องนี้",
     "nextPractice": "การฝึกประจำวัน",
@@ -79,7 +78,6 @@
     "whereToStartBody": "อ่านสักเรื่อง แล้วลองทำตามที่แนะนำไว้ตอนท้าย แต่ละเรื่องใช้เวลาไม่กี่นาที",
     "minShort": "{{count}} นาที",
     "seeAllArea": "ดูทุกอย่างใน {{area}}",
-    "nextExercise": "แบบฝึก",
     "pickedSignupShort": "สำหรับคุณ",
     "pickedMomentsShort": "ช่วงเวลาของคุณ"
   },

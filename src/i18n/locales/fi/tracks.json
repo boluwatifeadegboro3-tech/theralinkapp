@@ -68,7 +68,6 @@
     "searching": "Haetaan…",
     "startHereReads": "Aloita näistä teksteistä",
     "pickTopic": "Valitse aihe",
-    "nextCourse": "Kurssi",
     "nextExercises": "Harjoitukset",
     "nextExercisesTitle": "Harjoituksia tähän",
     "nextPractice": "Päivittäinen harjoitus",
@@ -79,7 +78,6 @@
     "whereToStartBody": "Lue yksi ja kokeile sitten, mitä sen lopussa ehdotetaan. Jokaisen lukeminen vie muutaman minuutin.",
     "minShort": "{{count}} min",
     "seeAllArea": "Näytä kaikki aiheesta {{area}}",
-    "nextExercise": "Harjoitus",
     "pickedSignupShort": "Sinulle",
     "pickedMomentsShort": "Hetkesi"
   },
