@@ -155,15 +155,13 @@
     "defaultQ2": "त्यसको कुन भाग अहिले सबैभन्दा जीवन्त लाग्छ?",
     "placeholder1": "जति चाहनुहुन्छ उति धेरै वा थोरै लेख्नुहोस्…",
     "placeholder2": "आफ्नो समय लिनुहोस्…",
-    "done": "सकियो",
     "saveReflection": "चिन्तन सुरक्षित गर्नुहोस्",
     "savedTitle": "सुरक्षित गरियो",
     "savedDescription": "तपाईंको चिन्तन तपाईंको इतिहासमा छ।",
     "couldNotSaveTitle": "सुरक्षित गर्न सकिएन",
     "couldNotSaveDescription": "कृपया फेरि प्रयास गर्नुहोस्।",
     "defaultTitle": "एउटा चिन्तन",
-    "unsavedWhat": "यो चिन्तन",
-    "pageTitle": "चिन्तन गर्नुहोस्"
+    "unsavedWhat": "यो चिन्तन"
   },
   "memoryPage": {
     "heading": "तपाईंको <1>स्मृति</1>",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "अहिलेसम्म यो फिल्टरसँग केही मिल्दैन।"
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera को सुझाव",
-    "hide": "लुकाउनुहोस्",
-    "dismissAria": "सुझावहरू हटाउनुहोस्",
     "themePrompt": "हालै तपाईं {{theme}} को वरिपरि घुमिरहनुभएको छ। यसको मुनि के छ?",
     "factPrompt": "आज {{subject}} सम्बन्धमा तपाईंमा के जीवन्त छ?"
   },

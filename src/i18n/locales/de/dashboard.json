@@ -1851,15 +1851,13 @@
     "defaultQ2": "Welcher Teil davon fühlt sich gerade am stärksten an?",
     "placeholder1": "Schreiben Sie so viel oder so wenig, wie Sie möchten…",
     "placeholder2": "Nehmen Sie sich Zeit…",
-    "done": "Fertig",
     "saveReflection": "Reflexion speichern",
     "savedTitle": "Gespeichert",
     "savedDescription": "Ihre Reflexion ist in Ihrem Verlauf.",
     "couldNotSaveTitle": "Konnte nicht gespeichert werden",
     "couldNotSaveDescription": "Bitte versuchen Sie es erneut.",
     "defaultTitle": "Eine Reflexion",
-    "unsavedWhat": "diese Reflexion",
-    "pageTitle": "Reflektieren"
+    "unsavedWhat": "diese Reflexion"
   },
   "memoryPage": {
     "heading": "Ihr <1>Gedächtnis</1>",
@@ -3048,9 +3046,6 @@
     "noFilterResults": "Zu diesem Filter passt noch nichts."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera schlägt vor",
-    "hide": "Ausblenden",
-    "dismissAria": "Vorschläge schließen",
     "themePrompt": "Sie kreisen in letzter Zeit um {{theme}}. was steckt darunter?",
     "factPrompt": "Was beschäftigt Sie heute rund um {{subject}}?"
   },

@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "何から書けばいいかわかりませんか？",
   "Answer two guided questions": "2つのガイド付きの質問に答える",
   "Numbers last checked: {{date}}": "番号の最終確認：{{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralinkは緊急サービスではなく、常に確認されているわけではありません。"
+  "Theralink is not an emergency service and is not watched all the time.": "Theralinkは緊急サービスではなく、常に確認されているわけではありません。",
+  "Messages to support": "サポートへのメッセージ",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "うまく動かないことや、アカウントについての質問はありますか？お送りいただくと、返信がここに表示されます。",
+  "Write to us": "メッセージを書く",
+  "Nothing sent yet.": "まだ何も送信していません。",
+  "Next question": "次の質問"
 }

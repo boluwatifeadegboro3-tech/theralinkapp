@@ -1,27 +1,22 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
+import { useSay } from '@/i18n/plain';
 import { useAuth } from '@/lib/auth';
 import { useMemoryFacts } from '@/hooks/useMemoryFacts';
-
-const ACCENT = 'hsl(var(--sage))';
-const MUTED = 'hsl(var(--ink-muted))';
-const DISMISS_KEY = 'theralink:reflect-suggestions-dismissed';
 
 type Suggestion = { id: string; text: string };
 
 /**
- * Personalised, dismissible reflection openers pulled from the user's
- * recent check-in themes + top memory facts. Max 3. Hidden if empty.
+ * Personalised reflection openers pulled from the user's
+ * recent check-in themes + top memory facts. At most two, and only while the page is empty.
  */
 export function ReflectPromptSuggestions({ onPick }: { onPick: (prompt: string) => void }) {
   const { t } = useTranslation('dashboard');
+  const say = useSay();
   const { user } = useAuth();
   const { facts, loading: factsLoading } = useMemoryFacts();
   const [themes, setThemes] = useState<string[]>([]);
-  const [dismissed, setDismissed] = useState<boolean>(() => {
-    try { return sessionStorage.getItem(DISMISS_KEY) === '1'; } catch { return false; }
-  });
 
   useEffect(() => {
     if (!user) return;
@@ -47,7 +42,7 @@ export function ReflectPromptSuggestions({ onPick }: { onPick: (prompt: string) 
     const out: Suggestion[] = [];
     for (const theme of themes) {
       out.push({ id: `theme:${theme}`, text: t('reflectPromptSuggestions.themePrompt', { theme }) });
-      if (out.length >= 2) break;
+      if (out.length >= 1) break;
     }
     if (!factsLoading) {
       const topFact = facts.find(f => !f.user_forgotten && f.importance >= 5 && f.scope === 'active');
@@ -55,53 +50,26 @@ export function ReflectPromptSuggestions({ onPick }: { onPick: (prompt: string) 
         out.push({ id: `fact:${topFact.id}`, text: t('reflectPromptSuggestions.factPrompt', { subject: topFact.subject }) });
       }
     }
-    return out.slice(0, 3);
+    return out.slice(0, 2);
   }, [themes, facts, factsLoading, t]);
 
-  if (dismissed || suggestions.length === 0) return null;
-
-  const handleDismiss = () => {
-    setDismissed(true);
-    try { sessionStorage.setItem(DISMISS_KEY, '1'); } catch {}
-  };
+  if (suggestions.length === 0) return null;
 
   return (
-    <div style={{ marginTop: 16, marginBottom: 8 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-        <p style={{ fontSize: 10, color: MUTED, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0 }}>
-          {t('reflectPromptSuggestions.theraSuggests')}
-        </p>
-        <button
-          type="button"
-          onClick={handleDismiss}
-          aria-label={t('reflectPromptSuggestions.dismissAria')}
-          style={{ background: 'none', border: 'none', color: MUTED, fontSize: 11, cursor: 'pointer', padding: 4 }}
-        >
-          {t('reflectPromptSuggestions.hide')}
-        </button>
-      </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+    <section aria-labelledby="reflect-start" className="mt-6">
+      <h2 id="reflect-start" className="font-display text-xl text-foreground">{say('Not sure where to start?')}</h2>
+      <div className="mt-3 space-y-2.5">
         {suggestions.map((s) => (
           <button
             key={s.id}
             type="button"
-            onClick={() => onPick(s.text)}
-            style={{
-              fontSize: 12,
-              padding: '6px 10px',
-              borderRadius: 999,
-              border: `1px solid ${ACCENT}33`,
-              background: 'hsl(var(--card))',
-              color: ACCENT,
-              cursor: 'pointer',
-              fontFamily: 'inherit',
-              textAlign: 'left',
-            }}
+            onClick={() => onPick(`${s.text}\n\n`)}
+            className="block min-h-[52px] w-full rounded-2xl border border-border bg-card px-4 py-3 text-start text-base text-foreground hover:bg-muted"
           >
             {s.text}
           </button>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

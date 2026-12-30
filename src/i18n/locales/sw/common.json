@@ -471,7 +471,6 @@
       "title": "Wasiliana Nasi",
       "description": "Una swali kuhusu Theralink? Wasiliana na timu yetu. Kwa kawaida tunajibu ndani ya siku moja ya kazi."
     },
-    "openTicket": "Fungua tiketi ya msaada",
     "dangerLead": "Uko hatarini sasa hivi?",
     "quick": {
       "orgsTitle": "Kwa mashirika",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "Umetolewa baada ya kipindi cha kutofanya kitu."
   },
   "supportTickets": {
-    "title": "Tiketi za msaada",
-    "description": "Fungua tiketi kuhusu hitilafu, malipo, au tatizo la akaunti na ufuatilie majibu hapa.",
-    "newTicket": "Tiketi mpya",
     "subjectLabel": "Mada",
     "categoryLabel": "Aina",
     "messageLabel": "Elezea tatizo",
-    "creating": "Inatengeneza…",
-    "create": "Tengeneza tiketi",
-    "createdTitle": "Tiketi imetengenezwa",
-    "createError": "Imeshindwa kutengeneza tiketi. Tafadhali jaribu tena.",
-    "empty": "Hujafungua tiketi yoyote ya msaada bado.",
-    "backToList": "Rudi kwenye tiketi",
     "supportTeam": "Msaada",
     "you": "Wewe",
     "replyPlaceholder": "Andika jibu…",

@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from '@/hooks/use-toast';
-import { LifeBuoy, Plus, Send } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
+import { useSay } from '@/i18n/plain';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useBackOverride } from '@/lib/backOverride';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -38,6 +38,7 @@ interface MessageRow {
   created_at: string;
 }
 
+const INTRO = 'Something not working, or a question about your account? Write to us and our reply will show here.';
 const CATEGORIES = ['bug', 'billing', 'account', 'therapist', 'other'] as const;
 
 function statusTone(status: TicketRow['status']) {
@@ -48,12 +49,13 @@ function statusTone(status: TicketRow['status']) {
 
 export default function SupportTickets() {
   const { t } = useTranslation('common');
+  const say = useSay();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const ticketId = searchParams.get('ticket');
 
-  usePageMeta({ title: `${t('supportTickets.title')} | Theralink`, description: t('supportTickets.description') });
+  usePageMeta({ title: `${say('Messages to support')} | Theralink`, description: say(INTRO) });
 
   const [tickets, setTickets] = useState<TicketRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -64,6 +66,8 @@ export default function SupportTickets() {
   const [category, setCategory] = useState<typeof CATEGORIES[number]>('other');
   const [firstMessage, setFirstMessage] = useState('');
   const [creating, setCreating] = useState(false);
+  // Kept when the words could not be sent, so trying again does not open a second, empty one.
+  const started = useRef<{ id: string; about: string } | null>(null);
 
   const [ticket, setTicket] = useState<TicketRow | null>(null);
   const [messages, setMessages] = useState<MessageRow[]>([]);
@@ -117,24 +121,30 @@ export default function SupportTickets() {
     if (!user || !subject.trim() || !firstMessage.trim()) return;
     setCreating(true);
     try {
-      const { data: newTicket, error } = await (supabase as any)
-        .from('support_tickets')
-        .insert({ user_id: user.id, subject: subject.trim(), category })
-        .select('id')
-        .single();
-      if (error) throw error;
+      const about = `${category}:${subject.trim()}`;
+      if (started.current?.about !== about) {
+        const { data: newTicket, error } = await (supabase as any)
+          .from('support_tickets')
+          .insert({ user_id: user.id, subject: subject.trim(), category })
+          .select('id')
+          .single();
+        if (error) throw error;
+        started.current = { id: newTicket.id, about };
+      }
+      const id = started.current!.id;
       const { error: msgError } = await (supabase as any)
         .from('support_ticket_messages')
-        .insert({ ticket_id: newTicket.id, sender_id: user.id, sender_role: 'user', body: firstMessage.trim() });
+        .insert({ ticket_id: id, sender_id: user.id, sender_role: 'user', body: firstMessage.trim() });
       if (msgError) throw msgError;
       setSubject('');
       setFirstMessage('');
       setCategory('other');
       setCreateOpen(false);
-      setSearchParams({ ticket: newTicket.id });
-      toast({ title: t('supportTickets.createdTitle') });
+      started.current = null;
+      setSearchParams({ ticket: id });
+      toast({ title: say('Sent') });
     } catch {
-      toast({ title: t('supportTickets.createError'), variant: 'destructive' });
+      toast({ title: say('Nothing was sent. Please try again.'), variant: 'destructive' });
     } finally {
       setCreating(false);
     }
@@ -162,52 +172,56 @@ export default function SupportTickets() {
 
   if (authLoading) return null;
 
+  const back = <SmartBackButton fallback="/contact" label="" ariaLabel={t('actions.back')} size="icon" className="-ms-3 h-11 w-11 rounded-full" iconClassName="h-5 w-5 rtl:rotate-180" />;
+
   if (ticketId) {
     return (
       <div className="min-h-dvh flex flex-col pb-28 md:pb-0">
-        <DesktopShell><PageHeader title={t('supportTickets.title')} />
-          <main className="w-full px-4 py-6 max-w-2xl mx-auto space-y-4">
+        <DesktopShell>
+          <main>
+          <div className="px-5 py-4"><div className="mx-auto max-w-2xl">
+            {back}
             {!threadLoading && threadFailed ? (
               <LoadFailed onRetry={() => { void loadThread(); }} />
             ) : threadLoading || !ticket ? (
-              <Skeleton className="h-40 w-full" />
+              <Skeleton className="mt-4 h-40 w-full" />
             ) : (
               <>
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-lg font-semibold text-foreground">{ticket.subject}</h2>
-                  <Badge variant={statusTone(ticket.status)}>{t(`supportTickets.status.${ticket.status}`)}</Badge>
-                </div>
-                <div className="space-y-3">
+                <h1 className="mt-3 break-words font-display text-[28px] leading-tight text-foreground">{ticket.subject}</h1>
+                <Badge variant={statusTone(ticket.status)} className="mt-3">{t(`supportTickets.status.${ticket.status}`)}</Badge>
+                <div className="mt-6 space-y-3">
                   {messages.map((m) => (
                     <div
                       key={m.id}
-                      className={`rounded-xl p-3 max-w-[85%] ${
-                        m.sender_role === 'admin' ? 'bg-muted mr-auto' : 'bg-primary/10 ml-auto'
+                      className={`w-fit max-w-[88%] rounded-3xl px-4 py-3 ${
+                        m.sender_role === 'admin' ? 'me-auto border border-border bg-card' : 'ms-auto bg-primary/10'
                       }`}
                     >
-                      <p className="text-xs text-muted-foreground mb-1">
+                      <p className="whitespace-pre-wrap break-words text-base leading-relaxed text-foreground">{m.body}</p>
+                      <p className="mt-1.5 text-[13px] text-muted-foreground">
                         {m.sender_role === 'admin' ? t('supportTickets.supportTeam') : t('supportTickets.you')} ·{' '}
                         {format(new Date(m.created_at), 'MMM d, h:mm a')}
                       </p>
-                      <p className="text-sm text-foreground whitespace-pre-wrap">{m.body}</p>
                     </div>
                   ))}
                 </div>
                 {ticket.status !== 'resolved' && (
-                  <div className="space-y-2">
+                  <div className="mt-6 space-y-3">
                     <Textarea
                       value={reply}
                       onChange={(e) => setReply(e.target.value)}
                       placeholder={t('supportTickets.replyPlaceholder')}
+                      aria-label={t('supportTickets.replyPlaceholder')}
                       rows={3}
                     />
-                    <Button onClick={handleReply} disabled={sending || !reply.trim()} className="gap-1.5">
-                      <Send className="h-4 w-4" /> {sending ? t('supportTickets.sending') : t('supportTickets.send')}
+                    <Button onClick={handleReply} disabled={sending || !reply.trim()} className="h-12 rounded-full px-7 text-base">
+                      {sending ? t('supportTickets.sending') : t('supportTickets.send')}
                     </Button>
                   </div>
                 )}
               </>
             )}
+          </div></div>
           </main>
         </DesktopShell>
         <MobileBottomNav />
@@ -217,84 +231,82 @@ export default function SupportTickets() {
 
   return (
     <div className="min-h-dvh flex flex-col pb-28 md:pb-0">
-      <DesktopShell><PageHeader title={t('supportTickets.title')} />
-        <main className="w-full px-4 py-6 max-w-2xl mx-auto space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-sm text-muted-foreground">{t('supportTickets.description')}</p>
-            <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-              <DialogTrigger asChild>
-                <Button size="sm" className="shrink-0 gap-1.5">
-                  <Plus className="h-4 w-4" /> {t('supportTickets.newTicket')}
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>{t('supportTickets.newTicket')}</DialogTitle>
-                </DialogHeader>
-                <div className="space-y-3">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="ticket-subject">{t('supportTickets.subjectLabel')}</Label>
-                    <Input id="ticket-subject" value={subject} onChange={(e) => setSubject(e.target.value)} />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="ticket-category">{t('supportTickets.categoryLabel')}</Label>
-                    <Select value={category} onValueChange={(v) => setCategory(v as typeof CATEGORIES[number])}>
-                      <SelectTrigger id="ticket-category">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {CATEGORIES.map((c) => (
-                          <SelectItem key={c} value={c}>{t(`supportTickets.category.${c}`)}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="ticket-message">{t('supportTickets.messageLabel')}</Label>
-                    <Textarea id="ticket-message" value={firstMessage} onChange={(e) => setFirstMessage(e.target.value)} rows={4} />
-                  </div>
+      <DesktopShell>
+        <main>
+          <div className="px-5 py-4"><div className="mx-auto max-w-2xl">
+          {back}
+          <h1 className="mt-3 font-display text-[30px] leading-tight text-foreground">{say('Messages to support')}</h1>
+          <p className="mt-2 text-base leading-relaxed text-muted-foreground">{say(INTRO)}</p>
+          <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+            <DialogTrigger asChild>
+              <Button className="mt-6 h-14 w-full rounded-full text-base font-semibold">{say('Write to us')}</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>{say('Write to us')}</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div className="space-y-1.5">
+                  <Label htmlFor="ticket-category">{t('supportTickets.categoryLabel')}</Label>
+                  <Select value={category} onValueChange={(v) => setCategory(v as typeof CATEGORIES[number])}>
+                    <SelectTrigger id="ticket-category">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {CATEGORIES.map((c) => (
+                        <SelectItem key={c} value={c}>{t(`supportTickets.category.${c}`)}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
-                <DialogFooter>
-                  <Button onClick={handleCreate} disabled={creating || !subject.trim() || !firstMessage.trim()}>
-                    {creating ? t('supportTickets.creating') : t('supportTickets.create')}
-                  </Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="ticket-subject">{t('supportTickets.subjectLabel')}</Label>
+                  <Input id="ticket-subject" value={subject} onChange={(e) => setSubject(e.target.value)} />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="ticket-message">{t('supportTickets.messageLabel')}</Label>
+                  <Textarea id="ticket-message" value={firstMessage} onChange={(e) => setFirstMessage(e.target.value)} rows={5} />
+                </div>
+              </div>
+              <DialogFooter>
+                <Button onClick={handleCreate} disabled={creating || !subject.trim() || !firstMessage.trim()} className="h-12 w-full rounded-full text-base">
+                  {creating ? t('supportTickets.sending') : t('supportTickets.send')}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
 
-          {loading ? (
-            <div className="space-y-2">{[1, 2].map((i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
-          ) : loadFailed ? (
-            <LoadFailed onRetry={() => { void loadTickets(); }} />
-          ) : tickets.length === 0 ? (
-            <Card className="border-dashed">
-              <CardContent className="p-8 text-center text-sm text-muted-foreground">
-                {t('supportTickets.empty')}
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="space-y-2">
-              {tickets.map((tk) => (
-                <Card
-                  key={tk.id}
-                  className="cursor-pointer hover:border-primary/40 transition-colors"
-                  onClick={() => setSearchParams({ ticket: tk.id })}
-                >
-                  <CardContent className="p-4 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground truncate">{tk.subject}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        {t(`supportTickets.category.${tk.category}`)} · {format(new Date(tk.updated_at), 'MMM d, yyyy')}
-                      </p>
-                    </div>
-                    <Badge variant={statusTone(tk.status)} className="shrink-0">{t(`supportTickets.status.${tk.status}`)}</Badge>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </main>
+          <div className="mt-8">
+            {loading ? (
+              <div className="space-y-2">{[1, 2].map((i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
+            ) : loadFailed ? (
+              <LoadFailed onRetry={() => { void loadTickets(); }} />
+            ) : tickets.length === 0 ? (
+              <p className="text-center text-[15px] text-muted-foreground">{say('Nothing sent yet.')}</p>
+            ) : (
+              <ul className="overflow-hidden rounded-3xl border border-border bg-card">
+                {tickets.map((tk) => (
+                  <li key={tk.id} className="border-t border-border first:border-t-0">
+                    <button
+                      type="button"
+                      onClick={() => setSearchParams({ ticket: tk.id })}
+                      className="flex min-h-[72px] w-full items-center gap-3 px-4 py-3.5 text-start hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-base font-medium text-foreground">{tk.subject}</span>
+                        <span className="mt-0.5 block text-[14px] text-muted-foreground">
+                          {t(`supportTickets.status.${tk.status}`)} · {format(new Date(tk.updated_at), 'MMM d, yyyy')}
+                        </span>
+                      </span>
+                      <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div></div>
+          </main>
       </DesktopShell>
       <MobileBottomNav />
     </div>

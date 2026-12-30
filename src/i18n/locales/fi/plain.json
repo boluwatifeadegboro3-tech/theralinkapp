@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "Etkö tiedä, mistä aloittaa?",
   "Answer two guided questions": "Vastaa kahteen ohjattuun kysymykseen",
   "Numbers last checked: {{date}}": "Numerot tarkistettu viimeksi: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink ei ole hätäpalvelu, eikä sitä valvota koko ajan."
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink ei ole hätäpalvelu, eikä sitä valvota koko ajan.",
+  "Messages to support": "Viestit tukeen",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "Eikö jokin toimi, tai onko sinulla kysyttävää tilistäsi? Kirjoita meille, niin vastauksemme näkyy täällä.",
+  "Write to us": "Kirjoita meille",
+  "Nothing sent yet.": "Mitään ei ole vielä lähetetty.",
+  "Next question": "Seuraava kysymys"
 }

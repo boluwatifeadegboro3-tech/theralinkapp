@@ -155,15 +155,13 @@
     "defaultQ2": "اس کا کون سا حصہ ابھی سب سے زیادہ زندہ محسوس ہوتا ہے؟",
     "placeholder1": "جتنا چاہیں لکھیں…",
     "placeholder2": "اپنا وقت لیں…",
-    "done": "مکمل",
     "saveReflection": "عکاسی محفوظ کریں",
     "savedTitle": "محفوظ ہو گیا",
     "savedDescription": "آپ کی عکاسی آپ کی تاریخ میں ہے۔",
     "couldNotSaveTitle": "محفوظ نہیں ہو سکا",
     "couldNotSaveDescription": "براہ کرم دوبارہ کوشش کریں۔",
     "defaultTitle": "ایک عکاسی",
-    "unsavedWhat": "یہ عکاسی",
-    "pageTitle": "غور کریں"
+    "unsavedWhat": "یہ عکاسی"
   },
   "memoryPage": {
     "heading": "آپ کی <1>یاد</1>",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "ابھی اس فلٹر سے کچھ میچ نہیں کرتا۔"
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera تجویز کرتا ہے",
-    "hide": "چھپائیں",
-    "dismissAria": "تجاویز مسترد کریں",
     "themePrompt": "آپ حال ہی میں {{theme}} کے گرد گھوم رہے ہیں۔ اس کے نیچے کیا ہے؟",
     "factPrompt": "آج {{subject}} کے بارے میں آپ کے لیے کیا زندہ ہے؟"
   },

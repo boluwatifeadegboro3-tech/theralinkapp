@@ -471,7 +471,6 @@
       "title": "聯絡我們",
       "description": "對 Theralink 有疑問嗎？聯絡我們的團隊——我們通常會在一個工作日內回覆。"
     },
-    "openTicket": "提交支援工單",
     "dangerLead": "現在有危險嗎？",
     "quick": {
       "orgsTitle": "面向機構",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "由於長時間未操作，您已被登出。"
   },
   "supportTickets": {
-    "title": "支援工單",
-    "description": "提交關於錯誤、帳單或帳戶問題的工單，並在此處跟蹤回覆。",
-    "newTicket": "新建工單",
     "subjectLabel": "主題",
     "categoryLabel": "類別",
     "messageLabel": "描述問題",
-    "creating": "建立中…",
-    "create": "建立工單",
-    "createdTitle": "工單已建立",
-    "createError": "無法建立工單，請重試。",
-    "empty": "您還沒有提交任何支援工單。",
-    "backToList": "返回工單列表",
     "supportTeam": "支援團隊",
     "you": "您",
     "replyPlaceholder": "輸入回覆…",

@@ -471,7 +471,6 @@
       "title": "Ota yhteyttä",
       "description": "Onko sinulla kysymys Theralinkista? Ota yhteyttä tiimiimme. Vastaamme tavallisesti yhden arkipäivän kuluessa."
     },
-    "openTicket": "Avaa tukipyyntö",
     "dangerLead": "Oletko vaarassa juuri nyt?",
     "quick": {
       "orgsTitle": "Organisaatioille",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "Sinut kirjattiin ulos toimettomuusjakson jälkeen."
   },
   "supportTickets": {
-    "title": "Tukipyynnöt",
-    "description": "Avaa tukipyyntö virheestä, laskutuksesta tai tiliongelmasta ja seuraa vastauksia tässä.",
-    "newTicket": "Uusi tukipyyntö",
     "subjectLabel": "Aihe",
     "categoryLabel": "Luokka",
     "messageLabel": "Kuvaile ongelma",
-    "creating": "Luodaan…",
-    "create": "Luo tukipyyntö",
-    "createdTitle": "Tukipyyntö luotu",
-    "createError": "Tukipyyntöä ei voitu luoda. Yritä uudelleen.",
-    "empty": "Et ole avannut vielä tukipyyntöjä.",
-    "backToList": "Takaisin tukipyyntöihin",
     "supportTeam": "Tuki",
     "you": "Sinä",
     "replyPlaceholder": "Kirjoita vastaus…",

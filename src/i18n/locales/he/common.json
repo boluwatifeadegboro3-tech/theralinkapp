@@ -472,7 +472,6 @@
       "title": "צרו קשר",
       "description": "יש לכם שאלה על Theralink? צרו קשר עם הצוות שלנו. בדרך כלל אנו משיבים תוך יום עסקים אחד."
     },
-    "openTicket": "פתיחת קריאת תמיכה",
     "dangerLead": "בסכנה כרגע?",
     "quick": {
       "orgsTitle": "לארגונים",
@@ -1114,18 +1113,9 @@
     "signedOutToast": "נותקתם לאחר פרק זמן של חוסר פעילות."
   },
   "supportTickets": {
-    "title": "קריאות תמיכה",
-    "description": "פתחו קריאה בנושא באג, חיוב או חשבון ועקבו כאן אחר התשובות.",
-    "newTicket": "קריאה חדשה",
     "subjectLabel": "נושא",
     "categoryLabel": "קטגוריה",
     "messageLabel": "תארו את הבעיה",
-    "creating": "יוצר…",
-    "create": "יצירת קריאה",
-    "createdTitle": "הקריאה נוצרה",
-    "createError": "לא ניתן היה ליצור את הקריאה. נסו שוב.",
-    "empty": "עדיין לא פתחתם קריאות תמיכה.",
-    "backToList": "חזרה לקריאות",
     "supportTeam": "תמיכה",
     "you": "אתם",
     "replyPlaceholder": "כתבו תשובה…",

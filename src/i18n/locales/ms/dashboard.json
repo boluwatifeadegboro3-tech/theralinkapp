@@ -155,15 +155,13 @@
     "defaultQ2": "Bahagian mana yang paling terasa sekarang?",
     "placeholder1": "Tulis sebanyak atau sesedikit yang anda mahu…",
     "placeholder2": "Ambil masa anda…",
-    "done": "Selesai",
     "saveReflection": "Simpan renungan",
     "savedTitle": "Disimpan",
     "savedDescription": "Renungan anda ada dalam sejarah anda.",
     "couldNotSaveTitle": "Tidak dapat menyimpan",
     "couldNotSaveDescription": "Sila cuba lagi.",
     "defaultTitle": "Satu renungan",
-    "unsavedWhat": "renungan ini",
-    "pageTitle": "Renung"
+    "unsavedWhat": "renungan ini"
   },
   "memoryPage": {
     "heading": "<1>Memori</1> anda",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "Belum ada yang sepadan dengan penapis ini."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera mencadangkan",
-    "hide": "Sembunyikan",
-    "dismissAria": "Tolak cadangan",
     "themePrompt": "Anda sering kembali kepada {{theme}} kebelakangan ini. Apakah yang ada di sebaliknya?",
     "factPrompt": "Apakah yang terasa hidup bagi anda tentang {{subject}} hari ini?"
   },

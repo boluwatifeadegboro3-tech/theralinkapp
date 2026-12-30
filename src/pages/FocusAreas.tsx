@@ -7,7 +7,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, X, ArrowLeft, Plus } from 'lucide-react';
+import { Check, X, ArrowLeft } from 'lucide-react';
 import { useSmartBack } from '@/hooks/useSmartBack';
 
 import { supabase } from '@/integrations/supabase/client';
@@ -48,7 +48,20 @@ const GROUP_IMAGE: Partial<Record<LifeExperienceGroup, string>> = {
   belonging_and_identity: MOMENT_IMAGES['lonely'],
 };
 /** A long list starts with this many; the rest opens with a tap. */
-const SHOWN_FIRST = 6;
+const SHOWN_FIRST = 5;
+/** What the longest lists open on: five that differ, because several further down say nearly the same. */
+const FIRST_CHOICES: Partial<Record<LifeExperienceGroup, string[]>> = {
+  daily_life_and_self: ['cant_switch_mind_off', 'feel_overwhelmed', 'sleep_stopped_working', 'feel_stuck', 'burnt_out'],
+  relationships: ['breakup_or_divorce', 'conflict_with_family', 'feel_lonely', 'worried_about_relationship', 'struggling_to_trust'],
+  identity_and_meaning: ['not_good_enough', 'low_confidence', 'imposter_syndrome', 'body_image', 'dont_know_who_i_am'],
+  work_and_money: ['work_stressing_me', 'worried_about_money', 'job_loss_or_change', 'struggling_motivation', 'unsure_about_future'],
+};
+/** Chosen ones first, then the ones most people start from, then the rest. */
+function orderedItems(group: (typeof LIFE_EXPERIENCE_GROUPS)[number], chosen: Set<string>) {
+  const common = FIRST_CHOICES[group.id] ?? [];
+  const place = (id: string) => (chosen.has(id) ? 0 : common.includes(id) ? 1 : 2);
+  return [...group.items].sort((a, b) => place(a.id) - place(b.id));
+}
 const GROUP_SHORT: Partial<Record<LifeExperienceGroup, string>> = {
   daily_life_and_self: 'Daily life',
   relationships: 'Relationships',
@@ -90,6 +103,8 @@ export default function FocusAreas() {
   const queryClient = useQueryClient();
   const { goBack } = useSmartBack('/settings');
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  // What was ticked when this list opened. It decides the order, so rows never move while someone is tapping them.
+  const [chosenOnOpen, setChosenOnOpen] = useState<Set<string>>(new Set());
   const [customEntries, setCustomEntries] = useState<string[]>([]);
   const [customDraft, setCustomDraft] = useState('');
   const [areaContext, setAreaContext] = useState<Record<string, string>>({});
@@ -121,7 +136,9 @@ export default function FocusAreas() {
       if (cancelled) return;
       // Choosing again from an empty list would replace what was saved.
       if (error) { setLoadFailed(true); setLoading(false); return; }
-      setSelected(new Set(flattenItemIds(data?.life_experiences)));
+      const saved = new Set(flattenItemIds(data?.life_experiences));
+      setSelected(saved);
+      setChosenOnOpen(saved);
       setCustomEntries(((data?.custom_focus_areas as string[] | null) ?? []).filter(Boolean));
       const storedContext = data?.focus_area_context;
       setAreaContext(
@@ -281,7 +298,7 @@ export default function FocusAreas() {
     window.scrollTo({ top: 0 });
   };
 
-  // Areas whose full list is open. One with a tick further down opens in full, so nothing chosen is hidden.
+  // Areas whose full list is open.
   const [fullLists, setFullLists] = useState<LifeExperienceGroup[]>([]);
   const showFullList = (id: LifeExperienceGroup) => setFullLists((prev) => (prev.includes(id) ? prev : [...prev, id]));
   const focusOnOpen = useRef(false);
@@ -335,7 +352,7 @@ export default function FocusAreas() {
                     key={group.id}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setActiveGroup(group.id)}
+                    onClick={() => { setChosenOnOpen(new Set(selected)); setActiveGroup(group.id); }}
                     className="w-[76px] shrink-0 text-center focus-visible:outline-none"
                   >
                     <span className={cn(
@@ -357,26 +374,25 @@ export default function FocusAreas() {
 
             {(() => {
               const group = LIFE_EXPERIENCE_GROUPS.find((g) => g.id === activeGroup) ?? LIFE_EXPERIENCE_GROUPS[0];
-              const count = group.items.filter((i) => selected.has(i.id)).length;
-              const full = group.items.length <= SHOWN_FIRST + 1 || fullLists.includes(group.id) || group.items.slice(SHOWN_FIRST).some((i) => selected.has(i.id));
+              const items = orderedItems(group, chosenOnOpen);
+              // Everything already chosen shows, however many that is.
+              const first = Math.max(SHOWN_FIRST, items.filter((i) => chosenOnOpen.has(i.id)).length);
+              const full = items.length <= first + 1 || fullLists.includes(group.id);
               return (
                 <section aria-labelledby="focus-group-title" className="mt-4 max-w-2xl overflow-hidden rounded-3xl border border-card-border bg-card">
-                  <div className="flex items-center justify-between px-4 pb-2 pt-4">
-                    <h2 id="focus-group-title" className="font-display text-xl text-foreground">{getGroupTitle(t, group.id)}</h2>
-                    {count > 0 && <span className="text-[12px] font-semibold text-forest">{t('focusAreasPage.chosenCount', { count, defaultValue: '{{count}} chosen' })}</span>}
-                  </div>
+                  <h2 id="focus-group-title" className="sr-only">{getGroupTitle(t, group.id)}</h2>
                   <ul>
-                    {(full ? group.items : group.items.slice(0, SHOWN_FIRST)).map((item, index) => {
+                    {(full ? items : items.slice(0, first)).map((item, index) => {
                       const isSelected = selected.has(item.id);
                       return (
-                        <li key={item.id} className="border-t border-card-border">
+                        <li key={item.id} className="border-t border-card-border first:border-t-0">
                           <button
                             type="button"
                             aria-pressed={isSelected}
-                            ref={index === SHOWN_FIRST ? (el) => { if (el && focusOnOpen.current) { focusOnOpen.current = false; el.focus(); } } : undefined}
-                            onClick={() => { if (index >= SHOWN_FIRST) showFullList(group.id); toggle(item.id); }}
+                            ref={index === first ? (el) => { if (el && focusOnOpen.current) { focusOnOpen.current = false; el.focus(); } } : undefined}
+                            onClick={() => toggle(item.id)}
                             className={cn(
-                              'flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-left text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest',
+                              'flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-start text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest',
                               isSelected ? 'bg-forest/[0.07] font-medium text-foreground' : 'text-foreground hover:bg-muted/50',
                             )}
                           >
@@ -396,7 +412,7 @@ export default function FocusAreas() {
                     <button
                       type="button"
                       onClick={() => { focusOnOpen.current = true; showFullList(group.id); }}
-                      className="flex min-h-[52px] w-full items-center justify-center border-t border-card-border text-[15px] font-semibold text-forest hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"
+                      className="flex min-h-[52px] w-full items-center border-t border-card-border px-4 text-base font-semibold text-forest hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"
                     >
                       {say('Show more')}
                     </button>
@@ -452,42 +468,40 @@ export default function FocusAreas() {
             </section>}
 
             {/* Something else */}
-            {!isDetails && <section className="mt-8 pt-6 border-t border-border/60">
-              <h2 className="font-display text-lg text-foreground mb-3">{t('focusAreasPage.somethingElse')}</h2>
-              <div className="flex gap-2 mb-3">
+            {!isDetails && <section aria-labelledby="focus-own-title" className="mt-6 max-w-2xl">
+              <h2 id="focus-own-title" className="mb-2 font-display text-lg text-foreground">{t('focusAreasPage.somethingElse')}</h2>
+              {customEntries.length > 0 && (
+                <ul className="mb-3 overflow-hidden rounded-3xl border border-card-border bg-card">
+                  {customEntries.map((entry) => (
+                    <li key={entry} className="flex min-h-[52px] items-center justify-between gap-3 border-t border-card-border bg-forest/[0.07] ps-4 pe-1 text-base font-medium text-foreground first:border-t-0">
+                      <span className="min-w-0 break-words py-3">{entry}</span>
+                      <button
+                        type="button"
+                        onClick={() => removeCustom(entry)}
+                        aria-label={`${t('focusAreasPage.remove')}: ${entry}`}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="flex gap-2">
                 <Input
                   value={customDraft}
                   onChange={(e) => setCustomDraft(e.target.value.slice(0, 80))}
                   onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
                   onBlur={() => { if (customDraft.trim()) addCustom(); }}
                   placeholder={t('focusAreasPage.customPlaceholder')}
+                  aria-labelledby="focus-own-title"
                   maxLength={80}
-                  className="flex-1"
+                  className="h-12 flex-1 text-base"
                 />
-                <Button type="button" variant="outline" onClick={addCustom} disabled={!customDraft.trim()}>
-                  <Plus className="h-4 w-4 mr-1" /> {t('focusAreasPage.add')}
+                <Button type="button" variant="outline" onClick={addCustom} disabled={!customDraft.trim()} className="h-12">
+                  {t('focusAreasPage.add')}
                 </Button>
               </div>
-              {customEntries.length > 0 && (
-                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                  {customEntries.map((entry) => (
-                    <div
-                      key={entry}
-                      className="relative p-3 pr-8 rounded-xl border border-primary bg-primary/8 text-sm text-primary font-medium min-h-[52px]"
-                    >
-                      <span className="block pr-1">{entry}</span>
-                      <button
-                        type="button"
-                        onClick={() => removeCustom(entry)}
-                        aria-label={t('focusAreasPage.remove')}
-                        className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-background border border-border flex items-center justify-center text-muted-foreground hover:text-foreground"
-                      >
-                        <X className="h-3 w-3" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
             </section>}
             {isDetails && totalCount === 0 && (
               <p className="text-sm text-muted-foreground">{t('focusAreasPage.noneChosen', 'Choose at least one area first.')}</p>

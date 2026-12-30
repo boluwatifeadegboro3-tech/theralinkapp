@@ -1854,11 +1854,9 @@
     "couldNotSaveDescription": "Lütfen tekrar dene.",
     "defaultTitle": "Bir yansıma",
     "backAriaLabel": "Geri",
-    "done": "Bitti",
     "savedTitle": "Kaydedildi",
     "couldNotSaveTitle": "Kaydedilemedi",
-    "unsavedWhat": "bu düşünme yazısı",
-    "pageTitle": "Düşün"
+    "unsavedWhat": "bu düşünme yazısı"
   },
   "memoryPage": {
     "heading": "<1>Hafızan</1>",
@@ -3047,11 +3045,8 @@
     "backAriaLabel": "Geri"
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera öneriyor",
-    "dismissAria": "Önerileri kapat",
     "themePrompt": "Son zamanlarda {{theme}} etrafında dönüp duruyorsun. altında ne var?",
-    "factPrompt": "Bugün {{subject}} ile ilgili senin için canlı olan ne?",
-    "hide": "Gizle"
+    "factPrompt": "Bugün {{subject}} ile ilgili senin için canlı olan ne?"
   },
   "progressStory": {
     "measures": {

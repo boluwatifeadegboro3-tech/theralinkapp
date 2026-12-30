@@ -2744,21 +2744,16 @@
     "defaultQ1": "आज आपके साथ क्या रहा है?",
     "defaultQ2": "उसका कौन-सा हिस्सा अभी सबसे ज़्यादा जीवंत महसूस होता है?",
     "defaultTitle": "एक चिंतन",
-    "done": "हो गया",
     "placeholder1": "जितना चाहें उतना लिखें…",
     "placeholder2": "अपना समय लें…",
     "saveReflection": "चिंतन सहेजें",
     "savedDescription": "आपका चिंतन आपके इतिहास में है।",
     "savedTitle": "सहेजा गया",
-    "unsavedWhat": "यह चिंतन",
-    "pageTitle": "चिंतन करें"
+    "unsavedWhat": "यह चिंतन"
   },
   "reflectPromptSuggestions": {
-    "dismissAria": "सुझाव बंद करें",
     "factPrompt": "आज {{subject}} को लेकर आपके लिए क्या जीवंत है?",
-    "hide": "छुपाएं",
-    "themePrompt": "आप हाल ही में {{theme}} के इर्द-गिर्द घूम रहे हैं - इसके नीचे क्या है?",
-    "theraSuggests": "थेरा सुझाती है"
+    "themePrompt": "आप हाल ही में {{theme}} के इर्द-गिर्द घूम रहे हैं - इसके नीचे क्या है?"
   },
   "reflectionsPage": {
     "allTime": "सभी समय",

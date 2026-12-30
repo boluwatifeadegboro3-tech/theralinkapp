@@ -497,7 +497,6 @@
       "title": "Skontaktuj się z nami",
       "description": "Masz pytanie dotyczące Theralink? Skontaktuj się z naszym zespołem — zwykle odpowiadamy w ciągu jednego dnia roboczego."
     },
-    "openTicket": "Otwórz zgłoszenie do pomocy technicznej",
     "dangerLead": "Grozi Ci teraz niebezpieczeństwo?",
     "quick": {
       "orgsTitle": "Dla organizacji",
@@ -1107,18 +1106,9 @@
     "signedOutToast": "Zostałeś wylogowany po okresie bezczynności."
   },
   "supportTickets": {
-    "title": "Zgłoszenia pomocy technicznej",
-    "description": "Otwórz zgłoszenie dotyczące błędu, rozliczeń lub problemu z kontem i śledź odpowiedzi tutaj.",
-    "newTicket": "Nowe zgłoszenie",
     "subjectLabel": "Temat",
     "categoryLabel": "Kategoria",
     "messageLabel": "Opisz problem",
-    "creating": "Tworzenie…",
-    "create": "Utwórz zgłoszenie",
-    "createdTitle": "Zgłoszenie utworzone",
-    "createError": "Nie udało się utworzyć zgłoszenia. Spróbuj ponownie.",
-    "empty": "Nie masz jeszcze żadnych zgłoszeń pomocy technicznej.",
-    "backToList": "Powrót do zgłoszeń",
     "supportTeam": "Pomoc techniczna",
     "you": "Ty",
     "replyPlaceholder": "Napisz odpowiedź…",

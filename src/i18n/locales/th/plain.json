@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "ไม่แน่ใจว่าจะเริ่มตรงไหนใช่ไหม",
   "Answer two guided questions": "ตอบคำถามนำทางสองข้อ",
   "Numbers last checked: {{date}}": "ตรวจสอบหมายเลขล่าสุด: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink ไม่ใช่บริการฉุกเฉินและไม่มีผู้เฝ้าดูตลอดเวลา"
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink ไม่ใช่บริการฉุกเฉินและไม่มีผู้เฝ้าดูตลอดเวลา",
+  "Messages to support": "ข้อความถึงทีมช่วยเหลือ",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "มีอะไรใช้งานไม่ได้ หรือมีคำถามเกี่ยวกับบัญชีของคุณไหม เขียนถึงเรา แล้วคำตอบของเราจะแสดงที่นี่",
+  "Write to us": "เขียนถึงเรา",
+  "Nothing sent yet.": "ยังไม่ได้ส่งอะไร",
+  "Next question": "คำถามถัดไป"
 }

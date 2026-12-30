@@ -155,15 +155,13 @@
     "defaultQ2": "其中哪一部分此刻感覺最鮮明？",
     "placeholder1": "想寫多少就寫多少…",
     "placeholder2": "慢慢來…",
-    "done": "完成",
     "saveReflection": "儲存反思",
     "savedTitle": "已儲存",
     "savedDescription": "您的反思已加入您的歷史記錄。",
     "couldNotSaveTitle": "儲存失敗",
     "couldNotSaveDescription": "請重試。",
     "defaultTitle": "一篇反思",
-    "unsavedWhat": "這則反思",
-    "pageTitle": "反思"
+    "unsavedWhat": "這則反思"
   },
   "memoryPage": {
     "heading": "你的<1>記憶</1>",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "暫時沒有匹配此篩選條件的內容。"
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera 建議",
-    "hide": "隱藏",
-    "dismissAria": "關閉建議",
     "themePrompt": "你最近一直在反覆想到{{theme}}——它底下藏著什麼？",
     "factPrompt": "關於{{subject}}，今天你心裡有什麼想法？"
   },

@@ -106,15 +106,13 @@
     "defaultQ2": "Bagian mana dari itu yang terasa paling hidup sekarang?",
     "placeholder1": "Tulis sebanyak atau sesedikit yang Anda inginkan…",
     "placeholder2": "Ambil waktu Anda…",
-    "done": "Selesai",
     "saveReflection": "Simpan refleksi",
     "savedTitle": "Tersimpan",
     "savedDescription": "Refleksi Anda ada di riwayat Anda.",
     "couldNotSaveTitle": "Gagal menyimpan",
     "couldNotSaveDescription": "Silakan coba lagi.",
     "defaultTitle": "Sebuah refleksi",
-    "unsavedWhat": "refleksi ini",
-    "pageTitle": "Refleksi"
+    "unsavedWhat": "refleksi ini"
   },
   "memoryPage": {
     "heading": "<1>Memori</1> Anda",
@@ -3045,9 +3043,6 @@
     "noFilterResults": "Belum ada yang cocok dengan filter ini."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera menyarankan",
-    "hide": "Sembunyikan",
-    "dismissAria": "Tutup saran",
     "themePrompt": "Anda telah berputar di sekitar {{theme}} akhir-akhir ini. apa yang ada di baliknya?",
     "factPrompt": "Apa yang terasa hidup bagi Anda seputar {{subject}} hari ini?"
   },

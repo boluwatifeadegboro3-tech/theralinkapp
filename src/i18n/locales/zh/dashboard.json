@@ -1851,15 +1851,13 @@
     "defaultQ2": "其中哪一部分此刻感觉最鲜明？",
     "placeholder1": "想写多少就写多少…",
     "placeholder2": "慢慢来…",
-    "done": "完成",
     "saveReflection": "保存反思",
     "savedTitle": "已保存",
     "savedDescription": "您的反思已加入您的历史记录。",
     "couldNotSaveTitle": "保存失败",
     "couldNotSaveDescription": "请重试。",
     "defaultTitle": "一篇反思",
-    "unsavedWhat": "这篇反思",
-    "pageTitle": "反思"
+    "unsavedWhat": "这篇反思"
   },
   "memoryPage": {
     "heading": "你的<1>记忆</1>",
@@ -3048,9 +3046,6 @@
     "noFilterResults": "暂时没有匹配此筛选条件的内容。"
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera 建议",
-    "hide": "隐藏",
-    "dismissAria": "关闭建议",
     "themePrompt": "你最近一直在反复想到{{theme}}——它底下藏着什么？",
     "factPrompt": "关于{{subject}}，今天你心里有什么想法？"
   },

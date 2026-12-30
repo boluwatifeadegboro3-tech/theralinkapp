@@ -155,15 +155,13 @@
     "defaultQ2": "তার কোন অংশটি এখন সবচেয়ে জীবন্ত অনুভূত হয়?",
     "placeholder1": "যতটা ইচ্ছা বা যতটা কম ইচ্ছা লিখুন…",
     "placeholder2": "আপনার সময় নিন…",
-    "done": "সম্পন্ন",
     "saveReflection": "প্রতিফলন সংরক্ষণ করুন",
     "savedTitle": "সংরক্ষিত",
     "savedDescription": "আপনার প্রতিফলন আপনার ইতিহাসে আছে।",
     "couldNotSaveTitle": "সংরক্ষণ করা যায়নি",
     "couldNotSaveDescription": "অনুগ্রহ করে আবার চেষ্টা করুন।",
     "defaultTitle": "একটি প্রতিফলন",
-    "unsavedWhat": "এই প্রতিফলন",
-    "pageTitle": "প্রতিফলন করুন"
+    "unsavedWhat": "এই প্রতিফলন"
   },
   "memoryPage": {
     "heading": "আপনার <1>স্মৃতি</1>",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "এই ফিল্টারে এখনও কিছু মেলে না।"
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera প্রস্তাব করে",
-    "hide": "লুকান",
-    "dismissAria": "সুপারিশ বাতিল করুন",
     "themePrompt": "আপনি সম্প্রতি {{theme}} নিয়ে ঘুরপাক খাচ্ছেন। এর নিচে কী আছে?",
     "factPrompt": "আজ {{subject}} নিয়ে আপনার মধ্যে কী জীবন্ত?"
   },

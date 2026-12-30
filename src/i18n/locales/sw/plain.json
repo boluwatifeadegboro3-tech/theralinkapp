@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "Hujui uanzie wapi?",
   "Answer two guided questions": "Jibu maswali mawili ya mwongozo",
   "Numbers last checked: {{date}}": "Nambari zilikaguliwa mara ya mwisho: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink si huduma ya dharura na haifuatiliwi wakati wote."
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink si huduma ya dharura na haifuatiliwi wakati wote.",
+  "Messages to support": "Ujumbe kwa timu ya usaidizi",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "Kuna kitu hakifanyi kazi, au una swali kuhusu akaunti yako? Tuandikie na jibu letu litaonekana hapa.",
+  "Write to us": "Tuandikie",
+  "Nothing sent yet.": "Bado hakuna kilichotumwa.",
+  "Next question": "Swali linalofuata"
 }

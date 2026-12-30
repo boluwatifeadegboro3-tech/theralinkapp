@@ -495,7 +495,6 @@
       "title": "Contate-nos",
       "description": "Tem alguma pergunta sobre o Theralink? Entre em contacto com nossa equipa — normalmente respondemos em até um dia útil."
     },
-    "openTicket": "Abrir um chamado de suporte",
     "dangerLead": "Em perigo neste momento?",
     "quick": {
       "orgsTitle": "Para organizações",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "Você foi desconectado após um período de inatividade."
   },
   "supportTickets": {
-    "title": "Chamados de suporte",
-    "description": "Abra um chamado sobre um bug, cobrança ou problema de conta e acompanhe as respostas aqui.",
-    "newTicket": "Novo chamado",
     "subjectLabel": "Assunto",
     "categoryLabel": "Categoria",
     "messageLabel": "Descreva o problema",
-    "creating": "Criando…",
-    "create": "Criar chamado",
-    "createdTitle": "Chamado criado",
-    "createError": "Não foi possível criar o chamado. Tente novamente.",
-    "empty": "Você ainda não abriu nenhum chamado de suporte.",
-    "backToList": "Voltar aos chamados",
     "supportTeam": "Suporte",
     "you": "Você",
     "replyPlaceholder": "Escreva uma resposta…",

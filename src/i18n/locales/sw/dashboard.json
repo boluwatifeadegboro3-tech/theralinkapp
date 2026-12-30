@@ -155,15 +155,13 @@
     "defaultQ2": "Sehemu gani ya hilo inahisi hai zaidi sasa hivi?",
     "placeholder1": "Andika kiasi unachotaka…",
     "placeholder2": "Chukua muda wako…",
-    "done": "Imekamilika",
     "saveReflection": "Hifadhi tafakari",
     "savedTitle": "Imehifadhiwa",
     "savedDescription": "Tafakari yako ipo kwenye historia yako.",
     "couldNotSaveTitle": "Haikuweza kuhifadhiwa",
     "couldNotSaveDescription": "Tafadhali jaribu tena.",
     "defaultTitle": "Tafakari",
-    "unsavedWhat": "tafakari hii",
-    "pageTitle": "Tafakari"
+    "unsavedWhat": "tafakari hii"
   },
   "memoryPage": {
     "heading": "<1>Kumbukumbu</1> yako",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "Hakuna kinacholingana na kichujio hiki bado."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera anapendekeza",
-    "hide": "Ficha",
-    "dismissAria": "Ondoa mapendekezo",
     "themePrompt": "Umekuwa unazunguka {{theme}} hivi karibuni. kuna nini chini yake?",
     "factPrompt": "Nini kilicho hai kwako kuhusu {{subject}} leo?"
   },

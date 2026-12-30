@@ -1864,15 +1864,13 @@
     "defaultQ2": "Яка частина цього відчувається найживішою прямо зараз?",
     "placeholder1": "Пишіть стільки чи так мало, скільки хочете…",
     "placeholder2": "Не поспішайте…",
-    "done": "Готово",
     "saveReflection": "Зберегти рефлексію",
     "savedTitle": "Збережено",
     "savedDescription": "Ваша рефлексія у вашій історії.",
     "couldNotSaveTitle": "Не вдалося зберегти",
     "couldNotSaveDescription": "Будь ласка, спробуйте ще раз.",
     "defaultTitle": "Рефлексія",
-    "unsavedWhat": "цю рефлексію",
-    "pageTitle": "Рефлексія"
+    "unsavedWhat": "цю рефлексію"
   },
   "memoryPage": {
     "heading": "Ваша <1>пам'ять</1>",
@@ -3077,9 +3075,6 @@
     "noFilterResults": "Поки що нічого не відповідає цьому фільтру."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera пропонує",
-    "hide": "Приховати",
-    "dismissAria": "Закрити пропозиції",
     "themePrompt": "Останнім часом ви кружляєте навколо {{theme}}. що під цим криється?",
     "factPrompt": "Що живе у вас щодо {{subject}} сьогодні?"
   },

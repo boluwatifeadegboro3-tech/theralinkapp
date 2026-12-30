@@ -1864,15 +1864,13 @@
     "defaultQ2": "Która część tego wydaje się teraz najżywsza?",
     "placeholder1": "Napisz tyle, ile chcesz…",
     "placeholder2": "Nie spiesz się…",
-    "done": "Gotowe",
     "saveReflection": "Zapisz refleksję",
     "savedTitle": "Zapisano",
     "savedDescription": "Twoja refleksja jest w Twojej historii.",
     "couldNotSaveTitle": "Nie udało się zapisać",
     "couldNotSaveDescription": "Spróbuj ponownie.",
     "defaultTitle": "Refleksja",
-    "unsavedWhat": "ta refleksja",
-    "pageTitle": "Refleksja"
+    "unsavedWhat": "ta refleksja"
   },
   "memoryPage": {
     "heading": "Twoja <1>pamięć</1>",
@@ -3077,9 +3075,6 @@
     "noFilterResults": "Nic jeszcze nie pasuje do tego filtra."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera sugeruje",
-    "hide": "Ukryj",
-    "dismissAria": "Odrzuć sugestie",
     "themePrompt": "Ostatnio krążysz wokół {{theme}}. Co się pod tym kryje?",
     "factPrompt": "Co żyje dziś w Tobie w związku z {{subject}}?"
   },

@@ -471,7 +471,6 @@
       "title": "Kontakta oss",
       "description": "Har du en fråga om Theralink? Kontakta vårt team. Vi svarar vanligtvis inom en arbetsdag."
     },
-    "openTicket": "Öppna ett supportärende",
     "dangerLead": "I fara just nu?",
     "quick": {
       "orgsTitle": "För organisationer",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "Du loggades ut efter en period av inaktivitet."
   },
   "supportTickets": {
-    "title": "Supportärenden",
-    "description": "Öppna ett ärende om ett fel, fakturering eller kontoproblem och följ svar här.",
-    "newTicket": "Nytt ärende",
     "subjectLabel": "Ämne",
     "categoryLabel": "Kategori",
     "messageLabel": "Beskriv problemet",
-    "creating": "Skapar…",
-    "create": "Skapa ärende",
-    "createdTitle": "Ärende skapat",
-    "createError": "Det gick inte att skapa ärendet. Försök igen.",
-    "empty": "Du har inte öppnat några supportärenden än.",
-    "backToList": "Tillbaka till ärenden",
     "supportTeam": "Stöd",
     "you": "Du",
     "replyPlaceholder": "Skriv ett svar…",

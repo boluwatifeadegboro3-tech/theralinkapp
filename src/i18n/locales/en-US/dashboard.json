@@ -155,7 +155,6 @@
     "defaultQ2": "What part of that feels most alive right now?",
     "placeholder1": "Write as much or as little as you like…",
     "placeholder2": "Take your time…",
-    "done": "Done",
     "saveReflection": "Save reflection",
     "savedTitle": "Saved",
     "savedDescription": "Your reflection is in your history.",
@@ -3034,9 +3033,6 @@
     "noFilterResults": "Nothing matches this filter yet."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera suggests",
-    "hide": "Hide",
-    "dismissAria": "Dismiss suggestions",
     "themePrompt": "You've been circling {{theme}} lately. What's underneath it?",
     "factPrompt": "What's alive for you around {{subject}} today?"
   },

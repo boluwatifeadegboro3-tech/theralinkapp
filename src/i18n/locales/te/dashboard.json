@@ -155,15 +155,13 @@
     "defaultQ2": "అందులో ఏ భాగం ప్రస్తుతం అత్యంత సజీవంగా అనిపిస్తోంది?",
     "placeholder1": "మీకు నచ్చినంత ఎక్కువగా లేదా తక్కువగా రాయండి…",
     "placeholder2": "మీ సమయం తీసుకోండి…",
-    "done": "పూర్తయింది",
     "saveReflection": "ఆలోచనను సేవ్ చేయండి",
     "savedTitle": "సేవ్ చేయబడింది",
     "savedDescription": "మీ ఆలోచన మీ చరిత్రలో ఉంది.",
     "couldNotSaveTitle": "సేవ్ చేయలేకపోయాము",
     "couldNotSaveDescription": "దయచేసి మళ్ళీ ప్రయత్నించండి.",
     "defaultTitle": "ఒక ఆలోచన",
-    "unsavedWhat": "ఈ ఆలోచన",
-    "pageTitle": "ఆలోచించండి"
+    "unsavedWhat": "ఈ ఆలోచన"
   },
   "memoryPage": {
     "heading": "మీ <1>జ్ఞాపకం</1>",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "ఈ ఫిల్టర్‌కు ఇంకా ఏదీ సరిపోలలేదు."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera సూచిస్తుంది",
-    "hide": "దాచండి",
-    "dismissAria": "సూచనలను తీసివేయండి",
     "themePrompt": "ఇటీవల మీరు {{theme}} చుట్టూ తిరుగుతున్నారు. దాని కింద ఏముంది?",
     "factPrompt": "ఈరోజు {{subject}} చుట్టూ మీకు ఏది సజీవంగా ఉంది?"
   },

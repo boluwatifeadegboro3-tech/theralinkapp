@@ -1851,15 +1851,13 @@
     "defaultQ2": "その中で、今一番強く感じている部分はどこですか？",
     "placeholder1": "書きたいだけ、自由に書いてください…",
     "placeholder2": "ゆっくり考えてください…",
-    "done": "完了",
     "saveReflection": "振り返りを保存",
     "savedTitle": "保存しました",
     "savedDescription": "あなたの振り返りが履歴に保存されました。",
     "couldNotSaveTitle": "保存できませんでした",
     "couldNotSaveDescription": "もう一度お試しください。",
     "defaultTitle": "振り返り",
-    "unsavedWhat": "この振り返り",
-    "pageTitle": "振り返る"
+    "unsavedWhat": "この振り返り"
   },
   "memoryPage": {
     "heading": "あなたの<1>記憶</1>",
@@ -3048,9 +3046,6 @@
     "noFilterResults": "このフィルターに一致するものはまだありません。"
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Theraからの提案",
-    "hide": "隠す",
-    "dismissAria": "提案を閉じる",
     "themePrompt": "最近、{{theme}}のことをよく考えているようですね。その奥にあるものは何でしょうか？",
     "factPrompt": "今日、{{subject}}について心に浮かんでいることは何ですか？"
   },

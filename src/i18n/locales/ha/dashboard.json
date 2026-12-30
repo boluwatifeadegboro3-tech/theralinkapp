@@ -155,15 +155,13 @@
     "defaultQ2": "Wane sashe na wannan yake jin raye fiye yanzu?",
     "placeholder1": "Rubuta da yawa ko ƙasa kamar yadda kake so…",
     "placeholder2": "Ɗauki lokacinka…",
-    "done": "An Kammala",
     "saveReflection": "Ajiye tunani",
     "savedTitle": "An Ajiye",
     "savedDescription": "Tunaninka na cikin tarihinka.",
     "couldNotSaveTitle": "Ba a iya ajiyewa ba",
     "couldNotSaveDescription": "Don Allah a sake gwadawa.",
     "defaultTitle": "Tunani",
-    "unsavedWhat": "wannan tunani",
-    "pageTitle": "Yi tunani"
+    "unsavedWhat": "wannan tunani"
   },
   "memoryPage": {
     "heading": "<1>Tunawarka</1>",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "Babu abin da ya dace da wannan tacewa tukuna."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera na shawarta",
-    "hide": "Boye",
-    "dismissAria": "Yi watsi da shawarwari",
     "themePrompt": "Kana zagaye {{theme}} kwanan nan. me ke ƙarƙashinsa?",
     "factPrompt": "Me ke raye gareka game da {{subject}} yau?"
   },

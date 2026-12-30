@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "Nereden başlayacağından emin değil misin?",
   "Answer two guided questions": "İki yönlendirmeli soruyu yanıtla",
   "Numbers last checked: {{date}}": "Numaraların son kontrolü: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink bir acil durum hizmeti değildir ve her an izlenmez."
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink bir acil durum hizmeti değildir ve her an izlenmez.",
+  "Messages to support": "Desteğe mesajlar",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "Çalışmayan bir şey mi var, yoksa hesabınla ilgili bir sorun mu? Bize yaz, yanıtımız burada görünecek.",
+  "Write to us": "Bize yaz",
+  "Nothing sent yet.": "Henüz bir şey gönderilmedi.",
+  "Next question": "Sonraki soru"
 }
