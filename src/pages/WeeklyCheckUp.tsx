@@ -3,10 +3,10 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowRight } from 'lucide-react';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import { RatingSteps, type RatingItem } from '@/components/checkin/RatingSteps';
-import { wordChoices, type WordScale } from '@/components/checkin/wordScales';
+import { closestChoice, wordChoices, type WordScale } from '@/components/checkin/wordScales';
+import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -20,50 +20,47 @@ const EMPTY: Values = { emotional: null, stress: null, sleep: null, functioning:
 
 export interface CheckUpResult { score: number | null; previous: number | null; hardest: WellbeingKey | null }
 
-export function CheckUpResultView({ result }: { result: CheckUpResult }) {
+/** One step on one question moves the score by 4 or 6, which is not a different week. */
+const SAME_WEEK = 6;
+
+/** The end of the check-up: the person's own answers in words, never a score. */
+export function CheckUpResultView({ result, answers, needsPeople = false }: {
+  result: CheckUpResult;
+  answers: { label: string; word: string }[];
+  /** The hardest words were chosen, so the way to human help is shown too. */
+  needsPeople?: boolean;
+}) {
   const say = useSay();
   const { t } = useTranslation('dashboard');
   const { score, previous, hardest } = result;
   const diff = score !== null && previous !== null ? score - previous : null;
+  const heading = diff === null ? say('Your week')
+    : diff > SAME_WEEK ? say('A little lighter than last time')
+    : diff < -SAME_WEEK ? say('A little heavier than last time')
+    : say('About the same as last time');
   return (
-    <div className="pt-10 text-center">
-      <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-forest">{t('weeklyCheckUp.thisWeek', 'This week')}</p>
-      {score !== null ? (
-        <>
-          <h1 className="mt-2 font-display text-[28px] text-foreground">{t('weeklyCheckUp.yourScore', 'Your Wellbeing Score')}</h1>
-          <p className="mt-4 font-display text-[76px] leading-none text-foreground">{score}</p>
-          <p className="mt-1.5 text-[14px] text-muted-foreground">{t('weeklyCheckUp.outOf100', 'out of 100')}</p>
-          {diff !== null && (
-            <p className="mt-4 inline-block rounded-full bg-forest/10 px-3.5 py-1.5 text-[13.5px] font-semibold text-forest">
-              {diff === 0
-                ? t('weeklyCheckUp.same', 'The same as last time')
-                : diff > 0
-                  ? t('weeklyCheckUp.up', 'Up {{n}} since last time', { n: diff })
-                  : t('weeklyCheckUp.down', 'Down {{n}} since last time', { n: Math.abs(diff) })}
-            </p>
-          )}
-        </>
-      ) : (
-        <>
-          <h1 className="mt-2 font-display text-[28px] text-foreground">{t('weeklyCheckUp.savedTitle', 'Saved')}</h1>
-          <p className="mx-auto mt-3 max-w-xs text-[14.5px] text-muted-foreground">{t('weeklyCheckUp.noScore', 'Rate all five next time to get a score. Skipped answers are never counted as zero.')}</p>
-        </>
-      )}
+    <div className="pt-10">
+      <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-forest">{t('weeklyCheckUp.thisWeek', 'This week')}</p>
+      <h1 className="mt-3 text-balance font-display text-[30px] leading-[1.2] text-foreground">{heading}</h1>
+      <dl className="mt-4">
+        {answers.map((a) => (
+          <div key={a.label} className="flex min-h-[52px] items-center justify-between gap-4 border-b border-border/70 py-2 text-[17px]">
+            <dt className="text-muted-foreground">{a.label}</dt>
+            <dd className="text-end font-semibold text-foreground">{a.word}</dd>
+          </div>
+        ))}
+      </dl>
       {hardest && (
-        <div className="mt-8 rounded-[20px] border border-border/70 bg-card p-4 text-left">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-forest">{t('weeklyCheckUp.worthKnowing', 'Worth knowing')}</p>
-          <p className="mt-1.5 text-[14.5px] leading-relaxed text-foreground">
-            {t(`weeklyCheckUp.hardest.${hardest}`, { defaultValue: '{{area}} was your lowest rating this week.', area: hardest })}
-          </p>
-          <Link to={WELLBEING_SUPPORT[hardest].href} className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold text-forest hover:underline">
-            {t(`weeklyCheckUp.support.${hardest}`, say(WELLBEING_SUPPORT[hardest].title))} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <section className="mt-7 rounded-[24px] bg-forest p-6 text-forest-foreground">
+          <p className="text-[14.5px] opacity-90">{t('checkInFlow.noticedLabels.whatMightHelp', 'What might help')}</p>
+          <h2 className="mt-1 font-display text-[22px] leading-snug">{t(`weeklyCheckUp.hardest.${hardest}`)}</h2>
+          <Link to={WELLBEING_SUPPORT[hardest].href} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-background px-5 py-2 text-[15.5px] font-semibold text-foreground">
+            {t(`weeklyCheckUp.support.${hardest}`, say(WELLBEING_SUPPORT[hardest].title))}
           </Link>
-        </div>
+        </section>
       )}
-      <Link to="/progress" className="mt-10 flex h-14 w-full items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-forest-foreground">
-        {t('weeklyCheckUp.seeProgress', 'See your progress')}
-      </Link>
-      <Link to="/dashboard" className="mt-4 inline-block text-[14px] font-semibold text-muted-foreground hover:underline">{t('weeklyCheckUp.backHome', 'Back to Home')}</Link>
+      <Link to="/dashboard" replace className="mt-5 flex min-h-11 items-center justify-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{say('Done')}</Link>
+      {needsPeople && <CrisisSupportLink footer className="mt-6 text-center" />}
     </div>
   );
 }
@@ -74,7 +71,7 @@ export default function WeeklyCheckUp() {
   const { toast } = useToast();
   const navigate = useNavigate();
   const qc = useQueryClient();
-  usePageMeta({ title: t('weeklyCheckUp.metaTitle', 'Weekly check-up'), description: t('weeklyCheckUp.metaDescription', 'Five quick ratings for your weekly Wellbeing Score.') });
+  usePageMeta({ title: t('weeklyCheckUp.metaTitle', 'Weekly check-up'), description: t('weeklyCheckUp.metaDescription', 'How your week compares with last time, and one thing that might help.') });
   const [stage, setStage] = useState<'start' | 'rate' | 'done'>('start');
   const [values, setValues] = useState<Values>(EMPTY);
   const [saving, setSaving] = useState(false);
@@ -91,8 +88,15 @@ export default function WeeklyCheckUp() {
     ];
   }, [t]);
 
+  const answers = items.flatMap((i) => {
+    const word = closestChoice(i.choices, values[i.key as WellbeingKey])?.label;
+    return word ? [{ label: t(`weeklyCheckUp.area.${i.key}`), word }] : [];
+  });
+
   const save = async () => {
     if (!user || saving) return;
+    // Every question skipped: there is nothing to keep or to show.
+    if (items.every((i) => values[i.key as WellbeingKey] === null)) { navigate('/dashboard', { replace: true }); return; }
     setSaving(true);
     try {
       const { data: earlier } = await supabase.from('check_ins')
@@ -128,13 +132,13 @@ export default function WeeklyCheckUp() {
               back={{ label: t('weeklyCheckUp.back', 'Back'), fallback: '/dashboard' }}
               kicker={t('weeklyCheckUp.kicker', 'Weekly check-up')}
               title={<>{t('weeklyCheckUp.titleA', 'How was')} <em className="font-light">{t('weeklyCheckUp.titleB', 'your week?')}</em></>}
-              subtitle={t('weeklyCheckUp.subtitle', '5 quick ratings · about 30 seconds')}
+              subtitle={t('weeklyCheckUp.subtitle', '5 quick questions · about 30 seconds')}
             />
             <div className="mt-6 rounded-[22px] border border-border/70 bg-card p-5">
               <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-forest">{t('weeklyCheckUp.youGet', 'You get')}</p>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-foreground">{t('weeklyCheckUp.youGetBody', 'Your Wellbeing Score for the week, and how it compares with last time.')}</p>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-foreground">{t('weeklyCheckUp.youGetBody', 'How your week compares with last time, and one thing that might help.')}</p>
             </div>
-            <p className="mx-1 mt-5 text-[14px] text-muted-foreground">{t('weeklyCheckUp.youllRate', "You'll rate")}</p>
+            <p className="mx-1 mt-5 text-[14px] text-muted-foreground">{t('weeklyCheckUp.youllRate', "You'll be asked about")}</p>
             <p className="mx-1 mt-1.5 text-[15px] leading-8 text-foreground">{t('weeklyCheckUp.areas', 'Feeling · Stress · Sleep · Everyday life · Coping')}</p>
             <button type="button" onClick={() => setStage('rate')} className="mt-10 flex h-14 w-full items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-forest-foreground">
               {t('weeklyCheckUp.start', 'Start')}
@@ -151,13 +155,13 @@ export default function WeeklyCheckUp() {
               values={values}
               onChange={(key, v) => setValues((prev) => ({ ...prev, [key]: v }))}
               kicker={(i, n) => t('weeklyCheckUp.stepKicker', 'Weekly check-up · {{n}} of {{total}}', { n: i + 1, total: n })}
-              doneLabel={t('weeklyCheckUp.seeScore', 'See my score')}
+              doneLabel={t('weeklyCheckUp.seeWeek', 'See my week')}
               busy={saving}
               onDone={() => void save()}
             />
           </div>
         )}
-        {stage === 'done' && result && <CheckUpResultView result={result} />}
+        {stage === 'done' && result && <CheckUpResultView result={result} answers={answers} needsPeople={values.emotional === 0 || values.coping === 0} />}
       </main>
     </div>
   );
