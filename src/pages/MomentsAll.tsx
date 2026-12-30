@@ -68,12 +68,12 @@ export default function MomentsAll() {
           />
 
           <Link
-            to="/moments/capture"
+            to="/journal/new"
             className="group mt-6 flex min-h-16 items-center gap-3 rounded-2xl border border-card-border bg-card p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-pale text-forest"><Plus className="h-4 w-4" aria-hidden="true" /></span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[15px] font-semibold text-foreground">{t('momentsAll.captureTitle', 'Capture a moment')}</span>
+              <span className="block text-[15px] font-semibold text-foreground">{say('Write it out')}</span>
               <span className="mt-0.5 block text-[13px] leading-5 text-muted-foreground">{t('momentsAll.captureBody', "A feeling, something that happened, a thought, or something you're proud of.")}</span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />

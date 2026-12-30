@@ -431,13 +431,10 @@ export default function FocusAreas() {
               customEntries.forEach((e) => items.push({ key: e, label: e }));
               if (items.length === 0) return null;
               return (
-                <section className="mt-8 pt-6 border-t border-border/60">
-                  <h2 className="font-display text-lg text-foreground mb-1">{t('focusAreasPage.contextTitle', 'A little more, if you like')}</h2>
-                  <p className="text-sm text-muted-foreground mb-4">{t('focusAreasPage.contextSubtitle', "Optional. A line about what's happening helps Today's Focus give steps that fit you.")}</p>
-                  <div className="grid gap-4 lg:grid-cols-2">
+                <div className="max-w-2xl space-y-6">
                     {items.map(({ key, label }) => (
                       <label key={key} className="block">
-                        <span className="text-sm font-medium text-foreground">{label}</span>
+                        <span className="text-[17px] font-semibold text-foreground">{label}</span>
                         <Textarea
                           ref={(el) => { contextRefs.current[key] = el; }}
                           value={areaContext[key] ?? ''}
@@ -445,19 +442,17 @@ export default function FocusAreas() {
                           onChange={(e) => updateContext(key, e.target.value)}
                           placeholder={t('focusAreasPage.contextPlaceholder', "What's happening right now with this?")}
                           maxLength={300}
-                          rows={2}
-                          className="mt-1.5"
+                          rows={3}
+                          className="mt-2"
                         />
                       </label>
                     ))}
-                  </div>
-                </section>
+                </div>
               );
             })()}
 
-            {isDetails && <section className="mt-8 pt-6 border-t border-border/60">
-              <h2 className="font-display text-lg text-foreground mb-1">{t('focusAreasPage.myDayTitle', 'Your usual day')}</h2>
-              <p className="text-sm text-muted-foreground mb-3">{t('focusAreasPage.myDayHint', 'When you wake, work or study, who you are with, your evenings and when you sleep. Today\'s steps are fitted around this.')}</p>
+            {isDetails && <label className="mt-7 block max-w-2xl">
+              <span className="mb-2 block text-[17px] font-semibold text-foreground">{t('focusAreasPage.myDayTitle', 'Your usual day')}</span>
               <Textarea
                 value={areaContext['__my_day'] ?? ''}
                 onChange={(e) => updateContext('__my_day', e.target.value)}
@@ -465,7 +460,7 @@ export default function FocusAreas() {
                 maxLength={500}
                 rows={4}
               />
-            </section>}
+            </label>}
 
             {/* Something else */}
             {!isDetails && <section aria-labelledby="focus-own-title" className="mt-6 max-w-2xl">
