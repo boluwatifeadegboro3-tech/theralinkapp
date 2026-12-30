@@ -2629,47 +2629,15 @@
       "description": "Vervollständigen Sie Ihr Theralink-Therapeutenprofil."
     },
     "milestones": [
-      {
-        "label": "Berufliches Profil",
-        "why": "Damit Ihre zukünftigen Klienten die echte Fachperson hinter dem Profil sehen. Nicht nur einen Formulareintrag."
-      },
-      {
-        "label": "Verifizierung der Qualifikationen",
-        "why": "Jeder Therapeut auf Theralink wird verifiziert. Dieser Schritt schützt Klienten und Ihren Ruf."
-      },
-      {
-        "label": "Praxisprofil",
-        "why": "So entdecken neue Klienten Sie bei „Therapeut finden“. Warmherzig, konkret und ehrlich wirkt am besten."
-      },
-      {
-        "label": "Ausbildung & Weiterbildung",
-        "why": "Ein umfassenderes Bild Ihrer Ausbildung hilft Klienten, die richtige Passung zu finden."
-      },
-      {
-        "label": "Medien & Web",
-        "why": "Ein kurzes Vorstellungsvideo und ein Link zu Ihrer Praxis-Website führen zu 3× besseren Profilkonversionen."
-      },
-      {
-        "label": "Praxisdetails",
-        "why": "Sitzungsdauer, Stornierungsbedingungen, Versicherung — die alltäglichen Details, nach denen Klienten suchen."
-      },
-      {
-        "label": "Klientenerlebnis",
-        "why": "Was Klienten in ihrer ersten Sitzung mit Ihnen erwartet und wie Sie Theralink zwischen den Sitzungen nutzen."
-      },
-      {
-        "label": "Inklusion & Spezialisierung",
-        "why": "Kulturelle Kompetenz und eine bestärkende Praxis helfen Klienten, sich sicher zu fühlen, wenn sie sich melden."
-      },
-      {
-        "label": "Prüfen & absenden",
-        "why": "Letzter Blick. Sie treten einem kleinen, qualitätsorientierten Netzwerk von Fachpersonen bei."
-      }
+      "Berufliches Profil",
+      "Verifizierung der Qualifikationen",
+      "Wie Klienten Sie sehen",
+      "Wem Sie helfen",
+      "Ausbildung & Weiterbildung",
+      "Klientenerlebnis",
+      "Prüfen & absenden"
     ],
-    "milestoneProgress": "Meilenstein {{step}} von {{total}} ·",
     "optional": "Optional",
-    "milestoneLabel": "Meilenstein {{step}}",
-    "whyWeAsk": "Warum wir das fragen ·",
     "uploadFailedTitle": "Upload fehlgeschlagen",
     "couldNotSubmitTitle": "Wir konnten Ihr Profil nicht absenden",
     "couldNotSubmitDesc": "Bitte versuchen Sie es erneut, oder kontaktieren Sie den Support, falls das Problem weiterhin besteht.",
@@ -2757,36 +2725,21 @@
       "govIdUploading": "Wird hochgeladen…"
     },
     "step3": {
-      "photoLabel": "Profilfoto *",
-      "displayNameLabel": "Öffentlicher Anzeigename *",
       "pronounsLabel": "Pronomen",
-      "pronounsHint": "Optional.",
       "pronounsPlaceholder": "z. B. sie/ihr, sie/deren",
-      "titleModalityLabel": "Berufsbezeichnung / Methode *",
       "titleModalityPlaceholder": "z. B. Integrativer Psychotherapeut",
-      "bioLabel": "Kurzbeschreibung *",
-      "bioHint": "{{count}}/280 · Eine warmherzige Vorstellung in 1–2 Sätzen.",
       "bioPlaceholder": "Eine warmherzige Vorstellung in 1–2 Sätzen, damit Klienten wissen, wie es ist, mit Ihnen zu arbeiten.",
-      "locationLabel": "Standort *",
       "locationPlaceholder": "z. B. Berlin, Deutschland",
-      "sessionFormatLabel": "Sitzungsformat *",
-      "languagesLabel": "Sprachen, in denen ich arbeite *",
       "addLanguagePlaceholder": "Eine weitere Sprache hinzufügen",
-      "focusAreasLabel": "Spezialgebiete & Schwerpunkte *",
-      "focusAreasHint": "{{count}} ausgewählt · mindestens 1 erforderlich. Fügen Sie eigene hinzu, falls nicht aufgeführt.",
       "focusAreaPlaceholder": "Eigenen Schwerpunktbereich hinzufügen…",
-      "feeLabel": "Sitzungshonorar",
-      "optionalHint": "Optional.",
       "feePlaceholder": "z. B. 60",
       "slidingScaleLabel": "Gestaffelte Preise verfügbar",
-      "availabilityLabel": "Übliche Verfügbarkeit *",
       "acceptingClientsLabel": "Nimmt derzeit neue Klienten an",
       "lead": "Durch die Verbindung kann Ihr Therapeut sehen, wie es zwischen den Sitzungen läuft, und Ihnen Übungen schicken. Sie wählen, was sichtbar ist.",
       "chooseHow": "Wie möchten Sie sich verbinden?",
       "inviteAfterSetup": "Noch wird nichts gesendet. Wenn Ihre Einrichtung abgeschlossen ist, zeigen wir Ihnen genau, was Ihr Therapeut sehen kann, und die Einladung geht erst raus, wenn Sie zustimmen.",
       "skipNote": "Noch nicht bereit? Lassen Sie das Feld leer und machen Sie weiter. Sie können sich später unter „Mein Therapeut“ verbinden.",
       "howIWorkLabel": "Wie sich Therapie bei Ihnen anfühlt",
-      "howIWorkHintRequired": "Wie sich Sitzungen bei Ihnen anfühlen und woran Sie gemeinsam arbeiten.",
       "howIWorkPlaceholder": "Zum Beispiel: Wir entwirren gemeinsam wiederkehrende Gedanken und üben ein kleines Werkzeug, das Sie zwischen den Sitzungen nutzen können."
     },
     "step4": {
@@ -2799,38 +2752,6 @@
       "membershipsLabel": "Berufsverbände",
       "membershipsPlaceholder": "z. B. registriertes BACP-Mitglied, EMDR-Vereinigung UK"
     },
-    "step5": {
-      "introVideoLabel": "URL des Vorstellungsvideos",
-      "introVideoHint": "Ein 60–90-sekündiges Video hilft Klienten, Ihre Präsenz vor der Buchung zu spüren.",
-      "introVideoPlaceholder": "https://youtube.com/… oder https://vimeo.com/…",
-      "bannerLabel": "URL des Profil-Bannerbilds",
-      "bannerHint": "Querformat-Bild für den oberen Bereich Ihres öffentlichen Profils.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Praxis-Website",
-      "websitePlaceholder": "https://ihrepraxis.de",
-      "socialLinksLabel": "Social-Media-Links",
-      "linkedinPlaceholder": "LinkedIn-URL",
-      "instagramPlaceholder": "Instagram-URL",
-      "twitterPlaceholder": "X / Twitter-URL"
-    },
-    "step6": {
-      "officeAddressLabel": "Praxisadresse",
-      "officeAddressHint": "Wird nur angezeigt, wenn Sie Präsenzsitzungen anbieten.",
-      "officeAddressPlaceholder": "z. B. Musterstraße 12, 10115 Berlin",
-      "insuranceLabel": "Akzeptierte Versicherungen",
-      "insuranceHint": "Durch Kommas getrennt. Leer lassen, falls nur Selbstzahler.",
-      "insurancePlaceholder": "z. B. TK, AOK, Barmer",
-      "sessionLengthLabel": "Übliche Sitzungsdauer (Minuten)",
-      "sessionLengthPlaceholder": "z. B. 50",
-      "cancellationPolicyLabel": "Stornierungsbedingungen",
-      "cancellationPolicyPlaceholder": "z. B. 24 Stunden Vorlauf erforderlich, bei später Stornierung wird das volle Honorar berechnet.",
-      "accessibilityLabel": "Informationen zur Barrierefreiheit",
-      "accessibilityPlaceholder": "z. B. stufenloser Zugang, Induktionsschleife vorhanden.",
-      "responseTimeLabel": "Durchschnittliche Antwortzeit",
-      "responseTimePlaceholder": "z. B. innerhalb von 24 Stunden",
-      "eveningWeekendLabel": "Abend-/Wochenendsitzungen verfügbar",
-      "freeConsultationLabel": "Kostenloses Erstgespräch anbieten"
-    },
     "step7": {
       "betweenSessionLabel": "Wie nutzen Sie Theralink zwischen den Sitzungen? (erforderlich)",
       "betweenSessionHint": "Ihre Klienten sehen dies auf ihrem Dashboard, damit sie wissen, was sie erwartet.",
@@ -2842,15 +2763,6 @@
       "firstSessionPlaceholder": "z. B. Wir verbringen den Großteil der Stunde damit, ein Bild davon zu bekommen, was Sie hierher geführt hat, und ich beantworte alle Fragen dazu, wie ich arbeite.",
       "philosophyLabel": "Behandlungsphilosophie (optional, können Sie später ergänzen)",
       "philosophyPlaceholder": "z. B. Ich glaube, Therapie funktioniert am besten, wenn sie kooperativ, neugierig und sowohl im Körper als auch im Geist verankert ist."
-    },
-    "step8": {
-      "lgbtqLabel": "LGBTQ+-freundliche Praxis",
-      "lgbtqHint": "Wird als Abzeichen auf Ihrem öffentlichen Profil angezeigt.",
-      "faithLabel": "Glaubensbasiert / spirituell integriert",
-      "faithHint": "Für Klienten, die glaubensbasierte Therapie suchen.",
-      "culturalExpertiseLabel": "Kulturelle Expertise",
-      "culturalExpertiseHint": "Communities, mit denen Sie spezifische Ausbildung oder gelebte Erfahrung haben.",
-      "culturalExpertisePlaceholder": "z. B. südasiatische Diaspora, Einwanderer der ersten Generation, Familien gemischter Herkunft."
     },
     "step9": {
       "intro": "So werden Sie genau bei „Therapeut finden“ erscheinen. Tippen Sie auf einen Bereich, um ihn zu bearbeiten.",
@@ -2884,14 +2796,6 @@
       "submitForReview": "Zur Prüfung absenden"
     },
     "progressSaved": "Ihr Fortschritt wird gespeichert",
-    "stages": {
-      "about": "Über Sie",
-      "credentials": "Qualifikationen",
-      "practice": "Ihre Praxis",
-      "clients": "Ihre Arbeitsweise",
-      "review": "Überprüfen"
-    },
-    "stagesAria": "Bewerbungsphasen",
     "lifeExperience": {
       "detailLabel": "Etwas mehr zu „{{label}}“ (optional)",
       "detailPlaceholder": "Was passiert und wann es meist auftritt"

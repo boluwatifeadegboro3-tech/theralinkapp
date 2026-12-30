@@ -2629,47 +2629,15 @@
       "description": "Complétez votre profil thérapeute Theralink."
     },
     "milestones": [
-      {
-        "label": "Profil professionnel",
-        "why": "Pour que vos futurs clients voient le vrai praticien derrière le profil. Pas une simple entrée de formulaire."
-      },
-      {
-        "label": "Vérification des qualifications",
-        "why": "Chaque thérapeute sur Theralink est vérifié. Cette étape protège les clients et protège votre réputation."
-      },
-      {
-        "label": "Profil de pratique",
-        "why": "C'est ainsi que de nouveaux clients vous découvrent dans Trouver un Thérapeute. Un ton chaleureux, précis et honnête fonctionne le mieux."
-      },
-      {
-        "label": "Formation et éducation",
-        "why": "Une image plus riche de votre formation aide les clients à trouver la bonne adéquation."
-      },
-      {
-        "label": "Médias et web",
-        "why": "Une courte vidéo d'introduction et un lien vers votre site de pratique font convertir les profils 3 fois mieux."
-      },
-      {
-        "label": "Détails de pratique",
-        "why": "Durée de séance, politique d'annulation, assurance — les détails du quotidien que recherchent les clients."
-      },
-      {
-        "label": "Expérience client",
-        "why": "Ce à quoi les clients peuvent s'attendre lors de leur première séance avec vous, et comment vous utilisez Theralink entre les séances."
-      },
-      {
-        "label": "Inclusivité et spécialisation",
-        "why": "La compétence culturelle et une pratique bienveillante aident les clients à se sentir en sécurité pour vous contacter."
-      },
-      {
-        "label": "Vérification et soumission",
-        "why": "Dernier coup d'œil. Vous rejoignez un réseau restreint de cliniciens axé sur la qualité."
-      }
+      "Profil professionnel",
+      "Vérification des qualifications",
+      "Comment les clients vous voient",
+      "Qui vous aidez",
+      "Formation et éducation",
+      "Expérience client",
+      "Vérification et soumission"
     ],
-    "milestoneProgress": "Étape {{step}} sur {{total}} ·",
     "optional": "Facultatif",
-    "milestoneLabel": "Étape {{step}}",
-    "whyWeAsk": "Pourquoi nous demandons cela ·",
     "uploadFailedTitle": "Échec du téléversement",
     "couldNotSubmitTitle": "Nous n'avons pas pu soumettre votre profil",
     "couldNotSubmitDesc": "Veuillez réessayer, ou contacter le support si le problème persiste.",
@@ -2757,36 +2725,21 @@
       "govIdUploading": "Téléversement…"
     },
     "step3": {
-      "photoLabel": "Photo de profil *",
-      "displayNameLabel": "Nom d'affichage public *",
       "pronounsLabel": "Pronoms",
-      "pronounsHint": "Facultatif.",
       "pronounsPlaceholder": "ex. elle/elle, iel/iel",
-      "titleModalityLabel": "Titre professionnel / modalité *",
       "titleModalityPlaceholder": "ex. Psychothérapeute Intégratif",
-      "bioLabel": "Courte bio *",
-      "bioHint": "{{count}}/280 · Une introduction chaleureuse de 1 à 2 phrases.",
       "bioPlaceholder": "Une introduction chaleureuse de 1 à 2 phrases pour que les clients sachent ce que c'est de travailler avec vous.",
-      "locationLabel": "Localisation *",
       "locationPlaceholder": "ex. Londres, Royaume-Uni",
-      "sessionFormatLabel": "Format de séance *",
-      "languagesLabel": "Langues dans lesquelles je travaille *",
       "addLanguagePlaceholder": "Ajouter une autre langue",
-      "focusAreasLabel": "Spécialités et domaines de focus *",
-      "focusAreasHint": "{{count}} sélectionné(s) · au moins 1 requis. Ajoutez le vôtre s'il n'est pas listé.",
       "focusAreaPlaceholder": "Ajoutez votre propre domaine de focus…",
-      "feeLabel": "Tarif de séance",
-      "optionalHint": "Facultatif.",
       "feePlaceholder": "ex. 60",
       "slidingScaleLabel": "Tarif dégressif disponible",
-      "availabilityLabel": "Disponibilité habituelle *",
       "acceptingClientsLabel": "Accepte actuellement de nouveaux clients",
       "lead": "La connexion permet à votre thérapeute de voir comment se passe le temps entre les séances et de vous envoyer des choses à pratiquer. Vous choisissez ce qu'il voit.",
       "chooseHow": "Comment souhaitez-vous vous connecter ?",
       "inviteAfterSetup": "Rien n'est encore envoyé. Une fois votre configuration terminée, nous vous montrons exactement ce que votre thérapeute pourra voir, et l'invitation ne part que si vous acceptez.",
       "skipNote": "Pas encore prêt ? Laissez ce champ vide et continuez. Vous pourrez vous connecter plus tard depuis Mon thérapeute.",
       "howIWorkLabel": "À quoi ressemble une thérapie avec vous",
-      "howIWorkHintRequired": "L'ambiance de vos séances et ce sur quoi vous travaillez ensemble.",
       "howIWorkPlaceholder": "Par exemple : nous démêlerons ensemble les pensées qui reviennent et nous pratiquerons un petit outil à utiliser entre les séances."
     },
     "step4": {
@@ -2799,38 +2752,6 @@
       "membershipsLabel": "Adhésions professionnelles",
       "membershipsPlaceholder": "ex. Membre agréé BACP, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "URL de la vidéo d'introduction",
-      "introVideoHint": "Une vidéo de 60 à 90 secondes aide les clients à ressentir votre présence avant de réserver.",
-      "introVideoPlaceholder": "https://youtube.com/… ou https://vimeo.com/…",
-      "bannerLabel": "URL de l'image de bannière du profil",
-      "bannerHint": "Image au format paysage pour le haut de votre profil public.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Site web de la pratique",
-      "websitePlaceholder": "https://votrepratique.com",
-      "socialLinksLabel": "Liens sociaux",
-      "linkedinPlaceholder": "URL LinkedIn",
-      "instagramPlaceholder": "URL Instagram",
-      "twitterPlaceholder": "URL X / Twitter"
-    },
-    "step6": {
-      "officeAddressLabel": "Adresse du cabinet",
-      "officeAddressHint": "Affichée uniquement si vous proposez des séances en présentiel.",
-      "officeAddressPlaceholder": "ex. 12 Marchmont Rd, Édimbourg EH9 1HR",
-      "insuranceLabel": "Assurances acceptées",
-      "insuranceHint": "Séparées par des virgules. Laissez vide si paiement privé uniquement.",
-      "insurancePlaceholder": "ex. AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Durée de séance habituelle (minutes)",
-      "sessionLengthPlaceholder": "ex. 50",
-      "cancellationPolicyLabel": "Politique d'annulation",
-      "cancellationPolicyPlaceholder": "ex. Préavis de 24 heures requis, tarif complet facturé pour les annulations tardives.",
-      "accessibilityLabel": "Informations d'accessibilité",
-      "accessibilityPlaceholder": "ex. Accès sans marche, boucle magnétique disponible.",
-      "responseTimeLabel": "Délai de réponse moyen",
-      "responseTimePlaceholder": "ex. sous 24 heures",
-      "eveningWeekendLabel": "Séances en soirée / week-end disponibles",
-      "freeConsultationLabel": "Proposer une consultation d'introduction gratuite"
-    },
     "step7": {
       "betweenSessionLabel": "Comment utilisez-vous Theralink entre les séances ? (requis)",
       "betweenSessionHint": "Vos clients voient cela sur leur tableau de bord, pour savoir à quoi s'attendre.",
@@ -2842,15 +2763,6 @@
       "firstSessionPlaceholder": "ex. Nous passerons la majeure partie de l'heure à comprendre ce qui vous amène ici, et je répondrai à toutes vos questions sur ma façon de travailler.",
       "philosophyLabel": "Philosophie de traitement (facultatif, vous pourrez l'ajouter plus tard)",
       "philosophyPlaceholder": "ex. Je crois que la thérapie fonctionne mieux quand elle est collaborative, curieuse, et ancrée dans le corps autant que dans l'esprit."
-    },
-    "step8": {
-      "lgbtqLabel": "Pratique bienveillante envers les personnes LGBTQ+",
-      "lgbtqHint": "Affiché comme badge sur votre profil public.",
-      "faithLabel": "Fondée sur la foi / intégration spirituelle",
-      "faithHint": "Pour les clients recherchant une thérapie informée par la foi.",
-      "culturalExpertiseLabel": "Expertise culturelle",
-      "culturalExpertiseHint": "Communautés avec lesquelles vous avez une formation spécifique ou une expérience vécue.",
-      "culturalExpertisePlaceholder": "ex. Diaspora sud-asiatique, immigrants de première génération, familles mixtes."
     },
     "step9": {
       "intro": "C'est exactement ainsi que vous apparaîtrez dans Trouver un Thérapeute. Appuyez sur une section pour la modifier.",
@@ -2884,14 +2796,6 @@
       "submitForReview": "Soumettre pour examen"
     },
     "progressSaved": "Votre progression est enregistrée",
-    "stages": {
-      "about": "À propos de vous",
-      "credentials": "Qualifications",
-      "practice": "Votre pratique",
-      "clients": "Votre façon de travailler",
-      "review": "Vérification"
-    },
-    "stagesAria": "Étapes de la candidature",
     "lifeExperience": {
       "detailLabel": "Un peu plus sur « {{label}} » (facultatif)",
       "detailPlaceholder": "Ce qui se passe, et quand cela a tendance à apparaître"

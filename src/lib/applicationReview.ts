@@ -1,6 +1,6 @@
 /**
- * Approval checklist for therapist applications, grouped by the nine
- * onboarding milestones. Required checks must all pass before an admin
+ * Approval checklist for therapist applications, grouped by the page
+ * of the application that asks for it. Required checks must all pass before an admin
  * can approve; advised checks are shown but never block approval.
  */
 export interface ReviewCheck {
@@ -31,21 +31,16 @@ export function reviewApplication(a: ReviewInput, extras: ReviewInput = {}): Rev
     c(2, 'government_id', 'Government ID uploaded', true, text(pick('government_id_url'))),
     c(2, 'years_experience', 'Years of experience', true, num(pick('years_experience')) || num(extras.public_years_experience)),
     c(3, 'bio', 'Profile bio (at least 50 characters)', true, text(pick('bio'), 50) || text(extras.public_bio, 50)),
-    c(3, 'specialties', 'At least one area they help with', true, list(pick('specialties')) || list(extras.public_focus_areas)),
+    c(4, 'specialties', 'At least one area they help with', true, list(pick('specialties')) || list(extras.public_focus_areas)),
     c(3, 'headshot', 'Profile photo', true, text(pick('headshot_url')) || text(extras.public_photo_url)),
-    c(3, 'languages', 'Languages', true, list(pick('languages')) || list(extras.public_languages)),
-    c(4, 'education', 'Education (degree, institution, year)', true, text(pick('education'), 10) || text(extras.education_details, 10)),
-    c(4, 'training', 'Clinical training and certifications', true, text(pick('additional_certifications'), 3)),
-    c(4, 'memberships', 'Professional memberships', false, list(pick('memberships')) || list(extras.professional_memberships)),
-    c(5, 'website', 'Practice website or links', false, text(pick('website')) || !!pick('social_links')),
-    c(6, 'session_length', 'Session length', false, num(pick('session_length_minutes'))),
-    c(6, 'cancellation', 'Cancellation policy', false, text(pick('cancellation_policy'))),
-    c(7, 'between_session', 'Between-session approach', true, text(extras.between_session_model)),
-    c(7, 'review_cadence', 'How often they review client updates', true, text(extras.review_cadence)),
-    c(7, 'first_session', 'What to expect in a first session', false, text(pick('first_session_expectations'))),
-    c(8, 'inclusivity', 'Inclusivity or cultural expertise noted', false,
-      pick('lgbtq_affirming') === true || pick('faith_based') === true || list(pick('cultural_expertise'))),
-    c(9, 'submitted', 'Application submitted', true, text(pick('submitted_at'))),
+    c(4, 'languages', 'Languages', true, list(pick('languages')) || list(extras.public_languages)),
+    c(5, 'education', 'Education (degree, institution, year)', true, text(pick('education'), 10) || text(extras.education_details, 10)),
+    c(5, 'training', 'Clinical training and certifications', true, text(pick('additional_certifications'), 3)),
+    c(5, 'memberships', 'Professional memberships', false, list(pick('memberships')) || list(extras.professional_memberships)),
+    c(6, 'between_session', 'Between-session approach', true, text(extras.between_session_model)),
+    c(6, 'review_cadence', 'How often they review client updates', true, text(extras.review_cadence)),
+    c(6, 'first_session', 'What to expect in a first session', false, text(pick('first_session_expectations'))),
+    c(7, 'submitted', 'Application submitted', true, text(pick('submitted_at'))),
   ];
 }
 
@@ -61,8 +56,8 @@ export const APPLICATION_PARTS = [
   { key: 'photo_id', step: 2, checks: ['government_id'] },
   { key: 'photo', step: 3, checks: ['headshot'] },
   { key: 'about', step: 3, checks: ['bio', 'specialties', 'languages'] },
-  { key: 'training', step: 4, checks: ['education', 'training'] },
-  { key: 'between', step: 7, checks: ['between_session', 'review_cadence'] },
+  { key: 'training', step: 5, checks: ['education', 'training'] },
+  { key: 'between', step: 6, checks: ['between_session', 'review_cadence'] },
 ] as const;
 export type ApplicationPart = (typeof APPLICATION_PARTS)[number];
 

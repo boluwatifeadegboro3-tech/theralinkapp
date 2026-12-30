@@ -2636,47 +2636,15 @@
       "description": "Kumpletuhin ang iyong therapist profile sa Theralink."
     },
     "milestones": [
-      {
-        "label": "Propesyonal na profile",
-        "why": "Para makita ng iyong mga magiging client ang tunay na practitioner sa likod ng profile. Hindi lang isang entry sa form."
-      },
-      {
-        "label": "Verification ng kredensyal",
-        "why": "Beripikado ang bawat therapist sa Theralink. Pinoprotektahan ng hakbang na ito ang mga client at ang iyong reputasyon."
-      },
-      {
-        "label": "Profile ng practice",
-        "why": "Ganito ka natutuklasan ng mga bagong client sa Maghanap ng Therapist. Pinakamabisa ang magiliw, tiyak, at tapat."
-      },
-      {
-        "label": "Edukasyon at pagsasanay",
-        "why": "Nakatutulong sa mga client na mahanap ang tamang tugma ang mas buong larawan ng iyong pagsasanay."
-      },
-      {
-        "label": "Media at web",
-        "why": "Ang maikling intro video at link sa site ng iyong practice ay nagpapataas ng conversion ng profile nang 3×."
-      },
-      {
-        "label": "Mga detalye ng practice",
-        "why": "Haba ng session, patakaran sa pagkansela, insurance. Ang mga pang-araw-araw na detalyeng hinahanap ng mga client."
-      },
-      {
-        "label": "Karanasan ng client",
-        "why": "Ang maaaring asahan ng mga client sa unang session nila kasama mo, at kung paano mo ginagamit ang Theralink sa pagitan ng mga session."
-      },
-      {
-        "label": "Inklusibidad at espesyalisasyon",
-        "why": "Nakatutulong ang kakayahan sa kultura at affirming na practice para maramdaman ng mga client na ligtas silang makipag-ugnayan."
-      },
-      {
-        "label": "Suriin at isumite",
-        "why": "Huling pagtingin. Sasali ka sa isang maliit na network ng mga clinician na nakatuon sa kalidad."
-      }
+      "Propesyonal na profile",
+      "Verification ng kredensyal",
+      "Paano ka nakikita ng mga kliyente",
+      "Sino ang tinutulungan mo",
+      "Edukasyon at pagsasanay",
+      "Karanasan ng client",
+      "Suriin at isumite"
     ],
-    "milestoneProgress": "Milestone {{step}} sa {{total}} ·",
     "optional": "Opsyonal",
-    "milestoneLabel": "Milestone {{step}}",
-    "whyWeAsk": "Bakit namin itinatanong ·",
     "uploadFailedTitle": "Nabigo ang pag-upload",
     "couldNotSubmitTitle": "Hindi namin maisumite ang iyong profile",
     "couldNotSubmitDesc": "Pakisubukang muli, o makipag-ugnayan sa support kung magpapatuloy ang problema.",
@@ -2764,36 +2732,21 @@
       "agreementLinkText": "Kasunduan ng Therapist"
     },
     "step3": {
-      "photoLabel": "Larawan sa profile *",
-      "displayNameLabel": "Pampublikong display name *",
       "pronounsLabel": "Mga panghalip",
-      "pronounsHint": "Opsyonal.",
       "pronounsPlaceholder": "hal. she/her, they/them",
-      "titleModalityLabel": "Propesyonal na titulo / modality *",
       "titleModalityPlaceholder": "hal. Integrative Psychotherapist",
-      "bioLabel": "Maikling bio *",
-      "bioHint": "{{count}}/280 · Isang magiliw na 1–2 pangungusap na pagpapakilala.",
       "bioPlaceholder": "Isang magiliw na 1–2 pangungusap na pagpapakilala para malaman ng mga client kung ano ang pakiramdam ng makatrabaho ka.",
-      "locationLabel": "Lokasyon *",
       "locationPlaceholder": "hal. London, UK",
-      "sessionFormatLabel": "Format ng session *",
-      "languagesLabel": "Mga wikang ginagamit ko sa trabaho *",
       "addLanguagePlaceholder": "Magdagdag ng ibang wika",
-      "focusAreasLabel": "Mga espesyalidad at focus area *",
-      "focusAreasHint": "{{count}} ang napili · hindi bababa sa 1 ang kinakailangan. Idagdag ang sarili mo kung wala ito sa listahan.",
       "focusAreaPlaceholder": "Magdagdag ng sarili mong focus area…",
-      "feeLabel": "Singil sa session",
-      "optionalHint": "Opsyonal.",
       "feePlaceholder": "hal. 60",
       "slidingScaleLabel": "May available na sliding scale",
-      "availabilityLabel": "Karaniwang availability *",
       "acceptingClientsLabel": "Kasalukuyang tumatanggap ng bagong client",
       "lead": "Sa pagkonekta, makikita ng therapist mo kung kumusta ang panahon sa pagitan ng mga session at mapapadalhan ka ng mga bagay na sasanayin. Ikaw ang pumipili kung ano ang makikita niya.",
       "chooseHow": "Paano mo gustong kumonekta?",
       "inviteAfterSetup": "Wala pang ipinapadala. Kapag tapos na ang setup mo, ipapakita namin sa iyo ang eksaktong makikita ng therapist mo, at ipapadala lang ang imbitasyon kapag pumayag ka.",
       "skipNote": "Hindi pa handa? Iwanan itong blangko at magpatuloy. Puwede kang kumonekta sa ibang pagkakataon mula sa Ang therapist ko.",
       "howIWorkLabel": "Ano ang pakiramdam ng therapy kasama ka",
-      "howIWorkHintRequired": "Kung ano ang pakiramdam ng mga session kasama ka at ang pinagtutulungan ninyo.",
       "howIWorkPlaceholder": "Halimbawa: sabay nating kakalasin ang mga paulit-ulit na iniisip at magsasanay ng isang maliit na tool na magagamit mo sa pagitan ng mga session."
     },
     "step4": {
@@ -2806,38 +2759,6 @@
       "membershipsLabel": "Mga propesyonal na membership",
       "membershipsPlaceholder": "hal. Rehistradong miyembro ng BACP, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "URL ng intro video",
-      "introVideoHint": "Tinutulungan ng 60–90 segundong video ang mga client na maramdaman ang iyong presensya bago mag-book.",
-      "introVideoPlaceholder": "https://youtube.com/… o https://vimeo.com/…",
-      "bannerLabel": "URL ng banner image ng profile",
-      "bannerHint": "Landscape na larawan para sa itaas ng iyong pampublikong profile.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Website ng practice",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "Mga social link",
-      "linkedinPlaceholder": "URL ng LinkedIn",
-      "instagramPlaceholder": "URL ng Instagram",
-      "twitterPlaceholder": "URL ng X / Twitter"
-    },
-    "step6": {
-      "officeAddressLabel": "Address ng opisina",
-      "officeAddressHint": "Ipinapakita lamang kung nag-aalok ka ng harapang session.",
-      "officeAddressPlaceholder": "hal. 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Tinatanggap na insurance",
-      "insuranceHint": "Pinaghihiwalay ng kuwit. Iwanang blangko kung pribadong bayad lamang.",
-      "insurancePlaceholder": "hal. AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Karaniwang haba ng session (minuto)",
-      "sessionLengthPlaceholder": "hal. 50",
-      "cancellationPolicyLabel": "Patakaran sa pagkansela",
-      "cancellationPolicyPlaceholder": "hal. Kailangan ng 24 na oras na abiso, buong singil para sa huling pagkansela.",
-      "accessibilityLabel": "Impormasyon sa accessibility",
-      "accessibilityPlaceholder": "hal. Walang hagdan sa pagpasok, may available na hearing loop.",
-      "responseTimeLabel": "Average na oras ng pagsagot",
-      "responseTimePlaceholder": "hal. sa loob ng 24 na oras",
-      "eveningWeekendLabel": "May available na session sa gabi / weekend",
-      "freeConsultationLabel": "Mag-alok ng libreng panimulang konsultasyon"
-    },
     "step7": {
       "betweenSessionLabel": "Paano mo ginagamit ang Theralink sa pagitan ng mga session? (kinakailangan)",
       "betweenSessionHint": "Nakikita ito ng iyong mga client sa kanilang dashboard, para alam nila kung ano ang aasahan.",
@@ -2849,15 +2770,6 @@
       "firstSessionPlaceholder": "hal. Gugugulin natin ang karamihan ng oras sa pagkuha ng larawan kung ano ang nagdala sa iyo rito, at sasagutin ko ang anumang tanong tungkol sa kung paano ako nagtatrabaho.",
       "philosophyLabel": "Pilosopiya sa paggamot (opsyonal, puwede mo itong idagdag mamaya)",
       "philosophyPlaceholder": "hal. Naniniwala akong pinakamabisa ang therapy kapag magkatuwang, mausisa, at nakaugat sa katawan pati na sa isip."
-    },
-    "step8": {
-      "lgbtqLabel": "LGBTQ+ affirming na practice",
-      "lgbtqHint": "Ipinapakita bilang badge sa iyong pampublikong profile.",
-      "faithLabel": "Batay sa pananampalataya / espiritwal na integrasyon",
-      "faithHint": "Para sa mga client na naghahanap ng therapy na ginagabayan ng pananampalataya.",
-      "culturalExpertiseLabel": "Kadalubhasaan sa kultura",
-      "culturalExpertiseHint": "Mga komunidad na may tiyak kang pagsasanay o personal na karanasan.",
-      "culturalExpertisePlaceholder": "hal. South Asian diaspora, mga imigranteng unang henerasyon, mga pamilyang may halong lahi."
     },
     "step9": {
       "intro": "Ganito mismo ang magiging hitsura mo sa Maghanap ng Therapist. Pindutin ang anumang seksyon para i-edit.",
@@ -2891,14 +2803,6 @@
       "submitForReview": "Isumite para suriin"
     },
     "progressSaved": "Naka-save ang iyong progreso",
-    "stages": {
-      "about": "Tungkol sa iyo",
-      "credentials": "Mga Kredensyal",
-      "practice": "Ang iyong practice",
-      "clients": "Paano ka nagtatrabaho",
-      "review": "Pagsusuri"
-    },
-    "stagesAria": "Mga yugto ng aplikasyon",
     "lifeExperience": {
       "detailLabel": "Kaunti pa tungkol sa “{{label}}” (opsyonal)",
       "detailPlaceholder": "Ang nangyayari, at kung kailan ito karaniwang lumilitaw"

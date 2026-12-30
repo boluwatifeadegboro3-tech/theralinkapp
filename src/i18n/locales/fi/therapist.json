@@ -2614,47 +2614,15 @@
       "description": "Täydennä Theralink-terapeuttiprofiilisi."
     },
     "milestones": [
-      {
-        "label": "Ammatillinen profiili",
-        "why": "Jotta tulevat asiakkaasi näkevät todellisen ammattilaisen profiilin takana. Ei lomakemerkintää."
-      },
-      {
-        "label": "Pätevyyden vahvistus",
-        "why": "Jokainen Theralinkin terapeutti on vahvistettu. Tämä vaihe suojaa asiakkaita ja mainettasi."
-      },
-      {
-        "label": "Vastaanoton profiili",
-        "why": "Näin uudet asiakkaat löytävät sinut Löydä terapeutti -sivulla. Lämmin, täsmällinen ja rehellinen toimii parhaiten."
-      },
-      {
-        "label": "Koulutus",
-        "why": "Monipuolisempi kuva koulutuksestasi auttaa asiakkaita löytämään sopivan terapeutin."
-      },
-      {
-        "label": "Media ja verkko",
-        "why": "Lyhyt esittelyvideo ja linkki vastaanottosi sivustolle tekevät profiileista kolme kertaa tehokkaampia."
-      },
-      {
-        "label": "Vastaanoton tiedot",
-        "why": "Istunnon pituus, peruutusehdot, vakuutukset. Arkiset tiedot, joita asiakkaat etsivät."
-      },
-      {
-        "label": "Asiakaskokemus",
-        "why": "Mitä asiakkaat voivat odottaa ensimmäiseltä istunnoltaan kanssasi ja miten käytät Theralinkia istuntojen välillä."
-      },
-      {
-        "label": "Inklusiivisuus ja erikoistuminen",
-        "why": "Kulttuurinen osaaminen ja myönteinen työote auttavat asiakkaita tuntemaan olonsa turvalliseksi ottaessaan yhteyttä."
-      },
-      {
-        "label": "Tarkista ja lähetä",
-        "why": "Viimeinen katsaus. Liityt pieneen, laatuun keskittyvään kliinikkojen verkostoon."
-      }
+      "Ammatillinen profiili",
+      "Pätevyyden vahvistus",
+      "Miten asiakkaat näkevät sinut",
+      "Ketä autat",
+      "Koulutus",
+      "Asiakaskokemus",
+      "Tarkista ja lähetä"
     ],
-    "milestoneProgress": "Virstanpylväs {{step}}/{{total}} ·",
     "optional": "Valinnainen",
-    "milestoneLabel": "Virstanpylväs {{step}}",
-    "whyWeAsk": "Miksi kysymme ·",
     "uploadFailedTitle": "Lataus epäonnistui",
     "couldNotSubmitTitle": "Profiiliasi ei voitu lähettää",
     "couldNotSubmitDesc": "Yritä uudelleen tai ota yhteyttä tukeen, jos ongelma jatkuu.",
@@ -2742,36 +2710,21 @@
       "agreementLinkText": "terapeuttisopimuksen"
     },
     "step3": {
-      "photoLabel": "Profiilikuva *",
-      "displayNameLabel": "Julkinen näyttönimi *",
       "pronounsLabel": "Pronominit",
-      "pronounsHint": "Valinnainen.",
       "pronounsPlaceholder": "esim. hän",
-      "titleModalityLabel": "Ammattinimike / lähestymistapa *",
       "titleModalityPlaceholder": "esim. Integratiivinen psykoterapeutti",
-      "bioLabel": "Lyhyt esittely *",
-      "bioHint": "{{count}}/280 · Lämmin 1–2 lauseen esittely.",
       "bioPlaceholder": "Lämmin 1–2 lauseen esittely, jotta asiakkaat tietävät, millaista on työskennellä kanssasi.",
-      "locationLabel": "Sijainti *",
       "locationPlaceholder": "esim. Helsinki, Suomi",
-      "sessionFormatLabel": "Istunnon muoto *",
-      "languagesLabel": "Kielet, joilla työskentelen *",
       "addLanguagePlaceholder": "Lisää toinen kieli",
-      "focusAreasLabel": "Erikoisalat ja painopistealueet *",
-      "focusAreasHint": "{{count}} valittu · vähintään 1 vaaditaan. Lisää omasi, jos sitä ei ole listalla.",
       "focusAreaPlaceholder": "Lisää oma painopistealueesi…",
-      "feeLabel": "Istunnon hinta",
-      "optionalHint": "Valinnainen.",
       "feePlaceholder": "esim. 60",
       "slidingScaleLabel": "Liukuva hinnoittelu saatavilla",
-      "availabilityLabel": "Tyypillinen saatavuus *",
       "acceptingClientsLabel": "Ottaa tällä hetkellä uusia asiakkaita",
       "lead": "Yhdistämällä terapeuttisi näkee, miten istuntojen välinen aika sujuu, ja voi lähettää sinulle harjoiteltavaa. Sinä valitset, mitä hän näkee.",
       "chooseHow": "Miten haluaisit yhdistää?",
       "inviteAfterSetup": "Mitään ei lähetetä vielä. Kun käyttöönotto on valmis, näytämme tarkalleen, mitä terapeuttisi voi nähdä, ja kutsu lähtee vain, jos hyväksyt.",
       "skipNote": "Etkö ole valmis? Jätä tämä tyhjäksi ja jatka. Voit yhdistää myöhemmin kohdassa Oma terapeutti.",
       "howIWorkLabel": "Millaista terapia kanssasi on",
-      "howIWorkHintRequired": "Miltä istunnot kanssasi tuntuvat ja mitä työstätte yhdessä.",
       "howIWorkPlaceholder": "Esimerkiksi: puramme yhdessä toistuvia ajatuksia ja harjoittelemme yhtä pientä työkalua, jota voit käyttää istuntojen välillä."
     },
     "step4": {
@@ -2784,38 +2737,6 @@
       "membershipsLabel": "Ammatilliset jäsenyydet",
       "membershipsPlaceholder": "esim. BACP:n rekisteröity jäsen, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "Esittelyvideon URL",
-      "introVideoHint": "60–90 sekunnin video auttaa asiakkaita aistimaan läsnäolosi ennen varaamista.",
-      "introVideoPlaceholder": "https://youtube.com/… tai https://vimeo.com/…",
-      "bannerLabel": "Profiilin bannerikuvan URL",
-      "bannerHint": "Vaakasuuntainen kuva julkisen profiilisi yläosaan.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Vastaanoton verkkosivusto",
-      "websitePlaceholder": "https://vastaanottosi.fi",
-      "socialLinksLabel": "Sosiaalisen median linkit",
-      "linkedinPlaceholder": "LinkedIn-URL",
-      "instagramPlaceholder": "Instagram-URL",
-      "twitterPlaceholder": "X / Twitter -URL"
-    },
-    "step6": {
-      "officeAddressLabel": "Vastaanoton osoite",
-      "officeAddressHint": "Näytetään vain, jos tarjoat kasvokkaisia istuntoja.",
-      "officeAddressPlaceholder": "esim. Esimerkkikatu 12, 00100 Helsinki",
-      "insuranceLabel": "Hyväksytyt vakuutukset",
-      "insuranceHint": "Pilkuin eroteltuna. Jätä tyhjäksi, jos otat vastaan vain itse maksavia asiakkaita.",
-      "insurancePlaceholder": "esim. AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Tyypillinen istunnon pituus (minuuttia)",
-      "sessionLengthPlaceholder": "esim. 50",
-      "cancellationPolicyLabel": "Peruutusehdot",
-      "cancellationPolicyPlaceholder": "esim. 24 tunnin ilmoitus vaaditaan, myöhäisistä peruutuksista veloitetaan täysi hinta.",
-      "accessibilityLabel": "Esteettömyystiedot",
-      "accessibilityPlaceholder": "esim. Portaaton kulku, induktiosilmukka saatavilla.",
-      "responseTimeLabel": "Keskimääräinen vastausaika",
-      "responseTimePlaceholder": "esim. 24 tunnin kuluessa",
-      "eveningWeekendLabel": "Ilta- / viikonloppuistuntoja saatavilla",
-      "freeConsultationLabel": "Tarjoa maksuton tutustumiskonsultaatio"
-    },
     "step7": {
       "betweenSessionLabel": "Miten käytät Theralinkia istuntojen välillä? (pakollinen)",
       "betweenSessionHint": "Asiakkaasi näkevät tämän kojelaudallaan, joten he tietävät, mitä odottaa.",
@@ -2827,15 +2748,6 @@
       "firstSessionPlaceholder": "esim. Käytämme suurimman osan tunnista sen hahmottamiseen, mikä on tuonut sinut tänne, ja vastaan kaikkiin kysymyksiin siitä, miten työskentelen.",
       "philosophyLabel": "Hoitofilosofia (valinnainen, voit lisätä sen myöhemmin)",
       "philosophyPlaceholder": "esim. Uskon, että terapia toimii parhaiten, kun se on yhteistyöhön perustuvaa, uteliasta ja juurtunut sekä kehoon että mieleen."
-    },
-    "step8": {
-      "lgbtqLabel": "LGBTQ+-myönteinen vastaanotto",
-      "lgbtqHint": "Näytetään merkkinä julkisessa profiilissasi.",
-      "faithLabel": "Uskonnollinen / hengellisyyden huomioiva",
-      "faithHint": "Asiakkaille, jotka etsivät uskonnon huomioivaa terapiaa.",
-      "culturalExpertiseLabel": "Kulttuurinen asiantuntemus",
-      "culturalExpertiseHint": "Yhteisöt, joista sinulla on erityistä koulutusta tai omaa kokemusta.",
-      "culturalExpertisePlaceholder": "esim. Etelä-Aasian diaspora, ensimmäisen polven maahanmuuttajat, monikulttuuriset perheet."
     },
     "step9": {
       "intro": "Juuri näin näyt Löydä terapeutti -sivulla. Napauta mitä tahansa osiota muokataksesi.",
@@ -2867,13 +2779,6 @@
       "continue": "Jatka",
       "submitting": "Lähetetään…",
       "submitForReview": "Lähetä tarkistettavaksi"
-    },
-    "stages": {
-      "review": "Tarkistus",
-      "practice": "Vastaanottosi",
-      "about": "Sinusta",
-      "credentials": "Pätevyys",
-      "clients": "Työtapasi"
     },
     "progressSaved": "Edistymisesi on tallennettu",
     "lifeExperience": {

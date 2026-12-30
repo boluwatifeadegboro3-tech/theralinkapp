@@ -2629,47 +2629,15 @@
       "description": "Complete seu perfil de terapeuta no Theralink."
     },
     "milestones": [
-      {
-        "label": "Perfil profissional",
-        "why": "Para que seus futuros clientes vejam o profissional real por trás do perfil. Não apenas um formulário preenchido."
-      },
-      {
-        "label": "Verificação de credenciais",
-        "why": "Todo terapeuta no Theralink é verificado. Esta etapa protege os clientes e protege sua reputação."
-      },
-      {
-        "label": "Perfil de atuação",
-        "why": "É assim que novos clientes te descobrem em Encontrar um Terapeuta. Um perfil acolhedor, específico e honesto funciona melhor."
-      },
-      {
-        "label": "Formação e treinamento",
-        "why": "Um panorama mais rico da sua formação ajuda os clientes a encontrar a combinação certa."
-      },
-      {
-        "label": "Mídia e web",
-        "why": "Um vídeo curto de introdução e um link para seu site de atuação fazem os perfis converterem 3 vezes mais."
-      },
-      {
-        "label": "Detalhes da prática",
-        "why": "Duração da sessão, política de cancelamento, convênios — os detalhes do dia a dia que os clientes procuram."
-      },
-      {
-        "label": "Experiência do cliente",
-        "why": "O que os clientes podem esperar na primeira sessão com você, e como você usa o Theralink entre as sessões."
-      },
-      {
-        "label": "Inclusão e especialização",
-        "why": "Competência cultural e prática afirmativa ajudam os clientes a se sentirem seguros para procurar ajuda."
-      },
-      {
-        "label": "Revisar e enviar",
-        "why": "Última olhada. Você está entrando em uma rede pequena e voltada para a qualidade de clínicos."
-      }
+      "Perfil profissional",
+      "Verificação de credenciais",
+      "Como os clientes veem você",
+      "Quem você ajuda",
+      "Formação e treinamento",
+      "Experiência do cliente",
+      "Revisar e enviar"
     ],
-    "milestoneProgress": "Etapa {{step}} de {{total}} ·",
     "optional": "Opcional",
-    "milestoneLabel": "Etapa {{step}}",
-    "whyWeAsk": "Por que perguntamos ·",
     "uploadFailedTitle": "Falha no envio",
     "couldNotSubmitTitle": "Não conseguimos enviar seu perfil",
     "couldNotSubmitDesc": "Tente novamente, ou entre em contato com o suporte se o problema continuar.",
@@ -2757,36 +2725,21 @@
       "govIdUploading": "Enviando…"
     },
     "step3": {
-      "photoLabel": "Foto de perfil *",
-      "displayNameLabel": "Nome público de exibição *",
       "pronounsLabel": "Pronomes",
-      "pronounsHint": "Opcional.",
       "pronounsPlaceholder": "ex.: ela/dela, ele/dele",
-      "titleModalityLabel": "Título profissional / abordagem *",
       "titleModalityPlaceholder": "ex.: Psicoterapeuta Integrativo",
-      "bioLabel": "Biografia curta *",
-      "bioHint": "{{count}}/280 · Uma introdução acolhedora de 1 a 2 frases.",
       "bioPlaceholder": "Uma introdução acolhedora de 1 a 2 frases, para os clientes saberem como é trabalhar com você.",
-      "locationLabel": "Localização *",
       "locationPlaceholder": "ex.: Londres, Reino Unido",
-      "sessionFormatLabel": "Formato da sessão *",
-      "languagesLabel": "Idiomas em que atendo *",
       "addLanguagePlaceholder": "Adicionar outro idioma",
-      "focusAreasLabel": "Especialidades e áreas de foco *",
-      "focusAreasHint": "{{count}} selecionadas · pelo menos 1 obrigatória. Adicione a sua se não estiver listada.",
       "focusAreaPlaceholder": "Adicione sua própria área de foco…",
-      "feeLabel": "Valor da sessão",
-      "optionalHint": "Opcional.",
       "feePlaceholder": "ex.: 60",
       "slidingScaleLabel": "Escala de valores flexível disponível",
-      "availabilityLabel": "Disponibilidade típica *",
       "acceptingClientsLabel": "Aceitando novos clientes no momento",
       "lead": "A conexão permite que seu terapeuta veja como está o tempo entre as sessões e envie coisas para você praticar. Você escolhe o que ele vê.",
       "chooseHow": "Como você quer se conectar?",
       "inviteAfterSetup": "Nada é enviado ainda. Quando sua configuração terminar, mostramos exatamente o que seu terapeuta poderá ver, e o convite só é enviado quando você concordar.",
       "skipNote": "Ainda não é a hora? Deixe em branco e continue. Você pode se conectar depois em Meu terapeuta.",
       "howIWorkLabel": "Como é fazer terapia com você",
-      "howIWorkHintRequired": "Como são as sessões com você e no que vocês trabalham juntos.",
       "howIWorkPlaceholder": "Por exemplo: vamos desembaraçar juntos os pensamentos que se repetem e praticar uma pequena ferramenta para usar entre as sessões."
     },
     "step4": {
@@ -2799,38 +2752,6 @@
       "membershipsLabel": "Filiações profissionais",
       "membershipsPlaceholder": "ex.: membro registrado da BACP, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "URL do vídeo de introdução",
-      "introVideoHint": "Um vídeo de 60 a 90 segundos ajuda os clientes a sentirem sua presença antes de agendar.",
-      "introVideoPlaceholder": "https://youtube.com/… ou https://vimeo.com/…",
-      "bannerLabel": "URL da imagem de banner do perfil",
-      "bannerHint": "Imagem em formato paisagem para o topo do seu perfil público.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Site de atuação",
-      "websitePlaceholder": "https://suaclinica.com",
-      "socialLinksLabel": "Links de redes sociais",
-      "linkedinPlaceholder": "URL do LinkedIn",
-      "instagramPlaceholder": "URL do Instagram",
-      "twitterPlaceholder": "URL do X / Twitter"
-    },
-    "step6": {
-      "officeAddressLabel": "Endereço do consultório",
-      "officeAddressHint": "Exibido apenas se você oferecer sessões presenciais.",
-      "officeAddressPlaceholder": "ex.: 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Convênios aceitos",
-      "insuranceHint": "Separados por vírgula. Deixe em branco se atender apenas particular.",
-      "insurancePlaceholder": "ex.: AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Duração típica da sessão (minutos)",
-      "sessionLengthPlaceholder": "ex.: 50",
-      "cancellationPolicyLabel": "Política de cancelamento",
-      "cancellationPolicyPlaceholder": "ex.: aviso de 24 horas necessário, valor integral cobrado para cancelamentos tardios.",
-      "accessibilityLabel": "Informações de acessibilidade",
-      "accessibilityPlaceholder": "ex.: acesso sem degraus, loop auditivo disponível.",
-      "responseTimeLabel": "Tempo médio de resposta",
-      "responseTimePlaceholder": "ex.: em até 24 horas",
-      "eveningWeekendLabel": "Sessões à noite / fim de semana disponíveis",
-      "freeConsultationLabel": "Oferecer uma consulta introdutória gratuita"
-    },
     "step7": {
       "betweenSessionLabel": "Como você usa o Theralink entre as sessões? (obrigatório)",
       "betweenSessionHint": "Seus clientes veem isso no painel deles, para saberem o que esperar.",
@@ -2842,15 +2763,6 @@
       "firstSessionPlaceholder": "ex.: Vamos passar a maior parte da hora entendendo o que te trouxe até aqui, e vou responder a quaisquer perguntas sobre como eu trabalho.",
       "philosophyLabel": "Filosofia de tratamento (opcional, você pode adicionar depois)",
       "philosophyPlaceholder": "ex.: Acredito que a terapia funciona melhor quando é colaborativa, curiosa e enraizada tanto no corpo quanto na mente."
-    },
-    "step8": {
-      "lgbtqLabel": "Prática afirmativa LGBTQ+",
-      "lgbtqHint": "Exibido como um selo no seu perfil público.",
-      "faithLabel": "Baseada em fé / espiritualmente integrada",
-      "faithHint": "Para clientes que buscam terapia com base religiosa.",
-      "culturalExpertiseLabel": "Especialização cultural",
-      "culturalExpertiseHint": "Comunidades com as quais você tem treinamento específico ou vivência.",
-      "culturalExpertisePlaceholder": "ex.: diáspora do sul da Ásia, imigrantes de primeira geração, famílias de herança mista."
     },
     "step9": {
       "intro": "É exatamente assim que você vai aparecer em Encontrar um Terapeuta. Toque em qualquer seção para editar.",
@@ -2884,14 +2796,6 @@
       "submitForReview": "Enviar para revisão"
     },
     "progressSaved": "Seu progresso está salvo",
-    "stages": {
-      "about": "Sobre você",
-      "credentials": "Credenciais",
-      "practice": "Sua prática",
-      "clients": "Como você trabalha",
-      "review": "Revisão"
-    },
-    "stagesAria": "Etapas da candidatura",
     "lifeExperience": {
       "detailLabel": "Um pouco mais sobre “{{label}}” (opcional)",
       "detailPlaceholder": "O que está acontecendo e quando costuma aparecer"

@@ -2614,47 +2614,15 @@
       "description": "Udfyld din Theralink-terapeutprofil."
     },
     "milestones": [
-      {
-        "label": "Professionel profil",
-        "why": "Så dine fremtidige klienter ser den rigtige behandler bag profilen. Ikke en formularudfyldning."
-      },
-      {
-        "label": "Verifikation af kvalifikationer",
-        "why": "Alle terapeuter på Theralink er verificerede. Dette trin beskytter klienter og beskytter dit omdømme."
-      },
-      {
-        "label": "Praksisprofil",
-        "why": "Det er sådan, nye klienter finder dig i Find en terapeut. Varmt, specifikt og ærligt virker bedst."
-      },
-      {
-        "label": "Uddannelse og træning",
-        "why": "Et mere fyldigt billede af din uddannelse hjælper klienter med at finde det rette match."
-      },
-      {
-        "label": "Medier og web",
-        "why": "En kort introvideo og et link til din praksis' hjemmeside får profiler til at konvertere 3× bedre."
-      },
-      {
-        "label": "Praksisdetaljer",
-        "why": "Sessionslængde, afbudspolitik, forsikring. De daglige detaljer, klienter kigger efter."
-      },
-      {
-        "label": "Klientoplevelse",
-        "why": "Hvad klienter kan forvente i deres første session med dig, og hvordan du bruger Theralink mellem sessioner."
-      },
-      {
-        "label": "Inklusion og specialisering",
-        "why": "Kulturel kompetence og bekræftende praksis hjælper klienter med at føle sig trygge ved at tage kontakt."
-      },
-      {
-        "label": "Gennemgå og indsend",
-        "why": "Et sidste kig. Du bliver en del af et lille, kvalitetsfokuseret netværk af behandlere."
-      }
+      "Professionel profil",
+      "Verifikation af kvalifikationer",
+      "Sådan ser klienterne dig",
+      "Hvem du hjælper",
+      "Uddannelse og træning",
+      "Klientoplevelse",
+      "Gennemgå og indsend"
     ],
-    "milestoneProgress": "Milepæl {{step}} af {{total}} ·",
     "optional": "Valgfrit",
-    "milestoneLabel": "Milepæl {{step}}",
-    "whyWeAsk": "Hvorfor vi spørger ·",
     "uploadFailedTitle": "Upload mislykkedes",
     "couldNotSubmitTitle": "Vi kunne ikke indsende din profil",
     "couldNotSubmitDesc": "Prøv venligst igen, eller kontakt support, hvis problemet fortsætter.",
@@ -2742,36 +2710,21 @@
       "agreementLinkText": "Terapeutaftalen"
     },
     "step3": {
-      "photoLabel": "Profilbillede *",
-      "displayNameLabel": "Offentligt visningsnavn *",
       "pronounsLabel": "Pronominer",
-      "pronounsHint": "Valgfrit.",
       "pronounsPlaceholder": "fx hun/hende, de/dem",
-      "titleModalityLabel": "Professionel titel / metode *",
       "titleModalityPlaceholder": "fx integrativ psykoterapeut",
-      "bioLabel": "Kort bio *",
-      "bioHint": "{{count}}/280 · En varm introduktion på 1-2 sætninger.",
       "bioPlaceholder": "En varm introduktion på 1-2 sætninger, så klienter ved, hvordan det er at arbejde med dig.",
-      "locationLabel": "Placering *",
       "locationPlaceholder": "fx London, Storbritannien",
-      "sessionFormatLabel": "Sessionsformat *",
-      "languagesLabel": "Sprog, jeg arbejder på *",
       "addLanguagePlaceholder": "Tilføj endnu et sprog",
-      "focusAreasLabel": "Specialer og fokusområder *",
-      "focusAreasHint": "{{count}} valgt · mindst 1 påkrævet. Tilføj dit eget, hvis det ikke er på listen.",
       "focusAreaPlaceholder": "Tilføj dit eget fokusområde…",
-      "feeLabel": "Sessionshonorar",
-      "optionalHint": "Valgfrit.",
       "feePlaceholder": "fx 60",
       "slidingScaleLabel": "Glidende skala tilgængelig",
-      "availabilityLabel": "Typisk tilgængelighed *",
       "acceptingClientsLabel": "Tager i øjeblikket imod nye klienter",
       "lead": "Når I forbinder, kan din terapeut se, hvordan tiden mellem sessionerne går, og sende dig ting at øve. Du vælger, hvad terapeuten ser.",
       "chooseHow": "Hvordan vil du gerne forbinde?",
       "inviteAfterSetup": "Intet sendes endnu. Når din opsætning er færdig, viser vi dig præcis, hvad din terapeut vil kunne se, og invitationen sendes først, når du siger ja.",
       "skipNote": "Ikke klar? Lad feltet stå tomt, og fortsæt. Du kan forbinde senere fra Min terapeut.",
       "howIWorkLabel": "Sådan føles terapi hos dig",
-      "howIWorkHintRequired": "Hvordan sessionerne med dig føles, og hvad I arbejder med sammen.",
       "howIWorkPlaceholder": "For eksempel: vi reder tilbagevendende tanker ud sammen og øver ét lille redskab, du kan bruge mellem sessionerne."
     },
     "step4": {
@@ -2784,38 +2737,6 @@
       "membershipsLabel": "Faglige medlemskaber",
       "membershipsPlaceholder": "fx registreret medlem af BACP, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "URL til introvideo",
-      "introVideoHint": "En video på 60-90 sekunder hjælper klienter med at mærke din tilstedeværelse, før de booker.",
-      "introVideoPlaceholder": "https://youtube.com/… eller https://vimeo.com/…",
-      "bannerLabel": "URL til profilbanner",
-      "bannerHint": "Liggende billede til toppen af din offentlige profil.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Praksisens hjemmeside",
-      "websitePlaceholder": "https://dinpraksis.dk",
-      "socialLinksLabel": "Sociale links",
-      "linkedinPlaceholder": "LinkedIn-URL",
-      "instagramPlaceholder": "Instagram-URL",
-      "twitterPlaceholder": "X / Twitter-URL"
-    },
-    "step6": {
-      "officeAddressLabel": "Klinikkens adresse",
-      "officeAddressHint": "Vises kun, hvis du tilbyder fysiske sessioner.",
-      "officeAddressPlaceholder": "fx 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Accepterede forsikringer",
-      "insuranceHint": "Kommasepareret. Lad stå tomt, hvis kun privat betaling.",
-      "insurancePlaceholder": "fx AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Typisk sessionslængde (minutter)",
-      "sessionLengthPlaceholder": "fx 50",
-      "cancellationPolicyLabel": "Afbudspolitik",
-      "cancellationPolicyPlaceholder": "fx 24 timers varsel kræves, fuldt honorar opkræves ved sene afbud.",
-      "accessibilityLabel": "Oplysninger om tilgængelighed",
-      "accessibilityPlaceholder": "fx trinfri adgang, teleslynge tilgængelig.",
-      "responseTimeLabel": "Gennemsnitlig svartid",
-      "responseTimePlaceholder": "fx inden for 24 timer",
-      "eveningWeekendLabel": "Sessioner aftener / weekender tilgængelige",
-      "freeConsultationLabel": "Tilbyd en gratis introduktionskonsultation"
-    },
     "step7": {
       "betweenSessionLabel": "Hvordan bruger du Theralink mellem sessioner? (påkrævet)",
       "betweenSessionHint": "Dine klienter ser dette på deres dashboard, så de ved, hvad de kan forvente.",
@@ -2827,15 +2748,6 @@
       "firstSessionPlaceholder": "fx Vi bruger det meste af timen på at få et billede af, hvad der har bragt dig hertil, og jeg besvarer eventuelle spørgsmål om, hvordan jeg arbejder.",
       "philosophyLabel": "Behandlingsfilosofi (valgfrit, du kan tilføje det senere)",
       "philosophyPlaceholder": "fx Jeg tror, at terapi virker bedst, når den er samarbejdende, nysgerrig og forankret i kroppen såvel som i sindet."
-    },
-    "step8": {
-      "lgbtqLabel": "LGBTQ+-bekræftende praksis",
-      "lgbtqHint": "Vises som et badge på din offentlige profil.",
-      "faithLabel": "Trosbaseret / spirituelt integreret",
-      "faithHint": "Til klienter, der søger trosinformeret terapi.",
-      "culturalExpertiseLabel": "Kulturel ekspertise",
-      "culturalExpertiseHint": "Fællesskaber, du har specifik uddannelse i eller levet erfaring med.",
-      "culturalExpertisePlaceholder": "fx sydasiatisk diaspora, førstegenerationsindvandrere, familier med blandet baggrund."
     },
     "step9": {
       "intro": "Sådan vil du præcis fremstå i Find en terapeut. Tryk på en sektion for at redigere.",
@@ -2867,13 +2779,6 @@
       "continue": "Fortsæt",
       "submitting": "Indsender…",
       "submitForReview": "Indsend til gennemgang"
-    },
-    "stages": {
-      "review": "Gennemgang",
-      "practice": "Din praksis",
-      "about": "Om dig",
-      "credentials": "Kvalifikationer",
-      "clients": "Hvordan du arbejder"
     },
     "progressSaved": "Dine fremskridt er gemt",
     "lifeExperience": {

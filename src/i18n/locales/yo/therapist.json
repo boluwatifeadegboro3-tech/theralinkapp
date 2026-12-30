@@ -2614,47 +2614,15 @@
       "description": "Parí ìwé àkọsílẹ̀ onímọ̀-ìtọ́jú Theralink rẹ."
     },
     "milestones": [
-      {
-        "label": "Ìwé Àkọsílẹ̀ Oníṣẹ́-Ṣíṣe",
-        "why": "Kí àwọn alábàárà rẹ ọjọ́ iwájú lè rí oníṣe gidi lẹ́yìn ìwé àkọsílẹ̀ náà. Kì í ṣe ìkọ̀wé fọ́ọ̀mù lásán."
-      },
-      {
-        "label": "Ìfọwọ́sí Ìwé-Ẹ̀rí",
-        "why": "A ń fọwọ́sí gbogbo onímọ̀-ìtọ́jú lórí Theralink. Ìgbésẹ̀ yìí ń dáàbò bo àwọn alábàárà àti ọlá rẹ."
-      },
-      {
-        "label": "Ìwé Àkọsílẹ̀ Iṣẹ́",
-        "why": "Bí àwọn alábàárà tuntun ṣe ń rí ọ ní Wá Onímọ̀-Ìtọ́jú nìyẹn. Ìgbóná, pàtó, àti òtítọ́ ni ó máa ń ṣiṣẹ́ dáàrí."
-      },
-      {
-        "label": "Ẹ̀kọ́ & Ìdánilẹ́kọ̀ọ́",
-        "why": "Àwòrán ìdánilẹ́kọ̀ọ́ rẹ tí ó jinlẹ̀ síi ń ran àwọn alábàárà lọ́wọ́ láti rí ìbamu tí ó tọ́."
-      },
-      {
-        "label": "Àwòrán & Ẹ̀rọ Ayélujára",
-        "why": "Fídíò ìfihàn kékeré àti ọ̀nà ìjápọ̀ sí ojúewé iṣẹ́ rẹ ń mú kí ìwé àkọsílẹ̀ yí padà ní ìgbà 3× sí i."
-      },
-      {
-        "label": "Àwọn Kúkúrú Iṣẹ́",
-        "why": "Gígùn ìpàdé, ìlànà ìfagilé, ìfidánsí. Àwọn kúkúrú ojoojúmọ́ tí àwọn alábàárà ń wá."
-      },
-      {
-        "label": "Ìrírí Alábàárà",
-        "why": "Ohun tí àwọn alábàárà lè retí ní ìpàdé àkọ́kọ́ wọn pẹ̀lú rẹ, àti bí o ṣe ń lo Theralink láàrin àwọn ìpàdé."
-      },
-      {
-        "label": "Ìjùmọ̀sọ̀kan & Àmúọ̀já",
-        "why": "Ìmọ̀ àṣà àti ìṣe tí ó ń fọwọ́sí ń ran àwọn alábàárà lọ́wọ́ láti ní ìmọ̀lára ààbò láti kàn sí."
-      },
-      {
-        "label": "Àtúnyẹ̀wò & Fífi Ránṣẹ́",
-        "why": "Ìwò ìgbẹ̀yìn. O ń darapọ̀ mọ́ àwọn oníṣègùn tí a kò pọ̀ jù tí wọ́n sì jẹ́ aṣáájú-ọ̀nà ní àwùjọ."
-      }
+      "Ìwé Àkọsílẹ̀ Oníṣẹ́-Ṣíṣe",
+      "Ìfọwọ́sí Ìwé-Ẹ̀rí",
+      "Bí àwọn oníbàárà ṣe ń rí ọ",
+      "Àwọn tí o ń ràn lọ́wọ́",
+      "Ẹ̀kọ́ & Ìdánilẹ́kọ̀ọ́",
+      "Ìrírí Alábàárà",
+      "Àtúnyẹ̀wò & Fífi Ránṣẹ́"
     ],
-    "milestoneProgress": "Ìdúró {{step}} nínú {{total}} ·",
     "optional": "Àṣàyàn",
-    "milestoneLabel": "Ìdúró {{step}}",
-    "whyWeAsk": "Ìdí tí a fi ń béèrè ·",
     "uploadFailedTitle": "Gbígbé Lọ Kùnà",
     "couldNotSubmitTitle": "A Kò Lè Fi Ìwé Àkọsílẹ̀ Rẹ Ránṣẹ́",
     "couldNotSubmitDesc": "Jọ̀wọ́ gbìyànjú padà, tàbí kàn sí ìtìlẹ́yìn bí ìṣòro náà bá ń bá a lọ.",
@@ -2742,36 +2710,21 @@
       "agreementLinkText": "Àdéhùn Onímọ̀-Ìtọ́jú"
     },
     "step3": {
-      "photoLabel": "Àwòrán Ìwé Àkọsílẹ̀ *",
-      "displayNameLabel": "Orúkọ Gbangba *",
       "pronounsLabel": "Àwọn Oyè",
-      "pronounsHint": "Àṣàyàn.",
       "pronounsPlaceholder": "fún àpẹẹrẹ she/her, they/them",
-      "titleModalityLabel": "Orí Iṣẹ́ / Ọ̀nà Ìtọ́jú *",
       "titleModalityPlaceholder": "fún àpẹẹrẹ Oníṣègùn Ọkàn Tí Ń Darapọ̀",
-      "bioLabel": "Ìtàn Kékeré *",
-      "bioHint": "{{count}}/280 · Ìfihàn gbígbóná ìlà 1–2.",
       "bioPlaceholder": "Ìfihàn gbígbóná ìlà 1–2 kí àwọn alábàárà lè mọ bí yóò ṣe rí láti ṣiṣẹ́ pẹ̀lú rẹ.",
-      "locationLabel": "Ibùgbé *",
       "locationPlaceholder": "fún àpẹẹrẹ London, UK",
-      "sessionFormatLabel": "Ọ̀nà Ìpàdé *",
-      "languagesLabel": "Àwọn Èdè Tí Mo Ń Lò Níṣẹ́ *",
       "addLanguagePlaceholder": "Fi èdè mìíràn kún",
-      "focusAreasLabel": "Àwọn Àmúọ̀já & Àgbègbè Ìdojúkọ *",
-      "focusAreasHint": "{{count}} tí a yan · ó kéré jù ọ̀kan ni a béèrè. Fi tìrẹ kún bí kò bá sí nínú àtòjọ.",
       "focusAreaPlaceholder": "Fi àgbègbè ìdojúkọ tìrẹ kún…",
-      "feeLabel": "Owó Ẹ̀san Ìpàdé",
-      "optionalHint": "Àṣàyàn.",
       "feePlaceholder": "fún àpẹẹrẹ 60",
       "slidingScaleLabel": "Ìwọ̀n Tí Ń Yípadà Wà",
-      "availabilityLabel": "Ìgbà Tí Ó Sábà Wà Lọ́wọ́ *",
       "acceptingClientsLabel": "Ń Gba Àwọn Alábàárà Tuntun Lọ́wọ́lọ́wọ́",
       "lead": "Ìsopọ̀ ń jẹ́ kí onímọ̀-ìtọ́jú rẹ rí bí àkókò láàrin ìpàdé ṣe ń lọ, kí wọ́n sì fi ohun tí wàá fi dánra wò ránṣẹ́ sí ọ. Ìwọ lo yan ohun tí wọ́n ń rí.",
       "chooseHow": "Báwo ni o ṣe fẹ́ sopọ̀?",
       "inviteAfterSetup": "A kò tí ì fi ohunkóhun ránṣẹ́. Nígbà tí ìṣètò rẹ bá parí, a óò fi ohun tí onímọ̀-ìtọ́jú rẹ yóò lè rí gan-an hàn ọ́, ìpè náà yóò sì lọ nígbà tí o bá gbà nìkan.",
       "skipNote": "Ṣé o kò tí ì ṣetán? Fi èyí sílẹ̀ lófìfo kí o sì máa bá a lọ. O lè sopọ̀ tó bá yá láti inú Onímọ̀-ìtọ́jú mi.",
       "howIWorkLabel": "Bí ìtọ́jú pẹ̀lú rẹ ṣe ń rí",
-      "howIWorkHintRequired": "Bí àwọn ìpàdé pẹ̀lú rẹ ṣe ń rí àti ohun tí ẹ jọ ń ṣiṣẹ́ lé lórí.",
       "howIWorkPlaceholder": "Fún àpẹẹrẹ: a ó jọ tú àwọn èrò tó ń padà wá, a ó sì fi ọgbọ́n kékeré kan dánra wò tí o lè lò láàrin àwọn ìpàdé."
     },
     "step4": {
@@ -2784,38 +2737,6 @@
       "membershipsLabel": "Àwọn Ẹgbẹ́ Oníṣẹ́-Ṣíṣe",
       "membershipsPlaceholder": "fún àpẹẹrẹ ẹgbẹ́ ìforúkọsílẹ̀ BACP, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "Ọ̀nà Ìjápọ̀ Fídíò Ìfihàn",
-      "introVideoHint": "Fídíò ìṣẹ́jú 60–90 ń ràn àwọn alábàárà lọ́wọ́ láti mọ̀ ọ́ kí wọ́n tó dá ìpàdé.",
-      "introVideoPlaceholder": "https://youtube.com/… tàbí https://vimeo.com/…",
-      "bannerLabel": "Ọ̀nà Ìjápọ̀ Àwòrán Orí Ìwé Àkọsílẹ̀",
-      "bannerHint": "Àwòrán gígùn fún orí ìwé àkọsílẹ̀ gbangba rẹ.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Ojúewé Iṣẹ́",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "Àwọn Ọ̀nà Ìjápọ̀ Àjọṣepọ̀",
-      "linkedinPlaceholder": "Ọ̀nà Ìjápọ̀ LinkedIn",
-      "instagramPlaceholder": "Ọ̀nà Ìjápọ̀ Instagram",
-      "twitterPlaceholder": "Ọ̀nà Ìjápọ̀ X / Twitter"
-    },
-    "step6": {
-      "officeAddressLabel": "Àdírẹ́sì Ọ́fíìsì",
-      "officeAddressHint": "A ó fi hàn bí o bá ń fi àwọn ìpàdé ojú kejú fúnni.",
-      "officeAddressPlaceholder": "fún àpẹẹrẹ 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Àwọn Ìfidánsí Tí A Ń Gbà",
-      "insuranceHint": "Ya àwọn ọ̀rọ̀ sọ́tọ̀ pẹ̀lú kọ́mà. Fi sílẹ̀ ní òfo bí ìsanwó ara-ẹni nìkan.",
-      "insurancePlaceholder": "fún àpẹẹrẹ AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Gígùn Ìpàdé Tí Ó Sábà Máa Ń Jẹ́ (ìṣẹ́jú)",
-      "sessionLengthPlaceholder": "fún àpẹẹrẹ 50",
-      "cancellationPolicyLabel": "Ìlànà Ìfagilé",
-      "cancellationPolicyPlaceholder": "fún àpẹẹrẹ a béèrè ìkìlọ̀ wákàtí 24, a óò gba owó ẹ̀san ẹ̀kún fún ìfagilé pípẹ́.",
-      "accessibilityLabel": "Ìròyìn Ààyè Wíwọlé",
-      "accessibilityPlaceholder": "fún àpẹẹrẹ Ààyè láìsí àtẹ̀gùn, ẹ̀rọ amóhùnmáwòrán wà.",
-      "responseTimeLabel": "Àsìkò Ìdáhùn Ìwọ̀n",
-      "responseTimePlaceholder": "fún àpẹẹrẹ láàrin wákàtí 24",
-      "eveningWeekendLabel": "Àwọn Ìpàdé Alẹ́ / Ìparí Ọ̀sẹ̀ Wà",
-      "freeConsultationLabel": "Fi Ìjíròrò Ìfẹsẹ̀wọnlẹ̀ Ọ̀fẹ́ Fúnni"
-    },
     "step7": {
       "betweenSessionLabel": "Báwo ni o ṣe ń lo Theralink láàrin àwọn ìpàdé? (a béèrè)",
       "betweenSessionHint": "Àwọn alábàárà rẹ ń rí èyí lórí dáṣíbodù wọn, kí wọ́n mọ ohun tí wọ́n lè retí.",
@@ -2827,15 +2748,6 @@
       "firstSessionPlaceholder": "fún àpẹẹrẹ A óò lo èyí tí ó pọ̀ jù lọ nínú wákàtí náà láti ní àwòrán ohun tí ó mú ọ wá síhìn-ín, màá sì dáhùn gbogbo ìbéèrè nípa bí mo ṣe ń ṣiṣẹ́.",
       "philosophyLabel": "Ìlànà ìtọ́jú (kò pọn dandan, o lè fi kún un tó bá yá)",
       "philosophyPlaceholder": "fún àpẹẹrẹ Mo gbàgbọ́ pé ìtọ́jú ń ṣiṣẹ́ dáàrí jùlọ nígbà tí ó bá jẹ́ àfọwọ́ṣiṣẹ́, tí ó ní ìfẹ́-ìmọ̀, tí ó sì dá lé ara gẹ́gẹ́ bí ọkàn náà."
-    },
-    "step8": {
-      "lgbtqLabel": "Ìṣe Tí Ó Ń Fọwọ́sí LGBTQ+",
-      "lgbtqHint": "A ó fi hàn gẹ́gẹ́ bí àmì lórí ìwé àkọsílẹ̀ gbangba rẹ.",
-      "faithLabel": "Ìgbàgbọ́-dá / Darapọ̀ Pẹ̀lú Ẹ̀mí",
-      "faithHint": "Fún àwọn alábàárà tí ń wá ìtọ́jú tí ó ní ìmọ̀ ìgbàgbọ́.",
-      "culturalExpertiseLabel": "Ìmọ̀ Àṣà Pàtàkì",
-      "culturalExpertiseHint": "Àwọn àwùjọ tí o ní ìdánilẹ́kọ̀ọ́ pàtàkì tàbí ìrírí ìgbé-ayé pẹ̀lú.",
-      "culturalExpertisePlaceholder": "fún àpẹẹrẹ àwọn ará South Asia tí ń gbé àjò, àwọn aṣíkiri ìran àkọ́kọ́, àwọn ìdílé onírúurú ìran."
     },
     "step9": {
       "intro": "Èyí gan-an ni bí o ṣe máa farahàn ní Wá Onímọ̀-Ìtọ́jú. Tẹ èyíkéyìí apá láti ṣàtúnṣe.",
@@ -2867,13 +2779,6 @@
       "continue": "Tẹ̀síwájú",
       "submitting": "Ń Fi Ránṣẹ́…",
       "submitForReview": "Fi Ránṣẹ́ Fún Àtúnyẹ̀wò"
-    },
-    "stages": {
-      "review": "Àtúnyẹ̀wò",
-      "practice": "Iṣẹ́ rẹ",
-      "about": "Nípa rẹ",
-      "credentials": "Àwọn ìwé-ẹ̀rí",
-      "clients": "Bí o ṣe ń ṣiṣẹ́"
     },
     "progressSaved": "A ti fi ìtẹ̀síwájú rẹ pamọ́",
     "lifeExperience": {

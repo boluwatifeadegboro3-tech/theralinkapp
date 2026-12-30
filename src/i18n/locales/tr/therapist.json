@@ -2628,47 +2628,15 @@
       "description": "Theralink terapist profilinizi tamamlayın."
     },
     "milestones": [
-      {
-        "label": "Profesyonel profil",
-        "why": "Gelecekteki danışanlarınızın, bir form girdisi değil, profilin arkasındaki gerçek uzmanı görmesi için."
-      },
-      {
-        "label": "Belge doğrulama",
-        "why": "Theralink'teki her terapist doğrulanır. Bu adım hem danışanları hem de itibarınızı korur."
-      },
-      {
-        "label": "Uygulama profili",
-        "why": "Yeni danışanlar sizi Terapist Bul'da böyle keşfeder. Sıcak, spesifik ve dürüst olmak en iyi sonucu verir."
-      },
-      {
-        "label": "Eğitim ve öğretim",
-        "why": "Eğitiminizin daha zengin bir resmi, danışanların doğru uyumu bulmasına yardımcı olur."
-      },
-      {
-        "label": "Medya ve web",
-        "why": "Kısa bir tanıtım videosu ve uygulama sitenize bir bağlantı, profillerin 3 kat daha fazla dönüşüm sağlamasını sağlar."
-      },
-      {
-        "label": "Uygulama ayrıntıları",
-        "why": "Seans süresi, iptal politikası, sigorta — danışanların aradığı günlük ayrıntılar."
-      },
-      {
-        "label": "Danışan deneyimi",
-        "why": "Danışanların sizinle ilk seanslarında ne bekleyebilecekleri ve Theralink'i seanslar arasında nasıl kullandığınız."
-      },
-      {
-        "label": "Kapsayıcılık ve uzmanlaşma",
-        "why": "Kültürel yeterlilik ve destekleyici uygulama, danışanların ulaşmaya çalışırken güvende hissetmesine yardımcı olur."
-      },
-      {
-        "label": "Gözden geçir ve gönder",
-        "why": "Son bakış. Küçük, kalite odaklı bir klinisyen ağına katılıyorsunuz."
-      }
+      "Profesyonel profil",
+      "Belge doğrulama",
+      "Danışanlar sizi nasıl görüyor",
+      "Kimlere yardım ediyorsunuz",
+      "Eğitim ve öğretim",
+      "Danışan deneyimi",
+      "Gözden geçir ve gönder"
     ],
-    "milestoneProgress": "{{total}} kilometre taşından {{step}}. ·",
     "optional": "İsteğe bağlı",
-    "milestoneLabel": "Kilometre Taşı {{step}}",
-    "whyWeAsk": "Neden soruyoruz ·",
     "uploadFailedTitle": "Yükleme başarısız",
     "couldNotSubmitTitle": "Profilinizi gönderemedik",
     "couldNotSubmitDesc": "Lütfen tekrar deneyin veya sorun devam ederse destek ile iletişime geçin.",
@@ -2756,36 +2724,21 @@
       "govIdUploading": "Yükleniyor…"
     },
     "step3": {
-      "photoLabel": "Profil fotoğrafı *",
-      "displayNameLabel": "Herkese açık görünen ad *",
       "pronounsLabel": "Zamirler",
-      "pronounsHint": "İsteğe bağlı.",
       "pronounsPlaceholder": "örn. o/onun, onlar/onların",
-      "titleModalityLabel": "Mesleki unvan / yöntem *",
       "titleModalityPlaceholder": "örn. Bütünleştirici Psikoterapist",
-      "bioLabel": "Kısa biyografi *",
-      "bioHint": "{{count}}/280 · Sıcak, 1-2 cümlelik bir tanıtım.",
       "bioPlaceholder": "Danışanların sizinle çalışmanın nasıl bir şey olduğunu bilmesi için sıcak, 1-2 cümlelik bir tanıtım.",
-      "locationLabel": "Konum *",
       "locationPlaceholder": "örn. İstanbul, Türkiye",
-      "sessionFormatLabel": "Seans biçimi *",
-      "languagesLabel": "Çalıştığım diller *",
       "addLanguagePlaceholder": "Başka bir dil ekle",
-      "focusAreasLabel": "Uzmanlık alanları ve odak noktaları *",
-      "focusAreasHint": "{{count}} seçildi · en az 1 gereklidir. Listelenmiyorsa kendinizinkini ekleyin.",
       "focusAreaPlaceholder": "Kendi odak alanınızı ekleyin…",
-      "feeLabel": "Seans ücreti",
-      "optionalHint": "İsteğe bağlı.",
       "feePlaceholder": "örn. 60",
       "slidingScaleLabel": "Kademeli ücretlendirme mevcut",
-      "availabilityLabel": "Tipik uygunluk *",
       "acceptingClientsLabel": "Şu anda yeni danışan kabul ediyorum",
       "lead": "Bağlanmak, terapistinin seanslar arasındaki zamanın nasıl geçtiğini görmesini ve sana pratik yapacağın şeyler göndermesini sağlar. Neyi göreceğini sen seçersin.",
       "chooseHow": "Nasıl bağlanmak istersin?",
       "inviteAfterSetup": "Henüz hiçbir şey gönderilmedi. Kurulumun bittiğinde terapistinin tam olarak neleri görebileceğini gösteririz ve davet yalnızca sen kabul edince gider.",
       "skipNote": "Hazır değil misin? Burayı boş bırakıp devam et. Daha sonra Terapistim bölümünden bağlanabilirsin.",
       "howIWorkLabel": "Sizinle terapi nasıl hissettirir",
-      "howIWorkHintRequired": "Sizinle seansların nasıl hissettirdiği ve birlikte ne üzerinde çalıştığınız.",
       "howIWorkPlaceholder": "Örneğin: Tekrarlayan düşünceleri birlikte çözecek ve seanslar arasında kullanabileceğiniz küçük bir araç üzerinde pratik yapacağız."
     },
     "step4": {
@@ -2798,38 +2751,6 @@
       "membershipsLabel": "Mesleki üyelikler",
       "membershipsPlaceholder": "örn. BACP kayıtlı üye, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "Tanıtım videosu URL'si",
-      "introVideoHint": "60-90 saniyelik bir video, danışanların rezervasyon yapmadan önce varlığınızı hissetmesine yardımcı olur.",
-      "introVideoPlaceholder": "https://youtube.com/… veya https://vimeo.com/…",
-      "bannerLabel": "Profil kapak görseli URL'si",
-      "bannerHint": "Herkese açık profilinizin üst kısmı için yatay görsel.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Uygulama web sitesi",
-      "websitePlaceholder": "https://uygulamaniz.com",
-      "socialLinksLabel": "Sosyal medya bağlantıları",
-      "linkedinPlaceholder": "LinkedIn URL'si",
-      "instagramPlaceholder": "Instagram URL'si",
-      "twitterPlaceholder": "X / Twitter URL'si"
-    },
-    "step6": {
-      "officeAddressLabel": "Ofis adresi",
-      "officeAddressHint": "Yalnızca yüz yüze seanslar sunuyorsanız gösterilir.",
-      "officeAddressPlaceholder": "örn. Bağdat Cad. No:12, İstanbul",
-      "insuranceLabel": "Kabul edilen sigorta",
-      "insuranceHint": "Virgülle ayrılmış. Yalnızca özel ödeme kabul ediyorsanız boş bırakın.",
-      "insurancePlaceholder": "örn. Axa, Allianz, Groupama",
-      "sessionLengthLabel": "Tipik seans süresi (dakika)",
-      "sessionLengthPlaceholder": "örn. 50",
-      "cancellationPolicyLabel": "İptal politikası",
-      "cancellationPolicyPlaceholder": "örn. 24 saat önceden bildirim gerekir, geç iptallerde tam ücret alınır.",
-      "accessibilityLabel": "Erişilebilirlik bilgisi",
-      "accessibilityPlaceholder": "örn. Basamaksız giriş, işitme döngüsü mevcut.",
-      "responseTimeLabel": "Ortalama yanıt süresi",
-      "responseTimePlaceholder": "örn. 24 saat içinde",
-      "eveningWeekendLabel": "Akşam / hafta sonu seansları mevcut",
-      "freeConsultationLabel": "Ücretsiz tanıtım görüşmesi sun"
-    },
     "step7": {
       "betweenSessionLabel": "Theralink'i seanslar arasında nasıl kullanıyorsunuz? (zorunlu)",
       "betweenSessionHint": "Danışanlarınız bunu kontrol panellerinde görür, böylece ne bekleyeceklerini bilirler.",
@@ -2841,15 +2762,6 @@
       "firstSessionPlaceholder": "örn. Saatin çoğunu sizi buraya getiren şeyin bir resmini oluşturmaya ayıracağız ve nasıl çalıştığım hakkındaki soruları yanıtlayacağım.",
       "philosophyLabel": "Tedavi felsefesi (isteğe bağlı, bunu sonra ekleyebilirsiniz)",
       "philosophyPlaceholder": "örn. Terapinin işbirlikçi, meraklı ve hem zihinde hem de bedende temellendiğinde en iyi şekilde işlediğine inanıyorum."
-    },
-    "step8": {
-      "lgbtqLabel": "LGBTQ+ dostu uygulama",
-      "lgbtqHint": "Herkese açık profilinizde bir rozet olarak gösterilir.",
-      "faithLabel": "İnanç temelli / maneviyatla bütünleşik",
-      "faithHint": "İnanca dayalı terapi arayan danışanlar için.",
-      "culturalExpertiseLabel": "Kültürel uzmanlık",
-      "culturalExpertiseHint": "Özel eğitim aldığınız veya yaşanmış deneyiminiz olan topluluklar.",
-      "culturalExpertisePlaceholder": "örn. Güney Asya diasporası, birinci nesil göçmenler, karma kültürel aileler."
     },
     "step9": {
       "intro": "Terapist Bul'da tam olarak böyle görüneceksiniz. Düzenlemek için herhangi bir bölüme dokunun.",
@@ -2883,14 +2795,6 @@
       "submitForReview": "İncelemeye gönder"
     },
     "progressSaved": "İlerlemeniz kaydedildi",
-    "stages": {
-      "about": "Hakkınızda",
-      "credentials": "Yeterlilikler",
-      "practice": "Uygulamanız",
-      "clients": "Nasıl çalışıyorsunuz",
-      "review": "Gözden geçir"
-    },
-    "stagesAria": "Başvuru aşamaları",
     "lifeExperience": {
       "detailLabel": "\"{{label}}\" hakkında biraz daha (isteğe bağlı)",
       "detailPlaceholder": "Neler oluyor ve genellikle ne zaman ortaya çıkıyor"

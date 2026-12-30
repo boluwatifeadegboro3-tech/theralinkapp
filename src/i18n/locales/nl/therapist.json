@@ -1129,47 +1129,15 @@
       "description": "Voltooi uw Theralink-therapeutprofiel."
     },
     "milestones": [
-      {
-        "label": "Professioneel profiel",
-        "why": "Zo zien uw toekomstige cliënten de echte zorgverlener achter het profiel. Geen formulierregel."
-      },
-      {
-        "label": "Verificatie van kwalificaties",
-        "why": "Elke therapeut op Theralink wordt geverifieerd. Deze stap beschermt cliënten en beschermt uw reputatie."
-      },
-      {
-        "label": "Praktijkprofiel",
-        "why": "Zo ontdekken nieuwe cliënten u in Vind een therapeut. Warm, specifiek en eerlijk werkt het best."
-      },
-      {
-        "label": "Opleiding & training",
-        "why": "Een rijker beeld van uw training helpt cliënten de juiste match te vinden."
-      },
-      {
-        "label": "Media en web",
-        "why": "Een korte introductievideo en een link naar uw praktijkwebsite zorgen voor 3× betere profielconversie."
-      },
-      {
-        "label": "Praktijkgegevens",
-        "why": "Sessieduur, annuleringsbeleid, verzekering — de dagelijkse details waar cliënten naar zoeken."
-      },
-      {
-        "label": "Ervaring van cliënten",
-        "why": "Wat cliënten kunnen verwachten in hun eerste sessie met u, en hoe u Theralink tussen sessies door gebruikt."
-      },
-      {
-        "label": "Inclusiviteit & specialisatie",
-        "why": "Culturele competentie en affirmatieve praktijk helpen cliënten zich veilig te voelen om contact op te nemen."
-      },
-      {
-        "label": "Controleren & indienen",
-        "why": "Laatste blik. U sluit u aan bij een klein, kwaliteitsgericht netwerk van zorgverleners."
-      }
+      "Professioneel profiel",
+      "Verificatie van kwalificaties",
+      "Hoe cliënten je zien",
+      "Wie je helpt",
+      "Opleiding & training",
+      "Ervaring van cliënten",
+      "Controleren & indienen"
     ],
-    "milestoneProgress": "Mijlpaal {{step}} van {{total}} ·",
     "optional": "Optioneel",
-    "milestoneLabel": "Mijlpaal {{step}}",
-    "whyWeAsk": "Waarom we dit vragen ·",
     "uploadFailedTitle": "Uploaden mislukt",
     "couldNotSubmitTitle": "We konden uw profiel niet indienen",
     "couldNotSubmitDesc": "Probeer het opnieuw, of neem contact op met support als het probleem aanhoudt.",
@@ -1257,36 +1225,21 @@
       "govIdUploading": "Uploaden…"
     },
     "step3": {
-      "photoLabel": "Profielfoto *",
-      "displayNameLabel": "Openbare weergavenaam *",
       "pronounsLabel": "Voornaamwoorden",
-      "pronounsHint": "Optioneel.",
       "pronounsPlaceholder": "bijv. zij/haar, hen/hun",
-      "titleModalityLabel": "Professionele titel / modaliteit *",
       "titleModalityPlaceholder": "bijv. Integratief psychotherapeut",
-      "bioLabel": "Korte bio *",
-      "bioHint": "{{count}}/280 · Een warme introductie van 1–2 zinnen.",
       "bioPlaceholder": "Een warme introductie van 1–2 zinnen, zodat cliënten weten hoe het is om met u te werken.",
-      "locationLabel": "Locatie *",
       "locationPlaceholder": "bijv. Amsterdam, Nederland",
-      "sessionFormatLabel": "Sessieformat *",
-      "languagesLabel": "Talen waarin ik werk *",
       "addLanguagePlaceholder": "Nog een taal toevoegen",
-      "focusAreasLabel": "Specialisaties & focusgebieden *",
-      "focusAreasHint": "{{count}} geselecteerd · minstens 1 verplicht. Voeg uw eigen toe als deze niet in de lijst staat.",
       "focusAreaPlaceholder": "Voeg uw eigen focusgebied toe…",
-      "feeLabel": "Sessietarief",
-      "optionalHint": "Optioneel.",
       "feePlaceholder": "bijv. 60",
       "slidingScaleLabel": "Variabel tarief beschikbaar",
-      "availabilityLabel": "Gebruikelijke beschikbaarheid *",
       "acceptingClientsLabel": "Momenteel nieuwe cliënten accepteren",
       "lead": "Door te verbinden kan je therapeut zien hoe de tijd tussen de sessies gaat en je dingen sturen om te oefenen. Jij kiest wat je therapeut ziet.",
       "chooseHow": "Hoe wil je verbinden?",
       "inviteAfterSetup": "Er wordt nog niets verzonden. Als je instellen klaar is, laten we je precies zien wat je therapeut kan zien, en de uitnodiging gaat alleen de deur uit als jij akkoord gaat.",
       "skipNote": "Nog niet klaar? Laat dit leeg en ga verder. Je kunt later verbinden via Mijn therapeut.",
       "howIWorkLabel": "Hoe therapie bij jou voelt",
-      "howIWorkHintRequired": "Hoe sessies bij jou voelen en waar jullie samen aan werken.",
       "howIWorkPlaceholder": "Bijvoorbeeld: we ontwarren samen terugkerende gedachten en oefenen één klein hulpmiddel dat je tussen de sessies kunt gebruiken."
     },
     "step4": {
@@ -1299,38 +1252,6 @@
       "membershipsLabel": "Professionele lidmaatschappen",
       "membershipsPlaceholder": "bijv. BACP-geregistreerd lid, EMDR Vereniging Nederland"
     },
-    "step5": {
-      "introVideoLabel": "URL introductievideo",
-      "introVideoHint": "Een video van 60–90 seconden helpt cliënten uw aanwezigheid te voelen voordat ze boeken.",
-      "introVideoPlaceholder": "https://youtube.com/… of https://vimeo.com/…",
-      "bannerLabel": "URL bannerafbeelding profiel",
-      "bannerHint": "Liggende afbeelding voor bovenaan uw openbare profiel.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Praktijkwebsite",
-      "websitePlaceholder": "https://uwpraktijk.nl",
-      "socialLinksLabel": "Social media-links",
-      "linkedinPlaceholder": "LinkedIn-URL",
-      "instagramPlaceholder": "Instagram-URL",
-      "twitterPlaceholder": "X / Twitter-URL"
-    },
-    "step6": {
-      "officeAddressLabel": "Praktijkadres",
-      "officeAddressHint": "Alleen getoond als u sessies in persoon aanbiedt.",
-      "officeAddressPlaceholder": "bijv. Hoofdstraat 12, 1234 AB Amsterdam",
-      "insuranceLabel": "Geaccepteerde verzekeringen",
-      "insuranceHint": "Kommagescheiden. Leeg laten indien alleen particuliere betaling.",
-      "insurancePlaceholder": "bijv. Zilveren Kruis, VGZ, CZ",
-      "sessionLengthLabel": "Gebruikelijke sessieduur (minuten)",
-      "sessionLengthPlaceholder": "bijv. 50",
-      "cancellationPolicyLabel": "Annuleringsbeleid",
-      "cancellationPolicyPlaceholder": "bijv. 24 uur van tevoren afmelden vereist, volledig tarief bij te late annulering.",
-      "accessibilityLabel": "Toegankelijkheidsinformatie",
-      "accessibilityPlaceholder": "bijv. Drempelvrije toegang, ringleiding aanwezig.",
-      "responseTimeLabel": "Gemiddelde reactietijd",
-      "responseTimePlaceholder": "bijv. binnen 24 uur",
-      "eveningWeekendLabel": "Avond-/weekendsessies beschikbaar",
-      "freeConsultationLabel": "Gratis kennismakingsgesprek aanbieden"
-    },
     "step7": {
       "betweenSessionLabel": "Hoe gebruikt u Theralink tussen sessies door? (verplicht)",
       "betweenSessionHint": "Uw cliënten zien dit op hun dashboard, zodat ze weten wat ze kunnen verwachten.",
@@ -1342,15 +1263,6 @@
       "firstSessionPlaceholder": "bijv. We besteden het grootste deel van het uur aan een beeld van wat u hierheen heeft gebracht, en ik beantwoord graag vragen over hoe ik werk.",
       "philosophyLabel": "Behandelfilosofie (optioneel, u kunt dit later toevoegen)",
       "philosophyPlaceholder": "bijv. Ik geloof dat therapie het best werkt wanneer die samenwerkend, nieuwsgierig en zowel op het lichaam als de geest gericht is."
-    },
-    "step8": {
-      "lgbtqLabel": "LHBTIQ+-affirmatieve praktijk",
-      "lgbtqHint": "Weergegeven als badge op uw openbare profiel.",
-      "faithLabel": "Geloofsgebaseerd / spiritueel geïntegreerd",
-      "faithHint": "Voor cliënten die geloofsgeïnformeerde therapie zoeken.",
-      "culturalExpertiseLabel": "Culturele expertise",
-      "culturalExpertiseHint": "Gemeenschappen waarmee u specifieke training of ervaring heeft.",
-      "culturalExpertisePlaceholder": "bijv. Zuid-Aziatische diaspora, eerstegeneratie-immigranten, gemengde gezinnen."
     },
     "step9": {
       "intro": "Zo verschijnt u precies in Vind een therapeut. Tik op een onderdeel om te bewerken.",
@@ -1384,14 +1296,6 @@
       "submitForReview": "Indienen ter beoordeling"
     },
     "progressSaved": "Je voortgang is opgeslagen",
-    "stages": {
-      "about": "Over jou",
-      "credentials": "Kwalificaties",
-      "practice": "Je praktijk",
-      "clients": "Hoe je werkt",
-      "review": "Controleren"
-    },
-    "stagesAria": "Aanmeldfasen",
     "lifeExperience": {
       "detailLabel": "Iets meer over “{{label}}” (optioneel)",
       "detailPlaceholder": "Wat er speelt en wanneer het meestal opkomt"

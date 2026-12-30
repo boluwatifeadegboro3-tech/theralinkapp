@@ -2645,47 +2645,15 @@
       "description": "השלימו את פרופיל המטפל/ת שלכם ב-Theralink."
     },
     "milestones": [
-      {
-        "label": "פרופיל מקצועי",
-        "why": "כדי שהלקוחות העתידיים שלכם יראו את איש המקצוע האמיתי שמאחורי הפרופיל. לא רשומה בטופס."
-      },
-      {
-        "label": "אימות הסמכות",
-        "why": "כל מטפל/ת ב-Theralink מאומתים. השלב הזה מגן על לקוחות ומגן על המוניטין שלכם."
-      },
-      {
-        "label": "פרופיל הפרקטיקה",
-        "why": "כך לקוחות חדשים מוצאים אתכם ב'מצאו מטפל/ת'. חום, ספציפיות וכנות עובדים הכי טוב."
-      },
-      {
-        "label": "השכלה והכשרה",
-        "why": "תמונה עשירה יותר של ההכשרה שלכם עוזרת ללקוחות למצוא את ההתאמה הנכונה."
-      },
-      {
-        "label": "מדיה ואתר",
-        "why": "סרטון היכרות קצר וקישור לאתר הקליניקה הופכים פרופילים לאפקטיביים פי 3."
-      },
-      {
-        "label": "פרטי הפרקטיקה",
-        "why": "אורך פגישה, מדיניות ביטולים, ביטוח. הפרטים היומיומיים שלקוחות מחפשים."
-      },
-      {
-        "label": "חוויית הלקוח",
-        "why": "למה לקוחות יכולים לצפות בפגישה הראשונה איתכם, ואיך אתם משתמשים ב-Theralink בין הפגישות."
-      },
-      {
-        "label": "הכלה והתמחות",
-        "why": "רגישות תרבותית ופרקטיקה תומכת עוזרות ללקוחות להרגיש בטוחים לפנות."
-      },
-      {
-        "label": "סקירה והגשה",
-        "why": "מבט אחרון. אתם מצטרפים לרשת קטנה ואיכותית של אנשי מקצוע קליניים."
-      }
+      "פרופיל מקצועי",
+      "אימות הסמכות",
+      "איך מטופלים רואים אתכם",
+      "למי אתם עוזרים",
+      "השכלה והכשרה",
+      "חוויית הלקוח",
+      "סקירה והגשה"
     ],
-    "milestoneProgress": "אבן דרך {{step}} מתוך {{total}} ·",
     "optional": "אופציונלי",
-    "milestoneLabel": "אבן דרך {{step}}",
-    "whyWeAsk": "למה אנחנו שואלים ·",
     "uploadFailedTitle": "ההעלאה נכשלה",
     "couldNotSubmitTitle": "לא הצלחנו להגיש את הפרופיל שלכם",
     "couldNotSubmitDesc": "נסו שוב, או פנו לתמיכה אם הבעיה נמשכת.",
@@ -2773,36 +2741,21 @@
       "agreementLinkText": "הסכם המטפלים"
     },
     "step3": {
-      "photoLabel": "תמונת פרופיל *",
-      "displayNameLabel": "שם תצוגה ציבורי *",
       "pronounsLabel": "לשון פנייה",
-      "pronounsHint": "אופציונלי.",
       "pronounsPlaceholder": "לדוגמה: היא, הוא, הם",
-      "titleModalityLabel": "תואר מקצועי / גישה טיפולית *",
       "titleModalityPlaceholder": "לדוגמה: פסיכותרפיסט/ית אינטגרטיבי/ת",
-      "bioLabel": "ביוגרפיה קצרה *",
-      "bioHint": "{{count}}/280 · היכרות חמה של 1–2 משפטים.",
       "bioPlaceholder": "היכרות חמה של 1–2 משפטים כדי שלקוחות יידעו איך זה לעבוד איתכם.",
-      "locationLabel": "מיקום *",
       "locationPlaceholder": "לדוגמה: לונדון, בריטניה",
-      "sessionFormatLabel": "פורמט הפגישות *",
-      "languagesLabel": "שפות שבהן אני עובד/ת *",
       "addLanguagePlaceholder": "הוסיפו שפה נוספת",
-      "focusAreasLabel": "התמחויות ותחומי מיקוד *",
-      "focusAreasHint": "נבחרו {{count}} · נדרש לפחות 1. הוסיפו משלכם אם אינו מופיע.",
       "focusAreaPlaceholder": "הוסיפו תחום מיקוד משלכם…",
-      "feeLabel": "תעריף לפגישה",
-      "optionalHint": "אופציונלי.",
       "feePlaceholder": "לדוגמה: 60",
       "slidingScaleLabel": "תעריף מדורג זמין",
-      "availabilityLabel": "זמינות אופיינית *",
       "acceptingClientsLabel": "מקבל/ת כעת לקוחות חדשים",
       "lead": "החיבור מאפשר למטפל/ת לראות איך עובר הזמן שבין הפגישות ולשלוח לכם דברים לתרגל. אתם בוחרים מה הם רואים.",
       "chooseHow": "איך תרצו להתחבר?",
       "inviteAfterSetup": "עדיין לא נשלח כלום. כשההגדרה תסתיים נראה לכם בדיוק מה המטפל/ת יוכלו לראות, וההזמנה תישלח רק כשתאשרו.",
       "skipNote": "לא מוכנים? השאירו ריק והמשיכו. אפשר להתחבר מאוחר יותר מתוך המטפל/ת שלי.",
       "howIWorkLabel": "איך מרגיש טיפול אצלכם",
-      "howIWorkHintRequired": "איך מרגישות הפגישות איתכם ועל מה אתם עובדים יחד.",
       "howIWorkPlaceholder": "לדוגמה: נפרום יחד מחשבות שחוזרות ונתרגל כלי קטן אחד שאפשר להשתמש בו בין הפגישות."
     },
     "step4": {
@@ -2815,38 +2768,6 @@
       "membershipsLabel": "חברויות מקצועיות",
       "membershipsPlaceholder": "לדוגמה: חבר/ה רשום/ה ב-BACP, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "כתובת URL של סרטון היכרות",
-      "introVideoHint": "סרטון של 60–90 שניות עוזר ללקוחות להרגיש את הנוכחות שלכם לפני קביעת פגישה.",
-      "introVideoPlaceholder": "https://youtube.com/… או https://vimeo.com/…",
-      "bannerLabel": "כתובת URL של תמונת באנר לפרופיל",
-      "bannerHint": "תמונה לרוחב לראש הפרופיל הציבורי שלכם.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "אתר הקליניקה",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "קישורים לרשתות חברתיות",
-      "linkedinPlaceholder": "כתובת URL של LinkedIn",
-      "instagramPlaceholder": "כתובת URL של Instagram",
-      "twitterPlaceholder": "כתובת URL של X / Twitter"
-    },
-    "step6": {
-      "officeAddressLabel": "כתובת המשרד",
-      "officeAddressHint": "מוצגת רק אם אתם מציעים פגישות פנים אל פנים.",
-      "officeAddressPlaceholder": "לדוגמה: 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "ביטוחים מקובלים",
-      "insuranceHint": "מופרדים בפסיקים. השאירו ריק אם מדובר בתשלום פרטי בלבד.",
-      "insurancePlaceholder": "לדוגמה: AXA, Bupa, Vitality",
-      "sessionLengthLabel": "אורך פגישה אופייני (בדקות)",
-      "sessionLengthPlaceholder": "לדוגמה: 50",
-      "cancellationPolicyLabel": "מדיניות ביטולים",
-      "cancellationPolicyPlaceholder": "לדוגמה: נדרשת הודעה של 24 שעות מראש, ביטול מאוחר יחויב בתעריף מלא.",
-      "accessibilityLabel": "מידע על נגישות",
-      "accessibilityPlaceholder": "לדוגמה: גישה ללא מדרגות, לולאת השראה זמינה.",
-      "responseTimeLabel": "זמן תגובה ממוצע",
-      "responseTimePlaceholder": "לדוגמה: תוך 24 שעות",
-      "eveningWeekendLabel": "פגישות בערבים / בסופי שבוע זמינות",
-      "freeConsultationLabel": "הצעת ייעוץ היכרות חינם"
-    },
     "step7": {
       "betweenSessionLabel": "איך אתם משתמשים ב-Theralink בין הפגישות? (חובה)",
       "betweenSessionHint": "הלקוחות שלכם רואים את זה בלוח הבקרה שלהם, כדי שיידעו למה לצפות.",
@@ -2858,15 +2779,6 @@
       "firstSessionPlaceholder": "לדוגמה: נקדיש את רוב השעה כדי לקבל תמונה של מה שהביא אתכם לכאן, ואענה על כל שאלה לגבי האופן שבו אני עובד/ת.",
       "philosophyLabel": "תפיסה טיפולית (לא חובה, אפשר להוסיף בהמשך)",
       "philosophyPlaceholder": "לדוגמה: אני מאמין/ה שטיפול עובד הכי טוב כשהוא שיתופי, סקרן ומעוגן בגוף כמו גם בנפש."
-    },
-    "step8": {
-      "lgbtqLabel": "פרקטיקה תומכת LGBTQ+",
-      "lgbtqHint": "מוצג כתג בפרופיל הציבורי שלכם.",
-      "faithLabel": "מבוסס אמונה / משלב רוחניות",
-      "faithHint": "עבור לקוחות שמחפשים טיפול המשלב אמונה.",
-      "culturalExpertiseLabel": "מומחיות תרבותית",
-      "culturalExpertiseHint": "קהילות שיש לכם הכשרה ספציפית או ניסיון חיים איתן.",
-      "culturalExpertisePlaceholder": "לדוגמה: תפוצות דרום אסיה, מהגרים מדור ראשון, משפחות ממוצא מעורב."
     },
     "step9": {
       "intro": "כך בדיוק תופיעו ב'מצאו מטפל/ת'. הקישו על כל חלק כדי לערוך.",
@@ -2900,14 +2812,6 @@
       "submitForReview": "הגשה לבדיקה"
     },
     "progressSaved": "ההתקדמות שלכם נשמרה",
-    "stages": {
-      "about": "עליכם",
-      "credentials": "הסמכות",
-      "practice": "הפרקטיקה שלכם",
-      "clients": "איך אתם עובדים",
-      "review": "סקירה"
-    },
-    "stagesAria": "שלבי הבקשה",
     "lifeExperience": {
       "detailLabel": "עוד קצת על \"{{label}}\" (לא חובה)",
       "detailPlaceholder": "מה קורה, ומתי זה בדרך כלל מופיע"

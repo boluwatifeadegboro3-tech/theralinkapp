@@ -2614,47 +2614,15 @@
       "description": "Kammala bayanin kai naku na mai ba da shawarwarin kwantar da hankali na Theralink."
     },
     "milestones": [
-      {
-        "label": "Bayanin kai na ƙwararru",
-        "why": "Don abokan cinikinku na gaba su ga ainihin mai aikin bayan bayanin kai. Ba shigarwar fom kawai ba."
-      },
-      {
-        "label": "Tabbatar takardun shaida",
-        "why": "Kowane mai ba da shawarwarin kwantar da hankali a Theralink an tabbatar dashi. Wannan mataki na kiyaye abokan ciniki da kiyaye sunanku."
-      },
-      {
-        "label": "Bayanin aiki",
-        "why": "Haka sababbin abokan ciniki za su samu ku a Nemo Mai Ba da Shawarwarin Kwantar da Hankali. Mai dumi, na musamman, kuma na gaskiya yafi aiki."
-      },
-      {
-        "label": "Ilimi & horo",
-        "why": "Hoto mai zurfi na horon naku na taimaka wa abokan ciniki samun dacewar daidai."
-      },
-      {
-        "label": "Kafofin watsa labarai & yanar gizo",
-        "why": "Gajeren bidiyon gabatarwa da hanya zuwa shafin aikinku na mayar da bayanan kai su kai sau 3 fiye."
-      },
-      {
-        "label": "Bayanan aiki",
-        "why": "Tsawon zaman, manufar sokewa, inshora. Bayanan yau da kullum da abokan ciniki suke nema."
-      },
-      {
-        "label": "Gogewar abokin ciniki",
-        "why": "Abin da abokan ciniki za su yi tsammani a zamansu na farko dakai, da yadda kake amfani da Theralink tsakanin zamuna."
-      },
-      {
-        "label": "Haɗa kai & ƙwarewa",
-        "why": "Ƙwarewar al'adu da aiki mai tabbatarwa na taimaka wa abokan ciniki jin aminci wajen tuntuɓa."
-      },
-      {
-        "label": "Bita & miƙa",
-        "why": "Kallo na ƙarshe. Kana shiga ƙaramin ƙungiyar likitoci masu inganci."
-      }
+      "Bayanin kai na ƙwararru",
+      "Tabbatar takardun shaida",
+      "Yadda abokan hulɗa suke ganinka",
+      "Wa kake taimakawa",
+      "Ilimi & horo",
+      "Gogewar abokin ciniki",
+      "Bita & miƙa"
     ],
-    "milestoneProgress": "Mataki {{step}} na {{total}} ·",
     "optional": "Na Zaɓi",
-    "milestoneLabel": "Mataki {{step}}",
-    "whyWeAsk": "Me ya sa muke tambaya ·",
     "uploadFailedTitle": "Ɗorawa ta kasa",
     "couldNotSubmitTitle": "Ba mu iya miƙa bayanin kanku ba",
     "couldNotSubmitDesc": "Don Allah a sake gwadawa, ko tuntuɓi tallafi idan matsalar ta ci gaba.",
@@ -2742,36 +2710,21 @@
       "agreementLinkText": "Yarjejeniyar Mai Ba da Shawarwarin Kwantar da Hankali"
     },
     "step3": {
-      "photoLabel": "Hoton bayanin kai *",
-      "displayNameLabel": "Sunan da ake nuna a jama'a *",
       "pronounsLabel": "Kalmomin Jinsi",
-      "pronounsHint": "Na zaɓi.",
       "pronounsPlaceholder": "misali ita/nata, su/nasu",
-      "titleModalityLabel": "Taken ƙwararru / hanya *",
       "titleModalityPlaceholder": "misali Mai Jiyya ta Hankali Mai Haɗuwa",
-      "bioLabel": "Gajeren bayani *",
-      "bioHint": "{{count}}/280 · Gabatarwa mai dumi na jimla 1–2.",
       "bioPlaceholder": "Gabatarwa mai dumi na jimla 1–2 don abokan ciniki su san yadda yake aiki dakai.",
-      "locationLabel": "Wuri *",
       "locationPlaceholder": "misali London, UK",
-      "sessionFormatLabel": "Tsarin zaman *",
-      "languagesLabel": "Harsunan da nake aiki dasu *",
       "addLanguagePlaceholder": "Ƙara wani harshe",
-      "focusAreasLabel": "Ƙwarewa & wuraren mayar hankali *",
-      "focusAreasHint": "{{count}} an zaɓa · aƙalla ɗaya ana buƙata. Ƙara naka idan bai jera ba.",
       "focusAreaPlaceholder": "Ƙara wurin mayar hankalin kaka…",
-      "feeLabel": "Kuɗin zaman",
-      "optionalHint": "Na zaɓi.",
       "feePlaceholder": "misali 60",
       "slidingScaleLabel": "Sikeli mai canzawa akwai",
-      "availabilityLabel": "Samuwa na yau da kullum *",
       "acceptingClientsLabel": "A yanzu ina karɓar sababbin abokan ciniki",
       "lead": "Haɗuwa tana barin mai ba ka shawarwarin kwantar da hankali ya ga yadda lokacin tsakanin zamani ke tafiya kuma ya aika maka abubuwan da za ka yi atisaye. Kai ne ke zaɓar abin da zai gani.",
       "chooseHow": "Yaya kake so ku haɗu?",
       "inviteAfterSetup": "Ba a aika komai ba tukuna. Idan ka gama shirya asusunka, za mu nuna maka ainihin abin da mai ba ka shawarwarin kwantar da hankali zai iya gani, kuma gayyatar za ta tafi ne kawai idan ka yarda.",
       "skipNote": "Ba ka shirya ba? Bar wannan babu komai ka ci gaba. Za ka iya haɗuwa daga baya a Mai ba ni shawarwarin kwantar da hankali.",
       "howIWorkLabel": "Yadda zaman kwantar da hankali da kai yake",
-      "howIWorkHintRequired": "Yadda zama da kai yake da abin da kuke aiki a kai tare.",
       "howIWorkPlaceholder": "Misali: za mu warware tunanin da ke maimaituwa tare, mu kuma gwada wata ƙaramar dabara da za ka iya amfani da ita tsakanin zama."
     },
     "step4": {
@@ -2784,38 +2737,6 @@
       "membershipsLabel": "Membobin ƙungiya",
       "membershipsPlaceholder": "misali BACP registered member, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "URL na bidiyon gabatarwa",
-      "introVideoHint": "Bidiyo na daƙiƙoƙi 60–90 na taimaka wa abokan ciniki jin kasancewarku kafin yin rajista.",
-      "introVideoPlaceholder": "https://youtube.com/… ko https://vimeo.com/…",
-      "bannerLabel": "URL na hoton tutar bayanin kai",
-      "bannerHint": "Hoto mai faɗi don sama da bayanin kai naku na jama'a.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Shafin yanar gizo na aiki",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "Hanyoyin sada zumunta",
-      "linkedinPlaceholder": "URL na LinkedIn",
-      "instagramPlaceholder": "URL na Instagram",
-      "twitterPlaceholder": "URL na X / Twitter"
-    },
-    "step6": {
-      "officeAddressLabel": "Adireshin ofis",
-      "officeAddressHint": "Ana nuna shi ne kawai idan kuna bayar da zamuna da kansu.",
-      "officeAddressPlaceholder": "misali 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Inshora da ake karɓa",
-      "insuranceHint": "An rarraba da waƙafi. Bari fanko idan biyan kansa kawai.",
-      "insurancePlaceholder": "misali AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Tsawon zaman na yau da kullum (minti)",
-      "sessionLengthPlaceholder": "misali 50",
-      "cancellationPolicyLabel": "Manufar sokewa",
-      "cancellationPolicyPlaceholder": "misali Ana buƙatar sanarwar awa 24, cikakken kuɗin ana cajin su don sokewa a makare.",
-      "accessibilityLabel": "Bayanin dacewa",
-      "accessibilityPlaceholder": "misali Shiga ba tare da matakai ba, hanyar sauraro akwai.",
-      "responseTimeLabel": "Matsakaicin lokacin amsa",
-      "responseTimePlaceholder": "misali cikin awa 24",
-      "eveningWeekendLabel": "Zamuna na yamma / ƙarshen mako akwai",
-      "freeConsultationLabel": "Bayar da shawara ta gabatarwa kyauta"
-    },
     "step7": {
       "betweenSessionLabel": "Yaya kake amfani da Theralink tsakanin zamuna? (ana buƙata)",
       "betweenSessionHint": "Abokan cinikinku na ganin wannan a dashboard nasu, don su san abin da za su yi tsammani.",
@@ -2827,15 +2748,6 @@
       "firstSessionPlaceholder": "misali Za mu ɗauki mafi yawan sa'ar don samun hoton abin da ya kawo ka nan, kuma zan amsa duk tambayoyi game da yadda nake aiki.",
       "philosophyLabel": "Falsafar jiyya (na zaɓi, za ka iya ƙara wannan daga baya)",
       "philosophyPlaceholder": "misali Ina imani jiyya na aiki da kyau lokacin da yake haɗin kai, mai sha'awa, kuma tushe a jiki kamar yadda yake a hankali."
-    },
-    "step8": {
-      "lgbtqLabel": "Aikin tabbatar LGBTQ+",
-      "lgbtqHint": "Ana nuna shi a matsayin baji a bayanin kai naku na jama'a.",
-      "faithLabel": "Bisa bangaskiya / an haɗa da ruhi",
-      "faithHint": "Don abokan ciniki da suke neman jiyya da bangaskiya ta sanar.",
-      "culturalExpertiseLabel": "Ƙwarewar Al'adu",
-      "culturalExpertiseHint": "Al'ummomin da kake dasu horo na musamman ko gogewar rayuwa dasu.",
-      "culturalExpertisePlaceholder": "misali Al'ummar Kudancin Asiya, baƙi na farko, iyalai masu gauraye tarihi."
     },
     "step9": {
       "intro": "Haka daidai za ka bayyana a Nemo Mai Ba da Shawarwarin Kwantar da Hankali. Taɓa duk wani sashe don gyara.",
@@ -2867,13 +2779,6 @@
       "continue": "Ci gaba",
       "submitting": "Ana miƙawa…",
       "submitForReview": "Miƙa don bita"
-    },
-    "stages": {
-      "review": "Dubawa",
-      "practice": "Aikinka",
-      "about": "Game da kai",
-      "credentials": "Takardun shaida",
-      "clients": "Yadda kake aiki"
     },
     "progressSaved": "An ajiye ci gabanka",
     "lifeExperience": {

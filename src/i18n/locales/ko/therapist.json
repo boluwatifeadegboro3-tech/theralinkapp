@@ -2629,47 +2629,15 @@
       "description": "Theralink 치료사 프로필을 완성하세요."
     },
     "milestones": [
-      {
-        "label": "전문가 프로필",
-        "why": "미래의 내담자가 단순한 양식이 아닌, 프로필 뒤에 있는 실제 전문가를 볼 수 있도록 하기 위함입니다."
-      },
-      {
-        "label": "자격 인증",
-        "why": "Theralink의 모든 치료사는 인증을 거칩니다. 이 단계는 내담자를 보호하는 동시에 회원님의 평판도 지켜줍니다."
-      },
-      {
-        "label": "진료 프로필",
-        "why": "새로운 내담자가 '치료사 찾기'에서 회원님을 발견하는 방식입니다. 따뜻하고 구체적이며 진솔한 소개가 가장 효과적입니다."
-      },
-      {
-        "label": "학력 및 교육",
-        "why": "교육 배경을 자세히 보여주면 내담자가 자신에게 맞는 치료사를 찾는 데 도움이 됩니다."
-      },
-      {
-        "label": "미디어 및 웹",
-        "why": "짧은 소개 영상과 진료 사이트 링크가 있으면 프로필 전환율이 3배 더 높아집니다."
-      },
-      {
-        "label": "진료 세부 정보",
-        "why": "세션 길이, 취소 정책, 보험 등 내담자가 일상적으로 확인하는 세부 정보입니다."
-      },
-      {
-        "label": "내담자 경험",
-        "why": "첫 세션에서 내담자가 무엇을 기대할 수 있는지, 세션 사이에 Theralink를 어떻게 활용하는지를 알려줍니다."
-      },
-      {
-        "label": "포용성 및 전문 분야",
-        "why": "문화적 역량과 친화적인 상담 방식은 내담자가 안심하고 연락할 수 있도록 도와줍니다."
-      },
-      {
-        "label": "검토 및 제출",
-        "why": "마지막 점검입니다. 회원님은 규모는 작지만 품질을 중시하는 임상 전문가 네트워크에 합류하게 됩니다."
-      }
+      "전문가 프로필",
+      "자격 인증",
+      "내담자에게 보이는 모습",
+      "누구를 돕는지",
+      "학력 및 교육",
+      "내담자 경험",
+      "검토 및 제출"
     ],
-    "milestoneProgress": "마일스톤 {{step}}/{{total}} ·",
     "optional": "선택 사항",
-    "milestoneLabel": "마일스톤 {{step}}",
-    "whyWeAsk": "이 질문을 드리는 이유 ·",
     "uploadFailedTitle": "업로드 실패",
     "couldNotSubmitTitle": "프로필을 제출할 수 없었습니다",
     "couldNotSubmitDesc": "다시 시도해 주세요. 문제가 계속되면 고객지원팀에 문의해 주세요.",
@@ -2757,36 +2725,21 @@
       "govIdUploading": "업로드 중…"
     },
     "step3": {
-      "photoLabel": "프로필 사진 *",
-      "displayNameLabel": "공개 표시 이름 *",
       "pronounsLabel": "대명사",
-      "pronounsHint": "선택 사항입니다.",
       "pronounsPlaceholder": "예: she/her, they/them",
-      "titleModalityLabel": "직함 / 치료 기법 *",
       "titleModalityPlaceholder": "예: 통합적 심리치료사",
-      "bioLabel": "짧은 소개 *",
-      "bioHint": "{{count}}/280 · 따뜻한 1~2문장의 소개.",
       "bioPlaceholder": "내담자가 회원님과 함께하는 것이 어떤 느낌인지 알 수 있도록 따뜻한 1~2문장으로 소개해주세요.",
-      "locationLabel": "위치 *",
       "locationPlaceholder": "예: London, UK",
-      "sessionFormatLabel": "세션 형식 *",
-      "languagesLabel": "상담 가능 언어 *",
       "addLanguagePlaceholder": "다른 언어 추가",
-      "focusAreasLabel": "전문 분야 및 중점 영역 *",
-      "focusAreasHint": "{{count}}개 선택됨 · 최소 1개 필요. 목록에 없으면 직접 추가하세요.",
       "focusAreaPlaceholder": "직접 중점 영역 추가…",
-      "feeLabel": "세션 요금",
-      "optionalHint": "선택 사항입니다.",
       "feePlaceholder": "예: 60",
       "slidingScaleLabel": "슬라이딩 스케일 이용 가능",
-      "availabilityLabel": "일반적인 가능 시간 *",
       "acceptingClientsLabel": "현재 신규 내담자 받는 중",
       "lead": "연결하면 치료사가 세션 사이의 시간이 어떻게 지나가는지 보고 연습할 것을 보낼 수 있어요. 무엇을 보여 줄지는 당신이 선택해요.",
       "chooseHow": "어떻게 연결할까요?",
       "inviteAfterSetup": "아직 아무것도 전송되지 않아요. 설정을 마치면 치료사가 볼 수 있는 내용을 정확히 보여 드리고, 동의할 때만 초대가 전송돼요.",
       "skipNote": "아직 준비되지 않았나요? 비워 두고 계속하세요. 나중에 '내 치료사'에서 연결할 수 있어요.",
       "howIWorkLabel": "선생님과의 치료는 어떤 느낌인가요",
-      "howIWorkHintRequired": "세션의 분위기와 함께 다루는 내용.",
       "howIWorkPlaceholder": "예: 반복되는 생각을 함께 풀어 보고, 세션 사이에 쓸 수 있는 작은 도구 하나를 연습합니다."
     },
     "step4": {
@@ -2799,38 +2752,6 @@
       "membershipsLabel": "전문 단체 회원 자격",
       "membershipsPlaceholder": "예: BACP 등록 회원, 영국 EMDR 협회"
     },
-    "step5": {
-      "introVideoLabel": "소개 영상 URL",
-      "introVideoHint": "60~90초 분량의 영상은 예약 전에 내담자가 회원님을 더 가깝게 느낄 수 있도록 도와줍니다.",
-      "introVideoPlaceholder": "https://youtube.com/… 또는 https://vimeo.com/…",
-      "bannerLabel": "프로필 배너 이미지 URL",
-      "bannerHint": "공개 프로필 상단에 표시할 가로형 이미지입니다.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "진료 웹사이트",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "소셜 링크",
-      "linkedinPlaceholder": "LinkedIn 링크",
-      "instagramPlaceholder": "Instagram 링크",
-      "twitterPlaceholder": "X / Twitter 링크"
-    },
-    "step6": {
-      "officeAddressLabel": "사무실 주소",
-      "officeAddressHint": "대면 세션을 제공하는 경우에만 표시됩니다.",
-      "officeAddressPlaceholder": "예: 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "적용 가능한 보험",
-      "insuranceHint": "쉼표로 구분하세요. 자비 부담만 받는 경우 비워두세요.",
-      "insurancePlaceholder": "예: AXA, Bupa, Vitality",
-      "sessionLengthLabel": "일반적인 세션 길이 (분)",
-      "sessionLengthPlaceholder": "예: 50",
-      "cancellationPolicyLabel": "취소 정책",
-      "cancellationPolicyPlaceholder": "예: 24시간 전 통지 필요, 늦은 취소 시 전액 청구.",
-      "accessibilityLabel": "접근성 정보",
-      "accessibilityPlaceholder": "예: 단차 없는 출입, 청각 루프 이용 가능.",
-      "responseTimeLabel": "평균 응답 시간",
-      "responseTimePlaceholder": "예: 24시간 이내",
-      "eveningWeekendLabel": "저녁 / 주말 세션 가능",
-      "freeConsultationLabel": "무료 초기 상담 제공"
-    },
     "step7": {
       "betweenSessionLabel": "세션 사이에 Theralink를 어떻게 활용하시나요? (필수)",
       "betweenSessionHint": "내담자가 대시보드에서 이 내용을 확인하여 무엇을 기대할 수 있는지 알 수 있습니다.",
@@ -2842,15 +2763,6 @@
       "firstSessionPlaceholder": "예: 대부분의 시간 동안 무엇 때문에 오셨는지 함께 파악하고, 제 상담 방식에 대한 궁금증에 답해드립니다.",
       "philosophyLabel": "치료 철학(선택 사항, 나중에 추가할 수 있어요)",
       "philosophyPlaceholder": "예: 저는 치료가 협력적이고 호기심에 열려 있으며, 마음뿐 아니라 몸에도 기반을 둘 때 가장 효과적이라고 믿습니다."
-    },
-    "step8": {
-      "lgbtqLabel": "LGBTQ+ 친화적 상담",
-      "lgbtqHint": "공개 프로필에 배지로 표시됩니다.",
-      "faithLabel": "신앙 기반 / 영성 통합 상담",
-      "faithHint": "신앙에 기반한 치료를 원하는 내담자를 위한 항목입니다.",
-      "culturalExpertiseLabel": "문화적 전문성",
-      "culturalExpertiseHint": "특별한 교육이나 실제 경험이 있는 공동체를 입력하세요.",
-      "culturalExpertisePlaceholder": "예: 남아시아 디아스포라, 1세대 이민자, 다문화 가정."
     },
     "step9": {
       "intro": "'치료사 찾기'에 실제로 표시될 모습입니다. 편집하려면 원하는 섹션을 탭하세요.",
@@ -2884,14 +2796,6 @@
       "submitForReview": "심사 제출"
     },
     "progressSaved": "진행 상황이 저장되었습니다",
-    "stages": {
-      "about": "내 정보",
-      "credentials": "자격",
-      "practice": "진료 정보",
-      "clients": "일하는 방식",
-      "review": "검토"
-    },
-    "stagesAria": "신청 단계",
     "lifeExperience": {
       "detailLabel": "“{{label}}”에 대해 조금 더 알려 주세요(선택)",
       "detailPlaceholder": "무슨 일이 일어나고 있고, 주로 언제 나타나는지"
