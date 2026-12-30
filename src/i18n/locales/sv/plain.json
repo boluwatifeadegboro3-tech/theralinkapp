@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "Osäker på var du ska börja?",
   "Answer two guided questions": "Svara på två vägledande frågor",
   "Numbers last checked: {{date}}": "Numren kontrollerades senast: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink är inte en räddningstjänst och övervakas inte hela tiden."
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink är inte en räddningstjänst och övervakas inte hela tiden.",
+  "Messages to support": "Meddelanden till supporten",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "Är det något som inte fungerar, eller har du en fråga om ditt konto? Skriv till oss så visas vårt svar här.",
+  "Write to us": "Skriv till oss",
+  "Nothing sent yet.": "Inget skickat än.",
+  "Next question": "Nästa fråga"
 }

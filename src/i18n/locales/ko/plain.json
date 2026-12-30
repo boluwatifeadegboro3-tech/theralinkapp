@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "어디서 시작할지 모르겠나요?",
   "Answer two guided questions": "안내 질문 두 가지에 답하기",
   "Numbers last checked: {{date}}": "번호 최종 확인: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink는 응급 서비스가 아니며 항상 모니터링되지는 않습니다."
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink는 응급 서비스가 아니며 항상 모니터링되지는 않습니다.",
+  "Messages to support": "지원팀에 보낸 메시지",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "작동하지 않는 것이 있거나 계정에 대해 궁금한 점이 있나요? 글을 남겨 주시면 답변이 여기에 표시됩니다.",
+  "Write to us": "문의 남기기",
+  "Nothing sent yet.": "아직 보낸 메시지가 없습니다.",
+  "Next question": "다음 질문"
 }

@@ -155,15 +155,13 @@
     "defaultQ2": "Aling bahagi niyan ang pinakabuhay ngayon?",
     "placeholder1": "Magsulat nang marami o kaunti, ayon sa gusto mo…",
     "placeholder2": "Huwag magmadali…",
-    "done": "Tapos",
     "saveReflection": "I-save ang pagninilay",
     "savedTitle": "Na-save",
     "savedDescription": "Nasa iyong kasaysayan na ang iyong pagninilay.",
     "couldNotSaveTitle": "Hindi ma-save",
     "couldNotSaveDescription": "Pakisubukang muli.",
     "defaultTitle": "Isang pagninilay",
-    "unsavedWhat": "ang pagninilay na ito",
-    "pageTitle": "Magnilay"
+    "unsavedWhat": "ang pagninilay na ito"
   },
   "memoryPage": {
     "heading": "Ang iyong <1>alaala</1>",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "Wala pang tumutugma sa filter na ito."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Mungkahi ni Thera",
-    "hide": "Itago",
-    "dismissAria": "Isara ang mga mungkahi",
     "themePrompt": "Paulit-ulit mong binabalikan ang {{theme}} kamakailan. Ano ang nasa ilalim nito?",
     "factPrompt": "Ano ang buhay para sa iyo tungkol sa {{subject}} ngayong araw?"
   },

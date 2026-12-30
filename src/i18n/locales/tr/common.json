@@ -495,7 +495,6 @@
       "title": "Bize Ulaşın",
       "description": "Theralink hakkında bir sorunuz mu var? Ekibimizle iletişime geçin — genellikle bir iş günü içinde yanıt veriyoruz."
     },
-    "openTicket": "Destek talebi aç",
     "dangerLead": "Şu anda tehlikede misiniz?",
     "quick": {
       "orgsTitle": "Kurumlar için",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "Bir süre işlem yapılmadığı için oturumunuz kapatıldı."
   },
   "supportTickets": {
-    "title": "Destek talepleri",
-    "description": "Bir hata, fatura veya hesap sorunu hakkında talep açın ve yanıtları buradan takip edin.",
-    "newTicket": "Yeni talep",
     "subjectLabel": "Konu",
     "categoryLabel": "Kategori",
     "messageLabel": "Sorunu açıklayın",
-    "creating": "Oluşturuluyor…",
-    "create": "Talep oluştur",
-    "createdTitle": "Talep oluşturuldu",
-    "createError": "Talep oluşturulamadı. Lütfen tekrar deneyin.",
-    "empty": "Henüz destek talebi açmadınız.",
-    "backToList": "Taleplere geri dön",
     "supportTeam": "Destek",
     "you": "Siz",
     "replyPlaceholder": "Bir yanıt yazın…",

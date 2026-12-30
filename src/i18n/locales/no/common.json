@@ -471,7 +471,6 @@
       "title": "Kontakt oss",
       "description": "Har du et spørsmål om Theralink? Ta kontakt med teamet vårt. Vi svarer vanligvis innen én virkedag."
     },
-    "openTicket": "Åpne en support-sak",
     "dangerLead": "I fare akkurat nå?",
     "quick": {
       "orgsTitle": "For organisasjoner",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "Du ble logget ut etter en periode med inaktivitet."
   },
   "supportTickets": {
-    "title": "Support-saker",
-    "description": "Åpne en sak om en feil, fakturering, eller et kontoproblem og følg svar her.",
-    "newTicket": "Ny sak",
     "subjectLabel": "Emne",
     "categoryLabel": "Kategori",
     "messageLabel": "Beskriv problemet",
-    "creating": "Oppretter…",
-    "create": "Opprett sak",
-    "createdTitle": "Sak opprettet",
-    "createError": "Kunne ikke opprette sak. Vennligst prøv igjen.",
-    "empty": "Du har ikke åpnet noen support-saker ennå.",
-    "backToList": "Tilbake til saker",
     "supportTeam": "Støtte",
     "you": "Deg",
     "replyPlaceholder": "Skriv et svar…",

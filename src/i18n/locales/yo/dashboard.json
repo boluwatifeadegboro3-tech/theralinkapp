@@ -155,15 +155,13 @@
     "defaultQ2": "Apá wo nínú rẹ̀ ló ń jà jùlọ ní báyìí?",
     "placeholder1": "Kọ bí ó ti wù ọ́, kékeré tàbí tóbi…",
     "placeholder2": "Gba àsìkò rẹ…",
-    "done": "Ti Parí",
     "saveReflection": "Fi Àkíyèsí Pamọ́",
     "savedTitle": "A Ti Fi Pamọ́",
     "savedDescription": "Àkíyèsí rẹ wà nínú ìtàn rẹ.",
     "couldNotSaveTitle": "A Kò Lè Fi Pamọ́",
     "couldNotSaveDescription": "Jọ̀wọ́ gbìyànjú padà.",
     "defaultTitle": "Àkíyèsí Kan",
-    "unsavedWhat": "ìrònújinlẹ̀ yìí",
-    "pageTitle": "Ronú jinlẹ̀"
+    "unsavedWhat": "ìrònújinlẹ̀ yìí"
   },
   "memoryPage": {
     "heading": "<1>Ìrántí</1> Rẹ",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "Kò sí ohun tí ó bá ẹ̀ṣẹ́ yìí mu síbẹ̀."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera Dámọ̀ràn",
-    "hide": "Pamọ́",
-    "dismissAria": "Ti Àwọn Àbá Pa",
     "themePrompt": "O ti ń yí {{theme}} ká ní àìpẹ́ yìí. kí ló wà lábẹ́ rẹ̀?",
     "factPrompt": "Kí ló wà lọ́kàn rẹ nípa {{subject}} lónìí?"
   },

@@ -155,15 +155,13 @@
     "defaultQ2": "Mikä osa siitä tuntuu juuri nyt eläväisimmältä?",
     "placeholder1": "Kirjoita niin paljon tai vähän kuin haluat…",
     "placeholder2": "Ota aikaa…",
-    "done": "Valmis",
     "saveReflection": "Tallenna pohdinta",
     "savedTitle": "Tallennettu",
     "savedDescription": "Pohdintasi on historiassasi.",
     "couldNotSaveTitle": "Tallentaminen epäonnistui",
     "couldNotSaveDescription": "Yritä uudelleen.",
     "defaultTitle": "Pohdinta",
-    "unsavedWhat": "tämä pohdinta",
-    "pageTitle": "Pohdi"
+    "unsavedWhat": "tämä pohdinta"
   },
   "memoryPage": {
     "heading": "<1>Muistisi</1>",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "Mikään ei vielä vastaa tätä suodatinta."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera ehdottaa",
-    "hide": "Piilota",
-    "dismissAria": "Hylkää ehdotukset",
     "themePrompt": "Olet kierrellyt aihetta {{theme}} viime aikoina. Mitä sen alla on?",
     "factPrompt": "Mikä on sinulle elävää liittyen aiheeseen {{subject}} tänään?"
   },

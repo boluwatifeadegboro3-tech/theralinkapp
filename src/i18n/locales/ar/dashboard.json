@@ -1882,15 +1882,13 @@
     "defaultQ2": "أي جزء من ذلك يبدو الأكثر حيوية الآن؟",
     "placeholder1": "اكتب بقدر ما تشاء أو بقلة…",
     "placeholder2": "خذ وقتك…",
-    "done": "تم",
     "saveReflection": "حفظ التأمل",
     "savedTitle": "تم الحفظ",
     "savedDescription": "تأملك موجود الآن في سجلك.",
     "couldNotSaveTitle": "تعذّر الحفظ",
     "couldNotSaveDescription": "يرجى المحاولة مرة أخرى.",
     "defaultTitle": "تأمل",
-    "unsavedWhat": "هذا التأمل",
-    "pageTitle": "تأمَّل"
+    "unsavedWhat": "هذا التأمل"
   },
   "memoryPage": {
     "heading": "<1>ذاكرتك</1>",
@@ -3111,9 +3109,6 @@
     "noFilterResults": "لا شيء يطابق هذا الفلتر بعد."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "تقترح Thera",
-    "hide": "إخفاء",
-    "dismissAria": "تجاهل الاقتراحات",
     "themePrompt": "لقد كنت تدور حول {{theme}} مؤخراً. ما الذي يكمن تحته؟",
     "factPrompt": "ما الذي يشغلك بخصوص {{subject}} اليوم؟"
   },

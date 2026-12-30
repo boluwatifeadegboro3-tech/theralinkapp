@@ -471,7 +471,6 @@
       "title": "Tuntuɓe Mu",
       "description": "Kana da tambaya game da Theralink? Tuntuɓi ƙungiyarmu. Yawanci muna amsawa cikin yini ɗaya na kasuwanci."
     },
-    "openTicket": "Buɗe takardar tallafi",
     "dangerLead": "Kana cikin haɗari yanzu?",
     "quick": {
       "orgsTitle": "Don ƙungiyoyi",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "An fita ka bayan lokacin rashin aiki."
   },
   "supportTickets": {
-    "title": "Takardun tallafi",
-    "description": "Buɗe takarda game da kwaro, biyan kuɗi, ko matsalar asusu kuma bi diddigin amsoshi a nan.",
-    "newTicket": "Sabuwar takarda",
     "subjectLabel": "Batu",
     "categoryLabel": "Rukuni",
     "messageLabel": "Bayyana matsalar",
-    "creating": "Ana ƙirƙirawa…",
-    "create": "Ƙirƙiri takarda",
-    "createdTitle": "An ƙirƙiri takarda",
-    "createError": "Ba a iya ƙirƙirar takarda ba. Don Allah a sake gwadawa.",
-    "empty": "Ba ka buɗe wata takardar tallafi tukuna ba.",
-    "backToList": "Koma zuwa takardu",
     "supportTeam": "Tallafi",
     "you": "Kai",
     "replyPlaceholder": "Rubuta amsa…",

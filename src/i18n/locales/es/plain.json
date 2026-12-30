@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "¿No sabes por dónde empezar?",
   "Answer two guided questions": "Responde a dos preguntas guiadas",
   "Numbers last checked: {{date}}": "Números comprobados por última vez: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink no es un servicio de emergencias y no se supervisa en todo momento."
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink no es un servicio de emergencias y no se supervisa en todo momento.",
+  "Messages to support": "Mensajes a soporte",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "¿Algo no funciona o tienes una pregunta sobre tu cuenta? Escríbenos y nuestra respuesta aparecerá aquí.",
+  "Write to us": "Escríbenos",
+  "Nothing sent yet.": "Aún no has enviado nada.",
+  "Next question": "Siguiente pregunta"
 }

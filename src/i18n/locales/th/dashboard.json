@@ -106,15 +106,13 @@
     "defaultQ2": "ส่วนไหนของสิ่งนั้นที่รู้สึกชัดเจนที่สุดตอนนี้?",
     "placeholder1": "เขียนมากหรือน้อยเท่าที่คุณต้องการ…",
     "placeholder2": "ใช้เวลาของคุณ…",
-    "done": "เสร็จสิ้น",
     "saveReflection": "บันทึกการทบทวน",
     "savedTitle": "บันทึกแล้ว",
     "savedDescription": "การทบทวนของคุณอยู่ในประวัติของคุณแล้ว",
     "couldNotSaveTitle": "บันทึกไม่สำเร็จ",
     "couldNotSaveDescription": "กรุณาลองใหม่อีกครั้ง",
     "defaultTitle": "การทบทวน",
-    "unsavedWhat": "การทบทวนนี้",
-    "pageTitle": "ทบทวน"
+    "unsavedWhat": "การทบทวนนี้"
   },
   "memoryPage": {
     "heading": "<1>ความทรงจำ</1>ของคุณ",
@@ -3045,9 +3043,6 @@
     "noFilterResults": "ยังไม่มีสิ่งที่ตรงกับตัวกรองนี้"
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera แนะนำ",
-    "hide": "ซ่อน",
-    "dismissAria": "ปิดคำแนะนำ",
     "themePrompt": "ช่วงนี้คุณวนเวียนอยู่กับ {{theme}} มีอะไรซ่อนอยู่ข้างใต้นั้นบ้าง?",
     "factPrompt": "วันนี้อะไรที่ยังมีชีวิตชีวาอยู่สำหรับคุณเกี่ยวกับ {{subject}}?"
   },

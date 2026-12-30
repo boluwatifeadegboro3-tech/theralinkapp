@@ -36,7 +36,7 @@ export default function Contact() {
           {user && (
             <Link to="/support/tickets" className="mt-3 flex items-center justify-center gap-2 text-[14px] font-semibold text-forest">
               <LifeBuoy className="h-4 w-4" aria-hidden="true" />
-              {t('contactPage.openTicket')}
+              {say('Write to us')}
             </Link>
           )}
         </section>

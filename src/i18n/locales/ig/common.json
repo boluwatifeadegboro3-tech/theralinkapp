@@ -471,7 +471,6 @@
       "title": "Kpọtụrụ Anyị",
       "description": "O nwere ajụjụ banyere Theralink? Kpọtụrụ otu anyị. Anyị na-azaghachikarị n'ime otu ụbọchị ọrụ."
     },
-    "openTicket": "Mepee tiketi nkwado",
     "dangerLead": "Ị nọ n'ihe ize ndụ ugbu a?",
     "quick": {
       "orgsTitle": "Maka ụlọ ọrụ",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "Emere ka ị pụọ mgbe oge ị na-emeghị ihe ọ bụla gasịrị."
   },
   "supportTickets": {
-    "title": "Tiketi nkwado",
-    "description": "Mepee tiketi banyere njehie, ịkwụ ụgwọ, ma ọ bụ nsogbu akaụntụ ma soro nzaghachi ebe a.",
-    "newTicket": "Tiketi ọhụrụ",
     "subjectLabel": "Isiokwu",
     "categoryLabel": "Ngalaba",
     "messageLabel": "Kọwaa nsogbu ahụ",
-    "creating": "Na-emepụta…",
-    "create": "Mepụta tiketi",
-    "createdTitle": "Emepụtara tiketi",
-    "createError": "Enweghị ike imepụta tiketi. Biko nwaa ọzọ.",
-    "empty": "Ị emepebeghị tiketi nkwado ọ bụla.",
-    "backToList": "Laghachi na ndepụta",
     "supportTeam": "Nkwado",
     "you": "Gị",
     "replyPlaceholder": "Dee nzaghachi…",

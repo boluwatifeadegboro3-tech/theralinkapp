@@ -1848,15 +1848,13 @@
     "defaultQ2": "Phần nào trong đó cảm thấy rõ ràng nhất ngay bây giờ?",
     "placeholder1": "Viết bao nhiêu tùy bạn…",
     "placeholder2": "Hãy dành thời gian cho mình…",
-    "done": "Xong",
     "saveReflection": "Lưu suy ngẫm",
     "savedTitle": "Đã lưu",
     "savedDescription": "Suy ngẫm của bạn đã có trong lịch sử.",
     "couldNotSaveTitle": "Không thể lưu",
     "couldNotSaveDescription": "Vui lòng thử lại.",
     "defaultTitle": "Một suy ngẫm",
-    "unsavedWhat": "bài suy ngẫm này",
-    "pageTitle": "Suy ngẫm"
+    "unsavedWhat": "bài suy ngẫm này"
   },
   "memoryPage": {
     "heading": "<1>Bộ nhớ</1> của bạn",
@@ -3045,9 +3043,6 @@
     "noFilterResults": "Chưa có gì phù hợp với bộ lọc này."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera gợi ý",
-    "hide": "Ẩn",
-    "dismissAria": "Bỏ qua gợi ý",
     "themePrompt": "Gần đây bạn cứ quay lại với {{theme}}. Điều gì ẩn bên dưới nó?",
     "factPrompt": "Điều gì đang sống động trong bạn quanh {{subject}} hôm nay?"
   },

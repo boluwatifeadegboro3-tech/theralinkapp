@@ -1850,15 +1850,13 @@
     "defaultQ2": "Welk deel daarvan voelt nu het sterkst?",
     "placeholder1": "Schrijf zoveel of zo weinig als je wilt…",
     "placeholder2": "Neem de tijd…",
-    "done": "Klaar",
     "saveReflection": "Reflectie opslaan",
     "savedTitle": "Opgeslagen",
     "savedDescription": "Je reflectie staat in je geschiedenis.",
     "couldNotSaveTitle": "Kon niet worden opgeslagen",
     "couldNotSaveDescription": "Probeer het opnieuw.",
     "defaultTitle": "Een reflectie",
-    "unsavedWhat": "deze reflectie",
-    "pageTitle": "Reflecteren"
+    "unsavedWhat": "deze reflectie"
   },
   "memoryPage": {
     "heading": "Jouw <1>geheugen</1>",
@@ -3047,9 +3045,6 @@
     "noFilterResults": "Er is nog niets dat bij dit filter past."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera stelt voor",
-    "hide": "Verbergen",
-    "dismissAria": "Suggesties sluiten",
     "themePrompt": "Je bent de laatste tijd bezig met {{theme}}. wat zit daaronder?",
     "factPrompt": "Wat speelt er vandaag rond {{subject}}?"
   },

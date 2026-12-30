@@ -1850,15 +1850,13 @@
     "defaultQ2": "¿Qué parte de eso se siente más viva ahora mismo?",
     "placeholder1": "Escribe tanto o tan poco como quieras…",
     "placeholder2": "Tómate tu tiempo…",
-    "done": "Hecho",
     "saveReflection": "Guardar reflexión",
     "savedTitle": "Guardada",
     "savedDescription": "Tu reflexión está en tu historial.",
     "couldNotSaveTitle": "No se pudo guardar",
     "couldNotSaveDescription": "Por favor inténtalo de nuevo.",
     "defaultTitle": "Una reflexión",
-    "unsavedWhat": "esta reflexión",
-    "pageTitle": "Reflexionar"
+    "unsavedWhat": "esta reflexión"
   },
   "memoryPage": {
     "heading": "Tu <1>memoria</1>",
@@ -3047,9 +3045,6 @@
     "noFilterResults": "Nada coincide con este filtro todavía."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera sugiere",
-    "hide": "Ocultar",
-    "dismissAria": "Descartar sugerencias",
     "themePrompt": "Has estado rondando {{theme}} últimamente. ¿qué hay debajo?",
     "factPrompt": "¿Qué está vivo para ti en torno a {{subject}} hoy?"
   },

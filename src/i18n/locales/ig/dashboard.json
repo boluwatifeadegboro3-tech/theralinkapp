@@ -155,15 +155,13 @@
     "defaultQ2": "Akụkụ gịnị n'ime ya ka na-adị gị mkpa ugbu a?",
     "placeholder1": "Dee ọtụtụ ma ọ bụ ntakịrị ka ị chọrọ…",
     "placeholder2": "Were oge gị…",
-    "done": "Emechaala",
     "saveReflection": "Chekwaa nleba anya",
     "savedTitle": "Echekwara",
     "savedDescription": "Nleba anya gị dị n'akụkọ gị.",
     "couldNotSaveTitle": "Enweghị ike ichekwa",
     "couldNotSaveDescription": "Biko nwaa ọzọ.",
     "defaultTitle": "Otu nleba anya",
-    "unsavedWhat": "nleba anya a",
-    "pageTitle": "Leba anya"
+    "unsavedWhat": "nleba anya a"
   },
   "memoryPage": {
     "heading": "<1>Ncheta</1> gị",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "Ọ dịghị ihe dakọtara na nzacha a ugbu a."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera na-atụ aro",
-    "hide": "Zoo",
-    "dismissAria": "Hapụ aro",
     "themePrompt": "Ị na-agbagharị na {{theme}} n'oge na-adịbeghị anya. gịnị nọ n'okpuru ya?",
     "factPrompt": "Gịnị dị ndụ na gị gbasara {{subject}} taa?"
   },

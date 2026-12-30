@@ -155,15 +155,13 @@
     "defaultQ2": "Ποιο κομμάτι του είναι πιο ζωντανό αυτή τη στιγμή;",
     "placeholder1": "Γράψτε όσα πολλά ή λίγα θέλετε…",
     "placeholder2": "Πάρτε τον χρόνο σας…",
-    "done": "Τέλος",
     "saveReflection": "Αποθήκευση αναστοχασμού",
     "savedTitle": "Αποθηκεύτηκε",
     "savedDescription": "Ο αναστοχασμός σας βρίσκεται στο ιστορικό σας.",
     "couldNotSaveTitle": "Δεν ήταν δυνατή η αποθήκευση",
     "couldNotSaveDescription": "Δοκιμάστε ξανά.",
     "defaultTitle": "Ένας αναστοχασμός",
-    "unsavedWhat": "αυτόν τον αναστοχασμό",
-    "pageTitle": "Αναστοχασμός"
+    "unsavedWhat": "αυτόν τον αναστοχασμό"
   },
   "memoryPage": {
     "heading": "Η <1>μνήμη</1> σας",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "Τίποτα δεν ταιριάζει ακόμη σε αυτό το φίλτρο."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Η Thera προτείνει",
-    "hide": "Απόκρυψη",
-    "dismissAria": "Απόρριψη προτάσεων",
     "themePrompt": "Τελευταία επιστρέφετε συχνά στο θέμα «{{theme}}». Τι υπάρχει από κάτω;",
     "factPrompt": "Τι είναι ζωντανό για εσάς σήμερα σχετικά με: {{subject}};"
   },

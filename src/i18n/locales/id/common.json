@@ -444,7 +444,6 @@
       "title": "Hubungi Kami",
       "description": "Punya pertanyaan tentang Theralink? Hubungi tim kami — kami biasanya membalas dalam satu hari kerja."
     },
-    "openTicket": "Buka tiket dukungan",
     "dangerLead": "Sedang dalam bahaya sekarang?",
     "quick": {
       "orgsTitle": "Untuk organisasi",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "Anda keluar setelah periode tidak aktif."
   },
   "supportTickets": {
-    "title": "Tiket dukungan",
-    "description": "Buka tiket tentang bug, penagihan, atau masalah akun dan lacak balasannya di sini.",
-    "newTicket": "Tiket baru",
     "subjectLabel": "Subjek",
     "categoryLabel": "Kategori",
     "messageLabel": "Jelaskan masalahnya",
-    "creating": "Membuat…",
-    "create": "Buat tiket",
-    "createdTitle": "Tiket dibuat",
-    "createError": "Gagal membuat tiket. Silakan coba lagi.",
-    "empty": "Anda belum membuka tiket dukungan.",
-    "backToList": "Kembali ke daftar tiket",
     "supportTeam": "Dukungan",
     "you": "Anda",
     "replyPlaceholder": "Tulis balasan…",

@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "Ba ka san inda za ka fara ba?",
   "Answer two guided questions": "Amsa tambayoyi biyu masu jagora",
   "Numbers last checked: {{date}}": "An duba lambobin na ƙarshe: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink ba sabis ɗin gaggawa ba ne, kuma ba a sa ido a kansa a kowane lokaci."
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink ba sabis ɗin gaggawa ba ne, kuma ba a sa ido a kansa a kowane lokaci.",
+  "Messages to support": "Saƙonni zuwa ga masu tallafi",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "Wani abu ba ya aiki, ko kana da tambaya game da asusunka? Rubuto mana, amsarmu za ta bayyana a nan.",
+  "Write to us": "Rubuto mana",
+  "Nothing sent yet.": "Ba a aika komai ba tukuna.",
+  "Next question": "Tambaya ta gaba"
 }

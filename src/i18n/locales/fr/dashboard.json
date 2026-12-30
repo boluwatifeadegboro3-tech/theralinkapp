@@ -1850,15 +1850,13 @@
     "defaultQ2": "Quelle partie de cela vous semble la plus vive en ce moment ?",
     "placeholder1": "Écrivez autant ou aussi peu que vous voulez…",
     "placeholder2": "Prenez votre temps…",
-    "done": "Terminé",
     "saveReflection": "Enregistrer la réflexion",
     "savedTitle": "Enregistré",
     "savedDescription": "Votre réflexion est dans votre historique.",
     "couldNotSaveTitle": "Impossible d'enregistrer",
     "couldNotSaveDescription": "Veuillez réessayer.",
     "defaultTitle": "Une réflexion",
-    "unsavedWhat": "cette réflexion",
-    "pageTitle": "Réflexion"
+    "unsavedWhat": "cette réflexion"
   },
   "memoryPage": {
     "heading": "Votre <1>mémoire</1>",
@@ -3047,9 +3045,6 @@
     "noFilterResults": "Rien ne correspond encore à ce filtre."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera suggère",
-    "hide": "Masquer",
-    "dismissAria": "Ignorer les suggestions",
     "themePrompt": "Vous tournez autour de {{theme}} ces derniers temps. qu'y a-t-il en dessous ?",
     "factPrompt": "Qu'est-ce qui est vif pour vous autour de {{subject}} aujourd'hui ?"
   },

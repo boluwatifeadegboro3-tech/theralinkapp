@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "Не знаєте, з чого почати?",
   "Answer two guided questions": "Дайте відповідь на два навідні запитання",
   "Numbers last checked: {{date}}": "Номери востаннє перевірено: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink — не екстрена служба, і за ним не стежать цілодобово."
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink — не екстрена служба, і за ним не стежать цілодобово.",
+  "Messages to support": "Повідомлення до підтримки",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "Щось не працює або є запитання щодо облікового запису? Напишіть нам, і наша відповідь з’явиться тут.",
+  "Write to us": "Написати нам",
+  "Nothing sent yet.": "Поки нічого не надіслано.",
+  "Next question": "Наступне запитання"
 }

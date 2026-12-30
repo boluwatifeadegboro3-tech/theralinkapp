@@ -471,7 +471,6 @@
       "title": "Kàn Sí Wa",
       "description": "O ní ìbéèrè nípa Theralink? Kàn sí ẹgbẹ́ wa. A sábà máa ń dáhùn láàrin ọjọ́ iṣẹ́ kan."
     },
-    "openTicket": "Ṣí tikẹ́ẹ̀tì ìrànlọ́wọ́",
     "dangerLead": "Ṣé o wà nínú ewu báyìí?",
     "quick": {
       "orgsTitle": "Fún àwọn àjọ",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "A mú ọ jáde lẹ́yìn àkókò àìṣiṣẹ́."
   },
   "supportTickets": {
-    "title": "Àwọn tikẹ́ẹ̀tì ìrànlọ́wọ́",
-    "description": "Ṣí tikẹ́ẹ̀tì kan nípa ìṣòro kan, ìsanwó, tàbí àkáǹtì kí o sì tọpinpin àwọn ìdáhùn níhìn-ín.",
-    "newTicket": "Tikẹ́ẹ̀tì Tuntun",
     "subjectLabel": "Kókó-Ẹ̀kọ́",
     "categoryLabel": "Ẹ̀ka",
     "messageLabel": "Ṣàpèjúwe ìṣòro náà",
-    "creating": "Ń Dá…",
-    "create": "Dá Tikẹ́ẹ̀tì",
-    "createdTitle": "Tikẹ́ẹ̀tì Ti Dá",
-    "createError": "Kò lè dá tikẹ́ẹ̀tì. Jọ̀wọ́ gbìyànjú padà.",
-    "empty": "O kò tí ì ṣí tikẹ́ẹ̀tì ìrànlọ́wọ́ kankan síbẹ̀.",
-    "backToList": "Padà Sí Àkójọ Tikẹ́ẹ̀tì",
     "supportTeam": "Ìrànlọ́wọ́",
     "you": "Ìwọ",
     "replyPlaceholder": "Kọ ìdáhùn kan…",

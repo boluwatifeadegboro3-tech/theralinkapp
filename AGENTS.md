@@ -106,3 +106,5 @@
 - My therapist shows a client's sessions through `ClientSessions`: a session counts as next until it ends (`isStillOn`), so someone late still has Join; later sessions and requested times share one list; only one way to book shows at a time. What a therapist wrote about themselves lives on their profile page only, reached by "Profile".
 - Get help (`/get-help`) keeps this order: the emergency number, the person's own safety plan folded to one line, then helplines, then everything else. Every helpline anywhere is a `HelpLineRow` inside `CrisisSupport`, with its number as a full-size button.
 - A new journal entry shows its ideas only while the page is empty; once someone writes, nothing else asks for their attention.
+- Focus areas (`FocusAreas.tsx`) opens each topic on what the person chose, then five that differ (`FIRST_CHOICES`), then "Show more"; the order is set when the topic opens so rows never move under a finger, and "Type your own" always stays in view below the list.
+- People see "Messages to support" and "Write to us", never "ticket"; only the admin console and the database use that word.

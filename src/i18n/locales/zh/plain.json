@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "不知道从哪里开始？",
   "Answer two guided questions": "回答两个引导问题",
   "Numbers last checked: {{date}}": "号码上次核对：{{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink 不是紧急服务，也不会全天候有人查看。"
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink 不是紧急服务，也不会全天候有人查看。",
+  "Messages to support": "给支持团队的消息",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "有什么功能用不了，或对账号有疑问？写信给我们，我们的回复会显示在这里。",
+  "Write to us": "写信给我们",
+  "Nothing sent yet.": "还没有发送过消息。",
+  "Next question": "下一个问题"
 }

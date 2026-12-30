@@ -155,15 +155,13 @@
     "defaultQ2": "Vilken del av det känns mest levande just nu?",
     "placeholder1": "Skriv så mycket eller lite du vill…",
     "placeholder2": "Ta din tid…",
-    "done": "Klar",
     "saveReflection": "Spara reflektion",
     "savedTitle": "Sparad",
     "savedDescription": "Din reflektion finns i din historik.",
     "couldNotSaveTitle": "Det gick inte att spara",
     "couldNotSaveDescription": "Försök igen.",
     "defaultTitle": "En reflektion",
-    "unsavedWhat": "den här reflektionen",
-    "pageTitle": "Reflektera"
+    "unsavedWhat": "den här reflektionen"
   },
   "memoryPage": {
     "heading": "Ditt <1>minne</1>",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "Inget matchar detta filter än."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera föreslår",
-    "hide": "Dölj",
-    "dismissAria": "Avvisa förslag",
     "themePrompt": "Du har cirklat kring {{theme}} på senare tid. vad finns under det?",
     "factPrompt": "Vad är levande för dig kring {{subject}} idag?"
   },

@@ -155,15 +155,13 @@
     "defaultQ2": "همین حالا کدام بخش آن زنده‌تر است؟",
     "placeholder1": "هر قدر که دوست دارید، کم یا زیاد بنویسید…",
     "placeholder2": "وقت بگذارید…",
-    "done": "تمام",
     "saveReflection": "ذخیرهٔ تأمل",
     "savedTitle": "ذخیره شد",
     "savedDescription": "تأمل شما در سابقه‌تان است.",
     "couldNotSaveTitle": "ذخیره ممکن نشد",
     "couldNotSaveDescription": "لطفاً دوباره تلاش کنید.",
     "defaultTitle": "یک تأمل",
-    "unsavedWhat": "این تأمل",
-    "pageTitle": "تأمل"
+    "unsavedWhat": "این تأمل"
   },
   "memoryPage": {
     "heading": "<1>حافظهٔ</1> شما",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "هنوز چیزی با این فیلتر مطابقت ندارد."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "پیشنهاد Thera",
-    "hide": "پنهان کردن",
-    "dismissAria": "بستن پیشنهادها",
     "themePrompt": "اخیراً مدام حول {{theme}} می‌چرخید. زیرش چه هست؟",
     "factPrompt": "امروز دربارهٔ {{subject}} چه چیزی برایتان زنده است؟"
   },

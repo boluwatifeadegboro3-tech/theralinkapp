@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "لست متأكدًا من أين تبدأ؟",
   "Answer two guided questions": "أجب عن سؤالين موجّهين",
   "Numbers last checked: {{date}}": "آخر تحقق من الأرقام: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink ليس خدمة طوارئ ولا تتم مراقبته طوال الوقت."
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink ليس خدمة طوارئ ولا تتم مراقبته طوال الوقت.",
+  "Messages to support": "رسائل إلى الدعم",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "شيء لا يعمل، أو لديك سؤال عن حسابك؟ اكتب إلينا وسيظهر ردّنا هنا.",
+  "Write to us": "اكتب إلينا",
+  "Nothing sent yet.": "لم يُرسل شيء بعد.",
+  "Next question": "السؤال التالي"
 }

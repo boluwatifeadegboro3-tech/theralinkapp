@@ -1850,15 +1850,13 @@
     "defaultQ2": "그중 지금 가장 생생하게 느껴지는 부분은 무엇인가요?",
     "placeholder1": "원하는 만큼 자유롭게 적어보세요…",
     "placeholder2": "천천히 적어보세요…",
-    "done": "완료",
     "saveReflection": "성찰 저장",
     "savedTitle": "저장되었습니다",
     "savedDescription": "성찰이 기록에 저장되었습니다.",
     "couldNotSaveTitle": "저장하지 못했습니다",
     "couldNotSaveDescription": "다시 시도해 주세요.",
     "defaultTitle": "성찰",
-    "unsavedWhat": "이 성찰",
-    "pageTitle": "성찰"
+    "unsavedWhat": "이 성찰"
   },
   "memoryPage": {
     "heading": "당신의 <1>기억</1>",
@@ -3047,9 +3045,6 @@
     "noFilterResults": "이 필터에 맞는 것이 아직 없어요."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera의 제안",
-    "hide": "숨기기",
-    "dismissAria": "제안 닫기",
     "themePrompt": "요즘 {{theme}} 주변을 맴돌고 계시네요. 그 아래에 있는 것은 무엇일까요?",
     "factPrompt": "오늘 {{subject}}에 대해 마음속에 살아있는 것은 무엇인가요?"
   },

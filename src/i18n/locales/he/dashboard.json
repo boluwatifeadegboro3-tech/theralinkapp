@@ -155,15 +155,13 @@
     "defaultQ2": "איזה חלק מזה מרגיש הכי חי עכשיו?",
     "placeholder1": "כתבו כמה שתרצו, הרבה או מעט…",
     "placeholder2": "קחו את הזמן…",
-    "done": "סיום",
     "saveReflection": "שמירת ההתבוננות",
     "savedTitle": "נשמר",
     "savedDescription": "ההתבוננות שלכם נמצאת בהיסטוריה.",
     "couldNotSaveTitle": "לא ניתן היה לשמור",
     "couldNotSaveDescription": "נסו שוב.",
     "defaultTitle": "התבוננות",
-    "unsavedWhat": "ההתבוננות הזו",
-    "pageTitle": "התבוננות"
+    "unsavedWhat": "ההתבוננות הזו"
   },
   "memoryPage": {
     "heading": "<1>הזיכרון</1> שלכם",
@@ -3150,9 +3148,6 @@
     "noFilterResults": "עדיין שום דבר לא תואם את הסינון הזה."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera מציעה",
-    "hide": "הסתרה",
-    "dismissAria": "סגירת ההצעות",
     "themePrompt": "חזרתם לאחרונה שוב ושוב אל {{theme}}. מה מתחת לזה?",
     "factPrompt": "מה חי בכם סביב {{subject}} היום?"
   },

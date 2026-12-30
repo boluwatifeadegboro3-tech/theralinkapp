@@ -49,7 +49,7 @@ const CLIENT_SCREENS: { route: string; broken: string[]; untrue: RegExp }[] = [
   { route: '/journal/entry/entry-1', broken: ['check_ins'], untrue: /no longer here/i },
   { route: '/session/session-1', broken: ['therapist_client_video_sessions'], untrue: /cancelled or moved/i },
   { route: '/invitations', broken: ['client_invitations'], untrue: /no invitations yet/i },
-  { route: '/support/tickets', broken: ['support_tickets'], untrue: /haven't opened any/i },
+  { route: '/support/tickets', broken: ['support_tickets'], untrue: /nothing sent yet/i },
   { route: '/notifications', broken: ['notifications'], untrue: /all caught up|nothing new/i },
   { route: '/focus/goal', broken: ['wellbeing_goals'], untrue: /nothing in focus/i },
   { route: '/tracks', broken: ['user_track_progress'], untrue: /haven't started one/i },

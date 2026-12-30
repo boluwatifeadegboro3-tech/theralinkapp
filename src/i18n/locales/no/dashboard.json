@@ -155,15 +155,13 @@
     "defaultQ2": "Hvilken del av det føles mest levende akkurat nå?",
     "placeholder1": "Skriv så mye eller så lite du vil…",
     "placeholder2": "Ta deg god tid…",
-    "done": "Ferdig",
     "saveReflection": "Lagre refleksjon",
     "savedTitle": "Lagret",
     "savedDescription": "Refleksjonen din ligger i historikken din.",
     "couldNotSaveTitle": "Kunne ikke lagre",
     "couldNotSaveDescription": "Vennligst prøv igjen.",
     "defaultTitle": "En refleksjon",
-    "unsavedWhat": "denne refleksjonen",
-    "pageTitle": "Reflekter"
+    "unsavedWhat": "denne refleksjonen"
   },
   "memoryPage": {
     "heading": "Ditt <1>minne</1>",
@@ -3134,9 +3132,6 @@
     "noFilterResults": "Ingenting samsvarer med dette filteret ennå."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera foreslår",
-    "hide": "Skjul",
-    "dismissAria": "Avvis forslag",
     "themePrompt": "Du har kretset rundt {{theme}} i det siste. Hva ligger under?",
     "factPrompt": "Hva er levende for deg rundt {{subject}} i dag?"
   },

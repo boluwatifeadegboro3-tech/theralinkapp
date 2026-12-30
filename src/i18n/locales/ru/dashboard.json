@@ -1866,15 +1866,13 @@
     "defaultQ2": "Какая часть этого сейчас ощущается наиболее живо?",
     "placeholder1": "Пишите столько, сколько захотите…",
     "placeholder2": "Не торопитесь…",
-    "done": "Готово",
     "saveReflection": "Сохранить размышление",
     "savedTitle": "Сохранено",
     "savedDescription": "Ваше размышление добавлено в историю.",
     "couldNotSaveTitle": "Не удалось сохранить",
     "couldNotSaveDescription": "Пожалуйста, попробуйте снова.",
     "defaultTitle": "Размышление",
-    "unsavedWhat": "это размышление",
-    "pageTitle": "Поразмышлять"
+    "unsavedWhat": "это размышление"
   },
   "memoryPage": {
     "heading": "Ваша <1>память</1>",
@@ -3079,9 +3077,6 @@
     "noFilterResults": "По этому фильтру пока ничего не найдено."
   },
   "reflectPromptSuggestions": {
-    "theraSuggests": "Thera предлагает",
-    "hide": "Скрыть",
-    "dismissAria": "Скрыть подсказки",
     "themePrompt": "В последнее время вы часто возвращаетесь к теме «{{theme}}» — что скрывается под ней?",
     "factPrompt": "Что сегодня для вас актуально в связи с {{subject}}?"
   },

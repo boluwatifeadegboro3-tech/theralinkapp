@@ -472,7 +472,6 @@
       "title": "Makipag-ugnayan sa Amin",
       "description": "May tanong tungkol sa Theralink? Makipag-ugnayan sa aming team. Karaniwan kaming sumasagot sa loob ng isang araw ng trabaho."
     },
-    "openTicket": "Magbukas ng support ticket",
     "dangerLead": "Nasa panganib ka ba ngayon?",
     "quick": {
       "orgsTitle": "Para sa mga organisasyon",
@@ -1113,18 +1112,9 @@
     "signedOutToast": "Na-sign out ka matapos ang ilang panahon ng hindi pagiging aktibo."
   },
   "supportTickets": {
-    "title": "Mga support ticket",
-    "description": "Magbukas ng ticket tungkol sa bug, billing, o isyu sa account at subaybayan ang mga sagot dito.",
-    "newTicket": "Bagong ticket",
     "subjectLabel": "Paksa",
     "categoryLabel": "Kategorya",
     "messageLabel": "Ilarawan ang isyu",
-    "creating": "Ginagawa…",
-    "create": "Gumawa ng ticket",
-    "createdTitle": "Nagawa ang ticket",
-    "createError": "Hindi magawa ang ticket. Pakisubukang muli.",
-    "empty": "Wala ka pang binuksang support ticket.",
-    "backToList": "Bumalik sa mga ticket",
     "supportTeam": "Tulong",
     "you": "Ikaw",
     "replyPlaceholder": "Sumulat ng sagot…",

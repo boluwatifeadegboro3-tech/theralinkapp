@@ -6267,5 +6267,10 @@
   "Not sure where to start?": "कहाँबाट सुरु गर्ने थाहा छैन?",
   "Answer two guided questions": "दुई निर्देशित प्रश्नको उत्तर दिनुहोस्",
   "Numbers last checked: {{date}}": "नम्बरहरू अन्तिम पटक जाँचिएको: {{date}}",
-  "Theralink is not an emergency service and is not watched all the time.": "Theralink आपतकालीन सेवा होइन र यसलाई सधैँ निगरानी गरिँदैन।"
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink आपतकालीन सेवा होइन र यसलाई सधैँ निगरानी गरिँदैन।",
+  "Messages to support": "सहायता टोलीलाई सन्देश",
+  "Something not working, or a question about your account? Write to us and our reply will show here.": "केही चलेको छैन, वा आफ्नो खाताबारे प्रश्न छ? हामीलाई लेख्नुहोस्, हाम्रो जवाफ यहाँ देखिनेछ।",
+  "Write to us": "हामीलाई लेख्नुहोस्",
+  "Nothing sent yet.": "अहिलेसम्म केही पठाइएको छैन।",
+  "Next question": "अर्को प्रश्न"
 }

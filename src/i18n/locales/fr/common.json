@@ -495,7 +495,6 @@
       "title": "Contactez-nous",
       "description": "Une question sur Theralink ? Contactez notre équipe — nous répondons généralement dans la journée ouvrée."
     },
-    "openTicket": "Ouvrir un ticket de support",
     "dangerLead": "En danger en ce moment ?",
     "quick": {
       "orgsTitle": "Pour les organisations",
@@ -1103,18 +1102,9 @@
     "signedOutToast": "Vous avez été déconnecté après une période d'inactivité."
   },
   "supportTickets": {
-    "title": "Tickets de support",
-    "description": "Ouvrez un ticket pour un bug, un problème de facturation ou de compte et suivez les réponses ici.",
-    "newTicket": "Nouveau ticket",
     "subjectLabel": "Sujet",
     "categoryLabel": "Catégorie",
     "messageLabel": "Décrivez le problème",
-    "creating": "Création…",
-    "create": "Créer le ticket",
-    "createdTitle": "Ticket créé",
-    "createError": "Impossible de créer le ticket. Veuillez réessayer.",
-    "empty": "Vous n'avez encore ouvert aucun ticket de support.",
-    "backToList": "Retour aux tickets",
     "supportTeam": "Aide",
     "you": "Vous",
     "replyPlaceholder": "Écrivez une réponse…",
