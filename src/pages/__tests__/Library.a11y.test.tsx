@@ -75,6 +75,23 @@ describe("Library accessibility", () => {
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
   });
 
+  it("shows all topics as six groups, each opening only its own topics", async () => {
+    const groups = render(<Library />, { initialEntries: ["/library?topics=all"] });
+    const list = await screen.findByRole("list", { name: "What are you going through?" });
+    expect(list.querySelectorAll("a")).toHaveLength(6);
+    expect(screen.getByRole("link", { name: /^Feelings/ })).toHaveAttribute("href", "/library?topics=feelings");
+    // One topic in the group: straight to it, no page holding a single tile.
+    expect(screen.getByRole("link", { name: /^Getting help/ })).toHaveAttribute("href", "/library?area=professional-help");
+    expect(await axe(mainOf(groups.container))).toHaveNoViolations();
+    groups.unmount();
+
+    const { container } = render(<Library />, { initialEntries: ["/library?topics=feelings"] });
+    const topics = await screen.findByRole("list", { name: "Feelings" });
+    expect(topics.querySelectorAll("a")).toHaveLength(8);
+    expect(screen.getByRole("link", { name: "Low mood" })).toHaveAttribute("href", "/library?area=low-mood");
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+  });
+
   it("opens on two reads and the topics matching someone's focus, and search replaces both", async () => {
     focus.ids = ["burnt_out", "sleep_stopped_working"];
     const { container } = render(<Library />);

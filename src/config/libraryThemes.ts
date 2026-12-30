@@ -1,13 +1,24 @@
 import { MOMENT_IMAGES } from '@/lib/momentImages';
 
 /** Library areas grouped under a few headings, with a short tile name and a photo for each. */
-export const LIBRARY_THEMES: { title: string; areas: string[] }[] = [
-  { title: 'Feelings', areas: ['anxiety-fear', 'thought-patterns', 'low-mood', 'emotional-regulation', 'anger-conflict', 'grief-loss', 'trauma-recovery', 'hope-rebuilding'] },
-  { title: 'Stress, work and study', areas: ['stress-overwhelm', 'burnout-recovery', 'perfectionism', 'work-purpose', 'study-learning', 'money-anxiety', 'motivation-stuck', 'digital-life'] },
-  { title: 'People', areas: ['relationships-love', 'family-childhood', 'friendships', 'loneliness-connection', 'boundaries', 'parenting-caregiving', 'vulnerability-trust'] },
-  { title: 'You', areas: ['self-worth', 'body-image', 'identity-belonging', 'discrimination', 'meaning-existential', 'happiness-fulfilment', 'life-transitions', 'destructive-patterns', 'habits-compulsions'] },
-  { title: 'Body and mind', areas: ['sleep-rest', 'health-illness', 'attention-neurodivergence'] },
-  { title: 'Getting help', areas: ['professional-help'] },
+export interface LibraryTheme {
+  /** Its address: /library?topics=<id>. */
+  id: string;
+  title: string;
+  /** The group's photo on the list of groups, borrowed from this topic. */
+  photoOf: string;
+  /** Named under the group, so people can tell where to look. */
+  examples: string[];
+  areas: string[];
+}
+
+export const LIBRARY_THEMES: LibraryTheme[] = [
+  { id: 'feelings', title: 'Feelings', photoOf: 'grief-loss', examples: ['anxiety-fear', 'low-mood', 'grief-loss'], areas: ['anxiety-fear', 'thought-patterns', 'low-mood', 'emotional-regulation', 'anger-conflict', 'grief-loss', 'trauma-recovery', 'hope-rebuilding'] },
+  { id: 'stress', title: 'Stress, work and study', photoOf: 'burnout-recovery', examples: ['burnout-recovery', 'perfectionism', 'money-anxiety'], areas: ['stress-overwhelm', 'burnout-recovery', 'perfectionism', 'work-purpose', 'study-learning', 'money-anxiety', 'motivation-stuck', 'digital-life'] },
+  { id: 'people', title: 'People', photoOf: 'relationships-love', examples: ['relationships-love', 'family-childhood', 'loneliness-connection'], areas: ['relationships-love', 'family-childhood', 'friendships', 'loneliness-connection', 'boundaries', 'parenting-caregiving', 'vulnerability-trust'] },
+  { id: 'you', title: 'You', photoOf: 'discrimination', examples: ['self-worth', 'identity-belonging', 'life-transitions'], areas: ['self-worth', 'body-image', 'identity-belonging', 'discrimination', 'meaning-existential', 'happiness-fulfilment', 'life-transitions', 'destructive-patterns', 'habits-compulsions'] },
+  { id: 'body', title: 'Body and mind', photoOf: 'sleep-rest', examples: ['sleep-rest', 'health-illness', 'attention-neurodivergence'], areas: ['sleep-rest', 'health-illness', 'attention-neurodivergence'] },
+  { id: 'help', title: 'Getting help', photoOf: 'professional-help', examples: ['professional-help'], areas: ['professional-help'] },
 ];
 
 export const AREA_SHORT: Record<string, string> = {
