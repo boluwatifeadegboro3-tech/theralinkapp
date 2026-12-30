@@ -3995,11 +3995,7 @@
   "{{milestone}}% Complete": "{{milestone}}% 완료",
   "{{done}} of {{total}} modules completed": "모듈 {{total}}개 중 {{done}}개 완료",
   "References": "참고 문헌",
-  "Steps: {{done}} of {{total}} done": "단계: {{total}}개 중 {{done}}개 완료",
   "Practice complete. Nice work taking the time.": "연습을 마쳤어요. 시간을 내어 잘 해냈어요.",
-  "Practice timer": "연습 타이머",
-  "Timer length": "타이머 길이",
-  "Time is up": "시간이 다 되었어요",
   "See all {{number}} steps": "{{number}}단계 모두 보기",
   "Your courses": "나의 과정",
   "Pick up where you left off.": "멈춘 곳부터 이어서 하세요.",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "변화 준비도 워크시트",
   "Loading…": "불러오는 중…",
   "Start": "시작",
-  "Reset": "재설정",
   "My programme": "내 프로그램",
   "Overall wellbeing": "전반적인 웰빙",
   "Wellbeing": "웰빙",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "생각 다루기",
   "Feelings and habits": "감정과 습관",
   "People and connection": "사람과 관계",
-  "Now try this": "이제 이걸 해 보세요",
   "Self-kindness": "나에게 친절하기",
   "Mood lifters": "기분 전환",
   "Focus and work": "집중과 일",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "레슨 {{number}}부터 이어서 하기",
   "Exercises for this course": "이 코스의 연습",
   "This is self-help, not therapy or medical care.": "이것은 자기 돌봄 자료이며, 치료나 의료가 아닙니다.",
-  "Lesson {{number}} of {{total}}": "레슨 {{number}} / {{total}}"
+  "Lesson {{number}} of {{total}}": "레슨 {{number}} / {{total}}",
+  "Try it, if you like": "원하시면 해 보세요",
+  "Finish lesson": "레슨 마치기",
+  "Sources": "출처"
 }

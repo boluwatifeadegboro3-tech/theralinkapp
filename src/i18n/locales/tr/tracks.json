@@ -175,69 +175,22 @@
     "errorTitle": "Hata",
     "saved": "Kaydedildi"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Rahat bir pozisyon bulun. Omuzlarınızın düşmesine izin verin.",
-      "t15": "Nefesinizi fark etmeye başlayın. Değiştirmenize gerek yok.",
-      "t30": "Her nefes verişte, biraz daha bırakın.",
-      "t60": "Yarı yoldasınız. Bedeninizin şimdi nasıl hissettiğini fark edin.",
-      "t75": "Düşüncelerin bulutlar gibi geçmesine izin verin.",
-      "t90": "Dikkatinizi bu ana geri getiriyorsunuz.",
-      "t105": "Neredeyse bitti. Bununla kaldınız.",
-      "t45": "Harika gidiyorsunuz. Sadece burada olun."
-    },
-    "practiceComplete": "Pratik Tamamlandı",
-    "stayedPresent": "{{minutes}} dakika boyunca anda kaldınız. Bu güç ister.",
-    "breatheIn": "Nefes alın...",
-    "noPressure": "Baskı yok. İstediğiniz zaman kapatın.",
-    "hold": "Tutun...",
-    "breatheOut": "Nefes verin...",
-    "finish": "Bitir",
-    "stepOf": "Adım {{current}}/{{total}}",
-    "nextStep": "Sonraki adım"
-  },
   "lessonCard": {
     "ttsPurposePrefix": "Amaç: {{purpose}}. ",
     "ariaLoadingAudio": "Ses yükleniyor",
     "ariaPlayAudio": "Bu ders için sesi oynat",
-    "purposeLabel": "Amaç: {{purpose}}",
     "audioIssueTitle": "Ses oynatma sorunu",
-    "srLessonNumber": "Ders {{number}}: ",
     "ttsLessonIntro": "Ders {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Egzersiz: {{name}}. ",
-    "ariaPauseAudio": "Sesi duraklat",
-    "exerciseLabel": "Egzersiz",
-    "instructionsLabel": "Talimatlar",
-    "optionalPractice": "İsteğe bağlı pratik"
+    "ariaPauseAudio": "Sesi duraklat"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "midday": "Öğle",
-      "evening": "Akşam",
-      "anytime": "Her Zaman",
-      "morning": "Sabah"
-    },
     "previous": "Önceki",
-    "takeYourTime": "Her ders için zamanınızı alın.",
-    "whyThisHappens": "Bu neden oluyor",
-    "whatToDo": "Ne yapmalı",
-    "suggestedTime": "Önerilen zaman: {{time}}",
     "todaysAction": "Bugünün eylemi",
     "lowEnergyPrefix": "Bugün ağır geliyorsa, bu hâlâ sayılır:",
-    "buildingPattern": "Bunu her uyguladığınızda, zihninizin güvenebileceği bir kalıp inşa ediyorsunuz.",
-    "enoughForNow": "Şimdilik bu yeterli.",
-    "ttsWhyThisHappens": "Bu neden oluyor.",
     "ttsWhatToDo": "Ne yapmalı.",
     "ttsLowEnergyPrefix": "Bugün ağır geliyorsa, bu hâlâ sayılır: {{option}}",
-    "audioIssueTitle": "Ses oynatma sorunu",
-    "lessonFallbackTitle": "Ders {{number}}",
-    "lessonProgress": "Ders {{current}} / {{total}}",
-    "goToLesson": "{{number}}. derse git",
-    "next": "Sonraki",
-    "estimatedDuration": "~5 dk",
-    "pause": "Duraklat",
-    "listen": "Dinle",
-    "references": "Kaynaklar ve ek okumalar"
+    "next": "Sonraki"
   },
   "moduleFeedback": {
     "question": "Bu bugün yardımcı oldu mu?",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "{{trackName}} parkuruna dön",
-    "completed": "Tamamlandı",
-    "markAsComplete": "Tamamlandı Olarak İşaretle",
-    "trackLessonProgress": "{{trackName}} · Ders {{current}} / {{total}}",
-    "practiceWithGuidance": "Rehberli Pratik Yap (2 dk)",
-    "completeAndContinue": "Modülü tamamla ve devam et",
-    "finishLessonsFirst": "Bu modülü bitirmek için tüm dersleri oku."
+    "completed": "Tamamlandı"
   },
   "outcomeStatement": {
     "position": {
@@ -265,12 +213,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Bu daha önce zor olduğunda, bu yardımcı oldu"
-  },
-  "timeAnchorBadge": {
-    "morning": "Sabah çapası",
-    "midday": "Öğle sıfırlaması",
-    "evening": "Akşam yavaşlaması",
-    "anytime": "Her zaman"
   },
   "trackCompletionScreen": {
     "title": "Bu parkuru tamamladınız",
@@ -326,8 +268,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "İlerlemeden önce dengeye gelelim.",
-    "slowMessage": "Biraz daha yavaş ilerliyoruz. Bu sorun değil.",
-    "lowDaysCount": "Zor günler de sayılır. Bugünlük bu kadarı yeterli."
+    "slowMessage": "Biraz daha yavaş ilerliyoruz. Bu sorun değil."
   },
   "trackDetailView": {
     "crisisNoteBody": "Eğer bir kriz içindeysen veya kendine zarar vermeyi düşünüyorsan, lütfen acil destek için <1>Şimdi Yardım Al</1> sayfasını kullan.",

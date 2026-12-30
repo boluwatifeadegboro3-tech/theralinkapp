@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "بیایید پیش از جلو رفتن کمی ثبات پیدا کنیم.",
-    "slowMessage": "آهسته‌تر پیش می‌رویم. اشکالی ندارد.",
-    "lowDaysCount": "روزهای سخت هم حساب می‌شوند. برای امروز همین کافی است."
+    "slowMessage": "آهسته‌تر پیش می‌رویم. اشکالی ندارد."
   },
   "trackDetailView": {
     "crisisNoteBody": "اگر در بحران هستید یا به آسیب زدن به خود فکر می‌کنید، لطفاً برای حمایت فوری از صفحهٔ <1>همین حالا کمک بگیرید</1> استفاده کنید.",
@@ -184,69 +183,22 @@
     "ariaRemove": "حذف از علاقه‌مندی‌ها",
     "ariaAdd": "افزودن به علاقه‌مندی‌ها"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "در وضعیت راحتی قرار بگیرید. بگذارید شانه‌هایتان پایین بیفتند.",
-      "t15": "کم‌کم به تنفستان توجه کنید. لازم نیست آن را تغییر دهید.",
-      "t30": "با هر بازدم، کمی بیشتر رها کنید.",
-      "t45": "عالی پیش می‌روید. فقط اینجا باشید.",
-      "t60": "نیمی از راه را رفته‌اید. ببینید بدنتان اکنون چه حسی دارد.",
-      "t75": "بگذارید افکار مثل ابرها عبور کنند.",
-      "t90": "توجهتان را به همین لحظه برمی‌گردانید.",
-      "t105": "تقریباً تمام است. با آن ماندید."
-    },
-    "practiceComplete": "تمرین تکمیل شد",
-    "stayedPresent": "{{minutes}} دقیقه در لحظهٔ حال ماندید. این کار قدرت می‌خواهد.",
-    "breatheIn": "دم...",
-    "hold": "نگه دارید...",
-    "breatheOut": "بازدم...",
-    "noPressure": "بدون فشار. هر وقت خواستید ببندید.",
-    "finish": "پایان",
-    "stepOf": "گام {{current}} از {{total}}",
-    "nextStep": "گام بعدی"
-  },
   "lessonCard": {
     "audioIssueTitle": "مشکل در پخش صدا",
-    "srLessonNumber": "درس {{number}}: ",
     "ttsLessonIntro": "درس {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " تمرین: {{name}}. ",
     "ttsPurposePrefix": "هدف: {{purpose}}. ",
     "ariaLoadingAudio": "در حال بارگذاری صدا",
     "ariaPauseAudio": "توقف صدا",
-    "ariaPlayAudio": "پخش صدای این درس",
-    "exerciseLabel": "تمرین",
-    "purposeLabel": "هدف: {{purpose}}",
-    "instructionsLabel": "دستورالعمل‌ها",
-    "optionalPractice": "تمرین اختیاری"
+    "ariaPlayAudio": "پخش صدای این درس"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "صبح",
-      "midday": "میانهٔ روز",
-      "evening": "عصر",
-      "anytime": "هر زمان"
-    },
-    "audioIssueTitle": "مشکل در پخش صدا",
-    "lessonFallbackTitle": "درس {{number}}",
-    "lessonProgress": "درس {{current}} از {{total}}",
-    "goToLesson": "رفتن به درس {{number}}",
     "previous": "قبلی",
     "next": "بعدی",
-    "takeYourTime": "برای هر درس وقت بگذارید.",
-    "whyThisHappens": "چرا این اتفاق می‌افتد",
-    "whatToDo": "چه کار کنیم",
-    "suggestedTime": "زمان پیشنهادی: {{time}}",
-    "estimatedDuration": "حدود ۵ دقیقه",
     "todaysAction": "اقدام امروز",
     "lowEnergyPrefix": "اگر امروز سنگین است، این هم حساب می‌شود:",
-    "buildingPattern": "هر بار که این را تمرین می‌کنید، الگویی می‌سازید که ذهنتان می‌تواند به آن تکیه کند.",
-    "enoughForNow": "فعلاً همین کافی است.",
-    "pause": "توقف",
-    "listen": "گوش دادن",
-    "ttsWhyThisHappens": "چرا این اتفاق می‌افتد.",
     "ttsWhatToDo": "چه کار کنیم.",
-    "ttsLowEnergyPrefix": "اگر امروز سنگین است، این هم حساب می‌شود: {{option}}",
-    "references": "منابع و مطالعهٔ بیشتر"
+    "ttsLowEnergyPrefix": "اگر امروز سنگین است، این هم حساب می‌شود: {{option}}"
   },
   "moduleFeedback": {
     "question": "آیا این امروز کمک کرد؟",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "بازگشت به {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · درس {{current}} از {{total}}",
-    "practiceWithGuidance": "تمرین با راهنمایی (۲ دقیقه)",
-    "completed": "تکمیل شد",
-    "markAsComplete": "علامت‌گذاری به‌عنوان تکمیل‌شده",
-    "completeAndContinue": "تکمیل بخش و ادامه",
-    "finishLessonsFirst": "برای تمام کردن این بخش همهٔ درس‌ها را بخوانید."
+    "completed": "تکمیل شد"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "وقتی قبلاً این سخت بود، این کمک کرد"
-  },
-  "timeAnchorBadge": {
-    "morning": "لنگر صبحگاهی",
-    "midday": "بازنشانی میانهٔ روز",
-    "evening": "آرام شدن شبانه",
-    "anytime": "هر زمان"
   },
   "trackCompletionScreen": {
     "title": "این مسیر را کامل کردید",

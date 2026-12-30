@@ -1689,7 +1689,6 @@
   "Change Readiness Worksheet": "แบบฝึกหัดความพร้อมสำหรับการเปลี่ยนแปลง",
   "Loading…": "กำลังโหลด…",
   "Start": "เริ่มต้น",
-  "Reset": "รีเซ็ต",
   "My programme": "โปรแกรมของฉัน",
   "Overall wellbeing": "สุขภาวะโดยรวม",
   "Wellbeing": "สุขภาวะ",
@@ -3780,11 +3779,7 @@
   "{{milestone}}% Complete": "เสร็จแล้ว {{milestone}}%",
   "{{done}} of {{total}} modules completed": "ทำบทเรียนเสร็จ {{done}} จาก {{total}}",
   "References": "เอกสารอ้างอิง",
-  "Steps: {{done}} of {{total}} done": "ขั้นตอน: เสร็จแล้ว {{done}} จาก {{total}}",
   "Practice complete. Nice work taking the time.": "ฝึกเสร็จแล้ว ดีมากที่ให้เวลากับสิ่งนี้",
-  "Practice timer": "ตัวจับเวลาฝึก",
-  "Timer length": "ระยะเวลาที่จับ",
-  "Time is up": "หมดเวลา",
   "See all {{number}} steps": "ดูทั้งหมด {{number}} ขั้นตอน",
   "Your courses": "คอร์สของคุณ",
   "Pick up where you left off.": "ทำต่อจากที่ค้างไว้",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "จัดการกับความคิด",
   "Feelings and habits": "ความรู้สึกและนิสัย",
   "People and connection": "ผู้คนและความสัมพันธ์",
-  "Now try this": "ตอนนี้ลองทำสิ่งนี้",
   "Self-kindness": "ใจดีกับตัวเอง",
   "Mood lifters": "ช่วยให้อารมณ์ดีขึ้น",
   "Focus and work": "สมาธิและการงาน",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "ไปต่อที่บทเรียน {{number}}",
   "Exercises for this course": "แบบฝึกสำหรับคอร์สนี้",
   "This is self-help, not therapy or medical care.": "นี่คือการช่วยเหลือตนเอง ไม่ใช่การบำบัดหรือการรักษาทางการแพทย์",
-  "Lesson {{number}} of {{total}}": "บทเรียน {{number}} จาก {{total}}"
+  "Lesson {{number}} of {{total}}": "บทเรียน {{number}} จาก {{total}}",
+  "Try it, if you like": "ลองทำดู ถ้าคุณอยากทำ",
+  "Finish lesson": "จบบทเรียน",
+  "Sources": "แหล่งอ้างอิง"
 }

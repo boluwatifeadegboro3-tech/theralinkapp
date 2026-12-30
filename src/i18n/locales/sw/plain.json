@@ -1689,7 +1689,6 @@
   "Change Readiness Worksheet": "Karatasi ya Utayari wa Mabadiliko",
   "Loading…": "Inapakia…",
   "Start": "Anza",
-  "Reset": "Rejesha",
   "My programme": "Mpango wangu",
   "Overall wellbeing": "Ustawi kwa jumla",
   "Wellbeing": "Ustawi",
@@ -2213,11 +2212,7 @@
   "{{milestone}}% Complete": "{{milestone}}% Imekamilika",
   "{{done}} of {{total}} modules completed": "Moduli {{done}} kati ya {{total}} zimekamilika",
   "References": "Marejeo",
-  "Steps: {{done}} of {{total}} done": "Hatua: {{done}} kati ya {{total}} zimekamilika",
   "Practice complete. Nice work taking the time.": "Zoezi limekamilika. Umefanya vizuri kujipa muda huu.",
-  "Practice timer": "Kipima muda cha zoezi",
-  "Timer length": "Urefu wa kipima muda",
-  "Time is up": "Muda umekwisha",
   "See all {{number}} steps": "Ona hatua zote {{number}}",
   "Your courses": "Kozi zako",
   "Pick up where you left off.": "Endelea ulipoishia.",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Kushughulikia mawazo",
   "Feelings and habits": "Hisia na tabia",
   "People and connection": "Watu na uhusiano",
-  "Now try this": "Sasa jaribu hili",
   "Self-kindness": "Upole kwa nafsi",
   "Mood lifters": "Kuinua hali",
   "Focus and work": "Umakini na kazi",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Endelea na somo la {{number}}",
   "Exercises for this course": "Mazoezi ya kozi hii",
   "This is self-help, not therapy or medical care.": "Huu ni msaada wa kujisaidia, si tiba ya kisaikolojia wala huduma ya matibabu.",
-  "Lesson {{number}} of {{total}}": "Somo la {{number}} kati ya {{total}}"
+  "Lesson {{number}} of {{total}}": "Somo la {{number}} kati ya {{total}}",
+  "Try it, if you like": "Jaribu, ukipenda",
+  "Finish lesson": "Maliza somo",
+  "Sources": "Vyanzo"
 }

@@ -42,7 +42,6 @@ export type ViewState =
   | 'tracks-list'
   | 'track-detail'
   | 'module-view'
-  | 'silent-timer'
   | 'module-feedback'
   | 'track-completion'
   | 'weekly-integration';

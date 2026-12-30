@@ -1689,7 +1689,6 @@
   "Change Readiness Worksheet": "চেঞ্জ রেডিনেস ওয়ার্কশিট",
   "Loading…": "লোড হচ্ছে…",
   "Start": "শুরু",
-  "Reset": "রিসেট করুন",
   "My programme": "আমার প্রোগ্রাম",
   "Overall wellbeing": "সামগ্রিক সুস্থতা",
   "Wellbeing": "সুস্থতা",
@@ -2608,11 +2607,7 @@
   "{{milestone}}% Complete": "{{milestone}}% সম্পন্ন",
   "{{done}} of {{total}} modules completed": "{{total}}টির মধ্যে {{done}}টি মডিউল সম্পন্ন",
   "References": "তথ্যসূত্র",
-  "Steps: {{done}} of {{total}} done": "ধাপ: {{total}}টির মধ্যে {{done}}টি সম্পন্ন",
   "Practice complete. Nice work taking the time.": "অনুশীলন সম্পন্ন। সময় দিয়েছেন, খুব ভালো।",
-  "Practice timer": "অনুশীলনের টাইমার",
-  "Timer length": "টাইমারের সময়",
-  "Time is up": "সময় শেষ",
   "See all {{number}} steps": "সবগুলো ধাপ দেখুন ({{number}})",
   "Your courses": "আপনার কোর্স",
   "Pick up where you left off.": "যেখানে থেমেছিলেন, সেখান থেকে শুরু করুন।",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "চিন্তা নিয়ে কাজ",
   "Feelings and habits": "অনুভূতি ও অভ্যাস",
   "People and connection": "মানুষ ও সংযোগ",
-  "Now try this": "এবার এটা চেষ্টা করুন",
   "Self-kindness": "নিজের প্রতি সদয়তা",
   "Mood lifters": "মন ভালো করার উপায়",
   "Focus and work": "মনোযোগ ও কাজ",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "{{number}} নম্বর পাঠ থেকে চালিয়ে যান",
   "Exercises for this course": "এই কোর্সের অনুশীলন",
   "This is self-help, not therapy or medical care.": "এটি নিজেকে সাহায্য করার উপকরণ, থেরাপি বা চিকিৎসা নয়।",
-  "Lesson {{number}} of {{total}}": "পাঠ {{number}} / {{total}}"
+  "Lesson {{number}} of {{total}}": "পাঠ {{number}} / {{total}}",
+  "Try it, if you like": "ইচ্ছে হলে চেষ্টা করুন",
+  "Finish lesson": "পাঠ শেষ করুন",
+  "Sources": "সূত্র"
 }

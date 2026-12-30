@@ -3882,11 +3882,7 @@
   "{{milestone}}% Complete": "{{milestone}} % klart",
   "{{done}} of {{total}} modules completed": "{{done}} av {{total}} moduler slutförda",
   "References": "Referenser",
-  "Steps: {{done}} of {{total}} done": "Steg: {{done}} av {{total}} klara",
   "Practice complete. Nice work taking the time.": "Övningen är klar. Fint att du tog dig tid.",
-  "Practice timer": "Övningstimer",
-  "Timer length": "Timerns längd",
-  "Time is up": "Tiden är ute",
   "See all {{number}} steps": "Se alla {{number}} steg",
   "Your courses": "Dina kurser",
   "Pick up where you left off.": "Fortsätt där du slutade.",
@@ -5364,7 +5360,6 @@
   "Change Readiness Worksheet": "Arbetsblad för förändringsberedskap",
   "Loading…": "Läser in…",
   "Start": "Börja",
-  "Reset": "Återställ",
   "My programme": "Mitt program",
   "Overall wellbeing": "Övergripande välmående",
   "Wellbeing": "Välmående",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Arbeta med tankar",
   "Feelings and habits": "Känslor och vanor",
   "People and connection": "Människor och samhörighet",
-  "Now try this": "Prova nu det här",
   "Self-kindness": "Vänlighet mot dig själv",
   "Mood lifters": "Humörhöjare",
   "Focus and work": "Fokus och arbete",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Fortsätt med lektion {{number}}",
   "Exercises for this course": "Övningar till den här kursen",
   "This is self-help, not therapy or medical care.": "Det här är självhjälp, inte terapi eller medicinsk vård.",
-  "Lesson {{number}} of {{total}}": "Lektion {{number}} av {{total}}"
+  "Lesson {{number}} of {{total}}": "Lektion {{number}} av {{total}}",
+  "Try it, if you like": "Prova, om du vill",
+  "Finish lesson": "Avsluta lektionen",
+  "Sources": "Källor"
 }

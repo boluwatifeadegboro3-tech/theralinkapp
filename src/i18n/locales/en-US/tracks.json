@@ -104,8 +104,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Let's stabilize before moving forward.",
-    "slowMessage": "We're taking it slower. That's okay.",
-    "lowDaysCount": "Low days count. This is enough for today."
+    "slowMessage": "We're taking it slower. That's okay."
   },
   "trackDetailView": {
     "crisisNoteBody": "If you are in crisis or thinking about self-harm, please use the <1>Get Help Now</1> page for immediate support.",
@@ -128,62 +127,20 @@
     "ariaRemove": "Remove from favorites",
     "ariaAdd": "Add to favorites"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Find a comfortable position. Let your shoulders drop.",
-      "t15": "Begin to notice your breathing. No need to change it.",
-      "t30": "With each exhale, let go a little more.",
-      "t45": "You're doing great. Just be here.",
-      "t60": "Halfway there. Notice how your body feels now.",
-      "t75": "Let any thoughts pass like clouds.",
-      "t90": "Returning your attention to this moment.",
-      "t105": "Almost there. You stayed with it."
-    },
-    "practiceComplete": "Practice Complete",
-    "stayedPresent": "You stayed present for {{minutes}} minutes. That takes strength.",
-    "breatheIn": "Breathe in...",
-    "hold": "Hold...",
-    "breatheOut": "Breathe out...",
-    "noPressure": "No pressure. Close anytime."
-  },
   "lessonCard": {
     "audioIssueTitle": "Audio playback issue",
-    "srLessonNumber": "Lesson {{number}}: ",
     "ttsLessonIntro": "Lesson {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Exercise: {{name}}. ",
     "ttsPurposePrefix": "Purpose: {{purpose}}. ",
     "ariaLoadingAudio": "Loading audio",
     "ariaPauseAudio": "Pause audio",
-    "ariaPlayAudio": "Play audio for this lesson",
-    "exerciseLabel": "Exercise",
-    "purposeLabel": "Purpose: {{purpose}}",
-    "instructionsLabel": "Instructions"
+    "ariaPlayAudio": "Play audio for this lesson"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Morning",
-      "midday": "Midday",
-      "evening": "Evening",
-      "anytime": "Anytime"
-    },
-    "audioIssueTitle": "Audio playback issue",
-    "lessonFallbackTitle": "Lesson {{number}}",
-    "lessonProgress": "Lesson {{current}} of {{total}}",
-    "goToLesson": "Go to lesson {{number}}",
     "previous": "Previous",
     "next": "Next",
-    "takeYourTime": "Take your time with each lesson.",
-    "whyThisHappens": "Why this happens",
-    "whatToDo": "What to do",
-    "suggestedTime": "Suggested time: {{time}}",
-    "estimatedDuration": "~5 min",
     "todaysAction": "Today's action",
     "lowEnergyPrefix": "If today feels heavy, this still counts:",
-    "buildingPattern": "Each time you practice this, you're building a pattern your mind can rely on.",
-    "enoughForNow": "This is enough for now.",
-    "pause": "Pause",
-    "listen": "Listen",
-    "ttsWhyThisHappens": "Why this happens.",
     "ttsWhatToDo": "What to do.",
     "ttsLowEnergyPrefix": "If today feels heavy, this still counts: {{option}}"
   },
@@ -197,10 +154,7 @@
   },
   "moduleView": {
     "backToTrack": "Back to {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Lesson {{current}} of {{total}}",
-    "practiceWithGuidance": "Practice with Guidance (2 min)",
-    "completed": "Completed",
-    "markAsComplete": "Mark as Complete"
+    "completed": "Completed"
   },
   "outcomeStatement": {
     "position": {
@@ -211,12 +165,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "When this was hard before, this helped"
-  },
-  "timeAnchorBadge": {
-    "morning": "Morning anchor",
-    "midday": "Midday reset",
-    "evening": "Evening wind-down",
-    "anytime": "Anytime"
   },
   "trackCompletionScreen": {
     "title": "You completed this track",

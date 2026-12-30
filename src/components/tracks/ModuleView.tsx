@@ -1,138 +1,138 @@
-import { useState } from 'react';
-import { ArrowLeft, CheckCircle2 } from 'lucide-react';
-import { Card, CardHeader, CardContent, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { ModuleContent, type LessonExercise } from './ModuleContent';
-import { AdaptivePacingBanner } from './AdaptivePacingBanner';
-import { PastSuccessRecall } from './PastSuccessRecall';
-import { TimeAnchorBadge } from './TimeAnchorBadge';
-import { BookmarkButton } from './BookmarkButton';
-import type { Track, Module, TrackProgress } from './types';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
+import { DesktopShell } from '@/components/layout/DesktopShell';
+import { useBackOverride } from '@/lib/backOverride';
 import { useReading } from '@/hooks/useReading';
-import { ReadingNotice } from '@/components/library/ReadingNotice';
-import { expandProgrammeEducation } from '@/lib/programmeEducation';
+import { lessonPages } from '@/lib/lessonPages';
+import { useSay } from '@/i18n/plain';
+import { cn } from '@/lib/utils';
+import { BookmarkButton } from './BookmarkButton';
+import { LessonPage, roundButton } from './LessonPage';
+import { PastSuccessRecall } from './PastSuccessRecall';
+import type { Track, Module } from './types';
 
 interface ModuleViewProps {
   track: Track;
   module: Module;
   trackModules: Module[];
-  trackProgress: TrackProgress | null;
   helpfulActions: string[];
   bookmarkedModules: Set<string>;
   isCompleted: boolean;
   onBack: () => void;
-  onComplete: () => void;
-  onSilentTimer: (exercise?: LessonExercise) => void;
+  onComplete: () => void | Promise<void>;
   onBookmarkToggle: (isBookmarked: boolean) => void;
+  /** Page to open on, so a course continues where the person stopped. */
   initialLessonIndex?: number;
+  /** Reports each page change so the place can be saved. */
   onLessonIndexChange?: (index: number) => void;
 }
 
+/** A lesson, one page at a time, with one button that goes on. */
 export function ModuleView({
   track,
   module,
   trackModules,
-  trackProgress,
   helpfulActions,
   bookmarkedModules,
   isCompleted,
   onBack,
   onComplete,
-  onSilentTimer,
   onBookmarkToggle,
-  initialLessonIndex,
+  initialLessonIndex = 0,
   onLessonIndexChange,
 }: ModuleViewProps) {
   const { t } = useTranslation('tracks');
+  const say = useSay();
   const { read } = useReading();
-  const currentIndex = trackModules.findIndex((m) => m.id === module.id);
-  const [lessonState, setLessonState] = useState<{ isLast: boolean; exercise: LessonExercise | null; fallbackText: string }>({ isLast: false, exercise: null, fallbackText: '' });
+  useBackOverride(onBack);
 
-  // Education + Solution structure
-  const whyThisHappens = expandProgrammeEducation(module.title, module.content_text || '', module.id);
-  const todaysAction = module.minimum_viable_action || '';
-  const lowEnergyOption = module.low_energy_option;
+  const { pages, sources } = useMemo(() => lessonPages(module), [module]);
+  const [index, setIndex] = useState(() => Math.max(0, Math.min(initialLessonIndex, pages.length - 1)));
+  const [moved, setMoved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    onLessonIndexChange?.(index);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a page change moves the saved place
+  }, [index]);
+
+  const goTo = (next: number) => {
+    if (next === index) return;
+    setMoved(true);
+    setIndex(next);
+    window.scrollTo({ top: 0 });
+  };
+  const finish = async () => {
+    if (saving) return;
+    setSaving(true);
+    try { await onComplete(); } finally { setSaving(false); }
+  };
+
+  const position = trackModules.findIndex((m) => m.id === module.id);
+  const isLast = index === pages.length - 1;
+  const action = module.minimum_viable_action?.trim();
+  // Older lessons are one text with an action beside it.
+  const plain = pages.length === 1 && !pages[0].title;
+  const wide = 'h-auto min-h-[52px] w-full whitespace-normal rounded-full px-6 py-3 text-base';
 
   return (
-    <div className="min-h-screen bg-background py-8 px-4">
-      <div className="max-w-2xl mx-auto">
-        <button
-          onClick={onBack}
-          className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {t('moduleView.backToTrack', { trackName: read(track.name) })}
-        </button>
+    <div className="min-h-screen bg-background">
+      <DesktopShell>
+        <main className="px-5 pb-16 pt-4 md:pt-8">
+          <div>
+            <div className="mx-auto max-w-2xl">
+              <LessonPage
+                key={index}
+                page={pages[index]}
+                lessonTitle={module.title}
+                index={index}
+                total={pages.length}
+                place={say('Lesson {{number}} of {{total}}', { number: position + 1, total: trackModules.length })}
+                moved={moved}
+                alsoSpoken={plain && action ? ` ${t('moduleContent.ttsWhatToDo')} ${read(action)}. ${module.low_energy_option ? t('moduleContent.ttsLowEnergyPrefix', { option: read(module.low_energy_option) }) : ''}` : undefined}
+                onBack={onBack}
+                onGoTo={goTo}
+                bookmark={<BookmarkButton moduleId={module.id} isBookmarked={bookmarkedModules.has(module.id)} onToggle={onBookmarkToggle} className={roundButton} />}
+              >
+                {plain && action && (
+                  <section className="mt-7 rounded-[22px] border border-card-border bg-card p-[18px]">
+                    <h2 className="font-sans text-sm font-normal text-muted-foreground">{t('moduleContent.todaysAction')}</h2>
+                    <p className="mt-1.5 text-[17px] leading-7 text-foreground">{read(action)}</p>
+                    {module.low_energy_option && (
+                      <p className="mt-3 border-t border-border pt-3 text-[15px] leading-6 text-muted-foreground">{t('moduleContent.lowEnergyPrefix')} {read(module.low_energy_option)}</p>
+                    )}
+                  </section>
+                )}
+                {index === 0 && position === 0 && <PastSuccessRecall actions={helpfulActions} />}
 
-        {/* Adaptive pacing banner */}
-        {trackProgress?.pacing_mode && trackProgress.pacing_mode !== 'normal' && (
-          <div className="mb-4">
-            <AdaptivePacingBanner pacingMode={trackProgress.pacing_mode} />
-          </div>
-        )}
+                {!isLast ? (
+                  <Button className={cn('mt-5', wide)} onClick={() => goTo(index + 1)}>{t('moduleContent.next')}</Button>
+                ) : isCompleted ? (
+                  <Button className={cn('mt-5', wide)} onClick={onBack}>{t('moduleView.backToTrack', { trackName: read(track.name) })}</Button>
+                ) : (
+                  <Button className={cn('mt-5', wide)} disabled={saving} onClick={() => { void finish(); }}>{say('Finish lesson')}</Button>
+                )}
+                {index > 0 && (
+                  <Button variant="ghost" className="mt-1.5 h-11 w-full rounded-full text-[15px] text-muted-foreground" onClick={() => goTo(index - 1)}>{t('moduleContent.previous')}</Button>
+                )}
 
-        {/* Past success recall for returning users */}
-        {helpfulActions.length > 0 && currentIndex === 0 && (
-          <div className="mb-4">
-            <PastSuccessRecall actions={helpfulActions} />
-          </div>
-        )}
-
-        <Card className="animate-scale-in">
-          <CardHeader className="space-y-3">
-            <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-              {t('moduleView.trackLessonProgress', { trackName: read(track.name), current: currentIndex + 1, total: trackModules.length })}
-            </p>
-            <CardTitle className="text-2xl leading-snug">{read(module.title)}</CardTitle>
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              {module.time_anchor && <TimeAnchorBadge anchor={module.time_anchor} />}
-              <BookmarkButton
-                moduleId={module.id}
-                isBookmarked={bookmarkedModules.has(module.id)}
-                onToggle={onBookmarkToggle}
-              />
+                {isLast && sources.length > 0 && (
+                  <details className="mt-3 px-1 text-[15px] leading-6 text-muted-foreground">
+                    <summary className="cursor-pointer py-2.5 text-center">{say('Sources')}</summary>
+                    <ul className="mt-2 space-y-2.5 text-start text-sm">
+                      {sources.map((s, i) => (
+                        <li key={i} className="break-words">
+                          {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{s.citation}</a> : s.citation}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </LessonPage>
             </div>
-          </CardHeader>
-          <CardContent>
-            <ReadingNotice className="mb-6" />
-            {/* Education + Solution module content structure */}
-            <ModuleContent key={module.id}
-              whyThisHappens={whyThisHappens}
-              todaysAction={todaysAction}
-              lowEnergyOption={lowEnergyOption}
-              timeAnchor={module.time_anchor}
-              onLessonState={setLessonState}
-              initialLessonIndex={initialLessonIndex}
-              onLessonIndexChange={onLessonIndexChange}
-              courseName={track.name}
-            />
-
-
-            <div className="mt-6">
-              {isCompleted ? (
-                <div className="flex items-center gap-2 text-success justify-center">
-                  <CheckCircle2 className="h-5 w-5" />
-                  <span className="font-medium">{t('moduleView.completed')}</span>
-                </div>
-              ) : lessonState.isLast ? (
-                <Button
-                  variant="hero"
-                  className="w-full"
-                  onClick={onComplete}
-                >
-                  {t('moduleView.completeAndContinue', 'Complete module and continue')}
-                  <CheckCircle2 className="h-4 w-4" />
-                </Button>
-              ) : (
-                <p className="text-center text-xs text-muted-foreground">
-                  {t('moduleView.finishLessonsFirst', 'Read every lesson to finish this module.')}
-                </p>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+        </main>
+      </DesktopShell>
     </div>
   );
 }

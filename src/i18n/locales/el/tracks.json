@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Ας σταθεροποιηθούμε πριν προχωρήσουμε.",
-    "slowMessage": "Πηγαίνουμε πιο αργά. Αυτό είναι εντάξει.",
-    "lowDaysCount": "Και οι δύσκολες μέρες μετράνε. Αυτό αρκεί για σήμερα."
+    "slowMessage": "Πηγαίνουμε πιο αργά. Αυτό είναι εντάξει."
   },
   "trackDetailView": {
     "crisisNoteBody": "Αν βρίσκεστε σε κρίση ή σκέφτεστε αυτοτραυματισμό, χρησιμοποιήστε τη σελίδα <1>Λάβετε Βοήθεια Τώρα</1> για άμεση υποστήριξη.",
@@ -184,69 +183,22 @@
     "ariaRemove": "Αφαίρεση από τα αγαπημένα",
     "ariaAdd": "Προσθήκη στα αγαπημένα"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Βρείτε μια άνετη θέση. Αφήστε τους ώμους σας να χαλαρώσουν.",
-      "t15": "Αρχίστε να παρατηρείτε την αναπνοή σας. Δεν χρειάζεται να την αλλάξετε.",
-      "t30": "Με κάθε εκπνοή, αφεθείτε λίγο περισσότερο.",
-      "t45": "Τα πάτε υπέροχα. Απλώς να είστε εδώ.",
-      "t60": "Στα μισά του δρόμου. Παρατηρήστε πώς αισθάνεται τώρα το σώμα σας.",
-      "t75": "Αφήστε κάθε σκέψη να περάσει σαν σύννεφο.",
-      "t90": "Επαναφέρετε την προσοχή σας σε αυτή τη στιγμή.",
-      "t105": "Σχεδόν τελειώσαμε. Μείνατε σε αυτό."
-    },
-    "practiceComplete": "Η Εξάσκηση Ολοκληρώθηκε",
-    "stayedPresent": "Μείνατε παρόντες για {{minutes}} λεπτά. Αυτό απαιτεί δύναμη.",
-    "breatheIn": "Εισπνεύστε...",
-    "hold": "Κρατήστε...",
-    "breatheOut": "Εκπνεύστε...",
-    "noPressure": "Χωρίς πίεση. Κλείστε το οποιαδήποτε στιγμή.",
-    "finish": "Τέλος",
-    "stepOf": "Βήμα {{current}} από {{total}}",
-    "nextStep": "Επόμενο βήμα"
-  },
   "lessonCard": {
     "audioIssueTitle": "Πρόβλημα αναπαραγωγής ήχου",
-    "srLessonNumber": "Μάθημα {{number}}: ",
     "ttsLessonIntro": "Μάθημα {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Άσκηση: {{name}}. ",
     "ttsPurposePrefix": "Σκοπός: {{purpose}}. ",
     "ariaLoadingAudio": "Φόρτωση ήχου",
     "ariaPauseAudio": "Παύση ήχου",
-    "ariaPlayAudio": "Αναπαραγωγή ήχου για αυτό το μάθημα",
-    "exerciseLabel": "Άσκηση",
-    "purposeLabel": "Σκοπός: {{purpose}}",
-    "instructionsLabel": "Οδηγίες",
-    "optionalPractice": "Προαιρετική εξάσκηση"
+    "ariaPlayAudio": "Αναπαραγωγή ήχου για αυτό το μάθημα"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Πρωί",
-      "midday": "Μεσημέρι",
-      "evening": "Βράδυ",
-      "anytime": "Οποτεδήποτε"
-    },
-    "audioIssueTitle": "Πρόβλημα αναπαραγωγής ήχου",
-    "lessonFallbackTitle": "Μάθημα {{number}}",
-    "lessonProgress": "Μάθημα {{current}} από {{total}}",
-    "goToLesson": "Μετάβαση στο μάθημα {{number}}",
     "previous": "Προηγούμενο",
     "next": "Επόμενο",
-    "takeYourTime": "Πάρτε τον χρόνο σας με κάθε μάθημα.",
-    "whyThisHappens": "Γιατί συμβαίνει αυτό",
-    "whatToDo": "Τι να κάνετε",
-    "suggestedTime": "Προτεινόμενη ώρα: {{time}}",
-    "estimatedDuration": "~5 λεπτά",
     "todaysAction": "Η σημερινή ενέργεια",
     "lowEnergyPrefix": "Αν η σημερινή μέρα είναι βαριά, και αυτό μετράει:",
-    "buildingPattern": "Κάθε φορά που το εξασκείτε, χτίζετε ένα μοτίβο στο οποίο μπορεί να βασιστεί το μυαλό σας.",
-    "enoughForNow": "Αυτό αρκεί προς το παρόν.",
-    "pause": "Παύση",
-    "listen": "Ακρόαση",
-    "ttsWhyThisHappens": "Γιατί συμβαίνει αυτό.",
     "ttsWhatToDo": "Τι να κάνετε.",
-    "ttsLowEnergyPrefix": "Αν η σημερινή μέρα είναι βαριά, και αυτό μετράει: {{option}}",
-    "references": "Αναφορές και περαιτέρω ανάγνωση"
+    "ttsLowEnergyPrefix": "Αν η σημερινή μέρα είναι βαριά, και αυτό μετράει: {{option}}"
   },
   "moduleFeedback": {
     "question": "Σας βοήθησε αυτό σήμερα;",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "Επιστροφή στο {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Μάθημα {{current}} από {{total}}",
-    "practiceWithGuidance": "Εξάσκηση με Καθοδήγηση (2 λεπτά)",
-    "completed": "Ολοκληρώθηκε",
-    "markAsComplete": "Σήμανση ως Ολοκληρωμένο",
-    "completeAndContinue": "Ολοκλήρωση ενότητας και συνέχεια",
-    "finishLessonsFirst": "Διαβάστε όλα τα μαθήματα για να ολοκληρώσετε αυτή την ενότητα."
+    "completed": "Ολοκληρώθηκε"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Όταν αυτό ήταν δύσκολο παλιότερα, αυτό βοήθησε"
-  },
-  "timeAnchorBadge": {
-    "morning": "Πρωινή άγκυρα",
-    "midday": "Μεσημεριανή επαναφορά",
-    "evening": "Βραδινή χαλάρωση",
-    "anytime": "Οποτεδήποτε"
   },
   "trackCompletionScreen": {
     "title": "Ολοκληρώσατε αυτή τη διαδρομή",

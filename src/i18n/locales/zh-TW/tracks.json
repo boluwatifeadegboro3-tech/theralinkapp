@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "讓我們先穩定下來，再繼續前進。",
-    "slowMessage": "我們正在放慢節奏，這沒關係。",
-    "lowDaysCount": "狀態不佳的日子也算數，今天做到這樣就足夠了。"
+    "slowMessage": "我們正在放慢節奏，這沒關係。"
   },
   "trackDetailView": {
     "crisisNoteBody": "如果您正處於危機中或有自我傷害的想法，請前往<1>立即獲取幫助</1>頁面獲取即時支援。",
@@ -184,69 +183,22 @@
     "ariaRemove": "從收藏中移除",
     "ariaAdd": "新增到收藏"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "找一個舒適的姿勢，讓肩膀放鬆下沉。",
-      "t15": "開始留意你的呼吸，無需刻意改變它。",
-      "t30": "每一次呼氣，都讓自己再多放鬆一點。",
-      "t45": "你做得很好，只需安住於此刻。",
-      "t60": "已經過半了，留意一下你身體現在的感覺。",
-      "t75": "讓任何念頭像雲一樣飄過。",
-      "t90": "把注意力帶回到這一刻。",
-      "t105": "快到了，你一直堅持了下來。"
-    },
-    "practiceComplete": "練習完成",
-    "stayedPresent": "你保持專注了 {{minutes}} 分鐘，這需要力量。",
-    "breatheIn": "吸氣...",
-    "hold": "屏息...",
-    "breatheOut": "呼氣...",
-    "noPressure": "沒有壓力，隨時可以關閉。",
-    "finish": "完成",
-    "stepOf": "第 {{current}} 步，共 {{total}} 步",
-    "nextStep": "下一步"
-  },
   "lessonCard": {
     "audioIssueTitle": "音訊播放出現問題",
-    "srLessonNumber": "第 {{number}} 課：",
     "ttsLessonIntro": "第 {{number}} 課。{{title}}。{{content}}。",
     "ttsExercisePrefix": " 練習：{{name}}。",
     "ttsPurposePrefix": "目的：{{purpose}}。",
     "ariaLoadingAudio": "正在載入音訊",
     "ariaPauseAudio": "暫停音訊",
-    "ariaPlayAudio": "播放本課音訊",
-    "exerciseLabel": "練習",
-    "purposeLabel": "目的：{{purpose}}",
-    "instructionsLabel": "操作說明",
-    "optionalPractice": "選做練習"
+    "ariaPlayAudio": "播放本課音訊"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "早晨",
-      "midday": "中午",
-      "evening": "傍晚",
-      "anytime": "任意時間"
-    },
-    "audioIssueTitle": "音訊播放出現問題",
-    "lessonFallbackTitle": "第 {{number}} 課",
-    "lessonProgress": "第 {{current}} 課，共 {{total}} 課",
-    "goToLesson": "前往第 {{number}} 課",
     "previous": "上一課",
     "next": "下一課",
-    "takeYourTime": "每一課都請慢慢來。",
-    "whyThisHappens": "為什麼會這樣",
-    "whatToDo": "該怎麼做",
-    "suggestedTime": "建議時間：{{time}}",
-    "estimatedDuration": "約 5 分鐘",
     "todaysAction": "今日行動",
     "lowEnergyPrefix": "如果今天感覺特別沉重，做到這一點也算數：",
-    "buildingPattern": "每次練習，你都在為自己的心智建立一種可以依靠的模式。",
-    "enoughForNow": "現在做到這些就足夠了。",
-    "pause": "暫停",
-    "listen": "收聽",
-    "ttsWhyThisHappens": "為什麼會這樣。",
     "ttsWhatToDo": "該怎麼做。",
-    "ttsLowEnergyPrefix": "如果今天感覺特別沉重，做到這一點也算數：{{option}}",
-    "references": "參考資料與延伸閱讀"
+    "ttsLowEnergyPrefix": "如果今天感覺特別沉重，做到這一點也算數：{{option}}"
   },
   "moduleFeedback": {
     "question": "今天這個對你有幫助嗎？",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "返回{{trackName}}",
-    "trackLessonProgress": "{{trackName}} · 第 {{current}} 課，共 {{total}} 課",
-    "practiceWithGuidance": "引導練習（2 分鐘）",
-    "completed": "已完成",
-    "markAsComplete": "標記為完成",
-    "completeAndContinue": "完成單元並繼續",
-    "finishLessonsFirst": "讀完所有課程才能完成此單元。"
+    "completed": "已完成"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "上次遇到困難時，這個方法幫助過你"
-  },
-  "timeAnchorBadge": {
-    "morning": "晨間錨點",
-    "midday": "午間重置",
-    "evening": "夜間放鬆",
-    "anytime": "任意時間"
   },
   "trackCompletionScreen": {
     "title": "你完成了這門課程",

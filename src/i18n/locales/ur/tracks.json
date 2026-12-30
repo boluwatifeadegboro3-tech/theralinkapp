@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "آگے بڑھنے سے پہلے آئیں مستحکم ہوں۔",
-    "slowMessage": "ہم اسے آہستہ لے رہے ہیں۔ یہ ٹھیک ہے۔",
-    "lowDaysCount": "کم دن شمار ہوتے ہیں۔ آج کے لیے یہ کافی ہے۔"
+    "slowMessage": "ہم اسے آہستہ لے رہے ہیں۔ یہ ٹھیک ہے۔"
   },
   "trackDetailView": {
     "crisisNoteBody": "اگر آپ بحران میں ہیں یا خود کو نقصان پہنچانے کا سوچ رہے ہیں، تو براہ کرم فوری مدد کے لیے <1>ابھی مدد حاصل کریں</1> صفحہ استعمال کریں۔",
@@ -184,69 +183,22 @@
     "ariaRemove": "پسندیدہ سے ہٹائیں",
     "ariaAdd": "پسندیدہ میں شامل کریں"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "ایک آرام دہ پوزیشن تلاش کریں۔ اپنے کندھوں کو ڈھیلا ہونے دیں۔",
-      "t15": "اپنی سانس پر توجہ دینا شروع کریں۔ اسے بدلنے کی ضرورت نہیں۔",
-      "t30": "ہر سانس باہر نکالنے کے ساتھ، تھوڑا اور چھوڑ دیں۔",
-      "t45": "آپ بہت اچھا کر رہے ہیں۔ فقط یہاں رہیں۔",
-      "t60": "آدھا راستہ طے ہو گیا۔ دیکھیں اب آپ کا جسم کیسا محسوس کرتا ہے۔",
-      "t75": "کسی بھی خیال کو بادلوں کی طرح گزرنے دیں۔",
-      "t90": "اپنی توجہ اس لحظے کی طرف واپس لائیں۔",
-      "t105": "تقریباً ہو گیا۔ آپ اس کے ساتھ رہے۔"
-    },
-    "practiceComplete": "مشق مکمل",
-    "stayedPresent": "آپ {{minutes}} منٹ تک موجود رہے۔ اس کے لیے طاقت درکار ہے۔",
-    "breatheIn": "سانس اندر لیں...",
-    "hold": "روکیں...",
-    "breatheOut": "سانس باہر نکالیں...",
-    "noPressure": "کوئی دباؤ نہیں۔ کسی بھی وقت بند کریں۔",
-    "finish": "ختم کریں",
-    "stepOf": "{{total}} میں سے مرحلہ {{current}}",
-    "nextStep": "اگلا قدم"
-  },
   "lessonCard": {
     "audioIssueTitle": "آڈیو پلے بیک کا مسئلہ",
-    "srLessonNumber": "سبق {{number}}: ",
     "ttsLessonIntro": "سبق {{number}}۔ {{title}}۔ {{content}}۔",
     "ttsExercisePrefix": " مشق: {{name}}۔ ",
     "ttsPurposePrefix": "مقصد: {{purpose}}۔ ",
     "ariaLoadingAudio": "آڈیو لوڈ ہو رہی ہے",
     "ariaPauseAudio": "آڈیو روکیں",
-    "ariaPlayAudio": "اس سبق کے لیے آڈیو چلائیں",
-    "exerciseLabel": "مشق",
-    "purposeLabel": "مقصد: {{purpose}}",
-    "instructionsLabel": "ہدایات",
-    "optionalPractice": "اختیاری مشق"
+    "ariaPlayAudio": "اس سبق کے لیے آڈیو چلائیں"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "صبح",
-      "midday": "دوپہر",
-      "evening": "شام",
-      "anytime": "کسی بھی وقت"
-    },
-    "audioIssueTitle": "آڈیو پلے بیک کا مسئلہ",
-    "lessonFallbackTitle": "سبق {{number}}",
-    "lessonProgress": "سبق {{current}} از {{total}}",
-    "goToLesson": "سبق {{number}} پر جائیں",
     "previous": "پچھلا",
     "next": "اگلا",
-    "takeYourTime": "ہر سبق کے لیے اپنا وقت لیں۔",
-    "whyThisHappens": "یہ کیوں ہوتا ہے",
-    "whatToDo": "کیا کریں",
-    "suggestedTime": "تجویز کردہ وقت: {{time}}",
-    "estimatedDuration": "~5 منٹ",
     "todaysAction": "آج کا عمل",
     "lowEnergyPrefix": "اگر آج بھاری لگ رہا ہے، تو یہ پھر بھی شمار ہوتا ہے:",
-    "buildingPattern": "جب بھی آپ اس کی مشق کرتے ہیں، آپ ایک ایسا نمونہ بنا رہے ہیں جس پر آپ کا ذہن انحصار کر سکتا ہے۔",
-    "enoughForNow": "ابھی کے لیے یہ کافی ہے۔",
-    "pause": "روکیں",
-    "listen": "سنیں",
-    "ttsWhyThisHappens": "یہ کیوں ہوتا ہے۔",
     "ttsWhatToDo": "کیا کریں۔",
-    "ttsLowEnergyPrefix": "اگر آج بھاری لگ رہا ہے، تو یہ پھر بھی شمار ہوتا ہے: {{option}}",
-    "references": "حوالہ جات اور مزید مطالعہ"
+    "ttsLowEnergyPrefix": "اگر آج بھاری لگ رہا ہے، تو یہ پھر بھی شمار ہوتا ہے: {{option}}"
   },
   "moduleFeedback": {
     "question": "کیا آج اس نے مدد کی؟",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "{{trackName}} پر واپس جائیں",
-    "trackLessonProgress": "{{trackName}} · سبق {{current}} از {{total}}",
-    "practiceWithGuidance": "رہنمائی کے ساتھ مشق کریں (2 منٹ)",
-    "completed": "مکمل",
-    "markAsComplete": "مکمل کے طور پر نشان زد کریں",
-    "completeAndContinue": "ماڈیول مکمل کریں اور جاری رکھیں",
-    "finishLessonsFirst": "یہ ماڈیول مکمل کرنے کے لیے ہر سبق پڑھیں۔"
+    "completed": "مکمل"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "جب یہ پہلے مشکل تھا، اس نے مدد کی"
-  },
-  "timeAnchorBadge": {
-    "morning": "صبح کا اینکر",
-    "midday": "دوپہر کا ریسیٹ",
-    "evening": "شام کا سکون",
-    "anytime": "کسی بھی وقت"
   },
   "trackCompletionScreen": {
     "title": "آپ نے یہ ٹریک مکمل کر لیا",

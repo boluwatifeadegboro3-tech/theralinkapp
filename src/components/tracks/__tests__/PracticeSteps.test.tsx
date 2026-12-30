@@ -9,7 +9,8 @@ describe('PracticeSteps', () => {
     const { container } = render(<PracticeSteps steps={['Breathe in', 'Breathe out']} storageKey="t1" />);
     const boxes = screen.getAllByRole('checkbox');
     fireEvent.click(boxes[0]);
-    expect(screen.getByText(/1 of 2 done/)).toBeTruthy();
+    expect(boxes[0]).toHaveAttribute("aria-checked", "true");
+    expect(screen.queryByRole("status")).toBeNull();
     fireEvent.click(boxes[1]);
     expect(screen.getByRole('status').textContent).toMatch(/Practice complete/);
     expect(await axe(container)).toHaveNoViolations();

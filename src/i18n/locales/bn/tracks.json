@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "এগিয়ে যাওয়ার আগে চলুন স্থির হই।",
-    "slowMessage": "আমরা এটি ধীরে নিচ্ছি। সেটা ঠিক আছে।",
-    "lowDaysCount": "নিম্ন দিনও গণনা করা হয়। আজকের জন্য এটিই যথেষ্ট।"
+    "slowMessage": "আমরা এটি ধীরে নিচ্ছি। সেটা ঠিক আছে।"
   },
   "trackDetailView": {
     "crisisNoteBody": "আপনি সংকটে থাকলে বা আত্ম-ক্ষতির কথা ভাবলে, তাৎক্ষণিক সহায়তার জন্য অনুগ্রহ করে <1>এখনই সাহায্য নিন</1> পেজ ব্যবহার করুন।",
@@ -184,69 +183,22 @@
     "ariaRemove": "পছন্দের তালিকা থেকে অপসারণ করুন",
     "ariaAdd": "পছন্দের তালিকায় যুক্ত করুন"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "একটি আরামদায়ক অবস্থান খুঁজুন। আপনার কাঁধ শিথিল করুন।",
-      "t15": "আপনার শ্বাস-প্রশ্বাস লক্ষ্য করা শুরু করুন। এটি বদলানোর প্রয়োজন নেই।",
-      "t30": "প্রতিটি শ্বাস ছাড়ার সাথে, আরও কিছুটা ছেড়ে দিন।",
-      "t45": "আপনি দারুণ করছেন। শুধু এখানে থাকুন।",
-      "t60": "অর্ধেক হয়ে গেছে। এখন আপনার শরীর কেমন অনুভব করছে লক্ষ্য করুন।",
-      "t75": "যেকোনো চিন্তাকে মেঘের মতো চলে যেতে দিন।",
-      "t90": "আপনার মনোযোগ এই মুহূর্তে ফিরিয়ে আনা।",
-      "t105": "প্রায় হয়ে গেছে। আপনি এর সাথে থেকেছেন।"
-    },
-    "practiceComplete": "অনুশীলন সম্পন্ন",
-    "stayedPresent": "আপনি {{minutes}} মিনিট উপস্থিত থেকেছেন। এর জন্য শক্তি প্রয়োজন।",
-    "breatheIn": "শ্বাস নিন...",
-    "hold": "ধরে রাখুন...",
-    "breatheOut": "শ্বাস ছাড়ুন...",
-    "noPressure": "কোনো চাপ নেই। যেকোনো সময় বন্ধ করুন।",
-    "finish": "শেষ করুন",
-    "stepOf": "{{total}}টির মধ্যে ধাপ {{current}}",
-    "nextStep": "পরের ধাপ"
-  },
   "lessonCard": {
     "audioIssueTitle": "অডিও প্লেব্যাক সমস্যা",
-    "srLessonNumber": "পাঠ {{number}}: ",
     "ttsLessonIntro": "পাঠ {{number}}। {{title}}। {{content}}।",
     "ttsExercisePrefix": " অনুশীলন: {{name}}। ",
     "ttsPurposePrefix": "উদ্দেশ্য: {{purpose}}। ",
     "ariaLoadingAudio": "অডিও লোড হচ্ছে",
     "ariaPauseAudio": "অডিও বিরতি দিন",
-    "ariaPlayAudio": "এই পাঠের জন্য অডিও চালান",
-    "exerciseLabel": "অনুশীলন",
-    "purposeLabel": "উদ্দেশ্য: {{purpose}}",
-    "instructionsLabel": "নির্দেশনা",
-    "optionalPractice": "ঐচ্ছিক অনুশীলন"
+    "ariaPlayAudio": "এই পাঠের জন্য অডিও চালান"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "সকাল",
-      "midday": "দুপুর",
-      "evening": "সন্ধ্যা",
-      "anytime": "যেকোনো সময়"
-    },
-    "audioIssueTitle": "অডিও প্লেব্যাক সমস্যা",
-    "lessonFallbackTitle": "পাঠ {{number}}",
-    "lessonProgress": "পাঠ {{current}}/{{total}}",
-    "goToLesson": "পাঠ {{number}}-এ যান",
     "previous": "পূর্ববর্তী",
     "next": "পরবর্তী",
-    "takeYourTime": "প্রতিটি পাঠে আপনার সময় নিন।",
-    "whyThisHappens": "এটি কেন ঘটে",
-    "whatToDo": "কী করবেন",
-    "suggestedTime": "প্রস্তাবিত সময়: {{time}}",
-    "estimatedDuration": "~৫ মিনিট",
     "todaysAction": "আজকের কাজ",
     "lowEnergyPrefix": "আজ ভারী মনে হলে, এটি এখনও গণনা করে:",
-    "buildingPattern": "প্রতিবার আপনি এটি অনুশীলন করেন, আপনি একটি প্যাটার্ন গড়ে তুলছেন যার উপর আপনার মন নির্ভর করতে পারে।",
-    "enoughForNow": "এখনকার জন্য এটিই যথেষ্ট।",
-    "pause": "বিরতি দিন",
-    "listen": "শুনুন",
-    "ttsWhyThisHappens": "এটি কেন ঘটে।",
     "ttsWhatToDo": "কী করবেন।",
-    "ttsLowEnergyPrefix": "আজ ভারী মনে হলে, এটি এখনও গণনা করে: {{option}}",
-    "references": "তথ্যসূত্র ও আরও পড়ার বিষয়"
+    "ttsLowEnergyPrefix": "আজ ভারী মনে হলে, এটি এখনও গণনা করে: {{option}}"
   },
   "moduleFeedback": {
     "question": "আজ এটি কি সাহায্য করেছে?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "{{trackName}}-এ ফিরে যান",
-    "trackLessonProgress": "{{trackName}} · পাঠ {{current}}/{{total}}",
-    "practiceWithGuidance": "গাইডেন্সের সাথে অনুশীলন করুন (২ মিনিট)",
-    "completed": "সম্পন্ন হয়েছে",
-    "markAsComplete": "সম্পন্ন বলে চিহ্নিত করুন",
-    "completeAndContinue": "মডিউল সম্পন্ন করে এগিয়ে যান",
-    "finishLessonsFirst": "এই মডিউল শেষ করতে প্রতিটি পাঠ পড়ুন।"
+    "completed": "সম্পন্ন হয়েছে"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "আগে যখন এটি কঠিন ছিল, এটি সাহায্য করেছিল"
-  },
-  "timeAnchorBadge": {
-    "morning": "সকালের নির্দেশক",
-    "midday": "দুপুরের রিসেট",
-    "evening": "সন্ধ্যার বিশ্রাম",
-    "anytime": "যেকোনো সময়"
   },
   "trackCompletionScreen": {
     "title": "আপনি এই ট্র্যাকটি সম্পন্ন করেছেন",

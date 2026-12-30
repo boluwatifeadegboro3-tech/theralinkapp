@@ -175,69 +175,22 @@
     "ariaRemove": "إزالة من المفضلة",
     "ariaAdd": "إضافة إلى المفضلة"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "اتخذ وضعية مريحة. دع كتفيك يرتخيان.",
-      "t15": "ابدأ بملاحظة تنفسك. لا حاجة لتغييره.",
-      "t30": "مع كل زفير، دع نفسك تسترخي أكثر قليلاً.",
-      "t45": "أنت تبلي بلاءً حسناً. فقط كن هنا.",
-      "t60": "منتصف الطريق. لاحظ كيف يشعر جسدك الآن.",
-      "t75": "دع أي أفكار تمر كما تمر الغيوم.",
-      "t90": "أعد انتباهك إلى هذه اللحظة.",
-      "t105": "أوشكت على الانتهاء. بقيت معها."
-    },
-    "practiceComplete": "اكتمل التمرين",
-    "stayedPresent": "بقيت حاضراً لمدة {{minutes}} دقائق. هذا يتطلب قوة.",
-    "breatheIn": "شهيق...",
-    "hold": "احبس...",
-    "breatheOut": "زفير...",
-    "noPressure": "بلا ضغط. أغلق في أي وقت.",
-    "finish": "إنهاء",
-    "stepOf": "الخطوة {{current}} من {{total}}",
-    "nextStep": "الخطوة التالية"
-  },
   "lessonCard": {
     "audioIssueTitle": "مشكلة في تشغيل الصوت",
-    "srLessonNumber": "الدرس {{number}}: ",
     "ttsLessonIntro": "الدرس {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " تمرين: {{name}}. ",
     "ttsPurposePrefix": "الهدف: {{purpose}}. ",
     "ariaLoadingAudio": "جارٍ تحميل الصوت",
     "ariaPauseAudio": "إيقاف الصوت مؤقتاً",
-    "ariaPlayAudio": "تشغيل صوت هذا الدرس",
-    "exerciseLabel": "تمرين",
-    "purposeLabel": "الهدف: {{purpose}}",
-    "instructionsLabel": "التعليمات",
-    "optionalPractice": "تمرين اختياري"
+    "ariaPlayAudio": "تشغيل صوت هذا الدرس"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "الصباح",
-      "midday": "منتصف النهار",
-      "evening": "المساء",
-      "anytime": "أي وقت"
-    },
-    "audioIssueTitle": "مشكلة في تشغيل الصوت",
-    "lessonFallbackTitle": "الدرس {{number}}",
-    "lessonProgress": "الدرس {{current}} من {{total}}",
-    "goToLesson": "الانتقال إلى الدرس {{number}}",
     "previous": "السابق",
     "next": "التالي",
-    "takeYourTime": "خذ وقتك مع كل درس.",
-    "whyThisHappens": "لماذا يحدث هذا",
-    "whatToDo": "ماذا تفعل",
-    "suggestedTime": "الوقت المقترح: {{time}}",
-    "estimatedDuration": "~5 دقائق",
     "todaysAction": "خطوة اليوم",
     "lowEnergyPrefix": "إذا كان اليوم يبدو ثقيلاً، هذا لا يزال يُحتسب:",
-    "buildingPattern": "في كل مرة تمارس فيها هذا، أنت تبني نمطاً يمكن لعقلك الاعتماد عليه.",
-    "enoughForNow": "هذا يكفي الآن.",
-    "pause": "إيقاف مؤقت",
-    "listen": "استمع",
-    "ttsWhyThisHappens": "لماذا يحدث هذا.",
     "ttsWhatToDo": "ماذا تفعل.",
-    "ttsLowEnergyPrefix": "إذا كان اليوم يبدو ثقيلاً، هذا لا يزال يُحتسب: {{option}}",
-    "references": "المراجع وقراءات إضافية"
+    "ttsLowEnergyPrefix": "إذا كان اليوم يبدو ثقيلاً، هذا لا يزال يُحتسب: {{option}}"
   },
   "moduleFeedback": {
     "question": "هل ساعدك هذا اليوم؟",
@@ -249,12 +202,7 @@
   },
   "moduleView": {
     "backToTrack": "العودة إلى {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · الدرس {{current}} من {{total}}",
-    "practiceWithGuidance": "تدرّب بإرشاد (دقيقتان)",
-    "completed": "مكتمل",
-    "markAsComplete": "تحديد كمكتمل",
-    "completeAndContinue": "إكمال الوحدة والمتابعة",
-    "finishLessonsFirst": "اقرأ كل الدروس لإنهاء هذه الوحدة."
+    "completed": "مكتمل"
   },
   "outcomeStatement": {
     "position": {
@@ -265,12 +213,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "عندما كان هذا صعباً من قبل، ساعد هذا"
-  },
-  "timeAnchorBadge": {
-    "morning": "مرساة الصباح",
-    "midday": "إعادة ضبط منتصف النهار",
-    "evening": "تهدئة المساء",
-    "anytime": "أي وقت"
   },
   "trackCompletionScreen": {
     "title": "لقد أتممت هذا المسار",
@@ -330,8 +272,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "دعنا نستقر قبل المضي قدماً.",
-    "slowMessage": "نحن نتمهّل قليلاً. لا بأس بذلك.",
-    "lowDaysCount": "الأيام الصعبة تُحتسب أيضاً. هذا يكفي لليوم."
+    "slowMessage": "نحن نتمهّل قليلاً. لا بأس بذلك."
   },
   "trackDetailView": {
     "crisisNoteBody": "إذا كنت تمر بأزمة أو تفكر في إيذاء نفسك، يُرجى استخدام صفحة <1>احصل على المساعدة الآن</1> للحصول على دعم فوري.",

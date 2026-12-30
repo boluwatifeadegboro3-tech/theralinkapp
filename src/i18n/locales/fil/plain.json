@@ -1689,7 +1689,6 @@
   "Change Readiness Worksheet": "Worksheet ng Kahandaan sa Pagbabago",
   "Loading…": "Naglo-load…",
   "Start": "Magsimula",
-  "Reset": "I-reset",
   "My programme": "Ang programme ko",
   "Overall wellbeing": "Pangkalahatang kagalingan",
   "Wellbeing": "Kagalingan",
@@ -4995,11 +4994,7 @@
   "{{milestone}}% Complete": "{{milestone}}% Kumpleto",
   "{{done}} of {{total}} modules completed": "{{done}} sa {{total}} module ang nakumpleto",
   "References": "Mga sanggunian",
-  "Steps: {{done}} of {{total}} done": "Mga hakbang: {{done}} sa {{total}} ang tapos",
   "Practice complete. Nice work taking the time.": "Tapos na ang pagsasanay. Magaling na naglaan ka ng oras.",
-  "Practice timer": "Timer sa pagsasanay",
-  "Timer length": "Haba ng timer",
-  "Time is up": "Tapos na ang oras",
   "See all {{number}} steps": "Tingnan ang lahat ng {{number}} hakbang",
   "Your courses": "Ang mga kurso mo",
   "Pick up where you left off.": "Ipagpatuloy kung saan ka huminto.",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Pagharap sa mga isip",
   "Feelings and habits": "Damdamin at gawi",
   "People and connection": "Mga tao at koneksyon",
-  "Now try this": "Ngayon, subukan ito",
   "Self-kindness": "Kabaitan sa sarili",
   "Mood lifters": "Pampagaan ng loob",
   "Focus and work": "Pokus at trabaho",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Magpatuloy sa aralin {{number}}",
   "Exercises for this course": "Mga ehersisyo para sa kursong ito",
   "This is self-help, not therapy or medical care.": "Tulong sa sarili ito, hindi therapy o pangangalagang medikal.",
-  "Lesson {{number}} of {{total}}": "Aralin {{number}} ng {{total}}"
+  "Lesson {{number}} of {{total}}": "Aralin {{number}} ng {{total}}",
+  "Try it, if you like": "Subukan ito, kung gusto mo",
+  "Finish lesson": "Tapusin ang aralin",
+  "Sources": "Mga pinagmulan"
 }

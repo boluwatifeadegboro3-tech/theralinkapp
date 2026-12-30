@@ -1803,11 +1803,7 @@
   "{{milestone}}% Complete": "An Kammala {{milestone}}%",
   "{{done}} of {{total}} modules completed": "An kammala darussa {{done}} cikin {{total}}",
   "References": "Madogara",
-  "Steps: {{done}} of {{total}} done": "Matakai: an yi {{done}} cikin {{total}}",
   "Practice complete. Nice work taking the time.": "An kammala atisaye. Ka yi kyau da ka ware lokaci.",
-  "Practice timer": "Agogon atisaye",
-  "Timer length": "Tsawon lokaci",
-  "Time is up": "Lokaci ya cika",
   "See all {{number}} steps": "Duba duk matakai {{number}}",
   "Your courses": "Kwasa-kwasanka",
   "Pick up where you left off.": "Ci gaba daga inda ka tsaya.",
@@ -2680,7 +2676,6 @@
   "Change Readiness Worksheet": "Takardar Shirye don Canji",
   "Loading…": "Ana loda…",
   "Start": "Fara",
-  "Reset": "Sake Saita",
   "My programme": "Shirina",
   "Overall wellbeing": "Lafiyar Rai Gaba Ɗaya",
   "Wellbeing": "Lafiyar Rai",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Aiki da tunani",
   "Feelings and habits": "Ji da ɗabi'u",
   "People and connection": "Mutane da dangantaka",
-  "Now try this": "Yanzu gwada wannan",
   "Self-kindness": "Tausayin kai",
   "Mood lifters": "Masu ɗaga yanayi",
   "Focus and work": "Mayar da hankali da aiki",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Ci gaba da darasi na {{number}}",
   "Exercises for this course": "Atisaye na wannan kwas",
   "This is self-help, not therapy or medical care.": "Wannan taimakon kai ne, ba maganin tunani ko kulawar likita ba.",
-  "Lesson {{number}} of {{total}}": "Darasi {{number}} cikin {{total}}"
+  "Lesson {{number}} of {{total}}": "Darasi {{number}} cikin {{total}}",
+  "Try it, if you like": "Gwada shi, idan kana so",
+  "Finish lesson": "Kammala darasin",
+  "Sources": "Majiyoyi"
 }

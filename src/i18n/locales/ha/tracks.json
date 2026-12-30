@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Bari mu daidaita kafin ci gaba.",
-    "slowMessage": "Muna ɗaukar shi a hankali. Hakan yana da kyau.",
-    "lowDaysCount": "Kwanakin ƙasan ƙarfi suna da ƙima. Wannan ya isa don yau."
+    "slowMessage": "Muna ɗaukar shi a hankali. Hakan yana da kyau."
   },
   "trackDetailView": {
     "crisisNoteBody": "Idan kana cikin matsala mai tsanani ko kana tunanin cutar kai, don Allah yi amfani da shafin <1>Nemi Taimako Yanzu</1> don tallafi na nan take.",
@@ -184,69 +183,22 @@
     "ariaRemove": "Cire daga abokan zama",
     "ariaAdd": "Ƙara zuwa abokan zama"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Nemo matsayi mai daɗi. Bari kafaɗunka su saki.",
-      "t15": "Fara lura da numfashinka. Babu buƙatar canza shi.",
-      "t30": "Da kowane fitar iska, sako ƴan ƙari.",
-      "t45": "Kana yin aiki mai kyau. Kasance a nan kawai.",
-      "t60": "Kai rabin hanya. Lura da yadda jikinka yake ji yanzu.",
-      "t75": "Bari duk tunani ya wuce kamar gizagizai.",
-      "t90": "Mayar da hankalinka zuwa wannan lokaci.",
-      "t105": "Kusan kai. Ka tsaya tare dashi."
-    },
-    "practiceComplete": "An Kammala Atisaye",
-    "stayedPresent": "Ka tsaya a nan na minti {{minutes}}. Wannan yana buƙatar ƙarfi.",
-    "breatheIn": "Shaƙa iska...",
-    "hold": "Riƙe...",
-    "breatheOut": "Fitar iska...",
-    "noPressure": "Babu matsin lamba. Rufe a kowane lokaci.",
-    "finish": "Gama",
-    "stepOf": "Mataki na {{current}} cikin {{total}}",
-    "nextStep": "Mataki na gaba"
-  },
   "lessonCard": {
     "audioIssueTitle": "Matsalar kunna sauti",
-    "srLessonNumber": "Darasi {{number}}: ",
     "ttsLessonIntro": "Darasi {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Atisaye: {{name}}. ",
     "ttsPurposePrefix": "Manufa: {{purpose}}. ",
     "ariaLoadingAudio": "Ana loda sauti",
     "ariaPauseAudio": "Dakata sauti",
-    "ariaPlayAudio": "Kunna sauti don wannan darasi",
-    "exerciseLabel": "Atisaye",
-    "purposeLabel": "Manufa: {{purpose}}",
-    "instructionsLabel": "Umarni",
-    "optionalPractice": "Atisayen zaɓi"
+    "ariaPlayAudio": "Kunna sauti don wannan darasi"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Safe",
-      "midday": "Tsakar Rana",
-      "evening": "Yamma",
-      "anytime": "Kowane Lokaci"
-    },
-    "audioIssueTitle": "Matsalar kunna sauti",
-    "lessonFallbackTitle": "Darasi {{number}}",
-    "lessonProgress": "Darasi {{current}} na {{total}}",
-    "goToLesson": "Je zuwa darasi {{number}}",
     "previous": "Na Baya",
     "next": "Na Gaba",
-    "takeYourTime": "Ɗauki lokacinka da kowane darasi.",
-    "whyThisHappens": "Me ya sa wannan yake faruwa",
-    "whatToDo": "Me za a yi",
-    "suggestedTime": "Lokacin da aka shawarta: {{time}}",
-    "estimatedDuration": "~minti 5",
     "todaysAction": "Aikin yau",
     "lowEnergyPrefix": "Idan yau yana jin nauyi, wannan har yanzu ya ƙima:",
-    "buildingPattern": "Kowane lokaci da kake yin atisaye da wannan, kana gina alama da hankalinka zai iya dogara dasu.",
-    "enoughForNow": "Wannan ya isa a yanzu.",
-    "pause": "Dakata",
-    "listen": "Saurara",
-    "ttsWhyThisHappens": "Me ya sa wannan yake faruwa.",
     "ttsWhatToDo": "Me za a yi.",
-    "ttsLowEnergyPrefix": "Idan yau yana jin nauyi, wannan har yanzu ya ƙima: {{option}}",
-    "references": "Madogara da ƙarin karatu"
+    "ttsLowEnergyPrefix": "Idan yau yana jin nauyi, wannan har yanzu ya ƙima: {{option}}"
   },
   "moduleFeedback": {
     "question": "Wannan ya taimaka yau?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "Koma zuwa {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Darasi {{current}} na {{total}}",
-    "practiceWithGuidance": "Yi Atisaye da Jagora (minti 2)",
-    "completed": "An Kammala",
-    "markAsComplete": "Yiwa Alama A Matsayin An Kammala",
-    "completeAndContinue": "Kammala sashe ka ci gaba",
-    "finishLessonsFirst": "Karanta kowane darasi don gama wannan sashe."
+    "completed": "An Kammala"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Lokacin da wannan ya kasance da wahala a da, wannan ya taimaka"
-  },
-  "timeAnchorBadge": {
-    "morning": "Tsayawar safe",
-    "midday": "Sake farawa na tsakar rana",
-    "evening": "Shakatawar yamma",
-    "anytime": "Kowane Lokaci"
   },
   "trackCompletionScreen": {
     "title": "Ka kammala wannan hanya",

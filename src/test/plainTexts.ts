@@ -47,7 +47,6 @@ const CONTENT: Record<string, Fields> = {
   'src/lib/dailyRhythm.ts': { consts: ['WEEKDAYS'] },
   'src/lib/wellbeing.ts': { fields: ['title', 'reason'] },
   'src/pages/Library.tsx': { consts: ['PRACTICE_LABEL'] },
-  'src/components/tracks/LessonTryThis.tsx': { consts: ['PRACTICE_LABEL'] },
   'src/config/practiceGroups.ts': { fields: ['label'] },
   'src/lib/eveningWindDown.ts': { fields: ['title', 'body'] },
   'src/components/coping/copingPlanFields.ts': { fields: ['label', 'hint'] },

@@ -160,8 +160,7 @@
   },
   "adaptivePacingBanner": {
     "stabilizeMessage": "Lad os stabilisere, før vi går videre.",
-    "slowMessage": "Vi tager det langsommere. Det er okay.",
-    "lowDaysCount": "Lave dage tæller. Dette er nok for i dag."
+    "slowMessage": "Vi tager det langsommere. Det er okay."
   },
   "trackDetailView": {
     "crisisNoteBody": "Hvis du er i krise eller tænker på selvskade, brug venligst siden <1>Få hjælp nu</1> for akut støtte.",
@@ -184,69 +183,22 @@
     "ariaRemove": "Fjern fra favoritter",
     "ariaAdd": "Tilføj til favoritter"
   },
-  "guidedPracticeTimer": {
-    "guidance": {
-      "t0": "Find en behagelig position. Lad dine skuldre falde ned.",
-      "t15": "Begynd at lægge mærke til din vejrtrækning. Ingen grund til at ændre den.",
-      "t30": "Med hvert udåndingspust, slip en lille smule mere.",
-      "t45": "Du gør det godt. Bare vær her.",
-      "t60": "Halvvejs igennem. Læg mærke til, hvordan din krop har det nu.",
-      "t75": "Lad eventuelle tanker passere som skyer.",
-      "t90": "Vend din opmærksomhed tilbage til dette øjeblik.",
-      "t105": "Næsten der. Du blev ved det."
-    },
-    "practiceComplete": "Øvelse afsluttet",
-    "stayedPresent": "Du var til stede i {{minutes}} minutter. Det kræver styrke.",
-    "breatheIn": "Træk vejret ind...",
-    "hold": "Hold...",
-    "breatheOut": "Ånd ud...",
-    "noPressure": "Intet pres. Luk når som helst.",
-    "finish": "Afslut",
-    "stepOf": "Trin {{current}} af {{total}}",
-    "nextStep": "Næste trin"
-  },
   "lessonCard": {
     "audioIssueTitle": "Problem med lydafspilning",
-    "srLessonNumber": "Lektion {{number}}: ",
     "ttsLessonIntro": "Lektion {{number}}. {{title}}. {{content}}.",
     "ttsExercisePrefix": " Øvelse: {{name}}. ",
     "ttsPurposePrefix": "Formål: {{purpose}}. ",
     "ariaLoadingAudio": "Indlæser lyd",
     "ariaPauseAudio": "Sæt lyd på pause",
-    "ariaPlayAudio": "Afspil lyd for denne lektion",
-    "exerciseLabel": "Øvelse",
-    "purposeLabel": "Formål: {{purpose}}",
-    "instructionsLabel": "Vejledning",
-    "optionalPractice": "Valgfri øvelse"
+    "ariaPlayAudio": "Afspil lyd for denne lektion"
   },
   "moduleContent": {
-    "timeAnchor": {
-      "morning": "Morgen",
-      "midday": "Middag",
-      "evening": "Aften",
-      "anytime": "Når som helst"
-    },
-    "audioIssueTitle": "Problem med lydafspilning",
-    "lessonFallbackTitle": "Lektion {{number}}",
-    "lessonProgress": "Lektion {{current}} af {{total}}",
-    "goToLesson": "Gå til lektion {{number}}",
     "previous": "Forrige",
     "next": "Næste",
-    "takeYourTime": "Tag din tid med hver lektion.",
-    "whyThisHappens": "Hvorfor dette sker",
-    "whatToDo": "Hvad du kan gøre",
-    "suggestedTime": "Anbefalet tid: {{time}}",
-    "estimatedDuration": "~5 min",
     "todaysAction": "Dagens handling",
     "lowEnergyPrefix": "Hvis i dag føles tungt, tæller dette stadig:",
-    "buildingPattern": "Hver gang du øver dette, opbygger du et mønster, dit sind kan støtte sig på.",
-    "enoughForNow": "Dette er nok for nu.",
-    "pause": "Pause",
-    "listen": "Lyt",
-    "ttsWhyThisHappens": "Hvorfor dette sker.",
     "ttsWhatToDo": "Hvad du kan gøre.",
-    "ttsLowEnergyPrefix": "Hvis i dag føles tungt, tæller dette stadig: {{option}}",
-    "references": "Referencer og videre læsning"
+    "ttsLowEnergyPrefix": "Hvis i dag føles tungt, tæller dette stadig: {{option}}"
   },
   "moduleFeedback": {
     "question": "Hjalp dette i dag?",
@@ -258,12 +210,7 @@
   },
   "moduleView": {
     "backToTrack": "Tilbage til {{trackName}}",
-    "trackLessonProgress": "{{trackName}} · Lektion {{current}} af {{total}}",
-    "practiceWithGuidance": "Øv med vejledning (2 min)",
-    "completed": "Afsluttet",
-    "markAsComplete": "Markér som afsluttet",
-    "completeAndContinue": "Gennemfør modulet, og fortsæt",
-    "finishLessonsFirst": "Læs alle lektioner for at afslutte modulet."
+    "completed": "Afsluttet"
   },
   "outcomeStatement": {
     "position": {
@@ -274,12 +221,6 @@
   },
   "pastSuccessRecall": {
     "helpedBefore": "Da dette var svært før, hjalp dette"
-  },
-  "timeAnchorBadge": {
-    "morning": "Morgenankerpunkt",
-    "midday": "Middagspause",
-    "evening": "Aftennedtrapning",
-    "anytime": "Når som helst"
   },
   "trackCompletionScreen": {
     "title": "Du har gennemført dette forløb",

@@ -1689,7 +1689,6 @@
   "Change Readiness Worksheet": "Akwụkwọ Njikere Mgbanwe",
   "Loading…": "Na-ebu…",
   "Start": "Malite",
-  "Reset": "Weghachi",
   "My programme": "Mmemme m",
   "Overall wellbeing": "Ọdịmma n'ozuzu ya",
   "Wellbeing": "Ọdịmma",
@@ -2911,11 +2910,7 @@
   "{{milestone}}% Complete": "Emechaala {{milestone}}%",
   "{{done}} of {{total}} modules completed": "Emechaala ihe ọmụmụ {{done}} n'ime {{total}}",
   "References": "Ebe e si nweta ozi",
-  "Steps: {{done}} of {{total}} done": "Nzọụkwụ: emere {{done}} n'ime {{total}}",
   "Practice complete. Nice work taking the time.": "Emechaala mmega. I mere nke ọma iwepụta oge.",
-  "Practice timer": "Elekere mmega",
-  "Timer length": "Ogologo oge",
-  "Time is up": "Oge agwụla",
   "See all {{number}} steps": "Hụ nzọụkwụ {{number}} niile",
   "Your courses": "Ọmụmụ gị",
   "Pick up where you left off.": "Gaa n'ihu site n'ebe ị kwụsịrị.",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "Ịrụ ọrụ na echiche",
   "Feelings and habits": "Mmetụta na omume",
   "People and connection": "Ndị mmadụ na njikọ",
-  "Now try this": "Ugbu a nwalee nke a",
   "Self-kindness": "Obiọma nye onwe gị",
   "Mood lifters": "Ihe na-ebuli ọnọdụ",
   "Focus and work": "Ntụkwasị uche na ọrụ",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "Gaa n’ihu n’ihe ọmụmụ {{number}}",
   "Exercises for this course": "Mmega ahụ maka ọmụmụ a",
   "This is self-help, not therapy or medical care.": "Nke a bụ inyere onwe gị aka, ọ bụghị ọgwụgwọ uche ma ọ bụ nlekọta ahụike.",
-  "Lesson {{number}} of {{total}}": "Ihe ọmụmụ {{number}} n’ime {{total}}"
+  "Lesson {{number}} of {{total}}": "Ihe ọmụmụ {{number}} n’ime {{total}}",
+  "Try it, if you like": "Nwalee ya, ma ọ bụrụ na ịchọrọ",
+  "Finish lesson": "Mechaa ihe ọmụmụ",
+  "Sources": "Ebe e si nweta ya"
 }

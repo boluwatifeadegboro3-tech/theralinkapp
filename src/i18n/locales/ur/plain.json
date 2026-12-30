@@ -1689,7 +1689,6 @@
   "Change Readiness Worksheet": "تبدیلی کی تیاری کا ورک شیٹ",
   "Loading…": "لوڈ ہو رہا ہے…",
   "Start": "آغاز",
-  "Reset": "ری سیٹ کریں",
   "My programme": "میرا پروگرام",
   "Overall wellbeing": "مجموعی بہبود",
   "Wellbeing": "بہبود",
@@ -3870,11 +3869,7 @@
   "{{milestone}}% Complete": "{{milestone}}% مکمل",
   "{{done}} of {{total}} modules completed": "{{total}} میں سے {{done}} ماڈیول مکمل",
   "References": "حوالہ جات",
-  "Steps: {{done}} of {{total}} done": "قدم: {{total}} میں سے {{done}} مکمل",
   "Practice complete. Nice work taking the time.": "مشق مکمل۔ آپ نے وقت نکالا، بہت خوب۔",
-  "Practice timer": "مشق کا ٹائمر",
-  "Timer length": "ٹائمر کی مدت",
-  "Time is up": "وقت پورا ہوا",
   "See all {{number}} steps": "تمام {{number}} قدم دیکھیں",
   "Your courses": "آپ کے کورسز",
   "Pick up where you left off.": "جہاں چھوڑا تھا وہیں سے شروع کریں۔",
@@ -5752,7 +5747,6 @@
   "Working with thoughts": "خیالات کے ساتھ کام",
   "Feelings and habits": "احساسات اور عادتیں",
   "People and connection": "لوگ اور تعلق",
-  "Now try this": "اب یہ آزمائیں",
   "Self-kindness": "اپنے ساتھ مہربانی",
   "Mood lifters": "موڈ بہتر کرنے والی",
   "Focus and work": "توجہ اور کام",
@@ -6280,5 +6274,8 @@
   "Carry on with lesson {{number}}": "سبق {{number}} سے جاری رکھیں",
   "Exercises for this course": "اس کورس کی مشقیں",
   "This is self-help, not therapy or medical care.": "یہ خود مدد ہے، تھراپی یا طبی نگہداشت نہیں۔",
-  "Lesson {{number}} of {{total}}": "سبق {{number}} از {{total}}"
+  "Lesson {{number}} of {{total}}": "سبق {{number}} از {{total}}",
+  "Try it, if you like": "چاہیں تو آزمائیں",
+  "Finish lesson": "سبق مکمل کریں",
+  "Sources": "ماخذ"
 }
