@@ -3088,16 +3088,6 @@
   "Your thoughts…": "Je gedachten…",
   "Save worksheet": "Werkblad opslaan",
   "Reset worksheet": "Werkblad wissen",
-  "You're building momentum!": "Je komt op gang!",
-  "Great start! You've completed a quarter of this track.": "Goed begin! Je hebt een kwart van dit programma afgerond.",
-  "Halfway there!": "Al halverwege!",
-  "You're doing the work. Keep going!": "Je bent echt bezig. Ga zo door!",
-  "The finish line is in sight!": "De eindstreep is in zicht!",
-  "You've come so far. Almost there!": "Je bent al zo ver gekomen. Bijna klaar!",
-  "You completed this track!": "Je hebt dit programma afgerond!",
-  "Incredible achievement. Be proud of yourself.": "Een geweldige prestatie. Wees trots op jezelf.",
-  "{{milestone}}% Complete": "{{milestone}}% voltooid",
-  "{{done}} of {{total}} modules completed": "{{done}} van {{total}} modules voltooid",
   "References": "Bronnen",
   "Practice complete. Nice work taking the time.": "Oefening afgerond. Fijn dat je er de tijd voor nam.",
   "See all {{number}} steps": "Alle {{number}} stappen bekijken",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Les {{number}} van {{total}}",
   "Try it, if you like": "Probeer het, als je wilt",
   "Finish lesson": "Les afronden",
-  "Sources": "Bronnen"
+  "Sources": "Bronnen",
+  "Lesson {{number}} is done": "Les {{number}} is klaar",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Dank je dat je dit zegt. Misschien past iets doen beter bij je dan lezen.",
+  "That's enough for today": "Dit is genoeg voor vandaag"
 }

@@ -2396,16 +2396,6 @@
   "Your thoughts…": "तपाईंका विचार…",
   "Save worksheet": "कार्यपत्र सुरक्षित गर्नुहोस्",
   "Reset worksheet": "कार्यपत्र रिसेट गर्नुहोस्",
-  "You're building momentum!": "तपाईंको गति बन्दैछ!",
-  "Great start! You've completed a quarter of this track.": "राम्रो सुरुवात! तपाईंले यो ट्र्याकको एक चौथाइ पूरा गर्नुभयो।",
-  "Halfway there!": "आधा बाटो पुगियो!",
-  "You're doing the work. Keep going!": "तपाईं मेहनत गर्दै हुनुहुन्छ। यसै गरी अघि बढ्नुहोस्!",
-  "The finish line is in sight!": "गन्तव्य अब देखिँदैछ!",
-  "You've come so far. Almost there!": "तपाईं धेरै अघि आइसक्नुभयो। अब अलिकति मात्र बाँकी!",
-  "You completed this track!": "तपाईंले यो ट्र्याक पूरा गर्नुभयो!",
-  "Incredible achievement. Be proud of yourself.": "अद्भुत उपलब्धि। आफूमाथि गर्व गर्नुहोस्।",
-  "{{milestone}}% Complete": "{{milestone}}% पूरा",
-  "{{done}} of {{total}} modules completed": "{{total}} मध्ये {{done}} मोड्युल पूरा",
   "References": "सन्दर्भहरू",
   "Practice complete. Nice work taking the time.": "अभ्यास पूरा भयो। समय निकाल्नुभयो, स्याबास।",
   "See all {{number}} steps": "सबै {{number}} चरण हेर्नुहोस्",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "पाठ {{number}} / {{total}}",
   "Try it, if you like": "मन लागे प्रयास गर्नुहोस्",
   "Finish lesson": "पाठ पूरा गर्नुहोस्",
-  "Sources": "स्रोतहरू"
+  "Sources": "स्रोतहरू",
+  "Lesson {{number}} is done": "पाठ {{number}} पूरा भयो",
+  "Thank you for saying so. Doing something may suit you better than reading.": "भन्नुभएकोमा धन्यवाद। पढ्नुभन्दा केही गर्नु तपाईंलाई बढी सुहाउन सक्छ।",
+  "That's enough for today": "आजका लागि यति पुग्छ"
 }

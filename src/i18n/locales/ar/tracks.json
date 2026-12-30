@@ -193,12 +193,10 @@
     "ttsLowEnergyPrefix": "إذا كان اليوم يبدو ثقيلاً، هذا لا يزال يُحتسب: {{option}}"
   },
   "moduleFeedback": {
-    "question": "هل ساعدك هذا اليوم؟",
-    "subtitle": "إجابتك الصادقة تساعدنا على دعمك بشكل أفضل.",
+    "question": "هل ساعد؟",
     "yes": "نعم",
     "somewhat": "إلى حد ما",
-    "no": "لا",
-    "skip": "تخطي الآن"
+    "no": "لا"
   },
   "moduleView": {
     "backToTrack": "العودة إلى {{trackName}}",

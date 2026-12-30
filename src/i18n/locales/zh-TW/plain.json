@@ -1861,16 +1861,6 @@
   "Your thoughts…": "你的想法…",
   "Save worksheet": "儲存練習單",
   "Reset worksheet": "重設練習單",
-  "You're building momentum!": "你正在累積動力！",
-  "Great start! You've completed a quarter of this track.": "很棒的開始！你已完成這個課程的四分之一。",
-  "Halfway there!": "已經走到一半了！",
-  "You're doing the work. Keep going!": "你正在付出努力。繼續加油！",
-  "The finish line is in sight!": "終點就在眼前！",
-  "You've come so far. Almost there!": "你已經走了這麼遠。就快到了！",
-  "You completed this track!": "你完成了這個課程！",
-  "Incredible achievement. Be proud of yourself.": "了不起的成就。為自己感到驕傲吧。",
-  "{{milestone}}% Complete": "已完成 {{milestone}}%",
-  "{{done}} of {{total}} modules completed": "{{total}} 個單元中已完成 {{done}} 個",
   "References": "參考資料",
   "Practice complete. Nice work taking the time.": "練習完成。願意花這段時間，做得很好。",
   "See all {{number}} steps": "查看全部 {{number}} 個步驟",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "第 {{number}} 課，共 {{total}} 課",
   "Try it, if you like": "願意的話，可以試試",
   "Finish lesson": "完成本課",
-  "Sources": "來源"
+  "Sources": "來源",
+  "Lesson {{number}} is done": "第 {{number}} 課已完成",
+  "Thank you for saying so. Doing something may suit you better than reading.": "謝謝你如實告訴我們。比起閱讀，動手做點什麼也許更適合你。",
+  "That's enough for today": "今天這樣就夠了"
 }

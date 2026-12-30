@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "אם היום מרגיש כבד, גם זה נחשב: {{option}}"
   },
   "moduleFeedback": {
-    "question": "האם זה עזר היום?",
-    "subtitle": "התשובה הכנה שלכם עוזרת לנו לתמוך בכם טוב יותר.",
+    "question": "זה עזר?",
     "yes": "כן",
     "somewhat": "במידה מסוימת",
-    "no": "לא",
-    "skip": "דילוג בינתיים"
+    "no": "לא"
   },
   "moduleView": {
     "backToTrack": "חזרה אל {{trackName}}",

@@ -2201,16 +2201,6 @@
   "Your thoughts…": "Mawazo yako…",
   "Save worksheet": "Hifadhi karatasi ya kazi",
   "Reset worksheet": "Weka upya karatasi ya kazi",
-  "You're building momentum!": "Unazidi kusonga mbele!",
-  "Great start! You've completed a quarter of this track.": "Mwanzo mzuri! Umekamilisha robo ya programu hii.",
-  "Halfway there!": "Umefika nusu ya njia!",
-  "You're doing the work. Keep going!": "Unafanya kazi. Endelea hivyo!",
-  "The finish line is in sight!": "Mstari wa mwisho unaonekana!",
-  "You've come so far. Almost there!": "Umetoka mbali. Umekaribia kufika!",
-  "You completed this track!": "Umekamilisha programu hii!",
-  "Incredible achievement. Be proud of yourself.": "Mafanikio makubwa. Jivunie.",
-  "{{milestone}}% Complete": "{{milestone}}% Imekamilika",
-  "{{done}} of {{total}} modules completed": "Moduli {{done}} kati ya {{total}} zimekamilika",
   "References": "Marejeo",
   "Practice complete. Nice work taking the time.": "Zoezi limekamilika. Umefanya vizuri kujipa muda huu.",
   "See all {{number}} steps": "Ona hatua zote {{number}}",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Somo la {{number}} kati ya {{total}}",
   "Try it, if you like": "Jaribu, ukipenda",
   "Finish lesson": "Maliza somo",
-  "Sources": "Vyanzo"
+  "Sources": "Vyanzo",
+  "Lesson {{number}} is done": "Somo la {{number}} limekamilika",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Asante kwa kusema. Huenda kufanya jambo kukakufaa zaidi kuliko kusoma.",
+  "That's enough for today": "Hiyo inatosha kwa leo"
 }

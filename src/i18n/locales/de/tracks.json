@@ -193,12 +193,10 @@
     "ttsLowEnergyPrefix": "Wenn sich heute alles schwer anfühlt, zählt auch das: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Hat Ihnen das heute geholfen?",
-    "subtitle": "Ihre ehrliche Antwort hilft uns, Sie besser zu unterstützen.",
+    "question": "Hat es geholfen?",
     "yes": "Ja",
     "somewhat": "Etwas",
-    "no": "Nein",
-    "skip": "Vorerst überspringen"
+    "no": "Nein"
   },
   "moduleView": {
     "backToTrack": "Zurück zu {{trackName}}",

@@ -2808,16 +2808,6 @@
   "Your thoughts…": "Οι σκέψεις σας…",
   "Save worksheet": "Αποθήκευση φύλλου εργασίας",
   "Reset worksheet": "Μηδενισμός φύλλου εργασίας",
-  "You're building momentum!": "Παίρνετε φόρα!",
-  "Great start! You've completed a quarter of this track.": "Εξαιρετικό ξεκίνημα! Ολοκληρώσατε το ένα τέταρτο αυτής της διαδρομής.",
-  "Halfway there!": "Είστε στη μέση!",
-  "You're doing the work. Keep going!": "Κάνετε τη δουλειά. Συνεχίστε!",
-  "The finish line is in sight!": "Φαίνεται η γραμμή του τερματισμού!",
-  "You've come so far. Almost there!": "Έχετε κάνει πολύ δρόμο. Σχεδόν φτάσατε!",
-  "You completed this track!": "Ολοκληρώσατε αυτή τη διαδρομή!",
-  "Incredible achievement. Be proud of yourself.": "Σπουδαίο επίτευγμα. Να νιώθετε περηφάνια για τον εαυτό σας.",
-  "{{milestone}}% Complete": "Ολοκληρώθηκε {{milestone}}%",
-  "{{done}} of {{total}} modules completed": "Ολοκληρώθηκαν {{done}} από {{total}} ενότητες",
   "References": "Πηγές",
   "Practice complete. Nice work taking the time.": "Η εξάσκηση ολοκληρώθηκε. Μπράβο που αφιερώσατε χρόνο.",
   "See all {{number}} steps": "Δείτε και τα {{number}} βήματα",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Μάθημα {{number}} από {{total}}",
   "Try it, if you like": "Δοκιμάστε το, αν θέλετε",
   "Finish lesson": "Ολοκλήρωση μαθήματος",
-  "Sources": "Πηγές"
+  "Sources": "Πηγές",
+  "Lesson {{number}} is done": "Το μάθημα {{number}} ολοκληρώθηκε",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Ευχαριστούμε που το είπατε. Ίσως σας ταιριάζει περισσότερο να κάνετε κάτι παρά να διαβάζετε.",
+  "That's enough for today": "Αρκετά για σήμερα"
 }

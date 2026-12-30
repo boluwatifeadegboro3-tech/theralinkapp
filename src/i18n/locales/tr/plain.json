@@ -3509,16 +3509,6 @@
   "Your thoughts…": "Düşüncelerin…",
   "Save worksheet": "Çalışma sayfasını kaydet",
   "Reset worksheet": "Çalışma sayfasını sıfırla",
-  "You're building momentum!": "İvme kazanıyorsun!",
-  "Great start! You've completed a quarter of this track.": "Harika başlangıç! Bu programın dörtte birini tamamladın.",
-  "Halfway there!": "Yarı yoldasın!",
-  "You're doing the work. Keep going!": "Emek veriyorsun. Devam et!",
-  "The finish line is in sight!": "Bitiş çizgisi göründü!",
-  "You've come so far. Almost there!": "Çok yol geldin. Neredeyse tamam!",
-  "You completed this track!": "Bu programı tamamladın!",
-  "Incredible achievement. Be proud of yourself.": "Müthiş bir başarı. Kendinle gurur duy.",
-  "{{milestone}}% Complete": "%{{milestone}} tamamlandı",
-  "{{done}} of {{total}} modules completed": "{{total}} modülden {{done}} tanesi tamamlandı",
   "References": "Kaynaklar",
   "Practice complete. Nice work taking the time.": "Alıştırma tamamlandı. Zaman ayırman çok güzel.",
   "See all {{number}} steps": "{{number}} adımın tümünü gör",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Ders {{number}} / {{total}}",
   "Try it, if you like": "İsterseniz deneyin",
   "Finish lesson": "Dersi bitir",
-  "Sources": "Kaynaklar"
+  "Sources": "Kaynaklar",
+  "Lesson {{number}} is done": "{{number}}. ders tamamlandı",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Söylediğiniz için teşekkürler. Bir şey yapmak size okumaktan daha iyi gelebilir.",
+  "That's enough for today": "Bugünlük bu kadar yeter"
 }

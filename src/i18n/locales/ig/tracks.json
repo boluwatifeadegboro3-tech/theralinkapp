@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "Ọ bụrụ na taa adị arọ, nke a ka ga-aba uru: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Nke a nyere aka taa?",
-    "subtitle": "Nzaghachi eziokwu gị na-enyere anyị aka ikwado gị nke ọma karịa.",
+    "question": "O nyere aka?",
     "yes": "Ee",
     "somewhat": "Nke ntakịrị",
-    "no": "Mba",
-    "skip": "Wụlie ugbu a"
+    "no": "Mba"
   },
   "moduleView": {
     "backToTrack": "Laghachi na {{trackName}}",

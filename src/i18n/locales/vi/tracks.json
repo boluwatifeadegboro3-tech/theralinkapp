@@ -193,12 +193,10 @@
     "ttsLowEnergyPrefix": "Nếu hôm nay cảm thấy nặng nề, điều này vẫn có giá trị: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Điều này có giúp ích hôm nay không?",
-    "subtitle": "Phản hồi trung thực của bạn giúp chúng tôi hỗ trợ bạn tốt hơn.",
+    "question": "Có giúp ích không?",
     "yes": "Có",
     "somewhat": "Phần nào",
-    "no": "Không",
-    "skip": "Bỏ qua lúc này"
+    "no": "Không"
   },
   "moduleView": {
     "backToTrack": "Quay lại {{trackName}}",

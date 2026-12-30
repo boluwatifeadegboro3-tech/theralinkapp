@@ -10,19 +10,16 @@ import { DesktopShell } from '@/components/layout/DesktopShell';
 import { toast } from '@/hooks/use-toast';
 
 import {
-  ModuleFeedback,
+  LessonDone,
   TrackCompletionScreen,
-  
-  MilestoneModal,
   TrackDetailView,
   ModuleView,
 } from '@/components/tracks';
-import type { Track, Module, Completion, TrackProgress, ViewState } from '@/components/tracks';
+import type { LessonAnswer, Track, Module, Completion, TrackProgress, ViewState } from '@/components/tracks';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
-import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { createProgrammePositionSaver, programmeLessonIndex } from '@/lib/programmePosition';
@@ -54,7 +51,6 @@ export default function Tracks() {
   const [helpfulActions, setHelpfulActions] = useState<string[]>([]);
   
   const [bookmarkedModules, setBookmarkedModules] = useState<Set<string>>(new Set());
-  const [milestoneToShow, setMilestoneToShow] = useState<25 | 50 | 75 | 100 | null>(null);
   
   // View state
   const [viewState, setViewState] = useState<ViewState>('tracks-list');
@@ -76,7 +72,6 @@ export default function Tracks() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
-  const { trigger: triggerThera } = useTheraMoment();
   const { goBack } = useSmartBack('/dashboard');
   const { logCompletion, logOutcome } = useActionCompletion();
   // The course the address names. It stays in the address while a course is
@@ -337,17 +332,12 @@ export default function Tracks() {
     if (!user || !selectedModule || !selectedTrack) return;
 
     const trackModules = getTrackModules(selectedModule.track_id);
-    const oldCompletedCount = trackModules.filter(m => 
-      completions.some(c => c.module_id === m.id)
-    ).length;
-    const oldProgress = Math.round((oldCompletedCount / trackModules.length) * 100);
-
     const { error: completionError } = await supabase
       .from('module_completions')
       .upsert({
         user_id: user.id,
         module_id: moduleId
-      });
+      }, { onConflict: 'user_id,module_id' });
     if (completionError) {
       toast({ title: t('page.saveProgressError'), variant: 'destructive' });
       return;
@@ -355,12 +345,10 @@ export default function Tracks() {
 
     const newCompletions = [...completions, { module_id: moduleId }];
     setCompletions(newCompletions);
-    triggerThera('module_completed');
 
     const completedCount = trackModules.filter(m =>
       newCompletions.some(c => c.module_id === m.id)
     ).length;
-    const newProgress = Math.round((completedCount / trackModules.length) * 100);
 
     // Check achievements for module and track completions
     const { count: totalModuleCount } = await supabase
@@ -390,23 +378,15 @@ export default function Tracks() {
       trackComplete: trackCompleteCount,
     });
 
-    const milestones = [25, 50, 75, 100] as const;
-    for (const milestone of milestones) {
-      if (oldProgress < milestone && newProgress >= milestone) {
-        setMilestoneToShow(milestone);
-        break;
-      }
-    }
-
     if (completedCount === trackModules.length) {
       findRecommendedTrack();
       setViewState('track-completion');
     } else {
-      setViewState('module-feedback');
+      setViewState('lesson-done');
     }
   };
 
-  const handleModuleFeedback = async (response: 'yes' | 'somewhat' | 'no') => {
+  const handleLessonAnswer = async (response: LessonAnswer) => {
     if (!user || !selectedModule) return;
 
     const { error: feedbackError } = await supabase
@@ -416,10 +396,7 @@ export default function Tracks() {
         module_id: selectedModule.id,
         response,
       });
-    if (feedbackError) {
-      toast({ title: t('page.saveFeedbackError'), variant: 'destructive' });
-      return;
-    }
+    if (feedbackError) throw feedbackError;
 
     try {
       const completionId = await logCompletion({
@@ -465,36 +442,13 @@ export default function Tracks() {
 
       setTrackProgress({ ...trackProgress, ...updates });
     }
-
-    moveToNextModule();
   };
 
-  const handleSkipFeedback = () => {
-    moveToNextModule();
-  };
-
-  const moveToNextModule = () => {
-    if (!selectedModule || !selectedTrack) return;
-
-    const trackModules = getTrackModules(selectedTrack.id);
-    const currentIndex = trackModules.findIndex((m) => m.id === selectedModule.id);
-
-    if (currentIndex < trackModules.length - 1) {
-      if (trackProgress?.pacing_mode === 'stabilize' && currentIndex > 0) {
-        // eslint-disable-next-line react-hooks/purity -- only ever invoked from event handlers (handleModuleFeedback, handleSkipFeedback), never during render
-        if (Math.random() < 0.5) {
-          // eslint-disable-next-line react-hooks/purity -- only ever invoked from event handlers (handleModuleFeedback, handleSkipFeedback), never during render
-          const earlierIndex = Math.floor(Math.random() * currentIndex);
-          void handleStartModule(trackModules[earlierIndex], 0);
-          return;
-        }
-      }
-      
-      void handleStartModule(trackModules[currentIndex + 1], 0);
-    } else {
-      findRecommendedTrack();
-      setViewState('track-completion');
-    }
+  /** The next lesson not yet finished, or an earlier one that was passed over. */
+  const lessonAfter = (module: Module) => {
+    const trackModules = getTrackModules(module.track_id);
+    const open = (m: Module) => m.id !== module.id && !isModuleCompleted(m.id);
+    return trackModules.slice(trackModules.findIndex((m) => m.id === module.id) + 1).find(open) ?? trackModules.find(open);
   };
 
   const findRecommendedTrack = () => {
@@ -527,14 +481,6 @@ export default function Tracks() {
       </div>
     );
   }
-
-  // Milestone modal
-  const getMilestoneTrackInfo = () => {
-    if (!selectedTrack) return { completedModules: 0, totalModules: 0 };
-    const trackModules = getTrackModules(selectedTrack.id);
-    const completedCount = trackModules.filter(m => isModuleCompleted(m.id)).length;
-    return { completedModules: completedCount, totalModules: trackModules.length };
-  };
 
   // Track Completion Screen
   // A ?trackId= / ?moduleId= deep link is still resolving: show a quiet
@@ -570,17 +516,19 @@ export default function Tracks() {
     );
   }
 
-  // Module Feedback View
-  if (viewState === 'module-feedback' && selectedModule) {
+  const nextLesson = selectedModule ? lessonAfter(selectedModule) : undefined;
+  if (viewState === 'lesson-done' && selectedModule && selectedTrack && nextLesson) {
+    const trackModules = getTrackModules(selectedTrack.id);
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <div className="max-w-md w-full">
-          <ModuleFeedback
-            onSubmit={handleModuleFeedback}
-            onSkip={handleSkipFeedback}
-          />
-        </div>
-      </div>
+      <LessonDone
+        courseName={selectedTrack.name}
+        number={trackModules.findIndex((m) => m.id === selectedModule.id) + 1}
+        nextNumber={trackModules.indexOf(nextLesson) + 1}
+        onAnswer={handleLessonAnswer}
+        onNext={() => { void handleStartModule(nextLesson, 0); }}
+        onStop={() => navigate('/dashboard')}
+        onBack={() => showCourse(selectedTrack)}
+      />
     );
   }
 
@@ -619,14 +567,6 @@ export default function Tracks() {
             });
           }}
         />
-        {milestoneToShow !== null && (
-          <MilestoneModal
-            onClose={() => setMilestoneToShow(null)}
-            milestone={milestoneToShow}
-            trackName={selectedTrack.name}
-            {...getMilestoneTrackInfo()}
-          />
-        )}
       </>
     );
   }
@@ -644,14 +584,6 @@ export default function Tracks() {
           isModuleCompleted={isModuleCompleted}
           onStartModule={(module, lessonIndex) => { void handleStartModule(module, lessonIndex); }}
         />
-        {milestoneToShow !== null && (
-          <MilestoneModal
-            onClose={() => setMilestoneToShow(null)}
-            milestone={milestoneToShow}
-            trackName={selectedTrack.name}
-            {...getMilestoneTrackInfo()}
-          />
-        )}
       </>
     );
   }

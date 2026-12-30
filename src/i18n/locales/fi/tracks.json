@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "Jos tämä päivä tuntuu raskaalta, tämäkin lasketaan: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Auttoiko tämä tänään?",
-    "subtitle": "Rehellinen vastauksesi auttaa meitä tukemaan sinua paremmin.",
+    "question": "Auttoiko se?",
     "yes": "Kyllä",
     "somewhat": "Jonkin verran",
-    "no": "Ei",
-    "skip": "Ohita toistaiseksi"
+    "no": "Ei"
   },
   "moduleView": {
     "backToTrack": "Takaisin polkuun {{trackName}}",

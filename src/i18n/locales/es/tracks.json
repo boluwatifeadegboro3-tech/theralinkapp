@@ -193,12 +193,10 @@
     "ttsLowEnergyPrefix": "Si hoy se siente pesado, esto también cuenta: {{option}}"
   },
   "moduleFeedback": {
-    "question": "¿Te ayudó esto hoy?",
-    "subtitle": "Tu respuesta honesta nos ayuda a apoyarte mejor.",
+    "question": "¿Ayudó?",
     "yes": "Sí",
     "somewhat": "Algo",
-    "no": "No",
-    "skip": "Omitir por ahora"
+    "no": "No"
   },
   "moduleView": {
     "backToTrack": "Volver a {{trackName}}",

@@ -3984,16 +3984,6 @@
   "Your thoughts…": "내 생각…",
   "Save worksheet": "활동지 저장",
   "Reset worksheet": "활동지 초기화",
-  "You're building momentum!": "탄력이 붙고 있어요!",
-  "Great start! You've completed a quarter of this track.": "출발이 좋아요! 이 과정의 4분의 1을 마쳤어요.",
-  "Halfway there!": "절반까지 왔어요!",
-  "You're doing the work. Keep going!": "꾸준히 해내고 있어요. 계속 가 봐요!",
-  "The finish line is in sight!": "끝이 보여요!",
-  "You've come so far. Almost there!": "정말 멀리 왔어요. 거의 다 왔어요!",
-  "You completed this track!": "이 과정을 완료했어요!",
-  "Incredible achievement. Be proud of yourself.": "정말 대단한 성취예요. 스스로를 자랑스러워하세요.",
-  "{{milestone}}% Complete": "{{milestone}}% 완료",
-  "{{done}} of {{total}} modules completed": "모듈 {{total}}개 중 {{done}}개 완료",
   "References": "참고 문헌",
   "Practice complete. Nice work taking the time.": "연습을 마쳤어요. 시간을 내어 잘 해냈어요.",
   "See all {{number}} steps": "{{number}}단계 모두 보기",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "레슨 {{number}} / {{total}}",
   "Try it, if you like": "원하시면 해 보세요",
   "Finish lesson": "레슨 마치기",
-  "Sources": "출처"
+  "Sources": "출처",
+  "Lesson {{number}} is done": "레슨 {{number}}을 마쳤어요",
+  "Thank you for saying so. Doing something may suit you better than reading.": "솔직하게 말씀해 주셔서 감사합니다. 읽기보다 직접 해 보는 것이 더 맞을 수도 있어요.",
+  "That's enough for today": "오늘은 이걸로 충분해요"
 }

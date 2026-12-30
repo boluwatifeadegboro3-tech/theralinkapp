@@ -193,12 +193,10 @@
     "ttsLowEnergyPrefix": "Se hoje parece pesado, isso ainda conta: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Isso ajudou hoje?",
-    "subtitle": "Sua resposta sincera nos ajuda a te apoiar melhor.",
+    "question": "Ajudou?",
     "yes": "Sim",
     "somewhat": "Um pouco",
-    "no": "Não",
-    "skip": "Pular por enquanto"
+    "no": "Não"
   },
   "moduleView": {
     "backToTrack": "Voltar para {{trackName}}",

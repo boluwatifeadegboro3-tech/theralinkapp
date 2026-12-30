@@ -2434,16 +2434,6 @@
   "Your thoughts…": "המחשבות שלכם…",
   "Save worksheet": "שמירת דף העבודה",
   "Reset worksheet": "איפוס דף העבודה",
-  "You're building momentum!": "אתם צוברים תנופה!",
-  "Great start! You've completed a quarter of this track.": "התחלה נהדרת! השלמתם רבע מהמסלול הזה.",
-  "Halfway there!": "הגעתם לחצי הדרך!",
-  "You're doing the work. Keep going!": "אתם עושים את העבודה. המשיכו כך!",
-  "The finish line is in sight!": "כבר רואים את קו הסיום!",
-  "You've come so far. Almost there!": "עברתם דרך ארוכה. עוד מעט שם!",
-  "You completed this track!": "השלמתם את המסלול הזה!",
-  "Incredible achievement. Be proud of yourself.": "הישג נהדר. מגיע לכם להיות גאים בעצמכם.",
-  "{{milestone}}% Complete": "{{milestone}}% הושלמו",
-  "{{done}} of {{total}} modules completed": "{{done}} מתוך {{total}} יחידות הושלמו",
   "References": "מקורות",
   "Practice complete. Nice work taking the time.": "התרגול הסתיים. יפה שהקדשתם לזה זמן.",
   "See all {{number}} steps": "הצגת כל {{number}} השלבים",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "שיעור {{number}} מתוך {{total}}",
   "Try it, if you like": "אפשר לנסות, אם רוצים",
   "Finish lesson": "סיום השיעור",
-  "Sources": "מקורות"
+  "Sources": "מקורות",
+  "Lesson {{number}} is done": "שיעור {{number}} הושלם",
+  "Thank you for saying so. Doing something may suit you better than reading.": "תודה על הכנות. ייתכן שלעשות משהו יתאים יותר מלקרוא.",
+  "That's enough for today": "זה מספיק להיום"
 }

@@ -9,7 +9,6 @@ export type TheraMomentTrigger =
   | 'low_mood_checkin'
   | 'high_stress_checkin'
   | 'good_checkin'
-  | 'module_completed'
   | 'streak_3'
   | 'streak_7'
   | 'streak_14'
@@ -22,7 +21,6 @@ const TRIGGERS: TheraMomentTrigger[] = [
   'low_mood_checkin',
   'high_stress_checkin',
   'good_checkin',
-  'module_completed',
   'streak_3',
   'streak_7',
   'streak_14',

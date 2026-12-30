@@ -2596,16 +2596,6 @@
   "Your thoughts…": "আপনার ভাবনা…",
   "Save worksheet": "ওয়ার্কশিট সংরক্ষণ করুন",
   "Reset worksheet": "ওয়ার্কশিট রিসেট করুন",
-  "You're building momentum!": "আপনি গতি পাচ্ছেন!",
-  "Great start! You've completed a quarter of this track.": "দারুণ শুরু! আপনি এই ট্র্যাকের চার ভাগের এক ভাগ শেষ করেছেন।",
-  "Halfway there!": "অর্ধেক পথ পেরিয়েছেন!",
-  "You're doing the work. Keep going!": "আপনি কাজটা করে যাচ্ছেন। চালিয়ে যান!",
-  "The finish line is in sight!": "শেষ প্রান্ত দেখা যাচ্ছে!",
-  "You've come so far. Almost there!": "আপনি অনেক দূর এসেছেন। আর একটু!",
-  "You completed this track!": "আপনি এই ট্র্যাকটি শেষ করেছেন!",
-  "Incredible achievement. Be proud of yourself.": "অসাধারণ অর্জন। নিজেকে নিয়ে গর্ব করুন।",
-  "{{milestone}}% Complete": "{{milestone}}% সম্পন্ন",
-  "{{done}} of {{total}} modules completed": "{{total}}টির মধ্যে {{done}}টি মডিউল সম্পন্ন",
   "References": "তথ্যসূত্র",
   "Practice complete. Nice work taking the time.": "অনুশীলন সম্পন্ন। সময় দিয়েছেন, খুব ভালো।",
   "See all {{number}} steps": "সবগুলো ধাপ দেখুন ({{number}})",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "পাঠ {{number}} / {{total}}",
   "Try it, if you like": "ইচ্ছে হলে চেষ্টা করুন",
   "Finish lesson": "পাঠ শেষ করুন",
-  "Sources": "সূত্র"
+  "Sources": "সূত্র",
+  "Lesson {{number}} is done": "পাঠ {{number}} শেষ হয়েছে",
+  "Thank you for saying so. Doing something may suit you better than reading.": "জানানোর জন্য ধন্যবাদ। পড়ার চেয়ে কিছু করা হয়তো আপনার জন্য বেশি মানানসই।",
+  "That's enough for today": "আজকের জন্য এটুকুই যথেষ্ট"
 }

@@ -145,12 +145,10 @@
     "ttsLowEnergyPrefix": "If today feels heavy, this still counts: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Did this help today?",
-    "subtitle": "Your honest response helps us support you better.",
+    "question": "Did it help?",
     "yes": "Yes",
     "somewhat": "Somewhat",
-    "no": "No",
-    "skip": "Skip for now"
+    "no": "No"
   },
   "moduleView": {
     "backToTrack": "Back to {{trackName}}",

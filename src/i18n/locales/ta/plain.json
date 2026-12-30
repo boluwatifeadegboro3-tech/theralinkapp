@@ -4329,16 +4329,6 @@
   "Your thoughts…": "உங்கள் எண்ணங்கள்…",
   "Save worksheet": "பணித்தாளைச் சேமி",
   "Reset worksheet": "பணித்தாளை மீட்டமை",
-  "You're building momentum!": "நீங்கள் வேகம் பெறுகிறீர்கள்!",
-  "Great start! You've completed a quarter of this track.": "அருமையான தொடக்கம்! இந்தப் பாதையில் கால் பகுதியை முடித்துவிட்டீர்கள்.",
-  "Halfway there!": "பாதி தூரம் வந்துவிட்டீர்கள்!",
-  "You're doing the work. Keep going!": "நீங்கள் உழைப்பைக் கொடுக்கிறீர்கள். தொடருங்கள்!",
-  "The finish line is in sight!": "முடிவுக்கோடு கண்ணில் தெரிகிறது!",
-  "You've come so far. Almost there!": "இவ்வளவு தூரம் வந்துவிட்டீர்கள். கிட்டத்தட்ட முடிந்துவிட்டது!",
-  "You completed this track!": "இந்தப் பாதையை முடித்துவிட்டீர்கள்!",
-  "Incredible achievement. Be proud of yourself.": "அபாரமான சாதனை. உங்களைப் பற்றிப் பெருமைப்படுங்கள்.",
-  "{{milestone}}% Complete": "{{milestone}}% முடிந்தது",
-  "{{done}} of {{total}} modules completed": "{{total}} தொகுதிகளில் {{done}} முடிந்தன",
   "References": "மேற்கோள்கள்",
   "Practice complete. Nice work taking the time.": "பயிற்சி முடிந்தது. நேரம் ஒதுக்கியது நல்ல விஷயம்.",
   "See all {{number}} steps": "{{number}} படிகளையும் காண்க",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "பாடம் {{number}} / {{total}}",
   "Try it, if you like": "விரும்பினால் முயன்று பாருங்கள்",
   "Finish lesson": "பாடத்தை முடிக்கவும்",
-  "Sources": "ஆதாரங்கள்"
+  "Sources": "ஆதாரங்கள்",
+  "Lesson {{number}} is done": "பாடம் {{number}} முடிந்தது",
+  "Thank you for saying so. Doing something may suit you better than reading.": "சொன்னதற்கு நன்றி. படிப்பதை விட ஏதாவது செய்வது உங்களுக்கு அதிகம் பொருந்தலாம்.",
+  "That's enough for today": "இன்றைக்கு இது போதும்"
 }

@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "Idan yau yana jin nauyi, wannan har yanzu ya ƙima: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Wannan ya taimaka yau?",
-    "subtitle": "Amsarka ta gaskiya tana taimaka mana mu taimaka maka da kyau.",
+    "question": "Ya taimaka?",
     "yes": "Eh",
     "somewhat": "Kaɗan",
-    "no": "A'a",
-    "skip": "Tsallake a yanzu"
+    "no": "A'a"
   },
   "moduleView": {
     "backToTrack": "Koma zuwa {{trackName}}",

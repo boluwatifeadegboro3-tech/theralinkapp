@@ -2899,16 +2899,6 @@
   "Your thoughts…": "Echiche gị…",
   "Save worksheet": "Chekwaa akwụkwọ ọrụ",
   "Reset worksheet": "Tọgharịa akwụkwọ ọrụ",
-  "You're building momentum!": "Ị na-enwetakwu ume!",
-  "Great start! You've completed a quarter of this track.": "Ezigbo mmalite! I mechaala otu ụzọ n'ime ụzọ anọ nke mmemme a.",
-  "Halfway there!": "I ruola ọkara ụzọ!",
-  "You're doing the work. Keep going!": "Ị na-arụ ọrụ ahụ. Gaa n'ihu!",
-  "The finish line is in sight!": "Ọgwụgwụ ya adịla nso!",
-  "You've come so far. Almost there!": "Ị gaala ebe dị anya. Ọ fọrọ obere!",
-  "You completed this track!": "I mechaala mmemme a!",
-  "Incredible achievement. Be proud of yourself.": "Ihe ị rụzuru dị ukwuu. Ka obi dị gị ụtọ maka onwe gị.",
-  "{{milestone}}% Complete": "Emechaala {{milestone}}%",
-  "{{done}} of {{total}} modules completed": "Emechaala ihe ọmụmụ {{done}} n'ime {{total}}",
   "References": "Ebe e si nweta ozi",
   "Practice complete. Nice work taking the time.": "Emechaala mmega. I mere nke ọma iwepụta oge.",
   "See all {{number}} steps": "Hụ nzọụkwụ {{number}} niile",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Ihe ọmụmụ {{number}} n’ime {{total}}",
   "Try it, if you like": "Nwalee ya, ma ọ bụrụ na ịchọrọ",
   "Finish lesson": "Mechaa ihe ọmụmụ",
-  "Sources": "Ebe e si nweta ya"
+  "Sources": "Ebe e si nweta ya",
+  "Lesson {{number}} is done": "Emechaala ihe ọmụmụ {{number}}",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Daalụ maka ịgwa anyị. Ime ihe nwere ike ịkara gị mma karịa ịgụ ihe.",
+  "That's enough for today": "Nke a zuru maka taa"
 }
