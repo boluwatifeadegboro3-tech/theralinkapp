@@ -1771,9 +1771,7 @@
   "Set your hours": "הגדירו את שעות העבודה",
   "Set hours": "הגדרת שעות",
   "Set up your practice": "הקמת הקליניקה שלכם",
-  "{{doneCount}} of {{number}}": "{{doneCount}} מתוך {{number}}",
   "Hide setup steps": "הסתרת שלבי ההקמה",
-  "Setup progress": "התקדמות ההקמה",
   "Reading this digest = ": "קריאת התקציר הזה = ",
   "~{{minutes}} minutes saved": "חיסכון של כ-{{minutes}} דקות",
   " at the start of your session.": " בתחילת הפגישה.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "משהו לא עובד, או שיש שאלה על החשבון? אפשר לכתוב לנו והתשובה שלנו תופיע כאן.",
   "Write to us": "כתבו לנו",
   "Nothing sent yet.": "עדיין לא נשלח דבר.",
-  "Next question": "השאלה הבאה"
+  "Next question": "השאלה הבאה",
+  "Needs you": "צריכים אותך",
+  "Waiting for your reply since {{when}}": "ממתין לתשובתך מאז {{when}}",
+  "Practice overdue since {{when}}": "תרגול באיחור מאז {{when}}",
+  "Next session today, {{time}}": "הפגישה הבאה היום, {{time}}",
+  "Next session tomorrow, {{time}}": "הפגישה הבאה מחר, {{time}}",
+  "Next session {{when}}": "הפגישה הבאה {{when}}"
 }

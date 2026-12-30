@@ -2031,9 +2031,7 @@
   "Set your hours": "Ange dina tider",
   "Set hours": "Ange tider",
   "Set up your practice": "Ställ in din mottagning",
-  "{{doneCount}} of {{number}}": "{{doneCount}} av {{number}}",
   "Hide setup steps": "Dölj stegen",
-  "Setup progress": "Så långt har du kommit",
   "Reading this digest = ": "Att läsa den här sammanfattningen = ",
   "~{{minutes}} minutes saved": "~{{minutes}} minuter sparade",
   " at the start of your session.": " i början av din session.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Är det något som inte fungerar, eller har du en fråga om ditt konto? Skriv till oss så visas vårt svar här.",
   "Write to us": "Skriv till oss",
   "Nothing sent yet.": "Inget skickat än.",
-  "Next question": "Nästa fråga"
+  "Next question": "Nästa fråga",
+  "Needs you": "Behöver dig",
+  "Waiting for your reply since {{when}}": "Väntar på ditt svar sedan {{when}}",
+  "Practice overdue since {{when}}": "Övning försenad sedan {{when}}",
+  "Next session today, {{time}}": "Nästa session i dag, {{time}}",
+  "Next session tomorrow, {{time}}": "Nästa session i morgon, {{time}}",
+  "Next session {{when}}": "Nästa session {{when}}"
 }

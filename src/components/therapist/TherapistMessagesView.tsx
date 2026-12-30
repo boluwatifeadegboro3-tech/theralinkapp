@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
 import { ArrowLeft, Search } from 'lucide-react';
 import { isToday, isYesterday } from 'date-fns';
-import { format as formatDate, dateLanguage } from '@/lib/dateFormat';
+import { format as formatDate } from '@/lib/dateFormat';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import inboxPhoto from '@/assets/home-valley.webp';
 import { supabase } from '@/integrations/supabase/client';
@@ -29,11 +29,9 @@ interface ConversationMeta {
   unread: number;
 }
 
-const AVATAR_TONES = ['bg-forest', 'bg-[#8a6fc7]', 'bg-[#c4623a]', 'bg-[#3a7bd5]', 'bg-[#b08a2e]'];
-
 function shortTime(iso: string, yesterday: string): string {
   const d = new Date(iso);
-  if (isToday(d)) return d.toLocaleTimeString(dateLanguage(), { hour: '2-digit', minute: '2-digit' });
+  if (isToday(d)) return formatDate(d, 'HH:mm');
   if (isYesterday(d)) return yesterday;
   return formatDate(d, 'd MMM');
 }
@@ -162,7 +160,7 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
           aria-current={isActive ? 'true' : undefined}
           className={`-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-2xl px-2 py-3.5 text-left transition-colors ${isActive ? 'bg-primary/5' : 'hover:bg-muted/60'}`}
         >
-          <span aria-hidden="true" className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-semibold text-white ${AVATAR_TONES[index % AVATAR_TONES.length]}`}>
+          <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-base font-semibold text-primary">
             {name.charAt(0).toUpperCase()}
           </span>
           <span className="min-w-0 flex-1">

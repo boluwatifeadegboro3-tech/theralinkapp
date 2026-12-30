@@ -3636,9 +3636,7 @@
   "Set your hours": "ساعت‌های کاری‌تان را تعیین کنید",
   "Set hours": "تعیین ساعت‌ها",
   "Set up your practice": "کارتان را راه‌اندازی کنید",
-  "{{doneCount}} of {{number}}": "{{doneCount}} از {{number}}",
   "Hide setup steps": "پنهان کردن گام‌های راه‌اندازی",
-  "Setup progress": "پیشرفت راه‌اندازی",
   "Reading this digest = ": "خواندن این خلاصه = ",
   "~{{minutes}} minutes saved": "حدود {{minutes}} دقیقه صرفه‌جویی",
   " at the start of your session.": " در آغاز جلسهٔ شما.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "چیزی کار نمی‌کند یا دربارهٔ حسابتان پرسشی دارید؟ برای ما بنویسید؛ پاسخ ما اینجا نمایش داده می‌شود.",
   "Write to us": "برای ما بنویسید",
   "Nothing sent yet.": "هنوز چیزی فرستاده نشده است.",
-  "Next question": "پرسش بعدی"
+  "Next question": "پرسش بعدی",
+  "Needs you": "به شما نیاز دارند",
+  "Waiting for your reply since {{when}}": "از {{when}} منتظر پاسخ شماست",
+  "Practice overdue since {{when}}": "تمرین از {{when}} عقب افتاده است",
+  "Next session today, {{time}}": "جلسهٔ بعدی امروز، {{time}}",
+  "Next session tomorrow, {{time}}": "جلسهٔ بعدی فردا، {{time}}",
+  "Next session {{when}}": "جلسهٔ بعدی {{when}}"
 }

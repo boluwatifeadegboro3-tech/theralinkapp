@@ -2,14 +2,11 @@ import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Plus, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus, UserX, ChevronDown } from 'lucide-react';
+import { Plus, Search, X, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
 import { ClientCard } from './ClientCard';
-import { RiskFlagClientCard } from './RiskFlagClientCard';
 import { PendingClientCard } from './PendingClientCard';
 import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
 import { ClientDetailPanel } from './ClientDetailPanel';
@@ -19,10 +16,10 @@ import clientsPhoto from '@/assets/focus-stones.webp';
 import { PastSafetyRecords } from './safety/PastSafetyRecords';
 import { ImportClientsDialog } from './ImportClientsDialog';
 import { riseIn } from '@/lib/motion';
+import { needsYouReason, peopleWhoNeedYou } from '@/lib/needsYou';
+import { useSay } from '@/i18n/plain';
 import type { Client } from './types';
 
-export type MoodFilter = 'all' | 'risk' | 'low-engagement';
-export type ClientSortOption = 'last-active' | 'risk' | 'name';
 
 interface ClientsTabProps {
   /** Places left on the plan for the import dialog; null when unlimited. */
@@ -44,14 +41,8 @@ interface ClientsTabProps {
   onOpenPrepInWorkspace: (clientId: string) => void;
   /** Opens the person's client page. */
   onOpenClient?: (clientUserId: string) => void;
-  // One-shot: a mood/engagement filter to land on (e.g. from CaseloadHealth's
-  // disengaged segment on Insights), applied once and then consumed —
-  // mirrors the workspaceInitialTab/onInitialTabConsumed pattern used for
-  // Workspace deep-links elsewhere in the console.
-  initialMoodFilter?: MoodFilter | null;
   initialClientId?: string | null;
   onInitialClientConsumed?: () => void;
-  onInitialMoodFilterConsumed?: () => void;
 }
 
 export function ClientsTab({
@@ -71,18 +62,16 @@ export function ClientsTab({
 
   onOpenPrepInWorkspace,
   onOpenClient,
-  initialMoodFilter,
   initialClientId,
   onInitialClientConsumed,
-  onInitialMoodFilterConsumed,
 }: ClientsTabProps) {
   const { t } = useTranslation('therapist');
+  const say = useSay();
   // An invitation someone has answered is no longer waiting for a response.
   const pendingInvitations = invitations.filter((i) => i.status !== 'accepted' && i.status !== 'cancelled');
   const reduceMotion = useReducedMotion();
   const [search, setSearch] = useState('');
-  const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
-  const [sortBy, setSortBy] = useState<ClientSortOption>('last-active');
+  const [needsYouOnly, setNeedsYouOnly] = useState(false);
   const [detailClient, setDetailClient] = useState<Client | null>(null);
   const [invitesOpen, setInvitesOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
@@ -109,15 +98,6 @@ export function ClientsTab({
     onInitialClientConsumed?.();
   }, [initialClientId, activeClients, onInitialClientConsumed, onOpenClient]);
 
-  useEffect(() => {
-    if (initialMoodFilter) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing the active filter from a one-shot prop handed down from Therapist.tsx (CaseloadHealth's disengaged click), paired with the consumed-callback below; not computable during render
-      setMoodFilter(initialMoodFilter);
-      onInitialMoodFilterConsumed?.();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot consume on arrival, same pattern as workspaceInitialTab; must not re-fire on onInitialMoodFilterConsumed identity changes
-  }, [initialMoodFilter]);
-
   const handlePrepClick = (client: Client) => {
     onOpenPrepInWorkspace(client.client_user_id);
   };
@@ -128,49 +108,19 @@ export function ClientsTab({
     setDetailClient(client);
   };
 
-  // "Last active" mirrors what ClientCard itself surfaces ("Checked in X ago"):
-  // the most recent check-in, falling back to when the connection was made or
-  // invited for clients who have never checked in (never-checked-in clients
-  // sort to the bottom rather than floating to the top with timestamp 0).
-  const lastActiveTime = (c: Client): number => {
-    const iso = c.lastCheckIn?.created_at || c.connected_at || c.invited_at;
-    return iso ? new Date(iso).getTime() : 0;
-  };
-
-  const filteredActive = useMemo(() => {
-    const filtered = activeClients.filter(c => {
-      const name = c.profile.nickname || '';
-      const matchesSearch = !search || name.toLowerCase().includes(search.toLowerCase());
-      const matchesMood =
-        moodFilter === 'all' ? true :
-        moodFilter === 'risk' ? !!c.hasRiskFlag :
-        c.engagementLevel === 'low';
-      return matchesSearch && matchesMood;
-    });
-
-    const sorted = [...filtered];
-    sorted.sort((a, b) => {
-      if (sortBy === 'name') {
-        return (a.profile.nickname || '').localeCompare(b.profile.nickname || '');
-      }
-      if (sortBy === 'risk') {
-        if (!!a.hasRiskFlag !== !!b.hasRiskFlag) return a.hasRiskFlag ? -1 : 1;
-        return (a.profile.nickname || '').localeCompare(b.profile.nickname || '');
-      }
-      // 'last-active': most recent first
-      return lastActiveTime(b) - lastActiveTime(a);
-    });
-    return sorted;
-  }, [activeClients, search, moodFilter, sortBy]);
-
-  const riskFlagClients = filteredActive.filter(c => c.hasRiskFlag);
-  const normalClients = filteredActive.filter(c => !c.hasRiskFlag);
-
-  const moodFilters: { key: MoodFilter; label: string; icon?: React.ReactNode }[] = [
-    { key: 'all', label: t('clients.filterAll') },
-    { key: 'risk', label: t('clients.filterNeedsAttention', 'Needs attention') },
-    { key: 'low-engagement', label: t('clients.filterQuiet', 'Quiet') },
-  ];
+  // Safety flags first, then whoever is seen soonest, then by name.
+  const shown = useMemo(() => {
+    const time = (c: Client) => (c.nextSessionAt ? new Date(c.nextSessionAt).getTime() : Infinity);
+    const wanted = search.trim().toLowerCase();
+    const list = needsYouOnly
+      ? peopleWhoNeedYou(activeClients).map((p) => p.client)
+      : [...activeClients].sort((a, b) =>
+          Number(!!b.hasRiskFlag) - Number(!!a.hasRiskFlag)
+          || (time(a) === time(b) ? 0 : time(a) - time(b))
+          || (a.profile.nickname || '').localeCompare(b.profile.nickname || ''));
+    return list.filter((c) => !wanted || (c.profile.nickname || '').toLowerCase().includes(wanted));
+  }, [activeClients, search, needsYouOnly]);
+  const needsYouCount = activeClients.filter((c) => needsYouReason(c)).length;
 
   // Pending invitations/direct-invites strip — shown regardless of whether
   // the therapist already has active clients. Previously this only rendered
@@ -240,9 +190,7 @@ export function ClientsTab({
       <PhotoHeader
         image={clientsPhoto}
         title={t('clientsTab.headerTitle')}
-        subtitle={activeClients.filter(c => c.hasRiskFlag).length > 0
-          ? t('clientsTab.headerSummaryAttention', '{{count}} active · {{attention}} need attention', { count: activeClients.length, attention: activeClients.filter(c => c.hasRiskFlag).length })
-          : t('clientsTab.headerSummary', '{{count}} active', { count: activeClients.length })}
+        subtitle={t('clientsTab.headerSummary', '{{count}} active', { count: activeClients.length })}
         corner={
           <button type="button" aria-expanded={addOpen} onClick={() => setAddOpen((v) => !v)} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-forest px-4 text-sm font-semibold text-forest-foreground">
             <Plus className="h-4 w-4" aria-hidden="true" /> {t('clientsTab.addShort', 'Add')}
@@ -273,72 +221,42 @@ export function ClientsTab({
               </button>
             )}
           </div>
-          <div className="flex items-center gap-2">
-            <div className="relative -mx-1 flex-1 min-w-0">
-              <div className="flex gap-1.5 overflow-x-auto scrollbar-hide px-1 pb-0.5">
-                {moodFilters.map(f => (
-                  <button
-                    key={f.key}
-                    onClick={() => setMoodFilter(f.key)}
-                    aria-pressed={moodFilter === f.key}
-                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 px-3.5 py-2 rounded-full text-sm font-semibold border transition-colors ${
-                      moodFilter === f.key
-                        ? 'bg-forest text-forest-foreground border-forest'
-                        : 'bg-card text-muted-foreground border-card-border hover:text-foreground'
-                    }`}
-                  >
-                    {f.label}
-                    {(() => {
-                      const n = f.key === 'all' ? activeClients.length
-                        : f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
-                        : activeClients.filter(c => c.engagementLevel === 'low').length;
-                      return n > 0 ? <span className="opacity-80"> · {n}</span> : null;
-                    })()}
-                  </button>
-                ))}
-              </div>
-              <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-background to-transparent sm:hidden" />
-            </div>
-
-
+          <div className="flex gap-2">
+            {[{ on: false, label: t('clients.filterAll'), n: activeClients.length }, { on: true, label: say('Needs you'), n: needsYouCount }].map((f) => (
+              <button
+                key={String(f.on)}
+                type="button"
+                onClick={() => setNeedsYouOnly(f.on)}
+                aria-pressed={needsYouOnly === f.on}
+                className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors ${
+                  needsYouOnly === f.on ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:bg-muted/40'
+                }`}
+              >
+                {f.label}{f.n > 0 && ` · ${f.n}`}
+              </button>
+            ))}
           </div>
-
         </div>
       )}
 
       {/* No results */}
-      {activeClients.length > 0 && filteredActive.length === 0 && (
+      {activeClients.length > 0 && shown.length === 0 && (
         <Card>
           <CardContent className="p-6 text-center text-muted-foreground text-sm">
-            {t('clients.noSearchResults')}
+            {needsYouOnly && !search ? say('Nothing needs you right now.') : t('clients.noSearchResults')}
           </CardContent>
         </Card>
       )}
 
-      {/* One list: clients who need attention first, then everyone else */}
-      {filteredActive.length > 0 && (
+      {shown.length > 0 && (
         <section aria-labelledby="clients-list-heading">
-          <div className="mb-2.5 flex items-center justify-between px-1">
-            <h2 id="clients-list-heading" className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-              {t('stats.activeClients')}
-              {(search || moodFilter !== 'all') ? ` · ${filteredActive.length} / ${activeClients.length}` : ''}
-            </h2>
-            <Select value={sortBy} onValueChange={(v) => setSortBy(v as ClientSortOption)}>
-              <SelectTrigger className="h-8 w-auto shrink-0 gap-1 border-0 bg-transparent px-1 text-sm font-semibold text-muted-foreground shadow-none" aria-label={t('clients.sortAria')}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="last-active">{t('clients.sortLastActive')}</SelectItem>
-                <SelectItem value="risk">{t('clients.sortRiskSeverity')}</SelectItem>
-                <SelectItem value="name">{t('clients.sortName')}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+          <h2 id="clients-list-heading" className="sr-only">{t('stats.activeClients')}</h2>
           <div className="divide-y divide-border/60 rounded-3xl border border-card-border bg-card px-4">
-            {[...riskFlagClients, ...normalClients].map((client) => (
+            {shown.map((client) => (
               <ClientCard
                 key={client.id}
                 client={client}
+                reason={needsYouOnly || client.hasRiskFlag ? needsYouReason(client) : null}
                 therapistId={therapistId}
                 onChat={onChat}
                 onVideo={onVideo}

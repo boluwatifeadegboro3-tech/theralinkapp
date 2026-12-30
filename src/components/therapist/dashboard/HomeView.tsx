@@ -5,15 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
 import { parseISO, startOfDay, endOfDay, differenceInMinutes } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { Video, FileText, ChevronRight, MessageCircle, Check, ChevronsUpDown, Users, CalendarPlus, Plus, ChevronDown, Briefcase } from 'lucide-react';
+import { MessageCircle, CalendarPlus, ChevronDown, Briefcase } from 'lucide-react';
 import { lastWorkspaceClient, pickWorkspaceClient } from '@/lib/lastWorkspaceClient';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
-import { Textarea } from '@/components/ui/textarea';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
-import { cn } from '@/lib/utils';
 import type { Client, Assignment } from '../types';
 import { CredentialReverificationBanner } from '../CredentialReverificationBanner';
 import { ClientTriageList } from '../ClientTriageList';
@@ -21,6 +16,8 @@ import { therapistFullName } from '@/lib/therapistName';
 import { Link, useNavigate } from 'react-router-dom';
 import { Skeleton } from '@/components/ui/skeleton';
 import { videoJoinState } from '@/lib/videoJoinWindow';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useSay } from '@/i18n/plain';
 import { SetupChecklist } from './SetupChecklist';
 import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
 
@@ -30,13 +27,10 @@ interface HomeViewProps {
   sessionsThisWeek: number;
   onSelectClient: (client: Client) => void;
   onInviteClick: () => void;
-  onJumpToInsights?: () => void;
-  onOpenWorkspace?: () => void;
   onRemoveDemoClients?: () => void | Promise<void>;
   onAddExampleClient?: () => void;
-  onChat?: (info: { therapistClientId: string; name: string }) => void;
-  /** Opens another console section (Clients, Messages, Sessions). */
-  onOpenView?: (view: 'clients' | 'messages' | 'sessions') => void;
+  /** Opens another console section (Clients, Messages). */
+  onOpenView?: (view: 'clients' | 'messages') => void;
 }
 
 interface SessionRow {
@@ -48,20 +42,16 @@ interface SessionRow {
 
 export function HomeView({
   activeClients,
-  sessionsThisWeek,
   onSelectClient,
   onInviteClick,
-  onJumpToInsights,
-  onOpenWorkspace,
   onRemoveDemoClients,
   onAddExampleClient,
-  onChat,
   onOpenView,
 }: HomeViewProps) {
   const { t } = useTranslation('therapist');
+  const say = useSay();
   const navigate = useNavigate();
   const { user, profile } = useAuth();
-  const { toast } = useToast();
   const [removingDemo, setRemovingDemo] = useState(false);
   const { startBooking, bookingDialogs } = useBookSession(activeClients, onInviteClick);
   const hasDemoClients = activeClients.some((c) => c.is_demo);
@@ -71,19 +61,9 @@ export function HomeView({
   // Next booked sessions after today, listed when today itself is empty.
   const [upcomingSessions, setUpcomingSessions] = useState<SessionRow[]>([]);
   const [loadingSessions, setLoadingSessions] = useState(true);
+  const [sessionsFailed, setSessionsFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [pendingRequests, setPendingRequests] = useState(0);
-
-  // Quick note state
-  const [noteClientId, setNoteClientId] = useState('');
-  const [noteText, setNoteText] = useState('');
-  const [noteSaving, setNoteSaving] = useState(false);
-  const [noteSaved, setNoteSaved] = useState(false);
-  // Searchable client picker for the quick note — a plain <select> doesn't
-  // scale once a therapist's caseload grows, so this is a combobox (Popover
-  // + Command, the same primitives shadcn's own combobox recipe pairs) built
-  // from this codebase's existing, otherwise-unused Command component.
-  const [noteClientPickerOpen, setNoteClientPickerOpen] = useState(false);
-  const [noteOpen, setNoteOpen] = useState(false);
 
   // Today's sessions
   useEffect(() => {
@@ -93,24 +73,27 @@ export function HomeView({
       try {
         const dayStart = startOfDay(new Date());
         const dayEnd = endOfDay(new Date());
-        const { data } = await (supabase as any)
+        const { data, error } = await (supabase as any)
           .from('therapist_client_video_sessions')
           .select('id, scheduled_for, duration_minutes, therapist_client_id')
           .eq('status', 'scheduled')
           .gte('scheduled_for', dayStart.toISOString())
           .order('scheduled_for');
+        if (error) throw error;
         if (cancelled) return;
+        setSessionsFailed(false);
         const rows = ((data as SessionRow[]) || []);
         setTodaySessions(rows.filter((r) => new Date(r.scheduled_for) <= dayEnd));
         setUpcomingSessions(rows.filter((r) => new Date(r.scheduled_for) > dayEnd));
       } catch (err) {
         console.error('HomeView today sessions fetch failed', err);
+        if (!cancelled) setSessionsFailed(true);
       } finally {
         if (!cancelled) setLoadingSessions(false);
       }
     })();
     return () => { cancelled = true; };
-  }, [user]);
+  }, [user, attempt]);
 
   // Pending connection requests waiting on this therapist
   useEffect(() => {
@@ -133,59 +116,12 @@ export function HomeView({
   }, [user]);
 
 
-  // The narrower risk-flag/mood-down "needs attention" memo that used to live
-  // here is superseded by ClientTriageList below, which covers that same
-  // signal plus "no check-in in 7+ days", "never checked in" and low
-  // engagement — a strict superset, so it's rendered in this section's place
-  // instead of keeping two overlapping widgets.
-
-  const internalClients = useMemo(
-    () => activeClients.filter((c) => !c.is_external && c.client_user_id),
-    [activeClients]
-  );
-
-  const selectedNoteClient = useMemo(
-    () => internalClients.find((c) => c.client_user_id === noteClientId) || null,
-    [internalClients, noteClientId]
-  );
-
   // 60s ticker so 'in N min' on session cards counts down live
   const [now, setNow] = useState<Date>(() => new Date());
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
   }, []);
-
-  const saveQuickNote = async () => {
-    const trimmed = noteText.trim().slice(0, 500);
-    if (!trimmed || !user || !noteClientId) return;
-    setNoteSaving(true);
-    try {
-      const { error } = await (supabase as any).from('therapist_quick_notes').insert({
-        therapist_id: user.id,
-        client_id: noteClientId,
-        note_type: 'observation',
-        session_date: format(new Date(), 'yyyy-MM-dd'),
-        note_content: trimmed,
-      });
-      if (error) throw error;
-      setNoteSaved(true);
-      setNoteText('');
-      setTimeout(() => setNoteSaved(false), 2000);
-    } catch (e: any) {
-      toast({
-        title: t('homeView.saveNoteFailedTitle'),
-        description: e?.message || t('homeView.pleaseTryAgain'),
-        variant: 'destructive',
-      });
-    } finally {
-      setNoteSaving(false);
-    }
-  };
-
-  // suppress unused-warning for prop reserved for future jump action
-  void onJumpToInsights;
-  void sessionsThisWeek;
 
   // Workspace returns to the person last opened (or the first person);
   // with nobody connected yet it opens Clients so they can add someone.
@@ -251,6 +187,75 @@ export function HomeView({
 
       <CredentialReverificationBanner />
 
+      {/* Today's sessions */}
+      <section aria-labelledby="todays-sessions">
+          <h2 id="todays-sessions" className="mb-3 font-display text-[23px] leading-tight text-foreground">
+            {t('homeView.todayWord', "Today's")} <span className="italic font-light text-[#4b7a63]">{t('homeView.sessionsWord', 'sessions')}</span>
+          </h2>
+        {loadingSessions ? (
+          <Skeleton className="rounded-[20px] h-36" />
+        ) : sessionsFailed ? (
+          <LoadFailed onRetry={() => setAttempt((n) => n + 1)} />
+        ) : todaySessions.length === 0 ? (
+          <div className="rounded-[20px] border border-card-border bg-card px-5 py-4">
+            <p className="text-[15px] font-semibold text-foreground">{t('homeView.nothingToday', 'Nothing booked today')}</p>
+            {nextUpcoming && (
+              <p className="mt-1 text-[13.5px] text-muted-foreground">
+                {t('homeView.nextSessionLine', 'Next: {{when}} with {{name}}', { when: format(parseISO(nextUpcoming.scheduled_for), 'EEEE d MMM · HH:mm'), name: nextUpcomingClient?.profile.nickname || defaultClientName })}
+              </p>
+            )}
+          </div>
+        ) : (
+          <>
+          <div className="space-y-2.5 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
+            {todaySessions.map((s) => {
+              const c = activeClients.find((cl) => cl.therapistClientId === s.therapist_client_id);
+              const name = c?.profile.nickname || defaultClientName;
+              const minsUntil = differenceInMinutes(parseISO(s.scheduled_for), now);
+              return (
+                <div key={s.id} className="rounded-[20px] border border-card-border bg-card p-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-base font-semibold text-primary" aria-hidden="true">
+                      {(name[0] || 'C').toUpperCase()}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[16px] font-semibold text-foreground">{name}</p>
+                      <p className="text-sm text-muted-foreground">{say('Video')} · {say('{{minutes}} min', { minutes: s.duration_minutes })}</p>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="text-[17px] font-semibold text-forest">{format(parseISO(s.scheduled_for), 'HH:mm')}</p>
+                      {minsUntil >= 0 && minsUntil <= 60 && (
+                        <p className="text-[11.5px] font-semibold text-secondary">{minsUntil === 0 ? t('homeView.startingNow') : t('homeView.inMinutes', { count: minsUntil })}</p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => c && navigate(`/therapist/client/${encodeURIComponent(c.client_user_id)}?tab=before-session`)}
+                      disabled={!c}
+                      className="flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-forest text-[14px] font-semibold text-forest-foreground hover:bg-forest/90 disabled:opacity-50"
+                    >
+                      {t('homeView.readBrief', 'Read the brief')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/session/${s.id}`)}
+                      className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-card-border text-[14px] font-semibold text-foreground hover:bg-muted/40"
+                    >
+                      {t('homeView.joinVideo', 'Join video')}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          </>
+        )}
+      </section>
+
+      <ClientTriageList clients={activeClients} onSelectClient={onSelectClient} />
+
       <SetupChecklist activeClientCount={activeClients.filter((c) => !c.is_demo).length} onInviteClick={onInviteClick} />
 
       {onAddExampleClient && activeClients.length === 0 && (
@@ -288,184 +293,6 @@ export function HomeView({
           </button>
         </div>
       )}
-
-      {/* Today's sessions */}
-      <section aria-labelledby="todays-sessions">
-        <div className="mb-3 flex items-baseline justify-between gap-3">
-          <h2 id="todays-sessions" className="font-display text-[23px] leading-tight text-foreground">
-            {t('homeView.todayWord', "Today's")} <span className="italic font-light text-[#4b7a63]">{t('homeView.sessionsWord', 'sessions')}</span>
-          </h2>
-          <button type="button" onClick={() => onOpenView?.('sessions')} className="shrink-0 text-[13.5px] font-semibold text-forest">
-            {t('homeView.allSessions', 'All sessions')}
-          </button>
-        </div>
-        {loadingSessions ? (
-          <Skeleton className="rounded-[20px] h-36" />
-        ) : todaySessions.length === 0 ? (
-          <div className="rounded-[20px] border border-card-border bg-card px-5 py-4">
-            <p className="text-[15px] font-semibold text-foreground">{t('homeView.nothingToday', 'Nothing booked today')}</p>
-            {nextUpcoming && (
-              <p className="mt-1 text-[13.5px] text-muted-foreground">
-                {t('homeView.nextSessionLine', 'Next: {{when}} with {{name}}', { when: format(parseISO(nextUpcoming.scheduled_for), 'EEEE d MMM · h:mm a'), name: nextUpcomingClient?.profile.nickname || defaultClientName })}
-              </p>
-            )}
-          </div>
-        ) : (
-          <>
-          <div className="space-y-2.5 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
-            {todaySessions.map((s) => {
-              const c = activeClients.find((cl) => cl.therapistClientId === s.therapist_client_id);
-              const name = c?.profile.nickname || defaultClientName;
-              const checkInsCount = c?.checkInCount14Days ?? 0;
-              const minsUntil = differenceInMinutes(parseISO(s.scheduled_for), now);
-              return (
-                <div key={s.id} className="rounded-[20px] border border-card-border bg-card p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-forest/80 font-display text-[19px] text-white" aria-hidden="true">
-                      {(name[0] || 'C').toUpperCase()}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[16px] font-semibold text-foreground">{name}</p>
-                      <p className="text-[12.5px] text-muted-foreground">{t('homeView.videoCheckIns', 'Video · {{count}} check-ins', { count: checkInsCount })}</p>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <p className="text-[15px] font-semibold text-forest">{format(parseISO(s.scheduled_for), 'h:mm a')}</p>
-                      {minsUntil >= 0 && minsUntil <= 60 && (
-                        <p className="text-[11.5px] font-semibold text-secondary">{minsUntil === 0 ? t('homeView.startingNow') : t('homeView.inMinutes', { count: minsUntil })}</p>
-                      )}
-                    </div>
-                  </div>
-                  <div className="mt-3 grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => c && navigate(`/therapist/client/${encodeURIComponent(c.client_user_id)}?tab=before-session`)}
-                      disabled={!c}
-                      className="flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-forest text-[14px] font-semibold text-forest-foreground hover:bg-forest/90 disabled:opacity-50"
-                    >
-                      <FileText className="h-4 w-4" aria-hidden="true" />
-                      {t('homeView.readBrief', 'Read the brief')}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/session/${s.id}`)}
-                      className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-card-border text-[14px] font-semibold text-foreground hover:bg-muted/40"
-                    >
-                      <Video className="h-4 w-4" aria-hidden="true" />
-                      {t('homeView.joinVideo', 'Join video')}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          {todaySessions.some((s) => { const j = videoJoinState(s.scheduled_for, s.duration_minutes, now, 'scheduled'); return !j.canJoin && !j.ended; }) && (
-            <p className="mt-2 text-center text-[12px] text-muted-foreground">{t('homeView.joinOpensShort', 'Join opens 10 minutes before the start.')}</p>
-          )}
-          </>
-        )}
-      </section>
-
-      {/* Needs attention — clients gone quiet: risk flags, mood drop, no
-          check-in in 7+ days, never checked in, and low engagement, sorted
-          by severity. */}
-      <ClientTriageList
-        clients={activeClients}
-        onSelectClient={onSelectClient}
-        onChat={onChat ? (client) => onChat({
-          therapistClientId: client.therapistClientId || client.id,
-          name: client.profile.nickname || defaultClientName,
-        }) : undefined}
-      />
-
-      {/* Quick note: folded to one row until opened. */}
-      <section className="rounded-[18px] border border-card-border bg-card">
-        <button
-          type="button"
-          aria-expanded={noteOpen}
-          onClick={() => setNoteOpen((v) => !v)}
-          className="flex w-full items-center gap-3 px-4 py-3.5 text-left text-[15px] font-semibold text-foreground"
-        >
-          <Plus className={`h-4 w-4 text-forest transition-transform ${noteOpen ? 'rotate-45' : ''}`} aria-hidden="true" />
-          {t('homeView.quickNoteShort', 'Quick note')}
-          <ChevronRight className={`ml-auto h-4 w-4 text-muted-foreground transition-transform ${noteOpen ? 'rotate-90' : ''}`} aria-hidden="true" />
-        </button>
-        {noteOpen && <div className="px-4 pb-4">
-
-        {internalClients.length === 0 ? (
-          <div className="text-sm text-muted-foreground py-2">
-            <button onClick={onInviteClick} className="text-primary font-medium underline-offset-4 hover:underline">
-              {t('homeView.addAClient')}
-            </button>{t('homeView.toStartWritingObservations')}
-          </div>
-        ) : (
-          <div className="space-y-3">
-            <Popover open={noteClientPickerOpen} onOpenChange={setNoteClientPickerOpen}>
-              <PopoverTrigger asChild>
-                <button
-                  type="button"
-                  role="combobox"
-                  aria-expanded={noteClientPickerOpen}
-                  aria-label={t('homeView.selectClientAria')}
-                  className="w-full flex items-center justify-between gap-2 text-sm rounded-xl border border-card-border bg-[hsl(var(--surface-warm))] px-3 py-2.5 focus:outline-none focus:border-primary transition-colors"
-                >
-                  <span className={cn('truncate', !selectedNoteClient && 'text-muted-foreground')}>
-                    {selectedNoteClient ? (selectedNoteClient.profile.nickname || defaultClientName) : t('homeView.selectClientPlaceholder')}
-                  </span>
-                  <ChevronsUpDown className="h-4 w-4 opacity-50 shrink-0" />
-                </button>
-              </PopoverTrigger>
-              <PopoverContent
-                className="w-[var(--radix-popover-trigger-width)] p-0"
-                align="start"
-                aria-label={t('homeView.selectClientAria')}
-              >
-                <Command>
-                  <CommandInput placeholder={t('homeView.searchClientsPlaceholder')} />
-                  <CommandList>
-                    <CommandEmpty>{t('homeView.noClientsFound')}</CommandEmpty>
-                    <CommandGroup>
-                      {internalClients.map((c) => (
-                        <CommandItem
-                          key={c.id}
-                          value={c.profile.nickname || defaultClientName}
-                          onSelect={() => {
-                            setNoteClientId(c.client_user_id!);
-                            setNoteClientPickerOpen(false);
-                          }}
-                        >
-                          <Check className={cn('mr-2 h-4 w-4', noteClientId === c.client_user_id ? 'opacity-100' : 'opacity-0')} />
-                          {c.profile.nickname || defaultClientName}
-                        </CommandItem>
-                      ))}
-                    </CommandGroup>
-                  </CommandList>
-                </Command>
-              </PopoverContent>
-            </Popover>
-
-            <Textarea
-              value={noteText}
-              onChange={(e) => setNoteText(e.target.value)}
-              placeholder={t('homeView.notePlaceholder')}
-              rows={3}
-              maxLength={500}
-              className="text-sm resize-none bg-[hsl(var(--surface-warm))] border"
-            />
-
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={saveQuickNote}
-                disabled={!noteText.trim() || !noteClientId || noteSaving}
-                className="px-5 h-10 rounded-full bg-forest text-forest-foreground text-[13.5px] font-semibold hover:bg-forest/90 transition-colors disabled:opacity-50"
-              >
-                {noteSaved ? t('homeView.saved') : noteSaving ? t('homeView.saving') : t('homeView.saveNote')}
-              </button>
-            </div>
-          </div>
-        )}
-        </div>}
-      </section>
 
       {bookingDialogs}
     </div>

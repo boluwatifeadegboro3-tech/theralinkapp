@@ -3786,9 +3786,7 @@
   "Set your hours": "Yan wákàtí iṣẹ́ rẹ",
   "Set hours": "Yan wákàtí",
   "Set up your practice": "Ṣètò ibi iṣẹ́ rẹ",
-  "{{doneCount}} of {{number}}": "{{doneCount}} nínú {{number}}",
   "Hide setup steps": "Fi àwọn ìgbésẹ̀ ìṣètò pamọ́ kúrò lójú",
-  "Setup progress": "Ìtẹ̀síwájú ìṣètò",
   "Reading this digest = ": "Kíka àkópọ̀ yìí = ",
   "~{{minutes}} minutes saved": "A dín ~ìṣẹ́jú {{minutes}} kù",
   " at the start of your session.": " ní ìbẹ̀rẹ̀ ìpàdé yín.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Ṣé nǹkan kan kò ṣiṣẹ́, tàbí o ní ìbéèrè nípa àkántì rẹ? Kọ̀wé sí wa, èsì wa yóò hàn níbí.",
   "Write to us": "Kọ̀wé sí wa",
   "Nothing sent yet.": "Kò tíì sí ohun tí a fi ránṣẹ́.",
-  "Next question": "Ìbéèrè tó kàn"
+  "Next question": "Ìbéèrè tó kàn",
+  "Needs you": "Wọ́n nílò rẹ",
+  "Waiting for your reply since {{when}}": "Ó ń dúró de ìdáhùn rẹ láti {{when}}",
+  "Practice overdue since {{when}}": "Ìdánrawò ti pẹ́ láti {{when}}",
+  "Next session today, {{time}}": "Ìpàdé tó kàn lónìí, {{time}}",
+  "Next session tomorrow, {{time}}": "Ìpàdé tó kàn lọ́la, {{time}}",
+  "Next session {{when}}": "Ìpàdé tó kàn {{when}}"
 }

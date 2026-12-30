@@ -2592,9 +2592,7 @@
   "Set your hours": "設定你的可預約時間",
   "Set hours": "設定時間",
   "Set up your practice": "設定你的執業資料",
-  "{{doneCount}} of {{number}}": "{{doneCount}}/{{number}}",
   "Hide setup steps": "隱藏設定步驟",
-  "Setup progress": "設定進度",
   "Reading this digest = ": "閱讀這份摘要 = ",
   "~{{minutes}} minutes saved": "約省下 {{minutes}} 分鐘",
   " at the start of your session.": " （在諮商開始時）。",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "有什麼功能無法使用，或對帳號有疑問？寫信給我們，我們的回覆會顯示在這裡。",
   "Write to us": "寫信給我們",
   "Nothing sent yet.": "還沒有傳送過訊息。",
-  "Next question": "下一個問題"
+  "Next question": "下一個問題",
+  "Needs you": "需要您",
+  "Waiting for your reply since {{when}}": "自 {{when}} 起等待您的回覆",
+  "Practice overdue since {{when}}": "練習自 {{when}} 起逾期",
+  "Next session today, {{time}}": "下次諮商：今天 {{time}}",
+  "Next session tomorrow, {{time}}": "下次諮商：明天 {{time}}",
+  "Next session {{when}}": "下次諮商：{{when}}"
 }

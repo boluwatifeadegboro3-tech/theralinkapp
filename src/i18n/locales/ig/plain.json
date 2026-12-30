@@ -2440,9 +2440,7 @@
   "Set your hours": "Debe oge ọrụ gị",
   "Set hours": "Debe oge ọrụ",
   "Set up your practice": "Hazie ebe ọrụ gị",
-  "{{doneCount}} of {{number}}": "{{doneCount}} n'ime {{number}}",
   "Hide setup steps": "Zoo nzọụkwụ nhazi",
-  "Setup progress": "Ọganihu nhazi",
   "Reading this digest = ": "Ịgụ nchịkọta a = ",
   "~{{minutes}} minutes saved": "echekwara ihe dịka nkeji {{minutes}}",
   " at the start of your session.": " na mmalite nnọkọ gị.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Ọ nwere ihe na-anaghị arụ ọrụ, ka ị nwere ajụjụ banyere akaụntụ gị? Degara anyị ozi, azịza anyị ga-apụta ebe a.",
   "Write to us": "Degara anyị ozi",
   "Nothing sent yet.": "E zigabeghị ihe ọ bụla.",
-  "Next question": "Ajụjụ na-esonụ"
+  "Next question": "Ajụjụ na-esonụ",
+  "Needs you": "Ha chọrọ gị",
+  "Waiting for your reply since {{when}}": "Na-eche azịza gị kemgbe {{when}}",
+  "Practice overdue since {{when}}": "Omume agafeela oge kemgbe {{when}}",
+  "Next session today, {{time}}": "Nnọkọ na-esote taa, {{time}}",
+  "Next session tomorrow, {{time}}": "Nnọkọ na-esote echi, {{time}}",
+  "Next session {{when}}": "Nnọkọ na-esote {{when}}"
 }

@@ -24,11 +24,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { formatDistanceToNow, format, dateLanguage } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
 import { saveClientPrivateDetails } from '@/lib/clientPrivateDetails';
+import { needsYouLine, nextSessionLine, type NeedsYouReason } from '@/lib/needsYou';
 import { useSay } from '@/i18n/plain';
 
 type QuickNoteType = 'follow-up' | 'check-in' | 'observation';
@@ -43,13 +43,15 @@ interface ClientCardProps {
   onNameChange?: (clientUserId: string, newName: string) => void;
   onViewDetail?: (client: Client) => void;
   onAssignExercise?: (clientUserId: string) => void;
+  /** Why they need the therapist, shown in place of the next session. */
+  reason?: NeedsYouReason | null;
 }
 
 // The client list is for viewing, adding and removing clients only.
 // Clinical actions (chat, video, notes, prep) live in the Workspace view —
 // onGeneratePrep is a shortcut that jumps straight there.
 export const ClientCard = memo(function ClientCard({
-  client, onRemoveClient, onNameChange, onViewDetail, onAssignExercise, onGeneratePrep
+  client, onRemoveClient, onNameChange, onViewDetail, onAssignExercise, onGeneratePrep, reason
 }: ClientCardProps) {
   const say = useSay();
 
@@ -65,10 +67,6 @@ export const ClientCard = memo(function ClientCard({
   const clientName = displayName ?? client.profile.nickname ?? t('clients.clientFallback');
   const therapistClientId = client.therapistClientId || client.id;
   const isExternal = !!client.is_external;
-
-  const lastCheckInRelative = client.lastCheckIn
-    ? formatDistanceToNow(new Date(client.lastCheckIn.created_at), { addSuffix: true })
-    : null;
 
   const hasHighRisk = client.hasRiskFlag;
 
@@ -115,8 +113,8 @@ export const ClientCard = memo(function ClientCard({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0">
               <div className="relative shrink-0">
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center ${['bg-forest', 'bg-[#8a6fc7]', 'bg-[#c4623a]', 'bg-[#3a7bd5]', 'bg-[#b08a2e]'][(clientName.charCodeAt(0) || 0) % 5]}`}>
-                  <span className="text-lg font-semibold text-white">
+                <div aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <span className="text-lg font-semibold text-primary">
                     {clientName[0].toUpperCase()}
                   </span>
                 </div>
@@ -186,17 +184,10 @@ export const ClientCard = memo(function ClientCard({
                   )}
                 </div>
                 <div>
-                <p className="mt-0.5 text-[13px] text-muted-foreground">
-                  {client.lastCheckIn ? (
-                    hasHighRisk
-                      ? <span className="font-semibold text-destructive">{t('clients.needsAttention', 'needs attention')}</span>
-                      : <span>{t('clients.activeAgoLine', 'Active {{time}}', { time: lastCheckInRelative })}</span>
-                  ) : (
-                    <span>{(client as unknown as { connected_at?: string | null }).connected_at
-                      ? t('clients.connectedOn', { date: new Date((client as unknown as { connected_at: string }).connected_at).toLocaleDateString(dateLanguage(), { day: 'numeric', month: 'short' }), defaultValue: 'Connected {{date}}' })
-                      : t('clients.connected', 'Connected')}</span>
-                  )}
-                  {hasHighRisk && lastCheckInRelative && <span> · {t('clients.activeAgo', 'active {{time}}', { time: lastCheckInRelative })}</span>}
+                <p className={`mt-0.5 text-sm ${reason?.kind === 'safety' ? 'font-semibold text-destructive' : 'text-muted-foreground'}`}>
+                  {reason
+                    ? needsYouLine(reason, say, t('clientTriageList.tagSafety', 'Safety flag'))
+                    : nextSessionLine(client.nextSessionAt, say) ?? t('clients.connected', 'Connected')}
                 </p>
                 </div>
               </div>

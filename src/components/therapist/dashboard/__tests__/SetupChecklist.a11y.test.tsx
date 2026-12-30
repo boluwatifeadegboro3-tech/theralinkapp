@@ -22,22 +22,19 @@ describe('SetupChecklist', () => {
     counts.stripe = { connected: false, charges_enabled: false, details_submitted: false };
   });
 
-  it('shows the three setup steps for a new practice with no axe violations', async () => {
+  it('shows only the next setup step for a new practice with no axe violations', async () => {
     const { container } = render(<SetupChecklist activeClientCount={0} onInviteClick={() => {}} />);
-    expect(await screen.findByRole('heading', { name: 'Set up your practice' })).toBeInTheDocument();
-    expect(screen.getByText('0 of 3')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Set your hours/ })).toHaveAttribute('href', '/therapist?view=profile&section=availability');
-    expect(screen.getByRole('link', { name: /Connect Stripe/ })).toHaveAttribute('href', '/therapist?view=admin&billingTab=getting-paid');
-    for (const label of ['Set your hours', 'Connect Stripe', 'Add your first client']) expect(screen.getByText(label)).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /Set your hours/ })).toHaveAttribute('href', '/therapist?view=profile&section=availability');
+    expect(screen.queryByText('Connect Stripe')).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it('ticks steps off from real data and calls invite', async () => {
+  it('moves on from real data and calls invite', async () => {
     counts.therapist_availability_slots = 3;
+    counts.stripe = { connected: true, charges_enabled: true, details_submitted: true };
     const onInvite = vi.fn();
     render(<SetupChecklist activeClientCount={0} onInviteClick={onInvite} />);
-    expect(await screen.findByText('1 of 3')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Add your first client/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Add your first client/ }));
     expect(onInvite).toHaveBeenCalled();
   });
 
@@ -52,14 +49,15 @@ describe('SetupChecklist', () => {
     counts.stripe = { connected: false, charges_enabled: false, details_submitted: false };
     render(<SetupChecklist activeClientCount={0} onInviteClick={() => {}} />);
     fireEvent.click(await screen.findByRole('button', { name: 'Hide setup steps' }));
-    expect(screen.queryByRole('heading', { name: 'Set up your practice' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Set up your practice')).not.toBeInTheDocument();
     expect(localStorage.getItem('theralink:setup-checklist-dismissed')).toBe('1');
   });
 
   it('leaves out card payments where Stripe is not available', async () => {
+    counts.therapist_availability_slots = 1;
     counts.stripe = { eligible: false, connected: false, charges_enabled: false, details_submitted: false };
     render(<SetupChecklist activeClientCount={0} onInviteClick={() => {}} />);
-    expect(await screen.findByText('0 of 2')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Add your first client/ })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Connect Stripe/ })).not.toBeInTheDocument();
   });
 });

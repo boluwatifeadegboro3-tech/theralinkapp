@@ -43,7 +43,7 @@ import { TherapistAnalyticsView } from '@/components/therapist/TherapistAnalytic
 import { TherapistInsightsHub } from '@/components/therapist/TherapistInsightsHub';
 import { TherapistInsightsView } from '@/components/therapist/TherapistInsightsView';
 
-import type { Client, Assignment, Track, Skill, MoodFilter } from '@/components/therapist';
+import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { PageContainer } from '@/components/layout/PageContainer';
@@ -55,6 +55,8 @@ import { LoadFailed } from '@/components/common/LoadFailed';
 import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 import { loadAllClientPrivateDetails, withPrivateDetails } from '@/lib/clientPrivateDetails';
 import { useSay } from '@/i18n/plain';
+import { waitingByConversation, type InboxRow } from '@/lib/inboxOrder';
+import { overdueSince } from '@/lib/needsYou';
 
 const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'saved', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
 
@@ -86,6 +88,7 @@ interface BatchAssignmentRow {
   client_id: string;
   id: string;
   status: string;
+  due_date: string | null;
 }
 
 export default function Therapist() {
@@ -145,7 +148,6 @@ export default function Therapist() {
   const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'brief' | 'activity' | 'shared' | 'payments' | 'safety' | null>(null);
   // One-shot filter to land Clients on (e.g. CaseloadHealth's disengaged
   // bucket on Insights), consumed by ClientsTab the same way workspaceInitialTab is.
-  const [clientsInitialMoodFilter, setClientsInitialMoodFilter] = useState<MoodFilter | null>(null);
   const [clientsInitialClientId, setClientsInitialClientId] = useState<string | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
@@ -429,7 +431,7 @@ export default function Therapist() {
         .map((c) => c.client_user_id!)
         .filter(Boolean);
 
-      const [profilesResult, checkInsResult, flagsResult, assignmentsResult] = await Promise.all([
+      const [profilesResult, checkInsResult, flagsResult, assignmentsResult, inboxResult, bookedResult] = await Promise.all([
         supabase.rpc('get_client_profiles_for_therapist_batch' as never, {
           p_therapist_id: user.id,
           p_client_ids: allLookupIds,
@@ -450,13 +452,35 @@ export default function Therapist() {
         activeNonExternalUserIds.length > 0
           ? supabase
               .from('therapist_assignments')
-              .select('id, status, client_id')
+              .select('id, status, client_id, due_date')
               .eq('therapist_id', user.id)
               .in('client_id', activeNonExternalUserIds)
           : Promise.resolve({ data: [] as BatchAssignmentRow[] }),
+        activeClientIds.length > 0
+          ? supabase
+              .from('therapist_client_messages')
+              .select('therapist_client_id, content, created_at, sender_id')
+              .in('therapist_client_id', activeClientIds)
+              .order('created_at', { ascending: false })
+              .limit(500)
+          : Promise.resolve({ data: [] as InboxRow[] }),
+        activeClientIds.length > 0
+          ? supabase
+              .from('therapist_client_video_sessions')
+              .select('therapist_client_id, scheduled_for, duration_minutes')
+              .in('therapist_client_id', activeClientIds)
+              .eq('status', 'scheduled')
+              // A session still counts as next until it ends.
+              .gte('scheduled_for', new Date(Date.now() - 4 * 3600e3).toISOString())
+              .order('scheduled_for')
+          : Promise.resolve({ data: [] as { therapist_client_id: string; scheduled_for: string; duration_minutes: number }[] }),
       ]);
+      const waiting = waitingByConversation((inboxResult.data ?? []) as InboxRow[], user.id);
+      const sessionsUnread = !!(bookedResult as { error?: unknown }).error;
+      const nextSessionFor = (connectionId: string) => sessionsUnread ? undefined : (bookedResult.data ?? []).find((s) =>
+        s.therapist_client_id === connectionId && new Date(s.scheduled_for).getTime() + (s.duration_minutes ?? 50) * 60_000 > Date.now())?.scheduled_for ?? null;
 
-      setDetailsMissing([privateDetails, profilesResult, checkInsResult, flagsResult, assignmentsResult].some((r) => !!(r as { error?: unknown }).error));
+      setDetailsMissing([privateDetails, profilesResult, checkInsResult, flagsResult, assignmentsResult, inboxResult, bookedResult].some((r) => !!(r as { error?: unknown }).error));
       const profileById = new Map<string, BatchProfileRow>((profilesResult.data ?? []).map((p) => [p.id, p]));
       const checkInsByClientId = new Map<string, BatchCheckInRow[]>();
       for (const row of checkInsResult.data ?? []) {
@@ -503,6 +527,7 @@ export default function Therapist() {
             therapistClientId: client.id,
             engagementLevel: 'medium' as const,
             unreadMessages: 0,
+            nextSessionAt: nextSessionFor(client.id),
             isLockedByBilling: !!(client as any).is_locked_by_billing,
           };
         }
@@ -543,6 +568,9 @@ export default function Therapist() {
           pendingAssignments: assignmentData?.filter((a) => a.status !== 'completed').length || 0,
           therapistClientId: client.id,
           unreadMessages: unreadByClientId[client.id] || 0,
+          waitingSince: waiting[client.id]?.since ?? null,
+          practiceOverdueSince: overdueSince(assignmentData ?? []),
+          nextSessionAt: nextSessionFor(client.id),
           checkInCount14Days,
           engagementLevel,
           isLockedByBilling: !!(client as any).is_locked_by_billing,
@@ -932,11 +960,8 @@ export default function Therapist() {
               sessionsThisWeek={sessionsThisWeek}
               onSelectClient={(client) => setSelectedClient(client)}
               onInviteClick={() => setInviteOpen(true)}
-              onJumpToInsights={() => goToView('clients')}
-              onOpenWorkspace={() => goToView('workspace')}
               onAddExampleClient={() => setExampleClientOpen(true)}
               onOpenView={(v) => goToView(v)}
-              onChat={(info) => handleOpenChat(info)}
               onRemoveDemoClients={async () => {
                 if (!user) return;
                 const { error } = await (supabase as any).rpc('dismiss_demo_client', { p_therapist_id: user.id });
@@ -976,10 +1001,8 @@ export default function Therapist() {
                 goToView('workspace');
               }}
               onOpenClient={(clientId) => { setWorkspaceClientId(clientId); goToView('workspace'); }}
-              initialMoodFilter={clientsInitialMoodFilter}
               initialClientId={clientsInitialClientId}
               onInitialClientConsumed={() => setClientsInitialClientId(null)}
-              onInitialMoodFilterConsumed={() => setClientsInitialMoodFilter(null)}
             />
           </div>
         );
@@ -1046,10 +1069,7 @@ export default function Therapist() {
             assignments={assignments}
             sessionsThisWeek={sessionsThisWeek}
             noShowRate={noShowRate}
-            onViewDisengagedClients={() => {
-              setClientsInitialMoodFilter('low-engagement');
-              goToView('clients');
-            }}
+            onViewDisengagedClients={() => goToView('clients')}
           />
             )}
           />

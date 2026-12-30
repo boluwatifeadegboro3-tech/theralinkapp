@@ -3016,9 +3016,7 @@
   "Set your hours": "対応時間を設定しましょう",
   "Set hours": "時間を設定",
   "Set up your practice": "開業の準備をする",
-  "{{doneCount}} of {{number}}": "{{number}}件中{{doneCount}}件",
   "Hide setup steps": "設定の手順を隠す",
-  "Setup progress": "設定の進み具合",
   "Reading this digest = ": "この要約を読むだけで ",
   "~{{minutes}} minutes saved": "約{{minutes}}分の節約に",
   " at the start of your session.": "（セッションの冒頭で）。",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "うまく動かないことや、アカウントについての質問はありますか？お送りいただくと、返信がここに表示されます。",
   "Write to us": "メッセージを書く",
   "Nothing sent yet.": "まだ何も送信していません。",
-  "Next question": "次の質問"
+  "Next question": "次の質問",
+  "Needs you": "あなたを待っています",
+  "Waiting for your reply since {{when}}": "{{when}}から返信を待っています",
+  "Practice overdue since {{when}}": "{{when}}から練習の期限が過ぎています",
+  "Next session today, {{time}}": "次のセッションは今日 {{time}}",
+  "Next session tomorrow, {{time}}": "次のセッションは明日 {{time}}",
+  "Next session {{when}}": "次のセッションは {{when}}"
 }

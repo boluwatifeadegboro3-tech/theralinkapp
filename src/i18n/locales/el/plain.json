@@ -3353,9 +3353,7 @@
   "Set your hours": "Ορίστε τις ώρες σας",
   "Set hours": "Ορισμός ωρών",
   "Set up your practice": "Οργανώστε τον χώρο σας",
-  "{{doneCount}} of {{number}}": "{{doneCount}} από {{number}}",
   "Hide setup steps": "Απόκρυψη βημάτων ρύθμισης",
-  "Setup progress": "Πρόοδος ρύθμισης",
   "Reading this digest = ": "Διαβάζοντας αυτή τη σύνοψη = ",
   "~{{minutes}} minutes saved": "~{{minutes}} λεπτά κέρδος",
   " at the start of your session.": " στην αρχή της συνεδρίας σας.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Κάτι δεν λειτουργεί ή έχεις ερώτηση για τον λογαριασμό σου; Γράψε μας και η απάντησή μας θα εμφανιστεί εδώ.",
   "Write to us": "Γράψε μας",
   "Nothing sent yet.": "Δεν έχει σταλεί τίποτα ακόμα.",
-  "Next question": "Επόμενη ερώτηση"
+  "Next question": "Επόμενη ερώτηση",
+  "Needs you": "Σας χρειάζονται",
+  "Waiting for your reply since {{when}}": "Περιμένει την απάντησή σας από {{when}}",
+  "Practice overdue since {{when}}": "Εκπρόθεσμη άσκηση από {{when}}",
+  "Next session today, {{time}}": "Επόμενη συνεδρία σήμερα, {{time}}",
+  "Next session tomorrow, {{time}}": "Επόμενη συνεδρία αύριο, {{time}}",
+  "Next session {{when}}": "Επόμενη συνεδρία {{when}}"
 }

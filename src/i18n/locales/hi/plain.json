@@ -3359,9 +3359,7 @@
   "Set your hours": "अपना समय तय करें",
   "Set hours": "समय तय करें",
   "Set up your practice": "अपनी प्रैक्टिस सेट अप करें",
-  "{{doneCount}} of {{number}}": "{{number}} में से {{doneCount}}",
   "Hide setup steps": "सेटअप के चरण छिपाएँ",
-  "Setup progress": "सेटअप की प्रगति",
   "Reading this digest = ": "यह सार पढ़ना = ",
   "~{{minutes}} minutes saved": "लगभग {{minutes}} मिनट की बचत",
   " at the start of your session.": " आपके सत्र की शुरुआत में।",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "कुछ काम नहीं कर रहा, या अपने खाते के बारे में कोई सवाल है? हमें लिखें, हमारा जवाब यहीं दिखेगा।",
   "Write to us": "हमें लिखें",
   "Nothing sent yet.": "अभी तक कुछ नहीं भेजा गया।",
-  "Next question": "अगला सवाल"
+  "Next question": "अगला सवाल",
+  "Needs you": "आपकी ज़रूरत है",
+  "Waiting for your reply since {{when}}": "{{when}} से आपके जवाब का इंतज़ार",
+  "Practice overdue since {{when}}": "{{when}} से अभ्यास बाकी है",
+  "Next session today, {{time}}": "अगला सत्र आज, {{time}}",
+  "Next session tomorrow, {{time}}": "अगला सत्र कल, {{time}}",
+  "Next session {{when}}": "अगला सत्र {{when}}"
 }

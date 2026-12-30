@@ -4714,9 +4714,7 @@
   "Set your hours": "设置你的可用时间",
   "Set hours": "设置时间",
   "Set up your practice": "设置你的执业信息",
-  "{{doneCount}} of {{number}}": "{{doneCount}}/{{number}}",
   "Hide setup steps": "隐藏设置步骤",
-  "Setup progress": "设置进度",
   "Reading this digest = ": "阅读这份摘要 = ",
   "~{{minutes}} minutes saved": "约节省 {{minutes}} 分钟",
   " at the start of your session.": " （在咨询开始时）。",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "有什么功能用不了，或对账号有疑问？写信给我们，我们的回复会显示在这里。",
   "Write to us": "写信给我们",
   "Nothing sent yet.": "还没有发送过消息。",
-  "Next question": "下一个问题"
+  "Next question": "下一个问题",
+  "Needs you": "需要您",
+  "Waiting for your reply since {{when}}": "自 {{when}} 起等待您的回复",
+  "Practice overdue since {{when}}": "练习自 {{when}} 起逾期",
+  "Next session today, {{time}}": "下次咨询：今天 {{time}}",
+  "Next session tomorrow, {{time}}": "下次咨询：明天 {{time}}",
+  "Next session {{when}}": "下次咨询：{{when}}"
 }

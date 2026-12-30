@@ -54,45 +54,31 @@ export function SetupChecklist({ activeClientCount, onInviteClick }: { activeCli
     ...(state.payments === 'unavailable' ? [] : [{ key: 'payments', label: 'Connect Stripe', hint: '', done: state.payments === 'ready', to: '/therapist?view=admin&billingTab=getting-paid', action: 'Connect' }]),
     { key: 'invite', label: 'Add your first client', hint: '', done: activeClientCount > 0 || state.hasInvite, onClick: onInviteClick, action: 'Invite' },
   ];
-  const doneCount = steps.filter((s) => s.done).length;
-  if (doneCount === steps.length) return null;
+  if (steps.every((s) => s.done)) return null;
 
   const dismiss = () => {
     try { localStorage.setItem(DISMISS_KEY, '1'); } catch { /* still hides for this visit */ }
     setDismissed(true);
   };
 
-  const row = 'flex min-h-[52px] w-full items-center gap-3 py-2 text-left';
+  // One line for the next thing left to do; the one after shows once it is done.
+  const next = steps.find((s) => !s.done)!;
+  const row = 'flex min-h-[64px] min-w-0 flex-1 items-center gap-3 py-3 ps-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring';
+  const inner = (
+    <>
+      <span className="min-w-0 flex-1">
+        <span className="block text-base font-semibold text-foreground">{say(next.label)}</span>
+        <span className="mt-0.5 block text-sm text-muted-foreground">{say('Set up your practice')}</span>
+      </span>
+      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+    </>
+  );
   return (
-    <section aria-labelledby="setup-heading" className="rounded-[20px] border border-card-border bg-card px-5 pb-2 pt-4">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="setup-heading" className="font-display text-xl text-foreground">{say('Set up your practice')}</h2>
-        <span className="flex items-center gap-1">
-          <span className="text-[13px] text-muted-foreground">{say('{{doneCount}} of {{number}}', { doneCount, number: steps.length })}</span>
-          <button type="button" onClick={dismiss} aria-label={say('Hide setup steps')} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </span>
-      </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={say('Setup progress')} aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={doneCount}>
-        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
-      </div>
-      <ul className="mt-2 divide-y divide-card-border">
-        {steps.filter((s) => !s.done).map((step) => {
-          const inner = (
-            <>
-              <span className="h-[22px] w-[22px] shrink-0 rounded-full border-[1.5px] border-border" aria-hidden="true" />
-              <span className="min-w-0 flex-1 text-[15px] font-medium text-foreground">{say(step.label)}</span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            </>
-          );
-          return (
-            <li key={step.key}>
-              {step.to ? <Link to={step.to} className={row}>{inner}</Link> : <button type="button" onClick={step.onClick} className={row}>{inner}</button>}
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    <div className="flex items-center overflow-hidden rounded-[20px] border border-card-border bg-card">
+      {next.to ? <Link to={next.to} className={row}>{inner}</Link> : <button type="button" onClick={next.onClick} className={row}>{inner}</button>}
+      <button type="button" onClick={dismiss} aria-label={say('Hide setup steps')} className="mx-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
+        <X className="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
   );
 }

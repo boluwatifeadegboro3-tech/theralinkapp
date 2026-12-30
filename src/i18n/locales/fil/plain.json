@@ -5398,9 +5398,7 @@
   "Set your hours": "Itakda ang mga oras mo",
   "Set hours": "Itakda ang oras",
   "Set up your practice": "I-set up ang practice mo",
-  "{{doneCount}} of {{number}}": "{{doneCount}} sa {{number}}",
   "Hide setup steps": "Itago ang mga hakbang sa setup",
-  "Setup progress": "Progreso ng setup",
   "Reading this digest = ": "Ang pagbasa sa digest na ito = ",
   "~{{minutes}} minutes saved": "~{{minutes}} minutong natipid",
   " at the start of your session.": " sa simula ng session mo.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "May hindi gumagana, o may tanong tungkol sa account mo? Sumulat sa amin at dito lalabas ang sagot namin.",
   "Write to us": "Sumulat sa amin",
   "Nothing sent yet.": "Wala pang naipadala.",
-  "Next question": "Susunod na tanong"
+  "Next question": "Susunod na tanong",
+  "Needs you": "Kailangan ka",
+  "Waiting for your reply since {{when}}": "Naghihintay ng sagot mo mula {{when}}",
+  "Practice overdue since {{when}}": "Lampas na sa takdang araw ang pagsasanay mula {{when}}",
+  "Next session today, {{time}}": "Susunod na sesyon ngayong araw, {{time}}",
+  "Next session tomorrow, {{time}}": "Susunod na sesyon bukas, {{time}}",
+  "Next session {{when}}": "Susunod na sesyon {{when}}"
 }

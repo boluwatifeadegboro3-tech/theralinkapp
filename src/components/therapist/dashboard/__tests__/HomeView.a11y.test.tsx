@@ -67,7 +67,7 @@ const clients: Client[] = [
 const assignments: Assignment[] = [];
 
 describe("HomeView accessibility", () => {
-  it("has no axe violations with the photo greeting, today's session, pending requests and needs-attention list showing", async () => {
+  it("has no axe violations with the photo greeting, today's session, pending requests and needs-you list showing", async () => {
     const { container } = render(
       <HomeView
         activeClients={clients}
@@ -79,7 +79,7 @@ describe("HomeView accessibility", () => {
       />,
     );
     await waitFor(() => expect(screen.getAllByRole("button", { name: /read the brief/i }).length).toBeGreaterThan(0));
-    // Needs attention (ClientTriageList) puts the risk-flagged client first with a plain tag.
+    // Needs you (ClientTriageList) puts the risk-flagged client first with a plain tag.
     expect(screen.getAllByText(/safety flag/i).length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
 
@@ -87,7 +87,7 @@ describe("HomeView accessibility", () => {
     expect(results).toHaveNoViolations();
   });
 
-  it("opens the person from their Needs attention row", async () => {
+  it("opens the person from their Needs you row", async () => {
     const onSelectClient = vi.fn();
     render(
       <HomeView
@@ -97,40 +97,10 @@ describe("HomeView accessibility", () => {
         onSelectClient={onSelectClient}
         onInviteClick={vi.fn()}
         onRemoveDemoClients={vi.fn()}
-        onChat={vi.fn()}
       />,
     );
     await waitFor(() => expect(screen.getAllByText(/safety flag/i).length).toBeGreaterThan(0));
-    fireEvent.click(screen.getByRole("button", { name: /open jordan/i }));
+    fireEvent.click(screen.getByRole("button", { name: /jordan.*safety flag/i }));
     expect(onSelectClient).toHaveBeenCalledWith(expect.objectContaining({ therapistClientId: "tc-1" }));
-  });
-
-  it("has no axe violations with the quick-note client combobox open and its search/list showing", async () => {
-    render(
-      <HomeView
-        activeClients={clients}
-        assignments={assignments}
-        sessionsThisWeek={1}
-        onSelectClient={vi.fn()}
-        onInviteClick={vi.fn()}
-        onRemoveDemoClients={vi.fn()}
-      />,
-    );
-    await waitFor(() => expect(screen.getByText(/quick note/i)).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: /quick note/i }));
-    const trigger = screen.getByRole("combobox", { name: /select a client/i });
-    fireEvent.click(trigger);
-    expect(await screen.findByPlaceholderText(/search clients/i)).toBeInTheDocument();
-
-    // The combobox's panel is rendered through a Popover portal straight to
-    // document.body, outside the render container — so axe must scan that
-    // panel directly (found via the trigger's aria-controls) rather than
-    // `container`. Scanning the whole document.body here would also pull in
-    // the rest of the dashboard's pre-existing markup (stats tiles, sessions,
-    // triage list), which is unrelated to this combobox and out of scope.
-    const panel = document.getElementById(trigger.getAttribute("aria-controls") || "");
-    expect(panel).toBeTruthy();
-    const results = await axe(panel!);
-    expect(results).toHaveNoViolations();
   });
 });

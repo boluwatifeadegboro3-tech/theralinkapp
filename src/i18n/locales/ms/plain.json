@@ -3132,9 +3132,7 @@
   "Set your hours": "Tetapkan waktu anda",
   "Set hours": "Tetapkan waktu",
   "Set up your practice": "Sediakan amalan anda",
-  "{{doneCount}} of {{number}}": "{{doneCount}} daripada {{number}}",
   "Hide setup steps": "Sembunyikan langkah persediaan",
-  "Setup progress": "Kemajuan persediaan",
   "Reading this digest = ": "Membaca ringkasan ini = ",
   "~{{minutes}} minutes saved": "~{{minutes}} minit dijimatkan",
   " at the start of your session.": " pada permulaan sesi anda.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Ada yang tidak berfungsi, atau ada soalan tentang akaun anda? Tulis kepada kami dan balasan kami akan dipaparkan di sini.",
   "Write to us": "Tulis kepada kami",
   "Nothing sent yet.": "Belum ada yang dihantar.",
-  "Next question": "Soalan seterusnya"
+  "Next question": "Soalan seterusnya",
+  "Needs you": "Memerlukan anda",
+  "Waiting for your reply since {{when}}": "Menunggu balasan anda sejak {{when}}",
+  "Practice overdue since {{when}}": "Latihan lewat sejak {{when}}",
+  "Next session today, {{time}}": "Sesi seterusnya hari ini, {{time}}",
+  "Next session tomorrow, {{time}}": "Sesi seterusnya esok, {{time}}",
+  "Next session {{when}}": "Sesi seterusnya {{when}}"
 }

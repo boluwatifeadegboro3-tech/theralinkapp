@@ -56,6 +56,9 @@ const STATUS_LABEL: Record<Status, string> = {
 const FILTER_KEYS = ['all', 'connection', 'session', 'received', 'sent', 'pending', 'accepted', 'declined', 'cancelled'] as const;
 type FilterKey = typeof FILTER_KEYS[number];
 
+const countWaiting = (rows: Row[], kind: Row['kind']) =>
+  rows.filter((r) => r.kind === kind && r.status === 'pending' && r.direction === 'received').length;
+
 export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?: (count: number) => void } = {}) {
   const say = useSay();
   const { t } = useTranslation('therapist');
@@ -78,7 +81,10 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
   const [declineNote, setDeclineNote] = useState('');
   const [filter, setFilter] = useState<FilterKey>('all');
   const [pastOpen, setPastOpen] = useState(false);
-  const [requestTab, setRequestTab] = useState<'connection' | 'session'>('connection');
+  // Opens where someone is waiting; chosen once when the first load arrives,
+  // so answering a request never moves the page under the therapist.
+  const [chosenTab, setRequestTab] = useState<'connection' | 'session' | null>(null);
+  const requestTab = chosenTab ?? 'connection';
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [chat, setChat] = useState<{ id: string; name: string } | null>(null);
   // This therapist's own therapist_clients ids — session_requests and
@@ -296,6 +302,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
 
     flat.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
     setRows(flat);
+    setRequestTab((current) => current ?? (countWaiting(flat, 'connection') === 0 && countWaiting(flat, 'session') > 0 ? 'session' : 'connection'));
   };
   useEffect(() => {
     if (!user) return;
@@ -655,7 +662,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
               requestTab === 'connection' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            {t('sessionRequestsCard.peopleTab', 'People')} · {openConnections.length}
+            {t('sessionRequestsCard.peopleTab', 'People')}{countWaiting(rows, 'connection') > 0 && ` · ${countWaiting(rows, 'connection')}`}
           </button>
           <button
             type="button"
@@ -666,7 +673,7 @@ export function SessionRequestsCard({ onOpenCountChange }: { onOpenCountChange?:
               requestTab === 'session' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            {t('sessionRequestsCard.sessionsTab', 'Sessions')} · {openSessions.length}
+            {t('sessionRequestsCard.sessionsTab', 'Sessions')}{countWaiting(rows, 'session') > 0 && ` · ${countWaiting(rows, 'session')}`}
           </button>
         </div>
 
