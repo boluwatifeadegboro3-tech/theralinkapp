@@ -5780,7 +5780,6 @@
   "List me": "أدرجني",
   "People can find you": "يمكن للناس العثور عليك",
   "New people can join your waitlist": "يمكن للأشخاص الجدد الانضمام إلى قائمة انتظارك",
-  "Not added yet": "لم تتم إضافته بعد",
   "registered": "مسجَّل مهنيًا",
   "This is how clients see you.": "هكذا يراك العملاء.",
   "Ask to connect": "اطلب التواصل",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "في الانتظار: {{number}}",
   "Last: {{date}}": "الأخيرة: {{date}}",
   "Updated: {{date}}": "آخر تحديث: {{date}}",
-  "Clear the ones you have read": "مسح ما قرأته"
+  "Clear the ones you have read": "مسح ما قرأته",
+  "Other clients": "عملاء آخرون"
 }

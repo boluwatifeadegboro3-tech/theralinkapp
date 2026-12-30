@@ -3430,7 +3430,6 @@
       "practices": "練習"
     },
     "statusDone": "完了",
-    "groupWeek": "今週",
     "detail": {
       "type": "種類",
       "link": "リンク",
@@ -3440,9 +3439,7 @@
       "completed": "完了",
       "clientNotes": "クライアントの振り返り"
     },
-    "groupEarlier": "以前",
     "headerSummary": "メモ{{notes}}件 · 送った練習{{practices}}件",
-    "practiceSent": "練習を送りました",
     "emptyShort": "まだ何も保存されていません。メモや送った練習がここに表示されます。",
     "copied": "コピーしました",
     "noText": "この項目には文章が保存されていません。",

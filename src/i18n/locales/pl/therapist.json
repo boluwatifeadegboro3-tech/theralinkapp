@@ -3453,7 +3453,6 @@
       "practices": "Ćwiczenia"
     },
     "statusDone": "Gotowe",
-    "groupWeek": "Ten tydzień",
     "detail": {
       "type": "Typ",
       "link": "Link",
@@ -3463,9 +3462,7 @@
       "completed": "Ukończono",
       "clientNotes": "Refleksja klienta"
     },
-    "groupEarlier": "Wcześniejsze",
     "headerSummary": "Notatki: {{notes}} · wysłane ćwiczenia: {{practices}}",
-    "practiceSent": "wysłane ćwiczenie",
     "emptyShort": "Na razie nic. Tu pojawią się notatki i wysłane przez Ciebie ćwiczenia.",
     "copied": "Skopiowano",
     "noText": "Z tym elementem nie zapisano żadnego tekstu.",

@@ -3470,7 +3470,6 @@
       "practices": "التمارين"
     },
     "statusDone": "اكتملت",
-    "groupWeek": "هذا الأسبوع",
     "detail": {
       "type": "النوع",
       "link": "رابط",
@@ -3480,9 +3479,7 @@
       "completed": "اكتمل",
       "clientNotes": "تأمل العميل"
     },
-    "groupEarlier": "سابقًا",
     "headerSummary": "الملاحظات: {{notes}} · التمارين المرسلة: {{practices}}",
-    "practiceSent": "تم إرسال تمرين",
     "emptyShort": "لا شيء محفوظ بعد. ستظهر هنا الملاحظات والتمارين التي ترسلها.",
     "copied": "تم النسخ",
     "noText": "لم يُحفظ نص مكتوب مع هذا العنصر.",

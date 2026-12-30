@@ -3431,7 +3431,6 @@
       "practices": "Übungen"
     },
     "statusDone": "Erledigt",
-    "groupWeek": "Diese Woche",
     "detail": {
       "type": "Art",
       "link": "Link",
@@ -3441,9 +3440,7 @@
       "completed": "Abgeschlossen",
       "clientNotes": "Reflexion des Klienten"
     },
-    "groupEarlier": "Früher",
     "headerSummary": "{{notes}} Notizen · {{practices}} Übungen gesendet",
-    "practiceSent": "Übung gesendet",
     "emptyShort": "Noch nichts gespeichert. Notizen und gesendete Übungen erscheinen hier.",
     "copied": "Kopiert",
     "noText": "Zu diesem Eintrag wurde kein Text gespeichert.",

@@ -3406,7 +3406,6 @@
     },
     "retry": "Prøv igen",
     "title": "Gemt",
-    "groupWeek": "Denne uge",
     "detail": {
       "type": "Type",
       "completed": "Gennemført",
@@ -3416,7 +3415,6 @@
       "due": "Frist",
       "clientNotes": "Klientens refleksion"
     },
-    "groupEarlier": "Tidligere",
     "filterLabel": "Vis",
     "subtitle": "Alt, hvad du har gemt: hurtige noter, sessionsnotater og hjemmeopgaver, du har sendt.",
     "searchPlaceholder": "Søg efter klient eller tekst",
@@ -3427,7 +3425,6 @@
     "statusCompleted": "Gennemført",
     "statusOpen": "Ikke gjort endnu",
     "headerSummary": "{{notes}} noter · {{practices}} øvelser sendt",
-    "practiceSent": "øvelse sendt",
     "emptyShort": "Intet gemt endnu. Noter og øvelser, du sender, vises her.",
     "copied": "Kopieret",
     "noText": "Der blev ikke gemt nogen skreven tekst med dette element.",

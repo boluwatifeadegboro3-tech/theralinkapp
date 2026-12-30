@@ -5780,7 +5780,6 @@
   "List me": "Ilista ako",
   "People can find you": "Mahahanap ka ng mga tao",
   "New people can join your waitlist": "Maaaring sumali ang mga bago sa iyong waitlist",
-  "Not added yet": "Hindi pa naidaragdag",
   "registered": "rehistrado",
   "This is how clients see you.": "Ganito ka nakikita ng mga kliyente.",
   "Ask to connect": "Hilinging kumonekta",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Naghihintay: {{number}}",
   "Last: {{date}}": "Huli: {{date}}",
   "Updated: {{date}}": "Na-update: {{date}}",
-  "Clear the ones you have read": "Alisin ang mga nabasa mo na"
+  "Clear the ones you have read": "Alisin ang mga nabasa mo na",
+  "Other clients": "Iba pang kliyente"
 }

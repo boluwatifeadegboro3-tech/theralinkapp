@@ -3406,7 +3406,6 @@
     },
     "retry": "Sake gwadawa",
     "title": "An ajiye",
-    "groupWeek": "Wannan mako",
     "detail": {
       "type": "Nau'i",
       "completed": "An kammala",
@@ -3416,7 +3415,6 @@
       "due": "Ranar ƙarshe",
       "clientNotes": "Tunanin abokin ciniki"
     },
-    "groupEarlier": "Na baya",
     "filterLabel": "Nuna",
     "subtitle": "Duk abin da ka ajiye: gajerun bayanai, bayanan zama da aikin gida da ka aika.",
     "searchPlaceholder": "Bincika da abokin ciniki ko rubutu",
@@ -3427,7 +3425,6 @@
     "statusCompleted": "An kammala",
     "statusOpen": "Ba a gama ba tukuna",
     "headerSummary": "Bayanai {{notes}} · an aika atisaye {{practices}}",
-    "practiceSent": "an aika atisaye",
     "emptyShort": "Ba a ajiye komai ba tukuna. Bayanai da atisayen da ka aika za su bayyana a nan.",
     "copied": "An kwafi",
     "noText": "Ba a ajiye rubutu tare da wannan abu ba.",

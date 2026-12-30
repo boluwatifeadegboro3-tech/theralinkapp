@@ -5780,7 +5780,6 @@
   "List me": "আমাকে তালিকায় রাখুন",
   "People can find you": "মানুষ আপনাকে খুঁজে পাবেন",
   "New people can join your waitlist": "নতুনরা আপনার অপেক্ষমাণ তালিকায় যোগ দিতে পারেন",
-  "Not added yet": "এখনও যোগ করা হয়নি",
   "registered": "নিবন্ধিত",
   "This is how clients see you.": "ক্লায়েন্টরা আপনাকে এভাবেই দেখেন।",
   "Ask to connect": "যুক্ত হতে অনুরোধ করুন",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "অপেক্ষায়: {{number}}",
   "Last: {{date}}": "সর্বশেষ: {{date}}",
   "Updated: {{date}}": "হালনাগাদ: {{date}}",
-  "Clear the ones you have read": "পড়া হয়ে যাওয়াগুলো সরান"
+  "Clear the ones you have read": "পড়া হয়ে যাওয়াগুলো সরান",
+  "Other clients": "অন্যান্য ক্লায়েন্ট"
 }

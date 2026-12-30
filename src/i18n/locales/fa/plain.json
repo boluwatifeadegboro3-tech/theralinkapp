@@ -5780,7 +5780,6 @@
   "List me": "مرا در فهرست بگذار",
   "People can find you": "مردم می‌توانند شما را پیدا کنند",
   "New people can join your waitlist": "افراد جدید می‌توانند به فهرست انتظار شما بپیوندند",
-  "Not added yet": "هنوز اضافه نشده",
   "registered": "ثبت‌شده",
   "This is how clients see you.": "مراجعان شما را این‌گونه می‌بینند.",
   "Ask to connect": "درخواست ارتباط",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "در انتظار: {{number}}",
   "Last: {{date}}": "آخرین: {{date}}",
   "Updated: {{date}}": "به‌روزرسانی: {{date}}",
-  "Clear the ones you have read": "پاک کردن خوانده‌شده‌ها"
+  "Clear the ones you have read": "پاک کردن خوانده‌شده‌ها",
+  "Other clients": "مراجعان دیگر"
 }

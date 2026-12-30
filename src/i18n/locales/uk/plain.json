@@ -5780,7 +5780,6 @@
   "List me": "Додати мене",
   "People can find you": "Вас можуть знайти",
   "New people can join your waitlist": "Нові люди можуть стати у ваш список очікування",
-  "Not added yet": "Ще не додано",
   "registered": "реєстрація",
   "This is how clients see you.": "Так вас бачать клієнти.",
   "Ask to connect": "Попросити про зв'язок",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Очікує: {{number}}",
   "Last: {{date}}": "Остання: {{date}}",
   "Updated: {{date}}": "Оновлено: {{date}}",
-  "Clear the ones you have read": "Прибрати прочитані"
+  "Clear the ones you have read": "Прибрати прочитані",
+  "Other clients": "Інші клієнти"
 }

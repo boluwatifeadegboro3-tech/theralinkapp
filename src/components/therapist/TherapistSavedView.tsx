@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
 import { ChevronRight, ClipboardList, NotebookPen, Search, StickyNote } from 'lucide-react';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import savedPhoto from '@/assets/auth-misty-river.webp';
@@ -41,17 +42,31 @@ export function filterSavedItems(items: SavedItem[], filter: SavedFilter, query:
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 
-const KIND_TONE: Record<SavedKind, string> = {
-  quick: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200',
-  session: 'bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:text-sky-200',
-  homework: 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200',
-};
-
 const KIND_ICON: Record<SavedKind, typeof StickyNote> = {
   quick: StickyNote,
   session: NotebookPen,
   homework: ClipboardList,
 };
+
+/** How many of one person's items show before "Show more". */
+const SHOWN = 3;
+
+export interface SavedGroup { key: string; name: string | null; items: SavedItem[] }
+
+/**
+ * One group per person, whoever has the newest item first. People whose name
+ * is not known share one last group, so two of them are never shown as one.
+ */
+export function groupByPerson(items: SavedItem[], knownName: (id: string) => string | undefined): SavedGroup[] {
+  const groups = new Map<string, SavedGroup>();
+  for (const item of items) {
+    const name = knownName(item.clientId) || null;
+    const key = name ? item.clientId : 'others';
+    if (!groups.has(key)) groups.set(key, { key, name, items: [] });
+    groups.get(key)!.items.push(item);
+  }
+  return [...groups.values()].sort((a, b) => Number(!a.name) - Number(!b.name));
+}
 
 /**
  * One place for everything a therapist has saved: quick notes, session
@@ -65,6 +80,7 @@ export function TherapistSavedView({
   activeClients: Client[];
   onOpenClient: (clientId: string) => void;
 }) {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const [items, setItems] = useState<SavedItem[]>([]);
@@ -73,6 +89,7 @@ export function TherapistSavedView({
   const [filter, setFilter] = useState<SavedFilter>('all');
   const [query, setQuery] = useState('');
   const [openItem, setOpenItem] = useState<SavedItem | null>(null);
+  const [unfolded, setUnfolded] = useState<string[]>([]);
   const [openedAt] = useState(() => Date.now());
   const { toast } = useToast();
 
@@ -147,10 +164,7 @@ export function TherapistSavedView({
   const noteCount = items.filter((i) => i.kind !== 'homework').length;
   const practiceCount = items.length - noteCount;
   const weekAgo = openedAt - 7 * 24 * 60 * 60 * 1000;
-  const groups = [
-    { key: 'week', title: t('therapistSaved.groupWeek', 'This week'), items: visible.filter((i) => Date.parse(i.date) >= weekAgo) },
-    { key: 'earlier', title: t('therapistSaved.groupEarlier', 'Earlier'), items: visible.filter((i) => !(Date.parse(i.date) >= weekAgo)) },
-  ].filter((g) => g.items.length > 0);
+  const groups = groupByPerson(visible, (id) => names.get(id));
   const shortDate = (iso: string) => {
     const d = Date.parse(iso);
     if (!Number.isFinite(d)) return '';
@@ -211,56 +225,56 @@ export function TherapistSavedView({
             : t('therapistSaved.noResults', 'Nothing matches your search.')}
         </p>
       ) : (
-        groups.map((group) => (
-          <section key={group.key} aria-labelledby={`saved-${group.key}`}>
-            <h2 id={`saved-${group.key}`} className="mb-2 mt-2 px-1 text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">{group.title}</h2>
-            <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
-              {group.items.map((item) => {
-                const Icon = KIND_ICON[item.kind];
-                return (
+        groups.map((group) => {
+          const heading = group.name ?? say('Other clients');
+          const all = unfolded.includes(group.key);
+          return (
+            <section key={group.key} aria-labelledby={`saved-${group.key}`} className="pt-3">
+              <div className="mb-3 flex items-center gap-3 px-1">
+                <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage-pale font-display text-[16px] text-forest">{heading.charAt(0).toUpperCase()}</span>
+                <h2 id={`saved-${group.key}`} className="min-w-0 truncate font-sans text-[17px] font-semibold text-foreground">{heading}</h2>
+              </div>
+              <ul className="divide-y divide-border overflow-hidden rounded-3xl border border-card-border bg-card">
+                {(all ? group.items : group.items.slice(0, SHOWN)).map((item) => (
                   <li key={item.id}>
                     <button
                       type="button"
                       onClick={() => setOpenItem(item)}
-                      className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                      className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                     >
-                      <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', KIND_TONE[item.kind])}>
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
                       <span className="min-w-0 flex-1">
-                        <span className="flex items-baseline justify-between gap-3">
-                          <span className="truncate text-[15px] font-semibold text-foreground">{item.title}</span>
-                          <span className="shrink-0 text-xs text-muted-foreground">{shortDate(item.date)}</span>
+                        <span className="block text-[16px] leading-snug text-foreground">{item.title}</span>{' '}
+                        <span className="mt-0.5 block truncate text-[14.5px] text-muted-foreground">
+                          {item.kind !== 'homework' ? item.preview
+                            : item.status === 'completed' ? t('therapistSaved.statusDone', 'Done') : t('therapistSaved.statusOpen', 'Not done yet')}
                         </span>
-                        <span className="mt-0.5 block text-[12.5px] text-muted-foreground">
-                          {nameFor(item.clientId)}{item.kind === 'homework' ? ` · ${t('therapistSaved.practiceSent', 'practice sent')}` : ''}
-                        </span>
-                        {item.kind === 'homework' ? (
-                          item.status && (
-                            <span className={cn('mt-2 inline-block rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold',
-                              item.status === 'completed' ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>
-                              {item.status === 'completed' ? t('therapistSaved.statusDone', 'Done') : t('therapistSaved.statusOpen', 'Not done yet')}
-                            </span>
-                          )
-                        ) : item.preview ? (
-                          <span className="mt-1.5 line-clamp-2 block whitespace-pre-line text-[13.5px] leading-snug text-foreground/75">{item.preview}</span>
-                        ) : null}
                       </span>
-                      <ChevronRight className="mt-2 h-5 w-5 shrink-0 text-muted-foreground/60" aria-hidden="true" />
+                      <span className="shrink-0 text-[14px] text-muted-foreground">{shortDate(item.date)}</span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/60" aria-hidden="true" />
                     </button>
                   </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))
+                ))}
+              </ul>
+              {group.items.length > SHOWN && !all && (
+                <button
+                  type="button"
+                  onClick={() => setUnfolded((open) => [...open, group.key])}
+                  aria-label={`${say('Show more')}: ${heading}`}
+                  className="mt-1 min-h-11 px-5 text-[15px] font-semibold text-forest underline-offset-4 hover:underline dark:text-foreground"
+                >
+                  {say('Show more')}
+                </button>
+              )}
+            </section>
+          );
+        })
       )}
 
       <Sheet open={!!openItem} onOpenChange={(o) => { if (!o) setOpenItem(null); }}>
         <SheetContent side="right" className="w-full sm:max-w-lg overflow-y-auto">
           {openItem && (() => {
             const Icon = KIND_ICON[openItem.kind];
-            const when = Number.isFinite(Date.parse(openItem.date)) ? format(new Date(openItem.date), "d MMM yyyy 'at' HH:mm") : '';
+            const when = Number.isFinite(Date.parse(openItem.date)) ? format(new Date(openItem.date), 'd MMM yyyy, HH:mm') : '';
             const kindLabel = openItem.kind === 'quick' ? t('therapistSaved.kinds.quick', 'Quick note') : openItem.kind === 'session' ? t('therapistSaved.kinds.sessionNotes', 'Session notes') : t('therapistSaved.kinds.practice', 'Practice');
             return (
               <div className="space-y-5">

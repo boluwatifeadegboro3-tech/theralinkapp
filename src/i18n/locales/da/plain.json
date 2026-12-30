@@ -5780,7 +5780,6 @@
   "List me": "Vis mig",
   "People can find you": "Folk kan finde dig",
   "New people can join your waitlist": "Nye kan skrive sig på din venteliste",
-  "Not added yet": "Ikke tilføjet endnu",
   "registered": "registreret",
   "This is how clients see you.": "Sådan ser klienter dig.",
   "Ask to connect": "Bed om kontakt",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Venter: {{number}}",
   "Last: {{date}}": "Seneste: {{date}}",
   "Updated: {{date}}": "Opdateret: {{date}}",
-  "Clear the ones you have read": "Ryd dem, du har læst"
+  "Clear the ones you have read": "Ryd dem, du har læst",
+  "Other clients": "Andre klienter"
 }

@@ -3176,9 +3176,6 @@
       "practices": "Practices"
     },
     "headerSummary": "{{notes}} notes · {{practices}} practices sent",
-    "groupWeek": "This week",
-    "groupEarlier": "Earlier",
-    "practiceSent": "practice sent",
     "statusDone": "Done",
     "emptyShort": "Nothing saved yet. Notes and practices you send will show here."
   },

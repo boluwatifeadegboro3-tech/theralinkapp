@@ -5780,7 +5780,6 @@
   "List me": "Lisää minut",
   "People can find you": "Sinut voi löytää",
   "New people can join your waitlist": "Uudet voivat liittyä jonotuslistallesi",
-  "Not added yet": "Ei vielä lisätty",
   "registered": "rekisteröity",
   "This is how clients see you.": "Näin asiakkaat näkevät sinut.",
   "Ask to connect": "Pyydä yhteyttä",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Odottaa: {{number}}",
   "Last: {{date}}": "Viimeisin: {{date}}",
   "Updated: {{date}}": "Päivitetty: {{date}}",
-  "Clear the ones you have read": "Poista luetut"
+  "Clear the ones you have read": "Poista luetut",
+  "Other clients": "Muut asiakkaat"
 }

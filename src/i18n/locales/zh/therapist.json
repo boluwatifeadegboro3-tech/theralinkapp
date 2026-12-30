@@ -3430,7 +3430,6 @@
       "practices": "练习"
     },
     "statusDone": "完成",
-    "groupWeek": "本周",
     "detail": {
       "type": "类型",
       "link": "链接",
@@ -3440,9 +3439,7 @@
       "completed": "已完成",
       "clientNotes": "客户的反思"
     },
-    "groupEarlier": "更早",
     "headerSummary": "{{notes}} 条笔记 · 已发送 {{practices}} 项练习",
-    "practiceSent": "已发送的练习",
     "emptyShort": "还没有保存任何内容。您发送的笔记和练习会显示在这里。",
     "copied": "已复制",
     "noText": "此条目未保存任何文字内容。",

@@ -5780,7 +5780,6 @@
   "List me": "Fi mí kún un",
   "People can find you": "Àwọn ènìyàn lè rí ọ",
   "New people can join your waitlist": "Àwọn ẹni tuntun lè wọ inú àkójọ ìdúró rẹ",
-  "Not added yet": "A kò tíì fi kún un",
   "registered": "ti forúkọ sílẹ̀",
   "This is how clients see you.": "Báyìí ni àwọn oníbàárà ṣe ń rí ọ.",
   "Ask to connect": "Béèrè láti sopọ̀",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Ó ń dúró: {{number}}",
   "Last: {{date}}": "Tó kẹ́yìn: {{date}}",
   "Updated: {{date}}": "A ṣe àtúnṣe: {{date}}",
-  "Clear the ones you have read": "Pa àwọn tí o ti kà rẹ́"
+  "Clear the ones you have read": "Pa àwọn tí o ti kà rẹ́",
+  "Other clients": "Àwọn oníbàárà mìíràn"
 }

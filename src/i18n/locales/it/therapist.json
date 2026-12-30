@@ -3431,7 +3431,6 @@
       "practices": "Pratiche"
     },
     "statusDone": "Completato",
-    "groupWeek": "Questa settimana",
     "detail": {
       "type": "Tipo",
       "link": "Link",
@@ -3441,9 +3440,7 @@
       "completed": "Completato",
       "clientNotes": "Riflessione del cliente"
     },
-    "groupEarlier": "Precedenti",
     "headerSummary": "{{notes}} note · {{practices}} pratiche inviate",
-    "practiceSent": "pratica inviata",
     "emptyShort": "Ancora niente di salvato. Le note e le pratiche che invii compariranno qui.",
     "copied": "Copiato",
     "noText": "Nessun testo scritto è stato salvato con questo elemento.",

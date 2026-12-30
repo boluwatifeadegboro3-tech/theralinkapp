@@ -5780,7 +5780,6 @@
   "List me": "M'ajouter",
   "People can find you": "On peut vous trouver",
   "New people can join your waitlist": "Les nouvelles personnes peuvent rejoindre votre liste d'attente",
-  "Not added yet": "Pas encore ajouté",
   "registered": "inscription pro",
   "This is how clients see you.": "Voici comment les clients vous voient.",
   "Ask to connect": "Demander à se connecter",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "En attente : {{number}}",
   "Last: {{date}}": "Dernière : {{date}}",
   "Updated: {{date}}": "Mis à jour : {{date}}",
-  "Clear the ones you have read": "Effacer celles déjà lues"
+  "Clear the ones you have read": "Effacer celles déjà lues",
+  "Other clients": "Autres clients"
 }

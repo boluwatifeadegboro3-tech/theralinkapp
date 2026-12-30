@@ -3430,7 +3430,6 @@
       "practices": "Pratikler"
     },
     "statusDone": "Bitti",
-    "groupWeek": "Bu hafta",
     "detail": {
       "type": "Tür",
       "link": "Bağlantı",
@@ -3440,9 +3439,7 @@
       "completed": "Tamamlandı",
       "clientNotes": "Danışanın düşünceleri"
     },
-    "groupEarlier": "Daha önce",
     "headerSummary": "{{notes}} not · {{practices}} pratik gönderildi",
-    "practiceSent": "pratik gönderildi",
     "emptyShort": "Henüz kaydedilen bir şey yok. Notlar ve gönderdiğiniz pratikler burada görünecek.",
     "copied": "Kopyalandı",
     "noText": "Bu öğeyle yazılı metin kaydedilmedi.",

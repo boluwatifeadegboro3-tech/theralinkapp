@@ -5780,7 +5780,6 @@
   "List me": "Beni listele",
   "People can find you": "İnsanlar sizi bulabilir",
   "New people can join your waitlist": "Yeni kişiler bekleme listenize katılabilir",
-  "Not added yet": "Henüz eklenmedi",
   "registered": "kayıtlı",
   "This is how clients see you.": "Danışanlar sizi böyle görüyor.",
   "Ask to connect": "Bağlantı iste",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Bekleyen: {{number}}",
   "Last: {{date}}": "Son: {{date}}",
   "Updated: {{date}}": "Güncellendi: {{date}}",
-  "Clear the ones you have read": "Okuduklarınızı temizleyin"
+  "Clear the ones you have read": "Okuduklarınızı temizleyin",
+  "Other clients": "Diğer danışanlar"
 }

@@ -3431,7 +3431,6 @@
       "practices": "Oefeningen"
     },
     "statusDone": "Afgerond",
-    "groupWeek": "Deze week",
     "detail": {
       "type": "Type",
       "link": "Link",
@@ -3441,9 +3440,7 @@
       "completed": "Afgerond",
       "clientNotes": "Reflectie van de cliënt"
     },
-    "groupEarlier": "Eerder",
     "headerSummary": "{{notes}} notities · {{practices}} oefeningen verstuurd",
-    "practiceSent": "oefening verstuurd",
     "emptyShort": "Nog niets opgeslagen. Notities en oefeningen die u verstuurt, verschijnen hier.",
     "copied": "Gekopieerd",
     "noText": "Bij dit item is geen geschreven tekst opgeslagen.",

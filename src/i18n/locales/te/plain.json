@@ -5780,7 +5780,6 @@
   "List me": "నన్ను చేర్చండి",
   "People can find you": "ప్రజలు మిమ్మల్ని కనుగొనగలరు",
   "New people can join your waitlist": "కొత్తవారు మీ వేచి ఉండే జాబితాలో చేరవచ్చు",
-  "Not added yet": "ఇంకా జోడించలేదు",
   "registered": "నమోదైనది",
   "This is how clients see you.": "క్లయింట్లు మిమ్మల్ని ఇలా చూస్తారు.",
   "Ask to connect": "కనెక్ట్ కావడానికి అడగండి",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "వేచి ఉన్నవి: {{number}}",
   "Last: {{date}}": "చివరిది: {{date}}",
   "Updated: {{date}}": "నవీకరణ: {{date}}",
-  "Clear the ones you have read": "చదివినవి తొలగించండి"
+  "Clear the ones you have read": "చదివినవి తొలగించండి",
+  "Other clients": "ఇతర క్లయింట్లు"
 }

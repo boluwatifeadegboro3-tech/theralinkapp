@@ -3448,7 +3448,6 @@
       "practices": "תרגולים"
     },
     "statusDone": "בוצע",
-    "groupWeek": "השבוע",
     "detail": {
       "type": "סוג",
       "link": "קישור",
@@ -3458,9 +3457,7 @@
       "completed": "הושלם",
       "clientNotes": "ההתבוננות של הלקוח"
     },
-    "groupEarlier": "קודם",
     "headerSummary": "{{notes}} הערות · {{practices}} תרגולים נשלחו",
-    "practiceSent": "תרגול נשלח",
     "emptyShort": "עדיין לא נשמר כלום. הערות ותרגולים שתשלחו יופיעו כאן.",
     "copied": "הועתק",
     "noText": "לא נשמר טקסט כתוב עם הפריט הזה.",

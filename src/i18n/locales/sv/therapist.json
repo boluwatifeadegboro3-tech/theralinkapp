@@ -3406,7 +3406,6 @@
     },
     "retry": "Försök igen",
     "title": "Sparat",
-    "groupWeek": "Denna vecka",
     "detail": {
       "type": "Typ",
       "completed": "Slutförd",
@@ -3416,7 +3415,6 @@
       "due": "Ska vara klart",
       "clientNotes": "Klientens reflektion"
     },
-    "groupEarlier": "Tidigare",
     "filterLabel": "Visa",
     "subtitle": "Allt du har sparat: snabbanteckningar, sessionsanteckningar och hemuppgifter du skickat.",
     "searchPlaceholder": "Sök på klient eller text",
@@ -3427,7 +3425,6 @@
     "statusCompleted": "Slutförd",
     "statusOpen": "Inte klar än",
     "headerSummary": "{{notes}} anteckningar · {{practices}} skickade övningar",
-    "practiceSent": "övning skickad",
     "emptyShort": "Inget sparat än. Anteckningar och övningar du skickar visas här.",
     "copied": "Kopierat",
     "noText": "Ingen text sparades med det här objektet.",

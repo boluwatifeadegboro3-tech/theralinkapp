@@ -3430,7 +3430,6 @@
       "practices": "Latihan"
     },
     "statusDone": "Selesai",
-    "groupWeek": "Minggu ini",
     "detail": {
       "type": "Jenis",
       "link": "Tautan",
@@ -3440,9 +3439,7 @@
       "completed": "Selesai",
       "clientNotes": "Refleksi klien"
     },
-    "groupEarlier": "Sebelumnya",
     "headerSummary": "{{notes}} catatan · {{practices}} latihan dikirim",
-    "practiceSent": "latihan dikirim",
     "emptyShort": "Belum ada yang tersimpan. Catatan dan latihan yang Anda kirim akan muncul di sini.",
     "copied": "Disalin",
     "noText": "Tidak ada teks tertulis yang disimpan dengan item ini.",

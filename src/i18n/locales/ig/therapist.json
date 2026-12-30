@@ -3406,7 +3406,6 @@
     },
     "retry": "Nwaa ọzọ",
     "title": "Echekwara",
-    "groupWeek": "Izu a",
     "detail": {
       "type": "Ụdị",
       "completed": "Emechara",
@@ -3416,7 +3415,6 @@
       "due": "Ụbọchị a tụrụ anya ya",
       "clientNotes": "Nleba anya onye ahịa"
     },
-    "groupEarlier": "Ndị gara aga",
     "filterLabel": "Gosi",
     "subtitle": "Ihe niile i chekwara: ndetu ngwa ngwa, ndetu nnọkọ na ọrụ ụlọ i zigara.",
     "searchPlaceholder": "Jiri onye ahịa ma ọ bụ ederede chọọ",
@@ -3427,7 +3425,6 @@
     "statusCompleted": "Emechara",
     "statusOpen": "Emechabeghị",
     "headerSummary": "Ndetu {{notes}} · mmega {{practices}} ezigara",
-    "practiceSent": "ezigara mmega",
     "emptyShort": "Echekwabeghị ihe ọ bụla. Ndetu na mmega i zigara ga-apụta ebe a.",
     "copied": "Edepụtaghachila",
     "noText": "Echekwaghị ederede ọ bụla na ihe a.",

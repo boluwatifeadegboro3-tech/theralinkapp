@@ -3406,7 +3406,6 @@
     },
     "retry": "Gbìyànjú padà",
     "title": "Ti pamọ́",
-    "groupWeek": "Ọ̀sẹ̀ yìí",
     "detail": {
       "type": "Irú",
       "completed": "Ti parí",
@@ -3416,7 +3415,6 @@
       "due": "Ọjọ́ tó yẹ kí ó parí",
       "clientNotes": "Ìrònújinlẹ̀ alábàárà"
     },
-    "groupEarlier": "Tẹ́lẹ̀",
     "filterLabel": "Fi hàn",
     "subtitle": "Gbogbo ohun tí o ti fi pamọ́: àkọsílẹ̀ kíákíá, àkọsílẹ̀ ìpàdé àti iṣẹ́ àṣetiléwá tí o ti fi ránṣẹ́.",
     "searchPlaceholder": "Fi alábàárà tàbí ọ̀rọ̀ wá",
@@ -3427,7 +3425,6 @@
     "statusCompleted": "Ti parí",
     "statusOpen": "Kò tí ì parí",
     "headerSummary": "Àkọsílẹ̀ {{notes}} · a ti fi ìdánrawò {{practices}} ránṣẹ́",
-    "practiceSent": "a fi ìdánrawò ránṣẹ́",
     "emptyShort": "Kò sí ohun tí a fi pamọ́ síbẹ̀. Àwọn àkọsílẹ̀ àti ìdánrawò tí o bá fi ránṣẹ́ yóò hàn níhìn-ín.",
     "copied": "A ti ṣe àdàkọ",
     "noText": "Kò sí ọ̀rọ̀ kíkọ tí a fi pamọ́ pẹ̀lú èyí.",

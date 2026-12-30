@@ -3,7 +3,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { SplashScreen } from '@/components/SplashScreen';
 import { channelId } from '@/lib/realtime';
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
-import { useNavigate, useSearchParams, useNavigationType, Navigate } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams, useNavigationType, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { startOfWeek, endOfWeek } from 'date-fns';
@@ -265,11 +265,18 @@ export default function Therapist() {
     }
   }, [searchParams, navigationType]);
 
+  // The menus only ask for a new address, and the section follows once it has
+  // really changed. A page with unsaved words can then hold the move and ask.
+  const location = useLocation();
+  useEffect(() => {
+    const asked = (location.state as { consoleView?: TherapistView } | null)?.consoleView;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the section follows the address, which a page with unsaved words may hold back
+    if (navigationType === 'PUSH' && asked) setActiveView(asked);
+  }, [location, navigationType]);
+
   const goToView = useCallback((view: TherapistView) => {
-    if (activeView !== view) {
-      navigate(`/therapist${view === 'dashboard' ? '' : `?view=${view}`}`);
-    }
-    setActiveView(view);
+    if (activeView === view) return;
+    navigate(`/therapist${view === 'dashboard' ? '' : `?view=${view}`}`, { state: { consoleView: view } });
   }, [navigate, activeView]);
 
   // Jumps straight to a named section inside the Profile view (e.g.
@@ -279,8 +286,7 @@ export default function Therapist() {
   // changes and TherapistProfileView's effect re-fires to open and scroll
   // to it again.
   const goToProfileSection = useCallback((section: string) => {
-    setActiveView('profile');
-    navigate(`/therapist?view=profile&section=${section}`);
+    navigate(`/therapist?view=profile&section=${section}`, { state: { consoleView: 'profile' } });
   }, [navigate]);
 
   const handleOpenChat = useCallback((info: { therapistClientId: string; name: string }) => {

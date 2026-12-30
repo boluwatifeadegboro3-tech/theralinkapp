@@ -5780,7 +5780,6 @@
   "List me": "Saka ni",
   "People can find you": "Mutane za su iya samunka",
   "New people can join your waitlist": "Sababbi za su iya shiga jerin jiranka",
-  "Not added yet": "Ba a ƙara ba tukuna",
   "registered": "mai rajista",
   "This is how clients see you.": "Haka abokan ciniki ke ganinka.",
   "Ask to connect": "Nemi haɗuwa",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Suna jira: {{number}}",
   "Last: {{date}}": "Na ƙarshe: {{date}}",
   "Updated: {{date}}": "An sabunta: {{date}}",
-  "Clear the ones you have read": "Share waɗanda ka karanta"
+  "Clear the ones you have read": "Share waɗanda ka karanta",
+  "Other clients": "Sauran abokan ciniki"
 }

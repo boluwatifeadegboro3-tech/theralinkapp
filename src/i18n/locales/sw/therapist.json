@@ -3406,7 +3406,6 @@
     },
     "retry": "Jaribu tena",
     "title": "Imehifadhiwa",
-    "groupWeek": "Wiki hii",
     "detail": {
       "type": "Aina",
       "completed": "Imekamilika",
@@ -3416,7 +3415,6 @@
       "due": "Tarehe ya mwisho",
       "clientNotes": "Tafakari ya mteja"
     },
-    "groupEarlier": "Ya awali",
     "filterLabel": "Onyesha",
     "subtitle": "Kila ulichohifadhi: madokezo ya haraka, maelezo ya vipindi na kazi za nyumbani ulizotuma.",
     "searchPlaceholder": "Tafuta kwa mteja au maandishi",
@@ -3427,7 +3425,6 @@
     "statusCompleted": "Imekamilika",
     "statusOpen": "Bado haijakamilika",
     "headerSummary": "Maelezo {{notes}} · Mazoezi {{practices}} yametumwa",
-    "practiceSent": "zoezi limetumwa",
     "emptyShort": "Bado hakuna kilichohifadhiwa. Maelezo na mazoezi unayotuma yataonekana hapa.",
     "copied": "Imenakiliwa",
     "noText": "Hakuna maandishi yaliyohifadhiwa pamoja na hiki.",
