@@ -3894,9 +3894,6 @@
   "A really good day. Glad you logged it.": "నిజంగా మంచి రోజు. మీరు దీన్ని నమోదు చేసినందుకు సంతోషం.",
   "Your therapist can see this check-in, so it will be there for your next session.": "మీ థెరపిస్ట్ ఈ చెక్-ఇన్‌ను చూడగలరు, కాబట్టి మీ తదుపరి సెషన్‌కు ఇది అక్కడ ఉంటుంది.",
   "Certificate of completion": "పూర్తి చేసిన సర్టిఫికేట్",
-  "This is to celebrate that": "ఈ సందర్భాన్ని అభినందిస్తూ:",
-  "completed every day of the programme": "కార్యక్రమంలోని ప్రతి రోజును పూర్తి చేశారు",
-  "Completed on {{date}}": "పూర్తి చేసిన తేదీ {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "మీకు మీరే సాగించే శ్రేయస్సు కార్యక్రమం. ఈ సర్టిఫికేట్ క్లినికల్ అర్హత కాదు.",
   "Suicide Prevention Hotline 109": "ఆత్మహత్య నివారణ హాట్‌లైన్ 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: ఆత్మహత్య సంక్షోభ హెల్ప్‌లైన్",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "ఈ రోజుకు ఇది చాలు",
   "You finished": "మీరు పూర్తి చేశారు",
   "When you're ready": "మీరు సిద్ధంగా ఉన్నప్పుడు",
-  "Your certificate could not be made. Please try again.": "మీ సర్టిఫికెట్‌ను తయారు చేయలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి."
+  "Your certificate could not be made. Please try again.": "మీ సర్టిఫికెట్‌ను తయారు చేయలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి.",
+  "finished the course": "పూర్తి చేసిన కోర్సు"
 }

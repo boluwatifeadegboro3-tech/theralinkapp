@@ -2380,9 +2380,6 @@
   "A really good day. Glad you logged it.": "Siku nzuri sana. Ni vizuri umeirekodi.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Mtaalamu wako wa tiba anaweza kuona kujisajili huku, kwa hiyo kutakuwepo kwa ajili ya kipindi chenu kijacho.",
   "Certificate of completion": "Cheti cha ukamilishaji",
-  "This is to celebrate that": "Hiki ni cha kusherehekea kuwa",
-  "completed every day of the programme": "amekamilisha kila siku ya programu",
-  "Completed on {{date}}": "Imekamilishwa {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Programu ya ustawi ya kujiongoza mwenyewe. Cheti hiki si sifa ya kitabibu.",
   "Suicide Prevention Hotline 109": "Simu ya Kuzuia Kujiua 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: Simu ya Msaada wa Dharura ya Kujiua",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Hiyo inatosha kwa leo",
   "You finished": "Umekamilisha",
   "When you're ready": "Ukiwa tayari",
-  "Your certificate could not be made. Please try again.": "Cheti chako hakikuweza kutengenezwa. Tafadhali jaribu tena."
+  "Your certificate could not be made. Please try again.": "Cheti chako hakikuweza kutengenezwa. Tafadhali jaribu tena.",
+  "finished the course": "amekamilisha kozi"
 }

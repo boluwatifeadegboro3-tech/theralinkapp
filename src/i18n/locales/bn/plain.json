@@ -2775,9 +2775,6 @@
   "A really good day. Glad you logged it.": "সত্যিই ভালো একটি দিন। লিখে রেখেছেন, ভালো লাগছে।",
   "Your therapist can see this check-in, so it will be there for your next session.": "আপনার থেরাপিস্ট এই চেক-ইন দেখতে পারেন, তাই পরের সেশনে এটি হাতের কাছেই থাকবে।",
   "Certificate of completion": "সমাপ্তির সনদ",
-  "This is to celebrate that": "এটি উদযাপন করছে যে",
-  "completed every day of the programme": "প্রোগ্রামের প্রতিটি দিন সম্পন্ন করেছেন",
-  "Completed on {{date}}": "সম্পন্ন হয়েছে {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "নিজে নিজে করার একটি সুস্থতা প্রোগ্রাম। এই সনদ কোনো ক্লিনিক্যাল যোগ্যতা নয়।",
   "Suicide Prevention Hotline 109": "আত্মহত্যা প্রতিরোধ হটলাইন 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: আত্মহত্যা সংকট হেল্পলাইন",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "আজকের জন্য এটুকুই যথেষ্ট",
   "You finished": "আপনি শেষ করেছেন",
   "When you're ready": "যখন আপনি প্রস্তুত",
-  "Your certificate could not be made. Please try again.": "আপনার সনদ তৈরি করা যায়নি। আবার চেষ্টা করুন।"
+  "Your certificate could not be made. Please try again.": "আপনার সনদ তৈরি করা যায়নি। আবার চেষ্টা করুন।",
+  "finished the course": "সম্পন্ন করা কোর্স"
 }

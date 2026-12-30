@@ -4661,9 +4661,6 @@
   "A really good day. Glad you logged it.": "Une très bonne journée. C'est bien que tu l'aies notée.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Ton thérapeute peut voir ce bilan : il sera donc là pour ta prochaine séance.",
   "Certificate of completion": "Certificat de réussite",
-  "This is to celebrate that": "Ce certificat célèbre le fait que",
-  "completed every day of the programme": "a terminé tous les jours du programme",
-  "Completed on {{date}}": "Terminé le {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Un programme de bien-être à suivre en autonomie. Ce certificat n'est pas une qualification clinique.",
   "Suicide Prevention Hotline 109": "Ligne 109 de prévention du suicide",
   "9-8-8: Suicide Crisis Helpline": "9-8-8 : Ligne d'aide en cas de crise de suicide",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "C'est assez pour aujourd'hui",
   "You finished": "Vous avez terminé",
   "When you're ready": "Quand vous serez prêt",
-  "Your certificate could not be made. Please try again.": "Votre certificat n'a pas pu être créé. Veuillez réessayer."
+  "Your certificate could not be made. Please try again.": "Votre certificat n'a pas pu être créé. Veuillez réessayer.",
+  "finished the course": "a terminé le cours"
 }

@@ -3791,9 +3791,6 @@
   "A really good day. Glad you logged it.": "يوم جيد جدًا. يسعدنا أنك سجّلته.",
   "Your therapist can see this check-in, so it will be there for your next session.": "يمكن لمعالجك رؤية هذا التسجيل، لذا سيكون متاحًا في جلستك القادمة.",
   "Certificate of completion": "شهادة إتمام",
-  "This is to celebrate that": "احتفاءً بأن",
-  "completed every day of the programme": "أكمل كل أيام البرنامج",
-  "Completed on {{date}}": "اكتمل في {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "برنامج عافية ذاتي التوجيه. هذه الشهادة ليست مؤهلًا سريريًا.",
   "Suicide Prevention Hotline 109": "الخط الساخن للوقاية من الانتحار 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: خط المساعدة لأزمات الانتحار",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "هذا يكفي لليوم",
   "You finished": "لقد أنهيت",
   "When you're ready": "عندما تكون مستعداً",
-  "Your certificate could not be made. Please try again.": "تعذّر إنشاء شهادتك. يرجى المحاولة مرة أخرى."
+  "Your certificate could not be made. Please try again.": "تعذّر إنشاء شهادتك. يرجى المحاولة مرة أخرى.",
+  "finished the course": "أتمّ الدورة"
 }

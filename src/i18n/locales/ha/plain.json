@@ -1971,9 +1971,6 @@
   "A really good day. Glad you logged it.": "Rana mai kyau ƙwarai. An ji daɗin da ka rubuta ta.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Mai ba ka shawara zai iya ganin wannan rajistar, don haka za ta kasance a zamanku na gaba.",
   "Certificate of completion": "Takardar shaidar kammalawa",
-  "This is to celebrate that": "Wannan don murna ne cewa",
-  "completed every day of the programme": "an kammala kowace rana ta shirin",
-  "Completed on {{date}}": "An kammala a {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Shirin walwala ne da mutum yake yi da kansa. Wannan takardar shaida ba cancantar aikin asibiti ba ce.",
   "Suicide Prevention Hotline 109": "Suicide Prevention Hotline 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: Suicide Crisis Helpline",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Wannan ya isa yau",
   "You finished": "Ka kammala",
   "When you're ready": "Lokacin da ka shirya",
-  "Your certificate could not be made. Please try again.": "Ba a iya yin takardar shaidarka ba. Da fatan za a sake gwadawa."
+  "Your certificate could not be made. Please try again.": "Ba a iya yin takardar shaidarka ba. Da fatan za a sake gwadawa.",
+  "finished the course": "Kwas da aka kammala"
 }

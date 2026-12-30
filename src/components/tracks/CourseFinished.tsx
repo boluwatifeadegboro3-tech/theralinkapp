@@ -27,7 +27,7 @@ const row = 'flex min-h-[64px] w-full items-center gap-3.5 rounded-xl py-3 text-
 
 /** After the last lesson of a course: what was finished, the certificate, and what may help next. */
 export function CourseFinished({ course, photo, userId, next, nextPhoto, onBack }: CourseFinishedProps) {
-  const { t } = useTranslation('tracks');
+  const { t, i18n } = useTranslation('tracks');
   const say = useSay();
   const { read } = useReading();
   useBackOverride(onBack);
@@ -61,7 +61,7 @@ export function CourseFinished({ course, photo, userId, next, nextPhoto, onBack 
         supabase.from('profiles').select('nickname').eq('id', userId).maybeSingle(),
         import('@/lib/courseCertificate'),
       ]);
-      downloadCourseCertificate({ name: data?.nickname ?? '', course: course.name, completedOn: new Date(), say });
+      await downloadCourseCertificate({ name: data?.nickname ?? '', course: read(course.name), photo, completedOn: new Date(), rtl: i18n.dir() === 'rtl', say });
     } catch {
       toast({ title: say('Your certificate could not be made. Please try again.'), variant: 'destructive' });
     } finally {

@@ -2613,9 +2613,6 @@
   "A really good day. Glad you logged it.": "יום טוב באמת. שמחים שרשמתם אותו.",
   "Your therapist can see this check-in, so it will be there for your next session.": "המטפל/ת שלכם יכול/ה לראות את הצ'ק-אין הזה, כך שהוא יהיה שם בפגישה הבאה.",
   "Certificate of completion": "תעודת סיום",
-  "This is to celebrate that": "אנחנו שמחים לציין כי",
-  "completed every day of the programme": "השלים/ה את כל ימי התוכנית",
-  "Completed on {{date}}": "הושלם ב-{{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "תוכנית רווחה נפשית ללמידה עצמית. התעודה הזאת אינה הסמכה קלינית.",
   "Suicide Prevention Hotline 109": "קו חם למניעת התאבדות 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: קו סיוע למשבר אובדני",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "זה מספיק להיום",
   "You finished": "סיימת את",
   "When you're ready": "כשיתאים לך",
-  "Your certificate could not be made. Please try again.": "לא ניתן היה ליצור את התעודה. נסו שוב."
+  "Your certificate could not be made. Please try again.": "לא ניתן היה ליצור את התעודה. נסו שוב.",
+  "finished the course": "הקורס שהושלם"
 }

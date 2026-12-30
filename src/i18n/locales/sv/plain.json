@@ -4050,9 +4050,6 @@
   "A really good day. Glad you logged it.": "En riktigt bra dag. Fint att du skrev ner den.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Din terapeut kan se den här incheckningen, så den finns där till er nästa session.",
   "Certificate of completion": "Intyg om genomförd kurs",
-  "This is to celebrate that": "Det här är för att fira att",
-  "completed every day of the programme": "har genomfört programmets alla dagar",
-  "Completed on {{date}}": "Genomfört {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Ett välmåendeprogram på egen hand. Intyget är inte en klinisk kvalifikation.",
   "Suicide Prevention Hotline 109": "Suicide Prevention Hotline 109 (stödlinje för suicidprevention)",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: Suicide Crisis Helpline (krislinje vid suicidtankar)",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Det räcker för i dag",
   "You finished": "Du har slutfört",
   "When you're ready": "När du är redo",
-  "Your certificate could not be made. Please try again.": "Ditt intyg kunde inte skapas. Försök igen."
+  "Your certificate could not be made. Please try again.": "Ditt intyg kunde inte skapas. Försök igen.",
+  "finished the course": "har slutfört kursen"
 }

@@ -3267,9 +3267,6 @@
   "A really good day. Glad you logged it.": "Een heel goede dag. Fijn dat je hem hebt vastgelegd.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Je therapeut kan deze check-in zien, dus hij is er bij jullie volgende sessie.",
   "Certificate of completion": "Certificaat van voltooiing",
-  "This is to celebrate that": "We vieren dat",
-  "completed every day of the programme": "elke dag van het programma heeft voltooid",
-  "Completed on {{date}}": "Voltooid op {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Een welzijnsprogramma dat je zelfstandig volgt. Dit certificaat is geen klinische kwalificatie.",
   "Suicide Prevention Hotline 109": "Suicide Prevention Hotline 109 (suïcidepreventie)",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: Suicide Crisis Helpline (crisislijn bij suïcidale gedachten)",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Dit is genoeg voor vandaag",
   "You finished": "Je hebt afgerond",
   "When you're ready": "Als je er klaar voor bent",
-  "Your certificate could not be made. Please try again.": "Je certificaat kon niet worden gemaakt. Probeer het opnieuw."
+  "Your certificate could not be made. Please try again.": "Je certificaat kon niet worden gemaakt. Probeer het opnieuw.",
+  "finished the course": "heeft de cursus afgerond"
 }

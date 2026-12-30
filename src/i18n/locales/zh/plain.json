@@ -5050,9 +5050,6 @@
   "A really good day. Glad you logged it.": "非常好的一天。很高兴你把它记了下来。",
   "Your therapist can see this check-in, so it will be there for your next session.": "你的治疗师可以看到这次签到，所以下次咨询时可以谈到它。",
   "Certificate of completion": "结业证书",
-  "This is to celebrate that": "特此祝贺",
-  "completed every day of the programme": "完成了该课程的每一天",
-  "Completed on {{date}}": "完成日期：{{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "自助式身心健康课程。本证书不是临床资质证明。",
   "Suicide Prevention Hotline 109": "自杀预防热线 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8：自杀危机求助热线",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "今天这样就够了",
   "You finished": "你已完成",
   "When you're ready": "准备好的时候",
-  "Your certificate could not be made. Please try again.": "无法生成你的证书。请重试。"
+  "Your certificate could not be made. Please try again.": "无法生成你的证书。请重试。",
+  "finished the course": "已完成课程"
 }

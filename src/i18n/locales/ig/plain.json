@@ -3078,9 +3078,6 @@
   "A really good day. Glad you logged it.": "Ụbọchị mara ezigbo mma. Ọ dị mma na i dekọrọ ya.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Onye ndụmọdụ gị nwere ike ịhụ nnyocha a, yabụ ọ ga-adị maka nnọkọ unu ọzọ.",
   "Certificate of completion": "Asambodo mmecha",
-  "This is to celebrate that": "Nke a bụ ime ememme na",
-  "completed every day of the programme": "mechara ụbọchị niile nke mmemme ahụ",
-  "Completed on {{date}}": "Emechara ya na {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Mmemme ọdịmma nke onye ọ bụla na-eduzi onwe ya. Asambodo a abụghị ikike ọrụ ọgwụgwọ.",
   "Suicide Prevention Hotline 109": "Suicide Prevention Hotline 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: Suicide Crisis Helpline",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Nke a zuru maka taa",
   "You finished": "Ị mechaala",
   "When you're ready": "Mgbe ị dị njikere",
-  "Your certificate could not be made. Please try again.": "Enweghị ike ịmepụta asambodo gị. Biko nwaa ọzọ."
+  "Your certificate could not be made. Please try again.": "Enweghị ike ịmepụta asambodo gị. Biko nwaa ọzọ.",
+  "finished the course": "mechara ọmụmụ"
 }

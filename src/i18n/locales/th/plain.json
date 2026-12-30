@@ -3947,9 +3947,6 @@
   "A really good day. Glad you logged it.": "เป็นวันที่ดีมาก ดีใจที่คุณบันทึกไว้",
   "Your therapist can see this check-in, so it will be there for your next session.": "นักบำบัดของคุณเห็นการเช็กอินนี้ได้ จึงมีไว้พูดคุยในเซสชันถัดไป",
   "Certificate of completion": "ใบรับรองการสำเร็จโปรแกรม",
-  "This is to celebrate that": "ใบนี้มอบให้เพื่อแสดงความยินดีที่",
-  "completed every day of the programme": "ทำครบทุกวันของโปรแกรม",
-  "Completed on {{date}}": "สำเร็จเมื่อ {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "โปรแกรมสุขภาวะที่ทำด้วยตนเอง ใบรับรองนี้ไม่ใช่คุณวุฒิทางคลินิก",
   "Suicide Prevention Hotline 109": "สายด่วนป้องกันการฆ่าตัวตาย 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: สายช่วยเหลือวิกฤตการฆ่าตัวตาย",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "วันนี้พอแค่นี้ก็ดีแล้ว",
   "You finished": "คุณเรียนจบแล้ว",
   "When you're ready": "เมื่อคุณพร้อม",
-  "Your certificate could not be made. Please try again.": "สร้างใบรับรองของคุณไม่สำเร็จ โปรดลองอีกครั้ง"
+  "Your certificate could not be made. Please try again.": "สร้างใบรับรองของคุณไม่สำเร็จ โปรดลองอีกครั้ง",
+  "finished the course": "เรียนจบหลักสูตร"
 }
