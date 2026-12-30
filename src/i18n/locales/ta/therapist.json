@@ -846,13 +846,11 @@
     "joinNow": "காணொளியில் சேர்",
     "book": "முன்பதிவு",
     "shareSomething": "ஏதாவது பகிருங்கள்",
-    "nextSessionLine": "அடுத்த அமர்வு {{when}}",
     "thisPerson": "இந்த நபர்",
     "breadcrumbAria": "பக்கப் பாதை",
     "privateLine": "உங்களுக்கு மட்டுமே உரியது",
     "suggestResource": "ஒரு வளத்தைப் பரிந்துரை",
     "sinceLine": "{{month}} முதல்",
-    "noSessionLine": "அமர்வு எதுவும் முன்பதிவு செய்யப்படவில்லை",
     "share": "பகிர்",
     "sectionsAria": "பணியிடப் பிரிவுகள்"
   },

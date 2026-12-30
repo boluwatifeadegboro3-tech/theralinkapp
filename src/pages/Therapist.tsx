@@ -145,7 +145,7 @@ export default function Therapist() {
   // Session prep state
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
   const [workspaceClientId, setWorkspaceClientId] = useState<string | null>(null);
-  const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'brief' | 'activity' | 'shared' | 'payments' | 'safety' | null>(null);
+  const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'brief' | 'activity' | 'shared' | 'topics' | 'payments' | 'safety' | null>(null);
   // One-shot filter to land Clients on (e.g. CaseloadHealth's disengaged
   // bucket on Insights), consumed by ClientsTab the same way workspaceInitialTab is.
   const [clientsInitialClientId, setClientsInitialClientId] = useState<string | null>(null);
@@ -207,7 +207,7 @@ export default function Therapist() {
       setActiveView(tabParam as TherapistView);
       if (tabParam === 'workspace' && clientParam) setWorkspaceClientId(clientParam);
       const wtab = searchParams.get('wtab');
-      if (tabParam === 'workspace' && (wtab === 'prep' || wtab === 'brief' || wtab === 'clinical' || wtab === 'plan' || wtab === 'messages' || wtab === 'shared' || wtab === 'payments' || wtab === 'safety')) setWorkspaceInitialTab(wtab);
+      if (tabParam === 'workspace' && (wtab === 'prep' || wtab === 'brief' || wtab === 'clinical' || wtab === 'plan' || wtab === 'messages' || wtab === 'shared' || wtab === 'topics' || wtab === 'payments' || wtab === 'safety')) setWorkspaceInitialTab(wtab);
       if (tabParam === 'clients' && clientParam) setClientsInitialClientId(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');

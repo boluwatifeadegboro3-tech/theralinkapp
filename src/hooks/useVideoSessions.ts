@@ -29,6 +29,7 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
   const { t } = useTranslation('communication');
   const [sessions, setSessions] = useState<VideoSession[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   // Preferred join URL: Zoom link if available, otherwise Jitsi room.
   const getJoinUrl = (session: VideoSession) => {
@@ -58,7 +59,9 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
 
       if (error) throw error;
       setSessions((data as VideoSession[]) || []);
+      setFailed(false);
     } catch (err) {
+      setFailed(true);
       console.error('Error fetching video sessions:', err);
     } finally {
       setLoading(false);
@@ -203,6 +206,7 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
     sessions,
     upcomingSessions,
     loading,
+    failed,
     createSession,
     updateSessionStatus,
     cancelSession,

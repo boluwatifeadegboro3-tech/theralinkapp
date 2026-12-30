@@ -5824,7 +5824,6 @@
   "Your check-ups": "Dina avstämningar",
   "Your other check-ups": "Dina andra avstämningar",
   "Change client": "Byt klient",
-  "New since last session": "Nytt sedan förra sessionen",
   "Nothing new yet.": "Inget nytt än.",
   "Read the brief": "Läs sammanfattningen",
   "Send a practice": "Skicka en övning",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Övning försenad sedan {{when}}",
   "Next session today, {{time}}": "Nästa session i dag, {{time}}",
   "Next session tomorrow, {{time}}": "Nästa session i morgon, {{time}}",
-  "Next session {{when}}": "Nästa session {{when}}"
+  "Next session {{when}}": "Nästa session {{when}}",
+  "Topics": "Ämnen",
+  "Nothing yet": "Inget än",
+  "Could not be checked": "Kunde inte kontrolleras",
+  "Waiting: {{number}}": "Väntar: {{number}}",
+  "Last: {{date}}": "Senaste: {{date}}",
+  "Updated: {{date}}": "Uppdaterad: {{date}}"
 }

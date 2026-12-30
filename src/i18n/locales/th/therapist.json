@@ -840,13 +840,11 @@
     "joinNow": "เข้าร่วมวิดีโอ",
     "book": "จอง",
     "shareSomething": "แชร์บางอย่าง",
-    "nextSessionLine": "เซสชันถัดไป {{when}}",
     "thisPerson": "บุคคลนี้",
     "breadcrumbAria": "เส้นทางนำทาง",
     "privateLine": "เป็นส่วนตัวของคุณ",
     "suggestResource": "แนะนำแหล่งข้อมูล",
     "sinceLine": "ตั้งแต่ {{month}}",
-    "noSessionLine": "ยังไม่ได้จองเซสชัน",
     "share": "แชร์",
     "sectionsAria": "หมวดในพื้นที่ทำงาน"
   },

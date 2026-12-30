@@ -5824,7 +5824,6 @@
   "Your check-ups": "Twoje ankiety",
   "Your other check-ups": "Twoje inne ankiety",
   "Change client": "Zmień klienta",
-  "New since last session": "Nowe od ostatniej sesji",
   "Nothing new yet.": "Na razie nic nowego.",
   "Read the brief": "Przeczytaj podsumowanie",
   "Send a practice": "Wyślij ćwiczenie",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Ćwiczenie zaległe od: {{when}}",
   "Next session today, {{time}}": "Następna sesja dzisiaj, {{time}}",
   "Next session tomorrow, {{time}}": "Następna sesja jutro, {{time}}",
-  "Next session {{when}}": "Następna sesja: {{when}}"
+  "Next session {{when}}": "Następna sesja: {{when}}",
+  "Topics": "Tematy",
+  "Nothing yet": "Jeszcze nic",
+  "Could not be checked": "Nie udało się sprawdzić",
+  "Waiting: {{number}}": "Oczekuje: {{number}}",
+  "Last: {{date}}": "Ostatnia: {{date}}",
+  "Updated: {{date}}": "Aktualizacja: {{date}}"
 }

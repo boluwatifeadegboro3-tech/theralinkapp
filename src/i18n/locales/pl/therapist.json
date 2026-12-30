@@ -639,13 +639,11 @@
     "joinNow": "Dołącz do wideo",
     "book": "Umów",
     "shareSomething": "Udostępnij coś",
-    "nextSessionLine": "Następna sesja {{when}}",
     "thisPerson": "ta osoba",
     "breadcrumbAria": "Ścieżka nawigacji",
     "privateLine": "Widoczne tylko dla Ciebie",
     "suggestResource": "Zaproponuj materiał",
     "sinceLine": "Od {{month}}",
-    "noSessionLine": "Brak zarezerwowanej sesji",
     "share": "Udostępnij",
     "sectionsAria": "Sekcje przestrzeni roboczej"
   },

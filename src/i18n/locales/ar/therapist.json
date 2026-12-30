@@ -484,13 +484,11 @@
     "joinNow": "الانضمام إلى الفيديو",
     "book": "حجز",
     "shareSomething": "شارك شيئًا",
-    "nextSessionLine": "الجلسة التالية {{when}}",
     "thisPerson": "هذا الشخص",
     "breadcrumbAria": "مسار التنقل",
     "privateLine": "خاص بك",
     "suggestResource": "اقتراح مورد",
     "sinceLine": "منذ {{month}}",
-    "noSessionLine": "لا توجد جلسة محجوزة",
     "share": "مشاركة",
     "sectionsAria": "أقسام مساحة العمل"
   },

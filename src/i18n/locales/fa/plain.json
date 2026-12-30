@@ -5824,7 +5824,6 @@
   "Your check-ups": "بررسی‌های شما",
   "Your other check-ups": "بررسی‌های دیگر شما",
   "Change client": "تغییر مراجع",
-  "New since last session": "تازه‌ها از جلسهٔ پیش",
   "Nothing new yet.": "هنوز چیز تازه‌ای نیست.",
   "Read the brief": "خواندن خلاصه",
   "Send a practice": "فرستادن تمرین",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "تمرین از {{when}} عقب افتاده است",
   "Next session today, {{time}}": "جلسهٔ بعدی امروز، {{time}}",
   "Next session tomorrow, {{time}}": "جلسهٔ بعدی فردا، {{time}}",
-  "Next session {{when}}": "جلسهٔ بعدی {{when}}"
+  "Next session {{when}}": "جلسهٔ بعدی {{when}}",
+  "Topics": "موضوع‌ها",
+  "Nothing yet": "هنوز چیزی نیست",
+  "Could not be checked": "بررسی نشد",
+  "Waiting: {{number}}": "در انتظار: {{number}}",
+  "Last: {{date}}": "آخرین: {{date}}",
+  "Updated: {{date}}": "به‌روزرسانی: {{date}}"
 }

@@ -1,5 +1,5 @@
 import { BrandLoader } from '@/components/BrandLoader';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Plus, Tag, ListTodo, Target, Save, CalendarIcon, RefreshCw, Flag } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
@@ -43,9 +43,11 @@ interface SessionNotesEditorProps {
    * ClientDetailSheet/TherapistWorkspace's own "Flag a concern" button.
    */
   onRequestFlagConcern?: (draftNote: string) => void;
+  /** Says whether a note is typed but not saved, so leaving can ask first. */
+  onDirtyChange?: (dirty: boolean) => void;
 }
 
-export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, onRequestFlagConcern, canSendPractices = true }: SessionNotesEditorProps) => {
+export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, onRequestFlagConcern, onDirtyChange, canSendPractices = true }: SessionNotesEditorProps) => {
   const say = useSay();
   const [savedNoteForSuggestions, setSavedNoteForSuggestions] = useState<string | null>(null);
   const { t } = useTranslation('therapist');
@@ -115,6 +117,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
     themes.length > 0 ||
     actionItems.length > 0 ||
     nextFocus.trim().length > 0;
+  useEffect(() => { onDirtyChange?.(hasAnyContent); }, [hasAnyContent, onDirtyChange]);
 
   const toggleTheme = (theme: string) => {
     setThemes(prev =>

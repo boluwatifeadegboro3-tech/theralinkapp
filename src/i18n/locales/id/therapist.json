@@ -840,13 +840,11 @@
     "joinNow": "Gabung video",
     "book": "Pesan sesi",
     "shareSomething": "Bagikan sesuatu",
-    "nextSessionLine": "Sesi berikutnya {{when}}",
     "thisPerson": "orang ini",
     "breadcrumbAria": "Jejak navigasi",
     "privateLine": "Privat untuk Anda",
     "suggestResource": "Sarankan sumber bacaan",
     "sinceLine": "Sejak {{month}}",
-    "noSessionLine": "Belum ada sesi dipesan",
     "share": "Bagikan",
     "sectionsAria": "Bagian ruang kerja"
   },

@@ -5824,7 +5824,6 @@
   "Your check-ups": "Οι έλεγχοί σας",
   "Your other check-ups": "Οι άλλοι έλεγχοί σας",
   "Change client": "Αλλαγή πελάτη",
-  "New since last session": "Νέα από την τελευταία συνεδρία",
   "Nothing new yet.": "Τίποτα νέο ακόμη.",
   "Read the brief": "Διαβάστε τη σύνοψη",
   "Send a practice": "Στείλτε μια άσκηση",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Εκπρόθεσμη άσκηση από {{when}}",
   "Next session today, {{time}}": "Επόμενη συνεδρία σήμερα, {{time}}",
   "Next session tomorrow, {{time}}": "Επόμενη συνεδρία αύριο, {{time}}",
-  "Next session {{when}}": "Επόμενη συνεδρία {{when}}"
+  "Next session {{when}}": "Επόμενη συνεδρία {{when}}",
+  "Topics": "Θέματα",
+  "Nothing yet": "Τίποτα ακόμη",
+  "Could not be checked": "Δεν ήταν δυνατός ο έλεγχος",
+  "Waiting: {{number}}": "Σε αναμονή: {{number}}",
+  "Last: {{date}}": "Τελευταία: {{date}}",
+  "Updated: {{date}}": "Ενημερώθηκε: {{date}}"
 }

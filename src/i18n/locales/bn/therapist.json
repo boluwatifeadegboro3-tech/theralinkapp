@@ -846,13 +846,11 @@
     "joinNow": "ভিডিওতে যোগ দিন",
     "book": "বুক",
     "shareSomething": "কিছু শেয়ার করুন",
-    "nextSessionLine": "পরবর্তী সেশন {{when}}",
     "thisPerson": "এই ব্যক্তি",
     "breadcrumbAria": "ব্রেডক্রাম্ব",
     "privateLine": "শুধু আপনার জন্য",
     "suggestResource": "একটি উপকরণ পরামর্শ দিন",
     "sinceLine": "{{month}} থেকে",
-    "noSessionLine": "কোনো সেশন বুক করা নেই",
     "share": "শেয়ার",
     "sectionsAria": "ওয়ার্কস্পেসের বিভাগ"
   },

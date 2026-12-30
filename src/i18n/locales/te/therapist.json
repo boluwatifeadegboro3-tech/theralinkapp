@@ -846,13 +846,11 @@
     "joinNow": "వీడియోలో చేరండి",
     "book": "బుక్ చేయండి",
     "shareSomething": "ఏదైనా పంచుకోండి",
-    "nextSessionLine": "తదుపరి సెషన్ {{when}}",
     "thisPerson": "ఈ వ్యక్తి",
     "breadcrumbAria": "పేజీ మార్గం",
     "privateLine": "మీకు మాత్రమే గోప్యం",
     "suggestResource": "ఒక వనరును సూచించండి",
     "sinceLine": "{{month}} నుండి",
-    "noSessionLine": "సెషన్ ఏదీ బుక్ కాలేదు",
     "share": "పంచుకోండి",
     "sectionsAria": "వర్క్‌స్పేస్ విభాగాలు"
   },

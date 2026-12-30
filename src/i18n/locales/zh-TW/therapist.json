@@ -844,13 +844,11 @@
     "joinNow": "加入視訊",
     "book": "預約",
     "shareSomething": "分享內容",
-    "nextSessionLine": "下次療程：{{when}}",
     "thisPerson": "此人",
     "breadcrumbAria": "導覽路徑",
     "privateLine": "只有您看得到",
     "suggestResource": "建議資源",
     "sinceLine": "自 {{month}} 起",
-    "noSessionLine": "尚未預約療程",
     "share": "分享",
     "sectionsAria": "工作區分區"
   },

@@ -5824,7 +5824,6 @@
   "Your check-ups": "Mga check-up mo",
   "Your other check-ups": "Iba mo pang check-up",
   "Change client": "Palitan ang kliyente",
-  "New since last session": "Bago mula noong huling sesyon",
   "Nothing new yet.": "Wala pang bago.",
   "Read the brief": "Basahin ang buod",
   "Send a practice": "Magpadala ng ehersisyo",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Lampas na sa takdang araw ang pagsasanay mula {{when}}",
   "Next session today, {{time}}": "Susunod na sesyon ngayong araw, {{time}}",
   "Next session tomorrow, {{time}}": "Susunod na sesyon bukas, {{time}}",
-  "Next session {{when}}": "Susunod na sesyon {{when}}"
+  "Next session {{when}}": "Susunod na sesyon {{when}}",
+  "Topics": "Mga paksa",
+  "Nothing yet": "Wala pa",
+  "Could not be checked": "Hindi masuri",
+  "Waiting: {{number}}": "Naghihintay: {{number}}",
+  "Last: {{date}}": "Huli: {{date}}",
+  "Updated: {{date}}": "Na-update: {{date}}"
 }

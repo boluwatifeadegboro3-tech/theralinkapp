@@ -635,13 +635,11 @@
     "joinNow": "Vào video",
     "book": "Đặt lịch",
     "shareSomething": "Chia sẻ điều gì đó",
-    "nextSessionLine": "Buổi tiếp theo {{when}}",
     "thisPerson": "người này",
     "breadcrumbAria": "Đường dẫn điều hướng",
     "privateLine": "Riêng tư của bạn",
     "suggestResource": "Gợi ý tài liệu",
     "sinceLine": "Từ {{month}}",
-    "noSessionLine": "Chưa đặt buổi nào",
     "share": "Chia sẻ",
     "sectionsAria": "Các mục trong không gian làm việc"
   },

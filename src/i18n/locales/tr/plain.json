@@ -5824,7 +5824,6 @@
   "Your check-ups": "Değerlendirmelerin",
   "Your other check-ups": "Diğer değerlendirmelerin",
   "Change client": "Danışanı değiştir",
-  "New since last session": "Son seanstan beri yeni",
   "Nothing new yet.": "Henüz yeni bir şey yok.",
   "Read the brief": "Özeti oku",
   "Send a practice": "Bir uygulama gönder",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Alıştırma gecikti, son tarih: {{when}}",
   "Next session today, {{time}}": "Sonraki seans bugün, {{time}}",
   "Next session tomorrow, {{time}}": "Sonraki seans yarın, {{time}}",
-  "Next session {{when}}": "Sonraki seans {{when}}"
+  "Next session {{when}}": "Sonraki seans {{when}}",
+  "Topics": "Konular",
+  "Nothing yet": "Henüz bir şey yok",
+  "Could not be checked": "Kontrol edilemedi",
+  "Waiting: {{number}}": "Bekleyen: {{number}}",
+  "Last: {{date}}": "Son: {{date}}",
+  "Updated: {{date}}": "Güncellendi: {{date}}"
 }

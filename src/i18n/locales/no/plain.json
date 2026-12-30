@@ -5824,7 +5824,6 @@
   "Your check-ups": "Sjekkene dine",
   "Your other check-ups": "De andre sjekkene dine",
   "Change client": "Bytt klient",
-  "New since last session": "Nytt siden forrige time",
   "Nothing new yet.": "Ikke noe nytt ennå.",
   "Read the brief": "Les oppsummeringen",
   "Send a practice": "Send en øvelse",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Øvelse forsinket siden {{when}}",
   "Next session today, {{time}}": "Neste time i dag, {{time}}",
   "Next session tomorrow, {{time}}": "Neste time i morgen, {{time}}",
-  "Next session {{when}}": "Neste time {{when}}"
+  "Next session {{when}}": "Neste time {{when}}",
+  "Topics": "Temaer",
+  "Nothing yet": "Ingenting ennå",
+  "Could not be checked": "Kunne ikke sjekkes",
+  "Waiting: {{number}}": "Venter: {{number}}",
+  "Last: {{date}}": "Siste: {{date}}",
+  "Updated: {{date}}": "Oppdatert: {{date}}"
 }

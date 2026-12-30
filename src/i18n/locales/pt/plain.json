@@ -5824,7 +5824,6 @@
   "Your check-ups": "Suas avaliações",
   "Your other check-ups": "Suas outras avaliações",
   "Change client": "Trocar de cliente",
-  "New since last session": "Novidades desde a última sessão",
   "Nothing new yet.": "Nada de novo ainda.",
   "Read the brief": "Ler o resumo",
   "Send a practice": "Enviar uma prática",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Prática atrasada desde: {{when}}",
   "Next session today, {{time}}": "Próxima sessão hoje, {{time}}",
   "Next session tomorrow, {{time}}": "Próxima sessão amanhã, {{time}}",
-  "Next session {{when}}": "Próxima sessão: {{when}}"
+  "Next session {{when}}": "Próxima sessão: {{when}}",
+  "Topics": "Assuntos",
+  "Nothing yet": "Nada ainda",
+  "Could not be checked": "Não foi possível verificar",
+  "Waiting: {{number}}": "À espera: {{number}}",
+  "Last: {{date}}": "Última: {{date}}",
+  "Updated: {{date}}": "Atualizado: {{date}}"
 }

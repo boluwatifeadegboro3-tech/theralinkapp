@@ -604,13 +604,11 @@
     "joinNow": "Görüntülüye katıl",
     "book": "Randevu",
     "shareSomething": "Bir şey paylaşın",
-    "nextSessionLine": "Sonraki seans {{when}}",
     "thisPerson": "bu kişi",
     "breadcrumbAria": "İçerik haritası",
     "privateLine": "Size özel",
     "suggestResource": "Kaynak öner",
     "sinceLine": "{{month}} ayından beri",
-    "noSessionLine": "Ayarlanmış seans yok",
     "share": "Paylaş",
     "sectionsAria": "Çalışma alanı bölümleri"
   },

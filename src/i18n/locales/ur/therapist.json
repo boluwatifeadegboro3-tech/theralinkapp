@@ -844,13 +844,11 @@
     "joinNow": "ویڈیو میں شامل ہوں",
     "book": "بک کریں",
     "shareSomething": "کچھ شیئر کریں",
-    "nextSessionLine": "اگلا سیشن {{when}}",
     "thisPerson": "یہ فرد",
     "breadcrumbAria": "بریڈ کرمب",
     "privateLine": "صرف آپ کا نجی",
     "suggestResource": "کوئی وسیلہ تجویز کریں",
     "sinceLine": "{{month}} سے",
-    "noSessionLine": "کوئی سیشن بک نہیں",
     "share": "شیئر کریں",
     "sectionsAria": "ورک اسپیس کے حصے"
   },

@@ -24,7 +24,7 @@ type Plan = Record<FieldKey, string> & { review_date: string; shared_with_client
 const EMPTY: Plan = { presenting_concerns: '', goals: '', approach: '', between_sessions: '', review_date: '', shared_with_client: false };
 
 /** Personal treatment plan for one client; the client sees it only once shared. */
-export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { therapistId: string; clientId: string; clientName: string }) {
+export function TreatmentPlanEditor({ therapistId, clientId, clientName, onDirtyChange }: { therapistId: string; clientId: string; clientName: string; /** Says whether the plan was changed and not saved, so leaving can ask first. */ onDirtyChange?: (dirty: boolean) => void }) {
   const say = useSay();
   const { toast } = useToast();
   const [plan, setPlan] = useState<Plan>(EMPTY);
@@ -63,6 +63,8 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
     return () => { alive = false; };
   }, [therapistId, clientId, attempt, setLoadFailed]);
 
+  const edit = (next: Plan) => { setPlan(next); onDirtyChange?.(true); };
+
   const save = async () => {
     setSaving(true);
     const { error } = await supabase.from('therapist_treatment_plans').upsert({
@@ -70,6 +72,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
       ...plan, review_date: plan.review_date || null,
     }, { onConflict: 'therapist_user_id,client_user_id' });
     setSaving(false);
+    if (!error) onDirtyChange?.(false);
     toast(error
       ? { title: say("Couldn't save the plan"), description: say('Your text is still here. Please try again.'), variant: 'destructive' }
       : { title: plan.shared_with_client ? say('Plan saved and shared with {{clientName}}', { clientName }) : say('Plan saved (private to you)') });
@@ -103,7 +106,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
               <p className="mt-3 text-[12.5px] text-muted-foreground">{say("Taken only from {{clientName}}'s intake answers. Nothing is saved until you edit and save it.", { clientName })}</p>
               <div className="mt-4 flex flex-wrap justify-end gap-2">
                 <Button variant="outline" className="h-10 rounded-full" onClick={() => setIntakeDraft(null)}>{say('Start blank')}</Button>
-                <Button className="h-10 rounded-full" onClick={() => { setPlan({ ...plan, presenting_concerns: intakeDraft.concerns, goals: intakeDraft.goals }); setIntakeDraft(null); }}>{say('Use and edit')}</Button>
+                <Button className="h-10 rounded-full" onClick={() => { edit({ ...plan, presenting_concerns: intakeDraft.concerns, goals: intakeDraft.goals }); setIntakeDraft(null); }}>{say('Use and edit')}</Button>
               </div>
             </div>
           )}
@@ -112,7 +115,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
             <div key={f.key} className="space-y-2">
               <Label htmlFor={`tp-${f.key}`}>{say(f.label)}</Label>
               <Textarea id={`tp-${f.key}`} rows={3} maxLength={4000} value={plan[f.key]} placeholder={say(f.placeholder)}
-                onChange={(e) => setPlan({ ...plan, [f.key]: e.target.value })} className="text-sm resize-none" />
+                onChange={(e) => edit({ ...plan, [f.key]: e.target.value })} className="text-sm resize-none" />
             </div>
           ))}
           <div className="border-t border-border pt-7">
@@ -120,11 +123,11 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="tp-review">{say('Next review')}</Label>
-            <Input id="tp-review" type="date" value={plan.review_date} onChange={(e) => setPlan({ ...plan, review_date: e.target.value })} className="h-11 w-48" />
+            <Input id="tp-review" type="date" value={plan.review_date} onChange={(e) => edit({ ...plan, review_date: e.target.value })} className="h-11 w-48" />
           </div>
           <div className="flex min-h-[56px] items-center justify-between gap-3 rounded-xl border border-border px-4 py-3">
             <Label htmlFor="tp-share" className="text-sm">{say('Share with {{clientName}}', { clientName })}</Label>
-            <Switch id="tp-share" checked={plan.shared_with_client} onCheckedChange={(v) => setPlan({ ...plan, shared_with_client: v })} />
+            <Switch id="tp-share" checked={plan.shared_with_client} onCheckedChange={(v) => edit({ ...plan, shared_with_client: v })} />
           </div>
           <Button onClick={save} disabled={saving} className="h-11 px-6">{saving ? say('Saving…') : say('Save plan')}</Button>
         </div>

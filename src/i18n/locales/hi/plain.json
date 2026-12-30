@@ -5824,7 +5824,6 @@
   "Your check-ups": "आपके चेक-अप",
   "Your other check-ups": "आपके बाकी चेक-अप",
   "Change client": "क्लाइंट बदलें",
-  "New since last session": "पिछले सत्र के बाद नया",
   "Nothing new yet.": "अभी कुछ नया नहीं।",
   "Read the brief": "सारांश पढ़ें",
   "Send a practice": "अभ्यास भेजें",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "{{when}} से अभ्यास बाकी है",
   "Next session today, {{time}}": "अगला सत्र आज, {{time}}",
   "Next session tomorrow, {{time}}": "अगला सत्र कल, {{time}}",
-  "Next session {{when}}": "अगला सत्र {{when}}"
+  "Next session {{when}}": "अगला सत्र {{when}}",
+  "Topics": "विषय",
+  "Nothing yet": "अभी कुछ नहीं",
+  "Could not be checked": "जाँच नहीं हो सकी",
+  "Waiting: {{number}}": "इंतज़ार में: {{number}}",
+  "Last: {{date}}": "पिछला: {{date}}",
+  "Updated: {{date}}": "अपडेट: {{date}}"
 }

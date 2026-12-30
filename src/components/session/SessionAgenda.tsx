@@ -14,13 +14,15 @@ import { channelId } from '@/lib/realtime';
 import { useSay } from '@/i18n/plain';
 
 /** `viewer` sets the wording: clients read it about their therapist, therapists about their client. */
-export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { connectionId: string; viewer?: 'client' | 'therapist'; otherName?: string }) {
+export function SessionAgenda({ connectionId, viewer = 'client', otherName, asPage = false, onDirtyChange }: { connectionId: string; viewer?: 'client' | 'therapist'; otherName?: string; /** On a page of its own the list is always open. */ asPage?: boolean; onDirtyChange?: (dirty: boolean) => void }) {
   const say = useSay();
   const forTherapist = viewer === 'therapist';
   const other = otherName || (forTherapist ? say('your client') : say('your care partner'));
   const { user } = useAuth(); const qc = useQueryClient(); const { toast } = useToast(); const id = useId();
-  const [text, setText] = useState(''); const [busy, setBusy] = useState(false); const [history, setHistory] = useState(false); const [open, setOpen] = useState(false);
+  const [text, setText] = useState(''); const [busy, setBusy] = useState(false); const [history, setHistory] = useState(false); const [open, setOpen] = useState(asPage);
   const guard = useUnsavedChangesGuard(text.trim().length > 0);
+  const typed = text.trim().length > 0;
+  useEffect(() => { onDirtyChange?.(typed); }, [typed, onDirtyChange]);
   const key = ['session-agenda', connectionId];
   const { data, isLoading, error, refetch } = useQuery({ queryKey: key, enabled: !!user, queryFn: async () => {
     const result = await supabase.from('session_agenda_items').select('id,text,source,discussed,author_user_id,created_at').eq('therapist_client_id', connectionId).order('created_at', { ascending: false });
@@ -54,6 +56,7 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
   const seg = (active: boolean) => `flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`;
   const count = (n: number, active: boolean) => <span className={`min-w-5 rounded-full px-1.5 text-[11px] leading-5 ${active ? 'bg-forest text-forest-foreground' : 'bg-background text-muted-foreground'}`}>{n}</span>;
   return <section id="session-agenda" className="scroll-mt-4 space-y-3" aria-labelledby={`${id}-title`}>
+    {asPage ? <h2 id={`${id}-title`} className="px-1 font-display text-[23px] leading-tight text-foreground">{say('Topics for next session')}</h2> :
     <h2 id={`${id}-title`}>
       <button type="button" aria-expanded={open} aria-controls={`${id}-panel`} onClick={() => setOpen(!open)}
         className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 text-left font-sans text-[15px] font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -61,7 +64,7 @@ export function SessionAgenda({ connectionId, viewer = 'client', otherName }: { 
         {counts.upcoming > 0 && count(counts.upcoming, true)}
         <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
-    </h2>
+    </h2>}
     <div id={`${id}-panel`} hidden={!open} className="space-y-3">
     <div role="group" aria-label={say('Show topics')} className="flex gap-1 rounded-full bg-muted p-1">
       <button type="button" aria-pressed={!history} onClick={() => setHistory(false)} className={seg(!history)}>{say('Upcoming')} {count(counts.upcoming, !history)}</button>

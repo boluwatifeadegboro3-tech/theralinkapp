@@ -604,13 +604,11 @@
     "joinNow": "加入视频",
     "book": "预约",
     "shareSomething": "分享内容",
-    "nextSessionLine": "下次会话 {{when}}",
     "thisPerson": "此人",
     "breadcrumbAria": "面包屑导航",
     "privateLine": "仅您可见",
     "suggestResource": "推荐资源",
     "sinceLine": "自{{month}}起",
-    "noSessionLine": "暂无预约会话",
     "share": "分享",
     "sectionsAria": "工作区栏目"
   },

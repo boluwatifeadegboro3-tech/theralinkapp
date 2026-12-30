@@ -5824,7 +5824,6 @@
   "Your check-ups": "あなたのチェック",
   "Your other check-ups": "ほかのチェック",
   "Change client": "クライアントを変更",
-  "New since last session": "前回のセッション以降の新着",
   "Nothing new yet.": "まだ新着はありません。",
   "Read the brief": "まとめを読む",
   "Send a practice": "練習を送る",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "{{when}}から練習の期限が過ぎています",
   "Next session today, {{time}}": "次のセッションは今日 {{time}}",
   "Next session tomorrow, {{time}}": "次のセッションは明日 {{time}}",
-  "Next session {{when}}": "次のセッションは {{when}}"
+  "Next session {{when}}": "次のセッションは {{when}}",
+  "Topics": "話題",
+  "Nothing yet": "まだありません",
+  "Could not be checked": "確認できませんでした",
+  "Waiting: {{number}}": "未対応: {{number}}",
+  "Last: {{date}}": "前回: {{date}}",
+  "Updated: {{date}}": "更新: {{date}}"
 }

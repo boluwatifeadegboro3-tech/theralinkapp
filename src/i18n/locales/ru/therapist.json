@@ -608,13 +608,11 @@
     "joinNow": "Войти в видео",
     "book": "Записать",
     "shareSomething": "Поделиться чем-нибудь",
-    "nextSessionLine": "Следующая сессия: {{when}}",
     "thisPerson": "этот человек",
     "breadcrumbAria": "Навигационная цепочка",
     "privateLine": "Видно только вам",
     "suggestResource": "Предложить материал",
     "sinceLine": "С {{month}}",
-    "noSessionLine": "Сессия не записана",
     "share": "Поделиться",
     "sectionsAria": "Разделы рабочего пространства"
   },

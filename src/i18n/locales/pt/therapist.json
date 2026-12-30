@@ -604,13 +604,11 @@
     "joinNow": "Entrar no vídeo",
     "book": "Agendar",
     "shareSomething": "Compartilhar algo",
-    "nextSessionLine": "Próxima sessão {{when}}",
     "thisPerson": "esta pessoa",
     "breadcrumbAria": "Trilha de navegação",
     "privateLine": "Privado, só seu",
     "suggestResource": "Sugerir um recurso",
     "sinceLine": "Desde {{month}}",
-    "noSessionLine": "Nenhuma sessão agendada",
     "share": "Compartilhar",
     "sectionsAria": "Seções do painel"
   },

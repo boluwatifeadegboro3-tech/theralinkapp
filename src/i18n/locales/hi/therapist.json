@@ -604,13 +604,11 @@
     "joinNow": "वीडियो में शामिल हों",
     "book": "बुक करें",
     "shareSomething": "कुछ साझा करें",
-    "nextSessionLine": "अगला सेशन {{when}}",
     "thisPerson": "यह व्यक्ति",
     "breadcrumbAria": "ब्रेडक्रंब",
     "privateLine": "सिर्फ़ आपका निजी",
     "suggestResource": "कोई सामग्री सुझाएँ",
     "sinceLine": "{{month}} से",
-    "noSessionLine": "कोई सेशन बुक नहीं",
     "share": "साझा करें",
     "sectionsAria": "वर्कस्पेस के सेक्शन"
   },

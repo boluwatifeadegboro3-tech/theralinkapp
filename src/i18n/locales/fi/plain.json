@@ -5824,7 +5824,6 @@
   "Your check-ups": "Kartoituksesi",
   "Your other check-ups": "Muut kartoituksesi",
   "Change client": "Vaihda asiakasta",
-  "New since last session": "Uutta viime tapaamisen jälkeen",
   "Nothing new yet.": "Ei vielä mitään uutta.",
   "Read the brief": "Lue yhteenveto",
   "Send a practice": "Lähetä harjoitus",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Harjoitus myöhässä: {{when}} alkaen",
   "Next session today, {{time}}": "Seuraava tapaaminen tänään, {{time}}",
   "Next session tomorrow, {{time}}": "Seuraava tapaaminen huomenna, {{time}}",
-  "Next session {{when}}": "Seuraava tapaaminen {{when}}"
+  "Next session {{when}}": "Seuraava tapaaminen {{when}}",
+  "Topics": "Aiheet",
+  "Nothing yet": "Ei vielä mitään",
+  "Could not be checked": "Tarkistus ei onnistunut",
+  "Waiting: {{number}}": "Odottaa: {{number}}",
+  "Last: {{date}}": "Viimeisin: {{date}}",
+  "Updated: {{date}}": "Päivitetty: {{date}}"
 }
