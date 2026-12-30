@@ -4350,11 +4350,9 @@
   "Pick up where you left off.": "விட்ட இடத்திலிருந்து தொடருங்கள்.",
   "Short courses, one lesson at a time.": "சிறிய பாடநெறிகள், ஒரு நேரத்தில் ஒரு பாடம்.",
   "Finished": "நிறைவடைந்தது",
-  "Module {{number}} of {{total}}": "தொகுதி {{number}} / {{total}}",
   "Up next": "அடுத்து",
   "Page {{number}}": "பக்கம் {{number}}",
   "Also started": "தொடங்கிய மற்றவை",
-  "{{number}} modules": "{{number}} தொகுதிகள்",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "நீங்கள் இன்னும் எதையும் தொடங்கவில்லை. ஒரு பாடநெறியைத் தேர்ந்தெடுங்கள்; அது இங்கேயே இருக்கும், எப்போது வேண்டுமானாலும் தொடரலாம்.",
   "Popular to start with": "பலர் தொடங்குபவை",
   "Browse more programmes": "மேலும் திட்டங்களைப் பாருங்கள்",
@@ -6276,5 +6274,11 @@
   "One small step for now": "இப்போதைக்கு ஒரு சிறிய படி",
   "Or try": "அல்லது முயற்சிக்கவும்",
   "Show me something else": "வேறு ஏதாவது காட்டவும்",
-  "Short reads for what you're going through.": "நீங்கள் கடந்து செல்வதற்கான சிறு வாசிப்புகள்."
+  "Short reads for what you're going through.": "நீங்கள் கடந்து செல்வதற்கான சிறு வாசிப்புகள்.",
+  "Short lessons: {{number}}": "சிறு பாடங்கள்: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "முடித்த பாடங்கள்: {{total}}-இல் {{number}}",
+  "Carry on with lesson {{number}}": "பாடம் {{number}}-இலிருந்து தொடரவும்",
+  "Exercises for this course": "இந்தப் பாடநெறிக்கான பயிற்சிகள்",
+  "This is self-help, not therapy or medical care.": "இது சுய உதவி, சிகிச்சையோ மருத்துவப் பராமரிப்போ அல்ல.",
+  "Lesson {{number}} of {{total}}": "பாடம் {{number}} / {{total}}"
 }

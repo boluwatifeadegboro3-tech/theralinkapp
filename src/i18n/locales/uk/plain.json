@@ -2777,11 +2777,9 @@
   "Pick up where you left off.": "Продовжте з того місця, де зупинилися.",
   "Short courses, one lesson at a time.": "Короткі курси, по одному уроку за раз.",
   "Finished": "Завершено",
-  "Module {{number}} of {{total}}": "Модуль {{number}} із {{total}}",
   "Up next": "Далі",
   "Page {{number}}": "Сторінка {{number}}",
   "Also started": "Також розпочато",
-  "{{number}} modules": "Модулів: {{number}}",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Ви ще не почали жодного курсу. Оберіть курс, і він залишиться тут, щоб ви могли продовжити будь-коли.",
   "Popular to start with": "Популярне для початку",
   "Browse more programmes": "Переглянути інші програми",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Один маленький крок на зараз",
   "Or try": "Або спробуйте",
   "Show me something else": "Показати щось інше",
-  "Short reads for what you're going through.": "Короткі тексти про те, що ви зараз переживаєте."
+  "Short reads for what you're going through.": "Короткі тексти про те, що ви зараз переживаєте.",
+  "Short lessons: {{number}}": "Короткі уроки: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Пройдено уроків: {{number}} з {{total}}",
+  "Carry on with lesson {{number}}": "Продовжити з уроку {{number}}",
+  "Exercises for this course": "Вправи до цього курсу",
+  "This is self-help, not therapy or medical care.": "Це самодопомога, а не терапія чи медична допомога.",
+  "Lesson {{number}} of {{total}}": "Урок {{number}} з {{total}}"
 }

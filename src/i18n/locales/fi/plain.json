@@ -2208,11 +2208,9 @@
   "Pick up where you left off.": "Jatka siitä, mihin jäit.",
   "Short courses, one lesson at a time.": "Lyhyitä kursseja, yksi oppitunti kerrallaan.",
   "Finished": "Valmis",
-  "Module {{number}} of {{total}}": "Osio {{number}}/{{total}}",
   "Up next": "Seuraavaksi",
   "Page {{number}}": "Sivu {{number}}",
   "Also started": "Aloitettu myös",
-  "{{number}} modules": "{{number}} osiota",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Et ole vielä aloittanut yhtään. Valitse kurssi, niin se pysyy täällä ja voit jatkaa milloin tahansa.",
   "Popular to start with": "Suosittuja aloituksia",
   "Browse more programmes": "Selaa lisää ohjelmia",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Yksi pieni askel juuri nyt",
   "Or try": "Tai kokeile",
   "Show me something else": "Näytä jotain muuta",
-  "Short reads for what you're going through.": "Lyhyitä tekstejä siihen, mitä käyt läpi."
+  "Short reads for what you're going through.": "Lyhyitä tekstejä siihen, mitä käyt läpi.",
+  "Short lessons: {{number}}": "Lyhyitä oppitunteja: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Oppitunteja tehty: {{number}}/{{total}}",
+  "Carry on with lesson {{number}}": "Jatka oppitunnista {{number}}",
+  "Exercises for this course": "Harjoituksia tälle kurssille",
+  "This is self-help, not therapy or medical care.": "Tämä on omahoitoa, ei terapiaa tai lääketieteellistä hoitoa.",
+  "Lesson {{number}} of {{total}}": "Oppitunti {{number}}/{{total}}"
 }

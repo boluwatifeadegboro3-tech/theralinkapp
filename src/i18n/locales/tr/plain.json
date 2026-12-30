@@ -3531,11 +3531,9 @@
   "Pick up where you left off.": "Kaldığın yerden devam et.",
   "Short courses, one lesson at a time.": "Kısa kurslar, her seferinde bir ders.",
   "Finished": "Bitti",
-  "Module {{number}} of {{total}}": "Modül {{number}} / {{total}}",
   "Up next": "Sırada",
   "Page {{number}}": "Sayfa {{number}}",
   "Also started": "Ayrıca başladıkların",
-  "{{number}} modules": "{{number}} modül",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Henüz bir kursa başlamadın. Birini seç; burada kalır, istediğin zaman devam edebilirsin.",
   "Popular to start with": "Başlamak için sevilenler",
   "Browse more programmes": "Diğer programlara göz at",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Şimdilik küçük bir adım",
   "Or try": "Ya da deneyin",
   "Show me something else": "Başka bir şey göster",
-  "Short reads for what you're going through.": "Yaşadıklarınız için kısa yazılar."
+  "Short reads for what you're going through.": "Yaşadıklarınız için kısa yazılar.",
+  "Short lessons: {{number}}": "Kısa dersler: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Tamamlanan dersler: {{number}} / {{total}}",
+  "Carry on with lesson {{number}}": "{{number}}. dersle devam et",
+  "Exercises for this course": "Bu kurs için egzersizler",
+  "This is self-help, not therapy or medical care.": "Bu bir kendi kendine yardım içeriğidir; terapi veya tıbbi bakım değildir.",
+  "Lesson {{number}} of {{total}}": "Ders {{number}} / {{total}}"
 }

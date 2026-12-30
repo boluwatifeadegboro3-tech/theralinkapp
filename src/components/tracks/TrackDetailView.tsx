@@ -1,201 +1,125 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, BookOpen, Brain, Users, HeartHandshake, Heart, CheckCircle2, ChevronRight, AlertTriangle } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { TrackProgressBar } from './TrackProgressBar';
-import { TrackIntro } from './TrackIntro';
-import { OutcomeStatement } from './OutcomeStatement';
-import { AdaptivePacingBanner } from './AdaptivePacingBanner';
-import { TrackToolsSection } from './TrackToolsSection';
-import type { Track, Module, TrackProgress } from './types';
+import { Check, ChevronRight } from 'lucide-react';
 import { Trans, useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import { DesktopShell } from '@/components/layout/DesktopShell';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { courseArea } from '@/config/courseAreas';
 import { useReading } from '@/hooks/useReading';
-
-const iconMap: Record<string, any> = {
-  heart: Heart,
-  brain: Brain,
-  users: Users,
-  'heart-handshake': HeartHandshake,
-  'book-open': BookOpen,
-};
+import { useSay } from '@/i18n/plain';
+import { cn } from '@/lib/utils';
+import type { Track, Module, TrackProgress } from './types';
 
 interface TrackDetailViewProps {
   track: Track;
+  photo: string;
   modules: Module[];
   trackProgress: TrackProgress | null;
-  progress: number;
+  /** The lesson the person last had open. */
+  lastModuleId: string | null;
   isModuleCompleted: (moduleId: string) => boolean;
-  onBack: () => void;
-  onStartModule: (module: Module) => void;
+  onStartModule: (module: Module, lessonIndex?: number) => void;
 }
 
-// Check if track is the depression/low mood track
-const isDepressionTrack = (trackName: string) => {
-  return trackName.toLowerCase().includes('depression') || 
-         trackName.toLowerCase().includes('low mood');
-};
+const isAddictionTrack = (name: string) => /addiction|compulsive|gambling/i.test(name);
 
-// Check if track is addiction-related
-const isAddictionTrack = (trackName: string) => {
-  return trackName.toLowerCase().includes('addiction') || 
-         trackName.toLowerCase().includes('compulsive');
-};
+/** Courses whose reader may need a person now, so the way to one comes before the lessons. */
+const mayNeedHelpNow = (name: string) => /depress|low mood|suicid|nothing feels like it matters/i.test(name) || courseArea(name) === 'professional-help';
 
-export function TrackDetailView({
-  track,
-  modules,
-  trackProgress,
-  progress,
-  isModuleCompleted,
-  onBack,
-  onStartModule,
-}: TrackDetailViewProps) {
-  const Icon = iconMap[track.icon] || BookOpen;
-  
-  const getOutcomePosition = (): 'start' | 'midpoint' | 'completion' | null => {
-    if (progress === 0) return 'start';
-    if (progress >= 40 && progress <= 60) return 'midpoint';
-    if (progress === 100) return 'completion';
-    return null;
-  };
-
-  const outcomePosition = getOutcomePosition();
-
+/** A course: what it gives you, one button to go on, then its lessons. */
+export function TrackDetailView({ track, photo, modules, trackProgress, lastModuleId, isModuleCompleted, onStartModule }: TrackDetailViewProps) {
   const { t } = useTranslation('tracks');
+  const say = useSay();
   const { read } = useReading();
+
+  const done = modules.filter((m) => isModuleCompleted(m.id)).length;
+  const finished = modules.length > 0 && done === modules.length;
+  // Someone who opened a lesson without finishing it has started too.
+  const begun = done > 0 || modules.some((m) => m.id === lastModuleId);
+  const next = modules.find((m) => m.id === lastModuleId && !isModuleCompleted(m.id)) ?? modules.find((m) => !isModuleCompleted(m.id));
+  const about = track.track_outcome_statement || track.description;
+  const slower = trackProgress?.pacing_mode && trackProgress.pacing_mode !== 'normal';
+  const help = { 1: <Link to="/get-help" className="font-semibold text-foreground underline underline-offset-4" /> };
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <div className="flex-1 py-8 px-4">
-        <div className="max-w-2xl mx-auto">
-          <button
-            onClick={onBack}
-            className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {t('trackDetailView.backToTracks')}
-          </button>
-
-          <div className="mb-6 animate-fade-in">
-            <div className="flex items-center gap-3 mb-4 flex-wrap">
-              <div className="w-12 h-12 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center">
-                <Icon className="h-6 w-6 text-primary" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <h1 className="text-xl font-bold text-foreground break-words">{read(track.name)}</h1>
-                <p className="text-muted-foreground text-sm">{t('list.modules', { count: modules.length })}</p>
-              </div>
-            </div>
-            <p className="text-muted-foreground mb-4">{read(track.description ?? '')}</p>
-
-            {/* Track Intro - "What this track helps with" */}
-            {progress === 0 && (
-              <div className="mb-4">
-                <TrackIntro 
-                  trackName={track.name}
-                  outcomeStatement={track.track_outcome_statement}
-                />
-              </div>
+      <DesktopShell className="flex flex-col flex-1">
+        <main className="flex-1 px-4 pb-32 pt-4 md:pb-12 md:pt-6">
+          <PhotoHeader
+            image={photo}
+            title={read(track.name)}
+            subtitle={done > 0
+              ? say('Lessons done: {{number}} of {{total}}', { number: done, total: modules.length })
+              : say('Short lessons: {{number}}', { number: modules.length })}
+            back={{ fallback: '/library?section=programmes', label: t('common:actions.back') }}
+          />
+          {/* The photo fills the page on a computer; the words and lessons keep a width that reads well. */}
+          <div>
+          <div className="mx-auto max-w-2xl">
+          <div className="px-1">
+            {!begun && about && <p className="mt-5 text-[17px] leading-7 text-foreground/85">{read(about)}</p>}
+            {begun && slower && (
+              <p className="mt-5 text-[15px] leading-6 text-muted-foreground">
+                {t(trackProgress?.pacing_mode === 'stabilize' ? 'adaptivePacingBanner.stabilizeMessage' : 'adaptivePacingBanner.slowMessage')}
+              </p>
             )}
-
-            {/* Outcome statement at key positions (midpoint/completion) */}
-            {track.track_outcome_statement && outcomePosition && outcomePosition !== 'start' && (
-              <div className="mb-4">
-                <OutcomeStatement 
-                  statement={track.track_outcome_statement} 
-                  position={outcomePosition}
-                />
-              </div>
+            {mayNeedHelpNow(track.name) && (
+              <p className="mt-4 text-[15px] leading-6 text-muted-foreground"><Trans t={t} i18nKey="trackDetailView.crisisNoteBody" components={help} /></p>
             )}
-
-            {/* Safety note for depression track */}
-            {isDepressionTrack(track.name) && (
-              <div className="mb-4 p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg flex items-start gap-3">
-                <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm text-foreground font-medium">{t('trackDetailView.importantSafetyNoteTitle')}</p>
-                  <p className="text-sm text-muted-foreground">
-                    <Trans
-                      t={t}
-                      i18nKey="trackDetailView.crisisNoteBody"
-                      components={{ 1: <Link to="/get-help" className="text-primary underline hover:no-underline" /> }}
-                    />
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {/* Safety note for addiction track */}
             {isAddictionTrack(track.name) && (
-              <div className="mb-4 p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg flex items-start gap-3">
-                <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm text-foreground font-medium">{t('trackDetailView.importantNoteTitle')}</p>
-                  <p className="text-sm text-muted-foreground">
-                    <Trans
-                      t={t}
-                      i18nKey="trackDetailView.addictionNoteBody"
-                      components={{ 1: <Link to="/get-help" className="text-primary underline hover:no-underline" /> }}
-                    />
-                  </p>
-                </div>
-              </div>
+              <p className="mt-4 text-[15px] leading-6 text-muted-foreground"><Trans t={t} i18nKey="trackDetailView.addictionNoteBody" components={help} /></p>
             )}
-
-            {/* Adaptive pacing banner */}
-            {trackProgress?.pacing_mode && trackProgress.pacing_mode !== 'normal' && (
-              <div className="mb-4">
-                <AdaptivePacingBanner pacingMode={trackProgress.pacing_mode} />
-              </div>
-            )}
-
-            <TrackProgressBar 
-              progress={progress} 
-              totalModules={modules.length}
-              completedModules={modules.filter(m => isModuleCompleted(m.id)).length}
-              showLabel
-              size="md"
-            />
           </div>
 
-          {/* Track-specific tools section */}
-          <TrackToolsSection trackName={track.name} />
+          {modules.length > 0 && (
+            <Button className="mt-5 h-auto min-h-[52px] w-full whitespace-normal rounded-full px-6 py-3 text-base" onClick={() => (next ? onStartModule(next) : onStartModule(modules[0], 0))}>
+              {finished ? say('Start again') : begun && next ? say('Carry on with lesson {{number}}', { number: modules.indexOf(next) + 1 }) : say('Start')}
+            </Button>
+          )}
 
-          <div className="space-y-3">
+          <ol className="mt-3 px-1">
             {modules.map((module, index) => {
               const completed = isModuleCompleted(module.id);
+              const current = module.id === next?.id;
               return (
-                <Card 
-                  key={module.id}
-                  className={`cursor-pointer transition-all hover:shadow-medium animate-slide-up ${
-                    completed ? 'bg-success/5 border-success/30' : ''
-                  }`}
-                  style={{ animationDelay: `${index * 50}ms` }}
-                  onClick={() => onStartModule(module)}
-                >
-                  <CardContent className="p-4 flex items-center gap-4">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
-                      completed ? 'bg-success text-success-foreground' : 'bg-muted text-muted-foreground'
-                    }`}>
-                      {completed ? (
-                        <CheckCircle2 className="h-5 w-5" />
-                      ) : (
-                        <span className="font-semibold">{index + 1}</span>
+                <li key={module.id} className="border-b border-border">
+                  <button
+                    type="button"
+                    onClick={() => onStartModule(module)}
+                    aria-current={current ? 'step' : undefined}
+                    className="flex min-h-[60px] w-full items-center gap-3.5 rounded-xl py-3 text-start transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span
+                      className={cn(
+                        'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold',
+                        completed ? 'bg-forest text-background' : current ? 'border-2 border-forest text-forest' : 'border border-muted-foreground/40 text-muted-foreground',
                       )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-medium text-foreground truncate">{read(module.title)}</h3>
-                      {module.time_anchor && module.time_anchor !== 'anytime' && (
-                        <p className="text-xs text-muted-foreground capitalize">{t('trackDetailView.timeAnchorSuffix', { anchor: module.time_anchor })}</p>
-                      )}
-                    </div>
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                  </CardContent>
-                </Card>
+                    >
+                      {completed ? <Check className="h-4 w-4" role="img" aria-label={t('moduleView.completed')} /> : index + 1}
+                    </span>
+                    <span className={cn('min-w-0 flex-1 text-[17px] leading-6', completed ? 'text-muted-foreground' : 'text-foreground', current ? 'font-semibold' : 'font-medium')}>
+                      {read(module.title)}
+                    </span>
+                  </button>
+                </li>
               );
             })}
+          </ol>
+
+          <Link
+            to={`/library?area=${courseArea(track.name)}&part=exercises`}
+            className="mt-2 flex min-h-[52px] items-center justify-between gap-3 rounded-xl px-1 text-base font-semibold text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {say('Exercises for this course')}
+            <ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
+          </Link>
+          <p className="mt-2 px-1 text-[13px] leading-5 text-muted-foreground">{say('This is self-help, not therapy or medical care.')}</p>
           </div>
-        </div>
-      </div>
+          </div>
+        </main>
+      </DesktopShell>
+      <MobileBottomNav />
     </div>
   );
 }

@@ -4892,11 +4892,9 @@
   "Pick up where you left off.": "从上次停下的地方继续。",
   "Short courses, one lesson at a time.": "简短的课程，一次一课。",
   "Finished": "已结束",
-  "Module {{number}} of {{total}}": "第 {{number}} 单元，共 {{total}} 单元",
   "Up next": "接下来",
   "Page {{number}}": "第 {{number}} 页",
   "Also started": "其他已开始的",
-  "{{number}} modules": "{{number}} 个单元",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "你还没有开始任何课程。选一个，它就会留在这里，你随时可以继续。",
   "Popular to start with": "适合入门的热门课程",
   "Browse more programmes": "浏览更多课程",
@@ -6276,5 +6274,11 @@
   "One small step for now": "现在的一小步",
   "Or try": "或者试试",
   "Show me something else": "换一个看看",
-  "Short reads for what you're going through.": "为你正在经历的事准备的短文。"
+  "Short reads for what you're going through.": "为你正在经历的事准备的短文。",
+  "Short lessons: {{number}}": "短课：{{number}}",
+  "Lessons done: {{number}} of {{total}}": "已完成课程：{{number}} / {{total}}",
+  "Carry on with lesson {{number}}": "继续第 {{number}} 课",
+  "Exercises for this course": "本课程的练习",
+  "This is self-help, not therapy or medical care.": "这是自助内容，不是心理治疗或医疗服务。",
+  "Lesson {{number}} of {{total}}": "第 {{number}} 课，共 {{total}} 课"
 }

@@ -5005,11 +5005,9 @@
   "Pick up where you left off.": "Ipagpatuloy kung saan ka huminto.",
   "Short courses, one lesson at a time.": "Maiikling kurso, isang aralin sa bawat pagkakataon.",
   "Finished": "Tapos na",
-  "Module {{number}} of {{total}}": "Module {{number}} sa {{total}}",
   "Up next": "Susunod",
   "Page {{number}}": "Pahina {{number}}",
   "Also started": "Nasimulan na rin",
-  "{{number}} modules": "{{number}} module",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Wala ka pang nasisimulan. Pumili ng kurso at mananatili ito rito, para maipagpatuloy mo anumang oras.",
   "Popular to start with": "Mga madalas simulan ng iba",
   "Browse more programmes": "Tumingin pa ng mga programa",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Isang maliit na hakbang sa ngayon",
   "Or try": "O subukan",
   "Show me something else": "Magpakita ng iba",
-  "Short reads for what you're going through.": "Maiikling babasahin para sa pinagdaraanan mo."
+  "Short reads for what you're going through.": "Maiikling babasahin para sa pinagdaraanan mo.",
+  "Short lessons: {{number}}": "Maiikling aralin: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Mga natapos na aralin: {{number}} sa {{total}}",
+  "Carry on with lesson {{number}}": "Magpatuloy sa aralin {{number}}",
+  "Exercises for this course": "Mga ehersisyo para sa kursong ito",
+  "This is self-help, not therapy or medical care.": "Tulong sa sarili ito, hindi therapy o pangangalagang medikal.",
+  "Lesson {{number}} of {{total}}": "Aralin {{number}} ng {{total}}"
 }

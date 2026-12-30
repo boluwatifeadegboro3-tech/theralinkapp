@@ -67,7 +67,7 @@ export function ProgrammeList({ tracks, started, getTrackModules, getTrackProgre
                       <div className="h-full rounded-full bg-forest" style={{ width: `${currentInfo.pct}%` }} />
                     </div>
                     <p className="mt-2 flex justify-between text-sm text-muted-foreground">
-                      <span>{currentInfo.pct === 100 ? say('Finished') : say('Module {{number}} of {{total}}', { number: currentInfo.position, total: currentInfo.total })}</span>
+                      <span>{currentInfo.pct === 100 ? say('Finished') : say('Lesson {{number}} of {{total}}', { number: currentInfo.position, total: currentInfo.total })}</span>
                       <span>{currentInfo.pct}%</span>
                     </p>
                     {currentInfo.last && (
@@ -101,7 +101,7 @@ export function ProgrammeList({ tracks, started, getTrackModules, getTrackProgre
                             <img src={photos.get(track.id)} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
                             <span className="min-w-0 flex-1">
                               <span className="block font-semibold text-foreground">{read(track.name)}</span>
-                              <span className="block text-sm text-muted-foreground">{say('{{number}} modules', { number: moduleCount(track.id) })}</span>
+                              <span className="block text-sm text-muted-foreground">{say('Short lessons: {{number}}', { number: moduleCount(track.id) })}</span>
                             </span>
                             <span className="text-sm font-semibold text-forest">{pct === 100 ? say('Finished') : `${pct}%`}</span>
                           </button>
@@ -126,14 +126,14 @@ export function ProgrammeList({ tracks, started, getTrackModules, getTrackProgre
                         <button
                           type="button"
                           onClick={() => onOpen(track.id)}
-                          aria-label={`${read(track.name)}, ${say('{{number}} modules', { number: moduleCount(track.id) })}`}
+                          aria-label={`${read(track.name)}, ${say('Short lessons: {{number}}', { number: moduleCount(track.id) })}`}
                           className="relative block h-40 w-full overflow-hidden rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <img src={photos.get(track.id)} alt="" className="absolute inset-0 h-full w-full object-cover" />
                           <span className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-forest/85" aria-hidden="true" />
                           <span className="absolute inset-x-3 bottom-2.5 text-primary-foreground">
                             <span className="block font-semibold leading-tight">{read(track.name.replace(/:.*$/, ''))}</span>
-                            <span className="block text-xs opacity-90">{say('{{number}} modules', { number: moduleCount(track.id) })}</span>
+                            <span className="block text-xs opacity-90">{say('Short lessons: {{number}}', { number: moduleCount(track.id) })}</span>
                           </span>
                         </button>
                       </li>

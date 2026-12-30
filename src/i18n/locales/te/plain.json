@@ -3737,11 +3737,9 @@
   "Pick up where you left off.": "మీరు ఆపిన చోటు నుండి కొనసాగించండి.",
   "Short courses, one lesson at a time.": "చిన్న కోర్సులు, ఒక్కో పాఠంగా.",
   "Finished": "పూర్తయినవి",
-  "Module {{number}} of {{total}}": "మాడ్యూల్ {{number}} / {{total}}",
   "Up next": "తర్వాతది",
   "Page {{number}}": "పేజీ {{number}}",
   "Also started": "ఇవి కూడా మొదలుపెట్టారు",
-  "{{number}} modules": "{{number}} మాడ్యూల్‌లు",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "మీరు ఇంకా ఏదీ మొదలుపెట్టలేదు. ఒక కోర్సును ఎంచుకుంటే అది ఇక్కడే ఉంటుంది, కాబట్టి ఎప్పుడైనా కొనసాగించవచ్చు.",
   "Popular to start with": "మొదలుపెట్టడానికి ఎక్కువమంది ఎంచుకునేవి",
   "Browse more programmes": "మరిన్ని కార్యక్రమాలను చూడండి",
@@ -6276,5 +6274,11 @@
   "One small step for now": "ప్రస్తుతానికి ఒక చిన్న అడుగు",
   "Or try": "లేదా ప్రయత్నించండి",
   "Show me something else": "మరేదైనా చూపించండి",
-  "Short reads for what you're going through.": "మీరు ఎదుర్కొంటున్న వాటి కోసం చిన్న వ్యాసాలు."
+  "Short reads for what you're going through.": "మీరు ఎదుర్కొంటున్న వాటి కోసం చిన్న వ్యాసాలు.",
+  "Short lessons: {{number}}": "చిన్న పాఠాలు: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "పూర్తయిన పాఠాలు: {{total}}లో {{number}}",
+  "Carry on with lesson {{number}}": "పాఠం {{number}} నుండి కొనసాగించండి",
+  "Exercises for this course": "ఈ కోర్సు కోసం అభ్యాసాలు",
+  "This is self-help, not therapy or medical care.": "ఇది స్వయం సహాయం, థెరపీ లేదా వైద్య సంరక్షణ కాదు.",
+  "Lesson {{number}} of {{total}}": "పాఠం {{number}} / {{total}}"
 }

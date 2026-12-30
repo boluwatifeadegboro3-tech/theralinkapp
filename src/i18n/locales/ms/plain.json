@@ -4358,11 +4358,9 @@
   "Pick up where you left off.": "Sambung dari tempat anda berhenti.",
   "Short courses, one lesson at a time.": "Kursus ringkas, satu pelajaran pada satu masa.",
   "Finished": "Tamat",
-  "Module {{number}} of {{total}}": "Modul {{number}} daripada {{total}}",
   "Up next": "Seterusnya",
   "Page {{number}}": "Halaman {{number}}",
   "Also started": "Juga sudah dimulakan",
-  "{{number}} modules": "{{number}} modul",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Anda belum memulakan mana-mana kursus. Pilih satu kursus dan ia kekal di sini, jadi anda boleh menyambungnya bila-bila masa.",
   "Popular to start with": "Popular untuk bermula",
   "Browse more programmes": "Lihat lebih banyak program",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Satu langkah kecil buat masa ini",
   "Or try": "Atau cuba",
   "Show me something else": "Tunjukkan yang lain",
-  "Short reads for what you're going through.": "Bacaan ringkas untuk apa yang sedang anda lalui."
+  "Short reads for what you're going through.": "Bacaan ringkas untuk apa yang sedang anda lalui.",
+  "Short lessons: {{number}}": "Pelajaran ringkas: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Pelajaran selesai: {{number}} daripada {{total}}",
+  "Carry on with lesson {{number}}": "Teruskan dengan pelajaran {{number}}",
+  "Exercises for this course": "Latihan untuk kursus ini",
+  "This is self-help, not therapy or medical care.": "Ini bantuan kendiri, bukan terapi atau rawatan perubatan.",
+  "Lesson {{number}} of {{total}}": "Pelajaran {{number}} daripada {{total}}"
 }

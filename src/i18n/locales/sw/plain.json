@@ -2223,11 +2223,9 @@
   "Pick up where you left off.": "Endelea ulipoishia.",
   "Short courses, one lesson at a time.": "Kozi fupi, somo moja kwa wakati.",
   "Finished": "Imemalizika",
-  "Module {{number}} of {{total}}": "Moduli ya {{number}} kati ya {{total}}",
   "Up next": "Inayofuata",
   "Page {{number}}": "Ukurasa wa {{number}}",
   "Also started": "Pia umeanza",
-  "{{number}} modules": "Moduli: {{number}}",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Bado hujaanza yoyote. Chagua kozi na itabaki hapa, ili uweze kuendelea wakati wowote.",
   "Popular to start with": "Maarufu kwa kuanzia",
   "Browse more programmes": "Tazama programu zaidi",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Hatua moja ndogo kwa sasa",
   "Or try": "Au jaribu",
   "Show me something else": "Nionyeshe kitu kingine",
-  "Short reads for what you're going through.": "Masomo mafupi kuhusu unayopitia."
+  "Short reads for what you're going through.": "Masomo mafupi kuhusu unayopitia.",
+  "Short lessons: {{number}}": "Masomo mafupi: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Masomo yaliyokamilika: {{number}} kati ya {{total}}",
+  "Carry on with lesson {{number}}": "Endelea na somo la {{number}}",
+  "Exercises for this course": "Mazoezi ya kozi hii",
+  "This is self-help, not therapy or medical care.": "Huu ni msaada wa kujisaidia, si tiba ya kisaikolojia wala huduma ya matibabu.",
+  "Lesson {{number}} of {{total}}": "Somo la {{number}} kati ya {{total}}"
 }

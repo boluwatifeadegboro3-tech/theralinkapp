@@ -1,139 +1,83 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@/test/test-utils";
-import { TrackDetailView } from "../TrackDetailView";
+import { describe, it, expect, vi } from 'vitest';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import { render, screen, fireEvent } from '@/test/test-utils';
+import { TrackDetailView } from '../TrackDetailView';
 
-// Mock Link component
-vi.mock("react-router-dom", async () => {
-  const actual = await vi.importActual("react-router-dom");
-  return {
-    ...actual,
-    Link: ({ children, to }: { children: React.ReactNode; to: string }) => (
-      <a href={to}>{children}</a>
-    ),
-  };
-});
+expect.extend(toHaveNoViolations);
 
-const mockTrack = {
-  id: "track-1",
-  name: "Managing Anxiety",
-  description: "Learn to manage anxiety effectively",
-  icon: "brain",
-  track_outcome_statement: "You will feel more in control of your anxiety",
+const track = { id: 'c1', name: 'Anxiety Basics', description: 'About worry.', icon: 'brain', track_outcome_statement: 'You will know what sets your worry off.' };
+const modules = ['What worry does', 'In your body', 'One small thing'].map((title, i) => ({
+  id: `m${i + 1}`, track_id: 'c1', title, order_index: i, status: 'published', content_text: '', exercise_text: '',
+}));
+
+const show = (over: Partial<React.ComponentProps<typeof TrackDetailView>> = {}, done: string[] = []) => {
+  const onStartModule = vi.fn();
+  const view = render(
+    <TrackDetailView track={track} photo="/a.webp" modules={modules} trackProgress={null} lastModuleId={null}
+      isModuleCompleted={(id) => done.includes(id)} onStartModule={onStartModule} {...over} />,
+  );
+  return { ...view, onStartModule };
 };
 
-const mockModules = [
-  { id: "mod-1", track_id: "track-1", title: "Understanding Anxiety", order_index: 0, status: "published", content_text: "", exercise_text: "" },
-  { id: "mod-2", track_id: "track-1", title: "Breathing Techniques", order_index: 1, status: "published", content_text: "", exercise_text: "" },
-  { id: "mod-3", track_id: "track-1", title: "Cognitive Strategies", order_index: 2, status: "published", content_text: "", exercise_text: "" },
-];
-
-describe("TrackDetailView", () => {
-  const defaultProps = {
-    track: mockTrack,
-    modules: mockModules,
-    trackProgress: null,
-    progress: 0,
-    isModuleCompleted: vi.fn(() => false),
-    onBack: vi.fn(),
-    onStartModule: vi.fn(),
-  };
-
-  it("renders track name and description", () => {
-    render(<TrackDetailView {...defaultProps} />);
-
-    expect(screen.getByText("Managing Anxiety")).toBeInTheDocument();
-    expect(screen.getByText("Learn to manage anxiety effectively")).toBeInTheDocument();
+describe('A course page', () => {
+  it('says what the course gives and starts at the first lesson', () => {
+    const { onStartModule } = show();
+    expect(screen.getByRole('heading', { level: 1, name: 'Anxiety Basics' })).toBeInTheDocument();
+    expect(screen.getByText('Short lessons: 3')).toBeInTheDocument();
+    expect(screen.getByText('You will know what sets your worry off.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    expect(onStartModule).toHaveBeenCalledWith(modules[0]);
   });
 
-  it("displays module count", () => {
-    render(<TrackDetailView {...defaultProps} />);
-
-    expect(screen.getByText("3 modules")).toBeInTheDocument();
+  it('carries on at the first lesson that is not done, and drops the introduction', () => {
+    const { onStartModule } = show({}, ['m1']);
+    expect(screen.getByText('Lessons done: 1 of 3')).toBeInTheDocument();
+    expect(screen.queryByText('You will know what sets your worry off.')).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Completed' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Carry on with lesson 2' }));
+    expect(onStartModule).toHaveBeenCalledWith(modules[1]);
   });
 
-  it("renders all modules", () => {
-    render(<TrackDetailView {...defaultProps} />);
-
-    expect(screen.getByText("Understanding Anxiety")).toBeInTheDocument();
-    expect(screen.getByText("Breathing Techniques")).toBeInTheDocument();
-    expect(screen.getByText("Cognitive Strategies")).toBeInTheDocument();
+  it('carries on with the lesson left open, but not once it is finished', () => {
+    show({ lastModuleId: 'm3' });
+    expect(screen.getByRole('button', { name: 'Carry on with lesson 3' })).toBeInTheDocument();
   });
 
-  it("shows track intro for new tracks (0% progress)", () => {
-    render(<TrackDetailView {...defaultProps} progress={0} />);
-
-    // TrackIntro should be rendered for 0% progress
-    expect(document.body.textContent).toContain("Managing Anxiety");
+  it('moves past the last opened lesson when it is done', () => {
+    show({ lastModuleId: 'm1' }, ['m1']);
+    expect(screen.getByRole('button', { name: 'Carry on with lesson 2' })).toBeInTheDocument();
   });
 
-  it("calls onBack when back button is clicked", () => {
-    const onBack = vi.fn();
-    render(<TrackDetailView {...defaultProps} onBack={onBack} />);
-
-    fireEvent.click(screen.getByText("Back to Tracks"));
-    expect(onBack).toHaveBeenCalled();
+  it('starts again from the first page when every lesson is done', () => {
+    const { onStartModule } = show({ lastModuleId: 'm3' }, ['m1', 'm2', 'm3']);
+    fireEvent.click(screen.getByRole('button', { name: 'Start again' }));
+    expect(onStartModule).toHaveBeenCalledWith(modules[0], 0);
   });
 
-  it("calls onStartModule when module is clicked", () => {
-    const onStartModule = vi.fn();
-    render(<TrackDetailView {...defaultProps} onStartModule={onStartModule} />);
-
-    fireEvent.click(screen.getByText("Understanding Anxiety"));
-    expect(onStartModule).toHaveBeenCalledWith(mockModules[0]);
+  it('opens any lesson from the list', () => {
+    const { onStartModule } = show();
+    fireEvent.click(screen.getByRole('button', { name: /One small thing/ }));
+    expect(onStartModule).toHaveBeenCalledWith(modules[2]);
   });
 
-  it("shows completed status for completed modules", () => {
-    const isModuleCompleted = vi.fn((id) => id === "mod-1");
-    render(<TrackDetailView {...defaultProps} isModuleCompleted={isModuleCompleted} />);
-
-    // First module should show completed state (has success background)
-    const moduleCards = document.querySelectorAll('[class*="bg-success"]');
-    expect(moduleCards.length).toBeGreaterThan(0);
+  it('sends people to the exercises of the course’s own topic', () => {
+    show();
+    expect(screen.getByRole('link', { name: 'Exercises for this course' })).toHaveAttribute('href', '/library?area=anxiety-fear&part=exercises');
   });
 
-  it("shows safety note for depression track", () => {
-    const depressionTrack = {
-      ...mockTrack,
-      name: "Managing Depression",
-    };
-
-    render(<TrackDetailView {...defaultProps} track={depressionTrack} />);
-
-    expect(screen.getByText("Important Safety Note")).toBeInTheDocument();
+  it.each(['Low Mood & Depression', 'Recovering from self-harm', 'After suicide loss'])('shows the way to a person on %s', (name) => {
+    show({ track: { ...track, name } });
+    expect(screen.getByRole('link', { name: 'Get Help Now' })).toHaveAttribute('href', '/get-help');
   });
 
-  it("shows safety note for addiction track", () => {
-    const addictionTrack = {
-      ...mockTrack,
-      name: "Overcoming Addiction",
-    };
-
-    render(<TrackDetailView {...defaultProps} track={addictionTrack} />);
-
-    expect(screen.getByText("Important Note")).toBeInTheDocument();
+  it('says that stopping some substances needs a doctor', () => {
+    show({ track: { ...track, name: 'Addiction recovery' } });
+    expect(screen.getByText(/medical supervision for safe withdrawal/)).toBeInTheDocument();
   });
 
-  it("shows outcome statement at midpoint", () => {
-    render(<TrackDetailView {...defaultProps} progress={50} />);
-
-    // Outcome statement should be visible at midpoint
-    expect(document.body.textContent).toBeTruthy();
-  });
-
-  it("shows adaptive pacing banner when pacing mode is set", () => {
-    const trackProgress = {
-      id: "progress-1",
-      track_id: "track-1",
-      is_active: true,
-      pacing_mode: "slow" as const,
-      low_capacity_count: 0,
-      skip_count: 0,
-      negative_feedback_count: 0,
-    };
-
-    render(<TrackDetailView {...defaultProps} trackProgress={trackProgress} />);
-
-    // AdaptivePacingBanner should be rendered
-    expect(document.body.textContent).toBeTruthy();
+  it('says it is self-help and has no accessibility violations', async () => {
+    const { container } = show({}, ['m1']);
+    expect(screen.getByText('This is self-help, not therapy or medical care.')).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

@@ -4892,11 +4892,9 @@
   "Pick up where you left off.": "از همان‌جا که ماندید ادامه دهید.",
   "Short courses, one lesson at a time.": "دوره‌های کوتاه، هر بار یک درس.",
   "Finished": "تمام‌شده",
-  "Module {{number}} of {{total}}": "بخش {{number}} از {{total}}",
   "Up next": "بعدی",
   "Page {{number}}": "صفحهٔ {{number}}",
   "Also started": "همچنین شروع‌شده",
-  "{{number}} modules": "{{number}} بخش",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "هنوز دوره‌ای شروع نکرده‌اید. دوره‌ای انتخاب کنید تا اینجا بماند و هر وقت خواستید ادامه دهید.",
   "Popular to start with": "محبوب برای شروع",
   "Browse more programmes": "مرور برنامه‌های بیشتر",
@@ -6276,5 +6274,11 @@
   "One small step for now": "یک قدم کوچک برای الان",
   "Or try": "یا امتحان کنید",
   "Show me something else": "چیز دیگری نشانم بده",
-  "Short reads for what you're going through.": "متن‌های کوتاه برای آنچه تجربه می‌کنید."
+  "Short reads for what you're going through.": "متن‌های کوتاه برای آنچه تجربه می‌کنید.",
+  "Short lessons: {{number}}": "درس‌های کوتاه: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "درس‌های تمام‌شده: {{number}} از {{total}}",
+  "Carry on with lesson {{number}}": "ادامه با درس {{number}}",
+  "Exercises for this course": "تمرین‌های این دوره",
+  "This is self-help, not therapy or medical care.": "این خودیاری است، نه درمان روانی یا مراقبت پزشکی.",
+  "Lesson {{number}} of {{total}}": "درس {{number}} از {{total}}"
 }

@@ -6,12 +6,10 @@ export { TrackCompletionScreen } from './TrackCompletionScreen';
 export { AdaptivePacingBanner } from './AdaptivePacingBanner';
 export { TimeAnchorBadge } from './TimeAnchorBadge';
 export { ModuleContent } from './ModuleContent';
-export { TrackIntro } from './TrackIntro';
 export { LessonCard } from './LessonCard';
 export { TrackProgressBar } from './TrackProgressBar';
 export { MilestoneModal } from './MilestoneModal';
 export { BookmarkButton } from './BookmarkButton';
-export { TrackToolsSection } from './TrackToolsSection';
 
 // Refactored components
 export { TracksHeader } from './TracksHeader';

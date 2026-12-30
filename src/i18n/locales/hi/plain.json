@@ -2184,11 +2184,9 @@
   "Pick up where you left off.": "जहाँ छोड़ा था, वहीं से शुरू करें।",
   "Short courses, one lesson at a time.": "छोटे कोर्स, एक बार में एक पाठ।",
   "Finished": "समाप्त",
-  "Module {{number}} of {{total}}": "मॉड्यूल {{number}} / {{total}}",
   "Up next": "आगे",
   "Page {{number}}": "पेज {{number}}",
   "Also started": "ये भी शुरू किए हैं",
-  "{{number}} modules": "{{number}} मॉड्यूल",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "आपने अभी कोई शुरू नहीं किया है। एक कोर्स चुनें और वह यहीं रहेगा, ताकि आप कभी भी उसे जारी रख सकें।",
   "Popular to start with": "शुरुआत के लिए लोकप्रिय",
   "Browse more programmes": "और प्रोग्राम देखें",
@@ -6276,5 +6274,11 @@
   "One small step for now": "अभी के लिए एक छोटा कदम",
   "Or try": "या यह आज़माएँ",
   "Show me something else": "कुछ और दिखाएँ",
-  "Short reads for what you're going through.": "आप जिस दौर से गुज़र रहे हैं, उसके लिए छोटे लेख।"
+  "Short reads for what you're going through.": "आप जिस दौर से गुज़र रहे हैं, उसके लिए छोटे लेख।",
+  "Short lessons: {{number}}": "छोटे पाठ: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "पूरे हुए पाठ: {{total}} में से {{number}}",
+  "Carry on with lesson {{number}}": "पाठ {{number}} से आगे बढ़ें",
+  "Exercises for this course": "इस कोर्स के अभ्यास",
+  "This is self-help, not therapy or medical care.": "यह स्व-सहायता है, थेरेपी या चिकित्सा देखभाल नहीं।",
+  "Lesson {{number}} of {{total}}": "पाठ {{number}} / {{total}}"
 }

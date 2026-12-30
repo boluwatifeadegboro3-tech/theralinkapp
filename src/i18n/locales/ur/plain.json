@@ -3880,11 +3880,9 @@
   "Pick up where you left off.": "جہاں چھوڑا تھا وہیں سے شروع کریں۔",
   "Short courses, one lesson at a time.": "مختصر کورسز، ایک وقت میں ایک سبق۔",
   "Finished": "ختم",
-  "Module {{number}} of {{total}}": "ماڈیول {{number}} از {{total}}",
   "Up next": "اگلا",
   "Page {{number}}": "صفحہ {{number}}",
   "Also started": "یہ بھی شروع کیے",
-  "{{number}} modules": "{{number}} ماڈیول",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "آپ نے ابھی کوئی شروع نہیں کیا۔ ایک کورس چنیں، وہ یہیں رہے گا تاکہ آپ جب چاہیں جاری رکھ سکیں۔",
   "Popular to start with": "شروع کرنے کے لیے مقبول",
   "Browse more programmes": "مزید پروگرام دیکھیں",
@@ -6276,5 +6274,11 @@
   "One small step for now": "ابھی کے لیے ایک چھوٹا قدم",
   "Or try": "یا آزمائیں",
   "Show me something else": "کچھ اور دکھائیں",
-  "Short reads for what you're going through.": "آپ جس چیز سے گزر رہے ہیں، اس کے لیے مختصر تحریریں۔"
+  "Short reads for what you're going through.": "آپ جس چیز سے گزر رہے ہیں، اس کے لیے مختصر تحریریں۔",
+  "Short lessons: {{number}}": "مختصر اسباق: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "مکمل اسباق: {{total}} میں سے {{number}}",
+  "Carry on with lesson {{number}}": "سبق {{number}} سے جاری رکھیں",
+  "Exercises for this course": "اس کورس کی مشقیں",
+  "This is self-help, not therapy or medical care.": "یہ خود مدد ہے، تھراپی یا طبی نگہداشت نہیں۔",
+  "Lesson {{number}} of {{total}}": "سبق {{number}} از {{total}}"
 }

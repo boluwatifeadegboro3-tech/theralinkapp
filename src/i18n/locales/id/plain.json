@@ -2293,11 +2293,9 @@
   "Pick up where you left off.": "Lanjutkan dari bagian terakhir.",
   "Short courses, one lesson at a time.": "Kursus singkat, satu pelajaran setiap kali.",
   "Finished": "Selesai",
-  "Module {{number}} of {{total}}": "Modul {{number}} dari {{total}}",
   "Up next": "Berikutnya",
   "Page {{number}}": "Halaman {{number}}",
   "Also started": "Juga sudah dimulai",
-  "{{number}} modules": "{{number}} modul",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "Anda belum memulai kursus apa pun. Pilih satu kursus dan kursus itu tetap ada di sini, jadi Anda bisa melanjutkannya kapan saja.",
   "Popular to start with": "Populer untuk memulai",
   "Browse more programmes": "Jelajahi program lainnya",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Satu langkah kecil untuk saat ini",
   "Or try": "Atau coba",
   "Show me something else": "Tunjukkan yang lain",
-  "Short reads for what you're going through.": "Bacaan singkat untuk apa yang sedang kamu alami."
+  "Short reads for what you're going through.": "Bacaan singkat untuk apa yang sedang kamu alami.",
+  "Short lessons: {{number}}": "Pelajaran singkat: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Pelajaran selesai: {{number}} dari {{total}}",
+  "Carry on with lesson {{number}}": "Lanjutkan ke pelajaran {{number}}",
+  "Exercises for this course": "Latihan untuk kursus ini",
+  "This is self-help, not therapy or medical care.": "Ini adalah bantuan mandiri, bukan terapi atau perawatan medis.",
+  "Lesson {{number}} of {{total}}": "Pelajaran {{number}} dari {{total}}"
 }

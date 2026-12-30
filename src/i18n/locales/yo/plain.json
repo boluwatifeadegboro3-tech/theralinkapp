@@ -2508,11 +2508,9 @@
   "Pick up where you left off.": "Bá a lọ láti ibi tí o dúró sí.",
   "Short courses, one lesson at a time.": "Àwọn ẹ̀kọ́ kúkúrú, ọ̀kan lẹ́ẹ̀kan.",
   "Finished": "Ti parí",
-  "Module {{number}} of {{total}}": "Module {{number}} nínú {{total}}",
   "Up next": "Èyí tó kàn",
   "Page {{number}}": "Ojú-ìwé {{number}}",
   "Also started": "O tún ti bẹ̀rẹ̀",
-  "{{number}} modules": "Module {{number}}",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "O kò tíì bẹ̀rẹ̀ ọ̀kankan. Yan ẹ̀kọ́ kan, yóò sì wà níbí kí o lè bá a lọ nígbàkigbà.",
   "Popular to start with": "Èyí tí ọ̀pọ̀ ń kọ́kọ́ bẹ̀rẹ̀",
   "Browse more programmes": "Wo àwọn ètò síi",
@@ -6276,5 +6274,11 @@
   "One small step for now": "Ìgbésẹ̀ kékeré kan fún báyìí",
   "Or try": "Tàbí gbìyànjú",
   "Show me something else": "Fi nǹkan mìíràn hàn mí",
-  "Short reads for what you're going through.": "Àwọn àkọsílẹ̀ kúkúrú fún ohun tí ò ń là kọjá."
+  "Short reads for what you're going through.": "Àwọn àkọsílẹ̀ kúkúrú fún ohun tí ò ń là kọjá.",
+  "Short lessons: {{number}}": "Àwọn ẹ̀kọ́ kúkúrú: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "Àwọn ẹ̀kọ́ tí o ti parí: {{number}} nínú {{total}}",
+  "Carry on with lesson {{number}}": "Tẹ̀síwájú pẹ̀lú ẹ̀kọ́ {{number}}",
+  "Exercises for this course": "Àwọn ìdánrawò fún ẹ̀kọ́ yìí",
+  "This is self-help, not therapy or medical care.": "Ìrànlọ́wọ́ ara ẹni ni èyí, kì í ṣe ìtọ́jú ọpọlọ tàbí ìtọ́jú ìṣègùn.",
+  "Lesson {{number}} of {{total}}": "Ẹ̀kọ́ {{number}} nínú {{total}}"
 }

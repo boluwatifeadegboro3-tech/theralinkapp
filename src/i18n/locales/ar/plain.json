@@ -3633,11 +3633,9 @@
   "Pick up where you left off.": "تابع من حيث توقفت.",
   "Short courses, one lesson at a time.": "دورات قصيرة، درس واحد في كل مرة.",
   "Finished": "مكتملة",
-  "Module {{number}} of {{total}}": "الوحدة {{number}} من {{total}}",
   "Up next": "التالي",
   "Page {{number}}": "الصفحة {{number}}",
   "Also started": "بدأتها أيضًا",
-  "{{number}} modules": "الوحدات: {{number}}",
   "You haven't started one yet. Pick a course and it stays here, so you can carry on any time.": "لم تبدأ أي دورة بعد. اختر دورة وستبقى هنا، لتتمكن من المتابعة في أي وقت.",
   "Popular to start with": "خيارات شائعة للبداية",
   "Browse more programmes": "تصفّح المزيد من البرامج",
@@ -6276,5 +6274,11 @@
   "One small step for now": "خطوة صغيرة واحدة الآن",
   "Or try": "أو جرّب",
   "Show me something else": "أرني شيئًا آخر",
-  "Short reads for what you're going through.": "قراءات قصيرة لما تمر به."
+  "Short reads for what you're going through.": "قراءات قصيرة لما تمر به.",
+  "Short lessons: {{number}}": "دروس قصيرة: {{number}}",
+  "Lessons done: {{number}} of {{total}}": "الدروس المكتملة: {{number}} من {{total}}",
+  "Carry on with lesson {{number}}": "تابع من الدرس {{number}}",
+  "Exercises for this course": "تمارين لهذه الدورة",
+  "This is self-help, not therapy or medical care.": "هذه مساعدة ذاتية، وليست علاجًا نفسيًا أو رعاية طبية.",
+  "Lesson {{number}} of {{total}}": "الدرس {{number}} من {{total}}"
 }
