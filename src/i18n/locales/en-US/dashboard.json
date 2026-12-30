@@ -3623,34 +3623,21 @@
   },
   "weeklyCheckUp": {
     "metaTitle": "Weekly check-up",
-    "metaDescription": "Five quick ratings for your weekly Wellbeing Score.",
+    "metaDescription": "How your week compares with last time, and one thing that might help.",
     "back": "Back",
     "kicker": "Weekly check-up",
     "titleA": "How was",
     "titleB": "your week?",
-    "subtitle": "5 quick ratings · about 30 seconds",
+    "subtitle": "5 quick questions · about 30 seconds",
     "youGet": "You get",
-    "youGetBody": "Your Wellbeing Score for the week, and how it compares with last time.",
-    "youllRate": "You'll rate",
+    "youGetBody": "How your week compares with last time, and one thing that might help.",
+    "youllRate": "You'll be asked about",
     "areas": "Feeling · Stress · Sleep · Everyday life · Coping",
     "start": "Start",
     "remindTomorrow": "Remind me tomorrow",
     "stepKicker": "Weekly check-up · {{n}} of {{total}}",
-    "seeScore": "See my score",
     "saveFailed": "Your check-up could not be saved. Please try again.",
     "thisWeek": "This week",
-    "yourScore": "Your Wellbeing Score",
-    "outOf100": "out of 100",
-    "same": "The same as last time",
-    "up": "Up {{n}} since last time",
-    "down": "Down {{n}} since last time",
-    "savedTitle": "Saved",
-    "noScore": "Rate all five next time to get a score. Skipped answers are never counted as zero.",
-    "worthKnowing": "Worth knowing",
-    "seeProgress": "See your progress",
-    "backHome": "Back to Home",
-    "cardTitle": "Weekly check-up",
-    "cardBody": "5 quick ratings for your Wellbeing Score",
     "q": {
       "emotional": "Overall, how have you been feeling this week?",
       "stress": "How stressed or overwhelmed have you felt?",
@@ -3659,11 +3646,11 @@
       "coping": "How well do you feel you have coped?"
     },
     "hardest": {
-      "emotional": "How you've been feeling was your lowest rating this week.",
-      "stress": "Stress was your hardest area this week.",
-      "sleep": "Sleep was your lowest rating this week.",
-      "functioning": "Everyday life felt hardest to manage this week.",
-      "coping": "Coping was your lowest rating this week."
+      "emotional": "How you've been feeling was hardest this week.",
+      "stress": "Stress was hardest this week.",
+      "sleep": "Sleep was hardest this week.",
+      "functioning": "Everyday life was hardest this week.",
+      "coping": "Coping was hardest this week."
     },
     "support": {
       "emotional": "Talk with Thera",
@@ -3671,6 +3658,14 @@
       "sleep": "Sleep sounds",
       "functioning": "Find one starting point",
       "coping": "Daily practice"
+    },
+    "seeWeek": "See my week",
+    "area": {
+      "emotional": "Feeling",
+      "stress": "Stress",
+      "sleep": "Sleep",
+      "functioning": "Everyday life",
+      "coping": "Coping"
     }
   },
   "momentsAll": {
