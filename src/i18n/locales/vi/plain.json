@@ -1971,9 +1971,6 @@
   "A really good day. Glad you logged it.": "Một ngày thật sự tốt. Thật vui vì bạn đã ghi lại.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Chuyên gia trị liệu của bạn có thể thấy lần điểm danh này, nên nó sẽ có sẵn cho buổi tiếp theo.",
   "Certificate of completion": "Chứng nhận hoàn thành",
-  "This is to celebrate that": "Để chúc mừng",
-  "completed every day of the programme": "đã hoàn thành mọi ngày của chương trình",
-  "Completed on {{date}}": "Hoàn thành ngày {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Một chương trình chăm sóc sức khỏe tinh thần tự hướng dẫn. Chứng nhận này không phải là bằng cấp lâm sàng.",
   "Suicide Prevention Hotline 109": "Đường dây nóng phòng chống tự tử 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: Đường dây hỗ trợ khủng hoảng tự tử",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Hôm nay vậy là đủ rồi",
   "You finished": "Bạn đã hoàn thành",
   "When you're ready": "Khi bạn sẵn sàng",
-  "Your certificate could not be made. Please try again.": "Không thể tạo chứng nhận của bạn. Vui lòng thử lại."
+  "Your certificate could not be made. Please try again.": "Không thể tạo chứng nhận của bạn. Vui lòng thử lại.",
+  "finished the course": "đã hoàn thành khóa học"
 }

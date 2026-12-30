@@ -3688,9 +3688,6 @@
   "A really good day. Glad you logged it.": "Gerçekten iyi bir gün. Kaydetmene sevindik.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Terapistin bu check-in'i görebilir, yani sonraki seansında elinizin altında olacak.",
   "Certificate of completion": "Tamamlama sertifikası",
-  "This is to celebrate that": "Tebrikler",
-  "completed every day of the programme": "programın her gününü tamamladı",
-  "Completed on {{date}}": "Tamamlanma tarihi: {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Kendi kendine ilerlenen bir iyi oluş programı. Bu sertifika klinik bir yeterlilik belgesi değildir.",
   "Suicide Prevention Hotline 109": "İntiharı Önleme Hattı 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: İntihar Krizi Yardım Hattı",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Bugünlük bu kadar yeter",
   "You finished": "Tamamladınız",
   "When you're ready": "Hazır olduğunuzda",
-  "Your certificate could not be made. Please try again.": "Sertifikanız oluşturulamadı. Lütfen tekrar deneyin."
+  "Your certificate could not be made. Please try again.": "Sertifikanız oluşturulamadı. Lütfen tekrar deneyin.",
+  "finished the course": "Tamamlanan kurs"
 }

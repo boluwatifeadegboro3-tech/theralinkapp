@@ -4163,9 +4163,6 @@
   "A really good day. Glad you logged it.": "정말 좋은 하루였네요. 기록해 줘서 기뻐요.",
   "Your therapist can see this check-in, so it will be there for your next session.": "치료사가 이 체크인을 볼 수 있어서 다음 세션 때 함께 살펴볼 수 있어요.",
   "Certificate of completion": "수료증",
-  "This is to celebrate that": "다음 분의 수료를 축하합니다",
-  "completed every day of the programme": "프로그램의 모든 날을 완료했습니다",
-  "Completed on {{date}}": "{{date}} 완료",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "스스로 진행하는 웰빙 프로그램입니다. 이 수료증은 임상 자격이 아닙니다.",
   "Suicide Prevention Hotline 109": "자살예방 상담전화 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: 자살 위기 상담 전화",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "오늘은 이걸로 충분해요",
   "You finished": "마치셨어요",
   "When you're ready": "준비가 되면",
-  "Your certificate could not be made. Please try again.": "수료증을 만들지 못했습니다. 다시 시도해 주세요."
+  "Your certificate could not be made. Please try again.": "수료증을 만들지 못했습니다. 다시 시도해 주세요.",
+  "finished the course": "수료한 과정"
 }

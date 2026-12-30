@@ -2987,9 +2987,6 @@
   "A really good day. Glad you logged it.": "Μια πραγματικά καλή μέρα. Χαιρόμαστε που την καταγράψατε.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Ο θεραπευτής σας μπορεί να δει αυτό το check-in, οπότε θα υπάρχει για την επόμενη συνεδρία σας.",
   "Certificate of completion": "Βεβαίωση ολοκλήρωσης",
-  "This is to celebrate that": "Με χαρά βεβαιώνουμε ότι ο/η",
-  "completed every day of the programme": "ολοκλήρωσε κάθε ημέρα του προγράμματος",
-  "Completed on {{date}}": "Ολοκληρώθηκε στις {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Ένα πρόγραμμα ευεξίας που ακολουθείτε μόνοι σας. Αυτή η βεβαίωση δεν αποτελεί κλινικό προσόν.",
   "Suicide Prevention Hotline 109": "Γραμμή πρόληψης αυτοκτονίας 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: Γραμμή βοήθειας για κρίση αυτοκτονίας",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Αρκετά για σήμερα",
   "You finished": "Ολοκληρώσατε",
   "When you're ready": "Όταν είστε έτοιμοι",
-  "Your certificate could not be made. Please try again.": "Δεν ήταν δυνατή η δημιουργία του πιστοποιητικού σας. Δοκιμάστε ξανά."
+  "Your certificate could not be made. Please try again.": "Δεν ήταν δυνατή η δημιουργία του πιστοποιητικού σας. Δοκιμάστε ξανά.",
+  "finished the course": "ολοκλήρωσε το μάθημα"
 }

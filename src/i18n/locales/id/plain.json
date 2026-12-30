@@ -2451,9 +2451,6 @@
   "A really good day. Glad you logged it.": "Hari yang sangat baik. Senang Anda mencatatnya.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Terapis Anda bisa melihat check-in ini, jadi catatan ini akan tersedia untuk sesi Anda berikutnya.",
   "Certificate of completion": "Sertifikat penyelesaian",
-  "This is to celebrate that": "Sertifikat ini merayakan bahwa",
-  "completed every day of the programme": "telah menyelesaikan setiap hari dalam program",
-  "Completed on {{date}}": "Diselesaikan pada {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Program kesejahteraan mandiri. Sertifikat ini bukan kualifikasi klinis.",
   "Suicide Prevention Hotline 109": "Saluran Pencegahan Bunuh Diri 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: Saluran Bantuan Krisis Bunuh Diri",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Cukup untuk hari ini",
   "You finished": "Anda telah menyelesaikan",
   "When you're ready": "Saat Anda siap",
-  "Your certificate could not be made. Please try again.": "Sertifikat Anda tidak dapat dibuat. Silakan coba lagi."
+  "Your certificate could not be made. Please try again.": "Sertifikat Anda tidak dapat dibuat. Silakan coba lagi.",
+  "finished the course": "telah menyelesaikan kursus"
 }

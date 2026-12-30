@@ -2342,9 +2342,6 @@
   "A really good day. Glad you logged it.": "बहुत अच्छा दिन। खुशी है कि आपने इसे दर्ज किया।",
   "Your therapist can see this check-in, so it will be there for your next session.": "आपके थेरेपिस्ट यह चेक-इन देख सकते हैं, इसलिए यह आपके अगले सत्र के लिए मौजूद रहेगा।",
   "Certificate of completion": "पूर्णता प्रमाणपत्र",
-  "This is to celebrate that": "यह प्रमाणपत्र इस खुशी में है कि",
-  "completed every day of the programme": "ने प्रोग्राम का हर दिन पूरा किया",
-  "Completed on {{date}}": "{{date}} को पूरा हुआ",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "अपने-आप किया जाने वाला मानसिक सेहत का प्रोग्राम। यह प्रमाणपत्र कोई क्लिनिकल योग्यता नहीं है।",
   "Suicide Prevention Hotline 109": "आत्महत्या रोकथाम हॉटलाइन 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: आत्महत्या संकट हेल्पलाइन",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "आज के लिए इतना काफ़ी है",
   "You finished": "आपने पूरा किया",
   "When you're ready": "जब आप तैयार हों",
-  "Your certificate could not be made. Please try again.": "आपका प्रमाणपत्र नहीं बन सका। कृपया फिर कोशिश करें।"
+  "Your certificate could not be made. Please try again.": "आपका प्रमाणपत्र नहीं बन सका। कृपया फिर कोशिश करें।",
+  "finished the course": "पूरा किया गया कोर्स"
 }

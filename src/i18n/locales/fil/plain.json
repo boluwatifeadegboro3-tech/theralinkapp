@@ -5162,9 +5162,6 @@
   "A really good day. Glad you logged it.": "Isang napakagandang araw. Mabuti at naitala mo ito.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Nakikita ng therapist mo ang check-in na ito, kaya nandoon ito para sa susunod ninyong session.",
   "Certificate of completion": "Sertipiko ng pagtatapos",
-  "This is to celebrate that": "Ito ay para ipagdiwang na si",
-  "completed every day of the programme": "ay nakumpleto ang bawat araw ng programa",
-  "Completed on {{date}}": "Nakumpleto noong {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Isang programang pang-wellbeing na ikaw mismo ang gumagabay. Hindi clinical na kwalipikasyon ang sertipikong ito.",
   "Suicide Prevention Hotline 109": "Suicide Prevention Hotline 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: Suicide Crisis Helpline",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Sapat na iyan para sa araw na ito",
   "You finished": "Natapos mo ang",
   "When you're ready": "Kapag handa ka na",
-  "Your certificate could not be made. Please try again.": "Hindi nagawa ang iyong sertipiko. Pakisubukang muli."
+  "Your certificate could not be made. Please try again.": "Hindi nagawa ang iyong sertipiko. Pakisubukang muli.",
+  "finished the course": "Natapos na kurso"
 }

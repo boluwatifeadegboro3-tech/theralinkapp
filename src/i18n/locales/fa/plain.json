@@ -5050,9 +5050,6 @@
   "A really good day. Glad you logged it.": "یک روز واقعاً خوب. خوشحالیم که ثبتش کردید.",
   "Your therapist can see this check-in, so it will be there for your next session.": "درمانگرتان می‌تواند این ثبت حال را ببیند، پس برای جلسهٔ بعدی‌تان آماده خواهد بود.",
   "Certificate of completion": "گواهی پایان دوره",
-  "This is to celebrate that": "به پاس اینکه",
-  "completed every day of the programme": "همهٔ روزهای برنامه را به پایان رساند",
-  "Completed on {{date}}": "تاریخ تکمیل: {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "یک برنامهٔ بهزیستی خودراهبر. این گواهی یک مدرک بالینی نیست.",
   "Suicide Prevention Hotline 109": "خط پیشگیری از خودکشی 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: خط کمک بحران خودکشی",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "برای امروز کافی است",
   "You finished": "به پایان رساندید",
   "When you're ready": "هر وقت آماده بودید",
-  "Your certificate could not be made. Please try again.": "گواهی شما ساخته نشد. لطفاً دوباره تلاش کنید."
+  "Your certificate could not be made. Please try again.": "گواهی شما ساخته نشد. لطفاً دوباره تلاش کنید.",
+  "finished the course": "این دوره را به پایان رساند"
 }

@@ -2040,9 +2040,6 @@
   "A really good day. Glad you logged it.": "非常好的一天。很高興你把它記了下來。",
   "Your therapist can see this check-in, so it will be there for your next session.": "你的治療師看得到這次簽到，所以下次諮商時可以談到它。",
   "Certificate of completion": "結業證書",
-  "This is to celebrate that": "特此恭喜",
-  "completed every day of the programme": "完成了這個課程的每一天",
-  "Completed on {{date}}": "完成日期：{{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "自主進行的身心健康課程。本證書不是臨床資格證明。",
   "Suicide Prevention Hotline 109": "自殺防治專線 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8：自殺危機求助專線",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "今天這樣就夠了",
   "You finished": "你已完成",
   "When you're ready": "準備好的時候",
-  "Your certificate could not be made. Please try again.": "無法產生你的證書。請再試一次。"
+  "Your certificate could not be made. Please try again.": "無法產生你的證書。請再試一次。",
+  "finished the course": "已完成課程"
 }

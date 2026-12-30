@@ -4508,9 +4508,6 @@
   "A really good day. Glad you logged it.": "மிகவும் நல்ல நாள். நீங்கள் பதிவு செய்ததில் மகிழ்ச்சி.",
   "Your therapist can see this check-in, so it will be there for your next session.": "உங்கள் சிகிச்சையாளர் இந்தச் செக்-இன்னைப் பார்க்க முடியும், எனவே அடுத்த அமர்வுக்கு இது அங்கே இருக்கும்.",
   "Certificate of completion": "நிறைவுச் சான்றிதழ்",
-  "This is to celebrate that": "இவரைப் பாராட்டி வழங்கப்படுகிறது",
-  "completed every day of the programme": "இந்தத் திட்டத்தின் ஒவ்வொரு நாளையும் நிறைவு செய்ததற்காக",
-  "Completed on {{date}}": "நிறைவடைந்தது {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "சுயமாகப் பின்பற்றும் மனநலத் திட்டம். இந்தச் சான்றிதழ் மருத்துவத் தகுதி அல்ல.",
   "Suicide Prevention Hotline 109": "தற்கொலைத் தடுப்பு உதவி எண் 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: தற்கொலை நெருக்கடி உதவி எண்",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "இன்றைக்கு இது போதும்",
   "You finished": "நீங்கள் முடித்தீர்கள்",
   "When you're ready": "நீங்கள் தயாரானதும்",
-  "Your certificate could not be made. Please try again.": "உங்கள் சான்றிதழை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+  "Your certificate could not be made. Please try again.": "உங்கள் சான்றிதழை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "finished the course": "முடித்த பாடநெறி"
 }

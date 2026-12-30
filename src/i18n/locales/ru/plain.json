@@ -4199,9 +4199,6 @@
   "A really good day. Glad you logged it.": "Очень хороший день. Рады, что вы его записали.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Ваш терапевт видит эту отметку, и к ней можно будет вернуться на следующей сессии.",
   "Certificate of completion": "Сертификат о прохождении",
-  "This is to celebrate that": "С радостью подтверждаем:",
-  "completed every day of the programme": "пройден каждый день программы",
-  "Completed on {{date}}": "Завершено {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Программа благополучия для самостоятельной работы. Этот сертификат не является клинической квалификацией.",
   "Suicide Prevention Hotline 109": "Горячая линия по предотвращению самоубийств 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: линия помощи при суицидальном кризисе",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "На сегодня достаточно",
   "You finished": "Вы прошли курс",
   "When you're ready": "Когда будете готовы",
-  "Your certificate could not be made. Please try again.": "Не удалось создать сертификат. Попробуйте ещё раз."
+  "Your certificate could not be made. Please try again.": "Не удалось создать сертификат. Попробуйте ещё раз.",
+  "finished the course": "Пройденный курс"
 }

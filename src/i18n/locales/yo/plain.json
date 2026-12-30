@@ -2666,9 +2666,6 @@
   "A really good day. Glad you logged it.": "Ọjọ́ tó dára gan-an. Inú wa dùn pé o kọ ọ́ sílẹ̀.",
   "Your therapist can see this check-in, so it will be there for your next session.": "Onímọ̀-ìtọ́jú rẹ lè rí ìyẹ̀wò-ìpò yìí, nítorí náà yóò wà níbẹ̀ fún ìpàdé yín tó kàn.",
   "Certificate of completion": "Ìwé-ẹ̀rí ìparí",
-  "This is to celebrate that": "Èyí ni láti ṣàjọyọ̀ pé",
-  "completed every day of the programme": "parí gbogbo ọjọ́ ètò náà",
-  "Completed on {{date}}": "A parí rẹ̀ ní {{date}}",
   "A self-guided wellbeing programme. This certificate is not a clinical qualification.": "Ètò àlàáfíà ọkàn tí ẹni ń darí fúnra rẹ̀ ni. Ìwé-ẹ̀rí yìí kì í ṣe ẹ̀rí ìmọ̀ ìṣègùn.",
   "Suicide Prevention Hotline 109": "Suicide Prevention Hotline 109",
   "9-8-8: Suicide Crisis Helpline": "9-8-8: Suicide Crisis Helpline",
@@ -6273,5 +6270,6 @@
   "That's enough for today": "Ìyẹn ti tó fún òní",
   "You finished": "O ti parí",
   "When you're ready": "Nígbà tí o bá ṣetán",
-  "Your certificate could not be made. Please try again.": "A kò lè ṣe ìwé ẹ̀rí rẹ. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i."
+  "Your certificate could not be made. Please try again.": "A kò lè ṣe ìwé ẹ̀rí rẹ. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.",
+  "finished the course": "ti parí ẹ̀kọ́"
 }
