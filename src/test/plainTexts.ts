@@ -64,7 +64,6 @@ const CONTENT: Record<string, Fields> = {
   'src/components/therapist/dashboard/SetupChecklist.tsx': { fields: ['label', 'action'] },
   'src/components/tools/focus/FocusBlockScheduler.tsx': { fields: ['label'] },
   'src/components/tools/transitions/ChangeReadinessWorksheet.tsx': { fields: ['label', 'description', 'prompts'] },
-  'src/components/client/AboutMyTherapist.tsx': { consts: ['FORMAT_LABEL'] },
   'src/components/client/SharedTreatmentPlanCard.tsx': { fields: ['label'] },
   'src/components/dashboard/DailyFlow.tsx': { fields: ['label', 'time'] },
   'src/pages/TherapistOnboarding.tsx': { fields: ['fallback'], consts: ['MODALITIES', 'LANGUAGE_PRESETS', 'ACCREDITATION_BODIES'] },

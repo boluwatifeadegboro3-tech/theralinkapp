@@ -41,7 +41,7 @@ import { SessionSlotPicker } from "../SessionSlotPicker";
 describe("SessionSlotPicker accessibility", () => {
   it("has no axe violations with pending slot proposals listed", async () => {
     const { container } = render(
-      <SessionSlotPicker therapistClientId="tc-1" therapistName="Dr. Smith" />,
+      <SessionSlotPicker therapistClientId="tc-1" />,
     );
     expect(await screen.findAllByRole("button", { name: /accept/i })).toHaveLength(2);
 

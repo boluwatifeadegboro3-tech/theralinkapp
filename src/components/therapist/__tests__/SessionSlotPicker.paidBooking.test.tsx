@@ -23,7 +23,7 @@ describe("SessionSlotPicker paid booking", () => {
   it("requires payment to book a time that has a fee, never accepting it directly", async () => {
     const assign = vi.fn();
     Object.defineProperty(window, "location", { value: { ...window.location, assign, origin: "https://theralinkapp.me" }, writable: true });
-    render(<SessionSlotPicker therapistClientId="tc-1" therapistName="Dr. Smith" />);
+    render(<SessionSlotPicker therapistClientId="tc-1" />);
     fireEvent.click(await screen.findByRole("button", { name: /pay & book/i }));
     await waitFor(() => expect(invoke).toHaveBeenCalledWith("book-paid-session", expect.objectContaining({ body: expect.objectContaining({ action: "checkout", proposal_id: "p1", slot_index: 1 }) })));
     expect(rpc).not.toHaveBeenCalled();
@@ -34,7 +34,7 @@ describe("SessionSlotPicker paid booking", () => {
     role.value = "admin";
     invoke.mockClear();
     rpc.mockResolvedValue({ data: null, error: null });
-    render(<SessionSlotPicker therapistClientId="tc-1" therapistName="Dr. Smith" />);
+    render(<SessionSlotPicker therapistClientId="tc-1" />);
     await screen.findByText(/50 min/);
     expect(screen.queryByRole("button", { name: /pay & book/i })).toBeNull();
     expect(screen.queryByText(/pay to confirm/i)).toBeNull();

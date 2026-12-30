@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from '@/lib/dateFormat';
-import { CalendarCheck, CalendarX, Clock, CreditCard } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -26,10 +24,9 @@ interface SlotProposal {
 
 interface SessionSlotPickerProps {
   therapistClientId: string;
-  therapistName: string;
 }
 
-export function SessionSlotPicker({ therapistClientId, therapistName }: SessionSlotPickerProps) {
+export function SessionSlotPicker({ therapistClientId }: SessionSlotPickerProps) {
   const say = useSay();
   const { user, userRole } = useAuth();
   // Admin accounts book without paying; the booking rules enforce the same on the server.
@@ -176,91 +173,40 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
   if (loading || proposals.length === 0) return null;
 
   return (
-    <Card className="border-primary/30 bg-primary/5">
-      <CardHeader className="pb-3 pt-4 px-4">
-        <CardTitle className="text-sm flex items-center gap-2 text-primary">
-          <CalendarCheck className="h-4 w-4" />
-          {t('scheduling.pendingProposalsTitle')}
-        </CardTitle>
-        <p className="text-xs text-muted-foreground">
-          {t('scheduling.pendingProposalsDesc', { name: therapistName })}
-        </p>
-      </CardHeader>
-      <CardContent className="px-4 pb-4 space-y-4">
-        {proposals.some(needsPayment) && (
-          <p className="text-xs text-muted-foreground">{say("Your session is confirmed once payment goes through. If the time stops being available, you're refunded in full.")}</p>
-        )}
-        {proposals.map(proposal => {
-          const slots: { index: 1 | 2 | 3; time: string }[] = [];
-          if (proposal.slot_1) slots.push({ index: 1, time: proposal.slot_1 });
-          if (proposal.slot_2) slots.push({ index: 2, time: proposal.slot_2 });
-          if (proposal.slot_3) slots.push({ index: 3, time: proposal.slot_3 });
-
-          return (
-            <div key={proposal.id} className="space-y-2">
-              {proposal.message && (
-                <p className="text-xs text-muted-foreground italic border-l-2 border-primary/30 pl-2">
-                  {proposal.message}
-                </p>
-              )}
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
-                <Clock className="h-3 w-3" />
-                {say('{{duration_minutes}} min', { duration_minutes: proposal.duration_minutes })}
-                {needsPayment(proposal) ? (
-                  <span className="ml-2 inline-flex items-center gap-1 font-medium text-foreground">
-                    <CreditCard className="h-3 w-3" aria-hidden="true" />
-                    {new Intl.NumberFormat(undefined, { style: 'currency', currency: (proposal.fee_currency || 'gbp').toUpperCase() }).format(Number(proposal.session_fee))} · {say('pay to confirm')}
-                  </span>
-                ) : null}
-              </div>
-              <div className="grid gap-2">
-                {slots.map(({ index, time }) => {
-                  const date = new Date(time);
-                  return (
-                    <div key={index} className="flex items-center gap-2 p-2.5 rounded-lg bg-background border border-border/60">
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium">
-                          {format(date, 'EEEE, MMM d, yyyy')}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {format(date, 'h:mm a')}
-                        </p>
-                      </div>
-                      <Button
-                        size="sm"
-                        className="h-7 text-xs gap-1"
-                        disabled={actioning === proposal.id}
-                        onClick={() => handleAccept(proposal, index)}
-                      >
-                        {needsPayment(proposal) ? <CreditCard className="h-3 w-3" /> : <CalendarCheck className="h-3 w-3" />}
-                        {needsPayment(proposal) ? say('Pay & book') : t('scheduling.acceptSlot')}
-                      </Button>
-                    </div>
-                  );
-                })}
-              </div>
-              {needsPayment(proposal) ? (
-                <p className="text-xs text-muted-foreground">
-                  {t('scheduling.cancellationPolicy', { defaultValue: 'Free cancellation up to 24 hours before. Later cancellations or missed sessions are not refunded. If your therapist cancels, you get a full refund.' })}
-                </p>
-              ) : null}
-              <Button
-                size="sm"
-                variant="ghost"
-                className="h-7 text-xs gap-1 text-muted-foreground hover:text-destructive w-full"
-                disabled={actioning === proposal.id}
-                onClick={() => handleDecline(proposal.id)}
-              >
-                <CalendarX className="h-3 w-3" />
-                {t('scheduling.declineAll')}
-              </Button>
-              <p className="text-[10px] text-muted-foreground text-center">
-                {t('scheduling.proposedOn')} {format(new Date(proposal.created_at), 'MMM d')}
+    <section aria-labelledby="offered-times" className="rounded-[22px] border border-forest/40 bg-card p-5">
+      <h2 id="offered-times" className="font-display text-[22px] leading-tight text-foreground">{t('scheduling.pendingProposalsTitle')}</h2>
+      {proposals.map((proposal, n) => {
+        const pays = needsPayment(proposal);
+        const slots = ([[1, proposal.slot_1], [2, proposal.slot_2], [3, proposal.slot_3]] as const).filter(([, time]) => !!time);
+        return (
+          <div key={proposal.id} className={n > 0 ? 'mt-5 border-t border-border pt-4' : 'mt-1'}>
+            <p className="text-[15px] text-muted-foreground">
+              {say('{{duration_minutes}} min', { duration_minutes: proposal.duration_minutes })}
+              {pays && <> · {new Intl.NumberFormat(undefined, { style: 'currency', currency: (proposal.fee_currency || 'gbp').toUpperCase() }).format(Number(proposal.session_fee))}</>}
+            </p>
+            {proposal.message && <p className="mt-3 break-words text-[15px] leading-relaxed text-foreground">{proposal.message}</p>}
+            <ul className="mt-2 divide-y divide-border">
+              {slots.map(([index, time]) => {
+                const when = format(new Date(time as string), 'EEE d MMM, HH:mm');
+                const act = pays ? say('Pay & book') : t('scheduling.acceptSlot');
+                return (
+                  <li key={index} className="flex items-center justify-between gap-3 py-3">
+                    <span className="min-w-0 text-[16px] font-semibold text-foreground">{when}</span>
+                    <Button className="h-11 shrink-0 rounded-full px-5" aria-label={`${act}: ${when}`} disabled={actioning === proposal.id} onClick={() => handleAccept(proposal, index)}>{act}</Button>
+                  </li>
+                );
+              })}
+            </ul>
+            {pays && (
+              <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+                {say("Your session is confirmed once payment goes through. If the time stops being available, you're refunded in full.")}{' '}
+                {t('scheduling.cancellationPolicy', { defaultValue: 'Free cancellation up to 24 hours before. Later cancellations or missed sessions are not refunded. If your therapist cancels, you get a full refund.' })}
               </p>
-            </div>
-          );
-        })}
-      </CardContent>
-    </Card>
+            )}
+            <Button variant="ghost" className="mt-1 h-11 w-full text-[15px] text-muted-foreground" disabled={actioning === proposal.id} onClick={() => handleDecline(proposal.id)}>{t('scheduling.declineAll')}</Button>
+          </div>
+        );
+      })}
+    </section>
   );
 }
