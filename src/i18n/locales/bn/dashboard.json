@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "আপনার জার্নাল খোলা হচ্ছে…",
     "backAriaLabel": "পিছনে",
-    "newJournalEntry": "নতুন জার্নাল এন্ট্রি",
     "saving": "সংরক্ষণ করা হচ্ছে…",
     "save": "সংরক্ষণ করুন",
     "titlePlaceholder": "শিরোনাম (ঐচ্ছিক)",
@@ -63,8 +62,7 @@
     "untitledEntry": "শিরোনামহীন এন্ট্রি",
     "putDownWellDone": "লিখে রাখা হয়েছে। সুন্দর করেছেন।",
     "niceStart": "ভালো শুরু।",
-    "couldNotSave": "সংরক্ষণ করা যায়নি",
-    "preferGuidedReflection": "পরিবর্তে দুটি গাইডেড প্রশ্ন পছন্দ করেন?"
+    "couldNotSave": "সংরক্ষণ করা যায়নি"
   },
   "journalEntryPage": {
     "backToHistory": "ইতিহাস",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "ব্যক্তিগত। থেরাপিস্টের সাথে শেয়ার করতে ট্যাপ করুন"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera প্রস্তাব করে",
     "timePrompts": {
       "morning1": "আজ আপনি কেমন অনুভব করতে চান?",
       "morning2": "একটা কী যা আজকে সহজ করে তুলবে?",

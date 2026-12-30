@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Na-emepe akwụkwọ ndekọ gị…",
     "backAriaLabel": "Laghachi",
-    "newJournalEntry": "Ndenye akwụkwọ ndekọ ọhụrụ",
     "saving": "Na-echekwa…",
     "save": "Chekwaa",
     "titlePlaceholder": "Isiokwu (nhọrọ)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Ndenye na-enweghị isiokwu",
     "putDownWellDone": "Edeela ya. Ọ dị mma.",
     "niceStart": "Mmalite dị mma.",
-    "couldNotSave": "Enweghị ike ichekwa",
-    "preferGuidedReflection": "Ị chọrọ ka ajụjụ abụọ e duziri gị karịa?"
+    "couldNotSave": "Enweghị ike ichekwa"
   },
   "journalEntryPage": {
     "backToHistory": "Akụkọ ihe mere eme",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "Nzuzo. pịa ikesaa na onye nduzi"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera na-atụ aro",
     "timePrompts": {
       "morning1": "Gịnị ka ị chọrọ ka taa dị ka ya?",
       "morning2": "Gịnị bụ otu ihe ga-eme ka taa dịrị mfe?",

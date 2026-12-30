@@ -2532,7 +2532,6 @@
     "bodyPlaceholder": "जो भी मन में हो वह लिखें…",
     "couldNotSave": "सहेजा नहीं जा सका",
     "discard": "छोड़ें",
-    "newJournalEntry": "नई डायरी प्रविष्टि",
     "niceStart": "अच्छी शुरुआत।",
     "nothingToSave": "सहेजने के लिए कुछ नहीं",
     "openingJournal": "आपकी डायरी खोली जा रही है…",
@@ -2542,8 +2541,7 @@
     "saving": "सहेजा जा रहा है…",
     "titlePlaceholder": "शीर्षक (वैकल्पिक)",
     "untitledEntry": "बिना शीर्षक की प्रविष्टि",
-    "writeSomethingFirst": "पहले कुछ लिखें।",
-    "preferGuidedReflection": "इसकी जगह दो गाइडेड सवाल चाहेंगे?"
+    "writeSomethingFirst": "पहले कुछ लिखें।"
   },
   "memoryJournalPrompts": {
     "factPrompts": {
@@ -2566,7 +2564,6 @@
       "sleep": "आपका मन जो कुछ भी थामे हुए है, वह सब लिख दें।",
       "work": "अभी काम का कौन-सा हिस्सा आपसे सबसे ज़्यादा ले रहा है?"
     },
-    "theraSuggests": "थेरा सुझाती है",
     "timePrompts": {
       "evening1": "आज से आप अभी भी क्या साथ लिए हुए हैं?",
       "evening2": "आज क्या उम्मीद से बेहतर रहा?",

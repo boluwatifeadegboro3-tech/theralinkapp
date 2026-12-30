@@ -6262,5 +6262,10 @@
   "My courses": "Τα μαθήματά μου",
   "Carry on": "Συνέχεια",
   "Find another course": "Βρείτε άλλο μάθημα",
-  "Courses made of short lessons.": "Μαθήματα με σύντομες ενότητες."
+  "Courses made of short lessons.": "Μαθήματα με σύντομες ενότητες.",
+  "Change country": "Αλλαγή χώρας",
+  "Not sure where to start?": "Δεν ξέρεις από πού να αρχίσεις;",
+  "Answer two guided questions": "Απάντησε σε δύο καθοδηγούμενες ερωτήσεις",
+  "Numbers last checked: {{date}}": "Τελευταίος έλεγχος αριθμών: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Το Theralink δεν είναι υπηρεσία έκτακτης ανάγκης και δεν παρακολουθείται συνεχώς."
 }

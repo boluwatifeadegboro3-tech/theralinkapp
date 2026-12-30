@@ -6262,5 +6262,10 @@
   "My courses": "నా కోర్సులు",
   "Carry on": "కొనసాగించండి",
   "Find another course": "మరో కోర్సును కనుగొనండి",
-  "Courses made of short lessons.": "చిన్న పాఠాలతో కూడిన కోర్సులు."
+  "Courses made of short lessons.": "చిన్న పాఠాలతో కూడిన కోర్సులు.",
+  "Change country": "దేశాన్ని మార్చండి",
+  "Not sure where to start?": "ఎక్కడ మొదలుపెట్టాలో తెలియడం లేదా?",
+  "Answer two guided questions": "రెండు మార్గదర్శక ప్రశ్నలకు సమాధానం ఇవ్వండి",
+  "Numbers last checked: {{date}}": "నంబర్లను చివరిగా తనిఖీ చేసినది: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink అత్యవసర సేవ కాదు, దీన్ని ఎల్లప్పుడూ ఎవరూ చూస్తూ ఉండరు."
 }

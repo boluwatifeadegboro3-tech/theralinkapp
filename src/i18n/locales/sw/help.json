@@ -20,8 +20,7 @@
     "emergencyServices": "Huduma za dharura",
     "tapToCall": "Gusa nambari ili kupiga simu. Ikiwa hauhakika ni nambari gani kutumia, jaribu 112 (inafanya kazi katika nchi nyingi).",
     "callNumber": "Piga {{number}}",
-    "inCountry": "Huduma za dharura, {{country}}",
-    "elsewhere": "Uko mahali pengine sasa hivi?"
+    "inCountry": "Huduma za dharura, {{country}}"
   },
   "crisis": {
     "title": "Msaada wa Dharura",
@@ -50,7 +49,6 @@
     "videos": "Video",
     "apps": "Programu Zinazopendekezwa",
     "findSupportHeading": "Pata msaada ulipo",
-    "inCountry": "Rasilimali katika {{country}}",
     "globalResources": "Rasilimali za Kimataifa",
     "byCountry": "Rasilimali kwa Nchi",
     "visitWebsite": "Tembelea Tovuti",
@@ -61,7 +59,6 @@
     "hospitalTip": "Wasiliana na hospitali za karibu au huduma za afya kwa msaada wa dharura wa afya ya akili",
     "generalEmergencyTip": "Katika nchi nyingi, huduma za dharura za jumla (kama 911, 999, au 112) zinaweza kusaidia",
     "findHelpline": "Pata Simu ya Msaada (findahelpline.com)",
-    "helplinesNearYou": "Simu za msaada karibu nawe",
     "callTitle": "Pigia {{title}} kwa {{phone}}"
   },
   "calm": {

@@ -6262,5 +6262,10 @@
   "My courses": "マイコース",
   "Carry on": "続ける",
   "Find another course": "別のコースを探す",
-  "Courses made of short lessons.": "短いレッスンでできたコース。"
+  "Courses made of short lessons.": "短いレッスンでできたコース。",
+  "Change country": "国を変更",
+  "Not sure where to start?": "何から書けばいいかわかりませんか？",
+  "Answer two guided questions": "2つのガイド付きの質問に答える",
+  "Numbers last checked: {{date}}": "番号の最終確認：{{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralinkは緊急サービスではなく、常に確認されているわけではありません。"
 }

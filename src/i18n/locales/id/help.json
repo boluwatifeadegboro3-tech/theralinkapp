@@ -20,8 +20,7 @@
     "emergencyServices": "Layanan darurat",
     "tapToCall": "Ketuk nomor untuk menelepon. Jika Anda tidak yakin mana yang harus digunakan, coba 112 (berfungsi di banyak negara).",
     "callNumber": "Hubungi {{number}}",
-    "inCountry": "Layanan darurat, {{country}}",
-    "elsewhere": "Sedang berada di tempat lain?"
+    "inCountry": "Layanan darurat, {{country}}"
   },
   "crisis": {
     "title": "Dukungan Krisis",
@@ -51,7 +50,6 @@
     "videos": "Video",
     "apps": "Aplikasi yang Direkomendasikan",
     "findSupportHeading": "Temukan dukungan di mana pun Anda berada",
-    "inCountry": "Sumber Daya di {{country}}",
     "globalResources": "Sumber Daya Global",
     "byCountry": "Sumber Daya Berdasarkan Negara",
     "visitWebsite": "Kunjungi Situs Web",
@@ -62,7 +60,6 @@
     "hospitalTip": "Hubungi rumah sakit atau layanan kesehatan setempat untuk dukungan kesehatan mental darurat",
     "generalEmergencyTip": "Di banyak negara, layanan darurat umum (seperti 911, 999, atau 112) dapat membantu",
     "findHelpline": "Temukan Saluran Bantuan (findahelpline.com)",
-    "helplinesNearYou": "Saluran bantuan di dekat Anda",
     "callTitle": "Hubungi {{title}} di {{phone}}"
   },
   "calm": {

@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Get Help Now",
+    "title": "Get help now",
     "backToDashboard": "Dashboard"
   },
   "emergency": {
@@ -48,7 +48,6 @@
     "videos": "Videos",
     "apps": "Recommended Apps",
     "findSupportHeading": "Find support where you are",
-    "inCountry": "Resources in {{country}}",
     "globalResources": "Global Resources",
     "byCountry": "Resources by Country",
     "visitWebsite": "Visit Website",

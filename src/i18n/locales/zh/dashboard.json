@@ -1747,7 +1747,6 @@
   "journalNewEntryPage": {
     "openingJournal": "正在打开您的日记…",
     "backAriaLabel": "返回",
-    "newJournalEntry": "新日记条目",
     "saving": "正在保存…",
     "save": "保存",
     "titlePlaceholder": "标题（可选）",
@@ -1759,8 +1758,7 @@
     "untitledEntry": "无标题条目",
     "putDownWellDone": "已放下心事，做得好。",
     "niceStart": "好的开始。",
-    "couldNotSave": "保存失败",
-    "preferGuidedReflection": "想试试两个引导式问题吗？"
+    "couldNotSave": "保存失败"
   },
   "journalEntryPage": {
     "backToHistory": "历史记录",
@@ -2501,7 +2499,6 @@
     "privateShareToggle": "私密——点击以与治疗师分享"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera 建议",
     "timePrompts": {
       "morning1": "你希望今天是什么样的感觉？",
       "morning2": "有什么一件事能让今天更轻松一些？",

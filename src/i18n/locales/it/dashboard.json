@@ -1746,7 +1746,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Apertura del tuo diario…",
     "backAriaLabel": "Indietro",
-    "newJournalEntry": "Nuova voce del diario",
     "saving": "Salvataggio…",
     "save": "Salva",
     "titlePlaceholder": "Titolo (facoltativo)",
@@ -1758,8 +1757,7 @@
     "untitledEntry": "Voce senza titolo",
     "putDownWellDone": "Messo giù. Ben fatto.",
     "niceStart": "Bell'inizio.",
-    "couldNotSave": "Impossibile salvare",
-    "preferGuidedReflection": "Preferisci due domande guidate?"
+    "couldNotSave": "Impossibile salvare"
   },
   "journalEntryPage": {
     "backToHistory": "Cronologia",
@@ -2500,7 +2498,6 @@
     "privateShareToggle": "Privato. tocca per condividere con il terapeuta"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera suggerisce",
     "timePrompts": {
       "morning1": "Come vuoi che si senta la giornata di oggi?",
       "morning2": "Qual è l'unica cosa che renderebbe oggi più facile?",

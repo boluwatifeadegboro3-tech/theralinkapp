@@ -6262,5 +6262,10 @@
   "My courses": "คอร์สของฉัน",
   "Carry on": "ทำต่อ",
   "Find another course": "หาคอร์สอื่น",
-  "Courses made of short lessons.": "คอร์สที่ประกอบด้วยบทเรียนสั้นๆ"
+  "Courses made of short lessons.": "คอร์สที่ประกอบด้วยบทเรียนสั้นๆ",
+  "Change country": "เปลี่ยนประเทศ",
+  "Not sure where to start?": "ไม่แน่ใจว่าจะเริ่มตรงไหนใช่ไหม",
+  "Answer two guided questions": "ตอบคำถามนำทางสองข้อ",
+  "Numbers last checked: {{date}}": "ตรวจสอบหมายเลขล่าสุด: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink ไม่ใช่บริการฉุกเฉินและไม่มีผู้เฝ้าดูตลอดเวลา"
 }

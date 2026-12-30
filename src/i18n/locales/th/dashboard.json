@@ -2,7 +2,6 @@
   "journalNewEntryPage": {
     "openingJournal": "กำลังเปิดบันทึกประจำวันของคุณ…",
     "backAriaLabel": "ย้อนกลับ",
-    "newJournalEntry": "บันทึกประจำวันใหม่",
     "saving": "กำลังบันทึก…",
     "save": "บันทึก",
     "titlePlaceholder": "หัวข้อ (ไม่บังคับ)",
@@ -14,8 +13,7 @@
     "untitledEntry": "บันทึกไม่มีชื่อ",
     "putDownWellDone": "วางลงแล้ว ทำได้ดีมาก",
     "niceStart": "เริ่มต้นได้ดี",
-    "couldNotSave": "บันทึกไม่สำเร็จ",
-    "preferGuidedReflection": "อยากลองตอบคำถามแนะนำ 2 ข้อแทนไหม?"
+    "couldNotSave": "บันทึกไม่สำเร็จ"
   },
   "journalEntryPage": {
     "backToHistory": "ประวัติ",
@@ -2498,7 +2496,6 @@
     "privateShareToggle": "เป็นส่วนตัว แตะเพื่อแบ่งปันกับนักบำบัด"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera แนะนำ",
     "timePrompts": {
       "morning1": "คุณอยากให้วันนี้รู้สึกอย่างไร?",
       "morning2": "สิ่งเดียวที่จะทำให้วันนี้ง่ายขึ้นคืออะไร?",

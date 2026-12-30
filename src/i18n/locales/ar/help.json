@@ -20,8 +20,7 @@
     "emergencyServices": "خدمات الطوارئ",
     "tapToCall": "اضغط على رقم للاتصال. إذا لم تكن متأكدًا من الرقم المناسب، جرّب 112 (يعمل في العديد من الدول).",
     "callNumber": "اتصل بـ {{number}}",
-    "inCountry": "خدمات الطوارئ، {{country}}",
-    "elsewhere": "في مكان آخر الآن؟"
+    "inCountry": "خدمات الطوارئ، {{country}}"
   },
   "crisis": {
     "title": "دعم الأزمات",
@@ -51,7 +50,6 @@
     "videos": "فيديوهات",
     "apps": "تطبيقات موصى بها",
     "findSupportHeading": "اعثر على الدعم أينما كنت",
-    "inCountry": "موارد في {{country}}",
     "globalResources": "موارد عالمية",
     "byCountry": "موارد حسب الدولة",
     "visitWebsite": "زيارة الموقع الإلكتروني",
@@ -62,7 +60,6 @@
     "hospitalTip": "تواصل مع المستشفيات المحلية أو الخدمات الصحية للحصول على دعم طارئ للصحة النفسية",
     "generalEmergencyTip": "في العديد من الدول، يمكن لخدمات الطوارئ العامة (مثل 911 أو 999 أو 112) تقديم المساعدة",
     "findHelpline": "ابحث عن خط مساعدة (findahelpline.com)",
-    "helplinesNearYou": "خطوط المساعدة القريبة منك",
     "callTitle": "اتصل بـ {{title}} على {{phone}}"
   },
   "calm": {

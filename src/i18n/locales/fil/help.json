@@ -20,8 +20,7 @@
     "emergencyServices": "Mga serbisyong pang-emergency",
     "tapToCall": "Pindutin ang isang numero para tumawag. Kung hindi ka sigurado kung alin ang gagamitin, subukan ang 112 (gumagana sa maraming bansa).",
     "callNumber": "Tumawag sa {{number}}",
-    "inCountry": "Mga serbisyong pang-emergency, {{country}}",
-    "elsewhere": "Nasa ibang lugar ka ngayon?"
+    "inCountry": "Mga serbisyong pang-emergency, {{country}}"
   },
   "crisis": {
     "title": "Suporta sa Krisis",
@@ -51,7 +50,6 @@
     "videos": "Mga Video",
     "apps": "Mga Inirerekomendang App",
     "findSupportHeading": "Maghanap ng suporta kung nasaan ka",
-    "inCountry": "Mga resource sa {{country}}",
     "globalResources": "Mga Pandaigdigang Resource",
     "byCountry": "Mga Resource ayon sa Bansa",
     "visitWebsite": "Bisitahin ang Website",
@@ -62,7 +60,6 @@
     "hospitalTip": "Makipag-ugnayan sa mga lokal na ospital o serbisyong pangkalusugan para sa emergency na suporta sa mental health",
     "generalEmergencyTip": "Sa maraming bansa, makatutulong ang mga pangkalahatang serbisyong pang-emergency (gaya ng 911, 999, o 112)",
     "findHelpline": "Maghanap ng Helpline (findahelpline.com)",
-    "helplinesNearYou": "Mga helpline na malapit sa iyo",
     "callTitle": "Tumawag sa {{title}} sa {{phone}}"
   },
   "calm": {

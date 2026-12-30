@@ -1744,7 +1744,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Đang mở nhật ký của bạn…",
     "backAriaLabel": "Quay lại",
-    "newJournalEntry": "Bài nhật ký mới",
     "saving": "Đang lưu…",
     "save": "Lưu",
     "titlePlaceholder": "Tiêu đề (không bắt buộc)",
@@ -1756,8 +1755,7 @@
     "untitledEntry": "Bài viết chưa đặt tên",
     "putDownWellDone": "Đã đặt xuống. Làm tốt lắm.",
     "niceStart": "Khởi đầu tốt đấy.",
-    "couldNotSave": "Không thể lưu",
-    "preferGuidedReflection": "Bạn muốn thử hai câu hỏi dẫn dắt thay vào đó?"
+    "couldNotSave": "Không thể lưu"
   },
   "journalEntryPage": {
     "backToHistory": "Lịch sử",
@@ -2498,7 +2496,6 @@
     "privateShareToggle": "Riêng tư. Chạm để chia sẻ với chuyên gia trị liệu"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera gợi ý",
     "timePrompts": {
       "morning1": "Bạn muốn hôm nay cảm thấy như thế nào?",
       "morning2": "Điều gì sẽ khiến hôm nay dễ dàng hơn?",

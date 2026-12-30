@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "در حال باز کردن دفتر یادداشت شما…",
     "backAriaLabel": "بازگشت",
-    "newJournalEntry": "یادداشت جدید",
     "saving": "در حال ذخیره…",
     "save": "ذخیره",
     "titlePlaceholder": "عنوان (اختیاری)",
@@ -63,8 +62,7 @@
     "untitledEntry": "یادداشت بدون عنوان",
     "putDownWellDone": "زمین گذاشته شد. آفرین.",
     "niceStart": "شروع خوبی است.",
-    "couldNotSave": "ذخیره ممکن نشد",
-    "preferGuidedReflection": "به‌جایش دو پرسش راهنما را ترجیح می‌دهید؟"
+    "couldNotSave": "ذخیره ممکن نشد"
   },
   "journalEntryPage": {
     "backToHistory": "سابقه",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "خصوصی. برای اشتراک با درمانگر بزنید"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "پیشنهاد Thera",
     "timePrompts": {
       "morning1": "دوست دارید امروز چه حسی داشته باشد؟",
       "morning2": "یک چیزی که امروز را آسان‌تر می‌کند چیست؟",

@@ -69,7 +69,7 @@ export const CRISIS_COUNTRIES: CrisisCountry[] = [
         id: 'samaritans',
         name: 'Samaritans',
         description: 'Someone to talk to, whatever you are going through.',
-        call: '116123',
+        call: '116 123',
         hours: '24 hours, every day',
       },
       {

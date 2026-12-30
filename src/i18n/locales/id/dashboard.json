@@ -2,7 +2,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Membuka jurnal Anda…",
     "backAriaLabel": "Kembali",
-    "newJournalEntry": "Entri jurnal baru",
     "saving": "Menyimpan…",
     "save": "Simpan",
     "titlePlaceholder": "Judul (opsional)",
@@ -14,8 +13,7 @@
     "untitledEntry": "Entri tanpa judul",
     "putDownWellDone": "Sudah dituliskan. Kerja bagus.",
     "niceStart": "Awal yang baik.",
-    "couldNotSave": "Tidak dapat menyimpan",
-    "preferGuidedReflection": "Lebih suka dua pertanyaan terpandu?"
+    "couldNotSave": "Tidak dapat menyimpan"
   },
   "journalEntryPage": {
     "backToHistory": "Riwayat",
@@ -2498,7 +2496,6 @@
     "privateShareToggle": "Privat. ketuk untuk berbagi dengan terapis"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera menyarankan",
     "timePrompts": {
       "morning1": "Anda ingin hari ini terasa seperti apa?",
       "morning2": "Apa satu hal yang akan membuat hari ini lebih mudah?",

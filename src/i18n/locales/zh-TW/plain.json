@@ -6262,5 +6262,10 @@
   "My courses": "我的課程",
   "Carry on": "繼續",
   "Find another course": "找另一門課程",
-  "Courses made of short lessons.": "由短課組成的課程。"
+  "Courses made of short lessons.": "由短課組成的課程。",
+  "Change country": "變更國家/地區",
+  "Not sure where to start?": "不知道從哪裡開始？",
+  "Answer two guided questions": "回答兩個引導問題",
+  "Numbers last checked: {{date}}": "號碼上次核對：{{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink 不是緊急服務，也不會隨時有人查看。"
 }

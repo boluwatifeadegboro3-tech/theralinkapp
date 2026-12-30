@@ -1747,7 +1747,6 @@
   "journalNewEntryPage": {
     "openingJournal": "ジャーナルを開いています…",
     "backAriaLabel": "戻る",
-    "newJournalEntry": "新しいジャーナルエントリー",
     "saving": "保存しています…",
     "save": "保存",
     "titlePlaceholder": "タイトル（任意）",
@@ -1759,8 +1758,7 @@
     "untitledEntry": "無題のエントリー",
     "putDownWellDone": "書き留めました。よくできました。",
     "niceStart": "良いスタートです。",
-    "couldNotSave": "保存できませんでした",
-    "preferGuidedReflection": "代わりに2つのガイド付き質問はいかがですか？"
+    "couldNotSave": "保存できませんでした"
   },
   "journalEntryPage": {
     "backToHistory": "履歴",
@@ -2501,7 +2499,6 @@
     "privateShareToggle": "非公開。タップしてセラピストと共有する"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Theraからの提案",
     "timePrompts": {
       "morning1": "今日をどんな一日にしたいですか？",
       "morning2": "今日を少し楽にしてくれる、たった1つのことは何ですか？",

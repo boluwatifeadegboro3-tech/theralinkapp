@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "तपाईंको डायरी खुल्दैछ…",
     "backAriaLabel": "पछाडि",
-    "newJournalEntry": "नयाँ डायरी प्रविष्टि",
     "saving": "सुरक्षित हुँदैछ…",
     "save": "सुरक्षित गर्नुहोस्",
     "titlePlaceholder": "शीर्षक (ऐच्छिक)",
@@ -63,8 +62,7 @@
     "untitledEntry": "शीर्षकविनाको प्रविष्टि",
     "putDownWellDone": "बिसाइयो। धेरै राम्रो।",
     "niceStart": "राम्रो सुरुवात।",
-    "couldNotSave": "सुरक्षित गर्न सकिएन",
-    "preferGuidedReflection": "बरु दुईवटा निर्देशित प्रश्न रुचाउनुहुन्छ?"
+    "couldNotSave": "सुरक्षित गर्न सकिएन"
   },
   "journalEntryPage": {
     "backToHistory": "इतिहास",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "निजी। थेरापिस्टसँग साझा गर्न थिच्नुहोस्"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera को सुझाव",
     "timePrompts": {
       "morning1": "आजको दिन कस्तो लागोस् भन्ने चाहनुहुन्छ?",
       "morning2": "आजको दिन सजिलो बनाउने एउटा कुरा के हो?",

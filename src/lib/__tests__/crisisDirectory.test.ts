@@ -54,7 +54,7 @@ describe('crisis directory', () => {
 
   it('always has a number to call, even when nothing has loaded', () => {
     expect(urgentLines([], null).map((l) => l.phone)).toEqual(['112']);
-    expect(urgentLines([], 'United Kingdom').map((l) => l.phone)).toEqual(['116123', '111', '999']);
+    expect(urgentLines([], 'United Kingdom').map((l) => l.phone)).toEqual(['116 123', '111', '999']);
     expect(urgentLines([row('Kenya', 'Emergency Services', '999'), row('Kenya', 'Befrienders Kenya', '+254 1')], 'KE').map((l) => l.phone)).toEqual(['+254 1', '999']);
   });
 });

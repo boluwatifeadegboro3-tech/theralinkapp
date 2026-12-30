@@ -20,8 +20,7 @@
     "emergencyServices": "Ọrụ mberede",
     "tapToCall": "Pịa nọmba ka ị kpọọ. Ọ bụrụ na ị amaghị nke ị ga-eji, nwaa 112 (ọ na-arụ ọrụ na mba ọtụtụ).",
     "callNumber": "Kpọọ {{number}}",
-    "inCountry": "Ọrụ mberede, {{country}}",
-    "elsewhere": "Ị nọ ebe ọzọ ugbu a?"
+    "inCountry": "Ọrụ mberede, {{country}}"
   },
   "crisis": {
     "title": "Nkwado Mberede",
@@ -50,7 +49,6 @@
     "videos": "Vidiyo",
     "apps": "Ngwa A Na-akwado",
     "findSupportHeading": "Chọta nkwado ebe ị nọ",
-    "inCountry": "Akụrụngwa na {{country}}",
     "globalResources": "Akụrụngwa Ụwa Niile",
     "byCountry": "Akụrụngwa Dịka Mba Si Dị",
     "visitWebsite": "Gaa na Weebụsaịtị",
@@ -61,7 +59,6 @@
     "hospitalTip": "Kpọtụrụ ụlọ ọgwụ mpaghara ma ọ bụ ọrụ ahụike maka nkwado uche mberede",
     "generalEmergencyTip": "N'ọtụtụ mba, ọrụ mberede ọzọ (dịka 911, 999, ma ọ bụ 112) nwere ike inyere aka",
     "findHelpline": "Chọta Ahịrị Enyemaka (findahelpline.com)",
-    "helplinesNearYou": "Ahịrị enyemaka dị gị nso",
     "callTitle": "Kpọọ {{title}} na {{phone}}"
   },
   "calm": {

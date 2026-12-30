@@ -20,8 +20,7 @@
     "emergencyServices": "紧急服务",
     "tapToCall": "点击号码拨打电话。如果您不确定要使用哪个，请尝试拨打112（在许多国家/地区适用）。",
     "callNumber": "拨打 {{number}}",
-    "inCountry": "{{country}}紧急服务",
-    "elsewhere": "现在身在别处？"
+    "inCountry": "{{country}}紧急服务"
   },
   "crisis": {
     "title": "危机支持",
@@ -51,7 +50,6 @@
     "videos": "视频",
     "apps": "推荐应用",
     "findSupportHeading": "在您所在的地方寻找支持",
-    "inCountry": "{{country}}的资源",
     "globalResources": "全球资源",
     "byCountry": "按国家/地区划分的资源",
     "visitWebsite": "访问网站",
@@ -62,7 +60,6 @@
     "hospitalTip": "联系当地医院或医疗服务机构获取紧急心理健康支持",
     "generalEmergencyTip": "在许多国家/地区，通用紧急服务（如911、999或112）可以提供帮助",
     "findHelpline": "查找热线 (findahelpline.com)",
-    "helplinesNearYou": "你附近的求助热线",
     "callTitle": "拨打 {{title}}：{{phone}}"
   },
   "calm": {

@@ -6262,5 +6262,10 @@
   "My courses": "내 과정",
   "Carry on": "이어서 하기",
   "Find another course": "다른 과정 찾기",
-  "Courses made of short lessons.": "짧은 레슨으로 이루어진 과정이에요."
+  "Courses made of short lessons.": "짧은 레슨으로 이루어진 과정이에요.",
+  "Change country": "국가 변경",
+  "Not sure where to start?": "어디서 시작할지 모르겠나요?",
+  "Answer two guided questions": "안내 질문 두 가지에 답하기",
+  "Numbers last checked: {{date}}": "번호 최종 확인: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink는 응급 서비스가 아니며 항상 모니터링되지는 않습니다."
 }

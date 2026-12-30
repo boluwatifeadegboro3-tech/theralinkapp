@@ -20,8 +20,7 @@
     "emergencyServices": "Räddningstjänst",
     "tapToCall": "Tryck på ett nummer för att ringa. Om du är osäker på vilket du ska använda, försök med 112 (fungerar i många länder).",
     "callNumber": "Ring {{number}}",
-    "inCountry": "Räddningstjänst, {{country}}",
-    "elsewhere": "Någon annanstans just nu?"
+    "inCountry": "Räddningstjänst, {{country}}"
   },
   "crisis": {
     "title": "Krisstöd",
@@ -50,7 +49,6 @@
     "videos": "Videor",
     "apps": "Rekommenderade appar",
     "findSupportHeading": "Hitta stöd där du är",
-    "inCountry": "Resurser i {{country}}",
     "globalResources": "Globala resurser",
     "byCountry": "Resurser per land",
     "visitWebsite": "Besök webbplats",
@@ -61,7 +59,6 @@
     "hospitalTip": "Kontakta lokala sjukhus eller vårdtjänster för akut stöd vid psykisk ohälsa",
     "generalEmergencyTip": "I många länder kan allmän räddningstjänst (som 911, 999 eller 112) hjälpa",
     "findHelpline": "Hitta en hjälplinje (findahelpline.com)",
-    "helplinesNearYou": "Hjälplinjer nära dig",
     "callTitle": "Ring {{title}} på {{phone}}"
   },
   "calm": {

@@ -1747,7 +1747,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Ihr Tagebuch wird geöffnet…",
     "backAriaLabel": "Zurück",
-    "newJournalEntry": "Neuer Tagebucheintrag",
     "saving": "Wird gespeichert…",
     "save": "Speichern",
     "titlePlaceholder": "Titel (optional)",
@@ -1759,8 +1758,7 @@
     "untitledEntry": "Eintrag ohne Titel",
     "putDownWellDone": "Abgelegt. Gut gemacht.",
     "niceStart": "Guter Anfang.",
-    "couldNotSave": "Konnte nicht gespeichert werden",
-    "preferGuidedReflection": "Lieber zwei geführte Fragen?"
+    "couldNotSave": "Konnte nicht gespeichert werden"
   },
   "journalEntryPage": {
     "backToHistory": "Verlauf",
@@ -2501,7 +2499,6 @@
     "privateShareToggle": "Privat. zum Teilen mit Therapeuten tippen"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera schlägt vor",
     "timePrompts": {
       "morning1": "Wie soll sich der heutige Tag anfühlen?",
       "morning2": "Was wäre die eine Sache, die den heutigen Tag leichter machen würde?",

@@ -20,8 +20,7 @@
     "emergencyServices": "ہنگامی خدمات",
     "tapToCall": "کال کرنے کے لیے کسی نمبر پر ٹیپ کریں۔ اگر آپ کو یقین نہیں کہ کون سا استعمال کریں تو 112 آزمائیں (کئی ممالک میں کام کرتا ہے)۔",
     "callNumber": "{{number}} پر کال کریں",
-    "inCountry": "ہنگامی خدمات، {{country}}",
-    "elsewhere": "ابھی کہیں اور ہیں؟"
+    "inCountry": "ہنگامی خدمات، {{country}}"
   },
   "crisis": {
     "title": "بحرانی مدد",
@@ -50,7 +49,6 @@
     "videos": "ویڈیوز",
     "apps": "تجویز کردہ ایپس",
     "findSupportHeading": "اپنے علاقے میں مدد تلاش کریں",
-    "inCountry": "{{country}} میں وسائل",
     "globalResources": "عالمی وسائل",
     "byCountry": "ملک کے لحاظ سے وسائل",
     "visitWebsite": "ویب سائٹ دیکھیں",
@@ -61,7 +59,6 @@
     "hospitalTip": "ہنگامی ذہنی صحت کی مدد کے لیے مقامی ہسپتالوں یا صحت کی خدمات سے رابطہ کریں",
     "generalEmergencyTip": "کئی ممالک میں، عمومی ہنگامی خدمات (جیسے 911، 999، یا 112) مدد کر سکتی ہیں",
     "findHelpline": "ایک ہیلپ لائن تلاش کریں (findahelpline.com)",
-    "helplinesNearYou": "آپ کے قریب ہیلپ لائنز",
     "callTitle": "{{title}} کو {{phone}} پر کال کریں"
   },
   "calm": {

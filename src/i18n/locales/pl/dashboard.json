@@ -1760,7 +1760,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Otwieranie Twojego dziennika…",
     "backAriaLabel": "Wstecz",
-    "newJournalEntry": "Nowy wpis w dzienniku",
     "saving": "Zapisywanie…",
     "save": "Zapisz",
     "titlePlaceholder": "Tytuł (opcjonalnie)",
@@ -1772,8 +1771,7 @@
     "untitledEntry": "Wpis bez tytułu",
     "putDownWellDone": "Zapisane. Dobra robota.",
     "niceStart": "Dobry początek.",
-    "couldNotSave": "Nie udało się zapisać",
-    "preferGuidedReflection": "Wolisz dwa prowadzone pytania?"
+    "couldNotSave": "Nie udało się zapisać"
   },
   "journalEntryPage": {
     "backToHistory": "Historia",
@@ -2528,7 +2526,6 @@
     "moodOutOf10": "{{value}}/10"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera sugeruje",
     "timePrompts": {
       "morning1": "Jak chcesz, żeby dziś się czuło?",
       "morning2": "Co byłoby tą jedną rzeczą, która ułatwiłaby dzisiejszy dzień?",

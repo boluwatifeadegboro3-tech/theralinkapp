@@ -1762,7 +1762,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Открываем ваш дневник…",
     "backAriaLabel": "Назад",
-    "newJournalEntry": "Новая запись в дневнике",
     "saving": "Сохранение…",
     "save": "Сохранить",
     "titlePlaceholder": "Заголовок (необязательно)",
@@ -1774,8 +1773,7 @@
     "untitledEntry": "Запись без названия",
     "putDownWellDone": "Отложено. Отличная работа.",
     "niceStart": "Хорошее начало.",
-    "couldNotSave": "Не удалось сохранить",
-    "preferGuidedReflection": "Предпочитаете два наводящих вопроса?"
+    "couldNotSave": "Не удалось сохранить"
   },
   "journalEntryPage": {
     "backToHistory": "История",
@@ -2530,7 +2528,6 @@
     "moodOutOf10": "{{value}}/10"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera предлагает",
     "timePrompts": {
       "morning1": "Каким вы хотите, чтобы был сегодняшний день?",
       "morning2": "Что одно могло бы облегчить сегодняшний день?",

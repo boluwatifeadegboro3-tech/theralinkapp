@@ -6262,5 +6262,10 @@
   "My courses": "Kurslarım",
   "Carry on": "Devam et",
   "Find another course": "Başka bir kurs bul",
-  "Courses made of short lessons.": "Kısa derslerden oluşan kurslar."
+  "Courses made of short lessons.": "Kısa derslerden oluşan kurslar.",
+  "Change country": "Ülkeyi değiştir",
+  "Not sure where to start?": "Nereden başlayacağından emin değil misin?",
+  "Answer two guided questions": "İki yönlendirmeli soruyu yanıtla",
+  "Numbers last checked: {{date}}": "Numaraların son kontrolü: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink bir acil durum hizmeti değildir ve her an izlenmez."
 }

@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "آپ کا جرنل کھل رہا ہے…",
     "backAriaLabel": "واپس",
-    "newJournalEntry": "نئی جرنل اندراج",
     "saving": "محفوظ ہو رہا ہے…",
     "save": "محفوظ کریں",
     "titlePlaceholder": "عنوان (اختیاری)",
@@ -63,8 +62,7 @@
     "untitledEntry": "بلا عنوان اندراج",
     "putDownWellDone": "اتار دیا۔ بہت خوب۔",
     "niceStart": "اچھی شروعات۔",
-    "couldNotSave": "محفوظ نہیں ہو سکا",
-    "preferGuidedReflection": "اس کے بجائے دو رہنما سوالات پسند کریں گے؟"
+    "couldNotSave": "محفوظ نہیں ہو سکا"
   },
   "journalEntryPage": {
     "backToHistory": "تاریخ",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "نجی۔ معالج کے ساتھ شیئر کرنے کے لیے ٹیپ کریں"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera تجویز کرتا ہے",
     "timePrompts": {
       "morning1": "آپ آج کیسا محسوس کرنا چاہتے ہیں؟",
       "morning2": "ایک چیز کیا ہوگی جو آج کو آسان بنائے؟",

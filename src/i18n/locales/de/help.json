@@ -20,8 +20,7 @@
     "emergencyServices": "Notdienste",
     "tapToCall": "Tippen Sie auf eine Nummer, um anzurufen. Wenn Sie sich unsicher sind, welche Sie verwenden sollen, versuchen Sie 112 (funktioniert in vielen Ländern).",
     "callNumber": "{{number}} anrufen",
-    "inCountry": "Notdienste, {{country}}",
-    "elsewhere": "Gerade woanders?"
+    "inCountry": "Notdienste, {{country}}"
   },
   "crisis": {
     "title": "Krisenunterstützung",
@@ -51,7 +50,6 @@
     "videos": "Videos",
     "apps": "Empfohlene Apps",
     "findSupportHeading": "Unterstützung dort finden, wo du bist",
-    "inCountry": "Ressourcen in {{country}}",
     "globalResources": "Globale Ressourcen",
     "byCountry": "Ressourcen nach Land",
     "visitWebsite": "Webseite besuchen",
@@ -62,7 +60,6 @@
     "hospitalTip": "Kontaktieren Sie lokale Krankenhäuser oder Gesundheitsdienste für Notfallhilfe bei psychischen Problemen.",
     "generalEmergencyTip": "In vielen Ländern können allgemeine Notdienste (wie 911, 999 oder 112) helfen",
     "findHelpline": "Eine Helpline finden (findahelpline.com)",
-    "helplinesNearYou": "Hilfetelefone in Ihrer Nähe",
     "callTitle": "{{title}} unter {{phone}} anrufen"
   },
   "calm": {

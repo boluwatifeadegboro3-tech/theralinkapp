@@ -6262,5 +6262,10 @@
   "My courses": "Мої курси",
   "Carry on": "Продовжити",
   "Find another course": "Знайти інший курс",
-  "Courses made of short lessons.": "Курси з коротких уроків."
+  "Courses made of short lessons.": "Курси з коротких уроків.",
+  "Change country": "Змінити країну",
+  "Not sure where to start?": "Не знаєте, з чого почати?",
+  "Answer two guided questions": "Дайте відповідь на два навідні запитання",
+  "Numbers last checked: {{date}}": "Номери востаннє перевірено: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink — не екстрена служба, і за ним не стежать цілодобово."
 }

@@ -6262,5 +6262,10 @@
   "My courses": "என் பாடநெறிகள்",
   "Carry on": "தொடரவும்",
   "Find another course": "வேறு பாடநெறியைக் கண்டறியுங்கள்",
-  "Courses made of short lessons.": "சிறு பாடங்களைக் கொண்ட பாடநெறிகள்."
+  "Courses made of short lessons.": "சிறு பாடங்களைக் கொண்ட பாடநெறிகள்.",
+  "Change country": "நாட்டை மாற்றவும்",
+  "Not sure where to start?": "எங்கிருந்து தொடங்குவது என்று தெரியவில்லையா?",
+  "Answer two guided questions": "இரண்டு வழிகாட்டும் கேள்விகளுக்குப் பதிலளிக்கவும்",
+  "Numbers last checked: {{date}}": "எண்கள் கடைசியாகச் சரிபார்க்கப்பட்டது: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink ஒரு அவசர சேவை அல்ல, இது எல்லா நேரமும் கண்காணிக்கப்படுவதில்லை."
 }

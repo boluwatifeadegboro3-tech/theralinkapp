@@ -1760,7 +1760,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Відкриваємо ваш щоденник…",
     "backAriaLabel": "Назад",
-    "newJournalEntry": "Новий запис у щоденнику",
     "saving": "Збереження…",
     "save": "Зберегти",
     "titlePlaceholder": "Назва (необов'язково)",
@@ -1772,8 +1771,7 @@
     "untitledEntry": "Запис без назви",
     "putDownWellDone": "Записано. Молодці.",
     "niceStart": "Гарний початок.",
-    "couldNotSave": "Не вдалося зберегти",
-    "preferGuidedReflection": "Бажаєш натомість два скеровані запитання?"
+    "couldNotSave": "Не вдалося зберегти"
   },
   "journalEntryPage": {
     "backToHistory": "Історія",
@@ -2528,7 +2526,6 @@
     "moodOutOf10": "{{value}}/10"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera пропонує",
     "timePrompts": {
       "morning1": "Яким ви хочете, щоб сьогодні відчувався день?",
       "morning2": "Яка одна річ зробила б сьогодні легшим?",

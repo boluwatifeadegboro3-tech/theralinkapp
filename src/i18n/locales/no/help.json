@@ -20,8 +20,7 @@
     "emergencyServices": "Nødtjenester",
     "tapToCall": "Trykk på et nummer for å ringe. Hvis du er usikker på hvilket du skal bruke, prøv 112 (fungerer i mange land).",
     "callNumber": "Ring {{number}}",
-    "inCountry": "Nødetatene, {{country}}",
-    "elsewhere": "Et annet sted akkurat nå?"
+    "inCountry": "Nødetatene, {{country}}"
   },
   "crisis": {
     "title": "Krisestøtte",
@@ -50,7 +49,6 @@
     "videos": "Videoer",
     "apps": "Anbefalte apper",
     "findSupportHeading": "Finn støtte der du er",
-    "inCountry": "Ressurser i {{country}}",
     "globalResources": "Globale ressurser",
     "byCountry": "Ressurser etter land",
     "visitWebsite": "Besøk nettsiden",
@@ -61,7 +59,6 @@
     "hospitalTip": "Kontakt lokale sykehus eller helsetjenester for akutt psykisk helsehjelp",
     "generalEmergencyTip": "I mange land kan generelle nødtjenester (som 911, 999 eller 112) hjelpe",
     "findHelpline": "Finn en hjelpetelefon (findahelpline.com)",
-    "helplinesNearYou": "Hjelpetelefoner nær deg",
     "callTitle": "Ring {{title}} på {{phone}}"
   },
   "calm": {

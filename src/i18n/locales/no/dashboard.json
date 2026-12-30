@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Åpner dagboken din…",
     "backAriaLabel": "Tilbake",
-    "newJournalEntry": "Nytt dagbokinnlegg",
     "saving": "Lagrer…",
     "save": "Lagre",
     "titlePlaceholder": "Tittel (valgfritt)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Innlegg uten tittel",
     "putDownWellDone": "Lagt fra deg. Godt gjort.",
     "niceStart": "Fin start.",
-    "couldNotSave": "Kunne ikke lagre",
-    "preferGuidedReflection": "Foretrekker du heller to veiledede spørsmål?"
+    "couldNotSave": "Kunne ikke lagre"
   },
   "journalEntryPage": {
     "backToHistory": "Historikk",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "Privat. trykk for å dele med terapeut"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera foreslår",
     "timePrompts": {
       "morning1": "Hvordan vil du at dagen i dag skal føles?",
       "morning2": "Hva er den ene tingen som ville gjort dagen i dag lettere?",

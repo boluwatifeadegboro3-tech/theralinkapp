@@ -26,7 +26,7 @@ export function SharedSafetyPlanLink({ userId }: { userId?: string }) {
   }, [on, userId]);
   if (!made) return null;
   return (
-    <Link to="/my-therapist?tab=care&plan=safety" className="mb-8 flex min-h-[60px] items-center gap-3 rounded-2xl border border-border bg-card px-5 py-4 text-foreground hover:bg-muted/40">
+    <Link to="/my-therapist?tab=care&plan=safety" className="mb-4 flex min-h-[60px] items-center gap-3 rounded-2xl border border-border bg-card px-5 py-4 text-foreground hover:bg-muted/40">
       <Shield className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
       <span className="flex-1 text-[15px] font-semibold">{say('The safety plan you made with your therapist')}</span>
       <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />

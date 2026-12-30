@@ -6262,5 +6262,10 @@
   "My courses": "دوره‌های من",
   "Carry on": "ادامه بده",
   "Find another course": "پیدا کردن دوره‌ای دیگر",
-  "Courses made of short lessons.": "دوره‌هایی با درس‌های کوتاه."
+  "Courses made of short lessons.": "دوره‌هایی با درس‌های کوتاه.",
+  "Change country": "تغییر کشور",
+  "Not sure where to start?": "نمی‌دانی از کجا شروع کنی؟",
+  "Answer two guided questions": "به دو پرسش راهنما پاسخ بده",
+  "Numbers last checked: {{date}}": "آخرین بررسی شماره‌ها: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink خدمات اورژانسی نیست و همیشه زیر نظر نیست."
 }

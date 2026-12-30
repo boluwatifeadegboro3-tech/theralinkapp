@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Öppnar din dagbok…",
     "backAriaLabel": "Tillbaka",
-    "newJournalEntry": "Nytt dagboksinlägg",
     "saving": "Sparar…",
     "save": "Spara",
     "titlePlaceholder": "Titel (valfritt)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Namnlöst inlägg",
     "putDownWellDone": "Lagt ner. Bra jobbat.",
     "niceStart": "Bra start.",
-    "couldNotSave": "Det gick inte att spara",
-    "preferGuidedReflection": "Vill du hellre ha två guidade frågor istället?"
+    "couldNotSave": "Det gick inte att spara"
   },
   "journalEntryPage": {
     "backToHistory": "Historik",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "Privat. tryck för att dela med terapeut"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera föreslår",
     "timePrompts": {
       "morning1": "Vad vill du att idag ska kännas som?",
       "morning2": "Vad är den enda saken som skulle göra idag lättare?",

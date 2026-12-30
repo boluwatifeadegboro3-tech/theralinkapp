@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Άνοιγμα του ημερολογίου σας…",
     "backAriaLabel": "Πίσω",
-    "newJournalEntry": "Νέα καταχώριση ημερολογίου",
     "saving": "Αποθήκευση…",
     "save": "Αποθήκευση",
     "titlePlaceholder": "Τίτλος (προαιρετικό)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Καταχώριση χωρίς τίτλο",
     "putDownWellDone": "Το αφήσατε κάτω. Μπράβο.",
     "niceStart": "Ωραίο ξεκίνημα.",
-    "couldNotSave": "Δεν ήταν δυνατή η αποθήκευση",
-    "preferGuidedReflection": "Προτιμάτε δύο καθοδηγούμενες ερωτήσεις αντί γι' αυτό;"
+    "couldNotSave": "Δεν ήταν δυνατή η αποθήκευση"
   },
   "journalEntryPage": {
     "backToHistory": "Ιστορικό",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "Ιδιωτικό. Πατήστε για κοινοποίηση στον θεραπευτή"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Η Thera προτείνει",
     "timePrompts": {
       "morning1": "Πώς θέλετε να νιώσετε σήμερα;",
       "morning2": "Ποιο είναι το ένα πράγμα που θα έκανε τη σημερινή μέρα πιο εύκολη;",

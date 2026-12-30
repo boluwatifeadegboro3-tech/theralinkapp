@@ -20,8 +20,7 @@
     "emergencyServices": "Dịch vụ khẩn cấp",
     "tapToCall": "Chạm vào một số để gọi. Nếu bạn không chắc nên dùng số nào, hãy thử 112 (hoạt động ở nhiều quốc gia).",
     "callNumber": "Gọi {{number}}",
-    "inCountry": "Dịch vụ cấp cứu, {{country}}",
-    "elsewhere": "Hiện đang ở nơi khác?"
+    "inCountry": "Dịch vụ cấp cứu, {{country}}"
   },
   "crisis": {
     "title": "Hỗ trợ khủng hoảng",
@@ -51,7 +50,6 @@
     "videos": "Video",
     "apps": "Ứng dụng được đề xuất",
     "findSupportHeading": "Tìm sự hỗ trợ ở nơi bạn đang có mặt",
-    "inCountry": "Tài nguyên tại {{country}}",
     "globalResources": "Tài nguyên toàn cầu",
     "byCountry": "Tài nguyên theo quốc gia",
     "visitWebsite": "Truy cập trang web",
@@ -62,7 +60,6 @@
     "hospitalTip": "Liên hệ bệnh viện hoặc cơ sở y tế tại địa phương để được hỗ trợ sức khỏe tâm thần khẩn cấp",
     "generalEmergencyTip": "Tại nhiều quốc gia, dịch vụ khẩn cấp chung (như 911, 999, hoặc 112) có thể giúp đỡ",
     "findHelpline": "Tìm đường dây hỗ trợ (findahelpline.com)",
-    "helplinesNearYou": "Đường dây trợ giúp gần bạn",
     "callTitle": "Gọi {{title}} theo số {{phone}}"
   },
   "calm": {
