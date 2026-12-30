@@ -20,7 +20,6 @@ describe('therapist check-in rating lock', () => {
   it.each([
     'src/components/therapist/TherapistInsightsView.tsx',
     'src/components/therapist/ClientOverviewInsights.tsx',
-    'src/pages/TherapistClient.tsx',
   ])('%s reads the view, not check_ins', (file) => {
     const src = read(file);
     expect(src).not.toMatch(/from\(['"]check_ins['"]\)/);

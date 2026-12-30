@@ -229,101 +229,13 @@
     "filterQuiet": "Senyap"
   },
   "clientDetail": {
-    "openWorkspace": "Ruang Kerja",
     "flagConcern": "Benderakan kebimbangan",
-    "loadingCommunication": "Memuatkan komunikasi...",
-    "chatWith": "Bersembang dengan {{name}}",
-    "videoSessions": "Sesi Video",
-    "scheduleSession": "Jadualkan Sesi",
-    "loadingSessions": "Memuatkan sesi...",
-    "noUpcomingSessions": "Tiada sesi akan datang",
-    "scheduleFirstSession": "Jadualkan sesi pertama anda",
-    "noAssessmentsYet": "Belum ada penilaian klinikal",
-    "noAssessmentsBody": "Klien ini belum melengkapkan sebarang penilaian PHQ-9 atau GAD-7.",
-    "phq9": "PHQ-9 (Kemurungan)",
-    "gad7": "GAD-7 (Kebimbangan)",
-    "trend": {
-      "improving": "↓ Bertambah baik",
-      "worsening": "↑ Bertambah buruk",
-      "stable": "→ Stabil"
-    },
-    "accessDeniedTitle": "Akses ditolak",
-    "accessDeniedDesc": "Anda tidak mempunyai akses kepada data klien ini.",
-    "insightFallback": "Cerapan",
-    "sessionPrepUnavailableTitle": "Persediaan AI tidak tersedia",
-    "sessionPrepUnavailableDesc": "Klien ini telah mematikan perkongsian AI dengan ahli terapi mereka.",
     "errorTitle": "Ralat",
-    "sessionPrepErrorDesc": "Gagal menjana persediaan sesi. Sila cuba lagi.",
-    "cantLoadClient": "Kami tidak dapat memuatkan klien ini sekarang",
-    "cantLoadClientFallback": "Anda mungkin tidak mempunyai akses kepada klien ini, atau pautan itu sudah lapuk.",
-    "backToConsole": "Kembali ke konsol saya",
-    "tryAgain": "Cuba lagi",
-    "back": "Kembali",
     "clientFallback": "Klien",
-    "external": "Luar",
-    "generating": "Sedang menjana...",
-    "sessionPrep": "Persediaan Sesi",
-    "activeRiskFlag": "Bendera Risiko Aktif",
-    "activeRiskFlagBody": "Klien ini telah dibenderakan untuk potensi risiko. Semak aktiviti terkini mereka dengan teliti.",
-    "stats": {
-      "latestMood": "Mood Terkini",
-      "checkInsLabel": "Semakan (30h)",
-      "modulesDone": "Modul Selesai",
-      "pendingTasks": "Tugas Belum Selesai"
-    },
-    "externalBanner": "Ini ialah klien luar yang tidak berdaftar di Theralink. Nota sesi, tugasan dan penjadualan tersedia sepenuhnya. Data semakan, aktiviti kesejahteraan dan pemesejan dalam aplikasi memerlukan akaun Theralink.",
-    "tabs": {
-      "overview": "Gambaran Keseluruhan",
-      "assessments": "Penilaian",
-      "chat": "Sembang",
-      "checkins": "Semakan",
-      "assignments": "Tugasan",
-      "notes": "Nota Sesi",
-      "progress": "Kemajuan",
-      "beforeSession": "Sebelum sesi seterusnya"
-    },
-    "theraNoticed": "Thera perasan",
-    "theraNoticedDesc": "Corak terkini yang dikesan daripada aktiviti klien ini.",
-    "thirtyDayTrend": "Trend 30 Hari",
-    "mood": "Mood",
-    "stress": "Tekanan",
-    "focusAreas": "Bidang Fokus",
-    "focusAreasDesc": "Apa yang ditandakan oleh klien anda sebagai fokus mereka sekarang",
-    "focusAreasUpdated": " · dikemas kini {{date}}",
-    "clientGoals": "Matlamat Klien",
-    "clientGoalsDesc": "Ditetapkan sekali semasa mendaftar. Mungkin tidak mencerminkan fokus semasa mereka.",
-    "recentActions": "Tindakan terkini",
-    "recentActionsDesc": "Apa yang telah mereka lakukan antara sesi, dan sama ada ia membantu.",
     "helped": "Membantu",
     "didntHelp": "Tidak membantu",
-    "recentActivity": "Aktiviti Terkini",
-    "moduleFallback": "Modul",
-    "completedOn": "Diselesaikan {{date}}",
-    "noRecentModuleCompletions": "Tiada modul yang diselesaikan baru-baru ini",
-    "noCheckInsYet": "Belum ada semakan",
-    "noCheckInsBody": "Klien ini belum menghantar sebarang semakan dalam 30 hari yang lalu.",
-    "noAssignments": "Tiada tugasan",
-    "noAssignmentsBody": "Anda belum mencipta sebarang tugasan untuk klien ini.",
-    "createAssignment": "Cipta Tugasan",
-    "createdLabel": "Dicipta: {{date}}",
-    "dueLabel": "Tarikh akhir: {{date}}",
-    "completedLabel": "Diselesaikan: {{date}}",
-    "clientNotesLabel": "Nota klien:",
-    "trackProgress": "Kemajuan Laluan",
-    "noTrackProgress": "Belum ada kemajuan laluan",
-    "trackFallback": "Laluan",
-    "active": "Aktif",
-    "paused": "Dijeda",
-    "moduleCompletions": "Penyelesaian Modul",
-    "noModulesCompleted": "Belum ada modul diselesaikan",
-    "completedColonModule": "Diselesaikan: {{title}}",
-    "startedColonTrack": "Dimulakan: {{name}}",
-    "loadFailedFallback": "Sesuatu telah berlaku semasa memuatkan klien ini.",
-    "missingIdError": "Pautan klien ini tiada ID.",
     "loadAllFailedDesc": "Sesuatu telah berlaku semasa memuatkan butiran klien ini. Sila cuba lagi.",
-    "assessmentHistory": "Sejarah Penilaian",
     "intakeForm": {
-      "heading": "Borang pengambilan",
       "notSubmitted": "Klien ini belum menghantar borang pengambilan mereka.",
       "submittedOn": "Dihantar {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "Umur",
       "notAnswered": "Tidak dijawab"
     },
-    "notesAndPlan": "Ruang Kerja",
     "panel": {
       "assignExercise": "Tugaskan latihan",
       "more": "Lagi",
@@ -353,8 +264,7 @@
       "openWorkspace": "Buka ruang kerja penuh",
       "workspaceHint": "Pengambilan, nota, semakan dan bayaran ada dalam ruang kerja."
     },
-    "flagsMissing": "Bendera keselamatan tidak dapat dimuatkan. Jangan anggap ini bermakna semuanya selamat.",
-    "detailsMissing": "Sesetengah maklumat klien ini tidak dapat dimuatkan, mungkin termasuk bendera keselamatan. Jangan anggap halaman ini bermakna semuanya selamat."
+    "flagsMissing": "Bendera keselamatan tidak dapat dimuatkan. Jangan anggap ini bermakna semuanya selamat."
   },
   "invitationsPage": {
     "pageTitle": "Jemputan saya · Theralink",
@@ -1219,10 +1129,6 @@
     "nameLabel": "Nama",
     "countryLabel": "Negara"
   },
-  "clientTimeline": {
-    "title": "Garis Masa Klien",
-    "noActivity": "Belum ada aktiviti"
-  },
   "clientTriageList": {
     "heading": "Memerlukan Perhatian",
     "moreCount": "+{{count}} lagi",
@@ -1252,10 +1158,6 @@
     "title": "Kelayakan sedang disahkan semula",
     "onDate": " pada {{date}}",
     "body": "Anda telah mengemas kini butiran yang disahkan{{dateSuffix}}. Profil anda kekal disiarkan sementara pasukan klinikal kami menyemak perubahan itu. Biasanya dalam beberapa minit, sehingga 24 jam."
-  },
-  "feelingTagCloud": {
-    "title": "Corak Perasaan",
-    "noData": "Belum ada data perasaan"
   },
   "firstClientGuide": {
     "eyebrow": "Satu langkah untuk bermula",
@@ -1361,11 +1263,6 @@
     "safetyDescShort": "Disyorkan.",
     "addWindow": "Tambah tetingkap ketersediaan",
     "savesInstantly": "Ini disimpan serta-merta."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Klien",
-    "activeRiskFlag": "Bendera risiko aktif",
-    "viewDetails": "Lihat Butiran"
   },
   "sessionRequestsCard": {
     "filterAll": "Semua",
@@ -2409,11 +2306,7 @@
     "meta": {
       "title": "Selamat datang ke Theralink. Ahli Terapi",
       "description": "Lihat apa yang Theralink bantu anda lakukan."
-    },
-    "eyebrow": "Selamat datang ke Theralink",
-    "heading": "Konsol anda sudah sedia.",
-    "body": "Luangkan sedikit masa apabila anda bersedia. Semuanya telah disediakan untuk anda.",
-    "openConsole": "Buka konsol saya"
+    }
   },
   "marketplace": {
     "therapistFallback": "Ahli Terapi",

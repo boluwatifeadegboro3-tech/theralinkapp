@@ -6,6 +6,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { WorkspaceIntakeCard } from './WorkspaceIntakeCard';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 // Safety flags and the intake form for the Notes tab. Pure read: no write
 // path lives here. Check-in numbers are deliberately not shown.
@@ -27,6 +29,7 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
   const { t } = useTranslation('therapist');
   const [loading, setLoading] = useState(true);
   const [riskFlags, setRiskFlags] = useState<RiskFlagRow[]>([]);
+  const { failed, setFailed, attempt, retry } = useLoadAttempt();
 
   useEffect(() => {
     if (!user || !clientUserId) return;
@@ -40,13 +43,14 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
         p_client_id: clientUserId,
       });
       if (cancelled) return;
+      setFailed(!!flagsRes.error);
       setRiskFlags(((flagsRes.data as RiskFlagRow[]) || []).slice(0, 10));
       setLoading(false);
     };
 
     fetchAll();
     return () => { cancelled = true; };
-  }, [user, clientUserId]);
+  }, [user, clientUserId, attempt, setFailed]);
 
   const openFlags = riskFlags.filter((f) => !f.resolved);
   const resolvedFlags = riskFlags.filter((f) => f.resolved).slice(0, 3);
@@ -60,6 +64,7 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
         <Skeleton className="h-14 w-full rounded-[20px]" aria-label={t('workspace.clinicalContext.loading')} />
       ) : (
         <>
+          {failed && <LoadFailed onRetry={retry} className="border-destructive/30" message={t('communication:sessionRoom.briefMissing', 'Some of this could not load, which may include safety flags. Do not read it as all clear.')} />}
           {/* Open safety flags always come first and are never folded. */}
           {openFlags.length > 0 && (
             <div className="rounded-[20px] border border-destructive/30 bg-destructive/5 p-5">

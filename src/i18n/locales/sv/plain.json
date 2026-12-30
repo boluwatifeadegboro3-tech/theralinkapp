@@ -6264,5 +6264,21 @@
   "Change photo": "Byt foto",
   "Something else": "Något annat",
   "Add your pronouns": "Lägg till dina pronomen",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "När du är godkänd kan du lägga till en video, länkar och mer om din praktik från din profil."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "När du är godkänd kan du lägga till en video, länkar och mer om din praktik från din profil.",
+  "Check-up results": "Resultat från kontroller",
+  "None shared yet": "Inget delat ännu",
+  "{{score}} of {{max}}": "{{score}} av {{max}}",
+  "Reported thoughts of death or of hurting themselves": "Har berättat om tankar på döden eller på att skada sig själv",
+  "What they want help with": "Det de vill ha hjälp med",
+  "Steps they finished": "Steg de har slutfört",
+  "Practices you sent": "Övningar du har skickat",
+  "Write something down while you talk": "Skriv ner något medan ni pratar",
+  "Open the full page for {{name}}": "Öppna hela sidan för {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Du är godkänd, <name>{{name}}</name>.",
+  "You're approved.": "Du är godkänd.",
+  "Clients can find you now. Start by setting the hours you work.": "Klienter kan hitta dig nu. Börja med att ange dina arbetstider.",
+  "Set my hours": "Ange mina tider",
+  "You're not connected to this person": "Du är inte ansluten till den här personen",
+  "Only people you are connected to now have a page here.": "Bara personer du är ansluten till nu har en sida här.",
+  "See your clients": "Se dina klienter"
 }

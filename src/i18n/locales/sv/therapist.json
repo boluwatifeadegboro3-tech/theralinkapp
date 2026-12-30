@@ -229,101 +229,13 @@
     "filterQuiet": "Stilla"
   },
   "clientDetail": {
-    "openWorkspace": "Arbetsyta",
     "flagConcern": "Flagga en oro",
-    "loadingCommunication": "Läser in kommunikation...",
-    "chatWith": "Chatta med {{name}}",
-    "videoSessions": "Videosessioner",
-    "scheduleSession": "Schemalägg session",
-    "loadingSessions": "Läser in sessioner...",
-    "noUpcomingSessions": "Inga kommande sessioner",
-    "scheduleFirstSession": "Schemalägg din första session",
-    "noAssessmentsYet": "Inga kliniska bedömningar än",
-    "noAssessmentsBody": "Denna klient har inte slutfört några PHQ-9- eller GAD-7-bedömningar.",
-    "phq9": "PHQ-9 (depression)",
-    "gad7": "GAD-7 (ångest)",
-    "trend": {
-      "improving": "↓ Förbättras",
-      "worsening": "↑ Försämras",
-      "stable": "→ Stabil"
-    },
-    "accessDeniedTitle": "Åtkomst nekad",
-    "accessDeniedDesc": "Du har inte åtkomst till denna klients data.",
-    "insightFallback": "Insikt",
-    "sessionPrepUnavailableTitle": "AI-förberedelse inte tillgänglig",
-    "sessionPrepUnavailableDesc": "Denna klient har stängt av AI-delning med sin terapeut.",
     "errorTitle": "Fel",
-    "sessionPrepErrorDesc": "Det gick inte att generera sessionsförberedelse. Försök igen.",
-    "cantLoadClient": "Vi kan inte läsa in denna klient just nu",
-    "cantLoadClientFallback": "Du kan sakna åtkomst till denna klient, eller länken är inaktuell.",
-    "backToConsole": "Tillbaka till min konsol",
-    "tryAgain": "Försök igen",
-    "back": "Tillbaka",
     "clientFallback": "Klient",
-    "external": "Extern",
-    "generating": "Genererar...",
-    "sessionPrep": "Sessionsförberedelse",
-    "activeRiskFlag": "Aktiv riskflagga",
-    "activeRiskFlagBody": "Denna klient har flaggats för potentiell risk. Granska deras senaste aktivitet noggrant.",
-    "stats": {
-      "latestMood": "Senaste humör",
-      "checkInsLabel": "Incheckningar (30d)",
-      "modulesDone": "Slutförda moduler",
-      "pendingTasks": "Väntande uppgifter"
-    },
-    "externalBanner": "Det här är en extern klient som inte är registrerad på Theralink. Sessionsanteckningar, uppgifter och schemaläggning är fullt tillgängliga. Incheckningsdata, välmåendeaktivitet och meddelanden i appen kräver ett Theralink-konto.",
-    "tabs": {
-      "overview": "Översikt",
-      "assessments": "Bedömningar",
-      "chat": "Chatt",
-      "checkins": "Incheckningar",
-      "assignments": "Uppgifter",
-      "notes": "Sessionsanteckningar",
-      "progress": "Framsteg",
-      "beforeSession": "Före nästa session"
-    },
-    "theraNoticed": "Thera noterade",
-    "theraNoticedDesc": "Senaste mönster från denna klients aktivitet.",
-    "thirtyDayTrend": "30-dagars trend",
-    "mood": "Humör",
-    "stress": "Stress",
-    "focusAreas": "Fokusområden",
-    "focusAreasDesc": "Vad din klient för närvarande har markerat som sitt fokus",
-    "focusAreasUpdated": " · uppdaterad {{date}}",
-    "clientGoals": "Klientmål",
-    "clientGoalsDesc": "Satt en gång vid registrering. Kan inte återspegla deras aktuella fokus.",
-    "recentActions": "Senaste åtgärder",
-    "recentActionsDesc": "Vad de har gjort mellan sessioner, och om det hjälpte.",
     "helped": "Hjälpte",
     "didntHelp": "Hjälpte inte",
-    "recentActivity": "Senaste aktivitet",
-    "moduleFallback": "Modul",
-    "completedOn": "Slutförd {{date}}",
-    "noRecentModuleCompletions": "Inga senaste modulgenomföranden",
-    "noCheckInsYet": "Inga incheckningar än",
-    "noCheckInsBody": "Denna klient har inte skickat in några incheckningar under de senaste 30 dagarna.",
-    "noAssignments": "Inga uppgifter",
-    "noAssignmentsBody": "Du har inte skapat några uppgifter för denna klient än.",
-    "createAssignment": "Skapa uppgift",
-    "createdLabel": "Skapad: {{date}}",
-    "dueLabel": "Förfaller: {{date}}",
-    "completedLabel": "Slutförd: {{date}}",
-    "clientNotesLabel": "Klientanteckningar:",
-    "trackProgress": "Spårframsteg",
-    "noTrackProgress": "Inga spårframsteg än",
-    "trackFallback": "Spår",
-    "active": "Aktiv",
-    "paused": "Pausad",
-    "moduleCompletions": "Modulgenomföranden",
-    "noModulesCompleted": "Inga moduler slutförda än",
-    "completedColonModule": "Slutförd: {{title}}",
-    "startedColonTrack": "Startad: {{name}}",
-    "loadFailedFallback": "Något gick fel när denna klient laddades.",
-    "missingIdError": "Denna klientlänk saknar ett ID.",
     "loadAllFailedDesc": "Något gick fel när denna klients detaljer laddades. Försök igen.",
-    "assessmentHistory": "Bedömningshistorik",
     "intakeForm": {
-      "heading": "Intagsformulär",
       "notSubmitted": "Denna klient har inte skickat in sitt intagsformulär än.",
       "submittedOn": "Inskickad {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "Ålder",
       "notAnswered": "Inte besvarad"
     },
-    "notesAndPlan": "Arbetsyta",
     "panel": {
       "assignExercise": "Tilldela övning",
       "more": "Mer",
@@ -353,8 +264,7 @@
       "openWorkspace": "Öppna hela arbetsytan",
       "workspaceHint": "Intag, anteckningar, incheckningar och betalningar finns i arbetsytan."
     },
-    "flagsMissing": "Säkerhetsflaggorna kunde inte läsas in. Tolka det inte som att allt är lugnt.",
-    "detailsMissing": "Vissa av den här klientens uppgifter kunde inte läsas in, vilket kan omfatta säkerhetsflaggor. Tolka inte den här sidan som att allt är lugnt."
+    "flagsMissing": "Säkerhetsflaggorna kunde inte läsas in. Tolka det inte som att allt är lugnt."
   },
   "invitationsPage": {
     "pageTitle": "Mina inbjudningar · Theralink",
@@ -1205,10 +1115,6 @@
     "nameLabel": "Namn",
     "countryLabel": "Land"
   },
-  "clientTimeline": {
-    "title": "Klienttidslinje",
-    "noActivity": "Ingen aktivitet än"
-  },
   "clientTriageList": {
     "heading": "Kräver uppmärksamhet",
     "moreCount": "+{{count}} fler",
@@ -1238,10 +1144,6 @@
     "title": "Referenser under omverifiering",
     "onDate": " den {{date}}",
     "body": "Du uppdaterade en verifierad detalj{{dateSuffix}}. Din profil förblir live medan vårt kliniska team granskar ändringen. Vanligtvis inom minuter, upp till 24 timmar."
-  },
-  "feelingTagCloud": {
-    "title": "Känslomönster",
-    "noData": "Inga känslodata än"
   },
   "firstClientGuide": {
     "eyebrow": "Ett steg för att komma igång",
@@ -1347,11 +1249,6 @@
     "safetyDescShort": "Rekommenderas.",
     "addWindow": "Lägg till tillgänglighetstid",
     "savesInstantly": "Dessa sparas direkt."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Klient",
-    "activeRiskFlag": "Aktiv riskflagga",
-    "viewDetails": "Visa detaljer"
   },
   "sessionRequestsCard": {
     "filterAll": "Alla",
@@ -2387,11 +2284,7 @@
     "meta": {
       "title": "Välkommen till Theralink. Terapeut",
       "description": "Se vad Theralink hjälper dig göra."
-    },
-    "eyebrow": "Välkommen till Theralink",
-    "heading": "Din konsol är redo.",
-    "body": "Ta en stund när du är redo. Allt är inställt för dig.",
-    "openConsole": "Öppna min konsol"
+    }
   },
   "marketplace": {
     "therapistFallback": "Terapeut",

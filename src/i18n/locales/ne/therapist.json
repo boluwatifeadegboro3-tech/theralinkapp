@@ -229,101 +229,13 @@
     "filterQuiet": "शान्त"
   },
   "clientDetail": {
-    "openWorkspace": "कार्यस्थान",
     "flagConcern": "चिन्ता संकेत गर्नुहोस्",
-    "loadingCommunication": "सञ्चार लोड हुँदैछ...",
-    "chatWith": "{{name}} सँग च्याट",
-    "videoSessions": "भिडियो सत्रहरू",
-    "scheduleSession": "सत्र तालिकामा राख्नुहोस्",
-    "loadingSessions": "सत्रहरू लोड हुँदैछन्...",
-    "noUpcomingSessions": "कुनै आगामी सत्र छैन",
-    "scheduleFirstSession": "आफ्नो पहिलो सत्र तालिकामा राख्नुहोस्",
-    "noAssessmentsYet": "अहिलेसम्म कुनै क्लिनिकल मूल्याङ्कन छैन",
-    "noAssessmentsBody": "यो क्लाइन्टले कुनै PHQ-9 वा GAD-7 मूल्याङ्कन पूरा गर्नुभएको छैन।",
-    "phq9": "PHQ-9 (डिप्रेसन)",
-    "gad7": "GAD-7 (चिन्ता)",
-    "trend": {
-      "improving": "↓ सुधार हुँदै",
-      "worsening": "↑ बिग्रँदै",
-      "stable": "→ स्थिर"
-    },
-    "accessDeniedTitle": "पहुँच अस्वीकृत",
-    "accessDeniedDesc": "तपाईंसँग यो क्लाइन्टको डेटामा पहुँच छैन।",
-    "insightFallback": "अन्तर्दृष्टि",
-    "sessionPrepUnavailableTitle": "AI तयारी उपलब्ध छैन",
-    "sessionPrepUnavailableDesc": "यो क्लाइन्टले आफ्नो थेरापिस्टसँग AI साझेदारी बन्द गर्नुभएको छ।",
     "errorTitle": "त्रुटि",
-    "sessionPrepErrorDesc": "सत्र तयारी बनाउन असफल भयो। कृपया फेरि प्रयास गर्नुहोस्।",
-    "cantLoadClient": "हामी अहिले यो क्लाइन्ट लोड गर्न सक्दैनौं",
-    "cantLoadClientFallback": "तपाईंसँग यो क्लाइन्टको पहुँच नहुन सक्छ, वा लिङ्क पुरानो भएको हुन सक्छ।",
-    "backToConsole": "मेरो कन्सोलमा फर्कनुहोस्",
-    "tryAgain": "फेरि प्रयास गर्नुहोस्",
-    "back": "पछाडि",
     "clientFallback": "क्लाइन्ट",
-    "external": "बाह्य",
-    "generating": "बनाउँदै...",
-    "sessionPrep": "सत्र तयारी",
-    "activeRiskFlag": "सक्रिय जोखिम संकेत",
-    "activeRiskFlagBody": "यो क्लाइन्टलाई सम्भावित जोखिमका लागि संकेत गरिएको छ। उहाँको हालको गतिविधि ध्यानपूर्वक समीक्षा गर्नुहोस्।",
-    "stats": {
-      "latestMood": "पछिल्लो मुड",
-      "checkInsLabel": "चेक-इनहरू (30 दिन)",
-      "modulesDone": "पूरा भएका मोड्युलहरू",
-      "pendingTasks": "बाँकी कार्यहरू"
-    },
-    "externalBanner": "यो Theralink मा दर्ता नभएको बाहिरी क्लाइन्ट हो। सत्रका नोट, असाइनमेन्ट र तालिका पूर्ण रूपमा उपलब्ध छन्। चेक-इनको डेटा, स्वस्थता गतिविधि र एपभित्रका सन्देशका लागि Theralink खाता चाहिन्छ।",
-    "tabs": {
-      "overview": "अवलोकन",
-      "assessments": "मूल्याङ्कनहरू",
-      "chat": "च्याट",
-      "checkins": "चेक-इनहरू",
-      "assignments": "असाइनमेन्टहरू",
-      "notes": "सत्र नोटहरू",
-      "progress": "प्रगति",
-      "beforeSession": "अर्को सत्रअघि"
-    },
-    "theraNoticed": "Thera ले याद गर्‍यो",
-    "theraNoticedDesc": "यो क्लाइन्टको गतिविधिबाट देखिएका हालका ढाँचाहरू।",
-    "thirtyDayTrend": "30-दिने प्रवृत्ति",
-    "mood": "मुड",
-    "stress": "तनाव",
-    "focusAreas": "फोकस क्षेत्रहरू",
-    "focusAreasDesc": "तपाईंको क्लाइन्टले हाल आफ्नो फोकसको रूपमा चिन्ह लगाएका कुराहरू",
-    "focusAreasUpdated": " · {{date}} मा अपडेट",
-    "clientGoals": "क्लाइन्टका लक्ष्यहरू",
-    "clientGoalsDesc": "साइन अप गर्दा एक पटक तय गरिएको। हालको फोकस नझल्कन सक्छ।",
-    "recentActions": "हालका कार्यहरू",
-    "recentActionsDesc": "उहाँले सत्रहरूबीच के गर्नुभयो, र त्यसले मद्दत गर्‍यो कि गरेन।",
     "helped": "मद्दत गर्‍यो",
     "didntHelp": "मद्दत गरेन",
-    "recentActivity": "हालको गतिविधि",
-    "moduleFallback": "मोड्युल",
-    "completedOn": "{{date}} मा पूरा",
-    "noRecentModuleCompletions": "हालै कुनै मोड्युल पूरा भएको छैन",
-    "noCheckInsYet": "अहिलेसम्म कुनै चेक-इन छैन",
-    "noCheckInsBody": "यो क्लाइन्टले पछिल्लो 30 दिनमा कुनै चेक-इन पेस गर्नुभएको छैन।",
-    "noAssignments": "कुनै असाइनमेन्ट छैन",
-    "noAssignmentsBody": "तपाईंले अहिलेसम्म यो क्लाइन्टका लागि कुनै असाइनमेन्ट बनाउनुभएको छैन।",
-    "createAssignment": "असाइनमेन्ट बनाउनुहोस्",
-    "createdLabel": "बनाइएको: {{date}}",
-    "dueLabel": "म्याद: {{date}}",
-    "completedLabel": "पूरा: {{date}}",
-    "clientNotesLabel": "क्लाइन्टका नोटहरू:",
-    "trackProgress": "ट्र्याक प्रगति",
-    "noTrackProgress": "अहिलेसम्म कुनै ट्र्याक प्रगति छैन",
-    "trackFallback": "ट्र्याक",
-    "active": "सक्रिय",
-    "paused": "रोकिएको",
-    "moduleCompletions": "मोड्युल पूरा",
-    "noModulesCompleted": "अहिलेसम्म कुनै मोड्युल पूरा भएको छैन",
-    "completedColonModule": "पूरा: {{title}}",
-    "startedColonTrack": "सुरु: {{name}}",
-    "loadFailedFallback": "यो क्लाइन्ट लोड गर्दा केही गलत भयो।",
-    "missingIdError": "यो क्लाइन्ट लिङ्कमा ID छुटेको छ।",
     "loadAllFailedDesc": "यो क्लाइन्टको विवरण लोड गर्दा केही गलत भयो। कृपया फेरि प्रयास गर्नुहोस्।",
-    "assessmentHistory": "मूल्याङ्कनको इतिहास",
     "intakeForm": {
-      "heading": "इनटेक फारम",
       "notSubmitted": "यो क्लाइन्टले अहिलेसम्म आफ्नो इनटेक फारम पेस गर्नुभएको छैन।",
       "submittedOn": "{{date}} मा पेस गरिएको",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "उमेर",
       "notAnswered": "उत्तर दिइएको छैन"
     },
-    "notesAndPlan": "कार्यस्थान",
     "panel": {
       "assignExercise": "अभ्यास तोक्नुहोस्",
       "nextSession": "अर्को सत्र",
@@ -353,8 +264,7 @@
       "openWorkspace": "पूरा कार्यक्षेत्र खोल्नुहोस्",
       "workspaceHint": "प्रारम्भिक जानकारी, नोट, चेक-इन र भुक्तानीहरू कार्यक्षेत्रमा छन्।"
     },
-    "flagsMissing": "सुरक्षा संकेतहरू लोड हुन सकेनन्। यसलाई सबै ठीक छ भनी नबुझ्नुहोस्।",
-    "detailsMissing": "यो क्लाइन्टको केही जानकारी लोड हुन सकेन, जसमा सुरक्षा संकेतहरू पनि हुन सक्छन्। यो पृष्ठलाई सबै ठीक छ भनी नबुझ्नुहोस्।"
+    "flagsMissing": "सुरक्षा संकेतहरू लोड हुन सकेनन्। यसलाई सबै ठीक छ भनी नबुझ्नुहोस्।"
   },
   "invitationsPage": {
     "pageTitle": "मेरा निम्ताहरू · Theralink",
@@ -1219,10 +1129,6 @@
     "nameLabel": "नाम",
     "countryLabel": "देश"
   },
-  "clientTimeline": {
-    "title": "क्लाइन्ट समयरेखा",
-    "noActivity": "अहिलेसम्म कुनै गतिविधि छैन"
-  },
   "clientTriageList": {
     "heading": "ध्यान आवश्यक",
     "moreCount": "+{{count}} थप",
@@ -1252,10 +1158,6 @@
     "title": "प्रमाणपत्रहरू पुनः प्रमाणीकरणमा",
     "onDate": " {{date}} मा",
     "body": "तपाईंले{{dateSuffix}} एउटा प्रमाणित विवरण अपडेट गर्नुभयो। हाम्रो क्लिनिकल टोलीले परिवर्तन समीक्षा गर्दा तपाईंको प्रोफाइल लाइभ नै रहन्छ। सामान्यतया केही मिनेटभित्र, बढीमा 24 घण्टा।"
-  },
-  "feelingTagCloud": {
-    "title": "भावनाका ढाँचाहरू",
-    "noData": "अहिलेसम्म कुनै भावना डेटा छैन"
   },
   "firstClientGuide": {
     "eyebrow": "सुरु गर्न एउटा कदम",
@@ -1361,11 +1263,6 @@
     "safetyDescShort": "सिफारिस गरिएको।",
     "addWindow": "उपलब्ध हुने समय थप्नुहोस्",
     "savesInstantly": "यी तुरुन्तै सुरक्षित हुन्छन्।"
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "क्लाइन्ट",
-    "activeRiskFlag": "सक्रिय जोखिम संकेत",
-    "viewDetails": "विवरण हेर्नुहोस्"
   },
   "sessionRequestsCard": {
     "filterAll": "सबै",
@@ -2409,11 +2306,7 @@
     "meta": {
       "title": "Theralink मा स्वागत छ। थेरापिस्ट",
       "description": "Theralink ले तपाईंलाई के गर्न मद्दत गर्छ हेर्नुहोस्।"
-    },
-    "eyebrow": "Theralink मा स्वागत छ",
-    "heading": "तपाईंको कन्सोल तयार छ।",
-    "body": "तयार हुँदा एकछिन लिनुहोस्। तपाईंका लागि सबै सेटअप गरिएको छ।",
-    "openConsole": "मेरो कन्सोल खोल्नुहोस्"
+    }
   },
   "marketplace": {
     "therapistFallback": "थेरापिस्ट",

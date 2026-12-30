@@ -100,100 +100,12 @@
     "filterQuiet": "शांत"
   },
   "clientDetail": {
-    "openWorkspace": "कार्यस्थान",
-    "accessDeniedDesc": "आपके पास इस क्लाइंट के डेटा तक पहुंच नहीं है।",
-    "accessDeniedTitle": "पहुंच अस्वीकृत",
-    "active": "सक्रिय",
-    "activeRiskFlag": "सक्रिय जोखिम फ़्लैग",
-    "activeRiskFlagBody": "इस क्लाइंट को संभावित जोखिम के लिए फ़्लैग किया गया है। उनकी हाल की गतिविधि को ध्यान से देखें।",
-    "back": "वापस",
-    "backToConsole": "मेरे कंसोल पर वापस जाएं",
-    "cantLoadClient": "हम अभी इस क्लाइंट को लोड नहीं कर सकते",
-    "cantLoadClientFallback": "हो सकता है आपके पास इस क्लाइंट तक पहुंच न हो, या लिंक पुराना हो।",
-    "chatWith": "{{name}} के साथ चैट करें",
     "clientFallback": "क्लाइंट",
-    "clientGoals": "क्लाइंट के लक्ष्य",
-    "clientGoalsDesc": "साइनअप पर एक बार तय किए गए — हो सकता है उनके वर्तमान फ़ोकस को न दर्शाएं।",
-    "clientNotesLabel": "क्लाइंट के नोट्स:",
-    "completedColonModule": "पूर्ण: {{title}}",
-    "completedLabel": "पूर्ण: {{date}}",
-    "completedOn": "{{date}} को पूर्ण हुआ",
-    "createAssignment": "असाइनमेंट बनाएं",
-    "createdLabel": "बनाया गया: {{date}}",
     "didntHelp": "मदद नहीं मिली",
-    "dueLabel": "देय: {{date}}",
     "errorTitle": "त्रुटि",
-    "external": "बाहरी",
-    "externalBanner": "यह एक बाहरी क्लाइंट है जो Theralink पर रजिस्टर नहीं है। सेशन नोट्स, असाइनमेंट और शेड्यूलिंग पूरी तरह उपलब्ध हैं। चेक-इन डेटा, वेलबीइंग गतिविधि और ऐप के अंदर संदेश के लिए Theralink खाता ज़रूरी है।",
-    "focusAreas": "फ़ोकस क्षेत्र",
-    "focusAreasDesc": "आपके क्लाइंट ने अभी अपना फ़ोकस क्या चिह्नित किया है",
-    "focusAreasUpdated": " — {{date}} को अपडेट किया गया",
-    "gad7": "GAD-7 (चिंता)",
-    "generating": "बनाया जा रहा है...",
     "helped": "मदद मिली",
-    "insightFallback": "अंतर्दृष्टि",
-    "loadFailedFallback": "इस क्लाइंट को लोड करने में कुछ गलत हो गया।",
-    "loadingCommunication": "संचार लोड हो रहा है...",
-    "loadingSessions": "सत्र लोड हो रहे हैं...",
-    "missingIdError": "इस क्लाइंट लिंक में एक ID गुम है।",
-    "moduleCompletions": "मॉड्यूल पूर्णताएं",
-    "moduleFallback": "मॉड्यूल",
-    "mood": "मूड",
-    "noAssessmentsBody": "इस क्लाइंट ने कोई PHQ-9 या GAD-7 मूल्यांकन पूरा नहीं किया है।",
-    "noAssessmentsYet": "अभी तक कोई क्लिनिकल मूल्यांकन नहीं",
-    "noAssignments": "कोई असाइनमेंट नहीं",
-    "noAssignmentsBody": "आपने अभी तक इस क्लाइंट के लिए कोई असाइनमेंट नहीं बनाया है।",
-    "noCheckInsBody": "इस क्लाइंट ने पिछले 30 दिनों में कोई चेक-इन जमा नहीं किया है।",
-    "noCheckInsYet": "अभी तक कोई चेक-इन नहीं",
-    "noModulesCompleted": "अभी तक कोई मॉड्यूल पूरा नहीं हुआ",
-    "noRecentModuleCompletions": "कोई हाल की मॉड्यूल पूर्णता नहीं",
-    "noTrackProgress": "अभी तक कोई ट्रैक प्रगति नहीं",
-    "noUpcomingSessions": "कोई आगामी सत्र नहीं",
-    "paused": "रोका गया",
-    "phq9": "PHQ-9 (अवसाद)",
-    "recentActions": "हाल की कार्रवाइयां",
-    "recentActionsDesc": "उन्होंने सत्रों के बीच क्या किया, और क्या इससे मदद मिली।",
-    "recentActivity": "हाल की गतिविधि",
-    "scheduleFirstSession": "अपना पहला सत्र शेड्यूल करें",
-    "scheduleSession": "सत्र शेड्यूल करें",
-    "sessionPrep": "सत्र तैयारी",
-    "sessionPrepErrorDesc": "सत्र तैयारी बनाने में विफल। कृपया फिर से प्रयास करें।",
-    "sessionPrepUnavailableDesc": "इस क्लाइंट ने अपने थेरेपिस्ट के साथ AI साझाकरण बंद कर दिया है।",
-    "sessionPrepUnavailableTitle": "AI तैयारी अनुपलब्ध",
-    "startedColonTrack": "शुरू किया: {{name}}",
-    "stats": {
-      "checkInsLabel": "चेक-इन (30 दिन)",
-      "latestMood": "नवीनतम मूड",
-      "modulesDone": "पूरे किए गए मॉड्यूल",
-      "pendingTasks": "लंबित कार्य"
-    },
-    "stress": "तनाव",
-    "tabs": {
-      "assessments": "मूल्यांकन",
-      "assignments": "असाइनमेंट",
-      "chat": "चैट",
-      "checkins": "चेक-इन",
-      "notes": "सत्र नोट्स",
-      "overview": "अवलोकन",
-      "progress": "प्रगति",
-      "beforeSession": "अगले सेशन से पहले"
-    },
-    "theraNoticed": "थेरा ने देखा",
-    "theraNoticedDesc": "इस क्लाइंट की गतिविधि से सामने आए हाल के पैटर्न।",
-    "thirtyDayTrend": "30-दिन का रुझान",
-    "trackFallback": "ट्रैक",
-    "trackProgress": "ट्रैक प्रगति",
-    "trend": {
-      "improving": "↓ सुधर रहा है",
-      "stable": "→ स्थिर",
-      "worsening": "↑ बिगड़ रहा है"
-    },
-    "tryAgain": "फिर से प्रयास करें",
-    "videoSessions": "वीडियो सत्र",
     "loadAllFailedDesc": "इस क्लाइंट का विवरण लोड करने में कुछ गलत हो गया। कृपया पुनः प्रयास करें।",
-    "assessmentHistory": "आकलन इतिहास",
     "intakeForm": {
-      "heading": "इनटेक फ़ॉर्म",
       "notSubmitted": "इस क्लाइंट ने अभी तक अपना इनटेक फ़ॉर्म सबमिट नहीं किया है।",
       "submittedOn": "{{date}} पर सबमिट किया गया",
       "fields": {
@@ -207,7 +119,6 @@
       "notAnswered": "जवाब नहीं दिया गया"
     },
     "flagConcern": "चिंता दर्ज करें",
-    "notesAndPlan": "वर्कस्पेस",
     "panel": {
       "assignExercise": "अभ्यास असाइन करें",
       "more": "और",
@@ -224,8 +135,7 @@
       "openWorkspace": "पूरा वर्कस्पेस खोलें",
       "workspaceHint": "इनटेक, नोट्स, चेक-इन और भुगतान वर्कस्पेस में हैं।"
     },
-    "flagsMissing": "सुरक्षा फ़्लैग लोड नहीं हो सके। इसे \"सब ठीक है\" न समझें।",
-    "detailsMissing": "इस क्लाइंट की कुछ जानकारी लोड नहीं हो सकी, जिसमें सुरक्षा फ़्लैग हो सकते हैं। इस पेज को \"सब ठीक है\" न समझें।"
+    "flagsMissing": "सुरक्षा फ़्लैग लोड नहीं हो सके। इसे \"सब ठीक है\" न समझें।"
   },
   "invite": {
     "title": "क्लाइंट को आमंत्रित करें",
@@ -977,10 +887,6 @@
     "nameLabel": "नाम",
     "countryLabel": "देश"
   },
-  "clientTimeline": {
-    "noActivity": "अभी तक कोई गतिविधि नहीं",
-    "title": "क्लाइंट टाइमलाइन"
-  },
   "clientTriageList": {
     "clientFallback": "क्लाइंट",
     "heading": "ध्यान देने योग्य",
@@ -1149,10 +1055,6 @@
       "todayRemaining": "आज",
       "vsPrevWeek": "पिछले सप्ताह की तुलना में"
     }
-  },
-  "feelingTagCloud": {
-    "noData": "अभी तक कोई भावना डेटा नहीं",
-    "title": "भावना पैटर्न"
   },
   "findSupportPage": {
     "aBitAboutLookingFor": "आप क्या ढूंढ रहे हैं इसके बारे में थोड़ा सा",
@@ -1920,11 +1822,6 @@
     "safetyDescShort": "सुझाया गया।",
     "addWindow": "उपलब्धता का समय जोड़ें",
     "savesInstantly": "ये तुरंत सेव हो जाते हैं।"
-  },
-  "riskFlagClientCard": {
-    "activeRiskFlag": "सक्रिय जोखिम फ़्लैग",
-    "clientFallback": "क्लाइंट",
-    "viewDetails": "विवरण देखें"
   },
   "sessionRequestsCard": {
     "accept": "स्वीकार करें",
@@ -3147,14 +3044,10 @@
     "usageCount": "{{current}} / {{limit}} क्लाइंट"
   },
   "welcome": {
-    "body": "जब आप तैयार हों तब एक पल निकालें। सब कुछ आपके लिए तैयार है।",
-    "eyebrow": "Theralink में आपका स्वागत है",
-    "heading": "आपका कंसोल तैयार है।",
     "meta": {
       "description": "देखें Theralink आपकी क्या मदद करता है।",
       "title": "Theralink में आपका स्वागत है। थेरेपिस्ट"
-    },
-    "openConsole": "मेरा कंसोल खोलें"
+    }
   },
   "currencyOptions": {
     "GBP": "GBP, {{symbol}} ब्रिटिश पाउंड",

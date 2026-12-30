@@ -229,101 +229,13 @@
     "filterQuiet": "較少活動"
   },
   "clientDetail": {
-    "openWorkspace": "工作區",
     "flagConcern": "標記疑慮",
-    "loadingCommunication": "正在載入溝通記錄...",
-    "chatWith": "與 {{name}} 聊天",
-    "videoSessions": "影片療程",
-    "scheduleSession": "安排療程",
-    "loadingSessions": "正在載入療程...",
-    "noUpcomingSessions": "暫無即將到來的療程",
-    "scheduleFirstSession": "安排您的第一次療程",
-    "noAssessmentsYet": "暫無臨床評估",
-    "noAssessmentsBody": "該客戶尚未完成任何 PHQ-9 或 GAD-7 評估。",
-    "phq9": "PHQ-9（抑鬱症）",
-    "gad7": "GAD-7（焦慮症）",
-    "trend": {
-      "improving": "↓ 正在改善",
-      "worsening": "↑ 正在惡化",
-      "stable": "→ 保持穩定"
-    },
-    "accessDeniedTitle": "訪問被拒絕",
-    "accessDeniedDesc": "您無權訪問該客戶的資料。",
-    "insightFallback": "洞察",
-    "sessionPrepUnavailableTitle": "AI 準備不可用",
-    "sessionPrepUnavailableDesc": "該客戶已關閉與治療師的 AI 共享功能。",
     "errorTitle": "出錯了",
-    "sessionPrepErrorDesc": "生成療程準備失敗，請重試。",
-    "cantLoadClient": "我們目前無法載入該客戶資訊",
-    "cantLoadClientFallback": "您可能無權訪問此客戶，或此連結已過期。",
-    "backToConsole": "返回我的控制檯",
-    "tryAgain": "重試",
-    "back": "返回",
     "clientFallback": "客戶",
-    "external": "外部客戶",
-    "generating": "正在生成...",
-    "sessionPrep": "療程準備",
-    "activeRiskFlag": "活躍風險標記",
-    "activeRiskFlagBody": "該客戶已被標記為潛在風險，請仔細審查其近期活動。",
-    "stats": {
-      "latestMood": "最新心情",
-      "checkInsLabel": "簽到次數（30 天）",
-      "modulesDone": "已完成模組",
-      "pendingTasks": "待處理任務"
-    },
-    "externalBanner": "這是未在 Theralink 註冊的外部客戶。療程筆記、指派作業和排程功能皆可完整使用。簽到資料、身心健康活動和應用程式內訊息需要 Theralink 帳戶。",
-    "tabs": {
-      "overview": "概覽",
-      "assessments": "評估",
-      "chat": "聊天",
-      "checkins": "簽到",
-      "assignments": "任務",
-      "notes": "療程筆記",
-      "progress": "進展",
-      "beforeSession": "下次療程前"
-    },
-    "theraNoticed": "Thera 注意到",
-    "theraNoticedDesc": "從該客戶近期活動中浮現出的模式。",
-    "thirtyDayTrend": "30 天趨勢",
-    "mood": "心情",
-    "stress": "壓力",
-    "focusAreas": "關注領域",
-    "focusAreasDesc": "您的客戶當前標記的關注方向",
-    "focusAreasUpdated": " — 更新於 {{date}}",
-    "clientGoals": "客戶目標",
-    "clientGoalsDesc": "在註冊時設定一次——可能不反映其當前的關注方向。",
-    "recentActions": "近期行動",
-    "recentActionsDesc": "他們在療程之間做了什麼，以及是否有幫助。",
     "helped": "有幫助",
     "didntHelp": "沒有幫助",
-    "recentActivity": "近期活動",
-    "moduleFallback": "模組",
-    "completedOn": "完成於 {{date}}",
-    "noRecentModuleCompletions": "近期沒有完成的模組",
-    "noCheckInsYet": "暫無簽到記錄",
-    "noCheckInsBody": "該客戶在過去 30 天內沒有提交任何簽到。",
-    "noAssignments": "暫無任務",
-    "noAssignmentsBody": "您還沒有為該客戶建立任何任務。",
-    "createAssignment": "建立任務",
-    "createdLabel": "建立於：{{date}}",
-    "dueLabel": "截止日期：{{date}}",
-    "completedLabel": "完成於：{{date}}",
-    "clientNotesLabel": "客戶備註：",
-    "trackProgress": "課程進展",
-    "noTrackProgress": "暫無課程進展",
-    "trackFallback": "課程",
-    "active": "進行中",
-    "paused": "已暫停",
-    "moduleCompletions": "已完成模組",
-    "noModulesCompleted": "尚未完成任何模組",
-    "completedColonModule": "已完成：{{title}}",
-    "startedColonTrack": "已開始：{{name}}",
-    "loadFailedFallback": "載入該客戶資訊時出現問題。",
-    "missingIdError": "該客戶連結缺少 ID。",
     "loadAllFailedDesc": "載入該客戶的詳細資訊時出現問題。請重試。",
-    "assessmentHistory": "評估歷史",
     "intakeForm": {
-      "heading": "接診表",
       "notSubmitted": "該客戶尚未提交接診表。",
       "submittedOn": "提交於{{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "年齡",
       "notAnswered": "未回答"
     },
-    "notesAndPlan": "工作區",
     "panel": {
       "assignExercise": "分配練習",
       "more": "更多",
@@ -353,8 +264,7 @@
       "openWorkspace": "開啟完整工作區",
       "workspaceHint": "接診資料、筆記、簽到和付款紀錄都在工作區中。"
     },
-    "flagsMissing": "無法載入安全標記。請勿視為一切正常。",
-    "detailsMissing": "這位客戶的部分資訊無法載入，其中可能包括安全標記。請勿將本頁視為一切正常。"
+    "flagsMissing": "無法載入安全標記。請勿視為一切正常。"
   },
   "invitationsPage": {
     "pageTitle": "我的邀請 · Theralink",
@@ -1205,10 +1115,6 @@
     "nameLabel": "名稱",
     "countryLabel": "國家"
   },
-  "clientTimeline": {
-    "title": "客戶時間線",
-    "noActivity": "暫無活動記錄"
-  },
   "clientTriageList": {
     "heading": "需要關注",
     "moreCount": "還有 {{count}} 位",
@@ -1238,10 +1144,6 @@
     "title": "資質正在重新驗證中",
     "onDate": " 於 {{date}}",
     "body": "您更新了一項已驗證的資訊{{dateSuffix}}。在我們的臨床團隊稽核該變更期間，您的檔案仍會保持上線——通常在幾分鐘內完成，最長不超過 24 小時。"
-  },
-  "feelingTagCloud": {
-    "title": "情緒模式",
-    "noData": "暫無情緒資料"
   },
   "firstClientGuide": {
     "eyebrow": "開始使用的第一步",
@@ -1347,11 +1249,6 @@
     "safetyDescShort": "建議開啟。",
     "addWindow": "新增可聯絡時段",
     "savesInstantly": "這些設定會立即儲存。"
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "客戶",
-    "activeRiskFlag": "活躍風險標記",
-    "viewDetails": "檢視詳情"
   },
   "sessionRequestsCard": {
     "filterAll": "全部",
@@ -2387,11 +2284,7 @@
     "meta": {
       "title": "歡迎使用 Theralink——治療師",
       "description": "瞭解 Theralink 能幫您做什麼。"
-    },
-    "eyebrow": "歡迎使用 Theralink",
-    "heading": "您的控制檯已準備就緒。",
-    "body": "準備好後，花點時間看看吧，一切都已為您設定妥當。",
-    "openConsole": "開啟我的控制檯"
+    }
   },
   "marketplace": {
     "therapistFallback": "治療師",

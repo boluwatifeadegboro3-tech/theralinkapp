@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Hampir setiap hari"
   },
   "results": {
-    "title": "Hasil Anda",
     "score": "Skor",
     "severity": "Tingkat Keparahan",
     "minimal": "Minimal",
@@ -39,20 +38,13 @@
     "improvement": "Peningkatan",
     "decline": "Penurunan",
     "noChange": "Tidak Ada Perubahan",
-    "yourScore": "Skor Anda",
     "zoneHealthy": "Sehat",
-    "trendImproving": "Membaik",
-    "trendNeedsAttention": "Perlu perhatian",
-    "trendStable": "Stabil",
-    "subscaleScores": "Skor Subskala",
     "dass21Norm": "Skor digandakan untuk menyesuaikan norma DASS-42 (pengali ×2 diterapkan)",
     "subscaleDepression": "Depresi",
     "subscaleAnxiety": "Kecemasan",
     "subscaleStress": "Stres",
     "yourResponses": "Jawaban Anda",
     "notAvailable": "T/A",
-    "disclaimerLabel": "Penafian:",
-    "disclaimerText": "Alat skrining ini bukan instrumen diagnostik. Hasil harus didiskusikan dengan penyedia layanan kesehatan yang berkualifikasi untuk evaluasi yang tepat dan rekomendasi pengobatan.",
     "selfHarmTitle": "Anda memberi tahu kami bahwa Anda pernah berpikir untuk menyakiti diri sendiri",
     "selfHarmBody": "Terima kasih sudah jujur. Anda berhak mendapat dukungan untuk ini, apa pun hasil skornya. Silakan bicara dengan seseorang hari ini. Jika Anda mungkin bertindak atas pikiran ini, hubungi layanan darurat sekarang.",
     "selfHarmPlan": "Buka bantuan krisis dan rencana koping krisis saya"
@@ -69,10 +61,6 @@
     "text": "Penilaian ini hanya untuk tujuan skrining dan bukan merupakan diagnosis medis. Silakan konsultasikan dengan profesional kesehatan untuk evaluasi yang tepat."
   },
   "history": {
-    "cardTitle": "Riwayat Penilaian",
-    "countLabel": "{{count}} penilaian {{name}}",
-    "noneYet": "Belum ada penilaian {{name}}",
-    "takeFirst": "Lakukan Penilaian Pertama Anda",
     "scoreLabel": "Skor: {{score}}/{{max}}"
   },
   "questionnaire": {

@@ -25,7 +25,6 @@
     "nearlyEveryDay": "लगभग हर दिन"
   },
   "results": {
-    "title": "आपके परिणाम",
     "score": "स्कोर",
     "severity": "गंभीरता स्तर",
     "minimal": "न्यूनतम",
@@ -39,20 +38,13 @@
     "improvement": "सुधार",
     "decline": "गिरावट",
     "noChange": "कोई बदलाव नहीं",
-    "yourScore": "आपका स्कोर",
     "zoneHealthy": "स्वस्थ",
-    "trendImproving": "सुधार हो रहा है",
-    "trendNeedsAttention": "ध्यान देने की ज़रूरत है",
-    "trendStable": "स्थिर",
-    "subscaleScores": "उप-स्केल स्कोर",
     "dass21Norm": "DASS-42 मानक से मेल खाने के लिए स्कोर दोगुने किए जाते हैं (×2 गुणक लागू)",
     "subscaleDepression": "अवसाद",
     "subscaleAnxiety": "चिंता",
     "subscaleStress": "तनाव",
     "yourResponses": "आपके उत्तर",
     "notAvailable": "उपलब्ध नहीं",
-    "disclaimerLabel": "अस्वीकरण:",
-    "disclaimerText": "यह स्क्रीनिंग उपकरण एक निदान उपकरण नहीं है। उचित मूल्यांकन और उपचार सिफारिशों के लिए परिणामों पर एक योग्य स्वास्थ्य सेवा प्रदाता के साथ चर्चा की जानी चाहिए।",
     "selfHarmTitle": "आपने बताया कि आपको खुद को चोट पहुँचाने के विचार आए हैं",
     "selfHarmBody": "सच बताने के लिए धन्यवाद। आपका स्कोर जो भी हो, आप इसमें सहारे के हकदार हैं। कृपया आज ही किसी से बात करें। अगर आप इन विचारों पर अमल कर सकते हैं, तो अभी आपातकालीन सेवाओं को कॉल करें।",
     "selfHarmPlan": "संकट सहायता और मेरा सुरक्षा प्लान खोलें"
@@ -104,11 +96,7 @@
     "lastResult": "पिछला: {{result}}"
   },
   "history": {
-    "cardTitle": "मूल्यांकन इतिहास",
-    "countLabel": "{{count}} {{name}} मूल्यांकन",
-    "noneYet": "अभी तक कोई {{name}} मूल्यांकन नहीं",
-    "scoreLabel": "स्कोर: {{score}}/{{max}}",
-    "takeFirst": "अपना पहला मूल्यांकन लें"
+    "scoreLabel": "स्कोर: {{score}}/{{max}}"
   },
   "questionnaire": {
     "completeAssessment": "मूल्यांकन पूरा करें",

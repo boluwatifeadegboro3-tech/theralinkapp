@@ -6264,5 +6264,21 @@
   "Change photo": "Changer la photo",
   "Something else": "Autre chose",
   "Add your pronouns": "Ajouter vos pronoms",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Une fois votre candidature approuvée, vous pourrez ajouter une vidéo, des liens et plus d'informations sur votre pratique depuis votre profil."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Une fois votre candidature approuvée, vous pourrez ajouter une vidéo, des liens et plus d'informations sur votre pratique depuis votre profil.",
+  "Check-up results": "Résultats des bilans",
+  "None shared yet": "Rien de partagé pour le moment",
+  "{{score}} of {{max}}": "{{score}} sur {{max}}",
+  "Reported thoughts of death or of hurting themselves": "A signalé des pensées de mort ou de se faire du mal",
+  "What they want help with": "Ce pour quoi ils veulent de l'aide",
+  "Steps they finished": "Étapes terminées",
+  "Practices you sent": "Exercices que vous avez envoyés",
+  "Write something down while you talk": "Notez quelque chose pendant que vous parlez",
+  "Open the full page for {{name}}": "Ouvrir la page complète de {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Votre candidature est approuvée, <name>{{name}}</name>.",
+  "You're approved.": "Votre candidature est approuvée.",
+  "Clients can find you now. Start by setting the hours you work.": "Les clients peuvent maintenant vous trouver. Commencez par indiquer vos heures de travail.",
+  "Set my hours": "Indiquer mes heures",
+  "You're not connected to this person": "Vous n'êtes pas en lien avec cette personne",
+  "Only people you are connected to now have a page here.": "Seules les personnes avec qui vous êtes en lien actuellement ont une page ici.",
+  "See your clients": "Voir vos clients"
 }

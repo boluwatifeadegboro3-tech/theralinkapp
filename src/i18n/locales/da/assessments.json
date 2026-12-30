@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Næsten hver dag"
   },
   "results": {
-    "title": "Dine resultater",
     "score": "Score",
     "severity": "Sværhedsgrad",
     "minimal": "Minimal",
@@ -39,20 +38,13 @@
     "improvement": "Forbedring",
     "decline": "Forværring",
     "noChange": "Ingen forandring",
-    "yourScore": "Din score",
     "zoneHealthy": "Sund",
-    "trendImproving": "Forbedres",
-    "trendNeedsAttention": "Kræver opmærksomhed",
-    "trendStable": "Stabil",
-    "subscaleScores": "Underskalascorer",
     "dass21Norm": "Scorer fordobles for at matche DASS-42-normen (×2-multiplikator anvendt)",
     "subscaleDepression": "Depression",
     "subscaleAnxiety": "Angst",
     "subscaleStress": "Stress",
     "yourResponses": "Dine svar",
     "notAvailable": "Ikke tilgængelig",
-    "disclaimerLabel": "Ansvarsfraskrivelse:",
-    "disclaimerText": "Dette screeningsværktøj er ikke et diagnostisk instrument. Resultater bør drøftes med en kvalificeret sundhedsperson for korrekt vurdering og behandlingsanbefalinger.",
     "selfHarmTitle": "Du har fortalt os, at du har haft tanker om at gøre skade på dig selv",
     "selfHarmBody": "Tak, fordi du er ærlig. Du fortjener støtte til dette, uanset hvad din score siger. Tal med nogen i dag. Hvis du måske vil handle på de tanker, så ring til alarmtjenesten nu.",
     "selfHarmPlan": "Åbn krisehjælpen og min krisemestringsplan"
@@ -69,10 +61,6 @@
     "text": "Disse vurderinger er kun til screeningsformål og udgør ikke en medicinsk diagnose. Kontakt venligst en sundhedsperson for korrekt vurdering."
   },
   "history": {
-    "cardTitle": "Vurderingshistorik",
-    "countLabel": "{{count}} {{name}}-vurderinger",
-    "noneYet": "Ingen {{name}}-vurderinger endnu",
-    "takeFirst": "Tag din første vurdering",
     "scoreLabel": "Score: {{score}}/{{max}}"
   },
   "questionnaire": {

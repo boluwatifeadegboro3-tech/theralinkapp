@@ -120,7 +120,7 @@ test('a therapist is warned when safety flags did not load', async ({ page }) =>
 test('an outage does not tell a therapist they have lost access to a client', async ({ page }) => {
   await open(page, 'therapist', '/therapist/client/client-1', ['therapist_clients'], CASELOAD);
   await expect(page.getByRole('button', { name: /try again/i })).toBeVisible({ timeout: 20000 });
-  await expect(page).toHaveURL(/\/therapist\/client\/client-1$/);
+  await expect(page).toHaveURL(/client=client-1/);
   await expect(page.getByText(/access denied/i)).toHaveCount(0);
 });
 

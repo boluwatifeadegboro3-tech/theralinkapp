@@ -6264,5 +6264,21 @@
   "Change photo": "फोटो बदल्नुहोस्",
   "Something else": "अरू केही",
   "Add your pronouns": "आफ्ना सर्वनाम थप्नुहोस्",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "स्वीकृत भएपछि तपाईं आफ्नो प्रोफाइलबाट भिडियो, लिङ्क र आफ्नो अभ्यासबारे थप जानकारी राख्न सक्नुहुन्छ।"
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "स्वीकृत भएपछि तपाईं आफ्नो प्रोफाइलबाट भिडियो, लिङ्क र आफ्नो अभ्यासबारे थप जानकारी राख्न सक्नुहुन्छ।",
+  "Check-up results": "जाँचका नतिजा",
+  "None shared yet": "अहिलेसम्म केही साझा गरिएको छैन",
+  "{{score}} of {{max}}": "{{max}} मध्ये {{score}}",
+  "Reported thoughts of death or of hurting themselves": "मृत्यु वा आफूलाई चोट पुर्‍याउने विचार आएको बताउनुभयो",
+  "What they want help with": "उहाँहरूले सहयोग चाहेको कुरा",
+  "Steps they finished": "उहाँहरूले पूरा गरेका कदम",
+  "Practices you sent": "तपाईंले पठाएका अभ्यास",
+  "Write something down while you talk": "कुरा गर्दै केही टिप्नुहोस्",
+  "Open the full page for {{name}}": "{{name}} को पूरा पृष्ठ खोल्नुहोस्",
+  "You're approved, <name>{{name}}</name>.": "तपाईं स्वीकृत हुनुभयो, <name>{{name}}</name>।",
+  "You're approved.": "तपाईं स्वीकृत हुनुभयो।",
+  "Clients can find you now. Start by setting the hours you work.": "क्लाइन्टहरूले अब तपाईंलाई भेट्टाउन सक्छन्। आफ्नो काम गर्ने समय तोकेर सुरु गर्नुहोस्।",
+  "Set my hours": "मेरो समय तोक्नुहोस्",
+  "You're not connected to this person": "तपाईं यो व्यक्तिसँग जोडिनुभएको छैन",
+  "Only people you are connected to now have a page here.": "अहिले तपाईंसँग जोडिएका व्यक्तिहरूको मात्र यहाँ पृष्ठ छ।",
+  "See your clients": "आफ्ना क्लाइन्टहरू हेर्नुहोस्"
 }

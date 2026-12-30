@@ -229,101 +229,13 @@
     "filterQuiet": "Hiljaiset"
   },
   "clientDetail": {
-    "openWorkspace": "Työtila",
     "flagConcern": "Ilmaise huoli",
-    "loadingCommunication": "Ladataan viestintää...",
-    "chatWith": "Keskustele: {{name}}",
-    "videoSessions": "Videoistunnot",
-    "scheduleSession": "Ajoita istunto",
-    "loadingSessions": "Ladataan istuntoja...",
-    "noUpcomingSessions": "Ei tulevia istuntoja",
-    "scheduleFirstSession": "Ajoita ensimmäinen istuntosi",
-    "noAssessmentsYet": "Ei kliinisiä arviointeja vielä",
-    "noAssessmentsBody": "Tämä asiakas ei ole tehnyt yhtään PHQ-9- tai GAD-7-arviointia.",
-    "phq9": "PHQ-9 (masennus)",
-    "gad7": "GAD-7 (ahdistus)",
-    "trend": {
-      "improving": "↓ Paranemassa",
-      "worsening": "↑ Heikkenemässä",
-      "stable": "→ Vakaa"
-    },
-    "accessDeniedTitle": "Pääsy estetty",
-    "accessDeniedDesc": "Sinulla ei ole pääsyä tämän asiakkaan tietoihin.",
-    "insightFallback": "Näkemys",
-    "sessionPrepUnavailableTitle": "Tekoälyvalmistelu ei saatavilla",
-    "sessionPrepUnavailableDesc": "Tämä asiakas on poistanut tekoälyjakamisen terapeuttinsa kanssa käytöstä.",
     "errorTitle": "Virhe",
-    "sessionPrepErrorDesc": "Istunnon valmistelun luominen epäonnistui. Yritä uudelleen.",
-    "cantLoadClient": "Emme voi ladata tätä asiakasta juuri nyt",
-    "cantLoadClientFallback": "Sinulla ei ehkä ole pääsyä tähän asiakkaaseen, tai linkki on vanhentunut.",
-    "backToConsole": "Takaisin konsoliini",
-    "tryAgain": "Yritä uudelleen",
-    "back": "Takaisin",
     "clientFallback": "Asiakas",
-    "external": "Ulkoinen",
-    "generating": "Luodaan...",
-    "sessionPrep": "Istunnon valmistelu",
-    "activeRiskFlag": "Aktiivinen riskilippu",
-    "activeRiskFlagBody": "Tämä asiakas on liputettu mahdollisen riskin vuoksi. Tarkista hänen viimeaikainen toimintansa huolellisesti.",
-    "stats": {
-      "latestMood": "Viimeisin mieliala",
-      "checkInsLabel": "Tilannekatsaukset (30 pv)",
-      "modulesDone": "Suoritetut osiot",
-      "pendingTasks": "Odottavat tehtävät"
-    },
-    "externalBanner": "Tämä on ulkoinen asiakas, joka ei ole rekisteröitynyt Theralinkiin. Istuntomuistiinpanot, tehtävät ja ajanvaraus ovat kokonaan käytettävissä. Tilannekatsaustiedot, hyvinvointitoiminta ja sovelluksen sisäiset viestit vaativat Theralink-tilin.",
-    "tabs": {
-      "overview": "Yleiskatsaus",
-      "assessments": "Arvioinnit",
-      "chat": "Chat",
-      "checkins": "Tilannekatsaukset",
-      "assignments": "Tehtävät",
-      "notes": "Istuntomuistiinpanot",
-      "progress": "Edistyminen",
-      "beforeSession": "Ennen seuraavaa istuntoa"
-    },
-    "theraNoticed": "Thera huomasi",
-    "theraNoticedDesc": "Tämän asiakkaan toiminnasta esiin nousseita viimeaikaisia kaavoja.",
-    "thirtyDayTrend": "30 päivän kehitys",
-    "mood": "Mieliala",
-    "stress": "Stressi",
-    "focusAreas": "Painopistealueet",
-    "focusAreasDesc": "Mitä asiakkaasi on tällä hetkellä merkinnyt painopisteekseen",
-    "focusAreasUpdated": " · päivitetty {{date}}",
-    "clientGoals": "Asiakkaan tavoitteet",
-    "clientGoalsDesc": "Asetettu kerran rekisteröitymisen yhteydessä. Ei välttämättä vastaa hänen nykyistä painopistettään.",
-    "recentActions": "Viimeaikaiset toimet",
-    "recentActionsDesc": "Mitä hän on tehnyt istuntojen välillä ja auttoiko se.",
     "helped": "Auttoi",
     "didntHelp": "Ei auttanut",
-    "recentActivity": "Viimeaikainen toiminta",
-    "moduleFallback": "Osio",
-    "completedOn": "Suoritettu {{date}}",
-    "noRecentModuleCompletions": "Ei viimeaikaisia suoritettuja osioita",
-    "noCheckInsYet": "Ei tilannekatsauksia vielä",
-    "noCheckInsBody": "Tämä asiakas ei ole tehnyt tilannekatsauksia viimeisten 30 päivän aikana.",
-    "noAssignments": "Ei tehtäviä",
-    "noAssignmentsBody": "Et ole vielä luonut tehtäviä tälle asiakkaalle.",
-    "createAssignment": "Luo tehtävä",
-    "createdLabel": "Luotu: {{date}}",
-    "dueLabel": "Määräaika: {{date}}",
-    "completedLabel": "Suoritettu: {{date}}",
-    "clientNotesLabel": "Asiakkaan muistiinpanot:",
-    "trackProgress": "Polkujen edistyminen",
-    "noTrackProgress": "Ei polkujen edistymistä vielä",
-    "trackFallback": "Polku",
-    "active": "Aktiivinen",
-    "paused": "Keskeytetty",
-    "moduleCompletions": "Suoritetut osiot",
-    "noModulesCompleted": "Ei suoritettuja osioita vielä",
-    "completedColonModule": "Suoritettu: {{title}}",
-    "startedColonTrack": "Aloitettu: {{name}}",
-    "loadFailedFallback": "Jokin meni pieleen tämän asiakkaan latauksessa.",
-    "missingIdError": "Tästä asiakaslinkistä puuttuu tunniste.",
     "loadAllFailedDesc": "Jokin meni pieleen tämän asiakkaan tietojen latauksessa. Yritä uudelleen.",
-    "assessmentHistory": "Arviointihistoria",
     "intakeForm": {
-      "heading": "Alkukartoituslomake",
       "notSubmitted": "Tämä asiakas ei ole vielä lähettänyt alkukartoituslomakettaan.",
       "submittedOn": "Lähetetty {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "Ikä",
       "notAnswered": "Ei vastattu"
     },
-    "notesAndPlan": "Työtila",
     "panel": {
       "assignExercise": "Anna harjoitus",
       "more": "Lisää",
@@ -353,8 +264,7 @@
       "openWorkspace": "Avaa koko työtila",
       "workspaceHint": "Alkuhaastattelu, muistiinpanot, tilannekatsaukset ja maksut ovat työtilassa."
     },
-    "flagsMissing": "Turvallisuuslippuja ei voitu ladata. Älä tulkitse tätä niin, että kaikki on kunnossa.",
-    "detailsMissing": "Osaa tämän asiakkaan tiedoista ei voitu ladata, ja niihin voi kuulua turvallisuuslippuja. Älä tulkitse tätä sivua niin, että kaikki on kunnossa."
+    "flagsMissing": "Turvallisuuslippuja ei voitu ladata. Älä tulkitse tätä niin, että kaikki on kunnossa."
   },
   "invitationsPage": {
     "pageTitle": "Kutsuni · Theralink",
@@ -1205,10 +1115,6 @@
     "nameLabel": "Nimi",
     "countryLabel": "Maa"
   },
-  "clientTimeline": {
-    "title": "Asiakkaan aikajana",
-    "noActivity": "Ei toimintaa vielä"
-  },
   "clientTriageList": {
     "heading": "Vaatii huomiota",
     "moreCount": "+{{count}} lisää",
@@ -1238,10 +1144,6 @@
     "title": "Pätevyyksiä vahvistetaan uudelleen",
     "onDate": " {{date}}",
     "body": "Päivitit vahvistettua tietoa{{dateSuffix}}. Profiilisi pysyy näkyvissä, kun kliininen tiimimme tarkistaa muutoksen. Yleensä minuuteissa, enintään 24 tunnissa."
-  },
-  "feelingTagCloud": {
-    "title": "Tunnekaavat",
-    "noData": "Ei tunnetietoja vielä"
   },
   "firstClientGuide": {
     "eyebrow": "Yksi askel alkuun",
@@ -1347,11 +1249,6 @@
     "safetyDescShort": "Suositeltu.",
     "addWindow": "Lisää tavoitettavuusaika",
     "savesInstantly": "Nämä tallentuvat heti."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Asiakas",
-    "activeRiskFlag": "Aktiivinen riskilippu",
-    "viewDetails": "Näytä tiedot"
   },
   "sessionRequestsCard": {
     "filterAll": "Kaikki",
@@ -2387,11 +2284,7 @@
     "meta": {
       "title": "Tervetuloa Theralinkiin. Terapeutti",
       "description": "Katso, missä Theralink auttaa sinua."
-    },
-    "eyebrow": "Tervetuloa Theralinkiin",
-    "heading": "Konsolisi on valmis.",
-    "body": "Ota hetki, kun olet valmis. Kaikki on valmisteltu sinua varten.",
-    "openConsole": "Avaa konsolini"
+    }
   },
   "marketplace": {
     "therapistFallback": "Terapeutti",

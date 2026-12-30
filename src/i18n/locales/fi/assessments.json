@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Lähes joka päivä"
   },
   "results": {
-    "title": "Tuloksesi",
     "score": "Pisteet",
     "severity": "Vakavuustaso",
     "minimal": "Minimaalinen",
@@ -39,20 +38,13 @@
     "improvement": "Parannus",
     "decline": "Heikkeneminen",
     "noChange": "Ei muutosta",
-    "yourScore": "Pisteesi",
     "zoneHealthy": "Terve",
-    "trendImproving": "Kohenemassa",
-    "trendNeedsAttention": "Vaatii huomiota",
-    "trendStable": "Vakaa",
-    "subscaleScores": "Osa-asteikoiden pisteet",
     "dass21Norm": "Pisteet on kaksinkertaistettu DASS-42-normin mukaisiksi (×2-kerroin käytössä)",
     "subscaleDepression": "Masennus",
     "subscaleAnxiety": "Ahdistus",
     "subscaleStress": "Stressi",
     "yourResponses": "Vastauksesi",
     "notAvailable": "Ei saatavilla",
-    "disclaimerLabel": "Vastuuvapauslauseke:",
-    "disclaimerText": "Tämä seulontatyökalu ei ole diagnostinen välinen. Tuloksista kannattaa keskustella pätevän terveydenhuollon ammattilaisen kanssa asianmukaista arviointia ja hoitosuosituksia varten.",
     "selfHarmTitle": "Kerroit, että sinulla on ollut ajatuksia itsesi vahingoittamisesta",
     "selfHarmBody": "Kiitos rehellisyydestäsi. Ansaitset tukea tähän, sanoi pistemääräsi mitä tahansa. Puhu jollekulle tänään. Jos saatat toimia näiden ajatusten mukaan, soita hätänumeroon nyt.",
     "selfHarmPlan": "Avaa kriisiapu ja selviytymissuunnitelmani"
@@ -69,10 +61,6 @@
     "text": "Nämä arvioinnit ovat tarkoitettu vain seulontaan, eivätkä ne ole lääketieteellinen diagnoosi. Käänny terveydenhuollon ammattilaisen puoleen asianmukaista arviointia varten."
   },
   "history": {
-    "cardTitle": "Arviointihistoria",
-    "countLabel": "{{count}} {{name}}-arviointia",
-    "noneYet": "Ei {{name}}-arviointeja vielä",
-    "takeFirst": "Tee ensimmäinen arviointisi",
     "scoreLabel": "Pisteet: {{score}}/{{max}}"
   },
   "questionnaire": {

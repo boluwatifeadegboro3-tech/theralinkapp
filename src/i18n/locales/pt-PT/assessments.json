@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Quase todos os dias"
   },
   "results": {
-    "title": "Os Seus Resultados",
     "score": "Pontuação",
     "severity": "Nível de Gravidade",
     "minimal": "Mínimo",
@@ -39,20 +38,13 @@
     "improvement": "Melhoria",
     "decline": "Declínio",
     "noChange": "Sem Alterações",
-    "yourScore": "Sua pontuação",
     "zoneHealthy": "Saudável",
-    "trendImproving": "Melhorando",
-    "trendNeedsAttention": "Precisa de atenção",
-    "trendStable": "Estável",
-    "subscaleScores": "Pontuações das subescalas",
     "dass21Norm": "As pontuações são duplicadas para corresponder à norma DASS-42 (multiplicador ×2 aplicado)",
     "subscaleDepression": "Depressão",
     "subscaleAnxiety": "Ansiedade",
     "subscaleStress": "Estresse",
     "yourResponses": "Suas respostas",
     "notAvailable": "N/D",
-    "disclaimerLabel": "Aviso:",
-    "disclaimerText": "Esta ferramenta de triagem não é um instrumento diagnóstico. Os resultados devem ser discutidos com um profissional de saúde qualificado para avaliação adequada e recomendações de tratamento.",
     "selfHarmTitle": "Disse-nos que teve pensamentos de se magoar",
     "selfHarmBody": "Obrigado pela sua honestidade. Merece apoio nisto, seja qual for a sua pontuação. Fale com alguém hoje. Se é possível que aja de acordo com estes pensamentos, ligue agora para os serviços de emergência.",
     "selfHarmPlan": "Abrir a ajuda em crise e o meu plano de segurança"
@@ -69,10 +61,6 @@
     "text": "Estas avaliações são apenas para fins de rastreio e não constituem um diagnóstico médico. Consulte um profissional de saúde para uma avaliação adequada."
   },
   "history": {
-    "cardTitle": "Histórico de Avaliações",
-    "countLabel": "{{count}} avaliações de {{name}}",
-    "noneYet": "Ainda sem avaliações de {{name}}",
-    "takeFirst": "Fazer a Primeira Avaliação",
     "scoreLabel": "Pontuação: {{score}}/{{max}}"
   },
   "questionnaire": {

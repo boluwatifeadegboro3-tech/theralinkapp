@@ -6264,5 +6264,21 @@
   "Change photo": "Сменить фото",
   "Something else": "Что-то другое",
   "Add your pronouns": "Добавить местоимения",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "После одобрения вы сможете добавить в профиле видео, ссылки и другие сведения о своей практике."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "После одобрения вы сможете добавить в профиле видео, ссылки и другие сведения о своей практике.",
+  "Check-up results": "Результаты опросников",
+  "None shared yet": "Пока ничем не поделились",
+  "{{score}} of {{max}}": "{{score}} из {{max}}",
+  "Reported thoughts of death or of hurting themselves": "Есть ответ о мыслях о смерти или о причинении себе вреда",
+  "What they want help with": "С чем нужна помощь",
+  "Steps they finished": "Завершённые шаги",
+  "Practices you sent": "Практики, которые вы отправили",
+  "Write something down while you talk": "Записывайте по ходу разговора",
+  "Open the full page for {{name}}": "Открыть полную страницу: {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Ваша заявка одобрена, <name>{{name}}</name>.",
+  "You're approved.": "Ваша заявка одобрена.",
+  "Clients can find you now. Start by setting the hours you work.": "Теперь клиенты могут вас найти. Начните с настройки рабочих часов.",
+  "Set my hours": "Указать мои часы",
+  "You're not connected to this person": "У вас нет связи с этим человеком",
+  "Only people you are connected to now have a page here.": "Страница здесь есть только у тех, с кем вы сейчас на связи.",
+  "See your clients": "Посмотреть ваших клиентов"
 }

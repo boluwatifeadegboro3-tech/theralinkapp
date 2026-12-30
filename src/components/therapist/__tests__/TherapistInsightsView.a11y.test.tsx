@@ -49,7 +49,7 @@ describe("TherapistInsightsView", () => {
     const { container } = render(<TherapistInsightsView activeClients={clients} />);
     await waitFor(() => expect(screen.getByText('Unresolved safety flags: 1')).toBeInTheDocument());
     expect(screen.queryByText(/mood|stress|hard days/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Open client/ })).toHaveAttribute("href", "/therapist/client/u1");
+    expect(screen.getByRole("link", { name: /Open client/ })).toHaveAttribute("href", "/therapist?tab=workspace&client=u1");
     expect(tables.read).not.toContain("ai_insights");
     expect(await axe(container)).toHaveNoViolations();
   });

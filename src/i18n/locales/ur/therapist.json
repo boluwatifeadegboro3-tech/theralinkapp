@@ -229,101 +229,13 @@
     "filterQuiet": "خاموش"
   },
   "clientDetail": {
-    "openWorkspace": "ورک اسپیس",
     "flagConcern": "تشویش کی نشاندہی کریں",
-    "loadingCommunication": "رابطہ لوڈ ہو رہا ہے...",
-    "chatWith": "{{name}} کے ساتھ چیٹ کریں",
-    "videoSessions": "ویڈیو سیشنز",
-    "scheduleSession": "سیشن طے کریں",
-    "loadingSessions": "سیشنز لوڈ ہو رہے ہیں...",
-    "noUpcomingSessions": "کوئی آنے والا سیشن نہیں",
-    "scheduleFirstSession": "اپنا پہلا سیشن طے کریں",
-    "noAssessmentsYet": "ابھی تک کوئی کلینیکل اسیسمنٹ نہیں",
-    "noAssessmentsBody": "اس کلائنٹ نے کوئی PHQ-9 یا GAD-7 اسیسمنٹ مکمل نہیں کیا۔",
-    "phq9": "PHQ-9 (ڈپریشن)",
-    "gad7": "GAD-7 (بے چینی)",
-    "trend": {
-      "improving": "↓ بہتری",
-      "worsening": "↑ بگاڑ",
-      "stable": "→ مستحکم"
-    },
-    "accessDeniedTitle": "رسائی مسترد",
-    "accessDeniedDesc": "آپ کو اس کلائنٹ کے ڈیٹا تک رسائی نہیں ہے۔",
-    "insightFallback": "بصیرت",
-    "sessionPrepUnavailableTitle": "AI تیاری دستیاب نہیں",
-    "sessionPrepUnavailableDesc": "اس کلائنٹ نے اپنے معالج کے ساتھ AI شیئرنگ بند کر دی ہے۔",
     "errorTitle": "خرابی",
-    "sessionPrepErrorDesc": "سیشن کی تیاری تیار کرنے میں ناکام۔ براہ کرم دوبارہ کوشش کریں۔",
-    "cantLoadClient": "ہم ابھی اس کلائنٹ کو لوڈ نہیں کر سکتے",
-    "cantLoadClientFallback": "ممکن ہے آپ کو اس کلائنٹ تک رسائی نہ ہو، یا لنک پرانا ہو۔",
-    "backToConsole": "میرے کنسول پر واپس",
-    "tryAgain": "دوبارہ کوشش کریں",
-    "back": "واپس",
     "clientFallback": "کلائنٹ",
-    "external": "بیرونی",
-    "generating": "تیار ہو رہا ہے...",
-    "sessionPrep": "سیشن کی تیاری",
-    "activeRiskFlag": "فعال خطرے کا نشان",
-    "activeRiskFlagBody": "اس کلائنٹ کو ممکنہ خطرے کے لیے نشان زد کیا گیا ہے۔ ان کی حالیہ سرگرمی غور سے جائزہ لیں۔",
-    "stats": {
-      "latestMood": "تازہ ترین موڈ",
-      "checkInsLabel": "چیک ان (30 دن)",
-      "modulesDone": "مکمل شدہ ماڈیولز",
-      "pendingTasks": "زیر التوا کام"
-    },
-    "externalBanner": "یہ ایک بیرونی کلائنٹ ہے جو Theralink پر رجسٹرڈ نہیں۔ سیشن نوٹس، تفویضات اور شیڈولنگ مکمل طور پر دستیاب ہیں۔ چیک ان ڈیٹا، بہبود کی سرگرمی اور ایپ کے اندر پیغام رسانی کے لیے Theralink اکاؤنٹ ضروری ہے۔",
-    "tabs": {
-      "overview": "جائزہ",
-      "assessments": "اسیسمنٹس",
-      "chat": "چیٹ",
-      "checkins": "چیک ان",
-      "assignments": "اسائنمنٹس",
-      "notes": "سیشن نوٹس",
-      "progress": "پیش رفت",
-      "beforeSession": "اگلے سیشن سے پہلے"
-    },
-    "theraNoticed": "Thera نے محسوس کیا",
-    "theraNoticedDesc": "اس کلائنٹ کی سرگرمی سے سامنے آنے والے حالیہ رجحانات۔",
-    "thirtyDayTrend": "30 روزہ رجحان",
-    "mood": "موڈ",
-    "stress": "تناؤ",
-    "focusAreas": "توجہ کے شعبے",
-    "focusAreasDesc": "آپ کے کلائنٹ نے فی الحال کیا توجہ کے طور پر نشان زد کیا ہے",
-    "focusAreasUpdated": " · {{date}} پر اپ ڈیٹ کیا گیا",
-    "clientGoals": "کلائنٹ کے مقاصد",
-    "clientGoalsDesc": "سائن اپ کے وقت ایک بار طے کیے گئے۔ ممکن ہے ان کی موجودہ توجہ کی عکاسی نہ کرتے ہوں۔",
-    "recentActions": "حالیہ اقدامات",
-    "recentActionsDesc": "انہوں نے سیشنز کے درمیان کیا کیا، اور کیا اس سے مدد ملی۔",
     "helped": "مدد ملی",
     "didntHelp": "مدد نہیں ملی",
-    "recentActivity": "حالیہ سرگرمی",
-    "moduleFallback": "ماڈیول",
-    "completedOn": "{{date}} پر مکمل",
-    "noRecentModuleCompletions": "کوئی حالیہ ماڈیول مکمل نہیں ہوا",
-    "noCheckInsYet": "ابھی تک کوئی چیک ان نہیں",
-    "noCheckInsBody": "اس کلائنٹ نے پچھلے 30 دنوں میں کوئی چیک ان جمع نہیں کیا۔",
-    "noAssignments": "کوئی اسائنمنٹ نہیں",
-    "noAssignmentsBody": "آپ نے اس کلائنٹ کے لیے ابھی تک کوئی اسائنمنٹ نہیں بنایا۔",
-    "createAssignment": "اسائنمنٹ بنائیں",
-    "createdLabel": "بنایا گیا: {{date}}",
-    "dueLabel": "آخری تاریخ: {{date}}",
-    "completedLabel": "مکمل: {{date}}",
-    "clientNotesLabel": "کلائنٹ کے نوٹس:",
-    "trackProgress": "ٹریک کی پیش رفت",
-    "noTrackProgress": "ابھی تک کوئی ٹریک پیش رفت نہیں",
-    "trackFallback": "ٹریک",
-    "active": "فعال",
-    "paused": "روکا گیا",
-    "moduleCompletions": "مکمل شدہ ماڈیولز",
-    "noModulesCompleted": "ابھی تک کوئی ماڈیول مکمل نہیں ہوا",
-    "completedColonModule": "مکمل: {{title}}",
-    "startedColonTrack": "شروع: {{name}}",
-    "loadFailedFallback": "اس کلائنٹ کو لوڈ کرنے میں کچھ غلط ہو گیا۔",
-    "missingIdError": "اس کلائنٹ لنک میں ایک ID غائب ہے۔",
     "loadAllFailedDesc": "اس کلائنٹ کی تفصیلات لوڈ کرنے میں کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔",
-    "assessmentHistory": "اسیسمنٹ کی تاریخ",
     "intakeForm": {
-      "heading": "انٹیک فارم",
       "notSubmitted": "اس کلائنٹ نے ابھی تک اپنا انٹیک فارم جمع نہیں کیا۔",
       "submittedOn": "{{date}} پر جمع کیا گیا",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "عمر",
       "notAnswered": "جواب نہیں دیا گیا"
     },
-    "notesAndPlan": "ورک اسپیس",
     "panel": {
       "assignExercise": "مشق تفویض کریں",
       "more": "مزید",
@@ -353,8 +264,7 @@
       "openWorkspace": "مکمل ورک اسپیس کھولیں",
       "workspaceHint": "انٹیک، نوٹس، چیک ان اور ادائیگیاں ورک اسپیس میں ہیں۔"
     },
-    "flagsMissing": "حفاظتی نشانیاں لوڈ نہیں ہو سکیں۔ اسے سب ٹھیک نہ سمجھیں۔",
-    "detailsMissing": "اس کلائنٹ کی کچھ معلومات لوڈ نہیں ہو سکیں، جن میں حفاظتی نشانیاں بھی ہو سکتی ہیں۔ اس صفحے کو سب ٹھیک نہ سمجھیں۔"
+    "flagsMissing": "حفاظتی نشانیاں لوڈ نہیں ہو سکیں۔ اسے سب ٹھیک نہ سمجھیں۔"
   },
   "invitationsPage": {
     "pageTitle": "میری دعوتیں · Theralink",
@@ -1205,10 +1115,6 @@
     "nameLabel": "نام",
     "countryLabel": "ملک"
   },
-  "clientTimeline": {
-    "title": "کلائنٹ ٹائم لائن",
-    "noActivity": "ابھی تک کوئی سرگرمی نہیں"
-  },
   "clientTriageList": {
     "heading": "توجہ درکار ہے",
     "moreCount": "+{{count}} مزید",
@@ -1238,10 +1144,6 @@
     "title": "اسناد کی دوبارہ تصدیق جاری ہے",
     "onDate": " {{date}} پر",
     "body": "آپ نے ایک تصدیق شدہ تفصیل اپ ڈیٹ کی{{dateSuffix}}۔ آپ کی پروفائل اس وقت تک فعال رہے گی جب تک ہماری کلینیکل ٹیم تبدیلی کا جائزہ لے۔ عام طور پر چند منٹوں میں، زیادہ سے زیادہ 24 گھنٹے میں۔"
-  },
-  "feelingTagCloud": {
-    "title": "جذبات کے رویے",
-    "noData": "ابھی تک کوئی جذباتی ڈیٹا نہیں"
   },
   "firstClientGuide": {
     "eyebrow": "شروع کرنے کے لیے ایک قدم",
@@ -1347,11 +1249,6 @@
     "safetyDescShort": "تجویز کردہ۔",
     "addWindow": "دستیابی کا وقت شامل کریں",
     "savesInstantly": "یہ فوراً محفوظ ہو جاتے ہیں۔"
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "کلائنٹ",
-    "activeRiskFlag": "فعال خطرے کا نشان",
-    "viewDetails": "تفصیلات دیکھیں"
   },
   "sessionRequestsCard": {
     "filterAll": "تمام",
@@ -2387,11 +2284,7 @@
     "meta": {
       "title": "Theralink میں خوش آمدید۔ معالج",
       "description": "دیکھیں Theralink آپ کو کیا کرنے میں مدد دیتا ہے۔"
-    },
-    "eyebrow": "Theralink میں خوش آمدید",
-    "heading": "آپ کا کنسول تیار ہے۔",
-    "body": "جب آپ تیار ہوں تو ایک لمحہ لیں۔ آپ کے لیے سب کچھ تیار ہے۔",
-    "openConsole": "میرا کنسول کھولیں"
+    }
   },
   "marketplace": {
     "therapistFallback": "معالج",

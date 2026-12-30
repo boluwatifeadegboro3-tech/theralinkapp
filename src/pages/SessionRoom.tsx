@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { safeHttpUrl } from '@/lib/safeUrl';
 import { useNavigate, useParams } from 'react-router-dom';
+import { isToday, isTomorrow } from 'date-fns';
 import { useTranslation } from 'react-i18next';
-import { ExternalLink, PanelRight, ListChecks, CalendarPlus, MessageCircle, ChevronRight, PhoneOff } from 'lucide-react';
+import { ExternalLink, ListChecks, CalendarPlus, MessageCircle, ChevronRight, PhoneOff } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useSmartBack } from '@/hooks/useSmartBack';
@@ -18,6 +19,7 @@ import { ChatDrawer } from '@/components/communication/ChatDrawer';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { downloadSessionIcs, googleCalendarUrl } from '@/lib/calendarInvite';
 import sessionPhoto from '@/assets/topic-grounding.webp';
+import lakePhoto from '@/assets/auth-forest-lake.webp';
 import { channelId } from '@/lib/realtime';
 import { useToast } from '@/hooks/use-toast';
 import {
@@ -62,7 +64,7 @@ export default function SessionRoom() {
   const say = useSay();
   const { sessionId } = useParams<{ sessionId: string }>();
   const { user } = useAuth();
-  const { t } = useTranslation('communication');
+  const { t } = useTranslation(['communication', 'therapist']);
   const { goBack } = useSmartBack('/dashboard');
   usePageMeta({ title: 'Session · Theralink', description: 'Your private video session.' });
   const [session, setSession] = useState<SessionRow | null>(null);
@@ -199,6 +201,14 @@ export default function SessionRoom() {
     : minsToStart > 0 ? { big: say('{{minsToStart}} min', { minsToStart }), small: t('sessionRoom.toGo', 'to go') }
     : { big: t('sessionRoom.now', 'Now'), small: '' };
   const calendarSession = session && start ? { say, id: session.id, start, durationMinutes: session.duration_minutes, joinPageUrl: `${window.location.origin}/session/${session.id}` } : null;
+  const calendarChoices = calendarSession && (
+    <DropdownMenuContent align="end">
+      <DropdownMenuItem asChild>
+        <a href={googleCalendarUrl(calendarSession)} target="_blank" rel="noopener noreferrer">{say('Google Calendar')}</a>
+      </DropdownMenuItem>
+      <DropdownMenuItem onSelect={() => downloadSessionIcs(calendarSession)}>{t('sessionRoom.calendarOther', 'Apple, Outlook or other')}</DropdownMenuItem>
+    </DropdownMenuContent>
+  );
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -213,27 +223,30 @@ export default function SessionRoom() {
           <div className={isTherapist ? 'grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]' : 'mx-auto max-w-xl'}>
             <div className="space-y-5 self-start lg:sticky lg:top-6">
               <PhotoHeader
-                image={sessionPhoto}
+                image={isTherapist ? lakePhoto : sessionPhoto}
                 back={{ label: t('sessionRoom.back', 'Back'), onClick: () => goBack() }}
-                kicker={t('sessionRoom.kicker', 'Video session · {{count}} min', { count: session.duration_minutes })}
-                title={<>{otherName}<br /><em className="font-light">{start && format(start, 'EEEE d MMM, HH:mm')}</em></>}
+                kicker={isTherapist ? undefined : t('sessionRoom.kicker', 'Video session · {{count}} min', { count: session.duration_minutes })}
+                title={isTherapist ? otherName : <>{otherName}<br /><em className="font-light">{start && format(start, 'EEEE d MMM, HH:mm')}</em></>}
+                subtitle={isTherapist && start ? `${isToday(start) ? say('Today') : isTomorrow(start) ? say('Tomorrow') : format(start, 'EEEE d MMM')}, ${format(start, 'HH:mm')}. ${say('{{minutes}} min', { minutes: session.duration_minutes })}` : undefined}
               />
 
               <section aria-label={t('sessionRoom.joinLabel', 'Join')} className="rounded-3xl border border-border/70 bg-card p-5">
                 {join?.ended ? (
                   <p className="font-display text-2xl text-foreground">{t('sessionRoom.ended', 'This session has finished.')}</p>
-                ) : (
+                ) : !isTherapist && (
                   <p className="flex items-baseline gap-2">
                     <span className="font-display text-4xl text-forest">{canJoin && minsToStart <= 0 ? t('sessionRoom.now', 'Now') : countdown.big}</span>
                     {countdown.small && minsToStart > 0 && <span className="text-sm text-muted-foreground">{countdown.small}</span>}
                   </p>
                 )}
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t('sessionRoom.meta', 'Video · {{count}} minutes · Starts {{time}}', { count: session.duration_minutes, time: start ? format(start, 'HH:mm') : '' })}
-                </p>
+                {!isTherapist && (
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {t('sessionRoom.meta', 'Video · {{count}} minutes · Starts {{time}}', { count: session.duration_minutes, time: start ? format(start, 'HH:mm') : '' })}
+                  </p>
+                )}
                 {!join?.ended && (
                   <>
-                    <Button size="lg" className="mt-4 h-[52px] w-full gap-2 rounded-full bg-forest text-forest-foreground hover:bg-forest/90" onClick={openCall} disabled={!canJoin || !linkReady}>
+                    <Button size="lg" className={`${isTherapist ? '' : 'mt-4 '}h-[52px] w-full gap-2 rounded-full bg-forest text-forest-foreground hover:bg-forest/90`} onClick={openCall} disabled={!canJoin || !linkReady}>
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       {opened ? t('sessionRoom.reopen', 'Reopen the call') : t('sessionRoom.join', 'Join video call')}
                     </Button>
@@ -261,15 +274,9 @@ export default function SessionRoom() {
                     </Button>
                   </p>
                 )}
-                {isTherapist && (
-                  <p className="mt-3 hidden items-center justify-center gap-1.5 text-xs text-muted-foreground lg:flex">
-                    <PanelRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    {t('sessionRoom.panelHint', 'Client details are on this page while you talk')}
-                  </p>
-                )}
               </section>
 
-              {!join?.ended && (
+              {!isTherapist && !join?.ended && (
                 <section aria-labelledby="before-join" className="space-y-2">
                   <h2 id="before-join" className="px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t('sessionRoom.beforeJoin', 'Before you join')}</h2>
                   <ul className="flex flex-wrap gap-2">
@@ -280,28 +287,34 @@ export default function SessionRoom() {
                 </section>
               )}
 
+              {isTherapist ? (
+                <div className="grid grid-cols-2 gap-3">
+                  <Button variant="outline" className={`h-auto min-h-[52px] whitespace-normal rounded-full bg-card text-[16px] ${!calendarSession || join?.ended ? 'col-span-2' : ''}`} onClick={() => setChatOpen(true)}>{t('therapist:workspace.message', 'Message')}</Button>
+                  {calendarSession && !join?.ended && (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="outline" className="h-auto min-h-[52px] whitespace-normal rounded-full bg-card text-[16px]">{t('sessionRoom.calendar', 'Add to calendar')}</Button>
+                      </DropdownMenuTrigger>
+                      {calendarChoices}
+                    </DropdownMenu>
+                  )}
+                </div>
+              ) : (
               <section aria-labelledby="for-session" className="space-y-2">
                 <h2 id="for-session" className="px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t('sessionRoom.forSession', 'For this session')}</h2>
                 <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border/70 bg-card">
-                  {!isTherapist && (
-                    <li>
-                      <button type="button" className={rowClass} onClick={() => navigate('/my-therapist?tab=sessions#session-agenda')}>
-                        <RowInner icon={<ListChecks className="h-4 w-4" />} title={t('sessionRoom.topics', 'Topics to talk about')} detail={t('sessionRoom.topicsDetail', 'See or add a topic')} />
-                      </button>
-                    </li>
-                  )}
+                  <li>
+                    <button type="button" className={rowClass} onClick={() => navigate('/my-therapist?tab=sessions#session-agenda')}>
+                      <RowInner icon={<ListChecks className="h-4 w-4" />} title={t('sessionRoom.topics', 'Topics to talk about')} detail={t('sessionRoom.topicsDetail', 'See or add a topic')} />
+                    </button>
+                  </li>
                   {calendarSession && !join?.ended && (
                     <li>
                       <DropdownMenu>
                         <DropdownMenuTrigger className={rowClass}>
                           <RowInner icon={<CalendarPlus className="h-4 w-4" />} title={t('sessionRoom.calendar', 'Add to calendar')} detail={t('sessionRoom.calendarDetail', 'Google, Apple or Outlook')} />
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem asChild>
-                            <a href={googleCalendarUrl(calendarSession)} target="_blank" rel="noopener noreferrer">{say('Google Calendar')}</a>
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onSelect={() => downloadSessionIcs(calendarSession)}>{t('sessionRoom.calendarOther', 'Apple, Outlook or other')}</DropdownMenuItem>
-                        </DropdownMenuContent>
+                        {calendarChoices}
                       </DropdownMenu>
                     </li>
                   )}
@@ -312,11 +325,12 @@ export default function SessionRoom() {
                   </li>
                 </ul>
               </section>
+              )}
             </div>
 
             {isTherapist && link?.client && (
               <aside aria-label={t('sessionRoom.panelLabel', 'Client details')} className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
-                <SessionClientBrief clientUserId={link.client} clientName={clientName} />
+                <SessionClientBrief clientUserId={link.client} clientName={clientName} connectionId={session.therapist_client_id} />
               </aside>
             )}
           </div>

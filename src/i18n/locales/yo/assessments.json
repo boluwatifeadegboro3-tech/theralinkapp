@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Ó fẹ́rẹ̀ẹ́ jẹ́ ojoojúmọ́"
   },
   "results": {
-    "title": "Àwọn Àbájáde Rẹ",
     "score": "Àmì",
     "severity": "Ìpele Ìró",
     "minimal": "Kékeré Jùlọ",
@@ -39,20 +38,13 @@
     "improvement": "Ìtẹ̀síwájú",
     "decline": "Ìdínkù",
     "noChange": "Kò Sí Ìyípadà",
-    "yourScore": "Àmì Rẹ",
     "zoneHealthy": "Ní Àlàáfíà",
-    "trendImproving": "Ń Dára Sí I",
-    "trendNeedsAttention": "Nílò Àfiyèsí",
-    "trendStable": "Dúró Ṣinṣin",
-    "subscaleScores": "Àwọn Àmì Ẹ̀ka",
     "dass21Norm": "A ti ṣe ìlọ́po méjì àwọn àmì láti bá ìwọ̀n DASS-42 mu (ìlọ́po ×2 ni a fi lò)",
     "subscaleDepression": "Ìsoríkọ́",
     "subscaleAnxiety": "Àníyàn",
     "subscaleStress": "Másùnmáwo",
     "yourResponses": "Àwọn Ìdáhùn Rẹ",
     "notAvailable": "Kò Sí",
-    "disclaimerLabel": "Ìkìlọ̀:",
-    "disclaimerText": "Ohun èlò àyẹ̀wò yìí kì í ṣe ohun èlò àyẹ̀wò àìsàn. A yẹ kí a jíròrò àwọn àbájáde pẹ̀lú olùpèsè ìtọ́jú ìlera tí ó yẹ fún ìgbéléwọ̀n àti ìmọ̀ràn ìtọ́jú tí ó tọ́.",
     "selfHarmTitle": "O sọ fún wa pé o ti ní èrò láti ṣe ara rẹ léṣe",
     "selfHarmBody": "O ṣeun pé o sọ òtítọ́. Ìtìlẹ́yìn tọ́ sí ọ nínú èyí, ohunkóhun tó wù kí ìwọ̀n rẹ sọ. Jọ̀wọ́ bá ẹnìkan sọ̀rọ̀ lónìí. Bí o bá lè ṣe ohun tí àwọn èrò wọ̀nyí ń sọ, pe àwọn iṣẹ́ pàjáwìrì báyìí.",
     "selfHarmPlan": "Ṣí ìrànlọ́wọ́ ìdààmú líle àti ètò ààbò mi"
@@ -69,10 +61,6 @@
     "text": "Àwọn àyẹ̀wò wọ̀nyí wà fún àfojúsùn ìṣàyẹ̀wò nìkan, wọn kì í sì ṣe àyẹ̀wò àìsàn ìṣègùn. Jọ̀wọ́ bá akọ́ṣẹ́mọṣẹ́ ìlera sọ̀rọ̀ fún ìgbéléwọ̀n tí ó tọ́."
   },
   "history": {
-    "cardTitle": "Ìtàn Àyẹ̀wò",
-    "countLabel": "{{count}} àyẹ̀wò {{name}}",
-    "noneYet": "Kò sí àyẹ̀wò {{name}} síbẹ̀",
-    "takeFirst": "Ṣe Àyẹ̀wò Àkọ́kọ́ Rẹ",
     "scoreLabel": "Àmì: {{score}}/{{max}}"
   },
   "questionnaire": {

@@ -229,101 +229,13 @@
     "filterQuiet": "ساکت"
   },
   "clientDetail": {
-    "openWorkspace": "فضای کاری",
     "flagConcern": "علامت‌گذاری یک نگرانی",
-    "loadingCommunication": "در حال بارگذاری ارتباطات...",
-    "chatWith": "گفت‌وگو با {{name}}",
-    "videoSessions": "جلسات ویدیویی",
-    "scheduleSession": "زمان‌بندی جلسه",
-    "loadingSessions": "در حال بارگذاری جلسات...",
-    "noUpcomingSessions": "هیچ جلسهٔ پیش رویی وجود ندارد",
-    "scheduleFirstSession": "اولین جلسهٔ خود را زمان‌بندی کنید",
-    "noAssessmentsYet": "هنوز ارزیابی بالینی‌ای وجود ندارد",
-    "noAssessmentsBody": "این مراجع هنوز هیچ ارزیابی PHQ-9 یا GAD-7 را تکمیل نکرده است.",
-    "phq9": "PHQ-9 (افسردگی)",
-    "gad7": "GAD-7 (اضطراب)",
-    "trend": {
-      "improving": "↓ در حال بهبود",
-      "worsening": "↑ در حال بدتر شدن",
-      "stable": "→ پایدار"
-    },
-    "accessDeniedTitle": "دسترسی رد شد",
-    "accessDeniedDesc": "شما به داده‌های این مراجع دسترسی ندارید.",
-    "insightFallback": "بینش",
-    "sessionPrepUnavailableTitle": "آماده‌سازی هوش مصنوعی در دسترس نیست",
-    "sessionPrepUnavailableDesc": "این مراجع اشتراک هوش مصنوعی با درمانگرش را خاموش کرده است.",
     "errorTitle": "خطا",
-    "sessionPrepErrorDesc": "تولید آماده‌سازی جلسه ناموفق بود. لطفاً دوباره تلاش کنید.",
-    "cantLoadClient": "در حال حاضر نمی‌توانیم این مراجع را بارگذاری کنیم",
-    "cantLoadClientFallback": "ممکن است به این مراجع دسترسی نداشته باشید، یا لینک قدیمی باشد.",
-    "backToConsole": "بازگشت به کنسول من",
-    "tryAgain": "تلاش دوباره",
-    "back": "بازگشت",
     "clientFallback": "مراجع",
-    "external": "بیرونی",
-    "generating": "در حال تولید...",
-    "sessionPrep": "آماده‌سازی جلسه",
-    "activeRiskFlag": "هشدار خطر فعال",
-    "activeRiskFlagBody": "این مراجع برای خطر احتمالی علامت‌گذاری شده است. فعالیت‌های اخیرش را با دقت بررسی کنید.",
-    "stats": {
-      "latestMood": "آخرین خلق",
-      "checkInsLabel": "ثبت حال‌ها (۳۰ روز)",
-      "modulesDone": "بخش‌های انجام‌شده",
-      "pendingTasks": "کارهای در انتظار"
-    },
-    "externalBanner": "این مراجع بیرونی است و در Theralink ثبت‌نام نکرده است. یادداشت‌های جلسه، تکالیف و زمان‌بندی کاملاً در دسترس‌اند. داده‌های ثبت حال، فعالیت بهزیستی و پیام‌رسانی درون برنامه به حساب Theralink نیاز دارند.",
-    "tabs": {
-      "overview": "نمای کلی",
-      "assessments": "ارزیابی‌ها",
-      "chat": "گفت‌وگو",
-      "checkins": "ثبت حال‌ها",
-      "assignments": "تکالیف",
-      "notes": "یادداشت‌های جلسه",
-      "progress": "پیشرفت",
-      "beforeSession": "پیش از جلسهٔ بعدی"
-    },
-    "theraNoticed": "Thera متوجه شد",
-    "theraNoticedDesc": "الگوهای اخیر برگرفته از فعالیت این مراجع.",
-    "thirtyDayTrend": "روند ۳۰ روزه",
-    "mood": "خلق",
-    "stress": "استرس",
-    "focusAreas": "حوزه‌های تمرکز",
-    "focusAreasDesc": "آنچه مراجع شما در حال حاضر به‌عنوان تمرکزش علامت زده است",
-    "focusAreasUpdated": " · به‌روزشده در {{date}}",
-    "clientGoals": "اهداف مراجع",
-    "clientGoalsDesc": "یک بار هنگام ثبت‌نام تعیین شده. ممکن است تمرکز فعلی او را نشان ندهد.",
-    "recentActions": "اقدامات اخیر",
-    "recentActionsDesc": "آنچه بین جلسات انجام داده و اینکه آیا کمک کرده است.",
     "helped": "کمک کرد",
     "didntHelp": "کمک نکرد",
-    "recentActivity": "فعالیت‌های اخیر",
-    "moduleFallback": "بخش",
-    "completedOn": "تکمیل‌شده در {{date}}",
-    "noRecentModuleCompletions": "هیچ بخش تکمیل‌شدهٔ اخیری وجود ندارد",
-    "noCheckInsYet": "هنوز ثبت حالی وجود ندارد",
-    "noCheckInsBody": "این مراجع در ۳۰ روز گذشته هیچ ثبت حالی ارسال نکرده است.",
-    "noAssignments": "تکلیفی وجود ندارد",
-    "noAssignmentsBody": "هنوز هیچ تکلیفی برای این مراجع ایجاد نکرده‌اید.",
-    "createAssignment": "ایجاد تکلیف",
-    "createdLabel": "ایجاد: {{date}}",
-    "dueLabel": "مهلت: {{date}}",
-    "completedLabel": "تکمیل: {{date}}",
-    "clientNotesLabel": "یادداشت‌های مراجع:",
-    "trackProgress": "پیشرفت مسیر",
-    "noTrackProgress": "هنوز پیشرفتی در مسیرها وجود ندارد",
-    "trackFallback": "مسیر",
-    "active": "فعال",
-    "paused": "متوقف",
-    "moduleCompletions": "بخش‌های تکمیل‌شده",
-    "noModulesCompleted": "هنوز هیچ بخشی تکمیل نشده است",
-    "completedColonModule": "تکمیل‌شده: {{title}}",
-    "startedColonTrack": "شروع‌شده: {{name}}",
-    "loadFailedFallback": "در بارگذاری این مراجع مشکلی پیش آمد.",
-    "missingIdError": "لینک این مراجع شناسه ندارد.",
     "loadAllFailedDesc": "در بارگذاری جزئیات این مراجع مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
-    "assessmentHistory": "سابقهٔ ارزیابی‌ها",
     "intakeForm": {
-      "heading": "فرم پذیرش",
       "notSubmitted": "این مراجع هنوز فرم پذیرش خود را ارسال نکرده است.",
       "submittedOn": "ارسال‌شده در {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "سن",
       "notAnswered": "پاسخ داده نشده"
     },
-    "notesAndPlan": "فضای کاری",
     "panel": {
       "assignExercise": "تخصیص تمرین",
       "more": "بیشتر",
@@ -353,8 +264,7 @@
       "openWorkspace": "باز کردن فضای کاری کامل",
       "workspaceHint": "فرم پذیرش، یادداشت‌ها، ثبت حال‌ها و پرداخت‌ها در فضای کاری هستند."
     },
-    "flagsMissing": "هشدارهای ایمنی بارگذاری نشد. این را به معنای بی‌خطر بودن همه‌چیز ندانید.",
-    "detailsMissing": "بخشی از اطلاعات این مراجع بارگذاری نشد، که ممکن است شامل هشدارهای ایمنی باشد. این صفحه را به معنای بی‌خطر بودن همه‌چیز ندانید."
+    "flagsMissing": "هشدارهای ایمنی بارگذاری نشد. این را به معنای بی‌خطر بودن همه‌چیز ندانید."
   },
   "invitationsPage": {
     "pageTitle": "دعوت‌های من · Theralink",
@@ -1219,10 +1129,6 @@
     "nameLabel": "نام",
     "countryLabel": "کشور"
   },
-  "clientTimeline": {
-    "title": "جدول زمانی مراجع",
-    "noActivity": "هنوز فعالیتی وجود ندارد"
-  },
   "clientTriageList": {
     "heading": "نیازمند توجه",
     "moreCount": "+{{count}} مورد دیگر",
@@ -1252,10 +1158,6 @@
     "title": "مدارک در حال احراز مجدد",
     "onDate": " در {{date}}",
     "body": "شما یک اطلاعات احرازشده را{{dateSuffix}} به‌روز کردید. تا زمانی که تیم بالینی ما تغییر را بررسی می‌کند، نمایهٔ شما فعال می‌ماند. معمولاً ظرف چند دقیقه، حداکثر ۲۴ ساعت."
-  },
-  "feelingTagCloud": {
-    "title": "الگوهای احساسی",
-    "noData": "هنوز دادهٔ احساسی وجود ندارد"
   },
   "firstClientGuide": {
     "eyebrow": "یک گام برای شروع",
@@ -1361,11 +1263,6 @@
     "safetyDescShort": "توصیه می‌شود.",
     "addWindow": "افزودن بازهٔ در دسترس بودن",
     "savesInstantly": "این‌ها بلافاصله ذخیره می‌شوند."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "مراجع",
-    "activeRiskFlag": "هشدار خطر فعال",
-    "viewDetails": "مشاهدهٔ جزئیات"
   },
   "sessionRequestsCard": {
     "filterAll": "همه",
@@ -2409,11 +2306,7 @@
     "meta": {
       "title": "به Theralink خوش آمدید. درمانگر",
       "description": "ببینید Theralink در چه کارهایی به شما کمک می‌کند."
-    },
-    "eyebrow": "به Theralink خوش آمدید",
-    "heading": "کنسول شما آماده است.",
-    "body": "هر وقت آماده بودید لحظه‌ای وقت بگذارید. همه‌چیز برایتان آماده شده است.",
-    "openConsole": "باز کردن کنسول من"
+    }
   },
   "marketplace": {
     "therapistFallback": "درمانگر",

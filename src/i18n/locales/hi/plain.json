@@ -6264,5 +6264,21 @@
   "Change photo": "फ़ोटो बदलें",
   "Something else": "कुछ और",
   "Add your pronouns": "अपने सर्वनाम जोड़ें",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "मंज़ूरी मिलने के बाद आप अपनी प्रोफ़ाइल से वीडियो, लिंक और अपनी प्रैक्टिस के बारे में और जानकारी जोड़ सकते हैं।"
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "मंज़ूरी मिलने के बाद आप अपनी प्रोफ़ाइल से वीडियो, लिंक और अपनी प्रैक्टिस के बारे में और जानकारी जोड़ सकते हैं।",
+  "Check-up results": "चेक-अप के नतीजे",
+  "None shared yet": "अभी कुछ साझा नहीं किया गया",
+  "{{score}} of {{max}}": "{{max}} में से {{score}}",
+  "Reported thoughts of death or of hurting themselves": "मौत या खुद को चोट पहुँचाने के विचार बताए",
+  "What they want help with": "उन्हें किसमें मदद चाहिए",
+  "Steps they finished": "उनके पूरे किए गए कदम",
+  "Practices you sent": "आपके भेजे अभ्यास",
+  "Write something down while you talk": "बात करते हुए कुछ लिख लें",
+  "Open the full page for {{name}}": "{{name}} का पूरा पेज खोलें",
+  "You're approved, <name>{{name}}</name>.": "आपको मंज़ूरी मिल गई है, <name>{{name}}</name>।",
+  "You're approved.": "आपको मंज़ूरी मिल गई है।",
+  "Clients can find you now. Start by setting the hours you work.": "क्लाइंट अब आपको ढूँढ सकते हैं। अपने काम के घंटे तय करके शुरू करें।",
+  "Set my hours": "मेरे घंटे तय करें",
+  "You're not connected to this person": "आप इस व्यक्ति से जुड़े नहीं हैं",
+  "Only people you are connected to now have a page here.": "यहाँ सिर्फ़ उन्हीं लोगों का पेज है जिनसे आप अभी जुड़े हैं।",
+  "See your clients": "अपने क्लाइंट देखें"
 }

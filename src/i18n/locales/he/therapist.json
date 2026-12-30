@@ -229,101 +229,13 @@
     "filterQuiet": "שקט"
   },
   "clientDetail": {
-    "openWorkspace": "סביבת עבודה",
     "flagConcern": "סימון חשש",
-    "loadingCommunication": "טוען תקשורת...",
-    "chatWith": "צ'אט עם {{name}}",
-    "videoSessions": "פגישות וידאו",
-    "scheduleSession": "קביעת פגישה",
-    "loadingSessions": "טוען פגישות...",
-    "noUpcomingSessions": "אין פגישות קרובות",
-    "scheduleFirstSession": "קבעו את הפגישה הראשונה שלכם",
-    "noAssessmentsYet": "עדיין אין הערכות קליניות",
-    "noAssessmentsBody": "הלקוח/ה הזה/זו עדיין לא השלים/ה הערכות PHQ-9 או GAD-7.",
-    "phq9": "PHQ-9 (דיכאון)",
-    "gad7": "GAD-7 (חרדה)",
-    "trend": {
-      "improving": "↓ משתפר",
-      "worsening": "↑ מחמיר",
-      "stable": "→ יציב"
-    },
-    "accessDeniedTitle": "הגישה נדחתה",
-    "accessDeniedDesc": "אין לכם גישה למידע של הלקוח/ה הזה/זו.",
-    "insightFallback": "תובנה",
-    "sessionPrepUnavailableTitle": "הכנת AI אינה זמינה",
-    "sessionPrepUnavailableDesc": "הלקוח/ה כיבה/תה את שיתוף ה-AI עם המטפל/ת.",
     "errorTitle": "שגיאה",
-    "sessionPrepErrorDesc": "יצירת ההכנה לפגישה נכשלה. נסו שוב.",
-    "cantLoadClient": "איננו יכולים לטעון את הלקוח/ה כרגע",
-    "cantLoadClientFallback": "ייתכן שאין לכם גישה ללקוח/ה הזה/זו, או שהקישור אינו עדכני.",
-    "backToConsole": "חזרה למסוף שלי",
-    "tryAgain": "נסו שוב",
-    "back": "חזרה",
     "clientFallback": "לקוח/ה",
-    "external": "חיצוני",
-    "generating": "יוצר...",
-    "sessionPrep": "הכנה לפגישה",
-    "activeRiskFlag": "סימון סיכון פעיל",
-    "activeRiskFlagBody": "הלקוח/ה סומן/ה כבעל/ת סיכון פוטנציאלי. בדקו בקפידה את הפעילות האחרונה.",
-    "stats": {
-      "latestMood": "מצב רוח אחרון",
-      "checkInsLabel": "צ'ק-אינים (30 ימים)",
-      "modulesDone": "יחידות שהושלמו",
-      "pendingTasks": "משימות ממתינות"
-    },
-    "externalBanner": "זהו לקוח חיצוני שלא רשום ב-Theralink. הערות פגישה, משימות ותיאום זמינים במלואם. נתוני צ'ק-אין, פעילות רווחה והודעות בתוך האפליקציה דורשים חשבון Theralink.",
-    "tabs": {
-      "overview": "סקירה",
-      "assessments": "הערכות",
-      "chat": "צ'אט",
-      "checkins": "צ'ק-אינים",
-      "assignments": "משימות",
-      "notes": "הערות פגישה",
-      "progress": "התקדמות",
-      "beforeSession": "לפני הפגישה הבאה"
-    },
-    "theraNoticed": "Thera שמה לב",
-    "theraNoticedDesc": "דפוסים אחרונים שעלו מהפעילות של הלקוח/ה.",
-    "thirtyDayTrend": "מגמה של 30 יום",
-    "mood": "מצב רוח",
-    "stress": "לחץ",
-    "focusAreas": "תחומי מיקוד",
-    "focusAreasDesc": "מה שהלקוח/ה שלכם סימן/ה כרגע כמיקוד",
-    "focusAreasUpdated": " · עודכן {{date}}",
-    "clientGoals": "מטרות הלקוח/ה",
-    "clientGoalsDesc": "הוגדרו פעם אחת בהרשמה. ייתכן שאינן משקפות את המיקוד הנוכחי.",
-    "recentActions": "פעולות אחרונות",
-    "recentActionsDesc": "מה הם עשו בין הפגישות, והאם זה עזר.",
     "helped": "עזר",
     "didntHelp": "לא עזר",
-    "recentActivity": "פעילות אחרונה",
-    "moduleFallback": "יחידה",
-    "completedOn": "הושלם {{date}}",
-    "noRecentModuleCompletions": "אין השלמות יחידות אחרונות",
-    "noCheckInsYet": "עדיין אין צ'ק-אינים",
-    "noCheckInsBody": "הלקוח/ה לא שלח/ה צ'ק-אינים ב-30 הימים האחרונים.",
-    "noAssignments": "אין משימות",
-    "noAssignmentsBody": "עדיין לא יצרתם משימות עבור הלקוח/ה הזה/זו.",
-    "createAssignment": "יצירת משימה",
-    "createdLabel": "נוצרה: {{date}}",
-    "dueLabel": "להגשה עד: {{date}}",
-    "completedLabel": "הושלמה: {{date}}",
-    "clientNotesLabel": "הערות הלקוח/ה:",
-    "trackProgress": "התקדמות במסלולים",
-    "noTrackProgress": "עדיין אין התקדמות במסלולים",
-    "trackFallback": "מסלול",
-    "active": "פעיל",
-    "paused": "מושהה",
-    "moduleCompletions": "השלמות יחידות",
-    "noModulesCompleted": "עדיין לא הושלמו יחידות",
-    "completedColonModule": "הושלם: {{title}}",
-    "startedColonTrack": "התחיל: {{name}}",
-    "loadFailedFallback": "משהו השתבש בטעינת הלקוח/ה.",
-    "missingIdError": "בקישור ללקוח/ה חסר מזהה.",
     "loadAllFailedDesc": "משהו השתבש בטעינת פרטי הלקוח/ה. נסו שוב.",
-    "assessmentHistory": "היסטוריית הערכות",
     "intakeForm": {
-      "heading": "טופס אינטייק",
       "notSubmitted": "הלקוח/ה עדיין לא הגיש/ה את טופס האינטייק.",
       "submittedOn": "הוגש {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "גיל",
       "notAnswered": "לא נענה"
     },
-    "notesAndPlan": "סביבת עבודה",
     "panel": {
       "assignExercise": "הקצאת תרגיל",
       "more": "עוד",
@@ -353,8 +264,7 @@
       "openWorkspace": "פתיחת סביבת העבודה המלאה",
       "workspaceHint": "טופס הקליטה, ההערות, הצ'ק-אינים והתשלומים נמצאים בסביבת העבודה."
     },
-    "flagsMissing": "לא ניתן היה לטעון סימוני בטיחות. אל תסיקו מזה שהכול תקין.",
-    "detailsMissing": "חלק מהמידע של הלקוח הזה לא נטען, ואולי זה כולל סימוני בטיחות. אל תסיקו מהדף הזה שהכול תקין."
+    "flagsMissing": "לא ניתן היה לטעון סימוני בטיחות. אל תסיקו מזה שהכול תקין."
   },
   "invitationsPage": {
     "pageTitle": "ההזמנות שלי · Theralink",
@@ -1223,10 +1133,6 @@
     "nameLabel": "שם",
     "countryLabel": "מדינה"
   },
-  "clientTimeline": {
-    "title": "ציר הזמן של הלקוח/ה",
-    "noActivity": "עדיין אין פעילות"
-  },
   "clientTriageList": {
     "heading": "דורשים תשומת לב",
     "moreCount": "+{{count}} נוספים",
@@ -1256,10 +1162,6 @@
     "title": "ההסמכות באימות מחדש",
     "onDate": " בתאריך {{date}}",
     "body": "עדכנתם פרט מאומת{{dateSuffix}}. הפרופיל שלכם נשאר פעיל בזמן שהצוות הקליני שלנו בודק את השינוי. בדרך כלל תוך דקות, ועד 24 שעות."
-  },
-  "feelingTagCloud": {
-    "title": "דפוסי רגשות",
-    "noData": "עדיין אין נתוני רגשות"
   },
   "firstClientGuide": {
     "eyebrow": "צעד אחד כדי להתחיל",
@@ -1365,11 +1267,6 @@
     "safetyDescShort": "מומלץ.",
     "addWindow": "הוספת חלון זמינות",
     "savesInstantly": "אלה נשמרים מיד."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "לקוח/ה",
-    "activeRiskFlag": "סימון סיכון פעיל",
-    "viewDetails": "צפייה בפרטים"
   },
   "sessionRequestsCard": {
     "filterAll": "הכול",
@@ -2418,11 +2315,7 @@
     "meta": {
       "title": "ברוכים הבאים ל-Theralink. מטפלים",
       "description": "ראו במה Theralink עוזרת לכם."
-    },
-    "eyebrow": "ברוכים הבאים ל-Theralink",
-    "heading": "המסוף שלכם מוכן.",
-    "body": "קחו רגע כשתהיו מוכנים. הכול מוגדר עבורכם.",
-    "openConsole": "פתיחת המסוף שלי"
+    }
   },
   "marketplace": {
     "therapistFallback": "מטפל/ת",

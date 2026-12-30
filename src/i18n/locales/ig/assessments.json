@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Fọrọ nke nta ka ọ bụrụ kwa ụbọchị"
   },
   "results": {
-    "title": "Nsonaazụ Gị",
     "score": "Akara",
     "severity": "Ogo Ike",
     "minimal": "Dị Ntakịrị",
@@ -39,20 +38,13 @@
     "improvement": "Mmelite",
     "decline": "Mbelata",
     "noChange": "Enweghị Mgbanwe",
-    "yourScore": "Akara Gị",
     "zoneHealthy": "Dị Ahụike",
-    "trendImproving": "Na-emelite",
-    "trendNeedsAttention": "Chọrọ Nlebara Anya",
-    "trendStable": "Kwụ Aka",
-    "subscaleScores": "Akara Ngalaba Nta",
     "dass21Norm": "A na-amụba akara ya ugboro abụọ ka o dabara na ụkpụrụ DASS-42 (e tinyere mmụba ×2)",
     "subscaleDepression": "Ịda mba n'obi",
     "subscaleAnxiety": "Nchegbu",
     "subscaleStress": "Nrụgide",
     "yourResponses": "Nzaghachi Gị",
     "notAvailable": "Enweghị",
-    "disclaimerLabel": "Nkwuputa:",
-    "disclaimerText": "Akụrụngwa nyocha a abụghị ihe nchọpụta ọrịa. Ekwesịrị ịkpa nsonaazụ ya na onye nlekọta ahụike zuru ezu maka nyocha na ndụmọdụ ọgwụgwọ ziri ezi.",
     "selfHarmTitle": "Ị gwara anyị na i nweela echiche imerụ onwe gị ahụ",
     "selfHarmBody": "Daalụ maka ikwu eziokwu. I kwesịrị inweta nkwado n'ihe a, n'agbanyeghị ihe akara gị na-ekwu. Biko gwa mmadụ okwu taa. Ọ bụrụ na i nwere ike ime ihe echiche ndị a na-ekwu, kpọọ ọrụ mberede ugbu a.",
     "selfHarmPlan": "Mepee enyemaka mberede na atụmatụ nchekwa m"
@@ -69,10 +61,6 @@
     "text": "Nyocha ndị a bụ naanị maka nyocha, ọ bụghị nchọpụta ọrịa dọkịta. Biko jụta onye ọkachamara ahụike ase maka nyocha ziri ezi."
   },
   "history": {
-    "cardTitle": "Akụkọ Nyocha",
-    "countLabel": "Nyocha {{name}} {{count}}",
-    "noneYet": "Ọ nweghị nyocha {{name}} ugbu a",
-    "takeFirst": "Mee Nyocha Mbụ Gị",
     "scoreLabel": "Akara: {{score}}/{{max}}"
   },
   "questionnaire": {

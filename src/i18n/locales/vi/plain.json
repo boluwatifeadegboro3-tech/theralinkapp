@@ -6264,5 +6264,21 @@
   "Change photo": "Đổi ảnh",
   "Something else": "Điều khác",
   "Add your pronouns": "Thêm đại từ của bạn",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Khi được duyệt, bạn có thể thêm video, liên kết và thông tin khác về công việc của mình từ hồ sơ."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Khi được duyệt, bạn có thể thêm video, liên kết và thông tin khác về công việc của mình từ hồ sơ.",
+  "Check-up results": "Kết quả kiểm tra",
+  "None shared yet": "Chưa chia sẻ gì",
+  "{{score}} of {{max}}": "{{score}} trên {{max}}",
+  "Reported thoughts of death or of hurting themselves": "Cho biết có ý nghĩ về cái chết hoặc tự làm hại bản thân",
+  "What they want help with": "Điều họ muốn được giúp",
+  "Steps they finished": "Các bước họ đã hoàn thành",
+  "Practices you sent": "Bài thực hành bạn đã gửi",
+  "Write something down while you talk": "Ghi lại điều gì đó khi trò chuyện",
+  "Open the full page for {{name}}": "Mở trang đầy đủ của {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Bạn đã được duyệt, <name>{{name}}</name>.",
+  "You're approved.": "Bạn đã được duyệt.",
+  "Clients can find you now. Start by setting the hours you work.": "Khách hàng giờ đã có thể tìm thấy bạn. Hãy bắt đầu bằng việc đặt giờ làm việc.",
+  "Set my hours": "Đặt giờ của tôi",
+  "You're not connected to this person": "Bạn không kết nối với người này",
+  "Only people you are connected to now have a page here.": "Chỉ những người đang kết nối với bạn mới có trang ở đây.",
+  "See your clients": "Xem khách hàng của bạn"
 }

@@ -6264,5 +6264,21 @@
   "Change photo": "Fotoğrafı değiştir",
   "Something else": "Başka bir şey",
   "Add your pronouns": "Zamirlerinizi ekleyin",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Onaylandıktan sonra profilinizden video, bağlantılar ve çalışmanız hakkında daha fazlasını ekleyebilirsiniz."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Onaylandıktan sonra profilinizden video, bağlantılar ve çalışmanız hakkında daha fazlasını ekleyebilirsiniz.",
+  "Check-up results": "Değerlendirme sonuçları",
+  "None shared yet": "Henüz bir şey paylaşılmadı",
+  "{{score}} of {{max}}": "{{score}} / {{max}}",
+  "Reported thoughts of death or of hurting themselves": "Ölüm veya kendine zarar verme düşünceleri bildirdi",
+  "What they want help with": "Yardım istedikleri konular",
+  "Steps they finished": "Bitirdikleri adımlar",
+  "Practices you sent": "Gönderdiğiniz uygulamalar",
+  "Write something down while you talk": "Konuşurken bir şeyler not edin",
+  "Open the full page for {{name}}": "Tam sayfayı aç: {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Onaylandınız, <name>{{name}}</name>.",
+  "You're approved.": "Onaylandınız.",
+  "Clients can find you now. Start by setting the hours you work.": "Danışanlar artık sizi bulabilir. Çalışma saatlerinizi belirleyerek başlayın.",
+  "Set my hours": "Saatlerimi belirle",
+  "You're not connected to this person": "Bu kişiyle bağlantınız yok",
+  "Only people you are connected to now have a page here.": "Yalnızca şu anda bağlantılı olduğunuz kişilerin burada sayfası var.",
+  "See your clients": "Danışanlarınızı görün"
 }

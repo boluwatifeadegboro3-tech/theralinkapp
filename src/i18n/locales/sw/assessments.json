@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Karibu kila siku"
   },
   "results": {
-    "title": "Matokeo Yako",
     "score": "Alama",
     "severity": "Kiwango cha Ukali",
     "minimal": "Kidogo Sana",
@@ -39,20 +38,13 @@
     "improvement": "Maboresho",
     "decline": "Kushuka",
     "noChange": "Hakuna Mabadiliko",
-    "yourScore": "Alama Yako",
     "zoneHealthy": "Afya Njema",
-    "trendImproving": "Inaboreka",
-    "trendNeedsAttention": "Inahitaji Umakini",
-    "trendStable": "Thabiti",
-    "subscaleScores": "Alama za Vipimo Vidogo",
     "dass21Norm": "Alama zimerudufishwa kulingana na kigezo cha DASS-42 (kigezo cha ×2 kimetumika)",
     "subscaleDepression": "Msongo wa Mawazo",
     "subscaleAnxiety": "Wasiwasi",
     "subscaleStress": "Msongo",
     "yourResponses": "Majibu Yako",
     "notAvailable": "Hayupatikani",
-    "disclaimerLabel": "Tahadhari:",
-    "disclaimerText": "Zana hii ya uchunguzi si chombo cha utambuzi wa ugonjwa. Matokeo yanapaswa kujadiliwa na mtoa huduma za afya aliyehitimu kwa tathmini sahihi na mapendekezo ya matibabu.",
     "selfHarmTitle": "Ulituambia umekuwa na mawazo ya kujiumiza",
     "selfHarmBody": "Asante kwa kusema ukweli. Unastahili msaada katika hili, haijalishi alama yako inasema nini. Tafadhali zungumza na mtu leo. Ikiwa huenda ukayatekeleza mawazo haya, piga simu kwa huduma za dharura sasa.",
     "selfHarmPlan": "Fungua msaada wa dharura na mpango wangu wa kukabiliana na dharura"
@@ -69,10 +61,6 @@
     "text": "Tathmini hizi ni kwa madhumuni ya uchunguzi tu na hazifanyi utambuzi wa kitiba. Tafadhali wasiliana na mtaalamu wa afya kwa tathmini sahihi."
   },
   "history": {
-    "cardTitle": "Historia ya Tathmini",
-    "countLabel": "tathmini {{count}} za {{name}}",
-    "noneYet": "Hakuna tathmini za {{name}} bado",
-    "takeFirst": "Fanya Tathmini Yako ya Kwanza",
     "scoreLabel": "Alama: {{score}}/{{max}}"
   },
   "questionnaire": {

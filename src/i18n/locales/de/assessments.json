@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Fast jeden Tag"
   },
   "results": {
-    "title": "Ihre Ergebnisse",
     "score": "Punktzahl",
     "severity": "Schweregrad",
     "minimal": "Minimal",
@@ -39,20 +38,13 @@
     "improvement": "Verbesserung",
     "decline": "Rückgang",
     "noChange": "Keine Veränderung",
-    "yourScore": "Dein Wert",
     "zoneHealthy": "Gesund",
-    "trendImproving": "Verbessert sich",
-    "trendNeedsAttention": "Braucht Aufmerksamkeit",
-    "trendStable": "Stabil",
-    "subscaleScores": "Subskalen-Werte",
     "dass21Norm": "Werte werden verdoppelt, um der DASS-42-Norm zu entsprechen (×2-Multiplikator angewendet)",
     "subscaleDepression": "Depression",
     "subscaleAnxiety": "Angst",
     "subscaleStress": "Stress",
     "yourResponses": "Deine Antworten",
     "notAvailable": "N/V",
-    "disclaimerLabel": "Haftungsausschluss:",
-    "disclaimerText": "Dieses Screening-Instrument ist kein diagnostisches Instrument. Ergebnisse sollten mit einer qualifizierten medizinischen Fachkraft für eine ordnungsgemäße Bewertung und Behandlungsempfehlungen besprochen werden.",
     "selfHarmTitle": "Sie haben uns gesagt, dass Sie daran gedacht haben, sich selbst zu verletzen",
     "selfHarmBody": "Danke für Ihre Ehrlichkeit. Sie verdienen dabei Unterstützung, was auch immer Ihr Ergebnis sagt. Bitte sprechen Sie noch heute mit jemandem. Wenn Sie diesen Gedanken folgen könnten, rufen Sie jetzt den Notdienst.",
     "selfHarmPlan": "Krisenhilfe und meinen Sicherheitsplan öffnen"
@@ -69,10 +61,6 @@
     "text": "Diese Bewertungen dienen ausschließlich Screening-Zwecken und stellen keine medizinische Diagnose dar. Bitte konsultieren Sie einen Arzt für eine angemessene Beurteilung."
   },
   "history": {
-    "cardTitle": "Verlauf der Assessments",
-    "countLabel": "{{count}} {{name}}-Assessments",
-    "noneYet": "Noch keine {{name}}-Assessments",
-    "takeFirst": "Ihr erstes Assessment durchführen",
     "scoreLabel": "Wert: {{score}}/{{max}}"
   },
   "questionnaire": {

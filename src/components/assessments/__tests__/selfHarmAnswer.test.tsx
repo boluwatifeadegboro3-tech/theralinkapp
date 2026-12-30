@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { axe } from 'jest-axe';
 import { render, screen } from '@/test/test-utils';
-import { AssessmentResults } from '../AssessmentResults';
+import { CheckupResult } from '../CheckupResult';
 import type { ClinicalAssessment } from '@/hooks/useClinicalAssessments';
 
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ profile: { country: 'United Kingdom' } }) }));
@@ -15,7 +15,7 @@ describe('check-up results after a self-harm answer', () => {
   it.each([
     ['phq9', [0, 0, 0, 0, 0, 0, 0, 0, 1]],
   ])('shows crisis help even when the %s total is very low', async (type, responses) => {
-    const { container } = render(<AssessmentResults assessment={result(type, responses)} onRetake={() => {}} />);
+    const { container } = render(<CheckupResult result={result(type, responses)} all={[result(type, responses)]} full />);
     expect(screen.getByRole('heading', { name: /thoughts of hurting yourself/i })).toBeInTheDocument();
     expect(document.querySelector('a[href="tel:999"]')).not.toBeNull();
     expect(document.querySelector('a[href="tel:116123"]')).not.toBeNull();
@@ -25,7 +25,7 @@ describe('check-up results after a self-harm answer', () => {
   });
 
   it('does not show it when the answer was "not at all"', () => {
-    render(<AssessmentResults assessment={result('phq9', [3, 3, 3, 3, 3, 3, 3, 3, 0])} />);
+    render(<CheckupResult result={result('phq9', [3, 3, 3, 3, 3, 3, 3, 3, 0])} all={[]} full />);
     expect(screen.queryByRole('heading', { name: /thoughts of hurting yourself/i })).toBeNull();
   });
 });

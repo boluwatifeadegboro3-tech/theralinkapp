@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Halos araw-araw"
   },
   "results": {
-    "title": "Ang Iyong mga Resulta",
     "score": "Iskor",
     "severity": "Antas ng Kalubhaan",
     "minimal": "Minimal",
@@ -39,20 +38,13 @@
     "improvement": "Pagbuti",
     "decline": "Pagbaba",
     "noChange": "Walang Pagbabago",
-    "yourScore": "Ang Iyong Iskor",
     "zoneHealthy": "Malusog",
-    "trendImproving": "Bumubuti",
-    "trendNeedsAttention": "Nangangailangan ng pansin",
-    "trendStable": "Matatag",
-    "subscaleScores": "Mga Iskor sa Subscale",
     "dass21Norm": "Dinodoble ang mga iskor para tumugma sa DASS-42 norm (inilapat ang ×2 multiplier)",
     "subscaleDepression": "Depresyon",
     "subscaleAnxiety": "Pagkabalisa",
     "subscaleStress": "Stress",
     "yourResponses": "Ang Iyong mga Sagot",
     "notAvailable": "N/A",
-    "disclaimerLabel": "Paalala:",
-    "disclaimerText": "Ang screening tool na ito ay hindi instrumento para sa diagnosis. Dapat talakayin ang mga resulta sa isang kwalipikadong healthcare provider para sa wastong pagsusuri at mga rekomendasyon sa paggamot.",
     "selfHarmTitle": "Sinabi mo sa amin na naisip mong saktan ang sarili mo",
     "selfHarmBody": "Salamat sa pagiging tapat. Karapat-dapat kang suportahan dito, anuman ang sabihin ng score mo. Pakiusap, makipag-usap sa isang tao ngayong araw. Kung maaaring kumilos ka ayon sa mga kaisipang ito, tumawag sa mga serbisyong pang-emergency ngayon.",
     "selfHarmPlan": "Buksan ang tulong sa krisis at ang plano ko sa pagharap sa krisis"
@@ -69,10 +61,6 @@
     "text": "Ang mga pagtatasang ito ay para lamang sa screening at hindi bumubuo ng medikal na diagnosis. Pakikonsulta sa isang healthcare professional para sa wastong pagsusuri."
   },
   "history": {
-    "cardTitle": "Kasaysayan ng Pagtatasa",
-    "countLabel": "{{count}} na pagtatasa ng {{name}}",
-    "noneYet": "Wala pang pagtatasa ng {{name}}",
-    "takeFirst": "Sagutan ang Iyong Unang Pagtatasa",
     "scoreLabel": "Iskor: {{score}}/{{max}}"
   },
   "questionnaire": {

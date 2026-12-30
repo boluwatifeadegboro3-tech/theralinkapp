@@ -229,101 +229,13 @@
     "filterQuiet": "Dị jụụ"
   },
   "clientDetail": {
-    "openWorkspace": "Ebe Ọrụ",
     "flagConcern": "Mee ọkọlọtọ nchegbu",
-    "loadingCommunication": "Na-ebubata nkwukọrịta...",
-    "chatWith": "Kparịta ụka na {{name}}",
-    "videoSessions": "Nnọkọ Vidiyo",
-    "scheduleSession": "Doo Nnọkọ",
-    "loadingSessions": "Na-ebubata nnọkọ...",
-    "noUpcomingSessions": "Ọ nweghị nnọkọ na-abịa n'ihu",
-    "scheduleFirstSession": "Doo nnọkọ mbụ gị",
-    "noAssessmentsYet": "Ọ nweghị nyocha dọkịta ugbu a",
-    "noAssessmentsBody": "Onye ahịa a emezubeghị nyocha PHQ-9 ma ọ bụ GAD-7 ọ bụla.",
-    "phq9": "PHQ-9 (Ịda mba n'obi)",
-    "gad7": "GAD-7 (Nchegbu)",
-    "trend": {
-      "improving": "↓ Na-emelite",
-      "worsening": "↑ Na-adaba",
-      "stable": "→ Kwụ Aka"
-    },
-    "accessDeniedTitle": "Ajụrụ Ohere",
-    "accessDeniedDesc": "Ị enweghị ohere ịnweta data onye ahịa a.",
-    "insightFallback": "Nghọta",
-    "sessionPrepUnavailableTitle": "Nkwado AI adịghị",
-    "sessionPrepUnavailableDesc": "Onye ahịa a agbanyụọla ikekọrịta AI na onye nduzi ha.",
     "errorTitle": "Njehie",
-    "sessionPrepErrorDesc": "Enweghị ike imepụta nkwado nnọkọ. Biko nwaa ọzọ.",
-    "cantLoadClient": "Anyị enweghị ike ibubata onye ahịa a ugbu a",
-    "cantLoadClientFallback": "Ị nwere ike ọ bụghị ohere gị maka onye ahịa a, ma ọ bụ njikọ ahụ agaghị oge.",
-    "backToConsole": "Laghachi na console m",
-    "tryAgain": "Nwaa Ọzọ",
-    "back": "Laghachi",
     "clientFallback": "Onye Ahịa",
-    "external": "Èzí",
-    "generating": "Na-emepụta...",
-    "sessionPrep": "Nkwado Nnọkọ",
-    "activeRiskFlag": "Ọkọlọtọ Ihe Egwu Na-arụ Ọrụ",
-    "activeRiskFlagBody": "Edere onye ahịa a ọkọlọtọ maka ihe egwu ọ ga-ekwe omume. Nyochaa omume ha na-adịbeghị anya nke ọma.",
-    "stats": {
-      "latestMood": "Mmụọ Ikpeazụ",
-      "checkInsLabel": "Nnyocha (ụbọchị 30)",
-      "modulesDone": "Ngalaba Emezuru",
-      "pendingTasks": "Ọrụ Na-eche"
-    },
-    "externalBanner": "Nke a bụ onye ahịa si n'èzí nke na-edebanyeghị aha na Theralink. Ndetu nnọkọ, ọrụ e nyere na nhazi oge dị kpamkpam. Data nnyocha, ihe omume ọdịmma na izi ozi n'ime ngwa chọrọ akaụntụ Theralink.",
-    "tabs": {
-      "overview": "Nchịkọta",
-      "assessments": "Nyocha",
-      "chat": "Kparịta Ụka",
-      "checkins": "Nnyocha",
-      "assignments": "Ọrụ E Nyere",
-      "notes": "Ndetu Nnọkọ",
-      "progress": "Ọganihu",
-      "beforeSession": "Tupu nnọkọ ọzọ"
-    },
-    "theraNoticed": "Thera chọpụtara",
-    "theraNoticedDesc": "Usoro na-adịbeghị anya sitere n'omume onye ahịa a.",
-    "thirtyDayTrend": "Usoro Ụbọchị 30",
-    "mood": "Mmụọ",
-    "stress": "Nrụgide",
-    "focusAreas": "Mpaghara Ilekwasị Anya",
-    "focusAreasDesc": "Ihe onye ahịa gị akara dịka ilekwasị anya ha ugbu a",
-    "focusAreasUpdated": " · emelitere {{date}}",
-    "clientGoals": "Ebumnuche Onye Ahịa",
-    "clientGoalsDesc": "Edobere otu ugboro n'oge ndebanye aha. Nwere ike ọ gaghị egosi ilekwasị anya ha ugbu a.",
-    "recentActions": "Omume na-adịbeghị anya",
-    "recentActionsDesc": "Ihe ha mere n'etiti nnọkọ, na ma o nyereleworo aka.",
     "helped": "O Nyereleworo Aka",
     "didntHelp": "O Nyereghị Aka",
-    "recentActivity": "Omume Na-adịbeghị Anya",
-    "moduleFallback": "Ngalaba",
-    "completedOn": "Emezuru {{date}}",
-    "noRecentModuleCompletions": "Ọ nweghị ngalaba emezuru na-adịbeghị anya",
-    "noCheckInsYet": "Ọ nweghị nnyocha ugbu a",
-    "noCheckInsBody": "Onye ahịa a ebunyeghị nnyocha ọ bụla n'ime ụbọchị 30 gara aga.",
-    "noAssignments": "Ọ nweghị ọrụ e nyere",
-    "noAssignmentsBody": "Ị mepụtabeghị ọrụ ọ bụla maka onye ahịa a.",
-    "createAssignment": "Mepụta Ọrụ E Nyere",
-    "createdLabel": "Emepụtara: {{date}}",
-    "dueLabel": "Ọ Ga-erubite: {{date}}",
-    "completedLabel": "Emezuru: {{date}}",
-    "clientNotesLabel": "Ndetu onye ahịa:",
-    "trackProgress": "Ọganihu Ụzọ",
-    "noTrackProgress": "Ọ nweghị ọganihu ụzọ ugbu a",
-    "trackFallback": "Ụzọ",
-    "active": "Na-arụ Ọrụ",
-    "paused": "Akwụsịrị Nwa Oge",
-    "moduleCompletions": "Ngalaba Emezuru",
-    "noModulesCompleted": "Emezubeghị ngalaba ọ bụla",
-    "completedColonModule": "Emezuru: {{title}}",
-    "startedColonTrack": "Amalitere: {{name}}",
-    "loadFailedFallback": "Ihe gara ezighị ezi n'ibubata onye ahịa a.",
-    "missingIdError": "Njikọ onye ahịa a na-efu ID.",
     "loadAllFailedDesc": "Ihe gara ezighị ezi n'ibubata nkọwa onye ahịa a. Biko nwaa ọzọ.",
-    "assessmentHistory": "Akụkọ Nyocha",
     "intakeForm": {
-      "heading": "Fọm nnabata",
       "notSubmitted": "Onye ahịa a ebunyeghị fọm nnabata ha ugbu a.",
       "submittedOn": "Ebunyere {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "Afọ",
       "notAnswered": "Azaghị ya"
     },
-    "notesAndPlan": "Ebe Ọrụ",
     "panel": {
       "assignExercise": "Nye Mmega Ahụ",
       "more": "Ndị ọzọ",
@@ -353,8 +264,7 @@
       "openWorkspace": "Mepee ebe ọrụ zuru ezu",
       "workspaceHint": "Fọm mbata, ndetu, nnyocha na ịkwụ ụgwọ dị n'ebe ọrụ."
     },
-    "flagsMissing": "Enweghị ike ibu ọkọlọtọ nchekwa. Ewerela nke a dịka ihe na-egosi na ihe niile dị mma.",
-    "detailsMissing": "Enweghị ike ibu ụfọdụ ozi onye ahịa a, nke nwere ike ịgụnye ọkọlọtọ nchekwa. Ewerela peeji a dịka ihe na-egosi na ihe niile dị mma."
+    "flagsMissing": "Enweghị ike ibu ọkọlọtọ nchekwa. Ewerela nke a dịka ihe na-egosi na ihe niile dị mma."
   },
   "invitationsPage": {
     "pageTitle": "Ọkpụkpọ ọnụ m · Theralink",
@@ -1205,10 +1115,6 @@
     "nameLabel": "Aha",
     "countryLabel": "Obodo"
   },
-  "clientTimeline": {
-    "title": "Usoro Oge Onye Ahịa",
-    "noActivity": "Ọ nweghị omume ugbu a"
-  },
   "clientTriageList": {
     "heading": "Chọrọ Nlebara Anya",
     "moreCount": "+{{count}} ọzọ",
@@ -1238,10 +1144,6 @@
     "title": "Akwụkwọ ikike n'okpuru nkwenye ọzọ",
     "onDate": " na {{date}}",
     "body": "Ị melitere nkọwa akwadoro{{dateSuffix}}. Profaịlụ gị na-anọgide na-arụ ọrụ ka otu nchịkwa dọkịta anyị na-enyocha mgbanwe ahụ. Na-abụkarị n'ime nkeji, ruo awa 24."
-  },
-  "feelingTagCloud": {
-    "title": "Usoro Mmetụta Uche",
-    "noData": "Ọ nweghị data mmetụta uche ugbu a"
   },
   "firstClientGuide": {
     "eyebrow": "Otu nzọụkwụ iji malite",
@@ -1347,11 +1249,6 @@
     "safetyDescShort": "Anyị na-akwado nke a.",
     "addWindow": "Tinye oge ị dị",
     "savesInstantly": "A na-echekwa ndị a ozugbo."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Onye Ahịa",
-    "activeRiskFlag": "Ọkọlọtọ ihe egwu na-arụ ọrụ",
-    "viewDetails": "Hụ Nkọwa"
   },
   "sessionRequestsCard": {
     "filterAll": "Niile",
@@ -2387,11 +2284,7 @@
     "meta": {
       "title": "Nnọọ na Theralink. Onye nduzi",
       "description": "Hụ ihe Theralink na-enyere gị aka ime."
-    },
-    "eyebrow": "Nnọọ na Theralink",
-    "heading": "Console gị adịla njikere.",
-    "body": "Were ntabi anya mgbe ị dị njikere. Ihe niile adoziri maka gị.",
-    "openConsole": "Meghee console m"
+    }
   },
   "marketplace": {
     "therapistFallback": "Onye nduzi",

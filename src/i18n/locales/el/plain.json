@@ -6264,5 +6264,21 @@
   "Change photo": "Αλλαγή φωτογραφίας",
   "Something else": "Κάτι άλλο",
   "Add your pronouns": "Προσθέστε τις αντωνυμίες σας",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Μόλις εγκριθείτε, μπορείτε να προσθέσετε βίντεο, συνδέσμους και περισσότερα για τη δουλειά σας από το προφίλ σας."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Μόλις εγκριθείτε, μπορείτε να προσθέσετε βίντεο, συνδέσμους και περισσότερα για τη δουλειά σας από το προφίλ σας.",
+  "Check-up results": "Αποτελέσματα ελέγχων",
+  "None shared yet": "Δεν έχει κοινοποιηθεί κάτι ακόμη",
+  "{{score}} of {{max}}": "{{score}} από {{max}}",
+  "Reported thoughts of death or of hurting themselves": "Ανέφερε σκέψεις θανάτου ή αυτοτραυματισμού",
+  "What they want help with": "Σε τι θέλουν βοήθεια",
+  "Steps they finished": "Βήματα που ολοκλήρωσαν",
+  "Practices you sent": "Πρακτικές που στείλατε",
+  "Write something down while you talk": "Σημειώστε κάτι όσο μιλάτε",
+  "Open the full page for {{name}}": "Άνοιγμα ολόκληρης της σελίδας: {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Εγκριθήκατε, <name>{{name}}</name>.",
+  "You're approved.": "Εγκριθήκατε.",
+  "Clients can find you now. Start by setting the hours you work.": "Οι πελάτες μπορούν πλέον να σας βρουν. Ξεκινήστε ορίζοντας τις ώρες που εργάζεστε.",
+  "Set my hours": "Ορισμός των ωρών μου",
+  "You're not connected to this person": "Δεν είστε συνδεδεμένοι με αυτό το άτομο",
+  "Only people you are connected to now have a page here.": "Μόνο όσοι είναι συνδεδεμένοι μαζί σας τώρα έχουν σελίδα εδώ.",
+  "See your clients": "Δείτε τους πελάτες σας"
 }

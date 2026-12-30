@@ -6264,5 +6264,21 @@
   "Change photo": "Cambia foto",
   "Something else": "Qualcos'altro",
   "Add your pronouns": "Aggiungi i tuoi pronomi",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Dopo l'approvazione potrai aggiungere dal tuo profilo un video, link e altro sul tuo studio."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Dopo l'approvazione potrai aggiungere dal tuo profilo un video, link e altro sul tuo studio.",
+  "Check-up results": "Risultati dei check-up",
+  "None shared yet": "Ancora niente di condiviso",
+  "{{score}} of {{max}}": "{{score}} su {{max}}",
+  "Reported thoughts of death or of hurting themselves": "Ha segnalato pensieri di morte o di farsi del male",
+  "What they want help with": "In cosa vogliono aiuto",
+  "Steps they finished": "Passi completati",
+  "Practices you sent": "Esercizi che hai inviato",
+  "Write something down while you talk": "Annota qualcosa mentre parlate",
+  "Open the full page for {{name}}": "Apri la pagina completa di {{name}}",
+  "You're approved, <name>{{name}}</name>.": "La tua candidatura è approvata, <name>{{name}}</name>.",
+  "You're approved.": "La tua candidatura è approvata.",
+  "Clients can find you now. Start by setting the hours you work.": "Ora i clienti possono trovarti. Inizia impostando i tuoi orari di lavoro.",
+  "Set my hours": "Imposta i miei orari",
+  "You're not connected to this person": "Non hai un collegamento con questa persona",
+  "Only people you are connected to now have a page here.": "Qui hanno una pagina solo le persone con cui hai un collegamento ora.",
+  "See your clients": "Vedi i tuoi clienti"
 }

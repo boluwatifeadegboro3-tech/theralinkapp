@@ -6264,5 +6264,21 @@
   "Change photo": "Vaihda kuva",
   "Something else": "Jotain muuta",
   "Add your pronouns": "Lisää pronominisi",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Kun sinut on hyväksytty, voit lisätä profiilistasi videon, linkkejä ja lisätietoja vastaanotostasi."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Kun sinut on hyväksytty, voit lisätä profiilistasi videon, linkkejä ja lisätietoja vastaanotostasi.",
+  "Check-up results": "Kyselyiden tulokset",
+  "None shared yet": "Mitään ei ole vielä jaettu",
+  "{{score}} of {{max}}": "{{score}}/{{max}}",
+  "Reported thoughts of death or of hurting themselves": "Kertoi ajatuksista kuolemasta tai itsensä vahingoittamisesta",
+  "What they want help with": "Mihin he haluavat apua",
+  "Steps they finished": "Heidän tekemänsä vaiheet",
+  "Practices you sent": "Lähettämäsi harjoitukset",
+  "Write something down while you talk": "Kirjoita jotain muistiin puhuessanne",
+  "Open the full page for {{name}}": "Avaa koko sivu: {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Sinut on hyväksytty, <name>{{name}}</name>.",
+  "You're approved.": "Sinut on hyväksytty.",
+  "Clients can find you now. Start by setting the hours you work.": "Asiakkaat voivat nyt löytää sinut. Aloita asettamalla työaikasi.",
+  "Set my hours": "Aseta työaikani",
+  "You're not connected to this person": "Sinulla ei ole yhteyttä tähän henkilöön",
+  "Only people you are connected to now have a page here.": "Vain henkilöillä, joihin sinulla on nyt yhteys, on sivu täällä.",
+  "See your clients": "Katso asiakkaasi"
 }

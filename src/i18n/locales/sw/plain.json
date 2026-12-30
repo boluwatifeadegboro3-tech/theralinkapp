@@ -6264,5 +6264,21 @@
   "Change photo": "Badilisha picha",
   "Something else": "Kitu kingine",
   "Add your pronouns": "Ongeza viwakilishi vyako",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Ukishaidhinishwa, unaweza kuongeza video, viungo na zaidi kuhusu kazi yako kutoka kwenye wasifu wako."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Ukishaidhinishwa, unaweza kuongeza video, viungo na zaidi kuhusu kazi yako kutoka kwenye wasifu wako.",
+  "Check-up results": "Matokeo ya ukaguzi",
+  "None shared yet": "Hakuna kilichoshirikiwa bado",
+  "{{score}} of {{max}}": "{{score}} kati ya {{max}}",
+  "Reported thoughts of death or of hurting themselves": "Ameripoti mawazo ya kifo au ya kujiumiza",
+  "What they want help with": "Wanachotaka kusaidiwa",
+  "Steps they finished": "Hatua walizomaliza",
+  "Practices you sent": "Mazoezi uliyotuma",
+  "Write something down while you talk": "Andika kitu mnapozungumza",
+  "Open the full page for {{name}}": "Fungua ukurasa kamili wa {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Umeidhinishwa, <name>{{name}}</name>.",
+  "You're approved.": "Umeidhinishwa.",
+  "Clients can find you now. Start by setting the hours you work.": "Wateja wanaweza kukupata sasa. Anza kwa kuweka saa unazofanya kazi.",
+  "Set my hours": "Weka saa zangu",
+  "You're not connected to this person": "Hujaunganishwa na mtu huyu",
+  "Only people you are connected to now have a page here.": "Ni watu uliounganishwa nao sasa tu walio na ukurasa hapa.",
+  "See your clients": "Ona wateja wako"
 }

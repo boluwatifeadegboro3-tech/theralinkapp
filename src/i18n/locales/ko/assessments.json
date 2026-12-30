@@ -25,7 +25,6 @@
     "nearlyEveryDay": "거의 매일"
   },
   "results": {
-    "title": "내 결과",
     "score": "점수",
     "severity": "심각도",
     "minimal": "최소",
@@ -39,20 +38,13 @@
     "improvement": "개선",
     "decline": "악화",
     "noChange": "변화 없음",
-    "yourScore": "당신의 점수",
     "zoneHealthy": "건강함",
-    "trendImproving": "개선 중",
-    "trendNeedsAttention": "주의 필요",
-    "trendStable": "안정적",
-    "subscaleScores": "하위 척도 점수",
     "dass21Norm": "DASS-42 기준과 일치시키기 위해 점수가 두 배가 됩니다 (×2 배수 적용)",
     "subscaleDepression": "우울",
     "subscaleAnxiety": "불안",
     "subscaleStress": "스트레스",
     "yourResponses": "당신의 응답",
     "notAvailable": "해당 없음",
-    "disclaimerLabel": "면책 조항:",
-    "disclaimerText": "이 선별 도구는 진단 기기가 아닙니다. 적절한 평가와 치료 권고를 위해 자격을 갖춘 의료 전문가와 결과를 상담해야 합니다.",
     "selfHarmTitle": "스스로를 해치고 싶은 생각을 한 적이 있다고 알려 주셨어요",
     "selfHarmBody": "솔직하게 말해 주셔서 감사해요. 점수가 어떻든 당신은 이 일에 도움을 받을 자격이 있어요. 오늘 누군가와 이야기해 주세요. 이 생각을 행동으로 옮길 것 같다면 지금 긴급 구조 기관에 전화하세요.",
     "selfHarmPlan": "위기 도움과 내 안전 계획 열기"
@@ -69,10 +61,6 @@
     "text": "이 평가는 선별 검사 목적으로만 사용되며 의학적 진단으로 간주되지 않습니다. 정확한 평가를 위해 의료 전문가와 상담하십시오."
   },
   "history": {
-    "cardTitle": "평가 기록",
-    "countLabel": "{{name}} 평가 {{count}}건",
-    "noneYet": "아직 {{name}} 평가가 없습니다",
-    "takeFirst": "첫 평가 시작하기",
     "scoreLabel": "점수: {{score}}/{{max}}"
   },
   "questionnaire": {

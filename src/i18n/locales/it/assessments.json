@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Quasi ogni giorno"
   },
   "results": {
-    "title": "I Tuoi Risultati",
     "score": "Punteggio",
     "severity": "Livello di Gravità",
     "minimal": "Minimo",
@@ -39,20 +38,13 @@
     "improvement": "Miglioramento",
     "decline": "Declino",
     "noChange": "Nessun Cambiamento",
-    "yourScore": "Il tuo punteggio",
     "zoneHealthy": "Sano",
-    "trendImproving": "In miglioramento",
-    "trendNeedsAttention": "Richiede attenzione",
-    "trendStable": "Stabile",
-    "subscaleScores": "Punteggi delle sottoscale",
     "dass21Norm": "I punteggi vengono raddoppiati per corrispondere alla norma DASS-42 (moltiplicatore ×2 applicato)",
     "subscaleDepression": "Depressione",
     "subscaleAnxiety": "Ansia",
     "subscaleStress": "Stress",
     "yourResponses": "Le tue risposte",
     "notAvailable": "N/D",
-    "disclaimerLabel": "Avvertenza:",
-    "disclaimerText": "Questo strumento di screening non è uno strumento diagnostico. I risultati dovrebbero essere discussi con un operatore sanitario qualificato per una corretta valutazione e raccomandazioni terapeutiche.",
     "selfHarmTitle": "Ci hai detto di aver avuto pensieri di farti del male",
     "selfHarmBody": "Grazie per la sincerità. Meriti supporto per questo, qualunque sia il tuo punteggio. Parla con qualcuno oggi. Se potresti agire in base a questi pensieri, chiama subito i servizi di emergenza.",
     "selfHarmPlan": "Apri l'aiuto per la crisi e il mio piano di sicurezza"
@@ -69,10 +61,6 @@
     "text": "Queste valutazioni sono solo a scopo di screening e non costituiscono una diagnosi medica. Si prega di consultare un professionista sanitario per una valutazione adeguata."
   },
   "history": {
-    "cardTitle": "Cronologia delle valutazioni",
-    "countLabel": "{{count}} valutazioni {{name}}",
-    "noneYet": "Nessuna valutazione {{name}} ancora",
-    "takeFirst": "Fai la tua prima valutazione",
     "scoreLabel": "Punteggio: {{score}}/{{max}}"
   },
   "questionnaire": {

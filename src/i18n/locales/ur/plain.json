@@ -6264,5 +6264,21 @@
   "Change photo": "تصویر بدلیں",
   "Something else": "کچھ اور",
   "Add your pronouns": "اپنے ضمائر شامل کریں",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "منظوری ملنے کے بعد آپ اپنی پروفائل سے ویڈیو، لنکس اور اپنی پریکٹس کے بارے میں مزید معلومات شامل کر سکتے ہیں۔"
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "منظوری ملنے کے بعد آپ اپنی پروفائل سے ویڈیو، لنکس اور اپنی پریکٹس کے بارے میں مزید معلومات شامل کر سکتے ہیں۔",
+  "Check-up results": "چیک اپ کے نتائج",
+  "None shared yet": "ابھی کچھ شیئر نہیں کیا گیا",
+  "{{score}} of {{max}}": "{{max}} میں سے {{score}}",
+  "Reported thoughts of death or of hurting themselves": "موت یا خود کو نقصان پہنچانے کے خیالات بتائے",
+  "What they want help with": "وہ کس چیز میں مدد چاہتے ہیں",
+  "Steps they finished": "ان کے مکمل کیے گئے قدم",
+  "Practices you sent": "آپ کی بھیجی ہوئی مشقیں",
+  "Write something down while you talk": "بات کرتے ہوئے کچھ لکھ لیں",
+  "Open the full page for {{name}}": "{{name}} کا مکمل صفحہ کھولیں",
+  "You're approved, <name>{{name}}</name>.": "آپ کی منظوری ہو گئی ہے، <name>{{name}}</name>۔",
+  "You're approved.": "آپ کی منظوری ہو گئی ہے۔",
+  "Clients can find you now. Start by setting the hours you work.": "کلائنٹس اب آپ کو تلاش کر سکتے ہیں۔ اپنے کام کے اوقات مقرر کر کے شروع کریں۔",
+  "Set my hours": "میرے اوقات مقرر کریں",
+  "You're not connected to this person": "آپ اس شخص سے منسلک نہیں ہیں",
+  "Only people you are connected to now have a page here.": "یہاں صرف ان لوگوں کا صفحہ ہے جن سے آپ ابھی منسلک ہیں۔",
+  "See your clients": "اپنے کلائنٹس دیکھیں"
 }

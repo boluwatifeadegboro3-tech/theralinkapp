@@ -100,100 +100,12 @@
     "filterQuiet": "조용함"
   },
   "clientDetail": {
-    "openWorkspace": "워크스페이스",
-    "loadingCommunication": "커뮤니케이션을 불러오는 중...",
-    "chatWith": "{{name}}님과 채팅",
-    "videoSessions": "화상 세션",
-    "scheduleSession": "세션 예약",
-    "loadingSessions": "세션을 불러오는 중...",
-    "noUpcomingSessions": "예정된 세션이 없습니다",
-    "scheduleFirstSession": "첫 세션 예약하기",
-    "noAssessmentsYet": "아직 임상 평가가 없습니다",
-    "noAssessmentsBody": "이 클라이언트는 아직 PHQ-9 또는 GAD-7 평가를 완료하지 않았습니다.",
-    "phq9": "PHQ-9 (우울증)",
-    "gad7": "GAD-7 (불안)",
-    "trend": {
-      "improving": "↓ 개선 중",
-      "worsening": "↑ 악화 중",
-      "stable": "→ 안정적"
-    },
-    "accessDeniedTitle": "접근이 거부되었습니다",
-    "accessDeniedDesc": "이 클라이언트의 데이터에 접근할 권한이 없습니다.",
-    "insightFallback": "인사이트",
-    "sessionPrepUnavailableTitle": "AI 준비를 이용할 수 없습니다",
-    "sessionPrepUnavailableDesc": "이 클라이언트는 치료사와의 AI 공유를 꺼두었습니다.",
     "errorTitle": "오류",
-    "sessionPrepErrorDesc": "세션 준비 자료를 생성하지 못했습니다. 다시 시도해 주세요.",
-    "cantLoadClient": "지금 이 클라이언트를 불러올 수 없습니다",
-    "cantLoadClientFallback": "이 클라이언트에 대한 접근 권한이 없거나 링크가 오래되었을 수 있습니다.",
-    "backToConsole": "내 콘솔로 돌아가기",
-    "tryAgain": "다시 시도",
-    "back": "뒤로",
     "clientFallback": "클라이언트",
-    "external": "외부",
-    "generating": "생성하는 중...",
-    "sessionPrep": "세션 준비",
-    "activeRiskFlag": "활성 위험 플래그",
-    "activeRiskFlagBody": "이 클라이언트는 잠재적 위험으로 플래그가 설정되었습니다. 최근 활동을 신중히 검토해 주세요.",
-    "stats": {
-      "latestMood": "최근 기분",
-      "checkInsLabel": "체크인 (30일)",
-      "modulesDone": "완료한 모듈",
-      "pendingTasks": "대기 중인 과제"
-    },
-    "externalBanner": "Theralink에 가입하지 않은 외부 내담자예요. 세션 메모, 과제, 일정 관리는 모두 사용할 수 있어요. 체크인 데이터, 웰빙 활동, 앱 내 메시지는 Theralink 계정이 필요해요.",
-    "tabs": {
-      "overview": "개요",
-      "assessments": "평가",
-      "chat": "채팅",
-      "checkins": "체크인",
-      "assignments": "과제",
-      "notes": "세션 메모",
-      "progress": "진행 상황",
-      "beforeSession": "다음 세션 전"
-    },
-    "theraNoticed": "Thera가 알아차린 것",
-    "theraNoticedDesc": "이 클라이언트의 활동에서 나타난 최근 패턴입니다.",
-    "thirtyDayTrend": "30일 추이",
-    "mood": "기분",
-    "stress": "스트레스",
-    "focusAreas": "집중 영역",
-    "focusAreasDesc": "클라이언트가 현재 집중 영역으로 표시한 것",
-    "focusAreasUpdated": " — {{date}}에 업데이트됨",
-    "clientGoals": "클라이언트 목표",
-    "clientGoalsDesc": "가입 시 한 번 설정됨 — 현재 집중 영역과 다를 수 있습니다.",
-    "recentActions": "최근 행동",
-    "recentActionsDesc": "세션 사이에 한 일과 도움이 되었는지 여부입니다.",
     "helped": "도움됨",
     "didntHelp": "도움 안 됨",
-    "recentActivity": "최근 활동",
-    "moduleFallback": "모듈",
-    "completedOn": "{{date}}에 완료됨",
-    "noRecentModuleCompletions": "최근 완료한 모듈이 없습니다",
-    "noCheckInsYet": "아직 체크인이 없습니다",
-    "noCheckInsBody": "이 클라이언트는 지난 30일 동안 체크인을 제출하지 않았습니다.",
-    "noAssignments": "과제가 없습니다",
-    "noAssignmentsBody": "아직 이 클라이언트를 위한 과제를 만들지 않았습니다.",
-    "createAssignment": "과제 만들기",
-    "createdLabel": "생성됨: {{date}}",
-    "dueLabel": "마감: {{date}}",
-    "completedLabel": "완료됨: {{date}}",
-    "clientNotesLabel": "클라이언트 메모:",
-    "trackProgress": "트랙 진행 상황",
-    "noTrackProgress": "아직 트랙 진행 상황이 없습니다",
-    "trackFallback": "트랙",
-    "active": "활성",
-    "paused": "일시 중지됨",
-    "moduleCompletions": "모듈 완료 현황",
-    "noModulesCompleted": "아직 완료한 모듈이 없습니다",
-    "completedColonModule": "완료: {{title}}",
-    "startedColonTrack": "시작: {{name}}",
-    "loadFailedFallback": "이 클라이언트를 불러오는 중 문제가 발생했습니다.",
-    "missingIdError": "이 클라이언트 링크에 ID가 없습니다.",
     "loadAllFailedDesc": "이 클라이언트의 상세 정보를 불러오는 중 문제가 발생했습니다. 다시 시도해 주세요.",
-    "assessmentHistory": "평가 기록",
     "intakeForm": {
-      "heading": "접수 양식",
       "notSubmitted": "이 클라이언트는 아직 접수 양식을 제출하지 않았습니다.",
       "submittedOn": "{{date}}에 제출됨",
       "fields": {
@@ -207,7 +119,6 @@
       "notAnswered": "답변 없음"
     },
     "flagConcern": "우려 신고",
-    "notesAndPlan": "워크스페이스",
     "panel": {
       "assignExercise": "연습 과제 할당",
       "more": "더보기",
@@ -224,8 +135,7 @@
       "openWorkspace": "전체 워크스페이스 열기",
       "workspaceHint": "사전 문진표, 메모, 체크인, 결제는 워크스페이스에 있어요."
     },
-    "flagsMissing": "안전 플래그를 불러오지 못했어요. 문제가 없다는 뜻으로 받아들이지 마세요.",
-    "detailsMissing": "안전 플래그를 포함해 이 내담자의 일부 정보를 불러오지 못했을 수 있어요. 이 페이지를 문제가 없다는 뜻으로 받아들이지 마세요."
+    "flagsMissing": "안전 플래그를 불러오지 못했어요. 문제가 없다는 뜻으로 받아들이지 마세요."
   },
   "invite": {
     "title": "클라이언트 초대",
@@ -1213,10 +1123,6 @@
     "nameLabel": "이름",
     "countryLabel": "국가"
   },
-  "clientTimeline": {
-    "title": "클라이언트 타임라인",
-    "noActivity": "아직 활동이 없습니다"
-  },
   "clientTriageList": {
     "heading": "주의가 필요함",
     "moreCount": "+{{count}}개 더 보기",
@@ -1246,10 +1152,6 @@
     "title": "자격 재확인 진행 중",
     "onDate": " ({{date}})",
     "body": "인증된 정보를 수정하셨습니다{{dateSuffix}}. 임상팀이 변경 사항을 검토하는 동안에도 프로필은 계속 공개 상태로 유지됩니다 — 보통 몇 분 이내, 늦어도 24시간 이내에 처리됩니다."
-  },
-  "feelingTagCloud": {
-    "title": "감정 패턴",
-    "noData": "아직 감정 데이터가 없습니다"
   },
   "firstClientGuide": {
     "eyebrow": "시작하기까지 한 단계",
@@ -1355,11 +1257,6 @@
     "safetyDescShort": "권장해요.",
     "addWindow": "가능 시간대 추가",
     "savesInstantly": "바로 저장돼요."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "내담자",
-    "activeRiskFlag": "활성 위험 플래그",
-    "viewDetails": "자세히 보기"
   },
   "sessionRequestsCard": {
     "filterAll": "전체",
@@ -2403,11 +2300,7 @@
     "meta": {
       "title": "Theralink에 오신 것을 환영합니다. 치료사",
       "description": "Theralink가 어떤 도움을 드리는지 확인하세요."
-    },
-    "eyebrow": "Theralink에 오신 것을 환영합니다",
-    "heading": "콘솔이 준비되었습니다.",
-    "body": "준비되시면 천천히 둘러보세요. 모든 것이 준비되어 있습니다.",
-    "openConsole": "내 콘솔 열기"
+    }
   },
   "marketplace": {
     "therapistFallback": "치료사",

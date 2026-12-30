@@ -6264,5 +6264,21 @@
   "Change photo": "Skift billede",
   "Something else": "Noget andet",
   "Add your pronouns": "Tilføj dine pronominer",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Når du er godkendt, kan du tilføje en video, links og mere om din praksis fra din profil."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Når du er godkendt, kan du tilføje en video, links og mere om din praksis fra din profil.",
+  "Check-up results": "Resultater af tjek",
+  "None shared yet": "Intet delt endnu",
+  "{{score}} of {{max}}": "{{score}} af {{max}}",
+  "Reported thoughts of death or of hurting themselves": "Har fortalt om tanker om døden eller om at skade sig selv",
+  "What they want help with": "Det, de gerne vil have hjælp til",
+  "Steps they finished": "Trin, de har gennemført",
+  "Practices you sent": "Øvelser, du har sendt",
+  "Write something down while you talk": "Skriv noget ned, mens I taler",
+  "Open the full page for {{name}}": "Åbn hele siden for {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Du er godkendt, <name>{{name}}</name>.",
+  "You're approved.": "Du er godkendt.",
+  "Clients can find you now. Start by setting the hours you work.": "Klienter kan finde dig nu. Start med at angive dine arbejdstider.",
+  "Set my hours": "Angiv mine tider",
+  "You're not connected to this person": "Du er ikke forbundet med denne person",
+  "Only people you are connected to now have a page here.": "Kun personer, du er forbundet med nu, har en side her.",
+  "See your clients": "Se dine klienter"
 }

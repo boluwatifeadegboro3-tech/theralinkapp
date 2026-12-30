@@ -131,100 +131,12 @@
     "filterQuiet": "Cisza"
   },
   "clientDetail": {
-    "openWorkspace": "Przestrzeń robocza",
-    "loadingCommunication": "Wczytywanie komunikacji...",
-    "chatWith": "Czat z {{name}}",
-    "videoSessions": "Sesje wideo",
-    "scheduleSession": "Zaplanuj sesję",
-    "loadingSessions": "Wczytywanie sesji...",
-    "noUpcomingSessions": "Brak nadchodzących sesji",
-    "scheduleFirstSession": "Zaplanuj pierwszą sesję",
-    "noAssessmentsYet": "Brak jeszcze ocen klinicznych",
-    "noAssessmentsBody": "Ten klient nie ukończył żadnej oceny PHQ-9 ani GAD-7.",
-    "phq9": "PHQ-9 (Depresja)",
-    "gad7": "GAD-7 (Lęk)",
-    "trend": {
-      "improving": "↓ Poprawa",
-      "worsening": "↑ Pogorszenie",
-      "stable": "→ Stabilnie"
-    },
-    "accessDeniedTitle": "Odmowa dostępu",
-    "accessDeniedDesc": "Nie masz dostępu do danych tego klienta.",
-    "insightFallback": "Analiza",
-    "sessionPrepUnavailableTitle": "Przygotowanie AI niedostępne",
-    "sessionPrepUnavailableDesc": "Ten klient wyłączył udostępnianie AI swojemu terapeucie.",
     "errorTitle": "Błąd",
-    "sessionPrepErrorDesc": "Nie udało się wygenerować przygotowania do sesji. Spróbuj ponownie.",
-    "cantLoadClient": "Nie możemy teraz wczytać tego klienta",
-    "cantLoadClientFallback": "Możesz nie mieć dostępu do tego klienta, lub link jest nieaktualny.",
-    "backToConsole": "Powrót do mojej konsoli",
-    "tryAgain": "Spróbuj ponownie",
-    "back": "Wstecz",
     "clientFallback": "Klient",
-    "external": "Zewnętrzny",
-    "generating": "Generowanie...",
-    "sessionPrep": "Przygotowanie do sesji",
-    "activeRiskFlag": "Aktywne zgłoszenie ryzyka",
-    "activeRiskFlagBody": "Ten klient został oznaczony z powodu potencjalnego ryzyka. Uważnie przejrzyj jego ostatnią aktywność.",
-    "stats": {
-      "latestMood": "Ostatni nastrój",
-      "checkInsLabel": "Check-iny (30 dni)",
-      "modulesDone": "Ukończone moduły",
-      "pendingTasks": "Oczekujące zadania"
-    },
-    "externalBanner": "To klient zewnętrzny, niezarejestrowany w Theralink. Notatki z sesji, zadania i planowanie są w pełni dostępne. Dane z check-inów, aktywność związana z dobrostanem i wiadomości w aplikacji wymagają konta Theralink.",
-    "tabs": {
-      "overview": "Przegląd",
-      "assessments": "Oceny",
-      "chat": "Czat",
-      "checkins": "Check-iny",
-      "assignments": "Zadania",
-      "notes": "Notatki z sesji",
-      "progress": "Postępy",
-      "beforeSession": "Przed następną sesją"
-    },
-    "theraNoticed": "Thera zauważyła",
-    "theraNoticedDesc": "Ostatnie wzorce wyłonione z aktywności tego klienta.",
-    "thirtyDayTrend": "Trend 30-dniowy",
-    "mood": "Nastrój",
-    "stress": "Stres",
-    "focusAreas": "Obszary skupienia",
-    "focusAreasDesc": "To, co Twój klient obecnie oznaczył jako swoje skupienie",
-    "focusAreasUpdated": " — zaktualizowano {{date}}",
-    "clientGoals": "Cele klienta",
-    "clientGoalsDesc": "Ustawione raz przy rejestracji — może nie odzwierciedlać obecnego skupienia klienta.",
-    "recentActions": "Ostatnie działania",
-    "recentActionsDesc": "Co klient robił między sesjami i czy to pomogło.",
     "helped": "Pomogło",
     "didntHelp": "Nie pomogło",
-    "recentActivity": "Ostatnia aktywność",
-    "moduleFallback": "Moduł",
-    "completedOn": "Ukończono {{date}}",
-    "noRecentModuleCompletions": "Brak ostatnich ukończonych modułów",
-    "noCheckInsYet": "Brak jeszcze check-inów",
-    "noCheckInsBody": "Ten klient nie przesłał żadnych check-inów w ciągu ostatnich 30 dni.",
-    "noAssignments": "Brak zadań",
-    "noAssignmentsBody": "Nie utworzyłeś/aś jeszcze żadnych zadań dla tego klienta.",
-    "createAssignment": "Utwórz zadanie",
-    "createdLabel": "Utworzono: {{date}}",
-    "dueLabel": "Termin: {{date}}",
-    "completedLabel": "Ukończono: {{date}}",
-    "clientNotesLabel": "Notatki klienta:",
-    "trackProgress": "Postęp na ścieżce",
-    "noTrackProgress": "Brak jeszcze postępów na ścieżce",
-    "trackFallback": "Ścieżka",
-    "active": "Aktywny",
-    "paused": "Wstrzymany",
-    "moduleCompletions": "Ukończone moduły",
-    "noModulesCompleted": "Nie ukończono jeszcze żadnych modułów",
-    "completedColonModule": "Ukończono: {{title}}",
-    "startedColonTrack": "Rozpoczęto: {{name}}",
-    "loadFailedFallback": "Coś poszło nie tak podczas wczytywania tego klienta.",
-    "missingIdError": "Temu linkowi klienta brakuje identyfikatora.",
     "loadAllFailedDesc": "Coś poszło nie tak podczas wczytywania szczegółów tego klienta. Spróbuj ponownie.",
-    "assessmentHistory": "Historia ocen",
     "intakeForm": {
-      "heading": "Formularz wstępny",
       "notSubmitted": "Ten klient jeszcze nie wysłał formularza wstępnego.",
       "submittedOn": "Wysłano {{date}}",
       "fields": {
@@ -238,7 +150,6 @@
       "notAnswered": "Bez odpowiedzi"
     },
     "flagConcern": "Zgłoś obawę",
-    "notesAndPlan": "Przestrzeń robocza",
     "panel": {
       "assignExercise": "Przypisz ćwiczenie",
       "more": "Więcej",
@@ -255,8 +166,7 @@
       "openWorkspace": "Otwórz pełną przestrzeń roboczą",
       "workspaceHint": "Formularz wstępny, notatki, check-iny i płatności są w przestrzeni roboczej."
     },
-    "flagsMissing": "Nie udało się wczytać flag bezpieczeństwa. Nie odczytuj tego jako braku zagrożeń.",
-    "detailsMissing": "Części danych tego klienta nie udało się wczytać, być może także flag bezpieczeństwa. Nie odczytuj tej strony jako braku zagrożeń."
+    "flagsMissing": "Nie udało się wczytać flag bezpieczeństwa. Nie odczytuj tego jako braku zagrożeń."
   },
   "invite": {
     "title": "Zaproś klienta",
@@ -1221,10 +1131,6 @@
     "nameLabel": "Nazwa",
     "countryLabel": "Kraj"
   },
-  "clientTimeline": {
-    "title": "Oś czasu klienta",
-    "noActivity": "Brak jeszcze aktywności"
-  },
   "clientTriageList": {
     "heading": "Wymagają uwagi",
     "moreCount": "+{{count}} więcej",
@@ -1254,10 +1160,6 @@
     "title": "Kwalifikacje w trakcie ponownej weryfikacji",
     "onDate": " dnia {{date}}",
     "body": "Zaktualizowałeś/aś zweryfikowany szczegół{{dateSuffix}}. Twój profil pozostaje aktywny, gdy nasz zespół kliniczny przegląda zmianę — zwykle w ciągu kilku minut, maksymalnie do 24 godzin."
-  },
-  "feelingTagCloud": {
-    "title": "Wzorce uczuć",
-    "noData": "Brak jeszcze danych o uczuciach"
   },
   "firstClientGuide": {
     "eyebrow": "Jeden krok, by zacząć",
@@ -1738,11 +1640,6 @@
     "safetyDescShort": "Zalecane.",
     "addWindow": "Dodaj przedział dostępności",
     "savesInstantly": "Te ustawienia zapisują się od razu."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Klient",
-    "activeRiskFlag": "Aktywne oznaczenie ryzyka",
-    "viewDetails": "Zobacz szczegóły"
   },
   "sessionRequestsCard": {
     "filterAll": "Wszystkie",
@@ -2630,11 +2527,7 @@
     "meta": {
       "title": "Witamy w Theralink. Terapeuta",
       "description": "Zobacz, w czym pomaga Ci Theralink."
-    },
-    "eyebrow": "Witamy w Theralink",
-    "heading": "Twoja konsola jest gotowa.",
-    "body": "Poświęć chwilę, gdy będziesz gotowy/a. Wszystko jest już dla Ciebie skonfigurowane.",
-    "openConsole": "Otwórz moją konsolę"
+    }
   },
   "pending": {
     "signOut": "Wyloguj się",

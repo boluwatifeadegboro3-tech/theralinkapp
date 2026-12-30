@@ -25,7 +25,6 @@
     "nearlyEveryDay": "كل يوم تقريباً"
   },
   "results": {
-    "title": "نتائجك",
     "score": "الدرجة",
     "severity": "مستوى الشدة",
     "minimal": "أدنى",
@@ -39,20 +38,13 @@
     "improvement": "تحسن",
     "decline": "تراجع",
     "noChange": "لا تغيير",
-    "yourScore": "نتيجتك",
     "zoneHealthy": "صحي",
-    "trendImproving": "في تحسن",
-    "trendNeedsAttention": "يحتاج إلى اهتمام",
-    "trendStable": "مستقر",
-    "subscaleScores": "درجات المقاييس الفرعية",
     "dass21Norm": "يتم مضاعفة الدرجات لمطابقة معيار DASS-42 (تم تطبيق معامل ×2)",
     "subscaleDepression": "الاكتئاب",
     "subscaleAnxiety": "القلق",
     "subscaleStress": "التوتر",
     "yourResponses": "إجاباتك",
     "notAvailable": "غير متوفر",
-    "disclaimerLabel": "إخلاء مسؤولية:",
-    "disclaimerText": "أداة الفحص هذه ليست أداة تشخيصية. يجب مناقشة النتائج مع مقدم رعاية صحية مؤهل للحصول على تقييم مناسب وتوصيات علاجية.",
     "selfHarmTitle": "أخبرتنا أنه راودتك أفكار لإيذاء نفسك",
     "selfHarmBody": "شكرًا لصدقك. تستحق الدعم في هذا الأمر، مهما كانت درجتك. من فضلك تحدّث إلى شخص ما اليوم. إذا كنت قد تتصرف بناءً على هذه الأفكار، فاتصل بخدمات الطوارئ الآن.",
     "selfHarmPlan": "فتح مساعدة الأزمات وخطة السلامة الخاصة بي"
@@ -69,10 +61,6 @@
     "text": "هذه التقييمات لأغراض الفحص فقط ولا تشكل تشخيصاً طبياً. يرجى استشارة متخصص صحي للتقييم المناسب."
   },
   "history": {
-    "cardTitle": "سجل التقييمات",
-    "countLabel": "{{count}} تقييمات {{name}}",
-    "noneYet": "لا توجد تقييمات {{name}} بعد",
-    "takeFirst": "قم بأول تقييم لك",
     "scoreLabel": "الدرجة: {{score}}/{{max}}"
   },
   "questionnaire": {

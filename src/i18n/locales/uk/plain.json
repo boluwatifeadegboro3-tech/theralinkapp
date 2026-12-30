@@ -6264,5 +6264,21 @@
   "Change photo": "Змінити фото",
   "Something else": "Щось інше",
   "Add your pronouns": "Додати займенники",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Після схвалення ви зможете додати у профілі відео, посилання та більше про свою практику."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Після схвалення ви зможете додати у профілі відео, посилання та більше про свою практику.",
+  "Check-up results": "Результати опитувальників",
+  "None shared yet": "Поки нічим не поділилися",
+  "{{score}} of {{max}}": "{{score}} з {{max}}",
+  "Reported thoughts of death or of hurting themselves": "Є відповідь про думки про смерть або про заподіяння собі шкоди",
+  "What they want help with": "З чим потрібна допомога",
+  "Steps they finished": "Завершені кроки",
+  "Practices you sent": "Практики, які ви надіслали",
+  "Write something down while you talk": "Записуйте під час розмови",
+  "Open the full page for {{name}}": "Відкрити повну сторінку: {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Вашу заявку схвалено, <name>{{name}}</name>.",
+  "You're approved.": "Вашу заявку схвалено.",
+  "Clients can find you now. Start by setting the hours you work.": "Тепер клієнти можуть вас знайти. Почніть із налаштування робочих годин.",
+  "Set my hours": "Вказати мої години",
+  "You're not connected to this person": "Ви не маєте зв'язку з цією людиною",
+  "Only people you are connected to now have a page here.": "Сторінку тут мають лише ті, з ким ви зараз на зв'язку.",
+  "See your clients": "Переглянути ваших клієнтів"
 }

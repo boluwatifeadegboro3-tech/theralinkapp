@@ -593,100 +593,12 @@
     "submitCredentials": "تقديم الشهادات"
   },
   "clientDetail": {
-    "openWorkspace": "مساحة العمل",
-    "loadingCommunication": "جارٍ تحميل المراسلات...",
-    "chatWith": "محادثة مع {{name}}",
-    "videoSessions": "الجلسات المرئية",
-    "scheduleSession": "جدولة جلسة",
-    "loadingSessions": "جارٍ تحميل الجلسات...",
-    "noUpcomingSessions": "لا توجد جلسات قادمة",
-    "scheduleFirstSession": "جدوِل جلستك الأولى",
-    "noAssessmentsYet": "لا توجد تقييمات سريرية بعد",
-    "noAssessmentsBody": "لم يكمل هذا العميل أي تقييمات PHQ-9 أو GAD-7.",
-    "phq9": "PHQ-9 (الاكتئاب)",
-    "gad7": "GAD-7 (القلق)",
-    "trend": {
-      "improving": "↓ يتحسن",
-      "worsening": "↑ يتراجع",
-      "stable": "→ مستقر"
-    },
-    "accessDeniedTitle": "الوصول مرفوض",
-    "accessDeniedDesc": "ليس لديك وصول إلى بيانات هذا العميل.",
-    "insightFallback": "رؤية",
-    "sessionPrepUnavailableTitle": "تحضير الذكاء الاصطناعي غير متاح",
-    "sessionPrepUnavailableDesc": "أوقف هذا العميل مشاركة الذكاء الاصطناعي مع معالجه.",
     "errorTitle": "خطأ",
-    "sessionPrepErrorDesc": "فشل إنشاء تحضير الجلسة. يرجى المحاولة مرة أخرى.",
-    "cantLoadClient": "لا يمكننا تحميل هذا العميل الآن",
-    "cantLoadClientFallback": "قد لا يكون لديك وصول إلى هذا العميل، أو أن الرابط قديم.",
-    "backToConsole": "العودة إلى لوحتي",
-    "tryAgain": "حاول مرة أخرى",
-    "back": "رجوع",
     "clientFallback": "عميل",
-    "external": "خارجي",
-    "generating": "جارٍ الإنشاء...",
-    "sessionPrep": "تحضير الجلسة",
-    "activeRiskFlag": "تنبيه خطر نشط",
-    "activeRiskFlagBody": "تم رصد هذا العميل بسبب خطر محتمل. راجع نشاطه الأخير بعناية.",
-    "stats": {
-      "latestMood": "أحدث مزاج",
-      "checkInsLabel": "التسجيلات (30 يوماً)",
-      "modulesDone": "الوحدات المكتملة",
-      "pendingTasks": "المهام المعلقة"
-    },
-    "externalBanner": "هذا عميل خارجي غير مسجّل في Theralink. ملاحظات الجلسات والمهام والجدولة متاحة بالكامل. تتطلب بيانات التسجيل ونشاط العافية والمراسلة داخل التطبيق حسابًا في Theralink.",
-    "tabs": {
-      "overview": "نظرة عامة",
-      "assessments": "التقييمات",
-      "chat": "محادثة",
-      "checkins": "التسجيلات",
-      "assignments": "الواجبات",
-      "notes": "ملاحظات الجلسة",
-      "progress": "التقدم",
-      "beforeSession": "قبل الجلسة القادمة"
-    },
-    "theraNoticed": "لاحظت Thera",
-    "theraNoticedDesc": "أنماط حديثة ظهرت من نشاط هذا العميل.",
-    "thirtyDayTrend": "اتجاه 30 يوماً",
-    "mood": "المزاج",
-    "stress": "التوتر",
-    "focusAreas": "مجالات التركيز",
-    "focusAreasDesc": "ما حدده عميلك حالياً كمجال تركيزه",
-    "focusAreasUpdated": " — تم التحديث {{date}}",
-    "clientGoals": "أهداف العميل",
-    "clientGoalsDesc": "حُددت مرة واحدة عند التسجيل — قد لا تعكس تركيزه الحالي.",
-    "recentActions": "الإجراءات الأخيرة",
-    "recentActionsDesc": "ما قام به بين الجلسات، وما إذا كان قد ساعده.",
     "helped": "ساعد",
     "didntHelp": "لم يساعد",
-    "recentActivity": "النشاط الأخير",
-    "moduleFallback": "وحدة",
-    "completedOn": "اكتملت في {{date}}",
-    "noRecentModuleCompletions": "لا توجد وحدات مكتملة مؤخراً",
-    "noCheckInsYet": "لا توجد تسجيلات بعد",
-    "noCheckInsBody": "لم يقدّم هذا العميل أي تسجيلات في آخر 30 يوماً.",
-    "noAssignments": "لا توجد واجبات",
-    "noAssignmentsBody": "لم تُنشئ أي واجبات لهذا العميل بعد.",
-    "createAssignment": "إنشاء واجب",
-    "createdLabel": "أُنشئ: {{date}}",
-    "dueLabel": "الاستحقاق: {{date}}",
-    "completedLabel": "اكتمل: {{date}}",
-    "clientNotesLabel": "ملاحظات العميل:",
-    "trackProgress": "تقدم المسار",
-    "noTrackProgress": "لا يوجد تقدم في المسار بعد",
-    "trackFallback": "مسار",
-    "active": "نشط",
-    "paused": "متوقف مؤقتاً",
-    "moduleCompletions": "الوحدات المكتملة",
-    "noModulesCompleted": "لم تُكمل أي وحدات بعد",
-    "completedColonModule": "اكتمل: {{title}}",
-    "startedColonTrack": "بدأ: {{name}}",
-    "loadFailedFallback": "حدث خطأ أثناء تحميل هذا العميل.",
-    "missingIdError": "رابط هذا العميل يفتقد معرّفاً.",
     "loadAllFailedDesc": "حدث خطأ أثناء تحميل تفاصيل هذا العميل. يرجى المحاولة مرة أخرى.",
-    "assessmentHistory": "سجل التقييمات",
     "intakeForm": {
-      "heading": "نموذج الاستقبال",
       "notSubmitted": "لم يرسل هذا العميل نموذج الاستقبال بعد.",
       "submittedOn": "تم الإرسال في {{date}}",
       "fields": {
@@ -700,7 +612,6 @@
       "notAnswered": "لم تتم الإجابة"
     },
     "flagConcern": "الإبلاغ عن مخاوف",
-    "notesAndPlan": "مساحة العمل",
     "panel": {
       "assignExercise": "تعيين تمرين",
       "more": "المزيد",
@@ -717,8 +628,7 @@
       "openWorkspace": "فتح مساحة العمل الكاملة",
       "workspaceHint": "نموذج الاستقبال والملاحظات والتسجيلات والمدفوعات في مساحة العمل."
     },
-    "flagsMissing": "تعذّر تحميل علامات السلامة. لا تعتبر هذا دليلًا على أن كل شيء بخير.",
-    "detailsMissing": "تعذّر تحميل بعض معلومات هذا العميل، وقد تشمل علامات السلامة. لا تعتبر هذه الصفحة دليلًا على أن كل شيء بخير."
+    "flagsMissing": "تعذّر تحميل علامات السلامة. لا تعتبر هذا دليلًا على أن كل شيء بخير."
   },
   "moderation": {
     "loading": "جارٍ تحميل مهام الإشراف…",
@@ -1229,10 +1139,6 @@
     "nameLabel": "الاسم",
     "countryLabel": "البلد"
   },
-  "clientTimeline": {
-    "title": "الخط الزمني للعميل",
-    "noActivity": "لا يوجد نشاط بعد"
-  },
   "clientTriageList": {
     "heading": "يحتاج انتباهاً",
     "moreCount": "+{{count}} أكثر",
@@ -1261,10 +1167,6 @@
     "title": "المؤهلات قيد إعادة التحقق",
     "onDate": " في {{date}}",
     "body": "حدّثت تفصيلاً موثّقاً{{dateSuffix}}. يبقى ملفك منشوراً بينما يراجع فريقنا السريري التغيير — عادة خلال دقائق، وحتى 24 ساعة."
-  },
-  "feelingTagCloud": {
-    "title": "أنماط المشاعر",
-    "noData": "لا توجد بيانات مشاعر بعد"
   },
   "firstClientGuide": {
     "eyebrow": "خطوة واحدة للبدء",
@@ -1370,11 +1272,6 @@
     "safetyDescShort": "موصى به.",
     "addWindow": "إضافة فترة توافر",
     "savesInstantly": "تُحفظ هذه فورًا."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "عميل",
-    "activeRiskFlag": "تنبيه خطر نشط",
-    "viewDetails": "عرض التفاصيل"
   },
   "sessionRequestsCard": {
     "filterAll": "الكل",
@@ -2438,11 +2335,7 @@
     "meta": {
       "title": "مرحباً بك في ثيرالينك. المعالج",
       "description": "شاهد ما يساعدك ثيرالينك على فعله."
-    },
-    "eyebrow": "مرحباً بك في ثيرالينك",
-    "heading": "لوحتك جاهزة.",
-    "body": "خذ لحظة عندما تكون مستعداً. كل شيء مُعَدّ لك.",
-    "openConsole": "افتح لوحتي"
+    }
   },
   "marketplace": {
     "therapistFallback": "معالج",

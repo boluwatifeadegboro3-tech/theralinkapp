@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Neredeyse her gün"
   },
   "results": {
-    "title": "Sonuçlarınız",
     "score": "Puan",
     "severity": "Şiddet Seviyesi",
     "minimal": "Minimal",
@@ -39,20 +38,13 @@
     "improvement": "İyileşme",
     "decline": "Düşüş",
     "noChange": "Değişiklik Yok",
-    "yourScore": "Puanınız",
     "zoneHealthy": "Sağlıklı",
-    "trendImproving": "İyileşiyor",
-    "trendNeedsAttention": "Dikkat gerektiriyor",
-    "trendStable": "Stabil",
-    "subscaleScores": "Alt Ölçek Puanları",
     "dass21Norm": "Puanlar DASS-42 normuyla eşleşmesi için ikiye katlanır (×2 çarpanı uygulanmıştır)",
     "subscaleDepression": "Depresyon",
     "subscaleAnxiety": "Anksiyete",
     "subscaleStress": "Stres",
     "yourResponses": "Yanıtlarınız",
     "notAvailable": "Yok",
-    "disclaimerLabel": "Sorumluluk Reddi:",
-    "disclaimerText": "Bu tarama aracı tanı koyucu bir araç değildir. Sonuçlar, uygun değerlendirme ve tedavi önerileri için kalifiye bir sağlık uzmanıyla görüşülmelidir.",
     "selfHarmTitle": "Kendine zarar verme düşüncelerin olduğunu söyledin",
     "selfHarmBody": "Dürüst olduğun için teşekkürler. Puanın ne olursa olsun bu konuda desteği hak ediyorsun. Lütfen bugün biriyle konuş. Bu düşünceleri eyleme dökebileceğini düşünüyorsan hemen acil servisleri ara.",
     "selfHarmPlan": "Kriz yardımını ve güvenlik planımı aç"
@@ -69,10 +61,6 @@
     "text": "Bu değerlendirmeler yalnızca tarama amaçlıdır ve tıbbi teşhis teşkil etmez. Lütfen uygun bir değerlendirme için bir sağlık profesyoneline danışın."
   },
   "history": {
-    "cardTitle": "Değerlendirme Geçmişi",
-    "countLabel": "{{count}} {{name}} değerlendirmesi",
-    "noneYet": "Henüz {{name}} değerlendirmesi yok",
-    "takeFirst": "İlk Değerlendirmenizi Yapın",
     "scoreLabel": "Puan: {{score}}/{{max}}"
   },
   "questionnaire": {
