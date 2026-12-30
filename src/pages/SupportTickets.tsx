@@ -172,15 +172,13 @@ export default function SupportTickets() {
 
   if (authLoading) return null;
 
-  const back = <SmartBackButton fallback="/contact" label="" ariaLabel={t('actions.back')} size="icon" className="-ms-3 h-11 w-11 rounded-full" iconClassName="h-5 w-5 rtl:rotate-180" />;
-
   if (ticketId) {
     return (
       <div className="min-h-dvh flex flex-col pb-28 md:pb-0">
         <DesktopShell>
           <main>
           <div className="px-5 py-4"><div className="mx-auto max-w-2xl">
-            {back}
+            <SmartBackButton fallback="/contact" label="" ariaLabel={t('actions.back')} size="icon" className="-ms-3 h-11 w-11 rounded-full" iconClassName="h-5 w-5 rtl:rotate-180" />
             {!threadLoading && threadFailed ? (
               <LoadFailed onRetry={() => { void loadThread(); }} />
             ) : threadLoading || !ticket ? (
@@ -234,7 +232,7 @@ export default function SupportTickets() {
       <DesktopShell>
         <main>
           <div className="px-5 py-4"><div className="mx-auto max-w-2xl">
-          {back}
+          <SmartBackButton fallback="/contact" label="" ariaLabel={t('actions.back')} size="icon" className="-ms-3 h-11 w-11 rounded-full" iconClassName="h-5 w-5 rtl:rotate-180" />
           <h1 className="mt-3 font-display text-[30px] leading-tight text-foreground">{say('Messages to support')}</h1>
           <p className="mt-2 text-base leading-relaxed text-muted-foreground">{say(INTRO)}</p>
           <Dialog open={createOpen} onOpenChange={setCreateOpen}>
