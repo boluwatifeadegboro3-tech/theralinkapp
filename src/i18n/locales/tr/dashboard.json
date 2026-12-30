@@ -1745,7 +1745,6 @@
   },
   "journalNewEntryPage": {
     "openingJournal": "Günlüğün açılıyor…",
-    "newJournalEntry": "Yeni günlük girdisi",
     "save": "Kaydet",
     "titlePlaceholder": "Başlık (isteğe bağlı)",
     "pickedUpWhereYouLeftOff": "Kaldığın yerden devam ettin.",
@@ -1758,8 +1757,7 @@
     "niceStart": "Güzel bir başlangıç.",
     "backAriaLabel": "Geri",
     "saving": "Kaydediliyor…",
-    "couldNotSave": "Kaydedilemedi",
-    "preferGuidedReflection": "Bunun yerine iki rehberli soru ister misin?"
+    "couldNotSave": "Kaydedilemedi"
   },
   "journalEntryPage": {
     "backToHistory": "Geçmiş",
@@ -2500,7 +2498,6 @@
     "moodOutOf10": "{{value}}/10"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera öneriyor",
     "timePrompts": {
       "morning1": "Bugünün nasıl hissettirmesini istiyorsun?",
       "morning2": "Bugünü kolaylaştıracak tek bir şey ne olurdu?",

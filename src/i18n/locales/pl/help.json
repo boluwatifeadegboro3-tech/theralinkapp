@@ -20,8 +20,7 @@
     "emergencyServices": "Służby ratunkowe",
     "tapToCall": "Dotknij numeru, aby zadzwonić. Jeśli nie wiesz, którego użyć, spróbuj 112 (działa w wielu krajach).",
     "callNumber": "Zadzwoń: {{number}}",
-    "inCountry": "Służby ratunkowe, {{country}}",
-    "elsewhere": "Jesteś teraz gdzie indziej?"
+    "inCountry": "Służby ratunkowe, {{country}}"
   },
   "crisis": {
     "title": "Wsparcie kryzysowe",
@@ -51,7 +50,6 @@
     "videos": "Filmy",
     "apps": "Polecane aplikacje",
     "findSupportHeading": "Znajdź wsparcie tam, gdzie jesteś",
-    "inCountry": "Zasoby w kraju: {{country}}",
     "globalResources": "Zasoby globalne",
     "byCountry": "Zasoby według kraju",
     "visitWebsite": "Odwiedź stronę",
@@ -62,7 +60,6 @@
     "hospitalTip": "Skontaktuj się z lokalnymi szpitalami lub placówkami zdrowia w sprawie doraźnego wsparcia zdrowia psychicznego",
     "generalEmergencyTip": "W wielu krajach mogą pomóc ogólne numery alarmowe (np. 112 lub lokalny odpowiednik)",
     "findHelpline": "Znajdź infolinię (findahelpline.com)",
-    "helplinesNearYou": "Telefony zaufania w pobliżu",
     "callTitle": "Zadzwoń: {{title}}, {{phone}}"
   },
   "calm": {

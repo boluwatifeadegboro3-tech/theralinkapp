@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Inafungua jarida lako…",
     "backAriaLabel": "Rudi",
-    "newJournalEntry": "Maandishi mapya ya jarida",
     "saving": "Inahifadhi…",
     "save": "Hifadhi",
     "titlePlaceholder": "Kichwa (si lazima)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Maandishi bila kichwa",
     "putDownWellDone": "Umeweka chini. Vizuri sana.",
     "niceStart": "Mwanzo mzuri.",
-    "couldNotSave": "Imeshindwa kuhifadhi",
-    "preferGuidedReflection": "Unapendelea maswali mawili yaliyoelekezwa badala yake?"
+    "couldNotSave": "Imeshindwa kuhifadhi"
   },
   "journalEntryPage": {
     "backToHistory": "Historia",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "Ya faragha. gusa kushiriki na mtaalamu"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera anapendekeza",
     "timePrompts": {
       "morning1": "Unataka leo ihisi vipi?",
       "morning2": "Kitu kimoja kingekufanyia leo kuwa rahisi zaidi ni kipi?",

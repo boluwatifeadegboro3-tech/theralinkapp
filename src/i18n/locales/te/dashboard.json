@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "మీ జర్నల్‌ను తెరుస్తోంది…",
     "backAriaLabel": "వెనుకకు",
-    "newJournalEntry": "కొత్త జర్నల్ ఎంట్రీ",
     "saving": "సేవ్ అవుతోంది…",
     "save": "సేవ్ చేయండి",
     "titlePlaceholder": "శీర్షిక (ఐచ్ఛికం)",
@@ -63,8 +62,7 @@
     "untitledEntry": "శీర్షిక లేని ఎంట్రీ",
     "putDownWellDone": "దించారు. బాగా చేశారు.",
     "niceStart": "మంచి ప్రారంభం.",
-    "couldNotSave": "సేవ్ చేయలేకపోయాము",
-    "preferGuidedReflection": "బదులుగా రెండు మార్గదర్శక ప్రశ్నలు కావాలా?"
+    "couldNotSave": "సేవ్ చేయలేకపోయాము"
   },
   "journalEntryPage": {
     "backToHistory": "చరిత్ర",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "ప్రైవేట్. థెరపిస్ట్‌తో పంచుకోవడానికి నొక్కండి"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera సూచిస్తుంది",
     "timePrompts": {
       "morning1": "ఈరోజు ఎలా అనిపించాలని మీరు కోరుకుంటున్నారు?",
       "morning2": "ఈరోజును సులభతరం చేసే ఒక విషయం ఏమిటి?",

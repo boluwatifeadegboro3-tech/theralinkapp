@@ -20,8 +20,7 @@
     "emergencyServices": "응급 서비스",
     "tapToCall": "전화하려면 번호를 탭하세요. 어떤 번호를 사용해야 할지 확실하지 않다면 112를 시도해 보세요(많은 국가에서 작동).",
     "callNumber": "{{number}}에 전화하기",
-    "inCountry": "긴급 구조 기관, {{country}}",
-    "elsewhere": "지금 다른 곳에 있나요?"
+    "inCountry": "긴급 구조 기관, {{country}}"
   },
   "crisis": {
     "title": "위기 지원",
@@ -51,7 +50,6 @@
     "videos": "동영상",
     "apps": "추천 앱",
     "findSupportHeading": "지금 계신 곳에서 지원 찾기",
-    "inCountry": "{{country}}의 자료",
     "globalResources": "글로벌 자료",
     "byCountry": "국가별 자료",
     "visitWebsite": "웹사이트 방문",
@@ -62,7 +60,6 @@
     "hospitalTip": "긴급 정신 건강 지원을 위해 지역 병원 또는 건강 서비스에 문의하십시오.",
     "generalEmergencyTip": "많은 국가에서 일반 응급 서비스(예: 911, 999 또는 112)가 도움이 될 수 있습니다.",
     "findHelpline": "상담 전화 찾기 (findahelpline.com)",
-    "helplinesNearYou": "주변의 상담 전화",
     "callTitle": "{{title}}에 전화하기: {{phone}}"
   },
   "calm": {

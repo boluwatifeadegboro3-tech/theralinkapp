@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test';
 const pages: Array<[string, string | RegExp]> = [
   ['/', /Mental wellbeing/],
   ['/auth', /.+/],
-  ['/get-help', 'Get Help Now'],
+  ['/get-help', 'Get help now'],
   ['/emergency-calm', /.+/],
   ['/mental-health', /going through/],
 ];

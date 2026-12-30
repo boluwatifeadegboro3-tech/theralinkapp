@@ -18,6 +18,7 @@ import {
 import { Link } from 'react-router-dom';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 import { findCrisisCountry } from '@/config/crisisResources';
+import { telHref } from '@/lib/crisisDirectory';
 
 // Must match the DB trigger's cap (enforce_message_length in
 // 20261016123000_cap_message_length.sql) — this is UX only, not enforcement.
@@ -182,7 +183,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                     ns="communication"
                     values={{ lineName: crisisCountry.lines[0].name, lineNumber: crisisCountry.lines[0].call, emergencyNumber: crisisCountry.emergencyNumber }}
                     components={{
-                      call: <a className="font-semibold text-foreground underline underline-offset-2" href={`tel:${crisisCountry.lines[0].call}`} />,
+                      call: <a className="font-semibold text-foreground underline underline-offset-2" href={telHref(crisisCountry.lines[0].call)} />,
                       emergency: <a className="font-semibold text-foreground underline underline-offset-2" href={`tel:${crisisCountry.emergencyNumber}`} />,
                     }}
                   />
@@ -323,7 +324,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 {crisisCountry.lines.map((line) => (
                   <a
                     key={line.name}
-                    href={line.call ? `tel:${line.call}` : line.text ? `sms:${line.text}` : line.chatUrl}
+                    href={line.call ? telHref(line.call) : line.text ? `sms:${line.text}` : line.chatUrl}
                     className="flex items-center gap-3 rounded-md border border-border p-3 hover:bg-muted"
                   >
                     {line.call ? (

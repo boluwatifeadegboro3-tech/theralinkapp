@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "உங்கள் நாட்குறிப்பு திறக்கப்படுகிறது…",
     "backAriaLabel": "பின்செல்",
-    "newJournalEntry": "புதிய நாட்குறிப்புப் பதிவு",
     "saving": "சேமிக்கப்படுகிறது…",
     "save": "சேமி",
     "titlePlaceholder": "தலைப்பு (விருப்பத்தேர்வு)",
@@ -63,8 +62,7 @@
     "untitledEntry": "தலைப்பற்ற பதிவு",
     "putDownWellDone": "இறக்கி வைத்தீர்கள். நன்றாகச் செய்தீர்கள்.",
     "niceStart": "நல்ல தொடக்கம்.",
-    "couldNotSave": "சேமிக்க முடியவில்லை",
-    "preferGuidedReflection": "அதற்குப் பதிலாக இரண்டு வழிகாட்டப்பட்ட கேள்விகள் வேண்டுமா?"
+    "couldNotSave": "சேமிக்க முடியவில்லை"
   },
   "journalEntryPage": {
     "backToHistory": "வரலாறு",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "தனிப்பட்டது. சிகிச்சையாளருடன் பகிரத் தட்டுங்கள்"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera பரிந்துரைக்கிறது",
     "timePrompts": {
       "morning1": "இன்றைய நாள் எப்படி உணர வேண்டும் என்று விரும்புகிறீர்கள்?",
       "morning2": "இன்றைய நாளை எளிதாக்கும் ஒரு விஷயம் என்ன?",

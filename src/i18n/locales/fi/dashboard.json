@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Avataan päiväkirjaasi…",
     "backAriaLabel": "Takaisin",
-    "newJournalEntry": "Uusi päiväkirjamerkintä",
     "saving": "Tallennetaan…",
     "save": "Tallenna",
     "titlePlaceholder": "Otsikko (valinnainen)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Nimetön merkintä",
     "putDownWellDone": "Laskettu alas. Hyvin tehty.",
     "niceStart": "Hyvä alku.",
-    "couldNotSave": "Tallentaminen epäonnistui",
-    "preferGuidedReflection": "Haluatko mieluummin kaksi ohjattua kysymystä?"
+    "couldNotSave": "Tallentaminen epäonnistui"
   },
   "journalEntryPage": {
     "backToHistory": "Historia",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "Yksityinen. Napauta jakaaksesi terapeutille"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera ehdottaa",
     "timePrompts": {
       "morning1": "Miltä haluat tämän päivän tuntuvan?",
       "morning2": "Mikä yksi asia helpottaisi tätä päivää?",

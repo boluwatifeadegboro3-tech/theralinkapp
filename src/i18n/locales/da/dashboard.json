@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Åbner din dagbog…",
     "backAriaLabel": "Tilbage",
-    "newJournalEntry": "Nyt dagbogsnotat",
     "saving": "Gemmer…",
     "save": "Gem",
     "titlePlaceholder": "Titel (valgfrit)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Notat uden titel",
     "putDownWellDone": "Lagt fra dig. Godt gået.",
     "niceStart": "God start.",
-    "couldNotSave": "Kunne ikke gemme",
-    "preferGuidedReflection": "Foretrækker du i stedet to guidede spørgsmål?"
+    "couldNotSave": "Kunne ikke gemme"
   },
   "journalEntryPage": {
     "backToHistory": "Historik",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "Privat. tryk for at dele med terapeut"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera foreslår",
     "timePrompts": {
       "morning1": "Hvordan vil du gerne have, at i dag skal føles?",
       "morning2": "Hvad er den ene ting, der ville gøre i dag lettere?",

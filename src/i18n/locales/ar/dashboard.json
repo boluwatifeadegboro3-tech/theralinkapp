@@ -1778,7 +1778,6 @@
   "journalNewEntryPage": {
     "openingJournal": "جارٍ فتح يومياتك…",
     "backAriaLabel": "رجوع",
-    "newJournalEntry": "مدخل يوميات جديد",
     "saving": "جارٍ الحفظ…",
     "save": "حفظ",
     "titlePlaceholder": "العنوان (اختياري)",
@@ -1790,8 +1789,7 @@
     "untitledEntry": "مدخل بلا عنوان",
     "putDownWellDone": "لقد وضعته جانباً. أحسنت.",
     "niceStart": "بداية جميلة.",
-    "couldNotSave": "تعذّر الحفظ",
-    "preferGuidedReflection": "تفضّل سؤالين موجَّهين بدلاً من ذلك؟"
+    "couldNotSave": "تعذّر الحفظ"
   },
   "journalEntryPage": {
     "backToHistory": "السجل",
@@ -2560,7 +2558,6 @@
     "privateShareToggle": "خاص. اضغط لمشاركته مع المعالج"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "تقترح Thera",
     "timePrompts": {
       "morning1": "ما الذي تريد أن يبدو عليه اليوم؟",
       "morning2": "ما الشيء الوحيد الذي قد يجعل اليوم أسهل؟",

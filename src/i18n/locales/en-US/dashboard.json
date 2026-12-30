@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Opening your journal…",
     "backAriaLabel": "Back",
-    "newJournalEntry": "New journal entry",
     "saving": "Saving…",
     "save": "Save",
     "titlePlaceholder": "Title (optional)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Untitled entry",
     "putDownWellDone": "Put down. Well done.",
     "niceStart": "Nice start.",
-    "couldNotSave": "Could not save",
-    "preferGuidedReflection": "Prefer two guided questions instead?"
+    "couldNotSave": "Could not save"
   },
   "journalEntryPage": {
     "backToHistory": "History",
@@ -2494,7 +2492,6 @@
     "privateShareToggle": "Private. Tap to share with therapist"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera suggests",
     "timePrompts": {
       "morning1": "What do you want today to feel like?",
       "morning2": "What is the one thing that would make today easier?",

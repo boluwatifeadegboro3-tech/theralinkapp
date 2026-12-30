@@ -20,8 +20,7 @@
     "emergencyServices": "Nooddiensten",
     "tapToCall": "Tik op een nummer om te bellen. Als u niet zeker weet welke u moet gebruiken, probeer dan 112 (werkt in veel landen).",
     "callNumber": "Bel {{number}}",
-    "inCountry": "Hulpdiensten, {{country}}",
-    "elsewhere": "Ben je nu ergens anders?"
+    "inCountry": "Hulpdiensten, {{country}}"
   },
   "crisis": {
     "title": "Crisisondersteuning",
@@ -51,7 +50,6 @@
     "videos": "Video's",
     "apps": "Aanbevolen Apps",
     "findSupportHeading": "Vind ondersteuning waar je ook bent",
-    "inCountry": "Bronnen in {{country}}",
     "globalResources": "Wereldwijde Bronnen",
     "byCountry": "Bronnen per Land",
     "visitWebsite": "Bezoek Website",
@@ -62,7 +60,6 @@
     "hospitalTip": "Neem contact op met lokale ziekenhuizen of gezondheidsdiensten voor noodhulp op het gebied van geestelijke gezondheid",
     "generalEmergencyTip": "In veel landen kunnen algemene noodhulpdiensten (zoals 911, 999 of 112) helpen",
     "findHelpline": "Vind een Hulplijn (findahelpline.com)",
-    "helplinesNearYou": "Hulplijnen bij jou in de buurt",
     "callTitle": "Bel {{title}} op {{phone}}"
   },
   "calm": {

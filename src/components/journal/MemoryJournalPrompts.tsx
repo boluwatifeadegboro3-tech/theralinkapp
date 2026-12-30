@@ -4,9 +4,10 @@ import { useMemoryFacts } from '@/hooks/useMemoryFacts';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { getTimeBand } from '@/lib/todaysFocusAnchor';
 import type { TFunction } from 'i18next';
+import { useSay } from '@/i18n/plain';
 
-const ACCENT = 'hsl(var(--sage))';
-const MUTED = 'hsl(var(--ink-muted))';
+/** Enough to choose from without reading a list. */
+const HOW_MANY = 2;
 
 function timePrompts(t: TFunction): Record<string, string[]> {
   return {
@@ -43,11 +44,12 @@ function focusPrompts(t: TFunction): Array<{ test: RegExp; prompt: string }> {
 }
 
 /**
- * Journal prompt chips. Prefers memory-aware starters built from the user's
+ * Somewhere to start for an empty page. Prefers memory-aware starters built from the user's
  * own facts, and falls back to focus-area and time-of-day prompts so the
  * block is always available — including for brand new users on mobile.
  */
-export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => void }) {
+export function MemoryJournalPrompts({ onPick, onGuided }: { onPick: (prompt: string) => void; onGuided: () => void }) {
+  const say = useSay();
   const { t } = useTranslation('dashboard');
   const { facts, loading } = useMemoryFacts();
   const { ids, customEntries } = useFocusAreas();
@@ -74,23 +76,23 @@ export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => v
       if (seen.has(line)) continue;
       seen.add(line);
       out.push({ label: f.subject, full: line });
-      if (out.length >= 3) break;
+      if (out.length >= HOW_MANY) break;
     }
 
     // Fallbacks so the block never disappears.
-    if (out.length < 3) {
+    if (out.length < HOW_MANY) {
       const haystack = [...(ids ?? []), ...(customEntries ?? [])].join(' ').toLowerCase();
       for (const { test, prompt } of focusPrompts(t)) {
-        if (out.length >= 3) break;
+        if (out.length >= HOW_MANY) break;
         if (test.test(haystack) && !seen.has(prompt)) {
           seen.add(prompt);
           out.push({ label: prompt, full: prompt });
         }
       }
     }
-    if (out.length < 3) {
+    if (out.length < HOW_MANY) {
       for (const prompt of timePrompts(t)[getTimeBand()] ?? []) {
-        if (out.length >= 3) break;
+        if (out.length >= HOW_MANY) break;
         if (seen.has(prompt)) continue;
         seen.add(prompt);
         out.push({ label: prompt, full: prompt });
@@ -100,34 +102,14 @@ export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => v
   }, [facts, loading, ids, customEntries, t]);
 
 
-  if (prompts.length === 0) return null;
-
+  const row = 'flex min-h-14 w-full items-center rounded-2xl border border-card-border bg-card px-4 py-3 text-start text-[16px] leading-snug text-foreground transition-colors hover:border-forest/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
   return (
-    <div style={{ marginTop: 14 }}>
-      <p style={{ fontSize: 10, color: MUTED, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0, marginBottom: 6 }}>
-        {t('memoryJournalPrompts.theraSuggests')}
-      </p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-        {prompts.map((p) => (
-          <button
-            key={p.full}
-            type="button"
-            onClick={() => onPick(p.full)}
-            style={{
-              fontSize: 12,
-              padding: '6px 10px',
-              borderRadius: 999,
-              border: `1px solid ${ACCENT}33`,
-              background: 'hsl(var(--card))',
-              color: ACCENT,
-              cursor: 'pointer',
-              fontFamily: 'inherit',
-            }}
-          >
-            {p.full}
-          </button>
-        ))}
-      </div>
-    </div>
+    <section aria-labelledby="journal-start" className="mt-6">
+      <h2 id="journal-start" className="mb-3 px-1 font-display text-[21px] leading-tight text-foreground">{say('Not sure where to start?')}</h2>
+      <ul className="space-y-2.5">
+        {prompts.map((p) => <li key={p.full}><button type="button" onClick={() => onPick(p.full)} className={row}>{p.full}</button></li>)}
+        <li><button type="button" onClick={onGuided} className={row}>{say('Answer two guided questions')}</button></li>
+      </ul>
+    </section>
   );
 }

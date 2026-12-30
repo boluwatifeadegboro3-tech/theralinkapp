@@ -2,10 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { invokeFn } from '@/lib/invokeFn';
 
-const BORDER = '#e8e3d8';
-const MUTED = 'hsl(var(--ink-muted))';
-const ACCENT = 'hsl(var(--sage))';
-
 /**
  * Content-aware "Thera suggests" line. Once the user has written a real
  * paragraph and paused, Thera reads what is actually on the page and offers one
@@ -51,29 +47,10 @@ export function TheraWritingSuggestion({
   if (!loading && !question) return null;
 
   return (
-    <div
-      aria-live="polite"
-      style={{
-        marginTop: 16,
-        border: `1px solid ${BORDER}`,
-        background: 'hsl(var(--card))',
-        borderRadius: 12,
-        padding: '12px 14px',
-      }}
-    >
-      <p
-        style={{
-          margin: 0,
-          fontSize: 11,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          color: MUTED,
-        }}
-      >
-        {t('theraWritingSuggestion.theraSuggests')}
-      </p>
+    <div aria-live="polite" className="mt-4 rounded-2xl border border-card-border bg-card px-4 py-3">
+      <p className="text-[14px] text-muted-foreground">{t('theraWritingSuggestion.theraSuggests')}</p>
       {loading && !question ? (
-        <p style={{ margin: '6px 0 0', fontSize: 14, color: MUTED }}>{t('theraWritingSuggestion.readingWhatYouWrote')}</p>
+        <p className="mt-1 text-[16px] text-muted-foreground">{t('theraWritingSuggestion.readingWhatYouWrote')}</p>
       ) : (
         <button
           type="button"
@@ -83,18 +60,7 @@ export function TheraWritingSuggestion({
             setUsed((u) => [...u, question]);
             setQuestion(null);
           }}
-          style={{
-            marginTop: 6,
-            textAlign: 'left',
-            background: 'transparent',
-            border: 'none',
-            padding: 0,
-            fontSize: 15,
-            lineHeight: 1.5,
-            color: ACCENT,
-            cursor: 'pointer',
-            fontFamily: 'inherit',
-          }}
+          className="min-h-11 w-full rounded text-start text-[16px] leading-snug text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {question}
         </button>

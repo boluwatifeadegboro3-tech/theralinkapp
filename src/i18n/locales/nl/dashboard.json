@@ -1746,7 +1746,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Je dagboek wordt geopend…",
     "backAriaLabel": "Terug",
-    "newJournalEntry": "Nieuw dagboekitem",
     "saving": "Opslaan…",
     "save": "Opslaan",
     "titlePlaceholder": "Titel (optioneel)",
@@ -1758,8 +1757,7 @@
     "untitledEntry": "Item zonder titel",
     "putDownWellDone": "Neergelegd. Goed gedaan.",
     "niceStart": "Mooi begin.",
-    "couldNotSave": "Kon niet worden opgeslagen",
-    "preferGuidedReflection": "Liever twee begeleide vragen?"
+    "couldNotSave": "Kon niet worden opgeslagen"
   },
   "journalEntryPage": {
     "backToHistory": "Geschiedenis",
@@ -2500,7 +2498,6 @@
     "privateShareToggle": "Privé. tik om te delen met therapeut"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera stelt voor",
     "timePrompts": {
       "morning1": "Hoe wil je dat vandaag voelt?",
       "morning2": "Wat is dat ene ding dat vandaag makkelijker zou maken?",

@@ -1,16 +1,20 @@
 import { keepPhoneOrder } from '@/lib/phoneDirection';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, Phone, Shield } from 'lucide-react';
+import { ChevronDown, ChevronRight, Phone, Shield } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { hasCrisisPlan, readAnyLocalCrisisPlan, readLocalCrisisPlan, toCrisisPlan, writeLocalCrisisPlan, type CrisisPlan } from '@/lib/crisisPlan';
 import { telHref } from '@/lib/crisisDirectory';
 
 const EDIT = '/toolkit?tool=crisis-plan&returnTo=%2Fget-help';
 
-/** Their own crisis plan on the crisis page: opens from this device first, so it works with no internet. */
-export function SafetyPlanCard({ userId }: { userId?: string }) {
+/**
+ * Their own crisis plan on the crisis page: opens from this device first, so it works with no internet.
+ * A plan they made sits above the helplines, folded to one line so the numbers stay in reach.
+ * The invitation to make one comes after them.
+ */
+export function SafetyPlanCard({ userId, children }: { userId?: string; children: ReactNode }) {
   const { t } = useTranslation('help');
   const [plan, setPlan] = useState<CrisisPlan | null>(() => (userId ? readLocalCrisisPlan(userId)?.plan ?? null : readAnyLocalCrisisPlan()));
   const [checked, setChecked] = useState(false);
@@ -37,16 +41,18 @@ export function SafetyPlanCard({ userId }: { userId?: string }) {
   }, [userId]);
 
   if (!hasCrisisPlan(plan)) {
-    if (!userId || !checked) return null;
     return (
-      <Link to={EDIT} className="mb-8 flex min-h-[60px] items-center gap-3 rounded-2xl border border-border bg-card px-5 py-4 text-[15px] text-foreground hover:bg-muted/40">
+      <>
+      {children}
+      {userId && checked && <Link to={EDIT} className="mb-8 flex min-h-[60px] items-center gap-3 rounded-2xl border border-border bg-card px-5 py-4 text-[15px] text-foreground hover:bg-muted/40">
         <Shield className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
         <span className="flex-1">
           <span className="block font-semibold">{t('safetyPlan.makeTitle', 'Make a safety plan')}</span>
-          <span className="block text-[13.5px] text-muted-foreground">{t('safetyPlan.makeBody', 'Best done on a calmer day. It will then be here whenever you need it.')}</span>
+          <span className="block text-[14px] text-muted-foreground">{t('safetyPlan.makeBody', 'Best done on a calmer day. It will then be here whenever you need it.')}</span>
         </span>
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-      </Link>
+        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+      </Link>}
+      </>
     );
   }
 
@@ -59,14 +65,17 @@ export function SafetyPlanCard({ userId }: { userId?: string }) {
   ].filter((l) => l.items.length);
 
   return (
-    <section aria-labelledby="safety-plan-title" className="mb-8 space-y-4 rounded-3xl border border-border bg-card p-5">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="safety-plan-title" className="flex items-center gap-2 font-display text-2xl text-forest"><Shield className="h-5 w-5" aria-hidden="true" />{t('safetyPlan.title', 'My safety plan')}</h2>
-        {userId && <Link to={EDIT} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-primary underline underline-offset-4">{t('safetyPlan.edit', 'Edit')}</Link>}
-      </div>
+    <>
+    <details className="group mb-4 rounded-2xl border border-border bg-card">
+      <summary className="flex min-h-[60px] cursor-pointer list-none items-center gap-3 rounded-2xl px-5 py-4 text-[16px] font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+        <Shield className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+        <span className="flex-1">{t('safetyPlan.title', 'My safety plan')}</span>
+        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+      </summary>
+      <div className="space-y-4 px-5 pb-5">
       {people.length > 0 && (
         <div>
-          <h3 className="mb-2 text-sm font-semibold text-foreground">{t('safetyPlan.people', 'People I can call')}</h3>
+          <h2 className="mb-2 text-sm font-semibold text-foreground">{t('safetyPlan.people', 'People I can call')}</h2>
           <ul className="space-y-2">
             {people.map((c, i) => (
               <li key={`${c.name}-${i}`}>
@@ -84,10 +93,14 @@ export function SafetyPlanCard({ userId }: { userId?: string }) {
       )}
       {lists.map((l) => (
         <div key={l.title}>
-          <h3 className="mb-1.5 text-sm font-semibold text-foreground">{l.title}</h3>
+          <h2 className="mb-1.5 text-sm font-semibold text-foreground">{l.title}</h2>
           <ul className="space-y-1 text-[15px] leading-relaxed text-foreground/85">{l.items.map((x, i) => <li key={i} className="whitespace-pre-line">{x}</li>)}</ul>
         </div>
       ))}
-    </section>
+      {userId && <Link to={EDIT} className="inline-flex min-h-11 items-center text-[15px] font-semibold text-primary underline underline-offset-4">{t('safetyPlan.edit', 'Edit')}</Link>}
+      </div>
+    </details>
+    {children}
+    </>
   );
 }

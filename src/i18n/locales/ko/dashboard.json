@@ -1746,7 +1746,6 @@
   "journalNewEntryPage": {
     "openingJournal": "저널을 여는 중…",
     "backAriaLabel": "뒤로",
-    "newJournalEntry": "새 저널 항목",
     "saving": "저장하는 중…",
     "save": "저장",
     "titlePlaceholder": "제목 (선택 사항)",
@@ -1758,8 +1757,7 @@
     "untitledEntry": "제목 없는 항목",
     "putDownWellDone": "내려놓으셨어요. 잘하셨어요.",
     "niceStart": "좋은 시작이에요.",
-    "couldNotSave": "저장하지 못했습니다",
-    "preferGuidedReflection": "대신 안내된 질문 두 개는 어떠세요?"
+    "couldNotSave": "저장하지 못했습니다"
   },
   "journalEntryPage": {
     "backToHistory": "기록",
@@ -2500,7 +2498,6 @@
     "moodOutOf10": "{{value}}/10"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera의 제안",
     "timePrompts": {
       "morning1": "오늘이 어떤 느낌이길 바라시나요?",
       "morning2": "오늘을 조금 더 편하게 만들어 줄 한 가지는 무엇일까요?",

@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Binubuksan ang iyong journal…",
     "backAriaLabel": "Bumalik",
-    "newJournalEntry": "Bagong journal entry",
     "saving": "Sine-save…",
     "save": "I-save",
     "titlePlaceholder": "Pamagat (opsyonal)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Entry na walang pamagat",
     "putDownWellDone": "Nailapag na. Magaling.",
     "niceStart": "Magandang simula.",
-    "couldNotSave": "Hindi ma-save",
-    "preferGuidedReflection": "Mas gusto mo ba ng dalawang guided na tanong?"
+    "couldNotSave": "Hindi ma-save"
   },
   "journalEntryPage": {
     "backToHistory": "Kasaysayan",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "Pribado. Pindutin para ibahagi sa therapist"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Mungkahi ni Thera",
     "timePrompts": {
       "morning1": "Ano ang gusto mong maging pakiramdam ng araw na ito?",
       "morning2": "Ano ang isang bagay na magpapadali sa araw na ito?",

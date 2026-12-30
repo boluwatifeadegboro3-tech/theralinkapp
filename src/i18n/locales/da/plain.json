@@ -6262,5 +6262,10 @@
   "My courses": "Mine kurser",
   "Carry on": "Fortsæt",
   "Find another course": "Find et andet kursus",
-  "Courses made of short lessons.": "Kurser med korte lektioner."
+  "Courses made of short lessons.": "Kurser med korte lektioner.",
+  "Change country": "Skift land",
+  "Not sure where to start?": "Ikke sikker på, hvor du skal begynde?",
+  "Answer two guided questions": "Svar på to guidede spørgsmål",
+  "Numbers last checked: {{date}}": "Numrene er sidst tjekket: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink er ikke en nødtjeneste og bliver ikke overvåget hele tiden."
 }

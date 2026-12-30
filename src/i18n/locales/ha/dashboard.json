@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Ana buɗe diary ɓinka…",
     "backAriaLabel": "Baya",
-    "newJournalEntry": "Sabuwar shigarwar diary",
     "saving": "Ana ajiyewa…",
     "save": "Ajiye",
     "titlePlaceholder": "Taken (na zaɓi)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Shigarwa ba tare da taken ba",
     "putDownWellDone": "An sauke. Aiki mai kyau.",
     "niceStart": "Farawa mai kyau.",
-    "couldNotSave": "Ba a iya ajiyewa ba",
-    "preferGuidedReflection": "Kana son tambayoyi biyu da aka ja-goranta maimakon?"
+    "couldNotSave": "Ba a iya ajiyewa ba"
   },
   "journalEntryPage": {
     "backToHistory": "Tarihi",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "Na sirri. taɓa don raba da mai ba da shawarwarin kwantar da hankali"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera na shawarta",
     "timePrompts": {
       "morning1": "Yaya kake son yau ta ji?",
       "morning2": "Mene ne abu guda da zai sauƙaƙa yau?",

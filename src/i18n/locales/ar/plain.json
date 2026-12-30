@@ -6262,5 +6262,10 @@
   "My courses": "دوراتي",
   "Carry on": "متابعة",
   "Find another course": "ابحث عن دورة أخرى",
-  "Courses made of short lessons.": "دورات مكونة من دروس قصيرة."
+  "Courses made of short lessons.": "دورات مكونة من دروس قصيرة.",
+  "Change country": "تغيير البلد",
+  "Not sure where to start?": "لست متأكدًا من أين تبدأ؟",
+  "Answer two guided questions": "أجب عن سؤالين موجّهين",
+  "Numbers last checked: {{date}}": "آخر تحقق من الأرقام: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink ليس خدمة طوارئ ولا تتم مراقبته طوال الوقت."
 }

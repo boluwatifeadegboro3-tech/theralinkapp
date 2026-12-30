@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "פותחים את היומן שלכם…",
     "backAriaLabel": "חזרה",
-    "newJournalEntry": "רשומת יומן חדשה",
     "saving": "שומר…",
     "save": "שמירה",
     "titlePlaceholder": "כותרת (אופציונלי)",
@@ -63,8 +62,7 @@
     "untitledEntry": "רשומה ללא כותרת",
     "putDownWellDone": "הונח. כל הכבוד.",
     "niceStart": "התחלה יפה.",
-    "couldNotSave": "לא ניתן היה לשמור",
-    "preferGuidedReflection": "מעדיפים שתי שאלות מנחות במקום?"
+    "couldNotSave": "לא ניתן היה לשמור"
   },
   "journalEntryPage": {
     "backToHistory": "היסטוריה",
@@ -2562,7 +2560,6 @@
     "privateShareToggle": "פרטי. הקישו כדי לשתף עם המטפל/ת"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera מציעה",
     "timePrompts": {
       "morning1": "איך אתם רוצים שהיום ירגיש?",
       "morning2": "מהו הדבר האחד שיקל על היום?",

@@ -20,8 +20,7 @@
     "emergencyServices": "Serviços de emergência",
     "tapToCall": "Toque em um número para ligar. Se não tiver certeza de qual usar, tente o 112 (funciona em muitos países).",
     "callNumber": "Ligar para {{number}}",
-    "inCountry": "Serviços de emergência, {{country}}",
-    "elsewhere": "Está em outro lugar agora?"
+    "inCountry": "Serviços de emergência, {{country}}"
   },
   "crisis": {
     "title": "Apoio em Crise",
@@ -51,7 +50,6 @@
     "videos": "Vídeos",
     "apps": "Aplicativos Recomendados",
     "findSupportHeading": "Encontre apoio onde você estiver",
-    "inCountry": "Recursos em {{country}}",
     "globalResources": "Recursos Globais",
     "byCountry": "Recursos por País",
     "visitWebsite": "Visitar Website",
@@ -62,7 +60,6 @@
     "hospitalTip": "Entre em contato com hospitais ou serviços de saúde locais para obter suporte de emergência em saúde mental",
     "generalEmergencyTip": "Em muitos países, serviços de emergência geral (como 911, 999 ou 112) podem ajudar",
     "findHelpline": "Encontre uma Linha de Ajuda (findahelpline.com)",
-    "helplinesNearYou": "Linhas de apoio perto de você",
     "callTitle": "Ligar para {{title}} no {{phone}}"
   },
   "calm": {

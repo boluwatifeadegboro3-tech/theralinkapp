@@ -20,8 +20,7 @@
     "emergencyServices": "Hidimomin gaggawa",
     "tapToCall": "Taɓa lamba don kira. Idan ba ka tabbata wacce za a yi amfani da ita ba, gwada 112 (yana aiki a ƙasashe da yawa).",
     "callNumber": "Kira {{number}}",
-    "inCountry": "Hidimomin gaggawa, {{country}}",
-    "elsewhere": "Kana wani wuri dabam yanzu?"
+    "inCountry": "Hidimomin gaggawa, {{country}}"
   },
   "crisis": {
     "title": "Tallafin Gaggawa",
@@ -50,7 +49,6 @@
     "videos": "Bidiyo",
     "apps": "Manhajojin da Aka Shawarta",
     "findSupportHeading": "Nemi tallafi inda kake",
-    "inCountry": "Albarkatu a {{country}}",
     "globalResources": "Albarkatun Duniya",
     "byCountry": "Albarkatu Bisa Ƙasa",
     "visitWebsite": "Ziyarci Shafin Yanar Gizo",
@@ -61,7 +59,6 @@
     "hospitalTip": "Tuntuɓi asibitoci ko hidimomin lafiya na gida don tallafin lafiyar hankali na gaggawa",
     "generalEmergencyTip": "A ƙasashe da yawa, hidimomin gaggawa na gaba ɗaya (kamar 911, 999, ko 112) na iya taimakawa",
     "findHelpline": "Nemo Layin Taimako (findahelpline.com)",
-    "helplinesNearYou": "Layukan taimako kusa da kai",
     "callTitle": "Kira {{title}} a {{phone}}"
   },
   "calm": {

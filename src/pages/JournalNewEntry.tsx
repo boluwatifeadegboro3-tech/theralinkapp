@@ -10,6 +10,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useDraftAutosave } from '@/hooks/useDraftAutosave';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { PAGE_META } from '@/config/pageMeta';
+import { Button } from '@/components/ui/button';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { rememberFromText } from '@/lib/memory';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
@@ -19,11 +20,6 @@ import { noticeWriting } from '@/lib/crisisWatch';
 import { dateLanguage } from '@/lib/dateFormat';
 
 // No character limit on journal body — write as much as you want.
-const CREAM = 'hsl(var(--cream))';
-const BORDER = '#e8e3d8';
-const INK = 'hsl(var(--ink))';
-const MUTED = 'hsl(var(--ink-muted))';
-const FOREST = 'hsl(var(--forest))';
 
 export default function JournalNewEntry() {
   usePageMeta(PAGE_META.journal);
@@ -67,7 +63,7 @@ export default function JournalNewEntry() {
     const ta = textRef.current;
     if (!ta) return;
     ta.style.height = 'auto';
-    ta.style.height = `${Math.max(ta.scrollHeight, 320)}px`;
+    ta.style.height = `${Math.max(ta.scrollHeight, body ? 320 : 190)}px`;
   }, [body]);
 
   // Auto-grow title textarea
@@ -135,198 +131,100 @@ export default function JournalNewEntry() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: CREAM }}>
-        <div className="animate-pulse" style={{ color: MUTED }}>{t('journalNewEntryPage.openingJournal')}</div>
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="animate-pulse text-muted-foreground">{t('journalNewEntryPage.openingJournal')}</div>
       </div>
     );
   }
 
+  const field = 'block w-full resize-none border-0 bg-transparent p-0 text-foreground !outline-none focus-visible:!shadow-none focus-visible:!ring-0 placeholder:text-muted-foreground';
   return (
-    <div
-      style={{
-        background: CREAM,
-        minHeight: '100vh',
-        paddingBottom: 120,
-        fontFamily: 'var(--font-sans)',
-        color: INK,
-      }}
-    >
-
-      {/* Header */}
-      <header
-        style={{
-          padding: '16px 20px 14px',
-          borderBottom: `1px solid ${BORDER}`,
-          background: CREAM,
-          position: 'sticky',
-          top: 0,
-          zIndex: 20,
-          boxShadow: '0 4px 12px -8px rgba(0,0,0,0.08)',
-        }}
-      >
-        <div
-          className="mx-auto max-w-2xl md:mx-0 md:max-w-none md:px-2"
-          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button
-              type="button"
-              onClick={() => {
-                // Cancelling out must return to whatever sent us here (a moment's
-                // "how are you now" screen) just like saving does — not fall
-                // through to plain browser-history back, which can land on a
-                // freshly remounted page with none of that state.
-                const returnTo = searchParams.get('returnTo');
-                if (returnTo) navigate(returnTo, { replace: true });
-                else goBack();
-              }}
-              aria-label={t('journalNewEntryPage.backAriaLabel')}
-              style={{
-                color: '#6b6558',
-                display: 'inline-flex',
-                padding: 2,
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-              }}
-            >
-              <ArrowLeft size={18} />
-            </button>
-            <span style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>{t('journalNewEntryPage.newJournalEntry')}</span>
-          </div>
+    <div className="min-h-screen bg-background pb-24 text-foreground">
+      <header className="sticky top-0 z-20 bg-background px-5 py-3">
+        <div className="mx-auto flex max-w-2xl items-center justify-between">
           <button
             type="button"
-            onClick={handleSave}
-            disabled={saving || !body.trim()}
-            style={{
-              background: body.trim() ? FOREST : '#d8d2c4',
-              color: 'hsl(var(--cream))',
-              borderRadius: 999,
-              padding: '8px 16px',
-              fontSize: 13,
-              fontWeight: 500,
-              border: 'none',
-              cursor: body.trim() ? 'pointer' : 'not-allowed',
-              fontFamily: 'inherit',
+            onClick={() => {
+              // Cancelling out must return to whatever sent us here (a moment's
+              // "how are you now" screen) just like saving does — not fall
+              // through to plain browser-history back, which can land on a
+              // freshly remounted page with none of that state.
+              const returnTo = searchParams.get('returnTo');
+              if (returnTo) navigate(returnTo, { replace: true });
+              else goBack();
             }}
+            aria-label={t('journalNewEntryPage.backAriaLabel')}
+            className="-ms-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {saving ? t('journalNewEntryPage.saving') : t('journalNewEntryPage.save')}
+            <ArrowLeft className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
           </button>
+          <Button onClick={handleSave} disabled={saving || !body.trim()} className="h-11 rounded-full px-6 text-[15px]">
+            {saving ? t('journalNewEntryPage.saving') : t('journalNewEntryPage.save')}
+          </Button>
         </div>
       </header>
-      <div className="w-full flex justify-center pt-2">
-        <button
-          type="button"
-          onClick={() => navigate('/reflect')}
-          className="text-xs font-medium text-primary hover:underline underline-offset-2"
-        >
-          {t('journalNewEntryPage.preferGuidedReflection')}
-        </button>
-      </div>
-      <div className="w-full flex justify-center py-2">
-        <CrisisSupportLink />
-      </div>
 
-      <main className="max-w-2xl mx-auto md:mx-0" style={{ padding: '24px 20px 0' }}>
-        <h1 className="sr-only">{t('journalNewEntry.pageTitle', 'New journal entry')}</h1>
-        <p style={{ fontSize: 11, color: MUTED, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0 }}>
-          {today}
-        </p>
+      <main>
+        <div className="px-5 pt-3">
+        <div className="mx-auto max-w-2xl">
+          <h1 className="sr-only">{t('journalNewEntry.pageTitle', 'New journal entry')}</h1>
+          <p className="text-[15px] text-muted-foreground">{today}</p>
 
-        {/* Title. auto-growing, wraps full text */}
-        <textarea
-          ref={titleRef}
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder={t('journalNewEntryPage.titlePlaceholder')}
-          rows={1}
-          style={{
-            display: 'block',
-            width: '100%',
-            background: 'transparent',
-            border: 'none',
-            outline: 'none',
-            resize: 'none',
-            overflow: 'hidden',
-            fontFamily: "var(--font-display)",
-            fontWeight: 600,
-            fontSize: 32,
-            color: INK,
-            lineHeight: 1.15,
-            letterSpacing: '-0.02em',
-            marginTop: 8,
-            padding: 0,
-            wordBreak: 'break-word',
-          }}
-        />
+          {/* Title. auto-growing, wraps full text */}
+          <textarea
+            ref={titleRef}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder={t('journalNewEntryPage.titlePlaceholder')}
+            aria-label={t('journalNewEntryPage.titlePlaceholder')}
+            rows={1}
+            className={`${field} mt-2 overflow-hidden break-words font-display !text-[27px] leading-tight tracking-tight`}
+          />
 
-        {(draft.restored || titleDraft.restored) && (
-          <div
-            style={{
-              marginTop: 8,
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontSize: 12,
-              color: MUTED,
-              background: 'hsl(var(--card))',
-              border: `1px solid ${BORDER}`,
-              borderRadius: 10,
-              padding: '8px 12px',
+          {(draft.restored || titleDraft.restored) && (
+            <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-card-border bg-card px-4 text-[14px] text-muted-foreground">
+              <span>{t('journalNewEntryPage.pickedUpWhereYouLeftOff')}</span>
+              <button type="button" onClick={() => { draft.discard(); titleDraft.discard(); }} className="min-h-11 shrink-0 font-semibold text-foreground underline underline-offset-4">
+                {t('journalNewEntryPage.discard')}
+              </button>
+            </div>
+          )}
+
+          {/* Body */}
+          <textarea
+            ref={textRef}
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            placeholder={t('journalNewEntryPage.bodyPlaceholder')}
+            aria-label={t('journalNewEntryPage.bodyPlaceholder')}
+            className={`${field} mt-4 !text-[18px] leading-relaxed`}
+          />
+
+          <TheraWritingSuggestion
+            text={body}
+            onPick={(p) => {
+              setBody((prev) => `${prev.replace(/\s*$/, '')}\n\n${p}\n\n`);
+              setTimeout(() => textRef.current?.focus(), 50);
             }}
-          >
-            <span>{t('journalNewEntryPage.pickedUpWhereYouLeftOff')}</span>
-            <button
-              type="button"
-              onClick={() => { draft.discard(); titleDraft.discard(); }}
-              style={{ background: 'transparent', border: 'none', color: '#6b6558', cursor: 'pointer', textDecoration: 'underline' }}
-            >
-              {t('journalNewEntryPage.discard')}
-            </button>
+          />
+
+          {/* Only for an empty page: once someone is writing, nothing else asks for their attention. */}
+          {!body.trim() && (
+            <MemoryJournalPrompts
+              onPick={(p) => {
+                setBody(`${p}\n\n`);
+                setTimeout(() => textRef.current?.focus(), 50);
+              }}
+              onGuided={() => navigate('/reflect')}
+            />
+          )}
+
+          <PrivacyNote className="mt-7 justify-center text-center text-[14px] [&_svg]:hidden" />
+          <div className="mt-1 text-center">
+            <CrisisSupportLink className="min-h-11 text-[15px] font-semibold text-destructive hover:text-destructive" />
           </div>
-        )}
-
-        {/* Body */}
-        <textarea
-          ref={textRef}
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
-          placeholder={t('journalNewEntryPage.bodyPlaceholder')}
-          style={{
-            display: 'block',
-            width: '100%',
-            background: 'transparent',
-            border: 'none',
-            outline: 'none',
-            resize: 'none',
-            fontFamily: 'var(--font-sans)',
-            fontSize: 16,
-            lineHeight: 1.65,
-            color: INK,
-            marginTop: 18,
-            minHeight: 320,
-            padding: 0,
-          }}
-        />
-
-        <PrivacyNote className="mt-4" />
-
-        <TheraWritingSuggestion
-          text={body}
-          onPick={(p) => {
-            setBody((prev) => `${prev.replace(/\s*$/, '')}\n\n${p}\n\n`);
-            setTimeout(() => textRef.current?.focus(), 50);
-          }}
-        />
-
-        <MemoryJournalPrompts
-          onPick={(p) => {
-            setBody((prev) => (prev.trim() ? `${prev.replace(/\s*$/, '')}\n\n${p}\n\n` : `${p}\n\n`));
-            setTimeout(() => textRef.current?.focus(), 50);
-          }}
-        />
-
-
+        </div>
+        </div>
       </main>
     </div>
   );

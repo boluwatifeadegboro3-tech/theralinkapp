@@ -20,8 +20,7 @@
     "emergencyServices": "Perkhidmatan kecemasan",
     "tapToCall": "Ketik nombor untuk membuat panggilan. Jika anda tidak pasti nombor mana yang hendak digunakan, cuba 112 (berfungsi di banyak negara).",
     "callNumber": "Hubungi {{number}}",
-    "inCountry": "Perkhidmatan kecemasan, {{country}}",
-    "elsewhere": "Berada di tempat lain sekarang?"
+    "inCountry": "Perkhidmatan kecemasan, {{country}}"
   },
   "crisis": {
     "title": "Sokongan Krisis",
@@ -51,7 +50,6 @@
     "videos": "Video",
     "apps": "Aplikasi Disyorkan",
     "findSupportHeading": "Dapatkan sokongan di tempat anda",
-    "inCountry": "Sumber di {{country}}",
     "globalResources": "Sumber Global",
     "byCountry": "Sumber Mengikut Negara",
     "visitWebsite": "Lawati Laman Web",
@@ -62,7 +60,6 @@
     "hospitalTip": "Hubungi hospital atau perkhidmatan kesihatan tempatan untuk sokongan kesihatan mental kecemasan",
     "generalEmergencyTip": "Di banyak negara, perkhidmatan kecemasan umum (seperti 911, 999 atau 112) boleh membantu",
     "findHelpline": "Cari Talian Bantuan (findahelpline.com)",
-    "helplinesNearYou": "Talian bantuan berdekatan anda",
     "callTitle": "Hubungi {{title}} di {{phone}}"
   },
   "calm": {

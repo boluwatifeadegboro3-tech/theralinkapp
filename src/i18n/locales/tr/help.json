@@ -20,8 +20,7 @@
     "emergencyServices": "Acil yardım hizmetleri",
     "tapToCall": "Aramak için bir numaraya dokunun. Hangisini kullanacağınızdan emin değilseniz, 112'yi deneyin (birçok ülkede çalışır).",
     "callNumber": "{{number}} numarasını ara",
-    "inCountry": "Acil servisler, {{country}}",
-    "elsewhere": "Şu anda başka bir yerde misin?"
+    "inCountry": "Acil servisler, {{country}}"
   },
   "crisis": {
     "title": "Kriz Desteği",
@@ -51,7 +50,6 @@
     "videos": "Videolar",
     "apps": "Önerilen Uygulamalar",
     "findSupportHeading": "Bulunduğunuz yerde destek bulun",
-    "inCountry": "{{country}} içindeki kaynaklar",
     "globalResources": "Küresel Kaynaklar",
     "byCountry": "Ülkelere Göre Kaynaklar",
     "visitWebsite": "Web Sitesini Ziyaret Et",
@@ -62,7 +60,6 @@
     "hospitalTip": "Acil ruh sağlığı desteği için yerel hastanelerle veya sağlık hizmetleriyle iletişime geçin",
     "generalEmergencyTip": "Birçok ülkede, genel acil servisler (911, 999 veya 112 gibi) yardımcı olabilir",
     "findHelpline": "Bir Destek Hattı Bulun (findahelpline.com)",
-    "helplinesNearYou": "Yakınındaki yardım hatları",
     "callTitle": "{{title}} hattını ara: {{phone}}"
   },
   "calm": {

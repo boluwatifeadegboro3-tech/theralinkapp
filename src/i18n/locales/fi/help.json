@@ -20,8 +20,7 @@
     "emergencyServices": "Hätäpalvelut",
     "tapToCall": "Napauta numeroa soittaaksesi. Jos et ole varma, mitä käyttää, kokeile numeroa 112 (toimii monissa maissa).",
     "callNumber": "Soita {{number}}",
-    "inCountry": "Hätäpalvelut, {{country}}",
-    "elsewhere": "Oletko juuri nyt muualla?"
+    "inCountry": "Hätäpalvelut, {{country}}"
   },
   "crisis": {
     "title": "Kriisituki",
@@ -50,7 +49,6 @@
     "videos": "Videot",
     "apps": "Suositellut sovellukset",
     "findSupportHeading": "Löydä tukea sijaintisi perusteella",
-    "inCountry": "Resurssit maassa {{country}}",
     "globalResources": "Globaalit resurssit",
     "byCountry": "Resurssit maittain",
     "visitWebsite": "Vieraile verkkosivustolla",
@@ -61,7 +59,6 @@
     "hospitalTip": "Ota yhteyttä paikallisiin sairaaloihin tai terveyspalveluihin kiireellistä mielenterveystukea varten",
     "generalEmergencyTip": "Monissa maissa yleiset hätäpalvelut (kuten 911, 999 tai 112) voivat auttaa",
     "findHelpline": "Löydä auttava puhelin (findahelpline.com)",
-    "helplinesNearYou": "Auttavat puhelimet lähelläsi",
     "callTitle": "Soita: {{title}}, {{phone}}"
   },
   "calm": {

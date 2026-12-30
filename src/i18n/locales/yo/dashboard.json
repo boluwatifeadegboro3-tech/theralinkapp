@@ -51,7 +51,6 @@
   "journalNewEntryPage": {
     "openingJournal": "Ń ṣí ìwé-àkọsílẹ̀ rẹ…",
     "backAriaLabel": "Padà",
-    "newJournalEntry": "Àkọsílẹ̀ Ìwé-Àkọsílẹ̀ Tuntun",
     "saving": "Ń Fi Pamọ́…",
     "save": "Fi Pamọ́",
     "titlePlaceholder": "Orí (àṣàyàn)",
@@ -63,8 +62,7 @@
     "untitledEntry": "Àkọsílẹ̀ Láìní Orí",
     "putDownWellDone": "Ti kọ sílẹ̀. Iṣẹ́ dáradára.",
     "niceStart": "Ìbẹ̀rẹ̀ dáradára.",
-    "couldNotSave": "Kò Lè Fi Pamọ́",
-    "preferGuidedReflection": "Ṣé o fẹ́ ìbéèrè méjì tí a darí dípò?"
+    "couldNotSave": "Kò Lè Fi Pamọ́"
   },
   "journalEntryPage": {
     "backToHistory": "Ìtàn",
@@ -2547,7 +2545,6 @@
     "privateShareToggle": "Ìkọ̀kọ̀. tẹ̀ láti pín pẹ̀lú onímọ̀-ìtọ́jú"
   },
   "memoryJournalPrompts": {
-    "theraSuggests": "Thera Dámọ̀ràn",
     "timePrompts": {
       "morning1": "Kí ni o fẹ́ kí lónìí dà bí?",
       "morning2": "Kí ni ohun kan tí yóò mú lónìí rọrùn síi?",

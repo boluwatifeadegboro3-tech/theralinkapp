@@ -8,6 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 import { CrisisSupport } from '@/components/shared/CrisisSupport';
 
 interface Props {
@@ -52,7 +53,7 @@ export function CrisisSupportLink({ label, className = '', footer = false, openS
       <DialogTrigger asChild>
         <button
           type="button"
-          className={`inline-flex items-center gap-1.5 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground transition-colors ${className}`}
+          className={cn('inline-flex items-center gap-1.5 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground transition-colors', className)}
         >
           <LifeBuoy className="h-3.5 w-3.5" aria-hidden />
           {label ?? t('crisisSupportLink.defaultLabel')}

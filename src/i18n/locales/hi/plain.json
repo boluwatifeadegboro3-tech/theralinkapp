@@ -6262,5 +6262,10 @@
   "My courses": "मेरे कोर्स",
   "Carry on": "आगे बढ़ें",
   "Find another course": "दूसरा कोर्स खोजें",
-  "Courses made of short lessons.": "छोटे पाठों वाले कोर्स।"
+  "Courses made of short lessons.": "छोटे पाठों वाले कोर्स।",
+  "Change country": "देश बदलें",
+  "Not sure where to start?": "समझ नहीं आ रहा कि कहाँ से शुरू करें?",
+  "Answer two guided questions": "दो मार्गदर्शक सवालों के जवाब दें",
+  "Numbers last checked: {{date}}": "नंबर पिछली बार जाँचे गए: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink आपातकालीन सेवा नहीं है और इस पर हर समय नज़र नहीं रखी जाती।"
 }

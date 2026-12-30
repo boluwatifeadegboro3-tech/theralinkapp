@@ -6262,5 +6262,10 @@
   "My courses": "Omat kurssit",
   "Carry on": "Jatka",
   "Find another course": "Etsi toinen kurssi",
-  "Courses made of short lessons.": "Lyhyistä oppitunneista koostuvia kursseja."
+  "Courses made of short lessons.": "Lyhyistä oppitunneista koostuvia kursseja.",
+  "Change country": "Vaihda maata",
+  "Not sure where to start?": "Etkö tiedä, mistä aloittaa?",
+  "Answer two guided questions": "Vastaa kahteen ohjattuun kysymykseen",
+  "Numbers last checked: {{date}}": "Numerot tarkistettu viimeksi: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink ei ole hätäpalvelu, eikä sitä valvota koko ajan."
 }

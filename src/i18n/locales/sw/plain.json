@@ -6262,5 +6262,10 @@
   "My courses": "Kozi zangu",
   "Carry on": "Endelea",
   "Find another course": "Tafuta kozi nyingine",
-  "Courses made of short lessons.": "Kozi zenye masomo mafupi."
+  "Courses made of short lessons.": "Kozi zenye masomo mafupi.",
+  "Change country": "Badilisha nchi",
+  "Not sure where to start?": "Hujui uanzie wapi?",
+  "Answer two guided questions": "Jibu maswali mawili ya mwongozo",
+  "Numbers last checked: {{date}}": "Nambari zilikaguliwa mara ya mwisho: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink si huduma ya dharura na haifuatiliwi wakati wote."
 }

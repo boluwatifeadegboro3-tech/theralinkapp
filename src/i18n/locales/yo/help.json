@@ -20,8 +20,7 @@
     "emergencyServices": "Iṣẹ́ pàjáwìrì",
     "tapToCall": "Tẹ nọ́mbà kan láti pè. Tí o kò bá dá ọ lójú èyí tí o óò lò, gbìyànjú 112 (ó ń ṣiṣẹ́ ní ọ̀pọ̀lọpọ̀ orílẹ̀-èdè).",
     "callNumber": "Pe {{number}}",
-    "inCountry": "Àwọn iṣẹ́ pàjáwìrì, {{country}}",
-    "elsewhere": "Ṣé o wà ní ibòmíràn báyìí?"
+    "inCountry": "Àwọn iṣẹ́ pàjáwìrì, {{country}}"
   },
   "crisis": {
     "title": "Ìrànlọ́wọ́ Ìdààmú",
@@ -50,7 +49,6 @@
     "videos": "Àwọn Fídíò",
     "apps": "Àwọn Ẹ̀rọ Tí A Dámọ̀ràn",
     "findSupportHeading": "Wá ìrànlọ́wọ́ ní ibi tí o wà",
-    "inCountry": "Àwọn Ohun Èlò ní {{country}}",
     "globalResources": "Àwọn Ohun Èlò Àgbáyé",
     "byCountry": "Àwọn Ohun Èlò Nípa Orílẹ̀-Èdè",
     "visitWebsite": "Ṣàbẹ̀wò Sí Ojú-Òpó Wẹ́ẹ̀bù",
@@ -61,7 +59,6 @@
     "hospitalTip": "Kàn sí àwọn ilé-ìwòsàn tàbí iṣẹ́ ìlera ní agbègbè rẹ fún ìrànlọ́wọ́ pàjáwìrì ti ìlera ọpọlọ",
     "generalEmergencyTip": "Ní ọ̀pọ̀lọpọ̀ orílẹ̀-èdè, iṣẹ́ pàjáwìrì gbogbogbò (bí 911, 999, tàbí 112) lè ràn ọ́ lọ́wọ́",
     "findHelpline": "Wá Ìlà Ìrànlọ́wọ́ (findahelpline.com)",
-    "helplinesNearYou": "Àwọn nọ́ńbà ìrànlọ́wọ́ nítòsí rẹ",
     "callTitle": "Pe {{title}} lórí {{phone}}"
   },
   "calm": {

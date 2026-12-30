@@ -6262,5 +6262,10 @@
   "My courses": "I miei corsi",
   "Carry on": "Continua",
   "Find another course": "Trova un altro corso",
-  "Courses made of short lessons.": "Corsi fatti di lezioni brevi."
+  "Courses made of short lessons.": "Corsi fatti di lezioni brevi.",
+  "Change country": "Cambia paese",
+  "Not sure where to start?": "Non sai da dove iniziare?",
+  "Answer two guided questions": "Rispondi a due domande guidate",
+  "Numbers last checked: {{date}}": "Numeri verificati l’ultima volta: {{date}}",
+  "Theralink is not an emergency service and is not watched all the time.": "Theralink non è un servizio di emergenza e non è monitorato in ogni momento."
 }
