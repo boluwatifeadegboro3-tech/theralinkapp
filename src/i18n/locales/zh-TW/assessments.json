@@ -25,7 +25,6 @@
     "nearlyEveryDay": "幾乎每天"
   },
   "results": {
-    "title": "您的結果",
     "score": "分數",
     "severity": "嚴重程度",
     "minimal": "輕微",
@@ -39,20 +38,13 @@
     "improvement": "改善",
     "decline": "惡化",
     "noChange": "無變化",
-    "yourScore": "你的得分",
     "zoneHealthy": "健康",
-    "trendImproving": "正在改善",
-    "trendNeedsAttention": "需要關注",
-    "trendStable": "穩定",
-    "subscaleScores": "子量表得分",
     "dass21Norm": "分數已翻倍以匹配DASS-42常模（應用×2倍數）",
     "subscaleDepression": "抑鬱",
     "subscaleAnxiety": "焦慮",
     "subscaleStress": "壓力",
     "yourResponses": "你的回答",
     "notAvailable": "無資料",
-    "disclaimerLabel": "免責宣告：",
-    "disclaimerText": "此篩查工具不是診斷工具。應與合格的醫療專業人員討論結果，以進行適當的評估和獲取治療建議。",
     "selfHarmTitle": "你告訴我們你曾有傷害自己的念頭",
     "selfHarmBody": "謝謝你的誠實。不論分數如何，你都值得在這件事上得到支持。請今天就找人談談。如果你可能把這些念頭付諸行動，請立即撥打緊急服務電話。",
     "selfHarmPlan": "開啟危機協助和我的安全計畫"
@@ -69,10 +61,6 @@
     "text": "這些評估僅用於篩查目的，不構成醫學診斷。請諮詢醫療保健專業人員以獲得正確評估。"
   },
   "history": {
-    "cardTitle": "評估歷史",
-    "countLabel": "{{count}} 次{{name}}評估",
-    "noneYet": "還沒有{{name}}評估記錄",
-    "takeFirst": "進行您的第一次評估",
     "scoreLabel": "得分：{{score}}/{{max}}"
   },
   "questionnaire": {

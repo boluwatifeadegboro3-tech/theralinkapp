@@ -1,9 +1,6 @@
 export { SessionNotesEditor } from './SessionNotesEditor';
 export { SessionNotesHistory } from './SessionNotesHistory';
-export { ClientEngagementScore } from './ClientEngagementScore';
 
-export { FeelingTagCloud } from './FeelingTagCloud';
-export { ClientTimeline } from './ClientTimeline';
 export { TherapistSubscriptionCard } from './TherapistSubscriptionCard';
 export { TherapistUpgradeModal } from './TherapistUpgradeModal';
 export { ModerationTab } from './ModerationTab';
@@ -18,7 +15,6 @@ export { AddClientDialog } from './AddClientDialog';
 export { CreateAssignmentDialog } from './CreateAssignmentDialog';
 export { SuggestResourceDialog } from './SuggestResourceDialog';
 export { ClientCard } from './ClientCard';
-export { RiskFlagClientCard } from './RiskFlagClientCard';
 export { PendingClientCard } from './PendingClientCard';
 export { ClientsTab } from './ClientsTab';
 export { SessionPrepTab } from './SessionPrepTab';

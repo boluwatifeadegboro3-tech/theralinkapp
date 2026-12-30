@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Hampir setiap hari"
   },
   "results": {
-    "title": "Keputusan Anda",
     "score": "Skor",
     "severity": "Tahap Keterukan",
     "minimal": "Minimum",
@@ -39,20 +38,13 @@
     "improvement": "Peningkatan",
     "decline": "Kemerosotan",
     "noChange": "Tiada Perubahan",
-    "yourScore": "Skor Anda",
     "zoneHealthy": "Sihat",
-    "trendImproving": "Bertambah baik",
-    "trendNeedsAttention": "Perlu perhatian",
-    "trendStable": "Stabil",
-    "subscaleScores": "Skor Subskala",
     "dass21Norm": "Skor digandakan untuk sepadan dengan norma DASS-42 (pendarab ×2 digunakan)",
     "subscaleDepression": "Kemurungan",
     "subscaleAnxiety": "Kebimbangan",
     "subscaleStress": "Tekanan",
     "yourResponses": "Jawapan Anda",
     "notAvailable": "T/B",
-    "disclaimerLabel": "Penafian:",
-    "disclaimerText": "Alat saringan ini bukan instrumen diagnostik. Keputusan hendaklah dibincangkan dengan penyedia penjagaan kesihatan yang bertauliah untuk penilaian dan cadangan rawatan yang sewajarnya.",
     "selfHarmTitle": "Anda memberitahu kami bahawa anda pernah terfikir untuk mencederakan diri",
     "selfHarmBody": "Terima kasih kerana berterus terang. Anda berhak mendapat sokongan untuk perkara ini, walau apa pun skor anda. Sila bercakap dengan seseorang hari ini. Jika anda mungkin bertindak mengikut fikiran ini, hubungi perkhidmatan kecemasan sekarang.",
     "selfHarmPlan": "Buka bantuan krisis dan pelan mengatasi krisis saya"
@@ -69,10 +61,6 @@
     "text": "Penilaian ini adalah untuk tujuan saringan sahaja dan bukan merupakan diagnosis perubatan. Sila rujuk profesional penjagaan kesihatan untuk penilaian yang sewajarnya."
   },
   "history": {
-    "cardTitle": "Sejarah Penilaian",
-    "countLabel": "{{count}} penilaian {{name}}",
-    "noneYet": "Belum ada penilaian {{name}}",
-    "takeFirst": "Ambil Penilaian Pertama Anda",
     "scoreLabel": "Skor: {{score}}/{{max}}"
   },
   "questionnaire": {

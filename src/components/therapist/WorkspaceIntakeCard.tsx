@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { ChevronDown } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 
 interface IntakeForm {
   presenting_concerns: string | null;
@@ -22,11 +24,12 @@ export function WorkspaceIntakeCard({ clientUserId, clientName }: { clientUserId
   const { t } = useTranslation('therapist');
   const [intake, setIntake] = useState<IntakeForm | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const { failed, setFailed, attempt, retry } = useLoadAttempt();
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const { data } = await (supabase as any)
+      const { data, error } = await (supabase as any)
         .from('client_intake_forms')
         .select('presenting_concerns, relevant_history, current_medications, safety_considerations, goals_for_therapy, submitted_at, client_age')
         .eq('client_user_id', clientUserId)
@@ -34,13 +37,16 @@ export function WorkspaceIntakeCard({ clientUserId, clientName }: { clientUserId
         .limit(1)
         .maybeSingle();
       if (cancelled) return;
+      setFailed(!!error);
       setIntake((data as IntakeForm | null) ?? null);
       setLoaded(true);
     })();
     return () => { cancelled = true; };
-  }, [clientUserId]);
+  }, [clientUserId, attempt, setFailed]);
 
   if (!loaded) return null;
+  // A failed read must not say they never filled it in.
+  if (failed) return <LoadFailed onRetry={retry} />;
   const fields: { label: string; value: string | null | undefined }[] = intake ? [
     { label: t('clientDetail.intakeForm.age', 'Age'), value: intake.client_age != null ? String(intake.client_age) : null },
     { label: t('clientDetail.intakeForm.fields.presentingConcerns'), value: intake.presenting_concerns },

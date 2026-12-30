@@ -6264,5 +6264,21 @@
   "Change photo": "படத்தை மாற்று",
   "Something else": "வேறு ஏதாவது",
   "Add your pronouns": "உங்கள் பிரதிப்பெயர்களைச் சேர்க்கவும்",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "ஒப்புதல் கிடைத்ததும், உங்கள் சுயவிவரத்திலிருந்து வீடியோ, இணைப்புகள் மற்றும் உங்கள் பயிற்சி பற்றிய கூடுதல் விவரங்களைச் சேர்க்கலாம்."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "ஒப்புதல் கிடைத்ததும், உங்கள் சுயவிவரத்திலிருந்து வீடியோ, இணைப்புகள் மற்றும் உங்கள் பயிற்சி பற்றிய கூடுதல் விவரங்களைச் சேர்க்கலாம்.",
+  "Check-up results": "பரிசோதனை முடிவுகள்",
+  "None shared yet": "இன்னும் எதுவும் பகிரப்படவில்லை",
+  "{{score}} of {{max}}": "{{max}}-இல் {{score}}",
+  "Reported thoughts of death or of hurting themselves": "மரணம் அல்லது தன்னைக் காயப்படுத்துவது பற்றிய எண்ணங்களைத் தெரிவித்துள்ளார்",
+  "What they want help with": "அவர்கள் உதவி விரும்பும் விஷயங்கள்",
+  "Steps they finished": "அவர்கள் முடித்த படிகள்",
+  "Practices you sent": "நீங்கள் அனுப்பிய பயிற்சிகள்",
+  "Write something down while you talk": "பேசும்போது ஏதாவது எழுதுங்கள்",
+  "Open the full page for {{name}}": "{{name}}-இன் முழுப் பக்கத்தைத் திற",
+  "You're approved, <name>{{name}}</name>.": "நீங்கள் அங்கீகரிக்கப்பட்டுள்ளீர்கள், <name>{{name}}</name>.",
+  "You're approved.": "நீங்கள் அங்கீகரிக்கப்பட்டுள்ளீர்கள்.",
+  "Clients can find you now. Start by setting the hours you work.": "வாடிக்கையாளர்கள் இப்போது உங்களைக் கண்டறியலாம். உங்கள் வேலை நேரத்தை அமைத்துத் தொடங்குங்கள்.",
+  "Set my hours": "என் நேரத்தை அமை",
+  "You're not connected to this person": "நீங்கள் இந்த நபருடன் இணைக்கப்படவில்லை",
+  "Only people you are connected to now have a page here.": "இப்போது உங்களுடன் இணைந்திருப்பவர்களுக்கு மட்டுமே இங்கே பக்கம் உள்ளது.",
+  "See your clients": "உங்கள் வாடிக்கையாளர்களைப் பாருங்கள்"
 }

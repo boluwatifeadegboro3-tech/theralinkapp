@@ -100,100 +100,12 @@
     "filterQuiet": "Тихие"
   },
   "clientDetail": {
-    "openWorkspace": "Рабочее пространство",
-    "loadingCommunication": "Загрузка переписки...",
-    "chatWith": "Чат с {{name}}",
-    "videoSessions": "Видеосессии",
-    "scheduleSession": "Запланировать сессию",
-    "loadingSessions": "Загрузка сессий...",
-    "noUpcomingSessions": "Нет предстоящих сессий",
-    "scheduleFirstSession": "Запланировать первую сессию",
-    "noAssessmentsYet": "Пока нет клинических оценок",
-    "noAssessmentsBody": "Этот клиент ещё не проходил оценки PHQ-9 или GAD-7.",
-    "phq9": "PHQ-9 (депрессия)",
-    "gad7": "GAD-7 (тревожность)",
-    "trend": {
-      "improving": "↓ Улучшается",
-      "worsening": "↑ Ухудшается",
-      "stable": "→ Стабильно"
-    },
-    "accessDeniedTitle": "Доступ запрещён",
-    "accessDeniedDesc": "У вас нет доступа к данным этого клиента.",
-    "insightFallback": "Инсайт",
-    "sessionPrepUnavailableTitle": "Подготовка ИИ недоступна",
-    "sessionPrepUnavailableDesc": "Этот клиент отключил передачу данных ИИ своему терапевту.",
     "errorTitle": "Ошибка",
-    "sessionPrepErrorDesc": "Не удалось сгенерировать подготовку к сессии. Пожалуйста, попробуйте снова.",
-    "cantLoadClient": "Сейчас мы не можем загрузить данные этого клиента",
-    "cantLoadClientFallback": "Возможно, у вас нет доступа к этому клиенту или ссылка устарела.",
-    "backToConsole": "Назад в мою консоль",
-    "tryAgain": "Попробовать снова",
-    "back": "Назад",
     "clientFallback": "Клиент",
-    "external": "Внешний",
-    "generating": "Генерация...",
-    "sessionPrep": "Подготовка к сессии",
-    "activeRiskFlag": "Активная отметка риска",
-    "activeRiskFlagBody": "Этот клиент был отмечен как потенциально находящийся в группе риска. Внимательно просмотрите его недавнюю активность.",
-    "stats": {
-      "latestMood": "Последнее настроение",
-      "checkInsLabel": "Отметок (30 дн.)",
-      "modulesDone": "Модулей завершено",
-      "pendingTasks": "Ожидающих заданий"
-    },
-    "externalBanner": "Это внешний клиент, не зарегистрированный в Theralink. Заметки о сессиях, задания и расписание доступны полностью. Для данных отметок, активности по благополучию и сообщений в приложении нужен аккаунт Theralink.",
-    "tabs": {
-      "overview": "Обзор",
-      "assessments": "Оценки",
-      "chat": "Чат",
-      "checkins": "Отметки",
-      "assignments": "Задания",
-      "notes": "Заметки о сессии",
-      "progress": "Прогресс",
-      "beforeSession": "До следующей сессии"
-    },
-    "theraNoticed": "Thera заметила",
-    "theraNoticedDesc": "Недавние закономерности, выявленные из активности этого клиента.",
-    "thirtyDayTrend": "Динамика за 30 дней",
-    "mood": "Настроение",
-    "stress": "Стресс",
-    "focusAreas": "Области фокуса",
-    "focusAreasDesc": "Что ваш клиент сейчас отметил как свой фокус",
-    "focusAreasUpdated": " — обновлено {{date}}",
-    "clientGoals": "Цели клиента",
-    "clientGoalsDesc": "Заданы один раз при регистрации — могут не отражать текущий фокус.",
-    "recentActions": "Недавние действия",
-    "recentActionsDesc": "Что клиент делал между сессиями и помогло ли это.",
     "helped": "Помогло",
     "didntHelp": "Не помогло",
-    "recentActivity": "Недавняя активность",
-    "moduleFallback": "Модуль",
-    "completedOn": "Завершено {{date}}",
-    "noRecentModuleCompletions": "Нет недавно завершённых модулей",
-    "noCheckInsYet": "Пока нет отметок",
-    "noCheckInsBody": "Этот клиент не отправлял отметок за последние 30 дней.",
-    "noAssignments": "Нет заданий",
-    "noAssignmentsBody": "Вы ещё не создали заданий для этого клиента.",
-    "createAssignment": "Создать задание",
-    "createdLabel": "Создано: {{date}}",
-    "dueLabel": "Срок: {{date}}",
-    "completedLabel": "Завершено: {{date}}",
-    "clientNotesLabel": "Заметки клиента:",
-    "trackProgress": "Прогресс по треку",
-    "noTrackProgress": "Пока нет прогресса по трекам",
-    "trackFallback": "Трек",
-    "active": "Активен",
-    "paused": "Приостановлен",
-    "moduleCompletions": "Завершённые модули",
-    "noModulesCompleted": "Пока нет завершённых модулей",
-    "completedColonModule": "Завершено: {{title}}",
-    "startedColonTrack": "Начато: {{name}}",
-    "loadFailedFallback": "Что-то пошло не так при загрузке этого клиента.",
-    "missingIdError": "В этой ссылке на клиента отсутствует ID.",
     "loadAllFailedDesc": "Что-то пошло не так при загрузке данных этого клиента. Попробуйте снова.",
-    "assessmentHistory": "История оценок",
     "intakeForm": {
-      "heading": "Анкета первичного приёма",
       "notSubmitted": "Этот клиент ещё не отправил анкету.",
       "submittedOn": "Отправлено {{date}}",
       "fields": {
@@ -207,7 +119,6 @@
       "notAnswered": "Нет ответа"
     },
     "flagConcern": "Отметить опасение",
-    "notesAndPlan": "Рабочее пространство",
     "panel": {
       "assignExercise": "Назначить упражнение",
       "more": "Ещё",
@@ -224,8 +135,7 @@
       "openWorkspace": "Открыть всё рабочее пространство",
       "workspaceHint": "Анкета, заметки, отметки и платежи находятся в рабочем пространстве."
     },
-    "flagsMissing": "Не удалось загрузить сигналы о безопасности. Не считайте, что всё в порядке.",
-    "detailsMissing": "Часть данных этого клиента не загрузилась, среди них могут быть сигналы о безопасности. Не считайте, что на этой странице всё в порядке."
+    "flagsMissing": "Не удалось загрузить сигналы о безопасности. Не считайте, что всё в порядке."
   },
   "invite": {
     "title": "Пригласить клиента",
@@ -1221,10 +1131,6 @@
     "nameLabel": "Название",
     "countryLabel": "Страна"
   },
-  "clientTimeline": {
-    "title": "Лента клиента",
-    "noActivity": "Пока нет активности"
-  },
   "clientTriageList": {
     "heading": "Требуют внимания",
     "moreCount": "+ещё {{count}}",
@@ -1254,10 +1160,6 @@
     "title": "Документы на повторной проверке",
     "body": "Вы обновили проверенные данные{{dateSuffix}}. Ваш профиль остаётся активным, пока наша клиническая команда рассматривает изменение — обычно в течение нескольких минут, максимум 24 часа.",
     "onDate": " до {{date}}"
-  },
-  "feelingTagCloud": {
-    "title": "Закономерности чувств",
-    "noData": "Пока нет данных о чувствах"
   },
   "firstClientGuide": {
     "eyebrow": "Один шаг, чтобы начать",
@@ -1363,11 +1265,6 @@
     "safetyDescShort": "Рекомендуется.",
     "addWindow": "Добавить окно доступности",
     "savesInstantly": "Эти настройки сохраняются сразу."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Клиент",
-    "activeRiskFlag": "Активная отметка риска",
-    "viewDetails": "Смотреть подробности"
   },
   "sessionRequestsCard": {
     "filterAll": "Все",
@@ -2421,11 +2318,7 @@
     "meta": {
       "title": "Добро пожаловать в Theralink. Терапевт",
       "description": "Посмотрите, чем Theralink может вам помочь."
-    },
-    "eyebrow": "Добро пожаловать в Theralink",
-    "heading": "Ваша консоль готова.",
-    "body": "Уделите этому момент, когда будете готовы. Всё уже настроено для вас.",
-    "openConsole": "Открыть мою консоль"
+    }
   },
   "marketplace": {
     "therapistFallback": "Терапевт",

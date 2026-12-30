@@ -229,101 +229,13 @@
     "filterQuiet": "Kimya"
   },
   "clientDetail": {
-    "openWorkspace": "Nafasi ya Kazi",
     "flagConcern": "Weka alama wasiwasi",
-    "loadingCommunication": "Inapakia mawasiliano...",
-    "chatWith": "Ongea na {{name}}",
-    "videoSessions": "Vipindi vya Video",
-    "scheduleSession": "Panga Kipindi",
-    "loadingSessions": "Inapakia vipindi...",
-    "noUpcomingSessions": "Hakuna vipindi vijavyo",
-    "scheduleFirstSession": "Panga kipindi chako cha kwanza",
-    "noAssessmentsYet": "Hakuna tathmini za kliniki bado",
-    "noAssessmentsBody": "Mteja huyu hajakamilisha tathmini yoyote ya PHQ-9 au GAD-7.",
-    "phq9": "PHQ-9 (Msongo wa Mawazo)",
-    "gad7": "GAD-7 (Wasiwasi)",
-    "trend": {
-      "improving": "↓ Inaboreka",
-      "worsening": "↑ Inazidi kuwa Mbaya",
-      "stable": "→ Thabiti"
-    },
-    "accessDeniedTitle": "Ufikiaji umekataliwa",
-    "accessDeniedDesc": "Hauna ufikiaji wa data ya mteja huyu.",
-    "insightFallback": "Ufahamu",
-    "sessionPrepUnavailableTitle": "Maandalizi ya AI hayapatikani",
-    "sessionPrepUnavailableDesc": "Mteja huyu amezima ushirikiano wa AI na mtaalamu wake.",
     "errorTitle": "Hitilafu",
-    "sessionPrepErrorDesc": "Imeshindwa kutengeneza maandalizi ya kipindi. Tafadhali jaribu tena.",
-    "cantLoadClient": "Hatuwezi kupakia mteja huyu sasa hivi",
-    "cantLoadClientFallback": "Huenda hauna ufikiaji wa mteja huyu, au kiungo kimepitwa na wakati.",
-    "backToConsole": "Rudi kwa dashibodi yangu",
-    "tryAgain": "Jaribu tena",
-    "back": "Rudi",
     "clientFallback": "Mteja",
-    "external": "Wa Nje",
-    "generating": "Inatengeneza...",
-    "sessionPrep": "Maandalizi ya Kipindi",
-    "activeRiskFlag": "Alama ya Hatari Hai",
-    "activeRiskFlagBody": "Mteja huyu amewekwa alama kwa hatari inayowezekana. Kagua shughuli yao ya hivi karibuni kwa umakini.",
-    "stats": {
-      "latestMood": "Hisia ya Hivi Karibuni",
-      "checkInsLabel": "Kujisajili (siku 30)",
-      "modulesDone": "Moduli Zilizokamilika",
-      "pendingTasks": "Kazi Zinazosubiri"
-    },
-    "externalBanner": "Huyu ni mteja wa nje ambaye hajasajiliwa kwenye Theralink. Maelezo ya vipindi, kazi na upangaji wa ratiba vinapatikana kikamilifu. Data ya kujisajili, shughuli za ustawi na ujumbe ndani ya programu vinahitaji akaunti ya Theralink.",
-    "tabs": {
-      "overview": "Muhtasari",
-      "assessments": "Tathmini",
-      "chat": "Mazungumzo",
-      "checkins": "Kujisajili",
-      "assignments": "Kazi",
-      "notes": "Maelezo ya Kipindi",
-      "progress": "Maendeleo",
-      "beforeSession": "Kabla ya kipindi kijacho"
-    },
-    "theraNoticed": "Thera alitambua",
-    "theraNoticedDesc": "Mielekeo ya hivi karibuni iliyogunduliwa kutoka shughuli ya mteja huyu.",
-    "thirtyDayTrend": "Mwelekeo wa Siku 30",
-    "mood": "Hisia",
-    "stress": "Msongo",
-    "focusAreas": "Maeneo ya Lengo",
-    "focusAreasDesc": "Mteja wako ameweka alama gani kwa sasa kama lengo lao",
-    "focusAreasUpdated": " · imesasishwa {{date}}",
-    "clientGoals": "Malengo ya Mteja",
-    "clientGoalsDesc": "Yaliwekwa mara moja wakati wa kujisajili. Huenda hayaonyeshi lengo lao la sasa.",
-    "recentActions": "Vitendo vya hivi karibuni",
-    "recentActionsDesc": "Walichofanya kati ya vipindi, na ikiwa kilisaidia.",
     "helped": "Kilisaidia",
     "didntHelp": "Hakikusaidia",
-    "recentActivity": "Shughuli za Hivi Karibuni",
-    "moduleFallback": "Moduli",
-    "completedOn": "Imekamilika {{date}}",
-    "noRecentModuleCompletions": "Hakuna ukamilishaji wa moduli wa hivi karibuni",
-    "noCheckInsYet": "Hakuna kujisajili bado",
-    "noCheckInsBody": "Mteja huyu hajawasilisha kujisajili kwowote katika siku 30 zilizopita.",
-    "noAssignments": "Hakuna kazi",
-    "noAssignmentsBody": "Hujatengeneza kazi yoyote kwa mteja huyu bado.",
-    "createAssignment": "Tengeneza Kazi",
-    "createdLabel": "Iliundwa: {{date}}",
-    "dueLabel": "Inatakiwa: {{date}}",
-    "completedLabel": "Imekamilika: {{date}}",
-    "clientNotesLabel": "Maelezo ya mteja:",
-    "trackProgress": "Maendeleo ya Njia",
-    "noTrackProgress": "Hakuna maendeleo ya njia bado",
-    "trackFallback": "Njia",
-    "active": "Hai",
-    "paused": "Imesimamishwa",
-    "moduleCompletions": "Ukamilishaji wa Moduli",
-    "noModulesCompleted": "Hakuna moduli zilizokamilika bado",
-    "completedColonModule": "Imekamilika: {{title}}",
-    "startedColonTrack": "Ilianza: {{name}}",
-    "loadFailedFallback": "Kuna hitilafu imetokea kupakia mteja huyu.",
-    "missingIdError": "Kiungo hiki cha mteja kinakosa ID.",
     "loadAllFailedDesc": "Kuna hitilafu imetokea kupakia maelezo ya mteja huyu. Tafadhali jaribu tena.",
-    "assessmentHistory": "Historia ya Tathmini",
     "intakeForm": {
-      "heading": "Fomu ya uandikishaji",
       "notSubmitted": "Mteja huyu hajawasilisha fomu yake ya uandikishaji bado.",
       "submittedOn": "Iliwasilishwa {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "Umri",
       "notAnswered": "Haijajibiwa"
     },
-    "notesAndPlan": "Nafasi ya kazi",
     "panel": {
       "assignExercise": "Pangia zoezi",
       "more": "Zaidi",
@@ -353,8 +264,7 @@
       "openWorkspace": "Fungua nafasi kamili ya kazi",
       "workspaceHint": "Fomu ya ujio, maelezo, kujisajili na malipo viko kwenye nafasi ya kazi."
     },
-    "flagsMissing": "Alama za usalama hazikuweza kupakiwa. Usichukulie kwamba kila kitu kiko salama.",
-    "detailsMissing": "Baadhi ya taarifa za mteja huyu hazikuweza kupakiwa, na huenda zikajumuisha alama za usalama. Usichukulie ukurasa huu kuwa kila kitu kiko salama."
+    "flagsMissing": "Alama za usalama hazikuweza kupakiwa. Usichukulie kwamba kila kitu kiko salama."
   },
   "invitationsPage": {
     "pageTitle": "Miito yangu · Theralink",
@@ -1205,10 +1115,6 @@
     "nameLabel": "Jina",
     "countryLabel": "Nchi"
   },
-  "clientTimeline": {
-    "title": "Ratiba ya Muda ya Mteja",
-    "noActivity": "Hakuna shughuli bado"
-  },
   "clientTriageList": {
     "heading": "Inahitaji Umakini",
     "moreCount": "+{{count}} zaidi",
@@ -1238,10 +1144,6 @@
     "title": "Sifa zinathibitishwa upya",
     "onDate": " tarehe {{date}}",
     "body": "Umesasisha maelezo yaliyothibitishwa{{dateSuffix}}. Wasifu wako unabaki hai wakati timu yetu ya kliniki inakagua mabadiliko. Kwa kawaida ndani ya dakika, hadi masaa 24."
-  },
-  "feelingTagCloud": {
-    "title": "Mielekeo ya Hisia",
-    "noData": "Hakuna data ya hisia bado"
   },
   "firstClientGuide": {
     "eyebrow": "Hatua moja kuanza",
@@ -1347,11 +1249,6 @@
     "safetyDescShort": "Inapendekezwa.",
     "addWindow": "Ongeza kipindi cha upatikanaji",
     "savesInstantly": "Hizi huhifadhiwa mara moja."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Mteja",
-    "activeRiskFlag": "Alama ya hatari hai",
-    "viewDetails": "Tazama Maelezo"
   },
   "sessionRequestsCard": {
     "filterAll": "Vyote",
@@ -2387,11 +2284,7 @@
     "meta": {
       "title": "Karibu Theralink. Mtaalamu",
       "description": "Tazama Theralink inayokusaidia kufanya nini."
-    },
-    "eyebrow": "Karibu Theralink",
-    "heading": "Dashibodi yako iko tayari.",
-    "body": "Chukua dakika ukiwa tayari. Kila kitu kimewekwa tayari kwako.",
-    "openConsole": "Fungua dashibodi yangu"
+    }
   },
   "marketplace": {
     "therapistFallback": "Mtaalamu",

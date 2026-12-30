@@ -6264,5 +6264,21 @@
   "Change photo": "사진 변경",
   "Something else": "다른 것",
   "Add your pronouns": "대명사 추가",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "승인되면 프로필에서 동영상, 링크와 상담에 대한 추가 정보를 넣을 수 있습니다."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "승인되면 프로필에서 동영상, 링크와 상담에 대한 추가 정보를 넣을 수 있습니다.",
+  "Check-up results": "검사 결과",
+  "None shared yet": "아직 공유된 내용이 없습니다",
+  "{{score}} of {{max}}": "{{max}}점 중 {{score}}점",
+  "Reported thoughts of death or of hurting themselves": "죽음이나 자해에 대한 생각이 있다고 답했습니다",
+  "What they want help with": "도움받고 싶은 것",
+  "Steps they finished": "마친 단계",
+  "Practices you sent": "보낸 연습",
+  "Write something down while you talk": "대화하면서 메모해 보세요",
+  "Open the full page for {{name}}": "{{name}} 님의 전체 페이지 열기",
+  "You're approved, <name>{{name}}</name>.": "승인되었습니다, <name>{{name}}</name> 님.",
+  "You're approved.": "승인되었습니다.",
+  "Clients can find you now. Start by setting the hours you work.": "이제 내담자가 선생님을 찾을 수 있습니다. 먼저 근무 시간을 설정하세요.",
+  "Set my hours": "내 시간 설정",
+  "You're not connected to this person": "이 분과 연결되어 있지 않습니다",
+  "Only people you are connected to now have a page here.": "현재 연결된 분들만 여기에 페이지가 있습니다.",
+  "See your clients": "내담자 보기"
 }

@@ -1,3 +1,4 @@
+import { clientPagePath } from '@/lib/clientPagePath';
 import { WaitingRequestsNudge } from '../WaitingRequestsNudge';
 import { useBookSession } from '../useBookSession';
 import { useEffect, useMemo, useState } from 'react';
@@ -232,7 +233,7 @@ export function HomeView({
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     <button
                       type="button"
-                      onClick={() => c && navigate(`/therapist/client/${encodeURIComponent(c.client_user_id)}?tab=before-session`)}
+                      onClick={() => c && navigate(clientPagePath(c.client_user_id, 'brief'))}
                       disabled={!c}
                       className="flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-forest text-[14px] font-semibold text-forest-foreground hover:bg-forest/90 disabled:opacity-50"
                     >

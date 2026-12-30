@@ -131,100 +131,12 @@
     "filterQuiet": "Тиша"
   },
   "clientDetail": {
-    "openWorkspace": "Робочий простір",
-    "loadingCommunication": "Завантаження спілкування...",
-    "chatWith": "Чат з {{name}}",
-    "videoSessions": "Відеосесії",
-    "scheduleSession": "Запланувати сесію",
-    "loadingSessions": "Завантаження сесій...",
-    "noUpcomingSessions": "Немає майбутніх сесій",
-    "scheduleFirstSession": "Заплануйте першу сесію",
-    "noAssessmentsYet": "Клінічних опитувань ще немає",
-    "noAssessmentsBody": "Цей клієнт не завершив жодного опитування PHQ-9 чи GAD-7.",
-    "phq9": "PHQ-9 (депресія)",
-    "gad7": "GAD-7 (тривожність)",
-    "trend": {
-      "improving": "↓ Покращується",
-      "worsening": "↑ Погіршується",
-      "stable": "→ Стабільно"
-    },
-    "accessDeniedTitle": "Доступ заборонено",
-    "accessDeniedDesc": "У вас немає доступу до даних цього клієнта.",
-    "insightFallback": "Інсайт",
-    "sessionPrepUnavailableTitle": "Підготовка AI недоступна",
-    "sessionPrepUnavailableDesc": "Цей клієнт вимкнув обмін даними AI зі своїм терапевтом.",
     "errorTitle": "Помилка",
-    "sessionPrepErrorDesc": "Не вдалося згенерувати підготовку до сесії. Будь ласка, спробуйте ще раз.",
-    "cantLoadClient": "Наразі ми не можемо завантажити дані цього клієнта",
-    "cantLoadClientFallback": "Можливо, у вас немає доступу до цього клієнта, або посилання застаріло.",
-    "backToConsole": "Назад до моєї консолі",
-    "tryAgain": "Спробувати ще раз",
-    "back": "Назад",
     "clientFallback": "Клієнт",
-    "external": "Зовнішній",
-    "generating": "Генеруємо...",
-    "sessionPrep": "Підготовка до сесії",
-    "activeRiskFlag": "Активна позначка ризику",
-    "activeRiskFlagBody": "Цього клієнта позначено як потенційний ризик. Уважно перегляньте їхню останню активність.",
-    "stats": {
-      "latestMood": "Останній настрій",
-      "checkInsLabel": "Чек-іни (30д)",
-      "modulesDone": "Завершено модулів",
-      "pendingTasks": "Завдання в очікуванні"
-    },
-    "externalBanner": "Це зовнішній клієнт, не зареєстрований у Theralink. Нотатки сесій, завдання та планування доступні повністю. Для даних чек-інів, активності щодо благополуччя та повідомлень у застосунку потрібен обліковий запис Theralink.",
-    "tabs": {
-      "overview": "Огляд",
-      "assessments": "Опитування",
-      "chat": "Чат",
-      "checkins": "Чек-іни",
-      "assignments": "Завдання",
-      "notes": "Нотатки сесії",
-      "progress": "Прогрес",
-      "beforeSession": "Перед наступною сесією"
-    },
-    "theraNoticed": "Thera помітила",
-    "theraNoticedDesc": "Останні патерни, виявлені з активності цього клієнта.",
-    "thirtyDayTrend": "Динаміка за 30 днів",
-    "mood": "Настрій",
-    "stress": "Стрес",
-    "focusAreas": "Сфери фокусу",
-    "focusAreasDesc": "Те, що ваш клієнт наразі позначив як свій фокус",
-    "focusAreasUpdated": " — оновлено {{date}}",
-    "clientGoals": "Цілі клієнта",
-    "clientGoalsDesc": "Встановлено одноразово під час реєстрації — може не відображати поточний фокус.",
-    "recentActions": "Останні дії",
-    "recentActionsDesc": "Що вони робили між сесіями, і чи допомогло це.",
     "helped": "Допомогло",
     "didntHelp": "Не допомогло",
-    "recentActivity": "Остання активність",
-    "moduleFallback": "Модуль",
-    "completedOn": "Завершено {{date}}",
-    "noRecentModuleCompletions": "Немає нещодавно завершених модулів",
-    "noCheckInsYet": "Чек-інів ще немає",
-    "noCheckInsBody": "Цей клієнт не подав жодного чек-іну за останні 30 днів.",
-    "noAssignments": "Немає завдань",
-    "noAssignmentsBody": "Ви ще не створили жодного завдання для цього клієнта.",
-    "createAssignment": "Створити завдання",
-    "createdLabel": "Створено: {{date}}",
-    "dueLabel": "Термін: {{date}}",
-    "completedLabel": "Завершено: {{date}}",
-    "clientNotesLabel": "Нотатки клієнта:",
-    "trackProgress": "Прогрес маршруту",
-    "noTrackProgress": "Прогресу маршруту ще немає",
-    "trackFallback": "Маршрут",
-    "active": "Активний",
-    "paused": "Призупинено",
-    "moduleCompletions": "Завершені модулі",
-    "noModulesCompleted": "Модулів ще не завершено",
-    "completedColonModule": "Завершено: {{title}}",
-    "startedColonTrack": "Розпочато: {{name}}",
-    "loadFailedFallback": "Щось пішло не так під час завантаження цього клієнта.",
-    "missingIdError": "У цьому посиланні клієнта відсутній ID.",
     "loadAllFailedDesc": "Під час завантаження даних цього клієнта сталася помилка. Спробуйте ще раз.",
-    "assessmentHistory": "Історія оцінок",
     "intakeForm": {
-      "heading": "Анкета первинного прийому",
       "notSubmitted": "Цей клієнт ще не надіслав анкету.",
       "submittedOn": "Надіслано {{date}}",
       "fields": {
@@ -238,7 +150,6 @@
       "notAnswered": "Без відповіді"
     },
     "flagConcern": "Позначити занепокоєння",
-    "notesAndPlan": "Робочий простір",
     "panel": {
       "assignExercise": "Призначити вправу",
       "more": "Більше",
@@ -255,8 +166,7 @@
       "openWorkspace": "Відкрити повний робочий простір",
       "workspaceHint": "Анкета, нотатки, чек-іни та платежі в робочому просторі."
     },
-    "flagsMissing": "Не вдалося завантажити позначки безпеки. Не вважайте, що все гаразд.",
-    "detailsMissing": "Частина інформації про цього клієнта не завантажилася, можливо, і позначки безпеки. Не вважайте, що на цій сторінці все гаразд."
+    "flagsMissing": "Не вдалося завантажити позначки безпеки. Не вважайте, що все гаразд."
   },
   "invite": {
     "title": "Запросити клієнта",
@@ -1202,10 +1112,6 @@
     "nameLabel": "Назва",
     "countryLabel": "Країна"
   },
-  "clientTimeline": {
-    "title": "Хронологія клієнта",
-    "noActivity": "Активності ще немає"
-  },
   "clientTriageList": {
     "heading": "Потребує уваги",
     "moreCount": "+{{count}} ще",
@@ -1235,10 +1141,6 @@
     "title": "Кваліфікація на повторній перевірці",
     "body": "Ви оновили підтверджену деталь{{dateSuffix}}. Ваш профіль залишається активним, поки наша клінічна команда перевіряє зміну — зазвичай протягом кількох хвилин, максимум до 24 годин.",
     "onDate": " {{date}}"
-  },
-  "feelingTagCloud": {
-    "title": "Патерни почуттів",
-    "noData": "Даних про почуття ще немає"
   },
   "firstClientGuide": {
     "eyebrow": "Один крок, щоб почати",
@@ -1529,11 +1431,6 @@
     "safetyDescShort": "Рекомендовано.",
     "addWindow": "Додати вікно доступності",
     "savesInstantly": "Це зберігається одразу."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Клієнт",
-    "activeRiskFlag": "Активна позначка ризику",
-    "viewDetails": "Переглянути деталі"
   },
   "sessionRequestsCard": {
     "filterAll": "Усі",
@@ -2421,11 +2318,7 @@
     "meta": {
       "title": "Ласкаво просимо до Theralink. Терапевт",
       "description": "Дізнайтеся, у чому Theralink може вам допомогти."
-    },
-    "eyebrow": "Ласкаво просимо до Theralink",
-    "heading": "Ваша консоль готова.",
-    "body": "Знайдіть момент, коли будете готові. Усе вже налаштовано для вас.",
-    "openConsole": "Відкрити мою консоль"
+    }
   },
   "marketplace": {
     "therapistFallback": "Терапевт",

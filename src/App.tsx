@@ -15,6 +15,7 @@ import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
 import { AppTour } from "@/components/onboarding/AppTour";
 import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
 import { RequireTherapist } from "@/components/auth/RequireTherapist";
+import { ClientPageRedirect } from '@/components/navigation/ClientPageRedirect';
 import { RequireOnboarding } from "@/components/auth/RequireOnboarding";
 import { RequireAuth } from "@/components/auth/RequireAuth";
 import { PausedGate } from "@/components/layout/PausedGate";
@@ -99,7 +100,6 @@ const TherapistWelcome = lazyWithRetry(() => import("./pages/TherapistWelcome"))
 const TherapistDemoClient = lazyWithRetry(() => import("./pages/TherapistDemoClient"));
 const TherapistDemoClientExperience = lazyWithRetry(() => import("./pages/TherapistDemoClientExperience"));
 const Assessment = lazyWithRetry(() => import("./pages/Assessment"));
-const TherapistClient = lazyWithRetry(() => import("./pages/TherapistClient"));
 const SessionRoom = lazyWithRetry(() => import("./pages/SessionRoom"));
 const Enterprise = lazyWithRetry(() => import("./pages/Enterprise"));
 const EnterpriseSetup = lazyWithRetry(() => import("./pages/EnterpriseSetup"));
@@ -432,7 +432,7 @@ const router = createBrowserRouter(
         { path: "/therapist/welcome", element: <RequireTherapist><TherapistWelcome /></RequireTherapist> },
         { path: "/therapist/demo-client", element: <RequireTherapist><TherapistDemoClient /></RequireTherapist> },
         { path: "/therapist/demo-client-experience", element: <RequireTherapist><TherapistDemoClientExperience /></RequireTherapist> },
-        { path: "/therapist/client/:clientId", element: <RequireTherapist><TherapistClient /></RequireTherapist> },
+        { path: "/therapist/client/:clientId", element: <RequireTherapist><ClientPageRedirect /></RequireTherapist> },
         { path: "/session/:sessionId", element: <RequireAuth><SessionRoom /></RequireAuth> },
         { path: "/therapists", element: <PausedGate area="find-therapist"><FindSupport /></PausedGate> },
         { path: "/therapists/:id", element: <TherapistProfilePage /> },

@@ -212,100 +212,13 @@
     "lastCheckInAgo": "Checked in {{time}}"
   },
   "clientDetail": {
-    "openWorkspace": "Workspace",
     "flagConcern": "Flag a concern",
-    "loadingCommunication": "Loading communication...",
-    "chatWith": "Chat with {{name}}",
-    "videoSessions": "Video Sessions",
-    "scheduleSession": "Schedule Session",
-    "loadingSessions": "Loading sessions...",
-    "noUpcomingSessions": "No upcoming sessions",
-    "scheduleFirstSession": "Schedule your first session",
-    "noAssessmentsYet": "No clinical assessments yet",
-    "noAssessmentsBody": "This client hasn't completed any PHQ-9 or GAD-7 assessments.",
-    "phq9": "PHQ-9 (Depression)",
-    "gad7": "GAD-7 (Anxiety)",
-    "trend": {
-      "improving": "↓ Improving",
-      "worsening": "↑ Worsening",
-      "stable": "→ Stable"
-    },
-    "accessDeniedTitle": "Access denied",
-    "accessDeniedDesc": "You don't have access to this client's data.",
-    "insightFallback": "Insight",
-    "sessionPrepUnavailableTitle": "AI prep unavailable",
-    "sessionPrepUnavailableDesc": "This client has turned off AI sharing with their therapist.",
     "errorTitle": "Error",
-    "sessionPrepErrorDesc": "Failed to generate session prep. Please try again.",
-    "cantLoadClient": "We can't load this client right now",
-    "cantLoadClientFallback": "You may not have access to this client, or the link is out of date.",
-    "backToConsole": "Back to my console",
-    "tryAgain": "Try again",
-    "back": "Back",
     "clientFallback": "Client",
-    "external": "External",
-    "generating": "Generating...",
-    "sessionPrep": "Session Prep",
-    "activeRiskFlag": "Active Risk Flag",
-    "activeRiskFlagBody": "This client has been flagged for potential risk. Review their recent activity carefully.",
-    "stats": {
-      "latestMood": "Latest Mood",
-      "checkInsLabel": "Check-ins (30d)",
-      "modulesDone": "Modules Done",
-      "pendingTasks": "Pending Tasks"
-    },
-    "externalBanner": "This is an external client not registered on Theralink. Session notes, assignments, and scheduling are fully available. Check-in data, wellbeing activity and in-app messaging require a Theralink account.",
-    "tabs": {
-      "overview": "Overview",
-      "assessments": "Assessments",
-      "chat": "Chat",
-      "checkins": "Check-ins",
-      "assignments": "Assignments",
-      "notes": "Session Notes",
-      "progress": "Progress"
-    },
-    "theraNoticed": "Thera noticed",
-    "theraNoticedDesc": "Recent patterns surfaced from this client's activity.",
-    "thirtyDayTrend": "30-Day Trend",
-    "mood": "Mood",
-    "stress": "Stress",
-    "focusAreas": "Focus Areas",
-    "focusAreasDesc": "What your client has currently marked as their focus",
-    "focusAreasUpdated": " · updated {{date}}",
-    "clientGoals": "Client Goals",
-    "clientGoalsDesc": "Set once at signup. May not reflect their current focus.",
-    "recentActions": "Recent actions",
-    "recentActionsDesc": "What they've done between sessions, and whether it helped.",
     "helped": "Helped",
     "didntHelp": "Didn't help",
-    "recentActivity": "Recent Activity",
-    "moduleFallback": "Module",
-    "completedOn": "Completed {{date}}",
-    "noRecentModuleCompletions": "No recent module completions",
-    "noCheckInsYet": "No check ins yet",
-    "noCheckInsBody": "This client hasn't submitted any check ins in the last 30 days.",
-    "noAssignments": "No assignments",
-    "noAssignmentsBody": "You haven't created any assignments for this client yet.",
-    "createAssignment": "Create Assignment",
-    "createdLabel": "Created: {{date}}",
-    "dueLabel": "Due: {{date}}",
-    "completedLabel": "Completed: {{date}}",
-    "clientNotesLabel": "Client notes:",
-    "trackProgress": "Track Progress",
-    "noTrackProgress": "No track progress yet",
-    "trackFallback": "Track",
-    "active": "Active",
-    "paused": "Paused",
-    "moduleCompletions": "Module Completions",
-    "noModulesCompleted": "No modules completed yet",
-    "completedColonModule": "Completed: {{title}}",
-    "startedColonTrack": "Started: {{name}}",
-    "loadFailedFallback": "Something went wrong loading this client.",
-    "missingIdError": "This client link is missing an ID.",
     "loadAllFailedDesc": "Something went wrong loading this client's details. Please try again.",
-    "assessmentHistory": "Assessment History",
     "intakeForm": {
-      "heading": "Intake form",
       "notSubmitted": "This client hasn't submitted their intake form yet.",
       "submittedOn": "Submitted {{date}}",
       "fields": {
@@ -1093,10 +1006,6 @@
     "accept": "Accept",
     "statusLabel": "Status: {{status}}"
   },
-  "clientTimeline": {
-    "title": "Client Timeline",
-    "noActivity": "No activity yet"
-  },
   "clientTriageList": {
     "heading": "Requiring Attention",
     "moreCount": "+{{count}} more",
@@ -1131,10 +1040,6 @@
     "title": "Credentials under re-verification",
     "onDate": " on {{date}}",
     "body": "You updated a verified detail{{dateSuffix}}. Your profile stays live while our clinical team reviews the change. Usually within minutes, up to 24 hours."
-  },
-  "feelingTagCloud": {
-    "title": "Feeling Patterns",
-    "noData": "No feeling data yet"
   },
   "firstClientGuide": {
     "eyebrow": "One step to get going",
@@ -1234,11 +1139,6 @@
       "Fri",
       "Sat"
     ]
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Client",
-    "activeRiskFlag": "Active risk flag",
-    "viewDetails": "View Details"
   },
   "sessionRequestsCard": {
     "filterAll": "All",
@@ -2192,11 +2092,7 @@
     "meta": {
       "title": "Welcome to Theralink. Therapist",
       "description": "See what Theralink helps you do."
-    },
-    "eyebrow": "Welcome to Theralink",
-    "heading": "Your console is ready.",
-    "body": "Take a moment when you're ready. Everything is set up for you.",
-    "openConsole": "Open my console"
+    }
   },
   "marketplace": {
     "therapistFallback": "Therapist",

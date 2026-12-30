@@ -1,3 +1,4 @@
+import { clientPagePath } from '@/lib/clientPagePath';
 import { BrandLoader } from '@/components/BrandLoader';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -196,7 +197,7 @@ export const ClientCard = memo(function ClientCard({
             <div className="flex items-center gap-1.5 shrink-0 group">
 
               {!onViewDetail && (
-                <Link to={`/therapist/client/${client.client_user_id || client.external_client_id || ''}`} aria-label={t('clients.openClientAria', 'Open {{name}}', { name: clientName })} className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
+                <Link to={clientPagePath(client.client_user_id || client.external_client_id || '')} aria-label={t('clients.openClientAria', 'Open {{name}}', { name: clientName })} className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </Link>
               )}

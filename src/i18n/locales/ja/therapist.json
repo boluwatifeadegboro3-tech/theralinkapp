@@ -100,100 +100,12 @@
     "filterQuiet": "利用なし"
   },
   "clientDetail": {
-    "openWorkspace": "ワークスペース",
-    "loadingCommunication": "コミュニケーションを読み込んでいます...",
-    "chatWith": "{{name}}とのチャット",
-    "videoSessions": "ビデオセッション",
-    "scheduleSession": "セッションを予定する",
-    "loadingSessions": "セッションを読み込んでいます...",
-    "noUpcomingSessions": "予定されているセッションはありません",
-    "scheduleFirstSession": "最初のセッションを予定する",
-    "noAssessmentsYet": "まだ臨床評価はありません",
-    "noAssessmentsBody": "このクライアントはまだPHQ-9やGAD-7の評価を完了していません。",
-    "phq9": "PHQ-9（抑うつ）",
-    "gad7": "GAD-7（不安）",
-    "trend": {
-      "improving": "↓ 改善傾向",
-      "worsening": "↑ 悪化傾向",
-      "stable": "→ 安定"
-    },
-    "accessDeniedTitle": "アクセスが拒否されました",
-    "accessDeniedDesc": "このクライアントのデータへのアクセス権がありません。",
-    "insightFallback": "気づき",
-    "sessionPrepUnavailableTitle": "AI準備は利用できません",
-    "sessionPrepUnavailableDesc": "このクライアントは、セラピストとのAI共有をオフにしています。",
     "errorTitle": "エラー",
-    "sessionPrepErrorDesc": "セッション準備を生成できませんでした。もう一度お試しください。",
-    "cantLoadClient": "今このクライアントを読み込めません",
-    "cantLoadClientFallback": "このクライアントへのアクセス権がないか、リンクが古くなっている可能性があります。",
-    "backToConsole": "コンソールに戻る",
-    "tryAgain": "もう一度試す",
-    "back": "戻る",
     "clientFallback": "クライアント",
-    "external": "外部",
-    "generating": "生成しています...",
-    "sessionPrep": "セッション準備",
-    "activeRiskFlag": "アクティブなリスクフラグ",
-    "activeRiskFlagBody": "このクライアントには潜在的なリスクのフラグが立てられています。最近のアクティビティを注意深く確認してください。",
-    "stats": {
-      "latestMood": "最新の気分",
-      "checkInsLabel": "チェックイン数（30日間）",
-      "modulesDone": "完了したモジュール",
-      "pendingTasks": "未完了のタスク"
-    },
-    "externalBanner": "Theralinkに登録していない外部のクライアントです。セッションメモ、課題、日程調整はすべて利用できます。チェックインのデータ、ウェルビーイングの活動、アプリ内メッセージにはTheralinkのアカウントが必要です。",
-    "tabs": {
-      "overview": "概要",
-      "assessments": "評価",
-      "chat": "チャット",
-      "checkins": "チェックイン",
-      "assignments": "課題",
-      "notes": "セッションノート",
-      "progress": "進捗",
-      "beforeSession": "次のセッションまで"
-    },
-    "theraNoticed": "Theraが気づいたこと",
-    "theraNoticedDesc": "このクライアントのアクティビティから浮かび上がった最近のパターンです。",
-    "thirtyDayTrend": "30日間の推移",
-    "mood": "気分",
-    "stress": "ストレス",
-    "focusAreas": "フォーカスエリア",
-    "focusAreasDesc": "クライアントが現在フォーカスとしてマークしていること",
-    "focusAreasUpdated": " — {{date}}に更新",
-    "clientGoals": "クライアントの目標",
-    "clientGoalsDesc": "サインアップ時に一度だけ設定されたものです — 現在のフォーカスを反映していない場合があります。",
-    "recentActions": "最近の行動",
-    "recentActionsDesc": "セッションの間に行ったこと、そしてそれが役立ったかどうか。",
     "helped": "役立った",
     "didntHelp": "役立たなかった",
-    "recentActivity": "最近のアクティビティ",
-    "moduleFallback": "モジュール",
-    "completedOn": "{{date}}に完了",
-    "noRecentModuleCompletions": "最近完了したモジュールはありません",
-    "noCheckInsYet": "まだチェックインはありません",
-    "noCheckInsBody": "このクライアントは過去30日間、チェックインを送信していません。",
-    "noAssignments": "課題はありません",
-    "noAssignmentsBody": "このクライアントに課題をまだ作成していません。",
-    "createAssignment": "課題を作成",
-    "createdLabel": "作成日：{{date}}",
-    "dueLabel": "期限：{{date}}",
-    "completedLabel": "完了日：{{date}}",
-    "clientNotesLabel": "クライアントのメモ：",
-    "trackProgress": "トラックの進捗",
-    "noTrackProgress": "まだトラックの進捗はありません",
-    "trackFallback": "トラック",
-    "active": "進行中",
-    "paused": "一時停止中",
-    "moduleCompletions": "完了したモジュール",
-    "noModulesCompleted": "まだ完了したモジュールはありません",
-    "completedColonModule": "完了：{{title}}",
-    "startedColonTrack": "開始：{{name}}",
-    "loadFailedFallback": "このクライアントの読み込み中に問題が発生しました。",
-    "missingIdError": "このクライアントのリンクにIDがありません。",
     "loadAllFailedDesc": "このクライアントの詳細の読み込み中に問題が発生しました。もう一度お試しください。",
-    "assessmentHistory": "評価履歴",
     "intakeForm": {
-      "heading": "インテークフォーム",
       "notSubmitted": "このクライアントはまだインテークフォームを送信していません。",
       "submittedOn": "{{date}}に送信済み",
       "fields": {
@@ -207,7 +119,6 @@
       "notAnswered": "未回答"
     },
     "flagConcern": "懸念を報告",
-    "notesAndPlan": "ワークスペース",
     "panel": {
       "assignExercise": "エクササイズを割り当てる",
       "more": "その他",
@@ -224,8 +135,7 @@
       "openWorkspace": "ワークスペース全体を開く",
       "workspaceHint": "インテーク、メモ、チェックイン、支払いはワークスペースにあります。"
     },
-    "flagsMissing": "安全フラグを読み込めませんでした。問題なしと判断しないでください。",
-    "detailsMissing": "このクライアントの一部の情報を読み込めませんでした。安全フラグが含まれている可能性があります。このページを問題なしと判断しないでください。"
+    "flagsMissing": "安全フラグを読み込めませんでした。問題なしと判断しないでください。"
   },
   "invite": {
     "title": "クライアントを招待",
@@ -1213,10 +1123,6 @@
     "nameLabel": "名前",
     "countryLabel": "国"
   },
-  "clientTimeline": {
-    "title": "クライアントタイムライン",
-    "noActivity": "まだアクティビティはありません"
-  },
   "clientTriageList": {
     "heading": "対応が必要なクライアント",
     "moreCount": "他{{count}}件",
@@ -1245,10 +1151,6 @@
     "title": "資格情報の再確認中",
     "onDate": "（{{date}}）",
     "body": "確認済みの情報{{dateSuffix}}を更新しました。臨床チームが変更内容を確認する間も、あなたのプロフィールは公開されたままです — 通常は数分以内、遅くとも24時間以内です。"
-  },
-  "feelingTagCloud": {
-    "title": "感情のパターン",
-    "noData": "まだ感情のデータはありません"
   },
   "firstClientGuide": {
     "eyebrow": "始めるための最初の一歩",
@@ -1354,11 +1256,6 @@
     "safetyDescShort": "おすすめです。",
     "addWindow": "対応可能な時間帯を追加",
     "savesInstantly": "これらはすぐに保存されます。"
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "クライアント",
-    "activeRiskFlag": "アクティブなリスクフラグ",
-    "viewDetails": "詳細を見る"
   },
   "sessionRequestsCard": {
     "filterAll": "すべて",
@@ -2402,11 +2299,7 @@
     "meta": {
       "title": "Theralinkへようこそ。セラピスト",
       "description": "Theralinkでできることをご紹介します。"
-    },
-    "eyebrow": "Theralinkへようこそ",
-    "heading": "あなたのコンソールの準備が整いました。",
-    "body": "準備ができたら、少し時間をとってご覧ください。すべての設定は整っています。",
-    "openConsole": "コンソールを開く"
+    }
   },
   "marketplace": {
     "therapistFallback": "セラピスト",

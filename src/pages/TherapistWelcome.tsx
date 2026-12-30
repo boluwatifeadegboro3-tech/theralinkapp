@@ -1,61 +1,43 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import welcomePhoto from '@/assets/therapist-workspace-hero.webp';
+import { useSay, withParts } from '@/i18n/plain';
+import forestPhoto from '@/assets/landing-forest.webp';
 
+/** The first screen after approval, opened once by `useWelcomeOnce`: the good news and the one thing to do next. */
 export default function TherapistWelcome() {
-  const { t } = useTranslation('therapist');
+  const { t } = useTranslation(['therapist', 'common']);
+  const say = useSay();
   usePageMeta({ title: t('welcome.meta.title'), description: t('welcome.meta.description') });
   const navigate = useNavigate();
-  const { user } = useAuth();
-
-  const markSeen = () => {
-    if (!user) return;
-    // Fire-and-forget so the button feels instant even on slow networks.
-    void (supabase as any)
-      .from('profiles')
-      .update({ therapist_welcome_seen_at: new Date().toISOString() })
-      .eq(user.id ? 'id' : 'id', user.id)
-      .then(() => {}, () => {});
-  };
-
-  const openConsole = () => {
-    markSeen();
-    navigate('/therapist');
-  };
-
+  const { profile } = useAuth();
+  const who = profile as { public_display_name?: string | null; nickname?: string | null } | null;
+  const name = (who?.public_display_name || who?.nickname || '').trim();
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-2xl px-5 py-10 md:py-16">
-        <div className="rounded-3xl overflow-hidden mb-8">
-          <img src={welcomePhoto} alt="" className="h-48 w-full object-cover" />
-        </div>
-        <p
-          className="text-[11px] uppercase tracking-[0.18em] mb-3"
-          style={{ color: 'hsl(var(--primary))' }}
-        >
-          {t('welcome.eyebrow')}
-        </p>
-        <h1 className="font-display text-3xl md:text-4xl leading-tight text-foreground">
-          {t('welcome.heading')}
+    <main className="on-photo relative isolate flex min-h-dvh flex-col overflow-hidden text-white">
+      <img src={forestPhoto} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,38,31,.45),rgba(18,38,31,.3)_35%,rgba(18,38,31,.94))]" />
+      <p className="px-6 pt-10 font-display text-[26px] md:px-12">Theralink</p>
+      <div className="mt-auto w-full max-w-xl px-6 pb-10 pt-24 md:px-12 md:pb-16">
+        <h1 className="break-words font-display text-[38px] font-normal leading-[1.12] text-white md:text-[48px]">
+          {name
+            ? withParts(say("You're approved, <name>{{name}}</name>.", { name }), { name: (words) => <em>{words}</em> })
+            : say("You're approved.")}
         </h1>
-        <p className="mt-3 text-muted-foreground max-w-lg">
-          {t('welcome.body')}
-        </p>
-
-        <div className="mt-10 flex flex-col gap-3">
-          <Button size="lg" className="h-12 gap-2" onClick={openConsole}>
-            {t('welcome.openConsole')}
-            <ArrowRight className="h-4 w-4" />
-          </Button>
-        </div>
+        <p className="mt-4 text-[18px] leading-relaxed text-white">{say('Clients can find you now. Start by setting the hours you work.')}</p>
+        <Button
+          className="mt-7 h-14 w-full rounded-full bg-white text-[17px] text-[#1f4636] hover:bg-white/90"
+          onClick={() => navigate('/therapist?view=profile&section=availability', { state: { consoleView: 'profile' } })}
+        >
+          {say('Set my hours')}
+        </Button>
+        <Button variant="ghost" className="mt-2 h-12 w-full rounded-full text-[16px] text-white hover:bg-white/10 hover:text-white" onClick={() => navigate('/therapist')}>
+          {t('common:errorUi.fallback.goToHome', 'Go to Home')}
+        </Button>
       </div>
-    </div>
+    </main>
   );
 }
-

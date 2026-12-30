@@ -229,101 +229,13 @@
     "filterQuiet": "Tahimik"
   },
   "clientDetail": {
-    "openWorkspace": "Workspace",
     "flagConcern": "Mag-flag ng alalahanin",
-    "loadingCommunication": "Nilo-load ang komunikasyon...",
-    "chatWith": "Makipag-chat kay {{name}}",
-    "videoSessions": "Mga Video Session",
-    "scheduleSession": "Mag-iskedyul ng Session",
-    "loadingSessions": "Nilo-load ang mga session...",
-    "noUpcomingSessions": "Walang paparating na session",
-    "scheduleFirstSession": "Mag-iskedyul ng iyong unang session",
-    "noAssessmentsYet": "Wala pang klinikal na pagtatasa",
-    "noAssessmentsBody": "Hindi pa nakakukumpleto ang client na ito ng anumang pagtatasa sa PHQ-9 o GAD-7.",
-    "phq9": "PHQ-9 (Depresyon)",
-    "gad7": "GAD-7 (Pagkabalisa)",
-    "trend": {
-      "improving": "↓ Bumubuti",
-      "worsening": "↑ Lumalala",
-      "stable": "→ Matatag"
-    },
-    "accessDeniedTitle": "Tinanggihan ang access",
-    "accessDeniedDesc": "Wala kang access sa data ng client na ito.",
-    "insightFallback": "Insight",
-    "sessionPrepUnavailableTitle": "Hindi available ang AI prep",
-    "sessionPrepUnavailableDesc": "In-off ng client na ito ang pagbabahagi ng AI sa kanilang therapist.",
     "errorTitle": "May error",
-    "sessionPrepErrorDesc": "Hindi nabuo ang paghahanda sa session. Pakisubukang muli.",
-    "cantLoadClient": "Hindi namin ma-load ang client na ito sa ngayon",
-    "cantLoadClientFallback": "Maaaring wala kang access sa client na ito, o luma na ang link.",
-    "backToConsole": "Bumalik sa aking console",
-    "tryAgain": "Subukang muli",
-    "back": "Bumalik",
     "clientFallback": "Client",
-    "external": "Panlabas",
-    "generating": "Binubuo...",
-    "sessionPrep": "Paghahanda sa Session",
-    "activeRiskFlag": "Aktibong Risk Flag",
-    "activeRiskFlagBody": "Na-flag ang client na ito para sa posibleng panganib. Suriing mabuti ang kanilang kamakailang aktibidad.",
-    "stats": {
-      "latestMood": "Pinakabagong Mood",
-      "checkInsLabel": "Mga Check-in (30d)",
-      "modulesDone": "Mga Natapos na Module",
-      "pendingTasks": "Mga Nakabinbing Gawain"
-    },
-    "externalBanner": "Panlabas na client ito na hindi nakarehistro sa Theralink. Ganap na magagamit ang mga tala ng session, assignment at pag-iskedyul. Kailangan ng Theralink account para sa check-in data, activity sa wellbeing at pag-message sa app.",
-    "tabs": {
-      "overview": "Pangkalahatang-tanaw",
-      "assessments": "Mga Pagtatasa",
-      "chat": "Chat",
-      "checkins": "Mga Check-in",
-      "assignments": "Mga Assignment",
-      "notes": "Mga Tala ng Session",
-      "progress": "Progreso",
-      "beforeSession": "Bago ang susunod na session"
-    },
-    "theraNoticed": "Napansin ni Thera",
-    "theraNoticedDesc": "Mga kamakailang pattern na lumitaw mula sa aktibidad ng client na ito.",
-    "thirtyDayTrend": "30-Araw na Takbo",
-    "mood": "Mood",
-    "stress": "Stress",
-    "focusAreas": "Mga Focus Area",
-    "focusAreasDesc": "Ang kasalukuyang minarkahan ng iyong client bilang kanilang focus",
-    "focusAreasUpdated": " · na-update {{date}}",
-    "clientGoals": "Mga Layunin ng Client",
-    "clientGoalsDesc": "Itinakda nang isang beses sa pag-sign up. Maaaring hindi nito ipinapakita ang kanilang kasalukuyang focus.",
-    "recentActions": "Mga kamakailang aksyon",
-    "recentActionsDesc": "Ang ginawa nila sa pagitan ng mga session, at kung nakatulong ito.",
     "helped": "Nakatulong",
     "didntHelp": "Hindi nakatulong",
-    "recentActivity": "Kamakailang Aktibidad",
-    "moduleFallback": "Module",
-    "completedOn": "Natapos {{date}}",
-    "noRecentModuleCompletions": "Walang kamakailang natapos na module",
-    "noCheckInsYet": "Wala pang check-in",
-    "noCheckInsBody": "Hindi pa nagsusumite ang client na ito ng anumang check-in sa nakalipas na 30 araw.",
-    "noAssignments": "Walang assignment",
-    "noAssignmentsBody": "Hindi ka pa gumagawa ng anumang assignment para sa client na ito.",
-    "createAssignment": "Gumawa ng Assignment",
-    "createdLabel": "Ginawa: {{date}}",
-    "dueLabel": "Takdang petsa: {{date}}",
-    "completedLabel": "Natapos: {{date}}",
-    "clientNotesLabel": "Mga tala ng client:",
-    "trackProgress": "Progreso sa Track",
-    "noTrackProgress": "Wala pang progreso sa track",
-    "trackFallback": "Subaybayan",
-    "active": "Aktibo",
-    "paused": "Naka-pause",
-    "moduleCompletions": "Mga Natapos na Module",
-    "noModulesCompleted": "Wala pang natapos na module",
-    "completedColonModule": "Natapos: {{title}}",
-    "startedColonTrack": "Sinimulan: {{name}}",
-    "loadFailedFallback": "May nangyaring mali sa pag-load ng client na ito.",
-    "missingIdError": "Walang ID ang link ng client na ito.",
     "loadAllFailedDesc": "May nangyaring mali sa pag-load ng mga detalye ng client na ito. Pakisubukang muli.",
-    "assessmentHistory": "Kasaysayan ng Pagtatasa",
     "intakeForm": {
-      "heading": "Intake form",
       "notSubmitted": "Hindi pa naisusumite ng client na ito ang kanilang intake form.",
       "submittedOn": "Isinumite {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "Edad",
       "notAnswered": "Hindi nasagot"
     },
-    "notesAndPlan": "Workspace",
     "panel": {
       "assignExercise": "Magtalaga ng ehersisyo",
       "nextSession": "Susunod na session",
@@ -353,8 +264,7 @@
       "openWorkspace": "Buksan ang buong workspace",
       "workspaceHint": "Nasa workspace ang intake, mga tala, check-in at bayad."
     },
-    "flagsMissing": "Hindi ma-load ang mga flag sa kaligtasan. Huwag itong basahin na ayos ang lahat.",
-    "detailsMissing": "May ilang impormasyon ng client na ito na hindi na-load, na maaaring kasama ang mga flag sa kaligtasan. Huwag basahin ang page na ito na ayos ang lahat."
+    "flagsMissing": "Hindi ma-load ang mga flag sa kaligtasan. Huwag itong basahin na ayos ang lahat."
   },
   "invitationsPage": {
     "pageTitle": "Aking mga imbitasyon · Theralink",
@@ -1219,10 +1129,6 @@
     "nameLabel": "Pangalan",
     "countryLabel": "Bansa"
   },
-  "clientTimeline": {
-    "title": "Timeline ng Client",
-    "noActivity": "Wala pang aktibidad"
-  },
   "clientTriageList": {
     "heading": "Nangangailangan ng Pansin",
     "moreCount": "+{{count}} pa",
@@ -1252,10 +1158,6 @@
     "title": "Muling bine-verify ang mga kredensyal",
     "onDate": " noong {{date}}",
     "body": "Nag-update ka ng isang beripikadong detalye{{dateSuffix}}. Mananatiling live ang iyong profile habang sinusuri ng aming clinical team ang pagbabago. Kadalasan sa loob ng ilang minuto, hanggang 24 na oras."
-  },
-  "feelingTagCloud": {
-    "title": "Mga Pattern ng Damdamin",
-    "noData": "Wala pang data ng damdamin"
   },
   "firstClientGuide": {
     "eyebrow": "Isang hakbang para makapagsimula",
@@ -1361,11 +1263,6 @@
     "safetyDescShort": "Inirerekomenda.",
     "addWindow": "Magdagdag ng window ng availability",
     "savesInstantly": "Agad na nase-save ang mga ito."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Client",
-    "activeRiskFlag": "Aktibong risk flag",
-    "viewDetails": "Tingnan ang mga Detalye"
   },
   "sessionRequestsCard": {
     "filterAll": "Lahat",
@@ -2409,11 +2306,7 @@
     "meta": {
       "title": "Maligayang pagdating sa Theralink. Therapist",
       "description": "Tingnan kung ano ang naitutulong sa iyo ng Theralink."
-    },
-    "eyebrow": "Maligayang pagdating sa Theralink",
-    "heading": "Handa na ang iyong console.",
-    "body": "Maglaan ng sandali kapag handa ka na. Nakahanda na ang lahat para sa iyo.",
-    "openConsole": "Buksan ang aking console"
+    }
   },
   "marketplace": {
     "therapistFallback": "Therapist",

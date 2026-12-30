@@ -229,101 +229,13 @@
     "filterQuiet": "নীরব"
   },
   "clientDetail": {
-    "openWorkspace": "ওয়ার্কস্পেস",
     "flagConcern": "একটি উদ্বেগ ফ্ল্যাগ করুন",
-    "loadingCommunication": "যোগাযোগ লোড করা হচ্ছে...",
-    "chatWith": "{{name}}-এর সাথে চ্যাট করুন",
-    "videoSessions": "ভিডিও সেশন",
-    "scheduleSession": "সেশন নির্ধারণ করুন",
-    "loadingSessions": "সেশন লোড করা হচ্ছে...",
-    "noUpcomingSessions": "কোনো আসন্ন সেশন নেই",
-    "scheduleFirstSession": "আপনার প্রথম সেশন নির্ধারণ করুন",
-    "noAssessmentsYet": "এখনও কোনো ক্লিনিক্যাল অ্যাসেসমেন্ট নেই",
-    "noAssessmentsBody": "এই ক্লায়েন্ট কোনো PHQ-9 বা GAD-7 অ্যাসেসমেন্ট সম্পন্ন করেননি।",
-    "phq9": "PHQ-9 (বিষণ্নতা)",
-    "gad7": "GAD-7 (উদ্বেগ)",
-    "trend": {
-      "improving": "↓ উন্নতি হচ্ছে",
-      "worsening": "↑ খারাপ হচ্ছে",
-      "stable": "→ স্থিতিশীল"
-    },
-    "accessDeniedTitle": "অ্যাক্সেস অস্বীকৃত",
-    "accessDeniedDesc": "এই ক্লায়েন্টের তথ্যে আপনার অ্যাক্সেস নেই।",
-    "insightFallback": "অন্তর্দৃষ্টি",
-    "sessionPrepUnavailableTitle": "AI প্রস্তুতি অনুপলব্ধ",
-    "sessionPrepUnavailableDesc": "এই ক্লায়েন্ট তাদের থেরাপিস্টের সাথে AI শেয়ারিং বন্ধ করেছেন।",
     "errorTitle": "ত্রুটি",
-    "sessionPrepErrorDesc": "সেশন প্রস্তুতি তৈরি করতে ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
-    "cantLoadClient": "আমরা এখন এই ক্লায়েন্ট লোড করতে পারছি না",
-    "cantLoadClientFallback": "আপনার এই ক্লায়েন্টে অ্যাক্সেস না থাকতে পারে, বা লিঙ্কটি পুরনো।",
-    "backToConsole": "আমার কনসোলে ফিরে যান",
-    "tryAgain": "আবার চেষ্টা করুন",
-    "back": "পিছনে",
     "clientFallback": "ক্লায়েন্ট",
-    "external": "বাহ্যিক",
-    "generating": "তৈরি করা হচ্ছে...",
-    "sessionPrep": "সেশন প্রস্তুতি",
-    "activeRiskFlag": "সক্রিয় ঝুঁকি ফ্ল্যাগ",
-    "activeRiskFlagBody": "এই ক্লায়েন্টকে সম্ভাব্য ঝুঁকির জন্য ফ্ল্যাগ করা হয়েছে। তাদের সাম্প্রতিক কার্যক্রম সাবধানে পর্যালোচনা করুন।",
-    "stats": {
-      "latestMood": "সর্বশেষ মুড",
-      "checkInsLabel": "চেক-ইন (৩০দিন)",
-      "modulesDone": "সম্পন্ন মডিউল",
-      "pendingTasks": "অমীমাংসিত কাজ"
-    },
-    "externalBanner": "ইনি Theralink-এ নিবন্ধিত নন এমন একজন বাইরের ক্লায়েন্ট। সেশন নোট, অ্যাসাইনমেন্ট ও সময়সূচি পুরোপুরি ব্যবহার করা যায়। চেক-ইন ডেটা, সুস্থতার কার্যকলাপ ও অ্যাপের ভেতরে বার্তার জন্য Theralink অ্যাকাউন্ট লাগে।",
-    "tabs": {
-      "overview": "ওভারভিউ",
-      "assessments": "অ্যাসেসমেন্ট",
-      "chat": "চ্যাট",
-      "checkins": "চেক-ইন",
-      "assignments": "অ্যাসাইনমেন্ট",
-      "notes": "সেশন নোট",
-      "progress": "অগ্রগতি",
-      "beforeSession": "পরের সেশনের আগে"
-    },
-    "theraNoticed": "Thera লক্ষ্য করেছে",
-    "theraNoticedDesc": "এই ক্লায়েন্টের কার্যক্রম থেকে সাম্প্রতিক প্যাটার্ন উপরে এসেছে।",
-    "thirtyDayTrend": "৩০-দিনের প্রবণতা",
-    "mood": "মুড",
-    "stress": "চাপ",
-    "focusAreas": "ফোকাস এলাকা",
-    "focusAreasDesc": "আপনার ক্লায়েন্ট বর্তমানে তাদের ফোকাস হিসেবে যা চিহ্নিত করেছেন",
-    "focusAreasUpdated": " · {{date}}-এ আপডেট হয়েছে",
-    "clientGoals": "ক্লায়েন্টের লক্ষ্য",
-    "clientGoalsDesc": "সাইনআপের সময় একবার নির্ধারিত। তাদের বর্তমান ফোকাস প্রতিফলিত করতে পারে না।",
-    "recentActions": "সাম্প্রতিক কার্যক্রম",
-    "recentActionsDesc": "সেশনের মধ্যবর্তী সময়ে তারা যা করেছেন, এবং এটি সাহায্য করেছে কিনা।",
     "helped": "সাহায্য করেছে",
     "didntHelp": "সাহায্য করেনি",
-    "recentActivity": "সাম্প্রতিক কার্যক্রম",
-    "moduleFallback": "মডিউল",
-    "completedOn": "{{date}}-এ সম্পন্ন হয়েছে",
-    "noRecentModuleCompletions": "কোনো সাম্প্রতিক মডিউল সম্পন্ন নেই",
-    "noCheckInsYet": "এখনও কোনো চেক-ইন নেই",
-    "noCheckInsBody": "এই ক্লায়েন্ট গত ৩০ দিনে কোনো চেক-ইন জমা দেননি।",
-    "noAssignments": "কোনো অ্যাসাইনমেন্ট নেই",
-    "noAssignmentsBody": "আপনি এখনও এই ক্লায়েন্টের জন্য কোনো অ্যাসাইনমেন্ট তৈরি করেননি।",
-    "createAssignment": "অ্যাসাইনমেন্ট তৈরি করুন",
-    "createdLabel": "তৈরি হয়েছে: {{date}}",
-    "dueLabel": "প্রাপ্য: {{date}}",
-    "completedLabel": "সম্পন্ন: {{date}}",
-    "clientNotesLabel": "ক্লায়েন্টের নোট:",
-    "trackProgress": "ট্র্যাক অগ্রগতি",
-    "noTrackProgress": "এখনও কোনো ট্র্যাক অগ্রগতি নেই",
-    "trackFallback": "ট্র্যাক",
-    "active": "সক্রিয়",
-    "paused": "বিরতি",
-    "moduleCompletions": "মডিউল সম্পন্নতা",
-    "noModulesCompleted": "এখনও কোনো মডিউল সম্পন্ন হয়নি",
-    "completedColonModule": "সম্পন্ন: {{title}}",
-    "startedColonTrack": "শুরু হয়েছে: {{name}}",
-    "loadFailedFallback": "এই ক্লায়েন্ট লোড করতে কিছু ভুল হয়েছে।",
-    "missingIdError": "এই ক্লায়েন্ট লিঙ্কে একটি ID অনুপস্থিত।",
     "loadAllFailedDesc": "এই ক্লায়েন্টের বিবরণ লোড করতে কিছু ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
-    "assessmentHistory": "অ্যাসেসমেন্ট ইতিহাস",
     "intakeForm": {
-      "heading": "ইনটেক ফর্ম",
       "notSubmitted": "এই ক্লায়েন্ট এখনও তাদের ইনটেক ফর্ম জমা দেননি।",
       "submittedOn": "{{date}}-এ জমা দেওয়া হয়েছে",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "বয়স",
       "notAnswered": "উত্তর দেওয়া হয়নি"
     },
-    "notesAndPlan": "ওয়ার্কস্পেস",
     "panel": {
       "assignExercise": "অনুশীলন বরাদ্দ করুন",
       "more": "আরও",
@@ -353,8 +264,7 @@
       "openWorkspace": "পূর্ণ ওয়ার্কস্পেস খুলুন",
       "workspaceHint": "ইনটেক, নোট, চেক-ইন ও পেমেন্ট ওয়ার্কস্পেসে আছে।"
     },
-    "flagsMissing": "নিরাপত্তা ফ্ল্যাগ লোড করা যায়নি। একে 'সব ঠিক আছে' বলে ধরে নেবেন না।",
-    "detailsMissing": "এই ক্লায়েন্টের কিছু তথ্য লোড করা যায়নি, যার মধ্যে নিরাপত্তা ফ্ল্যাগ থাকতে পারে। এই পৃষ্ঠাকে 'সব ঠিক আছে' বলে ধরে নেবেন না।"
+    "flagsMissing": "নিরাপত্তা ফ্ল্যাগ লোড করা যায়নি। একে 'সব ঠিক আছে' বলে ধরে নেবেন না।"
   },
   "invitationsPage": {
     "pageTitle": "আমার আমন্ত্রণ · Theralink",
@@ -1219,10 +1129,6 @@
     "nameLabel": "নাম",
     "countryLabel": "দেশ"
   },
-  "clientTimeline": {
-    "title": "ক্লায়েন্ট টাইমলাইন",
-    "noActivity": "এখনও কোনো কার্যক্রম নেই"
-  },
   "clientTriageList": {
     "heading": "মনোযোগ প্রয়োজন",
     "moreCount": "+{{count}} আরও",
@@ -1252,10 +1158,6 @@
     "title": "যোগ্যতা পুনঃযাচাইকরণের অধীনে",
     "onDate": " {{date}}-এ",
     "body": "আপনি একটি যাচাইকৃত বিবরণ আপডেট করেছেন{{dateSuffix}}। আমাদের ক্লিনিক্যাল টিম পরিবর্তন পর্যালোচনা করার সময় আপনার প্রোফাইল লাইভ থাকে। সাধারণত মিনিটের মধ্যে, সর্বোচ্চ ২৪ ঘণ্টা।"
-  },
-  "feelingTagCloud": {
-    "title": "অনুভূতির প্যাটার্ন",
-    "noData": "এখনও কোনো অনুভূতির তথ্য নেই"
   },
   "firstClientGuide": {
     "eyebrow": "শুরু করার জন্য একটি পদক্ষেপ",
@@ -1361,11 +1263,6 @@
     "safetyDescShort": "প্রস্তাবিত।",
     "addWindow": "সময় দেওয়ার পর্ব যোগ করুন",
     "savesInstantly": "এগুলো সাথে সাথে সংরক্ষিত হয়।"
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "ক্লায়েন্ট",
-    "activeRiskFlag": "সক্রিয় ঝুঁকি ফ্ল্যাগ",
-    "viewDetails": "বিবরণ দেখুন"
   },
   "sessionRequestsCard": {
     "filterAll": "সব",
@@ -2409,11 +2306,7 @@
     "meta": {
       "title": "Theralink-এ স্বাগতম। থেরাপিস্ট",
       "description": "Theralink আপনাকে কী করতে সাহায্য করে দেখুন।"
-    },
-    "eyebrow": "Theralink-এ স্বাগতম",
-    "heading": "আপনার কনসোল প্রস্তুত।",
-    "body": "আপনি প্রস্তুত হলে একটি মুহূর্ত নিন। আপনার জন্য সবকিছু সেট আপ করা হয়েছে।",
-    "openConsole": "আমার কনসোল খুলুন"
+    }
   },
   "marketplace": {
     "therapistFallback": "থেরাপিস্ট",

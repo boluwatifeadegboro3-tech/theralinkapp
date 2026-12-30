@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Nearly every day"
   },
   "results": {
-    "title": "Your Results",
     "score": "Score",
     "severity": "Severity Level",
     "minimal": "Minimal",
@@ -39,20 +38,13 @@
     "improvement": "Improvement",
     "decline": "Decline",
     "noChange": "No Change",
-    "yourScore": "Your Score",
     "zoneHealthy": "Healthy",
-    "trendImproving": "Improving",
-    "trendNeedsAttention": "Needs attention",
-    "trendStable": "Stable",
-    "subscaleScores": "Subscale Scores",
     "dass21Norm": "Scores are doubled to match the DASS-42 norm (×2 multiplier applied)",
     "subscaleDepression": "Depression",
     "subscaleAnxiety": "Anxiety",
     "subscaleStress": "Stress",
     "yourResponses": "Your Responses",
-    "notAvailable": "N/A",
-    "disclaimerLabel": "Disclaimer:",
-    "disclaimerText": "This screening tool is not a diagnostic instrument. Results should be discussed with a qualified healthcare provider for proper evaluation and treatment recommendations."
+    "notAvailable": "N/A"
   },
   "reminder": {
     "title": "Assessment Reminder",
@@ -66,10 +58,6 @@
     "text": "These assessments are for screening purposes only and do not constitute a medical diagnosis. Please consult a healthcare professional for proper evaluation."
   },
   "history": {
-    "cardTitle": "Assessment History",
-    "countLabel": "{{count}} {{name}} assessments",
-    "noneYet": "No {{name}} assessments yet",
-    "takeFirst": "Take Your First Assessment",
     "scoreLabel": "Score: {{score}}/{{max}}"
   },
   "questionnaire": {

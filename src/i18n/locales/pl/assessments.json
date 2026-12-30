@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Niemal codziennie"
   },
   "results": {
-    "title": "Twoje wyniki",
     "score": "Wynik",
     "severity": "Poziom nasilenia",
     "minimal": "Minimalny",
@@ -39,20 +38,13 @@
     "improvement": "Poprawa",
     "decline": "Pogorszenie",
     "noChange": "Bez zmian",
-    "yourScore": "Twój wynik",
     "zoneHealthy": "Zdrowy",
-    "trendImproving": "Poprawia się",
-    "trendNeedsAttention": "Wymaga uwagi",
-    "trendStable": "Stabilny",
-    "subscaleScores": "Wyniki podskal",
     "dass21Norm": "Wyniki są podwajane, aby dopasować się do normy DASS-42 (zastosowano mnożnik ×2)",
     "subscaleDepression": "Depresja",
     "subscaleAnxiety": "Lęk",
     "subscaleStress": "Stres",
     "yourResponses": "Twoje odpowiedzi",
     "notAvailable": "Brak danych",
-    "disclaimerLabel": "Zastrzeżenie:",
-    "disclaimerText": "To narzędzie przesiewowe nie jest narzędziem diagnostycznym. Wyniki należy omówić z wykwalifikowanym pracownikiem służby zdrowia w celu prawidłowej oceny i zaleceń dotyczących leczenia.",
     "selfHarmTitle": "Z Twoich odpowiedzi wynika, że pojawiają się myśli o zrobieniu sobie krzywdy",
     "selfHarmBody": "Dziękujemy za szczerość. Zasługujesz na wsparcie w tej sprawie, niezależnie od wyniku. Porozmawiaj z kimś jeszcze dziś. Jeśli możesz działać pod wpływem tych myśli, zadzwoń teraz po służby ratunkowe.",
     "selfHarmPlan": "Otwórz pomoc w kryzysie i mój plan bezpieczeństwa"
@@ -69,10 +61,6 @@
     "text": "Te oceny służą wyłącznie do badań przesiewowych i nie stanowią diagnozy medycznej. Skonsultuj się z pracownikiem służby zdrowia w celu prawidłowej oceny."
   },
   "history": {
-    "cardTitle": "Historia ocen",
-    "countLabel": "{{count}} ocen: {{name}}",
-    "noneYet": "Brak jeszcze ocen: {{name}}",
-    "takeFirst": "Wykonaj pierwszą ocenę",
     "scoreLabel": "Wynik: {{score}}/{{max}}"
   },
   "questionnaire": {

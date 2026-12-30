@@ -206,8 +206,7 @@ test.describe('Mobile viewport -- therapist console', () => {
         profiles: [THERAPIST_PROFILE_ROW],
         user_roles: [{ user_id: THERAPIST_USER.id, role: 'therapist' }],
         user_preferences: [{ user_id: THERAPIST_USER.id, language: 'en' }],
-        // TherapistClient.tsx verifies an active therapist<->client link
-        // before it will render anything for :clientId.
+        // The older address opens this client's page in the console.
         therapist_clients: [
           { id: 'e2e-mobile-tc-1', therapist_user_id: THERAPIST_USER.id, client_user_id: DEMO_CLIENT_ID, status: 'active' },
         ],

@@ -6264,5 +6264,21 @@
   "Change photo": "ఫోటో మార్చండి",
   "Something else": "మరేదైనా",
   "Add your pronouns": "మీ సర్వనామాలను జోడించండి",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "మీకు ఆమోదం లభించాక, మీ ప్రొఫైల్ నుండి వీడియో, లింకులు, మీ ప్రాక్టీస్ గురించి మరిన్ని వివరాలు జోడించవచ్చు."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "మీకు ఆమోదం లభించాక, మీ ప్రొఫైల్ నుండి వీడియో, లింకులు, మీ ప్రాక్టీస్ గురించి మరిన్ని వివరాలు జోడించవచ్చు.",
+  "Check-up results": "చెకప్ ఫలితాలు",
+  "None shared yet": "ఇంకా ఏదీ పంచుకోలేదు",
+  "{{score}} of {{max}}": "{{max}}లో {{score}}",
+  "Reported thoughts of death or of hurting themselves": "మరణం లేదా తమను తాము గాయపరచుకునే ఆలోచనలు ఉన్నాయని తెలిపారు",
+  "What they want help with": "వారు సహాయం కోరుకునే విషయాలు",
+  "Steps they finished": "వారు పూర్తి చేసిన దశలు",
+  "Practices you sent": "మీరు పంపిన అభ్యాసాలు",
+  "Write something down while you talk": "మాట్లాడుతూ ఏదైనా రాసుకోండి",
+  "Open the full page for {{name}}": "{{name}} పూర్తి పేజీని తెరవండి",
+  "You're approved, <name>{{name}}</name>.": "మీకు ఆమోదం లభించింది, <name>{{name}}</name>.",
+  "You're approved.": "మీకు ఆమోదం లభించింది.",
+  "Clients can find you now. Start by setting the hours you work.": "క్లయింట్లు ఇప్పుడు మిమ్మల్ని కనుగొనగలరు. మీ పని వేళలను సెట్ చేసి ప్రారంభించండి.",
+  "Set my hours": "నా వేళలను సెట్ చేయండి",
+  "You're not connected to this person": "మీరు ఈ వ్యక్తితో కనెక్ట్ అయి లేరు",
+  "Only people you are connected to now have a page here.": "ఇప్పుడు మీతో కనెక్ట్ అయి ఉన్నవారికి మాత్రమే ఇక్కడ పేజీ ఉంటుంది.",
+  "See your clients": "మీ క్లయింట్లను చూడండి"
 }

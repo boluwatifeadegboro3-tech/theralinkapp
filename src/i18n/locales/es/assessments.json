@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Casi todos los días"
   },
   "results": {
-    "title": "Tus Resultados",
     "score": "Puntuación",
     "severity": "Nivel de Severidad",
     "minimal": "Mínimo",
@@ -39,20 +38,13 @@
     "improvement": "Mejora",
     "decline": "Declive",
     "noChange": "Sin Cambio",
-    "yourScore": "Tu puntuación",
     "zoneHealthy": "Saludable",
-    "trendImproving": "Mejorando",
-    "trendNeedsAttention": "Necesita atención",
-    "trendStable": "Estable",
-    "subscaleScores": "Puntuaciones de subescalas",
     "dass21Norm": "Las puntuaciones se duplican para coincidir con la norma DASS-42 (multiplicador ×2 aplicado)",
     "subscaleDepression": "Depresión",
     "subscaleAnxiety": "Ansiedad",
     "subscaleStress": "Estrés",
     "yourResponses": "Tus respuestas",
     "notAvailable": "N/D",
-    "disclaimerLabel": "Aviso:",
-    "disclaimerText": "Esta herramienta de detección no es un instrumento diagnóstico. Los resultados deben comentarse con un profesional de la salud cualificado para una evaluación adecuada y recomendaciones de tratamiento.",
     "selfHarmTitle": "Nos has contado que has tenido pensamientos de hacerte daño",
     "selfHarmBody": "Gracias por tu sinceridad. Mereces apoyo con esto, diga lo que diga tu puntuación. Habla con alguien hoy. Si puede que actúes según estos pensamientos, llama a los servicios de emergencia ahora.",
     "selfHarmPlan": "Abrir ayuda en crisis y mi plan de seguridad"
@@ -69,10 +61,6 @@
     "text": "Estas evaluaciones son solo para fines de detección y no constituyen un diagnóstico médico. Por favor consulta a un profesional de la salud para una evaluación adecuada."
   },
   "history": {
-    "cardTitle": "Historial de Evaluaciones",
-    "countLabel": "{{count}} evaluaciones de {{name}}",
-    "noneYet": "Aún no hay evaluaciones de {{name}}",
-    "takeFirst": "Haz tu Primera Evaluación",
     "scoreLabel": "Puntuación: {{score}}/{{max}}"
   },
   "questionnaire": {

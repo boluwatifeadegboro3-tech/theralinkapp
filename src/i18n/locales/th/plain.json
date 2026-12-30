@@ -6264,5 +6264,21 @@
   "Change photo": "เปลี่ยนรูป",
   "Something else": "อย่างอื่น",
   "Add your pronouns": "เพิ่มสรรพนามของคุณ",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "เมื่อได้รับอนุมัติแล้ว คุณเพิ่มวิดีโอ ลิงก์ และข้อมูลเพิ่มเติมเกี่ยวกับการทำงานของคุณได้จากโปรไฟล์"
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "เมื่อได้รับอนุมัติแล้ว คุณเพิ่มวิดีโอ ลิงก์ และข้อมูลเพิ่มเติมเกี่ยวกับการทำงานของคุณได้จากโปรไฟล์",
+  "Check-up results": "ผลการประเมิน",
+  "None shared yet": "ยังไม่มีการแบ่งปัน",
+  "{{score}} of {{max}}": "{{score}} จาก {{max}}",
+  "Reported thoughts of death or of hurting themselves": "รายงานว่ามีความคิดเรื่องความตายหรือทำร้ายตัวเอง",
+  "What they want help with": "สิ่งที่อยากให้ช่วย",
+  "Steps they finished": "ขั้นตอนที่ทำเสร็จแล้ว",
+  "Practices you sent": "แบบฝึกที่คุณส่ง",
+  "Write something down while you talk": "จดบางอย่างไว้ระหว่างพูดคุย",
+  "Open the full page for {{name}}": "เปิดหน้าเต็มของ {{name}}",
+  "You're approved, <name>{{name}}</name>.": "คุณได้รับการอนุมัติแล้ว <name>{{name}}</name>",
+  "You're approved.": "คุณได้รับการอนุมัติแล้ว",
+  "Clients can find you now. Start by setting the hours you work.": "ผู้รับบริการค้นหาคุณพบแล้ว เริ่มจากตั้งเวลาทำงานของคุณ",
+  "Set my hours": "ตั้งเวลาของฉัน",
+  "You're not connected to this person": "คุณไม่ได้เชื่อมต่อกับบุคคลนี้",
+  "Only people you are connected to now have a page here.": "เฉพาะคนที่คุณเชื่อมต่ออยู่ตอนนี้เท่านั้นที่มีหน้าที่นี่",
+  "See your clients": "ดูผู้รับบริการของคุณ"
 }

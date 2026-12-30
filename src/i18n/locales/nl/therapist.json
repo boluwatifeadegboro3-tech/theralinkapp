@@ -100,100 +100,12 @@
     "filterQuiet": "Stil"
   },
   "clientDetail": {
-    "openWorkspace": "Werkruimte",
-    "loadingCommunication": "Communicatie laden...",
-    "chatWith": "Chatten met {{name}}",
-    "videoSessions": "Videosessies",
-    "scheduleSession": "Sessie inplannen",
-    "loadingSessions": "Sessies laden...",
-    "noUpcomingSessions": "Geen aankomende sessies",
-    "scheduleFirstSession": "Plan uw eerste sessie in",
-    "noAssessmentsYet": "Nog geen klinische beoordelingen",
-    "noAssessmentsBody": "Deze cliënt heeft nog geen PHQ-9- of GAD-7-beoordelingen ingevuld.",
-    "phq9": "PHQ-9 (Depressie)",
-    "gad7": "GAD-7 (Angst)",
-    "trend": {
-      "improving": "↓ Verbetert",
-      "worsening": "↑ Verslechtert",
-      "stable": "→ Stabiel"
-    },
-    "accessDeniedTitle": "Toegang geweigerd",
-    "accessDeniedDesc": "U heeft geen toegang tot de gegevens van deze cliënt.",
-    "insightFallback": "Inzicht",
-    "sessionPrepUnavailableTitle": "AI-voorbereiding niet beschikbaar",
-    "sessionPrepUnavailableDesc": "Deze cliënt heeft het delen van AI-gegevens met de therapeut uitgeschakeld.",
     "errorTitle": "Fout",
-    "sessionPrepErrorDesc": "Genereren van sessievoorbereiding is mislukt. Probeer het opnieuw.",
-    "cantLoadClient": "We kunnen deze cliënt nu niet laden",
-    "cantLoadClientFallback": "Mogelijk heeft u geen toegang tot deze cliënt, of is de link verouderd.",
-    "backToConsole": "Terug naar mijn console",
-    "tryAgain": "Opnieuw proberen",
-    "back": "Terug",
     "clientFallback": "Cliënt",
-    "external": "Extern",
-    "generating": "Genereren...",
-    "sessionPrep": "Sessievoorbereiding",
-    "activeRiskFlag": "Actieve risicomelding",
-    "activeRiskFlagBody": "Deze cliënt is gemarkeerd wegens mogelijk risico. Bekijk hun recente activiteit zorgvuldig.",
-    "stats": {
-      "latestMood": "Laatste stemming",
-      "checkInsLabel": "Check-ins (30 d)",
-      "modulesDone": "Modules voltooid",
-      "pendingTasks": "Openstaande taken"
-    },
-    "externalBanner": "Dit is een externe cliënt die niet bij Theralink is geregistreerd. Sessienotities, opdrachten en planning zijn volledig beschikbaar. Check-ingegevens, welzijnsactiviteit en berichten in de app vereisen een Theralink-account.",
-    "tabs": {
-      "overview": "Overzicht",
-      "assessments": "Beoordelingen",
-      "chat": "Chat",
-      "checkins": "Incheckingen",
-      "assignments": "Opdrachten",
-      "notes": "Sessienotities",
-      "progress": "Voortgang",
-      "beforeSession": "Vóór de volgende sessie"
-    },
-    "theraNoticed": "Thera heeft iets opgemerkt",
-    "theraNoticedDesc": "Recente patronen die uit de activiteit van deze cliënt naar voren zijn gekomen.",
-    "thirtyDayTrend": "Trend van 30 dagen",
-    "mood": "Stemming",
-    "stress": "Stress",
-    "focusAreas": "Focusgebieden",
-    "focusAreasDesc": "Wat uw cliënt momenteel als focus heeft aangemerkt",
-    "focusAreasUpdated": " — bijgewerkt {{date}}",
-    "clientGoals": "Doelen van cliënt",
-    "clientGoalsDesc": "Eén keer ingesteld bij aanmelding — weerspiegelt mogelijk niet hun huidige focus.",
-    "recentActions": "Recente acties",
-    "recentActionsDesc": "Wat ze tussen sessies door hebben gedaan, en of het heeft geholpen.",
     "helped": "Heeft geholpen",
     "didntHelp": "Heeft niet geholpen",
-    "recentActivity": "Recente activiteit",
-    "moduleFallback": "Module",
-    "completedOn": "Voltooid op {{date}}",
-    "noRecentModuleCompletions": "Geen recent voltooide modules",
-    "noCheckInsYet": "Nog geen check-ins",
-    "noCheckInsBody": "Deze cliënt heeft de afgelopen 30 dagen geen check-ins ingediend.",
-    "noAssignments": "Geen opdrachten",
-    "noAssignmentsBody": "U heeft nog geen opdrachten aangemaakt voor deze cliënt.",
-    "createAssignment": "Opdracht aanmaken",
-    "createdLabel": "Aangemaakt: {{date}}",
-    "dueLabel": "Deadline: {{date}}",
-    "completedLabel": "Voltooid: {{date}}",
-    "clientNotesLabel": "Notities van cliënt:",
-    "trackProgress": "Voortgang traject",
-    "noTrackProgress": "Nog geen trajectvoortgang",
-    "trackFallback": "Traject",
-    "active": "Actief",
-    "paused": "Gepauzeerd",
-    "moduleCompletions": "Voltooide modules",
-    "noModulesCompleted": "Nog geen modules voltooid",
-    "completedColonModule": "Voltooid: {{title}}",
-    "startedColonTrack": "Gestart: {{name}}",
-    "loadFailedFallback": "Er is iets misgegaan bij het laden van deze cliënt.",
-    "missingIdError": "Bij deze cliëntlink ontbreekt een ID.",
     "loadAllFailedDesc": "Er is iets misgegaan bij het laden van de gegevens van deze cliënt. Probeer het opnieuw.",
-    "assessmentHistory": "Beoordelingsgeschiedenis",
     "intakeForm": {
-      "heading": "Intakeformulier",
       "notSubmitted": "Deze cliënt heeft het intakeformulier nog niet ingediend.",
       "submittedOn": "Ingediend op {{date}}",
       "fields": {
@@ -207,7 +119,6 @@
       "notAnswered": "Niet beantwoord"
     },
     "flagConcern": "Zorg melden",
-    "notesAndPlan": "Werkruimte",
     "panel": {
       "assignExercise": "Oefening toewijzen",
       "more": "Meer",
@@ -224,8 +135,7 @@
       "openWorkspace": "Volledige werkruimte openen",
       "workspaceHint": "Intake, notities, check-ins en betalingen staan in de werkruimte."
     },
-    "flagsMissing": "Veiligheidssignalen konden niet worden geladen. Lees dit niet als alles in orde.",
-    "detailsMissing": "Een deel van de informatie over deze cliënt kon niet worden geladen, mogelijk ook veiligheidssignalen. Lees deze pagina niet als alles in orde."
+    "flagsMissing": "Veiligheidssignalen konden niet worden geladen. Lees dit niet als alles in orde."
   },
   "invite": {
     "title": "Cliënt Uitnodigen",
@@ -2991,18 +2901,10 @@
     "time_evening": "Doet de check-in meestal 's avonds.",
     "triggerCount": "{{count}} van de {{of}} dagen met veel stress"
   },
-  "clientTimeline": {
-    "title": "Cliënttijdlijn",
-    "noActivity": "Nog geen activiteit"
-  },
   "credentialReverificationBanner": {
     "title": "Kwalificaties worden opnieuw geverifieerd",
     "onDate": " op {{date}}",
     "body": "U heeft een geverifieerd gegeven bijgewerkt{{dateSuffix}}. Uw profiel blijft actief terwijl ons klinisch team de wijziging beoordeelt — meestal binnen enkele minuten, uiterlijk binnen 24 uur."
-  },
-  "feelingTagCloud": {
-    "title": "Gevoelspatronen",
-    "noData": "Nog geen gevoelsgegevens"
   },
   "lgbtqAffirmingBadge": {
     "label": "LHBTIQ+-affirmatief"
@@ -3015,11 +2917,6 @@
     "disabledDesc": "Deze cliënt ziet een melding dat u alleen tijdens sessies communiceert.",
     "enabledTitle": "Berichten ingeschakeld voor deze cliënt",
     "enabledDesc": "Deze cliënt kan u berichten sturen (als uw algemene instelling dit toestaat)."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Cliënt",
-    "activeRiskFlag": "Actieve risicomelding",
-    "viewDetails": "Details bekijken"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Gem. stemming",
@@ -3150,11 +3047,7 @@
     "meta": {
       "title": "Welkom bij Theralink. Therapeut",
       "description": "Ontdek waarmee Theralink u helpt."
-    },
-    "eyebrow": "Welkom bij Theralink",
-    "heading": "Uw console staat klaar.",
-    "body": "Neem een moment wanneer u er klaar voor bent. Alles is voor u ingesteld.",
-    "openConsole": "Mijn console openen"
+    }
   },
   "currencyOptions": {
     "GBP": "GBP, {{symbol}} Brits pond",

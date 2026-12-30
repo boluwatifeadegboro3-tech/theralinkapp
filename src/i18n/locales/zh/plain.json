@@ -6264,5 +6264,21 @@
   "Change photo": "更换照片",
   "Something else": "其他",
   "Add your pronouns": "添加你的人称代词",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "通过审核后，你可以在个人资料中添加视频、链接和更多执业信息。"
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "通过审核后，你可以在个人资料中添加视频、链接和更多执业信息。",
+  "Check-up results": "评估结果",
+  "None shared yet": "尚未分享任何内容",
+  "{{score}} of {{max}}": "{{score}} 分（满分 {{max}}）",
+  "Reported thoughts of death or of hurting themselves": "报告有想到死亡或伤害自己的念头",
+  "What they want help with": "他们希望得到帮助的方面",
+  "Steps they finished": "他们完成的步骤",
+  "Practices you sent": "您发送的练习",
+  "Write something down while you talk": "边聊边记点什么",
+  "Open the full page for {{name}}": "打开{{name}}的完整页面",
+  "You're approved, <name>{{name}}</name>.": "您已通过审核，<name>{{name}}</name>。",
+  "You're approved.": "您已通过审核。",
+  "Clients can find you now. Start by setting the hours you work.": "来访者现在可以找到您了。先设置您的工作时间吧。",
+  "Set my hours": "设置我的时间",
+  "You're not connected to this person": "您与此人没有建立联系",
+  "Only people you are connected to now have a page here.": "只有目前与您建立联系的人在这里才有页面。",
+  "See your clients": "查看您的来访者"
 }

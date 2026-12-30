@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Nästan varje dag"
   },
   "results": {
-    "title": "Dina resultat",
     "score": "Poäng",
     "severity": "Allvarlighetsgrad",
     "minimal": "Minimal",
@@ -39,20 +38,13 @@
     "improvement": "Förbättring",
     "decline": "Försämring",
     "noChange": "Ingen förändring",
-    "yourScore": "Din poäng",
     "zoneHealthy": "Hälsosam",
-    "trendImproving": "Förbättras",
-    "trendNeedsAttention": "Behöver uppmärksamhet",
-    "trendStable": "Stabil",
-    "subscaleScores": "Delskalepoäng",
     "dass21Norm": "Poängen fördubblas för att matcha DASS-42-normen (×2-multiplikator tillämpad)",
     "subscaleDepression": "Depression",
     "subscaleAnxiety": "Ångest",
     "subscaleStress": "Stress",
     "yourResponses": "Dina svar",
     "notAvailable": "Ej tillgängligt",
-    "disclaimerLabel": "Friskrivning:",
-    "disclaimerText": "Detta screeninginstrument är inte ett diagnostiskt instrument. Resultaten bör diskuteras med en kvalificerad vårdgivare för korrekt utvärdering och behandlingsrekommendationer.",
     "selfHarmTitle": "Du har berättat att du har haft tankar på att skada dig själv",
     "selfHarmBody": "Tack för att du är ärlig. Du förtjänar stöd med det här, oavsett vad din poäng säger. Prata med någon i dag. Om du kanske kommer att agera på de här tankarna, ring nödnumret nu.",
     "selfHarmPlan": "Öppna krishjälp och min krishanteringsplan"
@@ -69,10 +61,6 @@
     "text": "Dessa bedömningar är endast avsedda för screening och utgör inte en medicinsk diagnos. Rådfråga en vårdprofessional för korrekt utvärdering."
   },
   "history": {
-    "cardTitle": "Bedömningshistorik",
-    "countLabel": "{{count}} {{name}}-bedömningar",
-    "noneYet": "Inga {{name}}-bedömningar än",
-    "takeFirst": "Gör din första bedömning",
     "scoreLabel": "Poäng: {{score}}/{{max}}"
   },
   "questionnaire": {

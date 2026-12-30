@@ -131,100 +131,12 @@
     "filterQuiet": "Im lặng"
   },
   "clientDetail": {
-    "openWorkspace": "Không gian làm việc",
-    "loadingCommunication": "Đang tải liên lạc...",
-    "chatWith": "Trò chuyện với {{name}}",
-    "videoSessions": "Buổi trị liệu video",
-    "scheduleSession": "Lên lịch buổi trị liệu",
-    "loadingSessions": "Đang tải các buổi trị liệu...",
-    "noUpcomingSessions": "Không có buổi trị liệu sắp tới",
-    "scheduleFirstSession": "Lên lịch buổi trị liệu đầu tiên của bạn",
-    "noAssessmentsYet": "Chưa có đánh giá lâm sàng nào",
-    "noAssessmentsBody": "Khách hàng này chưa hoàn thành đánh giá PHQ-9 hoặc GAD-7 nào.",
-    "phq9": "PHQ-9 (Trầm cảm)",
-    "gad7": "GAD-7 (Lo âu)",
-    "trend": {
-      "improving": "↓ Đang cải thiện",
-      "worsening": "↑ Đang xấu đi",
-      "stable": "→ Ổn định"
-    },
-    "accessDeniedTitle": "Truy cập bị từ chối",
-    "accessDeniedDesc": "Bạn không có quyền truy cập dữ liệu của khách hàng này.",
-    "insightFallback": "Thông tin chi tiết",
-    "sessionPrepUnavailableTitle": "Chuẩn bị AI không khả dụng",
-    "sessionPrepUnavailableDesc": "Khách hàng này đã tắt chia sẻ AI với chuyên gia trị liệu của họ.",
     "errorTitle": "Lỗi",
-    "sessionPrepErrorDesc": "Không thể tạo bản chuẩn bị buổi trị liệu. Vui lòng thử lại.",
-    "cantLoadClient": "Chúng tôi không thể tải khách hàng này ngay bây giờ",
-    "cantLoadClientFallback": "Bạn có thể không có quyền truy cập khách hàng này, hoặc liên kết đã lỗi thời.",
-    "backToConsole": "Quay lại bảng điều khiển của tôi",
-    "tryAgain": "Thử lại",
-    "back": "Quay lại",
     "clientFallback": "Khách hàng",
-    "external": "Bên ngoài",
-    "generating": "Đang tạo...",
-    "sessionPrep": "Chuẩn bị buổi trị liệu",
-    "activeRiskFlag": "Cảnh báo rủi ro đang hoạt động",
-    "activeRiskFlagBody": "Khách hàng này đã được đánh dấu là có rủi ro tiềm ẩn. Hãy xem xét kỹ hoạt động gần đây của họ.",
-    "stats": {
-      "latestMood": "Tâm trạng gần nhất",
-      "checkInsLabel": "Điểm danh (30 ngày)",
-      "modulesDone": "Học phần đã hoàn thành",
-      "pendingTasks": "Nhiệm vụ đang chờ"
-    },
-    "externalBanner": "Đây là khách hàng bên ngoài chưa đăng ký trên Theralink. Ghi chú buổi trị liệu, bài được giao và đặt lịch đều dùng được đầy đủ. Dữ liệu check-in, hoạt động sức khỏe tinh thần và nhắn tin trong ứng dụng cần có tài khoản Theralink.",
-    "tabs": {
-      "overview": "Tổng quan",
-      "assessments": "Đánh giá",
-      "chat": "Trò chuyện",
-      "checkins": "Điểm danh",
-      "assignments": "Bài tập",
-      "notes": "Ghi chú buổi trị liệu",
-      "progress": "Tiến trình",
-      "beforeSession": "Trước buổi tới"
-    },
-    "theraNoticed": "Thera đã nhận thấy",
-    "theraNoticedDesc": "Các khuôn mẫu gần đây xuất hiện từ hoạt động của khách hàng này.",
-    "thirtyDayTrend": "Xu hướng 30 ngày",
-    "mood": "Tâm trạng",
-    "stress": "Căng thẳng",
-    "focusAreas": "Lĩnh vực tập trung",
-    "focusAreasDesc": "Điều khách hàng của bạn hiện đã đánh dấu là trọng tâm của họ",
-    "focusAreasUpdated": " — cập nhật {{date}}",
-    "clientGoals": "Mục tiêu khách hàng",
-    "clientGoalsDesc": "Được thiết lập một lần khi đăng ký — có thể không phản ánh trọng tâm hiện tại của họ.",
-    "recentActions": "Hành động gần đây",
-    "recentActionsDesc": "Những gì họ đã làm giữa các buổi trị liệu, và liệu nó có giúp ích hay không.",
     "helped": "Đã giúp ích",
     "didntHelp": "Không giúp ích",
-    "recentActivity": "Hoạt động gần đây",
-    "moduleFallback": "Học phần",
-    "completedOn": "Hoàn thành {{date}}",
-    "noRecentModuleCompletions": "Không có học phần nào hoàn thành gần đây",
-    "noCheckInsYet": "Chưa có lượt điểm danh nào",
-    "noCheckInsBody": "Khách hàng này chưa gửi lượt điểm danh nào trong 30 ngày qua.",
-    "noAssignments": "Không có bài tập nào",
-    "noAssignmentsBody": "Bạn chưa tạo bài tập nào cho khách hàng này.",
-    "createAssignment": "Tạo bài tập",
-    "createdLabel": "Tạo lúc: {{date}}",
-    "dueLabel": "Hạn: {{date}}",
-    "completedLabel": "Hoàn thành: {{date}}",
-    "clientNotesLabel": "Ghi chú khách hàng:",
-    "trackProgress": "Tiến trình hành trình",
-    "noTrackProgress": "Chưa có tiến trình hành trình nào",
-    "trackFallback": "Hành trình",
-    "active": "Đang hoạt động",
-    "paused": "Tạm dừng",
-    "moduleCompletions": "Học phần đã hoàn thành",
-    "noModulesCompleted": "Chưa hoàn thành học phần nào",
-    "completedColonModule": "Hoàn thành: {{title}}",
-    "startedColonTrack": "Bắt đầu: {{name}}",
-    "loadFailedFallback": "Đã xảy ra sự cố khi tải khách hàng này.",
-    "missingIdError": "Liên kết khách hàng này thiếu ID.",
     "loadAllFailedDesc": "Đã xảy ra lỗi khi tải thông tin chi tiết của khách hàng này. Vui lòng thử lại.",
-    "assessmentHistory": "Lịch sử đánh giá",
     "intakeForm": {
-      "heading": "Mẫu tiếp nhận",
       "notSubmitted": "Khách hàng này chưa gửi mẫu tiếp nhận.",
       "submittedOn": "Đã gửi {{date}}",
       "fields": {
@@ -238,7 +150,6 @@
       "notAnswered": "Chưa trả lời"
     },
     "flagConcern": "Gắn cờ mối lo ngại",
-    "notesAndPlan": "Không gian làm việc",
     "panel": {
       "assignExercise": "Giao bài tập",
       "more": "Thêm",
@@ -255,8 +166,7 @@
       "openWorkspace": "Mở toàn bộ không gian làm việc",
       "workspaceHint": "Mẫu tiếp nhận, ghi chú, check-in và thanh toán nằm trong không gian làm việc."
     },
-    "flagsMissing": "Không tải được cảnh báo an toàn. Đừng hiểu là mọi thứ đều ổn.",
-    "detailsMissing": "Một số thông tin của khách hàng này chưa tải được, có thể gồm cả cảnh báo an toàn. Đừng hiểu trang này là mọi thứ đều ổn."
+    "flagsMissing": "Không tải được cảnh báo an toàn. Đừng hiểu là mọi thứ đều ổn."
   },
   "invite": {
     "title": "Mời khách hàng",
@@ -1213,10 +1123,6 @@
     "nameLabel": "Tên",
     "countryLabel": "Quốc gia"
   },
-  "clientTimeline": {
-    "title": "Dòng thời gian khách hàng",
-    "noActivity": "Chưa có hoạt động nào"
-  },
   "clientTriageList": {
     "heading": "Cần chú ý",
     "moreCount": "+{{count}} nữa",
@@ -1246,10 +1152,6 @@
     "title": "Chứng chỉ đang được xác minh lại",
     "onDate": " vào {{date}}",
     "body": "Bạn đã cập nhật một thông tin đã xác minh{{dateSuffix}}. Hồ sơ của bạn vẫn hiển thị công khai trong khi đội ngũ lâm sàng của chúng tôi xem xét thay đổi — thường trong vài phút, tối đa 24 giờ."
-  },
-  "feelingTagCloud": {
-    "title": "Khuôn mẫu cảm xúc",
-    "noData": "Chưa có dữ liệu cảm xúc"
   },
   "firstClientGuide": {
     "eyebrow": "Một bước để bắt đầu",
@@ -1355,11 +1257,6 @@
     "safetyDescShort": "Khuyên dùng.",
     "addWindow": "Thêm khung giờ rảnh",
     "savesInstantly": "Các mục này được lưu ngay."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Khách hàng",
-    "activeRiskFlag": "Cảnh báo rủi ro đang hoạt động",
-    "viewDetails": "Xem chi tiết"
   },
   "sessionRequestsCard": {
     "filterAll": "Tất cả",
@@ -2403,11 +2300,7 @@
     "meta": {
       "title": "Chào mừng đến với Theralink. Chuyên gia trị liệu",
       "description": "Xem Theralink giúp bạn làm được gì."
-    },
-    "eyebrow": "Chào mừng đến với Theralink",
-    "heading": "Bảng điều khiển của bạn đã sẵn sàng.",
-    "body": "Hãy dành chút thời gian khi bạn sẵn sàng. Mọi thứ đã được thiết lập cho bạn.",
-    "openConsole": "Mở bảng điều khiển của tôi"
+    }
   },
   "marketplace": {
     "therapistFallback": "Nhà trị liệu",

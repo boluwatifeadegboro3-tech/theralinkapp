@@ -25,7 +25,6 @@
     "nearlyEveryDay": "ほとんど毎日"
   },
   "results": {
-    "title": "あなたの結果",
     "score": "スコア",
     "severity": "重症度レベル",
     "minimal": "最小限",
@@ -39,20 +38,13 @@
     "improvement": "改善",
     "decline": "悪化",
     "noChange": "変化なし",
-    "yourScore": "あなたのスコア",
     "zoneHealthy": "健康的",
-    "trendImproving": "改善中",
-    "trendNeedsAttention": "注意が必要",
-    "trendStable": "安定",
-    "subscaleScores": "サブスケールスコア",
     "dass21Norm": "DASS-42の基準に合わせるためスコアは2倍になっています（×2の乗数を適用）",
     "subscaleDepression": "うつ病",
     "subscaleAnxiety": "不安",
     "subscaleStress": "ストレス",
     "yourResponses": "あなたの回答",
     "notAvailable": "該当なし",
-    "disclaimerLabel": "免責事項：",
-    "disclaimerText": "このスクリーニングツールは診断機器ではありません。適切な評価と治療の推奨事項については、資格のある医療従事者と結果について相談してください。",
     "selfHarmTitle": "自分を傷つけたいという考えがあったと教えてくれました",
     "selfHarmBody": "正直に話してくれてありがとうございます。スコアがどうであれ、あなたはこのことでサポートを受けてよいのです。今日、誰かに話してください。その考えを行動に移してしまうかもしれない場合は、今すぐ緊急通報サービスに電話してください。",
     "selfHarmPlan": "危機の支援と安全プランを開く"
@@ -69,10 +61,6 @@
     "text": "これらのアセスメントはスクリーニングのみを目的としており、医学的診断を構成するものではありません。適切な評価については、医療専門家にご相談ください。"
   },
   "history": {
-    "cardTitle": "評価の履歴",
-    "countLabel": "{{count}}件の{{name}}評価",
-    "noneYet": "まだ{{name}}の評価はありません",
-    "takeFirst": "最初の評価を受ける",
     "scoreLabel": "スコア：{{score}}/{{max}}"
   },
   "questionnaire": {

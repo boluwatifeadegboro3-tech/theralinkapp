@@ -6264,5 +6264,21 @@
   "Change photo": "ছবি বদলান",
   "Something else": "অন্য কিছু",
   "Add your pronouns": "আপনার সর্বনাম যোগ করুন",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "অনুমোদন পাওয়ার পর আপনি আপনার প্রোফাইল থেকে ভিডিও, লিঙ্ক ও আপনার প্র্যাকটিস সম্পর্কে আরও তথ্য যোগ করতে পারবেন।"
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "অনুমোদন পাওয়ার পর আপনি আপনার প্রোফাইল থেকে ভিডিও, লিঙ্ক ও আপনার প্র্যাকটিস সম্পর্কে আরও তথ্য যোগ করতে পারবেন।",
+  "Check-up results": "চেক-আপের ফলাফল",
+  "None shared yet": "এখনও কিছু শেয়ার করা হয়নি",
+  "{{score}} of {{max}}": "{{max}}-এর মধ্যে {{score}}",
+  "Reported thoughts of death or of hurting themselves": "মৃত্যু বা নিজেকে আঘাত করার চিন্তার কথা জানিয়েছেন",
+  "What they want help with": "যে বিষয়ে তাঁরা সাহায্য চান",
+  "Steps they finished": "তাঁরা যে ধাপগুলো শেষ করেছেন",
+  "Practices you sent": "আপনার পাঠানো অনুশীলন",
+  "Write something down while you talk": "কথা বলতে বলতে কিছু লিখে রাখুন",
+  "Open the full page for {{name}}": "{{name}}-এর পুরো পৃষ্ঠা খুলুন",
+  "You're approved, <name>{{name}}</name>.": "আপনি অনুমোদিত, <name>{{name}}</name>।",
+  "You're approved.": "আপনি অনুমোদিত।",
+  "Clients can find you now. Start by setting the hours you work.": "ক্লায়েন্টরা এখন আপনাকে খুঁজে পাবেন। আপনার কাজের সময় ঠিক করে শুরু করুন।",
+  "Set my hours": "আমার সময় ঠিক করুন",
+  "You're not connected to this person": "আপনি এই ব্যক্তির সঙ্গে সংযুক্ত নন",
+  "Only people you are connected to now have a page here.": "শুধু যাঁদের সঙ্গে আপনি এখন সংযুক্ত, তাঁদের পৃষ্ঠাই এখানে আছে।",
+  "See your clients": "আপনার ক্লায়েন্টদের দেখুন"
 }

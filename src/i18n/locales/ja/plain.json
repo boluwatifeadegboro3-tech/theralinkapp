@@ -6264,5 +6264,21 @@
   "Change photo": "写真を変更",
   "Something else": "その他",
   "Add your pronouns": "代名詞を追加",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "承認後は、プロフィールから動画やリンク、診療についての詳しい情報を追加できます。"
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "承認後は、プロフィールから動画やリンク、診療についての詳しい情報を追加できます。",
+  "Check-up results": "チェックの結果",
+  "None shared yet": "まだ共有されていません",
+  "{{score}} of {{max}}": "{{max}}点中{{score}}点",
+  "Reported thoughts of death or of hurting themselves": "死や自傷についての考えがあると回答しました",
+  "What they want help with": "助けがほしいこと",
+  "Steps they finished": "終えたステップ",
+  "Practices you sent": "あなたが送った練習",
+  "Write something down while you talk": "話しながらメモできます",
+  "Open the full page for {{name}}": "{{name}}さんのページ全体を開く",
+  "You're approved, <name>{{name}}</name>.": "承認されました、<name>{{name}}</name>さん。",
+  "You're approved.": "承認されました。",
+  "Clients can find you now. Start by setting the hours you work.": "クライアントがあなたを見つけられるようになりました。まず勤務時間を設定しましょう。",
+  "Set my hours": "勤務時間を設定",
+  "You're not connected to this person": "この方とはつながっていません",
+  "Only people you are connected to now have a page here.": "ここにページがあるのは、現在つながっている方だけです。",
+  "See your clients": "クライアントを見る"
 }

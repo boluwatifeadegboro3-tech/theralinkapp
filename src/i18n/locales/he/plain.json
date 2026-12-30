@@ -6264,5 +6264,21 @@
   "Change photo": "החלפת תמונה",
   "Something else": "משהו אחר",
   "Add your pronouns": "הוספת לשון הפנייה שלכם",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "אחרי האישור תוכלו להוסיף מהפרופיל סרטון, קישורים ועוד פרטים על הפרקטיקה שלכם."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "אחרי האישור תוכלו להוסיף מהפרופיל סרטון, קישורים ועוד פרטים על הפרקטיקה שלכם.",
+  "Check-up results": "תוצאות הבדיקות",
+  "None shared yet": "עדיין לא שותף דבר",
+  "{{score}} of {{max}}": "{{score}} מתוך {{max}}",
+  "Reported thoughts of death or of hurting themselves": "דווח על מחשבות על מוות או על פגיעה עצמית",
+  "What they want help with": "במה הם רוצים עזרה",
+  "Steps they finished": "צעדים שהם סיימו",
+  "Practices you sent": "תרגולים ששלחת",
+  "Write something down while you talk": "אפשר לרשום משהו תוך כדי השיחה",
+  "Open the full page for {{name}}": "פתיחת העמוד המלא של {{name}}",
+  "You're approved, <name>{{name}}</name>.": "הבקשה שלך אושרה, <name>{{name}}</name>.",
+  "You're approved.": "הבקשה שלך אושרה.",
+  "Clients can find you now. Start by setting the hours you work.": "לקוחות יכולים למצוא אותך עכשיו. כדאי להתחיל בקביעת שעות העבודה שלך.",
+  "Set my hours": "קביעת השעות שלי",
+  "You're not connected to this person": "אין לך קשר פעיל עם האדם הזה",
+  "Only people you are connected to now have a page here.": "רק לאנשים שיש לך קשר פעיל איתם כרגע יש כאן עמוד.",
+  "See your clients": "הצגת הלקוחות שלך"
 }

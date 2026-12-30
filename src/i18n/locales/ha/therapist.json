@@ -229,101 +229,13 @@
     "filterQuiet": "Shiru"
   },
   "clientDetail": {
-    "openWorkspace": "Wurin Aiki",
     "flagConcern": "Yiwa damuwa tuta",
-    "loadingCommunication": "Ana loda sadarwa...",
-    "chatWith": "Yi hira da {{name}}",
-    "videoSessions": "Zamuna Na Bidiyo",
-    "scheduleSession": "Tsara Zaman",
-    "loadingSessions": "Ana loda zamuna...",
-    "noUpcomingSessions": "Babu zamuna masu zuwa",
-    "scheduleFirstSession": "Tsara zamanka na farko",
-    "noAssessmentsYet": "Babu bincike na asibiti tukuna",
-    "noAssessmentsBody": "Wannan abokin ciniki bai kammala wani bincike na PHQ-9 ko GAD-7 ba.",
-    "phq9": "PHQ-9 (Baƙin Ciki)",
-    "gad7": "GAD-7 (Damuwa)",
-    "trend": {
-      "improving": "↓ Ana Inganta",
-      "worsening": "↑ Ana Muni",
-      "stable": "→ Daidaito"
-    },
-    "accessDeniedTitle": "An ƙi samun dama",
-    "accessDeniedDesc": "Ba ka da damar shiga bayanin wannan abokin ciniki ba.",
-    "insightFallback": "Fahimta",
-    "sessionPrepUnavailableTitle": "Shirin AI bata samuwa ba",
-    "sessionPrepUnavailableDesc": "Wannan abokin ciniki ya kashe raba AI da mai ba da shawarwarin kwantar da hankali nasa.",
     "errorTitle": "Kuskure",
-    "sessionPrepErrorDesc": "An kasa ƙirƙirar shirin zaman. Don Allah a sake gwadawa.",
-    "cantLoadClient": "Ba za mu iya loda wannan abokin ciniki a yanzu ba",
-    "cantLoadClientFallback": "Ba ka da damar shiga wannan abokin ciniki, ko hanyar ta tsufa.",
-    "backToConsole": "Koma zuwa taronmu",
-    "tryAgain": "Sake gwadawa",
-    "back": "Baya",
     "clientFallback": "Abokin Ciniki",
-    "external": "Na Waje",
-    "generating": "Ana ƙirƙirawa...",
-    "sessionPrep": "Shirin Zaman",
-    "activeRiskFlag": "Tutar Haɗari Mai Aiki",
-    "activeRiskFlagBody": "An yiwa wannan abokin ciniki tuta don haɗari mai yiwuwa. Bitar ayyukansa na kwanan nan a hankali.",
-    "stats": {
-      "latestMood": "Yanayin Rai Na Ƙarshe",
-      "checkInsLabel": "Rajistoci (kwana 30)",
-      "modulesDone": "Sassan Da Aka Kammala",
-      "pendingTasks": "Ayyuka A Jira"
-    },
-    "externalBanner": "Wannan abokin ciniki ne na waje da bai yi rajista a Theralink ba. Bayanan zama, ayyuka, da tsara lokaci duk suna samuwa. Bayanan rajistoci, ayyukan lafiyar rai da saƙonnin cikin manhaja suna buƙatar asusun Theralink.",
-    "tabs": {
-      "overview": "Bayyani",
-      "assessments": "Bincike",
-      "chat": "Hira",
-      "checkins": "Rajistoci",
-      "assignments": "Ayyuka",
-      "notes": "Bayanan Zaman",
-      "progress": "Ci Gaba",
-      "beforeSession": "Kafin zama na gaba"
-    },
-    "theraNoticed": "Thera ta lura",
-    "theraNoticedDesc": "Alamun kwanan nan daga ayyukan wannan abokin ciniki.",
-    "thirtyDayTrend": "Yanayin Kwana 30",
-    "mood": "Yanayin Rai",
-    "stress": "Matsin Lamba",
-    "focusAreas": "Wuraren Mayar Hankali",
-    "focusAreasDesc": "Abin da abokin cinikinka ya sanya a matsayin mayar hankalinsa a yanzu",
-    "focusAreasUpdated": " · an sabunta {{date}}",
-    "clientGoals": "Manufofin Abokin Ciniki",
-    "clientGoalsDesc": "An saita sau ɗaya a lokacin rajista. Na iya kada su nuna mayar hankalinsu na yanzu.",
-    "recentActions": "Ayyukan kwanan nan",
-    "recentActionsDesc": "Abin da suka yi tsakanin zamuna, da ko ya taimaka.",
     "helped": "Ya Taimaka",
     "didntHelp": "Bai Taimaka Ba",
-    "recentActivity": "Ayyukan Kwanan Nan",
-    "moduleFallback": "Sashe",
-    "completedOn": "An kammala {{date}}",
-    "noRecentModuleCompletions": "Babu kammala sashe kwanan nan",
-    "noCheckInsYet": "Babu rajistoci tukuna",
-    "noCheckInsBody": "Wannan abokin ciniki bai miƙa wata rajista a kwana 30 da suka gabata ba.",
-    "noAssignments": "Babu ayyuka",
-    "noAssignmentsBody": "Baka ƙirƙiri wani aiki ga wannan abokin ciniki tukuna ba.",
-    "createAssignment": "Ƙirƙiri Aiki",
-    "createdLabel": "An Ƙirƙira: {{date}}",
-    "dueLabel": "Dole Kafin: {{date}}",
-    "completedLabel": "An Kammala: {{date}}",
-    "clientNotesLabel": "Bayanan abokin ciniki:",
-    "trackProgress": "Ci Gaban Hanya",
-    "noTrackProgress": "Babu ci gaban hanya tukuna",
-    "trackFallback": "Hanya",
-    "active": "Mai Aiki",
-    "paused": "An Dakata",
-    "moduleCompletions": "Sassan Da Aka Kammala",
-    "noModulesCompleted": "Babu sassan da aka kammala tukuna",
-    "completedColonModule": "An Kammala: {{title}}",
-    "startedColonTrack": "An Fara: {{name}}",
-    "loadFailedFallback": "Wani abu bai yi daidai ba yayin loda wannan abokin ciniki.",
-    "missingIdError": "Wannan hanyar abokin ciniki tana rasa ID.",
     "loadAllFailedDesc": "Wani abu bai yi daidai ba yayin loda bayanan wannan abokin ciniki. Don Allah a sake gwadawa.",
-    "assessmentHistory": "Tarihin Bincike",
     "intakeForm": {
-      "heading": "Fom na shigowa",
       "notSubmitted": "Wannan abokin ciniki bai miƙa fom na shigowarsa tukuna ba.",
       "submittedOn": "An miƙa {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "Shekaru",
       "notAnswered": "Ba a amsa ba"
     },
-    "notesAndPlan": "Wurin Aiki",
     "panel": {
       "assignExercise": "Ba da atisaye",
       "more": "Ƙari",
@@ -353,8 +264,7 @@
       "openWorkspace": "Buɗe cikakken wurin aiki",
       "workspaceHint": "Fom na shiga, bayanai, rajistoci da biyan kuɗi suna cikin wurin aiki."
     },
-    "flagsMissing": "Ba a iya loda tutocin aminci ba. Kada ka ɗauki wannan a matsayin babu matsala.",
-    "detailsMissing": "Ba a iya loda wasu bayanan wannan abokin ciniki ba, waɗanda ke iya haɗawa da tutocin aminci. Kada ka ɗauki wannan shafi a matsayin babu matsala."
+    "flagsMissing": "Ba a iya loda tutocin aminci ba. Kada ka ɗauki wannan a matsayin babu matsala."
   },
   "invitationsPage": {
     "pageTitle": "Gayyatoƙina · Theralink",
@@ -1205,10 +1115,6 @@
     "nameLabel": "Suna",
     "countryLabel": "Ƙasa"
   },
-  "clientTimeline": {
-    "title": "Jerin Lokacin Abokin Ciniki",
-    "noActivity": "Babu ayyuka tukuna"
-  },
   "clientTriageList": {
     "heading": "Suna Buƙatar Kulawa",
     "moreCount": "+{{count}} ƙari",
@@ -1238,10 +1144,6 @@
     "title": "Takardun shaida ƙarƙashin sake tabbatarwa",
     "onDate": " a {{date}}",
     "body": "Ka sabunta bayani da aka tabbatar{{dateSuffix}}. Bayanin kai naka na ci gaba da aiki yayin da ƙungiyar asibitinmu take bitar canjin. Yawanci cikin daƙiƙoƙi, har zuwa awa 24."
-  },
-  "feelingTagCloud": {
-    "title": "Alamun Ji",
-    "noData": "Babu bayanin ji tukuna"
   },
   "firstClientGuide": {
     "eyebrow": "Mataki guda don farawa",
@@ -1347,11 +1249,6 @@
     "safetyDescShort": "An ba da shawarar haka.",
     "addWindow": "Ƙara lokacin da kake samuwa",
     "savesInstantly": "Waɗannan suna ajiyuwa nan take."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Abokin Ciniki",
-    "activeRiskFlag": "Tutar haɗari mai aiki",
-    "viewDetails": "Duba Bayani"
   },
   "sessionRequestsCard": {
     "filterAll": "Duka",
@@ -2387,11 +2284,7 @@
     "meta": {
       "title": "Barka da zuwa Theralink. Mai Ba da Shawarwarin Kwantar da Hankali",
       "description": "Duba abin da Theralink take taimaka maka yi."
-    },
-    "eyebrow": "Barka da zuwa Theralink",
-    "heading": "Taronku a shirye yake.",
-    "body": "Ɗauki ɗan lokaci lokacin da ka shirya. An saita komai gareka.",
-    "openConsole": "Buɗe taroni"
+    }
   },
   "marketplace": {
     "therapistFallback": "Mai Ba da Shawarwarin Kwantar da Hankali",

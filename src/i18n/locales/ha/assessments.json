@@ -25,7 +25,6 @@
     "nearlyEveryDay": "Kusan kowace rana"
   },
   "results": {
-    "title": "Sakamakonka",
     "score": "Maki",
     "severity": "Matakin Tsanani",
     "minimal": "Mafi Ƙasa",
@@ -39,20 +38,13 @@
     "improvement": "Ci Gaba",
     "decline": "Raguwa",
     "noChange": "Babu Canji",
-    "yourScore": "Makin Ka",
     "zoneHealthy": "Mai Lafiya",
-    "trendImproving": "Yana Ci Gaba",
-    "trendNeedsAttention": "Yana Buƙatar Kulawa",
-    "trendStable": "Mai Daidaito",
-    "subscaleScores": "Makin Ƴan-Sikeli",
     "dass21Norm": "An ninka makin biyu domin dacewa da ma'aunin DASS-42 (an ninka shi ×2)",
     "subscaleDepression": "Baƙin Ciki",
     "subscaleAnxiety": "Damuwa",
     "subscaleStress": "Matsin Lamba",
     "yourResponses": "Amsoshinka",
     "notAvailable": "Babu",
-    "disclaimerLabel": "Sanarwa:",
-    "disclaimerText": "Wannan kayan aikin bincike ba kayan aikin gano cuta ba ne. Ya kamata a tattauna sakamako da ƙwararren likitan lafiya mai cancanta domin kimantawa da shawarwarin magani daidai.",
     "selfHarmTitle": "Ka gaya mana cewa ka yi tunanin cutar da kanka",
     "selfHarmBody": "Na gode da faɗin gaskiya. Ka cancanci samun tallafi a kan wannan, ko mene ne makinka. Don Allah ka yi magana da wani yau. Idan kana iya aikata waɗannan tunanin, kira hidimomin gaggawa yanzu.",
     "selfHarmPlan": "Buɗe taimakon gaggawa da shirin amincina"
@@ -69,10 +61,6 @@
     "text": "Waɗannan binciken don gwaji ne kawai kuma ba su zama gano cuta ta likitanci ba. Don Allah a tuntuɓi ƙwararren likitan lafiya don kimantawa daidai."
   },
   "history": {
-    "cardTitle": "Tarihin Bincike",
-    "countLabel": "Bincike {{count}} na {{name}}",
-    "noneYet": "Babu bincike na {{name}} tukuna",
-    "takeFirst": "Yi Bincikenka na Farko",
     "scoreLabel": "Maki: {{score}}/{{max}}"
   },
   "questionnaire": {

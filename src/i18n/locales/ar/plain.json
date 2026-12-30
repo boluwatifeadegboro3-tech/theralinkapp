@@ -6264,5 +6264,21 @@
   "Change photo": "تغيير الصورة",
   "Something else": "شيء آخر",
   "Add your pronouns": "أضف ضمائرك",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "بعد الموافقة عليك، يمكنك إضافة فيديو وروابط ومزيد من التفاصيل عن ممارستك من ملفك الشخصي."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "بعد الموافقة عليك، يمكنك إضافة فيديو وروابط ومزيد من التفاصيل عن ممارستك من ملفك الشخصي.",
+  "Check-up results": "نتائج الفحوصات",
+  "None shared yet": "لم تتم مشاركة أي شيء بعد",
+  "{{score}} of {{max}}": "{{score}} من {{max}}",
+  "Reported thoughts of death or of hurting themselves": "أبلغ عن أفكار بالموت أو بإيذاء النفس",
+  "What they want help with": "ما يريدون المساعدة فيه",
+  "Steps they finished": "الخطوات التي أنهوها",
+  "Practices you sent": "التمارين التي أرسلتها",
+  "Write something down while you talk": "اكتب شيئًا أثناء حديثكما",
+  "Open the full page for {{name}}": "افتح الصفحة الكاملة لـ {{name}}",
+  "You're approved, <name>{{name}}</name>.": "تمت الموافقة عليك يا <name>{{name}}</name>.",
+  "You're approved.": "تمت الموافقة عليك.",
+  "Clients can find you now. Start by setting the hours you work.": "يمكن للعملاء العثور عليك الآن. ابدأ بتحديد ساعات عملك.",
+  "Set my hours": "تحديد ساعاتي",
+  "You're not connected to this person": "لست على اتصال بهذا الشخص",
+  "Only people you are connected to now have a page here.": "الأشخاص المتصلون بك حاليًا فقط لديهم صفحة هنا.",
+  "See your clients": "عرض عملائك"
 }

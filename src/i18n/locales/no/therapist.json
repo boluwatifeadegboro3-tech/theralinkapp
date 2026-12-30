@@ -229,101 +229,13 @@
     "filterQuiet": "Stille"
   },
   "clientDetail": {
-    "openWorkspace": "Arbeidsområde",
     "flagConcern": "Flagg en bekymring",
-    "loadingCommunication": "Laster kommunikasjon...",
-    "chatWith": "Chat med {{name}}",
-    "videoSessions": "Videosamtaler",
-    "scheduleSession": "Planlegg samtale",
-    "loadingSessions": "Laster samtaler...",
-    "noUpcomingSessions": "Ingen kommende samtaler",
-    "scheduleFirstSession": "Planlegg din første samtale",
-    "noAssessmentsYet": "Ingen kliniske vurderinger ennå",
-    "noAssessmentsBody": "Denne klienten har ikke fullført noen PHQ-9- eller GAD-7-vurderinger.",
-    "phq9": "PHQ-9 (Depresjon)",
-    "gad7": "GAD-7 (Angst)",
-    "trend": {
-      "improving": "↓ Forbedres",
-      "worsening": "↑ Forverres",
-      "stable": "→ Stabil"
-    },
-    "accessDeniedTitle": "Ingen tilgang",
-    "accessDeniedDesc": "Du har ikke tilgang til denne klientens data.",
-    "insightFallback": "Innsikt",
-    "sessionPrepUnavailableTitle": "AI-forberedelse utilgjengelig",
-    "sessionPrepUnavailableDesc": "Denne klienten har slått av AI-deling med terapeuten sin.",
     "errorTitle": "Feil",
-    "sessionPrepErrorDesc": "Kunne ikke generere samtaleforberedelse. Vennligst prøv igjen.",
-    "cantLoadClient": "Vi kan ikke laste denne klienten akkurat nå",
-    "cantLoadClientFallback": "Du har kanskje ikke tilgang til denne klienten, eller lenken er utdatert.",
-    "backToConsole": "Tilbake til konsollen min",
-    "tryAgain": "Prøv igjen",
-    "back": "Tilbake",
     "clientFallback": "Klient",
-    "external": "Ekstern",
-    "generating": "Genererer...",
-    "sessionPrep": "Samtaleforberedelse",
-    "activeRiskFlag": "Aktivt risikoflagg",
-    "activeRiskFlagBody": "Denne klienten har blitt flagget for mulig risiko. Gjennomgå den nylige aktiviteten deres nøye.",
-    "stats": {
-      "latestMood": "Siste humør",
-      "checkInsLabel": "Innsjekkinger (30d)",
-      "modulesDone": "Moduler fullført",
-      "pendingTasks": "Ventende oppgaver"
-    },
-    "externalBanner": "Dette er en ekstern klient som ikke er registrert på Theralink. Samtalenotater, oppgaver og timeplanlegging er fullt tilgjengelig. Innsjekkingsdata, velværeaktivitet og meldinger i appen krever en Theralink-konto.",
-    "tabs": {
-      "overview": "Oversikt",
-      "assessments": "Vurderinger",
-      "chat": "Chat",
-      "checkins": "Innsjekkinger",
-      "assignments": "Oppgaver",
-      "notes": "Samtalenotater",
-      "progress": "Fremgang",
-      "beforeSession": "Før neste samtale"
-    },
-    "theraNoticed": "Thera la merke til",
-    "theraNoticedDesc": "Nylige mønstre hentet fra denne klientens aktivitet.",
-    "thirtyDayTrend": "30-dagers trend",
-    "mood": "Humør",
-    "stress": "Stress",
-    "focusAreas": "Fokusområder",
-    "focusAreasDesc": "Hva klienten din for øyeblikket har markert som sitt fokus",
-    "focusAreasUpdated": " · oppdatert {{date}}",
-    "clientGoals": "Klientens mål",
-    "clientGoalsDesc": "Satt én gang ved registrering. Gjenspeiler kanskje ikke nåværende fokus.",
-    "recentActions": "Nylige handlinger",
-    "recentActionsDesc": "Hva de har gjort mellom samtalene, og om det hjalp.",
     "helped": "Hjalp",
     "didntHelp": "Hjalp ikke",
-    "recentActivity": "Nylig aktivitet",
-    "moduleFallback": "Modul",
-    "completedOn": "Fullført {{date}}",
-    "noRecentModuleCompletions": "Ingen nylig fullførte moduler",
-    "noCheckInsYet": "Ingen innsjekkinger ennå",
-    "noCheckInsBody": "Denne klienten har ikke sendt inn noen innsjekkinger de siste 30 dagene.",
-    "noAssignments": "Ingen oppgaver",
-    "noAssignmentsBody": "Du har ikke opprettet noen oppgaver for denne klienten ennå.",
-    "createAssignment": "Opprett oppgave",
-    "createdLabel": "Opprettet: {{date}}",
-    "dueLabel": "Frist: {{date}}",
-    "completedLabel": "Fullført: {{date}}",
-    "clientNotesLabel": "Klientens notater:",
-    "trackProgress": "Løpsfremgang",
-    "noTrackProgress": "Ingen løpsfremgang ennå",
-    "trackFallback": "Løp",
-    "active": "Aktiv",
-    "paused": "På pause",
-    "moduleCompletions": "Fullførte moduler",
-    "noModulesCompleted": "Ingen moduler fullført ennå",
-    "completedColonModule": "Fullført: {{title}}",
-    "startedColonTrack": "Startet: {{name}}",
-    "loadFailedFallback": "Noe gikk galt under lasting av denne klienten.",
-    "missingIdError": "Denne klientlenken mangler en ID.",
     "loadAllFailedDesc": "Noe gikk galt under lasting av denne klientens detaljer. Vennligst prøv igjen.",
-    "assessmentHistory": "Vurderingshistorikk",
     "intakeForm": {
-      "heading": "Inntaksskjema",
       "notSubmitted": "Denne klienten har ikke sendt inn inntaksskjemaet sitt ennå.",
       "submittedOn": "Sendt inn {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "Alder",
       "notAnswered": "Ikke besvart"
     },
-    "notesAndPlan": "Arbeidsområde",
     "panel": {
       "assignExercise": "Tildel øvelse",
       "more": "Mer",
@@ -353,8 +264,7 @@
       "openWorkspace": "Åpne hele arbeidsområdet",
       "workspaceHint": "Kartlegging, notater, innsjekkinger og betalinger ligger i arbeidsområdet."
     },
-    "flagsMissing": "Sikkerhetsflagg kunne ikke lastes. Ikke tolk dette som at alt er i orden.",
-    "detailsMissing": "Noe av informasjonen om denne klienten kunne ikke lastes, og det kan gjelde sikkerhetsflagg. Ikke tolk denne siden som at alt er i orden."
+    "flagsMissing": "Sikkerhetsflagg kunne ikke lastes. Ikke tolk dette som at alt er i orden."
   },
   "invitationsPage": {
     "pageTitle": "Mine invitasjoner · Theralink",
@@ -1205,10 +1115,6 @@
     "nameLabel": "Navn",
     "countryLabel": "Land"
   },
-  "clientTimeline": {
-    "title": "Klienttidslinje",
-    "noActivity": "Ingen aktivitet ennå"
-  },
   "clientTriageList": {
     "heading": "Krever oppmerksomhet",
     "moreCount": "+{{count}} flere",
@@ -1238,10 +1144,6 @@
     "title": "Kvalifikasjoner under ny verifisering",
     "onDate": " den {{date}}",
     "body": "Du oppdaterte en verifisert opplysning{{dateSuffix}}. Profilen din forblir aktiv mens det kliniske teamet vårt gjennomgår endringen. Vanligvis innen minutter, opptil 24 timer."
-  },
-  "feelingTagCloud": {
-    "title": "Følelsesmønstre",
-    "noData": "Ingen følelsesdata ennå"
   },
   "firstClientGuide": {
     "eyebrow": "Ett steg for å komme i gang",
@@ -1347,11 +1249,6 @@
     "safetyDescShort": "Anbefalt.",
     "addWindow": "Legg til tilgjengelighetsvindu",
     "savesInstantly": "Disse lagres med en gang."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Klient",
-    "activeRiskFlag": "Aktivt risikoflagg",
-    "viewDetails": "Se detaljer"
   },
   "sessionRequestsCard": {
     "filterAll": "Alle",
@@ -2387,11 +2284,7 @@
     "meta": {
       "title": "Velkommen til Theralink. Terapeut",
       "description": "Se hva Theralink hjelper deg med."
-    },
-    "eyebrow": "Velkommen til Theralink",
-    "heading": "Konsollen din er klar.",
-    "body": "Ta deg tid når du er klar. Alt er satt opp for deg.",
-    "openConsole": "Åpne konsollen min"
+    }
   },
   "marketplace": {
     "therapistFallback": "Terapeut",

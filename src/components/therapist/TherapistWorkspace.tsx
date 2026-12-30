@@ -14,6 +14,9 @@ import { SessionPrepTab } from './SessionPrepTab';
 import { BetweenSessionActivity } from './BetweenSessionActivity';
 import { WorkspaceClinicalContext } from './WorkspaceClinicalContext';
 import { ClientSharedEntries } from './ClientSharedEntries';
+import { ClientCheckups } from './ClientCheckups';
+import { ClientHelpAndSteps } from './ClientHelpAndSteps';
+import { OpenSafetyFlags } from './OpenSafetyFlags';
 import { WorkspaceEmptyState } from './WorkspaceEmptyState';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
 import { CopingPlanEditor } from '@/components/coping/CopingPlanEditor';
@@ -426,6 +429,7 @@ export function TherapistWorkspace({
       {/* The person: the brief or the call, their four parts, then the two things a therapist does most. */}
       {activeTab === 'prep' && selectedClientId && user && (
         <div className="space-y-4">
+          {!selectedClient?.is_external && <OpenSafetyFlags key={`flags-${selectedClientId}`} clientUserId={selectedClientId} />}
           <BriefCard
             brief={savedBrief}
             onOpen={() => { onPrepClientSelect(selectedClientId); setActiveTab('brief'); }}
@@ -466,6 +470,12 @@ export function TherapistWorkspace({
             clientId={selectedClientId}
             clientName={selectedClient?.profile.nickname || undefined}
           />
+          {!selectedClient?.is_external && (
+            <>
+              <ClientCheckups key={`checkups-${selectedClientId}`} clientId={selectedClientId} />
+              <ClientHelpAndSteps key={`help-${selectedClientId}`} clientId={selectedClientId} />
+            </>
+          )}
           <section aria-labelledby="you-shared" className="space-y-3">
             <h2 id="you-shared" className="px-1 font-display text-[23px] leading-tight text-foreground">{t('workspace.sections.youShared', 'You shared')}</h2>
             <BetweenSessionActivity assignments={clientAssignments} compact />

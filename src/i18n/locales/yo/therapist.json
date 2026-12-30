@@ -229,101 +229,13 @@
     "filterQuiet": "Ó dákẹ́"
   },
   "clientDetail": {
-    "openWorkspace": "Ààyè Iṣẹ́",
     "flagConcern": "Ṣàmì Àníyàn Kan",
-    "loadingCommunication": "Ń kó ìbánisọ̀rọ̀ jọ...",
-    "chatWith": "Bá {{name}} sọ̀rọ̀",
-    "videoSessions": "Àwọn Ìpàdé Fídíò",
-    "scheduleSession": "Ṣètò Ìpàdé",
-    "loadingSessions": "Ń kó àwọn ìpàdé jọ...",
-    "noUpcomingSessions": "Kò sí ìpàdé tí ń bọ̀",
-    "scheduleFirstSession": "Ṣètò ìpàdé àkọ́kọ́ rẹ",
-    "noAssessmentsYet": "Kò sí àyẹ̀wò ìṣègùn síbẹ̀",
-    "noAssessmentsBody": "Alábàárà yìí kò tí ì parí àyẹ̀wò PHQ-9 tàbí GAD-7 kankan.",
-    "phq9": "PHQ-9 (Ìsoríkọ́)",
-    "gad7": "GAD-7 (Àníyàn)",
-    "trend": {
-      "improving": "↓ Ń Dára Sí I",
-      "worsening": "↑ Ń Burú Sí I",
-      "stable": "→ Dúró Ṣinṣin"
-    },
-    "accessDeniedTitle": "Ààyè Ti Kọ̀",
-    "accessDeniedDesc": "O kò ní ààyè sí dátà alábàárà yìí.",
-    "insightFallback": "Ìjìnlẹ̀ Òye",
-    "sessionPrepUnavailableTitle": "Ìmúrasílẹ̀ AI Kò Sí",
-    "sessionPrepUnavailableDesc": "Alábàárà yìí ti pa pínpín AI pẹ̀lú onímọ̀-ìtọ́jú wọn.",
     "errorTitle": "Àṣìṣe",
-    "sessionPrepErrorDesc": "Kò lè dá ìmúrasílẹ̀ ìpàdé. Jọ̀wọ́ gbìyànjú padà.",
-    "cantLoadClient": "A kò lè kó alábàárà yìí jọ báyìí",
-    "cantLoadClientFallback": "O lè má ní ààyè sí alábàárà yìí, tàbí ọ̀nà ìjápọ̀ náà ti dàgbà.",
-    "backToConsole": "Padà sí ilé-iṣẹ́ mi",
-    "tryAgain": "Gbìyànjú Padà",
-    "back": "Padà",
     "clientFallback": "Alábàárà",
-    "external": "Ní Ìta",
-    "generating": "Ń Dá...",
-    "sessionPrep": "Ìmúrasílẹ̀ Ìpàdé",
-    "activeRiskFlag": "Àmì Ewu Ń Ṣiṣẹ́",
-    "activeRiskFlagBody": "A ti ṣàmì alábàárà yìí fún ewu tí ó lè wà. Ṣàyẹ̀wò ìgbòkègbodò wọn láìpẹ́ ní pẹ̀lẹ́pẹ̀lẹ́.",
-    "stats": {
-      "latestMood": "Ìmọ̀lára Tí Ó Kẹ́yìn",
-      "checkInsLabel": "Àwọn Ìyẹ̀wò-Ìpò (ọjọ́30)",
-      "modulesDone": "Àwọn Ẹ̀kọ́ Tí Ó Parí",
-      "pendingTasks": "Àwọn Ìṣẹ́ Ní Ìdúró"
-    },
-    "externalBanner": "Alábàárà láti ìta tí kò forúkọ sílẹ̀ lórí Theralink ni èyí. Àkọsílẹ̀ ìpàdé, iṣẹ́ àṣetiléwá àti ìṣètò ìpàdé wà lódindi. Dátà ìyẹ̀wò-ìpò, ìṣe àlàáfíà àti ìránṣẹ́ inú áàpù nílò àkáǹtì Theralink.",
-    "tabs": {
-      "overview": "Ìwòye Gbogbogbò",
-      "assessments": "Àwọn Àyẹ̀wò",
-      "chat": "Ìfọ̀rọ̀wérọ̀",
-      "checkins": "Àwọn Ìyẹ̀wò-Ìpò",
-      "assignments": "Àwọn Ìṣẹ́ Àṣẹ́nilọ́wọ́",
-      "notes": "Àkọsílẹ̀ Ìpàdé",
-      "progress": "Ìtẹ̀síwájú",
-      "beforeSession": "Ṣáájú ìpàdé tókàn"
-    },
-    "theraNoticed": "Thera ṣàkíyèsí",
-    "theraNoticedDesc": "Àwọn àṣà láìpẹ́ tí ó farahàn láti ìgbòkègbodò alábàárà yìí.",
-    "thirtyDayTrend": "Àṣà Ọjọ́ 30",
-    "mood": "Ìmọ̀lára",
-    "stress": "Másùnmáwo",
-    "focusAreas": "Àwọn Àfojúsùn",
-    "focusAreasDesc": "Ohun tí alábàárà rẹ ti ṣàmì sí gẹ́gẹ́ bí àfojúsùn wọn báyìí",
-    "focusAreasUpdated": " · ti ṣe ìmúdójúiwọ̀n {{date}}",
-    "clientGoals": "Àwọn Góńgó Alábàárà",
-    "clientGoalsDesc": "Ti ṣètò lẹ́ẹ̀kan nígbà ìforúkọsílẹ̀. Lè má fihàn àfojúsùn wọn báyìí.",
-    "recentActions": "Àwọn ìgbésẹ̀ láìpẹ́",
-    "recentActionsDesc": "Ohun tí wọ́n ti ṣe láàrin àwọn ìpàdé, àti bóyá ó ràn wọ́n lọ́wọ́.",
     "helped": "Ó Ràn Lọ́wọ́",
     "didntHelp": "Kò Ràn Lọ́wọ́",
-    "recentActivity": "Ìgbòkègbodò Láìpẹ́",
-    "moduleFallback": "Ẹ̀kọ́",
-    "completedOn": "Ti Parí {{date}}",
-    "noRecentModuleCompletions": "Kò sí ẹ̀kọ́ tí ó parí láìpẹ́",
-    "noCheckInsYet": "Kò sí ìyẹ̀wò-ìpò síbẹ̀",
-    "noCheckInsBody": "Alábàárà yìí kò tí ì fi ìyẹ̀wò-ìpò kankan sílẹ̀ ní ọjọ́ 30 tí ó kọjá.",
-    "noAssignments": "Kò Sí Ìṣẹ́ Àṣẹ́nilọ́wọ́",
-    "noAssignmentsBody": "O kò tí ì dá ìṣẹ́ àṣẹ́nilọ́wọ́ kankan fún alábàárà yìí síbẹ̀.",
-    "createAssignment": "Dá Ìṣẹ́ Àṣẹ́nilọ́wọ́",
-    "createdLabel": "Ti Dá: {{date}}",
-    "dueLabel": "Yóò Dé: {{date}}",
-    "completedLabel": "Ti Parí: {{date}}",
-    "clientNotesLabel": "Àkọsílẹ̀ alábàárà:",
-    "trackProgress": "Ìtẹ̀síwájú Ìtọ́nisọ́nà",
-    "noTrackProgress": "Kò sí ìtẹ̀síwájú ìtọ́nisọ́nà síbẹ̀",
-    "trackFallback": "Ìtọ́nisọ́nà",
-    "active": "Ń Ṣiṣẹ́",
-    "paused": "Ti Dúró",
-    "moduleCompletions": "Àwọn Ẹ̀kọ́ Tí Ó Parí",
-    "noModulesCompleted": "Kò sí ẹ̀kọ́ tí ó parí síbẹ̀",
-    "completedColonModule": "Ti Parí: {{title}}",
-    "startedColonTrack": "Ti Bẹ̀rẹ̀: {{name}}",
-    "loadFailedFallback": "Nǹkan kan ṣìṣe nígbà tí a ń kó alábàárà yìí jọ.",
-    "missingIdError": "Ọ̀nà ìjápọ̀ alábàárà yìí kò ní ID.",
     "loadAllFailedDesc": "Nǹkan kan ṣìṣe nígbà tí a ń kó àwọn àlàyé alábàárà yìí jọ. Jọ̀wọ́ gbìyànjú padà.",
-    "assessmentHistory": "Ìtàn Àyẹ̀wò",
     "intakeForm": {
-      "heading": "Fọ́ọ̀mù Gbígbàlejò",
       "notSubmitted": "Alábàárà yìí kò tí ì fi fọ́ọ̀mù gbígbàlejò wọn sílẹ̀ síbẹ̀.",
       "submittedOn": "Ti Fi Sílẹ̀ {{date}}",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "Ọjọ́-orí",
       "notAnswered": "A kò dáhùn"
     },
-    "notesAndPlan": "Ààyè Iṣẹ́",
     "panel": {
       "assignExercise": "Yan Eré Ìdárayá",
       "more": "Síi",
@@ -353,8 +264,7 @@
       "openWorkspace": "Ṣí ibi iṣẹ́ lódindi",
       "workspaceHint": "Fọ́ọ̀mù ìbẹ̀rẹ̀, àkọsílẹ̀, ìyẹ̀wò-ìpò àti ìsanwó wà nínú ibi iṣẹ́."
     },
-    "flagsMissing": "Àwọn àmì ààbò kò lè ṣí. Má ṣe ka èyí sí pé kò sí ewu.",
-    "detailsMissing": "Díẹ̀ nínú ìwífún alábàárà yìí kò lè ṣí, ó sì lè ní àwọn àmì ààbò nínú. Má ṣe ka ojú ìwé yìí sí pé kò sí ewu."
+    "flagsMissing": "Àwọn àmì ààbò kò lè ṣí. Má ṣe ka èyí sí pé kò sí ewu."
   },
   "invitationsPage": {
     "pageTitle": "Àwọn Ìpè Mi · Theralink",
@@ -1205,10 +1115,6 @@
     "nameLabel": "Orúkọ",
     "countryLabel": "Orílẹ̀-èdè"
   },
-  "clientTimeline": {
-    "title": "Ìlà Àkókò Alábàárà",
-    "noActivity": "Kò sí ìgbòkègbodò síbẹ̀"
-  },
   "clientTriageList": {
     "heading": "Nílò Àfiyèsí",
     "moreCount": "+{{count}} síi",
@@ -1238,10 +1144,6 @@
     "title": "Àwọn Ìwé-Ẹ̀rí Ń Tún Fọwọ́sí",
     "onDate": " ní {{date}}",
     "body": "O ṣe ìmúdójúiwọ̀n àlàyé tí a fọwọ́sí{{dateSuffix}}. Ìwé àkọsílẹ̀ rẹ yóò ṣì ń ṣiṣẹ́ nígbà tí ẹgbẹ́ ìṣègùn wa bá ń ṣàyẹ̀wò àtúnṣe náà. Sábà láàrin ìṣẹ́jú, títí dé wákàtí 24."
-  },
-  "feelingTagCloud": {
-    "title": "Àwọn Àṣà Ìmọ̀lára",
-    "noData": "Kò sí dátà ìmọ̀lára síbẹ̀"
   },
   "firstClientGuide": {
     "eyebrow": "Ìgbésẹ̀ kan láti bẹ̀rẹ̀",
@@ -1347,11 +1249,6 @@
     "safetyDescShort": "A dámọ̀ràn rẹ̀.",
     "addWindow": "Fi àkókò tí o wà lárọ̀ọ́wọ́tó kún un",
     "savesInstantly": "Àwọn wọ̀nyí ń wọlé lójú ẹsẹ̀."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Alábàárà",
-    "activeRiskFlag": "Àmì Ewu Ń Ṣiṣẹ́",
-    "viewDetails": "Wo Àwọn Àlàyé"
   },
   "sessionRequestsCard": {
     "filterAll": "Gbogbo",
@@ -2387,11 +2284,7 @@
     "meta": {
       "title": "Káàbọ̀ Sí Theralink. Onímọ̀-Ìtọ́jú",
       "description": "Wo ohun tí Theralink ràn ọ́ lọ́wọ́ láti ṣe."
-    },
-    "eyebrow": "Káàbọ̀ Sí Theralink",
-    "heading": "Ilé-iṣẹ́ rẹ ti ṣetán.",
-    "body": "Gba àsìkò díẹ̀ nígbà tí o bá ṣetán. Ohun gbogbo ti ṣètò fún ọ.",
-    "openConsole": "Ṣí Ilé-Iṣẹ́ Mi"
+    }
   },
   "marketplace": {
     "therapistFallback": "Onímọ̀-Ìtọ́jú",

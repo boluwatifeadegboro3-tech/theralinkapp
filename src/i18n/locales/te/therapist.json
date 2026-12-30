@@ -229,101 +229,13 @@
     "filterQuiet": "నిశ్శబ్దంగా ఉన్నవారు"
   },
   "clientDetail": {
-    "openWorkspace": "వర్క్‌స్పేస్",
     "flagConcern": "ఆందోళనను గుర్తించండి",
-    "loadingCommunication": "కమ్యూనికేషన్ లోడ్ అవుతోంది...",
-    "chatWith": "{{name}}తో చాట్ చేయండి",
-    "videoSessions": "వీడియో సెషన్‌లు",
-    "scheduleSession": "సెషన్‌ను షెడ్యూల్ చేయండి",
-    "loadingSessions": "సెషన్‌లు లోడ్ అవుతున్నాయి...",
-    "noUpcomingSessions": "రాబోయే సెషన్‌లు లేవు",
-    "scheduleFirstSession": "మీ మొదటి సెషన్‌ను షెడ్యూల్ చేయండి",
-    "noAssessmentsYet": "ఇంకా క్లినికల్ అంచనాలు లేవు",
-    "noAssessmentsBody": "ఈ క్లయింట్ ఏ PHQ-9 లేదా GAD-7 అంచనాలనూ పూర్తి చేయలేదు.",
-    "phq9": "PHQ-9 (డిప్రెషన్)",
-    "gad7": "GAD-7 (ఆందోళన)",
-    "trend": {
-      "improving": "↓ మెరుగుపడుతోంది",
-      "worsening": "↑ క్షీణిస్తోంది",
-      "stable": "→ స్థిరంగా"
-    },
-    "accessDeniedTitle": "యాక్సెస్ నిరాకరించబడింది",
-    "accessDeniedDesc": "ఈ క్లయింట్ డేటాకు మీకు యాక్సెస్ లేదు.",
-    "insightFallback": "అంతర్దృష్టి",
-    "sessionPrepUnavailableTitle": "AI సన్నాహం అందుబాటులో లేదు",
-    "sessionPrepUnavailableDesc": "ఈ క్లయింట్ తమ థెరపిస్ట్‌తో AI పంచుకోవడాన్ని ఆఫ్ చేశారు.",
     "errorTitle": "లోపం",
-    "sessionPrepErrorDesc": "సెషన్ సన్నాహాన్ని రూపొందించడం విఫలమైంది. దయచేసి మళ్ళీ ప్రయత్నించండి.",
-    "cantLoadClient": "ప్రస్తుతం ఈ క్లయింట్‌ను లోడ్ చేయలేకపోతున్నాము",
-    "cantLoadClientFallback": "ఈ క్లయింట్‌కు మీకు యాక్సెస్ లేకపోవచ్చు, లేదా లింక్ పాతది కావచ్చు.",
-    "backToConsole": "నా కన్సోల్‌కు తిరిగి వెళ్ళండి",
-    "tryAgain": "మళ్ళీ ప్రయత్నించండి",
-    "back": "వెనుకకు",
     "clientFallback": "క్లయింట్",
-    "external": "బాహ్య",
-    "generating": "రూపొందిస్తోంది...",
-    "sessionPrep": "సెషన్ సన్నాహం",
-    "activeRiskFlag": "సక్రియ ప్రమాద హెచ్చరిక",
-    "activeRiskFlagBody": "ఈ క్లయింట్ సంభావ్య ప్రమాదం కోసం గుర్తించబడ్డారు. వారి ఇటీవలి కార్యకలాపాన్ని జాగ్రత్తగా సమీక్షించండి.",
-    "stats": {
-      "latestMood": "తాజా మూడ్",
-      "checkInsLabel": "చెక్-ఇన్‌లు (30రో)",
-      "modulesDone": "పూర్తయిన మాడ్యూల్స్",
-      "pendingTasks": "పెండింగ్ పనులు"
-    },
-    "externalBanner": "వీరు Theralinkలో నమోదు కాని బయటి క్లయింట్. సెషన్ గమనికలు, కేటాయింపులు మరియు షెడ్యూలింగ్ పూర్తిగా అందుబాటులో ఉన్నాయి. చెక్-ఇన్ డేటా, శ్రేయస్సు కార్యకలాపం మరియు యాప్‌లో సందేశాలకు Theralink ఖాతా అవసరం.",
-    "tabs": {
-      "overview": "అవలోకనం",
-      "assessments": "అంచనాలు",
-      "chat": "చాట్",
-      "checkins": "చెక్-ఇన్‌లు",
-      "assignments": "కేటాయింపులు",
-      "notes": "సెషన్ గమనికలు",
-      "progress": "పురోగతి",
-      "beforeSession": "తదుపరి సెషన్‌కు ముందు"
-    },
-    "theraNoticed": "Thera గమనించింది",
-    "theraNoticedDesc": "ఈ క్లయింట్ కార్యకలాపం నుండి వెల్లడైన ఇటీవలి నమూనాలు.",
-    "thirtyDayTrend": "30-రోజుల ధోరణి",
-    "mood": "మానసిక స్థితి",
-    "stress": "ఒత్తిడి",
-    "focusAreas": "ఫోకస్ ప్రాంతాలు",
-    "focusAreasDesc": "మీ క్లయింట్ ప్రస్తుతం తమ ఫోకస్‌గా గుర్తించినది",
-    "focusAreasUpdated": " · నవీకరించబడింది {{date}}",
-    "clientGoals": "క్లయింట్ లక్ష్యాలు",
-    "clientGoalsDesc": "సైన్ అప్ సమయంలో ఒకసారి నిర్ణయించబడింది. వారి ప్రస్తుత ఫోకస్‌ను ప్రతిబింబించకపోవచ్చు.",
-    "recentActions": "ఇటీవలి చర్యలు",
-    "recentActionsDesc": "సెషన్‌ల మధ్య వారు ఏమి చేశారు, మరియు అది సహాయపడిందా.",
     "helped": "సహాయపడింది",
     "didntHelp": "సహాయపడలేదు",
-    "recentActivity": "ఇటీవలి కార్యకలాపం",
-    "moduleFallback": "మాడ్యూల్",
-    "completedOn": "{{date}}న పూర్తయింది",
-    "noRecentModuleCompletions": "ఇటీవల పూర్తయిన మాడ్యూల్స్ లేవు",
-    "noCheckInsYet": "ఇంకా చెక్-ఇన్‌లు లేవు",
-    "noCheckInsBody": "ఈ క్లయింట్ గత 30 రోజుల్లో ఏ చెక్-ఇన్‌లనూ సమర్పించలేదు.",
-    "noAssignments": "అసైన్‌మెంట్‌లు లేవు",
-    "noAssignmentsBody": "మీరు ఇంకా ఈ క్లయింట్ కోసం ఏ అసైన్‌మెంట్‌లనూ సృష్టించలేదు.",
-    "createAssignment": "కేటాయింపును సృష్టించండి",
-    "createdLabel": "సృష్టించబడింది: {{date}}",
-    "dueLabel": "గడువు: {{date}}",
-    "completedLabel": "పూర్తయింది: {{date}}",
-    "clientNotesLabel": "క్లయింట్ గమనికలు:",
-    "trackProgress": "ట్రాక్ పురోగతి",
-    "noTrackProgress": "ఇంకా ట్రాక్ పురోగతి లేదు",
-    "trackFallback": "ట్రాక్ చేయండి",
-    "active": "సక్రియం",
-    "paused": "పాజ్ చేయబడింది",
-    "moduleCompletions": "మాడ్యూల్ పూర్తిలు",
-    "noModulesCompleted": "ఇంకా మాడ్యూల్స్ పూర్తి కాలేదు",
-    "completedColonModule": "పూర్తయింది: {{title}}",
-    "startedColonTrack": "ప్రారంభించారు: {{name}}",
-    "loadFailedFallback": "ఈ క్లయింట్‌ను లోడ్ చేయడంలో ఏదో తప్పు జరిగింది.",
-    "missingIdError": "ఈ క్లయింట్ లింక్‌లో ID లేదు.",
     "loadAllFailedDesc": "ఈ క్లయింట్ వివరాలను లోడ్ చేయడంలో ఏదో తప్పు జరిగింది. దయచేసి మళ్ళీ ప్రయత్నించండి.",
-    "assessmentHistory": "అంచనా చరిత్ర",
     "intakeForm": {
-      "heading": "ఇన్‌టేక్ ఫారం",
       "notSubmitted": "ఈ క్లయింట్ ఇంకా తమ ఇన్‌టేక్ ఫారంను సమర్పించలేదు.",
       "submittedOn": "{{date}}న సమర్పించబడింది",
       "fields": {
@@ -336,7 +248,6 @@
       "age": "వయస్సు",
       "notAnswered": "సమాధానం ఇవ్వలేదు"
     },
-    "notesAndPlan": "వర్క్‌స్పేస్",
     "panel": {
       "assignExercise": "వ్యాయామాన్ని కేటాయించండి",
       "nextSession": "తదుపరి సెషన్",
@@ -353,8 +264,7 @@
       "openWorkspace": "పూర్తి వర్క్‌స్పేస్‌ను తెరవండి",
       "workspaceHint": "ఇన్‌టేక్, గమనికలు, చెక్-ఇన్‌లు మరియు చెల్లింపులు వర్క్‌స్పేస్‌లో ఉన్నాయి."
     },
-    "flagsMissing": "భద్రతా హెచ్చరికలు లోడ్ కాలేదు. దీన్ని అంతా బాగానే ఉందని భావించవద్దు.",
-    "detailsMissing": "ఈ క్లయింట్ సమాచారంలో కొంత లోడ్ కాలేదు, వాటిలో భద్రతా హెచ్చరికలు ఉండవచ్చు. ఈ పేజీని చూసి అంతా బాగానే ఉందని భావించవద్దు."
+    "flagsMissing": "భద్రతా హెచ్చరికలు లోడ్ కాలేదు. దీన్ని అంతా బాగానే ఉందని భావించవద్దు."
   },
   "invitationsPage": {
     "pageTitle": "నా ఆహ్వానాలు · Theralink",
@@ -1219,10 +1129,6 @@
     "nameLabel": "పేరు",
     "countryLabel": "దేశం"
   },
-  "clientTimeline": {
-    "title": "క్లయింట్ కాలక్రమం",
-    "noActivity": "ఇంకా కార్యకలాపం లేదు"
-  },
   "clientTriageList": {
     "heading": "శ్రద్ధ అవసరమైనవారు",
     "moreCount": "+{{count}} మరిన్ని",
@@ -1252,10 +1158,6 @@
     "title": "ధృవపత్రాలు మళ్ళీ ధృవీకరణలో ఉన్నాయి",
     "onDate": " {{date}}న",
     "body": "మీరు ధృవీకరించబడిన వివరాన్ని నవీకరించారు{{dateSuffix}}. మా క్లినికల్ బృందం మార్పును సమీక్షిస్తున్నప్పుడు మీ ప్రొఫైల్ ప్రత్యక్షంగానే ఉంటుంది. సాధారణంగా కొన్ని నిమిషాల్లో, గరిష్టంగా 24 గంటల్లో."
-  },
-  "feelingTagCloud": {
-    "title": "భావన నమూనాలు",
-    "noData": "ఇంకా భావన డేటా లేదు"
   },
   "firstClientGuide": {
     "eyebrow": "ప్రారంభించడానికి ఒక అడుగు",
@@ -1361,11 +1263,6 @@
     "safetyDescShort": "సిఫార్సు చేయబడింది.",
     "addWindow": "అందుబాటు సమయాన్ని జోడించండి",
     "savesInstantly": "ఇవి వెంటనే సేవ్ అవుతాయి."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "క్లయింట్",
-    "activeRiskFlag": "సక్రియ ప్రమాద హెచ్చరిక",
-    "viewDetails": "వివరాలను చూడండి"
   },
   "sessionRequestsCard": {
     "filterAll": "అన్నీ",
@@ -2409,11 +2306,7 @@
     "meta": {
       "title": "Theralinkకు స్వాగతం. థెరపిస్ట్",
       "description": "Theralink మీకు ఏమి చేయడంలో సహాయపడుతుందో చూడండి."
-    },
-    "eyebrow": "Theralinkకు స్వాగతం",
-    "heading": "మీ కన్సోల్ సిద్ధంగా ఉంది.",
-    "body": "మీరు సిద్ధంగా ఉన్నప్పుడు కొంత సమయం తీసుకోండి. మీ కోసం అంతా సెటప్ చేయబడింది.",
-    "openConsole": "నా కన్సోల్‌ను తెరవండి"
+    }
   },
   "marketplace": {
     "therapistFallback": "థెరపిస్ట్",

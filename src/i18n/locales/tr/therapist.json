@@ -100,100 +100,12 @@
     "filterQuiet": "Sessiz"
   },
   "clientDetail": {
-    "openWorkspace": "Çalışma Alanı",
-    "loadingCommunication": "İletişim yükleniyor...",
-    "chatWith": "{{name}} ile sohbet",
-    "videoSessions": "Video Seansları",
-    "scheduleSession": "Seans Planla",
-    "loadingSessions": "Seanslar yükleniyor...",
-    "noUpcomingSessions": "Yaklaşan seans yok",
-    "scheduleFirstSession": "İlk seansınızı planlayın",
-    "noAssessmentsYet": "Henüz klinik değerlendirme yok",
-    "noAssessmentsBody": "Bu danışan henüz PHQ-9 veya GAD-7 değerlendirmesi tamamlamadı.",
-    "phq9": "PHQ-9 (Depresyon)",
-    "gad7": "GAD-7 (Anksiyete)",
-    "trend": {
-      "improving": "↓ İyileşiyor",
-      "worsening": "↑ Kötüleşiyor",
-      "stable": "→ Sabit"
-    },
-    "accessDeniedTitle": "Erişim reddedildi",
-    "accessDeniedDesc": "Bu danışanın verilerine erişiminiz yok.",
-    "insightFallback": "İçgörü",
-    "sessionPrepUnavailableTitle": "Yapay zeka hazırlığı kullanılamıyor",
-    "sessionPrepUnavailableDesc": "Bu danışan terapistiyle yapay zeka paylaşımını kapattı.",
     "errorTitle": "Hata",
-    "sessionPrepErrorDesc": "Seans hazırlığı oluşturulamadı. Lütfen tekrar deneyin.",
-    "cantLoadClient": "Bu danışanı şu anda yükleyemiyoruz",
-    "cantLoadClientFallback": "Bu danışana erişiminiz olmayabilir veya bağlantı güncel değil.",
-    "backToConsole": "Konsoluma dön",
-    "tryAgain": "Tekrar dene",
-    "back": "Geri",
     "clientFallback": "Danışan",
-    "external": "Harici",
-    "generating": "Oluşturuluyor...",
-    "sessionPrep": "Seans Hazırlığı",
-    "activeRiskFlag": "Aktif Risk İşareti",
-    "activeRiskFlagBody": "Bu danışan olası risk nedeniyle işaretlendi. Son etkinliklerini dikkatlice inceleyin.",
-    "stats": {
-      "latestMood": "Son Ruh Hali",
-      "checkInsLabel": "Check-in'ler (30g)",
-      "modulesDone": "Tamamlanan Modüller",
-      "pendingTasks": "Bekleyen Görevler"
-    },
-    "externalBanner": "Bu, Theralink'e kayıtlı olmayan harici bir danışan. Seans notları, görevler ve randevu planlama tamamen kullanılabilir. Check-in verileri, iyi oluş hareketleri ve uygulama içi mesajlaşma için Theralink hesabı gerekir.",
-    "tabs": {
-      "overview": "Genel Bakış",
-      "assessments": "Değerlendirmeler",
-      "chat": "Sohbet",
-      "checkins": "Check-in'ler",
-      "assignments": "Ödevler",
-      "notes": "Seans Notları",
-      "progress": "İlerleme",
-      "beforeSession": "Sonraki seanstan önce"
-    },
-    "theraNoticed": "Thera'nın fark ettikleri",
-    "theraNoticedDesc": "Bu danışanın etkinliklerinden ortaya çıkan son örüntüler.",
-    "thirtyDayTrend": "30 Günlük Eğilim",
-    "mood": "Ruh Hali",
-    "stress": "Stres",
-    "focusAreas": "Odak Alanları",
-    "focusAreasDesc": "Danışanınızın şu anda odak noktası olarak işaretlediği şeyler",
-    "focusAreasUpdated": " — {{date}} tarihinde güncellendi",
-    "clientGoals": "Danışan Hedefleri",
-    "clientGoalsDesc": "Kayıt sırasında bir kez belirlenmiştir — mevcut odaklarını yansıtmayabilir.",
-    "recentActions": "Son eylemler",
-    "recentActionsDesc": "Seanslar arasında ne yaptıkları ve işe yarayıp yaramadığı.",
     "helped": "Yardımcı oldu",
     "didntHelp": "Yardımcı olmadı",
-    "recentActivity": "Son Etkinlik",
-    "moduleFallback": "Modül",
-    "completedOn": "{{date}} tarihinde tamamlandı",
-    "noRecentModuleCompletions": "Son zamanlarda tamamlanan modül yok",
-    "noCheckInsYet": "Henüz check-in yok",
-    "noCheckInsBody": "Bu danışan son 30 gün içinde herhangi bir check-in göndermedi.",
-    "noAssignments": "Ödev yok",
-    "noAssignmentsBody": "Bu danışan için henüz herhangi bir ödev oluşturmadınız.",
-    "createAssignment": "Ödev Oluştur",
-    "createdLabel": "Oluşturuldu: {{date}}",
-    "dueLabel": "Son tarih: {{date}}",
-    "completedLabel": "Tamamlandı: {{date}}",
-    "clientNotesLabel": "Danışan notları:",
-    "trackProgress": "Parkur İlerlemesi",
-    "noTrackProgress": "Henüz parkur ilerlemesi yok",
-    "trackFallback": "Parkur",
-    "active": "Aktif",
-    "paused": "Duraklatıldı",
-    "moduleCompletions": "Modül Tamamlamaları",
-    "noModulesCompleted": "Henüz tamamlanan modül yok",
-    "completedColonModule": "Tamamlandı: {{title}}",
-    "startedColonTrack": "Başlandı: {{name}}",
-    "loadFailedFallback": "Bu danışan yüklenirken bir şeyler ters gitti.",
-    "missingIdError": "Bu danışan bağlantısında bir kimlik eksik.",
     "loadAllFailedDesc": "Bu danışanın ayrıntıları yüklenirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
-    "assessmentHistory": "Değerlendirme geçmişi",
     "intakeForm": {
-      "heading": "Giriş formu",
       "notSubmitted": "Bu danışan henüz giriş formunu göndermedi.",
       "submittedOn": "{{date}} tarihinde gönderildi",
       "fields": {
@@ -207,7 +119,6 @@
       "notAnswered": "Yanıtlanmadı"
     },
     "flagConcern": "Endişe bildir",
-    "notesAndPlan": "Çalışma alanı",
     "panel": {
       "assignExercise": "Egzersiz ata",
       "more": "Daha fazla",
@@ -224,8 +135,7 @@
       "openWorkspace": "Tam çalışma alanını aç",
       "workspaceHint": "Ön görüşme, notlar, check-in'ler ve ödemeler çalışma alanında."
     },
-    "flagsMissing": "Güvenlik uyarıları yüklenemedi. Bunu her şey yolunda diye yorumlamayın.",
-    "detailsMissing": "Bu danışanın bazı bilgileri yüklenemedi; güvenlik uyarıları da dahil olabilir. Bu sayfayı her şey yolunda diye yorumlamayın."
+    "flagsMissing": "Güvenlik uyarıları yüklenemedi. Bunu her şey yolunda diye yorumlamayın."
   },
   "invite": {
     "title": "Danışan Davet Et",
@@ -1213,10 +1123,6 @@
     "nameLabel": "Ad",
     "countryLabel": "Ülke"
   },
-  "clientTimeline": {
-    "title": "Danışan Zaman Çizelgesi",
-    "noActivity": "Henüz etkinlik yok"
-  },
   "clientTriageList": {
     "heading": "İlgi Gerektiren",
     "moreCount": "+{{count}} daha",
@@ -1245,10 +1151,6 @@
     "title": "Belgeler yeniden doğrulanıyor",
     "onDate": " {{date}} tarihinde",
     "body": "Doğrulanmış bir bilgiyi güncellediniz{{dateSuffix}}. Klinik ekibimiz değişikliği incelerken profiliniz yayında kalır — genellikle birkaç dakika, en fazla 24 saat sürer."
-  },
-  "feelingTagCloud": {
-    "title": "Duygu Örüntüleri",
-    "noData": "Henüz duygu verisi yok"
   },
   "firstClientGuide": {
     "eyebrow": "Başlamak için tek bir adım",
@@ -1354,11 +1256,6 @@
     "safetyDescShort": "Önerilir.",
     "addWindow": "Müsaitlik aralığı ekle",
     "savesInstantly": "Bunlar hemen kaydedilir."
-  },
-  "riskFlagClientCard": {
-    "clientFallback": "Danışan",
-    "activeRiskFlag": "Aktif risk işareti",
-    "viewDetails": "Ayrıntıları Görüntüle"
   },
   "sessionRequestsCard": {
     "filterAll": "Tümü",
@@ -2402,11 +2299,7 @@
     "meta": {
       "title": "Theralink'e hoş geldiniz. Terapist",
       "description": "Theralink'in size neler sağladığını görün."
-    },
-    "eyebrow": "Theralink'e hoş geldiniz",
-    "heading": "Konsolunuz hazır.",
-    "body": "Hazır olduğunuzda bir an ayırın. Her şey sizin için ayarlandı.",
-    "openConsole": "Konsolumu aç"
+    }
   },
   "marketplace": {
     "therapistFallback": "Terapist",

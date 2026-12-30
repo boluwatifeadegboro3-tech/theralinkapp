@@ -1,3 +1,4 @@
+import { clientPagePath } from '@/lib/clientPagePath';
 import { useSay } from '@/i18n/plain';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -151,7 +152,7 @@ function ClientGroup({ client, signals }: { client: Client; signals: ClientSigna
           {name.charAt(0).toUpperCase()}
         </span>
         <h4 className="flex-1 font-sans text-base font-semibold text-foreground">{name}</h4>
-        <Link to={`/therapist/client/${client.client_user_id}`} aria-label={t('therapistInsightsView.openClientAria', 'Open client {{name}}', { name })} className="inline-flex items-center text-[13px] font-semibold text-forest hover:underline">
+        <Link to={clientPagePath(client.client_user_id)} aria-label={t('therapistInsightsView.openClientAria', 'Open client {{name}}', { name })} className="inline-flex items-center text-[13px] font-semibold text-forest hover:underline">
           {t('therapistInsightsView.open', 'Open')}<ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </header>

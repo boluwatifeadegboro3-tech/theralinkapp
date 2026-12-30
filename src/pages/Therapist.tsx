@@ -51,7 +51,9 @@ import { RequiredProfileQuestions } from '@/components/therapist/RequiredProfile
 import { TherapistSavedView } from '@/components/therapist/TherapistSavedView';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 import { shareWithClients, type ShareWithClientInput } from '@/lib/shareWithClient';
+import { Button } from '@/components/ui/button';
 import { LoadFailed } from '@/components/common/LoadFailed';
+import { useWelcomeOnce } from '@/hooks/useWelcomeOnce';
 import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 import { loadAllClientPrivateDetails, withPrivateDetails } from '@/lib/clientPrivateDetails';
 import { useSay } from '@/i18n/plain';
@@ -128,6 +130,7 @@ export default function Therapist() {
   const [loading, setLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
+  const decidingWelcome = useWelcomeOnce();
   // Clients are listed, but something about them (perhaps a safety flag) is missing.
   const [detailsMissing, setDetailsMissing] = useState(false);
   const [sessionsThisWeek, setSessionsThisWeek] = useState(0);
@@ -896,7 +899,7 @@ export default function Therapist() {
     return <Navigate to={`/auth?redirect=${encodeURIComponent(returnPath)}`} replace />;
   }
 
-  if (authLoading || (loading && !hasLoaded)) {
+  if (authLoading || decidingWelcome || (loading && !hasLoaded)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <SplashScreen />
@@ -1032,7 +1035,18 @@ export default function Therapist() {
       case 'messages':
         return <TherapistMessagesView activeClients={activeClients} onOpenWorkspace={(clientUserId) => { setWorkspaceClientId(clientUserId); goToView('workspace'); }} />;
 
-      case 'workspace':
+      case 'workspace': {
+        // An older link can name someone who is no longer their client: never open another person's page instead.
+        const asked = searchParams.get('client') ?? workspaceClientId;
+        if (asked && activeClients.length > 0 && !activeClients.some((c) => c.client_user_id === asked)) {
+          return (
+            <div className="mx-auto max-w-md px-5 py-20 text-center">
+              <h1 className="font-display text-[26px] font-normal text-foreground">{say("You're not connected to this person")}</h1>
+              <p className="mt-2 text-[16px] text-muted-foreground">{say('Only people you are connected to now have a page here.')}</p>
+              <Button className="mt-6 h-12 rounded-full px-7" onClick={() => { setWorkspaceClientId(null); goToView('clients'); }}>{say('See your clients')}</Button>
+            </div>
+          );
+        }
         return (
           <div className="px-5 pb-6 md:px-8 md:py-6 lg:px-10">
             <TherapistWorkspace
@@ -1053,6 +1067,7 @@ export default function Therapist() {
             />
           </div>
         );
+      }
 
       case 'saved':
         return (

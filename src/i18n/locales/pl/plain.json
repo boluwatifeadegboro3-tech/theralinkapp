@@ -6264,5 +6264,21 @@
   "Change photo": "Zmień zdjęcie",
   "Something else": "Coś innego",
   "Add your pronouns": "Dodaj swoje zaimki",
-  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Po zatwierdzeniu możesz dodać w profilu film, linki i więcej informacji o swojej praktyce."
+  "Once you're approved, you can add a video, links and more about your practice from your profile.": "Po zatwierdzeniu możesz dodać w profilu film, linki i więcej informacji o swojej praktyce.",
+  "Check-up results": "Wyniki kwestionariuszy",
+  "None shared yet": "Nic jeszcze nie udostępniono",
+  "{{score}} of {{max}}": "{{score}} z {{max}}",
+  "Reported thoughts of death or of hurting themselves": "Zgłoszono myśli o śmierci lub o zrobieniu sobie krzywdy",
+  "What they want help with": "W czym chcą pomocy",
+  "Steps they finished": "Ukończone kroki",
+  "Practices you sent": "Ćwiczenia wysłane przez Ciebie",
+  "Write something down while you talk": "Zanotuj coś podczas rozmowy",
+  "Open the full page for {{name}}": "Otwórz pełną stronę: {{name}}",
+  "You're approved, <name>{{name}}</name>.": "Twoje zgłoszenie zostało zatwierdzone, <name>{{name}}</name>.",
+  "You're approved.": "Twoje zgłoszenie zostało zatwierdzone.",
+  "Clients can find you now. Start by setting the hours you work.": "Klienci mogą Cię już znaleźć. Zacznij od ustawienia godzin pracy.",
+  "Set my hours": "Ustaw moje godziny",
+  "You're not connected to this person": "Nie masz połączenia z tą osobą",
+  "Only people you are connected to now have a page here.": "Stronę mają tu tylko osoby, z którymi masz teraz połączenie.",
+  "See your clients": "Zobacz swoich klientów"
 }
