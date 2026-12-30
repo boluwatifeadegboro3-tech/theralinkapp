@@ -11,7 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { startOfWeek, addDays, isSameDay } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
-import { planInput } from '@/components/plan/PlanParts';
+import { stepInput } from '@/components/layout/StepParts';
 import { cn } from '@/lib/utils';
 
 interface Habit {
@@ -149,7 +149,7 @@ export function HabitTracker() {
           value={newHabit}
           maxLength={80}
           onChange={e => setNewHabit(e.target.value)}
-          className={planInput}
+          className={stepInput}
         />
         <Button type="submit" size="icon" disabled={!newHabit.trim()} aria-label={t('habitTracker.addHabitAriaLabel', 'Add habit')} className="h-[54px] w-[54px] shrink-0 rounded-full">
           <Plus className="h-5 w-5" aria-hidden="true" />

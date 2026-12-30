@@ -4,7 +4,7 @@ import { useShellBackBar } from '@/components/layout/shellContext';
 import { useBackOverride } from '@/lib/backOverride';
 import { useSay } from '@/i18n/plain';
 import { cn } from '@/lib/utils';
-import { planHeading } from '@/components/plan/PlanParts';
+import { stepHeading } from '@/components/layout/StepParts';
 
 /** A screen of its own inside an exercise: Back, where you are, then one thing. */
 export function StepScreen({ onBack, at, of, title, children }: { onBack: () => void; at?: number; of?: number; title?: string; children: ReactNode }) {
@@ -29,7 +29,7 @@ export function StepScreen({ onBack, at, of, title, children }: { onBack: () => 
           </div>
         )}
       </div>
-      {title && <h1 ref={heading} tabIndex={-1} style={{ outline: 'none', boxShadow: 'none' }} className={cn(planHeading, 'mt-4')}>{title}</h1>}
+      {title && <h1 ref={heading} tabIndex={-1} style={{ outline: 'none', boxShadow: 'none' }} className={cn(stepHeading, 'mt-4')}>{title}</h1>}
       {children}
     </div>
   );

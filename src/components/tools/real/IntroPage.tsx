@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { mainButton, PlanActions, planLabel } from '@/components/plan/PlanParts';
+import { mainButton, StepActions, stepLabel } from '@/components/layout/StepParts';
 import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';
 import { useToolFrame } from '../toolFrame';
@@ -20,14 +20,14 @@ export function IntroPage({ why, careful, basis, example, onBegin, begin, childr
     return (
       <StepScreen onBack={() => showExample(false)} title={say('An example')}>
         <Lines rows={example.map((e) => ({ label: read(e.label), text: read(e.text) }))} />
-        <PlanActions>{go}</PlanActions>
+        <StepActions>{go}</StepActions>
       </StepScreen>
     );
   }
   return (
     <div className="mx-auto w-full max-w-2xl">
       {children}
-      <h2 className={planLabel}>{say('Why it helps')}</h2>
+      <h2 className={stepLabel}>{say('Why it helps')}</h2>
       <p className="mt-1.5 text-[17px] leading-[1.6] text-foreground">{read(why)}</p>
       <button type="button" onClick={() => showExample(true)} className="mt-5 flex min-h-[54px] w-full items-center justify-between border-y border-card-border text-left text-[16px] font-semibold text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-foreground">
         {say('See an example')}

@@ -26,9 +26,6 @@ import { PageContainer } from '@/components/layout/PageContainer';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { DAILY_PLANS } from '@/config/dailyPlans';
-import { useDailyPlan } from '@/hooks/useDailyPlan';
-import { currentPlanDay } from '@/lib/dailyPlan';
 import { TopicPage, type TopicRow } from '@/components/toolkit/TopicPage';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
 import { pickLibraryReads } from '@/lib/libraryPicks';
@@ -201,7 +198,7 @@ function TopicCircles({ areas, label }: { areas: LibArea[]; label: string }) {
   );
 }
 
-/** One of the three choices on a topic's page: 1 Understand it, 2 Work on it, 3 Practise a skill. */
+/** One of the two choices on a topic's page: 1 Understand it, 2 Practise a skill. */
 function TopicStep({ n, to, title, sub }: { n: number; to: string; title: string; sub: string }) {
   return (
     <li>
@@ -214,21 +211,6 @@ function TopicStep({ n, to, title, sub }: { n: number; to: string; title: string
         <ChevronRight className="h-[18px] w-[18px] shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
       </Link>
     </li>
-  );
-}
-
-/** "Work on it": the topic's daily plan, saying which day someone is on once it has started. */
-function PlanStep({ n, area }: { n: number; area: string }) {
-  const say = useSay();
-  const { loading, failed, plan, days } = useDailyPlan(area);
-  const started = !loading && !failed && !!plan;
-  return (
-    <TopicStep
-      n={n}
-      to={`/plan/${area}`}
-      title={say('Work on it')}
-      sub={started ? say('Carry on: Day {{number}}', { number: currentPlanDay(days, DAILY_PLANS[area].days.length) }) : say('A daily plan built around your life.')}
-    />
   );
 }
 
@@ -257,7 +239,7 @@ function CourseCard({ course, days }: { course: { id: string; name: string; desc
 /**
  * The exercises a topic's reads suggest. Built from the same links the reads
  * use, so a topic never offers something unrelated. Courses are not offered on
- * topic pages: the daily plan is how a person works on a topic.
+ * topic pages; they have their own list.
  */
 function topicExercises(area: LibArea) {
   const guides = guidesInCategory(area.category).filter((g) => !g.id.startsWith('wellbeing-'));
@@ -361,7 +343,7 @@ export default function Library() {
   }, [guide?.id, topic, hasText, params]);
   const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
   const activeArea = WELLBEING_AREAS.find(area => area.id === params.get('area'));
-  // A topic opens on three steps; its reads and its exercises each have their own page.
+  // A topic opens on two steps; its reads and its exercises each have their own page.
   const part = params.get('part') ?? (params.get('all') === '1' ? 'reads' : null);
   const [wholeTopic, setWholeTopicNow] = useState(lastWholeTopic);
   const setWholeTopic = (id: string) => { rememberWholeTopic(id); setWholeTopicNow(id); };
@@ -822,15 +804,13 @@ export default function Library() {
               />
             );
           }
-          const hasPlan = !!DAILY_PLANS[activeArea.id];
           return (
             <div>
               <PhotoHeader image={page.image} title={page.kicker} back={{ label: page.backLabel, fallback: '/library' }} />
               {urgent && <div className="mt-5"><UrgentHelp /></div>}
               <ol className="mt-5 space-y-3">
                 <TopicStep n={1} to={`${here}&part=reads`} title={say('Understand it')} sub={say('Short reads. A few minutes each.')} />
-                {hasPlan && <PlanStep n={2} area={activeArea.id} />}
-                {exercises.length > 0 && <TopicStep n={hasPlan ? 3 : 2} to={`${here}&part=exercises`} title={say('Practise a skill')} sub={say('Exercises for this topic.')} />}
+                {exercises.length > 0 && <TopicStep n={2} to={`${here}&part=exercises`} title={say('Practise a skill')} sub={say('Exercises for this topic.')} />}
               </ol>
             </div>
           );

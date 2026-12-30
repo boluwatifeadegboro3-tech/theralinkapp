@@ -2,8 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { Input } from '@/components/ui/input';
-import { mainButton, PlanActions, quietButton } from '@/components/plan/PlanParts';
-import { NextCard } from '@/components/plan/PlanHowItWent';
+import { mainButton, NextCard, quietButton, StepActions } from '@/components/layout/StepParts';
 import { DIARY_INTRO, DOCTOR_LINE, FACTOR_CHANGES, FINDINGS, GET_UP_CARE, GET_UP_MEANS } from '@/config/realExercises/sleepDiary';
 import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';
@@ -142,9 +141,9 @@ export function SleepDiaryView({ title }: { title: string }) {
           <Choice label={say('Did any of these play a part?')} options={FACTORS} picked={draft.factors ?? []}
             onPick={(i) => set({ factors: (draft.factors ?? []).includes(i) ? (draft.factors ?? []).filter((f) => f !== i) : [...(draft.factors ?? []), i] })} />
         </>}
-        <PlanActions>
+        <StepActions>
           <button type="button" disabled={!ready || saving} onClick={() => (screen < 2 ? setScreen((screen + 1) as 1 | 2) : void saveNight())} className={mainButton}>{screen < 2 ? say('Next') : say('Save last night')}</button>
-        </PlanActions>
+        </StepActions>
       </StepScreen>
     );
   }
@@ -179,10 +178,10 @@ export function SleepDiaryView({ title }: { title: string }) {
         ]} />
         <NextCard label={say('One change for this week')}>{doThis}</NextCard>
         <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">{read(DOCTOR_LINE)}{found.kind === 'get_up' && ` ${read(GET_UP_CARE)}`}</p>
-        <PlanActions>
+        <StepActions>
           <button type="button" disabled={saving} onClick={() => void start()} className={mainButton}>{say('Start this week')}</button>
           <button type="button" onClick={() => setScreen('nights')} className={quietButton}>{say('See my nights')}</button>
-        </PlanActions>
+        </StepActions>
       </StepScreen>
     );
   }
@@ -204,11 +203,11 @@ export function SleepDiaryView({ title }: { title: string }) {
           </li>
         ))}
       </ul>
-      <PlanActions>
+      <StepActions>
         {left <= 0 && <button type="button" onClick={() => setScreen('result')} className={mainButton}>{say('See what stands out')}</button>}
         <button type="button" onClick={begin} className={left <= 0 || written ? quietButton : mainButton}>{written ? say('Change last night') : say('Write down last night')}</button>
         <button type="button" onClick={frame.leave} className={quietButton}>{say('Done')}</button>
-      </PlanActions>
+      </StepActions>
     </StepScreen>
   );
 }

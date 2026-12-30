@@ -31,9 +31,6 @@ vi.mock("@/integrations/supabase/client", () => ({
           upsert: upsertMock,
         };
       }
-      if (table === "user_daily_plans" || table === "user_daily_plan_days") {
-        return { select: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }) };
-      }
       if (table === "tracks") {
         return { select: () => ({ order: () => Promise.resolve({ data: [{ id: "t-sleep", name: "Sleep that comes more easily", description: "Rest again, step by step." }], error: null }) }) };
       }
@@ -105,11 +102,11 @@ describe("Library accessibility", () => {
     focus.ids = [];
   });
 
-  it("opens a topic on three steps, each leading to its own page", async () => {
+  it("opens a topic on two steps, each leading to its own page", async () => {
     const { container } = render(<Library />, { initialEntries: ["/library?area=sleep-rest"] });
     expect(await screen.findByRole("heading", { level: 1, name: "Sleep and rest" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Understand it/ })).toHaveAttribute("href", "/library?area=sleep-rest&part=reads");
-    expect(screen.getByRole("link", { name: /Work on it/ })).toHaveAttribute("href", "/plan/sleep-rest");
+    expect(screen.queryByRole("link", { name: /Work on it/ })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Practise a skill/ })).toHaveAttribute("href", "/library?area=sleep-rest&part=exercises");
     // Courses are not offered on topic pages: reading lives under Understand it only.
     expect(screen.queryAllByRole("link").some((a) => a.getAttribute("href")?.startsWith("/tracks"))).toBe(false);
