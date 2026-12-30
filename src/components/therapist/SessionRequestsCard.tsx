@@ -2,7 +2,7 @@ import { bookingNeedsPayment, fetchSavedSessionFee } from '@/lib/sessionFee';
 import { useEffect, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
-import { Check, X, CalendarClock, UserPlus, Mail, Send, Copy, ChevronDown, Eye, MessageCircle } from 'lucide-react';
+import { X, Mail, Send, Copy, ChevronDown, Eye, MessageCircle } from 'lucide-react';
 import { ClientRequestPreviewDialog } from './ClientRequestPreviewDialog';
 import { ChatDrawer } from '@/components/communication/ChatDrawer';
 import { Button } from '@/components/ui/button';
@@ -12,7 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { formatDistanceToNow, dateLanguage } from '@/lib/dateFormat';
+import { format, formatDistanceToNow, dateLanguage } from '@/lib/dateFormat';
 import { loadAllClientPrivateDetails, withPrivateDetails } from '@/lib/clientPrivateDetails';
 import { useSay } from '@/i18n/plain';
 /** Unified request-inbox model. Every stream flattens into this shape. */
@@ -799,11 +799,14 @@ function RequestRow(p: RowProps) {
   const [openedAt] = useState(() => Date.now());
   const { t } = useTranslation('therapist');
   const { row } = p;
-  const KindIcon = row.kind === 'connection' ? UserPlus : CalendarClock;
   const isPending = row.status === 'pending';
 
   const isNew = isPending && row.direction === 'received';
-  const subline = row.direction === 'sent'
+  // The time asked for is what the therapist decides on, so it gets its own full line.
+  const askedFor = isNew && row.source === 'session_requests' ? format(new Date(row.raw.proposed_time), 'EEEE d MMMM, HH:mm') : null;
+  const subline = askedFor
+    ? [row.raw.is_free_consultation ? t('sessionRequestsCard.freeIntro', 'Free intro') : null, say('Waiting {{time}}', { time: formatDistanceToNow(new Date(row.createdAt)) })].filter(Boolean).join(' · ')
+    : row.direction === 'sent'
     ? (row.source === 'client_invitations'
         ? t('sessionRequestsCard.sentAgo', 'Sent {{when}}', { when: formatDistanceToNow(new Date(row.createdAt), { addSuffix: true }) })
         : [row.meta, formatDistanceToNow(new Date(row.createdAt), { addSuffix: true })].filter(Boolean).join(' · '))
@@ -815,19 +818,18 @@ function RequestRow(p: RowProps) {
   return (
     <div className="space-y-3 rounded-3xl border border-card-border bg-card p-4 sm:p-5">
       <div className="flex items-center gap-3">
-        <span aria-hidden="true" className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg font-semibold text-white ${row.direction === 'sent' ? 'bg-[#8a6fc7]' : 'bg-[#c4623a]'}`}>
-          {row.kind === 'connection' ? (row.displayName || '?').charAt(0).toUpperCase() : <KindIcon className="h-5 w-5" />}
+        <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold text-primary">
+          {(row.displayName || '?').charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-base font-semibold text-foreground">{row.displayName}</p>
-          <p className="truncate text-[13px] text-muted-foreground">{subline}</p>
+          <p className="text-sm text-muted-foreground">{subline}</p>
         </div>
-        {isNew ? (
-          <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-foreground">{say('Waiting {{time}}', { time: formatDistanceToNow(new Date(row.createdAt)) })}</span>
-        ) : (
+        {!isNew && (
           <Badge variant="outline" className={`shrink-0 rounded-full text-[11px] ${STATUS_STYLE[row.status] ?? ''}`}>{statusLabel}</Badge>
         )}
       </div>
+      {askedFor && <p className="font-display text-[22px] leading-snug text-foreground">{askedFor}</p>}
       {isNew && openedAt - Date.parse(row.createdAt) >= 86_400_000 && <p className="text-sm font-medium text-foreground">{say('Waiting more than a day. Review and reply when you can.')}</p>}
       {(row.topGoal || row.ageRange) && (
         <dl className="space-y-2 rounded-2xl bg-muted/50 px-4 py-3">
@@ -867,24 +869,24 @@ function RequestRow(p: RowProps) {
             </div>
           )}
           {row.source === 'session_requests' && (
-            <>
-              <Button size="sm" onClick={p.onConfirmSession} disabled={p.busy}>
-                <Check className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.accept')}
+            <div className="grid w-full grid-cols-2 gap-2">
+              <Button className="h-11 rounded-full" onClick={p.onConfirmSession} disabled={p.busy}>
+                {t('sessionRequestsCard.accept')}
               </Button>
-              <Button size="sm" variant="outline" onClick={p.onDeclineSession} disabled={p.busy}>
-                <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.decline')}
+              <Button variant="outline" className="h-11 rounded-full" onClick={p.onDeclineSession} disabled={p.busy}>
+                {t('sessionRequestsCard.decline')}
               </Button>
-            </>
+            </div>
           )}
           {row.source === 'public_session_requests' && (
-            <>
-              <Button size="sm" onClick={p.onAcceptPublic} disabled={p.busy}>
-                <Check className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.accept')}
+            <div className="grid w-full grid-cols-2 gap-2">
+              <Button className="h-11 rounded-full" onClick={p.onAcceptPublic} disabled={p.busy}>
+                {t('sessionRequestsCard.accept')}
               </Button>
-              <Button size="sm" variant="outline" onClick={p.onDeclinePublicOpen} disabled={p.busy}>
-                <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.decline')}
+              <Button variant="outline" className="h-11 rounded-full" onClick={p.onDeclinePublicOpen} disabled={p.busy}>
+                {t('sessionRequestsCard.decline')}
               </Button>
-            </>
+            </div>
           )}
         </div>
       )}

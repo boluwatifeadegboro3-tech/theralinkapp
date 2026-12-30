@@ -57,6 +57,8 @@ describe("SessionRequestsCard accessibility", () => {
     expect(await screen.findByRole("tab", { name: "Sessions · 1", selected: true })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "People" })).toBeInTheDocument();
     expect(await screen.findByText("Jordan")).toBeInTheDocument();
+    // The time asked for is written out in full on its own line.
+    expect(screen.getByText(/^[A-Z][a-z]+day \d+ [A-Z][a-z]+, \d\d:\d\d$/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /accept/i })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /cancel session/i })).not.toBeInTheDocument();
 
