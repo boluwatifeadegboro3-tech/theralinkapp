@@ -279,14 +279,15 @@ function topicExercises(area: LibArea) {
  * last viewed -- is real user data, so it lives in user_library_guide_state.
  */
 /** Theme names contain spaces and commas, which are not allowed inside an id reference. */
-const themeHeadingId = (title: string) => `theme-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+/** The comma each language puts between items in a list. */
+const listComma = (language: string) => (/^(ar|fa|ur)/.test(language) ? '، ' : /^(zh|ja)/.test(language) ? '、' : ', ');
 
 /** The topic whose whole list was opened last, so Back from a read returns to that list and not the short one. */
 let lastWholeTopic: string | null = null;
 const rememberWholeTopic = (id: string) => { lastWholeTopic = id; };
 
 export default function Library() {
-  const { t } = useTranslation('tracks');
+  const { t, i18n } = useTranslation('tracks');
   const { t: tLife } = useTranslation('lifeExperiences');
   const say = useSay();
   const { read, peek, isReady, language, english } = useReading();
@@ -367,9 +368,11 @@ export default function Library() {
   // Each Library screen has its own address, so choosing a topic opens a new
   // page and Back returns to where you were.
   const view: 'home' | 'topics' | 'courses' | 'area' = activeArea ? 'area'
-    : params.get('topics') === 'all' ? 'topics'
+    : params.has('topics') ? 'topics'
     : params.get('courses') === 'all' || params.get('section') === 'programmes' ? 'courses'
     : 'home';
+  // One group's topics; otherwise the groups themselves.
+  const theme = LIBRARY_THEMES.find((th) => th.id === params.get('topics'));
   const [readSearch, setReadSearch] = useState('');
   const { ids: focusIds, loading: focusLoading } = useFocusAreas();
   const focusAreas = useMemo(() => libraryAreasForFocus(focusIds), [focusIds]);
@@ -518,7 +521,7 @@ export default function Library() {
           {guide ? (
             <SmartBackButton label={say('Back')} ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 px-2 text-muted-foreground" />
           ) : (
-            <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 w-9 text-muted-foreground" />
+            <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-10 w-10 rounded-full bg-card text-foreground shadow-sm" />
           )}
           {guide && <span className="font-display text-lg">{t('libraryPage.heading')}</span>}
         </PageContainer>
@@ -727,17 +730,33 @@ export default function Library() {
         </>)}
         </>)}
 
-        {view === 'topics' && (
-          <div className="space-y-8">
-            <h2 className="font-display text-[26px] leading-tight text-foreground">{say('What are you going through?')}</h2>
-            {LIBRARY_THEMES.map((theme) => (
-              <section key={theme.title} aria-labelledby={themeHeadingId(theme.title)}>
-                <h3 id={themeHeadingId(theme.title)} className="text-[12px] font-bold uppercase tracking-[0.12em] text-sage">{say(theme.title)}</h3>
-                <TopicCircles areas={theme.areas.map((id) => LIB_AREAS.find((a) => a.id === id)).filter((a): a is LibArea => !!a)} label={say(theme.title)} />
-              </section>
-            ))}
+        {view === 'topics' && (theme ? (
+          <div className="space-y-5">
+            <h1 id="library-group" className="px-1 font-display text-[28px] leading-tight text-foreground">{say(theme.title)}</h1>
+            <TopicTiles labelledBy="library-group" items={theme.areas.map((id) => ({ id, label: say(AREA_SHORT[id]), image: areaPhoto(id) ?? '', to: `/library?area=${id}` }))} />
           </div>
-        )}
+        ) : (
+          <div>
+            <h1 id="library-groups" className="px-1 font-display text-[28px] leading-tight text-foreground">{say('What are you going through?')}</h1>
+            <ul aria-labelledby="library-groups" className="mt-2 divide-y divide-border px-1">
+              {LIBRARY_THEMES.map((th) => (
+                <li key={th.id}>
+                  <Link
+                    to={th.areas.length === 1 ? `/library?area=${th.areas[0]}` : `/library?topics=${th.id}`}
+                    className="flex min-h-[94px] items-center gap-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <img src={areaPhoto(th.photoOf)} alt="" width={62} height={62} decoding="async" className="h-[62px] w-[62px] shrink-0 rounded-[18px] object-cover" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[18px] font-semibold leading-snug text-foreground">{say(th.title)}</span>
+                      <span className="mt-0.5 block text-[14px] leading-snug text-muted-foreground">{th.examples.map((id) => say(AREA_SHORT[id])).join(listComma(i18n.language))}</span>
+                    </span>
+                    <ChevronRight className="h-[18px] w-[18px] shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
 
         {view === 'courses' && (
           <div className="space-y-8">
