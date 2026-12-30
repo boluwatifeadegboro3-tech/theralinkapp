@@ -36,6 +36,8 @@ import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { toLessonBlocks } from '@/lib/lessonText';
 import { formatGuideDate, guideUpdated, relatedGuides } from '@/lib/guideSeo';
+import { CoursesView } from '@/components/library/CoursesView';
+import { GroupList } from '@/components/library/GroupList';
 import { TryThisCard } from '@/components/library/TryThisCard';
 import { sectionPhoto } from '@/components/tools/sectionPhotos';
 import { circlePhotos } from '@/lib/circlePhotos';
@@ -62,14 +64,6 @@ import cosyPhoto from '@/assets/circle-everyday.webp';
 
 /** The heading every Wellbeing Map topic read gives its one practical step. */
 const TODAY_STEP_HEADING = 'A small step for today';
-
-/** Core programmes shown as photo cards, matched to real programme names. */
-const FEATURED_PROGRAMMES: { match: RegExp; photo: string }[] = [
-  { match: /^anxiety/i, photo: anxietyPhoto },
-  { match: /^low mood/i, photo: lowMoodPhoto },
-  { match: /^burnout/i, photo: burnoutPhoto },
-  { match: /^trauma/i, photo: lakePhoto },
-];
 
 /**
  * Guide photos (grid thumbnails and the reader header), keyed by guide id.
@@ -179,25 +173,6 @@ const LIB_AREAS: LibArea[] = LIBRARY_THEMES.flatMap((th) => th.areas).map((id) =
 /** Everyday topics, in the order they are offered to someone with no focus areas yet. */
 const HOME_AREAS = ['anxiety-fear', 'low-mood', 'sleep-rest', 'stress-overwhelm', 'grief-loss', 'relationships-love', 'thought-patterns', 'self-worth', 'trauma-recovery'];
 
-/** Round photo tiles, three to a row. Each opens that topic's own page. */
-function TopicCircles({ areas, label }: { areas: LibArea[]; label: string }) {
-  const say = useSay();
-  return (
-    <ul aria-label={label} className="mt-4 grid grid-cols-3 gap-x-2.5 gap-y-5 sm:grid-cols-4">
-      {areas.map((a) => (
-        <li key={a.id}>
-          <Link to={`/library?area=${a.id}`} className="group flex flex-col items-center gap-2 rounded-2xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <span className="block h-[76px] w-[76px] overflow-hidden rounded-full border-2 border-card shadow-[0_1px_4px_rgba(0,0,0,0.14)] transition-transform group-hover:scale-[1.03] motion-reduce:transform-none">
-              <img src={areaPhoto(a.id)} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-            </span>
-            <span className="text-[12.5px] font-semibold leading-tight text-foreground">{say(AREA_SHORT[a.id] ?? a.title)}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /** One of the two choices on a topic's page: 1 Understand it, 2 Practise a skill. */
 function TopicStep({ n, to, title, sub }: { n: number; to: string; title: string; sub: string }) {
   return (
@@ -221,21 +196,6 @@ function UrgentHelp() {
 }
 
 /** A course as a small card: photo on the left, length, name and what it helps with. */
-function CourseCard({ course, days }: { course: { id: string; name: string; description: string | null; photo: string }; days?: number }) {
-  const say = useSay();
-  const { read } = useReading();
-  return (
-    <Link to={`/tracks?trackId=${course.id}`} className="flex overflow-hidden rounded-[22px] border border-card-border bg-card transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      <span className="relative w-[104px] shrink-0"><img src={course.photo} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /></span>
-      <span className="min-w-0 flex-1 p-4">
-        {days ? <span className="inline-block rounded-full bg-sage-pale px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.08em] text-forest">{say('{{number}} days', { number: days })}</span> : null}
-        <span className="mt-1.5 block font-display text-[17px] leading-tight text-foreground">{read(course.name)}</span>
-        {course.description && <span className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-muted-foreground">{read(course.description)}</span>}
-      </span>
-    </Link>
-  );
-}
-
 /**
  * The exercises a topic's reads suggest. Built from the same links the reads
  * use, so a topic never offers something unrelated. Courses are not offered on
@@ -341,7 +301,6 @@ export default function Library() {
   useEffect(() => {
     if (topic && hasText) document.getElementById(`topic-${topic}`)?.scrollIntoView({ block: 'start' });
   }, [guide?.id, topic, hasText, params]);
-  const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
   const activeArea = WELLBEING_AREAS.find(area => area.id === params.get('area'));
   // A topic opens on two steps; its reads and its exercises each have their own page.
   const part = params.get('part') ?? (params.get('all') === '1' ? 'reads' : null);
@@ -353,29 +312,14 @@ export default function Library() {
     : params.has('topics') ? 'topics'
     : params.get('courses') === 'all' || params.get('section') === 'programmes' ? 'courses'
     : 'home';
+  // Courses: nothing for the first six, "all" for the groups, or one group.
+  const courseGroup = params.get('group');
   // One group's topics; otherwise the groups themselves.
   const theme = LIBRARY_THEMES.find((th) => th.id === params.get('topics'));
   const [readSearch, setReadSearch] = useState('');
   const { ids: focusIds, loading: focusLoading } = useFocusAreas();
   const focusAreas = useMemo(() => libraryAreasForFocus(focusIds), [focusIds]);
-  const [lessonCounts, setLessonCounts] = useState<Record<string, number>>({});
   const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
-
-  useEffect(() => {
-    supabase
-      .from('tracks')
-      .select('id, name, description')
-      .order('name')
-      .then(({ data }) => setTracks(data ?? []));
-    void Promise.resolve(supabase.from('modules').select('track_id, status'))
-      .then((res) => {
-        const rows = ((res as { data?: { track_id: string; status: string }[] } | undefined)?.data) ?? [];
-        const counts: Record<string, number> = {};
-        for (const m of rows) if (m.status === 'published') counts[m.track_id] = (counts[m.track_id] ?? 0) + 1;
-        setLessonCounts(counts);
-      })
-      .catch(() => { /* counts are optional */ });
-  }, []);
 
   useEffect(() => {
     if (!user) return;
@@ -433,21 +377,6 @@ export default function Library() {
       });
   };
 
-
-  const featured = FEATURED_PROGRAMMES
-    .map((f) => {
-      const track = tracks.find((tr) => f.match.test(tr.name));
-      return track ? { ...track, photo: f.photo } : null;
-    })
-    .filter((x): x is { id: string; name: string; description: string | null; photo: string } => Boolean(x));
-
-  const featuredIds = new Set(featured.map((f) => f.id));
-  const EXTRA_PHOTOS = [sleepPhoto, griefPhoto, riverPhoto, hillsPhoto, groundingPhoto, overthinkingPhoto, valleyPhoto, mistyForestPhoto, sunlitForestPhoto, stonesPhoto, cosyPhoto];
-  const allProgrammes = [
-    ...featured,
-    ...tracks.filter((tr) => !featuredIds.has(tr.id)).map((tr, i) => ({ ...tr, photo: EXTRA_PHOTOS[i % EXTRA_PHOTOS.length] })),
-  ].sort((a, b) => Number(/4-week/i.test(b.name)) - Number(/4-week/i.test(a.name)));
-
   const selectedCategory = activeArea?.category ?? null;
   const visibleGuides = selectedCategory ? guidesInCategory(selectedCategory).filter(item => !item.id.startsWith('wellbeing-')) : [];
   const subtopics = selectedCategory ? SUBTOPICS[selectedCategory] : undefined;
@@ -498,7 +427,7 @@ export default function Library() {
   return (
     <div className="min-h-screen flex flex-col bg-background pb-[var(--bottom-nav-height)] md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      {!guide && (view === 'topics' || view === 'courses') && <header className="bg-background">
+      {!guide && (view === 'topics' || (view === 'courses' && courseGroup)) && <header className="bg-background">
         <PageContainer as="div" size={guide ? 'article' : 'narrow'} insetFromShell className="h-14 flex items-center gap-3">
           {guide ? (
             <SmartBackButton label={say('Back')} ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 px-2 text-muted-foreground" />
@@ -720,51 +649,20 @@ export default function Library() {
         ) : (
           <div>
             <h1 id="library-groups" className="px-1 font-display text-[28px] leading-tight text-foreground">{say('What are you going through?')}</h1>
-            <ul aria-labelledby="library-groups" className="mt-2 divide-y divide-border px-1">
-              {LIBRARY_THEMES.map((th) => (
-                <li key={th.id}>
-                  <Link
-                    to={th.areas.length === 1 ? `/library?area=${th.areas[0]}` : `/library?topics=${th.id}`}
-                    className="flex min-h-[94px] items-center gap-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <img src={areaPhoto(th.photoOf)} alt="" width={62} height={62} decoding="async" className="h-[62px] w-[62px] shrink-0 rounded-[18px] object-cover" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[18px] font-semibold leading-snug text-foreground">{say(th.title)}</span>
-                      <span className="mt-0.5 block text-[14px] leading-snug text-muted-foreground">{th.examples.map((id) => say(AREA_SHORT[id])).join(listComma(i18n.language))}</span>
-                    </span>
-                    <ChevronRight className="h-[18px] w-[18px] shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <GroupList
+              labelledBy="library-groups"
+              rows={LIBRARY_THEMES.map((th) => ({
+                id: th.id,
+                to: th.areas.length === 1 ? `/library?area=${th.areas[0]}` : `/library?topics=${th.id}`,
+                title: say(th.title),
+                image: areaPhoto(th.photoOf),
+                examples: th.examples.map((id) => say(AREA_SHORT[id])).join(listComma(i18n.language)),
+              }))}
+            />
           </div>
         ))}
 
-        {view === 'courses' && (
-          <div className="space-y-8">
-            <div>
-              <h2 className="font-display text-[26px] leading-tight text-foreground">{say('All courses')}</h2>
-              <p className="mt-1.5 text-[14.5px] text-muted-foreground">{say('Courses. One short lesson a day, step by step.')}</p>
-            </div>
-            <section aria-labelledby="course-topics">
-              <h3 id="course-topics" className="font-display text-xl text-foreground">{say('Pick a topic.')}</h3>
-              <TopicCircles areas={HOME_AREAS.map((id) => LIB_AREAS.find((a) => a.id === id)).filter((a): a is LibArea => !!a)} label={say('Pick a topic.')} />
-            </section>
-            <ul className="space-y-3" aria-label={t('libraryPage.programsTitle')}>
-              {allProgrammes.map((tr) => <li key={tr.id}><CourseCard course={tr} days={lessonCounts[tr.id]} /></li>)}
-              <li>
-                <Link to="/sprint" className="flex overflow-hidden rounded-[22px] border border-card-border bg-card transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <span className="relative w-[104px] shrink-0"><img src={momentImageForPath('/moments/starting-again')} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /></span>
-                  <span className="min-w-0 flex-1 p-4">
-                    <span className="inline-block rounded-full bg-sage-pale px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.08em] text-forest">{say('{{number}} days', { number: 7 })}</span>
-                    <span className="mt-1.5 block font-display text-[17px] leading-tight text-foreground">{t('libraryPage.weekCourseTitle', { defaultValue: 'A week to get unstuck' })}</span>
-                    <span className="mt-1 block text-[12.5px] leading-snug text-muted-foreground">{t('libraryPage.weekCourseDescription', { defaultValue: 'One question and one practical step a day, for seven days. Go at your own pace.' })}</span>
-                  </span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-        )}
+        {view === 'courses' && <CoursesView group={courseGroup} focusAreas={focusAreas} focusLoading={focusLoading} everyday={HOME_AREAS} comma={listComma(i18n.language)} urgentHelp={<UrgentHelp />} />}
 
         {view === 'area' && activeArea && (() => {
           const here = `/library?area=${activeArea.id}`;

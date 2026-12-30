@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
+import { within } from "@testing-library/react";
 import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
 
 // Library: themed collections, per-guide bookmarking, and a recently-viewed
@@ -32,7 +33,11 @@ vi.mock("@/integrations/supabase/client", () => ({
         };
       }
       if (table === "tracks") {
-        return { select: () => ({ order: () => Promise.resolve({ data: [{ id: "t-sleep", name: "Sleep that comes more easily", description: "Rest again, step by step." }], error: null }) }) };
+        return { select: () => ({ order: () => Promise.resolve(tracksFail.now ? { data: null, error: { message: "offline" } } : { data: [
+          { id: "t-grief", name: "Grief comes in waves, not stages" },
+          { id: "t-sleep", name: "Sleep that comes more easily" },
+          { id: "t-safe", name: "When home doesn't feel safe" },
+        ], error: null }) }) };
       }
       // anything else queried on this page
       return { select: () => ({ order: () => Promise.resolve({ data: [], error: null }) }) };
@@ -40,6 +45,7 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
+const tracksFail = vi.hoisted(() => ({ now: false }));
 const focus = vi.hoisted(() => ({ ids: [] as string[] }));
 vi.mock("@/hooks/useFocusAreas", () => ({ useFocusAreas: () => ({ ids: focus.ids, loading: false }) }));
 
@@ -128,10 +134,37 @@ describe("Library accessibility", () => {
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
-  it("has no axe violations on the courses page", async () => {
-    const { container } = render(<Library />, { initialEntries: ["/library?courses=all"] });
-    await waitFor(() => expect(screen.getAllByRole("link", { name: /Sleep that comes more easily/ }).some((a) => a.getAttribute("href") === "/tracks?trackId=t-sleep")).toBe(true));
+  it("offers a few courses first, the ones for someone's own topics before the rest", async () => {
+    focus.ids = ["grieving_someone"];
+    const { container } = render(<Library />, { initialEntries: ["/library?section=programmes"] });
+    expect(await screen.findByRole("link", { name: "Sleep that comes more easily" })).toHaveAttribute("href", "/tracks?trackId=t-sleep");
+    const tiles = within(screen.getByRole("list", { name: "Courses" })).getAllByRole("link").map((a) => a.textContent);
+    expect(tiles.slice(0, 2)).toEqual(["A week to get unstuck", "Grief comes in waves, not stages"]);
+    expect(tiles).not.toContain("When home doesn't feel safe");
+    expect(screen.getByRole("link", { name: "All courses" })).toHaveAttribute("href", "/library?section=programmes&group=all");
     expect(await axe(mainOf(container))).toHaveNoViolations();
+    focus.ids = [];
+  });
+
+  it("sorts all courses into the Library's groups, with urgent help first where it may be needed", async () => {
+    const { container, unmount } = render(<Library />, { initialEntries: ["/library?section=programmes&group=all"] });
+    expect(await screen.findByRole("link", { name: /^Body and mind/ })).toHaveAttribute("href", "/library?section=programmes&group=body");
+    // A group with no course in it is left out.
+    expect(screen.queryByRole("link", { name: /^People/ })).not.toBeInTheDocument();
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+    unmount();
+    const help = render(<Library />, { initialEntries: ["/library?section=programmes&group=help"] });
+    await screen.findByRole("link", { name: "When home doesn't feel safe" });
+    expect(within(mainOf(help.container)).getAllByRole("link")[0]).toHaveAttribute("href", "/get-help");
+  });
+
+  it("says when courses could not be read, and tries again", async () => {
+    tracksFail.now = true;
+    render(<Library />, { initialEntries: ["/library?section=programmes"] });
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    tracksFail.now = false;
+    fireEvent.click(screen.getByRole("button", { name: /try again/i }));
+    expect(await screen.findByRole("link", { name: "Sleep that comes more easily" })).toBeInTheDocument();
   });
 
   it("shows bookmarked guides and opens only their themed collection", async () => {
