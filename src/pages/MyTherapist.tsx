@@ -12,13 +12,11 @@ import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import therapistPhoto from '@/assets/home-valley.webp';
-import { AddToCalendarMenu } from '@/components/communication/AddToCalendarMenu';
-import { formatDistanceToNow } from 'date-fns';
 import { MessageCircle, BookOpen, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft, CreditCard, RotateCcw, HeartHandshake } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -29,7 +27,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { bookingDays, nextOpenTimes, tooSoonToRefund } from '@/lib/openTimes';
-import { ChatDrawer, VideoSessionCard } from '@/components/communication';
+import { ChatDrawer } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { useClientUnreadMessageCount } from '@/hooks/useClientUnreadMessageCount';
 import { useToast } from '@/hooks/use-toast';
@@ -41,7 +39,7 @@ import { useSmartBack } from '@/hooks/useSmartBack';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
 import { chargeableFee, formatSessionFee } from '@/lib/sessionFee';
 import { useApproxLocalPrice, RATES_CREDIT_URL } from '@/lib/localCurrency';
-import { AboutMyTherapist } from '@/components/client/AboutMyTherapist';
+import { isStillOn, LaterSessions, NextSession, PastSessions, useNow } from '@/components/client/ClientSessions';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 
 import { isToday } from 'date-fns';
@@ -147,7 +145,7 @@ export default function MyTherapist() {
   const [completionNotes, setCompletionNotes] = useState('');
   const [submittingCompletion, setSubmittingCompletion] = useState(false);
   const [disconnecting, setDisconnecting] = useState(false);
-  const [openedAt] = useState(() => Date.now());
+  const now = useNow();
 
   const handleDisconnect = async () => {
     if (!connection || !user) return;
@@ -711,257 +709,22 @@ export default function MyTherapist() {
   const initials = connection.therapistName
     .split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'T';
 
-  const upcomingSessions = sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date());
-  const pastSessions = sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date());
+  const upcomingSessions = sessions.filter((s) => isStillOn(s, now)).sort((a, b) => new Date(a.scheduled_for).getTime() - new Date(b.scheduled_for).getTime());
+  const pastSessions = sessions.filter((s) => !isStillOn(s, now)).sort((a, b) => new Date(b.scheduled_for).getTime() - new Date(a.scheduled_for).getTime());
+  const moveSession = (session: VideoSession) => { setRescheduleOriginalSession(session); openBooking(); };
   const openTimes = nextOpenTimes(availabilitySlots, connection.therapistTimezone, { isTaken: isSlotTaken });
   const days = openTimes.length === 0 ? [] : bookingDays(openTimes, [
     ...upcomingSessions.map((s) => ({ start: new Date(s.scheduled_for), state: 'booked' as const })),
     ...pendingRequests.map((r) => ({ start: new Date(r.proposed_time), state: 'requested' as const })),
   ]);
   const openDay = days.find((d) => d.key === pickedDay) ?? days.find((d) => d.times.some((time) => !time.state)) ?? days[0];
-
-  return (
-    <div className="min-h-screen bg-background">
-      <main className="w-full max-w-screen-2xl mx-auto px-5 sm:px-6 lg:px-8 py-6">
-        <div className="w-full space-y-8">
-        {/* Invitations and connection requests (formerly "Your support"); each hides when empty. */}
-        <div className="space-y-3 empty:hidden">
-          <PendingInvitationsCard />
-          <ConnectionsCard />
-        </div>
-        {/* My therapists — only when there is more than one active connection */}
-        {connections.length > 1 && (
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">{t('myTherapist.myTherapists')}</p>
-            <div className="flex flex-wrap gap-2">
-              {connections.map((c) => {
-                const active = c.id === connection.connectionId;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => setSelectedId(c.id)}
-                    className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors ${
-                      active ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-border hover:bg-accent'
-                    }`}
-                  >
-                    <Avatar className="h-6 w-6">
-                      <TherapistAvatarImage src={c.avatar} />
-                      <AvatarFallback className="text-[10px]">{c.name.slice(0, 2).toUpperCase()}</AvatarFallback>
-                    </Avatar>
-                    {c.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        <PhotoHeader
-          image={therapistPhoto}
-          back={{ label: t('actions.back'), onClick: () => goBack() }}
-          title={connection.therapistName}
-          subtitle={[
-            connection.connectedAt ? t('myTherapist.therapistSince', 'Your therapist since {{month}}', { month: format(new Date(connection.connectedAt), 'MMMM') }) : null,
-            connection.therapistSpecialties?.slice(0, 3).join(', ') || null,
-          ].filter(Boolean).join(' · ')}
-        >
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={() => setChatOpen(true)} className="relative inline-flex h-10 items-center gap-2 rounded-full bg-background px-4 text-sm font-semibold text-foreground">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              {t('myTherapist.message', 'Message')}
-              {unreadMessageCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[11px] font-bold text-destructive-foreground">
-                  <span className="sr-only">{t('myTherapist.unread', 'unread')}: </span>{unreadMessageCount > 9 ? '9+' : unreadMessageCount}
-                </span>
-              )}
-            </button>
-            <button type="button" onClick={() => navigate(`/therapists/${connection.therapistUserId}`)} className="inline-flex h-10 items-center rounded-full border border-background/60 bg-background/15 px-4 text-sm font-semibold text-background">
-              {t('myTherapist.profile', 'Profile')}
-            </button>
-          </div>
-        </PhotoHeader>
-
-        {/* Two sections: sessions (and what to talk about), then the care plan. */}
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid h-auto w-full grid-cols-2 gap-0.5 rounded-full bg-muted p-1">
-            <TabsTrigger value="sessions" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
-              {t('myTherapist.sessions')}
-            </TabsTrigger>
-            <TabsTrigger value="care" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
-              {t('myTherapist.carePlanShort', 'Care plan')}
-              {assignments.filter(a => a.status !== 'completed').length > 0 && (
-                <Badge className="h-5 px-1.5 text-[10px] bg-forest text-forest-foreground">
-                  {assignments.filter(a => a.status !== 'completed').length}
-                </Badge>
-              )}
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Sessions: times to confirm, booked sessions, topics and asking for a time */}
-          <TabsContent value="sessions" className="mt-6 space-y-8">
-        {upcomingSessions[0] && (() => {
-          const next = upcomingSessions[0];
-          const start = new Date(next.scheduled_for);
-          const joinable = start.getTime() - openedAt <= 10 * 60 * 1000;
-          return (
-            <section aria-labelledby="next-session-title" className="rounded-[22px] bg-[#1F3B2D] p-5 text-white">
-              <p className="text-xs font-semibold uppercase tracking-wider text-white/75">{t('myTherapist.nextSession', 'Next session')}</p>
-              <h2 id="next-session-title" className="mt-1.5 font-display text-2xl leading-tight">{format(start, 'EEEE d MMM, HH:mm')}</h2>
-              <p className="mt-1 text-sm text-white/85">{t('myTherapist.nextSessionMeta', 'Video · {{minutes}} minutes · {{when}}', { minutes: next.duration_minutes || 50, when: formatDistanceToNow(start, { addSuffix: true }) })}</p>
-              <div className="mt-4 flex gap-2">
-                <button
-                  type="button"
-                  disabled={!joinable}
-                  onClick={() => navigate(`/session/${next.id}`)}
-                  className="flex-1 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-[#1F3B2D] disabled:opacity-60"
-                >
-                  {joinable ? t('myTherapist.joinNow', 'Join session') : t('myTherapist.joinOpens', 'Join opens 10 min before')}
-                </button>
-                <div className="[&_button]:h-full [&_button]:rounded-full [&_button]:border-white/50 [&_button]:bg-transparent [&_button]:text-white">
-                  <AddToCalendarMenu session={{ id: next.id, start, durationMinutes: next.duration_minutes, joinPageUrl: `${window.location.origin}/session/${next.id}` }} />
-                </div>
-              </div>
-              <div className="mt-3 flex items-center justify-center gap-4 text-[13px] font-medium text-white/80">
-                <button
-                  type="button"
-                  className="hover:text-white hover:underline"
-                  onClick={() => {
-                    setRescheduleOriginalSession(next);
-                    openBooking();
-                  }}
-                >
-                  {t('myTherapist.requestReschedule')}
-                </button>
-                <span aria-hidden="true">·</span>
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <button type="button" className="hover:text-white hover:underline">{t('myTherapist.cancelSession', 'Cancel session')}</button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>{t('myTherapist.cancelSessionConfirmTitle', 'Cancel this session?')}</AlertDialogTitle>
-                      <AlertDialogDescription>{t('myTherapist.cancelSessionConfirmDesc', '{{name}} will be told. Under 24 hours before the start, a paid session is not refunded.', { name: connection.therapistName })}</AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>{t('myTherapist.keepSession', 'Keep it')}</AlertDialogCancel>
-                      <AlertDialogAction onClick={() => void cancelConfirmedSession(next.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-                        {t('myTherapist.cancelSession', 'Cancel session')}
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </div>
-            </section>
-          );
-        })()}
-
-        {!sessionsLoading && !upcomingSessions[0] && (
-          <section aria-labelledby="no-session-title" className="rounded-[22px] border border-border bg-card p-5 text-center">
-            <h2 id="no-session-title" className="font-sans text-[15px] font-semibold text-foreground">{t('myTherapist.noSessionBooked', 'No session booked')}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {freeIntro
-                ? t('myTherapist.noSessionFreeIntro', 'Your first session with {{name}} is a free intro.', { name: connection.therapistName })
-                : t('myTherapist.noSessionBookedHint', 'Ask {{name}} for a time that suits you.', { name: connection.therapistName })}
-            </p>
-            <Button className="mt-4 h-11 rounded-full px-5" onClick={() => openBooking()}>
-              {t('myTherapist.requestASession', 'Request a session')}
-            </Button>
-          </section>
-        )}
-            <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
-        {/* Pending session slot proposals from therapist */}
-        <SessionSlotPicker
-          therapistClientId={connection.connectionId}
-          therapistName={connection.therapistName}
-        />
-        {/* Client's own pending session requests (can be cancelled) */}
-        {pendingRequests.length > 0 && (
-          <Card className="border-primary/20">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm flex items-center gap-2">
-                <Clock className="h-4 w-4 text-primary" />
-                {t('myTherapist.yourPendingRequests')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              {pendingRequests.map((r) => (
-                <div key={r.id} className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border">
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-foreground">
-                      {format(new Date(r.proposed_time), 'EEE, MMM d @ HH:mm')}
-                    </p>
-                    {r.client_note && (
-                      <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{r.client_note}</p>
-                    )}
-                    <Badge variant="outline" className="mt-1.5 text-[10px]">{t('myTherapist.awaitingTherapist')}</Badge>
-                  </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => cancelSessionRequest(r.id)}
-                    disabled={cancellingRequestId === r.id}
-                  >
-                    {cancellingRequestId === r.id ? t('myTherapist.cancelling') : t('actions.cancel')}
-                  </Button>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        )}
-            <div className="space-y-3">
-            {sessionsLoading ? (
-              <div className="flex items-center justify-center py-8">
-                <BrandLoader className="h-6 w-6" />
-              </div>
-            ) : sessions.length === 0 ? null : (
-              <>
-                {upcomingSessions.length > 1 && (
-                  <div>
-                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{tT('workspace.sessions.upcoming')}</p>
-                    <div className="space-y-2">
-                      {upcomingSessions.slice(1).map(session => (
-                        <VideoSessionCard
-                          key={session.id}
-                          session={session}
-                          onJoin={(session) => navigate(`/session/${session.id}`)}
-                          onCancel={cancelConfirmedSession}
-                          onReschedule={() => {
-                            setRescheduleOriginalSession(session);
-                            openBooking();
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {pastSessions.length > 0 && (
-                  <details className="group rounded-2xl border border-border bg-card">
-                    <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
-                      {t('myTherapist.pastSessionsCount', 'Past sessions ({{count}})', { count: pastSessions.length })}
-                      <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-                    </summary>
-                    <div className="space-y-2 px-3 pb-3">
-                      {pastSessions.map(session => (
-                        <VideoSessionCard
-                          key={session.id}
-                          session={session}
-                          onJoin={(session) => navigate(`/session/${session.id}`)}
-                          showCancelButton={false}
-                        />
-                      ))}
-                    </div>
-                  </details>
-                )}
-              </>
-            )}
-            </div>
+  const bookSection = (
             <section ref={bookRef} aria-label={tT('availability.title')} className="scroll-mt-24 space-y-3">
             {rescheduleOriginalSession && (
               <Card className="border-primary/30 bg-primary/5">
                 <CardContent className="p-3 flex items-center justify-between gap-3">
                   <p className="text-xs text-foreground">
-                    {t('myTherapist.reschedulingSession', { date: format(new Date(rescheduleOriginalSession.scheduled_for), 'MMM d, yyyy · h:mm a') })}
+                    {t('myTherapist.reschedulingSession', { date: format(new Date(rescheduleOriginalSession.scheduled_for), 'EEE d MMM, HH:mm') })}
                   </p>
                   <Button size="sm" variant="ghost" className="h-7 text-xs shrink-0" onClick={() => setRescheduleOriginalSession(null)}>
                     {t('myTherapist.cancelReschedule')}
@@ -970,7 +733,7 @@ export default function MyTherapist() {
               </Card>
             )}
             <div className="overflow-hidden rounded-2xl border border-border bg-card">
-            <h2>
+            <h2 className="font-sans">
               <button
                 type="button"
                 id="book-session-toggle"
@@ -1053,15 +816,133 @@ export default function MyTherapist() {
             )}
             </div>
             </section>
-            <AboutMyTherapist therapistUserId={connection.therapistUserId} name={connection.therapistName} />
+  );
+
+  return (
+    <div className="min-h-screen bg-background">
+      <main className="w-full max-w-screen-2xl mx-auto px-5 sm:px-6 lg:px-8 py-6">
+        <div className="w-full space-y-8">
+        {/* Invitations and connection requests (formerly "Your support"); each hides when empty. */}
+        <div className="space-y-3 empty:hidden">
+          <PendingInvitationsCard />
+          <ConnectionsCard />
+        </div>
+        {/* My therapists — only when there is more than one active connection */}
+        {connections.length > 1 && (
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">{t('myTherapist.myTherapists')}</p>
+            <div className="flex flex-wrap gap-2">
+              {connections.map((c) => {
+                const active = c.id === connection.connectionId;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setSelectedId(c.id)}
+                    className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                      active ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-border hover:bg-accent'
+                    }`}
+                  >
+                    <Avatar className="h-6 w-6">
+                      <TherapistAvatarImage src={c.avatar} />
+                      <AvatarFallback className="text-[10px]">{c.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                    {c.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        <PhotoHeader
+          image={therapistPhoto}
+          back={{ label: t('actions.back'), onClick: () => goBack() }}
+          title={connection.therapistName}
+          subtitle={[
+            connection.connectedAt ? t('myTherapist.therapistSince', 'Your therapist since {{month}}', { month: format(new Date(connection.connectedAt), 'MMMM') }) : null,
+            connection.therapistSpecialties?.slice(0, 3).join(', ') || null,
+          ].filter(Boolean).join(' · ')}
+        >
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={() => setChatOpen(true)} className="relative inline-flex h-10 items-center gap-2 rounded-full bg-background px-4 text-sm font-semibold text-foreground">
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {t('myTherapist.message', 'Message')}
+              {unreadMessageCount > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[11px] font-bold text-destructive-foreground">
+                  <span className="sr-only">{t('myTherapist.unread', 'unread')}: </span>{unreadMessageCount > 9 ? '9+' : unreadMessageCount}
+                </span>
+              )}
+            </button>
+            <button type="button" onClick={() => navigate(`/therapists/${connection.therapistUserId}`)} className="inline-flex h-10 items-center rounded-full border border-background/60 bg-background/15 px-4 text-sm font-semibold text-background">
+              {t('myTherapist.profile', 'Profile')}
+            </button>
+          </div>
+        </PhotoHeader>
+
+        {/* Two sections: sessions (and what to talk about), then the care plan. */}
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList className="grid h-auto w-full grid-cols-2 gap-0.5 rounded-full bg-muted p-1">
+            <TabsTrigger value="sessions" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
+              {t('myTherapist.sessions')}
+            </TabsTrigger>
+            <TabsTrigger value="care" className="gap-1.5 whitespace-nowrap rounded-full py-2 text-[13px] font-semibold data-[state=active]:bg-card data-[state=active]:shadow-sm">
+              {t('myTherapist.carePlanShort', 'Care plan')}
+              {assignments.filter(a => a.status !== 'completed').length > 0 && (
+                <Badge className="h-5 px-1.5 text-[10px] bg-forest text-forest-foreground">
+                  {assignments.filter(a => a.status !== 'completed').length}
+                </Badge>
+              )}
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Sessions: times to confirm, booked sessions, topics and asking for a time */}
+          <TabsContent value="sessions" className="mt-6 space-y-6">
+            {sessionsLoading && <div className="flex justify-center py-8"><BrandLoader className="h-6 w-6" /></div>}
+            {upcomingSessions[0] && (
+              <NextSession session={upcomingSessions[0]} now={now} therapistName={connection.therapistName} onMove={moveSession} onCancel={(id) => void cancelConfirmedSession(id)} />
+            )}
+
+            {/* One way to book at a time: this card, or the booking panel once it is open. */}
+        {!sessionsLoading && !upcomingSessions[0] && (bookOpen ? bookSection : (
+          <section aria-labelledby="no-session-title" className="rounded-[22px] border border-border bg-card p-5 text-center">
+            <h2 id="no-session-title" className="font-sans text-[15px] font-semibold text-foreground">{t('myTherapist.noSessionBooked', 'No session booked')}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {freeIntro
+                ? t('myTherapist.noSessionFreeIntro', 'Your first session with {{name}} is a free intro.', { name: connection.therapistName })
+                : t('myTherapist.noSessionBookedHint', 'Ask {{name}} for a time that suits you.', { name: connection.therapistName })}
+            </p>
+            <Button className="mt-4 h-11 rounded-full px-5" onClick={() => openBooking()}>
+              {t('myTherapist.requestASession', 'Request a session')}
+            </Button>
+          </section>
+        ))}
+        {/* Pending session slot proposals from therapist */}
+        <SessionSlotPicker
+          therapistClientId={connection.connectionId}
+        />
+            <LaterSessions
+              booked={upcomingSessions.slice(1)}
+              asked={pendingRequests}
+              therapistName={connection.therapistName}
+              cancellingId={cancellingRequestId}
+              onCancelAsked={(id) => void cancelSessionRequest(id)}
+              onMove={moveSession}
+              onCancel={(id) => void cancelConfirmedSession(id)}
+            />
+            <div className="space-y-3">
+              <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} otherName={connection.therapistName} />
+              {upcomingSessions[0] && bookSection}
+              <PastSessions sessions={pastSessions} />
+            </div>
           </TabsContent>
 
           {/* Care plan: what the therapist shared, then plans, sharing and receipts */}
-          <TabsContent value="care" className="mt-6 space-y-8">
+          <TabsContent value="care" className="mt-6 space-y-6">
             {(() => {
               const pending = assignments.filter((a) => a.status !== 'completed');
               const done = assignments.filter((a) => a.status === 'completed');
-              const label = 'mb-2 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground';
+              const label = 'mb-2 px-1 font-display text-[20px] leading-tight text-foreground';
               return (
                 <>
                   <section aria-labelledby="between-todo">
@@ -1092,8 +973,7 @@ export default function MyTherapist() {
                               <div className="space-y-3 p-4">
                                 {a.instructions && (
                                   <div className="rounded-xl bg-muted/70 px-3 py-2.5">
-                                    <p className="text-xs font-semibold text-muted-foreground">{t('myTherapist.fromName', { name: connection.therapistName, defaultValue: 'From {{name}}' })}</p>
-                                    <p className="mt-0.5 text-sm text-foreground">{a.instructions}</p>
+                                    <p className="text-[15px] leading-relaxed text-foreground">{a.instructions}</p>
                                   </div>
                                 )}
                                 {ext && (

@@ -55,7 +55,7 @@ function Row({ icon, title, detail, onClick, disabled }: { icon: ReactNode; titl
 function Group({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="space-y-2">
-      <h2 id={id} className="px-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</h2>
+      <h2 id={id} className="px-1 font-display text-[20px] leading-tight text-foreground">{label}</h2>
       <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border/70 bg-card">{children}</ul>
     </section>
   );

@@ -910,7 +910,7 @@
     "proposalSending": "Sending…",
     "proposalSent": "Session proposal sent!",
     "proposalError": "Failed to send proposal",
-    "pendingProposalsTitle": "Proposed Session Times",
+    "pendingProposalsTitle": "Choose a time",
     "pendingProposalsDesc": "{{name}} has proposed the following time slots. Select one to confirm.",
     "acceptSlot": "Accept",
     "declineAll": "Decline all",
