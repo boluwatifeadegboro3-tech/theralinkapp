@@ -58,4 +58,16 @@ describe('Focus areas choices', () => {
     expect(await axe(container)).toHaveNoViolations();
     saved.life_experiences = []; saved.custom_focus_areas = [];
   });
+
+  it('asks for more with one line of explanation and a named box for each thing', async () => {
+    saved.life_experiences = [{ group: 'daily_life_and_self', items: ['burnt_out'] }];
+    const { container } = render(<MemoryRouter initialEntries={['/profile/focus-areas?step=details']}><FocusAreas /></MemoryRouter>);
+    await act(async () => { await Promise.resolve(); });
+    expect(screen.getByRole('heading', { level: 1, name: 'Tell us a little more' })).toBeInTheDocument();
+    expect(screen.getAllByText(/optional/i)).toHaveLength(1);
+    expect(screen.getByRole('textbox', { name: /burnt out/ })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Your usual day' })).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+    saved.life_experiences = [];
+  });
 });

@@ -83,7 +83,6 @@ const MomentMessageMyEx = lazyWithRetry(() => import("./pages/moments/reliefMome
 const MomentThinkingAboutThem = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.ThinkingAboutThemMoment })));
 const MomentSelfDoubt = lazyWithRetry(() => import("./pages/moments/SelfDoubt"));
 const MomentSensoryOverload = lazyWithRetry(() => import("./pages/moments/SensoryOverload"));
-const QuickMomentCapture = lazyWithRetry(() => import("./pages/QuickMomentCapture"));
 const Tracks = lazyWithRetry(() => import("./pages/Tracks"));
 
 // Lazy load infrequently visited pages
@@ -215,7 +214,7 @@ const useIdlePrefetch = () => {
           () => import("./pages/Toolkit"),
           () => import("./pages/Progress"),
           () => import("./pages/History"),
-          () => import("./pages/QuickMomentCapture"),
+          () => import("./pages/JournalNewEntry"),
           () => import("./pages/moments/Spiralling"),
           () => import("./pages/moments/Anxious"),
           () => import("./pages/moments/Low"),
@@ -421,7 +420,7 @@ const router = createBrowserRouter(
         { path: "/moments/guilty", element: <MomentGuilty /> },
         { path: "/moments/self-doubt", element: <MomentSelfDoubt /> },
         { path: "/moments/sensory-overload", element: <MomentSensoryOverload /> },
-        { path: "/moments/capture", element: <RequireAuth><QuickMomentCapture /></RequireAuth> },
+        { path: "/moments/capture", element: <Navigate to="/journal/new" replace /> },
         { path: "/support-chat", element: <SupportChat /> },
         { path: "/thera", element: <SupportChat /> },
         { path: "/chat", element: <SupportChat /> },

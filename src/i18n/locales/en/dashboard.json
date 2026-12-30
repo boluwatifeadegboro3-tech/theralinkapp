@@ -2922,7 +2922,6 @@
     "saveSuccessTitle": "Saved",
     "saveSuccessDesc": "Theralink will use this to shape what you see.",
     "myDayTitle": "Your usual day",
-    "myDayHint": "When you wake, work or study, who you are with, your evenings and when you sleep. Today's steps are fitted around this.",
     "myDayPlaceholder": "e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11",
     "notRightNow": "I'd rather not say right now"
   },
@@ -3718,7 +3717,6 @@
     "back": "Home",
     "title": "Moments",
     "subtitle": "Short guided help for common hard moments. You're not alone in any of them.",
-    "captureTitle": "Capture a moment",
     "captureBody": "Save a feeling, a thought or a win.",
     "titleMoments": "Moments"
   },

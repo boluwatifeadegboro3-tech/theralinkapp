@@ -108,3 +108,4 @@
 - A new journal entry shows its ideas only while the page is empty; once someone writes, nothing else asks for their attention.
 - Focus areas (`FocusAreas.tsx`) opens each topic on what the person chose, then five that differ (`FIRST_CHOICES`), then "Show more"; the order is set when the topic opens so rows never move under a finger, and "Type your own" always stays in view below the list.
 - People see "Messages to support" and "Write to us", never "ticket"; only the admin console and the database use that word.
+- There is one place to write freely: the journal. "Capture a moment" was removed because it did the same job beside it (`/moments/capture` opens `/journal/new`); what people saved there stays in History under Moments (`moment_type` starting `quick_`).
