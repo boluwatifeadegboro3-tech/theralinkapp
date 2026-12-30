@@ -221,31 +221,8 @@
     "helpedBefore": "আগে যখন এটি কঠিন ছিল, এটি সাহায্য করেছিল"
   },
   "trackCompletionScreen": {
-    "title": "আপনি এই ট্র্যাকটি সম্পন্ন করেছেন",
     "showingUpCounts": "হাজির হওয়াটাই গুরুত্বপূর্ণ। আপনি কাজটি করেছেন।",
-    "whatNext": "এরপর কী?",
-    "repeatLater": "এই ট্র্যাকটি পরে পুনরাবৃত্তি করুন",
-    "repeatLaterDesc": "যখন প্রয়োজন হবে ফিরে আসুন",
-    "startNext": "শুরু করুন: {{trackName}}",
-    "recommendedNextStep": "প্রস্তাবিত পরবর্তী পদক্ষেপ",
-    "joinCircle": "{{circleName}}-এ যুক্ত হন",
-    "circleLabel": "সার্কেল {{label}}",
-    "circleTime": "{{day}}-এ {{time}}-এ",
-    "spotsAvailable_one": "{{count}}টি স্থান উপলব্ধ",
-    "spotsAvailable_other": "{{count}}টি স্থান উপলব্ধ",
-    "joinWaitlist": "ওয়েটলিস্টে যুক্ত হন",
-    "joinRelatedCircle": "একটি সম্পর্কিত পিয়ার সার্কেলে যুক্ত হন",
-    "connectWithOthers": "অন্যদের সাথে সংযুক্ত হন (ঐচ্ছিক)",
-    "returnToDashboard": "ড্যাশবোর্ডে ফিরে যান",
-    "days": {
-      "sunday": "রবিবার",
-      "monday": "সোমবার",
-      "tuesday": "মঙ্গলবার",
-      "wednesday": "বুধবার",
-      "thursday": "বৃহস্পতিবার",
-      "friday": "শুক্রবার",
-      "saturday": "শনিবার"
-    }
+    "joinCircle": "{{circleName}}-এ যুক্ত হন"
   },
   "trackFinder": {
     "heading": "আপনি এখন কী সম্মুখীন হচ্ছেন তা আমাদের বলুন",

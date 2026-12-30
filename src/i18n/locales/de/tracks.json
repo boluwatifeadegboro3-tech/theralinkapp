@@ -213,31 +213,8 @@
     "helpedBefore": "Als das früher schwer war, hat das geholfen"
   },
   "trackCompletionScreen": {
-    "title": "Sie haben diesen Kurs abgeschlossen",
     "showingUpCounts": "Dranbleiben zählt. Sie haben die Arbeit gemacht.",
-    "whatNext": "Wie geht es weiter?",
-    "repeatLater": "Diesen Kurs später wiederholen",
-    "repeatLaterDesc": "Kommen Sie zurück, wenn Sie ihn brauchen",
-    "startNext": "Starten: {{trackName}}",
-    "recommendedNextStep": "Empfohlener nächster Schritt",
-    "joinCircle": "{{circleName}} beitreten",
-    "circleLabel": "Kreis {{label}}",
-    "circleTime": "{{day}}s um {{time}}",
-    "spotsAvailable_one": "{{count}} Platz verfügbar",
-    "spotsAvailable_other": "{{count}} Plätze verfügbar",
-    "joinWaitlist": "Zur Warteliste hinzufügen",
-    "joinRelatedCircle": "Einem verwandten Peer-Kreis beitreten",
-    "connectWithOthers": "Mit anderen in Verbindung treten (optional)",
-    "returnToDashboard": "Zurück zum Dashboard",
-    "days": {
-      "sunday": "Sonntag",
-      "monday": "Montag",
-      "tuesday": "Dienstag",
-      "wednesday": "Mittwoch",
-      "thursday": "Donnerstag",
-      "friday": "Freitag",
-      "saturday": "Samstag"
-    }
+    "joinCircle": "{{circleName}} beitreten"
   },
   "trackFinder": {
     "heading": "Sagen Sie uns, was Sie gerade beschäftigt",

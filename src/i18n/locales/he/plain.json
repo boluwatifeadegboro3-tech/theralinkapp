@@ -6270,5 +6270,8 @@
   "Sources": "מקורות",
   "Lesson {{number}} is done": "שיעור {{number}} הושלם",
   "Thank you for saying so. Doing something may suit you better than reading.": "תודה על הכנות. ייתכן שלעשות משהו יתאים יותר מלקרוא.",
-  "That's enough for today": "זה מספיק להיום"
+  "That's enough for today": "זה מספיק להיום",
+  "You finished": "סיימת את",
+  "When you're ready": "כשיתאים לך",
+  "Your certificate could not be made. Please try again.": "לא ניתן היה ליצור את התעודה. נסו שוב."
 }

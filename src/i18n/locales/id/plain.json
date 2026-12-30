@@ -6270,5 +6270,8 @@
   "Sources": "Sumber",
   "Lesson {{number}} is done": "Pelajaran {{number}} selesai",
   "Thank you for saying so. Doing something may suit you better than reading.": "Terima kasih sudah mengatakannya. Melakukan sesuatu mungkin lebih cocok bagi Anda daripada membaca.",
-  "That's enough for today": "Cukup untuk hari ini"
+  "That's enough for today": "Cukup untuk hari ini",
+  "You finished": "Anda telah menyelesaikan",
+  "When you're ready": "Saat Anda siap",
+  "Your certificate could not be made. Please try again.": "Sertifikat Anda tidak dapat dibuat. Silakan coba lagi."
 }

@@ -221,31 +221,8 @@
     "helpedBefore": "Όταν αυτό ήταν δύσκολο παλιότερα, αυτό βοήθησε"
   },
   "trackCompletionScreen": {
-    "title": "Ολοκληρώσατε αυτή τη διαδρομή",
     "showingUpCounts": "Η παρουσία μετράει. Κάνατε τη δουλειά.",
-    "whatNext": "Τι ακολουθεί;",
-    "repeatLater": "Επαναλάβετε αυτή τη διαδρομή αργότερα",
-    "repeatLaterDesc": "Επιστρέψτε όταν το χρειαστείτε",
-    "startNext": "Έναρξη: {{trackName}}",
-    "recommendedNextStep": "Προτεινόμενο επόμενο βήμα",
-    "joinCircle": "Συμμετοχή στο {{circleName}}",
-    "circleLabel": "Κύκλος {{label}}",
-    "circleTime": "Κάθε {{day}} στις {{time}}",
-    "spotsAvailable_one": "{{count}} διαθέσιμη θέση",
-    "spotsAvailable_other": "{{count}} διαθέσιμες θέσεις",
-    "joinWaitlist": "Εγγραφή στη λίστα αναμονής",
-    "joinRelatedCircle": "Συμμετοχή σε σχετικό κύκλο ομοτίμων",
-    "connectWithOthers": "Συνδεθείτε με άλλους (προαιρετικό)",
-    "returnToDashboard": "Επιστροφή στον πίνακα ελέγχου",
-    "days": {
-      "sunday": "Κυριακή",
-      "monday": "Δευτέρα",
-      "tuesday": "Τρίτη",
-      "wednesday": "Τετάρτη",
-      "thursday": "Πέμπτη",
-      "friday": "Παρασκευή",
-      "saturday": "Σάββατο"
-    }
+    "joinCircle": "Συμμετοχή στο {{circleName}}"
   },
   "trackFinder": {
     "heading": "Πείτε μας τι περνάτε αυτή τη στιγμή",

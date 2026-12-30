@@ -213,31 +213,8 @@
     "helpedBefore": "Saat ini pernah terasa sulit sebelumnya, ini membantu"
   },
   "trackCompletionScreen": {
-    "title": "Anda telah menyelesaikan jalur ini",
     "showingUpCounts": "Hadir saja sudah berarti. Anda telah melakukan usahanya.",
-    "whatNext": "Apa selanjutnya?",
-    "repeatLater": "Ulangi jalur ini nanti",
-    "repeatLaterDesc": "Kembali saat Anda membutuhkannya",
-    "startNext": "Mulai: {{trackName}}",
-    "recommendedNextStep": "Langkah berikutnya yang disarankan",
-    "joinCircle": "Gabung {{circleName}}",
-    "circleLabel": "Lingkaran {{label}}",
-    "circleTime": "{{day}} pukul {{time}}",
-    "spotsAvailable_one": "{{count}} tempat tersedia",
-    "spotsAvailable_other": "{{count}} tempat tersedia",
-    "joinWaitlist": "Gabung daftar tunggu",
-    "joinRelatedCircle": "Gabung dengan lingkaran sebaya terkait",
-    "connectWithOthers": "Terhubung dengan orang lain (opsional)",
-    "returnToDashboard": "Kembali ke dasbor",
-    "days": {
-      "sunday": "Minggu",
-      "monday": "Senin",
-      "tuesday": "Selasa",
-      "wednesday": "Rabu",
-      "thursday": "Kamis",
-      "friday": "Jumat",
-      "saturday": "Sabtu"
-    }
+    "joinCircle": "Gabung {{circleName}}"
   },
   "trackFinder": {
     "heading": "Ceritakan apa yang sedang Anda alami sekarang",

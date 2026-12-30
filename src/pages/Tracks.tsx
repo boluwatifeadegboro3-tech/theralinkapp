@@ -11,7 +11,7 @@ import { toast } from '@/hooks/use-toast';
 
 import {
   LessonDone,
-  TrackCompletionScreen,
+  CourseFinished,
   TrackDetailView,
   ModuleView,
 } from '@/components/tracks';
@@ -23,6 +23,7 @@ import { AchievementUnlockModal } from '@/components/achievements';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { createProgrammePositionSaver, programmeLessonIndex } from '@/lib/programmePosition';
+import { courseAfter } from '@/config/courseNext';
 import { programmePhotoMap } from '@/lib/programmePhotos';
 import { ProgrammeList } from '@/components/tracks/ProgrammeList';
 import { LoadFailed } from '@/components/common/LoadFailed';
@@ -54,7 +55,6 @@ export default function Tracks() {
   
   // View state
   const [viewState, setViewState] = useState<ViewState>('tracks-list');
-  const [recommendedTrack, setRecommendedTrack] = useState<Track | null>(null);
   // My programme = the one course the person is actively taking.
   // undefined = still loading, null = none started yet.
   const [activeTrackId, setActiveTrackId] = useState<string | null | undefined>(undefined);
@@ -379,8 +379,7 @@ export default function Tracks() {
     });
 
     if (completedCount === trackModules.length) {
-      findRecommendedTrack();
-      setViewState('track-completion');
+      setViewState('course-finished');
     } else {
       setViewState('lesson-done');
     }
@@ -451,29 +450,6 @@ export default function Tracks() {
     return trackModules.slice(trackModules.findIndex((m) => m.id === module.id) + 1).find(open) ?? trackModules.find(open);
   };
 
-  const findRecommendedTrack = () => {
-    const otherTracks = tracks.filter(t => 
-      t.id !== selectedTrack?.id && getTrackProgress(t.id) < 100
-    );
-    
-    if (otherTracks.length > 0) {
-      const unstarted = otherTracks.filter(t => getTrackProgress(t.id) === 0);
-      setRecommendedTrack(unstarted.length > 0 ? unstarted[0] : otherTracks[0]);
-    } else {
-      setRecommendedTrack(null);
-    }
-  };
-
-  const handleTrackCompletionAction = (action: 'repeat' | 'next' | 'circle') => {
-    if (action === 'repeat') {
-      if (selectedTrack) showCourse(selectedTrack);
-    } else if (action === 'next' && recommendedTrack) {
-      handleSelectTrack(recommendedTrack);
-    } else if (action === 'circle') {
-      navigate('/circles');
-    }
-  };
-
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -482,7 +458,6 @@ export default function Tracks() {
     );
   }
 
-  // Track Completion Screen
   // A ?trackId= / ?moduleId= deep link is still resolving: show a quiet
   // cream frame rather than flashing the full list of guided tracks first.
   if (viewState === 'tracks-list' && loadFailed) {
@@ -499,19 +474,17 @@ export default function Tracks() {
     return <div className="min-h-screen bg-background" aria-busy="true" />;
   }
 
-  if (viewState === 'track-completion' && selectedTrack) {
+  if (viewState === 'course-finished' && selectedTrack && user) {
+    const photos = programmePhotoMap(tracks);
+    const next = courseAfter(tracks, selectedTrack.name, (track) => getTrackProgress(track.id) === 100);
     return (
-      <TrackCompletionScreen
-        completedTrack={selectedTrack}
-        recommendedTrack={recommendedTrack || undefined}
-        onRepeatLater={() => handleTrackCompletionAction('repeat')}
-        onStartNext={(trackId) => {
-          const track = tracks.find(t => t.id === trackId);
-          if (track) handleSelectTrack(track);
-        }}
-        onJoinCircle={() => handleTrackCompletionAction('circle')}
-        onClose={() => navigate('/dashboard')}
-        allComplete={getTrackModules(selectedTrack.id).length > 0 && getTrackModules(selectedTrack.id).every((m) => isModuleCompleted(m.id))}
+      <CourseFinished
+        course={selectedTrack}
+        photo={photos.get(selectedTrack.id) ?? ''}
+        userId={user.id}
+        next={next}
+        nextPhoto={(next && photos.get(next.id)) ?? ''}
+        onBack={() => showCourse(selectedTrack)}
       />
     );
   }

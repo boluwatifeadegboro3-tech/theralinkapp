@@ -213,31 +213,8 @@
     "helpedBefore": "Bu daha önce zor olduğunda, bu yardımcı oldu"
   },
   "trackCompletionScreen": {
-    "title": "Bu parkuru tamamladınız",
     "showingUpCounts": "Gelmek sayılır. İşi yaptınız.",
-    "whatNext": "Sırada ne var?",
-    "repeatLater": "Bu parkuru daha sonra tekrarlayın",
-    "repeatLaterDesc": "İhtiyaç duyduğunuzda geri dönün",
-    "startNext": "Başla: {{trackName}}",
-    "recommendedNextStep": "Önerilen sonraki adım",
-    "joinCircle": "{{circleName}} çevresine katıl",
-    "circleLabel": "Çevre {{label}}",
-    "circleTime": "{{day}} günleri {{time}}",
-    "joinWaitlist": "Bekleme listesine katıl",
-    "joinRelatedCircle": "İlgili bir akran çevresine katıl",
-    "connectWithOthers": "Diğerleriyle bağlantı kur (isteğe bağlı)",
-    "returnToDashboard": "Kontrol paneline dön",
-    "days": {
-      "tuesday": "Salı",
-      "wednesday": "Çarşamba",
-      "thursday": "Perşembe",
-      "sunday": "Pazar",
-      "monday": "Pazartesi",
-      "friday": "Cuma",
-      "saturday": "Cumartesi"
-    },
-    "spotsAvailable_one": "{{count}} yer mevcut",
-    "spotsAvailable_other": "{{count}} yer mevcut"
+    "joinCircle": "{{circleName}} çevresine katıl"
   },
   "trackFinder": {
     "heading": "Şu anda neler yaşadığınızı bize anlatın",

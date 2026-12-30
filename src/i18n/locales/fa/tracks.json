@@ -221,31 +221,8 @@
     "helpedBefore": "وقتی قبلاً این سخت بود، این کمک کرد"
   },
   "trackCompletionScreen": {
-    "title": "این مسیر را کامل کردید",
     "showingUpCounts": "حضور داشتن حساب می‌شود. شما کار را انجام دادید.",
-    "whatNext": "بعدش چه؟",
-    "repeatLater": "بعداً این مسیر را تکرار کنید",
-    "repeatLaterDesc": "هر وقت لازم داشتید برگردید",
-    "startNext": "شروع: {{trackName}}",
-    "recommendedNextStep": "گام بعدی پیشنهادی",
-    "joinCircle": "پیوستن به {{circleName}}",
-    "circleLabel": "حلقهٔ {{label}}",
-    "circleTime": "{{day}}‌ها ساعت {{time}}",
-    "spotsAvailable_one": "{{count}} جای خالی موجود است",
-    "spotsAvailable_other": "{{count}} جای خالی موجود است",
-    "joinWaitlist": "پیوستن به فهرست انتظار",
-    "joinRelatedCircle": "به یک حلقهٔ همتایان مرتبط بپیوندید",
-    "connectWithOthers": "ارتباط با دیگران (اختیاری)",
-    "returnToDashboard": "بازگشت به داشبورد",
-    "days": {
-      "sunday": "یکشنبه",
-      "monday": "دوشنبه",
-      "tuesday": "سه‌شنبه",
-      "wednesday": "چهارشنبه",
-      "thursday": "پنجشنبه",
-      "friday": "جمعه",
-      "saturday": "شنبه"
-    }
+    "joinCircle": "پیوستن به {{circleName}}"
   },
   "trackFinder": {
     "heading": "به ما بگویید همین حالا چه چیزی را از سر می‌گذرانید",

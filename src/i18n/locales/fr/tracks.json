@@ -213,31 +213,8 @@
     "helpedBefore": "Quand c'était difficile auparavant, cela a aidé"
   },
   "trackCompletionScreen": {
-    "title": "Vous avez terminé ce parcours",
     "showingUpCounts": "Se présenter compte. Vous avez fait le travail.",
-    "whatNext": "Et maintenant ?",
-    "repeatLater": "Refaire ce parcours plus tard",
-    "repeatLaterDesc": "Revenez quand vous en aurez besoin",
-    "startNext": "Commencer : {{trackName}}",
-    "recommendedNextStep": "Prochaine étape recommandée",
-    "joinCircle": "Rejoindre {{circleName}}",
-    "circleLabel": "Cercle {{label}}",
-    "circleTime": "{{day}}s à {{time}}",
-    "spotsAvailable_one": "{{count}} place disponible",
-    "spotsAvailable_other": "{{count}} places disponibles",
-    "joinWaitlist": "Rejoindre la liste d'attente",
-    "joinRelatedCircle": "Rejoindre un cercle de pairs associé",
-    "connectWithOthers": "Se connecter avec d'autres (facultatif)",
-    "returnToDashboard": "Retour au tableau de bord",
-    "days": {
-      "sunday": "Dimanche",
-      "monday": "Lundi",
-      "tuesday": "Mardi",
-      "wednesday": "Mercredi",
-      "thursday": "Jeudi",
-      "friday": "Vendredi",
-      "saturday": "Samedi"
-    }
+    "joinCircle": "Rejoindre {{circleName}}"
   },
   "trackFinder": {
     "heading": "Dites-nous ce que vous traversez en ce moment",

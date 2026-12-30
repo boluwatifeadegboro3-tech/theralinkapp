@@ -221,31 +221,8 @@
     "helpedBefore": "पहिले यो गाह्रो हुँदा, यसले मद्दत गरेको थियो"
   },
   "trackCompletionScreen": {
-    "title": "तपाईंले यो ट्र्याक पूरा गर्नुभयो",
     "showingUpCounts": "उपस्थित हुनु नै महत्त्वपूर्ण छ। तपाईंले काम गर्नुभयो।",
-    "whatNext": "अब के?",
-    "repeatLater": "यो ट्र्याक पछि दोहोर्‍याउनुहोस्",
-    "repeatLaterDesc": "आवश्यक पर्दा फर्केर आउनुहोस्",
-    "startNext": "सुरु गर्नुहोस्: {{trackName}}",
-    "recommendedNextStep": "सिफारिस गरिएको अर्को कदम",
-    "joinCircle": "{{circleName}} मा सामेल हुनुहोस्",
-    "circleLabel": "सर्कल {{label}}",
-    "circleTime": "हरेक {{day}} {{time}} मा",
-    "spotsAvailable_one": "{{count}} स्थान उपलब्ध",
-    "spotsAvailable_other": "{{count}} स्थानहरू उपलब्ध",
-    "joinWaitlist": "प्रतीक्षा सूचीमा सामेल हुनुहोस्",
-    "joinRelatedCircle": "सम्बन्धित साथी सर्कलमा सामेल हुनुहोस्",
-    "connectWithOthers": "अरूसँग जोडिनुहोस् (ऐच्छिक)",
-    "returnToDashboard": "ड्यासबोर्डमा फर्कनुहोस्",
-    "days": {
-      "sunday": "आइतबार",
-      "monday": "सोमबार",
-      "tuesday": "मङ्गलबार",
-      "wednesday": "बुधबार",
-      "thursday": "बिहीबार",
-      "friday": "शुक्रबार",
-      "saturday": "शनिबार"
-    }
+    "joinCircle": "{{circleName}} मा सामेल हुनुहोस्"
   },
   "trackFinder": {
     "heading": "तपाईं अहिले के भोगिरहनुभएको छ हामीलाई भन्नुहोस्",

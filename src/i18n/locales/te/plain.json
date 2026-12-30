@@ -6270,5 +6270,8 @@
   "Sources": "మూలాలు",
   "Lesson {{number}} is done": "పాఠం {{number}} పూర్తయింది",
   "Thank you for saying so. Doing something may suit you better than reading.": "చెప్పినందుకు ధన్యవాదాలు. చదవడం కంటే ఏదైనా చేయడం మీకు బాగా నప్పవచ్చు.",
-  "That's enough for today": "ఈ రోజుకు ఇది చాలు"
+  "That's enough for today": "ఈ రోజుకు ఇది చాలు",
+  "You finished": "మీరు పూర్తి చేశారు",
+  "When you're ready": "మీరు సిద్ధంగా ఉన్నప్పుడు",
+  "Your certificate could not be made. Please try again.": "మీ సర్టిఫికెట్‌ను తయారు చేయలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి."
 }

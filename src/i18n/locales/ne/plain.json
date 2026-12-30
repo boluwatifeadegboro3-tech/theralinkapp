@@ -6270,5 +6270,8 @@
   "Sources": "स्रोतहरू",
   "Lesson {{number}} is done": "पाठ {{number}} पूरा भयो",
   "Thank you for saying so. Doing something may suit you better than reading.": "भन्नुभएकोमा धन्यवाद। पढ्नुभन्दा केही गर्नु तपाईंलाई बढी सुहाउन सक्छ।",
-  "That's enough for today": "आजका लागि यति पुग्छ"
+  "That's enough for today": "आजका लागि यति पुग्छ",
+  "You finished": "तपाईंले पूरा गर्नुभयो",
+  "When you're ready": "तपाईं तयार हुँदा",
+  "Your certificate could not be made. Please try again.": "तपाईंको प्रमाणपत्र बनाउन सकिएन। कृपया फेरि प्रयास गर्नुहोस्।"
 }

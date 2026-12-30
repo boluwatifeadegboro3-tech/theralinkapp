@@ -6270,5 +6270,8 @@
   "Sources": "المصادر",
   "Lesson {{number}} is done": "اكتمل الدرس {{number}}",
   "Thank you for saying so. Doing something may suit you better than reading.": "شكراً لصراحتك. قد يناسبك القيام بشيء ما أكثر من القراءة.",
-  "That's enough for today": "هذا يكفي لليوم"
+  "That's enough for today": "هذا يكفي لليوم",
+  "You finished": "لقد أنهيت",
+  "When you're ready": "عندما تكون مستعداً",
+  "Your certificate could not be made. Please try again.": "تعذّر إنشاء شهادتك. يرجى المحاولة مرة أخرى."
 }

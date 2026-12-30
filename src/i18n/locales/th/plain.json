@@ -6270,5 +6270,8 @@
   "Sources": "แหล่งอ้างอิง",
   "Lesson {{number}} is done": "จบบทเรียนที่ {{number}} แล้ว",
   "Thank you for saying so. Doing something may suit you better than reading.": "ขอบคุณที่บอกเรา การลงมือทำอาจเหมาะกับคุณมากกว่าการอ่าน",
-  "That's enough for today": "วันนี้พอแค่นี้ก็ดีแล้ว"
+  "That's enough for today": "วันนี้พอแค่นี้ก็ดีแล้ว",
+  "You finished": "คุณเรียนจบแล้ว",
+  "When you're ready": "เมื่อคุณพร้อม",
+  "Your certificate could not be made. Please try again.": "สร้างใบรับรองของคุณไม่สำเร็จ โปรดลองอีกครั้ง"
 }

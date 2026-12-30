@@ -213,31 +213,8 @@
     "helpedBefore": "Cuando esto fue difícil antes, esto ayudó"
   },
   "trackCompletionScreen": {
-    "title": "Completaste esta guía",
     "showingUpCounts": "Presentarte cuenta. Hiciste el trabajo.",
-    "whatNext": "¿Qué sigue?",
-    "repeatLater": "Repetir esta guía más tarde",
-    "repeatLaterDesc": "Vuelve cuando la necesites",
-    "startNext": "Empezar: {{trackName}}",
-    "recommendedNextStep": "Siguiente paso recomendado",
-    "joinCircle": "Unirse a {{circleName}}",
-    "circleLabel": "Círculo {{label}}",
-    "circleTime": "{{day}}s a las {{time}}",
-    "spotsAvailable_one": "{{count}} cupo disponible",
-    "spotsAvailable_other": "{{count}} cupos disponibles",
-    "joinWaitlist": "Unirse a la lista de espera",
-    "joinRelatedCircle": "Unirse a un círculo de pares relacionado",
-    "connectWithOthers": "Conectar con otras personas (opcional)",
-    "returnToDashboard": "Volver al panel",
-    "days": {
-      "sunday": "Domingo",
-      "monday": "Lunes",
-      "tuesday": "Martes",
-      "wednesday": "Miércoles",
-      "thursday": "Jueves",
-      "friday": "Viernes",
-      "saturday": "Sábado"
-    }
+    "joinCircle": "Unirse a {{circleName}}"
   },
   "trackFinder": {
     "heading": "Cuéntanos qué estás viviendo ahora mismo",

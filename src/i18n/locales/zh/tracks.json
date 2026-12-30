@@ -213,31 +213,8 @@
     "helpedBefore": "上次遇到困难时，这个方法帮助过你"
   },
   "trackCompletionScreen": {
-    "title": "你完成了这门课程",
     "showingUpCounts": "出现本身就很重要，你已经付出了努力。",
-    "whatNext": "接下来呢？",
-    "repeatLater": "以后再重复这门课程",
-    "repeatLaterDesc": "需要时随时回来",
-    "startNext": "开始：{{trackName}}",
-    "recommendedNextStep": "推荐的下一步",
-    "joinCircle": "加入 {{circleName}}",
-    "circleLabel": "圈子 {{label}}",
-    "circleTime": "每{{day}} {{time}}",
-    "spotsAvailable_one": "还剩 {{count}} 个名额",
-    "spotsAvailable_other": "还剩 {{count}} 个名额",
-    "joinWaitlist": "加入候补名单",
-    "joinRelatedCircle": "加入相关同伴圈子",
-    "connectWithOthers": "与他人建立连接（可选）",
-    "returnToDashboard": "返回仪表板",
-    "days": {
-      "sunday": "周日",
-      "monday": "周一",
-      "tuesday": "周二",
-      "wednesday": "周三",
-      "thursday": "周四",
-      "friday": "周五",
-      "saturday": "周六"
-    }
+    "joinCircle": "加入 {{circleName}}"
   },
   "trackFinder": {
     "heading": "告诉我们你现在正经历什么",

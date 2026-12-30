@@ -6270,5 +6270,8 @@
   "Sources": "स्रोत",
   "Lesson {{number}} is done": "पाठ {{number}} पूरा हुआ",
   "Thank you for saying so. Doing something may suit you better than reading.": "बताने के लिए धन्यवाद। हो सकता है कि पढ़ने से ज़्यादा कुछ करना आपके लिए बेहतर हो।",
-  "That's enough for today": "आज के लिए इतना काफ़ी है"
+  "That's enough for today": "आज के लिए इतना काफ़ी है",
+  "You finished": "आपने पूरा किया",
+  "When you're ready": "जब आप तैयार हों",
+  "Your certificate could not be made. Please try again.": "आपका प्रमाणपत्र नहीं बन सका। कृपया फिर कोशिश करें।"
 }

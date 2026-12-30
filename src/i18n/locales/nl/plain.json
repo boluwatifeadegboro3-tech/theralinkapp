@@ -6270,5 +6270,8 @@
   "Sources": "Bronnen",
   "Lesson {{number}} is done": "Les {{number}} is klaar",
   "Thank you for saying so. Doing something may suit you better than reading.": "Dank je dat je dit zegt. Misschien past iets doen beter bij je dan lezen.",
-  "That's enough for today": "Dit is genoeg voor vandaag"
+  "That's enough for today": "Dit is genoeg voor vandaag",
+  "You finished": "Je hebt afgerond",
+  "When you're ready": "Als je er klaar voor bent",
+  "Your certificate could not be made. Please try again.": "Je certificaat kon niet worden gemaakt. Probeer het opnieuw."
 }

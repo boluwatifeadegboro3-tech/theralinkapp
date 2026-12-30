@@ -6270,5 +6270,8 @@
   "Sources": "Vyanzo",
   "Lesson {{number}} is done": "Somo la {{number}} limekamilika",
   "Thank you for saying so. Doing something may suit you better than reading.": "Asante kwa kusema. Huenda kufanya jambo kukakufaa zaidi kuliko kusoma.",
-  "That's enough for today": "Hiyo inatosha kwa leo"
+  "That's enough for today": "Hiyo inatosha kwa leo",
+  "You finished": "Umekamilisha",
+  "When you're ready": "Ukiwa tayari",
+  "Your certificate could not be made. Please try again.": "Cheti chako hakikuweza kutengenezwa. Tafadhali jaribu tena."
 }

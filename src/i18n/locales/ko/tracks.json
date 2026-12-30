@@ -213,31 +213,8 @@
     "helpedBefore": "이전에 힘들었을 때 도움이 되었던 방법"
   },
   "trackCompletionScreen": {
-    "title": "이 트랙을 완료했어요",
     "showingUpCounts": "꾸준히 함께한 것만으로도 의미가 있어요. 해내셨어요.",
-    "whatNext": "다음은 무엇을 할까요?",
-    "repeatLater": "이 트랙 나중에 다시 하기",
-    "repeatLaterDesc": "필요할 때 다시 돌아오세요",
-    "startNext": "시작하기: {{trackName}}",
-    "recommendedNextStep": "추천하는 다음 단계",
-    "joinCircle": "{{circleName}} 참여하기",
-    "circleLabel": "서클 {{label}}",
-    "circleTime": "매주 {{day}} {{time}}",
-    "spotsAvailable_one": "{{count}}자리 남음",
-    "spotsAvailable_other": "{{count}}자리 남음",
-    "joinWaitlist": "대기자 명단 등록",
-    "joinRelatedCircle": "관련 동료 서클 참여하기",
-    "connectWithOthers": "다른 사람들과 연결하기 (선택)",
-    "returnToDashboard": "대시보드로 돌아가기",
-    "days": {
-      "sunday": "일요일",
-      "monday": "월요일",
-      "tuesday": "화요일",
-      "wednesday": "수요일",
-      "thursday": "목요일",
-      "friday": "금요일",
-      "saturday": "토요일"
-    }
+    "joinCircle": "{{circleName}} 참여하기"
   },
   "trackFinder": {
     "heading": "지금 어떤 일을 겪고 계신지 알려주세요",

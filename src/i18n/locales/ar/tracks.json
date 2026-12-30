@@ -213,35 +213,8 @@
     "helpedBefore": "عندما كان هذا صعباً من قبل، ساعد هذا"
   },
   "trackCompletionScreen": {
-    "title": "لقد أتممت هذا المسار",
     "showingUpCounts": "حضورك يُحتسب. لقد قمت بالعمل.",
-    "whatNext": "ما التالي؟",
-    "repeatLater": "أعد هذا المسار لاحقاً",
-    "repeatLaterDesc": "عد إليه عندما تحتاجه",
-    "startNext": "ابدأ: {{trackName}}",
-    "recommendedNextStep": "الخطوة التالية الموصى بها",
-    "joinCircle": "انضم إلى {{circleName}}",
-    "circleLabel": "دائرة {{label}}",
-    "circleTime": "{{day}} الساعة {{time}}",
-    "spotsAvailable_one": "مكان واحد متاح",
-    "spotsAvailable_other": "{{count}} أماكن متاحة",
-    "joinWaitlist": "انضم إلى قائمة الانتظار",
-    "joinRelatedCircle": "انضم إلى دائرة أقران ذات صلة",
-    "connectWithOthers": "تواصل مع آخرين (اختياري)",
-    "returnToDashboard": "العودة إلى لوحة التحكم",
-    "days": {
-      "sunday": "الأحد",
-      "monday": "الإثنين",
-      "tuesday": "الثلاثاء",
-      "wednesday": "الأربعاء",
-      "thursday": "الخميس",
-      "friday": "الجمعة",
-      "saturday": "السبت"
-    },
-    "spotsAvailable_zero": "الأماكن المتاحة: {{count}}",
-    "spotsAvailable_two": "يتوفر مكانان",
-    "spotsAvailable_few": "تتوفر {{count}} أماكن",
-    "spotsAvailable_many": "يتوفر {{count}} مكانًا"
+    "joinCircle": "انضم إلى {{circleName}}"
   },
   "trackFinder": {
     "heading": "أخبرنا بما تمر به الآن",

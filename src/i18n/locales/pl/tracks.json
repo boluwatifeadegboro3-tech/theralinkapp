@@ -213,33 +213,8 @@
     "helpedBefore": "Gdy było już wcześniej trudno, to pomogło"
   },
   "trackCompletionScreen": {
-    "title": "Ukończyłeś/aś tę ścieżkę",
     "showingUpCounts": "To, że się pojawiłeś/aś, się liczy. Wykonałeś/aś tę pracę.",
-    "whatNext": "Co dalej?",
-    "repeatLater": "Powtórz tę ścieżkę później",
-    "repeatLaterDesc": "Wróć, gdy będziesz tego potrzebować",
-    "startNext": "Rozpocznij: {{trackName}}",
-    "recommendedNextStep": "Zalecany kolejny krok",
-    "joinCircle": "Dołącz do {{circleName}}",
-    "circleLabel": "Krąg {{label}}",
-    "circleTime": "{{day}} o {{time}}",
-    "spotsAvailable_one": "{{count}} dostępne miejsce",
-    "spotsAvailable_other": "{{count}} dostępnych miejsc",
-    "joinWaitlist": "Dołącz do listy oczekujących",
-    "joinRelatedCircle": "Dołącz do powiązanego kręgu rówieśniczego",
-    "connectWithOthers": "Połącz się z innymi (opcjonalnie)",
-    "returnToDashboard": "Wróć do panelu",
-    "days": {
-      "sunday": "Niedziela",
-      "monday": "Poniedziałek",
-      "tuesday": "Wtorek",
-      "wednesday": "Środa",
-      "thursday": "Czwartek",
-      "friday": "Piątek",
-      "saturday": "Sobota"
-    },
-    "spotsAvailable_few": "{{count}} wolne miejsca",
-    "spotsAvailable_many": "{{count}} wolnych miejsc"
+    "joinCircle": "Dołącz do {{circleName}}"
   },
   "trackFinder": {
     "heading": "Powiedz nam, przez co teraz przechodzisz",

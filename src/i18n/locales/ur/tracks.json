@@ -221,31 +221,8 @@
     "helpedBefore": "جب یہ پہلے مشکل تھا، اس نے مدد کی"
   },
   "trackCompletionScreen": {
-    "title": "آپ نے یہ ٹریک مکمل کر لیا",
     "showingUpCounts": "حاضر ہونا شمار ہوتا ہے۔ آپ نے کام کیا۔",
-    "whatNext": "اگلا کیا؟",
-    "repeatLater": "یہ ٹریک بعد میں دہرائیں",
-    "repeatLaterDesc": "جب آپ کو ضرورت ہو واپس آئیں",
-    "startNext": "شروع کریں: {{trackName}}",
-    "recommendedNextStep": "تجویز کردہ اگلا قدم",
-    "joinCircle": "{{circleName}} میں شامل ہوں",
-    "circleLabel": "سرکل {{label}}",
-    "circleTime": "{{day}} کو {{time}} پر",
-    "spotsAvailable_one": "{{count}} جگہ دستیاب",
-    "spotsAvailable_other": "{{count}} جگہیں دستیاب",
-    "joinWaitlist": "ویٹنگ لسٹ میں شامل ہوں",
-    "joinRelatedCircle": "ایک متعلقہ پیئر سرکل میں شامل ہوں",
-    "connectWithOthers": "دوسروں سے جڑیں (اختیاری)",
-    "returnToDashboard": "ڈیش بورڈ پر واپس جائیں",
-    "days": {
-      "sunday": "اتوار",
-      "monday": "پیر",
-      "tuesday": "منگل",
-      "wednesday": "بدھ",
-      "thursday": "جمعرات",
-      "friday": "جمعہ",
-      "saturday": "ہفتہ"
-    }
+    "joinCircle": "{{circleName}} میں شامل ہوں"
   },
   "trackFinder": {
     "heading": "ہمیں بتائیں آپ ابھی کیا گزر رہے ہیں",
