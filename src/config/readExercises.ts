@@ -160,7 +160,7 @@ const OWN: Record<string, [[string, string], string]> = {
 const RULES: Rule[] = [
   [/bereaved-by-suicide|losing-someone-to-suicide/, ['grief-wave-plan', 'ask-someone'], 'After losing someone to suicide'],
   [/self-harm/, ['crisis-plan', 'ask-someone'], 'Recovering from self-harm'],
-  [/suicid|crisis/, ['crisis-plan', 'ask-someone']],
+  [/suicid|crisis|safety-plan/, ['crisis-plan', 'ask-someone']],
   [/domestic-abuse|coercive|abusive|unsafe-at-home|controlling-relationship/, ['unsafe-signs', 'unsafe-safety-plan'], "When home doesn't feel safe"],
   [/professional-help|getting-help|therapy/, ['session-prep', 'prepare-for-appointment']],
   [/supporting-someone-eating|ed-support/, ['ed-support-plan', 'ask-someone'], 'Making peace with your body'],

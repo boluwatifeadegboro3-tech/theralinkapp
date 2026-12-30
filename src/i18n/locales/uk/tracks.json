@@ -155,7 +155,6 @@
     "searching": "Пошук…",
     "startHereReads": "Матеріали для початку",
     "pickTopic": "Виберіть тему",
-    "nextCourse": "Курс",
     "nextExercises": "Вправи",
     "nextExercisesTitle": "Вправи до цієї теми",
     "nextPractice": "Щоденна практика",
@@ -166,7 +165,6 @@
     "whereToStartBody": "Прочитайте один матеріал, а потім спробуйте те, що він радить наприкінці. Кожен займає кілька хвилин.",
     "minShort": "{{count}} хв",
     "seeAllArea": "Переглянути все в розділі «{{area}}»",
-    "nextExercise": "Вправа",
     "pickedSignupShort": "Для вас",
     "pickedMomentsShort": "Ваші Моменти"
   },

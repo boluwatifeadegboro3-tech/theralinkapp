@@ -68,7 +68,6 @@
     "searching": "搜尋中…",
     "startHereReads": "入門閱讀",
     "pickTopic": "選一個主題",
-    "nextCourse": "課程",
     "nextExercises": "練習",
     "nextExercisesTitle": "相關練習",
     "nextPractice": "每日練習",
@@ -79,7 +78,6 @@
     "whereToStartBody": "先讀一篇，再試試文末的建議。每篇只需幾分鐘。",
     "minShort": "{{count}} 分鐘",
     "seeAllArea": "查看「{{area}}」的全部內容",
-    "nextExercise": "練習",
     "pickedSignupShort": "為你推薦",
     "pickedMomentsShort": "你的時刻"
   },

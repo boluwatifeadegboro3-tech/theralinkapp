@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
 import { useReading } from '@/hooks/useReading';
 import { ReadingNotice } from '@/components/library/ReadingNotice';
-import { ArrowRight, Bookmark, BookmarkCheck, ChevronDown, ChevronRight, Clock, MessageCircle, Search } from 'lucide-react';
+import { ArrowRight, Bookmark, BookmarkCheck, ChevronDown, ChevronRight, Clock, Search } from 'lucide-react';
 import type { LibraryGuideCategory } from '@/config/libraryGuides';
 import { READ_NEXT_STEPS } from '@/config/readNextSteps';
 import { HUMAN_HELP_FIRST } from '@/config/humanHelpFirst';
@@ -39,7 +39,7 @@ import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { toLessonBlocks } from '@/lib/lessonText';
 import { formatGuideDate, guideUpdated, relatedGuides } from '@/lib/guideSeo';
-import { CircleLinks, type CircleLinkItem } from '@/components/layout/CircleLinks';
+import { TryThisCard } from '@/components/library/TryThisCard';
 import { sectionPhoto } from '@/components/tools/sectionPhotos';
 import { circlePhotos } from '@/lib/circlePhotos';
 import { LIBRARY_EXERCISES } from '@/config/exerciseLibrary';
@@ -80,6 +80,8 @@ const FEATURED_PROGRAMMES: { match: RegExp; photo: string }[] = [
  * shows no photo rather than a placeholder.
  */
 const GUIDE_FALLBACK_PHOTO = MOMENT_IMAGES['starting-again'];
+const END_ROW = 'flex min-h-[60px] w-full items-center justify-between gap-3 py-3 text-start text-[17px] font-medium leading-snug text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+
 const GUIDE_PHOTOS: Record<string, string> = {
   'anxiety-body': anxietyPhoto,
   'thinking-traps': overthinkingPhoto,
@@ -331,7 +333,7 @@ export default function Library() {
       },
     });
   }, [user, profile, momentCounts, recentWriting, t, tLife]);
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const { guideId } = useParams();
   // A read opens from its own public address (/library/<id>) or the older ?guide= link.
   const wantedGuide = guideId ?? params.get('guide');
@@ -349,6 +351,7 @@ export default function Library() {
   const hasText = guideText !== null;
   // A read's own step for today sits with "Try this now" at the end, above the
   // exercises, so the practical part is in one place instead of mid-article.
+  const related = guide ? closelyRelatedReads(guide, ALL_READS) : [];
   const todayStep = guide && guideText && READ_NEXT_STEPS[guide.category] && guide.id !== 'wellbeing-professional-help'
     ? guideText.sections.find((sec) => sec.heading === TODAY_STEP_HEADING) ?? null
     : null;
@@ -527,10 +530,10 @@ export default function Library() {
       <div className="on-photo relative h-[330px] w-full overflow-hidden sm:h-[380px]">
         <img src={GUIDE_PHOTOS[guide.id] ?? GUIDE_FALLBACK_PHOTO} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-foreground/10" aria-hidden="true" />
-        <div className="absolute left-3 top-3 rounded-full bg-card/90">
+        <div className="fixed start-3 top-3 z-30 rounded-full bg-card/95 shadow-md">
           <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-10 w-10 text-foreground" />
         </div>
-        <div className="absolute right-3 top-3 flex items-start gap-2">
+        <div className="absolute end-3 top-3 flex items-start gap-2">
           <div className="[&>div]:mt-0 [&_button]:h-10 [&_button]:border-0 [&_button]:bg-card/95 [&_button]:text-foreground [&_[role=status]]:rounded-xl [&_[role=status]]:bg-card/95 [&_[role=status]]:p-2">{guideText && <ListenToGuide compact guideId={guide.id} text={spokenInEnglish ? [guide.title, guide.summary, ...guideText.sections.flatMap((s) => [s.heading, s.body])].join('. ') : spokenParts.map(read).join(' ')} language={spokenInEnglish ? 'en' : language} />}</div>
           {user && (
             <Button
@@ -574,15 +577,7 @@ export default function Library() {
               </div>
             </section>
             {secIndex === 0 && guide.tryIt && (
-              <Link to={guide.tryIt.to} className="on-photo relative block h-40 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
-                <img src={momentImageForPath(guide.tryIt.to) ?? GUIDE_FALLBACK_PHOTO} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                <span className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-transparent" aria-hidden="true" />
-                <span className="absolute inset-x-4 bottom-4 text-background">
-                  <span className="block text-[12px] font-semibold uppercase tracking-wide opacity-90">{t('libraryPage.tryThisNow', 'Try this now')}</span>
-                  <span className="block font-display text-[19px] leading-tight">{read(guide.tryIt.label)}</span>
-                  <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-card px-4 py-1.5 text-[14px] font-semibold text-foreground">{t('libraryPage.start', 'Start')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
-                </span>
-              </Link>
+              <TryThisCard to={guide.tryIt.to} label={read(guide.tryIt.label)} image={momentImageForPath(guide.tryIt.to) ?? GUIDE_FALLBACK_PHOTO} />
             )}
             </Fragment>
           ))}
@@ -619,69 +614,67 @@ export default function Library() {
         {(() => {
           const next = READ_NEXT_STEPS[guide.category];
           if (!next || guide.id === 'wellbeing-professional-help') return null;
-          const extras = readExtras(guide.id, guide.category);
-          const course = tracks.find((tr) => tr.name === extras.course) ?? tracks.find((tr) => next.course.test(tr.name));
-          const back = encodeURIComponent(`/library/${guide.id}`);
-          const toolTitle = (id: string) => LIBRARY_EXERCISES[id]?.title ?? t(`tools:allToolsHub.sections.${TOOL_SECTION[id]}.tools.${id}.title`, { defaultValue: id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) });
-          const tryItems: CircleLinkItem[] = [
-            ...extras.exercises.map((id) => ({ to: `/toolkit?tool=${id}&returnTo=${back}`, label: read(toolTitle(id)), sub: t('libraryPage.nextExercise', 'Exercise'), image: sectionPhoto(next.section) })),
-            ...(course ? [{ to: `/tracks?trackId=${course.id}`, label: read(course.name), sub: t('libraryPage.nextCourse', 'Course'), image: cosyPhoto }] : []),
-          ];
-          const related = closelyRelatedReads(guide, ALL_READS);
-          const tryPhotos = circlePhotos(tryItems.map((i) => i.to));
-          tryItems.forEach((item, i) => { item.image = tryPhotos[i]; });
-          const relatedPhotos = circlePhotos(related.map((r) => `${r.id}-read`));
+          // One exercise only, and not the one already offered inside the read.
+          const exercises = readExtras(guide.id, guide.category).exercises;
+          const exercise = exercises.find((id) => !guide.tryIt?.to.includes(`tool=${id}`)) ?? exercises[0];
+          const exerciseTitle = LIBRARY_EXERCISES[exercise]?.title ?? t(`tools:allToolsHub.sections.${TOOL_SECTION[exercise]}.tools.${exercise}.title`, { defaultValue: exercise.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) });
+          const shown = [GUIDE_PHOTOS[guide.id] ?? GUIDE_FALLBACK_PHOTO, guide.tryIt && momentImageForPath(guide.tryIt.to)];
+          const photo = [sectionPhoto(next.section), ...circlePhotos([exercise, `${exercise}-2`, `${exercise}-3`])].find((p) => !shown.includes(p));
           return (
-            <div className="mt-10 border-t border-border pt-6">
-              <section aria-labelledby="try-this-now">
-                <h2 id="try-this-now" className="mb-3 font-display text-[19px] text-foreground">{say('Try this now')}</h2>
-                {todayStep && (
-                  <div className="mb-5 rounded-3xl border border-card-border bg-card p-5">
-                    <h3 className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{read(todayStep.heading)}</h3>
-                    <div className="mt-2 space-y-3">
-                      {toLessonBlocks(todayStep.body).map((block, i) => block.kind === 'paragraph'
-                        ? <p key={i} className="font-display text-[18px] leading-8 text-foreground">{read(block.text)}</p>
-                        : block.ordered
-                          ? <ol key={i} className="list-decimal space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ol>
-                          : <ul key={i} className="list-disc space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ul>)}
-                    </div>
+            <section aria-labelledby="try-this-now" className="mt-10">
+              <h2 id="try-this-now" className="sr-only">{say('Try this now')}</h2>
+              {todayStep && (
+                <div className="mb-4 rounded-3xl border border-card-border bg-card p-5">
+                  <h3 className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{read(todayStep.heading)}</h3>
+                  <div className="mt-2 space-y-3">
+                    {toLessonBlocks(todayStep.body).map((block, i) => block.kind === 'paragraph'
+                      ? <p key={i} className="font-display text-[18px] leading-8 text-foreground">{read(block.text)}</p>
+                      : block.ordered
+                        ? <ol key={i} className="list-decimal space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ol>
+                        : <ul key={i} className="list-disc space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ul>)}
                   </div>
-                )}
-                <CircleLinks items={tryItems} label={say('Try this now')} size="sm" />
-              </section>
-              {related.length > 0 && (
-                <section aria-labelledby="guide-related" className="mt-6">
-                  <h2 id="guide-related" className="mb-3 font-display text-[19px] text-foreground">{t('libraryPage.relatedReads', 'Related reads')}</h2>
-                  <CircleLinks
-                    items={related.map((r, i) => ({ to: `/library/${r.id}`, label: read(r.title), sub: t('libraryPage.minShort', { count: r.minutes, defaultValue: '{{count}} min' }), image: GUIDE_PHOTOS[r.id] ?? relatedPhotos[i] }))}
-                    label={t('libraryPage.relatedReads', 'Related reads')}
-                    size="sm"
-                  />
-                </section>
+                </div>
               )}
-            </div>
+              <TryThisCard large to={`/toolkit?tool=${exercise}&returnTo=${encodeURIComponent(`/library/${guide.id}`)}`} label={read(exerciseTitle)} image={photo ?? GUIDE_FALLBACK_PHOTO} />
+            </section>
           );
         })()}
-        <Link
-          to={guide.id === 'wellbeing-professional-help' || HUMAN_HELP_FIRST.has(guide.id) ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guideText?.talkPrompt ? read(guideText.talkPrompt) : say('I just read "{{title}}". Can we talk about it?', { title: read(guide.title) }))}`}
-          className="mt-4 flex items-center justify-between rounded-full border border-border px-6 py-4 text-foreground font-medium transition-colors hover:border-primary/40"
-        >
-          {guide.id === 'wellbeing-professional-help' || HUMAN_HELP_FIRST.has(guide.id) ? say('Find a therapist') : say('Talk it through with Thera')} <MessageCircle className="h-4 w-4" aria-hidden="true" />
-        </Link>
-        <Button variant="outline" className="mt-4 w-full rounded-full h-12" onClick={() => (guideId ? navigate('/library') : setParams({}, { replace: false }))}>
-          {say('Go back')}
-        </Button>
-        <section className="mt-10 pt-6 border-t border-border">
-          {guideText && <>
-          <h3 className="text-xs uppercase tracking-[0.14em] text-muted-foreground mb-3">{say('References')}</h3>
-          <ol className="space-y-2 list-decimal pl-5">
-            {guideText.references.map((r) => (
-              <li key={r} className="text-xs leading-5 text-muted-foreground">{r}</li>
-            ))}
-          </ol>
-          </>}
-          <p className="text-xs text-muted-foreground mt-4 italic">{say('For learning only. It does not replace advice from your therapist or doctor.')}</p>
-        </section>
+        <div className="mt-3 divide-y divide-border px-1">
+          <Link to={guide.id === 'wellbeing-professional-help' || HUMAN_HELP_FIRST.has(guide.id) ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guideText?.talkPrompt ? read(guideText.talkPrompt) : say('I just read "{{title}}". Can we talk about it?', { title: read(guide.title) }))}`} className={END_ROW}>
+            {guide.id === 'wellbeing-professional-help' || HUMAN_HELP_FIRST.has(guide.id) ? say('Find a therapist') : say('Talk it through with Thera')}
+            <ChevronRight className="h-[18px] w-[18px] shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+          </Link>
+          {guideText && (
+            <Collapsible>
+              <CollapsibleTrigger className={cn('group', END_ROW)}>
+                {say('References')}
+                <ChevronDown className="h-[18px] w-[18px] shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <ol className="list-decimal space-y-2 pb-5 ps-5">
+                  {guideText.references.map((r) => <li key={r} className="text-[13px] leading-5 text-muted-foreground">{r}</li>)}
+                </ol>
+              </CollapsibleContent>
+            </Collapsible>
+          )}
+        </div>
+        {related.length > 0 && (
+          <section aria-labelledby="guide-related" className="mt-6 px-1">
+            <h2 id="guide-related" className="font-display text-[21px] leading-tight text-foreground">{t('libraryPage.relatedReads', 'Related reads')}</h2>
+            <ul aria-labelledby="guide-related" className="mt-1 divide-y divide-border">
+              {related.map((r) => (
+                <li key={r.id}>
+                  <Link to={`/library/${r.id}`} className={END_ROW}>
+                    <span className="min-w-0 flex-1">{read(r.title)}</span>
+                    <span className="shrink-0 text-[14px] font-normal text-muted-foreground">{t('libraryPage.minShort', { count: r.minutes, defaultValue: '{{count}} min' })}</span>
+                    <ChevronRight className="h-[18px] w-[18px] shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <p className="mt-6 px-1 text-[13px] leading-5 text-muted-foreground">{say('For learning only. It does not replace advice from your therapist or doctor.')}</p>
       </PageContainer>
       </>
       ) : (

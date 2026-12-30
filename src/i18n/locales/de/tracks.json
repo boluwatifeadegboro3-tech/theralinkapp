@@ -155,7 +155,6 @@
     "searching": "Suche läuft…",
     "startHereReads": "Texte zum Einstieg",
     "pickTopic": "Wähle ein Thema",
-    "nextCourse": "Kurs",
     "nextExercises": "Übungen",
     "nextExercisesTitle": "Übungen dazu",
     "nextPractice": "Tägliche Übung",
@@ -166,7 +165,6 @@
     "whereToStartBody": "Lies einen Artikel und probiere dann aus, was er am Ende vorschlägt. Jeder dauert nur ein paar Minuten.",
     "minShort": "{{count}} Min.",
     "seeAllArea": "Alles zu {{area}} ansehen",
-    "nextExercise": "Übung",
     "pickedSignupShort": "Für dich",
     "pickedMomentsShort": "Deine Momente"
   },

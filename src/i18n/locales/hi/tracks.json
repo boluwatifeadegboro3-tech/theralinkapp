@@ -199,7 +199,6 @@
     "searching": "खोज रहे हैं…",
     "startHereReads": "शुरुआत के लिए लेख",
     "pickTopic": "एक विषय चुनें",
-    "nextCourse": "कोर्स",
     "nextExercises": "अभ्यास",
     "nextExercisesTitle": "इसके लिए अभ्यास",
     "nextPractice": "रोज़ का अभ्यास",
@@ -210,7 +209,6 @@
     "whereToStartBody": "एक लेख पढ़ें, फिर उसके अंत में दिया सुझाव आज़माएँ। हर लेख में कुछ ही मिनट लगते हैं।",
     "minShort": "{{count}} मिनट",
     "seeAllArea": "{{area}} में सब कुछ देखें",
-    "nextExercise": "अभ्यास",
     "pickedSignupShort": "आपके लिए",
     "pickedMomentsShort": "आपके पल"
   },

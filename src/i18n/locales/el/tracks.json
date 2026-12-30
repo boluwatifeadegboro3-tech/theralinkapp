@@ -68,7 +68,6 @@
     "searching": "Αναζήτηση…",
     "startHereReads": "Αναγνώσματα για αρχή",
     "pickTopic": "Επιλέξτε θέμα",
-    "nextCourse": "Μάθημα",
     "nextExercises": "Ασκήσεις",
     "nextExercisesTitle": "Ασκήσεις για αυτό",
     "nextPractice": "Καθημερινή εξάσκηση",
@@ -79,7 +78,6 @@
     "whereToStartBody": "Διαβάστε ένα άρθρο και μετά δοκιμάστε αυτό που προτείνει στο τέλος. Κάθε άρθρο διαβάζεται σε λίγα λεπτά.",
     "minShort": "{{count}} λεπ.",
     "seeAllArea": "Δείτε τα πάντα στην ενότητα {{area}}",
-    "nextExercise": "Άσκηση",
     "pickedSignupShort": "Για σένα",
     "pickedMomentsShort": "Οι Στιγμές σου"
   },

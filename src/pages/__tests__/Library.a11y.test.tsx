@@ -189,6 +189,20 @@ describe("Library accessibility", () => {
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
+  it("ends a read on one exercise, with references folded away", async () => {
+    const { container } = render(<Library />, { initialEntries: ["/library?guide=anxiety-body"] });
+    const tryNow = (await screen.findByRole("heading", { name: "Try this now" })).closest("section") as HTMLElement;
+    const links = tryNow.querySelectorAll("a");
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute("href")).toMatch(/^\/toolkit\?tool=.+&returnTo=%2Flibrary%2Fanxiety-body$/);
+    expect(screen.queryByRole("button", { name: "Go back" })).not.toBeInTheDocument();
+    const references = await screen.findByRole("button", { name: "References" });
+    expect(references).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(references);
+    expect(references).toHaveAttribute("aria-expanded", "true");
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+  }, 30000);
+
   it("offers a person, not Thera, on a read about harm", async () => {
     const { container } = render(<Library />, { initialEntries: ["/library?guide=thoughts-of-harming-others"] });
     expect(await screen.findByRole("heading", { name: "If someone could be hurt now" })).toBeInTheDocument();

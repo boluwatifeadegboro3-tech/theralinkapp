@@ -68,7 +68,6 @@
     "searching": "מחפשים…",
     "startHereReads": "קריאה להתחלה",
     "pickTopic": "בחרו נושא",
-    "nextCourse": "קורס",
     "nextExercises": "תרגילים",
     "nextExercisesTitle": "תרגילים לנושא הזה",
     "nextPractice": "תרגול יומי",
@@ -79,7 +78,6 @@
     "whereToStartBody": "קראו משהו אחד, ואז נסו את מה שהוא מציע בסוף. כל קריאה אורכת כמה דקות.",
     "minShort": "{{count}} דק'",
     "seeAllArea": "לכל מה שיש ב{{area}}",
-    "nextExercise": "תרגיל",
     "pickedSignupShort": "בשבילך",
     "pickedMomentsShort": "הרגעים שלך"
   },
