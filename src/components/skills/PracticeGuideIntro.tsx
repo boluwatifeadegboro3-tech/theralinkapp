@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { mainButton, quietButton } from '@/components/plan/PlanParts';
+import { mainButton, quietButton } from '@/components/layout/StepParts';
 import type { PracticeGuide } from '@/config/practiceGuides';
 import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';

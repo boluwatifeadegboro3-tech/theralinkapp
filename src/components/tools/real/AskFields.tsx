@@ -7,7 +7,7 @@ import type { AskStep, RealExercise } from '@/config/realExercises';
 import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';
 import { chosenThings, dayFrom, localDay, type Picks } from '@/lib/realExercise';
-import { planInput } from '@/components/plan/PlanParts';
+import { stepInput } from '@/components/layout/StepParts';
 import { chipClass } from './Parts';
 import { keepsNothing } from '@/lib/privateExercises';
 import { StuckIdeas } from '../StuckIdeas';
@@ -87,7 +87,7 @@ export function AskField({ ex, step, alone, text, onText, state, onState }: Prop
       {step.hint && <p id={`${id}-hint`} className="mt-1 text-[15.5px] leading-relaxed text-muted-foreground">{read(step.hint)}</p>}
 
       {step.kind === 'write' && (
-        <Textarea {...labelled} aria-describedby={step.hint ? `${id}-hint` : undefined} value={text} rows={3} maxLength={1000} onChange={(e) => onText(e.target.value)} className={`${planInput} mt-3 min-h-[104px] bg-card leading-relaxed`} />
+        <Textarea {...labelled} aria-describedby={step.hint ? `${id}-hint` : undefined} value={text} rows={3} maxLength={1000} onChange={(e) => onText(e.target.value)} className={`${stepInput} mt-3 min-h-[104px] bg-card leading-relaxed`} />
       )}
       {/* General tips such as "find a calm time to talk" can be dangerous with someone violent. */}
       {step.kind === 'write' && !keepsNothing(ex.id) && (

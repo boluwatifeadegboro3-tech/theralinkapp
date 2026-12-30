@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { LoadFailed } from '@/components/common/LoadFailed';
-import { mainButton, PlanActions, quietButton } from '@/components/plan/PlanParts';
-import { NextCard } from '@/components/plan/PlanHowItWent';
+import { mainButton, NextCard, quietButton, StepActions } from '@/components/layout/StepParts';
 import { REAL_EXERCISES, type AskStep, type RealExercise } from '@/config/realExercises';
 import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';
@@ -163,10 +162,10 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
   if (screen.at === 'legacy') return (
     <StepScreen onBack={frame.leave} title={title}>
       <Lines rows={legacyExerciseRows(screen.data, ex.toolType, (key) => t(key), title)} />
-      <PlanActions>
+      <StepActions>
         <button type="button" onClick={frame.leave} className={mainButton}>{say('Done')}</button>
         <button type="button" onClick={startAgain} className={quietButton}>{say('Begin')}</button>
-      </PlanActions>
+      </StepActions>
     </StepScreen>
   );
 
@@ -202,11 +201,11 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
         {lists && <p className="mt-2 text-[16px] text-muted-foreground">{say('Small enough for a bad day.')}</p>}
         {reminder && <p className="mt-3 break-words rounded-[18px] bg-card px-4 py-3.5 text-[15.5px] leading-relaxed text-foreground"><span className="block text-[14px] text-muted-foreground">{reminder.label}</span>{reminder.text}</p>}
         {lists ? asked.map((s) => field(s, false)) : <>{field(first, true)}{rest.map((s) => field(s, false))}</>}
-        <PlanActions>
+        <StepActions>
           <button type="button" disabled={saving || !pageAnswered(ex, asked, answers, state)} onClick={next} className={mainButton}>
             {finishes ? say('See what you found') : say('Next')}
           </button>
-        </PlanActions>
+        </StepActions>
       </StepScreen>
     );
   }
@@ -221,7 +220,7 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
       <StepScreen onBack={isSaved ? frame.leave : () => setScreen({ at: 'ask', page: ex.ask.length - 1 })} title={read(go.title)}>
         <Lines rows={lines(go.rows)} />
         {ask && <NextCard label={isSaved ? say('Saved. We will ask you how it went') : say('We will ask you how it went')}>{format(ask, days ? 'EEEE d MMMM' : 'EEEE, p')}</NextCard>}
-        <PlanActions>
+        <StepActions>
           {isSaved ? (
             <>
               <button type="button" onClick={frame.leave} className={mainButton}>{say('Done')}</button>
@@ -234,7 +233,7 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
               {whenPage >= 0 && <button type="button" onClick={() => setScreen({ at: 'ask', page: whenPage })} className={quietButton}>{say('Change the time')}</button>}
             </>
           )}
-        </PlanActions>
+        </StepActions>
       </StepScreen>
     );
   }
@@ -251,10 +250,10 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
           : best ? say('Keep “{{thing}}”, and add one new small thing.', { thing: best })
             : say('Choose smaller things, or something with someone else. If nothing lifts for two weeks, talk to a doctor or therapist.')}
       </NextCard>
-      <PlanActions>
+      <StepActions>
         {ex.go && <button type="button" onClick={startAgain} className={mainButton}>{groups ? say('Plan next week') : say('Plan the next one')}</button>}
         <button type="button" onClick={frame.leave} className={ex.go ? quietButton : mainButton}>{say('Done')}</button>
-      </PlanActions>
+      </StepActions>
     </StepScreen>
   );
 }

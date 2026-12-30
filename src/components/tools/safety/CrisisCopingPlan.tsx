@@ -12,7 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useTranslation } from 'react-i18next';
-import { mainButton, PlanActions, planInput, quietButton } from '@/components/plan/PlanParts';
+import { mainButton, StepActions, stepInput, quietButton } from '@/components/layout/StepParts';
 import { useSay } from '@/i18n/plain';
 import { StepScreen } from '../real/Parts';
 import { useToolFrame } from '../toolFrame';
@@ -161,7 +161,7 @@ export function CrisisCopingPlan() {
         {subtitle && <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">{subtitle}</p>}
         {page.kind === 'text' ? (
           <Textarea aria-label={title} placeholder={words[page.key].placeholder} value={plan[page.key]}
-            onChange={(e) => setPlan((prev) => ({ ...prev, [page.key]: e.target.value }))} className={`${planInput} mt-6 min-h-[130px]`} />
+            onChange={(e) => setPlan((prev) => ({ ...prev, [page.key]: e.target.value }))} className={`${stepInput} mt-6 min-h-[130px]`} />
         ) : (
           <>
             {plan[page.key].length > 0 && (
@@ -182,18 +182,18 @@ export function CrisisCopingPlan() {
             )}
             <form className="mt-5 flex items-start gap-2" onSubmit={(e) => { e.preventDefault(); add(); }}>
               <div className="grid min-w-0 flex-1 gap-2">
-                <Input aria-label={page.kind === 'people' ? words[page.key].placeholder : title} placeholder={words[page.key].placeholder} value={typed} onChange={(e) => setTyped(e.target.value)} className={planInput} />
-                {page.kind === 'people' && <Input type="tel" maxLength={40} aria-label={t('crisisCopingPlan.phonePlaceholder')} placeholder={t('crisisCopingPlan.phonePlaceholder')} value={phone} onChange={(e) => setPhone(e.target.value)} className={planInput} />}
+                <Input aria-label={page.kind === 'people' ? words[page.key].placeholder : title} placeholder={words[page.key].placeholder} value={typed} onChange={(e) => setTyped(e.target.value)} className={stepInput} />
+                {page.kind === 'people' && <Input type="tel" maxLength={40} aria-label={t('crisisCopingPlan.phonePlaceholder')} placeholder={t('crisisCopingPlan.phonePlaceholder')} value={phone} onChange={(e) => setPhone(e.target.value)} className={stepInput} />}
               </div>
               <Button type="submit" size="icon" disabled={!typed.trim()} aria-label={t('crisisCopingPlan.addItem', 'Add to {{title}}', { title })} className="h-[54px] w-[54px] shrink-0 rounded-full"><Plus className="h-5 w-5" aria-hidden="true" /></Button>
             </form>
           </>
         )}
-        <PlanActions>
+        <StepActions>
           <button type="button" onClick={() => void onward()} disabled={saving} className={mainButton}>
             {walking && at < PAGES.length - 1 ? say('Next') : t('crisisCopingPlan.saveSafetyPlanBtn')}
           </button>
-        </PlanActions>
+        </StepActions>
       </StepScreen>
     );
   }
@@ -204,10 +204,10 @@ export function CrisisCopingPlan() {
       {!made ? (
         <>
           <p className="text-[17px] leading-[1.6] text-foreground">{t('crisisCopingPlan.howToSummary')}</p>
-          <PlanActions>
+          <StepActions>
             <button type="button" onClick={() => open(0, true)} className={mainButton}>{say('Begin')}</button>
             <Link to="/get-help" className={quietButton}>{say('Get urgent human support')}</Link>
-          </PlanActions>
+          </StepActions>
         </>
       ) : (
         <ul className="mt-5 divide-y divide-card-border">
