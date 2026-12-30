@@ -6256,5 +6256,6 @@
   "Could not be checked": "తనిఖీ చేయలేకపోయాం",
   "Waiting: {{number}}": "వేచి ఉన్నవి: {{number}}",
   "Last: {{date}}": "చివరిది: {{date}}",
-  "Updated: {{date}}": "నవీకరణ: {{date}}"
+  "Updated: {{date}}": "నవీకరణ: {{date}}",
+  "Clear the ones you have read": "చదివినవి తొలగించండి"
 }

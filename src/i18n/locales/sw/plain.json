@@ -6256,5 +6256,6 @@
   "Could not be checked": "Haikuweza kukaguliwa",
   "Waiting: {{number}}": "Zinasubiri: {{number}}",
   "Last: {{date}}": "Ya mwisho: {{date}}",
-  "Updated: {{date}}": "Imesasishwa: {{date}}"
+  "Updated: {{date}}": "Imesasishwa: {{date}}",
+  "Clear the ones you have read": "Ondoa ulizosoma"
 }

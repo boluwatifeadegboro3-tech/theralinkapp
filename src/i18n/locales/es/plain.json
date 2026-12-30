@@ -6256,5 +6256,6 @@
   "Could not be checked": "No se pudo comprobar",
   "Waiting: {{number}}": "En espera: {{number}}",
   "Last: {{date}}": "Última: {{date}}",
-  "Updated: {{date}}": "Actualizado: {{date}}"
+  "Updated: {{date}}": "Actualizado: {{date}}",
+  "Clear the ones you have read": "Borrar las que ya leíste"
 }

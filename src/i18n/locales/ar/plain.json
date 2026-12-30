@@ -6256,5 +6256,6 @@
   "Could not be checked": "تعذّر التحقق",
   "Waiting: {{number}}": "في الانتظار: {{number}}",
   "Last: {{date}}": "الأخيرة: {{date}}",
-  "Updated: {{date}}": "آخر تحديث: {{date}}"
+  "Updated: {{date}}": "آخر تحديث: {{date}}",
+  "Clear the ones you have read": "مسح ما قرأته"
 }

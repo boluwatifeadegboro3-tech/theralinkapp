@@ -6256,5 +6256,6 @@
   "Could not be checked": "जाँच गर्न सकिएन",
   "Waiting: {{number}}": "प्रतीक्षामा: {{number}}",
   "Last: {{date}}": "पछिल्लो: {{date}}",
-  "Updated: {{date}}": "अद्यावधिक: {{date}}"
+  "Updated: {{date}}": "अद्यावधिक: {{date}}",
+  "Clear the ones you have read": "पढिसकेका हटाउनुहोस्"
 }

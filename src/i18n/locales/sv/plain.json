@@ -6256,5 +6256,6 @@
   "Could not be checked": "Kunde inte kontrolleras",
   "Waiting: {{number}}": "Väntar: {{number}}",
   "Last: {{date}}": "Senaste: {{date}}",
-  "Updated: {{date}}": "Uppdaterad: {{date}}"
+  "Updated: {{date}}": "Uppdaterad: {{date}}",
+  "Clear the ones you have read": "Rensa de du har läst"
 }

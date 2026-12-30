@@ -6256,5 +6256,6 @@
   "Could not be checked": "Kon niet worden gecontroleerd",
   "Waiting: {{number}}": "Wacht: {{number}}",
   "Last: {{date}}": "Laatste: {{date}}",
-  "Updated: {{date}}": "Bijgewerkt: {{date}}"
+  "Updated: {{date}}": "Bijgewerkt: {{date}}",
+  "Clear the ones you have read": "Gelezen meldingen wissen"
 }

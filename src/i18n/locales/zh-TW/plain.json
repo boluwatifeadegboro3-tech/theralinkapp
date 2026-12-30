@@ -6256,5 +6256,6 @@
   "Could not be checked": "無法檢查",
   "Waiting: {{number}}": "待談：{{number}}",
   "Last: {{date}}": "上次：{{date}}",
-  "Updated: {{date}}": "更新於：{{date}}"
+  "Updated: {{date}}": "更新於：{{date}}",
+  "Clear the ones you have read": "清除已讀通知"
 }

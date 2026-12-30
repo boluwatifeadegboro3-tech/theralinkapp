@@ -6256,5 +6256,6 @@
   "Could not be checked": "যাচাই করা যায়নি",
   "Waiting: {{number}}": "অপেক্ষায়: {{number}}",
   "Last: {{date}}": "সর্বশেষ: {{date}}",
-  "Updated: {{date}}": "হালনাগাদ: {{date}}"
+  "Updated: {{date}}": "হালনাগাদ: {{date}}",
+  "Clear the ones you have read": "পড়া হয়ে যাওয়াগুলো সরান"
 }

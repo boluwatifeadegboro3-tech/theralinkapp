@@ -6256,5 +6256,6 @@
   "Could not be checked": "சரிபார்க்க முடியவில்லை",
   "Waiting: {{number}}": "காத்திருப்பவை: {{number}}",
   "Last: {{date}}": "கடைசி: {{date}}",
-  "Updated: {{date}}": "புதுப்பிப்பு: {{date}}"
+  "Updated: {{date}}": "புதுப்பிப்பு: {{date}}",
+  "Clear the ones you have read": "படித்தவற்றை நீக்கவும்"
 }

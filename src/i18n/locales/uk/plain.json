@@ -6256,5 +6256,6 @@
   "Could not be checked": "Не вдалося перевірити",
   "Waiting: {{number}}": "Очікує: {{number}}",
   "Last: {{date}}": "Остання: {{date}}",
-  "Updated: {{date}}": "Оновлено: {{date}}"
+  "Updated: {{date}}": "Оновлено: {{date}}",
+  "Clear the ones you have read": "Прибрати прочитані"
 }
