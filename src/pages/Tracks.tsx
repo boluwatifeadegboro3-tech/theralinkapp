@@ -25,7 +25,7 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { createProgrammePositionSaver, programmeLessonIndex } from '@/lib/programmePosition';
 import { courseAfter } from '@/config/courseNext';
 import { programmePhotoMap } from '@/lib/programmePhotos';
-import { ProgrammeList } from '@/components/tracks/ProgrammeList';
+import { MyCourses } from '@/components/tracks/MyCourses';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useSay } from '@/i18n/plain';
 
@@ -55,7 +55,7 @@ export default function Tracks() {
   
   // View state
   const [viewState, setViewState] = useState<ViewState>('tracks-list');
-  // My programme = the one course the person is actively taking.
+  // "My courses" opens on the one course the person is actively taking.
   // undefined = still loading, null = none started yet.
   const [activeTrackId, setActiveTrackId] = useState<string | null | undefined>(undefined);
   type Started = { track_id: string; last_module_id: string | null; last_lesson_index: number; last_active_at: string | null };
@@ -310,6 +310,13 @@ export default function Tracks() {
     setStarted((prev) => prev.map((r) => r.track_id === selectedModule.track_id ? { ...r, last_module_id: selectedModule.id, last_lesson_index: index } : r));
   }, [user, selectedModule]);
 
+  /** The lesson a course carries on with: the one left open, or the next one not done yet. */
+  const lessonToOpen = (row: Started) => {
+    const lessons = getTrackModules(row.track_id);
+    const at = lessons.findIndex((m) => m.id === row.last_module_id);
+    return lessons.slice(Math.max(at, 0)).find((m) => !isModuleCompleted(m.id)) ?? lessons.find((m) => !isModuleCompleted(m.id));
+  };
+
   /** Continue a course exactly where it was left. */
   const resumeTrack = async (row: Started) => {
     const track = tracks.find((t) => t.id === row.track_id);
@@ -317,9 +324,7 @@ export default function Tracks() {
     setSelectedTrack(track);
     await fetchTrackProgress(track.id);
     void fetchHelpfulActions(track.id);
-    const trackModules = getTrackModules(track.id);
-    const module = trackModules.find((m) => m.id === row.last_module_id)
-      ?? trackModules.find((m) => !completions.some((c) => c.module_id === m.id));
+    const module = lessonToOpen(row);
     if (module) {
       const index = module.id === row.last_module_id ? row.last_lesson_index : 0;
       await handleStartModule(module, index);
@@ -566,14 +571,15 @@ export default function Tracks() {
     <div className="min-h-screen flex flex-col bg-background">
       <DesktopShell className="flex flex-col flex-1">
       <main className="flex-1 pb-36 md:pb-10">
-        <ProgrammeList
-          tracks={tracks}
+        <MyCourses
+          courses={tracks}
           started={started}
-          getTrackModules={getTrackModules}
-          getTrackProgress={getTrackProgress}
-          onResume={(row) => resumeTrack(row as Started)}
-          onOpen={(id) => navigate(`/tracks?trackId=${id}`)}
-          onBrowse={() => navigate('/library?section=programmes')}
+          nextLesson={(row) => {
+            const lessons = getTrackModules(row.track_id);
+            const lesson = lessonToOpen(row);
+            return lesson ? { number: lessons.indexOf(lesson) + 1, title: lesson.title } : null;
+          }}
+          onCarryOn={(row) => void resumeTrack(row)}
         />
       </main>
       </DesktopShell>
