@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink untuk organisasi",
     "metaDescription": "Sokongan kesejahteraan mental yang peribadi dan berstruktur untuk universiti dan tempat kerja, dihubungkan dengan penjagaan profesional.",
-    "navForIndividuals": "Untuk individu & ahli terapi",
-    "navGetStarted": "Mulakan",
-    "eyebrow": "Untuk organisasi",
-    "heading": "Sokongan kesejahteraan berstruktur untuk seluruh komuniti anda.",
     "ctaPrimary": "Sediakan organisasi anda",
-    "ctaSecondary": "Bercakap dengan kami",
-    "audiences": {
-      "universities": {
-        "title": "Universiti",
-        "body": "Berikan pelajar sokongan praktikal yang peribadi, yang sedia ada antara janji temu dan di luar waktu pejabat."
-      },
-      "workplaces": {
-        "title": "Tempat kerja",
-        "body": "Tawarkan pasukan alat terapeutik, program berpandu dan laluan yang jelas kepada penjagaan profesional."
-      },
-      "private": {
-        "title": "Peribadi melalui reka bentuk",
-        "body": "Pemimpin hanya melihat trend kesejahteraan agregat tanpa nama. Tidak sekali-kali entri individu."
-      }
-    },
-    "featuresHeading": "Semua yang diperlukan oleh warga anda, di satu tempat yang peribadi",
-    "features": {
-      "trends": {
-        "title": "Trend kesejahteraan agregat",
-        "body": "Lihat keadaan komuniti anda secara keseluruhan, dengan kumpulan kecil disembunyikan untuk melindungi identiti."
-      },
-      "care": {
-        "title": "Dihubungkan dengan penjagaan sebenar",
-        "body": "Ahli boleh beralih daripada alat bantu diri kepada ahli terapi berlesen apabila mereka memerlukan lebih."
-      },
-      "seats": {
-        "title": "Pengurusan tempat yang mudah",
-        "body": "Jemput ahli dengan kod, susun jabatan dan jejaki tempat di satu tempat."
-      },
-      "tools": {
-        "title": "Alat untuk setiap hari",
-        "body": "Latihan berpandu Sekarang Ini, semakan, program dan jurnal peribadi."
-      }
-    },
-    "howItWorksHeading": "Cara ia berfungsi",
-    "steps": {
-      "step1": {
-        "title": "Sediakan organisasi anda",
-        "body": "Cipta ruang kerja anda dan pilih berapa banyak tempat yang anda perlukan."
-      },
-      "step2": {
-        "title": "Jemput warga anda",
-        "body": "Kongsi kod jemputan. Ahli menyertai secara peribadi dengan akaun mereka sendiri."
-      },
-      "step3": {
-        "title": "Sokongan, dengan privasi",
-        "body": "Ahli menggunakan Theralink dengan bebas. Anda hanya melihat trend gabungan tanpa nama."
-      }
-    },
-    "finalHeading": "Bawa Theralink ke organisasi anda",
-    "finalBody": "Theralink bukan perkhidmatan kecemasan. Ahli sentiasa ditunjukkan laluan bantuan segera tempatan.",
     "v2": {
-      "step2Title": "Jemput warga anda",
-      "privacyLabel": "Privasi",
-      "howLabel": "Cara ia berfungsi",
-      "priceLabel": "Harga",
       "privacyLink": "Gambaran keseluruhan keselamatan dan privasi",
       "ctaJoin": "Saya ada kod jemputan",
-      "whoUniversities": "Universiti",
-      "whoWorkplaces": "Tempat kerja",
-      "whoPublic": "NHS dan sektor awam",
       "getMomentTitle": "Bantuan pada saat itu juga",
-      "getMomentBody": "Langkah berpandu untuk minit yang paling sukar.",
-      "getTrendsTitle": "Trend pasukan",
-      "getTrendsBody": "Jumlah sahaja. Kumpulan kecil disembunyikan.",
-      "getCareTitle": "Penjagaan sebenar",
-      "getCareBody": "Laluan kepada ahli terapi berlesen.",
-      "getSeatsTitle": "Tempat yang mudah",
-      "getSeatsBody": "Jemput dengan kod. Tambah tempat bila-bila masa.",
-      "step1Title": "Persediaan",
-      "step1Body": "Nama, jenis dan bilangan tempat. Kira-kira 2 minit.",
-      "step2Body": "Kongsi satu kod. Setiap orang menyertai secara peribadi.",
-      "step3Title": "Lihat apa yang membantu",
-      "step3Body": "Trend pasukan setiap minggu, tidak sekali-kali catatan individu.",
-      "privacy1": "Pemimpin melihat jumlah sahaja, tidak sekali-kali catatan",
-      "privacy2": "Disulitkan. Tidak pernah digunakan untuk melatih AI.",
-      "privacy3": "Perjanjian pemprosesan data dan DPIA sudah tersedia",
       "navLabel": "Utama",
       "signIn": "Log masuk",
       "headingA": "Sokongan kesejahteraan yang orang anda",
       "headingB": "benar-benar akan gunakan.",
-      "trust": "Sedia dalam beberapa minit · Dari £99 sebulan · Batalkan bila-bila masa",
-      "whoTitle": "Dibina untuk",
-      "whoAccent": "komuniti anda",
-      "getLabel": "Apa yang anda dapat",
-      "getTitle": "Semuanya di",
-      "getAccent": "satu tempat peribadi",
-      "howTitle": "Sudah boleh digunakan",
-      "howAccent": "hari ini",
-      "priceUnit": "sebulan untuk 10 orang",
-      "priceMore": "Sehingga 250 orang dari £5.20 seorang. Pasukan lebih besar £5.50 seorang.",
-      "seePlans": "Lihat semua pelan",
-      "privacyTitle": "Kesejahteraan mereka kekal",
-      "privacyAccent": "milik mereka.",
-      "finalA": "Bawa Theralink ke",
-      "finalB": "organisasi anda",
-      "notEmergency": "Theralink bukan perkhidmatan kecemasan. Ahli sentiasa melihat talian krisis tempatan.",
-      "sub": "Bantuan pantas untuk saat sukar, alat harian dan laluan kepada penjagaan sebenar. Anda melihat trend pasukan, tidak sekali-kali catatan sesiapa.",
-      "whoLabel": "Untuk siapa"
+      "notEmergency": "Theralink bukan perkhidmatan kecemasan. Ahli sentiasa melihat talian krisis tempatan."
     }
   },
   "photoShowcase": {

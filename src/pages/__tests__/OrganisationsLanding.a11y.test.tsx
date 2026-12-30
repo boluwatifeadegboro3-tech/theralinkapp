@@ -14,7 +14,8 @@ describe('OrganisationsLanding', () => {
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /set up your organi[sz]ation/i }).length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: /invite code/i })).toBeInTheDocument();
-    expect(screen.getAllByText(/totals only/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Never what anyone wrote, or how they feel/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'From £99 a month' })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 });

@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink fún àwọn àjọ",
     "metaDescription": "Ìrànlọ́wọ́ àlàáfíà ọpọlọ tí ó ní ìkọ̀kọ̀, tí a tò délẹ̀ fún àwọn yunifásítì àti ibi iṣẹ́, tí ó sopọ̀ mọ́ ìtọ́jú akọ́ṣẹ́mọṣẹ́.",
-    "navForIndividuals": "Fún àwọn ẹnìkọ̀ọ̀kan & onímọ̀-ìtọ́jú",
-    "navGetStarted": "Bẹ̀rẹ̀",
-    "eyebrow": "Fún àwọn àjọ",
-    "heading": "Ìrànlọ́wọ́ àlàáfíà tí a tò délẹ̀ fún gbogbo àwùjọ rẹ.",
     "ctaPrimary": "Ṣètò àjọ rẹ",
-    "ctaSecondary": "Bá wa sọ̀rọ̀",
-    "audiences": {
-      "universities": {
-        "title": "Àwọn Yunifásítì",
-        "body": "Fún àwọn akẹ́kọ̀ọ́ ìrànlọ́wọ́ ìkọ̀kọ̀, wúlò tí ó wà láàrin àwọn ìpàdé àti ní ìta àkókò iṣẹ́."
-      },
-      "workplaces": {
-        "title": "Àwọn Ibi Iṣẹ́",
-        "body": "Fún àwọn ẹgbẹ́ àwọn ohun èlò ìtọ́jú, àwọn ètò tí a darí àti ọ̀nà tí ó ṣe kedere sí ìtọ́jú akọ́ṣẹ́mọṣẹ́."
-      },
-      "private": {
-        "title": "Ìkọ̀kọ̀ láti inú ìlànà rẹ̀",
-        "body": "Àwọn aṣáájú ń rí àwọn àṣà àlàáfíà àkópọ̀, tí a kò fi orúkọ sí nìkan. Láé àwọn àkọsílẹ̀ ẹnìkọ̀ọ̀kan."
-      }
-    },
-    "featuresHeading": "Ohun gbogbo tí àwọn ènìyàn rẹ nílò, ní ibi ìkọ̀kọ̀ kan",
-    "features": {
-      "trends": {
-        "title": "Àwọn àṣà àlàáfíà àkópọ̀",
-        "body": "Wo bí àwùjọ rẹ ṣe ń ṣe lápapọ̀, pẹ̀lú àwọn àkójọpọ̀ kéékèèké tí a fi pamọ́ láti dáàbòbo ìdánimọ̀."
-      },
-      "care": {
-        "title": "Tí ó sopọ̀ mọ́ ìtọ́jú gidi",
-        "body": "Àwọn ọmọ ẹgbẹ́ lè yí padà láti àwọn ohun èlò ìrànlọ́wọ́-ara-ẹni sí onímọ̀-ìtọ́jú tí a fún láṣẹ nígbà tí wọ́n nílò síi."
-      },
-      "seats": {
-        "title": "Ìṣàkóso ààyè rírọrùn",
-        "body": "Pe àwọn ọmọ ẹgbẹ́ pẹ̀lú àmì kan, ṣètò àwọn ẹ̀ka kí o sì tọpinpin àwọn ààyè ní ibi kan."
-      },
-      "tools": {
-        "title": "Àwọn Ohun Èlò Fún Ojoojúmọ́",
-        "body": "Àwọn eré ìdárayá Ẹ̀wẹ̀ Báyìí tí a darí, àwọn ìyẹ̀wò-ìpò, àwọn ètò àti ìwé-ìròyìn ìkọ̀kọ̀."
-      }
-    },
-    "howItWorksHeading": "Bí ó ṣe ń ṣiṣẹ́",
-    "steps": {
-      "step1": {
-        "title": "Ṣètò àjọ rẹ",
-        "body": "Dá ààyè iṣẹ́ rẹ kí o sì yan iye ààyè tí o nílò."
-      },
-      "step2": {
-        "title": "Pe àwọn ènìyàn rẹ",
-        "body": "Pín àmì ìpè kan. Àwọn ọmọ ẹgbẹ́ yóò dara pọ̀ ní ìkọ̀kọ̀ pẹ̀lú àkáǹtì tiwọn."
-      },
-      "step3": {
-        "title": "Ìrànlọ́wọ́, pẹ̀lú ìpamọ́",
-        "body": "Àwọn ọmọ ẹgbẹ́ ń lo Theralink láìdíwọ́n. Ìwọ ni ó rí àwọn àṣà tí a kò fi orúkọ sí, tí a kó papọ̀ nìkan."
-      }
-    },
-    "finalHeading": "Mú Theralink wá sí àjọ rẹ",
-    "finalBody": "Theralink kì í ṣe iṣẹ́ pàjáwìrì. A máa ń fi àwọn ọ̀nà ìrànlọ́wọ́ kánjú agbègbè hàn sí àwọn ọmọ ẹgbẹ́ nígbà gbogbo.",
     "v2": {
-      "step2Title": "Pe àwọn ènìyàn rẹ",
-      "privacyLabel": "Ìpamọ́ àṣírí",
-      "howLabel": "Bí ó ṣe ń ṣiṣẹ́",
-      "priceLabel": "Iye owó",
       "privacyLink": "Àkópọ̀ ààbò àti ìpamọ́ àṣírí",
       "ctaJoin": "Mo ní kóòdù ìpè",
-      "whoUniversities": "Àwọn yunifásítì",
-      "whoWorkplaces": "Àwọn ibi iṣẹ́",
-      "whoPublic": "NHS àti àwọn iṣẹ́ ìjọba",
       "getMomentTitle": "Ìrànlọ́wọ́ lójú ẹsẹ̀",
-      "getMomentBody": "Àwọn ìgbésẹ̀ tí a tọ́ sọ́nà fún àwọn ìṣẹ́jú tó le jù.",
-      "getTrendsTitle": "Ìyípadà ẹgbẹ́ iṣẹ́",
-      "getTrendsBody": "Àpapọ̀ nìkan. A kì í fi àwọn ẹgbẹ́ kékeré hàn.",
-      "getCareTitle": "Ìtọ́jú gidi",
-      "getCareBody": "Ọ̀nà láti dé ọ̀dọ̀ onímọ̀-ìtọ́jú tó ní ìwé-àṣẹ.",
-      "getSeatsTitle": "Ààyè tó rọrùn",
-      "getSeatsBody": "Fi kóòdù pe ènìyàn. Fi ààyè kún un nígbàkigbà.",
-      "step1Title": "Ṣètò rẹ̀",
-      "step1Body": "Orúkọ, irú àti iye ààyè. Nǹkan bí ìṣẹ́jú 2.",
-      "step2Body": "Pín kóòdù kan. Ẹnì kọ̀ọ̀kan yóò darapọ̀ ní ìkọ̀kọ̀.",
-      "step3Title": "Wo ohun tó ń ṣèrànlọ́wọ́",
-      "step3Body": "Ìyípadà ẹgbẹ́ iṣẹ́ lọ́sọ̀ọ̀sẹ̀, kì í ṣe àkọsílẹ̀ ẹnì kọ̀ọ̀kan láé.",
-      "privacy1": "Àpapọ̀ nìkan ni àwọn aṣáájú ń rí, wọn kì í rí àkọsílẹ̀ láé",
-      "privacy2": "A fi kóòdù ààbò dì í. A kì í lò ó láé láti kọ́ AI.",
-      "privacy3": "Àdéhùn ìṣiṣẹ́ lórí dátà àti DPIA ti ṣetán",
       "navLabel": "Àkọ́kọ́",
       "signIn": "Wọlé",
       "headingA": "Ìtìlẹ́yìn àlàáfíà tí àwọn ènìyàn rẹ",
       "headingB": "yóò lò ní tòótọ́.",
-      "trust": "Ó ṣetán ní ìṣẹ́jú díẹ̀ · Láti £99 lóṣù · Fagilé nígbàkigbà",
-      "whoTitle": "A ṣe é fún",
-      "whoAccent": "àwùjọ rẹ",
-      "getLabel": "Ohun tí wàá gbà",
-      "getTitle": "Gbogbo rẹ̀ ní",
-      "getAccent": "ibi ìkọ̀kọ̀ kan",
-      "howTitle": "Yóò ṣiṣẹ́",
-      "howAccent": "lónìí",
-      "priceUnit": "lóṣù fún ènìyàn 10",
-      "priceMore": "Títí dé ènìyàn 250 láti £5.20 fún ẹnì kọ̀ọ̀kan. Fún àwọn ẹgbẹ́ tó tóbi jù bẹ́ẹ̀, £5.50 fún ẹnì kọ̀ọ̀kan.",
-      "seePlans": "Wo gbogbo ètò",
-      "privacyTitle": "Àlàáfíà wọn jẹ́",
-      "privacyAccent": "tiwọn nìkan.",
-      "finalA": "Mú Theralink wá sí",
-      "finalB": "àjọ rẹ",
-      "notEmergency": "Theralink kì í ṣe iṣẹ́ pàjáwìrì. Àwọn ọmọ ẹgbẹ́ ń rí àwọn nọ́ńbà ìrànlọ́wọ́ ìdààmú líle ti agbègbè wọn nígbà gbogbo.",
-      "sub": "Ìrànlọ́wọ́ kíákíá fún àsìkò tó le, ohun èlò ojoojúmọ́ àti ọ̀nà sí ìtọ́jú gidi. Ìyípadà ẹgbẹ́ iṣẹ́ ni o ń rí, kì í ṣe àkọsílẹ̀ ẹnikẹ́ni láé.",
-      "whoLabel": "Àwọn tó wà fún"
+      "notEmergency": "Theralink kì í ṣe iṣẹ́ pàjáwìrì. Àwọn ọmọ ẹgbẹ́ ń rí àwọn nọ́ńbà ìrànlọ́wọ́ ìdààmú líle ti agbègbè wọn nígbà gbogbo."
     }
   },
   "clientLanding": {

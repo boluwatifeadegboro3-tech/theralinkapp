@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink for organisasjoner",
     "metaDescription": "Privat, strukturert støtte for psykisk velvære for universiteter og arbeidsplasser, koblet til profesjonell behandling.",
-    "navForIndividuals": "For enkeltpersoner og terapeuter",
-    "navGetStarted": "Kom i gang",
-    "eyebrow": "For organisasjoner",
-    "heading": "Strukturert velværestøtte for hele fellesskapet ditt.",
     "ctaPrimary": "Sett opp organisasjonen din",
-    "ctaSecondary": "Snakk med oss",
-    "audiences": {
-      "universities": {
-        "title": "Universiteter",
-        "body": "Gi studenter privat, praktisk støtte som er der mellom avtaler og utenom kontortid."
-      },
-      "workplaces": {
-        "title": "Arbeidsplasser",
-        "body": "Tilby team terapeutiske verktøy, veiledede programmer og en klar vei til profesjonell behandling."
-      },
-      "private": {
-        "title": "Privat av design",
-        "body": "Ledere ser bare anonymiserte, aggregerte velværetrender. Aldri individuelle oppføringer."
-      }
-    },
-    "featuresHeading": "Alt folkene dine trenger, på ett privat sted",
-    "features": {
-      "trends": {
-        "title": "Aggregerte velværetrender",
-        "body": "Se hvordan fellesskapet ditt gjør det generelt, med små grupper skjult for å beskytte identitet."
-      },
-      "care": {
-        "title": "Koblet til reell behandling",
-        "body": "Medlemmer kan gå fra selvhjelpsverktøy til en lisensiert terapeut når de trenger mer."
-      },
-      "seats": {
-        "title": "Enkel plassadministrasjon",
-        "body": "Inviter medlemmer med en kode, organiser avdelinger og følg plasser på ett sted."
-      },
-      "tools": {
-        "title": "Verktøy for hver dag",
-        "body": "Veiledede Akkurat nå-øvelser, innsjekkinger, programmer og en privat dagbok."
-      }
-    },
-    "howItWorksHeading": "Hvordan det fungerer",
-    "steps": {
-      "step1": {
-        "title": "Sett opp organisasjonen din",
-        "body": "Opprett arbeidsområdet ditt og velg hvor mange plasser du trenger."
-      },
-      "step2": {
-        "title": "Inviter folkene dine",
-        "body": "Del en invitasjonskode. Medlemmer blir med privat med sin egen konto."
-      },
-      "step3": {
-        "title": "Støtte, med personvern",
-        "body": "Medlemmer bruker Theralink fritt. Du ser bare anonymiserte, kombinerte trender."
-      }
-    },
-    "finalHeading": "Bring Theralink til organisasjonen din",
-    "finalBody": "Theralink er ikke en nødtjeneste. Medlemmer vises alltid lokale akutthjelp-veier.",
     "v2": {
-      "step2Title": "Inviter folkene dine",
-      "privacyLabel": "Personvern",
-      "howLabel": "Slik fungerer det",
-      "priceLabel": "Priser",
       "privacyLink": "Oversikt over sikkerhet og personvern",
       "ctaJoin": "Jeg har en invitasjonskode",
-      "whoUniversities": "Universiteter",
-      "whoWorkplaces": "Arbeidsplasser",
-      "whoPublic": "NHS og offentlig sektor",
       "getMomentTitle": "Hjelp i øyeblikket",
-      "getMomentBody": "Veiledede steg for de vanskeligste minuttene.",
-      "getTrendsTitle": "Trender for teamet",
-      "getTrendsBody": "Bare totaler. Små grupper skjules.",
-      "getCareTitle": "Ekte oppfølging",
-      "getCareBody": "En vei til en autorisert terapeut.",
-      "getSeatsTitle": "Enkle plasser",
-      "getSeatsBody": "Inviter med en kode. Legg til plasser når som helst.",
-      "step1Title": "Sett opp",
-      "step1Body": "Navn, type og plasser. Omtrent 2 minutter.",
-      "step2Body": "Del én kode. Hver person blir med privat.",
-      "step3Title": "Se hva som hjelper",
-      "step3Body": "Trender for teamet hver uke, aldri enkeltpersoners innlegg.",
-      "privacy1": "Ledere ser bare totaler, aldri innlegg",
-      "privacy2": "Kryptert. Brukes aldri til å trene KI.",
-      "privacy3": "Databehandleravtale og DPIA klare",
       "navLabel": "Hovedmeny",
       "signIn": "Logg inn",
       "headingA": "Velværestøtte folkene deres",
       "headingB": "faktisk kommer til å bruke.",
-      "trust": "Klart på få minutter · Fra £99 i måneden · Avslutt når som helst",
-      "whoTitle": "Laget for",
-      "whoAccent": "fellesskapet ditt",
-      "getLabel": "Dette får dere",
-      "getTitle": "Alt på",
-      "getAccent": "ett privat sted",
-      "howTitle": "I gang",
-      "howAccent": "i dag",
-      "priceUnit": "i måneden for 10 personer",
-      "priceMore": "Opptil 250 personer fra £5.20 hver. Større team £5.50 hver.",
-      "seePlans": "Se alle abonnementer",
-      "privacyTitle": "Velværet deres forblir",
-      "privacyAccent": "deres eget.",
-      "finalA": "Ta Theralink med til",
-      "finalB": "organisasjonen din",
-      "notEmergency": "Theralink er ikke en nødtjeneste. Medlemmene ser alltid lokale krisetelefoner.",
-      "sub": "Rask hjelp i tunge stunder, daglige verktøy og en vei til ekte oppfølging. Du ser trender for teamet, aldri noens innlegg.",
-      "whoLabel": "Hvem det er for"
+      "notEmergency": "Theralink er ikke en nødtjeneste. Medlemmene ser alltid lokale krisetelefoner."
     }
   },
   "photoShowcase": {

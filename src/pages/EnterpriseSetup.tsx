@@ -4,10 +4,12 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Check, Shield, KeyRound, ChevronRight, Plus } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import startPhoto from '@/assets/auth-forest-lake.webp';
 import orgPhoto from '@/assets/auth-misty-river.webp';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -341,57 +343,32 @@ export default function EnterpriseSetup() {
   const perPerson = (price: number, seats: number) => money(Math.round((price / seats) * 100) / 100);
   const sectionLabel = 'mx-1 mb-2 mt-6 block text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground';
   const card = 'overflow-hidden rounded-[20px] border border-border/70 bg-card';
-  const back = (to: number | null) => ({
-    label: t('setupPage.back'),
-    ...(to === null ? { fallback: '/dashboard' } : { onClick: () => setStep(to) }),
-  });
+  const back = (to: number) => ({ label: t('setupPage.back'), onClick: () => setStep(to) });
+
+  if (step === 1) {
+    return (
+      <main className="on-photo relative isolate flex min-h-dvh flex-col overflow-hidden text-white">
+        <img src={startPhoto} alt="" width={900} height={1575} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,38,31,.25),rgba(18,38,31,.3)_40%,rgba(18,38,31,.95))]" />
+        <div className="px-6 pt-6 md:px-12">
+          <span className="inline-flex rounded-full bg-card/90 text-foreground"><SmartBackButton fallback="/dashboard" label="" size="icon" className="h-11 w-11 rounded-full" ariaLabel={t('setupPage.back')} /></span>
+        </div>
+        {/* One level down: the app widens any width-capped block placed directly in a page. */}
+        <div className="mt-auto px-6 pb-8 pt-24 md:px-12 md:pb-16">
+          <div className="max-w-md">
+          <h1 className="font-display text-[38px] font-normal leading-[1.12] text-white md:text-[48px]">{t('setupPage.heroTitleA', 'Support for your')} <em>{t('setupPage.heroTitleB', 'whole team.')}</em></h1>
+          <p className="mt-4 text-[18px] leading-relaxed">{say('It takes about two minutes.')}</p>
+          <Button className="mt-7 h-auto min-h-14 w-full whitespace-normal rounded-full bg-white text-[17px] text-[#1f4636] hover:bg-white/90" onClick={() => setStep(2)}>{t('setupPage.setUpOrg', 'Set up an organisation')}</Button>
+          <Button variant="outline" className="mt-3 h-auto min-h-14 w-full whitespace-normal rounded-full border-white/70 bg-transparent text-[17px] text-white hover:bg-white/10 hover:text-white" onClick={() => setStep(4)}>{t('setupPage.haveCode', 'I have an invite code')}</Button>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
       <main className="mx-auto w-full max-w-lg px-4 pb-12 pt-3">
-        {step === 1 && (
-          <>
-            <PhotoHeader
-              image={orgPhoto}
-              back={back(null)}
-              kicker={t('setupPage.forOrganisations', 'For organisations')}
-              title={<>{t('setupPage.heroTitleA', 'Support for your')} <em className="font-light">{t('setupPage.heroTitleB', 'whole team.')}</em></>}
-            />
-            <h2 className={sectionLabel}>{t('setupPage.howToStart', 'How do you want to start?')}</h2>
-            <div className="space-y-2.5">
-              <button type="button" onClick={() => setStep(2)} className="flex w-full items-center gap-3.5 rounded-[22px] bg-forest p-4 text-left text-forest-foreground hover:bg-forest/95">
-                <span aria-hidden="true" className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-forest-foreground/15"><Plus className="h-5 w-5" /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[16px] font-semibold">{t('setupPage.setUpOrg', 'Set up an organisation')}</span>
-                  <span className="block text-[13.5px] opacity-80">{t('setupPage.aboutTwoMinutes', 'About 2 minutes')}</span>
-                </span>
-                <ChevronRight className="h-5 w-5 opacity-70" aria-hidden="true" />
-              </button>
-              <button type="button" onClick={() => setStep(4)} className="flex w-full items-center gap-3.5 rounded-[22px] border border-border/70 bg-card p-4 text-left hover:bg-muted/40">
-                <span aria-hidden="true" className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-forest/10 text-forest"><KeyRound className="h-5 w-5" /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[16px] font-semibold">{t('setupPage.haveCode', 'I have an invite code')}</span>
-                  <span className="block text-[13.5px] text-muted-foreground">{t('setupPage.joinTeamOrg', "Join your team's organisation")}</span>
-                </span>
-                <ChevronRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-              </button>
-            </div>
-            <h2 className={sectionLabel}>{t('setupPage.whatPeopleGet', 'What your people get')}</h2>
-            <ul className={`${card} divide-y divide-border/60 px-4`}>
-              {[
-                t('setupPage.get1', 'Private check-ins, Moments and daily tools'),
-                t('setupPage.get2', 'Guided programmes and the Library'),
-                t('setupPage.get3', 'Crisis support, worldwide'),
-                t('setupPage.get4', "Leaders see team totals only, never anyone's entries"),
-              ].map((line) => (
-                <li key={line} className="flex gap-2.5 py-3 text-[14.5px]">
-                  <Check className="mt-0.5 h-4 w-4 flex-none text-forest" aria-hidden="true" />{line}
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-
         {step === 2 && (
           <>
             <PhotoHeader

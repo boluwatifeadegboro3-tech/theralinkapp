@@ -16,7 +16,10 @@ import EnterpriseSetup from '../EnterpriseSetup';
 describe('EnterpriseSetup', () => {
   it('walks start, details and seats with no violations, showing per-person prices', async () => {
     const { container } = render(<EnterpriseSetup />);
-    fireEvent.click(await screen.findByRole('button', { name: /set up an organi[sz]ation/i }));
+    const start = await screen.findByRole('button', { name: /set up an organi[sz]ation/i });
+    expect(screen.getByRole('button', { name: 'I have an invite code' })).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(start);
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.change(screen.getByLabelText(/name/i), { target: { value: 'Northbridge Ltd' } });
     fireEvent.click(screen.getByRole('radio', { name: /company/i }));

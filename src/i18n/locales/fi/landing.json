@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink organisaatioille",
     "metaDescription": "Yksityistä, jäsenneltyä mielen hyvinvoinnin tukea yliopistoille ja työpaikoille, yhdistettynä ammattilaishoitoon.",
-    "navForIndividuals": "Yksityishenkilöille ja terapeuteille",
-    "navGetStarted": "Aloita",
-    "eyebrow": "Organisaatioille",
-    "heading": "Jäsenneltyä hyvinvoinnin tukea koko yhteisöllesi.",
     "ctaPrimary": "Ota organisaatiosi käyttöön",
-    "ctaSecondary": "Keskustele kanssamme",
-    "audiences": {
-      "universities": {
-        "title": "Yliopistot",
-        "body": "Anna opiskelijoille yksityistä, käytännöllistä tukea, joka on läsnä tapaamisten välillä ja toimiston aukioloaikojen ulkopuolella."
-      },
-      "workplaces": {
-        "title": "Työpaikat",
-        "body": "Tarjoa tiimeille terapeuttisia työkaluja, ohjattuja ohjelmia ja selkeä reitti ammattilaishoitoon."
-      },
-      "private": {
-        "title": "Yksityinen suunnittelultaan",
-        "body": "Johtajat näkevät vain anonymisoituja, kokonaistason hyvinvointitrendejä. Eivät koskaan yksittäisiä merkintöjä."
-      }
-    },
-    "featuresHeading": "Kaikki, mitä ihmisesi tarvitsevat, yhdessä yksityisessä paikassa",
-    "features": {
-      "trends": {
-        "title": "Kokonaistason hyvinvointitrendit",
-        "body": "Näe, miten yhteisösi voi kokonaisuutena, pienten ryhmien pysyessä piilossa identiteetin suojaamiseksi."
-      },
-      "care": {
-        "title": "Yhdistetty todelliseen hoitoon",
-        "body": "Jäsenet voivat siirtyä itseaputyökaluista lisensoituun terapeuttiin, kun he tarvitsevat enemmän."
-      },
-      "seats": {
-        "title": "Yksinkertainen paikkojen hallinta",
-        "body": "Kutsu jäseniä koodilla, järjestä osastoja ja seuraa paikkoja yhdessä paikassa."
-      },
-      "tools": {
-        "title": "Työkaluja jokaiseen päivään",
-        "body": "Ohjattuja Juuri nyt -harjoituksia, tilannekatsauksia, ohjelmia ja yksityinen päiväkirja."
-      }
-    },
-    "howItWorksHeading": "Miten se toimii",
-    "steps": {
-      "step1": {
-        "title": "Ota organisaatiosi käyttöön",
-        "body": "Luo työtilasi ja valitse, montako paikkaa tarvitset."
-      },
-      "step2": {
-        "title": "Kutsu ihmisesi",
-        "body": "Jaa kutsukoodi. Jäsenet liittyvät yksityisesti omalla tilillään."
-      },
-      "step3": {
-        "title": "Tukea, tietosuojan kera",
-        "body": "Jäsenet käyttävät Theralinkia vapaasti. Näet vain anonymisoituja, yhdistettyjä trendejä."
-      }
-    },
-    "finalHeading": "Tuo Theralink organisaatioosi",
-    "finalBody": "Theralink ei ole hätäpalvelu. Jäsenille näytetään aina paikalliset kiireellisen avun reitit.",
     "v2": {
-      "step2Title": "Kutsu ihmisesi",
-      "privacyLabel": "Tietosuoja",
-      "howLabel": "Näin se toimii",
-      "priceLabel": "Hinnoittelu",
       "privacyLink": "Turvallisuuden ja tietosuojan yleiskatsaus",
       "ctaJoin": "Minulla on kutsukoodi",
-      "whoUniversities": "Yliopistot",
-      "whoWorkplaces": "Työpaikat",
-      "whoPublic": "NHS ja julkinen sektori",
       "getMomentTitle": "Apua juuri sillä hetkellä",
-      "getMomentBody": "Ohjatut askeleet vaikeimpiin minuutteihin.",
-      "getTrendsTitle": "Tiimien suuntaukset",
-      "getTrendsBody": "Vain kokonaisluvut. Pienet ryhmät piilotetaan.",
-      "getCareTitle": "Aitoa hoitoa",
-      "getCareBody": "Reitti laillistetun terapeutin luo.",
-      "getSeatsTitle": "Selkeät paikat",
-      "getSeatsBody": "Kutsu koodilla. Lisää paikkoja milloin tahansa.",
-      "step1Title": "Käyttöönotto",
-      "step1Body": "Nimi, tyyppi ja paikat. Noin 2 minuuttia.",
-      "step2Body": "Jaa yksi koodi. Jokainen liittyy yksityisesti.",
-      "step3Title": "Näe, mikä auttaa",
-      "step3Body": "Tiimien suuntaukset viikoittain, ei koskaan yksittäisiä merkintöjä.",
-      "privacy1": "Johto näkee vain kokonaisluvut, ei koskaan merkintöjä",
-      "privacy2": "Salattu. Ei koskaan käytetä tekoälyn kouluttamiseen.",
-      "privacy3": "Tietojenkäsittelysopimus ja vaikutustenarviointi (DPIA) valmiina",
       "navLabel": "Päävalikko",
       "signIn": "Kirjaudu sisään",
       "headingA": "Hyvinvoinnin tukea, jota ihmisesi",
       "headingB": "oikeasti käyttävät.",
-      "trust": "Valmis minuuteissa · Alkaen £99 kuukaudessa · Peru milloin tahansa",
-      "whoTitle": "Tehty",
-      "whoAccent": "teidän yhteisöllenne",
-      "getLabel": "Mitä saatte",
-      "getTitle": "Kaikki",
-      "getAccent": "yhdessä yksityisessä paikassa",
-      "howTitle": "Käytössä",
-      "howAccent": "tänään",
-      "priceUnit": "kuukaudessa 10 henkilölle",
-      "priceMore": "Enintään 250 henkilöä alkaen £5.20 per henkilö. Suuremmat tiimit £5.50 per henkilö.",
-      "seePlans": "Näytä kaikki paketit",
-      "privacyTitle": "Heidän hyvinvointinsa pysyy",
-      "privacyAccent": "heidän omanaan.",
-      "finalA": "Tuo Theralink",
-      "finalB": "organisaatioosi",
-      "notEmergency": "Theralink ei ole hätäpalvelu. Jäsenet näkevät aina paikalliset kriisipuhelimet.",
-      "sub": "Nopeaa apua vaikeisiin hetkiin, päivittäisiä työkaluja ja reitti aitoon hoitoon. Näet tiimien suuntaukset, et koskaan kenenkään merkintöjä.",
-      "whoLabel": "Kenelle"
+      "notEmergency": "Theralink ei ole hätäpalvelu. Jäsenet näkevät aina paikalliset kriisipuhelimet."
     }
   },
   "photoShowcase": {

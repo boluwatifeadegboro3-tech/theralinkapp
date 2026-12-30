@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink för organisationer",
     "metaDescription": "Privat, strukturerat stöd för mentalt välmående för universitet och arbetsplatser, kopplat till professionell vård.",
-    "navForIndividuals": "För privatpersoner och terapeuter",
-    "navGetStarted": "Kom igång",
-    "eyebrow": "För organisationer",
-    "heading": "Strukturerat stöd för välmående för hela din community.",
     "ctaPrimary": "Skapa din organisation",
-    "ctaSecondary": "Prata med oss",
-    "audiences": {
-      "universities": {
-        "title": "Universitet",
-        "body": "Ge studenter privat, praktiskt stöd som finns tillgängligt mellan besök och utanför kontorstid."
-      },
-      "workplaces": {
-        "title": "Arbetsplatser",
-        "body": "Erbjud team terapeutiska verktyg, guidade program och en tydlig väg till professionell vård."
-      },
-      "private": {
-        "title": "Privat genom design",
-        "body": "Ledare ser endast anonymiserade, sammanställda trender för välmående. Aldrig individuella poster."
-      }
-    },
-    "featuresHeading": "Allt dina medarbetare behöver, på ett privat ställe",
-    "features": {
-      "trends": {
-        "title": "Sammanställda trender för välmående",
-        "body": "Se hur din community mår överlag, med små grupper dolda för att skydda identitet."
-      },
-      "care": {
-        "title": "Kopplat till verklig vård",
-        "body": "Medlemmar kan gå från egenhjälpsverktyg till en legitimerad terapeut när de behöver mer."
-      },
-      "seats": {
-        "title": "Enkel platshantering",
-        "body": "Bjud in medlemmar med en kod, organisera avdelningar och följ upp platser på ett ställe."
-      },
-      "tools": {
-        "title": "Verktyg för varje dag",
-        "body": "Guidade Just nu-övningar, incheckningar, program och en privat dagbok."
-      }
-    },
-    "howItWorksHeading": "Så fungerar det",
-    "steps": {
-      "step1": {
-        "title": "Skapa din organisation",
-        "body": "Skapa din arbetsyta och välj hur många platser du behöver."
-      },
-      "step2": {
-        "title": "Bjud in dina medarbetare",
-        "body": "Dela en inbjudningskod. Medlemmar går med privat med sitt eget konto."
-      },
-      "step3": {
-        "title": "Stöd, med integritet",
-        "body": "Medlemmar använder Theralink fritt. Du ser endast anonymiserade, sammanslagna trender."
-      }
-    },
-    "finalHeading": "Ta med Theralink till din organisation",
-    "finalBody": "Theralink är inte en akutjourtjänst. Medlemmar visas alltid lokala vägar till akut hjälp.",
     "v2": {
-      "step2Title": "Bjud in dina medarbetare",
-      "privacyLabel": "Integritet",
-      "howLabel": "Så fungerar det",
-      "priceLabel": "Priser",
       "privacyLink": "Översikt över säkerhet och integritet",
       "ctaJoin": "Jag har en inbjudningskod",
-      "whoUniversities": "Universitet",
-      "whoWorkplaces": "Arbetsplatser",
-      "whoPublic": "NHS och offentlig sektor",
       "getMomentTitle": "Hjälp i stunden",
-      "getMomentBody": "Vägledda steg för de svåraste minuterna.",
-      "getTrendsTitle": "Teamtrender",
-      "getTrendsBody": "Bara totalsiffror. Små grupper döljs.",
-      "getCareTitle": "Riktig vård",
-      "getCareBody": "En väg till en legitimerad terapeut.",
-      "getSeatsTitle": "Enkla platser",
-      "getSeatsBody": "Bjud in med en kod. Lägg till platser när som helst.",
-      "step1Title": "Kom igång",
-      "step1Body": "Namn, typ och antal platser. Ungefär 2 minuter.",
-      "step2Body": "Dela en kod. Varje person går med privat.",
-      "step3Title": "Se vad som hjälper",
-      "step3Body": "Teamtrender varje vecka, aldrig enskilda inlägg.",
-      "privacy1": "Ledare ser bara totalsiffror, aldrig inlägg",
-      "privacy2": "Krypterat. Används aldrig för att träna AI.",
-      "privacy3": "Personuppgiftsbiträdesavtal och DPIA finns klara",
       "navLabel": "Huvudmeny",
       "signIn": "Logga in",
       "headingA": "Välmåendestöd som era medarbetare",
       "headingB": "faktiskt kommer att använda.",
-      "trust": "Klart på några minuter · Från £99 i månaden · Avsluta när som helst",
-      "whoTitle": "Byggt för",
-      "whoAccent": "er gemenskap",
-      "getLabel": "Det här får ni",
-      "getTitle": "Allt på",
-      "getAccent": "ett privat ställe",
-      "howTitle": "Igång",
-      "howAccent": "i dag",
-      "priceUnit": "i månaden för 10 personer",
-      "priceMore": "Upp till 250 personer från £5.20 per person. Större team £5.50 per person.",
-      "seePlans": "Se alla planer",
-      "privacyTitle": "Deras välmående förblir",
-      "privacyAccent": "deras.",
-      "finalA": "Ta med Theralink till",
-      "finalB": "er organisation",
-      "notEmergency": "Theralink är ingen räddningstjänst. Medlemmar ser alltid lokala krislinjer.",
-      "sub": "Snabb hjälp i svåra stunder, dagliga verktyg och en väg till riktig vård. Ni ser teamtrender, aldrig någons inlägg.",
-      "whoLabel": "Vem det är för"
+      "notEmergency": "Theralink är ingen räddningstjänst. Medlemmar ser alltid lokala krislinjer."
     }
   },
   "clientLanding": {

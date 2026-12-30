@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink para sa mga organisasyon",
     "metaDescription": "Pribado at organisadong suporta sa mental na kagalingan para sa mga unibersidad at lugar ng trabaho, konektado sa propesyonal na pangangalaga.",
-    "navForIndividuals": "Para sa mga indibidwal at therapist",
-    "navGetStarted": "Magsimula",
-    "eyebrow": "Para sa mga organisasyon",
-    "heading": "Organisadong suporta sa kagalingan para sa iyong buong komunidad.",
     "ctaPrimary": "I-set up ang iyong organisasyon",
-    "ctaSecondary": "Makipag-usap sa amin",
-    "audiences": {
-      "universities": {
-        "title": "Mga Unibersidad",
-        "body": "Bigyan ang mga estudyante ng pribado at praktikal na suporta na nariyan sa pagitan ng mga appointment at sa labas ng oras ng opisina."
-      },
-      "workplaces": {
-        "title": "Mga Lugar ng Trabaho",
-        "body": "Mag-alok sa mga team ng mga therapeutic na tool, guided na programa at malinaw na daan patungo sa propesyonal na pangangalaga."
-      },
-      "private": {
-        "title": "Pribado ayon sa disenyo",
-        "body": "Anonymised at pinagsama-samang trend ng kagalingan lamang ang nakikita ng mga lider. Hindi kailanman ang mga indibidwal na entry."
-      }
-    },
-    "featuresHeading": "Lahat ng kailangan ng iyong mga tao, sa iisang pribadong lugar",
-    "features": {
-      "trends": {
-        "title": "Pinagsama-samang trend ng kagalingan",
-        "body": "Tingnan kung kumusta ang iyong komunidad sa kabuuan, habang nakatago ang maliliit na grupo para protektahan ang pagkakakilanlan."
-      },
-      "care": {
-        "title": "Konektado sa tunay na pangangalaga",
-        "body": "Maaaring lumipat ang mga miyembro mula sa mga tool para sa pagtulong sa sarili patungo sa isang lisensiyadong therapist kapag kailangan nila ng higit pa."
-      },
-      "seats": {
-        "title": "Simpleng pamamahala ng seat",
-        "body": "Imbitahan ang mga miyembro gamit ang code, ayusin ang mga departamento at subaybayan ang mga seat sa iisang lugar."
-      },
-      "tools": {
-        "title": "Mga tool para sa araw-araw",
-        "body": "Mga guided na ehersisyo sa Right Now, check-in, programa at pribadong journal."
-      }
-    },
-    "howItWorksHeading": "Paano ito gumagana",
-    "steps": {
-      "step1": {
-        "title": "I-set up ang iyong organisasyon",
-        "body": "Gumawa ng iyong workspace at piliin kung ilang seat ang kailangan mo."
-      },
-      "step2": {
-        "title": "Imbitahan ang iyong mga tao",
-        "body": "Magbahagi ng invite code. Pribadong sumasali ang mga miyembro gamit ang sarili nilang account."
-      },
-      "step3": {
-        "title": "Suporta, nang may privacy",
-        "body": "Malayang ginagamit ng mga miyembro ang Theralink. Anonymised at pinagsama-samang trend lamang ang nakikita mo."
-      }
-    },
-    "finalHeading": "Dalhin ang Theralink sa iyong organisasyon",
-    "finalBody": "Hindi serbisyong pang-emergency ang Theralink. Laging ipinapakita sa mga miyembro ang mga lokal na daan para sa agarang tulong.",
     "v2": {
-      "step2Title": "Imbitahan ang iyong mga tao",
-      "privacyLabel": "Privacy",
-      "howLabel": "Paano ito gumagana",
-      "priceLabel": "Presyo",
       "privacyLink": "Pangkalahatang-tanaw sa seguridad at privacy",
       "ctaJoin": "May invite code ako",
-      "whoUniversities": "Mga unibersidad",
-      "whoWorkplaces": "Mga lugar ng trabaho",
-      "whoPublic": "NHS at pampublikong sektor",
       "getMomentTitle": "Tulong sa mismong sandali",
-      "getMomentBody": "Guided na hakbang para sa pinakamahihirap na minuto.",
-      "getTrendsTitle": "Mga trend ng team",
-      "getTrendsBody": "Kabuuan lang. Nakatago ang maliliit na grupo.",
-      "getCareTitle": "Totoong pangangalaga",
-      "getCareBody": "Daan patungo sa lisensyadong therapist.",
-      "getSeatsTitle": "Simpleng mga seat",
-      "getSeatsBody": "Mag-imbita gamit ang code. Magdagdag ng seat anumang oras.",
-      "step1Title": "Mag-set up",
-      "step1Body": "Pangalan, uri at mga seat. Mga 2 minuto.",
-      "step2Body": "Magbahagi ng isang code. Pribadong sumasali ang bawat tao.",
-      "step3Title": "Tingnan ang nakatutulong",
-      "step3Body": "Mga trend ng team bawat linggo, hindi kailanman ang indibidwal na entry.",
-      "privacy1": "Kabuuan lang ang nakikita ng mga lider, hindi kailanman ang mga entry",
-      "privacy2": "Naka-encrypt. Hindi kailanman ginagamit para sanayin ang AI.",
-      "privacy3": "Handa ang kasunduan sa pagproseso ng data at DPIA",
       "navLabel": "Pangunahin",
       "signIn": "Mag-sign in",
       "headingA": "Suporta sa wellbeing na talagang",
       "headingB": "gagamitin ng mga tao mo.",
-      "trust": "Handa sa loob ng ilang minuto · Mula £99 bawat buwan · Magkansela anumang oras",
-      "whoTitle": "Ginawa para sa",
-      "whoAccent": "komunidad mo",
-      "getLabel": "Ang makukuha mo",
-      "getTitle": "Lahat sa",
-      "getAccent": "iisang pribadong lugar",
-      "howTitle": "Gumagana",
-      "howAccent": "ngayong araw",
-      "priceUnit": "bawat buwan para sa 10 tao",
-      "priceMore": "Hanggang 250 tao mula £5.20 bawat isa. Mas malalaking team £5.50 bawat isa.",
-      "seePlans": "Tingnan ang lahat ng plano",
-      "privacyTitle": "Ang wellbeing nila ay",
-      "privacyAccent": "sa kanila pa rin.",
-      "finalA": "Dalhin ang Theralink sa",
-      "finalB": "organisasyon mo",
-      "notEmergency": "Ang Theralink ay hindi serbisyong pang-emergency. Laging nakikita ng mga miyembro ang mga lokal na crisis line.",
-      "sub": "Mabilis na tulong sa mahihirap na sandali, pang-araw-araw na tool at daan patungo sa totoong pangangalaga. Mga trend ng team ang nakikita mo, hindi kailanman ang mga entry ng sinuman.",
-      "whoLabel": "Para kanino ito"
+      "notEmergency": "Ang Theralink ay hindi serbisyong pang-emergency. Laging nakikita ng mga miyembro ang mga lokal na crisis line."
     }
   },
   "photoShowcase": {
