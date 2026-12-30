@@ -230,13 +230,6 @@ export default function FindSupport() {
           back={{ fallback: user ? '/dashboard' : '/', label: t('findSupportPage.back', 'Back') }}
         />
 
-        {user && (
-          <section aria-labelledby="code-heading" className="mt-4 rounded-3xl border border-card-border bg-card p-4">
-            <h2 id="code-heading" className="mb-3 font-display text-lg text-foreground">{t('findSupportPage.haveCode', 'Have a code from your therapist?')}</h2>
-            <ConnectWithCodeCard compact />
-          </section>
-        )}
-
         {!loading && !loadFailed && <TherapistMatching therapists={therapists} onOpen={(id) => navigateTo(`/therapists/${id}`)} />}
 
         <section aria-labelledby="on-theralink-heading" className="mt-6">
@@ -261,6 +254,14 @@ export default function FindSupport() {
             </ul>
           )}
         </section>
+
+        {/* After the therapists: most people opening this page do not have a code. */}
+        {user && (
+          <section aria-labelledby="code-heading" className="mt-6 rounded-3xl border border-card-border bg-card p-4">
+            <h2 id="code-heading" className="mb-3 font-display text-lg text-foreground">{t('findSupportPage.haveCode', 'Have a code from your therapist?')}</h2>
+            <ConnectWithCodeCard compact />
+          </section>
+        )}
 
         <CompactDirectories country={chosenCountry ?? profile?.country} startOpen={!loading && (loadFailed || therapists.length === 0)} />
 
