@@ -88,14 +88,29 @@ describe("Library accessibility", () => {
     focus.ids = [];
   });
 
-  it("has no axe violations on a topic page with reads, the daily plan and exercises showing", async () => {
+  it("opens a topic on three steps, each leading to its own page", async () => {
     const { container } = render(<Library />, { initialEntries: ["/library?area=sleep-rest"] });
-    expect(await screen.findByRole("heading", { name: "Understand it" })).toBeInTheDocument();
-    expect(await screen.findByRole("heading", { name: "Work on it" })).toBeInTheDocument();
-    expect(await screen.findByRole("link", { name: /Set up my plan/ })).toHaveAttribute("href", "/plan/sleep-rest");
+    expect(await screen.findByRole("heading", { level: 1, name: "Sleep and rest" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Understand it/ })).toHaveAttribute("href", "/library?area=sleep-rest&part=reads");
+    expect(screen.getByRole("link", { name: /Work on it/ })).toHaveAttribute("href", "/plan/sleep-rest");
+    expect(screen.getByRole("link", { name: /Practise a skill/ })).toHaveAttribute("href", "/library?area=sleep-rest&part=exercises");
     // Courses are not offered on topic pages: reading lives under Understand it only.
     expect(screen.queryAllByRole("link").some((a) => a.getAttribute("href")?.startsWith("/tracks"))).toBe(false);
-    expect(screen.getByRole("heading", { name: "Practise a skill" })).toBeInTheDocument();
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+  });
+
+  it("lists a topic's exercises, which come back to that list", async () => {
+    const { container } = render(<Library />, { initialEntries: ["/library?area=sleep-rest&part=exercises"] });
+    expect(await screen.findByRole("heading", { level: 1, name: "Practise a skill" })).toBeInTheDocument();
+    const diary = screen.getByRole("link", { name: /Sleep diary/i });
+    expect(new URL(diary.getAttribute("href")!, "https://x.test").searchParams.get("returnTo")).toBe("/library?area=sleep-rest&part=exercises");
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+  });
+
+  it("puts urgent human help first on the serious topic", async () => {
+    const { container } = render(<Library />, { initialEntries: ["/library?area=professional-help"] });
+    const links = Array.from((await screen.findByRole("link", { name: /Get urgent human support/ })).closest("main")!.querySelectorAll("a"));
+    expect(links[0]).toHaveAttribute("href", "/get-help");
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
@@ -114,11 +129,16 @@ describe("Library accessibility", () => {
     expect(screen.queryByText(/Self-compassion, not self-criticism/)).not.toBeInTheDocument();
   });
 
-  it('has no accessibility violations with the four actual topic controls showing', async () => {
+  it("shows a topic's whole list under headings when asked, with the keyboard on the first new read", async () => {
     const { container } = render(<Library />, { initialEntries: ['/library?area=attention-neurodivergence&all=1'] });
-    await screen.findByRole('link', { name: /Executive dysfunction and task paralysis/i });
-    fireEvent.click(screen.getByRole('button', { name: 'Key topics' }));
-    expect(screen.getByRole('button', { name: 'Key topics' })).toHaveAttribute('aria-pressed', 'true');
+    await screen.findByRole('heading', { level: 1, name: 'Understand it' });
+    expect(screen.queryByRole('heading', { name: 'Key topics' })).not.toBeInTheDocument();
+    const before = screen.getAllByRole('listitem').length;
+    fireEvent.click(screen.getByRole('button', { name: /^See all/ }));
+    expect(await screen.findByRole('heading', { name: 'Key topics' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Executive dysfunction and task paralysis/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem').length).toBeGreaterThan(before);
+    expect((document.activeElement as HTMLElement).tagName).toBe('A');
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
