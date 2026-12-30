@@ -842,19 +842,9 @@
       "finish": "暂时就这些了"
     },
     "ratings": {
-      "functioningLow": "无法应对",
-      "emotionalLow": "非常艰难",
-      "copingLow": "非常艰难",
-      "emotionalHigh": "非常好",
-      "copingHigh": "非常好",
       "stress": "你感到压力有多大，或有多不堪重负？",
-      "stressLow": "完全没有",
-      "stressHigh": "极其强烈",
       "sleep": "你的睡眠和休息怎么样？",
-      "sleepLow": "很差",
-      "sleepHigh": "恢复得很好",
       "functioning": "日常生活让你觉得应付得来吗？",
-      "functioningHigh": "完全应付得来",
       "coping": "你觉得自己应对得怎么样？",
       "energy": "你现在的精力如何？（选填）"
     },
@@ -3938,8 +3928,6 @@
     "savedBody": "你可以随时在“隐私”中更改。"
   },
   "ratingSteps": {
-    "valueAria": "{{label}}：{{value}} 分，满分 10 分",
-    "outOfTen": "{{value}} 分（满分 10 分）",
     "tapToGoOn": "点选一个答案继续",
     "previous": "上一步",
     "skip": "跳过这题"

@@ -1174,19 +1174,9 @@
       "finish": "Itu sahaja buat masa ini"
     },
     "ratings": {
-      "functioningLow": "Tidak boleh diurus",
-      "emotionalLow": "Sangat sukar",
-      "copingLow": "Sangat sukar",
-      "emotionalHigh": "Sangat baik",
-      "copingHigh": "Sangat baik",
       "stress": "Sejauh mana anda berasa tertekan atau terbeban?",
-      "stressLow": "Tidak langsung",
-      "stressHigh": "Teramat sangat",
       "sleep": "Bagaimana tidur dan rehat anda?",
-      "sleepLow": "Sangat teruk",
-      "sleepHigh": "Sangat menyegarkan",
       "functioning": "Sejauh mana kehidupan seharian terasa terurus?",
-      "functioningHigh": "Sangat terurus",
       "coping": "Sejauh mana anda rasa anda telah berdaya tindak?",
       "energy": "Tenaga anda sekarang? (pilihan)"
     },
@@ -3943,8 +3933,6 @@
     "savedBody": "Anda boleh mengubahnya bila-bila masa di Privasi."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} daripada 10",
-    "outOfTen": "{{value}} daripada 10",
     "tapToGoOn": "Ketik satu jawapan untuk meneruskan",
     "previous": "Sebelumnya",
     "skip": "Langkau yang ini"

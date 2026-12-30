@@ -1174,19 +1174,9 @@
       "finish": "Det är allt för nu"
     },
     "ratings": {
-      "functioningLow": "Inte hanterbart",
-      "emotionalLow": "Mycket svårt",
-      "copingLow": "Mycket svårt",
-      "emotionalHigh": "Mycket bra",
-      "copingHigh": "Mycket bra",
       "stress": "Hur stressad eller överväldigad känner du dig?",
-      "stressLow": "Inte alls",
-      "stressHigh": "Extremt",
       "sleep": "Hur har din sömn och vila varit?",
-      "sleepLow": "Mycket dålig",
-      "sleepHigh": "Mycket återhämtande",
       "functioning": "Hur hanterbar känns vardagen?",
-      "functioningHigh": "Mycket hanterbar",
       "coping": "Hur väl tycker du att du har klarat dig?",
       "energy": "Din energi just nu? (valfritt)"
     },
@@ -3938,8 +3928,6 @@
     "savedBody": "Du kan ändra detta när som helst i Integritet."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} av 10",
-    "outOfTen": "{{value}} av 10",
     "tapToGoOn": "Tryck på ett svar för att gå vidare",
     "previous": "Föregående",
     "skip": "Hoppa över den här"

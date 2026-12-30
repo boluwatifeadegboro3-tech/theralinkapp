@@ -1174,19 +1174,9 @@
       "finish": "Siinä kaikki tältä erää"
     },
     "ratings": {
-      "functioningLow": "Ei hallittavissa",
-      "emotionalLow": "Hyvin vaikea",
-      "copingLow": "Hyvin vaikea",
-      "emotionalHigh": "Oikein hyvin",
-      "copingHigh": "Oikein hyvin",
       "stress": "Kuinka stressaantuneeksi tai kuormittuneeksi tunnet olosi?",
-      "stressLow": "En lainkaan",
-      "stressHigh": "Äärimmäisen",
       "sleep": "Millaista unesi ja leposi oli?",
-      "sleepLow": "Erittäin huonoa",
-      "sleepHigh": "Hyvin palauttavaa",
       "functioning": "Kuinka hyvin arjesta selviää juuri nyt?",
-      "functioningHigh": "Oikein hyvin",
       "coping": "Kuinka hyvin koet selvinneesi?",
       "energy": "Energiasi juuri nyt? (valinnainen)"
     },
@@ -3938,8 +3928,6 @@
     "savedBody": "Voit muuttaa tätä milloin tahansa Tietosuoja-kohdassa."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}}/10",
-    "outOfTen": "{{value}}/10",
     "tapToGoOn": "Jatka napauttamalla vastausta",
     "previous": "Edellinen",
     "skip": "Ohita tämä"

@@ -842,19 +842,9 @@
       "finish": "Das war's erstmal"
     },
     "ratings": {
-      "functioningLow": "Nicht zu bewältigen",
-      "emotionalLow": "Sehr schwer",
-      "copingLow": "Sehr schwer",
-      "emotionalHigh": "Sehr gut",
-      "copingHigh": "Sehr gut",
       "stress": "Wie gestresst oder überfordert fühlen Sie sich?",
-      "stressLow": "Gar nicht",
-      "stressHigh": "Extrem",
       "sleep": "Wie waren Schlaf und Erholung?",
-      "sleepLow": "Sehr schlecht",
-      "sleepHigh": "Sehr erholsam",
       "functioning": "Wie gut lässt sich der Alltag bewältigen?",
-      "functioningHigh": "Sehr gut zu bewältigen",
       "coping": "Wie gut sind Sie Ihrem Gefühl nach zurechtgekommen?",
       "energy": "Ihre Energie gerade? (optional)"
     },
@@ -3940,8 +3930,6 @@
     "savedBody": "Sie können das jederzeit unter „Datenschutz“ ändern."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} von 10",
-    "outOfTen": "{{value}} von 10",
     "tapToGoOn": "Antwort antippen, um fortzufahren",
     "previous": "Zurück",
     "skip": "Diese überspringen"

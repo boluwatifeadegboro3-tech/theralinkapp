@@ -1174,19 +1174,9 @@
       "finish": "Hakan duka ne na yanzu"
     },
     "ratings": {
-      "functioningLow": "Ba za a iya sarrafawa ba",
-      "emotionalLow": "Da wuya sosai",
-      "copingLow": "Da wuya sosai",
-      "emotionalHigh": "Lafiya ƙwarai",
-      "copingHigh": "Lafiya ƙwarai",
       "stress": "Yaya yawan matsin lamba ko nauyin da kake ji?",
-      "stressLow": "Babu ko kaɗan",
-      "stressHigh": "Matuƙa",
       "sleep": "Yaya barcinka da hutunka suka kasance?",
-      "sleepLow": "Mara kyau sosai",
-      "sleepHigh": "Mai wartsakarwa sosai",
       "functioning": "Yaya kake iya tafiyar da rayuwar yau da kullum?",
-      "functioningHigh": "Ina iyawa sosai",
       "coping": "Yaya kake jin ka iya jurewa?",
       "energy": "Kuzarinka yanzu? (na zaɓi)"
     },
@@ -3938,8 +3928,6 @@
     "savedBody": "Za ka iya canja wannan a kowane lokaci a Sirri."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} cikin 10",
-    "outOfTen": "{{value}} cikin 10",
     "tapToGoOn": "Taɓa amsa don ci gaba",
     "previous": "Na baya",
     "skip": "Tsallake wannan"

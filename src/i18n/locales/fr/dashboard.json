@@ -841,19 +841,9 @@
       "finish": "C'est tout pour l'instant"
     },
     "ratings": {
-      "functioningLow": "Ingérable",
-      "emotionalLow": "Très difficile",
-      "copingLow": "Très difficile",
-      "emotionalHigh": "Très bien",
-      "copingHigh": "Très bien",
       "stress": "À quel point ressentez-vous du stress ou du débordement ?",
-      "stressLow": "Pas du tout",
-      "stressHigh": "Extrêmement",
       "sleep": "Comment étaient votre sommeil et votre repos ?",
-      "sleepLow": "Très mauvais",
-      "sleepHigh": "Très réparateur",
       "functioning": "Dans quelle mesure le quotidien vous semble-t-il gérable ?",
-      "functioningHigh": "Très gérable",
       "coping": "Selon vous, comment avez-vous fait face ?",
       "energy": "Votre énergie en ce moment ? (facultatif)"
     },
@@ -3939,8 +3929,6 @@
     "savedBody": "Vous pouvez changer cela à tout moment dans Confidentialité."
   },
   "ratingSteps": {
-    "valueAria": "{{label}} : {{value}} sur 10",
-    "outOfTen": "{{value}} sur 10",
     "tapToGoOn": "Touchez une réponse pour continuer",
     "previous": "Précédent",
     "skip": "Passer celle-ci"

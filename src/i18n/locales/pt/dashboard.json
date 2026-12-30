@@ -842,19 +842,9 @@
       "finish": "Isso é tudo por agora"
     },
     "ratings": {
-      "functioningLow": "Não gerenciável",
-      "emotionalLow": "Muito difícil",
-      "copingLow": "Muito difícil",
-      "emotionalHigh": "Muito bem",
-      "copingHigh": "Muito bem",
       "stress": "Quanto estresse ou sobrecarga você sente?",
-      "stressLow": "Nada",
-      "stressHigh": "Extremo",
       "sleep": "Como foram seu sono e seu descanso?",
-      "sleepLow": "Muito ruins",
-      "sleepHigh": "Muito reparadores",
       "functioning": "Quão fácil está lidar com o dia a dia?",
-      "functioningHigh": "Muito fácil",
       "coping": "Como você sente que lidou com as coisas?",
       "energy": "Sua energia agora? (opcional)"
     },
@@ -3941,8 +3931,6 @@
     "savedBody": "Você pode mudar isso quando quiser em Privacidade."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} de 10",
-    "outOfTen": "{{value}} de 10",
     "tapToGoOn": "Toque em uma resposta para continuar",
     "previous": "Anterior",
     "skip": "Pular esta"

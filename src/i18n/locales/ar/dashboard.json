@@ -841,19 +841,9 @@
       "finish": "هذا كل شيء الآن"
     },
     "ratings": {
-      "functioningLow": "غير قابل للتحكم",
-      "emotionalLow": "صعب جدًا",
-      "copingLow": "صعب جدًا",
-      "emotionalHigh": "جيد جدًا",
-      "copingHigh": "جيد جدًا",
       "stress": "إلى أي حد تشعر بالتوتر أو بأن الأمور تفوق طاقتك؟",
-      "stressLow": "إطلاقًا",
-      "stressHigh": "إلى أقصى حد",
       "sleep": "كيف كان نومك وراحتك؟",
-      "sleepLow": "سيئ جدًا",
-      "sleepHigh": "مريح جدًا",
       "functioning": "إلى أي حد تبدو الحياة اليومية قابلة للتدبير؟",
-      "functioningHigh": "سهلة التدبير جدًا",
       "coping": "إلى أي حد تشعر أنك استطعت التأقلم؟",
       "energy": "طاقتك الآن؟ (اختياري)"
     },
@@ -4003,8 +3993,6 @@
     "savedBody": "يمكنك تغيير ذلك في أي وقت من «الخصوصية»."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} من 10",
-    "outOfTen": "{{value}} من 10",
     "tapToGoOn": "اضغط على إجابة للمتابعة",
     "previous": "السابق",
     "skip": "تخطَّ هذا السؤال"

@@ -841,19 +841,9 @@
       "finish": "Şimdilik bu kadar"
     },
     "ratings": {
-      "functioningLow": "Baş edilemez",
-      "emotionalLow": "Çok zor",
-      "copingLow": "Çok zor",
-      "emotionalHigh": "Çok iyi",
-      "copingHigh": "Çok iyi",
       "stress": "Kendini ne kadar stresli veya bunalmış hissediyorsun?",
-      "stressLow": "Hiç",
-      "stressHigh": "Aşırı",
       "sleep": "Uykun ve dinlenmen nasıldı?",
-      "sleepLow": "Çok kötü",
-      "sleepHigh": "Çok dinlendirici",
       "functioning": "Günlük hayat sana ne kadar baş edilebilir geliyor?",
-      "functioningHigh": "Çok baş edilebilir",
       "coping": "Sence ne kadar iyi başa çıktın?",
       "energy": "Şu anki enerjin? (isteğe bağlı)"
     },
@@ -3940,8 +3930,6 @@
     "savedBody": "Bunu istediğin zaman Gizlilik bölümünden değiştirebilirsin."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: 10 üzerinden {{value}}",
-    "outOfTen": "10 üzerinden {{value}}",
     "tapToGoOn": "Devam etmek için bir yanıta dokun",
     "previous": "Önceki",
     "skip": "Bunu atla"

@@ -841,19 +841,9 @@
       "finish": "Dat is voorlopig alles"
     },
     "ratings": {
-      "functioningLow": "Niet hanteerbaar",
-      "emotionalLow": "Heel moeilijk",
-      "copingLow": "Heel moeilijk",
-      "emotionalHigh": "Heel goed",
-      "copingHigh": "Heel goed",
       "stress": "Hoe gestrest of overweldigd voel je je?",
-      "stressLow": "Helemaal niet",
-      "stressHigh": "Extreem",
       "sleep": "Hoe waren je slaap en rust?",
-      "sleepLow": "Heel slecht",
-      "sleepHigh": "Heel herstellend",
       "functioning": "Hoe behapbaar voelt het dagelijks leven?",
-      "functioningHigh": "Heel behapbaar",
       "coping": "Hoe goed vind je dat je ermee bent omgegaan?",
       "energy": "Je energie op dit moment? (optioneel)"
     },
@@ -3940,8 +3930,6 @@
     "savedBody": "Je kunt dit altijd wijzigen in Privacy."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} van 10",
-    "outOfTen": "{{value}} van 10",
     "tapToGoOn": "Tik op een antwoord om verder te gaan",
     "previous": "Vorige",
     "skip": "Deze overslaan"

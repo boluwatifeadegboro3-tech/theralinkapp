@@ -1183,20 +1183,10 @@
       "keepGoing": "Keep talking"
     },
     "ratings": {
-      "emotionalLow": "Very difficult",
-      "emotionalHigh": "Very well",
       "stress": "How stressed or overwhelmed do you feel?",
-      "stressLow": "Not at all",
-      "stressHigh": "Extremely",
       "sleep": "How was your sleep and rest?",
-      "sleepLow": "Very poor",
-      "sleepHigh": "Very restorative",
       "functioning": "How manageable does everyday life feel?",
-      "functioningLow": "Not manageable",
-      "functioningHigh": "Very manageable",
       "coping": "How well do you feel you have coped?",
-      "copingLow": "Very difficult",
-      "copingHigh": "Very well",
       "energy": "Your energy right now? (optional)"
     },
     "detail": {
@@ -3777,8 +3767,6 @@
     "alsoShareHistoryHint": "Entries from before December 2026 stay private unless you share them. Thera chats always stay private."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} out of 10",
-    "outOfTen": "{{value}} out of 10",
     "tapToGoOn": "Tap an answer to go on",
     "previous": "Previous",
     "skip": "Skip this one"
