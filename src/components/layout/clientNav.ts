@@ -39,7 +39,7 @@ export const MENU_GROUPS: ClientNavGroup[] = [
   { id: 'progress', labelKey: 'nav.group.progress', fallback: 'Your progress', items: [
     { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', fallback: 'Progress', tourId: 'nav-progress' },
     { to: '/history', icon: History, labelKey: 'nav.history', fallback: 'History' },
-    { to: '/tracks', icon: Route, labelKey: 'nav.myProgramme', fallback: 'My programme' },
+    { to: '/tracks', icon: Route, labelKey: 'nav.myProgramme', fallback: 'My courses' },
   ] },
   { id: 'learn', labelKey: 'nav.group.learnOnly', fallback: 'Learn', items: [
     { to: '/library', icon: Library, labelKey: 'nav.library', fallback: 'Library' },

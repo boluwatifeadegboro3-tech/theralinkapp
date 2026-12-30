@@ -43,8 +43,8 @@ export const PAUSABLE_AREAS: PausableArea[] = [
   {
     id: 'programme',
     flag: 'pause_programme',
-    name: 'My programme',
-    hint: 'Guided programmes of lessons.',
+    name: 'My courses',
+    hint: 'Courses made of short lessons.',
     routes: ['/tracks'],
   },
   {
