@@ -2614,47 +2614,15 @@
       "description": "Mezuo profaịlụ onye nduzi Theralink gị."
     },
     "milestones": [
-      {
-        "label": "Profaịlụ Ọkachamara",
-        "why": "Ka ndị ahịa gị n'ọdịnihu hụ ezigbo onye ọkachamara n'azụ profaịlụ ahụ. Ọ bụghị ntinye fọm."
-      },
-      {
-        "label": "Nkwenye Akwụkwọ Ikike",
-        "why": "A kwadoro onye nduzi ọ bụla na Theralink. Nzọụkwụ a na-echebe ndị ahịa na aha gị."
-      },
-      {
-        "label": "Profaịlụ Ọrụ",
-        "why": "Nke a bụ otu ndị ahịa ọhụrụ si achọpụta gị na Chọta Onye nduzi. Ọkụ, kpọmkwem, na eziokwu na-arụ ọrụ kachasị mma."
-      },
-      {
-        "label": "Mmụta & Ọzụzụ",
-        "why": "Onyonyo zuru oke nke ọzụzụ gị na-enyere ndị ahịa aka ịchọta ihe dabara ha."
-      },
-      {
-        "label": "Mgbasa Ozi & Weebụ",
-        "why": "Vidiyo mmalite nkenke na njikọ gaa na weebụsaịtị ọrụ gị na-eme ka profaịlụ gbanwee ihe karịrị ugboro 3."
-      },
-      {
-        "label": "Nkọwa Ọrụ",
-        "why": "Ogologo nnọkọ, amụma nkagbu, mkpuchi. Nkọwa kwa ụbọchị ndị ahịa na-achọ."
-      },
-      {
-        "label": "Ahụmahụ Onye Ahịa",
-        "why": "Ihe ndị ahịa nwere ike ịtụ anya ya na nnọkọ mbụ ha na gị, na otu ị si eji Theralink n'etiti nnọkọ."
-      },
-      {
-        "label": "Nnabata & Ọkachamara",
-        "why": "Ikike ọdịnala na omume na-akwado na-enyere ndị ahịa aka inwe mmetụta nchekwa ịkpọtụrụ."
-      },
-      {
-        "label": "Nyocha & Bunye",
-        "why": "Nlele ikpeazụ. Ị na-esonye netwọk dị obere, duziri ọkwa nke ndị ọkachamara."
-      }
+      "Profaịlụ Ọkachamara",
+      "Nkwenye Akwụkwọ Ikike",
+      "Otú ndị ahịa si ahụ gị",
+      "Ndị ị na-enyere aka",
+      "Mmụta & Ọzụzụ",
+      "Ahụmahụ Onye Ahịa",
+      "Nyocha & Bunye"
     ],
-    "milestoneProgress": "Ihe Ngosi {{step}} nke {{total}} ·",
     "optional": "Nke Ọ Bụla",
-    "milestoneLabel": "Ihe Ngosi {{step}}",
-    "whyWeAsk": "Ihe mere anyị ji ajụ ·",
     "uploadFailedTitle": "Ibulite dara",
     "couldNotSubmitTitle": "Anyị enweghị ike ibunye profaịlụ gị",
     "couldNotSubmitDesc": "Biko nwaa ọzọ, ma ọ bụ kpọtụrụ nkwado ma ọ bụrụ na nsogbu a nọgide.",
@@ -2742,36 +2710,21 @@
       "agreementLinkText": "Nkwekọrịta Onye nduzi"
     },
     "step3": {
-      "photoLabel": "Foto Profaịlụ *",
-      "displayNameLabel": "Aha Egosiri Ọha *",
       "pronounsLabel": "Nnọchi Aha",
-      "pronounsHint": "Nke ọ bụla.",
       "pronounsPlaceholder": "dịka, ya/nwa, ha/onwe ha",
-      "titleModalityLabel": "Utu Aha Ọkachamara / Modality *",
       "titleModalityPlaceholder": "dịka, Onye Ọgwụgwọ Uche Ngwakọta",
-      "bioLabel": "Nkọwa Nkenke *",
-      "bioHint": "{{count}}/280 · Ngosi onwe ọkụ ahịrịokwu 1–2.",
       "bioPlaceholder": "Ngosi onwe ọkụ ahịrịokwu 1–2 ka ndị ahịa mara otu ọ dị ịrụkọ ọrụ na gị.",
-      "locationLabel": "Ebe Ị Nọ *",
       "locationPlaceholder": "dịka, London, UK",
-      "sessionFormatLabel": "Ụdị Nnọkọ *",
-      "languagesLabel": "Asụsụ M Na-arụ Ọrụ Na Ya *",
       "addLanguagePlaceholder": "Tinye asụsụ ọzọ",
-      "focusAreasLabel": "Ọkachamara & Mpaghara Ilekwasị Anya *",
-      "focusAreasHint": "{{count}} ahọrọ · opekata mpe otu achọrọ. Tinye nke gị ma ọ bụrụ na edepụtaghị ya.",
       "focusAreaPlaceholder": "Tinye mpaghara ilekwasị anya nke gị…",
-      "feeLabel": "Ọnụ Ahịa Nnọkọ",
-      "optionalHint": "Nke ọ bụla.",
       "feePlaceholder": "dịka, 60",
       "slidingScaleLabel": "Ọnụ Ahịa Nwere Ike Ịgbanwe Dị",
-      "availabilityLabel": "Oge Ọ Na-adịkarị *",
       "acceptingClientsLabel": "Na-anabata ndị ahịa ọhụrụ ugbu a",
       "lead": "Ijikọ na-eme ka onye nduzi gị hụ otú oge dị n'etiti nnọkọ si aga ma zitere gị ihe ị ga-eme. Ọ bụ gị na-ahọrọ ihe ọ na-ahụ.",
       "chooseHow": "Kedu ka ị ga-achọ isi jikọọ?",
       "inviteAfterSetup": "Ezigabeghị ihe ọ bụla. Mgbe i mechara nhazi gị, anyị ga-egosi gị kpọmkwem ihe onye nduzi gị ga-enwe ike ịhụ, a na-ezipụkwa ọkpụkpọ òkù ahụ naanị mgbe i kwetara.",
       "skipNote": "Ị dịbeghị njikere? Hapụ nke a oghe ma gaa n'ihu. I nwere ike ijikọ ma e mechaa site na Onye nduzi m.",
       "howIWorkLabel": "Otú ọgwụgwọ gị na onye ọzọ si adị",
-      "howIWorkHintRequired": "Otú nnọkọ gị si adị na ihe unu na-arụkọ ọrụ na ya.",
       "howIWorkPlaceholder": "Dịka ọmụmaatụ: anyị ga-atọghekọ echiche ndị na-alọghachi alọghachi, meekwa omume otu obere ngwá ọrụ ị ga-eji n'etiti nnọkọ."
     },
     "step4": {
@@ -2784,38 +2737,6 @@
       "membershipsLabel": "Otu Ọkachamara",
       "membershipsPlaceholder": "dịka, Onye otu BACP edebanyere aha, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "URL Vidiyo Mmalite",
-      "introVideoHint": "Vidiyo sekọnd 60–90 na-enyere ndị ahịa aka inwe mmetụta ọnụnọ gị tupu ha edebanye aha.",
-      "introVideoPlaceholder": "https://youtube.com/… ma ọ bụ https://vimeo.com/…",
-      "bannerLabel": "URL Onyonyo Bancha Profaịlụ",
-      "bannerHint": "Onyonyo obosara maka elu profaịlụ ọha gị.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Weebụsaịtị Ọrụ",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "Njikọ Mmekọrịta Ọha",
-      "linkedinPlaceholder": "URL LinkedIn",
-      "instagramPlaceholder": "URL Instagram",
-      "twitterPlaceholder": "URL X / Twitter"
-    },
-    "step6": {
-      "officeAddressLabel": "Adreesị Ụlọ Ọrụ",
-      "officeAddressHint": "Egosiri naanị ma ọ bụrụ na ị na-enye nnọkọ n'ahụ onwe.",
-      "officeAddressPlaceholder": "dịka, 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Mkpuchi Enwetara",
-      "insuranceHint": "Ekewa site na cama. Hapụ ya oghere ma ọ bụrụ na naanị ịkwụ ụgwọ nkeonwe.",
-      "insurancePlaceholder": "dịka, AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Ogologo Nnọkọ Na-adịkarị (nkeji)",
-      "sessionLengthPlaceholder": "dịka, 50",
-      "cancellationPolicyLabel": "Amụma Nkagbu",
-      "cancellationPolicyPlaceholder": "dịka, achọrọ ọkwa awa 24, a na-agụ ụgwọ zuru oke maka nkagbu egbu oge.",
-      "accessibilityLabel": "Ozi Ohere Ịnweta",
-      "accessibilityPlaceholder": "dịka, Ohere nkwagharị oche, nkwado ntị dị.",
-      "responseTimeLabel": "Oge Nzaghachi Nkezi",
-      "responseTimePlaceholder": "dịka, n'ime awa 24",
-      "eveningWeekendLabel": "Nnọkọ Mgbede / Ọdụ Izu Dị",
-      "freeConsultationLabel": "Nye nzukọ mbido n'efu"
-    },
     "step7": {
       "betweenSessionLabel": "Olee ka ị si eji Theralink n'etiti nnọkọ? (achọrọ)",
       "betweenSessionHint": "Ndị ahịa gị na-ahụ nke a na dashboard ha, ka ha mara ihe ha ga-atụ anya ya.",
@@ -2827,15 +2748,6 @@
       "firstSessionPlaceholder": "dịka, Anyị ga-eji ọtụtụ nke awa ahụ nweta onyonyo ihe wetara gị, aga m azakwa ajụjụ ọ bụla banyere otu m si arụ ọrụ.",
       "philosophyLabel": "Nkwenye ọgwụgwọ (ọ bụghị iwu, i nwere ike itinye nke a ma e mechaa)",
       "philosophyPlaceholder": "dịka, Ekwenyere m na ọgwụgwọ na-arụ ọrụ kachasị mma mgbe ọ bụ ịrụkọ ọnụ, ịmata ihe, na gbadoro ụkwụ n'anụ ahụ́ yana uche."
-    },
-    "step8": {
-      "lgbtqLabel": "Omume Na-akwado LGBTQ+",
-      "lgbtqHint": "Egosiri dịka akara na profaịlụ ọha gị.",
-      "faithLabel": "Gbadoro Ụkwụ N'okwukwe / Ejikọtara Ime Mmụọ",
-      "faithHint": "Maka ndị ahịa na-achọ ọgwụgwọ gbadoro ụkwụ n'okwukwe.",
-      "culturalExpertiseLabel": "Ọkachamara Ọdịnala",
-      "culturalExpertiseHint": "Obodo i nwere ọzụzụ pụrụ iche ma ọ bụ ahụmahụ ndụ na ya.",
-      "culturalExpertisePlaceholder": "dịka, South Asian diaspora, ndị mbụ kwaga, ezinụlọ agwakọta agbụrụ."
     },
     "step9": {
       "intro": "Nke a bụ kpọmkwem otu ị ga-esi apụta na Chọta Onye nduzi. Pịa ngalaba ọ bụla iji dezie.",
@@ -2867,13 +2779,6 @@
       "continue": "Gaa N'ihu",
       "submitting": "Na-ebunye…",
       "submitForReview": "Bunye Maka Nyocha"
-    },
-    "stages": {
-      "review": "Nnyocha akwụkwọ",
-      "practice": "Ọrụ gị",
-      "about": "Banyere gị",
-      "credentials": "Akwụkwọ ikike",
-      "clients": "Otú i si arụ ọrụ"
     },
     "progressSaved": "Echekwala ọganihu gị",
     "lifeExperience": {

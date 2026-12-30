@@ -2614,47 +2614,15 @@
       "description": "Kamilisha wasifu wako wa mtaalamu wa Theralink."
     },
     "milestones": [
-      {
-        "label": "Wasifu wa kitaalamu",
-        "why": "Ili wateja wako wa baadaye waone mtaalamu halisi nyuma ya wasifu. Si kiingilio cha fomu."
-      },
-      {
-        "label": "Uthibitisho wa sifa",
-        "why": "Kila mtaalamu kwenye Theralink anathibitishwa. Hatua hii inalinda wateja na kulinda sifa yako."
-      },
-      {
-        "label": "Wasifu wa taaluma",
-        "why": "Hivi ndivyo wateja wapya wanakugundua kwenye Pata Mtaalamu wa Tiba. Joto, maalum, na wa kweli unafanya kazi vizuri zaidi."
-      },
-      {
-        "label": "Elimu na mafunzo",
-        "why": "Picha tajiri zaidi ya mafunzo yako inawasaidia wateja kupata ulinganifu sahihi."
-      },
-      {
-        "label": "Vyombo vya habari na wavuti",
-        "why": "Video fupi ya utangulizi na kiungo cha tovuti yako vinafanya wasifu kubadilika mara 3 zaidi."
-      },
-      {
-        "label": "Maelezo ya taaluma",
-        "why": "Urefu wa kipindi, sera ya kughairi, bima. Maelezo ya kila siku wateja wanayotafuta."
-      },
-      {
-        "label": "Uzoefu wa mteja",
-        "why": "Nini wateja wanaweza kutarajia kwenye kipindi chao cha kwanza nawe, na jinsi unavyotumia Theralink kati ya vipindi."
-      },
-      {
-        "label": "Ujumuishi na utaalamu",
-        "why": "Umahiri wa kiutamaduni na taaluma inayokubali vinasaidia wateja kujihisi salama kuwasiliana."
-      },
-      {
-        "label": "Kagua na wasilisha",
-        "why": "Mtazamo wa mwisho. Unajiunga na mtandao mdogo, wenye ubora wa watibabu."
-      }
+      "Wasifu wa kitaalamu",
+      "Uthibitisho wa sifa",
+      "Jinsi wateja wanavyokuona",
+      "Unawasaidia nani",
+      "Elimu na mafunzo",
+      "Uzoefu wa mteja",
+      "Kagua na wasilisha"
     ],
-    "milestoneProgress": "Alama ya Hatua {{step}} ya {{total}} ·",
     "optional": "Si lazima",
-    "milestoneLabel": "Alama ya Hatua {{step}}",
-    "whyWeAsk": "Kwa nini tunauliza ·",
     "uploadFailedTitle": "Kupakia kumeshindwa",
     "couldNotSubmitTitle": "Hatukuweza kuwasilisha wasifu wako",
     "couldNotSubmitDesc": "Tafadhali jaribu tena, au wasiliana na msaada ikiwa tatizo linaendelea.",
@@ -2742,36 +2710,21 @@
       "agreementLinkText": "Mkataba wa Mtaalamu"
     },
     "step3": {
-      "photoLabel": "Picha ya wasifu *",
-      "displayNameLabel": "Jina la kuonyesha la umma *",
       "pronounsLabel": "Matamshi",
-      "pronounsHint": "Si lazima.",
       "pronounsPlaceholder": "mfano yeye/wake, wao/wao",
-      "titleModalityLabel": "Cheo cha kitaalamu / mbinu *",
       "titleModalityPlaceholder": "mfano Mtaalamu wa Tiba ya Kisaikolojia Jumuishi",
-      "bioLabel": "Wasifu mfupi *",
-      "bioHint": "{{count}}/280 · Utangulizi wa joto wa sentensi 1-2.",
       "bioPlaceholder": "Utangulizi wa joto wa sentensi 1-2 ili wateja wajue jinsi itakuwa kufanya kazi nawe.",
-      "locationLabel": "Eneo *",
       "locationPlaceholder": "mfano London, UK",
-      "sessionFormatLabel": "Mtindo wa kipindi *",
-      "languagesLabel": "Lugha ninazofanyia kazi *",
       "addLanguagePlaceholder": "Ongeza lugha nyingine",
-      "focusAreasLabel": "Utaalamu na maeneo ya lengo *",
-      "focusAreasHint": "{{count}} zimechaguliwa · angalau 1 inahitajika. Ongeza yako mwenyewe ikiwa haijaorodheshwa.",
       "focusAreaPlaceholder": "Ongeza eneo lako la lengo…",
-      "feeLabel": "Ada ya kipindi",
-      "optionalHint": "Si lazima.",
       "feePlaceholder": "mfano 60",
       "slidingScaleLabel": "Kiwango kinachobadilika kinapatikana",
-      "availabilityLabel": "Upatikanaji wa kawaida *",
       "acceptingClientsLabel": "Ninakubali wateja wapya kwa sasa",
       "lead": "Kuunganishwa humwezesha mtaalamu wako kuona jinsi muda wa kati ya vipindi unavyokwenda na kukutumia mambo ya kufanyia mazoezi. Wewe huchagua anachoona.",
       "chooseHow": "Ungependa kuunganishwa vipi?",
       "inviteAfterSetup": "Bado hakuna kilichotumwa. Ukimaliza kuandaa akaunti yako tunakuonyesha hasa kile ambacho mtaalamu wako ataweza kuona, na mwaliko hutumwa tu ukikubali.",
       "skipNote": "Hauko tayari? Acha hapa wazi na uendelee. Unaweza kuunganishwa baadaye kutoka Mtaalamu wangu.",
       "howIWorkLabel": "Jinsi tiba nawe inavyohisi",
-      "howIWorkHintRequired": "Jinsi vipindi nawe vinavyohisi na mnachofanyia kazi pamoja.",
       "howIWorkPlaceholder": "Kwa mfano: tutafumbua pamoja mawazo yanayojirudia na kufanya mazoezi ya zana moja ndogo unayoweza kutumia kati ya vipindi."
     },
     "step4": {
@@ -2784,38 +2737,6 @@
       "membershipsLabel": "Uanachama wa kitaalamu",
       "membershipsPlaceholder": "mfano Mwanachama aliyesajiliwa wa BACP, Chama cha EMDR UK"
     },
-    "step5": {
-      "introVideoLabel": "URL ya video ya utangulizi",
-      "introVideoHint": "Video ya sekunde 60-90 inawasaidia wateja kuhisi uwepo wako kabla ya kuhifadhi.",
-      "introVideoPlaceholder": "https://youtube.com/… au https://vimeo.com/…",
-      "bannerLabel": "URL ya picha ya bango la wasifu",
-      "bannerHint": "Picha ya mlalo kwa sehemu ya juu ya wasifu wako wa umma.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Tovuti ya taaluma",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "Viungo vya mitandao ya kijamii",
-      "linkedinPlaceholder": "URL ya LinkedIn",
-      "instagramPlaceholder": "URL ya Instagram",
-      "twitterPlaceholder": "URL ya X / Twitter"
-    },
-    "step6": {
-      "officeAddressLabel": "Anwani ya ofisi",
-      "officeAddressHint": "Inaonyeshwa tu ikiwa unatoa vipindi vya ana kwa ana.",
-      "officeAddressPlaceholder": "mfano 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Bima inayokubaliwa",
-      "insuranceHint": "Iliyotengwa kwa koma. Acha wazi ikiwa malipo ya kibinafsi pekee.",
-      "insurancePlaceholder": "mfano AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Urefu wa kawaida wa kipindi (dakika)",
-      "sessionLengthPlaceholder": "mfano 50",
-      "cancellationPolicyLabel": "Sera ya kughairi",
-      "cancellationPolicyPlaceholder": "mfano Taarifa ya masaa 24 inahitajika, ada kamili inatozwa kwa kughairi kwa kuchelewa.",
-      "accessibilityLabel": "Taarifa za ufikiaji",
-      "accessibilityPlaceholder": "mfano Ufikiaji usio na ngazi, msaada wa kusikia unapatikana.",
-      "responseTimeLabel": "Muda wa wastani wa majibu",
-      "responseTimePlaceholder": "mfano ndani ya masaa 24",
-      "eveningWeekendLabel": "Vipindi vya jioni / wikendi vinapatikana",
-      "freeConsultationLabel": "Toa mashauriano ya utangulizi bure"
-    },
     "step7": {
       "betweenSessionLabel": "Unatumia Theralink vipi kati ya vipindi? (inahitajika)",
       "betweenSessionHint": "Wateja wako wanaona hii kwenye dashibodi yao, ili wajue cha kutarajia.",
@@ -2827,15 +2748,6 @@
       "firstSessionPlaceholder": "mfano Tutatumia sehemu kubwa ya saa kupata picha ya kilichokuleta hapa, na nitajibu maswali yoyote kuhusu jinsi ninavyofanya kazi.",
       "philosophyLabel": "Falsafa ya matibabu (si lazima, unaweza kuiongeza baadaye)",
       "philosophyPlaceholder": "mfano Ninaamini tiba inafanya kazi vizuri zaidi inapokuwa ya ushirikiano, yenye udadisi, na iliyojengwa kwenye mwili pamoja na akili."
-    },
-    "step8": {
-      "lgbtqLabel": "Taaluma inayokubali LGBTQ+",
-      "lgbtqHint": "Inaonyeshwa kama alama kwenye wasifu wako wa umma.",
-      "faithLabel": "Yenye msingi wa imani / iliyounganika kiroho",
-      "faithHint": "Kwa wateja wanaotafuta tiba yenye ufahamu wa imani.",
-      "culturalExpertiseLabel": "Utaalamu wa kiutamaduni",
-      "culturalExpertiseHint": "Jamii ulizo na mafunzo maalum au uzoefu wa kuishi nazo.",
-      "culturalExpertisePlaceholder": "mfano Watu wa Asia Kusini, wahamiaji wa kizazi cha kwanza, familia za mchanganyiko wa urithi."
     },
     "step9": {
       "intro": "Hivi ndivyo hasa utakavyoonekana kwenye Pata Mtaalamu wa Tiba. Gusa sehemu yoyote kuhariri.",
@@ -2867,13 +2779,6 @@
       "continue": "Endelea",
       "submitting": "Inawasilisha…",
       "submitForReview": "Wasilisha kwa ukaguzi"
-    },
-    "stages": {
-      "review": "Ukaguzi",
-      "practice": "Kazi yako",
-      "about": "Kukuhusu",
-      "credentials": "Sifa za kitaaluma",
-      "clients": "Jinsi unavyofanya kazi"
     },
     "progressSaved": "Maendeleo yako yamehifadhiwa",
     "lifeExperience": {

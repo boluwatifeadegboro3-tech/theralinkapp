@@ -13,7 +13,7 @@ import { SupportLink } from '@/components/shared/SupportLink';
 import { THERAPIST_TIERS, THERAPIST_PRICING } from '@/lib/therapistSubscription';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
-import therapistWorkspacePhoto from '@/assets/therapist-workspace-hero.webp';
+import forestPhoto from '@/assets/landing-forest.webp';
 
 export default function BecomeTherapist() {
   const { t } = useTranslation('common');
@@ -105,7 +105,7 @@ export default function BecomeTherapist() {
     <div className="min-h-screen bg-background">
       {/* Photo hero */}
       <header className="on-photo relative isolate overflow-hidden text-background">
-        <img src={therapistWorkspacePhoto} alt="" width={900} height={600} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <img src={forestPhoto} alt="" width={900} height={600} className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-foreground/60 via-foreground/50 to-forest" aria-hidden="true" />
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
           <button onClick={() => navigate('/')} className="font-display text-[22px] tracking-tight">Theralink</button>
@@ -118,7 +118,7 @@ export default function BecomeTherapist() {
         <div className="mx-auto max-w-5xl px-5 pb-8 pt-40 md:pb-14 md:pt-56">
           <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-background/85">{k('kicker', 'For therapists')}</p>
           <h1 className="mt-2 max-w-xl font-display text-[34px] leading-[1.1] md:text-5xl">
-            {k('heroLead', 'Know how their week went,')} <em className="text-gold">{k('heroEm', 'before they sit down.')}</em>
+            {k('heroLead', 'Know how their week went,')} <em>{k('heroEm', 'before they sit down.')}</em>
           </h1>
           <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-background/90">{k('heroSub', 'Clients check in between sessions. You get a two-minute summary. Nothing extra to fill in.')}</p>
           {status === 'none' && (

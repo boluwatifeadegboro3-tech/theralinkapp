@@ -2628,47 +2628,15 @@
       "description": "Lengkapi profil terapis Theralink Anda."
     },
     "milestones": [
-      {
-        "label": "Profil profesional",
-        "why": "Agar calon klien Anda melihat praktisi sesungguhnya di balik profil ini. Bukan sekadar entri formulir."
-      },
-      {
-        "label": "Verifikasi kredensial",
-        "why": "Setiap terapis di Theralink diverifikasi. Langkah ini melindungi klien dan melindungi reputasi Anda."
-      },
-      {
-        "label": "Profil praktik",
-        "why": "Beginilah cara klien baru menemukan Anda di Temukan Terapis. Hangat, spesifik, dan jujur bekerja paling baik."
-      },
-      {
-        "label": "Pendidikan & pelatihan",
-        "why": "Gambaran yang lebih kaya tentang pelatihan Anda membantu klien menemukan kecocokan yang tepat."
-      },
-      {
-        "label": "Media & situs web",
-        "why": "Video perkenalan singkat 60–90 detik dan tautan ke situs praktik Anda membuat profil berkonversi 3× lebih baik."
-      },
-      {
-        "label": "Detail praktik",
-        "why": "Durasi sesi, kebijakan pembatalan, asuransi — detail sehari-hari yang dicari klien."
-      },
-      {
-        "label": "Pengalaman klien",
-        "why": "Apa yang dapat diharapkan klien pada sesi pertama mereka dengan Anda, dan bagaimana Anda menggunakan Theralink di antara sesi."
-      },
-      {
-        "label": "Inklusivitas & spesialisasi",
-        "why": "Kompetensi budaya dan praktik yang mendukung membantu klien merasa aman untuk menghubungi Anda."
-      },
-      {
-        "label": "Tinjau & kirim",
-        "why": "Tinjauan terakhir. Anda bergabung dengan jaringan klinisi yang kecil dan berkualitas tinggi."
-      }
+      "Profil profesional",
+      "Verifikasi kredensial",
+      "Bagaimana klien melihat Anda",
+      "Siapa yang Anda bantu",
+      "Pendidikan & pelatihan",
+      "Pengalaman klien",
+      "Tinjau & kirim"
     ],
-    "milestoneProgress": "Pencapaian {{step}} dari {{total}} ·",
     "optional": "Opsional",
-    "milestoneLabel": "Pencapaian {{step}}",
-    "whyWeAsk": "Mengapa kami menanyakan ·",
     "uploadFailedTitle": "Unggahan gagal",
     "couldNotSubmitTitle": "Kami tidak dapat mengirimkan profil Anda",
     "couldNotSubmitDesc": "Silakan coba lagi, atau hubungi dukungan jika masalah berlanjut.",
@@ -2756,36 +2724,21 @@
       "govIdUploading": "Mengunggah…"
     },
     "step3": {
-      "photoLabel": "Foto profil *",
-      "displayNameLabel": "Nama tampilan publik *",
       "pronounsLabel": "Kata ganti",
-      "pronounsHint": "Opsional.",
       "pronounsPlaceholder": "mis. dia/dia, mereka/mereka",
-      "titleModalityLabel": "Gelar profesional / modalitas *",
       "titleModalityPlaceholder": "mis. Psikoterapis Integratif",
-      "bioLabel": "Bio singkat *",
-      "bioHint": "{{count}}/280 · Perkenalan hangat 1–2 kalimat.",
       "bioPlaceholder": "Perkenalan hangat 1–2 kalimat agar klien tahu bagaimana rasanya bekerja dengan Anda.",
-      "locationLabel": "Lokasi *",
       "locationPlaceholder": "mis. London, Inggris",
-      "sessionFormatLabel": "Format sesi *",
-      "languagesLabel": "Bahasa yang saya gunakan untuk bekerja *",
       "addLanguagePlaceholder": "Tambah bahasa lain",
-      "focusAreasLabel": "Spesialisasi & area fokus *",
-      "focusAreasHint": "{{count}} dipilih · minimal 1 wajib. Tambahkan sendiri jika tidak tercantum.",
       "focusAreaPlaceholder": "Tambahkan area fokus Anda sendiri…",
-      "feeLabel": "Tarif sesi",
-      "optionalHint": "Opsional.",
       "feePlaceholder": "mis. 60",
       "slidingScaleLabel": "Skala fleksibel tersedia",
-      "availabilityLabel": "Ketersediaan umum *",
       "acceptingClientsLabel": "Saat ini menerima klien baru",
       "lead": "Dengan terhubung, terapis Anda bisa melihat bagaimana waktu di antara sesi berjalan dan mengirim hal untuk Anda latih. Anda memilih apa yang mereka lihat.",
       "chooseHow": "Bagaimana Anda ingin terhubung?",
       "inviteAfterSetup": "Belum ada yang dikirim. Setelah penyiapan Anda selesai, kami menunjukkan persis apa yang akan bisa dilihat terapis Anda, dan undangan hanya dikirim jika Anda setuju.",
       "skipNote": "Belum siap? Biarkan kosong dan lanjutkan. Anda bisa terhubung nanti dari Terapis saya.",
       "howIWorkLabel": "Seperti apa terapi bersama Anda",
-      "howIWorkHintRequired": "Bagaimana rasanya sesi bersama Anda dan apa yang Anda kerjakan bersama.",
       "howIWorkPlaceholder": "Misalnya: kita akan mengurai pikiran yang berulang bersama dan berlatih satu alat kecil yang bisa Anda pakai di antara sesi."
     },
     "step4": {
@@ -2798,38 +2751,6 @@
       "membershipsLabel": "Keanggotaan profesional",
       "membershipsPlaceholder": "mis. Anggota terdaftar BACP, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "URL video perkenalan",
-      "introVideoHint": "Video 60–90 detik membantu klien merasakan kehadiran Anda sebelum memesan.",
-      "introVideoPlaceholder": "https://youtube.com/… atau https://vimeo.com/…",
-      "bannerLabel": "URL gambar spanduk profil",
-      "bannerHint": "Gambar lanskap untuk bagian atas profil publik Anda.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Situs web praktik",
-      "websitePlaceholder": "https://praktikanda.com",
-      "socialLinksLabel": "Tautan sosial",
-      "linkedinPlaceholder": "URL LinkedIn",
-      "instagramPlaceholder": "URL Instagram",
-      "twitterPlaceholder": "URL X / Twitter"
-    },
-    "step6": {
-      "officeAddressLabel": "Alamat kantor",
-      "officeAddressHint": "Hanya ditampilkan jika Anda menawarkan sesi tatap muka.",
-      "officeAddressPlaceholder": "mis. 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Asuransi yang diterima",
-      "insuranceHint": "Dipisahkan dengan koma. Kosongkan jika hanya menerima pembayaran mandiri.",
-      "insurancePlaceholder": "mis. AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Durasi sesi umum (menit)",
-      "sessionLengthPlaceholder": "mis. 50",
-      "cancellationPolicyLabel": "Kebijakan pembatalan",
-      "cancellationPolicyPlaceholder": "mis. Pemberitahuan 24 jam diperlukan, biaya penuh dikenakan untuk pembatalan terlambat.",
-      "accessibilityLabel": "Informasi aksesibilitas",
-      "accessibilityPlaceholder": "mis. Akses tanpa tangga, loop pendengaran tersedia.",
-      "responseTimeLabel": "Rata-rata waktu respons",
-      "responseTimePlaceholder": "mis. dalam 24 jam",
-      "eveningWeekendLabel": "Sesi malam / akhir pekan tersedia",
-      "freeConsultationLabel": "Menawarkan konsultasi pengenalan gratis"
-    },
     "step7": {
       "betweenSessionLabel": "Bagaimana Anda menggunakan Theralink di antara sesi? (wajib)",
       "betweenSessionHint": "Klien Anda melihat ini di dasbor mereka, sehingga mereka tahu apa yang diharapkan.",
@@ -2841,15 +2762,6 @@
       "firstSessionPlaceholder": "mis. Kita akan menghabiskan sebagian besar waktu untuk memahami apa yang membawa Anda ke sini, dan saya akan menjawab pertanyaan apa pun tentang cara saya bekerja.",
       "philosophyLabel": "Filosofi perawatan (opsional, bisa Anda tambahkan nanti)",
       "philosophyPlaceholder": "mis. Saya percaya terapi bekerja paling baik saat bersifat kolaboratif, penuh keingintahuan, dan berakar pada tubuh sekaligus pikiran."
-    },
-    "step8": {
-      "lgbtqLabel": "Praktik yang mendukung LGBTQ+",
-      "lgbtqHint": "Ditampilkan sebagai lencana di profil publik Anda.",
-      "faithLabel": "Berbasis keyakinan / terintegrasi spiritual",
-      "faithHint": "Untuk klien yang mencari terapi berlandaskan keyakinan.",
-      "culturalExpertiseLabel": "Keahlian budaya",
-      "culturalExpertiseHint": "Komunitas yang memiliki pelatihan khusus atau pengalaman langsung Anda.",
-      "culturalExpertisePlaceholder": "mis. Diaspora Asia Selatan, imigran generasi pertama, keluarga dengan latar belakang campuran."
     },
     "step9": {
       "intro": "Beginilah tepatnya Anda akan muncul di Temukan Terapis. Ketuk bagian mana pun untuk mengubah.",
@@ -2883,14 +2795,6 @@
       "submitForReview": "Kirim untuk ditinjau"
     },
     "progressSaved": "Kemajuan Anda tersimpan",
-    "stages": {
-      "about": "Tentang Anda",
-      "credentials": "Kredensial",
-      "practice": "Praktik Anda",
-      "clients": "Cara Anda bekerja",
-      "review": "Tinjau"
-    },
-    "stagesAria": "Tahap pendaftaran",
     "lifeExperience": {
       "detailLabel": "Sedikit lebih lanjut tentang “{{label}}” (opsional)",
       "detailPlaceholder": "Apa yang terjadi, dan kapan biasanya muncul"

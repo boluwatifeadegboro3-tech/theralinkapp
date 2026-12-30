@@ -2629,47 +2629,15 @@
       "description": "Hoàn thiện hồ sơ nhà trị liệu Theralink của bạn."
     },
     "milestones": [
-      {
-        "label": "Hồ sơ chuyên môn",
-        "why": "Để khách hàng tương lai của bạn thấy được con người thật phía sau hồ sơ, chứ không chỉ là một mục nhập biểu mẫu."
-      },
-      {
-        "label": "Xác minh chứng chỉ",
-        "why": "Mọi nhà trị liệu trên Theralink đều được xác minh. Bước này bảo vệ khách hàng và bảo vệ uy tín của bạn."
-      },
-      {
-        "label": "Hồ sơ hành nghề",
-        "why": "Đây là cách khách hàng mới tìm thấy bạn trong mục Tìm nhà trị liệu. Sự ấm áp, cụ thể và chân thành sẽ hiệu quả nhất."
-      },
-      {
-        "label": "Học vấn & đào tạo",
-        "why": "Một bức tranh đầy đủ hơn về quá trình đào tạo của bạn giúp khách hàng tìm được sự phù hợp."
-      },
-      {
-        "label": "Hình ảnh & trang web",
-        "why": "Một video giới thiệu ngắn và liên kết đến trang web hành nghề giúp hồ sơ của bạn thu hút gấp 3 lần."
-      },
-      {
-        "label": "Chi tiết hành nghề",
-        "why": "Thời lượng buổi trị liệu, chính sách hủy lịch, bảo hiểm — những chi tiết thường ngày mà khách hàng tìm kiếm."
-      },
-      {
-        "label": "Trải nghiệm khách hàng",
-        "why": "Những gì khách hàng có thể mong đợi trong buổi trị liệu đầu tiên với bạn, và cách bạn sử dụng Theralink giữa các buổi trị liệu."
-      },
-      {
-        "label": "Hòa nhập & chuyên môn hóa",
-        "why": "Năng lực văn hóa và thực hành khẳng định giúp khách hàng cảm thấy an toàn khi tìm đến bạn."
-      },
-      {
-        "label": "Xem lại & gửi",
-        "why": "Kiểm tra lần cuối. Bạn đang gia nhập một mạng lưới nhỏ, chú trọng chất lượng của các chuyên gia lâm sàng."
-      }
+      "Hồ sơ chuyên môn",
+      "Xác minh chứng chỉ",
+      "Khách hàng nhìn thấy bạn thế nào",
+      "Bạn giúp ai",
+      "Học vấn & đào tạo",
+      "Trải nghiệm khách hàng",
+      "Xem lại & gửi"
     ],
-    "milestoneProgress": "Cột mốc {{step}}/{{total}} ·",
     "optional": "Không bắt buộc",
-    "milestoneLabel": "Cột mốc {{step}}",
-    "whyWeAsk": "Vì sao chúng tôi hỏi ·",
     "uploadFailedTitle": "Tải lên thất bại",
     "couldNotSubmitTitle": "Chúng tôi không thể gửi hồ sơ của bạn",
     "couldNotSubmitDesc": "Vui lòng thử lại, hoặc liên hệ hỗ trợ nếu sự cố vẫn tiếp diễn.",
@@ -2757,32 +2725,17 @@
       "govIdUploading": "Đang tải lên…"
     },
     "step3": {
-      "photoLabel": "Ảnh hồ sơ *",
-      "displayNameLabel": "Tên hiển thị công khai *",
       "pronounsLabel": "Đại từ nhân xưng",
-      "pronounsHint": "Không bắt buộc.",
       "pronounsPlaceholder": "ví dụ: she/her, they/them",
-      "titleModalityLabel": "Chức danh chuyên môn / phương pháp trị liệu *",
       "titleModalityPlaceholder": "ví dụ: Nhà tâm lý trị liệu tích hợp",
-      "bioLabel": "Giới thiệu ngắn *",
-      "bioHint": "{{count}}/280 · Một đoạn giới thiệu ấm áp dài 1–2 câu.",
       "bioPlaceholder": "Một đoạn giới thiệu ấm áp dài 1–2 câu để khách hàng biết làm việc với bạn sẽ như thế nào.",
-      "locationLabel": "Địa điểm *",
       "locationPlaceholder": "ví dụ: London, Vương quốc Anh",
-      "sessionFormatLabel": "Hình thức buổi trị liệu *",
-      "languagesLabel": "Ngôn ngữ tôi sử dụng để làm việc *",
       "addLanguagePlaceholder": "Thêm ngôn ngữ khác",
-      "focusAreasLabel": "Chuyên môn & lĩnh vực trọng tâm *",
-      "focusAreasHint": "Đã chọn {{count}} · cần ít nhất 1. Thêm lĩnh vực của riêng bạn nếu chưa có trong danh sách.",
       "focusAreaPlaceholder": "Thêm lĩnh vực trọng tâm của riêng bạn…",
-      "feeLabel": "Phí mỗi buổi trị liệu",
-      "optionalHint": "Không bắt buộc.",
       "feePlaceholder": "ví dụ: 60",
       "slidingScaleLabel": "Có mức phí linh hoạt",
-      "availabilityLabel": "Lịch trống thông thường *",
       "acceptingClientsLabel": "Hiện đang nhận khách hàng mới",
       "howIWorkLabel": "Trị liệu cùng bạn sẽ như thế nào",
-      "howIWorkHintRequired": "Các buổi trị liệu với bạn mang lại cảm giác gì và hai người cùng làm việc về điều gì.",
       "howIWorkPlaceholder": "Ví dụ: chúng ta sẽ cùng gỡ rối những suy nghĩ lặp đi lặp lại và luyện một công cụ nhỏ để bạn dùng giữa các buổi.",
       "lead": "Kết nối cho phép chuyên gia trị liệu thấy khoảng thời gian giữa các buổi đang diễn ra thế nào và gửi bạn những điều để thực hành. Bạn chọn họ thấy gì.",
       "chooseHow": "Bạn muốn kết nối bằng cách nào?",
@@ -2799,38 +2752,6 @@
       "membershipsLabel": "Thành viên hiệp hội nghề nghiệp",
       "membershipsPlaceholder": "ví dụ: Thành viên đăng ký BACP, Hiệp hội EMDR Vương quốc Anh"
     },
-    "step5": {
-      "introVideoLabel": "URL video giới thiệu",
-      "introVideoHint": "Một video dài 60–90 giây giúp khách hàng cảm nhận được sự hiện diện của bạn trước khi đặt lịch.",
-      "introVideoPlaceholder": "https://youtube.com/… hoặc https://vimeo.com/…",
-      "bannerLabel": "URL ảnh bìa hồ sơ",
-      "bannerHint": "Ảnh ngang dùng cho phần đầu hồ sơ công khai của bạn.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Trang web hành nghề",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "Liên kết mạng xã hội",
-      "linkedinPlaceholder": "URL LinkedIn",
-      "instagramPlaceholder": "URL Instagram",
-      "twitterPlaceholder": "URL X / Twitter"
-    },
-    "step6": {
-      "officeAddressLabel": "Địa chỉ văn phòng",
-      "officeAddressHint": "Chỉ hiển thị nếu bạn cung cấp buổi trị liệu trực tiếp.",
-      "officeAddressPlaceholder": "ví dụ: 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Bảo hiểm được chấp nhận",
-      "insuranceHint": "Phân cách bằng dấu phẩy. Để trống nếu chỉ nhận thanh toán tư nhân.",
-      "insurancePlaceholder": "ví dụ: AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Thời lượng buổi trị liệu thông thường (phút)",
-      "sessionLengthPlaceholder": "ví dụ: 50",
-      "cancellationPolicyLabel": "Chính sách hủy lịch",
-      "cancellationPolicyPlaceholder": "ví dụ: Cần báo trước 24 giờ, tính đủ phí nếu hủy muộn.",
-      "accessibilityLabel": "Thông tin về khả năng tiếp cận",
-      "accessibilityPlaceholder": "ví dụ: Lối vào không bậc thềm, có hệ thống trợ thính.",
-      "responseTimeLabel": "Thời gian phản hồi trung bình",
-      "responseTimePlaceholder": "ví dụ: trong vòng 24 giờ",
-      "eveningWeekendLabel": "Có buổi trị liệu buổi tối / cuối tuần",
-      "freeConsultationLabel": "Cung cấp buổi tư vấn giới thiệu miễn phí"
-    },
     "step7": {
       "betweenSessionLabel": "Bạn sử dụng Theralink như thế nào giữa các buổi trị liệu? (bắt buộc)",
       "betweenSessionHint": "Khách hàng của bạn sẽ thấy điều này trên bảng điều khiển của họ, để họ biết nên mong đợi điều gì.",
@@ -2842,15 +2763,6 @@
       "firstSessionPlaceholder": "ví dụ: Chúng ta sẽ dành phần lớn thời gian để hiểu rõ điều đã đưa bạn đến đây, và tôi sẽ trả lời mọi câu hỏi về cách tôi làm việc.",
       "philosophyLabel": "Triết lý trị liệu (không bắt buộc, bạn có thể thêm sau)",
       "philosophyPlaceholder": "ví dụ: Tôi tin rằng trị liệu hiệu quả nhất khi mang tính hợp tác, tò mò tìm hiểu, và gắn kết cả cơ thể lẫn tâm trí."
-    },
-    "step8": {
-      "lgbtqLabel": "Thực hành khẳng định cộng đồng LGBTQ+",
-      "lgbtqHint": "Hiển thị dưới dạng huy hiệu trên hồ sơ công khai của bạn.",
-      "faithLabel": "Dựa trên đức tin / tích hợp tâm linh",
-      "faithHint": "Dành cho khách hàng tìm kiếm liệu pháp dựa trên đức tin.",
-      "culturalExpertiseLabel": "Chuyên môn văn hóa",
-      "culturalExpertiseHint": "Những cộng đồng mà bạn có đào tạo chuyên biệt hoặc trải nghiệm thực tế.",
-      "culturalExpertisePlaceholder": "ví dụ: Cộng đồng người Nam Á hải ngoại, người nhập cư thế hệ đầu, gia đình đa văn hóa."
     },
     "step9": {
       "intro": "Đây chính xác là cách bạn sẽ xuất hiện trong mục Tìm nhà trị liệu. Nhấn vào bất kỳ phần nào để chỉnh sửa.",
@@ -2884,14 +2796,6 @@
       "submitForReview": "Gửi để xét duyệt"
     },
     "progressSaved": "Tiến độ của bạn đã được lưu",
-    "stages": {
-      "about": "Về bạn",
-      "credentials": "Chứng chỉ",
-      "practice": "Phòng khám của bạn",
-      "clients": "Cách bạn làm việc",
-      "review": "Xem lại"
-    },
-    "stagesAria": "Các giai đoạn đăng ký",
     "lifeExperience": {
       "detailLabel": "Thêm một chút về “{{label}}” (không bắt buộc)",
       "detailPlaceholder": "Điều gì đang xảy ra, và nó thường xuất hiện khi nào"

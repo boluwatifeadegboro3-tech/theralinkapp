@@ -14,8 +14,8 @@ describe('applicationReview', () => {
     expect(missingRequired(checks).map((c) => c.id)).not.toContain('training');
   });
 
-  it('covers milestones 1 to 9', () => {
+  it('covers all seven pages of the application', () => {
     const ms = new Set(reviewApplication({}).map((c) => c.milestone));
-    for (let i = 1; i <= 9; i++) expect(ms.has(i)).toBe(true);
+    for (let i = 1; i <= 7; i++) expect(ms.has(i)).toBe(true);
   });
 });

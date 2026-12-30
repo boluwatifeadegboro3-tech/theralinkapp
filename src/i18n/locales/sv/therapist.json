@@ -2614,47 +2614,15 @@
       "description": "Slutför din Theralink-terapeutprofil."
     },
     "milestones": [
-      {
-        "label": "Professionell profil",
-        "why": "Så att dina framtida klienter ser den verkliga yrkesutövaren bakom profilen. Inte en formulärpost."
-      },
-      {
-        "label": "Verifiering av referenser",
-        "why": "Varje terapeut på Theralink är verifierad. Detta steg skyddar klienter och skyddar ditt rykte."
-      },
-      {
-        "label": "Praktikprofil",
-        "why": "Så här upptäcker nya klienter dig i Hitta en terapeut. Varmt, specifikt och ärligt fungerar bäst."
-      },
-      {
-        "label": "Utbildning och träning",
-        "why": "En rikare bild av din utbildning hjälper klienter hitta rätt passform."
-      },
-      {
-        "label": "Media och webb",
-        "why": "En kort introvideo och en länk till din praktiksida gör att profiler konverterar 3× bättre."
-      },
-      {
-        "label": "Praktikdetaljer",
-        "why": "Sessionslängd, avbokningspolicy, försäkring. De vardagliga detaljerna klienter letar efter."
-      },
-      {
-        "label": "Klientupplevelse",
-        "why": "Vad klienter kan förvänta sig i sin första session med dig, och hur du använder Theralink mellan sessioner."
-      },
-      {
-        "label": "Inkludering och specialisering",
-        "why": "Kulturell kompetens och bekräftande praktik hjälper klienter känna sig trygga att höra av sig."
-      },
-      {
-        "label": "Granska och skicka in",
-        "why": "Sista titten. Du går med i ett litet, kvalitetsstyrt nätverk av kliniker."
-      }
+      "Professionell profil",
+      "Verifiering av referenser",
+      "Så ser klienterna dig",
+      "Vem du hjälper",
+      "Utbildning och träning",
+      "Klientupplevelse",
+      "Granska och skicka in"
     ],
-    "milestoneProgress": "Milstolpe {{step}} av {{total}} ·",
     "optional": "Valfritt",
-    "milestoneLabel": "Milstolpe {{step}}",
-    "whyWeAsk": "Varför vi frågar ·",
     "uploadFailedTitle": "Uppladdning misslyckades",
     "couldNotSubmitTitle": "Vi kunde inte skicka in din profil",
     "couldNotSubmitDesc": "Försök igen, eller kontakta support om problemet kvarstår.",
@@ -2742,36 +2710,21 @@
       "agreementLinkText": "Terapeutavtalet"
     },
     "step3": {
-      "photoLabel": "Profilfoto *",
-      "displayNameLabel": "Publikt visningsnamn *",
       "pronounsLabel": "Pronomen",
-      "pronounsHint": "Valfritt.",
       "pronounsPlaceholder": "t.ex. hon/henne, de/dem",
-      "titleModalityLabel": "Yrkestitel/metod *",
       "titleModalityPlaceholder": "t.ex. Integrativ psykoterapeut",
-      "bioLabel": "Kort biografi *",
-      "bioHint": "{{count}}/280 · En varm 1–2 meningars intro.",
       "bioPlaceholder": "En varm 1–2 meningars intro så att klienter vet hur det är att arbeta med dig.",
-      "locationLabel": "Plats *",
       "locationPlaceholder": "t.ex. Stockholm, Sverige",
-      "sessionFormatLabel": "Sessionsformat *",
-      "languagesLabel": "Språk jag arbetar på *",
       "addLanguagePlaceholder": "Lägg till ett annat språk",
-      "focusAreasLabel": "Specialiteter och fokusområden *",
-      "focusAreasHint": "{{count}} valda · minst 1 krävs. Lägg till din egen om den inte finns listad.",
       "focusAreaPlaceholder": "Lägg till ditt eget fokusområde…",
-      "feeLabel": "Sessionsavgift",
-      "optionalHint": "Valfritt.",
       "feePlaceholder": "t.ex. 600",
       "slidingScaleLabel": "Rörlig skala tillgänglig",
-      "availabilityLabel": "Typisk tillgänglighet *",
       "acceptingClientsLabel": "Tar för närvarande emot nya klienter",
       "lead": "När ni ansluter kan din terapeut se hur tiden mellan sessionerna går och skicka saker till dig att öva på. Du väljer vad terapeuten ser.",
       "chooseHow": "Hur vill du ansluta?",
       "inviteAfterSetup": "Inget skickas än. När du är klar med registreringen visar vi exakt vad din terapeut kommer att kunna se, och inbjudan skickas först när du godkänner.",
       "skipNote": "Inte redo? Lämna detta tomt och fortsätt. Du kan ansluta senare från Min terapeut.",
       "howIWorkLabel": "Hur det känns att gå i terapi hos dig",
-      "howIWorkHintRequired": "Hur sessionerna med dig känns och vad ni arbetar med tillsammans.",
       "howIWorkPlaceholder": "Till exempel: vi reder ut återkommande tankar tillsammans och övar på ett litet verktyg som du kan använda mellan sessionerna."
     },
     "step4": {
@@ -2784,38 +2737,6 @@
       "membershipsLabel": "Yrkesmedlemskap",
       "membershipsPlaceholder": "t.ex. registrerad medlem, EMDR-föreningen"
     },
-    "step5": {
-      "introVideoLabel": "Intro-video-URL",
-      "introVideoHint": "En 60–90 sekunders video hjälper klienter känna din närvaro innan bokning.",
-      "introVideoPlaceholder": "https://youtube.com/… eller https://vimeo.com/…",
-      "bannerLabel": "URL för profilbanner",
-      "bannerHint": "Liggande bild för toppen av din publika profil.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Praktikens webbplats",
-      "websitePlaceholder": "https://dinpraktik.se",
-      "socialLinksLabel": "Sociala länkar",
-      "linkedinPlaceholder": "LinkedIn-URL",
-      "instagramPlaceholder": "Instagram-URL",
-      "twitterPlaceholder": "X/Twitter-URL"
-    },
-    "step6": {
-      "officeAddressLabel": "Kontorsadress",
-      "officeAddressHint": "Visas endast om du erbjuder fysiska sessioner.",
-      "officeAddressPlaceholder": "t.ex. Storgatan 12, 111 22 Stockholm",
-      "insuranceLabel": "Accepterad försäkring",
-      "insuranceHint": "Kommaseparerad. Lämna tomt om endast privat betalning.",
-      "insurancePlaceholder": "t.ex. Euro Accident, If",
-      "sessionLengthLabel": "Typisk sessionslängd (minuter)",
-      "sessionLengthPlaceholder": "t.ex. 50",
-      "cancellationPolicyLabel": "Avbokningspolicy",
-      "cancellationPolicyPlaceholder": "t.ex. 24 timmars varsel krävs, full avgift tas ut för sena avbokningar.",
-      "accessibilityLabel": "Information om tillgänglighet",
-      "accessibilityPlaceholder": "t.ex. Stegfri tillgång, hörslinga tillgänglig.",
-      "responseTimeLabel": "Genomsnittlig svarstid",
-      "responseTimePlaceholder": "t.ex. inom 24 timmar",
-      "eveningWeekendLabel": "Kvälls-/helgsessioner tillgängliga",
-      "freeConsultationLabel": "Erbjud en gratis introduktionskonsultation"
-    },
     "step7": {
       "betweenSessionLabel": "Hur använder du Theralink mellan sessioner? (obligatoriskt)",
       "betweenSessionHint": "Dina klienter ser detta på sin instrumentpanel, så att de vet vad de kan förvänta sig.",
@@ -2827,15 +2748,6 @@
       "firstSessionPlaceholder": "t.ex. Vi tillbringar större delen av timmen med att få en bild av vad som fört dig hit, och jag svarar på eventuella frågor om hur jag arbetar.",
       "philosophyLabel": "Behandlingsfilosofi (valfritt, du kan lägga till det senare)",
       "philosophyPlaceholder": "t.ex. Jag tror att terapi fungerar bäst när den är samarbetsinriktad, nyfiken och grundad i både kroppen och sinnet."
-    },
-    "step8": {
-      "lgbtqLabel": "HBTQ+-bekräftande praktik",
-      "lgbtqHint": "Visas som ett märke på din publika profil.",
-      "faithLabel": "Trosbaserad/andligt integrerad",
-      "faithHint": "För klienter som söker trosinformerad terapi.",
-      "culturalExpertiseLabel": "Kulturell expertis",
-      "culturalExpertiseHint": "Communities du har specifik utbildning eller levd erfarenhet med.",
-      "culturalExpertisePlaceholder": "t.ex. sydasiatisk diaspora, förstagenerationsinvandrare, blandade familjer."
     },
     "step9": {
       "intro": "Detta är exakt hur du kommer att visas i Hitta en terapeut. Tryck på en sektion för att redigera.",
@@ -2867,13 +2779,6 @@
       "continue": "Fortsätt",
       "submitting": "Skickar…",
       "submitForReview": "Skicka för granskning"
-    },
-    "stages": {
-      "review": "Granskning",
-      "practice": "Din praktik",
-      "about": "Om dig",
-      "credentials": "Meriter",
-      "clients": "Hur du arbetar"
     },
     "progressSaved": "Dina framsteg är sparade",
     "lifeExperience": {

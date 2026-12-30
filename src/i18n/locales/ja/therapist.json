@@ -2628,47 +2628,15 @@
       "description": "Theralinkのセラピストプロフィールを完成させましょう。"
     },
     "milestones": [
-      {
-        "label": "プロフェッショナルプロフィール",
-        "why": "未来のクライアントが、単なるフォームの記入内容ではなく、プロフィールの向こうにいる本物の実践者を見られるようにするためです。"
-      },
-      {
-        "label": "資格の確認",
-        "why": "Theralinkのすべてのセラピストは認証されています。このステップは、クライアントとあなたの評判の両方を守ります。"
-      },
-      {
-        "label": "プロフィール文",
-        "why": "これは、新しいクライアントが「セラピストを探す」であなたを見つける手段です。温かく、具体的で、正直な内容が一番効果的です。"
-      },
-      {
-        "label": "学歴・研修",
-        "why": "あなたの研修についての詳しい情報は、クライアントが自分に合った相手を見つける助けになります。"
-      },
-      {
-        "label": "メディア・ウェブ",
-        "why": "短い紹介動画と実践サイトへのリンクがあると、プロフィールの転換率が3倍高くなります。"
-      },
-      {
-        "label": "実践の詳細",
-        "why": "セッションの長さ、キャンセルポリシー、保険 — クライアントが気にする日常的な詳細です。"
-      },
-      {
-        "label": "クライアント体験",
-        "why": "初回セッションで期待できること、セッションの間にTheralinkをどう使うかについてです。"
-      },
-      {
-        "label": "インクルーシビティと専門性",
-        "why": "文化的配慮と受容的な姿勢は、クライアントが安心して相談できる助けになります。"
-      },
-      {
-        "label": "確認して提出",
-        "why": "最終確認です。あなたは、質の高い少人数の臨床家ネットワークに加わろうとしています。"
-      }
+      "プロフェッショナルプロフィール",
+      "資格の確認",
+      "クライアントからの見え方",
+      "支援する相手",
+      "学歴・研修",
+      "クライアント体験",
+      "確認して提出"
     ],
-    "milestoneProgress": "マイルストーン{{step}}/{{total}} ·",
     "optional": "任意",
-    "milestoneLabel": "マイルストーン{{step}}",
-    "whyWeAsk": "お尋ねする理由 ·",
     "uploadFailedTitle": "アップロードに失敗しました",
     "couldNotSubmitTitle": "プロフィールを送信できませんでした",
     "couldNotSubmitDesc": "もう一度お試しください。問題が続く場合はサポートにご連絡ください。",
@@ -2756,36 +2724,21 @@
       "govIdUploading": "アップロード中…"
     },
     "step3": {
-      "photoLabel": "プロフィール写真 *",
-      "displayNameLabel": "公開表示名 *",
       "pronounsLabel": "代名詞",
-      "pronounsHint": "任意です。",
       "pronounsPlaceholder": "例：she/her、they/them",
-      "titleModalityLabel": "専門職の肩書き／アプローチ *",
       "titleModalityPlaceholder": "例：統合的心理療法士",
-      "bioLabel": "短いプロフィール文 *",
-      "bioHint": "{{count}}/280 · 温かみのある1〜2文の紹介文。",
       "bioPlaceholder": "クライアントがあなたとの相性を感じられるよう、温かみのある1〜2文の紹介文を書いてください。",
-      "locationLabel": "所在地 *",
       "locationPlaceholder": "例：ロンドン、イギリス",
-      "sessionFormatLabel": "セッション形式 *",
-      "languagesLabel": "対応言語 *",
       "addLanguagePlaceholder": "別の言語を追加",
-      "focusAreasLabel": "専門分野・得意分野 *",
-      "focusAreasHint": "{{count}}件選択中 · 少なくとも1つ必要です。リストにない場合は自由に追加してください。",
       "focusAreaPlaceholder": "自分の得意分野を追加…",
-      "feeLabel": "セッション料金",
-      "optionalHint": "任意です。",
       "feePlaceholder": "例：60",
       "slidingScaleLabel": "応相談可能",
-      "availabilityLabel": "通常の空き状況 *",
       "acceptingClientsLabel": "現在、新規クライアントを受け入れています",
       "lead": "つながると、セラピストはセッションの合間の様子を確認し、練習を送ることができます。何を見せるかはあなたが決めます。",
       "chooseHow": "どのようにつながりますか？",
       "inviteAfterSetup": "まだ何も送られていません。設定が終わると、セラピストが見られる内容をそのままお見せします。招待は、あなたが同意してから送られます。",
       "skipNote": "まだ準備ができていませんか？空欄のまま進んでください。後で「担当セラピスト」からつながれます。",
       "howIWorkLabel": "あなたとのセラピーはどんな感じですか",
-      "howIWorkHintRequired": "セッションの雰囲気と、一緒に取り組む内容。",
       "howIWorkPlaceholder": "例:繰り返し浮かぶ考えを一緒にほどき、セッションの合間に使える小さな方法をひとつ練習します。"
     },
     "step4": {
@@ -2798,38 +2751,6 @@
       "membershipsLabel": "所属する専門団体",
       "membershipsPlaceholder": "例：BACP登録会員、英国EMDR協会"
     },
-    "step5": {
-      "introVideoLabel": "紹介動画URL",
-      "introVideoHint": "60〜90秒の動画があると、予約前にクライアントがあなたの雰囲気を感じやすくなります。",
-      "introVideoPlaceholder": "https://youtube.com/… または https://vimeo.com/…",
-      "bannerLabel": "プロフィールバナー画像URL",
-      "bannerHint": "公開プロフィール上部に表示される横長の画像です。",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "実践サイト",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "SNSリンク",
-      "linkedinPlaceholder": "LinkedInのURL",
-      "instagramPlaceholder": "InstagramのURL",
-      "twitterPlaceholder": "X（Twitter）のURL"
-    },
-    "step6": {
-      "officeAddressLabel": "オフィスの住所",
-      "officeAddressHint": "対面セッションを提供する場合のみ表示されます。",
-      "officeAddressPlaceholder": "例：東京都渋谷区〇〇1-2-3",
-      "insuranceLabel": "対応保険",
-      "insuranceHint": "カンマ区切りで入力してください。自費のみの場合は空欄にしてください。",
-      "insurancePlaceholder": "例：AXA、Bupa、Vitality",
-      "sessionLengthLabel": "通常のセッションの長さ（分）",
-      "sessionLengthPlaceholder": "例：50",
-      "cancellationPolicyLabel": "キャンセルポリシー",
-      "cancellationPolicyPlaceholder": "例：24時間前までのご連絡が必要です。直前のキャンセルは全額請求します。",
-      "accessibilityLabel": "アクセシビリティ情報",
-      "accessibilityPlaceholder": "例：段差のない入口、補聴器対応設備あり。",
-      "responseTimeLabel": "平均返信時間",
-      "responseTimePlaceholder": "例：24時間以内",
-      "eveningWeekendLabel": "夜間・週末のセッションに対応可能",
-      "freeConsultationLabel": "無料の初回相談を提供する"
-    },
     "step7": {
       "betweenSessionLabel": "セッションの間、Theralinkをどのように使いますか？（必須）",
       "betweenSessionHint": "クライアントはこれをダッシュボードで確認し、何を期待できるかを知ります。",
@@ -2841,15 +2762,6 @@
       "firstSessionPlaceholder": "例：はじめの1時間は、あなたがここに来た経緯を丁寧にうかがい、私の働き方についてのご質問にもお答えします。",
       "philosophyLabel": "治療の考え方（任意、後で追加できます）",
       "philosophyPlaceholder": "例：セラピーは、協働的で、好奇心を持ち、心だけでなく体にも根ざしているときに最もうまくいくと考えています。"
-    },
-    "step8": {
-      "lgbtqLabel": "LGBTQ+ フレンドリーな実践",
-      "lgbtqHint": "公開プロフィールにバッジとして表示されます。",
-      "faithLabel": "信仰に基づく／スピリチュアルを取り入れた支援",
-      "faithHint": "信仰に配慮したセラピーを求めるクライアント向けです。",
-      "culturalExpertiseLabel": "文化的な専門性",
-      "culturalExpertiseHint": "特別な研修や実体験があるコミュニティについて。",
-      "culturalExpertisePlaceholder": "例：南アジア系コミュニティ、一世移民、多様なルーツを持つ家族。"
     },
     "step9": {
       "intro": "これが「セラピストを探す」に実際に表示される内容です。各セクションをタップして編集できます。",
@@ -2883,14 +2795,6 @@
       "submitForReview": "審査に提出する"
     },
     "progressSaved": "進捗は保存されています",
-    "stages": {
-      "about": "あなたについて",
-      "credentials": "資格",
-      "practice": "あなたの診療",
-      "clients": "働き方",
-      "review": "確認"
-    },
-    "stagesAria": "申請の段階",
     "lifeExperience": {
       "detailLabel": "「{{label}}」についてもう少し（任意）",
       "detailPlaceholder": "何が起きていて、どんなときに現れやすいか"

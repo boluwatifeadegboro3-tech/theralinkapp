@@ -2427,47 +2427,15 @@
       "description": "Complete your Theralink therapist profile."
     },
     "milestones": [
-      {
-        "label": "Professional profile",
-        "why": "So your future clients see the real practitioner behind the profile. Not a form entry."
-      },
-      {
-        "label": "Credential verification",
-        "why": "Every therapist on Theralink is verified. This step protects clients and protects your reputation."
-      },
-      {
-        "label": "Practice profile",
-        "why": "This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best."
-      },
-      {
-        "label": "Education & training",
-        "why": "A richer picture of your training helps clients find the right fit."
-      },
-      {
-        "label": "Media & web",
-        "why": "A short intro video and a link to your practice site make profiles convert 3× better."
-      },
-      {
-        "label": "Practice details",
-        "why": "Session length, cancellation policy, insurance. The everyday details clients look for."
-      },
-      {
-        "label": "Client experience",
-        "why": "What clients can expect in their first session with you, and how you use Theralink between sessions."
-      },
-      {
-        "label": "Inclusivity & specialisation",
-        "why": "Cultural competence and affirming practice help clients feel safe reaching out."
-      },
-      {
-        "label": "Review & submit",
-        "why": "Final look. You're joining a small, quality-led network of clinicians."
-      }
+      "Professional profile",
+      "Credential verification",
+      "How clients see you",
+      "Who you help",
+      "Education & training",
+      "Client experience",
+      "Review & submit"
     ],
-    "milestoneProgress": "Milestone {{step}} of {{total}} ·",
     "optional": "Optional",
-    "milestoneLabel": "Milestone {{step}}",
-    "whyWeAsk": "Why we ask ·",
     "uploadFailedTitle": "Upload failed",
     "couldNotSubmitTitle": "We couldn't submit your profile",
     "couldNotSubmitDesc": "Please try again, or contact support if the problem continues.",
@@ -2550,29 +2518,15 @@
       "agreementLinkText": "Therapist Agreement"
     },
     "step3": {
-      "photoLabel": "Profile photo *",
-      "displayNameLabel": "Public display name *",
       "pronounsLabel": "Pronouns",
-      "pronounsHint": "Optional.",
       "pronounsPlaceholder": "e.g. she/her, they/them",
-      "titleModalityLabel": "Professional title / modality *",
       "titleModalityPlaceholder": "e.g. Integrative Psychotherapist",
-      "bioLabel": "Short bio *",
-      "bioHint": "{{count}}/280 · A warm 1–2 sentence intro.",
       "bioPlaceholder": "A warm 1–2 sentence intro so clients know what it's like to work with you.",
-      "locationLabel": "Location *",
       "locationPlaceholder": "e.g. London, UK",
-      "sessionFormatLabel": "Session format *",
-      "languagesLabel": "Languages I work in *",
       "addLanguagePlaceholder": "Add another language",
-      "focusAreasLabel": "Specialties & focus areas *",
-      "focusAreasHint": "{{count}} selected · at least 1 required. Add your own if it isn't listed.",
       "focusAreaPlaceholder": "Add your own focus area…",
-      "feeLabel": "Session fee",
-      "optionalHint": "Optional.",
       "feePlaceholder": "e.g. 60",
       "slidingScaleLabel": "Sliding scale available",
-      "availabilityLabel": "Typical availability *",
       "acceptingClientsLabel": "Currently accepting new clients"
     },
     "step4": {
@@ -2585,38 +2539,6 @@
       "membershipsLabel": "Professional memberships",
       "membershipsPlaceholder": "e.g. BACP registered member, EMDR Association UK"
     },
-    "step5": {
-      "introVideoLabel": "Intro video URL",
-      "introVideoHint": "A 60–90 second video helps clients feel your presence before booking.",
-      "introVideoPlaceholder": "https://youtube.com/… or https://vimeo.com/…",
-      "bannerLabel": "Profile banner image URL",
-      "bannerHint": "Landscape image for the top of your public profile.",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "Practice website",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "Social links",
-      "linkedinPlaceholder": "LinkedIn URL",
-      "instagramPlaceholder": "Instagram URL",
-      "twitterPlaceholder": "X / Twitter URL"
-    },
-    "step6": {
-      "officeAddressLabel": "Office address",
-      "officeAddressHint": "Shown only if you offer in-person sessions.",
-      "officeAddressPlaceholder": "e.g. 12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "Insurance accepted",
-      "insuranceHint": "Comma-separated. Leave blank if private-pay only.",
-      "insurancePlaceholder": "e.g. AXA, Bupa, Vitality",
-      "sessionLengthLabel": "Typical session length (minutes)",
-      "sessionLengthPlaceholder": "e.g. 50",
-      "cancellationPolicyLabel": "Cancellation policy",
-      "cancellationPolicyPlaceholder": "e.g. 24 hours notice required, full fee charged for late cancellations.",
-      "accessibilityLabel": "Accessibility information",
-      "accessibilityPlaceholder": "e.g. Step-free access, hearing loop available.",
-      "responseTimeLabel": "Average response time",
-      "responseTimePlaceholder": "e.g. within 24 hours",
-      "eveningWeekendLabel": "Evening / weekend sessions available",
-      "freeConsultationLabel": "Offer a free introductory consultation"
-    },
     "step7": {
       "betweenSessionLabel": "How do you use Theralink between sessions? (required)",
       "betweenSessionHint": "Your clients see this on their dashboard, so they know what to expect.",
@@ -2628,15 +2550,6 @@
       "firstSessionPlaceholder": "e.g. We'll spend most of the hour getting a picture of what's brought you here, and I'll answer any questions about how I work.",
       "philosophyLabel": "Treatment philosophy (optional, you can add this later)",
       "philosophyPlaceholder": "e.g. I believe therapy works best when it's collaborative, curious, and grounded in the body as well as the mind."
-    },
-    "step8": {
-      "lgbtqLabel": "LGBTQ+ affirming practice",
-      "lgbtqHint": "Displayed as a badge on your public profile.",
-      "faithLabel": "Faith-based / spiritually integrated",
-      "faithHint": "For clients seeking faith-informed therapy.",
-      "culturalExpertiseLabel": "Cultural expertise",
-      "culturalExpertiseHint": "Communities you have specific training or lived experience with.",
-      "culturalExpertisePlaceholder": "e.g. South Asian diaspora, first-generation immigrants, mixed-heritage families."
     },
     "step9": {
       "intro": "This is exactly how you'll appear in Find a Therapist. Tap any section to edit.",
@@ -2669,15 +2582,7 @@
       "submitting": "Submitting…",
       "submitForReview": "Submit for review"
     },
-    "progressSaved": "Your progress is saved",
-    "stages": {
-      "about": "About you",
-      "credentials": "Credentials",
-      "practice": "Your practice",
-      "clients": "How you work",
-      "review": "Review"
-    },
-    "stagesAria": "Application stages"
+    "progressSaved": "Your progress is saved"
   },
   "signup": {
     "arrays": {

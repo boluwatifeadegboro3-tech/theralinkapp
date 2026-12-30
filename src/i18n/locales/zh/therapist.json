@@ -2628,47 +2628,15 @@
       "description": "完善您的 Theralink 治疗师档案。"
     },
     "milestones": [
-      {
-        "label": "专业档案",
-        "why": "让您未来的客户看到档案背后真实的执业者，而不是一份表格记录。"
-      },
-      {
-        "label": "资质验证",
-        "why": "Theralink 上的每位治疗师都经过验证。这一步既保护客户，也保护您的声誉。"
-      },
-      {
-        "label": "执业档案",
-        "why": "这是新客户在“寻找治疗师”中发现您的方式。温暖、具体、真诚的表达效果最好。"
-      },
-      {
-        "label": "教育与培训",
-        "why": "更丰富的培训背景介绍，有助于客户找到合适的匹配。"
-      },
-      {
-        "label": "媒体与网站",
-        "why": "一段简短的介绍视频和执业网站链接，能让档案的转化率提升 3 倍。"
-      },
-      {
-        "label": "执业详情",
-        "why": "疗程时长、取消政策、保险——这些都是客户日常关心的细节。"
-      },
-      {
-        "label": "客户体验",
-        "why": "客户在与您的首次疗程中可以期待什么，以及您在疗程之间如何使用 Theralink。"
-      },
-      {
-        "label": "包容性与专长",
-        "why": "文化胜任力和友善的执业态度，能让客户更安心地主动求助。"
-      },
-      {
-        "label": "审核并提交",
-        "why": "最后一步检查。您即将加入一个小而精、以质量为导向的临床工作者网络。"
-      }
+      "专业档案",
+      "资质验证",
+      "来访者眼中的你",
+      "你帮助谁",
+      "教育与培训",
+      "客户体验",
+      "审核并提交"
     ],
-    "milestoneProgress": "第 {{step}} 个里程碑，共 {{total}} 个 ·",
     "optional": "可选",
-    "milestoneLabel": "里程碑 {{step}}",
-    "whyWeAsk": "我们为什么询问 ·",
     "uploadFailedTitle": "上传失败",
     "couldNotSubmitTitle": "我们无法提交您的档案",
     "couldNotSubmitDesc": "请重试，如果问题持续出现，请联系支持团队。",
@@ -2756,36 +2724,21 @@
       "govIdUploading": "上传中…"
     },
     "step3": {
-      "photoLabel": "档案照片 *",
-      "displayNameLabel": "公开显示名称 *",
       "pronounsLabel": "代词",
-      "pronounsHint": "可选。",
       "pronounsPlaceholder": "例如：she/her、they/them",
-      "titleModalityLabel": "职业头衔 / 治疗流派 *",
       "titleModalityPlaceholder": "例如：整合心理治疗师",
-      "bioLabel": "简短简介 *",
-      "bioHint": "{{count}}/280 · 温暖的 1-2 句话介绍。",
       "bioPlaceholder": "写一段温暖的 1-2 句话介绍，让客户了解与您合作是什么感觉。",
-      "locationLabel": "所在地区 *",
       "locationPlaceholder": "例如：英国伦敦",
-      "sessionFormatLabel": "疗程形式 *",
-      "languagesLabel": "我可以使用的语言 *",
       "addLanguagePlaceholder": "添加其他语言",
-      "focusAreasLabel": "专长与关注领域 *",
-      "focusAreasHint": "已选择 {{count}} 项 · 至少需要选择 1 项。如果列表中没有，可自行添加。",
       "focusAreaPlaceholder": "添加您自己的关注领域…",
-      "feeLabel": "疗程费用",
-      "optionalHint": "可选。",
       "feePlaceholder": "例如：60",
       "slidingScaleLabel": "提供浮动收费",
-      "availabilityLabel": "常规可预约时段 *",
       "acceptingClientsLabel": "目前正在接受新客户",
       "lead": "建立连接后，你的治疗师可以了解两次会话之间的情况，并给你发送可练习的内容。他们能看到什么由你决定。",
       "chooseHow": "你想如何建立连接？",
       "inviteAfterSetup": "目前还不会发送任何内容。设置完成后，我们会向你展示治疗师将能看到的确切内容，只有你同意后邀请才会发出。",
       "skipNote": "还没准备好？这里留空继续就好。之后可以在“我的治疗师”中建立连接。",
       "howIWorkLabel": "与你一起做治疗是什么感觉",
-      "howIWorkHintRequired": "你的咨询是怎样的感受，以及你们一起探讨什么。",
       "howIWorkPlaceholder": "例如：我们会一起理清反复出现的想法，并练习一个可以在两次咨询之间使用的小方法。"
     },
     "step4": {
@@ -2798,38 +2751,6 @@
       "membershipsLabel": "专业协会会员资格",
       "membershipsPlaceholder": "例如：BACP 注册会员、英国 EMDR 协会会员"
     },
-    "step5": {
-      "introVideoLabel": "介绍视频链接",
-      "introVideoHint": "一段 60-90 秒的视频能让客户在预约前感受到您的存在。",
-      "introVideoPlaceholder": "https://youtube.com/… 或 https://vimeo.com/…",
-      "bannerLabel": "档案横幅图片链接",
-      "bannerHint": "用于您公开档案顶部的横向图片。",
-      "bannerPlaceholder": "https://…",
-      "websiteLabel": "执业网站",
-      "websitePlaceholder": "https://yourpractice.com",
-      "socialLinksLabel": "社交媒体链接",
-      "linkedinPlaceholder": "LinkedIn 链接",
-      "instagramPlaceholder": "Instagram 链接",
-      "twitterPlaceholder": "X / Twitter 链接"
-    },
-    "step6": {
-      "officeAddressLabel": "办公地址",
-      "officeAddressHint": "仅在您提供线下疗程时显示。",
-      "officeAddressPlaceholder": "例如：12 Marchmont Rd, Edinburgh EH9 1HR",
-      "insuranceLabel": "接受的保险",
-      "insuranceHint": "以逗号分隔。若仅接受自费，请留空。",
-      "insurancePlaceholder": "例如：AXA、Bupa、Vitality",
-      "sessionLengthLabel": "常规疗程时长（分钟）",
-      "sessionLengthPlaceholder": "例如：50",
-      "cancellationPolicyLabel": "取消政策",
-      "cancellationPolicyPlaceholder": "例如：需提前 24 小时通知，迟到取消将全额收费。",
-      "accessibilityLabel": "无障碍信息",
-      "accessibilityPlaceholder": "例如：无障碍通道、提供听力环路。",
-      "responseTimeLabel": "平均回复时间",
-      "responseTimePlaceholder": "例如：24 小时内",
-      "eveningWeekendLabel": "提供晚间 / 周末疗程",
-      "freeConsultationLabel": "提供免费初次咨询"
-    },
     "step7": {
       "betweenSessionLabel": "您如何在疗程之间使用 Theralink？（必填）",
       "betweenSessionHint": "您的客户会在其仪表板上看到此内容，从而了解可以期待什么。",
@@ -2841,15 +2762,6 @@
       "firstSessionPlaceholder": "例如：我们会用大部分时间了解是什么带你来到这里，我也会解答你对我工作方式的任何疑问。",
       "philosophyLabel": "治疗理念（选填，可稍后添加）",
       "philosophyPlaceholder": "例如：我相信当治疗具有协作性、充满好奇心，并同时立足于身体与心灵时，效果最好。"
-    },
-    "step8": {
-      "lgbtqLabel": "LGBTQ+ 友善执业",
-      "lgbtqHint": "会以徽章形式显示在您的公开档案上。",
-      "faithLabel": "信仰导向 / 灵性整合",
-      "faithHint": "适用于寻求信仰导向治疗的客户。",
-      "culturalExpertiseLabel": "文化专长",
-      "culturalExpertiseHint": "您具备专门培训或亲身经历的社群背景。",
-      "culturalExpertisePlaceholder": "例如：南亚侨民、第一代移民、跨文化家庭。"
     },
     "step9": {
       "intro": "这正是您将出现在“寻找治疗师”中的样子，点击任意部分即可编辑。",
@@ -2883,14 +2795,6 @@
       "submitForReview": "提交审核"
     },
     "progressSaved": "您的进度已保存",
-    "stages": {
-      "about": "关于你",
-      "credentials": "资质",
-      "practice": "你的执业",
-      "clients": "你的工作方式",
-      "review": "检查"
-    },
-    "stagesAria": "申请阶段",
     "lifeExperience": {
       "detailLabel": "关于“{{label}}”再多说一点（选填）",
       "detailPlaceholder": "发生了什么，以及通常在什么时候出现"
