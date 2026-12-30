@@ -46,7 +46,6 @@ export function TrackDetailView({ track, photo, modules, trackProgress, lastModu
     <div className="min-h-screen flex flex-col bg-background">
       <DesktopShell className="flex flex-col flex-1">
         <main className="flex-1 px-4 pb-32 pt-4 md:pb-12 md:pt-6">
-          <div className="mx-auto w-full max-w-2xl">
           <PhotoHeader
             image={photo}
             title={read(track.name)}
@@ -55,6 +54,9 @@ export function TrackDetailView({ track, photo, modules, trackProgress, lastModu
               : say('Short lessons: {{number}}', { number: modules.length })}
             back={{ fallback: '/library?section=programmes', label: t('common:actions.back') }}
           />
+          {/* The photo fills the page on a computer; the words and lessons keep a width that reads well. */}
+          <div>
+          <div className="mx-auto max-w-2xl">
           <div className="px-1">
             {!begun && about && <p className="mt-5 text-[17px] leading-7 text-foreground/85">{read(about)}</p>}
             {begun && slower && (
@@ -113,6 +115,7 @@ export function TrackDetailView({ track, photo, modules, trackProgress, lastModu
             <ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
           </Link>
           <p className="mt-2 px-1 text-[13px] leading-5 text-muted-foreground">{say('This is self-help, not therapy or medical care.')}</p>
+          </div>
           </div>
         </main>
       </DesktopShell>
