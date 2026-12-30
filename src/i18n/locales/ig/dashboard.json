@@ -1174,19 +1174,9 @@
       "finish": "Nke ahụ zuru ugbu a"
     },
     "ratings": {
-      "functioningLow": "Enweghị ike ijikwa ya",
-      "emotionalLow": "O siri ike nke ukwuu",
-      "copingLow": "O siri ike nke ukwuu",
-      "emotionalHigh": "Ọ dị nnọọ mma",
-      "copingHigh": "Ọ dị nnọọ mma",
       "stress": "Kedu ókè nrụgide ma ọ bụ ibu karịrị gị si dị gị?",
-      "stressLow": "Ọ dịghị ma ọlị",
-      "stressHigh": "Oké ukwuu",
       "sleep": "Kedu ka ụra na izu ike gị si dị?",
-      "sleepLow": "Ọ dị nnọọ njọ",
-      "sleepHigh": "O weghachiri ike nke ukwuu",
       "functioning": "Kedu ka ijikwa ndụ kwa ụbọchị si dị gị mfe?",
-      "functioningHigh": "Ọ dị nnọọ mfe njikwa",
       "coping": "Kedu ka i chere na i siworo die ihe nke ọma?",
       "energy": "Ike i nwere ugbu a? (ọ bụghị iwu)"
     },
@@ -3938,8 +3928,6 @@
     "savedBody": "I nwere ike ịgbanwe nke a oge ọ bụla na Nzuzo."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} n'ime 10",
-    "outOfTen": "{{value}} n'ime 10",
     "tapToGoOn": "Pịa azịza iji gaa n'ihu",
     "previous": "Nke gara aga",
     "skip": "Mafee nke a"

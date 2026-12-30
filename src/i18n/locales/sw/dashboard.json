@@ -1174,19 +1174,9 @@
       "finish": "Hiyo ni yote kwa sasa"
     },
     "ratings": {
-      "functioningLow": "Haiwezi kudhibitiwa",
-      "emotionalLow": "Vigumu sana",
-      "copingLow": "Vigumu sana",
-      "emotionalHigh": "Vizuri sana",
-      "copingHigh": "Vizuri sana",
       "stress": "Una msongo au unahisi kuzidiwa kiasi gani?",
-      "stressLow": "Hapana kabisa",
-      "stressHigh": "Kupita kiasi",
       "sleep": "Usingizi na mapumziko yako yalikuwaje?",
-      "sleepLow": "Mabaya sana",
-      "sleepHigh": "Yaliburudisha sana",
       "functioning": "Unaona maisha ya kila siku yanaweza kudhibitiwa kiasi gani?",
-      "functioningHigh": "Yanadhibitika sana",
       "coping": "Unahisi umekabiliana na mambo vizuri kiasi gani?",
       "energy": "Nguvu zako sasa hivi? (si lazima)"
     },
@@ -3938,8 +3928,6 @@
     "savedBody": "Unaweza kubadilisha hili wakati wowote kwenye Faragha."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} kati ya 10",
-    "outOfTen": "{{value}} kati ya 10",
     "tapToGoOn": "Gusa jibu ili kuendelea",
     "previous": "Iliyotangulia",
     "skip": "Ruka hili"

@@ -5,7 +5,7 @@ import { axe } from 'jest-axe';
 import { RatingSteps } from '../RatingSteps';
 
 const items = [
-  { key: 'stress', question: 'How stressed do you feel?', low: 'Not at all', high: 'Extremely' },
+  { key: 'stress', question: 'How stressed do you feel?', choices: [{ label: 'Not at all', value: 0 }, { label: 'Very', value: 7 }] },
   { key: 'energy', question: 'Your energy?', choices: [{ label: 'High', value: 5 }, { label: 'Low', value: 1 }] },
 ];
 
@@ -19,7 +19,8 @@ describe('RatingSteps', () => {
     );
     expect(screen.getByRole('heading', { name: /stressed/i })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
-    fireEvent.click(screen.getByRole('button', { name: /7 out of 10/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Very' }));
+    expect(values.stress).toBe(7);
     await act(async () => { vi.advanceTimersByTime(50); });
     rerender(<RatingSteps items={items} values={{ ...values }} onChange={(k, v) => { values[k] = v; }} onDone={onDone} kicker={(i, n) => `${i + 1} of ${n}`} doneLabel="Finish" autoAdvanceMs={10} />);
     expect(screen.getByRole('heading', { name: /energy/i })).toBeInTheDocument();

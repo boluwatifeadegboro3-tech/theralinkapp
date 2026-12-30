@@ -1174,19 +1174,9 @@
       "finish": "Ìyẹn ni gbogbo rẹ̀ fún báyìí"
     },
     "ratings": {
-      "functioningLow": "Kò Ṣe É Ṣàkóso",
-      "emotionalLow": "Ó le gidigidi",
-      "copingLow": "Ó le gidigidi",
-      "emotionalHigh": "Ó dára gidigidi",
-      "copingHigh": "Ó dára gidigidi",
       "stress": "Báwo ni másùnmáwo tàbí ìmọ̀lára pé ohun gbogbo ti pọ̀ jù ṣe pọ̀ tó?",
-      "stressLow": "Rárá",
-      "stressHigh": "Ó pọ̀ kọjá ààlà",
       "sleep": "Báwo ni oorun àti ìsinmi rẹ ṣe rí?",
-      "sleepLow": "Burú gidigidi",
-      "sleepHigh": "Ó tuni lára gidigidi",
       "functioning": "Báwo ni ìgbé ayé ojoojúmọ́ ṣe rọrùn tó láti bójú tó?",
-      "functioningHigh": "Ó rọrùn gidigidi láti bójú tó",
       "coping": "Báwo ni o ṣe rò pé o ti fara dà á dáadáa tó?",
       "energy": "Agbára rẹ báyìí? (kò pọn dandan)"
     },
@@ -3938,8 +3928,6 @@
     "savedBody": "O lè yí èyí padà nígbàkigbà nínú Ìpamọ́ àṣírí."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} nínú 10",
-    "outOfTen": "{{value}} nínú 10",
     "tapToGoOn": "Tẹ ìdáhùn kan láti tẹ̀síwájú",
     "previous": "Tẹ́lẹ̀",
     "skip": "Fo èyí"

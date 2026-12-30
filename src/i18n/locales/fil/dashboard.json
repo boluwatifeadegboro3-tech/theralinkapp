@@ -1174,19 +1174,9 @@
       "finish": "Iyan na muna ang lahat"
     },
     "ratings": {
-      "functioningLow": "Hindi makayanan",
-      "emotionalLow": "Napakahirap",
-      "copingLow": "Napakahirap",
-      "emotionalHigh": "Napakabuti",
-      "copingHigh": "Napakabuti",
       "stress": "Gaano ka ka-stressed o nabibigatan?",
-      "stressLow": "Hindi talaga",
-      "stressHigh": "Sobra-sobra",
       "sleep": "Kumusta ang tulog at pahinga mo?",
-      "sleepLow": "Napakapangit",
-      "sleepHigh": "Nakakapagpanumbalik ng lakas",
       "functioning": "Gaano kakayanin ang pang-araw-araw na buhay?",
-      "functioningHigh": "Kayang-kaya",
       "coping": "Sa tingin mo, gaano mo kahusay na nakayanan?",
       "energy": "Ang enerhiya mo ngayon? (opsyonal)"
     },
@@ -3943,8 +3933,6 @@
     "savedBody": "Puwede mo itong baguhin anumang oras sa Privacy."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} sa 10",
-    "outOfTen": "{{value}} sa 10",
     "tapToGoOn": "Pindutin ang sagot para magpatuloy",
     "previous": "Nakaraan",
     "skip": "Laktawan ito"

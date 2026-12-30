@@ -841,19 +841,9 @@
       "finish": "Eso es todo por ahora"
     },
     "ratings": {
-      "functioningLow": "No manejable",
-      "emotionalLow": "Muy difícil",
-      "copingLow": "Muy difícil",
-      "emotionalHigh": "Muy bien",
-      "copingHigh": "Muy bien",
       "stress": "¿Cuánto estrés o agobio sientes?",
-      "stressLow": "Nada",
-      "stressHigh": "Muchísimo",
       "sleep": "¿Cómo han sido tu sueño y tu descanso?",
-      "sleepLow": "Muy malos",
-      "sleepHigh": "Muy reparadores",
       "functioning": "¿Qué tan llevadera te resulta la vida diaria?",
-      "functioningHigh": "Muy llevadera",
       "coping": "¿Qué tal sientes que has sobrellevado las cosas?",
       "energy": "¿Tu energía ahora mismo? (opcional)"
     },
@@ -3940,8 +3930,6 @@
     "savedBody": "Puedes cambiarlo en cualquier momento en Privacidad."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} de 10",
-    "outOfTen": "{{value}} de 10",
     "tapToGoOn": "Toca una respuesta para continuar",
     "previous": "Anterior",
     "skip": "Omitir esta"

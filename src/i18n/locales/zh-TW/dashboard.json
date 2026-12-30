@@ -1174,19 +1174,9 @@
       "finish": "暫時就這些了"
     },
     "ratings": {
-      "functioningLow": "無法應對",
-      "emotionalLow": "非常艱難",
-      "copingLow": "非常艱難",
-      "emotionalHigh": "非常好",
-      "copingHigh": "非常好",
       "stress": "你覺得壓力有多大，或有多不堪負荷？",
-      "stressLow": "完全沒有",
-      "stressHigh": "極度",
       "sleep": "你的睡眠和休息狀況如何？",
-      "sleepLow": "非常差",
-      "sleepHigh": "很能恢復精神",
       "functioning": "日常生活感覺有多能應付？",
-      "functioningHigh": "很能應付",
       "coping": "你覺得自己應對得如何？",
       "energy": "你現在的精力如何？（選填）"
     },
@@ -3938,8 +3928,6 @@
     "savedBody": "你可以隨時在「隱私」中更改。"
   },
   "ratingSteps": {
-    "valueAria": "{{label}}：{{value}} 分，滿分 10 分",
-    "outOfTen": "{{value}} 分，滿分 10 分",
     "tapToGoOn": "點選一個答案即可繼續",
     "previous": "上一題",
     "skip": "跳過這題"

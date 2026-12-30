@@ -841,19 +841,9 @@
       "finish": "Vậy là đủ cho bây giờ"
     },
     "ratings": {
-      "functioningLow": "Không thể kiểm soát được",
-      "emotionalLow": "Rất khó khăn",
-      "copingLow": "Rất khó khăn",
-      "emotionalHigh": "Rất ổn",
-      "copingHigh": "Rất ổn",
       "stress": "Bạn thấy căng thẳng hoặc quá tải đến mức nào?",
-      "stressLow": "Không hề",
-      "stressHigh": "Cực kỳ",
       "sleep": "Giấc ngủ và nghỉ ngơi của bạn thế nào?",
-      "sleepLow": "Rất kém",
-      "sleepHigh": "Rất hồi sức",
       "functioning": "Cuộc sống hằng ngày dễ xoay xở đến mức nào?",
-      "functioningHigh": "Rất dễ xoay xở",
       "coping": "Bạn thấy mình đã ứng phó tốt đến mức nào?",
       "energy": "Năng lượng của bạn lúc này? (không bắt buộc)"
     },
@@ -3935,8 +3925,6 @@
     "savedBody": "Bạn có thể thay đổi bất cứ lúc nào trong Quyền riêng tư."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} trên 10",
-    "outOfTen": "{{value}} trên 10",
     "tapToGoOn": "Chạm vào một câu trả lời để tiếp tục",
     "previous": "Trước",
     "skip": "Bỏ qua câu này"

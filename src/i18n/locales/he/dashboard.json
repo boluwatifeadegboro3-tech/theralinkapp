@@ -1174,19 +1174,9 @@
       "finish": "זה הכול לעכשיו"
     },
     "ratings": {
-      "functioningLow": "לא ניתן להתמודד",
-      "emotionalLow": "קשה מאוד",
-      "copingLow": "קשה מאוד",
-      "emotionalHigh": "טוב מאוד",
-      "copingHigh": "טוב מאוד",
       "stress": "כמה אתם מרגישים לחוצים או מוצפים?",
-      "stressLow": "בכלל לא",
-      "stressHigh": "במידה קיצונית",
       "sleep": "איך הייתה השינה והמנוחה שלכם?",
-      "sleepLow": "גרועה מאוד",
-      "sleepHigh": "מרעננת מאוד",
       "functioning": "עד כמה אתם מרגישים שאפשר להסתדר עם חיי היום-יום?",
-      "functioningHigh": "אפשר להסתדר בקלות",
       "coping": "עד כמה טוב לדעתכם התמודדתם?",
       "energy": "האנרגיה שלכם כרגע? (לא חובה)"
     },
@@ -3959,8 +3949,6 @@
     "savedBody": "אפשר לשנות את זה בכל עת בהגדרות הפרטיות."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} מתוך 10",
-    "outOfTen": "{{value}} מתוך 10",
     "tapToGoOn": "הקישו על תשובה כדי להמשיך",
     "previous": "הקודם",
     "skip": "לדלג על זו"

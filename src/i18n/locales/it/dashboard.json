@@ -841,19 +841,9 @@
       "finish": "Per ora è tutto"
     },
     "ratings": {
-      "functioningLow": "Non gestibile",
-      "emotionalLow": "Molto difficile",
-      "copingLow": "Molto difficile",
-      "emotionalHigh": "Molto bene",
-      "copingHigh": "Molto bene",
       "stress": "Quanto stress o sopraffazione senti?",
-      "stressLow": "Per niente",
-      "stressHigh": "Estremamente",
       "sleep": "Come sono andati sonno e riposo?",
-      "sleepLow": "Molto scarsi",
-      "sleepHigh": "Molto ristoratori",
       "functioning": "Quanto ti sembra gestibile la vita di tutti i giorni?",
-      "functioningHigh": "Molto gestibile",
       "coping": "Quanto senti di aver fatto fronte alle cose?",
       "energy": "La tua energia in questo momento? (facoltativo)"
     },
@@ -3980,8 +3970,6 @@
     "savedBody": "Puoi cambiare in qualsiasi momento in Privacy."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} su 10",
-    "outOfTen": "{{value}} su 10",
     "tapToGoOn": "Tocca una risposta per continuare",
     "previous": "Precedente",
     "skip": "Salta questa"

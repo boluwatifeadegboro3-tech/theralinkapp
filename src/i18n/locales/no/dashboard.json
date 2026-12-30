@@ -1174,19 +1174,9 @@
       "finish": "Det var alt for nå"
     },
     "ratings": {
-      "functioningLow": "Ikke håndterbart",
-      "emotionalLow": "Veldig vanskelig",
-      "copingLow": "Veldig vanskelig",
-      "emotionalHigh": "Veldig bra",
-      "copingHigh": "Veldig bra",
       "stress": "Hvor stresset eller overveldet føler du deg?",
-      "stressLow": "Ikke i det hele tatt",
-      "stressHigh": "Ekstremt",
       "sleep": "Hvordan har søvnen og hvilen din vært?",
-      "sleepLow": "Veldig dårlig",
-      "sleepHigh": "Veldig god og uthvilende",
       "functioning": "Hvor håndterbar føles hverdagen?",
-      "functioningHigh": "Veldig håndterbar",
       "coping": "Hvor godt synes du at du har mestret det?",
       "energy": "Hvordan er energien din akkurat nå? (valgfritt)"
     },
@@ -3938,8 +3928,6 @@
     "savedBody": "Du kan endre dette når som helst i Personvern."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} av 10",
-    "outOfTen": "{{value}} av 10",
     "tapToGoOn": "Trykk på et svar for å gå videre",
     "previous": "Forrige",
     "skip": "Hopp over denne"

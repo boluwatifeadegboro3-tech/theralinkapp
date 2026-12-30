@@ -1120,19 +1120,9 @@
       "finish": "Sekian dulu untuk saat ini"
     },
     "ratings": {
-      "functioningLow": "Tidak bisa diatasi",
-      "emotionalLow": "Sangat sulit",
-      "copingLow": "Sangat sulit",
-      "emotionalHigh": "Sangat baik",
-      "copingHigh": "Sangat baik",
       "stress": "Seberapa stres atau kewalahan Anda?",
-      "stressLow": "Tidak sama sekali",
-      "stressHigh": "Sangat berat",
       "sleep": "Bagaimana tidur dan istirahat Anda?",
-      "sleepLow": "Sangat buruk",
-      "sleepHigh": "Sangat memulihkan",
       "functioning": "Seberapa terkelola kehidupan sehari-hari terasa?",
-      "functioningHigh": "Sangat terkelola",
       "coping": "Seberapa baik Anda merasa telah menghadapinya?",
       "energy": "Energi Anda saat ini? (opsional)"
     },
@@ -3936,8 +3926,6 @@
     "savedBody": "Anda bisa mengubahnya kapan saja di Privasi."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} dari 10",
-    "outOfTen": "{{value}} dari 10",
     "tapToGoOn": "Ketuk jawaban untuk lanjut",
     "previous": "Sebelumnya",
     "skip": "Lewati yang ini"

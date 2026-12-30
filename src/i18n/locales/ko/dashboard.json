@@ -841,19 +841,9 @@
       "finish": "지금은 이걸로 충분해요"
     },
     "ratings": {
-      "functioningLow": "감당할 수 없음",
-      "emotionalLow": "매우 힘듦",
-      "copingLow": "매우 힘듦",
-      "emotionalHigh": "아주 좋음",
-      "copingHigh": "아주 좋음",
       "stress": "스트레스를 받거나 벅찬 정도는 어느 정도인가요?",
-      "stressLow": "전혀 아님",
-      "stressHigh": "극심함",
       "sleep": "수면과 휴식은 어땠나요?",
-      "sleepLow": "매우 나쁨",
-      "sleepHigh": "아주 개운함",
       "functioning": "일상생활을 감당하기가 어느 정도인가요?",
-      "functioningHigh": "충분히 감당할 만함",
       "coping": "얼마나 잘 대처했다고 느끼나요?",
       "energy": "지금 에너지는 어떤가요? (선택)"
     },
@@ -3977,8 +3967,6 @@
     "savedBody": "개인정보에서 언제든 바꿀 수 있어요."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: 10점 만점에 {{value}}점",
-    "outOfTen": "10점 만점에 {{value}}점",
     "tapToGoOn": "답을 누르면 다음으로 넘어가요",
     "previous": "이전",
     "skip": "이 질문 건너뛰기"

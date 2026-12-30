@@ -842,19 +842,9 @@
       "finish": "今はこれで十分です"
     },
     "ratings": {
-      "functioningLow": "手に負えない",
-      "emotionalLow": "とてもつらい",
-      "copingLow": "とてもつらい",
-      "emotionalHigh": "とてもよい",
-      "copingHigh": "とてもよい",
       "stress": "ストレスや、いっぱいいっぱいな感じはどのくらいですか？",
-      "stressLow": "まったくない",
-      "stressHigh": "非常に強い",
       "sleep": "睡眠と休息はどうでしたか？",
-      "sleepLow": "とても悪い",
-      "sleepHigh": "しっかり休めた",
       "functioning": "日常生活はどのくらい対処できそうですか？",
-      "functioningHigh": "十分に対処できる",
       "coping": "どのくらいうまく乗り越えられたと感じますか？",
       "energy": "今の元気の度合いは？（任意）"
     },
@@ -3978,8 +3968,6 @@
     "savedBody": "「プライバシー」でいつでも変更できます。"
   },
   "ratingSteps": {
-    "valueAria": "{{label}}：10点中{{value}}",
-    "outOfTen": "10点中{{value}}",
     "tapToGoOn": "回答をタップすると次に進みます",
     "previous": "前へ",
     "skip": "この質問を飛ばす"

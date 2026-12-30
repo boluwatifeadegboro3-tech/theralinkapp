@@ -6,11 +6,8 @@ import { closestChoice, type WordChoice } from './wordScales';
 export interface RatingItem {
   key: string;
   question: string;
-  /** 0-10 scale labels. Ignored when `choices` is given. */
-  low?: string;
-  high?: string;
-  /** Words to choose from instead of a 0-10 scale. */
-  choices?: WordChoice[];
+  /** The words to choose from. */
+  choices: WordChoice[];
 }
 
 /** Answers in words, easiest first. */
@@ -32,38 +29,6 @@ export function WordChoices({ label, choices, value, onPick }: { label: string; 
           {c.label}
         </button>
       ))}
-    </div>
-  );
-}
-
-/** A 0-10 scale as large tap targets, used in the weekly check-up. */
-function ScaleButtons({ label, value, onPick, low, high }: { label: string; value: number | null; onPick: (v: number) => void; low?: string; high?: string }) {
-  const { t } = useTranslation('dashboard');
-  return (
-    <div>
-      <div role="group" aria-label={label} className="grid grid-cols-6 gap-2 sm:grid-cols-11">
-        {Array.from({ length: 11 }, (_, v) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={value === v}
-            aria-label={t('ratingSteps.valueAria', '{{label}}: {{value}} out of 10', { label, value: v })}
-            onClick={() => onPick(v)}
-            className={cn(
-              'h-12 rounded-2xl border text-[17px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-              value === v ? 'border-forest bg-forest text-forest-foreground' : 'border-border bg-card text-foreground hover:border-forest/50',
-            )}
-          >
-            {v}
-          </button>
-        ))}
-      </div>
-      {(low || high) && (
-        <div className="mt-3 flex justify-between gap-4 text-[12.5px] text-muted-foreground">
-          <span>0 · {low}</span>
-          <span className="text-right">10 · {high}</span>
-        </div>
-      )}
     </div>
   );
 }
@@ -98,26 +63,16 @@ export function RatingSteps({ items, values, onChange, onDone, kicker, doneLabel
     if (!last) timer.current = window.setTimeout(next, autoAdvanceMs);
   };
   const value = values[item.key] ?? null;
-  const words = !!item.choices;
 
   return (
-    <div className={words ? 'text-start' : 'text-center'}>
+    <div className="text-start">
       <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-forest">{kicker(index, items.length)}</p>
-      <h2 ref={headingRef} tabIndex={-1} className={cn('font-display text-foreground outline-none', words ? 'mt-3 text-[30px] leading-[1.2] tracking-tight' : 'mx-auto mt-4 max-w-sm text-[27px] leading-tight')}>
+      <h2 ref={headingRef} tabIndex={-1} className="font-display text-foreground outline-none mt-3 text-[30px] leading-[1.2] tracking-tight">
         {item.question}
       </h2>
       <div className="mt-6 text-start">
-        {item.choices ? (
-          <WordChoices label={item.question} choices={item.choices} value={value} onPick={pick} />
-        ) : (
-          <ScaleButtons label={item.question} value={value} onPick={pick} low={item.low} high={item.high} />
-        )}
+        <WordChoices label={item.question} choices={item.choices} value={value} onPick={pick} />
       </div>
-      {!words && (
-        <p className="mt-6 h-7 font-display text-[20px] italic text-foreground" aria-live="polite">
-          {value !== null ? t('ratingSteps.outOfTen', '{{value}} out of 10', { value }) : ''}
-        </p>
-      )}
       <div className="mt-8 flex flex-col items-center gap-3">
         {last ? (
           <button type="button" onClick={onDone} disabled={busy} className="flex h-14 w-full max-w-md items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-forest-foreground disabled:opacity-60">

@@ -6,6 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { ArrowRight } from 'lucide-react';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import { RatingSteps, type RatingItem } from '@/components/checkin/RatingSteps';
+import { wordChoices, type WordScale } from '@/components/checkin/wordScales';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -79,13 +80,16 @@ export default function WeeklyCheckUp() {
   const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<CheckUpResult | null>(null);
 
-  const items: RatingItem[] = useMemo(() => [
-    { key: 'emotional', question: t('weeklyCheckUp.q.emotional', 'Overall, how have you been feeling this week?'), low: t('checkInFlow.ratings.emotionalLow', 'Very difficult'), high: t('checkInFlow.ratings.emotionalHigh', 'Very well') },
-    { key: 'stress', question: t('weeklyCheckUp.q.stress', 'How stressed or overwhelmed have you felt?'), low: t('checkInFlow.ratings.stressLow', 'Not at all'), high: t('checkInFlow.ratings.stressHigh', 'Extremely') },
-    { key: 'sleep', question: t('weeklyCheckUp.q.sleep', 'How has your sleep and rest been?'), low: t('checkInFlow.ratings.sleepLow', 'Very poor'), high: t('checkInFlow.ratings.sleepHigh', 'Very restorative') },
-    { key: 'functioning', question: t('weeklyCheckUp.q.functioning', 'How manageable has everyday life felt?'), low: t('checkInFlow.ratings.functioningLow', 'Not manageable'), high: t('checkInFlow.ratings.functioningHigh', 'Very manageable') },
-    { key: 'coping', question: t('weeklyCheckUp.q.coping', 'How well do you feel you have coped?'), low: t('checkInFlow.ratings.copingLow', 'Very difficult'), high: t('checkInFlow.ratings.copingHigh', 'Very well') },
-  ], [t]);
+  const items: RatingItem[] = useMemo(() => {
+    const words = (scale: WordScale) => wordChoices(scale, t(`checkInFlow.words.${scale}`, { returnObjects: true }) as string[]);
+    return [
+      { key: 'emotional', question: t('weeklyCheckUp.q.emotional', 'Overall, how have you been feeling this week?'), choices: words('feeling') },
+      { key: 'stress', question: t('weeklyCheckUp.q.stress', 'How stressed or overwhelmed have you felt?'), choices: words('stress') },
+      { key: 'sleep', question: t('weeklyCheckUp.q.sleep', 'How has your sleep and rest been?'), choices: words('sleep') },
+      { key: 'functioning', question: t('weeklyCheckUp.q.functioning', 'How manageable has everyday life felt?'), choices: words('functioning') },
+      { key: 'coping', question: t('weeklyCheckUp.q.coping', 'How well do you feel you have coped?'), choices: words('coping') },
+    ];
+  }, [t]);
 
   const save = async () => {
     if (!user || saving) return;

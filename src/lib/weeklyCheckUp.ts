@@ -37,7 +37,7 @@ export function previousScore(rows: RatedRow[], before: number): number | null {
   return prior.length ? calculateWellbeing(prior[0].wellbeing_inputs) : null;
 }
 
-/** The area that felt hardest, scored so higher is always easier (stress is reversed). */
+/** The area that felt hardest, scored so higher is always easier (stress is reversed). "Okay" (5) is not hard, so it names nothing. */
 export function hardestArea(inputs: Partial<Record<WellbeingKey, number | null>>): WellbeingKey | null {
   let worst: { key: WellbeingKey; v: number } | null = null;
   for (const { key } of WELLBEING_DIMENSIONS) {
@@ -46,7 +46,7 @@ export function hardestArea(inputs: Partial<Record<WellbeingKey, number | null>>
     const v = key === 'stress' ? 10 - raw : raw;
     if (!worst || v < worst.v) worst = { key, v };
   }
-  return worst && worst.v <= 5 ? worst.key : null;
+  return worst && worst.v < 5 ? worst.key : null;
 }
 
 export function snoozeCheckUp(now = new Date()): void {

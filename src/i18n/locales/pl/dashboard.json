@@ -841,19 +841,9 @@
       "finish": "To na razie wszystko"
     },
     "ratings": {
-      "functioningLow": "Niemożliwe do opanowania",
-      "emotionalLow": "Bardzo trudno",
-      "copingLow": "Bardzo trudno",
-      "emotionalHigh": "Bardzo dobrze",
-      "copingHigh": "Bardzo dobrze",
       "stress": "Jak bardzo odczuwasz stres lub przytłoczenie?",
-      "stressLow": "Wcale",
-      "stressHigh": "Skrajnie",
       "sleep": "Jak było ze snem i odpoczynkiem?",
-      "sleepLow": "Bardzo słabo",
-      "sleepHigh": "Bardzo regenerująco",
       "functioning": "Na ile codzienne życie wydaje się do ogarnięcia?",
-      "functioningHigh": "Zupełnie do ogarnięcia",
       "coping": "Jak oceniasz to, jak udaje Ci się radzić sobie?",
       "energy": "Ile masz teraz energii? (opcjonalnie)"
     },
@@ -3970,8 +3960,6 @@
     "savedBody": "Możesz to zmienić w każdej chwili w „Prywatności”."
   },
   "ratingSteps": {
-    "valueAria": "{{label}}: {{value}} na 10",
-    "outOfTen": "{{value}} na 10",
     "tapToGoOn": "Stuknij odpowiedź, aby przejść dalej",
     "previous": "Wstecz",
     "skip": "Pomiń to pytanie"
