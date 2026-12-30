@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search, RefreshCw } from 'lucide-react';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { AdminList, AdminRow } from '@/components/admin/AdminList';
 import { supabase } from '@/integrations/supabase/client';
 import { formatRegion } from '@/lib/regionLabels';
 import type { TFunction } from 'i18next';
 
-const cream = '#FAF7F2';
-const forest = '#2F4F3E';
-const taupe = '#8A7F72';
-const taupeBorder = '#E3DDD3';
+const cream = 'hsl(var(--card))';
+const forest = 'hsl(var(--foreground))';
+const taupe = 'hsl(var(--muted-foreground))';
+const taupeBorder = 'hsl(var(--card-border))';
 
 interface LiveUser {
   id: string;
@@ -118,15 +120,18 @@ export function FounderLiveUsers() {
     [counts, t],
   );
 
+  // Zeros would be untrue when nothing could be read.
+  if (error && !counts) return <LoadFailed onRetry={() => void load()} />;
+
   return (
     <div className="mb-10">
       <div className="flex items-center justify-between gap-4 mb-3">
-        <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>
+        <h2 className="text-[14px]" style={{ color: taupe }}>
           {t('founderLiveUsers.livePresence')}
         </h2>
         <button
           onClick={() => void load()}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[18px] text-[13px]"
           style={{ border: `1px solid ${taupeBorder}`, color: forest }}
         >
           <RefreshCw className="w-3 h-3" /> {t('founderLiveUsers.refresh')}
@@ -135,8 +140,8 @@ export function FounderLiveUsers() {
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
         {cards.map((c) => (
-          <div key={c.label} className="rounded-md px-4 py-3" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
-            <p className="text-[10px] uppercase tracking-[0.14em]" style={{ color: taupe }}>{c.label}</p>
+          <div key={c.label} className="rounded-[18px] px-4 py-3" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
+            <p className="text-[14px]" style={{ color: taupe }}>{c.label}</p>
             <p className="text-2xl font-medium mt-1" style={{ color: forest }}>{c.value}</p>
           </div>
         ))}
@@ -149,20 +154,32 @@ export function FounderLiveUsers() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('founderLiveUsers.searchPlaceholder')}
-            className="w-full pl-9 pr-3 py-2 rounded-md text-sm bg-transparent outline-none"
+            aria-label={t('founderLiveUsers.searchPlaceholder')}
+            className="w-full pl-9 pr-3 py-2 rounded-[18px] text-sm bg-transparent outline-none"
             style={{ border: `1px solid ${taupeBorder}`, color: forest }}
           />
         </div>
       </div>
 
-      {error && <p className="text-sm" style={{ color: '#B85A3E' }}>{error}</p>}
+      {error && <p className="text-sm" style={{ color: 'hsl(var(--destructive))' }}>{error}</p>}
       {loading && <p className="text-sm" style={{ color: taupe }}>{t('founderLiveUsers.loadingUsers')}</p>}
 
       {!loading && (
-        <div className="overflow-x-auto rounded-md" style={{ border: `1px solid ${taupeBorder}` }}>
+        <div className="lg:hidden">
+          {users.length === 0 ? <p className="text-[15px] text-foreground">{t('founderLiveUsers.noUsersMatch')}</p> : (
+            <AdminList>
+              {users.map((u) => (
+                <AdminRow key={u.id} title={u.name} sub={[u.is_therapist ? t('founderLiveUsers.therapistLabel') : t('founderLiveUsers.client'), formatRegion(u.country)].filter(Boolean).join(' · ')} value={relativeLastActive(u.last_active_at, t)} />
+              ))}
+            </AdminList>
+          )}
+        </div>
+      )}
+      {!loading && (
+        <div className="hidden overflow-x-auto rounded-[18px] lg:block" style={{ border: `1px solid ${taupeBorder}` }}>
           <table className="w-full text-sm">
             <thead>
-              <tr style={{ background: cream, color: taupe }} className="text-[10px] uppercase tracking-[0.12em]">
+              <tr style={{ background: cream, color: taupe }} className="text-[14px]">
                 {[
                   t('founderLiveUsers.columns.user'),
                   t('founderLiveUsers.columns.signedUpFrom'),
@@ -188,7 +205,7 @@ export function FounderLiveUsers() {
                   <tr key={u.id} style={{ borderTop: `1px solid ${taupeBorder}`, color: forest }}>
                     <td className="px-3 py-2">
                       <div className="font-medium">{u.name}</div>
-                      <div className="text-xs" style={{ color: taupe }}>{u.email ?? '—'}</div>
+                      <div className="text-[13px]" style={{ color: taupe }}>{u.email ?? '—'}</div>
                     </td>
                     <td className="px-3 py-2 capitalize">{u.signup_source || t('founderLiveUsers.direct')}</td>
                     <td className="px-3 py-2">{u.is_therapist ? t('founderLiveUsers.therapistLabel') : t('founderLiveUsers.client')}</td>
@@ -202,12 +219,12 @@ export function FounderLiveUsers() {
                       <span className="inline-flex items-center gap-1.5">
                         <span
                           className="inline-block w-1.5 h-1.5 rounded-full"
-                          style={{ background: online ? '#3F8F65' : taupeBorder }}
+                          style={{ background: online ? 'hsl(var(--sage))' : taupeBorder }}
                         />
                         {online ? t('founderLiveUsers.online') : relativeLastActive(u.last_active_at, t)}
                       </span>
                     </td>
-                    <td className="px-3 py-2 whitespace-nowrap text-xs" style={{ color: taupe }}>
+                    <td className="px-3 py-2 whitespace-nowrap text-[13px]" style={{ color: taupe }}>
                       {exactStamp(u.last_active_at)}
                     </td>
                   </tr>

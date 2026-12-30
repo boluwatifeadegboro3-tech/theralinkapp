@@ -4,21 +4,11 @@
     "backToDashboard": "Dasbor"
   },
   "moderatorPage": {
-    "heading": "Konsol Moderator",
-    "description": "Kelola lingkaran, tinjau tanda risiko, dan jaga keamanan komunitas.",
-    "flagsFull": "Tanda Risiko",
-    "flagsShort": "Tanda",
     "circles": "Lingkaran",
-    "strikes": "Pelanggaran",
-    "logs": "Log",
-    "couldNotLoad": "Gagal memuat {{what}}",
-    "tryAgain": "Silakan coba lagi.",
     "flagResolved": "Tanda diselesaikan",
     "flagResolvedDescription": "Tanda risiko telah ditandai sebagai selesai.",
     "genericError": "Kesalahan",
     "failedToResolveFlag": "Gagal menyelesaikan tanda.",
-    "strikeAdded": "Pelanggaran ditambahkan",
-    "strikeCount": "Pengguna kini memiliki {{count}} pelanggaran.",
     "failedToAddStrike": "Gagal menambahkan pelanggaran.",
     "alreadyObserving": "Sudah mengamati",
     "alreadyObservingDescription": "Anda sudah menjadi pengamat di lingkaran ini.",
@@ -29,90 +19,14 @@
     "leftCircleDescription": "Anda tidak lagi mengamati lingkaran ini.",
     "failedToLeaveCircle": "Gagal keluar dari lingkaran.",
     "noMeetingLink": "Tidak ada tautan pertemuan",
-    "noMeetingLinkDescription": "Tautan pertemuan tidak tersedia untuk lingkaran ini.",
-    "riskFlagsLoadLabel": "tanda risiko",
-    "moderationLogsLoadLabel": "log moderasi",
-    "circlesLoadLabel": "lingkaran"
-  },
-  "tabs": {
-    "flags": "Bendera Risiko",
-    "circles": "Lingkaran Saya",
-    "strikes": "Skors",
-    "logs": "Log"
-  },
-  "stats": {
-    "openFlags": "Bendera Terbuka",
-    "assignedCircles": "Lingkaran yang Ditugaskan",
-    "totalStrikes": "Total Skors",
-    "resolvedToday": "Terselesaikan Hari Ini"
+    "noMeetingLinkDescription": "Tautan pertemuan tidak tersedia untuk lingkaran ini."
   },
   "flags": {
-    "title": "Antrean Bendera Risiko",
-    "noFlags": "Tidak ada bendera terbuka",
-    "priority": "Prioritas",
-    "high": "Tinggi",
-    "medium": "Sedang",
-    "low": "Rendah",
-    "review": "Tinjau",
     "resolve": "Selesaikan",
-    "escalate": "Eskalasi ke Admin",
-    "user": "Pengguna",
-    "reason": "Alasan",
-    "createdAt": "Ditandai Pada",
-    "cardLabel": "Bendera Risiko",
-    "active": "Aktif",
-    "userMeta": "Pengguna: {{id}}... • {{date}}",
-    "resolveDialogTitle": "Selesaikan Bendera Risiko",
     "resolveDialogDescription": "Tambahkan catatan tentang bagaimana bendera ini diselesaikan.",
     "notesPlaceholder": "Catatan penyelesaian (opsional)...",
-    "cancel": "Batal",
     "resolving": "Menyelesaikan...",
     "markResolved": "Tandai Selesai"
-  },
-  "circles": {
-    "title": "Lingkaran yang Ditugaskan",
-    "noCircles": "Tidak ada lingkaran yang ditugaskan",
-    "nextSession": "Sesi Berikutnya",
-    "members": "Anggota",
-    "observe": "Amati",
-    "notes": "Catatan Sesi"
-  },
-  "strikes": {
-    "title": "Skors Pengguna",
-    "issueStrike": "Terbitkan Skors",
-    "reason": "Alasan",
-    "violationType": "Jenis Pelanggaran",
-    "user": "Pengguna",
-    "issuedBy": "Diterbitkan Oleh",
-    "issuedAt": "Diterbitkan Pada",
-    "noStrikes": "Tidak ada skors yang diterbitkan"
-  },
-  "logs": {
-    "title": "Log Moderasi",
-    "noLogs": "Tidak ada log",
-    "action": "Tindakan",
-    "moderator": "Moderator",
-    "timestamp": "Stempel Waktu",
-    "details": "Rincian"
-  },
-  "violations": {
-    "harassment": "Pelecehan",
-    "spam": "Spam",
-    "inappropriateContent": "Konten Tidak Pantas",
-    "privacyViolation": "Pelanggaran Privasi",
-    "other": "Lain-lain"
-  },
-  "moderatorHeader": {
-    "brand": "Theralink",
-    "roleFull": "Moderator",
-    "roleShort": "Mod",
-    "dashboard": "Dasbor"
-  },
-  "statsGrid": {
-    "activeRiskFlags": "Tanda Risiko Aktif",
-    "activeCircles": "Lingkaran Aktif",
-    "recentLogs": "Log Terbaru",
-    "usersWithStrikes": "Pengguna dengan Pelanggaran"
   },
   "moderationLogsTab": {
     "noLogs": "Belum ada log moderasi."
@@ -120,12 +34,8 @@
   "moderatorCirclesTab": {
     "noCircles": "Tidak ada lingkaran yang tersedia."
   },
-  "moderatorFlagsTab": {
-    "noFlags": "Tidak ada tanda risiko aktif. Kerja bagus!"
-  },
   "observableCircleCard": {
     "observing": "Mengamati",
-    "members": "{{count}}/10",
     "joinMeeting": "Gabung Pertemuan",
     "leaving": "Keluar...",
     "leave": "Keluar",
@@ -134,16 +44,9 @@
   },
   "strikeUserCard": {
     "defaultUser": "Pengguna",
-    "strikeCount_one": "{{count}} pelanggaran",
-    "strikeCount_other": "{{count}} pelanggaran",
-    "addStrike": "Tambah Pelanggaran",
     "confirmTitle": "Tambah Pelanggaran",
     "confirmDescription": "Apakah Anda yakin ingin menambahkan pelanggaran kepada {{name}}? Saat ini mereka memiliki {{count}} pelanggaran.",
-    "defaultUserLower": "pengguna ini",
     "cancel": "Batal",
     "adding": "Menambahkan..."
-  },
-  "strikesTab": {
-    "noStrikes": "Tidak ada pengguna dengan pelanggaran."
   }
 }

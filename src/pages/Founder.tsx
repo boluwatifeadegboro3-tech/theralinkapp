@@ -1,34 +1,25 @@
-import { Button } from "@/components/ui/button";
-import { BrandLoader } from "@/components/BrandLoader";
-import { SplashScreen } from "@/components/SplashScreen";
-import { useEffect, useMemo, useState, useCallback } from "react";
-import { Navigate, Link } from "react-router-dom";
-import { ArrowUpDown, ArrowLeft, RefreshCw, Download, X, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Navigate, useSearchParams } from "react-router-dom";
+import { ArrowUpDown, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { fmtRelativeExact, fmtDate, humanRate, lightForRate, lightForDelta, frequencyColor, type Light } from "@/lib/founder/formatters";
+import { useBackOverride } from "@/lib/backOverride";
+import { useLoadAttempt } from "@/hooks/useLoadAttempt";
+import { useSay } from "@/i18n/plain";
+import { fmtRelativeExact, fmtDate, humanRate, type Light } from "@/lib/founder/formatters";
 import { exportCsv } from "@/lib/founder/exportCsv";
+import { FOUNDER_EMAIL } from "@/config/founder";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { BrandLoader } from "@/components/BrandLoader";
+import { SplashScreen } from "@/components/SplashScreen";
+import { LoadFailed } from "@/components/common/LoadFailed";
+import { AdminList, AdminRow, adminLabel } from "@/components/admin/AdminList";
+import { ConsoleHeader, ConsoleTitle } from "@/components/admin/ConsoleHeader";
 import { FounderCopilot } from "@/components/founder/FounderCopilot";
 import { FounderLiveUsers } from "@/components/founder/FounderLiveUsers";
-
 import { FounderPlatformAnalytics } from "@/components/founder/FounderPlatformAnalytics";
 import { FounderSignupJourneys } from "@/components/founder/FounderSignupJourneys";
-import { FOUNDER_EMAIL } from "@/config/founder";
-import { AdminSectionGuide } from "@/components/admin/AdminSectionGuide";
-
-// ============== Palette ==============
-const cream = "#FAF6EF";
-const taupe = "#8B7E6E";
-const taupeBorder = "#E4DDD0";
-const forest = "#1F3A2E";
-const sage = "#5C7E5C";
-const sageBg = "#E6EFE7";
-const amber = "#B8862F";
-const amberBg = "#FBF1DD";
-const terracotta = "#B85A3E";
-const terracottaBg = "#F6E2DA";
-
-const LIGHT_COLOR: Record<Light, string> = { green: sage, amber, red: terracotta };
 
 // ============== Types ==============
 type QuickStats = {
@@ -99,72 +90,73 @@ type DashboardData = {
   action_prompts: string[];
 };
 
-// ============== Small primitives ==============
-function Dot({ light }: { light: Light }) {
-  return <span className="inline-block w-2 h-2 rounded-full mr-2" style={{ background: LIGHT_COLOR[light] }} />;
-}
+const VIEWS = ["ask", "found", "use", "return", "pairs", "people", "signup", "live", "numbers"] as const;
+type View = (typeof VIEWS)[number];
+/** Pages with wide tables use the whole width on computers. */
+const WIDE: View[] = ["people", "signup", "live", "numbers"];
 
-function Insight({ children }: { children: React.ReactNode }) {
+// ============== Small pieces ==============
+function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <p className="font-serif italic text-lg leading-snug mb-4" style={{ color: forest, fontFamily: "var(--font-display)" }}>
+    <section className="mb-9">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className={adminLabel}>{title}</h2>
+        {action}
+      </div>
       {children}
-    </p>
+    </section>
   );
 }
 
-function SectionHeader({ title, insight }: { title: string; insight?: string }) {
+const box = "rounded-[22px] border border-card-border bg-card px-5 py-5";
+
+function BarList({ rows, empty }: { rows: { label: string; value: number }[]; empty: string }) {
+  if (!rows.length) return <p className="px-1 text-[16px] text-foreground">{empty}</p>;
+  const max = Math.max(...rows.map((r) => r.value), 1);
   return (
-    <div className="mb-4">
-      <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium mb-3" style={{ color: taupe }}>{title}</h2>
-      {insight && <Insight>{insight}</Insight>}
+    <ul className={`${box} space-y-4`}>
+      {rows.map((r) => (
+        <li key={r.label}>
+          <div className="flex justify-between gap-3 text-[15px] text-foreground">
+            <span className="min-w-0 break-words first-letter:uppercase">{r.label}</span>
+            <span className="tabular-nums">{r.value}</span>
+          </div>
+          <div aria-hidden="true" className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-sage" style={{ width: `${(r.value / max) * 100}%` }} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** One bar a day, oldest first. */
+function DailyBars({ data }: { data: { date: string; therapists: number; clients: number }[] }) {
+  const max = Math.max(1, ...data.map((d) => d.therapists + d.clients));
+  return (
+    <div className={box}>
+      <ol aria-label="Sign-ups each day, last 14 days" className="flex h-28 items-end gap-1.5">
+        {data.map((d) => {
+          const text = `${fmtDate(d.date)}: ${d.clients} clients, ${d.therapists} therapists`;
+          return (
+            <li key={d.date} title={text} className="flex h-full flex-1 items-end">
+              <span className="sr-only">{text}</span>
+              <span aria-hidden="true" className="block w-full rounded-t-[4px] bg-sage" style={{ height: `${Math.max(3, ((d.clients + d.therapists) / max) * 100)}%` }} />
+            </li>
+          );
+        })}
+      </ol>
+      {data.length > 0 && (
+        <div aria-hidden="true" className="mt-2.5 flex justify-between text-[14px] text-muted-foreground">
+          <span>{fmtDate(data[0].date)}</span><span>{fmtDate(data[data.length - 1].date)}</span>
+        </div>
+      )}
     </div>
   );
 }
 
-function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return (
-    <div className={`bg-card rounded-md p-5 ${className}`} style={{ border: `1px solid ${taupeBorder}` }}>
-      {children}
-    </div>
-  );
-}
-
-function StatusPill({ label, tone }: { label: string; tone: Light }) {
-  const bg = tone === "green" ? sageBg : tone === "amber" ? amberBg : terracottaBg;
-  const color = LIGHT_COLOR[tone];
-  return (
-    <span className="inline-block px-2 py-0.5 text-[11px] font-medium rounded-sm" style={{ color, background: bg }}>
-      {label}
-    </span>
-  );
-}
-
-// ============== Sortable header ==============
+// ============== Everyone who joined ==============
 type SortDir = "asc" | "desc";
-function useSort<K extends string>(initial: K, initialDir: SortDir = "desc") {
-  const [current, setCurrent] = useState<K>(initial);
-  const [dir, setDir] = useState<SortDir>(initialDir);
-  const toggle = (k: K) => {
-    if (k === current) setDir(dir === "asc" ? "desc" : "asc");
-    else { setCurrent(k); setDir("desc"); }
-  };
-  return { current, dir, toggle };
-}
-
-function SortHeader<K extends string>({ label, k, current, dir, onClick }:
-  { label: string; k: K; current: K; dir: SortDir; onClick: (k: K) => void }) {
-  const active = k === current;
-  return (
-    <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase select-none whitespace-nowrap" style={{ color: taupe }}>
-      <button type="button" onClick={() => onClick(k)} className="inline-flex items-center gap-1" style={{ color: active ? forest : taupe }}>
-        {label}
-        <ArrowUpDown className="h-3 w-3" style={{ opacity: active ? 1 : 0.35 }} />
-        {active && <span className="text-[9px]">{dir === "asc" ? "↑" : "↓"}</span>}
-      </button>
-    </th>
-  );
-}
-
 function cmp(a: unknown, b: unknown, dir: SortDir): number {
   if (a == null && b == null) return 0;
   if (a == null) return 1;
@@ -180,111 +172,128 @@ function cmp(a: unknown, b: unknown, dir: SortDir): number {
   return dir === "asc" ? r : -r;
 }
 
-// ============== Quick stat card ==============
-function StatCard({ label, current, prev, suffix = "" }: { label: string; current: number; prev?: number; suffix?: string }) {
-  const delta = prev !== undefined ? current - prev : undefined;
-  const up = delta !== undefined && delta > 0;
-  const down = delta !== undefined && delta < 0;
+interface Column<T> { key: keyof T & string; label: string; show?: (row: T) => ReactNode; /** Only on the person's own card, so the table stays readable. */ detail?: boolean }
+type Person = { user_id: string; name: string; email: string; last_active_at: string | null };
+
+function PeopleTable<T extends Person>({ title, file, rows, columns }: { title: string; file: string; rows: T[]; columns: Column<T>[] }) {
+  const [sort, setSort] = useState<{ key: keyof T & string; dir: SortDir }>({ key: "last_active_at", dir: "desc" });
+  const [open, setOpen] = useState<T | null>(null);
+  const sorted = useMemo(() => [...rows].sort((a, b) => cmp(a[sort.key], b[sort.key], sort.dir)), [rows, sort]);
+  const main = columns.filter((c) => !c.detail);
+  const cell = (row: T, c: Column<T>) => (c.show ? c.show(row) : String(row[c.key] ?? "") || "None");
   return (
-    <Card className="flex flex-col gap-1">
-      <div className="text-[10px] uppercase tracking-wider" style={{ color: taupe }}>{label}</div>
-      <div className="flex items-baseline gap-2">
-        <div className="text-3xl font-serif" style={{ color: forest, fontFamily: "var(--font-display)" }}>
-          {current}{suffix}
-        </div>
-        {delta !== undefined && delta !== 0 && (
-          <span className="inline-flex items-center text-xs" style={{ color: up ? sage : terracotta }}>
-            {up && <ArrowUpRight className="w-3 h-3" />}{down && <ArrowDownRight className="w-3 h-3" />}
-            {Math.abs(delta)}
-          </span>
-        )}
-      </div>
-      {prev !== undefined && (
-        <div className="text-[10px]" style={{ color: taupe }}>vs {prev} last week</div>
+    <Section
+      title={`${title}: ${rows.length}`}
+      action={rows.length > 0 && (
+        <Button variant="ghost" className="-mt-2 mb-1 h-11 rounded-full" onClick={() => exportCsv(`${file}-${new Date().toISOString().slice(0, 10)}.csv`, sorted as unknown as Record<string, unknown>[])}>
+          <Download className="mr-2 h-4 w-4" aria-hidden="true" /> Download
+        </Button>
       )}
-    </Card>
-  );
-}
-
-// ============== Bar chart (lightweight, no library) ==============
-function BarRow({ label, value, max, color }: { label: string; value: number; max: number; color: string }) {
-  const pct = max > 0 ? (value / max) * 100 : 0;
-  return (
-    <div className="flex items-center gap-3 text-xs py-1.5">
-      <div className="w-32 truncate" style={{ color: forest }}>{label}</div>
-      <div className="flex-1 h-2 rounded-sm overflow-hidden" style={{ background: "#F2EBE0" }}>
-        <div className="h-full rounded-sm transition-all duration-500" style={{ width: `${pct}%`, background: color }} />
-      </div>
-      <div className="w-8 text-right tabular-nums" style={{ color: taupe }}>{value}</div>
-    </div>
-  );
-}
-
-// ============== Daily signups chart ==============
-function DailyChart({ data }: { data: { date: string; therapists: number; clients: number }[] }) {
-  const max = Math.max(1, ...data.map(d => d.therapists + d.clients));
-  return (
-    <div className="flex items-end gap-1 h-24">
-      {data.map(d => {
-        const total = d.therapists + d.clients;
-        const h = (total / max) * 100;
-        return (
-          <div key={d.date} className="flex-1 flex flex-col items-center gap-1">
-            <div className="w-full rounded-t-sm flex flex-col justify-end" style={{ height: `${h}%`, minHeight: total > 0 ? 4 : 0 }}>
-              {d.therapists > 0 && <div style={{ height: `${(d.therapists / total) * 100}%`, background: forest }} />}
-              {d.clients > 0 && <div style={{ height: `${(d.clients / total) * 100}%`, background: sage }} />}
-            </div>
+    >
+      {rows.length === 0 ? <p className="px-1 text-[16px] text-foreground">Nobody yet.</p> : (
+        <>
+          <div className="lg:hidden">
+            <AdminList label={title}>
+              {sorted.map((r) => <AdminRow key={r.user_id} title={r.name} sub={`Last active: ${fmtRelativeExact(r.last_active_at)}`} onClick={() => setOpen(r)} />)}
+            </AdminList>
           </div>
-        );
-      })}
-    </div>
+          <div className="hidden overflow-x-auto rounded-[22px] border border-card-border bg-card lg:block">
+            <table className="w-full text-left text-[14px] text-foreground">
+              <thead className="border-b border-border/60">
+                <tr>
+                  {main.map((c) => (
+                    <th key={c.key} aria-sort={sort.key === c.key ? (sort.dir === "asc" ? "ascending" : "descending") : "none"} className="whitespace-nowrap px-3 py-1 font-normal first:pl-5">
+                      <button type="button" className="inline-flex min-h-10 items-center gap-1.5 text-muted-foreground hover:text-foreground" onClick={() => setSort((s) => ({ key: c.key, dir: s.key === c.key && s.dir === "desc" ? "asc" : "desc" }))}>
+                        {c.label}<ArrowUpDown className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      </button>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/60">
+                {sorted.map((r) => (
+                  <tr key={r.user_id}>
+                    {main.map((c, i) => (
+                      <td key={c.key} className="whitespace-nowrap px-3 py-3 first:pl-5">
+                        {i === 0 ? <button type="button" className="min-h-6 text-left font-semibold hover:underline" onClick={() => setOpen(r)}>{cell(r, c)}</button> : cell(r, c)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+      <Dialog open={!!open} onOpenChange={(isOpen) => { if (!isOpen) setOpen(null); }}>
+        <DialogContent aria-describedby={undefined} className="max-h-[85dvh] max-w-md overflow-y-auto">
+          {open && (
+            <>
+              <DialogHeader><DialogTitle>{open.name}</DialogTitle></DialogHeader>
+              <dl className="divide-y divide-border/60">
+                {columns.slice(1).map((c) => (
+                  <div key={c.key} className="flex justify-between gap-4 py-3 text-[15px]">
+                    <dt className="text-muted-foreground">{c.label}</dt>
+                    <dd className="min-w-0 break-words text-right text-foreground">{cell(open, c)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </Section>
   );
 }
 
+const THERAPIST_COLUMNS: Column<Therapist>[] = [
+  { key: "name", label: "Name" },
+  { key: "email", label: "Email" },
+  { key: "signed_up", label: "Joined", show: (p) => fmtDate(p.signed_up) },
+  { key: "last_active_at", label: "Last active", show: (p) => fmtRelativeExact(p.last_active_at) },
+  { key: "usage_frequency", label: "How often", detail: true },
+  { key: "clients_connected", label: "Clients" },
+  { key: "digests_received", label: "Session summaries", detail: true },
+  { key: "discoverability", label: "Listing", detail: true, show: (p) => p.discoverability || "None" },
+  { key: "source", label: "Found us through", detail: true },
+  { key: "activated", label: "Up and running", show: (p) => (p.activated ? "Yes" : "Not yet") },
+];
 
-// ============== Detail drawer ==============
-function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
-  if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-50 flex justify-end">
-      <div className="absolute inset-0 bg-black/30" onClick={onClose} />
-      <div className="relative bg-card w-full max-w-md h-full overflow-y-auto p-6" style={{ borderLeft: `1px solid ${taupeBorder}` }}>
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="font-serif text-xl" style={{ color: forest, fontFamily: "var(--font-display)" }}>{title}</h3>
-          <button onClick={onClose} className="p-1 hover:bg-cream-deep rounded"><X className="w-4 h-4" /></button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-}
+const CLIENT_COLUMNS: Column<Client>[] = [
+  { key: "name", label: "Name" },
+  { key: "email", label: "Email" },
+  { key: "signed_up", label: "Joined", show: (p) => fmtDate(p.signed_up) },
+  { key: "last_active_at", label: "Last active", show: (p) => fmtRelativeExact(p.last_active_at) },
+  { key: "usage_frequency", label: "How often", detail: true },
+  { key: "checkins_total", label: "Check-ins" },
+  { key: "moments_total", label: "Moments" },
+  { key: "moments_kinds", label: "Which Moments", detail: true, show: (p) => p.moments_kinds?.join(", ").replace(/[-_]/g, " ") || "None" },
+  { key: "ai_conversations", label: "Thera chats" },
+  { key: "therapist_connected", label: "Has a therapist", show: (p) => (p.therapist_connected ? "Yes" : "No") },
+  { key: "source", label: "Found us through", detail: true },
+  { key: "activated", label: "Up and running", show: (p) => (p.activated ? "Yes" : "Not yet") },
+];
 
 // ============== Main page ==============
-type ThKey = keyof Therapist;
-type ClKey = keyof Client;
-
 export default function Founder() {
   const { user, loading: authLoading } = useAuth();
+  const say = useSay();
+  const [params, setParams] = useSearchParams();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
-  const [selectedTherapist, setSelectedTherapist] = useState<Therapist | null>(null);
-  const [selectedClient, setSelectedClient] = useState<Client | null>(null);
-  const [tab, setTab] = useState<"overview" | "people" | "engagement" | "live">("overview");
-
-  const thSort = useSort<ThKey>("last_active_at", "desc");
-  const clSort = useSort<ClKey>("last_active_at", "desc");
+  const { failed, setFailed, attempt, retry } = useLoadAttempt();
+  const isFounder = user?.email?.toLowerCase() === FOUNDER_EMAIL;
+  const view = VIEWS.find((v) => v === params.get("view"));
+  useBackOverride(view ? () => setParams({}, { replace: true }) : null);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
-    setError(null);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: result, error: rpcError } = await supabase.rpc("founder_dashboard_data" as any);
-    if (rpcError) setError(rpcError.message);
-    else setData(result as unknown as DashboardData);
+    const { data: result, error } = await supabase.rpc("founder_dashboard_data" as any);
+    setFailed(!!error);
+    if (!error) setData(result as unknown as DashboardData);
     setLoading(false);
-  }, []);
+  }, [setFailed]);
 
   useEffect(() => {
     document.title = "Founder · Theralink";
@@ -295,504 +304,180 @@ export default function Founder() {
       document.head.appendChild(meta);
     }
     meta.setAttribute("content", "noindex,nofollow");
+  }, []);
+
+  useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited calls resolve, not synchronously in the effect
-    fetchData();
-    const t = setTimeout(() => setMounted(true), 50);
-    return () => clearTimeout(t);
-  }, [fetchData]);
-
-  const sortedTherapists = useMemo(() => {
-    const arr = [...(data?.therapists ?? [])];
-    arr.sort((a, b) => cmp(a[thSort.current], b[thSort.current], thSort.dir));
-    return arr;
-  }, [data, thSort.current, thSort.dir]);
-
-  const sortedClients = useMemo(() => {
-    const arr = [...(data?.clients ?? [])];
-    arr.sort((a, b) => cmp(a[clSort.current], b[clSort.current], clSort.dir));
-    return arr;
-  }, [data, clSort.current, clSort.dir]);
+    if (isFounder) void fetchData();
+  }, [isFounder, fetchData, attempt]);
 
   if (authLoading) return <SplashScreen />;
-  if (!user || user.email?.toLowerCase() !== FOUNDER_EMAIL) {
-    return <Navigate to="/" replace />;
-  }
+  if (!isFounder) return <Navigate to="/" replace />;
 
-  const qs = data?.quick_stats;
-  const ins = data?.section_insights ?? {};
+  const titles: Record<View, string> = {
+    ask: say("Ask about your numbers"),
+    found: say("How people found you"),
+    use: say("What people use"),
+    return: say("Who comes back"),
+    pairs: say("Therapists and their clients"),
+    people: say("Everyone who joined"),
+    signup: say("Where people stop signing up"),
+    live: say("Online now"),
+    numbers: say("Every number"),
+  };
 
-  const headerLight: Light = data?.header_health.status ?? "amber";
-  const headerBg = headerLight === "green" ? sageBg : headerLight === "amber" ? amberBg : terracottaBg;
+  const home = (d: DashboardData) => {
+    const q = d.quick_stats;
+    const joined = q.client_signups.current + q.therapist_signups.current;
+    const before = q.client_signups.prev + q.therapist_signups.prev;
+    const week: Record<Light, string> = { green: say("A steady week"), amber: say("A slightly quieter week"), red: say("A quieter week") };
+    const top = d.acquisition.source_breakdown[0]?.source;
+    const week1 = d.retention.day7_return;
+    const subs: Partial<Record<View, string>> = {
+      found: top ? say("Mostly {{name}}", { name: top.charAt(0).toUpperCase() + top.slice(1) }) : undefined,
+      return: week1.denominator ? say("{{number}} of {{total}} after a week", { number: week1.numerator, total: week1.denominator }) : undefined,
+    };
+    const numbers = [
+      { label: say("used Theralink"), now: q.active_users_wow.current, prev: q.active_users_wow.prev },
+      { label: say("new clients"), now: q.client_signups.current, prev: q.client_signups.prev },
+      { label: say("new therapists"), now: q.therapist_signups.current, prev: q.therapist_signups.prev },
+    ];
+    return (
+      <>
+        <ConsoleTitle
+          title={week[d.header_health.status] ?? week.amber}
+          sub={joined > before ? say("More people joined than last week.") : joined < before ? say("Fewer people joined than last week.") : say("As many people joined as last week.")}
+        />
+        <ul className={`${box} mb-9 grid grid-cols-3 gap-2`}>
+          {numbers.map((n) => (
+            <li key={n.label} className="min-w-0">
+              <p className="font-display text-[34px] leading-none text-foreground">{n.now}</p>
+              <p className="mt-2 hyphens-auto break-words text-[14px] leading-snug text-foreground">{n.label}</p>
+              <p className="mt-0.5 text-[14px] text-muted-foreground">{say("{{number}} last week", { number: n.prev })}</p>
+            </li>
+          ))}
+        </ul>
+        <Section title={say("Worth doing this week")}>
+          <div className="rounded-[22px] bg-forest px-5 text-[16px] leading-relaxed text-forest-foreground">
+            {d.action_prompts?.length
+              ? <ul className="divide-y divide-forest-foreground/20">{d.action_prompts.map((p) => <li key={p} className="py-4">{p}</li>)}</ul>
+              : <p className="py-4">{say("Nothing special this week. Keep going.")}</p>}
+          </div>
+        </Section>
+        <Section title={say("Look closer")}>
+          <AdminList>
+            {VIEWS.map((v) => <AdminRow key={v} title={titles[v]} sub={subs[v]} onClick={() => setParams({ view: v })} />)}
+          </AdminList>
+        </Section>
+      </>
+    );
+  };
+
+  const pages: Partial<Record<View, (d: DashboardData) => ReactNode>> = {
+    found: (d) => (
+      <>
+        <Section title="This week">
+          <BarList rows={d.acquisition.source_breakdown.map((s) => ({ label: s.source, value: s.count }))} empty="Nobody joined this week." />
+        </Section>
+        <Section title="New people each day"><DailyBars data={d.acquisition.daily_signups_14d} /></Section>
+        <Section title="New people each week">
+          <AdminList>
+            <AdminRow title="This week" value={d.acquisition.three_week_comparison.this_week} />
+            <AdminRow title="Last week" value={d.acquisition.three_week_comparison.last_week} />
+            <AdminRow title="The week before" value={d.acquisition.three_week_comparison.prior_week} />
+          </AdminList>
+        </Section>
+      </>
+    ),
+    use: (d) => (
+      <>
+        <Section title="This week">
+          <AdminList>
+            <AdminRow title="Check-ins" sub={`${d.engagement.checkins_prev_week} last week`} value={d.engagement.checkins_this_week} />
+            <AdminRow title="Talks with Thera" value={d.engagement.ai_conversations_this_week} />
+            <AdminRow title="Session summaries opened" value={d.engagement.digests_opened_this_week} />
+            <AdminRow title="Focus areas changed" value={d.engagement.focus_areas_updated_this_week} />
+            <AdminRow title="Voice notes" value={d.engagement.voice_notes_this_week} />
+          </AdminList>
+        </Section>
+        <Section title="Moments opened this week">
+          <BarList rows={d.engagement.moments_breakdown.map((m) => ({ label: m.kind.replace(/[-_]/g, " "), value: m.count }))} empty="No Moments opened this week." />
+        </Section>
+        <Section title="What people want help with">
+          <BarList rows={d.focus_areas_ranked.slice(0, 15).map((f) => ({ label: f.focus.replace(/[-_]/g, " "), value: f.count }))} empty="Nobody has chosen a focus area yet." />
+        </Section>
+      </>
+    ),
+    return: (d) => (
+      <>
+        <Section title="After joining">
+          <AdminList>
+            <AdminRow title="Came back after a week" sub={humanRate(d.retention.day7_return.numerator, d.retention.day7_return.denominator, "people")} />
+            <AdminRow title="Still here after a month" sub={humanRate(d.retention.day30_return.numerator, d.retention.day30_return.denominator, "people")} />
+            <AdminRow title="Never came back" value={d.retention.never_returned} />
+          </AdminList>
+        </Section>
+        <Section title="Quiet for 7 to 14 days">
+          {d.retention.at_risk.length === 0 ? <p className="px-1 text-[16px] text-foreground">Nobody right now.</p> : (
+            <AdminList>
+              {d.retention.at_risk.map((u) => <AdminRow key={u.user_id} title={u.name} sub={`${u.email}. Last seen: ${fmtRelativeExact(u.last_active_at)}`} />)}
+            </AdminList>
+          )}
+        </Section>
+      </>
+    ),
+    pairs: (d) => (
+      <Section title={`Working together: ${d.quick_stats.live_pairs}`}>
+        {d.pairs.length === 0 ? <p className="px-1 text-[16px] text-foreground">Nobody is connected yet.</p> : (
+          <AdminList>
+            {d.pairs.map((p, i) => (
+              <AdminRow
+                key={i}
+                title={`${p.therapist_name} and ${p.client_name}`}
+                sub={`Connected ${fmtDate(p.connected_at)}. Last shared check-in: ${fmtRelativeExact(p.last_checkin_shared)}. Last session summary: ${fmtRelativeExact(p.last_digest_at)}`}
+                value={p.status === "Active" ? "Active" : "Quiet"}
+              />
+            ))}
+          </AdminList>
+        )}
+      </Section>
+    ),
+    people: (d) => (
+      <>
+        <Section title="Up and running">
+          <AdminList>
+            <AdminRow title="Therapists" value={d.quick_stats.activated_therapists} />
+            <AdminRow title="Clients" value={d.quick_stats.activated_clients} />
+          </AdminList>
+        </Section>
+        <PeopleTable title="Therapists" file="therapists" rows={d.therapists} columns={THERAPIST_COLUMNS} />
+        <PeopleTable title="Clients" file="clients" rows={d.clients} columns={CLIENT_COLUMNS} />
+      </>
+    ),
+  };
+
+  const own: Partial<Record<View, ReactNode>> = {
+    ask: <FounderCopilot />,
+    signup: <FounderSignupJourneys />,
+    live: <FounderLiveUsers />,
+    numbers: <FounderPlatformAnalytics />,
+  };
+  const wide = view && WIDE.includes(view);
 
   return (
-    <div
-      className="min-h-screen font-sans transition-opacity duration-[400ms]"
-      style={{ background: cream, color: forest, opacity: mounted ? 1 : 0, fontFamily: "var(--font-sans)" }}
-    >
-      <div className="max-w-[1400px] mx-auto px-6 py-8">
-
-        {/* ============ Top bar ============ */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              to="/dashboard"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm hover:opacity-70 transition-opacity"
-              style={{ color: taupe }}
-            >
-              <ArrowLeft className="w-4 h-4" /> Back
-            </Link>
-            <h1 className="font-serif text-3xl" style={{ color: forest, fontFamily: "var(--font-display)" }}>
-              Theralink · Founder
-            </h1>
-          </div>
-          <div className="flex items-center gap-3 text-xs" style={{ color: taupe }}>
-            {data?.generated_at && <span>Updated {fmtRelativeExact(data.generated_at)}</span>}
-
-
-
-
-
-
-
-            <Button variant="outline" size="sm"
-              onClick={fetchData}
-              disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-cream transition-colors"
-              style={{ border: `1px solid ${taupeBorder}`, color: forest }}
-            >
-              {loading ? <BrandLoader size="sm" /> : <RefreshCw className="w-3 h-3" />} Refresh
-            </Button>
+    <div className="flex min-h-screen flex-col bg-background">
+      <ConsoleHeader wide={!!wide} loading={loading} onRefresh={() => void fetchData()} />
+      <main className="w-full flex-1 px-5 pb-16 pt-4">
+        <div>
+          <div className={`mx-auto ${wide ? "max-w-2xl lg:max-w-6xl" : "max-w-2xl"}`}>
+            {view && <ConsoleTitle title={titles[view]} />}
+            {view && own[view] ? own[view]
+              : failed ? <LoadFailed onRetry={retry} />
+              : !data ? <div className="flex justify-center py-16 text-sage"><BrandLoader size="md" /></div>
+              : view ? pages[view]?.(data) : home(data)}
           </div>
         </div>
-        <nav className="flex gap-1 mb-8 p-1 rounded-lg overflow-x-auto" style={{ background: "#F2EBE0" }} aria-label="Founder sections">
-          {([["overview","Overview"],["people","People"],["engagement","Engagement & retention"],["live","Live & platform"]] as const).map(([k,label]) => (
-            <button key={k} type="button" onClick={() => setTab(k)}
-              className="flex-1 whitespace-nowrap px-3 py-2 rounded-md text-xs font-medium transition-colors"
-              style={tab === k ? { background: "#fff", color: forest, boxShadow: "0 1px 2px rgba(0,0,0,0.06)" } : { color: taupe }}>
-              {label}
-            </button>
-          ))}
-        </nav>
-        <AdminSectionGuide guideKey={tab} founder />
-
-        {/* ============ Signup journeys (per-person drop-off) ============ */}
-
-
-        {/* ============ Health banner ============ */}
-        {tab === "overview" && (<>
-        {data && (
-          <div
-            className="rounded-md px-5 py-4 mb-8 flex items-center gap-3"
-            style={{ background: headerBg, border: `1px solid ${LIGHT_COLOR[headerLight]}33` }}
-          >
-            <Dot light={headerLight} />
-            <p className="font-serif italic text-lg" style={{ color: forest, fontFamily: "var(--font-display)" }}>
-              {data.header_health.sentence}
-            </p>
-          </div>
-        )}
-
-        {/* ============ AI copilot briefing ============ */}
-        <FounderCopilot />
-        </>)}
-
-        {tab === "live" && (<>
-        <FounderLiveUsers />
-
-        <FounderPlatformAnalytics />
-        <FounderSignupJourneys />
-        </>)}
-
-
-        {error && (
-          <Card className="mb-6"><p style={{ color: terracotta }}>{error}</p></Card>
-        )}
-
-        {loading && !data && (
-          <Card><p style={{ color: taupe }}>Loading…</p></Card>
-        )}
-
-        {data && qs && (
-          <>
-            {tab === "overview" && (<>
-            {/* ============ Quick stats ============ */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
-              <StatCard label="Therapist signups" current={qs.therapist_signups.current} prev={qs.therapist_signups.prev} />
-              <StatCard label="Client signups" current={qs.client_signups.current} prev={qs.client_signups.prev} />
-              <StatCard label="Activated therapists" current={qs.activated_therapists} />
-              <StatCard label="Activated clients" current={qs.activated_clients} />
-              <StatCard label="Live pairs" current={qs.live_pairs} />
-              <StatCard label="Active users (7d)" current={qs.active_users_wow.current} prev={qs.active_users_wow.prev} />
-            </div>
-
-            {/* ============ Acquisition ============ */}
-            <section className="mb-12">
-              <SectionHeader title="Acquisition" insight={ins.acquisition} />
-              <div className="grid md:grid-cols-3 gap-4">
-                <Card>
-                  <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: taupe }}>New this week</div>
-                  <div className="space-y-1 text-sm">
-                    <div className="flex justify-between"><span>Therapists</span><span style={{ color: forest }}>{data.acquisition.new_this_week.therapists}</span></div>
-                    <div className="flex justify-between"><span>Clients</span><span style={{ color: forest }}>{data.acquisition.new_this_week.clients}</span></div>
-                  </div>
-                  <div className="mt-4 pt-3 border-t" style={{ borderColor: taupeBorder }}>
-                    <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: taupe }}>3-week trend</div>
-                    <div className="space-y-1 text-sm">
-                      <div className="flex justify-between"><span>This week</span><span>{data.acquisition.three_week_comparison.this_week}</span></div>
-                      <div className="flex justify-between"><span>Last week</span><span>{data.acquisition.three_week_comparison.last_week}</span></div>
-                      <div className="flex justify-between"><span>Prior week</span><span>{data.acquisition.three_week_comparison.prior_week}</span></div>
-                    </div>
-                  </div>
-                </Card>
-                <Card>
-                  <div className="text-[10px] uppercase tracking-wider mb-3" style={{ color: taupe }}>Signup source (this week)</div>
-                  {data.acquisition.source_breakdown.length === 0 ? (
-                    <p className="text-xs" style={{ color: taupe }}>No signups this week.</p>
-                  ) : (
-                    data.acquisition.source_breakdown.map(s => {
-                      const max = data.acquisition.source_breakdown[0].count;
-                      return <BarRow key={s.source} label={s.source} value={s.count} max={max} color={forest} />;
-                    })
-                  )}
-                </Card>
-                <Card>
-                  <div className="text-[10px] uppercase tracking-wider mb-3" style={{ color: taupe }}>Signups · last 14 days</div>
-                  <DailyChart data={data.acquisition.daily_signups_14d} />
-                  <div className="flex items-center gap-4 mt-3 text-[10px]" style={{ color: taupe }}>
-                    <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-sm" style={{ background: forest }} />Therapists</span>
-                    <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-sm" style={{ background: sage }} />Clients</span>
-                  </div>
-                </Card>
-              </div>
-
-              {/* Per-user signup origin lives in Live presence, not duplicated here. */}
-
-            </section>
-            </>)}
-
-
-            {tab === "people" && (<>
-            {/* ============ Therapist table ============ */}
-            <section className="mb-12">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>Therapists</h2>
-                <button
-                  onClick={() => exportCsv(`therapists-${new Date().toISOString().slice(0,10)}.csv`, sortedTherapists as unknown as Record<string, unknown>[])}
-                  className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md hover:bg-cream"
-                  style={{ border: `1px solid ${taupeBorder}`, color: forest }}
-                >
-                  <Download className="w-3 h-3" /> CSV
-                </button>
-              </div>
-              <div className="md:hidden divide-y divide-border border-y border-border">
-                {sortedTherapists.map((person) => (
-                  <Button key={person.user_id} variant="ghost" onClick={() => setSelectedTherapist(person)} className="h-auto w-full justify-between rounded-none px-0 py-4 text-left whitespace-normal">
-                    <span className="min-w-0 space-y-1"><span className="block text-sm text-foreground break-words">{person.name}</span><span className="block text-xs text-muted-foreground break-all">{person.email}</span><span className="block text-xs text-muted-foreground">Last active: {fmtRelativeExact(person.last_active_at)}</span></span>
-                    <span className="ml-3 shrink-0 text-xs text-muted-foreground">{person.activated ? "Activated" : "Not yet"} <ArrowUpRight className="inline h-3 w-3" /></span>
-                  </Button>
-                ))}
-                {sortedTherapists.length === 0 && <p className="py-6 text-sm text-muted-foreground">No accounts yet.</p>}
-              </div>
-              <Card className="!p-0 overflow-x-auto hidden md:block">
-                <table className="w-full text-sm">
-                  <thead style={{ background: cream, borderBottom: `1px solid ${taupeBorder}` }}>
-                    <tr>
-                      <SortHeader<ThKey> label="Name" k="name" {...thSort} onClick={thSort.toggle} />
-                      <SortHeader<ThKey> label="Email" k="email" {...thSort} onClick={thSort.toggle} />
-                      <SortHeader<ThKey> label="Signed up" k="signed_up" {...thSort} onClick={thSort.toggle} />
-                      <SortHeader<ThKey> label="Last active" k="last_active_at" {...thSort} onClick={thSort.toggle} />
-                      <SortHeader<ThKey> label="Frequency" k="usage_frequency" {...thSort} onClick={thSort.toggle} />
-                      <SortHeader<ThKey> label="Clients" k="clients_connected" {...thSort} onClick={thSort.toggle} />
-                      <SortHeader<ThKey> label="Digests" k="digests_received" {...thSort} onClick={thSort.toggle} />
-                      <SortHeader<ThKey> label="Discoverable" k="discoverability" {...thSort} onClick={thSort.toggle} />
-                      <SortHeader<ThKey> label="Status" k="activated" {...thSort} onClick={thSort.toggle} />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sortedTherapists.map(t => (
-                      <tr key={t.user_id} onClick={() => setSelectedTherapist(t)}
-                        className="cursor-pointer hover:bg-muted/60" style={{ borderBottom: `1px solid ${taupeBorder}` }}>
-                        <td className="px-3 py-2.5">{t.name}</td>
-                        <td className="px-3 py-2.5 text-xs" style={{ color: taupe }}>{t.email}</td>
-                        <td className="px-3 py-2.5 text-xs" style={{ color: taupe }}>{fmtDate(t.signed_up)}</td>
-                        <td className="px-3 py-2.5 text-xs">{fmtRelativeExact(t.last_active_at)}</td>
-                        <td className="px-3 py-2.5 text-xs" style={{ color: frequencyColor(t.usage_frequency) }}>{t.usage_frequency}</td>
-                        <td className="px-3 py-2.5">{t.clients_connected}</td>
-                        <td className="px-3 py-2.5">{t.digests_received}</td>
-                        <td className="px-3 py-2.5 text-xs capitalize" style={{ color: taupe }}>{t.discoverability || "."}</td>
-                        <td className="px-3 py-2.5">
-                          <StatusPill label={t.activated ? "Activated" : "Not yet"} tone={t.activated ? "green" : "amber"} />
-                        </td>
-                      </tr>
-                    ))}
-                    {sortedTherapists.length === 0 && (
-                      <tr><td colSpan={9} className="px-3 py-6 text-center text-sm" style={{ color: taupe }}>No therapists yet.</td></tr>
-                    )}
-                  </tbody>
-                </table>
-              </Card>
-            </section>
-
-            {/* ============ Client table ============ */}
-            <section className="mb-12">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>Clients</h2>
-                <button
-                  onClick={() => exportCsv(`clients-${new Date().toISOString().slice(0,10)}.csv`, sortedClients as unknown as Record<string, unknown>[])}
-                  className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md hover:bg-cream"
-                  style={{ border: `1px solid ${taupeBorder}`, color: forest }}
-                >
-                  <Download className="w-3 h-3" /> CSV
-                </button>
-              </div>
-              <div className="md:hidden divide-y divide-border border-y border-border">
-                {sortedClients.map((person) => (
-                  <Button key={person.user_id} variant="ghost" onClick={() => setSelectedClient(person)} className="h-auto w-full justify-between rounded-none px-0 py-4 text-left whitespace-normal">
-                    <span className="min-w-0 space-y-1"><span className="block text-sm text-foreground break-words">{person.name}</span><span className="block text-xs text-muted-foreground break-all">{person.email}</span><span className="block text-xs text-muted-foreground">Last active: {fmtRelativeExact(person.last_active_at)}</span></span>
-                    <span className="ml-3 shrink-0 text-xs text-muted-foreground">{person.activated ? "Activated" : "Not yet"} <ArrowUpRight className="inline h-3 w-3" /></span>
-                  </Button>
-                ))}
-                {sortedClients.length === 0 && <p className="py-6 text-sm text-muted-foreground">No accounts yet.</p>}
-              </div>
-              <Card className="!p-0 overflow-x-auto hidden md:block">
-                <table className="w-full text-sm">
-                  <thead style={{ background: cream, borderBottom: `1px solid ${taupeBorder}` }}>
-                    <tr>
-                      <SortHeader<ClKey> label="Name" k="name" {...clSort} onClick={clSort.toggle} />
-                      <SortHeader<ClKey> label="Email" k="email" {...clSort} onClick={clSort.toggle} />
-                      <SortHeader<ClKey> label="Signed up" k="signed_up" {...clSort} onClick={clSort.toggle} />
-                      <SortHeader<ClKey> label="Last active" k="last_active_at" {...clSort} onClick={clSort.toggle} />
-                      <SortHeader<ClKey> label="Frequency" k="usage_frequency" {...clSort} onClick={clSort.toggle} />
-                      <SortHeader<ClKey> label="Check-ins" k="checkins_total" {...clSort} onClick={clSort.toggle} />
-                      <SortHeader<ClKey> label="Moments" k="moments_total" {...clSort} onClick={clSort.toggle} />
-                      <SortHeader<ClKey> label="AI chats" k="ai_conversations" {...clSort} onClick={clSort.toggle} />
-                      <SortHeader<ClKey> label="Therapist" k="therapist_connected" {...clSort} onClick={clSort.toggle} />
-                      <SortHeader<ClKey> label="Source" k="source" {...clSort} onClick={clSort.toggle} />
-                      <SortHeader<ClKey> label="Status" k="activated" {...clSort} onClick={clSort.toggle} />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sortedClients.map(c => (
-                      <tr key={c.user_id} onClick={() => setSelectedClient(c)}
-                        className="cursor-pointer hover:bg-muted/60" style={{ borderBottom: `1px solid ${taupeBorder}` }}>
-                        <td className="px-3 py-2.5">{c.name}</td>
-                        <td className="px-3 py-2.5 text-xs" style={{ color: taupe }}>{c.email}</td>
-                        <td className="px-3 py-2.5 text-xs" style={{ color: taupe }}>{fmtDate(c.signed_up)}</td>
-                        <td className="px-3 py-2.5 text-xs">{fmtRelativeExact(c.last_active_at)}</td>
-                        <td className="px-3 py-2.5 text-xs" style={{ color: frequencyColor(c.usage_frequency) }}>{c.usage_frequency}</td>
-                        <td className="px-3 py-2.5">{c.checkins_total}</td>
-                        <td className="px-3 py-2.5">
-                          {c.moments_total}
-                          {c.moments_kinds?.length > 0 && (
-                            <div className="flex flex-wrap gap-1 mt-0.5">
-                              {c.moments_kinds.slice(0, 3).map(k => (
-                                <span key={k} className="text-[9px] px-1 py-0.5 rounded" style={{ background: "#F2EBE0", color: taupe }}>{k}</span>
-                              ))}
-                            </div>
-                          )}
-                        </td>
-                        <td className="px-3 py-2.5">{c.ai_conversations}</td>
-                        <td className="px-3 py-2.5 text-xs">{c.therapist_connected ? "Yes" : "No"}</td>
-                        <td className="px-3 py-2.5 text-xs capitalize" style={{ color: taupe }}>{c.source}</td>
-                        <td className="px-3 py-2.5">
-                          <StatusPill label={c.activated ? "Activated" : "Not yet"} tone={c.activated ? "green" : "amber"} />
-                        </td>
-                      </tr>
-                    ))}
-                    {sortedClients.length === 0 && (
-                      <tr><td colSpan={11} className="px-3 py-6 text-center text-sm" style={{ color: taupe }}>No clients yet.</td></tr>
-                    )}
-                  </tbody>
-                </table>
-              </Card>
-            </section>
-            </>)}
-
-            {/* ============ Engagement ============ */}
-            {tab === "engagement" && (<>
-            <section className="mb-12">
-              <SectionHeader title="Engagement this week" insight={ins.engagement} />
-              <div className="grid md:grid-cols-2 gap-4">
-                <Card>
-                  <div className="text-[10px] uppercase tracking-wider mb-3" style={{ color: taupe }}>Moments tapped</div>
-                  {data.engagement.moments_breakdown.length === 0 ? (
-                    <p className="text-xs" style={{ color: taupe }}>No Moments tapped this week.</p>
-                  ) : (
-                    data.engagement.moments_breakdown.map(m => {
-                      const max = data.engagement.moments_breakdown[0].count;
-                      return <BarRow key={m.kind} label={m.kind} value={m.count} max={max} color={forest} />;
-                    })
-                  )}
-                </Card>
-                <Card>
-                  <div className="text-[10px] uppercase tracking-wider mb-3" style={{ color: taupe }}>Weekly activity</div>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between"><span>Check-ins</span><span>{data.engagement.checkins_this_week} <span className="text-xs" style={{ color: taupe }}>(vs {data.engagement.checkins_prev_week})</span></span></div>
-                    <div className="flex justify-between"><span>Thera AI conversations</span><span>{data.engagement.ai_conversations_this_week}</span></div>
-                    <div className="flex justify-between"><span>Before your session digests opened</span><span>{data.engagement.digests_opened_this_week}</span></div>
-                    <div className="flex justify-between"><span>Focus areas updated</span><span>{data.engagement.focus_areas_updated_this_week}</span></div>
-                    <div className="flex justify-between"><span>Voice notes recorded</span><span>{data.engagement.voice_notes_this_week}</span></div>
-                  </div>
-                </Card>
-              </div>
-            </section>
-
-            {/* ============ Pairs ============ */}
-            <section className="mb-12">
-              <SectionHeader title="Therapist, client pairs" insight={ins.pairs} />
-              <Card className="!p-0 overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead style={{ background: cream, borderBottom: `1px solid ${taupeBorder}` }}>
-                    <tr>
-                      <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Therapist</th>
-                      <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Client</th>
-                      <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Connected</th>
-                      <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Last check in shared</th>
-                      <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Last digest</th>
-                      <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.pairs.map((p, i) => (
-                      <tr key={i} style={{ borderBottom: `1px solid ${taupeBorder}` }}>
-                        <td className="px-3 py-2.5">{p.therapist_name}</td>
-                        <td className="px-3 py-2.5">{p.client_name}</td>
-                        <td className="px-3 py-2.5 text-xs" style={{ color: taupe }}>{fmtDate(p.connected_at)}</td>
-                        <td className="px-3 py-2.5 text-xs">{fmtRelativeExact(p.last_checkin_shared)}</td>
-                        <td className="px-3 py-2.5 text-xs">{fmtRelativeExact(p.last_digest_at)}</td>
-                        <td className="px-3 py-2.5"><StatusPill label={p.status} tone={p.status === "Active" ? "green" : "red"} /></td>
-                      </tr>
-                    ))}
-                    {data.pairs.length === 0 && (
-                      <tr><td colSpan={6} className="px-3 py-6 text-center text-sm" style={{ color: taupe }}>No connected pairs yet.</td></tr>
-                    )}
-                  </tbody>
-                </table>
-              </Card>
-            </section>
-
-            {/* ============ Retention ============ */}
-            <section className="mb-12">
-              <SectionHeader title="Retention" insight={ins.retention} />
-              <div className="grid md:grid-cols-3 gap-4 mb-4">
-                <Card>
-                  <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: taupe }}>Day-7 return</div>
-                  <div className="flex items-center"><Dot light={lightForRate(data.retention.day7_return.numerator, data.retention.day7_return.denominator)} />
-                    <div className="text-sm">{humanRate(data.retention.day7_return.numerator, data.retention.day7_return.denominator, "users")} came back after their first week</div>
-                  </div>
-                </Card>
-                <Card>
-                  <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: taupe }}>Day-30 return</div>
-                  <div className="flex items-center"><Dot light={lightForRate(data.retention.day30_return.numerator, data.retention.day30_return.denominator, 0.25, 0.1)} />
-                    <div className="text-sm">{humanRate(data.retention.day30_return.numerator, data.retention.day30_return.denominator, "users")} are still active after a month</div>
-                  </div>
-                </Card>
-                <Card>
-                  <div className="text-[10px] uppercase tracking-wider mb-2" style={{ color: taupe }}>Never returned</div>
-                  <div className="flex items-center"><Dot light={data.retention.never_returned === 0 ? "green" : data.retention.never_returned < 5 ? "amber" : "red"} />
-                    <div className="text-sm">{data.retention.never_returned} signed up and never came back</div>
-                  </div>
-                </Card>
-              </div>
-              <Card>
-                <div className="text-[10px] uppercase tracking-wider mb-3" style={{ color: taupe }}>At-risk (previously active, silent 7–14 days)</div>
-                {data.retention.at_risk.length === 0 ? (
-                  <p className="text-xs" style={{ color: taupe }}>No at-risk users right now.</p>
-                ) : (
-                  <ul className="space-y-2">
-                    {data.retention.at_risk.map(u => (
-                      <li key={u.user_id} className="flex items-center justify-between text-sm">
-                        <span><Dot light="amber" />{u.name} <span className="text-xs" style={{ color: taupe }}>· {u.email}</span></span>
-                        <span className="text-xs" style={{ color: taupe }}>last seen {fmtRelativeExact(u.last_active_at)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </Card>
-            </section>
-
-            {/* ============ Focus areas ============ */}
-            <section className="mb-12">
-              <SectionHeader title="Focus areas (aggregated)" insight={ins.focus_areas} />
-              <Card>
-                {data.focus_areas_ranked.length === 0 ? (
-                  <p className="text-xs" style={{ color: taupe }}>No focus areas selected yet.</p>
-                ) : (
-                  data.focus_areas_ranked.slice(0, 15).map(f => {
-                    const max = data.focus_areas_ranked[0].count;
-                    return <BarRow key={f.focus} label={f.focus} value={f.count} max={max} color={sage} />;
-                  })
-                )}
-              </Card>
-            </section>
-            </>)}
-
-            {/* ============ Action prompts ============ */}
-            {tab === "overview" && (
-            <section className="mb-12">
-              <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium mb-3" style={{ color: taupe }}>This week, consider</h2>
-              <Card>
-                {data.action_prompts && data.action_prompts.length > 0 ? (
-                  <ul className="space-y-3">
-                    {data.action_prompts.map((p, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm" style={{ color: forest }}>
-                        <span className="mt-1.5 w-1 h-1 rounded-full shrink-0" style={{ background: forest }} />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-sm font-serif italic" style={{ color: forest, fontFamily: "var(--font-display)" }}>
-                    Everything looks good this week. Keep going.
-                  </p>
-                )}
-              </Card>
-            </section>
-            )}
-          </>
-        )}
-      </div>
-
-      {/* ============ Detail drawers ============ */}
-      <Drawer open={!!selectedTherapist} onClose={() => setSelectedTherapist(null)} title={selectedTherapist?.name ?? ""}>
-        {selectedTherapist && (
-          <div className="space-y-3 text-sm">
-            <div><span className="text-xs" style={{ color: taupe }}>Email</span><div>{selectedTherapist.email}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Signed up</span><div>{fmtDate(selectedTherapist.signed_up)}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Last active</span><div>{fmtRelativeExact(selectedTherapist.last_active_at)}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Usage</span><div style={{ color: frequencyColor(selectedTherapist.usage_frequency) }}>{selectedTherapist.usage_frequency}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Clients connected</span><div>{selectedTherapist.clients_connected}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Digests received</span><div>{selectedTherapist.digests_received}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Discoverability</span><div className="capitalize">{selectedTherapist.discoverability || "."}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Source</span><div className="capitalize">{selectedTherapist.source}</div></div>
-            <div><StatusPill label={selectedTherapist.activated ? "Activated" : "Not activated"} tone={selectedTherapist.activated ? "green" : "amber"} /></div>
-          </div>
-        )}
-      </Drawer>
-
-      <Drawer open={!!selectedClient} onClose={() => setSelectedClient(null)} title={selectedClient?.name ?? ""}>
-        {selectedClient && (
-          <div className="space-y-3 text-sm">
-            <div><span className="text-xs" style={{ color: taupe }}>Email</span><div>{selectedClient.email}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Signed up</span><div>{fmtDate(selectedClient.signed_up)}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Last active</span><div>{fmtRelativeExact(selectedClient.last_active_at)}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Usage</span><div style={{ color: frequencyColor(selectedClient.usage_frequency) }}>{selectedClient.usage_frequency}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Check-ins</span><div>{selectedClient.checkins_total}</div></div>
-            <div>
-              <span className="text-xs" style={{ color: taupe }}>Moments ({selectedClient.moments_total})</span>
-              <div className="flex flex-wrap gap-1 mt-1">
-                {selectedClient.moments_kinds?.map(k => (
-                  <span key={k} className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: "#F2EBE0", color: taupe }}>{k}</span>
-                ))}
-              </div>
-            </div>
-            <div><span className="text-xs" style={{ color: taupe }}>AI conversations</span><div>{selectedClient.ai_conversations}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Therapist connected</span><div>{selectedClient.therapist_connected ? "Yes" : "No"}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Source</span><div className="capitalize">{selectedClient.source}</div></div>
-            <div><StatusPill label={selectedClient.activated ? "Activated" : "Not activated"} tone={selectedClient.activated ? "green" : "amber"} /></div>
-          </div>
-        )}
-      </Drawer>
+      </main>
     </div>
   );
 }

@@ -3,90 +3,19 @@
     "title": "Moderations-Dashboard",
     "backToDashboard": "Dashboard"
   },
-  "tabs": {
-    "flags": "Risikokennzeichen",
-    "circles": "Meine Kreise",
-    "strikes": "Verwarnungen",
-    "logs": "Protokolle"
-  },
-  "stats": {
-    "openFlags": "Offene Kennzeichen",
-    "assignedCircles": "Zugewiesene Kreise",
-    "totalStrikes": "Gesamtzahl der Verwarnungen",
-    "resolvedToday": "Heute gelöst"
-  },
   "flags": {
-    "title": "Warteschlange für Risikokennzeichen",
-    "noFlags": "Keine offenen Kennzeichen",
-    "priority": "Priorität",
-    "high": "Hoch",
-    "medium": "Mittel",
-    "low": "Niedrig",
-    "review": "Überprüfen",
     "resolve": "Lösen",
-    "escalate": "An Administrator eskalieren",
-    "user": "Benutzer",
-    "reason": "Grund",
-    "createdAt": "Gekennzeichnet am",
-    "cardLabel": "Risikomeldung",
-    "active": "Aktiv",
-    "userMeta": "Benutzer: {{id}}... • {{date}}",
-    "resolveDialogTitle": "Risikomeldung lösen",
     "resolveDialogDescription": "Fügen Sie Notizen hinzu, wie diese Meldung gelöst wurde.",
     "notesPlaceholder": "Notizen zur Lösung (optional)...",
-    "cancel": "Abbrechen",
     "resolving": "Wird gelöst...",
     "markResolved": "Als gelöst markieren"
   },
-  "circles": {
-    "title": "Zugewiesene Kreise",
-    "noCircles": "Keine zugewiesenen Kreise",
-    "nextSession": "Nächste Sitzung",
-    "members": "Mitglieder",
-    "observe": "Beobachten",
-    "notes": "Sitzungsnotizen"
-  },
-  "strikes": {
-    "title": "Benutzerverwarnungen",
-    "issueStrike": "Verwarnung erteilen",
-    "reason": "Grund",
-    "violationType": "Art des Verstoßes",
-    "user": "Benutzer",
-    "issuedBy": "Ausgestellt von",
-    "issuedAt": "Ausgestellt am",
-    "noStrikes": "Keine Verwarnungen erteilt"
-  },
-  "logs": {
-    "title": "Moderationsprotokolle",
-    "noLogs": "Keine Protokolle",
-    "action": "Aktion",
-    "moderator": "Moderator",
-    "timestamp": "Zeitstempel",
-    "details": "Details"
-  },
-  "violations": {
-    "harassment": "Belästigung",
-    "spam": "Spam",
-    "inappropriateContent": "Unangemessener Inhalt",
-    "privacyViolation": "Verletzung der Privatsphäre",
-    "other": "Sonstiges"
-  },
   "moderatorPage": {
-    "heading": "Moderatorenkonsole",
-    "description": "Kreise verwalten, Meldungen prüfen und die Community sicher halten.",
-    "flagsFull": "Risikomeldungen",
-    "flagsShort": "Meldungen",
     "circles": "Kreise",
-    "strikes": "Verwarnungen",
-    "logs": "Protokolle",
-    "couldNotLoad": "{{what}} konnte nicht geladen werden",
-    "tryAgain": "Bitte versuchen Sie es erneut.",
     "flagResolved": "Meldung bearbeitet",
     "flagResolvedDescription": "Die Risikomeldung wurde als bearbeitet markiert.",
     "genericError": "Fehler",
     "failedToResolveFlag": "Meldung konnte nicht bearbeitet werden.",
-    "strikeAdded": "Verwarnung hinzugefügt",
-    "strikeCount": "Der Nutzer hat jetzt {{count}} Verwarnung(en).",
     "failedToAddStrike": "Verwarnung konnte nicht hinzugefügt werden.",
     "alreadyObserving": "Bereits Beobachter",
     "alreadyObservingDescription": "Sie beobachten diesen Kreis bereits.",
@@ -97,22 +26,7 @@
     "leftCircleDescription": "Sie beobachten diesen Kreis nicht mehr.",
     "failedToLeaveCircle": "Kreis konnte nicht verlassen werden.",
     "noMeetingLink": "Kein Meeting-Link",
-    "noMeetingLinkDescription": "Für diesen Kreis ist kein Meeting-Link verfügbar.",
-    "riskFlagsLoadLabel": "Risikomeldungen",
-    "moderationLogsLoadLabel": "Moderationsprotokolle",
-    "circlesLoadLabel": "Kreise"
-  },
-  "moderatorHeader": {
-    "brand": "Theralink",
-    "roleFull": "Moderator",
-    "roleShort": "Mod",
-    "dashboard": "Dashboard"
-  },
-  "statsGrid": {
-    "activeRiskFlags": "Aktive Risikomeldungen",
-    "activeCircles": "Aktive Kreise",
-    "recentLogs": "Aktuelle Protokolle",
-    "usersWithStrikes": "Nutzer mit Verwarnungen"
+    "noMeetingLinkDescription": "Für diesen Kreis ist kein Meeting-Link verfügbar."
   },
   "moderationLogsTab": {
     "noLogs": "Noch keine Moderationsprotokolle."
@@ -120,12 +34,8 @@
   "moderatorCirclesTab": {
     "noCircles": "Keine Kreise verfügbar."
   },
-  "moderatorFlagsTab": {
-    "noFlags": "Keine aktiven Risikomeldungen. Gute Arbeit!"
-  },
   "observableCircleCard": {
     "observing": "Wird beobachtet",
-    "members": "{{count}}/10",
     "joinMeeting": "Meeting beitreten",
     "leaving": "Wird verlassen...",
     "leave": "Verlassen",
@@ -134,16 +44,9 @@
   },
   "strikeUserCard": {
     "defaultUser": "Nutzer",
-    "strikeCount_one": "{{count}} Verwarnung",
-    "strikeCount_other": "{{count}} Verwarnungen",
-    "addStrike": "Verwarnung hinzufügen",
     "confirmTitle": "Verwarnung hinzufügen",
     "confirmDescription": "Möchten Sie {{name}} wirklich eine Verwarnung erteilen? Aktuell hat diese Person {{count}} Verwarnung(en).",
-    "defaultUserLower": "dieser Nutzer",
     "cancel": "Abbrechen",
     "adding": "Wird hinzugefügt..."
-  },
-  "strikesTab": {
-    "noStrikes": "Keine Nutzer mit Verwarnungen."
   }
 }

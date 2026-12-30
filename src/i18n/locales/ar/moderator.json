@@ -3,90 +3,19 @@
     "title": "لوحة الإشراف",
     "backToDashboard": "لوحة التحكم"
   },
-  "tabs": {
-    "flags": "التنبيهات",
-    "circles": "دوائري",
-    "strikes": "الإنذارات",
-    "logs": "السجلات"
-  },
-  "stats": {
-    "openFlags": "تنبيهات مفتوحة",
-    "assignedCircles": "دوائر معينة",
-    "totalStrikes": "إجمالي الإنذارات",
-    "resolvedToday": "محلولة اليوم"
-  },
   "flags": {
-    "title": "قائمة التنبيهات",
-    "noFlags": "لا توجد تنبيهات مفتوحة",
-    "priority": "الأولوية",
-    "high": "عالية",
-    "medium": "متوسطة",
-    "low": "منخفضة",
-    "review": "مراجعة",
     "resolve": "حل",
-    "escalate": "تصعيد للمسؤول",
-    "user": "المستخدم",
-    "reason": "السبب",
-    "createdAt": "تم الإبلاغ في",
-    "cardLabel": "بلاغ خطر",
-    "active": "نشط",
-    "userMeta": "المستخدم: {{id}}... • {{date}}",
-    "resolveDialogTitle": "حل بلاغ الخطر",
     "resolveDialogDescription": "أضف ملاحظات حول كيفية حل هذا البلاغ.",
     "notesPlaceholder": "ملاحظات الحل (اختياري)...",
-    "cancel": "إلغاء",
     "resolving": "جارٍ الحل...",
     "markResolved": "وضع علامة كمحلول"
   },
-  "circles": {
-    "title": "الدوائر المعينة",
-    "noCircles": "لا توجد دوائر معينة",
-    "nextSession": "الجلسة القادمة",
-    "members": "الأعضاء",
-    "observe": "مراقبة",
-    "notes": "ملاحظات الجلسة"
-  },
-  "strikes": {
-    "title": "إنذارات المستخدمين",
-    "issueStrike": "إصدار إنذار",
-    "reason": "السبب",
-    "violationType": "نوع المخالفة",
-    "user": "المستخدم",
-    "issuedBy": "صدر بواسطة",
-    "issuedAt": "صدر في",
-    "noStrikes": "لا توجد إنذارات صادرة"
-  },
-  "logs": {
-    "title": "سجلات الإشراف",
-    "noLogs": "لا توجد سجلات",
-    "action": "الإجراء",
-    "moderator": "المشرف",
-    "timestamp": "الوقت",
-    "details": "التفاصيل"
-  },
-  "violations": {
-    "harassment": "مضايقة",
-    "spam": "بريد مزعج",
-    "inappropriateContent": "محتوى غير لائق",
-    "privacyViolation": "انتهاك خصوصية",
-    "other": "أخرى"
-  },
   "moderatorPage": {
-    "heading": "لوحة الإشراف",
-    "description": "أدر الدوائر، راجع التنبيهات، وحافظ على أمان المجتمع.",
-    "flagsFull": "تنبيهات المخاطر",
-    "flagsShort": "التنبيهات",
     "circles": "الدوائر",
-    "strikes": "الإنذارات",
-    "logs": "السجلات",
-    "couldNotLoad": "تعذّر تحميل {{what}}",
-    "tryAgain": "يرجى المحاولة مرة أخرى.",
     "flagResolved": "تم حل التنبيه",
     "flagResolvedDescription": "تم وضع علامة على تنبيه المخاطر بأنه محلول.",
     "genericError": "خطأ",
     "failedToResolveFlag": "تعذّر حل التنبيه.",
-    "strikeAdded": "تمت إضافة إنذار",
-    "strikeCount": "لدى المستخدم الآن {{count}} إنذار(ات).",
     "failedToAddStrike": "تعذّرت إضافة الإنذار.",
     "alreadyObserving": "أنت تراقب بالفعل",
     "alreadyObservingDescription": "أنت بالفعل مراقب في هذه الدائرة.",
@@ -97,22 +26,7 @@
     "leftCircleDescription": "لم تعد تراقب هذه الدائرة.",
     "failedToLeaveCircle": "تعذّرت مغادرة الدائرة.",
     "noMeetingLink": "لا يوجد رابط اجتماع",
-    "noMeetingLinkDescription": "رابط الاجتماع غير متاح لهذه الدائرة.",
-    "riskFlagsLoadLabel": "تنبيهات المخاطر",
-    "moderationLogsLoadLabel": "سجلات الإشراف",
-    "circlesLoadLabel": "الدوائر"
-  },
-  "moderatorHeader": {
-    "brand": "Theralink",
-    "roleFull": "مشرف",
-    "roleShort": "مشرف",
-    "dashboard": "لوحة التحكم"
-  },
-  "statsGrid": {
-    "activeRiskFlags": "تنبيهات المخاطر النشطة",
-    "activeCircles": "الدوائر النشطة",
-    "recentLogs": "السجلات الأخيرة",
-    "usersWithStrikes": "المستخدمون ذوو الإنذارات"
+    "noMeetingLinkDescription": "رابط الاجتماع غير متاح لهذه الدائرة."
   },
   "moderationLogsTab": {
     "noLogs": "لا توجد سجلات إشراف بعد."
@@ -120,12 +34,8 @@
   "moderatorCirclesTab": {
     "noCircles": "لا توجد دوائر متاحة."
   },
-  "moderatorFlagsTab": {
-    "noFlags": "لا توجد تنبيهات مخاطر نشطة. عمل رائع!"
-  },
   "observableCircleCard": {
     "observing": "قيد المراقبة",
-    "members": "{{count}}/10",
     "joinMeeting": "انضم إلى الاجتماع",
     "leaving": "جارٍ المغادرة...",
     "leave": "غادر",
@@ -134,20 +44,13 @@
   },
   "strikeUserCard": {
     "defaultUser": "مستخدم",
-    "strikeCount_one": "إنذار واحد",
-    "strikeCount_other": "{{count}} إنذارات",
-    "addStrike": "إضافة إنذار",
     "confirmTitle": "إضافة إنذار",
     "confirmDescription": "هل أنت متأكد أنك تريد إضافة إنذار إلى {{name}}؟ لديه حالياً {{count}} إنذار(ات).",
-    "defaultUserLower": "هذا المستخدم",
     "cancel": "إلغاء",
     "adding": "جارٍ الإضافة...",
     "strikeCount_zero": "{{count}} مخالفة",
     "strikeCount_two": "مخالفتان",
     "strikeCount_few": "{{count}} مخالفات",
     "strikeCount_many": "{{count}} مخالفة"
-  },
-  "strikesTab": {
-    "noStrikes": "لا يوجد مستخدمون لديهم إنذارات."
   }
 }

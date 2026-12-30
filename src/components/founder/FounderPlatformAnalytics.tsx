@@ -4,10 +4,10 @@ import { RefreshCw, ArrowUp, ArrowDown, Minus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import type { TFunction } from 'i18next';
 
-const cream = '#FAF7F2';
-const forest = '#2F4F3E';
-const taupe = '#8A7F72';
-const taupeBorder = '#E3DDD3';
+const cream = 'hsl(var(--card))';
+const forest = 'hsl(var(--foreground))';
+const taupe = 'hsl(var(--muted-foreground))';
+const taupeBorder = 'hsl(var(--card-border))';
 
 type Row = { label: string; count?: number; users?: number; score?: number; avg_score?: number; mood?: number; day?: string };
 
@@ -64,8 +64,8 @@ const SECTION_KEYS: Record<Section, string> = {
 
 function Stat({ label, value, t }: { label: string; value: unknown; t: TFunction }) {
   return (
-    <div className="rounded-md px-4 py-3" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
-      <p className="text-[10px] uppercase tracking-[0.14em]" style={{ color: taupe }}>{label}</p>
+    <div className="rounded-[18px] px-4 py-3" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
+      <p className="text-[14px]" style={{ color: taupe }}>{label}</p>
       <p className="text-2xl font-medium mt-1" style={{ color: forest }}>
         {value === null || value === undefined ? t('founderPlatformAnalytics.notTrackedYet') : String(value)}
       </p>
@@ -87,12 +87,12 @@ function Bars({ title, rows, valueKey = 'count', t }: { title: string; rows: Row
   const max = Math.max(1, ...rows.map((r) => Number(r[valueKey] ?? 0)));
   return (
     <div className="mt-5">
-      <p className="text-[10px] uppercase tracking-[0.14em] mb-2" style={{ color: taupe }}>{title}</p>
+      <p className="text-[14px] mb-2" style={{ color: taupe }}>{title}</p>
       {rows.length === 0 && <p className="text-sm" style={{ color: taupe }}>{t('founderPlatformAnalytics.nothingRecordedYet')}</p>}
       <div className="space-y-1.5">
         {rows.map((r) => (
           <div key={r.label ?? r.day ?? String(r.mood)} className="flex items-center gap-3">
-            <span className="w-40 shrink-0 text-xs truncate" style={{ color: forest }}>
+            <span className="w-40 shrink-0 text-[13px] truncate" style={{ color: forest }}>
               {r.label ?? r.day ?? `Mood ${r.mood}`}
             </span>
             <div className="flex-1 h-2 rounded-full" style={{ background: taupeBorder }}>
@@ -101,7 +101,7 @@ function Bars({ title, rows, valueKey = 'count', t }: { title: string; rows: Row
                 style={{ width: `${(Number(r[valueKey] ?? 0) / max) * 100}%`, background: forest }}
               />
             </div>
-            <span className="w-16 text-right text-xs" style={{ color: taupe }}>{String(r[valueKey] ?? 0)}</span>
+            <span className="w-16 text-right text-[13px]" style={{ color: taupe }}>{String(r[valueKey] ?? 0)}</span>
           </div>
         ))}
       </div>
@@ -112,12 +112,12 @@ function Bars({ title, rows, valueKey = 'count', t }: { title: string; rows: Row
 function Delta({ label, today, yesterday, t }: { label: string; today: number; yesterday: number; t: TFunction }) {
   const diff = today - yesterday;
   const Icon = diff > 0 ? ArrowUp : diff < 0 ? ArrowDown : Minus;
-  const colour = diff > 0 ? '#3F8F65' : diff < 0 ? '#B85A3E' : taupe;
+  const colour = diff > 0 ? 'hsl(var(--sage))' : diff < 0 ? 'hsl(var(--destructive))' : taupe;
   return (
-    <div className="rounded-md px-4 py-3" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
-      <p className="text-[10px] uppercase tracking-[0.14em]" style={{ color: taupe }}>{label.replace(/_/g, ' ')}</p>
+    <div className="rounded-[18px] px-4 py-3" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
+      <p className="text-[14px]" style={{ color: taupe }}>{label.replace(/_/g, ' ')}</p>
       <p className="text-2xl font-medium mt-1" style={{ color: forest }}>{today}</p>
-      <p className="text-xs mt-1 inline-flex items-center gap-1" style={{ color: colour }}>
+      <p className="text-[13px] mt-1 inline-flex items-center gap-1" style={{ color: colour }}>
         <Icon className="w-3 h-3" /> {t('founderPlatformAnalytics.vsYesterday', { diff: Math.abs(diff), yesterday })}
       </p>
     </div>
@@ -249,12 +249,12 @@ export function FounderPlatformAnalytics() {
   return (
     <div className="mb-10">
       <div className="flex items-center justify-between gap-4 mb-3">
-        <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>
+        <h2 className="text-[14px]" style={{ color: taupe }}>
           {t('founderPlatformAnalytics.platformAnalytics')}
         </h2>
         <button
           onClick={() => void load()}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[18px] text-[13px]"
           style={{ border: `1px solid ${taupeBorder}`, color: forest }}
         >
           <RefreshCw className="w-3 h-3" /> {t('founderPlatformAnalytics.refresh')}
@@ -266,7 +266,7 @@ export function FounderPlatformAnalytics() {
           <button
             key={s}
             onClick={() => setSection(s)}
-            className="px-3 py-1 rounded-full text-xs whitespace-nowrap"
+            className="px-3 py-1 rounded-full text-[13px] whitespace-nowrap"
             style={{
               border: `1px solid ${taupeBorder}`,
               background: section === s ? forest : 'transparent',
@@ -278,7 +278,7 @@ export function FounderPlatformAnalytics() {
         ))}
       </div>
 
-      {error && <p className="text-sm" style={{ color: '#B85A3E' }}>{error}</p>}
+      {error && <p className="text-sm" style={{ color: 'hsl(var(--destructive))' }}>{error}</p>}
       {loading && <p className="text-sm" style={{ color: taupe }}>{t('founderPlatformAnalytics.loadingAnalytics')}</p>}
       {body}
 

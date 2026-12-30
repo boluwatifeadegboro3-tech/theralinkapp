@@ -3,88 +3,19 @@
     "title": "Moderatie Dashboard",
     "backToDashboard": "Dashboard"
   },
-  "tabs": {
-    "flags": "Risicovensters",
-    "circles": "Mijn Cirkels",
-    "strikes": "Waarschuwingen",
-    "logs": "Logs"
-  },
-  "stats": {
-    "openFlags": "Openstaande Vensters",
-    "assignedCircles": "Toegewezen Cirkels",
-    "totalStrikes": "Totaal Aantal Waarschuwingen",
-    "resolvedToday": "Vandaag Opgelost"
-  },
   "flags": {
-    "title": "Risicovenster Wachtrij",
-    "noFlags": "Geen openstaande vensters",
-    "priority": "Prioriteit",
-    "high": "Hoog",
-    "medium": "Medium",
-    "low": "Laag",
-    "review": "Beoordelen",
     "resolve": "Oplossen",
-    "escalate": "Escaleren naar Beheerder",
-    "user": "Gebruiker",
-    "reason": "Reden",
-    "createdAt": "Gemarkeerd op",
-    "cardLabel": "Risicovenster",
-    "active": "Actief",
-    "userMeta": "Gebruiker: {{id}}... • {{date}}",
-    "resolveDialogTitle": "Risicovenster Oplossen",
     "resolveDialogDescription": "Voeg notities toe over hoe dit venster is opgelost.",
     "notesPlaceholder": "Oplossingsnotities (optioneel)...",
-    "cancel": "Annuleren",
     "resolving": "Bezig met oplossen...",
     "markResolved": "Markeren als Opgelost"
   },
-  "circles": {
-    "title": "Toegewezen Cirkels",
-    "noCircles": "Geen toegewezen cirkels",
-    "nextSession": "Volgende Sessie",
-    "members": "Leden",
-    "observe": "Observeren",
-    "notes": "Sessienotities"
-  },
-  "strikes": {
-    "title": "Gebruikers Waarschuwingen",
-    "issueStrike": "Geef Waarschuwing",
-    "reason": "Reden",
-    "violationType": "Schendingstype",
-    "user": "Gebruiker",
-    "issuedBy": "Uitgegeven Door",
-    "issuedAt": "Uitgegeven Op",
-    "noStrikes": "Geen waarschuwingen uitgegeven"
-  },
-  "logs": {
-    "title": "Moderatie Logs",
-    "noLogs": "Geen logs",
-    "action": "Actie",
-    "moderator": "Moderator",
-    "timestamp": "Tijdstempel",
-    "details": "Details"
-  },
-  "violations": {
-    "harassment": "Pesterijen",
-    "spam": "Spam",
-    "inappropriateContent": "Ongepaste Inhoud",
-    "privacyViolation": "Privacy Schending",
-    "other": "Anders"
-  },
   "moderatorPage": {
-    "description": "Beheer cirkels, beoordeel meldingen en houd de community veilig.",
-    "flagsFull": "Risicomeldingen",
-    "flagsShort": "Meldingen",
     "circles": "Cirkels",
-    "strikes": "Waarschuwingen",
-    "couldNotLoad": "Kon {{what}} niet laden",
-    "tryAgain": "Probeer het opnieuw.",
     "flagResolved": "Melding afgehandeld",
     "flagResolvedDescription": "De risicomelding is gemarkeerd als afgehandeld.",
     "genericError": "Fout",
     "failedToResolveFlag": "Afhandelen van melding mislukt.",
-    "strikeAdded": "Waarschuwing toegevoegd",
-    "strikeCount": "Deze gebruiker heeft nu {{count}} waarschuwing(en).",
     "failedToAddStrike": "Toevoegen van waarschuwing mislukt.",
     "alreadyObserving": "Al aan het observeren",
     "alreadyObservingDescription": "U bent al waarnemer in deze cirkel.",
@@ -95,24 +26,7 @@
     "leftCircleDescription": "U observeert deze cirkel niet meer.",
     "failedToLeaveCircle": "Verlaten van cirkel mislukt.",
     "noMeetingLink": "Geen meeting-link",
-    "noMeetingLinkDescription": "Er is geen meeting-link beschikbaar voor deze cirkel.",
-    "riskFlagsLoadLabel": "risicomeldingen",
-    "moderationLogsLoadLabel": "moderatielogs",
-    "circlesLoadLabel": "cirkels",
-    "heading": "Moderatorconsole",
-    "logs": "Logs"
-  },
-  "moderatorHeader": {
-    "brand": "Theralink",
-    "roleFull": "Moderator",
-    "roleShort": "Mod",
-    "dashboard": "Dashboard"
-  },
-  "statsGrid": {
-    "activeRiskFlags": "Actieve risicomeldingen",
-    "activeCircles": "Actieve cirkels",
-    "recentLogs": "Recente logs",
-    "usersWithStrikes": "Gebruikers met waarschuwingen"
+    "noMeetingLinkDescription": "Er is geen meeting-link beschikbaar voor deze cirkel."
   },
   "moderationLogsTab": {
     "noLogs": "Nog geen moderatielogs."
@@ -120,11 +34,7 @@
   "moderatorCirclesTab": {
     "noCircles": "Geen cirkels beschikbaar."
   },
-  "moderatorFlagsTab": {
-    "noFlags": "Geen actieve risicomeldingen. Goed gedaan!"
-  },
   "observableCircleCard": {
-    "members": "{{count}}/10",
     "observing": "Observeert",
     "joinMeeting": "Deelnemen aan meeting",
     "leaving": "Verlaten...",
@@ -134,16 +44,9 @@
   },
   "strikeUserCard": {
     "defaultUser": "Gebruiker",
-    "strikeCount_one": "{{count}} waarschuwing",
-    "strikeCount_other": "{{count}} waarschuwingen",
-    "addStrike": "Waarschuwing toevoegen",
     "confirmTitle": "Waarschuwing toevoegen",
     "confirmDescription": "Weet u zeker dat u een waarschuwing wilt toevoegen aan {{name}}? Deze gebruiker heeft momenteel {{count}} waarschuwing(en).",
-    "defaultUserLower": "deze gebruiker",
     "cancel": "Annuleren",
     "adding": "Toevoegen..."
-  },
-  "strikesTab": {
-    "noStrikes": "Geen gebruikers met waarschuwingen."
   }
 }

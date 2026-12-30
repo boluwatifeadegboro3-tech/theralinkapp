@@ -3,90 +3,19 @@
     "title": "Panel moderacji",
     "backToDashboard": "Panel"
   },
-  "tabs": {
-    "flags": "Zgłoszenia ryzyka",
-    "circles": "Moje kręgi",
-    "strikes": "Ostrzeżenia",
-    "logs": "Dziennik"
-  },
-  "stats": {
-    "openFlags": "Otwarte zgłoszenia",
-    "assignedCircles": "Przypisane kręgi",
-    "totalStrikes": "Łączna liczba ostrzeżeń",
-    "resolvedToday": "Rozwiązane dzisiaj"
-  },
   "flags": {
-    "title": "Kolejka zgłoszeń ryzyka",
-    "noFlags": "Brak otwartych zgłoszeń",
-    "priority": "Priorytet",
-    "high": "Wysoki",
-    "medium": "Średni",
-    "low": "Niski",
-    "review": "Przejrzyj",
     "resolve": "Rozwiąż",
-    "escalate": "Eskaluj do administratora",
-    "user": "Użytkownik",
-    "reason": "Powód",
-    "createdAt": "Zgłoszono",
-    "cardLabel": "Zgłoszenie ryzyka",
-    "active": "Aktywne",
-    "userMeta": "Użytkownik: {{id}}... • {{date}}",
-    "resolveDialogTitle": "Rozwiąż zgłoszenie ryzyka",
     "resolveDialogDescription": "Dodaj notatki o tym, jak rozwiązano to zgłoszenie.",
     "notesPlaceholder": "Notatki dotyczące rozwiązania (opcjonalnie)...",
-    "cancel": "Anuluj",
     "resolving": "Rozwiązywanie...",
     "markResolved": "Oznacz jako rozwiązane"
   },
-  "circles": {
-    "title": "Przypisane kręgi",
-    "noCircles": "Brak przypisanych kręgów",
-    "nextSession": "Następna sesja",
-    "members": "Członkowie",
-    "observe": "Obserwuj",
-    "notes": "Notatki z sesji"
-  },
-  "strikes": {
-    "title": "Ostrzeżenia użytkowników",
-    "issueStrike": "Wydaj ostrzeżenie",
-    "reason": "Powód",
-    "violationType": "Rodzaj naruszenia",
-    "user": "Użytkownik",
-    "issuedBy": "Wydane przez",
-    "issuedAt": "Data wydania",
-    "noStrikes": "Nie wydano żadnych ostrzeżeń"
-  },
-  "logs": {
-    "title": "Dziennik moderacji",
-    "noLogs": "Brak wpisów",
-    "action": "Działanie",
-    "moderator": "Moderator",
-    "timestamp": "Znacznik czasu",
-    "details": "Szczegóły"
-  },
-  "violations": {
-    "harassment": "Nękanie",
-    "spam": "Spam",
-    "inappropriateContent": "Niewłaściwa treść",
-    "privacyViolation": "Naruszenie prywatności",
-    "other": "Inne"
-  },
   "moderatorPage": {
-    "heading": "Konsola moderatora",
-    "description": "Zarządzaj kręgami, przeglądaj zgłoszenia i dbaj o bezpieczeństwo społeczności.",
-    "flagsFull": "Zgłoszenia ryzyka",
-    "flagsShort": "Zgłoszenia",
     "circles": "Kręgi",
-    "strikes": "Ostrzeżenia",
-    "logs": "Dzienniki",
-    "couldNotLoad": "Nie udało się wczytać: {{what}}",
-    "tryAgain": "Spróbuj ponownie.",
     "flagResolved": "Zgłoszenie rozwiązane",
     "flagResolvedDescription": "Zgłoszenie ryzyka zostało oznaczone jako rozwiązane.",
     "genericError": "Błąd",
     "failedToResolveFlag": "Nie udało się rozwiązać zgłoszenia.",
-    "strikeAdded": "Dodano ostrzeżenie",
-    "strikeCount": "Użytkownik ma teraz {{count}} ostrzeżeń.",
     "failedToAddStrike": "Nie udało się dodać ostrzeżenia.",
     "alreadyObserving": "Już obserwujesz",
     "alreadyObservingDescription": "Jesteś już obserwatorem/obserwatorką tego kręgu.",
@@ -97,22 +26,7 @@
     "leftCircleDescription": "Nie obserwujesz już tego kręgu.",
     "failedToLeaveCircle": "Nie udało się opuścić kręgu.",
     "noMeetingLink": "Brak linku do spotkania",
-    "noMeetingLinkDescription": "Link do spotkania jest niedostępny dla tego kręgu.",
-    "riskFlagsLoadLabel": "zgłoszenia ryzyka",
-    "moderationLogsLoadLabel": "dzienniki moderacji",
-    "circlesLoadLabel": "kręgi"
-  },
-  "moderatorHeader": {
-    "dashboard": "Panel",
-    "brand": "Theralink",
-    "roleFull": "Moderator",
-    "roleShort": "Mod"
-  },
-  "statsGrid": {
-    "activeRiskFlags": "Aktywne zgłoszenia ryzyka",
-    "activeCircles": "Aktywne kręgi",
-    "recentLogs": "Ostatnie dzienniki",
-    "usersWithStrikes": "Użytkownicy z ostrzeżeniami"
+    "noMeetingLinkDescription": "Link do spotkania jest niedostępny dla tego kręgu."
   },
   "moderationLogsTab": {
     "noLogs": "Brak dzienników moderacji."
@@ -120,32 +34,21 @@
   "moderatorCirclesTab": {
     "noCircles": "Brak dostępnych kręgów."
   },
-  "moderatorFlagsTab": {
-    "noFlags": "Brak aktywnych zgłoszeń ryzyka. Świetna robota!"
-  },
   "observableCircleCard": {
     "observing": "Obserwujesz",
     "joinMeeting": "Dołącz do spotkania",
     "leaving": "Opuszczanie...",
     "leave": "Opuść",
     "joining": "Dołączanie...",
-    "observe": "Obserwuj",
-    "members": "{{count}}/10"
+    "observe": "Obserwuj"
   },
   "strikeUserCard": {
     "defaultUser": "Użytkownik",
-    "strikeCount_one": "{{count}} ostrzeżenie",
-    "strikeCount_other": "{{count}} ostrzeżeń",
-    "addStrike": "Dodaj ostrzeżenie",
     "confirmTitle": "Dodaj ostrzeżenie",
     "confirmDescription": "Czy na pewno chcesz dodać ostrzeżenie użytkownikowi {{name}}? Obecnie ma on/ona {{count}} ostrzeżeń.",
-    "defaultUserLower": "tego użytkownika",
     "cancel": "Anuluj",
     "adding": "Dodawanie...",
     "strikeCount_few": "{{count}} ostrzeżenia",
     "strikeCount_many": "{{count}} ostrzeżeń"
-  },
-  "strikesTab": {
-    "noStrikes": "Brak użytkowników z ostrzeżeniami."
   }
 }

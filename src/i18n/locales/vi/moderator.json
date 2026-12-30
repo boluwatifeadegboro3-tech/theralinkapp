@@ -3,90 +3,19 @@
     "title": "Bảng điều khiển kiểm duyệt",
     "backToDashboard": "Bảng điều khiển"
   },
-  "tabs": {
-    "flags": "Cờ cảnh báo rủi ro",
-    "circles": "Vòng tròn của tôi",
-    "strikes": "Cảnh cáo",
-    "logs": "Nhật ký"
-  },
-  "stats": {
-    "openFlags": "Cờ cảnh báo đang mở",
-    "assignedCircles": "Vòng tròn được phân công",
-    "totalStrikes": "Tổng số cảnh cáo",
-    "resolvedToday": "Đã giải quyết hôm nay"
-  },
   "flags": {
-    "title": "Hàng chờ cờ cảnh báo rủi ro",
-    "noFlags": "Không có cờ cảnh báo nào đang mở",
-    "priority": "Mức độ ưu tiên",
-    "high": "Cao",
-    "medium": "Trung bình",
-    "low": "Thấp",
-    "review": "Xem xét",
     "resolve": "Giải quyết",
-    "escalate": "Chuyển lên quản trị viên",
-    "user": "Người dùng",
-    "reason": "Lý do",
-    "createdAt": "Thời điểm gắn cờ",
-    "cardLabel": "Cờ cảnh báo rủi ro",
-    "active": "Đang hoạt động",
-    "userMeta": "Người dùng: {{id}}... • {{date}}",
-    "resolveDialogTitle": "Giải quyết cờ cảnh báo rủi ro",
     "resolveDialogDescription": "Thêm ghi chú về cách cờ cảnh báo này đã được giải quyết.",
     "notesPlaceholder": "Ghi chú giải quyết (không bắt buộc)...",
-    "cancel": "Hủy",
     "resolving": "Đang giải quyết...",
     "markResolved": "Đánh dấu là đã giải quyết"
   },
-  "circles": {
-    "title": "Vòng tròn được phân công",
-    "noCircles": "Không có vòng tròn nào được phân công",
-    "nextSession": "Buổi tiếp theo",
-    "members": "Thành viên",
-    "observe": "Quan sát",
-    "notes": "Ghi chú buổi"
-  },
-  "strikes": {
-    "title": "Cảnh cáo người dùng",
-    "issueStrike": "Ban hành cảnh cáo",
-    "reason": "Lý do",
-    "violationType": "Loại vi phạm",
-    "user": "Người dùng",
-    "issuedBy": "Ban hành bởi",
-    "issuedAt": "Ban hành lúc",
-    "noStrikes": "Không có cảnh cáo nào được ban hành"
-  },
-  "logs": {
-    "title": "Nhật ký kiểm duyệt",
-    "noLogs": "Không có nhật ký",
-    "action": "Hành động",
-    "moderator": "Kiểm duyệt viên",
-    "timestamp": "Thời gian",
-    "details": "Chi tiết"
-  },
-  "violations": {
-    "harassment": "Quấy rối",
-    "spam": "Thư rác",
-    "inappropriateContent": "Nội dung không phù hợp",
-    "privacyViolation": "Vi phạm quyền riêng tư",
-    "other": "Khác"
-  },
   "moderatorPage": {
-    "heading": "Bảng điều khiển Người kiểm duyệt",
-    "description": "Quản lý các vòng kết nối, xem xét các cảnh báo và giữ an toàn cho cộng đồng.",
-    "flagsFull": "Cảnh báo rủi ro",
-    "flagsShort": "Cảnh báo",
     "circles": "Vòng kết nối",
-    "strikes": "Cảnh cáo",
-    "logs": "Nhật ký",
-    "couldNotLoad": "Không thể tải {{what}}",
-    "tryAgain": "Vui lòng thử lại.",
     "flagResolved": "Đã xử lý cảnh báo",
     "flagResolvedDescription": "Cảnh báo rủi ro đã được đánh dấu là đã xử lý.",
     "genericError": "Lỗi",
     "failedToResolveFlag": "Không thể xử lý cảnh báo.",
-    "strikeAdded": "Đã thêm cảnh cáo",
-    "strikeCount": "Người dùng hiện có {{count}} lần cảnh cáo.",
     "failedToAddStrike": "Không thể thêm cảnh cáo.",
     "alreadyObserving": "Đang theo dõi rồi",
     "alreadyObservingDescription": "Bạn đã là người quan sát trong vòng kết nối này.",
@@ -97,22 +26,7 @@
     "leftCircleDescription": "Bạn không còn theo dõi vòng kết nối này nữa.",
     "failedToLeaveCircle": "Không thể rời vòng kết nối.",
     "noMeetingLink": "Không có liên kết cuộc họp",
-    "noMeetingLinkDescription": "Liên kết cuộc họp không khả dụng cho vòng kết nối này.",
-    "riskFlagsLoadLabel": "cảnh báo rủi ro",
-    "moderationLogsLoadLabel": "nhật ký kiểm duyệt",
-    "circlesLoadLabel": "vòng kết nối"
-  },
-  "moderatorHeader": {
-    "brand": "Theralink",
-    "roleFull": "Người kiểm duyệt",
-    "roleShort": "KD",
-    "dashboard": "Bảng điều khiển"
-  },
-  "statsGrid": {
-    "activeRiskFlags": "Cảnh báo rủi ro đang hoạt động",
-    "activeCircles": "Vòng kết nối đang hoạt động",
-    "recentLogs": "Nhật ký gần đây",
-    "usersWithStrikes": "Người dùng có cảnh cáo"
+    "noMeetingLinkDescription": "Liên kết cuộc họp không khả dụng cho vòng kết nối này."
   },
   "moderationLogsTab": {
     "noLogs": "Chưa có nhật ký kiểm duyệt nào."
@@ -120,12 +34,8 @@
   "moderatorCirclesTab": {
     "noCircles": "Không có vòng kết nối nào khả dụng."
   },
-  "moderatorFlagsTab": {
-    "noFlags": "Không có cảnh báo rủi ro nào đang hoạt động. Làm tốt lắm!"
-  },
   "observableCircleCard": {
     "observing": "Đang theo dõi",
-    "members": "{{count}}/10",
     "joinMeeting": "Tham gia cuộc họp",
     "leaving": "Đang rời...",
     "leave": "Rời khỏi",
@@ -134,16 +44,9 @@
   },
   "strikeUserCard": {
     "defaultUser": "Người dùng",
-    "strikeCount_one": "{{count}} lần cảnh cáo",
-    "strikeCount_other": "{{count}} lần cảnh cáo",
-    "addStrike": "Thêm cảnh cáo",
     "confirmTitle": "Thêm cảnh cáo",
     "confirmDescription": "Bạn có chắc muốn thêm một lần cảnh cáo cho {{name}}? Hiện tại người này có {{count}} lần cảnh cáo.",
-    "defaultUserLower": "người dùng này",
     "cancel": "Hủy",
     "adding": "Đang thêm..."
-  },
-  "strikesTab": {
-    "noStrikes": "Không có người dùng nào bị cảnh cáo."
   }
 }

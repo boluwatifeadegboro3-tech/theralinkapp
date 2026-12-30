@@ -3,90 +3,19 @@
     "title": "审核仪表板",
     "backToDashboard": "仪表板"
   },
-  "tabs": {
-    "flags": "风险标记",
-    "circles": "我的圈子",
-    "strikes": "警告",
-    "logs": "日志"
-  },
-  "stats": {
-    "openFlags": "未处理标记",
-    "assignedCircles": "已分配圈子",
-    "totalStrikes": "总警告数",
-    "resolvedToday": "今日已解决"
-  },
   "flags": {
-    "title": "风险标记队列",
-    "noFlags": "没有未处理的标记",
-    "priority": "优先级",
-    "high": "高",
-    "medium": "中",
-    "low": "低",
-    "review": "审查",
     "resolve": "解决",
-    "escalate": "上报给管理员",
-    "user": "用户",
-    "reason": "原因",
-    "createdAt": "标记时间",
-    "cardLabel": "风险标记",
-    "active": "进行中",
-    "userMeta": "用户：{{id}}... • {{date}}",
-    "resolveDialogTitle": "处理风险标记",
     "resolveDialogDescription": "添加关于此标记如何处理的说明。",
     "notesPlaceholder": "处理说明（可选）...",
-    "cancel": "取消",
     "resolving": "正在处理...",
     "markResolved": "标记为已处理"
   },
-  "circles": {
-    "title": "已分配圈子",
-    "noCircles": "没有已分配的圈子",
-    "nextSession": "下一次会话",
-    "members": "成员",
-    "observe": "观察",
-    "notes": "会话备注"
-  },
-  "strikes": {
-    "title": "用户警告",
-    "issueStrike": "发出警告",
-    "reason": "原因",
-    "violationType": "违规类型",
-    "user": "用户",
-    "issuedBy": "发出人",
-    "issuedAt": "发出时间",
-    "noStrikes": "没有发出警告"
-  },
-  "logs": {
-    "title": "审核日志",
-    "noLogs": "没有日志",
-    "action": "操作",
-    "moderator": "审核员",
-    "timestamp": "时间戳",
-    "details": "详情"
-  },
-  "violations": {
-    "harassment": "骚扰",
-    "spam": "垃圾邮件",
-    "inappropriateContent": "不当内容",
-    "privacyViolation": "隐私侵犯",
-    "other": "其他"
-  },
   "moderatorPage": {
-    "heading": "管理员控制台",
-    "description": "管理圈子、审核标记，共同维护社区安全。",
-    "flagsFull": "风险标记",
-    "flagsShort": "标记",
     "circles": "圈子",
-    "strikes": "违规记录",
-    "logs": "日志",
-    "couldNotLoad": "无法加载{{what}}",
-    "tryAgain": "请重试。",
     "flagResolved": "标记已处理",
     "flagResolvedDescription": "该风险标记已被标记为已处理。",
     "genericError": "出错了",
     "failedToResolveFlag": "处理标记失败。",
-    "strikeAdded": "已添加违规记录",
-    "strikeCount": "该用户目前有 {{count}} 次违规记录。",
     "failedToAddStrike": "添加违规记录失败。",
     "alreadyObserving": "已在观察中",
     "alreadyObservingDescription": "您已经是该圈子的观察员。",
@@ -97,22 +26,7 @@
     "leftCircleDescription": "您不再观察该圈子。",
     "failedToLeaveCircle": "离开圈子失败。",
     "noMeetingLink": "没有会议链接",
-    "noMeetingLinkDescription": "该圈子暂无可用的会议链接。",
-    "riskFlagsLoadLabel": "风险标记",
-    "moderationLogsLoadLabel": "管理日志",
-    "circlesLoadLabel": "圈子"
-  },
-  "moderatorHeader": {
-    "brand": "Theralink",
-    "roleFull": "管理员",
-    "roleShort": "管理",
-    "dashboard": "仪表板"
-  },
-  "statsGrid": {
-    "activeRiskFlags": "活跃风险标记",
-    "activeCircles": "活跃圈子",
-    "recentLogs": "近期日志",
-    "usersWithStrikes": "有违规记录的用户"
+    "noMeetingLinkDescription": "该圈子暂无可用的会议链接。"
   },
   "moderationLogsTab": {
     "noLogs": "暂无管理日志。"
@@ -120,12 +34,8 @@
   "moderatorCirclesTab": {
     "noCircles": "暂无可用圈子。"
   },
-  "moderatorFlagsTab": {
-    "noFlags": "目前没有活跃的风险标记，做得好！"
-  },
   "observableCircleCard": {
     "observing": "观察中",
-    "members": "{{count}}/10",
     "joinMeeting": "加入会议",
     "leaving": "正在离开...",
     "leave": "离开",
@@ -134,16 +44,9 @@
   },
   "strikeUserCard": {
     "defaultUser": "用户",
-    "strikeCount_one": "{{count}} 次违规",
-    "strikeCount_other": "{{count}} 次违规",
-    "addStrike": "添加违规记录",
     "confirmTitle": "添加违规记录",
     "confirmDescription": "确定要为 {{name}} 添加一次违规记录吗？该用户目前有 {{count}} 次违规记录。",
-    "defaultUserLower": "该用户",
     "cancel": "取消",
     "adding": "正在添加..."
-  },
-  "strikesTab": {
-    "noStrikes": "没有用户有违规记录。"
   }
 }

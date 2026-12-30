@@ -3,90 +3,19 @@
     "title": "Tableau de Modération",
     "backToDashboard": "Tableau de bord"
   },
-  "tabs": {
-    "flags": "Alertes",
-    "circles": "Mes Cercles",
-    "strikes": "Avertissements",
-    "logs": "Journaux"
-  },
-  "stats": {
-    "openFlags": "Alertes Ouvertes",
-    "assignedCircles": "Cercles Assignés",
-    "totalStrikes": "Total Avertissements",
-    "resolvedToday": "Résolues Aujourd'hui"
-  },
   "flags": {
-    "title": "File d'Alertes",
-    "noFlags": "Aucune alerte ouverte",
-    "priority": "Priorité",
-    "high": "Haute",
-    "medium": "Moyenne",
-    "low": "Basse",
-    "review": "Examiner",
     "resolve": "Résoudre",
-    "escalate": "Escalader à l'Admin",
-    "user": "Utilisateur",
-    "reason": "Raison",
-    "createdAt": "Signalé Le",
-    "cardLabel": "Signalement à risque",
-    "active": "Actif",
-    "userMeta": "Utilisateur : {{id}}... • {{date}}",
-    "resolveDialogTitle": "Résoudre le signalement à risque",
     "resolveDialogDescription": "Ajoutez des notes sur la façon dont ce signalement a été résolu.",
     "notesPlaceholder": "Notes de résolution (facultatif)...",
-    "cancel": "Annuler",
     "resolving": "Résolution en cours...",
     "markResolved": "Marquer comme résolu"
   },
-  "circles": {
-    "title": "Cercles Assignés",
-    "noCircles": "Aucun cercle assigné",
-    "nextSession": "Prochaine Session",
-    "members": "Membres",
-    "observe": "Observer",
-    "notes": "Notes de Session"
-  },
-  "strikes": {
-    "title": "Avertissements Utilisateurs",
-    "issueStrike": "Émettre un Avertissement",
-    "reason": "Raison",
-    "violationType": "Type de Violation",
-    "user": "Utilisateur",
-    "issuedBy": "Émis Par",
-    "issuedAt": "Émis Le",
-    "noStrikes": "Aucun avertissement émis"
-  },
-  "logs": {
-    "title": "Journaux de Modération",
-    "noLogs": "Aucun journal",
-    "action": "Action",
-    "moderator": "Modérateur",
-    "timestamp": "Horodatage",
-    "details": "Détails"
-  },
-  "violations": {
-    "harassment": "Harcèlement",
-    "spam": "Spam",
-    "inappropriateContent": "Contenu Inapproprié",
-    "privacyViolation": "Violation de Vie Privée",
-    "other": "Autre"
-  },
   "moderatorPage": {
-    "heading": "Console de Modération",
-    "description": "Gérez les cercles, examinez les signalements et veillez à la sécurité de la communauté.",
-    "flagsFull": "Signalements à Risque",
-    "flagsShort": "Signalements",
     "circles": "Cercles",
-    "strikes": "Avertissements",
-    "logs": "Journaux",
-    "couldNotLoad": "Impossible de charger {{what}}",
-    "tryAgain": "Veuillez réessayer.",
     "flagResolved": "Signalement résolu",
     "flagResolvedDescription": "Le signalement à risque a été marqué comme résolu.",
     "genericError": "Erreur",
     "failedToResolveFlag": "Échec de la résolution du signalement.",
-    "strikeAdded": "Avertissement ajouté",
-    "strikeCount": "L'utilisateur a maintenant {{count}} avertissement(s).",
     "failedToAddStrike": "Échec de l'ajout de l'avertissement.",
     "alreadyObserving": "Déjà en observation",
     "alreadyObservingDescription": "Vous êtes déjà observateur dans ce cercle.",
@@ -97,22 +26,7 @@
     "leftCircleDescription": "Vous n'observez plus ce cercle.",
     "failedToLeaveCircle": "Échec de la sortie du cercle.",
     "noMeetingLink": "Aucun lien de réunion",
-    "noMeetingLinkDescription": "Le lien de réunion n'est pas disponible pour ce cercle.",
-    "riskFlagsLoadLabel": "signalements à risque",
-    "moderationLogsLoadLabel": "journaux de modération",
-    "circlesLoadLabel": "cercles"
-  },
-  "moderatorHeader": {
-    "brand": "Theralink",
-    "roleFull": "Modérateur",
-    "roleShort": "Mod",
-    "dashboard": "Tableau de bord"
-  },
-  "statsGrid": {
-    "activeRiskFlags": "Signalements à Risque Actifs",
-    "activeCircles": "Cercles Actifs",
-    "recentLogs": "Journaux Récents",
-    "usersWithStrikes": "Utilisateurs avec Avertissements"
+    "noMeetingLinkDescription": "Le lien de réunion n'est pas disponible pour ce cercle."
   },
   "moderationLogsTab": {
     "noLogs": "Aucun journal de modération pour l'instant."
@@ -120,12 +34,8 @@
   "moderatorCirclesTab": {
     "noCircles": "Aucun cercle disponible."
   },
-  "moderatorFlagsTab": {
-    "noFlags": "Aucun signalement à risque actif. Excellent travail !"
-  },
   "observableCircleCard": {
     "observing": "En observation",
-    "members": "{{count}}/10",
     "joinMeeting": "Rejoindre la Réunion",
     "leaving": "Sortie en cours...",
     "leave": "Quitter",
@@ -134,16 +44,9 @@
   },
   "strikeUserCard": {
     "defaultUser": "Utilisateur",
-    "strikeCount_one": "{{count}} avertissement",
-    "strikeCount_other": "{{count}} avertissements",
-    "addStrike": "Ajouter un Avertissement",
     "confirmTitle": "Ajouter un Avertissement",
     "confirmDescription": "Êtes-vous sûr de vouloir ajouter un avertissement à {{name}} ? Cette personne a actuellement {{count}} avertissement(s).",
-    "defaultUserLower": "cet utilisateur",
     "cancel": "Annuler",
     "adding": "Ajout en cours..."
-  },
-  "strikesTab": {
-    "noStrikes": "Aucun utilisateur avec des avertissements."
   }
 }
