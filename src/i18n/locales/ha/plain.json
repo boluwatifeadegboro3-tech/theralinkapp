@@ -5824,7 +5824,6 @@
   "Your check-ups": "Gwaje-gwajenka",
   "Your other check-ups": "Sauran gwaje-gwajenka",
   "Change client": "Canja abokin hulɗa",
-  "New since last session": "Sabo tun zaman ƙarshe",
   "Nothing new yet.": "Babu wani sabon abu tukuna.",
   "Read the brief": "Karanta taƙaitawa",
   "Send a practice": "Aika atisaye",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Atisaye ya wuce lokaci tun {{when}}",
   "Next session today, {{time}}": "Zama na gaba yau, {{time}}",
   "Next session tomorrow, {{time}}": "Zama na gaba gobe, {{time}}",
-  "Next session {{when}}": "Zama na gaba {{when}}"
+  "Next session {{when}}": "Zama na gaba {{when}}",
+  "Topics": "Batutuwa",
+  "Nothing yet": "Babu komai tukuna",
+  "Could not be checked": "Ba a iya dubawa ba",
+  "Waiting: {{number}}": "Suna jira: {{number}}",
+  "Last: {{date}}": "Na ƙarshe: {{date}}",
+  "Updated: {{date}}": "An sabunta: {{date}}"
 }

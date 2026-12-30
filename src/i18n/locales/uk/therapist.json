@@ -639,13 +639,11 @@
     "joinNow": "Приєднатися до відео",
     "book": "Записати",
     "shareSomething": "Поділитися чимось",
-    "nextSessionLine": "Наступна сесія {{when}}",
     "thisPerson": "ця людина",
     "breadcrumbAria": "Навігаційний шлях",
     "privateLine": "Бачите лише ви",
     "suggestResource": "Запропонувати матеріал",
     "sinceLine": "З {{month}}",
-    "noSessionLine": "Сесію не заброньовано",
     "share": "Поділитися",
     "sectionsAria": "Розділи робочого простору"
   },

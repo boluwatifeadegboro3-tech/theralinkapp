@@ -5824,7 +5824,6 @@
   "Your check-ups": "Tes bilans",
   "Your other check-ups": "Tes autres bilans",
   "Change client": "Changer de client",
-  "New since last session": "Nouveau depuis la dernière séance",
   "Nothing new yet.": "Rien de nouveau pour l'instant.",
   "Read the brief": "Lire la synthèse",
   "Send a practice": "Envoyer un exercice",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Exercice en retard depuis : {{when}}",
   "Next session today, {{time}}": "Prochaine séance aujourd'hui, {{time}}",
   "Next session tomorrow, {{time}}": "Prochaine séance demain, {{time}}",
-  "Next session {{when}}": "Prochaine séance : {{when}}"
+  "Next session {{when}}": "Prochaine séance : {{when}}",
+  "Topics": "Sujets",
+  "Nothing yet": "Rien pour l'instant",
+  "Could not be checked": "Vérification impossible",
+  "Waiting: {{number}}": "En attente : {{number}}",
+  "Last: {{date}}": "Dernière : {{date}}",
+  "Updated: {{date}}": "Mis à jour : {{date}}"
 }

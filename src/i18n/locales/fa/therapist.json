@@ -846,13 +846,11 @@
     "joinNow": "پیوستن به ویدیو",
     "book": "رزرو",
     "shareSomething": "چیزی به اشتراک بگذارید",
-    "nextSessionLine": "جلسهٔ بعدی {{when}}",
     "thisPerson": "این فرد",
     "breadcrumbAria": "مسیر صفحه",
     "privateLine": "خصوصی برای شما",
     "suggestResource": "پیشنهاد یک منبع",
     "sinceLine": "از {{month}}",
-    "noSessionLine": "جلسه‌ای رزرو نشده",
     "share": "اشتراک‌گذاری",
     "sectionsAria": "بخش‌های فضای کاری"
   },

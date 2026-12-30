@@ -846,13 +846,11 @@
     "joinNow": "भिडियोमा सामेल हुनुहोस्",
     "book": "बुक गर्नुहोस्",
     "shareSomething": "केही साझा गर्नुहोस्",
-    "nextSessionLine": "अर्को सत्र {{when}}",
     "thisPerson": "यो व्यक्ति",
     "breadcrumbAria": "पृष्ठको मार्ग",
     "privateLine": "तपाईंका लागि मात्र निजी",
     "suggestResource": "सामग्री सुझाव दिनुहोस्",
     "sinceLine": "{{month}} देखि",
-    "noSessionLine": "कुनै सत्र बुक गरिएको छैन",
     "share": "साझा गर्नुहोस्",
     "sectionsAria": "कार्यक्षेत्रका खण्डहरू"
   },

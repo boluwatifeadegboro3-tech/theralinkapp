@@ -5824,7 +5824,6 @@
   "Your check-ups": "您的檢測",
   "Your other check-ups": "您的其他檢測",
   "Change client": "更換個案",
-  "New since last session": "上次諮商後的新內容",
   "Nothing new yet.": "目前沒有新內容。",
   "Read the brief": "閱讀摘要",
   "Send a practice": "傳送練習",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "練習自 {{when}} 起逾期",
   "Next session today, {{time}}": "下次諮商：今天 {{time}}",
   "Next session tomorrow, {{time}}": "下次諮商：明天 {{time}}",
-  "Next session {{when}}": "下次諮商：{{when}}"
+  "Next session {{when}}": "下次諮商：{{when}}",
+  "Topics": "話題",
+  "Nothing yet": "尚無內容",
+  "Could not be checked": "無法檢查",
+  "Waiting: {{number}}": "待談：{{number}}",
+  "Last: {{date}}": "上次：{{date}}",
+  "Updated: {{date}}": "更新於：{{date}}"
 }

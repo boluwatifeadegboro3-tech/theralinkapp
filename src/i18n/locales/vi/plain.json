@@ -5824,7 +5824,6 @@
   "Your check-ups": "Các bài kiểm tra của bạn",
   "Your other check-ups": "Các bài kiểm tra khác của bạn",
   "Change client": "Đổi thân chủ",
-  "New since last session": "Mới từ phiên trước",
   "Nothing new yet.": "Chưa có gì mới.",
   "Read the brief": "Đọc bản tóm tắt",
   "Send a practice": "Gửi một bài tập",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Bài tập quá hạn từ {{when}}",
   "Next session today, {{time}}": "Buổi tiếp theo hôm nay, {{time}}",
   "Next session tomorrow, {{time}}": "Buổi tiếp theo ngày mai, {{time}}",
-  "Next session {{when}}": "Buổi tiếp theo {{when}}"
+  "Next session {{when}}": "Buổi tiếp theo {{when}}",
+  "Topics": "Chủ đề",
+  "Nothing yet": "Chưa có gì",
+  "Could not be checked": "Không kiểm tra được",
+  "Waiting: {{number}}": "Đang chờ: {{number}}",
+  "Last: {{date}}": "Gần nhất: {{date}}",
+  "Updated: {{date}}": "Cập nhật: {{date}}"
 }

@@ -5824,7 +5824,6 @@
   "Your check-ups": "내 체크업",
   "Your other check-ups": "다른 체크업",
   "Change client": "내담자 바꾸기",
-  "New since last session": "지난 상담 이후 새 소식",
   "Nothing new yet.": "아직 새로운 것이 없어요.",
   "Read the brief": "요약 읽기",
   "Send a practice": "연습 보내기",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "{{when}}부터 연습 기한이 지남",
   "Next session today, {{time}}": "다음 상담 오늘 {{time}}",
   "Next session tomorrow, {{time}}": "다음 상담 내일 {{time}}",
-  "Next session {{when}}": "다음 상담 {{when}}"
+  "Next session {{when}}": "다음 상담 {{when}}",
+  "Topics": "주제",
+  "Nothing yet": "아직 없음",
+  "Could not be checked": "확인할 수 없음",
+  "Waiting: {{number}}": "대기 중: {{number}}",
+  "Last: {{date}}": "마지막: {{date}}",
+  "Updated: {{date}}": "업데이트: {{date}}"
 }

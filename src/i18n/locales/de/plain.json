@@ -5824,7 +5824,6 @@
   "Your check-ups": "Ihre Check-ups",
   "Your other check-ups": "Ihre anderen Check-ups",
   "Change client": "Klient wechseln",
-  "New since last session": "Neu seit der letzten Sitzung",
   "Nothing new yet.": "Noch nichts Neues.",
   "Read the brief": "Überblick lesen",
   "Send a practice": "Übung senden",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Übung überfällig seit {{when}}",
   "Next session today, {{time}}": "Nächste Sitzung heute, {{time}}",
   "Next session tomorrow, {{time}}": "Nächste Sitzung morgen, {{time}}",
-  "Next session {{when}}": "Nächste Sitzung {{when}}"
+  "Next session {{when}}": "Nächste Sitzung {{when}}",
+  "Topics": "Themen",
+  "Nothing yet": "Noch nichts",
+  "Could not be checked": "Konnte nicht geprüft werden",
+  "Waiting: {{number}}": "Offen: {{number}}",
+  "Last: {{date}}": "Zuletzt: {{date}}",
+  "Updated: {{date}}": "Aktualisiert: {{date}}"
 }

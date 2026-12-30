@@ -5824,7 +5824,6 @@
   "Your check-ups": "আপনার চেক-আপ",
   "Your other check-ups": "আপনার অন্যান্য চেক-আপ",
   "Change client": "ক্লায়েন্ট বদলান",
-  "New since last session": "গত সেশনের পর নতুন",
   "Nothing new yet.": "এখনও নতুন কিছু নেই।",
   "Read the brief": "সারসংক্ষেপ পড়ুন",
   "Send a practice": "একটি অনুশীলন পাঠান",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "{{when}} থেকে অনুশীলন বাকি",
   "Next session today, {{time}}": "পরবর্তী সেশন আজ, {{time}}",
   "Next session tomorrow, {{time}}": "পরবর্তী সেশন আগামীকাল, {{time}}",
-  "Next session {{when}}": "পরবর্তী সেশন {{when}}"
+  "Next session {{when}}": "পরবর্তী সেশন {{when}}",
+  "Topics": "বিষয়",
+  "Nothing yet": "এখনও কিছু নেই",
+  "Could not be checked": "যাচাই করা যায়নি",
+  "Waiting: {{number}}": "অপেক্ষায়: {{number}}",
+  "Last: {{date}}": "সর্বশেষ: {{date}}",
+  "Updated: {{date}}": "হালনাগাদ: {{date}}"
 }

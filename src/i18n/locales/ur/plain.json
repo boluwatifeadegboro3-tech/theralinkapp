@@ -5824,7 +5824,6 @@
   "Your check-ups": "آپ کے چیک اپ",
   "Your other check-ups": "آپ کے دوسرے چیک اپ",
   "Change client": "کلائنٹ بدلیں",
-  "New since last session": "پچھلے سیشن کے بعد نیا",
   "Nothing new yet.": "ابھی کچھ نیا نہیں۔",
   "Read the brief": "خلاصہ پڑھیں",
   "Send a practice": "مشق بھیجیں",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "{{when}} سے مشق باقی ہے",
   "Next session today, {{time}}": "اگلا سیشن آج، {{time}}",
   "Next session tomorrow, {{time}}": "اگلا سیشن کل، {{time}}",
-  "Next session {{when}}": "اگلا سیشن {{when}}"
+  "Next session {{when}}": "اگلا سیشن {{when}}",
+  "Topics": "موضوعات",
+  "Nothing yet": "ابھی کچھ نہیں",
+  "Could not be checked": "جانچ نہیں ہو سکی",
+  "Waiting: {{number}}": "منتظر: {{number}}",
+  "Last: {{date}}": "آخری: {{date}}",
+  "Updated: {{date}}": "اپ ڈیٹ: {{date}}"
 }

@@ -5824,7 +5824,6 @@
   "Your check-ups": "แบบเช็กของคุณ",
   "Your other check-ups": "แบบเช็กอื่นของคุณ",
   "Change client": "เปลี่ยนผู้รับบริการ",
-  "New since last session": "ใหม่ตั้งแต่ครั้งก่อน",
   "Nothing new yet.": "ยังไม่มีอะไรใหม่",
   "Read the brief": "อ่านสรุป",
   "Send a practice": "ส่งแบบฝึก",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "แบบฝึกเลยกำหนดตั้งแต่ {{when}}",
   "Next session today, {{time}}": "เซสชันถัดไปวันนี้ {{time}}",
   "Next session tomorrow, {{time}}": "เซสชันถัดไปพรุ่งนี้ {{time}}",
-  "Next session {{when}}": "เซสชันถัดไป {{when}}"
+  "Next session {{when}}": "เซสชันถัดไป {{when}}",
+  "Topics": "หัวข้อ",
+  "Nothing yet": "ยังไม่มีอะไร",
+  "Could not be checked": "ตรวจสอบไม่ได้",
+  "Waiting: {{number}}": "รออยู่: {{number}}",
+  "Last: {{date}}": "ล่าสุด: {{date}}",
+  "Updated: {{date}}": "อัปเดต: {{date}}"
 }

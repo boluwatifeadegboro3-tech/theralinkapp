@@ -5824,7 +5824,6 @@
   "Your check-ups": "మీ చెకప్‌లు",
   "Your other check-ups": "మీ ఇతర చెకప్‌లు",
   "Change client": "క్లయింట్‌ను మార్చండి",
-  "New since last session": "గత సెషన్ తర్వాత కొత్తవి",
   "Nothing new yet.": "ఇంకా కొత్తవి ఏమీ లేవు.",
   "Read the brief": "సారాంశం చదవండి",
   "Send a practice": "ఒక సాధన పంపండి",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "{{when}} నుండి అభ్యాసం ఆలస్యమైంది",
   "Next session today, {{time}}": "తదుపరి సెషన్ ఈరోజు, {{time}}",
   "Next session tomorrow, {{time}}": "తదుపరి సెషన్ రేపు, {{time}}",
-  "Next session {{when}}": "తదుపరి సెషన్ {{when}}"
+  "Next session {{when}}": "తదుపరి సెషన్ {{when}}",
+  "Topics": "అంశాలు",
+  "Nothing yet": "ఇంకా ఏమీ లేదు",
+  "Could not be checked": "తనిఖీ చేయలేకపోయాం",
+  "Waiting: {{number}}": "వేచి ఉన్నవి: {{number}}",
+  "Last: {{date}}": "చివరిది: {{date}}",
+  "Updated: {{date}}": "నవీకరణ: {{date}}"
 }

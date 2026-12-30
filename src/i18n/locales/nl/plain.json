@@ -5824,7 +5824,6 @@
   "Your check-ups": "Je check-ups",
   "Your other check-ups": "Je andere check-ups",
   "Change client": "Andere cliënt",
-  "New since last session": "Nieuw sinds de vorige sessie",
   "Nothing new yet.": "Nog niets nieuws.",
   "Read the brief": "Lees de samenvatting",
   "Send a practice": "Stuur een oefening",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Oefening te laat sinds {{when}}",
   "Next session today, {{time}}": "Volgende sessie vandaag, {{time}}",
   "Next session tomorrow, {{time}}": "Volgende sessie morgen, {{time}}",
-  "Next session {{when}}": "Volgende sessie {{when}}"
+  "Next session {{when}}": "Volgende sessie {{when}}",
+  "Topics": "Onderwerpen",
+  "Nothing yet": "Nog niets",
+  "Could not be checked": "Kon niet worden gecontroleerd",
+  "Waiting: {{number}}": "Wacht: {{number}}",
+  "Last: {{date}}": "Laatste: {{date}}",
+  "Updated: {{date}}": "Bijgewerkt: {{date}}"
 }

@@ -844,13 +844,11 @@
     "joinNow": "Jiunge kwa video",
     "book": "Weka miadi",
     "shareSomething": "Shiriki kitu",
-    "nextSessionLine": "Kipindi kijacho {{when}}",
     "thisPerson": "mtu huyu",
     "breadcrumbAria": "Njia ya kurasa",
     "privateLine": "Ni faragha yako",
     "suggestResource": "Pendekeza nyenzo",
     "sinceLine": "Tangu {{month}}",
-    "noSessionLine": "Hakuna kipindi kilichowekewa miadi",
     "share": "Shiriki",
     "sectionsAria": "Sehemu za nafasi ya kazi"
   },

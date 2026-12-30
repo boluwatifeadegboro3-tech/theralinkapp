@@ -604,13 +604,11 @@
     "joinNow": "Rejoindre la vidéo",
     "book": "Réserver",
     "shareSomething": "Partager quelque chose",
-    "nextSessionLine": "Prochaine séance {{when}}",
     "thisPerson": "cette personne",
     "breadcrumbAria": "Fil d'Ariane",
     "privateLine": "Visible par vous seul",
     "suggestResource": "Suggérer une ressource",
     "sinceLine": "Depuis {{month}}",
-    "noSessionLine": "Aucune séance réservée",
     "share": "Partager",
     "sectionsAria": "Sections de l'espace de travail"
   },

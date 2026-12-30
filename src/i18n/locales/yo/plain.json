@@ -5824,7 +5824,6 @@
   "Your check-ups": "Àwọn àyẹ̀wò rẹ",
   "Your other check-ups": "Àwọn àyẹ̀wò rẹ míì",
   "Change client": "Yí oníbàárà padà",
-  "New since last session": "Tuntun láti ìpàdé tó kọjá",
   "Nothing new yet.": "Kò tíì sí nǹkan tuntun.",
   "Read the brief": "Ka àkópọ̀",
   "Send a practice": "Fi ìdánrawò ránṣẹ́",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Ìdánrawò ti pẹ́ láti {{when}}",
   "Next session today, {{time}}": "Ìpàdé tó kàn lónìí, {{time}}",
   "Next session tomorrow, {{time}}": "Ìpàdé tó kàn lọ́la, {{time}}",
-  "Next session {{when}}": "Ìpàdé tó kàn {{when}}"
+  "Next session {{when}}": "Ìpàdé tó kàn {{when}}",
+  "Topics": "Àwọn kókó",
+  "Nothing yet": "Kò tíì sí nǹkan",
+  "Could not be checked": "A kò lè yẹ̀ ẹ́ wò",
+  "Waiting: {{number}}": "Ó ń dúró: {{number}}",
+  "Last: {{date}}": "Tó kẹ́yìn: {{date}}",
+  "Updated: {{date}}": "A ṣe àtúnṣe: {{date}}"
 }

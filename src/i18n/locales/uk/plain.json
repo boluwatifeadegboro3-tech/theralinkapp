@@ -5824,7 +5824,6 @@
   "Your check-ups": "Ваші перевірки",
   "Your other check-ups": "Інші ваші перевірки",
   "Change client": "Змінити клієнта",
-  "New since last session": "Нове з минулої сесії",
   "Nothing new yet.": "Поки нічого нового.",
   "Read the brief": "Прочитати огляд",
   "Send a practice": "Надіслати вправу",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Вправу прострочено з {{when}}",
   "Next session today, {{time}}": "Наступна сесія сьогодні, {{time}}",
   "Next session tomorrow, {{time}}": "Наступна сесія завтра, {{time}}",
-  "Next session {{when}}": "Наступна сесія: {{when}}"
+  "Next session {{when}}": "Наступна сесія: {{when}}",
+  "Topics": "Теми",
+  "Nothing yet": "Поки нічого",
+  "Could not be checked": "Не вдалося перевірити",
+  "Waiting: {{number}}": "Очікує: {{number}}",
+  "Last: {{date}}": "Остання: {{date}}",
+  "Updated: {{date}}": "Оновлено: {{date}}"
 }

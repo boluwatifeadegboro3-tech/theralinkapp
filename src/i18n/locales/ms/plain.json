@@ -5824,7 +5824,6 @@
   "Your check-ups": "Pemeriksaan anda",
   "Your other check-ups": "Pemeriksaan anda yang lain",
   "Change client": "Tukar klien",
-  "New since last session": "Baharu sejak sesi lepas",
   "Nothing new yet.": "Belum ada yang baharu.",
   "Read the brief": "Baca ringkasan",
   "Send a practice": "Hantar latihan",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Latihan lewat sejak {{when}}",
   "Next session today, {{time}}": "Sesi seterusnya hari ini, {{time}}",
   "Next session tomorrow, {{time}}": "Sesi seterusnya esok, {{time}}",
-  "Next session {{when}}": "Sesi seterusnya {{when}}"
+  "Next session {{when}}": "Sesi seterusnya {{when}}",
+  "Topics": "Topik",
+  "Nothing yet": "Belum ada",
+  "Could not be checked": "Tidak dapat disemak",
+  "Waiting: {{number}}": "Menunggu: {{number}}",
+  "Last: {{date}}": "Terakhir: {{date}}",
+  "Updated: {{date}}": "Dikemas kini: {{date}}"
 }

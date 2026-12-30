@@ -844,13 +844,11 @@
     "joinNow": "Liity videoon",
     "book": "Varaa",
     "shareSomething": "Jaa jotain",
-    "nextSessionLine": "Seuraava istunto {{when}}",
     "thisPerson": "tämä henkilö",
     "breadcrumbAria": "Murupolku",
     "privateLine": "Vain sinulle näkyvä",
     "suggestResource": "Ehdota materiaalia",
     "sinceLine": "{{month}} alkaen",
-    "noSessionLine": "Ei varattua istuntoa",
     "share": "Jaa",
     "sectionsAria": "Työtilan osiot"
   },

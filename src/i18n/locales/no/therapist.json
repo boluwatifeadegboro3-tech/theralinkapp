@@ -844,13 +844,11 @@
     "joinNow": "Bli med på video",
     "book": "Bestill",
     "shareSomething": "Del noe",
-    "nextSessionLine": "Neste samtale {{when}}",
     "thisPerson": "denne personen",
     "breadcrumbAria": "Navigasjonssti",
     "privateLine": "Privat for deg",
     "suggestResource": "Foreslå en ressurs",
     "sinceLine": "Siden {{month}}",
-    "noSessionLine": "Ingen samtale bestilt",
     "share": "Del",
     "sectionsAria": "Deler av arbeidsområdet"
   },

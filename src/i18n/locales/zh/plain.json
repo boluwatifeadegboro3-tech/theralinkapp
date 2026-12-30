@@ -5824,7 +5824,6 @@
   "Your check-ups": "您的自测",
   "Your other check-ups": "您的其他自测",
   "Change client": "更换来访者",
-  "New since last session": "上次咨询后的新内容",
   "Nothing new yet.": "暂无新内容。",
   "Read the brief": "阅读简报",
   "Send a practice": "发送练习",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "练习自 {{when}} 起逾期",
   "Next session today, {{time}}": "下次咨询：今天 {{time}}",
   "Next session tomorrow, {{time}}": "下次咨询：明天 {{time}}",
-  "Next session {{when}}": "下次咨询：{{when}}"
+  "Next session {{when}}": "下次咨询：{{when}}",
+  "Topics": "话题",
+  "Nothing yet": "暂无内容",
+  "Could not be checked": "无法检查",
+  "Waiting: {{number}}": "待谈：{{number}}",
+  "Last: {{date}}": "上次：{{date}}",
+  "Updated: {{date}}": "更新于：{{date}}"
 }

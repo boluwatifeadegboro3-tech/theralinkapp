@@ -604,13 +604,11 @@
     "joinNow": "Deelnemen aan video",
     "book": "Boeken",
     "shareSomething": "Iets delen",
-    "nextSessionLine": "Volgende sessie {{when}}",
     "thisPerson": "deze persoon",
     "breadcrumbAria": "Broodkruimelpad",
     "privateLine": "Alleen voor u",
     "suggestResource": "Een bron voorstellen",
     "sinceLine": "Sinds {{month}}",
-    "noSessionLine": "Geen sessie geboekt",
     "share": "Delen",
     "sectionsAria": "Onderdelen van de werkruimte"
   },

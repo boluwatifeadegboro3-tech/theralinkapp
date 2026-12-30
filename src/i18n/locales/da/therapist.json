@@ -844,13 +844,11 @@
     "joinNow": "Deltag i video",
     "book": "Book",
     "shareSomething": "Del noget",
-    "nextSessionLine": "Næste session {{when}}",
     "thisPerson": "denne person",
     "breadcrumbAria": "Brødkrummesti",
     "privateLine": "Privat for dig",
     "suggestResource": "Foreslå en ressource",
     "sinceLine": "Siden {{month}}",
-    "noSessionLine": "Ingen session booket",
     "share": "Del",
     "sectionsAria": "Sektioner i arbejdsområdet"
   },

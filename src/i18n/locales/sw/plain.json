@@ -5824,7 +5824,6 @@
   "Your check-ups": "Ukaguzi wako",
   "Your other check-ups": "Ukaguzi wako mwingine",
   "Change client": "Badilisha mteja",
-  "New since last session": "Mapya tangu kipindi kilichopita",
   "Nothing new yet.": "Hakuna jipya bado.",
   "Read the brief": "Soma muhtasari",
   "Send a practice": "Tuma zoezi",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Zoezi limechelewa tangu {{when}}",
   "Next session today, {{time}}": "Kikao kijacho leo, {{time}}",
   "Next session tomorrow, {{time}}": "Kikao kijacho kesho, {{time}}",
-  "Next session {{when}}": "Kikao kijacho {{when}}"
+  "Next session {{when}}": "Kikao kijacho {{when}}",
+  "Topics": "Mada",
+  "Nothing yet": "Bado hakuna kitu",
+  "Could not be checked": "Haikuweza kukaguliwa",
+  "Waiting: {{number}}": "Zinasubiri: {{number}}",
+  "Last: {{date}}": "Ya mwisho: {{date}}",
+  "Updated: {{date}}": "Imesasishwa: {{date}}"
 }

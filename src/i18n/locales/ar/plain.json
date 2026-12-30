@@ -5824,7 +5824,6 @@
   "Your check-ups": "فحوصاتك",
   "Your other check-ups": "فحوصاتك الأخرى",
   "Change client": "تغيير العميل",
-  "New since last session": "الجديد منذ الجلسة الماضية",
   "Nothing new yet.": "لا جديد بعد.",
   "Read the brief": "اقرأ الملخص",
   "Send a practice": "إرسال تمرين",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "تمرين متأخر منذ {{when}}",
   "Next session today, {{time}}": "الجلسة القادمة اليوم، {{time}}",
   "Next session tomorrow, {{time}}": "الجلسة القادمة غدًا، {{time}}",
-  "Next session {{when}}": "الجلسة القادمة {{when}}"
+  "Next session {{when}}": "الجلسة القادمة {{when}}",
+  "Topics": "المواضيع",
+  "Nothing yet": "لا شيء بعد",
+  "Could not be checked": "تعذّر التحقق",
+  "Waiting: {{number}}": "في الانتظار: {{number}}",
+  "Last: {{date}}": "الأخيرة: {{date}}",
+  "Updated: {{date}}": "آخر تحديث: {{date}}"
 }

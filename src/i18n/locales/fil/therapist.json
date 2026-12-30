@@ -846,13 +846,11 @@
     "joinNow": "Sumali sa video",
     "book": "Mag-book",
     "shareSomething": "Magbahagi ng isang bagay",
-    "nextSessionLine": "Susunod na session {{when}}",
     "thisPerson": "ang taong ito",
     "breadcrumbAria": "Breadcrumb",
     "privateLine": "Pribado sa iyo",
     "suggestResource": "Magmungkahi ng resource",
     "sinceLine": "Mula {{month}}",
-    "noSessionLine": "Walang naka-book na session",
     "share": "Ibahagi",
     "sectionsAria": "Mga seksyon ng workspace"
   },

@@ -604,13 +604,11 @@
     "joinNow": "ビデオに参加",
     "book": "予約",
     "shareSomething": "何かを共有",
-    "nextSessionLine": "次回のセッション：{{when}}",
     "thisPerson": "この人",
     "breadcrumbAria": "パンくずリスト",
     "privateLine": "あなただけに表示",
     "suggestResource": "資料を提案",
     "sinceLine": "{{month}}から",
-    "noSessionLine": "予約されたセッションはありません",
     "share": "共有",
     "sectionsAria": "ワークスペースの項目"
   },

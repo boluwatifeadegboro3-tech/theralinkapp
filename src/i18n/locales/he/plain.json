@@ -5824,7 +5824,6 @@
   "Your check-ups": "הבדיקות שלך",
   "Your other check-ups": "הבדיקות האחרות שלך",
   "Change client": "החלפת מטופל",
-  "New since last session": "חדש מאז הפגישה הקודמת",
   "Nothing new yet.": "אין עדיין חדש.",
   "Read the brief": "לקריאת התקציר",
   "Send a practice": "שליחת תרגול",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "תרגול באיחור מאז {{when}}",
   "Next session today, {{time}}": "הפגישה הבאה היום, {{time}}",
   "Next session tomorrow, {{time}}": "הפגישה הבאה מחר, {{time}}",
-  "Next session {{when}}": "הפגישה הבאה {{when}}"
+  "Next session {{when}}": "הפגישה הבאה {{when}}",
+  "Topics": "נושאים",
+  "Nothing yet": "עדיין אין כלום",
+  "Could not be checked": "לא ניתן היה לבדוק",
+  "Waiting: {{number}}": "ממתינים: {{number}}",
+  "Last: {{date}}": "אחרונה: {{date}}",
+  "Updated: {{date}}": "עודכן: {{date}}"
 }

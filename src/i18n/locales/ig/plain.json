@@ -5824,7 +5824,6 @@
   "Your check-ups": "Nlele gị",
   "Your other check-ups": "Nlele gị ndị ọzọ",
   "Change client": "Gbanwee onye ahịa",
-  "New since last session": "Ihe ọhụrụ kemgbe nnọkọ ikpeazụ",
   "Nothing new yet.": "Onwebeghị ihe ọhụrụ.",
   "Read the brief": "Gụọ nchịkọta",
   "Send a practice": "Zipu omume",
@@ -6251,5 +6250,11 @@
   "Practice overdue since {{when}}": "Omume agafeela oge kemgbe {{when}}",
   "Next session today, {{time}}": "Nnọkọ na-esote taa, {{time}}",
   "Next session tomorrow, {{time}}": "Nnọkọ na-esote echi, {{time}}",
-  "Next session {{when}}": "Nnọkọ na-esote {{when}}"
+  "Next session {{when}}": "Nnọkọ na-esote {{when}}",
+  "Topics": "Isiokwu",
+  "Nothing yet": "Ọ dịbeghị ihe ọ bụla",
+  "Could not be checked": "Enweghị ike ịlele",
+  "Waiting: {{number}}": "Na-eche: {{number}}",
+  "Last: {{date}}": "Nke ikpeazụ: {{date}}",
+  "Updated: {{date}}": "Emelitere: {{date}}"
 }

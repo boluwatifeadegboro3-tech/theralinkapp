@@ -844,13 +844,11 @@
     "joinNow": "Συμμετοχή με βίντεο",
     "book": "Κράτηση",
     "shareSomething": "Κοινοποιήστε κάτι",
-    "nextSessionLine": "Επόμενη συνεδρία {{when}}",
     "thisPerson": "αυτό το άτομο",
     "breadcrumbAria": "Διαδρομή πλοήγησης",
     "privateLine": "Ιδιωτικό, μόνο για εσάς",
     "suggestResource": "Προτείνετε υλικό",
     "sinceLine": "Από {{month}}",
-    "noSessionLine": "Δεν υπάρχει κλεισμένη συνεδρία",
     "share": "Κοινοποίηση",
     "sectionsAria": "Ενότητες χώρου εργασίας"
   },

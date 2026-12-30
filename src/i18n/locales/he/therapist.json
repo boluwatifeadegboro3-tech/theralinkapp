@@ -849,13 +849,11 @@
     "joinNow": "הצטרפות לווידאו",
     "book": "קביעה",
     "shareSomething": "לשתף משהו",
-    "nextSessionLine": "הפגישה הבאה {{when}}",
     "thisPerson": "האדם הזה",
     "breadcrumbAria": "נתיב ניווט",
     "privateLine": "פרטי ושלכם",
     "suggestResource": "הצעת משאב",
     "sinceLine": "מאז {{month}}",
-    "noSessionLine": "לא נקבעה פגישה",
     "share": "שיתוף",
     "sectionsAria": "חלקי סביבת העבודה"
   },

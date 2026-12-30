@@ -844,13 +844,11 @@
     "joinNow": "Shiga bidiyo",
     "book": "Ajiye zama",
     "shareSomething": "Raba wani abu",
-    "nextSessionLine": "Zama na gaba {{when}}",
     "thisPerson": "wannan mutum",
     "breadcrumbAria": "Hanyar shafi",
     "privateLine": "Sirrinka ne",
     "suggestResource": "Ba da shawarar albarkatu",
     "sinceLine": "Tun {{month}}",
-    "noSessionLine": "Babu zaman da aka ajiye",
     "share": "Raba",
     "sectionsAria": "Sassan wurin aiki"
   },
