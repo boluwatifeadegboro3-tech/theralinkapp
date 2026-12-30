@@ -519,110 +519,16 @@
   "organisationsPage": {
     "metaTitle": "Kurumlar için Theralink",
     "metaDescription": "Üniversiteler ve işyerleri için profesyonel bakıma bağlı, özel ve yapılandırılmış ruhsal iyi oluş desteği.",
-    "navForIndividuals": "Bireyler ve terapistler için",
-    "navGetStarted": "Başlayın",
-    "eyebrow": "Kurumlar için",
-    "heading": "Tüm topluluğunuz için yapılandırılmış iyi oluş desteği.",
     "ctaPrimary": "Kurumunuzu oluşturun",
-    "ctaSecondary": "Bizimle konuşun",
-    "audiences": {
-      "universities": {
-        "title": "Üniversiteler",
-        "body": "Öğrencilere randevular arasında ve mesai saatleri dışında da erişilebilen özel, pratik destek sunun."
-      },
-      "workplaces": {
-        "title": "İşyerleri",
-        "body": "Ekiplere terapötik araçlar, rehberli programlar ve profesyonel bakıma giden net bir yol sunun."
-      },
-      "private": {
-        "title": "Tasarımdan itibaren gizlilik",
-        "body": "Liderler yalnızca anonimleştirilmiş, toplu iyi oluş eğilimlerini görür. Bireysel kayıtlar asla görünmez."
-      }
-    },
-    "featuresHeading": "İnsanlarınızın ihtiyaç duyduğu her şey, tek bir özel alanda",
-    "features": {
-      "trends": {
-        "title": "Toplu iyi oluş eğilimleri",
-        "body": "Kimliği korumak için küçük grupların gizlendiği, topluluğunuzun genel durumunu görün."
-      },
-      "care": {
-        "title": "Gerçek bakıma bağlı",
-        "body": "Üyeler daha fazlasına ihtiyaç duyduklarında kendi kendine yardım araçlarından lisanslı bir terapiste geçebilir."
-      },
-      "seats": {
-        "title": "Basit koltuk yönetimi",
-        "body": "Üyeleri bir kodla davet edin, departmanları düzenleyin ve koltukları tek bir yerden takip edin."
-      },
-      "tools": {
-        "title": "Her gün için araçlar",
-        "body": "Rehberli Right Now egzersizleri, check-in'ler, programlar ve özel bir günlük."
-      }
-    },
-    "howItWorksHeading": "Nasıl çalışır",
-    "steps": {
-      "step1": {
-        "title": "Kurumunuzu oluşturun",
-        "body": "Çalışma alanınızı oluşturun ve kaç koltuğa ihtiyacınız olduğunu seçin."
-      },
-      "step2": {
-        "title": "İnsanlarınızı davet edin",
-        "body": "Bir davet kodu paylaşın. Üyeler kendi hesaplarıyla özel olarak katılır."
-      },
-      "step3": {
-        "title": "Gizlilikle birlikte destek",
-        "body": "Üyeler Theralink'i özgürce kullanır. Siz yalnızca anonimleştirilmiş, birleşik eğilimleri görürsünüz."
-      }
-    },
-    "finalHeading": "Theralink'i kurumunuza getirin",
-    "finalBody": "Theralink bir acil durum hizmeti değildir. Üyelere her zaman yerel acil yardım yolları gösterilir.",
     "v2": {
-      "step2Title": "İnsanlarınızı davet edin",
-      "privacyLabel": "Gizlilik",
-      "howLabel": "Nasıl işler",
-      "priceLabel": "Fiyatlandırma",
       "privacyLink": "Güvenlik ve gizlilik özeti",
       "ctaJoin": "Davet kodum var",
-      "whoUniversities": "Üniversiteler",
-      "whoWorkplaces": "İş yerleri",
-      "whoPublic": "NHS ve kamu sektörü",
       "getMomentTitle": "O anda yardım",
-      "getMomentBody": "En zor dakikalar için yönlendirmeli adımlar.",
-      "getTrendsTitle": "Ekip eğilimleri",
-      "getTrendsBody": "Yalnızca toplamlar. Küçük gruplar gizlenir.",
-      "getCareTitle": "Gerçek bakım",
-      "getCareBody": "Lisanslı bir terapiste giden bir yol.",
-      "getSeatsTitle": "Basit yer yönetimi",
-      "getSeatsBody": "Kodla davet edin. İstediğiniz zaman yer ekleyin.",
-      "step1Title": "Kurulum",
-      "step1Body": "Ad, tür ve yer sayısı. Yaklaşık 2 dakika.",
-      "step2Body": "Tek bir kod paylaşın. Herkes özel olarak katılır.",
-      "step3Title": "Neyin iyi geldiğini görün",
-      "step3Body": "Her hafta ekip eğilimleri; tek tek kayıtlar asla.",
-      "privacy1": "Yöneticiler yalnızca toplamları görür, kayıtları asla",
-      "privacy2": "Şifreli. Yapay zekâ eğitiminde asla kullanılmaz.",
-      "privacy3": "Veri işleme sözleşmesi ve DPIA hazır",
       "navLabel": "Ana",
       "signIn": "Giriş yap",
       "headingA": "Çalışanlarınızın gerçekten",
       "headingB": "kullanacağı iyi oluş desteği.",
-      "trust": "Dakikalar içinde hazır · Ayda £99'dan başlayan fiyatlarla · İstediğiniz zaman iptal edin",
-      "whoTitle": "Topluluğunuz",
-      "whoAccent": "için tasarlandı",
-      "getLabel": "Neler alırsınız",
-      "getTitle": "Her şey",
-      "getAccent": "tek ve özel bir yerde",
-      "howTitle": "Hemen",
-      "howAccent": "yayında",
-      "priceUnit": "10 kişi için aylık",
-      "priceMore": "250 kişiye kadar kişi başı £5.20'den başlar. Daha büyük ekipler için kişi başı £5.50.",
-      "seePlans": "Tüm planları gör",
-      "privacyTitle": "İyi oluşları",
-      "privacyAccent": "kendilerine kalır.",
-      "finalA": "Theralink'i taşıyın",
-      "finalB": "kurumunuza",
-      "notEmergency": "Theralink bir acil yardım hizmeti değildir. Üyeler her zaman yerel kriz hatlarını görür.",
-      "sub": "Zor anlar için hızlı yardım, günlük araçlar ve gerçek bakıma giden bir yol. Siz ekip eğilimlerini görürsünüz, kimsenin kayıtlarını asla görmezsiniz.",
-      "whoLabel": "Kimler için"
+      "notEmergency": "Theralink bir acil yardım hizmeti değildir. Üyeler her zaman yerel kriz hatlarını görür."
     }
   },
   "photoShowcase": {

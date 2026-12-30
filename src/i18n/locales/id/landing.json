@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink untuk organisasi",
     "metaDescription": "Dukungan kesejahteraan mental yang privat dan terstruktur untuk universitas dan tempat kerja, terhubung dengan perawatan profesional.",
-    "navForIndividuals": "Untuk individu & terapis",
-    "navGetStarted": "Mulai",
-    "eyebrow": "Untuk organisasi",
-    "heading": "Dukungan kesejahteraan terstruktur untuk seluruh komunitas Anda.",
     "ctaPrimary": "Siapkan organisasi Anda",
-    "ctaSecondary": "Bicara dengan kami",
-    "audiences": {
-      "universities": {
-        "title": "Universitas",
-        "body": "Berikan mahasiswa dukungan privat dan praktis yang tersedia di antara janji temu dan di luar jam kerja."
-      },
-      "workplaces": {
-        "title": "Tempat kerja",
-        "body": "Tawarkan tim alat terapeutik, program terpandu, dan jalur yang jelas menuju perawatan profesional."
-      },
-      "private": {
-        "title": "Privat sejak dirancang",
-        "body": "Pemimpin hanya melihat tren kesejahteraan agregat dan anonim. Tidak pernah entri individu."
-      }
-    },
-    "featuresHeading": "Semua yang dibutuhkan orang-orang Anda, di satu tempat privat",
-    "features": {
-      "trends": {
-        "title": "Tren kesejahteraan agregat",
-        "body": "Lihat bagaimana komunitas Anda secara keseluruhan, dengan kelompok kecil disembunyikan untuk melindungi identitas."
-      },
-      "care": {
-        "title": "Terhubung dengan perawatan nyata",
-        "body": "Anggota dapat beralih dari alat bantu mandiri ke terapis berlisensi saat mereka membutuhkan lebih banyak."
-      },
-      "seats": {
-        "title": "Manajemen kursi yang sederhana",
-        "body": "Undang anggota dengan kode, atur departemen, dan lacak kursi di satu tempat."
-      },
-      "tools": {
-        "title": "Alat untuk setiap hari",
-        "body": "Latihan Right Now terpandu, check-in, program, dan jurnal pribadi."
-      }
-    },
-    "howItWorksHeading": "Cara kerjanya",
-    "steps": {
-      "step1": {
-        "title": "Siapkan organisasi Anda",
-        "body": "Buat ruang kerja Anda dan pilih berapa banyak kursi yang Anda butuhkan."
-      },
-      "step2": {
-        "title": "Undang orang-orang Anda",
-        "body": "Bagikan kode undangan. Anggota bergabung secara privat dengan akun mereka sendiri."
-      },
-      "step3": {
-        "title": "Dukungan, dengan privasi",
-        "body": "Anggota menggunakan Theralink dengan bebas. Anda hanya melihat tren anonim yang digabungkan."
-      }
-    },
-    "finalHeading": "Bawa Theralink ke organisasi Anda",
-    "finalBody": "Theralink bukan layanan darurat. Anggota selalu ditunjukkan jalur bantuan darurat setempat.",
     "v2": {
-      "step2Title": "Undang orang-orang Anda",
-      "privacyLabel": "Privasi",
-      "howLabel": "Cara kerjanya",
-      "priceLabel": "Harga",
       "privacyLink": "Ikhtisar keamanan dan privasi",
       "ctaJoin": "Saya punya kode undangan",
-      "whoUniversities": "Universitas",
-      "whoWorkplaces": "Tempat kerja",
-      "whoPublic": "NHS dan sektor publik",
       "getMomentTitle": "Bantuan saat itu juga",
-      "getMomentBody": "Langkah terpandu untuk menit-menit tersulit.",
-      "getTrendsTitle": "Tren tim",
-      "getTrendsBody": "Hanya total. Kelompok kecil disembunyikan.",
-      "getCareTitle": "Perawatan nyata",
-      "getCareBody": "Jalan menuju terapis berlisensi.",
-      "getSeatsTitle": "Kursi yang mudah",
-      "getSeatsBody": "Undang dengan kode. Tambah kursi kapan saja.",
-      "step1Title": "Siapkan",
-      "step1Body": "Nama, jenis, dan kursi. Sekitar 2 menit.",
-      "step2Body": "Bagikan satu kode. Setiap orang bergabung secara privat.",
-      "step3Title": "Lihat apa yang membantu",
-      "step3Body": "Tren tim setiap minggu, tidak pernah entri perorangan.",
-      "privacy1": "Pimpinan hanya melihat total, tidak pernah entri",
-      "privacy2": "Terenkripsi. Tidak pernah dipakai untuk melatih AI.",
-      "privacy3": "Perjanjian pemrosesan data dan DPIA tersedia",
       "navLabel": "Utama",
       "signIn": "Masuk",
       "headingA": "Dukungan kesejahteraan yang benar-benar",
       "headingB": "akan dipakai orang-orang Anda.",
-      "trust": "Siap dalam hitungan menit · Mulai £99 per bulan · Batalkan kapan saja",
-      "whoTitle": "Dibuat untuk",
-      "whoAccent": "komunitas Anda",
-      "getLabel": "Yang Anda dapatkan",
-      "getTitle": "Semuanya dalam",
-      "getAccent": "satu tempat privat",
-      "howTitle": "Aktif",
-      "howAccent": "hari ini",
-      "priceUnit": "per bulan untuk 10 orang",
-      "priceMore": "Hingga 250 orang mulai £5.20 per orang. Tim lebih besar £5.50 per orang.",
-      "seePlans": "Lihat semua paket",
-      "privacyTitle": "Kesejahteraan mereka tetap",
-      "privacyAccent": "milik mereka.",
-      "finalA": "Hadirkan Theralink di",
-      "finalB": "organisasi Anda",
-      "notEmergency": "Theralink bukan layanan darurat. Anggota selalu melihat saluran krisis setempat.",
-      "sub": "Bantuan cepat untuk saat sulit, alat harian, dan jalan menuju perawatan nyata. Anda melihat tren tim, tidak pernah entri siapa pun.",
-      "whoLabel": "Untuk siapa"
+      "notEmergency": "Theralink bukan layanan darurat. Anggota selalu melihat saluran krisis setempat."
     }
   },
   "photoShowcase": {

@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink kwa mashirika",
     "metaDescription": "Msaada wa ustawi wa akili wa faragha, uliopangwa kwa vyuo vikuu na mahali pa kazi, uliounganika na utunzaji wa kitaalamu.",
-    "navForIndividuals": "Kwa watu binafsi na watibabu",
-    "navGetStarted": "Anza",
-    "eyebrow": "Kwa mashirika",
-    "heading": "Msaada wa ustawi uliopangwa kwa jamii yako yote.",
     "ctaPrimary": "Weka shirika lako tayari",
-    "ctaSecondary": "Zungumza nasi",
-    "audiences": {
-      "universities": {
-        "title": "Vyuo Vikuu",
-        "body": "Wape wanafunzi msaada wa faragha, wa vitendo ulio pale kati ya miadi na nje ya masaa ya ofisi."
-      },
-      "workplaces": {
-        "title": "Mahali pa Kazi",
-        "body": "Toa timu zana za matibabu, programu zilizoelekezwa na njia wazi ya utunzaji wa kitaalamu."
-      },
-      "private": {
-        "title": "Faragha kwa muundo",
-        "body": "Viongozi wanaona mielekeo ya ustawi iliyokusanywa, isiyo na utambulisho pekee. Kamwe maandishi ya mtu binafsi."
-      }
-    },
-    "featuresHeading": "Kila kitu watu wako wanachokihitaji, mahali pa faragha pamoja",
-    "features": {
-      "trends": {
-        "title": "Mielekeo ya ustawi iliyokusanywa",
-        "body": "Ona jinsi jamii yako inavyofanya kwa ujumla, na vikundi vidogo vimefichwa kulinda utambulisho."
-      },
-      "care": {
-        "title": "Imeunganika na utunzaji halisi",
-        "body": "Wanachama wanaweza kuhama kutoka zana za kujisaidia hadi mtaalamu wa tiba aliye na leseni wanapohitaji zaidi."
-      },
-      "seats": {
-        "title": "Usimamizi rahisi wa nafasi",
-        "body": "Karibisha wanachama kwa msimbo, panga idara na fuatilia nafasi mahali pamoja."
-      },
-      "tools": {
-        "title": "Zana za kila siku",
-        "body": "Mazoezi ya Sasa Hivi yaliyoelekezwa, kujisajili, programu na jarida la faragha."
-      }
-    },
-    "howItWorksHeading": "Jinsi inavyofanya kazi",
-    "steps": {
-      "step1": {
-        "title": "Weka shirika lako tayari",
-        "body": "Tengeneza nafasi yako ya kazi na uchague nafasi ngapi unahitaji."
-      },
-      "step2": {
-        "title": "Karibisha watu wako",
-        "body": "Shiriki msimbo wa mwaliko. Wanachama wanajiunga kwa faragha na akaunti yao wenyewe."
-      },
-      "step3": {
-        "title": "Msaada, na faragha",
-        "body": "Wanachama wanatumia Theralink kwa uhuru. Unaona tu mielekeo iliyokusanywa, isiyo na utambulisho."
-      }
-    },
-    "finalHeading": "Leta Theralink kwenye shirika lako",
-    "finalBody": "Theralink si huduma ya dharura. Wanachama wanaonyeshwa kila wakati njia za msaada wa haraka za eneo lao.",
     "v2": {
-      "step2Title": "Karibisha watu wako",
-      "privacyLabel": "Faragha",
-      "howLabel": "Jinsi inavyofanya kazi",
-      "priceLabel": "Bei",
       "privacyLink": "Muhtasari wa usalama na faragha",
       "ctaJoin": "Nina msimbo wa mwaliko",
-      "whoUniversities": "Vyuo vikuu",
-      "whoWorkplaces": "Mahali pa kazi",
-      "whoPublic": "NHS na sekta ya umma",
       "getMomentTitle": "Msaada papo hapo",
-      "getMomentBody": "Hatua zenye mwongozo kwa dakika ngumu zaidi.",
-      "getTrendsTitle": "Mielekeo ya timu",
-      "getTrendsBody": "Jumla tu. Vikundi vidogo hufichwa.",
-      "getCareTitle": "Huduma halisi",
-      "getCareBody": "Njia ya kumfikia mtaalamu wa tiba mwenye leseni.",
-      "getSeatsTitle": "Nafasi kwa urahisi",
-      "getSeatsBody": "Karibisha kwa msimbo. Ongeza nafasi wakati wowote.",
-      "step1Title": "Anzisha",
-      "step1Body": "Jina, aina na nafasi. Kama dakika 2.",
-      "step2Body": "Shiriki msimbo mmoja. Kila mtu hujiunga kwa faragha.",
-      "step3Title": "Ona kinachosaidia",
-      "step3Body": "Mielekeo ya timu kila wiki, kamwe si maandishi ya mtu binafsi.",
-      "privacy1": "Viongozi huona jumla tu, kamwe si maandishi",
-      "privacy2": "Imesimbwa kwa njia fiche. Haitumiwi kamwe kufundisha AI.",
-      "privacy3": "Mkataba wa uchakataji wa data na DPIA viko tayari",
       "navLabel": "Kuu",
       "signIn": "Ingia",
       "headingA": "Msaada wa ustawi ambao watu wako",
       "headingB": "watautumia kweli.",
-      "trust": "Tayari ndani ya dakika chache · Kuanzia £99 kwa mwezi · Ghairi wakati wowote",
-      "whoTitle": "Imeundwa kwa ajili ya",
-      "whoAccent": "jumuiya yako",
-      "getLabel": "Unachopata",
-      "getTitle": "Kila kitu",
-      "getAccent": "mahali pamoja pa faragha",
-      "howTitle": "Anza kutumia",
-      "howAccent": "leo",
-      "priceUnit": "kwa mwezi kwa watu 10",
-      "priceMore": "Hadi watu 250 kuanzia £5.20 kila mmoja. Timu kubwa zaidi £5.50 kila mmoja.",
-      "seePlans": "Tazama mipango yote",
-      "privacyTitle": "Ustawi wao unabaki",
-      "privacyAccent": "wao wenyewe.",
-      "finalA": "Leta Theralink kwenye",
-      "finalB": "shirika lako",
-      "notEmergency": "Theralink si huduma ya dharura. Wanachama huona daima simu za msaada wa dharura za eneo lao.",
-      "sub": "Msaada wa haraka kwa nyakati ngumu, zana za kila siku na njia ya kufikia huduma halisi. Unaona mielekeo ya timu, kamwe si maandishi ya mtu yeyote.",
-      "whoLabel": "Ni kwa ajili ya nani"
+      "notEmergency": "Theralink si huduma ya dharura. Wanachama huona daima simu za msaada wa dharura za eneo lao."
     }
   },
   "clientLanding": {

@@ -21,7 +21,9 @@ export default function TherapistWelcome() {
       <img src={forestPhoto} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,38,31,.45),rgba(18,38,31,.3)_35%,rgba(18,38,31,.94))]" />
       <p className="px-6 pt-10 font-display text-[26px] md:px-12">Theralink</p>
-      <div className="mt-auto w-full max-w-xl px-6 pb-10 pt-24 md:px-12 md:pb-16">
+      {/* One level down: the app widens any width-capped block placed directly in a page. */}
+      <div className="mt-auto px-6 pb-10 pt-24 md:px-12 md:pb-16">
+        <div className="max-w-md">
         <h1 className="break-words font-display text-[38px] font-normal leading-[1.12] text-white md:text-[48px]">
           {name
             ? withParts(say("You're approved, <name>{{name}}</name>.", { name }), { name: (words) => <em>{words}</em> })
@@ -37,6 +39,7 @@ export default function TherapistWelcome() {
         <Button variant="ghost" className="mt-2 h-12 w-full rounded-full text-[16px] text-white hover:bg-white/10 hover:text-white" onClick={() => navigate('/therapist')}>
           {t('common:errorUi.fallback.goToHome', 'Go to Home')}
         </Button>
+        </div>
       </div>
     </main>
   );

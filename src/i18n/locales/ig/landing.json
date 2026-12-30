@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink maka ụlọ ọrụ",
     "metaDescription": "Nkwado ahụike uche nzuzo, ahaziri maka mahadum na ebe ọrụ, jikọrọ na nlekọta ọkachamara.",
-    "navForIndividuals": "Maka ndị mmadụ & ndị onye nduzi",
-    "navGetStarted": "Malite",
-    "eyebrow": "Maka ụlọ ọrụ",
-    "heading": "Nkwado ahụike ahaziri maka obodo gị niile.",
     "ctaPrimary": "Dozie ụlọ ọrụ gị",
-    "ctaSecondary": "Gwa anyị okwu",
-    "audiences": {
-      "universities": {
-        "title": "Mahadum",
-        "body": "Nye ụmụ akwụkwọ nkwado nzuzo, bara uru nke dị n'etiti oge nnọkọ na n'èzí oge ọrụ."
-      },
-      "workplaces": {
-        "title": "Ebe Ọrụ",
-        "body": "Nye otu akụrụngwa ọgwụgwọ, mmemme nduzi na ụzọ doro anya gaa na nlekọta ọkachamara."
-      },
-      "private": {
-        "title": "Nzuzo site na nhazi",
-        "body": "Ndị ndu na-ahụ naanị usoro ahụike ezoro aha, ezukọtara. Ọ dịghị mgbe ha ga-ahụ ntinye onye ọ bụla."
-      }
-    },
-    "featuresHeading": "Ihe niile ndị gị chọrọ, n'otu ebe nzuzo",
-    "features": {
-      "trends": {
-        "title": "Usoro ahụike ezukọtara",
-        "body": "Hụ otu obodo gị si aga n'ozuzu, ebe e zoro obere otu iji chebe njirimara."
-      },
-      "care": {
-        "title": "Jikọrọ na ezi nlekọta",
-        "body": "Ndị otu nwere ike isite n'akụrụngwa inyeaka onwe gaa n'onye nduzi nwere ikike mgbe ha chọrọ karịa."
-      },
-      "seats": {
-        "title": "Njikwa oche dị mfe",
-        "body": "Kpọọ ndị otu ọnụ site na koodu, haziwe ngalaba ma soro oche n'otu ebe."
-      },
-      "tools": {
-        "title": "Akụrụngwa maka ụbọchị ọ bụla",
-        "body": "Mmega ahụ Right Now nduzi, nnyocha, mmemme na akwụkwọ ndekọ nzuzo."
-      }
-    },
-    "howItWorksHeading": "Otu o si arụ ọrụ",
-    "steps": {
-      "step1": {
-        "title": "Dozie ụlọ ọrụ gị",
-        "body": "Mepụta ebe ọrụ gị ma họrọ ọnụ ọgụgụ oche ị chọrọ."
-      },
-      "step2": {
-        "title": "Kpọọ ndị gị ọnụ",
-        "body": "Kekọrịta koodu ọkpụkpọ ọnụ. Ndị otu na-esonye na nzuzo site n'akaụntụ nke ha."
-      },
-      "step3": {
-        "title": "Kwado, na nzuzo",
-        "body": "Ndị otu na-eji Theralink n'efu. Ị na-ahụ naanị usoro ezukọtara, ezoro aha."
-      }
-    },
-    "finalHeading": "Wetara ụlọ ọrụ gị Theralink",
-    "finalBody": "Theralink abụghị ọrụ mberede. A na-egosi ndị otu ụzọ enyemaka ngwa ngwa mpaghara mgbe niile.",
     "v2": {
-      "step2Title": "Kpọọ ndị gị ọnụ",
-      "privacyLabel": "Nzuzo",
-      "howLabel": "Otú o si arụ ọrụ",
-      "priceLabel": "Ọnụ ahịa",
       "privacyLink": "Nchịkọta nchekwa na nzuzo",
       "ctaJoin": "Enwere m koodu ịkpọ òkù",
-      "whoUniversities": "Mahadum",
-      "whoWorkplaces": "Ebe ọrụ",
-      "whoPublic": "NHS na ngalaba ọha",
       "getMomentTitle": "Enyemaka n'oge ahụ",
-      "getMomentBody": "Nzọụkwụ nduzi maka nkeji ndị kacha sie ike.",
-      "getTrendsTitle": "Otú ihe si aga n'otu",
-      "getTrendsBody": "Naanị mkpokọta. A na-ezo obere otu.",
-      "getCareTitle": "Ezigbo nlekọta",
-      "getCareBody": "Ụzọ ị ga-esi ruo onye nduzi ahụike uche nwere ikike.",
-      "getSeatsTitle": "Oche dị mfe",
-      "getSeatsBody": "Jiri koodu kpọọ ndị mmadụ. Tinye oche oge ọ bụla.",
-      "step1Title": "Hazie",
-      "step1Body": "Aha, ụdị na oche. Ihe dịka nkeji 2.",
-      "step2Body": "Kekọrịta otu koodu. Onye ọ bụla na-esonye na nzuzo.",
-      "step3Title": "Hụ ihe na-enyere aka",
-      "step3Body": "Otú ihe si aga n'otu kwa izu, ọ dịghị mgbe ọ bụ ndekọ nke otu onye.",
-      "privacy1": "Ndị ndú na-ahụ naanị mkpokọta, ọ dịghị mgbe ha na-ahụ ndekọ",
-      "privacy2": "E ji enkrypshọn chekwaa ya. A naghị eji ya azụ AI ma ọlị.",
-      "privacy3": "Nkwekọrịta nhazi data na DPIA dị njikere",
       "navLabel": "Isi",
       "signIn": "Banye",
       "headingA": "Nkwado ọdịmma nke ndị gị",
       "headingB": "ga-eji n'ezie.",
-      "trust": "Njikere n'ime nkeji ole na ole · Site na £99 kwa ọnwa · Kagbuo oge ọ bụla",
-      "whoTitle": "Emere ya maka",
-      "whoAccent": "obodo gị",
-      "getLabel": "Ihe ị ga-enweta",
-      "getTitle": "Ihe niile n'ime",
-      "getAccent": "otu ebe nzuzo",
-      "howTitle": "Malite iji ya",
-      "howAccent": "taa",
-      "priceUnit": "kwa ọnwa maka mmadụ 10",
-      "priceMore": "Ruo mmadụ 250 site na £5.20 kwa onye. Otu ndị buru ibu karịa £5.50 kwa onye.",
-      "seePlans": "Lee atụmatụ niile",
-      "privacyTitle": "Ọdịmma ha na-abụ",
-      "privacyAccent": "nke ha.",
-      "finalA": "Weta Theralink",
-      "finalB": "n'ụlọ ọrụ gị",
-      "notEmergency": "Theralink abụghị ọrụ mberede. Ndị otu na-ahụ ahịrị mberede nke mpaghara ha mgbe niile.",
-      "sub": "Enyemaka ngwa ngwa maka oge siri ike, ngwá ọrụ kwa ụbọchị na ụzọ ruo ezigbo nlekọta. Ị na-ahụ otú ihe si aga n'otu, ọ dịghị mgbe ị na-ahụ ndekọ onye ọ bụla.",
-      "whoLabel": "Ndị ọ bụ maka ha"
+      "notEmergency": "Theralink abụghị ọrụ mberede. Ndị otu na-ahụ ahịrị mberede nke mpaghara ha mgbe niile."
     }
   },
   "clientLanding": {

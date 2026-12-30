@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "面向機構的 Theralink",
     "metaDescription": "面向大學和職場的私密、結構化心理健康支援，與專業護理相連線。",
-    "navForIndividuals": "面向個人和治療師",
-    "navGetStarted": "開始使用",
-    "eyebrow": "面向機構",
-    "heading": "為您的整個社群提供結構化的健康支援。",
     "ctaPrimary": "設定您的機構",
-    "ctaSecondary": "聯絡我們",
-    "audiences": {
-      "universities": {
-        "title": "大學",
-        "body": "為學生提供私密、實用的支援，在預約之間和辦公時間之外也能隨時獲得。"
-      },
-      "workplaces": {
-        "title": "職場",
-        "body": "為團隊提供心理療愈工具、引導式專案以及通往專業護理的清晰路徑。"
-      },
-      "private": {
-        "title": "從設計之初就保護隱私",
-        "body": "管理者只能看到匿名的、彙總的健康趨勢，絕不會看到個人條目。"
-      }
-    },
-    "featuresHeading": "您的成員所需的一切，盡在一個私密空間",
-    "features": {
-      "trends": {
-        "title": "彙總的健康趨勢",
-        "body": "檢視您整個社群的總體狀況，小群體資料會被隱藏以保護身份。"
-      },
-      "care": {
-        "title": "與真實護理相連線",
-        "body": "當成員需要更多幫助時，可以從自助工具過渡到持證治療師。"
-      },
-      "seats": {
-        "title": "簡單的席位管理",
-        "body": "使用邀請碼邀請成員，整理部門，並在一處跟蹤席位。"
-      },
-      "tools": {
-        "title": "每日可用的工具",
-        "body": "引導式 Right Now 練習、打卡、專案以及私密日記。"
-      }
-    },
-    "howItWorksHeading": "運作方式",
-    "steps": {
-      "step1": {
-        "title": "設定您的機構",
-        "body": "建立您的工作區，並選擇所需的席位數量。"
-      },
-      "step2": {
-        "title": "邀請您的成員",
-        "body": "分享邀請碼。成員使用自己的帳戶私密加入。"
-      },
-      "step3": {
-        "title": "有隱私保障的支援",
-        "body": "成員自由使用 Theralink。您只能看到匿名化、合併後的趨勢。"
-      }
-    },
-    "finalHeading": "將 Theralink 帶入您的機構",
-    "finalBody": "Theralink 不是緊急服務。成員始終會看到當地的緊急求助途徑。",
     "v2": {
-      "step2Title": "邀請您的成員",
-      "privacyLabel": "隱私",
-      "howLabel": "如何運作",
-      "priceLabel": "價格",
       "privacyLink": "安全與隱私總覽",
       "ctaJoin": "我有邀請碼",
-      "whoUniversities": "大學",
-      "whoWorkplaces": "職場",
-      "whoPublic": "NHS 與公部門",
       "getMomentTitle": "當下的協助",
-      "getMomentBody": "陪你度過最難熬幾分鐘的引導步驟。",
-      "getTrendsTitle": "團隊趨勢",
-      "getTrendsBody": "只顯示總計。人數少的群組會隱藏。",
-      "getCareTitle": "真正的照護",
-      "getCareBody": "通往持照治療師的管道。",
-      "getSeatsTitle": "簡單的席次",
-      "getSeatsBody": "用代碼邀請。可隨時增加席次。",
-      "step1Title": "設定",
-      "step1Body": "名稱、類型和席次。約 2 分鐘。",
-      "step2Body": "分享一組代碼。每個人私下加入。",
-      "step3Title": "看看什麼有幫助",
-      "step3Body": "每週的團隊趨勢，絕不顯示個人記錄。",
-      "privacy1": "主管只能看到總計，絕不會看到記錄",
-      "privacy2": "經過加密。絕不用於訓練 AI。",
-      "privacy3": "資料處理協議與 DPIA 皆已備妥",
       "navLabel": "主要",
       "signIn": "登入",
       "headingA": "成員真正會用的",
       "headingB": "身心健康支持。",
-      "trust": "幾分鐘即可啟用 · 每月 £99 起 · 可隨時取消",
-      "whoTitle": "專為",
-      "whoAccent": "你的社群打造",
-      "getLabel": "你會得到什麼",
-      "getTitle": "所有功能都在",
-      "getAccent": "一個私密的地方",
-      "howTitle": "今天就能",
-      "howAccent": "上線",
-      "priceUnit": "每月，10 人",
-      "priceMore": "最多 250 人，每人 £5.20 起。更大的團隊每人 £5.50。",
-      "seePlans": "查看所有方案",
-      "privacyTitle": "成員的身心狀態，",
-      "privacyAccent": "仍然屬於自己。",
-      "finalA": "把 Theralink 帶進",
-      "finalB": "你的組織",
-      "notEmergency": "Theralink 不是緊急服務。成員隨時可以看到當地的危機專線。",
-      "sub": "難熬時刻的即時協助、日常工具，以及通往真正照護的管道。你看到的是團隊趨勢，絕不是任何人的記錄。",
-      "whoLabel": "適用對象"
+      "notEmergency": "Theralink 不是緊急服務。成員隨時可以看到當地的危機專線。"
     }
   },
   "clientLanding": {

@@ -519,110 +519,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink voor organisaties",
     "metaDescription": "Privé, gestructureerde ondersteuning voor mentaal welzijn voor universiteiten en werkplekken, verbonden met professionele zorg.",
-    "navForIndividuals": "Voor individuen & therapeuten",
-    "navGetStarted": "Aan de slag",
-    "eyebrow": "Voor organisaties",
-    "heading": "Gestructureerde welzijnsondersteuning voor uw hele gemeenschap.",
     "ctaPrimary": "Richt uw organisatie in",
-    "ctaSecondary": "Neem contact op",
-    "audiences": {
-      "universities": {
-        "title": "Universiteiten",
-        "body": "Bied studenten privé, praktische ondersteuning die er is tussen afspraken door en buiten kantooruren."
-      },
-      "workplaces": {
-        "title": "Werkplekken",
-        "body": "Bied teams therapeutische tools, begeleide programma's en een duidelijke route naar professionele zorg."
-      },
-      "private": {
-        "title": "Privacy vanaf het ontwerp",
-        "body": "Leidinggevenden zien alleen geanonimiseerde, geaggregeerde welzijnstrends. Nooit individuele invoer."
-      }
-    },
-    "featuresHeading": "Alles wat uw mensen nodig hebben, op één privéplek",
-    "features": {
-      "trends": {
-        "title": "Geaggregeerde welzijnstrends",
-        "body": "Zie hoe het met uw gemeenschap als geheel gaat, waarbij kleine groepen worden verborgen om identiteit te beschermen."
-      },
-      "care": {
-        "title": "Verbonden met echte zorg",
-        "body": "Leden kunnen overstappen van zelfhulptools naar een erkende therapeut wanneer ze meer nodig hebben."
-      },
-      "seats": {
-        "title": "Eenvoudig plaatsbeheer",
-        "body": "Nodig leden uit met een code, organiseer afdelingen en volg plaatsen op één plek."
-      },
-      "tools": {
-        "title": "Tools voor elke dag",
-        "body": "Begeleide Right Now-oefeningen, check-ins, programma's en een privédagboek."
-      }
-    },
-    "howItWorksHeading": "Hoe het werkt",
-    "steps": {
-      "step1": {
-        "title": "Richt uw organisatie in",
-        "body": "Maak uw werkruimte aan en kies hoeveel plaatsen u nodig heeft."
-      },
-      "step2": {
-        "title": "Nodig uw mensen uit",
-        "body": "Deel een uitnodigingscode. Leden sluiten zich privé aan met hun eigen account."
-      },
-      "step3": {
-        "title": "Ondersteuning, met privacy",
-        "body": "Leden gebruiken Theralink vrijelijk. U ziet alleen geanonimiseerde, gecombineerde trends."
-      }
-    },
-    "finalHeading": "Breng Theralink naar uw organisatie",
-    "finalBody": "Theralink is geen noodhulpdienst. Leden krijgen altijd lokale noodhulproutes te zien.",
     "v2": {
-      "step2Title": "Nodig uw mensen uit",
-      "privacyLabel": "Privacy",
-      "howLabel": "Hoe het werkt",
-      "priceLabel": "Prijzen",
       "privacyLink": "Overzicht van beveiliging en privacy",
       "ctaJoin": "Ik heb een uitnodigingscode",
-      "whoUniversities": "Universiteiten",
-      "whoWorkplaces": "Werkplekken",
-      "whoPublic": "NHS en publieke sector",
       "getMomentTitle": "Hulp op het moment zelf",
-      "getMomentBody": "Begeleide stappen voor de zwaarste minuten.",
-      "getTrendsTitle": "Teamtrends",
-      "getTrendsBody": "Alleen totalen. Kleine groepen verborgen.",
-      "getCareTitle": "Echte zorg",
-      "getCareBody": "Een route naar een gediplomeerde therapeut.",
-      "getSeatsTitle": "Eenvoudige plaatsen",
-      "getSeatsBody": "Uitnodigen met een code. Voeg altijd plaatsen toe.",
-      "step1Title": "Opzetten",
-      "step1Body": "Naam, type en plaatsen. Ongeveer 2 minuten.",
-      "step2Body": "Deel één code. Iedereen sluit zich privé aan.",
-      "step3Title": "Zie wat helpt",
-      "step3Body": "Elke week teamtrends, nooit individuele notities.",
-      "privacy1": "Leidinggevenden zien alleen totalen, nooit notities",
-      "privacy2": "Versleuteld. Nooit gebruikt om AI te trainen.",
-      "privacy3": "Verwerkersovereenkomst en DPIA beschikbaar",
       "navLabel": "Hoofdmenu",
       "signIn": "Inloggen",
       "headingA": "Welzijnsondersteuning die uw mensen",
       "headingB": "echt gaan gebruiken.",
-      "trust": "Binnen enkele minuten klaar · Vanaf £99 per maand · Altijd opzegbaar",
-      "whoTitle": "Gemaakt voor",
-      "whoAccent": "uw gemeenschap",
-      "getLabel": "Wat u krijgt",
-      "getTitle": "Alles op",
-      "getAccent": "één privéplek",
-      "howTitle": "Vandaag nog",
-      "howAccent": "live",
-      "priceUnit": "per maand voor 10 personen",
-      "priceMore": "Tot 250 personen vanaf £5.20 per persoon. Grotere teams £5.50 per persoon.",
-      "seePlans": "Bekijk alle plannen",
-      "privacyTitle": "Hun welzijn blijft",
-      "privacyAccent": "van hen.",
-      "finalA": "Breng Theralink naar",
-      "finalB": "uw organisatie",
-      "notEmergency": "Theralink is geen hulpdienst voor noodgevallen. Leden zien altijd lokale crisislijnen.",
-      "sub": "Snelle hulp voor moeilijke momenten, dagelijkse hulpmiddelen en een route naar echte zorg. U ziet teamtrends, nooit iemands notities.",
-      "whoLabel": "Voor wie het is"
+      "notEmergency": "Theralink is geen hulpdienst voor noodgevallen. Leden zien altijd lokale crisislijnen."
     }
   },
   "photoShowcase": {

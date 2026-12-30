@@ -518,110 +518,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink don ƙungiyoyi",
     "metaDescription": "Tallafin lafiyar hankali na sirri, mai tsari don jami'o'i da wuraren aiki, haɗe da kulawa ta ƙwararru.",
-    "navForIndividuals": "Don mutane & masu ba da shawarwarin kwantar da hankali",
-    "navGetStarted": "Fara",
-    "eyebrow": "Don ƙungiyoyi",
-    "heading": "Tallafin lafiyar hankali mai tsari don dukkan al'ummarku.",
     "ctaPrimary": "Saita ƙungiyarku",
-    "ctaSecondary": "Yi magana da mu",
-    "audiences": {
-      "universities": {
-        "title": "Jami'o'i",
-        "body": "Ba ɗalibai tallafi na sirri, mai amfani wanda yake akwai tsakanin alƙawura da waje da sa'o'in ofis."
-      },
-      "workplaces": {
-        "title": "Wuraren Aiki",
-        "body": "Ba ƙungiyoyi kayan aikin jiyya, shirye-shirye da aka ja-goranta da hanya mai bayyana zuwa kulawa ta ƙwararru."
-      },
-      "private": {
-        "title": "Na sirri ta zane",
-        "body": "Shugabanni suna ganin yanayin lafiyar hankali da aka tattara ba tare da suna ba kawai. Ba a taɓa shigarwar mutum ɗaya ba."
-      }
-    },
-    "featuresHeading": "Duk abin da mutanenku suke buƙata, a wuri ɗaya na sirri",
-    "features": {
-      "trends": {
-        "title": "Yanayin lafiyar hankali da aka tattara",
-        "body": "Duba yadda al'ummarku take gaba ɗaya, tare da ƙananan ƙungiyoyi da aka ɓoye don kiyaye asali."
-      },
-      "care": {
-        "title": "Haɗe da kulawa ta gaskiya",
-        "body": "Membobi za su iya tafiya daga kayan aikin taimakon kai zuwa mai ba da shawarwarin kwantar da hankali mai lasisi lokacin da suke buƙatar ƙari."
-      },
-      "seats": {
-        "title": "Sarrafa wurare mai sauƙi",
-        "body": "Gayyaci membobi da lamba, tsara sassan aiki kuma bi diddigin wurare a wuri guda."
-      },
-      "tools": {
-        "title": "Kayan aiki don kowace rana",
-        "body": "Atisayen Right Now da aka ja-goranta, rajistoci, shirye-shirye da diary na sirri."
-      }
-    },
-    "howItWorksHeading": "Yadda yake aiki",
-    "steps": {
-      "step1": {
-        "title": "Saita ƙungiyarku",
-        "body": "Ƙirƙiri wurin aikinku kuma zaɓi yawan wurare da kuke buƙata."
-      },
-      "step2": {
-        "title": "Gayyaci mutanenku",
-        "body": "Raba lambar gayyata. Membobi na shiga cikin sirri da asusun kansu."
-      },
-      "step3": {
-        "title": "Tallafi, da sirri",
-        "body": "Membobi na amfani da Theralink cikin yanci. Kuna ganin yanayin da aka tattara ba tare da suna ba kawai."
-      }
-    },
-    "finalHeading": "Kawo Theralink zuwa ƙungiyarku",
-    "finalBody": "Theralink ba hidimar gaggawa ba ne. Ana koyaushe nuna wa membobi hanyoyin taimako na gaggawa na gida.",
     "v2": {
-      "step2Title": "Gayyaci mutanenku",
-      "privacyLabel": "Sirri",
-      "howLabel": "Yadda yake aiki",
-      "priceLabel": "Farashi",
       "privacyLink": "Bayanin tsaro da sirri a taƙaice",
       "ctaJoin": "Ina da lambar gayyata",
-      "whoUniversities": "Jami'o'i",
-      "whoWorkplaces": "Wuraren aiki",
-      "whoPublic": "NHS da ɓangaren gwamnati",
       "getMomentTitle": "Taimako a daidai lokacin",
-      "getMomentBody": "Matakai da aka ja-goranta don mintuna mafi wuya.",
-      "getTrendsTitle": "Yanayin rukuni",
-      "getTrendsBody": "Jimilla kawai. Ƙananan rukunoni a ɓoye.",
-      "getCareTitle": "Kulawa ta gaske",
-      "getCareBody": "Hanyar zuwa ga mai ba da shawarwarin kwantar da hankali mai lasisi.",
-      "getSeatsTitle": "Wurare cikin sauƙi",
-      "getSeatsBody": "Gayyata da lamba. Ƙara wurare a kowane lokaci.",
-      "step1Title": "Shirya",
-      "step1Body": "Suna, nau'i da wurare. Kusan minti 2.",
-      "step2Body": "Raba lamba ɗaya. Kowane mutum yana shiga a sirrance.",
-      "step3Title": "Duba abin da ke taimakawa",
-      "step3Body": "Yanayin rukuni kowane mako, ba shigarwar kowane mutum ba.",
-      "privacy1": "Shugabanni suna ganin jimilla kawai, ba shigarwa ba",
-      "privacy2": "An rufe da rufuffin shaida. Ba a taɓa amfani da shi don horar da AI.",
-      "privacy3": "Yarjejeniyar sarrafa bayanai da DPIA a shirye",
       "navLabel": "Babba",
       "signIn": "Shiga",
       "headingA": "Tallafin lafiyar rai da mutanenka",
       "headingB": "za su yi amfani da shi da gaske.",
-      "trust": "A shirye cikin mintuna · Daga £99 a wata · Soke a kowane lokaci",
-      "whoTitle": "An gina shi don",
-      "whoAccent": "al'ummarka",
-      "getLabel": "Abin da za ka samu",
-      "getTitle": "Komai a",
-      "getAccent": "wuri ɗaya na sirri",
-      "howTitle": "Fara aiki",
-      "howAccent": "yau",
-      "priceUnit": "a wata ga mutane 10",
-      "priceMore": "Har mutane 250 daga £5.20 kowanne. Manyan rukunoni £5.50 kowanne.",
-      "seePlans": "Duba dukkan tsare-tsare",
-      "privacyTitle": "Lafiyar ransu tana zama",
-      "privacyAccent": "tasu.",
-      "finalA": "Kawo Theralink zuwa",
-      "finalB": "ƙungiyarka",
-      "notEmergency": "Theralink ba hidimar gaggawa ba ne. Membobi suna ganin layukan gaggawa na yankinsu koyaushe.",
-      "sub": "Taimako mai sauri don lokuta masu wuya, kayan aikin yau da kullum da hanyar zuwa kulawa ta gaske. Kana ganin yanayin rukuni, ba shigarwar kowa ba.",
-      "whoLabel": "Don wa aka yi shi"
+      "notEmergency": "Theralink ba hidimar gaggawa ba ne. Membobi suna ganin layukan gaggawa na yankinsu koyaushe."
     }
   },
   "clientLanding": {

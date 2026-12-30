@@ -605,110 +605,16 @@
   "organisationsPage": {
     "metaTitle": "Theralink pour les organisations",
     "metaDescription": "Un soutien structuré et privé pour le bien-être mental destiné aux universités et aux entreprises, relié à un accompagnement professionnel.",
-    "navForIndividuals": "Pour les particuliers et les thérapeutes",
-    "navGetStarted": "Commencer",
-    "eyebrow": "Pour les organisations",
-    "heading": "Un soutien structuré pour le bien-être de toute votre communauté.",
     "ctaPrimary": "Configurez votre organisation",
-    "ctaSecondary": "Parlez-nous",
-    "audiences": {
-      "universities": {
-        "title": "Universités",
-        "body": "Offrez aux étudiants un soutien privé et concret, disponible entre les rendez-vous et en dehors des heures de bureau."
-      },
-      "workplaces": {
-        "title": "Entreprises",
-        "body": "Proposez à vos équipes des outils thérapeutiques, des programmes guidés et une voie claire vers un accompagnement professionnel."
-      },
-      "private": {
-        "title": "Confidentialité intégrée",
-        "body": "Les responsables ne voient que des tendances de bien-être agrégées et anonymisées. Jamais les saisies individuelles."
-      }
-    },
-    "featuresHeading": "Tout ce dont vos membres ont besoin, dans un seul espace privé",
-    "features": {
-      "trends": {
-        "title": "Tendances de bien-être agrégées",
-        "body": "Observez l'évolution globale de votre communauté, les petits groupes étant masqués pour protéger l'identité."
-      },
-      "care": {
-        "title": "Relié à un accompagnement réel",
-        "body": "Les membres peuvent passer des outils d'auto-assistance à un thérapeute agréé lorsqu'ils ont besoin de plus."
-      },
-      "seats": {
-        "title": "Gestion simple des places",
-        "body": "Invitez des membres avec un code, organisez des services et suivez les places à un seul endroit."
-      },
-      "tools": {
-        "title": "Des outils pour chaque jour",
-        "body": "Exercices guidés pour l'instant présent, suivis quotidiens, programmes et journal privé."
-      }
-    },
-    "howItWorksHeading": "Comment ça marche",
-    "steps": {
-      "step1": {
-        "title": "Configurez votre organisation",
-        "body": "Créez votre espace de travail et choisissez le nombre de places dont vous avez besoin."
-      },
-      "step2": {
-        "title": "Invitez vos membres",
-        "body": "Partagez un code d'invitation. Les membres rejoignent en privé avec leur propre compte."
-      },
-      "step3": {
-        "title": "Un soutien, avec confidentialité",
-        "body": "Les membres utilisent Theralink librement. Vous ne voyez que des tendances anonymisées et combinées."
-      }
-    },
-    "finalHeading": "Apportez Theralink à votre organisation",
-    "finalBody": "Theralink n'est pas un service d'urgence. Les membres se voient toujours proposer les ressources d'aide urgente locales.",
     "v2": {
-      "step2Title": "Invitez vos membres",
-      "privacyLabel": "Confidentialité",
-      "howLabel": "Comment ça marche",
-      "priceLabel": "Tarifs",
       "privacyLink": "Vue d'ensemble de la sécurité et de la confidentialité",
       "ctaJoin": "J'ai un code d'invitation",
-      "whoUniversities": "Universités",
-      "whoWorkplaces": "Entreprises",
-      "whoPublic": "NHS et secteur public",
       "getMomentTitle": "Une aide sur le moment",
-      "getMomentBody": "Des étapes guidées pour les minutes les plus dures.",
-      "getTrendsTitle": "Tendances d'équipe",
-      "getTrendsBody": "Totaux uniquement. Petits groupes masqués.",
-      "getCareTitle": "Un vrai accompagnement",
-      "getCareBody": "Un accès à un thérapeute autorisé à exercer.",
-      "getSeatsTitle": "Des places simples",
-      "getSeatsBody": "Invitez avec un code. Ajoutez des places à tout moment.",
-      "step1Title": "Configurer",
-      "step1Body": "Nom, type et places. Environ 2 minutes.",
-      "step2Body": "Partagez un seul code. Chacun rejoint en privé.",
-      "step3Title": "Voyez ce qui aide",
-      "step3Body": "Les tendances d'équipe chaque semaine, jamais d'entrées individuelles.",
-      "privacy1": "Les responsables voient les totaux, jamais les entrées",
-      "privacy2": "Chiffré. Jamais utilisé pour entraîner l'IA.",
-      "privacy3": "Accord de traitement des données et AIPD prêts",
       "navLabel": "Principal",
       "signIn": "Se connecter",
       "headingA": "Un soutien au bien-être que vos équipes",
       "headingB": "utiliseront vraiment.",
-      "trust": "Prêt en quelques minutes · Dès £99 par mois · Résiliable à tout moment",
-      "whoTitle": "Conçu pour",
-      "whoAccent": "votre communauté",
-      "getLabel": "Ce que vous obtenez",
-      "getTitle": "Tout cela dans",
-      "getAccent": "un seul espace privé",
-      "howTitle": "Disponible",
-      "howAccent": "aujourd'hui",
-      "priceUnit": "par mois pour 10 personnes",
-      "priceMore": "Jusqu'à 250 personnes, dès £5.20 chacune. Équipes plus grandes, £5.50 chacune.",
-      "seePlans": "Voir toutes les offres",
-      "privacyTitle": "Leur bien-être reste",
-      "privacyAccent": "le leur.",
-      "finalA": "Proposez Theralink à",
-      "finalB": "votre organisation",
-      "notEmergency": "Theralink n'est pas un service d'urgence. Les membres voient toujours les lignes d'écoute de crise locales.",
-      "sub": "Une aide rapide pour les moments difficiles, des outils quotidiens et un accès à un vrai accompagnement. Vous voyez les tendances d'équipe, jamais les entrées de quiconque.",
-      "whoLabel": "Pour qui"
+      "notEmergency": "Theralink n'est pas un service d'urgence. Les membres voient toujours les lignes d'écoute de crise locales."
     }
   },
   "photoShowcase": {
