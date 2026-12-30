@@ -30,7 +30,7 @@ const PRIMARY_ITEMS: NavItem[] = [
 // the same way as the desktop sidebar.
 const MORE_MAIN_ITEMS: NavItem[] = [
   { key: 'sessions', labelKey: 'therapistBottomNav.items.sessions', icon: CalendarDays },
-  { key: 'notifications', labelKey: 'therapistBottomNav.items.alerts', icon: Bell },
+  { key: 'notifications', labelKey: 'therapistSidebar.items.notifications', icon: Bell },
   { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
   { key: 'saved', labelKey: 'therapistBottomNav.items.saved', icon: BookMarked },
 ];

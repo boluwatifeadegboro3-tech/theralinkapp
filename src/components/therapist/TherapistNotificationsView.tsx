@@ -2,7 +2,10 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { formatDistanceToNow } from '@/lib/dateFormat';
+import { differenceInCalendarDays } from 'date-fns';
+import { format } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
+import { LoadFailed } from '@/components/common/LoadFailed';
 import {
   Bell, Calendar, MessageCircle, UserPlus, CheckCircle2, Share2, Megaphone,
   AlarmClock, Settings, X, ClipboardEdit, ClipboardCheck, ShieldAlert, BarChart3,
@@ -14,8 +17,8 @@ import notificationsPhoto from '@/assets/circle-hills.webp';
 
 /**
  * Therapist Notifications view — deliberately the same layout as the client
- * Notifications page (icon cards, Today / This week / Earlier, swipe or ×
- * to dismiss, settings shortcut) so both roles learn one pattern. Requests
+ * Notifications page (Today / This week / Earlier, swipe to dismiss,
+ * settings shortcut) so both roles learn one pattern. Requests
  * that need a decision stay in the Requests tab and are filtered out by
  * useNotifications.
  */
@@ -24,6 +27,7 @@ const KIND_ICONS: Record<string, React.ElementType> = {
   session_request_accepted: CheckCircle2,
   session_request_declined: Calendar,
   session_request_cancelled: Calendar,
+  video_session_booked: Calendar,
   client_connected: UserPlus,
   client_accepted_invite: UserPlus,
   connection_accepted: UserPlus,
@@ -37,25 +41,6 @@ const KIND_ICONS: Record<string, React.ElementType> = {
   discoverability_decision: CheckCircle2,
   self_reminder: AlarmClock,
   system_update: Megaphone,
-};
-
-/** Each kind gets one colour so the list reads at a glance. */
-const KIND_TONE: Record<string, string> = {
-  therapist_message: 'bg-[#3a7bd5]',
-  client_message: 'bg-[#3a7bd5]',
-  session_request: 'bg-[#c4623a]',
-  client_connected: 'bg-[#c4623a]',
-  client_accepted_invite: 'bg-[#c4623a]',
-  connection_accepted: 'bg-[#c4623a]',
-  session_request_accepted: 'bg-forest',
-  session_request_declined: 'bg-forest',
-  session_request_cancelled: 'bg-forest',
-  self_reminder: 'bg-forest',
-  risk_flag: 'bg-destructive',
-  weekly_progress_summary: 'bg-[#e0a028]',
-  shared_entry: 'bg-[#e0a028]',
-  intake_updated: 'bg-[#e0a028]',
-  assignment_completed: 'bg-[#8a6fc7]',
 };
 
 const FALLBACK_ROUTE: Record<string, string> = {
@@ -79,19 +64,21 @@ const FALLBACK_ROUTE: Record<string, string> = {
 const routeFor = (n: NotificationRow) => n.route || FALLBACK_ROUTE[n.kind] || '/therapist';
 
 function bucketFor(d: Date): 'today' | 'week' | 'earlier' {
-  const ageMs = Date.now() - d.getTime();
-  const dayMs = 24 * 60 * 60 * 1000;
-  if (ageMs < dayMs) return 'today';
-  if (ageMs < 7 * dayMs) return 'week';
-  return 'earlier';
+  const days = differenceInCalendarDays(new Date(), d);
+  if (days < 1) return 'today';
+  return days < 7 ? 'week' : 'earlier';
 }
 
+/** The time today, the day this week, the date before that. */
+const whenFor = (d: Date) => format(d, { today: 'HH:mm', week: 'EEE', earlier: 'd MMM' }[bucketFor(d)]);
+
 export function TherapistNotificationsView() {
+  const say = useSay();
   const { t } = useTranslation('common');
   const stored = useStoredText();
   const { t: tt } = useTranslation('therapist');
   const navigate = useNavigate();
-  const { notifications, isLoading, unreadCount, markRead, markAllRead, dismiss } = useNotifications();
+  const { notifications, isLoading, loadFailed, retry, unreadCount, markRead, markAllRead, dismiss, dismissRead } = useNotifications();
 
   const grouped = useMemo(() => {
     // Same title + body within the same minute only shows once.
@@ -107,6 +94,7 @@ export function TherapistNotificationsView() {
   }, [notifications]);
 
   const hasAny = notifications.length > 0;
+  const anyRead = notifications.some((n) => n.read_at);
   const anyUnread = notifications.some((n) => !n.read_at);
 
   const handleTap = (n: NotificationRow) => {
@@ -121,7 +109,7 @@ export function TherapistNotificationsView() {
       <PhotoHeader
         image={notificationsPhoto}
         title={t('notificationsPage.heading')}
-        subtitle={unreadCount > 0
+        subtitle={isLoading || loadFailed ? undefined : unreadCount > 0
           ? tt('therapistNotificationsView.newCount', '{{count}} new', { count: unreadCount })
           : tt('therapistNotificationsView.caughtUpShort', 'All caught up')}
         corner={
@@ -137,7 +125,9 @@ export function TherapistNotificationsView() {
 
       {isLoading && <p className="mt-6 text-sm text-muted-foreground">{t('notificationsPage.catchingUp')}</p>}
 
-      {!isLoading && !hasAny && (
+      {loadFailed && <div className="mt-6"><LoadFailed onRetry={() => void retry()} /></div>}
+
+      {!isLoading && !loadFailed && !hasAny && (
         <div className="py-16 text-center">
           <Bell className="mx-auto mb-4 h-8 w-8 text-muted-foreground/40" aria-hidden="true" />
           <p className="font-display text-xl italic text-muted-foreground">{t('notificationsPage.allCaughtUp')}</p>
@@ -151,14 +141,14 @@ export function TherapistNotificationsView() {
         return (
           <section key={bucket} className="mt-6" aria-label={label}>
             <div className="mb-2.5 flex items-baseline justify-between px-1">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">{label}</h2>
+              <h2 className="font-sans text-[15px] font-normal text-muted-foreground">{label}</h2>
               {index === 0 && anyUnread && (
-                <button type="button" onClick={() => markAllRead()} className="text-sm font-semibold text-primary hover:underline">
+                <button type="button" onClick={() => markAllRead()} className="min-h-8 text-[15px] font-semibold text-forest underline-offset-4 hover:underline dark:text-foreground">
                   {t('notificationsPage.markAllRead')}
                 </button>
               )}
             </div>
-            <ul className="overflow-hidden rounded-3xl border border-card-border bg-card px-4">
+            <ul className="overflow-hidden rounded-3xl border border-card-border bg-card">
               <AnimatePresence initial={false}>
                 {list.map((n) => {
                   const Icon = KIND_ICONS[n.kind] ?? Bell;
@@ -175,31 +165,33 @@ export function TherapistNotificationsView() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="group relative border-t border-border/60 first:border-t-0"
+                      className="group relative border-t border-border first:border-t-0"
                     >
-                      <button type="button" onClick={() => handleTap(n)} className="flex w-full items-start gap-3 py-3.5 pr-8 text-left">
-                        <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white ${KIND_TONE[n.kind] ?? 'bg-muted-foreground'}`}>
-                          <Icon className="h-4 w-4" />
+                      <button type="button" onClick={() => handleTap(n)} className="flex w-full items-start gap-3.5 px-4 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                        {/* One calm green for all; only a safety alert stands out. */}
+                        <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${n.kind === 'risk_flag' ? 'bg-destructive text-white' : 'bg-primary/10 text-primary'}`}>
+                          <Icon className="h-[18px] w-[18px]" />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className={`block text-[15px] leading-snug text-foreground ${unread ? 'font-semibold' : 'font-medium'}`}>
+                          <span className={`block text-[16px] leading-snug text-foreground ${unread ? 'font-semibold' : 'font-normal'}`}>
                             <span className="sr-only">{unread ? t('notificationsPage.unread', 'Unread') + ': ' : ''}</span>
                             {stored(n.title)}
                           </span>
-                          {n.body && <span className="mt-0.5 block text-[13px] text-muted-foreground line-clamp-2">{stored(n.body)}</span>}
-                          <span className="mt-1 block text-xs text-muted-foreground/80">
-                            {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
-                          </span>
+                          {n.body && <span className="mt-0.5 block text-[14.5px] leading-snug text-muted-foreground line-clamp-2">{stored(n.body)}</span>}
                         </span>
-                        {unread && <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#c4623a]" />}
+                        <span className="flex shrink-0 items-center gap-1.5 pt-0.5 text-[14px] text-muted-foreground transition-opacity group-focus-within:opacity-0 group-hover:opacity-0 [@media(hover:none)]:!opacity-100">
+                          {whenFor(new Date(n.created_at))}
+                          {unread && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-forest dark:bg-foreground" />}
+                        </span>
                       </button>
+                      {/* With a mouse or keyboard, Remove takes the time's place; on a phone, swipe or clear the read ones below. */}
                       <button
                         type="button"
                         onClick={() => dismiss(n.id)}
-                        aria-label={t('notificationsPage.dismiss')}
-                        className="absolute right-0 top-3 rounded-md p-1.5 text-muted-foreground/50 hover:bg-foreground/5 hover:text-foreground"
+                        aria-label={`${t('notificationsPage.dismiss')}: ${stored(n.title)}`}
+                        className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground opacity-0 transition-opacity hover:bg-muted hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:hidden"
                       >
-                        <X className="h-3.5 w-3.5" />
+                        <X className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </motion.li>
                   );
@@ -209,6 +201,12 @@ export function TherapistNotificationsView() {
           </section>
         );
       })}
+
+      {anyRead && (
+        <button type="button" onClick={() => void dismissRead()} className="mx-auto mt-6 block min-h-11 px-4 text-[14.5px] text-muted-foreground underline-offset-4 hover:underline">
+          {say('Clear the ones you have read')}
+        </button>
+      )}
     </div>
   );
 }

@@ -6256,5 +6256,6 @@
   "Could not be checked": "Kontrol edilemedi",
   "Waiting: {{number}}": "Bekleyen: {{number}}",
   "Last: {{date}}": "Son: {{date}}",
-  "Updated: {{date}}": "Güncellendi: {{date}}"
+  "Updated: {{date}}": "Güncellendi: {{date}}",
+  "Clear the ones you have read": "Okuduklarınızı temizleyin"
 }

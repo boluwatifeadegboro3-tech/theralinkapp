@@ -3,6 +3,7 @@ import { channelId } from '@/lib/realtime';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 
 export interface NotificationRow {
   id: string;
@@ -95,6 +96,19 @@ export function useNotifications() {
     qc.invalidateQueries({ queryKey: ['notifications', user?.id] });
   };
 
+  /** Clears everything already read, for people who cannot swipe one away. */
+  const dismissRead = async () => {
+    if (!user) return;
+    const { error } = await (supabase as any)
+      .from('notifications')
+      .update({ dismissed_at: new Date().toISOString() })
+      .eq('user_id', user.id)
+      .is('dismissed_at', null)
+      .not('read_at', 'is', null);
+    if (error) notifyChangeFailed();
+    qc.invalidateQueries({ queryKey: ['notifications', user.id] });
+  };
+
   return {
     notifications: query.data ?? [],
     isLoading: query.isLoading,
@@ -104,5 +118,6 @@ export function useNotifications() {
     markRead,
     markAllRead,
     dismiss,
+    dismissRead,
   };
 }

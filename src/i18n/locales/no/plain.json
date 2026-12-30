@@ -6256,5 +6256,6 @@
   "Could not be checked": "Kunne ikke sjekkes",
   "Waiting: {{number}}": "Venter: {{number}}",
   "Last: {{date}}": "Siste: {{date}}",
-  "Updated: {{date}}": "Oppdatert: {{date}}"
+  "Updated: {{date}}": "Oppdatert: {{date}}",
+  "Clear the ones you have read": "Fjern de du har lest"
 }

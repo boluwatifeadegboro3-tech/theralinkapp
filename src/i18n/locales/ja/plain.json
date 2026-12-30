@@ -6256,5 +6256,6 @@
   "Could not be checked": "確認できませんでした",
   "Waiting: {{number}}": "未対応: {{number}}",
   "Last: {{date}}": "前回: {{date}}",
-  "Updated: {{date}}": "更新: {{date}}"
+  "Updated: {{date}}": "更新: {{date}}",
+  "Clear the ones you have read": "読んだものを消去"
 }

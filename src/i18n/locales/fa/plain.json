@@ -6256,5 +6256,6 @@
   "Could not be checked": "بررسی نشد",
   "Waiting: {{number}}": "در انتظار: {{number}}",
   "Last: {{date}}": "آخرین: {{date}}",
-  "Updated: {{date}}": "به‌روزرسانی: {{date}}"
+  "Updated: {{date}}": "به‌روزرسانی: {{date}}",
+  "Clear the ones you have read": "پاک کردن خوانده‌شده‌ها"
 }
