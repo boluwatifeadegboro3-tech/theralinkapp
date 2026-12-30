@@ -153,7 +153,7 @@ export function LaterSessions({ booked, asked, cancellingId, onCancelAsked, ...c
 /** Past sessions, folded: a date a line, and a word only when it was cancelled. */
 export function PastSessions({ sessions }: { sessions: VideoSession[] }) {
   const { t } = useTranslation('common');
-  const { t: tC } = useTranslation('communication');
+  const say = useSay();
   if (sessions.length === 0) return null;
   return (
     <details className="group rounded-2xl border border-border bg-card">
@@ -165,7 +165,7 @@ export function PastSessions({ sessions }: { sessions: VideoSession[] }) {
         {sessions.map((s) => (
           <li key={s.id} className="flex min-h-[52px] items-center justify-between gap-3 px-4 py-2.5 text-[15px]">
             <span className="text-foreground">{format(new Date(s.scheduled_for), WHEN)}</span>
-            {s.status === 'cancelled' && <span className="text-[14px] text-muted-foreground">{tC('videoSessionCard.cancelled')}</span>}
+            {s.status === 'cancelled' && <span className="text-[14px] text-muted-foreground">{say('Cancelled')}</span>}
           </li>
         ))}
       </ul>
