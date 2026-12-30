@@ -5780,7 +5780,6 @@
   "List me": "Niorodheshe",
   "People can find you": "Watu wanaweza kukupata",
   "New people can join your waitlist": "Watu wapya wanaweza kujiunga na orodha yako ya kusubiri",
-  "Not added yet": "Bado haijaongezwa",
   "registered": "amesajiliwa",
   "This is how clients see you.": "Hivi ndivyo wateja wanavyokuona.",
   "Ask to connect": "Omba kuunganishwa",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Zinasubiri: {{number}}",
   "Last: {{date}}": "Ya mwisho: {{date}}",
   "Updated: {{date}}": "Imesasishwa: {{date}}",
-  "Clear the ones you have read": "Ondoa ulizosoma"
+  "Clear the ones you have read": "Ondoa ulizosoma",
+  "Other clients": "Wateja wengine"
 }

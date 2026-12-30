@@ -35,11 +35,11 @@ const open = (path = "/therapist?view=profile") => render(<Screen />, { initialE
 beforeEach(() => { db.update.mockClear(); db.error = null; });
 
 describe("TherapistProfileView", () => {
-  it("shows one card that says what is missing, with no axe violations", async () => {
+  it("shows a tile per part that says what is missing, with no axe violations", async () => {
     const { container } = open();
     expect(await screen.findByRole("heading", { name: "Amara Okafor" })).toBeInTheDocument();
-    expect(await screen.findByRole("link", { name: /Hours.*Not added yet.*Add/ })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /About you.*I work with grief.*Edit/ })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /^Hours Add$/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^About you I work with grief/ })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 

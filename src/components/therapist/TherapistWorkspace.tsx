@@ -27,7 +27,8 @@ import { BriefCard } from './BriefCard';
 import { ScheduleVideoModal } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { nextSessionLine } from '@/lib/needsYou';
-import { DiscardChangesDialog } from '@/components/common/UnsavedChangesDialog';
+import { DiscardChangesDialog, UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import forestPhoto from '@/assets/landing-forest.webp';
 import { videoJoinState } from '@/lib/videoJoinWindow';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -44,6 +45,9 @@ import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 import { loadClientPrivateDetails, saveClientPrivateDetails } from '@/lib/clientPrivateDetails';
 import { useSay } from '@/i18n/plain';
+
+/** Moving between a client's own pages is asked about here; anywhere else leaves the words behind. */
+const leavesWorkspace = (search: string) => new URLSearchParams(search).get('view') !== 'workspace';
 
 interface Goal {
   id: string;
@@ -143,6 +147,7 @@ export function TherapistWorkspace({
   const [leaving, setLeaving] = useState<{ go: () => void } | null>(null);
   const markDirty = useCallback((next: boolean) => setDirty(next), []);
   const leave = (go: () => void) => { if (dirty && ownPage) setLeaving({ go }); else go(); };
+  const guard = useUnsavedChangesGuard(dirty && ownPage, { includeQuery: leavesWorkspace });
   const back = () => { setDirty(false); setActiveTab(activeTab === 'safety' ? 'clinical' : 'prep'); };
   // Back from one of these returns to this person, not out of them.
   useBackOverride(ownPage ? () => leave(back) : null);
@@ -581,6 +586,7 @@ export function TherapistWorkspace({
         </motion.div>
       </AnimatePresence>
 
+      <UnsavedChangesDialog guard={guard} />
       <DiscardChangesDialog
         open={!!leaving}
         onKeepEditing={() => setLeaving(null)}

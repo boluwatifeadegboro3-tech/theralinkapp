@@ -19,8 +19,9 @@ export interface UnsavedChangesGuard {
  */
 export function useUnsavedChangesGuard(
   dirty: boolean | (() => boolean),
-  /** For screens whose sub-screens live in the query string: moving between them also asks. */
-  { includeQuery = false }: { includeQuery?: boolean } = {},
+  /** For screens whose sub-screens live in the query string: moving between them also asks.
+   *  A function answers whether the next address leaves the work behind. */
+  { includeQuery = false }: { includeQuery?: boolean | ((nextSearch: string) => boolean) } = {},
 ): UnsavedChangesGuard {
   const dirtyRef = useRef(dirty);
   const allowRef = useRef(false);
@@ -36,7 +37,7 @@ export function useUnsavedChangesGuard(
   const shouldBlock = useCallback(
     ({ currentLocation, nextLocation }: { currentLocation: { pathname: string; search: string }; nextLocation: { pathname: string; search: string } }) =>
       !allowRef.current
-      && (currentLocation.pathname !== nextLocation.pathname || (includeQuery && currentLocation.search !== nextLocation.search))
+      && (currentLocation.pathname !== nextLocation.pathname || (currentLocation.search !== nextLocation.search && (typeof includeQuery === 'function' ? includeQuery(nextLocation.search) : includeQuery)))
       && isDirty(),
     [isDirty, includeQuery],
   );

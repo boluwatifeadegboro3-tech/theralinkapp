@@ -3431,7 +3431,6 @@
       "practices": "Pratiques"
     },
     "statusDone": "Fait",
-    "groupWeek": "Cette semaine",
     "detail": {
       "type": "Type",
       "link": "Lien",
@@ -3441,9 +3440,7 @@
       "completed": "Terminé",
       "clientNotes": "Réflexion du client"
     },
-    "groupEarlier": "Plus tôt",
     "headerSummary": "{{notes}} notes · {{practices}} pratiques envoyées",
-    "practiceSent": "pratique envoyée",
     "emptyShort": "Rien d'enregistré pour l'instant. Les notes et les pratiques que vous envoyez s'afficheront ici.",
     "copied": "Copié",
     "noText": "Aucun texte écrit n'a été enregistré avec cet élément.",

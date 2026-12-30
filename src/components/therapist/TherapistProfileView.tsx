@@ -24,6 +24,7 @@ import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 import { announceTherapistSetupSaved } from '@/lib/tourEvents';
 import { cn } from '@/lib/utils';
 import { useSay } from '@/i18n/plain';
+import forestPhoto from '@/assets/landing-forest.webp';
 import { SessionFeeRow } from './SessionFeeRow';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import type { Client } from './types';
@@ -58,8 +59,8 @@ function MoreFields({ children }: { children: ReactNode }) {
 }
 
 /**
- * The therapist's own profile: one card that reads the way clients will read
- * it, with one page per part to change it. What is missing says so in its row.
+ * The therapist's own profile: their name on a photo, whether they take new
+ * clients, and one tile per part that opens its own page. A missing part says Add.
  */
 export function TherapistProfileView({
   activeClients = [],
@@ -78,6 +79,7 @@ export function TherapistProfileView({
   const [saved, setSaved] = useState<ProfileRow>({});
   const [profile, setProfile] = useState<ProfileRow>({});
   const [slots, setSlots] = useState<HoursSlot[] | null>(null);
+  const [slotsFailed, setSlotsFailed] = useState(false);
   const savedFee = useSavedSessionFee(user?.id);
   const section = SECTION_KEYS.find((k) => k === initialSection);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -101,7 +103,9 @@ export function TherapistProfileView({
     void (async () => {
       const { data, error } = await supabase.from('therapist_availability_slots')
         .select('day_of_week, start_time, end_time').eq('therapist_id', user.id).eq('is_active', true);
-      if (active) setSlots(error ? null : ((data as HoursSlot[]) ?? []));
+      if (!active) return;
+      setSlotsFailed(!!error);
+      setSlots(error ? null : ((data as HoursSlot[]) ?? []));
     })();
     return () => { active = false; };
   }, [user, section]);
@@ -383,7 +387,7 @@ export function TherapistProfileView({
   const listed = !!saved.discoverable && saved.discoverable_status === 'approved';
   // A Sunday, so adding the day number lands on that weekday.
   const dayName = (d: number) => format(new Date(2026, 0, 4 + d), 'EEE');
-  // "null" is a failed or unfinished read, which must never be shown as missing.
+  // "null" is an unfinished read, which must never be shown as missing.
   const rows: { key: SectionKey; value: string | null }[] = [
     { key: 'identity', value: saved.short_bio || saved.therapist_bio || '' },
     { key: 'clinical', value: saved.therapist_how_i_work || first(saved.therapist_modalities) },
@@ -397,18 +401,32 @@ export function TherapistProfileView({
             : say('{{formatSessionFee}} per session', { formatSessionFee: formatSessionFee(savedFee.fee) })
           : '',
     },
-    { key: 'availability', value: slots && hoursSummary(slots, dayName) },
+    { key: 'availability', value: slotsFailed ? say('Could not be checked') : slots && hoursSummary(slots, dayName).replace(' · ', ', ') },
     { key: 'credentials', value: [saved.accreditation_body, (saved.education_details || '').split('\n')[0] || first(saved.public_qualifications, 2) || first(saved.professional_memberships, 2)].filter(Boolean).join(' · ') },
   ];
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6 px-5 pb-10 pt-7 sm:px-8 lg:pt-10">
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="font-display text-[32px] leading-tight tracking-tight text-foreground">{say('Your profile')}</h1>
-        {user && (
-          <Link to={`/therapists/${user.id}`} className="shrink-0 py-2 text-[14px] font-semibold text-forest underline-offset-4 hover:underline">{say('See as a client')}</Link>
-        )}
-      </div>
+    <div className="mx-auto w-full max-w-2xl px-5 pb-10 sm:px-8 md:pt-8">
+      <div className="space-y-5">
+      <header className="on-photo relative isolate -mx-5 overflow-hidden px-5 pb-7 pt-3 text-white sm:-mx-8 sm:px-8 md:mx-0 md:rounded-[28px]">
+        <img src={forestPhoto} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,38,31,.7),rgba(18,38,31,.45)_40%,rgba(18,38,31,.92))]" />
+        <div className="flex min-h-11 items-center justify-end">
+          {user && (
+            <Link to={`/therapists/${user.id}`} className="inline-flex min-h-11 items-center text-[15px] font-semibold underline-offset-4 hover:underline">{say('See as a client')}</Link>
+          )}
+        </div>
+        <div className="mt-10 flex items-center gap-4">
+          {avatar(saved.photo, 'h-[76px] w-[76px] shrink-0 text-[28px]')}
+          <div className="min-w-0">
+            <h1 className="font-display text-[29px] leading-tight tracking-tight text-white">{name}</h1>
+            <p className="mt-1 text-[15px] text-white/90">{[saved.professional_title || first(saved.therapist_modalities, 1), formats].filter(Boolean).join(' · ')}</p>
+            {saved.therapist_verified && (
+              <p className="mt-1.5 inline-flex items-center gap-1.5 text-[14px] font-semibold"><BadgeCheck className="h-4 w-4" aria-hidden="true" />{t('therapistProfileView.verified')}</p>
+            )}
+          </div>
+        </div>
+      </header>
 
       <div className="flex items-center justify-between gap-4 rounded-3xl border border-border/70 bg-card px-5 py-4">
         <div>
@@ -422,31 +440,24 @@ export function TherapistProfileView({
         <Switch id="taking-clients" checked={taking} onCheckedChange={(v) => void setTaking(v)} />
       </div>
 
-      <section aria-label={say('Your profile')} className="rounded-[28px] border border-border/70 bg-card px-6 pt-8">
-        <div className="flex flex-col items-center pb-7 text-center">
-          {avatar(saved.photo, 'h-[104px] w-[104px] text-[34px]')}
-          <h2 className="mt-4 font-display text-[27px] leading-tight text-foreground">{name}</h2>
-          <p className="mt-1 text-[15px] text-muted-foreground">{[saved.professional_title || first(saved.therapist_modalities, 1), formats].filter(Boolean).join(' · ')}</p>
-          {saved.therapist_verified && (
-            <p className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-forest"><BadgeCheck className="h-4 w-4" aria-hidden="true" />{t('therapistProfileView.verified')}</p>
-          )}
-        </div>
-        <ul>
+      <nav aria-label={say('Your profile')}>
+        <ul className="grid grid-cols-2 gap-3">
           {rows.map(({ key, value }) => (
-            <li key={key} className="border-t border-border/60">
-              <Link to={`/therapist?view=profile&section=${key}`} className="flex items-start justify-between gap-4 py-5">
-                <span className="min-w-0">
-                  <span className="block text-[14px] text-muted-foreground">{titles[key]}</span>
-                  <span className={cn('mt-1 line-clamp-2 text-[16px] leading-6', value === '' ? 'text-rust' : 'text-foreground')}>
-                    {value === '' ? say('Not added yet') : value}
-                  </span>
+            <li key={key}>
+              <Link
+                to={`/therapist?view=profile&section=${key}`}
+                className="flex h-full min-h-[96px] flex-col rounded-[22px] border border-card-border bg-card px-4 py-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="text-[16px] font-semibold leading-snug text-foreground">{titles[key]}</span>{' '}
+                <span className={cn('mt-1 line-clamp-2 min-h-5 text-[15px] leading-snug', value === '' ? 'font-semibold text-forest dark:text-foreground' : 'text-muted-foreground')}>
+                  {value === '' ? say('Add') : value}
                 </span>
-                <span className="shrink-0 text-[14px] font-semibold text-forest">{value === '' ? say('Add') : say('Edit')}</span>
               </Link>
             </li>
           ))}
         </ul>
-      </section>
+      </nav>
+      </div>
     </div>
   );
 }

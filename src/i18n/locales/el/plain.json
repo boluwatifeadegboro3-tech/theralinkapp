@@ -5780,7 +5780,6 @@
   "List me": "Καταχώρισέ με",
   "People can find you": "Μπορούν να σας βρουν",
   "New people can join your waitlist": "Νέα άτομα μπορούν να μπουν στη λίστα αναμονής σας",
-  "Not added yet": "Δεν έχει προστεθεί ακόμη",
   "registered": "εγγεγραμμένος φορέας",
   "This is how clients see you.": "Έτσι σας βλέπουν οι πελάτες.",
   "Ask to connect": "Ζητήστε σύνδεση",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Σε αναμονή: {{number}}",
   "Last: {{date}}": "Τελευταία: {{date}}",
   "Updated: {{date}}": "Ενημερώθηκε: {{date}}",
-  "Clear the ones you have read": "Εκκαθάριση όσων διαβάσατε"
+  "Clear the ones you have read": "Εκκαθάριση όσων διαβάσατε",
+  "Other clients": "Άλλοι πελάτες"
 }

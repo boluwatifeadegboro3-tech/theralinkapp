@@ -3438,7 +3438,6 @@
       "practices": "Amalan"
     },
     "statusDone": "Selesai",
-    "groupWeek": "Minggu ini",
     "detail": {
       "type": "Jenis",
       "link": "Pautan",
@@ -3448,9 +3447,7 @@
       "completed": "Selesai",
       "clientNotes": "Renungan klien"
     },
-    "groupEarlier": "Terdahulu",
     "headerSummary": "{{notes}} nota · {{practices}} amalan dihantar",
-    "practiceSent": "amalan dihantar",
     "emptyShort": "Belum ada apa-apa disimpan. Nota dan amalan yang anda hantar akan dipaparkan di sini.",
     "copied": "Disalin",
     "noText": "Tiada teks bertulis disimpan dengan item ini.",

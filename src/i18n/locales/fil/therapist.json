@@ -3438,7 +3438,6 @@
       "practices": "Mga Practice"
     },
     "statusDone": "Tapos",
-    "groupWeek": "Ngayong linggo",
     "detail": {
       "type": "Uri",
       "link": "Link",
@@ -3448,9 +3447,7 @@
       "completed": "Natapos",
       "clientNotes": "Pagninilay ng client"
     },
-    "groupEarlier": "Mas nauna",
     "headerSummary": "{{notes}} tala · {{practices}} practice na naipadala",
-    "practiceSent": "naipadalang practice",
     "emptyShort": "Wala pang na-save. Lalabas dito ang mga tala at practice na ipapadala mo.",
     "copied": "Nakopya",
     "noText": "Walang nakasulat na teksto na na-save sa item na ito.",

@@ -3431,7 +3431,6 @@
       "practices": "Práticas"
     },
     "statusDone": "Concluído",
-    "groupWeek": "Esta semana",
     "detail": {
       "type": "Tipo",
       "link": "Link",
@@ -3441,9 +3440,7 @@
       "completed": "Concluído",
       "clientNotes": "Reflexão do cliente"
     },
-    "groupEarlier": "Anteriores",
     "headerSummary": "{{notes}} notas · {{practices}} práticas enviadas",
-    "practiceSent": "prática enviada",
     "emptyShort": "Nada salvo ainda. As notas e práticas que você enviar aparecerão aqui.",
     "copied": "Copiado",
     "noText": "Nenhum texto escrito foi salvo com este item.",

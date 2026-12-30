@@ -5780,7 +5780,6 @@
   "List me": "Thêm tôi vào",
   "People can find you": "Mọi người có thể tìm thấy bạn",
   "New people can join your waitlist": "Người mới có thể vào danh sách chờ của bạn",
-  "Not added yet": "Chưa thêm",
   "registered": "đã đăng ký",
   "This is how clients see you.": "Thân chủ thấy bạn như thế này.",
   "Ask to connect": "Xin kết nối",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Đang chờ: {{number}}",
   "Last: {{date}}": "Gần nhất: {{date}}",
   "Updated: {{date}}": "Cập nhật: {{date}}",
-  "Clear the ones you have read": "Xóa những mục đã đọc"
+  "Clear the ones you have read": "Xóa những mục đã đọc",
+  "Other clients": "Khách hàng khác"
 }

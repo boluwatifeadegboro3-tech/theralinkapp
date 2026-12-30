@@ -3406,7 +3406,6 @@
     },
     "retry": "Prøv igjen",
     "title": "Lagret",
-    "groupWeek": "Denne uken",
     "detail": {
       "type": "Type",
       "completed": "Fullført",
@@ -3416,7 +3415,6 @@
       "due": "Frist",
       "clientNotes": "Klientens refleksjon"
     },
-    "groupEarlier": "Tidligere",
     "filterLabel": "Vis",
     "subtitle": "Alt du har lagret: korte notater, samtalenotater og hjemmeoppgaver du har sendt.",
     "searchPlaceholder": "Søk på klient eller tekst",
@@ -3427,7 +3425,6 @@
     "statusCompleted": "Fullført",
     "statusOpen": "Ikke gjort ennå",
     "headerSummary": "{{notes}} notater · {{practices}} øvelser sendt",
-    "practiceSent": "øvelse sendt",
     "emptyShort": "Ingenting lagret ennå. Notater og øvelser du sender, vises her.",
     "copied": "Kopiert",
     "noText": "Ingen skrevet tekst ble lagret med dette.",

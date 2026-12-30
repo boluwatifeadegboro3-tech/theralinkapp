@@ -5780,7 +5780,6 @@
   "List me": "Lägg till mig",
   "People can find you": "Folk kan hitta dig",
   "New people can join your waitlist": "Nya personer kan ställa sig på din väntelista",
-  "Not added yet": "Inte tillagt än",
   "registered": "registrerad",
   "This is how clients see you.": "Så här ser klienter dig.",
   "Ask to connect": "Be om kontakt",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Väntar: {{number}}",
   "Last: {{date}}": "Senaste: {{date}}",
   "Updated: {{date}}": "Uppdaterad: {{date}}",
-  "Clear the ones you have read": "Rensa de du har läst"
+  "Clear the ones you have read": "Rensa de du har läst",
+  "Other clients": "Andra klienter"
 }

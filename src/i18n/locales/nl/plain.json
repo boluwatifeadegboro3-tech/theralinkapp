@@ -5780,7 +5780,6 @@
   "List me": "Zet mij erin",
   "People can find you": "Mensen kunnen je vinden",
   "New people can join your waitlist": "Nieuwe mensen kunnen op je wachtlijst",
-  "Not added yet": "Nog niet toegevoegd",
   "registered": "geregistreerd",
   "This is how clients see you.": "Zo zien cliënten je.",
   "Ask to connect": "Vraag om contact",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Wacht: {{number}}",
   "Last: {{date}}": "Laatste: {{date}}",
   "Updated: {{date}}": "Bijgewerkt: {{date}}",
-  "Clear the ones you have read": "Gelezen meldingen wissen"
+  "Clear the ones you have read": "Gelezen meldingen wissen",
+  "Other clients": "Andere cliënten"
 }

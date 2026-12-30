@@ -5780,7 +5780,6 @@
   "List me": "Senaraikan saya",
   "People can find you": "Orang boleh menemui anda",
   "New people can join your waitlist": "Orang baharu boleh menyertai senarai menunggu anda",
-  "Not added yet": "Belum ditambah",
   "registered": "berdaftar",
   "This is how clients see you.": "Beginilah klien melihat anda.",
   "Ask to connect": "Minta untuk berhubung",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Menunggu: {{number}}",
   "Last: {{date}}": "Terakhir: {{date}}",
   "Updated: {{date}}": "Dikemas kini: {{date}}",
-  "Clear the ones you have read": "Padam yang sudah dibaca"
+  "Clear the ones you have read": "Padam yang sudah dibaca",
+  "Other clients": "Klien lain"
 }

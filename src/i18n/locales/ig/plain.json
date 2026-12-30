@@ -5780,7 +5780,6 @@
   "List me": "Tinye m",
   "People can find you": "Ndị mmadụ nwere ike ịhụ gị",
   "New people can join your waitlist": "Ndị ọhụrụ nwere ike ịbanye na ndepụta nchere gị",
-  "Not added yet": "Etinyebeghị ya",
   "registered": "edebanyere aha",
   "This is how clients see you.": "Otu a ka ndị ahịa si ahụ gị.",
   "Ask to connect": "Rịọ ka ị jikọọ",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "Na-eche: {{number}}",
   "Last: {{date}}": "Nke ikpeazụ: {{date}}",
   "Updated: {{date}}": "Emelitere: {{date}}",
-  "Clear the ones you have read": "Hichapụ ndị ị gụrụ"
+  "Clear the ones you have read": "Hichapụ ndị ị gụrụ",
+  "Other clients": "Ndị ahịa ndị ọzọ"
 }

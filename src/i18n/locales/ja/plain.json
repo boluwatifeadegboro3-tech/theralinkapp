@@ -5780,7 +5780,6 @@
   "List me": "掲載する",
   "People can find you": "見つけてもらえます",
   "New people can join your waitlist": "新しい方は順番待ちに登録できます",
-  "Not added yet": "まだ追加されていません",
   "registered": "登録済み",
   "This is how clients see you.": "クライアントにはこのように見えます。",
   "Ask to connect": "つながりを申し込む",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "未対応: {{number}}",
   "Last: {{date}}": "前回: {{date}}",
   "Updated: {{date}}": "更新: {{date}}",
-  "Clear the ones you have read": "読んだものを消去"
+  "Clear the ones you have read": "読んだものを消去",
+  "Other clients": "その他のクライアント"
 }

@@ -3406,7 +3406,6 @@
     },
     "retry": "再試一次",
     "title": "已儲存",
-    "groupWeek": "本週",
     "detail": {
       "type": "類型",
       "completed": "已完成",
@@ -3416,7 +3415,6 @@
       "due": "到期",
       "clientNotes": "客戶的反思"
     },
-    "groupEarlier": "較早",
     "filterLabel": "顯示",
     "subtitle": "您儲存的所有內容：快速筆記、療程筆記和已傳送的作業。",
     "searchPlaceholder": "依客戶或文字搜尋",
@@ -3427,7 +3425,6 @@
     "statusCompleted": "已完成",
     "statusOpen": "尚未完成",
     "headerSummary": "{{notes}} 則筆記 · 已傳送 {{practices}} 項練習",
-    "practiceSent": "已傳送的練習",
     "emptyShort": "尚未儲存任何內容。您傳送的筆記和練習會顯示在這裡。",
     "copied": "已複製",
     "noText": "此項目沒有儲存任何文字。",

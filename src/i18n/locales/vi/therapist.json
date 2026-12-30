@@ -3431,7 +3431,6 @@
       "practices": "Bài thực hành"
     },
     "statusDone": "Hoàn thành",
-    "groupWeek": "Tuần này",
     "detail": {
       "type": "Loại",
       "link": "Liên kết",
@@ -3441,9 +3440,7 @@
       "completed": "Đã hoàn thành",
       "clientNotes": "Suy ngẫm của khách hàng"
     },
-    "groupEarlier": "Trước đó",
     "headerSummary": "{{notes}} ghi chú · đã gửi {{practices}} bài thực hành",
-    "practiceSent": "bài thực hành đã gửi",
     "emptyShort": "Chưa lưu gì. Ghi chú và bài thực hành bạn gửi sẽ hiện ở đây.",
     "copied": "Đã sao chép",
     "noText": "Mục này không lưu văn bản nào.",

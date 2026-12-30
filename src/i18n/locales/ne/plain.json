@@ -5780,7 +5780,6 @@
   "List me": "मलाई सूचीमा राख्नुहोस्",
   "People can find you": "मानिसहरूले तपाईंलाई भेट्टाउन सक्छन्",
   "New people can join your waitlist": "नयाँ मानिसहरू तपाईंको प्रतीक्षा सूचीमा जोडिन सक्छन्",
-  "Not added yet": "अझै थपिएको छैन",
   "registered": "दर्ता भएको",
   "This is how clients see you.": "ग्राहकहरूले तपाईंलाई यसरी देख्छन्।",
   "Ask to connect": "जोडिन अनुरोध गर्नुहोस्",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "प्रतीक्षामा: {{number}}",
   "Last: {{date}}": "पछिल्लो: {{date}}",
   "Updated: {{date}}": "अद्यावधिक: {{date}}",
-  "Clear the ones you have read": "पढिसकेका हटाउनुहोस्"
+  "Clear the ones you have read": "पढिसकेका हटाउनुहोस्",
+  "Other clients": "अन्य क्लाइन्ट"
 }

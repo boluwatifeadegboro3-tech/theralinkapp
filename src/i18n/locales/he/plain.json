@@ -5780,7 +5780,6 @@
   "List me": "הוסיפו אותי",
   "People can find you": "אנשים יכולים למצוא אותך",
   "New people can join your waitlist": "אנשים חדשים יכולים להצטרף לרשימת ההמתנה שלך",
-  "Not added yet": "עוד לא נוסף",
   "registered": "רישום מקצועי",
   "This is how clients see you.": "כך לקוחות רואים אותך.",
   "Ask to connect": "בקשה להתחבר",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "ממתינים: {{number}}",
   "Last: {{date}}": "אחרונה: {{date}}",
   "Updated: {{date}}": "עודכן: {{date}}",
-  "Clear the ones you have read": "ניקוי מה שכבר נקרא"
+  "Clear the ones you have read": "ניקוי מה שכבר נקרא",
+  "Other clients": "לקוחות אחרים"
 }

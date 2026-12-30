@@ -3406,7 +3406,6 @@
     },
     "retry": "Yritä uudelleen",
     "title": "Tallennetut",
-    "groupWeek": "Tämä viikko",
     "detail": {
       "type": "Tyyppi",
       "completed": "Valmis",
@@ -3416,7 +3415,6 @@
       "due": "Määräaika",
       "clientNotes": "Asiakkaan pohdinta"
     },
-    "groupEarlier": "Aiemmat",
     "filterLabel": "Näytä",
     "subtitle": "Kaikki tallentamasi: pikamuistiinpanot, istuntomuistiinpanot ja lähettämäsi kotitehtävät.",
     "searchPlaceholder": "Hae asiakkaalla tai tekstillä",
@@ -3427,7 +3425,6 @@
     "statusCompleted": "Valmis",
     "statusOpen": "Ei vielä tehty",
     "headerSummary": "{{notes}} muistiinpanoa · {{practices}} harjoitusta lähetetty",
-    "practiceSent": "harjoitus lähetetty",
     "emptyShort": "Ei vielä mitään tallennettua. Lähettämäsi muistiinpanot ja harjoitukset näkyvät täällä.",
     "copied": "Kopioitu",
     "noText": "Tähän kohteeseen ei tallennettu kirjoitettua tekstiä.",

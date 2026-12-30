@@ -3431,7 +3431,6 @@
       "practices": "연습"
     },
     "statusDone": "완료",
-    "groupWeek": "이번 주",
     "detail": {
       "type": "유형",
       "link": "링크",
@@ -3441,9 +3440,7 @@
       "completed": "완료일",
       "clientNotes": "내담자의 성찰"
     },
-    "groupEarlier": "이전",
     "headerSummary": "메모 {{notes}}개 · 보낸 연습 {{practices}}개",
-    "practiceSent": "보낸 연습",
     "emptyShort": "아직 저장된 것이 없어요. 메모와 보낸 연습이 여기에 표시돼요.",
     "copied": "복사됨",
     "noText": "이 항목에는 저장된 글이 없어요.",

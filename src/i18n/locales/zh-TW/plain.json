@@ -5780,7 +5780,6 @@
   "List me": "將我列入",
   "People can find you": "人們可以找到您",
   "New people can join your waitlist": "新來的人可以加入您的候補名單",
-  "Not added yet": "尚未新增",
   "registered": "已註冊",
   "This is how clients see you.": "個案看到的您就是這樣。",
   "Ask to connect": "請求建立聯繫",
@@ -6257,5 +6256,6 @@
   "Waiting: {{number}}": "待談：{{number}}",
   "Last: {{date}}": "上次：{{date}}",
   "Updated: {{date}}": "更新於：{{date}}",
-  "Clear the ones you have read": "清除已讀通知"
+  "Clear the ones you have read": "清除已讀通知",
+  "Other clients": "其他個案"
 }
