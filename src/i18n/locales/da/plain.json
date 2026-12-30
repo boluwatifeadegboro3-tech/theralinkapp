@@ -2715,9 +2715,7 @@
   "Set your hours": "Angiv dine åbningstider",
   "Set hours": "Angiv tider",
   "Set up your practice": "Sæt din praksis op",
-  "{{doneCount}} of {{number}}": "{{doneCount}} af {{number}}",
   "Hide setup steps": "Skjul opsætningstrin",
-  "Setup progress": "Status for opsætning",
   "Reading this digest = ": "At læse denne oversigt = ",
   "~{{minutes}} minutes saved": "~{{minutes}} minutter sparet",
   " at the start of your session.": " i begyndelsen af din session.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Er der noget, der ikke virker, eller har du et spørgsmål om din konto? Skriv til os, så vises vores svar her.",
   "Write to us": "Skriv til os",
   "Nothing sent yet.": "Intet sendt endnu.",
-  "Next question": "Næste spørgsmål"
+  "Next question": "Næste spørgsmål",
+  "Needs you": "Har brug for dig",
+  "Waiting for your reply since {{when}}": "Venter på dit svar siden {{when}}",
+  "Practice overdue since {{when}}": "Øvelse forsinket siden {{when}}",
+  "Next session today, {{time}}": "Næste session i dag, {{time}}",
+  "Next session tomorrow, {{time}}": "Næste session i morgen, {{time}}",
+  "Next session {{when}}": "Næste session {{when}}"
 }

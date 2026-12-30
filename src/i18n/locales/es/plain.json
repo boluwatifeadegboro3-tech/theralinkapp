@@ -3104,9 +3104,7 @@
   "Set your hours": "Define tu horario",
   "Set hours": "Definir horario",
   "Set up your practice": "Prepara tu consulta",
-  "{{doneCount}} of {{number}}": "{{doneCount}} de {{number}}",
   "Hide setup steps": "Ocultar los pasos de configuración",
-  "Setup progress": "Progreso de la configuración",
   "Reading this digest = ": "Leer este resumen = ",
   "~{{minutes}} minutes saved": "~{{minutes}} minutos ahorrados",
   " at the start of your session.": " al inicio de tu sesión.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "¿Algo no funciona o tienes una pregunta sobre tu cuenta? Escríbenos y nuestra respuesta aparecerá aquí.",
   "Write to us": "Escríbenos",
   "Nothing sent yet.": "Aún no has enviado nada.",
-  "Next question": "Siguiente pregunta"
+  "Next question": "Siguiente pregunta",
+  "Needs you": "Te necesitan",
+  "Waiting for your reply since {{when}}": "Espera tu respuesta desde: {{when}}",
+  "Practice overdue since {{when}}": "Práctica atrasada desde: {{when}}",
+  "Next session today, {{time}}": "Próxima sesión hoy, {{time}}",
+  "Next session tomorrow, {{time}}": "Próxima sesión mañana, {{time}}",
+  "Next session {{when}}": "Próxima sesión: {{when}}"
 }

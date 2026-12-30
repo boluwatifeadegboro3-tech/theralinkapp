@@ -3137,9 +3137,7 @@
   "Set your hours": "உங்கள் நேரங்களை அமையுங்கள்",
   "Set hours": "நேரங்களை அமை",
   "Set up your practice": "உங்கள் பணிமையத்தை அமையுங்கள்",
-  "{{doneCount}} of {{number}}": "{{doneCount}} / {{number}}",
   "Hide setup steps": "அமைப்புப் படிகளை மறை",
-  "Setup progress": "அமைப்பின் முன்னேற்றம்",
   "Reading this digest = ": "இந்தத் தொகுப்பைப் படித்தால் ",
   "~{{minutes}} minutes saved": "~{{minutes}} நிமிடங்கள் மிச்சம்",
   " at the start of your session.": ", உங்கள் அமர்வின் தொடக்கத்திலேயே.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "ஏதாவது வேலை செய்யவில்லையா, அல்லது உங்கள் கணக்கு பற்றிக் கேள்வி உள்ளதா? எங்களுக்கு எழுதுங்கள், எங்கள் பதில் இங்கே தோன்றும்.",
   "Write to us": "எங்களுக்கு எழுதுங்கள்",
   "Nothing sent yet.": "இதுவரை எதுவும் அனுப்பப்படவில்லை.",
-  "Next question": "அடுத்த கேள்வி"
+  "Next question": "அடுத்த கேள்வி",
+  "Needs you": "உங்கள் கவனம் தேவை",
+  "Waiting for your reply since {{when}}": "{{when}} முதல் உங்கள் பதிலுக்காகக் காத்திருக்கிறார்",
+  "Practice overdue since {{when}}": "{{when}} முதல் பயிற்சி தாமதமாக உள்ளது",
+  "Next session today, {{time}}": "அடுத்த அமர்வு இன்று, {{time}}",
+  "Next session tomorrow, {{time}}": "அடுத்த அமர்வு நாளை, {{time}}",
+  "Next session {{when}}": "அடுத்த அமர்வு {{when}}"
 }

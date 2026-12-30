@@ -35,6 +35,11 @@ export interface Client {
   checkInCount14Days?: number;
   engagementLevel?: 'high' | 'medium' | 'low';
   isLockedByBilling?: boolean;
+  /** When their first unanswered message was sent (see src/lib/needsYou.ts). */
+  waitingSince?: string | null;
+  practiceOverdueSince?: string | null;
+  /** Next booked session; null when none, undefined when it could not be read. */
+  nextSessionAt?: string | null;
   is_demo?: boolean;
 }
 

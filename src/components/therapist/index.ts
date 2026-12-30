@@ -21,7 +21,6 @@ export { ClientCard } from './ClientCard';
 export { RiskFlagClientCard } from './RiskFlagClientCard';
 export { PendingClientCard } from './PendingClientCard';
 export { ClientsTab } from './ClientsTab';
-export type { MoodFilter } from './ClientsTab';
 export { SessionPrepTab } from './SessionPrepTab';
 export { ClientDetailSheet } from './ClientDetailSheet';
 export { TherapistWorkspace } from './TherapistWorkspace';

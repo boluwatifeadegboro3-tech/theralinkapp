@@ -5268,9 +5268,7 @@
   "Set your hours": "Укажіть свої години роботи",
   "Set hours": "Указати години",
   "Set up your practice": "Налаштуйте свою практику",
-  "{{doneCount}} of {{number}}": "{{doneCount}} із {{number}}",
   "Hide setup steps": "Приховати кроки налаштування",
-  "Setup progress": "Хід налаштування",
   "Reading this digest = ": "Прочитати цей огляд = ",
   "~{{minutes}} minutes saved": "~{{minutes}} хв заощаджено",
   " at the start of your session.": " на початку вашої сесії.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Щось не працює або є запитання щодо облікового запису? Напишіть нам, і наша відповідь з’явиться тут.",
   "Write to us": "Написати нам",
   "Nothing sent yet.": "Поки нічого не надіслано.",
-  "Next question": "Наступне запитання"
+  "Next question": "Наступне запитання",
+  "Needs you": "Ви потрібні",
+  "Waiting for your reply since {{when}}": "Чекає на вашу відповідь з {{when}}",
+  "Practice overdue since {{when}}": "Вправу прострочено з {{when}}",
+  "Next session today, {{time}}": "Наступна сесія сьогодні, {{time}}",
+  "Next session tomorrow, {{time}}": "Наступна сесія завтра, {{time}}",
+  "Next session {{when}}": "Наступна сесія: {{when}}"
 }

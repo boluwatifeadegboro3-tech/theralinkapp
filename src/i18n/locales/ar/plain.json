@@ -1890,9 +1890,7 @@
   "Set your hours": "حدّد ساعات عملك",
   "Set hours": "تحديد الساعات",
   "Set up your practice": "جهّز ممارستك",
-  "{{doneCount}} of {{number}}": "{{doneCount}} من {{number}}",
   "Hide setup steps": "إخفاء خطوات الإعداد",
-  "Setup progress": "تقدّم الإعداد",
   "Reading this digest = ": "قراءة هذا الملخص = ",
   "~{{minutes}} minutes saved": "توفير نحو {{minutes}} دقيقة",
   " at the start of your session.": " في بداية جلستك.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "شيء لا يعمل، أو لديك سؤال عن حسابك؟ اكتب إلينا وسيظهر ردّنا هنا.",
   "Write to us": "اكتب إلينا",
   "Nothing sent yet.": "لم يُرسل شيء بعد.",
-  "Next question": "السؤال التالي"
+  "Next question": "السؤال التالي",
+  "Needs you": "يحتاجون إليك",
+  "Waiting for your reply since {{when}}": "ينتظر ردك منذ {{when}}",
+  "Practice overdue since {{when}}": "تمرين متأخر منذ {{when}}",
+  "Next session today, {{time}}": "الجلسة القادمة اليوم، {{time}}",
+  "Next session tomorrow, {{time}}": "الجلسة القادمة غدًا، {{time}}",
+  "Next session {{when}}": "الجلسة القادمة {{when}}"
 }

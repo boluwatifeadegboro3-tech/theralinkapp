@@ -1641,9 +1641,7 @@
   "Set your hours": "Stel je werktijden in",
   "Set hours": "Tijden instellen",
   "Set up your practice": "Richt je praktijk in",
-  "{{doneCount}} of {{number}}": "{{doneCount}} van {{number}}",
   "Hide setup steps": "Instelstappen verbergen",
-  "Setup progress": "Voortgang van het instellen",
   "Reading this digest = ": "Dit overzicht lezen = ",
   "~{{minutes}} minutes saved": "~{{minutes}} minuten bespaard",
   " at the start of your session.": " aan het begin van je sessie.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Werkt er iets niet, of heb je een vraag over je account? Schrijf ons, dan verschijnt ons antwoord hier.",
   "Write to us": "Schrijf ons",
   "Nothing sent yet.": "Nog niets verstuurd.",
-  "Next question": "Volgende vraag"
+  "Next question": "Volgende vraag",
+  "Needs you": "Heeft je nodig",
+  "Waiting for your reply since {{when}}": "Wacht op je antwoord sinds {{when}}",
+  "Practice overdue since {{when}}": "Oefening te laat sinds {{when}}",
+  "Next session today, {{time}}": "Volgende sessie vandaag, {{time}}",
+  "Next session tomorrow, {{time}}": "Volgende sessie morgen, {{time}}",
+  "Next session {{when}}": "Volgende sessie {{when}}"
 }

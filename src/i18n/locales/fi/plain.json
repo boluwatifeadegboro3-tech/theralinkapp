@@ -2031,9 +2031,7 @@
   "Set your hours": "Aseta vastaanottoaikasi",
   "Set hours": "Aseta ajat",
   "Set up your practice": "Ota vastaanottosi käyttöön",
-  "{{doneCount}} of {{number}}": "{{doneCount}}/{{number}}",
   "Hide setup steps": "Piilota käyttöönoton vaiheet",
-  "Setup progress": "Käyttöönoton edistyminen",
   "Reading this digest = ": "Tämän koosteen lukeminen = ",
   "~{{minutes}} minutes saved": "~{{minutes}} minuuttia säästöä",
   " at the start of your session.": " istuntosi alussa.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Eikö jokin toimi, tai onko sinulla kysyttävää tilistäsi? Kirjoita meille, niin vastauksemme näkyy täällä.",
   "Write to us": "Kirjoita meille",
   "Nothing sent yet.": "Mitään ei ole vielä lähetetty.",
-  "Next question": "Seuraava kysymys"
+  "Next question": "Seuraava kysymys",
+  "Needs you": "Tarvitsee sinua",
+  "Waiting for your reply since {{when}}": "Odottanut vastaustasi: {{when}} alkaen",
+  "Practice overdue since {{when}}": "Harjoitus myöhässä: {{when}} alkaen",
+  "Next session today, {{time}}": "Seuraava tapaaminen tänään, {{time}}",
+  "Next session tomorrow, {{time}}": "Seuraava tapaaminen huomenna, {{time}}",
+  "Next session {{when}}": "Seuraava tapaaminen {{when}}"
 }

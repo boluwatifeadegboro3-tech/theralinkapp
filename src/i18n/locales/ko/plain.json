@@ -4989,9 +4989,7 @@
   "Set your hours": "상담 시간을 설정하세요",
   "Set hours": "시간 설정",
   "Set up your practice": "상담 업무 준비하기",
-  "{{doneCount}} of {{number}}": "{{number}}개 중 {{doneCount}}개",
   "Hide setup steps": "설정 단계 숨기기",
-  "Setup progress": "설정 진행 상황",
   "Reading this digest = ": "이 요약을 읽으면 ",
   "~{{minutes}} minutes saved": "약 {{minutes}}분이 절약돼요",
   " at the start of your session.": "(세션을 시작할 때).",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "작동하지 않는 것이 있거나 계정에 대해 궁금한 점이 있나요? 글을 남겨 주시면 답변이 여기에 표시됩니다.",
   "Write to us": "문의 남기기",
   "Nothing sent yet.": "아직 보낸 메시지가 없습니다.",
-  "Next question": "다음 질문"
+  "Next question": "다음 질문",
+  "Needs you": "회원님이 필요해요",
+  "Waiting for your reply since {{when}}": "{{when}}부터 답장을 기다리는 중",
+  "Practice overdue since {{when}}": "{{when}}부터 연습 기한이 지남",
+  "Next session today, {{time}}": "다음 상담 오늘 {{time}}",
+  "Next session tomorrow, {{time}}": "다음 상담 내일 {{time}}",
+  "Next session {{when}}": "다음 상담 {{when}}"
 }

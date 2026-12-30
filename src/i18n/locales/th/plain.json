@@ -2050,9 +2050,7 @@
   "Set your hours": "กำหนดเวลาทำการของคุณ",
   "Set hours": "กำหนดเวลา",
   "Set up your practice": "ตั้งค่าสถานบริการของคุณ",
-  "{{doneCount}} of {{number}}": "{{doneCount}} จาก {{number}}",
   "Hide setup steps": "ซ่อนขั้นตอนการตั้งค่า",
-  "Setup progress": "ความคืบหน้าการตั้งค่า",
   "Reading this digest = ": "อ่านสรุปนี้ = ",
   "~{{minutes}} minutes saved": "ประหยัดเวลา ~{{minutes}} นาที",
   " at the start of your session.": " ตอนเริ่มเซสชันของคุณ",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "มีอะไรใช้งานไม่ได้ หรือมีคำถามเกี่ยวกับบัญชีของคุณไหม เขียนถึงเรา แล้วคำตอบของเราจะแสดงที่นี่",
   "Write to us": "เขียนถึงเรา",
   "Nothing sent yet.": "ยังไม่ได้ส่งอะไร",
-  "Next question": "คำถามถัดไป"
+  "Next question": "คำถามถัดไป",
+  "Needs you": "ต้องการคุณ",
+  "Waiting for your reply since {{when}}": "รอคำตอบจากคุณตั้งแต่ {{when}}",
+  "Practice overdue since {{when}}": "แบบฝึกเลยกำหนดตั้งแต่ {{when}}",
+  "Next session today, {{time}}": "เซสชันถัดไปวันนี้ {{time}}",
+  "Next session tomorrow, {{time}}": "เซสชันถัดไปพรุ่งนี้ {{time}}",
+  "Next session {{when}}": "เซสชันถัดไป {{when}}"
 }

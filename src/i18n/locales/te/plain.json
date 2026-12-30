@@ -1641,9 +1641,7 @@
   "Set your hours": "మీ పని వేళలను సెట్ చేయండి",
   "Set hours": "వేళలను సెట్ చేయండి",
   "Set up your practice": "మీ ప్రాక్టీస్‌ను సెటప్ చేయండి",
-  "{{doneCount}} of {{number}}": "{{number}}లో {{doneCount}}",
   "Hide setup steps": "సెటప్ దశలను దాచండి",
-  "Setup progress": "సెటప్ పురోగతి",
   "Reading this digest = ": "ఈ సారాంశాన్ని చదివితే = ",
   "~{{minutes}} minutes saved": "~{{minutes}} నిమిషాలు ఆదా",
   " at the start of your session.": " మీ సెషన్ ప్రారంభంలో.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "ఏదైనా పనిచేయడం లేదా, లేక మీ ఖాతా గురించి ప్రశ్న ఉందా? మాకు రాయండి, మా జవాబు ఇక్కడ కనిపిస్తుంది.",
   "Write to us": "మాకు రాయండి",
   "Nothing sent yet.": "ఇంకా ఏమీ పంపలేదు.",
-  "Next question": "తర్వాతి ప్రశ్న"
+  "Next question": "తర్వాతి ప్రశ్న",
+  "Needs you": "మీ అవసరం ఉంది",
+  "Waiting for your reply since {{when}}": "{{when}} నుండి మీ జవాబు కోసం ఎదురుచూస్తున్నారు",
+  "Practice overdue since {{when}}": "{{when}} నుండి అభ్యాసం ఆలస్యమైంది",
+  "Next session today, {{time}}": "తదుపరి సెషన్ ఈరోజు, {{time}}",
+  "Next session tomorrow, {{time}}": "తదుపరి సెషన్ రేపు, {{time}}",
+  "Next session {{when}}": "తదుపరి సెషన్ {{when}}"
 }

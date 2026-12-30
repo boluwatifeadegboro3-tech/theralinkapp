@@ -1641,9 +1641,7 @@
   "Set your hours": "Đặt giờ làm việc của bạn",
   "Set hours": "Đặt giờ",
   "Set up your practice": "Thiết lập việc hành nghề của bạn",
-  "{{doneCount}} of {{number}}": "{{doneCount}} trên {{number}}",
   "Hide setup steps": "Ẩn các bước thiết lập",
-  "Setup progress": "Tiến độ thiết lập",
   "Reading this digest = ": "Đọc bản tóm lược này = ",
   "~{{minutes}} minutes saved": "tiết kiệm ~{{minutes}} phút",
   " at the start of your session.": " khi bắt đầu buổi trị liệu.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Có gì không hoạt động, hoặc có câu hỏi về tài khoản? Hãy viết cho chúng tôi, câu trả lời sẽ hiện ở đây.",
   "Write to us": "Viết cho chúng tôi",
   "Nothing sent yet.": "Chưa gửi gì.",
-  "Next question": "Câu hỏi tiếp theo"
+  "Next question": "Câu hỏi tiếp theo",
+  "Needs you": "Cần bạn",
+  "Waiting for your reply since {{when}}": "Chờ bạn trả lời từ {{when}}",
+  "Practice overdue since {{when}}": "Bài tập quá hạn từ {{when}}",
+  "Next session today, {{time}}": "Buổi tiếp theo hôm nay, {{time}}",
+  "Next session tomorrow, {{time}}": "Buổi tiếp theo ngày mai, {{time}}",
+  "Next session {{when}}": "Buổi tiếp theo {{when}}"
 }

@@ -2050,9 +2050,7 @@
   "Set your hours": "Weka saa zako za kazi",
   "Set hours": "Weka saa",
   "Set up your practice": "Andaa ofisi yako",
-  "{{doneCount}} of {{number}}": "{{doneCount}} kati ya {{number}}",
   "Hide setup steps": "Ficha hatua za maandalizi",
-  "Setup progress": "Maendeleo ya maandalizi",
   "Reading this digest = ": "Kusoma muhtasari huu = ",
   "~{{minutes}} minutes saved": "dakika ~{{minutes}} zimeokolewa",
   " at the start of your session.": " mwanzoni mwa kipindi chako.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Kuna kitu hakifanyi kazi, au una swali kuhusu akaunti yako? Tuandikie na jibu letu litaonekana hapa.",
   "Write to us": "Tuandikie",
   "Nothing sent yet.": "Bado hakuna kilichotumwa.",
-  "Next question": "Swali linalofuata"
+  "Next question": "Swali linalofuata",
+  "Needs you": "Wanakuhitaji",
+  "Waiting for your reply since {{when}}": "Anasubiri jibu lako tangu {{when}}",
+  "Practice overdue since {{when}}": "Zoezi limechelewa tangu {{when}}",
+  "Next session today, {{time}}": "Kikao kijacho leo, {{time}}",
+  "Next session tomorrow, {{time}}": "Kikao kijacho kesho, {{time}}",
+  "Next session {{when}}": "Kikao kijacho {{when}}"
 }

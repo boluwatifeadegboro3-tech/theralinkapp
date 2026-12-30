@@ -2456,9 +2456,7 @@
   "Set your hours": "Укажите часы работы",
   "Set hours": "Указать часы",
   "Set up your practice": "Настройте свою практику",
-  "{{doneCount}} of {{number}}": "{{doneCount}} из {{number}}",
   "Hide setup steps": "Скрыть шаги настройки",
-  "Setup progress": "Ход настройки",
   "Reading this digest = ": "Чтение этой сводки = ",
   "~{{minutes}} minutes saved": "~{{minutes}} мин экономии",
   " at the start of your session.": " в начале вашей сессии.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Что-то не работает или есть вопрос об аккаунте? Напишите нам, и наш ответ появится здесь.",
   "Write to us": "Написать нам",
   "Nothing sent yet.": "Пока ничего не отправлено.",
-  "Next question": "Следующий вопрос"
+  "Next question": "Следующий вопрос",
+  "Needs you": "Вы нужны",
+  "Waiting for your reply since {{when}}": "Ждёт вашего ответа с {{when}}",
+  "Practice overdue since {{when}}": "Упражнение просрочено с {{when}}",
+  "Next session today, {{time}}": "Следующая сессия сегодня, {{time}}",
+  "Next session tomorrow, {{time}}": "Следующая сессия завтра, {{time}}",
+  "Next session {{when}}": "Следующая сессия: {{when}}"
 }

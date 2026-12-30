@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
-import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
+import { render, screen } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
@@ -53,8 +53,12 @@ import { SessionRequestsCard } from "../SessionRequestsCard";
 describe("SessionRequestsCard accessibility", () => {
   it("has no axe violations with a pending session request's Accept/Decline actions showing", async () => {
     const { container } = render(<SessionRequestsCard />);
-    fireEvent.click(await screen.findByRole("tab", { name: /sessions/i }));
+    // Nobody waits under People, so it opens on Sessions by itself.
+    expect(await screen.findByRole("tab", { name: "Sessions · 1", selected: true })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "People" })).toBeInTheDocument();
     expect(await screen.findByText("Jordan")).toBeInTheDocument();
+    // The time asked for is written out in full on its own line.
+    expect(screen.getByText(/^[A-Z][a-z]+day \d+ [A-Z][a-z]+, \d\d:\d\d$/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /accept/i })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /cancel session/i })).not.toBeInTheDocument();
 

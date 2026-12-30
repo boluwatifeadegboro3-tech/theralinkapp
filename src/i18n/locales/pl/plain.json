@@ -3005,9 +3005,7 @@
   "Set your hours": "Ustaw godziny pracy",
   "Set hours": "Ustaw godziny",
   "Set up your practice": "Skonfiguruj swój gabinet",
-  "{{doneCount}} of {{number}}": "{{doneCount}} z {{number}}",
   "Hide setup steps": "Ukryj kroki konfiguracji",
-  "Setup progress": "Postęp konfiguracji",
   "Reading this digest = ": "Lektura tego podsumowania = ",
   "~{{minutes}} minutes saved": "~{{minutes}} min oszczędności",
   " at the start of your session.": " na początku sesji.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Coś nie działa albo masz pytanie o swoje konto? Napisz do nas, a nasza odpowiedź pojawi się tutaj.",
   "Write to us": "Napisz do nas",
   "Nothing sent yet.": "Nic jeszcze nie wysłano.",
-  "Next question": "Następne pytanie"
+  "Next question": "Następne pytanie",
+  "Needs you": "Potrzebują Cię",
+  "Waiting for your reply since {{when}}": "Czeka na Twoją odpowiedź od: {{when}}",
+  "Practice overdue since {{when}}": "Ćwiczenie zaległe od: {{when}}",
+  "Next session today, {{time}}": "Następna sesja dzisiaj, {{time}}",
+  "Next session tomorrow, {{time}}": "Następna sesja jutro, {{time}}",
+  "Next session {{when}}": "Następna sesja: {{when}}"
 }

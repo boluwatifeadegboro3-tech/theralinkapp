@@ -4198,9 +4198,7 @@
   "Set your hours": "Atur jam praktik Anda",
   "Set hours": "Atur jam",
   "Set up your practice": "Siapkan praktik Anda",
-  "{{doneCount}} of {{number}}": "{{doneCount}} dari {{number}}",
   "Hide setup steps": "Sembunyikan langkah penyiapan",
-  "Setup progress": "Kemajuan penyiapan",
   "Reading this digest = ": "Membaca ringkasan ini = ",
   "~{{minutes}} minutes saved": "~{{minutes}} menit lebih hemat",
   " at the start of your session.": " di awal sesi Anda.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Ada yang tidak berfungsi, atau ada pertanyaan tentang akun Anda? Tulis kepada kami dan balasan kami akan muncul di sini.",
   "Write to us": "Tulis kepada kami",
   "Nothing sent yet.": "Belum ada yang dikirim.",
-  "Next question": "Pertanyaan berikutnya"
+  "Next question": "Pertanyaan berikutnya",
+  "Needs you": "Membutuhkan Anda",
+  "Waiting for your reply since {{when}}": "Menunggu balasan Anda sejak {{when}}",
+  "Practice overdue since {{when}}": "Latihan terlambat sejak {{when}}",
+  "Next session today, {{time}}": "Sesi berikutnya hari ini, {{time}}",
+  "Next session tomorrow, {{time}}": "Sesi berikutnya besok, {{time}}",
+  "Next session {{when}}": "Sesi berikutnya {{when}}"
 }

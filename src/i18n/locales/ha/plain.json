@@ -1641,9 +1641,7 @@
   "Set your hours": "Saita sa'o'in aikinka",
   "Set hours": "Saita sa'o'i",
   "Set up your practice": "Saita wurin aikinka",
-  "{{doneCount}} of {{number}}": "{{doneCount}} cikin {{number}}",
   "Hide setup steps": "Ɓoye matakan saitawa",
-  "Setup progress": "Ci gaban saitawa",
   "Reading this digest = ": "Karanta wannan taƙaitaccen bayani = ",
   "~{{minutes}} minutes saved": "an ajiye kusan minti {{minutes}}",
   " at the start of your session.": " a farkon zamanka.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Wani abu ba ya aiki, ko kana da tambaya game da asusunka? Rubuto mana, amsarmu za ta bayyana a nan.",
   "Write to us": "Rubuto mana",
   "Nothing sent yet.": "Ba a aika komai ba tukuna.",
-  "Next question": "Tambaya ta gaba"
+  "Next question": "Tambaya ta gaba",
+  "Needs you": "Suna buƙatar ka",
+  "Waiting for your reply since {{when}}": "Yana jiran amsarka tun {{when}}",
+  "Practice overdue since {{when}}": "Atisaye ya wuce lokaci tun {{when}}",
+  "Next session today, {{time}}": "Zama na gaba yau, {{time}}",
+  "Next session tomorrow, {{time}}": "Zama na gaba gobe, {{time}}",
+  "Next session {{when}}": "Zama na gaba {{when}}"
 }

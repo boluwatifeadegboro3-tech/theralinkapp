@@ -4430,9 +4430,7 @@
   "Set your hours": "Çalışma saatlerini belirle",
   "Set hours": "Saatleri belirle",
   "Set up your practice": "Çalışma alanını kur",
-  "{{doneCount}} of {{number}}": "{{doneCount}} / {{number}}",
   "Hide setup steps": "Kurulum adımlarını gizle",
-  "Setup progress": "Kurulum ilerlemesi",
   "Reading this digest = ": "Bu özeti okumak = ",
   "~{{minutes}} minutes saved": "~{{minutes}} dakika kazanç",
   " at the start of your session.": ", hem de seansının başında.",
@@ -6247,5 +6245,11 @@
   "Something not working, or a question about your account? Write to us and our reply will show here.": "Çalışmayan bir şey mi var, yoksa hesabınla ilgili bir sorun mu? Bize yaz, yanıtımız burada görünecek.",
   "Write to us": "Bize yaz",
   "Nothing sent yet.": "Henüz bir şey gönderilmedi.",
-  "Next question": "Sonraki soru"
+  "Next question": "Sonraki soru",
+  "Needs you": "Size ihtiyacı var",
+  "Waiting for your reply since {{when}}": "Yanıtınızı bekliyor, başlangıç: {{when}}",
+  "Practice overdue since {{when}}": "Alıştırma gecikti, son tarih: {{when}}",
+  "Next session today, {{time}}": "Sonraki seans bugün, {{time}}",
+  "Next session tomorrow, {{time}}": "Sonraki seans yarın, {{time}}",
+  "Next session {{when}}": "Sonraki seans {{when}}"
 }
