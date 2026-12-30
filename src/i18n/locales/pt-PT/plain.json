@@ -3205,16 +3205,6 @@
   "Your thoughts…": "Os seus pensamentos…",
   "Save worksheet": "Guardar ficha",
   "Reset worksheet": "Repor ficha",
-  "You're building momentum!": "Está a ganhar ritmo!",
-  "Great start! You've completed a quarter of this track.": "Ótimo começo! Concluiu um quarto deste percurso.",
-  "Halfway there!": "Já vai a meio!",
-  "You're doing the work. Keep going!": "Está a fazer o trabalho. Continue!",
-  "The finish line is in sight!": "A meta já está à vista!",
-  "You've come so far. Almost there!": "Já percorreu um longo caminho. Está quase!",
-  "You completed this track!": "Concluiu este percurso!",
-  "Incredible achievement. Be proud of yourself.": "Uma conquista incrível. Tenha orgulho em si.",
-  "{{milestone}}% Complete": "{{milestone}}% concluído",
-  "{{done}} of {{total}} modules completed": "{{done}} de {{total}} módulos concluídos",
   "References": "Referências",
   "Practice complete. Nice work taking the time.": "Prática concluída. Ainda bem que reservou este tempo.",
   "See all {{number}} steps": "Ver todos os {{number}} passos",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Lição {{number}} de {{total}}",
   "Try it, if you like": "Experimente, se quiser",
   "Finish lesson": "Concluir a lição",
-  "Sources": "Fontes"
+  "Sources": "Fontes",
+  "Lesson {{number}} is done": "Lição {{number}} concluída",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Obrigado por dizer. Talvez fazer alguma coisa lhe sirva melhor do que ler.",
+  "That's enough for today": "Por hoje, chega"
 }

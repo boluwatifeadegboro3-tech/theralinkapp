@@ -193,12 +193,10 @@
     "ttsLowEnergyPrefix": "今日がつらく感じるときも、これは十分に意味があります：{{option}}"
   },
   "moduleFeedback": {
-    "question": "今日、これは役に立ちましたか？",
-    "subtitle": "率直な回答が、より良いサポートにつながります。",
+    "question": "役立ちましたか？",
     "yes": "はい",
     "somewhat": "少し",
-    "no": "いいえ",
-    "skip": "今はスキップ"
+    "no": "いいえ"
   },
   "moduleView": {
     "backToTrack": "{{trackName}}に戻る",

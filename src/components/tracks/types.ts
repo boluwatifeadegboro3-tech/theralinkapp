@@ -42,6 +42,6 @@ export type ViewState =
   | 'tracks-list'
   | 'track-detail'
   | 'module-view'
-  | 'module-feedback'
+  | 'lesson-done'
   | 'track-completion'
   | 'weekly-integration';

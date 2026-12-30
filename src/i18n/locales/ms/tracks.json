@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "Jika hari ini terasa berat, ini tetap dikira: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Adakah ini membantu hari ini?",
-    "subtitle": "Jawapan jujur anda membantu kami menyokong anda dengan lebih baik.",
+    "question": "Adakah ia membantu?",
     "yes": "Ya",
     "somewhat": "Agak membantu",
-    "no": "Tidak",
-    "skip": "Langkau buat masa ini"
+    "no": "Tidak"
   },
   "moduleView": {
     "backToTrack": "Kembali ke {{trackName}}",

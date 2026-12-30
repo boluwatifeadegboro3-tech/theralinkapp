@@ -1792,16 +1792,6 @@
   "Your thoughts…": "Tunaninka…",
   "Save worksheet": "Ajiye takardar aiki",
   "Reset worksheet": "Sake saita takardar aiki",
-  "You're building momentum!": "Kana ƙara samun kuzari!",
-  "Great start! You've completed a quarter of this track.": "Fara mai kyau! Ka kammala kashi ɗaya cikin huɗu na wannan shirin.",
-  "Halfway there!": "Ka kai rabi!",
-  "You're doing the work. Keep going!": "Kana yin aikin. Ci gaba!",
-  "The finish line is in sight!": "An kusa kaiwa ƙarshe!",
-  "You've come so far. Almost there!": "Ka yi nisa sosai. Saura kaɗan!",
-  "You completed this track!": "Ka kammala wannan shirin!",
-  "Incredible achievement. Be proud of yourself.": "Babbar nasara ce. Yi alfahari da kanka.",
-  "{{milestone}}% Complete": "An Kammala {{milestone}}%",
-  "{{done}} of {{total}} modules completed": "An kammala darussa {{done}} cikin {{total}}",
   "References": "Madogara",
   "Practice complete. Nice work taking the time.": "An kammala atisaye. Ka yi kyau da ka ware lokaci.",
   "See all {{number}} steps": "Duba duk matakai {{number}}",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Darasi {{number}} cikin {{total}}",
   "Try it, if you like": "Gwada shi, idan kana so",
   "Finish lesson": "Kammala darasin",
-  "Sources": "Majiyoyi"
+  "Sources": "Majiyoyi",
+  "Lesson {{number}} is done": "An kammala darasi na {{number}}",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Na gode da ka faɗi haka. Wataƙila yin wani abu zai fi dacewa da kai fiye da karatu.",
+  "That's enough for today": "Wannan ya isa yau"
 }

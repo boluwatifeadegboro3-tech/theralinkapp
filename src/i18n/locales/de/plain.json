@@ -3250,16 +3250,6 @@
   "Your thoughts…": "Deine Gedanken…",
   "Save worksheet": "Arbeitsblatt speichern",
   "Reset worksheet": "Arbeitsblatt zurücksetzen",
-  "You're building momentum!": "Du kommst in Schwung!",
-  "Great start! You've completed a quarter of this track.": "Toller Start! Du hast ein Viertel dieses Programms abgeschlossen.",
-  "Halfway there!": "Die Hälfte ist geschafft!",
-  "You're doing the work. Keep going!": "Du bist wirklich dran. Mach weiter so!",
-  "The finish line is in sight!": "Das Ziel ist in Sicht!",
-  "You've come so far. Almost there!": "Du bist schon so weit gekommen. Fast geschafft!",
-  "You completed this track!": "Du hast dieses Programm abgeschlossen!",
-  "Incredible achievement. Be proud of yourself.": "Eine großartige Leistung. Sei stolz auf dich.",
-  "{{milestone}}% Complete": "{{milestone}} % geschafft",
-  "{{done}} of {{total}} modules completed": "{{done}} von {{total}} Modulen abgeschlossen",
   "References": "Quellen",
   "Practice complete. Nice work taking the time.": "Übung abgeschlossen. Schön, dass du dir die Zeit genommen hast.",
   "See all {{number}} steps": "Alle {{number}} Schritte ansehen",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Lektion {{number}} von {{total}}",
   "Try it, if you like": "Probieren Sie es, wenn Sie möchten",
   "Finish lesson": "Lektion abschließen",
-  "Sources": "Quellen"
+  "Sources": "Quellen",
+  "Lesson {{number}} is done": "Lektion {{number}} ist geschafft",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Danke für Ihre Offenheit. Vielleicht liegt es Ihnen mehr, etwas zu tun, als zu lesen.",
+  "That's enough for today": "Das reicht für heute"
 }

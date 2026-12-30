@@ -4337,16 +4337,6 @@
   "Your thoughts…": "Fikiran anda…",
   "Save worksheet": "Simpan lembaran kerja",
   "Reset worksheet": "Set semula lembaran kerja",
-  "You're building momentum!": "Anda semakin rancak!",
-  "Great start! You've completed a quarter of this track.": "Permulaan yang bagus! Anda telah menyelesaikan suku program ini.",
-  "Halfway there!": "Separuh jalan!",
-  "You're doing the work. Keep going!": "Anda sedang berusaha. Teruskan!",
-  "The finish line is in sight!": "Garis penamat sudah kelihatan!",
-  "You've come so far. Almost there!": "Anda sudah sejauh ini. Hampir sampai!",
-  "You completed this track!": "Anda telah menyelesaikan program ini!",
-  "Incredible achievement. Be proud of yourself.": "Pencapaian yang luar biasa. Berbanggalah dengan diri anda.",
-  "{{milestone}}% Complete": "{{milestone}}% Selesai",
-  "{{done}} of {{total}} modules completed": "{{done}} daripada {{total}} modul selesai",
   "References": "Rujukan",
   "Practice complete. Nice work taking the time.": "Latihan selesai. Syabas kerana meluangkan masa.",
   "See all {{number}} steps": "Lihat kesemua {{number}} langkah",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Pelajaran {{number}} daripada {{total}}",
   "Try it, if you like": "Cubalah, jika anda mahu",
   "Finish lesson": "Tamatkan pelajaran",
-  "Sources": "Sumber"
+  "Sources": "Sumber",
+  "Lesson {{number}} is done": "Pelajaran {{number}} selesai",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Terima kasih kerana memberitahu. Melakukan sesuatu mungkin lebih sesuai untuk anda daripada membaca.",
+  "That's enough for today": "Cukup untuk hari ini"
 }

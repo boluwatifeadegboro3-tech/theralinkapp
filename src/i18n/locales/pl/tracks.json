@@ -193,12 +193,10 @@
     "ttsLowEnergyPrefix": "Jeśli dziś jest ciężko, to nadal się liczy: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Czy to dziś pomogło?",
-    "subtitle": "Twoja szczera odpowiedź pomaga nam lepiej Cię wspierać.",
+    "question": "Czy pomogło?",
     "yes": "Tak",
     "somewhat": "Trochę",
-    "no": "Nie",
-    "skip": "Pomiń na razie"
+    "no": "Nie"
   },
   "moduleView": {
     "backToTrack": "Powrót do {{trackName}}",

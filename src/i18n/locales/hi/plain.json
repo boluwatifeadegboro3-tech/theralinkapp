@@ -2163,16 +2163,6 @@
   "Your thoughts…": "आपके विचार…",
   "Save worksheet": "वर्कशीट सहेजें",
   "Reset worksheet": "वर्कशीट रीसेट करें",
-  "You're building momentum!": "आपकी लय बन रही है!",
-  "Great start! You've completed a quarter of this track.": "बढ़िया शुरुआत! आपने इस ट्रैक का एक चौथाई हिस्सा पूरा कर लिया है।",
-  "Halfway there!": "आधा रास्ता तय हो गया!",
-  "You're doing the work. Keep going!": "आप मेहनत कर रहे हैं। ऐसे ही आगे बढ़ते रहें!",
-  "The finish line is in sight!": "मंज़िल अब दिख रही है!",
-  "You've come so far. Almost there!": "आप बहुत आगे आ चुके हैं। बस थोड़ा और!",
-  "You completed this track!": "आपने यह ट्रैक पूरा कर लिया!",
-  "Incredible achievement. Be proud of yourself.": "शानदार उपलब्धि। ख़ुद पर गर्व करें।",
-  "{{milestone}}% Complete": "{{milestone}}% पूरा",
-  "{{done}} of {{total}} modules completed": "{{total}} में से {{done}} मॉड्यूल पूरे हुए",
   "References": "संदर्भ",
   "Practice complete. Nice work taking the time.": "अभ्यास पूरा हुआ। समय निकालने के लिए शाबाश।",
   "See all {{number}} steps": "सभी {{number}} कदम देखें",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "पाठ {{number}} / {{total}}",
   "Try it, if you like": "चाहें तो आज़माएँ",
   "Finish lesson": "पाठ पूरा करें",
-  "Sources": "स्रोत"
+  "Sources": "स्रोत",
+  "Lesson {{number}} is done": "पाठ {{number}} पूरा हुआ",
+  "Thank you for saying so. Doing something may suit you better than reading.": "बताने के लिए धन्यवाद। हो सकता है कि पढ़ने से ज़्यादा कुछ करना आपके लिए बेहतर हो।",
+  "That's enough for today": "आज के लिए इतना काफ़ी है"
 }

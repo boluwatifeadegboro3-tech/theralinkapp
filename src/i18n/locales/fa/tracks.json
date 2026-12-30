@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "اگر امروز سنگین است، این هم حساب می‌شود: {{option}}"
   },
   "moduleFeedback": {
-    "question": "آیا این امروز کمک کرد؟",
-    "subtitle": "پاسخ صادقانهٔ شما به ما کمک می‌کند بهتر از شما حمایت کنیم.",
+    "question": "کمک کرد؟",
     "yes": "بله",
     "somewhat": "تا حدی",
-    "no": "خیر",
-    "skip": "فعلاً رد شو"
+    "no": "خیر"
   },
   "moduleView": {
     "backToTrack": "بازگشت به {{trackName}}",

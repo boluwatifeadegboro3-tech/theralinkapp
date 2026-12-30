@@ -193,11 +193,9 @@
     "next": "Sonraki"
   },
   "moduleFeedback": {
-    "question": "Bu bugün yardımcı oldu mu?",
-    "subtitle": "Dürüst yanıtınız size daha iyi destek olmamıza yardımcı oluyor.",
+    "question": "İşe yaradı mı?",
     "yes": "Evet",
     "no": "Hayır",
-    "skip": "Şimdilik atla",
     "somewhat": "Biraz"
   },
   "moduleView": {

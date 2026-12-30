@@ -4020,16 +4020,6 @@
   "Your thoughts…": "Ваши мысли…",
   "Save worksheet": "Сохранить рабочий лист",
   "Reset worksheet": "Очистить рабочий лист",
-  "You're building momentum!": "Вы набираете ход!",
-  "Great start! You've completed a quarter of this track.": "Отличное начало! Вы прошли четверть этого пути.",
-  "Halfway there!": "Половина позади!",
-  "You're doing the work. Keep going!": "Вы стараетесь, и это видно. Продолжайте!",
-  "The finish line is in sight!": "Финиш уже виден!",
-  "You've come so far. Almost there!": "Вы столько прошли. Осталось совсем немного!",
-  "You completed this track!": "Вы прошли этот путь до конца!",
-  "Incredible achievement. Be proud of yourself.": "Это огромное достижение. Гордитесь собой.",
-  "{{milestone}}% Complete": "Пройдено {{milestone}}%",
-  "{{done}} of {{total}} modules completed": "Пройдено модулей: {{done}} из {{total}}",
   "References": "Источники",
   "Practice complete. Nice work taking the time.": "Практика завершена. Хорошо, что вы нашли на неё время.",
   "See all {{number}} steps": "Показать все шаги ({{number}})",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Урок {{number}} из {{total}}",
   "Try it, if you like": "Попробуйте, если хотите",
   "Finish lesson": "Завершить урок",
-  "Sources": "Источники"
+  "Sources": "Источники",
+  "Lesson {{number}} is done": "Урок {{number}} пройден",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Спасибо, что сказали. Возможно, вам больше подойдёт что-то делать, чем читать.",
+  "That's enough for today": "На сегодня достаточно"
 }

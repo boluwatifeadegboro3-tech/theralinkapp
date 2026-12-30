@@ -3612,16 +3612,6 @@
   "Your thoughts…": "أفكارك…",
   "Save worksheet": "حفظ ورقة العمل",
   "Reset worksheet": "إعادة ضبط ورقة العمل",
-  "You're building momentum!": "أنت تكتسب زخمًا!",
-  "Great start! You've completed a quarter of this track.": "بداية رائعة! أكملت ربع هذا المسار.",
-  "Halfway there!": "وصلت إلى منتصف الطريق!",
-  "You're doing the work. Keep going!": "أنت تبذل الجهد. واصل!",
-  "The finish line is in sight!": "خط النهاية يلوح في الأفق!",
-  "You've come so far. Almost there!": "قطعت شوطًا طويلًا. أوشكت على الوصول!",
-  "You completed this track!": "أكملت هذا المسار!",
-  "Incredible achievement. Be proud of yourself.": "إنجاز مذهل. يحق لك أن تفخر بنفسك.",
-  "{{milestone}}% Complete": "اكتمل {{milestone}}%",
-  "{{done}} of {{total}} modules completed": "اكتمل {{done}} من {{total}} من الوحدات",
   "References": "المراجع",
   "Practice complete. Nice work taking the time.": "اكتمل التمرين. أحسنت بتخصيص هذا الوقت.",
   "See all {{number}} steps": "عرض كل الخطوات ({{number}})",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "الدرس {{number}} من {{total}}",
   "Try it, if you like": "جرّبه إن أردت",
   "Finish lesson": "إنهاء الدرس",
-  "Sources": "المصادر"
+  "Sources": "المصادر",
+  "Lesson {{number}} is done": "اكتمل الدرس {{number}}",
+  "Thank you for saying so. Doing something may suit you better than reading.": "شكراً لصراحتك. قد يناسبك القيام بشيء ما أكثر من القراءة.",
+  "That's enough for today": "هذا يكفي لليوم"
 }

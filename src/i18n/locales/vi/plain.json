@@ -1792,16 +1792,6 @@
   "Your thoughts…": "Suy nghĩ của bạn…",
   "Save worksheet": "Lưu phiếu bài tập",
   "Reset worksheet": "Làm lại phiếu bài tập",
-  "You're building momentum!": "Bạn đang tạo được đà rồi!",
-  "Great start! You've completed a quarter of this track.": "Khởi đầu tuyệt vời! Bạn đã hoàn thành một phần tư lộ trình này.",
-  "Halfway there!": "Được một nửa rồi!",
-  "You're doing the work. Keep going!": "Bạn đang thực sự nỗ lực. Cứ tiếp tục nhé!",
-  "The finish line is in sight!": "Vạch đích đã ở trong tầm mắt!",
-  "You've come so far. Almost there!": "Bạn đã đi được rất xa. Sắp tới rồi!",
-  "You completed this track!": "Bạn đã hoàn thành lộ trình này!",
-  "Incredible achievement. Be proud of yourself.": "Một thành quả tuyệt vời. Hãy tự hào về mình.",
-  "{{milestone}}% Complete": "Hoàn thành {{milestone}}%",
-  "{{done}} of {{total}} modules completed": "Đã hoàn thành {{done}} trên {{total}} học phần",
   "References": "Tài liệu tham khảo",
   "Practice complete. Nice work taking the time.": "Đã luyện tập xong. Thật tốt vì bạn đã dành thời gian cho mình.",
   "See all {{number}} steps": "Xem cả {{number}} bước",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Bài {{number}} trên {{total}}",
   "Try it, if you like": "Hãy thử, nếu bạn muốn",
   "Finish lesson": "Hoàn thành bài học",
-  "Sources": "Nguồn"
+  "Sources": "Nguồn",
+  "Lesson {{number}} is done": "Đã xong bài {{number}}",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Cảm ơn bạn đã nói thật. Có thể bắt tay làm sẽ hợp với bạn hơn là đọc.",
+  "That's enough for today": "Hôm nay vậy là đủ rồi"
 }

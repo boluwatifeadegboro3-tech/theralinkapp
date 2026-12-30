@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "如果今天感覺特別沉重，做到這一點也算數：{{option}}"
   },
   "moduleFeedback": {
-    "question": "今天這個對你有幫助嗎？",
-    "subtitle": "您的真實反饋能幫助我們更好地支援您。",
+    "question": "有幫助嗎？",
     "yes": "有幫助",
     "somewhat": "有一點幫助",
-    "no": "沒有幫助",
-    "skip": "暫時跳過"
+    "no": "沒有幫助"
   },
   "moduleView": {
     "backToTrack": "返回{{trackName}}",

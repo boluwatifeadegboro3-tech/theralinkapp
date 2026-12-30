@@ -2060,16 +2060,6 @@
   "Your thoughts…": "Twoje myśli…",
   "Save worksheet": "Zapisz kartę pracy",
   "Reset worksheet": "Wyczyść kartę pracy",
-  "You're building momentum!": "Nabierasz rozpędu!",
-  "Great start! You've completed a quarter of this track.": "Świetny początek! Ćwierć tej ścieżki już za Tobą.",
-  "Halfway there!": "Połowa drogi za Tobą!",
-  "You're doing the work. Keep going!": "Wkładasz w to pracę. Tak trzymaj!",
-  "The finish line is in sight!": "Metę już widać!",
-  "You've come so far. Almost there!": "Tak wiele już za Tobą. Prawie gotowe!",
-  "You completed this track!": "Ta ścieżka jest ukończona!",
-  "Incredible achievement. Be proud of yourself.": "To niesamowite osiągnięcie. Możesz czuć dumę.",
-  "{{milestone}}% Complete": "Ukończono {{milestone}}%",
-  "{{done}} of {{total}} modules completed": "Ukończone moduły: {{done}} z {{total}}",
   "References": "Źródła",
   "Practice complete. Nice work taking the time.": "Ćwiczenie ukończone. Dobrze, że udało Ci się znaleźć na nie czas.",
   "See all {{number}} steps": "Zobacz wszystkie kroki ({{number}})",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Lekcja {{number}} z {{total}}",
   "Try it, if you like": "Spróbuj, jeśli chcesz",
   "Finish lesson": "Zakończ lekcję",
-  "Sources": "Źródła"
+  "Sources": "Źródła",
+  "Lesson {{number}} is done": "Lekcja {{number}} ukończona",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Dziękujemy za szczerość. Może bardziej odpowiada Ci działanie niż czytanie.",
+  "That's enough for today": "Na dziś wystarczy"
 }

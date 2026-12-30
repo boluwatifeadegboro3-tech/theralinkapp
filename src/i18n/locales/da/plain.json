@@ -1904,16 +1904,6 @@
   "Your thoughts…": "Dine tanker…",
   "Save worksheet": "Gem arbejdsark",
   "Reset worksheet": "Nulstil arbejdsark",
-  "You're building momentum!": "Du er ved at komme godt i gang!",
-  "Great start! You've completed a quarter of this track.": "Flot start! Du har gennemført en fjerdedel af dette forløb.",
-  "Halfway there!": "Halvvejs!",
-  "You're doing the work. Keep going!": "Du gør arbejdet. Bliv ved!",
-  "The finish line is in sight!": "Målstregen er i sigte!",
-  "You've come so far. Almost there!": "Du er nået langt. Du er der næsten!",
-  "You completed this track!": "Du har gennemført dette forløb!",
-  "Incredible achievement. Be proud of yourself.": "En fantastisk præstation. Vær stolt af dig selv.",
-  "{{milestone}}% Complete": "{{milestone}} % gennemført",
-  "{{done}} of {{total}} modules completed": "{{done}} af {{total}} moduler gennemført",
   "References": "Kilder",
   "Practice complete. Nice work taking the time.": "Øvelsen er gennemført. Godt, at du tog dig tiden.",
   "See all {{number}} steps": "Se alle {{number}} trin",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Lektion {{number}} af {{total}}",
   "Try it, if you like": "Prøv det, hvis du har lyst",
   "Finish lesson": "Afslut lektionen",
-  "Sources": "Kilder"
+  "Sources": "Kilder",
+  "Lesson {{number}} is done": "Lektion {{number}} er færdig",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Tak, fordi du siger det. Måske passer det dig bedre at gøre noget end at læse.",
+  "That's enough for today": "Det er nok for i dag"
 }

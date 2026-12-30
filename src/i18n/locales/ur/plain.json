@@ -3858,16 +3858,6 @@
   "Your thoughts…": "آپ کے خیالات…",
   "Save worksheet": "ورک شیٹ محفوظ کریں",
   "Reset worksheet": "ورک شیٹ دوبارہ شروع کریں",
-  "You're building momentum!": "آپ کی رفتار بن رہی ہے!",
-  "Great start! You've completed a quarter of this track.": "زبردست آغاز! آپ نے اس پروگرام کا ایک چوتھائی مکمل کر لیا۔",
-  "Halfway there!": "آدھا راستہ طے ہو گیا!",
-  "You're doing the work. Keep going!": "آپ محنت کر رہے ہیں۔ جاری رکھیں!",
-  "The finish line is in sight!": "منزل نظر آ رہی ہے!",
-  "You've come so far. Almost there!": "آپ بہت آگے آ چکے ہیں۔ بس تھوڑا سا باقی ہے!",
-  "You completed this track!": "آپ نے یہ پروگرام مکمل کر لیا!",
-  "Incredible achievement. Be proud of yourself.": "شاندار کامیابی۔ خود پر فخر کریں۔",
-  "{{milestone}}% Complete": "{{milestone}}% مکمل",
-  "{{done}} of {{total}} modules completed": "{{total}} میں سے {{done}} ماڈیول مکمل",
   "References": "حوالہ جات",
   "Practice complete. Nice work taking the time.": "مشق مکمل۔ آپ نے وقت نکالا، بہت خوب۔",
   "See all {{number}} steps": "تمام {{number}} قدم دیکھیں",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "سبق {{number}} از {{total}}",
   "Try it, if you like": "چاہیں تو آزمائیں",
   "Finish lesson": "سبق مکمل کریں",
-  "Sources": "ماخذ"
+  "Sources": "ماخذ",
+  "Lesson {{number}} is done": "سبق {{number}} مکمل ہو گیا",
+  "Thank you for saying so. Doing something may suit you better than reading.": "بتانے کا شکریہ۔ ہو سکتا ہے پڑھنے سے زیادہ کچھ کرنا آپ کے لیے بہتر ہو۔",
+  "That's enough for today": "آج کے لیے اتنا کافی ہے"
 }

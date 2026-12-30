@@ -193,12 +193,10 @@
     "ttsLowEnergyPrefix": "오늘이 힘겹게 느껴진다면, 이것만 해도 충분해요: {{option}}"
   },
   "moduleFeedback": {
-    "question": "오늘 도움이 되었나요?",
-    "subtitle": "솔직한 답변은 더 나은 도움을 드리는 데 큰 힘이 됩니다.",
+    "question": "도움이 되었나요?",
     "yes": "네",
     "somewhat": "조금요",
-    "no": "아니요",
-    "skip": "지금은 건너뛰기"
+    "no": "아니요"
   },
   "moduleView": {
     "backToTrack": "{{trackName}}(으)로 돌아가기",

@@ -2755,16 +2755,6 @@
   "Your thoughts…": "Ваші думки…",
   "Save worksheet": "Зберегти аркуш",
   "Reset worksheet": "Очистити аркуш",
-  "You're building momentum!": "Ви набираєте темп!",
-  "Great start! You've completed a quarter of this track.": "Чудовий початок! Ви пройшли чверть цього курсу.",
-  "Halfway there!": "Половина шляху позаду!",
-  "You're doing the work. Keep going!": "Ви працюєте над собою. Так тримати!",
-  "The finish line is in sight!": "Фініш уже видно!",
-  "You've come so far. Almost there!": "Ви пройшли довгий шлях. Майже на місці!",
-  "You completed this track!": "Ви завершили цей курс!",
-  "Incredible achievement. Be proud of yourself.": "Неймовірне досягнення. Пишайтеся собою.",
-  "{{milestone}}% Complete": "Завершено {{milestone}}%",
-  "{{done}} of {{total}} modules completed": "Завершено модулів: {{done}} із {{total}}",
   "References": "Джерела",
   "Practice complete. Nice work taking the time.": "Практику завершено. Чудово, що ви знайшли на це час.",
   "See all {{number}} steps": "Переглянути всі кроки ({{number}})",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Урок {{number}} з {{total}}",
   "Try it, if you like": "Спробуйте, якщо хочете",
   "Finish lesson": "Завершити урок",
-  "Sources": "Джерела"
+  "Sources": "Джерела",
+  "Lesson {{number}} is done": "Урок {{number}} завершено",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Дякуємо, що сказали. Можливо, вам більше підійде щось робити, ніж читати.",
+  "That's enough for today": "На сьогодні досить"
 }

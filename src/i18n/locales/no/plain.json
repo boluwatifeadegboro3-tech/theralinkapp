@@ -4197,16 +4197,6 @@
   "Your thoughts…": "Tankene dine…",
   "Save worksheet": "Lagre arbeidsark",
   "Reset worksheet": "Nullstill arbeidsark",
-  "You're building momentum!": "Du begynner å få fart!",
-  "Great start! You've completed a quarter of this track.": "Flott start! Du har fullført en fjerdedel av dette løpet.",
-  "Halfway there!": "Halvveis!",
-  "You're doing the work. Keep going!": "Du gjør jobben. Fortsett sånn!",
-  "The finish line is in sight!": "Målstreken er i sikte!",
-  "You've come so far. Almost there!": "Du har kommet så langt. Nesten i mål!",
-  "You completed this track!": "Du fullførte dette løpet!",
-  "Incredible achievement. Be proud of yourself.": "For en prestasjon. Vær stolt av deg selv.",
-  "{{milestone}}% Complete": "{{milestone}} % fullført",
-  "{{done}} of {{total}} modules completed": "{{done}} av {{total}} moduler fullført",
   "References": "Referanser",
   "Practice complete. Nice work taking the time.": "Øvelsen er ferdig. Fint at du tok deg tid.",
   "See all {{number}} steps": "Se alle {{number}} steg",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Leksjon {{number}} av {{total}}",
   "Try it, if you like": "Prøv det, hvis du vil",
   "Finish lesson": "Fullfør leksjonen",
-  "Sources": "Kilder"
+  "Sources": "Kilder",
+  "Lesson {{number}} is done": "Leksjon {{number}} er ferdig",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Takk for at du sier det. Kanskje passer det deg bedre å gjøre noe enn å lese.",
+  "That's enough for today": "Det er nok for i dag"
 }

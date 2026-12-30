@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "Hvis i dag føles tungt, tæller dette stadig: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Hjalp dette i dag?",
-    "subtitle": "Dit ærlige svar hjælper os med at støtte dig bedre.",
+    "question": "Hjalp det?",
     "yes": "Ja",
     "somewhat": "Til en vis grad",
-    "no": "Nej",
-    "skip": "Spring over for nu"
+    "no": "Nej"
   },
   "moduleView": {
     "backToTrack": "Tilbage til {{trackName}}",

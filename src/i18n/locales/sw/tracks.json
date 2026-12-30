@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "Ikiwa leo inahisi nzito, hii bado inahesabika: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Je, hii ilisaidia leo?",
-    "subtitle": "Jibu lako la kweli linatusaidia kukusaidia vizuri zaidi.",
+    "question": "Je, ilisaidia?",
     "yes": "Ndiyo",
     "somewhat": "Kidogo",
-    "no": "Hapana",
-    "skip": "Ruka kwa sasa"
+    "no": "Hapana"
   },
   "moduleView": {
     "backToTrack": "Rudi kwa {{trackName}}",

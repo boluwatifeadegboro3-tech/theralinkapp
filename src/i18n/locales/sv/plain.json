@@ -3871,16 +3871,6 @@
   "Your thoughts…": "Dina tankar…",
   "Save worksheet": "Spara arbetsblad",
   "Reset worksheet": "Nollställ arbetsblad",
-  "You're building momentum!": "Du börjar få upp farten!",
-  "Great start! You've completed a quarter of this track.": "Fin start! Du har gjort en fjärdedel av det här spåret.",
-  "Halfway there!": "Halvvägs!",
-  "You're doing the work. Keep going!": "Du gör jobbet. Fortsätt så!",
-  "The finish line is in sight!": "Mållinjen är inom synhåll!",
-  "You've come so far. Almost there!": "Du har kommit så långt. Nästan framme!",
-  "You completed this track!": "Du har slutfört spåret!",
-  "Incredible achievement. Be proud of yourself.": "Vilken prestation. Var stolt över dig själv.",
-  "{{milestone}}% Complete": "{{milestone}} % klart",
-  "{{done}} of {{total}} modules completed": "{{done}} av {{total}} moduler slutförda",
   "References": "Referenser",
   "Practice complete. Nice work taking the time.": "Övningen är klar. Fint att du tog dig tid.",
   "See all {{number}} steps": "Se alla {{number}} steg",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Lektion {{number}} av {{total}}",
   "Try it, if you like": "Prova, om du vill",
   "Finish lesson": "Avsluta lektionen",
-  "Sources": "Källor"
+  "Sources": "Källor",
+  "Lesson {{number}} is done": "Lektion {{number}} är klar",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Tack för att du säger det. Att göra något kanske passar dig bättre än att läsa.",
+  "That's enough for today": "Det räcker för i dag"
 }

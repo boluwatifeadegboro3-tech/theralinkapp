@@ -2187,16 +2187,6 @@
   "Your thoughts…": "Ajatuksesi…",
   "Save worksheet": "Tallenna työarkki",
   "Reset worksheet": "Tyhjennä työarkki",
-  "You're building momentum!": "Pääset hyvään vauhtiin!",
-  "Great start! You've completed a quarter of this track.": "Hieno alku! Olet tehnyt neljänneksen tästä polusta.",
-  "Halfway there!": "Puolivälissä!",
-  "You're doing the work. Keep going!": "Teet työtä sen eteen. Jatka samaan malliin!",
-  "The finish line is in sight!": "Maali häämöttää!",
-  "You've come so far. Almost there!": "Olet päässyt pitkälle. Melkein perillä!",
-  "You completed this track!": "Suoritit tämän polun!",
-  "Incredible achievement. Be proud of yourself.": "Upea saavutus. Ole ylpeä itsestäsi.",
-  "{{milestone}}% Complete": "{{milestone}} % valmiina",
-  "{{done}} of {{total}} modules completed": "{{done}}/{{total}} osiota valmiina",
   "References": "Lähteet",
   "Practice complete. Nice work taking the time.": "Harjoitus valmis. Hienoa, että annoit sille aikaa.",
   "See all {{number}} steps": "Näytä kaikki {{number}} vaihetta",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Oppitunti {{number}}/{{total}}",
   "Try it, if you like": "Kokeile, jos haluat",
   "Finish lesson": "Päätä oppitunti",
-  "Sources": "Lähteet"
+  "Sources": "Lähteet",
+  "Lesson {{number}} is done": "Oppitunti {{number}} on valmis",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Kiitos, että kerroit. Tekeminen voi sopia sinulle paremmin kuin lukeminen.",
+  "That's enough for today": "Tämä riittää tälle päivälle"
 }

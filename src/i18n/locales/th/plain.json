@@ -3768,16 +3768,6 @@
   "Your thoughts…": "ความคิดของคุณ…",
   "Save worksheet": "บันทึกใบงาน",
   "Reset worksheet": "รีเซ็ตใบงาน",
-  "You're building momentum!": "คุณกำลังไปได้สวย!",
-  "Great start! You've completed a quarter of this track.": "เริ่มต้นได้ดีมาก! คุณทำโปรแกรมนี้ไปแล้วหนึ่งในสี่",
-  "Halfway there!": "มาถึงครึ่งทางแล้ว!",
-  "You're doing the work. Keep going!": "คุณกำลังลงมือทำ ไปต่อได้เลย!",
-  "The finish line is in sight!": "เห็นเส้นชัยแล้ว!",
-  "You've come so far. Almost there!": "คุณมาไกลมาก ใกล้ถึงแล้ว!",
-  "You completed this track!": "คุณทำโปรแกรมนี้สำเร็จแล้ว!",
-  "Incredible achievement. Be proud of yourself.": "เป็นความสำเร็จที่น่าทึ่ง ภูมิใจในตัวเองได้เลย",
-  "{{milestone}}% Complete": "เสร็จแล้ว {{milestone}}%",
-  "{{done}} of {{total}} modules completed": "ทำบทเรียนเสร็จ {{done}} จาก {{total}}",
   "References": "เอกสารอ้างอิง",
   "Practice complete. Nice work taking the time.": "ฝึกเสร็จแล้ว ดีมากที่ให้เวลากับสิ่งนี้",
   "See all {{number}} steps": "ดูทั้งหมด {{number}} ขั้นตอน",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "บทเรียน {{number}} จาก {{total}}",
   "Try it, if you like": "ลองทำดู ถ้าคุณอยากทำ",
   "Finish lesson": "จบบทเรียน",
-  "Sources": "แหล่งอ้างอิง"
+  "Sources": "แหล่งอ้างอิง",
+  "Lesson {{number}} is done": "จบบทเรียนที่ {{number}} แล้ว",
+  "Thank you for saying so. Doing something may suit you better than reading.": "ขอบคุณที่บอกเรา การลงมือทำอาจเหมาะกับคุณมากกว่าการอ่าน",
+  "That's enough for today": "วันนี้พอแค่นี้ก็ดีแล้ว"
 }

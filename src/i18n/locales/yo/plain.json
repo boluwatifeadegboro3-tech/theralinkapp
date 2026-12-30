@@ -2487,16 +2487,6 @@
   "Your thoughts…": "Àwọn èrò rẹ…",
   "Save worksheet": "Fi ìwé iṣẹ́ pamọ́",
   "Reset worksheet": "Tún ìwé iṣẹ́ bẹ̀rẹ̀",
-  "You're building momentum!": "O ti ń rí ìyára gbà!",
-  "Great start! You've completed a quarter of this track.": "Ìbẹ̀rẹ̀ tó dára! O ti parí ìdá mẹ́rin ètò yìí.",
-  "Halfway there!": "O ti dé ìdajì!",
-  "You're doing the work. Keep going!": "O ń ṣe iṣẹ́ náà. Máa bá a lọ!",
-  "The finish line is in sight!": "Ìparí ti wà ní ìtòsí!",
-  "You've come so far. Almost there!": "O ti rìn jìnnà. Ó kù díẹ̀!",
-  "You completed this track!": "O ti parí ètò yìí!",
-  "Incredible achievement. Be proud of yourself.": "Àṣeyọrí ńlá ni. Jẹ́ kí inú rẹ dùn sí ara rẹ.",
-  "{{milestone}}% Complete": "{{milestone}}% Ti Parí",
-  "{{done}} of {{total}} modules completed": "Module {{done}} nínú {{total}} ti parí",
   "References": "Àwọn ìtọ́kasí",
   "Practice complete. Nice work taking the time.": "Ìdánrawò ti parí. O ṣeun fún fífi àkókò sílẹ̀ fún un.",
   "See all {{number}} steps": "Wo gbogbo ìgbésẹ̀ {{number}}",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Ẹ̀kọ́ {{number}} nínú {{total}}",
   "Try it, if you like": "Gbìyànjú rẹ̀, tí o bá fẹ́",
   "Finish lesson": "Parí ẹ̀kọ́ náà",
-  "Sources": "Àwọn orísun"
+  "Sources": "Àwọn orísun",
+  "Lesson {{number}} is done": "Ẹ̀kọ́ {{number}} ti parí",
+  "Thank you for saying so. Doing something may suit you better than reading.": "O ṣeun tí o sọ bẹ́ẹ̀. Ó lè jẹ́ pé ṣíṣe nǹkan yóò bá ọ mu ju kíkà lọ.",
+  "That's enough for today": "Ìyẹn ti tó fún òní"
 }

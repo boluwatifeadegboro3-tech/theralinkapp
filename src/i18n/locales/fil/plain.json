@@ -4983,16 +4983,6 @@
   "Your thoughts…": "Ang mga iniisip mo…",
   "Save worksheet": "I-save ang worksheet",
   "Reset worksheet": "I-reset ang worksheet",
-  "You're building momentum!": "Umaarangkada ka na!",
-  "Great start! You've completed a quarter of this track.": "Magandang simula! Natapos mo na ang isang kapat ng track na ito.",
-  "Halfway there!": "Nasa kalahati na!",
-  "You're doing the work. Keep going!": "Ginagawa mo ang trabaho. Magpatuloy lang!",
-  "The finish line is in sight!": "Tanaw na ang dulo!",
-  "You've come so far. Almost there!": "Malayo na ang narating mo. Malapit na!",
-  "You completed this track!": "Natapos mo ang track na ito!",
-  "Incredible achievement. Be proud of yourself.": "Napakagandang nagawa mo. Ipagmalaki mo ang sarili mo.",
-  "{{milestone}}% Complete": "{{milestone}}% Kumpleto",
-  "{{done}} of {{total}} modules completed": "{{done}} sa {{total}} module ang nakumpleto",
   "References": "Mga sanggunian",
   "Practice complete. Nice work taking the time.": "Tapos na ang pagsasanay. Magaling na naglaan ka ng oras.",
   "See all {{number}} steps": "Tingnan ang lahat ng {{number}} hakbang",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "Aralin {{number}} ng {{total}}",
   "Try it, if you like": "Subukan ito, kung gusto mo",
   "Finish lesson": "Tapusin ang aralin",
-  "Sources": "Mga pinagmulan"
+  "Sources": "Mga pinagmulan",
+  "Lesson {{number}} is done": "Tapos na ang aralin {{number}}",
+  "Thank you for saying so. Doing something may suit you better than reading.": "Salamat sa pagsasabi. Baka mas bagay sa iyo ang paggawa kaysa pagbabasa.",
+  "That's enough for today": "Sapat na iyan para sa araw na ito"
 }

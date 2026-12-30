@@ -1,9 +1,8 @@
-export { ModuleFeedback } from './ModuleFeedback';
+export { LessonDone, type LessonAnswer } from './LessonDone';
 export { OutcomeStatement } from './OutcomeStatement';
 export { PastSuccessRecall } from './PastSuccessRecall';
 export { TrackCompletionScreen } from './TrackCompletionScreen';
 export { TrackProgressBar } from './TrackProgressBar';
-export { MilestoneModal } from './MilestoneModal';
 export { BookmarkButton } from './BookmarkButton';
 
 // Refactored components

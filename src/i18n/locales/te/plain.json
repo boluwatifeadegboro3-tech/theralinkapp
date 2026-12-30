@@ -3715,16 +3715,6 @@
   "Your thoughts…": "మీ ఆలోచనలు…",
   "Save worksheet": "వర్క్‌షీట్‌ను సేవ్ చేయండి",
   "Reset worksheet": "వర్క్‌షీట్‌ను రీసెట్ చేయండి",
-  "You're building momentum!": "మీరు ఊపందుకుంటున్నారు!",
-  "Great start! You've completed a quarter of this track.": "మంచి ప్రారంభం! మీరు ఈ కార్యక్రమంలో నాలుగో వంతు పూర్తి చేశారు.",
-  "Halfway there!": "సగం దూరం వచ్చేశారు!",
-  "You're doing the work. Keep going!": "మీరు ప్రయత్నం చేస్తున్నారు. ఇలాగే కొనసాగండి!",
-  "The finish line is in sight!": "ముగింపు కనిపిస్తోంది!",
-  "You've come so far. Almost there!": "మీరు చాలా దూరం వచ్చారు. దాదాపు చేరుకున్నారు!",
-  "You completed this track!": "మీరు ఈ కార్యక్రమాన్ని పూర్తి చేశారు!",
-  "Incredible achievement. Be proud of yourself.": "అద్భుతమైన విజయం. మీ గురించి మీరు గర్వపడండి.",
-  "{{milestone}}% Complete": "{{milestone}}% పూర్తయింది",
-  "{{done}} of {{total}} modules completed": "{{total}}లో {{done}} మాడ్యూల్‌లు పూర్తయ్యాయి",
   "References": "మూలాలు",
   "Practice complete. Nice work taking the time.": "సాధన పూర్తయింది. సమయం కేటాయించినందుకు అభినందనలు.",
   "See all {{number}} steps": "మొత్తం {{number}} దశలను చూడండి",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "పాఠం {{number}} / {{total}}",
   "Try it, if you like": "ఇష్టమైతే ప్రయత్నించండి",
   "Finish lesson": "పాఠాన్ని ముగించండి",
-  "Sources": "మూలాలు"
+  "Sources": "మూలాలు",
+  "Lesson {{number}} is done": "పాఠం {{number}} పూర్తయింది",
+  "Thank you for saying so. Doing something may suit you better than reading.": "చెప్పినందుకు ధన్యవాదాలు. చదవడం కంటే ఏదైనా చేయడం మీకు బాగా నప్పవచ్చు.",
+  "That's enough for today": "ఈ రోజుకు ఇది చాలు"
 }

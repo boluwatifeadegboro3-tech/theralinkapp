@@ -194,12 +194,10 @@
     "ttsLowEnergyPrefix": "Als vandaag zwaar voelt, telt dit nog steeds mee: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Heeft dit vandaag geholpen?",
-    "subtitle": "Je eerlijke reactie helpt ons je beter te ondersteunen.",
+    "question": "Heeft het geholpen?",
     "yes": "Ja",
     "somewhat": "Een beetje",
-    "no": "Nee",
-    "skip": "Voorlopig overslaan"
+    "no": "Nee"
   },
   "moduleView": {
     "backToTrack": "Terug naar {{trackName}}",

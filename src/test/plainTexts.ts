@@ -58,7 +58,6 @@ const CONTENT: Record<string, Fields> = {
   'src/components/findSupport/TherapistDiscoveryPanel.tsx': { consts: ['MODALITIES', 'LANGUAGES', 'UK_REGIONS'] },
   'src/components/findSupport/TherapistMatching.tsx': { consts: ['FALLBACK'] },
   'src/components/landing/editorial/OrganisationsBand.tsx': { fields: ['title', 'body'] },
-  'src/components/tracks/MilestoneModal.tsx': { fields: ['title', 'subtitle'] },
   'src/components/therapist/TreatmentPlanEditor.tsx': { fields: ['label', 'placeholder'] },
   'src/components/therapist/BillingDetailsCard.tsx': { fields: ['label', 'hint'] },
   'src/components/therapist/ImportClientsDialog.tsx': { fields: ['label'] },

@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "Kung mabigat ang pakiramdam ngayong araw, mahalaga pa rin ito: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Nakatulong ba ito ngayong araw?",
-    "subtitle": "Nakatutulong ang tapat mong sagot para mas masuportahan ka namin.",
+    "question": "Nakatulong ba?",
     "yes": "Oo",
     "somewhat": "Medyo",
-    "no": "Hindi",
-    "skip": "Laktawan muna"
+    "no": "Hindi"
   },
   "moduleView": {
     "backToTrack": "Bumalik sa {{trackName}}",

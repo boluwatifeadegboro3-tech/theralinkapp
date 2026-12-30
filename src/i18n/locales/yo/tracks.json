@@ -201,12 +201,10 @@
     "ttsLowEnergyPrefix": "Tí òní bá wúwo, èyí ṣì ka: {{option}}"
   },
   "moduleFeedback": {
-    "question": "Ṣé èyí ṣe ìrànlọ́wọ́ lónìí?",
-    "subtitle": "Ìdáhùn tòótọ́ rẹ ràn wá lọ́wọ́ láti ràn ọ́ lọ́wọ́ dáradára sí i.",
+    "question": "Ṣé ó ràn ọ́ lọ́wọ́?",
     "yes": "Bẹ́ẹ̀ni",
     "somewhat": "Díẹ̀",
-    "no": "Rárá",
-    "skip": "Fò Kọjá Fún Báyìí"
+    "no": "Rárá"
   },
   "moduleView": {
     "backToTrack": "Padà Sí {{trackName}}",

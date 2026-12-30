@@ -4871,16 +4871,6 @@
   "Your thoughts…": "افکار شما…",
   "Save worksheet": "ذخیرهٔ کاربرگ",
   "Reset worksheet": "بازنشانی کاربرگ",
-  "You're building momentum!": "دارید شتاب می‌گیرید!",
-  "Great start! You've completed a quarter of this track.": "شروعی عالی! یک‌چهارم این مسیر را تمام کرده‌اید.",
-  "Halfway there!": "نیمهٔ راه!",
-  "You're doing the work. Keep going!": "دارید تلاشتان را می‌کنید. ادامه دهید!",
-  "The finish line is in sight!": "خط پایان پیداست!",
-  "You've come so far. Almost there!": "راه زیادی آمده‌اید. چیزی نمانده!",
-  "You completed this track!": "این مسیر را تمام کردید!",
-  "Incredible achievement. Be proud of yourself.": "دستاوردی فوق‌العاده. به خودتان افتخار کنید.",
-  "{{milestone}}% Complete": "{{milestone}}٪ تکمیل شد",
-  "{{done}} of {{total}} modules completed": "{{done}} از {{total}} بخش تکمیل شد",
   "References": "منابع",
   "Practice complete. Nice work taking the time.": "تمرین تمام شد. آفرین که برایش وقت گذاشتید.",
   "See all {{number}} steps": "دیدن هر {{number}} گام",
@@ -6277,5 +6267,8 @@
   "Lesson {{number}} of {{total}}": "درس {{number}} از {{total}}",
   "Try it, if you like": "اگر دوست دارید امتحانش کنید",
   "Finish lesson": "پایان درس",
-  "Sources": "منابع"
+  "Sources": "منابع",
+  "Lesson {{number}} is done": "درس {{number}} تمام شد",
+  "Thank you for saying so. Doing something may suit you better than reading.": "ممنون که گفتید. شاید انجام دادن کاری برای شما مناسب‌تر از خواندن باشد.",
+  "That's enough for today": "برای امروز کافی است"
 }
