@@ -6270,5 +6270,8 @@
   "Sources": "ஆதாரங்கள்",
   "Lesson {{number}} is done": "பாடம் {{number}} முடிந்தது",
   "Thank you for saying so. Doing something may suit you better than reading.": "சொன்னதற்கு நன்றி. படிப்பதை விட ஏதாவது செய்வது உங்களுக்கு அதிகம் பொருந்தலாம்.",
-  "That's enough for today": "இன்றைக்கு இது போதும்"
+  "That's enough for today": "இன்றைக்கு இது போதும்",
+  "You finished": "நீங்கள் முடித்தீர்கள்",
+  "When you're ready": "நீங்கள் தயாரானதும்",
+  "Your certificate could not be made. Please try again.": "உங்கள் சான்றிதழை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
 }

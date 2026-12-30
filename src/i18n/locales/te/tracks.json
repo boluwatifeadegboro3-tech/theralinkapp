@@ -221,31 +221,8 @@
     "helpedBefore": "ఇంతకుముందు ఇది కష్టంగా ఉన్నప్పుడు, ఇది సహాయపడింది"
   },
   "trackCompletionScreen": {
-    "title": "మీరు ఈ ట్రాక్‌ను పూర్తి చేశారు",
     "showingUpCounts": "హాజరవడం లెక్కలోకి వస్తుంది. మీరు కృషి చేశారు.",
-    "whatNext": "తర్వాత ఏమిటి?",
-    "repeatLater": "ఈ ట్రాక్‌ను తర్వాత పునరావృతం చేయండి",
-    "repeatLaterDesc": "మీకు అవసరమైనప్పుడు తిరిగి రండి",
-    "startNext": "ప్రారంభించండి: {{trackName}}",
-    "recommendedNextStep": "సిఫార్సు చేసిన తదుపరి దశ",
-    "joinCircle": "{{circleName}}లో చేరండి",
-    "circleLabel": "సర్కిల్ {{label}}",
-    "circleTime": "ప్రతి {{day}} {{time}}కు",
-    "spotsAvailable_one": "{{count}} స్థానం అందుబాటులో ఉంది",
-    "spotsAvailable_other": "{{count}} స్థానాలు అందుబాటులో ఉన్నాయి",
-    "joinWaitlist": "వెయిట్‌లిస్ట్‌లో చేరండి",
-    "joinRelatedCircle": "సంబంధిత పీర్ సర్కిల్‌లో చేరండి",
-    "connectWithOthers": "ఇతరులతో కనెక్ట్ అవ్వండి (ఐచ్ఛికం)",
-    "returnToDashboard": "డాష్‌బోర్డ్‌కు తిరిగి వెళ్ళండి",
-    "days": {
-      "sunday": "ఆదివారం",
-      "monday": "సోమవారం",
-      "tuesday": "మంగళవారం",
-      "wednesday": "బుధవారం",
-      "thursday": "గురువారం",
-      "friday": "శుక్రవారం",
-      "saturday": "శనివారం"
-    }
+    "joinCircle": "{{circleName}}లో చేరండి"
   },
   "trackFinder": {
     "heading": "ప్రస్తుతం మీరు ఏమి ఎదుర్కొంటున్నారో మాకు చెప్పండి",

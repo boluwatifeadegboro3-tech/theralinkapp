@@ -6270,5 +6270,8 @@
   "Sources": "Fontes",
   "Lesson {{number}} is done": "Lição {{number}} concluída",
   "Thank you for saying so. Doing something may suit you better than reading.": "Obrigado por dizer. Talvez fazer alguma coisa lhe sirva melhor do que ler.",
-  "That's enough for today": "Por hoje, chega"
+  "That's enough for today": "Por hoje, chega",
+  "You finished": "Concluiu",
+  "When you're ready": "Quando quiser",
+  "Your certificate could not be made. Please try again.": "Não foi possível criar o seu certificado. Tente novamente."
 }

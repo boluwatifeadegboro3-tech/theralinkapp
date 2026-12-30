@@ -213,31 +213,8 @@
     "helpedBefore": "Quando in passato è stato difficile, questo ha aiutato"
   },
   "trackCompletionScreen": {
-    "title": "Hai completato questo percorso",
     "showingUpCounts": "Esserci conta. Hai fatto il lavoro.",
-    "whatNext": "Cosa fare adesso?",
-    "repeatLater": "Ripeti questo percorso più tardi",
-    "repeatLaterDesc": "Torna quando ne hai bisogno",
-    "startNext": "Inizia: {{trackName}}",
-    "recommendedNextStep": "Prossimo passo consigliato",
-    "joinCircle": "Unisciti a {{circleName}}",
-    "circleLabel": "Cerchio {{label}}",
-    "circleTime": "{{day}} alle {{time}}",
-    "spotsAvailable_one": "{{count}} posto disponibile",
-    "spotsAvailable_other": "{{count}} posti disponibili",
-    "joinWaitlist": "Iscriviti alla lista d'attesa",
-    "joinRelatedCircle": "Unisciti a un cerchio tra pari correlato",
-    "connectWithOthers": "Connettiti con altri (facoltativo)",
-    "returnToDashboard": "Torna alla dashboard",
-    "days": {
-      "sunday": "Domenica",
-      "monday": "Lunedì",
-      "tuesday": "Martedì",
-      "wednesday": "Mercoledì",
-      "thursday": "Giovedì",
-      "friday": "Venerdì",
-      "saturday": "Sabato"
-    }
+    "joinCircle": "Unisciti a {{circleName}}"
   },
   "trackFinder": {
     "heading": "Dicci cosa stai attraversando in questo momento",

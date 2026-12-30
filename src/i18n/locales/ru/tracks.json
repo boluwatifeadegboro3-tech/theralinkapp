@@ -213,33 +213,8 @@
     "helpedBefore": "Когда раньше было тяжело, помогало вот что"
   },
   "trackCompletionScreen": {
-    "title": "Вы завершили этот трек",
     "showingUpCounts": "То, что вы приходили, важно. Вы проделали эту работу.",
-    "whatNext": "Что дальше?",
-    "repeatLater": "Повторить этот трек позже",
-    "repeatLaterDesc": "Возвращайтесь, когда понадобится",
-    "startNext": "Начать: {{trackName}}",
-    "recommendedNextStep": "Рекомендуемый следующий шаг",
-    "joinCircle": "Присоединиться к {{circleName}}",
-    "circleLabel": "Круг {{label}}",
-    "circleTime": "По {{day}}м в {{time}}",
-    "spotsAvailable_one": "Доступно {{count}} место",
-    "spotsAvailable_other": "Доступно {{count}} мест",
-    "joinWaitlist": "Встать в лист ожидания",
-    "joinRelatedCircle": "Присоединиться к смежному кругу поддержки",
-    "connectWithOthers": "Связаться с другими (необязательно)",
-    "returnToDashboard": "Вернуться в панель управления",
-    "days": {
-      "sunday": "Воскресенье",
-      "monday": "Понедельник",
-      "tuesday": "Вторник",
-      "wednesday": "Среда",
-      "thursday": "Четверг",
-      "friday": "Пятница",
-      "saturday": "Суббота"
-    },
-    "spotsAvailable_few": "Доступно {{count}} места",
-    "spotsAvailable_many": "Доступно {{count}} мест"
+    "joinCircle": "Присоединиться к {{circleName}}"
   },
   "trackFinder": {
     "heading": "Расскажите нам, через что вы сейчас проходите",

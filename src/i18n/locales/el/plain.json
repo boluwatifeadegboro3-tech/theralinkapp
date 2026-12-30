@@ -6270,5 +6270,8 @@
   "Sources": "Πηγές",
   "Lesson {{number}} is done": "Το μάθημα {{number}} ολοκληρώθηκε",
   "Thank you for saying so. Doing something may suit you better than reading.": "Ευχαριστούμε που το είπατε. Ίσως σας ταιριάζει περισσότερο να κάνετε κάτι παρά να διαβάζετε.",
-  "That's enough for today": "Αρκετά για σήμερα"
+  "That's enough for today": "Αρκετά για σήμερα",
+  "You finished": "Ολοκληρώσατε",
+  "When you're ready": "Όταν είστε έτοιμοι",
+  "Your certificate could not be made. Please try again.": "Δεν ήταν δυνατή η δημιουργία του πιστοποιητικού σας. Δοκιμάστε ξανά."
 }

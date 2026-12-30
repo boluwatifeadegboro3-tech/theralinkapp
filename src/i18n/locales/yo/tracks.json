@@ -221,31 +221,8 @@
     "helpedBefore": "Nígbà tí èyí le tẹ́lẹ̀, èyí ràn ọ́ lọ́wọ́"
   },
   "trackCompletionScreen": {
-    "title": "O parí ìtọ́nisọ́nà yìí",
     "showingUpCounts": "Wíwá ka. O ti ṣe iṣẹ́ náà.",
-    "whatNext": "Kí ni ń bọ̀?",
-    "repeatLater": "Tún ìtọ́nisọ́nà yìí ṣe lẹ́yìn",
-    "repeatLaterDesc": "Padà bọ̀ wá nígbà tí o bá nílò rẹ̀",
-    "startNext": "Bẹ̀rẹ̀: {{trackName}}",
-    "recommendedNextStep": "Ìgbésẹ̀ tókàn tí a dámọ̀ràn",
-    "joinCircle": "Dara Pọ̀ Mọ́ {{circleName}}",
-    "circleLabel": "Àyíká {{label}}",
-    "circleTime": "{{day}} ní {{time}}",
-    "spotsAvailable_one": "Ààyè {{count}} tí ó wà",
-    "spotsAvailable_other": "Àwọn ààyè {{count}} tí ó wà",
-    "joinWaitlist": "Dara pọ̀ mọ́ àkójọ ìdúró",
-    "joinRelatedCircle": "Dara pọ̀ mọ́ àyíká ẹgbẹ́ tí ó jọra",
-    "connectWithOthers": "Sopọ̀ pẹ̀lú àwọn ẹlòmíràn (kò pọndandan)",
-    "returnToDashboard": "Padà sí dáṣíbodù",
-    "days": {
-      "sunday": "Àìkú",
-      "monday": "Ajé",
-      "tuesday": "Ìsẹ́gun",
-      "wednesday": "Ọjọ́rú",
-      "thursday": "Ọjọ́bọ",
-      "friday": "Ẹtì",
-      "saturday": "Àbámẹ́ta"
-    }
+    "joinCircle": "Dara Pọ̀ Mọ́ {{circleName}}"
   },
   "trackFinder": {
     "heading": "Sọ fún wa ohun tí o ń kojú báyìí",

@@ -6270,5 +6270,8 @@
   "Sources": "Источники",
   "Lesson {{number}} is done": "Урок {{number}} пройден",
   "Thank you for saying so. Doing something may suit you better than reading.": "Спасибо, что сказали. Возможно, вам больше подойдёт что-то делать, чем читать.",
-  "That's enough for today": "На сегодня достаточно"
+  "That's enough for today": "На сегодня достаточно",
+  "You finished": "Вы прошли курс",
+  "When you're ready": "Когда будете готовы",
+  "Your certificate could not be made. Please try again.": "Не удалось создать сертификат. Попробуйте ещё раз."
 }

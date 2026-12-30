@@ -221,31 +221,8 @@
     "helpedBefore": "Mgbe nke a siri ike na mbụ, nke a nyeere aka"
   },
   "trackCompletionScreen": {
-    "title": "Ị mezuola ụzọ a",
     "showingUpCounts": "Ịbịa bara uru. Ị rụrụ ọrụ ahụ.",
-    "whatNext": "Gịnị na-esote?",
-    "repeatLater": "Megharịa ụzọ a emesịa",
-    "repeatLaterDesc": "Laghachi mgbe ị chọrọ ya",
-    "startNext": "Malite: {{trackName}}",
-    "recommendedNextStep": "Nzọụkwụ na-esote a kwadoro",
-    "joinCircle": "Sonye na {{circleName}}",
-    "circleLabel": "Okirikiri {{label}}",
-    "circleTime": "{{day}} na {{time}}",
-    "spotsAvailable_one": "Oghere {{count}} dị",
-    "spotsAvailable_other": "Oghere {{count}} dị",
-    "joinWaitlist": "Sonye na ndepụta ndị na-eche",
-    "joinRelatedCircle": "Sonye na circle ndị ibe metụtara",
-    "connectWithOthers": "Jikọọ na ndị ọzọ (nke ọ bụla)",
-    "returnToDashboard": "Laghachi na dashboard",
-    "days": {
-      "sunday": "Sọndee",
-      "monday": "Mọnde",
-      "tuesday": "Tuzdee",
-      "wednesday": "Wenzdee",
-      "thursday": "Tọzdee",
-      "friday": "Fraịdee",
-      "saturday": "Satọdee"
-    }
+    "joinCircle": "Sonye na {{circleName}}"
   },
   "trackFinder": {
     "heading": "Gwa anyị ihe ị na-agafe ugbu a",

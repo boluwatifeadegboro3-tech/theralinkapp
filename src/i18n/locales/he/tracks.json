@@ -221,32 +221,8 @@
     "helpedBefore": "כשזה היה קשה בעבר, זה עזר"
   },
   "trackCompletionScreen": {
-    "title": "השלמתם את המסלול הזה",
     "showingUpCounts": "להגיע זה מה שנחשב. עשיתם את העבודה.",
-    "whatNext": "מה הלאה?",
-    "repeatLater": "חזרה על המסלול מאוחר יותר",
-    "repeatLaterDesc": "חזרו כשתצטרכו",
-    "startNext": "התחלה: {{trackName}}",
-    "recommendedNextStep": "הצעד הבא המומלץ",
-    "joinCircle": "הצטרפות אל {{circleName}}",
-    "circleLabel": "מעגל {{label}}",
-    "circleTime": "כל {{day}} בשעה {{time}}",
-    "spotsAvailable_one": "{{count}} מקום פנוי",
-    "spotsAvailable_other": "{{count}} מקומות פנויים",
-    "joinWaitlist": "הצטרפות לרשימת ההמתנה",
-    "joinRelatedCircle": "הצטרפות למעגל עמיתים קשור",
-    "connectWithOthers": "התחברות לאחרים (אופציונלי)",
-    "returnToDashboard": "חזרה ללוח הבקרה",
-    "days": {
-      "sunday": "יום ראשון",
-      "monday": "יום שני",
-      "tuesday": "יום שלישי",
-      "wednesday": "יום רביעי",
-      "thursday": "יום חמישי",
-      "friday": "יום שישי",
-      "saturday": "שבת"
-    },
-    "spotsAvailable_two": "{{count}} מקומות פנויים"
+    "joinCircle": "הצטרפות אל {{circleName}}"
   },
   "trackFinder": {
     "heading": "ספרו לנו מה אתם עוברים עכשיו",

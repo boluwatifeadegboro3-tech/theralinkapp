@@ -229,31 +229,8 @@
     "helpedBefore": "जब पहले यह कठिन था, तब इसने मदद की थी"
   },
   "trackCompletionScreen": {
-    "circleLabel": "सर्कल {{label}}",
-    "circleTime": "{{day}} को {{time}} बजे",
-    "connectWithOthers": "दूसरों से जुड़ें (वैकल्पिक)",
-    "days": {
-      "friday": "शुक्रवार",
-      "monday": "सोमवार",
-      "saturday": "शनिवार",
-      "sunday": "रविवार",
-      "thursday": "गुरुवार",
-      "tuesday": "मंगलवार",
-      "wednesday": "बुधवार"
-    },
-    "joinCircle": "{{circleName}} में शामिल हों",
-    "joinRelatedCircle": "एक संबंधित पीयर सर्कल में शामिल हों",
-    "joinWaitlist": "प्रतीक्षा सूची में शामिल हों",
-    "recommendedNextStep": "सुझाया गया अगला कदम",
-    "repeatLater": "इस ट्रैक को बाद में दोहराएं",
-    "repeatLaterDesc": "जब ज़रूरत हो तब वापस आएं",
-    "returnToDashboard": "डैशबोर्ड पर वापस जाएं",
     "showingUpCounts": "मौजूद रहना मायने रखता है। आपने काम किया।",
-    "spotsAvailable_one": "{{count}} स्थान उपलब्ध",
-    "spotsAvailable_other": "{{count}} स्थान उपलब्ध",
-    "startNext": "शुरू करें: {{trackName}}",
-    "title": "आपने यह ट्रैक पूरा कर लिया",
-    "whatNext": "आगे क्या?"
+    "joinCircle": "{{circleName}} में शामिल हों"
   },
   "trackFinder": {
     "emptyText": "अभी तक इन शब्दों से कुछ मेल नहीं खाया। उस भावना को नाम देने की कोशिश करें, जैसे चिंतित, शोकाकुल या थका हुआ।",

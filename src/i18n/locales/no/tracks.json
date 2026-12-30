@@ -221,31 +221,8 @@
     "helpedBefore": "Da dette var vanskelig før, hjalp dette"
   },
   "trackCompletionScreen": {
-    "title": "Du fullførte dette løpet",
     "showingUpCounts": "Å vise opp teller. Du gjorde jobben.",
-    "whatNext": "Hva nå?",
-    "repeatLater": "Gjenta dette løpet senere",
-    "repeatLaterDesc": "Kom tilbake når du trenger det",
-    "startNext": "Start: {{trackName}}",
-    "recommendedNextStep": "Anbefalt neste steg",
-    "joinCircle": "Bli med i {{circleName}}",
-    "circleLabel": "Sirkel {{label}}",
-    "circleTime": "{{day}}er kl. {{time}}",
-    "spotsAvailable_one": "{{count}} plass tilgjengelig",
-    "spotsAvailable_other": "{{count}} plasser tilgjengelig",
-    "joinWaitlist": "Bli med på venteliste",
-    "joinRelatedCircle": "Bli med i en relatert likepersonssirkel",
-    "connectWithOthers": "Få kontakt med andre (valgfritt)",
-    "returnToDashboard": "Tilbake til oversikten",
-    "days": {
-      "sunday": "Søndag",
-      "monday": "Mandag",
-      "tuesday": "Tirsdag",
-      "wednesday": "Onsdag",
-      "thursday": "Torsdag",
-      "friday": "Fredag",
-      "saturday": "Lørdag"
-    }
+    "joinCircle": "Bli med i {{circleName}}"
   },
   "trackFinder": {
     "heading": "Fortell oss hva du går gjennom akkurat nå",

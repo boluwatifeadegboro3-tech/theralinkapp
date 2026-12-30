@@ -213,31 +213,8 @@
     "helpedBefore": "ตอนที่สิ่งนี้ยากลำบากมาก่อน สิ่งนี้ช่วยได้"
   },
   "trackCompletionScreen": {
-    "title": "คุณทำ track นี้เสร็จสมบูรณ์แล้ว",
     "showingUpCounts": "การปรากฏตัวนับว่าสำคัญ คุณได้ลงมือทำแล้ว",
-    "whatNext": "ต่อไปจะทำอะไร?",
-    "repeatLater": "ทำ track นี้ซ้ำภายหลัง",
-    "repeatLaterDesc": "กลับมาเมื่อคุณต้องการ",
-    "startNext": "เริ่ม: {{trackName}}",
-    "recommendedNextStep": "ขั้นตอนถัดไปที่แนะนำ",
-    "joinCircle": "เข้าร่วม {{circleName}}",
-    "circleLabel": "กลุ่ม {{label}}",
-    "circleTime": "ทุกวัน{{day}} เวลา {{time}}",
-    "spotsAvailable_one": "มีที่ว่าง {{count}} ที่",
-    "spotsAvailable_other": "มีที่ว่าง {{count}} ที่",
-    "joinWaitlist": "เข้าร่วมรายชื่อรอ",
-    "joinRelatedCircle": "เข้าร่วมกลุ่มเพื่อนช่วยเพื่อนที่เกี่ยวข้อง",
-    "connectWithOthers": "เชื่อมต่อกับผู้อื่น (ไม่บังคับ)",
-    "returnToDashboard": "กลับสู่แดชบอร์ด",
-    "days": {
-      "sunday": "วันอาทิตย์",
-      "monday": "วันจันทร์",
-      "tuesday": "วันอังคาร",
-      "wednesday": "วันพุธ",
-      "thursday": "วันพฤหัสบดี",
-      "friday": "วันศุกร์",
-      "saturday": "วันเสาร์"
-    }
+    "joinCircle": "เข้าร่วม {{circleName}}"
   },
   "trackFinder": {
     "heading": "บอกเราว่าตอนนี้คุณกำลังเผชิญกับอะไร",

@@ -6270,5 +6270,8 @@
   "Sources": "Källor",
   "Lesson {{number}} is done": "Lektion {{number}} är klar",
   "Thank you for saying so. Doing something may suit you better than reading.": "Tack för att du säger det. Att göra något kanske passar dig bättre än att läsa.",
-  "That's enough for today": "Det räcker för i dag"
+  "That's enough for today": "Det räcker för i dag",
+  "You finished": "Du har slutfört",
+  "When you're ready": "När du är redo",
+  "Your certificate could not be made. Please try again.": "Ditt intyg kunde inte skapas. Försök igen."
 }

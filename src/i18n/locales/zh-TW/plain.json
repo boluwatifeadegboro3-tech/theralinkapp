@@ -6270,5 +6270,8 @@
   "Sources": "來源",
   "Lesson {{number}} is done": "第 {{number}} 課已完成",
   "Thank you for saying so. Doing something may suit you better than reading.": "謝謝你如實告訴我們。比起閱讀，動手做點什麼也許更適合你。",
-  "That's enough for today": "今天這樣就夠了"
+  "That's enough for today": "今天這樣就夠了",
+  "You finished": "你已完成",
+  "When you're ready": "準備好的時候",
+  "Your certificate could not be made. Please try again.": "無法產生你的證書。請再試一次。"
 }

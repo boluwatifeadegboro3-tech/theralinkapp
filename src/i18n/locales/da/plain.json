@@ -6270,5 +6270,8 @@
   "Sources": "Kilder",
   "Lesson {{number}} is done": "Lektion {{number}} er færdig",
   "Thank you for saying so. Doing something may suit you better than reading.": "Tak, fordi du siger det. Måske passer det dig bedre at gøre noget end at læse.",
-  "That's enough for today": "Det er nok for i dag"
+  "That's enough for today": "Det er nok for i dag",
+  "You finished": "Du har gennemført",
+  "When you're ready": "Når du er klar",
+  "Your certificate could not be made. Please try again.": "Dit bevis kunne ikke laves. Prøv igen."
 }

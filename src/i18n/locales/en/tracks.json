@@ -166,31 +166,8 @@
     "helpedBefore": "When this was hard before, this helped"
   },
   "trackCompletionScreen": {
-    "title": "You completed this track",
     "showingUpCounts": "Showing up counts. You did the work.",
-    "whatNext": "What next?",
-    "repeatLater": "Repeat this track later",
-    "repeatLaterDesc": "Come back when you need it",
-    "startNext": "Start: {{trackName}}",
-    "recommendedNextStep": "Recommended next step",
-    "joinCircle": "Join {{circleName}}",
-    "circleLabel": "Circle {{label}}",
-    "circleTime": "{{day}}s at {{time}}",
-    "spotsAvailable_one": "{{count}} spot available",
-    "spotsAvailable_other": "{{count}} spots available",
-    "joinWaitlist": "Join waitlist",
-    "joinRelatedCircle": "Join a related peer circle",
-    "connectWithOthers": "Connect with others (optional)",
-    "returnToDashboard": "Return to dashboard",
-    "days": {
-      "sunday": "Sunday",
-      "monday": "Monday",
-      "tuesday": "Tuesday",
-      "wednesday": "Wednesday",
-      "thursday": "Thursday",
-      "friday": "Friday",
-      "saturday": "Saturday"
-    }
+    "joinCircle": "Join {{circleName}}"
   },
   "trackFinder": {
     "heading": "Tell us what you're going through right now",

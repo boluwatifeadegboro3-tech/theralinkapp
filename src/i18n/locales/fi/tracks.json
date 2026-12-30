@@ -221,31 +221,8 @@
     "helpedBefore": "Kun tämä oli vaikeaa aiemmin, tämä auttoi"
   },
   "trackCompletionScreen": {
-    "title": "Suoritit tämän polun",
     "showingUpCounts": "Paikalle tuleminen lasketaan. Teit työn.",
-    "whatNext": "Mitä seuraavaksi?",
-    "repeatLater": "Toista tämä polku myöhemmin",
-    "repeatLaterDesc": "Palaa tähän, kun tarvitset sitä",
-    "startNext": "Aloita: {{trackName}}",
-    "recommendedNextStep": "Suositeltu seuraava askel",
-    "joinCircle": "Liity piiriin {{circleName}}",
-    "circleLabel": "Piiri {{label}}",
-    "circleTime": "{{day}}isin klo {{time}}",
-    "spotsAvailable_one": "{{count}} paikka saatavilla",
-    "spotsAvailable_other": "{{count}} paikkaa saatavilla",
-    "joinWaitlist": "Liity jonotuslistalle",
-    "joinRelatedCircle": "Liity aiheeseen liittyvään vertaispiiriin",
-    "connectWithOthers": "Ole yhteydessä muihin (valinnainen)",
-    "returnToDashboard": "Palaa kojelautaan",
-    "days": {
-      "sunday": "Sunnuntai",
-      "monday": "Maanantai",
-      "tuesday": "Tiistai",
-      "wednesday": "Keskiviikko",
-      "thursday": "Torstai",
-      "friday": "Perjantai",
-      "saturday": "Lauantai"
-    }
+    "joinCircle": "Liity piiriin {{circleName}}"
   },
   "trackFinder": {
     "heading": "Kerro, mitä käyt juuri nyt läpi",

@@ -221,31 +221,8 @@
     "helpedBefore": "Lokacin da wannan ya kasance da wahala a da, wannan ya taimaka"
   },
   "trackCompletionScreen": {
-    "title": "Ka kammala wannan hanya",
     "showingUpCounts": "Zuwa yana da ƙima. Ka yi aikin.",
-    "whatNext": "Me ke gaba?",
-    "repeatLater": "Sake wannan hanya daga baya",
-    "repeatLaterDesc": "Koma lokacin da kake buƙatarsa",
-    "startNext": "Fara: {{trackName}}",
-    "recommendedNextStep": "Mataki na gaba da aka shawarta",
-    "joinCircle": "Shiga {{circleName}}",
-    "circleLabel": "Circle na {{label}}",
-    "circleTime": "{{day}} a {{time}}",
-    "spotsAvailable_one": "Wuri {{count}} ya samu",
-    "spotsAvailable_other": "Wurare {{count}} sun samu",
-    "joinWaitlist": "Shiga jerin jira",
-    "joinRelatedCircle": "Shiga circle na takwarori mai alaƙa",
-    "connectWithOthers": "Haɗu da wasu (na zaɓi)",
-    "returnToDashboard": "Koma zuwa dashboard",
-    "days": {
-      "sunday": "Lahadi",
-      "monday": "Litinin",
-      "tuesday": "Talata",
-      "wednesday": "Laraba",
-      "thursday": "Alhamis",
-      "friday": "Jumma'a",
-      "saturday": "Asabar"
-    }
+    "joinCircle": "Shiga {{circleName}}"
   },
   "trackFinder": {
     "heading": "Gaya mana abin da kake fuskanta yanzu",

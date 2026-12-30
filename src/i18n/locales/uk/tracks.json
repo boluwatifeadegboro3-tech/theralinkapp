@@ -213,33 +213,8 @@
     "helpedBefore": "Коли раніше було важко, це допомогло"
   },
   "trackCompletionScreen": {
-    "title": "Ви завершили цей маршрут",
     "showingUpCounts": "Те, що ви прийшли, вже важливо. Ви виконали цю роботу.",
-    "whatNext": "Що далі?",
-    "repeatLater": "Повторити цей маршрут пізніше",
-    "repeatLaterDesc": "Поверніться, коли вам це знадобиться",
-    "startNext": "Почати: {{trackName}}",
-    "recommendedNextStep": "Рекомендований наступний крок",
-    "joinCircle": "Приєднатися до {{circleName}}",
-    "circleLabel": "Коло {{label}}",
-    "circleTime": "{{day}} о {{time}}",
-    "spotsAvailable_one": "{{count}} місце доступне",
-    "spotsAvailable_other": "{{count}} місць доступно",
-    "joinWaitlist": "Приєднатися до списку очікування",
-    "joinRelatedCircle": "Приєднатися до пов'язаного кола підтримки",
-    "connectWithOthers": "Зв'язатися з іншими (необов'язково)",
-    "returnToDashboard": "Повернутися до панелі керування",
-    "days": {
-      "sunday": "Неділя",
-      "monday": "Понеділок",
-      "tuesday": "Вівторок",
-      "wednesday": "Середа",
-      "thursday": "Четвер",
-      "friday": "П'ятниця",
-      "saturday": "Субота"
-    },
-    "spotsAvailable_few": "Доступно {{count}} місця",
-    "spotsAvailable_many": "Доступно {{count}} місць"
+    "joinCircle": "Приєднатися до {{circleName}}"
   },
   "trackFinder": {
     "heading": "Розкажіть нам, що з вами відбувається прямо зараз",

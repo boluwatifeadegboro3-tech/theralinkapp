@@ -221,31 +221,8 @@
     "helpedBefore": "上次遇到困難時，這個方法幫助過你"
   },
   "trackCompletionScreen": {
-    "title": "你完成了這門課程",
     "showingUpCounts": "出現本身就很重要，你已經付出了努力。",
-    "whatNext": "接下來呢？",
-    "repeatLater": "以後再重複這門課程",
-    "repeatLaterDesc": "需要時隨時回來",
-    "startNext": "開始：{{trackName}}",
-    "recommendedNextStep": "推薦的下一步",
-    "joinCircle": "加入 {{circleName}}",
-    "circleLabel": "圈子 {{label}}",
-    "circleTime": "每{{day}} {{time}}",
-    "spotsAvailable_one": "還剩 {{count}} 個名額",
-    "spotsAvailable_other": "還剩 {{count}} 個名額",
-    "joinWaitlist": "加入候補名單",
-    "joinRelatedCircle": "加入相關同伴圈子",
-    "connectWithOthers": "與他人建立連線（可選）",
-    "returnToDashboard": "返回儀表板",
-    "days": {
-      "sunday": "週日",
-      "monday": "週一",
-      "tuesday": "週二",
-      "wednesday": "週三",
-      "thursday": "週四",
-      "friday": "週五",
-      "saturday": "週六"
-    }
+    "joinCircle": "加入 {{circleName}}"
   },
   "trackFinder": {
     "heading": "告訴我們你現在正經歷什麼",

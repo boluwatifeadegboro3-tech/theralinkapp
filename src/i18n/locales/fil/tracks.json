@@ -221,31 +221,8 @@
     "helpedBefore": "Noong naging mahirap ito dati, ito ang nakatulong"
   },
   "trackCompletionScreen": {
-    "title": "Natapos mo ang track na ito",
     "showingUpCounts": "Mahalaga ang pagdalo. Ginawa mo ang trabaho.",
-    "whatNext": "Ano ang susunod?",
-    "repeatLater": "Ulitin ang track na ito mamaya",
-    "repeatLaterDesc": "Bumalik kapag kailangan mo",
-    "startNext": "Simulan: {{trackName}}",
-    "recommendedNextStep": "Inirerekomendang susunod na hakbang",
-    "joinCircle": "Sumali sa {{circleName}}",
-    "circleLabel": "Circle {{label}}",
-    "circleTime": "Tuwing {{day}} nang {{time}}",
-    "spotsAvailable_one": "{{count}} puwesto ang available",
-    "spotsAvailable_other": "{{count}} puwesto ang available",
-    "joinWaitlist": "Sumali sa waitlist",
-    "joinRelatedCircle": "Sumali sa kaugnay na peer circle",
-    "connectWithOthers": "Makipag-ugnayan sa iba (opsyonal)",
-    "returnToDashboard": "Bumalik sa dashboard",
-    "days": {
-      "sunday": "Linggo",
-      "monday": "Lunes",
-      "tuesday": "Martes",
-      "wednesday": "Miyerkoles",
-      "thursday": "Huwebes",
-      "friday": "Biyernes",
-      "saturday": "Sabado"
-    }
+    "joinCircle": "Sumali sa {{circleName}}"
   },
   "trackFinder": {
     "heading": "Sabihin sa amin ang pinagdaraanan mo ngayon",

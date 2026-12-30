@@ -51,25 +51,3 @@ export function getRelatedCircleTopics(trackName: string): string[] {
 
   return Array.from(relatedTopics);
 }
-
-/**
- * Get a human-readable label for a circle topic
- */
-export function getCircleTopicLabel(topic: string): string {
-  const labels: Record<string, string> = {
-    'anxiety': 'Anxiety',
-    'burnout': 'Burnout & Fatigue',
-    'emotional_regulation': 'Emotional Regulation',
-    'conflict': 'Managing Conflict',
-    'focus': 'Focus & Clarity',
-    'life_transitions': 'Life Transitions',
-    'loneliness': 'Loneliness & Connection',
-    'depression': 'Low Mood & Depression',
-    'overthinking': 'Overthinking',
-    'self_worth': 'Self-Worth',
-    'relationships': 'Relationship Stress',
-    'addiction': 'Addiction Recovery',
-  };
-
-  return labels[topic] || topic.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-}

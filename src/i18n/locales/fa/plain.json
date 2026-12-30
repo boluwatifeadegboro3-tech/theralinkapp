@@ -6270,5 +6270,8 @@
   "Sources": "منابع",
   "Lesson {{number}} is done": "درس {{number}} تمام شد",
   "Thank you for saying so. Doing something may suit you better than reading.": "ممنون که گفتید. شاید انجام دادن کاری برای شما مناسب‌تر از خواندن باشد.",
-  "That's enough for today": "برای امروز کافی است"
+  "That's enough for today": "برای امروز کافی است",
+  "You finished": "به پایان رساندید",
+  "When you're ready": "هر وقت آماده بودید",
+  "Your certificate could not be made. Please try again.": "گواهی شما ساخته نشد. لطفاً دوباره تلاش کنید."
 }

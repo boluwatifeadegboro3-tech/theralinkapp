@@ -221,31 +221,8 @@
     "helpedBefore": "முன்பு இது கடினமாக இருந்தபோது, இது உதவியது"
   },
   "trackCompletionScreen": {
-    "title": "இந்தத் தடத்தை நீங்கள் முடித்துவிட்டீர்கள்",
     "showingUpCounts": "தொடர்ந்து வருவதே முக்கியம். நீங்கள் உழைப்பைச் செலுத்தினீர்கள்.",
-    "whatNext": "அடுத்து என்ன?",
-    "repeatLater": "இந்தத் தடத்தைப் பின்னர் மீண்டும் செய்யுங்கள்",
-    "repeatLaterDesc": "தேவைப்படும்போது திரும்பி வாருங்கள்",
-    "startNext": "தொடங்கு: {{trackName}}",
-    "recommendedNextStep": "பரிந்துரைக்கப்பட்ட அடுத்த படி",
-    "joinCircle": "{{circleName}}-இல் இணை",
-    "circleLabel": "வட்டம் {{label}}",
-    "circleTime": "ஒவ்வொரு {{day}} {{time}}-க்கு",
-    "spotsAvailable_one": "{{count}} இடம் உள்ளது",
-    "spotsAvailable_other": "{{count}} இடங்கள் உள்ளன",
-    "joinWaitlist": "காத்திருப்புப் பட்டியலில் சேர்",
-    "joinRelatedCircle": "தொடர்புடைய சக வட்டத்தில் இணையுங்கள்",
-    "connectWithOthers": "மற்றவர்களுடன் இணையுங்கள் (விருப்பத்தேர்வு)",
-    "returnToDashboard": "டாஷ்போர்டுக்குத் திரும்பு",
-    "days": {
-      "sunday": "ஞாயிறு",
-      "monday": "திங்கள்",
-      "tuesday": "செவ்வாய்",
-      "wednesday": "புதன்",
-      "thursday": "வியாழன்",
-      "friday": "வெள்ளி",
-      "saturday": "சனி"
-    }
+    "joinCircle": "{{circleName}}-இல் இணை"
   },
   "trackFinder": {
     "heading": "இப்போது நீங்கள் எதைக் கடந்து செல்கிறீர்கள் என்று எங்களிடம் சொல்லுங்கள்",

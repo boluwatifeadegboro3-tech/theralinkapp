@@ -6270,5 +6270,8 @@
   "Sources": "출처",
   "Lesson {{number}} is done": "레슨 {{number}}을 마쳤어요",
   "Thank you for saying so. Doing something may suit you better than reading.": "솔직하게 말씀해 주셔서 감사합니다. 읽기보다 직접 해 보는 것이 더 맞을 수도 있어요.",
-  "That's enough for today": "오늘은 이걸로 충분해요"
+  "That's enough for today": "오늘은 이걸로 충분해요",
+  "You finished": "마치셨어요",
+  "When you're ready": "준비가 되면",
+  "Your certificate could not be made. Please try again.": "수료증을 만들지 못했습니다. 다시 시도해 주세요."
 }

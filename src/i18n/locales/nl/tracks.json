@@ -214,31 +214,8 @@
     "helpedBefore": "Toen dit eerder moeilijk was, hielp dit"
   },
   "trackCompletionScreen": {
-    "title": "Je hebt dit traject voltooid",
     "showingUpCounts": "Er zijn telt. Je hebt het werk gedaan.",
-    "whatNext": "Wat nu?",
-    "repeatLater": "Herhaal dit traject later",
-    "repeatLaterDesc": "Kom terug wanneer je het nodig hebt",
-    "startNext": "Starten: {{trackName}}",
-    "recommendedNextStep": "Aanbevolen volgende stap",
-    "joinCircle": "Deelnemen aan {{circleName}}",
-    "circleLabel": "Cirkel {{label}}",
-    "circleTime": "{{day}} om {{time}}",
-    "spotsAvailable_one": "{{count}} plek beschikbaar",
-    "spotsAvailable_other": "{{count}} plekken beschikbaar",
-    "joinWaitlist": "Aanmelden voor wachtlijst",
-    "joinRelatedCircle": "Sluit je aan bij een gerelateerde peer-cirkel",
-    "connectWithOthers": "Verbind met anderen (optioneel)",
-    "returnToDashboard": "Terug naar dashboard",
-    "days": {
-      "sunday": "Zondag",
-      "monday": "Maandag",
-      "tuesday": "Dinsdag",
-      "wednesday": "Woensdag",
-      "thursday": "Donderdag",
-      "friday": "Vrijdag",
-      "saturday": "Zaterdag"
-    }
+    "joinCircle": "Deelnemen aan {{circleName}}"
   },
   "trackFinder": {
     "heading": "Vertel ons wat je op dit moment doormaakt",

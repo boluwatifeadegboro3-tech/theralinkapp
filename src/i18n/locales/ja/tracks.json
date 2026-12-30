@@ -213,31 +213,8 @@
     "helpedBefore": "以前これがつらかったとき、これが助けになりました"
   },
   "trackCompletionScreen": {
-    "title": "このトラックを完了しました",
     "showingUpCounts": "取り組んだこと自体に意味があります。あなたはやり遂げました。",
-    "whatNext": "次は何をしますか？",
-    "repeatLater": "あとでこのトラックをもう一度",
-    "repeatLaterDesc": "必要になったら戻ってきてください",
-    "startNext": "始める：{{trackName}}",
-    "recommendedNextStep": "おすすめの次のステップ",
-    "joinCircle": "{{circleName}}に参加する",
-    "circleLabel": "サークル {{label}}",
-    "circleTime": "毎週{{day}} {{time}}",
-    "spotsAvailable_one": "残り{{count}}枠",
-    "spotsAvailable_other": "残り{{count}}枠",
-    "joinWaitlist": "ウェイトリストに登録",
-    "joinRelatedCircle": "関連するピアサークルに参加する",
-    "connectWithOthers": "他の人とつながる（任意）",
-    "returnToDashboard": "ダッシュボードに戻る",
-    "days": {
-      "sunday": "日曜日",
-      "monday": "月曜日",
-      "tuesday": "火曜日",
-      "wednesday": "水曜日",
-      "thursday": "木曜日",
-      "friday": "金曜日",
-      "saturday": "土曜日"
-    }
+    "joinCircle": "{{circleName}}に参加する"
   },
   "trackFinder": {
     "heading": "今どんな状況か教えてください",

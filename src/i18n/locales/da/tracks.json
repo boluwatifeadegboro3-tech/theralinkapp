@@ -221,31 +221,8 @@
     "helpedBefore": "Da dette var svært før, hjalp dette"
   },
   "trackCompletionScreen": {
-    "title": "Du har gennemført dette forløb",
     "showingUpCounts": "At møde op tæller. Du gjorde arbejdet.",
-    "whatNext": "Hvad nu?",
-    "repeatLater": "Gentag dette forløb senere",
-    "repeatLaterDesc": "Kom tilbage, når du har brug for det",
-    "startNext": "Start: {{trackName}}",
-    "recommendedNextStep": "Anbefalet næste skridt",
-    "joinCircle": "Deltag i {{circleName}}",
-    "circleLabel": "Cirklen {{label}}",
-    "circleTime": "{{day}} kl. {{time}}",
-    "spotsAvailable_one": "{{count}} plads tilgængelig",
-    "spotsAvailable_other": "{{count}} pladser tilgængelige",
-    "joinWaitlist": "Tilmeld venteliste",
-    "joinRelatedCircle": "Deltag i en relateret peer-circle",
-    "connectWithOthers": "Få kontakt med andre (valgfrit)",
-    "returnToDashboard": "Tilbage til dashboard",
-    "days": {
-      "sunday": "Søndag",
-      "monday": "Mandag",
-      "tuesday": "Tirsdag",
-      "wednesday": "Onsdag",
-      "thursday": "Torsdag",
-      "friday": "Fredag",
-      "saturday": "Lørdag"
-    }
+    "joinCircle": "Deltag i {{circleName}}"
   },
   "trackFinder": {
     "heading": "Fortæl os, hvad du går igennem lige nu",

@@ -213,31 +213,8 @@
     "helpedBefore": "Khi điều này khó khăn trước đây, đây là điều đã giúp ích"
   },
   "trackCompletionScreen": {
-    "title": "Bạn đã hoàn thành hành trình này",
     "showingUpCounts": "Có mặt đã là điều đáng quý. Bạn đã làm được.",
-    "whatNext": "Tiếp theo là gì?",
-    "repeatLater": "Lặp lại hành trình này sau",
-    "repeatLaterDesc": "Quay lại khi bạn cần",
-    "startNext": "Bắt đầu: {{trackName}}",
-    "recommendedNextStep": "Bước tiếp theo được gợi ý",
-    "joinCircle": "Tham gia {{circleName}}",
-    "circleLabel": "Vòng kết nối {{label}}",
-    "circleTime": "{{day}} lúc {{time}}",
-    "spotsAvailable_one": "Còn {{count}} chỗ trống",
-    "spotsAvailable_other": "Còn {{count}} chỗ trống",
-    "joinWaitlist": "Tham gia danh sách chờ",
-    "joinRelatedCircle": "Tham gia một vòng kết nối đồng hành liên quan",
-    "connectWithOthers": "Kết nối với người khác (không bắt buộc)",
-    "returnToDashboard": "Quay lại bảng điều khiển",
-    "days": {
-      "sunday": "Chủ nhật",
-      "monday": "Thứ Hai",
-      "tuesday": "Thứ Ba",
-      "wednesday": "Thứ Tư",
-      "thursday": "Thứ Năm",
-      "friday": "Thứ Sáu",
-      "saturday": "Thứ Bảy"
-    }
+    "joinCircle": "Tham gia {{circleName}}"
   },
   "trackFinder": {
     "heading": "Hãy cho chúng tôi biết bạn đang trải qua điều gì ngay lúc này",

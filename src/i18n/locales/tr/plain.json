@@ -6270,5 +6270,8 @@
   "Sources": "Kaynaklar",
   "Lesson {{number}} is done": "{{number}}. ders tamamlandı",
   "Thank you for saying so. Doing something may suit you better than reading.": "Söylediğiniz için teşekkürler. Bir şey yapmak size okumaktan daha iyi gelebilir.",
-  "That's enough for today": "Bugünlük bu kadar yeter"
+  "That's enough for today": "Bugünlük bu kadar yeter",
+  "You finished": "Tamamladınız",
+  "When you're ready": "Hazır olduğunuzda",
+  "Your certificate could not be made. Please try again.": "Sertifikanız oluşturulamadı. Lütfen tekrar deneyin."
 }

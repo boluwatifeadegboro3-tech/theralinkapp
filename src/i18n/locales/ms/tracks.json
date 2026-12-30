@@ -221,31 +221,8 @@
     "helpedBefore": "Apabila keadaan sukar sebelum ini, ini membantu"
   },
   "trackCompletionScreen": {
-    "title": "Anda telah melengkapkan laluan ini",
     "showingUpCounts": "Kehadiran anda bermakna. Anda telah berusaha.",
-    "whatNext": "Apa seterusnya?",
-    "repeatLater": "Ulang laluan ini kemudian",
-    "repeatLaterDesc": "Kembali apabila anda memerlukannya",
-    "startNext": "Mula: {{trackName}}",
-    "recommendedNextStep": "Langkah seterusnya yang disyorkan",
-    "joinCircle": "Sertai {{circleName}}",
-    "circleLabel": "Bulatan {{label}}",
-    "circleTime": "Setiap {{day}} pada {{time}}",
-    "spotsAvailable_one": "{{count}} tempat tersedia",
-    "spotsAvailable_other": "{{count}} tempat tersedia",
-    "joinWaitlist": "Sertai senarai menunggu",
-    "joinRelatedCircle": "Sertai bulatan rakan sebaya yang berkaitan",
-    "connectWithOthers": "Berhubung dengan orang lain (pilihan)",
-    "returnToDashboard": "Kembali ke papan pemuka",
-    "days": {
-      "sunday": "Ahad",
-      "monday": "Isnin",
-      "tuesday": "Selasa",
-      "wednesday": "Rabu",
-      "thursday": "Khamis",
-      "friday": "Jumaat",
-      "saturday": "Sabtu"
-    }
+    "joinCircle": "Sertai {{circleName}}"
   },
   "trackFinder": {
     "heading": "Beritahu kami apa yang anda sedang lalui sekarang",

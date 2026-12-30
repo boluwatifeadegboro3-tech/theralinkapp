@@ -1,7 +1,7 @@
 export { LessonDone, type LessonAnswer } from './LessonDone';
 export { OutcomeStatement } from './OutcomeStatement';
 export { PastSuccessRecall } from './PastSuccessRecall';
-export { TrackCompletionScreen } from './TrackCompletionScreen';
+export { CourseFinished } from './CourseFinished';
 export { TrackProgressBar } from './TrackProgressBar';
 export { BookmarkButton } from './BookmarkButton';
 

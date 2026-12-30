@@ -221,31 +221,8 @@
     "helpedBefore": "Hili lilisaidia hapo awali ilipokuwa ngumu"
   },
   "trackCompletionScreen": {
-    "title": "Umekamilisha njia hii",
     "showingUpCounts": "Kujitokeza kunahesabika. Umefanya kazi.",
-    "whatNext": "Nini kinachofuata?",
-    "repeatLater": "Rudia njia hii baadaye",
-    "repeatLaterDesc": "Rudi unapoihitaji",
-    "startNext": "Anza: {{trackName}}",
-    "recommendedNextStep": "Hatua inayopendekezwa inayofuata",
-    "joinCircle": "Jiunge na {{circleName}}",
-    "circleLabel": "Kikundi {{label}}",
-    "circleTime": "{{day}} saa {{time}}",
-    "spotsAvailable_one": "nafasi {{count}} inapatikana",
-    "spotsAvailable_other": "nafasi {{count}} zinapatikana",
-    "joinWaitlist": "Jiunge na orodha ya kusubiri",
-    "joinRelatedCircle": "Jiunge na kikundi cha wenzako kinachohusiana",
-    "connectWithOthers": "Ungana na wengine (si lazima)",
-    "returnToDashboard": "Rudi kwa dashibodi",
-    "days": {
-      "sunday": "Jumapili",
-      "monday": "Jumatatu",
-      "tuesday": "Jumanne",
-      "wednesday": "Jumatano",
-      "thursday": "Alhamisi",
-      "friday": "Ijumaa",
-      "saturday": "Jumamosi"
-    }
+    "joinCircle": "Jiunge na {{circleName}}"
   },
   "trackFinder": {
     "heading": "Tuambie unachopitia sasa hivi",
