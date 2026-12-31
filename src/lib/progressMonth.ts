@@ -3,9 +3,13 @@ import { activityName } from '@/lib/activityName';
 /** Fixed rules behind the Progress month: how a day felt, and one plain line about the month. Never AI, never a number shown. */
 export type DayFelt = 'good' | 'okay' | 'hard';
 
-export interface MonthEntry { id: string; at: string; mood: number | null; feelings: string[]; words: string; moment: string | null }
-export interface MonthAction { id: string; at: string; title: string; source: string | null; helped: boolean | null }
-export interface ProgressDay { key: string; felt: DayFelt | null; entries: MonthEntry[]; actions: MonthAction[] }
+export type Slept = 'well' | 'okay' | 'poor';
+
+export interface MonthEntry { id: string; at: string; mood: number | null; feelings: string[]; words: string; moment: string | null;
+  /** Last night, as rated that day: 1 to 5. */ sleep?: number | null;
+  /** Their words may mean they are in danger. */ risk?: boolean }
+export interface MonthAction { id: string; at: string; title: string; source: string | null; helped: boolean | null; route?: string | null }
+export interface ProgressDay { key: string; felt: DayFelt | null; slept?: Slept | null; entries: MonthEntry[]; actions: MonthAction[] }
 
 /** The activity's name, without the quote marks it carries inside a sentence. */
 const nameOf = (title: string | null, source: string | null) => activityName(title, source).replace(/^"([^"]*)"$/, '$1');
@@ -38,6 +42,12 @@ export function feltOf(moods: number[]): DayFelt | null {
   return mean >= 7 ? 'good' : mean >= 5 ? 'okay' : 'hard';
 }
 
+/** The night before, from the last answer given that day. The same cut-offs as "Sleep and mood". */
+function sleptOf(entries: MonthEntry[]): Slept | null {
+  const rated = entries.map((e) => e.sleep).filter((n): n is number => typeof n === 'number').pop();
+  return rated === undefined ? null : rated >= 4 ? 'well' : rated >= 3 ? 'okay' : 'poor';
+}
+
 export function daysOfMonth(entries: MonthEntry[], actions: MonthAction[]): Map<string, ProgressDay> {
   const days = new Map<string, ProgressDay>();
   const day = (at: string) => {
@@ -47,7 +57,7 @@ export function daysOfMonth(entries: MonthEntry[], actions: MonthAction[]): Map<
   };
   entries.forEach((e) => day(e.at).entries.push(e));
   actions.forEach((a) => day(a.at).actions.push(a));
-  days.forEach((d) => { d.felt = feltOf(d.entries.map((e) => e.mood).filter((m): m is number => m !== null)); });
+  days.forEach((d) => { d.felt = feltOf(d.entries.map((e) => e.mood).filter((m): m is number => m !== null)); d.slept = sleptOf(d.entries); });
   return days;
 }
 
@@ -66,19 +76,26 @@ export function monthLine(days: Iterable<ProgressDay>): keyof typeof MONTH_LINE 
   return (['hard', 'okay', 'good'] as const).find((f) => felt.filter((x) => x === f).length > felt.length / 2) ?? 'mixed';
 }
 
+export interface Helped { name: string; times: number; route: string | null }
 /** What the person most often said helped. Only their own answers count. */
-export function whatHelped(actions: MonthAction[]): string | null {
-  const count = new Map<string, number>();
+export function whatHelped(actions: MonthAction[]): Helped | null {
+  const all = new Map<string, Helped>();
   actions.filter((a) => a.helped === true && a.title.trim()).forEach((a) => {
     const name = nameOf(a.title, a.source);
-    count.set(name, (count.get(name) ?? 0) + 1);
+    const seen = all.get(name);
+    const route = a.route && /^\/(?!\/)/.test(a.route) ? a.route : null;
+    all.set(name, { name, times: (seen?.times ?? 0) + 1, route: route ?? seen?.route ?? null });
   });
-  return [...count].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  return [...all.values()].sort((a, b) => b.times - a.times)[0] ?? null;
 }
 
 /** Everything done that day, each named once. A Moment is stored both as writing and as something done. */
-export function didThatDay(day: ProgressDay): string[] {
-  const done = day.actions.filter((a) => a.title.trim()).map((a) => nameOf(a.title, a.source));
-  const moments = day.entries.filter((e) => e.moment).map((e) => nameOf(e.moment, 'moment'));
-  return [...new Set([...done, ...moments])];
+export function didThatDay(day: ProgressDay): { name: string; helped: boolean }[] {
+  const did = new Map<string, boolean>();
+  day.actions.filter((a) => a.title.trim()).forEach((a) => {
+    const name = nameOf(a.title, a.source);
+    did.set(name, !!did.get(name) || a.helped === true);
+  });
+  day.entries.filter((e) => e.moment).forEach((e) => { const name = nameOf(e.moment, 'moment'); did.set(name, !!did.get(name)); });
+  return [...did].map(([name, helped]) => ({ name, helped }));
 }

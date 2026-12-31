@@ -12,7 +12,7 @@ import { DayPage, MonthPage } from '../MonthPage';
 const at = (day: number) => new Date(2026, 11, day, 12).toISOString();
 const entries: MonthEntry[] = [
   { id: 'a', at: at(1), mood: 8, feelings: ['Calm'], words: '', moment: null },
-  { id: 'b', at: at(2), mood: 3, feelings: ['Sad'], words: 'We argued again.', moment: null },
+  { id: 'b', at: at(2), mood: 3, feelings: ['Sad'], words: 'We argued again.', moment: null, sleep: 1 },
   { id: 'c', at: at(3), mood: 3, feelings: [], words: '', moment: null },
 ];
 const actions: MonthAction[] = [{ id: 'x', at: at(2), title: 'A short walk', source: null, helped: true }];
@@ -32,13 +32,20 @@ describe('Progress', () => {
     expect(onDay).toHaveBeenCalledWith('2026-12-02');
     expect(screen.getByRole('button', { name: 'Next month' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Previous month' })).toBeEnabled();
+    expect(screen.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/get-help', '/progress?tab=report&month=2026-12', '/progress?tab=steady', '/progress?tab=checks', '/progress?tab=more']);
     expect(await axe(container)).toHaveNoViolations();
   });
   it('shows one day in their own words', async () => {
-    const { container } = render(<MemoryRouter><DayPage day="2026-12-02" /></MemoryRouter>);
+    const onDay = vi.fn();
+    const { container } = render(<MemoryRouter><DayPage day="2026-12-02" onDay={onDay} /></MemoryRouter>);
     expect(screen.getByRole('heading', { name: 'A hard day' })).toBeInTheDocument();
     expect(screen.getByText('We argued again.')).toBeInTheDocument();
     expect(screen.getByText('A short walk')).toBeInTheDocument();
+    expect(screen.getByText('It helped')).toBeInTheDocument();
+    expect(screen.getByText('You slept badly.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'You can talk to someone now' })).toHaveAttribute('href', '/get-help');
+    fireEvent.click(screen.getByRole('button', { name: 'Later day' }));
+    expect(onDay).toHaveBeenCalledWith('2026-12-03');
     expect(await axe(container)).toHaveNoViolations();
   });
   it('says so when it could not be read, never that there is nothing', () => {

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, ChevronRight, Leaf, Target } from 'lucide-react';
+import { ChevronDown, Leaf, Target } from 'lucide-react';
 import { useRealLifeInsights } from '@/hooks/useRealLifeInsights';
 import { CardHeader } from '@/components/growth/CardHeader';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -11,6 +11,7 @@ import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useProgressStory } from '@/hooks/useProgressStory';
 import { DayPage, MonthPage } from '@/components/growth/MonthPage';
+import { ReportPage } from '@/components/growth/ReportPage';
 import { MonthInReview } from '@/components/growth/MonthInReview';
 import { LookBackLinks } from '@/components/growth/LookBackLinks';
 import { lifeReady, fromOwnWords } from '@/lib/lifeEvidence';
@@ -25,7 +26,7 @@ import { LoadFailed } from '@/components/common/LoadFailed';
 import { readDay, readMonth } from '@/lib/progressMonth';
 import { useSay } from '@/i18n/plain';
 
-/** Everything behind "Sleep, check-ups and more", each on its own page in the address (`?tab=`). */
+/** Everything behind the photos, each on its own page in the address (`?tab=`). The report has its own component. */
 const PARTS = {
   steady: { title: 'Sleep and hard days', hint: 'How sleep affects your mood, and how you bounce back.' },
   checks: { title: 'Check-ups and focus', hint: 'Your check-up results and the goal you are working on.' },
@@ -187,11 +188,11 @@ export default function Growth() {
 
   let page: ReactNode;
   if (params.has('day') && !day) return <Navigate to="/progress" replace />;
-  if (day) page = <><PartBack to={`/progress?month=${day.slice(0, 7)}`} /><DayPage day={day} /></>;
+  if (day) page = <><PartBack to={`/progress?month=${day.slice(0, 7)}`} /><DayPage day={day} onDay={(key) => navigate(`/progress?day=${key}`, { replace: true })} /></>;
   else if (isPart(tab)) {
     page = (
       <div className="max-w-3xl space-y-6">
-        <PartBack to={'/progress?tab=all'} />
+        <PartBack to="/progress" />
         <Title hint={say(PARTS[tab].hint)}>{say(PARTS[tab].title)}</Title>
         {tab === 'steady' && <><MirrorCard /><HowYouCopeCard /></>}
         {tab === 'checks' && <><AssessmentProgressCard /><GoalProgressSection /></>}
@@ -199,26 +200,8 @@ export default function Growth() {
         {tab === 'more' && <SharePart />}
       </div>
     );
-  } else if (tab === 'all') {
-    page = (
-      <div className="max-w-xl">
-        <PartBack to={'/progress'} />
-        <Title>{say('More')}</Title>
-        <ul className="mt-5 divide-y divide-border border-y border-border">
-          {(Object.keys(PARTS) as Part[]).map((key) => (
-            <li key={key}>
-              <Link to={`/progress?tab=${key}`} className="flex min-h-[68px] items-center gap-3 rounded-lg py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[17px] font-semibold text-foreground">{say(PARTS[key].title)}</span>
-                  <span className="block text-[15px] leading-snug text-muted-foreground">{say(PARTS[key].hint)}</span>
-                </span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
+  } else if (tab === 'report') {
+    page = <ReportPage key={month} month={month} now={now} onBack={() => navigate(`/progress?month=${month}`)} />;
   } else {
     page = (
       <div className="space-y-5">

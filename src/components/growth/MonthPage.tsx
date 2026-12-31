@@ -8,10 +8,17 @@ import { LookBackLinks } from '@/components/growth/LookBackLinks';
 import { useProgressMonth } from '@/hooks/useProgressMonth';
 import { dateLanguage } from '@/lib/dateFormat';
 import { cn } from '@/lib/utils';
-import { MONTH_LINE, dateOfDay, dayKeyOf, monthLine, didThatDay, moveMonth, whatHelped, type DayFelt, type ProgressDay } from '@/lib/progressMonth';
+import { COMPARED, comparedWithBefore, offerHelp } from '@/lib/progressReport';
+import { TopicTiles } from '@/components/toolkit/TopicTiles';
+import reportPhoto from '@/assets/home-valley.webp';
+import sleepPhoto from '@/assets/topic-sleep.webp';
+import checksPhoto from '@/assets/focus-stones.webp';
+import sharePhoto from '@/assets/landing-forest.webp';
+import { MONTH_LINE, dateOfDay, dayKeyOf, monthLine, didThatDay, moveMonth, whatHelped, type DayFelt, type ProgressDay, type Slept } from '@/lib/progressMonth';
 import { useSay } from '@/i18n/plain';
 
 const DAY_NAME: Record<DayFelt, string> = { good: 'A good day', okay: 'An okay day', hard: 'A hard day' };
+const NIGHT: Record<Slept, string> = { well: 'You slept well.', okay: 'You slept okay.', poor: 'You slept badly.' };
 const FELT: Record<DayFelt, string> = { good: 'Good', okay: 'Okay', hard: 'Hard' };
 /** Each kind also differs in outline, so it never depends on seeing colour. */
 const LOOK: Record<DayFelt | 'other', string> = {
@@ -63,33 +70,38 @@ function Calendar({ month, today, days, onOpen }: { month: string; today: string
   );
 }
 
-function Line({ label, children }: { label: string; children: ReactNode }) {
+function Line({ label, more, children }: { label: string; more?: string | null; children: ReactNode }) {
   return (
     <section className="border-t border-border py-4">
       <h2 className="font-sans text-[15px] font-normal text-muted-foreground">{label}</h2>
       <p className="mt-0.5 break-words font-display text-[22px] leading-snug text-foreground">{children}</p>
+      {more && <p className="mt-1 text-[15px] text-muted-foreground">{more}</p>}
     </section>
   );
 }
 
-/** Progress: a month of days, two plain sentences, and one way to the rest. */
+/** Progress: a month of days, two plain sentences, and four photos to the rest. */
 export function MonthPage({ month, now, onMonth, onDay }: { month: string; now: Date; onMonth: (key: string) => void; onDay: (key: string) => void }) {
   const say = useSay();
   const { data, isError, refetch } = useProgressMonth(month);
+  const before = useProgressMonth(moveMonth(month, -1));
   if (isError && !data) return <LoadFailed onRetry={() => void refetch()} />;
   if (!data) return <div className="flex justify-center py-24"><BrandLoader /></div>;
   if (!data.firstMonth) return <div className="space-y-6"><EmptyProgressState /><LookBackLinks /></div>;
 
-  const line = monthLine(data.days.values());
+  const days = [...data.days.values()];
+  const line = monthLine(days);
+  const compared = line !== 'early' && before.data ? comparedWithBefore(days, before.data.days.values()) : null;
   const helped = whatHelped(data.actions);
   const today = dayKeyOf(now);
+  const name = new Date(`${month}-01T12:00:00`).toLocaleDateString(dateLanguage(), month.slice(0, 4) === today.slice(0, 4) ? { month: 'long' } : { month: 'long', year: 'numeric' });
   const step = 'grid h-11 w-11 place-items-center rounded-full text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-30';
   return (
     <div className="grid gap-x-14 gap-y-6 lg:grid-cols-2">
       <div>
         <div className="mb-3 flex items-center justify-between">
           <button type="button" className={step} aria-label={say('Previous month')} disabled={month <= data.firstMonth} onClick={() => onMonth(moveMonth(month, -1))}><ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden="true" /></button>
-          <p aria-live="polite" className="text-[16px] font-semibold text-foreground">{new Date(`${month}-01T12:00:00`).toLocaleDateString(dateLanguage(), month.slice(0, 4) === today.slice(0, 4) ? { month: 'long' } : { month: 'long', year: 'numeric' })}</p>
+          <p aria-live="polite" className="text-[16px] font-semibold text-foreground">{name}</p>
           <button type="button" className={step} aria-label={say('Next month')} disabled={month >= today.slice(0, 7)} onClick={() => onMonth(moveMonth(month, 1))}><ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" /></button>
         </div>
         <Calendar month={month} today={today} days={data.days} onOpen={onDay} />
@@ -97,19 +109,28 @@ export function MonthPage({ month, now, onMonth, onDay }: { month: string; now: 
           {(['good', 'okay', 'hard'] as const).map((f) => <Dot key={f} kind={f}>{say(FELT[f])}</Dot>)}
           {[...data.days.values()].some((d) => !d.felt) && <Dot kind="other">{say('Something saved')}</Dot>}
         </ul>
+        {days.length > 0 && <p className="mt-3 text-[15px] font-semibold text-foreground">{say('Tap a day to open it.')}</p>}
       </div>
       <div>
-        <Line label={say('How you have been')}>{say(MONTH_LINE[line])}</Line>
-        {line === 'hard' && <Link to="/get-help" className="-mt-1 mb-3 inline-flex min-h-11 items-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{say('You can talk to someone now')}</Link>}
-        {helped && <Line label={say('What helped')}>{say(helped)}</Line>}
-        <Link to="/progress?tab=all" className="mt-2 flex min-h-[52px] items-center justify-center rounded-full border border-border bg-card px-5 text-center text-[16px] font-semibold text-forest hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-foreground">{say('Sleep, check-ups and more')}</Link>
+        <Line label={say('How you have been')}>{say(MONTH_LINE[line])}{compared && ` ${say(COMPARED[compared])}`}</Line>
+        {offerHelp(days) && <Link to="/get-help" className="-mt-1 mb-3 inline-flex min-h-11 items-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{say('You can talk to someone now')}</Link>}
+        {helped && <Line label={say('What helped')} more={helped.times > 1 ? say('Times you said it helped: {{number}}', { number: helped.times }) : null}>{say(helped.name)}</Line>}
       </div>
+      <section className="lg:col-span-2">
+        <h2 id="look-closer" className="mb-3 font-display text-[24px] text-foreground">{say('Look closer')}</h2>
+        <TopicTiles labelledBy="look-closer" items={[
+          { id: 'report', label: say('Your {{month}} report', { month: name }), image: reportPhoto, to: `/progress?tab=report&month=${month}` },
+          { id: 'steady', label: say('Your sleep'), image: sleepPhoto, to: '/progress?tab=steady' },
+          { id: 'checks', label: say('Check-ups'), image: checksPhoto, to: '/progress?tab=checks' },
+          { id: 'more', label: say('Share or print'), image: sharePhoto, to: '/progress?tab=more' },
+        ]} />
+      </section>
     </div>
   );
 }
 
 /** One day: how it felt, what they wrote and what they did. Always their own words, never a rating. */
-export function DayPage({ day }: { day: string }) {
+export function DayPage({ day, onDay }: { day: string; onDay: (key: string) => void }) {
   const say = useSay();
   const { data, isError, refetch } = useProgressMonth(day.slice(0, 7));
   const date = dateOfDay(day).toLocaleDateString(dateLanguage(), { weekday: 'long', day: 'numeric', month: 'long' });
@@ -120,17 +141,23 @@ export function DayPage({ day }: { day: string }) {
   const feelings = [...new Set(it?.entries.flatMap((e) => e.feelings) ?? [])];
   const written = it?.entries.filter((e) => e.words) ?? [];
   const did = it ? didThatDay(it) : [];
+  // The nearest days that month with something saved, so moving along never lands on an empty one.
+  const saved = [...data.days.keys()].sort();
+  const earlier = saved.filter((k) => k < day).pop();
+  const later = saved.find((k) => k > day);
+  const move = 'inline-flex min-h-11 items-center gap-1 rounded-full px-1 text-[16px] font-semibold text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-foreground';
   const row = 'px-4 py-4';
   const label = 'font-sans text-[15px] font-semibold text-foreground';
   return (
     <div className="max-w-xl">
       {title && <p className="text-[16px] text-muted-foreground">{date}</p>}
       <h1 className="font-display text-[34px] leading-tight text-foreground">{title ?? date}</h1>
-      {feelings.length + written.length + did.length === 0 ? (
+      {feelings.length + written.length + did.length === 0 && !it?.slept ? (
         <p className="mt-4 text-[16px] text-muted-foreground">{it ? say('You checked in and wrote nothing else.') : say('Nothing saved on this day.')}</p>
       ) : (
         <div className="mt-6 divide-y divide-border rounded-[20px] border border-border bg-card">
           {feelings.length > 0 && <section className={row}><h2 className={label}>{say('You felt')}</h2><p className="mt-1 text-[16px] leading-relaxed text-muted-foreground">{feelings.join(', ')}</p></section>}
+          {it?.slept && <section className={row}><h2 className={label}>{say('Sleep')}</h2><p className="mt-1 text-[16px] leading-relaxed text-muted-foreground">{say(NIGHT[it.slept])}</p></section>}
           {written.length > 0 && (
             <section className={row}>
               <h2 className={label}>{say('You wrote')}</h2>
@@ -144,7 +171,26 @@ export function DayPage({ day }: { day: string }) {
               </ul>
             </section>
           )}
-          {did.length > 0 && <section className={row}><h2 className={label}>{say('What you did')}</h2><ul className="mt-1 space-y-1">{did.map((d) => <li key={d} className="break-words text-[16px] leading-relaxed text-muted-foreground">{say(d)}</li>)}</ul></section>}
+          {did.length > 0 && (
+            <section className={row}>
+              <h2 className={label}>{say('What you did')}</h2>
+              <ul className="mt-1 space-y-1.5">
+                {did.map((d) => (
+                  <li key={d.name} className="flex flex-wrap items-baseline justify-between gap-x-4 text-[16px] leading-relaxed text-muted-foreground">
+                    <span className="min-w-0 break-words">{say(d.name)}</span>
+                    {d.helped && <span className="text-[15px] text-forest dark:text-foreground">{say('It helped')}</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      )}
+      {it && (it.felt === 'hard' || it.entries.some((e) => e.risk)) && <Link to="/get-help" className="mt-4 inline-flex min-h-11 items-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{say('You can talk to someone now')}</Link>}
+      {(earlier || later) && (
+        <div className="mt-5 flex justify-between">
+          {earlier ? <button type="button" className={move} onClick={() => onDay(earlier)}><ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />{say('Earlier day')}</button> : <span />}
+          {later && <button type="button" className={move} onClick={() => onDay(later)}>{say('Later day')}<ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" /></button>}
         </div>
       )}
     </div>

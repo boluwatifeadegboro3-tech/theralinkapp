@@ -117,6 +117,7 @@ const ROUTES = [
   '/toolkit',
   '/library',
   '/progress',
+  '/progress?tab=report',
   '/history',
   '/profile',
   '/check-in',
