@@ -2299,9 +2299,6 @@
   "Nothing was sent. Please try again.": "O nweghị ihe ezipụrụ. Biko nwaa ọzọ.",
   "{{currentClientCount}} clients": "Ndị ahịa {{currentClientCount}}",
   "{{currentClientCount}} of {{clientLimit}} clients": "Ndị ahịa {{currentClientCount}} n'ime {{clientLimit}}",
-  "See all requests": "Hụ arịrịọ niile",
-  "Respond in Requests →": "Zaghachi n'Arịrịọ →",
-  "Past Requests": "Arịrịọ Gara Aga",
   "Row": "Ahịrị",
   "Payment confirmed": "Akwadola ịkwụ ụgwọ",
   "Payment not received yet": "Anatabeghị ụgwọ",
@@ -3803,7 +3800,6 @@
   "Your application": "Akwụkwọ anamachọihe gị",
   "needed: {{list}}": "achọrọ: {{list}}",
   "Needed: {{list}}": "Achọrọ: {{list}}",
-  "Create account to submit": "Mepee akaụntụ iji zipu",
   "Adding your ID and photo to your account…": "Na-etinye kaadị njirimara na foto gị n'akaụntụ gị…",
   "Not added": "Etinyeghị ya",
   "Show fewer": "Gosi ole na ole",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Oge a agafeela",
   "Decline the request. If your client paid, they get a full refund.": "Jụ arịrịọ a. Ọ bụrụ na onye ahịa gị kwụrụ ụgwọ, a ga-enyeghachi ya ego ya niile.",
   "Choose a day": "Họrọ ụbọchị",
-  "In a longer block, they can ask for any hour that fits a session.": "N'oge dị ogologo, ha nwere ike ịrịọ awa ọ bụla otu nnọkọ ga-ezu.",
   "Keep the change going": "Mee ka mgbanwe ahụ gaa n'ihu",
   "Booked": "E debere",
   "Requested": "A rịọrọ",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Onye ọ bụla n'ime unu nwere ike ịkwụsị njikọ ahụ",
   "Progress | Theralink": "Ọganihu | Theralink",
   "Progress": "Ọganihu",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Ị nwebeghị onye nduzi ebe a. Ọ bụrụ na gị na otu ejikọọ, nke a bụ ihe ha nwere ike ịhụ. Ị nwere ike ịgbanwe ya mgbe ọ bụla."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Ị nwebeghị onye nduzi ebe a. Ọ bụrụ na gị na otu ejikọọ, nke a bụ ihe ha nwere ike ịhụ. Ị nwere ike ịgbanwe ya mgbe ọ bụla.",
+  "Clients can ask for any hour inside these times.": "Ndị ahịa nwere ike ịrịọ awa ọ bụla n'ime oge ndị a.",
+  "No hours yet": "Enwebeghị oge",
+  "Create account": "Mepee akaụntụ"
 }

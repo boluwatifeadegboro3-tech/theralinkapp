@@ -28,7 +28,7 @@ import { TherapistProfileView } from "../TherapistProfileView";
 
 function Screen() {
   const [params] = useSearchParams();
-  return <main><TherapistProfileView onNavigate={vi.fn()} initialSection={params.get("section") ?? undefined} /></main>;
+  return <main><TherapistProfileView initialSection={params.get("section") ?? undefined} /></main>;
 }
 const open = (path = "/therapist?view=profile") => render(<Screen />, { initialEntries: [path] });
 

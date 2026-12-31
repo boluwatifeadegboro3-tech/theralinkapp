@@ -29,7 +29,6 @@ import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import stepCredentialsPhoto from '@/assets/therapist-step-credentials.jpg';
 import stepPracticePhoto from '@/assets/therapist-step-practice.jpg';
-import stepSessionPhoto from '@/assets/landing-session-portrait.webp';
 import stepForestPhoto from '@/assets/landing-forest.webp';
 import stepValleyPhoto from '@/assets/home-valley.webp';
 import stepRiverPhoto from '@/assets/auth-misty-river.webp';
@@ -41,7 +40,7 @@ const STEP_PHOTOS = [
   stepCredentialsPhoto,
   stepForestPhoto,
   stepRiverPhoto,
-  stepSessionPhoto,
+  stepPracticePhoto,
   stepValleyPhoto,
   stepHeroForestPhoto,
 ];
@@ -1175,7 +1174,6 @@ export default function TherapistOnboarding() {
                           }`}
                         >
                           <p className="text-sm font-medium text-foreground">{o.label}</p>
-                          <p className="text-[11px] text-muted-foreground mt-0.5">{o.clientCopy}</p>
                         </button>
                       ))}
                     </div>
@@ -1291,7 +1289,7 @@ export default function TherapistOnboarding() {
               </Button>
             ) : guest ? (
               <Button variant="hero" onClick={createAccount} disabled={requiredItems.length > 0} className="flex-1 min-w-[160px]">
-                {say('Create account to submit')}
+                {say('Create account')}
               </Button>
             ) : (
               <Button variant="hero" onClick={handleSubmit} disabled={submitting || requiredItems.length > 0} className="flex-1 min-w-[160px]">

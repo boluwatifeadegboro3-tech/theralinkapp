@@ -714,13 +714,7 @@
   },
   "availability": {
     "title": "Upatikanaji wa Kila Wiki",
-    "description": "Weka siku na muda unaopatikana kwa vipindi. Wateja wataona nafasi hizi wanapoomba kipindi.",
-    "addSlot": "Ongeza Nafasi ya Muda",
-    "noSlots": "Hakuna nafasi za upatikanaji zilizowekwa.",
-    "noSlotsDesc": "Ongeza muda wako unaopatikana ili wateja waweze kuomba vipindi.",
     "day": "Siku",
-    "startTime": "Muda wa Kuanza",
-    "endTime": "Muda wa Kumalizia",
     "active": "Hai",
     "inactive": "Haikai",
     "remove": "Ondoa",
@@ -739,17 +733,7 @@
     "invalidTimeDescription": "Muda wa kumalizia unapaswa kuwa baada ya muda wa kuanza.",
     "error": "Hitilafu",
     "couldNotSaveSlot": "Imeshindwa kuhifadhi nafasi.",
-    "clientFallback": "Mteja",
     "requests": {
-      "title": "Maombi ya Kipindi",
-      "noRequests": "Hakuna maombi ya kipindi yanayosubiri.",
-      "from": "Kutoka {{name}}",
-      "proposed": "Imependekezwa: {{time}}",
-      "note": "Maelezo: {{note}}",
-      "confirm": "Thibitisha",
-      "decline": "Kataa",
-      "confirmed": "Imethibitishwa",
-      "declined": "Imekataliwa",
       "pending": "Inasubiri"
     }
   },
@@ -1093,7 +1077,7 @@
   "credentialReverificationBanner": {
     "title": "Sifa zinathibitishwa upya",
     "onDate": " tarehe {{date}}",
-    "body": "Umesasisha maelezo yaliyothibitishwa{{dateSuffix}}. Wasifu wako unabaki hai wakati timu yetu ya kliniki inakagua mabadiliko. Kwa kawaida ndani ya dakika, hadi masaa 24."
+    "body": "Umesasisha maelezo yaliyothibitishwa{{dateSuffix}}. Wasifu wako unabaki hai wakati timu yetu ya kliniki inakagua mabadiliko. Kwa kawaida ndani ya saa 24."
   },
   "firstClientGuide": {
     "eyebrow": "Hatua moja kuanza",
@@ -1424,7 +1408,7 @@
       "requests": "Maombi",
       "messages": "Ujumbe",
       "sessions": "Vipindi",
-      "insights": "Ufahamu wa Thera",
+      "insights": "Ufahamu",
       "profile": "Wasifu",
       "analytics": "Uchambuzi",
       "tasks": "Kazi",
@@ -1636,7 +1620,7 @@
       "specialties": "Utaalamu (moja kwa mstari)",
       "therapyTypes": "Aina za tiba (moja kwa mstari)",
       "languages": "Lugha",
-      "languagesMovedNote": "Lugha zinazoonyeshwa kwenye wasifu wako wa umma zinasimamiwa kwenye Mipangilio, chini ya Wasifu wa umma na ugunduzi.",
+      "languagesMovedNote": "Lugha zinazoonyeshwa kwenye wasifu wako wa umma zinasimamiwa kwenye Mipangilio, chini ya Kupatikana.",
       "languagesMovedCta": "Enda kwa Mipangilio",
       "educationDetails": "Elimu",
       "educationDetailsPlaceholder": "Shahada, programu za mafunzo, mahali ulipojifunza.",
@@ -1815,17 +1799,16 @@
     "subtitle": "Simamia wasifu wako, upatikanaji, na mapendeleo ya arifa.",
     "sections": {
       "availability": "Upatikanaji wa kila wiki",
-      "discoverability": "Wasifu wa umma na ugunduzi",
+      "discoverability": "Kupatikana",
       "messaging": "Ujumbe na mipaka",
       "notifications": "Arifa",
-      "integrations": "Muunganiko",
+      "integrations": "Kalenda na malipo",
       "security": "Usalama wa akaunti",
       "data": "Data na faragha",
       "tour": "Ziara ya bidhaa",
       "support": "Msaada na usaidizi",
       "bug": "Ripoti hitilafu",
-      "danger": "Eneo la hatari",
-      "integrationsLong": "Kalenda na malipo"
+      "danger": "Eneo la hatari"
     },
     "availabilityDesc": "Weka muda unaopatikana kwa vipindi vipya kutoka wasifu wako.",
     "manageAvailabilityInProfile": "Simamia upatikanaji kwenye Wasifu",
@@ -1875,7 +1858,7 @@
       "messages": "Ujumbe",
       "sessions": "Vipindi",
       "workspace": "Nafasi ya Kazi",
-      "insights": "Ufahamu wa Thera",
+      "insights": "Ufahamu",
       "notifications": "Arifa",
       "analytics": "Uchambuzi",
       "profile": "Wasifu",
@@ -2614,7 +2597,7 @@
       "inclusivitySpecialisms": "Ujumuishi na utaalamu",
       "faithInformed": "Yenye ufahamu wa imani",
       "nothingAddedYet": "Hakuna kilichoongezwa bado.",
-      "reviewNotice": "Utakapowasilisha, timu yetu ya ukaguzi wa kliniki itathibitisha sifa zako. Utapokea uamuzi kwa barua pepe kwa kawaida ndani ya dakika, hadi masaa 24."
+      "reviewNotice": "Utakapowasilisha, timu yetu ya ukaguzi wa kliniki itathibitisha sifa zako. Kwa kawaida ndani ya saa 24. Tutakutumia barua pepe."
     },
     "nav": {
       "back": "Rudi",

@@ -2915,7 +2915,6 @@
   "Your application": "Ìbéèrè ìforúkọsílẹ̀ rẹ",
   "needed: {{list}}": "a nílò: {{list}}",
   "Needed: {{list}}": "A nílò: {{list}}",
-  "Create account to submit": "Ṣí àkáǹtì láti fi ránṣẹ́",
   "Adding your ID and photo to your account…": "Ń fi ìwé ìdánimọ̀ àti fọ́tò rẹ kún àkáǹtì rẹ…",
   "Not added": "A kò fi kún un",
   "Show fewer": "Fi díẹ̀ hàn",
@@ -3601,9 +3600,6 @@
   "Nothing was sent. Please try again.": "A kò fi ohunkóhun ránṣẹ́. Jọ̀wọ́ gbìyànjú padà.",
   "{{currentClientCount}} clients": "Alábàárà {{currentClientCount}}",
   "{{currentClientCount}} of {{clientLimit}} clients": "Alábàárà {{currentClientCount}} nínú {{clientLimit}}",
-  "See all requests": "Wo gbogbo ìbéèrè",
-  "Respond in Requests →": "Dáhùn nínú Àwọn Ìbéèrè →",
-  "Past Requests": "Àwọn Ìbéèrè Àtẹ̀yìnwá",
   "Row": "Ìlà",
   "Payment confirmed": "A ti fìdí ìsanwó múlẹ̀",
   "Payment not received yet": "A kò tíì gba owó náà",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Àkókò yìí ti kọjá",
   "Decline the request. If your client paid, they get a full refund.": "Kọ ìbéèrè náà. Tí oníbàárà rẹ bá ti sanwó, yóò gba gbogbo owó rẹ̀ padà.",
   "Choose a day": "Yan ọjọ́ kan",
-  "In a longer block, they can ask for any hour that fits a session.": "Nínú àkókò tó gùn, wọ́n lè béèrè fún wákàtí èyíkéyìí tó gba ìpàdé kan.",
   "Keep the change going": "Jẹ́ kí ìyípadà náà máa lọ",
   "Booked": "Ti gbà",
   "Requested": "Ti béèrè",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Ẹnikẹ́ni nínú yín lè já ìsopọ̀ náà",
   "Progress | Theralink": "Ìlọsíwájú | Theralink",
   "Progress": "Ìlọsíwájú",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "O kò tíì ní onímọ̀-ìtọ́jú níbí. Tí o bá sopọ̀ mọ́ ọ̀kan, èyí ni ohun tí wọ́n lè rí. O lè yí i padà nígbàkúgbà."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "O kò tíì ní onímọ̀-ìtọ́jú níbí. Tí o bá sopọ̀ mọ́ ọ̀kan, èyí ni ohun tí wọ́n lè rí. O lè yí i padà nígbàkúgbà.",
+  "Clients can ask for any hour inside these times.": "Àwọn alábàárà lè béèrè fún wákàtí èyíkéyìí láàrin àwọn àkókò yìí.",
+  "No hours yet": "Kò sí àkókò síbẹ̀",
+  "Create account": "Ṣí àkáǹtì"
 }

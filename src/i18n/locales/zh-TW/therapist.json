@@ -714,13 +714,7 @@
   },
   "availability": {
     "title": "每週可用時間",
-    "description": "設定您可進行會話的日期和時間。客戶在請求會話時會看到這些時間段。",
-    "addSlot": "新增時間段",
-    "noSlots": "未設定可用時間段。",
-    "noSlotsDesc": "新增您的可用時間，以便客戶可以請求會話。",
     "day": "星期",
-    "startTime": "開始時間",
-    "endTime": "結束時間",
     "active": "啟用",
     "inactive": "不啟用",
     "remove": "移除",
@@ -739,17 +733,7 @@
     "invalidTimeDescription": "結束時間必須晚於開始時間。",
     "error": "錯誤",
     "couldNotSaveSlot": "無法儲存時間段。",
-    "clientFallback": "來訪者",
     "requests": {
-      "title": "會話請求",
-      "noRequests": "沒有待處理的會話請求。",
-      "from": "來自 {{name}}",
-      "proposed": "提議時間：{{time}}",
-      "note": "筆記：{{note}}",
-      "confirm": "確認",
-      "decline": "拒絕",
-      "confirmed": "已確認",
-      "declined": "已拒絕",
       "pending": "待處理"
     }
   },
@@ -1093,7 +1077,7 @@
   "credentialReverificationBanner": {
     "title": "資質正在重新驗證中",
     "onDate": " 於 {{date}}",
-    "body": "您更新了一項已驗證的資訊{{dateSuffix}}。在我們的臨床團隊稽核該變更期間，您的檔案仍會保持上線——通常在幾分鐘內完成，最長不超過 24 小時。"
+    "body": "您更新了一項已驗證的資訊{{dateSuffix}}。在我們的臨床團隊稽核該變更期間，您的檔案仍會保持上線。通常在 24 小時內完成。"
   },
   "firstClientGuide": {
     "eyebrow": "開始使用的第一步",
@@ -1424,7 +1408,7 @@
       "requests": "請求",
       "messages": "訊息",
       "sessions": "療程",
-      "insights": "Thera 洞察",
+      "insights": "洞察",
       "profile": "檔案",
       "analytics": "資料分析",
       "tasks": "任務",
@@ -1636,7 +1620,7 @@
       "specialties": "專長（每行一條）",
       "therapyTypes": "治療型別（每行一條）",
       "languages": "語言",
-      "languagesMovedNote": "您公開資料中顯示的語言可在「設定」裡的「公開資料與可發現性」中管理。",
+      "languagesMovedNote": "您公開資料中顯示的語言可在「設定」裡的「讓客戶找到您」中管理。",
       "languagesMovedCta": "前往設定",
       "educationDetails": "教育背景",
       "educationDetailsPlaceholder": "學位、培訓專案、就讀院校。",
@@ -1815,17 +1799,16 @@
     "subtitle": "管理您的檔案、可預約時間和通知偏好設定。",
     "sections": {
       "availability": "每週可預約時間",
-      "discoverability": "公開檔案與可發現性",
+      "discoverability": "讓客戶找到您",
       "messaging": "訊息與邊界",
       "notifications": "通知",
-      "integrations": "整合服務",
+      "integrations": "行事曆與付款",
       "security": "帳戶安全",
       "data": "資料與隱私",
       "tour": "產品導覽",
       "support": "幫助與支援",
       "bug": "反饋問題",
-      "danger": "危險操作區",
-      "integrationsLong": "行事曆與付款"
+      "danger": "危險操作區"
     },
     "availabilityDesc": "在您的檔案中設定可接受新療程預約的時間。",
     "manageAvailabilityInProfile": "在檔案中管理可預約時間",
@@ -1875,7 +1858,7 @@
       "messages": "訊息",
       "sessions": "療程",
       "workspace": "工作區",
-      "insights": "Thera 洞察",
+      "insights": "洞察",
       "notifications": "通知",
       "analytics": "資料分析",
       "profile": "檔案",
@@ -2614,7 +2597,7 @@
       "inclusivitySpecialisms": "包容性與專長",
       "faithInformed": "信仰導向",
       "nothingAddedYet": "尚未新增任何內容。",
-      "reviewNotice": "提交後，我們的臨床稽核團隊將驗證您的資質。您通常會在幾分鐘內收到稽核結果郵件，最長不超過 24 小時。"
+      "reviewNotice": "提交後，我們的臨床稽核團隊將驗證您的資質。通常在 24 小時內完成。我們會寄電子郵件通知您。"
     },
     "nav": {
       "back": "返回",

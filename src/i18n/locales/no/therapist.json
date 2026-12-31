@@ -714,13 +714,7 @@
   },
   "availability": {
     "title": "Ukentlig tilgjengelighet",
-    "description": "Angi dagene og tidspunktene du er tilgjengelig for samtaler. Klienter vil se disse tidene når de ber om en samtale.",
-    "addSlot": "Legg til tidsluke",
-    "noSlots": "Ingen tilgjengelige tidsluker satt.",
-    "noSlotsDesc": "Legg til tidspunktene du er tilgjengelig slik at klienter kan be om samtaler.",
     "day": "Dag",
-    "startTime": "Starttid",
-    "endTime": "Sluttid",
     "active": "Aktiv",
     "inactive": "Inaktiv",
     "remove": "Fjern",
@@ -739,17 +733,7 @@
     "invalidTimeDescription": "Sluttiden må være etter starttiden.",
     "error": "Feil",
     "couldNotSaveSlot": "Kunne ikke lagre tidsluken.",
-    "clientFallback": "Klient",
     "requests": {
-      "title": "Samtaleforespørsler",
-      "noRequests": "Ingen ventende samtaleforespørsler.",
-      "from": "Fra {{name}}",
-      "proposed": "Foreslått: {{time}}",
-      "note": "Notat: {{note}}",
-      "confirm": "Bekreft",
-      "decline": "Avslå",
-      "confirmed": "Bekreftet",
-      "declined": "Avslått",
       "pending": "Venter"
     }
   },
@@ -1093,7 +1077,7 @@
   "credentialReverificationBanner": {
     "title": "Kvalifikasjoner under ny verifisering",
     "onDate": " den {{date}}",
-    "body": "Du oppdaterte en verifisert opplysning{{dateSuffix}}. Profilen din forblir aktiv mens det kliniske teamet vårt gjennomgår endringen. Vanligvis innen minutter, opptil 24 timer."
+    "body": "Du oppdaterte en verifisert opplysning{{dateSuffix}}. Profilen din forblir aktiv mens det kliniske teamet vårt gjennomgår endringen. Vanligvis innen 24 timer."
   },
   "firstClientGuide": {
     "eyebrow": "Ett steg for å komme i gang",
@@ -1424,7 +1408,7 @@
       "requests": "Forespørsler",
       "messages": "Meldinger",
       "sessions": "Samtaler",
-      "insights": "Thera-innsikter",
+      "insights": "Innsikt",
       "profile": "Profil",
       "analytics": "Analyse",
       "tasks": "Oppgaver",
@@ -1636,7 +1620,7 @@
       "specialties": "Spesialområder (én per linje)",
       "therapyTypes": "Terapiformer (én per linje)",
       "languages": "Språk",
-      "languagesMovedNote": "Språkene som vises på den offentlige profilen din administreres i Innstillinger, under Offentlig profil og synlighet.",
+      "languagesMovedNote": "Språkene som vises på den offentlige profilen din administreres i Innstillinger, under Bli funnet.",
       "languagesMovedCta": "Gå til Innstillinger",
       "educationDetails": "Utdanning",
       "educationDetailsPlaceholder": "Grader, opplæringsprogrammer, hvor du studerte.",
@@ -1815,17 +1799,16 @@
     "subtitle": "Administrer profilen, tilgjengeligheten og varslingspreferansene dine.",
     "sections": {
       "availability": "Ukentlig tilgjengelighet",
-      "discoverability": "Offentlig profil og synlighet",
+      "discoverability": "Bli funnet",
       "messaging": "Meldinger og grenser",
       "notifications": "Varsler",
-      "integrations": "Integrasjoner",
+      "integrations": "Kalender og betaling",
       "security": "Kontosikkerhet",
       "data": "Data og personvern",
       "tour": "Produktomvisning",
       "support": "Hjelp og støtte",
       "bug": "Rapporter en feil",
-      "danger": "Faresone",
-      "integrationsLong": "Kalender og betaling"
+      "danger": "Faresone"
     },
     "availabilityDesc": "Angi tidspunktene du er tilgjengelig for nye samtaler fra profilen din.",
     "manageAvailabilityInProfile": "Administrer tilgjengelighet i Profil",
@@ -1875,7 +1858,7 @@
       "messages": "Meldinger",
       "sessions": "Samtaler",
       "workspace": "Arbeidsområde",
-      "insights": "Thera-innsikter",
+      "insights": "Innsikt",
       "notifications": "Varsler",
       "analytics": "Analyse",
       "profile": "Profil",
@@ -2614,7 +2597,7 @@
       "inclusivitySpecialisms": "Inkludering og spesialområder",
       "faithInformed": "Trosinformert",
       "nothingAddedYet": "Ingenting lagt til ennå.",
-      "reviewNotice": "Når du sender inn, vil det kliniske gjennomgangsteamet vårt verifisere kvalifikasjonene dine. Du får en avgjørelse på e-post vanligvis innen minutter, opptil 24 timer."
+      "reviewNotice": "Når du sender inn, vil det kliniske gjennomgangsteamet vårt verifisere kvalifikasjonene dine. Vanligvis innen 24 timer. Vi sender deg en e-post."
     },
     "nav": {
       "back": "Tilbake",

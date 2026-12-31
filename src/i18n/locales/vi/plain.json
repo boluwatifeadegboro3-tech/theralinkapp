@@ -1552,9 +1552,6 @@
   "Nothing was sent. Please try again.": "Chưa có gì được gửi. Vui lòng thử lại.",
   "{{currentClientCount}} clients": "{{currentClientCount}} khách hàng",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} trên {{clientLimit}} khách hàng",
-  "See all requests": "Xem tất cả yêu cầu",
-  "Respond in Requests →": "Trả lời trong Yêu cầu →",
-  "Past Requests": "Yêu cầu trước đây",
   "Row": "Hàng",
   "Payment confirmed": "Đã xác nhận thanh toán",
   "Payment not received yet": "Chưa nhận được thanh toán",
@@ -4536,7 +4533,6 @@
   "Your application": "Đơn đăng ký của bạn",
   "needed: {{list}}": "còn cần: {{list}}",
   "Needed: {{list}}": "Còn cần: {{list}}",
-  "Create account to submit": "Tạo tài khoản để nộp",
   "Adding your ID and photo to your account…": "Đang thêm giấy tờ tùy thân và ảnh vào tài khoản của bạn…",
   "Not added": "Chưa thêm",
   "Show fewer": "Hiện ít hơn",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Thời gian này đã qua",
   "Decline the request. If your client paid, they get a full refund.": "Hãy từ chối yêu cầu. Nếu thân chủ của bạn đã thanh toán, họ sẽ được hoàn tiền đầy đủ.",
   "Choose a day": "Chọn một ngày",
-  "In a longer block, they can ask for any hour that fits a session.": "Trong khoảng thời gian dài hơn, họ có thể yêu cầu bất kỳ giờ nào đủ cho một buổi.",
   "Keep the change going": "Duy trì sự thay đổi",
   "Booked": "Đã đặt",
   "Requested": "Đã yêu cầu",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Cả hai đều có thể ngắt kết nối",
   "Progress | Theralink": "Tiến triển | Theralink",
   "Progress": "Tiến triển",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Bạn chưa có chuyên gia trị liệu ở đây. Nếu bạn kết nối với một người, đây là những gì họ có thể thấy. Bạn có thể thay đổi bất cứ lúc nào."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Bạn chưa có chuyên gia trị liệu ở đây. Nếu bạn kết nối với một người, đây là những gì họ có thể thấy. Bạn có thể thay đổi bất cứ lúc nào.",
+  "Clients can ask for any hour inside these times.": "Khách hàng có thể yêu cầu bất kỳ giờ nào trong các khung giờ này.",
+  "No hours yet": "Chưa có giờ nào",
+  "Create account": "Tạo tài khoản"
 }

@@ -716,13 +716,7 @@
   },
   "availability": {
     "title": "Ketersediaan Mingguan",
-    "description": "Tetapkan hari dan masa anda tersedia untuk sesi. Klien akan melihat slot ini apabila meminta sesi.",
-    "addSlot": "Tambah Slot Masa",
-    "noSlots": "Tiada slot ketersediaan ditetapkan.",
-    "noSlotsDesc": "Tambah masa anda tersedia supaya klien boleh meminta sesi.",
     "day": "Hari",
-    "startTime": "Masa Mula",
-    "endTime": "Masa Tamat",
     "active": "Aktif",
     "inactive": "Tidak Aktif",
     "remove": "Alih keluar",
@@ -741,17 +735,7 @@
     "invalidTimeDescription": "Masa tamat mestilah selepas masa mula.",
     "error": "Ralat",
     "couldNotSaveSlot": "Tidak dapat menyimpan slot.",
-    "clientFallback": "Klien",
     "requests": {
-      "title": "Permintaan Sesi",
-      "noRequests": "Tiada permintaan sesi yang belum selesai.",
-      "from": "Daripada {{name}}",
-      "proposed": "Dicadangkan: {{time}}",
-      "note": "Nota: {{note}}",
-      "confirm": "Sahkan",
-      "decline": "Tolak",
-      "confirmed": "Disahkan",
-      "declined": "Ditolak",
       "pending": "Belum selesai"
     }
   },
@@ -1107,7 +1091,7 @@
   "credentialReverificationBanner": {
     "title": "Kelayakan sedang disahkan semula",
     "onDate": " pada {{date}}",
-    "body": "Anda telah mengemas kini butiran yang disahkan{{dateSuffix}}. Profil anda kekal disiarkan sementara pasukan klinikal kami menyemak perubahan itu. Biasanya dalam beberapa minit, sehingga 24 jam."
+    "body": "Anda telah mengemas kini butiran yang disahkan{{dateSuffix}}. Profil anda kekal disiarkan sementara pasukan klinikal kami menyemak perubahan itu. Biasanya dalam 24 jam."
   },
   "firstClientGuide": {
     "eyebrow": "Satu langkah untuk bermula",
@@ -1446,7 +1430,7 @@
       "requests": "Permintaan",
       "messages": "Mesej",
       "sessions": "Sesi",
-      "insights": "Cerapan Thera",
+      "insights": "Cerapan",
       "profile": "Profil",
       "analytics": "Analitik",
       "tasks": "Tugas",
@@ -1658,7 +1642,7 @@
       "specialties": "Kepakaran (satu setiap baris)",
       "therapyTypes": "Jenis terapi (satu setiap baris)",
       "languages": "Bahasa",
-      "languagesMovedNote": "Bahasa yang ditunjukkan pada profil awam anda diurus dalam Tetapan, di bawah Profil awam dan kebolehtemuan.",
+      "languagesMovedNote": "Bahasa yang ditunjukkan pada profil awam anda diurus dalam Tetapan, di bawah Mudah ditemui.",
       "languagesMovedCta": "Pergi ke Tetapan",
       "educationDetails": "Pendidikan",
       "educationDetailsPlaceholder": "Ijazah, program latihan, tempat anda belajar.",
@@ -1837,17 +1821,16 @@
     "subtitle": "Urus profil, ketersediaan dan keutamaan pemberitahuan anda.",
     "sections": {
       "availability": "Ketersediaan mingguan",
-      "discoverability": "Profil awam dan kebolehtemuan",
+      "discoverability": "Mudah ditemui",
       "messaging": "Pemesejan dan batasan",
       "notifications": "Pemberitahuan",
-      "integrations": "Integrasi",
+      "integrations": "Kalendar dan pembayaran",
       "security": "Keselamatan akaun",
       "data": "Data dan privasi",
       "tour": "Lawatan produk",
       "support": "Bantuan dan sokongan",
       "bug": "Laporkan pepijat",
-      "danger": "Zon bahaya",
-      "integrationsLong": "Kalendar dan pembayaran"
+      "danger": "Zon bahaya"
     },
     "availabilityDesc": "Tetapkan masa anda tersedia untuk sesi baharu daripada profil anda.",
     "manageAvailabilityInProfile": "Urus ketersediaan dalam Profil",
@@ -1897,7 +1880,7 @@
       "messages": "Mesej",
       "sessions": "Sesi",
       "workspace": "Ruang Kerja",
-      "insights": "Cerapan Thera",
+      "insights": "Cerapan",
       "notifications": "Pemberitahuan",
       "analytics": "Analitik",
       "profile": "Profil",
@@ -2636,7 +2619,7 @@
       "inclusivitySpecialisms": "Keterangkuman & kepakaran",
       "faithInformed": "Bermaklumat agama",
       "nothingAddedYet": "Belum ada apa-apa ditambah.",
-      "reviewNotice": "Apabila anda menghantar, pasukan semakan klinikal kami akan mengesahkan kelayakan anda. Anda akan menerima keputusan melalui e-mel biasanya dalam beberapa minit, sehingga 24 jam."
+      "reviewNotice": "Apabila anda menghantar, pasukan semakan klinikal kami akan mengesahkan kelayakan anda. Biasanya dalam 24 jam. Kami akan menghantar e-mel kepada anda."
     },
     "nav": {
       "back": "Kembali",

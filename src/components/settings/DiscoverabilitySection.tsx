@@ -1,8 +1,8 @@
 import { TherapistPhotoImg } from '@/components/common/TherapistPhoto';
 import { useEffect, useState } from 'react';
-import { Globe, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -243,13 +243,10 @@ export function DiscoverabilitySection() {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2"><Globe className="h-5 w-5 text-primary" /> {t('discoverabilitySection.title')}</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-5">
+      <CardContent className="space-y-5 pt-6">
         <div>
-          <h3 className="text-sm font-medium">{t('discoverabilitySection.sectionHeading')}</h3>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h3 className="text-[16px] font-semibold">{t('discoverabilitySection.sectionHeading')}</h3>
+          <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">
             {t('discoverabilitySection.sectionDescription')}
           </p>
         </div>

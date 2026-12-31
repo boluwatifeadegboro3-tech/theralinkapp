@@ -524,13 +524,7 @@
   },
   "availability": {
     "title": "Disponibilidade Semanal",
-    "description": "Defina os dias e horários em que está disponível para sessões. Os clientes verão esses horários ao solicitar uma sessão.",
-    "addSlot": "Adicionar Período de Horário",
-    "noSlots": "Nenhum horário de disponibilidade definido.",
-    "noSlotsDesc": "Adicione os seus horários disponíveis para que os clientes possam solicitar sessões.",
     "day": "Dia",
-    "startTime": "Hora de Início",
-    "endTime": "Hora de Fim",
     "active": "Ativo",
     "inactive": "Inativo",
     "remove": "Remover",
@@ -546,22 +540,12 @@
     "saving": "A guardar…",
     "saved": "Disponibilidade atualizada.",
     "requests": {
-      "title": "Pedidos de Sessão",
-      "noRequests": "Nenhum pedido de sessão pendente.",
-      "from": "De {{name}}",
-      "proposed": "Proposto: {{time}}",
-      "note": "Nota: {{note}}",
-      "confirm": "Confirmar",
-      "decline": "Recusar",
-      "confirmed": "Confirmado",
-      "declined": "Recusado",
       "pending": "Pendente"
     },
     "invalidTimeTitle": "Horário inválido",
     "invalidTimeDescription": "O horário de término deve ser posterior ao de início.",
     "error": "Erro",
-    "couldNotSaveSlot": "Não foi possível salvar o horário.",
-    "clientFallback": "Cliente"
+    "couldNotSaveSlot": "Não foi possível salvar o horário."
   },
   "moderation": {
     "loading": "A carregar atribuições de moderação…",
@@ -1101,7 +1085,7 @@
   "credentialReverificationBanner": {
     "title": "Credenciais em nova verificação",
     "onDate": " em {{date}}",
-    "body": "Você atualizou um dado verificado{{dateSuffix}}. Seu perfil continua no ar enquanto nossa equipe clínica analisa a mudança — geralmente em minutos, em até 24 horas."
+    "body": "Você atualizou um dado verificado{{dateSuffix}}. Seu perfil continua no ar enquanto nossa equipe clínica analisa a mudança. Geralmente em até 24 horas."
   },
   "firstClientGuide": {
     "eyebrow": "Um passo para começar",
@@ -1440,7 +1424,7 @@
       "requests": "Solicitações",
       "messages": "Mensagens",
       "sessions": "Sessões",
-      "insights": "Insights da Thera",
+      "insights": "Análises",
       "profile": "Perfil",
       "analytics": "Análises",
       "tasks": "Tarefas",
@@ -1688,7 +1672,7 @@
       "whatToExpectPlaceholder": "Descreva como é uma primeira sessão com você.",
       "goodFitIf": "Boa combinação se… (um por linha)",
       "qualifications": "Qualificações (uma por linha)",
-      "languagesMovedNote": "Os idiomas exibidos no seu perfil público são gerenciados em Configurações, em Perfil público e visibilidade.",
+      "languagesMovedNote": "Os idiomas exibidos no seu perfil público são gerenciados em Configurações, em Ser encontrado.",
       "languagesMovedCta": "Ir para Configurações",
       "educationDetails": "Formação",
       "educationDetailsPlaceholder": "Diplomas, programas de formação, onde você estudou.",
@@ -1831,17 +1815,16 @@
     "subtitle": "Gerencie seu perfil, disponibilidade e preferências de notificação.",
     "sections": {
       "availability": "Disponibilidade semanal",
-      "discoverability": "Perfil público e visibilidade",
+      "discoverability": "Ser encontrado",
       "messaging": "Mensagens e limites",
       "notifications": "Notificações",
-      "integrations": "Integrações",
+      "integrations": "Calendário e pagamentos",
       "security": "Segurança da conta",
       "data": "Dados e privacidade",
       "tour": "Tour do produto",
       "support": "Ajuda e suporte",
       "bug": "Relatar um problema",
-      "danger": "Zona de risco",
-      "integrationsLong": "Calendário e pagamentos"
+      "danger": "Zona de risco"
     },
     "availabilityDesc": "Defina os horários em que você está disponível para novas sessões no seu perfil.",
     "manageAvailabilityInProfile": "Gerenciar disponibilidade no Perfil",
@@ -1891,7 +1874,7 @@
       "messages": "Mensagens",
       "sessions": "Sessões",
       "workspace": "Espaço de Trabalho",
-      "insights": "Insights da Thera",
+      "insights": "Análises",
       "notifications": "Notificações",
       "analytics": "Análises",
       "profile": "Perfil",
@@ -2629,7 +2612,7 @@
       "inclusivitySpecialisms": "Inclusão e especializações",
       "faithInformed": "Com base religiosa",
       "nothingAddedYet": "Nada adicionado ainda.",
-      "reviewNotice": "Ao enviar, nossa equipe de revisão clínica vai verificar suas credenciais. Você vai receber uma decisão por e-mail geralmente em minutos, em até 24 horas."
+      "reviewNotice": "Ao enviar, nossa equipe de revisão clínica vai verificar suas credenciais. Geralmente em até 24 horas. Enviaremos um e-mail."
     },
     "nav": {
       "back": "Voltar",

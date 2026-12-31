@@ -1951,9 +1951,6 @@
   "Nothing was sent. Please try again.": "ไม่มีอะไรถูกส่งออกไป โปรดลองอีกครั้ง",
   "{{currentClientCount}} clients": "ผู้รับบริการ {{currentClientCount}} คน",
   "{{currentClientCount}} of {{clientLimit}} clients": "ผู้รับบริการ {{currentClientCount}} จาก {{clientLimit}} คน",
-  "See all requests": "ดูคำขอทั้งหมด",
-  "Respond in Requests →": "ตอบกลับในคำขอ →",
-  "Past Requests": "คำขอที่ผ่านมา",
   "Row": "แถว",
   "Payment confirmed": "ยืนยันการชำระเงินแล้ว",
   "Payment not received yet": "ยังไม่ได้รับการชำระเงิน",
@@ -4182,7 +4179,6 @@
   "Your application": "ใบสมัครของคุณ",
   "needed: {{list}}": "ต้องการ: {{list}}",
   "Needed: {{list}}": "ต้องการ: {{list}}",
-  "Create account to submit": "สร้างบัญชีเพื่อส่ง",
   "Adding your ID and photo to your account…": "กำลังเพิ่มบัตรประจำตัวและรูปลงในบัญชีของคุณ…",
   "Not added": "ยังไม่ได้เพิ่ม",
   "Show fewer": "แสดงน้อยลง",
@@ -5647,7 +5643,6 @@
   "This time has passed": "เลยเวลานี้ไปแล้ว",
   "Decline the request. If your client paid, they get a full refund.": "ปฏิเสธคำขอนี้ หากผู้รับบริการของคุณชำระเงินแล้ว จะได้รับเงินคืนเต็มจำนวน",
   "Choose a day": "เลือกวัน",
-  "In a longer block, they can ask for any hour that fits a session.": "ในช่วงเวลาที่ยาวกว่า พวกเขาขอชั่วโมงใดก็ได้ที่พอสำหรับหนึ่งเซสชัน",
   "Keep the change going": "รักษาการเปลี่ยนแปลงไว้",
   "Booked": "จองแล้ว",
   "Requested": "ส่งคำขอแล้ว",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "ทั้งสองฝ่ายยกเลิกการเชื่อมต่อได้",
   "Progress | Theralink": "ความคืบหน้า | Theralink",
   "Progress": "ความคืบหน้า",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "คุณยังไม่มีนักบำบัดที่นี่ หากคุณเชื่อมต่อกับนักบำบัด นี่คือสิ่งที่เขาอาจเห็นได้ คุณเปลี่ยนได้ทุกเมื่อ"
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "คุณยังไม่มีนักบำบัดที่นี่ หากคุณเชื่อมต่อกับนักบำบัด นี่คือสิ่งที่เขาอาจเห็นได้ คุณเปลี่ยนได้ทุกเมื่อ",
+  "Clients can ask for any hour inside these times.": "ผู้รับบริการขอนัดชั่วโมงใดก็ได้ภายในช่วงเวลาเหล่านี้",
+  "No hours yet": "ยังไม่มีเวลา",
+  "Create account": "สร้างบัญชี"
 }

@@ -3568,7 +3568,6 @@
   "Your application": "Ang aplikasyon mo",
   "needed: {{list}}": "kailangan: {{list}}",
   "Needed: {{list}}": "Kailangan: {{list}}",
-  "Create account to submit": "Gumawa ng account para magsumite",
   "Adding your ID and photo to your account…": "Idinaragdag ang ID at larawan mo sa iyong account…",
   "Not added": "Hindi naidagdag",
   "Show fewer": "Magpakita ng mas kaunti",
@@ -5203,9 +5202,6 @@
   "Nothing was sent. Please try again.": "Walang naipadala. Pakisubukang muli.",
   "{{currentClientCount}} clients": "{{currentClientCount}} client",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} sa {{clientLimit}} client",
-  "See all requests": "Tingnan ang lahat ng kahilingan",
-  "Respond in Requests →": "Tumugon sa Mga Kahilingan →",
-  "Past Requests": "Mga Nakaraang Kahilingan",
   "Row": "Row",
   "Payment confirmed": "Nakumpirma ang bayad",
   "Payment not received yet": "Hindi pa natatanggap ang bayad",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Lumipas na ang oras na ito",
   "Decline the request. If your client paid, they get a full refund.": "Tanggihan ang kahilingan. Kung nagbayad ang kliyente mo, buo ang refund na matatanggap niya.",
   "Choose a day": "Pumili ng araw",
-  "In a longer block, they can ask for any hour that fits a session.": "Sa mas mahabang oras, puwede silang humiling ng anumang oras na kasya ang isang session.",
   "Keep the change going": "Ipagpatuloy ang pagbabago",
   "Booked": "Naka-book",
   "Requested": "Hiniling",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Puwedeng putulin ng sinuman sa inyo ang koneksiyon",
   "Progress | Theralink": "Pag-unlad | Theralink",
   "Progress": "Pag-unlad",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Wala ka pang therapist dito. Kung kumonekta ka sa isa, ito ang maaari niyang makita. Mababago mo ito anumang oras."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Wala ka pang therapist dito. Kung kumonekta ka sa isa, ito ang maaari niyang makita. Mababago mo ito anumang oras.",
+  "Clients can ask for any hour inside these times.": "Puwedeng humiling ang mga client ng anumang oras sa loob ng mga ito.",
+  "No hours yet": "Wala pang oras",
+  "Create account": "Gumawa ng account"
 }

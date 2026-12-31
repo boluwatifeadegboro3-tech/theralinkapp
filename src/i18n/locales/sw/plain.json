@@ -1951,9 +1951,6 @@
   "Nothing was sent. Please try again.": "Hakuna kilichotumwa. Tafadhali jaribu tena.",
   "{{currentClientCount}} clients": "Wateja: {{currentClientCount}}",
   "{{currentClientCount}} of {{clientLimit}} clients": "Wateja: {{currentClientCount}} kati ya {{clientLimit}}",
-  "See all requests": "Ona maombi yote",
-  "Respond in Requests →": "Jibu kwenye Maombi →",
-  "Past Requests": "Maombi yaliyopita",
   "Row": "Safu mlalo",
   "Payment confirmed": "Malipo yamethibitishwa",
   "Payment not received yet": "Malipo bado hayajapokelewa",
@@ -3722,7 +3719,6 @@
   "Your application": "Ombi lako",
   "needed: {{list}}": "inahitajika: {{list}}",
   "Needed: {{list}}": "Inahitajika: {{list}}",
-  "Create account to submit": "Fungua akaunti ili uwasilishe",
   "Adding your ID and photo to your account…": "Inaongeza kitambulisho na picha yako kwenye akaunti yako…",
   "Not added": "Haijaongezwa",
   "Show fewer": "Onyesha machache",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Muda huu umepita",
   "Decline the request. If your client paid, they get a full refund.": "Kataa ombi hili. Ikiwa mteja wako alilipa, atarudishiwa pesa zake zote.",
   "Choose a day": "Chagua siku",
-  "In a longer block, they can ask for any hour that fits a session.": "Katika muda mrefu, wanaweza kuomba saa yoyote inayotosha kikao kimoja.",
   "Keep the change going": "Endeleza mabadiliko",
   "Booked": "Imewekwa",
   "Requested": "Imeombwa",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Yeyote kati yenu anaweza kukata muunganisho",
   "Progress | Theralink": "Maendeleo | Theralink",
   "Progress": "Maendeleo",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Bado huna mtaalamu hapa. Ukiunganishwa na mmoja, haya ndiyo anayoweza kuona. Unaweza kubadilisha wakati wowote."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Bado huna mtaalamu hapa. Ukiunganishwa na mmoja, haya ndiyo anayoweza kuona. Unaweza kubadilisha wakati wowote.",
+  "Clients can ask for any hour inside these times.": "Wateja wanaweza kuomba saa yoyote ndani ya nyakati hizi.",
+  "No hours yet": "Bado hakuna saa",
+  "Create account": "Fungua akaunti"
 }

@@ -1578,7 +1578,6 @@
   "Your application": "Η αίτησή σας",
   "needed: {{list}}": "λείπουν: {{list}}",
   "Needed: {{list}}": "Λείπουν: {{list}}",
-  "Create account to submit": "Δημιουργήστε λογαριασμό για υποβολή",
   "Adding your ID and photo to your account…": "Προσθήκη της ταυτότητας και της φωτογραφίας στον λογαριασμό σας…",
   "Not added": "Δεν προστέθηκε",
   "Show fewer": "Εμφάνιση λιγότερων",
@@ -3168,9 +3167,6 @@
   "Nothing was sent. Please try again.": "Δεν στάλθηκε τίποτα. Δοκιμάστε ξανά.",
   "{{currentClientCount}} clients": "{{currentClientCount}} πελάτες",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} από {{clientLimit}} πελάτες",
-  "See all requests": "Δείτε όλα τα αιτήματα",
-  "Respond in Requests →": "Απαντήστε στα Αιτήματα →",
-  "Past Requests": "Προηγούμενα αιτήματα",
   "Row": "Γραμμή",
   "Payment confirmed": "Η πληρωμή επιβεβαιώθηκε",
   "Payment not received yet": "Η πληρωμή δεν έχει ληφθεί ακόμη",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Αυτή η ώρα έχει περάσει",
   "Decline the request. If your client paid, they get a full refund.": "Απόρριψε το αίτημα. Αν ο πελάτης σου έχει πληρώσει, θα πάρει πίσω όλο το ποσό.",
   "Choose a day": "Επιλέξτε ημέρα",
-  "In a longer block, they can ask for any hour that fits a session.": "Σε μεγαλύτερο διάστημα, μπορούν να ζητήσουν όποια ώρα χωράει μια συνεδρία.",
   "Keep the change going": "Διατηρήστε την αλλαγή",
   "Booked": "Κλεισμένο",
   "Requested": "Ζητήθηκε",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Οποιοσδήποτε από τους δύο μπορεί να αποσυνδεθεί",
   "Progress | Theralink": "Πρόοδος | Theralink",
   "Progress": "Πρόοδος",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Δεν έχετε ακόμα θεραπευτή εδώ. Αν συνδεθείτε με κάποιον, αυτά θα μπορούσε να βλέπει. Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Δεν έχετε ακόμα θεραπευτή εδώ. Αν συνδεθείτε με κάποιον, αυτά θα μπορούσε να βλέπει. Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή.",
+  "Clients can ask for any hour inside these times.": "Οι πελάτες μπορούν να ζητήσουν οποιαδήποτε ώρα μέσα σε αυτά τα διαστήματα.",
+  "No hours yet": "Δεν υπάρχουν ώρες ακόμη",
+  "Create account": "Δημιουργία λογαριασμού"
 }

@@ -1951,9 +1951,6 @@
   "Nothing was sent. Please try again.": "কিছুই পাঠানো হয়নি। আবার চেষ্টা করুন।",
   "{{currentClientCount}} clients": "{{currentClientCount}} জন ক্লায়েন্ট",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{clientLimit}} জনের মধ্যে {{currentClientCount}} জন ক্লায়েন্ট",
-  "See all requests": "সব অনুরোধ দেখুন",
-  "Respond in Requests →": "অনুরোধে গিয়ে উত্তর দিন →",
-  "Past Requests": "আগের অনুরোধ",
   "Row": "সারি",
   "Payment confirmed": "পেমেন্ট নিশ্চিত",
   "Payment not received yet": "পেমেন্ট এখনও পাওয়া যায়নি",
@@ -4008,7 +4005,6 @@
   "Your application": "আপনার আবেদন",
   "needed: {{list}}": "দরকার: {{list}}",
   "Needed: {{list}}": "দরকার: {{list}}",
-  "Create account to submit": "জমা দিতে অ্যাকাউন্ট খুলুন",
   "Adding your ID and photo to your account…": "আপনার পরিচয়পত্র ও ছবি অ্যাকাউন্টে যোগ হচ্ছে…",
   "Not added": "যোগ করা হয়নি",
   "Show fewer": "কম দেখান",
@@ -5647,7 +5643,6 @@
   "This time has passed": "এই সময়টি পেরিয়ে গেছে",
   "Decline the request. If your client paid, they get a full refund.": "অনুরোধটি প্রত্যাখ্যান করুন। আপনার ক্লায়েন্ট টাকা দিয়ে থাকলে পুরো টাকা ফেরত পাবেন।",
   "Choose a day": "একটি দিন বেছে নিন",
-  "In a longer block, they can ask for any hour that fits a session.": "দীর্ঘ সময়ের ক্ষেত্রে, একটি সেশন ধরে এমন যেকোনো ঘণ্টা তারা চাইতে পারেন।",
   "Keep the change going": "পরিবর্তন ধরে রাখুন",
   "Booked": "বুক করা হয়েছে",
   "Requested": "অনুরোধ করা হয়েছে",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "আপনাদের যে কেউ সংযোগ বিচ্ছিন্ন করতে পারেন",
   "Progress | Theralink": "অগ্রগতি | Theralink",
   "Progress": "অগ্রগতি",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "এখানে এখনও আপনার কোনো থেরাপিস্ট নেই। কারও সঙ্গে যুক্ত হলে তিনি এগুলো দেখতে পারবেন। আপনি যেকোনো সময় এটি বদলাতে পারেন।"
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "এখানে এখনও আপনার কোনো থেরাপিস্ট নেই। কারও সঙ্গে যুক্ত হলে তিনি এগুলো দেখতে পারবেন। আপনি যেকোনো সময় এটি বদলাতে পারেন।",
+  "Clients can ask for any hour inside these times.": "ক্লায়েন্টরা এই সময়ের মধ্যে যেকোনো ঘণ্টার জন্য অনুরোধ করতে পারেন।",
+  "No hours yet": "এখনও কোনো সময় নেই",
+  "Create account": "অ্যাকাউন্ট খুলুন"
 }

@@ -2494,7 +2494,6 @@
   "Your application": "Tu solicitud",
   "needed: {{list}}": "falta: {{list}}",
   "Needed: {{list}}": "Falta: {{list}}",
-  "Create account to submit": "Crear cuenta para enviar",
   "Adding your ID and photo to your account…": "Añadiendo tu documento de identidad y tu foto a tu cuenta…",
   "Not added": "Sin añadir",
   "Show fewer": "Mostrar menos",
@@ -2919,9 +2918,6 @@
   "Nothing was sent. Please try again.": "No se envió nada. Inténtalo de nuevo.",
   "{{currentClientCount}} clients": "{{currentClientCount}} clientes",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} de {{clientLimit}} clientes",
-  "See all requests": "Ver todas las solicitudes",
-  "Respond in Requests →": "Responder en Solicitudes →",
-  "Past Requests": "Solicitudes anteriores",
   "Row": "Fila",
   "Payment confirmed": "Pago confirmado",
   "Payment not received yet": "Pago aún no recibido",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Esta hora ya ha pasado",
   "Decline the request. If your client paid, they get a full refund.": "Rechaza la solicitud. Si tu cliente pagó, recibirá el reembolso completo.",
   "Choose a day": "Elige un día",
-  "In a longer block, they can ask for any hour that fits a session.": "En un bloque más largo, pueden pedir cualquier hora en la que quepa una sesión.",
   "Keep the change going": "Mantén el cambio",
   "Booked": "Reservado",
   "Requested": "Solicitado",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Cualquiera de los dos puede desconectarse",
   "Progress | Theralink": "Progreso | Theralink",
   "Progress": "Progreso",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Todavía no tienes terapeuta aquí. Si conectas con alguien, esto es lo que podría ver. Puedes cambiarlo cuando quieras."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Todavía no tienes terapeuta aquí. Si conectas con alguien, esto es lo que podría ver. Puedes cambiarlo cuando quieras.",
+  "Clients can ask for any hour inside these times.": "Los clientes pueden pedir cualquier hora dentro de estos horarios.",
+  "No hours yet": "Aún no hay horarios",
+  "Create account": "Crear cuenta"
 }

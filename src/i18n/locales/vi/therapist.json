@@ -555,13 +555,7 @@
   },
   "availability": {
     "title": "Lịch rảnh hằng tuần",
-    "description": "Thiết lập những ngày và giờ bạn có thể tham gia buổi trị liệu. Khách hàng sẽ thấy các khung giờ này khi yêu cầu đặt lịch.",
-    "addSlot": "Thêm khung giờ",
-    "noSlots": "Chưa thiết lập khung giờ rảnh nào.",
-    "noSlotsDesc": "Thêm giờ rảnh của bạn để khách hàng có thể yêu cầu đặt lịch buổi trị liệu.",
     "day": "Ngày",
-    "startTime": "Giờ bắt đầu",
-    "endTime": "Giờ kết thúc",
     "active": "Đang hoạt động",
     "inactive": "Không hoạt động",
     "remove": "Xóa",
@@ -577,22 +571,12 @@
     "saving": "Đang lưu…",
     "saved": "Đã cập nhật lịch rảnh.",
     "requests": {
-      "title": "Yêu cầu buổi trị liệu",
-      "noRequests": "Không có yêu cầu buổi trị liệu nào đang chờ.",
-      "from": "Từ {{name}}",
-      "proposed": "Đề xuất: {{time}}",
-      "note": "Ghi chú: {{note}}",
-      "confirm": "Xác nhận",
-      "decline": "Từ chối",
-      "confirmed": "Đã xác nhận",
-      "declined": "Đã từ chối",
       "pending": "Đang chờ"
     },
     "invalidTimeTitle": "Thời gian không hợp lệ",
     "invalidTimeDescription": "Giờ kết thúc phải sau giờ bắt đầu.",
     "error": "Lỗi",
-    "couldNotSaveSlot": "Không thể lưu khung giờ.",
-    "clientFallback": "Khách hàng"
+    "couldNotSaveSlot": "Không thể lưu khung giờ."
   },
   "moderation": {
     "loading": "Đang tải các phân công kiểm duyệt…",
@@ -1101,7 +1085,7 @@
   "credentialReverificationBanner": {
     "title": "Chứng chỉ đang được xác minh lại",
     "onDate": " vào {{date}}",
-    "body": "Bạn đã cập nhật một thông tin đã xác minh{{dateSuffix}}. Hồ sơ của bạn vẫn hiển thị công khai trong khi đội ngũ lâm sàng của chúng tôi xem xét thay đổi — thường trong vài phút, tối đa 24 giờ."
+    "body": "Bạn đã cập nhật một thông tin đã xác minh{{dateSuffix}}. Hồ sơ của bạn vẫn hiển thị công khai trong khi đội ngũ lâm sàng của chúng tôi xem xét thay đổi. Thường trong vòng 24 giờ."
   },
   "firstClientGuide": {
     "eyebrow": "Một bước để bắt đầu",
@@ -1440,7 +1424,7 @@
       "requests": "Yêu cầu",
       "messages": "Tin nhắn",
       "sessions": "Buổi trị liệu",
-      "insights": "Thông tin chi tiết Thera",
+      "insights": "Thống kê",
       "profile": "Hồ sơ",
       "analytics": "Phân tích",
       "tasks": "Nhiệm vụ",
@@ -1688,7 +1672,7 @@
       "whatToExpectPlaceholder": "Mô tả một buổi trị liệu đầu tiên với bạn diễn ra như thế nào.",
       "goodFitIf": "Phù hợp nếu… (mỗi dòng một mục)",
       "qualifications": "Bằng cấp (mỗi dòng một mục)",
-      "languagesMovedNote": "Các ngôn ngữ hiển thị trên hồ sơ công khai của bạn được quản lý trong Cài đặt, ở mục Hồ sơ công khai và khả năng hiển thị.",
+      "languagesMovedNote": "Các ngôn ngữ hiển thị trên hồ sơ công khai của bạn được quản lý trong Cài đặt, ở mục Để khách hàng tìm thấy bạn.",
       "languagesMovedCta": "Đi tới Cài đặt",
       "educationDetails": "Học vấn",
       "educationDetailsPlaceholder": "Bằng cấp, chương trình đào tạo, nơi bạn đã học.",
@@ -1831,17 +1815,16 @@
     "subtitle": "Quản lý hồ sơ, thời gian rảnh và tùy chọn thông báo của bạn.",
     "sections": {
       "availability": "Thời gian rảnh hàng tuần",
-      "discoverability": "Hồ sơ công khai và khả năng được tìm thấy",
+      "discoverability": "Để khách hàng tìm thấy bạn",
       "messaging": "Nhắn tin và ranh giới",
       "notifications": "Thông báo",
-      "integrations": "Tích hợp",
+      "integrations": "Lịch và thanh toán",
       "security": "Bảo mật tài khoản",
       "data": "Dữ liệu và quyền riêng tư",
       "tour": "Hướng dẫn sản phẩm",
       "support": "Trợ giúp và hỗ trợ",
       "bug": "Báo cáo lỗi",
-      "danger": "Khu vực nguy hiểm",
-      "integrationsLong": "Lịch và thanh toán"
+      "danger": "Khu vực nguy hiểm"
     },
     "availabilityDesc": "Đặt thời gian bạn có thể nhận buổi trị liệu mới từ hồ sơ của bạn.",
     "manageAvailabilityInProfile": "Quản lý thời gian rảnh trong Hồ sơ",
@@ -1891,7 +1874,7 @@
       "messages": "Tin nhắn",
       "sessions": "Buổi trị liệu",
       "workspace": "Không gian làm việc",
-      "insights": "Thông tin chi tiết Thera",
+      "insights": "Thống kê",
       "notifications": "Thông báo",
       "analytics": "Phân tích",
       "profile": "Hồ sơ",
@@ -2629,7 +2612,7 @@
       "inclusivitySpecialisms": "Hòa nhập & chuyên môn",
       "faithInformed": "Dựa trên đức tin",
       "nothingAddedYet": "Chưa có gì được thêm.",
-      "reviewNotice": "Khi bạn gửi, đội ngũ xét duyệt lâm sàng của chúng tôi sẽ xác minh chứng chỉ của bạn. Bạn sẽ nhận được quyết định qua email, thường trong vài phút, tối đa 24 giờ."
+      "reviewNotice": "Khi bạn gửi, đội ngũ xét duyệt lâm sàng của chúng tôi sẽ xác minh chứng chỉ của bạn. Thường trong vòng 24 giờ. Chúng tôi sẽ gửi email cho bạn."
     },
     "nav": {
       "back": "Quay lại",

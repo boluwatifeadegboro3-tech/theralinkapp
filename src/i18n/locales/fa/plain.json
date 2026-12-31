@@ -3300,7 +3300,6 @@
   "Your application": "درخواست شما",
   "needed: {{list}}": "لازم است: {{list}}",
   "Needed: {{list}}": "لازم است: {{list}}",
-  "Create account to submit": "برای ارسال، حساب بسازید",
   "Adding your ID and photo to your account…": "در حال افزودن مدرک شناسایی و عکس به حسابتان…",
   "Not added": "اضافه نشده",
   "Show fewer": "نمایش کمتر",
@@ -3451,9 +3450,6 @@
   "Nothing was sent. Please try again.": "چیزی فرستاده نشد. لطفاً دوباره تلاش کنید.",
   "{{currentClientCount}} clients": "{{currentClientCount}} مراجع",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} از {{clientLimit}} مراجع",
-  "See all requests": "دیدن همهٔ درخواست‌ها",
-  "Respond in Requests →": "پاسخ در «درخواست‌ها» ←",
-  "Past Requests": "درخواست‌های گذشته",
   "Row": "ردیف",
   "Payment confirmed": "پرداخت تأیید شد",
   "Payment not received yet": "پرداخت هنوز دریافت نشده است",
@@ -5647,7 +5643,6 @@
   "This time has passed": "این زمان گذشته است",
   "Decline the request. If your client paid, they get a full refund.": "درخواست را رد کنید. اگر مراجع شما پرداخت کرده باشد، کل مبلغ به او بازگردانده می‌شود.",
   "Choose a day": "یک روز انتخاب کنید",
-  "In a longer block, they can ask for any hour that fits a session.": "در بازه‌های طولانی‌تر، می‌توانند هر ساعتی را که یک جلسه در آن جا می‌شود درخواست کنند.",
   "Keep the change going": "تغییر را ادامه دهید",
   "Booked": "رزرو شده",
   "Requested": "درخواست شده",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "هر کدام از شما می‌تواند ارتباط را قطع کند",
   "Progress | Theralink": "پیشرفت | Theralink",
   "Progress": "پیشرفت",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "هنوز اینجا درمانگری ندارید. اگر با درمانگری مرتبط شوید، این‌ها چیزهایی است که می‌تواند ببیند. هر زمان بخواهید می‌توانید آن را تغییر دهید."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "هنوز اینجا درمانگری ندارید. اگر با درمانگری مرتبط شوید، این‌ها چیزهایی است که می‌تواند ببیند. هر زمان بخواهید می‌توانید آن را تغییر دهید.",
+  "Clients can ask for any hour inside these times.": "مراجعان می‌توانند هر ساعتی را در این بازه‌ها درخواست کنند.",
+  "No hours yet": "هنوز ساعتی ثبت نشده",
+  "Create account": "ساخت حساب"
 }

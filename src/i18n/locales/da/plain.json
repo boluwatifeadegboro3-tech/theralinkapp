@@ -2574,9 +2574,6 @@
   "Nothing was sent. Please try again.": "Intet blev sendt. Prøv igen.",
   "{{currentClientCount}} clients": "{{currentClientCount}} klienter",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} af {{clientLimit}} klienter",
-  "See all requests": "Se alle anmodninger",
-  "Respond in Requests →": "Svar under Anmodninger →",
-  "Past Requests": "Tidligere anmodninger",
   "Row": "Række",
   "Payment confirmed": "Betaling bekræftet",
   "Payment not received yet": "Betaling ikke modtaget endnu",
@@ -4037,7 +4034,6 @@
   "Your application": "Din ansøgning",
   "needed: {{list}}": "mangler: {{list}}",
   "Needed: {{list}}": "Mangler: {{list}}",
-  "Create account to submit": "Opret konto for at indsende",
   "Adding your ID and photo to your account…": "Føjer dit id og billede til din konto…",
   "Not added": "Ikke tilføjet",
   "Show fewer": "Vis færre",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Dette tidspunkt er passeret",
   "Decline the request. If your client paid, they get a full refund.": "Afvis anmodningen. Hvis din klient har betalt, får de alle pengene tilbage.",
   "Choose a day": "Vælg en dag",
-  "In a longer block, they can ask for any hour that fits a session.": "I et længere tidsrum kan de bede om enhver time, hvor der er plads til en session.",
   "Keep the change going": "Hold fast i forandringen",
   "Booked": "Booket",
   "Requested": "Anmodet",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "I kan begge afbryde forbindelsen",
   "Progress | Theralink": "Fremskridt | Theralink",
   "Progress": "Fremskridt",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Du har ikke en terapeut her endnu. Hvis du får forbindelse til en, er det her, hvad de kan se. Du kan ændre det når som helst."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Du har ikke en terapeut her endnu. Hvis du får forbindelse til en, er det her, hvad de kan se. Du kan ændre det når som helst.",
+  "Clients can ask for any hour inside these times.": "Klienter kan bede om en hvilken som helst time inden for disse tider.",
+  "No hours yet": "Ingen tider endnu",
+  "Create account": "Opret konto"
 }

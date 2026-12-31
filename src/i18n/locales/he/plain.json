@@ -1682,9 +1682,6 @@
   "Nothing was sent. Please try again.": "שום דבר לא נשלח. נסו שוב.",
   "{{currentClientCount}} clients": "{{currentClientCount}} לקוחות",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} מתוך {{clientLimit}} לקוחות",
-  "See all requests": "הצגת כל הבקשות",
-  "Respond in Requests →": "להשיב במסך הבקשות ←",
-  "Past Requests": "בקשות קודמות",
   "Row": "שורה",
   "Payment confirmed": "התשלום אושר",
   "Payment not received yet": "התשלום עוד לא התקבל",
@@ -4029,7 +4026,6 @@
   "Your application": "הבקשה שלכם",
   "needed: {{list}}": "חסר: {{list}}",
   "Needed: {{list}}": "חסר: {{list}}",
-  "Create account to submit": "צרו חשבון כדי להגיש",
   "Adding your ID and photo to your account…": "מוסיפים את התעודה המזהה והתמונה לחשבון שלכם…",
   "Not added": "לא נוסף",
   "Show fewer": "הצגת פחות",
@@ -5647,7 +5643,6 @@
   "This time has passed": "המועד הזה כבר עבר",
   "Decline the request. If your client paid, they get a full refund.": "יש לדחות את הבקשה. אם כבר בוצע תשלום, יינתן החזר מלא.",
   "Choose a day": "בחרו יום",
-  "In a longer block, they can ask for any hour that fits a session.": "בפרק זמן ארוך יותר, אפשר לבקש כל שעה שמפגש נכנס בה.",
   "Keep the change going": "לשמור על השינוי",
   "Booked": "הוזמן",
   "Requested": "התבקש",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "כל אחד מכם יכול להתנתק",
   "Progress | Theralink": "התקדמות | Theralink",
   "Progress": "התקדמות",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "עדיין אין לכם כאן מטפל/ת. אם תתחברו למישהו, זה מה שאפשר יהיה לראות. אפשר לשנות את זה בכל עת."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "עדיין אין לכם כאן מטפל/ת. אם תתחברו למישהו, זה מה שאפשר יהיה לראות. אפשר לשנות את זה בכל עת.",
+  "Clients can ask for any hour inside these times.": "לקוחות יכולים לבקש כל שעה בתוך הזמנים האלה.",
+  "No hours yet": "עדיין אין שעות",
+  "Create account": "יצירת חשבון"
 }

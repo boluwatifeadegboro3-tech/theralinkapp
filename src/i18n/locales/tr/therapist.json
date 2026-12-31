@@ -524,13 +524,7 @@
   },
   "availability": {
     "title": "Haftalık Uygunluk",
-    "description": "Şahsen görüşme yapabileceğiniz gün ve saatleri ayarlayın. Danışanlar seans talep ederken bu zaman dilimlerini görebilirler.",
-    "addSlot": "Zaman Dilimi Ekle",
-    "noSlots": "Uygunluk zaman dilimi ayarlanmadı.",
-    "noSlotsDesc": "Danışanların seans talep edebilmesi için uygun zamanlarınızı ekleyin.",
     "day": "Gün",
-    "startTime": "Başlangıç Saati",
-    "endTime": "Bitiş Saati",
     "active": "Aktif",
     "inactive": "Pasif",
     "remove": "Kaldır",
@@ -546,22 +540,12 @@
     "saving": "Kaydediliyor…",
     "saved": "Uygunluk güncellendi.",
     "requests": {
-      "title": "Seans İstekleri",
-      "noRequests": "Bekleyen seans isteği yok.",
-      "from": "{{name}}'den",
-      "proposed": "Önerilen: {{time}}",
-      "note": "Not: {{note}}",
-      "confirm": "Onayla",
-      "decline": "Reddet",
-      "confirmed": "Onaylandı",
-      "declined": "Reddedildi",
       "pending": "Beklemede"
     },
     "invalidTimeTitle": "Geçersiz saat",
     "invalidTimeDescription": "Bitiş saati başlangıç saatinden sonra olmalıdır.",
     "error": "Hata",
-    "couldNotSaveSlot": "Zaman dilimi kaydedilemedi.",
-    "clientFallback": "Danışan"
+    "couldNotSaveSlot": "Zaman dilimi kaydedilemedi."
   },
   "moderation": {
     "loading": "Moderatörlük atamaları yükleniyor…",
@@ -1100,7 +1084,7 @@
   "credentialReverificationBanner": {
     "title": "Belgeler yeniden doğrulanıyor",
     "onDate": " {{date}} tarihinde",
-    "body": "Doğrulanmış bir bilgiyi güncellediniz{{dateSuffix}}. Klinik ekibimiz değişikliği incelerken profiliniz yayında kalır — genellikle birkaç dakika, en fazla 24 saat sürer."
+    "body": "Doğrulanmış bir bilgiyi güncellediniz{{dateSuffix}}. Klinik ekibimiz değişikliği incelerken profiliniz yayında kalır. Genellikle 24 saat içinde."
   },
   "firstClientGuide": {
     "eyebrow": "Başlamak için tek bir adım",
@@ -1439,7 +1423,7 @@
       "requests": "İstekler",
       "messages": "Mesajlar",
       "sessions": "Seanslar",
-      "insights": "Thera İçgörüleri",
+      "insights": "İçgörüler",
       "profile": "Profil",
       "analytics": "Analitik",
       "tasks": "Görevler",
@@ -1687,7 +1671,7 @@
       "whatToExpectPlaceholder": "Sizinle ilk seansın nasıl göründüğünü anlatın.",
       "goodFitIf": "Şu durumlarda iyi bir uyum… (her satıra bir tane)",
       "qualifications": "Nitelikler (her satıra bir tane)",
-      "languagesMovedNote": "Herkese açık profilinizde gösterilen diller, Ayarlar içindeki Herkese açık profil ve bulunabilirlik bölümünden yönetilir.",
+      "languagesMovedNote": "Herkese açık profilinizde gösterilen diller, Ayarlar içindeki Bulunabilirlik bölümünden yönetilir.",
       "languagesMovedCta": "Ayarlara git",
       "educationDetails": "Eğitim",
       "educationDetailsPlaceholder": "Dereceler, eğitim programları, eğitim aldığınız yer.",
@@ -1830,17 +1814,16 @@
     "subtitle": "Profilinizi, uygunluğunuzu ve bildirim tercihlerinizi yönetin.",
     "sections": {
       "availability": "Haftalık uygunluk",
-      "discoverability": "Herkese açık profil ve keşfedilebilirlik",
+      "discoverability": "Bulunabilirlik",
       "messaging": "Mesajlaşma ve sınırlar",
       "notifications": "Bildirimler",
-      "integrations": "Entegrasyonlar",
+      "integrations": "Takvim ve ödemeler",
       "security": "Hesap güvenliği",
       "data": "Veri ve gizlilik",
       "tour": "Ürün turu",
       "support": "Yardım ve destek",
       "bug": "Hata bildir",
-      "danger": "Tehlikeli bölge",
-      "integrationsLong": "Takvim ve ödemeler"
+      "danger": "Tehlikeli bölge"
     },
     "availabilityDesc": "Profilinizden yeni seanslar için uygun olduğunuz saatleri belirleyin.",
     "manageAvailabilityInProfile": "Uygunluğu Profil'de yönet",
@@ -1890,7 +1873,7 @@
       "messages": "Mesajlar",
       "sessions": "Seanslar",
       "workspace": "Çalışma Alanı",
-      "insights": "Thera İçgörüleri",
+      "insights": "İçgörüler",
       "notifications": "Bildirimler",
       "analytics": "Analitik",
       "profile": "Profil",
@@ -2628,7 +2611,7 @@
       "inclusivitySpecialisms": "Kapsayıcılık ve uzmanlık alanları",
       "faithInformed": "İnanç temelli",
       "nothingAddedYet": "Henüz bir şey eklenmedi.",
-      "reviewNotice": "Gönderdiğinizde, klinik inceleme ekibimiz belgelerinizi doğrulayacaktır. Genellikle birkaç dakika içinde, en fazla 24 saat içinde bir e-posta kararı alacaksınız."
+      "reviewNotice": "Gönderdiğinizde, klinik inceleme ekibimiz belgelerinizi doğrulayacaktır. Genellikle 24 saat içinde. Size e-posta göndereceğiz."
     },
     "nav": {
       "back": "Geri",

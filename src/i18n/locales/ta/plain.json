@@ -3035,9 +3035,6 @@
   "Nothing was sent. Please try again.": "எதுவும் அனுப்பப்படவில்லை. மீண்டும் முயற்சிக்கவும்.",
   "{{currentClientCount}} clients": "{{currentClientCount}} வாடிக்கையாளர்கள்",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{clientLimit}} வாடிக்கையாளர்களில் {{currentClientCount}}",
-  "See all requests": "எல்லாக் கோரிக்கைகளையும் காண்க",
-  "Respond in Requests →": "கோரிக்கைகளில் பதிலளியுங்கள் →",
-  "Past Requests": "கடந்த கோரிக்கைகள்",
   "Row": "வரிசை",
   "Payment confirmed": "கட்டணம் உறுதியானது",
   "Payment not received yet": "கட்டணம் இன்னும் வரவில்லை",
@@ -3781,7 +3778,6 @@
   "Your application": "உங்கள் விண்ணப்பம்",
   "needed: {{list}}": "தேவை: {{list}}",
   "Needed: {{list}}": "தேவை: {{list}}",
-  "Create account to submit": "சமர்ப்பிக்கக் கணக்கை உருவாக்கு",
   "Adding your ID and photo to your account…": "உங்கள் அடையாள அட்டையும் படமும் கணக்கில் சேர்க்கப்படுகின்றன…",
   "Not added": "சேர்க்கப்படவில்லை",
   "Show fewer": "குறைவாகக் காட்டு",
@@ -5647,7 +5643,6 @@
   "This time has passed": "இந்த நேரம் கடந்துவிட்டது",
   "Decline the request. If your client paid, they get a full refund.": "கோரிக்கையை நிராகரிக்கவும். உங்கள் வாடிக்கையாளர் பணம் செலுத்தியிருந்தால், முழுத் தொகையும் திரும்பக் கிடைக்கும்.",
   "Choose a day": "ஒரு நாளைத் தேர்ந்தெடுக்கவும்",
-  "In a longer block, they can ask for any hour that fits a session.": "நீண்ட நேர இடைவெளியில், ஒரு அமர்வு பொருந்தும் எந்த மணிநேரத்தையும் அவர்கள் கேட்கலாம்.",
   "Keep the change going": "மாற்றத்தைத் தொடருங்கள்",
   "Booked": "முன்பதிவு செய்யப்பட்டது",
   "Requested": "கோரப்பட்டது",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "உங்களில் யாரும் இணைப்பைத் துண்டிக்கலாம்",
   "Progress | Theralink": "முன்னேற்றம் | Theralink",
   "Progress": "முன்னேற்றம்",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "இங்கே உங்களுக்கு இன்னும் சிகிச்சையாளர் இல்லை. ஒருவருடன் இணைந்தால், அவர் இவற்றைப் பார்க்க முடியும். இதை எப்போது வேண்டுமானாலும் மாற்றலாம்."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "இங்கே உங்களுக்கு இன்னும் சிகிச்சையாளர் இல்லை. ஒருவருடன் இணைந்தால், அவர் இவற்றைப் பார்க்க முடியும். இதை எப்போது வேண்டுமானாலும் மாற்றலாம்.",
+  "Clients can ask for any hour inside these times.": "வாடிக்கையாளர்கள் இந்த நேரங்களுக்குள் எந்த மணிநேரத்தையும் கேட்கலாம்.",
+  "No hours yet": "இன்னும் நேரங்கள் இல்லை",
+  "Create account": "கணக்கை உருவாக்கு"
 }

@@ -2503,9 +2503,6 @@
   "Nothing was sent. Please try again.": "沒有傳送任何內容。請再試一次。",
   "{{currentClientCount}} clients": "{{currentClientCount}} 位客戶",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}}/{{clientLimit}} 位客戶",
-  "See all requests": "查看所有請求",
-  "Respond in Requests →": "到「請求」中回覆 →",
-  "Past Requests": "過去的請求",
   "Row": "列",
   "Payment confirmed": "付款已確認",
   "Payment not received yet": "尚未收到付款",
@@ -4575,7 +4572,6 @@
   "Your application": "你的申請",
   "needed: {{list}}": "還需要：{{list}}",
   "Needed: {{list}}": "還需要：{{list}}",
-  "Create account to submit": "建立帳號以送出",
   "Adding your ID and photo to your account…": "正在把你的身分證件和照片加入你的帳號…",
   "Not added": "未加入",
   "Show fewer": "顯示較少",
@@ -5647,7 +5643,6 @@
   "This time has passed": "這個時間已經過去",
   "Decline the request. If your client paid, they get a full refund.": "請拒絕這項請求。如果個案已付款，將獲得全額退款。",
   "Choose a day": "選擇日期",
-  "In a longer block, they can ask for any hour that fits a session.": "在較長的時段裡，他們可以申請任何能容納一次會談的時間。",
   "Keep the change going": "讓改變持續",
   "Booked": "已預約",
   "Requested": "已申請",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "你們任何一方都可以中斷連結",
   "Progress | Theralink": "進展 | Theralink",
   "Progress": "進展",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "你在這裡還沒有治療師。如果你與治療師建立連結，這些就是對方可能看到的內容。你可以隨時更改。"
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "你在這裡還沒有治療師。如果你與治療師建立連結，這些就是對方可能看到的內容。你可以隨時更改。",
+  "Clients can ask for any hour inside these times.": "客戶可以申請這些時段內的任意一小時。",
+  "No hours yet": "還沒有時間",
+  "Create account": "建立帳號"
 }

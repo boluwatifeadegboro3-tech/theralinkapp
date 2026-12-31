@@ -59,4 +59,10 @@ describe("TherapistMessagesView accessibility", () => {
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
+
+  it("says there are no clients yet instead of counting nobody", async () => {
+    render(<TherapistMessagesView activeClients={[]} />);
+    expect(await screen.findByText("No clients yet")).toBeInTheDocument();
+    expect(screen.queryByText("0 people")).not.toBeInTheDocument();
+  });
 });

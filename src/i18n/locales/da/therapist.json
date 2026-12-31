@@ -714,13 +714,7 @@
   },
   "availability": {
     "title": "Ugentlig tilgængelighed",
-    "description": "Angiv de dage og tidspunkter, hvor du er tilgængelig for sessioner. Klienter vil se disse tider, når de anmoder om en session.",
-    "addSlot": "Tilføj tidsrum",
-    "noSlots": "Ingen tilgængelige tidsrum angivet.",
-    "noSlotsDesc": "Tilføj dine tilgængelige tider, så klienter kan anmode om sessioner.",
     "day": "Dag",
-    "startTime": "Starttid",
-    "endTime": "Sluttid",
     "active": "Aktiv",
     "inactive": "Inaktiv",
     "remove": "Fjern",
@@ -739,17 +733,7 @@
     "invalidTimeDescription": "Sluttidspunktet skal være efter starttidspunktet.",
     "error": "Fejl",
     "couldNotSaveSlot": "Kunne ikke gemme tidsrummet.",
-    "clientFallback": "Klient",
     "requests": {
-      "title": "Sessionsanmodninger",
-      "noRequests": "Ingen afventende sessionsanmodninger.",
-      "from": "Fra {{name}}",
-      "proposed": "Foreslået: {{time}}",
-      "note": "Note: {{note}}",
-      "confirm": "Bekræft",
-      "decline": "Afvis",
-      "confirmed": "Bekræftet",
-      "declined": "Afvist",
       "pending": "Afventer"
     }
   },
@@ -1093,7 +1077,7 @@
   "credentialReverificationBanner": {
     "title": "Kvalifikationer under genverifikation",
     "onDate": " den {{date}}",
-    "body": "Du opdaterede en verificeret oplysning{{dateSuffix}}. Din profil forbliver live, mens vores kliniske team gennemgår ændringen. Normalt inden for få minutter, op til 24 timer."
+    "body": "Du opdaterede en verificeret oplysning{{dateSuffix}}. Din profil forbliver live, mens vores kliniske team gennemgår ændringen. Normalt inden for 24 timer."
   },
   "firstClientGuide": {
     "eyebrow": "Et skridt for at komme i gang",
@@ -1424,7 +1408,7 @@
       "requests": "Anmodninger",
       "messages": "Beskeder",
       "sessions": "Sessioner",
-      "insights": "Thera-indsigter",
+      "insights": "Indsigter",
       "profile": "Profil",
       "analytics": "Analyser",
       "tasks": "Opgaver",
@@ -1636,7 +1620,7 @@
       "specialties": "Specialer (én pr. linje)",
       "therapyTypes": "Terapityper (én pr. linje)",
       "languages": "Sprog",
-      "languagesMovedNote": "De sprog, der vises på din offentlige profil, administreres i Indstillinger under Offentlig profil og synlighed.",
+      "languagesMovedNote": "De sprog, der vises på din offentlige profil, administreres i Indstillinger under Bliv fundet.",
       "languagesMovedCta": "Gå til Indstillinger",
       "educationDetails": "Uddannelse",
       "educationDetailsPlaceholder": "Grader, uddannelsesforløb, hvor du har studeret.",
@@ -1815,17 +1799,16 @@
     "subtitle": "Administrer din profil, tilgængelighed og notifikationspræferencer.",
     "sections": {
       "availability": "Ugentlig tilgængelighed",
-      "discoverability": "Offentlig profil og synlighed",
+      "discoverability": "Bliv fundet",
       "messaging": "Beskeder og grænser",
       "notifications": "Notifikationer",
-      "integrations": "Integrationer",
+      "integrations": "Kalender og betalinger",
       "security": "Kontosikkerhed",
       "data": "Data og privatliv",
       "tour": "Produktrundvisning",
       "support": "Hjælp og support",
       "bug": "Rapportér en fejl",
-      "danger": "Farezone",
-      "integrationsLong": "Kalender og betalinger"
+      "danger": "Farezone"
     },
     "availabilityDesc": "Angiv de tidspunkter, hvor du er tilgængelig for nye sessioner, fra din profil.",
     "manageAvailabilityInProfile": "Administrer tilgængelighed i Profil",
@@ -1875,7 +1858,7 @@
       "messages": "Beskeder",
       "sessions": "Sessioner",
       "workspace": "Arbejdsområde",
-      "insights": "Thera-indsigter",
+      "insights": "Indsigter",
       "notifications": "Notifikationer",
       "analytics": "Analyser",
       "profile": "Profil",
@@ -2614,7 +2597,7 @@
       "inclusivitySpecialisms": "Inklusion og specialer",
       "faithInformed": "Trosinformeret",
       "nothingAddedYet": "Intet tilføjet endnu.",
-      "reviewNotice": "Når du indsender, vil vores kliniske gennemgangsteam verificere dine kvalifikationer. Du modtager en beslutning via e-mail, typisk inden for få minutter, op til 24 timer."
+      "reviewNotice": "Når du indsender, vil vores kliniske gennemgangsteam verificere dine kvalifikationer. Normalt inden for 24 timer. Vi sender dig en e-mail."
     },
     "nav": {
       "back": "Tilbage",

@@ -220,7 +220,9 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
         <PhotoHeader
           image={inboxPhoto}
           title={t('therapistMessagesView.title')}
-          subtitle={totalUnread > 0
+          subtitle={conversations.length === 0
+            ? (loading || loadFailed ? undefined : t('clients.noClients'))
+            : totalUnread > 0
             ? say(conversations.length === 1 ? '{{unread}} unread · 1 person' : '{{unread}} unread · {{people}} people', { unread: totalUnread, people: conversations.length })
             : say(conversations.length === 1 ? '1 person' : '{{people}} people', { people: conversations.length })}
         />

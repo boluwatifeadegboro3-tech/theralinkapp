@@ -3548,7 +3548,6 @@
   "Your application": "آپ کی درخواست",
   "needed: {{list}}": "درکار: {{list}}",
   "Needed: {{list}}": "درکار: {{list}}",
-  "Create account to submit": "جمع کرانے کے لیے اکاؤنٹ بنائیں",
   "Adding your ID and photo to your account…": "آپ کی شناختی دستاویز اور تصویر آپ کے اکاؤنٹ میں شامل ہو رہی ہیں…",
   "Not added": "شامل نہیں",
   "Show fewer": "کم دکھائیں",
@@ -4261,9 +4260,6 @@
   "Nothing was sent. Please try again.": "کچھ نہیں بھیجا گیا۔ براہِ کرم دوبارہ کوشش کریں۔",
   "{{currentClientCount}} clients": "{{currentClientCount}} کلائنٹس",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{clientLimit}} میں سے {{currentClientCount}} کلائنٹس",
-  "See all requests": "سب درخواستیں دیکھیں",
-  "Respond in Requests →": "درخواستوں میں جواب دیں ←",
-  "Past Requests": "پچھلی درخواستیں",
   "Row": "سطر",
   "Payment confirmed": "ادائیگی کی تصدیق ہو گئی",
   "Payment not received yet": "ادائیگی ابھی موصول نہیں ہوئی",
@@ -5647,7 +5643,6 @@
   "This time has passed": "یہ وقت گزر چکا ہے",
   "Decline the request. If your client paid, they get a full refund.": "درخواست مسترد کریں۔ اگر آپ کے کلائنٹ نے ادائیگی کی ہے تو انہیں پوری رقم واپس ملے گی۔",
   "Choose a day": "ایک دن منتخب کریں",
-  "In a longer block, they can ask for any hour that fits a session.": "لمبے وقفے میں، وہ کوئی بھی ایسا گھنٹہ مانگ سکتے ہیں جس میں ایک سیشن پورا ہو جائے۔",
   "Keep the change going": "تبدیلی کو جاری رکھیں",
   "Booked": "بک ہو گیا",
   "Requested": "درخواست بھیجی گئی",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "آپ دونوں میں سے کوئی بھی رابطہ ختم کر سکتا ہے",
   "Progress | Theralink": "پیش رفت | Theralink",
   "Progress": "پیش رفت",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "یہاں ابھی آپ کا کوئی معالج نہیں ہے۔ اگر آپ کسی سے جڑتے ہیں تو وہ یہ دیکھ سکیں گے۔ آپ اسے کسی بھی وقت بدل سکتے ہیں۔"
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "یہاں ابھی آپ کا کوئی معالج نہیں ہے۔ اگر آپ کسی سے جڑتے ہیں تو وہ یہ دیکھ سکیں گے۔ آپ اسے کسی بھی وقت بدل سکتے ہیں۔",
+  "Clients can ask for any hour inside these times.": "کلائنٹ ان اوقات کے اندر کسی بھی گھنٹے کی درخواست کر سکتے ہیں۔",
+  "No hours yet": "ابھی کوئی اوقات نہیں",
+  "Create account": "اکاؤنٹ بنائیں"
 }

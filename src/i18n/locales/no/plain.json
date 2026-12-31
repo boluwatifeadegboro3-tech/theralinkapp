@@ -2063,9 +2063,6 @@
   "Nothing was sent. Please try again.": "Ingenting ble sendt. Prøv igjen.",
   "{{currentClientCount}} clients": "{{currentClientCount}} klienter",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} av {{clientLimit}} klienter",
-  "See all requests": "Se alle forespørsler",
-  "Respond in Requests →": "Svar i Forespørsler →",
-  "Past Requests": "Tidligere forespørsler",
   "Row": "Rad",
   "Payment confirmed": "Betalingen er bekreftet",
   "Payment not received yet": "Betalingen er ikke mottatt ennå",
@@ -3750,7 +3747,6 @@
   "Your application": "Søknaden din",
   "needed: {{list}}": "mangler: {{list}}",
   "Needed: {{list}}": "Mangler: {{list}}",
-  "Create account to submit": "Lag konto for å sende inn",
   "Adding your ID and photo to your account…": "Legger til legitimasjonen og bildet på kontoen din…",
   "Not added": "Ikke lagt til",
   "Show fewer": "Vis færre",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Dette tidspunktet har passert",
   "Decline the request. If your client paid, they get a full refund.": "Avslå forespørselen. Hvis klienten din har betalt, får de alle pengene tilbake.",
   "Choose a day": "Velg en dag",
-  "In a longer block, they can ask for any hour that fits a session.": "I et lengre tidsrom kan de be om hvilken som helst time der det er plass til en samtale.",
   "Keep the change going": "Hold fast ved endringen",
   "Booked": "Booket",
   "Requested": "Forespurt",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Begge kan koble fra",
   "Progress | Theralink": "Fremgang | Theralink",
   "Progress": "Fremgang",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Du har ikke en terapeut her ennå. Hvis du kobler deg til en, er dette det de kan se. Du kan endre det når som helst."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Du har ikke en terapeut her ennå. Hvis du kobler deg til en, er dette det de kan se. Du kan endre det når som helst.",
+  "Clients can ask for any hour inside these times.": "Klienter kan be om hvilken som helst time innenfor disse tidene.",
+  "No hours yet": "Ingen tider ennå",
+  "Create account": "Opprett konto"
 }

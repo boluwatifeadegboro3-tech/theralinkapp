@@ -3377,7 +3377,6 @@
   "Your application": "你的申请",
   "needed: {{list}}": "还需要：{{list}}",
   "Needed: {{list}}": "还需要：{{list}}",
-  "Create account to submit": "创建账号以提交",
   "Adding your ID and photo to your account…": "正在把你的身份证件和照片添加到你的账号…",
   "Not added": "未添加",
   "Show fewer": "显示较少",
@@ -4529,9 +4528,6 @@
   "Nothing was sent. Please try again.": "没有发送任何内容。请重试。",
   "{{currentClientCount}} clients": "{{currentClientCount}} 位客户",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}}/{{clientLimit}} 位客户",
-  "See all requests": "查看所有请求",
-  "Respond in Requests →": "在“请求”中回复 →",
-  "Past Requests": "过往请求",
   "Row": "行",
   "Payment confirmed": "付款已确认",
   "Payment not received yet": "尚未收到付款",
@@ -5647,7 +5643,6 @@
   "This time has passed": "这个时间已经过去",
   "Decline the request. If your client paid, they get a full refund.": "请拒绝该请求。如果来访者已付款，将获得全额退款。",
   "Choose a day": "选择日期",
-  "In a longer block, they can ask for any hour that fits a session.": "在较长的时段里，他们可以申请任何能容纳一次会谈的时间。",
   "Keep the change going": "让改变继续",
   "Booked": "已预约",
   "Requested": "已申请",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "你们任何一方都可以断开连接",
   "Progress | Theralink": "进展 | Theralink",
   "Progress": "进展",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "你在这里还没有治疗师。如果你与治疗师建立连接，这些就是对方可能看到的内容。你可以随时更改。"
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "你在这里还没有治疗师。如果你与治疗师建立连接，这些就是对方可能看到的内容。你可以随时更改。",
+  "Clients can ask for any hour inside these times.": "客户可以申请这些时段内的任意一小时。",
+  "No hours yet": "还没有时间",
+  "Create account": "创建账号"
 }

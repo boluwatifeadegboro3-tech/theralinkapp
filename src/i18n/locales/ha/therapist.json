@@ -714,13 +714,7 @@
   },
   "availability": {
     "title": "Samuwa Ta Mako-mako",
-    "description": "Saita kwanaki da lokutan da kake samuwa don zamuna. Abokan ciniki za su ga waɗannan wurare lokacin da suke buƙatar zaman.",
-    "addSlot": "Ƙara Tazarar Lokaci",
-    "noSlots": "Babu tazarorin samuwa da aka saita.",
-    "noSlotsDesc": "Ƙara lokutanka da ake dasu don abokan ciniki su iya buƙatar zamuna.",
     "day": "Rana",
-    "startTime": "Lokacin Farawa",
-    "endTime": "Lokacin Ƙarewa",
     "active": "Mai Aiki",
     "inactive": "Mara Aiki",
     "remove": "Cire",
@@ -739,17 +733,7 @@
     "invalidTimeDescription": "Lokacin ƙarewa dole ya kasance bayan lokacin farawa.",
     "error": "Kuskure",
     "couldNotSaveSlot": "Ba a iya ajiye tazara ba.",
-    "clientFallback": "Abokin Ciniki",
     "requests": {
-      "title": "Buƙatun Zaman",
-      "noRequests": "Babu buƙatun zaman a jira.",
-      "from": "Daga {{name}}",
-      "proposed": "An Shawarta: {{time}}",
-      "note": "Bayani: {{note}}",
-      "confirm": "Tabbatar",
-      "decline": "Ƙi",
-      "confirmed": "An Tabbatar",
-      "declined": "An Ƙi",
       "pending": "A Jira"
     }
   },
@@ -1093,7 +1077,7 @@
   "credentialReverificationBanner": {
     "title": "Takardun shaida ƙarƙashin sake tabbatarwa",
     "onDate": " a {{date}}",
-    "body": "Ka sabunta bayani da aka tabbatar{{dateSuffix}}. Bayanin kai naka na ci gaba da aiki yayin da ƙungiyar asibitinmu take bitar canjin. Yawanci cikin daƙiƙoƙi, har zuwa awa 24."
+    "body": "Ka sabunta bayani da aka tabbatar{{dateSuffix}}. Bayanin kai naka na ci gaba da aiki yayin da ƙungiyar asibitinmu take bitar canjin. Yawanci cikin awa 24."
   },
   "firstClientGuide": {
     "eyebrow": "Mataki guda don farawa",
@@ -1424,7 +1408,7 @@
       "requests": "Buƙatu",
       "messages": "Saƙonni",
       "sessions": "Zamuna",
-      "insights": "Fahimtar Thera",
+      "insights": "Fahimta",
       "profile": "Bayanin Kai",
       "analytics": "Bincike",
       "tasks": "Ayyuka",
@@ -1636,7 +1620,7 @@
       "specialties": "Ƙwarewa (guda a kowane layi)",
       "therapyTypes": "Nau'o'in jiyya (guda a kowane layi)",
       "languages": "Harsuna",
-      "languagesMovedNote": "Harsunan da ake nuna a bayanin kanku na jama'a ana sarrafa su a Saituna, ƙarƙashin Bayanin jama'a da samuwa.",
+      "languagesMovedNote": "Harsunan da ake nuna a bayanin kanku na jama'a ana sarrafa su a Saituna, ƙarƙashin Samun ku.",
       "languagesMovedCta": "Je zuwa Saituna",
       "educationDetails": "Ilimi",
       "educationDetailsPlaceholder": "Digiri, shirye-shiryen horo, inda ka yi karatu.",
@@ -1815,17 +1799,16 @@
     "subtitle": "Sarrafa bayanin kai naku, samuwa, da zaɓukan sanarwa.",
     "sections": {
       "availability": "Samuwa ta mako-mako",
-      "discoverability": "Bayanin kai na jama'a & samuwa",
+      "discoverability": "Samun ku",
       "messaging": "Saƙonni & iyakoki",
       "notifications": "Sanarwa",
-      "integrations": "Haɗuwa",
+      "integrations": "Kalanda da biyan kuɗi",
       "security": "Aminci na asusu",
       "data": "Bayani & sirri",
       "tour": "Yawon shakatawar samfur",
       "support": "Taimako & tallafi",
       "bug": "Bayar da rahoton kwaro",
-      "danger": "Yankin Haɗari",
-      "integrationsLong": "Kalanda da biyan kuɗi"
+      "danger": "Yankin Haɗari"
     },
     "availabilityDesc": "Saita lokutan da kuke samuwa don sababbin zamuna daga bayanin kanku.",
     "manageAvailabilityInProfile": "Sarrafa samuwa a Bayanin Kai",
@@ -1875,7 +1858,7 @@
       "messages": "Saƙonni",
       "sessions": "Zamuna",
       "workspace": "Wurin Aiki",
-      "insights": "Fahimtar Thera",
+      "insights": "Fahimta",
       "notifications": "Sanarwa",
       "analytics": "Bincike",
       "profile": "Bayanin Kai",
@@ -2614,7 +2597,7 @@
       "inclusivitySpecialisms": "Haɗa Kai & Ƙwarewa",
       "faithInformed": "An Sanar da Bangaskiya",
       "nothingAddedYet": "Babu abin da aka ƙara tukuna.",
-      "reviewNotice": "Lokacin da ka miƙa, ƙungiyar bitar asibitinmu za ta tabbatar da takardun shaidarku. Za ku samu amsar imel yawanci cikin daƙiƙoƙi, har zuwa awa 24."
+      "reviewNotice": "Lokacin da ka miƙa, ƙungiyar bitar asibitinmu za ta tabbatar da takardun shaidarku. Yawanci cikin awa 24. Za mu aika maka imel."
     },
     "nav": {
       "back": "Baya",

@@ -524,13 +524,7 @@
   },
   "availability": {
     "title": "每周可用时间",
-    "description": "设置您可进行会话的日期和时间。客户在请求会话时会看到这些时间段。",
-    "addSlot": "添加时间段",
-    "noSlots": "未设置可用时间段。",
-    "noSlotsDesc": "添加您的可用时间，以便客户可以请求会话。",
     "day": "星期",
-    "startTime": "开始时间",
-    "endTime": "结束时间",
     "active": "激活",
     "inactive": "不激活",
     "remove": "移除",
@@ -546,22 +540,12 @@
     "saving": "正在保存…",
     "saved": "可用性已更新。",
     "requests": {
-      "title": "会话请求",
-      "noRequests": "没有待处理的会话请求。",
-      "from": "来自 {{name}}",
-      "proposed": "提议时间：{{time}}",
-      "note": "笔记：{{note}}",
-      "confirm": "确认",
-      "decline": "拒绝",
-      "confirmed": "已确认",
-      "declined": "已拒绝",
       "pending": "待处理"
     },
     "invalidTimeTitle": "时间无效",
     "invalidTimeDescription": "结束时间必须晚于开始时间。",
     "error": "错误",
-    "couldNotSaveSlot": "无法保存时间段。",
-    "clientFallback": "来访者"
+    "couldNotSaveSlot": "无法保存时间段。"
   },
   "moderation": {
     "loading": "正在加载审核作业…",
@@ -1100,7 +1084,7 @@
   "credentialReverificationBanner": {
     "title": "资质正在重新验证中",
     "onDate": " 于 {{date}}",
-    "body": "您更新了一项已验证的信息{{dateSuffix}}。在我们的临床团队审核该变更期间，您的档案仍会保持上线——通常在几分钟内完成，最长不超过 24 小时。"
+    "body": "您更新了一项已验证的信息{{dateSuffix}}。在我们的临床团队审核该变更期间，您的档案仍会保持上线。通常在 24 小时内完成。"
   },
   "firstClientGuide": {
     "eyebrow": "开始使用的第一步",
@@ -1439,7 +1423,7 @@
       "requests": "请求",
       "messages": "消息",
       "sessions": "疗程",
-      "insights": "Thera 洞察",
+      "insights": "洞察",
       "profile": "档案",
       "analytics": "数据分析",
       "tasks": "任务",
@@ -1687,7 +1671,7 @@
       "whatToExpectPlaceholder": "描述与您的首次疗程会是什么样子。",
       "goodFitIf": "适合的情况……（每行一条）",
       "qualifications": "资质证书（每行一条）",
-      "languagesMovedNote": "您公开资料中显示的语言可在\"设置\"里的\"公开资料与可发现性\"中管理。",
+      "languagesMovedNote": "您公开资料中显示的语言可在\"设置\"里的\"让客户找到您\"中管理。",
       "languagesMovedCta": "前往设置",
       "educationDetails": "教育背景",
       "educationDetailsPlaceholder": "学位、培训项目、就读院校。",
@@ -1830,17 +1814,16 @@
     "subtitle": "管理您的档案、可预约时间和通知偏好设置。",
     "sections": {
       "availability": "每周可预约时间",
-      "discoverability": "公开档案与可发现性",
+      "discoverability": "让客户找到您",
       "messaging": "消息与边界",
       "notifications": "通知",
-      "integrations": "集成服务",
+      "integrations": "日历与付款",
       "security": "账户安全",
       "data": "数据与隐私",
       "tour": "产品导览",
       "support": "帮助与支持",
       "bug": "反馈问题",
-      "danger": "危险操作区",
-      "integrationsLong": "日历与付款"
+      "danger": "危险操作区"
     },
     "availabilityDesc": "在您的档案中设置可接受新疗程预约的时间。",
     "manageAvailabilityInProfile": "在档案中管理可预约时间",
@@ -1890,7 +1873,7 @@
       "messages": "消息",
       "sessions": "疗程",
       "workspace": "工作区",
-      "insights": "Thera 洞察",
+      "insights": "洞察",
       "notifications": "通知",
       "analytics": "数据分析",
       "profile": "档案",
@@ -2628,7 +2611,7 @@
       "inclusivitySpecialisms": "包容性与专长",
       "faithInformed": "信仰导向",
       "nothingAddedYet": "尚未添加任何内容。",
-      "reviewNotice": "提交后，我们的临床审核团队将验证您的资质。您通常会在几分钟内收到审核结果邮件，最长不超过 24 小时。"
+      "reviewNotice": "提交后，我们的临床审核团队将验证您的资质。通常在 24 小时内完成。我们会给您发邮件。"
     },
     "nav": {
       "back": "返回",

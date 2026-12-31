@@ -716,13 +716,7 @@
   },
   "availability": {
     "title": "Lingguhang Availability",
-    "description": "Itakda ang mga araw at oras na available ka para sa mga session. Makikita ng mga client ang mga slot na ito kapag humihiling ng session.",
-    "addSlot": "Magdagdag ng Time Slot",
-    "noSlots": "Walang naitakdang availability slot.",
-    "noSlotsDesc": "Idagdag ang iyong mga available na oras para makahiling ng session ang mga client.",
     "day": "Araw",
-    "startTime": "Oras ng Simula",
-    "endTime": "Oras ng Pagtatapos",
     "active": "Aktibo",
     "inactive": "Hindi aktibo",
     "remove": "Alisin",
@@ -741,17 +735,7 @@
     "invalidTimeDescription": "Dapat ay mas huli ang oras ng pagtatapos kaysa sa oras ng simula.",
     "error": "May error",
     "couldNotSaveSlot": "Hindi ma-save ang slot.",
-    "clientFallback": "Client",
     "requests": {
-      "title": "Mga Kahilingan sa Session",
-      "noRequests": "Walang nakabinbing kahilingan sa session.",
-      "from": "Mula kay {{name}}",
-      "proposed": "Iminungkahi: {{time}}",
-      "note": "Tala: {{note}}",
-      "confirm": "Kumpirmahin",
-      "decline": "Tanggihan",
-      "confirmed": "Nakumpirma",
-      "declined": "Tinanggihan",
       "pending": "Nakabinbin"
     }
   },
@@ -1107,7 +1091,7 @@
   "credentialReverificationBanner": {
     "title": "Muling bine-verify ang mga kredensyal",
     "onDate": " noong {{date}}",
-    "body": "Nag-update ka ng isang beripikadong detalye{{dateSuffix}}. Mananatiling live ang iyong profile habang sinusuri ng aming clinical team ang pagbabago. Kadalasan sa loob ng ilang minuto, hanggang 24 na oras."
+    "body": "Nag-update ka ng isang beripikadong detalye{{dateSuffix}}. Mananatiling live ang iyong profile habang sinusuri ng aming clinical team ang pagbabago. Karaniwan sa loob ng 24 oras."
   },
   "firstClientGuide": {
     "eyebrow": "Isang hakbang para makapagsimula",
@@ -1446,7 +1430,7 @@
       "requests": "Mga Kahilingan",
       "messages": "Mga Mensahe",
       "sessions": "Mga Session",
-      "insights": "Mga Insight ni Thera",
+      "insights": "Mga Insight",
       "profile": "Profile",
       "analytics": "Analytics",
       "tasks": "Mga Gawain",
@@ -1658,7 +1642,7 @@
       "specialties": "Mga espesyalidad (isa bawat linya)",
       "therapyTypes": "Mga uri ng therapy (isa bawat linya)",
       "languages": "Mga wika",
-      "languagesMovedNote": "Pinamamahalaan sa Settings, sa ilalim ng Pampublikong profile at pagiging nahahanap, ang mga wikang ipinapakita sa iyong pampublikong profile.",
+      "languagesMovedNote": "Pinamamahalaan sa Settings, sa ilalim ng Pagiging nahahanap, ang mga wikang ipinapakita sa iyong pampublikong profile.",
       "languagesMovedCta": "Pumunta sa Settings",
       "educationDetails": "Edukasyon",
       "educationDetailsPlaceholder": "Mga degree, programa ng pagsasanay, kung saan ka nag-aral.",
@@ -1837,17 +1821,16 @@
     "subtitle": "Pamahalaan ang iyong profile, availability, at mga kagustuhan sa notification.",
     "sections": {
       "availability": "Lingguhang availability",
-      "discoverability": "Pampublikong profile at pagiging nahahanap",
+      "discoverability": "Pagiging nahahanap",
       "messaging": "Pagmemensahe at mga hangganan",
       "notifications": "Mga Notification",
-      "integrations": "Mga Integration",
+      "integrations": "Kalendaryo at mga bayad",
       "security": "Seguridad ng account",
       "data": "Data at privacy",
       "tour": "Paglilibot sa app",
       "support": "Tulong at suporta",
       "bug": "Mag-ulat ng bug",
-      "danger": "Mapanganib na bahagi",
-      "integrationsLong": "Kalendaryo at mga bayad"
+      "danger": "Mapanganib na bahagi"
     },
     "availabilityDesc": "Itakda mula sa iyong profile ang mga oras na available ka para sa mga bagong session.",
     "manageAvailabilityInProfile": "Pamahalaan ang availability sa Profile",
@@ -1897,7 +1880,7 @@
       "messages": "Mga Mensahe",
       "sessions": "Mga Session",
       "workspace": "Workspace",
-      "insights": "Mga Insight ni Thera",
+      "insights": "Mga Insight",
       "notifications": "Mga Notification",
       "analytics": "Analytics",
       "profile": "Profile",
@@ -2636,7 +2619,7 @@
       "inclusivitySpecialisms": "Inklusibidad at espesyalisasyon",
       "faithInformed": "Ginagabayan ng pananampalataya",
       "nothingAddedYet": "Wala pang naidagdag.",
-      "reviewNotice": "Kapag nagsumite ka, ive-verify ng aming clinical review team ang iyong mga kredensyal. Makatatanggap ka ng desisyon sa email, kadalasan sa loob ng ilang minuto, hanggang 24 na oras."
+      "reviewNotice": "Kapag nagsumite ka, ive-verify ng aming clinical review team ang iyong mga kredensyal. Karaniwan sa loob ng 24 oras. I-email ka namin."
     },
     "nav": {
       "back": "Bumalik",

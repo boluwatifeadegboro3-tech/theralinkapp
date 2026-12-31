@@ -180,7 +180,8 @@ export function useTherapistSubscription() {
   }, [user, t]);
 
   const effectiveLimit = status ? status.effectiveClientLimit : 3;
-  const canAddClient = status ? status.currentClientCount < effectiveLimit : false;
+  /** True only once the plan is known: an unread plan is never called full. The server refuses past the limit. */
+  const planFull = !!status && status.currentClientCount >= effectiveLimit;
   const clientsRemaining = status ? effectiveLimit - status.currentClientCount : 0;
   const usagePercentage = status && effectiveLimit > 0
     ? Math.round((status.currentClientCount / effectiveLimit) * 100)
@@ -194,7 +195,7 @@ export function useTherapistSubscription() {
     loading,
     error,
     checkoutLoading,
-    canAddClient,
+    planFull,
     clientsRemaining,
     usagePercentage,
     isNearLimit,

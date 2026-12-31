@@ -82,4 +82,21 @@ describe('useTherapistSubscription request sharing', () => {
 
     expect(mockSupabaseClient.functions.invoke).toHaveBeenCalledTimes(2);
   });
+
+  it('never calls a plan full before it has been read', async () => {
+    let answer: (value: unknown) => void = () => {};
+    mockSupabaseClient.functions.invoke.mockReturnValue(new Promise((resolve) => { answer = resolve; }));
+    const { result } = renderHook(() => useTherapistSubscription(), { wrapper });
+    expect(result.current.status).toBeNull();
+    expect(result.current.planFull).toBe(false);
+
+    await act(async () => { answer({ data: { ...freeStatus, currentClientCount: 3 }, error: null }); });
+    await waitFor(() => expect(result.current.planFull).toBe(true));
+  });
+
+  it('has room while there are fewer clients than the plan allows', async () => {
+    const { result } = renderHook(() => useTherapistSubscription(), { wrapper });
+    await waitFor(() => expect(result.current.status).not.toBeNull());
+    expect(result.current.planFull).toBe(false);
+  });
 });

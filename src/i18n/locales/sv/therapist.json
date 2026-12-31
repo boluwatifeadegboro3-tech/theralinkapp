@@ -714,13 +714,7 @@
   },
   "availability": {
     "title": "Veckovis tillgänglighet",
-    "description": "Ställ in dagarna och tiderna du är tillgänglig för sessioner. Klienter ser dessa tider när de begär en session.",
-    "addSlot": "Lägg till tid",
-    "noSlots": "Inga tillgänglighetstider inställda.",
-    "noSlotsDesc": "Lägg till dina tillgängliga tider så att klienter kan begära sessioner.",
     "day": "Dag",
-    "startTime": "Starttid",
-    "endTime": "Sluttid",
     "active": "Aktiv",
     "inactive": "Inaktiv",
     "remove": "Ta bort",
@@ -739,17 +733,7 @@
     "invalidTimeDescription": "Sluttiden måste vara efter starttiden.",
     "error": "Fel",
     "couldNotSaveSlot": "Det gick inte att spara tiden.",
-    "clientFallback": "Klient",
     "requests": {
-      "title": "Sessionsförfrågningar",
-      "noRequests": "Inga väntande sessionsförfrågningar.",
-      "from": "Från {{name}}",
-      "proposed": "Föreslagen: {{time}}",
-      "note": "Anteckning: {{note}}",
-      "confirm": "Bekräfta",
-      "decline": "Avböj",
-      "confirmed": "Bekräftad",
-      "declined": "Avböjd",
       "pending": "Väntande"
     }
   },
@@ -1093,7 +1077,7 @@
   "credentialReverificationBanner": {
     "title": "Referenser under omverifiering",
     "onDate": " den {{date}}",
-    "body": "Du uppdaterade en verifierad detalj{{dateSuffix}}. Din profil förblir live medan vårt kliniska team granskar ändringen. Vanligtvis inom minuter, upp till 24 timmar."
+    "body": "Du uppdaterade en verifierad detalj{{dateSuffix}}. Din profil förblir live medan vårt kliniska team granskar ändringen. Oftast inom 24 timmar."
   },
   "firstClientGuide": {
     "eyebrow": "Ett steg för att komma igång",
@@ -1424,7 +1408,7 @@
       "requests": "Förfrågningar",
       "messages": "Meddelanden",
       "sessions": "Sessioner",
-      "insights": "Thera-insikter",
+      "insights": "Insikter",
       "profile": "Profil",
       "analytics": "Analys",
       "tasks": "Uppgifter",
@@ -1636,7 +1620,7 @@
       "specialties": "Specialiteter (en per rad)",
       "therapyTypes": "Terapityper (en per rad)",
       "languages": "Språk",
-      "languagesMovedNote": "Språken som visas på din publika profil hanteras i Inställningar, under Publik profil och upptäckbarhet.",
+      "languagesMovedNote": "Språken som visas på din publika profil hanteras i Inställningar, under Bli hittad.",
       "languagesMovedCta": "Gå till Inställningar",
       "educationDetails": "Utbildning",
       "educationDetailsPlaceholder": "Examina, utbildningsprogram, var du studerade.",
@@ -1815,17 +1799,16 @@
     "subtitle": "Hantera din profil, tillgänglighet och aviseringspreferenser.",
     "sections": {
       "availability": "Veckovis tillgänglighet",
-      "discoverability": "Publik profil och upptäckbarhet",
+      "discoverability": "Bli hittad",
       "messaging": "Meddelanden och gränser",
       "notifications": "Aviseringar",
-      "integrations": "Integrationer",
+      "integrations": "Kalender och betalningar",
       "security": "Kontosäkerhet",
       "data": "Data och integritet",
       "tour": "Produktrundtur",
       "support": "Hjälp och support",
       "bug": "Rapportera ett fel",
-      "danger": "Farozon",
-      "integrationsLong": "Kalender och betalningar"
+      "danger": "Farozon"
     },
     "availabilityDesc": "Ställ in tiderna du är tillgänglig för nya sessioner från din profil.",
     "manageAvailabilityInProfile": "Hantera tillgänglighet i Profil",
@@ -1875,7 +1858,7 @@
       "messages": "Meddelanden",
       "sessions": "Sessioner",
       "workspace": "Arbetsyta",
-      "insights": "Thera-insikter",
+      "insights": "Insikter",
       "notifications": "Aviseringar",
       "analytics": "Analys",
       "profile": "Profil",
@@ -2614,7 +2597,7 @@
       "inclusivitySpecialisms": "Inkludering och specialiteter",
       "faithInformed": "Trosinformerad",
       "nothingAddedYet": "Inget tillagt än.",
-      "reviewNotice": "När du skickar in granskar vårt kliniska granskningsteam dina referenser. Du får ett e-postbeslut vanligtvis inom minuter, upp till 24 timmar."
+      "reviewNotice": "När du skickar in granskar vårt kliniska granskningsteam dina referenser. Oftast inom 24 timmar. Vi mejlar dig."
     },
     "nav": {
       "back": "Tillbaka",
