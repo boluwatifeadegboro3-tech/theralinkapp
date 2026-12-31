@@ -2784,70 +2784,6 @@
     "loadMoreFailed": "Nie udało się wczytać więcej wpisów",
     "loadError": "Nie udało się wczytać historii. Sprawdź połączenie i spróbuj ponownie."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Refleksja",
-    "defaultWhy": "Ta refleksja została otwarta na podstawie obserwacji Theralink.",
-    "defaultQuestions": [
-      "Co się w Tobie pojawia, kiedy to czytasz?",
-      "Kiedy po raz pierwszy zauważyłeś/aś ten wzorzec u siebie?",
-      "Co warto by było spróbować dalej?"
-    ],
-    "emotional": {
-      "title": "Co to za sobą niesie",
-      "why": "Theralink zauważył, że ten motyw powraca w ostatnich check-inach. Chwila przy nim może pomóc nazwać to, co jest pod spodem.",
-      "q1": "Kiedy czytasz „{{body}}” — co robi najpierw Twoje ciało?",
-      "q2": "Co ostatnio to podsycało w Twoim codziennym życiu?",
-      "q3": "Gdyby bliski przyjaciel powiedział Ci to samo, co chciałbyś/chciałabyś, aby usłyszał?"
-    },
-    "moment": {
-      "title": "Bycie z tą chwilą",
-      "why": "To pochodzi z niedawnej chwili, przez którą przeszedłeś/aś. Refleksja może zamienić przelotne uczucie w wgląd.",
-      "q1": "Co działo się wokół Ciebie, gdy to uczucie było najsilniejsze?",
-      "q2": "Co zrobiłeś/aś, co pomogło — choćby trochę?",
-      "q3": "Co mógłbyś/mogłabyś spróbować inaczej, gdy pojawi się następnym razem?"
-    },
-    "positive": {
-      "title": "Zauważanie tego, co działa",
-      "why": "Theralink zaznaczył realną zmianę w Twoich wpisach. Nazwanie pozytywnej zmiany ułatwia jej utrzymanie.",
-      "q1": "„{{body}}” — jak myślisz, co się do tego przyczyniło?",
-      "q2": "Co ostatnio było inne w Twojej rutynie, śnie lub relacjach?",
-      "q3": "Jaką jedną małą rzecz chcesz chronić na przyszłość?"
-    },
-    "consistency": {
-      "title": "Twój rytm",
-      "why": "Ostatnio pojawiasz się bardziej regularnie. Taka cicha stałość jest warta zaznaczenia.",
-      "q1": "Co ułatwiło Ci robienie check-inów w tym tygodniu?",
-      "q2": "Jak to się czuje w Twoim ciele, gdy robisz to regularnie, a jak, gdy pomijasz?",
-      "q3": "Co ułatwiłoby kontynuowanie w przyszłym tygodniu?"
-    },
-    "journaling": {
-      "title": "Co dalej",
-      "why": "Theralink zauważył coś, co warto ująć w słowa. Napisanie o tym, choćby krótko, pomaga utrwalić tę zmianę.",
-      "q1": "„{{body}}” — co sprawia, że to teraz jest dla Ciebie prawdą?",
-      "q2": "Co sobie na ten temat mówiłeś/aś?",
-      "q3": "Jakie jedno szczere zdanie chciałbyś/chciałabyś, żeby przeczytał Twój przyszły ja?"
-    },
-    "back": "Wstecz",
-    "noticedLabel": "Coś zauważyłem/am",
-    "defaultObservation": "Ta refleksja ma pomóc Ci przy niedawnej obserwacji Theralink.",
-    "whyThisWasNoticed": "Dlaczego to zostało zauważone. ",
-    "answerPlaceholder": "Nie spiesz się…",
-    "notNow": "Nie teraz",
-    "saving": "Zapisywanie",
-    "saveReflection": "Zapisz refleksję",
-    "couldNotSave": "Nie udało się zapisać",
-    "pleaseTryAgain": "Spróbuj ponownie.",
-    "success": {
-      "title": "Refleksja zapisana",
-      "timeline": "Dodano do Twojej <strong>Osi czasu między sesjami</strong>.",
-      "thera": "Thera wykorzysta to, by lepiej zrozumieć Twoje wzorce.",
-      "progress": "Widoczne w Twoich <strong>Postępach</strong> i historii Refleksji.",
-      "therapist": "Twój terapeuta zobaczy to w cotygodniowym podsumowaniu.",
-      "viewTimeline": "Zobacz swoją Historię",
-      "continueHome": "Wróć do strony głównej"
-    },
-    "unsavedWhat": "odpowiedzi na te pytania"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3865,7 +3801,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Opcjonalnie",
       "historyTitle": "Udostępnij też moje starsze wpisy",
       "askTitle": "Nic nie jest jeszcze udostępnione",
       "askBody": "Po przyjęciu zapytamy, co chcesz udostępnić",
@@ -3873,10 +3808,6 @@
       "safetyBody": "Jeśli coś, co napiszesz, wskazuje, że możesz być w niebezpieczeństwie, Twój terapeuta może dostać informację",
       "stopTitle": "Przerwij w każdej chwili",
       "stopBody": "Po rozłączeniu udostępnianie kończy się od razu",
-      "seesTitle": "Widzi Twoją aktywność",
-      "seesBody": "Check-iny, teksty i ćwiczenia",
-      "privateTitle": "Ty wybierasz, co jest prywatne",
-      "privateBody": "Wyłączaj rzeczy w „Prywatności”. Rozmowy z Therą pozostają prywatne.",
       "heading": "Jeśli przyjmiesz",
       "historyBody": "Wpisy sprzed grudnia 2026. Możesz to później zmienić w „Mój terapeuta”."
     },

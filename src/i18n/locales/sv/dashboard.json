@@ -2801,70 +2801,6 @@
     "loadMoreFailed": "Det gick inte att läsa in fler inlägg",
     "loadError": "Det gick inte att läsa in din historik. Kontrollera anslutningen och försök igen."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "En reflektion",
-    "defaultWhy": "Denna reflektion öppnades från en Theralink-observation.",
-    "defaultQuestions": [
-      "Vad kommer upp för dig när du läser detta?",
-      "När märkte du detta mönster hos dig själv första gången?",
-      "Vad skulle kännas stödjande att prova härnäst?"
-    ],
-    "emotional": {
-      "title": "Vad detta väger",
-      "why": "Theralink märkte detta tema återkomma över senaste incheckningarna. Att sitta med det en stund kan hjälpa namnge vad som finns under.",
-      "q1": "När du läser \"{{body}}\". Vad gör din kropp först?",
-      "q2": "Vad har fött detta i din vardag på senare tid?",
-      "q3": "Om en nära vän berättade samma sak för dig, vad skulle du vilja att de hörde?"
-    },
-    "moment": {
-      "title": "Att vara med detta ögonblick",
-      "why": "Detta kom från ett nyligt ögonblick du gick igenom. Att reflektera kan förvandla en förbigående känsla till insikt.",
-      "q1": "Vad hände runt dig när denna känsla var starkast?",
-      "q2": "Vad gjorde du som hjälpte, även lite?",
-      "q3": "Vad skulle du vilja prova annorlunda nästa gång det dyker upp?"
-    },
-    "positive": {
-      "title": "Noterar vad som fungerar",
-      "why": "Theralink flaggade en verklig förändring i dina inlägg. Att namnge en positiv förändring gör det lättare att behålla.",
-      "q1": "\"{{body}}\". Vad tror du har bidragit till det?",
-      "q2": "Vad har varit annorlunda i din rutin, sömn eller relationer på senare tid?",
-      "q3": "Vad är en liten sak du vill skydda framöver?"
-    },
-    "consistency": {
-      "title": "Din rytm",
-      "why": "Du har dykt upp mer konsekvent. Den typen av tyst stadighet är värd att markera.",
-      "q1": "Vad har gjort det lättare att checka in denna vecka?",
-      "q2": "Hur känns det i kroppen när du gör det regelbundet jämfört med när du hoppar över?",
-      "q3": "Vad skulle göra det lätt att fortsätta nästa vecka?"
-    },
-    "journaling": {
-      "title": "Vad kommer härnäst",
-      "why": "Theralink märkte något värt att sätta i ord. Att skriva om det, även kort, hjälper befästa förändringen.",
-      "q1": "\"{{body}}\". Vad gör det sant för dig just nu?",
-      "q2": "Vad har du berättat för dig själv om det?",
-      "q3": "Vad är en ärlig mening du skulle vilja att din framtida dig läste?"
-    },
-    "back": "Tillbaka",
-    "noticedLabel": "Jag har märkt något",
-    "defaultObservation": "Denna reflektion finns här för att hjälpa dig sitta med en nyligen Theralink-observation.",
-    "whyThisWasNoticed": "Varför detta märktes. ",
-    "answerPlaceholder": "Ta din tid…",
-    "notNow": "Inte nu",
-    "saving": "Sparar",
-    "saveReflection": "Spara reflektion",
-    "couldNotSave": "Det gick inte att spara",
-    "pleaseTryAgain": "Försök igen.",
-    "success": {
-      "title": "Reflektion sparad",
-      "timeline": "Tillagd i din <strong>tidslinje mellan sessioner</strong>.",
-      "thera": "Thera använder detta för att bättre förstå dina mönster.",
-      "progress": "Synlig i dina <strong>Framsteg</strong> och reflektionshistorik.",
-      "therapist": "Din terapeut ser detta i din veckovisa sammanfattning.",
-      "viewTimeline": "Visa din historik",
-      "continueHome": "Fortsätt hem"
-    },
-    "unsavedWhat": "dina svar på de här frågorna"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3833,7 +3769,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Valfritt",
       "historyTitle": "Dela även mina äldre inlägg",
       "askTitle": "Inget delas än",
       "askBody": "När du har accepterat frågar vi vad du vill dela",
@@ -3841,10 +3776,6 @@
       "safetyBody": "Om något du skriver tyder på att du kan vara i fara kan din terapeut få veta det",
       "stopTitle": "Sluta när som helst",
       "stopBody": "Koppla bort, så upphör delningen direkt",
-      "seesTitle": "Terapeuten ser din aktivitet",
-      "seesBody": "Incheckningar, texter och övningar",
-      "privateTitle": "Du väljer vad som är privat",
-      "privateBody": "Stäng av saker i Integritet. Chattar med Thera förblir privata.",
       "heading": "Om du accepterar",
       "historyBody": "Inlägg från före december 2026. Ändra det senare under Min terapeut."
     },

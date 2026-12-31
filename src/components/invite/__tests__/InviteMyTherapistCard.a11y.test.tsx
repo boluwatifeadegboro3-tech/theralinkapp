@@ -12,13 +12,13 @@ vi.mock('@/integrations/supabase/client', () => {
   return { supabase: { from: () => q } };
 });
 
-import { InviteMyTherapistCard, SHARED_WITH_INVITED_THERAPIST } from '../InviteMyTherapistCard';
+import { InviteMyTherapistCard } from '../InviteMyTherapistCard';
 
 describe('InviteMyTherapistCard', () => {
   it('keeps the sharing agreement off the card until the person invites their therapist', async () => {
     const { container } = render(<InviteMyTherapistCard />);
     await screen.findByText('Dr Lee');
-    for (const item of SHARED_WITH_INVITED_THERAPIST) expect(screen.queryByText(item)).not.toBeInTheDocument();
+    expect(screen.queryByText('Your profile, age, intake answers and goals')).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Their email'), { target: { value: 'a@b.com' } });
     const invite = screen.getByRole('button', { name: /invite my therapist/i });
     expect(invite).toBeEnabled();

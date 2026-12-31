@@ -2755,70 +2755,6 @@
     "loadMoreFailed": "Não foi possível carregar mais entradas",
     "loadError": "Não foi possível carregar o seu histórico. Verifique a sua ligação e tente novamente."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Uma reflexão",
-    "defaultWhy": "Esta reflexão foi aberta a partir de uma observação do Theralink.",
-    "defaultQuestions": [
-      "O que surge para você ao ler isto?",
-      "Quando você percebeu esse padrão em si mesmo(a) pela primeira vez?",
-      "O que pareceria útil tentar a seguir?"
-    ],
-    "emotional": {
-      "title": "O que está pesando",
-      "why": "O Theralink percebeu esse tema retornando nos check-ins recentes. Ficar com isso por um momento pode ajudar a nomear o que está por baixo.",
-      "q1": "Quando você lê \"{{body}}\" — o que seu corpo faz primeiro?",
-      "q2": "O que tem alimentado isso no seu dia a dia ultimamente?",
-      "q3": "Se um amigo próximo te dissesse a mesma coisa, o que você gostaria que ele ouvisse?"
-    },
-    "moment": {
-      "title": "Estando com este momento",
-      "why": "Isso veio de um momento recente pelo qual você passou. Refletir pode transformar um sentimento passageiro em um insight.",
-      "q1": "O que estava acontecendo ao seu redor quando esse sentimento foi mais forte?",
-      "q2": "O que você fez que ajudou — mesmo que um pouco?",
-      "q3": "O que você poderia tentar diferente da próxima vez que isso aparecer?"
-    },
-    "positive": {
-      "title": "Percebendo o que está funcionando",
-      "why": "O Theralink sinalizou uma mudança real nas suas entradas. Nomear uma mudança positiva torna mais fácil mantê-la.",
-      "q1": "\"{{body}}\" — o que você acha que tem contribuído para isso?",
-      "q2": "O que tem sido diferente na sua rotina, sono ou relacionamentos ultimamente?",
-      "q3": "Qual é uma pequena coisa que você quer proteger daqui para frente?"
-    },
-    "consistency": {
-      "title": "Seu ritmo",
-      "why": "Você tem aparecido de forma mais consistente. Esse tipo de constância silenciosa vale a pena marcar.",
-      "q1": "O que tornou o check-in mais fácil esta semana?",
-      "q2": "Como isso parece no seu corpo quando você faz regularmente, comparado a quando pula?",
-      "q3": "O que tornaria fácil continuar na próxima semana?"
-    },
-    "journaling": {
-      "title": "O que vem a seguir",
-      "why": "O Theralink percebeu algo que vale a pena colocar em palavras. Escrever sobre isso, mesmo que brevemente, ajuda a consolidar a mudança.",
-      "q1": "\"{{body}}\" — o que torna isso verdadeiro para você agora?",
-      "q2": "O que você tem dito a si mesmo(a) sobre isso?",
-      "q3": "Qual é uma frase honesta que você gostaria que seu eu futuro lesse?"
-    },
-    "back": "Voltar",
-    "noticedLabel": "Percebi algo",
-    "defaultObservation": "Esta reflexão está aqui para te ajudar a ficar com uma observação recente do Theralink.",
-    "whyThisWasNoticed": "Por que isso foi percebido. ",
-    "answerPlaceholder": "Tire seu tempo…",
-    "notNow": "Agora não",
-    "saving": "Salvando",
-    "saveReflection": "Salvar reflexão",
-    "couldNotSave": "Não foi possível salvar",
-    "pleaseTryAgain": "Tente novamente.",
-    "success": {
-      "title": "Reflexão salva",
-      "timeline": "Adicionado à sua <strong>Linha do Tempo entre Sessões</strong>.",
-      "thera": "A Thera vai usar isso para entender melhor seus padrões.",
-      "progress": "Visível no seu histórico de <strong>Progresso</strong> e Reflexões.",
-      "therapist": "Seu terapeuta vai ver isso no seu resumo semanal.",
-      "viewTimeline": "Ver seu Histórico",
-      "continueHome": "Continuar para o início"
-    },
-    "unsavedWhat": "as suas respostas a estas perguntas"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3836,7 +3772,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Opcional",
       "historyTitle": "Partilhar também as entradas antigas",
       "askTitle": "Ainda nada é partilhado",
       "askBody": "Depois de aceitar, perguntamos o que quer partilhar",
@@ -3844,10 +3779,6 @@
       "safetyBody": "Se algo que escrever sugerir que pode estar em perigo, o seu terapeuta poderá ser avisado",
       "stopTitle": "Pare quando quiser",
       "stopBody": "Ao desassociar-se, a partilha termina de imediato",
-      "seesTitle": "O terapeuta vê a sua atividade",
-      "seesBody": "Check-ins, escrita e práticas",
-      "privateTitle": "Escolhe o que é privado",
-      "privateBody": "Desative opções em Privacidade. As conversas com Thera continuam privadas.",
       "heading": "Se aceitar",
       "historyBody": "Entradas anteriores a dezembro de 2026. Pode mudar mais tarde em O meu terapeuta."
     },

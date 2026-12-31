@@ -2754,70 +2754,6 @@
     "loadMoreFailed": "Daha fazla kayıt yüklenemedi",
     "loadError": "Geçmişin yüklenemedi. Bağlantını kontrol edip tekrar dene."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Bir yansıma",
-    "defaultWhy": "Bu yansıma, bir Theralink gözleminden açıldı.",
-    "emotional": {
-      "title": "Bunun ağırlığı ne",
-      "why": "Theralink, bu temanın son check-in'lerde tekrar tekrar döndüğünü fark etti. Bununla bir an kalmak, altındakini adlandırmaya yardımcı olabilir.",
-      "q1": "\"{{body}}\" ifadesini okuduğunda — bedenin önce ne yapıyor?",
-      "q2": "Son zamanlarda günlük hayatında bunu ne besliyor?",
-      "q3": "Yakın bir arkadaşın sana aynı şeyi söyleseydi, onun ne duymasını isterdin?"
-    },
-    "moment": {
-      "title": "Bu anla birlikte olmak",
-      "why": "Bu, yakın zamanda geçtiğin bir andan geldi. Yansımak, geçici bir hissi içgörüye dönüştürebilir.",
-      "q1": "Bu his en yoğunken etrafında neler oluyordu?",
-      "q2": "Biraz olsun yardımcı olan ne yaptın?",
-      "q3": "Bir dahaki sefere farklı bir şey denemek ister misin?"
-    },
-    "positive": {
-      "title": "İşe yarayanı fark etmek",
-      "why": "Theralink, girdilerinde gerçek bir değişim fark etti. Olumlu bir değişimi adlandırmak, onu korumayı kolaylaştırır.",
-      "q1": "\"{{body}}\" — sence buna neler katkıda bulundu?",
-      "q2": "Son zamanlarda rutininde, uykunda veya ilişkilerinde ne farklı oldu?",
-      "q3": "İleride korumak istediğin küçük bir şey nedir?"
-    },
-    "consistency": {
-      "why": "Son zamanlarda daha tutarlı bir şekilde geliyorsun. Bu tür sessiz bir istikrar not edilmeye değer.",
-      "q1": "Bu hafta check-in yapmayı ne kolaylaştırdı?",
-      "q2": "Düzenli yaptığında bedeninde nasıl bir his var, atladığında nasıl?",
-      "q3": "Önümüzdeki hafta devam etmeyi ne kolaylaştırır?",
-      "title": "Ritmin"
-    },
-    "journaling": {
-      "title": "Sırada ne var",
-      "why": "Theralink, kelimelere dökmeye değer bir şey fark etti. Bunun hakkında yazmak, kısa da olsa, değişimi pekiştirmeye yardımcı olur.",
-      "q1": "\"{{body}}\" — şu anda bunu senin için doğru yapan ne?",
-      "q2": "Bu konuda kendine ne söylüyorsun?",
-      "q3": "Gelecekteki halinin okumasını istediğin dürüst bir cümle ne olurdu?"
-    },
-    "noticedLabel": "Bir şey fark ettim",
-    "defaultObservation": "Bu yansıma, yakın zamandaki bir Theralink gözlemiyle kalmana yardımcı olmak için burada.",
-    "whyThisWasNoticed": "Bu neden fark edildi. ",
-    "answerPlaceholder": "Zamanını al…",
-    "notNow": "Şimdi değil",
-    "saveReflection": "Yansımayı kaydet",
-    "pleaseTryAgain": "Lütfen tekrar dene.",
-    "success": {
-      "title": "Yansıma kaydedildi",
-      "timeline": "<strong>Seanslar Arası Zaman Çizelgene</strong> eklendi.",
-      "thera": "Thera, kalıplarını daha iyi anlamak için bunu kullanacak.",
-      "progress": "<strong>İlerlemen</strong> ve Yansımalar geçmişinde görünür.",
-      "therapist": "Terapistin bunu haftalık özetinde görecek.",
-      "viewTimeline": "Geçmişinizi görüntüleyin",
-      "continueHome": "Ana sayfaya devam et"
-    },
-    "defaultQuestions": [
-      "Bunu okurken içinde ne uyanıyor?",
-      "Bu örüntüyü kendinde ilk ne zaman fark ettin?",
-      "Sırada denemek destekleyici hissettirecek ne olurdu?"
-    ],
-    "back": "Geri",
-    "saving": "Kaydediliyor",
-    "couldNotSave": "Kaydedilemedi",
-    "unsavedWhat": "bu sorulara verdiğin yanıtlar"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3835,7 +3771,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "İsteğe bağlı",
       "historyTitle": "Eski kayıtlarımı da paylaş",
       "askTitle": "Henüz hiçbir şey paylaşılmadı",
       "askBody": "Kabul ettikten sonra neyi paylaşmak istediğini sorarız",
@@ -3843,10 +3778,6 @@
       "safetyBody": "Yazdığın bir şey tehlikede olabileceğini düşündürürse terapistine haber verilebilir",
       "stopTitle": "İstediğin zaman durdur",
       "stopBody": "Bağlantıyı kes, paylaşım hemen sona erer",
-      "seesTitle": "Hareketlerini görür",
-      "seesBody": "Check-in'ler, yazılar ve pratikler",
-      "privateTitle": "Neyin gizli kalacağını sen seçersin",
-      "privateBody": "Gizlilik bölümünden kapat. Thera sohbetleri gizli kalır.",
       "heading": "Kabul edersen",
       "historyBody": "Aralık 2026 öncesine ait kayıtlar. Bunu daha sonra Terapistim bölümünden değiştirebilirsin."
     },

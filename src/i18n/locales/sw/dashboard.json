@@ -2801,70 +2801,6 @@
     "loadMoreFailed": "Imeshindwa kupakia maandishi zaidi",
     "loadError": "Imeshindwa kupakia historia yako. Angalia muunganisho wako na ujaribu tena."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Tafakari",
-    "defaultWhy": "Tafakari hii ilifunguliwa kutoka uchunguzi wa Theralink.",
-    "defaultQuestions": [
-      "Nini kinajitokeza kwako unaposoma hili?",
-      "Ulitambua lini kwanza mwelekeo huu ndani yako?",
-      "Nini kingehisi cha msaada kujaribu baadaye?"
-    ],
-    "emotional": {
-      "title": "Kinachouzito hii",
-      "why": "Theralink imegundua mada hii inarudi kwenye kujisajili za hivi karibuni. Kukaa nayo kwa dakika kunaweza kusaidia kutaja kilicho chini.",
-      "q1": "Unaposoma \"{{body}}\". Mwili wako unafanya nini kwanza?",
-      "q2": "Nini kimekuwa kikilisha hili kwenye maisha yako ya kila siku hivi karibuni?",
-      "q3": "Ikiwa rafiki wa karibu angekwambia kitu sawa, ungependa asikie nini?"
-    },
-    "moment": {
-      "title": "Kuwa na dakika hii",
-      "why": "Hii ilitokea kutoka dakika ya hivi karibuni uliyopitia. Kutafakari kunaweza kugeuza hisia ya kupita kuwa ufahamu.",
-      "q1": "Nini kilikuwa kikiendelea kuzunguka kwako hisia hii ilipokuwa kali zaidi?",
-      "q2": "Ulifanya nini kilichosaidia, hata kidogo?",
-      "q3": "Ungependa kujaribu nini tofauti mara inayofuata itokee?"
-    },
-    "positive": {
-      "title": "Kutambua kinachofanya kazi",
-      "why": "Theralink imetambua mabadiliko halisi kwenye maandishi yako. Kutaja mabadiliko chanya kunafanya iwe rahisi kuyadumisha.",
-      "q1": "\"{{body}}\". Unafikiri nini kimekuwa kikichangia hilo?",
-      "q2": "Nini kilichokuwa tofauti kwenye taratibu zako, usingizi au mahusiano hivi karibuni?",
-      "q3": "Kitu kimoja kidogo ungependa kulinda kuendelea mbele ni kipi?"
-    },
-    "consistency": {
-      "title": "Mwendo wako",
-      "why": "Umekuwa unajitokeza kwa uthabiti zaidi. Aina hiyo ya uthabiti tulivu inastahili kutambuliwa.",
-      "q1": "Nini kilichofanya kujisajili kuwa rahisi zaidi wiki hii?",
-      "q2": "Inahisi vipi mwilini mwako unapofanya kwa uthabiti kulinganisha na unapokosa?",
-      "q3": "Nini kingefanya iwe rahisi kuendelea wiki ijayo?"
-    },
-    "journaling": {
-      "title": "Kinachofuata",
-      "why": "Theralink imegundua kitu kinachostahili kuwekwa kwa maneno. Kuandika kuhusu hilo, hata kwa ufupi, kunasaidia kudumisha mabadiliko.",
-      "q1": "\"{{body}}\". Nini kinachofanya hilo liwe la kweli kwako sasa hivi?",
-      "q2": "Umekuwa ukijisemea nini kuhusu hilo?",
-      "q3": "Sentensi moja ya kweli ungependa wewe wa baadaye aisome ni ipi?"
-    },
-    "back": "Rudi",
-    "noticedLabel": "Nimegundua kitu",
-    "defaultObservation": "Tafakari hii ipo kukusaidia kukaa na uchunguzi wa hivi karibuni wa Theralink.",
-    "whyThisWasNoticed": "Kwa nini hili lilitambuliwa. ",
-    "answerPlaceholder": "Chukua muda wako…",
-    "notNow": "Si sasa",
-    "saving": "Inahifadhi",
-    "saveReflection": "Hifadhi tafakari",
-    "couldNotSave": "Haikuweza kuhifadhiwa",
-    "pleaseTryAgain": "Tafadhali jaribu tena.",
-    "success": {
-      "title": "Tafakari imehifadhiwa",
-      "timeline": "Imeongezwa kwenye <strong>Ratiba yako ya Kati ya Vipindi</strong>.",
-      "thera": "Thera atatumia hii kuelewa vizuri zaidi mielekeo yako.",
-      "progress": "Inaonekana kwenye <strong>Maendeleo</strong> yako na historia ya Tafakari.",
-      "therapist": "Mtaalamu wako ataona hii kwenye muhtasari wako wa kila wiki.",
-      "viewTimeline": "Tazama Historia yako",
-      "continueHome": "Endelea nyumbani"
-    },
-    "unsavedWhat": "majibu yako kwa maswali haya"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3833,7 +3769,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Si lazima",
       "historyTitle": "Shiriki pia maandishi yangu ya zamani",
       "askTitle": "Bado hakuna kilichoshirikiwa",
       "askBody": "Ukishakubali, tunakuuliza unachotaka kushiriki",
@@ -3841,10 +3776,6 @@
       "safetyBody": "Ikiwa jambo unaloandika linaashiria kwamba huenda uko hatarini, mtaalamu wako anaweza kuarifiwa",
       "stopTitle": "Acha wakati wowote",
       "stopBody": "Katisha muunganiko na kushiriki huisha mara moja",
-      "seesTitle": "Anaona shughuli zako",
-      "seesBody": "Kujisajili, maandishi na mazoezi",
-      "privateTitle": "Wewe huchagua kilicho cha faragha",
-      "privateBody": "Zima vitu kwenye Faragha. Mazungumzo na Thera yanabaki faragha.",
       "heading": "Ukikubali",
       "historyBody": "Maandishi ya kabla ya Desemba 2026. Badilisha baadaye kwenye Mtaalamu wangu."
     },

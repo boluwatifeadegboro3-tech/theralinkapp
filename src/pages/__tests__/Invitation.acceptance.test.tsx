@@ -82,8 +82,35 @@ describe('therapist invitation acceptance', () => {
     const { container } = render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
     await screen.findByRole('button', { name: /accept invitation/i });
     expect(screen.getByText('Looking forward to working together.')).toBeInTheDocument();
-    expect(await screen.findByText(/you choose what's private/i)).toBeInTheDocument();
+    expect(await screen.findByText('They see what you share')).toBeInTheDocument();
+    expect(screen.getByText('Thera chats stay private')).toBeInTheDocument();
     expect(screen.getByText(/stop any time/i)).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('invitations that cannot be used', () => {
+  const answer = (row: Record<string, unknown> | null, error: unknown = null) => state.rpc.mockImplementation(async (name: string) => {
+    if (name === 'verify_client_invitation') return { data: row ? [{ therapist_user_id: 'therapist', therapist_display_name: 'Dr Reader', invited_email: 'client@example.com', ...row }] : [], error };
+    return { data: [], error: null };
+  });
+  it.each([
+    ['missing', null, "We can't find this invitation", 'Open the link again from the email, or ask for a new one.'],
+    ['expired', { status: 'expired' }, 'This invitation has run out', 'Ask Dr Reader to send you a new one.'],
+  ])('says what to do when it is %s', async (_, row, title, body) => {
+    answer(row);
+    const { container } = render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
+    expect(await screen.findByRole('heading', { name: title })).toBeInTheDocument();
+    expect(screen.getByText(body)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Write to us' })).toHaveAttribute('href', '/contact');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+  it('never calls a failed request a missing invitation, and tries again', async () => {
+    answer(null, { message: 'offline' });
+    render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
+    expect(await screen.findByRole('heading', { name: "We couldn't check this invitation" })).toBeInTheDocument();
+    answer({ status: 'expired' });
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByRole('heading', { name: 'This invitation has run out' })).toBeInTheDocument();
   });
 });

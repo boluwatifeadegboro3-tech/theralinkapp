@@ -2755,70 +2755,6 @@
     "loadMoreFailed": "Weitere Einträge konnten nicht geladen werden",
     "loadError": "Ihr Verlauf konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Eine Reflexion",
-    "defaultWhy": "Diese Reflexion wurde aus einer Theralink-Beobachtung heraus geöffnet.",
-    "defaultQuestions": [
-      "Was kommt in Ihnen hoch, während Sie das lesen?",
-      "Wann haben Sie dieses Muster an sich selbst zum ersten Mal bemerkt?",
-      "Was würde sich unterstützend anfühlen, als Nächstes zu versuchen?"
-    ],
-    "emotional": {
-      "title": "Was hier schwer wiegt",
-      "why": "Theralink hat bemerkt, dass dieses Thema in den letzten Check-ins wiederkehrt. Einen Moment dabei zu verweilen kann helfen, zu benennen, was darunterliegt.",
-      "q1": "Wenn Sie „{{body}}“ lesen — was macht Ihr Körper zuerst?",
-      "q2": "Was hat das in Ihrem Alltag in letzter Zeit genährt?",
-      "q3": "Wenn ein enger Freund Ihnen dasselbe erzählen würde, was würden Sie ihm sagen wollen?"
-    },
-    "moment": {
-      "title": "Bei diesem Moment verweilen",
-      "why": "Das kam aus einem kürzlichen Moment, den Sie durchlebt haben. Darüber nachzudenken kann ein vorübergehendes Gefühl in Erkenntnis verwandeln.",
-      "q1": "Was ist um Sie herum passiert, als dieses Gefühl am stärksten war?",
-      "q2": "Was haben Sie getan, das geholfen hat — und sei es nur ein wenig?",
-      "q3": "Was möchten Sie beim nächsten Mal vielleicht anders versuchen?"
-    },
-    "positive": {
-      "title": "Bemerken, was funktioniert",
-      "why": "Theralink hat eine echte Veränderung in Ihren Einträgen bemerkt. Eine positive Veränderung zu benennen macht es leichter, sie zu bewahren.",
-      "q1": "„{{body}}“ — was, denken Sie, hat dazu beigetragen?",
-      "q2": "Was war in letzter Zeit anders in Ihrer Routine, Ihrem Schlaf oder Ihren Beziehungen?",
-      "q3": "Was ist eine kleine Sache, die Sie in Zukunft bewahren möchten?"
-    },
-    "consistency": {
-      "title": "Ihr Rhythmus",
-      "why": "Sie sind in letzter Zeit beständiger dabeigeblieben. Diese Art von stiller Beständigkeit ist es wert, festgehalten zu werden.",
-      "q1": "Was hat das Einchecken diese Woche leichter gemacht?",
-      "q2": "Wie fühlt es sich in Ihrem Körper an, wenn Sie es regelmäßig tun, im Vergleich dazu, wenn Sie es auslassen?",
-      "q3": "Was würde es leicht machen, nächste Woche weiterzumachen?"
-    },
-    "journaling": {
-      "title": "Was als Nächstes kommt",
-      "why": "Theralink hat etwas bemerkt, das es wert ist, in Worte gefasst zu werden. Darüber zu schreiben, auch nur kurz, hilft, die Veränderung zu festigen.",
-      "q1": "„{{body}}“ — was macht das für Sie gerade wahr?",
-      "q2": "Was haben Sie sich selbst darüber erzählt?",
-      "q3": "Was ist ein ehrlicher Satz, den Ihr zukünftiges Ich lesen soll?"
-    },
-    "back": "Zurück",
-    "noticedLabel": "Mir ist etwas aufgefallen",
-    "defaultObservation": "Diese Reflexion soll Ihnen helfen, bei einer kürzlichen Theralink-Beobachtung zu verweilen.",
-    "whyThisWasNoticed": "Warum das aufgefallen ist. ",
-    "answerPlaceholder": "Nehmen Sie sich Zeit…",
-    "notNow": "Jetzt nicht",
-    "saving": "Wird gespeichert",
-    "saveReflection": "Reflexion speichern",
-    "couldNotSave": "Konnte nicht gespeichert werden",
-    "pleaseTryAgain": "Bitte versuchen Sie es erneut.",
-    "success": {
-      "title": "Reflexion gespeichert",
-      "timeline": "Zu Ihrer <strong>Zeitleiste zwischen den Sitzungen</strong> hinzugefügt.",
-      "thera": "Thera nutzt dies, um Ihre Muster besser zu verstehen.",
-      "progress": "Sichtbar in Ihrem <strong>Fortschritt</strong> und im Reflexionsverlauf.",
-      "therapist": "Ihr Therapeut sieht dies in Ihrer wöchentlichen Zusammenfassung.",
-      "viewTimeline": "Deinen Verlauf ansehen",
-      "continueHome": "Weiter nach Hause"
-    },
-    "unsavedWhat": "Ihre Antworten auf diese Fragen"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3815,7 +3751,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Optional",
       "historyTitle": "Auch meine älteren Einträge teilen",
       "askTitle": "Noch ist nichts geteilt",
       "askBody": "Nach Ihrer Zusage fragen wir, was Sie teilen möchten",
@@ -3823,10 +3758,6 @@
       "safetyBody": "Wenn etwas, das Sie schreiben, darauf hindeutet, dass Sie in Gefahr sein könnten, wird Ihr Therapeut möglicherweise informiert",
       "stopTitle": "Jederzeit beenden",
       "stopBody": "Trennen Sie die Verbindung, und das Teilen endet sofort",
-      "seesTitle": "Ihre Aktivität wird sichtbar",
-      "seesBody": "Check-ins, Texte und Übungen",
-      "privateTitle": "Sie wählen, was privat ist",
-      "privateBody": "Schalten Sie Dinge unter „Datenschutz“ aus. Thera-Chats bleiben privat.",
       "heading": "Wenn Sie annehmen",
       "historyBody": "Einträge von vor Dezember 2026. Später unter „Mein Therapeut“ änderbar."
     },

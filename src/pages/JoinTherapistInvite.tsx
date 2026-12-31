@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { InvitationProblem } from '@/components/connection/InvitationProblem';
+import { useSmartBack } from '@/hooks/useSmartBack';
 import { useToast } from '@/hooks/use-toast';
 import { useSay, inEnglish, type Say } from '@/i18n/plain';
 
@@ -71,6 +73,7 @@ export default function JoinTherapistInvite() {
   const token = params.get('invite') || params.get('token') || '';
   const { user, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/');
   const { toast } = useToast();
 
   const [info, setInfo] = useState<InviteInfo | null>(null);
@@ -81,6 +84,10 @@ export default function JoinTherapistInvite() {
   const [wrongAccount, setWrongAccount] = useState(false);
   const [done, setDone] = useState(false);
 
+  // A request that failed is never called a missing invitation.
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     if (!token) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- bails out of the fetch lifecycle when there's no token; loading tracks that lifecycle, not a value derivable from props during render
@@ -88,11 +95,12 @@ export default function JoinTherapistInvite() {
       return;
     }
     (async () => {
-      const { data } = await supabase.rpc('lookup_client_therapist_invite' as any, { _token: token });
+      const { data, error: readError } = await supabase.rpc('lookup_client_therapist_invite' as any, { _token: token });
+      setFailed(!!readError);
       setInfo((data ?? { found: false }) as InviteInfo);
       setLoading(false);
     })();
-  }, [token]);
+  }, [token, attempt]);
 
   // Sign out and come back to this invitation, ready to use the invited address.
   const switchAccount = async () => {
@@ -132,7 +140,29 @@ export default function JoinTherapistInvite() {
     );
   }
 
-  const clientName = info?.client_name || t('joinTherapistInvitePage.defaultClientName');
+  const wide = 'h-12 w-full rounded-full text-[16px]';
+  if (failed) {
+    return (
+      <InvitationProblem
+        title={say("We couldn't check this invitation")}
+        body={say("Your invitation hasn't been changed. Check your connection and try again.")}
+        action={<Button className={wide} onClick={() => { setLoading(true); setAttempt((n) => n + 1); }}>{say('Try again')}</Button>}
+        onBack={() => goBack()}
+      />
+    );
+  }
+  if (!info?.found) {
+    return (
+      <InvitationProblem
+        title={say("We can't find this invitation")}
+        body={say('Open the link again from the email, or ask for a new one.')}
+        action={<Button className={wide} onClick={() => navigate(user ? '/dashboard' : '/')}>{t('invitationPage.goToHome')}</Button>}
+        onBack={() => goBack()}
+      />
+    );
+  }
+
+  const clientName = info.client_name || t('joinTherapistInvitePage.defaultClientName');
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-lg items-center px-4 py-10">
@@ -140,23 +170,14 @@ export default function JoinTherapistInvite() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <HeartHandshake className="h-5 w-5 text-primary" />
-            {info?.found ? t('joinTherapistInvitePage.invitedYouToConnect', { name: clientName }) : t('joinTherapistInvitePage.invitationNotFound')}
+            {t('joinTherapistInvitePage.invitedYouToConnect', { name: clientName })}
           </CardTitle>
           <CardDescription>
-            {info?.found
-              ? t('joinTherapistInvitePage.foundDescription')
-              : t('joinTherapistInvitePage.notFoundDescription')}
+            {t('joinTherapistInvitePage.foundDescription')}
           </CardDescription>
         </CardHeader>
 
-        {!info?.found && (
-          <CardContent>
-            <Button className="w-full" onClick={() => navigate(user ? '/dashboard' : '/')}>{t('invitationPage.goToHome')}</Button>
-          </CardContent>
-        )}
-
-        {info?.found && (
-          <CardContent className="space-y-4">
+        <CardContent className="space-y-4">
             {info.note && (
               <p className="border-l-2 border-card-border pl-3 text-sm italic text-muted-foreground">
                 “{info.note}”
@@ -211,8 +232,7 @@ export default function JoinTherapistInvite() {
                 </Button>
               </div>
             )}
-          </CardContent>
-        )}
+        </CardContent>
       </Card>
     </div>
   );
