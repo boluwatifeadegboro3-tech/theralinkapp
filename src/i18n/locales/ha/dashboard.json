@@ -1275,7 +1275,7 @@
     },
     "emptyState": {
       "title": "Ci gabanka na farawa da rajista guda",
-      "body": "Babu abin da za a nuna tukuna, kuma hakan daidai ne. Da zarar kana da ƴan rajistoci, wannan shafin zai cika akansa: yadda yanayin rainka da matsin lambarka suke motsawa, abin da yakan taimaka maka, da nisan da ka kai.",
+      "body": "Bayan ƴan rajista kaɗan, za ka ga watanka a nan.",
       "cta": "Yi rajistar ka ta farko"
     },
     "recovery": {
@@ -1806,7 +1806,7 @@
       },
       "planToday": {
         "title": "Shirinka na yau",
-        "body": "Fara da rajista ta daƙiƙa 30. Matakanka na yau suna ƙasa. Yi musu alama yayin da kake tafiya."
+        "body": "Fara da gajeriyar rajista. Sannan za mu nuna maka ƙaramin mataki ɗaya a lokaci guda."
       },
       "whenHard": {
         "title": "Idan wani abu ya yi wuya",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Moments",
     "back": "Gida",
     "subtitle": "Gajeren taimako da aka ja-goranta don lokuta masu wuya da aka saba da su. Ba kai kaɗai ba ne a cikin ko ɗaya daga cikinsu.",
-    "captureBody": "Ajiye wani ji, tunani ko nasara.",
+    "captureBody": "Duk abin da ke ranka.",
     "subtitlePlain": "Taimako don yanzu. Zaɓi abin da ya dace.",
     "urgent": "Kana buƙatar taimakon gaggawa?"
   },

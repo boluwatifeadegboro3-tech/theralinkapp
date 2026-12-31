@@ -951,7 +951,7 @@
     },
     "emptyState": {
       "title": "Tu progreso empieza con un registro",
-      "body": "Todavía no hay nada que mostrar, y eso está completamente bien. Una vez que tengas algunos registros, esta página se completa sola: cómo se mueven tu ánimo y estrés, qué tiende a ayudarte y cuánto has avanzado.",
+      "body": "Después de unos cuantos registros, verás aquí tu mes.",
       "cta": "Haz tu primer registro"
     },
     "recovery": {
@@ -1482,7 +1482,7 @@
       },
       "planToday": {
         "title": "Tu plan de hoy",
-        "body": "Empieza con un check-in de 30 segundos. Tus pasos de hoy están debajo. Márcalos a medida que avances."
+        "body": "Empieza con un check-in corto. Después te mostramos un pequeño paso cada vez."
       },
       "whenHard": {
         "title": "Cuando algo es difícil",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Momentos",
     "back": "Inicio",
     "subtitle": "Ayuda guiada breve para momentos difíciles habituales. No te pasa solo a ti en ninguno de ellos.",
-    "captureBody": "Guarda un sentimiento, un pensamiento o un logro.",
+    "captureBody": "Lo que tengas en mente.",
     "subtitlePlain": "Ayuda para ahora mismo. Elige lo que encaje.",
     "urgent": "¿Necesitas ayuda urgente?"
   },

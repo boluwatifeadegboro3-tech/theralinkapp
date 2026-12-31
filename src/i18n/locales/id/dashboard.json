@@ -1226,7 +1226,7 @@
     },
     "emptyState": {
       "title": "Kemajuanmu dimulai dengan satu check-in",
-      "body": "Belum ada yang bisa ditampilkan, dan itu sepenuhnya tidak apa-apa. Setelah kamu memiliki beberapa check-in, halaman ini akan terisi dengan sendirinya: bagaimana suasana hati dan stresmu bergerak, apa yang cenderung membantumu, dan seberapa jauh kamu telah melangkah.",
+      "body": "Setelah beberapa check-in, kamu akan melihat bulanmu di sini.",
       "cta": "Lakukan check-in pertamamu"
     },
     "recovery": {
@@ -1757,7 +1757,7 @@
       },
       "planToday": {
         "title": "Rencana Anda untuk hari ini",
-        "body": "Mulai dengan check-in 30 detik. Langkah Anda hari ini ada di bawahnya. Centang satu per satu seiring berjalan."
+        "body": "Mulai dengan check-in singkat. Lalu kami tunjukkan satu langkah kecil setiap kalinya."
       },
       "whenHard": {
         "title": "Saat ada yang terasa sulit",
@@ -3682,7 +3682,7 @@
     "titleMoments": "Momen",
     "back": "Beranda",
     "subtitle": "Bantuan singkat terpandu untuk saat-saat sulit yang umum. Anda tidak sendirian dalam satu pun di antaranya.",
-    "captureBody": "Simpan perasaan, pikiran, atau keberhasilan.",
+    "captureBody": "Apa pun yang ada di pikiranmu.",
     "subtitlePlain": "Bantuan untuk saat ini. Pilih yang sesuai.",
     "urgent": "Butuh bantuan mendesak?"
   },

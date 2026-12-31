@@ -952,7 +952,7 @@
     },
     "emptyState": {
       "title": "Seu progresso começa com um check-in",
-      "body": "Ainda não há nada para mostrar, e isso é completamente normal. Assim que você tiver alguns check-ins, esta página se preenche sozinha: como seu humor e estresse se movem, o que tende a ajudar você, e o quanto você avançou.",
+      "body": "Depois de alguns check-ins, verá aqui o seu mês.",
       "cta": "Faça seu primeiro check-in"
     },
     "recovery": {
@@ -1483,7 +1483,7 @@
       },
       "planToday": {
         "title": "O seu plano para hoje",
-        "body": "Comece com um check-in de 30 segundos. Os passos de hoje estão por baixo. Marque-os à medida que avança."
+        "body": "Comece com um check-in curto. Depois mostramos um pequeno passo de cada vez."
       },
       "whenHard": {
         "title": "Quando algo custa",
@@ -3685,7 +3685,7 @@
     "titleMoments": "Momentos",
     "back": "Início",
     "subtitle": "Ajuda curta e guiada para momentos difíceis comuns. Não está a passar por nenhum deles sem companhia.",
-    "captureBody": "Guarde um sentimento, um pensamento ou uma vitória.",
+    "captureBody": "O que tiver em mente.",
     "subtitlePlain": "Ajuda para agora. Escolha o que se adequa.",
     "urgent": "Precisa de ajuda urgente?"
   },

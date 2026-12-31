@@ -951,7 +951,7 @@
     },
     "emptyState": {
       "title": "Twój postęp zaczyna się od jednego check-inu",
-      "body": "Nie ma jeszcze nic do pokazania, i to jest zupełnie w porządku. Gdy zbierzesz kilka check-inów, ta strona sama się uzupełni: jak zmienia się Twój nastrój i stres, co Ci zwykle pomaga i jak daleko zaszedłeś/aś.",
+      "body": "Po kilku check-inach zobaczysz tu swój miesiąc.",
       "cta": "Zrób swój pierwszy check-in"
     },
     "recovery": {
@@ -1492,7 +1492,7 @@
       },
       "planToday": {
         "title": "Twój plan na dziś",
-        "body": "Zacznij od 30-sekundowego check-inu. Pod nim są Twoje kroki na dziś. Odhaczaj je po kolei."
+        "body": "Zacznij od krótkiego check-inu. Potem pokażemy Ci po jednym małym kroku naraz."
       },
       "whenHard": {
         "title": "Gdy coś jest trudne",
@@ -3712,7 +3712,7 @@
     "titleMoments": "Chwile",
     "back": "Ekran główny",
     "subtitle": "Krótka pomoc z przewodnikiem na częste trudne chwile. W żadnej z nich nie jest tak, że tylko Ty to przeżywasz.",
-    "captureBody": "Zachowaj uczucie, myśl lub mały sukces.",
+    "captureBody": "Cokolwiek masz na myśli.",
     "subtitlePlain": "Pomoc na teraz. Wybierz to, co pasuje.",
     "urgent": "Potrzebujesz pilnej pomocy?"
   },

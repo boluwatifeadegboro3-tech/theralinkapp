@@ -952,7 +952,7 @@
     },
     "emptyState": {
       "title": "Ihr Fortschritt beginnt mit einem Check-in",
-      "body": "Es gibt noch nichts zu zeigen, und das ist völlig in Ordnung. Sobald Sie ein paar Check-ins haben, füllt sich diese Seite von selbst: wie sich Ihre Stimmung und Ihr Stress verändern, was Ihnen tendenziell hilft, und wie weit Sie gekommen sind.",
+      "body": "Nach ein paar Check-ins sehen Sie hier Ihren Monat.",
       "cta": "Machen Sie Ihren ersten Check-in"
     },
     "recovery": {
@@ -1483,7 +1483,7 @@
       },
       "planToday": {
         "title": "Dein Plan für heute",
-        "body": "Beginne mit einem 30-Sekunden-Check-in. Deine Schritte für heute stehen darunter. Hake sie nach und nach ab."
+        "body": "Beginne mit einem kurzen Check-in. Danach zeigen wir dir immer nur einen kleinen Schritt."
       },
       "whenHard": {
         "title": "Wenn etwas schwer ist",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Moments",
     "back": "Startseite",
     "subtitle": "Kurze angeleitete Hilfe für häufige schwere Momente. Sie sind damit in keinem davon allein.",
-    "captureBody": "Speichern Sie ein Gefühl, einen Gedanken oder einen Erfolg.",
+    "captureBody": "Was auch immer Sie beschäftigt.",
     "subtitlePlain": "Hilfe für jetzt gerade. Wählen Sie, was passt.",
     "urgent": "Brauchen Sie dringend Hilfe?"
   },

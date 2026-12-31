@@ -37,6 +37,22 @@ describe("PrivacySettingsPage", () => {
     expect(screen.getByRole("switch", { name: /Saved moments/ })).not.toBeChecked();
   });
 
+  it.each([[true, false], [false, true]])("says there is no therapist yet only when that is known (connected: %s)", async (connected, said) => {
+    maybeSingle.mockResolvedValue({ data: null, error: null });
+    rpc.mockResolvedValue({ data: { decided: true, connected, has_saved: false }, error: null });
+    render(<PrivacySettingsPage />);
+    await screen.findByRole("switch", { name: /Check-ins/ });
+    expect(!!screen.queryByText(/You have no therapist here yet/)).toBe(said);
+  });
+
+  it("does not claim there is no therapist when that could not be read", async () => {
+    maybeSingle.mockResolvedValue({ data: null, error: null });
+    rpc.mockResolvedValue({ data: null, error: { message: "x" } });
+    render(<PrivacySettingsPage />);
+    await screen.findByRole("switch", { name: /Check-ins/ });
+    expect(screen.queryByText(/You have no therapist here yet/)).toBeNull();
+  });
+
   it("turns a type off through the database and keeps saved choices", async () => {
     maybeSingle.mockResolvedValue({ data: { share_check_ins: true, share_practices: false, share_moments: true }, error: null });
     render(<PrivacySettingsPage />);

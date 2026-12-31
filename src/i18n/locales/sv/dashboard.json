@@ -1275,7 +1275,7 @@
     },
     "emptyState": {
       "title": "Dina framsteg börjar med en incheckning",
-      "body": "Det finns inget att visa än, och det är helt okej. När du har några incheckningar fylls denna sida i på egen hand: hur ditt humör och din stress rör sig, vad som tenderar att hjälpa dig, och hur långt du har kommit.",
+      "body": "Efter några incheckningar ser du din månad här.",
       "cta": "Gör din första incheckning"
     },
     "recovery": {
@@ -1806,7 +1806,7 @@
       },
       "planToday": {
         "title": "Din plan för i dag",
-        "body": "Börja med en incheckning på 30 sekunder. Dina steg för i dag finns nedanför. Bocka av dem efter hand."
+        "body": "Börja med en kort incheckning. Sedan visar vi ett litet steg i taget."
       },
       "whenHard": {
         "title": "När något är svårt",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Stunder",
     "back": "Hem",
     "subtitle": "Kort vägledd hjälp för vanliga svåra stunder. Du är inte ensam i någon av dem.",
-    "captureBody": "Spara en känsla, en tanke eller en framgång.",
+    "captureBody": "Vad du än har på hjärtat.",
     "subtitlePlain": "Hjälp för just nu. Välj det som passar.",
     "urgent": "Behöver du akut hjälp?"
   },

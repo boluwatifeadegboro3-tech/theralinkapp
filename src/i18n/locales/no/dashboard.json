@@ -1275,7 +1275,7 @@
     },
     "emptyState": {
       "title": "Fremgangen din starter med én innsjekking",
-      "body": "Det er ingenting å vise ennå, og det er helt greit. Når du har noen innsjekkinger, fylles denne siden ut av seg selv: hvordan humøret og stresset ditt beveger seg, hva som har en tendens til å hjelpe deg, og hvor langt du har kommet.",
+      "body": "Etter noen innsjekkinger ser du måneden din her.",
       "cta": "Ta din første innsjekking"
     },
     "recovery": {
@@ -1806,7 +1806,7 @@
       },
       "planToday": {
         "title": "Din plan for i dag",
-        "body": "Start med en innsjekking på 30 sekunder. Stegene for i dag ligger under. Kryss dem av etter hvert."
+        "body": "Start med en kort innsjekking. Så viser vi deg ett lite steg om gangen."
       },
       "whenHard": {
         "title": "Når noe er vanskelig",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Øyeblikk",
     "back": "Hjem",
     "subtitle": "Kort, veiledet hjelp for vanlige tunge stunder. Du er ikke alene om noen av dem.",
-    "captureBody": "Lagre en følelse, en tanke eller en seier.",
+    "captureBody": "Det du har på hjertet.",
     "subtitlePlain": "Hjelp for akkurat nå. Velg det som passer.",
     "urgent": "Trenger du hjelp raskt?"
   },

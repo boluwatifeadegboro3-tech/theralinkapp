@@ -1275,7 +1275,7 @@
     },
     "emptyState": {
       "title": "Edistymisesi alkaa yhdestä tilannekatsauksesta",
-      "body": "Täällä ei ole vielä mitään näytettävää, ja se on täysin ok. Kun sinulla on muutama tilannekatsaus, tämä sivu täyttyy itsestään: miten mielialasi ja stressisi liikkuvat, mikä tapaa auttaa sinua ja kuinka pitkälle olet tullut.",
+      "body": "Muutaman tilannekatsauksen jälkeen näet kuukautesi täällä.",
       "cta": "Tee ensimmäinen tilannekatsauksesi"
     },
     "recovery": {
@@ -1806,7 +1806,7 @@
       },
       "planToday": {
         "title": "Suunnitelmasi tälle päivälle",
-        "body": "Aloita 30 sekunnin tilannekatsauksella. Päivän askeleet ovat sen alla. Rastita ne sitä mukaa kuin etenet."
+        "body": "Aloita lyhyellä tilannekatsauksella. Sitten näytämme yhden pienen askeleen kerrallaan."
       },
       "whenHard": {
         "title": "Kun jokin on vaikeaa",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Hetket",
     "back": "Etusivu",
     "subtitle": "Lyhyttä ohjattua apua tavallisiin vaikeisiin hetkiin. Et ole yksin yhdenkään kanssa.",
-    "captureBody": "Tallenna tunne, ajatus tai onnistuminen.",
+    "captureBody": "Mitä tahansa mielessäsi on.",
     "subtitlePlain": "Apua juuri nyt. Valitse sopiva.",
     "urgent": "Tarvitsetko kiireellistä apua?"
   },

@@ -951,7 +951,7 @@
     },
     "emptyState": {
       "title": "Vos progrès commencent par un bilan",
-      "body": "Il n'y a encore rien à montrer, et c'est tout à fait normal. Une fois que vous aurez quelques bilans, cette page se remplira d'elle-même : comment évoluent votre humeur et votre stress, ce qui a tendance à vous aider, et le chemin parcouru.",
+      "body": "Après quelques check-ins, vous verrez votre mois ici.",
       "cta": "Faites votre premier bilan"
     },
     "recovery": {
@@ -1482,7 +1482,7 @@
       },
       "planToday": {
         "title": "Votre plan du jour",
-        "body": "Commencez par un check-in de 30 secondes. Vos étapes du jour sont juste en dessous. Cochez-les au fur et à mesure."
+        "body": "Commencez par un court check-in. Ensuite, nous vous montrons une petite étape à la fois."
       },
       "whenHard": {
         "title": "Quand quelque chose est difficile",
@@ -3683,7 +3683,7 @@
     "titleMoments": "Moments",
     "back": "Accueil",
     "subtitle": "Une courte aide guidée pour les moments difficiles courants. Pour aucun d'eux, vous n'avez à rester sans aide.",
-    "captureBody": "Gardez une émotion, une pensée ou une petite victoire.",
+    "captureBody": "Ce que vous avez en tête.",
     "subtitlePlain": "De l'aide tout de suite. Choisissez ce qui convient.",
     "urgent": "Besoin d'une aide urgente ?"
   },

@@ -6347,5 +6347,6 @@
   "Leave any time": "いつでもやめられます",
   "Either of you can disconnect": "どちらからでも接続を解除できます",
   "Progress | Theralink": "進み具合 | Theralink",
-  "Progress": "進み具合"
+  "Progress": "進み具合",
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "ここにはまだ担当のセラピストがいません。つながった場合、セラピストが見られるのはこの内容です。いつでも変更できます。"
 }

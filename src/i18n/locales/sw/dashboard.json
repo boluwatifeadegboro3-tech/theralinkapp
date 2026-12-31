@@ -1275,7 +1275,7 @@
     },
     "emptyState": {
       "title": "Maendeleo yako yanaanza na kujisajili moja",
-      "body": "Hakuna cha kuonyesha bado, na hiyo ni sawa kabisa. Mara utakapokuwa na kujisajili chache, ukurasa huu unajaa peke yake: jinsi hisia yako na msongo vinavyobadilika, kinachokusaidia, na umbali ulioufikia.",
+      "body": "Baada ya kujisajili mara chache, utaona mwezi wako hapa.",
       "cta": "Fanya kujisajili chako cha kwanza"
     },
     "recovery": {
@@ -1806,7 +1806,7 @@
       },
       "planToday": {
         "title": "Mpango wako wa leo",
-        "body": "Anza kwa kujisajili kwa sekunde 30. Hatua zako za leo ziko chini yake. Ziwekee alama unapoendelea."
+        "body": "Anza kwa kujisajili kwa muda mfupi. Kisha tunakuonyesha hatua moja ndogo kwa wakati mmoja."
       },
       "whenHard": {
         "title": "Jambo linapokuwa gumu",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Nyakati",
     "back": "Nyumbani",
     "subtitle": "Msaada mfupi wenye mwongozo kwa nyakati ngumu za kawaida. Hauko peke yako katika yoyote kati yazo.",
-    "captureBody": "Hifadhi hisia, wazo au ushindi.",
+    "captureBody": "Chochote kilicho akilini mwako.",
     "subtitlePlain": "Msaada wa sasa hivi. Chagua kinachofaa.",
     "urgent": "Unahitaji msaada wa haraka?"
   },
