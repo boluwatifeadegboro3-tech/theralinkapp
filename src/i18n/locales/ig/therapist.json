@@ -986,14 +986,6 @@
     "previewQuiet": "Akwụsịtụrụ ozi site na {{from}} ruo {{to}}.",
     "previewHelp": "N'ihe mberede, jiri Nweta enyemaka ugbu a."
   },
-  "caseloadHealth": {
-    "heading": "Ahụike Ndị Ahịa",
-    "active": "Na-arụ Ọrụ",
-    "improving": "Na-emelite",
-    "atRisk": "N'ihe Egwu",
-    "disengaged": "Esiteghị Aka",
-    "viewDisengagedAria": "Hụ ndị ahịa {{count}} esiteghị aka"
-  },
   "clientNudgeCard": {
     "title": "Zipu mkpali",
     "triggerSuggested": "A tụrụ aro n'ihi na nnyocha ha ikpeazụ gosiri {{trigger}}. Ọ nweghị ihe ga-ezipu ruo mgbe ị pịara zipu.",
@@ -1342,7 +1334,6 @@
     "riskFlags": "Ọkọlọtọ ihe egwu",
     "homeworkCompletion": "Imezu ọrụ ụlọ",
     "sessionsThisWeek": "Nnọkọ izu a",
-    "highlyEngaged": "Na-etinye aka nke ukwuu",
     "avgLatestMood": "Mmụọ ikpeazụ nkezi",
     "scaleHint": "ọnụ ọgụgụ 1–10",
     "footerNote": "Ngosi ngbakọ naanị. Iji nyochaa onye ahịa ọ bụla, meghee profaịlụ ha site na nlele Ndị Ahịa.",

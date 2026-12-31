@@ -982,14 +982,6 @@
     "previewQuiet": "I messaggi sono in pausa dalle {{from}} alle {{to}}.",
     "previewHelp": "In caso di emergenza, usa Chiedi aiuto ora."
   },
-  "caseloadHealth": {
-    "heading": "Salute del Carico Clienti",
-    "active": "Attivi",
-    "improving": "In miglioramento",
-    "atRisk": "A Rischio",
-    "disengaged": "Disimpegnati",
-    "viewDisengagedAria": "Vedi {{count}} clienti non più attivi"
-  },
   "clientNudgeCard": {
     "title": "Invia un sollecito",
     "triggerSuggested": "Suggerito perché il loro ultimo check-in ha mostrato {{trigger}}. Niente viene inviato finché non premi invia.",
@@ -1358,7 +1350,6 @@
     "riskFlags": "Segnalazioni di rischio",
     "homeworkCompletion": "Completamento dei compiti",
     "sessionsThisWeek": "Sessioni questa settimana",
-    "highlyEngaged": "Molto coinvolti",
     "avgLatestMood": "Umore medio più recente",
     "scaleHint": "scala 1–10",
     "footerNote": "Solo vista aggregata. Per approfondire un singolo cliente, apri il suo profilo dalla vista Clienti.",

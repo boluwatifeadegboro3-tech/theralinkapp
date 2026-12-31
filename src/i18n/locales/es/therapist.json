@@ -982,14 +982,6 @@
     "previewQuiet": "Los mensajes están en pausa de {{from}} a {{to}}.",
     "previewHelp": "En una emergencia, usa Obtener ayuda ahora."
   },
-  "caseloadHealth": {
-    "heading": "Salud de la Cartera de Clientes",
-    "active": "Activos",
-    "improving": "Mejorando",
-    "atRisk": "En Riesgo",
-    "disengaged": "Desconectados",
-    "viewDisengagedAria": "Ver {{count}} clientes sin actividad"
-  },
   "clientNudgeCard": {
     "title": "Enviar un aviso",
     "triggerSuggested": "Sugerido porque su último registro mostró {{trigger}}. No se envía nada hasta que presiones enviar.",
@@ -1358,7 +1350,6 @@
     "riskFlags": "Alertas de riesgo",
     "homeworkCompletion": "Finalización de tareas",
     "sessionsThisWeek": "Sesiones esta semana",
-    "highlyEngaged": "Altamente comprometidos",
     "avgLatestMood": "Ánimo prom. más reciente",
     "scaleHint": "escala de 1 a 10",
     "footerNote": "Solo vista agregada. Para profundizar en un cliente individual, abre su perfil desde la vista de Clientes.",

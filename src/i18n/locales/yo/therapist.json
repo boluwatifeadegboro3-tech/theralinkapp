@@ -986,14 +986,6 @@
     "previewQuiet": "Àwọn ìránṣẹ́ dúró láti {{from}} sí {{to}}.",
     "previewHelp": "Ní ìgbà pàjáwìrì, lo Gba ìrànlọ́wọ́ báyìí."
   },
-  "caseloadHealth": {
-    "heading": "Ìlera Àkójọ Alábàárà",
-    "active": "Ń Ṣiṣẹ́",
-    "improving": "Ń Dára Sí I",
-    "atRisk": "Wà Nínú Ewu",
-    "disengaged": "Kò Kópa Mọ́",
-    "viewDisengagedAria": "Wo alábàárà {{count}} tí kò kópa mọ́"
-  },
   "clientNudgeCard": {
     "title": "Fi Ìtulẹ̀ Ránṣẹ́",
     "triggerSuggested": "A dámọ̀ràn nítorí pé ìyẹ̀wò-ìpò kẹ́yìn wọn fihàn {{trigger}}. Kò sí ohun tí a óò fi ránṣẹ́ títí tí o bá tẹ fi ránṣẹ́.",
@@ -1342,7 +1334,6 @@
     "riskFlags": "Àwọn Àmì Ewu",
     "homeworkCompletion": "Ìparí Ìṣẹ́ Àṣẹ́nilọ́wọ́",
     "sessionsThisWeek": "Àwọn Ìpàdé Ní Ọ̀sẹ̀ Yìí",
-    "highlyEngaged": "Ń Kópa Gidigidi",
     "avgLatestMood": "Ìwọ̀n Ìmọ̀lára Tí Ó Kẹ́yìn",
     "scaleHint": "Ìwọ̀n 1–10",
     "footerNote": "Ìwòye àkópọ̀ nìkan. Láti wo inú alábàárà kan, ṣí ìwé àkọsílẹ̀ wọn láti ìwòye Àwọn Alábàárà.",

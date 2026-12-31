@@ -35,6 +35,7 @@ const BASE_TABLES: TableRows = {
   profiles: [PROFILE_ROW],
   user_roles: [{ user_id: CLIENT_USER.id, role: 'user' }],
   user_preferences: [{ user_id: CLIENT_USER.id, language: 'en' }],
+  app_pause_state: [{ key: 'pause_circles', enabled: false }],
 };
 
 async function expectNoHorizontalOverflow(page: Page) {

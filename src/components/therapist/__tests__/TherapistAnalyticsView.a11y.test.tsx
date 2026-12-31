@@ -14,7 +14,6 @@ const clients: Client[] = [
     profile: { nickname: "Jordan" },
     hasRiskFlag: true,
 
-    engagementLevel: "high",
     lastCheckIn: { mood_int: 5, stress_int: 5, created_at: new Date().toISOString() },
   },
 ];
@@ -33,7 +32,7 @@ const assignments: Assignment[] = [
 ];
 
 describe("TherapistAnalyticsView accessibility", () => {
-  it("has no axe violations with caseload metrics, no-show rate and health bars shown", async () => {
+  it("has no axe violations with caseload metrics, and no-show rate shown", async () => {
     const { container } = render(
       <TherapistAnalyticsView
         activeClients={clients}
@@ -43,6 +42,8 @@ describe("TherapistAnalyticsView accessibility", () => {
       />,
     );
     expect(screen.queryByText(/mood/i)).not.toBeInTheDocument();
+    // Whether someone checks in says nothing about how they are doing.
+    expect(screen.queryByText(/engaged/i)).not.toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

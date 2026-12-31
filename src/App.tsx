@@ -94,7 +94,6 @@ const NotFound = lazyWithRetry(() => import("./pages/NotFound"), FIRST_SCREEN);
 const FocusAreas = lazyWithRetry(() => import("./pages/FocusAreas"));
 const AITransparency = lazyWithRetry(() => import("./pages/AITransparency"));
 const Memory = lazyWithRetry(() => import("./pages/Memory"));
-const EveningRitual = lazyWithRetry(() => import("./pages/EveningRitual"));
 const Therapist = lazyWithRetry(() => import("./pages/Therapist"));
 const TherapistWelcome = lazyWithRetry(() => import("./pages/TherapistWelcome"));
 const TherapistDemoClient = lazyWithRetry(() => import("./pages/TherapistDemoClient"));
@@ -109,7 +108,6 @@ const BecomeTherapist = lazyWithRetry(() => import("./pages/BecomeTherapist"));
 const TherapistPending = lazyWithRetry(() => import("./pages/TherapistPending"));
 const AppGuide = lazyWithRetry(() => import("./pages/AppGuide"));
 const PrivacyPolicy = lazyWithRetry(() => import("./pages/PrivacyPolicy"));
-const StabilitySprint = lazyWithRetry(() => import("./pages/StabilitySprint"));
 const Unsubscribe = lazyWithRetry(() => import("./pages/Unsubscribe"));
 const EmailUnsubscribe = lazyWithRetry(() => import("./pages/EmailUnsubscribe"));
 const Terms = lazyWithRetry(() => import("./pages/Terms"));
@@ -121,7 +119,6 @@ const JournalNewEntry = lazyWithRetry(() => import("./pages/JournalNewEntry"));
 const JournalEntryPage = lazyWithRetry(() => import("./pages/JournalEntryPage"));
 const Contact = lazyWithRetry(() => import("./pages/Contact"));
 const TryItNow = lazyWithRetry(() => import("./pages/TryItNow"));
-const Reset = lazyWithRetry(() => import("./pages/Reset"));
 const SupportTickets = lazyWithRetry(() => import("./pages/SupportTickets"));
 const JoinTherapist = lazyWithRetry(() => import("./pages/JoinTherapist"));
 const JoinTherapistInvite = lazyWithRetry(() => import("./pages/JoinTherapistInvite"));
@@ -453,7 +450,7 @@ const router = createBrowserRouter(
         { path: "/focus/steps", element: <RequireAuth><FocusSteps /></RequireAuth> },
         { path: "/focus/action/:id", element: <RequireAuth><FocusAction /></RequireAuth> },
         { path: "/journal", element: <Navigate to="/history" replace /> },
-        { path: "/sprint", element: <StabilitySprint /> },
+        { path: "/sprint", element: <Navigate to="/dashboard" replace /> },
         { path: "/growth", element: <Navigate to="/progress" replace /> },
         { path: "/reflections", element: <Navigate to="/history?tab=checkins" replace /> },
         { path: "/activity", element: <Navigate to="/history" replace /> },
@@ -472,7 +469,7 @@ const router = createBrowserRouter(
         { path: "/journal/entry/:id", element: <RequireAuth><JournalEntryPage /></RequireAuth> },
         { path: "/contact", element: <Contact /> },
         { path: "/try", element: <TryItNow /> },
-        { path: "/reset", element: <Reset /> },
+        { path: "/reset", element: <Navigate to="/moments/anxious" replace /> },
         { path: "/support/tickets", element: <SupportTickets /> },
         { path: "/join/:token", element: <JoinTherapist /> },
         { path: "/join-therapist", element: <JoinTherapistInvite /> },
@@ -502,7 +499,7 @@ const router = createBrowserRouter(
         { path: "/focus/new", element: <WellbeingGoalNew /> },
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <RequireAuth><Memory /></RequireAuth> },
-        { path: "/ritual/evening", element: <RequireAuth><EveningRitual /></RequireAuth> },
+        { path: "/ritual/evening", element: <Navigate to="/moments/cant-sleep" replace /> },
         { path: "/library", element: <PausedGate area="library"><Library /></PausedGate> },
         { path: "/library/:guideId", element: <Library /> },
         // The 4-week plan was removed: Today's focus gives the daily step.

@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "Ka ce kana son taimako wajen tunani. Rubuta shi na iya warware shi.",
           "cta": "Buɗe diary"
         },
-        "evening_ritual": {
-          "title": "Gajeren shirin yamma",
-          "detail": "Rufe ranar a hankali don gobe ta samu inda za ta sauka.",
-          "titlePrefersRest": "Ba kanka izinin hutawa",
-          "detailPrefersRest": "Hutawa na ƙima a matsayin yin wani abu akai. Rufewar rana mai taushi.",
-          "cta": "Buɗe shirin yamma"
-        },
         "capture_win": {
           "title": "Kama abin da yake aiki",
           "detail": "Rubuta abin da ya taimaka yau don ka iya komawa zuwa gareshi a kwanaki masu wahala.",
@@ -1156,6 +1149,13 @@
           "title": "Gajeren rajistar diary",
           "detail": "Sa ƴan kalmomi akan abin da ke zuga hankalinka.",
           "cta": "Buɗe diary"
+        },
+        "rest_tonight": {
+          "title": "Natsu don barci",
+          "detail": "Rufe ranar a hankali don gobe ta samu inda za ta sauka.",
+          "titlePrefersRest": "Ba kanka izinin hutawa",
+          "detailPrefersRest": "Hutawa na ƙima a matsayin yin wani abu akai. Rufewar rana mai taushi.",
+          "cta": "Fara"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "Ba a iya loda ƙarin shigarwa ba",
     "loadError": "Ba a iya loda tarihinka ba. Duba haɗin yanar gizonka ka sake gwadawa."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Mataki 1 na 3 · kusan minti ɗaya",
-        "title": "Me ya sauka yau?",
-        "helper": "Abu guda. ƙanana ko babba. wanda kake ɗauke dashi daga yau.",
-        "placeholder": "Taron da ya gajiyar dani. Dariyar da nake buƙata. Wani abu da aboki ya faɗa…"
-      },
-      "soft": {
-        "eyebrow": "Mataki 2 na 3",
-        "title": "Ina za ka iya zama da ƴan taushi fiye da kanka yau da dare?",
-        "helper": "Ba gyara ba. Kawai ƙanana kyautatuwa.",
-        "placeholder": "Tsallake wankan kwanon. Waya a wani ɗaki dabam. Kwanciya da wuri."
-      },
-      "tomorrow": {
-        "eyebrow": "Mataki 3 na 3",
-        "title": "Mene ne mafi ƙasan abu na gaba gobe?",
-        "helper": "Jimla guda. Ba duk jerin ba.",
-        "placeholder": "Amsa wannan imel guda. Sha ruwa kafin kofi."
-      }
-    },
-    "labels": {
-      "arrived": "Me Ya Sauka",
-      "soft": "Zama Mai Taushi Fiye",
-      "tomorrow": "Gobe"
-    },
-    "saveFailed": "Ba a iya ajiye tunanin yau da dare ba",
-    "saved": "An ajiye zuwa tarihinka",
-    "back": "Baya",
-    "skip": "Tsallake",
-    "closing": "Ana rufewa…",
-    "closeTheDay": "Rufe Ranar",
-    "next": "Na Gaba",
-    "doneTitle": "Hakan ya ishe don yau da dare.",
-    "doneBody": "Ka rufe ranar. Yi barci lokacin da za ka iya.",
-    "seeInHistory": "Duba shi a tarihinka",
-    "backToDashboard": "Koma zuwa dashboard",
-    "stepProgress": "Mataki na {{current}} cikin {{total}}",
-    "unsavedWhat": "amsoshinka ga tambayoyin daren yau"
-  },
   "focusAreasCard": {
     "title": "Wuraren Mayar Hankalinka",
     "edit": "Gyara",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "An Daidaita Bayani",
     "dataSyncedDescription": "Rajista {{count}} an daidaita cikin nasara.",
     "dataSyncedDescription_plural": "Rajistoci {{count}} an daidaita cikin nasara."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Rana {{day}}",
-    "intensityLow": "Ƙasa",
-    "intensityMedium": "Matsakaici",
-    "intensityHigh": "Babba",
-    "day1": {
-      "instructions": "Jera har zuwa abubuwa 3 wanda da gaske suke matsa maka lamba yanzu. Yi alama kowanne da ƙarfinsa.",
-      "placeholder": "Me ke matsa maka lamba?",
-      "add": "Ƙara"
-    },
-    "day2": {
-      "startBreathing": "Fara Numfashi",
-      "continue": "Ci Gaba",
-      "completedCycles": "✓ Aiki mai kyau na kammala duk zagaye 4!"
-    },
-    "day3": {
-      "instructions": "Wane tunani mara kyau yake ci gaba da dawowa? Rubuta tunanin na kai tsaye wanda yake maimaitawa.",
-      "placeholder": "misali, 'Ban isa ba' ko 'Babu komai da yake aiki'",
-      "followUp": "Za ka yi aiki da wannan tunani kuma gobe."
-    },
-    "day4": {
-      "instructions": "Ɗauki tunanin mara kyau da ka gano jiya kuma gina madadin daidaitacce.",
-      "originalThoughtLabel": "Tunanin Asali",
-      "originalThoughtPlaceholder": "Tunanin mara kyau na kai tsaye...",
-      "balancedAlternativeLabel": "Madadin Daidaitacce",
-      "balancedAlternativePlaceholder": "Hanya mafi gaskiya da daidaitacce ta ganin wannan..."
-    },
-    "day5": {
-      "instructions": "Gano abin da ke jawo maka na musamman. Wane yanayi, mutane, ko abubuwa suke kunna amsar matsin lambarka?",
-      "placeholder": "Ƙara abin jawo...",
-      "add": "Ƙara"
-    },
-    "day6": {
-      "instructions": "Rubuta abin da mai sukar cikinka yake faɗa, sai ka sake rubuta shi da tausayi.",
-      "innerCriticLabel": "Mai sukar cikinka na cewa...",
-      "innerCriticPlaceholder": "misali, 'Koyaushe kana ɓata abubuwa'",
-      "compassionateRewriteLabel": "Sake Rubutawa Da Tausayi",
-      "compassionateRewritePlaceholder": "misali, 'Kana yin mafi kyau da za ka yi a yanayi mai wahala'"
-    },
-    "day7": {
-      "instructions": "Ka wuce ta mako! Mu yi tunani akan abin da ya canza.",
-      "questions": [
-        "Me ya ba ka mamaki wannan mako?",
-        "Wane atisaye ya taimaka fiye?",
-        "Me za ka ci gaba da yi?"
-      ]
-    },
-    "finalReflectionLabel": "Tunani Na Ƙarshe",
-    "optionalThoughtsLabel": "Wani tunani? (na zaɓi)",
-    "reflectionPlaceholder": "Rubuta duk abin da kake son tunawa…",
-    "saving": "Ana ajiyewa...",
-    "completeSprint": "Kammala Sprint",
-    "completeDay": "Kammala Rana",
-    "thoughtPrefix": "Tunani: {{thought}}",
-    "reframedPrefix": "Asali: {{original}} → An Sake Tsara: {{reframed}}",
-    "triggersPrefix": "Abubuwan Jawo: {{triggers}}",
-    "criticCompassionPrefix": "Mai Suka: {{critic}} → Tausayi: {{compassion}}"
   },
   "focusContext": {
     "title": "Gajeren Tambaya",

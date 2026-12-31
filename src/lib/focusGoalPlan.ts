@@ -47,7 +47,7 @@ const DAILY: Record<string, PlanStep[]> = {
   mood: [
     { when: 'Morning', title: 'Two-minute check-in', why: 'Tracks your mood so change is real, not guessed.', minutes: 2, to: '/check-in' },
     { when: 'Afternoon', title: 'One small enjoyable thing', why: 'Low mood lifts with action first, motivation after.', minutes: 10, to: '/moments/low' },
-    { when: 'Evening', title: 'Evening wind-down', why: 'Notices what went okay today.', minutes: 5, to: '/ritual/evening' },
+    { when: 'Evening', title: 'Write down what is on your mind', why: 'Gets loose ends out of your head.', minutes: 5, to: '/journal/new' },
   ],
   stress: [
     { when: 'Morning', title: 'Two-minute check-in', why: 'Shows your stress level against your starting point.', minutes: 2, to: '/check-in' },
@@ -57,7 +57,7 @@ const DAILY: Record<string, PlanStep[]> = {
   energy: [
     { when: 'Morning', title: 'Two-minute check-in', why: 'Tracks energy so you can see what moves it.', minutes: 2, to: '/check-in' },
     { when: 'Afternoon', title: 'Cold reset', why: 'A quick physical lift instead of more caffeine.', minutes: 2, to: '/tools/cold-reset' },
-    { when: 'Evening', title: 'Evening wind-down', why: 'Better rest tonight means more energy tomorrow.', minutes: 5, to: '/ritual/evening' },
+    { when: 'Evening', title: 'Can\'t sleep guide', why: 'Better rest tonight means more energy tomorrow.', minutes: 8, to: '/moments/cant-sleep' },
   ],
   sleep: [
     { when: 'Morning', title: 'Two-minute check-in', why: 'Records how you slept last night.', minutes: 2, to: '/check-in' },
@@ -67,7 +67,7 @@ const DAILY: Record<string, PlanStep[]> = {
   emotional: [
     { when: 'Morning', title: 'Two-minute check-in', why: 'Shows how steady you feel over time.', minutes: 2, to: '/check-in' },
     { when: 'When feelings hit', title: 'Name it to tame it', why: 'Naming a feeling reduces its intensity.', minutes: 3, to: '/tools/name-it' },
-    { when: 'Evening', title: 'Evening wind-down', why: 'Notices what helped today.', minutes: 5, to: '/ritual/evening' },
+    { when: 'Evening', title: 'Write down what is on your mind', why: 'Gets loose ends out of your head.', minutes: 5, to: '/journal/new' },
   ],
 };
 

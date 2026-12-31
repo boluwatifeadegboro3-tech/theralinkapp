@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "Anda berkata anda mahukan bantuan untuk memikirkannya. Menulisnya boleh meleraikannya.",
           "cta": "Buka jurnal"
         },
-        "evening_ritual": {
-          "title": "Rutin petang yang ringkas",
-          "detail": "Tutup hari dengan lembut supaya hari esok ada tempat untuk bermula.",
-          "titlePrefersRest": "Beri kebenaran kepada diri anda untuk berehat",
-          "detailPrefersRest": "Berehat juga dikira sebagai melakukan sesuatu. Penutup hari yang lembut.",
-          "cta": "Buka rutin petang"
-        },
         "capture_win": {
           "title": "Simpan apa yang berkesan",
           "detail": "Catat apa yang membantu hari ini supaya anda boleh kembali kepadanya pada hari-hari yang lebih sukar.",
@@ -1156,6 +1149,13 @@
           "title": "Nota jurnal ringkas",
           "detail": "Berikan beberapa perkataan kepada apa yang ada dalam fikiran anda.",
           "cta": "Buka jurnal"
+        },
+        "rest_tonight": {
+          "title": "Bertenang untuk tidur",
+          "detail": "Tutup hari dengan lembut supaya hari esok ada tempat untuk bermula.",
+          "titlePrefersRest": "Beri kebenaran kepada diri anda untuk berehat",
+          "detailPrefersRest": "Berehat juga dikira sebagai melakukan sesuatu. Penutup hari yang lembut.",
+          "cta": "Mula"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "Tidak dapat memuatkan lebih banyak catatan",
     "loadError": "Tidak dapat memuatkan sejarah anda. Periksa sambungan anda dan cuba lagi."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Langkah 1 daripada 3 · kira-kira seminit",
-        "title": "Apakah yang terkesan hari ini?",
-        "helper": "Satu perkara, kecil atau besar, yang anda bawa keluar daripada hari ini.",
-        "placeholder": "Mesyuarat yang meletihkan saya. Gelak ketawa yang saya perlukan. Sesuatu yang dikatakan oleh kawan…"
-      },
-      "soft": {
-        "eyebrow": "Langkah 2 daripada 3",
-        "title": "Di manakah anda boleh berlembut sedikit dengan diri sendiri malam ini?",
-        "helper": "Bukan penyelesaian. Hanya satu kebaikan kecil.",
-        "placeholder": "Tinggalkan pinggan mangkuk. Letak telefon di bilik lain. Tidur lebih awal."
-      },
-      "tomorrow": {
-        "eyebrow": "Langkah 3 daripada 3",
-        "title": "Apakah perkara terkecil seterusnya esok?",
-        "helper": "Satu ayat. Bukan seluruh senarai.",
-        "placeholder": "Balas satu e-mel itu. Minum air sebelum kopi."
-      }
-    },
-    "labels": {
-      "arrived": "Apa yang terkesan",
-      "soft": "Berlembut dengan diri",
-      "tomorrow": "Esok"
-    },
-    "saveFailed": "Tidak dapat menyimpan renungan malam ini",
-    "saved": "Disimpan ke sejarah anda",
-    "back": "Kembali",
-    "skip": "Langkau",
-    "closing": "Sedang menutup…",
-    "closeTheDay": "Tutup hari",
-    "next": "Seterusnya",
-    "doneTitle": "Itu sudah memadai untuk malam ini.",
-    "doneBody": "Anda telah menutup hari. Tidurlah apabila anda boleh.",
-    "seeInHistory": "Lihat dalam sejarah anda",
-    "backToDashboard": "Kembali ke papan pemuka",
-    "stepProgress": "Langkah {{current}} daripada {{total}}",
-    "unsavedWhat": "jawapan anda kepada soalan malam ini"
-  },
   "focusAreasCard": {
     "title": "Bidang Fokus Anda",
     "edit": "Edit",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "Data disegerakkan",
     "dataSyncedDescription": "{{count}} semakan berjaya disegerakkan.",
     "dataSyncedDescription_plural": "{{count}} semakan berjaya disegerakkan."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Hari {{day}}",
-    "intensityLow": "Rendah",
-    "intensityMedium": "Sederhana",
-    "intensityHigh": "Tinggi",
-    "day1": {
-      "instructions": "Senaraikan sehingga 3 perkara yang benar-benar menekan anda sekarang. Tandakan setiap satu dengan intensitinya.",
-      "placeholder": "Apakah yang menekan anda?",
-      "add": "Tambah"
-    },
-    "day2": {
-      "startBreathing": "Mula Bernafas",
-      "continue": "Teruskan",
-      "completedCycles": "✓ Syabas kerana melengkapkan kesemua 4 kitaran!"
-    },
-    "day3": {
-      "instructions": "Apakah fikiran negatif yang terus kembali? Tuliskan fikiran automatik yang berulang-ulang.",
-      "placeholder": "cth. 'Saya tidak cukup baik' atau 'Tiada apa yang pernah menjadi'",
-      "followUp": "Anda akan bekerja dengan fikiran ini sekali lagi esok."
-    },
-    "day4": {
-      "instructions": "Ambil fikiran negatif yang anda kenal pasti semalam dan bina alternatif yang seimbang.",
-      "originalThoughtLabel": "Fikiran asal",
-      "originalThoughtPlaceholder": "Fikiran negatif automatik...",
-      "balancedAlternativeLabel": "Alternatif yang seimbang",
-      "balancedAlternativePlaceholder": "Cara yang lebih realistik dan seimbang untuk melihat perkara ini..."
-    },
-    "day5": {
-      "instructions": "Kenal pasti pencetus peribadi anda. Apakah situasi, orang atau peristiwa yang mengaktifkan tindak balas tekanan anda?",
-      "placeholder": "Tambah pencetus...",
-      "add": "Tambah"
-    },
-    "day6": {
-      "instructions": "Tuliskan apa yang dikatakan oleh pengkritik dalaman anda, kemudian tulis semula dengan belas kasihan.",
-      "innerCriticLabel": "Pengkritik dalaman berkata...",
-      "innerCriticPlaceholder": "cth. 'Kau selalu merosakkan semuanya'",
-      "compassionateRewriteLabel": "Tulisan semula penuh belas kasihan",
-      "compassionateRewritePlaceholder": "cth. 'Kau sedang melakukan yang terbaik dalam situasi yang sukar'"
-    },
-    "day7": {
-      "instructions": "Anda telah berjaya melalui minggu ini! Mari kita renungkan apa yang berubah.",
-      "questions": [
-        "Apakah yang mengejutkan anda minggu ini?",
-        "Latihan manakah yang paling membantu?",
-        "Apakah yang akan anda teruskan?"
-      ]
-    },
-    "finalReflectionLabel": "Renungan akhir",
-    "optionalThoughtsLabel": "Ada sebarang fikiran? (pilihan)",
-    "reflectionPlaceholder": "Tulis apa sahaja yang anda mahu ingat...",
-    "saving": "Menyimpan...",
-    "completeSprint": "Lengkapkan Pecutan",
-    "completeDay": "Lengkapkan Hari",
-    "thoughtPrefix": "Fikiran: {{thought}}",
-    "reframedPrefix": "Asal: {{original}} → Dibingkai semula: {{reframed}}",
-    "triggersPrefix": "Pencetus: {{triggers}}",
-    "criticCompassionPrefix": "Pengkritik: {{critic}} → Belas kasihan: {{compassion}}"
   },
   "focusContext": {
     "title": "Soalan ringkas",

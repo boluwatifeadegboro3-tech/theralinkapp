@@ -195,7 +195,7 @@ function computePredictiveFlags(
       journal: "/journal",
       reflection: "/journal",
       thought_challenge: "/therapeutic-tools",
-      ritual: "/ritual/evening",
+      ritual: "/moments/cant-sleep",
     };
     flags.helpful_before_routes = flags.helpful_tools
       .map((t) => routeMap[t] || "/therapeutic-tools")
@@ -311,8 +311,8 @@ function computeInsights(
         id: generateInsightId("pattern", "sleep_cluster"),
         type: "pattern",
         summary: "Sleep has been on your mind this week.",
-        detail: "Your words suggest rest is harder right now. The evening ritual is built for nights like this.",
-        route: "/ritual/evening",
+        detail: "Your words suggest rest is harder right now. The Can't sleep Moment is built for nights like this.",
+        route: "/moments/cant-sleep",
         dismissible: true,
         generated_at: now,
         confidence: 0.75,

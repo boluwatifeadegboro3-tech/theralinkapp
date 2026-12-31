@@ -139,7 +139,7 @@ describe("Library accessibility", () => {
     const { container } = render(<Library />, { initialEntries: ["/library?section=programmes"] });
     expect(await screen.findByRole("link", { name: "Sleep that comes more easily" })).toHaveAttribute("href", "/tracks?trackId=t-sleep");
     const tiles = within(screen.getByRole("list", { name: "Courses" })).getAllByRole("link").map((a) => a.textContent);
-    expect(tiles.slice(0, 2)).toEqual(["A week to get unstuck", "Grief comes in waves, not stages"]);
+    expect(tiles[0]).toBe("Grief comes in waves, not stages");
     expect(tiles).not.toContain("When home doesn't feel safe");
     expect(screen.getByRole("link", { name: "All courses" })).toHaveAttribute("href", "/library?section=programmes&group=all");
     expect(await axe(mainOf(container))).toHaveNoViolations();

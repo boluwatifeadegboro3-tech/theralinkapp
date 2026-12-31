@@ -982,14 +982,6 @@
     "previewQuiet": "{{from}} 至 {{to}} 暂停消息。",
     "previewHelp": "遇到紧急情况，请使用“立即获取帮助”。"
   },
-  "caseloadHealth": {
-    "heading": "客户负荷健康度",
-    "active": "活跃",
-    "improving": "正在改善",
-    "atRisk": "存在风险",
-    "disengaged": "参与度低",
-    "viewDisengagedAria": "查看 {{count}} 位参与度下降的客户"
-  },
   "clientNudgeCard": {
     "title": "发送提醒",
     "triggerSuggested": "根据对方最近一次签到显示的 {{trigger}} 而建议——在您点击发送之前，不会发送任何内容。",
@@ -1357,7 +1349,6 @@
     "riskFlags": "风险标记",
     "homeworkCompletion": "任务完成率",
     "sessionsThisWeek": "本周疗程",
-    "highlyEngaged": "高度参与",
     "avgLatestMood": "最近平均心情",
     "scaleHint": "1–10 分制",
     "footerNote": "仅为汇总视图。若要深入了解某位客户，请从“客户”视图打开其档案。",

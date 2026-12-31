@@ -425,10 +425,6 @@
       "title": "Terapeutkonsol",
       "description": "Dina klienter, sessioner och meddelanden."
     },
-    "eveningRitual": {
-      "title": "Nedvarvning på kvällen",
-      "description": "Ett kort sätt att avsluta dagen."
-    },
     "reflect": {
       "title": "Skriv av dig",
       "description": "En lugn plats att skriva på."
@@ -886,7 +882,6 @@
     "message": "Hoppsan! Sidan hittades inte",
     "returnHome": "Gå tillbaka till startsidan",
     "linkHelp": "Få krisstöd",
-    "linkReset": "Lugna ner dig på 60 sekunder",
     "linkGuides": "Läs en kort guide",
     "heading": "Den här sidan finns inte",
     "body": "Länken kan vara gammal eller felskriven. Inget du har sparat har gått förlorat."
@@ -1096,34 +1091,6 @@
       "in_progress": "Pågår",
       "resolved": "Löst"
     }
-  },
-  "reset": {
-    "urgentHelp": "I fara? Få akut hjälp",
-    "introTitle": "Låt oss sakta ner",
-    "introBody": "En minut. Tre långsamma andetag för att lugna kroppen, sedan ett kort jordningssteg. Gratis, ingen registrering.",
-    "start": "Starta återställningen",
-    "breathCount": "Andetag {{current}} av {{total}}",
-    "breatheIn": "Andas in genom näsan",
-    "secondSip": "En andra, kortare klunk av luft",
-    "breatheOut": "Lång, långsam andning ut genom munnen",
-    "skip": "Hoppa till jordning",
-    "stepCount": "Steg {{current}} av {{total}}",
-    "groundSteps": [
-      "Namnge 5 saker du kan se",
-      "Lägg märke till 4 saker du kan känna, som fötterna på golvet",
-      "Lyssna efter 3 saker du kan höra",
-      "Hitta 2 saker du kan lukta",
-      "Lägg märke till 1 sak du kan smaka"
-    ],
-    "takeTime": "Ta din tid. Tryck när du är redo.",
-    "next": "Nästa",
-    "done": "Klar",
-    "afterTitle": "Bra jobbat att pausa",
-    "afterBody": "Theralink är gratis för privatpersoner. Spara hur du kände dig, håll verktyg som detta nära till hands och se vad som hjälper dig över tid.",
-    "createAccount": "Skapa ditt gratis konto",
-    "again": "Gör det igen",
-    "disclaimer": "Theralink är inte en akutjourtjänst. Om du kan komma att skada dig själv eller någon annan,",
-    "disclaimerLink": "hitta akut hjälp nu"
   },
   "smartSearch": {
     "crisisBody": "Om du kanske inte är trygg kan riktiga människor hjälpa just nu, när som helst.",

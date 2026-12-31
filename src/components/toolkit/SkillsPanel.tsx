@@ -10,8 +10,6 @@ import { momentImageForPath } from '@/lib/momentImages';
 import { useSkillPractice, type Skill } from '@/hooks/useSkillPractice';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { useAchievements } from '@/hooks/useAchievements';
-import { AchievementUnlockModal } from '@/components/achievements';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { finishFocusStep } from '@/lib/focusActionPlan';
 import { FocusTopicPicker } from '@/components/toolkit/FocusTopicPicker';
@@ -76,7 +74,6 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened, 
   const say = useSay();
   const { user } = useAuth();
   const { skills, isLoading, logPractice, getSkillPracticeCount } = useSkillPractice();
-  const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   // Opened from Today's Focus: finishing the practice counts the step done.
@@ -113,11 +110,6 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened, 
       const next = await finishFocusStep(focusStepId, user.id);
       navigate(next ?? '/dashboard');
     }
-    const { data: practiceLogs } = await supabase.from('skill_practice_log').select('skill_id').eq('user_id', user.id);
-    await checkAndUnlockAchievements({
-      skillCount: new Set(practiceLogs?.map((p) => p.skill_id) || []).size,
-      skillPractice: practiceLogs?.length || 0,
-    });
   };
 
   /** Asks about it at nine the next morning. */
@@ -208,7 +200,6 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened, 
         onPlan={plan}
         image={selectedSkill ? imageFor(PRACTICE_GROUP_BY_NAME[selectedSkill.name] ?? selectedSkill.category, 0) ?? undefined : undefined}
       />
-      <AchievementUnlockModal achievement={newlyUnlocked} onClose={dismissNewlyUnlocked} />
     </div>
   );
 }

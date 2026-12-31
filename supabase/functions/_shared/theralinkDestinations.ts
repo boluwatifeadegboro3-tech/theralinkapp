@@ -73,7 +73,6 @@ export const THERALINK_DESTINATIONS: TheralinkDestination[] = [
 
   // Core surfaces
   { key: "journal", label: "Journal", purpose: "needing to put it into words", route: "/journal/new", kind: "core", durationMin: 5 },
-  { key: "evening_ritual", label: "Evening ritual", purpose: "closing the day, winding down", route: "/ritual/evening", kind: "core", durationMin: 5 },
   { key: "thera", label: "Talk with Thera", purpose: "wanting to talk it through now", route: "/thera", kind: "core" },
 ];
 

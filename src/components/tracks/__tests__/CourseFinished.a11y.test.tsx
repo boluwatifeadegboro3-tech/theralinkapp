@@ -3,7 +3,8 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from '@/test/test-utils';
 
-const { rpc, certificate } = vi.hoisted(() => ({ rpc: vi.fn(), certificate: vi.fn() }));
+const { rpc, certificate, circles } = vi.hoisted(() => ({ rpc: vi.fn(), certificate: vi.fn(), circles: { paused: false } }));
+vi.mock('@/hooks/usePausedAreas', () => ({ usePausedAreas: () => ({ isMarkedPaused: (path: string) => path === '/circles' && circles.paused }) }));
 vi.mock('@/integrations/supabase/client', async (original) => {
   const { supabase } = await original<typeof import('@/integrations/supabase/client')>();
   const query = { select: () => query, eq: () => query, maybeSingle: () => Promise.resolve({ data: { nickname: 'Ada' }, error: null }) };
@@ -19,7 +20,7 @@ const next = { id: 'c2', name: "When you're the one holding it all together", de
 const show = (over = {}) => render(<CourseFinished course={course} photo="a.webp" userId="u1" next={next} nextPhoto="b.webp" onBack={vi.fn()} {...over} />);
 
 describe('A finished course', () => {
-  beforeEach(() => { rpc.mockReset().mockResolvedValue({ data: [] }); certificate.mockReset(); });
+  beforeEach(() => { rpc.mockReset().mockResolvedValue({ data: [] }); certificate.mockReset(); circles.paused = false; });
 
   it('names the course and leads to the next one, the exercises and Home', async () => {
     rpc.mockResolvedValue({ data: [{ title: 'Sleep circle', topic: 'sleep' }, { title: 'Carers together', topic: 'carers' }] });
@@ -30,6 +31,14 @@ describe('A finished course', () => {
     expect(screen.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/dashboard');
     expect(await screen.findByRole('link', { name: 'Join Carers together' })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('offers no circle while Peer circles are paused', async () => {
+    circles.paused = true;
+    rpc.mockResolvedValue({ data: [{ title: 'Carers together', topic: 'carers' }] });
+    show();
+    await waitFor(() => expect(rpc).toHaveBeenCalled());
+    expect(screen.queryByRole('link', { name: 'Join Carers together' })).not.toBeInTheDocument();
   });
 
   it('offers no circle and no course when there is none that fits', async () => {

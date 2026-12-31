@@ -12,7 +12,7 @@ import { applyOver, type TextTree } from './applyOver';
 const namespaces = [
   'common', 'landing', 'auth', 'dashboard', 'settings', 'tracks', 'circles',
   'skills', 'help', 'therapist', 'admin', 'moderator', 'enterprise',
-  'subscription', 'achievements', 'assessments', 'support', 'emergency', 'tools',
+  'subscription', 'assessments', 'support', 'emergency', 'tools',
   'moments', 'layout', 'communication', 'findSupport', 'lifeExperiences', 'legal', 'plain',
 ];
 

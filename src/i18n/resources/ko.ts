@@ -12,7 +12,6 @@ import admin from '../locales/ko/admin.json';
 import moderator from '../locales/ko/moderator.json';
 import enterprise from '../locales/ko/enterprise.json';
 import subscription from '../locales/ko/subscription.json';
-import achievements from '../locales/ko/achievements.json';
 import assessments from '../locales/ko/assessments.json';
 import emergency from '../locales/ko/emergency.json';
 import tools from '../locales/ko/tools.json';
@@ -24,4 +23,4 @@ import findSupport from '../locales/ko/findSupport.json';
 import lifeExperiences from '../locales/ko/lifeExperiences.json';
 import legal from '../locales/ko/legal.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };

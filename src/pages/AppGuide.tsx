@@ -1,4 +1,5 @@
 import { PausableLink as Link } from '@/components/layout/PausableLink';
+import { usePausedAreas } from '@/hooks/usePausedAreas';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowRight, BookOpen, ChevronDown, CircleCheck, HeartHandshake, LifeBuoy, MessageCircle, Target, TrendingUp, UserSearch, Users, Wrench,
@@ -65,6 +66,7 @@ function FeatureList({ items, label }: { items: Feature[]; label: (key: string, 
 }
 
 export default function AppGuide() {
+  const { isMarkedPaused } = usePausedAreas();
   const { t } = useTranslation('common');
   const g = (key: string, fallback: string) => t(`appGuidePage.v2.${key}`, fallback);
   usePageMeta({
@@ -112,7 +114,7 @@ export default function AppGuide() {
                 {g('allHeading', 'Everything in the app')}
                 <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
               </summary>
-              <div className="mt-2.5"><FeatureList items={MORE} label={g} /></div>
+              <div className="mt-2.5"><FeatureList items={MORE.filter((f) => f.to !== '/circles' || !isMarkedPaused(f.to))} label={g} /></div>
             </details>
 
             <Link

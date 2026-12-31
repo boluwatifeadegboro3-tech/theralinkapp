@@ -982,14 +982,6 @@
     "previewQuiet": "{{from}}から{{to}}まで、メッセージは一時停止中です。",
     "previewHelp": "緊急の場合は、「今すぐ助けを求める」を使ってください。"
   },
-  "caseloadHealth": {
-    "heading": "担当クライアントの状態",
-    "active": "アクティブ",
-    "improving": "改善中",
-    "atRisk": "要注意",
-    "disengaged": "関わりが薄い",
-    "viewDisengagedAria": "利用が途絶えたクライアント{{count}}名を表示"
-  },
   "clientNudgeCard": {
     "title": "メッセージを送る",
     "triggerSuggested": "前回のチェックインで{{trigger}}が見られたため提案されています。送信ボタンを押すまで送られません。",
@@ -1357,7 +1349,6 @@
     "riskFlags": "リスクフラグ",
     "homeworkCompletion": "課題の完了率",
     "sessionsThisWeek": "今週のセッション",
-    "highlyEngaged": "高いエンゲージメント",
     "avgLatestMood": "直近の平均気分",
     "scaleHint": "1〜10のスケール",
     "footerNote": "これは集計ビューのみです。個々のクライアントについて詳しく見るには、「クライアント」画面からプロフィールを開いてください。",

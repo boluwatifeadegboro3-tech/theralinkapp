@@ -988,14 +988,6 @@
     "previewQuiet": "پیام‌ها از {{from}} تا {{to}} متوقف‌اند.",
     "previewHelp": "در شرایط اضطراری از «همین حالا کمک بگیرید» استفاده کنید."
   },
-  "caseloadHealth": {
-    "heading": "وضعیت فهرست مراجعان",
-    "active": "فعال",
-    "improving": "در حال بهبود",
-    "atRisk": "در معرض خطر",
-    "disengaged": "غیرفعال",
-    "viewDisengagedAria": "مشاهدهٔ {{count}} مراجع غیرفعال"
-  },
   "clientNudgeCard": {
     "title": "ارسال یک تلنگر",
     "triggerSuggested": "پیشنهاد شده چون آخرین ثبت حال او {{trigger}} را نشان داد. تا وقتی ارسال را نزنید چیزی فرستاده نمی‌شود.",
@@ -1364,7 +1356,6 @@
     "riskFlags": "هشدارهای خطر",
     "homeworkCompletion": "تکمیل تکالیف",
     "sessionsThisWeek": "جلسات این هفته",
-    "highlyEngaged": "بسیار درگیر",
     "avgLatestMood": "میانگین آخرین خلق",
     "scaleHint": "مقیاس ۱ تا ۱۰",
     "footerNote": "فقط نمای تجمیعی. برای بررسی دقیق هر مراجع، نمایه‌اش را از نمای مراجعان باز کنید.",

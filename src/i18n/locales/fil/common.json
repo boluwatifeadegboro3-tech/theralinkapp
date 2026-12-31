@@ -422,10 +422,6 @@
       "title": "Ang iyong therapist",
       "description": "Ang mga session, mensahe at care plan mo."
     },
-    "eveningRitual": {
-      "title": "Pagpapahinga sa gabi",
-      "description": "Maikling paraan para isara ang araw."
-    },
     "reflect": {
       "title": "Isulat mo",
       "description": "Tahimik na lugar para magsulat."
@@ -896,7 +892,6 @@
     "message": "Naku! Hindi nahanap ang pahina",
     "returnHome": "Bumalik sa Home",
     "linkHelp": "Kumuha ng suporta sa krisis",
-    "linkReset": "Kumalma sa loob ng 60 segundo",
     "linkGuides": "Magbasa ng maikling gabay",
     "heading": "Wala rito ang page na ito",
     "body": "Maaaring luma na o mali ang pagka-type ng link. Walang nawala sa mga na-save mo."
@@ -1106,34 +1101,6 @@
       "in_progress": "Isinasagawa",
       "resolved": "Naresolba"
     }
-  },
-  "reset": {
-    "urgentHelp": "Nasa panganib? Humingi ng agarang tulong",
-    "introTitle": "Bagalan natin ang mga bagay",
-    "introBody": "Isang minuto. Tatlong mabagal na paghinga para pakalmahin ang iyong katawan, pagkatapos ay isang maikling hakbang sa grounding. Libre, walang pag-sign up.",
-    "start": "Simulan ang reset",
-    "breathCount": "Paghinga {{current}} sa {{total}}",
-    "breatheIn": "Lumanghap sa iyong ilong",
-    "secondSip": "Isa pang mas maikling paglanghap",
-    "breatheOut": "Mahaba at mabagal na pagbuga sa iyong bibig",
-    "skip": "Lumaktaw sa grounding",
-    "stepCount": "Hakbang {{current}} sa {{total}}",
-    "groundSteps": [
-      "Pangalanan ang 5 bagay na nakikita mo",
-      "Pansinin ang 4 na bagay na nararamdaman mo, gaya ng iyong mga paa sa sahig",
-      "Pakinggan ang 3 bagay na naririnig mo",
-      "Humanap ng 2 bagay na naaamoy mo",
-      "Pansinin ang 1 bagay na nalalasahan mo"
-    ],
-    "takeTime": "Huwag magmadali. Pindutin kapag handa ka na.",
-    "next": "Susunod",
-    "done": "Tapos na",
-    "afterTitle": "Magaling sa paghinto",
-    "afterBody": "Libre ang Theralink para sa mga indibidwal. I-save kung ano ang naramdaman mo, panatilihing malapit ang mga tool na tulad nito, at tingnan kung ano ang nakatutulong sa iyo sa paglipas ng panahon.",
-    "createAccount": "Gumawa ng iyong libreng account",
-    "again": "Gawin itong muli",
-    "disclaimer": "Hindi serbisyong pang-emergency ang Theralink. Kung maaari mong saktan ang iyong sarili o ibang tao,",
-    "disclaimerLink": "humanap ng agarang tulong ngayon"
   },
   "smartSearch": {
     "crisisBody": "Kung maaaring hindi ka ligtas, may mga totoong taong makakatulong ngayon, anumang oras.",

@@ -32,7 +32,6 @@ import { NotificationChoices } from '@/components/settings/NotificationChoices';
 import { ConnectTherapistCard } from '@/components/settings/ConnectTherapistCard';
 import { JoinOrganisationSection } from '@/components/settings/JoinOrganisationSection';
 
-import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { ProfileOverview } from '@/components/profile/ProfileOverview';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';

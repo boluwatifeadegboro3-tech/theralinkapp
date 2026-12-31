@@ -988,14 +988,6 @@
     "previewQuiet": "Mesej dijeda dari {{from}} hingga {{to}}.",
     "previewHelp": "Dalam kecemasan, gunakan Dapatkan bantuan sekarang."
   },
-  "caseloadHealth": {
-    "heading": "Kesihatan Beban Kes",
-    "active": "Aktif",
-    "improving": "Bertambah baik",
-    "atRisk": "Berisiko",
-    "disengaged": "Tidak terlibat",
-    "viewDisengagedAria": "Lihat {{count}} klien yang tidak terlibat"
-  },
   "clientNudgeCard": {
     "title": "Hantar dorongan",
     "triggerSuggested": "Dicadangkan kerana semakan terakhir mereka menunjukkan {{trigger}}. Tiada apa-apa dihantar sehingga anda menekan hantar.",
@@ -1364,7 +1356,6 @@
     "riskFlags": "Bendera risiko",
     "homeworkCompletion": "Penyelesaian kerja rumah",
     "sessionsThisWeek": "Sesi minggu ini",
-    "highlyEngaged": "Sangat terlibat",
     "avgLatestMood": "Purata mood terkini",
     "scaleHint": "Skala 1–10",
     "footerNote": "Paparan agregat sahaja. Untuk meneliti mana-mana klien, buka profil mereka daripada paparan Klien.",

@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "אמרתם שאתם רוצים עזרה לחשוב על זה. כתיבה יכולה להתיר את הסבך.",
           "cta": "פתיחת היומן"
         },
-        "evening_ritual": {
-          "title": "טקס ערב קצר",
-          "detail": "סגרו את היום ברכות כדי שלמחר יהיה איפה לנחות.",
-          "titlePrefersRest": "תנו לעצמכם רשות לנוח",
-          "detailPrefersRest": "מנוחה נחשבת כעשייה. סגירה עדינה של היום.",
-          "cta": "פתיחת טקס הערב"
-        },
         "capture_win": {
           "title": "תעדו מה עובד",
           "detail": "רשמו מה עזר היום כדי שתוכלו לחזור לזה בימים קשים יותר.",
@@ -1156,6 +1149,13 @@
           "title": "הערת יומן קצרה",
           "detail": "תנו כמה מילים למה שמעסיק אתכם.",
           "cta": "פתיחת היומן"
+        },
+        "rest_tonight": {
+          "title": "התכוננות לשינה",
+          "detail": "סגרו את היום ברכות כדי שלמחר יהיה איפה לנחות.",
+          "titlePrefersRest": "תנו לעצמכם רשות לנוח",
+          "detailPrefersRest": "מנוחה נחשבת כעשייה. סגירה עדינה של היום.",
+          "cta": "התחלה"
         }
       }
     },
@@ -2673,46 +2673,6 @@
     "loadMoreFailed": "לא ניתן היה לטעון עוד רשומות",
     "loadError": "לא ניתן היה לטעון את ההיסטוריה שלכם. בדקו את החיבור ונסו שוב."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "שלב 1 מתוך 3 · כדקה",
-        "title": "מה נחת היום?",
-        "helper": "דבר אחד. קטן או גדול. שאתם לוקחים איתכם מהיום.",
-        "placeholder": "פגישה שרוקנה אותי. צחוק שהייתי צריך/ה. משהו שחבר/ה אמר/ה…"
-      },
-      "soft": {
-        "eyebrow": "שלב 2 מתוך 3",
-        "title": "איפה תוכלו להיות קצת יותר רכים עם עצמכם הלילה?",
-        "helper": "לא תיקון. רק חסד קטן.",
-        "placeholder": "לוותר על הכלים. הטלפון בחדר אחר. ללכת לישון מוקדם יותר."
-      },
-      "tomorrow": {
-        "eyebrow": "שלב 3 מתוך 3",
-        "title": "מהו הדבר הקטן ביותר הבא מחר?",
-        "helper": "משפט אחד. לא כל הרשימה.",
-        "placeholder": "לענות לאימייל ההוא. לשתות מים לפני הקפה."
-      }
-    },
-    "labels": {
-      "arrived": "מה נחת",
-      "soft": "להיות רכים יותר",
-      "tomorrow": "מחר"
-    },
-    "saveFailed": "לא ניתן היה לשמור את ההתבוננות של הלילה",
-    "saved": "נשמר בהיסטוריה שלכם",
-    "back": "חזרה",
-    "skip": "דילוג",
-    "closing": "סוגר…",
-    "closeTheDay": "סגירת היום",
-    "next": "הבא",
-    "doneTitle": "זה מספיק להלילה.",
-    "doneBody": "סגרתם את היום. לכו לישון כשתוכלו.",
-    "seeInHistory": "צפו בזה בהיסטוריה שלכם",
-    "backToDashboard": "חזרה ללוח הבקרה",
-    "stepProgress": "שלב {{current}} מתוך {{total}}",
-    "unsavedWhat": "התשובות שלכם לשאלות של הערב"
-  },
   "focusAreasCard": {
     "title": "תחומי המיקוד שלכם",
     "edit": "עריכה",
@@ -3265,64 +3225,6 @@
     "dataSyncedTitle": "הנתונים סונכרנו",
     "dataSyncedDescription": "צ'ק-אין {{count}} סונכרן בהצלחה.",
     "dataSyncedDescription_plural": "{{count}} צ'ק-אינים סונכרנו בהצלחה."
-  },
-  "sprintDayContent": {
-    "dayLabel": "יום {{day}}",
-    "intensityLow": "נמוכה",
-    "intensityMedium": "בינונית",
-    "intensityHigh": "גבוהה",
-    "day1": {
-      "instructions": "רשמו עד 3 דברים שבאמת מלחיצים אתכם עכשיו. סמנו לכל אחד את העוצמה שלו.",
-      "placeholder": "מה מלחיץ אתכם?",
-      "add": "הוספה"
-    },
-    "day2": {
-      "startBreathing": "התחלת נשימה",
-      "continue": "המשך",
-      "completedCycles": "✓ כל הכבוד על השלמת כל 4 המחזורים!"
-    },
-    "day3": {
-      "instructions": "איזו מחשבה שלילית ממשיכה לחזור? כתבו את המחשבה האוטומטית שמתנגנת שוב ושוב.",
-      "placeholder": "למשל: 'אני לא מספיק/ה טוב/ה' או 'שום דבר אף פעם לא מסתדר'",
-      "followUp": "תעבדו שוב עם המחשבה הזו מחר."
-    },
-    "day4": {
-      "instructions": "קחו את המחשבה השלילית שזיהיתם אתמול ובנו חלופה מאוזנת.",
-      "originalThoughtLabel": "המחשבה המקורית",
-      "originalThoughtPlaceholder": "המחשבה השלילית האוטומטית...",
-      "balancedAlternativeLabel": "חלופה מאוזנת",
-      "balancedAlternativePlaceholder": "דרך מציאותית ומאוזנת יותר לראות את זה..."
-    },
-    "day5": {
-      "instructions": "זהו את הטריגרים האישיים שלכם. אילו מצבים, אנשים או אירועים מפעילים את תגובת הלחץ שלכם?",
-      "placeholder": "הוספת טריגר...",
-      "add": "הוספה"
-    },
-    "day6": {
-      "instructions": "כתבו מה המבקר הפנימי שלכם אומר, ואז כתבו את זה מחדש בחמלה.",
-      "innerCriticLabel": "המבקר הפנימי אומר...",
-      "innerCriticPlaceholder": "למשל: 'אתה תמיד הורס הכול'",
-      "compassionateRewriteLabel": "ניסוח מחדש בחמלה",
-      "compassionateRewritePlaceholder": "למשל: 'את/ה עושה כמיטב יכולתך במצב קשה'"
-    },
-    "day7": {
-      "instructions": "עברתם את השבוע! בואו נתבונן במה שהשתנה.",
-      "questions": [
-        "מה הפתיע אתכם השבוע?",
-        "איזה תרגיל עזר הכי הרבה?",
-        "במה תמשיכו?"
-      ]
-    },
-    "finalReflectionLabel": "התבוננות מסכמת",
-    "optionalThoughtsLabel": "מחשבות? (אופציונלי)",
-    "reflectionPlaceholder": "כתבו כל דבר שתרצו לזכור...",
-    "saving": "שומר...",
-    "completeSprint": "סיום הספרינט",
-    "completeDay": "סיום היום",
-    "thoughtPrefix": "מחשבה: {{thought}}",
-    "reframedPrefix": "מקור: {{original}} ← ניסוח מחדש: {{reframed}}",
-    "triggersPrefix": "טריגרים: {{triggers}}",
-    "criticCompassionPrefix": "מבקר: {{critic}} ← חמלה: {{compassion}}"
   },
   "focusContext": {
     "title": "שאלה קצרה",

@@ -982,14 +982,6 @@
     "previewQuiet": "Pesan dijeda dari {{from}} sampai {{to}}.",
     "previewHelp": "Dalam keadaan darurat, gunakan Dapatkan bantuan sekarang."
   },
-  "caseloadHealth": {
-    "heading": "Kesehatan Daftar Klien",
-    "active": "Aktif",
-    "improving": "Membaik",
-    "atRisk": "Berisiko",
-    "disengaged": "Tidak Terlibat",
-    "viewDisengagedAria": "Lihat {{count}} klien yang tidak aktif"
-  },
   "clientNudgeCard": {
     "title": "Kirim dorongan",
     "triggerSuggested": "Disarankan karena check-in terakhir mereka menunjukkan {{trigger}}. Tidak ada yang terkirim sampai Anda menekan kirim.",
@@ -1357,7 +1349,6 @@
     "riskFlags": "Tanda risiko",
     "homeworkCompletion": "Penyelesaian tugas",
     "sessionsThisWeek": "Sesi minggu ini",
-    "highlyEngaged": "Sangat terlibat",
     "avgLatestMood": "Rata-rata suasana hati terbaru",
     "scaleHint": "Skala 1–10",
     "footerNote": "Hanya tampilan agregat. Untuk melihat detail klien tertentu, buka profil mereka dari tampilan Klien.",

@@ -28,7 +28,13 @@ import { PausePartsCard } from '@/components/admin/PausePartsCard';
 beforeEach(() => { flags.rows = []; flags.upsert.mockClear(); auth.userRole = 'user'; });
 
 describe('paused parts of the app', () => {
+  it('keeps Peer circles closed until an admin opens them', async () => {
+    render(<PausedGate area="circles"><p>Circles screen</p></PausedGate>);
+    expect(await screen.findByRole('heading', { name: 'Paused for now' })).toBeInTheDocument();
+  });
+
   it('shows the screen while nothing is paused', async () => {
+    flags.rows = [{ key: 'pause_circles', enabled: false }];
     render(<PausedGate area="circles"><p>Circles screen</p></PausedGate>);
     expect(await screen.findByText('Circles screen')).toBeInTheDocument();
   });
@@ -60,6 +66,7 @@ describe('paused parts of the app', () => {
 
   it('lets an admin pause a part, and saves that it is paused', async () => {
     auth.userRole = 'admin';
+    flags.rows = [{ key: 'pause_circles', enabled: false }];
     const { container } = render(<PausePartsCard />);
     const toggle = await screen.findByRole('switch', { name: 'Pause Peer circles' });
     expect(toggle).not.toBeChecked();
@@ -67,5 +74,12 @@ describe('paused parts of the app', () => {
     fireEvent.click(toggle);
     await waitFor(() => expect(flags.upsert).toHaveBeenCalledWith(expect.objectContaining({ key: 'pause_circles', enabled: true })));
     await waitFor(() => expect(screen.getByRole('switch', { name: 'Pause Peer circles' })).toBeChecked());
+  });
+
+  it('shows an admin that Peer circles start paused', async () => {
+    auth.userRole = 'admin';
+    render(<PausePartsCard />);
+    expect(await screen.findByRole('switch', { name: 'Pause Peer circles' })).toBeChecked();
+    expect(screen.getByRole('switch', { name: 'Pause Library' })).not.toBeChecked();
   });
 });

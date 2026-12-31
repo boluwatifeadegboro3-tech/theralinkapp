@@ -26,7 +26,7 @@ const VALID_PATHNAMES = new Set([
   '/tools/cold-reset',
   '/tools/tipp',
   '/journal/new',
-  '/ritual/evening',
+  '/moments/cant-sleep',
   '/thera',
   '/reflect',
   '/check-in',
@@ -54,7 +54,7 @@ const scenarios: { name: string; signals: CheckInSignals }[] = [
   { name: 'grief → grief_moment', signals: { ...base, oneSentence: 'I miss them so much' } },
   { name: 'numb → far_away', signals: { ...base, openingText: 'I feel numb and far away' } },
   { name: 'low mood → ground_now + journal_heavy', signals: { ...base, moodInt: 3 } },
-  { name: 'tired → evening_ritual', signals: { ...base, tone: 'tired' as CheckInTone } },
+  { name: 'tired → rest_tonight', signals: { ...base, tone: 'tired' as CheckInTone } },
   { name: 'positive → capture_win', signals: { ...base, moodInt: 8, stressInt: 2, tone: 'positive' as CheckInTone } },
   { name: 'long text → talk_to_thera', signals: { ...base, openingText: 'Today has been a lot and I want to talk through what happened in detail.', oneSentence: 'I just need somewhere to put all of this down right now.' } },
   { name: 'no signals → fallbacks', signals: { ...base } },
@@ -88,7 +88,7 @@ describe('buildNextStepsPlan routes', () => {
     }
     const expected = [
       'breathe_now', 'spiral_tool', 'cold_reset', 'grief_moment',
-      'far_away', 'ground_now', 'journal_heavy', 'evening_ritual',
+      'far_away', 'ground_now', 'journal_heavy', 'rest_tonight',
       'capture_win', 'talk_to_thera', 'ground_fallback', 'journal_fallback',
     ];
     for (const id of expected) {

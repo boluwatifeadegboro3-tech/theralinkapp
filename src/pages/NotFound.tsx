@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useTranslation } from 'react-i18next';
 import { ChevronRight } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useSay } from '@/i18n/plain';
 import { PAGE_META } from '@/config/pageMeta';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
@@ -10,6 +11,7 @@ const NotFound = () => {
   // The host answers unknown URLs with 200, so this tag is what keeps them out of search.
   usePageMeta({ title: PAGE_META.notFound.title, description: PAGE_META.notFound.description, noIndex: true });
   const { t } = useTranslation('common');
+  const say = useSay();
   const location = useLocation();
 
   useEffect(() => {
@@ -17,7 +19,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   const links = [
-    { to: '/reset', label: t('notFound.linkReset', 'Calm down in 60 seconds') },
+    { to: '/moments/anxious', label: say('I feel anxious') },
     { to: '/mental-health', label: t('notFound.linkGuides', 'Read a short guide') },
     { to: '/get-help', label: t('notFound.linkHelp', 'Get crisis support') },
   ];

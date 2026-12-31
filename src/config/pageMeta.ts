@@ -38,6 +38,5 @@ export const PAGE_META = {
   therapistConsole: seo('therapistConsole'),
   therapistClient: seo('therapistClient'),
   connections: seo('connections'),
-  eveningRitual: seo('eveningRitual'),
   therapistProfile: seo('therapistProfile'),
 };

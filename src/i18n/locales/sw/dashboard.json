@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "Umesema ulitaka msaada wa kulifikiria. Kuliandika kunaweza kulifungua.",
           "cta": "Fungua jarida"
         },
-        "evening_ritual": {
-          "title": "Taratibu fupi ya jioni",
-          "detail": "Funga siku kwa upole ili kesho iwe na mahali pa kutua.",
-          "titlePrefersRest": "Jipatie ruhusa ya kupumzika",
-          "detailPrefersRest": "Mapumziko yanahesabika kama kufanya kitu kuhusu hilo. Kufunga laini kwa siku.",
-          "cta": "Fungua taratibu ya jioni"
-        },
         "capture_win": {
           "title": "Rekodi kinachofanya kazi",
           "detail": "Andika kilichosaidia leo ili uweze kurudi kwake siku ngumu zaidi.",
@@ -1156,6 +1149,13 @@
           "title": "Maelezo mafupi ya jarida",
           "detail": "Weka maneno machache kwa kilicho akilini mwako.",
           "cta": "Fungua jarida"
+        },
+        "rest_tonight": {
+          "title": "Tulia kwa ajili ya usingizi",
+          "detail": "Funga siku kwa upole ili kesho iwe na mahali pa kutua.",
+          "titlePrefersRest": "Jipatie ruhusa ya kupumzika",
+          "detailPrefersRest": "Mapumziko yanahesabika kama kufanya kitu kuhusu hilo. Kufunga laini kwa siku.",
+          "cta": "Anza"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "Imeshindwa kupakia maandishi zaidi",
     "loadError": "Imeshindwa kupakia historia yako. Angalia muunganisho wako na ujaribu tena."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Hatua 1 ya 3 · kama dakika moja",
-        "title": "Nini kiligusa leo?",
-        "helper": "Kitu kimoja. kidogo au kikubwa. unachobeba kutoka leo.",
-        "placeholder": "Mkutano uliomnyonya nguvu. Kicheko nilichohitaji. Kitu rafiki aliyosema…"
-      },
-      "soft": {
-        "eyebrow": "Hatua 2 ya 3",
-        "title": "Unaweza kuwa laini zaidi na nafsi yako wapi usiku huu?",
-        "helper": "Si urekebishaji. Fadhili ndogo tu.",
-        "placeholder": "Ruka vyombo. Simu chumba kingine. Kulala mapema."
-      },
-      "tomorrow": {
-        "eyebrow": "Hatua 3 ya 3",
-        "title": "Kitu kidogo zaidi kinachofuata kesho ni kipi?",
-        "helper": "Sentensi moja. Si orodha nzima.",
-        "placeholder": "Jibu barua pepe hiyo moja. Kunywa maji kabla ya kahawa."
-      }
-    },
-    "labels": {
-      "arrived": "Kilichogusa",
-      "soft": "Kuwa laini zaidi",
-      "tomorrow": "Kesho"
-    },
-    "saveFailed": "Haikuweza kuhifadhi tafakari ya usiku huu",
-    "saved": "Imehifadhiwa kwenye historia yako",
-    "back": "Rudi",
-    "skip": "Ruka",
-    "closing": "Inafunga…",
-    "closeTheDay": "Funga siku",
-    "next": "Inayofuata",
-    "doneTitle": "Hiyo ni ya kutosha kwa usiku huu.",
-    "doneBody": "Umefunga siku. Lala utakapoweza.",
-    "seeInHistory": "Tazama kwenye historia yako",
-    "backToDashboard": "Rudi dashibodi",
-    "stepProgress": "Hatua ya {{current}} kati ya {{total}}",
-    "unsavedWhat": "majibu yako kwa maswali ya usiku huu"
-  },
   "focusAreasCard": {
     "title": "Maeneo Yako ya Lengo",
     "edit": "Hariri",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "Data imesawazishwa",
     "dataSyncedDescription": "Kujisajili {{count}} kumesawazishwa kwa mafanikio.",
     "dataSyncedDescription_plural": "Kujisajili {{count}} kumesawazishwa kwa mafanikio."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Siku {{day}}",
-    "intensityLow": "Chini",
-    "intensityMedium": "Wastani",
-    "intensityHigh": "Juu",
-    "day1": {
-      "instructions": "Orodhesha mambo hadi 3 yanayokusumbua kwa kweli sasa hivi. Weka alama ya ukali kwa kila moja.",
-      "placeholder": "Kinachokusumbua ni nini?",
-      "add": "Ongeza"
-    },
-    "day2": {
-      "startBreathing": "Anza Kupumua",
-      "continue": "Endelea",
-      "completedCycles": "✓ Kazi nzuri kukamilisha mizunguko yote 4!"
-    },
-    "day3": {
-      "instructions": "Wazo gani hasi linaendelea kurudi? Andika wazo la kiotomatiki linalocheza mara kwa mara.",
-      "placeholder": "mfano, 'Sitoshi' au 'Hakuna kinachofanikiwa kamwe'",
-      "followUp": "Utafanya kazi na wazo hili tena kesho."
-    },
-    "day4": {
-      "instructions": "Chukua wazo hasi ulilotambua jana na ujenge mbadala uliosawazishwa.",
-      "originalThoughtLabel": "Wazo la asili",
-      "originalThoughtPlaceholder": "Wazo hasi la kiotomatiki...",
-      "balancedAlternativeLabel": "Mbadala uliosawazishwa",
-      "balancedAlternativePlaceholder": "Njia ya kuona hili iliyo halisi zaidi, iliyosawazishwa..."
-    },
-    "day5": {
-      "instructions": "Tambua vichochezi vyako binafsi. Hali gani, watu gani, au matukio gani vinaamsha mwitikio wako wa msongo?",
-      "placeholder": "Ongeza kichochezi...",
-      "add": "Ongeza"
-    },
-    "day6": {
-      "instructions": "Andika kinachosema mkosoaji wako wa ndani, kisha kiandike tena kwa huruma.",
-      "innerCriticLabel": "Mkosoaji wa ndani anasema...",
-      "innerCriticPlaceholder": "mfano, 'Wewe daima unaharibu mambo'",
-      "compassionateRewriteLabel": "Uandikaji upya wa huruma",
-      "compassionateRewritePlaceholder": "mfano, 'Unafanya bora yako kwenye hali ngumu'"
-    },
-    "day7": {
-      "instructions": "Umefanikiwa kupitia wiki! Tutafakari kinachobadilika.",
-      "questions": [
-        "Nini kilichokushangaza wiki hii?",
-        "Zoezi lipi lilisaidia zaidi?",
-        "Utaendelea kufanya nini?"
-      ]
-    },
-    "finalReflectionLabel": "Tafakari ya mwisho",
-    "optionalThoughtsLabel": "Mawazo yoyote? (si lazima)",
-    "reflectionPlaceholder": "Andika chochote ungependa kukumbuka...",
-    "saving": "Inahifadhi...",
-    "completeSprint": "Kamilisha Sprint",
-    "completeDay": "Kamilisha Siku",
-    "thoughtPrefix": "Wazo: {{thought}}",
-    "reframedPrefix": "Asili: {{original}} → Limerekebishwa: {{reframed}}",
-    "triggersPrefix": "Vichochezi: {{triggers}}",
-    "criticCompassionPrefix": "Mkosoaji: {{critic}} → Huruma: {{compassion}}"
   },
   "focusContext": {
     "title": "Swali la haraka",

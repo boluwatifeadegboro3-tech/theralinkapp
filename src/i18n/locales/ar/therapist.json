@@ -994,14 +994,6 @@
     "previewQuiet": "الرسائل متوقفة من {{from}} إلى {{to}}.",
     "previewHelp": "في حالة الطوارئ، استخدم «احصل على المساعدة الآن»."
   },
-  "caseloadHealth": {
-    "heading": "صحة قائمة العملاء",
-    "active": "نشط",
-    "improving": "يتحسن",
-    "atRisk": "معرَّض للخطر",
-    "disengaged": "غير منخرط",
-    "viewDisengagedAria": "عرض العملاء غير المتفاعلين: {{count}}"
-  },
   "clientNudgeCard": {
     "title": "أرسل تنبيهاً لطيفاً",
     "triggerSuggested": "مقترح لأن آخر تسجيل لديه أظهر {{trigger}}. لن يُرسل شيء حتى تضغط إرسال.",
@@ -1377,7 +1369,6 @@
     "riskFlags": "تنبيهات الخطر",
     "homeworkCompletion": "إتمام الواجبات",
     "sessionsThisWeek": "الجلسات هذا الأسبوع",
-    "highlyEngaged": "منخرط بشدة",
     "avgLatestMood": "متوسط أحدث مزاج",
     "scaleHint": "مقياس من 1 إلى 10",
     "footerNote": "عرض مجمّع فقط. للتعمق في أي عميل فردي، افتح ملفه من عرض العملاء.",

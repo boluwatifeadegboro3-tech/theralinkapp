@@ -12,7 +12,6 @@ import admin from '../locales/ha/admin.json';
 import moderator from '../locales/ha/moderator.json';
 import enterprise from '../locales/ha/enterprise.json';
 import subscription from '../locales/ha/subscription.json';
-import achievements from '../locales/ha/achievements.json';
 import assessments from '../locales/ha/assessments.json';
 import emergency from '../locales/ha/emergency.json';
 import tools from '../locales/ha/tools.json';
@@ -24,4 +23,4 @@ import findSupport from '../locales/ha/findSupport.json';
 import lifeExperiences from '../locales/ha/lifeExperiences.json';
 import legal from '../locales/ha/legal.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };

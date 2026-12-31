@@ -7,7 +7,6 @@ import { useLocation, useNavigate, useSearchParams, useNavigationType, Navigate 
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { startOfWeek, endOfWeek } from 'date-fns';
-import { computeEngagement } from '@/components/therapist/engagementUtils';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -23,7 +22,6 @@ import {
   AddClientDialog,
   CreateAssignmentDialog,
   ClientsTab,
-  CaseloadHealth,
   TherapistTaskManager,
   TherapistWorkspace,
   TherapistAdminView,
@@ -149,8 +147,7 @@ export default function Therapist() {
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
   const [workspaceClientId, setWorkspaceClientId] = useState<string | null>(null);
   const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'brief' | 'activity' | 'shared' | 'topics' | 'payments' | 'safety' | null>(null);
-  // One-shot filter to land Clients on (e.g. CaseloadHealth's disengaged
-  // bucket on Insights), consumed by ClientsTab the same way workspaceInitialTab is.
+  // One-shot filter to land Clients on, consumed by ClientsTab the same way workspaceInitialTab is.
   const [clientsInitialClientId, setClientsInitialClientId] = useState<string | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
@@ -534,7 +531,6 @@ export default function Therapist() {
             is_external: true,
             profile: clientProfile,
             therapistClientId: client.id,
-            engagementLevel: 'medium' as const,
             unreadMessages: 0,
             nextSessionAt: nextSessionFor(client.id),
             isLockedByBilling: !!(client as any).is_locked_by_billing,
@@ -557,13 +553,6 @@ export default function Therapist() {
           ? Math.floor((now.getTime() - new Date(lastCheckIn.created_at).getTime()) / (1000 * 60 * 60 * 24))
           : null;
         const totalAssignments = assignmentData?.length || 0;
-        const completedAssignments = assignmentData?.filter((a) => a.status === 'completed').length || 0;
-        const { level: engagementLevel } = computeEngagement({
-          checkInCount14Days,
-          completedAssignments,
-          totalAssignments,
-          daysSinceLastCheckIn,
-        });
 
         return {
           ...client,
@@ -581,7 +570,6 @@ export default function Therapist() {
           practiceOverdueSince: overdueSince(assignmentData ?? []),
           nextSessionAt: nextSessionFor(client.id),
           checkInCount14Days,
-          engagementLevel,
           isLockedByBilling: !!(client as any).is_locked_by_billing,
         };
       }).filter(Boolean) as Client[];
@@ -1090,7 +1078,6 @@ export default function Therapist() {
             assignments={assignments}
             sessionsThisWeek={sessionsThisWeek}
             noShowRate={noShowRate}
-            onViewDisengagedClients={() => goToView('clients')}
           />
             )}
           />

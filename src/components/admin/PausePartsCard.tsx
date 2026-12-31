@@ -8,7 +8,7 @@ import { LoadFailed } from '@/components/common/LoadFailed';
 import { supabase } from '@/integrations/supabase/client';
 import { useSay } from '@/i18n/plain';
 import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
-import { PAUSABLE_AREAS, type PausableArea } from '@/config/pausedAreas';
+import { PAUSABLE_AREAS, pausedAreaIds, type PausableArea } from '@/config/pausedAreas';
 
 /**
  * Lets an admin pause a part of the app for everyone else. Each switch is a
@@ -26,7 +26,8 @@ export function PausePartsCard() {
         .select('key, enabled')
         .in('key', PAUSABLE_AREAS.map((a) => a.flag));
       if (error) throw error;
-      return new Set((data ?? []).filter((row) => row.enabled).map((row) => row.key));
+      const paused = pausedAreaIds(data ?? []);
+      return new Set(PAUSABLE_AREAS.filter((area) => paused.has(area.id)).map((area) => area.flag));
     },
   });
 

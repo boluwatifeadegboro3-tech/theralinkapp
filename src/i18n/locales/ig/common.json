@@ -421,10 +421,6 @@
       "title": "Console onye nduzi",
       "description": "Ndị ahịa, nnọkọ na ozi gị."
     },
-    "eveningRitual": {
-      "title": "Izu ike mgbede",
-      "description": "Ụzọ dị mkpụmkpụ iji mechie ụbọchị."
-    },
     "reflect": {
       "title": "Dee ya ede",
       "description": "Ebe dị jụụ ide ihe."
@@ -886,7 +882,6 @@
     "message": "Ndo! Ahụghị peeji",
     "returnHome": "Laghachi na Ụlọ",
     "linkHelp": "Nweta nkwado mberede",
-    "linkReset": "Dajụọ n'ime sekọnd 60",
     "linkGuides": "Gụọ nduzi dị mkpụmkpụ",
     "heading": "Peeji a adịghị ebe a",
     "body": "Njikọ ahụ nwere ike ịbụ ochie ma ọ bụ na e hiere ụzọ pịnye ya. O nweghị ihe i chekwara furu efu."
@@ -1096,34 +1091,6 @@
       "in_progress": "Na-aga N'ihu",
       "resolved": "Edoziri"
     }
-  },
-  "reset": {
-    "urgentHelp": "Nọ n'ihe egwu? Nweta enyemaka ngwa ngwa",
-    "introTitle": "Ka anyị belata ihe",
-    "introBody": "Otu nkeji. Iku ume nwayọọ atọ iji dozie ahụ́ gị, mgbe ahụ otu nzọụkwụ idozi onwe nkenke. N'efu, enweghị mkpa ndebanye aha.",
-    "start": "Malite nhazigharị",
-    "breathCount": "Iku Ume {{current}} nke {{total}}",
-    "breatheIn": "Kuru ume site n'imi gị",
-    "secondSip": "Nke abụọ, iku ume dị mkpụmkpụ",
-    "breatheOut": "Ogologo, iku ume nwayọọ site n'ọnụ gị",
-    "skip": "Wụlie gaa n'idozi onwe",
-    "stepCount": "Nzọụkwụ {{current}} nke {{total}}",
-    "groundSteps": [
-      "Kpọọ aha ihe ise ị na-ahụ",
-      "Chọpụta ihe anọ ị na-enwe mmetụta ha, dịka ụkwụ gị n'ala",
-      "Gee ntị maka ụda atọ ị na-anụ",
-      "Chọta ihe abụọ ị na-esi ísì",
-      "Chọpụta otu ihe ị na-atọ ụtọ"
-    ],
-    "takeTime": "Were oge gị. Pịa mgbe ị dị njikere.",
-    "next": "Na-esote",
-    "done": "Emechara",
-    "afterTitle": "Ọ dị mma na ị kwụsịrị",
-    "afterBody": "Theralink dị n'efu maka ndị mmadụ onwe onwe. Chekwaa otu ị dị, debe akụrụngwa dịka nke a nso, ma hụ ihe na-enyere gị aka n'ime oge.",
-    "createAccount": "Mepụta akaụntụ n'efu gị",
-    "again": "Mee ya ọzọ",
-    "disclaimer": "Theralink abụghị ọrụ mberede. Ọ bụrụ na ị nwere ike imerụ onwe gị ahụ́ ma ọ bụ onye ọzọ,",
-    "disclaimerLink": "chọta enyemaka ngwa ngwa ugbu a"
   },
   "smartSearch": {
     "crisisBody": "Ọ bụrụ na ị nwere ike ịbụ onye anọghị na nchekwa, ezigbo mmadụ nwere ike inye aka ugbu a, n'oge ọ bụla.",

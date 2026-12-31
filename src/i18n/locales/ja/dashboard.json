@@ -807,13 +807,6 @@
           "detailPrefersThinking": "考えを整理する手伝いが欲しいと言っていましたね — 書き出すことで整理できます。",
           "cta": "ジャーナルを開く"
         },
-        "evening_ritual": {
-          "title": "短い夜の儀式",
-          "detail": "一日を優しく締めくくり、明日が着地できる場所を作りましょう。",
-          "titlePrefersRest": "自分を休ませることを許す",
-          "detailPrefersRest": "休むことも何かをすることのひとつです — 一日の優しい締めくくりに。",
-          "cta": "夜の儀式を開く"
-        },
         "capture_win": {
           "title": "うまくいったことを記録する",
           "detail": "今日助けになったことをメモして、大変な日に振り返れるようにしましょう。",
@@ -833,6 +826,13 @@
           "title": "短いジャーナルメモ",
           "detail": "心にあることを言葉にしてみましょう。",
           "cta": "ジャーナルを開く"
+        },
+        "rest_tonight": {
+          "title": "眠る準備をととのえる",
+          "detail": "一日を優しく締めくくり、明日が着地できる場所を作りましょう。",
+          "titlePrefersRest": "自分を休ませることを許す",
+          "detailPrefersRest": "休むことも何かをすることのひとつです — 一日の優しい締めくくりに。",
+          "cta": "開始"
         }
       }
     },
@@ -2612,46 +2612,6 @@
     "loadMoreFailed": "さらに記録を読み込めませんでした",
     "loadError": "履歴を読み込めませんでした。接続を確認して、もう一度お試しください。"
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "ステップ1/3・約1分",
-        "title": "今日、心に残ったことは？",
-        "helper": "今日から持ち越している、小さなことでも大きなことでも、1つだけ。",
-        "placeholder": "疲れた会議。必要だった笑い。友人が言ってくれたこと…"
-      },
-      "soft": {
-        "eyebrow": "ステップ2/3",
-        "title": "今夜、自分に少しやさしくできることは？",
-        "helper": "解決策ではなく、小さなやさしさです。",
-        "placeholder": "皿洗いを後回しにする。スマホを別の部屋に置く。早めに寝る。"
-      },
-      "tomorrow": {
-        "eyebrow": "ステップ3/3",
-        "title": "明日、一番小さな次のステップは？",
-        "helper": "一言で。リスト全部じゃなくて大丈夫です。",
-        "placeholder": "あのメールに返信する。コーヒーの前に水を飲む。"
-      }
-    },
-    "labels": {
-      "arrived": "心に残ったこと",
-      "soft": "自分にやさしく",
-      "tomorrow": "明日"
-    },
-    "saveFailed": "今夜の振り返りを保存できませんでした",
-    "saved": "履歴に保存しました",
-    "back": "戻る",
-    "skip": "スキップ",
-    "closing": "締めくくっています…",
-    "closeTheDay": "一日を締めくくる",
-    "next": "次へ",
-    "doneTitle": "今夜はこれで十分です。",
-    "doneBody": "一日を締めくくりました。できるときに眠ってください。",
-    "backToDashboard": "ダッシュボードに戻る",
-    "seeInHistory": "履歴で見る",
-    "stepProgress": "ステップ{{current}}/{{total}}",
-    "unsavedWhat": "今夜の質問への回答"
-  },
   "focusAreasPage": {
     "back": "戻る",
     "title": "フォーカスエリア",
@@ -3202,64 +3162,6 @@
       "buildingAwarenessObservation": "定期的なチェックインを通じて気づきを育てています。",
       "setGoalSuggestion": "実践により明確な方向性を持たせるために、目標を設定しましょう。"
     }
-  },
-  "sprintDayContent": {
-    "dayLabel": "{{day}}日目",
-    "intensityLow": "低",
-    "intensityMedium": "中",
-    "intensityHigh": "高",
-    "day1": {
-      "instructions": "今、本当にストレスを感じていることを最大3つ挙げてください。それぞれに強度のタグをつけましょう。",
-      "placeholder": "何がストレスになっていますか？",
-      "add": "追加"
-    },
-    "day2": {
-      "startBreathing": "呼吸を始める",
-      "continue": "続ける",
-      "completedCycles": "✓ 素晴らしい、4サイクルすべて完了しました！"
-    },
-    "day3": {
-      "instructions": "繰り返し浮かんでくるネガティブな考えは何ですか？何度も繰り返される自動的な考えを書いてください。",
-      "placeholder": "例：「自分はダメだ」「何をやってもうまくいかない」",
-      "followUp": "明日またこの考えに取り組みます。"
-    },
-    "day4": {
-      "instructions": "昨日見つけたネガティブな考えをもとに、バランスの取れた代わりの考えを作りましょう。",
-      "originalThoughtLabel": "元の考え",
-      "originalThoughtPlaceholder": "その自動的なネガティブな考え...",
-      "balancedAlternativeLabel": "バランスの取れた代替案",
-      "balancedAlternativePlaceholder": "より現実的でバランスの取れた見方..."
-    },
-    "day5": {
-      "instructions": "自分のトリガーを特定しましょう。どんな状況、人、出来事があなたのストレス反応を引き起こしますか？",
-      "placeholder": "トリガーを追加...",
-      "add": "追加"
-    },
-    "day6": {
-      "instructions": "自分の中の批判的な声が何を言っているか書き出し、それを思いやりを持って書き直してみましょう。",
-      "innerCriticLabel": "内なる批判者はこう言う...",
-      "innerCriticPlaceholder": "例：「あなたはいつも台無しにする」",
-      "compassionateRewriteLabel": "思いやりのある書き直し",
-      "compassionateRewritePlaceholder": "例：「あなたは困難な状況の中で精一杯やっている」"
-    },
-    "day7": {
-      "instructions": "1週間やり遂げましたね！何が変わったか振り返ってみましょう。",
-      "questions": [
-        "今週、何に驚きましたか？",
-        "どのエクササイズが一番役に立ちましたか？",
-        "これからも続けたいことは何ですか？"
-      ]
-    },
-    "finalReflectionLabel": "最後の振り返り",
-    "optionalThoughtsLabel": "何か思うことはありますか？（任意）",
-    "reflectionPlaceholder": "覚えておきたいことを何でも書いてください...",
-    "saving": "保存しています...",
-    "completeSprint": "スプリントを完了する",
-    "completeDay": "この日を完了する",
-    "thoughtPrefix": "考え：{{thought}}",
-    "reframedPrefix": "元の考え：{{original}} → 書き直した考え：{{reframed}}",
-    "triggersPrefix": "トリガー：{{triggers}}",
-    "criticCompassionPrefix": "批判：{{critic}} → 思いやり：{{compassion}}"
   },
   "theraMoment": {
     "messages": {

@@ -363,10 +363,6 @@
       "title": "치료사 콘솔",
       "description": "내담자, 세션, 메시지."
     },
-    "eveningRitual": {
-      "title": "저녁 마무리",
-      "description": "하루를 마무리하는 짧은 방법."
-    },
     "reflect": {
       "title": "글로 쓰기",
       "description": "조용히 글을 쓰는 곳."
@@ -859,7 +855,6 @@
     "returnHome": "홈으로 돌아가기",
     "title": "404",
     "linkHelp": "위기 지원 받기",
-    "linkReset": "60초 만에 진정하기",
     "linkGuides": "짧은 가이드 읽기",
     "heading": "여기에는 페이지가 없어요",
     "body": "링크가 오래되었거나 잘못 입력되었을 수 있어요. 저장한 것은 아무것도 사라지지 않았어요."
@@ -1096,34 +1091,6 @@
       "in_progress": "진행 중",
       "resolved": "해결됨"
     }
-  },
-  "reset": {
-    "urgentHelp": "위험한가요? 긴급 도움 받기",
-    "introTitle": "잠시 속도를 늦춰요",
-    "introBody": "1분이면 됩니다. 몸을 진정시키는 느린 호흡 세 번, 그다음 짧은 그라운딩. 무료, 가입 필요 없음.",
-    "start": "시작하기",
-    "breathCount": "호흡 {{current}} / {{total}}",
-    "breatheIn": "코로 숨을 들이쉬세요",
-    "secondSip": "짧게 한 번 더 들이쉬세요",
-    "breatheOut": "입으로 길고 천천히 내쉬세요",
-    "skip": "그라운딩으로 건너뛰기",
-    "stepCount": "단계 {{current}} / {{total}}",
-    "groundSteps": [
-      "보이는 것 5가지를 말해 보세요",
-      "느껴지는 것 4가지, 예를 들어 바닥에 닿은 발",
-      "들리는 소리 3가지",
-      "맡을 수 있는 냄새 2가지",
-      "느껴지는 맛 1가지"
-    ],
-    "takeTime": "천천히 하세요. 준비되면 탭하세요.",
-    "next": "다음",
-    "done": "완료",
-    "afterTitle": "잠시 멈춘 것, 잘했어요",
-    "afterBody": "Theralink는 개인에게 무료입니다. 어떤 기분이었는지 저장하고, 이런 도구를 가까이 두고, 시간이 지나며 무엇이 도움이 되는지 확인하세요.",
-    "createAccount": "무료 계정 만들기",
-    "again": "다시 하기",
-    "disclaimer": "Theralink는 응급 서비스가 아닙니다. 자신이나 다른 사람을 해칠 수 있다면,",
-    "disclaimerLink": "지금 긴급 도움을 받으세요"
   },
   "smartSearch": {
     "crisisBody": "안전하지 않을 수도 있다면, 언제든 지금 바로 실제 사람이 도와줄 수 있습니다.",

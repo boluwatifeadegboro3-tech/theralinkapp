@@ -12,7 +12,6 @@ import admin from '../locales/pt/admin.json';
 import moderator from '../locales/pt/moderator.json';
 import enterprise from '../locales/pt/enterprise.json';
 import subscription from '../locales/pt/subscription.json';
-import achievements from '../locales/pt/achievements.json';
 import assessments from '../locales/pt/assessments.json';
 import emergency from '../locales/pt/emergency.json';
 import tools from '../locales/pt/tools.json';
@@ -24,4 +23,4 @@ import findSupport from '../locales/pt/findSupport.json';
 import lifeExperiences from '../locales/pt/lifeExperiences.json';
 import legal from '../locales/pt/legal.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };

@@ -991,14 +991,6 @@
     "previewQuiet": "ההודעות מושהות מ-{{from}} עד {{to}}.",
     "previewHelp": "במקרה חירום, היעזרו באפשרות \"קבלו עזרה עכשיו\"."
   },
-  "caseloadHealth": {
-    "heading": "מצב רשימת הלקוחות",
-    "active": "פעילים",
-    "improving": "משתפרים",
-    "atRisk": "בסיכון",
-    "disengaged": "לא מעורבים",
-    "viewDisengagedAria": "צפייה ב-{{count}} לקוחות לא מעורבים"
-  },
   "clientNudgeCard": {
     "title": "שליחת תזכורת עדינה",
     "triggerSuggested": "מוצע כי הצ'ק-אין האחרון שלהם הראה {{trigger}}. שום דבר לא יישלח עד שתלחצו על שליחה.",
@@ -1369,7 +1361,6 @@
     "riskFlags": "סימוני סיכון",
     "homeworkCompletion": "השלמת משימות בית",
     "sessionsThisWeek": "פגישות השבוע",
-    "highlyEngaged": "מעורבים מאוד",
     "avgLatestMood": "ממוצע מצב רוח אחרון",
     "scaleHint": "סולם 1–10",
     "footerNote": "תצוגה מצטברת בלבד. כדי להעמיק בלקוח/ה מסוים/ת, פתחו את הפרופיל שלהם מתצוגת הלקוחות.",

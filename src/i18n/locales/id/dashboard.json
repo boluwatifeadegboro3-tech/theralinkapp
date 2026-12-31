@@ -1081,13 +1081,6 @@
           "detailPrefersThinking": "Kamu bilang ingin bantuan untuk memikirkannya — menuliskannya bisa mengurai kerumitannya.",
           "cta": "Buka jurnal"
         },
-        "evening_ritual": {
-          "title": "Ritual malam singkat",
-          "detail": "Tutup hari dengan lembut agar besok punya tempat untuk mendarat.",
-          "titlePrefersRest": "Izinkan dirimu beristirahat",
-          "detailPrefersRest": "Istirahat juga terhitung sebagai melakukan sesuatu — penutup hari yang lembut.",
-          "cta": "Buka ritual malam"
-        },
         "capture_win": {
           "title": "Catat apa yang berhasil",
           "detail": "Catat apa yang membantu hari ini agar bisa kamu kembali lihat di hari yang lebih berat.",
@@ -1107,6 +1100,13 @@
           "title": "Catatan jurnal singkat",
           "detail": "Tuliskan beberapa kata tentang apa yang ada di pikiranmu.",
           "cta": "Buka jurnal"
+        },
+        "rest_tonight": {
+          "title": "Bersiap untuk tidur",
+          "detail": "Tutup hari dengan lembut agar besok punya tempat untuk mendarat.",
+          "titlePrefersRest": "Izinkan dirimu beristirahat",
+          "detailPrefersRest": "Istirahat juga terhitung sebagai melakukan sesuatu — penutup hari yang lembut.",
+          "cta": "Mulai"
         }
       }
     },
@@ -2611,46 +2611,6 @@
     "loadMoreFailed": "Tidak dapat memuat entri lainnya",
     "loadError": "Tidak dapat memuat riwayat Anda. Periksa koneksi Anda dan coba lagi."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Langkah 1 dari 3 · sekitar satu menit",
-        "title": "Apa yang mendarat hari ini?",
-        "helper": "Satu hal. kecil atau besar. yang Anda bawa keluar dari hari ini.",
-        "placeholder": "Rapat yang menguras energi saya. Tawa yang saya butuhkan. Sesuatu yang dikatakan seorang teman…"
-      },
-      "soft": {
-        "eyebrow": "Langkah 2 dari 3",
-        "title": "Di mana Anda bisa sedikit lebih lembut pada diri sendiri malam ini?",
-        "helper": "Bukan solusi. Hanya kebaikan kecil.",
-        "placeholder": "Lewati cuci piring. Ponsel di ruangan lain. Tidur lebih awal."
-      },
-      "tomorrow": {
-        "eyebrow": "Langkah 3 dari 3",
-        "title": "Apa hal kecil selanjutnya untuk besok?",
-        "helper": "Satu kalimat. Bukan seluruh daftar.",
-        "placeholder": "Balas email itu. Minum air sebelum kopi."
-      }
-    },
-    "labels": {
-      "arrived": "Apa yang mendarat",
-      "soft": "Menjadi lebih lembut",
-      "tomorrow": "Besok"
-    },
-    "saveFailed": "Tidak dapat menyimpan refleksi malam ini",
-    "saved": "Tersimpan ke riwayat Anda",
-    "back": "Kembali",
-    "skip": "Lewati",
-    "closing": "Menutup…",
-    "closeTheDay": "Tutup hari",
-    "next": "Berikutnya",
-    "doneTitle": "Itu sudah cukup untuk malam ini.",
-    "doneBody": "Anda telah menutup hari ini. Tidurlah saat Anda bisa.",
-    "backToDashboard": "Kembali ke dashboard",
-    "seeInHistory": "Lihat di riwayatmu",
-    "stepProgress": "Langkah {{current}} dari {{total}}",
-    "unsavedWhat": "jawaban Anda untuk pertanyaan malam ini"
-  },
   "focusAreasPage": {
     "back": "Kembali",
     "title": "Area Fokus",
@@ -3201,64 +3161,6 @@
       "buildingAwarenessObservation": "Anda sedang membangun kesadaran melalui check-in rutin.",
       "setGoalSuggestion": "Tetapkan tujuan untuk memberi arah lebih jelas pada latihan Anda."
     }
-  },
-  "sprintDayContent": {
-    "dayLabel": "Hari {{day}}",
-    "intensityLow": "Rendah",
-    "intensityMedium": "Sedang",
-    "intensityHigh": "Tinggi",
-    "day1": {
-      "instructions": "Sebutkan hingga 3 hal yang benar-benar membuat Anda stres saat ini. Tandai masing-masing dengan tingkat intensitasnya.",
-      "placeholder": "Apa yang membuat Anda stres?",
-      "add": "Tambah"
-    },
-    "day2": {
-      "startBreathing": "Mulai Bernapas",
-      "continue": "Lanjutkan",
-      "completedCycles": "✓ Kerja bagus, Anda telah menyelesaikan 4 siklus!"
-    },
-    "day3": {
-      "instructions": "Pikiran negatif apa yang terus muncul kembali? Tuliskan pikiran otomatis yang terus berputar.",
-      "placeholder": "mis. 'Aku tidak cukup baik' atau 'Semuanya tidak pernah berhasil'",
-      "followUp": "Anda akan mengerjakan pikiran ini lagi besok."
-    },
-    "day4": {
-      "instructions": "Ambil pikiran negatif yang Anda kenali kemarin dan bangun alternatif yang lebih seimbang.",
-      "originalThoughtLabel": "Pikiran asli",
-      "originalThoughtPlaceholder": "Pikiran negatif otomatis...",
-      "balancedAlternativeLabel": "Alternatif yang seimbang",
-      "balancedAlternativePlaceholder": "Cara yang lebih realistis dan seimbang untuk melihat ini..."
-    },
-    "day5": {
-      "instructions": "Kenali pemicu pribadi Anda. Situasi, orang, atau peristiwa apa yang memicu respons stres Anda?",
-      "placeholder": "Tambahkan pemicu...",
-      "add": "Tambah"
-    },
-    "day6": {
-      "instructions": "Tuliskan apa yang dikatakan kritikus batin Anda, lalu tulis ulang dengan welas asih.",
-      "innerCriticLabel": "Kritikus batin berkata...",
-      "innerCriticPlaceholder": "mis. 'Kamu selalu mengacaukan segalanya'",
-      "compassionateRewriteLabel": "Tulisan ulang dengan welas asih",
-      "compassionateRewritePlaceholder": "mis. 'Kamu sudah berusaha sebaik mungkin dalam situasi yang sulit'"
-    },
-    "day7": {
-      "instructions": "Anda telah melewati satu minggu penuh! Mari renungkan apa yang berubah.",
-      "questions": [
-        "Apa yang mengejutkan Anda minggu ini?",
-        "Latihan mana yang paling membantu?",
-        "Apa yang akan Anda terus lakukan?"
-      ]
-    },
-    "finalReflectionLabel": "Refleksi akhir",
-    "optionalThoughtsLabel": "Ada pemikiran lain? (opsional)",
-    "reflectionPlaceholder": "Tuliskan apa pun yang ingin Anda ingat...",
-    "saving": "Menyimpan...",
-    "completeSprint": "Selesaikan Sprint",
-    "completeDay": "Selesaikan Hari Ini",
-    "thoughtPrefix": "Pikiran: {{thought}}",
-    "reframedPrefix": "Asli: {{original}} → Dibingkai ulang: {{reframed}}",
-    "triggersPrefix": "Pemicu: {{triggers}}",
-    "criticCompassionPrefix": "Kritik: {{critic}} → Welas asih: {{compassion}}"
   },
   "theraMoment": {
     "messages": {

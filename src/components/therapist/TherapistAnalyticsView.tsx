@@ -1,8 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Activity, TrendingUp, Users, ClipboardCheck, CalendarDays, UserX } from 'lucide-react';
+import { Activity, Users, ClipboardCheck, CalendarDays, UserX } from 'lucide-react';
 import type { Client, Assignment } from './types';
-import { CaseloadHealth } from './CaseloadHealth';
 
 interface TherapistAnalyticsViewProps {
   activeClients: Client[];
@@ -10,26 +9,23 @@ interface TherapistAnalyticsViewProps {
   sessionsThisWeek: number;
   /** % of resolved sessions (completed + no-show) over the last 30 days that were no-shows. null when there's no resolved-session data yet to compute a rate from. */
   noShowRate?: number | null;
-  /** Jumps to Clients, pre-filtered to low-engagement clients, from CaseloadHealth's disengaged bucket. */
-  onViewDisengagedClients?: () => void;
 }
 
 /**
  * Therapist Analytics view — aggregate caseload signals only, no per-client PHI.
- * Composes existing CaseloadHealth with headline metrics derived from loaded data.
+ * Counts only: never how "engaged" a client is, which said the wrong thing about people.
  */
-export function TherapistAnalyticsView({ activeClients, assignments, sessionsThisWeek, noShowRate, onViewDisengagedClients }: TherapistAnalyticsViewProps) {
+export function TherapistAnalyticsView({ activeClients, assignments, sessionsThisWeek, noShowRate }: TherapistAnalyticsViewProps) {
   const { t } = useTranslation('therapist');
   const metrics = useMemo(() => {
     const total = activeClients.length;
     const withRisk = activeClients.filter((c) => c.hasRiskFlag).length;
-    const engagedHigh = activeClients.filter((c) => c.engagementLevel === 'high').length;
 
     const completed = assignments.filter((a) => a.status === 'completed').length;
     const totalAssign = assignments.length || 1;
     const completionRate = Math.round((completed / totalAssign) * 100);
 
-    return { total, withRisk, engagedHigh, completionRate };
+    return { total, withRisk, completionRate };
   }, [activeClients, assignments]);
 
   return (
@@ -60,10 +56,7 @@ export function TherapistAnalyticsView({ activeClients, assignments, sessionsThi
             tone={noShowRate > 0 ? 'warning' : 'neutral'}
           />
         )}
-        <MetricCard icon={TrendingUp} label={t('therapistAnalyticsView.highlyEngaged')} value={metrics.engagedHigh.toString()} />
       </div>
-
-      <CaseloadHealth clients={activeClients} onDisengagedClick={onViewDisengagedClients} />
 
       <div className="rounded-2xl border bg-card p-5 text-xs text-muted-foreground">
         {t('therapistAnalyticsView.footerNote')}

@@ -986,14 +986,6 @@
     "previewQuiet": "پیغامات {{from}} سے {{to}} تک رکے ہوئے ہیں۔",
     "previewHelp": "ہنگامی صورت میں ابھی مدد حاصل کریں استعمال کریں۔"
   },
-  "caseloadHealth": {
-    "heading": "کلائنٹ لسٹ کی صحت",
-    "active": "فعال",
-    "improving": "بہتری کی طرف",
-    "atRisk": "خطرے میں",
-    "disengaged": "غیر منسلک",
-    "viewDisengagedAria": "{{count}} غیر منسلک کلائنٹس دیکھیں"
-  },
   "clientNudgeCard": {
     "title": "اشارہ بھیجیں",
     "triggerSuggested": "تجویز کیا گیا کیونکہ ان کے آخری چیک ان میں {{trigger}} ظاہر ہوا۔ جب تک آپ بھیجنے کا بٹن نہیں دباتے کچھ نہیں بھیجا جاتا۔",
@@ -1342,7 +1334,6 @@
     "riskFlags": "خطرے کے نشان",
     "homeworkCompletion": "گھریلو کام کی تکمیل",
     "sessionsThisWeek": "اس ہفتے کے سیشنز",
-    "highlyEngaged": "بہت زیادہ مصروف",
     "avgLatestMood": "اوسط تازہ ترین موڈ",
     "scaleHint": "1–10 پیمانہ",
     "footerNote": "صرف مجموعی ویو۔ کسی ایک کلائنٹ کی تفصیل میں جانے کے لیے، ان کی پروفائل کلائنٹس ویو سے کھولیں۔",

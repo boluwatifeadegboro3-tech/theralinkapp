@@ -867,14 +867,6 @@
       "timezoneNote": "Based on your timezone ({{timezone}})."
     }
   },
-  "caseloadHealth": {
-    "heading": "Caseload Health",
-    "active": "Active",
-    "improving": "Improving",
-    "atRisk": "At Risk",
-    "disengaged": "Disengaged",
-    "viewDisengagedAria": "View {{count}} disengaged clients"
-  },
   "clientNudgeCard": {
     "title": "Send a nudge",
     "triggerSuggested": "Suggested because their last check in showed {{trigger}}. Nothing sends until you press send.",
@@ -1225,7 +1217,6 @@
     "riskFlags": "Risk flags",
     "homeworkCompletion": "Homework completion",
     "sessionsThisWeek": "Sessions this week",
-    "highlyEngaged": "Highly engaged",
     "avgLatestMood": "Avg latest mood",
     "scaleHint": "1–10 scale",
     "footerNote": "Aggregate view only. To dig into any single client, open their profile from the Clients view.",

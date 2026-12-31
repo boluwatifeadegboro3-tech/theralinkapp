@@ -986,14 +986,6 @@
     "previewQuiet": "Viestit ovat tauolla {{from}}–{{to}}.",
     "previewHelp": "Hätätilanteessa käytä Hae apua nyt -toimintoa."
   },
-  "caseloadHealth": {
-    "heading": "Asiakaskunnan tila",
-    "active": "Aktiiviset",
-    "improving": "Paranemassa",
-    "atRisk": "Riskissä",
-    "disengaged": "Irtautuneet",
-    "viewDisengagedAria": "Näytä {{count}} irtautunutta asiakasta"
-  },
   "clientNudgeCard": {
     "title": "Lähetä muistutus",
     "triggerSuggested": "Ehdotettu, koska hänen viimeisin tilannekatsauksensa osoitti {{trigger}}. Mitään ei lähetetä ennen kuin painat lähetä.",
@@ -1342,7 +1334,6 @@
     "riskFlags": "Riskiliput",
     "homeworkCompletion": "Kotitehtävien suoritus",
     "sessionsThisWeek": "Istunnot tällä viikolla",
-    "highlyEngaged": "Erittäin sitoutuneet",
     "avgLatestMood": "Viimeisimmän mielialan keskiarvo",
     "scaleHint": "Asteikko 1–10",
     "footerNote": "Vain koostenäkymä. Tarkastellaksesi yksittäistä asiakasta avaa hänen profiilinsa Asiakkaat-näkymästä.",

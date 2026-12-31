@@ -72,7 +72,7 @@ for (const { route, broken, untrue } of CLIENT_SCREENS) {
 }
 
 test('circles do not claim there are none when they could not load', async ({ page }) => {
-  await open(page, 'user', '/circles', ['rpc/get_discoverable_circles']);
+  await open(page, 'user', '/circles', ['rpc/get_discoverable_circles'], { app_pause_state: [{ key: 'pause_circles', enabled: false }] });
   await expect(page.getByText(/could not load the circles/i)).toBeVisible({ timeout: 20000 });
   await expect(page.getByText(/no circles are open/i)).toHaveCount(0);
 });

@@ -2747,7 +2747,6 @@
     "riskFlags": "Risicomeldingen",
     "homeworkCompletion": "Voltooiing huiswerk",
     "sessionsThisWeek": "Sessies deze week",
-    "highlyEngaged": "Sterk betrokken",
     "avgLatestMood": "Gem. laatste stemming",
     "scaleHint": "schaal 1–10",
     "footerNote": "Alleen geaggregeerd overzicht. Om in te zoomen op één cliënt, opent u hun profiel vanuit de Cliënten-weergave.",
@@ -2788,14 +2787,6 @@
     "historyTitle": "Geschiedenis van alles wat u hebt verstuurd",
     "sentOn": "Verzonden op {{date}}",
     "reviewAria": "Bekijk wat u stuurde: {{title}}"
-  },
-  "caseloadHealth": {
-    "heading": "Gezondheid caseload",
-    "active": "Actief",
-    "improving": "Verbetert",
-    "atRisk": "Risico",
-    "disengaged": "Afgehaakt",
-    "viewDisengagedAria": "{{count}} afgehaakte cliënten bekijken"
   },
   "clientOverviewInsights": {
     "title": "Cliëntoverzicht",

@@ -18,8 +18,6 @@ import {
 import type { LessonAnswer, Track, Module, Completion, TrackProgress, ViewState } from '@/components/tracks';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
-import { useAchievements } from '@/hooks/useAchievements';
-import { AchievementUnlockModal } from '@/components/achievements';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { createProgrammePositionSaver, programmeLessonIndex } from '@/lib/programmePosition';
@@ -71,7 +69,6 @@ export default function Tracks() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
   const { goBack } = useSmartBack('/dashboard');
   const { logCompletion, logOutcome } = useActionCompletion();
   // The course the address names. It stays in the address while a course is
@@ -355,34 +352,6 @@ export default function Tracks() {
       newCompletions.some(c => c.module_id === m.id)
     ).length;
 
-    // Check achievements for module and track completions
-    const { count: totalModuleCount } = await supabase
-      .from('module_completions')
-      .select('*', { count: 'exact', head: true })
-      .eq('user_id', user.id);
-
-    const isTrackComplete = completedCount === trackModules.length;
-    
-    // Count how many tracks the user has completed
-    let trackCompleteCount = 0;
-    if (isTrackComplete) {
-      const allTracks = tracks;
-      for (const track of allTracks) {
-        const tModules = modules.filter(m => m.track_id === track.id);
-        const tCompleted = tModules.filter(m => 
-          newCompletions.some(c => c.module_id === m.id)
-        ).length;
-        if (tCompleted === tModules.length && tModules.length > 0) {
-          trackCompleteCount++;
-        }
-      }
-    }
-
-    await checkAndUnlockAchievements({
-      moduleCount: totalModuleCount || 0,
-      trackComplete: trackCompleteCount,
-    });
-
     if (completedCount === trackModules.length) {
       setViewState('course-finished');
     } else {
@@ -585,12 +554,6 @@ export default function Tracks() {
       </DesktopShell>
 
       <MobileBottomNav />
-
-      {/* Achievement Unlock Modal */}
-      <AchievementUnlockModal
-        achievement={newlyUnlocked}
-        onClose={dismissNewlyUnlocked}
-      />
     </div>
   );
 }

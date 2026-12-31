@@ -43,8 +43,8 @@ function evaluate(p: Profile): NudgePayload | null {
     return {
       rule: "sleep_decline",
       title: "Your sleep has felt lighter this week",
-      body: "A short evening ritual can soften tonight.",
-      route: "/ritual/evening",
+      body: "The Can't sleep Moment may help tonight.",
+      route: "/moments/cant-sleep",
       reason: `Sleep dropped ~${Math.abs(p.sleep_delta_3v7).toFixed(1)}h vs your prior week.`,
     };
   }

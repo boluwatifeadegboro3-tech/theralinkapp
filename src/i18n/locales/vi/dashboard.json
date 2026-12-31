@@ -806,13 +806,6 @@
           "detailPrefersThinking": "Bạn đã nói muốn được giúp suy nghĩ thấu đáo — viết ra có thể gỡ rối nó.",
           "cta": "Mở nhật ký"
         },
-        "evening_ritual": {
-          "title": "Một nghi thức buổi tối ngắn",
-          "detail": "Khép lại ngày một cách nhẹ nhàng để ngày mai có nơi để hạ cánh.",
-          "titlePrefersRest": "Cho phép bản thân nghỉ ngơi",
-          "detailPrefersRest": "Nghỉ ngơi cũng được tính là làm điều gì đó về việc này — một sự khép lại nhẹ nhàng cho ngày hôm nay.",
-          "cta": "Mở nghi thức buổi tối"
-        },
         "capture_win": {
           "title": "Ghi lại điều đang hiệu quả",
           "detail": "Ghi chú điều gì đã giúp ích hôm nay để bạn có thể quay lại vào những ngày khó khăn hơn.",
@@ -832,6 +825,13 @@
           "title": "Một ghi chú nhật ký ngắn",
           "detail": "Viết ra vài từ về điều đang ở trong tâm trí bạn.",
           "cta": "Mở nhật ký"
+        },
+        "rest_tonight": {
+          "title": "Thư giãn để ngủ",
+          "detail": "Khép lại ngày một cách nhẹ nhàng để ngày mai có nơi để hạ cánh.",
+          "titlePrefersRest": "Cho phép bản thân nghỉ ngơi",
+          "detailPrefersRest": "Nghỉ ngơi cũng được tính là làm điều gì đó về việc này — một sự khép lại nhẹ nhàng cho ngày hôm nay.",
+          "cta": "Bắt đầu"
         }
       }
     },
@@ -2611,46 +2611,6 @@
     "loadMoreFailed": "Không tải thêm được mục",
     "loadError": "Không tải được lịch sử của bạn. Hãy kiểm tra kết nối và thử lại."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Bước 1/3 · khoảng một phút",
-        "title": "Điều gì đã đọng lại hôm nay?",
-        "helper": "Một điều. nhỏ hay lớn. mà bạn đang mang theo ra khỏi hôm nay.",
-        "placeholder": "Một cuộc họp khiến tôi kiệt sức. Một tràng cười tôi cần. Điều một người bạn đã nói…"
-      },
-      "soft": {
-        "eyebrow": "Bước 2/3",
-        "title": "Bạn có thể nhẹ nhàng hơn một chút với bản thân tối nay ở đâu?",
-        "helper": "Không phải một giải pháp. Chỉ là một sự tử tế nhỏ.",
-        "placeholder": "Bỏ qua việc rửa bát. Điện thoại ở phòng khác. Đi ngủ sớm hơn."
-      },
-      "tomorrow": {
-        "eyebrow": "Bước 3/3",
-        "title": "Điều nhỏ nhất tiếp theo vào ngày mai là gì?",
-        "helper": "Một câu thôi. Không phải cả danh sách.",
-        "placeholder": "Trả lời email đó. Uống nước trước khi uống cà phê."
-      }
-    },
-    "labels": {
-      "arrived": "Điều đã đọng lại",
-      "soft": "Nhẹ nhàng hơn",
-      "tomorrow": "Ngày mai"
-    },
-    "saveFailed": "Không thể lưu suy ngẫm tối nay",
-    "saved": "Đã lưu vào lịch sử của bạn",
-    "back": "Quay lại",
-    "skip": "Bỏ qua",
-    "closing": "Đang khép lại…",
-    "closeTheDay": "Khép lại ngày",
-    "next": "Tiếp theo",
-    "doneTitle": "Vậy là đủ cho tối nay rồi.",
-    "doneBody": "Bạn đã khép lại ngày. Hãy ngủ khi bạn có thể.",
-    "backToDashboard": "Quay lại trang chính",
-    "seeInHistory": "Xem trong lịch sử của bạn",
-    "stepProgress": "Bước {{current}}/{{total}}",
-    "unsavedWhat": "câu trả lời của bạn cho các câu hỏi tối nay"
-  },
   "focusAreasPage": {
     "back": "Quay lại",
     "title": "Lĩnh vực tập trung",
@@ -3201,64 +3161,6 @@
       "buildingAwarenessObservation": "Bạn đang xây dựng nhận thức thông qua việc check-in đều đặn.",
       "setGoalSuggestion": "Hãy đặt một mục tiêu để định hướng rõ ràng hơn cho quá trình luyện tập của bạn."
     }
-  },
-  "sprintDayContent": {
-    "dayLabel": "Ngày {{day}}",
-    "intensityLow": "Thấp",
-    "intensityMedium": "Trung bình",
-    "intensityHigh": "Cao",
-    "day1": {
-      "instructions": "Liệt kê tối đa 3 điều thực sự đang khiến bạn căng thẳng ngay lúc này. Gắn nhãn mức độ căng thẳng cho từng điều.",
-      "placeholder": "Điều gì đang khiến bạn căng thẳng?",
-      "add": "Thêm"
-    },
-    "day2": {
-      "startBreathing": "Bắt đầu thở",
-      "continue": "Tiếp tục",
-      "completedCycles": "✓ Làm tốt lắm, bạn đã hoàn thành cả 4 chu kỳ!"
-    },
-    "day3": {
-      "instructions": "Suy nghĩ tiêu cực nào cứ quay trở lại? Hãy viết ra suy nghĩ tự động cứ lặp đi lặp lại.",
-      "placeholder": "vd. 'Tôi không đủ tốt' hoặc 'Chẳng có gì thành công cả'",
-      "followUp": "Bạn sẽ tiếp tục làm việc với suy nghĩ này vào ngày mai."
-    },
-    "day4": {
-      "instructions": "Lấy suy nghĩ tiêu cực bạn đã xác định hôm qua và xây dựng một phương án thay thế cân bằng hơn.",
-      "originalThoughtLabel": "Suy nghĩ ban đầu",
-      "originalThoughtPlaceholder": "Suy nghĩ tiêu cực tự động...",
-      "balancedAlternativeLabel": "Phương án thay thế cân bằng",
-      "balancedAlternativePlaceholder": "Một cách nhìn thực tế và cân bằng hơn về điều này..."
-    },
-    "day5": {
-      "instructions": "Xác định các yếu tố kích hoạt cá nhân của bạn. Những tình huống, con người hay sự kiện nào kích hoạt phản ứng căng thẳng của bạn?",
-      "placeholder": "Thêm một yếu tố kích hoạt...",
-      "add": "Thêm"
-    },
-    "day6": {
-      "instructions": "Viết ra những gì tiếng nói chỉ trích nội tâm của bạn nói, sau đó viết lại bằng sự trắc ẩn.",
-      "innerCriticLabel": "Tiếng nói chỉ trích nội tâm nói rằng...",
-      "innerCriticPlaceholder": "vd. 'Bạn luôn làm hỏng mọi thứ'",
-      "compassionateRewriteLabel": "Viết lại bằng sự trắc ẩn",
-      "compassionateRewritePlaceholder": "vd. 'Bạn đang cố gắng hết sức trong một tình huống khó khăn'"
-    },
-    "day7": {
-      "instructions": "Bạn đã vượt qua cả tuần! Hãy cùng nhìn lại những gì đã thay đổi.",
-      "questions": [
-        "Điều gì khiến bạn bất ngờ trong tuần này?",
-        "Bài tập nào giúp ích nhiều nhất?",
-        "Bạn sẽ tiếp tục làm gì?"
-      ]
-    },
-    "finalReflectionLabel": "Suy ngẫm cuối cùng",
-    "optionalThoughtsLabel": "Bạn có suy nghĩ gì không? (không bắt buộc)",
-    "reflectionPlaceholder": "Viết ra bất cứ điều gì bạn muốn ghi nhớ...",
-    "saving": "Đang lưu...",
-    "completeSprint": "Hoàn thành Sprint",
-    "completeDay": "Hoàn thành ngày",
-    "thoughtPrefix": "Suy nghĩ: {{thought}}",
-    "reframedPrefix": "Ban đầu: {{original}} → Được điều chỉnh lại: {{reframed}}",
-    "triggersPrefix": "Yếu tố kích hoạt: {{triggers}}",
-    "criticCompassionPrefix": "Chỉ trích: {{critic}} → Trắc ẩn: {{compassion}}"
   },
   "theraMoment": {
     "messages": {

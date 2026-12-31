@@ -12,7 +12,6 @@ import admin from '../locales/ig/admin.json';
 import moderator from '../locales/ig/moderator.json';
 import enterprise from '../locales/ig/enterprise.json';
 import subscription from '../locales/ig/subscription.json';
-import achievements from '../locales/ig/achievements.json';
 import assessments from '../locales/ig/assessments.json';
 import emergency from '../locales/ig/emergency.json';
 import tools from '../locales/ig/tools.json';
@@ -24,4 +23,4 @@ import findSupport from '../locales/ig/findSupport.json';
 import lifeExperiences from '../locales/ig/lifeExperiences.json';
 import legal from '../locales/ig/legal.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };

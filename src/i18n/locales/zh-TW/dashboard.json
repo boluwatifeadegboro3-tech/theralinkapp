@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "你說過想要幫助理清思路——寫下來能幫你理順它。",
           "cta": "開啟日記"
         },
-        "evening_ritual": {
-          "title": "簡短的晚間儀式",
-          "detail": "輕柔地結束這一天，讓明天有個落腳點。",
-          "titlePrefersRest": "允許自己休息",
-          "detailPrefersRest": "休息也算是一種應對方式——為這一天畫上溫柔的句號。",
-          "cta": "開啟晚間儀式"
-        },
         "capture_win": {
           "title": "記錄下有效的方法",
           "detail": "記下今天幫到你的事情，以便在更艱難的日子裡回顧。",
@@ -1156,6 +1149,13 @@
           "title": "簡短的日記",
           "detail": "把你心裡想的寫下幾句話。",
           "cta": "開啟日記"
+        },
+        "rest_tonight": {
+          "title": "安定下來準備入睡",
+          "detail": "輕柔地結束這一天，讓明天有個落腳點。",
+          "titlePrefersRest": "允許自己休息",
+          "detailPrefersRest": "休息也算是一種應對方式——為這一天畫上溫柔的句號。",
+          "cta": "開始"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "無法載入更多記錄",
     "loadError": "無法載入你的歷史紀錄。請檢查網路連線後再試一次。"
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "第 1 步，共 3 步 · 約 1 分鐘",
-        "title": "今天有什麼觸動了你？",
-        "helper": "一件事，不論大小，是你今天要帶出的心事。",
-        "placeholder": "一場讓我筋疲力盡的會議、一次我需要的笑聲、朋友說的一句話……"
-      },
-      "soft": {
-        "eyebrow": "第 2 步，共 3 步",
-        "title": "今晚你可以在哪裡對自己溫柔一點？",
-        "helper": "不是解決問題，只是一份小小的善意。",
-        "placeholder": "先不洗碗、把手機放到另一個房間、早點睡覺。"
-      },
-      "tomorrow": {
-        "eyebrow": "第 3 步，共 3 步",
-        "title": "明天最小的下一步是什麼？",
-        "helper": "一句話就好，不用列出整份清單。",
-        "placeholder": "回覆那封郵件、喝咖啡前先喝點水。"
-      }
-    },
-    "labels": {
-      "arrived": "今天觸動了什麼",
-      "soft": "更溫柔一點",
-      "tomorrow": "明天"
-    },
-    "saveFailed": "無法儲存今晚的反思",
-    "saved": "已儲存到你的歷史記錄",
-    "back": "返回",
-    "skip": "跳過",
-    "closing": "正在結束…",
-    "closeTheDay": "結束這一天",
-    "next": "下一步",
-    "doneTitle": "今晚做到這些就夠了。",
-    "doneBody": "你已結束這一天，有機會就好好休息吧。",
-    "seeInHistory": "在歷史記錄中檢視",
-    "backToDashboard": "返回主頁",
-    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
-    "unsavedWhat": "你對今晚問題的回答"
-  },
   "focusAreasCard": {
     "title": "您的重點關注領域",
     "edit": "編輯",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "資料已同步",
     "dataSyncedDescription": "已成功同步 {{count}} 次打卡。",
     "dataSyncedDescription_plural": "已成功同步 {{count}} 筆打卡記錄。"
-  },
-  "sprintDayContent": {
-    "dayLabel": "第 {{day}} 天",
-    "intensityLow": "低",
-    "intensityMedium": "中",
-    "intensityHigh": "高",
-    "day1": {
-      "instructions": "列出最多 3 件目前真正讓您感到有壓力的事情，並標註每一項的強度。",
-      "placeholder": "是什麼讓您感到有壓力？",
-      "add": "新增"
-    },
-    "day2": {
-      "startBreathing": "開始呼吸練習",
-      "continue": "繼續",
-      "completedCycles": "✓ 太棒了，您已完成全部 4 個循環！"
-    },
-    "day3": {
-      "instructions": "有哪個負面想法總是反覆出現？寫下那個不斷循環的自動化想法。",
-      "placeholder": "例如：「我不夠好」或「事情永遠不會順利」",
-      "followUp": "明天您會再次處理這個想法。"
-    },
-    "day4": {
-      "instructions": "取出您昨天識別出的負面想法，構建一個更平衡的替代想法。",
-      "originalThoughtLabel": "原始想法",
-      "originalThoughtPlaceholder": "那個自動化的負面想法...",
-      "balancedAlternativeLabel": "平衡的替代想法",
-      "balancedAlternativePlaceholder": "一種更現實、更平衡的看待方式..."
-    },
-    "day5": {
-      "instructions": "識別您的個人觸發因素。哪些情境、人物或事件會啟用您的壓力反應？",
-      "placeholder": "新增一個觸發因素...",
-      "add": "新增"
-    },
-    "day6": {
-      "instructions": "寫下您內心批評者說的話，然後用善意重新表達。",
-      "innerCriticLabel": "內心批評者說...",
-      "innerCriticPlaceholder": "例如：「你總是把事情搞砸」",
-      "compassionateRewriteLabel": "富有同情心的重寫",
-      "compassionateRewritePlaceholder": "例如：「你已經在困難的處境中盡力了」"
-    },
-    "day7": {
-      "instructions": "您已經完成了這一整週！讓我們一起回顧一下發生了哪些變化。",
-      "questions": [
-        "這週有什麼讓你感到意外？",
-        "哪個練習最有幫助？",
-        "你會繼續做什麼？"
-      ]
-    },
-    "finalReflectionLabel": "最終反思",
-    "optionalThoughtsLabel": "有什麼想法嗎？（可選）",
-    "reflectionPlaceholder": "寫下任何您想記住的內容...",
-    "saving": "正在儲存...",
-    "completeSprint": "完成衝刺",
-    "completeDay": "完成當天任務",
-    "thoughtPrefix": "想法：{{thought}}",
-    "reframedPrefix": "原始想法：{{original}} → 重構後：{{reframed}}",
-    "triggersPrefix": "觸發因素：{{triggers}}",
-    "criticCompassionPrefix": "批評：{{critic}} → 同情：{{compassion}}"
   },
   "focusContext": {
     "title": "一個簡短的問題",
