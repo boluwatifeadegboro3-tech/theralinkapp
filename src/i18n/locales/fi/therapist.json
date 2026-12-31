@@ -714,13 +714,7 @@
   },
   "availability": {
     "title": "Viikoittainen saatavuus",
-    "description": "Aseta päivät ja ajat, jolloin olet käytettävissä istuntoihin. Asiakkaat näkevät nämä ajat pyytäessään istuntoa.",
-    "addSlot": "Lisää aika",
-    "noSlots": "Saatavuusaikoja ei ole asetettu.",
-    "noSlotsDesc": "Lisää vapaat aikasi, jotta asiakkaat voivat pyytää istuntoja.",
     "day": "Päivä",
-    "startTime": "Alkamisaika",
-    "endTime": "Päättymisaika",
     "active": "Aktiivinen",
     "inactive": "Ei aktiivinen",
     "remove": "Poista",
@@ -739,17 +733,7 @@
     "invalidTimeDescription": "Päättymisajan on oltava alkamisajan jälkeen.",
     "error": "Virhe",
     "couldNotSaveSlot": "Aikaa ei voitu tallentaa.",
-    "clientFallback": "Asiakas",
     "requests": {
-      "title": "Istuntopyynnöt",
-      "noRequests": "Ei odottavia istuntopyyntöjä.",
-      "from": "Lähettäjä: {{name}}",
-      "proposed": "Ehdotettu: {{time}}",
-      "note": "Huomautus: {{note}}",
-      "confirm": "Vahvista",
-      "decline": "Hylkää",
-      "confirmed": "Vahvistettu",
-      "declined": "Hylätty",
       "pending": "Odottaa"
     }
   },
@@ -1093,7 +1077,7 @@
   "credentialReverificationBanner": {
     "title": "Pätevyyksiä vahvistetaan uudelleen",
     "onDate": " {{date}}",
-    "body": "Päivitit vahvistettua tietoa{{dateSuffix}}. Profiilisi pysyy näkyvissä, kun kliininen tiimimme tarkistaa muutoksen. Yleensä minuuteissa, enintään 24 tunnissa."
+    "body": "Päivitit vahvistettua tietoa{{dateSuffix}}. Profiilisi pysyy näkyvissä, kun kliininen tiimimme tarkistaa muutoksen. Yleensä 24 tunnin kuluessa."
   },
   "firstClientGuide": {
     "eyebrow": "Yksi askel alkuun",
@@ -1424,7 +1408,7 @@
       "requests": "Pyynnöt",
       "messages": "Viestit",
       "sessions": "Istunnot",
-      "insights": "Thera-näkemykset",
+      "insights": "Koosteet",
       "profile": "Profiili",
       "analytics": "Analytiikka",
       "tasks": "Tehtävät",
@@ -1636,7 +1620,7 @@
       "specialties": "Erikoisalat (yksi per rivi)",
       "therapyTypes": "Terapiamuodot (yksi per rivi)",
       "languages": "Kielet",
-      "languagesMovedNote": "Julkisessa profiilissasi näkyviä kieliä hallitaan asetuksissa kohdassa Julkinen profiili ja löydettävyys.",
+      "languagesMovedNote": "Julkisessa profiilissasi näkyviä kieliä hallitaan asetuksissa kohdassa Löydettävyys.",
       "languagesMovedCta": "Siirry asetuksiin",
       "educationDetails": "Koulutus",
       "educationDetailsPlaceholder": "Tutkinnot, koulutusohjelmat, missä opiskelit.",
@@ -1815,17 +1799,16 @@
     "subtitle": "Hallinnoi profiiliasi, saatavuuttasi ja ilmoitusasetuksiasi.",
     "sections": {
       "availability": "Viikoittainen saatavuus",
-      "discoverability": "Julkinen profiili ja löydettävyys",
+      "discoverability": "Löydettävyys",
       "messaging": "Viestit ja rajat",
       "notifications": "Ilmoitukset",
-      "integrations": "Integraatiot",
+      "integrations": "Kalenteri ja maksut",
       "security": "Tilin turvallisuus",
       "data": "Tiedot ja tietosuoja",
       "tour": "Tuotekierros",
       "support": "Apu ja tuki",
       "bug": "Ilmoita virheestä",
-      "danger": "Vaaravyöhyke",
-      "integrationsLong": "Kalenteri ja maksut"
+      "danger": "Vaaravyöhyke"
     },
     "availabilityDesc": "Aseta profiilistasi ajat, jolloin olet käytettävissä uusiin istuntoihin.",
     "manageAvailabilityInProfile": "Hallinnoi saatavuutta profiilissa",
@@ -1875,7 +1858,7 @@
       "messages": "Viestit",
       "sessions": "Istunnot",
       "workspace": "Työtila",
-      "insights": "Thera-näkemykset",
+      "insights": "Koosteet",
       "notifications": "Ilmoitukset",
       "analytics": "Analytiikka",
       "profile": "Profiili",
@@ -2614,7 +2597,7 @@
       "inclusivitySpecialisms": "Inklusiivisuus ja erikoistuminen",
       "faithInformed": "Uskonnon huomioiva",
       "nothingAddedYet": "Ei vielä mitään lisättynä.",
-      "reviewNotice": "Kun lähetät, kliininen tarkastustiimimme vahvistaa pätevyytesi. Saat päätöksen sähköpostitse yleensä minuuttien, enintään 24 tunnin kuluessa."
+      "reviewNotice": "Kun lähetät, kliininen tarkastustiimimme vahvistaa pätevyytesi. Yleensä 24 tunnin kuluessa. Lähetämme sinulle sähköpostia."
     },
     "nav": {
       "back": "Takaisin",

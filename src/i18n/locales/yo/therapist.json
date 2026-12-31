@@ -714,13 +714,7 @@
   },
   "availability": {
     "title": "Ìgbà Tí Ó Wà Lọ́wọ́ Ọ̀sẹ̀ọ̀sẹ̀",
-    "description": "Ṣètò àwọn ọjọ́ àti àkókò tí o wà lọ́wọ́ fún àwọn ìpàdé. Àwọn alábàárà yóò rí àwọn àsìkò wọ̀nyí nígbà tí wọ́n bá béèrè ìpàdé kan.",
-    "addSlot": "Fi Àsìkò Kún",
-    "noSlots": "Kò sí àsìkò ìgbà tí ó wà lọ́wọ́ tí a ṣètò.",
-    "noSlotsDesc": "Fi àwọn àkókò tí o wà lọ́wọ́ kún kí àwọn alábàárà lè béèrè ìpàdé.",
     "day": "Ọjọ́",
-    "startTime": "Àkókò Ìbẹ̀rẹ̀",
-    "endTime": "Àkókò Ìparí",
     "active": "Ń Ṣiṣẹ́",
     "inactive": "Kò Ṣiṣẹ́",
     "remove": "Mú Kúrò",
@@ -739,17 +733,7 @@
     "invalidTimeDescription": "Àkókò ìparí gbọ́dọ̀ wà lẹ́yìn àkókò ìbẹ̀rẹ̀.",
     "error": "Àṣìṣe",
     "couldNotSaveSlot": "Kò lè fi àsìkò pamọ́.",
-    "clientFallback": "Alábàárà",
     "requests": {
-      "title": "Àwọn Ìbéèrè Ìpàdé",
-      "noRequests": "Kò sí ìbéèrè ìpàdé tí ó ní ìdúró.",
-      "from": "Láti {{name}}",
-      "proposed": "Tí A Dámọ̀ràn: {{time}}",
-      "note": "Àkọsílẹ̀: {{note}}",
-      "confirm": "Fọwọ́sí",
-      "decline": "Kọ̀",
-      "confirmed": "Ti Fọwọ́sí",
-      "declined": "Ti Kọ̀",
       "pending": "Ní Ìdúró"
     }
   },
@@ -1093,7 +1077,7 @@
   "credentialReverificationBanner": {
     "title": "Àwọn Ìwé-Ẹ̀rí Ń Tún Fọwọ́sí",
     "onDate": " ní {{date}}",
-    "body": "O ṣe ìmúdójúiwọ̀n àlàyé tí a fọwọ́sí{{dateSuffix}}. Ìwé àkọsílẹ̀ rẹ yóò ṣì ń ṣiṣẹ́ nígbà tí ẹgbẹ́ ìṣègùn wa bá ń ṣàyẹ̀wò àtúnṣe náà. Sábà láàrin ìṣẹ́jú, títí dé wákàtí 24."
+    "body": "O ṣe ìmúdójúiwọ̀n àlàyé tí a fọwọ́sí{{dateSuffix}}. Ìwé àkọsílẹ̀ rẹ yóò ṣì ń ṣiṣẹ́ nígbà tí ẹgbẹ́ ìṣègùn wa bá ń ṣàyẹ̀wò àtúnṣe náà. Láàrin wákàtí 24 lọ́pọ̀ ìgbà."
   },
   "firstClientGuide": {
     "eyebrow": "Ìgbésẹ̀ kan láti bẹ̀rẹ̀",
@@ -1424,7 +1408,7 @@
       "requests": "Àwọn Ìbéèrè",
       "messages": "Àwọn Ìránṣẹ́",
       "sessions": "Àwọn Ìpàdé",
-      "insights": "Ìjìnlẹ̀ Òye Thera",
+      "insights": "Ìjìnlẹ̀ òye",
       "profile": "Ìwé Àkọsílẹ̀",
       "analytics": "Ìtúpalẹ̀",
       "tasks": "Àwọn Ìṣẹ́",
@@ -1636,7 +1620,7 @@
       "specialties": "Àwọn Ọ̀gá-Iṣẹ́ (ọ̀kan fún ìlà)",
       "therapyTypes": "Àwọn Irú Ìtọ́jú (ọ̀kan fún ìlà)",
       "languages": "Àwọn Èdè",
-      "languagesMovedNote": "Àwọn èdè tí a fihàn lórí ìwé àkọsílẹ̀ gbogbogbò rẹ ni a ń ṣàkóso ní Ìṣètò, lábẹ́ Ìwé àkọsílẹ̀ gbogbogbò àti ríríi.",
+      "languagesMovedNote": "Àwọn èdè tí a fihàn lórí ìwé àkọsílẹ̀ gbogbogbò rẹ ni a ń ṣàkóso ní Ìṣètò, lábẹ́ Rírí ọ.",
       "languagesMovedCta": "Lọ Sí Ìṣètò",
       "educationDetails": "Ẹ̀kọ́",
       "educationDetailsPlaceholder": "Àwọn ìwé-ẹ̀rí, àwọn ètò ìdánilẹ́kọ̀ọ́, níbi tí o kọ́.",
@@ -1815,17 +1799,16 @@
     "subtitle": "Ṣàkóso ìwé àkọsílẹ̀, ìgbà tí ó wà lọ́wọ́, àti àwọn ìfẹ́-ọkàn ìfitónilétí rẹ.",
     "sections": {
       "availability": "Ìgbà Tí Ó Wà Lọ́wọ́ Ọ̀sẹ̀ọ̀sẹ̀",
-      "discoverability": "Ìwé Àkọsílẹ̀ Gbogbogbò & Ríríi",
+      "discoverability": "Rírí ọ",
       "messaging": "Ìfiránṣẹ́ & Ààlà",
       "notifications": "Àwọn Ìfitónilétí",
-      "integrations": "Àwọn Ìṣọ̀kan",
+      "integrations": "Kàlẹ́ńdà àti ìsanwó",
       "security": "Ààbò Àkáǹtì",
       "data": "Dátà & Ìpamọ́",
       "tour": "Ìrìnàjò Ọ̀já",
       "support": "Ìrànlọ́wọ́ & Ìtìlẹ́yìn",
       "bug": "Ròyìn Ìṣòro Kan",
-      "danger": "Agbègbè Ewu",
-      "integrationsLong": "Kàlẹ́ńdà àti ìsanwó"
+      "danger": "Agbègbè Ewu"
     },
     "availabilityDesc": "Ṣètò àwọn àkókò tí o wà lọ́wọ́ fún àwọn ìpàdé tuntun láti ìwé àkọsílẹ̀ rẹ.",
     "manageAvailabilityInProfile": "Ṣàkóso Ìgbà Tí Ó Wà Lọ́wọ́ Nínú Ìwé Àkọsílẹ̀",
@@ -1875,7 +1858,7 @@
       "messages": "Àwọn Ìránṣẹ́",
       "sessions": "Àwọn Ìpàdé",
       "workspace": "Ààyè Iṣẹ́",
-      "insights": "Ìjìnlẹ̀ Òye Thera",
+      "insights": "Ìjìnlẹ̀ òye",
       "notifications": "Àwọn Ìfitónilétí",
       "analytics": "Ìtúpalẹ̀",
       "profile": "Ìwé Àkọsílẹ̀",
@@ -2614,7 +2597,7 @@
       "inclusivitySpecialisms": "Ìjùmọ̀sọ̀kan & Àwọn Àmúọ̀já",
       "faithInformed": "Tí Ó Ní Ìmọ̀ Ìgbàgbọ́",
       "nothingAddedYet": "Kò sí ohunkóhun tí a fi kún síbẹ̀.",
-      "reviewNotice": "Nígbà tí o bá fi ránṣẹ́, ẹgbẹ́ àtúnyẹ̀wò ìṣègùn wa yóò fọwọ́sí àwọn ìwé-ẹ̀rí rẹ. O óò gba ìdáhùn nípasẹ̀ í-méèlì ní ìgbà tí ó pọ̀ jùlọ láàrin ìṣẹ́jú, títí dé wákàtí mẹ́rìnlélógún."
+      "reviewNotice": "Nígbà tí o bá fi ránṣẹ́, ẹgbẹ́ àtúnyẹ̀wò ìṣègùn wa yóò fọwọ́sí àwọn ìwé-ẹ̀rí rẹ. Láàrin wákàtí 24 lọ́pọ̀ ìgbà. A óò fi í-méèlì ránṣẹ́ sí ọ."
     },
     "nav": {
       "back": "Padà",

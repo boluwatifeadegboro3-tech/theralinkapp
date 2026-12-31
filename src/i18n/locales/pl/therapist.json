@@ -559,13 +559,7 @@
   },
   "availability": {
     "title": "Dostępność tygodniowa",
-    "description": "Ustaw dni i godziny, w których jesteś dostępny/a na sesje. Klienci zobaczą te terminy, gdy będą prosić o sesję.",
-    "addSlot": "Dodaj przedział czasowy",
-    "noSlots": "Nie ustawiono przedziałów dostępności.",
-    "noSlotsDesc": "Dodaj swoje dostępne godziny, aby klienci mogli prosić o sesje.",
     "day": "Dzień",
-    "startTime": "Godzina rozpoczęcia",
-    "endTime": "Godzina zakończenia",
     "active": "Aktywny",
     "inactive": "Nieaktywny",
     "remove": "Usuń",
@@ -581,22 +575,12 @@
     "saving": "Zapisywanie…",
     "saved": "Dostępność zaktualizowana.",
     "requests": {
-      "title": "Prośby o sesje",
-      "noRequests": "Brak oczekujących próśb o sesje.",
-      "from": "Od {{name}}",
-      "proposed": "Proponowany termin: {{time}}",
-      "note": "Notatka: {{note}}",
-      "confirm": "Potwierdź",
-      "decline": "Odrzuć",
-      "confirmed": "Potwierdzone",
-      "declined": "Odrzucone",
       "pending": "Oczekujące"
     },
     "invalidTimeTitle": "Nieprawidłowa godzina",
     "invalidTimeDescription": "Godzina zakończenia musi być późniejsza niż godzina rozpoczęcia.",
     "error": "Błąd",
-    "couldNotSaveSlot": "Nie udało się zapisać przedziału czasowego.",
-    "clientFallback": "Klient"
+    "couldNotSaveSlot": "Nie udało się zapisać przedziału czasowego."
   },
   "moderation": {
     "loading": "Ładowanie zadań moderacyjnych…",
@@ -1109,7 +1093,7 @@
   "credentialReverificationBanner": {
     "title": "Kwalifikacje w trakcie ponownej weryfikacji",
     "onDate": " dnia {{date}}",
-    "body": "Zaktualizowałeś/aś zweryfikowany szczegół{{dateSuffix}}. Twój profil pozostaje aktywny, gdy nasz zespół kliniczny przegląda zmianę — zwykle w ciągu kilku minut, maksymalnie do 24 godzin."
+    "body": "Zaktualizowałeś/aś zweryfikowany szczegół{{dateSuffix}}. Twój profil pozostaje aktywny, gdy nasz zespół kliniczny przegląda zmianę. Zwykle w ciągu 24 godzin."
   },
   "firstClientGuide": {
     "eyebrow": "Jeden krok, by zacząć",
@@ -1481,7 +1465,7 @@
       "inclusivitySpecialisms": "Inkluzywność i specjalizacje",
       "faithInformed": "Z uwzględnieniem duchowości",
       "nothingAddedYet": "Nic jeszcze nie dodano.",
-      "reviewNotice": "Po przesłaniu nasz zespół weryfikacji klinicznej zweryfikuje Twoje kwalifikacje. Otrzymasz decyzję e-mailem, zwykle w ciągu kilku minut, maksymalnie do 24 godzin."
+      "reviewNotice": "Po przesłaniu nasz zespół weryfikacji klinicznej zweryfikuje Twoje kwalifikacje. Zwykle w ciągu 24 godzin. Napiszemy do Ciebie e-mail."
     },
     "nav": {
       "back": "Wstecz",
@@ -1827,7 +1811,7 @@
       "requests": "Prośby",
       "messages": "Wiadomości",
       "sessions": "Sesje",
-      "insights": "Spostrzeżenia Thera",
+      "insights": "Statystyki",
       "profile": "Profil",
       "analytics": "Analityka",
       "tasks": "Zadania",
@@ -2075,7 +2059,7 @@
       "whatToExpectPlaceholder": "Opisz, jak wygląda pierwsza sesja z Tobą.",
       "goodFitIf": "Może być dobrym dopasowaniem, jeśli… (jedno na wiersz)",
       "qualifications": "Kwalifikacje (jedna na wiersz)",
-      "languagesMovedNote": "Języki widoczne na Twoim publicznym profilu są zarządzane w Ustawieniach, w sekcji Profil publiczny i widoczność.",
+      "languagesMovedNote": "Języki widoczne na Twoim publicznym profilu są zarządzane w Ustawieniach, w sekcji Widoczność dla klientów.",
       "languagesMovedCta": "Przejdź do ustawień",
       "educationDetails": "Wykształcenie",
       "educationDetailsPlaceholder": "Stopnie naukowe, programy szkoleniowe, miejsce studiów.",
@@ -2222,17 +2206,16 @@
     "subtitle": "Zarządzaj swoim profilem, dostępnością i preferencjami powiadomień.",
     "sections": {
       "availability": "Cotygodniowa dostępność",
-      "discoverability": "Profil publiczny i widoczność",
+      "discoverability": "Widoczność dla klientów",
       "messaging": "Wiadomości i granice",
       "notifications": "Powiadomienia",
-      "integrations": "Integracje",
+      "integrations": "Kalendarz i płatności",
       "security": "Bezpieczeństwo konta",
       "data": "Dane i prywatność",
       "tour": "Wycieczka po produkcie",
       "support": "Pomoc i wsparcie",
       "bug": "Zgłoś błąd",
-      "danger": "Strefa niebezpieczna",
-      "integrationsLong": "Kalendarz i płatności"
+      "danger": "Strefa niebezpieczna"
     },
     "availabilityDesc": "Ustaw godziny, w których jesteś dostępny/a na nowe sesje, w swoim profilu.",
     "manageAvailabilityInProfile": "Zarządzaj dostępnością w Profilu",
@@ -2282,7 +2265,7 @@
       "messages": "Wiadomości",
       "sessions": "Sesje",
       "workspace": "Przestrzeń robocza",
-      "insights": "Spostrzeżenia Thera",
+      "insights": "Statystyki",
       "notifications": "Powiadomienia",
       "analytics": "Analityka",
       "profile": "Profil",

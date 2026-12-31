@@ -3260,7 +3260,6 @@
   "Your application": "나의 신청서",
   "needed: {{list}}": "필요: {{list}}",
   "Needed: {{list}}": "필요: {{list}}",
-  "Create account to submit": "계정을 만들어 제출하기",
   "Adding your ID and photo to your account…": "신분증과 사진을 계정에 추가하는 중…",
   "Not added": "추가되지 않음",
   "Show fewer": "적게 보기",
@@ -4804,9 +4803,6 @@
   "Nothing was sent. Please try again.": "아무것도 보내지 않았어요. 다시 시도해 주세요.",
   "{{currentClientCount}} clients": "내담자 {{currentClientCount}}명",
   "{{currentClientCount}} of {{clientLimit}} clients": "내담자 {{clientLimit}}명 중 {{currentClientCount}}명",
-  "See all requests": "모든 요청 보기",
-  "Respond in Requests →": "요청에서 답하기 →",
-  "Past Requests": "지난 요청",
   "Row": "행",
   "Payment confirmed": "결제가 확인되었어요",
   "Payment not received yet": "아직 결제를 받지 못했어요",
@@ -5647,7 +5643,6 @@
   "This time has passed": "이미 지난 시간이에요",
   "Decline the request. If your client paid, they get a full refund.": "요청을 거절해 주세요. 내담자가 결제했다면 전액 환불돼요.",
   "Choose a day": "날짜 선택",
-  "In a longer block, they can ask for any hour that fits a session.": "긴 시간대에서는 세션이 들어갈 수 있는 시간이면 언제든 요청할 수 있습니다.",
   "Keep the change going": "변화 이어가기",
   "Booked": "예약됨",
   "Requested": "요청됨",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "둘 중 누구나 연결을 끊을 수 있어요",
   "Progress | Theralink": "진행 상황 | Theralink",
   "Progress": "진행 상황",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "아직 이곳에 연결된 치료사가 없어요. 치료사와 연결되면 볼 수 있는 내용이에요. 언제든지 바꿀 수 있어요."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "아직 이곳에 연결된 치료사가 없어요. 치료사와 연결되면 볼 수 있는 내용이에요. 언제든지 바꿀 수 있어요.",
+  "Clients can ask for any hour inside these times.": "클라이언트는 이 시간 안에서 원하는 시간을 요청할 수 있습니다.",
+  "No hours yet": "아직 등록된 시간이 없습니다",
+  "Create account": "계정 만들기"
 }

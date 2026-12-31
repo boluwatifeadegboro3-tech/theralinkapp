@@ -1801,9 +1801,6 @@
   "Nothing was sent. Please try again.": "لم يُرسل شيء. يُرجى المحاولة مرة أخرى.",
   "{{currentClientCount}} clients": "العملاء: {{currentClientCount}}",
   "{{currentClientCount}} of {{clientLimit}} clients": "العملاء: {{currentClientCount}} من {{clientLimit}}",
-  "See all requests": "عرض كل الطلبات",
-  "Respond in Requests →": "الرد في «الطلبات» ←",
-  "Past Requests": "الطلبات السابقة",
   "Row": "الصف",
   "Payment confirmed": "تم تأكيد الدفع",
   "Payment not received yet": "لم يُستلم الدفع بعد",
@@ -4598,7 +4595,6 @@
   "Your application": "طلبك",
   "needed: {{list}}": "المطلوب: {{list}}",
   "Needed: {{list}}": "المطلوب: {{list}}",
-  "Create account to submit": "أنشئ حسابًا للإرسال",
   "Adding your ID and photo to your account…": "جارٍ إضافة هويتك وصورتك إلى حسابك…",
   "Not added": "لم يُضف",
   "Show fewer": "عرض أقل",
@@ -5647,7 +5643,6 @@
   "This time has passed": "لقد فات هذا الموعد",
   "Decline the request. If your client paid, they get a full refund.": "ارفض الطلب. إذا كان عميلك قد دفع، فسيسترد المبلغ كاملاً.",
   "Choose a day": "اختر يومًا",
-  "In a longer block, they can ask for any hour that fits a session.": "في الفترة الأطول، يمكنهم طلب أي ساعة تتسع لجلسة كاملة.",
   "Keep the change going": "واصل التغيير",
   "Booked": "محجوز",
   "Requested": "تم الطلب",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "يمكن لأي منكما إنهاء الاتصال",
   "Progress | Theralink": "التقدّم | Theralink",
   "Progress": "التقدّم",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "ليس لديك معالج هنا بعد. إذا تواصلت مع معالج، فهذا ما يمكنه رؤيته. يمكنك تغييره في أي وقت."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "ليس لديك معالج هنا بعد. إذا تواصلت مع معالج، فهذا ما يمكنه رؤيته. يمكنك تغييره في أي وقت.",
+  "Clients can ask for any hour inside these times.": "يمكن للعملاء طلب أي ساعة ضمن هذه الأوقات.",
+  "No hours yet": "لا توجد ساعات بعد",
+  "Create account": "إنشاء حساب"
 }

@@ -1552,9 +1552,6 @@
   "Nothing was sent. Please try again.": "Ba a aika komai ba. Da fatan za ka sake gwadawa.",
   "{{currentClientCount}} clients": "Abokan ciniki {{currentClientCount}}",
   "{{currentClientCount}} of {{clientLimit}} clients": "Abokan ciniki {{currentClientCount}} cikin {{clientLimit}}",
-  "See all requests": "Duba duk buƙatu",
-  "Respond in Requests →": "Ba da amsa a Buƙatu →",
-  "Past Requests": "Buƙatun Baya",
   "Row": "Layi",
   "Payment confirmed": "An tabbatar da biyan kuɗi",
   "Payment not received yet": "Ba a karɓi kuɗi ba tukuna",
@@ -3167,7 +3164,6 @@
   "Your application": "Neman shigarka",
   "needed: {{list}}": "ana buƙata: {{list}}",
   "Needed: {{list}}": "Ana buƙata: {{list}}",
-  "Create account to submit": "Buɗe asusu don aikawa",
   "Adding your ID and photo to your account…": "Ana ƙara katin shaidarka da hotonka a asusunka…",
   "Not added": "Ba a ƙara ba",
   "Show fewer": "Nuna kaɗan",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Wannan lokacin ya wuce",
   "Decline the request. If your client paid, they get a full refund.": "Ƙi buƙatar. Idan abokin hulɗarka ya biya, za a mayar masa da duka kuɗinsa.",
   "Choose a day": "Zaɓi rana",
-  "In a longer block, they can ask for any hour that fits a session.": "A lokaci mai tsawo, za su iya neman kowace sa'a da zama ɗaya zai iya shiga.",
   "Keep the change going": "Ci gaba da canjin",
   "Booked": "An yi ajiya",
   "Requested": "An nema",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Kowannenku zai iya yanke haɗin",
   "Progress | Theralink": "Ci gaba | Theralink",
   "Progress": "Ci gaba",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Ba ka da mai ba da shawarwarin kwantar da hankali a nan tukuna. Idan ka haɗu da ɗaya, ga abin da zai iya gani. Za ka iya canza shi a kowane lokaci."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Ba ka da mai ba da shawarwarin kwantar da hankali a nan tukuna. Idan ka haɗu da ɗaya, ga abin da zai iya gani. Za ka iya canza shi a kowane lokaci.",
+  "Clients can ask for any hour inside these times.": "Abokan ciniki na iya neman kowace awa a cikin waɗannan lokutan.",
+  "No hours yet": "Babu lokuta tukuna",
+  "Create account": "Buɗe asusu"
 }

@@ -1578,7 +1578,6 @@
   "Your application": "तपाईंको आवेदन",
   "needed: {{list}}": "चाहिने: {{list}}",
   "Needed: {{list}}": "चाहिने: {{list}}",
-  "Create account to submit": "पेस गर्न खाता बनाउनुहोस्",
   "Adding your ID and photo to your account…": "तपाईंको परिचयपत्र र फोटो खातामा थपिँदैछ…",
   "Not added": "थपिएको छैन",
   "Show fewer": "कम देखाउनुहोस्",
@@ -2626,9 +2625,6 @@
   "Nothing was sent. Please try again.": "केही पठाइएन। कृपया फेरि प्रयास गर्नुहोस्।",
   "{{currentClientCount}} clients": "{{currentClientCount}} क्लाइन्ट",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{clientLimit}} मध्ये {{currentClientCount}} क्लाइन्ट",
-  "See all requests": "सबै अनुरोध हेर्नुहोस्",
-  "Respond in Requests →": "अनुरोधहरूमा जवाफ दिनुहोस् →",
-  "Past Requests": "पुराना अनुरोध",
   "Row": "पङ्क्ति",
   "Payment confirmed": "भुक्तानी पुष्टि भयो",
   "Payment not received yet": "भुक्तानी अझै प्राप्त भएको छैन",
@@ -5647,7 +5643,6 @@
   "This time has passed": "यो समय बितिसक्यो",
   "Decline the request. If your client paid, they get a full refund.": "अनुरोध अस्वीकार गर्नुहोस्। तपाईंको क्लाइन्टले पैसा तिरेको भए पूरै रकम फिर्ता पाउनुहुन्छ।",
   "Choose a day": "एउटा दिन छान्नुहोस्",
-  "In a longer block, they can ask for any hour that fits a session.": "लामो समयमा, एउटा सत्र अट्ने जुनसुकै घण्टा उनीहरूले माग्न सक्छन्।",
   "Keep the change going": "परिवर्तन कायम राख्नुहोस्",
   "Booked": "बुक भयो",
   "Requested": "अनुरोध गरियो",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "तपाईंहरूमध्ये जोसुकैले सम्बन्ध टुटाउन सक्नुहुन्छ",
   "Progress | Theralink": "प्रगति | Theralink",
   "Progress": "प्रगति",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "यहाँ अहिलेसम्म तपाईंको थेरापिस्ट छैन। कसैसँग जोडिनुभयो भने उहाँले यी कुरा देख्न सक्नुहुनेछ। तपाईं यो जुनसुकै बेला बदल्न सक्नुहुन्छ।"
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "यहाँ अहिलेसम्म तपाईंको थेरापिस्ट छैन। कसैसँग जोडिनुभयो भने उहाँले यी कुरा देख्न सक्नुहुनेछ। तपाईं यो जुनसुकै बेला बदल्न सक्नुहुन्छ।",
+  "Clients can ask for any hour inside these times.": "क्लाइन्टहरूले यी समयभित्र कुनै पनि घण्टा माग्न सक्छन्।",
+  "No hours yet": "अहिलेसम्म कुनै समय छैन",
+  "Create account": "खाता बनाउनुहोस्"
 }

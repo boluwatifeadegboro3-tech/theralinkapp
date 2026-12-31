@@ -3810,7 +3810,6 @@
   "Your application": "Başvurun",
   "needed: {{list}}": "gerekli: {{list}}",
   "Needed: {{list}}": "Gerekli: {{list}}",
-  "Create account to submit": "Göndermek için hesap oluştur",
   "Adding your ID and photo to your account…": "Kimliğin ve fotoğrafın hesabına ekleniyor…",
   "Not added": "Eklenmedi",
   "Show fewer": "Daha az göster",
@@ -4235,9 +4234,6 @@
   "Nothing was sent. Please try again.": "Hiçbir şey gönderilmedi. Lütfen tekrar dene.",
   "{{currentClientCount}} clients": "{{currentClientCount}} danışan",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} / {{clientLimit}} danışan",
-  "See all requests": "Tüm istekleri gör",
-  "Respond in Requests →": "İstekler'de yanıtla →",
-  "Past Requests": "Geçmiş İstekler",
   "Row": "Satır",
   "Payment confirmed": "Ödeme onaylandı",
   "Payment not received yet": "Ödeme henüz alınmadı",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Bu saat geçti",
   "Decline the request. If your client paid, they get a full refund.": "İsteği reddet. Danışanın ödeme yaptıysa paranın tamamı iade edilir.",
   "Choose a day": "Bir gün seç",
-  "In a longer block, they can ask for any hour that fits a session.": "Daha uzun bir aralıkta, bir seansın sığdığı herhangi bir saati isteyebilirler.",
   "Keep the change going": "Değişimi sürdür",
   "Booked": "Ayırtıldı",
   "Requested": "İstendi",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "İkiniz de bağlantıyı kesebilirsiniz",
   "Progress | Theralink": "İlerleme | Theralink",
   "Progress": "İlerleme",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Burada henüz bir terapistin yok. Bir terapistle bağlantı kurarsan görebilecekleri bunlar. İstediğin zaman değiştirebilirsin."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Burada henüz bir terapistin yok. Bir terapistle bağlantı kurarsan görebilecekleri bunlar. İstediğin zaman değiştirebilirsin.",
+  "Clients can ask for any hour inside these times.": "Danışanlar bu saatler içindeki herhangi bir saati isteyebilir.",
+  "No hours yet": "Henüz saat yok",
+  "Create account": "Hesap oluştur"
 }

@@ -632,13 +632,7 @@
   },
   "availability": {
     "title": "Weekly Availability",
-    "description": "Set the days and times you are available for sessions. Clients will see these slots when requesting a session.",
-    "addSlot": "Add Time Slot",
-    "noSlots": "No availability slots set.",
-    "noSlotsDesc": "Add your available times so clients can request sessions.",
     "day": "Day",
-    "startTime": "Start Time",
-    "endTime": "End Time",
     "active": "Active",
     "inactive": "Inactive",
     "remove": "Remove",
@@ -657,17 +651,7 @@
     "invalidTimeDescription": "End time must be after start time.",
     "error": "Error",
     "couldNotSaveSlot": "Could not save slot.",
-    "clientFallback": "Client",
     "requests": {
-      "title": "Session Requests",
-      "noRequests": "No pending session requests.",
-      "from": "From {{name}}",
-      "proposed": "Proposed: {{time}}",
-      "note": "Note: {{note}}",
-      "confirm": "Confirm",
-      "decline": "Decline",
-      "confirmed": "Confirmed",
-      "declined": "Declined",
       "pending": "Pending"
     }
   },
@@ -989,7 +973,7 @@
   "credentialReverificationBanner": {
     "title": "Credentials under re-verification",
     "onDate": " on {{date}}",
-    "body": "You updated a verified detail{{dateSuffix}}. Your profile stays live while our clinical team reviews the change. Usually within minutes, up to 24 hours."
+    "body": "You updated a verified detail{{dateSuffix}}. Your profile stays live while our clinical team reviews the change. Usually within 24 hours."
   },
   "firstClientGuide": {
     "eyebrow": "One step to get going",
@@ -1304,7 +1288,7 @@
       "requests": "Requests",
       "messages": "Messages",
       "sessions": "Sessions",
-      "insights": "Thera Insights",
+      "insights": "Insights",
       "profile": "Profile",
       "analytics": "Analytics",
       "tasks": "Tasks",
@@ -1489,7 +1473,7 @@
       "specialties": "Specialties (one per line)",
       "therapyTypes": "Therapy types (one per line)",
       "languages": "Languages",
-      "languagesMovedNote": "The languages shown on your public profile are managed in Settings, under Public profile and discoverability.",
+      "languagesMovedNote": "The languages shown on your public profile are managed in Settings, under Being found.",
       "languagesMovedCta": "Go to Settings",
       "educationDetails": "Education",
       "educationDetailsPlaceholder": "Degrees, training programs, where you studied.",
@@ -1658,17 +1642,16 @@
     "subtitle": "Manage your profile, availability, and notification preferences.",
     "sections": {
       "availability": "Weekly availability",
-      "discoverability": "Public profile and discoverability",
+      "discoverability": "Being found",
       "messaging": "Messaging and boundaries",
       "notifications": "Notifications",
-      "integrations": "Integrations",
+      "integrations": "Calendar and payments",
       "security": "Account security",
       "data": "Data and privacy",
       "tour": "Product tour",
       "support": "Help and support",
       "bug": "Report a bug",
-      "danger": "Danger zone",
-      "integrationsLong": "Calendar and payments"
+      "danger": "Danger zone"
     },
     "availabilityDesc": "Set the times you're available for new sessions from your profile.",
     "manageAvailabilityInProfile": "Manage availability in Profile",
@@ -1710,7 +1693,7 @@
       "messages": "Messages",
       "sessions": "Sessions",
       "workspace": "Workspace",
-      "insights": "Thera Insights",
+      "insights": "Insights",
       "notifications": "Notifications",
       "analytics": "Analytics",
       "profile": "Profile",
@@ -2406,7 +2389,7 @@
       "inclusivitySpecialisms": "Inclusivity & specialisms",
       "faithInformed": "Faith-informed",
       "nothingAddedYet": "Nothing added yet.",
-      "reviewNotice": "When you submit, our clinical review team will verify your credentials. You'll receive an email decision usually within minutes, up to 24 hours."
+      "reviewNotice": "When you submit, our clinical review team will verify your credentials. Usually within 24 hours. We'll email you."
     },
     "nav": {
       "back": "Back",

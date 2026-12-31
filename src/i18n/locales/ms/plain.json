@@ -3030,9 +3030,6 @@
   "Nothing was sent. Please try again.": "Tiada apa-apa dihantar. Sila cuba lagi.",
   "{{currentClientCount}} clients": "{{currentClientCount}} klien",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} daripada {{clientLimit}} klien",
-  "See all requests": "Lihat semua permintaan",
-  "Respond in Requests →": "Balas dalam Permintaan →",
-  "Past Requests": "Permintaan Lepas",
   "Row": "Baris",
   "Payment confirmed": "Bayaran disahkan",
   "Payment not received yet": "Bayaran belum diterima",
@@ -3349,7 +3346,6 @@
   "Your application": "Permohonan anda",
   "needed: {{list}}": "diperlukan: {{list}}",
   "Needed: {{list}}": "Diperlukan: {{list}}",
-  "Create account to submit": "Buat akaun untuk menghantar",
   "Adding your ID and photo to your account…": "Menambah pengenalan diri dan foto ke akaun anda…",
   "Not added": "Belum ditambah",
   "Show fewer": "Tunjukkan kurang",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Masa ini telah berlalu",
   "Decline the request. If your client paid, they get a full refund.": "Tolak permintaan ini. Jika klien anda sudah membayar, wangnya akan dikembalikan sepenuhnya.",
   "Choose a day": "Pilih hari",
-  "In a longer block, they can ask for any hour that fits a session.": "Dalam tempoh yang lebih panjang, mereka boleh meminta mana-mana jam yang muat untuk satu sesi.",
   "Keep the change going": "Teruskan perubahan",
   "Booked": "Ditempah",
   "Requested": "Diminta",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Sesiapa antara anda boleh memutuskan hubungan",
   "Progress | Theralink": "Kemajuan | Theralink",
   "Progress": "Kemajuan",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Anda belum mempunyai ahli terapi di sini. Jika anda berhubung dengan seorang, inilah yang boleh mereka lihat. Anda boleh mengubahnya pada bila-bila masa."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Anda belum mempunyai ahli terapi di sini. Jika anda berhubung dengan seorang, inilah yang boleh mereka lihat. Anda boleh mengubahnya pada bila-bila masa.",
+  "Clients can ask for any hour inside these times.": "Klien boleh meminta mana-mana jam dalam waktu ini.",
+  "No hours yet": "Belum ada waktu",
+  "Create account": "Buat akaun"
 }

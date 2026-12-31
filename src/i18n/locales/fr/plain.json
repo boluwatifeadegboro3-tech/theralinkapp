@@ -3933,9 +3933,6 @@
   "Nothing was sent. Please try again.": "Rien n'a été envoyé. Réessaie.",
   "{{currentClientCount}} clients": "{{currentClientCount}} clients",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} clients sur {{clientLimit}}",
-  "See all requests": "Voir toutes les demandes",
-  "Respond in Requests →": "Répondre dans Demandes →",
-  "Past Requests": "Demandes passées",
   "Row": "Ligne",
   "Payment confirmed": "Paiement confirmé",
   "Payment not received yet": "Paiement pas encore reçu",
@@ -4946,7 +4943,6 @@
   "Your application": "Ta candidature",
   "needed: {{list}}": "à fournir : {{list}}",
   "Needed: {{list}}": "À fournir : {{list}}",
-  "Create account to submit": "Créer un compte pour envoyer",
   "Adding your ID and photo to your account…": "Ajout de ta pièce d'identité et de ta photo à ton compte…",
   "Not added": "Non ajouté",
   "Show fewer": "Afficher moins",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Cette heure est passée",
   "Decline the request. If your client paid, they get a full refund.": "Refuse la demande. Si la séance a été payée, elle sera remboursée en totalité.",
   "Choose a day": "Choisissez un jour",
-  "In a longer block, they can ask for any hour that fits a session.": "Sur une plage plus longue, ils peuvent demander toute heure où une séance tient.",
   "Keep the change going": "Faire durer le changement",
   "Booked": "Réservé",
   "Requested": "Demandé",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Chacun de vous peut mettre fin au lien",
   "Progress | Theralink": "Progrès | Theralink",
   "Progress": "Progrès",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Vous n'avez pas encore de thérapeute ici. Si vous vous connectez avec quelqu'un, voici ce que cette personne pourrait voir. Vous pouvez le modifier à tout moment."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Vous n'avez pas encore de thérapeute ici. Si vous vous connectez avec quelqu'un, voici ce que cette personne pourrait voir. Vous pouvez le modifier à tout moment.",
+  "Clients can ask for any hour inside these times.": "Les clients peuvent demander n'importe quelle heure dans ces créneaux.",
+  "No hours yet": "Pas encore d'horaires",
+  "Create account": "Créer un compte"
 }

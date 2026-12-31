@@ -2904,7 +2904,6 @@
   "Your application": "Pendaftaran Anda",
   "needed: {{list}}": "diperlukan: {{list}}",
   "Needed: {{list}}": "Diperlukan: {{list}}",
-  "Create account to submit": "Buat akun untuk mengirim",
   "Adding your ID and photo to your account…": "Menambahkan tanda pengenal dan foto ke akun Anda…",
   "Not added": "Belum ditambahkan",
   "Show fewer": "Tampilkan lebih sedikit",
@@ -4013,9 +4012,6 @@
   "Nothing was sent. Please try again.": "Tidak ada yang terkirim. Silakan coba lagi.",
   "{{currentClientCount}} clients": "{{currentClientCount}} klien",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} dari {{clientLimit}} klien",
-  "See all requests": "Lihat semua permintaan",
-  "Respond in Requests →": "Tanggapi di Permintaan →",
-  "Past Requests": "Permintaan Sebelumnya",
   "Row": "Baris",
   "Payment confirmed": "Pembayaran dikonfirmasi",
   "Payment not received yet": "Pembayaran belum diterima",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Waktu ini sudah lewat",
   "Decline the request. If your client paid, they get a full refund.": "Tolak permintaan ini. Jika klienmu sudah membayar, uangnya dikembalikan sepenuhnya.",
   "Choose a day": "Pilih hari",
-  "In a longer block, they can ask for any hour that fits a session.": "Dalam rentang waktu yang lebih panjang, mereka bisa meminta jam mana pun yang cukup untuk satu sesi.",
   "Keep the change going": "Jaga perubahan tetap berjalan",
   "Booked": "Dipesan",
   "Requested": "Diminta",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Kalian berdua bisa memutuskan hubungan",
   "Progress | Theralink": "Kemajuan | Theralink",
   "Progress": "Kemajuan",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Anda belum punya terapis di sini. Jika Anda terhubung dengan terapis, inilah yang bisa mereka lihat. Anda bisa mengubahnya kapan saja."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Anda belum punya terapis di sini. Jika Anda terhubung dengan terapis, inilah yang bisa mereka lihat. Anda bisa mengubahnya kapan saja.",
+  "Clients can ask for any hour inside these times.": "Klien bisa meminta jam mana pun dalam waktu ini.",
+  "No hours yet": "Belum ada jam",
+  "Create account": "Buat akun"
 }

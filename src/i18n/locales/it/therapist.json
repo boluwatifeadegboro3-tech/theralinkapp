@@ -524,13 +524,7 @@
   },
   "availability": {
     "title": "Disponibilità Settimanale",
-    "description": "Imposta i giorni e gli orari in cui sei disponibile per le sessioni. I clienti vedranno queste fasce orarie quando richiederanno una sessione.",
-    "addSlot": "Aggiungi Fascia Oraria",
-    "noSlots": "Nessuna fascia oraria disponibile impostata.",
-    "noSlotsDesc": "Aggiungi i tuoi orari disponibili in modo che i clienti possano richiedere sessioni.",
     "day": "Giorno",
-    "startTime": "Ora Inizio",
-    "endTime": "Ora Fine",
     "active": "Attivo",
     "inactive": "Inattivo",
     "remove": "Rimuovi",
@@ -546,22 +540,12 @@
     "saving": "Salvataggio in corso…",
     "saved": "Disponibilità aggiornata.",
     "requests": {
-      "title": "Richieste Sessione",
-      "noRequests": "Nessuna richiesta di sessione in sospeso.",
-      "from": "Da {{name}}",
-      "proposed": "Proposto: {{time}}",
-      "note": "Nota: {{note}}",
-      "confirm": "Conferma",
-      "decline": "Rifiuta",
-      "confirmed": "Confermato",
-      "declined": "Rifiutato",
       "pending": "In Sospeso"
     },
     "invalidTimeTitle": "Orario non valido",
     "invalidTimeDescription": "L'orario di fine deve essere successivo a quello di inizio.",
     "error": "Errore",
-    "couldNotSaveSlot": "Impossibile salvare la fascia oraria.",
-    "clientFallback": "Cliente"
+    "couldNotSaveSlot": "Impossibile salvare la fascia oraria."
   },
   "moderation": {
     "loading": "Caricamento assegnazioni di moderazione…",
@@ -1101,7 +1085,7 @@
   "credentialReverificationBanner": {
     "title": "Credenziali in fase di ri-verifica",
     "onDate": " il {{date}}",
-    "body": "Hai aggiornato un dettaglio verificato{{dateSuffix}}. Il tuo profilo resta attivo mentre il nostro team clinico rivede la modifica — di solito entro pochi minuti, fino a 24 ore."
+    "body": "Hai aggiornato un dettaglio verificato{{dateSuffix}}. Il tuo profilo resta attivo mentre il nostro team clinico rivede la modifica. Di solito entro 24 ore."
   },
   "firstClientGuide": {
     "eyebrow": "Un passo per iniziare",
@@ -1440,7 +1424,7 @@
       "requests": "Richieste",
       "messages": "Messaggi",
       "sessions": "Sessioni",
-      "insights": "Approfondimenti Thera",
+      "insights": "Statistiche",
       "profile": "Profilo",
       "analytics": "Statistiche",
       "tasks": "Compiti",
@@ -1688,7 +1672,7 @@
       "whatToExpectPlaceholder": "Descrivi come si svolge una prima sessione con te.",
       "goodFitIf": "Adatto se… (uno per riga)",
       "qualifications": "Qualifiche (una per riga)",
-      "languagesMovedNote": "Le lingue mostrate sul tuo profilo pubblico sono gestite in Impostazioni, in Profilo pubblico e visibilità.",
+      "languagesMovedNote": "Le lingue mostrate sul tuo profilo pubblico sono gestite in Impostazioni, in Farsi trovare.",
       "languagesMovedCta": "Vai alle impostazioni",
       "educationDetails": "Formazione",
       "educationDetailsPlaceholder": "Lauree, corsi di formazione, dove hai studiato.",
@@ -1831,17 +1815,16 @@
     "subtitle": "Gestisci il tuo profilo, disponibilità e preferenze di notifica.",
     "sections": {
       "availability": "Disponibilità settimanale",
-      "discoverability": "Profilo pubblico e visibilità",
+      "discoverability": "Farsi trovare",
       "messaging": "Messaggistica e confini",
       "notifications": "Notifiche",
-      "integrations": "Integrazioni",
+      "integrations": "Calendario e pagamenti",
       "security": "Sicurezza dell'account",
       "data": "Dati e privacy",
       "tour": "Tour del prodotto",
       "support": "Aiuto e assistenza",
       "bug": "Segnala un problema",
-      "danger": "Zona pericolosa",
-      "integrationsLong": "Calendario e pagamenti"
+      "danger": "Zona pericolosa"
     },
     "availabilityDesc": "Imposta gli orari in cui sei disponibile per nuove sessioni dal tuo profilo.",
     "manageAvailabilityInProfile": "Gestisci la disponibilità nel Profilo",
@@ -1891,7 +1874,7 @@
       "messages": "Messaggi",
       "sessions": "Sessioni",
       "workspace": "Spazio di lavoro",
-      "insights": "Approfondimenti Thera",
+      "insights": "Statistiche",
       "notifications": "Notifiche",
       "analytics": "Statistiche",
       "profile": "Profilo",
@@ -2629,7 +2612,7 @@
       "inclusivitySpecialisms": "Inclusività e specializzazioni",
       "faithInformed": "Informato dalla fede",
       "nothingAddedYet": "Ancora niente aggiunto.",
-      "reviewNotice": "Quando invii, il nostro team di revisione clinica verificherà le tue credenziali. Riceverai una decisione via email di solito entro pochi minuti, fino a 24 ore."
+      "reviewNotice": "Quando invii, il nostro team di revisione clinica verificherà le tue credenziali. Di solito entro 24 ore. Ti scriveremo via email."
     },
     "nav": {
       "back": "Indietro",

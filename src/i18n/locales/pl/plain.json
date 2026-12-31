@@ -2874,9 +2874,6 @@
   "Nothing was sent. Please try again.": "Nic nie zostało wysłane. Spróbuj ponownie.",
   "{{currentClientCount}} clients": "Klienci: {{currentClientCount}}",
   "{{currentClientCount}} of {{clientLimit}} clients": "Klienci: {{currentClientCount}} z {{clientLimit}}",
-  "See all requests": "Zobacz wszystkie prośby",
-  "Respond in Requests →": "Odpowiedz w sekcji Prośby →",
-  "Past Requests": "Wcześniejsze prośby",
   "Row": "Wiersz",
   "Payment confirmed": "Płatność potwierdzona",
   "Payment not received yet": "Płatność jeszcze nie dotarła",
@@ -3688,7 +3685,6 @@
   "Your application": "Twoje zgłoszenie",
   "needed: {{list}}": "potrzebne: {{list}}",
   "Needed: {{list}}": "Potrzebne: {{list}}",
-  "Create account to submit": "Załóż konto, aby wysłać",
   "Adding your ID and photo to your account…": "Dodajemy dokument tożsamości i zdjęcie do Twojego konta…",
   "Not added": "Nie dodano",
   "Show fewer": "Pokaż mniej",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Ten termin już minął",
   "Decline the request. If your client paid, they get a full refund.": "Odrzuć prośbę. Jeśli klient zapłacił, otrzyma pełny zwrot pieniędzy.",
   "Choose a day": "Wybierz dzień",
-  "In a longer block, they can ask for any hour that fits a session.": "W dłuższym przedziale mogą poprosić o dowolną godzinę, w której zmieści się sesja.",
   "Keep the change going": "Podtrzymaj zmianę",
   "Booked": "Zarezerwowano",
   "Requested": "Poproszono",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Każde z was może zakończyć połączenie",
   "Progress | Theralink": "Postępy | Theralink",
   "Progress": "Postępy",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Nie masz tu jeszcze terapeuty. Jeśli połączysz się z kimś, właśnie to może zobaczyć. Możesz to zmienić w każdej chwili."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Nie masz tu jeszcze terapeuty. Jeśli połączysz się z kimś, właśnie to może zobaczyć. Możesz to zmienić w każdej chwili.",
+  "Clients can ask for any hour inside these times.": "Klienci mogą poprosić o dowolną godzinę w tych przedziałach.",
+  "No hours yet": "Brak godzin",
+  "Create account": "Załóż konto"
 }

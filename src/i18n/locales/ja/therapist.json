@@ -524,13 +524,7 @@
   },
   "availability": {
     "title": " साप्ताहिकの空き状況",
-    "description": "セッション可能な曜日と時間を設定してください。クライアントはセッションをリクエストする際にこれらの空き状況を確認できます。",
-    "addSlot": "時間帯を追加",
-    "noSlots": "空き状況が設定されていません。",
-    "noSlotsDesc": "クライアントがセッションをリクエストできるように、利用可能な時間を追加してください。",
     "day": "曜日",
-    "startTime": "開始時間",
-    "endTime": "終了時間",
     "active": "アクティブ",
     "inactive": "非アクティブ",
     "remove": "削除",
@@ -546,22 +540,12 @@
     "saving": "保存中…",
     "saved": "利用可能時間を更新しました。",
     "requests": {
-      "title": "セッションリクエスト",
-      "noRequests": "保留中のセッションリクエストはありません。",
-      "from": "{{name}}から",
-      "proposed": "提案された時間: {{time}}",
-      "note": "メモ: {{note}}",
-      "confirm": "確認",
-      "decline": "辞退",
-      "confirmed": "確認済み",
-      "declined": "辞退済み",
       "pending": "保留中"
     },
     "invalidTimeTitle": "無効な時間",
     "invalidTimeDescription": "終了時刻は開始時刻より後である必要があります。",
     "error": "エラー",
-    "couldNotSaveSlot": "スロットを保存できませんでした。",
-    "clientFallback": "クライアント"
+    "couldNotSaveSlot": "スロットを保存できませんでした。"
   },
   "moderation": {
     "loading": "モデレーション課題を読み込み中…",
@@ -1100,7 +1084,7 @@
   "credentialReverificationBanner": {
     "title": "資格情報の再確認中",
     "onDate": "（{{date}}）",
-    "body": "確認済みの情報{{dateSuffix}}を更新しました。臨床チームが変更内容を確認する間も、あなたのプロフィールは公開されたままです — 通常は数分以内、遅くとも24時間以内です。"
+    "body": "確認済みの情報{{dateSuffix}}を更新しました。臨床チームが変更内容を確認する間も、あなたのプロフィールは公開されたままです。通常24時間以内です。"
   },
   "firstClientGuide": {
     "eyebrow": "始めるための最初の一歩",
@@ -1439,7 +1423,7 @@
       "requests": "リクエスト",
       "messages": "メッセージ",
       "sessions": "セッション",
-      "insights": "Thera インサイト",
+      "insights": "インサイト",
       "profile": "プロフィール",
       "analytics": "分析",
       "tasks": "タスク",
@@ -1687,7 +1671,7 @@
       "whatToExpectPlaceholder": "あなたとの初回セッションがどのようなものか説明してください。",
       "goodFitIf": "こんな方に向いています…（1行に1つ）",
       "qualifications": "資格（1行に1つ）",
-      "languagesMovedNote": "公開プロフィールに表示される言語は、設定の「公開プロフィールと検索性」で管理されます。",
+      "languagesMovedNote": "公開プロフィールに表示される言語は、設定の「見つけてもらう」で管理されます。",
       "languagesMovedCta": "設定を開く",
       "educationDetails": "学歴",
       "educationDetailsPlaceholder": "学位、研修プログラム、学んだ場所。",
@@ -1830,17 +1814,16 @@
     "subtitle": "プロフィール、空き状況、通知設定を管理します。",
     "sections": {
       "availability": "週間の空き状況",
-      "discoverability": "公開プロフィールと検索での表示",
+      "discoverability": "見つけてもらう",
       "messaging": "メッセージと境界線",
       "notifications": "通知",
-      "integrations": "連携機能",
+      "integrations": "カレンダーと支払い",
       "security": "アカウントのセキュリティ",
       "data": "データとプライバシー",
       "tour": "プロダクトツアー",
       "support": "ヘルプとサポート",
       "bug": "不具合を報告する",
-      "danger": "危険な操作",
-      "integrationsLong": "カレンダーと支払い"
+      "danger": "危険な操作"
     },
     "availabilityDesc": "プロフィールから、新しいセッションに対応可能な時間帯を設定できます。",
     "manageAvailabilityInProfile": "プロフィールで空き状況を管理",
@@ -1890,7 +1873,7 @@
       "messages": "メッセージ",
       "sessions": "セッション",
       "workspace": "ワークスペース",
-      "insights": "Thera インサイト",
+      "insights": "インサイト",
       "notifications": "通知",
       "analytics": "分析",
       "profile": "プロフィール",
@@ -2628,7 +2611,7 @@
       "inclusivitySpecialisms": "インクルーシビティと専門分野",
       "faithInformed": "信仰に配慮",
       "nothingAddedYet": "まだ何も追加されていません。",
-      "reviewNotice": "提出すると、臨床審査チームがあなたの資格を確認します。通常は数分以内、遅くとも24時間以内に結果をメールでお知らせします。"
+      "reviewNotice": "提出すると、臨床審査チームがあなたの資格を確認します。通常24時間以内です。メールでお知らせします。"
     },
     "nav": {
       "back": "戻る",

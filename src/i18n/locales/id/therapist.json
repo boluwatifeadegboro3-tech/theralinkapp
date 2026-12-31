@@ -710,13 +710,7 @@
   },
   "availability": {
     "title": "Ketersediaan Mingguan",
-    "description": "Atur hari dan waktu Anda tersedia untuk sesi. Klien akan melihat slot ini saat meminta sesi.",
-    "addSlot": "Tambahkan Slot Waktu",
-    "noSlots": "Tidak ada slot ketersediaan yang diatur.",
-    "noSlotsDesc": "Tambahkan waktu Anda yang tersedia agar klien dapat meminta sesi.",
     "day": "Hari",
-    "startTime": "Waktu Mulai",
-    "endTime": "Waktu Selesai",
     "active": "Aktif",
     "inactive": "Tidak Aktif",
     "remove": "Hapus",
@@ -732,22 +726,12 @@
     "saving": "Menyimpan…",
     "saved": "Ketersediaan diperbarui.",
     "requests": {
-      "title": "Permintaan Sesi",
-      "noRequests": "Tidak ada permintaan sesi yang tertunda.",
-      "from": "Dari {{name}}",
-      "proposed": "Diusulkan: {{time}}",
-      "note": "Catatan: {{note}}",
-      "confirm": "Konfirmasi",
-      "decline": "Tolak",
-      "confirmed": "Dikonfirmasi",
-      "declined": "Ditolak",
       "pending": "Menunggu"
     },
     "invalidTimeTitle": "Waktu tidak valid",
     "invalidTimeDescription": "Waktu selesai harus setelah waktu mulai.",
     "error": "Kesalahan",
-    "couldNotSaveSlot": "Tidak dapat menyimpan slot.",
-    "clientFallback": "Klien"
+    "couldNotSaveSlot": "Tidak dapat menyimpan slot."
   },
   "moderation": {
     "loading": "Memuat tugas moderasi…",
@@ -1100,7 +1084,7 @@
   "credentialReverificationBanner": {
     "title": "Kredensial sedang diverifikasi ulang",
     "onDate": " pada {{date}}",
-    "body": "Anda memperbarui detail terverifikasi{{dateSuffix}}. Profil Anda tetap aktif selagi tim klinis kami meninjau perubahan tersebut — biasanya dalam hitungan menit, paling lambat 24 jam."
+    "body": "Anda memperbarui detail terverifikasi{{dateSuffix}}. Profil Anda tetap aktif selagi tim klinis kami meninjau perubahan tersebut. Biasanya dalam 24 jam."
   },
   "firstClientGuide": {
     "eyebrow": "Satu langkah untuk memulai",
@@ -1439,7 +1423,7 @@
       "requests": "Permintaan",
       "messages": "Pesan",
       "sessions": "Sesi",
-      "insights": "Wawasan Thera",
+      "insights": "Wawasan",
       "profile": "Profil",
       "analytics": "Analitik",
       "tasks": "Tugas",
@@ -1687,7 +1671,7 @@
       "whatToExpectPlaceholder": "Jelaskan gambaran sesi pertama bersama Anda.",
       "goodFitIf": "Cocok jika… (satu per baris)",
       "qualifications": "Kualifikasi (satu per baris)",
-      "languagesMovedNote": "Bahasa yang ditampilkan di profil publik Anda dikelola di Pengaturan, pada bagian Profil publik dan keterlihatan.",
+      "languagesMovedNote": "Bahasa yang ditampilkan di profil publik Anda dikelola di Pengaturan, pada bagian Agar mudah ditemukan.",
       "languagesMovedCta": "Buka Pengaturan",
       "educationDetails": "Pendidikan",
       "educationDetailsPlaceholder": "Gelar, program pelatihan, tempat Anda belajar.",
@@ -1830,17 +1814,16 @@
     "subtitle": "Kelola profil, ketersediaan, dan preferensi notifikasi Anda.",
     "sections": {
       "availability": "Ketersediaan mingguan",
-      "discoverability": "Profil publik dan keterlihatan",
+      "discoverability": "Agar mudah ditemukan",
       "messaging": "Perpesanan dan batasan",
       "notifications": "Notifikasi",
-      "integrations": "Integrasi",
+      "integrations": "Kalender dan pembayaran",
       "security": "Keamanan akun",
       "data": "Data dan privasi",
       "tour": "Tur produk",
       "support": "Bantuan dan dukungan",
       "bug": "Laporkan bug",
-      "danger": "Zona berbahaya",
-      "integrationsLong": "Kalender dan pembayaran"
+      "danger": "Zona berbahaya"
     },
     "availabilityDesc": "Atur waktu Anda tersedia untuk sesi baru dari profil Anda.",
     "manageAvailabilityInProfile": "Kelola ketersediaan di Profil",
@@ -1890,7 +1873,7 @@
       "messages": "Pesan",
       "sessions": "Sesi",
       "workspace": "Ruang Kerja",
-      "insights": "Wawasan Thera",
+      "insights": "Wawasan",
       "notifications": "Notifikasi",
       "analytics": "Analitik",
       "profile": "Profil",
@@ -2628,7 +2611,7 @@
       "inclusivitySpecialisms": "Inklusivitas & spesialisasi",
       "faithInformed": "Berlandaskan keyakinan",
       "nothingAddedYet": "Belum ada yang ditambahkan.",
-      "reviewNotice": "Saat Anda mengirimkan, tim peninjau klinis kami akan memverifikasi kredensial Anda. Anda akan menerima keputusan lewat email biasanya dalam hitungan menit, paling lambat 24 jam."
+      "reviewNotice": "Saat Anda mengirimkan, tim peninjau klinis kami akan memverifikasi kredensial Anda. Biasanya dalam 24 jam. Kami akan mengirimi Anda email."
     },
     "nav": {
       "back": "Kembali",

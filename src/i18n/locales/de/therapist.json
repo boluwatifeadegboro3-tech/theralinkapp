@@ -524,13 +524,7 @@
   },
   "availability": {
     "title": "Wöchentliche Verfügbarkeit",
-    "description": "Legen Sie die Tage und Zeiten fest, zu denen Sie für Sitzungen verfügbar sind. Klienten sehen diese Slots, wenn sie eine Sitzung anfordern.",
-    "addSlot": "Zeitfenster hinzufügen",
-    "noSlots": "Keine Verfügbarkeitsfenster festgelegt.",
-    "noSlotsDesc": "Fügen Sie Ihre verfügbaren Zeiten hinzu, damit Klienten Sitzungen anfordern können.",
     "day": "Tag",
-    "startTime": "Startzeit",
-    "endTime": "Endzeit",
     "active": "Aktiv",
     "inactive": "Inaktiv",
     "remove": "Entfernen",
@@ -546,22 +540,12 @@
     "saving": "Speichern…",
     "saved": "Verfügbarkeit aktualisiert.",
     "requests": {
-      "title": "Sitzungsanfragen",
-      "noRequests": "Keine ausstehenden Sitzungsanfragen.",
-      "from": "Von {{name}}",
-      "proposed": "Vorgeschlagen: {{time}}",
-      "note": "Hinweis: {{note}}",
-      "confirm": "Bestätigen",
-      "decline": "Ablehnen",
-      "confirmed": "Bestätigt",
-      "declined": "Abgelehnt",
       "pending": "Ausstehend"
     },
     "invalidTimeTitle": "Ungültige Uhrzeit",
     "invalidTimeDescription": "Die Endzeit muss nach der Startzeit liegen.",
     "error": "Fehler",
-    "couldNotSaveSlot": "Zeitfenster konnte nicht gespeichert werden.",
-    "clientFallback": "Klient"
+    "couldNotSaveSlot": "Zeitfenster konnte nicht gespeichert werden."
   },
   "moderation": {
     "loading": "Moderationsaufgaben werden geladen…",
@@ -1101,7 +1085,7 @@
   "credentialReverificationBanner": {
     "title": "Qualifikationen werden erneut überprüft",
     "onDate": " am {{date}}",
-    "body": "Sie haben eine verifizierte Angabe aktualisiert{{dateSuffix}}. Ihr Profil bleibt live, während unser klinisches Team die Änderung prüft — meist innerhalb von Minuten, spätestens nach 24 Stunden."
+    "body": "Sie haben eine verifizierte Angabe aktualisiert{{dateSuffix}}. Ihr Profil bleibt live, während unser klinisches Team die Änderung prüft. Meist innerhalb von 24 Stunden."
   },
   "firstClientGuide": {
     "eyebrow": "Ein Schritt zum Loslegen",
@@ -1440,7 +1424,7 @@
       "requests": "Anfragen",
       "messages": "Nachrichten",
       "sessions": "Sitzungen",
-      "insights": "Thera-Einblicke",
+      "insights": "Auswertungen",
       "profile": "Profil",
       "analytics": "Analysen",
       "tasks": "Aufgaben",
@@ -1688,7 +1672,7 @@
       "whatToExpectPlaceholder": "Beschreiben Sie, wie eine erste Sitzung mit Ihnen aussieht.",
       "goodFitIf": "Gut geeignet, wenn… (eines pro Zeile)",
       "qualifications": "Qualifikationen (eine pro Zeile)",
-      "languagesMovedNote": "Die auf deinem öffentlichen Profil angezeigten Sprachen werden in den Einstellungen unter „Öffentliches Profil und Auffindbarkeit\" verwaltet.",
+      "languagesMovedNote": "Die auf deinem öffentlichen Profil angezeigten Sprachen werden in den Einstellungen unter „Gefunden werden\" verwaltet.",
       "languagesMovedCta": "Zu den Einstellungen",
       "educationDetails": "Ausbildung",
       "educationDetailsPlaceholder": "Abschlüsse, Fortbildungen, Studienort.",
@@ -1831,17 +1815,16 @@
     "subtitle": "Verwalten Sie Ihr Profil, Ihre Verfügbarkeit und Ihre Benachrichtigungseinstellungen.",
     "sections": {
       "availability": "Wöchentliche Verfügbarkeit",
-      "discoverability": "Öffentliches Profil und Auffindbarkeit",
+      "discoverability": "Gefunden werden",
       "messaging": "Nachrichten und Grenzen",
       "notifications": "Benachrichtigungen",
-      "integrations": "Integrationen",
+      "integrations": "Kalender und Zahlungen",
       "security": "Kontosicherheit",
       "data": "Daten und Datenschutz",
       "tour": "Produkttour",
       "support": "Hilfe und Support",
       "bug": "Fehler melden",
-      "danger": "Gefahrenzone",
-      "integrationsLong": "Kalender und Zahlungen"
+      "danger": "Gefahrenzone"
     },
     "availabilityDesc": "Legen Sie in Ihrem Profil die Zeiten fest, zu denen Sie für neue Sitzungen verfügbar sind.",
     "manageAvailabilityInProfile": "Verfügbarkeit im Profil verwalten",
@@ -1891,7 +1874,7 @@
       "messages": "Nachrichten",
       "sessions": "Sitzungen",
       "workspace": "Arbeitsbereich",
-      "insights": "Thera-Einblicke",
+      "insights": "Auswertungen",
       "notifications": "Benachrichtigungen",
       "analytics": "Analysen",
       "profile": "Profil",
@@ -2629,7 +2612,7 @@
       "inclusivitySpecialisms": "Inklusion & Spezialgebiete",
       "faithInformed": "Glaubensbasiert",
       "nothingAddedYet": "Noch nichts hinzugefügt.",
-      "reviewNotice": "Nach dem Absenden verifiziert unser klinisches Prüfteam Ihre Qualifikationen. Sie erhalten eine E-Mail mit der Entscheidung, meist innerhalb von Minuten, spätestens nach 24 Stunden."
+      "reviewNotice": "Nach dem Absenden verifiziert unser klinisches Prüfteam Ihre Qualifikationen. Meist innerhalb von 24 Stunden. Wir schreiben Ihnen eine E-Mail."
     },
     "nav": {
       "back": "Zurück",

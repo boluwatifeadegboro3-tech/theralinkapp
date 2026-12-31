@@ -524,13 +524,7 @@
   },
   "availability": {
     "title": "주간 이용 가능 시간",
-    "description": "세션에 이용 가능한 요일과 시간을 설정하세요. 클라이언트가 세션을 요청할 때 이 시간대를 볼 수 있습니다.",
-    "addSlot": "시간대 추가",
-    "noSlots": "설정된 이용 가능 시간대가 없습니다.",
-    "noSlotsDesc": "클라이언트가 세션을 요청할 수 있도록 이용 가능한 시간을 추가하세요.",
     "day": "요일",
-    "startTime": "시작 시간",
-    "endTime": "종료 시간",
     "active": "활성",
     "inactive": "비활성",
     "remove": "제거",
@@ -546,22 +540,12 @@
     "saving": "저장 중…",
     "saved": "이용 가능 시간 업데이트됨.",
     "requests": {
-      "title": "세션 요청",
-      "noRequests": "대기 중인 세션 요청이 없습니다.",
-      "from": "{{name}}님으로부터",
-      "proposed": "제안됨: {{time}}",
-      "note": "메모: {{note}}",
-      "confirm": "확인",
-      "decline": "거절",
-      "confirmed": "확인됨",
-      "declined": "거절됨",
       "pending": "대기 중"
     },
     "invalidTimeTitle": "잘못된 시간",
     "invalidTimeDescription": "종료 시간은 시작 시간 이후여야 합니다.",
     "error": "오류",
-    "couldNotSaveSlot": "슬롯을 저장할 수 없습니다.",
-    "clientFallback": "내담자"
+    "couldNotSaveSlot": "슬롯을 저장할 수 없습니다."
   },
   "moderation": {
     "loading": "중재 과제 불러오는 중…",
@@ -1101,7 +1085,7 @@
   "credentialReverificationBanner": {
     "title": "자격 재확인 진행 중",
     "onDate": " ({{date}})",
-    "body": "인증된 정보를 수정하셨습니다{{dateSuffix}}. 임상팀이 변경 사항을 검토하는 동안에도 프로필은 계속 공개 상태로 유지됩니다 — 보통 몇 분 이내, 늦어도 24시간 이내에 처리됩니다."
+    "body": "인증된 정보를 수정하셨습니다{{dateSuffix}}. 임상팀이 변경 사항을 검토하는 동안에도 프로필은 계속 공개 상태로 유지됩니다. 보통 24시간 이내에 끝나요."
   },
   "firstClientGuide": {
     "eyebrow": "시작하기까지 한 단계",
@@ -1440,7 +1424,7 @@
       "requests": "요청",
       "messages": "메시지",
       "sessions": "세션",
-      "insights": "Thera 인사이트",
+      "insights": "인사이트",
       "profile": "프로필",
       "analytics": "분석",
       "tasks": "작업",
@@ -1688,7 +1672,7 @@
       "whatToExpectPlaceholder": "회원님과의 첫 세션이 어떻게 진행되는지 설명해주세요.",
       "goodFitIf": "다음과 같은 경우 잘 맞아요… (한 줄에 하나씩)",
       "qualifications": "자격 사항 (한 줄에 하나씩)",
-      "languagesMovedNote": "공개 프로필에 표시되는 언어는 설정의 '공개 프로필 및 검색 노출'에서 관리됩니다.",
+      "languagesMovedNote": "공개 프로필에 표시되는 언어는 설정의 '검색에 표시되기'에서 관리됩니다.",
       "languagesMovedCta": "설정으로 이동",
       "educationDetails": "학력",
       "educationDetailsPlaceholder": "학위, 교육 프로그램, 수학한 곳.",
@@ -1831,17 +1815,16 @@
     "subtitle": "프로필, 가능 시간, 알림 설정을 관리하세요.",
     "sections": {
       "availability": "주간 상담 가능 시간",
-      "discoverability": "공개 프로필 및 노출 설정",
+      "discoverability": "검색에 표시되기",
       "messaging": "메시지 및 경계 설정",
       "notifications": "알림",
-      "integrations": "연동",
+      "integrations": "캘린더 및 결제",
       "security": "계정 보안",
       "data": "데이터 및 개인정보",
       "tour": "제품 둘러보기",
       "support": "도움말 및 지원",
       "bug": "버그 신고",
-      "danger": "위험 구역",
-      "integrationsLong": "캘린더 및 결제"
+      "danger": "위험 구역"
     },
     "availabilityDesc": "프로필에서 새로운 세션을 위한 가능 시간을 설정하세요.",
     "manageAvailabilityInProfile": "프로필에서 가능 시간 관리",
@@ -1891,7 +1874,7 @@
       "messages": "메시지",
       "sessions": "세션",
       "workspace": "작업 공간",
-      "insights": "Thera 인사이트",
+      "insights": "인사이트",
       "notifications": "알림",
       "analytics": "분석",
       "profile": "프로필",
@@ -2629,7 +2612,7 @@
       "inclusivitySpecialisms": "포용성 및 전문 분야",
       "faithInformed": "신앙 기반",
       "nothingAddedYet": "아직 추가된 내용이 없습니다.",
-      "reviewNotice": "제출하시면 저희 임상 심사팀이 자격 사항을 확인합니다. 보통 몇 분 이내, 늦어도 24시간 이내에 이메일로 결과를 안내드립니다."
+      "reviewNotice": "제출하시면 저희 임상 심사팀이 자격 사항을 확인합니다. 보통 24시간 이내에 끝나요. 이메일로 알려 드릴게요."
     },
     "nav": {
       "back": "뒤로",

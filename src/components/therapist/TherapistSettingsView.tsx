@@ -189,7 +189,7 @@ export function TherapistSettingsView({
 
       <Group id="ts-app" title={t('therapistSettingsView.groups.app', 'App')}>
         <Row icon={Bell} title={t('therapistSettingsView.sections.notifications')} onClick={() => open('notifications')} />
-        <Row icon={Puzzle} title={t('therapistSettingsView.sections.integrationsLong', 'Calendar and payments')} onClick={() => open('integrations')} />
+        <Row icon={Puzzle} title={t('therapistSettingsView.sections.integrations')} onClick={() => open('integrations')} />
       </Group>
 
       <Group id="ts-privacy" title={t('therapistSettingsView.groups.privacy', 'Privacy and safety')}>

@@ -105,7 +105,7 @@ export default function Therapist() {
 
   const {
     status: subscriptionStatus,
-    canAddClient,
+    planFull,
     usagePercentage,
     isNearLimit,
     isLapsed,
@@ -659,7 +659,7 @@ export default function Therapist() {
 
   // Unified add-client flow: one form, backend routes to existing user vs external.
   const handleAddClient = async (payload: { name: string; email: string; note?: string }) => {
-    if (!canAddClient) {
+    if (planFull) {
       setUpgradeReason('limit_reached');
       setUpgradeModalOpen(true);
       return;
@@ -1115,7 +1115,7 @@ export default function Therapist() {
       case 'profile':
         return (
           <div>
-            <TherapistProfileView activeClients={activeClients} onNavigate={goToView} initialSection={searchParams.get('section') ?? undefined} />
+            <TherapistProfileView initialSection={searchParams.get('section') ?? undefined} />
           </div>
         );
 
@@ -1160,7 +1160,7 @@ export default function Therapist() {
         onOpenWorkspace={(clientId) => { setWorkspaceClientId(clientId); goToView('workspace'); }}
         onOpenClients={() => goToView('clients')}
       />
-      <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onAdd={handleAddClient} isInviting={inviting} canAddClient={!!subscriptionStatus && canAddClient} onUpgrade={() => { setUpgradeReason('limit_reached'); setUpgradeModalOpen(true); }} />
+      <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onAdd={handleAddClient} isInviting={inviting} canAddClient={!planFull} onUpgrade={() => { setUpgradeReason('limit_reached'); setUpgradeModalOpen(true); }} />
       <FirstClientGuide
         open={firstClientGuideOpen}
         onOpenChange={setFirstClientGuideOpen}

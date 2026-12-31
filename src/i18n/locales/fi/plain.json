@@ -1900,9 +1900,6 @@
   "Nothing was sent. Please try again.": "Mitään ei lähetetty. Yritä uudelleen.",
   "{{currentClientCount}} clients": "{{currentClientCount}} asiakasta",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}}/{{clientLimit}} asiakasta",
-  "See all requests": "Näytä kaikki pyynnöt",
-  "Respond in Requests →": "Vastaa Pyynnöissä →",
-  "Past Requests": "Aiemmat pyynnöt",
   "Row": "Rivi",
   "Payment confirmed": "Maksu vahvistettu",
   "Payment not received yet": "Maksua ei ole vielä saatu",
@@ -4817,7 +4814,6 @@
   "Your application": "Hakemuksesi",
   "needed: {{list}}": "puuttuu: {{list}}",
   "Needed: {{list}}": "Puuttuu: {{list}}",
-  "Create account to submit": "Luo tili ja lähetä hakemus",
   "Adding your ID and photo to your account…": "Lisätään henkilöllisyystodistusta ja kuvaa tilillesi…",
   "Not added": "Ei lisätty",
   "Show fewer": "Näytä vähemmän",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Tämä aika on jo mennyt",
   "Decline the request. If your client paid, they get a full refund.": "Hylkää pyyntö. Jos asiakkaasi on maksanut, hän saa koko summan takaisin.",
   "Choose a day": "Valitse päivä",
-  "In a longer block, they can ask for any hour that fits a session.": "Pidemmältä ajalta he voivat pyytää mitä tahansa tuntia, johon istunto mahtuu.",
   "Keep the change going": "Pidä muutos yllä",
   "Booked": "Varattu",
   "Requested": "Pyydetty",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Kumpi tahansa voi katkaista yhteyden",
   "Progress | Theralink": "Edistyminen | Theralink",
   "Progress": "Edistyminen",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Sinulla ei ole vielä terapeuttia täällä. Jos saat yhteyden terapeuttiin, hän voisi nähdä nämä. Voit muuttaa tätä milloin tahansa."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Sinulla ei ole vielä terapeuttia täällä. Jos saat yhteyden terapeuttiin, hän voisi nähdä nämä. Voit muuttaa tätä milloin tahansa.",
+  "Clients can ask for any hour inside these times.": "Asiakkaat voivat pyytää mitä tahansa tuntia näiden aikojen sisällä.",
+  "No hours yet": "Ei vielä aikoja",
+  "Create account": "Luo tili"
 }

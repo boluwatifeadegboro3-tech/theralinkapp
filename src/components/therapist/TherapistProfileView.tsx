@@ -28,7 +28,6 @@ import forestPhoto from '@/assets/landing-forest.webp';
 import { SessionFeeRow } from './SessionFeeRow';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import type { Client } from './types';
-import type { TherapistView } from './TherapistSidebar';
 import {
   SECTION_KEYS, changedPayload, hoursSummary, isTakingClients, toEditable, toList,
   type HoursSlot, type ProfileRow, type SectionKey,
@@ -63,10 +62,8 @@ function MoreFields({ children }: { children: ReactNode }) {
  * clients, and one tile per part that opens its own page. A missing part says Add.
  */
 export function TherapistProfileView({
-  activeClients = [],
-  onNavigate,
   initialSection,
-}: { activeClients?: Client[]; onNavigate?: (view: TherapistView) => void; initialSection?: string } = {}) {
+}: { initialSection?: string } = {}) {
   const say = useSay();
   const { t } = useTranslation('therapist');
   const { user, refreshProfile } = useAuth();
@@ -333,7 +330,7 @@ export function TherapistProfileView({
         </MoreFields>
       </>
     ),
-    availability: <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />,
+    availability: <TherapistAvailabilityManager />,
     credentials: (
       <>
         {field('education_details', label('educationDetails'), { rows: 4, placeholder: label('educationDetailsPlaceholder') })}

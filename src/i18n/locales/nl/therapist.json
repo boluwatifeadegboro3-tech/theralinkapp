@@ -524,13 +524,7 @@
   },
   "availability": {
     "title": "Wekelijkse Beschikbaarheid",
-    "description": "Stel de dagen en tijden in waarop u beschikbaar bent voor sessies. Cliënten zien deze slots wanneer ze een sessie aanvragen.",
-    "addSlot": "Tijdslot Toevoegen",
-    "noSlots": "Geen beschikbaarheidsslots ingesteld.",
-    "noSlotsDesc": "Voeg uw beschikbare tijden toe, zodat cliënten sessies kunnen aanvragen.",
     "day": "Dag",
-    "startTime": "Begintijd",
-    "endTime": "Eindtijd",
     "active": "Actief",
     "inactive": "Inactief",
     "remove": "Verwijderen",
@@ -546,22 +540,12 @@
     "saving": "Opslaan…",
     "saved": "Beschikbaarheid bijgewerkt.",
     "requests": {
-      "title": "Sessie Verzoeken",
-      "noRequests": "Geen openstaande sessie verzoeken.",
-      "from": "Van {{name}}",
-      "proposed": "Voorgesteld: {{time}}",
-      "note": "Opmerking: {{note}}",
-      "confirm": "Bevestigen",
-      "decline": "Afwijzen",
-      "confirmed": "Bevestigd",
-      "declined": "Afgewezen",
       "pending": "In Afwachting"
     },
     "invalidTimeTitle": "Ongeldige tijd",
     "invalidTimeDescription": "Eindtijd moet na de starttijd liggen.",
     "error": "Fout",
-    "couldNotSaveSlot": "Kan tijdslot niet opslaan.",
-    "clientFallback": "Cliënt"
+    "couldNotSaveSlot": "Kan tijdslot niet opslaan."
   },
   "moderation": {
     "loading": "Moderatie opdrachten laden…",
@@ -1196,7 +1180,7 @@
       "inclusivitySpecialisms": "Inclusiviteit & specialismen",
       "faithInformed": "Geloofsgeïnformeerd",
       "nothingAddedYet": "Nog niets toegevoegd.",
-      "reviewNotice": "Wanneer u indient, verifieert ons klinisch beoordelingsteam uw kwalificaties. U ontvangt een beslissing per e-mail, meestal binnen enkele minuten, uiterlijk binnen 24 uur."
+      "reviewNotice": "Wanneer u indient, verifieert ons klinisch beoordelingsteam uw kwalificaties. Meestal binnen 24 uur. We sturen u een e-mail."
     },
     "nav": {
       "back": "Terug",
@@ -1314,7 +1298,7 @@
       "whatToExpectPlaceholder": "Beschrijf hoe een eerste sessie met u eruitziet.",
       "goodFitIf": "Goede match als… (één per regel)",
       "qualifications": "Kwalificaties (één per regel)",
-      "languagesMovedNote": "De talen die op je openbare profiel worden getoond, beheer je in Instellingen, onder Openbaar profiel en vindbaarheid.",
+      "languagesMovedNote": "De talen die op je openbare profiel worden getoond, beheer je in Instellingen, onder Gevonden worden.",
       "languagesMovedCta": "Naar instellingen",
       "educationDetails": "Opleiding",
       "educationDetailsPlaceholder": "Diploma's, opleidingstrajecten, waar je hebt gestudeerd.",
@@ -1904,17 +1888,16 @@
     "subtitle": "Beheer uw profiel, beschikbaarheid en meldingsvoorkeuren.",
     "sections": {
       "availability": "Wekelijkse beschikbaarheid",
-      "discoverability": "Openbaar profiel en vindbaarheid",
+      "discoverability": "Gevonden worden",
       "messaging": "Berichten en grenzen",
       "notifications": "Meldingen",
-      "integrations": "Integraties",
+      "integrations": "Agenda en betalingen",
       "security": "Accountbeveiliging",
       "data": "Gegevens en privacy",
       "tour": "Productrondleiding",
       "support": "Hulp en support",
       "bug": "Bug melden",
-      "danger": "Gevarenzone",
-      "integrationsLong": "Agenda en betalingen"
+      "danger": "Gevarenzone"
     },
     "availabilityDesc": "Stel vanuit uw profiel de tijden in waarop u beschikbaar bent voor nieuwe sessies.",
     "manageAvailabilityInProfile": "Beschikbaarheid beheren in Profiel",
@@ -2393,7 +2376,7 @@
       "requests": "Verzoeken",
       "messages": "Berichten",
       "sessions": "Sessies",
-      "insights": "Thera-inzichten",
+      "insights": "Inzichten",
       "profile": "Profiel",
       "analytics": "Analyses",
       "tasks": "Taken",
@@ -2442,7 +2425,7 @@
       "messages": "Berichten",
       "sessions": "Sessies",
       "workspace": "Werkruimte",
-      "insights": "Thera-inzichten",
+      "insights": "Inzichten",
       "notifications": "Meldingen",
       "analytics": "Analyses",
       "profile": "Profiel",
@@ -2854,7 +2837,7 @@
   "credentialReverificationBanner": {
     "title": "Kwalificaties worden opnieuw geverifieerd",
     "onDate": " op {{date}}",
-    "body": "U heeft een geverifieerd gegeven bijgewerkt{{dateSuffix}}. Uw profiel blijft actief terwijl ons klinisch team de wijziging beoordeelt — meestal binnen enkele minuten, uiterlijk binnen 24 uur."
+    "body": "U heeft een geverifieerd gegeven bijgewerkt{{dateSuffix}}. Uw profiel blijft actief terwijl ons klinisch team de wijziging beoordeelt. Meestal binnen 24 uur."
   },
   "lgbtqAffirmingBadge": {
     "label": "LHBTIQ+-affirmatief"

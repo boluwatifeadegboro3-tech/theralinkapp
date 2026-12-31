@@ -1552,9 +1552,6 @@
   "Nothing was sent. Please try again.": "Er is niets verstuurd. Probeer het opnieuw.",
   "{{currentClientCount}} clients": "{{currentClientCount}} cliënten",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{currentClientCount}} van {{clientLimit}} cliënten",
-  "See all requests": "Alle aanvragen bekijken",
-  "Respond in Requests →": "Reageer in Aanvragen →",
-  "Past Requests": "Eerdere aanvragen",
   "Row": "Rij",
   "Payment confirmed": "Betaling bevestigd",
   "Payment not received yet": "Betaling nog niet ontvangen",
@@ -2935,7 +2932,6 @@
   "Your application": "Je aanmelding",
   "needed: {{list}}": "nog nodig: {{list}}",
   "Needed: {{list}}": "Nog nodig: {{list}}",
-  "Create account to submit": "Maak een account om in te dienen",
   "Adding your ID and photo to your account…": "Je identiteitsbewijs en foto worden aan je account toegevoegd…",
   "Not added": "Niet toegevoegd",
   "Show fewer": "Minder tonen",
@@ -5647,7 +5643,6 @@
   "This time has passed": "Dit tijdstip is voorbij",
   "Decline the request. If your client paid, they get a full refund.": "Wijs het verzoek af. Als je cliënt heeft betaald, wordt het volledige bedrag terugbetaald.",
   "Choose a day": "Kies een dag",
-  "In a longer block, they can ask for any hour that fits a session.": "Binnen een langer blok kunnen ze elk uur aanvragen waarin een sessie past.",
   "Keep the change going": "Houd de verandering vast",
   "Booked": "Geboekt",
   "Requested": "Aangevraagd",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "Jullie kunnen allebei de verbinding verbreken",
   "Progress | Theralink": "Voortgang | Theralink",
   "Progress": "Voortgang",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Je hebt hier nog geen therapeut. Als je met iemand verbinding maakt, is dit wat diegene zou kunnen zien. Je kunt het altijd aanpassen."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Je hebt hier nog geen therapeut. Als je met iemand verbinding maakt, is dit wat diegene zou kunnen zien. Je kunt het altijd aanpassen.",
+  "Clients can ask for any hour inside these times.": "Cliënten kunnen elk uur binnen deze tijden aanvragen.",
+  "No hours yet": "Nog geen tijden",
+  "Create account": "Account maken"
 }

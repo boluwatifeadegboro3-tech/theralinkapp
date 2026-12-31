@@ -714,13 +714,7 @@
   },
   "availability": {
     "title": "Oge Ọ Dị Kwa Izu",
-    "description": "Doo ụbọchị na oge ị dị maka nnọkọ. Ndị ahịa ga-ahụ oghere ndị a mgbe ha na-arịọ nnọkọ.",
-    "addSlot": "Tinye Oghere Oge",
-    "noSlots": "Edobeghị oghere oge ọ bụla.",
-    "noSlotsDesc": "Tinye oge ị dị ka ndị ahịa wee rịọ nnọkọ.",
     "day": "Ụbọchị",
-    "startTime": "Oge Ọ Malitere",
-    "endTime": "Oge Ọ Gwụsịrị",
     "active": "Na-arụ Ọrụ",
     "inactive": "Na-arụghị Ọrụ",
     "remove": "Wepụ",
@@ -739,17 +733,7 @@
     "invalidTimeDescription": "Oge ngwụcha aghaghị ịdị mgbe oge mmalite gasịrị.",
     "error": "Njehie",
     "couldNotSaveSlot": "Enweghị ike ichekwa oghere.",
-    "clientFallback": "Onye Ahịa",
     "requests": {
-      "title": "Arịrịọ Nnọkọ",
-      "noRequests": "Ọ nweghị arịrịọ nnọkọ na-eche.",
-      "from": "Si n'aka {{name}}",
-      "proposed": "Atụrụ aro: {{time}}",
-      "note": "Ndetu: {{note}}",
-      "confirm": "Kwado",
-      "decline": "Jụ",
-      "confirmed": "Akwadoro",
-      "declined": "Ajụrụ",
       "pending": "Na-eche"
     }
   },
@@ -1093,7 +1077,7 @@
   "credentialReverificationBanner": {
     "title": "Akwụkwọ ikike n'okpuru nkwenye ọzọ",
     "onDate": " na {{date}}",
-    "body": "Ị melitere nkọwa akwadoro{{dateSuffix}}. Profaịlụ gị na-anọgide na-arụ ọrụ ka otu nchịkwa dọkịta anyị na-enyocha mgbanwe ahụ. Na-abụkarị n'ime nkeji, ruo awa 24."
+    "body": "Ị melitere nkọwa akwadoro{{dateSuffix}}. Profaịlụ gị na-anọgide na-arụ ọrụ ka otu nchịkwa dọkịta anyị na-enyocha mgbanwe ahụ. Ọ na-abụkarị n'ime awa 24."
   },
   "firstClientGuide": {
     "eyebrow": "Otu nzọụkwụ iji malite",
@@ -1424,7 +1408,7 @@
       "requests": "Arịrịọ",
       "messages": "Ozi",
       "sessions": "Nnọkọ",
-      "insights": "Nghọta Thera",
+      "insights": "Nghọta",
       "profile": "Profaịlụ",
       "analytics": "Nyocha",
       "tasks": "Ọrụ",
@@ -1636,7 +1620,7 @@
       "specialties": "Ọkachamara (otu n'ahịrị)",
       "therapyTypes": "Ụdị ọgwụgwọ (otu n'ahịrị)",
       "languages": "Asụsụ",
-      "languagesMovedNote": "Asụsụ egosiri na profaịlụ ọha gị ka a na-ejikwa na Ntọala, n'okpuru Profaịlụ Ọha na Ịchọpụta.",
+      "languagesMovedNote": "Asụsụ egosiri na profaịlụ ọha gị ka a na-ejikwa na Ntọala, n'okpuru Ịchọta gị.",
       "languagesMovedCta": "Gaa na Ntọala",
       "educationDetails": "Mmụta",
       "educationDetailsPlaceholder": "Nzere akwụkwọ, mmemme ọzụzụ, ebe ị gụrụ akwụkwọ.",
@@ -1815,17 +1799,16 @@
     "subtitle": "Jikwaa profaịlụ gị, oge ọ dị, na mmasị ọkwa.",
     "sections": {
       "availability": "Oge Ọ Dị Kwa Izu",
-      "discoverability": "Profaịlụ Ọha & Ịchọpụta",
+      "discoverability": "Ịchọta gị",
       "messaging": "Izipu Ozi & Oke",
       "notifications": "Ọkwa",
-      "integrations": "Njikọ",
+      "integrations": "Kalenda na ịkwụ ụgwọ",
       "security": "Nchekwa Akaụntụ",
       "data": "Data & Nzuzo",
       "tour": "Njem Ngwaahịa",
       "support": "Enyemaka & Nkwado",
       "bug": "Kọọ Njehie",
-      "danger": "Mpaghara Ihe Egwu",
-      "integrationsLong": "Kalenda na ịkwụ ụgwọ"
+      "danger": "Mpaghara Ihe Egwu"
     },
     "availabilityDesc": "Doo oge ị dị maka nnọkọ ọhụrụ site na profaịlụ gị.",
     "manageAvailabilityInProfile": "Jikwaa Oge Ọ Dị na Profaịlụ",
@@ -1875,7 +1858,7 @@
       "messages": "Ozi",
       "sessions": "Nnọkọ",
       "workspace": "Ebe Ọrụ",
-      "insights": "Nghọta Thera",
+      "insights": "Nghọta",
       "notifications": "Ọkwa",
       "analytics": "Nyocha",
       "profile": "Profaịlụ",
@@ -2614,7 +2597,7 @@
       "inclusivitySpecialisms": "Nnabata & Ọkachamara",
       "faithInformed": "Gbadoro Ụkwụ N'okwukwe",
       "nothingAddedYet": "Etinyebeghị ihe ọ bụla.",
-      "reviewNotice": "Mgbe ị bunyere, otu nchịkwa dọkịta anyị ga-akwado akwụkwọ ikike gị. Ị ga-anata mkpebi email na-abụkarị n'ime nkeji, ruo awa 24."
+      "reviewNotice": "Mgbe ị bunyere, otu nchịkwa dọkịta anyị ga-akwado akwụkwọ ikike gị. Ọ na-abụkarị n'ime awa 24. Anyị ga-ezitere gị email."
     },
     "nav": {
       "back": "Laghachi",

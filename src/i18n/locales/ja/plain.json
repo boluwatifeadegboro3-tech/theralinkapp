@@ -1578,7 +1578,6 @@
   "Your application": "あなたの申請",
   "needed: {{list}}": "必要：{{list}}",
   "Needed: {{list}}": "必要：{{list}}",
-  "Create account to submit": "アカウントを作成して提出",
   "Adding your ID and photo to your account…": "身分証明書と写真をアカウントに追加しています…",
   "Not added": "未追加",
   "Show fewer": "表示を減らす",
@@ -2831,9 +2830,6 @@
   "Nothing was sent. Please try again.": "何も送信されていません。もう一度お試しください。",
   "{{currentClientCount}} clients": "クライアント{{currentClientCount}}人",
   "{{currentClientCount}} of {{clientLimit}} clients": "クライアント{{clientLimit}}人中{{currentClientCount}}人",
-  "See all requests": "すべてのリクエストを見る",
-  "Respond in Requests →": "「リクエスト」で返信する →",
-  "Past Requests": "過去のリクエスト",
   "Row": "行",
   "Payment confirmed": "支払いを確認しました",
   "Payment not received yet": "支払いはまだ受け取っていません",
@@ -5647,7 +5643,6 @@
   "This time has passed": "この時間は過ぎました",
   "Decline the request. If your client paid, they get a full refund.": "リクエストを辞退してください。クライアントが支払い済みの場合は、全額返金されます。",
   "Choose a day": "日を選ぶ",
-  "In a longer block, they can ask for any hour that fits a session.": "長めの時間枠では、セッションが収まる時間ならどこでもリクエストできます。",
   "Keep the change going": "変化を続ける",
   "Booked": "予約済み",
   "Requested": "申請中",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "どちらからでも接続を解除できます",
   "Progress | Theralink": "進み具合 | Theralink",
   "Progress": "進み具合",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "ここにはまだ担当のセラピストがいません。つながった場合、セラピストが見られるのはこの内容です。いつでも変更できます。"
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "ここにはまだ担当のセラピストがいません。つながった場合、セラピストが見られるのはこの内容です。いつでも変更できます。",
+  "Clients can ask for any hour inside these times.": "クライアントは、この時間内ならどの時間でも希望できます。",
+  "No hours yet": "まだ時間がありません",
+  "Create account": "アカウントを作成"
 }

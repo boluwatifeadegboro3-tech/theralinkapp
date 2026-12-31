@@ -1552,9 +1552,6 @@
   "Nothing was sent. Please try again.": "ఏదీ పంపలేదు. దయచేసి మళ్ళీ ప్రయత్నించండి.",
   "{{currentClientCount}} clients": "{{currentClientCount}} మంది క్లయింట్‌లు",
   "{{currentClientCount}} of {{clientLimit}} clients": "{{clientLimit}} మందిలో {{currentClientCount}} మంది క్లయింట్‌లు",
-  "See all requests": "అన్ని అభ్యర్థనలను చూడండి",
-  "Respond in Requests →": "‘అభ్యర్థనలు’లో బదులివ్వండి →",
-  "Past Requests": "గత అభ్యర్థనలు",
   "Row": "వరుస",
   "Payment confirmed": "చెల్లింపు నిర్ధారించబడింది",
   "Payment not received yet": "చెల్లింపు ఇంకా అందలేదు",
@@ -3999,7 +3996,6 @@
   "Your application": "మీ దరఖాస్తు",
   "needed: {{list}}": "అవసరం: {{list}}",
   "Needed: {{list}}": "అవసరం: {{list}}",
-  "Create account to submit": "సమర్పించడానికి ఖాతాను సృష్టించండి",
   "Adding your ID and photo to your account…": "మీ గుర్తింపు పత్రాన్ని, ఫోటోను మీ ఖాతాకు జోడిస్తోంది…",
   "Not added": "జోడించలేదు",
   "Show fewer": "తక్కువ చూపించండి",
@@ -5647,7 +5643,6 @@
   "This time has passed": "ఈ సమయం దాటిపోయింది",
   "Decline the request. If your client paid, they get a full refund.": "అభ్యర్థనను తిరస్కరించండి. మీ క్లయింట్ చెల్లించి ఉంటే, వారికి పూర్తి డబ్బు తిరిగి వస్తుంది.",
   "Choose a day": "ఒక రోజును ఎంచుకోండి",
-  "In a longer block, they can ask for any hour that fits a session.": "ఎక్కువ సమయం ఉన్నప్పుడు, ఒక సెషన్ సరిపోయే ఏ గంటనైనా వారు అడగవచ్చు.",
   "Keep the change going": "మార్పును కొనసాగించండి",
   "Booked": "బుక్ అయింది",
   "Requested": "అభ్యర్థించారు",
@@ -6348,5 +6343,8 @@
   "Either of you can disconnect": "మీలో ఎవరైనా సంబంధాన్ని ముగించవచ్చు",
   "Progress | Theralink": "పురోగతి | Theralink",
   "Progress": "పురోగతి",
-  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "ఇక్కడ మీకు ఇంకా థెరపిస్ట్ లేరు. మీరు ఒకరితో కనెక్ట్ అయితే, వారు చూడగలిగేవి ఇవే. మీరు దీన్ని ఎప్పుడైనా మార్చవచ్చు."
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "ఇక్కడ మీకు ఇంకా థెరపిస్ట్ లేరు. మీరు ఒకరితో కనెక్ట్ అయితే, వారు చూడగలిగేవి ఇవే. మీరు దీన్ని ఎప్పుడైనా మార్చవచ్చు.",
+  "Clients can ask for any hour inside these times.": "క్లయింట్‌లు ఈ సమయాల్లో ఏ గంటనైనా అడగవచ్చు.",
+  "No hours yet": "ఇంకా సమయాలు లేవు",
+  "Create account": "ఖాతాను సృష్టించండి"
 }
