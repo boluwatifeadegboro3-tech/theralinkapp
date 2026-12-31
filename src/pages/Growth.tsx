@@ -6,7 +6,7 @@ import { useRealLifeInsights } from '@/hooks/useRealLifeInsights';
 import { CardHeader } from '@/components/growth/CardHeader';
 import { BrandLoader } from '@/components/BrandLoader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { PartBack } from '@/components/growth/PartBack';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useProgressStory } from '@/hooks/useProgressStory';
@@ -184,15 +184,14 @@ export default function Growth() {
   const tab = params.get('tab');
   const day = readDay(params.get('day'), now);
   const month = readMonth(params.get('month'), now);
-  const back = (to: string) => <SmartBackButton fallback={to} label="" ariaLabel={say('Back')} size="icon" className="-ms-2 h-11 w-11" />;
 
   let page: ReactNode;
   if (params.has('day') && !day) return <Navigate to="/progress" replace />;
-  if (day) page = <>{back(`/progress?month=${day.slice(0, 7)}`)}<DayPage day={day} /></>;
+  if (day) page = <><PartBack to={`/progress?month=${day.slice(0, 7)}`} /><DayPage day={day} /></>;
   else if (isPart(tab)) {
     page = (
       <div className="max-w-3xl space-y-6">
-        {back('/progress?tab=all')}
+        <PartBack to={'/progress?tab=all'} />
         <Title hint={say(PARTS[tab].hint)}>{say(PARTS[tab].title)}</Title>
         {tab === 'steady' && <><MirrorCard /><HowYouCopeCard /></>}
         {tab === 'checks' && <><AssessmentProgressCard /><GoalProgressSection /></>}
@@ -203,7 +202,7 @@ export default function Growth() {
   } else if (tab === 'all') {
     page = (
       <div className="max-w-xl">
-        {back('/progress')}
+        <PartBack to={'/progress'} />
         <Title>{say('More')}</Title>
         <ul className="mt-5 divide-y divide-border border-y border-border">
           {(Object.keys(PARTS) as Part[]).map((key) => (
