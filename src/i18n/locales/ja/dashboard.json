@@ -974,32 +974,9 @@
       "lessonsDone": "{{total}}レッスン中{{completed}}完了"
     },
     "share": {
-      "title": "セラピストと共有する",
-      "body": "今の状況の簡単な要約を送って、次のセッションが適切な場所から始まるようにしましょう。",
       "sentToast": "セラピストに送信しました",
       "errorToast": "送信できませんでした。少し時間をおいてもう一度お試しください。",
-      "shared": "共有済み",
-      "sending": "送信中…",
-      "shareButton": "このスナップショットを共有",
       "messageContent": "共有したい進捗のスナップショットです:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "今月の振り返り",
-      "checkIns": "保存したチェックイン",
-      "mostPresent": "今月よく出てきたこと",
-      "downloaded": "ダウンロード済み",
-      "downloadedDesc": "今月の振り返りがデバイスに保存されました。",
-      "couldNotShare": "共有できませんでした",
-      "tryScreenshot": "代わりにスクリーンショットを試してください。",
-      "preparing": "準備中…",
-      "shareMonth": "今月をシェア",
-      "downloadImage": "画像としてダウンロード",
-      "subtitle": "あなたが振り返るためのものです — あなたが共有を選ばない限り、この情報がアプリの外に出ることはありません。",
-      "searchCta": "theralinkapp.meを検索",
-      "seeSection": "今月のまとめを見る",
-      "notEnoughData": "先月のチェックインがまだ少なく、振り返りを作成できません — いくつか記録してからまた見てください。",
-      "daysWithEntry": "チェックインした日数",
-      "ofDays": "{{total}}中{{count}}"
     },
     "weeklyFeedback": {
       "thanks": "ありがとうございます — Theralinkの改善に役立ちます。",
@@ -2577,8 +2554,7 @@
       "changesSubtitle": "以前と比べて、今何が違うか。",
       "patternsSubtitle": "書いた内容に繰り返し出てくる人、場所、状況。",
       "goingWellSubtitle": "やり終えたことや、難しい話し合いができたことなど、生活の中でうまくいったこと。",
-      "helpsSubtitle": "生活の中やTheralinkで、役立ったと話してくれたこと。",
-      "focusTitle": "あなたのフォーカス"
+      "helpsSubtitle": "生活の中やTheralinkで、役立ったと話してくれたこと。"
     },
     "tabs": {
       "patterns": "パターン",
@@ -2596,11 +2572,6 @@
     "tryIt": "試す",
     "helpsGroups": {
       "exploring": "現在確認中"
-    },
-    "goalProgress": {
-      "checkpointToday": "次のチェックポイントは今日です。",
-      "checkpointIn_one": "次のチェックポイントまであと{{count}}日です。",
-      "checkpointIn_other": "次のチェックポイントまであと{{count}}日です。"
     },
     "dismissAriaLabel": "関係ない — これを表示しない",
     "dismissConfirmTitle": "関係ないですか？",
@@ -3615,15 +3586,13 @@
     "seeCompleted": "完了したステップを見る"
   },
   "lookBack": {
-    "month": "今月の振り返り",
     "title": "振り返ってみる",
     "history": "書いたことと取り組んだことのすべて",
     "historyHint": "チェックイン、書いた内容、モーメント、練習",
     "saved": "保存した練習",
     "savedHint": "終えて残しておいたエクササイズ",
     "memory": "Theraが覚えていること",
-    "memoryHint": "確認、変更、削除ができます",
-    "monthHint": "この1か月を落ち着いて振り返る"
+    "memoryHint": "確認、変更、削除ができます"
   },
   "weeklyCheckUp": {
     "support": {

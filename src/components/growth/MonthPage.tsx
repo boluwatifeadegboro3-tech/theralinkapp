@@ -14,7 +14,7 @@ import reportPhoto from '@/assets/home-valley.webp';
 import sleepPhoto from '@/assets/topic-sleep.webp';
 import checksPhoto from '@/assets/focus-stones.webp';
 import sharePhoto from '@/assets/landing-forest.webp';
-import { MONTH_LINE, dateOfDay, dayKeyOf, monthLine, didThatDay, moveMonth, whatHelped, type DayFelt, type ProgressDay, type Slept } from '@/lib/progressMonth';
+import { MONTH_LINE, dateOfDay, dayKeyOf, monthLine, monthName, didThatDay, moveMonth, whatHelped, type DayFelt, type ProgressDay, type Slept } from '@/lib/progressMonth';
 import { useSay } from '@/i18n/plain';
 
 const DAY_NAME: Record<DayFelt, string> = { good: 'A good day', okay: 'An okay day', hard: 'A hard day' };
@@ -94,7 +94,7 @@ export function MonthPage({ month, now, onMonth, onDay }: { month: string; now: 
   const compared = line !== 'early' && before.data ? comparedWithBefore(days, before.data.days.values()) : null;
   const helped = whatHelped(data.actions);
   const today = dayKeyOf(now);
-  const name = new Date(`${month}-01T12:00:00`).toLocaleDateString(dateLanguage(), month.slice(0, 4) === today.slice(0, 4) ? { month: 'long' } : { month: 'long', year: 'numeric' });
+  const name = monthName(month, now);
   const step = 'grid h-11 w-11 place-items-center rounded-full text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-30';
   return (
     <div className="grid gap-x-14 gap-y-6 lg:grid-cols-2">
@@ -120,9 +120,9 @@ export function MonthPage({ month, now, onMonth, onDay }: { month: string; now: 
         <h2 id="look-closer" className="mb-3 font-display text-[24px] text-foreground">{say('Look closer')}</h2>
         <TopicTiles labelledBy="look-closer" items={[
           { id: 'report', label: say('Your {{month}} report', { month: name }), image: reportPhoto, to: `/progress?tab=report&month=${month}` },
-          { id: 'steady', label: say('Your sleep'), image: sleepPhoto, to: '/progress?tab=steady' },
-          { id: 'checks', label: say('Check-ups'), image: checksPhoto, to: '/progress?tab=checks' },
-          { id: 'more', label: say('Share or print'), image: sharePhoto, to: '/progress?tab=more' },
+          { id: 'steady', label: say('Your sleep'), image: sleepPhoto, to: `/progress?tab=steady&month=${month}` },
+          { id: 'checks', label: say('Check-ups'), image: checksPhoto, to: '/assessment' },
+          { id: 'more', label: say('Share or print'), image: sharePhoto, to: `/progress?tab=more&month=${month}` },
         ]} />
       </section>
     </div>

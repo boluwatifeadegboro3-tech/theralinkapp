@@ -1297,32 +1297,9 @@
       "lessonsDone": "masomo {{completed}} ya {{total}} yamekamilika"
     },
     "share": {
-      "title": "Shiriki na mtaalamu wako",
-      "body": "Tuma muhtasari mfupi wa ulipo sasa, ili kipindi chako kijacho kianze mahali sahihi.",
       "sentToast": "Imetumwa kwa mtaalamu wako",
       "errorToast": "Hiyo haikutumwa. Tafadhali jaribu tena baada ya kidogo.",
-      "shared": "Imeshirikiwa",
-      "sending": "Inatuma…",
-      "shareButton": "Shiriki picha hii",
       "messageContent": "Picha ya maendeleo ninayotaka kushiriki:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Mwezi wako kwa mtazamo",
-      "subtitle": "Yako kwa kutazama nyuma. Hakuna kinachotoka kwenye programu isipokuwa uchague kushiriki.",
-      "checkIns": "Kujisajili kulikohifadhiwa",
-      "mostPresent": "Iliyojitokeza zaidi mwezi huu",
-      "searchCta": "Tafuta theralinkapp.me",
-      "downloaded": "Imepakuliwa",
-      "downloadedDesc": "Mwezi wako kwa mtazamo umehifadhiwa kwenye kifaa chako.",
-      "couldNotShare": "Haikuweza kushirikiwa",
-      "tryScreenshot": "Jaribu kupiga picha ya skrini badala yake.",
-      "preparing": "Inatayarisha…",
-      "shareMonth": "Shiriki mwezi huu",
-      "downloadImage": "Pakua kama picha",
-      "seeSection": "Tazama mwezi wako kwa mtazamo",
-      "notEnoughData": "Hakuna kujisajili kulikorekodiwa mwezi huu au uliopita bado. Mtazamo wako unajaa mara utakapojisajili.",
-      "daysWithEntry": "Siku ulizojisajili",
-      "ofDays": "{{count}} kati ya {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Asante. Hilo linatusaidia kufanya Theralink bora zaidi.",
@@ -2625,8 +2602,7 @@
       "changesSubtitle": "Kilicho tofauti sasa ikilinganishwa na awali.",
       "patternsSubtitle": "Watu, mahali na hali zinazoendelea kujitokeza katika unachoandika.",
       "goingWellSubtitle": "Mambo yaliyokwenda vizuri maishani mwako, kama kazi ulizomaliza au mazungumzo magumu uliyofanya.",
-      "helpsSubtitle": "Mambo uliyosema yalisaidia, maishani mwako na kwenye Theralink.",
-      "focusTitle": "Lengo lako"
+      "helpsSubtitle": "Mambo uliyosema yalisaidia, maishani mwako na kwenye Theralink."
     },
     "tabs": {
       "patterns": "Mielekeo",
@@ -2644,11 +2620,6 @@
     "tryIt": "Jaribu",
     "helpsGroups": {
       "exploring": "Bado inachunguzwa"
-    },
-    "goalProgress": {
-      "checkpointToday": "Nukta yako inayofuata ni leo.",
-      "checkpointIn_one": "Nukta inayofuata baada ya siku {{count}}.",
-      "checkpointIn_other": "Nukta inayofuata baada ya siku {{count}}."
     },
     "dismissAriaLabel": "Si muhimu, acha kuonyesha hii",
     "dismissConfirmTitle": "Si muhimu?",
@@ -3562,15 +3533,13 @@
     "seeCompleted": "Tazama hatua zilizokamilika"
   },
   "lookBack": {
-    "month": "Mwezi wako kwa mtazamo",
     "title": "Tazama nyuma",
     "history": "Yote uliyoandika na kufanya",
     "historyHint": "Kujisajili, maandishi, Nyakati na mazoezi",
     "saved": "Mazoezi yaliyohifadhiwa",
     "savedHint": "Mazoezi uliyomaliza na kuhifadhi",
     "memory": "Anachokumbuka Thera",
-    "memoryHint": "Yatazame, yabadilishe au uyafute",
-    "monthHint": "Mtazamo tulivu wa mwezi uliopita"
+    "memoryHint": "Yatazame, yabadilishe au uyafute"
   },
   "weeklyCheckUp": {
     "support": {

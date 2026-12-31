@@ -32,7 +32,7 @@ describe('Progress', () => {
     expect(onDay).toHaveBeenCalledWith('2026-12-02');
     expect(screen.getByRole('button', { name: 'Next month' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Previous month' })).toBeEnabled();
-    expect(screen.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/get-help', '/progress?tab=report&month=2026-12', '/progress?tab=steady', '/progress?tab=checks', '/progress?tab=more']);
+    expect(screen.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/get-help', '/progress?tab=report&month=2026-12', '/progress?tab=steady&month=2026-12', '/assessment', '/progress?tab=more&month=2026-12']);
     expect(await axe(container)).toHaveNoViolations();
   });
   it('shows one day in their own words', async () => {

@@ -1,16 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
-import { Printer } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { BrandLoader } from '@/components/BrandLoader';
 import { LoadFailed } from '@/components/common/LoadFailed';
-import { getSeverityLabel, reportsSelfHarm, useClinicalAssessments } from '@/hooks/useClinicalAssessments';
-import { CHECKUPS, checkupBefore, checkupChange, type CheckupChange } from '@/lib/checkups';
 import { format } from '@/lib/dateFormat';
 import {
-  assessmentTrends, sleepMoodLink, bounceBack, actionEfficacy, homeworkSummary,
+  assessmentTrends, sleepMoodLink, actionEfficacy,
 } from '@/lib/progressExtras';
 import { useSay } from '@/i18n/plain';
 
@@ -30,9 +24,6 @@ const RESULT: Record<string, Record<string, string>> = {
 };
 const sev = (type: string, s: string) => RESULT[type]?.[s] ?? s.replace(/_/g, ' ');
 
-const CHANGE: Record<CheckupChange, string> = { lighter: 'A little lighter than last time', same: 'About the same as last time', heavier: 'A little heavier than last time' };
-const card = 'rounded-[20px] border border-border bg-card p-5 sm:p-6';
-const cardTitle = 'font-display text-[22px] leading-snug text-foreground';
 
 function useExtras() {
   const { user } = useAuth();
@@ -42,102 +33,27 @@ function useExtras() {
     staleTime: 5 * 60_000,
     queryFn: async () => {
       const since = new Date(Date.now() - 180 * 86400000).toISOString();
-      const [a, c, ac, hw] = await Promise.all([
+      const [a, c, ac] = await Promise.all([
         supabase.from('clinical_assessments').select('assessment_type, total_score, severity, created_at').eq('user_id', user!.id).order('created_at', { ascending: true }).limit(200),
         supabase.from('check_ins').select('created_at, mood_int, sleep_quality_int').eq('user_id', user!.id).gte('created_at', since).order('created_at', { ascending: true }).limit(1000),
         supabase.from('action_completions').select('action_title, action_source, found_helpful, wellbeing_before, wellbeing_after').eq('user_id', user!.id).gte('completed_at', since).limit(500),
-        supabase.from('therapist_assignments').select('status, completed_at').eq('client_id', user!.id).limit(200),
       ]);
-      const error = a.error ?? c.error ?? ac.error ?? hw.error;
+      const error = a.error ?? c.error ?? ac.error;
       if (error) throw error;
       const checkIns = (c.data ?? []) as { created_at: string; mood_int: number | null; sleep_quality_int: number | null }[];
       return {
         assessments: assessmentTrends((a.data ?? []) as never),
         sleep: sleepMoodLink(checkIns),
-        bounce: bounceBack(checkIns),
         actions: actionEfficacy((ac.data ?? []) as never),
-        homework: homeworkSummary((hw.data ?? []) as never),
       };
     },
   });
 }
 
-/** The latest of each check-up, in words. Scores stay inside the person's own answers, for a doctor. */
-export function AssessmentProgressCard() {
-  const say = useSay();
-  const { t } = useTranslation('assessments');
-  const { assessments, loading, failed, refetch } = useClinicalAssessments();
-  if (failed) return <LoadFailed onRetry={() => void refetch()} />;
-  if (loading) return <BrandLoader />;
-  const latest = assessments.filter((a, i) => assessments.findIndex((b) => b.assessment_type === a.assessment_type) === i);
-  return (
-    <section className={card}>
-      <h2 className={cardTitle}>{say('Your check-ups')}</h2>
-      {latest.length > 0 ? (
-        <ul className="mt-2 divide-y divide-border">
-          {latest.map((a) => {
-            const change = checkupChange(a, checkupBefore(assessments, a));
-            return (
-              <li key={a.id} className="py-4">
-                <p className="text-[14px] text-muted-foreground">{say(CHECKUPS[a.assessment_type].name)} · {format(new Date(a.created_at), 'd MMMM')}</p>
-                {/* After an answer about self-harm no level is shown, only help. */}
-                {reportsSelfHarm(a.assessment_type, a.responses) ? (
-                  <Link to="/get-help" className="mt-0.5 inline-flex min-h-11 items-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{t('results.selfHarmPlan', 'Open crisis help and my safety plan')}</Link>
-                ) : (
-                  <>
-                    <p className="mt-0.5 text-[17px] font-semibold text-foreground">{getSeverityLabel(t, a.severity, a.assessment_type === 'who5')}</p>
-                    {change && <p className="mt-0.5 text-[15px] text-muted-foreground">{say(CHANGE[change])}</p>}
-                  </>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{say('None taken yet. Your first one becomes the starting point.')}</p>
-      )}
-      <Link to="/assessment" className="mt-1 inline-flex min-h-11 items-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{say('See your check-ups')}</Link>
-    </section>
-  );
-}
-
-/** Sleep and mood, getting over hard days, and practices from a therapist: each a plain sentence, only when there is enough behind it. */
-export function HowYouCopeCard() {
-  const say = useSay();
-  const { data, isError, refetch } = useExtras();
-  if (isError && !data) return <LoadFailed onRetry={() => void refetch()} />;
-  if (!data) return <BrandLoader />;
-  const { sleep, bounce, homework } = data;
-  const better = sleep ? sleep.goodSleepMood - sleep.lowSleepMood : 0;
-  const faster = bounce ? bounce.earlierDays - bounce.recentDays : 0;
-  const rows = [
-    sleep && [say('Sleep and mood'), better >= 1 ? say('You feel better after a good night.') : better <= -1 ? say('Sleep has not lifted your mood so far.') : say('You feel much the same after a good or a bad night.')],
-    bounce && [say('After a hard day'), faster >= 1 ? say('You get back to better days sooner than before.') : faster <= -1 ? say('Getting back to better days is taking longer than before.') : say('You get back to better days about as quickly as before.')],
-    homework && [say('From your therapist'), homework.done === homework.total ? say('You have done everything they sent.') : say('{{done}} of {{total}} done', { done: homework.done, total: homework.total })],
-  ].filter((r): r is string[] => !!r);
-  return (
-    <section className={card}>
-      <h2 className={cardTitle}>{say('Sleep and bouncing back')}</h2>
-      {rows.length === 0 ? (
-        <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{say('Shows after a few more check-ins with a sleep rating.')}</p>
-      ) : (
-        <dl className="mt-2 divide-y divide-border">
-          {rows.map(([label, text]) => (
-            <div key={label} className="py-4 last:pb-0">
-              <dt className="text-[15px] text-muted-foreground">{label}</dt>
-              <dd className="mt-0.5 text-[17px] leading-relaxed text-foreground">{text}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-    </section>
-  );
-}
-
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
 /** A plain one-page summary to print or save as PDF for a GP or another professional. */
-export function PrintSummaryButton({ summary, score }: { summary: string; score: number | null }) {
+export function PrintSummaryCard({ summary, score, className }: { summary: string; score: number | null; className: string }) {
   const say = useSay();
   const { data, isError, refetch } = useExtras();
   // A page for a doctor must never quietly leave out what could not be read.
@@ -167,12 +83,10 @@ ${helps ? `<h2>${esc(say('What helped'))}</h2><ul>${helps}</ul>` : ''}
     setTimeout(() => { w.focus(); w.print(); }, 250);
   };
   return (
-    <button type="button" onClick={print} disabled={!data} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-sm hover:bg-muted/40">
-      <span>
-        <span className="block text-sm font-medium text-foreground">{say('Print a summary')}</span>
-        <span className="block text-xs text-muted-foreground">{say('One page for your GP or another professional. Save as PDF from the print screen.')}</span>
-      </span>
-      <Printer className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-    </button>
+    <section className={className}>
+      <h2 className="font-display text-[22px] leading-snug text-foreground">{say('Print for a doctor')}</h2>
+      <p className="mt-1.5 text-[16px] leading-relaxed text-muted-foreground">{say('One page about your last 30 days. You can also save it as a PDF.')}</p>
+      <button type="button" onClick={print} disabled={!data} className="mt-5 flex min-h-12 w-full items-center justify-center rounded-full border-[1.5px] border-forest px-5 text-[16px] font-semibold text-forest hover:bg-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60 dark:border-foreground dark:text-foreground">{say('Print')}</button>
+    </section>
   );
 }

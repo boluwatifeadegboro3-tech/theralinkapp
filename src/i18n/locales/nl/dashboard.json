@@ -973,32 +973,9 @@
       "lessonsDone": "{{completed}} van {{total}} lessen voltooid"
     },
     "share": {
-      "title": "Delen met je therapeut",
-      "body": "Stuur een korte samenvatting van waar je nu staat, zodat je volgende sessie op de juiste plek begint.",
       "sentToast": "Verzonden naar je therapeut",
       "errorToast": "Dat is niet verzonden. Probeer het over een moment opnieuw.",
-      "shared": "Gedeeld",
-      "sending": "Verzenden…",
-      "shareButton": "Deel deze momentopname",
       "messageContent": "Voortgangsoverzicht dat ik wilde delen:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Jouw maand in beeld",
-      "checkIns": "Bewaarde check-ins",
-      "mostPresent": "Meest aanwezig deze maand",
-      "downloaded": "Gedownload",
-      "downloadedDesc": "Jouw maandoverzicht is opgeslagen op je apparaat.",
-      "couldNotShare": "Kon niet delen",
-      "tryScreenshot": "Probeer in plaats daarvan een schermafbeelding.",
-      "preparing": "Voorbereiden…",
-      "shareMonth": "Deel deze maand",
-      "downloadImage": "Downloaden als afbeelding",
-      "subtitle": "Om zelf op terug te kijken — niets hier verlaat de app, tenzij je ervoor kiest het te delen.",
-      "searchCta": "Zoek theralinkapp.me",
-      "seeSection": "Bekijk je maandoverzicht",
-      "notEnoughData": "Nog niet genoeg check-ins vorige maand voor een overzicht — kom terug zodra je er een paar hebt gelogd.",
-      "daysWithEntry": "Dagen dat je incheckte",
-      "ofDays": "{{count}} van {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Bedankt — dat helpt ons Theralink te verbeteren.",
@@ -2576,8 +2553,7 @@
       "changesSubtitle": "Wat er nu anders is dan eerder.",
       "patternsSubtitle": "Mensen, plekken en situaties die steeds terugkomen in wat je schrijft.",
       "goingWellSubtitle": "Dingen die goed gingen in je leven, zoals taken die je afrondde of moeilijke gesprekken die je voerde.",
-      "helpsSubtitle": "Dingen waarvan je zei dat ze hielpen, in je leven en in Theralink.",
-      "focusTitle": "Jouw focus"
+      "helpsSubtitle": "Dingen waarvan je zei dat ze hielpen, in je leven en in Theralink."
     },
     "tabs": {
       "patterns": "Patronen",
@@ -2595,11 +2571,6 @@
     "tryIt": "Probeer het",
     "helpsGroups": {
       "exploring": "Nog in onderzoek"
-    },
-    "goalProgress": {
-      "checkpointToday": "Je volgende checkpoint is vandaag.",
-      "checkpointIn_one": "Volgend checkpoint over {{count}} dag.",
-      "checkpointIn_other": "Volgend checkpoint over {{count}} dagen."
     },
     "dismissAriaLabel": "Niet relevant — dit niet meer tonen",
     "dismissConfirmTitle": "Niet relevant?",
@@ -3577,15 +3548,13 @@
     "seeCompleted": "Afgeronde stappen bekijken"
   },
   "lookBack": {
-    "month": "Jouw maand in beeld",
     "title": "Terugblikken",
     "history": "Alles wat je schreef en deed",
     "historyHint": "Check-ins, teksten, Momenten en oefeningen",
     "saved": "Opgeslagen oefeningen",
     "savedHint": "Oefeningen die je afrondde en bewaarde",
     "memory": "Wat Thera onthoudt",
-    "memoryHint": "Bekijk, wijzig of verwijder het",
-    "monthHint": "Een rustige blik op de afgelopen maand"
+    "memoryHint": "Bekijk, wijzig of verwijder het"
   },
   "weeklyCheckUp": {
     "support": {

@@ -45,6 +45,8 @@ const CLIENT_SCREENS: { route: string; broken: string[]; untrue: RegExp }[] = [
   { route: '/my-therapist', broken: ['therapist_clients'], untrue: /someone in your corner/i },
   { route: '/progress', broken: ['check_ins'], untrue: /starts with one check-in/i },
   { route: '/progress?tab=report', broken: ['check_ins'], untrue: /after a few more check-ins/i },
+  { route: '/progress?tab=steady', broken: ['check_ins'], untrue: /shows after a few more check-ins/i },
+  { route: '/progress?tab=more', broken: ['therapist_clients'], untrue: /only these words are sent/i },
   { route: '/memory', broken: ['check_ins', 'captured_moments', 'user_memory_facts'], untrue: /nothing yet|will show here/i },
   { route: '/saved', broken: ['user_tool_entries'], untrue: /nothing in progress/i },
   { route: '/journal/entry/entry-1', broken: ['check_ins'], untrue: /no longer here/i },

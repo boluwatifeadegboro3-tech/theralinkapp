@@ -1297,32 +1297,9 @@
       "lessonsDone": "{{completed}} מתוך {{total}} שיעורים הושלמו"
     },
     "share": {
-      "title": "שיתוף עם המטפל/ת שלכם",
-      "body": "שלחו סיכום קצר של איפה אתם עכשיו, כדי שהפגישה הבאה תתחיל במקום הנכון.",
       "sentToast": "נשלח למטפל/ת שלכם",
       "errorToast": "זה לא נשלח. נסו שוב בעוד רגע.",
-      "shared": "שותף",
-      "sending": "שולח…",
-      "shareButton": "שיתוף תמונת המצב הזו",
       "messageContent": "תמונת מצב של ההתקדמות שרציתי לשתף:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "החודש שלכם בסקירה",
-      "subtitle": "שלכם להביט לאחור. שום דבר כאן לא יוצא מהאפליקציה אלא אם תבחרו לשתף.",
-      "checkIns": "צ'ק-אינים שנשמרו",
-      "mostPresent": "הנוכח ביותר החודש",
-      "searchCta": "חפשו theralinkapp.me",
-      "downloaded": "הורד",
-      "downloadedDesc": "סקירת החודש שלכם נשמרה במכשיר.",
-      "couldNotShare": "לא ניתן היה לשתף",
-      "tryScreenshot": "נסו לצלם מסך במקום.",
-      "preparing": "מכין…",
-      "shareMonth": "שיתוף החודש הזה",
-      "downloadImage": "הורדה כתמונה",
-      "seeSection": "צפייה בסקירת החודש שלכם",
-      "notEnoughData": "עדיין לא תועדו צ'ק-אינים החודש או בחודש שעבר. הסקירה שלכם תתמלא ברגע שתבצעו צ'ק-אין.",
-      "daysWithEntry": "ימים שבהם עשיתם צ'ק-אין",
-      "ofDays": "{{count}} מתוך {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "תודה. זה עוזר לנו לשפר את Theralink.",
@@ -2638,8 +2615,7 @@
       "changesSubtitle": "מה שונה עכשיו בהשוואה לקודם.",
       "patternsSubtitle": "אנשים, מקומות ומצבים שחוזרים שוב ושוב במה שאתם כותבים.",
       "goingWellSubtitle": "דברים שהלכו טוב בחיים שלכם, כמו משימות שסיימתם או שיחות קשות שניהלתם.",
-      "helpsSubtitle": "דברים שאמרתם שעזרו, בחיים שלכם וב-Theralink.",
-      "focusTitle": "המיקוד שלכם"
+      "helpsSubtitle": "דברים שאמרתם שעזרו, בחיים שלכם וב-Theralink."
     },
     "tabs": {
       "patterns": "דפוסים",
@@ -2657,12 +2633,6 @@
     "tryIt": "נסו את זה",
     "helpsGroups": {
       "exploring": "עדיין בבדיקה"
-    },
-    "goalProgress": {
-      "checkpointToday": "נקודת הביקורת הבאה שלכם היא היום.",
-      "checkpointIn_one": "נקודת הביקורת הבאה בעוד יום אחד ({{count}}).",
-      "checkpointIn_other": "נקודת הביקורת הבאה בעוד {{count}} ימים.",
-      "checkpointIn_two": "נקודת הבדיקה הבאה בעוד {{count}} ימים."
     },
     "dismissAriaLabel": "לא רלוונטי, הפסיקו להציג את זה",
     "dismissConfirmTitle": "לא רלוונטי?",
@@ -3596,15 +3566,13 @@
     "seeCompleted": "הצגת הצעדים שהושלמו"
   },
   "lookBack": {
-    "month": "החודש שלכם בסקירה",
     "title": "מבט לאחור",
     "history": "כל מה שכתבתם ועשיתם",
     "historyHint": "צ'ק-אינים, כתיבה, Moments ותרגולים",
     "saved": "תרגולים שנשמרו",
     "savedHint": "תרגילים שסיימתם ושמרתם",
     "memory": "מה Thera זוכרת",
-    "memoryHint": "לצפות, לשנות או למחוק",
-    "monthHint": "מבט רגוע על החודש האחרון"
+    "memoryHint": "לצפות, לשנות או למחוק"
   },
   "weeklyCheckUp": {
     "support": {

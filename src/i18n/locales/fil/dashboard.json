@@ -1297,32 +1297,9 @@
       "lessonsDone": "{{completed}} sa {{total}} aralin ang tapos"
     },
     "share": {
-      "title": "Ibahagi sa iyong therapist",
-      "body": "Magpadala ng maikling buod kung nasaan ka ngayon, para magsimula sa tamang lugar ang susunod mong session.",
       "sentToast": "Naipadala sa iyong therapist",
       "errorToast": "Hindi iyon naipadala. Pakisubukang muli sa ilang sandali.",
-      "shared": "Naibahagi",
-      "sending": "Ipinapadala…",
-      "shareButton": "Ibahagi ang snapshot na ito",
       "messageContent": "Snapshot ng progreso na gusto kong ibahagi:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Ang iyong buwan sa pagbabalik-tanaw",
-      "subtitle": "Para sa iyo itong balikan. Walang aalis dito sa app maliban kung piliin mong ibahagi.",
-      "checkIns": "Mga na-save na check-in",
-      "mostPresent": "Pinakamadalas ngayong buwan",
-      "searchCta": "Hanapin ang theralinkapp.me",
-      "downloaded": "Na-download",
-      "downloadedDesc": "Na-save sa iyong device ang iyong buwan sa pagbabalik-tanaw.",
-      "couldNotShare": "Hindi maibahagi",
-      "tryScreenshot": "Subukang mag-screenshot na lang.",
-      "preparing": "Inihahanda…",
-      "shareMonth": "Ibahagi ang buwang ito",
-      "downloadImage": "I-download bilang larawan",
-      "seeSection": "Tingnan ang iyong buwan sa pagbabalik-tanaw",
-      "notEnoughData": "Wala pang naitalang check-in ngayong buwan o noong nakaraang buwan. Mapupuno ang iyong pagbabalik-tanaw sa sandaling mag-check in ka.",
-      "daysWithEntry": "Mga araw na nag-check in ka",
-      "ofDays": "{{count}} sa {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Salamat. Nakatutulong iyan para mapabuti namin ang Theralink.",
@@ -2625,8 +2602,7 @@
       "changesSubtitle": "Ano ang naiiba ngayon kumpara noon.",
       "patternsSubtitle": "Mga tao, lugar at sitwasyong paulit-ulit na lumalabas sa isinusulat mo.",
       "goingWellSubtitle": "Mga bagay na naging maayos sa buhay mo, gaya ng mga natapos mong gawain o mahihirap na usapang hinarap mo.",
-      "helpsSubtitle": "Mga bagay na sinabi mong nakatulong, sa buhay mo at sa Theralink.",
-      "focusTitle": "Ang iyong focus"
+      "helpsSubtitle": "Mga bagay na sinabi mong nakatulong, sa buhay mo at sa Theralink."
     },
     "tabs": {
       "patterns": "Mga Pattern",
@@ -2644,11 +2620,6 @@
     "tryIt": "Subukan ito",
     "helpsGroups": {
       "exploring": "Inaalam pa"
-    },
-    "goalProgress": {
-      "checkpointToday": "Ngayong araw ang iyong susunod na checkpoint.",
-      "checkpointIn_one": "Susunod na checkpoint sa loob ng {{count}} araw.",
-      "checkpointIn_other": "Susunod na checkpoint sa loob ng {{count}} araw."
     },
     "dismissAriaLabel": "Hindi kaugnay, huwag nang ipakita ito",
     "dismissConfirmTitle": "Hindi kaugnay?",
@@ -3582,15 +3553,13 @@
     "seeCompleted": "Tingnan ang mga natapos na hakbang"
   },
   "lookBack": {
-    "month": "Ang iyong buwan sa pagbabalik-tanaw",
     "title": "Balik-tanaw",
     "history": "Lahat ng isinulat at ginawa mo",
     "historyHint": "Mga check-in, sulat, Moments at practice",
     "saved": "Mga na-save na practice",
     "savedHint": "Mga ehersisyong natapos at itinabi mo",
     "memory": "Ang naaalala ni Thera",
-    "memoryHint": "Tingnan, baguhin o burahin",
-    "monthHint": "Kalmadong pagtingin sa nakaraang buwan"
+    "memoryHint": "Tingnan, baguhin o burahin"
   },
   "weeklyCheckUp": {
     "support": {

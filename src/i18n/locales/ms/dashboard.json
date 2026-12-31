@@ -1297,32 +1297,9 @@
       "lessonsDone": "{{completed}} daripada {{total}} pelajaran selesai"
     },
     "share": {
-      "title": "Kongsi dengan ahli terapi anda",
-      "body": "Hantar ringkasan pendek tentang keadaan anda sekarang, supaya sesi anda yang seterusnya bermula di tempat yang betul.",
       "sentToast": "Dihantar kepada ahli terapi anda",
       "errorToast": "Itu tidak berjaya dihantar. Sila cuba lagi sebentar lagi.",
-      "shared": "Dikongsi",
-      "sending": "Menghantar…",
-      "shareButton": "Kongsi gambaran ini",
       "messageContent": "Gambaran kemajuan yang saya ingin kongsi:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Ulasan bulanan anda",
-      "subtitle": "Milik anda untuk dikenang. Tiada apa-apa di sini yang meninggalkan aplikasi melainkan anda memilih untuk berkongsinya.",
-      "checkIns": "Semakan disimpan",
-      "mostPresent": "Paling kerap hadir bulan ini",
-      "searchCta": "Cari theralinkapp.me",
-      "downloaded": "Dimuat turun",
-      "downloadedDesc": "Ulasan bulanan anda telah disimpan ke peranti anda.",
-      "couldNotShare": "Tidak dapat berkongsi",
-      "tryScreenshot": "Cuba ambil tangkapan skrin sebagai gantinya.",
-      "preparing": "Sedang menyediakan…",
-      "shareMonth": "Kongsi bulan ini",
-      "downloadImage": "Muat turun sebagai imej",
-      "seeSection": "Lihat ulasan bulanan anda",
-      "notEnoughData": "Belum ada semakan direkodkan bulan ini atau bulan lalu. Ulasan anda akan terisi sebaik sahaja anda membuat semakan.",
-      "daysWithEntry": "Hari anda membuat semakan",
-      "ofDays": "{{count}} daripada {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Terima kasih. Itu membantu kami menjadikan Theralink lebih baik.",
@@ -2625,8 +2602,7 @@
       "changesSubtitle": "Apa yang berbeza sekarang berbanding sebelum ini.",
       "patternsSubtitle": "Orang, tempat dan situasi yang kerap muncul dalam apa yang anda tulis.",
       "goingWellSubtitle": "Perkara yang berjalan baik dalam hidup anda, seperti tugas yang anda selesaikan atau perbualan sukar yang anda lalui.",
-      "helpsSubtitle": "Perkara yang anda katakan membantu, dalam hidup anda dan dalam Theralink.",
-      "focusTitle": "Fokus anda"
+      "helpsSubtitle": "Perkara yang anda katakan membantu, dalam hidup anda dan dalam Theralink."
     },
     "tabs": {
       "patterns": "Corak",
@@ -2644,11 +2620,6 @@
     "tryIt": "Cubalah",
     "helpsGroups": {
       "exploring": "Masih meneroka"
-    },
-    "goalProgress": {
-      "checkpointToday": "Titik semakan anda yang seterusnya ialah hari ini.",
-      "checkpointIn_one": "Titik semakan seterusnya dalam {{count}} hari.",
-      "checkpointIn_other": "Titik semakan seterusnya dalam {{count}} hari."
     },
     "dismissAriaLabel": "Tidak berkaitan, berhenti menunjukkan ini",
     "dismissConfirmTitle": "Tidak berkaitan?",
@@ -3582,15 +3553,13 @@
     "seeCompleted": "Lihat langkah yang selesai"
   },
   "lookBack": {
-    "month": "Ulasan bulanan anda",
     "title": "Imbas kembali",
     "history": "Semua yang anda tulis dan lakukan",
     "historyHint": "Semakan, penulisan, Detik dan amalan",
     "saved": "Amalan yang disimpan",
     "savedHint": "Latihan yang anda selesaikan dan simpan",
     "memory": "Apa yang Thera ingat",
-    "memoryHint": "Lihat, ubah atau padam",
-    "monthHint": "Tinjauan tenang tentang bulan lalu"
+    "memoryHint": "Lihat, ubah atau padam"
   },
   "weeklyCheckUp": {
     "support": {

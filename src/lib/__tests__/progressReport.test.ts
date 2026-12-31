@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { MonthEntry, ProgressDay } from '../progressMonth';
-import { cameBack, comparedWithBefore, feelingChange, hardAfterPoorNights, hardDayQuote, hardFeelings, lifeLine, offerHelp, sleepChange } from '../progressReport';
+import { cameBack, comparedWithBefore, feelingChange, hardAfterPoorNights, hardDayQuote, hardFeelings, lifeLine, nightsLine, offerHelp, sleepChange } from '../progressReport';
 
 const entry = (more: Partial<MonthEntry>): MonthEntry => ({ id: 'e', at: '', mood: null, feelings: [], words: '', moment: null, ...more });
 const day = (n: number, felt: ProgressDay['felt'], more: Partial<ProgressDay> = {}): ProgressDay => ({ key: `2026-12-${String(n).padStart(2, '0')}`, felt, slept: null, entries: [], actions: [], ...more });
@@ -24,6 +24,10 @@ describe('Monthly report', () => {
     const nights = (...s: ProgressDay['slept'][]) => s.map((slept, i) => day(i + 1, null, { slept }));
     expect(sleepChange(nights('well', 'well', 'well', 'well', 'well'), nights('poor', 'poor', 'poor', 'well', 'well'))).toBe('better');
     expect(sleepChange(nights('well', 'well'), nights('poor', 'poor', 'poor', 'well', 'well'))).toBeNull();
+  });
+  it('says "most nights" only when it was most, and nothing before three nights', () => {
+    const nights = (...s: ProgressDay['slept'][]) => s.map((slept, i) => day(i + 1, null, { slept }));
+    expect([nightsLine(nights('well', 'well')), nightsLine(nights('well', 'well', 'poor')), nightsLine(nights('poor', 'poor', 'well')), nightsLine(nights('well', 'poor', 'okay', 'well'))]).toEqual([null, 'well', 'poor', 'mixed']);
   });
   it('names feelings only when they come up more than once', () => {
     const sad = (n: number) => day(n, 'hard', { entries: [entry({ feelings: ['Sad'] })] });

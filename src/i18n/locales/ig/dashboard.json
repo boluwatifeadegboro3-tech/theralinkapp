@@ -1297,32 +1297,9 @@
       "lessonsDone": "{{completed}} n'ime {{total}} ihe mmụta emechara"
     },
     "share": {
-      "title": "Kesaa na onye nduzi gị",
-      "body": "Zipu nchịkọta dị mkpụmkpụ nke ebe ị nọ ugbu a, ka nnọkọ ọzọ gị malite n'ebe kwesịrị ekwesị.",
       "sentToast": "Ezigara onye nduzi gị",
       "errorToast": "Nke ahụ ezigaghị. Biko nwaa ọzọ n'oge na-adịghị anya.",
-      "shared": "Ekesara",
-      "sending": "Na-eziga…",
-      "shareButton": "Kesaa nchịkọta a",
       "messageContent": "Nchịkọta ọganihu m chọrọ ikesa:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Ọnwa gị n'ozuzu ya",
-      "subtitle": "Nke gị iji lelee azụ. Ọ dịghị ihe ebe a na-apụ na ngwa a belụsọ ma ọ bụrụ na ị họọrọ ikesa ya.",
-      "checkIns": "Nnyocha echekwara",
-      "mostPresent": "Ihe kacha pụta ìhè n'ọnwa a",
-      "searchCta": "Chọọ theralinkapp.me",
-      "downloaded": "Ebudatara",
-      "downloadedDesc": "Echekwara ọnwa gị n'ozuzu ya na ngwaọrụ gị.",
-      "couldNotShare": "Enweghị ike ikesa",
-      "tryScreenshot": "Nwaa iseta foto ihuenyo kama.",
-      "preparing": "Na-ekwadebe…",
-      "shareMonth": "Kesaa ọnwa a",
-      "downloadImage": "Budata dị ka foto",
-      "seeSection": "Lelee ọnwa gị n'ozuzu ya",
-      "notEnoughData": "Ọ dịghị nnyocha edekọrọ ọnwa a ma ọ bụ nke gara aga. Nleba gị na-ejupụta ozugbo ị nyochara.",
-      "daysWithEntry": "Ụbọchị i mere nnyocha",
-      "ofDays": "{{count}} n'ime {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Daalụ. Nke a na-enyere anyị aka ime Theralink ka mma.",
@@ -2625,8 +2602,7 @@
       "changesSubtitle": "Ihe dị iche ugbu a ma e jiri ya tụnyere mbụ.",
       "patternsSubtitle": "Ndị mmadụ, ebe na ọnọdụ na-apụta mgbe niile n'ihe i na-ede.",
       "goingWellSubtitle": "Ihe ndị gara nke ọma na ndụ gị, dịka ọrụ i mechara ma ọ bụ mkparịta ụka siri ike i nwere.",
-      "helpsSubtitle": "Ihe i kwuru nyere aka, na ndụ gị na n'ime Theralink.",
-      "focusTitle": "Ihe lekwasịrị anya gị"
+      "helpsSubtitle": "Ihe i kwuru nyere aka, na ndụ gị na n'ime Theralink."
     },
     "tabs": {
       "patterns": "Usoro",
@@ -2644,11 +2620,6 @@
     "tryIt": "Nwaa ya",
     "helpsGroups": {
       "exploring": "Ka na-achọpụta"
-    },
-    "goalProgress": {
-      "checkpointToday": "Ebe nleba ọzọ gị bụ taa.",
-      "checkpointIn_one": "Ebe nleba ọzọ na ụbọchị {{count}}.",
-      "checkpointIn_other": "Ebe nleba ọzọ na ụbọchị {{count}}."
     },
     "dismissAriaLabel": "Ọ bụghị nke a metụtara, kwụsị igosi nke a",
     "dismissConfirmTitle": "Ọ bụghị nke a metụtara?",
@@ -3562,15 +3533,13 @@
     "seeCompleted": "Lee nzọụkwụ ndị emechara"
   },
   "lookBack": {
-    "month": "Ọnwa gị n'ozuzu ya",
     "title": "Leghachi anya azụ",
     "history": "Ihe niile i dere na ihe i mere",
     "historyHint": "Nnyocha, ihe odide, Oge na mmega",
     "saved": "Mmega echekwara",
     "savedHint": "Mmega i mechara ma debe",
     "memory": "Ihe Thera na-echeta",
-    "memoryHint": "Lee ya, gbanwee ya ma ọ bụ hichapụ ya",
-    "monthHint": "Nlele dị jụụ n'ọnwa gara aga"
+    "memoryHint": "Lee ya, gbanwee ya ma ọ bụ hichapụ ya"
   },
   "weeklyCheckUp": {
     "support": {

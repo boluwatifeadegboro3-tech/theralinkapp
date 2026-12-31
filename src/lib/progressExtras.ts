@@ -99,9 +99,3 @@ export function actionEfficacy(rows: CompletionRow[]): ActionEfficacy[] {
     .sort((a, b) => b.helpful / b.rated - a.helpful / a.rated || b.uses - a.uses)
     .slice(0, 5);
 }
-
-export interface AssignmentRow { status: string; completed_at: string | null }
-export function homeworkSummary(rows: AssignmentRow[]): { total: number; done: number } | null {
-  if (!rows.length) return null;
-  return { total: rows.length, done: rows.filter((r) => r.status === 'completed' || !!r.completed_at).length };
-}
