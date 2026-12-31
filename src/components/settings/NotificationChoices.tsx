@@ -8,6 +8,7 @@ import { useSay } from '@/i18n/plain';
 import { useToast } from '@/hooks/use-toast';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { usePausedAreas } from '@/hooks/usePausedAreas';
 import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -61,6 +62,7 @@ export function NotificationChoices({ showCheckIn = true }: { showCheckIn?: bool
   const userId = user?.id;
   const { toast } = useToast();
   const push = usePushNotifications();
+  const circlesPaused = usePausedAreas().isMarkedPaused('/circles');
   const [choices, setChoices] = useState<Choices | null>(null);
   const { failed, setFailed, attempt, retry } = useLoadAttempt();
   const [pushBusy, setPushBusy] = useState(false);
@@ -179,7 +181,7 @@ export function NotificationChoices({ showCheckIn = true }: { showCheckIn?: bool
             <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
           <div className="border-t border-border/60">
-            {toggle('notify-circles', t('notificationSettingsCard.circleReminders.label'), undefined, 'email_circle_reminders', ['email_circle_reminders'])}
+            {!circlesPaused && toggle('notify-circles', t('notificationSettingsCard.circleReminders.label'), undefined, 'email_circle_reminders', ['email_circle_reminders'])}
             {toggle('notify-goal', t('pushNotificationCard.focusReminders.label'), t('pushNotificationCard.focusReminders.description'), 'push_goal_reminders', ['push_goal_reminders'])}
             {toggle('notify-milestones', t('notificationSettingsCard.milestones.label'), t('notificationSettingsCard.milestones.description'), 'email_progress_milestones', ['email_progress_milestones'])}
           </div>

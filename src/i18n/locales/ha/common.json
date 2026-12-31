@@ -421,10 +421,6 @@
       "title": "Taron mai ba da shawarwarin kwantar da hankali",
       "description": "Abokan cinikinka, zamanka da saƙonninka."
     },
-    "eveningRitual": {
-      "title": "Shakatawar yamma",
-      "description": "Gajeriyar hanya ta rufe rana."
-    },
     "reflect": {
       "title": "Rubuta shi",
       "description": "Wuri mai natsuwa don rubutu."
@@ -886,7 +882,6 @@
     "message": "Kash! Ba a samu shafi ba",
     "returnHome": "Koma Gida",
     "linkHelp": "Samu tallafin gaggawa",
-    "linkReset": "Natsu cikin daƙiƙa 60",
     "linkGuides": "Karanta gajeriyar jagora",
     "heading": "Wannan shafin ba ya nan",
     "body": "Wataƙila hanyar tsohuwa ce ko an yi kuskuren rubuta ta. Babu abin da ka ajiye da ya ɓace."
@@ -1096,34 +1091,6 @@
       "in_progress": "Ana Ci Gaba",
       "resolved": "An Warware"
     }
-  },
-  "reset": {
-    "urgentHelp": "Cikin haɗari? Nemi taimako na gaggawa",
-    "introTitle": "Bari mu ragewa abubuwa",
-    "introBody": "Minti ɗaya. Numfashi uku a hankali don natsar da jikinka, sannan ɗan matakin kwantar da hankali gajere. Kyauta, babu rajista.",
-    "start": "Fara sake saita",
-    "breathCount": "Numfashi {{current}} na {{total}}",
-    "breatheIn": "Shaƙa iska ta hanci",
-    "secondSip": "Ƴan iska na biyu, gajere",
-    "breatheOut": "Numfashi dogo, a hankali ta baki",
-    "skip": "Tsallake zuwa kwantar da hankali",
-    "stepCount": "Mataki {{current}} na {{total}}",
-    "groundSteps": [
-      "Ambaci abubuwa 5 da za ka gani",
-      "Lura da abubuwa 4 da za ka ji, kamar ƙafafunka a bene",
-      "Saurara don abubuwa 3 da za ka ji da kunne",
-      "Nemo abubuwa 2 da za ka iya jin ƙamshinsu",
-      "Lura da abu 1 da za ka ɗandana"
-    ],
-    "takeTime": "Ɗauki lokacinka. Taɓa idan a shirye.",
-    "next": "Na Gaba",
-    "done": "An Kammala",
-    "afterTitle": "Kyakkyawan aiki na dakatawa",
-    "afterBody": "Theralink kyauta ne ga mutane. Ajiye yadda kake ji, riƙe kayan aiki irin wannan kusa, kuma duba abin da yake taimaka maka a cikin lokaci.",
-    "createAccount": "Ƙirƙiri asusunka kyauta",
-    "again": "Sake yi",
-    "disclaimer": "Theralink ba hidimar gaggawa ba ne. Idan za ka iya cutar kanka ko wani,",
-    "disclaimerLink": "nemi taimako na gaggawa yanzu"
   },
   "smartSearch": {
     "crisisBody": "Idan mai yiwuwa ba ka cikin aminci, akwai mutane na gaske da za su iya taimakawa yanzu, a kowane lokaci.",

@@ -982,14 +982,6 @@
     "previewQuiet": "Nachrichten pausieren von {{from}} bis {{to}}.",
     "previewHelp": "Im Notfall „Jetzt Hilfe holen“ nutzen."
   },
-  "caseloadHealth": {
-    "heading": "Zustand der Klientenliste",
-    "active": "Aktiv",
-    "improving": "Verbessert sich",
-    "atRisk": "Gefährdet",
-    "disengaged": "Nicht engagiert",
-    "viewDisengagedAria": "{{count}} inaktive Klienten ansehen"
-  },
   "clientNudgeCard": {
     "title": "Eine Erinnerung senden",
     "triggerSuggested": "Vorgeschlagen, weil der letzte Check-in {{trigger}} zeigte. Nichts wird gesendet, bis Sie auf Senden klicken.",
@@ -1358,7 +1350,6 @@
     "riskFlags": "Risikomeldungen",
     "homeworkCompletion": "Abschlussquote bei Aufgaben",
     "sessionsThisWeek": "Sitzungen diese Woche",
-    "highlyEngaged": "Sehr engagiert",
     "avgLatestMood": "Ø letzte Stimmung",
     "scaleHint": "Skala 1–10",
     "footerNote": "Nur eine Gesamtübersicht. Um sich mit einem einzelnen Klienten zu befassen, öffnen Sie dessen Profil in der Klienten-Ansicht.",

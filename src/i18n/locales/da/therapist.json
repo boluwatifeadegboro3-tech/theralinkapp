@@ -986,14 +986,6 @@
     "previewQuiet": "Beskeder er sat på pause fra {{from}} til {{to}}.",
     "previewHelp": "I en nødsituation, brug Få hjælp nu."
   },
-  "caseloadHealth": {
-    "heading": "Klientporteføljens sundhed",
-    "active": "Aktive",
-    "improving": "Forbedres",
-    "atRisk": "I risiko",
-    "disengaged": "Uengagerede",
-    "viewDisengagedAria": "Se {{count}} uengagerede klienter"
-  },
   "clientNudgeCard": {
     "title": "Send et skub",
     "triggerSuggested": "Foreslået, fordi deres seneste tjek-ind viste {{trigger}}. Intet sendes, før du trykker send.",
@@ -1342,7 +1334,6 @@
     "riskFlags": "Risikomarkeringer",
     "homeworkCompletion": "Gennemførte hjemmeopgaver",
     "sessionsThisWeek": "Sessioner denne uge",
-    "highlyEngaged": "Meget engagerede",
     "avgLatestMood": "Gns. seneste humør",
     "scaleHint": "Skala 1-10",
     "footerNote": "Kun samlet visning. For at gå i dybden med en enkelt klient, åbn deres profil fra Klienter.",

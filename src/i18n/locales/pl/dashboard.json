@@ -806,13 +806,6 @@
           "detailPrefersThinking": "Powiedziałeś/aś, że chciałbyś/abyś pomocy w przemyśleniu tego — zapisanie tego może to rozplątać.",
           "cta": "Otwórz dziennik"
         },
-        "evening_ritual": {
-          "title": "Krótki wieczorny rytuał",
-          "detail": "Zakończ dzień łagodnie, aby jutro miało gdzie wylądować.",
-          "titlePrefersRest": "Pozwól sobie odpocząć",
-          "detailPrefersRest": "Odpoczynek liczy się jako zrobienie czegoś z tym — łagodne zakończenie dnia.",
-          "cta": "Otwórz wieczorny rytuał"
-        },
         "capture_win": {
           "title": "Zapisz to, co działa",
           "detail": "Zanotuj, co dziś pomogło, abyś mógł/mogła do tego wrócić w trudniejsze dni.",
@@ -832,6 +825,13 @@
           "title": "Krótka notatka w dzienniku",
           "detail": "Zapisz kilka słów o tym, co masz na myśli.",
           "cta": "Otwórz dziennik"
+        },
+        "rest_tonight": {
+          "title": "Wyciszenie przed snem",
+          "detail": "Zakończ dzień łagodnie, aby jutro miało gdzie wylądować.",
+          "titlePrefersRest": "Pozwól sobie odpocząć",
+          "detailPrefersRest": "Odpoczynek liczy się jako zrobienie czegoś z tym — łagodne zakończenie dnia.",
+          "cta": "Zacznij"
         }
       }
     },
@@ -2637,46 +2637,6 @@
     "loadMoreFailed": "Nie udało się wczytać więcej wpisów",
     "loadError": "Nie udało się wczytać historii. Sprawdź połączenie i spróbuj ponownie."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Krok 1 z 3 · około minuty",
-        "title": "Co dziś się wydarzyło?",
-        "helper": "Jedna rzecz, mała lub duża, którą wynosisz z dzisiejszego dnia.",
-        "placeholder": "Spotkanie, które mnie wyczerpało. Śmiech, którego potrzebowałem/am. Coś, co powiedział/a przyjaciel/przyjaciółka…"
-      },
-      "soft": {
-        "eyebrow": "Krok 2 z 3",
-        "title": "Gdzie możesz być dziś dla siebie trochę łagodniejszy/a?",
-        "helper": "Nie naprawa. Po prostu odrobina życzliwości.",
-        "placeholder": "Odpuść naczynia. Telefon w innym pokoju. Wcześniejsze spanie."
-      },
-      "tomorrow": {
-        "eyebrow": "Krok 3 z 3",
-        "title": "Jaka jest najmniejsza kolejna rzecz na jutro?",
-        "helper": "Jedno zdanie. Nie cała lista.",
-        "placeholder": "Odpowiedzieć na ten jeden e-mail. Wypić wodę przed kawą."
-      }
-    },
-    "labels": {
-      "arrived": "Co dziś się wydarzyło",
-      "soft": "Bądź łagodniejszy/a",
-      "tomorrow": "Jutro"
-    },
-    "saveFailed": "Nie udało się zapisać dzisiejszej refleksji",
-    "saved": "Zapisano w Twojej historii",
-    "back": "Wstecz",
-    "skip": "Pomiń",
-    "closing": "Zamykanie…",
-    "closeTheDay": "Zamknij dzień",
-    "next": "Dalej",
-    "doneTitle": "To wystarczy na dziś wieczór.",
-    "doneBody": "Zamknąłeś/aś dzień. Śpij, kiedy możesz.",
-    "backToDashboard": "Powrót do panelu",
-    "seeInHistory": "Zobacz to w swojej historii",
-    "stepProgress": "Krok {{current}} z {{total}}",
-    "unsavedWhat": "odpowiedzi na dzisiejsze wieczorne pytania"
-  },
   "focusAreasPage": {
     "back": "Wstecz",
     "title": "Obszary skupienia",
@@ -3229,64 +3189,6 @@
       "buildingAwarenessObservation": "Budujesz świadomość poprzez regularne check-iny.",
       "setGoalSuggestion": "Ustaw cel, aby nadać swojej praktyce wyraźniejszy kierunek."
     }
-  },
-  "sprintDayContent": {
-    "dayLabel": "Dzień {{day}}",
-    "intensityLow": "Niska",
-    "intensityMedium": "Średnia",
-    "intensityHigh": "Wysoka",
-    "day1": {
-      "instructions": "Wypisz do 3 rzeczy, które naprawdę Cię teraz stresują. Oznacz każdą jej intensywnością.",
-      "placeholder": "Co Cię stresuje?",
-      "add": "Dodaj"
-    },
-    "day2": {
-      "startBreathing": "Zacznij oddychać",
-      "continue": "Kontynuuj",
-      "completedCycles": "✓ Świetna robota, ukończyłeś/aś wszystkie 4 cykle!"
-    },
-    "day3": {
-      "instructions": "Jaka negatywna myśl wciąż powraca? Zapisz automatyczną myśl, która odtwarza się w kółko.",
-      "placeholder": "np. „Nie jestem wystarczająco dobry/a” albo „Nic nigdy nie wychodzi”",
-      "followUp": "Wrócisz do tej myśli jutro."
-    },
-    "day4": {
-      "instructions": "Weź negatywną myśl, którą zidentyfikowałeś/aś wczoraj, i zbuduj zrównoważoną alternatywę.",
-      "originalThoughtLabel": "Pierwotna myśl",
-      "originalThoughtPlaceholder": "Automatyczna negatywna myśl...",
-      "balancedAlternativeLabel": "Zrównoważona alternatywa",
-      "balancedAlternativePlaceholder": "Bardziej realistyczny, zrównoważony sposób patrzenia na to..."
-    },
-    "day5": {
-      "instructions": "Zidentyfikuj swoje osobiste wyzwalacze. Jakie sytuacje, osoby lub wydarzenia uruchamiają Twoją reakcję na stres?",
-      "placeholder": "Dodaj wyzwalacz...",
-      "add": "Dodaj"
-    },
-    "day6": {
-      "instructions": "Zapisz, co mówi Twój wewnętrzny krytyk, a następnie przepisz to ze współczuciem.",
-      "innerCriticLabel": "Wewnętrzny krytyk mówi...",
-      "innerCriticPlaceholder": "np. „Zawsze wszystko psujesz”",
-      "compassionateRewriteLabel": "Współczujące przeformułowanie",
-      "compassionateRewritePlaceholder": "np. „Robisz, co możesz, w trudnej sytuacji”"
-    },
-    "day7": {
-      "instructions": "Udało Ci się przejść przez cały tydzień! Zastanówmy się, co się zmieniło.",
-      "questions": [
-        "Co Cię zaskoczyło w tym tygodniu?",
-        "Które ćwiczenie pomogło najbardziej?",
-        "Co będziesz robić dalej?"
-      ]
-    },
-    "finalReflectionLabel": "Refleksja końcowa",
-    "optionalThoughtsLabel": "Jakieś przemyślenia? (opcjonalnie)",
-    "reflectionPlaceholder": "Zapisz wszystko, co chciałbyś/chciałabyś zapamiętać...",
-    "saving": "Zapisywanie...",
-    "completeSprint": "Zakończ sprint",
-    "completeDay": "Zakończ dzień",
-    "thoughtPrefix": "Myśl: {{thought}}",
-    "reframedPrefix": "Pierwotnie: {{original}} → Przeformułowane: {{reframed}}",
-    "triggersPrefix": "Wyzwalacze: {{triggers}}",
-    "criticCompassionPrefix": "Krytyk: {{critic}} → Współczucie: {{compassion}}"
   },
   "theraMoment": {
     "messages": {

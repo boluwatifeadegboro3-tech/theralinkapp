@@ -982,14 +982,6 @@
     "previewQuiet": "Tin nhắn tạm dừng từ {{from}} đến {{to}}.",
     "previewHelp": "Trong trường hợp khẩn cấp, hãy dùng Nhận trợ giúp ngay."
   },
-  "caseloadHealth": {
-    "heading": "Tình trạng khách hàng",
-    "active": "Đang hoạt động",
-    "improving": "Đang cải thiện",
-    "atRisk": "Có rủi ro",
-    "disengaged": "Mất gắn kết",
-    "viewDisengagedAria": "Xem {{count}} khách hàng ít tương tác"
-  },
   "clientNudgeCard": {
     "title": "Gửi lời nhắc nhẹ",
     "triggerSuggested": "Được gợi ý vì lượt điểm danh gần nhất của họ cho thấy {{trigger}}. Không có gì được gửi cho đến khi bạn nhấn gửi.",
@@ -1358,7 +1350,6 @@
     "riskFlags": "Cảnh báo rủi ro",
     "homeworkCompletion": "Hoàn thành bài tập",
     "sessionsThisWeek": "Buổi trị liệu tuần này",
-    "highlyEngaged": "Gắn kết cao",
     "avgLatestMood": "Tâm trạng gần nhất TB",
     "scaleHint": "thang điểm 1–10",
     "footerNote": "Chỉ là góc nhìn tổng hợp. Để tìm hiểu sâu về một khách hàng cụ thể, hãy mở hồ sơ của họ từ mục Khách hàng.",

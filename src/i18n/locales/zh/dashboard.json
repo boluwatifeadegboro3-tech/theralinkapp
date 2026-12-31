@@ -807,13 +807,6 @@
           "detailPrefersThinking": "你说过想要帮助理清思路——写下来能帮你理顺它。",
           "cta": "打开日记"
         },
-        "evening_ritual": {
-          "title": "简短的晚间仪式",
-          "detail": "轻柔地结束这一天，让明天有个落脚点。",
-          "titlePrefersRest": "允许自己休息",
-          "detailPrefersRest": "休息也算是一种应对方式——为这一天画上温柔的句号。",
-          "cta": "打开晚间仪式"
-        },
         "capture_win": {
           "title": "记录下有效的方法",
           "detail": "记下今天帮到你的事情，以便在更艰难的日子里回顾。",
@@ -833,6 +826,13 @@
           "title": "简短的日记",
           "detail": "把你心里想的写下几句话。",
           "cta": "打开日记"
+        },
+        "rest_tonight": {
+          "title": "安心入睡",
+          "detail": "轻柔地结束这一天，让明天有个落脚点。",
+          "titlePrefersRest": "允许自己休息",
+          "detailPrefersRest": "休息也算是一种应对方式——为这一天画上温柔的句号。",
+          "cta": "开始"
         }
       }
     },
@@ -2612,46 +2612,6 @@
     "loadMoreFailed": "无法加载更多记录",
     "loadError": "无法加载你的历史记录。请检查网络连接后重试。"
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "第 1 步，共 3 步 · 约 1 分钟",
-        "title": "今天有什么触动了你？",
-        "helper": "一件事，不论大小，是你今天要带出的心事。",
-        "placeholder": "一场让我筋疲力尽的会议、一次我需要的笑声、朋友说的一句话……"
-      },
-      "soft": {
-        "eyebrow": "第 2 步，共 3 步",
-        "title": "今晚你可以在哪里对自己温柔一点？",
-        "helper": "不是解决问题，只是一份小小的善意。",
-        "placeholder": "先不洗碗、把手机放到另一个房间、早点睡觉。"
-      },
-      "tomorrow": {
-        "eyebrow": "第 3 步，共 3 步",
-        "title": "明天最小的下一步是什么？",
-        "helper": "一句话就好，不用列出整份清单。",
-        "placeholder": "回复那封邮件、喝咖啡前先喝点水。"
-      }
-    },
-    "labels": {
-      "arrived": "今天触动了什么",
-      "soft": "更温柔一点",
-      "tomorrow": "明天"
-    },
-    "saveFailed": "无法保存今晚的反思",
-    "saved": "已保存到你的历史记录",
-    "back": "返回",
-    "skip": "跳过",
-    "closing": "正在结束…",
-    "closeTheDay": "结束这一天",
-    "next": "下一步",
-    "doneTitle": "今晚做到这些就够了。",
-    "doneBody": "你已结束这一天，有机会就好好休息吧。",
-    "backToDashboard": "返回主页",
-    "seeInHistory": "在历史记录中查看",
-    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
-    "unsavedWhat": "你对今晚问题的回答"
-  },
   "focusAreasPage": {
     "back": "返回",
     "title": "关注领域",
@@ -3202,64 +3162,6 @@
       "buildingAwarenessObservation": "您正通过定期签到建立自我觉察。",
       "setGoalSuggestion": "设定一个目标，让您的练习更有方向感。"
     }
-  },
-  "sprintDayContent": {
-    "dayLabel": "第 {{day}} 天",
-    "intensityLow": "低",
-    "intensityMedium": "中",
-    "intensityHigh": "高",
-    "day1": {
-      "instructions": "列出最多 3 件目前真正让您感到有压力的事情，并标注每一项的强度。",
-      "placeholder": "是什么让您感到有压力？",
-      "add": "添加"
-    },
-    "day2": {
-      "startBreathing": "开始呼吸练习",
-      "continue": "继续",
-      "completedCycles": "✓ 太棒了，您已完成全部 4 个循环！"
-    },
-    "day3": {
-      "instructions": "有哪个负面想法总是反复出现？写下那个不断循环的自动化想法。",
-      "placeholder": "例如：“我不够好”或“事情永远不会顺利”",
-      "followUp": "明天您会再次处理这个想法。"
-    },
-    "day4": {
-      "instructions": "取出您昨天识别出的负面想法，构建一个更平衡的替代想法。",
-      "originalThoughtLabel": "原始想法",
-      "originalThoughtPlaceholder": "那个自动化的负面想法...",
-      "balancedAlternativeLabel": "平衡的替代想法",
-      "balancedAlternativePlaceholder": "一种更现实、更平衡的看待方式..."
-    },
-    "day5": {
-      "instructions": "识别您的个人触发因素。哪些情境、人物或事件会激活您的压力反应？",
-      "placeholder": "添加一个触发因素...",
-      "add": "添加"
-    },
-    "day6": {
-      "instructions": "写下您内心批评者说的话，然后用善意重新表达。",
-      "innerCriticLabel": "内心批评者说...",
-      "innerCriticPlaceholder": "例如：“你总是把事情搞砸”",
-      "compassionateRewriteLabel": "富有同情心的重写",
-      "compassionateRewritePlaceholder": "例如：“你已经在困难的处境中尽力了”"
-    },
-    "day7": {
-      "instructions": "您已经完成了这一整周！让我们一起回顾一下发生了哪些变化。",
-      "questions": [
-        "这周有什么让您感到意外的事情？",
-        "哪个练习对您帮助最大？",
-        "您会继续坚持做什么？"
-      ]
-    },
-    "finalReflectionLabel": "最终反思",
-    "optionalThoughtsLabel": "有什么想法吗？（可选）",
-    "reflectionPlaceholder": "写下任何您想记住的内容...",
-    "saving": "正在保存...",
-    "completeSprint": "完成冲刺",
-    "completeDay": "完成当天任务",
-    "thoughtPrefix": "想法：{{thought}}",
-    "reframedPrefix": "原始想法：{{original}} → 重构后：{{reframed}}",
-    "triggersPrefix": "触发因素：{{triggers}}",
-    "criticCompassionPrefix": "批评：{{critic}} → 同情：{{compassion}}"
   },
   "theraMoment": {
     "messages": {

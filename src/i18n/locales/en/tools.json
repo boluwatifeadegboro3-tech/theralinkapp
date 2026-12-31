@@ -2296,66 +2296,6 @@
     "openAgain": "Opened, start again",
     "open": "Open"
   },
-  "stabilitySprint": {
-    "meta": {
-      "title": "A week to get unstuck",
-      "description": "An optional 7-day course: one question and one practical step a day."
-    },
-    "dashboard": "Dashboard",
-    "back": "Back",
-    "complete": {
-      "title": "Sprint Complete!",
-      "body": "You've completed your 7-Day Stability Sprint. These skills are now part of your toolkit.",
-      "viewGrowth": "View Your Growth"
-    },
-    "intro": {
-      "title": "7-Day Stability Sprint",
-      "body": "Build your mental health foundation in 7 days. Each day takes 3–5 minutes.",
-      "begin": "Begin Day 1"
-    },
-    "dayOf": "Day {{day}} of {{total}}",
-    "cooldown": {
-      "dayComplete": "Day {{day}} complete ✓",
-      "comeBackTomorrow": "Day {{day}} opens tomorrow.",
-      "backToDashboard": "Back to Dashboard"
-    },
-    "toasts": {
-      "sprintCompleteTitle": "Sprint Complete!",
-      "sprintCompleteDesc": "You did it! Check your Growth page to see your progress.",
-      "dayCompleteTitle": "Day {{day}} complete!",
-      "dayCompleteDesc": "Come back tomorrow for Day {{day}}."
-    },
-    "days": {
-      "1": {
-        "title": "What's actually stressing you?",
-        "subtitle": "List your top 3 stressors and tag their intensity"
-      },
-      "2": {
-        "title": "Breathing control under pressure",
-        "subtitle": "Slow breathing: in for four, out for six"
-      },
-      "3": {
-        "title": "Catch the thought",
-        "subtitle": "Identify automatic negative thoughts"
-      },
-      "4": {
-        "title": "Reframe it",
-        "subtitle": "Build a balanced alternative thought"
-      },
-      "5": {
-        "title": "Trigger awareness",
-        "subtitle": "Map triggers to body sensations"
-      },
-      "6": {
-        "title": "Self-talk rewrite",
-        "subtitle": "Replace inner critic with compassion"
-      },
-      "7": {
-        "title": "Progress reflection",
-        "subtitle": "Review your week and celebrate"
-      }
-    }
-  },
   "toolkitPage": {
     "meta": {
       "title": "Your toolkit | Theralink",

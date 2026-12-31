@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { getRelatedCircleTopics } from '@/lib/trackCircleMapping';
 import { useBackOverride } from '@/lib/backOverride';
 import { useReading } from '@/hooks/useReading';
+import { usePausedAreas } from '@/hooks/usePausedAreas';
 import { toast } from '@/hooks/use-toast';
 import { useSay } from '@/i18n/plain';
 import type { Track } from './types';
@@ -32,6 +33,7 @@ export function CourseFinished({ course, photo, userId, next, nextPhoto, onBack 
   const { read } = useReading();
   useBackOverride(onBack);
   const heading = useRef<HTMLHeadingElement>(null);
+  const circlesPaused = usePausedAreas().isMarkedPaused('/circles');
   const [circle, setCircle] = useState<string | null>(null);
   const [making, setMaking] = useState(false);
 
@@ -106,7 +108,7 @@ export function CourseFinished({ course, photo, userId, next, nextPhoto, onBack 
                       <ChevronRight className="h-5 w-5 shrink-0 text-forest rtl:rotate-180" aria-hidden="true" />
                     </Link>
                   </li>
-                  {circle && (
+                  {circle && !circlesPaused && (
                     <li className="border-b border-border">
                       <Link to="/circles" className={row}>
                         <span className="min-w-0 flex-1">{t('trackCompletionScreen.joinCircle', { circleName: circle })}</span>

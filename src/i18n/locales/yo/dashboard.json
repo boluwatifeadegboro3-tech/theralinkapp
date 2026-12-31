@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "O sọ pé o fẹ́ ìrànlọ́wọ́ láti ronú nípa rẹ̀. Kíkọ ọ́ sílẹ̀ lè tú u.",
           "cta": "Ṣí Ìwé-Àkọsílẹ̀"
         },
-        "evening_ritual": {
-          "title": "Ààtò Alẹ́ Kékeré",
-          "detail": "Ti ọjọ́ náà pa pẹ̀lẹ́ kí ọ̀la lè ní ibi láti dé sí.",
-          "titlePrefersRest": "Fún Ara Rẹ Ní Àṣẹ Láti Sinmi",
-          "detailPrefersRest": "Ìsinmi kà sí ṣíṣe ohun kan nípa rẹ̀. Ìtì ọjọ́ náà pa ní pẹ̀lẹ́.",
-          "cta": "Ṣí Ààtò Alẹ́"
-        },
         "capture_win": {
           "title": "Mú Ohun Tí Ń Ṣiṣẹ́",
           "detail": "Kọ ohun tí ó ràn lọ́wọ́ lónìí sílẹ̀ kí o lè padà sí i ní àwọn ọjọ́ líle síi.",
@@ -1156,6 +1149,13 @@
           "title": "Àkọsílẹ̀ Ìwé-Àkọsílẹ̀ Kékeré",
           "detail": "Fi ọ̀rọ̀ díẹ̀ sí ohun tí ó wà lọ́kàn rẹ.",
           "cta": "Ṣí Ìwé-Àkọsílẹ̀"
+        },
+        "rest_tonight": {
+          "title": "Fara balẹ̀ fún oorun",
+          "detail": "Ti ọjọ́ náà pa pẹ̀lẹ́ kí ọ̀la lè ní ibi láti dé sí.",
+          "titlePrefersRest": "Fún Ara Rẹ Ní Àṣẹ Láti Sinmi",
+          "detailPrefersRest": "Ìsinmi kà sí ṣíṣe ohun kan nípa rẹ̀. Ìtì ọjọ́ náà pa ní pẹ̀lẹ́.",
+          "cta": "Bẹ̀rẹ̀"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "Kò lè ṣí àwọn àkọsílẹ̀ síi",
     "loadError": "Kò lè ṣí ìtàn rẹ. Yẹ ìsopọ̀ ayélujára rẹ wò kí o sì gbìyànjú padà."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Ìgbésẹ̀ 1 nínú 3 · ìṣẹ́jú kan ní àyíká",
-        "title": "Kí Ló Dé Lónìí?",
-        "helper": "Ohun kan. kékeré tàbí tóbi. tí o ń gbé jáde kúrò nínú lónìí.",
-        "placeholder": "Ìpàdé kan tí ó mú agbára mi lọ. Ẹ̀rín kan tí mo nílò. Ohun kan tí ọ̀rẹ́ kan sọ…"
-      },
-      "soft": {
-        "eyebrow": "Ìgbésẹ̀ 2 nínú 3",
-        "title": "Níbi Wo Ni O Lè Jẹ́ Pẹ̀lẹ́ Díẹ̀ Síi Pẹ̀lú Ara Rẹ Lálẹ́ Yìí?",
-        "helper": "Kì í ṣe àtúnṣe. Ìṣe ìfẹ́ kékeré lásán.",
-        "placeholder": "Fo àwọn abọ́ lọ. Fóònù nínú yàrá mìíràn. Lọ sùn ní kíákíá."
-      },
-      "tomorrow": {
-        "eyebrow": "Ìgbésẹ̀ 3 nínú 3",
-        "title": "Kí Ni Ohun Kékeré Jùlọ Tókàn Ní Ọ̀la?",
-        "helper": "Gbólóhùn kan. Kì í ṣe gbogbo àtòjọ náà.",
-        "placeholder": "Dáhùn í-méèlì kan náà. Mu omi kí o tó mu kọfí."
-      }
-    },
-    "labels": {
-      "arrived": "Ohun Tí Ó Dé",
-      "soft": "Jíjẹ́ Pẹ̀lẹ́ Síi",
-      "tomorrow": "Ọ̀la"
-    },
-    "saveFailed": "A Kò Lè Fi Àkíyèsí Alẹ́ Yìí Pamọ́",
-    "saved": "A Ti Fi Pamọ́ Sí Ìtàn Rẹ",
-    "back": "Padà",
-    "skip": "Fo Lọ",
-    "closing": "Ń Pa…",
-    "closeTheDay": "Ti Ọjọ́ Náà Pa",
-    "next": "Tókàn",
-    "doneTitle": "Ìyẹn Tó Fún Alẹ́ Yìí.",
-    "doneBody": "O ti ti ọjọ́ náà pa. Sùn nígbà tí o bá lè ṣe é.",
-    "seeInHistory": "Wo Nínú Ìtàn Rẹ",
-    "backToDashboard": "Padà Sí Dáṣíbodù",
-    "stepProgress": "Ìgbésẹ̀ {{current}} nínú {{total}}",
-    "unsavedWhat": "àwọn ìdáhùn rẹ sí ìbéèrè alẹ́ yìí"
-  },
   "focusAreasCard": {
     "title": "Àwọn Agbègbè Ìdojúkọ Rẹ",
     "edit": "Ṣàtúnṣe",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "A Ti Ṣọ̀kan Dátà",
     "dataSyncedDescription": "Ìyẹ̀wò-ìpò {{count}} ti ṣọ̀kan dáradára.",
     "dataSyncedDescription_plural": "Àwọn ìyẹ̀wò-ìpò {{count}} ti ṣọ̀kan dáradára."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Ọjọ́ {{day}}",
-    "intensityLow": "Kéré",
-    "intensityMedium": "Àárín",
-    "intensityHigh": "Ga",
-    "day1": {
-      "instructions": "Kọ ohun títí dé mẹ́ta tí ó ń fún ọ másùnmáwo ní gidi báyìí sílẹ̀. Fi àmì ìwọ̀n sí ọ̀kọ̀ọ̀kan.",
-      "placeholder": "Kí ló ń fún ọ másùnmáwo?",
-      "add": "Fi Kún"
-    },
-    "day2": {
-      "startBreathing": "Bẹ̀rẹ̀ Ìmí",
-      "continue": "Tẹ̀síwájú",
-      "completedCycles": "✓ Iṣẹ́ dáradára fún parí àyípo 4 náà!"
-    },
-    "day3": {
-      "instructions": "Èrò búburú wo ni ó ń padà wá? Kọ èrò aládàáṣe tí ń tun ṣe sí ara rẹ̀ sílẹ̀.",
-      "placeholder": "fún àpẹẹrẹ 'Mi ò tó' tàbí 'Kò sí ohun tí ó máa ń ṣiṣẹ́'",
-      "followUp": "O óò tún ṣiṣẹ́ pẹ̀lú èrò yìí ní ọ̀la."
-    },
-    "day4": {
-      "instructions": "Mú èrò búburú tí o dá mọ̀ ní àná, kí o sì kọ́ ọ̀nà mìíràn tí ó wọ̀n.",
-      "originalThoughtLabel": "Èrò Ìpilẹ̀ṣẹ̀",
-      "originalThoughtPlaceholder": "Èrò búburú aládàáṣe náà...",
-      "balancedAlternativeLabel": "Ọ̀nà Mìíràn Tí Ó Wọ̀n",
-      "balancedAlternativePlaceholder": "Ọ̀nà tí ó jẹ́ gidi síi, tí ó wọ̀n síi láti rí èyí..."
-    },
-    "day5": {
-      "instructions": "Dá àwọn ohun tí ń fà ọ mọ̀. Àwọn ipò, ènìyàn, tàbí ìṣẹ̀lẹ̀ wo ló ń mú ìdáhùn másùnmáwo rẹ ṣiṣẹ́?",
-      "placeholder": "Fi ohun tí ń fà kún...",
-      "add": "Fi Kún"
-    },
-    "day6": {
-      "instructions": "Kọ ohun tí olùdájọ́ inú rẹ ń sọ sílẹ̀, lẹ́yìn náà tún kọ ọ́ pẹ̀lú ìyọ́nú.",
-      "innerCriticLabel": "Olùdájọ́ Inú Ń Sọ...",
-      "innerCriticPlaceholder": "fún àpẹẹrẹ 'O máa ń ba àwọn nǹkan jẹ́ nígbà gbogbo'",
-      "compassionateRewriteLabel": "Àtúnkọ Pẹ̀lú Ìyọ́nú",
-      "compassionateRewritePlaceholder": "fún àpẹẹrẹ 'O ń ṣe ohun tí o dára jùlọ nínú ipò líle kan'"
-    },
-    "day7": {
-      "instructions": "O ti la ọ̀sẹ̀ náà kọjá! Ẹ jẹ́ ká ronú nípa ohun tí ó yí padà.",
-      "questions": [
-        "Kí ló yà ọ́ lẹ́nu ní ọ̀sẹ̀ yìí?",
-        "Èwo nínú eré ló ràn ọ́ lọ́wọ́ jùlọ?",
-        "Kí ni o óò máa bá a lọ ṣe?"
-      ]
-    },
-    "finalReflectionLabel": "Àkíyèsí Tí Ó Kẹ́yìn",
-    "optionalThoughtsLabel": "Ṣé Èrò Kankan? (àṣàyàn)",
-    "reflectionPlaceholder": "Kọ ohunkóhun tí o fẹ́ rántí sílẹ̀...",
-    "saving": "Ń Fi Pamọ́...",
-    "completeSprint": "Parí Ìdánwò",
-    "completeDay": "Parí Ọjọ́",
-    "thoughtPrefix": "Èrò: {{thought}}",
-    "reframedPrefix": "Ìpilẹ̀ṣẹ̀: {{original}} → Ti Yí Padà: {{reframed}}",
-    "triggersPrefix": "Àwọn Tí Ń Fà: {{triggers}}",
-    "criticCompassionPrefix": "Olùdájọ́: {{critic}} → Ìyọ́nú: {{compassion}}"
   },
   "focusContext": {
     "title": "Ìbéèrè Kíá",

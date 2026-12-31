@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "Du sa att du ville ha hjälp att tänka igenom det. Att skriva ut det kan rätsla ut det.",
           "cta": "Öppna dagbok"
         },
-        "evening_ritual": {
-          "title": "En kort kvällsritual",
-          "detail": "Avsluta dagen mjukt så att imorgon har någonstans att landa.",
-          "titlePrefersRest": "Ge dig själv tillåtelse att vila",
-          "detailPrefersRest": "Vila räknas som att göra något åt det. Ett milt avslut på dagen.",
-          "cta": "Öppna kvällsritualen"
-        },
         "capture_win": {
           "title": "Fånga vad som fungerar",
           "detail": "Notera vad som hjälpte idag så att du kan återkomma till det på svårare dagar.",
@@ -1156,6 +1149,13 @@
           "title": "En kort dagboksanteckning",
           "detail": "Sätt några ord på vad som är på ditt sinne.",
           "cta": "Öppna dagbok"
+        },
+        "rest_tonight": {
+          "title": "Kom till ro inför sömnen",
+          "detail": "Avsluta dagen mjukt så att imorgon har någonstans att landa.",
+          "titlePrefersRest": "Ge dig själv tillåtelse att vila",
+          "detailPrefersRest": "Vila räknas som att göra något åt det. Ett milt avslut på dagen.",
+          "cta": "Börja"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "Det gick inte att läsa in fler inlägg",
     "loadError": "Det gick inte att läsa in din historik. Kontrollera anslutningen och försök igen."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Steg 1 av 3 · cirka en minut",
-        "title": "Vad landade idag?",
-        "helper": "En sak. liten eller stor. som du bär ut från idag.",
-        "placeholder": "Ett möte som tömde mig. Ett skratt jag behövde. Något en vän sa…"
-      },
-      "soft": {
-        "eyebrow": "Steg 2 av 3",
-        "title": "Var kan du vara lite mildare mot dig själv i kväll?",
-        "helper": "Inte en lösning. Bara en liten vänlighet.",
-        "placeholder": "Hoppa över disken. Telefonen i ett annat rum. Tidigare läggning."
-      },
-      "tomorrow": {
-        "eyebrow": "Steg 3 av 3",
-        "title": "Vad är den minsta nästa saken imorgon?",
-        "helper": "En mening. Inte hela listan.",
-        "placeholder": "Svara på det ena mejlet. Drick vatten innan kaffe."
-      }
-    },
-    "labels": {
-      "arrived": "Vad landade",
-      "soft": "Att vara mildare",
-      "tomorrow": "Imorgon"
-    },
-    "saveFailed": "Det gick inte att spara kvällens reflektion",
-    "saved": "Sparad i din historik",
-    "back": "Tillbaka",
-    "skip": "Hoppa över",
-    "closing": "Avslutar…",
-    "closeTheDay": "Avsluta dagen",
-    "next": "Nästa",
-    "doneTitle": "Det räcker för ikväll.",
-    "doneBody": "Du avslutade dagen. Sov när du kan.",
-    "seeInHistory": "Se det i din historik",
-    "backToDashboard": "Tillbaka till instrumentpanelen",
-    "stepProgress": "Steg {{current}} av {{total}}",
-    "unsavedWhat": "dina svar på kvällens frågor"
-  },
   "focusAreasCard": {
     "title": "Dina fokusområden",
     "edit": "Redigera",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "Data synkroniserad",
     "dataSyncedDescription": "{{count}} incheckning synkroniserad.",
     "dataSyncedDescription_plural": "{{count}} incheckningar synkroniserade."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Dag {{day}}",
-    "intensityLow": "Låg",
-    "intensityMedium": "Medel",
-    "intensityHigh": "Hög",
-    "day1": {
-      "instructions": "Lista upp till 3 saker som genuint stressar dig just nu. Tagga varje med dess intensitet.",
-      "placeholder": "Vad stressar dig?",
-      "add": "Lägg till"
-    },
-    "day2": {
-      "startBreathing": "Starta andning",
-      "continue": "Fortsätt",
-      "completedCycles": "✓ Bra jobbat att slutföra alla 4 cykler!"
-    },
-    "day3": {
-      "instructions": "Vilken negativ tanke fortsätter komma tillbaka? Skriv den automatiska tanken som spelas om och om igen.",
-      "placeholder": "t.ex. 'Jag är inte bra nog' eller 'Inget fungerar aldrig'",
-      "followUp": "Du arbetar med denna tanke igen imorgon."
-    },
-    "day4": {
-      "instructions": "Ta den negativa tanken du identifierade igår och bygg ett balanserat alternativ.",
-      "originalThoughtLabel": "Ursprunglig tanke",
-      "originalThoughtPlaceholder": "Den automatiska negativa tanken...",
-      "balancedAlternativeLabel": "Balanserat alternativ",
-      "balancedAlternativePlaceholder": "Ett mer realistiskt, balanserat sätt att se detta..."
-    },
-    "day5": {
-      "instructions": "Identifiera dina personliga utlösare. Vilka situationer, personer eller händelser aktiverar din stressreaktion?",
-      "placeholder": "Lägg till en utlösare...",
-      "add": "Lägg till"
-    },
-    "day6": {
-      "instructions": "Skriv ner vad din inre kritiker säger, skriv sedan om det med medkänsla.",
-      "innerCriticLabel": "Inre kritikern säger...",
-      "innerCriticPlaceholder": "t.ex. 'Du förstör alltid saker'",
-      "compassionateRewriteLabel": "Medkännande omskrivning",
-      "compassionateRewritePlaceholder": "t.ex. 'Du gör ditt bästa i en svår situation'"
-    },
-    "day7": {
-      "instructions": "Du har tagit dig igenom veckan! Låt oss reflektera över vad som förändrades.",
-      "questions": [
-        "Vad förvånade dig denna vecka?",
-        "Vilken övning hjälpte mest?",
-        "Vad kommer du att fortsätta göra?"
-      ]
-    },
-    "finalReflectionLabel": "Sista reflektion",
-    "optionalThoughtsLabel": "Några tankar? (valfritt)",
-    "reflectionPlaceholder": "Skriv något du vill minnas...",
-    "saving": "Sparar...",
-    "completeSprint": "Slutför sprint",
-    "completeDay": "Slutför dag",
-    "thoughtPrefix": "Tanke: {{thought}}",
-    "reframedPrefix": "Ursprunglig: {{original}} → Omformulerad: {{reframed}}",
-    "triggersPrefix": "Utlösare: {{triggers}}",
-    "criticCompassionPrefix": "Kritiker: {{critic}} → Medkänsla: {{compassion}}"
   },
   "focusContext": {
     "title": "Snabb fråga",

@@ -8,7 +8,7 @@ const placeholders = (text: string) => (text.match(/\{\{\w+\}\}/g) ?? []).sort()
 const texts = collectPlainTexts();
 
 // Screens only the Theralink team opens, and parts no page shows any more.
-const NOT_TRANSLATED = /FounderWeek|pages\/Founder|landing\/concept\/Concept|QuoteBand|HomeSideRail|EveningWindDownCard/;
+const NOT_TRANSLATED = /FounderWeek|pages\/Founder|landing\/concept\/Concept|QuoteBand|HomeSideRail/;
 const keyed = collectKeyedTexts((file) => NOT_TRANSLATED.test(file));
 
 describe('every language has every text', () => {

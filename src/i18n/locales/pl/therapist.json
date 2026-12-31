@@ -988,14 +988,6 @@
     "previewQuiet": "Wiadomości są wstrzymane od {{from}} do {{to}}.",
     "previewHelp": "W nagłym przypadku użyj „Uzyskaj pomoc teraz”."
   },
-  "caseloadHealth": {
-    "heading": "Kondycja portfela klientów",
-    "active": "Aktywni",
-    "improving": "Poprawa",
-    "atRisk": "Zagrożeni",
-    "disengaged": "Wycofani",
-    "viewDisengagedAria": "Zobacz nieaktywnych klientów: {{count}}"
-  },
   "clientNudgeCard": {
     "title": "Wyślij przypomnienie",
     "triggerSuggested": "Zasugerowane, ponieważ ostatni check-in wykazał {{trigger}}. Nic nie zostanie wysłane, dopóki nie naciśniesz wyślij.",
@@ -1743,7 +1735,6 @@
     "riskFlags": "Oznaczenia ryzyka",
     "homeworkCompletion": "Ukończenie zadań",
     "sessionsThisWeek": "Sesje w tym tygodniu",
-    "highlyEngaged": "Wysoko zaangażowani",
     "avgLatestMood": "Śr. ostatni nastrój",
     "scaleHint": "skala 1–10",
     "footerNote": "Widok wyłącznie zbiorczy. Aby zagłębić się w dane pojedynczego klienta, otwórz jego profil w widoku Klienci.",

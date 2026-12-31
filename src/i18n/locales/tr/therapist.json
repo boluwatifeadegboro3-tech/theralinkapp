@@ -982,14 +982,6 @@
     "previewQuiet": "Mesajlar {{from}} ile {{to}} arasında duraklatılır.",
     "previewHelp": "Acil durumda Hemen yardım al'ı kullanın."
   },
-  "caseloadHealth": {
-    "heading": "Danışan Grubu Sağlığı",
-    "active": "Aktif",
-    "improving": "İyileşiyor",
-    "atRisk": "Risk Altında",
-    "disengaged": "İlgisi Azalmış",
-    "viewDisengagedAria": "İlgisi azalan {{count}} danışanı görüntüle"
-  },
   "clientNudgeCard": {
     "title": "Bir hatırlatma gönder",
     "triggerSuggested": "Son check-in'lerinde {{trigger}} görüldüğü için önerildi. Siz göndermeyi tıklamadan hiçbir şey gönderilmez.",
@@ -1357,7 +1349,6 @@
     "riskFlags": "Risk işaretleri",
     "homeworkCompletion": "Ödev tamamlama",
     "sessionsThisWeek": "Bu haftaki seanslar",
-    "highlyEngaged": "Yüksek katılımlı",
     "avgLatestMood": "Ort. son ruh hali",
     "scaleHint": "1–10 ölçeği",
     "footerNote": "Yalnızca toplu görünüm. Tek bir danışanı incelemek için Danışanlar görünümünden profilini açın.",

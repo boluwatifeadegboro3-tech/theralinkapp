@@ -23,7 +23,6 @@ export { TherapistWorkspace } from './TherapistWorkspace';
 export { ProposeSessionDialog } from './ProposeSessionDialog';
 export { SessionSlotPicker } from './SessionSlotPicker';
 export { ClientTriageList } from './ClientTriageList';
-export { CaseloadHealth } from './CaseloadHealth';
 
 // New command center components
 export { BetweenSessionActivity } from './BetweenSessionActivity';

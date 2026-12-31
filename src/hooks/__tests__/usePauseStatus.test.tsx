@@ -17,6 +17,7 @@ import { PausedGate } from '@/components/layout/PausedGate';
 beforeEach(() => { state.rows = []; state.callbacks = []; state.channel.mockClear(); state.remove.mockClear(); state.reads.mockClear(); state.signedIn = true; });
 describe('live pause status', () => {
   it('updates cards and gates together immediately on pause and unpause, with one shared subscription', async () => {
+    state.rows = [{ key: 'pause_circles', enabled: false }];
     const { container, unmount } = render(<><PausableLink to="/circles">Peer circles</PausableLink><PausableLink to="/get-help">Get help</PausableLink><PausedGate area="circles"><p>Open circles</p></PausedGate></>);
     await screen.findByText('Open circles');
     expect(state.channel).toHaveBeenCalledTimes(1);

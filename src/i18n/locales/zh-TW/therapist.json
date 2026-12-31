@@ -986,14 +986,6 @@
     "previewQuiet": "{{from}} 至 {{to}} 暫停訊息。",
     "previewHelp": "遇到緊急狀況，請使用「立即取得協助」。"
   },
-  "caseloadHealth": {
-    "heading": "客戶負荷健康度",
-    "active": "活躍",
-    "improving": "正在改善",
-    "atRisk": "存在風險",
-    "disengaged": "參與度低",
-    "viewDisengagedAria": "查看 {{count}} 位互動減少的客戶"
-  },
   "clientNudgeCard": {
     "title": "傳送提醒",
     "triggerSuggested": "根據對方最近一次簽到顯示的 {{trigger}} 而建議——在您點選傳送之前，不會傳送任何內容。",
@@ -1342,7 +1334,6 @@
     "riskFlags": "風險標記",
     "homeworkCompletion": "任務完成率",
     "sessionsThisWeek": "本週療程",
-    "highlyEngaged": "高度參與",
     "avgLatestMood": "最近平均心情",
     "scaleHint": "1–10 分制",
     "footerNote": "僅為彙總檢視。若要深入瞭解某位客戶，請從「客戶」檢視開啟其檔案。",

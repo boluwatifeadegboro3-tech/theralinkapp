@@ -425,10 +425,6 @@
       "title": "Terapeutin konsoli",
       "description": "Asiakkaasi, istuntosi ja viestisi."
     },
-    "eveningRitual": {
-      "title": "Illan rauhoittuminen",
-      "description": "Lyhyt tapa päättää päivä."
-    },
     "reflect": {
       "title": "Kirjoita se ulos",
       "description": "Rauhallinen paikka kirjoittaa."
@@ -886,7 +882,6 @@
     "message": "Hups! Sivua ei löytynyt",
     "returnHome": "Palaa etusivulle",
     "linkHelp": "Hae kriisitukea",
-    "linkReset": "Rauhoitu 60 sekunnissa",
     "linkGuides": "Lue lyhyt opas",
     "heading": "Tätä sivua ei löydy",
     "body": "Linkki voi olla vanha tai väärin kirjoitettu. Mitään tallentamaasi ei ole kadonnut."
@@ -1096,34 +1091,6 @@
       "in_progress": "Kesken",
       "resolved": "Ratkaistu"
     }
-  },
-  "reset": {
-    "urgentHelp": "Vaarassa? Hae kiireellistä apua",
-    "introTitle": "Hidastetaan asioita",
-    "introBody": "Yksi minuutti. Kolme hidasta hengitystä rauhoittamaan kehoasi, sitten lyhyt maadoitusaskel. Maksuton, ei rekisteröitymistä.",
-    "start": "Aloita palautus",
-    "breathCount": "Hengitys {{current}}/{{total}}",
-    "breatheIn": "Hengitä sisään nenän kautta",
-    "secondSip": "Toinen, lyhyempi henkäys ilmaa",
-    "breatheOut": "Pitkä, hidas hengitys ulos suun kautta",
-    "skip": "Siirry maadoitukseen",
-    "stepCount": "Vaihe {{current}}/{{total}}",
-    "groundSteps": [
-      "Nimeä 5 asiaa, jotka näet",
-      "Huomaa 4 asiaa, jotka tunnet, kuten jalkasi lattialla",
-      "Kuuntele 3 asiaa, jotka kuulet",
-      "Löydä 2 asiaa, joita haistat",
-      "Huomaa 1 asia, jota maistat"
-    ],
-    "takeTime": "Käytä aikaa. Napauta, kun olet valmis.",
-    "next": "Seuraava",
-    "done": "Valmis",
-    "afterTitle": "Hyvin tehty, että pysähdyit",
-    "afterBody": "Theralink on maksuton yksityishenkilöille. Tallenna, miltä sinusta tuntui, pidä tällaiset työkalut läheltäsi ja katso, mikä auttaa sinua ajan myötä.",
-    "createAccount": "Luo ilmainen tilisi",
-    "again": "Tee se uudelleen",
-    "disclaimer": "Theralink ei ole hätäpalvelu. Jos saatat vahingoittaa itseäsi tai jotakuta muuta,",
-    "disclaimerLink": "löydä kiireellistä apua nyt"
   },
   "smartSearch": {
     "crisisBody": "Jos et ehkä ole turvassa, oikeat ihmiset voivat auttaa juuri nyt, milloin tahansa.",

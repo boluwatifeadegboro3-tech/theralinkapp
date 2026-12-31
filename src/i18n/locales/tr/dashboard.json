@@ -806,13 +806,6 @@
           "detailPrefersThinking": "Düşünmene yardım istediğini söylemiştin — yazmak onu çözebilir.",
           "cta": "Günlüğü aç"
         },
-        "evening_ritual": {
-          "title": "Kısa bir akşam ritüeli",
-          "detail": "Günü yumuşakça kapat ki yarının inecek bir yeri olsun.",
-          "titlePrefersRest": "Kendine dinlenme izni ver",
-          "detailPrefersRest": "Dinlenmek de bir şey yapmak sayılır — günün yumuşak bir kapanışı.",
-          "cta": "Akşam ritüelini aç"
-        },
         "capture_win": {
           "title": "İşe yarayanı kaydet",
           "detail": "Bugün neyin yardımcı olduğunu not al, zor günlerde ona dönebilirsin.",
@@ -832,6 +825,13 @@
           "title": "Kısa bir günlük notu",
           "detail": "Aklında olanı birkaç kelimeyle yaz.",
           "cta": "Günlüğü aç"
+        },
+        "rest_tonight": {
+          "title": "Uykuya hazırlan",
+          "detail": "Günü yumuşakça kapat ki yarının inecek bir yeri olsun.",
+          "titlePrefersRest": "Kendine dinlenme izni ver",
+          "detailPrefersRest": "Dinlenmek de bir şey yapmak sayılır — günün yumuşak bir kapanışı.",
+          "cta": "Başlayın"
         }
       }
     },
@@ -2611,46 +2611,6 @@
     "loadMoreFailed": "Daha fazla kayıt yüklenemedi",
     "loadError": "Geçmişin yüklenemedi. Bağlantını kontrol edip tekrar dene."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Adım 1/3 · yaklaşık bir dakika",
-        "title": "Bugün ne yerleşti?",
-        "helper": "Küçük ya da büyük, bugünden taşıdığın bir şey.",
-        "placeholder": "Beni tüketen bir toplantı. İhtiyacım olan bir gülüş. Bir arkadaşımın söylediği bir şey…"
-      },
-      "soft": {
-        "eyebrow": "Adım 2/3",
-        "title": "Bu gece kendine karşı nerede biraz daha nazik olabilirsin?",
-        "helper": "Bir çözüm değil. Sadece küçük bir nezaket.",
-        "placeholder": "Bulaşıkları atla. Telefonu başka bir odaya bırak. Daha erken yat."
-      },
-      "tomorrow": {
-        "eyebrow": "Adım 3/3",
-        "title": "Yarın için en küçük sonraki adım ne?",
-        "helper": "Tek bir cümle. Tüm liste değil.",
-        "placeholder": "O tek e-postayı yanıtla. Kahveden önce su iç."
-      }
-    },
-    "labels": {
-      "arrived": "Ne yerleşti",
-      "soft": "Daha nazik olmak",
-      "tomorrow": "Yarın"
-    },
-    "saveFailed": "Bu geceki yansıma kaydedilemedi",
-    "saved": "Geçmişine kaydedildi",
-    "closing": "Kapatılıyor…",
-    "closeTheDay": "Günü kapat",
-    "next": "İleri",
-    "doneTitle": "Bu gece için bu kadarı yeterli.",
-    "doneBody": "Günü kapattın. Fırsat bulduğunda uyu.",
-    "back": "Geri",
-    "skip": "Atla",
-    "backToDashboard": "Panele dön",
-    "seeInHistory": "Geçmişinde gör",
-    "stepProgress": "Adım {{current}}/{{total}}",
-    "unsavedWhat": "bu akşamın sorularına verdiğin yanıtlar"
-  },
   "focusAreasPage": {
     "title": "Odak Alanları",
     "subtitle": "Bu bir tanı değil. Sadece Theralink'in nereden başladığını bilmesi için. Bunu istediğin zaman değiştirebilirsin.",
@@ -3203,64 +3163,6 @@
       "buildingAwarenessObservation": "Düzenli check-in'lerle farkındalık geliştiriyorsun.",
       "setGoalSuggestion": "Uygulamana daha fazla yön vermek için bir hedef belirle."
     }
-  },
-  "sprintDayContent": {
-    "dayLabel": "{{day}}. Gün",
-    "intensityLow": "Düşük",
-    "intensityMedium": "Orta",
-    "intensityHigh": "Yüksek",
-    "day1": {
-      "instructions": "Şu anda seni gerçekten strese sokan en fazla 3 şeyi listele. Her birini yoğunluğuyla etiketle.",
-      "placeholder": "Seni ne strese sokuyor?",
-      "add": "Ekle"
-    },
-    "day2": {
-      "startBreathing": "Nefes Almaya Başla",
-      "continue": "Devam Et",
-      "completedCycles": "✓ Harika, 4 döngünün tamamını tamamladın!"
-    },
-    "day3": {
-      "instructions": "Hangi olumsuz düşünce sürekli geri geliyor? Tekrar tekrar aklına gelen otomatik düşünceyi yaz.",
-      "placeholder": "örn. 'Yeterince iyi değilim' ya da 'Hiçbir şey yolunda gitmiyor'",
-      "followUp": "Bu düşünce üzerinde yarın tekrar çalışacaksın."
-    },
-    "day4": {
-      "instructions": "Dün belirlediğin olumsuz düşünceyi al ve dengeli bir alternatif oluştur.",
-      "originalThoughtLabel": "Orijinal düşünce",
-      "originalThoughtPlaceholder": "O otomatik olumsuz düşünce...",
-      "balancedAlternativeLabel": "Dengeli alternatif",
-      "balancedAlternativePlaceholder": "Buna bakmanın daha gerçekçi, dengeli bir yolu..."
-    },
-    "day5": {
-      "instructions": "Kişisel tetikleyicilerini belirle. Hangi durumlar, kişiler veya olaylar stres tepkini harekete geçiriyor?",
-      "placeholder": "Bir tetikleyici ekle...",
-      "add": "Ekle"
-    },
-    "day6": {
-      "instructions": "İç eleştirmenin ne söylediğini yaz, sonra bunu şefkatle yeniden yaz.",
-      "innerCriticLabel": "İç eleştirmen diyor ki...",
-      "innerCriticPlaceholder": "örn. 'Sen her zaman işleri berbat ediyorsun'",
-      "compassionateRewriteLabel": "Şefkatli yeniden yazım",
-      "compassionateRewritePlaceholder": "örn. 'Zor bir durumda elinden geleni yapıyorsun'"
-    },
-    "day7": {
-      "instructions": "Haftayı başardın! Neyin değiştiğini birlikte değerlendirelim.",
-      "questions": [
-        "Bu hafta seni ne şaşırttı?",
-        "Hangi egzersiz en çok yardımcı oldu?",
-        "Neye devam edeceksin?"
-      ]
-    },
-    "finalReflectionLabel": "Son değerlendirme",
-    "optionalThoughtsLabel": "Aklında bir şey var mı? (isteğe bağlı)",
-    "reflectionPlaceholder": "Hatırlamak istediğin her şeyi yaz...",
-    "saving": "Kaydediliyor...",
-    "completeSprint": "Sprinti Tamamla",
-    "completeDay": "Günü Tamamla",
-    "thoughtPrefix": "Düşünce: {{thought}}",
-    "reframedPrefix": "Orijinal: {{original}} → Yeniden çerçevelenmiş: {{reframed}}",
-    "triggersPrefix": "Tetikleyiciler: {{triggers}}",
-    "criticCompassionPrefix": "Eleştirmen: {{critic}} → Şefkat: {{compassion}}"
   },
   "theraMoment": {
     "messages": {

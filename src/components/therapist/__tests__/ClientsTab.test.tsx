@@ -105,7 +105,7 @@ describe("ClientsTab", () => {
     const person = (id: string, nickname: string, extra: Partial<Client> = {}): Client => ({ ...activeClients[0], id, client_user_id: `u${id}`, therapistClientId: `tc${id}`, profile: { nickname }, ...extra });
     renderWithRouter(
       <ClientsTab {...defaultProps} pendingClients={[]} activeClients={[
-        person("5", "Quiet Client", { engagementLevel: "low", nextSessionAt: null }),
+        person("5", "Quiet Client", { nextSessionAt: null }),
         person("6", "Waiting Client", { waitingSince: "2024-01-02T10:00:00", nextSessionAt: null }),
       ]} />
     );

@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "Sinabi mong gusto mo ng tulong sa pag-iisip tungkol dito. Makatutulong ang pagsusulat para maayos ito.",
           "cta": "Buksan ang journal"
         },
-        "evening_ritual": {
-          "title": "Isang maikling ritwal sa gabi",
-          "detail": "Tapusin nang marahan ang araw para may mapupuntahan ang bukas.",
-          "titlePrefersRest": "Bigyan ang sarili ng pahintulot na magpahinga",
-          "detailPrefersRest": "Paggawa rin ng hakbang ang pagpapahinga. Isang banayad na pagtatapos ng araw.",
-          "cta": "Buksan ang ritwal sa gabi"
-        },
         "capture_win": {
           "title": "Itala ang gumagana",
           "detail": "Itala ang nakatulong ngayong araw para mabalikan mo ito sa mas mahihirap na araw.",
@@ -1156,6 +1149,13 @@
           "title": "Isang maikling tala sa journal",
           "detail": "Maglagay ng ilang salita sa kung ano ang nasa isip mo.",
           "cta": "Buksan ang journal"
+        },
+        "rest_tonight": {
+          "title": "Kumalma para matulog",
+          "detail": "Tapusin nang marahan ang araw para may mapupuntahan ang bukas.",
+          "titlePrefersRest": "Bigyan ang sarili ng pahintulot na magpahinga",
+          "detailPrefersRest": "Paggawa rin ng hakbang ang pagpapahinga. Isang banayad na pagtatapos ng araw.",
+          "cta": "Magsimula"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "Hindi ma-load ang dagdag na entry",
     "loadError": "Hindi ma-load ang history mo. Suriin ang koneksyon mo at subukang muli."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Hakbang 1 sa 3 · mga isang minuto",
-        "title": "Ano ang tumatak ngayong araw?",
-        "helper": "Isang bagay. Maliit man o malaki. Na dala mo mula sa araw na ito.",
-        "placeholder": "Isang meeting na umubos sa akin. Isang tawang kailangan ko. Isang sinabi ng kaibigan…"
-      },
-      "soft": {
-        "eyebrow": "Hakbang 2 sa 3",
-        "title": "Saan ka maaaring maging mas malambot nang kaunti sa sarili ngayong gabi?",
-        "helper": "Hindi solusyon. Isang maliit na kabaitan lang.",
-        "placeholder": "Laktawan ang paghuhugas ng pinggan. Ilagay ang telepono sa ibang silid. Matulog nang mas maaga."
-      },
-      "tomorrow": {
-        "eyebrow": "Hakbang 3 sa 3",
-        "title": "Ano ang pinakamaliit na susunod na bagay bukas?",
-        "helper": "Isang pangungusap. Hindi ang buong listahan.",
-        "placeholder": "Sagutin ang isang email na iyon. Uminom ng tubig bago magkape."
-      }
-    },
-    "labels": {
-      "arrived": "Ang tumatak",
-      "soft": "Pagiging mas malambot",
-      "tomorrow": "Bukas"
-    },
-    "saveFailed": "Hindi ma-save ang pagninilay ngayong gabi",
-    "saved": "Na-save sa iyong kasaysayan",
-    "back": "Bumalik",
-    "skip": "Laktawan",
-    "closing": "Tinatapos…",
-    "closeTheDay": "Tapusin ang araw",
-    "next": "Susunod",
-    "doneTitle": "Sapat na iyan para ngayong gabi.",
-    "doneBody": "Natapos mo ang araw. Matulog kapag kaya mo.",
-    "seeInHistory": "Tingnan ito sa iyong kasaysayan",
-    "backToDashboard": "Bumalik sa dashboard",
-    "stepProgress": "Hakbang {{current}} sa {{total}}",
-    "unsavedWhat": "ang mga sagot mo sa mga tanong ngayong gabi"
-  },
   "focusAreasCard": {
     "title": "Ang Iyong mga Focus Area",
     "edit": "I-edit",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "Na-sync ang data",
     "dataSyncedDescription": "Matagumpay na na-sync ang {{count}} check-in.",
     "dataSyncedDescription_plural": "Matagumpay na na-sync ang {{count}} check-in."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Araw {{day}}",
-    "intensityLow": "Mababa",
-    "intensityMedium": "Katamtaman",
-    "intensityHigh": "Mataas",
-    "day1": {
-      "instructions": "Ilista ang hanggang 3 bagay na talagang nagpapa-stress sa iyo ngayon. Markahan ang tindi ng bawat isa.",
-      "placeholder": "Ano ang nagpapa-stress sa iyo?",
-      "add": "Idagdag"
-    },
-    "day2": {
-      "startBreathing": "Simulang Huminga",
-      "continue": "Magpatuloy",
-      "completedCycles": "✓ Magaling sa pagkumpleto ng lahat ng 4 na siklo!"
-    },
-    "day3": {
-      "instructions": "Anong negatibong iniisip ang paulit-ulit na bumabalik? Isulat ang awtomatikong iniisip na paulit-ulit na tumutugtog.",
-      "placeholder": "hal. 'Hindi ako sapat' o 'Walang nagiging maayos kahit kailan'",
-      "followUp": "Haharapin mo muli ang iniisip na ito bukas."
-    },
-    "day4": {
-      "instructions": "Kunin ang negatibong iniisip na natukoy mo kahapon at bumuo ng balanseng alternatibo.",
-      "originalThoughtLabel": "Orihinal na iniisip",
-      "originalThoughtPlaceholder": "Ang awtomatikong negatibong iniisip...",
-      "balancedAlternativeLabel": "Balanseng alternatibo",
-      "balancedAlternativePlaceholder": "Isang mas makatotohanan at balanseng paraan ng pagtingin dito..."
-    },
-    "day5": {
-      "instructions": "Tukuyin ang iyong mga personal na trigger. Anong mga sitwasyon, tao, o pangyayari ang nagpapagana sa iyong tugon sa stress?",
-      "placeholder": "Magdagdag ng trigger...",
-      "add": "Idagdag"
-    },
-    "day6": {
-      "instructions": "Isulat ang sinasabi ng iyong inner critic, pagkatapos ay isulat ito muli nang may malasakit.",
-      "innerCriticLabel": "Sabi ng inner critic...",
-      "innerCriticPlaceholder": "hal. 'Lagi mong sinisira ang mga bagay'",
-      "compassionateRewriteLabel": "Mapagmalasakit na muling pagsulat",
-      "compassionateRewritePlaceholder": "hal. 'Ginagawa mo ang makakaya mo sa isang mahirap na sitwasyon'"
-    },
-    "day7": {
-      "instructions": "Nalampasan mo ang linggo! Pagnilayan natin kung ano ang nagbago.",
-      "questions": [
-        "Ano ang nakagulat sa iyo ngayong linggo?",
-        "Aling ehersisyo ang pinakanakatulong?",
-        "Ano ang patuloy mong gagawin?"
-      ]
-    },
-    "finalReflectionLabel": "Huling pagninilay",
-    "optionalThoughtsLabel": "May naiisip ka ba? (opsyonal)",
-    "reflectionPlaceholder": "Isulat ang anumang gusto mong maalala...",
-    "saving": "Sine-save...",
-    "completeSprint": "Kumpletuhin ang Sprint",
-    "completeDay": "Kumpletuhin ang Araw",
-    "thoughtPrefix": "Iniisip: {{thought}}",
-    "reframedPrefix": "Orihinal: {{original}} → Bagong pananaw: {{reframed}}",
-    "triggersPrefix": "Mga trigger: {{triggers}}",
-    "criticCompassionPrefix": "Kritiko: {{critic}} → Malasakit: {{compassion}}"
   },
   "focusContext": {
     "title": "Mabilis na tanong",

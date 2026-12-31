@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "I kwuru na ị chọrọ enyemaka iche ya echiche. Ide ya nwere ike ịtọhapụ ya.",
           "cta": "Mepee akwụkwọ ndekọ"
         },
-        "evening_ritual": {
-          "title": "Omenala mgbede dị mkpụmkpụ",
-          "detail": "Mechie ụbọchị nwayọọ ka echi nwee ebe ọ ga-adaba.",
-          "titlePrefersRest": "Nye onwe gị ikike izu ike",
-          "detailPrefersRest": "Izu ike na-agụnye dị ka ime ihe banyere ya. Mmechi ụbọchị dị nro.",
-          "cta": "Mepee omenala mgbede"
-        },
         "capture_win": {
           "title": "Jide ihe na-arụ ọrụ",
           "detail": "Dekọọ ihe nyeere aka taa ka i wee laghachite ya n'ụbọchị ndị ka ike.",
@@ -1156,6 +1149,13 @@
           "title": "Obere ndetu akwụkwọ",
           "detail": "Tinye okwu ole na ole n'ihe nọ gị n'uche.",
           "cta": "Mepee akwụkwọ ndekọ"
+        },
+        "rest_tonight": {
+          "title": "Dajụọ maka ụra",
+          "detail": "Mechie ụbọchị nwayọọ ka echi nwee ebe ọ ga-adaba.",
+          "titlePrefersRest": "Nye onwe gị ikike izu ike",
+          "detailPrefersRest": "Izu ike na-agụnye dị ka ime ihe banyere ya. Mmechi ụbọchị dị nro.",
+          "cta": "Malite"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "Enweghị ike ibu ndekọ ndị ọzọ",
     "loadError": "Enweghị ike ibu akụkọ ihe mere eme gị. Lelee njikọ ịntanetị gị ma nwaa ọzọ."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Nzọụkwụ 1 n'ime 3 · ihe dị ka otu nkeji",
-        "title": "Gịnị ruru taa?",
-        "helper": "Otu ihe. nta ma ọ bụ ukwuu. ị na-ebu site na taa.",
-        "placeholder": "Nnọkọ wepụrụ ike m. Ọchị m chọrọ. Ihe enyi m kwuru…"
-      },
-      "soft": {
-        "eyebrow": "Nzọụkwụ 2 n'ime 3",
-        "title": "Ebee ka ị nwere ike ịdị nro ntakịrị n'ebe onwe gị nọ n'abalị a?",
-        "helper": "Ọ bụghị idozi ihe. Naanị obere obiọma.",
-        "placeholder": "Gafee efere. Ekwentị n'ime ime ụlọ ọzọ. Baa n'ụra n'oge na-adịghị anya."
-      },
-      "tomorrow": {
-        "eyebrow": "Nzọụkwụ 3 n'ime 3",
-        "title": "Gịnị bụ ihe kachasị nta ị ga-eme echi?",
-        "helper": "Otu ahịrịokwu. Ọ bụghị ndepụta zuru ezu.",
-        "placeholder": "Zaghachi email otu ahụ. Ṅụọ mmiri tupu kọfị."
-      }
-    },
-    "labels": {
-      "arrived": "Ihe ruru",
-      "soft": "Ịdị nro",
-      "tomorrow": "Echi"
-    },
-    "saveFailed": "Enweghị ike ichekwa nleba anya nke abalị a",
-    "saved": "Echekwara n'akụkọ gị",
-    "back": "Laghachi",
-    "skip": "Gafee",
-    "closing": "Na-emechi…",
-    "closeTheDay": "Mechie ụbọchị",
-    "next": "Ọzọ",
-    "doneTitle": "Nke ahụ ezuru maka abalị a.",
-    "doneBody": "Emechiela ụbọchị. Hienụ ụra mgbe i nwere ohere.",
-    "seeInHistory": "Hụ ya n'akụkọ gị",
-    "backToDashboard": "Laghachi na dashboard",
-    "stepProgress": "Nzọụkwụ {{current}} n'ime {{total}}",
-    "unsavedWhat": "azịza gị nye ajụjụ nke abalị a"
-  },
   "focusAreasCard": {
     "title": "Mpaghara Ebumnuche Gị",
     "edit": "Dezie",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "Ejikọtara data",
     "dataSyncedDescription": "Nnyocha {{count}} ejikọtara nke ọma.",
     "dataSyncedDescription_plural": "Nnyocha {{count}} ejikọtara nke ọma."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Ụbọchị {{day}}",
-    "intensityLow": "Dị Ala",
-    "intensityMedium": "N'etiti",
-    "intensityHigh": "Dị Elu",
-    "day1": {
-      "instructions": "Depụta ihe ruru atọ na-emetụ gị ike n'ezie ugbu a. Kaa ike ọ bụla.",
-      "placeholder": "Gịnị na-emetụ gị ike?",
-      "add": "Tinye"
-    },
-    "day2": {
-      "startBreathing": "Malite Iku Ume",
-      "continue": "Gaa n'ihu",
-      "completedCycles": "✓ Ọrụ ọma imezu okirikiri anọ niile!"
-    },
-    "day3": {
-      "instructions": "Gịnị bụ echiche ọjọọ na-alaghachikwute? Dee echiche akpaghị aka na-agbagharị kwa oge.",
-      "placeholder": "dị ka 'Adịghị m mma' ma ọ bụ 'Ọ dịghị ihe na-aga nke ọma'",
-      "followUp": "Ị ga-arụ ọrụ na echiche a ọzọ echi."
-    },
-    "day4": {
-      "instructions": "Were echiche ọjọọ ị chọpụtara ụnyahụ ma wuo ọzọ nke jikọtara ọnụ.",
-      "originalThoughtLabel": "Echiche izizi",
-      "originalThoughtPlaceholder": "Echiche ọjọọ akpaghị aka ahụ...",
-      "balancedAlternativeLabel": "Ọzọ jikọtara ọnụ",
-      "balancedAlternativePlaceholder": "Ụzọ nkịtị ka ejiri ya, jikọtara ọnụ iji hụ nke a..."
-    },
-    "day5": {
-      "instructions": "Chọpụta ihe ndị na-akpali gị. Kedụ ọnọdụ, mmadụ, ma ọ bụ ihe mere eme na-agbanye nzaghachi nrụgide gị?",
-      "placeholder": "Tinye ihe na-akpali...",
-      "add": "Tinye"
-    },
-    "day6": {
-      "instructions": "Dee ihe onye na-akatọ gị n'ime gị na-ekwu, mgbe ahụ degharịa ya n'obiọma.",
-      "innerCriticLabel": "Onye na-akatọ n'ime m na-ekwu...",
-      "innerCriticPlaceholder": "dị ka 'Ị na-emebi ihe mgbe niile'",
-      "compassionateRewriteLabel": "Ndegharị n'obiọma",
-      "compassionateRewritePlaceholder": "dị ka 'Ị na-eme ike gị n'ọnọdụ siri ike'"
-    },
-    "day7": {
-      "instructions": "I gafeworo izu a! Ka anyị nyochaa ihe gbanwere.",
-      "questions": [
-        "Gịnị na-eju gị anya izu a?",
-        "Mmega gịnị nyeere aka kachasị?",
-        "Gịnị ka ị ga-anọgide na-eme?"
-      ]
-    },
-    "finalReflectionLabel": "Nleba anya ikpeazụ",
-    "optionalThoughtsLabel": "Echiche ọ bụla? (nhọrọ)",
-    "reflectionPlaceholder": "Dee ihe ọ bụla ị ga-achọ icheta...",
-    "saving": "Na-echekwa...",
-    "completeSprint": "Mezuo Sprint",
-    "completeDay": "Mezuo Ụbọchị",
-    "thoughtPrefix": "Echiche: {{thought}}",
-    "reframedPrefix": "Izizi: {{original}} → Edeghachi: {{reframed}}",
-    "triggersPrefix": "Ihe na-akpali: {{triggers}}",
-    "criticCompassionPrefix": "Nkatọ: {{critic}} → Obiọma: {{compassion}}"
   },
   "focusContext": {
     "title": "Ajụjụ ngwa ngwa",

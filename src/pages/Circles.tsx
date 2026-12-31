@@ -23,8 +23,6 @@ import {
 import { CircleTopicCard } from '@/components/circles/CircleTopicCard';
 import { ChevronDown } from 'lucide-react';
 import type { AgendaTemplate, Circle, CircleMember, WaitlistInvite, GroupedCircles } from '@/components/circles';
-import { useAchievements } from '@/hooks/useAchievements';
-import { AchievementUnlockModal } from '@/components/achievements';
 
 /** How long a crisis flag pauses joining live Circles. */
 const CIRCLE_RISK_HOLD_DAYS = 7;
@@ -60,7 +58,6 @@ export default function Circles() {
   const { loading: subscriptionLoading } = useSubscription();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -262,16 +259,6 @@ export default function Circles() {
           description: t('circlesPage.toasts.onWaitlistDesc'),
         });
       } else {
-        const { count: circleCount } = await supabase
-          .from('circle_members')
-          .select('*', { count: 'exact', head: true })
-          .eq('user_id', user.id)
-          .eq('status', 'active');
-
-        await checkAndUnlockAchievements({
-          circleJoin: circleCount || 0,
-        });
-
         toast({
           title: t('circlesPage.toasts.joinedCircleTitle'),
           description: t('circlesPage.toasts.joinedCircleDesc'),
@@ -590,12 +577,6 @@ export default function Circles() {
       </DesktopShell>
 
       <MobileBottomNav />
-
-      {/* Achievement Unlock Modal */}
-      <AchievementUnlockModal
-        achievement={newlyUnlocked}
-        onClose={dismissNewlyUnlocked}
-      />
     </div>
   );
 }

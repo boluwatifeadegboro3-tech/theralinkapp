@@ -986,14 +986,6 @@
     "previewQuiet": "An dakatar da saƙonni daga {{from}} zuwa {{to}}.",
     "previewHelp": "A lokacin gaggawa, yi amfani da Nemi taimako yanzu."
   },
-  "caseloadHealth": {
-    "heading": "Lafiyar Jerin Aiki",
-    "active": "Mai Aiki",
-    "improving": "Yana Ci Gaba",
-    "atRisk": "Cikin Haɗari",
-    "disengaged": "Ya Rabu",
-    "viewDisengagedAria": "Duba abokan ciniki {{count}} da suka rabu"
-  },
   "clientNudgeCard": {
     "title": "Aika zuga",
     "triggerSuggested": "An shawarta saboda rajistarsa ta ƙarshe ta nuna {{trigger}}. Babu abin da ake aikawa sai ka danna aika.",
@@ -1342,7 +1334,6 @@
     "riskFlags": "Tutocin haɗari",
     "homeworkCompletion": "Kammala aikin gida",
     "sessionsThisWeek": "Zamuna wannan mako",
-    "highlyEngaged": "Mai shigowa sosai",
     "avgLatestMood": "Matsakaicin yanayin rai na ƙarshe",
     "scaleHint": "Sikeli 1–10",
     "footerNote": "Kallon gaba ɗaya kawai. Don zurfafa cikin abokin ciniki guda, buɗe bayanin kansa daga Duba Abokan Ciniki.",

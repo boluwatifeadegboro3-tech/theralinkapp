@@ -33,7 +33,6 @@ export interface Client {
   therapistClientId?: string;
   unreadMessages?: number;
   checkInCount14Days?: number;
-  engagementLevel?: 'high' | 'medium' | 'low';
   isLockedByBilling?: boolean;
   /** When their first unanswered message was sent (see src/lib/needsYou.ts). */
   waitingSince?: string | null;

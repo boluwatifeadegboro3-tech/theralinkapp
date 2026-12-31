@@ -36,7 +36,7 @@ export function ClientLanding({ onAudienceChange }: { onAudienceChange: (a: Audi
   useScrollReveal(rootRef);
 
   const tiles = [
-    { id: 'anxiety', img: anxiety, label: t('clientLanding.tileAnxiety', 'Anxiety'), to: '/reset' },
+    { id: 'anxiety', img: anxiety, label: t('clientLanding.tileAnxiety', 'Anxiety'), to: '/moments/anxious' },
     { id: 'sleep', img: sleep, label: t('clientLanding.tileSleep', 'Sleep'), to: '/moments/cant-sleep' },
     { id: 'lowMood', img: lowMood, label: t('clientLanding.tileLowMood', 'Low mood'), to: '/moments/low' },
     { id: 'heartbreak', img: heartbreak, label: t('clientLanding.tileHeartbreak', 'Heartbreak'), to: '/moments/heartbreak' },

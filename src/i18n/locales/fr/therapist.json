@@ -982,14 +982,6 @@
     "previewQuiet": "Les messages sont en pause de {{from}} à {{to}}.",
     "previewHelp": "En cas d'urgence, utilisez Obtenir de l'aide maintenant."
   },
-  "caseloadHealth": {
-    "heading": "Santé de la Patientèle",
-    "active": "Actif",
-    "improving": "En amélioration",
-    "atRisk": "À Risque",
-    "disengaged": "Désengagé",
-    "viewDisengagedAria": "Voir les {{count}} clients désengagés"
-  },
   "clientNudgeCard": {
     "title": "Envoyer un rappel",
     "triggerSuggested": "Suggéré car son dernier bilan indiquait {{trigger}}. Rien n'est envoyé tant que vous n'appuyez pas sur envoyer.",
@@ -1358,7 +1350,6 @@
     "riskFlags": "Signalements à risque",
     "homeworkCompletion": "Achèvement des devoirs",
     "sessionsThisWeek": "Séances cette semaine",
-    "highlyEngaged": "Très engagés",
     "avgLatestMood": "Humeur récente moy.",
     "scaleHint": "échelle de 1 à 10",
     "footerNote": "Vue agrégée uniquement. Pour approfondir sur un client précis, ouvrez son profil depuis la vue Clients.",

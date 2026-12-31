@@ -214,12 +214,12 @@ export function buildNextStepsPlan(signals: CheckInSignals, t: TFunction): NextS
     themeKey = 'restoringCapacity';
     if (candidates.length < 3) {
       candidates.push({
-        id: 'evening_ritual',
+        id: 'rest_tonight',
         when: 'Tonight',
-        title: c('evening_ritual.title'),
-        detail: c('evening_ritual.detail'),
-        cta: c('evening_ritual.cta'),
-        route: '/ritual/evening',
+        title: c('rest_tonight.title'),
+        detail: c('rest_tonight.detail'),
+        cta: c('rest_tonight.cta'),
+        route: '/moments/cant-sleep',
         tool: 'reflect',
         durationMin: 5,
       });
@@ -319,11 +319,11 @@ export function buildNextStepsPlan(signals: CheckInSignals, t: TFunction): NextS
       cta: c('talk_to_thera.cta'), route: '/thera', tool: 'thera',
     });
   }
-  if ((prefersRest || functioningLow('self_care')) && !hasId('evening_ritual')) {
+  if ((prefersRest || functioningLow('self_care')) && !hasId('rest_tonight')) {
     candidates.push({
-      id: 'evening_ritual', when: 'Tonight', title: c('evening_ritual.titlePrefersRest'),
-      detail: c('evening_ritual.detailPrefersRest'),
-      cta: c('evening_ritual.cta'), route: '/ritual/evening', tool: 'reflect', durationMin: 5,
+      id: 'rest_tonight', when: 'Tonight', title: c('rest_tonight.titlePrefersRest'),
+      detail: c('rest_tonight.detailPrefersRest'),
+      cta: c('rest_tonight.cta'), route: '/moments/cant-sleep', tool: 'reflect', durationMin: 5,
     });
   }
   // "Not manageable" is the clearest available signal that something
@@ -344,7 +344,7 @@ export function buildNextStepsPlan(signals: CheckInSignals, t: TFunction): NextS
   if (prefersCalm) { preferredIds.add('breathe_now'); preferredIds.add('ground_now'); preferredIds.add('far_away'); }
   if (prefersThinking) { preferredIds.add('spiral_tool'); preferredIds.add('journal_heavy'); }
   if (prefersConnection) preferredIds.add('talk_to_thera');
-  if (prefersRest) preferredIds.add('evening_ritual');
+  if (prefersRest) preferredIds.add('rest_tonight');
   if (notManageable) preferredIds.add('ground_now');
 
   // Dedup by id, keep first 3. Primary order is still "Right now" first;

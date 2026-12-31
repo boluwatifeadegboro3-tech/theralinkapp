@@ -806,13 +806,6 @@
           "detailPrefersThinking": "Dijiste que querías ayuda para pensarlo bien — escribirlo puede desenredarlo.",
           "cta": "Abrir diario"
         },
-        "evening_ritual": {
-          "title": "Un breve ritual nocturno",
-          "detail": "Cierra el día con suavidad para que mañana tenga dónde aterrizar.",
-          "titlePrefersRest": "Date permiso para descansar",
-          "detailPrefersRest": "Descansar cuenta como hacer algo al respecto — un cierre suave del día.",
-          "cta": "Abrir ritual nocturno"
-        },
         "capture_win": {
           "title": "Captura lo que está funcionando",
           "detail": "Anota qué te ayudó hoy para poder volver a ello en días más difíciles.",
@@ -832,6 +825,13 @@
           "title": "Una breve nota de diario",
           "detail": "Pon en palabras lo que tienes en mente.",
           "cta": "Abrir diario"
+        },
+        "rest_tonight": {
+          "title": "Prepárate para dormir",
+          "detail": "Cierra el día con suavidad para que mañana tenga dónde aterrizar.",
+          "titlePrefersRest": "Date permiso para descansar",
+          "detailPrefersRest": "Descansar cuenta como hacer algo al respecto — un cierre suave del día.",
+          "cta": "Empieza"
         }
       }
     },
@@ -2611,46 +2611,6 @@
     "loadMoreFailed": "No se pudieron cargar más entradas",
     "loadError": "No se pudo cargar tu historial. Revisa tu conexión e inténtalo de nuevo."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Paso 1 de 3 · alrededor de un minuto",
-        "title": "¿Qué se posó hoy?",
-        "helper": "Una cosa. pequeña o grande. que te llevas de hoy.",
-        "placeholder": "Una reunión que me agotó. Una risa que necesitaba. Algo que dijo un amigo…"
-      },
-      "soft": {
-        "eyebrow": "Paso 2 de 3",
-        "title": "¿Dónde puedes ser un poco más suave contigo mismo/a esta noche?",
-        "helper": "No es una solución. Solo una pequeña bondad.",
-        "placeholder": "Saltarte los platos. El teléfono en otra habitación. Acostarte antes."
-      },
-      "tomorrow": {
-        "eyebrow": "Paso 3 de 3",
-        "title": "¿Cuál es la cosa más pequeña para mañana?",
-        "helper": "Una frase. No toda la lista.",
-        "placeholder": "Responder ese correo. Beber agua antes del café."
-      }
-    },
-    "labels": {
-      "arrived": "Lo que se posó",
-      "soft": "Ser más suave",
-      "tomorrow": "Mañana"
-    },
-    "saveFailed": "No se pudo guardar la reflexión de esta noche",
-    "saved": "Guardado en tu historial",
-    "back": "Atrás",
-    "skip": "Omitir",
-    "closing": "Cerrando…",
-    "closeTheDay": "Cerrar el día",
-    "next": "Siguiente",
-    "doneTitle": "Eso es suficiente por esta noche.",
-    "doneBody": "Cerraste el día. Duerme cuando puedas.",
-    "backToDashboard": "Volver al panel",
-    "seeInHistory": "Verlo en tu historial",
-    "stepProgress": "Paso {{current}} de {{total}}",
-    "unsavedWhat": "tus respuestas a las preguntas de esta noche"
-  },
   "focusAreasPage": {
     "back": "Atrás",
     "title": "Áreas de Enfoque",
@@ -3203,64 +3163,6 @@
       "buildingAwarenessObservation": "Estás desarrollando conciencia a través de check-ins regulares.",
       "setGoalSuggestion": "Define un objetivo para darle más dirección a tu práctica."
     }
-  },
-  "sprintDayContent": {
-    "dayLabel": "Día {{day}}",
-    "intensityLow": "Baja",
-    "intensityMedium": "Media",
-    "intensityHigh": "Alta",
-    "day1": {
-      "instructions": "Enumera hasta 3 cosas que realmente te están estresando ahora mismo. Marca cada una con su intensidad.",
-      "placeholder": "¿Qué te está estresando?",
-      "add": "Añadir"
-    },
-    "day2": {
-      "startBreathing": "Empezar a Respirar",
-      "continue": "Continuar",
-      "completedCycles": "✓ ¡Buen trabajo, completaste los 4 ciclos!"
-    },
-    "day3": {
-      "instructions": "¿Qué pensamiento negativo sigue volviendo? Escribe el pensamiento automático que se repite.",
-      "placeholder": "p. ej. 'No soy suficiente' o 'Nada me sale bien'",
-      "followUp": "Volverás a trabajar con este pensamiento mañana."
-    },
-    "day4": {
-      "instructions": "Toma el pensamiento negativo que identificaste ayer y construye una alternativa equilibrada.",
-      "originalThoughtLabel": "Pensamiento original",
-      "originalThoughtPlaceholder": "El pensamiento negativo automático...",
-      "balancedAlternativeLabel": "Alternativa equilibrada",
-      "balancedAlternativePlaceholder": "Una forma más realista y equilibrada de verlo..."
-    },
-    "day5": {
-      "instructions": "Identifica tus disparadores personales. ¿Qué situaciones, personas o eventos activan tu respuesta de estrés?",
-      "placeholder": "Añade un disparador...",
-      "add": "Añadir"
-    },
-    "day6": {
-      "instructions": "Escribe lo que dice tu crítico interior y luego reescríbelo con compasión.",
-      "innerCriticLabel": "Tu crítico interior dice...",
-      "innerCriticPlaceholder": "p. ej. 'Siempre arruinas todo'",
-      "compassionateRewriteLabel": "Reescritura compasiva",
-      "compassionateRewritePlaceholder": "p. ej. 'Estás haciendo lo mejor que puedes en una situación difícil'"
-    },
-    "day7": {
-      "instructions": "¡Has llegado al final de la semana! Reflexionemos sobre lo que cambió.",
-      "questions": [
-        "¿Qué te sorprendió esta semana?",
-        "¿Qué ejercicio te ayudó más?",
-        "¿Qué seguirás haciendo?"
-      ]
-    },
-    "finalReflectionLabel": "Reflexión final",
-    "optionalThoughtsLabel": "¿Algún pensamiento? (opcional)",
-    "reflectionPlaceholder": "Escribe cualquier cosa que quieras recordar...",
-    "saving": "Guardando...",
-    "completeSprint": "Completar Sprint",
-    "completeDay": "Completar Día",
-    "thoughtPrefix": "Pensamiento: {{thought}}",
-    "reframedPrefix": "Original: {{original}} → Reformulado: {{reframed}}",
-    "triggersPrefix": "Disparadores: {{triggers}}",
-    "criticCompassionPrefix": "Crítico: {{critic}} → Compasión: {{compassion}}"
   },
   "theraMoment": {
     "messages": {

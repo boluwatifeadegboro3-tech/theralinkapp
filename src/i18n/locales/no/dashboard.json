@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "Du sa at du ønsket hjelp til å tenke det gjennom. Å skrive det ned kan nøste det opp.",
           "cta": "Åpne dagboken"
         },
-        "evening_ritual": {
-          "title": "Et kort kveldsritual",
-          "detail": "Avslutt dagen mykt så morgendagen har et sted å lande.",
-          "titlePrefersRest": "Gi deg selv lov til å hvile",
-          "detailPrefersRest": "Hvile teller som å gjøre noe med det. En mild avslutning på dagen.",
-          "cta": "Åpne kveldsritualet"
-        },
         "capture_win": {
           "title": "Ta vare på det som fungerer",
           "detail": "Noter hva som hjalp i dag så du kan vende tilbake til det på tyngre dager.",
@@ -1156,6 +1149,13 @@
           "title": "Et kort dagboknotat",
           "detail": "Sett noen ord på det du har på hjertet.",
           "cta": "Åpne dagboken"
+        },
+        "rest_tonight": {
+          "title": "Ro ned før søvnen",
+          "detail": "Avslutt dagen mykt så morgendagen har et sted å lande.",
+          "titlePrefersRest": "Gi deg selv lov til å hvile",
+          "detailPrefersRest": "Hvile teller som å gjøre noe med det. En mild avslutning på dagen.",
+          "cta": "Kom i gang"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "Kunne ikke laste flere innlegg",
     "loadError": "Kunne ikke laste historikken din. Sjekk tilkoblingen og prøv igjen."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Steg 1 av 3 · omtrent ett minutt",
-        "title": "Hva satte seg i deg i dag?",
-        "helper": "Én ting. liten eller stor. som du tar med deg ut av dagen i dag.",
-        "placeholder": "Et møte som tappet meg. En latter jeg trengte. Noe en venn sa…"
-      },
-      "soft": {
-        "eyebrow": "Steg 2 av 3",
-        "title": "Hvor kan du være litt mildere med deg selv i kveld?",
-        "helper": "Ikke en løsning. Bare en liten vennlighet.",
-        "placeholder": "Hopp over oppvasken. Telefonen i et annet rom. Legg deg tidligere."
-      },
-      "tomorrow": {
-        "eyebrow": "Steg 3 av 3",
-        "title": "Hva er den minste neste tingen i morgen?",
-        "helper": "Én setning. Ikke hele listen.",
-        "placeholder": "Svar på den ene e-posten. Drikk vann før kaffen."
-      }
-    },
-    "labels": {
-      "arrived": "Hva som satte seg",
-      "soft": "Å være mildere",
-      "tomorrow": "I morgen"
-    },
-    "saveFailed": "Kunne ikke lagre kveldens refleksjon",
-    "saved": "Lagret i historikken din",
-    "back": "Tilbake",
-    "skip": "Hopp over",
-    "closing": "Avslutter…",
-    "closeTheDay": "Avslutt dagen",
-    "next": "Neste",
-    "doneTitle": "Det er nok for i kveld.",
-    "doneBody": "Du avsluttet dagen. Sov når du kan.",
-    "seeInHistory": "Se det i historikken din",
-    "backToDashboard": "Tilbake til oversikten",
-    "stepProgress": "Steg {{current}} av {{total}}",
-    "unsavedWhat": "svarene dine på kveldens spørsmål"
-  },
   "focusAreasCard": {
     "title": "Fokusområdene dine",
     "edit": "Rediger",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "Data synkronisert",
     "dataSyncedDescription": "{{count}} innsjekking ble synkronisert.",
     "dataSyncedDescription_plural": "{{count}} innsjekkinger ble synkronisert."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Dag {{day}}",
-    "intensityLow": "Lav",
-    "intensityMedium": "Middels",
-    "intensityHigh": "Høy",
-    "day1": {
-      "instructions": "List opp inntil 3 ting som virkelig stresser deg akkurat nå. Merk hver av dem med intensitet.",
-      "placeholder": "Hva stresser deg?",
-      "add": "Legg til"
-    },
-    "day2": {
-      "startBreathing": "Start pusting",
-      "continue": "Fortsett",
-      "completedCycles": "✓ Godt jobbet med å fullføre alle 4 rundene!"
-    },
-    "day3": {
-      "instructions": "Hvilken negativ tanke kommer stadig tilbake? Skriv ned den automatiske tanken som går på repeat.",
-      "placeholder": "f.eks. «Jeg er ikke god nok» eller «Ingenting går noen gang bra»",
-      "followUp": "Du jobber med denne tanken igjen i morgen."
-    },
-    "day4": {
-      "instructions": "Ta den negative tanken du identifiserte i går og bygg et balansert alternativ.",
-      "originalThoughtLabel": "Opprinnelig tanke",
-      "originalThoughtPlaceholder": "Den automatiske negative tanken...",
-      "balancedAlternativeLabel": "Balansert alternativ",
-      "balancedAlternativePlaceholder": "En mer realistisk, balansert måte å se dette på..."
-    },
-    "day5": {
-      "instructions": "Identifiser dine personlige triggere. Hvilke situasjoner, personer eller hendelser aktiverer stressreaksjonen din?",
-      "placeholder": "Legg til en trigger...",
-      "add": "Legg til"
-    },
-    "day6": {
-      "instructions": "Skriv ned hva den indre kritikeren din sier, og skriv det deretter om med medfølelse.",
-      "innerCriticLabel": "Den indre kritikeren sier...",
-      "innerCriticPlaceholder": "f.eks. «Du ødelegger alltid alt»",
-      "compassionateRewriteLabel": "Medfølende omskriving",
-      "compassionateRewritePlaceholder": "f.eks. «Du gjør så godt du kan i en vanskelig situasjon»"
-    },
-    "day7": {
-      "instructions": "Du har kommet deg gjennom uken! La oss reflektere over hva som endret seg.",
-      "questions": [
-        "Hva overrasket deg denne uken?",
-        "Hvilken øvelse hjalp mest?",
-        "Hva vil du fortsette med?"
-      ]
-    },
-    "finalReflectionLabel": "Avsluttende refleksjon",
-    "optionalThoughtsLabel": "Noen tanker? (valgfritt)",
-    "reflectionPlaceholder": "Skriv det du ønsker å huske...",
-    "saving": "Lagrer...",
-    "completeSprint": "Fullfør sprinten",
-    "completeDay": "Fullfør dagen",
-    "thoughtPrefix": "Tanke: {{thought}}",
-    "reframedPrefix": "Opprinnelig: {{original}} → Omformulert: {{reframed}}",
-    "triggersPrefix": "Triggere: {{triggers}}",
-    "criticCompassionPrefix": "Kritiker: {{critic}} → Medfølelse: {{compassion}}"
   },
   "focusContext": {
     "title": "Et raskt spørsmål",

@@ -13,6 +13,7 @@ type Fields = { fields?: string[]; calls?: Record<string, number[]>; consts?: st
 const STEP_FIELDS = ['label', 'body', 'placeholder', 'doneLabel', 'options', 'optionTags', 'resumeTitle'];
 const CONTENT: Record<string, Fields> = {
   'src/components/therapist/GuideBriefView.tsx': { consts: ['TAG_WORDS'] },
+  'src/config/firstWeekTitles.ts': { all: true },
   'src/lib/momentVariants.ts': { fields: STEP_FIELDS, calls: { v: [0, 1] } },
   'src/config/momentGroups.ts': { fields: ['title', 'label'], calls: { m: [1] } },
   'src/components/calm/CalmNowButton.tsx': { fields: ['label', 'hint'] },
@@ -27,10 +28,8 @@ const CONTENT: Record<string, Fields> = {
   'src/components/therapist/safety/SafetyRecordView.tsx': { consts: ['KIND_TITLE'] },
   'src/config/needs.ts': { fields: ['label', 'title', 'time'] },
   'src/config/pausedAreas.ts': { fields: ['name', 'hint'] },
-  'src/lib/firstWeekGuide.ts': { all: true },
   'src/lib/toolkitGuidance.ts': { all: true },
   'src/lib/customMomentTopics.ts': { all: true },
-  'src/lib/eveningClosure.ts': { all: true },
   'src/lib/focusGoalPlan.ts': { all: true },
   'src/lib/sharingAgreement.ts': { all: true },
   'src/lib/therapistFocusAreas.ts': { all: true },
@@ -46,7 +45,6 @@ const CONTENT: Record<string, Fields> = {
   'src/lib/wellbeing.ts': { fields: ['title', 'reason'] },
   'src/pages/Library.tsx': { consts: ['PRACTICE_LABEL'] },
   'src/config/practiceGroups.ts': { fields: ['label'] },
-  'src/lib/eveningWindDown.ts': { fields: ['title', 'body'] },
   'src/components/coping/copingPlanFields.ts': { fields: ['label', 'hint'] },
   'src/hooks/useClinicalAssessments.ts': { consts: ['SEVERITY_EXPLANATIONS'] },
   'src/components/growth/InsightSections.tsx': { fields: ['title'] },

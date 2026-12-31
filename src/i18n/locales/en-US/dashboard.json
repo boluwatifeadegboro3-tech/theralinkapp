@@ -1133,13 +1133,6 @@
           "detailPrefersThinking": "You said you wanted help thinking it through. Writing it out can untangle it.",
           "cta": "Open journal"
         },
-        "evening_ritual": {
-          "title": "A short evening ritual",
-          "detail": "Close the day softly so tomorrow has somewhere to land.",
-          "titlePrefersRest": "Give yourself permission to rest",
-          "detailPrefersRest": "Rest counts as doing something about it. A gentle close to the day.",
-          "cta": "Open evening ritual"
-        },
         "capture_win": {
           "title": "Capture what is working",
           "detail": "Note what helped today so you can come back to it on harder days.",
@@ -1159,6 +1152,13 @@
           "title": "A short journal note",
           "detail": "Put a few words to what is on your mind.",
           "cta": "Open journal"
+        },
+        "rest_tonight": {
+          "title": "Settle for sleep",
+          "detail": "Close the day softly so tomorrow has somewhere to land.",
+          "titlePrefersRest": "Give yourself permission to rest",
+          "detailPrefersRest": "Rest counts as doing something about it. A gentle close to the day.",
+          "cta": "Start"
         }
       }
     },
@@ -2601,44 +2601,6 @@
     },
     "subtitleV2": "Everything you’ve written, in one place."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Step 1 of 3 · about a minute",
-        "title": "What landed today?",
-        "helper": "One thing. Small or big. That you're carrying out of today.",
-        "placeholder": "A meeting that drained me. A laugh I needed. Something a friend said…"
-      },
-      "soft": {
-        "eyebrow": "Step 2 of 3",
-        "title": "Where can you be a little softer with yourself tonight?",
-        "helper": "Not a fix. Just a small kindness.",
-        "placeholder": "Skip the dishes. Phone in another room. Earlier bed."
-      },
-      "tomorrow": {
-        "eyebrow": "Step 3 of 3",
-        "title": "What's the smallest next thing tomorrow?",
-        "helper": "One sentence. Not the whole list.",
-        "placeholder": "Reply to that one email. Drink water before coffee."
-      }
-    },
-    "labels": {
-      "arrived": "What landed",
-      "soft": "Being softer",
-      "tomorrow": "Tomorrow"
-    },
-    "saveFailed": "Could not save tonight's reflection",
-    "saved": "Saved to your history",
-    "back": "Back",
-    "skip": "Skip",
-    "closing": "Closing…",
-    "closeTheDay": "Close the day",
-    "next": "Next",
-    "doneTitle": "That's enough for tonight.",
-    "doneBody": "You closed the day. Sleep when you can.",
-    "seeInHistory": "See it in your history",
-    "backToDashboard": "Back to dashboard"
-  },
   "focusAreasCard": {
     "title": "Your Focus Areas",
     "edit": "Edit",
@@ -3165,65 +3127,6 @@
     "dataSyncedTitle": "Data synced",
     "dataSyncedDescription": "{{count}} check-in synced successfully.",
     "dataSyncedDescription_plural": "{{count}} check-ins synced successfully."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Day {{day}}",
-    "intensityLow": "Low",
-    "intensityMedium": "Medium",
-    "intensityHigh": "High",
-    "day1": {
-      "instructions": "List up to 3 things that are genuinely stressing you right now. Tag each with its intensity.",
-      "placeholder": "What's stressing you?",
-      "add": "Add"
-    },
-    "day2": {
-      "instructions": "Breathe in gently for four seconds, then out for six, without holding your breath. Follow four cycles if comfortable; stop if you feel dizzy or strained.",
-      "startBreathing": "Start Breathing",
-      "continue": "Continue",
-      "completedCycles": "✓ Great job completing all 4 cycles!"
-    },
-    "day3": {
-      "instructions": "What negative thought keeps coming back? Write the automatic thought that plays on repeat.",
-      "placeholder": "e.g. 'I'm not good enough' or 'Nothing ever works out'",
-      "followUp": "You'll work with this thought again tomorrow."
-    },
-    "day4": {
-      "instructions": "Take the negative thought you identified yesterday and build a balanced alternative.",
-      "originalThoughtLabel": "Original thought",
-      "originalThoughtPlaceholder": "The automatic negative thought...",
-      "balancedAlternativeLabel": "Balanced alternative",
-      "balancedAlternativePlaceholder": "A more realistic, balanced way to see this..."
-    },
-    "day5": {
-      "instructions": "Identify your personal triggers. What situations, people, or events activate your stress response?",
-      "placeholder": "Add a trigger...",
-      "add": "Add"
-    },
-    "day6": {
-      "instructions": "Write down what your inner critic says, then rewrite it with compassion.",
-      "innerCriticLabel": "Inner critic says...",
-      "innerCriticPlaceholder": "e.g. 'You always mess things up'",
-      "compassionateRewriteLabel": "Compassionate rewrite",
-      "compassionateRewritePlaceholder": "e.g. 'You're doing your best in a difficult situation'"
-    },
-    "day7": {
-      "instructions": "You've made it through the week! Let's reflect on what changed.",
-      "questions": [
-        "What surprised you this week?",
-        "Which exercise helped the most?",
-        "What will you keep doing?"
-      ]
-    },
-    "finalReflectionLabel": "Final reflection",
-    "optionalThoughtsLabel": "Any thoughts? (optional)",
-    "reflectionPlaceholder": "Write anything you'd like to remember...",
-    "saving": "Saving...",
-    "completeSprint": "Complete Sprint",
-    "completeDay": "Complete Day",
-    "thoughtPrefix": "Thought: {{thought}}",
-    "reframedPrefix": "Original: {{original}} → Reframed: {{reframed}}",
-    "triggersPrefix": "Triggers: {{triggers}}",
-    "criticCompassionPrefix": "Critic: {{critic}} → Compassion: {{compassion}}"
   },
   "focusContext": {
     "title": "Quick question",

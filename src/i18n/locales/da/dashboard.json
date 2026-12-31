@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "Du sagde, at du ville have hjælp til at tænke det igennem. At skrive det ned kan rede trådene ud.",
           "cta": "Åbn dagbog"
         },
-        "evening_ritual": {
-          "title": "Et kort aftenritual",
-          "detail": "Afslut dagen blidt, så morgendagen har et sted at lande.",
-          "titlePrefersRest": "Giv dig selv lov til at hvile",
-          "detailPrefersRest": "Hvile tæller som at gøre noget ved det. En blid afslutning på dagen.",
-          "cta": "Åbn aftenritual"
-        },
         "capture_win": {
           "title": "Gem det, der virker",
           "detail": "Notér, hvad der hjalp i dag, så du kan vende tilbage til det på sværere dage.",
@@ -1156,6 +1149,13 @@
           "title": "En kort dagbogsnote",
           "detail": "Sæt nogle få ord på det, der fylder dine tanker.",
           "cta": "Åbn dagbog"
+        },
+        "rest_tonight": {
+          "title": "Fald til ro før søvnen",
+          "detail": "Afslut dagen blidt, så morgendagen har et sted at lande.",
+          "titlePrefersRest": "Giv dig selv lov til at hvile",
+          "detailPrefersRest": "Hvile tæller som at gøre noget ved det. En blid afslutning på dagen.",
+          "cta": "Start"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "Kunne ikke indlæse flere indlæg",
     "loadError": "Kunne ikke indlæse din historik. Tjek din forbindelse, og prøv igen."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Trin 1 af 3 · omkring et minut",
-        "title": "Hvad landede hos dig i dag?",
-        "helper": "Én ting. lille eller stor. som du bærer med dig ud af i dag.",
-        "placeholder": "Et møde, der drænede mig. Et grin, jeg havde brug for. Noget, en ven sagde…"
-      },
-      "soft": {
-        "eyebrow": "Trin 2 af 3",
-        "title": "Hvor kan du være en smule blidere ved dig selv i aften?",
-        "helper": "Ikke en løsning. Bare en lille venlighed.",
-        "placeholder": "Spring opvasken over. Telefonen i et andet rum. Tidligere i seng."
-      },
-      "tomorrow": {
-        "eyebrow": "Trin 3 af 3",
-        "title": "Hvad er den mindste næste ting i morgen?",
-        "helper": "Én sætning. Ikke hele listen.",
-        "placeholder": "Svar på den ene e-mail. Drik vand før kaffen."
-      }
-    },
-    "labels": {
-      "arrived": "Hvad der landede",
-      "soft": "At være blidere",
-      "tomorrow": "I morgen"
-    },
-    "saveFailed": "Kunne ikke gemme aftenens reflektion",
-    "saved": "Gemt i din historik",
-    "back": "Tilbage",
-    "skip": "Spring over",
-    "closing": "Afslutter…",
-    "closeTheDay": "Afslut dagen",
-    "next": "Næste",
-    "doneTitle": "Det er nok for i aften.",
-    "doneBody": "Du afsluttede dagen. Sov, når du kan.",
-    "seeInHistory": "Se det i din historik",
-    "backToDashboard": "Tilbage til dashboard",
-    "stepProgress": "Trin {{current}} af {{total}}",
-    "unsavedWhat": "dine svar på aftenens spørgsmål"
-  },
   "focusAreasCard": {
     "title": "Dine fokusområder",
     "edit": "Rediger",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "Data synkroniseret",
     "dataSyncedDescription": "{{count}} tjek-ind blev synkroniseret.",
     "dataSyncedDescription_plural": "{{count}} tjek-ind blev synkroniseret."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Dag {{day}}",
-    "intensityLow": "Lav",
-    "intensityMedium": "Middel",
-    "intensityHigh": "Høj",
-    "day1": {
-      "instructions": "Skriv op til 3 ting, der virkelig stresser dig lige nu. Markér hver med dens intensitet.",
-      "placeholder": "Hvad stresser dig?",
-      "add": "Tilføj"
-    },
-    "day2": {
-      "startBreathing": "Start vejrtrækning",
-      "continue": "Fortsæt",
-      "completedCycles": "✓ Flot klaret, du gennemførte alle 4 runder!"
-    },
-    "day3": {
-      "instructions": "Hvilken negativ tanke bliver ved med at komme tilbage? Skriv den automatiske tanke, der kører på repeat.",
-      "placeholder": "f.eks. 'Jeg er ikke god nok' eller 'Intet lykkes nogensinde'",
-      "followUp": "Du arbejder videre med denne tanke i morgen."
-    },
-    "day4": {
-      "instructions": "Tag den negative tanke, du identificerede i går, og byg et afbalanceret alternativ.",
-      "originalThoughtLabel": "Oprindelig tanke",
-      "originalThoughtPlaceholder": "Den automatiske negative tanke...",
-      "balancedAlternativeLabel": "Afbalanceret alternativ",
-      "balancedAlternativePlaceholder": "En mere realistisk, afbalanceret måde at se det på..."
-    },
-    "day5": {
-      "instructions": "Identificér dine personlige triggere. Hvilke situationer, personer eller begivenheder aktiverer din stressreaktion?",
-      "placeholder": "Tilføj en trigger...",
-      "add": "Tilføj"
-    },
-    "day6": {
-      "instructions": "Skriv ned, hvad din indre kritiker siger, og omskriv det derefter med medfølelse.",
-      "innerCriticLabel": "Den indre kritiker siger...",
-      "innerCriticPlaceholder": "f.eks. 'Du ødelægger altid alting'",
-      "compassionateRewriteLabel": "Medfølende omskrivning",
-      "compassionateRewritePlaceholder": "f.eks. 'Du gør dit bedste i en svær situation'"
-    },
-    "day7": {
-      "instructions": "Du er kommet igennem ugen! Lad os reflektere over, hvad der har ændret sig.",
-      "questions": [
-        "Hvad overraskede dig denne uge?",
-        "Hvilken øvelse hjalp mest?",
-        "Hvad vil du blive ved med at gøre?"
-      ]
-    },
-    "finalReflectionLabel": "Afsluttende reflektion",
-    "optionalThoughtsLabel": "Nogen tanker? (valgfrit)",
-    "reflectionPlaceholder": "Skriv alt, hvad du gerne vil huske...",
-    "saving": "Gemmer...",
-    "completeSprint": "Fuldfør sprint",
-    "completeDay": "Fuldfør dag",
-    "thoughtPrefix": "Tanke: {{thought}}",
-    "reframedPrefix": "Oprindelig: {{original}} → Omformuleret: {{reframed}}",
-    "triggersPrefix": "Triggere: {{triggers}}",
-    "criticCompassionPrefix": "Kritiker: {{critic}} → Medfølelse: {{compassion}}"
   },
   "focusContext": {
     "title": "Hurtigt spørgsmål",

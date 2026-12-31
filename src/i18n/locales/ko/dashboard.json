@@ -806,13 +806,6 @@
           "detailPrefersThinking": "생각을 정리하는 데 도움이 필요하다고 하셨죠 — 적어보면 엉킨 생각이 풀릴 수 있어요.",
           "cta": "저널 열기"
         },
-        "evening_ritual": {
-          "title": "짧은 저녁 의식",
-          "detail": "내일이 착지할 곳이 있도록 하루를 부드럽게 마무리하세요.",
-          "titlePrefersRest": "스스로에게 쉴 것을 허락하기",
-          "detailPrefersRest": "쉬는 것도 무언가를 하는 것으로 쳐요 — 하루의 부드러운 마무리로.",
-          "cta": "저녁 의식 열기"
-        },
         "capture_win": {
           "title": "효과가 있는 것을 기록하기",
           "detail": "오늘 도움이 된 것을 적어두면 힘든 날 다시 볼 수 있어요.",
@@ -832,6 +825,13 @@
           "title": "짧은 저널 메모",
           "detail": "마음에 있는 것을 몇 마디로 적어보세요.",
           "cta": "저널 열기"
+        },
+        "rest_tonight": {
+          "title": "잠들 준비하기",
+          "detail": "내일이 착지할 곳이 있도록 하루를 부드럽게 마무리하세요.",
+          "titlePrefersRest": "스스로에게 쉴 것을 허락하기",
+          "detailPrefersRest": "쉬는 것도 무언가를 하는 것으로 쳐요 — 하루의 부드러운 마무리로.",
+          "cta": "시작"
         }
       }
     },
@@ -2611,46 +2611,6 @@
     "loadMoreFailed": "항목을 더 불러오지 못했어요",
     "loadError": "기록을 불러오지 못했어요. 연결 상태를 확인하고 다시 시도해 주세요."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "1/3단계 · 약 1분",
-        "title": "오늘 무엇이 마음에 남았나요?",
-        "helper": "작든 크든, 오늘에서 안고 나온 한 가지요.",
-        "placeholder": "지치게 만든 회의. 필요했던 웃음. 친구가 해준 말…"
-      },
-      "soft": {
-        "eyebrow": "2/3단계",
-        "title": "오늘 밤, 나 자신에게 조금 더 부드러워질 수 있는 부분은 어디인가요?",
-        "helper": "해결이 아니에요. 그저 작은 다정함이에요.",
-        "placeholder": "설거지는 건너뛰기. 폰은 다른 방에 두기. 일찍 잠자리에 들기."
-      },
-      "tomorrow": {
-        "eyebrow": "3/3단계",
-        "title": "내일 가장 작은 다음 할 일은 무엇인가요?",
-        "helper": "한 문장이면 돼요. 전체 목록이 아니에요.",
-        "placeholder": "그 이메일 하나에 답장하기. 커피 마시기 전에 물 마시기."
-      }
-    },
-    "labels": {
-      "arrived": "마음에 남은 것",
-      "soft": "나 자신에게 부드러워지기",
-      "tomorrow": "내일"
-    },
-    "saveFailed": "오늘 밤의 성찰을 저장하지 못했습니다",
-    "saved": "기록에 저장되었습니다",
-    "back": "뒤로",
-    "skip": "건너뛰기",
-    "closing": "마무리하는 중…",
-    "closeTheDay": "하루 마무리하기",
-    "next": "다음",
-    "doneTitle": "오늘 밤은 이걸로 충분해요.",
-    "doneBody": "하루를 마무리했어요. 가능할 때 편히 쉬세요.",
-    "backToDashboard": "대시보드로 돌아가기",
-    "seeInHistory": "기록에서 보기",
-    "stepProgress": "{{total}}단계 중 {{current}}단계",
-    "unsavedWhat": "오늘 밤 질문에 대한 답변"
-  },
   "focusAreasPage": {
     "back": "뒤로",
     "title": "집중 영역",
@@ -3201,64 +3161,6 @@
       "buildingAwarenessObservation": "꾸준한 체크인을 통해 자기 인식을 키워가고 있어요.",
       "setGoalSuggestion": "연습에 더 뚜렷한 방향을 주기 위해 목표를 설정해 보세요."
     }
-  },
-  "sprintDayContent": {
-    "dayLabel": "{{day}}일차",
-    "intensityLow": "낮음",
-    "intensityMedium": "중간",
-    "intensityHigh": "높음",
-    "day1": {
-      "instructions": "지금 진짜로 스트레스를 주는 것들을 최대 3가지까지 적어보세요. 각각에 강도를 표시해 보세요.",
-      "placeholder": "무엇이 스트레스를 주나요?",
-      "add": "추가"
-    },
-    "day2": {
-      "startBreathing": "호흡 시작하기",
-      "continue": "계속하기",
-      "completedCycles": "✓ 훌륭해요, 4회 모두 완료했어요!"
-    },
-    "day3": {
-      "instructions": "계속 떠오르는 부정적인 생각은 무엇인가요? 반복해서 떠오르는 자동적인 생각을 적어보세요.",
-      "placeholder": "예: '나는 부족해' 또는 '아무것도 잘 안 풀려'",
-      "followUp": "내일 이 생각을 다시 다뤄볼 거예요."
-    },
-    "day4": {
-      "instructions": "어제 발견한 부정적인 생각을 가지고 균형 잡힌 대안을 만들어 보세요.",
-      "originalThoughtLabel": "원래 생각",
-      "originalThoughtPlaceholder": "그 자동적인 부정적 생각...",
-      "balancedAlternativeLabel": "균형 잡힌 대안",
-      "balancedAlternativePlaceholder": "좀 더 현실적이고 균형 잡힌 시각..."
-    },
-    "day5": {
-      "instructions": "나만의 트리거를 찾아보세요. 어떤 상황, 사람, 사건이 스트레스 반응을 일으키나요?",
-      "placeholder": "트리거 추가...",
-      "add": "추가"
-    },
-    "day6": {
-      "instructions": "내 안의 비판자가 하는 말을 적어보고, 이를 연민을 담아 다시 써보세요.",
-      "innerCriticLabel": "내면의 비판자가 말하길...",
-      "innerCriticPlaceholder": "예: '넌 항상 망쳐버려'",
-      "compassionateRewriteLabel": "연민 어린 재작성",
-      "compassionateRewritePlaceholder": "예: '넌 힘든 상황에서도 최선을 다하고 있어'"
-    },
-    "day7": {
-      "instructions": "한 주를 잘 해냈어요! 무엇이 달라졌는지 돌아봐요.",
-      "questions": [
-        "이번 주에 무엇이 놀라웠나요?",
-        "어떤 연습이 가장 도움이 되었나요?",
-        "앞으로 계속하고 싶은 것은 무엇인가요?"
-      ]
-    },
-    "finalReflectionLabel": "마지막 회고",
-    "optionalThoughtsLabel": "하고 싶은 말이 있나요? (선택 사항)",
-    "reflectionPlaceholder": "기억하고 싶은 것을 무엇이든 적어보세요...",
-    "saving": "저장 중...",
-    "completeSprint": "스프린트 완료하기",
-    "completeDay": "오늘 완료하기",
-    "thoughtPrefix": "생각: {{thought}}",
-    "reframedPrefix": "원래: {{original}} → 재구성: {{reframed}}",
-    "triggersPrefix": "트리거: {{triggers}}",
-    "criticCompassionPrefix": "비판: {{critic}} → 연민: {{compassion}}"
   },
   "theraMoment": {
     "messages": {

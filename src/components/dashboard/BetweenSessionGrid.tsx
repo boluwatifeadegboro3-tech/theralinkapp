@@ -41,7 +41,7 @@ const TILES = [
   {
     id: 'evening-ritual',
     icon: Moon,
-    to: '/ritual/evening',
+    to: '/moments/cant-sleep',
   },
   {
     id: 'regulate',

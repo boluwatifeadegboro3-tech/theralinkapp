@@ -44,7 +44,6 @@ Disallow: /join-therapist
 Disallow: /unsubscribe
 Disallow: /email-unsubscribe
 Disallow: /reset-password
-Disallow: /sprint
 Disallow: /enterprise/setup
 Disallow: /check-up
 Disallow: /search

@@ -425,10 +425,6 @@
       "title": "Dashibodi ya mtaalamu",
       "description": "Wateja, vipindi na ujumbe wako."
     },
-    "eveningRitual": {
-      "title": "Upumzishaji wa jioni",
-      "description": "Njia fupi ya kufunga siku."
-    },
     "reflect": {
       "title": "Andika yaliyo moyoni",
       "description": "Mahali tulivu pa kuandika."
@@ -886,7 +882,6 @@
     "message": "Samahani! Ukurasa haujapatikana",
     "returnHome": "Rudi Nyumbani",
     "linkHelp": "Pata msaada wa dharura",
-    "linkReset": "Tulia kwa sekunde 60",
     "linkGuides": "Soma mwongozo mfupi",
     "heading": "Ukurasa huu haupo hapa",
     "body": "Huenda kiungo ni cha zamani au kimeandikwa vibaya. Hakuna ulichohifadhi kilichopotea."
@@ -1096,34 +1091,6 @@
       "in_progress": "Inaendelea",
       "resolved": "Imetatuliwa"
     }
-  },
-  "reset": {
-    "urgentHelp": "Katika hatari? Pata msaada wa haraka",
-    "introTitle": "Tupunguze kasi ya mambo",
-    "introBody": "Dakika moja. Pumzi tatu za polepole kutuliza mwili wako, kisha hatua fupi ya kutuliza. Bure, hakuna kujisajili.",
-    "start": "Anza urejeshaji",
-    "breathCount": "Pumzi {{current}} ya {{total}}",
-    "breatheIn": "Vuta pumzi kupitia pua yako",
-    "secondSip": "Funda la pili, fupi zaidi la hewa",
-    "breatheOut": "Pumzi ndefu, ya polepole kutoa kupitia mdomo wako",
-    "skip": "Ruka hadi kutuliza",
-    "stepCount": "Hatua {{current}} ya {{total}}",
-    "groundSteps": [
-      "Taja vitu 5 unavyoweza kuviona",
-      "Tambua vitu 4 unavyoweza kuvihisi, kama miguu yako sakafuni",
-      "Sikiliza sauti 3 unazoweza kusikia",
-      "Tafuta vitu 2 unavyoweza kunusa",
-      "Tambua kitu 1 unachoweza kuonja"
-    ],
-    "takeTime": "Chukua muda wako. Gusa ukiwa tayari.",
-    "next": "Inayofuata",
-    "done": "Imekamilika",
-    "afterTitle": "Vizuri kwa kusimamisha",
-    "afterBody": "Theralink ni bure kwa watu binafsi. Hifadhi jinsi ulivyojisikia, dumisha zana kama hii karibu, na uone kinachokusaidia kwa muda.",
-    "createAccount": "Fungua akaunti yako ya bure",
-    "again": "Fanya tena",
-    "disclaimer": "Theralink si huduma ya dharura. Ikiwa unaweza kujidhuru au kudhuru mtu mwingine,",
-    "disclaimerLink": "pata msaada wa haraka sasa"
   },
   "smartSearch": {
     "crisisBody": "Kama huenda hauko salama, watu halisi wanaweza kusaidia sasa hivi, wakati wowote.",

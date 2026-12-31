@@ -806,13 +806,6 @@
           "detailPrefersThinking": "Je zei dat je hulp wilde bij het doordenken — het opschrijven kan het ontwarren.",
           "cta": "Open dagboek"
         },
-        "evening_ritual": {
-          "title": "Een kort avondritueel",
-          "detail": "Sluit de dag zachtjes af zodat morgen ergens kan landen.",
-          "titlePrefersRest": "Geef jezelf toestemming om te rusten",
-          "detailPrefersRest": "Rusten telt als iets eraan doen — een zachte afsluiting van de dag.",
-          "cta": "Open avondritueel"
-        },
         "capture_win": {
           "title": "Leg vast wat werkt",
           "detail": "Noteer wat vandaag hielp, zodat je erop kunt terugvallen op moeilijkere dagen.",
@@ -832,6 +825,13 @@
           "title": "Een korte dagboeknotitie",
           "detail": "Zet in een paar woorden wat er in je opkomt.",
           "cta": "Open dagboek"
+        },
+        "rest_tonight": {
+          "title": "Klaarmaken voor de nacht",
+          "detail": "Sluit de dag zachtjes af zodat morgen ergens kan landen.",
+          "titlePrefersRest": "Geef jezelf toestemming om te rusten",
+          "detailPrefersRest": "Rusten telt als iets eraan doen — een zachte afsluiting van de dag.",
+          "cta": "Starten"
         }
       }
     },
@@ -2611,46 +2611,6 @@
     "loadMoreFailed": "Kon niet meer notities laden",
     "loadError": "Kon je geschiedenis niet laden. Controleer je verbinding en probeer het opnieuw."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Stap 1 van 3 · ongeveer een minuut",
-        "title": "Wat is er vandaag blijven hangen?",
-        "helper": "Eén ding. klein of groot. dat je meedraagt uit vandaag.",
-        "placeholder": "Een vergadering die energie kostte. Een lach die ik nodig had. Iets wat een vriend(in) zei…"
-      },
-      "soft": {
-        "eyebrow": "Stap 2 van 3",
-        "title": "Waar kun je vanavond iets zachter voor jezelf zijn?",
-        "helper": "Geen oplossing. Gewoon een kleine vriendelijkheid.",
-        "placeholder": "Sla de afwas over. Telefoon in een andere kamer. Eerder naar bed."
-      },
-      "tomorrow": {
-        "eyebrow": "Stap 3 van 3",
-        "title": "Wat is morgen het kleinste volgende stapje?",
-        "helper": "Eén zin. Niet de hele lijst.",
-        "placeholder": "Reageer op die ene e-mail. Drink water voor de koffie."
-      }
-    },
-    "labels": {
-      "arrived": "Wat is blijven hangen",
-      "soft": "Zachter zijn",
-      "tomorrow": "Morgen"
-    },
-    "saveFailed": "Kon de reflectie van vanavond niet opslaan",
-    "saved": "Opgeslagen in je geschiedenis",
-    "back": "Terug",
-    "skip": "Overslaan",
-    "closing": "Afsluiten…",
-    "closeTheDay": "Sluit de dag af",
-    "next": "Volgende",
-    "doneTitle": "Dat is genoeg voor vanavond.",
-    "doneBody": "Je hebt de dag afgesloten. Slaap wanneer je kunt.",
-    "backToDashboard": "Terug naar dashboard",
-    "seeInHistory": "Bekijk het in je geschiedenis",
-    "stepProgress": "Stap {{current}} van {{total}}",
-    "unsavedWhat": "je antwoorden op de vragen van vanavond"
-  },
   "focusAreasPage": {
     "back": "Terug",
     "title": "Focusgebieden",
@@ -3203,64 +3163,6 @@
       "buildingAwarenessObservation": "Je bouwt bewustzijn op door regelmatig in te checken.",
       "setGoalSuggestion": "Stel een doel in om je oefening meer richting te geven."
     }
-  },
-  "sprintDayContent": {
-    "dayLabel": "Dag {{day}}",
-    "intensityLow": "Laag",
-    "intensityMedium": "Gemiddeld",
-    "intensityHigh": "Hoog",
-    "day1": {
-      "instructions": "Noem tot 3 dingen die je op dit moment echt stress bezorgen. Geef elk een intensiteitslabel.",
-      "placeholder": "Wat stresst je?",
-      "add": "Toevoegen"
-    },
-    "day2": {
-      "startBreathing": "Begin met Ademhalen",
-      "continue": "Doorgaan",
-      "completedCycles": "✓ Goed gedaan, je hebt alle 4 cycli voltooid!"
-    },
-    "day3": {
-      "instructions": "Welke negatieve gedachte blijft terugkomen? Schrijf de automatische gedachte op die steeds terugkeert.",
-      "placeholder": "bijv. 'Ik ben niet goed genoeg' of 'Niets lukt ooit'",
-      "followUp": "Morgen ga je weer met deze gedachte aan de slag."
-    },
-    "day4": {
-      "instructions": "Neem de negatieve gedachte die je gisteren hebt vastgesteld en bouw een evenwichtig alternatief.",
-      "originalThoughtLabel": "Oorspronkelijke gedachte",
-      "originalThoughtPlaceholder": "De automatische negatieve gedachte...",
-      "balancedAlternativeLabel": "Evenwichtig alternatief",
-      "balancedAlternativePlaceholder": "Een realistischere, evenwichtigere manier om dit te zien..."
-    },
-    "day5": {
-      "instructions": "Identificeer je persoonlijke triggers. Welke situaties, mensen of gebeurtenissen activeren je stressreactie?",
-      "placeholder": "Voeg een trigger toe...",
-      "add": "Toevoegen"
-    },
-    "day6": {
-      "instructions": "Schrijf op wat je innerlijke criticus zegt, herschrijf het dan met compassie.",
-      "innerCriticLabel": "Innerlijke criticus zegt...",
-      "innerCriticPlaceholder": "bijv. 'Je verpest altijd alles'",
-      "compassionateRewriteLabel": "Compassievolle herschrijving",
-      "compassionateRewritePlaceholder": "bijv. 'Je doet je best in een moeilijke situatie'"
-    },
-    "day7": {
-      "instructions": "Je hebt de week gehaald! Laten we terugblikken op wat er is veranderd.",
-      "questions": [
-        "Wat verraste je deze week?",
-        "Welke oefening hielp het meest?",
-        "Wat blijf je doen?"
-      ]
-    },
-    "finalReflectionLabel": "Laatste reflectie",
-    "optionalThoughtsLabel": "Nog gedachten? (optioneel)",
-    "reflectionPlaceholder": "Schrijf op wat je wilt onthouden...",
-    "saving": "Bezig met opslaan...",
-    "completeSprint": "Sprint Voltooien",
-    "completeDay": "Dag Voltooien",
-    "thoughtPrefix": "Gedachte: {{thought}}",
-    "reframedPrefix": "Origineel: {{original}} → Herkaderd: {{reframed}}",
-    "triggersPrefix": "Triggers: {{triggers}}",
-    "criticCompassionPrefix": "Criticus: {{critic}} → Compassie: {{compassion}}"
   },
   "theraMoment": {
     "messages": {

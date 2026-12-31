@@ -986,14 +986,6 @@
     "previewQuiet": "Ujumbe umesimamishwa kuanzia {{from}} hadi {{to}}.",
     "previewHelp": "Katika hali ya dharura, tumia Pata msaada sasa."
   },
-  "caseloadHealth": {
-    "heading": "Afya ya Idadi ya Wateja",
-    "active": "Hai",
-    "improving": "Inaboreka",
-    "atRisk": "Katika Hatari",
-    "disengaged": "Hawashiriki",
-    "viewDisengagedAria": "Tazama wateja {{count}} wasioshiriki"
-  },
   "clientNudgeCard": {
     "title": "Tuma uhamasishaji",
     "triggerSuggested": "Inapendekezwa kwa sababu kujisajili kwao kwa mwisho kulionyesha {{trigger}}. Hakuna kinachotumwa hadi ubonyeze tuma.",
@@ -1342,7 +1334,6 @@
     "riskFlags": "Alama za hatari",
     "homeworkCompletion": "Ukamilishaji wa kazi za nyumbani",
     "sessionsThisWeek": "Vipindi wiki hii",
-    "highlyEngaged": "Wanaoshiriki sana",
     "avgLatestMood": "Wastani wa hisia za hivi karibuni",
     "scaleHint": "kiwango cha 1-10",
     "footerNote": "Mtazamo wa jumla pekee. Kuchunguza mteja mmoja, fungua wasifu wao kutoka mtazamo wa Wateja.",

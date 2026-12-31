@@ -1130,13 +1130,6 @@
           "detailPrefersThinking": "Sanoit haluavasi apua asian läpikäymiseen. Kirjoittaminen voi selvittää sitä.",
           "cta": "Avaa päiväkirja"
         },
-        "evening_ritual": {
-          "title": "Lyhyt iltarituaali",
-          "detail": "Päätä päivä pehmeästi, jotta huomisella on paikka laskeutua.",
-          "titlePrefersRest": "Anna itsellesi lupa levätä",
-          "detailPrefersRest": "Lepo on myös tekemistä asian hyväksi. Lempeä päätös päivälle.",
-          "cta": "Avaa iltarituaali"
-        },
         "capture_win": {
           "title": "Tallenna se, mikä toimii",
           "detail": "Kirjaa, mikä auttoi tänään, jotta voit palata siihen vaikeampina päivinä.",
@@ -1156,6 +1149,13 @@
           "title": "Lyhyt päiväkirjamerkintä",
           "detail": "Pue muutamaksi sanaksi se, mitä mielessäsi on.",
           "cta": "Avaa päiväkirja"
+        },
+        "rest_tonight": {
+          "title": "Rauhoitu uneen",
+          "detail": "Päätä päivä pehmeästi, jotta huomisella on paikka laskeutua.",
+          "titlePrefersRest": "Anna itsellesi lupa levätä",
+          "detailPrefersRest": "Lepo on myös tekemistä asian hyväksi. Lempeä päätös päivälle.",
+          "cta": "Aloitus"
         }
       }
     },
@@ -2660,46 +2660,6 @@
     "loadMoreFailed": "Lisää merkintöjä ei voitu ladata",
     "loadError": "Historiaasi ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen."
   },
-  "eveningRitualPage": {
-    "steps": {
-      "arrived": {
-        "eyebrow": "Vaihe 1/3 · noin minuutti",
-        "title": "Mikä jäi mieleen tänään?",
-        "helper": "Yksi asia, pieni tai suuri, jonka kannat mukanasi tästä päivästä.",
-        "placeholder": "Palaveri, joka uuvutti minut. Nauru, jota tarvitsin. Jotain, mitä ystävä sanoi…"
-      },
-      "soft": {
-        "eyebrow": "Vaihe 2/3",
-        "title": "Missä voisit olla tänä iltana vähän lempeämpi itsellesi?",
-        "helper": "Ei korjaus. Vain pieni ystävällisyys.",
-        "placeholder": "Jätä tiskit. Puhelin toiseen huoneeseen. Aikaisemmin nukkumaan."
-      },
-      "tomorrow": {
-        "eyebrow": "Vaihe 3/3",
-        "title": "Mikä on pienin seuraava asia huomenna?",
-        "helper": "Yksi lause. Ei koko listaa.",
-        "placeholder": "Vastaa siihen yhteen sähköpostiin. Juo vettä ennen kahvia."
-      }
-    },
-    "labels": {
-      "arrived": "Mikä jäi mieleen",
-      "soft": "Lempeämpänä oleminen",
-      "tomorrow": "Huomenna"
-    },
-    "saveFailed": "Tämän illan pohdintaa ei voitu tallentaa",
-    "saved": "Tallennettu historiaasi",
-    "back": "Takaisin",
-    "skip": "Ohita",
-    "closing": "Päätetään…",
-    "closeTheDay": "Päätä päivä",
-    "next": "Seuraava",
-    "doneTitle": "Se riittää tältä illalta.",
-    "doneBody": "Päätit päivän. Nuku, kun voit.",
-    "seeInHistory": "Katso se historiassasi",
-    "backToDashboard": "Takaisin kojelautaan",
-    "stepProgress": "Vaihe {{current}}/{{total}}",
-    "unsavedWhat": "vastauksesi tämän illan kysymyksiin"
-  },
   "focusAreasCard": {
     "title": "Painopistealueesi",
     "edit": "Muokkaa",
@@ -3252,64 +3212,6 @@
     "dataSyncedTitle": "Tiedot synkronoitu",
     "dataSyncedDescription": "{{count}} tilannekatsaus synkronoitiin onnistuneesti.",
     "dataSyncedDescription_plural": "{{count}} tilannekatsausta synkronoitiin onnistuneesti."
-  },
-  "sprintDayContent": {
-    "dayLabel": "Päivä {{day}}",
-    "intensityLow": "Matala",
-    "intensityMedium": "Keskitaso",
-    "intensityHigh": "Korkea",
-    "day1": {
-      "instructions": "Listaa enintään 3 asiaa, jotka todella stressaavat sinua juuri nyt. Merkitse kuhunkin sen voimakkuus.",
-      "placeholder": "Mikä sinua stressaa?",
-      "add": "Lisää"
-    },
-    "day2": {
-      "startBreathing": "Aloita hengitys",
-      "continue": "Jatka",
-      "completedCycles": "✓ Hienoa, teit kaikki 4 kierrosta!"
-    },
-    "day3": {
-      "instructions": "Mikä kielteinen ajatus palaa yhä uudelleen? Kirjoita automaattinen ajatus, joka toistuu mielessäsi.",
-      "placeholder": "esim. 'En ole tarpeeksi hyvä' tai 'Mikään ei koskaan onnistu'",
-      "followUp": "Työskentelet tämän ajatuksen kanssa uudelleen huomenna."
-    },
-    "day4": {
-      "instructions": "Ota eilen tunnistamasi kielteinen ajatus ja rakenna sille tasapainoinen vaihtoehto.",
-      "originalThoughtLabel": "Alkuperäinen ajatus",
-      "originalThoughtPlaceholder": "Automaattinen kielteinen ajatus...",
-      "balancedAlternativeLabel": "Tasapainoinen vaihtoehto",
-      "balancedAlternativePlaceholder": "Realistisempi, tasapainoisempi tapa nähdä tämä..."
-    },
-    "day5": {
-      "instructions": "Tunnista henkilökohtaiset laukaisijasi. Mitkä tilanteet, ihmiset tai tapahtumat aktivoivat stressireaktiosi?",
-      "placeholder": "Lisää laukaisija...",
-      "add": "Lisää"
-    },
-    "day6": {
-      "instructions": "Kirjoita ylös, mitä sisäinen kriitikkosi sanoo, ja kirjoita se sitten uudelleen myötätuntoisesti.",
-      "innerCriticLabel": "Sisäinen kriitikko sanoo...",
-      "innerCriticPlaceholder": "esim. 'Sotket aina kaiken'",
-      "compassionateRewriteLabel": "Myötätuntoinen uudelleenkirjoitus",
-      "compassionateRewritePlaceholder": "esim. 'Teet parhaasi vaikeassa tilanteessa'"
-    },
-    "day7": {
-      "instructions": "Selvisit viikon läpi! Pohditaan, mikä muuttui.",
-      "questions": [
-        "Mikä yllätti sinut tällä viikolla?",
-        "Mikä harjoitus auttoi eniten?",
-        "Mitä aiot jatkaa?"
-      ]
-    },
-    "finalReflectionLabel": "Loppupohdinta",
-    "optionalThoughtsLabel": "Ajatuksia? (valinnainen)",
-    "reflectionPlaceholder": "Kirjoita mitä tahansa, minkä haluat muistaa...",
-    "saving": "Tallennetaan...",
-    "completeSprint": "Suorita sprintti",
-    "completeDay": "Suorita päivä",
-    "thoughtPrefix": "Ajatus: {{thought}}",
-    "reframedPrefix": "Alkuperäinen: {{original}} → Uudelleenmuotoiltu: {{reframed}}",
-    "triggersPrefix": "Laukaisijat: {{triggers}}",
-    "criticCompassionPrefix": "Kriitikko: {{critic}} → Myötätunto: {{compassion}}"
   },
   "focusContext": {
     "title": "Nopea kysymys",

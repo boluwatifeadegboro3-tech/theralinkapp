@@ -3,6 +3,7 @@
  * A paused part stays in the menu, faded with a padlock, and its screens show a
  * short notice instead. Each one is a `feature_flags` row (`flag`) that is on
  * while the part is paused, so a part nobody paused needs no row at all.
+ * `startsPaused` turns that round: the part is closed until an admin opens it.
  *
  * Never add help in a crisis, privacy, or anything a therapist and their own
  * client use together: those must stay open whatever is paused.
@@ -14,6 +15,8 @@ export type PausableArea = {
   hint: string;
   /** Screens that show the notice while paused (the whole address must match). */
   routes: string[];
+  /** Paused until an admin opens it, even with no row saying so. Its links are hidden while paused. */
+  startsPaused?: boolean;
   /** Paused only for people who are signed in, so visitors from search still read. */
   signedInOnly?: boolean;
 };
@@ -32,6 +35,7 @@ export const PAUSABLE_AREAS: PausableArea[] = [
     name: 'Peer circles',
     hint: 'Group sessions led by a moderator.',
     routes: ['/circles'],
+    startsPaused: true,
   },
   {
     id: 'organisations',
@@ -71,8 +75,8 @@ export function pausableAreaForPath(path: string): PausableArea | undefined {
 
 /** The parts paused right now, from the flags that are switched on. */
 export function pausedAreaIds(activeFlags: { key: string; enabled: boolean }[] | undefined): Set<PausableArea['id']> {
-  const on = new Set((activeFlags ?? []).filter((f) => f.enabled).map((f) => f.key));
-  return new Set(PAUSABLE_AREAS.filter((area) => on.has(area.flag)).map((area) => area.id));
+  const chosen = new Map((activeFlags ?? []).map((f) => [f.key, f.enabled]));
+  return new Set(PAUSABLE_AREAS.filter((area) => chosen.get(area.flag) ?? !!area.startsPaused).map((area) => area.id));
 }
 
 /** Whether this person gets the notice instead of the screen. Admins always get the screen. */

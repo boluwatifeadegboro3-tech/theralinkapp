@@ -214,10 +214,6 @@
       "title": "Therapeuten-Konsole",
       "description": "Ihre Klienten, Sitzungen und Nachrichten."
     },
-    "eveningRitual": {
-      "title": "Abendlicher Ausklang",
-      "description": "Eine kurze Art, den Tag abzuschließen."
-    },
     "reflect": {
       "title": "Schreib es auf",
       "description": "Ein ruhiger Ort zum Schreiben."
@@ -859,7 +855,6 @@
     "message": "Hoppla! Seite nicht gefunden",
     "returnHome": "Zurück zur Startseite",
     "linkHelp": "Krisenhilfe holen",
-    "linkReset": "In 60 Sekunden zur Ruhe kommen",
     "linkGuides": "Einen kurzen Ratgeber lesen",
     "heading": "Diese Seite gibt es hier nicht",
     "body": "Der Link ist vielleicht veraltet oder falsch getippt. Nichts, was Sie gespeichert haben, ist verloren."
@@ -1096,34 +1091,6 @@
       "in_progress": "In Bearbeitung",
       "resolved": "Gelöst"
     }
-  },
-  "reset": {
-    "urgentHelp": "In Gefahr? Sofort Hilfe holen",
-    "introTitle": "Lass uns langsamer werden",
-    "introBody": "Eine Minute. Drei langsame Atemzüge, um deinen Körper zu beruhigen, dann eine kurze Erdungsübung. Kostenlos, ohne Anmeldung.",
-    "start": "Starten",
-    "breathCount": "Atemzug {{current}} von {{total}}",
-    "breatheIn": "Atme durch die Nase ein",
-    "secondSip": "Ein zweiter, kürzerer Atemzug",
-    "breatheOut": "Lang und langsam durch den Mund ausatmen",
-    "skip": "Zur Erdung springen",
-    "stepCount": "Schritt {{current}} von {{total}}",
-    "groundSteps": [
-      "Nenne 5 Dinge, die du sehen kannst",
-      "Spüre 4 Dinge, zum Beispiel deine Füße auf dem Boden",
-      "Höre 3 Dinge, die du hören kannst",
-      "Finde 2 Dinge, die du riechen kannst",
-      "Bemerke 1 Sache, die du schmecken kannst"
-    ],
-    "takeTime": "Lass dir Zeit. Tippe, wenn du bereit bist.",
-    "next": "Weiter",
-    "done": "Fertig",
-    "afterTitle": "Gut, dass du innegehalten hast",
-    "afterBody": "Theralink ist für Einzelpersonen kostenlos. Halte fest, wie du dich gefühlt hast, behalte Übungen wie diese griffbereit und sieh mit der Zeit, was dir hilft.",
-    "createAccount": "Kostenloses Konto erstellen",
-    "again": "Noch einmal",
-    "disclaimer": "Theralink ist kein Notdienst. Wenn du dir oder anderen etwas antun könntest,",
-    "disclaimerLink": "hol dir jetzt sofort Hilfe"
   },
   "smartSearch": {
     "crisisBody": "Wenn du vielleicht nicht sicher bist, können echte Menschen jetzt helfen, zu jeder Zeit.",

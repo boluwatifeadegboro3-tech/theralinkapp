@@ -425,10 +425,6 @@
       "title": "Konsol ahli terapi",
       "description": "Klien, sesi dan mesej anda."
     },
-    "eveningRitual": {
-      "title": "Bertenang waktu petang",
-      "description": "Cara ringkas untuk menutup hari."
-    },
     "reflect": {
       "title": "Luahkan dalam tulisan",
       "description": "Tempat yang tenang untuk menulis."
@@ -895,7 +891,6 @@
     "message": "Alamak! Halaman tidak ditemui",
     "returnHome": "Kembali ke Laman Utama",
     "linkHelp": "Dapatkan sokongan krisis",
-    "linkReset": "Bertenang dalam 60 saat",
     "linkGuides": "Baca panduan pendek",
     "heading": "Halaman ini tiada di sini",
     "body": "Pautan itu mungkin lama atau tersalah taip. Tiada apa yang anda simpan telah hilang."
@@ -1105,34 +1100,6 @@
       "in_progress": "Sedang diproses",
       "resolved": "Diselesaikan"
     }
-  },
-  "reset": {
-    "urgentHelp": "Dalam bahaya? Dapatkan bantuan segera",
-    "introTitle": "Mari kita perlahankan rentak",
-    "introBody": "Satu minit. Tiga nafas perlahan untuk menenangkan badan anda, kemudian satu langkah ringkas membumikan diri. Percuma, tiada pendaftaran.",
-    "start": "Mulakan set semula",
-    "breathCount": "Nafas {{current}} daripada {{total}}",
-    "breatheIn": "Tarik nafas melalui hidung anda",
-    "secondSip": "Tarikan nafas kedua yang lebih pendek",
-    "breatheOut": "Hembus nafas panjang dan perlahan melalui mulut anda",
-    "skip": "Langkau ke membumikan diri",
-    "stepCount": "Langkah {{current}} daripada {{total}}",
-    "groundSteps": [
-      "Namakan 5 perkara yang boleh anda lihat",
-      "Perhatikan 4 perkara yang boleh anda rasa, seperti kaki anda di atas lantai",
-      "Dengar 3 perkara yang boleh anda dengar",
-      "Cari 2 perkara yang boleh anda hidu",
-      "Perhatikan 1 perkara yang boleh anda kecap"
-    ],
-    "takeTime": "Ambil masa anda. Ketik apabila anda sudah bersedia.",
-    "next": "Seterusnya",
-    "done": "Selesai",
-    "afterTitle": "Syabas kerana berhenti seketika",
-    "afterBody": "Theralink percuma untuk individu. Simpan perasaan anda, simpan alat seperti ini berdekatan, dan lihat apa yang membantu anda dari semasa ke semasa.",
-    "createAccount": "Cipta akaun percuma anda",
-    "again": "Lakukan sekali lagi",
-    "disclaimer": "Theralink bukan perkhidmatan kecemasan. Jika anda mungkin mencederakan diri sendiri atau orang lain,",
-    "disclaimerLink": "dapatkan bantuan segera sekarang"
   },
   "smartSearch": {
     "crisisBody": "Jika anda mungkin tidak selamat, orang sebenar boleh membantu sekarang, pada bila-bila masa.",

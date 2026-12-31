@@ -986,14 +986,6 @@
     "previewQuiet": "Meldinger er satt på pause fra {{from}} til {{to}}.",
     "previewHelp": "I en nødssituasjon, bruk Få hjelp nå."
   },
-  "caseloadHealth": {
-    "heading": "Helse i klientporteføljen",
-    "active": "Aktive",
-    "improving": "Forbedres",
-    "atRisk": "I risiko",
-    "disengaged": "Frakoblet",
-    "viewDisengagedAria": "Se {{count}} frakoblede klienter"
-  },
   "clientNudgeCard": {
     "title": "Send en påminnelse",
     "triggerSuggested": "Foreslått fordi den siste innsjekkingen deres viste {{trigger}}. Ingenting sendes før du trykker send.",
@@ -1342,7 +1334,6 @@
     "riskFlags": "Risikoflagg",
     "homeworkCompletion": "Fullføring av hjemmeoppgaver",
     "sessionsThisWeek": "Samtaler denne uken",
-    "highlyEngaged": "Svært engasjerte",
     "avgLatestMood": "Gj.sn. siste humør",
     "scaleHint": "Skala 1–10",
     "footerNote": "Kun samlet visning. For å se nærmere på en enkelt klient, åpne profilen deres fra klientvisningen.",

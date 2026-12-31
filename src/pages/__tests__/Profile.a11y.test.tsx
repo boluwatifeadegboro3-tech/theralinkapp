@@ -44,7 +44,6 @@ vi.mock("@/components/settings/AiConsentSettings", () => ({ AiConsentSettings: (
 vi.mock("@/components/settings/ClientDataExportCard", () => ({ ClientDataExportCard: () => <div>ClientDataExportCard stub</div> }));
 vi.mock("@/components/settings/LanguageSettings", () => ({ LanguageSettings: () => <div>LanguageSettings stub</div> }));
 vi.mock("@/components/settings/ConnectTherapistCard", () => ({ ConnectTherapistCard: () => <div>ConnectTherapistCard stub</div> }));
-vi.mock("@/components/achievements/AchievementsList", () => ({ AchievementsList: () => <div>AchievementsList stub</div> }));
 vi.mock("@/components/FeedbackButton", () => ({ FeedbackCard: () => <div>FeedbackCard stub</div> }));
 vi.mock("@/components/settings/BugReportCard", () => ({ BugReportCard: () => <div>BugReportCard stub</div> }));
 vi.mock("@/components/settings/ClientHelpSupportCard", () => ({ ClientHelpSupportCard: () => <div>ClientHelpSupportCard stub</div> }));

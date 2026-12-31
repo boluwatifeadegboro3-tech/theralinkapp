@@ -425,10 +425,6 @@
       "title": "Terapeutkonsoll",
       "description": "Klientene, samtalene og meldingene dine."
     },
-    "eveningRitual": {
-      "title": "Kveldsavrunding",
-      "description": "En kort måte å avslutte dagen på."
-    },
     "reflect": {
       "title": "Skriv det ut",
       "description": "Et stille sted å skrive."
@@ -886,7 +882,6 @@
     "message": "Oisann! Siden ble ikke funnet",
     "returnHome": "Tilbake til hjem",
     "linkHelp": "Få krisestøtte",
-    "linkReset": "Ro ned på 60 sekunder",
     "linkGuides": "Les en kort veiledning",
     "heading": "Denne siden finnes ikke",
     "body": "Lenken kan være gammel eller skrevet feil. Ingenting du har lagret, har gått tapt."
@@ -1096,34 +1091,6 @@
       "in_progress": "Under arbeid",
       "resolved": "Løst"
     }
-  },
-  "reset": {
-    "urgentHelp": "I fare? Få akutt hjelp",
-    "introTitle": "La oss sakke ned",
-    "introBody": "Ett minutt. Tre sakte åndedrett for å roe kroppen din, deretter et kort jordingssteg. Gratis, ingen registrering.",
-    "start": "Start nullstillingen",
-    "breathCount": "Åndedrett {{current}} av {{total}}",
-    "breatheIn": "Pust inn gjennom nesen",
-    "secondSip": "En andre, kortere slurk med luft",
-    "breatheOut": "Lang, sakte pust ut gjennom munnen",
-    "skip": "Hopp til jording",
-    "stepCount": "Steg {{current}} av {{total}}",
-    "groundSteps": [
-      "Navngi 5 ting du kan se",
-      "Legg merke til 4 ting du kan føle, som føttene dine på gulvet",
-      "Lytt etter 3 ting du kan høre",
-      "Finn 2 ting du kan lukte",
-      "Legg merke til 1 ting du kan smake"
-    ],
-    "takeTime": "Ta deg tid. Trykk når du er klar.",
-    "next": "Neste",
-    "done": "Gjort",
-    "afterTitle": "Bra jobbet med å pause",
-    "afterBody": "Theralink er gratis for enkeltpersoner. Lagre hvordan du følte deg, hold verktøy som dette nær, og se hva som hjelper deg over tid.",
-    "createAccount": "Opprett din gratis konto",
-    "again": "Gjør det igjen",
-    "disclaimer": "Theralink er ikke en nødtjeneste. Hvis du kan skade deg selv eller noen andre,",
-    "disclaimerLink": "finn akutt hjelp nå"
   },
   "smartSearch": {
     "crisisBody": "Hvis du kanskje ikke er trygg, kan ekte mennesker hjelpe akkurat nå, når som helst.",

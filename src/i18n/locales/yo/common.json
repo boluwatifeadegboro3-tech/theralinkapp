@@ -425,10 +425,6 @@
       "title": "Ilé-iṣẹ́ onímọ̀-ìtọ́jú",
       "description": "Àwọn alábàárà, ìpàdé àti ìránṣẹ́ rẹ."
     },
-    "eveningRitual": {
-      "title": "Ìsinmi Alẹ́",
-      "description": "Ọ̀nà kúkúrú láti parí ọjọ́."
-    },
     "reflect": {
       "title": "Kọ ọ́ jáde",
       "description": "Ibi ìdákẹ́jẹ́ láti kọ̀wé."
@@ -886,7 +882,6 @@
     "message": "Háà! Ojú-ìwé kò rí",
     "returnHome": "Padà Sí Ilé",
     "linkHelp": "Gba ìtìlẹ́yìn ìdààmú líle",
-    "linkReset": "Fara balẹ̀ ní ìṣẹ́jú-àáyà 60",
     "linkGuides": "Ka ìtọ́nà kúkúrú kan",
     "heading": "Ojú ìwé yìí kò sí níhìn-ín",
     "body": "Ọ̀nà ìjápọ̀ náà lè ti pẹ́ tàbí kí a ti ṣì í tẹ̀. Kò sí ohun tí o fi pamọ́ tó sọnù."
@@ -1096,34 +1091,6 @@
       "in_progress": "Ń Ṣiṣẹ́",
       "resolved": "Ti Yanjú"
     }
-  },
-  "reset": {
-    "urgentHelp": "Nínú ewu? Gba ìrànlọ́wọ́ kánjú",
-    "introTitle": "Jẹ́ ká dẹ̀dẹ̀ àwọn nǹkan",
-    "introBody": "Ìṣẹ́jú kan. Mímí dẹ̀dẹ̀ mẹ́ta láti mú ara rẹ balẹ̀, lẹ́yìn náà ìgbésẹ̀ ìdúróṣinṣin kúkúrú kan. Ọ̀fẹ́, kò sí ìforúkọsílẹ̀.",
-    "start": "Bẹ̀rẹ̀ ìtúnṣe náà",
-    "breathCount": "Mímí {{current}} nínú {{total}}",
-    "breatheIn": "Mí sí inú nípasẹ̀ imú rẹ",
-    "secondSip": "Àfẹ́fẹ́ kejì, tí ó kúrú sí i",
-    "breatheOut": "Mímí gígùn, dẹ̀dẹ̀ jáde nípasẹ̀ ẹnu rẹ",
-    "skip": "Fò Lọ Sí Ìdúróṣinṣin",
-    "stepCount": "Ìgbésẹ̀ {{current}} nínú {{total}}",
-    "groundSteps": [
-      "Pe orúkọ nǹkan márùn-ún tí o rí",
-      "Ṣàkíyèsí nǹkan mẹ́rin tí o nímọ̀lára, bí ẹsẹ̀ rẹ lórí ilẹ̀",
-      "Fetí sílẹ̀ fún ariwo mẹ́ta tí o gbọ́",
-      "Wá òórùn méjì tí o gbọ́",
-      "Ṣàkíyèsí adùn kan tí o tọ́wò"
-    ],
-    "takeTime": "Gbà àkókò rẹ. Tẹ̀ nígbà tí o bá ṣetán.",
-    "next": "Tókàn",
-    "done": "Ti Parí",
-    "afterTitle": "Iṣẹ́ dáradára fún dídúró",
-    "afterBody": "Theralink jẹ́ ọ̀fẹ́ fún àwọn ẹnìkọ̀ọ̀kan. Fi bí o ṣe nímọ̀lára pamọ́, pa àwọn ohun èlò bí èyí sí ẹ̀gbẹ́ rẹ, kí o sì wo ohun tí ó ràn ọ́ lọ́wọ́ ní àkókò.",
-    "createAccount": "Dá àkáǹtì ọ̀fẹ́ rẹ",
-    "again": "Ṣe É Padà",
-    "disclaimer": "Theralink kì í ṣe iṣẹ́ pàjáwìrì. Tí o bá lè ṣe ara rẹ tàbí ẹlòmíràn ní ìpalára,",
-    "disclaimerLink": "wá ìrànlọ́wọ́ kánjú báyìí"
   },
   "smartSearch": {
     "crisisBody": "Bí ó bá ṣeé ṣe pé o kò wà láìléwu, àwọn ènìyàn gidi lè ṣèrànwọ́ báyìí, nígbàkígbà.",

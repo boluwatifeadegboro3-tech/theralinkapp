@@ -662,7 +662,7 @@ Rules:
 - Keep descriptions under 120 characters
 - Include actionable suggestions when possible
 - High priority for warnings, medium for interventions/predictions, low for celebrations/milestones
-- Set appropriate action URLs: /check-in, /tracks, /skill-library, /support-chat, /circles
+- Set appropriate action URLs: /check-in, /tracks, /skill-library, /support-chat
 - Generate warning insights if mood declining 3+ days OR stress consistently above 7
 - Generate celebration insights for streaks, completions, and improvements
 - Reference specific patterns in the data (days, times, feelings)

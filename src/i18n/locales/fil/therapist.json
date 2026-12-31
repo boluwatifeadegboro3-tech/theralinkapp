@@ -988,14 +988,6 @@
     "previewQuiet": "Naka-pause ang mga mensahe mula {{from}} hanggang {{to}}.",
     "previewHelp": "Sa oras ng emergency, gamitin ang Humingi ng tulong ngayon."
   },
-  "caseloadHealth": {
-    "heading": "Kalusugan ng Caseload",
-    "active": "Aktibo",
-    "improving": "Bumubuti",
-    "atRisk": "Nasa Panganib",
-    "disengaged": "Hindi aktibo",
-    "viewDisengagedAria": "Tingnan ang {{count}} hindi aktibong client"
-  },
   "clientNudgeCard": {
     "title": "Magpadala ng paalala",
     "triggerSuggested": "Iminungkahi dahil ipinakita ng kanilang huling check-in ang {{trigger}}. Walang maipapadala hangga't hindi mo pinipindot ang ipadala.",
@@ -1364,7 +1356,6 @@
     "riskFlags": "Mga risk flag",
     "homeworkCompletion": "Pagkumpleto ng homework",
     "sessionsThisWeek": "Mga session ngayong linggo",
-    "highlyEngaged": "Lubos na aktibo",
     "avgLatestMood": "Avg na pinakabagong mood",
     "scaleHint": "Iskala na 1–10",
     "footerNote": "Pinagsama-samang view lamang. Para suriin ang isang client, buksan ang kanilang profile mula sa view na Mga Client.",

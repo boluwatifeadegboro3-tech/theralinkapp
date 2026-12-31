@@ -986,14 +986,6 @@
     "previewQuiet": "Meddelanden är pausade {{from}} till {{to}}.",
     "previewHelp": "I en nödsituation, använd Få hjälp nu."
   },
-  "caseloadHealth": {
-    "heading": "Klientlistans hälsa",
-    "active": "Aktiv",
-    "improving": "Förbättras",
-    "atRisk": "I riskzonen",
-    "disengaged": "Oengagerad",
-    "viewDisengagedAria": "Visa {{count}} oengagerade klienter"
-  },
   "clientNudgeCard": {
     "title": "Skicka en knuff",
     "triggerSuggested": "Föreslagen eftersom deras senaste incheckning visade {{trigger}}. Inget skickas förrän du trycker på skicka.",
@@ -1342,7 +1334,6 @@
     "riskFlags": "Riskflaggor",
     "homeworkCompletion": "Läxgenomförande",
     "sessionsThisWeek": "Sessioner denna vecka",
-    "highlyEngaged": "Mycket engagerad",
     "avgLatestMood": "Genomsnittligt senaste humör",
     "scaleHint": "1–10-skala",
     "footerNote": "Endast sammanställd vy. För att gå djupare in i en enskild klient, öppna deras profil från Klienter-vyn.",

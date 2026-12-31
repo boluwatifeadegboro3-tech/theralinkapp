@@ -27,6 +27,13 @@ test('Moments open one group first, and Back from a Moment finds the opened grou
   await expect(heavy).toHaveAttribute('aria-expanded', 'true', { timeout: 20000 });
 });
 
+for (const [from, to] of [['/sprint', /\/dashboard$/], ['/ritual/evening', /\/moments\/cant-sleep$/], ['/reset', /\/moments\/anxious$/]] as const) {
+  test(`an old link to ${from} opens the closest page we have`, async ({ page }) => {
+    await open(page, from);
+    await expect(page).toHaveURL(to, { timeout: 20000 });
+  });
+}
+
 test('an old link to a 4-week plan opens Home, where Today\'s focus gives the daily step', async ({ page }) => {
   await open(page, '/plan/anxiety-fear');
   await expect(page).toHaveURL(/\/dashboard$/, { timeout: 20000 });

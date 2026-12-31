@@ -32,7 +32,7 @@ describe("ClientTriageList accessibility", () => {
     const base = { ...clients[0], hasRiskFlag: false, lastCheckIn: null };
     const onSelect = vi.fn();
     render(<ClientTriageList onSelectClient={onSelect} clients={[
-      { ...base, id: "q", profile: { nickname: "Quiet" }, engagementLevel: "low" },
+      { ...base, id: "q", profile: { nickname: "Quiet" } },
       { ...base, id: "p", profile: { nickname: "Late" }, practiceOverdueSince: "2026-12-01" },
       { ...base, id: "m", profile: { nickname: "Newer" }, waitingSince: "2026-12-20T10:00:00" },
       { ...base, id: "n", profile: { nickname: "Older" }, waitingSince: "2026-12-10T10:00:00" },

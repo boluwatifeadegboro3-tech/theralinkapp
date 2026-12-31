@@ -982,14 +982,6 @@
     "previewQuiet": "메시지는 {{from}}부터 {{to}}까지 일시 중지돼요.",
     "previewHelp": "응급 상황에서는 '지금 도움 받기'를 이용하세요."
   },
-  "caseloadHealth": {
-    "heading": "담당 클라이언트 상태",
-    "active": "활성",
-    "improving": "개선 중",
-    "atRisk": "위험군",
-    "disengaged": "이탈함",
-    "viewDisengagedAria": "이탈한 내담자 {{count}}명 보기"
-  },
   "clientNudgeCard": {
     "title": "알림 보내기",
     "triggerSuggested": "최근 체크인에서 {{trigger}}이(가) 나타나 제안된 알림입니다. 전송 버튼을 누르기 전까지는 아무것도 전송되지 않습니다.",
@@ -1358,7 +1350,6 @@
     "riskFlags": "위험 플래그",
     "homeworkCompletion": "과제 완료율",
     "sessionsThisWeek": "이번 주 세션",
-    "highlyEngaged": "높은 참여도",
     "avgLatestMood": "최근 평균 기분",
     "scaleHint": "1~10점 척도",
     "footerNote": "종합 화면입니다. 개별 내담자를 자세히 보려면 내담자 화면에서 프로필을 열어주세요.",

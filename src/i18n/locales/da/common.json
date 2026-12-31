@@ -425,10 +425,6 @@
       "title": "Terapeutkonsol",
       "description": "Dine klienter, sessioner og beskeder."
     },
-    "eveningRitual": {
-      "title": "Aftennedtrapning",
-      "description": "En kort måde at afslutte dagen på."
-    },
     "reflect": {
       "title": "Skriv det ud",
       "description": "Et stille sted at skrive."
@@ -886,7 +882,6 @@
     "message": "Ups! Siden blev ikke fundet",
     "returnHome": "Tilbage til forsiden",
     "linkHelp": "Få krisestøtte",
-    "linkReset": "Fald til ro på 60 sekunder",
     "linkGuides": "Læs en kort guide",
     "heading": "Denne side findes ikke",
     "body": "Linket kan være gammelt eller skrevet forkert. Intet af det, du har gemt, er gået tabt."
@@ -1096,34 +1091,6 @@
       "in_progress": "I gang",
       "resolved": "Løst"
     }
-  },
-  "reset": {
-    "urgentHelp": "I fare? Få akut hjælp",
-    "introTitle": "Lad os sænke tempoet",
-    "introBody": "Et minut. Tre langsomme åndedrag for at falde til ro, derefter et kort jordforbindelsestrin. Gratis, ingen tilmelding.",
-    "start": "Start nulstillingen",
-    "breathCount": "Åndedrag {{current}} af {{total}}",
-    "breatheIn": "Træk vejret ind gennem næsen",
-    "secondSip": "En anden, kortere mundfuld luft",
-    "breatheOut": "Langt, langsomt åndedrag ud gennem munden",
-    "skip": "Spring til jordforbindelse",
-    "stepCount": "Trin {{current}} af {{total}}",
-    "groundSteps": [
-      "Nævn 5 ting, du kan se",
-      "Læg mærke til 4 ting, du kan føle, som dine fødder på gulvet",
-      "Lyt efter 3 ting, du kan høre",
-      "Find 2 ting, du kan lugte",
-      "Læg mærke til 1 ting, du kan smage"
-    ],
-    "takeTime": "Tag din tid. Tryk, når du er klar.",
-    "next": "Næste",
-    "done": "Færdig",
-    "afterTitle": "Flot klaret med at holde pause",
-    "afterBody": "Theralink er gratis for enkeltpersoner. Gem, hvordan du følte dig, hold værktøjer som dette tæt på, og se, hvad der hjælper dig over tid.",
-    "createAccount": "Opret din gratis konto",
-    "again": "Gør det igen",
-    "disclaimer": "Theralink er ikke en nødtjeneste. Hvis du kan finde på at skade dig selv eller andre,",
-    "disclaimerLink": "find akut hjælp nu"
   },
   "smartSearch": {
     "crisisBody": "Hvis du måske ikke er i sikkerhed, kan rigtige mennesker hjælpe lige nu, når som helst.",
