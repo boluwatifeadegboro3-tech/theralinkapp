@@ -59,3 +59,37 @@ test('a member sees what they are given, never the people list', async ({ page }
   await expect(page.getByRole('button', { name: 'See the support they offer' })).toBeVisible({ timeout: 20000 });
   await expect(page.getByText('Sam', { exact: true })).toHaveCount(0);
 });
+
+test('an invite link opened without an account asks for one', async ({ page }) => {
+  await installSupabaseMocks(page, { user, tables: {} });
+  await page.goto('/enterprise/setup?join=1&code=NORTH24');
+  await page.getByRole('button', { name: 'Create an account to join' }).click({ timeout: 20000 });
+  await expect(page).toHaveURL(/\/auth\?mode=signup&redirect=.*NORTH24/);
+});
+
+for (const way of ['straight after signing up', 'from the confirmation email in another tab']) {
+  test(`a new account goes back to the invite and joins, ${way}`, async ({ page }) => {
+    await seedAuthSession(page, user);
+    await installSupabaseMocks(page, {
+      user,
+      tables: {
+        profiles: [{ id: user.id, email: user.email, nickname: null, eligibility_confirmed: true, onboarding_completed: false, onboarding_goals: [], strikes_count: 0, created_at: now, organization_id: null }],
+        user_roles: [{ user_id: user.id, role: 'user' }], user_preferences: [{ user_id: user.id, language: 'en' }],
+      },
+    });
+    const codes: string[] = [];
+    await page.route(`${REST}/rpc/join_organization_via_invite`, (r) => { codes.push(r.request().postDataJSON().p_code); return r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }); });
+    const invite = '/enterprise/setup?join=1&invite=NORTH24';
+    if (way.startsWith('straight')) await page.goto(`/auth?mode=signup&redirect=${encodeURIComponent(invite)}`);
+    else {
+      await page.addInitScript(() => {
+        if (sessionStorage.getItem('seeded')) return;
+        sessionStorage.setItem('seeded', '1');
+        localStorage.setItem('theralink_draft_organisation_v1', JSON.stringify({ code: 'NORTH24', savedAt: Date.now() }));
+      });
+      await page.goto('/');
+    }
+    await page.getByRole('button', { name: /^Join Organi[sz]ation$/ }).click({ timeout: 25000 });
+    await expect.poll(() => codes).toEqual(['NORTH24']);
+  });
+}

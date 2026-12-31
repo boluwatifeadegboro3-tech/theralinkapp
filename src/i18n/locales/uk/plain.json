@@ -3074,8 +3074,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink не є медичним виробом і не діагностує та не лікує жодних станів. Результати оцінювань є орієнтовними, і їх має тлумачити кваліфікований фахівець.",
   "Checked in today: yes": "Чек-ін сьогодні: так",
   "Checked in today: not yet": "Чек-ін сьогодні: ще ні",
-  "Failed to verify payment": "Не вдалося перевірити оплату",
-  "Failed to create organization": "Не вдалося створити організацію",
   "Big changes": "Великі зміни",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "Короткі кроки, які надсилає {{therapistName}}, а також ваші власні на кожен день.",
   "Open {{title}} website (opens in new tab)": "Відкрити вебсайт {{title}} (відкриється в новій вкладці)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "У вас тут ще немає терапевта. Якщо ви з кимось з'єднаєтеся, ось що ця людина зможе бачити. Ви можете змінити це будь-коли.",
   "Clients can ask for any hour inside these times.": "Клієнти можуть попросити будь-яку годину в цих межах.",
   "No hours yet": "Годин ще немає",
-  "Create account": "Створити обліковий запис"
+  "Create account": "Створити обліковий запис",
+  "You are invited": "Вас запрошено",
+  "Create an account to join": "Створити обліковий запис і приєднатися",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "Щоб опікуватися організацією, потрібен обліковий запис. Ваші відповіді збережено, далі оплата.",
+  "Your payment <em>went through</em>": "Ваш платіж <em>пройшов</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "Ми ще налаштовуємо вашу організацію. Це може тривати кілька хвилин. Платити ще раз не потрібно.",
+  "Check again": "Перевірити ще раз",
+  "Nothing to show yet": "Поки що нічого показати",
+  "Totals appear here once your people join and start using Theralink.": "Загальні цифри з'являться тут, коли ваші люди приєднаються й почнуть користуватися Theralink."
 }

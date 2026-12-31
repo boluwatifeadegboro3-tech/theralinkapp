@@ -3880,8 +3880,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink אינה מכשיר רפואי ואינה מאבחנת או מטפלת בשום מצב. ציוני ההערכות הם אינדיקציה בלבד, ויש לפרש אותם עם איש או אשת מקצוע מוסמכים.",
   "Checked in today: yes": "צ'ק-אין היום: כן",
   "Checked in today: not yet": "צ'ק-אין היום: עוד לא",
-  "Failed to verify payment": "לא הצלחנו לאמת את התשלום",
-  "Failed to create organization": "לא הצלחנו ליצור את הארגון",
   "Big changes": "שינויים גדולים",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "צעדים קצרים ש-{{therapistName}} שולח/ת לכם, וגם הצעדים שלכם לכל יום.",
   "Open {{title}} website (opens in new tab)": "פתיחת האתר של {{title}} (נפתח בכרטיסייה חדשה)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "עדיין אין לכם כאן מטפל/ת. אם תתחברו למישהו, זה מה שאפשר יהיה לראות. אפשר לשנות את זה בכל עת.",
   "Clients can ask for any hour inside these times.": "לקוחות יכולים לבקש כל שעה בתוך הזמנים האלה.",
   "No hours yet": "עדיין אין שעות",
-  "Create account": "יצירת חשבון"
+  "Create account": "יצירת חשבון",
+  "You are invited": "קיבלת הזמנה",
+  "Create an account to join": "יצירת חשבון כדי להצטרף",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "צריך חשבון כדי לנהל את הארגון שלך. התשובות שלך נשמרו, והשלב הבא הוא התשלום.",
+  "Your payment <em>went through</em>": "התשלום שלך <em>עבר</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "אנחנו עדיין מגדירים את הארגון שלך. זה יכול לקחת כמה דקות. אין צורך לשלם שוב.",
+  "Check again": "בדיקה נוספת",
+  "Nothing to show yet": "אין עדיין מה להציג",
+  "Totals appear here once your people join and start using Theralink.": "הסיכומים יופיעו כאן כשהאנשים שלך יצטרפו ויתחילו להשתמש ב-Theralink."
 }

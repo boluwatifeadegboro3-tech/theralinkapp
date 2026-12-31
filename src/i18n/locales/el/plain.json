@@ -1432,8 +1432,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Το Theralink δεν είναι ιατροτεχνολογικό προϊόν και δεν διαγιγνώσκει ούτε θεραπεύει καμία πάθηση. Οι βαθμολογίες των αξιολογήσεων είναι ενδεικτικές και πρέπει να ερμηνεύονται από ειδικευμένο επαγγελματία.",
   "Checked in today: yes": "Check-in σήμερα: ναι",
   "Checked in today: not yet": "Check-in σήμερα: όχι ακόμη",
-  "Failed to verify payment": "Δεν ήταν δυνατή η επαλήθευση της πληρωμής",
-  "Failed to create organization": "Δεν ήταν δυνατή η δημιουργία του οργανισμού",
   "Big changes": "Μεγάλες αλλαγές",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "Σύντομα βήματα που σας στέλνει ο/η {{therapistName}}, μαζί με τα δικά σας για κάθε μέρα.",
   "Open {{title}} website (opens in new tab)": "Άνοιγμα ιστοτόπου {{title}} (ανοίγει σε νέα καρτέλα)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Δεν έχετε ακόμα θεραπευτή εδώ. Αν συνδεθείτε με κάποιον, αυτά θα μπορούσε να βλέπει. Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή.",
   "Clients can ask for any hour inside these times.": "Οι πελάτες μπορούν να ζητήσουν οποιαδήποτε ώρα μέσα σε αυτά τα διαστήματα.",
   "No hours yet": "Δεν υπάρχουν ώρες ακόμη",
-  "Create account": "Δημιουργία λογαριασμού"
+  "Create account": "Δημιουργία λογαριασμού",
+  "You are invited": "Έχετε πρόσκληση",
+  "Create an account to join": "Δημιουργήστε λογαριασμό για να συμμετάσχετε",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "Χρειάζεστε λογαριασμό για να φροντίζετε τον οργανισμό σας. Οι απαντήσεις σας κρατήθηκαν και ακολουθεί η πληρωμή.",
+  "Your payment <em>went through</em>": "Η πληρωμή σας <em>ολοκληρώθηκε</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "Ρυθμίζουμε ακόμη τον οργανισμό σας. Μπορεί να χρειαστούν λίγα λεπτά. Δεν χρειάζεται να πληρώσετε ξανά.",
+  "Check again": "Έλεγχος ξανά",
+  "Nothing to show yet": "Δεν υπάρχει κάτι να δείξουμε ακόμη",
+  "Totals appear here once your people join and start using Theralink.": "Τα σύνολα εμφανίζονται εδώ μόλις οι άνθρωποί σας εγγραφούν και αρχίσουν να χρησιμοποιούν το Theralink."
 }

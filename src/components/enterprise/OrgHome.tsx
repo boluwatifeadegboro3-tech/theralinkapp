@@ -1,12 +1,14 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrandLoader } from '@/components/BrandLoader';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { AdminList, AdminRow, adminLabel } from '@/components/admin/AdminList';
 import { toast } from '@/hooks/use-toast';
-import { useInviteCodes } from '@/hooks/useInviteCodes';
+import { codeWorks, inviteLink, useInviteCodes } from '@/hooks/useInviteCodes';
 import { useOrgWeeks } from '@/hooks/useOrgWeeks';
 import type { Organization } from '@/hooks/useEnterprise';
 import { useSay } from '@/i18n/plain';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
 import { OrgWeeksChart, useWeeksTrend } from './OrgWeeksChart';
 
 interface OrgHomeProps {
@@ -66,35 +68,66 @@ export function OrgHome({ organization, freeSeats, onPeople, onMore }: OrgHomePr
   );
 }
 
-/** Before anyone has joined: three steps, the next one filled in. */
+// Organisations whose first code is already being made, so a second visit never makes another.
+const making = new Set<string>();
+
+/** Before anyone has joined: the code to share, ready made, then two smaller steps. */
 export function OrgFirstDay({ organization, onPeople, onMore }: Omit<OrgHomeProps, 'freeSeats'>) {
   const say = useSay();
   const { t } = useTranslation('enterprise');
-  const { codes, failed, reload } = useInviteCodes(organization.id);
+  const { codes, failed, reload, create } = useInviteCodes(organization.id);
+  const [busy, setBusy] = useState(false);
+  const none = codes?.length === 0;
+  const make = async () => {
+    setBusy(true);
+    const ok = await create(30, null);
+    setBusy(false);
+    if (!ok) notifyChangeFailed();
+  };
+  useEffect(() => {
+    if (!none || making.has(organization.id)) return;
+    making.add(organization.id);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- shows the wait while the code is made
+    void make();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per organisation
+  }, [none, organization.id]);
+
   if (failed) return <LoadFailed onRetry={() => void reload()} />;
-  if (!codes) return <div className="flex justify-center py-12"><BrandLoader /></div>;
-  const steps = [
-    { title: t('orgInviteManager.inviteTitle'), sub: say('Share one code or link.'), action: t('orgInviteManager.createCode'), go: () => onPeople(), done: codes.length > 0 },
-    { title: say('Add your support line'), sub: t('orgSettingsTab.supportNote'), action: say('Add your support line'), go: onMore, done: !!organization.settings?.support_line_contact },
-    { title: say('Make your teams'), sub: say('Optional. For teams of 5 or more.'), action: t('orgDepartmentsTab.newTeam', 'New team'), go: () => onPeople('teams'), done: false },
+  if (!codes || (none && busy)) return <div className="flex justify-center py-12"><BrandLoader /></div>;
+  const code = codes.find(codeWorks)?.code;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(inviteLink(code!));
+      toast({ title: t('orgInviteManager.toastCopiedTitle') });
+    } catch {
+      toast({ title: t('orgInsights.copyFailed'), variant: 'destructive' });
+    }
+  };
+  const white = 'mt-5 min-h-12 w-full rounded-full bg-white px-5 text-[16px] font-semibold text-[#1f4636] hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-forest';
+  const later = [
+    { title: say('Add your support line'), sub: t('orgSettingsTab.supportNote'), go: onMore, done: !!organization.settings?.support_line_contact },
+    { title: say('Make your teams'), sub: say('Optional. For teams of 5 or more.'), go: () => onPeople('teams'), done: false },
   ];
-  const next = steps.findIndex((s) => !s.done);
   return (
     <section aria-labelledby="org-start">
       <h2 id="org-start" className="font-display text-[28px] font-normal text-foreground">{say('Three steps to start')}</h2>
       <ol className="mt-6 divide-y divide-border/60">
-        {steps.map((s, i) => i === next ? (
-          <li key={s.title} className="rounded-[22px] bg-forest p-6 text-forest-foreground">
-            <div className="flex gap-5">
-              <StepNumber n={i + 1} on />
-              <div><h3 className="font-display text-[22px] font-normal">{s.title}</h3><p className="mt-1 text-[16px] opacity-90">{s.sub}</p></div>
-            </div>
-            <button type="button" onClick={s.go} className="mt-6 min-h-12 w-full rounded-full bg-white px-5 text-[16px] font-semibold text-[#1f4636] hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">{s.action}</button>
-          </li>
-        ) : (
+        <li className="rounded-[22px] bg-forest p-6 text-forest-foreground">
+          <h3 className="font-display text-[22px] font-normal">{t('orgInviteManager.inviteTitle')}</h3>
+          {code ? (
+            <>
+              <p className="mt-3 text-[15px] opacity-90">{t('setupPage.inviteCodeLabel')}</p>
+              <p className="mt-1 break-all font-display text-[26px] tracking-[0.06em]">{code}</p>
+              <button type="button" onClick={() => void copy()} className={white}>{say('Copy link')}</button>
+            </>
+          ) : (
+            <button type="button" disabled={busy} onClick={() => void make()} className={white}>{t('orgInviteManager.createCode')}</button>
+          )}
+        </li>
+        {later.map((s, i) => (
           <li key={s.title}>
             <button type="button" onClick={s.go} className="flex w-full gap-5 rounded-xl px-6 py-6 text-left hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
-              <StepNumber n={i + 1} done={s.done} />
+              <StepNumber n={i + 2} done={s.done} />
               <span><span className="block font-display text-[20px] text-foreground">{s.title}</span><span className="mt-1 block text-[15px] text-muted-foreground">{s.done ? say('Done') : s.sub}</span></span>
             </button>
           </li>
@@ -104,8 +137,8 @@ export function OrgFirstDay({ organization, onPeople, onMore }: Omit<OrgHomeProp
   );
 }
 
-function StepNumber({ n, on, done }: { n: number; on?: boolean; done?: boolean }) {
+function StepNumber({ n, done }: { n: number; done?: boolean }) {
   return (
-    <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-[17px] ${on ? 'bg-white text-[#1f4636]' : 'border border-forest/30 text-forest dark:text-foreground'}`}>{done ? '✓' : n}</span>
+    <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-[17px] border border-forest/30 text-forest dark:text-foreground`}>{done ? '✓' : n}</span>
   );
 }

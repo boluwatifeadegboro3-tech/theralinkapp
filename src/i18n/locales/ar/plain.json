@@ -4449,8 +4449,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink ليس جهازًا طبيًا ولا يشخّص أي حالة أو يعالجها. درجات التقييم إرشادية، وينبغي أن يفسّرها مختص مؤهل.",
   "Checked in today: yes": "التسجيل اليوم: نعم",
   "Checked in today: not yet": "التسجيل اليوم: ليس بعد",
-  "Failed to verify payment": "تعذّر التحقق من الدفع",
-  "Failed to create organization": "تعذّر إنشاء المؤسسة",
   "Big changes": "تغييرات كبيرة",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "خطوات قصيرة يرسلها إليك {{therapistName}}، إضافةً إلى خطواتك الخاصة لكل يوم.",
   "Open {{title}} website (opens in new tab)": "فتح موقع {{title}} (يُفتح في علامة تبويب جديدة)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "ليس لديك معالج هنا بعد. إذا تواصلت مع معالج، فهذا ما يمكنه رؤيته. يمكنك تغييره في أي وقت.",
   "Clients can ask for any hour inside these times.": "يمكن للعملاء طلب أي ساعة ضمن هذه الأوقات.",
   "No hours yet": "لا توجد ساعات بعد",
-  "Create account": "إنشاء حساب"
+  "Create account": "إنشاء حساب",
+  "You are invited": "أنت مدعو",
+  "Create an account to join": "أنشئ حسابًا للانضمام",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "تحتاج إلى حساب لإدارة مؤسستك. إجاباتك محفوظة، والدفع هو الخطوة التالية.",
+  "Your payment <em>went through</em>": "<em>تم</em> الدفع",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "ما زلنا نجهّز مؤسستك. قد يستغرق ذلك بضع دقائق. لا داعي للدفع مرة أخرى.",
+  "Check again": "تحقق مرة أخرى",
+  "Nothing to show yet": "لا يوجد ما يُعرض بعد",
+  "Totals appear here once your people join and start using Theralink.": "تظهر الأعداد الإجمالية هنا عندما ينضم أفرادك ويبدؤون باستخدام Theralink."
 }

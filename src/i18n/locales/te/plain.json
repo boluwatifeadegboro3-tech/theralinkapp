@@ -3850,8 +3850,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink వైద్య పరికరం కాదు, ఏ సమస్యనూ నిర్ధారించదు, చికిత్స చేయదు. అంచనా స్కోర్లు సూచనాత్మకమైనవి మాత్రమే, వాటిని అర్హత కలిగిన నిపుణులు వివరించాలి.",
   "Checked in today: yes": "ఈరోజు చెక్ ఇన్ చేశారు: అవును",
   "Checked in today: not yet": "ఈరోజు చెక్ ఇన్ చేశారు: ఇంకా లేదు",
-  "Failed to verify payment": "చెల్లింపును ధృవీకరించలేకపోయాము",
-  "Failed to create organization": "సంస్థను సృష్టించలేకపోయాము",
   "Big changes": "పెద్ద మార్పులు",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "{{therapistName}} మీకు పంపే చిన్న అడుగులు, వాటితో పాటు ప్రతి రోజుకు మీ సొంత అడుగులు.",
   "Open {{title}} website (opens in new tab)": "{{title}} వెబ్‌సైట్‌ను తెరవండి (కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "ఇక్కడ మీకు ఇంకా థెరపిస్ట్ లేరు. మీరు ఒకరితో కనెక్ట్ అయితే, వారు చూడగలిగేవి ఇవే. మీరు దీన్ని ఎప్పుడైనా మార్చవచ్చు.",
   "Clients can ask for any hour inside these times.": "క్లయింట్‌లు ఈ సమయాల్లో ఏ గంటనైనా అడగవచ్చు.",
   "No hours yet": "ఇంకా సమయాలు లేవు",
-  "Create account": "ఖాతాను సృష్టించండి"
+  "Create account": "ఖాతాను సృష్టించండి",
+  "You are invited": "మీకు ఆహ్వానం వచ్చింది",
+  "Create an account to join": "చేరడానికి ఖాతా సృష్టించండి",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "మీ సంస్థను చూసుకోవడానికి ఖాతా కావాలి. మీ సమాధానాలు భద్రంగా ఉన్నాయి, తర్వాత చెల్లింపు ఉంటుంది.",
+  "Your payment <em>went through</em>": "మీ చెల్లింపు <em>పూర్తయింది</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "మేము ఇంకా మీ సంస్థను సెటప్ చేస్తున్నాము. దీనికి కొన్ని నిమిషాలు పట్టవచ్చు. మళ్లీ చెల్లించాల్సిన అవసరం లేదు.",
+  "Check again": "మళ్లీ చూడండి",
+  "Nothing to show yet": "చూపడానికి ఇంకా ఏమీ లేదు",
+  "Totals appear here once your people join and start using Theralink.": "మీ వ్యక్తులు చేరి Theralink వాడటం మొదలుపెట్టాక మొత్తం సంఖ్యలు ఇక్కడ కనిపిస్తాయి."
 }

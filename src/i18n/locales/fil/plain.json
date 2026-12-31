@@ -3422,8 +3422,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Ang Theralink ay hindi medical device at hindi nagda-diagnose o gumagamot ng anumang kondisyon. Ang mga score sa pagtatasa ay palatandaan lang at dapat bigyang-kahulugan ng isang kwalipikadong propesyonal.",
   "Checked in today: yes": "Nag-check in ngayong araw: oo",
   "Checked in today: not yet": "Nag-check in ngayong araw: hindi pa",
-  "Failed to verify payment": "Hindi na-verify ang bayad",
-  "Failed to create organization": "Hindi nagawa ang organisasyon",
   "Big changes": "Malalaking pagbabago",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "Mga maikling hakbang na ipinapadala sa iyo ni {{therapistName}}, kasama ang sarili mo para sa bawat araw.",
   "Open {{title}} website (opens in new tab)": "Buksan ang website ng {{title}} (magbubukas sa bagong tab)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Wala ka pang therapist dito. Kung kumonekta ka sa isa, ito ang maaari niyang makita. Mababago mo ito anumang oras.",
   "Clients can ask for any hour inside these times.": "Puwedeng humiling ang mga client ng anumang oras sa loob ng mga ito.",
   "No hours yet": "Wala pang oras",
-  "Create account": "Gumawa ng account"
+  "Create account": "Gumawa ng account",
+  "You are invited": "Inimbitahan ka",
+  "Create an account to join": "Gumawa ng account para sumali",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "Kailangan mo ng account para pangasiwaan ang organisasyon mo. Nakatabi ang mga sagot mo, at pagbabayad ang susunod.",
+  "Your payment <em>went through</em>": "<em>Pumasok na</em> ang bayad mo",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "Inihahanda pa namin ang organisasyon mo. Maaaring abutin ito ng ilang minuto. Hindi mo kailangang magbayad ulit.",
+  "Check again": "Tingnan ulit",
+  "Nothing to show yet": "Wala pang maipapakita",
+  "Totals appear here once your people join and start using Theralink.": "Lalabas dito ang mga kabuuan kapag sumali na ang mga tao mo at nagsimulang gumamit ng Theralink."
 }

@@ -3154,8 +3154,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink ابزار پزشکی نیست و هیچ بیماری‌ای را تشخیص نمی‌دهد یا درمان نمی‌کند. امتیازهای ارزیابی جنبهٔ راهنما دارد و باید متخصص واجد صلاحیت آن‌ها را تفسیر کند.",
   "Checked in today: yes": "ثبت حال امروز: بله",
   "Checked in today: not yet": "ثبت حال امروز: هنوز نه",
-  "Failed to verify payment": "تأیید پرداخت ممکن نشد",
-  "Failed to create organization": "ایجاد سازمان ممکن نشد",
   "Big changes": "تغییرهای بزرگ",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "گام‌های کوتاهی که {{therapistName}} برایتان می‌فرستد، به‌همراه گام‌های خودتان برای هر روز.",
   "Open {{title}} website (opens in new tab)": "باز کردن وب‌سایت {{title}} (در زبانهٔ جدید باز می‌شود)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "هنوز اینجا درمانگری ندارید. اگر با درمانگری مرتبط شوید، این‌ها چیزهایی است که می‌تواند ببیند. هر زمان بخواهید می‌توانید آن را تغییر دهید.",
   "Clients can ask for any hour inside these times.": "مراجعان می‌توانند هر ساعتی را در این بازه‌ها درخواست کنند.",
   "No hours yet": "هنوز ساعتی ثبت نشده",
-  "Create account": "ساخت حساب"
+  "Create account": "ساخت حساب",
+  "You are invited": "شما دعوت شده‌اید",
+  "Create an account to join": "برای پیوستن حساب بسازید",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "برای اداره سازمانتان به حساب نیاز دارید. پاسخ‌هایتان نگه داشته شده و مرحله بعد پرداخت است.",
+  "Your payment <em>went through</em>": "پرداخت شما <em>انجام شد</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "هنوز در حال راه‌اندازی سازمان شما هستیم. ممکن است چند دقیقه طول بکشد. نیازی به پرداخت دوباره نیست.",
+  "Check again": "دوباره بررسی کنید",
+  "Nothing to show yet": "هنوز چیزی برای نمایش نیست",
+  "Totals appear here once your people join and start using Theralink.": "وقتی افراد شما بپیوندند و استفاده از Theralink را شروع کنند، مجموع‌ها اینجا نشان داده می‌شود."
 }

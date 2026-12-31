@@ -23,7 +23,7 @@ interface TeamRow {
 const PERIODS = [4, 8, 12] as const;
 
 /** How many people use Theralink, by week and by team. Totals only, never a person and never a wellbeing score. */
-export function OrgInsightsTab({ organizationId, organizationName }: { organizationId: string; organizationName: string }) {
+export function OrgInsightsTab({ organizationId, organizationName, onInvite }: { organizationId: string; organizationName: string; onInvite: () => void }) {
   const { t } = useTranslation('enterprise');
   const say = useSay();
   const [weeks, setWeeks] = useState<(typeof PERIODS)[number]>(8);
@@ -45,6 +45,18 @@ export function OrgInsightsTab({ organizationId, organizationName }: { organizat
   if (ended) return <p className="text-[17px] text-foreground">{say('Your plan has ended. Open More to start it again.')}</p>;
   if (failed) return <LoadFailed onRetry={retry} />;
   if (!rows) return <div className="flex justify-center py-12"><BrandLoader /></div>;
+
+  if (rows.every((r) => !r.active_members && !r.check_ins && !r.tools_completed)) {
+    return (
+      <section aria-labelledby="org-nothing">
+        <div className="rounded-[22px] border border-card-border bg-card p-6">
+          <h2 id="org-nothing" className="font-display text-[22px] font-normal text-foreground">{say('Nothing to show yet')}</h2>
+          <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">{say('Totals appear here once your people join and start using Theralink.')}</p>
+        </div>
+        <Button className="mt-5 h-12 w-full rounded-full bg-forest text-[15px] text-forest-foreground hover:bg-forest/90" onClick={onInvite}>{t('orgInviteManager.inviteTitle')}</Button>
+      </section>
+    );
+  }
 
   const now = rows[rows.length - 1];
   const share = (tm: TeamRow) => Math.round(((tm.active ?? 0) / Math.max(1, tm.members)) * 100);

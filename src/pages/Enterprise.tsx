@@ -111,7 +111,7 @@ export default function Enterprise() {
                       onRefresh={refreshData}
                     />
                   )}
-                  {place === 'insights' && <OrgInsightsTab organizationId={organization.id} organizationName={organization.name} />}
+                  {place === 'insights' && <OrgInsightsTab organizationId={organization.id} organizationName={organization.name} onInvite={() => go('people')} />}
                   {place === 'more' && <OrgMore organization={organization} license={license} members={members} startWith={params.get('edit') === 'support' ? 'support' : undefined} onRefresh={refreshData} />}
                 </>
               )}

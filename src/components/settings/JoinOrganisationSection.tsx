@@ -5,16 +5,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/lib/auth';
 import { useSay } from '@/i18n/plain';
+import { whyNotJoined } from '@/lib/organisationJoin';
 import { supabase } from '@/integrations/supabase/client';
-
-/** Reasons the server gives, in its own words, so they can be translated too. */
-const SERVER_REASONS = [
-  'Invalid or expired invite code',
-  'No available seats. Please contact the administrator.',
-  'You already belong to an organization',
-  'Organization does not have a valid license',
-];
-const UNKNOWN_REASON = 'Unable to join. Please check your code and try again.';
 
 export function JoinOrganisationSection() {
   const { user, profile, refreshProfile } = useAuth();
@@ -39,8 +31,7 @@ export function JoinOrganisationSection() {
             setJoined(true); setCode('');
             await refreshProfile();
           } catch (err) {
-            const reason = typeof err === 'object' && err && 'message' in err ? String(err.message) : '';
-            setError(say(SERVER_REASONS.includes(reason) ? reason : UNKNOWN_REASON));;
+            setError(say(whyNotJoined(err)));
           } finally { setBusy(false); }
         }}>
           <Label htmlFor="organisation-invite">{say('Organisation invite code')}</Label>

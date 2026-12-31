@@ -4797,8 +4797,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink कोई चिकित्सा उपकरण नहीं है और किसी स्थिति का निदान या इलाज नहीं करता। आकलन के स्कोर सिर्फ़ संकेत देते हैं और उन्हें किसी योग्य पेशेवर को ही समझना चाहिए।",
   "Checked in today: yes": "आज चेक-इन किया: हाँ",
   "Checked in today: not yet": "आज चेक-इन किया: अभी नहीं",
-  "Failed to verify payment": "भुगतान की पुष्टि नहीं हो सकी",
-  "Failed to create organization": "संगठन नहीं बनाया जा सका",
   "Big changes": "बड़े बदलाव",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "{{therapistName}} के भेजे छोटे कदम, और हर दिन के लिए आपके अपने कदम।",
   "Open {{title}} website (opens in new tab)": "{{title}} की वेबसाइट खोलें (नए टैब में खुलती है)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "यहाँ अभी आपका कोई थेरेपिस्ट नहीं है। अगर आप किसी से जुड़ते हैं, तो वे यह देख सकेंगे। आप इसे कभी भी बदल सकते हैं।",
   "Clients can ask for any hour inside these times.": "क्लाइंट इन समयों के भीतर किसी भी घंटे का अनुरोध कर सकते हैं।",
   "No hours yet": "अभी कोई समय नहीं",
-  "Create account": "खाता बनाएँ"
+  "Create account": "खाता बनाएँ",
+  "You are invited": "आपको आमंत्रित किया गया है",
+  "Create an account to join": "जुड़ने के लिए खाता बनाएँ",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "अपने संगठन की देखरेख के लिए आपको खाता चाहिए। आपके जवाब सुरक्षित हैं, और अगला कदम भुगतान है।",
+  "Your payment <em>went through</em>": "आपका भुगतान <em>हो गया</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "हम अभी भी आपका संगठन सेट अप कर रहे हैं। इसमें कुछ मिनट लग सकते हैं। दोबारा भुगतान करने की ज़रूरत नहीं है।",
+  "Check again": "फिर से जाँचें",
+  "Nothing to show yet": "अभी दिखाने के लिए कुछ नहीं है",
+  "Totals appear here once your people join and start using Theralink.": "जब आपके लोग जुड़कर Theralink का उपयोग शुरू करेंगे, तब कुल संख्याएँ यहाँ दिखेंगी।"
 }

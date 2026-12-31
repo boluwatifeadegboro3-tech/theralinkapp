@@ -3114,8 +3114,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink는 의료 기기가 아니며 어떤 질환도 진단하거나 치료하지 않아요. 평가 점수는 참고용이며 자격을 갖춘 전문가가 해석해야 해요.",
   "Checked in today: yes": "오늘 체크인: 완료",
   "Checked in today: not yet": "오늘 체크인: 아직",
-  "Failed to verify payment": "결제를 확인하지 못했어요",
-  "Failed to create organization": "조직을 만들지 못했어요",
   "Big changes": "큰 변화",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "{{therapistName}} 님이 보내는 짧은 단계와 매일 나만의 단계.",
   "Open {{title}} website (opens in new tab)": "{{title}} 웹사이트 열기(새 탭에서 열림)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "아직 이곳에 연결된 치료사가 없어요. 치료사와 연결되면 볼 수 있는 내용이에요. 언제든지 바꿀 수 있어요.",
   "Clients can ask for any hour inside these times.": "클라이언트는 이 시간 안에서 원하는 시간을 요청할 수 있습니다.",
   "No hours yet": "아직 등록된 시간이 없습니다",
-  "Create account": "계정 만들기"
+  "Create account": "계정 만들기",
+  "You are invited": "초대를 받았어요",
+  "Create an account to join": "계정을 만들어 참여하기",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "조직을 관리하려면 계정이 필요합니다. 입력한 답은 저장되어 있으며, 다음은 결제입니다.",
+  "Your payment <em>went through</em>": "결제가 <em>완료되었습니다</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "아직 조직을 설정하고 있습니다. 몇 분 정도 걸릴 수 있습니다. 다시 결제하지 않아도 됩니다.",
+  "Check again": "다시 확인",
+  "Nothing to show yet": "아직 보여 드릴 내용이 없습니다",
+  "Totals appear here once your people join and start using Theralink.": "구성원이 참여해 Theralink를 사용하기 시작하면 여기에 합계가 표시됩니다."
 }

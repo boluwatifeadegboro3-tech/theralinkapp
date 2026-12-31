@@ -2758,8 +2758,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink bukan alat medis dan tidak mendiagnosis atau mengobati kondisi apa pun. Skor penilaian bersifat indikatif dan sebaiknya ditafsirkan oleh tenaga profesional yang berkualifikasi.",
   "Checked in today: yes": "Check-in hari ini: sudah",
   "Checked in today: not yet": "Check-in hari ini: belum",
-  "Failed to verify payment": "Gagal memverifikasi pembayaran",
-  "Failed to create organization": "Gagal membuat organisasi",
   "Big changes": "Perubahan besar",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "Langkah singkat yang dikirim {{therapistName}}, ditambah langkah Anda sendiri untuk setiap hari.",
   "Open {{title}} website (opens in new tab)": "Buka situs web {{title}} (terbuka di tab baru)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Anda belum punya terapis di sini. Jika Anda terhubung dengan terapis, inilah yang bisa mereka lihat. Anda bisa mengubahnya kapan saja.",
   "Clients can ask for any hour inside these times.": "Klien bisa meminta jam mana pun dalam waktu ini.",
   "No hours yet": "Belum ada jam",
-  "Create account": "Buat akun"
+  "Create account": "Buat akun",
+  "You are invited": "Anda diundang",
+  "Create an account to join": "Buat akun untuk bergabung",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "Anda memerlukan akun untuk mengurus organisasi Anda. Jawaban Anda tersimpan, dan berikutnya pembayaran.",
+  "Your payment <em>went through</em>": "Pembayaran Anda <em>berhasil</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "Kami masih menyiapkan organisasi Anda. Ini bisa memakan waktu beberapa menit. Anda tidak perlu membayar lagi.",
+  "Check again": "Periksa lagi",
+  "Nothing to show yet": "Belum ada yang bisa ditampilkan",
+  "Totals appear here once your people join and start using Theralink.": "Jumlah total akan muncul di sini setelah orang-orang Anda bergabung dan mulai memakai Theralink."
 }

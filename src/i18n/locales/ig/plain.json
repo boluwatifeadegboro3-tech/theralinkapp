@@ -3654,8 +3654,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink abụghị ngwá ahụike, ọ naghịkwa achọpụta ma ọ bụ agwọ ọrịa ọ bụla. Akara nnyocha bụ naanị ihe ngosi, ọkachamara tozuru etozu kwesịrị ịkọwa ha.",
   "Checked in today: yes": "Emere nnyocha taa: ee",
   "Checked in today: not yet": "Emere nnyocha taa: ọ bụbeghị",
-  "Failed to verify payment": "Enweghị ike ikwenye ịkwụ ụgwọ",
-  "Failed to create organization": "Enweghị ike ịmepụta òtù",
   "Big changes": "Nnukwu mgbanwe",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "Nzọụkwụ nkenke {{therapistName}} na-ezitere gị, tinyere nke gị maka ụbọchị ọ bụla.",
   "Open {{title}} website (opens in new tab)": "Mepee webụsaịtị {{title}} (na-emepe na taabụ ọhụrụ)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Ị nwebeghị onye nduzi ebe a. Ọ bụrụ na gị na otu ejikọọ, nke a bụ ihe ha nwere ike ịhụ. Ị nwere ike ịgbanwe ya mgbe ọ bụla.",
   "Clients can ask for any hour inside these times.": "Ndị ahịa nwere ike ịrịọ awa ọ bụla n'ime oge ndị a.",
   "No hours yet": "Enwebeghị oge",
-  "Create account": "Mepee akaụntụ"
+  "Create account": "Mepee akaụntụ",
+  "You are invited": "Akpọrọ gị",
+  "Create an account to join": "Mepee akaụntụ ka ị soro",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "Ị chọrọ akaụntụ iji lekọta ụlọ ọrụ gị. E debere azịza gị, ịkwụ ụgwọ bụ ihe na-esote.",
+  "Your payment <em>went through</em>": "Ịkwụ ụgwọ gị <em>agaala</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "Anyị ka na-edozi ụlọ ọrụ gị. O nwere ike iwe nkeji ole na ole. Ọ dịghị mkpa ịkwụ ụgwọ ọzọ.",
+  "Check again": "Lelee ọzọ",
+  "Nothing to show yet": "Enwebeghị ihe a ga-egosi",
+  "Totals appear here once your people join and start using Theralink.": "Ọnụ ọgụgụ niile ga-apụta ebe a mgbe ndị gị sonyere wee malite iji Theralink."
 }

@@ -4033,8 +4033,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink ไม่ใช่เครื่องมือแพทย์ และไม่วินิจฉัยหรือรักษาภาวะใดๆ คะแนนประเมินเป็นเพียงตัวบ่งชี้ และควรให้ผู้เชี่ยวชาญที่มีคุณวุฒิเป็นผู้แปลผล",
   "Checked in today: yes": "เช็กอินวันนี้: แล้ว",
   "Checked in today: not yet": "เช็กอินวันนี้: ยังไม่ได้ทำ",
-  "Failed to verify payment": "ตรวจสอบการชำระเงินไม่สำเร็จ",
-  "Failed to create organization": "สร้างองค์กรไม่สำเร็จ",
   "Big changes": "การเปลี่ยนแปลงครั้งใหญ่",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "ขั้นตอนสั้นๆ ที่ {{therapistName}} ส่งให้คุณ พร้อมขั้นตอนของคุณเองในแต่ละวัน",
   "Open {{title}} website (opens in new tab)": "เปิดเว็บไซต์ {{title}} (เปิดในแท็บใหม่)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "คุณยังไม่มีนักบำบัดที่นี่ หากคุณเชื่อมต่อกับนักบำบัด นี่คือสิ่งที่เขาอาจเห็นได้ คุณเปลี่ยนได้ทุกเมื่อ",
   "Clients can ask for any hour inside these times.": "ผู้รับบริการขอนัดชั่วโมงใดก็ได้ภายในช่วงเวลาเหล่านี้",
   "No hours yet": "ยังไม่มีเวลา",
-  "Create account": "สร้างบัญชี"
+  "Create account": "สร้างบัญชี",
+  "You are invited": "คุณได้รับคำเชิญ",
+  "Create an account to join": "สร้างบัญชีเพื่อเข้าร่วม",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "คุณต้องมีบัญชีเพื่อดูแลองค์กรของคุณ คำตอบของคุณถูกเก็บไว้แล้ว ขั้นต่อไปคือการชำระเงิน",
+  "Your payment <em>went through</em>": "การชำระเงินของคุณ<em>สำเร็จแล้ว</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "เรายังตั้งค่าองค์กรของคุณอยู่ อาจใช้เวลาสักครู่ คุณไม่ต้องชำระเงินอีกครั้ง",
+  "Check again": "ตรวจสอบอีกครั้ง",
+  "Nothing to show yet": "ยังไม่มีอะไรให้แสดง",
+  "Totals appear here once your people join and start using Theralink.": "ยอดรวมจะแสดงที่นี่เมื่อคนของคุณเข้าร่วมและเริ่มใช้ Theralink"
 }

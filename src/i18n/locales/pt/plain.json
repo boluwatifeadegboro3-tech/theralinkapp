@@ -3480,8 +3480,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "O Theralink não é um dispositivo médico e não diagnostica nem trata nenhuma condição. As pontuações das avaliações são indicativas e devem ser interpretadas por um profissional qualificado.",
   "Checked in today: yes": "Check-in feito hoje: sim",
   "Checked in today: not yet": "Check-in feito hoje: ainda não",
-  "Failed to verify payment": "Não foi possível verificar o pagamento",
-  "Failed to create organization": "Não foi possível criar a organização",
   "Big changes": "Grandes mudanças",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "Passos curtos que {{therapistName}} envia para você, mais os seus de cada dia.",
   "Open {{title}} website (opens in new tab)": "Abrir o site {{title}} (abre em nova aba)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Você ainda não tem terapeuta aqui. Se você se conectar com alguém, isto é o que essa pessoa poderia ver. Você pode mudar quando quiser.",
   "Clients can ask for any hour inside these times.": "Os clientes podem pedir qualquer hora dentro destes horários.",
   "No hours yet": "Nenhum horário ainda",
-  "Create account": "Criar conta"
+  "Create account": "Criar conta",
+  "You are invited": "Você recebeu um convite",
+  "Create an account to join": "Crie uma conta para participar",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "Você precisa de uma conta para cuidar da sua organização. Suas respostas estão guardadas, e o pagamento vem em seguida.",
+  "Your payment <em>went through</em>": "Seu pagamento <em>foi concluído</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "Ainda estamos configurando sua organização. Isso pode levar alguns minutos. Não é preciso pagar de novo.",
+  "Check again": "Verificar de novo",
+  "Nothing to show yet": "Ainda não há nada para mostrar",
+  "Totals appear here once your people join and start using Theralink.": "Os totais aparecem aqui quando as pessoas da sua organização entrarem e começarem a usar o Theralink."
 }

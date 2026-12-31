@@ -3601,8 +3601,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink er ikke medisinsk utstyr og verken diagnostiserer eller behandler noen tilstand. Score fra kartlegginger er veiledende og bør tolkes av en kvalifisert fagperson.",
   "Checked in today: yes": "Sjekket inn i dag: ja",
   "Checked in today: not yet": "Sjekket inn i dag: ikke ennå",
-  "Failed to verify payment": "Kunne ikke bekrefte betalingen",
-  "Failed to create organization": "Kunne ikke opprette organisasjonen",
   "Big changes": "Store endringer",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "Korte steg som {{therapistName}} sender deg, pluss dine egne for hver dag.",
   "Open {{title}} website (opens in new tab)": "Åpne nettstedet til {{title}} (åpnes i en ny fane)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Du har ikke en terapeut her ennå. Hvis du kobler deg til en, er dette det de kan se. Du kan endre det når som helst.",
   "Clients can ask for any hour inside these times.": "Klienter kan be om hvilken som helst time innenfor disse tidene.",
   "No hours yet": "Ingen tider ennå",
-  "Create account": "Opprett konto"
+  "Create account": "Opprett konto",
+  "You are invited": "Du er invitert",
+  "Create an account to join": "Opprett en konto for å bli med",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "Du trenger en konto for å ta deg av organisasjonen din. Svarene dine er lagret, og betalingen kommer etterpå.",
+  "Your payment <em>went through</em>": "Betalingen din <em>gikk gjennom</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "Vi setter fortsatt opp organisasjonen din. Det kan ta noen minutter. Du trenger ikke betale igjen.",
+  "Check again": "Sjekk igjen",
+  "Nothing to show yet": "Ingenting å vise ennå",
+  "Totals appear here once your people join and start using Theralink.": "Totaler vises her når folkene dine blir med og begynner å bruke Theralink."
 }

@@ -1,3 +1,4 @@
+import { organisationReturn } from '@/lib/organisationDraft';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, ReactNode, type Context } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
@@ -628,7 +629,7 @@ export function resolvePostAuthRoute({
   // No application row: therapists route to the join page, never the console.
   if (isTherapistIntent) return '/become-therapist';
 
-  // Default: client
-  if (!profile.onboarding_completed) return '/onboarding';
+  // Default: client. Someone who came to join or set up an organisation goes back to that first.
+  if (!profile.onboarding_completed) return organisationReturn() ?? '/onboarding';
   return '/dashboard';
 }
