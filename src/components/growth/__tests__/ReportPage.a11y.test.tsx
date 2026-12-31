@@ -7,6 +7,7 @@ import { daysOfMonth, type MonthAction, type MonthEntry } from '@/lib/progressMo
 
 const months = vi.hoisted(() => ({ value: {} as Record<string, unknown> }));
 vi.mock('@/hooks/useProgressMonth', () => ({ useProgressMonth: (m: string) => months.value[m] }));
+vi.mock('@/hooks/useMoodOverTime', () => ({ useMoodOverTime: () => ({ data: { sleep: null, bounce: { earlierDays: 4, recentDays: 2, episodes: 4 } } }) }));
 vi.mock('@/hooks/useRealLifeInsights', () => ({ useRealLifeInsights: () => ({ data: null }) }));
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ profile: { nickname: 'Sam' } }) }));
 import { ReportPage } from '../ReportPage';
@@ -14,7 +15,7 @@ import { ReportPage } from '../ReportPage';
 const entry = (month: number, day: number, mood: number, more: Partial<MonthEntry> = {}): MonthEntry => ({ id: `${month}-${day}`, at: new Date(2026, month - 1, day, 12).toISOString(), mood, feelings: [], words: '', moment: null, ...more });
 const read = (entries: MonthEntry[], actions: MonthAction[] = []) => ({ data: { days: daysOfMonth(entries, actions), actions, firstMonth: '2026-11' }, refetch: vi.fn() });
 const walk = (id: string, day: number): MonthAction => ({ id, at: new Date(2026, 11, day, 12).toISOString(), title: 'A short walk', source: null, helped: true, route: '/toolkit' });
-const page = () => render(<MemoryRouter><ReportPage month="2026-12" now={new Date(2026, 11, 31, 9)} onBack={vi.fn()} /></MemoryRouter>);
+const page = () => render(<MemoryRouter><ReportPage month="2026-12" now={new Date(2026, 11, 31, 9)} name="December" /></MemoryRouter>);
 
 describe('Progress report', () => {
   beforeEach(() => {
@@ -32,6 +33,7 @@ describe('Progress report', () => {
     expect(screen.getByText('Your hard days often followed a poor night.')).toBeInTheDocument();
     expect(screen.getByText('“We argued again about money.”')).toBeInTheDocument();
     expect(screen.getByText('You came back after your hard days.')).toBeInTheDocument();
+    expect(screen.getByText('You get back to better days sooner than before.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Start' })).toHaveAttribute('href', '/toolkit');
     expect(container.textContent).not.toMatch(/\/\s?10|%|caused/);
     expect(await axe(container)).toHaveNoViolations();

@@ -974,32 +974,9 @@
       "lessonsDone": "已完成 {{total}} 课中的 {{completed}} 课"
     },
     "share": {
-      "title": "与你的治疗师分享",
-      "body": "发送一份关于你目前状况的简短总结，这样你的下一次会谈就能从正确的地方开始。",
       "sentToast": "已发送给你的治疗师",
       "errorToast": "发送失败，请稍后再试。",
-      "shared": "已分享",
-      "sending": "发送中…",
-      "shareButton": "分享这份摘要",
       "messageContent": "我想分享的进展快照：\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "你的月度回顾",
-      "checkIns": "已保存的签到",
-      "mostPresent": "本月出现最多",
-      "downloaded": "已下载",
-      "downloadedDesc": "你的月度回顾已保存到设备。",
-      "couldNotShare": "无法分享",
-      "tryScreenshot": "请尝试截图代替。",
-      "preparing": "准备中…",
-      "shareMonth": "分享本月",
-      "downloadImage": "下载为图片",
-      "subtitle": "供你自己回顾——除非你选择分享，否则这里的内容都不会离开这个应用。",
-      "searchCta": "搜索 theralinkapp.me",
-      "seeSection": "查看本月回顾",
-      "notEnoughData": "上个月的签到次数还不够，无法整理出总结——再记录几次后回来看看。",
-      "daysWithEntry": "你签到的天数",
-      "ofDays": "{{total}} 天中的 {{count}} 天"
     },
     "weeklyFeedback": {
       "thanks": "谢谢——这有助于我们改进 Theralink。",
@@ -2577,8 +2554,7 @@
       "changesSubtitle": "现在与之前相比有什么不同。",
       "patternsSubtitle": "在你写的内容中反复出现的人、地点和情境。",
       "goingWellSubtitle": "你生活中进展顺利的事，比如完成的任务或进行过的艰难对话。",
-      "helpsSubtitle": "你说过有帮助的事，包括生活中的和 Theralink 里的。",
-      "focusTitle": "你的焦点"
+      "helpsSubtitle": "你说过有帮助的事，包括生活中的和 Theralink 里的。"
     },
     "tabs": {
       "patterns": "模式",
@@ -2596,11 +2572,6 @@
     "tryIt": "试一试",
     "helpsGroups": {
       "exploring": "仍在观察中"
-    },
-    "goalProgress": {
-      "checkpointToday": "你的下一个节点就是今天。",
-      "checkpointIn_one": "还有{{count}}天到下一个节点。",
-      "checkpointIn_other": "还有{{count}}天到下一个节点。"
     },
     "dismissAriaLabel": "不相关——不再显示此项",
     "dismissConfirmTitle": "不相关吗？",
@@ -3575,15 +3546,13 @@
     "seeCompleted": "查看已完成的步骤"
   },
   "lookBack": {
-    "month": "你的月度回顾",
     "title": "回顾",
     "history": "你写过和做过的一切",
     "historyHint": "签到、书写、瞬间和练习",
     "saved": "保存的练习",
     "savedHint": "你完成并保留的练习",
     "memory": "Thera 记得什么",
-    "memoryHint": "查看、更改或删除",
-    "monthHint": "平静地回顾过去一个月"
+    "memoryHint": "查看、更改或删除"
   },
   "weeklyCheckUp": {
     "support": {

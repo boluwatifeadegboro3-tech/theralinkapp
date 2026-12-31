@@ -974,32 +974,9 @@
       "lessonsDone": "{{completed}} von {{total}} Lektionen abgeschlossen"
     },
     "share": {
-      "title": "Mit Ihrem Therapeuten teilen",
-      "body": "Senden Sie eine kurze Zusammenfassung Ihrer aktuellen Situation, damit Ihre nächste Sitzung an der richtigen Stelle beginnt.",
       "sentToast": "An Ihren Therapeuten gesendet",
       "errorToast": "Das wurde nicht gesendet. Bitte versuchen Sie es gleich noch einmal.",
-      "shared": "Geteilt",
-      "sending": "Wird gesendet…",
-      "shareButton": "Diese Momentaufnahme teilen",
       "messageContent": "Fortschritts-Schnappschuss, den ich teilen wollte:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Ihr Monatsrückblick",
-      "checkIns": "Gespeicherte Check-ins",
-      "mostPresent": "Diesen Monat am präsentesten",
-      "downloaded": "Heruntergeladen",
-      "downloadedDesc": "Ihr Monatsrückblick wurde auf Ihrem Gerät gespeichert.",
-      "couldNotShare": "Konnte nicht geteilt werden",
-      "tryScreenshot": "Versuchen Sie stattdessen einen Screenshot.",
-      "preparing": "Wird vorbereitet…",
-      "shareMonth": "Diesen Monat teilen",
-      "downloadImage": "Als Bild herunterladen",
-      "subtitle": "Zum Zurückblicken für Sie — nichts hier verlässt die App, außer Sie entscheiden sich, es zu teilen.",
-      "searchCta": "theralinkapp.me durchsuchen",
-      "seeSection": "Deinen Monatsrückblick ansehen",
-      "notEnoughData": "Letzten Monat gibt es noch nicht genug Check-ins für einen Rückblick — kommen Sie zurück, sobald Sie ein paar protokolliert haben.",
-      "daysWithEntry": "Tage mit Check-in",
-      "ofDays": "{{count}} von {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Danke — das hilft uns, Theralink zu verbessern.",
@@ -2577,8 +2554,7 @@
       "changesSubtitle": "Was jetzt anders ist als früher.",
       "patternsSubtitle": "Menschen, Orte und Situationen, die in Ihren Texten immer wieder auftauchen.",
       "goingWellSubtitle": "Dinge, die in Ihrem Leben gut liefen, etwa erledigte Aufgaben oder geführte schwierige Gespräche.",
-      "helpsSubtitle": "Dinge, die laut Ihnen geholfen haben, in Ihrem Leben und in Theralink.",
-      "focusTitle": "Dein Fokus"
+      "helpsSubtitle": "Dinge, die laut Ihnen geholfen haben, in Ihrem Leben und in Theralink."
     },
     "tabs": {
       "patterns": "Muster",
@@ -2596,11 +2572,6 @@
     "tryIt": "Ausprobieren",
     "helpsGroups": {
       "exploring": "Noch in der Erprobung"
-    },
-    "goalProgress": {
-      "checkpointToday": "Dein nächster Meilenstein ist heute.",
-      "checkpointIn_one": "Nächster Meilenstein in {{count}} Tag.",
-      "checkpointIn_other": "Nächster Meilenstein in {{count}} Tagen."
     },
     "dismissAriaLabel": "Nicht relevant — nicht mehr anzeigen",
     "dismissConfirmTitle": "Nicht relevant?",
@@ -3557,15 +3528,13 @@
     "notCheckedIn": "kein Check-in"
   },
   "lookBack": {
-    "month": "Ihr Monatsrückblick",
     "title": "Rückblick",
     "history": "Alles, was Sie geschrieben und getan haben",
     "historyHint": "Check-ins, Geschriebenes, Moments und Übungen",
     "saved": "Gespeicherte Übungen",
     "savedHint": "Übungen, die Sie abgeschlossen und behalten haben",
     "memory": "Was Thera sich merkt",
-    "memoryHint": "Ansehen, ändern oder löschen",
-    "monthHint": "Ein ruhiger Blick auf den letzten Monat"
+    "memoryHint": "Ansehen, ändern oder löschen"
   },
   "weeklyCheckUp": {
     "support": {

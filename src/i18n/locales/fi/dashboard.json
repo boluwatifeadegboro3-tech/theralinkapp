@@ -1297,32 +1297,9 @@
       "lessonsDone": "{{completed}}/{{total}} oppituntia tehty"
     },
     "share": {
-      "title": "Jaa terapeutillesi",
-      "body": "Lähetä lyhyt yhteenveto siitä, missä olet juuri nyt, jotta seuraava istuntosi alkaa oikeasta kohdasta.",
       "sentToast": "Lähetetty terapeutillesi",
       "errorToast": "Lähettäminen ei onnistunut. Yritä hetken kuluttua uudelleen.",
-      "shared": "Jaettu",
-      "sending": "Lähetetään…",
-      "shareButton": "Jaa tämä tilannekuva",
       "messageContent": "Edistymisen tilannekuva, jonka halusin jakaa:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Kuukautesi katsaus",
-      "subtitle": "Sinun katseltavaksesi. Mikään tästä ei poistu sovelluksesta, ellet päätä jakaa sitä.",
-      "checkIns": "Tallennetut tilannekatsaukset",
-      "mostPresent": "Eniten esillä tässä kuussa",
-      "searchCta": "Hae theralinkapp.me",
-      "downloaded": "Ladattu",
-      "downloadedDesc": "Kuukautesi katsaus tallennettiin laitteellesi.",
-      "couldNotShare": "Jakaminen epäonnistui",
-      "tryScreenshot": "Kokeile ottaa kuvakaappaus sen sijaan.",
-      "preparing": "Valmistellaan…",
-      "shareMonth": "Jaa tämä kuukausi",
-      "downloadImage": "Lataa kuvana",
-      "seeSection": "Katso kuukautesi katsaus",
-      "notEnoughData": "Tälle tai edelliselle kuukaudelle ei ole vielä kirjattu tilannekatsauksia. Katsauksesi täyttyy heti, kun teet tilannekatsauksen.",
-      "daysWithEntry": "Päivät, joina teit tilannekatsauksen",
-      "ofDays": "{{count}}/{{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Kiitos. Se auttaa meitä parantamaan Theralinkia.",
@@ -2625,8 +2602,7 @@
       "changesSubtitle": "Mikä on nyt toisin kuin ennen.",
       "patternsSubtitle": "Ihmiset, paikat ja tilanteet, jotka toistuvat kirjoituksissasi.",
       "goingWellSubtitle": "Asiat, jotka menivät hyvin elämässäsi, kuten loppuun saadut tehtävät tai käydyt vaikeat keskustelut.",
-      "helpsSubtitle": "Asiat, joiden sanoit auttaneen elämässäsi ja Theralinkissa.",
-      "focusTitle": "Painopisteesi"
+      "helpsSubtitle": "Asiat, joiden sanoit auttaneen elämässäsi ja Theralinkissa."
     },
     "tabs": {
       "patterns": "Kaavat",
@@ -2644,11 +2620,6 @@
     "tryIt": "Kokeile sitä",
     "helpsGroups": {
       "exploring": "Selvitetään vielä"
-    },
-    "goalProgress": {
-      "checkpointToday": "Seuraava tarkistuspisteesi on tänään.",
-      "checkpointIn_one": "Seuraava tarkistuspiste {{count}} päivän päästä.",
-      "checkpointIn_other": "Seuraava tarkistuspiste {{count}} päivän päästä."
     },
     "dismissAriaLabel": "Ei olennainen, lopeta tämän näyttäminen",
     "dismissConfirmTitle": "Ei olennainen?",
@@ -3562,15 +3533,13 @@
     "seeCompleted": "Näytä tehdyt askeleet"
   },
   "lookBack": {
-    "month": "Kuukautesi katsaus",
     "title": "Katso taaksepäin",
     "history": "Kaikki, mitä kirjoitit ja teit",
     "historyHint": "Tilannekatsaukset, kirjoitukset, Hetket ja harjoitukset",
     "saved": "Tallennetut harjoitukset",
     "savedHint": "Harjoitukset, jotka teit loppuun ja säästit",
     "memory": "Mitä Thera muistaa",
-    "memoryHint": "Katso, muuta tai poista",
-    "monthHint": "Rauhallinen katsaus viime kuukauteen"
+    "memoryHint": "Katso, muuta tai poista"
   },
   "weeklyCheckUp": {
     "support": {

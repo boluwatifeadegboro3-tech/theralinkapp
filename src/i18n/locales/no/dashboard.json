@@ -1297,32 +1297,9 @@
       "lessonsDone": "{{completed}} av {{total}} leksjoner fullført"
     },
     "share": {
-      "title": "Del med terapeuten din",
-      "body": "Send et kort sammendrag av hvor du er akkurat nå, så neste samtale starter på riktig sted.",
       "sentToast": "Sendt til terapeuten din",
       "errorToast": "Det ble ikke sendt. Vennligst prøv igjen om et øyeblikk.",
-      "shared": "Delt",
-      "sending": "Sender…",
-      "shareButton": "Del dette øyeblikksbildet",
       "messageContent": "Et øyeblikksbilde av fremgangen min som jeg ville dele:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Måneden din oppsummert",
-      "subtitle": "Din å se tilbake på. Ingenting her forlater appen med mindre du velger å dele det.",
-      "checkIns": "Lagrede innsjekkinger",
-      "mostPresent": "Mest til stede denne måneden",
-      "searchCta": "Søk etter theralinkapp.me",
-      "downloaded": "Lastet ned",
-      "downloadedDesc": "Månedsoppsummeringen din ble lagret på enheten din.",
-      "couldNotShare": "Kunne ikke dele",
-      "tryScreenshot": "Prøv å ta et skjermbilde i stedet.",
-      "preparing": "Forbereder…",
-      "shareMonth": "Del denne måneden",
-      "downloadImage": "Last ned som bilde",
-      "seeSection": "Se månedsoppsummeringen din",
-      "notEnoughData": "Ingen innsjekkinger registrert denne eller forrige måned ennå. Oppsummeringen fylles ut så snart du sjekker inn.",
-      "daysWithEntry": "Dager du sjekket inn",
-      "ofDays": "{{count}} av {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Takk. Det hjelper oss å gjøre Theralink bedre.",
@@ -2625,8 +2602,7 @@
       "changesSubtitle": "Hva som er annerledes nå sammenlignet med før.",
       "patternsSubtitle": "Personer, steder og situasjoner som stadig dukker opp i det du skriver.",
       "goingWellSubtitle": "Ting som gikk bra i livet ditt, som oppgaver du fullførte eller vanskelige samtaler du tok.",
-      "helpsSubtitle": "Ting du har sagt hjalp, i livet ditt og i Theralink.",
-      "focusTitle": "Fokuset ditt"
+      "helpsSubtitle": "Ting du har sagt hjalp, i livet ditt og i Theralink."
     },
     "tabs": {
       "patterns": "Mønstre",
@@ -2644,11 +2620,6 @@
     "tryIt": "Prøv det",
     "helpsGroups": {
       "exploring": "Finner fortsatt ut"
-    },
-    "goalProgress": {
-      "checkpointToday": "Neste sjekkpunkt er i dag.",
-      "checkpointIn_one": "Neste sjekkpunkt om {{count}} dag.",
-      "checkpointIn_other": "Neste sjekkpunkt om {{count}} dager."
     },
     "dismissAriaLabel": "Ikke relevant, slutt å vise dette",
     "dismissConfirmTitle": "Ikke relevant?",
@@ -3562,15 +3533,13 @@
     "seeCompleted": "Se fullførte steg"
   },
   "lookBack": {
-    "month": "Måneden din oppsummert",
     "title": "Se tilbake",
     "history": "Alt du har skrevet og gjort",
     "historyHint": "Innsjekkinger, skriving, Øyeblikk og øvelser",
     "saved": "Lagrede øvelser",
     "savedHint": "Øvelser du har fullført og tatt vare på",
     "memory": "Det Thera husker",
-    "memoryHint": "Se, endre eller slett det",
-    "monthHint": "Et rolig blikk på den siste måneden"
+    "memoryHint": "Se, endre eller slett det"
   },
   "weeklyCheckUp": {
     "support": {

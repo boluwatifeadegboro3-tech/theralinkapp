@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { History, Bookmark, Brain, CalendarDays, ChevronRight } from 'lucide-react';
+import { History, Bookmark, Brain, ChevronRight } from 'lucide-react';
 
 /**
  * Progress is the one place for looking back. Everything that shows the past
- * (what you wrote, practices you saved, what Thera remembers, the month in
- * review) is reached from here instead of being scattered across the menu.
+ * (what you wrote, practices you saved, what Thera remembers) is reached from here instead of being scattered across the menu.
  */
-export function LookBackLinks({ onMonthInReview }: { onMonthInReview?: () => void }) {
+export function LookBackLinks() {
   const { t } = useTranslation('dashboard');
   const linkClass = 'flex min-h-14 items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
   const items = [
@@ -28,13 +27,6 @@ export function LookBackLinks({ onMonthInReview }: { onMonthInReview?: () => voi
             </Link>
           </li>
         ))}
-        {onMonthInReview && <li>
-          <button type="button" onClick={onMonthInReview} className={`${linkClass} w-full`}>
-            <CalendarDays className="h-5 w-5 shrink-0 text-forest" aria-hidden="true" />
-            <span className="min-w-0 flex-1"><span className="block text-sm font-medium text-foreground">{t('lookBack.month', 'Your month in review')}</span><span className="block text-xs text-muted-foreground">{t('lookBack.monthHint', 'A calm look at the last month')}</span></span>
-            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          </button>
-        </li>}
       </ul>
     </section>
   );

@@ -1289,30 +1289,9 @@
       "lessonsDone": "{{completed}} of {{total}} lessons done"
     },
     "share": {
-      "title": "Share with your therapist",
-      "body": "Send a short summary of where you are right now, so your next session starts in the right place.",
       "sentToast": "Sent to your therapist",
       "errorToast": "That didn't send. Please try again in a moment.",
-      "shared": "Shared",
-      "sending": "Sending…",
-      "shareButton": "Share this snapshot",
       "messageContent": "Progress snapshot I wanted to share:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Your month in review",
-      "subtitle": "Yours to look back on. Nothing here leaves the app unless you choose to share it.",
-      "checkIns": "Check-ins saved",
-      "mostPresent": "Most present this month",
-      "searchCta": "Search theralinkapp.me",
-      "downloaded": "Downloaded",
-      "downloadedDesc": "Your month in review was saved to your device.",
-      "couldNotShare": "Could not share",
-      "tryScreenshot": "Try taking a screenshot instead.",
-      "preparing": "Preparing…",
-      "shareMonth": "Share this month",
-      "downloadImage": "Download as image",
-      "seeSection": "See your month in review",
-      "notEnoughData": "No check-ins logged this month or last yet. Your review fills in as soon as you check in."
     },
     "weeklyFeedback": {
       "thanks": "Thank you. That helps us make Theralink better.",
@@ -2568,8 +2547,7 @@
       "changesSubtitle": "What is different now compared with before.",
       "patternsSubtitle": "People, places and situations that keep coming up in what you write.",
       "goingWellSubtitle": "Things that went well in your life, like tasks you finished or hard talks you had.",
-      "helpsSubtitle": "Things you said helped, in your life and in Theralink.",
-      "focusTitle": "Your focus"
+      "helpsSubtitle": "Things you said helped, in your life and in Theralink."
     },
     "tabs": {
       "patterns": "Patterns",
@@ -2587,11 +2565,6 @@
     "tryIt": "Try it",
     "helpsGroups": {
       "exploring": "Still finding out"
-    },
-    "goalProgress": {
-      "checkpointToday": "Your next checkpoint is today.",
-      "checkpointIn_one": "Next checkpoint in {{count}} day.",
-      "checkpointIn_other": "Next checkpoint in {{count}} days."
     },
     "dismissAriaLabel": "Not relevant, stop showing this",
     "dismissConfirmTitle": "Not relevant?",

@@ -1,108 +1,20 @@
 import { useState, type ReactNode } from 'react';
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { ChevronDown, Leaf, Target } from 'lucide-react';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Leaf } from 'lucide-react';
 import { useRealLifeInsights } from '@/hooks/useRealLifeInsights';
-import { CardHeader } from '@/components/growth/CardHeader';
 import { BrandLoader } from '@/components/BrandLoader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { PartBack } from '@/components/growth/PartBack';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useProgressStory } from '@/hooks/useProgressStory';
 import { DayPage, MonthPage } from '@/components/growth/MonthPage';
 import { ReportPage } from '@/components/growth/ReportPage';
-import { MonthInReview } from '@/components/growth/MonthInReview';
-import { LookBackLinks } from '@/components/growth/LookBackLinks';
 import { lifeReady, fromOwnWords } from '@/lib/lifeEvidence';
 import { InsightTabs } from '@/components/growth/InsightSections';
-import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
-import { AssessmentProgressCard, HowYouCopeCard, PrintSummaryButton } from '@/components/growth/ProgressExtras';
-import { PrivacyNote } from '@/components/common/PrivacyNote';
-import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
-import { useActiveGoal, useGoalProgressSince, daysBetween, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
-import { MirrorCard } from '@/components/growth/MirrorCard';
-import { LoadFailed } from '@/components/common/LoadFailed';
-import { readDay, readMonth } from '@/lib/progressMonth';
+import { SharePage } from '@/components/growth/SharePage';
+import { SleepPage } from '@/components/growth/SleepPage';
+import { monthName, readDay, readMonth } from '@/lib/progressMonth';
 import { useSay } from '@/i18n/plain';
-
-/** Everything behind the photos, each on its own page in the address (`?tab=`). The report has its own component. */
-const PARTS = {
-  steady: { title: 'Sleep and hard days', hint: 'How sleep affects your mood, and how you bounce back.' },
-  checks: { title: 'Check-ups and focus', hint: 'Your check-up results and the goal you are working on.' },
-  life: { title: 'Your life', hint: 'Things you mention again and again in what you write.' },
-  more: { title: 'Share and look back', hint: 'Send a summary to your therapist or doctor, or look back over your month.' },
-};
-type Part = keyof typeof PARTS;
-const isPart = (tab: string | null): tab is Part => !!tab && Object.keys(PARTS).includes(tab);
-
-/**
- * With an active goal, a short teaser: the day, how it moved since the start
- * (once there is enough behind it) and the next checkpoint. The full detail
- * lives on /focus/goal. With no goal it shows nothing.
- */
-function GoalProgressSection() {
-  const { t } = useTranslation('dashboard');
-  const say = useSay();
-  const { data: goal, isLoading } = useActiveGoal();
-  const { data: progressSince } = useGoalProgressSince(goal);
-  if (isLoading) return null;
-
-  // No goal, no card: setting a focus already has its own entry point (the
-  // dashboard's Today's Focus card), so a prompt repeating that here just
-  // added a section with nothing of its own to show.
-  if (!goal) return null;
-
-  const current = progressSince?.current ?? null;
-  const checkInCount = progressSince?.checkInCount ?? 0;
-  const movement = goalMovement(goal, current);
-  const dayNumber = Math.max(1, daysBetween(goal.started_on, new Date().toISOString().slice(0, 10)) + 1);
-  const pctElapsed = Math.max(0, Math.min(1, dayNumber / goal.timeframe_days));
-  const today = new Date().toISOString().slice(0, 10);
-  const checkpoint = nextCheckpoint(goal, today);
-  const checkpointDays = checkpoint ? daysBetween(today, checkpoint.date) : null;
-  // Same 3-check-in floor useProgressStory.ts already applies everywhere
-  // else it compares a before/after — a one- or two-entry comparison can
-  // swing wildly and shouldn't read as a confident "better"/"harder" claim.
-  const showMovement = movement != null && checkInCount >= 3;
-
-  return (
-    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <CardHeader title={t('growthPage.sections.focusTitle')} icon={Target} />
-      <p className="mt-3 text-sm font-semibold text-foreground">{goal.statement}</p>
-
-      <div className="mt-3">
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>{t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}</span>
-          {checkpointDays != null && (
-            <span>{checkpointDays <= 0 ? t('growthPage.goalProgress.checkpointToday') : t('growthPage.goalProgress.checkpointIn', { count: checkpointDays })}</span>
-          )}
-        </div>
-        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-          <div className="h-full rounded-full bg-primary" style={{ width: `${pctElapsed * 100}%` }} />
-        </div>
-      </div>
-
-      {showMovement ? (
-        <p className="mt-3 text-xs text-muted-foreground">
-          {Math.abs(movement!) < 0.5
-            ? t('focusGoal.active.aboutTheSame')
-            : movement! > 0
-              ? say('Going better than when you started.')
-              : say('Going harder than when you started.')}
-          {' '}
-          {t('focusGoal.active.sinceStartedCount', { count: checkInCount })}
-        </p>
-      ) : (
-        <p className="mt-3 text-xs text-muted-foreground">{t('focusGoal.active.notEnoughToCompare')}</p>
-      )}
-
-      <Link to="/focus/goal" className="mt-3 inline-block text-xs font-medium text-primary">
-        {t('focusGoal.active.seeTheDetail')}
-      </Link>
-    </section>
-  );
-}
 
 function NotEnoughYet({ text }: { text: string }) {
   const say = useSay();
@@ -142,31 +54,6 @@ function ProgressInsights() {
   </>);
 }
 
-/** The share page is the only one that needs the 30-day summary in words. */
-function SharePart() {
-  const { t } = useTranslation('dashboard');
-  const { data, isError, refetch } = useProgressStory('30d');
-  const { therapistClientId } = useLinkedTherapist();
-  const [monthOpen, setMonthOpen] = useState(false);
-  if (isError && !data) return <LoadFailed onRetry={() => void refetch()} />;
-  if (!data) return <BrandLoader />;
-  return (
-    <>
-      <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
-      <PrintSummaryButton summary={data.summary} score={data.wellbeingScore} />
-      <details open={monthOpen} onToggle={(e) => setMonthOpen((e.currentTarget as HTMLDetailsElement).open)} className="group rounded-2xl border border-border/70 bg-card p-5">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg text-foreground">
-          {t('progress.monthInReview.seeSection')}
-          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-        </summary>
-        {monthOpen && <div className="mt-4"><MonthInReview /></div>}
-      </details>
-      <LookBackLinks />
-      <PrivacyNote />
-    </>
-  );
-}
-
 function Title({ children, hint }: { children: ReactNode; hint?: string }) {
   return (
     <header>
@@ -185,23 +72,23 @@ export default function Growth() {
   const tab = params.get('tab');
   const day = readDay(params.get('day'), now);
   const month = readMonth(params.get('month'), now);
+  const name = monthName(month, now);
 
   let page: ReactNode;
   if (params.has('day') && !day) return <Navigate to="/progress" replace />;
   if (day) page = <><PartBack to={`/progress?month=${day.slice(0, 7)}`} /><DayPage day={day} onDay={(key) => navigate(`/progress?day=${key}`, { replace: true })} /></>;
-  else if (isPart(tab)) {
+  else if (tab === 'checks') return <Navigate to="/assessment" replace />;
+  else if (tab === 'report') page = <ReportPage key={month} month={month} now={now} name={name} />;
+  else if (tab === 'steady') page = <SleepPage key={month} month={month} name={name} />;
+  else if (tab === 'more') page = <SharePage key={month} month={month} name={name} />;
+  else if (tab === 'life') {
     page = (
       <div className="max-w-3xl space-y-6">
         <PartBack to="/progress" />
-        <Title hint={say(PARTS[tab].hint)}>{say(PARTS[tab].title)}</Title>
-        {tab === 'steady' && <><MirrorCard /><HowYouCopeCard /></>}
-        {tab === 'checks' && <><AssessmentProgressCard /><GoalProgressSection /></>}
-        {tab === 'life' && <ProgressInsights />}
-        {tab === 'more' && <SharePart />}
+        <Title hint={say('Things you mention again and again in what you write.')}>{say('Your life')}</Title>
+        <ProgressInsights />
       </div>
     );
-  } else if (tab === 'report') {
-    page = <ReportPage key={month} month={month} now={now} onBack={() => navigate(`/progress?month=${month}`)} />;
   } else {
     page = (
       <div className="space-y-5">

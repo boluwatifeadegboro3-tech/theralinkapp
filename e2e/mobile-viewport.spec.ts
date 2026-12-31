@@ -118,6 +118,8 @@ const ROUTES = [
   '/library',
   '/progress',
   '/progress?tab=report',
+  '/progress?tab=steady',
+  '/progress?tab=more',
   '/history',
   '/profile',
   '/check-in',

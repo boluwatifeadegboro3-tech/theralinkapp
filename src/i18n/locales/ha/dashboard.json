@@ -1297,32 +1297,9 @@
       "lessonsDone": "{{completed}} daga {{total}} darussa an kammala"
     },
     "share": {
-      "title": "Raba da mai ba ka shawarwarin kwantar da hankali",
-      "body": "Aika gajeren taƙaitawa na inda kake yanzu, don zamanka na gaba ya fara daidai wurin.",
       "sentToast": "An aika zuwa mai ba ka shawarwarin kwantar da hankali",
       "errorToast": "Hakan bai aika ba. Don Allah a sake gwadawa a ɗan lokaci.",
-      "shared": "An Raba",
-      "sending": "Ana aikawa…",
-      "shareButton": "Raba wannan hoton",
       "messageContent": "Hoton ci gaba da nake son raba:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Watanka cikin bita",
-      "subtitle": "Naka don kallon baya. Babu komai da yake fita daga manhajar sai dai ka zaɓi raba shi.",
-      "checkIns": "Rajistocin da aka ajiye",
-      "mostPresent": "Abin da ya fi bayyana a wannan watan",
-      "searchCta": "Bincika theralinkapp.me",
-      "downloaded": "An Sauke",
-      "downloadedDesc": "An ajiye watanka cikin bita zuwa na'urarka.",
-      "couldNotShare": "Ba a iya raba ba",
-      "tryScreenshot": "Gwada ɗaukar hoton allo maimakon.",
-      "preparing": "Ana shiryawa…",
-      "shareMonth": "Raba wannan wata",
-      "downloadImage": "Sauke a matsayin hoto",
-      "seeSection": "Duba watanka cikin bita",
-      "notEnoughData": "Babu rajistocin da aka rubuta wannan wata ko wanda ya gabata tukuna. Bitar ka na cika da zarar ka yi rajista.",
-      "daysWithEntry": "Kwanakin da ka yi rajista",
-      "ofDays": "{{count}} cikin {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Na gode. Hakan na taimaka mana inganta Theralink.",
@@ -2625,8 +2602,7 @@
       "changesSubtitle": "Abin da ya bambanta yanzu idan aka kwatanta da da.",
       "patternsSubtitle": "Mutane, wurare da yanayin da ke yawan fitowa a cikin abin da kake rubutawa.",
       "goingWellSubtitle": "Abubuwan da suka tafi da kyau a rayuwarka, kamar ayyukan da ka gama ko maganganu masu wuya da ka yi.",
-      "helpsSubtitle": "Abubuwan da ka ce sun taimaka, a rayuwarka da a Theralink.",
-      "focusTitle": "Mayar Hankalinka"
+      "helpsSubtitle": "Abubuwan da ka ce sun taimaka, a rayuwarka da a Theralink."
     },
     "tabs": {
       "patterns": "Alamu",
@@ -2644,11 +2620,6 @@
     "tryIt": "Gwada Shi",
     "helpsGroups": {
       "exploring": "Har Yanzu Ana Gano"
-    },
-    "goalProgress": {
-      "checkpointToday": "Alamarka ta gaba ita ce yau.",
-      "checkpointIn_one": "Alamar gaba a cikin rana {{count}}.",
-      "checkpointIn_other": "Alamar gaba a cikin ranaku {{count}}."
     },
     "dismissAriaLabel": "Ba shi da dangantaka, tsayar da nuna wannan",
     "dismissConfirmTitle": "Ba shi da dangantaka?",
@@ -3562,15 +3533,13 @@
     "seeCompleted": "Duba matakan da aka kammala"
   },
   "lookBack": {
-    "month": "Watanka cikin bita",
     "title": "Waiwaya baya",
     "history": "Duk abin da ka rubuta kuma ka yi",
     "historyHint": "Rajistoci, rubuce-rubuce, Moments da atisaye",
     "saved": "Atisayen da aka ajiye",
     "savedHint": "Atisayen da ka gama kuma ka ajiye",
     "memory": "Abin da Thera take tunawa",
-    "memoryHint": "Duba, canja ko share shi",
-    "monthHint": "Kallon watan da ya wuce cikin natsuwa"
+    "memoryHint": "Duba, canja ko share shi"
   },
   "weeklyCheckUp": {
     "support": {

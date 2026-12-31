@@ -1297,32 +1297,9 @@
       "lessonsDone": "{{completed}} nínú {{total}} ẹ̀kọ́ ti parí"
     },
     "share": {
-      "title": "Pín Pẹ̀lú Onímọ̀-Ìtọ́jú Rẹ",
-      "body": "Fi àkópọ̀ kékeré ránṣẹ́ nípa níbi tí o wà báyìí, kí ìpàdé tókàn rẹ lè bẹ̀rẹ̀ ní ibi tí ó tọ́.",
       "sentToast": "A Ti Fi Ránṣẹ́ Sí Onímọ̀-Ìtọ́jú Rẹ",
       "errorToast": "Ìyẹn kò fi ránṣẹ́. Jọ̀wọ́ gbìyànjú padà ní àsìkò kan.",
-      "shared": "A Ti Pín",
-      "sending": "Ń Fi Ránṣẹ́…",
-      "shareButton": "Pín Àwòrán Yìí",
       "messageContent": "Àwòrán ìtẹ̀síwájú tí mo fẹ́ pín:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Oṣù Rẹ Ní Àtúnyẹ̀wò",
-      "subtitle": "Tìrẹ ni láti wòyí padà sí. Kò sí ohunkóhun níhìn-ín tí ó kúrò kúrò nínú ẹ̀rọ náà bíkòṣe pé o yàn láti pín.",
-      "checkIns": "Àwọn ìyẹ̀wò-ìpò tí a fi pamọ́",
-      "mostPresent": "Èyí tó hàn jùlọ ní oṣù yìí",
-      "searchCta": "Wá theralinkapp.me",
-      "downloaded": "A Ti Gbé Sílẹ̀",
-      "downloadedDesc": "A ti fi oṣù rẹ ní àtúnyẹ̀wò pamọ́ sí ẹ̀rọ rẹ.",
-      "couldNotShare": "Kò Lè Pín",
-      "tryScreenshot": "Gbìyànjú ṣíṣe àwòrán ojú-ewé dípò.",
-      "preparing": "Ń Múra Sílẹ̀…",
-      "shareMonth": "Pín Oṣù Yìí",
-      "downloadImage": "Gbé Sílẹ̀ Gẹ́gẹ́ Bí Àwòrán",
-      "seeSection": "Wo Oṣù Rẹ Ní Àtúnyẹ̀wò",
-      "notEnoughData": "Kò sí ìyẹ̀wò-ìpò tí a kọ sílẹ̀ ní oṣù yìí tàbí tí ó kọjá síbẹ̀. Àtúnyẹ̀wò rẹ yóò kún ní kété tí o bá ṣe ìyẹ̀wò-ìpò.",
-      "daysWithEntry": "Àwọn ọjọ́ tí o ṣe ìyẹ̀wò-ìpò",
-      "ofDays": "{{count}} nínú {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "A dúpẹ́. Ìyẹn ń ràn wá lọ́wọ́ láti mú Theralink dára síi.",
@@ -2625,8 +2602,7 @@
       "changesSubtitle": "Ohun tó yàtọ̀ báyìí ní ìfiwéra pẹ̀lú tẹ́lẹ̀.",
       "patternsSubtitle": "Àwọn ènìyàn, ibi àti ipò tó ń jẹyọ léraléra nínú ohun tí o ń kọ.",
       "goingWellSubtitle": "Àwọn ohun tó lọ dáadáa nínú ìgbésí ayé rẹ, bí iṣẹ́ tí o parí tàbí ọ̀rọ̀ líle tí o sọ.",
-      "helpsSubtitle": "Àwọn ohun tí o sọ pé ó ràn ọ́ lọ́wọ́, nínú ìgbésí ayé rẹ àti nínú Theralink.",
-      "focusTitle": "Ìdojúkọ Rẹ"
+      "helpsSubtitle": "Àwọn ohun tí o sọ pé ó ràn ọ́ lọ́wọ́, nínú ìgbésí ayé rẹ àti nínú Theralink."
     },
     "tabs": {
       "patterns": "Àwọn Ìlànà",
@@ -2644,11 +2620,6 @@
     "tryIt": "Gbìyànjú Rẹ̀",
     "helpsGroups": {
       "exploring": "Ṣì Ń Wá"
-    },
-    "goalProgress": {
-      "checkpointToday": "Àmì àtẹ̀lé rẹ tókàn jẹ́ lónìí.",
-      "checkpointIn_one": "Àmì àtẹ̀lé tókàn ní ọjọ́ {{count}}.",
-      "checkpointIn_other": "Àmì àtẹ̀lé tókàn ní ọjọ́ {{count}}."
     },
     "dismissAriaLabel": "Kì Í Ṣe Rẹ̀, Dáwọ́ Fífi Èyí Hàn",
     "dismissConfirmTitle": "Kì Í Ṣe Rẹ̀?",
@@ -3562,15 +3533,13 @@
     "seeCompleted": "Wo àwọn ìgbésẹ̀ tó ti parí"
   },
   "lookBack": {
-    "month": "Oṣù Rẹ Ní Àtúnyẹ̀wò",
     "title": "Bojú wẹ̀yìn",
     "history": "Gbogbo ohun tí o kọ tí o sì ṣe",
     "historyHint": "Àwọn ìyẹ̀wò-ìpò, ìwé kíkọ, Àsìkò àti ìdánrawò",
     "saved": "Àwọn ìdánrawò tí a fi pamọ́",
     "savedHint": "Àwọn ìdánrawò tí o parí tí o sì tọ́jú",
     "memory": "Ohun tí Thera rántí",
-    "memoryHint": "Wò ó, yí i padà tàbí pa á rẹ́",
-    "monthHint": "Wo oṣù tó kọjá pẹ̀lú ìbàlẹ̀ ọkàn"
+    "memoryHint": "Wò ó, yí i padà tàbí pa á rẹ́"
   },
   "weeklyCheckUp": {
     "support": {

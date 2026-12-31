@@ -1,3 +1,4 @@
+import { dateLanguage } from '@/lib/dateFormat';
 import { activityName } from '@/lib/activityName';
 
 /** Fixed rules behind the Progress month: how a day felt, and one plain line about the month. Never AI, never a number shown. */
@@ -29,6 +30,10 @@ export function readDay(raw: string | null, now: Date): string | null {
 export function readMonth(raw: string | null, now: Date): string {
   const today = monthKeyOf(now);
   return raw && /^\d{4}-(0[1-9]|1[0-2])$/.test(raw) && raw <= today ? raw : today;
+}
+/** "December", with the year once it is not this one. */
+export function monthName(month: string, now: Date): string {
+  return new Date(`${month}-01T12:00:00`).toLocaleDateString(dateLanguage(), month.slice(0, 4) === String(now.getFullYear()) ? { month: 'long' } : { month: 'long', year: 'numeric' });
 }
 export function moveMonth(key: string, by: number): string {
   const [y, m] = key.split('-').map(Number);

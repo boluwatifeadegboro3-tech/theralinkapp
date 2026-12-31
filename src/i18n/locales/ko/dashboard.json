@@ -973,32 +973,9 @@
       "lessonsDone": "{{total}}개 중 {{completed}}개 레슨 완료"
     },
     "share": {
-      "title": "치료사와 공유하기",
-      "body": "지금 상태에 대한 짧은 요약을 보내서 다음 세션이 올바른 지점에서 시작되도록 하세요.",
       "sentToast": "치료사에게 전송됨",
       "errorToast": "전송되지 않았어요. 잠시 후 다시 시도해 주세요.",
-      "shared": "공유됨",
-      "sending": "전송 중…",
-      "shareButton": "이 스냅샷 공유하기",
       "messageContent": "공유하고 싶은 진행 상황 요약이에요:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "이번 달 돌아보기",
-      "checkIns": "저장한 체크인",
-      "mostPresent": "이번 달에 가장 많이 나타난 것",
-      "downloaded": "다운로드됨",
-      "downloadedDesc": "이번 달 요약이 기기에 저장되었어요.",
-      "couldNotShare": "공유할 수 없었어요",
-      "tryScreenshot": "대신 스크린샷을 찍어보세요.",
-      "preparing": "준비 중…",
-      "shareMonth": "이번 달 공유하기",
-      "downloadImage": "이미지로 다운로드",
-      "subtitle": "당신만을 위한 회고예요 — 직접 공유하지 않는 한 앱 밖으로 나가지 않아요.",
-      "searchCta": "theralinkapp.me 검색",
-      "seeSection": "이번 달 요약 보기",
-      "notEnoughData": "지난달 체크인이 아직 부족해 리뷰를 만들 수 없어요 — 몇 번 더 기록한 후 다시 확인해 주세요.",
-      "daysWithEntry": "체크인한 날",
-      "ofDays": "{{total}} 중 {{count}}"
     },
     "weeklyFeedback": {
       "thanks": "감사해요 — Theralink를 개선하는 데 도움이 돼요.",
@@ -2576,8 +2553,7 @@
       "changesSubtitle": "이전과 비교해 지금 달라진 점이에요.",
       "patternsSubtitle": "작성한 글에 자주 등장하는 사람, 장소, 상황이에요.",
       "goingWellSubtitle": "마친 일이나 어려운 대화처럼, 생활에서 잘 해낸 일이에요.",
-      "helpsSubtitle": "생활과 Theralink에서 도움이 되었다고 말한 것들이에요.",
-      "focusTitle": "나의 집중 목표"
+      "helpsSubtitle": "생활과 Theralink에서 도움이 되었다고 말한 것들이에요."
     },
     "tabs": {
       "patterns": "패턴",
@@ -2595,11 +2571,6 @@
     "tryIt": "시도하기",
     "helpsGroups": {
       "exploring": "아직 확인 중"
-    },
-    "goalProgress": {
-      "checkpointToday": "다음 체크포인트는 오늘이에요.",
-      "checkpointIn_one": "다음 체크포인트까지 {{count}}일 남았어요.",
-      "checkpointIn_other": "다음 체크포인트까지 {{count}}일 남았어요."
     },
     "dismissAriaLabel": "관련 없음 — 이 항목 표시 안 함",
     "dismissConfirmTitle": "관련이 없나요?",
@@ -3614,15 +3585,13 @@
     "seeCompleted": "완료한 단계 보기"
   },
   "lookBack": {
-    "month": "이번 달 돌아보기",
     "title": "돌아보기",
     "history": "내가 쓰고 했던 모든 것",
     "historyHint": "체크인, 글, 모먼트, 연습",
     "saved": "저장한 연습",
     "savedHint": "끝까지 하고 간직한 연습",
     "memory": "Thera가 기억하는 것",
-    "memoryHint": "보고, 바꾸거나 삭제하기",
-    "monthHint": "지난 한 달을 차분히 돌아보기"
+    "memoryHint": "보고, 바꾸거나 삭제하기"
   },
   "weeklyCheckUp": {
     "support": {

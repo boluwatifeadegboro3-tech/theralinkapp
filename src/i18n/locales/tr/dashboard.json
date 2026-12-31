@@ -973,32 +973,9 @@
       "lessonsDone": "{{total}} dersten {{completed}} tanesi tamamlandı"
     },
     "share": {
-      "title": "Terapistinle paylaş",
-      "body": "Şu anda nerede olduğuna dair kısa bir özet gönder, böylece bir sonraki seansın doğru yerden başlasın.",
       "sentToast": "Terapistine gönderildi",
       "errorToast": "Bu gönderilemedi. Lütfen bir dakika sonra tekrar dene.",
-      "shared": "Paylaşıldı",
-      "sending": "Gönderiliyor…",
-      "shareButton": "Bu özeti paylaş",
       "messageContent": "Paylaşmak istediğim bir ilerleme özeti:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Ayın özeti",
-      "checkIns": "Kaydedilen check-in'ler",
-      "mostPresent": "Bu ay en çok öne çıkan",
-      "downloaded": "İndirildi",
-      "downloadedDesc": "Ay özetin cihazına kaydedildi.",
-      "couldNotShare": "Paylaşılamadı",
-      "tryScreenshot": "Bunun yerine ekran görüntüsü almayı dene.",
-      "preparing": "Hazırlanıyor…",
-      "shareMonth": "Bu ayı paylaş",
-      "downloadImage": "Görsel olarak indir",
-      "subtitle": "Geriye dönüp bakman için — sen paylaşmayı seçmedikçe buradaki hiçbir şey uygulamadan çıkmaz.",
-      "searchCta": "theralinkapp.me'de ara",
-      "seeSection": "Ay özetini gör",
-      "notEnoughData": "Geçen ay için bir özet çıkaracak kadar check-in yok — birkaç kayıt daha biriktirince tekrar gel.",
-      "daysWithEntry": "Check-in yaptığın günler",
-      "ofDays": "{{count}}/{{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Teşekkürler — bu, Theralink'i geliştirmemize yardımcı oluyor.",
@@ -2576,8 +2553,7 @@
       "changesSubtitle": "Öncesine kıyasla şimdi neyin farklı olduğu.",
       "patternsSubtitle": "Yazdıklarında tekrar tekrar karşına çıkan kişiler, yerler ve durumlar.",
       "goingWellSubtitle": "Hayatında iyi giden şeyler; örneğin bitirdiğin işler veya yaptığın zor konuşmalar.",
-      "helpsSubtitle": "Hayatında ve Theralink'te iyi geldiğini söylediğin şeyler.",
-      "focusTitle": "Odağın"
+      "helpsSubtitle": "Hayatında ve Theralink'te iyi geldiğini söylediğin şeyler."
     },
     "tabs": {
       "patterns": "Kalıplar",
@@ -2595,11 +2571,6 @@
     "tryIt": "Dene",
     "helpsGroups": {
       "exploring": "Hâlâ gözlemleniyor"
-    },
-    "goalProgress": {
-      "checkpointToday": "Bir sonraki kontrol noktanız bugün.",
-      "checkpointIn_one": "Sonraki kontrol noktası {{count}} gün sonra.",
-      "checkpointIn_other": "Sonraki kontrol noktası {{count}} gün sonra."
     },
     "dismissAriaLabel": "İlgili değil — bunu göstermeyi durdur",
     "dismissConfirmTitle": "İlgili değil mi?",
@@ -3577,15 +3548,13 @@
     "seeCompleted": "Tamamlanan adımları gör"
   },
   "lookBack": {
-    "month": "Ayın özeti",
     "title": "Geriye bak",
     "history": "Yazdığın ve yaptığın her şey",
     "historyHint": "Check-in'ler, yazılar, Anlar ve pratikler",
     "saved": "Kaydedilen pratikler",
     "savedHint": "Bitirip sakladığın egzersizler",
     "memory": "Thera'nın hatırladıkları",
-    "memoryHint": "Gör, değiştir veya sil",
-    "monthHint": "Son aya sakin bir bakış"
+    "memoryHint": "Gör, değiştir veya sil"
   },
   "weeklyCheckUp": {
     "support": {

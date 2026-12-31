@@ -31,6 +31,14 @@ export function sleepChange(days: Days, before: Days): keyof typeof SLEPT | null
   return change <= -0.2 ? 'better' : change >= 0.2 ? 'worse' : null;
 }
 
+export const NIGHTS = { well: 'You slept well on most nights.', poor: 'You slept badly on most nights.', mixed: 'Your nights went up and down.' };
+/** One sentence for a month's nights, or null before three of them are known. */
+export function nightsLine(days: Days): keyof typeof NIGHTS | null {
+  const known = [...days].filter((d) => d.slept);
+  if (known.length < 3) return null;
+  return share(known, (d) => d.slept === 'well') > 0.5 ? 'well' : share(known, (d) => d.slept === 'poor') > 0.5 ? 'poor' : 'mixed';
+}
+
 /** True when most hard days, and clearly more of them than of other days, followed a poor night. */
 export function hardAfterPoorNights(days: Days): boolean {
   const known = feltDays(days).filter((d) => d.slept);

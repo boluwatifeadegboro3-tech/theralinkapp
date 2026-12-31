@@ -973,32 +973,9 @@
       "lessonsDone": "Đã hoàn thành {{completed}}/{{total}} bài học"
     },
     "share": {
-      "title": "Chia sẻ với nhà trị liệu của bạn",
-      "body": "Gửi một bản tóm tắt ngắn về tình trạng hiện tại của bạn, để buổi trị liệu tiếp theo bắt đầu đúng chỗ.",
       "sentToast": "Đã gửi đến nhà trị liệu của bạn",
       "errorToast": "Không gửi được. Vui lòng thử lại sau một chút.",
-      "shared": "Đã chia sẻ",
-      "sending": "Đang gửi…",
-      "shareButton": "Chia sẻ bản tóm tắt này",
       "messageContent": "Bản tóm tắt tiến trình tôi muốn chia sẻ:\n\n{{summary}}"
-    },
-    "monthInReview": {
-      "title": "Tháng của bạn nhìn lại",
-      "subtitle": "Của riêng bạn để nhìn lại — không có gì ở đây rời khỏi ứng dụng trừ khi bạn chọn chia sẻ nó.",
-      "checkIns": "Lượt check-in đã lưu",
-      "mostPresent": "Xuất hiện nhiều nhất tháng này",
-      "searchCta": "Tìm kiếm theralinkapp.me",
-      "downloaded": "Đã tải xuống",
-      "downloadedDesc": "Tháng của bạn nhìn lại đã được lưu vào thiết bị của bạn.",
-      "couldNotShare": "Không thể chia sẻ",
-      "tryScreenshot": "Hãy thử chụp ảnh màn hình thay vào đó.",
-      "preparing": "Đang chuẩn bị…",
-      "shareMonth": "Chia sẻ tháng này",
-      "downloadImage": "Tải xuống dưới dạng hình ảnh",
-      "seeSection": "Xem tổng kết tháng của bạn",
-      "notEnoughData": "Chưa đủ lượt điểm danh trong tháng trước để tổng hợp đánh giá — hãy quay lại khi bạn đã ghi thêm vài lần.",
-      "daysWithEntry": "Số ngày bạn check-in",
-      "ofDays": "{{count}}/{{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Cảm ơn bạn — điều đó giúp chúng tôi cải thiện Theralink.",
@@ -2576,8 +2553,7 @@
       "changesSubtitle": "Bây giờ có gì khác so với trước.",
       "patternsSubtitle": "Những người, nơi chốn và tình huống cứ xuất hiện lại trong những gì bạn viết.",
       "goingWellSubtitle": "Những điều tốt đẹp trong cuộc sống của bạn, như việc bạn đã làm xong hay cuộc nói chuyện khó đã trải qua.",
-      "helpsSubtitle": "Những điều bạn nói là có ích, trong cuộc sống và trong Theralink.",
-      "focusTitle": "Trọng tâm của bạn"
+      "helpsSubtitle": "Những điều bạn nói là có ích, trong cuộc sống và trong Theralink."
     },
     "tabs": {
       "patterns": "Khuôn mẫu",
@@ -2595,11 +2571,6 @@
     "tryIt": "Thử ngay",
     "helpsGroups": {
       "exploring": "Vẫn đang tìm hiểu"
-    },
-    "goalProgress": {
-      "checkpointToday": "Mốc kiểm tra tiếp theo của bạn là hôm nay.",
-      "checkpointIn_one": "Mốc kiểm tra tiếp theo sau {{count}} ngày.",
-      "checkpointIn_other": "Mốc kiểm tra tiếp theo sau {{count}} ngày."
     },
     "dismissAriaLabel": "Không liên quan — ngừng hiển thị điều này",
     "dismissConfirmTitle": "Không liên quan?",
@@ -3554,15 +3525,13 @@
     "notCheckedIn": "không check-in"
   },
   "lookBack": {
-    "month": "Tháng của bạn nhìn lại",
     "title": "Nhìn lại",
     "history": "Mọi điều bạn đã viết và đã làm",
     "historyHint": "Check-in, bài viết, Khoảnh khắc và bài thực hành",
     "saved": "Bài thực hành đã lưu",
     "savedHint": "Bài tập bạn đã làm xong và giữ lại",
     "memory": "Những gì Thera ghi nhớ",
-    "memoryHint": "Xem, sửa hoặc xóa",
-    "monthHint": "Nhìn lại nhẹ nhàng tháng vừa qua"
+    "memoryHint": "Xem, sửa hoặc xóa"
   },
   "weeklyCheckUp": {
     "support": {
