@@ -2139,16 +2139,6 @@
     "saveErrorTitle": "Nie udało się zapisać",
     "saveErrorFallback": "Spróbuj ponownie."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Oczekiwanie na terapeutę",
-    "waitingOn_other": "Oczekiwanie na terapeutów",
-    "requestsSent_one": "Wysłałeś/aś 1 prośbę, na którą jeszcze nie odpowiedziano.",
-    "requestsSent_other": "Wysłałeś/aś {{count}} próśb, na które jeszcze nie odpowiedziano.",
-    "waitingOn_few": "Oczekiwanie na terapeutów",
-    "waitingOn_many": "Oczekiwanie na terapeutów",
-    "requestsSent_few": "Masz {{count}} wysłane prośby, które czekają jeszcze na odpowiedź.",
-    "requestsSent_many": "Masz {{count}} wysłanych próśb, które czekają jeszcze na odpowiedź."
-  },
   "day14RecheckModal": {
     "eyebrow": "Minęły dwa tygodnie",
     "title": "Co się zmieniło w ciągu ostatnich dwóch tygodni?",

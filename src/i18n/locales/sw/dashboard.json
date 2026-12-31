@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "Haikuweza kuhifadhiwa",
     "saveErrorFallback": "Tafadhali jaribu tena."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Inasubiri mtaalamu",
-    "waitingOn_other": "Inasubiri wataalamu",
-    "requestsSent_one": "Umetuma ombi 1 ambalo halijajibiwa bado.",
-    "requestsSent_other": "Umetuma maombi {{count}} ambayo hayajajibiwa bado."
-  },
   "day14RecheckModal": {
     "eyebrow": "Wiki mbili baadaye",
     "title": "Nini kimebadilika kwenye wiki mbili zilizopita?",

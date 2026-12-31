@@ -2121,12 +2121,6 @@
     "saveErrorFallback": "Lütfen tekrar dene.",
     "saveErrorTitle": "Kaydedilemedi"
   },
-  "connectionsCard": {
-    "waitingOn_one": "Bir terapist bekleniyor",
-    "requestsSent_one": "Henüz yanıtlanmamış 1 istek gönderdin.",
-    "requestsSent_other": "Henüz yanıtlanmamış {{count}} istek gönderdin.",
-    "waitingOn_other": "Terapistler bekleniyor"
-  },
   "day14RecheckModal": {
     "eyebrow": "İki hafta oldu",
     "title": "Son iki haftada neler değişti?",

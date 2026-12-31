@@ -2121,12 +2121,6 @@
     "saveErrorTitle": "Impossible d'enregistrer",
     "saveErrorFallback": "Veuillez réessayer."
   },
-  "connectionsCard": {
-    "waitingOn_one": "En attente d'un thérapeute",
-    "waitingOn_other": "En attente de thérapeutes",
-    "requestsSent_one": "Vous avez envoyé 1 demande qui n'a pas encore reçu de réponse.",
-    "requestsSent_other": "Vous avez envoyé {{count}} demandes qui n'ont pas encore reçu de réponse."
-  },
   "day14RecheckModal": {
     "eyebrow": "Deux semaines plus tard",
     "title": "Qu'est-ce qui a changé ces deux dernières semaines ?",

@@ -3,7 +3,6 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { CarePlanTab } from '@/components/client/CarePlanTab';
 import { readFunctionError } from '@/lib/functionError';
-import { InviteMyTherapistCard } from '@/components/invite/InviteMyTherapistCard';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useRef } from 'react';
 import { channelId } from '@/lib/realtime';
@@ -45,8 +44,7 @@ import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/a
 import { isToday } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
-import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
-import { ConnectionsPanel } from '@/pages/Connections';
+import { BeforeTherapist, WaitingRequests } from '@/components/client/BeforeTherapist';
 import { LoadFailed } from '@/components/common/LoadFailed';
 interface TherapistConnection {
   connectionId: string;
@@ -655,56 +653,7 @@ export default function MyTherapist() {
     );
   }
 
-  if (!connection && pendingInvite) {
-    return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 p-8 text-center">
-        <Clock className="h-12 w-12 text-muted-foreground" />
-        <h1 className="text-xl font-semibold">{t('myTherapist.invitationPending')}</h1>
-        <p className="text-muted-foreground max-w-sm">
-          {t('myTherapist.invitationPendingDesc', { name: pendingInvite.therapistName })}
-        </p>
-        <Button onClick={() => goBack()} variant="outline">
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          {t('actions.back')}
-        </Button>
-      </div>
-    );
-  }
-
-  if (!connection) {
-    return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 p-8 text-center">
-        <UserCheck className="h-12 w-12 text-muted-foreground" />
-        <h1 className="text-xl font-semibold">{t('myTherapist.noConnection')}</h1>
-        <p className="text-muted-foreground max-w-sm">{t('myTherapist.noConnectionDesc')}</p>
-        {/* One column for everything below, so the form, the folded list and Back
-            share an edge on tablets and computers instead of the form alone
-            stretching across the screen. */}
-        <div className="flex w-full justify-center">
-        <div className="w-full max-w-lg space-y-4">
-        {/* Invitations and connection requests (formerly "Your support") live here too. */}
-        <div className="space-y-3 text-left empty:hidden">
-          <PendingInvitationsCard />
-          <ConnectionsCard />
-        </div>
-        <div className="text-left"><InviteMyTherapistCard /></div>
-        {/* Requests and history (formerly the Connections page). */}
-        <details id="requests" open={typeof window !== 'undefined' && window.location.hash === '#requests'} className="group w-full rounded-2xl border border-border bg-card text-left">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-[15px] font-semibold text-foreground">
-            {t('myTherapist.requestsAndHistory', 'Requests and history')}
-            <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <div className="border-t border-border px-4 pb-4 pt-2"><ConnectionsPanel /></div>
-        </details>
-        </div>
-        </div>
-        <Button onClick={() => goBack()} variant="outline">
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          {t('actions.back')}
-        </Button>
-      </div>
-    );
-  }
+  if (!connection) return <BeforeTherapist onBack={() => goBack()} pendingName={pendingInvite?.therapistName} />;
 
   const initials = connection.therapistName
     .split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'T';
@@ -825,7 +774,7 @@ export default function MyTherapist() {
         {/* Invitations and connection requests (formerly "Your support"); each hides when empty. */}
         <div className="space-y-3 empty:hidden">
           <PendingInvitationsCard />
-          <ConnectionsCard />
+          <WaitingRequests />
         </div>
         {/* My therapists — only when there is more than one active connection */}
         {connections.length > 1 && (

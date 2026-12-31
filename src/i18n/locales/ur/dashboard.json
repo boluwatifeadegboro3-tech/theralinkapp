@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "محفوظ نہیں ہو سکا",
     "saveErrorFallback": "براہ کرم دوبارہ کوشش کریں۔"
   },
-  "connectionsCard": {
-    "waitingOn_one": "ایک معالج کا انتظار ہے",
-    "waitingOn_other": "معالجین کا انتظار ہے",
-    "requestsSent_one": "آپ نے 1 درخواست بھیجی ہے جس کا ابھی جواب نہیں آیا۔",
-    "requestsSent_other": "آپ نے {{count}} درخواستیں بھیجی ہیں جن کا ابھی جواب نہیں آیا۔"
-  },
   "day14RecheckModal": {
     "eyebrow": "دو ہفتے ہو گئے",
     "title": "آخری دو ہفتوں میں کیا بدلا؟",

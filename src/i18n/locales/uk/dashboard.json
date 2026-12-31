@@ -2139,16 +2139,6 @@
     "saveErrorTitle": "Не вдалося зберегти",
     "saveErrorFallback": "Будь ласка, спробуйте ще раз."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Очікування терапевта",
-    "waitingOn_other": "Очікування терапевтів",
-    "requestsSent_one": "Ви надіслали 1 запит, на який ще немає відповіді.",
-    "requestsSent_other": "Ви надіслали {{count}} запитів, на які ще немає відповіді.",
-    "waitingOn_few": "Очікуємо на терапевтів",
-    "waitingOn_many": "Очікуємо на терапевтів",
-    "requestsSent_few": "Надіслано {{count}} запити, на які ще немає відповіді.",
-    "requestsSent_many": "Надіслано {{count}} запитів, на які ще немає відповіді."
-  },
   "day14RecheckModal": {
     "eyebrow": "Минуло два тижні",
     "title": "Що змінилося за останні два тижні?",

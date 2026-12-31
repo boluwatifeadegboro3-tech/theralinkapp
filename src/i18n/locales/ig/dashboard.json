@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "Enweghị ike ichekwa",
     "saveErrorFallback": "Biko nwaa ọzọ."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Na-eche onye nduzi",
-    "waitingOn_other": "Na-eche ndị nduzi",
-    "requestsSent_one": "I zipuru arịrịọ 1 a zaghachibeghị.",
-    "requestsSent_other": "I zipuru arịrịọ {{count}} a zaghachibeghị."
-  },
   "day14RecheckModal": {
     "eyebrow": "Izu abụọ gara aga",
     "title": "Gịnị gbanwere n'izu abụọ gara aga?",

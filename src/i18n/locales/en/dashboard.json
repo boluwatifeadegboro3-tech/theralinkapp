@@ -2159,12 +2159,6 @@
     "saveErrorTitle": "Could not save",
     "saveErrorFallback": "Please try again."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Waiting on a therapist",
-    "waitingOn_other": "Waiting on therapists",
-    "requestsSent_one": "You've sent 1 request that hasn't been answered yet.",
-    "requestsSent_other": "You've sent {{count}} requests that haven't been answered yet."
-  },
   "day14RecheckModal": {
     "eyebrow": "Two weeks in",
     "title": "What's shifted in the last two weeks?",

@@ -2121,12 +2121,6 @@
     "saveErrorTitle": "Kon niet worden opgeslagen",
     "saveErrorFallback": "Probeer het opnieuw."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Wacht op een therapeut",
-    "waitingOn_other": "Wacht op therapeuten",
-    "requestsSent_one": "Je hebt 1 verzoek verstuurd dat nog niet is beantwoord.",
-    "requestsSent_other": "Je hebt {{count}} verzoeken verstuurd die nog niet zijn beantwoord."
-  },
   "day14RecheckModal": {
     "eyebrow": "Twee weken verder",
     "title": "Wat is er in de afgelopen twee weken veranderd?",

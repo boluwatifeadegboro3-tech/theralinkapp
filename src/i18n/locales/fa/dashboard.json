@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "ذخیره ممکن نشد",
     "saveErrorFallback": "لطفاً دوباره تلاش کنید."
   },
-  "connectionsCard": {
-    "waitingOn_one": "در انتظار یک درمانگر",
-    "waitingOn_other": "در انتظار درمانگران",
-    "requestsSent_one": "۱ درخواست فرستاده‌اید که هنوز پاسخ داده نشده است.",
-    "requestsSent_other": "{{count}} درخواست فرستاده‌اید که هنوز پاسخ داده نشده‌اند."
-  },
   "day14RecheckModal": {
     "eyebrow": "دو هفته گذشت",
     "title": "در دو هفتهٔ گذشته چه چیزی تغییر کرده است؟",

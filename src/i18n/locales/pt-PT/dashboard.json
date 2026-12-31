@@ -2122,12 +2122,6 @@
     "saveErrorTitle": "Não foi possível salvar",
     "saveErrorFallback": "Tente novamente."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Aguardando um terapeuta",
-    "waitingOn_other": "Aguardando terapeutas",
-    "requestsSent_one": "Você enviou 1 solicitação que ainda não foi respondida.",
-    "requestsSent_other": "Você enviou {{count}} solicitações que ainda não foram respondidas."
-  },
   "day14RecheckModal": {
     "eyebrow": "Duas semanas depois",
     "title": "O que mudou nas últimas duas semanas?",

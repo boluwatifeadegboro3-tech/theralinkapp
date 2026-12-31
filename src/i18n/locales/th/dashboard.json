@@ -2119,12 +2119,6 @@
     "saveErrorTitle": "บันทึกไม่สำเร็จ",
     "saveErrorFallback": "กรุณาลองใหม่อีกครั้ง"
   },
-  "connectionsCard": {
-    "waitingOn_one": "กำลังรอนักบำบัด",
-    "waitingOn_other": "กำลังรอนักบำบัด",
-    "requestsSent_one": "คุณส่งคำขอ 1 รายการที่ยังไม่ได้รับคำตอบ",
-    "requestsSent_other": "คุณส่งคำขอ {{count}} รายการที่ยังไม่ได้รับคำตอบ"
-  },
   "day14RecheckModal": {
     "eyebrow": "ผ่านมาสองสัปดาห์แล้ว",
     "title": "อะไรเปลี่ยนแปลงไปในช่วงสองสัปดาห์ที่ผ่านมา?",

@@ -2119,12 +2119,6 @@
     "saveErrorTitle": "Tidak dapat menyimpan",
     "saveErrorFallback": "Silakan coba lagi."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Menunggu terapis",
-    "waitingOn_other": "Menunggu terapis",
-    "requestsSent_one": "Anda telah mengirim 1 permintaan yang belum dijawab.",
-    "requestsSent_other": "Anda telah mengirim {{count}} permintaan yang belum dijawab."
-  },
   "day14RecheckModal": {
     "eyebrow": "Sudah dua minggu",
     "title": "Apa yang telah berubah dalam dua minggu terakhir?",

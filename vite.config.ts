@@ -64,7 +64,7 @@ const FIRST_FILES: Record<string, { page: string; photo?: string; phonePhoto?: s
   "/get-help": { page: "GetHelp" },
   "/emergency-calm": { page: "EmergencyCalm" },
   "/mental-health": { page: "MentalHealthHub", photo: "auth-misty-river.webp" },
-  "/mental-health-app": { page: "MentalHealthApp" },
+  "/mental-health-app": { page: "MentalHealthApp", photo: "landing-hero-forest.webp", phonePhoto: "landing-hero-forest-phone.webp" },
   "/library": { page: "Library" },
 };
 

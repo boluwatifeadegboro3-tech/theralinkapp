@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "儲存失敗",
     "saveErrorFallback": "請重試。"
   },
-  "connectionsCard": {
-    "waitingOn_one": "正在等待一位治療師回應",
-    "waitingOn_other": "正在等待幾位治療師回應",
-    "requestsSent_one": "您傳送的 1 條請求尚未得到回應。",
-    "requestsSent_other": "您傳送的 {{count}} 條請求尚未得到回應。"
-  },
   "day14RecheckModal": {
     "eyebrow": "兩週過去了",
     "title": "過去兩週有什麼變化嗎？",

@@ -2161,20 +2161,6 @@
     "saveErrorTitle": "تعذّر الحفظ",
     "saveErrorFallback": "يرجى المحاولة مرة أخرى."
   },
-  "connectionsCard": {
-    "waitingOn_one": "بانتظار معالج",
-    "waitingOn_other": "بانتظار معالجين",
-    "requestsSent_one": "أرسلت طلباً واحداً لم يُجب عليه بعد.",
-    "requestsSent_other": "أرسلت {{count}} طلبات لم يُجب عليها بعد.",
-    "waitingOn_zero": "بانتظار المعالجين",
-    "waitingOn_two": "بانتظار معالجَين",
-    "waitingOn_few": "بانتظار المعالجين",
-    "waitingOn_many": "بانتظار المعالجين",
-    "requestsSent_zero": "الطلبات التي أرسلتها ولم يُرد عليها بعد: {{count}}.",
-    "requestsSent_two": "أرسلت طلبين لم يُرد عليهما بعد.",
-    "requestsSent_few": "أرسلت {{count}} طلبات لم يُرد عليها بعد.",
-    "requestsSent_many": "أرسلت {{count}} طلبًا لم يُرد عليها بعد."
-  },
   "day14RecheckModal": {
     "eyebrow": "بعد أسبوعين",
     "title": "ما الذي تغيّر في الأسبوعين الماضيين؟",

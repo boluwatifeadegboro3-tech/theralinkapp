@@ -1857,12 +1857,6 @@
     "moodValue": "मूड {{value}}/10",
     "stressValue": "तनाव {{value}}/10"
   },
-  "connectionsCard": {
-    "requestsSent_one": "आपने 1 अनुरोध भेजा है जिसका अभी तक जवाब नहीं आया।",
-    "requestsSent_other": "आपने {{count}} अनुरोध भेजे हैं जिनका अभी तक जवाब नहीं आया।",
-    "waitingOn_one": "एक थेरेपिस्ट का इंतज़ार",
-    "waitingOn_other": "थेरेपिस्ट का इंतज़ार"
-  },
   "dashboardPage": {
     "dailyReflection": "दैनिक चिंतन",
     "rightNow": "पल",
