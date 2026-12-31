@@ -6,11 +6,13 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, CheckCircle2, XCircle, Mail, MessageCircle, ListChecks, LifeBuoy, Lock, Link2 } from 'lucide-react';
+import { ArrowLeft, Mail, MessageCircle, ListChecks, LifeBuoy, Lock, Link2 } from 'lucide-react';
+import lake from '@/assets/auth-forest-lake.webp';
 import heroPhoto from '@/assets/therapist-workspace-hero.webp';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { BrandLoader } from '@/components/BrandLoader';
-import { InvitationProblem } from '@/components/connection/InvitationProblem';
+import { PausableLink } from '@/components/layout/PausableLink';
+import { InvitationProblem, INVITATION_SECOND } from '@/components/connection/InvitationProblem';
 import { SharingChoiceForm } from '@/components/connection/SharingChoiceForm';
 import { getSharingChoice } from '@/lib/sharingChoice';
 import { WhatYourTherapistSees, saveShareHistoryChoice } from '@/components/connection/WhatYourTherapistSees';
@@ -19,6 +21,14 @@ import { storePendingInvite, clearPendingInvite } from '@/lib/invitation';
 import { markRouteGone } from '@/lib/navStack';
 import { useSay } from '@/i18n/plain';
 
+/** What a therapist reads when they open an invitation they sent. */
+const SENT_TITLE: Record<string, string> = {
+  pending: 'Waiting for a reply',
+  accepted: 'They accepted your invitation',
+  declined: 'They declined your invitation',
+  expired: 'This invitation has run out',
+  cancelled: 'You cancelled this invitation',
+};
 
 type VerifyRow = {
   invitation_id: string;
@@ -265,6 +275,42 @@ export default function Invitation() {
           : <Button onClick={() => navigate('/auth?mode=signup')} className={wide}>{t('invitationPage.signUp', 'Sign up')}</Button>);
   }
 
+  if (ui.kind === 'declined') {
+    return <InvitationProblem title={t('invitationPage.declinedTitle')} body={t('invitationPage.declinedBody', { name: ui.invite.therapist_display_name })} action={home} onBack={() => goBack()}
+      second={<PausableLink to="/therapists" className={INVITATION_SECOND}>{say('Find another therapist')}</PausableLink>} />;
+  }
+  if (ui.kind === 'sender-view') {
+    const waiting = ui.invite.status === 'pending';
+    const copy = async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        toast({ title: t('invitationPage.inviteLinkCopied'), description: t('invitationPage.shareDirectly') });
+      } catch {
+        toast({ title: t('invitationPage.couldNotCopyLink'), variant: 'destructive' });
+      }
+    };
+    const clients = '/therapist?view=clients';
+    return <InvitationProblem title={say(SENT_TITLE[ui.invite.status] ?? SENT_TITLE.pending)} onBack={() => goBack()}
+      body={<>{t('invitationPage.senderViewSentTo')} <strong className="break-all font-semibold text-foreground">{ui.invite.invited_email}</strong></>}
+      action={waiting ? <Button className={wide} onClick={() => void copy()}>{t('invitationPage.copyInviteLink')}</Button> : <Button className={wide} onClick={() => navigate(clients)}>{t('invitationPage.backToClients')}</Button>}
+      second={waiting ? <button type="button" className={INVITATION_SECOND} onClick={() => navigate(clients)}>{t('invitationPage.backToClients')}</button> : undefined} />;
+  }
+  if (ui.kind === 'accepted') {
+    return (
+      <main className="min-h-screen bg-background pb-12">
+        <img src={lake} alt="" width={900} height={1575} className="h-[190px] w-full object-cover sm:h-60" />
+        <div className="mx-auto max-w-md px-6 pt-6">
+          <h1 className="font-display text-[32px] leading-tight text-foreground">{t('invitationPage.connectedTitle')}</h1>
+          <AfterAccepting name={ui.invite.therapist_display_name}>
+            <p className="mt-2 text-[16px] text-muted-foreground">{say('You can start a check-in or review your connection.')}</p>
+            <Button className={`mt-6 ${wide}`} onClick={() => navigate('/check-in', { replace: true })}>{say('Do my first check-in')}</Button>
+            <button type="button" className={INVITATION_SECOND} onClick={() => navigate('/my-therapist', { replace: true })}>{t('invitationPage.openMyTherapist')}</button>
+          </AfterAccepting>
+        </div>
+      </main>
+    );
+  }
+
   const usesHeader = ui.kind === 'login-required' || ui.kind === 'email-mismatch' || ui.kind === 'ready' || ui.kind === 'busy';
   return (
     <div className="min-h-screen bg-background pb-28 md:pb-10">
@@ -332,37 +378,6 @@ export default function Invitation() {
             </InviteHeader>
           )}
 
-          {ui.kind === 'sender-view' && (
-            <div className="space-y-4 text-center">
-              <Mail className="h-9 w-9 text-primary mx-auto" />
-              <div className="space-y-1">
-                <p className="text-sm text-muted-foreground">{t('invitationPage.senderViewSentTo')}</p>
-                <p className="font-medium break-all">{ui.invite.invited_email}</p>
-                <p className="text-xs text-muted-foreground">
-                  {ui.invite.status === 'pending' ? t('invitationPage.senderViewAwaiting') : ui.invite.status}
-                </p>
-              </div>
-              <div className="space-y-2">
-                <Button
-                  className="w-full"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(window.location.href);
-                      toast({ title: t('invitationPage.inviteLinkCopied'), description: t('invitationPage.shareDirectly') });
-                    } catch {
-                      toast({ title: t('invitationPage.couldNotCopyLink'), variant: 'destructive' });
-                    }
-                  }}
-                >
-                  {t('invitationPage.copyInviteLink')}
-                </Button>
-                <Button variant="outline" className="w-full" onClick={() => navigate('/therapist?view=clients')}>
-                  {t('invitationPage.backToClients')}
-                </Button>
-              </div>
-            </div>
-          )}
-
           {ui.kind === 'email-mismatch' && (
             <InviteHeader invite={ui.invite}>
               <div className="flex items-start gap-2 p-3 rounded-lg bg-muted/50 border border-border">
@@ -414,29 +429,6 @@ export default function Invitation() {
               </div>
             </InviteHeader>
           )}
-
-          {ui.kind === 'accepted' && (
-            <div className="text-center space-y-3">
-              <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
-              <h2 className="text-lg font-semibold">{t('invitationPage.connectedTitle')}</h2>
-              <AfterAccepting>
-                <p className="text-sm text-muted-foreground">{say('You can start a check-in or review your connection.')}</p>
-                <Button className="w-full" onClick={() => navigate('/check-in', { replace: true })}>{say('Do my first check-in')}</Button>
-                <Button variant="outline" className="w-full" onClick={() => navigate('/my-therapist', { replace: true })}>{t('invitationPage.openMyTherapist')}</Button>
-              </AfterAccepting>
-            </div>
-          )}
-
-          {ui.kind === 'declined' && (
-            <div className="text-center space-y-3">
-              <XCircle className="h-10 w-10 text-muted-foreground mx-auto" />
-              <h2 className="text-lg font-semibold">{t('invitationPage.declinedTitle')}</h2>
-              <p className="text-sm text-muted-foreground">
-                {t('invitationPage.declinedBody', { name: ui.invite.therapist_display_name })}
-              </p>
-              <Button variant="outline" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>
-            </div>
-          )}
         </div>
       </div>
     </div>
@@ -444,8 +436,8 @@ export default function Invitation() {
 }
 
 /** Asks what to share straight after connecting, then shows what comes next. */
-function AfterAccepting({ children }: { children: React.ReactNode }) {
-  const { t } = useTranslation('dashboard');
+function AfterAccepting({ name, children }: { name: string; children: React.ReactNode }) {
+  const say = useSay();
   const [ask, setAsk] = useState<{ hasSaved: boolean } | null | undefined>(undefined);
   useEffect(() => {
     let alive = true;
@@ -455,11 +447,8 @@ function AfterAccepting({ children }: { children: React.ReactNode }) {
   if (ask === undefined) return <BrandLoader className="mx-auto h-6 w-6" />;
   if (!ask) return <>{children}</>;
   return (
-    <div className="space-y-4">
-      <div className="space-y-1.5">
-        <h3 className="font-display text-[24px] leading-tight text-foreground">{t('sharingChoice.title', 'What can your therapist see?')}</h3>
-        <p className="text-[15px] leading-relaxed text-muted-foreground">{t('sharingChoice.intro', "You're connected, and nothing is shared yet. Sharing helps them understand your week. You can change this at any time in Privacy.")}</p>
-      </div>
+    <div className="space-y-5">
+      <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">{say('Nothing is shared yet. What can {{name}} see?', { name })}</p>
       <SharingChoiceForm hasSaved={ask.hasSaved} onDone={() => setAsk(null)} onLater={() => setAsk(null)} />
     </div>
   );

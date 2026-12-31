@@ -1310,13 +1310,6 @@
       "title": "Watanka cikin bita",
       "subtitle": "Naka don kallon baya. Babu komai da yake fita daga manhajar sai dai ka zaɓi raba shi.",
       "checkIns": "Rajistocin da aka ajiye",
-      "longestStreak": "Jeri Mafi Tsawo",
-      "day": "rana {{count}}",
-      "days": "ranaku {{count}}",
-      "wellbeingScore": "Makinka na {{month}}",
-      "scoreInfo": "Daga yanayin rai, barci, ƙarfi da matsin lambarka da aka rubuta wannan wata, an ƙimanta kuma an auna zuwa 100.",
-      "steadierDays": "Ranaku masu natsuwa fiye",
-      "harderDays": "Ranaku masu wahala fiye",
       "mostPresent": "Abin da ya fi bayyana a wannan watan",
       "searchCta": "Bincika theralinkapp.me",
       "downloaded": "An Sauke",
@@ -1329,10 +1322,7 @@
       "seeSection": "Duba watanka cikin bita",
       "notEnoughData": "Babu rajistocin da aka rubuta wannan wata ko wanda ya gabata tukuna. Bitar ka na cika da zarar ka yi rajista.",
       "daysWithEntry": "Kwanakin da ka yi rajista",
-      "ofDays": "{{count}} cikin {{total}}",
-      "scoreInfoShort": "Cikin 100, daga makin yanayin rai, barci, kuzari da matsin lambarka.",
-      "goodDays": "Kwanaki masu kyau (yanayin rai 7 ko fiye)",
-      "hardDays": "Kwanaki masu wuya (yanayin rai 4 ko ƙasa)"
+      "ofDays": "{{count}} cikin {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Na gode. Hakan na taimaka mana inganta Theralink.",
@@ -2631,52 +2621,11 @@
     "inProgress": "Ana Ci Gaba"
   },
   "growthPage": {
-    "title": "Hoto mai tsabta na yadda kake",
-    "eyebrow": "Lafiyar Raini",
-    "intro": "An gina shi daga abin da ka ajiye, abin da ka gwada, da abin da ka ce ya taimaka. Ba a taɓa kwatanta da wani dabam ba.",
-    "timeRangeAriaLabel": "Zangon lokaci",
-    "ranges": {
-      "7d": "Kwana 7",
-      "30d": "Kwana 30",
-      "90d": "Kwana 90",
-      "1y": "Shekara 1"
-    },
-    "rhythmLabels": {
-      "steady": "rana mai kyau",
-      "mixed": "rana gauraye",
-      "hard": "rana mai wahala",
-      "activity": "aiki da aka ajiye",
-      "empty": "babu komai da aka ajiye"
-    },
-    "rhythmAriaLabel": "Yanayin lafiyar raini da aka ajiye, daga {{start}} zuwa yau",
-    "legend": {
-      "goodDay": "Rana Mai Kyau",
-      "mixedDay": "Rana Gauraye",
-      "hardDay": "Rana Mai Wahala",
-      "savedNoMood": "An ajiye, babu yanayin rai da aka rubuta",
-      "worthNoticing": "Ya Cancanci Lura",
-      "recurring": "Yana Maimaitawa",
-      "earlyWatching": "Da Wuri, Har Yanzu Ana Kallo",
-      "goingWellShowingUp": "Ci Gaba Da Zuwa"
-    },
-    "lastPeriod": "{{range}} na ƙarshe",
-    "savedEntries": "Shigarwoyi {{count}} da aka ajiye a wannan zangon",
-    "savedEntry": "Shigarwa {{count}} da aka ajiye a wannan zangon",
-    "mentionedOn": "An ambata a",
-    "timesCount": "Lokuta {{count}}",
-    "seeMorePatterns_one": "Abu {{count}} fiye ya zo aƙalla sau biyu: {{labels}}",
-    "seeMorePatterns_other": "Abubuwa {{count}} fiye sun zo aƙalla sau biyu: {{labels}}",
     "sections": {
-      "changesTitle": "Me Ke Canzawa",
       "changesSubtitle": "Abin da ya bambanta yanzu idan aka kwatanta da da.",
-      "patternsTitle": "Alamu",
       "patternsSubtitle": "Mutane, wurare da yanayin da ke yawan fitowa a cikin abin da kake rubutawa.",
-      "goingWellTitle": "Me Ke Tafiya Daidai",
       "goingWellSubtitle": "Abubuwan da suka tafi da kyau a rayuwarka, kamar ayyukan da ka gama ko maganganu masu wuya da ka yi.",
-      "helpsTitle": "Abin Da Yake Taimakawa",
       "helpsSubtitle": "Abubuwan da ka ce sun taimaka, a rayuwarka da a Theralink.",
-      "combinedPatternsTitle": "Me Ke Ci Gaba Da Bayyana",
-      "comparedTitle": "An Kwatanta Da Zangon Da Ya Gabata",
       "focusTitle": "Mayar Hankalinka"
     },
     "tabs": {
@@ -2685,82 +2634,27 @@
       "changing": "Ana Canzawa",
       "helps": "Taimako"
     },
-    "changeStatus": {
-      "flat": "Ana Riƙewa Daidai",
-      "good": "Ana Motsawa A Hankali",
-      "worth": "Ya Cancanci Lura"
-    },
     "learning": {
-      "changes": "Ƴan rajistoci fiye tare da yanayin rai, barci, matsin lamba ko ƙarfi za su bayyana canje-canje a nan.",
       "patterns": "Batutuwan da suke maimaitawa za su bayyana bayan abu guda ya zo fiye da sau daya.",
       "goingWell": "Lokuta masu natsuwa fiye, masu tsayawa fiye za su bayyana a nan da zarar guda daya ya zo fiye da sau daya.",
       "helps": "Kammala mataki kuma faɗi yadda ya ji. Theralink za ta kira wani abu mai amfani ne kawai idan ra'ayinka ya goyi bayansa.",
-      "carrying": "Da zarar ka rubuta ƴan rajistoci game da abu guda da kake ɗauke dashi, wannan zai nuna yadda yake canzawa.",
       "changingEmpty": "Babu abin da za a nuna tukuna. Da zarar ka yi rajista ƴan lokuta a fadin zango biyu, ko ka riƙe hali na ci gaba na makonni biyu, abin da ke canzawa gareka zai bayyana a nan."
-    },
-    "carrying": {
-      "title": "Abin da ya canza don abin da kake ɗauke dashi"
-    },
-    "habitImpact": {
-      "title": "Tun lokacin da ka fara bibiyar wannan"
     },
     "doItNow": "Yi Shi Yanzu",
     "tryIt": "Gwada Shi",
     "helpsGroups": {
-      "proven": "An Tabbatar Gareka",
       "exploring": "Har Yanzu Ana Gano"
     },
-    "rhythmTruncatedNote": "Ana nuna ranaku {{shown}} na kwanan nan daga {{total}} a wannan zangon.",
-    "atAGlance": {
-      "whatsHappening": "Abin da yake faruwa",
-      "whatHelpsYou": "Abin da yake taimaka maka",
-      "whatToDoNext": "Abin da zai yi na gaba",
-      "doItAgain": "Yi \"{{label}}\" kuma",
-      "tryItAgain": "Gwada \"{{label}}\" kuma",
-      "doACheckIn": "Yi Rajista",
-      "notEnoughYet": "Babu isashen bayani tukuna don faɗi. Ƙimanta yadda abubuwa suka ji bayan atisaye kuma wannan zai cika.",
-      "nothingStandsOut": "Babu abin da ya fito tukuna daga abin da ka ƙimanta."
-    },
-    "scoreCard": {
-      "title": "Makin Lafiyar Rai",
-      "vsPrevious": "idan an kwatanta da {{range}} na baya",
-      "description": "Maki daga 0–100 na yadda ka auna yadda kake ji, matsin lamba, barci, rayuwar yau da kullum da jurewa, matsakaicinsu a wannan zangon."
-    },
-    "moodTrend": {
-      "title": "Yanayin Rai Cikin Lokaci",
-      "notEnoughData": "Babu isashen rajistar yanayin rai tukuna don zana yanayi.",
-      "tooltip": "Yanayin Rai: {{score}}/10",
-      "sessionDay": "Ranaku da aka yiwa alama suna da zaman jiyya",
-      "dotLegend": "Ranar da ka yi rajista",
-      "avgLegend": "Matsakaicinka ({{avg}})"
-    },
-    "streak": {
-      "none": "Yi rajista yau don fara jeri.",
-      "days": "jeri na kwana {{count}}",
-      "nextMilestone": "{{count}} fiye zuwa alamar kwana {{milestone}}"
-    },
-    "focus": {
-      "noneTitle": "Saita mayar hankali don bibiyar ci gaba na gaskiya",
-      "noneBody": "Zaɓi sashe guda don aiki akai kuma za mu bibiyi motsinka idan an kwatanta da inda ka fara."
-    },
     "goalProgress": {
-      "sinceArea": "tun lokacin da ka fara akan {{area}}",
       "checkpointToday": "Alamarka ta gaba ita ce yau.",
       "checkpointIn_one": "Alamar gaba a cikin rana {{count}}.",
       "checkpointIn_other": "Alamar gaba a cikin ranaku {{count}}."
     },
-    "showMoreExploring_one": "Nuna {{count}} fiye",
-    "showMoreExploring_other": "Nuna {{count}} fiye",
-    "oftenComesUpWith": "Sau da yawa yana zuwa tare da: {{labels}}",
     "dismissAriaLabel": "Ba shi da dangantaka, tsayar da nuna wannan",
     "dismissConfirmTitle": "Ba shi da dangantaka?",
     "dismissConfirmBody": "Theralink bazai ƙara kawo wannan ba sai dai ka ambace shi kanka.",
     "dismissCancel": "Soke",
     "dismissConfirmAction": "Ba shi da dangantaka",
-    "redesign": {
-      "title": "Ci gaba",
-      "subtitlePlain": "Yadda ka kasance, daga rajistocinka."
-    },
     "showMore": "Nuna ƙarin {{count}}"
   },
   "historyPage": {

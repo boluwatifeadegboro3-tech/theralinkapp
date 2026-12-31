@@ -985,11 +985,6 @@
     "monthInReview": {
       "title": "Il tuo mese in rassegna",
       "checkIns": "Check-in salvati",
-      "longestStreak": "Serie più lunga",
-      "day": "{{count}} giorno",
-      "days": "{{count}} giorni",
-      "avgMood": "Umore medio",
-      "avgStress": "Stress medio",
       "mostPresent": "Più presente questo mese",
       "downloaded": "Scaricato",
       "downloadedDesc": "Il tuo riepilogo mensile è stato salvato sul tuo dispositivo.",
@@ -999,18 +994,11 @@
       "shareMonth": "Condividi questo mese",
       "downloadImage": "Scarica come immagine",
       "subtitle": "Tuo da rivedere — nulla qui esce dall'app a meno che tu non scelga di condividerlo.",
-      "wellbeingScore": "Il tuo punteggio di {{month}}",
-      "scoreInfo": "Dal tuo umore, sonno, energia e stress registrati questo mese, mediati e riportati su una scala fino a 100.",
-      "steadierDays": "Giorni più stabili",
-      "harderDays": "Giorni più difficili",
       "searchCta": "Cerca theralinkapp.me",
       "seeSection": "Vedi il riepilogo del tuo mese",
       "notEnoughData": "Non ci sono ancora abbastanza check-in del mese scorso per creare un riepilogo — torna quando ne avrai registrati alcuni.",
       "daysWithEntry": "Giorni in cui hai fatto il check-in",
-      "ofDays": "{{count}} di {{total}}",
-      "scoreInfoShort": "Su 100, in base alle tue valutazioni di umore, sonno, energia e stress.",
-      "goodDays": "Giorni buoni (umore da 7 in su)",
-      "hardDays": "Giorni difficili (umore 4 o meno)"
+      "ofDays": "{{count}} di {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Grazie — questo ci aiuta a migliorare Theralink.",
@@ -2584,51 +2572,11 @@
     "inProgress": "In corso"
   },
   "growthPage": {
-    "title": "Una visione più chiara di come sei stato",
-    "eyebrow": "Il tuo benessere mentale",
-    "intro": "Costruito da ciò che salvi, ciò che provi e ciò che dici ti abbia aiutato. Mai confrontato con nessun altro.",
-    "ranges": {
-      "7d": "7 giorni",
-      "30d": "30 giorni",
-      "90d": "90 giorni",
-      "1y": "1 anno"
-    },
-    "rhythmLabels": {
-      "steady": "buona giornata",
-      "mixed": "giornata mista",
-      "hard": "giornata più difficile",
-      "activity": "attività salvata",
-      "empty": "niente salvato"
-    },
-    "rhythmAriaLabel": "Il tuo ritmo di benessere salvato, da {{start}} a oggi",
-    "legend": {
-      "goodDay": "Buona giornata",
-      "mixedDay": "Giornata mista",
-      "hardDay": "Giornata difficile",
-      "savedNoMood": "Salvato, nessun umore registrato",
-      "worthNoticing": "Vale la pena notarlo",
-      "recurring": "Ricorrente",
-      "earlyWatching": "Presto — ancora in osservazione",
-      "goingWellShowingUp": "Continua a comparire"
-    },
-    "lastPeriod": "Ultimi {{range}}",
-    "savedEntries": "{{count}} voci salvate in questo periodo",
-    "savedEntry": "{{count}} voce salvata in questo periodo",
-    "mentionedOn": "Menzionato il",
-    "timesCount": "{{count}} volte",
-    "seeMorePatterns_one": "{{count}} altra cosa è emersa almeno due volte: {{labels}}",
-    "seeMorePatterns_other": "{{count}} altre cose sono emerse almeno due volte: {{labels}}",
     "sections": {
-      "changesTitle": "Cosa sta cambiando",
       "changesSubtitle": "Cosa è diverso ora rispetto a prima.",
-      "patternsTitle": "Schemi",
       "patternsSubtitle": "Persone, luoghi e situazioni che tornano spesso in ciò che scrivi.",
-      "goingWellTitle": "Cosa va bene",
       "goingWellSubtitle": "Cose andate bene nella tua vita, come compiti portati a termine o conversazioni difficili affrontate.",
-      "helpsTitle": "Cosa aiuta",
       "helpsSubtitle": "Cose che hai detto che ti hanno aiutato, nella tua vita e in Theralink.",
-      "combinedPatternsTitle": "Cosa continua a emergere",
-      "comparedTitle": "Rispetto al periodo precedente",
       "focusTitle": "Il tuo obiettivo"
     },
     "tabs": {
@@ -2637,83 +2585,27 @@
       "changing": "Cambiamenti",
       "helps": "Aiuta"
     },
-    "changeStatus": {
-      "flat": "Stabile",
-      "good": "Si muove delicatamente",
-      "worth": "Vale la pena notarlo"
-    },
     "learning": {
-      "changes": "Qualche altro check-in con umore, sonno, stress o energia renderà visibili i cambiamenti qui.",
       "patterns": "I temi ricorrenti appariranno dopo che la stessa cosa si presenta più di una volta.",
       "goingWell": "I momenti più calmi e stabili appariranno qui dopo che lo stesso si presenta più di una volta.",
       "helps": "Completa un'azione e dì come ti sei sentito. Theralink definirà qualcosa come utile solo quando il tuo feedback lo conferma.",
-      "carrying": "Dopo aver registrato alcuni check-in sulla stessa cosa che stai portando, qui vedrai come sta cambiando.",
       "changingEmpty": "Ancora nulla da mostrare — dopo aver fatto check-in alcune volte in due periodi diversi, o portato avanti un'abitudine per un paio di settimane, qui vedrai cosa sta cambiando per te."
     },
     "doItNow": "Fallo ora",
     "tryIt": "Provalo",
     "helpsGroups": {
-      "proven": "Dimostrato efficace per te",
       "exploring": "Ancora in valutazione"
     },
-    "timeRangeAriaLabel": "Intervallo di tempo",
-    "rhythmTruncatedNote": "Mostra gli ultimi {{shown}} giorni su {{total}} di questo periodo.",
-    "atAGlance": {
-      "whatsHappening": "Cosa sta succedendo",
-      "whatHelpsYou": "Cosa ti aiuta",
-      "whatToDoNext": "Cosa fare ora",
-      "doItAgain": "Rifai \"{{label}}\"",
-      "tryItAgain": "Riprova \"{{label}}\"",
-      "doACheckIn": "Fai un check-in",
-      "notEnoughYet": "Non ci sono ancora abbastanza dati. Valuta come ti sei sentito dopo un esercizio e questo si riempirà.",
-      "nothingStandsOut": "Niente di particolare emerge ancora dalle tue valutazioni."
-    },
-    "scoreCard": {
-      "title": "Punteggio di benessere",
-      "vsPrevious": "rispetto ai {{range}} precedenti",
-      "description": "Una lettura da 0 a 100 di come hai valutato sentimenti, stress, sonno, vita quotidiana e capacità di far fronte, in media su questo periodo."
-    },
-    "moodTrend": {
-      "title": "Umore nel tempo",
-      "notEnoughData": "Non ci sono ancora abbastanza check-in sull'umore per mostrare una tendenza.",
-      "tooltip": "Umore: {{score}}/10",
-      "sessionDay": "I giorni contrassegnati avevano una sessione di terapia",
-      "dotLegend": "Un giorno in cui hai fatto il check-in",
-      "avgLegend": "La tua media ({{avg}})"
-    },
-    "streak": {
-      "none": "Fai un check-in oggi per iniziare una serie.",
-      "days": "Serie di {{count}} giorni",
-      "nextMilestone": "Ancora {{count}} per raggiungere il traguardo di {{milestone}} giorni"
-    },
-    "focus": {
-      "noneTitle": "Imposta un obiettivo per vedere progressi reali",
-      "noneBody": "Scegli un'area su cui lavorare e seguiremo i tuoi cambiamenti rispetto al punto di partenza."
-    },
     "goalProgress": {
-      "sinceArea": "da quando hai iniziato con {{area}}",
       "checkpointToday": "Il tuo prossimo traguardo è oggi.",
       "checkpointIn_one": "Prossimo traguardo tra {{count}} giorno.",
       "checkpointIn_other": "Prossimo traguardo tra {{count}} giorni."
-    },
-    "showMoreExploring_one": "Mostra altri {{count}}",
-    "showMoreExploring_other": "Mostra altri {{count}}",
-    "oftenComesUpWith": "Spesso si presenta insieme a: {{labels}}",
-    "carrying": {
-      "title": "Cosa è cambiato per ciò che stai portando"
-    },
-    "habitImpact": {
-      "title": "Da quando hai iniziato a monitorarlo"
     },
     "dismissAriaLabel": "Non rilevante — smetti di mostrarlo",
     "dismissConfirmTitle": "Non rilevante?",
     "dismissConfirmBody": "Theralink non ne parlerà più a meno che tu non lo menzioni di nuovo.",
     "dismissCancel": "Annulla",
     "dismissConfirmAction": "Non rilevante",
-    "redesign": {
-      "title": "Progressi",
-      "subtitlePlain": "Come è andata, in base ai tuoi check-in."
-    },
     "showMore": "Mostra altri {{count}}"
   },
   "historyPage": {

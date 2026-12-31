@@ -4,11 +4,14 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
 
-/** One calm page for every invitation that cannot be used: what happened, what to do, and a way to write to us. */
-export function InvitationProblem({ title, body, action, onBack }: {
+export const INVITATION_SECOND = 'mt-3 flex min-h-11 w-full items-center justify-center rounded-lg text-[16px] font-semibold text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-foreground';
+
+/** One calm page for an invitation with nothing left to answer: what happened, what to do, and a second way on (writing to us, unless `second` says otherwise). */
+export function InvitationProblem({ title, body, action, second, onBack }: {
   title: string;
   body: ReactNode;
   action: ReactNode;
+  second?: ReactNode;
   onBack: () => void;
 }) {
   const say = useSay();
@@ -28,9 +31,7 @@ export function InvitationProblem({ title, body, action, onBack }: {
           <h1 className="font-display text-[32px] leading-tight text-foreground">{title}</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{body}</p>
           <div className="mt-8">{action}</div>
-          <Link to="/contact" className="mt-3 flex min-h-11 items-center justify-center text-[16px] font-semibold text-forest dark:text-foreground">
-            {say('Write to us')}
-          </Link>
+          {second ?? <Link to="/contact" className={INVITATION_SECOND}>{say('Write to us')}</Link>}
         </div>
       </div>
     </main>

@@ -3,6 +3,7 @@ import { Eye } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { CardHeader } from '@/components/growth/CardHeader';
+import { LoadFailed } from '@/components/common/LoadFailed';
 import { mirrorInsights } from '@/lib/dailyRhythm';
 import { useSay } from '@/i18n/plain';
 
@@ -10,7 +11,7 @@ import { useSay } from '@/i18n/plain';
 export function MirrorCard() {
   const say = useSay();
   const { user } = useAuth();
-  const { data: records } = useQuery({
+  const { data: records, isError, refetch } = useQuery({
     queryKey: ['mirror-records', user?.id],
     enabled: !!user,
     queryFn: async () => {
@@ -19,9 +20,12 @@ export function MirrorCard() {
         supabase.from('check_ins').select('created_at, stress_int, mood_int').eq('user_id', user!.id).gte('created_at', since).limit(600),
         supabase.from('action_completions').select('action_title, action_source, found_helpful').eq('user_id', user!.id).gte('completed_at', since).limit(600),
       ]);
+      const error = c.error ?? a.error;
+      if (error) throw error;
       return { checkIns: c.data ?? [], completions: a.data ?? [] };
     },
   });
+  if (isError && !records) return <LoadFailed onRetry={() => void refetch()} />;
   if (!records) return null;
   const data = mirrorInsights(records.checkIns, records.completions, say);
   return (

@@ -1,32 +1,36 @@
-import { describe, it, expect, vi } from "vitest";
-import { axe } from "jest-axe";
-import { render, screen, fireEvent } from "@/test/test-utils";
-import { SuspendedGate } from "../SuspendedGate";
+import { describe, it, expect, vi } from 'vitest';
+import { axe } from 'jest-axe';
+import { render, screen, fireEvent } from '@/test/test-utils';
+import { SuspendedGate } from '../SuspendedGate';
 
-describe("SuspendedGate", () => {
-  it("shows a ban message with no lift time for a ban", () => {
-    render(<SuspendedGate isBanned reason="repeated harassment" suspendedUntil={null} onSignOut={vi.fn()} />);
-    expect(screen.getByText(/account has been banned/i)).toBeInTheDocument();
-    expect(screen.getByText(/repeated harassment/i)).toBeInTheDocument();
-    expect(screen.queryByText(/you'll be able to sign back in/i)).not.toBeInTheDocument();
+const show = (props: Partial<Parameters<typeof SuspendedGate>[0]> = {}) => {
+  const on = { onSignOut: vi.fn(), onWriteToUs: vi.fn(), onGetHelp: vi.fn() };
+  return { ...on, ...render(<SuspendedGate isBanned reason={null} suspendedUntil={null} {...on} {...props} />) };
+};
+
+describe('SuspendedGate', () => {
+  it('says a closed account is closed, why, and never when it opens again', () => {
+    show({ reason: 'Repeated harassment', suspendedUntil: '2027-01-09T09:00:00Z' });
+    expect(screen.getByRole('heading', { name: 'Your account is closed' })).toBeInTheDocument();
+    expect(screen.getByText('Repeated harassment')).toBeInTheDocument();
+    expect(screen.queryByText(/come back/)).not.toBeInTheDocument();
   });
-
-  it("shows when access resumes for a time-boxed suspension", () => {
-    const until = new Date(Date.now() + 3_600_000).toISOString();
-    render(<SuspendedGate isBanned={false} reason={null} suspendedUntil={until} onSignOut={vi.fn()} />);
-    expect(screen.getByText(/temporarily suspended/i)).toBeInTheDocument();
-    expect(screen.getByText(/you'll be able to sign back in/i)).toBeInTheDocument();
+  it('says when a paused account can be used again', () => {
+    show({ isBanned: false, suspendedUntil: '2027-01-09T09:00:00Z' });
+    expect(screen.getByRole('heading', { name: 'Your account is paused' })).toBeInTheDocument();
+    expect(screen.getByText(/come back after this time: 9 January/)).toBeInTheDocument();
   });
-
-  it("calls onSignOut when the sign-out button is clicked", () => {
-    const onSignOut = vi.fn();
-    render(<SuspendedGate isBanned reason={null} suspendedUntil={null} onSignOut={onSignOut} />);
-    fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
-    expect(onSignOut).toHaveBeenCalledTimes(1);
+  it('always leaves a way to a person', () => {
+    const on = show();
+    fireEvent.click(screen.getByRole('button', { name: 'Write to us' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Need help now? Get urgent support' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
+    expect(on.onWriteToUs).toHaveBeenCalledTimes(1);
+    expect(on.onGetHelp).toHaveBeenCalledTimes(1);
+    expect(on.onSignOut).toHaveBeenCalledTimes(1);
   });
-
-  it("has no axe violations", async () => {
-    const { container } = render(<SuspendedGate isBanned reason={null} suspendedUntil={null} onSignOut={vi.fn()} />);
+  it('has no axe violations', async () => {
+    const { container } = show({ reason: 'Repeated harassment' });
     expect(await axe(container)).toHaveNoViolations();
   });
 });

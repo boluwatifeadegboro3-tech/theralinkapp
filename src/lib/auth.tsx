@@ -539,6 +539,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           reason={profile.moderation_reason}
           suspendedUntil={profile.suspended_until}
           onSignOut={() => void signOut()}
+          onWriteToUs={() => void signOut().then(() => window.location.assign('/contact'))}
+          onGetHelp={() => void signOut().then(() => window.location.assign('/get-help'))}
         />
       ) : user && mfaOwedFactor ? (
         <MfaGate

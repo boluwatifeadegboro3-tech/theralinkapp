@@ -986,11 +986,6 @@
     "monthInReview": {
       "title": "你的月度回顾",
       "checkIns": "已保存的签到",
-      "longestStreak": "最长连续记录",
-      "day": "{{count}} 天",
-      "days": "{{count}} 天",
-      "avgMood": "平均情绪",
-      "avgStress": "平均压力",
       "mostPresent": "本月出现最多",
       "downloaded": "已下载",
       "downloadedDesc": "你的月度回顾已保存到设备。",
@@ -1000,18 +995,11 @@
       "shareMonth": "分享本月",
       "downloadImage": "下载为图片",
       "subtitle": "供你自己回顾——除非你选择分享，否则这里的内容都不会离开这个应用。",
-      "wellbeingScore": "你在{{month}}的评分",
-      "scoreInfo": "根据本月记录的心情、睡眠、精力和压力数据，取平均值并换算为百分制。",
-      "steadierDays": "更平稳的日子",
-      "harderDays": "更艰难的日子",
       "searchCta": "搜索 theralinkapp.me",
       "seeSection": "查看本月回顾",
       "notEnoughData": "上个月的签到次数还不够，无法整理出总结——再记录几次后回来看看。",
       "daysWithEntry": "你签到的天数",
-      "ofDays": "{{total}} 天中的 {{count}} 天",
-      "scoreInfoShort": "满分 100，根据你的心情、睡眠、精力和压力评分得出。",
-      "goodDays": "好日子（心情 7 分及以上）",
-      "hardDays": "艰难日子（心情 4 分及以下）"
+      "ofDays": "{{total}} 天中的 {{count}} 天"
     },
     "weeklyFeedback": {
       "thanks": "谢谢——这有助于我们改进 Theralink。",
@@ -2585,51 +2573,11 @@
     "inProgress": "进行中"
   },
   "growthPage": {
-    "title": "更清晰地了解你最近的状态",
-    "eyebrow": "你的心理健康",
-    "intro": "基于你保存的内容、你尝试的方法，以及你说过有帮助的事情构建而成，绝不会与任何人做比较。",
-    "ranges": {
-      "7d": "7 天",
-      "30d": "30 天",
-      "90d": "90 天",
-      "1y": "1 年"
-    },
-    "rhythmLabels": {
-      "steady": "状态不错的一天",
-      "mixed": "喜忧参半的一天",
-      "hard": "较艰难的一天",
-      "activity": "已保存的活动",
-      "empty": "没有保存内容"
-    },
-    "rhythmAriaLabel": "你从 {{start}} 到今天保存的健康节律",
-    "legend": {
-      "goodDay": "状态不错的一天",
-      "mixedDay": "喜忧参半的一天",
-      "hardDay": "较艰难的一天",
-      "savedNoMood": "已保存，未记录心情",
-      "worthNoticing": "值得留意",
-      "recurring": "反复出现",
-      "earlyWatching": "早期阶段——仍在观察中",
-      "goingWellShowingUp": "反复出现"
-    },
-    "lastPeriod": "过去{{range}}",
-    "savedEntries": "此时段内共保存了 {{count}} 条记录",
-    "savedEntry": "此时段内共保存了 {{count}} 条记录",
-    "mentionedOn": "提及于",
-    "timesCount": "{{count}} 次",
-    "seeMorePatterns_one": "还有 {{count}} 件事至少出现了两次：{{labels}}",
-    "seeMorePatterns_other": "还有 {{count}} 件事至少出现了两次：{{labels}}",
     "sections": {
-      "changesTitle": "正在发生的变化",
       "changesSubtitle": "现在与之前相比有什么不同。",
-      "patternsTitle": "规律",
       "patternsSubtitle": "在你写的内容中反复出现的人、地点和情境。",
-      "goingWellTitle": "进展顺利的事",
       "goingWellSubtitle": "你生活中进展顺利的事，比如完成的任务或进行过的艰难对话。",
-      "helpsTitle": "有帮助的方法",
       "helpsSubtitle": "你说过有帮助的事，包括生活中的和 Theralink 里的。",
-      "combinedPatternsTitle": "一直出现的事",
-      "comparedTitle": "与上一时段相比",
       "focusTitle": "你的焦点"
     },
     "tabs": {
@@ -2638,83 +2586,27 @@
       "changing": "变化",
       "helps": "有帮助"
     },
-    "changeStatus": {
-      "flat": "保持稳定",
-      "good": "正在温和改善",
-      "worth": "值得留意"
-    },
     "learning": {
-      "changes": "再多几次记录心情、睡眠、压力或精力的签到，变化就会在这里显现出来。",
       "patterns": "当同一件事出现不止一次时，反复出现的主题就会显示在这里。",
       "goingWell": "当同一个平静时刻出现不止一次时，它就会显示在这里。",
       "helps": "完成一项行动，并说说它的感受如何。只有当你的反馈支持时，Theralink 才会将某件事标记为“有帮助”。",
-      "carrying": "一旦你针对同一件你所承受的事情记录了几次签到，这里就会显示它的变化情况。",
       "changingEmpty": "目前还没有内容可以显示——一旦你在两个时间段内签到几次，或坚持一个习惯几周，你的变化就会显示在这里。"
     },
     "doItNow": "立即执行",
     "tryIt": "试一试",
     "helpsGroups": {
-      "proven": "已证实对你有效",
       "exploring": "仍在观察中"
     },
-    "timeRangeAriaLabel": "时间范围",
-    "rhythmTruncatedNote": "正在显示此区间 {{total}} 天中最近的 {{shown}} 天。",
-    "atAGlance": {
-      "whatsHappening": "正在发生的事",
-      "whatHelpsYou": "对你有帮助的事",
-      "whatToDoNext": "接下来可以做的事",
-      "doItAgain": "再做一次「{{label}}」",
-      "tryItAgain": "再试一次「{{label}}」",
-      "doACheckIn": "做一次签到",
-      "notEnoughYet": "现在还不足以判断。给一次练习后的感受打分，这里就会显示出来。",
-      "nothingStandsOut": "从你的打分来看，目前还没有特别突出的。"
-    },
-    "scoreCard": {
-      "title": "幸福感评分",
-      "vsPrevious": "与上一个{{range}}相比",
-      "description": "一个 0–100 的读数，反映你对自己的感受、压力、睡眠、日常生活和应对的评分，取此时间范围内的平均值。"
-    },
-    "moodTrend": {
-      "title": "情绪变化趋势",
-      "notEnoughData": "情绪记录还不够多，暂时无法显示趋势。",
-      "tooltip": "情绪：{{score}}/10",
-      "sessionDay": "标记的日子有过一次治疗会话",
-      "dotLegend": "你签到的一天",
-      "avgLegend": "你的平均值（{{avg}}）"
-    },
-    "streak": {
-      "none": "今天打卡，开始你的连续记录。",
-      "days": "连续{{count}}天",
-      "nextMilestone": "再坚持{{count}}天即可达到{{milestone}}天的里程碑"
-    },
-    "focus": {
-      "noneTitle": "设定一个目标，追踪真正的进展",
-      "noneBody": "选择一个想要改善的方面，我们会追踪你相较于起点的变化。"
-    },
     "goalProgress": {
-      "sinceArea": "自从你开始关注{{area}}以来",
       "checkpointToday": "你的下一个节点就是今天。",
       "checkpointIn_one": "还有{{count}}天到下一个节点。",
       "checkpointIn_other": "还有{{count}}天到下一个节点。"
-    },
-    "showMoreExploring_one": "显示另外 {{count}} 个",
-    "showMoreExploring_other": "显示另外 {{count}} 个",
-    "oftenComesUpWith": "经常与以下一起出现：{{labels}}",
-    "carrying": {
-      "title": "关于你所承受的事情，有哪些变化"
-    },
-    "habitImpact": {
-      "title": "自从你开始追踪这件事以来"
     },
     "dismissAriaLabel": "不相关——不再显示此项",
     "dismissConfirmTitle": "不相关吗？",
     "dismissConfirmBody": "除非你自己再次提起，否则 Theralink 不会再提到这件事。",
     "dismissCancel": "取消",
     "dismissConfirmAction": "不相关",
-    "redesign": {
-      "title": "进展",
-      "subtitlePlain": "根据你的签到，看看你过得如何。"
-    },
     "showMore": "再显示 {{count}} 条"
   },
   "historyPage": {

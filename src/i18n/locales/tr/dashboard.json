@@ -985,11 +985,6 @@
     "monthInReview": {
       "title": "Ayın özeti",
       "checkIns": "Kaydedilen check-in'ler",
-      "longestStreak": "En uzun seri",
-      "day": "{{count}} gün",
-      "days": "{{count}} gün",
-      "avgMood": "Ortalama ruh hali",
-      "avgStress": "Ortalama stres",
       "mostPresent": "Bu ay en çok öne çıkan",
       "downloaded": "İndirildi",
       "downloadedDesc": "Ay özetin cihazına kaydedildi.",
@@ -999,18 +994,11 @@
       "shareMonth": "Bu ayı paylaş",
       "downloadImage": "Görsel olarak indir",
       "subtitle": "Geriye dönüp bakman için — sen paylaşmayı seçmedikçe buradaki hiçbir şey uygulamadan çıkmaz.",
-      "wellbeingScore": "{{month}} puanın",
-      "scoreInfo": "Bu ay kaydettiğin ruh hali, uyku, enerji ve stresten hesaplanır, ortalanır ve 100'e ölçeklendirilir.",
-      "steadierDays": "Daha istikrarlı günler",
-      "harderDays": "Daha zor günler",
       "searchCta": "theralinkapp.me'de ara",
       "seeSection": "Ay özetini gör",
       "notEnoughData": "Geçen ay için bir özet çıkaracak kadar check-in yok — birkaç kayıt daha biriktirince tekrar gel.",
       "daysWithEntry": "Check-in yaptığın günler",
-      "ofDays": "{{count}}/{{total}}",
-      "scoreInfoShort": "100 üzerinden; ruh hali, uyku, enerji ve stres puanlarına göre.",
-      "goodDays": "İyi günler (ruh hali 7 ve üzeri)",
-      "hardDays": "Zor günler (ruh hali 4 ve altı)"
+      "ofDays": "{{count}}/{{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Teşekkürler — bu, Theralink'i geliştirmemize yardımcı oluyor.",
@@ -2584,47 +2572,11 @@
     "inProgress": "Devam ediyor"
   },
   "growthPage": {
-    "title": "Nasıl olduğuna dair daha net bir bakış",
-    "eyebrow": "Ruh sağlığın",
-    "intro": "Kaydettiklerinden, denediklerinden ve yardımcı olduğunu söylediklerinden oluşturuldu. Asla başka biriyle karşılaştırılmaz.",
-    "ranges": {
-      "7d": "7 gün",
-      "30d": "30 gün",
-      "90d": "90 gün",
-      "1y": "1 yıl"
-    },
-    "rhythmLabels": {
-      "steady": "iyi gün",
-      "mixed": "karışık gün",
-      "hard": "daha zor gün",
-      "empty": "kaydedilen bir şey yok",
-      "activity": "kaydedilen etkinlik"
-    },
-    "rhythmAriaLabel": "{{start}} tarihinden bugüne kaydedilen iyi oluş ritmin",
-    "legend": {
-      "goodDay": "İyi gün",
-      "mixedDay": "Karışık gün",
-      "hardDay": "Zor gün",
-      "worthNoticing": "Fark edilmeye değer",
-      "savedNoMood": "Kaydedildi, ruh hali girilmedi",
-      "recurring": "Tekrarlayan",
-      "earlyWatching": "Erken — hâlâ izleniyor",
-      "goingWellShowingUp": "Tekrar tekrar ortaya çıkıyor"
-    },
-    "savedEntries": "Bu dönemde {{count}} kayıtlı girdi",
-    "savedEntry": "Bu dönemde {{count}} kayıtlı girdi",
-    "mentionedOn": "Bahsedildiği tarih",
     "sections": {
-      "changesTitle": "Neler değişiyor",
       "changesSubtitle": "Öncesine kıyasla şimdi neyin farklı olduğu.",
-      "patternsTitle": "Örüntüler",
       "patternsSubtitle": "Yazdıklarında tekrar tekrar karşına çıkan kişiler, yerler ve durumlar.",
-      "goingWellTitle": "İyi gidenler",
       "goingWellSubtitle": "Hayatında iyi giden şeyler; örneğin bitirdiğin işler veya yaptığın zor konuşmalar.",
-      "helpsTitle": "Ne yardımcı oluyor",
       "helpsSubtitle": "Hayatında ve Theralink'te iyi geldiğini söylediğin şeyler.",
-      "combinedPatternsTitle": "Sürekli ortaya çıkan şeyler",
-      "comparedTitle": "Önceki döneme kıyasla",
       "focusTitle": "Odağın"
     },
     "tabs": {
@@ -2633,87 +2585,27 @@
       "changing": "Değişenler",
       "helps": "Yardımcı"
     },
-    "changeStatus": {
-      "flat": "Sabit kalıyor",
-      "good": "Nazikçe ilerliyor",
-      "worth": "Fark edilmeye değer"
-    },
     "learning": {
-      "changes": "Ruh hali, uyku, stres veya enerjiyle birkaç check-in daha, değişiklikleri burada görünür kılacak.",
       "patterns": "Tekrarlayan temalar, aynı şey birden fazla kez ortaya çıktıktan sonra görünecek.",
       "goingWell": "Daha sakin, dengeli anlar, aynısı birden fazla kez ortaya çıktıktan sonra burada görünecek.",
       "helps": "Bir eylemi tamamla ve nasıl hissettirdiğini söyle. Theralink, bir şeyi yalnızca geri bildirimin destekliyorsa yardımcı olarak adlandıracak.",
-      "carrying": "Aynı şey hakkında birkaç check-in kaydettiğinde, burada bunun nasıl değiştiğini göreceksin.",
       "changingEmpty": "Şu an gösterecek bir şey yok — iki dönem boyunca birkaç kez check-in yaptığında ya da bir alışkanlığı birkaç hafta sürdürdüğünde, senin için neyin değiştiği burada görünecek."
     },
     "doItNow": "Şimdi yap",
     "tryIt": "Dene",
     "helpsGroups": {
-      "proven": "Senin için kanıtlanmış",
       "exploring": "Hâlâ gözlemleniyor"
     },
-    "lastPeriod": "Son {{range}}",
-    "timesCount": "{{count}} kez",
-    "seeMorePatterns_one": "En az iki kez ortaya çıkan {{count}} şey daha var: {{labels}}",
-    "seeMorePatterns_other": "En az iki kez ortaya çıkan {{count}} şey daha var: {{labels}}",
-    "timeRangeAriaLabel": "Zaman aralığı",
-    "rhythmTruncatedNote": "Bu aralıktaki {{total}} günün en son {{shown}} günü gösteriliyor.",
-    "atAGlance": {
-      "whatsHappening": "Neler oluyor",
-      "whatHelpsYou": "Sana ne yardımcı oluyor",
-      "whatToDoNext": "Sırada ne var",
-      "doItAgain": "\"{{label}}\" tekrar yap",
-      "tryItAgain": "\"{{label}}\" tekrar dene",
-      "doACheckIn": "Check-in yap",
-      "notEnoughYet": "Henüz söylemek için yeterli değil. Bir egzersizden sonra nasıl hissettiğini değerlendir, burası dolacak.",
-      "nothingStandsOut": "Değerlendirmelerinden henüz öne çıkan bir şey yok."
-    },
-    "scoreCard": {
-      "title": "İyi oluş puanı",
-      "vsPrevious": "önceki {{range}} ile karşılaştırıldığında",
-      "description": "Duygularını, stresini, uykunu, günlük hayatını ve başa çıkmanı nasıl puanladığının, bu aralıktaki ortalamasına dayanan 0–100 arası bir göstergesi."
-    },
-    "moodTrend": {
-      "title": "Zaman içinde ruh hali",
-      "notEnoughData": "Bir eğilim göstermek için henüz yeterli ruh hali kaydı yok.",
-      "tooltip": "Ruh hali: {{score}}/10",
-      "sessionDay": "İşaretli günlerde terapi seansı vardı",
-      "dotLegend": "Check-in yaptığın bir gün",
-      "avgLegend": "Ortalaman ({{avg}})"
-    },
-    "streak": {
-      "none": "Seriyi başlatmak için bugün check-in yap.",
-      "days": "{{count}} günlük seri",
-      "nextMilestone": "{{milestone}} günlük kilometre taşına {{count}} kaldı"
-    },
-    "focus": {
-      "noneTitle": "Gerçek ilerlemeyi takip etmek için bir odak belirle",
-      "noneBody": "Üzerinde çalışacağın bir alan seç, başlangıç noktana göre değişimini takip edelim."
-    },
     "goalProgress": {
-      "sinceArea": "{{area}} konusuna başladığınızdan beri",
       "checkpointToday": "Bir sonraki kontrol noktanız bugün.",
       "checkpointIn_one": "Sonraki kontrol noktası {{count}} gün sonra.",
       "checkpointIn_other": "Sonraki kontrol noktası {{count}} gün sonra."
-    },
-    "showMoreExploring_one": "{{count}} tane daha göster",
-    "showMoreExploring_other": "{{count}} tane daha göster",
-    "oftenComesUpWith": "Genellikle şunlarla birlikte ortaya çıkar: {{labels}}",
-    "carrying": {
-      "title": "Taşıdığın şeyde neler değişti"
-    },
-    "habitImpact": {
-      "title": "Bunu takip etmeye başladığından beri"
     },
     "dismissAriaLabel": "İlgili değil — bunu göstermeyi durdur",
     "dismissConfirmTitle": "İlgili değil mi?",
     "dismissConfirmBody": "Sen kendin yeniden bahsetmedikçe Theralink bunu bir daha gündeme getirmeyecek.",
     "dismissCancel": "İptal",
     "dismissConfirmAction": "İlgili değil",
-    "redesign": {
-      "title": "İlerleme",
-      "subtitlePlain": "Check-in'lerine göre nasıl olduğun."
-    },
     "showMore": "{{count}} tane daha göster"
   },
   "historyPage": {

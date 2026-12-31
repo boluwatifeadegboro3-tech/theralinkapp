@@ -24,6 +24,6 @@ describe('a client inviting their therapist', () => {
     expect(await screen.findByRole('heading', { name: "We couldn't check this invitation" })).toBeInTheDocument();
     answer.value = { data: { found: true, status: 'sent', client_name: 'Sam', therapist_email: 't@example.com' }, error: null };
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-    expect(await screen.findByText('Sam invited you to connect')).toBeInTheDocument();
+    expect(await screen.findByText('Sam would like you here')).toBeInTheDocument();
   });
 });

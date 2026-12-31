@@ -985,11 +985,6 @@
     "monthInReview": {
       "title": "مراجعة شهرك",
       "checkIns": "التسجيلات المحفوظة",
-      "longestStreak": "أطول سلسلة متتالية",
-      "day": "{{count}} يوم",
-      "days": "{{count}} أيام",
-      "avgMood": "متوسط المزاج",
-      "avgStress": "متوسط التوتر",
       "mostPresent": "الأكثر حضورًا هذا الشهر",
       "downloaded": "تم التنزيل",
       "downloadedDesc": "تم حفظ مراجعة شهرك على جهازك.",
@@ -999,18 +994,11 @@
       "shareMonth": "شارك هذا الشهر",
       "downloadImage": "تنزيل كصورة",
       "subtitle": "لك أنت لتنظر إليها — لا شيء هنا يغادر التطبيق إلا إذا اخترت مشاركته.",
-      "wellbeingScore": "درجتك لشهر {{month}}",
-      "scoreInfo": "من مزاجك ونومك وطاقتك وتوترك المسجَّلة هذا الشهر، بمعدلها ومقاسة على 100.",
-      "steadierDays": "أيام أكثر استقراراً",
-      "harderDays": "أيام أصعب",
       "searchCta": "ابحث في theralinkapp.me",
       "seeSection": "عرض ملخص شهرك",
       "notEnoughData": "لا توجد تسجيلات كافية من الشهر الماضي لإعداد ملخص بعد — عد عندما تكون قد سجّلت بضعة تسجيلات.",
       "daysWithEntry": "الأيام التي سجّلت فيها حالتك",
-      "ofDays": "{{count}} من {{total}}",
-      "scoreInfoShort": "من 100، من تقييماتك للمزاج والنوم والطاقة والتوتر.",
-      "goodDays": "أيام جيدة (المزاج 7 أو أكثر)",
-      "hardDays": "أيام صعبة (المزاج 4 أو أقل)"
+      "ofDays": "{{count}} من {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "شكرًا — هذا يساعدنا على تحسين Theralink.",
@@ -2636,51 +2624,11 @@
     "inProgress": "قيد التقدم"
   },
   "growthPage": {
-    "title": "نظرة أوضح على كيف كنت",
-    "eyebrow": "صحتك النفسية",
-    "intro": "مبني مما تحفظه، وما تجرّبه، وما تقول إنه ساعدك. لا يُقارن أبداً بأي شخص آخر.",
-    "ranges": {
-      "7d": "7 أيام",
-      "30d": "30 يوماً",
-      "90d": "90 يوماً",
-      "1y": "سنة"
-    },
-    "rhythmLabels": {
-      "steady": "يوم جيد",
-      "mixed": "يوم متقلب",
-      "hard": "يوم أصعب",
-      "activity": "نشاط محفوظ",
-      "empty": "لا شيء محفوظ"
-    },
-    "rhythmAriaLabel": "إيقاع عافيتك المحفوظ، من {{start}} حتى اليوم",
-    "legend": {
-      "goodDay": "يوم جيد",
-      "mixedDay": "يوم متقلب",
-      "hardDay": "يوم أصعب",
-      "savedNoMood": "محفوظ، بلا مزاج مسجَّل",
-      "worthNoticing": "يستحق الملاحظة",
-      "recurring": "متكرر",
-      "earlyWatching": "مبكر — لا نزال نراقب",
-      "goingWellShowingUp": "يستمر بالظهور"
-    },
-    "lastPeriod": "آخر {{range}}",
-    "savedEntries": "{{count}} مدخلات محفوظة في هذه الفترة",
-    "savedEntry": "{{count}} مدخل محفوظ في هذه الفترة",
-    "mentionedOn": "ذُكر في",
-    "timesCount": "{{count}} مرات",
-    "seeMorePatterns_one": "أمر آخر ظهر مرتين على الأقل: {{labels}}",
-    "seeMorePatterns_other": "{{count}} أمور أخرى ظهرت مرتين على الأقل: {{labels}}",
     "sections": {
-      "changesTitle": "ما الذي يتغير",
       "changesSubtitle": "ما الذي اختلف الآن مقارنة بما قبل.",
-      "patternsTitle": "الأنماط",
       "patternsSubtitle": "أشخاص وأماكن ومواقف تتكرر في ما تكتبه.",
-      "goingWellTitle": "ما يسير بشكل جيد",
       "goingWellSubtitle": "أمور سارت على ما يرام في حياتك، مثل مهام أنجزتها أو أحاديث صعبة خضتها.",
-      "helpsTitle": "ما يساعد",
       "helpsSubtitle": "أشياء قلت إنها ساعدت، في حياتك وفي Theralink.",
-      "combinedPatternsTitle": "ما يستمر في الظهور",
-      "comparedTitle": "مقارنة بالفترة السابقة",
       "focusTitle": "تركيزك"
     },
     "tabs": {
@@ -2689,61 +2637,18 @@
       "changing": "التغييرات",
       "helps": "يساعد"
     },
-    "changeStatus": {
-      "flat": "ثابت",
-      "good": "يتحسن برفق",
-      "worth": "يستحق الملاحظة"
-    },
     "learning": {
-      "changes": "بضعة تسجيلات أخرى للمزاج والنوم والتوتر أو الطاقة ستجعل التغيرات مرئية هنا.",
       "patterns": "ستظهر الموضوعات المتكررة بعد أن يظهر نفس الشيء أكثر من مرة.",
       "goingWell": "ستظهر اللحظات الأكثر هدوءاً واستقراراً هنا بعد ظهور نفس اللحظة أكثر من مرة.",
       "helps": "أكمل إجراءً وأخبرنا كيف شعرت به. سيصف ثيرالينك شيئاً بأنه مفيد فقط عندما تدعمه ملاحظاتك.",
-      "carrying": "بمجرد أن تسجّل بضعة تسجيلات حول نفس ما تحمله، سيظهر هنا كيف يتغيّر الأمر.",
       "changingEmpty": "لا يوجد شيء لعرضه بعد — بمجرد أن تسجّل عدة مرات عبر فترتين، أو تحافظ على عادة لبضعة أسابيع، سيظهر هنا ما يتغيّر لديك."
     },
     "doItNow": "افعلها الآن",
     "tryIt": "جرّبها",
     "helpsGroups": {
-      "proven": "مُثبت لك",
       "exploring": "ما زلنا نتعرف عليه"
     },
-    "timeRangeAriaLabel": "النطاق الزمني",
-    "rhythmTruncatedNote": "عرض آخر {{shown}} يومًا من أصل {{total}} يومًا في هذه الفترة.",
-    "atAGlance": {
-      "whatsHappening": "ما يحدث",
-      "whatHelpsYou": "ما الذي يساعدك",
-      "whatToDoNext": "ما التالي",
-      "doItAgain": "جرّب \"{{label}}\" مرة أخرى",
-      "tryItAgain": "جرّب \"{{label}}\" مرة أخرى",
-      "doACheckIn": "قم بتسجيل حالتك",
-      "notEnoughYet": "لا يوجد ما يكفي بعد لمعرفة ذلك. قيّم شعورك بعد تمرين وسيظهر هنا.",
-      "nothingStandsOut": "لا شيء بارز بعد مما قيّمته."
-    },
-    "scoreCard": {
-      "title": "درجة الرفاهية",
-      "vsPrevious": "مقارنة بـ {{range}} السابقة",
-      "description": "قراءة من 0 إلى 100 لتقييمك لمشاعرك وتوترك ونومك وحياتك اليومية وتأقلمك، كمتوسط خلال هذه الفترة."
-    },
-    "moodTrend": {
-      "title": "المزاج بمرور الوقت",
-      "notEnoughData": "لا توجد تسجيلات مزاج كافية بعد لرسم اتجاه.",
-      "tooltip": "المزاج: {{score}}/10",
-      "sessionDay": "الأيام المحددة شهدت جلسة علاج",
-      "dotLegend": "يوم سجّلت فيه حالتك",
-      "avgLegend": "متوسطك ({{avg}})"
-    },
-    "streak": {
-      "none": "سجّل اليوم لتبدأ سلسلة متتابعة.",
-      "days": "سلسلة {{count}} يوم",
-      "nextMilestone": "{{count}} أيام أخرى للوصول إلى معلم {{milestone}} يوم"
-    },
-    "focus": {
-      "noneTitle": "حدد هدفًا لتتبع تقدم حقيقي",
-      "noneBody": "اختر مجالًا واحدًا للعمل عليه وسنتابع تقدمك مقارنة بنقطة بدايتك."
-    },
     "goalProgress": {
-      "sinceArea": "منذ أن بدأت في {{area}}",
       "checkpointToday": "موعدك القادم هو اليوم.",
       "checkpointIn_one": "الموعد القادم بعد {{count}} يوم.",
       "checkpointIn_other": "الموعد القادم بعد {{count}} أيام.",
@@ -2752,24 +2657,11 @@
       "checkpointIn_few": "نقطة المراجعة التالية بعد {{count}} أيام.",
       "checkpointIn_many": "نقطة المراجعة التالية بعد {{count}} يومًا."
     },
-    "showMoreExploring_one": "إظهار {{count}} أخرى",
-    "showMoreExploring_other": "إظهار {{count}} أخرى",
-    "oftenComesUpWith": "غالبًا ما يظهر مع: {{labels}}",
-    "carrying": {
-      "title": "ما الذي تغيّر فيما تحمله"
-    },
-    "habitImpact": {
-      "title": "منذ أن بدأت بمتابعة هذا"
-    },
     "dismissAriaLabel": "غير ذي صلة — إيقاف إظهار هذا",
     "dismissConfirmTitle": "غير ذي صلة؟",
     "dismissConfirmBody": "لن يذكر Theralink هذا مرة أخرى ما لم تذكره أنت بنفسك.",
     "dismissCancel": "إلغاء",
     "dismissConfirmAction": "غير ذي صلة",
-    "redesign": {
-      "title": "التقدم",
-      "subtitlePlain": "كيف كانت حالك، من تسجيلاتك."
-    },
     "showMore": "عرض {{count}} أخرى"
   },
   "historyPage": {
