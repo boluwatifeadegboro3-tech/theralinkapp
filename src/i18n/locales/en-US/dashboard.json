@@ -1302,13 +1302,6 @@
       "title": "Your month in review",
       "subtitle": "Yours to look back on. Nothing here leaves the app unless you choose to share it.",
       "checkIns": "Check-ins saved",
-      "longestStreak": "Longest streak",
-      "day": "{{count}} day",
-      "days": "{{count}} days",
-      "wellbeingScore": "Your {{month}} score",
-      "scoreInfo": "From your logged mood, sleep, energy and stress this month, averaged and scaled to 100.",
-      "steadierDays": "Steadier days",
-      "harderDays": "Harder days",
       "mostPresent": "Most present this month",
       "searchCta": "Search theralinkapp.me",
       "downloaded": "Downloaded",
@@ -2571,52 +2564,11 @@
     "inProgress": "In progress"
   },
   "growthPage": {
-    "title": "A clearer view of how you have been",
-    "eyebrow": "Your mental wellbeing",
-    "intro": "Built from what you save, what you try, and what you say helped. Never compared with anyone else.",
-    "timeRangeAriaLabel": "Time range",
-    "ranges": {
-      "7d": "7 days",
-      "30d": "30 days",
-      "90d": "90 days",
-      "1y": "1 year"
-    },
-    "rhythmLabels": {
-      "steady": "good day",
-      "mixed": "mixed day",
-      "hard": "harder day",
-      "activity": "saved activity",
-      "empty": "nothing saved"
-    },
-    "rhythmAriaLabel": "Your saved wellbeing rhythm, from {{start}} to today",
-    "legend": {
-      "goodDay": "Good day",
-      "mixedDay": "Mixed day",
-      "hardDay": "Hard day",
-      "savedNoMood": "Saved, no mood logged",
-      "worthNoticing": "Worth noticing",
-      "recurring": "Recurring",
-      "earlyWatching": "Early, still watching",
-      "goingWellShowingUp": "Keeps showing up"
-    },
-    "lastPeriod": "Last {{range}}",
-    "savedEntries": "{{count}} saved entries in this period",
-    "savedEntry": "{{count}} saved entry in this period",
-    "mentionedOn": "Mentioned on",
-    "timesCount": "{{count}} times",
-    "seeMorePatterns_one": "{{count}} more thing came up at least twice: {{labels}}",
-    "seeMorePatterns_other": "{{count}} more things came up at least twice: {{labels}}",
     "sections": {
-      "changesTitle": "What's changing",
       "changesSubtitle": "What is different now compared with before.",
-      "patternsTitle": "Patterns",
       "patternsSubtitle": "People, places and situations that keep coming up in what you write.",
-      "goingWellTitle": "What's going well",
       "goingWellSubtitle": "Things that went well in your life, like tasks you finished or hard talks you had.",
-      "helpsTitle": "What helps",
       "helpsSubtitle": "Things you said helped, in your life and in Theralink.",
-      "combinedPatternsTitle": "What keeps showing up",
-      "comparedTitle": "Compared to last period",
       "focusTitle": "Your focus"
     },
     "tabs": {
@@ -2625,72 +2577,22 @@
       "changing": "Changing",
       "helps": "Helps"
     },
-    "changeStatus": {
-      "flat": "Holding steady",
-      "good": "Moving gently",
-      "worth": "Worth noticing"
-    },
     "learning": {
-      "changes": "A few more check-ins with mood, sleep, stress or energy will make changes visible here.",
       "patterns": "Recurring themes will appear after the same thing shows up more than once.",
       "goingWell": "Calmer, steadier moments will appear here once the same one shows up more than once.",
       "helps": "Complete an action and say how it felt. Theralink will only call something helpful when your feedback supports it.",
-      "carrying": "Once you've logged a few check-ins about the same thing you're carrying, this will show how it's been changing.",
       "changingEmpty": "Nothing to show yet. Once you've checked in a few times across two periods, or kept a habit going for a couple of weeks, what's changing for you will show up here."
-    },
-    "carrying": {
-      "title": "What's changed for what you're carrying"
-    },
-    "habitImpact": {
-      "title": "Since you started tracking this"
     },
     "doItNow": "Do it now",
     "tryIt": "Try it",
     "helpsGroups": {
-      "proven": "Proven for you",
       "exploring": "Still finding out"
     },
-    "rhythmTruncatedNote": "Showing the most recent {{shown}} of {{total}} days in this range.",
-    "atAGlance": {
-      "whatsHappening": "What's happening",
-      "whatHelpsYou": "What helps you",
-      "whatToDoNext": "What to do next",
-      "doItAgain": "Do \"{{label}}\" again",
-      "tryItAgain": "Try \"{{label}}\" again",
-      "doACheckIn": "Do a check-in",
-      "notEnoughYet": "Not enough yet to say. Rate how things felt after an exercise and this will fill in.",
-      "nothingStandsOut": "Nothing stands out yet from what you've rated."
-    },
-    "scoreCard": {
-      "title": "Wellbeing score",
-      "notEnoughData": "Not enough check-ins in this range yet to show a score. It needs at least 3 with a mood, sleep, stress or energy rating.",
-      "vsPrevious": "vs. the previous {{range}}",
-      "description": "A 0–100 read of mood, stress, sleep and energy, averaged over this range."
-    },
-    "moodTrend": {
-      "title": "Mood over time",
-      "notEnoughData": "Not enough mood check-ins yet to draw a trend.",
-      "tooltip": "Mood: {{score}}/10",
-      "sessionDay": "Marked days had a therapy session"
-    },
-    "streak": {
-      "none": "Check in today to start a streak.",
-      "days": "{{count}}-day streak",
-      "nextMilestone": "{{count}} more to a {{milestone}}-day milestone"
-    },
-    "focus": {
-      "noneTitle": "Set a focus to track real progress",
-      "noneBody": "Choose one area to work on and we'll track your movement against where you started."
-    },
     "goalProgress": {
-      "sinceArea": "since you started on {{area}}",
       "checkpointToday": "Your next checkpoint is today.",
       "checkpointIn_one": "Next checkpoint in {{count}} day.",
       "checkpointIn_other": "Next checkpoint in {{count}} days."
     },
-    "showMoreExploring_one": "Show {{count}} more",
-    "showMoreExploring_other": "Show {{count}} more",
-    "oftenComesUpWith": "Often comes up with: {{labels}}",
     "dismissAriaLabel": "Not relevant, stop showing this",
     "dismissConfirmTitle": "Not relevant?",
     "dismissConfirmBody": "Theralink won't bring this up again unless you mention it yourself.",

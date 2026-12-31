@@ -8,23 +8,20 @@ import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { shownWellbeingScore } from '@/lib/wellbeing';
-import { bandFor100, bandLabel } from '@/lib/wellbeingBands';
+import { dayKeyOf, feltOf } from '@/lib/progressMonth';
 import { useRealLifeInsights, type RealLifeMonth } from '@/hooks/useRealLifeInsights';
+import { LoadFailed } from '@/components/common/LoadFailed';
 import { useSay } from '@/i18n/plain';
 
 interface MonthStats {
   label: string;
   checkIns: number;
-  wellbeingScore: number | null;
-  previousWellbeingScore: number | null;
   bestStreak: number;
   topTags: string[];
   steadierDays: number;
   harderDays: number;
   direction: string;
-  averages: { key: string; label: string; value: number | null; prev: number | null; higherIsBetter: boolean }[];
-  weeks: { label: string; checkIns: number; avgMood: number | null }[];
+  weeks: { label: string; checkIns: number }[];
   bestDay: { date: string; mood: number } | null;
   hardestDay: { date: string; mood: number } | null;
   toolsUsed: number;
@@ -35,7 +32,7 @@ interface MonthStats {
   daysInMonth: number;
 }
 
-const CHECK_IN_FIELDS = 'mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, created_at, wellbeing_inputs';
+const CHECK_IN_FIELDS = 'mood_int, feeling_tags, created_at';
 
 /**
  * "Your month in review" — a shareable graphic summarising the last full
@@ -55,6 +52,8 @@ export function MonthInReview() {
   const shareCardRef = useRef<HTMLDivElement>(null);
   const [stats, setStats] = useState<MonthStats | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [sharing, setSharing] = useState(false);
   const real = useRealLifeInsights();
   const month = real.data?.month;
@@ -65,45 +64,28 @@ export function MonthInReview() {
     const fetchMonth = async (month: Date) => {
       const start = startOfMonth(month);
       const end = endOfMonth(month);
-      const prevStart = startOfMonth(subMonths(month, 1));
-      // Same two activity/content signals useProgressStory.ts folds into its
-      // score, fetched for the same windows, so this shareable card's number
-      // matches Growth.tsx's hero card for the same period.
-      const [{ data }, { data: prevData }, { data: actionData }, { data: prevActionData }, { data: memoryData }, { data: prevMemoryData }, { data: toolData }] = await Promise.all([
+      const [entries, done, used] = await Promise.all([
         supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
           .gte('created_at', start.toISOString()).lte('created_at', end.toISOString())
           .order('created_at', { ascending: true }),
-        supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
-          .gte('created_at', prevStart.toISOString()).lt('created_at', start.toISOString()),
-        supabase.from('action_completions' as any).select('found_helpful').eq('user_id', user.id)
+        supabase.from('action_completions').select('found_helpful').eq('user_id', user.id)
           .gte('completed_at', start.toISOString()).lte('completed_at', end.toISOString()),
-        supabase.from('action_completions' as any).select('found_helpful').eq('user_id', user.id)
-          .gte('completed_at', prevStart.toISOString()).lt('completed_at', start.toISOString()),
-        supabase.from('user_memory_facts' as any).select('kind').eq('user_id', user.id).eq('user_forgotten', false)
-          .gte('last_seen_at', start.toISOString()).lte('last_seen_at', end.toISOString()),
-        supabase.from('user_memory_facts' as any).select('kind').eq('user_id', user.id).eq('user_forgotten', false)
-          .gte('last_seen_at', prevStart.toISOString()).lt('last_seen_at', start.toISOString()),
         supabase.from('user_tool_entries').select('tool_type').eq('user_id', user.id)
           .not('completed_at', 'is', null)
           .gte('completed_at', start.toISOString()).lte('completed_at', end.toISOString()),
       ]);
-      return {
-        data, prevData,
-        actions: (actionData?? []) as unknown as { found_helpful: boolean | null }[],
-        prevActions: (prevActionData?? []) as unknown as { found_helpful: boolean | null }[],
-        memoryFacts: (memoryData?? []) as unknown as { kind: string }[],
-        prevMemoryFacts: (prevMemoryData?? []) as unknown as { kind: string }[],
-        tools: (toolData ?? []) as { tool_type: string }[],
-      };
+      const error = entries.error ?? done.error ?? used.error;
+      if (error) throw error;
+      return { data: entries.data, actions: done.data ?? [], tools: used.data ?? [] };
     };
     const load = async () => {
       // Last full month first; if it's too sparse, show this month so far
       // instead of an empty panel.
       let lastMonth = subMonths(new Date(), 1);
-      let { data, prevData, actions, prevActions, memoryFacts, prevMemoryFacts, tools } = await fetchMonth(lastMonth);
+      let { data, actions, tools } = await fetchMonth(lastMonth);
       if (!data || data.length < 3) {
         lastMonth = new Date();
-        ({ data, prevData, actions, prevActions, memoryFacts, prevMemoryFacts, tools } = await fetchMonth(lastMonth));
+        ({ data, actions, tools } = await fetchMonth(lastMonth));
       }
 
       if (!data || data.length < 1) { setLoaded(true); return; }
@@ -126,18 +108,6 @@ export function MonthInReview() {
       data.forEach((c) => (c.feeling_tags || []).forEach((tag: string) => tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)));
       const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tag]) => tag);
 
-      const avg = (rows: any[] | null | undefined, f: string) => {
-        const v = (rows ?? []).map((r) => r[f]).filter((n): n is number => typeof n === 'number');
-        return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null;
-      };
-      const averages = [
-        { key: 'mood_int', label: 'Mood', higherIsBetter: true },
-        { key: 'sleep_quality_int', label: 'Sleep', higherIsBetter: true },
-        { key: 'energy_level_int', label: 'Energy', higherIsBetter: true },
-        { key: 'stress_int', label: 'Stress', higherIsBetter: false },
-      ].map((a) => ({ ...a, value: avg(data, a.key), prev: avg(prevData, a.key) }))
-        .filter((a) => a.value !== null);
-
       const monthStart = startOfMonth(lastMonth);
       const weeks = [0, 1, 2, 3, 4].map((i) => {
         const rows = data!.filter((c) => {
@@ -145,8 +115,12 @@ export function MonthInReview() {
           return Math.min(4, Math.floor((d - 1) / 7)) === i;
         });
         const from = i * 7 + 1;
-        return { label: i === 4 ? `${from}+` : `${from}–${from + 6}`, checkIns: rows.length, avgMood: avg(rows, 'mood_int') };
+        return { label: i === 4 ? `${from}+` : `${from}–${from + 6}`, checkIns: rows.length };
       }).filter((w, i) => i < 4 || w.checkIns > 0 || endOfMonth(monthStart).getDate() > 28);
+
+      const byDay = new Map<string, number[]>();
+      data.forEach((c) => { if (typeof c.mood_int === 'number') { const key = dayKeyOf(new Date(c.created_at)); byDay.set(key, [...(byDay.get(key) ?? []), c.mood_int]); } });
+      const felt = [...byDay.values()].map(feltOf);
 
       const withMood = data.filter((c) => typeof c.mood_int === 'number');
       const best = withMood.reduce<any>((b, c) => (!b || c.mood_int! > b.mood_int ? c : b), null);
@@ -161,7 +135,7 @@ export function MonthInReview() {
         });
 
       setStats({
-        averages, weeks,
+        weeks,
         bestDay: best && worst && best.mood_int !== worst.mood_int ? { date: format(new Date(best.created_at), 'EEE d MMM'), mood: best.mood_int } : null,
         hardestDay: best && worst && best.mood_int !== worst.mood_int ? { date: format(new Date(worst.created_at), 'EEE d MMM'), mood: worst.mood_int } : null,
         toolsUsed: (tools ?? []).length,
@@ -172,20 +146,18 @@ export function MonthInReview() {
         daysInMonth: endOfMonth(lastMonth).getDate(),
         label: format(lastMonth, 'MMMM yyyy'),
         checkIns: data.length,
-        wellbeingScore: shownWellbeingScore(data),
-        previousWellbeingScore: shownWellbeingScore(prevData ?? []),
         bestStreak,
         topTags,
-        steadierDays: moods.filter((m) => m >= 7).length,
-        harderDays: moods.filter((m) => m < 5).length,
+        steadierDays: felt.filter((f) => f === 'good').length,
+        harderDays: felt.filter((f) => f === 'hard').length,
         direction: moods.length >= 4 && moods.slice(-Math.ceil(moods.length / 2)).reduce((a, b) => a + b, 0) / Math.ceil(moods.length / 2) > moods.slice(0, Math.floor(moods.length / 2)).reduce((a, b) => a + b, 0) / Math.floor(moods.length / 2) + .4
           ? say('The later part of the month felt a little steadier.')
           : say('The month held a mix of lighter and harder moments.'),
       });
       setLoaded(true);
     };
-    load();
-  }, [user]);
+    load().catch(() => { setFailed(true); setLoaded(true); });
+  }, [user, attempt]);
 
   const handleShare = async () => {
     if (!shareCardRef.current || !stats) return;
@@ -231,6 +203,8 @@ export function MonthInReview() {
     );
   }
 
+  if (failed) return <LoadFailed onRetry={() => { setFailed(false); setLoaded(false); setAttempt((n) => n + 1); }} />;
+
   if (!stats) {
     return (
       <p className="rounded-xl border border-dashed border-border px-4 py-4 text-sm leading-6 text-muted-foreground">
@@ -238,10 +212,6 @@ export function MonthInReview() {
       </p>
     );
   }
-
-  const delta = stats.wellbeingScore !== null && stats.previousWellbeingScore !== null
-    ? stats.wellbeingScore - stats.previousWellbeingScore
-    : null;
 
   return (
     <div className="space-y-3">
@@ -256,7 +226,7 @@ export function MonthInReview() {
           card followed by a separate plain-text block. Never captured for
           sharing: the off-screen twin further down stays stats-only. */}
       <div>
-        <MonthCard stats={stats} delta={delta} t={t} showTags showCta={false} rounded={hasNarrative ? 'top' : 'all'} />
+        <MonthCard stats={stats} t={t} showTags showCta={false} rounded={hasNarrative ? 'top' : 'all'} />
         {hasNarrative && <MonthNarrative month={month!} />}
       </div>
 
@@ -268,7 +238,7 @@ export function MonthInReview() {
           written in Month in Review is actually in the shared/downloaded
           image, not just the stats card. */}
       <div ref={shareCardRef} aria-hidden="true" className="pointer-events-none absolute -left-[9999px] top-0 w-[380px]">
-        <MonthCard stats={stats} delta={delta} t={t} showTags={false} showCta rounded={hasNarrative ? 'top' : 'all'} />
+        <MonthCard stats={stats} t={t} showTags={false} showCta rounded={hasNarrative ? 'top' : 'all'} />
         {hasNarrative && <MonthNarrative month={month!} />}
       </div>
 
@@ -287,7 +257,6 @@ export function MonthInReview() {
 
 interface MonthCardProps {
   stats: MonthStats;
-  delta: number | null;
   t: TFunction<'dashboard'>;
   showTags: boolean;
   showCta: boolean;
@@ -297,7 +266,7 @@ interface MonthCardProps {
   rounded?: 'all' | 'top';
 }
 
-function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: MonthCardProps) {
+function MonthCard({ stats, t, showTags, showCta, rounded = 'all' }: MonthCardProps) {
   const say = useSay();
   return (
     <div
@@ -308,40 +277,17 @@ function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: Mont
         <span className="font-display text-[17px] tracking-wide">
           Thera<span style={{ color: '#a9cbb9' }}>link</span>
         </span>
-        <span className="text-[10.5px]" style={{ color: '#a7bcae' }}>{say(stats.label)}</span>
+        <span className="text-[10.5px]" style={{ color: '#a7bcae' }}>{stats.label}</span>
       </div>
 
       <h3 className="font-display mt-4 max-w-[23em] text-[22px] leading-snug">{stats.direction}</h3>
 
-      {stats.wellbeingScore != null && (<>
-      <div className="mt-6">
-        {/* The number sits on its own line, in a line box tall enough for the
-            serif digits' full descent — stacking the delta/label below (not
-            baseline-aligned beside it) is what keeps a 52px numeral from
-            visually colliding with whatever follows. */}
-        <span className="font-display block text-[52px] leading-[1.15]">{stats.wellbeingScore ?? '—'}</span>
-        <div className="mt-2.5 flex flex-wrap items-center gap-2">
-          <p className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: '#a7bcae' }}>{t('progress.monthInReview.wellbeingScore', { month: stats.label })}</p>
-          {stats.wellbeingScore != null && (
-            <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>
-              {bandLabel(t as any, bandFor100(stats.wellbeingScore))}
-            </span>
-          )}
-          {delta !== null && delta !== 0 && (
-            <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>
-              {delta > 0 ? '▲' : '▼'} {delta > 0 ? say('up from {{number}}', { number: stats.previousWellbeingScore ?? 0 }) : say('down from {{number}}', { number: stats.previousWellbeingScore ?? 0 })}
-            </span>
-          )}
-        </div>
-      </div>
-      <p className="mt-3 max-w-[22em] text-[11px] leading-relaxed" style={{ color: '#8ba598' }}>{t('progress.monthInReview.scoreInfoShort', 'Out of 100, from your mood, sleep, energy and stress ratings.')}</p>
-      </>)}
 
       <div className="mt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
         <StatRow label={t('progress.monthInReview.checkIns')} value={String(stats.checkIns)} />
         <StatRow label={t('progress.monthInReview.daysWithEntry', 'Days you checked in')} value={t('progress.monthInReview.ofDays', '{{count}} of {{total}}', { count: stats.activeDays, total: stats.daysInMonth })} />
-        <StatRow label={t('progress.monthInReview.goodDays', 'Good days (mood 7 or more)')} value={String(stats.steadierDays)} />
-        <StatRow label={t('progress.monthInReview.hardDays', 'Hard days (mood 4 or less)')} value={String(stats.harderDays)} />
+        <StatRow label={say('Good days')} value={String(stats.steadierDays)} />
+        <StatRow label={say('Hard days')} value={String(stats.harderDays)} />
       </div>
 
       {showTags && stats.topTags.length > 0 && (
@@ -443,29 +389,6 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
     <div className="space-y-3">
       <p className="pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{say('The month in numbers')}</p>
 
-      {s.averages.length > 0 && (
-        <Section n={++n} title={say('How you felt on average')} hint={say('Compared with the month before. For stress, lower is easier.')}>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {s.averages.map((a) => {
-              const diff = a.prev !== null && a.value !== null ? Math.round((a.value - a.prev) * 10) / 10 : null;
-              const better = diff !== null && diff !== 0 && (diff > 0) === a.higherIsBetter;
-              return (
-                <div key={a.key} className="rounded-xl bg-muted/50 p-3">
-                  <p className="text-xs text-muted-foreground">{say(a.label)}</p>
-                  <p className="mt-1 text-xl font-semibold text-foreground">{a.value}<span className="text-xs font-normal text-muted-foreground"> /10</span></p>
-                  <div className="mt-2 h-1 rounded-full bg-background">
-                    <div className="h-1 rounded-full bg-primary" style={{ width: `${(a.value ?? 0) * 10}%` }} />
-                  </div>
-                  <p className={`mt-2 text-[11px] ${better ? 'text-primary' : 'text-muted-foreground'}`}>
-                    {diff === null ? say('No earlier month') : diff === 0 ? say('Same as last month') : say(diff > 0 ? 'Up {{number}} on last month' : 'Down {{number}} on last month', { number: Math.abs(diff) })}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </Section>
-      )}
-
       <Section n={++n} title={say('Week by week')} hint={say('You checked in on {{activeDays}} of {{daysInMonth}} days.', { activeDays: s.activeDays, daysInMonth: s.daysInMonth })}>
         <ul className="space-y-2.5">
           {s.weeks.map((w) => (
@@ -475,7 +398,7 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
                 <div className="h-2 rounded-full bg-primary/70" style={{ width: `${(w.checkIns / maxWeek) * 100}%` }} />
               </div>
               <span className="text-right text-xs text-muted-foreground">
-                {say('Check-ins: {{number}}', { number: w.checkIns })}{w.avgMood !== null ? say(' · mood {{avgMood}}', { avgMood: w.avgMood }) : ''}
+                {say('Check-ins: {{number}}', { number: w.checkIns })}
               </span>
             </li>
           ))}
@@ -486,8 +409,8 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
         {(s.bestDay || s.hardestDay) && (
           <Section n={++n} title={say('Days that stood out')}>
             <dl className="space-y-3 text-sm">
-              {s.bestDay && (<div><dt className="text-xs text-muted-foreground">{say('Lightest day')}</dt><dd className="mt-0.5 font-medium text-foreground">{say('{{date}} · mood {{mood}}/10', { date: s.bestDay.date, mood: s.bestDay.mood })}</dd></div>)}
-              {s.hardestDay && (<div><dt className="text-xs text-muted-foreground">{say('Heaviest day')}</dt><dd className="mt-0.5 font-medium text-foreground">{say('{{date}} · mood {{mood}}/10', { date: s.hardestDay.date, mood: s.hardestDay.mood })}</dd></div>)}
+              {s.bestDay && (<div><dt className="text-xs text-muted-foreground">{say('Lightest day')}</dt><dd className="mt-0.5 font-medium text-foreground">{s.bestDay.date}</dd></div>)}
+              {s.hardestDay && (<div><dt className="text-xs text-muted-foreground">{say('Heaviest day')}</dt><dd className="mt-0.5 font-medium text-foreground">{s.hardestDay.date}</dd></div>)}
             </dl>
           </Section>
         )}

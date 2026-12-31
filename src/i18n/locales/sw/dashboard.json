@@ -1310,13 +1310,6 @@
       "title": "Mwezi wako kwa mtazamo",
       "subtitle": "Yako kwa kutazama nyuma. Hakuna kinachotoka kwenye programu isipokuwa uchague kushiriki.",
       "checkIns": "Kujisajili kulikohifadhiwa",
-      "longestStreak": "Mfululizo mrefu zaidi",
-      "day": "siku {{count}}",
-      "days": "siku {{count}}",
-      "wellbeingScore": "Alama yako ya {{month}}",
-      "scoreInfo": "Kutoka hisia, usingizi, nguvu na msongo uliorekodi mwezi huu, wastani na kupimwa hadi 100.",
-      "steadierDays": "Siku thabiti zaidi",
-      "harderDays": "Siku ngumu zaidi",
       "mostPresent": "Iliyojitokeza zaidi mwezi huu",
       "searchCta": "Tafuta theralinkapp.me",
       "downloaded": "Imepakuliwa",
@@ -1329,10 +1322,7 @@
       "seeSection": "Tazama mwezi wako kwa mtazamo",
       "notEnoughData": "Hakuna kujisajili kulikorekodiwa mwezi huu au uliopita bado. Mtazamo wako unajaa mara utakapojisajili.",
       "daysWithEntry": "Siku ulizojisajili",
-      "ofDays": "{{count}} kati ya {{total}}",
-      "scoreInfoShort": "Kati ya 100, kutokana na alama zako za hisia, usingizi, nguvu na msongo.",
-      "goodDays": "Siku nzuri (hisia 7 au zaidi)",
-      "hardDays": "Siku ngumu (hisia 4 au chini)"
+      "ofDays": "{{count}} kati ya {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Asante. Hilo linatusaidia kufanya Theralink bora zaidi.",
@@ -2631,52 +2621,11 @@
     "inProgress": "Inaendelea"
   },
   "growthPage": {
-    "title": "Mtazamo wazi zaidi wa jinsi ulivyokuwa",
-    "eyebrow": "Ustawi wako wa akili",
-    "intro": "Imejengwa kutoka unachohifadhi, unachojaribu, na unachosema kilichokusaidia. Kamwe halilinganishwi na mtu mwingine.",
-    "timeRangeAriaLabel": "Kipindi cha muda",
-    "ranges": {
-      "7d": "siku 7",
-      "30d": "siku 30",
-      "90d": "siku 90",
-      "1y": "mwaka 1"
-    },
-    "rhythmLabels": {
-      "steady": "siku nzuri",
-      "mixed": "siku ya mchanganyiko",
-      "hard": "siku ngumu zaidi",
-      "activity": "shughuli iliyohifadhiwa",
-      "empty": "hakuna kilichohifadhiwa"
-    },
-    "rhythmAriaLabel": "Mwendo wako wa ustawi uliohifadhiwa, kutoka {{start}} hadi leo",
-    "legend": {
-      "goodDay": "Siku nzuri",
-      "mixedDay": "Siku ya mchanganyiko",
-      "hardDay": "Siku ngumu",
-      "savedNoMood": "Imehifadhiwa, hisia hazikurekodiwa",
-      "worthNoticing": "Inastahili kutambuliwa",
-      "recurring": "Inajirudia",
-      "earlyWatching": "Mapema, bado inafuatiliwa",
-      "goingWellShowingUp": "Inaendelea kujitokeza"
-    },
-    "lastPeriod": "{{range}} zilizopita",
-    "savedEntries": "maandishi {{count}} yaliyohifadhiwa kwenye kipindi hiki",
-    "savedEntry": "maandishi {{count}} yaliyohifadhiwa kwenye kipindi hiki",
-    "mentionedOn": "Yametajwa",
-    "timesCount": "mara {{count}}",
-    "seeMorePatterns_one": "jambo {{count}} zaidi lilitokea angalau mara mbili: {{labels}}",
-    "seeMorePatterns_other": "mambo {{count}} zaidi yalitokea angalau mara mbili: {{labels}}",
     "sections": {
-      "changesTitle": "Kinachobadilika",
       "changesSubtitle": "Kilicho tofauti sasa ikilinganishwa na awali.",
-      "patternsTitle": "Mielekeo",
       "patternsSubtitle": "Watu, mahali na hali zinazoendelea kujitokeza katika unachoandika.",
-      "goingWellTitle": "Kinachokwenda vizuri",
       "goingWellSubtitle": "Mambo yaliyokwenda vizuri maishani mwako, kama kazi ulizomaliza au mazungumzo magumu uliyofanya.",
-      "helpsTitle": "Kinachosaidia",
       "helpsSubtitle": "Mambo uliyosema yalisaidia, maishani mwako na kwenye Theralink.",
-      "combinedPatternsTitle": "Kinachoendelea kujitokeza",
-      "comparedTitle": "Kulinganisha na kipindi kilichopita",
       "focusTitle": "Lengo lako"
     },
     "tabs": {
@@ -2685,82 +2634,27 @@
       "changing": "Kinachobadilika",
       "helps": "Kinachosaidia"
     },
-    "changeStatus": {
-      "flat": "Linabaki thabiti",
-      "good": "Linasogea kwa upole",
-      "worth": "Linastahili kutambuliwa"
-    },
     "learning": {
-      "changes": "Kujisajili zaidi kidogo kwa hisia, usingizi, msongo au nguvu kutafanya mabadiliko yaonekane hapa.",
       "patterns": "Mada zinazojirudia zitaonekana baada ya kitu kimoja kutokea zaidi ya mara moja.",
       "goingWell": "Nyakati tulivu na thabiti zaidi zitaonekana hapa mara kitu kimoja kikitokea zaidi ya mara moja.",
       "helps": "Kamilisha kitendo na useme jinsi kilivyohisi. Theralink itakihesabu kuwa cha msaada tu wakati maoni yako yanakithibitisha.",
-      "carrying": "Mara utakaporekodi kujisajili chache kuhusu kitu kimoja unachobeba, hii itaonyesha jinsi kimekuwa kikibadilika.",
       "changingEmpty": "Hakuna cha kuonyesha bado. Mara utakapojisajili mara kadhaa katika vipindi viwili, au kudumisha tabia kwa wiki chache, kinachobadilika kwako kitaonekana hapa."
-    },
-    "carrying": {
-      "title": "Nini kimebadilika kwa unachobeba"
-    },
-    "habitImpact": {
-      "title": "Tangu ulipoanza kufuatilia hili"
     },
     "doItNow": "Fanya sasa",
     "tryIt": "Jaribu",
     "helpsGroups": {
-      "proven": "Imethibitishwa kwako",
       "exploring": "Bado inachunguzwa"
     },
-    "rhythmTruncatedNote": "Inaonyesha siku {{shown}} za hivi karibuni kati ya {{total}} kwenye kipindi hiki.",
-    "atAGlance": {
-      "whatsHappening": "Kinachoendelea",
-      "whatHelpsYou": "Kinachokusaidia",
-      "whatToDoNext": "Nini kufanya baadaye",
-      "doItAgain": "Fanya \"{{label}}\" tena",
-      "tryItAgain": "Jaribu \"{{label}}\" tena",
-      "doACheckIn": "Fanya kujisajili",
-      "notEnoughYet": "Haitoshi bado kusema. Kadiria jinsi mambo yalihisi baada ya zoezi na hii itajaa.",
-      "nothingStandsOut": "Hakuna kinachojitokeza bado kutoka ulichokadiria."
-    },
-    "scoreCard": {
-      "title": "Alama ya ustawi",
-      "vsPrevious": "kulinganisha na {{range}} iliyopita",
-      "description": "Kipimo cha 0–100 cha jinsi ulivyopima hisia, msongo, usingizi, maisha ya kila siku na jinsi unavyokabiliana, kwa wastani wa kipindi hiki."
-    },
-    "moodTrend": {
-      "title": "Hisia kwa muda",
-      "notEnoughData": "Hakuna kujisajili cha kutosha cha hisia bado kuchora mwelekeo.",
-      "tooltip": "Hisia: {{score}}/10",
-      "sessionDay": "Siku zilizowekwa alama zilikuwa na kipindi cha tiba",
-      "dotLegend": "Siku uliyojisajili",
-      "avgLegend": "Wastani wako ({{avg}})"
-    },
-    "streak": {
-      "none": "Jisajili leo kuanza mfululizo.",
-      "days": "mfululizo wa siku {{count}}",
-      "nextMilestone": "{{count}} zaidi hadi hatua muhimu ya siku {{milestone}}"
-    },
-    "focus": {
-      "noneTitle": "Weka lengo kufuatilia maendeleo halisi",
-      "noneBody": "Chagua eneo moja kufanyia kazi na tutafuatilia mwendo wako kulinganisha na ulipoanzia."
-    },
     "goalProgress": {
-      "sinceArea": "tangu ulipoanza kwenye {{area}}",
       "checkpointToday": "Nukta yako inayofuata ni leo.",
       "checkpointIn_one": "Nukta inayofuata baada ya siku {{count}}.",
       "checkpointIn_other": "Nukta inayofuata baada ya siku {{count}}."
     },
-    "showMoreExploring_one": "Onyesha {{count}} zaidi",
-    "showMoreExploring_other": "Onyesha {{count}} zaidi",
-    "oftenComesUpWith": "Mara nyingi hutokea na: {{labels}}",
     "dismissAriaLabel": "Si muhimu, acha kuonyesha hii",
     "dismissConfirmTitle": "Si muhimu?",
     "dismissConfirmBody": "Theralink haitalitaja hili tena isipokuwa utalitaja wewe mwenyewe.",
     "dismissCancel": "Ghairi",
     "dismissConfirmAction": "Si muhimu",
-    "redesign": {
-      "title": "Maendeleo",
-      "subtitlePlain": "Jinsi ulivyokuwa, kutokana na kujisajili kwako."
-    },
     "showMore": "Onyesha {{count}} zaidi"
   },
   "historyPage": {

@@ -1310,13 +1310,6 @@
       "title": "Din måned i tilbageblik",
       "subtitle": "Til dig at se tilbage på. Intet her forlader appen, medmindre du vælger at dele det.",
       "checkIns": "Gemte tjek-ind",
-      "longestStreak": "Længste serie",
-      "day": "{{count}} dag",
-      "days": "{{count}} dage",
-      "wellbeingScore": "Din score for {{month}}",
-      "scoreInfo": "Ud fra dit loggede humør, søvn, energi og stress denne måned, gennemsnitsberegnet og skaleret til 100.",
-      "steadierDays": "Mere stabile dage",
-      "harderDays": "Sværere dage",
       "mostPresent": "Fyldte mest denne måned",
       "searchCta": "Søg på theralinkapp.me",
       "downloaded": "Downloadet",
@@ -1329,10 +1322,7 @@
       "seeSection": "Se din måned i tilbageblik",
       "notEnoughData": "Ingen tjek-ind logget denne eller sidste måned endnu. Dit tilbageblik udfyldes, så snart du tjekker ind.",
       "daysWithEntry": "Dage, du har tjekket ind",
-      "ofDays": "{{count}} af {{total}}",
-      "scoreInfoShort": "Ud af 100, ud fra dine vurderinger af humør, søvn, energi og stress.",
-      "goodDays": "Gode dage (humør 7 eller derover)",
-      "hardDays": "Svære dage (humør 4 eller derunder)"
+      "ofDays": "{{count}} af {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Tak. Det hjælper os med at gøre Theralink bedre.",
@@ -2631,52 +2621,11 @@
     "inProgress": "I gang"
   },
   "growthPage": {
-    "title": "Et klarere billede af, hvordan du har haft det",
-    "eyebrow": "Din psykiske velvære",
-    "intro": "Bygget på det, du gemmer, det, du prøver, og det, du siger har hjulpet. Aldrig sammenlignet med nogen andre.",
-    "timeRangeAriaLabel": "Tidsinterval",
-    "ranges": {
-      "7d": "7 dage",
-      "30d": "30 dage",
-      "90d": "90 dage",
-      "1y": "1 år"
-    },
-    "rhythmLabels": {
-      "steady": "god dag",
-      "mixed": "blandet dag",
-      "hard": "sværere dag",
-      "activity": "gemt aktivitet",
-      "empty": "intet gemt"
-    },
-    "rhythmAriaLabel": "Din gemte velværerytme, fra {{start}} til i dag",
-    "legend": {
-      "goodDay": "God dag",
-      "mixedDay": "Blandet dag",
-      "hardDay": "Svær dag",
-      "savedNoMood": "Gemt, intet humør logget",
-      "worthNoticing": "Værd at bemærke",
-      "recurring": "Tilbagevendende",
-      "earlyWatching": "Tidligt, holder stadig øje",
-      "goingWellShowingUp": "Bliver ved med at dukke op"
-    },
-    "lastPeriod": "Sidste {{range}}",
-    "savedEntries": "{{count}} gemte notater i denne periode",
-    "savedEntry": "{{count}} gemt notat i denne periode",
-    "mentionedOn": "Nævnt den",
-    "timesCount": "{{count}} gange",
-    "seeMorePatterns_one": "{{count}} ting mere dukkede op mindst to gange: {{labels}}",
-    "seeMorePatterns_other": "{{count}} ting mere dukkede op mindst to gange: {{labels}}",
     "sections": {
-      "changesTitle": "Hvad der ændrer sig",
       "changesSubtitle": "Hvad der er anderledes nu i forhold til før.",
-      "patternsTitle": "Mønstre",
       "patternsSubtitle": "Personer, steder og situationer, der bliver ved med at dukke op i det, du skriver.",
-      "goingWellTitle": "Hvad der går godt",
       "goingWellSubtitle": "Ting, der gik godt i dit liv, for eksempel opgaver, du blev færdig med, eller svære samtaler, du tog.",
-      "helpsTitle": "Hvad der hjælper",
       "helpsSubtitle": "Ting, du har sagt hjalp, i dit liv og i Theralink.",
-      "combinedPatternsTitle": "Hvad der bliver ved med at dukke op",
-      "comparedTitle": "Sammenlignet med sidste periode",
       "focusTitle": "Dit fokus"
     },
     "tabs": {
@@ -2685,82 +2634,27 @@
       "changing": "Ændrer sig",
       "helps": "Hjælper"
     },
-    "changeStatus": {
-      "flat": "Holder sig stabilt",
-      "good": "Bevæger sig stille og roligt",
-      "worth": "Værd at bemærke"
-    },
     "learning": {
-      "changes": "Nogle flere tjek-ind med humør, søvn, stress eller energi vil gøre ændringer synlige her.",
       "patterns": "Tilbagevendende temaer vises, når det samme dukker op mere end én gang.",
       "goingWell": "Roligere, mere stabile øjeblikke vises her, når det samme dukker op mere end én gang.",
       "helps": "Gennemfør en handling, og sig, hvordan det føltes. Theralink kalder kun noget hjælpsomt, når din feedback understøtter det.",
-      "carrying": "Når du har logget nogle tjek-ind om den samme ting, du bærer på, viser dette, hvordan det har ændret sig.",
       "changingEmpty": "Intet at vise endnu. Når du har tjekket ind nogle gange på tværs af to perioder, eller har holdt en vane i gang i et par uger, vises det, der ændrer sig for dig, her."
-    },
-    "carrying": {
-      "title": "Hvad der har ændret sig for det, du bærer på"
-    },
-    "habitImpact": {
-      "title": "Siden du begyndte at følge dette"
     },
     "doItNow": "Gør det nu",
     "tryIt": "Prøv det",
     "helpsGroups": {
-      "proven": "Bevist for dig",
       "exploring": "Finder stadig ud af det"
     },
-    "rhythmTruncatedNote": "Viser de seneste {{shown}} af {{total}} dage i dette interval.",
-    "atAGlance": {
-      "whatsHappening": "Hvad der sker",
-      "whatHelpsYou": "Hvad der hjælper dig",
-      "whatToDoNext": "Hvad du kan gøre nu",
-      "doItAgain": "Gør \"{{label}}\" igen",
-      "tryItAgain": "Prøv \"{{label}}\" igen",
-      "doACheckIn": "Tag et tjek-ind",
-      "notEnoughYet": "Ikke nok endnu til at sige noget. Vurdér, hvordan tingene føltes efter en øvelse, så udfyldes dette.",
-      "nothingStandsOut": "Intet skiller sig ud endnu ud fra det, du har vurderet."
-    },
-    "scoreCard": {
-      "title": "Velværescore",
-      "vsPrevious": "vs. de foregående {{range}}",
-      "description": "En måling fra 0 til 100 af, hvordan du har vurderet dine følelser, stress, søvn, hverdag og måde at klare det på, som gennemsnit for perioden."
-    },
-    "moodTrend": {
-      "title": "Humør over tid",
-      "notEnoughData": "Ikke nok humør-tjek-ind endnu til at tegne en tendens.",
-      "tooltip": "Humør: {{score}}/10",
-      "sessionDay": "Markerede dage havde en terapisession",
-      "dotLegend": "En dag, du tjekkede ind",
-      "avgLegend": "Dit gennemsnit ({{avg}})"
-    },
-    "streak": {
-      "none": "Tjek ind i dag for at starte en serie.",
-      "days": "{{count}} dages serie",
-      "nextMilestone": "{{count}} mere til en milepæl på {{milestone}} dage"
-    },
-    "focus": {
-      "noneTitle": "Sæt et fokus for at følge reelle fremskridt",
-      "noneBody": "Vælg ét område at arbejde med, så følger vi din udvikling i forhold til, hvor du startede."
-    },
     "goalProgress": {
-      "sinceArea": "siden du startede med {{area}}",
       "checkpointToday": "Dit næste checkpoint er i dag.",
       "checkpointIn_one": "Næste checkpoint om {{count}} dag.",
       "checkpointIn_other": "Næste checkpoint om {{count}} dage."
     },
-    "showMoreExploring_one": "Vis {{count}} mere",
-    "showMoreExploring_other": "Vis {{count}} mere",
-    "oftenComesUpWith": "Dukker ofte op sammen med: {{labels}}",
     "dismissAriaLabel": "Ikke relevant, stop med at vise dette",
     "dismissConfirmTitle": "Ikke relevant?",
     "dismissConfirmBody": "Theralink vil ikke bringe dette op igen, medmindre du selv nævner det.",
     "dismissCancel": "Annullér",
     "dismissConfirmAction": "Ikke relevant",
-    "redesign": {
-      "title": "Fremskridt",
-      "subtitlePlain": "Hvordan du har haft det, ud fra dine tjek-ind."
-    },
     "showMore": "Vis {{count}} mere"
   },
   "historyPage": {

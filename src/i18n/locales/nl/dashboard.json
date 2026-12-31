@@ -985,11 +985,6 @@
     "monthInReview": {
       "title": "Jouw maand in beeld",
       "checkIns": "Bewaarde check-ins",
-      "longestStreak": "Langste reeks",
-      "day": "{{count}} dag",
-      "days": "{{count}} dagen",
-      "avgMood": "Gemiddelde stemming",
-      "avgStress": "Gemiddelde stress",
       "mostPresent": "Meest aanwezig deze maand",
       "downloaded": "Gedownload",
       "downloadedDesc": "Jouw maandoverzicht is opgeslagen op je apparaat.",
@@ -999,18 +994,11 @@
       "shareMonth": "Deel deze maand",
       "downloadImage": "Downloaden als afbeelding",
       "subtitle": "Om zelf op terug te kijken — niets hier verlaat de app, tenzij je ervoor kiest het te delen.",
-      "wellbeingScore": "Jouw score voor {{month}}",
-      "scoreInfo": "Gebaseerd op je vastgelegde stemming, slaap, energie en stress deze maand, gemiddeld en geschaald naar 100.",
-      "steadierDays": "Stabielere dagen",
-      "harderDays": "Zwaardere dagen",
       "searchCta": "Zoek theralinkapp.me",
       "seeSection": "Bekijk je maandoverzicht",
       "notEnoughData": "Nog niet genoeg check-ins vorige maand voor een overzicht — kom terug zodra je er een paar hebt gelogd.",
       "daysWithEntry": "Dagen dat je incheckte",
-      "ofDays": "{{count}} van {{total}}",
-      "scoreInfoShort": "Op een schaal van 100, op basis van je scores voor stemming, slaap, energie en stress.",
-      "goodDays": "Goede dagen (stemming 7 of hoger)",
-      "hardDays": "Zware dagen (stemming 4 of lager)"
+      "ofDays": "{{count}} van {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Bedankt — dat helpt ons Theralink te verbeteren.",
@@ -2584,51 +2572,11 @@
     "inProgress": "Bezig"
   },
   "growthPage": {
-    "title": "Een helderder beeld van hoe het met je is gegaan",
-    "eyebrow": "Je mentale welzijn",
-    "intro": "Opgebouwd uit wat je bewaart, wat je probeert, en wat je zegt dat heeft geholpen. Nooit vergeleken met iemand anders.",
-    "ranges": {
-      "7d": "7 dagen",
-      "30d": "30 dagen",
-      "90d": "90 dagen",
-      "1y": "1 jaar"
-    },
-    "rhythmLabels": {
-      "steady": "goede dag",
-      "mixed": "gemengde dag",
-      "hard": "zwaardere dag",
-      "activity": "opgeslagen activiteit",
-      "empty": "niets opgeslagen"
-    },
-    "rhythmAriaLabel": "Jouw opgeslagen welzijnsritme, van {{start}} tot vandaag",
-    "legend": {
-      "goodDay": "Goede dag",
-      "mixedDay": "Gemengde dag",
-      "hardDay": "Zware dag",
-      "savedNoMood": "Opgeslagen, geen stemming vastgelegd",
-      "worthNoticing": "De moeite waard om op te merken",
-      "recurring": "Terugkerend",
-      "earlyWatching": "Vroeg — nog aan het observeren",
-      "goingWellShowingUp": "Komt steeds terug"
-    },
-    "lastPeriod": "Afgelopen {{range}}",
-    "savedEntries": "{{count}} opgeslagen items in deze periode",
-    "savedEntry": "{{count}} opgeslagen item in deze periode",
-    "mentionedOn": "Genoemd op",
-    "timesCount": "{{count}} keer",
-    "seeMorePatterns_one": "Nog {{count}} ding dat minstens twee keer voorkwam: {{labels}}",
-    "seeMorePatterns_other": "Nog {{count}} dingen die minstens twee keer voorkwamen: {{labels}}",
     "sections": {
-      "changesTitle": "Wat er verandert",
       "changesSubtitle": "Wat er nu anders is dan eerder.",
-      "patternsTitle": "Patronen",
       "patternsSubtitle": "Mensen, plekken en situaties die steeds terugkomen in wat je schrijft.",
-      "goingWellTitle": "Wat goed gaat",
       "goingWellSubtitle": "Dingen die goed gingen in je leven, zoals taken die je afrondde of moeilijke gesprekken die je voerde.",
-      "helpsTitle": "Wat helpt",
       "helpsSubtitle": "Dingen waarvan je zei dat ze hielpen, in je leven en in Theralink.",
-      "combinedPatternsTitle": "Wat steeds terugkomt",
-      "comparedTitle": "Vergeleken met de vorige periode",
       "focusTitle": "Jouw focus"
     },
     "tabs": {
@@ -2637,83 +2585,27 @@
       "changing": "Veranderingen",
       "helps": "Helpt"
     },
-    "changeStatus": {
-      "flat": "Stabiel blijvend",
-      "good": "Zachtjes in beweging",
-      "worth": "De moeite waard om op te merken"
-    },
     "learning": {
-      "changes": "Nog een paar check-ins met stemming, slaap, stress of energie maken veranderingen hier zichtbaar.",
       "patterns": "Terugkerende thema's verschijnen zodra hetzelfde meer dan één keer voorkomt.",
       "goingWell": "Rustigere, stabielere momenten verschijnen hier zodra hetzelfde meer dan één keer voorkomt.",
       "helps": "Voltooi een actie en vertel hoe het voelde. Theralink noemt iets pas nuttig als jouw feedback dat bevestigt.",
-      "carrying": "Zodra je een paar keer hebt ingecheckt over hetzelfde dat je met je meedraagt, laat dit zien hoe het is veranderd.",
       "changingEmpty": "Nog niets om te laten zien — zodra je een paar keer hebt ingecheckt in twee periodes, of een gewoonte een paar weken hebt volgehouden, verschijnt hier wat er voor jou aan het veranderen is."
     },
     "doItNow": "Doe het nu",
     "tryIt": "Probeer het",
     "helpsGroups": {
-      "proven": "Bewezen voor jou",
       "exploring": "Nog in onderzoek"
     },
-    "timeRangeAriaLabel": "Periode",
-    "rhythmTruncatedNote": "Toont de meest recente {{shown}} van {{total}} dagen in deze periode.",
-    "atAGlance": {
-      "whatsHappening": "Wat er speelt",
-      "whatHelpsYou": "Wat jou helpt",
-      "whatToDoNext": "Wat nu te doen",
-      "doItAgain": "\"{{label}}\" nog eens doen",
-      "tryItAgain": "\"{{label}}\" nog eens proberen",
-      "doACheckIn": "Doe een check-in",
-      "notEnoughYet": "Nog niet genoeg om te zeggen. Beoordeel hoe een oefening voelde en dit vult zich aan.",
-      "nothingStandsOut": "Nog niets dat opvalt uit je beoordelingen."
-    },
-    "scoreCard": {
-      "title": "Welzijnsscore",
-      "vsPrevious": "t.o.v. de vorige {{range}}",
-      "description": "Een score van 0–100 op basis van hoe je je gevoelens, stress, slaap, dagelijks leven en coping beoordeelde, gemiddeld over deze periode."
-    },
-    "moodTrend": {
-      "title": "Stemming in de tijd",
-      "notEnoughData": "Nog niet genoeg stemmingscheck-ins om een trend te tonen.",
-      "tooltip": "Stemming: {{score}}/10",
-      "sessionDay": "Gemarkeerde dagen hadden een therapiesessie",
-      "dotLegend": "Een dag waarop je incheckte",
-      "avgLegend": "Je gemiddelde ({{avg}})"
-    },
-    "streak": {
-      "none": "Check vandaag in om een reeks te starten.",
-      "days": "{{count}}-daagse reeks",
-      "nextMilestone": "Nog {{count}} tot de mijlpaal van {{milestone}} dagen"
-    },
-    "focus": {
-      "noneTitle": "Stel een focus in om echte vooruitgang te volgen",
-      "noneBody": "Kies één gebied om aan te werken en we volgen je verandering ten opzichte van je startpunt."
-    },
     "goalProgress": {
-      "sinceArea": "sinds je begon met {{area}}",
       "checkpointToday": "Je volgende checkpoint is vandaag.",
       "checkpointIn_one": "Volgend checkpoint over {{count}} dag.",
       "checkpointIn_other": "Volgend checkpoint over {{count}} dagen."
-    },
-    "showMoreExploring_one": "{{count}} meer tonen",
-    "showMoreExploring_other": "{{count}} meer tonen",
-    "oftenComesUpWith": "Komt vaak samen voor met: {{labels}}",
-    "carrying": {
-      "title": "Veranderingen in wat je met je meedraagt"
-    },
-    "habitImpact": {
-      "title": "Sinds je dit begon bij te houden"
     },
     "dismissAriaLabel": "Niet relevant — dit niet meer tonen",
     "dismissConfirmTitle": "Niet relevant?",
     "dismissConfirmBody": "Theralink brengt dit niet meer ter sprake, tenzij je het zelf opnieuw noemt.",
     "dismissCancel": "Annuleren",
     "dismissConfirmAction": "Niet relevant",
-    "redesign": {
-      "title": "Voortgang",
-      "subtitlePlain": "Hoe het met je ging, op basis van je check-ins."
-    },
     "showMore": "Nog {{count}} tonen"
   },
   "historyPage": {

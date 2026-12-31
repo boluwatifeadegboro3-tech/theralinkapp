@@ -1310,13 +1310,6 @@
       "title": "你的月度回顧",
       "subtitle": "供你自己回顧——除非你選擇分享，否則這裡的內容都不會離開這個應用。",
       "checkIns": "已儲存的簽到",
-      "longestStreak": "最長連續記錄",
-      "day": "{{count}} 天",
-      "days": "{{count}} 天",
-      "wellbeingScore": "你在{{month}}的評分",
-      "scoreInfo": "根據本月記錄的心情、睡眠、精力和壓力資料，取平均值並換算為百分制。",
-      "steadierDays": "更平穩的日子",
-      "harderDays": "更艱難的日子",
       "mostPresent": "本月最常出現",
       "searchCta": "搜尋 theralinkapp.me",
       "downloaded": "已下載",
@@ -1329,10 +1322,7 @@
       "seeSection": "檢視本月回顧",
       "notEnoughData": "上個月的簽到次數還不夠，無法整理出總結——再記錄幾次後回來看看。",
       "daysWithEntry": "你簽到的天數",
-      "ofDays": "{{count}}／{{total}}",
-      "scoreInfoShort": "滿分 100，依你的心情、睡眠、精力和壓力評分計算。",
-      "goodDays": "好日子（心情 7 以上）",
-      "hardDays": "難熬的日子（心情 4 以下）"
+      "ofDays": "{{count}}／{{total}}"
     },
     "weeklyFeedback": {
       "thanks": "謝謝——這有助於我們改進 Theralink。",
@@ -2631,52 +2621,11 @@
     "inProgress": "進行中"
   },
   "growthPage": {
-    "title": "更清晰地瞭解你最近的狀態",
-    "eyebrow": "你的心理健康",
-    "intro": "基於你儲存的內容、你嘗試的方法，以及你說過有幫助的事情構建而成，絕不會與任何人做比較。",
-    "timeRangeAriaLabel": "時間範圍",
-    "ranges": {
-      "7d": "7 天",
-      "30d": "30 天",
-      "90d": "90 天",
-      "1y": "1 年"
-    },
-    "rhythmLabels": {
-      "steady": "狀態不錯的一天",
-      "mixed": "喜憂參半的一天",
-      "hard": "較艱難的一天",
-      "activity": "已儲存的活動",
-      "empty": "沒有儲存內容"
-    },
-    "rhythmAriaLabel": "你從 {{start}} 到今天儲存的健康節律",
-    "legend": {
-      "goodDay": "狀態不錯的一天",
-      "mixedDay": "喜憂參半的一天",
-      "hardDay": "較艱難的一天",
-      "savedNoMood": "已儲存，未記錄心情",
-      "worthNoticing": "值得留意",
-      "recurring": "反覆出現",
-      "earlyWatching": "早期階段——仍在觀察中",
-      "goingWellShowingUp": "反覆出現"
-    },
-    "lastPeriod": "過去{{range}}",
-    "savedEntries": "此時段內共儲存了 {{count}} 條記錄",
-    "savedEntry": "此時段內共儲存了 {{count}} 條記錄",
-    "mentionedOn": "提及於",
-    "timesCount": "{{count}} 次",
-    "seeMorePatterns_one": "還有 {{count}} 件事至少出現了兩次：{{labels}}",
-    "seeMorePatterns_other": "還有 {{count}} 件事至少出現了兩次：{{labels}}",
     "sections": {
-      "changesTitle": "正在發生的變化",
       "changesSubtitle": "現在和之前相比有什麼不同。",
-      "patternsTitle": "規律",
       "patternsSubtitle": "你的書寫中一再出現的人、地方和情境。",
-      "goingWellTitle": "進展順利的事",
       "goingWellSubtitle": "生活中進展順利的事，例如完成的任務，或談過的艱難對話。",
-      "helpsTitle": "有幫助的方法",
       "helpsSubtitle": "你說過有幫助的事，包括生活中和 Theralink 裡的。",
-      "combinedPatternsTitle": "一直出現的事",
-      "comparedTitle": "與上一時段相比",
       "focusTitle": "你的焦點"
     },
     "tabs": {
@@ -2685,82 +2634,27 @@
       "changing": "變化",
       "helps": "有幫助"
     },
-    "changeStatus": {
-      "flat": "保持穩定",
-      "good": "正在溫和改善",
-      "worth": "值得留意"
-    },
     "learning": {
-      "changes": "再多幾次記錄心情、睡眠、壓力或精力的簽到，變化就會在這裡顯現出來。",
       "patterns": "當同一件事出現不止一次時，反覆出現的主題就會顯示在這裡。",
       "goingWell": "當同一個平靜時刻出現不止一次時，它就會顯示在這裡。",
       "helps": "完成一項行動，並說說它的感受如何。只有當你的反饋支援時，Theralink 才會將某件事標記為「有幫助」。",
-      "carrying": "一旦你針對同一件你所承受的事情記錄了幾次簽到，這裡就會顯示它的變化情況。",
       "changingEmpty": "目前還沒有內容可以顯示——一旦你在兩個時間段內簽到幾次，或堅持一個習慣幾周，你的變化就會顯示在這裡。"
-    },
-    "carrying": {
-      "title": "關於你所承受的事情，有哪些變化"
-    },
-    "habitImpact": {
-      "title": "自從你開始追蹤這件事以來"
     },
     "doItNow": "立即執行",
     "tryIt": "試一試",
     "helpsGroups": {
-      "proven": "已證實對你有效",
       "exploring": "仍在觀察中"
     },
-    "rhythmTruncatedNote": "正在顯示此區間 {{total}} 天中最近的 {{shown}} 天。",
-    "atAGlance": {
-      "whatsHappening": "正在發生的事",
-      "whatHelpsYou": "對你有幫助的事",
-      "whatToDoNext": "接下來可以做的事",
-      "doItAgain": "再做一次「{{label}}」",
-      "tryItAgain": "再試一次「{{label}}」",
-      "doACheckIn": "做一次簽到",
-      "notEnoughYet": "現在還不足以判斷。給一次練習後的感受打分，這裡就會顯示出來。",
-      "nothingStandsOut": "從你的打分來看，目前還沒有特別突出的。"
-    },
-    "scoreCard": {
-      "title": "幸福感評分",
-      "vsPrevious": "與上一個{{range}}相比",
-      "description": "以 0 到 100 呈現你對感受、壓力、睡眠、日常生活和應對方式的評分，取此期間的平均值。"
-    },
-    "moodTrend": {
-      "title": "情緒變化趨勢",
-      "notEnoughData": "情緒記錄還不夠多，暫時無法顯示趨勢。",
-      "tooltip": "情緒：{{score}}/10",
-      "sessionDay": "標記的日子有過一次治療會話",
-      "dotLegend": "你簽到的一天",
-      "avgLegend": "你的平均值（{{avg}}）"
-    },
-    "streak": {
-      "none": "今天打卡，開始你的連續記錄。",
-      "days": "連續{{count}}天",
-      "nextMilestone": "再堅持{{count}}天即可達到{{milestone}}天的里程碑"
-    },
-    "focus": {
-      "noneTitle": "設定一個目標，追蹤真正的進展",
-      "noneBody": "選擇一個想要改善的方面，我們會追蹤你相較於起點的變化。"
-    },
     "goalProgress": {
-      "sinceArea": "自從你開始關注{{area}}以來",
       "checkpointToday": "你的下一個節點就是今天。",
       "checkpointIn_one": "還有{{count}}天到下一個節點。",
       "checkpointIn_other": "還有{{count}}天到下一個節點。"
     },
-    "showMoreExploring_one": "顯示另外 {{count}} 個",
-    "showMoreExploring_other": "顯示另外 {{count}} 個",
-    "oftenComesUpWith": "經常與以下一起出現：{{labels}}",
     "dismissAriaLabel": "不相關——不再顯示此項",
     "dismissConfirmTitle": "不相關嗎？",
     "dismissConfirmBody": "除非你自己再次提起，否則 Theralink 不會再提到這件事。",
     "dismissCancel": "取消",
     "dismissConfirmAction": "不相關",
-    "redesign": {
-      "title": "進展",
-      "subtitlePlain": "根據你的簽到，你過得如何。"
-    },
     "showMore": "再顯示 {{count}} 項"
   },
   "historyPage": {

@@ -1310,13 +1310,6 @@
       "title": "Din månad i granskning",
       "subtitle": "Din att se tillbaka på. Inget här lämnar appen om du inte väljer att dela det.",
       "checkIns": "Sparade incheckningar",
-      "longestStreak": "Längsta serie",
-      "day": "{{count}} dag",
-      "days": "{{count}} dagar",
-      "wellbeingScore": "Din {{month}}-poäng",
-      "scoreInfo": "Från ditt loggade humör, sömn, energi och stress denna månad, i genomsnitt och skalat till 100.",
-      "steadierDays": "Stadigare dagar",
-      "harderDays": "Svårare dagar",
       "mostPresent": "Mest närvarande denna månad",
       "searchCta": "Sök theralinkapp.me",
       "downloaded": "Nedladdad",
@@ -1329,10 +1322,7 @@
       "seeSection": "Se din månad i granskning",
       "notEnoughData": "Inga incheckningar loggade denna månad eller förra än. Din granskning fylls i så snart du checkar in.",
       "daysWithEntry": "Dagar du checkat in",
-      "ofDays": "{{count}} av {{total}}",
-      "scoreInfoShort": "Av 100, utifrån dina skattningar av humör, sömn, energi och stress.",
-      "goodDays": "Bra dagar (humör 7 eller högre)",
-      "hardDays": "Tunga dagar (humör 4 eller lägre)"
+      "ofDays": "{{count}} av {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Tack. Det hjälper oss göra Theralink bättre.",
@@ -2631,52 +2621,11 @@
     "inProgress": "Pågående"
   },
   "growthPage": {
-    "title": "En tydligare bild av hur du har mått",
-    "eyebrow": "Ditt mentala välmående",
-    "intro": "Byggt från vad du sparar, vad du provar, och vad du säger hjälpte. Jämförs aldrig med någon annan.",
-    "timeRangeAriaLabel": "Tidsintervall",
-    "ranges": {
-      "7d": "7 dagar",
-      "30d": "30 dagar",
-      "90d": "90 dagar",
-      "1y": "1 år"
-    },
-    "rhythmLabels": {
-      "steady": "bra dag",
-      "mixed": "blandad dag",
-      "hard": "svårare dag",
-      "activity": "sparad aktivitet",
-      "empty": "inget sparat"
-    },
-    "rhythmAriaLabel": "Din sparade välmåenderytm, från {{start}} till idag",
-    "legend": {
-      "goodDay": "Bra dag",
-      "mixedDay": "Blandad dag",
-      "hardDay": "Svår dag",
-      "savedNoMood": "Sparad, inget humör loggat",
-      "worthNoticing": "Värt att notera",
-      "recurring": "Återkommande",
-      "earlyWatching": "Tidigt, fortfarande bevakar",
-      "goingWellShowingUp": "Fortsätter dyka upp"
-    },
-    "lastPeriod": "Senaste {{range}}",
-    "savedEntries": "{{count}} sparade inlägg denna period",
-    "savedEntry": "{{count}} sparat inlägg denna period",
-    "mentionedOn": "Nämnt den",
-    "timesCount": "{{count}} gånger",
-    "seeMorePatterns_one": "{{count}} till sak kom upp minst två gånger: {{labels}}",
-    "seeMorePatterns_other": "{{count}} till saker kom upp minst två gånger: {{labels}}",
     "sections": {
-      "changesTitle": "Vad som förändras",
       "changesSubtitle": "Vad som är annorlunda nu jämfört med tidigare.",
-      "patternsTitle": "Mönster",
       "patternsSubtitle": "Personer, platser och situationer som återkommer i det du skriver.",
-      "goingWellTitle": "Vad som går bra",
       "goingWellSubtitle": "Saker som gått bra i ditt liv, som uppgifter du gjort klart eller svåra samtal du haft.",
-      "helpsTitle": "Vad som hjälper",
       "helpsSubtitle": "Saker du sagt hjälpte, i ditt liv och i Theralink.",
-      "combinedPatternsTitle": "Vad som fortsätter dyka upp",
-      "comparedTitle": "Jämfört med förra perioden",
       "focusTitle": "Ditt fokus"
     },
     "tabs": {
@@ -2685,82 +2634,27 @@
       "changing": "Förändras",
       "helps": "Hjälper"
     },
-    "changeStatus": {
-      "flat": "Håller stabilt",
-      "good": "Rör sig mjukt",
-      "worth": "Värt att notera"
-    },
     "learning": {
-      "changes": "Några fler incheckningar med humör, sömn, stress eller energi gör förändringar synliga här.",
       "patterns": "Återkommande teman visas efter att samma sak dykt upp mer än en gång.",
       "goingWell": "Lugnare, stadigare stunder visas här när samma en dyker upp mer än en gång.",
       "helps": "Slutför en åtgärd och säg hur det kändes. Theralink kallar bara något hjälpsamt när din feedback stödjer det.",
-      "carrying": "När du har loggat några incheckningar om samma sak du bär på visar detta hur det har förändrats.",
       "changingEmpty": "Inget att visa än. När du har checkat in några gånger över två perioder, eller hållit en vana igång ett par veckor, visas vad som förändras för dig här."
-    },
-    "carrying": {
-      "title": "Vad som har förändrats för vad du bär på"
-    },
-    "habitImpact": {
-      "title": "Sedan du började spåra detta"
     },
     "doItNow": "Gör det nu",
     "tryIt": "Prova det",
     "helpsGroups": {
-      "proven": "Bevisat för dig",
       "exploring": "Fortfarande tar reda på"
     },
-    "rhythmTruncatedNote": "Visar de senaste {{shown}} av {{total}} dagarna i detta intervall.",
-    "atAGlance": {
-      "whatsHappening": "Vad som händer",
-      "whatHelpsYou": "Vad som hjälper dig",
-      "whatToDoNext": "Vad du ska göra härnäst",
-      "doItAgain": "Gör \"{{label}}\" igen",
-      "tryItAgain": "Prova \"{{label}}\" igen",
-      "doACheckIn": "Gör en incheckning",
-      "notEnoughYet": "Inte tillräckligt än för att säga. Gradera hur saker kändes efter en övning och detta fylls i.",
-      "nothingStandsOut": "Inget sticker ut än från vad du har graderat."
-    },
-    "scoreCard": {
-      "title": "Välmåendepoäng",
-      "vsPrevious": "jämfört med föregående {{range}}",
-      "description": "Ett värde från 0 till 100 på hur du skattat dina känslor, stress, sömn, vardag och förmåga att klara det, i genomsnitt för perioden."
-    },
-    "moodTrend": {
-      "title": "Humör över tid",
-      "notEnoughData": "Inte tillräckligt med humörincheckningar än för att rita en trend.",
-      "tooltip": "Humör: {{score}}/10",
-      "sessionDay": "Markerade dagar hade en terapisession",
-      "dotLegend": "En dag då du checkat in",
-      "avgLegend": "Ditt genomsnitt ({{avg}})"
-    },
-    "streak": {
-      "none": "Checka in idag för att starta en serie.",
-      "days": "{{count}}-dagars serie",
-      "nextMilestone": "{{count}} till till en {{milestone}}-dagars milstolpe"
-    },
-    "focus": {
-      "noneTitle": "Sätt ett fokus för att spåra verkliga framsteg",
-      "noneBody": "Välj ett område att arbeta med och vi spårar din rörelse mot var du började."
-    },
     "goalProgress": {
-      "sinceArea": "sedan du började med {{area}}",
       "checkpointToday": "Din nästa kontrollpunkt är idag.",
       "checkpointIn_one": "Nästa kontrollpunkt om {{count}} dag.",
       "checkpointIn_other": "Nästa kontrollpunkt om {{count}} dagar."
     },
-    "showMoreExploring_one": "Visa {{count}} till",
-    "showMoreExploring_other": "Visa {{count}} till",
-    "oftenComesUpWith": "Kommer ofta upp med: {{labels}}",
     "dismissAriaLabel": "Inte relevant, sluta visa detta",
     "dismissConfirmTitle": "Inte relevant?",
     "dismissConfirmBody": "Theralink tar inte upp detta igen om du inte nämner det själv.",
     "dismissCancel": "Avbryt",
     "dismissConfirmAction": "Inte relevant",
-    "redesign": {
-      "title": "Framsteg",
-      "subtitlePlain": "Hur du har mått, utifrån dina incheckningar."
-    },
     "showMore": "Visa {{count}} till"
   },
   "historyPage": {

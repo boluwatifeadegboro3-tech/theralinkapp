@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
+import { ChevronDown } from 'lucide-react';
+import { tooSoonToRefund } from '@/lib/openTimes';
 import { useSay } from '@/i18n/plain';
 
 interface SlotProposal {
@@ -197,11 +199,20 @@ export function SessionSlotPicker({ therapistClientId }: SessionSlotPickerProps)
                 );
               })}
             </ul>
+            {pays && slots.some(([, time]) => tooSoonToRefund(new Date(time as string))) && (
+              <p className="mt-1 text-[14px] leading-relaxed text-foreground">{say("A time less than 24 hours away can't be refunded if you cancel.")}</p>
+            )}
             {pays && (
-              <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
-                {say("Your session is confirmed once payment goes through. If the time stops being available, you're refunded in full.")}{' '}
-                {t('scheduling.cancellationPolicy', { defaultValue: 'Free cancellation up to 24 hours before. Later cancellations or missed sessions are not refunded. If your therapist cancels, you get a full refund.' })}
-              </p>
+              <details className="group mt-1 border-t border-border">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-[15px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                  {say('Free to cancel until 24 hours before')}
+                  <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="pb-2 text-[14px] leading-relaxed text-muted-foreground">
+                  {say("Your session is confirmed once payment goes through. If the time stops being available, you're refunded in full.")}{' '}
+                  {t('scheduling.cancellationPolicy', { defaultValue: 'Free cancellation up to 24 hours before. Later cancellations or missed sessions are not refunded. If your therapist cancels, you get a full refund.' })}
+                </p>
+              </details>
             )}
             <Button variant="ghost" className="mt-1 h-11 w-full text-[15px] text-muted-foreground" disabled={actioning === proposal.id} onClick={() => handleDecline(proposal.id)}>{t('scheduling.declineAll')}</Button>
           </div>

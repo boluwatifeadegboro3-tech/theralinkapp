@@ -1310,13 +1310,6 @@
       "title": "החודש שלכם בסקירה",
       "subtitle": "שלכם להביט לאחור. שום דבר כאן לא יוצא מהאפליקציה אלא אם תבחרו לשתף.",
       "checkIns": "צ'ק-אינים שנשמרו",
-      "longestStreak": "הרצף הארוך ביותר",
-      "day": "{{count}} יום",
-      "days": "{{count}} ימים",
-      "wellbeingScore": "הציון שלכם ל{{month}}",
-      "scoreInfo": "מתוך מצב הרוח, השינה, האנרגיה והלחץ שתיעדתם החודש, בממוצע ומותאם לסולם של 100.",
-      "steadierDays": "ימים יציבים יותר",
-      "harderDays": "ימים קשים יותר",
       "mostPresent": "הנוכח ביותר החודש",
       "searchCta": "חפשו theralinkapp.me",
       "downloaded": "הורד",
@@ -1329,10 +1322,7 @@
       "seeSection": "צפייה בסקירת החודש שלכם",
       "notEnoughData": "עדיין לא תועדו צ'ק-אינים החודש או בחודש שעבר. הסקירה שלכם תתמלא ברגע שתבצעו צ'ק-אין.",
       "daysWithEntry": "ימים שבהם עשיתם צ'ק-אין",
-      "ofDays": "{{count}} מתוך {{total}}",
-      "scoreInfoShort": "מתוך 100, לפי דירוגי מצב הרוח, השינה, האנרגיה והלחץ שלכם.",
-      "goodDays": "ימים טובים (מצב רוח 7 ומעלה)",
-      "hardDays": "ימים קשים (מצב רוח 4 ומטה)"
+      "ofDays": "{{count}} מתוך {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "תודה. זה עוזר לנו לשפר את Theralink.",
@@ -2644,52 +2634,11 @@
     "inProgress": "בתהליך"
   },
   "growthPage": {
-    "title": "מבט ברור יותר על איך הייתם",
-    "eyebrow": "הרווחה הנפשית שלכם",
-    "intro": "נבנה ממה שאתם שומרים, ממה שאתם מנסים, וממה שאתם אומרים שעזר. אף פעם לא בהשוואה לאף אחד אחר.",
-    "timeRangeAriaLabel": "טווח זמן",
-    "ranges": {
-      "7d": "7 ימים",
-      "30d": "30 ימים",
-      "90d": "90 ימים",
-      "1y": "שנה"
-    },
-    "rhythmLabels": {
-      "steady": "יום טוב",
-      "mixed": "יום מעורב",
-      "hard": "יום קשה יותר",
-      "activity": "פעילות שמורה",
-      "empty": "לא נשמר דבר"
-    },
-    "rhythmAriaLabel": "קצב הרווחה השמור שלכם, מ-{{start}} ועד היום",
-    "legend": {
-      "goodDay": "יום טוב",
-      "mixedDay": "יום מעורב",
-      "hardDay": "יום קשה",
-      "savedNoMood": "נשמר, ללא תיעוד מצב רוח",
-      "worthNoticing": "ששווה לשים לב",
-      "recurring": "חוזר",
-      "earlyWatching": "מוקדם, עדיין במעקב",
-      "goingWellShowingUp": "ממשיך להופיע"
-    },
-    "lastPeriod": "{{range}} אחרונים",
-    "savedEntries": "{{count}} רשומות שמורות בתקופה זו",
-    "savedEntry": "{{count}} רשומה שמורה בתקופה זו",
-    "mentionedOn": "הוזכר ב",
-    "timesCount": "{{count}} פעמים",
-    "seeMorePatterns_one": "עוד {{count}} דבר עלה לפחות פעמיים: {{labels}}",
-    "seeMorePatterns_other": "עוד {{count}} דברים עלו לפחות פעמיים: {{labels}}",
     "sections": {
-      "changesTitle": "מה משתנה",
       "changesSubtitle": "מה שונה עכשיו בהשוואה לקודם.",
-      "patternsTitle": "דפוסים",
       "patternsSubtitle": "אנשים, מקומות ומצבים שחוזרים שוב ושוב במה שאתם כותבים.",
-      "goingWellTitle": "מה הולך טוב",
       "goingWellSubtitle": "דברים שהלכו טוב בחיים שלכם, כמו משימות שסיימתם או שיחות קשות שניהלתם.",
-      "helpsTitle": "מה עוזר",
       "helpsSubtitle": "דברים שאמרתם שעזרו, בחיים שלכם וב-Theralink.",
-      "combinedPatternsTitle": "מה ממשיך להופיע",
-      "comparedTitle": "בהשוואה לתקופה הקודמת",
       "focusTitle": "המיקוד שלכם"
     },
     "tabs": {
@@ -2698,83 +2647,28 @@
       "changing": "משתנה",
       "helps": "עוזר"
     },
-    "changeStatus": {
-      "flat": "נשאר יציב",
-      "good": "מתקדם בעדינות",
-      "worth": "ששווה לשים לב"
-    },
     "learning": {
-      "changes": "עוד כמה צ'ק-אינים עם מצב רוח, שינה, לחץ או אנרגיה יהפכו את השינויים לגלויים כאן.",
       "patterns": "נושאים חוזרים יופיעו אחרי שאותו דבר יופיע יותר מפעם אחת.",
       "goingWell": "רגעים רגועים ויציבים יותר יופיעו כאן ברגע שאותו רגע יופיע יותר מפעם אחת.",
       "helps": "השלימו פעולה וספרו איך היא הרגישה. Theralink תגדיר משהו כמועיל רק כשהמשוב שלכם תומך בכך.",
-      "carrying": "אחרי שתתעדו כמה צ'ק-אינים על אותו דבר שאתם נושאים, כאן יוצג איך הוא השתנה.",
       "changingEmpty": "עדיין אין מה להציג. אחרי שתבצעו כמה צ'ק-אינים לאורך שתי תקופות, או תשמרו על הרגל במשך שבועיים, מה שמשתנה אצלכם יופיע כאן."
-    },
-    "carrying": {
-      "title": "מה השתנה במה שאתם נושאים"
-    },
-    "habitImpact": {
-      "title": "מאז שהתחלתם לעקוב אחרי זה"
     },
     "doItNow": "עשו את זה עכשיו",
     "tryIt": "נסו את זה",
     "helpsGroups": {
-      "proven": "הוכח אצלכם",
       "exploring": "עדיין בבדיקה"
     },
-    "rhythmTruncatedNote": "מוצגים {{shown}} הימים האחרונים מתוך {{total}} בטווח זה.",
-    "atAGlance": {
-      "whatsHappening": "מה קורה",
-      "whatHelpsYou": "מה עוזר לכם",
-      "whatToDoNext": "מה לעשות הלאה",
-      "doItAgain": "עשו שוב את \"{{label}}\"",
-      "tryItAgain": "נסו שוב את \"{{label}}\"",
-      "doACheckIn": "בצעו צ'ק-אין",
-      "notEnoughYet": "עדיין אין מספיק כדי לומר. דרגו איך הרגשתם אחרי תרגיל וזה יתמלא.",
-      "nothingStandsOut": "עדיין שום דבר לא בולט ממה שדירגתם."
-    },
-    "scoreCard": {
-      "title": "ציון רווחה",
-      "vsPrevious": "לעומת {{range}} הקודמים",
-      "description": "מדד בין 0 ל-100 של הדירוגים שלכם לרגשות, ללחץ, לשינה, לחיי היום-יום ולהתמודדות, כממוצע על פני התקופה הזו."
-    },
-    "moodTrend": {
-      "title": "מצב רוח לאורך זמן",
-      "notEnoughData": "עדיין אין מספיק צ'ק-אינים של מצב רוח כדי לשרטט מגמה.",
-      "tooltip": "מצב רוח: {{score}}/10",
-      "sessionDay": "בימים המסומנים התקיים מפגש טיפולי",
-      "dotLegend": "יום שבו עשיתם צ'ק-אין",
-      "avgLegend": "הממוצע שלכם ({{avg}})"
-    },
-    "streak": {
-      "none": "בצעו צ'ק-אין היום כדי להתחיל רצף.",
-      "days": "רצף של {{count}} ימים",
-      "nextMilestone": "עוד {{count}} עד אבן דרך של {{milestone}} ימים"
-    },
-    "focus": {
-      "noneTitle": "הגדירו מיקוד כדי לעקוב אחר התקדמות אמיתית",
-      "noneBody": "בחרו תחום אחד לעבוד עליו ונעקוב אחר ההתקדמות שלכם ביחס לנקודת ההתחלה."
-    },
     "goalProgress": {
-      "sinceArea": "מאז שהתחלתם לעבוד על {{area}}",
       "checkpointToday": "נקודת הביקורת הבאה שלכם היא היום.",
       "checkpointIn_one": "נקודת הביקורת הבאה בעוד יום אחד ({{count}}).",
       "checkpointIn_other": "נקודת הביקורת הבאה בעוד {{count}} ימים.",
       "checkpointIn_two": "נקודת הבדיקה הבאה בעוד {{count}} ימים."
     },
-    "showMoreExploring_one": "הצגת עוד {{count}}",
-    "showMoreExploring_other": "הצגת עוד {{count}}",
-    "oftenComesUpWith": "עולה לעתים קרובות יחד עם: {{labels}}",
     "dismissAriaLabel": "לא רלוונטי, הפסיקו להציג את זה",
     "dismissConfirmTitle": "לא רלוונטי?",
     "dismissConfirmBody": "Theralink לא תעלה את זה שוב אלא אם תזכירו את זה בעצמכם.",
     "dismissCancel": "ביטול",
     "dismissConfirmAction": "לא רלוונטי",
-    "redesign": {
-      "title": "התקדמות",
-      "subtitlePlain": "איך הייתם, לפי הצ'ק-אינים שלכם."
-    },
     "showMore": "הצגת {{count}} נוספים"
   },
   "historyPage": {

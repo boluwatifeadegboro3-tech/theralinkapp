@@ -2,12 +2,12 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { HeartHandshake } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import lake from '@/assets/auth-forest-lake.webp';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { InvitationProblem } from '@/components/connection/InvitationProblem';
+import { InvitationProblem, INVITATION_SECOND } from '@/components/connection/InvitationProblem';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useToast } from '@/hooks/use-toast';
 import { useSay, inEnglish, type Say } from '@/i18n/plain';
@@ -56,6 +56,13 @@ export function inviteAcceptError(
       return { text: requestFailed || !code ? say('We could not connect you just now. Your invitation is still open, so please try again in a moment.') : say('We could not connect you. Please ask your client to send the invitation again.'), wrongAccount: false };
   }
 }
+
+/** What accepting means for a therapist. The safety alert is always said. */
+const WHAT_YOU_GET = [
+  ['You see what they choose to share', 'And an alert if they may be in danger'],
+  ['Send a practice', 'They try it before you next meet'],
+  ['Leave any time', 'Either of you can disconnect'],
+];
 
 interface InviteInfo {
   found: boolean;
@@ -162,78 +169,66 @@ export default function JoinTherapistInvite() {
     );
   }
 
-  const clientName = info.client_name || t('joinTherapistInvitePage.defaultClientName');
+  const back = encodeURIComponent(`/join-therapist?invite=${token}`);
+  const title = say('{{name}} would like you here', { name: info.client_name || t('joinTherapistInvitePage.defaultClientName') });
+  const about = <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{t('joinTherapistInvitePage.foundDescription')}</p>;
+
+  if (info.status === 'accepted' && user && !done) {
+    return (
+      <InvitationProblem
+        title={t('joinTherapistInvitePage.alreadyAccepted')}
+        body={say('If you accepted it, this person is in your client list.')}
+        action={<Button className={wide} onClick={() => navigate('/therapist?view=clients')}>{t('invitationPage.backToClients')}</Button>}
+        onBack={() => goBack()}
+      />
+    );
+  }
 
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-lg items-center px-4 py-10">
-      <Card className="w-full">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <HeartHandshake className="h-5 w-5 text-primary" />
-            {t('joinTherapistInvitePage.invitedYouToConnect', { name: clientName })}
-          </CardTitle>
-          <CardDescription>
-            {t('joinTherapistInvitePage.foundDescription')}
-          </CardDescription>
-        </CardHeader>
-
-        <CardContent className="space-y-4">
-            {info.note && (
-              <p className="border-l-2 border-card-border pl-3 text-sm italic text-muted-foreground">
-                “{info.note}”
-              </p>
+    <main className="min-h-screen bg-background pb-12 lg:flex">
+      <div className="relative h-[230px] overflow-hidden lg:h-screen lg:w-1/2 lg:shrink-0">
+        <img src={lake} alt="" width={900} height={1575} className="h-full w-full object-cover" />
+        <button
+          type="button"
+          onClick={() => goBack()}
+          aria-label={t('invitationPage.back', 'Back')}
+          className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-background/85 text-foreground backdrop-blur focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
+      <div className="mx-auto w-full max-w-md px-6 pt-6 lg:self-center">
+        <h1 className="break-words font-display text-[32px] leading-tight text-foreground">{title}</h1>
+        {info.note && <blockquote className="mt-3 break-words border-s-[3px] border-forest/25 ps-3.5 text-[16px] leading-relaxed text-foreground">{info.note}</blockquote>}
+        {done ? (
+          <p role="status" className="mt-4 text-[16px] text-foreground">{t('joinTherapistInvitePage.connected')}</p>
+        ) : !user ? (
+          <>
+            {about}
+            <Button className={`mt-7 ${wide}`} onClick={() => navigate(`/auth?mode=signin&redirect=${back}`)}>{t('joinTherapistInvitePage.signInToAccept')}</Button>
+            <button type="button" className={INVITATION_SECOND} onClick={() => navigate(`/auth?mode=signup&role=therapist&redirect=${back}`)}>{t('joinTherapistInvitePage.newToTheralink')}</button>
+          </>
+        ) : (
+          <>
+            <ul className="mt-5 divide-y divide-border rounded-[20px] border border-border bg-card px-4">
+              {WHAT_YOU_GET.map(([label, text]) => (
+                <li key={label} className="py-3.5">
+                  <p className="text-[16px] font-semibold text-foreground">{say(label)}</p>
+                  <p className="text-[15px] leading-relaxed text-muted-foreground">{say(text)}</p>
+                </li>
+              ))}
+            </ul>
+            {error && <p role="alert" className="mt-5 rounded-xl bg-muted/60 p-3.5 text-[15px] leading-relaxed text-foreground">{error}</p>}
+            {wrongAccount
+              ? <Button className={`mt-6 ${wide}`} onClick={() => void switchAccount()}>{say('Use a different account')}</Button>
+              : <Button className={`mt-6 ${wide}`} onClick={() => void accept()} disabled={accepting}>{accepting ? <BrandLoader /> : t('joinTherapistInvitePage.acceptAndConnect')}</Button>}
+            {error === t('joinTherapistInvitePage.errorNotVerifiedTherapist') && (
+              <Button variant="outline" className={`mt-3 ${wide}`} onClick={() => navigate('/therapist/onboarding')}>{t('joinTherapistInvitePage.applyAsTherapist')}</Button>
             )}
-
-            {done ? (
-              <p className="text-sm text-foreground">{t('joinTherapistInvitePage.connected')}</p>
-            ) : !user ? (
-              <div className="space-y-2">
-                <Button
-                  className="w-full"
-                  onClick={() =>
-                    navigate(
-                      `/auth?mode=signin&redirect=${encodeURIComponent(`/join-therapist?invite=${token}`)}`,
-                    )
-                  }
-                >
-                  {t('joinTherapistInvitePage.signInToAccept')}
-                </Button>
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={() =>
-                    navigate(
-                      `/auth?mode=signup&role=therapist&redirect=${encodeURIComponent(`/join-therapist?invite=${token}`)}`,
-                    )
-                  }
-                >
-                  {t('joinTherapistInvitePage.newToTheralink')}
-                </Button>
-              </div>
-            ) : info.status === 'accepted' ? (
-              <p className="text-sm text-muted-foreground">{t('joinTherapistInvitePage.alreadyAccepted')}</p>
-            ) : (
-              <div className="space-y-2">
-                {error && <p role="alert" className="rounded-xl bg-muted/60 p-3 text-sm leading-relaxed text-foreground">{error}</p>}
-                {wrongAccount ? (
-                  <Button className="w-full" onClick={switchAccount}>{say('Use a different account')}</Button>
-                ) : (
-                  <Button className="w-full" onClick={accept} disabled={accepting}>
-                    {accepting ? <BrandLoader /> : t('joinTherapistInvitePage.acceptAndConnect')}
-                  </Button>
-                )}
-                {error === t('joinTherapistInvitePage.errorNotVerifiedTherapist') && (
-                  <Button variant="outline" className="w-full" onClick={() => navigate('/therapist/onboarding')}>
-                    {t('joinTherapistInvitePage.applyAsTherapist')}
-                  </Button>
-                )}
-                <Button variant="ghost" className="w-full" onClick={() => navigate('/')}>
-                  {t('joinTherapistInvitePage.notNow')}
-                </Button>
-              </div>
-            )}
-        </CardContent>
-      </Card>
-    </div>
+            <button type="button" className={INVITATION_SECOND} onClick={() => navigate('/')}>{t('joinTherapistInvitePage.notNow')}</button>
+          </>
+        )}
+      </div>
+    </main>
   );
 }

@@ -1,13 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { ClipboardCheck, Activity, Printer } from 'lucide-react';
+import { Printer } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { CardHeader } from '@/components/growth/CardHeader';
+import { BrandLoader } from '@/components/BrandLoader';
+import { LoadFailed } from '@/components/common/LoadFailed';
+import { getSeverityLabel, reportsSelfHarm, useClinicalAssessments } from '@/hooks/useClinicalAssessments';
+import { CHECKUPS, checkupBefore, checkupChange, type CheckupChange } from '@/lib/checkups';
 import { format } from '@/lib/dateFormat';
 import {
   assessmentTrends, sleepMoodLink, bounceBack, actionEfficacy, homeworkSummary,
-  type AssessmentTrend,
 } from '@/lib/progressExtras';
 import { useSay } from '@/i18n/plain';
 
@@ -27,6 +30,10 @@ const RESULT: Record<string, Record<string, string>> = {
 };
 const sev = (type: string, s: string) => RESULT[type]?.[s] ?? s.replace(/_/g, ' ');
 
+const CHANGE: Record<CheckupChange, string> = { lighter: 'A little lighter than last time', same: 'About the same as last time', heavier: 'A little heavier than last time' };
+const card = 'rounded-[20px] border border-border bg-card p-5 sm:p-6';
+const cardTitle = 'font-display text-[22px] leading-snug text-foreground';
+
 function useExtras() {
   const { user } = useAuth();
   return useQuery({
@@ -41,6 +48,8 @@ function useExtras() {
         supabase.from('action_completions').select('action_title, action_source, found_helpful, wellbeing_before, wellbeing_after').eq('user_id', user!.id).gte('completed_at', since).limit(500),
         supabase.from('therapist_assignments').select('status, completed_at').eq('client_id', user!.id).limit(200),
       ]);
+      const error = a.error ?? c.error ?? ac.error ?? hw.error;
+      if (error) throw error;
       const checkIns = (c.data ?? []) as { created_at: string; mood_int: number | null; sleep_quality_int: number | null }[];
       return {
         assessments: assessmentTrends((a.data ?? []) as never),
@@ -53,116 +62,74 @@ function useExtras() {
   });
 }
 
-function AssessmentRowView({ t }: { t: AssessmentTrend }) {
-  const say = useSay();
-  const label = NAMES[t.type];
-  return (
-    <li className="py-4 first:pt-2 last:pb-2">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-[15px] font-medium text-foreground">{label.what}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">{say('Last taken {{date}}', { date: format(new Date(t.latestDate), 'd MMM') })}{t.count > 1 ? say(' · taken {{number}} times', { number: t.count }) : ''}</p>
-        </div>
-        <div className="shrink-0 text-right">
-          <p className="font-display text-2xl leading-none tabular-nums text-foreground">
-            {t.count > 1 && <span className="text-base text-muted-foreground">{t.first} → </span>}{t.latest}
-            <span className="text-xs text-muted-foreground"> /{label.max}</span>
-          </p>
-          <p className="mt-1 text-[11px] text-muted-foreground">{label.higherIsBetter ? say('Higher is better') : say('Lower is better')}</p>
-        </div>
-      </div>
-      <div className="mt-2 flex flex-wrap items-center gap-1.5">
-        <span className="rounded-full bg-muted px-2.5 py-0.5 text-[12px] font-medium text-foreground">{sev(t.type, t.latestSeverity)}</span>
-        {t.count > 1 && t.firstSeverity !== t.latestSeverity && (
-          <span className="text-[12px] text-muted-foreground">{say('was {{sev}}', { sev: sev(t.type, t.firstSeverity).toLowerCase() })}</span>
-        )}
-        {t.improved !== null && (
-          <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${t.improved ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive'}`}>{t.improved ? say('Improved since your first') : say('Harder than your first')}</span>
-        )}
-      </div>
-    </li>
-  );
-}
-
+/** The latest of each check-up, in words. Scores stay inside the person's own answers, for a doctor. */
 export function AssessmentProgressCard() {
   const say = useSay();
-  const { data } = useExtras();
-  if (!data) return null;
+  const { t } = useTranslation('assessments');
+  const { assessments, loading, failed, refetch } = useClinicalAssessments();
+  if (failed) return <LoadFailed onRetry={() => void refetch()} />;
+  if (loading) return <BrandLoader />;
+  const latest = assessments.filter((a, i) => assessments.findIndex((b) => b.assessment_type === a.assessment_type) === i);
   return (
-    <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-      <CardHeader icon={ClipboardCheck} title={say('Your questionnaires')} />
-      {data.assessments.length ? (
-        <ul className="mt-2 divide-y divide-border">{data.assessments.map((t) => <AssessmentRowView key={t.type} t={t} />)}</ul>
+    <section className={card}>
+      <h2 className={cardTitle}>{say('Your check-ups')}</h2>
+      {latest.length > 0 ? (
+        <ul className="mt-2 divide-y divide-border">
+          {latest.map((a) => {
+            const change = checkupChange(a, checkupBefore(assessments, a));
+            return (
+              <li key={a.id} className="py-4">
+                <p className="text-[14px] text-muted-foreground">{say(CHECKUPS[a.assessment_type].name)} · {format(new Date(a.created_at), 'd MMMM')}</p>
+                {/* After an answer about self-harm no level is shown, only help. */}
+                {reportsSelfHarm(a.assessment_type, a.responses) ? (
+                  <Link to="/get-help" className="mt-0.5 inline-flex min-h-11 items-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{t('results.selfHarmPlan', 'Open crisis help and my safety plan')}</Link>
+                ) : (
+                  <>
+                    <p className="mt-0.5 text-[17px] font-semibold text-foreground">{getSeverityLabel(t, a.severity, a.assessment_type === 'who5')}</p>
+                    {change && <p className="mt-0.5 text-[15px] text-muted-foreground">{say(CHANGE[change])}</p>}
+                  </>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       ) : (
-        <p className="mt-3 text-sm text-muted-foreground">{say('None taken yet. Your first one becomes the starting point.')}</p>
+        <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{say('None taken yet. Your first one becomes the starting point.')}</p>
       )}
-      <Link to="/assessment" className="mt-3 inline-flex rounded-full border border-border px-3 py-1.5 text-xs font-medium text-primary hover:border-primary/40">{data.assessments.length ? say('Take one again') : say('Take a questionnaire')}</Link>
+      <Link to="/assessment" className="mt-1 inline-flex min-h-11 items-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{say('See your check-ups')}</Link>
     </section>
   );
 }
 
-/** Mind-body link, bounce-back speed, steady/hard day split and homework — each only when the data backs it. */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- daily kept for callers
-export function HowYouCopeCard(_props: { daily?: { entries: number; state?: string | null }[] }) {
+/** Sleep and mood, getting over hard days, and practices from a therapist: each a plain sentence, only when there is enough behind it. */
+export function HowYouCopeCard() {
   const say = useSay();
-  const { data } = useExtras();
-  if (!data) return null;
+  const { data, isError, refetch } = useExtras();
+  if (isError && !data) return <LoadFailed onRetry={() => void refetch()} />;
+  if (!data) return <BrandLoader />;
   const { sleep, bounce, homework } = data;
-  if (!sleep && !bounce && !homework) {
-    return (
-      <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-        <CardHeader icon={Activity} title={say('Sleep and bouncing back')} />
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">{say('Shows after a few more check-ins with a sleep rating.')}</p>
-      </section>
-    );
-  }
+  const better = sleep ? sleep.goodSleepMood - sleep.lowSleepMood : 0;
+  const faster = bounce ? bounce.earlierDays - bounce.recentDays : 0;
+  const rows = [
+    sleep && [say('Sleep and mood'), better >= 1 ? say('You feel better after a good night.') : better <= -1 ? say('Sleep has not lifted your mood so far.') : say('You feel much the same after a good or a bad night.')],
+    bounce && [say('After a hard day'), faster >= 1 ? say('You get back to better days sooner than before.') : faster <= -1 ? say('Getting back to better days is taking longer than before.') : say('You get back to better days about as quickly as before.')],
+    homework && [say('From your therapist'), homework.done === homework.total ? say('You have done everything they sent.') : say('{{done}} of {{total}} done', { done: homework.done, total: homework.total })],
+  ].filter((r): r is string[] => !!r);
   return (
-    <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-      <CardHeader icon={Activity} title={say('Sleep and bouncing back')} />
-      <div className="mt-5 divide-y divide-border">
-        {sleep && (
-          <div className="py-4 first:pt-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{say('Sleep and mood')}</p>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <div className="rounded-lg bg-muted/40 px-3 py-2.5">
-                <div className="text-[11px] text-muted-foreground">{say('Mood after poor sleep')}</div>
-                <div className="mt-0.5 font-display text-xl tabular-nums">{sleep.lowSleepMood}<span className="text-xs text-muted-foreground">/10</span></div>
-                <div className="text-[11px] text-muted-foreground">{say('{{lowCount}} check-ins', { lowCount: sleep.lowCount })}</div>
-              </div>
-              <div className="rounded-lg bg-muted/40 px-3 py-2.5">
-                <div className="text-[11px] text-muted-foreground">{say('Mood after good sleep')}</div>
-                <div className="mt-0.5 font-display text-xl tabular-nums">{sleep.goodSleepMood}<span className="text-xs text-muted-foreground">/10</span></div>
-                <div className="text-[11px] text-muted-foreground">{say('{{goodCount}} check-ins', { goodCount: sleep.goodCount })}</div>
-              </div>
+    <section className={card}>
+      <h2 className={cardTitle}>{say('Sleep and bouncing back')}</h2>
+      {rows.length === 0 ? (
+        <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{say('Shows after a few more check-ins with a sleep rating.')}</p>
+      ) : (
+        <dl className="mt-2 divide-y divide-border">
+          {rows.map(([label, text]) => (
+            <div key={label} className="py-4 last:pb-0">
+              <dt className="text-[15px] text-muted-foreground">{label}</dt>
+              <dd className="mt-0.5 text-[17px] leading-relaxed text-foreground">{text}</dd>
             </div>
-          </div>
-        )}
-        {bounce && (
-          <div className="py-4 first:pt-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{say('Bouncing back after a hard day')}</p>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <div className="rounded-lg bg-muted/40 px-3 py-2.5">
-                <div className="text-[11px] text-muted-foreground">{say('Earlier on')}</div>
-                <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.earlierDays} <span className="text-xs text-muted-foreground">{say('days')}</span></div>
-              </div>
-              <div className="rounded-lg bg-muted/40 px-3 py-2.5">
-                <div className="text-[11px] text-muted-foreground">{say('Recently')}</div>
-                <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.recentDays} <span className="text-xs text-muted-foreground">{say('days')}</span></div>
-              </div>
-            </div>
-            <p className="mt-1.5 text-xs text-muted-foreground">{say('Based on {{episodes}} hard days', { episodes: bounce.episodes })}</p>
-          </div>
-        )}
-        {homework && (
-          <div className="py-4 first:pt-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{say('From your therapist')}</p>
-            <div className="mt-2 flex items-center gap-3">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${(homework.done / homework.total) * 100}%` }} /></div>
-              <span className="shrink-0 text-xs text-muted-foreground">{say('{{done}} of {{total}} done', { done: homework.done, total: homework.total })}</span>
-            </div>
-          </div>
-        )}
-      </div>
+          ))}
+        </dl>
+      )}
     </section>
   );
 }
@@ -172,7 +139,9 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 /** A plain one-page summary to print or save as PDF for a GP or another professional. */
 export function PrintSummaryButton({ summary, score }: { summary: string; score: number | null }) {
   const say = useSay();
-  const { data } = useExtras();
+  const { data, isError, refetch } = useExtras();
+  // A page for a doctor must never quietly leave out what could not be read.
+  if (isError && !data) return <LoadFailed onRetry={() => void refetch()} />;
   const print = () => {
     // A hidden frame instead of window.open: popups are blocked on phones and
     // installed apps, which made this button silently do nothing.
@@ -198,7 +167,7 @@ ${helps ? `<h2>${esc(say('What helped'))}</h2><ul>${helps}</ul>` : ''}
     setTimeout(() => { w.focus(); w.print(); }, 250);
   };
   return (
-    <button type="button" onClick={print} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-sm hover:bg-muted/40">
+    <button type="button" onClick={print} disabled={!data} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-sm hover:bg-muted/40">
       <span>
         <span className="block text-sm font-medium text-foreground">{say('Print a summary')}</span>
         <span className="block text-xs text-muted-foreground">{say('One page for your GP or another professional. Save as PDF from the print screen.')}</span>

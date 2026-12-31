@@ -1310,13 +1310,6 @@
       "title": "Ang iyong buwan sa pagbabalik-tanaw",
       "subtitle": "Para sa iyo itong balikan. Walang aalis dito sa app maliban kung piliin mong ibahagi.",
       "checkIns": "Mga na-save na check-in",
-      "longestStreak": "Pinakamahabang streak",
-      "day": "{{count}} araw",
-      "days": "{{count}} araw",
-      "wellbeingScore": "Ang iyong iskor sa {{month}}",
-      "scoreInfo": "Mula sa iyong naitalang mood, tulog, enerhiya at stress ngayong buwan, kinuha ang average at iniskala sa 100.",
-      "steadierDays": "Mas matatag na araw",
-      "harderDays": "Mas mahihirap na araw",
       "mostPresent": "Pinakamadalas ngayong buwan",
       "searchCta": "Hanapin ang theralinkapp.me",
       "downloaded": "Na-download",
@@ -1329,10 +1322,7 @@
       "seeSection": "Tingnan ang iyong buwan sa pagbabalik-tanaw",
       "notEnoughData": "Wala pang naitalang check-in ngayong buwan o noong nakaraang buwan. Mapupuno ang iyong pagbabalik-tanaw sa sandaling mag-check in ka.",
       "daysWithEntry": "Mga araw na nag-check in ka",
-      "ofDays": "{{count}} sa {{total}}",
-      "scoreInfoShort": "Sa 100, mula sa mga rating mo sa mood, tulog, enerhiya at stress.",
-      "goodDays": "Magagandang araw (mood 7 pataas)",
-      "hardDays": "Mahihirap na araw (mood 4 pababa)"
+      "ofDays": "{{count}} sa {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Salamat. Nakatutulong iyan para mapabuti namin ang Theralink.",
@@ -2631,52 +2621,11 @@
     "inProgress": "Isinasagawa"
   },
   "growthPage": {
-    "title": "Mas malinaw na tanaw kung kumusta ka",
-    "eyebrow": "Ang iyong mental na kagalingan",
-    "intro": "Binuo mula sa sine-save mo, sinusubukan mo, at sinasabi mong nakatulong. Hindi kailanman inihahambing sa iba.",
-    "timeRangeAriaLabel": "Saklaw ng panahon",
-    "ranges": {
-      "7d": "7 araw",
-      "30d": "30 araw",
-      "90d": "90 araw",
-      "1y": "1 taon"
-    },
-    "rhythmLabels": {
-      "steady": "magandang araw",
-      "mixed": "halo-halong araw",
-      "hard": "mas mahirap na araw",
-      "activity": "naka-save na aktibidad",
-      "empty": "walang naka-save"
-    },
-    "rhythmAriaLabel": "Ang iyong naka-save na ritmo ng kagalingan, mula {{start}} hanggang ngayon",
-    "legend": {
-      "goodDay": "Magandang araw",
-      "mixedDay": "Halo-halong araw",
-      "hardDay": "Mahirap na araw",
-      "savedNoMood": "Naka-save, walang naitalang mood",
-      "worthNoticing": "Sulit mapansin",
-      "recurring": "Paulit-ulit",
-      "earlyWatching": "Maaga pa, binabantayan pa",
-      "goingWellShowingUp": "Patuloy na lumilitaw"
-    },
-    "lastPeriod": "Nakalipas na {{range}}",
-    "savedEntries": "{{count}} naka-save na entry sa panahong ito",
-    "savedEntry": "{{count}} naka-save na entry sa panahong ito",
-    "mentionedOn": "Nabanggit noong",
-    "timesCount": "{{count}} beses",
-    "seeMorePatterns_one": "{{count}} pang bagay ang lumitaw nang hindi bababa sa dalawang beses: {{labels}}",
-    "seeMorePatterns_other": "{{count}} pang bagay ang lumitaw nang hindi bababa sa dalawang beses: {{labels}}",
     "sections": {
-      "changesTitle": "Ang nagbabago",
       "changesSubtitle": "Ano ang naiiba ngayon kumpara noon.",
-      "patternsTitle": "Mga Pattern",
       "patternsSubtitle": "Mga tao, lugar at sitwasyong paulit-ulit na lumalabas sa isinusulat mo.",
-      "goingWellTitle": "Ang naging maayos",
       "goingWellSubtitle": "Mga bagay na naging maayos sa buhay mo, gaya ng mga natapos mong gawain o mahihirap na usapang hinarap mo.",
-      "helpsTitle": "Ang nakatutulong",
       "helpsSubtitle": "Mga bagay na sinabi mong nakatulong, sa buhay mo at sa Theralink.",
-      "combinedPatternsTitle": "Ang patuloy na lumilitaw",
-      "comparedTitle": "Kumpara sa nakaraang panahon",
       "focusTitle": "Ang iyong focus"
     },
     "tabs": {
@@ -2685,82 +2634,27 @@
       "changing": "Nagbabago",
       "helps": "Nakatutulong"
     },
-    "changeStatus": {
-      "flat": "Matatag",
-      "good": "Marahang gumagalaw",
-      "worth": "Sulit mapansin"
-    },
     "learning": {
-      "changes": "Ilang check-in pa na may mood, tulog, stress o enerhiya at makikita na rito ang mga pagbabago.",
       "patterns": "Lalabas ang mga paulit-ulit na tema kapag lumitaw ang parehong bagay nang higit sa isang beses.",
       "goingWell": "Lalabas dito ang mas kalmado at mas matatag na mga sandali kapag lumitaw ang pareho nang higit sa isang beses.",
       "helps": "Kumpletuhin ang isang aksyon at sabihin kung ano ang naramdaman mo. Tatawagin lamang ng Theralink na nakatutulong ang isang bagay kapag sinusuportahan ito ng iyong feedback.",
-      "carrying": "Kapag nakapag-log ka na ng ilang check-in tungkol sa parehong bagay na dinadala mo, ipapakita nito kung paano ito nagbabago.",
       "changingEmpty": "Wala pang maipapakita. Kapag nakapag-check in ka na nang ilang beses sa dalawang panahon, o napanatili mo ang isang gawi nang ilang linggo, lalabas dito ang nagbabago para sa iyo."
-    },
-    "carrying": {
-      "title": "Ang nagbago sa dinadala mo"
-    },
-    "habitImpact": {
-      "title": "Mula nang simulan mong subaybayan ito"
     },
     "doItNow": "Gawin ngayon",
     "tryIt": "Subukan ito",
     "helpsGroups": {
-      "proven": "Napatunayan para sa iyo",
       "exploring": "Inaalam pa"
     },
-    "rhythmTruncatedNote": "Ipinapakita ang pinakabagong {{shown}} sa {{total}} araw sa saklaw na ito.",
-    "atAGlance": {
-      "whatsHappening": "Ang nangyayari",
-      "whatHelpsYou": "Ang nakatutulong sa iyo",
-      "whatToDoNext": "Ang susunod na gagawin",
-      "doItAgain": "Gawin muli ang \"{{label}}\"",
-      "tryItAgain": "Subukang muli ang \"{{label}}\"",
-      "doACheckIn": "Mag-check in",
-      "notEnoughYet": "Hindi pa sapat para masabi. I-rate ang naramdaman mo pagkatapos ng isang ehersisyo at mapupuno ito.",
-      "nothingStandsOut": "Wala pang namumukod sa mga ni-rate mo."
-    },
-    "scoreCard": {
-      "title": "Iskor ng kagalingan",
-      "vsPrevious": "kumpara sa nakaraang {{range}}",
-      "description": "Buod na 0–100 ng kung paano mo ni-rate ang pakiramdam, stress, tulog, pang-araw-araw na buhay at pagharap mo, na in-average sa saklaw na ito."
-    },
-    "moodTrend": {
-      "title": "Mood sa paglipas ng panahon",
-      "notEnoughData": "Hindi pa sapat ang mga mood check-in para gumuhit ng trend.",
-      "tooltip": "Mood: {{score}}/10",
-      "sessionDay": "May therapy session ang mga minarkahang araw",
-      "dotLegend": "Araw na nag-check in ka",
-      "avgLegend": "Ang average mo ({{avg}})"
-    },
-    "streak": {
-      "none": "Mag-check in ngayong araw para magsimula ng streak.",
-      "days": "{{count}}-araw na streak",
-      "nextMilestone": "{{count}} pa para sa milestone na {{milestone}} araw"
-    },
-    "focus": {
-      "noneTitle": "Magtakda ng focus para masubaybayan ang tunay na progreso",
-      "noneBody": "Pumili ng isang bahaging pagtatrabahuhan at susubaybayan namin ang iyong pag-usad mula sa kung saan ka nagsimula."
-    },
     "goalProgress": {
-      "sinceArea": "mula nang magsimula ka sa {{area}}",
       "checkpointToday": "Ngayong araw ang iyong susunod na checkpoint.",
       "checkpointIn_one": "Susunod na checkpoint sa loob ng {{count}} araw.",
       "checkpointIn_other": "Susunod na checkpoint sa loob ng {{count}} araw."
     },
-    "showMoreExploring_one": "Ipakita ang {{count}} pa",
-    "showMoreExploring_other": "Ipakita ang {{count}} pa",
-    "oftenComesUpWith": "Madalas lumitaw kasama ng: {{labels}}",
     "dismissAriaLabel": "Hindi kaugnay, huwag nang ipakita ito",
     "dismissConfirmTitle": "Hindi kaugnay?",
     "dismissConfirmBody": "Hindi na ito babanggitin muli ng Theralink maliban kung ikaw mismo ang bumanggit.",
     "dismissCancel": "Kanselahin",
     "dismissConfirmAction": "Hindi kaugnay",
-    "redesign": {
-      "title": "Progreso",
-      "subtitlePlain": "Kung kumusta ka, mula sa mga check-in mo."
-    },
     "showMore": "Magpakita ng {{count}} pa"
   },
   "historyPage": {

@@ -1310,13 +1310,6 @@
       "title": "Ulasan bulanan anda",
       "subtitle": "Milik anda untuk dikenang. Tiada apa-apa di sini yang meninggalkan aplikasi melainkan anda memilih untuk berkongsinya.",
       "checkIns": "Semakan disimpan",
-      "longestStreak": "Rentetan terpanjang",
-      "day": "{{count}} hari",
-      "days": "{{count}} hari",
-      "wellbeingScore": "Skor {{month}} anda",
-      "scoreInfo": "Daripada mood, tidur, tenaga dan tekanan yang anda rekodkan bulan ini, dipuratakan dan diskalakan kepada 100.",
-      "steadierDays": "Hari yang lebih stabil",
-      "harderDays": "Hari yang lebih sukar",
       "mostPresent": "Paling kerap hadir bulan ini",
       "searchCta": "Cari theralinkapp.me",
       "downloaded": "Dimuat turun",
@@ -1329,10 +1322,7 @@
       "seeSection": "Lihat ulasan bulanan anda",
       "notEnoughData": "Belum ada semakan direkodkan bulan ini atau bulan lalu. Ulasan anda akan terisi sebaik sahaja anda membuat semakan.",
       "daysWithEntry": "Hari anda membuat semakan",
-      "ofDays": "{{count}} daripada {{total}}",
-      "scoreInfoShort": "Daripada 100, berdasarkan penilaian mood, tidur, tenaga dan tekanan anda.",
-      "goodDays": "Hari baik (mood 7 atau lebih)",
-      "hardDays": "Hari sukar (mood 4 atau kurang)"
+      "ofDays": "{{count}} daripada {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Terima kasih. Itu membantu kami menjadikan Theralink lebih baik.",
@@ -2631,52 +2621,11 @@
     "inProgress": "Sedang berjalan"
   },
   "growthPage": {
-    "title": "Gambaran yang lebih jelas tentang keadaan anda",
-    "eyebrow": "Kesejahteraan mental anda",
-    "intro": "Dibina daripada apa yang anda simpan, apa yang anda cuba, dan apa yang anda katakan membantu. Tidak sekali-kali dibandingkan dengan orang lain.",
-    "timeRangeAriaLabel": "Julat masa",
-    "ranges": {
-      "7d": "7 hari",
-      "30d": "30 hari",
-      "90d": "90 hari",
-      "1y": "1 tahun"
-    },
-    "rhythmLabels": {
-      "steady": "hari yang baik",
-      "mixed": "hari yang bercampur",
-      "hard": "hari yang lebih sukar",
-      "activity": "aktiviti disimpan",
-      "empty": "tiada yang disimpan"
-    },
-    "rhythmAriaLabel": "Rentak kesejahteraan anda yang disimpan, dari {{start}} hingga hari ini",
-    "legend": {
-      "goodDay": "Hari yang baik",
-      "mixedDay": "Hari yang bercampur",
-      "hardDay": "Hari yang sukar",
-      "savedNoMood": "Disimpan, tiada mood direkodkan",
-      "worthNoticing": "Wajar disedari",
-      "recurring": "Berulang",
-      "earlyWatching": "Awal, masih diperhatikan",
-      "goingWellShowingUp": "Terus muncul"
-    },
-    "lastPeriod": "{{range}} yang lalu",
-    "savedEntries": "{{count}} catatan disimpan dalam tempoh ini",
-    "savedEntry": "{{count}} catatan disimpan dalam tempoh ini",
-    "mentionedOn": "Disebut pada",
-    "timesCount": "{{count}} kali",
-    "seeMorePatterns_one": "{{count}} lagi perkara timbul sekurang-kurangnya dua kali: {{labels}}",
-    "seeMorePatterns_other": "{{count}} lagi perkara timbul sekurang-kurangnya dua kali: {{labels}}",
     "sections": {
-      "changesTitle": "Apa yang sedang berubah",
       "changesSubtitle": "Apa yang berbeza sekarang berbanding sebelum ini.",
-      "patternsTitle": "Corak",
       "patternsSubtitle": "Orang, tempat dan situasi yang kerap muncul dalam apa yang anda tulis.",
-      "goingWellTitle": "Apa yang berjalan lancar",
       "goingWellSubtitle": "Perkara yang berjalan baik dalam hidup anda, seperti tugas yang anda selesaikan atau perbualan sukar yang anda lalui.",
-      "helpsTitle": "Apa yang membantu",
       "helpsSubtitle": "Perkara yang anda katakan membantu, dalam hidup anda dan dalam Theralink.",
-      "combinedPatternsTitle": "Apa yang terus muncul",
-      "comparedTitle": "Berbanding tempoh lalu",
       "focusTitle": "Fokus anda"
     },
     "tabs": {
@@ -2685,82 +2634,27 @@
       "changing": "Berubah",
       "helps": "Membantu"
     },
-    "changeStatus": {
-      "flat": "Kekal stabil",
-      "good": "Bergerak perlahan-lahan",
-      "worth": "Wajar disedari"
-    },
     "learning": {
-      "changes": "Beberapa semakan lagi dengan mood, tidur, tekanan atau tenaga akan menjadikan perubahan kelihatan di sini.",
       "patterns": "Tema berulang akan muncul selepas perkara yang sama muncul lebih daripada sekali.",
       "goingWell": "Detik yang lebih tenang dan stabil akan muncul di sini sebaik sahaja detik yang sama muncul lebih daripada sekali.",
       "helps": "Lengkapkan tindakan dan katakan bagaimana rasanya. Theralink hanya akan menyebut sesuatu itu membantu apabila maklum balas anda menyokongnya.",
-      "carrying": "Sebaik sahaja anda merekodkan beberapa semakan tentang perkara yang sama yang anda pikul, ini akan menunjukkan bagaimana ia berubah.",
       "changingEmpty": "Belum ada apa-apa untuk ditunjukkan. Sebaik sahaja anda membuat semakan beberapa kali merentasi dua tempoh, atau mengekalkan tabiat selama beberapa minggu, apa yang berubah bagi anda akan muncul di sini."
-    },
-    "carrying": {
-      "title": "Apa yang berubah bagi apa yang anda pikul"
-    },
-    "habitImpact": {
-      "title": "Sejak anda mula menjejaki ini"
     },
     "doItNow": "Lakukan sekarang",
     "tryIt": "Cubalah",
     "helpsGroups": {
-      "proven": "Terbukti untuk anda",
       "exploring": "Masih meneroka"
     },
-    "rhythmTruncatedNote": "Menunjukkan {{shown}} hari terkini daripada {{total}} hari dalam julat ini.",
-    "atAGlance": {
-      "whatsHappening": "Apa yang sedang berlaku",
-      "whatHelpsYou": "Apa yang membantu anda",
-      "whatToDoNext": "Apa yang perlu dilakukan seterusnya",
-      "doItAgain": "Lakukan \"{{label}}\" sekali lagi",
-      "tryItAgain": "Cuba \"{{label}}\" sekali lagi",
-      "doACheckIn": "Buat semakan",
-      "notEnoughYet": "Belum cukup untuk dikatakan. Nilaikan bagaimana rasanya selepas latihan dan ini akan terisi.",
-      "nothingStandsOut": "Belum ada yang menonjol daripada apa yang telah anda nilaikan."
-    },
-    "scoreCard": {
-      "title": "Skor kesejahteraan",
-      "vsPrevious": "berbanding {{range}} sebelumnya",
-      "description": "Bacaan 0–100 tentang cara anda menilai perasaan, tekanan, tidur, kehidupan seharian dan daya tindak anda, dipuratakan sepanjang tempoh ini."
-    },
-    "moodTrend": {
-      "title": "Mood dari semasa ke semasa",
-      "notEnoughData": "Belum cukup semakan mood untuk melukis trend.",
-      "tooltip": "Mood: {{score}}/10",
-      "sessionDay": "Hari bertanda mempunyai sesi terapi",
-      "dotLegend": "Hari anda membuat semakan",
-      "avgLegend": "Purata anda ({{avg}})"
-    },
-    "streak": {
-      "none": "Buat semakan hari ini untuk memulakan rentetan.",
-      "days": "Rentetan {{count}} hari",
-      "nextMilestone": "{{count}} lagi untuk mencapai pencapaian {{milestone}} hari"
-    },
-    "focus": {
-      "noneTitle": "Tetapkan fokus untuk menjejaki kemajuan sebenar",
-      "noneBody": "Pilih satu bidang untuk diusahakan dan kami akan menjejaki perubahan anda berbanding titik permulaan anda."
-    },
     "goalProgress": {
-      "sinceArea": "sejak anda mula mengusahakan {{area}}",
       "checkpointToday": "Titik semakan anda yang seterusnya ialah hari ini.",
       "checkpointIn_one": "Titik semakan seterusnya dalam {{count}} hari.",
       "checkpointIn_other": "Titik semakan seterusnya dalam {{count}} hari."
     },
-    "showMoreExploring_one": "Tunjukkan {{count}} lagi",
-    "showMoreExploring_other": "Tunjukkan {{count}} lagi",
-    "oftenComesUpWith": "Sering timbul bersama: {{labels}}",
     "dismissAriaLabel": "Tidak berkaitan, berhenti menunjukkan ini",
     "dismissConfirmTitle": "Tidak berkaitan?",
     "dismissConfirmBody": "Theralink tidak akan membangkitkan perkara ini lagi melainkan anda sendiri menyebutnya.",
     "dismissCancel": "Batal",
     "dismissConfirmAction": "Tidak berkaitan",
-    "redesign": {
-      "title": "Kemajuan",
-      "subtitlePlain": "Keadaan anda, daripada semakan anda."
-    },
     "showMore": "Tunjuk {{count}} lagi"
   },
   "historyPage": {

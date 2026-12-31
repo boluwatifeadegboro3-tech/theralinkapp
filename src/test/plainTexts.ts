@@ -78,7 +78,12 @@ const CONTENT: Record<string, Fields> = {
   'src/pages/FocusAreas.tsx': { consts: ['GROUP_SHORT'] },
   'src/pages/Assessment.tsx': { fields: ['title', 'name'] },
   'src/pages/Auth.tsx': { consts: ['FORM_ERRORS'] },
-  'src/pages/Growth.tsx': { fields: ['text', 'explain'], consts: ['KIND_LABEL'] },
+  'src/pages/Growth.tsx': { fields: ['title', 'hint'] },
+  'src/components/growth/MonthPage.tsx': { consts: ['DAY_NAME', 'FELT'] },
+  'src/lib/progressMonth.ts': { consts: ['MONTH_LINE'] },
+  'src/components/growth/ProgressExtras.tsx': { consts: ['CHANGE'] },
+  'src/pages/Invitation.tsx': { consts: ['SENT_TITLE'] },
+  'src/pages/JoinTherapistInvite.tsx': { consts: ['WHAT_YOU_GET'] },
 };
 for (const file of readdirSync('src/components/tools/new-exercises').filter((f) => f.endsWith('.tsx'))) {
   CONTENT[`src/components/tools/new-exercises/${file}`] = { fields: ['title', 'summary', 'howTo', 'label', 'hint', 'options', 'saveLabel', 'placeholder', 'intro', 'description'] };

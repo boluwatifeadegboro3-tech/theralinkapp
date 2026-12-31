@@ -986,13 +986,6 @@
       "title": "Tháng của bạn nhìn lại",
       "subtitle": "Của riêng bạn để nhìn lại — không có gì ở đây rời khỏi ứng dụng trừ khi bạn chọn chia sẻ nó.",
       "checkIns": "Lượt check-in đã lưu",
-      "longestStreak": "Chuỗi ngày dài nhất",
-      "day": "{{count}} ngày",
-      "days": "{{count}} ngày",
-      "wellbeingScore": "Điểm của bạn trong {{month}}",
-      "scoreInfo": "Từ tâm trạng, giấc ngủ, năng lượng và căng thẳng đã ghi lại của bạn trong tháng này, được tính trung bình và quy đổi theo thang 100.",
-      "steadierDays": "Những ngày ổn định hơn",
-      "harderDays": "Những ngày khó khăn hơn",
       "mostPresent": "Xuất hiện nhiều nhất tháng này",
       "searchCta": "Tìm kiếm theralinkapp.me",
       "downloaded": "Đã tải xuống",
@@ -1005,10 +998,7 @@
       "seeSection": "Xem tổng kết tháng của bạn",
       "notEnoughData": "Chưa đủ lượt điểm danh trong tháng trước để tổng hợp đánh giá — hãy quay lại khi bạn đã ghi thêm vài lần.",
       "daysWithEntry": "Số ngày bạn check-in",
-      "ofDays": "{{count}}/{{total}}",
-      "scoreInfoShort": "Trên thang 100, từ điểm tâm trạng, giấc ngủ, năng lượng và căng thẳng của bạn.",
-      "goodDays": "Ngày tốt (tâm trạng từ 7 trở lên)",
-      "hardDays": "Ngày khó (tâm trạng từ 4 trở xuống)"
+      "ofDays": "{{count}}/{{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Cảm ơn bạn — điều đó giúp chúng tôi cải thiện Theralink.",
@@ -2582,51 +2572,11 @@
     "inProgress": "Đang tiến hành"
   },
   "growthPage": {
-    "title": "Cái nhìn rõ ràng hơn về hành trình của bạn",
-    "eyebrow": "Sức khỏe tinh thần của bạn",
-    "intro": "Được xây dựng từ những gì bạn lưu, những gì bạn thử, và những gì bạn nói là có ích. Không bao giờ so sánh với người khác.",
-    "ranges": {
-      "7d": "7 ngày",
-      "30d": "30 ngày",
-      "90d": "90 ngày",
-      "1y": "1 năm"
-    },
-    "rhythmLabels": {
-      "steady": "ngày tốt",
-      "mixed": "ngày lẫn lộn",
-      "hard": "ngày khó khăn hơn",
-      "activity": "hoạt động đã lưu",
-      "empty": "không có gì được lưu"
-    },
-    "rhythmAriaLabel": "Nhịp điệu sức khỏe tinh thần đã lưu của bạn, từ {{start}} đến hôm nay",
-    "legend": {
-      "goodDay": "Ngày tốt",
-      "mixedDay": "Ngày lẫn lộn",
-      "hardDay": "Ngày khó khăn",
-      "savedNoMood": "Đã lưu, không ghi tâm trạng",
-      "worthNoticing": "Đáng chú ý",
-      "recurring": "Lặp lại",
-      "earlyWatching": "Còn sớm — vẫn đang theo dõi",
-      "goingWellShowingUp": "Liên tục xuất hiện"
-    },
-    "lastPeriod": "{{range}} qua",
-    "savedEntries": "{{count}} bài viết đã lưu trong giai đoạn này",
-    "savedEntry": "{{count}} bài viết đã lưu trong giai đoạn này",
-    "mentionedOn": "Được nhắc đến vào",
-    "timesCount": "{{count}} lần",
-    "seeMorePatterns_one": "Còn {{count}} điều khác đã xuất hiện ít nhất hai lần: {{labels}}",
-    "seeMorePatterns_other": "Còn {{count}} điều khác đã xuất hiện ít nhất hai lần: {{labels}}",
     "sections": {
-      "changesTitle": "Điều đang thay đổi",
       "changesSubtitle": "Bây giờ có gì khác so với trước.",
-      "patternsTitle": "Khuôn mẫu",
       "patternsSubtitle": "Những người, nơi chốn và tình huống cứ xuất hiện lại trong những gì bạn viết.",
-      "goingWellTitle": "Điều đang diễn ra tốt",
       "goingWellSubtitle": "Những điều tốt đẹp trong cuộc sống của bạn, như việc bạn đã làm xong hay cuộc nói chuyện khó đã trải qua.",
-      "helpsTitle": "Điều giúp ích",
       "helpsSubtitle": "Những điều bạn nói là có ích, trong cuộc sống và trong Theralink.",
-      "combinedPatternsTitle": "Những điều liên tục xuất hiện",
-      "comparedTitle": "So với kỳ trước",
       "focusTitle": "Trọng tâm của bạn"
     },
     "tabs": {
@@ -2635,83 +2585,27 @@
       "changing": "Thay đổi",
       "helps": "Giúp ích"
     },
-    "changeStatus": {
-      "flat": "Đang giữ ổn định",
-      "good": "Đang tiến triển nhẹ nhàng",
-      "worth": "Đáng chú ý"
-    },
     "learning": {
-      "changes": "Thêm vài lượt điểm danh với tâm trạng, giấc ngủ, căng thẳng hoặc năng lượng sẽ giúp những thay đổi hiển thị ở đây.",
       "patterns": "Các chủ đề lặp lại sẽ xuất hiện sau khi cùng một điều xảy ra nhiều hơn một lần.",
       "goingWell": "Những khoảnh khắc bình yên, ổn định hơn sẽ xuất hiện ở đây sau khi cùng một điều xảy ra nhiều hơn một lần.",
       "helps": "Hoàn thành một hành động và nói cảm giác của bạn thế nào. Theralink sẽ chỉ gọi điều gì đó là hữu ích khi phản hồi của bạn xác nhận điều đó.",
-      "carrying": "Khi bạn đã ghi lại vài lần điểm danh về cùng một điều bạn đang mang theo, mục này sẽ cho thấy nó đang thay đổi ra sao.",
       "changingEmpty": "Chưa có gì để hiển thị — khi bạn đã điểm danh vài lần trong hai giai đoạn, hoặc duy trì một thói quen trong vài tuần, những gì đang thay đổi với bạn sẽ xuất hiện ở đây."
     },
     "doItNow": "Làm ngay",
     "tryIt": "Thử ngay",
     "helpsGroups": {
-      "proven": "Đã chứng minh hiệu quả với bạn",
       "exploring": "Vẫn đang tìm hiểu"
     },
-    "timeRangeAriaLabel": "Khoảng thời gian",
-    "rhythmTruncatedNote": "Đang hiển thị {{shown}} trong số {{total}} ngày gần nhất của khoảng thời gian này.",
-    "atAGlance": {
-      "whatsHappening": "Điều gì đang xảy ra",
-      "whatHelpsYou": "Điều gì giúp ích cho bạn",
-      "whatToDoNext": "Việc cần làm tiếp theo",
-      "doItAgain": "Làm lại \"{{label}}\"",
-      "tryItAgain": "Thử lại \"{{label}}\"",
-      "doACheckIn": "Thực hiện check-in",
-      "notEnoughYet": "Chưa đủ dữ liệu để kết luận. Hãy đánh giá cảm giác sau một bài tập và mục này sẽ được lấp đầy.",
-      "nothingStandsOut": "Chưa có gì nổi bật từ các đánh giá của bạn."
-    },
-    "scoreCard": {
-      "title": "Điểm sức khỏe tinh thần",
-      "vsPrevious": "so với {{range}} trước đó",
-      "description": "Chỉ số 0–100 từ cách bạn đánh giá cảm xúc, căng thẳng, giấc ngủ, sinh hoạt hằng ngày và khả năng ứng phó, lấy trung bình trong khoảng thời gian này."
-    },
-    "moodTrend": {
-      "title": "Tâm trạng theo thời gian",
-      "notEnoughData": "Chưa đủ lượt ghi tâm trạng để hiển thị xu hướng.",
-      "tooltip": "Tâm trạng: {{score}}/10",
-      "sessionDay": "Những ngày được đánh dấu có buổi trị liệu",
-      "dotLegend": "Một ngày bạn đã check-in",
-      "avgLegend": "Mức trung bình của bạn ({{avg}})"
-    },
-    "streak": {
-      "none": "Hãy check-in hôm nay để bắt đầu chuỗi ngày.",
-      "days": "Chuỗi {{count}} ngày",
-      "nextMilestone": "Còn {{count}} ngày nữa để đạt mốc {{milestone}} ngày"
-    },
-    "focus": {
-      "noneTitle": "Đặt mục tiêu để theo dõi tiến bộ thực sự",
-      "noneBody": "Chọn một lĩnh vực để tập trung và chúng tôi sẽ theo dõi sự thay đổi so với điểm bắt đầu của bạn."
-    },
     "goalProgress": {
-      "sinceArea": "kể từ khi bạn bắt đầu với {{area}}",
       "checkpointToday": "Mốc kiểm tra tiếp theo của bạn là hôm nay.",
       "checkpointIn_one": "Mốc kiểm tra tiếp theo sau {{count}} ngày.",
       "checkpointIn_other": "Mốc kiểm tra tiếp theo sau {{count}} ngày."
-    },
-    "showMoreExploring_one": "Hiển thị thêm {{count}}",
-    "showMoreExploring_other": "Hiển thị thêm {{count}}",
-    "oftenComesUpWith": "Thường xuất hiện cùng với: {{labels}}",
-    "carrying": {
-      "title": "Những gì đã thay đổi với điều bạn đang mang theo"
-    },
-    "habitImpact": {
-      "title": "Kể từ khi bạn bắt đầu theo dõi điều này"
     },
     "dismissAriaLabel": "Không liên quan — ngừng hiển thị điều này",
     "dismissConfirmTitle": "Không liên quan?",
     "dismissConfirmBody": "Theralink sẽ không nhắc lại điều này nữa trừ khi bạn tự nhắc đến nó.",
     "dismissCancel": "Hủy",
     "dismissConfirmAction": "Không liên quan",
-    "redesign": {
-      "title": "Tiến trình",
-      "subtitlePlain": "Bạn đã thế nào, qua các lượt check-in của bạn."
-    },
     "showMore": "Hiện thêm {{count}}"
   },
   "historyPage": {

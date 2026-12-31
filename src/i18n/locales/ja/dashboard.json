@@ -986,11 +986,6 @@
     "monthInReview": {
       "title": "今月の振り返り",
       "checkIns": "保存したチェックイン",
-      "longestStreak": "最長連続記録",
-      "day": "{{count}}日",
-      "days": "{{count}}日",
-      "avgMood": "平均気分",
-      "avgStress": "平均ストレス",
       "mostPresent": "今月よく出てきたこと",
       "downloaded": "ダウンロード済み",
       "downloadedDesc": "今月の振り返りがデバイスに保存されました。",
@@ -1000,18 +995,11 @@
       "shareMonth": "今月をシェア",
       "downloadImage": "画像としてダウンロード",
       "subtitle": "あなたが振り返るためのものです — あなたが共有を選ばない限り、この情報がアプリの外に出ることはありません。",
-      "wellbeingScore": "{{month}}のスコア",
-      "scoreInfo": "今月記録された気分、睡眠、エネルギー、ストレスの平均を、100点満点に換算したものです。",
-      "steadierDays": "安定していた日",
-      "harderDays": "つらかった日",
       "searchCta": "theralinkapp.meを検索",
       "seeSection": "今月のまとめを見る",
       "notEnoughData": "先月のチェックインがまだ少なく、振り返りを作成できません — いくつか記録してからまた見てください。",
       "daysWithEntry": "チェックインした日数",
-      "ofDays": "{{total}}中{{count}}",
-      "scoreInfoShort": "気分、睡眠、元気、ストレスの評価から算出した100点満点の値です。",
-      "goodDays": "よい日（気分が7以上）",
-      "hardDays": "つらい日（気分が4以下）"
+      "ofDays": "{{total}}中{{count}}"
     },
     "weeklyFeedback": {
       "thanks": "ありがとうございます — Theralinkの改善に役立ちます。",
@@ -2585,51 +2573,11 @@
     "inProgress": "進行中"
   },
   "growthPage": {
-    "title": "あなたの様子を、より明確に見る",
-    "eyebrow": "あなたの心の健康",
-    "intro": "あなたが保存したこと、試したこと、役に立ったと伝えたことから作られています。他の誰かと比較されることは決してありません。",
-    "ranges": {
-      "7d": "7日間",
-      "30d": "30日間",
-      "90d": "90日間",
-      "1y": "1年間"
-    },
-    "rhythmLabels": {
-      "steady": "良い日",
-      "mixed": "複雑な日",
-      "hard": "つらい日",
-      "activity": "保存したアクティビティ",
-      "empty": "何も保存されていません"
-    },
-    "rhythmAriaLabel": "{{start}}から今日までの、あなたの保存されたウェルビーイングのリズム",
-    "legend": {
-      "goodDay": "良い日",
-      "mixedDay": "複雑な日",
-      "hardDay": "つらい日",
-      "savedNoMood": "保存済み、気分の記録なし",
-      "worthNoticing": "気づいておく価値がある",
-      "recurring": "繰り返し",
-      "earlyWatching": "まだ様子見の段階",
-      "goingWellShowingUp": "繰り返し現れている"
-    },
-    "lastPeriod": "過去{{range}}",
-    "savedEntries": "この期間に{{count}}件のエントリーが保存されました",
-    "savedEntry": "この期間に{{count}}件のエントリーが保存されました",
-    "mentionedOn": "言及された日",
-    "timesCount": "{{count}}回",
-    "seeMorePatterns_one": "他に{{count}}件、少なくとも2回現れたことがあります：{{labels}}",
-    "seeMorePatterns_other": "他に{{count}}件、少なくとも2回現れたことがあります：{{labels}}",
     "sections": {
-      "changesTitle": "変化していること",
       "changesSubtitle": "以前と比べて、今何が違うか。",
-      "patternsTitle": "パターン",
       "patternsSubtitle": "書いた内容に繰り返し出てくる人、場所、状況。",
-      "goingWellTitle": "うまくいっていること",
       "goingWellSubtitle": "やり終えたことや、難しい話し合いができたことなど、生活の中でうまくいったこと。",
-      "helpsTitle": "役に立っていること",
       "helpsSubtitle": "生活の中やTheralinkで、役立ったと話してくれたこと。",
-      "combinedPatternsTitle": "繰り返し現れるもの",
-      "comparedTitle": "前の期間との比較",
       "focusTitle": "あなたのフォーカス"
     },
     "tabs": {
@@ -2638,83 +2586,27 @@
       "changing": "変化",
       "helps": "役立つこと"
     },
-    "changeStatus": {
-      "flat": "安定しています",
-      "good": "少しずつ良い方向へ",
-      "worth": "気づいておく価値があります"
-    },
     "learning": {
-      "changes": "気分、睡眠、ストレス、エネルギーのチェックインをもう少し重ねると、ここに変化が見えるようになります。",
       "patterns": "同じことが2回以上現れると、繰り返しのテーマとして表示されます。",
       "goingWell": "同じ穏やかな出来事が2回以上現れると、ここに表示されます。",
       "helps": "行動を完了し、どう感じたか教えてください。あなたのフィードバックに裏付けられたときだけ、Theralinkは「役に立った」と表示します。",
-      "carrying": "同じ抱えごとについてチェックインをいくつか記録すると、ここでその変化が分かるようになります。",
       "changingEmpty": "まだ表示する内容がありません — 2つの期間にわたって数回チェックインするか、習慣を数週間続けると、変化がここに表示されます。"
     },
     "doItNow": "今すぐ行う",
     "tryIt": "試す",
     "helpsGroups": {
-      "proven": "あなたに効果が実証済み",
       "exploring": "現在確認中"
     },
-    "timeRangeAriaLabel": "期間",
-    "rhythmTruncatedNote": "この期間の{{total}}日のうち、直近の{{shown}}日を表示しています。",
-    "atAGlance": {
-      "whatsHappening": "今起きていること",
-      "whatHelpsYou": "あなたに役立つこと",
-      "whatToDoNext": "次にすること",
-      "doItAgain": "「{{label}}」をもう一度行う",
-      "tryItAgain": "「{{label}}」をもう一度試す",
-      "doACheckIn": "チェックインする",
-      "notEnoughYet": "まだ判断するには十分ではありません。エクササイズ後の感じ方を評価すると、ここに表示されます。",
-      "nothingStandsOut": "評価からはまだ際立ったものがありません。"
-    },
-    "scoreCard": {
-      "title": "ウェルビーイングスコア",
-      "vsPrevious": "前の{{range}}との比較",
-      "description": "気持ち、ストレス、睡眠、日常生活、対処の自己評価を、この期間で平均した0～100の値です。"
-    },
-    "moodTrend": {
-      "title": "気分の推移",
-      "notEnoughData": "傾向を表示するには気分のチェックインがまだ足りません。",
-      "tooltip": "気分: {{score}}/10",
-      "sessionDay": "マークされた日はセラピーセッションがありました",
-      "dotLegend": "チェックインした日",
-      "avgLegend": "あなたの平均（{{avg}}）"
-    },
-    "streak": {
-      "none": "今日チェックインして連続記録を始めましょう。",
-      "days": "{{count}}日連続",
-      "nextMilestone": "{{milestone}}日の目標まであと{{count}}日"
-    },
-    "focus": {
-      "noneTitle": "目標を設定して本当の進歩を追跡しましょう",
-      "noneBody": "取り組む分野を1つ選んでください。開始時点からの変化を追跡します。"
-    },
     "goalProgress": {
-      "sinceArea": "{{area}}を始めてから",
       "checkpointToday": "次のチェックポイントは今日です。",
       "checkpointIn_one": "次のチェックポイントまであと{{count}}日です。",
       "checkpointIn_other": "次のチェックポイントまであと{{count}}日です。"
-    },
-    "showMoreExploring_one": "他に{{count}}件表示",
-    "showMoreExploring_other": "他に{{count}}件表示",
-    "oftenComesUpWith": "よく一緒に出てくること：{{labels}}",
-    "carrying": {
-      "title": "抱えていることで変わったこと"
-    },
-    "habitImpact": {
-      "title": "記録を始めてから"
     },
     "dismissAriaLabel": "関係ない — これを表示しない",
     "dismissConfirmTitle": "関係ないですか？",
     "dismissConfirmBody": "あなた自身が再び口にしない限り、Theralinkはこれを二度と話題にしません。",
     "dismissCancel": "キャンセル",
     "dismissConfirmAction": "関係ない",
-    "redesign": {
-      "title": "進捗",
-      "subtitlePlain": "チェックインから見た、これまでの様子。"
-    },
     "showMore": "他に{{count}}件表示"
   },
   "historyPage": {

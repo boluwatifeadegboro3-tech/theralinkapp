@@ -9,6 +9,8 @@ import { channelId } from '@/lib/realtime';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
+import { DesktopShell } from '@/components/layout/DesktopShell';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
 import therapistPhoto from '@/assets/home-valley.webp';
 import { MessageCircle, BookOpen, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft, CreditCard, RotateCcw, HeartHandshake } from 'lucide-react';
@@ -768,7 +770,8 @@ export default function MyTherapist() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-24 md:pb-0">
+      <DesktopShell>
       <main className="w-full max-w-screen-2xl mx-auto px-5 sm:px-6 lg:px-8 py-6">
         <div className="w-full space-y-8">
         {/* Invitations and connection requests (formerly "Your support"); each hides when empty. */}
@@ -1009,6 +1012,8 @@ export default function MyTherapist() {
 
         </div>
       </main>
+      </DesktopShell>
+      <MobileBottomNav />
 
       {/* Request session panel */}
       <Sheet open={requestDialogOpen} onOpenChange={setRequestDialogOpen}>

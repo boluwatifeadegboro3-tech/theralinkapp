@@ -1310,13 +1310,6 @@
       "title": "Kuukautesi katsaus",
       "subtitle": "Sinun katseltavaksesi. Mikään tästä ei poistu sovelluksesta, ellet päätä jakaa sitä.",
       "checkIns": "Tallennetut tilannekatsaukset",
-      "longestStreak": "Pisin sarja",
-      "day": "{{count}} päivä",
-      "days": "{{count}} päivää",
-      "wellbeingScore": "Pisteesi: {{month}}",
-      "scoreInfo": "Kirjaamastasi mielialasta, unesta, energiasta ja stressistä tässä kuussa, keskiarvoistettuna ja skaalattuna asteikolle 100.",
-      "steadierDays": "Tasaisemmat päivät",
-      "harderDays": "Vaikeammat päivät",
       "mostPresent": "Eniten esillä tässä kuussa",
       "searchCta": "Hae theralinkapp.me",
       "downloaded": "Ladattu",
@@ -1329,10 +1322,7 @@
       "seeSection": "Katso kuukautesi katsaus",
       "notEnoughData": "Tälle tai edelliselle kuukaudelle ei ole vielä kirjattu tilannekatsauksia. Katsauksesi täyttyy heti, kun teet tilannekatsauksen.",
       "daysWithEntry": "Päivät, joina teit tilannekatsauksen",
-      "ofDays": "{{count}}/{{total}}",
-      "scoreInfoShort": "Asteikolla 0–100, mielialan, unen, energian ja stressin arvioidesi perusteella.",
-      "goodDays": "Hyvät päivät (mieliala vähintään 7)",
-      "hardDays": "Vaikeat päivät (mieliala enintään 4)"
+      "ofDays": "{{count}}/{{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Kiitos. Se auttaa meitä parantamaan Theralinkia.",
@@ -2631,52 +2621,11 @@
     "inProgress": "Kesken"
   },
   "growthPage": {
-    "title": "Selkeämpi näkymä siihen, miten olet voinut",
-    "eyebrow": "Henkinen hyvinvointisi",
-    "intro": "Rakennettu siitä, mitä tallennat, mitä kokeilet ja minkä sanot auttaneen. Ei koskaan verrattu keneenkään muuhun.",
-    "timeRangeAriaLabel": "Aikaväli",
-    "ranges": {
-      "7d": "7 päivää",
-      "30d": "30 päivää",
-      "90d": "90 päivää",
-      "1y": "1 vuosi"
-    },
-    "rhythmLabels": {
-      "steady": "hyvä päivä",
-      "mixed": "vaihteleva päivä",
-      "hard": "vaikeampi päivä",
-      "activity": "tallennettu toiminta",
-      "empty": "ei mitään tallennettu"
-    },
-    "rhythmAriaLabel": "Tallennettu hyvinvointirytmisi ajalta {{start}} – tänään",
-    "legend": {
-      "goodDay": "Hyvä päivä",
-      "mixedDay": "Vaihteleva päivä",
-      "hardDay": "Vaikea päivä",
-      "savedNoMood": "Tallennettu, mielialaa ei kirjattu",
-      "worthNoticing": "Huomionarvoinen",
-      "recurring": "Toistuva",
-      "earlyWatching": "Alkuvaiheessa, seurataan yhä",
-      "goingWellShowingUp": "Toistuu jatkuvasti"
-    },
-    "lastPeriod": "Viimeiset {{range}}",
-    "savedEntries": "{{count}} tallennettua merkintää tällä jaksolla",
-    "savedEntry": "{{count}} tallennettu merkintä tällä jaksolla",
-    "mentionedOn": "Mainittu",
-    "timesCount": "{{count}} kertaa",
-    "seeMorePatterns_one": "{{count}} asia lisää nousi esiin vähintään kahdesti: {{labels}}",
-    "seeMorePatterns_other": "{{count}} asiaa lisää nousi esiin vähintään kahdesti: {{labels}}",
     "sections": {
-      "changesTitle": "Mikä muuttuu",
       "changesSubtitle": "Mikä on nyt toisin kuin ennen.",
-      "patternsTitle": "Kaavat",
       "patternsSubtitle": "Ihmiset, paikat ja tilanteet, jotka toistuvat kirjoituksissasi.",
-      "goingWellTitle": "Mikä menee hyvin",
       "goingWellSubtitle": "Asiat, jotka menivät hyvin elämässäsi, kuten loppuun saadut tehtävät tai käydyt vaikeat keskustelut.",
-      "helpsTitle": "Mikä auttaa",
       "helpsSubtitle": "Asiat, joiden sanoit auttaneen elämässäsi ja Theralinkissa.",
-      "combinedPatternsTitle": "Mikä toistuu jatkuvasti",
-      "comparedTitle": "Verrattuna edelliseen jaksoon",
       "focusTitle": "Painopisteesi"
     },
     "tabs": {
@@ -2685,82 +2634,27 @@
       "changing": "Muuttuu",
       "helps": "Auttaa"
     },
-    "changeStatus": {
-      "flat": "Pysyy vakaana",
-      "good": "Liikkuu lempeästi",
-      "worth": "Huomionarvoinen"
-    },
     "learning": {
-      "changes": "Muutama tilannekatsaus lisää mielialalla, unella, stressillä tai energialla tekee muutokset näkyviksi tässä.",
       "patterns": "Toistuvat teemat ilmestyvät, kun sama asia nousee esiin useammin kuin kerran.",
       "goingWell": "Rauhallisemmat, vakaammat hetket ilmestyvät tähän, kun sama nousee esiin useammin kuin kerran.",
       "helps": "Suorita toimi ja kerro, miltä se tuntui. Theralink kutsuu jotain auttavaksi vain, kun palautteesi tukee sitä.",
-      "carrying": "Kun olet kirjannut muutaman tilannekatsauksen samasta kantamastasi asiasta, tämä näyttää, miten se on muuttunut.",
       "changingEmpty": "Ei vielä mitään näytettävää. Kun olet tehnyt muutaman tilannekatsauksen kahden jakson aikana tai pitänyt yllä tapaa parin viikon ajan, sinulle tapahtuvat muutokset näkyvät tässä."
-    },
-    "carrying": {
-      "title": "Mikä on muuttunut kantamasi asian kohdalla"
-    },
-    "habitImpact": {
-      "title": "Siitä lähtien, kun aloitit tämän seuraamisen"
     },
     "doItNow": "Tee se nyt",
     "tryIt": "Kokeile sitä",
     "helpsGroups": {
-      "proven": "Toimii sinulle",
       "exploring": "Selvitetään vielä"
     },
-    "rhythmTruncatedNote": "Näytetään viimeisimmät {{shown}}/{{total}} päivää tältä aikaväliltä.",
-    "atAGlance": {
-      "whatsHappening": "Mitä tapahtuu",
-      "whatHelpsYou": "Mikä auttaa sinua",
-      "whatToDoNext": "Mitä tehdä seuraavaksi",
-      "doItAgain": "Tee \"{{label}}\" uudelleen",
-      "tryItAgain": "Kokeile \"{{label}}\" uudelleen",
-      "doACheckIn": "Tee tilannekatsaus",
-      "notEnoughYet": "Vielä ei ole tarpeeksi sanottavaksi. Arvioi, miltä asiat tuntuivat harjoituksen jälkeen, niin tämä täyttyy.",
-      "nothingStandsOut": "Arvioimistasi asioista ei vielä erotu mitään."
-    },
-    "scoreCard": {
-      "title": "Hyvinvointipisteet",
-      "vsPrevious": "verrattuna edelliseen jaksoon ({{range}})",
-      "description": "Lukema 0–100 siitä, miten arvioit tunteitasi, stressiäsi, untasi, arkeasi ja selviytymistäsi, keskiarvona tältä ajanjaksolta."
-    },
-    "moodTrend": {
-      "title": "Mieliala ajan mittaan",
-      "notEnoughData": "Mielialan tilannekatsauksia ei ole vielä tarpeeksi suuntauksen piirtämiseen.",
-      "tooltip": "Mieliala: {{score}}/10",
-      "sessionDay": "Merkittyinä päivinä oli terapiaistunto",
-      "dotLegend": "Päivä, jolloin teit tilannekatsauksen",
-      "avgLegend": "Keskiarvosi ({{avg}})"
-    },
-    "streak": {
-      "none": "Tee tilannekatsaus tänään aloittaaksesi putken.",
-      "days": "{{count}} päivän putki",
-      "nextMilestone": "{{count}} vielä {{milestone}} päivän virstanpylvääseen"
-    },
-    "focus": {
-      "noneTitle": "Aseta painopiste seurataksesi todellista edistymistä",
-      "noneBody": "Valitse yksi alue, jonka parissa työskennellä, niin seuraamme etenemistäsi lähtökohtaasi verrattuna."
-    },
     "goalProgress": {
-      "sinceArea": "siitä, kun aloitit alueella {{area}}",
       "checkpointToday": "Seuraava tarkistuspisteesi on tänään.",
       "checkpointIn_one": "Seuraava tarkistuspiste {{count}} päivän päästä.",
       "checkpointIn_other": "Seuraava tarkistuspiste {{count}} päivän päästä."
     },
-    "showMoreExploring_one": "Näytä {{count}} lisää",
-    "showMoreExploring_other": "Näytä {{count}} lisää",
-    "oftenComesUpWith": "Nousee usein esiin yhdessä näiden kanssa: {{labels}}",
     "dismissAriaLabel": "Ei olennainen, lopeta tämän näyttäminen",
     "dismissConfirmTitle": "Ei olennainen?",
     "dismissConfirmBody": "Theralink ei ota tätä uudelleen esiin, ellet mainitse sitä itse.",
     "dismissCancel": "Peruuta",
     "dismissConfirmAction": "Ei olennainen",
-    "redesign": {
-      "title": "Edistyminen",
-      "subtitlePlain": "Miten olet voinut, tilannekatsaustesi perusteella."
-    },
     "showMore": "Näytä {{count}} lisää"
   },
   "historyPage": {
