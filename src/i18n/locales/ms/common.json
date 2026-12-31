@@ -489,19 +489,7 @@
     "quickTitle": "Jawapan pantas"
   },
   "unsubscribePage": {
-    "title": "Berhenti melanggan e-mel Theralink",
-    "subtitle": "Urus keutamaan e-mel anda",
-    "noToken": "Tiada token berhenti melanggan diberikan.",
-    "invalidToken": "Token tidak sah.",
-    "invalidOrExpired": "Pautan tidak sah atau telah tamat tempoh.",
-    "couldNotValidate": "Tidak dapat mengesahkan pautan.",
-    "somethingWentWrong": "Sesuatu telah berlaku.",
-    "validatingLink": "Sedang mengesahkan pautan…",
-    "confirmPrompt": "Klik di bawah untuk mengesahkan bahawa anda tidak lagi mahu menerima e-mel ini.",
-    "confirmButton": "Sahkan berhenti melanggan",
-    "processing": "Sedang memproses…",
-    "successMessage": "Anda telah berhenti melanggan. Kami tidak akan menghantar e-mel kepada anda lagi.",
-    "alreadyMessage": "Anda sudah berhenti melanggan."
+    "successMessage": "Anda telah berhenti melanggan. Kami tidak akan menghantar e-mel kepada anda lagi."
   },
   "appGuidePage": {
     "title": "Panduan pengguna Theralink",
@@ -963,12 +951,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Sedang memproses...",
-    "processingBody": "Sebentar.",
     "successTitle": "Anda telah berhenti melanggan",
     "successBody": "Anda tidak lagi akan menerima e-mel peringatan daripada Theralink. Anda sentiasa boleh kembali bila-bila masa anda bersedia.",
-    "goToTheralink": "Pergi ke Theralink",
-    "errorTitle": "Pautan tidak sah",
-    "errorBody": "Pautan berhenti melanggan ini tidak sah atau telah tamat tempoh. Sila hubungi kami di info@theralinkapp.me jika anda memerlukan bantuan."
+    "goToTheralink": "Pergi ke Theralink"
   },
   "feelingPathways": {
     "heading": "Saya Berasa...",

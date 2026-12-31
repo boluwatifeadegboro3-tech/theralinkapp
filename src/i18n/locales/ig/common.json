@@ -489,19 +489,7 @@
     "quickTitle": "Azịza ngwa ngwa"
   },
   "unsubscribePage": {
-    "title": "Wụlie na email Theralink",
-    "subtitle": "Jikwaa mmasị email gị",
-    "noToken": "Enyeghị token iwepu.",
-    "invalidToken": "Token ezighị ezi.",
-    "invalidOrExpired": "Njikọ ezighị ezi ma ọ bụ agafeela oge.",
-    "couldNotValidate": "Enweghị ike ikwado njikọ.",
-    "somethingWentWrong": "Ihe gara ezighị ezi.",
-    "validatingLink": "Na-akwado njikọ…",
-    "confirmPrompt": "Pịa n'okpuru iji kwado na ịchọghịzi ịnata email ndị a.",
-    "confirmButton": "Kwado iwepu",
-    "processing": "Na-arụ ọrụ…",
-    "successMessage": "Ewepụla gị. Anyị agaghị ezigharị gị email ọzọ.",
-    "alreadyMessage": "Ewepụlarịị gị."
+    "successMessage": "Ewepụla gị. Anyị agaghị ezigharị gị email ọzọ."
   },
   "appGuidePage": {
     "title": "Chọpụta Theralink",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Na-arụ ọrụ...",
-    "processingBody": "Ntakịrị oge.",
     "successTitle": "Ewepụla gị",
     "successBody": "Ị gaghị anata email ncheta Theralink ọzọ. Ị nwere ike ịlaghachi mgbe ọ bụla ị dị njikere.",
-    "goToTheralink": "Gaa na Theralink",
-    "errorTitle": "Njikọ ezighị ezi",
-    "errorBody": "Njikọ iwepu a ezighị ezi ma ọ bụ agafeela oge. Biko kpọtụrụ anyị na info@theralinkapp.me ma ọ bụrụ na ị chọrọ enyemaka."
+    "goToTheralink": "Gaa na Theralink"
   },
   "feelingPathways": {
     "heading": "Ana M Enwe Mmetụta...",

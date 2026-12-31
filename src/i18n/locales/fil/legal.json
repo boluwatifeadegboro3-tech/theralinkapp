@@ -1023,14 +1023,11 @@
     "footerLine": "May mga tanong tungkol dito? Mag-email sa info@theralinkapp.me. Nasa aming Patakaran sa Privacy at DPA ang buong tuntunin sa data. Tingnan din ang <1>Trust Centre</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Bumalik sa Trust Centre",
     "pageTitle": "Seguridad at Privacy",
     "pageDescription": "Kung paano iniimbak, ine-encrypt at pinoprotektahan ng Theralink ang impormasyon tungkol sa mental health, sino ang makaa-access nito, at kung paano responsableng ginagamit ang AI.",
     "title": "Seguridad at Privacy",
     "lastReviewed": "Huling nasuri: {{date}}",
-    "intro": "Karapat-dapat sa pinakamataas na antas ng proteksyon ang impormasyon tungkol sa mental health. Dinisenyo ang Theralink nang may seguridad at privacy sa ubod nito, para manatiling pribado, kontrolado at ligtas ang impormasyong ipinagkakatiwala sa amin ng mga tao. Pinapanatili ng Theralink team ang pahinang ito at inilalarawan nito ang mga kontrol na ipinapatupad namin ngayon.",
     "section1": {
-      "title": "Paano iniimbak ang iyong data",
       "body": "Iniimbak ang impormasyon ng client sa pinamamahalaang cloud infrastructure (Supabase, sa pamamagitan ng Lovable Cloud), na protektado ng encryption habang ipinapadala, encryption habang naka-imbak, ligtas na authentication, mga patakaran sa access sa antas ng database at mga operasyonal na gawing pamantayan ng industriya."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Nananatili kang may kontrol sa iyong personal na data, kabilang ang pagbura."
     },
     "section3": {
-      "title": "Ang AI at ang iyong data",
       "body": "Tumutulong ang AI sa mga personalized na pagninilay, ehersisyo para sa kagalingan, administratibong tulong at pagiging produktibo ng therapist. Hindi kailanman nagdi-diagnose ang AI ng sakit sa pag-iisip, pumapalit sa therapist, gumagawa ng klinikal na desisyon, nagrereseta ng paggamot, o gumagana nang walang pangangasiwa ng tao. Laging nananatili sa therapist ang klinikal na pagpapasya.",
       "readMore": "Basahin ang buong pahina ng <1>Transparency ng AI</1>."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Nasa mga pribadong storage bucket ang mga kredensyal ng therapist at mga na-upload na dokumento na may tahasang patakaran sa pag-upload na nakatali sa verification chain."
     },
     "section6": {
-      "title": "Seguridad ng account",
       "bullet1": "<1>Proteksyon laban sa na-leak na password:</1> Sinusuri ang mga bagong password laban sa database ng Have I Been Pwned. Tinatanggihan ang mga muling ginamit o na-leak na password sa pag-sign up at sa pagpapalit ng password.",
       "bullet2": "<1>Two-step verification (TOTP):</1> Available sa bawat account mula sa seksyon ng seguridad ng pahina ng Profile. Mariing inirerekomenda para sa anumang account na may hawak na data ng client.",
-      "bullet3": "<1>Walang anonymous na pag-sign up.</1> Email at password, o pag-sign in gamit ang Google.",
+      "bullet3": "<1>Walang anonymous na pag-sign up.</1> Email at password, o pag-sign in gamit ang Google/Apple.",
       "bullet4": "<1>Kontrol sa session:</1> Maaari kang mag-sign out sa lahat ng iba pang device anumang oras mula sa seksyon ng seguridad ng iyong pahina ng Profile.",
       "bullet5": "<1>Pagbabahagi sa therapist:</1> Pribado sa iyo ang lahat ng isinusulat mo hanggang piliin mong ibahagi ito. Pagkatapos mong kumonekta sa therapist, itatanong namin kung ano ang maaari niyang makita, at walang naibabahagi hanggang sumagot ka. Puwede mo itong baguhin anumang oras sa Privacy, panatilihing pribado ang ilang entry, at ihinto ang lahat ng pagbabahagi sa pamamagitan ng pagtapos ng koneksyon. Kung may isinulat kang nagpapahiwatig na maaaring nasa panganib ka, maaaring makatanggap ang therapist mo ng alerto sa kaligtasan.",
       "bullet6": "<1>Pagpapanatili ng hindi aktibong account:</1> Ang mga account na hindi aktibo nang 24 na buwan ay soft-deleted, na may 30-araw na palugit bago ang permanenteng pag-alis. Pinapadalhan ng email ang mga client bago ang alinmang hakbang."
@@ -1089,12 +1084,9 @@
       "contactLine": "Makipag-ugnayan sa <1>info@theralinkapp.me</1>. Tumutugon kami sa loob ng isang buwan."
     },
     "section10": {
-      "title": "Mga Sub-processor",
       "intro": "Ito lamang ang mga third party na humahawak sa data ng user, at para lamang sa makikitid na layuning nakalista sa ibaba."
     },
     "subprocessors": {
-      "headerProvider": "Provider",
-      "headerPurpose": "Layunin",
       "headerRegion": "Rehiyon",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Database, authentication, file storage, edge function",
@@ -1127,7 +1119,6 @@
       "linksLine": "Basahin ang buong <1>patakaran sa pagtugon sa insidente</1>. Para mag-ulat ng kahinaan, tingnan ang <2>aming pahina para sa responsableng pagbubunyag</2>."
     },
     "section12": {
-      "title": "Pagsunod at dokumentasyon",
       "linkPrivacyPolicy": "Patakaran sa Privacy",
       "linkDpa": "Kasunduan sa Pagproseso ng Data",
       "linkDpia": "Pagtatasa ng Epekto sa Proteksyon ng Data (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Contact para sa Proteksyon ng Data:"
     },
     "section13": {
-      "title": "Tapat na mga limitasyon",
       "body": "Sa kasalukuyan ay wala kaming sertipikasyon sa SOC 2 o ISO 27001, at hindi pa kami nagpapagawa ng independiyenteng penetration test. Umaasa kami sa compliance posture ng aming provider ng pinamamahalaang imprastraktura at sa mga kontrol sa seguridad na inilarawan sa pahinang ito. Habang lumalaki kami, idaragdag namin ang mga panlabas na attestation na iyon at ilalathala ang mga ito rito."
     },
     "section14": {
-      "title": "Kailangan mo ng tulong?",
       "body": "May mga tanong tungkol sa privacy o seguridad? Makipag-ugnayan sa amin sa <1>info@theralinkapp.me</1>. Maaari mo ring basahin ang <2>FAQ sa Seguridad</2>."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Patakaran sa Privacy",
     "back": "Bumalik",
     "trust": "Trust Centre",
-    "crumb": "Legal",
-    "kicker": "Legal",
     "onThisPage": "Sa page na ito",
     "questions": "May tanong?",
     "alsoSee": "Tingnan din:",

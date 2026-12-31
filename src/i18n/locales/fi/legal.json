@@ -1023,14 +1023,11 @@
     "footerLine": "Kysymyksiä tästä? Lähetä sähköpostia osoitteeseen info@theralinkapp.me. Täydet tietoehdot löytyvät tietosuojakäytännöstämme ja DPA:stamme. Katso myös <1>luottamuskeskus</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Takaisin luottamuskeskukseen",
     "pageTitle": "Turvallisuus ja tietosuoja",
     "pageDescription": "Miten Theralink säilyttää, salaa ja suojaa mielenterveystietoja, kuka voi käyttää niitä, ja miten tekoälyä käytetään vastuullisesti.",
     "title": "Turvallisuus ja tietosuoja",
     "lastReviewed": "Viimeksi tarkastettu: {{date}}",
-    "intro": "Mielenterveystiedot ansaitsevat korkeimman suojan tason. Theralink on suunniteltu niin, että turvallisuus ja tietosuoja ovat sen ytimessä, jotta tiedot, joita ihmiset luottavat meille, pysyvät yksityisinä, hallittuina ja turvallisina. Tätä sivua ylläpitää Theralink-tiimi, ja se kuvaa valvontakeinoja, joita käytämme tänään.",
     "section1": {
-      "title": "Miten tietosi säilytetään",
       "body": "Asiakastiedot säilytetään hallinnoidussa pilvi-infrastruktuurissa (Supabase, Lovable Cloudin kautta), suojattuina salauksella siirron aikana, salauksella levossa, turvallisella todennuksella, tietokantatason käyttöoikeussäännöillä ja alan standardien mukaisilla toimintakäytännöillä."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Pysyt hallinnassa henkilötietoihisi nähden, mukaan lukien poistaminen."
     },
     "section3": {
-      "title": "Tekoäly ja tietosi",
       "body": "Tekoäly avustaa henkilökohtaisissa pohdinnoissa, hyvinvointiharjoituksissa, hallinnollisessa avussa ja terapeuttien tuottavuudessa. Tekoäly ei koskaan diagnosoi mielenterveyssairautta, korvaa terapeuttia, tee kliinisiä päätöksiä, määrää hoitoa, tai toimi ilman ihmisvalvontaa. Kliininen harkinta pysyy aina terapeutilla.",
       "readMore": "Lue koko <1>tekoälyn läpinäkyvyys</1> -sivu."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Terapeutin pätevyydet ja ladatut asiakirjat asuvat yksityisissä tallennussäiliöissä, joissa on nimenomaiset latauskäytännöt sidottuina vahvistusketjuun."
     },
     "section6": {
-      "title": "Tilin turvallisuus",
       "bullet1": "<1>Vuotaneiden salasanojen suojaus:</1> Uudet salasanat tarkistetaan Have I Been Pwned -tietokantaa vasten. Uudelleenkäytetyt tai vuotaneet salasanat hylätään rekisteröitymisessä ja salasanan vaihdon yhteydessä.",
       "bullet2": "<1>Kaksivaiheinen todennus (TOTP):</1> Saatavilla joka tilille profiilisivun turvallisuusosiosta. Vahvasti suositeltu kaikille tileille, joissa on asiakastietoja.",
-      "bullet3": "<1>Ei anonyymejä rekisteröitymisiä.</1> Sähköposti ja salasana, tai Google-kirjautuminen.",
+      "bullet3": "<1>Ei anonyymejä rekisteröitymisiä.</1> Sähköposti ja salasana, tai Google/Apple-kirjautuminen.",
       "bullet4": "<1>Istunnon hallinta:</1> Voit kirjautua ulos kaikista muista laitteista milloin tahansa profiilisivusi turvallisuusosiosta.",
       "bullet5": "<1>Jakaminen terapeutin kanssa:</1> Kaikki kirjoittamasi on yksityistä, kunnes päätät jakaa sen. Kun olet yhdistänyt terapeutin, kysymme, mitä hän saa nähdä, eikä mitään jaeta ennen kuin vastaat. Voit muuttaa tätä milloin tahansa Tietosuoja-kohdassa, pitää yksittäisiä merkintöjä yksityisinä ja lopettaa kaiken jakamisen päättämällä yhteyden. Jos jokin kirjoittamasi viittaa siihen, että saatat olla vaarassa, terapeuttisi voi saada turvallisuushälytyksen.",
       "bullet6": "<1>Passiivisten tilien säilytys:</1> Tilit, jotka ovat passiivisia 24 kuukautta, poistetaan pehmeästi 30 päivän siirtymäajalla ennen pysyvää poistoa. Asiakkaille lähetetään sähköpostia ennen molempia vaiheita."
@@ -1089,12 +1084,9 @@
       "contactLine": "Ota yhteyttä <1>info@theralinkapp.me</1>. Vastaamme kuukauden kuluessa."
     },
     "section10": {
-      "title": "Alikäsittelijät",
       "intro": "Nämä ovat ainoat kolmannet osapuolet, jotka koskaan käsittelevät käyttäjätietoja, ja vain alla lueteltuihin kapeisiin tarkoituksiin."
     },
     "subprocessors": {
-      "headerProvider": "Palveluntarjoaja",
-      "headerPurpose": "Tarkoitus",
       "headerRegion": "Alue",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Tietokanta, todennus, tiedostojen tallennus, reunafunktiot",
@@ -1127,7 +1119,6 @@
       "linksLine": "Lue koko <1>häiriötilanteiden hallintakäytäntö</1>. Ilmoittaaksesi haavoittuvuudesta, katso <2>vastuullisen ilmoittamisen sivumme</2>."
     },
     "section12": {
-      "title": "Vaatimustenmukaisuus ja dokumentaatio",
       "linkPrivacyPolicy": "Tietosuojakäytäntö",
       "linkDpa": "Tietojenkäsittelysopimus",
       "linkDpia": "Tietosuojaa koskeva vaikutustenarviointi (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Tietosuojayhteyshenkilö:"
     },
     "section13": {
-      "title": "Rehelliset rajoitukset",
       "body": "Meillä ei ole tällä hetkellä SOC 2- tai ISO 27001 -sertifiointia, eikä olemme vielä tilanneet riippumatonta tunkeutumistestiä. Luotamme hallinnoidun infrastruktuuripalveluntarjoajamme vaatimustenmukaisuuteen ja tällä sivulla kuvattuihin turvatoimiin. Kasvaessamme lisäämme näitä ulkoisia todistuksia ja julkaisemme ne tässä."
     },
     "section14": {
-      "title": "Tarvitsetko apua?",
       "body": "Kysymyksiä tietosuojasta tai turvallisuudesta? Ota meihin yhteyttä osoitteessa <1>info@theralinkapp.me</1>. Voit myös lukea <2>turvallisuuden UKK:n</2>."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Tietosuojakäytäntö",
     "back": "Takaisin",
     "trust": "Luottamuskeskus",
-    "crumb": "Oikeudelliset tiedot",
-    "kicker": "Oikeudelliset tiedot",
     "onThisPage": "Tällä sivulla",
     "questions": "Kysyttävää?",
     "alsoSee": "Katso myös:",

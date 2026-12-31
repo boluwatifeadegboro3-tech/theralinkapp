@@ -462,19 +462,7 @@
     "quickTitle": "Jawaban cepat"
   },
   "unsubscribePage": {
-    "title": "Berhenti berlangganan email Theralink",
-    "subtitle": "Kelola preferensi email Anda",
-    "noToken": "Tidak ada token berhenti berlangganan yang diberikan.",
-    "invalidToken": "Token tidak valid.",
-    "invalidOrExpired": "Tautan tidak valid atau telah kedaluwarsa.",
-    "couldNotValidate": "Tidak dapat memvalidasi tautan.",
-    "somethingWentWrong": "Terjadi kesalahan.",
-    "validatingLink": "Memvalidasi tautan…",
-    "confirmPrompt": "Klik di bawah ini untuk mengonfirmasi bahwa Anda tidak lagi ingin menerima email ini.",
-    "confirmButton": "Konfirmasi berhenti berlangganan",
-    "processing": "Memproses…",
-    "successMessage": "Anda telah berhenti berlangganan. Kami tidak akan mengirim email lagi kepada Anda.",
-    "alreadyMessage": "Anda sudah berhenti berlangganan."
+    "successMessage": "Anda telah berhenti berlangganan. Kami tidak akan mengirim email lagi kepada Anda."
   },
   "appGuidePage": {
     "title": "Panduan pengguna Theralink",
@@ -927,12 +915,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Memproses...",
-    "processingBody": "Tunggu sebentar.",
     "successTitle": "Anda telah berhenti berlangganan",
     "successBody": "Anda tidak akan lagi menerima email pengingat dari Theralink. Anda selalu dapat kembali kapan pun Anda siap.",
-    "goToTheralink": "Ke Theralink",
-    "errorTitle": "Tautan tidak valid",
-    "errorBody": "Tautan berhenti berlangganan ini tidak valid atau telah kedaluwarsa. Silakan hubungi kami di info@theralinkapp.me jika Anda memerlukan bantuan."
+    "goToTheralink": "Ke Theralink"
   },
   "feelingPathways": {
     "heading": "Saya Merasa...",

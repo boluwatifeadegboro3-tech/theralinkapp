@@ -490,19 +490,7 @@
     "quickTitle": "Mabilis na sagot"
   },
   "unsubscribePage": {
-    "title": "Mag-unsubscribe sa mga email ng Theralink",
-    "subtitle": "Pamahalaan ang iyong mga kagustuhan sa email",
-    "noToken": "Walang ibinigay na unsubscribe token.",
-    "invalidToken": "Hindi wastong token.",
-    "invalidOrExpired": "Hindi wasto o nag-expire na link.",
-    "couldNotValidate": "Hindi ma-validate ang link.",
-    "somethingWentWrong": "May nangyaring mali.",
-    "validatingLink": "Vina-validate ang link…",
-    "confirmPrompt": "I-click sa ibaba para kumpirmahing hindi mo na gustong makatanggap ng mga email na ito.",
-    "confirmButton": "Kumpirmahin ang pag-unsubscribe",
-    "processing": "Pinoproseso…",
-    "successMessage": "Na-unsubscribe ka na. Hindi ka na namin padadalhan ng email.",
-    "alreadyMessage": "Naka-unsubscribe ka na."
+    "successMessage": "Na-unsubscribe ka na. Hindi ka na namin padadalhan ng email."
   },
   "appGuidePage": {
     "title": "Gabay sa paggamit ng Theralink",
@@ -964,12 +952,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Pinoproseso...",
-    "processingBody": "Sandali lang.",
     "successTitle": "Naka-unsubscribe ka na",
     "successBody": "Hindi ka na makatatanggap ng mga email na paalala mula sa Theralink. Maaari kang bumalik kahit kailan ka handa.",
-    "goToTheralink": "Pumunta sa Theralink",
-    "errorTitle": "Hindi wastong link",
-    "errorBody": "Hindi wasto o nag-expire na ang link na ito para mag-unsubscribe. Makipag-ugnayan sa amin sa info@theralinkapp.me kung kailangan mo ng tulong."
+    "goToTheralink": "Pumunta sa Theralink"
   },
   "feelingPathways": {
     "heading": "Ang Nararamdaman Ko ay...",

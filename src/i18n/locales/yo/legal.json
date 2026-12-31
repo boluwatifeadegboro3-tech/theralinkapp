@@ -1023,14 +1023,11 @@
     "footerLine": "O ní ìbéèrè nípa èyí? Fi í-méèlì ránṣẹ́ sí info@theralinkapp.me. Gbogbo àwọn ọ̀rọ̀ dátà wà nínú Ìlànà Ìpamọ́ àti DPA wa. Wo pẹ̀lú <1>Ilé-Iṣẹ́ Ìgbẹ́kẹ̀lé</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Padà Sí Ilé-Iṣẹ́ Ìgbẹ́kẹ̀lé",
     "pageTitle": "Ààbò & Ìpamọ́",
     "pageDescription": "Bí Theralink ṣe ń fi àlàyé ìlera ọpọlọ pamọ́, ń dáàmùrè, àti ń dáàbòbo rẹ̀, ẹni tí ó lè ní ààyè sí i, àti bí AI ṣe ń ṣiṣẹ́ pẹ̀lú ojúṣe.",
     "title": "Ààbò & Ìpamọ́",
     "lastReviewed": "Ìgbà Tí Ó Kẹ́yìn Ṣàyẹ̀wò: {{date}}",
-    "intro": "Àlàyé ìlera ọpọlọ yẹ fún ìdáàbòbò tí ó ga jùlọ. A ṣe Theralink pẹ̀lú ààbò àti ìpamọ́ ní àárín gbùngbùn rẹ̀, kí àlàyé tí àwọn ènìyàn fi lé e lọ́wọ́ wa lọ́wọ́ máa jẹ́ ìkọ̀kọ̀, tí a ń ṣàkóso, tí ó sì láàbò. Ẹgbẹ́ Theralink ni ó ń ṣàkóso ojú-ìwé yìí, ó sì ń ṣàpèjúwe àwọn ìdènà tí a ń ṣiṣẹ́ lé e lórí lónìí.",
     "section1": {
-      "title": "Bí A Ṣe Ń Fi Dátà Rẹ Pamọ́",
       "body": "A ń fi àlàyé alábàárà pamọ́ sórí ẹ̀rọ awọsánmà tí a ṣàkóso (Supabase, nípasẹ̀ Lovable Cloud), tí ó ní ìdáàbòbò nípasẹ̀ ìdáàmùrè nígbà ìrékọjá, ìdáàmùrè nígbà ìpamọ́, ìfọwọ́sí ìdánimọ̀ tí ó láàbò, àwọn òfin ààyè ní ipele database àti àwọn àṣà iṣẹ́ tí ó bá ìlànà ilé-iṣẹ́ mu."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "O ṣì ń ṣàkóso dátà ara ẹni rẹ, pẹ̀lú ìparẹ́."
     },
     "section3": {
-      "title": "AI àti Dátà Rẹ",
       "body": "AI ń ràn lọ́wọ́ pẹ̀lú àwọn ìrònú tí a ṣe fún ọ, àwọn eré ìdárayá àlàáfíà, ìrànlọ́wọ́ ìkọ̀wé, àti iṣẹ́-ṣíṣe onímọ̀-ìtọ́jú. AI kì í ṣàyẹ̀wò àìsàn ọpọlọ láé, kì í rọ́pò onímọ̀-ìtọ́jú, kì í ṣe ìpinnu ìṣègùn, kì í kọ ìwé-oògùn, bẹ́ẹ̀ ni kì í ṣiṣẹ́ láì sí àfiyèsí ènìyàn. Ìmọ̀ ìṣègùn máa wà pẹ̀lú onímọ̀-ìtọ́jú nígbà gbogbo.",
       "readMore": "Ka ojú-ìwé <1>Ìmọ̀ Gbangba AI</1> pípé."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Àwọn ìwé-ẹ̀rí onímọ̀-ìtọ́jú àti àwọn ìwé tí a gbé sókè wà nínú àwọn àpótí ìpamọ́ ìkọ̀kọ̀ pẹ̀lú àwọn òfin gbígbésókè tí ó ṣe kedere tí ó so mọ́ ẹ̀wọ̀n ìfọwọ́sí."
     },
     "section6": {
-      "title": "Ààbò Àkáǹtì",
       "bullet1": "<1>Ìdáàbòbò ọ̀rọ̀-ìpamọ́ tí ó jò:</1> A ń ṣàyẹ̀wò àwọn ọ̀rọ̀-ìpamọ́ tuntun lòdì sí database Have I Been Pwned. A kò gba ọ̀rọ̀-ìpamọ́ tí a ti lò tẹ́lẹ̀ tàbí tí ó ti jò nígbà ìforúkọsílẹ̀ àti nígbà ìyípadà ọ̀rọ̀-ìpamọ́.",
       "bullet2": "<1>Ìfọwọ́sí ìgbésẹ̀-méjì (TOTP):</1> Ó wà fún àkáǹtì kọ̀ọ̀kan láti apá ààbò ojú-ìwé Ìwé Àkọsílẹ̀. A gbà níyànjú gidigidi fún àkáǹtì kankan tí ó ní dátà alábàárà.",
-      "bullet3": "<1>Kò sí ìforúkọsílẹ̀ aláìníkọ.</1> Í-méèlì àti ọ̀rọ̀-ìpamọ́, tàbí ìwọlé Google.",
+      "bullet3": "<1>Kò sí ìforúkọsílẹ̀ aláìníkọ.</1> Í-méèlì àti ọ̀rọ̀-ìpamọ́, tàbí ìwọlé Google/Apple.",
       "bullet4": "<1>Ìṣàkóso ìpàdé:</1> O lè jáde kúrò nínú gbogbo àwọn ẹ̀rọ mìíràn nígbàkigbà láti apá ààbò ojú-ìwé Ìwé Àkọsílẹ̀ rẹ.",
       "bullet5": "<1>Pípín pẹ̀lú onímọ̀-ìtọ́jú:</1> Ohun gbogbo tí o kọ jẹ́ ìkọ̀kọ̀ títí tí o bá yàn láti pín in. Lẹ́yìn tí o bá sopọ̀ mọ́ onímọ̀-ìtọ́jú, a máa ń béèrè ohun tí ó lè rí, a kò sì ní pín ohunkóhun títí tí o bá dáhùn. O lè yí èyí padà nígbàkígbà nínú Ìkọ̀kọ̀, kí o fi àkọsílẹ̀ kọ̀ọ̀kan sí ìkọ̀kọ̀, kí o sì dá gbogbo pípín dúró nípa fífi òpin sí ìsopọ̀ náà. Bí ohun kan tí o kọ bá fi hàn pé o lè wà nínú ewu, onímọ̀-ìtọ́jú rẹ lè gba ìkìlọ̀ ààbò.",
       "bullet6": "<1>Ìpamọ́ àkáǹtì tí kò ṣiṣẹ́:</1> Àwọn àkáǹtì tí kò ṣiṣẹ́ fún oṣù 24 ni a ń pa jẹ̀lẹ́ńkẹ́ pa, pẹ̀lú àkókò ọjọ́ 30 kí a tó pa á rẹ́ pátápátá. A ń fi í-méèlì ránṣẹ́ sí àwọn alábàárà kí ìgbésẹ̀ kọ̀ọ̀kan tó ṣẹlẹ̀."
@@ -1089,12 +1084,9 @@
       "contactLine": "Kàn sí <1>info@theralinkapp.me</1>. À ń dáhùn láàrin oṣù kan."
     },
     "section10": {
-      "title": "Àwọn Olùṣiṣẹ́-Kéjì",
       "intro": "Àwọn wọ̀nyí nìkan ni ẹgbẹ́ kẹta tí ó bá dátà olùlò kàn láé, àti fún àwọn góńgó tóóró tí a ṣe àkọsílẹ̀ wọn nísàlẹ̀ nìkan."
     },
     "subprocessors": {
-      "headerProvider": "Olùpèsè",
-      "headerPurpose": "Góńgó",
       "headerRegion": "Agbègbè",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Database, ìfọwọ́sí ìdánimọ̀, ìpamọ́ fáìlì, àwọn ìgbésẹ̀ edge",
@@ -1127,7 +1119,6 @@
       "linksLine": "Ka <1>ìlànà ìdáhùn sí ìṣẹ̀lẹ̀</1> pípé. Láti ròyìn àwòrí ẹ̀rọ kóòdù kan, wo <2>ojú-ìwé ìfihàn ojúṣe wa</2>."
     },
     "section12": {
-      "title": "Bíbá-Òfin-Mu & Àwọn Ìwé",
       "linkPrivacyPolicy": "Ìlànà Ìpamọ́",
       "linkDpa": "Àdéhùn Ìṣiṣẹ́ Dátà",
       "linkDpia": "Ìgbéléwọ̀n Ìpa Ìdáàbòbò Dátà (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Olùbánisọ̀rọ̀ Ìdáàbòbò Dátà:"
     },
     "section13": {
-      "title": "Àwọn Ìdíwọ̀n Olóòótọ́",
       "body": "A kò ní ìwé-ẹ̀rí SOC 2 tàbí ISO 27001 lọ́wọ́lọ́wọ́, a kò sì tí ì fi ìdánwò ìlúmọ̀nà tí ó dá wà pàṣẹ. À ń gbẹ́kẹ̀lé ìlànà bíbá-òfin-mu olùpèsè ẹ̀rọ tí a ṣàkóso àti àwọn ìdènà ààbò tí a ṣàpèjúwe lórí ojú-ìwé yìí. Bí a bá ń dàgbà, a óò fi àwọn ìwé-ẹ̀rí ìta wọ̀nyẹn kún a óò sì tẹ̀jáde wọn níhìn-ín."
     },
     "section14": {
-      "title": "O Nílò Ìrànlọ́wọ́?",
       "body": "Àwọn ìbéèrè nípa ìpamọ́ tàbí ààbò? Kàn sí wa ní <1>info@theralinkapp.me</1>. O tún lè ka <2>Àwọn Ìbéèrè Nípa Ààbò</2>."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Ìlànà Ìpamọ́",
     "back": "Padà",
     "trust": "Ibùdó Ìgbẹ́kẹ̀lé",
-    "crumb": "Òfin",
-    "kicker": "Òfin",
     "onThisPage": "Lójú ìwé yìí",
     "questions": "Ṣé o ní ìbéèrè?",
     "alsoSee": "Tún wo:",

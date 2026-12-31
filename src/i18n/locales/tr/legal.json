@@ -1023,14 +1023,11 @@
     "footerLine": "Bununla ilgili sorularınız mı var? info@theralinkapp.me adresine e-posta gönderin. Tam veri şartları Gizlilik Politikamızda ve DPA'mızda yer alır. Ayrıca <1>Güven Merkezi</1>'ne bakın."
   },
   "securityPrivacy": {
-    "backToTrust": "Güven Merkezine Dön",
     "pageTitle": "Güvenlik ve Gizlilik",
     "pageDescription": "Theralink'in ruh sağlığı bilgilerini nasıl sakladığı, şifrelediği ve koruduğu, kimlerin erişebileceği ve yapay zekanın nasıl sorumlu bir şekilde kullanıldığı.",
     "title": "Güvenlik ve Gizlilik",
     "lastReviewed": "Son gözden geçirme: {{date}}",
-    "intro": "Ruh sağlığı bilgileri en yüksek düzeyde korumayı hak eder. Theralink, güvenlik ve gizliliği merkezine alacak şekilde tasarlanmıştır, böylece insanların bize emanet ettiği bilgiler özel, kontrollü ve güvende kalır. Bu sayfa Theralink ekibi tarafından tutulmaktadır ve bugün işlettiğimiz kontrolleri açıklar.",
     "section1": {
-      "title": "Verileriniz Nasıl Saklanıyor",
       "body": "Danışan bilgileri, aktarım sırasında şifreleme, bekleme durumunda şifreleme, güvenli kimlik doğrulama, veritabanı düzeyinde erişim kuralları ve endüstri standardı operasyonel uygulamalarla korunan yönetilen bulut altyapısında (Lovable Cloud aracılığıyla Supabase) saklanır."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Silme dahil, kişisel verileriniz üzerindeki kontrolü elinizde tutarsınız."
     },
     "section3": {
-      "title": "Yapay Zeka ve Verileriniz",
       "body": "Yapay zeka, kişiselleştirilmiş yansımalara, refah egzersizlerine, idari yardıma ve terapist verimliliğine yardımcı olur. Yapay zeka asla ruh sağlığı hastalığı teşhis etmez, bir terapistin yerini almaz, klinik kararlar vermez, tedavi reçete etmez veya insan gözetimi olmadan çalışmaz. Klinik yargı her zaman terapistte kalır.",
       "readMore": "Tam <1>Yapay Zeka Şeffaflığı</1> sayfasını okuyun."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Terapist kimlik bilgileri ve yüklenen belgeler, doğrulama zincirine bağlı açık yükleme politikalarına sahip özel depolama kovalarında bulunur."
     },
     "section6": {
-      "title": "Hesap Güvenliği",
       "bullet1": "<1>Sızdırılmış şifre koruması:</1> Yeni şifreler Have I Been Pwned veritabanına karşı kontrol edilir. Yeniden kullanılan veya ele geçirilmiş şifreler kayıt sırasında ve şifre değişikliğinde reddedilir.",
       "bullet2": "<1>İki adımlı doğrulama (TOTP):</1> Her hesap için Profil sayfasının güvenlik bölümünden kullanılabilir. Danışan verisi tutan herhangi bir hesap için şiddetle tavsiye edilir.",
-      "bullet3": "<1>Anonim kayıt yok.</1> E-posta ve şifre veya Google ile giriş.",
+      "bullet3": "<1>Anonim kayıt yok.</1> E-posta ve şifre veya Google/Apple ile giriş.",
       "bullet4": "<1>Oturum kontrolü:</1> Profil sayfanızın güvenlik bölümünden istediğiniz zaman diğer tüm cihazlardan çıkış yapabilirsiniz.",
       "bullet5": "<1>Bir terapistle paylaşım:</1> Yazdığınız her şey, paylaşmayı seçene kadar size özeldir. Bir terapiste bağlandıktan sonra neleri görebileceğini sorarız ve siz yanıtlayana kadar hiçbir şey paylaşılmaz. Bunu istediğiniz zaman Gizlilik bölümünden değiştirebilir, tek tek kayıtları gizli tutabilir ve bağlantıyı sonlandırarak tüm paylaşımı durdurabilirsiniz. Yazdığınız bir şey tehlikede olabileceğinizi düşündürürse terapistiniz bir güvenlik uyarısı alabilir.",
       "bullet6": "<1>Etkin olmayan hesap saklama:</1> 24 ay boyunca etkin olmayan hesaplar, kalıcı olarak kaldırılmadan önce 30 günlük bir ek süreyle yumuşak olarak silinir. Danışanlara her iki adımdan önce e-posta gönderilir."
@@ -1089,12 +1084,9 @@
       "contactLine": "<1>info@theralinkapp.me</1> ile iletişime geçin. Bir ay içinde yanıt veririz."
     },
     "section10": {
-      "title": "Alt İşleyenler",
       "intro": "Bunlar, kullanıcı verisine dokunan tek üçüncü taraflardır ve yalnızca aşağıda listelenen dar amaçlar için."
     },
     "subprocessors": {
-      "headerProvider": "Sağlayıcı",
-      "headerPurpose": "Amaç",
       "headerRegion": "Bölge",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Veritabanı, kimlik doğrulama, dosya depolama, edge fonksiyonları",
@@ -1127,7 +1119,6 @@
       "linksLine": "Tam <1>olay müdahale politikasını</1> okuyun. Bir güvenlik açığı bildirmek için <2>sorumlu ifşa sayfamıza</2> bakın."
     },
     "section12": {
-      "title": "Uyumluluk ve Belgeler",
       "linkPrivacyPolicy": "Gizlilik Politikası",
       "linkDpa": "Veri İşleme Sözleşmesi",
       "linkDpia": "Veri Koruma Etki Değerlendirmesi (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Veri Koruma iletişimi:"
     },
     "section13": {
-      "title": "Dürüst Sınırlamalar",
       "body": "Şu anda SOC 2 veya ISO 27001 sertifikasyonuna sahip değiliz ve henüz bağımsız bir sızma testi görevlendirmedik. Yönetilen altyapı sağlayıcımızın uyumluluk duruşuna ve bu sayfada açıklanan güvenlik kontrollerine güveniyoruz. Büyüdükçe, bu harici onayları ekleyecek ve burada yayınlayacağız."
     },
     "section14": {
-      "title": "Yardıma mı ihtiyacınız var?",
       "body": "Gizlilik veya güvenlik hakkında sorularınız mı var? Bize <1>info@theralinkapp.me</1> adresinden ulaşın. Ayrıca <2>Güvenlik SSS</2>'yi okuyabilirsiniz."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Gizlilik Politikası",
     "back": "Geri",
     "trust": "Güven Merkezi",
-    "crumb": "Yasal",
-    "kicker": "Yasal",
     "onThisPage": "Bu sayfada",
     "questions": "Sorularınız mı var?",
     "alsoSee": "Ayrıca bakın:",

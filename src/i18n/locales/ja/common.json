@@ -513,19 +513,7 @@
     "quickTitle": "すぐわかる回答"
   },
   "unsubscribePage": {
-    "title": "Theralinkからのメール配信を停止する",
-    "subtitle": "メール配信の設定を管理する",
-    "noToken": "配信停止トークンが指定されていません。",
-    "invalidToken": "無効なトークンです。",
-    "invalidOrExpired": "無効または期限切れのリンクです。",
-    "couldNotValidate": "リンクを確認できませんでした。",
-    "somethingWentWrong": "問題が発生しました。",
-    "validatingLink": "リンクを確認しています…",
-    "confirmPrompt": "今後これらのメールを受け取らないことを確認するには、以下をクリックしてください。",
-    "confirmButton": "配信停止を確認する",
-    "processing": "処理しています…",
-    "successMessage": "配信を停止しました。今後メールが届くことはありません。",
-    "alreadyMessage": "すでに配信は停止されています。"
+    "successMessage": "配信を停止しました。今後メールが届くことはありません。"
   },
   "appGuidePage": {
     "title": "Theralink ユーザーガイド",
@@ -927,12 +915,9 @@
   },
   "unsubscribe": {
     "processingTitle": "処理しています...",
-    "processingBody": "少々お待ちください。",
     "successTitle": "配信停止が完了しました",
     "successBody": "今後Theralinkからのリマインドメールが届くことはありません。準備ができたら、いつでも戻ってきてください。",
-    "goToTheralink": "Theralinkへ進む",
-    "errorTitle": "無効なリンク",
-    "errorBody": "この配信停止リンクは無効か、期限切れです。お困りの場合はinfo@theralinkapp.meまでご連絡ください。"
+    "goToTheralink": "Theralinkへ進む"
   },
   "feelingPathways": {
     "heading": "今の気持ちは…",

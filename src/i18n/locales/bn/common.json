@@ -489,19 +489,7 @@
     "quickTitle": "দ্রুত উত্তর"
   },
   "unsubscribePage": {
-    "title": "Theralink ইমেইল থেকে আনসাবস্ক্রাইব করুন",
-    "subtitle": "আপনার ইমেইল পছন্দ পরিচালনা করুন",
-    "noToken": "কোনো আনসাবস্ক্রাইব টোকেন প্রদান করা হয়নি।",
-    "invalidToken": "অবৈধ টোকেন।",
-    "invalidOrExpired": "অবৈধ বা মেয়াদোত্তীর্ণ লিঙ্ক।",
-    "couldNotValidate": "লিঙ্ক যাচাই করা যায়নি।",
-    "somethingWentWrong": "কিছু ভুল হয়েছে।",
-    "validatingLink": "লিঙ্ক যাচাই করা হচ্ছে…",
-    "confirmPrompt": "আপনি আর এই ইমেইল পেতে না চাইলে নিচে নিশ্চিত করতে ক্লিক করুন।",
-    "confirmButton": "আনসাবস্ক্রাইব নিশ্চিত করুন",
-    "processing": "প্রক্রিয়া করা হচ্ছে…",
-    "successMessage": "আপনি আনসাবস্ক্রাইব হয়েছেন। আমরা আর আপনাকে ইমেইল করব না।",
-    "alreadyMessage": "আপনি ইতিমধ্যে আনসাবস্ক্রাইব করেছেন।"
+    "successMessage": "আপনি আনসাবস্ক্রাইব হয়েছেন। আমরা আর আপনাকে ইমেইল করব না।"
   },
   "appGuidePage": {
     "title": "Theralink ব্যবহারকারী গাইড",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "প্রক্রিয়া করা হচ্ছে...",
-    "processingBody": "একটু অপেক্ষা করুন।",
     "successTitle": "আপনি আনসাবস্ক্রাইব হয়েছেন",
     "successBody": "আপনি আর Theralink থেকে রিমাইন্ডার ইমেইল পাবেন না। আপনি প্রস্তুত হলে যেকোনো সময় ফিরে আসতে পারেন।",
-    "goToTheralink": "Theralink-এ যান",
-    "errorTitle": "অবৈধ লিঙ্ক",
-    "errorBody": "এই আনসাবস্ক্রাইব লিঙ্কটি অবৈধ বা মেয়াদোত্তীর্ণ। সাহায্য প্রয়োজন হলে অনুগ্রহ করে info@theralinkapp.me-এ যোগাযোগ করুন।"
+    "goToTheralink": "Theralink-এ যান"
   },
   "feelingPathways": {
     "heading": "আমি অনুভব করছি...",

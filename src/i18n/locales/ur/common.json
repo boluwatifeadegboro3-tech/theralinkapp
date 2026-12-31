@@ -489,19 +489,7 @@
     "quickTitle": "فوری جوابات"
   },
   "unsubscribePage": {
-    "title": "Theralink ای میلز سے سبسکرپشن ختم کریں",
-    "subtitle": "اپنی ای میل ترجیحات کا انتظام کریں",
-    "noToken": "کوئی سبسکرپشن ختم کرنے کا ٹوکن فراہم نہیں کیا گیا۔",
-    "invalidToken": "غلط ٹوکن۔",
-    "invalidOrExpired": "غلط یا ختم شدہ لنک۔",
-    "couldNotValidate": "لنک کی تصدیق نہیں ہو سکی۔",
-    "somethingWentWrong": "کچھ غلط ہو گیا۔",
-    "validatingLink": "لنک کی تصدیق ہو رہی ہے…",
-    "confirmPrompt": "تصدیق کرنے کے لیے نیچے کلک کریں کہ آپ یہ ای میلز مزید وصول نہیں کرنا چاہتے۔",
-    "confirmButton": "سبسکرپشن ختم کرنے کی تصدیق کریں",
-    "processing": "پروسیس ہو رہا ہے…",
-    "successMessage": "آپ کی سبسکرپشن ختم ہو گئی ہے۔ ہم آپ کو دوبارہ ای میل نہیں کریں گے۔",
-    "alreadyMessage": "آپ پہلے سے سبسکرپشن ختم کر چکے ہیں۔"
+    "successMessage": "آپ کی سبسکرپشن ختم ہو گئی ہے۔ ہم آپ کو دوبارہ ای میل نہیں کریں گے۔"
   },
   "appGuidePage": {
     "title": "Theralink دریافت کریں",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "پروسیس ہو رہا ہے...",
-    "processingBody": "صرف ایک لحظہ۔",
     "successTitle": "آپ کی سبسکرپشن ختم ہو گئی",
     "successBody": "آپ کو Theralink سے مزید یاد دہانی ای میلز موصول نہیں ہوں گی۔ آپ جب بھی تیار ہوں واپس آ سکتے ہیں۔",
-    "goToTheralink": "Theralink پر جائیں",
-    "errorTitle": "غلط لنک",
-    "errorBody": "یہ سبسکرپشن ختم کرنے کا لنک غلط ہے یا ختم ہو گیا ہے۔ اگر آپ کو مدد کی ضرورت ہو تو براہ کرم info@theralinkapp.me پر ہم سے رابطہ کریں۔"
+    "goToTheralink": "Theralink پر جائیں"
   },
   "feelingPathways": {
     "heading": "میں محسوس کر رہا ہوں...",

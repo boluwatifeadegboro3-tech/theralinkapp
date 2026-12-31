@@ -457,19 +457,7 @@
     "dangerLink": "Get help now"
   },
   "unsubscribePage": {
-    "title": "Unsubscribe from Theralink emails",
-    "subtitle": "Manage your email preferences",
-    "noToken": "No unsubscribe token provided.",
-    "invalidToken": "Invalid token.",
-    "invalidOrExpired": "Invalid or expired link.",
-    "couldNotValidate": "Could not validate link.",
-    "somethingWentWrong": "Something went wrong.",
-    "validatingLink": "Validating link…",
-    "confirmPrompt": "Click below to confirm you no longer want to receive these emails.",
-    "confirmButton": "Confirm unsubscribe",
-    "processing": "Processing…",
-    "successMessage": "You've been unsubscribed. We won't email you again.",
-    "alreadyMessage": "You're already unsubscribed."
+    "successMessage": "You've been unsubscribed. We won't email you again."
   },
   "appGuidePage": {
     "title": "Theralink user guide",
@@ -922,12 +910,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Processing...",
-    "processingBody": "Just a moment.",
     "successTitle": "You're unsubscribed",
     "successBody": "You won't receive reminder emails from Theralink anymore. You can always come back whenever you're ready.",
-    "goToTheralink": "Go to Theralink",
-    "errorTitle": "Invalid link",
-    "errorBody": "This unsubscribe link is invalid or has expired. Please contact us at info@theralinkapp.me if you need help."
+    "goToTheralink": "Go to Theralink"
   },
   "feelingPathways": {
     "heading": "I'm Feeling...",

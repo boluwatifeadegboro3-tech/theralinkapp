@@ -513,19 +513,7 @@
     "quickTitle": "Respuestas rápidas"
   },
   "unsubscribePage": {
-    "title": "Cancelar suscripción a los correos de Theralink",
-    "subtitle": "Gestiona tus preferencias de correo",
-    "noToken": "No se proporcionó ningún token de cancelación.",
-    "invalidToken": "Token inválido.",
-    "invalidOrExpired": "Enlace inválido o vencido.",
-    "couldNotValidate": "No se pudo validar el enlace.",
-    "somethingWentWrong": "Algo salió mal.",
-    "validatingLink": "Validando enlace…",
-    "confirmPrompt": "Haz clic abajo para confirmar que ya no quieres recibir estos correos.",
-    "confirmButton": "Confirmar cancelación",
-    "processing": "Procesando…",
-    "successMessage": "Se canceló tu suscripción. No volveremos a enviarte correos.",
-    "alreadyMessage": "Ya tienes la suscripción cancelada."
+    "successMessage": "Se canceló tu suscripción. No volveremos a enviarte correos."
   },
   "appGuidePage": {
     "title": "Guía de uso de Theralink",
@@ -927,12 +915,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Procesando...",
-    "processingBody": "Un momento.",
     "successTitle": "Se canceló tu suscripción",
     "successBody": "No recibirás más correos de recordatorio de Theralink. Siempre puedes volver cuando estés listo/a.",
-    "goToTheralink": "Ir a Theralink",
-    "errorTitle": "Enlace inválido",
-    "errorBody": "Este enlace de cancelación es inválido o ha expirado. Por favor contáctanos en info@theralinkapp.me si necesitas ayuda."
+    "goToTheralink": "Ir a Theralink"
   },
   "feelingPathways": {
     "heading": "Me Siento...",

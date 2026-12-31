@@ -490,19 +490,7 @@
     "quickTitle": "छिटो उत्तरहरू"
   },
   "unsubscribePage": {
-    "title": "Theralink इमेलहरूबाट सदस्यता हटाउनुहोस्",
-    "subtitle": "आफ्ना इमेल प्राथमिकताहरू व्यवस्थापन गर्नुहोस्",
-    "noToken": "सदस्यता हटाउने टोकन दिइएको छैन।",
-    "invalidToken": "अमान्य टोकन।",
-    "invalidOrExpired": "अमान्य वा म्याद सकिएको लिङ्क।",
-    "couldNotValidate": "लिङ्क प्रमाणित गर्न सकिएन।",
-    "somethingWentWrong": "केही गलत भयो।",
-    "validatingLink": "लिङ्क प्रमाणित हुँदैछ…",
-    "confirmPrompt": "तपाईं अब यी इमेलहरू पाउन चाहनुहुन्न भनेर पुष्टि गर्न तल क्लिक गर्नुहोस्।",
-    "confirmButton": "सदस्यता हटाउने पुष्टि गर्नुहोस्",
-    "processing": "प्रशोधन हुँदैछ…",
-    "successMessage": "तपाईंको सदस्यता हटाइएको छ। हामी तपाईंलाई फेरि इमेल गर्ने छैनौं।",
-    "alreadyMessage": "तपाईंको सदस्यता पहिले नै हटाइएको छ।"
+    "successMessage": "तपाईंको सदस्यता हटाइएको छ। हामी तपाईंलाई फेरि इमेल गर्ने छैनौं।"
   },
   "appGuidePage": {
     "title": "Theralink प्रयोगकर्ता मार्गदर्शिका",
@@ -964,12 +952,9 @@
   },
   "unsubscribe": {
     "processingTitle": "प्रशोधन हुँदैछ...",
-    "processingBody": "एकछिन पर्खनुहोस्।",
     "successTitle": "तपाईंको सदस्यता हटाइयो",
     "successBody": "तपाईंले अब Theralink बाट रिमाइन्डर इमेलहरू पाउनुहुने छैन। तपाईं तयार हुँदा जहिले पनि फर्कन सक्नुहुन्छ।",
-    "goToTheralink": "Theralink मा जानुहोस्",
-    "errorTitle": "अमान्य लिङ्क",
-    "errorBody": "यो सदस्यता हटाउने लिङ्क अमान्य छ वा यसको म्याद सकिएको छ। सहायता चाहिएमा कृपया info@theralinkapp.me मा हामीलाई सम्पर्क गर्नुहोस्।"
+    "goToTheralink": "Theralink मा जानुहोस्"
   },
   "feelingPathways": {
     "heading": "म महसुस गर्दैछु...",

@@ -490,19 +490,7 @@
     "quickTitle": "תשובות מהירות"
   },
   "unsubscribePage": {
-    "title": "ביטול הרשמה להודעות דוא\"ל מ-Theralink",
-    "subtitle": "ניהול העדפות הדוא\"ל שלכם",
-    "noToken": "לא סופק אסימון לביטול הרשמה.",
-    "invalidToken": "אסימון לא תקין.",
-    "invalidOrExpired": "הקישור אינו תקין או שפג תוקפו.",
-    "couldNotValidate": "לא ניתן היה לאמת את הקישור.",
-    "somethingWentWrong": "משהו השתבש.",
-    "validatingLink": "מאמת את הקישור…",
-    "confirmPrompt": "לחצו למטה כדי לאשר שאינכם רוצים לקבל עוד את ההודעות האלה.",
-    "confirmButton": "אישור ביטול ההרשמה",
-    "processing": "מעבד…",
-    "successMessage": "ההרשמה שלכם בוטלה. לא נשלח לכם עוד דוא\"ל.",
-    "alreadyMessage": "ההרשמה שלכם כבר בוטלה."
+    "successMessage": "ההרשמה שלכם בוטלה. לא נשלח לכם עוד דוא\"ל."
   },
   "appGuidePage": {
     "title": "מדריך המשתמש של Theralink",
@@ -964,12 +952,9 @@
   },
   "unsubscribe": {
     "processingTitle": "מעבד...",
-    "processingBody": "רק רגע.",
     "successTitle": "ההרשמה שלכם בוטלה",
     "successBody": "לא תקבלו עוד הודעות תזכורת בדוא\"ל מ-Theralink. תמיד תוכלו לחזור כשתהיו מוכנים.",
-    "goToTheralink": "מעבר ל-Theralink",
-    "errorTitle": "קישור לא תקין",
-    "errorBody": "קישור ביטול ההרשמה הזה אינו תקין או שפג תוקפו. אנא פנו אלינו בכתובת info@theralinkapp.me אם אתם צריכים עזרה."
+    "goToTheralink": "מעבר ל-Theralink"
   },
   "feelingPathways": {
     "heading": "אני מרגיש/ה...",

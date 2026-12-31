@@ -489,19 +489,7 @@
     "quickTitle": "Snabba svar"
   },
   "unsubscribePage": {
-    "title": "Avprenumerera på Theralink-e-post",
-    "subtitle": "Hantera dina e-postinställningar",
-    "noToken": "Ingen avprenumerationstoken angiven.",
-    "invalidToken": "Ogiltig token.",
-    "invalidOrExpired": "Ogiltig eller utgången länk.",
-    "couldNotValidate": "Det gick inte att validera länken.",
-    "somethingWentWrong": "Något gick fel.",
-    "validatingLink": "Validerar länk…",
-    "confirmPrompt": "Klicka nedan för att bekräfta att du inte längre vill ta emot dessa e-postmeddelanden.",
-    "confirmButton": "Bekräfta avprenumeration",
-    "processing": "Bearbetar…",
-    "successMessage": "Du har avprenumererat. Vi mejlar dig inte igen.",
-    "alreadyMessage": "Du har redan avprenumererat."
+    "successMessage": "Du har avprenumererat. Vi mejlar dig inte igen."
   },
   "appGuidePage": {
     "title": "Utforska Theralink",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Bearbetar...",
-    "processingBody": "Bara ett ögonblick.",
     "successTitle": "Du är avprenumererad",
     "successBody": "Du får inte fler påminnelsemejl från Theralink. Du kan alltid komma tillbaka när du är redo.",
-    "goToTheralink": "Gå till Theralink",
-    "errorTitle": "Ogiltig länk",
-    "errorBody": "Denna avprenumerationslänk är ogiltig eller har gått ut. Kontakta oss på info@theralinkapp.me om du behöver hjälp."
+    "goToTheralink": "Gå till Theralink"
   },
   "feelingPathways": {
     "heading": "Jag känner mig...",

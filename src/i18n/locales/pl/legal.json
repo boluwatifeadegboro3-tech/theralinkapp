@@ -1023,14 +1023,11 @@
     "footerLine": "Masz pytania na ten temat? Napisz na adres info@theralinkapp.me. Pełne warunki dotyczące danych znajdziesz w naszej Polityce prywatności i DPA. Zobacz również <1>Centrum Zaufania</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Powrót do Centrum Zaufania",
     "pageTitle": "Bezpieczeństwo i prywatność",
     "pageDescription": "Jak Theralink przechowuje, szyfruje i chroni informacje dotyczące zdrowia psychicznego, kto ma do nich dostęp oraz w jaki sposób AI jest wykorzystywana w odpowiedzialny sposób.",
     "title": "Bezpieczeństwo i prywatność",
     "lastReviewed": "Ostatnia weryfikacja: {{date}}",
-    "intro": "Informacje dotyczące zdrowia psychicznego zasługują na najwyższy poziom ochrony. Theralink został zaprojektowany z bezpieczeństwem i prywatnością jako podstawą, aby informacje, które nam powierzasz, pozostały prywatne, kontrolowane i bezpieczne. Ta strona jest utrzymywana przez zespół Theralink i opisuje mechanizmy kontroli, które obecnie stosujemy.",
     "section1": {
-      "title": "Jak przechowywane są Twoje dane",
       "body": "Informacje o klientach są przechowywane w zarządzanej infrastrukturze chmurowej (Supabase, za pośrednictwem Lovable Cloud), chronionej przez szyfrowanie podczas przesyłania, szyfrowanie w spoczynku, bezpieczne uwierzytelnianie, zasady dostępu na poziomie bazy danych oraz standardowe praktyki operacyjne branży."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Zachowujesz kontrolę nad swoimi danymi osobowymi, w tym możliwość ich usunięcia."
     },
     "section3": {
-      "title": "AI a Twoje dane",
       "body": "AI wspomaga spersonalizowane refleksje, ćwiczenia dotyczące dobrostanu, pomoc administracyjną oraz produktywność terapeutów. AI nigdy nie diagnozuje chorób psychicznych, nie zastępuje terapeuty, nie podejmuje decyzji klinicznych, nie przepisuje leczenia ani nie działa bez nadzoru ludzkiego. Ocena kliniczna zawsze pozostaje po stronie terapeuty.",
       "readMore": "Przeczytaj pełną stronę <1>Przejrzystość AI</1>."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Dane uwierzytelniające terapeuty i przesłane dokumenty znajdują się w prywatnych kontenerach (bucketach) przechowywania z wyraźnymi zasadami przesyłania powiązanymi z łańcuchem weryfikacji."
     },
     "section6": {
-      "title": "Bezpieczeństwo konta",
       "bullet1": "<1>Ochrona przed wyciekiem haseł:</1> Nowe hasła są sprawdzane w bazie Have I Been Pwned. Powtórnie użyte lub skompromitowane hasła są odrzucane przy rejestracji i przy zmianie hasła.",
       "bullet2": "<1>Weryfikacja dwuetapowa (TOTP):</1> Dostępna dla każdego konta w sekcji bezpieczeństwa strony Profilu. Zdecydowanie zalecana dla każdego konta przechowującego dane klientów.",
-      "bullet3": "<1>Brak anonimowych rejestracji.</1> E-mail i hasło lub logowanie przez Google.",
+      "bullet3": "<1>Brak anonimowych rejestracji.</1> E-mail i hasło lub logowanie przez Google/Apple.",
       "bullet4": "<1>Kontrola sesji:</1> Możesz w dowolnym momencie wylogować się ze wszystkich innych urządzeń w sekcji bezpieczeństwa strony Profilu.",
       "bullet5": "<1>Udostępnianie terapeucie:</1> Wszystko, co piszesz, jest prywatne, dopóki nie zdecydujesz się tego udostępnić. Po połączeniu z terapeutą pytamy, co może widzieć, i nic nie jest udostępniane, dopóki nie odpowiesz. Możesz to zmienić w dowolnej chwili w sekcji Prywatność, zachować wybrane wpisy jako prywatne i zatrzymać całe udostępnianie, kończąc połączenie. Jeśli coś, co napiszesz, wskazuje, że możesz być w niebezpieczeństwie, terapeuta może otrzymać alert bezpieczeństwa.",
       "bullet6": "<1>Przechowywanie nieaktywnych kont:</1> Konta nieaktywne przez 24 miesiące są miękko usuwane (soft-delete), z 30-dniowym okresem karencji przed trwałym usunięciem. Klienci są informowani e-mailem przed każdym z tych kroków."
@@ -1089,12 +1084,9 @@
       "contactLine": "Kontakt: <1>info@theralinkapp.me</1>. Odpowiadamy w ciągu jednego miesiąca."
     },
     "section10": {
-      "title": "Podprzetwarzający",
       "intro": "Są to jedyne strony trzecie, które kiedykolwiek mają dostęp do danych użytkowników, i tylko w wąskich celach wymienionych poniżej."
     },
     "subprocessors": {
-      "headerProvider": "Dostawca",
-      "headerPurpose": "Cel",
       "headerRegion": "Region",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Baza danych, uwierzytelnianie, przechowywanie plików, funkcje edge",
@@ -1127,7 +1119,6 @@
       "linksLine": "Przeczytaj pełną <1>politykę reagowania na incydenty</1>. Aby zgłosić lukę bezpieczeństwa, zobacz <2>naszą stronę odpowiedzialnego ujawniania</2>."
     },
     "section12": {
-      "title": "Zgodność i dokumentacja",
       "linkPrivacyPolicy": "Polityka prywatności",
       "linkDpa": "Umowa powierzenia przetwarzania danych",
       "linkDpia": "Ocena skutków dla ochrony danych (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Kontakt ds. ochrony danych:"
     },
     "section13": {
-      "title": "Szczere ograniczenia",
       "body": "Obecnie nie posiadamy certyfikatu SOC 2 ani ISO 27001 i nie zleciliśmy jeszcze niezależnego testu penetracyjnego. Opieramy się na poziomie zgodności naszego dostawcy zarządzanej infrastruktury oraz na mechanizmach kontroli bezpieczeństwa opisanych na tej stronie. W miarę rozwoju będziemy dodawać te zewnętrzne atesty i publikować je tutaj."
     },
     "section14": {
-      "title": "Potrzebujesz pomocy?",
       "body": "Masz pytania dotyczące prywatności lub bezpieczeństwa? Skontaktuj się z nami pod adresem <1>info@theralinkapp.me</1>. Możesz również przeczytać <2>FAQ dotyczące bezpieczeństwa</2>."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Polityka prywatności",
     "back": "Wstecz",
     "trust": "Centrum zaufania",
-    "crumb": "Informacje prawne",
-    "kicker": "Informacje prawne",
     "onThisPage": "Na tej stronie",
     "questions": "Pytania?",
     "alsoSee": "Zobacz też:",

@@ -462,19 +462,7 @@
     "quickTitle": "คำตอบแบบรวดเร็ว"
   },
   "unsubscribePage": {
-    "title": "ยกเลิกการรับอีเมลจาก Theralink",
-    "subtitle": "จัดการค่ากำหนดอีเมลของคุณ",
-    "noToken": "ไม่มีโทเคนสำหรับยกเลิกการรับอีเมล",
-    "invalidToken": "โทเคนไม่ถูกต้อง",
-    "invalidOrExpired": "ลิงก์ไม่ถูกต้องหรือหมดอายุแล้ว",
-    "couldNotValidate": "ไม่สามารถตรวจสอบลิงก์ได้",
-    "somethingWentWrong": "มีบางอย่างผิดพลาด",
-    "validatingLink": "กำลังตรวจสอบลิงก์…",
-    "confirmPrompt": "คลิกด้านล่างเพื่อยืนยันว่าคุณไม่ต้องการรับอีเมลเหล่านี้อีกต่อไป",
-    "confirmButton": "ยืนยันการยกเลิกรับอีเมล",
-    "processing": "กำลังดำเนินการ…",
-    "successMessage": "คุณยกเลิกการรับอีเมลแล้ว เราจะไม่ส่งอีเมลถึงคุณอีก",
-    "alreadyMessage": "คุณยกเลิกการรับอีเมลไปแล้ว"
+    "successMessage": "คุณยกเลิกการรับอีเมลแล้ว เราจะไม่ส่งอีเมลถึงคุณอีก"
   },
   "appGuidePage": {
     "title": "คู่มือผู้ใช้ Theralink",
@@ -927,12 +915,9 @@
   },
   "unsubscribe": {
     "processingTitle": "กำลังดำเนินการ...",
-    "processingBody": "รอสักครู่",
     "successTitle": "คุณยกเลิกการรับอีเมลแล้ว",
     "successBody": "คุณจะไม่ได้รับอีเมลแจ้งเตือนจาก Theralink อีกต่อไป คุณสามารถกลับมาได้ทุกเมื่อที่คุณพร้อม",
-    "goToTheralink": "ไปที่ Theralink",
-    "errorTitle": "ลิงก์ไม่ถูกต้อง",
-    "errorBody": "ลิงก์ยกเลิกการรับอีเมลนี้ไม่ถูกต้องหรือหมดอายุแล้ว กรุณาติดต่อเราที่ info@theralinkapp.me หากคุณต้องการความช่วยเหลือ"
+    "goToTheralink": "ไปที่ Theralink"
   },
   "feelingPathways": {
     "heading": "ฉันกำลังรู้สึก...",

@@ -489,19 +489,7 @@
     "quickTitle": "Majibu ya haraka"
   },
   "unsubscribePage": {
-    "title": "Jitoe kwenye barua pepe za Theralink",
-    "subtitle": "Simamia mapendeleo yako ya barua pepe",
-    "noToken": "Hakuna msimbo wa kujitoa uliotolewa.",
-    "invalidToken": "Msimbo si sahihi.",
-    "invalidOrExpired": "Kiungo si sahihi au kimepitwa na wakati.",
-    "couldNotValidate": "Imeshindwa kuthibitisha kiungo.",
-    "somethingWentWrong": "Kuna hitilafu imetokea.",
-    "validatingLink": "Inathibitisha kiungo…",
-    "confirmPrompt": "Bonyeza hapa chini kuthibitisha hautaki tena kupokea barua pepe hizi.",
-    "confirmButton": "Thibitisha kujitoa",
-    "processing": "Inachakata…",
-    "successMessage": "Umejitoa. Hatutakutumia barua pepe tena.",
-    "alreadyMessage": "Umejitoa tayari."
+    "successMessage": "Umejitoa. Hatutakutumia barua pepe tena."
   },
   "appGuidePage": {
     "title": "Chunguza Theralink",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Inachakata...",
-    "processingBody": "Dakika moja.",
     "successTitle": "Umejitoa",
     "successBody": "Hautapokea barua pepe za vikumbusho kutoka Theralink tena. Unaweza kurudi wakati wowote utakapokuwa tayari.",
-    "goToTheralink": "Enda Theralink",
-    "errorTitle": "Kiungo si sahihi",
-    "errorBody": "Kiungo hiki cha kujitoa si sahihi au kimepitwa na wakati. Tafadhali wasiliana nasi kwa info@theralinkapp.me ikiwa unahitaji msaada."
+    "goToTheralink": "Enda Theralink"
   },
   "feelingPathways": {
     "heading": "Ninajihisi...",

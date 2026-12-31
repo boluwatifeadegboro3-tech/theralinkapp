@@ -489,19 +489,7 @@
     "quickTitle": "Amsoshi masu sauri"
   },
   "unsubscribePage": {
-    "title": "Fita daga imel na Theralink",
-    "subtitle": "Sarrafa zaɓukan imel ɗinka",
-    "noToken": "Babu alamar fita da aka bayar.",
-    "invalidToken": "Alama mara inganci.",
-    "invalidOrExpired": "Hanya mara inganci ko ta ƙare.",
-    "couldNotValidate": "Ba a iya tabbatar da hanya ba.",
-    "somethingWentWrong": "Wani abu bai yi daidai ba.",
-    "validatingLink": "Ana tabbatar da hanya…",
-    "confirmPrompt": "Danna ƙasa don tabbatar kada ka ƙara karɓar waɗannan imel.",
-    "confirmButton": "Tabbatar fita",
-    "processing": "Ana sarrafawa…",
-    "successMessage": "An fita ka. Ba za mu ƙara aika maka imel ba.",
-    "alreadyMessage": "Ka fita tuni."
+    "successMessage": "An fita ka. Ba za mu ƙara aika maka imel ba."
   },
   "appGuidePage": {
     "title": "Bincika Theralink",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Ana sarrafawa...",
-    "processingBody": "Ɗan jira kawai.",
     "successTitle": "An fita ka",
     "successBody": "Ba za ka ƙara karɓar imel na tunatarwa daga Theralink ba. Za ka iya dawowa duk lokacin da ka shirya.",
-    "goToTheralink": "Je zuwa Theralink",
-    "errorTitle": "Hanya mara inganci",
-    "errorBody": "Wannan hanyar fita mara inganci ce ko ta ƙare. Don Allah tuntuɓi mu a info@theralinkapp.me idan kana buƙatar taimako."
+    "goToTheralink": "Je zuwa Theralink"
   },
   "feelingPathways": {
     "heading": "Ina Jin...",

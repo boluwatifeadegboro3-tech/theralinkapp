@@ -489,19 +489,7 @@
     "quickTitle": "Raske svar"
   },
   "unsubscribePage": {
-    "title": "Avmeld fra Theralink-e-poster",
-    "subtitle": "Administrer e-postpreferansene dine",
-    "noToken": "Ingen avmeldingstoken oppgitt.",
-    "invalidToken": "Ugyldig token.",
-    "invalidOrExpired": "Ugyldig eller utløpt lenke.",
-    "couldNotValidate": "Kunne ikke validere lenken.",
-    "somethingWentWrong": "Noe gikk galt.",
-    "validatingLink": "Validerer lenke…",
-    "confirmPrompt": "Klikk under for å bekrefte at du ikke lenger vil motta disse e-postene.",
-    "confirmButton": "Bekreft avmelding",
-    "processing": "Behandler…",
-    "successMessage": "Du er avmeldt. Vi vil ikke sende deg e-post igjen.",
-    "alreadyMessage": "Du er allerede avmeldt."
+    "successMessage": "Du er avmeldt. Vi vil ikke sende deg e-post igjen."
   },
   "appGuidePage": {
     "title": "Utforsk Theralink",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Behandler...",
-    "processingBody": "Bare et øyeblikk.",
     "successTitle": "Du er avmeldt",
     "successBody": "Du vil ikke lenger motta påminnelses-e-poster fra Theralink. Du kan alltid komme tilbake når du er klar.",
-    "goToTheralink": "Gå til Theralink",
-    "errorTitle": "Ugyldig lenke",
-    "errorBody": "Denne avmeldingslenken er ugyldig eller har utløpt. Vennligst kontakt oss på info@theralinkapp.me hvis du behøver hjelp."
+    "goToTheralink": "Gå til Theralink"
   },
   "feelingPathways": {
     "heading": "Jeg føler meg...",

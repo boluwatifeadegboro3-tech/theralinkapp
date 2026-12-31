@@ -489,19 +489,7 @@
     "quickTitle": "Nopeat vastaukset"
   },
   "unsubscribePage": {
-    "title": "Peru Theralink-sähköpostien tilaus",
-    "subtitle": "Hallinnoi sähköpostimieltymyksiäsi",
-    "noToken": "Peruutustunnistetta ei annettu.",
-    "invalidToken": "Virheellinen tunniste.",
-    "invalidOrExpired": "Virheellinen tai vanhentunut linkki.",
-    "couldNotValidate": "Linkkiä ei voitu vahvistaa.",
-    "somethingWentWrong": "Jokin meni pieleen.",
-    "validatingLink": "Vahvistetaan linkkiä…",
-    "confirmPrompt": "Napsauta alta vahvistaaksesi, että et halua enää vastaanottaa näitä sähköposteja.",
-    "confirmButton": "Vahvista peruutus",
-    "processing": "Käsitellään…",
-    "successMessage": "Tilauksesi on peruutettu. Emme lähetä sinulle enää sähköpostia.",
-    "alreadyMessage": "Tilauksesi on jo peruutettu."
+    "successMessage": "Tilauksesi on peruutettu. Emme lähetä sinulle enää sähköpostia."
   },
   "appGuidePage": {
     "title": "Tutustu Theralinkiin",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Käsitellään...",
-    "processingBody": "Hetki pieni.",
     "successTitle": "Tilauksesi on peruutettu",
     "successBody": "Et saa enää muistutussähköposteja Theralinkilta. Voit aina palata, kun olet valmis.",
-    "goToTheralink": "Siirry Theralinkiin",
-    "errorTitle": "Virheellinen linkki",
-    "errorBody": "Tämä peruutuslinkki on virheellinen tai vanhentunut. Ota yhteyttä osoitteeseen info@theralinkapp.me, jos tarvitset apua."
+    "goToTheralink": "Siirry Theralinkiin"
   },
   "feelingPathways": {
     "heading": "Tunnen oloni...",

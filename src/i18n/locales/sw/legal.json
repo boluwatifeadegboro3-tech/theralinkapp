@@ -1023,14 +1023,11 @@
     "footerLine": "Una maswali kuhusu hii? Tuma barua pepe info@theralinkapp.me. Vigezo kamili vya data vipo kwenye Sera yetu ya Faragha na DPA. Tazama pia <1>Kituo cha Uaminifu</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Rudi kwa Kituo cha Uaminifu",
     "pageTitle": "Usalama na Faragha",
     "pageDescription": "Jinsi Theralink inavyohifadhi, kusimba na kulinda taarifa za afya ya akili, nani anaweza kuzifikia, na jinsi AI inavyotumika kwa uwajibikaji.",
     "title": "Usalama na Faragha",
     "lastReviewed": "Ilikaguliwa mwisho: {{date}}",
-    "intro": "Taarifa za afya ya akili zinastahili kiwango cha juu zaidi cha ulinzi. Theralink imebuniwa na usalama na faragha kiini chake, ili taarifa watu wanazotuamini zibaki za faragha, zinazodhibitiwa na salama. Ukurasa huu unasimamiwa na timu ya Theralink na unaelezea udhibiti tunaotekeleza leo.",
     "section1": {
-      "title": "Jinsi data yako inavyohifadhiwa",
       "body": "Taarifa za mteja zinahifadhiwa kwenye miundombinu ya wingu iliyosimamiwa (Supabase, kupitia Lovable Cloud), ikilindwa na usimbaji wakati wa usafirishaji, usimbaji wakati imehifadhiwa, uthibitisho salama, kanuni za ufikiaji za kiwango cha hifadhidata na mazoea ya kawaida ya kiutendaji ya kiwango cha sekta."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Unabaki na udhibiti wa data yako ya kibinafsi, ikiwemo kufutwa."
     },
     "section3": {
-      "title": "AI na data yako",
       "body": "AI inasaidia na tafakari za kibinafsi, mazoezi ya ustawi, msaada wa utawala na uzalishaji wa mtaalamu. AI kamwe haitambua ugonjwa wa akili, kubadilisha mtaalamu, kufanya maamuzi ya kliniki, kuagiza matibabu, au kufanya kazi bila uangalizi wa binadamu. Hukumu ya kliniki daima inabaki na mtaalamu.",
       "readMore": "Soma ukurasa kamili wa <1>Uwazi wa AI</1>."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Sifa za mtaalamu na nyaraka zilizopakiwa zinaishi kwenye vyombo vya hifadhi vya faragha na kanuni wazi za kupakia zilizounganishwa na mnyororo wa uthibitisho."
     },
     "section6": {
-      "title": "Usalama wa akaunti",
       "bullet1": "<1>Ulinzi wa nenosiri lililovuja:</1> Manenosiri mapya yanakaguliwa dhidi ya hifadhidata ya Have I Been Pwned. Manenosiri yaliyotumika tena au yaliyovuja yanakataliwa wakati wa kujisajili na wakati wa kubadilisha nenosiri.",
       "bullet2": "<1>Uthibitisho wa hatua mbili (TOTP):</1> Unapatikana kwa kila akaunti kutoka sehemu ya usalama ya ukurasa wa Wasifu. Inapendekezwa sana kwa akaunti yoyote inayoshikilia data ya mteja.",
-      "bullet3": "<1>Hakuna kujisajili bila utambulisho.</1> Barua pepe na nenosiri, au kuingia kwa Google.",
+      "bullet3": "<1>Hakuna kujisajili bila utambulisho.</1> Barua pepe na nenosiri, au kuingia kwa Google/Apple.",
       "bullet4": "<1>Udhibiti wa kipindi:</1> Unaweza kutoka kwenye vifaa vingine vyote wakati wowote kutoka sehemu ya usalama ya ukurasa wako wa Wasifu.",
       "bullet5": "<1>Kushiriki na mtaalamu:</1> Kila unachoandika ni faragha yako hadi uchague kukishiriki. Baada ya kuunganishwa na mtaalamu, tunakuuliza anachoweza kuona, na hakuna kinachoshirikiwa hadi ujibu. Unaweza kubadilisha hili wakati wowote kwenye Faragha, kuweka ingizo moja moja faragha, na kusimamisha ushirikishaji wote kwa kukatisha muunganiko. Ikiwa jambo unaloandika linaashiria kwamba huenda uko hatarini, mtaalamu wako anaweza kupata tahadhari ya usalama.",
       "bullet6": "<1>Uhifadhi wa akaunti isiyo hai:</1> Akaunti zisizo hai kwa miezi 24 zinafutwa kwa upole, na kipindi cha neema cha siku 30 kabla ya kuondolewa kabisa. Wateja wanatumwa barua pepe kabla ya hatua zote mbili."
@@ -1089,12 +1084,9 @@
       "contactLine": "Wasiliana <1>info@theralinkapp.me</1>. Tunajibu ndani ya mwezi mmoja."
     },
     "section10": {
-      "title": "Wasindikaji wadogo",
       "intro": "Hawa ni wahusika wa tatu pekee wanaogusa kamwe data ya mtumiaji, na tu kwa malengo machache yaliyoorodheshwa hapa chini."
     },
     "subprocessors": {
-      "headerProvider": "Mtoa Huduma",
-      "headerPurpose": "Lengo",
       "headerRegion": "Eneo",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Hifadhidata, uthibitisho, uhifadhi wa faili, kazi za edge",
@@ -1127,7 +1119,6 @@
       "linksLine": "Soma sera kamili ya <1>mwitikio wa tukio</1>. Kuripoti udhaifu, tazama <2>ukurasa wetu wa ufichuzi wa kiwajibikaji</2>."
     },
     "section12": {
-      "title": "Kuzingatia sheria na nyaraka",
       "linkPrivacyPolicy": "Sera ya Faragha",
       "linkDpa": "Mkataba wa Uchakataji wa Data",
       "linkDpia": "Tathmini ya Athari ya Ulinzi wa Data (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Mawasiliano ya Ulinzi wa Data:"
     },
     "section13": {
-      "title": "Vikomo vya kweli",
       "body": "Kwa sasa hatuna vyeti vya SOC 2 au ISO 27001, na bado hatujaamuru ripoti huru ya uchunguzi wa kujiingiza. Tunategemea hali ya kuzingatia ya mtoa huduma wetu wa miundombinu iliyosimamiwa na udhibiti wa usalama ulioelezwa kwenye ukurasa huu. Tutakapokua, tutaongeza uthibitisho huo wa nje na kuuchapisha hapa."
     },
     "section14": {
-      "title": "Unahitaji msaada?",
       "body": "Una maswali kuhusu faragha au usalama? Wasiliana nasi kwa <1>info@theralinkapp.me</1>. Unaweza pia kusoma <2>Maswali ya Usalama</2>."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Sera ya Faragha",
     "back": "Rudi",
     "trust": "Kituo cha Uaminifu",
-    "crumb": "Kisheria",
-    "kicker": "Kisheria",
     "onThisPage": "Kwenye ukurasa huu",
     "questions": "Una maswali?",
     "alsoSee": "Tazama pia:",

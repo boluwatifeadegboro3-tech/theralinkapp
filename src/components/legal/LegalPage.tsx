@@ -12,7 +12,7 @@ const slug = (text: string, i: number) =>
 
 /**
  * One shared layout for every legal page: plain header, dates on one line, the
- * crisis link, an "On this page" list built from the page's h2 headings, readable
+ * crisis link, a closed "On this page" list built from the page's h2 headings, readable
  * body text and a short footer. Pages keep their own wording unchanged.
  */
 export function LegalPage({ title, meta, intro, back = '/', action, children }: {
@@ -45,15 +45,13 @@ export function LegalPage({ title, meta, intro, back = '/', action, children }: 
       <div className="sticky top-0 z-30 border-b border-border/70 bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-3xl items-center gap-2.5 px-4 py-3 md:px-6">
           <SmartBackButton fallback={back} label="" ariaLabel={t('legalPage.back', 'Back')} size="icon" />
-          <span className="text-[14px] text-muted-foreground">{t('legalPage.crumb', 'Legal')}</span>
           {action && <div className="ml-auto">{action}</div>}
         </div>
       </div>
 
       {/* Extra wrapper so the app-wide 'fill the width' rule for page > div keeps this column bounded. */}
       <main><div><div className="mx-auto w-full max-w-3xl px-4 pb-12 md:px-6">
-        <p className="mt-6 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-primary">{t('legalPage.kicker', 'Legal')}</p>
-        <h1 className="mt-1.5 font-display text-[32px] leading-[1.1] tracking-tight text-foreground md:text-[40px]">{title}</h1>
+        <h1 className="mt-6 font-display text-[32px] leading-[1.1] tracking-tight text-foreground md:text-[40px]">{title}</h1>
         {meta && <p className="mt-2 text-[13px] text-muted-foreground">{meta}</p>}
 
         <Link to="/get-help" className="mt-4 flex items-center gap-2 rounded-2xl border border-border/70 bg-card px-4 py-3 text-[14px] text-muted-foreground hover:bg-muted/40">
@@ -62,8 +60,8 @@ export function LegalPage({ title, meta, intro, back = '/', action, children }: 
         </Link>
 
         {toc.length >= 3 && (
-          <details className="group mt-4 overflow-hidden rounded-[18px] border border-border/70 bg-card" open>
-            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted-foreground [&::-webkit-details-marker]:hidden">
+          <details className="group mt-4 overflow-hidden rounded-[18px] border border-border/70 bg-card">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-[15px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
               {t('legalPage.onThisPage', 'On this page')}
               <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>

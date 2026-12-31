@@ -513,19 +513,7 @@
     "quickTitle": "Réponses rapides"
   },
   "unsubscribePage": {
-    "title": "Se désabonner des emails Theralink",
-    "subtitle": "Gérez vos préférences d'email",
-    "noToken": "Aucun jeton de désabonnement fourni.",
-    "invalidToken": "Jeton invalide.",
-    "invalidOrExpired": "Lien invalide ou expiré.",
-    "couldNotValidate": "Impossible de valider le lien.",
-    "somethingWentWrong": "Une erreur s'est produite.",
-    "validatingLink": "Validation du lien…",
-    "confirmPrompt": "Cliquez ci-dessous pour confirmer que vous ne souhaitez plus recevoir ces emails.",
-    "confirmButton": "Confirmer le désabonnement",
-    "processing": "Traitement en cours…",
-    "successMessage": "Vous avez été désabonné. Nous ne vous enverrons plus d'emails.",
-    "alreadyMessage": "Vous êtes déjà désabonné."
+    "successMessage": "Vous avez été désabonné. Nous ne vous enverrons plus d'emails."
   },
   "appGuidePage": {
     "title": "Guide d'utilisation de Theralink",
@@ -927,12 +915,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Traitement en cours...",
-    "processingBody": "Un instant.",
     "successTitle": "Vous êtes désabonné",
     "successBody": "Vous ne recevrez plus d'emails de rappel de Theralink. Vous pouvez toujours revenir quand vous serez prêt.",
-    "goToTheralink": "Aller sur Theralink",
-    "errorTitle": "Lien invalide",
-    "errorBody": "Ce lien de désabonnement est invalide ou a expiré. Veuillez nous contacter à info@theralinkapp.me si vous avez besoin d'aide."
+    "goToTheralink": "Aller sur Theralink"
   },
   "feelingPathways": {
     "heading": "Je Me Sens...",

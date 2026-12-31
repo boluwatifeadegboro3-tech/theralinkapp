@@ -513,19 +513,7 @@
     "quickTitle": "Snelle antwoorden"
   },
   "unsubscribePage": {
-    "title": "Afmelden voor Theralink-e-mails",
-    "subtitle": "Beheer je e-mailvoorkeuren",
-    "noToken": "Geen afmeldtoken opgegeven.",
-    "invalidToken": "Ongeldig token.",
-    "invalidOrExpired": "Ongeldige of verlopen link.",
-    "couldNotValidate": "Kon de link niet valideren.",
-    "somethingWentWrong": "Er ging iets mis.",
-    "validatingLink": "Link wordt gevalideerd…",
-    "confirmPrompt": "Klik hieronder om te bevestigen dat je deze e-mails niet meer wilt ontvangen.",
-    "confirmButton": "Afmelding bevestigen",
-    "processing": "Bezig met verwerken…",
-    "successMessage": "Je bent afgemeld. We e-mailen je niet meer.",
-    "alreadyMessage": "Je bent al afgemeld."
+    "successMessage": "Je bent afgemeld. We e-mailen je niet meer."
   },
   "appGuidePage": {
     "title": "Theralink-gebruikersgids",
@@ -927,12 +915,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Bezig met verwerken...",
-    "processingBody": "Een ogenblik geduld.",
     "successTitle": "Je bent afgemeld",
     "successBody": "Je ontvangt geen herinneringsmails meer van Theralink. Je kunt altijd terugkomen wanneer je er klaar voor bent.",
-    "goToTheralink": "Ga naar Theralink",
-    "errorTitle": "Ongeldige link",
-    "errorBody": "Deze afmeldlink is ongeldig of verlopen. Neem contact met ons op via info@theralinkapp.me als je hulp nodig hebt."
+    "goToTheralink": "Ga naar Theralink"
   },
   "feelingPathways": {
     "heading": "Ik voel me...",
