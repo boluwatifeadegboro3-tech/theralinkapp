@@ -23,11 +23,15 @@ describe('Progress month', () => {
   });
   it('names what helped only from their own answers', () => {
     expect(whatHelped([action('A walk', null), action('A walk', false)])).toBeNull();
-    expect(whatHelped([action('Lonely', true, 'moment'), action('A walk', true), action('A walk', true)])).toBe('A walk');
+    expect(whatHelped([action('Lonely', true, 'moment'), action('A walk', true), action('A walk', true)])).toMatchObject({ name: 'A walk', times: 2 });
   });
   it('names a Moment once, though it is stored twice', () => {
     const day = daysOfMonth([entry(3, null, { moment: 'Lonely' })], [action('Lonely', null, 'moment')]).get('2026-12-03')!;
-    expect(didThatDay(day)).toEqual(['The Lonely Moment']);
+    expect(didThatDay(day)).toEqual([{ name: 'The Lonely Moment', helped: false }]);
+  });
+  it('says how someone slept in words, from the last answer that day', () => {
+    const slept = (sleep: number) => daysOfMonth([entry(3, null, { sleep: 5, id: 'first' }), entry(3, null, { sleep, id: 'last' })], []).get('2026-12-03')!.slept;
+    expect([slept(5), slept(3), slept(2)]).toEqual(['well', 'okay', 'poor']);
   });
   it('ignores days and months that are not real or have not come yet', () => {
     expect([readDay('2026-12-31', now), readDay('2026-02-30', now), readDay('2027-01-01', now), readDay('x', now)]).toEqual(['2026-12-31', null, null, null]);
