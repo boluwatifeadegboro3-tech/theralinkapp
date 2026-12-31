@@ -721,10 +721,6 @@
         "title": "Semakan",
         "description": "Pasukan kami menyemak permohonan anda (biasanya dalam beberapa minit, sehingga 24 jam)"
       },
-      "verify": {
-        "title": "Pengesahan",
-        "description": "Lengkapkan panggilan pengesahan kelayakan yang ringkas"
-      },
       "start": {
         "title": "Mula",
         "description": "Akses konsol anda dan mula berhubung dengan klien"
@@ -776,10 +772,6 @@
         "review": {
           "title": "Semakan",
           "body": "Kami menyemak permohonan anda, biasanya dalam 24 jam."
-        },
-        "verify": {
-          "title": "Pengesahan",
-          "body": "Panggilan ringkas untuk mengesahkan kelayakan."
         },
         "start": {
           "title": "Mula",

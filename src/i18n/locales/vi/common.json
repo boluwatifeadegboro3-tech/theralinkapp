@@ -731,10 +731,6 @@
         "title": "Xem xét",
         "description": "Đội ngũ của chúng tôi xem xét hồ sơ của bạn (thường trong vài phút, chậm nhất 24 giờ)"
       },
-      "verify": {
-        "title": "Xác minh",
-        "description": "Hoàn thành cuộc gọi xác minh chứng chỉ ngắn"
-      },
       "start": {
         "title": "Bắt đầu",
         "description": "Truy cập bảng điều khiển và bắt đầu kết nối với khách hàng"
@@ -791,10 +787,6 @@
         "review": {
           "title": "Xét duyệt",
           "body": "Chúng tôi kiểm tra đơn của bạn, thường trong vòng 24 giờ."
-        },
-        "verify": {
-          "title": "Xác minh",
-          "body": "Một cuộc gọi ngắn để xác minh bằng cấp."
         },
         "start": {
           "title": "Bắt đầu",

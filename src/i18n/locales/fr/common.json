@@ -731,10 +731,6 @@
         "title": "Examen",
         "description": "Notre équipe examine votre candidature (généralement en quelques minutes, au plus tard sous 24 heures)"
       },
-      "verify": {
-        "title": "Vérification",
-        "description": "Effectuez un bref appel de vérification de vos qualifications"
-      },
       "start": {
         "title": "Démarrer",
         "description": "Accédez à votre console et commencez à vous connecter avec des clients"
@@ -791,10 +787,6 @@
         "review": {
           "title": "Examen",
           "body": "Nous examinons votre candidature, généralement sous 24 heures."
-        },
-        "verify": {
-          "title": "Vérification",
-          "body": "Un court appel sur vos qualifications."
         },
         "start": {
           "title": "Démarrer",

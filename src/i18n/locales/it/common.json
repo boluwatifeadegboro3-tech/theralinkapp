@@ -731,10 +731,6 @@
         "title": "Revisione",
         "description": "Il nostro team esamina la tua candidatura (solitamente entro pochi minuti, fino a 24 ore)"
       },
-      "verify": {
-        "title": "Verifica",
-        "description": "Completa una breve chiamata di verifica delle credenziali"
-      },
       "start": {
         "title": "Inizia",
         "description": "Accedi alla tua console e inizia a connetterti con i clienti"
@@ -791,10 +787,6 @@
         "review": {
           "title": "Esame",
           "body": "Esaminiamo la tua candidatura, di solito entro 24 ore."
-        },
-        "verify": {
-          "title": "Verifica",
-          "body": "Una breve chiamata sulle qualifiche."
         },
         "start": {
           "title": "Inizia",

@@ -84,7 +84,6 @@ export default function BecomeTherapist() {
   const howSteps = [
     { title: k('how.apply.title', 'Apply'), body: k('how.apply.body', 'Your credentials and background. About 10 minutes.') },
     { title: k('how.review.title', 'Review'), body: k('how.review.body', 'We check your application, usually within 24 hours.') },
-    { title: k('how.verify.title', 'Verify'), body: k('how.verify.body', 'A short credentials call.') },
     { title: k('how.start.title', 'Start'), body: k('how.start.body', 'Open your console and invite clients.') },
   ];
   const needs = [

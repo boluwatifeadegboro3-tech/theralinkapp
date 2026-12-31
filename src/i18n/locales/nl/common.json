@@ -731,10 +731,6 @@
         "title": "Beoordelen",
         "description": "Ons team beoordeelt je aanvraag (meestal binnen enkele minuten, uiterlijk binnen 24 uur)"
       },
-      "verify": {
-        "title": "Verifiëren",
-        "description": "Doorloop een kort verificatiegesprek voor je kwalificaties"
-      },
       "start": {
         "title": "Beginnen",
         "description": "Krijg toegang tot je console en begin met contact leggen met cliënten"
@@ -791,10 +787,6 @@
         "review": {
           "title": "Beoordeling",
           "body": "We bekijken uw aanmelding, meestal binnen 24 uur."
-        },
-        "verify": {
-          "title": "Verificatie",
-          "body": "Een kort gesprek over uw kwalificaties."
         },
         "start": {
           "title": "Starten",

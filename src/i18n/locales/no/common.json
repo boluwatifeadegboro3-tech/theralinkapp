@@ -712,10 +712,6 @@
         "title": "Gjennomgang",
         "description": "Teamet vårt gjennomgår søknaden din (vanligvis innen minutter, opptil 24 timer)"
       },
-      "verify": {
-        "title": "Verifiser",
-        "description": "Fullfør en kort samtale for kvalifikasjonsverifisering"
-      },
       "start": {
         "title": "Kom i gang",
         "description": "Få tilgang til konsollen din og begynn å koble til klienter"
@@ -767,10 +763,6 @@
         "review": {
           "title": "Vurdering",
           "body": "Vi går gjennom søknaden din, vanligvis innen 24 timer."
-        },
-        "verify": {
-          "title": "Verifisering",
-          "body": "En kort samtale om kvalifikasjonene dine."
         },
         "start": {
           "title": "Kom i gang",

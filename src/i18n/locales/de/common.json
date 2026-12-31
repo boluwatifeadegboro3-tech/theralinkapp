@@ -731,10 +731,6 @@
         "title": "Prüfung",
         "description": "Unser Team prüft Ihre Bewerbung (meist innerhalb von Minuten, spätestens nach 24 Stunden)"
       },
-      "verify": {
-        "title": "Verifizierung",
-        "description": "Führen Sie ein kurzes Verifizierungsgespräch zu Ihren Qualifikationen"
-      },
       "start": {
         "title": "Starten",
         "description": "Greifen Sie auf Ihre Konsole zu und beginnen Sie, sich mit Klienten zu verbinden"
@@ -791,10 +787,6 @@
         "review": {
           "title": "Prüfung",
           "body": "Wir prüfen Ihre Bewerbung, meist innerhalb von 24 Stunden."
-        },
-        "verify": {
-          "title": "Verifizierung",
-          "body": "Ein kurzes Gespräch zu Ihren Qualifikationen."
         },
         "start": {
           "title": "Starten",

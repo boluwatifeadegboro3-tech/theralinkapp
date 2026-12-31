@@ -690,10 +690,6 @@
         "title": "Review",
         "description": "Our team reviews your application (usually within minutes, up to 24 hours)"
       },
-      "verify": {
-        "title": "Verify",
-        "description": "Complete a brief credentials verification call"
-      },
       "start": {
         "title": "Start",
         "description": "Access your console and begin connecting with clients"
@@ -744,10 +740,6 @@
         "review": {
           "title": "Review",
           "body": "We check your application, usually within 24 hours."
-        },
-        "verify": {
-          "title": "Verify",
-          "body": "A short credentials call."
         },
         "start": {
           "title": "Start",
