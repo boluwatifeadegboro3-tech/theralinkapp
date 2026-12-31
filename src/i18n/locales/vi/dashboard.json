@@ -2752,70 +2752,6 @@
     "loadMoreFailed": "Không tải thêm được mục",
     "loadError": "Không tải được lịch sử của bạn. Hãy kiểm tra kết nối và thử lại."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Một suy ngẫm",
-    "defaultWhy": "Suy ngẫm này được mở từ một quan sát của Theralink.",
-    "defaultQuestions": [
-      "Điều gì đang xuất hiện trong bạn khi đọc điều này?",
-      "Khi nào bạn lần đầu nhận thấy khuôn mẫu này trong chính mình?",
-      "Điều gì sẽ cảm thấy hỗ trợ để thử tiếp theo?"
-    ],
-    "emotional": {
-      "title": "Điều này đang đè nặng điều gì",
-      "why": "Theralink nhận thấy chủ đề này quay trở lại trong các lượt điểm danh gần đây. Dành một chút thời gian ngồi lại với nó có thể giúp gọi tên điều đang ẩn bên dưới.",
-      "q1": "Khi bạn đọc \"{{body}}\" — cơ thể bạn phản ứng như thế nào đầu tiên?",
-      "q2": "Điều gì đã nuôi dưỡng điều này trong cuộc sống hàng ngày của bạn gần đây?",
-      "q3": "Nếu một người bạn thân nói với bạn điều tương tự, bạn muốn họ nghe điều gì?"
-    },
-    "moment": {
-      "title": "Ở cùng khoảnh khắc này",
-      "why": "Điều này đến từ một khoảnh khắc gần đây bạn đã trải qua. Suy ngẫm có thể biến một cảm giác thoáng qua thành nhận thức sâu sắc.",
-      "q1": "Chuyện gì đang xảy ra xung quanh bạn khi cảm giác này mạnh nhất?",
-      "q2": "Bạn đã làm gì giúp ích — dù chỉ một chút?",
-      "q3": "Bạn có thể muốn thử điều gì khác vào lần tới khi nó xuất hiện?"
-    },
-    "positive": {
-      "title": "Nhận thấy điều đang hiệu quả",
-      "why": "Theralink đã đánh dấu một sự thay đổi thực sự trong các bài viết của bạn. Gọi tên một thay đổi tích cực giúp bạn dễ dàng giữ được nó hơn.",
-      "q1": "\"{{body}}\" — bạn nghĩ điều gì đã góp phần vào điều đó?",
-      "q2": "Điều gì đã khác đi trong thói quen, giấc ngủ hoặc các mối quan hệ của bạn gần đây?",
-      "q3": "Một điều nhỏ bé nào bạn muốn bảo vệ và duy trì trong thời gian tới?"
-    },
-    "consistency": {
-      "title": "Nhịp điệu của bạn",
-      "why": "Bạn đã xuất hiện đều đặn hơn. Sự ổn định lặng lẽ đó đáng được ghi nhận.",
-      "q1": "Điều gì đã giúp việc điểm danh dễ dàng hơn trong tuần này?",
-      "q2": "Cơ thể bạn cảm thấy thế nào khi bạn làm đều đặn so với khi bạn bỏ qua?",
-      "q3": "Điều gì sẽ giúp bạn dễ dàng tiếp tục trong tuần tới?"
-    },
-    "journaling": {
-      "title": "Điều tiếp theo là gì",
-      "why": "Theralink nhận thấy điều gì đó đáng được diễn đạt bằng lời. Viết về nó, dù ngắn gọn, giúp củng cố sự thay đổi.",
-      "q1": "\"{{body}}\" — điều gì khiến điều đó đúng với bạn ngay lúc này?",
-      "q2": "Bạn đã tự nói gì với chính mình về điều đó?",
-      "q3": "Một câu thành thật nào bạn muốn bản thân trong tương lai đọc được?"
-    },
-    "back": "Quay lại",
-    "noticedLabel": "Tôi đã nhận thấy điều gì đó",
-    "defaultObservation": "Suy ngẫm này ở đây để giúp bạn ngồi lại với một quan sát gần đây của Theralink.",
-    "whyThisWasNoticed": "Vì sao điều này được nhận thấy. ",
-    "answerPlaceholder": "Hãy dành thời gian cho mình…",
-    "notNow": "Không phải bây giờ",
-    "saving": "Đang lưu",
-    "saveReflection": "Lưu suy ngẫm",
-    "couldNotSave": "Không thể lưu",
-    "pleaseTryAgain": "Vui lòng thử lại.",
-    "success": {
-      "title": "Đã lưu suy ngẫm",
-      "timeline": "Đã thêm vào <strong>Dòng thời gian Giữa các buổi trị liệu</strong> của bạn.",
-      "thera": "Thera sẽ dùng điều này để hiểu rõ hơn về các khuôn mẫu của bạn.",
-      "progress": "Hiển thị trong <strong>Tiến trình</strong> và lịch sử Suy ngẫm của bạn.",
-      "therapist": "Chuyên gia trị liệu của bạn sẽ thấy điều này trong bản tóm tắt hàng tuần của bạn.",
-      "viewTimeline": "Xem Lịch sử của bạn",
-      "continueHome": "Tiếp tục về trang chính"
-    },
-    "unsavedWhat": "câu trả lời của bạn cho các câu hỏi này"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3810,7 +3746,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Không bắt buộc",
       "historyTitle": "Chia sẻ cả các bài cũ",
       "askTitle": "Chưa có gì được chia sẻ",
       "askBody": "Sau khi bạn chấp nhận, chúng tôi hỏi bạn muốn chia sẻ gì",
@@ -3818,10 +3753,6 @@
       "safetyBody": "Nếu điều bạn viết cho thấy bạn có thể đang gặp nguy hiểm, chuyên gia trị liệu của bạn có thể được thông báo",
       "stopTitle": "Dừng bất cứ lúc nào",
       "stopBody": "Ngắt kết nối là việc chia sẻ kết thúc ngay",
-      "seesTitle": "Họ thấy hoạt động của bạn",
-      "seesBody": "Check-in, bài viết và bài thực hành",
-      "privateTitle": "Bạn chọn điều gì là riêng tư",
-      "privateBody": "Tắt những mục đó trong Quyền riêng tư. Trò chuyện với Thera luôn riêng tư.",
       "heading": "Nếu bạn chấp nhận",
       "historyBody": "Các bài trước tháng 12 năm 2026. Có thể đổi sau trong Chuyên gia trị liệu của tôi."
     },

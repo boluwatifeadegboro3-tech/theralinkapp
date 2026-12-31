@@ -9,10 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { useSay } from '@/i18n/plain';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
-import { SHARING_INCLUDED } from '@/lib/sharingAgreement';
-
-/** What a therapist the client invites will be able to see once connected. */
-export const SHARED_WITH_INVITED_THERAPIST = SHARING_INCLUDED;
+import { inviteErrorCode, inviteErrorText } from '@/lib/therapistInviteErrors';
 
 type Invite = { id: string; therapist_name: string | null; therapist_email: string; status: string; created_at: string; sharing_agreement_id?: string | null };
 
@@ -44,21 +41,13 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
   // eslint-disable-next-line react-hooks/set-state-in-effect -- loads invites from the server on mount; state is set when the request resolves
   useEffect(() => { void load(); }, [load]);
 
-  const errorText = (code?: string) =>
-    code === 'already_invited' ? say('You have already invited this therapist. You can send it again below.')
-    : code === 'daily_invite_limit_reached' ? say('You can invite up to three therapists a day. Please try again tomorrow.')
-    : code === 'email_not_confirmed' ? say('Please confirm your own email address first, then try again.')
-    : code === 'agreement_required' ? say('Cancel this invitation and sign a sharing agreement before sending a new one.')
-    : say('The invitation could not be sent. Please try again.');
-
   const send = async (resendInviteId: string) => {
     setBusy(resendInviteId);
     const { data, error } = await invokeFn<{ emailSent?: boolean; joinUrl?: string; error?: string }>('send-client-therapist-invite',
       { resendInviteId });
     setBusy(null);
     if (error || data?.error) {
-      const code = data?.error ?? ((error as { context?: { error?: string } } | null)?.context?.error);
-      toast({ title: say('Not sent'), description: say(errorText(code)), variant: 'destructive' });
+      toast({ title: say('Not sent'), description: inviteErrorText(say, await inviteErrorCode(data, error)), variant: 'destructive' });
       return;
     }
     toast({

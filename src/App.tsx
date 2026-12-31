@@ -155,7 +155,6 @@ const NotificationSettingsPage = lazyWithRetry(() => import("./pages/Notificatio
 const PrivacySettingsPage = lazyWithRetry(() => import("./pages/PrivacySettingsPage"));
 
 const Reflect = lazyWithRetry(() => import("./pages/Reflect"));
-const InsightReflection = lazyWithRetry(() => import("./pages/InsightReflection"));
 const OAuthCallback = lazyWithRetry(() => import("./pages/OAuthCallback"));
 const OAuthConsent = lazyWithRetry(() => import("./pages/OAuthConsent"));
 const Connections = lazyWithRetry(() => import("./pages/Connections"));
@@ -520,7 +519,7 @@ const router = createBrowserRouter(
         { path: "/settings/privacy", element: <RequireAuth><PrivacySettingsPage /></RequireAuth> },
 
         { path: "/reflect", element: <Reflect /> },
-        { path: "/reflect/insight/:noticeKey", element: <InsightReflection /> },
+        { path: "/reflect/insight/:noticeKey", element: <Navigate to="/journal/new" replace /> },
         { path: "/connections", element: <Connections /> },
         { path: "/integrations/:provider/callback", element: <OAuthCallback /> },
         // MCP consent: must stay outside every auth guard — it does its own

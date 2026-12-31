@@ -2801,70 +2801,6 @@
     "loadMoreFailed": "Lisää merkintöjä ei voitu ladata",
     "loadError": "Historiaasi ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Pohdinta",
-    "defaultWhy": "Tämä pohdinta avattiin Theralinkin havainnosta.",
-    "defaultQuestions": [
-      "Mitä sinussa herää, kun luet tätä?",
-      "Milloin huomasit tämän kaavan itsessäsi ensimmäisen kerran?",
-      "Mikä tuntuisi tukevalta kokeilla seuraavaksi?"
-    ],
-    "emotional": {
-      "title": "Mitä tämä painaa",
-      "why": "Theralink huomasi tämän teeman palaavan viimeaikaisissa tilannekatsauksissa. Sen äärelle pysähtyminen hetkeksi voi auttaa nimeämään, mitä sen alla on.",
-      "q1": "Kun luet \"{{body}}\", mitä kehosi tekee ensimmäiseksi?",
-      "q2": "Mikä on ruokkinut tätä arjessasi viime aikoina?",
-      "q3": "Jos läheinen ystävä kertoisi sinulle saman asian, mitä haluaisit hänen kuulevan?"
-    },
-    "moment": {
-      "title": "Tämän hetken kanssa oleminen",
-      "why": "Tämä tuli äskettäisestä hetkestä, jonka kävit läpi. Pohtiminen voi muuttaa ohimenevän tunteen oivallukseksi.",
-      "q1": "Mitä ympärilläsi tapahtui, kun tämä tunne oli voimakkaimmillaan?",
-      "q2": "Mitä teit, mikä auttoi edes vähän?",
-      "q3": "Mitä haluaisit ehkä kokeilla toisin, kun se seuraavan kerran ilmaantuu?"
-    },
-    "positive": {
-      "title": "Sen huomaaminen, mikä toimii",
-      "why": "Theralink havaitsi todellisen muutoksen merkinnöissäsi. Myönteisen muutoksen nimeäminen tekee sen säilyttämisestä helpompaa.",
-      "q1": "\"{{body}}\". Mikä luulet vaikuttaneen siihen?",
-      "q2": "Mikä on ollut toisin rutiineissasi, unessasi tai ihmissuhteissasi viime aikoina?",
-      "q3": "Mikä on yksi pieni asia, jota haluat suojella jatkossa?"
-    },
-    "consistency": {
-      "title": "Rytmisi",
-      "why": "Olet ollut paikalla johdonmukaisemmin. Tällainen hiljainen vakaus on merkitsemisen arvoista.",
-      "q1": "Mikä on helpottanut tilannekatsausten tekemistä tällä viikolla?",
-      "q2": "Miltä kehossasi tuntuu, kun teet sitä säännöllisesti verrattuna siihen, kun jätät väliin?",
-      "q3": "Mikä tekisi jatkamisesta helppoa ensi viikolla?"
-    },
-    "journaling": {
-      "title": "Mitä seuraavaksi",
-      "why": "Theralink huomasi jotain, mikä kannattaa pukea sanoiksi. Siitä kirjoittaminen, lyhyestikin, auttaa vakiinnuttamaan muutoksen.",
-      "q1": "\"{{body}}\". Mikä tekee siitä totta sinulle juuri nyt?",
-      "q2": "Mitä olet kertonut itsellesi siitä?",
-      "q3": "Mikä on yksi rehellinen lause, jonka haluaisit tulevan itsesi lukevan?"
-    },
-    "back": "Takaisin",
-    "noticedLabel": "Huomasin jotain",
-    "defaultObservation": "Tämä pohdinta auttaa sinua pysähtymään äskettäisen Theralinkin havainnon äärelle.",
-    "whyThisWasNoticed": "Miksi tämä huomattiin. ",
-    "answerPlaceholder": "Ota aikaa…",
-    "notNow": "Ei nyt",
-    "saving": "Tallennetaan",
-    "saveReflection": "Tallenna pohdinta",
-    "couldNotSave": "Tallentaminen epäonnistui",
-    "pleaseTryAgain": "Yritä uudelleen.",
-    "success": {
-      "title": "Pohdinta tallennettu",
-      "timeline": "Lisätty <strong>istuntojen väliseen aikajanaasi</strong>.",
-      "thera": "Thera käyttää tätä ymmärtääkseen kaavojasi paremmin.",
-      "progress": "Näkyy <strong>Edistymisessäsi</strong> ja pohdintahistoriassa.",
-      "therapist": "Terapeuttisi näkee tämän viikoittaisessa yhteenvedossasi.",
-      "viewTimeline": "Katso historiaasi",
-      "continueHome": "Jatka etusivulle"
-    },
-    "unsavedWhat": "vastauksesi näihin kysymyksiin"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3833,7 +3769,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Valinnainen",
       "historyTitle": "Jaa myös vanhemmat merkintäni",
       "askTitle": "Mitään ei ole vielä jaettu",
       "askBody": "Kun olet hyväksynyt, kysymme, mitä haluat jakaa",
@@ -3841,10 +3776,6 @@
       "safetyBody": "Jos jokin kirjoittamasi viittaa siihen, että saatat olla vaarassa, terapeutillesi voidaan ilmoittaa",
       "stopTitle": "Lopeta milloin tahansa",
       "stopBody": "Katkaise yhteys, ja jakaminen loppuu heti",
-      "seesTitle": "Hän näkee toimintasi",
-      "seesBody": "Tilannekatsaukset, kirjoitukset ja harjoitukset",
-      "privateTitle": "Sinä valitset, mikä on yksityistä",
-      "privateBody": "Kytke asioita pois Tietosuoja-kohdassa. Keskustelut Theran kanssa pysyvät yksityisinä.",
       "heading": "Jos hyväksyt",
       "historyBody": "Merkinnät ajalta ennen joulukuuta 2026. Voit muuttaa tätä myöhemmin kohdassa Oma terapeutti."
     },

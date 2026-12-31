@@ -2801,70 +2801,6 @@
     "loadMoreFailed": "Tidak dapat memuatkan lebih banyak catatan",
     "loadError": "Tidak dapat memuatkan sejarah anda. Periksa sambungan anda dan cuba lagi."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Satu renungan",
-    "defaultWhy": "Renungan ini dibuka daripada pemerhatian Theralink.",
-    "defaultQuestions": [
-      "Apakah yang timbul dalam diri anda semasa membaca ini?",
-      "Bilakah anda mula-mula menyedari corak ini dalam diri anda?",
-      "Apakah yang akan terasa menyokong untuk dicuba seterusnya?"
-    ],
-    "emotional": {
-      "title": "Apa yang membebankan ini",
-      "why": "Theralink perasan tema ini berulang merentasi semakan terkini. Merenungnya seketika boleh membantu menamakan apa yang ada di sebaliknya.",
-      "q1": "Apabila anda membaca \"{{body}}\". Apakah yang dilakukan oleh badan anda terlebih dahulu?",
-      "q2": "Apakah yang menyuburkan perkara ini dalam kehidupan harian anda kebelakangan ini?",
-      "q3": "Jika seorang kawan rapat memberitahu anda perkara yang sama, apakah yang anda mahu mereka dengar?"
-    },
-    "moment": {
-      "title": "Bersama detik ini",
-      "why": "Ini datang daripada detik terkini yang telah anda lalui. Merenung boleh mengubah perasaan yang berlalu menjadi cerapan.",
-      "q1": "Apakah yang berlaku di sekeliling anda semasa perasaan ini paling kuat?",
-      "q2": "Apakah yang anda lakukan yang membantu, walaupun sedikit?",
-      "q3": "Apakah yang mungkin anda mahu cuba secara berbeza apabila ia muncul lagi?"
-    },
-    "positive": {
-      "title": "Menyedari apa yang berkesan",
-      "why": "Theralink mengesan perubahan sebenar dalam catatan anda. Menamakan perubahan positif menjadikannya lebih mudah untuk dikekalkan.",
-      "q1": "\"{{body}}\". Apakah yang anda fikir telah menyumbang kepadanya?",
-      "q2": "Apakah yang berbeza dalam rutin, tidur atau hubungan anda kebelakangan ini?",
-      "q3": "Apakah satu perkara kecil yang anda mahu lindungi pada masa hadapan?"
-    },
-    "consistency": {
-      "title": "Rentak anda",
-      "why": "Anda telah hadir dengan lebih konsisten. Kestabilan senyap seperti itu wajar diraikan.",
-      "q1": "Apakah yang memudahkan untuk membuat semakan minggu ini?",
-      "q2": "Bagaimanakah rasa dalam badan anda apabila anda melakukannya secara berkala berbanding apabila anda melangkaunya?",
-      "q3": "Apakah yang akan memudahkan untuk meneruskannya minggu depan?"
-    },
-    "journaling": {
-      "title": "Apa yang seterusnya",
-      "why": "Theralink perasan sesuatu yang wajar diluahkan dalam kata-kata. Menulis tentangnya, walaupun ringkas, membantu mengukuhkan perubahan itu.",
-      "q1": "\"{{body}}\". Apakah yang menjadikannya benar bagi anda sekarang?",
-      "q2": "Apakah yang telah anda katakan kepada diri sendiri tentangnya?",
-      "q3": "Apakah satu ayat jujur yang anda mahu diri anda pada masa hadapan membacanya?"
-    },
-    "back": "Kembali",
-    "noticedLabel": "Saya perasan sesuatu",
-    "defaultObservation": "Renungan ini ada di sini untuk membantu anda merenung pemerhatian Theralink yang terkini.",
-    "whyThisWasNoticed": "Mengapa ini disedari. ",
-    "answerPlaceholder": "Ambil masa anda…",
-    "notNow": "Bukan sekarang",
-    "saving": "Menyimpan",
-    "saveReflection": "Simpan renungan",
-    "couldNotSave": "Tidak dapat menyimpan",
-    "pleaseTryAgain": "Sila cuba lagi.",
-    "success": {
-      "title": "Renungan disimpan",
-      "timeline": "Ditambah ke <strong>Garis Masa Antara Sesi</strong> anda.",
-      "thera": "Thera akan menggunakan ini untuk memahami corak anda dengan lebih baik.",
-      "progress": "Boleh dilihat dalam <strong>Kemajuan</strong> dan sejarah Renungan anda.",
-      "therapist": "Ahli terapi anda akan melihat ini dalam ringkasan mingguan anda.",
-      "viewTimeline": "Lihat Sejarah anda",
-      "continueHome": "Teruskan ke laman utama"
-    },
-    "unsavedWhat": "jawapan anda kepada soalan-soalan ini"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3838,7 +3774,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Pilihan",
       "historyTitle": "Kongsi juga catatan lama saya",
       "askTitle": "Belum ada apa-apa dikongsi",
       "askBody": "Selepas anda menerima, kami akan bertanya apa yang anda mahu kongsi",
@@ -3846,10 +3781,6 @@
       "safetyBody": "Jika sesuatu yang anda tulis menunjukkan anda mungkin dalam bahaya, ahli terapi anda mungkin diberitahu",
       "stopTitle": "Berhenti bila-bila masa",
       "stopBody": "Putuskan sambungan dan perkongsian tamat serta-merta",
-      "seesTitle": "Mereka melihat aktiviti anda",
-      "seesBody": "Semakan, penulisan dan amalan",
-      "privateTitle": "Anda pilih apa yang peribadi",
-      "privateBody": "Matikan sesuatu di Privasi. Sembang Thera kekal peribadi.",
       "heading": "Jika anda menerima",
       "historyBody": "Catatan dari sebelum Disember 2026. Ubah kemudian di Ahli terapi saya."
     },

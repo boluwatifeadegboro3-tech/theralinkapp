@@ -2754,70 +2754,6 @@
     "loadMoreFailed": "Kon niet meer notities laden",
     "loadError": "Kon je geschiedenis niet laden. Controleer je verbinding en probeer het opnieuw."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Een reflectie",
-    "defaultWhy": "Deze reflectie is geopend vanuit een observatie van Theralink.",
-    "emotional": {
-      "title": "Wat hier zwaar weegt",
-      "why": "Theralink merkte dat dit thema terugkeert in recente check-ins. Er even bij stilstaan kan helpen benoemen wat eronder zit.",
-      "q1": "Wanneer je \"{{body}}\" leest — wat doet je lichaam als eerste?",
-      "q2": "Wat heeft dit de laatste tijd in je dagelijks leven gevoed?",
-      "q3": "Als een goede vriend(in) je hetzelfde zou vertellen, wat zou je willen dat diegene hoort?"
-    },
-    "moment": {
-      "title": "Stilstaan bij dit moment",
-      "why": "Dit komt voort uit een recent moment dat je hebt doorstaan. Erover reflecteren kan een voorbijgaand gevoel omzetten in inzicht.",
-      "q1": "Wat gebeurde er om je heen toen dit gevoel het sterkst was?",
-      "q2": "Wat deed je dat hielp — al was het maar een beetje?",
-      "q3": "Wat zou je de volgende keer anders willen proberen?"
-    },
-    "positive": {
-      "title": "Opmerken wat werkt",
-      "why": "Theralink signaleerde een echte verschuiving in je items. Een positieve verandering benoemen maakt het makkelijker om vast te houden.",
-      "q1": "\"{{body}}\" — wat denk je dat hieraan heeft bijgedragen?",
-      "q2": "Wat is er de laatste tijd anders geweest in je routine, slaap of relaties?",
-      "q3": "Wat is één klein ding dat je vanaf nu wilt beschermen?"
-    },
-    "consistency": {
-      "title": "Jouw ritme",
-      "why": "Je bent de laatste tijd consistenter komen opdagen. Dat soort stille stabiliteit is het waard om te markeren.",
-      "q1": "Wat heeft inchecken deze week makkelijker gemaakt?",
-      "q2": "Hoe voelt het in je lichaam als je het regelmatig doet, versus wanneer je het overslaat?",
-      "q3": "Wat zou het makkelijk maken om volgende week door te gaan?"
-    },
-    "journaling": {
-      "title": "Wat hierna komt",
-      "why": "Theralink merkte iets op dat de moeite waard is om onder woorden te brengen. Erover schrijven, ook kort, helpt om de verschuiving te verankeren.",
-      "q1": "\"{{body}}\" — wat maakt dat op dit moment waar voor jou?",
-      "q2": "Wat vertel je jezelf hierover?",
-      "q3": "Wat is één eerlijke zin die je je toekomstige zelf zou willen laten lezen?"
-    },
-    "back": "Terug",
-    "noticedLabel": "Ik heb iets opgemerkt",
-    "defaultObservation": "Deze reflectie is er om je te helpen stilstaan bij een recente observatie van Theralink.",
-    "whyThisWasNoticed": "Waarom dit werd opgemerkt. ",
-    "answerPlaceholder": "Neem de tijd…",
-    "notNow": "Niet nu",
-    "saving": "Opslaan",
-    "saveReflection": "Reflectie opslaan",
-    "couldNotSave": "Kon niet worden opgeslagen",
-    "pleaseTryAgain": "Probeer het opnieuw.",
-    "success": {
-      "title": "Reflectie opgeslagen",
-      "timeline": "Toegevoegd aan je <strong>Tussen-sessie-tijdlijn</strong>.",
-      "thera": "Thera gebruikt dit om je patronen beter te begrijpen.",
-      "progress": "Zichtbaar in je <strong>Voortgang</strong> en Reflectiegeschiedenis.",
-      "therapist": "Je therapeut ziet dit in de wekelijkse samenvatting.",
-      "viewTimeline": "Bekijk je Geschiedenis",
-      "continueHome": "Verder naar home"
-    },
-    "defaultQuestions": [
-      "Wat komt er in je op terwijl je dit leest?",
-      "Wanneer merkte je dit patroon voor het eerst bij jezelf op?",
-      "Wat zou ondersteunend voelen om hierna te proberen?"
-    ],
-    "unsavedWhat": "je antwoorden op deze vragen"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3835,7 +3771,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Optioneel",
       "historyTitle": "Ook mijn oudere notities delen",
       "askTitle": "Er is nog niets gedeeld",
       "askBody": "Nadat je accepteert, vragen we wat je wilt delen",
@@ -3843,10 +3778,6 @@
       "safetyBody": "Als iets wat je schrijft erop wijst dat je mogelijk in gevaar bent, kan je therapeut worden ingelicht",
       "stopTitle": "Stop wanneer je wilt",
       "stopBody": "Verbreek de verbinding en het delen stopt direct",
-      "seesTitle": "Je activiteit is zichtbaar",
-      "seesBody": "Check-ins, teksten en oefeningen",
-      "privateTitle": "Jij kiest wat privé is",
-      "privateBody": "Zet dingen uit in Privacy. Gesprekken met Thera blijven privé.",
       "heading": "Als je accepteert",
       "historyBody": "Notities van vóór december 2026. Wijzig het later in Mijn therapeut."
     },

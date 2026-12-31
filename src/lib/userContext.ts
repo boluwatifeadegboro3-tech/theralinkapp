@@ -1,7 +1,7 @@
 // Shared user-context builder (client mirror).
 //
 // Canonical "who this user is right now" payload consumed by every AI/insight
-// surface (Thera chat seed, InsightReflection, weekly recap, therapist digest,
+// surface (Thera chat seed, weekly recap, therapist digest,
 // proactive notice generator). Reads only tables the RLS lets the user see.
 //
 // The server mirror lives at `supabase/functions/_shared/user-context.ts` and

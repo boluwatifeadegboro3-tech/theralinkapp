@@ -2801,70 +2801,6 @@
     "loadMoreFailed": "Kunne ikke indlæse flere indlæg",
     "loadError": "Kunne ikke indlæse din historik. Tjek din forbindelse, og prøv igen."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "En reflektion",
-    "defaultWhy": "Denne reflektion blev åbnet fra en Theralink-observation.",
-    "defaultQuestions": [
-      "Hvad dukker op i dig, når du læser dette?",
-      "Hvornår bemærkede du første gang dette mønster i dig selv?",
-      "Hvad ville føles støttende at prøve som det næste?"
-    ],
-    "emotional": {
-      "title": "Hvad dette vejer",
-      "why": "Theralink bemærkede, at dette tema vendte tilbage på tværs af de seneste tjek-ind. At sidde med det et øjeblik kan hjælpe med at sætte ord på, hvad der ligger under.",
-      "q1": "Når du læser \"{{body}}\". Hvad gør din krop så først?",
-      "q2": "Hvad har næret dette i din hverdag på det seneste?",
-      "q3": "Hvis en nær ven fortalte dig det samme, hvad ville du så gerne have, at de hørte?"
-    },
-    "moment": {
-      "title": "At være i dette øjeblik",
-      "why": "Dette kom fra et nyligt øjeblik, du bevægede dig igennem. Reflektion kan forvandle en forbigående følelse til indsigt.",
-      "q1": "Hvad skete der omkring dig, da denne følelse var stærkest?",
-      "q2": "Hvad gjorde du, der hjalp, bare en lille smule?",
-      "q3": "Hvad kunne du tænke dig at prøve anderledes, næste gang det dukker op?"
-    },
-    "positive": {
-      "title": "At lægge mærke til det, der virker",
-      "why": "Theralink fangede et reelt skift i dine notater. At sætte ord på en positiv forandring gør det lettere at holde fast i den.",
-      "q1": "\"{{body}}\". Hvad tror du har bidraget til det?",
-      "q2": "Hvad har været anderledes i din rutine, søvn eller dine relationer på det seneste?",
-      "q3": "Hvad er én lille ting, du gerne vil beskytte fremover?"
-    },
-    "consistency": {
-      "title": "Din rytme",
-      "why": "Du har mødt mere konsekvent op. Den slags stille stabilitet er værd at markere.",
-      "q1": "Hvad har gjort det lettere at tjekke ind denne uge?",
-      "q2": "Hvordan føles det i din krop, når du gør det regelmæssigt, sammenlignet med når du springer over?",
-      "q3": "Hvad ville gøre det let at fortsætte næste uge?"
-    },
-    "journaling": {
-      "title": "Hvad der kommer nu",
-      "why": "Theralink bemærkede noget, der er værd at sætte ord på. At skrive om det, selv kort, hjælper med at forankre skiftet.",
-      "q1": "\"{{body}}\". Hvad gør det sandt for dig lige nu?",
-      "q2": "Hvad har du fortalt dig selv om det?",
-      "q3": "Hvad er én ærlig sætning, du gerne vil have, at dit fremtidige jeg læser?"
-    },
-    "back": "Tilbage",
-    "noticedLabel": "Jeg har bemærket noget",
-    "defaultObservation": "Denne reflektion er her for at hjælpe dig med at sidde med en nylig Theralink-observation.",
-    "whyThisWasNoticed": "Hvorfor dette blev bemærket. ",
-    "answerPlaceholder": "Tag dig god tid…",
-    "notNow": "Ikke nu",
-    "saving": "Gemmer",
-    "saveReflection": "Gem reflektion",
-    "couldNotSave": "Kunne ikke gemme",
-    "pleaseTryAgain": "Prøv venligst igen.",
-    "success": {
-      "title": "Reflektion gemt",
-      "timeline": "Tilføjet til din <strong>tidslinje mellem sessioner</strong>.",
-      "thera": "Thera vil bruge dette til bedre at forstå dine mønstre.",
-      "progress": "Synlig under dine <strong>Fremskridt</strong> og i reflektionshistorikken.",
-      "therapist": "Din terapeut vil se dette i dit ugentlige resumé.",
-      "viewTimeline": "Se din historik",
-      "continueHome": "Fortsæt til forsiden"
-    },
-    "unsavedWhat": "dine svar på disse spørgsmål"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3833,7 +3769,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Valgfrit",
       "historyTitle": "Del også mine ældre indlæg",
       "askTitle": "Intet er delt endnu",
       "askBody": "Når du har accepteret, spørger vi, hvad du vil dele",
@@ -3841,10 +3776,6 @@
       "safetyBody": "Hvis noget, du skriver, tyder på, at du kan være i fare, kan din terapeut få det at vide",
       "stopTitle": "Stop når som helst",
       "stopBody": "Afbryd forbindelsen, så stopper delingen med det samme",
-      "seesTitle": "Terapeuten ser din aktivitet",
-      "seesBody": "Tjek-ind, tekster og øvelser",
-      "privateTitle": "Du vælger, hvad der er privat",
-      "privateBody": "Slå ting fra i Privatliv. Samtaler med Thera forbliver private.",
       "heading": "Hvis du accepterer",
       "historyBody": "Indlæg fra før december 2026. Du kan ændre det senere under Min terapeut."
     },

@@ -2732,69 +2732,6 @@
     },
     "subtitleV2": "Everything you’ve written, in one place."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "A reflection",
-    "defaultWhy": "This reflection was opened from a Theralink observation.",
-    "defaultQuestions": [
-      "What is coming up for you as you read this?",
-      "When did you first notice this pattern in yourself?",
-      "What would feel supportive to try next?"
-    ],
-    "emotional": {
-      "title": "What this is weighing",
-      "why": "Theralink noticed this theme returning across recent check-ins. Sitting with it for a moment can help name what is underneath.",
-      "q1": "When you read \"{{body}}\". What does your body do first?",
-      "q2": "What has been feeding this in your day-to-day life lately?",
-      "q3": "If a close friend told you the same thing, what would you want them to hear?"
-    },
-    "moment": {
-      "title": "Being with this moment",
-      "why": "This came from a recent moment you moved through. Reflecting can turn a passing feeling into insight.",
-      "q1": "What was happening around you when this feeling was strongest?",
-      "q2": "What did you do that helped, even a little?",
-      "q3": "What might you want to try differently next time it shows up?"
-    },
-    "positive": {
-      "title": "Noticing what is working",
-      "why": "Theralink flagged an actual shift in your entries. Naming a positive change makes it easier to keep.",
-      "q1": "\"{{body}}\". What do you think has been contributing to that?",
-      "q2": "What has been different in your routine, sleep or relationships lately?",
-      "q3": "What is one small thing you want to protect going forward?"
-    },
-    "consistency": {
-      "title": "Your rhythm",
-      "why": "You have been showing up more consistently. That kind of quiet steadiness is worth marking.",
-      "q1": "What has made checking in easier this week?",
-      "q2": "How does it feel in your body when you do it regularly versus when you skip?",
-      "q3": "What would make it easy to keep going next week?"
-    },
-    "journaling": {
-      "title": "What comes next",
-      "why": "Theralink noticed something worth putting into words. Writing about it, even briefly, helps consolidate the shift.",
-      "q1": "\"{{body}}\". What makes that true for you right now?",
-      "q2": "What have you been telling yourself about it?",
-      "q3": "What is one honest sentence you would want future you to read?"
-    },
-    "back": "Back",
-    "noticedLabel": "I've noticed something",
-    "defaultObservation": "This reflection is here to help you sit with a recent Theralink observation.",
-    "whyThisWasNoticed": "Why this was noticed. ",
-    "answerPlaceholder": "Take your time…",
-    "notNow": "Not now",
-    "saving": "Saving",
-    "saveReflection": "Save reflection",
-    "couldNotSave": "Couldn't save",
-    "pleaseTryAgain": "Please try again.",
-    "success": {
-      "title": "Reflection saved",
-      "timeline": "Added to your <strong>Between-Session Timeline</strong>.",
-      "thera": "Thera will use this to better understand your patterns.",
-      "progress": "Visible in your <strong>Progress</strong> and Reflections history.",
-      "therapist": "Your therapist will see this in your weekly summary.",
-      "viewTimeline": "View your History",
-      "continueHome": "Continue home"
-    }
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {

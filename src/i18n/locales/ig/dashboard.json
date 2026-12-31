@@ -2801,70 +2801,6 @@
     "loadMoreFailed": "Enweghị ike ibu ndekọ ndị ọzọ",
     "loadError": "Enweghị ike ibu akụkọ ihe mere eme gị. Lelee njikọ ịntanetị gị ma nwaa ọzọ."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Otu nleba anya",
-    "defaultWhy": "Emepere nleba anya a site n'otu nleba Theralink.",
-    "defaultQuestions": [
-      "Gịnị na-apụta na gị ka ị na-agụ nke a?",
-      "Olee mgbe ị buru ụzọ mata usoro a n'onwe gị?",
-      "Gịnị ga-ada ka ihe na-akwado iji nwaa ọzọ?"
-    ],
-    "emotional": {
-      "title": "Ihe nke a na-amanye",
-      "why": "Theralink chọpụtara isiokwu a na-alaghachikwute n'ime nnyocha gị n'oge na-adịbeghị anya. Ịnọnyere ya obere oge nwere ike inyere aka ịkpọ aha ihe nọ n'okpuru ya.",
-      "q1": "Mgbe ị gụrụ \"{{body}}\". Gịnị ka ahụ gị na-eme mbụ?",
-      "q2": "Gịnị na-azụlite nke a na ndụ gị kwa ụbọchị n'oge na-adịbeghị anya?",
-      "q3": "Ọ bụrụ na ezigbo enyi gwara gị otu ihe ahụ, gịnị ka ị ga-achọ ka ha nụ?"
-    },
-    "moment": {
-      "title": "Ịnọnyere oge a",
-      "why": "Nke a si n'otu oge i gafere n'oge na-adịbeghị anya. Nleba anya nwere ike ịgbanwe mmetụta na-agafe ghọọ nghọta.",
-      "q1": "Gịnị na-eme gburugburu gị mgbe mmetụta a kacha sie ike?",
-      "q2": "Gịnị ka i mere nyere aka, ọbụlagodi ntakịrị?",
-      "q3": "Gịnị ka ị ga-achọ ime n'ụzọ dị iche oge ọzọ ọ pụtara?"
-    },
-    "positive": {
-      "title": "Na-amata ihe na-arụ ọrụ",
-      "why": "Theralink matara mgbanwe n'ezie n'ime ndenye gị. Ịkpọ aha mgbanwe ọma na-eme ka ọ dịrị mfe idebe ya.",
-      "q1": "\"{{body}}\". Gịnị ka ị chere na-enye aka na nke ahụ?",
-      "q2": "Gịnị dị iche n'usoro, ụra, ma ọ bụ mmekọrịta gị n'oge na-adịbeghị anya?",
-      "q3": "Gịnị bụ otu obere ihe ị chọrọ ichekwa gaa n'ihu?"
-    },
-    "consistency": {
-      "title": "Usoro gị",
-      "why": "Ị na-anọgide na-apụta nke ọma karịa. Ụdị ịnọgide dị jụụ ahụ kwesịrị ịkpaghachi aha ya.",
-      "q1": "Gịnị mere ka ịnyocha dịrị mfe izu a?",
-      "q2": "Olee otú o si dị n'ahụ gị mgbe ị na-eme ya kwa oge tụnyere mgbe ị na-agafe ya?",
-      "q3": "Gịnị ga-eme ka ọ dịrị mfe ịga n'ihu izu ọzọ?"
-    },
-    "journaling": {
-      "title": "Ihe na-eso",
-      "why": "Theralink matara ihe kwesịrị itinye n'okwu. Ide gbasara ya, ọbụlagodi nke dị mkpụmkpụ, na-enyere aka ijikọta mgbanwe ahụ.",
-      "q1": "\"{{body}}\". Gịnị na-eme ka nke ahụ bụrụ eziokwu nye gị ugbu a?",
-      "q2": "Gịnị ka ị na-agwa onwe gị gbasara ya?",
-      "q3": "Gịnị bụ otu ahịrịokwu eziokwu ị ga-achọ ka onwe gị n'ọdịnihu gụọ?"
-    },
-    "back": "Laghachi",
-    "noticedLabel": "Achọpụtara m ihe",
-    "defaultObservation": "Nleba anya a dị ebe a iji nyere gị aka ịnọnyere otu nleba Theralink na-adịbeghị anya.",
-    "whyThisWasNoticed": "Ihe mere a ji mata nke a. ",
-    "answerPlaceholder": "Were oge gị…",
-    "notNow": "Ọ bụghị ugbu a",
-    "saving": "Na-echekwa",
-    "saveReflection": "Chekwaa nleba anya",
-    "couldNotSave": "Enweghị ike ichekwa",
-    "pleaseTryAgain": "Biko nwaa ọzọ.",
-    "success": {
-      "title": "Echekwara nleba anya",
-      "timeline": "Agbakwunyere n'<strong>Oge Ihe Mere Eme N'etiti Nnọkọ</strong> gị.",
-      "thera": "Thera ga-eji nke a ghọta usoro gị nke ọma karịa.",
-      "progress": "A na-ahụ ya n'<strong>Ọganihu</strong> gị na akụkọ Nleba Anya.",
-      "therapist": "Onye nduzi gị ga-ahụ nke a na nchịkọta izu ya.",
-      "viewTimeline": "Lelee Akụkọ Ihe Mere Eme gị",
-      "continueHome": "Gaa n'ihu na ụlọ"
-    },
-    "unsavedWhat": "azịza gị nye ajụjụ ndị a"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3833,7 +3769,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Ọ bụghị iwu",
       "historyTitle": "Kekọrịtakwa ndekọ m ochie",
       "askTitle": "Ekekọrịtabeghị ihe ọ bụla",
       "askBody": "Mgbe ị nabatara, anyị ga-ajụ ihe ị chọrọ ikekọrịta",
@@ -3841,10 +3776,6 @@
       "safetyBody": "Ọ bụrụ na ihe i dere na-egosi na i nwere ike ịnọ n'ihe egwu, e nwere ike ịgwa onye nduzi gị",
       "stopTitle": "Kwụsị oge ọ bụla",
       "stopBody": "Kewapụ, nkekọrịta na-akwụsịkwa ozugbo",
-      "seesTitle": "Ọ na-ahụ ihe ị na-eme",
-      "seesBody": "Nnyocha, ihe odide na mmega",
-      "privateTitle": "Ọ bụ gị na-ahọrọ ihe bụ nzuzo",
-      "privateBody": "Gbanyụọ ihe na Nzuzo. Mkparịta ụka Thera na-anọgide na nzuzo.",
       "heading": "Ọ bụrụ na ị nabata",
       "historyBody": "Ndekọ ndị dị tupu Disemba 2026. Gbanwee ya ma e mechaa na Onye nduzi m."
     },

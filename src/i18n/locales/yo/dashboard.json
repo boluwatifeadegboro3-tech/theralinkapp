@@ -2801,70 +2801,6 @@
     "loadMoreFailed": "Kò lè ṣí àwọn àkọsílẹ̀ síi",
     "loadError": "Kò lè ṣí ìtàn rẹ. Yẹ ìsopọ̀ ayélujára rẹ wò kí o sì gbìyànjú padà."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Àkíyèsí Kan",
-    "defaultWhy": "A ṣí àkíyèsí yìí láti àṣàkíyèsí Theralink kan.",
-    "defaultQuestions": [
-      "Kí ló wá sí ọ̀rọ̀ fún ọ bí o ṣe ń ka èyí?",
-      "Nígbà wo ni o kọ́kọ́ ṣàkíyèsí ìlànà yìí nínú ara rẹ?",
-      "Kí ló lè nímọ̀lára ìtìlẹ́yìn láti gbìyànjú tókàn?"
-    ],
-    "emotional": {
-      "title": "Ohun Tí Èyí Ń Wòn",
-      "why": "Theralink ṣàkíyèsí kókó yìí tí ó ń padà wá káàkiri àwọn ìyẹ̀wò-ìpò àìpẹ́. Dídúró pẹ̀lú rẹ̀ fún ìgbà díẹ̀ lè ràn lọ́wọ́ láti dárúkọ ohun tí ó wà lábẹ́ rẹ̀.",
-      "q1": "Nígbà tí o bá ka \"{{body}}\". Kí ni ara rẹ ń ṣe kọ́kọ́?",
-      "q2": "Kí ló ti ń bọ́ èyí nínú ìgbésí ayé rẹ ojoojúmọ́ ní àìpẹ́ yìí?",
-      "q3": "Bí ọ̀rẹ́ tímọ́tímọ́ kan bá sọ ohun kan náà fún ọ, kí ni o fẹ́ kí wọ́n gbọ́?"
-    },
-    "moment": {
-      "title": "Jíjẹ́ Pẹ̀lú Àkókò Yìí",
-      "why": "Èyí wá láti àkókò àìpẹ́ kan tí o la kọjá. Ríronú nípa rẹ̀ lè yí ìmọ̀lára tí ó ń kọjá padà sí ìjìnlẹ̀-mọ̀.",
-      "q1": "Kí ló ń ṣẹlẹ̀ yí ọ ká nígbà tí ìmọ̀lára yìí fi lágbára jùlọ?",
-      "q2": "Kí ni o ṣe tí ó ràn lọ́wọ́, kódà díẹ̀?",
-      "q3": "Kí ni o fẹ́ gbìyànjú ní ọ̀nà tí ó yàtọ̀ ní àkókò tókàn tí ó bá farahàn?"
-    },
-    "positive": {
-      "title": "Ṣíṣàkíyèsí Ohun Tí Ń Ṣiṣẹ́",
-      "why": "Theralink fi àmì sí ìyípadà gidi kan nínú àwọn àkọsílẹ̀ rẹ. Dárúkọ ìyípadà rere ń jẹ́ kí ó rọrùn síi láti pa mọ́.",
-      "q1": "\"{{body}}\". Kí ni o rò tí ó ti ń kó sí ìyẹn?",
-      "q2": "Kí ló ti yàtọ̀ nínú ìlànà rẹ, oorun tàbí àjọṣepọ̀ ní àìpẹ́ yìí?",
-      "q3": "Kí ni ohun kékeré kan tí o fẹ́ dáàbò bò lọ síwájú?"
-    },
-    "consistency": {
-      "title": "Ìlànà Rẹ",
-      "why": "O ti ń farahàn déédéé síi. Irú ìdúró ṣinṣin tutù bẹ́ẹ̀ yẹ kí a kíyèsí.",
-      "q1": "Kí ló ti mú kí ṣíṣe ìyẹ̀wò-ìpò rọrùn síi ní ọ̀sẹ̀ yìí?",
-      "q2": "Báwo ni ó ṣe rí nínú ara rẹ nígbà tí o bá ṣe é déédéé ní ìfiwéra pẹ̀lú nígbà tí o bá fo o lọ?",
-      "q3": "Kí ni yóò mú kí ó rọrùn láti máa lọ síwájú ní ọ̀sẹ̀ tókàn?"
-    },
-    "journaling": {
-      "title": "Ohun Tí Ń Tẹ̀lé",
-      "why": "Theralink ṣàkíyèsí ohun kan tí ó yẹ kí a fi sínú ọ̀rọ̀. Kíkọ nípa rẹ̀, kódà ní kúkúrú, ń ràn lọ́wọ́ láti fi ìdí múlẹ̀ fún ìyípadà náà.",
-      "q1": "\"{{body}}\". Kí ló mú kí ìyẹn jẹ́ òtítọ́ fún ọ ní báyìí?",
-      "q2": "Kí ni o ti ń sọ fún ara rẹ nípa rẹ̀?",
-      "q3": "Kí ni gbólóhùn òtítọ́ kan tí o fẹ́ kí ọ̀la rẹ kà?"
-    },
-    "back": "Padà",
-    "noticedLabel": "Mo Ti Ṣàkíyèsí Ohun Kan",
-    "defaultObservation": "Àkíyèsí yìí wà níhìn-ín láti ràn ọ́ lọ́wọ́ láti dúró pẹ̀lú àṣàkíyèsí Theralink àìpẹ́ kan.",
-    "whyThisWasNoticed": "Ìdí tí a fi ṣàkíyèsí èyí. ",
-    "answerPlaceholder": "Gba àsìkò rẹ…",
-    "notNow": "Kì Í Ṣe Báyìí",
-    "saving": "Ń Fi Pamọ́",
-    "saveReflection": "Fi Àkíyèsí Pamọ́",
-    "couldNotSave": "A Kò Lè Fi Pamọ́",
-    "pleaseTryAgain": "Jọ̀wọ́ gbìyànjú padà.",
-    "success": {
-      "title": "A Ti Fi Àkíyèsí Pamọ́",
-      "timeline": "A fi kún <strong>Ìtàn-Àkókò Láàrin Àwọn Ìpàdé</strong> rẹ.",
-      "thera": "Thera yóò lo èyí láti mọ àwọn ìlànà rẹ dáàrí.",
-      "progress": "A lè rí i nínú <strong>Ìtẹ̀síwájú</strong> àti ìtàn Àwọn Àkíyèsí rẹ.",
-      "therapist": "Onímọ̀-ìtọ́jú rẹ yóò rí èyí nínú àkópọ̀ ọ̀sọ̀ọ̀sẹ̀ rẹ.",
-      "viewTimeline": "Wo Ìtàn Rẹ",
-      "continueHome": "Tẹ̀síwájú Sí Ilé"
-    },
-    "unsavedWhat": "àwọn ìdáhùn rẹ sí ìbéèrè wọ̀nyí"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3833,7 +3769,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Kò pọn dandan",
       "historyTitle": "Pín àwọn àkọsílẹ̀ mi àtijọ́ náà",
       "askTitle": "A kò tí ì pín ohunkóhun",
       "askBody": "Lẹ́yìn tí o bá gbà, a óò béèrè ohun tí o fẹ́ pín",
@@ -3841,10 +3776,6 @@
       "safetyBody": "Bí ohun kan tí o kọ bá fi hàn pé o lè wà nínú ewu, a lè sọ fún onímọ̀-ìtọ́jú rẹ",
       "stopTitle": "Dúró nígbàkigbà",
       "stopBody": "Já ìsopọ̀, pínpín yóò sì parí lójú ẹsẹ̀",
-      "seesTitle": "Wọ́n ń rí ìṣe rẹ",
-      "seesBody": "Ìyẹ̀wò-ìpò, ìwé kíkọ àti ìdánrawò",
-      "privateTitle": "Ìwọ lo yan ohun tó jẹ́ ìkọ̀kọ̀",
-      "privateBody": "Pa àwọn nǹkan nínú Ìpamọ́ àṣírí. Ìfọ̀rọ̀wérọ̀ pẹ̀lú Thera wà ní ìkọ̀kọ̀.",
       "heading": "Bí o bá gbà",
       "historyBody": "Àwọn àkọsílẹ̀ ṣáájú oṣù Kejìlá 2026. Yí i padà tó bá yá nínú Onímọ̀-ìtọ́jú mi."
     },

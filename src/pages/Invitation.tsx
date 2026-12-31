@@ -6,11 +6,11 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail, MessageCircle, ListChecks, LifeBuoy, Lock, Link2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, XCircle, Mail, MessageCircle, ListChecks, LifeBuoy, Lock, Link2 } from 'lucide-react';
 import heroPhoto from '@/assets/therapist-workspace-hero.webp';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { BrandLoader } from '@/components/BrandLoader';
-import { SupportLink } from '@/components/shared/SupportLink';
+import { InvitationProblem } from '@/components/connection/InvitationProblem';
 import { SharingChoiceForm } from '@/components/connection/SharingChoiceForm';
 import { getSharingChoice } from '@/lib/sharingChoice';
 import { WhatYourTherapistSees, saveShareHistoryChoice } from '@/components/connection/WhatYourTherapistSees';
@@ -194,7 +194,7 @@ export default function Invitation() {
         inviter_not_verified_therapist: t('invitationPage.errorNotTherapist'),
         not_found: t('invitationPage.errorNotFound'),
         unauthenticated: t('invitationPage.errorUnauthenticated'),
-        client_limit_reached: "This therapist's client list is full right now, so you can't connect yet. They have been told that someone tried; please try again once they have made room.",
+        client_limit_reached: say("This therapist's client list is full right now. They have been told, so please try again later."),
       };
       const code = result.error || (error as any)?.message || '';
       toast({
@@ -242,6 +242,29 @@ export default function Invitation() {
     setUi({ kind: 'declined', invite });
   };
 
+  const wide = 'h-12 w-full rounded-full text-[16px]';
+  const home = <Button onClick={() => navigate(user ? '/dashboard' : '/')} className={wide}>{t('invitationPage.goToHome')}</Button>;
+  const problem = (title: string, body: React.ReactNode, action: React.ReactNode = home) =>
+    <InvitationProblem title={title} body={body} action={action} onBack={() => goBack()} />;
+  const named = (key: string, name: string) => <Trans i18nKey={key} t={t} values={{ name }} components={{ 1: <strong className="font-semibold text-foreground" /> }} />;
+  if (ui.kind === 'verification-error') {
+    return problem(say("We couldn't check this invitation"), say("Your invitation hasn't been changed. Check your connection and try again."),
+      <Button onClick={() => setVerificationAttempt(v => v + 1)} className={wide}>{say('Try again')}</Button>);
+  }
+  if (ui.kind === 'not-found') return problem(say("We can't find this invitation"), say('Open the link again from the email, or ask for a new one.'));
+  if (ui.kind === 'expired') return problem(say('This invitation has run out'), say('Ask {{name}} to send you a new one.', { name: ui.invite.therapist_display_name }));
+  if (ui.kind === 'already-declined') return problem(t('invitationPage.alreadyDeclinedTitle'), named('invitationPage.alreadyDeclinedBody', ui.invite.therapist_display_name));
+  if (ui.kind === 'already-accepted') {
+    return problem(t('invitationPage.alreadyAcceptedTitle'), named('invitationPage.alreadyAcceptedBody', ui.invite.therapist_display_name),
+      <Button onClick={() => { markRouteGone(`/invite/${token}`); navigate('/my-therapist', { replace: true }); }} className={wide}>{t('invitationPage.openMyTherapist')}</Button>);
+  }
+  if (ui.kind === 'cancelled') {
+    return problem(t('invitationPage.cancelledTitle'), t('invitationPage.cancelledBody'),
+      user ? <Button onClick={() => navigate('/dashboard')} className={wide}>{t('invitationPage.openDashboard', 'Open Theralink')}</Button>
+        : ui.hasAccount ? <Button onClick={() => navigate('/auth')} className={wide}>{t('invitationPage.signIn', 'Sign in')}</Button>
+          : <Button onClick={() => navigate('/auth?mode=signup')} className={wide}>{t('invitationPage.signUp', 'Sign up')}</Button>);
+  }
+
   const usesHeader = ui.kind === 'login-required' || ui.kind === 'email-mismatch' || ui.kind === 'ready' || ui.kind === 'busy';
   return (
     <div className="min-h-screen bg-background pb-28 md:pb-10">
@@ -264,76 +287,6 @@ export default function Invitation() {
               <BrandLoader size="lg" className="mx-auto" />
               <p className="text-muted-foreground text-sm">{t('invitationPage.verifying')}</p>
             </div>
-          )}
-
-          {ui.kind === 'verification-error' && (
-            <ErrorState
-              icon={<AlertTriangle className="h-10 w-10 text-destructive mx-auto" />}
-              title={say("We couldn't check this invitation")}
-              body={say("Your invitation hasn't been changed. Check your connection and try again.")}
-              cta={<Button onClick={() => setVerificationAttempt(v => v + 1)} className="w-full">{say('Try again')}</Button>}
-            />
-          )}
-          {ui.kind === 'not-found' && (
-            <ErrorState
-              icon={<AlertTriangle className="h-10 w-10 text-destructive mx-auto" />}
-              title={t('invitationPage.notFoundTitle')}
-              body={
-                <Trans i18nKey="invitationPage.notFoundBody" t={t}>
-                  {say("The link may be mistyped. If you think that's a mistake,")} <SupportLink subject="Invite link issue">{say('contact support')}</SupportLink>.
-                </Trans>
-              }
-              cta={<Button onClick={() => navigate('/')} variant="outline" className="w-full">{t('invitationPage.goToHome')}</Button>}
-            />
-          )}
-
-          {ui.kind === 'expired' && (
-            <ErrorState
-              icon={<Clock className="h-10 w-10 text-[hsl(38_92%_50%)] mx-auto" />}
-              title={t('invitationPage.expiredTitle')}
-              body={
-                <Trans
-                  i18nKey="invitationPage.expiredBody"
-                  t={t}
-                  values={{ name: ui.invite.therapist_display_name }}
-                  components={{ 1: <strong /> }}
-                />
-              }
-              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>}
-            />
-          )}
-
-          {ui.kind === 'already-accepted' && (
-            <ErrorState
-              icon={<CheckCircle2 className="h-10 w-10 text-primary mx-auto" />}
-              title={t('invitationPage.alreadyAcceptedTitle')}
-              body={<Trans i18nKey="invitationPage.alreadyAcceptedBody" t={t} values={{ name: ui.invite.therapist_display_name }} components={{ 1: <strong /> }} />}
-              cta={<Button onClick={() => { markRouteGone(`/invite/${token}`); navigate('/my-therapist', { replace: true }); }} className="w-full">{t('invitationPage.openMyTherapist')}</Button>}
-            />
-          )}
-
-          {ui.kind === 'already-declined' && (
-            <ErrorState
-              icon={<XCircle className="h-10 w-10 text-muted-foreground mx-auto" />}
-              title={t('invitationPage.alreadyDeclinedTitle')}
-              body={<Trans i18nKey="invitationPage.alreadyDeclinedBody" t={t} values={{ name: ui.invite.therapist_display_name }} components={{ 1: <strong /> }} />}
-              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>}
-            />
-          )}
-
-          {ui.kind === 'cancelled' && (
-            <ErrorState
-              icon={<Ban className="h-10 w-10 text-muted-foreground mx-auto" />}
-              title={t('invitationPage.cancelledTitle')}
-              body={<>{t('invitationPage.cancelledBody')}</>}
-              cta={user ? (
-                <Button onClick={() => navigate('/dashboard')} className="w-full">{t('invitationPage.openDashboard', 'Open Theralink')}</Button>
-              ) : ui.hasAccount ? (
-                <Button onClick={() => navigate('/auth')} className="w-full">{t('invitationPage.signIn', 'Sign in')}</Button>
-              ) : (
-                <Button onClick={() => navigate('/auth?mode=signup')} className="w-full">{t('invitationPage.signUp', 'Sign up')}</Button>
-              )}
-            />
           )}
 
           {ui.kind === 'login-required' && (
@@ -455,7 +408,7 @@ export default function Invitation() {
                 <Button onClick={handleAccept} disabled={ui.kind === 'busy'} className="h-12 w-full rounded-full text-base">
                   {ui.kind === 'busy' ? <><BrandLoader className="mr-2 h-4 w-4" /> {t('invitationPage.working')}</> : t('invitationPage.acceptInvitation')}
                 </Button>
-                <Button onClick={handleDecline} disabled={ui.kind === 'busy'} variant="ghost" className="h-11 w-full rounded-full text-muted-foreground">
+                <Button onClick={handleDecline} disabled={ui.kind === 'busy'} variant="ghost" className="h-11 w-full rounded-full text-[16px] text-forest dark:text-foreground">
                   {t('invitationPage.decline')}
                 </Button>
               </div>
@@ -545,19 +498,6 @@ function InviteHeader({ invite, children }: { invite: VerifyRow; children: React
   );
 }
 
-
-function ErrorState({
-  icon, title, body, cta,
-}: { icon: React.ReactNode; title: string; body: React.ReactNode; cta: React.ReactNode }) {
-  return (
-    <div className="text-center space-y-4">
-      {icon}
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <p className="text-sm text-muted-foreground">{body}</p>
-      {cta}
-    </div>
-  );
-}
 
 /** For people new to Theralink: what it is and how it helps, before they sign up. */
 function WhatTheralinkGives({ therapistName }: { therapistName: string }) {

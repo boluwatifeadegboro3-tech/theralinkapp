@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eye, EyeOff, Lock, Unplug } from 'lucide-react';
+import { Eye, EyeOff, Unplug } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { hasEarlierUnsharedEntries } from '@/lib/earlierEntries';
+import { useSay } from '@/i18n/plain';
 import { getSharingChoice, type SharingChoice } from '@/lib/sharingChoice';
 
 /**
@@ -27,21 +28,8 @@ export async function saveShareHistoryChoice(userId: string, share: boolean): Pr
   }
 }
 
-/**
- * Said the same way everywhere a client connects to a therapist (invite link,
- * code, onboarding, inviting their own therapist), so nobody connects without
- * knowing what is shared. Someone who has not chosen yet is told nothing is
- * shared until they are asked; someone who has chosen sees what that means.
- */
-export function WhatYourTherapistSees({ compact = false, variant = 'card', shareHistory, onShareHistoryChange }: {
-  compact?: boolean;
-  /** 'rows': titled rows with icon tiles and an on/off switch (the accept-invitation page). */
-  variant?: 'card' | 'rows';
-  /** When given, offers the optional "also share what I've written before today" choice (off by default), but only to people who have earlier entries. */
-  shareHistory?: boolean;
-  onShareHistoryChange?: (share: boolean) => void;
-}) {
-  const { t } = useTranslation('dashboard');
+/** Whether the person has chosen what to share, and whether they have older entries to offer. */
+export function useConnectSharing(offer: boolean) {
   const { user } = useAuth();
   // Someone new has nothing from before today, so the choice would mean nothing to them.
   const [earlierFound, setHasEarlier] = useState(false);
@@ -52,10 +40,8 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
     void getSharingChoice().then((c) => { if (alive) setChoice(c.status); });
     return () => { alive = false; };
   }, [user?.id]);
-  const askFirst = choice === 'undecided';
   // The question after connecting covers what is already saved, so it is not asked twice.
-  const offered = !!onShareHistoryChange && !!choice && !askFirst;
-  const hasEarlier = offered && !!user?.id && earlierFound;
+  const offered = offer && !!choice && choice !== 'undecided';
   useEffect(() => {
     if (!offered || !user?.id) return;
     let cancelled = false;
@@ -64,8 +50,43 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
       .catch(() => { if (!cancelled) setHasEarlier(false); });
     return () => { cancelled = true; };
   }, [offered, user?.id]);
+  return { choice, waiting: !!user?.id && !choice, hasEarlier: offered && !!user?.id && earlierFound };
+}
+
+/** "Also share my older entries": off unless the person turns it on. */
+export function ShareOlderEntries({ checked, onChange }: { checked: boolean; onChange: (share: boolean) => void }) {
+  const { t } = useTranslation('dashboard');
+  return (
+    <div className="flex items-center gap-4 rounded-3xl border border-border bg-card p-4 text-left">
+      <label htmlFor="share-history-on-connect" className="min-w-0 flex-1 cursor-pointer">
+        <span className="block font-semibold text-foreground">{t('connectSharing.rows.historyTitle', 'Also share my older entries')}</span>
+        <span className="block text-sm text-muted-foreground">{t('connectSharing.rows.historyBody', 'Entries from before December 2026. Change it later in My therapist.')}</span>
+      </label>
+      <Switch id="share-history-on-connect" checked={checked} onCheckedChange={(v) => onChange(v === true)} />
+    </div>
+  );
+}
+
+/**
+ * Said the same way everywhere a client connects to a therapist (invite link,
+ * code, onboarding, inviting their own therapist), so nobody connects without
+ * knowing what is shared. Someone who has not chosen yet is told nothing is
+ * shared until they are asked; someone who has chosen sees what that means.
+ */
+export function WhatYourTherapistSees({ compact = false, variant = 'card', shareHistory, onShareHistoryChange }: {
+  compact?: boolean;
+  /** 'rows': titled rows and an on/off switch (the accept-invitation page). */
+  variant?: 'card' | 'rows';
+  /** When given, offers the optional "also share what I've written before today" choice (off by default), but only to people who have earlier entries. */
+  shareHistory?: boolean;
+  onShareHistoryChange?: (share: boolean) => void;
+}) {
+  const { t } = useTranslation('dashboard');
+  const say = useSay();
+  const { choice, waiting, hasEarlier } = useConnectSharing(!!onShareHistoryChange);
+  const askFirst = choice === 'undecided';
   // Holds the space, so the buttons below do not move under someone's finger.
-  if (user?.id && !choice) return <Skeleton className={variant === 'rows' ? 'h-[248px] rounded-3xl' : 'h-[168px] rounded-2xl'} aria-hidden="true" />;
+  if (waiting) return <Skeleton className={variant === 'rows' ? 'h-[300px] rounded-3xl' : 'h-[168px] rounded-2xl'} aria-hidden="true" />;
   const rows = askFirst ? [
     { icon: Eye, text: t('connectSharing.askSees', 'Nothing at first. Once you are connected, we ask what you want to share.') },
     { icon: EyeOff, text: t('connectSharing.askNever', 'Your mood ratings and your conversations with Thera are never shown. If something you write suggests you may be in danger, your therapist may get a safety alert.') },
@@ -76,50 +97,28 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
     { icon: Unplug, text: t('connectSharing.stop', 'You can disconnect at any time, and sharing stops straight away.') },
   ];
   if (variant === 'rows') {
-    const label = 'mx-1 mb-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground';
-    const items = askFirst ? [
-      { icon: Lock, title: t('connectSharing.rows.askTitle', 'Nothing is shared yet'), body: t('connectSharing.rows.askBody', 'After you accept, we ask what you want to share') },
-      { icon: Eye, title: t('connectSharing.rows.safetyTitle', 'Safety alerts'), body: t('connectSharing.rows.safetyBody', 'If something you write suggests you may be in danger, your therapist may be told') },
-      { icon: Unplug, title: t('connectSharing.rows.stopTitle', 'Stop any time'), body: t('connectSharing.rows.stopBody', 'Disconnect and sharing ends at once') },
-    ] : [
-      { icon: Eye, title: t('connectSharing.rows.seesTitle', 'They see your activity'), body: t('connectSharing.rows.seesBody', 'Check-ins, writing and practices') },
-      { icon: Lock, title: t('connectSharing.rows.privateTitle', "You choose what's private"), body: t('connectSharing.rows.privateBody', 'Turn things off in Privacy. Thera chats stay private.') },
-      { icon: Unplug, title: t('connectSharing.rows.stopTitle', 'Stop any time'), body: t('connectSharing.rows.stopBody', 'Disconnect and sharing ends at once') },
+    const items = [
+      askFirst
+        ? { title: t('connectSharing.rows.askTitle', 'Nothing is shared yet'), body: t('connectSharing.rows.askBody', 'After you accept, we ask what you want to share') }
+        : { title: say('They see what you share'), body: say('The entries you chose in Privacy. You can change this there.') },
+      { title: say('Thera chats stay private'), body: say("Your therapist can't read them.") },
+      { title: t('connectSharing.rows.safetyTitle', 'Safety alerts'), body: t('connectSharing.rows.safetyBody', 'If something you write suggests you may be in danger, your therapist may be told') },
+      { title: t('connectSharing.rows.stopTitle', 'Stop any time'), body: t('connectSharing.rows.stopBody', 'Disconnect and sharing ends at once') },
     ];
     return (
-      <div className="text-left">
+      <div className="space-y-4 text-left">
         <section aria-labelledby="what-therapist-sees">
-          <h2 id="what-therapist-sees" className={label}>{t('connectSharing.rows.heading', 'If you accept')}</h2>
-          <ul className="overflow-hidden rounded-3xl border border-border bg-card divide-y divide-border/70">
-            {items.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="flex items-center gap-3.5 p-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/10" aria-hidden="true">
-                  <Icon className="h-5 w-5 text-forest" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-semibold text-foreground">{title}</span>
-                  <span className="block text-sm text-muted-foreground">{body}</span>
-                </span>
+          <h2 id="what-therapist-sees" className="mx-1 mb-2.5 font-sans text-[15px] font-normal text-muted-foreground">{t('connectSharing.rows.heading', 'If you accept')}</h2>
+          <ul className="divide-y divide-border/70 overflow-hidden rounded-3xl border border-border bg-card">
+            {items.map(({ title, body }) => (
+              <li key={title} className="px-[18px] py-3.5">
+                <span className="block font-semibold text-foreground">{title}</span>
+                <span className="block text-[15px] leading-snug text-muted-foreground">{body}</span>
               </li>
             ))}
           </ul>
         </section>
-        {offered && hasEarlier && (
-          <section aria-labelledby="share-history-heading" className="mt-6">
-            <h2 id="share-history-heading" className={label}>{t('connectSharing.rows.optional', 'Optional')}</h2>
-            <div className="flex items-center gap-4 rounded-3xl border border-border bg-card p-4">
-              <label htmlFor="share-history-on-connect" className="min-w-0 flex-1 cursor-pointer">
-                <span className="block font-semibold text-foreground">{t('connectSharing.rows.historyTitle', 'Also share my older entries')}</span>
-                <span className="block text-sm text-muted-foreground">{t('connectSharing.rows.historyBody', 'Entries from before December 2026. Change it later in My therapist.')}</span>
-              </label>
-              <Switch
-                id="share-history-on-connect"
-                checked={!!shareHistory}
-                onCheckedChange={(v) => onShareHistoryChange?.(v === true)}
-              />
-            </div>
-          </section>
-        )}
+        {hasEarlier && <ShareOlderEntries checked={!!shareHistory} onChange={(v) => onShareHistoryChange?.(v)} />}
       </div>
     );
   }
@@ -136,7 +135,7 @@ export function WhatYourTherapistSees({ compact = false, variant = 'card', share
           </li>
         ))}
       </ul>
-      {offered && hasEarlier && (
+      {hasEarlier && (
         <div className="mt-3 flex items-start gap-2.5 border-t border-border pt-3">
           <Checkbox
             id="share-history-on-connect"

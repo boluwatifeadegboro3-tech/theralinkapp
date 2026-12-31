@@ -2752,70 +2752,6 @@
     "loadMoreFailed": "Tidak dapat memuat entri lainnya",
     "loadError": "Tidak dapat memuat riwayat Anda. Periksa koneksi Anda dan coba lagi."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Sebuah refleksi",
-    "defaultWhy": "Refleksi ini dibuka dari sebuah pengamatan Theralink.",
-    "defaultQuestions": [
-      "Apa yang muncul bagi Anda saat membaca ini?",
-      "Kapan pertama kali Anda menyadari pola ini pada diri Anda?",
-      "Apa yang akan terasa mendukung untuk dicoba selanjutnya?"
-    ],
-    "emotional": {
-      "title": "Apa yang sedang membebani ini",
-      "why": "Theralink menyadari tema ini kembali muncul di check-in terbaru Anda. Merenunginya sejenak dapat membantu menamai apa yang ada di baliknya.",
-      "q1": "Saat Anda membaca \"{{body}}\" — apa yang pertama kali dilakukan tubuh Anda?",
-      "q2": "Apa yang telah memberi makan hal ini dalam kehidupan sehari-hari Anda akhir-akhir ini?",
-      "q3": "Jika seorang teman dekat mengatakan hal yang sama kepada Anda, apa yang ingin Anda katakan pada mereka?"
-    },
-    "moment": {
-      "title": "Berada bersama momen ini",
-      "why": "Ini berasal dari momen terbaru yang Anda lewati. Merenunginya dapat mengubah perasaan sesaat menjadi wawasan.",
-      "q1": "Apa yang terjadi di sekitar Anda saat perasaan ini paling kuat?",
-      "q2": "Apa yang Anda lakukan yang membantu — bahkan sedikit?",
-      "q3": "Apa yang mungkin ingin Anda coba secara berbeda saat ini muncul lagi?"
-    },
-    "positive": {
-      "title": "Menyadari apa yang berhasil",
-      "why": "Theralink menandai perubahan nyata dalam entri Anda. Menamai perubahan positif membuatnya lebih mudah untuk dipertahankan.",
-      "q1": "\"{{body}}\" — menurut Anda apa yang berkontribusi pada hal itu?",
-      "q2": "Apa yang berbeda dalam rutinitas, tidur, atau hubungan Anda akhir-akhir ini?",
-      "q3": "Apa satu hal kecil yang ingin Anda jaga ke depannya?"
-    },
-    "consistency": {
-      "title": "Ritme Anda",
-      "why": "Anda telah hadir secara lebih konsisten. Kestabilan tenang semacam itu layak untuk ditandai.",
-      "q1": "Apa yang membuat check-in lebih mudah minggu ini?",
-      "q2": "Bagaimana rasanya di tubuh Anda saat Anda melakukannya secara rutin dibandingkan saat Anda melewatkannya?",
-      "q3": "Apa yang akan membuatnya mudah untuk terus berlanjut minggu depan?"
-    },
-    "journaling": {
-      "title": "Apa selanjutnya",
-      "why": "Theralink menyadari sesuatu yang layak dituangkan dalam kata-kata. Menulis tentangnya, meski singkat, membantu mengukuhkan perubahan itu.",
-      "q1": "\"{{body}}\" — apa yang membuat itu terasa benar bagi Anda saat ini?",
-      "q2": "Apa yang telah Anda katakan pada diri sendiri tentang hal itu?",
-      "q3": "Apa satu kalimat jujur yang ingin Anda tinggalkan untuk diri Anda di masa depan?"
-    },
-    "back": "Kembali",
-    "noticedLabel": "Saya menyadari sesuatu",
-    "defaultObservation": "Refleksi ini ada di sini untuk membantu Anda merenungkan pengamatan Theralink baru-baru ini.",
-    "whyThisWasNoticed": "Mengapa ini disadari. ",
-    "answerPlaceholder": "Ambil waktu Anda…",
-    "notNow": "Tidak sekarang",
-    "saving": "Menyimpan",
-    "saveReflection": "Simpan refleksi",
-    "couldNotSave": "Tidak dapat menyimpan",
-    "pleaseTryAgain": "Silakan coba lagi.",
-    "success": {
-      "title": "Refleksi tersimpan",
-      "timeline": "Ditambahkan ke <strong>Linimasa Antar-Sesi</strong> Anda.",
-      "thera": "Thera akan menggunakan ini untuk lebih memahami pola Anda.",
-      "progress": "Terlihat di riwayat <strong>Kemajuan</strong> dan Refleksi Anda.",
-      "therapist": "Terapis Anda akan melihat ini di ringkasan mingguan Anda.",
-      "viewTimeline": "Lihat Riwayat Anda",
-      "continueHome": "Lanjutkan ke beranda"
-    },
-    "unsavedWhat": "jawaban Anda untuk pertanyaan ini"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3831,7 +3767,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Opsional",
       "historyTitle": "Bagikan juga entri lama saya",
       "askTitle": "Belum ada yang dibagikan",
       "askBody": "Setelah Anda menerima, kami bertanya apa yang ingin Anda bagikan",
@@ -3839,10 +3774,6 @@
       "safetyBody": "Jika sesuatu yang Anda tulis menunjukkan bahwa Anda mungkin dalam bahaya, terapis Anda mungkin diberi tahu",
       "stopTitle": "Berhenti kapan saja",
       "stopBody": "Putuskan koneksi dan pembagian langsung berakhir",
-      "seesTitle": "Mereka melihat aktivitas Anda",
-      "seesBody": "Check-in, tulisan, dan latihan",
-      "privateTitle": "Anda memilih apa yang privat",
-      "privateBody": "Matikan hal-hal di Privasi. Obrolan dengan Thera tetap privat.",
       "heading": "Jika Anda menerima",
       "historyBody": "Entri sebelum Desember 2026. Ubah nanti di Terapis saya."
     },

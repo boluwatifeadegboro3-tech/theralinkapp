@@ -2801,70 +2801,6 @@
     "loadMoreFailed": "Ba a iya loda ƙarin shigarwa ba",
     "loadError": "Ba a iya loda tarihinka ba. Duba haɗin yanar gizonka ka sake gwadawa."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Tunani",
-    "defaultWhy": "An buɗe wannan tunani daga lurar Theralink.",
-    "defaultQuestions": [
-      "Me ke zuwa gareka yayin da kake karanta wannan?",
-      "Yaushe ka fara lura da wannan alama a cikin kanka?",
-      "Me zai ji mai tallafi don gwadawa na gaba?"
-    ],
-    "emotional": {
-      "title": "Abin da wannan yake nauyaya",
-      "why": "Theralink ta lura da wannan batu na dawowa a fadin rajistocinka na kwanan nan. Zama tare dashi na ɗan lokaci na iya taimakawa ambaci abin da yake ƙarƙashinsa.",
-      "q1": "Lokacin da ka karanta \"{{body}}\". Me jikinka yake yi na farko?",
-      "q2": "Me ke ciyar da wannan a rayuwarka ta yau da kullum kwanan nan?",
-      "q3": "Idan aboki na kusa ya gaya maka abu guda, me kake son su ji?"
-    },
-    "moment": {
-      "title": "Zama tare da wannan lokaci",
-      "why": "Wannan ya zo daga lokaci na kwanan nan da ka wuce ta ciki. Yin tunani na iya canza ji mai wucewa zuwa fahimta.",
-      "q1": "Me ke faruwa kewaye dakai lokacin da wannan ji ya fi ƙarfi?",
-      "q2": "Me ka yi wanda ya taimaka, ko da ƙanana?",
-      "q3": "Me kake son gwada dabam karo na gaba da ya bayyana?"
-    },
-    "positive": {
-      "title": "Lura da abin da yake aiki",
-      "why": "Theralink ta lura da canji na gaskiya a shigarwarka. Ambatan canji mai kyau na sauƙaƙa riƙe shi.",
-      "q1": "\"{{body}}\". Me kake tunani ya ba da gudummawa ga hakan?",
-      "q2": "Me ya dabam a tsarinka, barci ko alaƙoƙinka kwanan nan?",
-      "q3": "Mene ne ƙanana abu guda da kake son kare shi gaba?"
-    },
-    "consistency": {
-      "title": "Yanayinka",
-      "why": "Ka kasance kana zuwa daidai fiye. Irin natsuwa shiru hakan ya cancanci ambatawa.",
-      "q1": "Me ya sauƙaƙa rajista wannan mako?",
-      "q2": "Yaya yake ji a jikinka lokacin da kake yi akai-akai idan aka kwatanta da lokacin da kake tsallake?",
-      "q3": "Me zai sauƙaƙa ci gaba mako na gaba?"
-    },
-    "journaling": {
-      "title": "Me ke zuwa na gaba",
-      "why": "Theralink ta lura da wani abu wanda ya cancanci sa cikin kalmomi. Rubuta akai, ko da kaɗan, na taimaka tabbatar da canji.",
-      "q1": "\"{{body}}\". Me yake sa hakan na gaskiya gareka yanzu?",
-      "q2": "Me kake gaya wa kanka game dashi?",
-      "q3": "Mene ne jimla guda ta gaskiya da kake son kai nan gaba ya karanta?"
-    },
-    "back": "Baya",
-    "noticedLabel": "Na lura da wani abu",
-    "defaultObservation": "Wannan tunani na nan don taimaka maka zama tare da lurar Theralink ta kwanan nan.",
-    "whyThisWasNoticed": "Dalilin da aka lura da wannan. ",
-    "answerPlaceholder": "Ɗauki lokacinka…",
-    "notNow": "Ba Yanzu Ba",
-    "saving": "Ana Ajiyewa",
-    "saveReflection": "Ajiye Tunani",
-    "couldNotSave": "Ba a iya ajiyewa ba",
-    "pleaseTryAgain": "Don Allah a sake gwadawa.",
-    "success": {
-      "title": "An Ajiye Tunani",
-      "timeline": "An ƙara zuwa <strong>Tarihin Tsakanin Zamuna</strong>.",
-      "thera": "Thera za ta yi amfani da wannan don fahimtar alamunka fiye.",
-      "progress": "Ana gani a <strong>Ci Gabanka</strong> da tarihin Tunani.",
-      "therapist": "Mai ba ka shawarwarin kwantar da hankali zai gani wannan a taƙaitawar makonsa.",
-      "viewTimeline": "Duba Tarihinka",
-      "continueHome": "Ci gaba zuwa gida"
-    },
-    "unsavedWhat": "amsoshinka ga waɗannan tambayoyin"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3833,7 +3769,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Na zaɓi",
       "historyTitle": "Raba tsofaffin shigarwata ma",
       "askTitle": "Ba a raba komai ba tukuna",
       "askBody": "Bayan ka karɓa, za mu tambayi abin da kake so ka raba",
@@ -3841,10 +3776,6 @@
       "safetyBody": "Idan wani abu da ka rubuta ya nuna kana iya kasancewa cikin haɗari, ana iya sanar da mai ba ka shawarwarin kwantar da hankali",
       "stopTitle": "Tsaya a kowane lokaci",
       "stopBody": "Katse haɗi, rabawa za ta ƙare nan take",
-      "seesTitle": "Zai ga ayyukanka",
-      "seesBody": "Rajistoci, rubuce-rubuce da atisaye",
-      "privateTitle": "Kai ne ke zaɓar abin da zai zama sirri",
-      "privateBody": "Kashe abubuwa a Sirri. Hirar Thera na zama sirri.",
       "heading": "Idan ka karɓa",
       "historyBody": "Shigarwa daga kafin Disamba 2026. Canja shi daga baya a Mai ba ni shawarwarin kwantar da hankali."
     },

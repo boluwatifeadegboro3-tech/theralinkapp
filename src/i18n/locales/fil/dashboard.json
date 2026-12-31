@@ -2801,70 +2801,6 @@
     "loadMoreFailed": "Hindi ma-load ang dagdag na entry",
     "loadError": "Hindi ma-load ang history mo. Suriin ang koneksyon mo at subukang muli."
   },
-  "insightReflectionPage": {
-    "defaultTitle": "Isang pagninilay",
-    "defaultWhy": "Binuksan ang pagninilay na ito mula sa isang obserbasyon ng Theralink.",
-    "defaultQuestions": [
-      "Ano ang lumilitaw para sa iyo habang binabasa mo ito?",
-      "Kailan mo unang napansin ang pattern na ito sa sarili mo?",
-      "Ano ang mararamdaman mong nakasusuportang subukan susunod?"
-    ],
-    "emotional": {
-      "title": "Ang bumibigat dito",
-      "why": "Napansin ng Theralink na bumabalik ang temang ito sa mga kamakailang check-in. Makatutulong ang sandaling pagsama rito para mapangalanan kung ano ang nasa ilalim.",
-      "q1": "Kapag binasa mo ang \"{{body}}\". Ano ang unang ginagawa ng iyong katawan?",
-      "q2": "Ano ang nagpapalakas nito sa iyong pang-araw-araw na buhay kamakailan?",
-      "q3": "Kung sinabi sa iyo ng isang malapit na kaibigan ang parehong bagay, ano ang gusto mong marinig nila?"
-    },
-    "moment": {
-      "title": "Pagsama sa sandaling ito",
-      "why": "Nagmula ito sa isang kamakailang sandaling dinaanan mo. Ang pagninilay ay maaaring gawing insight ang isang dumaraang damdamin.",
-      "q1": "Ano ang nangyayari sa paligid mo noong pinakamatindi ang damdaming ito?",
-      "q2": "Ano ang ginawa mong nakatulong, kahit kaunti?",
-      "q3": "Ano ang gusto mong subukang gawin nang iba sa susunod na lumitaw ito?"
-    },
-    "positive": {
-      "title": "Pagpansin sa gumagana",
-      "why": "Nag-flag ang Theralink ng tunay na pagbabago sa iyong mga entry. Mas madaling mapanatili ang isang positibong pagbabago kapag pinangalanan ito.",
-      "q1": "\"{{body}}\". Ano sa tingin mo ang nag-aambag diyan?",
-      "q2": "Ano ang naiba sa iyong routine, tulog o relasyon kamakailan?",
-      "q3": "Ano ang isang maliit na bagay na gusto mong protektahan sa hinaharap?"
-    },
-    "consistency": {
-      "title": "Ang iyong ritmo",
-      "why": "Mas tuloy-tuloy kang dumadalo. Sulit markahan ang ganoong tahimik na katatagan.",
-      "q1": "Ano ang nagpadali sa pag-check in ngayong linggo?",
-      "q2": "Ano ang pakiramdam sa iyong katawan kapag regular mo itong ginagawa kumpara kapag lumalaktaw ka?",
-      "q3": "Ano ang magpapadali na magpatuloy sa susunod na linggo?"
-    },
-    "journaling": {
-      "title": "Ang susunod",
-      "why": "May napansin ang Theralink na sulit ilagay sa salita. Ang pagsusulat tungkol dito, kahit maikli, ay tumutulong patatagin ang pagbabago.",
-      "q1": "\"{{body}}\". Ano ang nagpapatotoo niyan para sa iyo ngayon?",
-      "q2": "Ano ang sinasabi mo sa sarili tungkol dito?",
-      "q3": "Ano ang isang tapat na pangungusap na gusto mong mabasa ng ikaw sa hinaharap?"
-    },
-    "back": "Bumalik",
-    "noticedLabel": "May napansin ako",
-    "defaultObservation": "Narito ang pagninilay na ito para tulungan kang samahan ang isang kamakailang obserbasyon ng Theralink.",
-    "whyThisWasNoticed": "Bakit ito napansin.",
-    "answerPlaceholder": "Huwag magmadali…",
-    "notNow": "Hindi ngayon",
-    "saving": "Sine-save",
-    "saveReflection": "I-save ang pagninilay",
-    "couldNotSave": "Hindi ma-save",
-    "pleaseTryAgain": "Pakisubukang muli.",
-    "success": {
-      "title": "Na-save ang pagninilay",
-      "timeline": "Idinagdag sa iyong <strong>Timeline sa Pagitan ng mga Session</strong>.",
-      "thera": "Gagamitin ito ni Thera para mas maunawaan ang iyong mga pattern.",
-      "progress": "Makikita sa iyong <strong>Progreso</strong> at kasaysayan ng mga Pagninilay.",
-      "therapist": "Makikita ito ng iyong therapist sa iyong lingguhang buod.",
-      "viewTimeline": "Tingnan ang iyong Kasaysayan",
-      "continueHome": "Magpatuloy sa home"
-    },
-    "unsavedWhat": "ang mga sagot mo sa mga tanong na ito"
-  },
   "eveningRitualPage": {
     "steps": {
       "arrived": {
@@ -3838,7 +3774,6 @@
   },
   "connectSharing": {
     "rows": {
-      "optional": "Opsyonal",
       "historyTitle": "Ibahagi rin ang mas luma kong mga entry",
       "askTitle": "Wala pang naibabahagi",
       "askBody": "Pagkatanggap mo, itatanong namin kung ano ang gusto mong ibahagi",
@@ -3846,10 +3781,6 @@
       "safetyBody": "Kung may isinulat kang nagpapahiwatig na maaaring nasa panganib ka, maaaring sabihan ang therapist mo",
       "stopTitle": "Huminto anumang oras",
       "stopBody": "Magdiskonekta at agad na matatapos ang pagbabahagi",
-      "seesTitle": "Nakikita niya ang activity mo",
-      "seesBody": "Mga check-in, sulat at practice",
-      "privateTitle": "Ikaw ang pumipili kung ano ang pribado",
-      "privateBody": "I-off ang mga bagay sa Privacy. Nananatiling pribado ang mga chat kay Thera.",
       "heading": "Kung tatanggapin mo",
       "historyBody": "Mga entry bago ang Disyembre 2026. Palitan ito sa ibang pagkakataon sa Ang therapist ko."
     },
