@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search, RefreshCw } from 'lucide-react';
+import { AdminList, AdminRow } from '@/components/admin/AdminList';
 import { supabase } from '@/integrations/supabase/client';
 
-const cream = '#FAF7F2';
-const forest = '#2F4F3E';
-const taupe = '#8A7F72';
-const taupeBorder = '#E3DDD3';
-const terracotta = '#B85A3E';
-const sage = '#5C7E5C';
+const cream = 'hsl(var(--card))';
+const forest = 'hsl(var(--foreground))';
+const taupe = 'hsl(var(--muted-foreground))';
+const taupeBorder = 'hsl(var(--card-border))';
+const terracotta = 'hsl(var(--destructive))';
 
 interface JourneyRow {
   user_id: string;
@@ -53,10 +53,10 @@ function JourneyTable({ title, rows, steps }: { title: string; rows: JourneyRow[
   return (
     <div className="mb-8">
       <div className="flex items-center justify-between gap-4 mb-2">
-        <h3 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>
+        <h3 className="text-[14px]" style={{ color: taupe }}>
           {title} <span style={{ color: forest }}>({rows.length})</span>
         </h3>
-        <p className="text-xs" style={{ color: taupe }}>
+        <p className="text-[13px]" style={{ color: taupe }}>
           {stalledCount} haven't reached "{steps[steps.length - 1]}" yet
         </p>
       </div>
@@ -66,16 +66,23 @@ function JourneyTable({ title, rows, steps }: { title: string; rows: JourneyRow[
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by name or email…"
-          className="w-full pl-9 pr-3 py-2 rounded-md text-sm bg-transparent outline-none"
+          placeholder="Search by name or email" aria-label={`Search ${title}`}
+          className="w-full pl-9 pr-3 py-2 rounded-[18px] text-sm bg-transparent outline-none"
           style={{ border: `1px solid ${taupeBorder}`, color: forest }}
         />
       </div>
 
-      <div className="overflow-x-auto rounded-md" style={{ border: `1px solid ${taupeBorder}` }}>
+      <div className="lg:hidden">
+        {filtered.length === 0 ? <p className="text-[15px] text-foreground">No one matches.</p> : (
+          <AdminList label={title}>
+            {filtered.map((r) => <AdminRow key={r.user_id} title={r.name} sub={`Got to: ${steps[r.furthest_step - 1] ?? 'Signed up'} (${r.furthest_step} of ${steps.length}). Joined ${fmtDate(r.signed_up_at)}`} />)}
+          </AdminList>
+        )}
+      </div>
+      <div className="hidden overflow-x-auto rounded-[18px] lg:block" style={{ border: `1px solid ${taupeBorder}` }}>
         <table className="w-full text-sm">
           <thead>
-            <tr style={{ background: cream, color: taupe }} className="text-[10px] uppercase tracking-[0.12em]">
+            <tr style={{ background: cream, color: taupe }} className="text-[14px]">
               {['Person', 'Signed up', 'Furthest step reached', 'Last active'].map((h) => (
                 <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
               ))}
@@ -88,18 +95,18 @@ function JourneyTable({ title, rows, steps }: { title: string; rows: JourneyRow[
                 <tr key={r.user_id} style={{ borderTop: `1px solid ${taupeBorder}`, color: forest }}>
                   <td className="px-3 py-2">
                     <div className="font-medium">{r.name}</div>
-                    <div className="text-xs" style={{ color: taupe }}>{r.email ?? '—'}</div>
+                    <div className="text-[13px]" style={{ color: taupe }}>{r.email ?? '—'}</div>
                   </td>
-                  <td className="px-3 py-2 whitespace-nowrap text-xs" style={{ color: taupe }}>{fmtDate(r.signed_up_at)}</td>
+                  <td className="px-3 py-2 whitespace-nowrap text-[13px]" style={{ color: taupe }}>{fmtDate(r.signed_up_at)}</td>
                   <td className="px-3 py-2">
                     <span
-                      className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium"
-                      style={{ background: reachedAll ? `${sage}1A` : `${terracotta}1A`, color: reachedAll ? sage : terracotta }}
+                      className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[13px] font-medium"
+                      style={{ background: 'hsl(var(--muted))', color: forest }}
                     >
                       {r.furthest_step} / {steps.length} — {steps[r.furthest_step - 1]}
                     </span>
                   </td>
-                  <td className="px-3 py-2 whitespace-nowrap text-xs" style={{ color: taupe }}>{fmtDate(r.last_active_at)}</td>
+                  <td className="px-3 py-2 whitespace-nowrap text-[13px]" style={{ color: taupe }}>{fmtDate(r.last_active_at)}</td>
                 </tr>
               );
             })}
@@ -136,21 +143,21 @@ export function FounderSignupJourneys() {
   }, [load]);
 
   return (
-    <div className="mb-10 rounded-md p-5" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
+    <div className="mb-10 rounded-[18px] p-5" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
       <div className="flex items-center justify-between gap-4 mb-1">
-        <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>
-          Signup journeys — where people stopped
+        <h2 className="text-[14px]" style={{ color: taupe }}>
+          Everyone with an account
         </h2>
         <button
           onClick={() => void load()}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[18px] text-[13px]"
           style={{ border: `1px solid ${taupeBorder}`, color: forest }}
         >
           <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} /> Refresh
         </button>
       </div>
-      <p className="text-xs mb-5" style={{ color: taupe }}>
+      <p className="text-[13px] mb-5" style={{ color: taupe }}>
         Every person who created an account, and the furthest step they reached from signup through activation.
       </p>
 
@@ -159,8 +166,8 @@ export function FounderSignupJourneys() {
 
       {data && (
         <>
-          <div className="rounded-md px-4 py-3 mb-6" style={{ background: '#fff', border: `1px solid ${taupeBorder}` }}>
-            <p className="text-xs" style={{ color: taupe }}>
+          <div className="rounded-[18px] px-4 py-3 mb-6" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
+            <p className="text-[13px]" style={{ color: taupe }}>
               In the last {data.pre_signup.window_days} days, <strong style={{ color: forest }}>{data.pre_signup.signup_started}</strong> people
               started entering their email to sign up, and <strong style={{ color: forest }}>{data.pre_signup.signup_completed}</strong> finished
               creating an account — <strong style={{ color: terracotta }}>{data.pre_signup.dropped_off}</strong> dropped off before finishing.

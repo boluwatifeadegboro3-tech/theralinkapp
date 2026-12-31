@@ -1,38 +1,36 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { openExternal } from '@/lib/safeUrl';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useBackOverride } from '@/lib/backOverride';
+import { useSay } from '@/i18n/plain';
+import { formatDistanceToNow } from '@/lib/dateFormat';
+import { BrandLoader } from '@/components/BrandLoader';
 import { LoadFailed } from '@/components/common/LoadFailed';
-import { MobileBottomNav } from '@/components/MobileBottomNav';
-import {
-  ModeratorHeader,
-  ModeratorStatsGrid,
-  ModeratorFlagsTab,
-  ModeratorCirclesTab,
-  StrikesTab,
-  ModerationLogsTab,
-} from '@/components/moderator';
-import type {
-  RiskFlag,
-  ModerationLog,
-  CircleWithMembers,
-  ProfileWithStrikes,
-  ModeratorStats,
-} from '@/components/moderator';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { AdminList, AdminRow, adminLabel } from '@/components/admin/AdminList';
+import { ConsoleHeader, ConsoleTitle } from '@/components/admin/ConsoleHeader';
+import type { CircleWithMembers, ModerationLog, ProfileWithStrikes, RiskFlag } from '@/components/moderator/types';
+
+type Part = 'flags' | 'circles' | 'warnings' | 'notes';
+
+const ago = (iso: string) => formatDistanceToNow(new Date(iso), { addSuffix: true });
 
 export default function Moderator() {
   const { t } = useTranslation('moderator');
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
-  const [flagsFailed, setFlagsFailed] = useState(false);
+  const [failed, setFailed] = useState<Partial<Record<Part, boolean>>>({});
+  const [loaded, setLoaded] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [logs, setLogs] = useState<ModerationLog[]>([]);
   const [circles, setCircles] = useState<CircleWithMembers[]>([]);
   const [usersWithStrikes, setUsersWithStrikes] = useState<ProfileWithStrikes[]>([]);
-  const [resolvingFlagId, setResolvingFlagId] = useState<string | null>(null);
   const [resolveNotes, setResolveNotes] = useState('');
   const [addingStrikeUserId, setAddingStrikeUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -42,13 +40,13 @@ export default function Moderator() {
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-
-  const stats: ModeratorStats = {
-    activeFlags: riskFlags.length,
-    activeCircles: circles.length,
-    recentLogs: logs.length,
-    usersWithStrikes: usersWithStrikes.length,
-  };
+  const say = useSay();
+  const [params, setParams] = useSearchParams();
+  const view = params.get('view');
+  const openId = params.get('id');
+  const open = (next: string, id?: string) => setParams(id ? { view: next, id } : { view: next });
+  const goHome = () => { setResolveNotes(''); setParams({}, { replace: true }); };
+  useBackOverride(view ? goHome : null);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -61,24 +59,15 @@ export default function Moderator() {
     }
   }, [user, userRole, authLoading, navigate]);
 
-  const reportError = (what: string, error: unknown) => {
-    if (!error) return;
-    console.error(`[moderator] ${what}`, error);
-    toast({
-      title: t('moderatorPage.couldNotLoad', { what }),
-      description: (error as { message?: string })?.message ?? t('moderatorPage.tryAgain'),
-      variant: 'destructive',
-    });
-  };
-
   const fetchData = async () => {
+    setRefreshing(true);
     // Four independent queries — run them together instead of one after
     // another.
     const [
       { data: flagData, error: flagError },
       { data: logData, error: logError },
       { data: circleData, error: circleError },
-      { data: strikeData },
+      { data: strikeData, error: strikeError },
     ] = await Promise.all([
       // Only people in circles this moderator runs, without the matched words
       // and without therapists' private concerns; the function enforces it.
@@ -92,17 +81,13 @@ export default function Moderator() {
       supabase.rpc('get_users_with_strikes'),
     ]);
 
-    reportError(t('moderatorPage.riskFlagsLoadLabel'), flagError);
-    setFlagsFailed(!!flagError);
+    let circlesFailed = !!circleError;
     if (flagData) setRiskFlags(flagData);
 
-    reportError(t('moderatorPage.moderationLogsLoadLabel'), logError);
     if (logData) setLogs(logData);
 
-    reportError(t('moderatorPage.circlesLoadLabel'), circleError);
-
     if (circleData) {
-      const [{ data: memberData }, { data: myObservations }] = await Promise.all([
+      const [{ data: memberData, error: memberError }, { data: myObservations, error: observingError }] = await Promise.all([
         supabase
           .from('circle_members')
           .select('circle_id, status')
@@ -114,6 +99,7 @@ export default function Moderator() {
           .eq('status', 'observer'),
       ]);
 
+      circlesFailed = !!(memberError || observingError);
       const counts: Record<string, number> = {};
       memberData?.forEach((m) => {
         if (m.status === 'active') {
@@ -136,6 +122,9 @@ export default function Moderator() {
     }
 
     if (strikeData) setUsersWithStrikes(strikeData);
+    setFailed({ flags: !!flagError, notes: !!logError, circles: circlesFailed, warnings: !!strikeError });
+    setLoaded(true);
+    setRefreshing(false);
   };
 
   useEffect(() => {
@@ -155,8 +144,7 @@ export default function Moderator() {
       if (error) throw error;
 
       setRiskFlags(prev => prev.filter(f => f.id !== flagId));
-      setResolvingFlagId(null);
-      setResolveNotes('');
+      goHome();
       toast({ title: t('moderatorPage.flagResolved'), description: t('moderatorPage.flagResolvedDescription') });
     } catch (error: any) {
       toast({ title: t('moderatorPage.genericError'), description: error.message || t('moderatorPage.failedToResolveFlag'), variant: 'destructive' });
@@ -175,7 +163,7 @@ export default function Moderator() {
 
       setAddingStrikeUserId(null);
       await fetchData();
-      toast({ title: t('moderatorPage.strikeAdded'), description: t('moderatorPage.strikeCount', { count: newCount }) });
+      toast({ title: say('Warning given'), description: say('So far: {{number}}', { number: newCount }) });
     } catch (error: any) {
       toast({ title: t('moderatorPage.genericError'), description: error.message || t('moderatorPage.failedToAddStrike'), variant: 'destructive' });
     } finally {
@@ -246,81 +234,147 @@ export default function Moderator() {
     }
   };
 
-  if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <SplashScreen />
-      </div>
-    );
-  }
+  if (authLoading || !user || (userRole !== 'moderator' && userRole !== 'admin')) return <SplashScreen />;
+
+  const retry = () => void fetchData();
+  // A person with a therapist is looked after there; only the rest wait here.
+  const mine = riskFlags.filter((f) => !f.has_therapist);
+  const theirs = riskFlags.filter((f) => f.has_therapist);
+  const nameOf = (p: ProfileWithStrikes) => p.nickname || t('strikeUserCard.defaultUser');
+  const flag = view === 'flag' ? mine.find((f) => f.id === openId) : undefined;
+  const circle = view === 'circle' ? circles.find((c) => c.id === openId) : undefined;
+  const warned = usersWithStrikes.find((p) => p.id === addingStrikeUserId);
+
+  const home = (
+    <div className="space-y-9">
+      <ConsoleTitle title={say('Your circles')} sub={failed.flags ? undefined : mine.length ? say('Waiting for you: {{number}}', { number: mine.length }) : say('Nothing needs you right now.')} />
+      {(failed.flags || mine.length > 0) && (
+        <section aria-labelledby="mod-needs">
+          <h2 id="mod-needs" className={adminLabel}>{say('Needs you')}</h2>
+          {failed.flags ? <LoadFailed onRetry={retry} /> : (
+            <AdminList>
+              {mine.map((f) => <AdminRow key={f.id} title={f.reason} sub={ago(f.created_at)} onClick={() => open('flag', f.id)} />)}
+            </AdminList>
+          )}
+        </section>
+      )}
+      <section aria-labelledby="mod-circles">
+        <h2 id="mod-circles" className={adminLabel}>{t('moderatorPage.circles')}</h2>
+        {failed.circles ? <LoadFailed onRetry={retry} />
+          : circles.length === 0 ? <p className="px-1 text-[16px] text-foreground">{t('moderatorCirclesTab.noCircles')}</p>
+          : (
+            <AdminList>
+              {circles.map((c) => (
+                <AdminRow key={c.id} title={c.title} sub={[c.topic, say('People: {{number}}', { number: c.member_count }), c.is_observing ? t('observableCircleCard.observing') : ''].filter(Boolean).join(' · ')} onClick={() => open('circle', c.id)} />
+              ))}
+            </AdminList>
+          )}
+      </section>
+      <section aria-labelledby="mod-kind">
+        <h2 id="mod-kind" className={adminLabel}>{say('Keeping circles kind')}</h2>
+        <AdminList>
+          <AdminRow title={say('Warnings given')} sub={failed.warnings ? undefined : usersWithStrikes.slice(0, 3).map(nameOf).join(', ')} onClick={() => open('warnings')} />
+          <AdminRow title={say('Notes')} sub={!failed.notes && logs[0] ? ago(logs[0].created_at) : undefined} onClick={() => open('notes')} />
+          {theirs.length > 0 && <AdminRow title={say('With their therapist')} sub={say('Safety flags: {{number}}', { number: theirs.length })} onClick={() => open('therapist')} />}
+        </AdminList>
+      </section>
+    </div>
+  );
+
+  const flagPage = flag && (
+    <div>
+      <ConsoleTitle title={flag.reason} sub={ago(flag.created_at)} />
+      <label htmlFor="flag-notes" className={`${adminLabel} block`}>{t('flags.resolveDialogDescription')}</label>
+      <Textarea id="flag-notes" rows={4} className="rounded-[22px] text-[16px]" placeholder={t('flags.notesPlaceholder')} value={resolveNotes} onChange={(e) => setResolveNotes(e.target.value)} />
+      <Button className="mt-5 h-12 w-full rounded-full bg-forest text-forest-foreground hover:bg-forest/90" disabled={loading} onClick={() => void handleResolveFlag(flag.id)}>
+        {loading ? t('flags.resolving') : t('flags.markResolved')}
+      </Button>
+    </div>
+  );
+
+  const circlePage = circle && (
+    <div>
+      <ConsoleTitle title={circle.title} sub={[circle.topic, say('People: {{number}}', { number: circle.member_count })].filter(Boolean).join(' · ')} />
+      {circle.is_observing ? (
+        <div className="space-y-3">
+          <Button className="h-12 w-full rounded-full bg-forest text-forest-foreground hover:bg-forest/90" onClick={() => void getMeetingLink(circle.id)}>{t('observableCircleCard.joinMeeting')}</Button>
+          <Button variant="outline" className="h-12 w-full rounded-full" disabled={leavingCircleId === circle.id} onClick={() => void handleLeaveAsObserver(circle.id)}>
+            {leavingCircleId === circle.id ? t('observableCircleCard.leaving') : t('observableCircleCard.leave')}
+          </Button>
+        </div>
+      ) : (
+        <Button className="h-12 w-full rounded-full bg-forest text-forest-foreground hover:bg-forest/90" disabled={joiningCircleId === circle.id} onClick={() => void handleJoinAsObserver(circle.id)}>
+          {joiningCircleId === circle.id ? t('observableCircleCard.joining') : t('observableCircleCard.observe')}
+        </Button>
+      )}
+    </div>
+  );
+
+  const warningsPage = (
+    <div>
+      <ConsoleTitle title={say('Warnings given')} />
+      {failed.warnings ? <LoadFailed onRetry={retry} />
+        : usersWithStrikes.length === 0 ? <p className="text-[16px] text-foreground">{say('No warnings yet.')}</p>
+        : (
+          <AdminList>
+            {usersWithStrikes.map((p) => <AdminRow key={p.id} title={nameOf(p)} sub={say('So far: {{number}}', { number: p.strikes_count })} onClick={() => setAddingStrikeUserId(p.id)} />)}
+          </AdminList>
+        )}
+    </div>
+  );
+
+  const notesPage = (
+    <div>
+      <ConsoleTitle title={say('Notes')} />
+      {failed.notes ? <LoadFailed onRetry={retry} />
+        : logs.length === 0 ? <p className="text-[16px] text-foreground">{t('moderationLogsTab.noLogs')}</p>
+        : (
+          <AdminList>
+            {logs.map((l) => <AdminRow key={l.id} title={l.notes || l.incident_type.replace(/_/g, ' ')} sub={ago(l.created_at)} />)}
+          </AdminList>
+        )}
+    </div>
+  );
+
+  const therapistPage = (
+    <div>
+      <ConsoleTitle title={say('With their therapist')} sub={say('Their therapist looks after these.')} />
+      {failed.flags ? <LoadFailed onRetry={retry} /> : (
+        <AdminList>{theirs.map((f) => <AdminRow key={f.id} title={f.reason} sub={ago(f.created_at)} />)}</AdminList>
+      )}
+    </div>
+  );
+
+  const page = flagPage || circlePage
+    || (view === 'warnings' ? warningsPage : view === 'notes' ? notesPage : view === 'therapist' ? therapistPage : home);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <ModeratorHeader />
-
-      <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
-        <div className="max-w-4xl mx-auto xl:max-w-6xl">
-          <div className="mb-8">
-            <h1 className="text-2xl font-bold text-foreground mb-1">{t('moderatorPage.heading')}</h1>
-            <p className="text-muted-foreground">{t('moderatorPage.description')}</p>
+    <div className="flex min-h-screen flex-col bg-background">
+      <ConsoleHeader loading={refreshing} onRefresh={retry} />
+      <main className="w-full flex-1 px-5 pb-16 pt-4">
+        <div>
+          <div className="mx-auto max-w-2xl">
+            {loaded ? page : <div className="flex justify-center py-16 text-sage"><BrandLoader size="md" /></div>}
           </div>
-
-          <ModeratorStatsGrid stats={stats} />
-
-          <Tabs defaultValue="flags" className="space-y-4">
-            <div className="overflow-x-auto -mx-4 px-4 pb-2">
-              <TabsList className="inline-flex w-max min-w-full sm:w-auto sm:grid sm:grid-cols-4 gap-0.5">
-                <TabsTrigger value="flags" className="text-xs sm:text-sm px-2 sm:px-3">
-                  <span className="hidden sm:inline">{t('moderatorPage.flagsFull')}</span>
-                  <span className="sm:hidden">{t('moderatorPage.flagsShort')}</span>
-                </TabsTrigger>
-                <TabsTrigger value="circles" className="text-xs sm:text-sm px-2 sm:px-3">{t('moderatorPage.circles')}</TabsTrigger>
-                <TabsTrigger value="strikes" className="text-xs sm:text-sm px-2 sm:px-3">{t('moderatorPage.strikes')}</TabsTrigger>
-                <TabsTrigger value="logs" className="text-xs sm:text-sm px-2 sm:px-3">{t('moderatorPage.logs')}</TabsTrigger>
-              </TabsList>
-            </div>
-
-            <TabsContent value="flags" className="space-y-4">
-              {flagsFailed ? <LoadFailed onRetry={() => void fetchData()} /> : <ModeratorFlagsTab
-                riskFlags={riskFlags}
-                resolvingFlagId={resolvingFlagId}
-                resolveNotes={resolveNotes}
-                loading={loading}
-                onResolveFlag={handleResolveFlag}
-                onSetResolvingId={setResolvingFlagId}
-                onSetResolveNotes={setResolveNotes}
-              />}
-            </TabsContent>
-
-            <TabsContent value="circles" className="space-y-4">
-              <ModeratorCirclesTab
-                circles={circles}
-                joiningCircleId={joiningCircleId}
-                leavingCircleId={leavingCircleId}
-                onJoinAsObserver={handleJoinAsObserver}
-                onLeaveAsObserver={handleLeaveAsObserver}
-                onGetMeetingLink={getMeetingLink}
-              />
-            </TabsContent>
-
-            <TabsContent value="strikes" className="space-y-4">
-              <StrikesTab
-                usersWithStrikes={usersWithStrikes}
-                addingStrikeUserId={addingStrikeUserId}
-                loading={loading}
-                onAddStrike={handleAddStrike}
-                onSetAddingStrikeId={setAddingStrikeUserId}
-              />
-            </TabsContent>
-
-            <TabsContent value="logs" className="space-y-4">
-              <ModerationLogsTab logs={logs} />
-            </TabsContent>
-          </Tabs>
         </div>
       </main>
 
-      <MobileBottomNav />
+      <Dialog open={!!warned} onOpenChange={(isOpen) => { if (!isOpen) setAddingStrikeUserId(null); }}>
+        <DialogContent className="max-w-sm">
+          {warned && (
+            <>
+              <DialogHeader>
+                <DialogTitle>{say('Give {{name}} another warning?', { name: nameOf(warned) })}</DialogTitle>
+                <DialogDescription>{say('So far: {{number}}', { number: warned.strikes_count })}</DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setAddingStrikeUserId(null)}>{t('strikeUserCard.cancel')}</Button>
+                <Button variant="destructive" disabled={loading} onClick={() => void handleAddStrike(warned.id)}>{loading ? t('strikeUserCard.adding') : say('Give the warning')}</Button>
+              </DialogFooter>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

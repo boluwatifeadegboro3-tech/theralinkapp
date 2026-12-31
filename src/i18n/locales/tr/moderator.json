@@ -3,89 +3,18 @@
     "title": "Yönetim Paneli",
     "backToDashboard": "Gösterge Paneli"
   },
-  "tabs": {
-    "flags": "Risk İşaretleri",
-    "circles": "Çemberlerim",
-    "strikes": "Uyarılar",
-    "logs": "Kayıtlar"
-  },
-  "stats": {
-    "openFlags": "Açık İşaretler",
-    "assignedCircles": "Atanan Çemberler",
-    "totalStrikes": "Toplam Uyarı",
-    "resolvedToday": "Bugün Çözülenler"
-  },
   "flags": {
-    "title": "Risk İşaret Sırası",
-    "noFlags": "Açık işaret yok",
-    "priority": "Öncelik",
-    "high": "Yüksek",
-    "medium": "Orta",
-    "low": "Düşük",
-    "review": "Gözden Geçir",
     "resolve": "Çöz",
-    "escalate": "Yöneticiye Yükselt",
-    "user": "Kullanıcı",
-    "reason": "Neden",
-    "createdAt": "İşaretlenme Zamanı",
-    "cardLabel": "Risk İşareti",
-    "active": "Aktif",
-    "userMeta": "Kullanıcı: {{id}}... • {{date}}",
-    "resolveDialogTitle": "Risk İşaretini Çöz",
     "resolveDialogDescription": "Bu işaretin nasıl çözüldüğüne dair notlar ekle.",
     "notesPlaceholder": "Çözüm notları (isteğe bağlı)...",
-    "cancel": "İptal",
     "resolving": "Çözülüyor...",
     "markResolved": "Çözüldü Olarak İşaretle"
   },
-  "circles": {
-    "title": "Atanan Çemberler",
-    "noCircles": "Atanan çember yok",
-    "nextSession": "Sonraki Görüşme",
-    "members": "Üyeler",
-    "observe": "Gözlemle",
-    "notes": "Oturum Notları"
-  },
-  "strikes": {
-    "title": "Kullanıcı Uyarıları",
-    "issueStrike": "Uyarı Ver",
-    "reason": "Neden",
-    "violationType": "İhlal Türü",
-    "user": "Kullanıcı",
-    "issuedBy": "Veren",
-    "issuedAt": "Verilme Zamanı",
-    "noStrikes": "Hiç uyarı verilmemiş"
-  },
-  "logs": {
-    "title": "Yönetim Kayıtları",
-    "noLogs": "Kayıt yok",
-    "action": "Eylem",
-    "moderator": "Moderatör",
-    "timestamp": "Zaman Damgası",
-    "details": "Detaylar"
-  },
-  "violations": {
-    "harassment": "Taciz",
-    "spam": "Spam",
-    "inappropriateContent": "Uygunsuz İçerik",
-    "privacyViolation": "Gizlilik İhlali",
-    "other": "Diğer"
-  },
   "moderatorPage": {
-    "heading": "Moderatör Konsolu",
-    "description": "Çevreleri yönetin, işaretleri inceleyin ve topluluğu güvende tutun.",
-    "flagsFull": "Risk İşaretleri",
-    "flagsShort": "İşaretler",
     "circles": "Çevreler",
-    "strikes": "İhtarlar",
-    "logs": "Kayıtlar",
-    "couldNotLoad": "{{what}} yüklenemedi",
-    "tryAgain": "Lütfen tekrar deneyin.",
     "flagResolved": "İşaret çözüldü",
     "flagResolvedDescription": "Risk işareti çözüldü olarak işaretlendi.",
     "failedToResolveFlag": "İşaret çözülemedi.",
-    "strikeAdded": "İhtar eklendi",
-    "strikeCount": "Kullanıcının artık {{count}} ihtarı var.",
     "failedToAddStrike": "İhtar eklenemedi.",
     "alreadyObserving": "Zaten gözlemliyorsunuz",
     "alreadyObservingDescription": "Bu çevrede zaten bir gözlemcisiniz.",
@@ -97,22 +26,7 @@
     "failedToLeaveCircle": "Çevreden ayrılınamadı.",
     "noMeetingLink": "Toplantı bağlantısı yok",
     "noMeetingLinkDescription": "Bu çevre için toplantı bağlantısı mevcut değil.",
-    "riskFlagsLoadLabel": "risk işaretleri",
-    "moderationLogsLoadLabel": "moderasyon kayıtları",
-    "circlesLoadLabel": "çevreler",
     "genericError": "Hata"
-  },
-  "moderatorHeader": {
-    "roleFull": "Moderatör",
-    "brand": "Theralink",
-    "roleShort": "Mod",
-    "dashboard": "Panel"
-  },
-  "statsGrid": {
-    "activeRiskFlags": "Aktif Risk İşaretleri",
-    "activeCircles": "Aktif Çevreler",
-    "recentLogs": "Son Kayıtlar",
-    "usersWithStrikes": "İhtarlı Kullanıcılar"
   },
   "moderationLogsTab": {
     "noLogs": "Henüz moderasyon kaydı yok."
@@ -120,30 +34,19 @@
   "moderatorCirclesTab": {
     "noCircles": "Kullanılabilir çevre yok."
   },
-  "moderatorFlagsTab": {
-    "noFlags": "Aktif risk işareti yok. Harika iş!"
-  },
   "observableCircleCard": {
     "observing": "Gözlemleniyor",
     "joinMeeting": "Toplantıya Katıl",
     "leaving": "Ayrılıyor...",
     "leave": "Ayrıl",
     "joining": "Katılıyor...",
-    "observe": "Gözlemle",
-    "members": "{{count}}/10"
+    "observe": "Gözlemle"
   },
   "strikeUserCard": {
     "defaultUser": "Kullanıcı",
-    "addStrike": "İhtar Ekle",
     "confirmTitle": "İhtar Ekle",
     "confirmDescription": "{{name}} kullanıcısına bir ihtar eklemek istediğinizden emin misiniz? Şu anda {{count}} ihtarı var.",
-    "defaultUserLower": "bu kullanıcı",
     "cancel": "İptal",
-    "strikeCount_one": "{{count}} ihtar",
-    "strikeCount_other": "{{count}} ihtar",
     "adding": "Ekleniyor..."
-  },
-  "strikesTab": {
-    "noStrikes": "İhtarlı kullanıcı yok."
   }
 }

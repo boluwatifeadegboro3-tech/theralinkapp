@@ -31,10 +31,3 @@ export interface ProfileWithStrikes {
   nickname: string | null;
   strikes_count: number;
 }
-
-export interface ModeratorStats {
-  activeFlags: number;
-  activeCircles: number;
-  recentLogs: number;
-  usersWithStrikes: number;
-}
