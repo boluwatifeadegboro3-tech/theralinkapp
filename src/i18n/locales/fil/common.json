@@ -722,10 +722,6 @@
         "title": "Pagsusuri",
         "description": "Sinusuri ng aming team ang iyong aplikasyon (kadalasan sa loob ng ilang minuto, hanggang 24 na oras)"
       },
-      "verify": {
-        "title": "I-verify",
-        "description": "Kumpletuhin ang maikling tawag para sa verification ng kredensyal"
-      },
       "start": {
         "title": "Magsimula",
         "description": "I-access ang iyong console at simulang kumonekta sa mga client"
@@ -777,10 +773,6 @@
         "review": {
           "title": "Pagsusuri",
           "body": "Sinusuri namin ang aplikasyon mo, karaniwan sa loob ng 24 oras."
-        },
-        "verify": {
-          "title": "Beripikasyon",
-          "body": "Maikling tawag tungkol sa kredensyal."
         },
         "start": {
           "title": "Magsimula",

@@ -712,10 +712,6 @@
         "title": "Gennemgang",
         "description": "Vores team gennemgår din ansøgning (typisk inden for få minutter, op til 24 timer)"
       },
-      "verify": {
-        "title": "Verificér",
-        "description": "Gennemfør et kort verifikationsopkald om dine kvalifikationer"
-      },
       "start": {
         "title": "Start",
         "description": "Få adgang til din konsol, og begynd at forbinde med klienter"
@@ -767,10 +763,6 @@
         "review": {
           "title": "Gennemgang",
           "body": "Vi gennemgår din ansøgning, normalt inden for 24 timer."
-        },
-        "verify": {
-          "title": "Verificering",
-          "body": "Et kort opkald om dine kvalifikationer."
         },
         "start": {
           "title": "Start",

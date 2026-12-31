@@ -712,10 +712,6 @@
         "title": "Granskning",
         "description": "Vårt team granskar din ansökan (vanligtvis inom minuter, upp till 24 timmar)"
       },
-      "verify": {
-        "title": "Verifiering",
-        "description": "Slutför ett kort verifieringssamtal om dina referenser"
-      },
       "start": {
         "title": "Starta",
         "description": "Få åtkomst till din konsol och börja ansluta till klienter"
@@ -767,10 +763,6 @@
         "review": {
           "title": "Granskning",
           "body": "Vi granskar din ansökan, oftast inom 24 timmar."
-        },
-        "verify": {
-          "title": "Verifiera",
-          "body": "Ett kort samtal om dina meriter."
         },
         "start": {
           "title": "Börja",

@@ -712,10 +712,6 @@
         "title": "Tarkastus",
         "description": "Tiimimme tarkastaa hakemuksesi (yleensä minuuttien, enintään 24 tunnin kuluessa)"
       },
-      "verify": {
-        "title": "Vahvistus",
-        "description": "Suorita lyhyt pätevyyksien vahvistuspuhelu"
-      },
       "start": {
         "title": "Aloitus",
         "description": "Pääsy konsoliisi ja yhteyden ottaminen asiakkaisiin"
@@ -767,10 +763,6 @@
         "review": {
           "title": "Tarkistus",
           "body": "Tarkistamme hakemuksesi, yleensä 24 tunnin kuluessa."
-        },
-        "verify": {
-          "title": "Vahvistus",
-          "body": "Lyhyt puhelu pätevyydestäsi."
         },
         "start": {
           "title": "Aloitus",

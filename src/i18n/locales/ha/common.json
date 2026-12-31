@@ -712,10 +712,6 @@
         "title": "Bita",
         "description": "Ƙungiyarmu na bitar buƙatarku (yawanci cikin daƙiƙoƙi, har zuwa awa 24)"
       },
-      "verify": {
-        "title": "Tabbatar",
-        "description": "Kammala gajeren kiran tabbatar takardun shaida"
-      },
       "start": {
         "title": "Fara",
         "description": "Samu damar taronku kuma fara haɗuwa da abokan ciniki"
@@ -767,10 +763,6 @@
         "review": {
           "title": "Dubawa",
           "body": "Muna duba buƙatarka, yawanci cikin awa 24."
-        },
-        "verify": {
-          "title": "Tabbatarwa",
-          "body": "Gajeren kira don duba takardun shaida."
         },
         "start": {
           "title": "Fara",

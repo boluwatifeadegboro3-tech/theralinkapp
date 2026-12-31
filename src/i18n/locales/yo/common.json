@@ -712,10 +712,6 @@
         "title": "Àyẹ̀wò",
         "description": "Ẹgbẹ́ wa ń ṣàyẹ̀wò ìbéèrè rẹ (sábà láàrin ìṣẹ́jú, títí dé wákàtí 24)"
       },
-      "verify": {
-        "title": "Ìfọwọ́sí",
-        "description": "Parí ìpè ìfọwọ́sí ìwé-ẹ̀rí kúkúrú kan"
-      },
       "start": {
         "title": "Bẹ̀rẹ̀",
         "description": "Ní ààyè sí ilé-iṣẹ́ rẹ kí o sì bẹ̀rẹ̀ sísopọ̀ mọ́ àwọn alábàárà"
@@ -767,10 +763,6 @@
         "review": {
           "title": "Àtúnyẹ̀wò",
           "body": "A óò yẹ ìbéèrè rẹ wò, láàrin wákàtí 24 lọ́pọ̀ ìgbà."
-        },
-        "verify": {
-          "title": "Ìfìdímúlẹ̀",
-          "body": "Ìpè kúkúrú nípa àwọn ìwé-ẹ̀rí rẹ."
         },
         "start": {
           "title": "Bẹ̀rẹ̀",

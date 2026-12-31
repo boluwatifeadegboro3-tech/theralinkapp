@@ -729,10 +729,6 @@
         "title": "İnceleme",
         "description": "Ekibimiz başvurunuzu inceler (genellikle dakikalar içinde, en fazla 24 saat)"
       },
-      "verify": {
-        "title": "Doğrulama",
-        "description": "Kısa bir belge doğrulama görüşmesi tamamlayın"
-      },
       "start": {
         "title": "Başlayın",
         "description": "Konsolunuza erişin ve danışanlarla bağlantı kurmaya başlayın"
@@ -791,10 +787,6 @@
         "review": {
           "title": "İnceleme",
           "body": "Başvurunuzu genellikle 24 saat içinde inceliyoruz."
-        },
-        "verify": {
-          "title": "Doğrulama",
-          "body": "Yeterlilikler için kısa bir görüşme."
         },
         "start": {
           "title": "Başlayın",

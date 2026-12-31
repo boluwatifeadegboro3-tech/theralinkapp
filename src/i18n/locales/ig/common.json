@@ -712,10 +712,6 @@
         "title": "Nyocha",
         "description": "Otu anyị na-enyocha akwụkwọ arịrịọ gị (na-abụkarị n'ime nkeji, ruo awa 24)"
       },
-      "verify": {
-        "title": "Kwado",
-        "description": "Mezuo oku nkenke nkwenye akwụkwọ ikike"
-      },
       "start": {
         "title": "Malite",
         "description": "Nweta ohere ịbanye na console gị ma malite ijikọọ na ndị ahịa"
@@ -767,10 +763,6 @@
         "review": {
           "title": "Nnyocha akwụkwọ",
           "body": "Anyị na-enyocha akwụkwọ arịrịọ gị, ọ na-abụkarị n'ime awa 24."
-        },
-        "verify": {
-          "title": "Nkwado",
-          "body": "Oku dị mkpụmkpụ banyere akwụkwọ ikike."
         },
         "start": {
           "title": "Malite",

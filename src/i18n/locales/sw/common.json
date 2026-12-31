@@ -712,10 +712,6 @@
         "title": "Ukaguzi",
         "description": "Timu yetu inakagua ombi lako (kwa kawaida ndani ya dakika, hadi masaa 24)"
       },
-      "verify": {
-        "title": "Thibitisha",
-        "description": "Kamilisha simu fupi ya uthibitisho wa sifa"
-      },
       "start": {
         "title": "Anza",
         "description": "Fikia dashibodi yako na anza kuunganika na wateja"
@@ -767,10 +763,6 @@
         "review": {
           "title": "Ukaguzi",
           "body": "Tunakagua ombi lako, kwa kawaida ndani ya saa 24."
-        },
-        "verify": {
-          "title": "Thibitisha",
-          "body": "Simu fupi ya kuthibitisha sifa zako."
         },
         "start": {
           "title": "Anza",

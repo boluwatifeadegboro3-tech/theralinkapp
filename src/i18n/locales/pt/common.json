@@ -731,10 +731,6 @@
         "title": "Análise",
         "description": "Nossa equipe analisa sua candidatura (geralmente em minutos, em até 24 horas)"
       },
-      "verify": {
-        "title": "Verificação",
-        "description": "Complete uma breve chamada de verificação de credenciais"
-      },
       "start": {
         "title": "Início",
         "description": "Acesse seu console e comece a se conectar com clientes"
@@ -791,10 +787,6 @@
         "review": {
           "title": "Análise",
           "body": "Analisamos sua candidatura, geralmente em até 24 horas."
-        },
-        "verify": {
-          "title": "Verificação",
-          "body": "Uma breve chamada sobre credenciais."
         },
         "start": {
           "title": "Início",

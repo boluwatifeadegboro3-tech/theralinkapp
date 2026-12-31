@@ -733,10 +733,6 @@
         "title": "Rozpatrzenie",
         "description": "Nasz zespół rozpatruje Twój wniosek (zwykle w ciągu kilku minut, maksymalnie do 24 godzin)"
       },
-      "verify": {
-        "title": "Weryfikacja",
-        "description": "Odbądź krótką rozmowę weryfikacyjną dotyczącą kwalifikacji"
-      },
       "start": {
         "description": "Uzyskaj dostęp do swojej konsoli i zacznij łączyć się z klientami",
         "title": "Zacznij"
@@ -793,10 +789,6 @@
         "review": {
           "title": "Ocena",
           "body": "Sprawdzamy zgłoszenie, zwykle w ciągu 24 godzin."
-        },
-        "verify": {
-          "title": "Weryfikacja",
-          "body": "Krótka rozmowa o kwalifikacjach."
         },
         "start": {
           "title": "Zacznij",

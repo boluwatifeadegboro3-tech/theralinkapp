@@ -680,10 +680,6 @@
         "title": "Tinjau",
         "description": "Tim kami meninjau aplikasi Anda (biasanya dalam hitungan menit, paling lambat 24 jam)"
       },
-      "verify": {
-        "title": "Verifikasi",
-        "description": "Selesaikan panggilan verifikasi kredensial singkat"
-      },
       "start": {
         "title": "Mulai",
         "description": "Akses konsol Anda dan mulai terhubung dengan klien"
@@ -740,10 +736,6 @@
         "review": {
           "title": "Tinjauan",
           "body": "Kami memeriksa lamaran Anda, biasanya dalam 24 jam."
-        },
-        "verify": {
-          "title": "Verifikasi",
-          "body": "Panggilan singkat untuk memeriksa kredensial."
         },
         "start": {
           "title": "Mulai",
