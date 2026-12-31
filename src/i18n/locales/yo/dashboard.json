@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "A Kò Lè Fi Pamọ́",
     "saveErrorFallback": "Jọ̀wọ́ gbìyànjú padà."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Ń Dúró De Onímọ̀-Ìtọ́jú",
-    "waitingOn_other": "Ń Dúró De Àwọn Onímọ̀-Ìtọ́jú",
-    "requestsSent_one": "O ti fi ìbéèrè 1 ránṣẹ́ tí a kò tí ì dáhùn sí.",
-    "requestsSent_other": "O ti fi ìbéèrè {{count}} ránṣẹ́ tí a kò tí ì dáhùn sí."
-  },
   "day14RecheckModal": {
     "eyebrow": "Ọ̀sẹ̀ Méjì Nínú",
     "title": "Kí Ló Yí Padà Ní Ọ̀sẹ̀ Méjì Tí Ó Kọjá?",

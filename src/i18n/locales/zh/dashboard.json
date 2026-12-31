@@ -2122,12 +2122,6 @@
     "saveErrorTitle": "保存失败",
     "saveErrorFallback": "请重试。"
   },
-  "connectionsCard": {
-    "waitingOn_one": "正在等待一位治疗师回应",
-    "waitingOn_other": "正在等待几位治疗师回应",
-    "requestsSent_one": "您发送的 1 条请求尚未得到回应。",
-    "requestsSent_other": "您发送的 {{count}} 条请求尚未得到回应。"
-  },
   "day14RecheckModal": {
     "eyebrow": "两周过去了",
     "title": "过去两周有什么变化吗？",

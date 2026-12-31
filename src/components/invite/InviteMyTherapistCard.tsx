@@ -1,70 +1,21 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Send, RotateCw, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { supabase } from '@/integrations/supabase/client';
-import { invokeFn } from '@/lib/invokeFn';
-import { useAuth } from '@/lib/auth';
 import { useSay } from '@/i18n/plain';
-import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
-import { inviteErrorCode, inviteErrorText } from '@/lib/therapistInviteErrors';
+import { useTherapistInvites, INVITE_STATUS_LABEL } from '@/hooks/useTherapistInvites';
 
-type Invite = { id: string; therapist_name: string | null; therapist_email: string; status: string; created_at: string; sharing_agreement_id?: string | null };
-
-const STATUS_LABEL: Record<string, string> = { sent: 'Sent', awaiting_approval: 'Waiting for their approval', accepted: 'Accepted' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }) {
   const say = useSay();
   const navigate = useNavigate();
-  const { user } = useAuth();
-  const { toast } = useToast();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
-  const [busy, setBusy] = useState<string | null>(null);
-  const [invites, setInvites] = useState<Invite[]>([]);
-
-  const load = useCallback(async () => {
-    if (!user) return;
-    const { data } = await supabase
-      .from('client_therapist_invites')
-      .select('id, therapist_name, therapist_email, status, created_at, sharing_agreement_id')
-      .eq('client_user_id', user.id)
-      .in('status', ['sent', 'awaiting_approval', 'accepted'])
-      .order('created_at', { ascending: false })
-      .limit(5);
-    setInvites((data as Invite[]) ?? []);
-  }, [user]);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- loads invites from the server on mount; state is set when the request resolves
-  useEffect(() => { void load(); }, [load]);
-
-  const send = async (resendInviteId: string) => {
-    setBusy(resendInviteId);
-    const { data, error } = await invokeFn<{ emailSent?: boolean; joinUrl?: string; error?: string }>('send-client-therapist-invite',
-      { resendInviteId });
-    setBusy(null);
-    if (error || data?.error) {
-      toast({ title: say('Not sent'), description: inviteErrorText(say, await inviteErrorCode(data, error)), variant: 'destructive' });
-      return;
-    }
-    toast({
-      title: data?.emailSent === true ? say('Invitation emailed again') : say('Invitation saved, email not sent'),
-      description: data?.emailSent === true ? say("We'll let you know when they join.") : say('The email could not be sent. Your invitation is saved; please check their email address and try again.'),
-      variant: data?.emailSent === true ? 'default' : 'destructive',
-    });
-    void load();
-  };
-
-  const cancel = async (id: string) => {
-    setBusy(id);
-    const { error } = await supabase.from('client_therapist_invites').update({ status: 'cancelled' }).eq('id', id);
-    if (error) toast({ title: say("Couldn't cancel the invitation"), description: say('Please try again.'), variant: 'destructive' });
-    setBusy(null);
-    void load();
-  };
+  const { invites, busy, sendAgain, cancel } = useTherapistInvites();
 
   return (
     <div className={compact ? 'space-y-4' : 'rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-4'}>
@@ -81,12 +32,12 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
             <li key={inv.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-border/60 bg-background px-3 py-2.5">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-foreground">{inv.therapist_name || inv.therapist_email}</p>
-                <p className="text-xs text-muted-foreground">{say(STATUS_LABEL[inv.status] ?? inv.status)}</p>
+                <p className="text-xs text-muted-foreground">{say(INVITE_STATUS_LABEL[inv.status] ?? inv.status)}</p>
               </div>
               {inv.status === 'sent' && (
                 <>
-                  {inv.sharing_agreement_id && <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => send(inv.id)}><RotateCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />{say('Send again')}</Button>}
-                  <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => cancel(inv.id)} aria-label={say('Cancel invitation to {{name}}', { name: inv.therapist_name || inv.therapist_email })}><X className="h-3.5 w-3.5" aria-hidden="true" /></Button>
+                  {inv.sharing_agreement_id && <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => void sendAgain(inv.id)}><RotateCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />{say('Send again')}</Button>}
+                  <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => void cancel(inv.id)} aria-label={say('Cancel invitation to {{name}}', { name: inv.therapist_name || inv.therapist_email })}><X className="h-3.5 w-3.5" aria-hidden="true" /></Button>
                 </>
               )}
             </li>

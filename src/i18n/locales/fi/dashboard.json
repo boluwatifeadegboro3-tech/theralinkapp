@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "Tallentaminen epäonnistui",
     "saveErrorFallback": "Yritä uudelleen."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Odottaa terapeutin vastausta",
-    "waitingOn_other": "Odottaa terapeuttien vastausta",
-    "requestsSent_one": "Olet lähettänyt 1 pyynnön, johon ei ole vielä vastattu.",
-    "requestsSent_other": "Olet lähettänyt {{count}} pyyntöä, joihin ei ole vielä vastattu."
-  },
   "day14RecheckModal": {
     "eyebrow": "Kaksi viikkoa takana",
     "title": "Mikä on muuttunut kahden viime viikon aikana?",

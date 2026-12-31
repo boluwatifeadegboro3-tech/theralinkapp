@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "సేవ్ చేయలేకపోయాము",
     "saveErrorFallback": "దయచేసి మళ్ళీ ప్రయత్నించండి."
   },
-  "connectionsCard": {
-    "waitingOn_one": "థెరపిస్ట్ కోసం వేచి ఉంది",
-    "waitingOn_other": "థెరపిస్టుల కోసం వేచి ఉంది",
-    "requestsSent_one": "మీరు పంపిన 1 అభ్యర్థనకు ఇంకా సమాధానం రాలేదు.",
-    "requestsSent_other": "మీరు పంపిన {{count}} అభ్యర్థనలకు ఇంకా సమాధానం రాలేదు."
-  },
   "day14RecheckModal": {
     "eyebrow": "రెండు వారాలు అయింది",
     "title": "గత రెండు వారాల్లో ఏమి మారింది?",

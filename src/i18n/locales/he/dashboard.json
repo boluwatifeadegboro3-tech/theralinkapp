@@ -2178,14 +2178,6 @@
     "saveErrorTitle": "לא ניתן היה לשמור",
     "saveErrorFallback": "נסו שוב."
   },
-  "connectionsCard": {
-    "waitingOn_one": "ממתינים למטפל/ת",
-    "waitingOn_other": "ממתינים למטפלים",
-    "requestsSent_one": "שלחתם בקשה אחת שעדיין לא נענתה.",
-    "requestsSent_other": "שלחתם {{count}} בקשות שעדיין לא נענו.",
-    "waitingOn_two": "ממתינים למטפלים",
-    "requestsSent_two": "שלחתם {{count}} בקשות שעדיין לא נענו."
-  },
   "day14RecheckModal": {
     "eyebrow": "שבועיים פנימה",
     "title": "מה השתנה בשבועיים האחרונים?",

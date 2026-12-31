@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "Ba a iya ajiyewa ba",
     "saveErrorFallback": "Don Allah a sake gwadawa."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Ana jiran mai ba da shawarwarin kwantar da hankali",
-    "waitingOn_other": "Ana jiran masu ba da shawarwarin kwantar da hankali",
-    "requestsSent_one": "Ka aika buƙata 1 wacce har yanzu ba a amsa ba.",
-    "requestsSent_other": "Ka aika buƙatu {{count}} waɗanda har yanzu ba a amsa ba."
-  },
   "day14RecheckModal": {
     "eyebrow": "Makonni Biyu A Ciki",
     "title": "Me ya canza a makonni biyu na ƙarshe?",

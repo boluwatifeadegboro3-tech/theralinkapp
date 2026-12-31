@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "Kunne ikke gemme",
     "saveErrorFallback": "Prøv venligst igen."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Venter på en terapeut",
-    "waitingOn_other": "Venter på terapeuter",
-    "requestsSent_one": "Du har sendt 1 anmodning, der endnu ikke er besvaret.",
-    "requestsSent_other": "Du har sendt {{count}} anmodninger, der endnu ikke er besvaret."
-  },
   "day14RecheckModal": {
     "eyebrow": "To uger inde",
     "title": "Hvad har ændret sig de sidste to uger?",

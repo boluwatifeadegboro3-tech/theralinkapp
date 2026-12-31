@@ -2119,12 +2119,6 @@
     "saveErrorTitle": "Không thể lưu",
     "saveErrorFallback": "Vui lòng thử lại."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Đang chờ một chuyên gia trị liệu",
-    "waitingOn_other": "Đang chờ các chuyên gia trị liệu",
-    "requestsSent_one": "Bạn đã gửi 1 yêu cầu chưa được trả lời.",
-    "requestsSent_other": "Bạn đã gửi {{count}} yêu cầu chưa được trả lời."
-  },
   "day14RecheckModal": {
     "eyebrow": "Hai tuần rồi",
     "title": "Điều gì đã thay đổi trong hai tuần qua?",

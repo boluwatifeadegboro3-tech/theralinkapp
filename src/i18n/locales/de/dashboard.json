@@ -2122,12 +2122,6 @@
     "saveErrorTitle": "Konnte nicht gespeichert werden",
     "saveErrorFallback": "Bitte versuchen Sie es erneut."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Wartet auf einen Therapeuten",
-    "waitingOn_other": "Wartet auf Therapeuten",
-    "requestsSent_one": "Sie haben 1 Anfrage gesendet, die noch nicht beantwortet wurde.",
-    "requestsSent_other": "Sie haben {{count}} Anfragen gesendet, die noch nicht beantwortet wurden."
-  },
   "day14RecheckModal": {
     "eyebrow": "Nach zwei Wochen",
     "title": "Was hat sich in den letzten zwei Wochen verändert?",

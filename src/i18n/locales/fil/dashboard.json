@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "Hindi ma-save",
     "saveErrorFallback": "Pakisubukang muli."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Naghihintay sa isang therapist",
-    "waitingOn_other": "Naghihintay sa mga therapist",
-    "requestsSent_one": "Nagpadala ka ng 1 kahilingan na hindi pa nasasagot.",
-    "requestsSent_other": "Nagpadala ka ng {{count}} kahilingan na hindi pa nasasagot."
-  },
   "day14RecheckModal": {
     "eyebrow": "Dalawang linggo na",
     "title": "Ano ang nagbago sa nakalipas na dalawang linggo?",

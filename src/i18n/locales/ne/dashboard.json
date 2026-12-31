@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "सुरक्षित गर्न सकिएन",
     "saveErrorFallback": "कृपया फेरि प्रयास गर्नुहोस्।"
   },
-  "connectionsCard": {
-    "waitingOn_one": "थेरापिस्टको प्रतीक्षामा",
-    "waitingOn_other": "थेरापिस्टहरूको प्रतीक्षामा",
-    "requestsSent_one": "तपाईंले पठाउनुभएको 1 अनुरोधको अहिलेसम्म जवाफ आएको छैन।",
-    "requestsSent_other": "तपाईंले पठाउनुभएका {{count}} अनुरोधहरूको अहिलेसम्म जवाफ आएको छैन।"
-  },
   "day14RecheckModal": {
     "eyebrow": "दुई हप्तापछि",
     "title": "पछिल्ला दुई हप्तामा के बदलियो?",

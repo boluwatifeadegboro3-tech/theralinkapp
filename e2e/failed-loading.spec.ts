@@ -42,7 +42,7 @@ async function open(page: Page, role: 'user' | 'therapist', route: string, broke
 const failed = (page: Page) => page.getByRole('alert').filter({ has: page.getByRole('button', { name: /try again/i }) }).first();
 
 const CLIENT_SCREENS: { route: string; broken: string[]; untrue: RegExp }[] = [
-  { route: '/my-therapist', broken: ['therapist_clients'], untrue: /no therapist connected/i },
+  { route: '/my-therapist', broken: ['therapist_clients'], untrue: /someone in your corner/i },
   { route: '/progress', broken: ['check_ins'], untrue: /starts with one check-in/i },
   { route: '/memory', broken: ['check_ins', 'captured_moments', 'user_memory_facts'], untrue: /nothing yet|will show here/i },
   { route: '/saved', broken: ['user_tool_entries'], untrue: /nothing in progress/i },

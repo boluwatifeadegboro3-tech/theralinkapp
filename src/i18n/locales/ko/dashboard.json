@@ -2121,12 +2121,6 @@
     "saveErrorTitle": "저장하지 못했습니다",
     "saveErrorFallback": "다시 시도해 주세요."
   },
-  "connectionsCard": {
-    "waitingOn_one": "치료사 응답 대기 중",
-    "waitingOn_other": "치료사들 응답 대기 중",
-    "requestsSent_one": "아직 응답받지 못한 요청 1건을 보냈습니다.",
-    "requestsSent_other": "아직 응답받지 못한 요청 {{count}}건을 보냈습니다."
-  },
   "day14RecheckModal": {
     "eyebrow": "2주가 지났어요",
     "title": "지난 2주 동안 무엇이 달라졌나요?",

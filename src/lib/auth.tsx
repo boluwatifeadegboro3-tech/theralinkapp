@@ -231,6 +231,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
           // New-device sign-in email disabled per product decision.
         } else {
+          setMfaOwedFactor(null);
           inviteAttachedRef.current = false;
           profileLoadedForRef.current = null;
           setProfile(null);
@@ -546,7 +547,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             if (!res.error) setMfaOwedFactor(null);
             return res;
           }}
-          onSignOut={() => { setMfaOwedFactor(null); void signOut(); }}
+          // The lock stays up until the session has really ended.
+          onSignOut={() => void signOut()}
+          onWriteToUs={() => void signOut().then(() => window.location.assign('/contact'))}
         />
       ) : children}
     </AuthContext.Provider>

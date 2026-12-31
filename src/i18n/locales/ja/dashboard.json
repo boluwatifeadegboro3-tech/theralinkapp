@@ -2122,12 +2122,6 @@
     "saveErrorTitle": "保存できませんでした",
     "saveErrorFallback": "もう一度お試しください。"
   },
-  "connectionsCard": {
-    "waitingOn_one": "セラピストの返答待ちです",
-    "waitingOn_other": "セラピストの返答待ちです",
-    "requestsSent_one": "まだ返答のないリクエストを1件送信しています。",
-    "requestsSent_other": "まだ返答のないリクエストを{{count}}件送信しています。"
-  },
   "day14RecheckModal": {
     "eyebrow": "2週間が経ちました",
     "title": "この2週間で、何が変わりましたか？",

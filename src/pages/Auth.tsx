@@ -15,6 +15,7 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useAnalytics } from '@/hooks/useAnalytics';
+import { CodeEntry } from '@/components/auth/CodeEntry';
 import { AuthPhotoFrame } from '@/components/auth/AuthPhotoFrame';
 import { CheckInbox } from '@/components/auth/CheckInbox';
 import { LanguageSelector } from '@/components/LanguageSelector';
@@ -93,13 +94,12 @@ export default function Auth() {
   const [rememberMe, setRememberMe] = useState(true);
   const [referralCode] = useState(() => localStorage.getItem(REFERRAL_CODE_KEY) || '');
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
-  const [mfaCode, setMfaCode] = useState('');
   const [checkingMfa, setCheckingMfa] = useState(false);
   // The first screen only offers Google, Apple or email. Invite links that
   // already carry an email go straight to the email form.
   const [showEmail, setShowEmail] = useState(() => !!searchParams.get('email') || !!savedPasswordFor);
 
-  const { signIn, signUp, verifyMfa, user, userRole, profile, loading: authLoading } = useAuth();
+  const { signIn, signUp, verifyMfa, signOut, user, userRole, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { track } = useAnalytics();
@@ -396,21 +396,6 @@ export default function Auth() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
-    if (mfaFactorId) {
-      if (!/^\d{6}$/.test(mfaCode)) {
-        toast({ title: t('authPage.mfa.enterSixDigitCode'), variant: 'destructive' });
-        return;
-      }
-      setLoading(true);
-      const { error } = await verifyMfa(mfaFactorId, mfaCode);
-      setLoading(false);
-      if (error) {
-        toast({ title: t('authPage.mfa.codeNotAccepted'), description: t('authPage.mfa.checkAuthenticatorApp'), variant: 'destructive' });
-      } else {
-        setMfaFactorId(null);
-      }
-      return;
-    }
     if (!validateForm()) return;
     setLoading(true);
     try {
@@ -477,7 +462,7 @@ export default function Auth() {
                 : t('errors.generic'));
         } else if (mfaRequired && factorId) {
           setMfaFactorId(factorId);
-          setMfaCode('');
+         
         } else {
           if (!rememberMe) localStorage.setItem('theralink_session_only', 'true');
           else localStorage.removeItem('theralink_session_only');
@@ -751,11 +736,11 @@ export default function Auth() {
   }
 
   // ── Email form: split layout on desktop, stacked on mobile ──
-  const wrongPassword = credentialsFailed && mode === 'login' && !mfaFactorId;
+  const wrongPassword = credentialsFailed && mode === 'login';
   return (
     <AuthPhotoFrame
       onBack={() => {
-        if (mfaFactorId) { setMfaFactorId(null); setMfaCode(''); return; }
+        if (mfaFactorId) { setMfaFactorId(null); return; }
         // Back to the form as they left it, so a mistyped address is quick to fix.
         if (confirmEmailSentTo) { setConfirmEmailSentTo(null); setFormError(null); return; }
         if (linkSentTo) { setLinkSentTo(null); setFormError(null); return; }
@@ -764,7 +749,16 @@ export default function Auth() {
         navigate('/');
       }}
     >
-        {confirmEmailSentTo ? (
+        {mfaFactorId ? (
+          <CodeEntry
+            onVerify={async (code) => {
+              const res = await verifyMfa(mfaFactorId, code);
+              if (!res.error) setMfaFactorId(null);
+              return res;
+            }}
+            onWriteToUs={() => void signOut().then(() => navigate('/contact'))}
+          />
+        ) : confirmEmailSentTo ? (
           <CheckInbox
             key="confirm"
             problem={formError}
@@ -774,7 +768,7 @@ export default function Auth() {
               strong: (words) => <strong className="block break-words font-semibold text-foreground"><bdi>{words}</bdi></strong>,
             })}
           />
-        ) : linkSentTo && (mode === 'login' || mode === 'reset') && !mfaFactorId ? (
+        ) : linkSentTo && (mode === 'login' || mode === 'reset') ? (
           <CheckInbox
             message={<>
               {t('authPage.linkOnItsWay')}{' '}
@@ -795,31 +789,29 @@ export default function Auth() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {!mfaFactorId && (
-              <div className="space-y-2">
-                <Label htmlFor="email">{t('login.email')}</Label>
-                <div className="relative">
-                  <Input
-                    ref={emailRef}
-                    id="email"
-                    type="email"
-                    autoComplete={mode === 'signup' ? 'email' : 'username'}
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    aria-invalid={!!errors.email}
-                    aria-describedby={errors.email ? 'email-error' : undefined}
-                    placeholder={t('login.emailPlaceholder')}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className={cn(authField, errors.email && 'border-destructive')}
-                    required
-                  />
-                </div>
-                {errors.email && <p id="email-error" role="alert" className="text-sm text-destructive">{say(errors.email)}</p>}
+            <div className="space-y-2">
+              <Label htmlFor="email">{t('login.email')}</Label>
+              <div className="relative">
+                <Input
+                  ref={emailRef}
+                  id="email"
+                  type="email"
+                  autoComplete={mode === 'signup' ? 'email' : 'username'}
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? 'email-error' : undefined}
+                  placeholder={t('login.emailPlaceholder')}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className={cn(authField, errors.email && 'border-destructive')}
+                  required
+                />
               </div>
-            )}
+              {errors.email && <p id="email-error" role="alert" className="text-sm text-destructive">{say(errors.email)}</p>}
+            </div>
 
-            {!mfaFactorId && (mode === 'login' || mode === 'signup') && (
+            {(mode === 'login' || mode === 'signup') && (
               <div className="space-y-2">
                 <Label htmlFor="password">
                   {t('login.password')}
@@ -862,26 +854,8 @@ export default function Auth() {
               </div>
             )}
 
-            {mfaFactorId && (
-              <div className="space-y-2">
-                <Label htmlFor="mfa-code">{t('authPage.mfa.verificationCode')}</Label>
-                <Input
-                  id="mfa-code"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  maxLength={6}
-                  value={mfaCode}
-                  onChange={(event) => setMfaCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
-                  placeholder="000000"
-                  className="text-center text-lg tracking-[0.35em]"
-                  autoFocus
-                  required
-                />
-                <p className="text-sm text-muted-foreground">{t('authPage.mfa.enterCodeFromApp')}</p>
-              </div>
-            )}
 
-            {mode === 'login' && !mfaFactorId && !wrongPassword && (
+            {mode === 'login' && !wrongPassword && (
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <Checkbox
@@ -933,11 +907,10 @@ export default function Auth() {
               {loading
                 ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })
                 : mode === 'reset' ? t('reset.submit')
-                : mfaFactorId ? t('authPage.mfa.verifyAndContinue')
                 : mode === 'signup' ? t('signup.submit')
                 : t('login.submit')}
             </Button>
-            {mode === 'login' && !mfaFactorId && (
+            {mode === 'login' && (
               <Button
                 type="button"
                 variant="outline"

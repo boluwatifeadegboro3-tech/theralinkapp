@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "Kunne ikke lagre",
     "saveErrorFallback": "Vennligst prøv igjen."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Venter på en terapeut",
-    "waitingOn_other": "Venter på terapeuter",
-    "requestsSent_one": "Du har sendt 1 forespørsel som ikke er besvart ennå.",
-    "requestsSent_other": "Du har sendt {{count}} forespørsler som ikke er besvart ennå."
-  },
   "day14RecheckModal": {
     "eyebrow": "To uker inn",
     "title": "Hva har endret seg de siste to ukene?",

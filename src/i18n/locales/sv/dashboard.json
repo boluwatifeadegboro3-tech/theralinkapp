@@ -2168,12 +2168,6 @@
     "saveErrorTitle": "Det gick inte att spara",
     "saveErrorFallback": "Försök igen."
   },
-  "connectionsCard": {
-    "waitingOn_one": "Väntar på en terapeut",
-    "waitingOn_other": "Väntar på terapeuter",
-    "requestsSent_one": "Du har skickat 1 förfrågan som inte har besvarats än.",
-    "requestsSent_other": "Du har skickat {{count}} förfrågningar som inte har besvarats än."
-  },
   "day14RecheckModal": {
     "eyebrow": "Två veckor in",
     "title": "Vad har förändrats de senaste två veckorna?",
