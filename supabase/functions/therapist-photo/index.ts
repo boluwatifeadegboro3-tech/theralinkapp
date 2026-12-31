@@ -3,7 +3,7 @@
 // opening an invitation has no account yet, so the invitation link itself is
 // what proves they were invited. Only a photo link is ever returned.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { z } from "npm:zod@3";
+import { z } from "npm:zod@^4.6.7";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
