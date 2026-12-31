@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { addDays } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
+import { joinPath } from '@/lib/organisationDraft';
 
 export interface InviteCode {
   id: string;
@@ -19,7 +20,7 @@ export const codeWorks = (c: InviteCode) =>
   !(c.expires_at && new Date(c.expires_at) < new Date()) && !(c.uses_remaining !== null && c.uses_remaining <= 0);
 
 /** Opens the join page with the code already filled in. */
-export const inviteLink = (code: string) => `${window.location.origin}/enterprise/setup?join=1&code=${encodeURIComponent(code)}`;
+export const inviteLink = (code: string) => `${window.location.origin}${joinPath(code)}`;
 
 export function useInviteCodes(organizationId: string) {
   const [codes, setCodes] = useState<InviteCode[] | null>(null);

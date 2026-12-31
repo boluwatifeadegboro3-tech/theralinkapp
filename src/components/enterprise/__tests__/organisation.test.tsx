@@ -65,15 +65,22 @@ describe('Organisation home', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
   });
 
-  it('starts with three steps and moves on once a code exists', async () => {
+  it('makes the first code by itself, once, and shows it ready to share', async () => {
+    vi.stubGlobal('crypto', { getRandomValues: (a: Uint32Array) => a });
     tables.org_invite_codes = { data: [], error: null };
-    const { container, unmount } = render(<OrgFirstDay organization={org} onPeople={none} onMore={none} />);
+    const { unmount } = render(<OrgFirstDay organization={org} onPeople={none} onMore={none} />);
+    // The made code is not in this made-up store, so the button stays as the way to try again.
     expect(await screen.findByRole('button', { name: 'Create invite code' })).toBeInTheDocument();
-    expect(await axe(container)).toHaveNoViolations();
+    expect(writes.filter(([table, kind]) => table === 'org_invite_codes' && kind === 'insert')).toHaveLength(1);
     unmount();
     tables.org_invite_codes = { data: [code], error: null };
-    render(<OrgFirstDay organization={org} onPeople={none} onMore={none} />);
-    expect(await screen.findByRole('button', { name: 'Add your support line' })).toBeInTheDocument();
+    const { container } = render(<OrgFirstDay organization={org} onPeople={none} onMore={none} />);
+    expect(await screen.findByText('NORTH4821XYZ')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Add your support line/ })).toBeInTheDocument();
+    expect(writes).toHaveLength(1);
+    expect(await axe(container)).toHaveNoViolations();
+    vi.unstubAllGlobals();
   });
 });
 
@@ -111,12 +118,22 @@ describe('Organisation people', () => {
 
 describe('Organisation insights', () => {
   it('shows weeks and teams, and hides small teams', async () => {
-    const { container } = render(<OrgInsightsTab organizationId="o" organizationName="Northbridge" />);
+    const { container } = render(<OrgInsightsTab organizationId="o" organizationName="Northbridge" onInvite={none} />);
     expect(await screen.findByText('Up from 3 to 5 over 3 weeks')).toBeInTheDocument();
     expect(await screen.findByText('50% active')).toBeInTheDocument();
     expect(screen.getByText('Too small to show (under 5 people)')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '8 wks' })).toHaveAttribute('aria-pressed', 'true');
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('says there is nothing yet instead of a page of zeros', async () => {
+    rpc.mockImplementation((fn: string) => Promise.resolve({ data: fn === 'org_team_activity' ? [] : weeks.map((w) => ({ ...w, active_members: 0, check_ins: 0, tools_completed: 0 })), error: null }));
+    const invite = vi.fn();
+    const { container } = render(<OrgInsightsTab organizationId="o" organizationName="Northbridge" onInvite={invite} />);
+    expect(await screen.findByRole('heading', { name: 'Nothing to show yet' })).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(screen.getByRole('button', { name: 'Invite people' }));
+    expect(invite).toHaveBeenCalled();
   });
 });
 

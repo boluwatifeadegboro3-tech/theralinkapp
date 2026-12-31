@@ -2786,8 +2786,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink is geen medisch hulpmiddel en stelt geen diagnoses en behandelt geen aandoeningen. Scores van vragenlijsten zijn indicatief en moeten worden geïnterpreteerd door een gekwalificeerde professional.",
   "Checked in today: yes": "Vandaag ingecheckt: ja",
   "Checked in today: not yet": "Vandaag ingecheckt: nog niet",
-  "Failed to verify payment": "De betaling kon niet worden geverifieerd",
-  "Failed to create organization": "De organisatie kon niet worden aangemaakt",
   "Big changes": "Grote veranderingen",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "Korte stappen die {{therapistName}} je stuurt, plus je eigen stappen voor elke dag.",
   "Open {{title}} website (opens in new tab)": "Website van {{title}} openen (opent in nieuw tabblad)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Je hebt hier nog geen therapeut. Als je met iemand verbinding maakt, is dit wat diegene zou kunnen zien. Je kunt het altijd aanpassen.",
   "Clients can ask for any hour inside these times.": "Cliënten kunnen elk uur binnen deze tijden aanvragen.",
   "No hours yet": "Nog geen tijden",
-  "Create account": "Account maken"
+  "Create account": "Account maken",
+  "You are invited": "U bent uitgenodigd",
+  "Create an account to join": "Maak een account om mee te doen",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "U hebt een account nodig om uw organisatie te beheren. Uw antwoorden zijn bewaard en hierna komt de betaling.",
+  "Your payment <em>went through</em>": "Uw betaling <em>is gelukt</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "We stellen uw organisatie nog in. Dit kan een paar minuten duren. U hoeft niet opnieuw te betalen.",
+  "Check again": "Opnieuw controleren",
+  "Nothing to show yet": "Nog niets te laten zien",
+  "Totals appear here once your people join and start using Theralink.": "Hier verschijnen totalen zodra uw mensen meedoen en Theralink gaan gebruiken."
 }

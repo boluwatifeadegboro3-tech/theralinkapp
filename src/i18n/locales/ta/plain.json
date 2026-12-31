@@ -3632,8 +3632,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink ஒரு மருத்துவச் சாதனம் அல்ல; எந்த நோய்நிலையையும் கண்டறிவதோ அதற்குச் சிகிச்சை அளிப்பதோ இல்லை. மதிப்பீட்டு மதிப்பெண்கள் ஒரு குறிப்பை மட்டுமே தருகின்றன; தகுதி பெற்ற நிபுணரே அவற்றை விளக்க வேண்டும்.",
   "Checked in today: yes": "இன்று செக்-இன் செய்தீர்கள்: ஆம்",
   "Checked in today: not yet": "இன்று செக்-இன் செய்தீர்கள்: இன்னும் இல்லை",
-  "Failed to verify payment": "கட்டணத்தைச் சரிபார்க்க முடியவில்லை",
-  "Failed to create organization": "நிறுவனத்தை உருவாக்க முடியவில்லை",
   "Big changes": "பெரிய மாற்றங்கள்",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "{{therapistName}} உங்களுக்கு அனுப்பும் சிறிய படிகளும், ஒவ்வொரு நாளுக்குமான உங்கள் சொந்தப் படிகளும்.",
   "Open {{title}} website (opens in new tab)": "{{title}} இணையதளத்தைத் திற (புதிய தாவலில் திறக்கும்)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "இங்கே உங்களுக்கு இன்னும் சிகிச்சையாளர் இல்லை. ஒருவருடன் இணைந்தால், அவர் இவற்றைப் பார்க்க முடியும். இதை எப்போது வேண்டுமானாலும் மாற்றலாம்.",
   "Clients can ask for any hour inside these times.": "வாடிக்கையாளர்கள் இந்த நேரங்களுக்குள் எந்த மணிநேரத்தையும் கேட்கலாம்.",
   "No hours yet": "இன்னும் நேரங்கள் இல்லை",
-  "Create account": "கணக்கை உருவாக்கு"
+  "Create account": "கணக்கை உருவாக்கு",
+  "You are invited": "உங்களுக்கு அழைப்பு வந்துள்ளது",
+  "Create an account to join": "சேர கணக்கை உருவாக்குங்கள்",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "உங்கள் நிறுவனத்தைக் கவனிக்க ஒரு கணக்கு தேவை. உங்கள் பதில்கள் சேமிக்கப்பட்டுள்ளன, அடுத்தது கட்டணம்.",
+  "Your payment <em>went through</em>": "உங்கள் கட்டணம் <em>செலுத்தப்பட்டது</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "உங்கள் நிறுவனத்தை இன்னும் அமைத்துக்கொண்டிருக்கிறோம். இதற்குச் சில நிமிடங்கள் ஆகலாம். மீண்டும் கட்டணம் செலுத்த வேண்டியதில்லை.",
+  "Check again": "மீண்டும் சரிபார்க்கவும்",
+  "Nothing to show yet": "இன்னும் காட்ட எதுவும் இல்லை",
+  "Totals appear here once your people join and start using Theralink.": "உங்கள் மக்கள் சேர்ந்து Theralink பயன்படுத்தத் தொடங்கியதும் மொத்த எண்ணிக்கைகள் இங்கே தோன்றும்."
 }

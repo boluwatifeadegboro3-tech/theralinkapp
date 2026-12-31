@@ -3231,8 +3231,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink 不是医疗器械，不诊断也不治疗任何疾病。评估得分仅供参考，应由有资质的专业人士解读。",
   "Checked in today: yes": "今天已签到：是",
   "Checked in today: not yet": "今天已签到：还没有",
-  "Failed to verify payment": "无法验证付款",
-  "Failed to create organization": "无法创建机构",
   "Big changes": "重大变化",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "{{therapistName}} 发给你的简短步骤，以及你自己每天的步骤。",
   "Open {{title}} website (opens in new tab)": "打开 {{title}} 网站（在新标签页中打开）",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "你在这里还没有治疗师。如果你与治疗师建立连接，这些就是对方可能看到的内容。你可以随时更改。",
   "Clients can ask for any hour inside these times.": "客户可以申请这些时段内的任意一小时。",
   "No hours yet": "还没有时间",
-  "Create account": "创建账号"
+  "Create account": "创建账号",
+  "You are invited": "您收到了邀请",
+  "Create an account to join": "创建账号并加入",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "管理机构需要一个账号。您填写的内容已保留，接下来是付款。",
+  "Your payment <em>went through</em>": "您的付款<em>已成功</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "我们仍在设置您的机构，可能需要几分钟。无需再次付款。",
+  "Check again": "再次查看",
+  "Nothing to show yet": "暂无内容可显示",
+  "Totals appear here once your people join and start using Theralink.": "成员加入并开始使用 Theralink 后，总数会显示在这里。"
 }

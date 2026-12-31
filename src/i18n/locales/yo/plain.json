@@ -2769,8 +2769,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink kì í ṣe ohun èlò ìṣègùn, kì í sì í ṣe àyẹ̀wò àìsàn tàbí tọ́jú àìsàn kankan. Nọ́ńbà àyẹ̀wò jẹ́ ìtọ́kasí lásán, amọṣẹ́dunjú tó kúnjú ìwọ̀n ló yẹ kó túmọ̀ wọn.",
   "Checked in today: yes": "Ìyẹ̀wò-ìpò òní: bẹ́ẹ̀ ni",
   "Checked in today: not yet": "Ìyẹ̀wò-ìpò òní: kò tíì sí",
-  "Failed to verify payment": "A kò lè fìdí ìsanwó múlẹ̀",
-  "Failed to create organization": "A kò lè ṣẹ̀dá àjọ náà",
   "Big changes": "Àwọn ìyípadà ńlá",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "Àwọn ìgbésẹ̀ kúkúrú tí {{therapistName}} fi ránṣẹ́ sí ọ, pẹ̀lú àwọn tìrẹ fún ọjọ́ kọ̀ọ̀kan.",
   "Open {{title}} website (opens in new tab)": "Ṣí ojú-òpó {{title}} (yóò ṣí ní táàbù tuntun)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "O kò tíì ní onímọ̀-ìtọ́jú níbí. Tí o bá sopọ̀ mọ́ ọ̀kan, èyí ni ohun tí wọ́n lè rí. O lè yí i padà nígbàkúgbà.",
   "Clients can ask for any hour inside these times.": "Àwọn alábàárà lè béèrè fún wákàtí èyíkéyìí láàrin àwọn àkókò yìí.",
   "No hours yet": "Kò sí àkókò síbẹ̀",
-  "Create account": "Ṣí àkáǹtì"
+  "Create account": "Ṣí àkáǹtì",
+  "You are invited": "A ti pè ọ́",
+  "Create an account to join": "Ṣí àkáǹtì láti darapọ̀",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "O nílò àkáǹtì láti bójú tó àjọ rẹ. A ti tọ́jú àwọn ìdáhùn rẹ, owó sísan ló kàn.",
+  "Your payment <em>went through</em>": "Owó rẹ <em>ti wọlé</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "A ṣì ń ṣètò àjọ rẹ. Ó lè gba ìṣẹ́jú díẹ̀. Kò sí ìdí láti san owó lẹ́ẹ̀kan sí i.",
+  "Check again": "Ṣàyẹ̀wò lẹ́ẹ̀kan sí i",
+  "Nothing to show yet": "Kò tíì sí ohun tí a lè fi hàn",
+  "Totals appear here once your people join and start using Theralink.": "Àpapọ̀ iye yóò hàn níbí nígbà tí àwọn ènìyàn rẹ bá darapọ̀ tí wọ́n sì bẹ̀rẹ̀ sí í lo Theralink."
 }

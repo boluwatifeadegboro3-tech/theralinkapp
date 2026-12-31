@@ -3018,8 +3018,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink ba na'urar likitanci ba ce kuma ba ta gano ko maganin wata cuta. Makin jerin tambayoyi alama ce kawai, ya kamata ƙwararren da ya cancanta ya fassara shi.",
   "Checked in today: yes": "An yi rajista yau: e",
   "Checked in today: not yet": "An yi rajista yau: tukuna",
-  "Failed to verify payment": "Ba a iya tabbatar da biyan kuɗi ba",
-  "Failed to create organization": "Ba a iya ƙirƙirar ƙungiya ba",
   "Big changes": "Manyan sauye-sauye",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "Gajerun matakai da {{therapistName}} yake aiko maka, da naka na kowace rana.",
   "Open {{title}} website (opens in new tab)": "Buɗe shafin yanar gizo na {{title}} (yana buɗewa a sabon shafi)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "Ba ka da mai ba da shawarwarin kwantar da hankali a nan tukuna. Idan ka haɗu da ɗaya, ga abin da zai iya gani. Za ka iya canza shi a kowane lokaci.",
   "Clients can ask for any hour inside these times.": "Abokan ciniki na iya neman kowace awa a cikin waɗannan lokutan.",
   "No hours yet": "Babu lokuta tukuna",
-  "Create account": "Buɗe asusu"
+  "Create account": "Buɗe asusu",
+  "You are invited": "An gayyace ka",
+  "Create an account to join": "Buɗe asusu don shiga",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "Kana buƙatar asusu don kula da ƙungiyarka. An ajiye amsoshinka, kuma biyan kuɗi ne ke gaba.",
+  "Your payment <em>went through</em>": "Biyan kuɗinka <em>ya shiga</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "Har yanzu muna saita ƙungiyarka. Yana iya ɗaukar 'yan mintuna. Ba sai ka sake biya ba.",
+  "Check again": "Sake dubawa",
+  "Nothing to show yet": "Babu abin nunawa tukuna",
+  "Totals appear here once your people join and start using Theralink.": "Jimillar adadi za ta bayyana a nan idan mutanenka suka shiga suka fara amfani da Theralink."
 }

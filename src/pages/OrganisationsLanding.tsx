@@ -9,7 +9,7 @@ import heroImg from '@/assets/landing-organisations.jpg';
 const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })), { firstScreenTextOnly: true });
 
 const SETUP = '/enterprise/setup';
-const JOIN = '/auth?mode=signup&redirect=%2Fenterprise%2Fsetup%3Fjoin%3D1';
+const JOIN = '/enterprise/setup?join=1';
 const heading = 'font-display text-[30px] leading-[1.14] md:text-[40px]';
 
 /** The public page for organisations: what people get, what stays private, the price. Bigger plans are shown in setup. */

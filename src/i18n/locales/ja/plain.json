@@ -1432,8 +1432,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralinkは医療機器ではなく、いかなる疾患の診断も治療も行いません。評価スコアは目安であり、資格を持つ専門家が解釈する必要があります。",
   "Checked in today: yes": "今日のチェックイン：済み",
   "Checked in today: not yet": "今日のチェックイン：まだです",
-  "Failed to verify payment": "支払いを確認できませんでした",
-  "Failed to create organization": "組織を作成できませんでした",
   "Big changes": "大きな変化",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "{{therapistName}}から届く短いステップと、毎日の自分のステップです。",
   "Open {{title}} website (opens in new tab)": "{{title}}のウェブサイトを開く（新しいタブで開きます）",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "ここにはまだ担当のセラピストがいません。つながった場合、セラピストが見られるのはこの内容です。いつでも変更できます。",
   "Clients can ask for any hour inside these times.": "クライアントは、この時間内ならどの時間でも希望できます。",
   "No hours yet": "まだ時間がありません",
-  "Create account": "アカウントを作成"
+  "Create account": "アカウントを作成",
+  "You are invited": "招待が届いています",
+  "Create an account to join": "アカウントを作成して参加",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "組織を管理するにはアカウントが必要です。入力内容は保存されています。次はお支払いです。",
+  "Your payment <em>went through</em>": "お支払いが<em>完了しました</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "組織をまだ設定しています。数分かかることがあります。もう一度お支払いいただく必要はありません。",
+  "Check again": "もう一度確認",
+  "Nothing to show yet": "まだ表示するものがありません",
+  "Totals appear here once your people join and start using Theralink.": "メンバーが参加してTheralinkを使い始めると、ここに合計が表示されます。"
 }

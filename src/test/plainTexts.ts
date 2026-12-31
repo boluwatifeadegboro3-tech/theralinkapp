@@ -17,7 +17,7 @@ const CONTENT: Record<string, Fields> = {
   'src/config/momentGroups.ts': { fields: ['title', 'label'], calls: { m: [1] } },
   'src/components/calm/CalmNowButton.tsx': { fields: ['label', 'hint'] },
   'src/hooks/useTherapistInvites.ts': { fields: [], consts: ['INVITE_STATUS_LABEL'] },
-  'src/components/settings/JoinOrganisationSection.tsx': { fields: [], consts: ['SERVER_REASONS', 'UNKNOWN_REASON'] },
+  'src/lib/organisationJoin.ts': { fields: [], consts: ['SERVER_REASONS', 'UNKNOWN_REASON'] },
   // Content kept apart from the screens that show it.
   'src/lib/firstStep.ts': { fields: ['title', 'body'] },
   'src/lib/checkups.ts': { fields: ['name'] },

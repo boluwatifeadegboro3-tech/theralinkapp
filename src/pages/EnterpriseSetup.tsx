@@ -1,7 +1,7 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { PausableLink as Link } from '@/components/layout/PausableLink';
+import { LoadFailed } from '@/components/common/LoadFailed';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Shield } from 'lucide-react';
@@ -15,7 +15,10 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { goToPayment } from '@/lib/goToPayment';
-import { useSay } from '@/i18n/plain';
+import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { useSay, withEmphasis } from '@/i18n/plain';
+import { whyNotJoined } from '@/lib/organisationJoin';
+import { clearOrganisationDraft, joinPath, markOrganisationReturned, readOrganisationDraft, RESUME_PATH, saveOrganisationDraft } from '@/lib/organisationDraft';
 
 const getOrganizationTypes = (t: TFunction) => [
   { value: 'company', label: t('setupPage.orgTypes.company') },
@@ -52,8 +55,9 @@ function StepBars({ at }: { at: 1 | 2 }) {
 
 export default function EnterpriseSetup() {
   const say = useSay();
-  const { t } = useTranslation('enterprise');
+  const { t } = useTranslation(['enterprise', 'auth']);
   const { user, loading: authLoading, refreshProfile } = useAuth();
+  const userId = user?.id;
   const navigate = useNavigate();
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
@@ -61,15 +65,23 @@ export default function EnterpriseSetup() {
   const ORGANIZATION_TYPES = getOrganizationTypes(t);
   const SEAT_OPTIONS = getSeatOptions(t);
 
-  const [step, setStep] = useState(() => (searchParams.get('join') === '1' ? 4 : 1));
-  const [orgName, setOrgName] = useState('');
-  const [orgType, setOrgType] = useState('');
-  const [seatCount, setSeatCount] = useState<number | 'custom' | 'contact'>(10);
-  const [customSeatCount, setCustomSeatCount] = useState(MIN_CUSTOM_SEATS);
-  const [inviteCode, setInviteCode] = useState(() => (searchParams.get('code') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24));
+  // Answers given before signing in or going to Stripe.
+  const [draft] = useState(readOrganisationDraft);
+  const cameBack = searchParams.get('resume') === '1' || searchParams.get('canceled') === 'true';
+  const [step, setStep] = useState(() => (searchParams.get('join') === '1' ? 4 : cameBack && draft?.name && draft.type ? 3 : 1));
+  const [orgName, setOrgName] = useState(draft?.name ?? '');
+  const [orgType, setOrgType] = useState(draft?.type ?? '');
+  const [seatCount, setSeatCount] = useState<number | 'custom' | 'contact'>(!draft?.seats ? 10 : draft.seats >= MIN_CUSTOM_SEATS ? 'custom' : draft.seats);
+  const [customSeatCount, setCustomSeatCount] = useState(Math.max(MIN_CUSTOM_SEATS, draft?.seats ?? 0));
+  const [inviteCode, setInviteCode] = useState(() => (searchParams.get('invite') ?? searchParams.get('code') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24));
+  // Joining or paying needs an account; an invite link asks for one straight away.
+  const [askForAccount, setAskForAccount] = useState(() => !!inviteCode);
   const [loading, setLoading] = useState(false);
   const [joinError, setJoinError] = useState<string | null>(null);
   const [verifyingPayment, setVerifyingPayment] = useState(false);
+  // Paid, but Stripe has not told us yet. Never lead back to paying from here.
+  const [paidWaiting, setPaidWaiting] = useState(false);
+  const { failed: orgFailed, setFailed: setOrgFailed, attempt: orgAttempt, retry: retryOrg } = useLoadAttempt();
   const [isAdmin, setIsAdmin] = useState(false);
   const [checkingAdmin, setCheckingAdmin] = useState(true);
   const [checkingExistingOrg, setCheckingExistingOrg] = useState(true);
@@ -78,33 +90,36 @@ export default function EnterpriseSetup() {
   // Check if user already has an organization and redirect if so
   useEffect(() => {
     const checkExistingOrg = async () => {
+      if (authLoading) return;
       // Prevent multiple checks/redirects
-      if (!user || hasRedirected) {
+      if (!userId || hasRedirected) {
         setCheckingExistingOrg(false);
         return;
       }
 
-      try {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('organization_id')
-          .eq('id', user.id)
-          .maybeSingle();
+      markOrganisationReturned();
+      try { sessionStorage.removeItem('theralink_post_onboarding_redirect'); } catch { /* optional */ }
 
-        if (profile?.organization_id) {
-          // User already has an organization, redirect to enterprise dashboard
-          setHasRedirected(true);
-          navigate('/enterprise', { replace: true });
-          return;
-        }
-      } catch (error) {
-        console.error('Error checking existing org:', error);
+      setCheckingExistingOrg(true);
+      const { data: profile, error } = await supabase
+        .from('profiles')
+        .select('organization_id')
+        .eq('id', userId)
+        .maybeSingle();
+
+      if (profile?.organization_id) {
+        clearOrganisationDraft();
+        setHasRedirected(true);
+        navigate('/enterprise', { replace: true });
+        return;
       }
+      // Not knowing is never the same as having none: they could pay twice.
+      setOrgFailed(!!error);
       setCheckingExistingOrg(false);
     };
 
     checkExistingOrg();
-  }, [user, navigate, hasRedirected]);
+  }, [userId, authLoading, navigate, hasRedirected, orgAttempt, setOrgFailed]);
 
   // Check if user is an admin
   useEffect(() => {
@@ -133,45 +148,27 @@ export default function EnterpriseSetup() {
     checkAdminStatus();
   }, [user]);
 
-  const verifyPaymentAndCreateOrg = async (sessionId: string) => {
-    if (!user) return;
-
+  const checkPayment = async (sessionId: string) => {
     setVerifyingPayment(true);
-    try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not authenticated');
-
-      let data: any = null; let error: any = null;
-      for (let i = 0; i < 10; i++) {
-        ({ data, error } = await supabase.functions.invoke('verify-enterprise-payment', { body: { sessionId } }));
-        if (error || data?.success || !data?.pending) break;
-        await new Promise((r) => setTimeout(r, 2000));
-      }
-
-      if (error) throw error;
-
-      if (data?.success) {
-        toast({
-          title: t('setupPage.organizationCreatedTitle'),
-          description: t('setupPage.paymentSuccessDesc'),
-        });
-        // Navigate with state to prevent redirect loop; also clears URL params via `replace`.
-        navigate('/enterprise', { replace: true, state: { justCreated: true } });
-      } else {
-        throw new Error(data?.error || say('Failed to verify payment'));
-      }
-    } catch (error: any) {
-      console.error('Payment verification error:', error);
-      toast({
-        title: t('setupPage.verificationErrorTitle'),
-        description: (error.message || t('setupPage.failedToVerifyPayment')) + ' ' + t('setupPage.emailForHelp'),
-        variant: 'destructive',
-      });
-      // Clear URL params safely (prevents callback loop)
-      navigate('/enterprise/setup', { replace: true });
-    } finally {
-      setVerifyingPayment(false);
+    let ready = false;
+    for (let i = 0; i < 10; i++) {
+      const { data, error } = await supabase.functions.invoke('verify-enterprise-payment', { body: { sessionId } });
+      ready = !error && !!data?.success;
+      if (ready || error || !data?.pending) break;
+      await new Promise((r) => setTimeout(r, 2000));
     }
+    if (ready) {
+      clearOrganisationDraft();
+      toast({
+        title: t('setupPage.organizationCreatedTitle'),
+        description: t('setupPage.paymentSuccessDesc'),
+      });
+      // Navigate with state to prevent redirect loop; also clears URL params via `replace`.
+      navigate('/enterprise', { replace: true, state: { justCreated: true } });
+    } else {
+      setPaidWaiting(true);
+    }
+    setVerifyingPayment(false);
   };
 
   // Handle payment verification on return from Stripe
@@ -183,7 +180,7 @@ export default function EnterpriseSetup() {
     const sessionId = searchParams.get('session_id');
     const canceled = searchParams.get('canceled');
 
-    if (handledPaymentCallbackRef.current) return;
+    if (handledPaymentCallbackRef.current || authLoading) return;
 
     if (canceled === 'true') {
       handledPaymentCallbackRef.current = true;
@@ -199,10 +196,14 @@ export default function EnterpriseSetup() {
 
     if (success === 'true' && sessionId) {
       handledPaymentCallbackRef.current = true;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch; setState calls inside verifyPaymentAndCreateOrg run after its awaited calls resolve, not synchronously in this effect
-      verifyPaymentAndCreateOrg(sessionId);
+      if (!user) {
+        navigate(`/auth?mode=signin&redirect=${encodeURIComponent(`/enterprise/setup?success=true&session_id=${sessionId}`)}`, { replace: true });
+        return;
+      }
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- shows the wait while the payment is checked
+      void checkPayment(sessionId);
     }
-  }, [searchParams, toast, navigate, t]);
+  }, [searchParams, toast, navigate, t, user, authLoading]);
 
   // Handle free organization creation for admins
   const handleCreateFreeOrg = async () => {
@@ -230,12 +231,12 @@ export default function EnterpriseSetup() {
         });
         navigate('/enterprise', { state: { justCreated: true } });
       } else {
-        throw new Error(data?.error || say('Failed to create organization'));
+        throw new Error('not created');
       }
-    } catch (error: any) {
+    } catch {
       toast({
         title: t('setupPage.errorTitle'),
-        description: error.message || t('setupPage.failedToCreateOrg'),
+        description: t('setupPage.failedToCreateOrg'),
         variant: 'destructive',
       });
     } finally {
@@ -244,16 +245,19 @@ export default function EnterpriseSetup() {
   };
 
   const handleStartCheckout = async () => {
-    if (!user || !orgName.trim() || !orgType) return;
+    if (!orgName.trim() || !orgType) return;
 
     // Determine actual seat count
     const actualSeatCount = seatCount === 'custom' ? customSeatCount : seatCount;
+    saveOrganisationDraft({ name: orgName.trim(), type: orgType, seats: Number(actualSeatCount) });
+    if (!user) {
+      setAskForAccount(true);
+      return;
+    }
+    markOrganisationReturned();
 
     setLoading(true);
-    
-    // Pre-open window to avoid popup blocker
-    const checkoutWindow = window.open('about:blank', '_blank');
-    
+
     try {
       const { data, error } = await supabase.functions.invoke('create-enterprise-checkout', {
         body: {
@@ -266,20 +270,15 @@ export default function EnterpriseSetup() {
       if (error) throw error;
 
       if (data?.url) {
-        if (checkoutWindow) {
-          checkoutWindow.location.href = data.url;
-        } else {
-          // Fallback if popup was blocked
-          goToPayment(data.url);
-        }
+        // In this tab, so no second page is left behind offering to pay again.
+        goToPayment(data.url);
       } else {
         throw new Error('No checkout URL returned');
       }
-    } catch (error: any) {
-      checkoutWindow?.close();
+    } catch {
       toast({
         title: t('setupPage.errorTitle'),
-        description: error.message || t('setupPage.failedToStartCheckout'),
+        description: t('setupPage.failedToStartCheckout'),
         variant: 'destructive',
       });
     } finally {
@@ -288,7 +287,11 @@ export default function EnterpriseSetup() {
   };
 
   const handleJoinWithCode = async () => {
-    if (!user || !inviteCode.trim()) return;
+    if (!inviteCode.trim()) return;
+    if (!user) {
+      setAskForAccount(true);
+      return;
+    }
 
     setLoading(true);
     try {
@@ -296,12 +299,9 @@ export default function EnterpriseSetup() {
       const { data, error } = await supabase
         .rpc('join_organization_via_invite', { p_code: inviteCode.trim().toUpperCase() });
 
-      if (error) {
-        // Extract readable message from Postgres RPC error
-        const msg = error.message?.replace(/^.*RAISE EXCEPTION:\s*/, '') || t('setupPage.failedToJoinOrg');
-        throw new Error(msg);
-      }
+      if (error) throw error;
 
+      clearOrganisationDraft();
       toast({
         title: t('setupPage.welcomeTitle'),
         description: t('setupPage.joinedOrgDesc'),
@@ -311,14 +311,8 @@ export default function EnterpriseSetup() {
       await refreshProfile();
 
       navigate('/enterprise', { state: { justCreated: true } });
-    } catch (error: any) {
-      const msg = error.message || t('setupPage.failedToJoinOrg');
-      setJoinError(msg);
-      toast({
-        title: t('setupPage.errorTitle'),
-        description: msg,
-        variant: 'destructive',
-      });
+    } catch (error) {
+      setJoinError(say(whyNotJoined(error)));
     } finally {
       setLoading(false);
     }
@@ -335,6 +329,30 @@ export default function EnterpriseSetup() {
     );
   }
 
+  const wide = 'h-12 w-full rounded-full text-[15.5px]';
+  const main = `${wide} bg-forest text-forest-foreground hover:bg-forest/90`;
+
+  if (paidWaiting) {
+    return (
+      <div className="min-h-screen bg-background">
+        <main className="mx-auto w-full max-w-lg px-4 pb-12 pt-3">
+          <PhotoHeader image={orgPhoto} kicker={orgName || undefined} title={withEmphasis(say('Your payment <em>went through</em>'))} />
+          <p role="status" className="mx-1 mt-6 text-[16px] leading-relaxed text-foreground">{say('We are still setting up your organisation. This can take a few minutes. There is no need to pay again.')}</p>
+          <Button className={`mt-6 ${main}`} onClick={() => void checkPayment(searchParams.get('session_id') ?? '')}>{say('Check again')}</Button>
+          <Button variant="ghost" className={`mt-2 ${wide}`} onClick={() => navigate('/contact')}>{say('Write to us')}</Button>
+        </main>
+      </div>
+    );
+  }
+
+  if (orgFailed) {
+    return (
+      <main className="mx-auto w-full max-w-lg px-4 pt-20">
+        <LoadFailed onRetry={retryOrg} />
+      </main>
+    );
+  }
+
   const STANDARD = SEAT_OPTIONS.filter((o): o is { value: number; label: string; price: number } => typeof o.value === 'number' && o.price !== null);
   const selectedPrice = seatCount === 'custom'
     ? calculateCustomPrice(customSeatCount)
@@ -344,6 +362,37 @@ export default function EnterpriseSetup() {
   const sectionLabel = 'mx-1 mb-2 mt-6 block text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground';
   const card = 'overflow-hidden rounded-[20px] border border-border/70 bg-card';
   const back = (to: number) => ({ label: t('setupPage.back'), onClick: () => setStep(to) });
+
+  if (!user && askForAccount && (step === 3 || step === 4)) {
+    const joining = step === 4;
+    const people = seatCount === 'custom' ? customSeatCount : seatCount;
+    const go = (mode: 'signup' | 'signin') => {
+      if (joining) saveOrganisationDraft({ code: inviteCode });
+      navigate(`/auth?mode=${mode}&redirect=${encodeURIComponent(joining ? joinPath(inviteCode) : RESUME_PATH)}`);
+    };
+    return (
+      <div className="min-h-screen bg-background">
+        <main className="mx-auto w-full max-w-lg px-4 pb-12 pt-3">
+          <PhotoHeader
+            image={orgPhoto}
+            back={{ label: t('setupPage.back'), onClick: () => setAskForAccount(false) }}
+            kicker={joining ? say('You are invited') : `${orgName.trim()} · ${t('setupPage.nPeople', '{{count}} people', { count: Number(people) })}`}
+            title={joining
+              ? <>{t('setupPage.joinA', 'Join your')} <em className="font-light">{t('setupPage.joinB', 'team')}</em></>
+              : withEmphasis(t('auth:authPage.createYourAccount'))}
+          />
+          <p className="mx-1 mt-6 text-[16px] leading-relaxed text-foreground">
+            {joining
+              ? say('Theralink is free for you through your organisation. Your organisation never sees what you write or answer.')
+              : say('You need an account to look after your organisation. Your answers are kept, and payment comes next.')}
+          </p>
+          <Button className={`mt-6 ${main}`} onClick={() => go('signup')}>{joining ? say('Create an account to join') : say('Create account')}</Button>
+          <Button variant="ghost" className={`mt-2 ${wide}`} onClick={() => go('signin')}>{say('I already have an account')}</Button>
+          {joining && <p className="mt-6 break-all text-center text-[14px] text-muted-foreground">{t('setupPage.inviteCodeLabel')}: {inviteCode}</p>}
+        </main>
+      </div>
+    );
+  }
 
   if (step === 1) {
     return (
@@ -518,7 +567,7 @@ export default function EnterpriseSetup() {
               disabled={!inviteCode.trim() || loading}
               onClick={handleJoinWithCode}
             >
-              {loading ? t('setupPage.joining') : t('setupPage.joinOrgButton')}
+              {loading ? t('setupPage.joining') : user ? t('setupPage.joinOrgButton') : t('setupPage.continue')}
             </Button>
           </>
         )}

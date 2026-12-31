@@ -222,8 +222,9 @@ export default function Auth() {
 
           // Therapist invitation recipients must return straight to the invite
           // flow after auth so the token can auto-connect them before any
-          // normal onboarding routing runs.
-          if (safeRedirect?.startsWith('/invite/')) {
+          // normal onboarding routing runs. Joining or setting up an
+          // organisation comes first for the same reason.
+          if (safeRedirect?.startsWith('/invite/') || safeRedirect?.startsWith('/enterprise/setup')) {
             navigate(safeRedirect, { replace: true });
             return;
           }

@@ -3859,8 +3859,6 @@
   "Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.": "Theralink কোনো চিকিৎসা যন্ত্র নয় এবং কোনো অবস্থার রোগনির্ণয় বা চিকিৎসা করে না। মূল্যায়নের স্কোর ইঙ্গিতমূলক, এবং যোগ্য পেশাদারের তা ব্যাখ্যা করা উচিত।",
   "Checked in today: yes": "আজ চেক ইন করেছেন: হ্যাঁ",
   "Checked in today: not yet": "আজ চেক ইন করেছেন: এখনও না",
-  "Failed to verify payment": "পেমেন্ট যাচাই করা যায়নি",
-  "Failed to create organization": "প্রতিষ্ঠান তৈরি করা যায়নি",
   "Big changes": "বড় পরিবর্তন",
   "Short steps {{therapistName}} sends you, plus your own for each day.": "{{therapistName}} আপনাকে যেসব ছোট ধাপ পাঠান, সাথে প্রতিদিনের জন্য আপনার নিজেরগুলো।",
   "Open {{title}} website (opens in new tab)": "{{title}}-এর ওয়েবসাইট খুলুন (নতুন ট্যাবে খোলে)",
@@ -6346,5 +6344,13 @@
   "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "এখানে এখনও আপনার কোনো থেরাপিস্ট নেই। কারও সঙ্গে যুক্ত হলে তিনি এগুলো দেখতে পারবেন। আপনি যেকোনো সময় এটি বদলাতে পারেন।",
   "Clients can ask for any hour inside these times.": "ক্লায়েন্টরা এই সময়ের মধ্যে যেকোনো ঘণ্টার জন্য অনুরোধ করতে পারেন।",
   "No hours yet": "এখনও কোনো সময় নেই",
-  "Create account": "অ্যাকাউন্ট খুলুন"
+  "Create account": "অ্যাকাউন্ট খুলুন",
+  "You are invited": "আপনি আমন্ত্রিত",
+  "Create an account to join": "যোগ দিতে অ্যাকাউন্ট খুলুন",
+  "You need an account to look after your organisation. Your answers are kept, and payment comes next.": "আপনার প্রতিষ্ঠান দেখাশোনা করতে একটি অ্যাকাউন্ট দরকার। আপনার উত্তরগুলো রাখা আছে, এরপর পেমেন্ট।",
+  "Your payment <em>went through</em>": "আপনার পেমেন্ট <em>সম্পন্ন হয়েছে</em>",
+  "We are still setting up your organisation. This can take a few minutes. There is no need to pay again.": "আমরা এখনও আপনার প্রতিষ্ঠান সেট আপ করছি। এতে কয়েক মিনিট লাগতে পারে। আবার টাকা দেওয়ার দরকার নেই।",
+  "Check again": "আবার দেখুন",
+  "Nothing to show yet": "এখনও দেখানোর কিছু নেই",
+  "Totals appear here once your people join and start using Theralink.": "আপনার মানুষেরা যোগ দিয়ে Theralink ব্যবহার শুরু করলে মোট সংখ্যা এখানে দেখা যাবে।"
 }
