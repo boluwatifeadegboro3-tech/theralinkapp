@@ -1023,14 +1023,11 @@
     "footerLine": "Có thắc mắc về điều này? Gửi email đến info@theralinkapp.me. Các điều khoản dữ liệu đầy đủ nằm trong Chính sách Bảo mật và DPA của chúng tôi. Xem thêm <1>Trung tâm Niềm tin</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Quay lại Trung tâm Niềm tin",
     "pageTitle": "Bảo mật và Quyền riêng tư",
     "pageDescription": "Cách Theralink lưu trữ, mã hóa và bảo vệ thông tin sức khỏe tâm thần, ai có thể truy cập nó, và cách AI được sử dụng một cách có trách nhiệm.",
     "title": "Bảo mật và Quyền riêng tư",
     "lastReviewed": "Xem xét lần cuối: {{date}}",
-    "intro": "Thông tin sức khỏe tâm thần xứng đáng được bảo vệ ở mức độ cao nhất. Theralink được thiết kế với bảo mật và quyền riêng tư làm trọng tâm, để thông tin mà mọi người tin tưởng giao phó cho chúng tôi luôn riêng tư, được kiểm soát và an toàn. Trang này được duy trì bởi đội ngũ Theralink và mô tả các biện pháp kiểm soát mà chúng tôi đang vận hành hiện nay.",
     "section1": {
-      "title": "Cách dữ liệu của bạn được lưu trữ",
       "body": "Thông tin khách hàng được lưu trữ trên hạ tầng đám mây được quản lý (Supabase, thông qua Lovable Cloud), được bảo vệ bằng mã hóa khi truyền tải, mã hóa khi lưu trữ, xác thực an toàn, quy tắc truy cập cấp cơ sở dữ liệu và các thực hành vận hành theo tiêu chuẩn ngành."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Bạn vẫn giữ quyền kiểm soát dữ liệu cá nhân của mình, bao gồm việc xóa."
     },
     "section3": {
-      "title": "AI và dữ liệu của bạn",
       "body": "AI hỗ trợ các bài suy ngẫm được cá nhân hóa, bài tập sức khỏe tinh thần, trợ giúp hành chính và năng suất của nhà trị liệu. AI không bao giờ chẩn đoán bệnh tâm thần, thay thế nhà trị liệu, đưa ra quyết định lâm sàng, kê đơn điều trị, hoặc hoạt động mà không có sự giám sát của con người. Phán đoán lâm sàng luôn thuộc về nhà trị liệu.",
       "readMore": "Đọc toàn bộ trang <1>Minh bạch AI</1>."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Thông tin xác thực của nhà trị liệu và tài liệu đã tải lên nằm trong các nhóm lưu trữ riêng với các chính sách tải lên rõ ràng gắn liền với chuỗi xác minh."
     },
     "section6": {
-      "title": "Bảo mật Tài khoản",
       "bullet1": "<1>Bảo vệ mật khẩu bị rò rỉ:</1> Mật khẩu mới được kiểm tra với cơ sở dữ liệu Have I Been Pwned. Mật khẩu bị sử dụng lại hoặc bị xâm phạm sẽ bị từ chối khi đăng ký và khi thay đổi mật khẩu.",
       "bullet2": "<1>Xác thực hai bước (TOTP):</1> Có sẵn cho mọi tài khoản từ phần bảo mật của trang Hồ sơ. Được khuyến nghị mạnh mẽ cho bất kỳ tài khoản nào nắm giữ dữ liệu khách hàng.",
-      "bullet3": "<1>Không có đăng ký ẩn danh.</1> Email và mật khẩu, hoặc đăng nhập bằng Google.",
+      "bullet3": "<1>Không có đăng ký ẩn danh.</1> Email và mật khẩu, hoặc đăng nhập bằng Google/Apple.",
       "bullet4": "<1>Kiểm soát phiên:</1> Bạn có thể đăng xuất khỏi tất cả các thiết bị khác bất cứ lúc nào từ phần bảo mật trên trang Hồ sơ của bạn.",
       "bullet5": "<1>Chia sẻ với chuyên gia trị liệu:</1> Mọi thứ bạn viết đều riêng tư cho đến khi bạn chọn chia sẻ. Sau khi bạn kết nối với chuyên gia trị liệu, chúng tôi hỏi họ được xem những gì, và không có gì được chia sẻ cho đến khi bạn trả lời. Bạn có thể thay đổi bất cứ lúc nào trong mục Quyền riêng tư, giữ riêng tư từng bài viết và ngừng mọi chia sẻ bằng cách kết thúc kết nối. Nếu điều gì bạn viết cho thấy bạn có thể đang gặp nguy hiểm, chuyên gia trị liệu của bạn có thể nhận được cảnh báo an toàn.",
       "bullet6": "<1>Lưu giữ tài khoản không hoạt động:</1> Các tài khoản không hoạt động trong 24 tháng sẽ bị xóa mềm, với thời gian ân hạn 30 ngày trước khi bị xóa vĩnh viễn. Khách hàng được gửi email trước cả hai bước."
@@ -1089,12 +1084,9 @@
       "contactLine": "Liên hệ <1>info@theralinkapp.me</1>. Chúng tôi phản hồi trong vòng một tháng."
     },
     "section10": {
-      "title": "Bên Xử lý Phụ",
       "intro": "Đây là những bên thứ ba duy nhất từng chạm vào dữ liệu người dùng, và chỉ vì các mục đích hẹp được liệt kê dưới đây."
     },
     "subprocessors": {
-      "headerProvider": "Nhà cung cấp",
-      "headerPurpose": "Mục đích",
       "headerRegion": "Khu vực",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Cơ sở dữ liệu, xác thực, lưu trữ tệp, các hàm edge",
@@ -1127,7 +1119,6 @@
       "linksLine": "Đọc toàn bộ <1>chính sách ứng phó sự cố</1>. Để báo cáo một lỗ hổng, xem <2>trang tiết lộ có trách nhiệm của chúng tôi</2>."
     },
     "section12": {
-      "title": "Tuân thủ & Tài liệu",
       "linkPrivacyPolicy": "Chính sách Bảo mật",
       "linkDpa": "Thỏa thuận Xử lý Dữ liệu",
       "linkDpia": "Đánh giá Tác động Bảo vệ Dữ liệu (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Liên hệ Bảo vệ Dữ liệu:"
     },
     "section13": {
-      "title": "Giới hạn Trung thực",
       "body": "Hiện tại chúng tôi chưa có chứng nhận SOC 2 hoặc ISO 27001, và chúng tôi chưa thuê kiểm tra xâm nhập độc lập. Chúng tôi dựa vào tư thế tuân thủ của nhà cung cấp hạ tầng được quản lý của mình và các biện pháp kiểm soát bảo mật được mô tả trên trang này. Khi chúng tôi phát triển, chúng tôi sẽ bổ sung các chứng nhận bên ngoài đó và công bố chúng tại đây."
     },
     "section14": {
-      "title": "Cần trợ giúp?",
       "body": "Có câu hỏi về quyền riêng tư hoặc bảo mật? Liên hệ với chúng tôi tại <1>info@theralinkapp.me</1>. Bạn cũng có thể đọc <2>Câu hỏi Thường gặp về Bảo mật</2>."
     }
   },
@@ -1151,8 +1140,6 @@
     "dangerLink": "Nhận trợ giúp ngay",
     "back": "Quay lại",
     "trust": "Trung tâm Tin cậy",
-    "crumb": "Pháp lý",
-    "kicker": "Pháp lý",
     "onThisPage": "Trên trang này",
     "questions": "Có câu hỏi?",
     "alsoSee": "Xem thêm:",

@@ -41,7 +41,7 @@ describe("SessionChargesCard accessibility", () => {
   });
   it("has no axe violations with a logged charge and the log-charge dialog open", async () => {
     const { container } = render(<SessionChargesCard therapistId="t1" clientId="c1" />);
-    expect(await screen.findByText(/1 December 2026/)).toBeInTheDocument();
+    expect(await screen.findByText(/\b1 December 2026/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /refund/i })).toBeInTheDocument();
     // A card payment is a fact, never a switch.
     expect(screen.queryByRole("button", { name: /card/i })).toBeNull();

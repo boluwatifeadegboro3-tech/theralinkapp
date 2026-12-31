@@ -489,19 +489,7 @@
     "quickTitle": "Hurtige svar"
   },
   "unsubscribePage": {
-    "title": "Afmeld Theralink-e-mails",
-    "subtitle": "Administrer dine e-mailpræferencer",
-    "noToken": "Intet afmeldingstoken angivet.",
-    "invalidToken": "Ugyldigt token.",
-    "invalidOrExpired": "Ugyldigt eller udløbet link.",
-    "couldNotValidate": "Kunne ikke bekræfte linket.",
-    "somethingWentWrong": "Noget gik galt.",
-    "validatingLink": "Bekræfter link…",
-    "confirmPrompt": "Klik nedenfor for at bekræfte, at du ikke længere vil modtage disse e-mails.",
-    "confirmButton": "Bekræft afmelding",
-    "processing": "Behandler…",
-    "successMessage": "Du er blevet afmeldt. Vi sender dig ikke e-mails igen.",
-    "alreadyMessage": "Du er allerede afmeldt."
+    "successMessage": "Du er blevet afmeldt. Vi sender dig ikke e-mails igen."
   },
   "appGuidePage": {
     "title": "Udforsk Theralink",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Behandler...",
-    "processingBody": "Et øjeblik.",
     "successTitle": "Du er afmeldt",
     "successBody": "Du modtager ikke længere påmindelses-e-mails fra Theralink. Du kan altid komme tilbage, når du er klar.",
-    "goToTheralink": "Gå til Theralink",
-    "errorTitle": "Ugyldigt link",
-    "errorBody": "Dette afmeldingslink er ugyldigt eller udløbet. Kontakt os venligst på info@theralinkapp.me, hvis du har brug for hjælp."
+    "goToTheralink": "Gå til Theralink"
   },
   "feelingPathways": {
     "heading": "Jeg føler mig...",

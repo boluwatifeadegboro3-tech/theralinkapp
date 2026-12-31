@@ -489,19 +489,7 @@
     "quickTitle": "Γρήγορες απαντήσεις"
   },
   "unsubscribePage": {
-    "title": "Διαγραφή από τα email του Theralink",
-    "subtitle": "Διαχειριστείτε τις προτιμήσεις email σας",
-    "noToken": "Δεν δόθηκε διακριτικό διαγραφής.",
-    "invalidToken": "Μη έγκυρο διακριτικό.",
-    "invalidOrExpired": "Μη έγκυρος ή ληγμένος σύνδεσμος.",
-    "couldNotValidate": "Δεν ήταν δυνατή η επαλήθευση του συνδέσμου.",
-    "somethingWentWrong": "Κάτι πήγε στραβά.",
-    "validatingLink": "Επαλήθευση συνδέσμου…",
-    "confirmPrompt": "Κάντε κλικ παρακάτω για να επιβεβαιώσετε ότι δεν θέλετε πλέον να λαμβάνετε αυτά τα email.",
-    "confirmButton": "Επιβεβαίωση διαγραφής",
-    "processing": "Επεξεργασία…",
-    "successMessage": "Η διαγραφή σας ολοκληρώθηκε. Δεν θα σας στείλουμε ξανά email.",
-    "alreadyMessage": "Έχετε ήδη διαγραφεί."
+    "successMessage": "Η διαγραφή σας ολοκληρώθηκε. Δεν θα σας στείλουμε ξανά email."
   },
   "appGuidePage": {
     "title": "Εξερευνήστε το Theralink",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Επεξεργασία...",
-    "processingBody": "Μια στιγμή.",
     "successTitle": "Η διαγραφή σας ολοκληρώθηκε",
     "successBody": "Δεν θα λαμβάνετε πλέον email υπενθύμισης από το Theralink. Μπορείτε πάντα να επιστρέψετε όποτε είστε έτοιμοι.",
-    "goToTheralink": "Μετάβαση στο Theralink",
-    "errorTitle": "Μη έγκυρος σύνδεσμος",
-    "errorBody": "Αυτός ο σύνδεσμος διαγραφής δεν είναι έγκυρος ή έχει λήξει. Επικοινωνήστε μαζί μας στο info@theralinkapp.me αν χρειάζεστε βοήθεια."
+    "goToTheralink": "Μετάβαση στο Theralink"
   },
   "feelingPathways": {
     "heading": "Νιώθω...",

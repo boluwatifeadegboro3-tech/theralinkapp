@@ -88,7 +88,7 @@ serve(async (req) => {
       const name = escapeHtml(String(user.nickname || '').slice(0, 50));
       const { say, hi, lang, dir } = await voiceForUser(user.id);
       const unsubscribeToken = await generateUnsubscribeToken(user.id);
-      const unsubscribeUrl = `https://theralinkapp.lovable.app/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;
+      const unsubscribeUrl = `https://theralinkapp.me/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;
 
       try {
         const emailResponse = await fetch("https://api.resend.com/emails", {
@@ -118,7 +118,7 @@ serve(async (req) => {
           <!-- Logo header -->
           <tr>
             <td align="center" style="padding-bottom:24px;">
-              <img src="https://theralinkapp.lovable.app/theralink-logo.webp"
+              <img src="https://theralinkapp.me/theralink-logo.webp"
                    alt="Theralink"
                    style="height:48px;width:auto;display:block;" />
             </td>

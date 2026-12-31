@@ -1023,14 +1023,11 @@
     "footerLine": "Tambayoyi game da wannan? Aika imel zuwa info@theralinkapp.me. Cikakken sharuɗɗan bayani suna cikin Manufar Sirrinmu da DPA. Duba kuma <1>Cibiyar Amincewa</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Koma zuwa Cibiyar Amincewa",
     "pageTitle": "Aminci & Sirri",
     "pageDescription": "Yadda Theralink take ajiye, rufe da shaida kuma kiyaye bayanin lafiyar hankali, wa zai iya samun dama, da yadda AI ke amfani cikin alhaki.",
     "title": "Aminci & Sirri",
     "lastReviewed": "An bita na ƙarshe: {{date}}",
-    "intro": "Bayanin lafiyar hankali na cancanci matakin kariya mafi girma. An tsara Theralink tare da aminci da sirri a tsakiyar duk abin da muke ginawa, don bayanin da mutane suke amincewa da mu dashi ya kasance na sirri, a ƙarƙashin iko, kuma mai aminci. Ƙungiyar Theralink ce ke kula da wannan shafin kuma yana bayyana ikon da muke gudanarwa a yau.",
     "section1": {
-      "title": "Yadda Ake Ajiye Bayaninka",
       "body": "Ana ajiye bayanin abokin ciniki akan tsarin gajimare da aka sarrafa (Supabase, ta Lovable Cloud), an kiyaye shi da rufuffin shaida yayin tafiya, rufuffin shaida yayin ajiyewa, tabbatarwa mai aminci, dokokin samun dama a matakin bayanai da ayyukan gudanarwa na daidaitacce na masana'antu."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Kana riƙe iko akan bayaninka na kai, wanda ya haɗa da sharewa."
     },
     "section3": {
-      "title": "AI da Bayaninka",
       "body": "AI na taimakawa da tunani na musamman, atisayen lafiyar rai, taimakon ofis da ingancin aiki na mai ba da shawarwarin kwantar da hankali. AI bata taɓa gano cutar hankali, maye gurbin mai ba da shawarwarin kwantar da hankali, yanke shawarar asibiti, rubuta magani, ko gudana ba tare da kulawar mutum ba. Hukuncin asibiti koyaushe na rage tare da mai ba da shawarwarin kwantar da hankali.",
       "readMore": "Karanta cikakken shafin <1>Buɗewar AI</1>."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Takardun shaidar mai ba da shawarwarin kwantar da hankali da takardun da aka ɗora suna zama a buckets na ajiyar sirri tare da ƙa'idojin ɗorawa bayyananne da suka haɗu da jerin tabbatarwa."
     },
     "section6": {
-      "title": "Aminci na Asusu",
       "bullet1": "<1>Kariya daga kalmomin sirri da suka ɓullo:</1> Sabbin kalmomin sirri ana dubawa dasu akan ma'ajin Have I Been Pwned. Kalmomin sirri da aka sake amfani dasu ko suka ɓullo an ƙi su yayin rajista da yayin canjin kalmar sirri.",
       "bullet2": "<1>Tabbatarwa ta mataki biyu (TOTP):</1> Akwai ga kowane asusu daga sashen aminci na shafin Bayanin Kai. An shawarta sosai don duk asusun da yake riƙe bayanin abokin ciniki.",
-      "bullet3": "<1>Babu rajista ba tare da suna ba.</1> Imel da kalmar sirri, ko shiga da Google.",
+      "bullet3": "<1>Babu rajista ba tare da suna ba.</1> Imel da kalmar sirri, ko shiga da Google/Apple.",
       "bullet4": "<1>Sarrafa Zaman:</1> Za ka iya fita daga dukkan wasu na'urori a kowane lokaci daga sashen aminci na shafin Bayanin Kai naka.",
       "bullet5": "<1>Raba da mai ba da shawarwarin kwantar da hankali:</1> Duk abin da ka rubuta na sirri ne har sai ka zaɓi raba shi. Bayan ka haɗu da mai ba da shawarwarin kwantar da hankali, muna tambayar ka abin da zai iya gani, kuma ba a raba komai sai ka amsa. Za ka iya canza wannan a kowane lokaci a Sirri, ka bar wasu rubuce-rubuce a matsayin na sirri, kuma ka dakatar da duk rabawa ta hanyar kawo ƙarshen haɗin. Idan wani abu da ka rubuta ya nuna cewa kana iya kasancewa cikin haɗari, mai ba ka shawarwarin kwantar da hankali zai iya samun faɗakarwar tsaro.",
       "bullet6": "<1>Ajiyewar asusun mara aiki:</1> Asusun da basu aiki ba na watanni 24 ana share su a hankali, tare da lokacin alheri na kwana 30 kafin cire su har abada. Ana aika wa abokan ciniki imel kafin ko dayan matakan."
@@ -1089,12 +1084,9 @@
       "contactLine": "Tuntuɓi <1>info@theralinkapp.me</1>. Muna amsawa cikin wata ɗaya."
     },
     "section10": {
-      "title": "Ƙanana Masu Sarrafa",
       "intro": "Waɗannan sune kawai kamfanonin mutum na uku da suke taɓa bayanin mai amfani, kuma don manufofi ƙanana ƙasa da aka jera."
     },
     "subprocessors": {
-      "headerProvider": "Mai Bayarwa",
-      "headerPurpose": "Manufa",
       "headerRegion": "Yanki",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Ma'ajin bayani, tabbatarwa, ajiyar fayil, ayyukan gefe",
@@ -1127,7 +1119,6 @@
       "linksLine": "Karanta cikakken <1>manufar amsa lamura</1>. Don bayar da rahoton rauni, duba <2>shafinmu na bayyanawa mai alhaki</2>."
     },
     "section12": {
-      "title": "Bin Doka & Takardu",
       "linkPrivacyPolicy": "Manufar Sirri",
       "linkDpa": "Yarjejeniyar Sarrafa Bayani",
       "linkDpia": "Kimantawa na Tasirin Kariyar Bayani (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Mai tuntuɓa kariyar bayani:"
     },
     "section13": {
-      "title": "Iyakoki Na Gaskiya",
       "body": "A yanzu ba mu riƙe takardar shaida ta SOC 2 ko ISO 27001 ba, kuma ba mu taɓa ba da umarnin gwajin shiga mai zaman kansa ba tukuna. Muna dogara akan matsayin bin doka na mai bayar da tsarinmu da aka sarrafa da matakan aminci da aka bayyana a wannan shafin. Yayin da muke girma, za mu ƙara waɗancan shaidu na waje kuma mu buga su a nan."
     },
     "section14": {
-      "title": "Kana Buƙatar Taimako?",
       "body": "Tambayoyi game da sirri ko aminci? Tuntuɓe mu a <1>info@theralinkapp.me</1>. Za ka iya kuma karanta <2>Tambayoyin Aminci</2>."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Manufar Sirri",
     "back": "Koma baya",
     "trust": "Cibiyar Aminci",
-    "crumb": "Na shari'a",
-    "kicker": "Na shari'a",
     "onThisPage": "A wannan shafin",
     "questions": "Kana da tambayoyi?",
     "alsoSee": "Duba kuma:",

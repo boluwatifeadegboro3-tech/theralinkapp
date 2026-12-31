@@ -517,19 +517,7 @@
     "quickTitle": "إجابات سريعة"
   },
   "unsubscribePage": {
-    "title": "إلغاء الاشتراك في رسائل ثيرالينك",
-    "subtitle": "أدر تفضيلات بريدك الإلكتروني",
-    "noToken": "لم يتم توفير رمز إلغاء الاشتراك.",
-    "invalidToken": "رمز غير صالح.",
-    "invalidOrExpired": "رابط غير صالح أو منتهي الصلاحية.",
-    "couldNotValidate": "تعذّر التحقق من الرابط.",
-    "somethingWentWrong": "حدث خطأ ما.",
-    "validatingLink": "جارٍ التحقق من الرابط…",
-    "confirmPrompt": "اضغط أدناه لتأكيد أنك لا تريد تلقي هذه الرسائل بعد الآن.",
-    "confirmButton": "تأكيد إلغاء الاشتراك",
-    "processing": "جارٍ المعالجة…",
-    "successMessage": "تم إلغاء اشتراكك. لن نراسلك مرة أخرى.",
-    "alreadyMessage": "أنت بالفعل ملغي الاشتراك."
+    "successMessage": "تم إلغاء اشتراكك. لن نراسلك مرة أخرى."
   },
   "appGuidePage": {
     "title": "دليل استخدام ثيرالينك",
@@ -931,12 +919,9 @@
   },
   "unsubscribe": {
     "processingTitle": "جارٍ المعالجة...",
-    "processingBody": "لحظة من فضلك.",
     "successTitle": "تم إلغاء اشتراكك",
     "successBody": "لن تتلقى بعد الآن رسائل تذكيرية من ثيرالينك. يمكنك دائماً العودة عندما تكون مستعداً.",
-    "goToTheralink": "اذهب إلى ثيرالينك",
-    "errorTitle": "رابط غير صالح",
-    "errorBody": "رابط إلغاء الاشتراك هذا غير صالح أو منتهي الصلاحية. يرجى التواصل معنا على info@theralinkapp.me إذا احتجت للمساعدة."
+    "goToTheralink": "اذهب إلى ثيرالينك"
   },
   "feelingPathways": {
     "heading": "أشعر بـ...",

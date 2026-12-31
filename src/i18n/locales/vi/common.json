@@ -513,19 +513,7 @@
     "quickTitle": "Giải đáp nhanh"
   },
   "unsubscribePage": {
-    "title": "Hủy đăng ký nhận email từ Theralink",
-    "subtitle": "Quản lý tùy chọn email của bạn",
-    "noToken": "Không có mã hủy đăng ký.",
-    "invalidToken": "Mã không hợp lệ.",
-    "invalidOrExpired": "Liên kết không hợp lệ hoặc đã hết hạn.",
-    "couldNotValidate": "Không thể xác thực liên kết.",
-    "somethingWentWrong": "Đã xảy ra lỗi.",
-    "validatingLink": "Đang xác thực liên kết…",
-    "confirmPrompt": "Nhấn bên dưới để xác nhận bạn không muốn nhận các email này nữa.",
-    "confirmButton": "Xác nhận hủy đăng ký",
-    "processing": "Đang xử lý…",
-    "successMessage": "Bạn đã hủy đăng ký thành công. Chúng tôi sẽ không gửi email cho bạn nữa.",
-    "alreadyMessage": "Bạn đã hủy đăng ký trước đó."
+    "successMessage": "Bạn đã hủy đăng ký thành công. Chúng tôi sẽ không gửi email cho bạn nữa."
   },
   "appGuidePage": {
     "title": "Hướng dẫn sử dụng Theralink",
@@ -927,12 +915,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Đang xử lý...",
-    "processingBody": "Xin chờ một chút.",
     "successTitle": "Bạn đã hủy đăng ký",
     "successBody": "Bạn sẽ không còn nhận email nhắc nhở từ Theralink nữa. Bạn luôn có thể quay lại bất cứ khi nào sẵn sàng.",
-    "goToTheralink": "Đến Theralink",
-    "errorTitle": "Liên kết không hợp lệ",
-    "errorBody": "Liên kết hủy đăng ký này không hợp lệ hoặc đã hết hạn. Vui lòng liên hệ info@theralinkapp.me nếu bạn cần trợ giúp."
+    "goToTheralink": "Đến Theralink"
   },
   "feelingPathways": {
     "heading": "Tôi đang cảm thấy...",

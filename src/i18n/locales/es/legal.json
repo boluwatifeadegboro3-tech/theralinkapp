@@ -1023,14 +1023,11 @@
     "footerLine": "¿Preguntas sobre esto? Escriba a info@theralinkapp.me. Las condiciones completas sobre los datos figuran en nuestra Política de Privacidad y en el ATD. Consulte también el <1>Centro de Confianza</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Volver al Centro de Confianza",
     "pageTitle": "Seguridad y Privacidad",
     "pageDescription": "Cómo almacena, cifra y protege Theralink la información de salud mental, quién puede acceder a ella y cómo se utiliza la IA de forma responsable.",
     "title": "Seguridad y Privacidad",
     "lastReviewed": "Última revisión: {{date}}",
-    "intro": "La información de salud mental merece el más alto nivel de protección. Theralink está diseñado con la seguridad y la privacidad en su núcleo, para que la información que las personas nos confían permanezca privada, controlada y segura. Esta página la mantiene el equipo de Theralink y describe los controles que operamos actualmente.",
     "section1": {
-      "title": "Cómo se almacenan sus datos",
       "body": "La información del cliente se almacena en infraestructura de nube gestionada (Supabase, a través de Lovable Cloud), protegida mediante cifrado en tránsito, cifrado en reposo, autenticación segura, reglas de acceso a nivel de base de datos y prácticas operativas conformes a los estándares del sector."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Usted mantiene el control de sus datos personales, incluida su eliminación."
     },
     "section3": {
-      "title": "La IA y sus datos",
       "body": "La IA ayuda con reflexiones personalizadas, ejercicios de bienestar, apoyo administrativo y productividad de los terapeutas. La IA nunca diagnostica enfermedades mentales, sustituye a un terapeuta, toma decisiones clínicas, prescribe tratamiento ni opera sin supervisión humana. El criterio clínico siempre permanece en manos del terapeuta.",
       "readMore": "Lea la página completa de <1>Transparencia de la IA</1>."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Las credenciales de los terapeutas y los documentos cargados se almacenan en buckets de almacenamiento privados con políticas de carga explícitas vinculadas a la cadena de verificación."
     },
     "section6": {
-      "title": "Seguridad de la cuenta",
       "bullet1": "<1>Protección contra contraseñas filtradas:</1> Las contraseñas nuevas se comprueban frente a la base de datos Have I Been Pwned. Las contraseñas reutilizadas o filtradas se rechazan al registrarse y al cambiar la contraseña.",
       "bullet2": "<1>Verificación en dos pasos (TOTP):</1> Disponible para todas las cuentas desde la sección de seguridad de la página de Perfil. Muy recomendable para cualquier cuenta que contenga datos de clientes.",
-      "bullet3": "<1>Sin registros anónimos.</1> Correo electrónico y contraseña, o inicio de sesión con Google.",
+      "bullet3": "<1>Sin registros anónimos.</1> Correo electrónico y contraseña, o inicio de sesión con Google/Apple.",
       "bullet4": "<1>Control de sesión:</1> Puede cerrar sesión en todos los demás dispositivos en cualquier momento desde la sección de seguridad de su página de Perfil.",
       "bullet5": "<1>Compartir con un terapeuta:</1> Todo lo que escribe es privado hasta que decide compartirlo. Después de conectar con un terapeuta, le preguntamos qué puede ver, y no se comparte nada hasta que responda. Puede cambiarlo en cualquier momento en Privacidad, mantener privadas algunas entradas y dejar de compartir todo al finalizar la conexión. Si algo que escribe sugiere que puede estar en peligro, su terapeuta puede recibir una alerta de seguridad.",
       "bullet6": "<1>Conservación de cuentas inactivas:</1> Las cuentas inactivas durante 24 meses se eliminan de forma reversible (soft-deleted), con un período de gracia de 30 días antes de la eliminación permanente. Se envía un correo electrónico a los clientes antes de cada uno de estos pasos."
@@ -1089,12 +1084,9 @@
       "contactLine": "Contacte con <1>info@theralinkapp.me</1>. Respondemos en el plazo de un mes."
     },
     "section10": {
-      "title": "Subencargados",
       "intro": "Estos son los únicos terceros que en algún momento tienen acceso a los datos de los usuarios, y solo para los fines concretos que se indican a continuación."
     },
     "subprocessors": {
-      "headerProvider": "Proveedor",
-      "headerPurpose": "Finalidad",
       "headerRegion": "Región",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Base de datos, autenticación, almacenamiento de archivos, edge functions",
@@ -1127,7 +1119,6 @@
       "linksLine": "Lea la <1>política de respuesta a incidentes</1> completa. Para notificar una vulnerabilidad, consulte <2>nuestra página de divulgación responsable</2>."
     },
     "section12": {
-      "title": "Cumplimiento y documentación",
       "linkPrivacyPolicy": "Política de Privacidad",
       "linkDpa": "Acuerdo de Tratamiento de Datos",
       "linkDpia": "Evaluación de Impacto Relativa a la Protección de Datos (EIPD)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Contacto de Protección de Datos:"
     },
     "section13": {
-      "title": "Limitaciones con honestidad",
       "body": "Actualmente no contamos con la certificación SOC 2 ni ISO 27001, y todavía no hemos encargado una prueba de penetración independiente. Confiamos en la postura de cumplimiento de nuestro proveedor de infraestructura gestionada y en los controles de seguridad descritos en esta página. A medida que crezcamos, añadiremos estas certificaciones externas y las publicaremos aquí."
     },
     "section14": {
-      "title": "¿Necesita ayuda?",
       "body": "¿Preguntas sobre privacidad o seguridad? Contáctenos en <1>info@theralinkapp.me</1>. También puede leer las <2>Preguntas Frecuentes sobre Seguridad</2>."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Política de Privacidad",
     "back": "Atrás",
     "trust": "Centro de confianza",
-    "crumb": "Legal",
-    "kicker": "Legal",
     "onThisPage": "En esta página",
     "questions": "¿Preguntas?",
     "alsoSee": "Consulta también:",

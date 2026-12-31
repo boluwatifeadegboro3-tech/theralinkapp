@@ -1,10 +1,5 @@
-import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
-import { ArrowLeft } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { BackToTrust } from '@/components/legal/BackToTrust';
+import { LegalPage } from '@/components/legal/LegalPage';
 import { useSay } from '@/i18n/plain';
 
 const APPROACHES = [
@@ -92,74 +87,56 @@ export default function ClinicalEvidence() {
       'The established psychological approaches and validated assessment tools that inform Theralink, with genuine research references.',
   });
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
-    <main className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8 max-w-3xl">
-        <div className="mb-6">
-          <BackToTrust>{say('Back to Trust Centre')}</BackToTrust>
-        </div>
-
-        <header className="space-y-3 mb-10">
-          <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">{say('Clinical Evidence')}</h1>
-          <p className="text-muted-foreground leading-relaxed">
-            {say('Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.')}
-          </p>
-          <p className="text-muted-foreground leading-relaxed">
-            {say('The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.')}
-          </p>
-        </header>
-
-        <section className="space-y-4 mb-12">
-          <h2 className="text-xl font-medium text-foreground">{say('Therapeutic approaches')}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <LegalPage back="/trust" title={say('Clinical Evidence')} intro={(
+      <div className="space-y-3">
+        <p>{say('Theralink incorporates established psychological approaches and validated assessment tools to support mental wellbeing. The platform is designed to support, not replace, qualified mental health professionals.')}</p>
+        <p>{say('The research below is about these methods and questionnaires. Theralink itself has not yet been tested in a clinical study.')}</p>
+      </div>
+    )}>
+        <section className="space-y-4">
+          <h2>{say('Therapeutic approaches')}</h2>
+          <div className="divide-y divide-border/60 rounded-[22px] border border-card-border bg-card px-5">
             {APPROACHES.map((a) => (
-              <Card key={a.title}>
-                <CardContent className="p-5 space-y-2">
-                  <h3 className="text-base font-medium text-foreground">{say(a.title)}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{say(a.body)}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="space-y-4 mb-12">
-          <h2 className="text-xl font-medium text-foreground">{say('Validated assessments')}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {ASSESSMENTS.map((a) => (
-              <Card key={a.title}>
-                <CardContent className="p-5 space-y-2">
-                  <h3 className="text-base font-medium text-foreground">{say(a.title)}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    <span className="text-foreground">{say('Measures:')}</span> {a.measures}
-                  </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    <span className="text-foreground">{say('Why we use it:')}</span> {a.why}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {say('Independently validated in peer-reviewed research (see references).')}
-                  </p>
-                </CardContent>
-              </Card>
+              <div key={a.title} className="space-y-1.5 py-4">
+                  <h3>{say(a.title)}</h3>
+                  <p>{say(a.body)}</p>
+              </div>
             ))}
           </div>
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-xl font-medium text-foreground">{say('Research references')}</h2>
+          <h2>{say('Validated assessments')}</h2>
+          <div className="divide-y divide-border/60 rounded-[22px] border border-card-border bg-card px-5">
+            {ASSESSMENTS.map((a) => (
+              <div key={a.title} className="space-y-1.5 py-4">
+                  <h3>{say(a.title)}</h3>
+                  <p>
+                    <span className="text-foreground">{say('Measures:')}</span> {say(a.measures)}
+                  </p>
+                  <p>
+                    <span className="text-foreground">{say('Why we use it:')}</span> {say(a.why)}
+                  </p>
+                  <p>
+                    {say('Independently validated in peer-reviewed research (see references).')}
+                  </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2>{say('Research references')}</h2>
           <ol className="space-y-3 list-decimal pl-5">
             {REFERENCES.map((r) => (
-              <li key={r.text} className="text-sm text-muted-foreground leading-relaxed">
+              <li key={r.text}>
                 {r.href ? (
                   <a
                     href={r.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-primary hover:underline"
+                    className="underline decoration-border underline-offset-4 hover:text-primary"
                   >
                     {say(r.text)}
                   </a>
@@ -169,11 +146,10 @@ export default function ClinicalEvidence() {
               </li>
             ))}
           </ol>
-          <p className="text-xs text-muted-foreground pt-4">
+          <p>
             {say('Theralink is not a medical device and does not diagnose or treat any condition. Assessment scores are indicative and should be interpreted by a qualified professional.')}
           </p>
         </section>
-      </div>
-    </main>
+    </LegalPage>
   );
 }

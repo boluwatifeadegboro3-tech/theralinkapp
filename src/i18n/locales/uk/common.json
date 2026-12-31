@@ -515,19 +515,7 @@
     "quickTitle": "Швидкі відповіді"
   },
   "unsubscribePage": {
-    "title": "Відписатися від листів Theralink",
-    "subtitle": "Керуйте своїми налаштуваннями пошти",
-    "noToken": "Токен відписки не надано.",
-    "invalidToken": "Недійсний токен.",
-    "invalidOrExpired": "Недійсне або застаріле посилання.",
-    "couldNotValidate": "Не вдалося перевірити посилання.",
-    "somethingWentWrong": "Щось пішло не так.",
-    "validatingLink": "Перевірка посилання…",
-    "confirmPrompt": "Натисніть нижче, щоб підтвердити, що ви більше не хочете отримувати ці листи.",
-    "confirmButton": "Підтвердити відписку",
-    "processing": "Обробка…",
-    "successMessage": "Вас відписано. Ми більше не надсилатимемо вам листи.",
-    "alreadyMessage": "Ви вже відписані."
+    "successMessage": "Вас відписано. Ми більше не надсилатимемо вам листи."
   },
   "appGuidePage": {
     "title": "Посібник користувача Theralink",
@@ -929,12 +917,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Обробка...",
-    "processingBody": "Зачекайте хвилинку.",
     "successTitle": "Вас відписано",
     "successBody": "Ви більше не отримуватимете листи-нагадування від Theralink. Ви завжди можете повернутися, коли будете готові.",
-    "goToTheralink": "Перейти до Theralink",
-    "errorTitle": "Недійсне посилання",
-    "errorBody": "Це посилання для відписки недійсне або застаріло. Будь ласка, зв'яжіться з нами на info@theralinkapp.me, якщо вам потрібна допомога."
+    "goToTheralink": "Перейти до Theralink"
   },
   "feelingPathways": {
     "heading": "Я відчуваю...",

@@ -1,8 +1,7 @@
-import { BackToTrust } from '@/components/legal/BackToTrust';
+import { LegalPage } from '@/components/legal/LegalPage';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useTranslation, Trans } from 'react-i18next';
-import { ShieldCheck, Globe, Mail, AlertTriangle } from 'lucide-react';
 
 const OFFICIAL_DOMAIN = 'theralinkapp.me';
 const OFFICIAL_EMAILS = ['info@theralinkapp.me'];
@@ -12,20 +11,10 @@ export default function OfficialTheralink() {
   usePageMeta({ title: t('officialPage.heading'), description: t('officialPage.pageDescription') });
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="mx-auto max-w-2xl px-6 py-16">
-        <BackToTrust>{t('officialPage.trustCentre')}</BackToTrust>
-
-        <h1 className="mt-6 font-display text-3xl text-foreground">{t('officialPage.heading')}</h1>
-        <p className="mt-4 text-muted-foreground leading-relaxed">
-          {t('officialPage.intro')}
-        </p>
-
-        <section className="mt-10 rounded-xl border border-border p-6">
-          <h2 className="flex items-center gap-2 text-base font-medium text-foreground">
-            <Globe className="h-4 w-4" aria-hidden="true" /> {t('officialPage.officialDomainTitle')}
-          </h2>
-          <p className="mt-3 text-sm text-muted-foreground">
+    <LegalPage back="/trust" title={t('officialPage.heading')} intro={t('officialPage.intro')}>
+        <section className="space-y-3">
+          <h2>{t('officialPage.officialDomainTitle')}</h2>
+          <p>
             <Trans
               i18nKey="officialPage.officialDomainBody"
               t={t}
@@ -35,20 +24,18 @@ export default function OfficialTheralink() {
           </p>
         </section>
 
-        <section className="mt-6 rounded-xl border border-border p-6">
-          <h2 className="flex items-center gap-2 text-base font-medium text-foreground">
-            <Mail className="h-4 w-4" aria-hidden="true" /> {t('officialPage.confirmedEmailsTitle')}
-          </h2>
-          <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
+        <section className="space-y-3">
+          <h2>{t('officialPage.confirmedEmailsTitle')}</h2>
+          <ul>
             {OFFICIAL_EMAILS.map((email) => (
               <li key={email}>
-                <a className="text-foreground hover:underline" href={`mailto:${email}`}>
+                <a className="font-semibold text-forest hover:underline" href={`mailto:${email}`}>
                   {email}
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p>
             <Trans
               i18nKey="officialPage.notFromUs"
               t={t}
@@ -58,37 +45,32 @@ export default function OfficialTheralink() {
           </p>
         </section>
 
-        <section className="mt-6 rounded-xl border border-border p-6">
-          <h2 className="flex items-center gap-2 text-base font-medium text-foreground">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" /> {t('officialPage.neverAskTitle')}
-          </h2>
-          <p className="mt-3 text-sm text-muted-foreground">
+        <section className="space-y-3">
+          <h2>{t('officialPage.neverAskTitle')}</h2>
+          <p>
             <Trans
               i18nKey="officialPage.neverAskBody"
               t={t}
               values={{ email: OFFICIAL_EMAILS[0] }}
-              components={{ 1: <a className="text-foreground hover:underline" href={`mailto:${OFFICIAL_EMAILS[0]}`} /> }}
+              components={{ 1: <a className="font-semibold text-forest hover:underline" href={`mailto:${OFFICIAL_EMAILS[0]}`} /> }}
             />
           </p>
         </section>
 
-        <section className="mt-6 rounded-xl border border-border p-6">
-          <h2 className="flex items-center gap-2 text-base font-medium text-foreground">
-            <AlertTriangle className="h-4 w-4" aria-hidden="true" /> {t('officialPage.beforeSharingTitle')}
-          </h2>
-          <p className="mt-3 text-sm text-muted-foreground">
+        <section className="space-y-3">
+          <h2>{t('officialPage.beforeSharingTitle')}</h2>
+          <p>
             {t('officialPage.beforeSharingBody')}
           </p>
         </section>
 
-        <p className="mt-10 text-xs text-muted-foreground">
+        <p>
           {t('officialPage.footerDisclaimer')}{' '}
           <Link to="/get-help" className="underline">
             {t('officialPage.findCrisisSupport')}
           </Link>
           .
         </p>
-      </main>
-    </div>
+    </LegalPage>
   );
 }

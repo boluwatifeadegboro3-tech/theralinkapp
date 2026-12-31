@@ -1023,14 +1023,11 @@
     "footerLine": "Spørsmål om dette? Send e-post til info@theralinkapp.me. Fullstendige datavilkår finnes i vår personvernerklæring og DPA. Se også <1>Tillitssenter</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Tilbake til Tillitssenter",
     "pageTitle": "Sikkerhet og personvern",
     "pageDescription": "Hvordan Theralink lagrer, krypterer og beskytter informasjon om psykisk helse, hvem som kan få tilgang til den, og hvordan AI brukes ansvarlig.",
     "title": "Sikkerhet og personvern",
     "lastReviewed": "Sist gjennomgått: {{date}}",
-    "intro": "Informasjon om psykisk helse fortjener det høyeste nivået av beskyttelse. Theralink er designet med sikkerhet og personvern i kjernen, slik at informasjonen folk betror oss med forblir privat, kontrollert, og trygg. Denne siden vedlikeholdes av Theralink-teamet og beskriver kontrollene vi opererer i dag.",
     "section1": {
-      "title": "Hvordan dataene dine lagres",
       "body": "Klientinformasjon lagres på administrert skyinfrastruktur (Supabase, via Lovable Cloud), beskyttet av kryptering under overføring, kryptering i ro, sikker autentisering, databasenivå-tilgangsregler, og bransjestandard driftspraksiser."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Du forblir i kontroll over personopplysningene dine, inkludert sletting."
     },
     "section3": {
-      "title": "AI og dataene dine",
       "body": "AI bistår med personlig tilpassede reflektasjoner, velværeøvelser, administrativ hjelp, og terapeutproduktivitet. AI diagnostiserer aldri psykisk sykdom, erstatter en terapeut, tar kliniske beslutninger, forskriver behandling, eller opererer uten menneskelig tilsyn. Klinisk vurdering forblir alltid hos terapeuten.",
       "readMore": "Les hele siden <1>AI-åpenhet</1>."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Terapeutkvalifikasjoner og opplastede dokumenter lever i private lagringsbøtter med explisitte opplastingspolicyer knyttet til verifiseringskjeden."
     },
     "section6": {
-      "title": "Kontosikkerhet",
       "bullet1": "<1>Beskyttelse mot lekkede passord:</1> Nye passord sjekkes mot Have I Been Pwned-databasen. Gjenbrukte eller lekkede passord avslås ved registrering og ved passordendring.",
       "bullet2": "<1>Tostegsverifisering (TOTP):</1> Tilgjengelig for hver konto fra sikkerhetsdelen av profilsiden. Sterkt anbefalt for enhver konto som holder klientdata.",
-      "bullet3": "<1>Ingen anonyme registreringer.</1> E-post og passord, eller Google-innlogging.",
+      "bullet3": "<1>Ingen anonyme registreringer.</1> E-post og passord, eller Google/Apple-innlogging.",
       "bullet4": "<1>Sesjonskontroll:</1> Du kan logge ut av alle andre enheter når som helst fra sikkerhetsdelen av profilsiden din.",
       "bullet5": "<1>Deling med en terapeut:</1> Alt du skriver er privat for deg til du velger å dele det. Etter at du har koblet til en terapeut, spør vi hva terapeuten får se, og ingenting deles før du svarer. Du kan endre dette når som helst i Personvern, holde enkeltinnlegg private og stoppe all deling ved å avslutte tilknytningen. Hvis noe du skriver tyder på at du kan være i fare, kan terapeuten din få et sikkerhetsvarsel.",
       "bullet6": "<1>Oppbevaring av inaktive kontoer:</1> Kontoer som er inaktive i 24 måneder blir mykt slettet, med en 30-dagers nådeperiode før permanent fjerning. Klienter får e-post før begge stegene."
@@ -1089,12 +1084,9 @@
       "contactLine": "Kontakt <1>info@theralinkapp.me</1>. Vi svarer innen én måned."
     },
     "section10": {
-      "title": "Underleverandører",
       "intro": "Dette er de eneste tredjepartene som noensinne berører brukerdata, og bare for de smale formålene listet under."
     },
     "subprocessors": {
-      "headerProvider": "Leverandør",
-      "headerPurpose": "Formål",
       "headerRegion": "Region",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Database, autentisering, fillagring, edge-funksjoner",
@@ -1127,7 +1119,6 @@
       "linksLine": "Les hele <1>policyen for hendelsesrespons</1>. For å rapportere en svakhet, se <2>vår side for ansvarlig avsløring</2>."
     },
     "section12": {
-      "title": "Samsvar og dokumentasjon",
       "linkPrivacyPolicy": "Personvernerklæring",
       "linkDpa": "Databehandleravtale",
       "linkDpia": "Konsekvensutredning for databeskyttelse (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Kontakt for databeskyttelse:"
     },
     "section13": {
-      "title": "Ærlige begrensninger",
       "body": "Vi har for øyeblikket ikke SOC 2- eller ISO 27001-sertifisering, og vi har ikke ennå bestilt en uavhengig penetrasjonstest. Vi baserer oss på vår administrerte infrastrukturleverandørs samsvarsstilling og sikkerhetskontrollene beskrevet på denne siden. Mens vi vokser, vil vi legge til disse eksterne attesteringene og publisere dem her."
     },
     "section14": {
-      "title": "Behøver du hjelp?",
       "body": "Spørsmål om personvern eller sikkerhet? Kontakt oss på <1>info@theralinkapp.me</1>. Du kan også lese <2>Vanlige spørsmål om sikkerhet</2>."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Personvernerklæring",
     "back": "Tilbake",
     "trust": "Tillitssenter",
-    "crumb": "Juridisk",
-    "kicker": "Juridisk",
     "onThisPage": "På denne siden",
     "questions": "Spørsmål?",
     "alsoSee": "Se også:",

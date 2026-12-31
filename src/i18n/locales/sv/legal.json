@@ -1023,14 +1023,11 @@
     "footerLine": "Frågor om detta? Mejla info@theralinkapp.me. Fullständiga datavillkor finns i vår integritetspolicy och DPA. Se även <1>förtroendecentret</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Tillbaka till förtroendecenter",
     "pageTitle": "Säkerhet och integritet",
     "pageDescription": "Hur Theralink lagrar, krypterar och skyddar information om psykisk hälsa, vem som kan komma åt den, och hur AI används ansvarsfullt.",
     "title": "Säkerhet och integritet",
     "lastReviewed": "Senast granskad: {{date}}",
-    "intro": "Information om psykisk hälsa förtjänar den högsta nivån av skydd. Theralink är utformat med säkerhet och integritet i centrum, så att informationen människor anförtror oss förblir privat, kontrollerad och säker. Denna sida underhålls av Theralink-teamet och beskriver de kontroller vi tillämpar idag.",
     "section1": {
-      "title": "Hur dina uppgifter lagras",
       "body": "Klientinformation lagras på hanterad molninfrastruktur (Supabase, via Lovable Cloud), skyddad av kryptering vid överföring, kryptering vid lagring, säker autentisering, åtkomstregler på databasnivå och branschstandardiserade driftrutiner."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Du förblir i kontroll över dina personuppgifter, inklusive radering."
     },
     "section3": {
-      "title": "AI och dina uppgifter",
       "body": "AI hjälper till med personliga reflektioner, välmåendeövningar, administrativ hjälp och terapeutproduktivitet. AI diagnostiserar aldrig psykisk sjukdom, ersätter aldrig en terapeut, fattar aldrig kliniska beslut, förskriver aldrig behandling, och fungerar aldrig utan mänsklig tillsyn. Det kliniska omdömet ligger alltid kvar hos terapeuten.",
       "readMore": "Läs hela sidan <1>AI-transparens</1>."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Terapeutreferenser och uppladdade dokument finns i privata lagringsutrymmen med explicita uppladdningspolicyer kopplade till verifieringskedjan."
     },
     "section6": {
-      "title": "Kontosäkerhet",
       "bullet1": "<1>Skydd mot läckta lösenord:</1> Nya lösenord kontrolleras mot Have I Been Pwned-databasen. Återanvända eller läckta lösenord avvisas vid registrering och vid lösenordsändring.",
       "bullet2": "<1>Tvåstegsverifiering (TOTP):</1> Tillgänglig för alla konton från säkerhetsavsnittet på profilsidan. Rekommenderas starkt för alla konton som innehar klientdata.",
-      "bullet3": "<1>Inga anonyma registreringar.</1> E-post och lösenord, eller Google-inloggning.",
+      "bullet3": "<1>Inga anonyma registreringar.</1> E-post och lösenord, eller Google/Apple-inloggning.",
       "bullet4": "<1>Sessionskontroll:</1> Du kan logga ut från alla andra enheter när som helst från säkerhetsavsnittet på din profilsida.",
       "bullet5": "<1>Delning med en terapeut:</1> Allt du skriver är privat för dig tills du väljer att dela det. När du har anslutit till en terapeut frågar vi vad hen får se, och inget delas förrän du svarar. Du kan ändra detta när som helst i Integritet, hålla enskilda inlägg privata och stoppa all delning genom att avsluta anslutningen. Om något du skriver tyder på att du kan vara i fara kan din terapeut få en säkerhetsvarning.",
       "bullet6": "<1>Lagringstid för inaktiva konton:</1> Konton som är inaktiva i 24 månader mjukraderas, med en 30-dagars nådeperiod innan permanent borttagning. Klienter mejlas innan båda stegen."
@@ -1089,12 +1084,9 @@
       "contactLine": "Kontakta <1>info@theralinkapp.me</1>. Vi svarar inom en månad."
     },
     "section10": {
-      "title": "Underbiträden",
       "intro": "Dessa är de enda tredje parter som någonsin rör användardata, och endast för de begränsade syften som anges nedan."
     },
     "subprocessors": {
-      "headerProvider": "Leverantör",
-      "headerPurpose": "Syfte",
       "headerRegion": "Region",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Databas, autentisering, fillagring, edge-funktioner",
@@ -1127,7 +1119,6 @@
       "linksLine": "Läs hela <1>policyn för incidenthantering</1>. För att rapportera en sårbarhet, se <2>vår sida för ansvarsfull avslöjande</2>."
     },
     "section12": {
-      "title": "Efterlevnad och dokumentation",
       "linkPrivacyPolicy": "Integritetspolicy",
       "linkDpa": "Databehandlingsavtal",
       "linkDpia": "Konsekvensbedömning avseende dataskydd (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Dataskyddskontakt:"
     },
     "section13": {
-      "title": "Ärliga begränsningar",
       "body": "Vi innehar för närvarande inte SOC 2- eller ISO 27001-certifiering, och vi har ännu inte beställt ett oberoende penetrationstest. Vi förlitar oss på vår hanterade infrastrukturleverantörs efterlevnadsstatus och de säkerhetskontroller som beskrivs på denna sida. När vi växer kommer vi att lägga till dessa externa intyg och publicera dem här."
     },
     "section14": {
-      "title": "Behöver du hjälp?",
       "body": "Frågor om integritet eller säkerhet? Kontakta oss på <1>info@theralinkapp.me</1>. Du kan också läsa <2>Vanliga frågor om säkerhet</2>."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Integritetspolicy",
     "back": "Tillbaka",
     "trust": "Förtroendecenter",
-    "crumb": "Juridik",
-    "kicker": "Juridik",
     "onThisPage": "På den här sidan",
     "questions": "Frågor?",
     "alsoSee": "Se även:",

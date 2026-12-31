@@ -489,19 +489,7 @@
     "quickTitle": "Àwọn ìdáhùn kíákíá"
   },
   "unsubscribePage": {
-    "title": "Yọ kúrò nínú í-méèlì Theralink",
-    "subtitle": "Ṣàkóso àwọn ìfẹ́-ọkàn í-méèlì rẹ",
-    "noToken": "Kò sí àmì ìyọ̀kúrò tí a pèsè.",
-    "invalidToken": "Àmì tí kò tọ́.",
-    "invalidOrExpired": "Ọ̀nà ìjápọ̀ tí kò tọ́ tàbí tí ó ti parí.",
-    "couldNotValidate": "Kò lè fọwọ́sí ọ̀nà ìjápọ̀.",
-    "somethingWentWrong": "Nǹkan kan ṣìṣe.",
-    "validatingLink": "Ń fọwọ́sí ọ̀nà ìjápọ̀…",
-    "confirmPrompt": "Tẹ nísàlẹ̀ láti fọwọ́sí pé o kò fẹ́ gba àwọn í-méèlì wọ̀nyí mọ́.",
-    "confirmButton": "Fọwọ́sí ìyọ̀kúrò",
-    "processing": "Ń Ṣiṣẹ́…",
-    "successMessage": "A ti yọ ọ́ kúrò. A kì yóò fi í-méèlì ránṣẹ́ sí ọ mọ́.",
-    "alreadyMessage": "O ti yọ kúrò tẹ́lẹ̀."
+    "successMessage": "A ti yọ ọ́ kúrò. A kì yóò fi í-méèlì ránṣẹ́ sí ọ mọ́."
   },
   "appGuidePage": {
     "title": "Ṣàwárí Theralink",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Ń Ṣiṣẹ́...",
-    "processingBody": "Àsìkò díẹ̀ nìkan.",
     "successTitle": "O ti yọ kúrò",
     "successBody": "Ìwọ kì yóò gba í-méèlì ìfitónilétí láti Theralink mọ́. O lè padà bọ̀ nígbàkigbà tí o bá ṣetán.",
-    "goToTheralink": "Lọ Sí Theralink",
-    "errorTitle": "Ọ̀nà Ìjápọ̀ Tí Kò Tọ́",
-    "errorBody": "Ọ̀nà ìjápọ̀ ìyọ̀kúrò yìí kò tọ́ tàbí ó ti parí. Jọ̀wọ́ kàn sí wa ní info@theralinkapp.me tí o bá nílò ìrànlọ́wọ́."
+    "goToTheralink": "Lọ Sí Theralink"
   },
   "feelingPathways": {
     "heading": "Mo Ń Nímọ̀lára...",

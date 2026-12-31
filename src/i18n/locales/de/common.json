@@ -513,19 +513,7 @@
     "quickTitle": "Schnelle Antworten"
   },
   "unsubscribePage": {
-    "title": "Von Theralink-E-Mails abmelden",
-    "subtitle": "Verwalten Sie Ihre E-Mail-Einstellungen",
-    "noToken": "Kein Abmelde-Token angegeben.",
-    "invalidToken": "Ungültiges Token.",
-    "invalidOrExpired": "Ungültiger oder abgelaufener Link.",
-    "couldNotValidate": "Link konnte nicht überprüft werden.",
-    "somethingWentWrong": "Etwas ist schiefgelaufen.",
-    "validatingLink": "Link wird überprüft…",
-    "confirmPrompt": "Klicken Sie unten, um zu bestätigen, dass Sie diese E-Mails nicht mehr erhalten möchten.",
-    "confirmButton": "Abmeldung bestätigen",
-    "processing": "Wird verarbeitet…",
-    "successMessage": "Sie wurden abgemeldet. Wir werden Ihnen keine E-Mails mehr schicken.",
-    "alreadyMessage": "Sie sind bereits abgemeldet."
+    "successMessage": "Sie wurden abgemeldet. Wir werden Ihnen keine E-Mails mehr schicken."
   },
   "appGuidePage": {
     "title": "Theralink-Benutzerhandbuch",
@@ -927,12 +915,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Wird verarbeitet...",
-    "processingBody": "Einen Moment bitte.",
     "successTitle": "Sie sind abgemeldet",
     "successBody": "Sie erhalten keine Erinnerungs-E-Mails mehr von Theralink. Sie können jederzeit zurückkommen, wenn Sie bereit sind.",
-    "goToTheralink": "Zu Theralink",
-    "errorTitle": "Ungültiger Link",
-    "errorBody": "Dieser Abmeldelink ist ungültig oder abgelaufen. Bitte kontaktieren Sie uns unter info@theralinkapp.me, falls Sie Hilfe benötigen."
+    "goToTheralink": "Zu Theralink"
   },
   "feelingPathways": {
     "heading": "Ich fühle mich...",

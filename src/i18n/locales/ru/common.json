@@ -515,19 +515,7 @@
     "quickTitle": "Быстрые ответы"
   },
   "unsubscribePage": {
-    "title": "Отписка от писем Theralink",
-    "subtitle": "Управляйте своими настройками email",
-    "noToken": "Токен отписки не предоставлен.",
-    "invalidToken": "Недействительный токен.",
-    "invalidOrExpired": "Недействительная или истёкшая ссылка.",
-    "couldNotValidate": "Не удалось проверить ссылку.",
-    "somethingWentWrong": "Что-то пошло не так.",
-    "validatingLink": "Проверка ссылки…",
-    "confirmPrompt": "Нажмите ниже, чтобы подтвердить, что вы больше не хотите получать эти письма.",
-    "confirmButton": "Подтвердить отписку",
-    "processing": "Обработка…",
-    "successMessage": "Вы отписаны. Мы больше не будем присылать вам письма.",
-    "alreadyMessage": "Вы уже отписаны."
+    "successMessage": "Вы отписаны. Мы больше не будем присылать вам письма."
   },
   "appGuidePage": {
     "title": "Руководство пользователя Theralink",
@@ -929,12 +917,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Обработка...",
-    "processingBody": "Один момент.",
     "successTitle": "Вы отписаны",
     "successBody": "Вы больше не будете получать напоминания по email от Theralink. Вы всегда можете вернуться, когда будете готовы.",
-    "goToTheralink": "Перейти в Theralink",
-    "errorTitle": "Недействительная ссылка",
-    "errorBody": "Эта ссылка отписки недействительна или истекла. Пожалуйста, свяжитесь с нами по адресу info@theralinkapp.me, если вам нужна помощь."
+    "goToTheralink": "Перейти в Theralink"
   },
   "feelingPathways": {
     "heading": "Я чувствую...",

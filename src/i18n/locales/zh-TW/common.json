@@ -489,19 +489,7 @@
     "quickTitle": "快速解答"
   },
   "unsubscribePage": {
-    "title": "取消訂閱 Theralink 郵件",
-    "subtitle": "管理您的郵件偏好設定",
-    "noToken": "未提供取消訂閱令牌。",
-    "invalidToken": "令牌無效。",
-    "invalidOrExpired": "連結無效或已過期。",
-    "couldNotValidate": "無法驗證連結。",
-    "somethingWentWrong": "出現了一些問題。",
-    "validatingLink": "正在驗證連結…",
-    "confirmPrompt": "點選下方按鈕確認您不再希望接收這些郵件。",
-    "confirmButton": "確認取消訂閱",
-    "processing": "正在處理…",
-    "successMessage": "您已取消訂閱，我們不會再發郵件給您。",
-    "alreadyMessage": "您已經取消訂閱了。"
+    "successMessage": "您已取消訂閱，我們不會再發郵件給您。"
   },
   "appGuidePage": {
     "title": "探索 Theralink",
@@ -954,12 +942,9 @@
   },
   "unsubscribe": {
     "processingTitle": "正在處理...",
-    "processingBody": "請稍候。",
     "successTitle": "您已取消訂閱",
     "successBody": "您將不再收到 Theralink 的提醒郵件。歡迎您隨時回來。",
-    "goToTheralink": "前往 Theralink",
-    "errorTitle": "連結無效",
-    "errorBody": "該取消訂閱連結無效或已過期。如需幫助，請聯絡 info@theralinkapp.me。"
+    "goToTheralink": "前往 Theralink"
   },
   "feelingPathways": {
     "heading": "我現在感覺……",

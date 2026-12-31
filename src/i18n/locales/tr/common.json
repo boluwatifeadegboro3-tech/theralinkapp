@@ -513,19 +513,7 @@
     "quickTitle": "Hızlı yanıtlar"
   },
   "unsubscribePage": {
-    "title": "Theralink e-postalarından abonelikten çık",
-    "subtitle": "E-posta tercihlerinizi yönetin",
-    "noToken": "Abonelikten çıkış jetonu sağlanmadı.",
-    "invalidToken": "Geçersiz jeton.",
-    "invalidOrExpired": "Geçersiz veya süresi dolmuş bağlantı.",
-    "couldNotValidate": "Bağlantı doğrulanamadı.",
-    "somethingWentWrong": "Bir şeyler ters gitti.",
-    "validatingLink": "Bağlantı doğrulanıyor…",
-    "confirmPrompt": "Artık bu e-postaları almak istemediğinizi onaylamak için aşağıya tıklayın.",
-    "confirmButton": "Abonelikten çıkışı onayla",
-    "processing": "İşleniyor…",
-    "successMessage": "Abonelikten çıktınız. Size bir daha e-posta göndermeyeceğiz.",
-    "alreadyMessage": "Zaten abonelikten çıkmışsınız."
+    "successMessage": "Abonelikten çıktınız. Size bir daha e-posta göndermeyeceğiz."
   },
   "appGuidePage": {
     "title": "Theralink kullanıcı kılavuzu",
@@ -927,11 +915,8 @@
   },
   "unsubscribe": {
     "processingTitle": "İşleniyor...",
-    "processingBody": "Bir dakika.",
     "successTitle": "Abonelikten çıktınız",
     "successBody": "Artık Theralink'ten hatırlatma e-postaları almayacaksınız. Hazır olduğunuzda her zaman geri dönebilirsiniz.",
-    "errorTitle": "Geçersiz bağlantı",
-    "errorBody": "Bu abonelikten çıkış bağlantısı geçersiz veya süresi dolmuş. Yardıma ihtiyacınız olursa lütfen info@theralinkapp.me adresinden bizimle iletişime geçin.",
     "goToTheralink": "Theralink'e Git"
   },
   "feelingPathways": {

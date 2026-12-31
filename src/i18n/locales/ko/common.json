@@ -513,19 +513,7 @@
     "quickTitle": "빠른 답변"
   },
   "unsubscribePage": {
-    "title": "Theralink 이메일 구독 해지",
-    "subtitle": "이메일 수신 설정을 관리하세요",
-    "noToken": "구독 해지 토큰이 제공되지 않았습니다.",
-    "invalidToken": "유효하지 않은 토큰입니다.",
-    "invalidOrExpired": "유효하지 않거나 만료된 링크입니다.",
-    "couldNotValidate": "링크를 확인하지 못했습니다.",
-    "somethingWentWrong": "문제가 발생했습니다.",
-    "validatingLink": "링크를 확인하는 중…",
-    "confirmPrompt": "이 이메일을 더 이상 받지 않으려면 아래를 클릭해 확인하세요.",
-    "confirmButton": "구독 해지 확인",
-    "processing": "처리하는 중…",
-    "successMessage": "구독이 해지되었습니다. 더 이상 이메일을 보내지 않겠습니다.",
-    "alreadyMessage": "이미 구독이 해지되어 있습니다."
+    "successMessage": "구독이 해지되었습니다. 더 이상 이메일을 보내지 않겠습니다."
   },
   "appGuidePage": {
     "title": "Theralink 사용자 가이드",
@@ -927,12 +915,9 @@
   },
   "unsubscribe": {
     "processingTitle": "처리하는 중...",
-    "processingBody": "잠시만 기다려 주세요.",
     "successTitle": "구독이 해지되었습니다",
     "successBody": "더 이상 Theralink의 리마인더 이메일을 받지 않습니다. 준비가 되면 언제든 다시 돌아오실 수 있어요.",
-    "goToTheralink": "Theralink로 이동",
-    "errorTitle": "유효하지 않은 링크",
-    "errorBody": "이 구독 해지 링크는 유효하지 않거나 만료되었습니다. 도움이 필요하면 info@theralinkapp.me로 문의해 주세요."
+    "goToTheralink": "Theralink로 이동"
   },
   "feelingPathways": {
     "heading": "지금 이런 기분이에요...",

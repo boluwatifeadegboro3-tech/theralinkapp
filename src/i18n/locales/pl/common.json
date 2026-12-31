@@ -515,19 +515,7 @@
     "quickTitle": "Szybkie odpowiedzi"
   },
   "unsubscribePage": {
-    "title": "Anuluj subskrypcję e-maili Theralink",
-    "subtitle": "Zarządzaj swoimi preferencjami e-mailowymi",
-    "noToken": "Nie podano tokenu anulowania subskrypcji.",
-    "invalidToken": "Nieprawidłowy token.",
-    "invalidOrExpired": "Nieprawidłowy lub wygasły link.",
-    "couldNotValidate": "Nie udało się zweryfikować linku.",
-    "somethingWentWrong": "Coś poszło nie tak.",
-    "validatingLink": "Weryfikowanie linku…",
-    "confirmPrompt": "Kliknij poniżej, aby potwierdzić, że nie chcesz już otrzymywać tych e-maili.",
-    "confirmButton": "Potwierdź anulowanie subskrypcji",
-    "processing": "Przetwarzanie…",
-    "successMessage": "Subskrypcja została anulowana. Nie będziemy już wysyłać Ci e-maili.",
-    "alreadyMessage": "Subskrypcja jest już anulowana."
+    "successMessage": "Subskrypcja została anulowana. Nie będziemy już wysyłać Ci e-maili."
   },
   "appGuidePage": {
     "title": "Przewodnik użytkownika Theralink",
@@ -929,12 +917,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Przetwarzanie...",
-    "processingBody": "Chwileczkę.",
     "successTitle": "Subskrypcja anulowana",
     "successBody": "Nie będziesz już otrzymywać e-maili z przypomnieniami od Theralink. Zawsze możesz wrócić, kiedy będziesz gotowy/a.",
-    "goToTheralink": "Przejdź do Theralink",
-    "errorTitle": "Nieprawidłowy link",
-    "errorBody": "Ten link do anulowania subskrypcji jest nieprawidłowy lub wygasł. Jeśli potrzebujesz pomocy, skontaktuj się z nami pod adresem info@theralinkapp.me."
+    "goToTheralink": "Przejdź do Theralink"
   },
   "feelingPathways": {
     "heading": "Czuję się...",

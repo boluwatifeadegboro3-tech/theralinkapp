@@ -489,19 +489,7 @@
     "quickTitle": "پاسخ‌های سریع"
   },
   "unsubscribePage": {
-    "title": "لغو اشتراک ایمیل‌های Theralink",
-    "subtitle": "ترجیحات ایمیل خود را مدیریت کنید",
-    "noToken": "هیچ توکن لغو اشتراکی ارائه نشده است.",
-    "invalidToken": "توکن نامعتبر است.",
-    "invalidOrExpired": "لینک نامعتبر یا منقضی است.",
-    "couldNotValidate": "اعتبارسنجی لینک ممکن نشد.",
-    "somethingWentWrong": "مشکلی پیش آمد.",
-    "validatingLink": "در حال اعتبارسنجی لینک…",
-    "confirmPrompt": "برای تأیید اینکه دیگر نمی‌خواهید این ایمیل‌ها را دریافت کنید، روی گزینهٔ زیر کلیک کنید.",
-    "confirmButton": "تأیید لغو اشتراک",
-    "processing": "در حال پردازش…",
-    "successMessage": "اشتراک شما لغو شد. دیگر برایتان ایمیل نمی‌فرستیم.",
-    "alreadyMessage": "اشتراک شما از قبل لغو شده است."
+    "successMessage": "اشتراک شما لغو شد. دیگر برایتان ایمیل نمی‌فرستیم."
   },
   "appGuidePage": {
     "title": "راهنمای کاربری Theralink",
@@ -963,12 +951,9 @@
   },
   "unsubscribe": {
     "processingTitle": "در حال پردازش...",
-    "processingBody": "یک لحظه.",
     "successTitle": "اشتراک شما لغو شد",
     "successBody": "دیگر ایمیل یادآوری از Theralink دریافت نمی‌کنید. هر وقت آماده بودید می‌توانید برگردید.",
-    "goToTheralink": "رفتن به Theralink",
-    "errorTitle": "لینک نامعتبر",
-    "errorBody": "این لینک لغو اشتراک نامعتبر یا منقضی است. اگر به کمک نیاز دارید، با ما به نشانی info@theralinkapp.me تماس بگیرید."
+    "goToTheralink": "رفتن به Theralink"
   },
   "feelingPathways": {
     "heading": "احساس من...",

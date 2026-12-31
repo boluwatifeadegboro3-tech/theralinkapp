@@ -513,19 +513,7 @@
     "quickTitle": "Risposte rapide"
   },
   "unsubscribePage": {
-    "title": "Annulla l'iscrizione alle email di Theralink",
-    "subtitle": "Gestisci le tue preferenze email",
-    "noToken": "Nessun token di annullamento iscrizione fornito.",
-    "invalidToken": "Token non valido.",
-    "invalidOrExpired": "Link non valido o scaduto.",
-    "couldNotValidate": "Impossibile convalidare il link.",
-    "somethingWentWrong": "Qualcosa è andato storto.",
-    "validatingLink": "Convalida del link in corso…",
-    "confirmPrompt": "Clicca qui sotto per confermare che non vuoi più ricevere queste email.",
-    "confirmButton": "Conferma annullamento iscrizione",
-    "processing": "Elaborazione in corso…",
-    "successMessage": "Ti sei disiscritto. Non ti invieremo più email.",
-    "alreadyMessage": "Ti sei già disiscritto."
+    "successMessage": "Ti sei disiscritto. Non ti invieremo più email."
   },
   "appGuidePage": {
     "title": "Guida utente di Theralink",
@@ -927,12 +915,9 @@
   },
   "unsubscribe": {
     "processingTitle": "Elaborazione in corso...",
-    "processingBody": "Solo un momento.",
     "successTitle": "Ti sei disiscritto",
     "successBody": "Non riceverai più email di promemoria da Theralink. Puoi sempre tornare quando sei pronto.",
-    "goToTheralink": "Vai a Theralink",
-    "errorTitle": "Link non valido",
-    "errorBody": "Questo link per annullare l'iscrizione non è valido o è scaduto. Contattaci a info@theralinkapp.me se hai bisogno di aiuto."
+    "goToTheralink": "Vai a Theralink"
   },
   "feelingPathways": {
     "heading": "Mi Sento...",

@@ -1023,14 +1023,11 @@
     "footerLine": "Ada pertanyaan tentang ini? Kirim email ke info@theralinkapp.me. Persyaratan data lengkap ada di Kebijakan Privasi dan DPA kami. Lihat juga <1>Pusat Kepercayaan</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Kembali ke Pusat Kepercayaan",
     "pageTitle": "Keamanan & Privasi",
     "pageDescription": "Bagaimana Theralink menyimpan, mengenkripsi, dan melindungi informasi kesehatan mental, siapa yang dapat mengaksesnya, dan bagaimana AI digunakan secara bertanggung jawab.",
     "title": "Keamanan & Privasi",
     "lastReviewed": "Terakhir ditinjau: {{date}}",
-    "intro": "Informasi kesehatan mental layak mendapatkan tingkat perlindungan tertinggi. Theralink dirancang dengan keamanan dan privasi sebagai intinya, sehingga informasi yang dipercayakan orang kepada kami tetap privat, terkendali, dan aman. Halaman ini dikelola oleh tim Theralink dan menjelaskan kontrol yang kami operasikan saat ini.",
     "section1": {
-      "title": "Bagaimana data Anda disimpan",
       "body": "Informasi klien disimpan pada infrastruktur cloud terkelola (Supabase, melalui Lovable Cloud), dilindungi oleh enkripsi saat transit, enkripsi saat disimpan, autentikasi yang aman, aturan akses tingkat basis data, dan praktik operasional standar industri."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Anda tetap memegang kendali atas data pribadi Anda, termasuk penghapusan."
     },
     "section3": {
-      "title": "AI dan data Anda",
       "body": "AI membantu dengan refleksi yang dipersonalisasi, latihan kesejahteraan, bantuan administratif, dan produktivitas terapis. AI tidak pernah mendiagnosis penyakit mental, menggantikan terapis, membuat keputusan klinis, meresepkan pengobatan, atau beroperasi tanpa pengawasan manusia. Penilaian klinis selalu tetap berada pada terapis.",
       "readMore": "Baca halaman <1>Transparansi AI</1> lengkap."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Kredensial terapis dan dokumen yang diunggah disimpan dalam bucket penyimpanan privat dengan kebijakan unggah eksplisit yang terkait dengan rantai verifikasi."
     },
     "section6": {
-      "title": "Keamanan akun",
       "bullet1": "<1>Perlindungan kata sandi bocor:</1> Kata sandi baru diperiksa terhadap basis data Have I Been Pwned. Kata sandi yang digunakan ulang atau bocor ditolak saat pendaftaran dan saat perubahan kata sandi.",
       "bullet2": "<1>Verifikasi dua langkah (TOTP):</1> Tersedia untuk setiap akun dari bagian keamanan halaman Profil. Sangat disarankan untuk akun mana pun yang menyimpan data klien.",
-      "bullet3": "<1>Tidak ada pendaftaran anonim.</1> Email dan kata sandi, atau masuk dengan Google.",
+      "bullet3": "<1>Tidak ada pendaftaran anonim.</1> Email dan kata sandi, atau masuk dengan Google/Apple.",
       "bullet4": "<1>Kontrol sesi:</1> Anda dapat keluar dari semua perangkat lain kapan saja dari bagian keamanan halaman Profil Anda.",
       "bullet5": "<1>Berbagi dengan terapis:</1> Semua yang Anda tulis bersifat privat untuk Anda sampai Anda memilih untuk membagikannya. Setelah Anda terhubung dengan terapis, kami bertanya apa yang boleh ia lihat, dan tidak ada yang dibagikan sampai Anda menjawab. Anda dapat mengubahnya kapan saja di Privasi, menjaga satu entri tetap privat, dan menghentikan semua pembagian dengan mengakhiri koneksi. Jika sesuatu yang Anda tulis menunjukkan bahwa Anda mungkin dalam bahaya, terapis Anda mungkin mendapat peringatan keselamatan.",
       "bullet6": "<1>Retensi akun tidak aktif:</1> Akun yang tidak aktif selama 24 bulan akan dihapus sementara (soft-deleted), dengan masa tenggang 30 hari sebelum penghapusan permanen. Klien diberi email sebelum kedua langkah tersebut."
@@ -1089,12 +1084,9 @@
       "contactLine": "Hubungi <1>info@theralinkapp.me</1>. Kami merespons dalam satu bulan."
     },
     "section10": {
-      "title": "Sub-pemroses",
       "intro": "Ini adalah satu-satunya pihak ketiga yang pernah menyentuh data pengguna, dan hanya untuk tujuan terbatas yang tercantum di bawah ini."
     },
     "subprocessors": {
-      "headerProvider": "Penyedia",
-      "headerPurpose": "Tujuan",
       "headerRegion": "Wilayah",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Basis data, autentikasi, penyimpanan berkas, edge function",
@@ -1127,7 +1119,6 @@
       "linksLine": "Baca <1>kebijakan respons insiden</1> lengkap. Untuk melaporkan kerentanan, lihat <2>halaman pengungkapan bertanggung jawab kami</2>."
     },
     "section12": {
-      "title": "Kepatuhan & dokumentasi",
       "linkPrivacyPolicy": "Kebijakan Privasi",
       "linkDpa": "Perjanjian Pemrosesan Data",
       "linkDpia": "Penilaian Dampak Perlindungan Data (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Kontak Perlindungan Data:"
     },
     "section13": {
-      "title": "Keterbatasan yang jujur",
       "body": "Kami saat ini tidak memiliki sertifikasi SOC 2 atau ISO 27001, dan kami belum menugaskan uji penetrasi independen. Kami mengandalkan postur kepatuhan penyedia infrastruktur terkelola kami dan kontrol keamanan yang dijelaskan di halaman ini. Seiring pertumbuhan kami, kami akan menambahkan atestasi eksternal tersebut dan mempublikasikannya di sini."
     },
     "section14": {
-      "title": "Butuh bantuan?",
       "body": "Ada pertanyaan tentang privasi atau keamanan? Hubungi kami di <1>info@theralinkapp.me</1>. Anda juga dapat membaca <2>FAQ Keamanan</2>."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Kebijakan Privasi",
     "back": "Kembali",
     "trust": "Pusat Kepercayaan",
-    "crumb": "Hukum",
-    "kicker": "Hukum",
     "onThisPage": "Di halaman ini",
     "questions": "Ada pertanyaan?",
     "alsoSee": "Lihat juga:",

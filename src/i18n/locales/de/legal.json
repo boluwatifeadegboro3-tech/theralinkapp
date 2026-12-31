@@ -1023,14 +1023,11 @@
     "footerLine": "Fragen dazu? Senden Sie eine E-Mail an info@theralinkapp.me. Vollständige Datenbedingungen finden Sie in unserer Datenschutzerklärung und im DPA. Siehe auch das <1>Trust Centre</1>."
   },
   "securityPrivacy": {
-    "backToTrust": "Zurück zum Trust Centre",
     "pageTitle": "Sicherheit & Datenschutz",
     "pageDescription": "Wie Theralink Informationen zur psychischen Gesundheit speichert, verschlüsselt und schützt, wer darauf zugreifen kann, und wie KI verantwortungsvoll eingesetzt wird.",
     "title": "Sicherheit & Datenschutz",
     "lastReviewed": "Zuletzt überprüft: {{date}}",
-    "intro": "Informationen zur psychischen Gesundheit verdienen den höchsten Schutz. Theralink wurde mit Sicherheit und Datenschutz als Kernprinzipien konzipiert, damit die Informationen, die uns Menschen anvertrauen, privat, kontrolliert und sicher bleiben. Diese Seite wird vom Theralink-Team gepflegt und beschreibt die Kontrollen, die wir derzeit einsetzen.",
     "section1": {
-      "title": "Wie Ihre Daten gespeichert werden",
       "body": "Klienteninformationen werden auf verwalteter Cloud-Infrastruktur gespeichert (Supabase, über Lovable Cloud), geschützt durch Verschlüsselung bei der Übertragung, Verschlüsselung im Ruhezustand, sichere Authentifizierung, Zugriffsregeln auf Datenbankebene und branchenübliche Betriebspraktiken."
     },
     "section2": {
@@ -1041,7 +1038,6 @@
       "bullet4": "Sie behalten die Kontrolle über Ihre personenbezogenen Daten, einschließlich der Löschung."
     },
     "section3": {
-      "title": "KI und Ihre Daten",
       "body": "KI unterstützt bei personalisierten Reflexionen, Wellbeing-Übungen, administrativer Hilfe und der Produktivität von Therapeuten. KI diagnostiziert niemals psychische Erkrankungen, ersetzt keinen Therapeuten, trifft keine klinischen Entscheidungen, verschreibt keine Behandlungen und arbeitet nicht ohne menschliche Aufsicht. Die klinische Beurteilung verbleibt stets beim Therapeuten.",
       "readMore": "Lesen Sie die vollständige Seite <1>KI-Transparenz</1>."
     },
@@ -1060,10 +1056,9 @@
       "bullet5": "Zugangsdaten von Therapeuten und hochgeladene Dokumente befinden sich in privaten Speicher-Buckets mit expliziten Upload-Richtlinien, die an die Verifizierungskette gebunden sind."
     },
     "section6": {
-      "title": "Kontosicherheit",
       "bullet1": "<1>Schutz vor kompromittierten Passwörtern:</1> Neue Passwörter werden gegen die Have-I-Been-Pwned-Datenbank geprüft. Wiederverwendete oder kompromittierte Passwörter werden bei der Registrierung und bei der Passwortänderung abgelehnt.",
       "bullet2": "<1>Zweistufige Verifizierung (TOTP):</1> Für jedes Konto im Sicherheitsbereich der Profilseite verfügbar. Dringend empfohlen für jedes Konto, das Klientendaten enthält.",
-      "bullet3": "<1>Keine anonymen Registrierungen.</1> E-Mail und Passwort oder Google-Anmeldung.",
+      "bullet3": "<1>Keine anonymen Registrierungen.</1> E-Mail und Passwort oder Google/Apple-Anmeldung.",
       "bullet4": "<1>Sitzungskontrolle:</1> Sie können sich jederzeit im Sicherheitsbereich Ihrer Profilseite von allen anderen Geräten abmelden.",
       "bullet5": "<1>Teilen mit einem Therapeuten:</1> Alles, was Sie schreiben, ist privat, bis Sie sich entscheiden, es zu teilen. Nachdem Sie sich mit einem Therapeuten verbunden haben, fragen wir, was er sehen darf, und nichts wird geteilt, bevor Sie antworten. Sie können das jederzeit unter Datenschutz ändern, einzelne Einträge privat halten und das Teilen ganz beenden, indem Sie die Verbindung trennen. Wenn etwas, das Sie schreiben, darauf hindeutet, dass Sie in Gefahr sein könnten, kann Ihr Therapeut einen Sicherheitshinweis erhalten.",
       "bullet6": "<1>Aufbewahrung inaktiver Konten:</1> Konten, die 24 Monate lang inaktiv sind, werden vorläufig gelöscht, mit einer 30-tägigen Karenzzeit vor der endgültigen Entfernung. Klienten werden vor beiden Schritten per E-Mail benachrichtigt."
@@ -1089,12 +1084,9 @@
       "contactLine": "Kontaktieren Sie <1>info@theralinkapp.me</1>. Wir antworten innerhalb eines Monats."
     },
     "section10": {
-      "title": "Unterauftragsverarbeiter",
       "intro": "Dies sind die einzigen Dritten, die jemals mit Nutzerdaten in Berührung kommen, und dies nur für die unten aufgeführten eng begrenzten Zwecke."
     },
     "subprocessors": {
-      "headerProvider": "Anbieter",
-      "headerPurpose": "Zweck",
       "headerRegion": "Region",
       "row1Name": "Lovable Cloud (Supabase)",
       "row1Purpose": "Datenbank, Authentifizierung, Dateispeicher, Edge-Funktionen",
@@ -1127,7 +1119,6 @@
       "linksLine": "Lesen Sie die vollständige <1>Richtlinie zur Reaktion auf Vorfälle</1>. Um eine Sicherheitslücke zu melden, siehe <2>unsere Seite zur verantwortungsvollen Offenlegung</2>."
     },
     "section12": {
-      "title": "Compliance & Dokumentation",
       "linkPrivacyPolicy": "Datenschutzerklärung",
       "linkDpa": "Auftragsverarbeitungsvertrag",
       "linkDpia": "Datenschutz-Folgenabschätzung (DPIA)",
@@ -1138,11 +1129,9 @@
       "contactLabel": "Datenschutzkontakt:"
     },
     "section13": {
-      "title": "Ehrliche Einschränkungen",
       "body": "Wir verfügen derzeit nicht über eine SOC-2- oder ISO-27001-Zertifizierung und haben noch keinen unabhängigen Penetrationstest in Auftrag gegeben. Wir verlassen uns auf die Compliance-Grundlage unseres verwalteten Infrastrukturanbieters und die auf dieser Seite beschriebenen Sicherheitskontrollen. Mit unserem Wachstum werden wir diese externen Bestätigungen ergänzen und hier veröffentlichen."
     },
     "section14": {
-      "title": "Benötigen Sie Hilfe?",
       "body": "Fragen zu Datenschutz oder Sicherheit? Kontaktieren Sie uns unter <1>info@theralinkapp.me</1>. Sie können auch die <2>Sicherheits-FAQ</2> lesen."
     }
   },
@@ -1152,8 +1141,6 @@
     "privacy": "Datenschutzerklärung",
     "back": "Zurück",
     "trust": "Trust Center",
-    "crumb": "Rechtliches",
-    "kicker": "Rechtliches",
     "onThisPage": "Auf dieser Seite",
     "questions": "Fragen?",
     "alsoSee": "Siehe auch:",

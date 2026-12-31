@@ -60,7 +60,6 @@
   "officialPage": {
     "pageTitle": "Resmi Theralink | Alan adımızı ve iletişim bilgilerimizi doğrulayın",
     "pageDescription": "Resmi Theralink web sitesini kullandığınızı ve gerçek bir Theralink adresiyle iletişime geçtiğinizi nasıl doğrularsınız.",
-    "trustCentre": "← Güven Merkezi",
     "intro": "Theralink, seanslar arasında kullanılan bir zihinsel iyi oluş ürünüdür. İnsanlar bunu kendi başlarına check-in yapmak, düşünmek ve kalıpları fark etmek için kullanabilir; bir bağlantı mevcutsa seçtikleri bilgileri bir terapistle paylaşmayı tercih edebilirler.",
     "officialDomainTitle": "Resmi alan adı",
     "officialDomainBody": "Tek resmi web sitemiz <1>{{domain}}</1> adresidir (<3>www.{{domain}}</3> dahil). Oturum açmadan veya kişisel bir bilgi paylaşmadan önce adres çubuğunu kontrol edin.",
