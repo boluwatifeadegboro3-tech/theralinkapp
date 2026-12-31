@@ -74,7 +74,7 @@ export default function MomentsAll() {
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-pale text-forest"><Plus className="h-4 w-4" aria-hidden="true" /></span>
             <span className="min-w-0 flex-1">
               <span className="block text-[15px] font-semibold text-foreground">{say('Write it out')}</span>
-              <span className="mt-0.5 block text-[13px] leading-5 text-muted-foreground">{t('momentsAll.captureBody', "A feeling, something that happened, a thought, or something you're proud of.")}</span>
+              <span className="mt-0.5 block text-[13px] leading-5 text-muted-foreground">{t('momentsAll.captureBody', 'Whatever is on your mind.')}</span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </Link>

@@ -1275,7 +1275,7 @@
     },
     "emptyState": {
       "title": "Nagsisimula ang iyong progreso sa isang check-in",
-      "body": "Wala pang maipapakita, at ganap na okay iyon. Kapag may ilang check-in ka na, kusang mapupuno ang pahinang ito: kung paano gumagalaw ang iyong mood at stress, kung ano ang karaniwang nakatutulong sa iyo, at kung gaano kalayo na ang narating mo.",
+      "body": "Pagkatapos ng ilang check-in, makikita mo rito ang buwan mo.",
       "cta": "Gawin ang iyong unang check-in"
     },
     "recovery": {
@@ -1806,7 +1806,7 @@
       },
       "planToday": {
         "title": "Ang plano mo ngayong araw",
-        "body": "Magsimula sa 30-segundong check-in. Nasa ilalim ang mga hakbang mo ngayong araw. Lagyan ng tsek habang nagpapatuloy ka."
+        "body": "Magsimula sa maikling check-in. Pagkatapos, isang maliit na hakbang lang ang ipapakita namin sa bawat pagkakataon."
       },
       "whenHard": {
         "title": "Kapag may mahirap",
@@ -3689,7 +3689,7 @@
     "titleMoments": "Moments",
     "back": "Home",
     "subtitle": "Maikling guided na tulong para sa karaniwang mahihirap na sandali. Hindi ka nag-iisa sa alinman sa mga ito.",
-    "captureBody": "Mag-save ng damdamin, naiisip o tagumpay.",
+    "captureBody": "Kahit anong nasa isip mo.",
     "subtitlePlain": "Tulong para sa ngayon mismo. Piliin ang babagay.",
     "urgent": "Kailangan ng agarang tulong?"
   },

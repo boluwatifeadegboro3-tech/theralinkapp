@@ -1274,7 +1274,7 @@
     },
     "emptyState": {
       "title": "Your progress starts with one check-in",
-      "body": "There is nothing to show yet, and that is completely fine. Once you have a few check-ins, this page fills in on its own: how your mood and stress move, what tends to help you, and how far you have come.",
+      "body": "After a few check-ins, you will see your month here.",
       "cta": "Do your first check-in"
     },
     "recovery": {
@@ -1799,7 +1799,7 @@
       },
       "planToday": {
         "title": "Your plan for today",
-        "body": "Start with a 30-second check-in. Your steps for today sit underneath. Tick them off as you go."
+        "body": "Start with a short check-in. Then we show you one small step at a time."
       },
       "whenHard": {
         "title": "When something is hard",
@@ -3550,7 +3550,7 @@
     "back": "Home",
     "title": "Moments",
     "subtitle": "Short guided help for common hard moments. You're not alone in any of them.",
-    "captureBody": "Save a feeling, a thought or a win.",
+    "captureBody": "Whatever is on your mind.",
     "titleMoments": "Moments"
   },
   "sharingChoice": {

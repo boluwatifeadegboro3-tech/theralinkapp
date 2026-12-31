@@ -6347,5 +6347,6 @@
   "Leave any time": "ออกได้ทุกเมื่อ",
   "Either of you can disconnect": "ทั้งสองฝ่ายยกเลิกการเชื่อมต่อได้",
   "Progress | Theralink": "ความคืบหน้า | Theralink",
-  "Progress": "ความคืบหน้า"
+  "Progress": "ความคืบหน้า",
+  "You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.": "คุณยังไม่มีนักบำบัดที่นี่ หากคุณเชื่อมต่อกับนักบำบัด นี่คือสิ่งที่เขาอาจเห็นได้ คุณเปลี่ยนได้ทุกเมื่อ"
 }

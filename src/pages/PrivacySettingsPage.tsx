@@ -13,6 +13,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { getSharingChoice } from '@/lib/sharingChoice';
+import { useSay } from '@/i18n/plain';
 
 type Kind = 'check_ins' | 'practices' | 'moments';
 type Shares = Record<Kind, boolean>;
@@ -27,11 +28,14 @@ const ALL_OFF: Shares = { check_ins: false, practices: false, moments: false };
  */
 export default function PrivacySettingsPage() {
   const { t } = useTranslation('settings');
+  const say = useSay();
   usePageMeta({ title: t('privacyPage.title', 'Privacy'), description: t('privacyPage.metaDescription', 'Choose what your therapist sees.') });
   const { user, profile } = useAuth();
   const { toast } = useToast();
   const [shares, setShares] = useState<Shares>(ALL_ON);
   const [loading, setLoading] = useState(true);
+  /** True only when the database says so: a failed read never claims there is no therapist. */
+  const [noTherapist, setNoTherapist] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [saving, setSaving] = useState<Kind | null>(null);
@@ -54,6 +58,7 @@ export default function PrivacySettingsPage() {
       setLoadFailed(!!error);
       if (data) setShares({ check_ins: data.share_check_ins, practices: data.share_practices, moments: data.share_moments });
       else setShares(choice.status === 'unavailable' ? ALL_ON : ALL_OFF);
+      setNoTherapist(choice.status !== 'unavailable' && !choice.connected);
       setLoading(false);
     })();
     return () => { alive = false; };
@@ -86,7 +91,9 @@ export default function PrivacySettingsPage() {
         </span>
         <h1 className="font-display text-3xl font-normal">{t('privacyPage.title', 'Privacy')}</h1>
         <p className="text-[15px] leading-relaxed text-muted-foreground">
-          {t('privacyPage.subtitleChoose', 'You choose what your therapist sees. Turn on what you want to share, and turn off anything you would rather keep to yourself.')}
+          {noTherapist
+            ? say('You have no therapist here yet. If you connect with one, this is what they could see. You can change it any time.')
+            : t('privacyPage.subtitleChoose', 'You choose what your therapist sees. Turn on what you want to share, and turn off anything you would rather keep to yourself.')}
         </p>
       </header>
 

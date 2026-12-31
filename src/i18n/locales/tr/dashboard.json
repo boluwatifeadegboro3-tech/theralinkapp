@@ -951,7 +951,7 @@
     },
     "emptyState": {
       "title": "İlerlemen bir check-in ile başlar",
-      "body": "Henüz gösterecek bir şey yok, ve bu tamamen normal. Birkaç check-in yaptığında bu sayfa kendiliğinden dolacak: ruh halin ve stresinin nasıl değiştiği, neyin sana yardımcı olma eğiliminde olduğu ve ne kadar yol kat ettiğin.",
+      "body": "Birkaç check-in sonrasında ayını burada göreceksin.",
       "cta": "İlk check-in'ini yap"
     },
     "recovery": {
@@ -1482,7 +1482,7 @@
       },
       "planToday": {
         "title": "Bugünkü planın",
-        "body": "30 saniyelik bir check-in ile başla. Bugünkü adımların onun altında. İlerledikçe işaretle."
+        "body": "Kısa bir check-in ile başla. Sonra sana her seferinde tek bir küçük adım gösteririz."
       },
       "whenHard": {
         "title": "Bir şey zor geldiğinde",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Anlar",
     "back": "Ana sayfa",
     "subtitle": "Sık yaşanan zor anlar için kısa, yönlendirmeli yardım. Hiçbirinde yalnız değilsin.",
-    "captureBody": "Bir duyguyu, düşünceyi veya başarıyı kaydet.",
+    "captureBody": "Aklında ne varsa.",
     "subtitlePlain": "Şu an için yardım. Sana uyanı seç.",
     "urgent": "Acil yardım mı lazım?"
   },

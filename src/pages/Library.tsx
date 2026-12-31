@@ -714,9 +714,6 @@ export default function Library() {
           );
         })()}
 
-        <p className="text-xs text-muted-foreground text-center pt-2">
-          {t('libraryPage.footer')}
-        </p>
       </PageContainer>
       )}
       </DesktopShell>

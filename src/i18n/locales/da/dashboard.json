@@ -1275,7 +1275,7 @@
     },
     "emptyState": {
       "title": "Dine fremskridt starter med ét tjek-ind",
-      "body": "Der er intet at vise endnu, og det er helt i orden. Når du har nogle få tjek-ind, fylder denne side sig selv ud: hvordan dit humør og din stress bevæger sig, hvad der har tendens til at hjælpe dig, og hvor langt du er kommet.",
+      "body": "Efter nogle få tjek-ind kan du se din måned her.",
       "cta": "Tag dit første tjek-ind"
     },
     "recovery": {
@@ -1806,7 +1806,7 @@
       },
       "planToday": {
         "title": "Din plan for i dag",
-        "body": "Start med et tjek-ind på 30 sekunder. Dine skridt for i dag ligger nedenunder. Sæt flueben efterhånden."
+        "body": "Start med et kort tjek-ind. Så viser vi dig ét lille skridt ad gangen."
       },
       "whenHard": {
         "title": "Når noget er svært",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Øjeblikke",
     "back": "Hjem",
     "subtitle": "Kort, guidet hjælp til almindelige svære øjeblikke. Du er ikke alene om nogen af dem.",
-    "captureBody": "Gem en følelse, en tanke eller en sejr.",
+    "captureBody": "Det, du har på hjertet.",
     "subtitlePlain": "Hjælp til lige nu. Vælg det, der passer.",
     "urgent": "Brug for akut hjælp?"
   },

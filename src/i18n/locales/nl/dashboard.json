@@ -951,7 +951,7 @@
     },
     "emptyState": {
       "title": "Jouw voortgang begint met één check-in",
-      "body": "Er is nog niets te laten zien, en dat is helemaal prima. Zodra je een paar check-ins hebt, vult deze pagina zich vanzelf: hoe je stemming en stress bewegen, wat je vaak helpt, en hoe ver je bent gekomen.",
+      "body": "Na een paar check-ins zie je hier je maand.",
       "cta": "Doe je eerste check-in"
     },
     "recovery": {
@@ -1482,7 +1482,7 @@
       },
       "planToday": {
         "title": "Jouw plan voor vandaag",
-        "body": "Begin met een check-in van 30 seconden. Je stappen voor vandaag staan eronder. Vink ze af terwijl je bezig bent."
+        "body": "Begin met een korte check-in. Daarna laten we je één kleine stap tegelijk zien."
       },
       "whenHard": {
         "title": "Als iets moeilijk is",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Momenten",
     "back": "Start",
     "subtitle": "Korte begeleide hulp bij veelvoorkomende moeilijke momenten. Je staat er bij geen ervan alleen voor.",
-    "captureBody": "Bewaar een gevoel, een gedachte of een succes.",
+    "captureBody": "Wat er ook in je omgaat.",
     "subtitlePlain": "Hulp voor nu. Kies wat past.",
     "urgent": "Dringend hulp nodig?"
   },

@@ -1275,7 +1275,7 @@
     },
     "emptyState": {
       "title": "Kemajuan anda bermula dengan satu semakan",
-      "body": "Belum ada apa-apa untuk ditunjukkan, dan itu tidak mengapa sama sekali. Sebaik sahaja anda mempunyai beberapa semakan, halaman ini terisi dengan sendirinya: bagaimana mood dan tekanan anda bergerak, apa yang cenderung membantu anda, dan sejauh mana anda telah melangkah.",
+      "body": "Selepas beberapa semakan, anda akan melihat bulan anda di sini.",
       "cta": "Buat semakan pertama anda"
     },
     "recovery": {
@@ -1806,7 +1806,7 @@
       },
       "planToday": {
         "title": "Pelan anda untuk hari ini",
-        "body": "Mulakan dengan semakan 30 saat. Langkah anda untuk hari ini ada di bawahnya. Tandakan satu demi satu sambil anda lakukannya."
+        "body": "Mulakan dengan semakan ringkas. Kemudian kami tunjukkan satu langkah kecil pada satu masa."
       },
       "whenHard": {
         "title": "Apabila ada sesuatu yang sukar",
@@ -3689,7 +3689,7 @@
     "titleMoments": "Detik",
     "back": "Utama",
     "subtitle": "Bantuan berpandu pendek untuk saat sukar yang biasa. Anda tidak keseorangan dalam mana-mana satu pun.",
-    "captureBody": "Simpan perasaan, fikiran atau kejayaan.",
+    "captureBody": "Apa sahaja yang ada di fikiran anda.",
     "subtitlePlain": "Bantuan untuk saat ini. Pilih yang sesuai.",
     "urgent": "Perlukan bantuan segera?"
   },

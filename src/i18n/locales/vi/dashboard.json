@@ -951,7 +951,7 @@
     },
     "emptyState": {
       "title": "Tiến trình của bạn bắt đầu với một lần điểm danh",
-      "body": "Hiện chưa có gì để hiển thị, và điều đó hoàn toàn ổn. Khi bạn có một vài lần điểm danh, trang này sẽ tự lấp đầy: tâm trạng và căng thẳng của bạn thay đổi ra sao, điều gì thường giúp ích cho bạn, và bạn đã đi được bao xa.",
+      "body": "Sau vài lần điểm danh, bạn sẽ thấy tháng của mình ở đây.",
       "cta": "Thực hiện lần điểm danh đầu tiên của bạn"
     },
     "recovery": {
@@ -1482,7 +1482,7 @@
       },
       "planToday": {
         "title": "Kế hoạch hôm nay của bạn",
-        "body": "Bắt đầu bằng check-in 30 giây. Các bước hôm nay nằm ngay bên dưới. Làm đến đâu đánh dấu đến đó."
+        "body": "Bắt đầu bằng một check-in ngắn. Sau đó chúng tôi cho bạn xem từng bước nhỏ một."
       },
       "whenHard": {
         "title": "Khi có chuyện khó khăn",
@@ -3681,7 +3681,7 @@
     "titleMoments": "Khoảnh khắc",
     "back": "Trang chủ",
     "subtitle": "Trợ giúp hướng dẫn ngắn cho những lúc khó khăn thường gặp. Bạn không đơn độc trong bất kỳ lúc nào.",
-    "captureBody": "Lưu một cảm xúc, một suy nghĩ hoặc một thành công.",
+    "captureBody": "Bất cứ điều gì trong lòng bạn.",
     "subtitlePlain": "Trợ giúp cho ngay lúc này. Chọn mục phù hợp.",
     "urgent": "Cần giúp khẩn cấp?"
   },

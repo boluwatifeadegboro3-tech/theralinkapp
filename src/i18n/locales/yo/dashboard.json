@@ -1275,7 +1275,7 @@
     },
     "emptyState": {
       "title": "Ìtẹ̀síwájú Rẹ Bẹ̀rẹ̀ Pẹ̀lú Ìyẹ̀wò-Ìpò Kan",
-      "body": "Kò sí ohun tí ó wà láti fi hàn síbẹ̀, ìyẹn sì dára pátápátá. Nígbà tí o bá ní ìyẹ̀wò-ìpò díẹ̀, ojú-ewé yìí yóò kún fúnra rẹ̀: báwo ni ìmọ̀lára àti másùnmáwo rẹ ṣe ń yí padà, ohun tí ó máa ń ràn ọ́ lọ́wọ́, àti bí o ti lọ jìnnà tó.",
+      "body": "Lẹ́yìn ìyẹ̀wò-ìpò díẹ̀, wàá rí oṣù rẹ níbí.",
       "cta": "Ṣe Ìyẹ̀wò-Ìpò Àkọ́kọ́ Rẹ"
     },
     "recovery": {
@@ -1806,7 +1806,7 @@
       },
       "planToday": {
         "title": "Ètò rẹ fún òní",
-        "body": "Bẹ̀rẹ̀ pẹ̀lú ìyẹ̀wò-ìpò ìṣẹ́jú-àáyà 30. Àwọn ìgbésẹ̀ rẹ fún òní wà nísàlẹ̀ rẹ̀. Máa sàmì sí wọn bí o ṣe ń parí wọn."
+        "body": "Bẹ̀rẹ̀ pẹ̀lú ìyẹ̀wò-ìpò kúkúrú. Lẹ́yìn náà a ó máa fi ìgbésẹ̀ kékeré kan hàn ọ́ lẹ́ẹ̀kan."
       },
       "whenHard": {
         "title": "Nígbà tí nǹkan bá le",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Àwọn Àsìkò",
     "back": "Ilé",
     "subtitle": "Ìrànlọ́wọ́ kúkúrú tí a tọ́ sọ́nà fún àwọn àsìkò líle tó wọ́pọ̀. O kò dá wà nínú èyíkéyìí nínú wọn.",
-    "captureBody": "Fi ìmọ̀lára, èrò tàbí àṣeyọrí kan pamọ́.",
+    "captureBody": "Ohunkóhun tó wà lọ́kàn rẹ.",
     "subtitlePlain": "Ìrànlọ́wọ́ fún báyìí gan-an. Yan ohun tó bá a mu.",
     "urgent": "Ṣé o nílò ìrànlọ́wọ́ kánjúkánjú?"
   },

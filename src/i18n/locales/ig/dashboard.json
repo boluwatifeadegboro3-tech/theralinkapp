@@ -1275,7 +1275,7 @@
     },
     "emptyState": {
       "title": "Ọganihu gị na-amalite site n'otu nnyocha",
-      "body": "Ọ dịghị ihe a ga-egosi ugbu a, nke ahụ dịkwa mma kpamkpam. Ozugbo i nwere nnyocha ole na ole, ibe a ga-ejupụta n'onwe ya: otú mmetụta na nrụgide gị si agba, ihe na-enyekarị gị aka, na ogologo ị gaworo.",
+      "body": "Mgbe i mechara nnyocha ole na ole, ị ga-ahụ ọnwa gị ebe a.",
       "cta": "Mee nnyocha mbụ gị"
     },
     "recovery": {
@@ -1806,7 +1806,7 @@
       },
       "planToday": {
         "title": "Atụmatụ gị maka taa",
-        "body": "Jiri nnyocha sekọnd 30 malite. Nzọụkwụ gị maka taa dị n'okpuru ya. Kaa ha ka ị na-eme ha."
+        "body": "Jiri obere nnyocha malite. Mgbe ahụ anyị ga-egosi gị otu obere nzọụkwụ n'otu oge."
       },
       "whenHard": {
         "title": "Mgbe ihe siri ike",
@@ -3684,7 +3684,7 @@
     "titleMoments": "Oge",
     "back": "Mbido",
     "subtitle": "Enyemaka nduzi dị mkpụmkpụ maka oge siri ike na-abịara ọtụtụ mmadụ. Ọ bụghị naanị gị nọ na nke ọ bụla n'ime ha.",
-    "captureBody": "Chekwaa mmetụta, echiche ma ọ bụ mmeri.",
+    "captureBody": "Ihe ọ bụla dị gị n'obi.",
     "subtitlePlain": "Enyemaka maka ugbu a. Họrọ nke dabara.",
     "urgent": "Ị chọrọ enyemaka ozugbo?"
   },
