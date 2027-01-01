@@ -1821,18 +1821,6 @@
     "addExample": "Dodaj przykładowego klienta",
     "browseConsole": "Przejrzyj panel"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Bezpłatny",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Organizacja"
-    },
-    "customPrice": "Indywidualna",
-    "redirecting": "Przekierowywanie...",
-    "upgradeToTier": "Przejdź na {{tier}}",
-    "upgradeBody": "Korzystasz z planu <strong>{{current}}</strong>. Przejdź na <strong>{{target}}</strong>, aby odblokować tę funkcję."
-  },
   "therapistInsightsView": {
     "title": "Statystyki",
     "subtitle": "Sygnały, które Thera zauważyła u Twoich aktywnych klientów. Zapisz dowolny jako prywatną notatkę jednym dotknięciem.",
@@ -2330,10 +2318,6 @@
     "recommended": "Polecane",
     "upgradeToPro": "Przejdź na Pro",
     "securePayment": "Bezpieczna płatność przez Stripe. Anuluj w dowolnym momencie."
-  },
-  "sessionSavingsCard": {
-    "footer": "Przeczytanie tego podsumowania = <1>oszczędność ok. {{minutes}} minut</1> na początku Twojej sesji.",
-    "hero": "Terapeuci oszczędzają <1>ok. 10–15 minut</1> na sesję, czytając podsumowanie Theralink przed sesją zamiast prosić klientów o streszczenie."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Pobierz moje dane",

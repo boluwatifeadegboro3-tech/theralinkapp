@@ -222,12 +222,6 @@
     "showingUpCounts": "出現本身就很重要，你已經付出了努力。",
     "joinCircle": "加入 {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "告訴我們你現在正經歷什麼",
-    "placeholder": "例如：我總是一醒來就對上班感到恐懼",
-    "emptyText": "暫時沒有匹配的結果，試著直接說出你的感受，比如焦慮、悲傷或身心俱疲。",
-    "openLabel": "開啟這門課程"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}}/{{total}} 個模組"
   },

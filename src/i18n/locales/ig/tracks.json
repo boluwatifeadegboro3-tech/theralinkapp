@@ -222,12 +222,6 @@
     "showingUpCounts": "Ịbịa bara uru. Ị rụrụ ọrụ ahụ.",
     "joinCircle": "Sonye na {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Gwa anyị ihe ị na-agafe ugbu a",
-    "placeholder": "Dịka ọmụmaatụ: Ana m eteta na-atụ egwu ọrụ",
-    "emptyText": "Ọ nweghị ihe dabara na okwu ndị ahụ. Nwaa ịkpọ aha mmetụta ahụ, dịka nchegbu, iru újú ma ọ bụ ike ọgwụgwụ.",
-    "openLabel": "Meghee ụzọ a"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} nke ngalaba {{total}}"
   },

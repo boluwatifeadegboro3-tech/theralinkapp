@@ -1418,18 +1418,6 @@
     "addExample": "Ƙara abokin ciniki na misali",
     "browseConsole": "Duba shafin aiki"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Kyauta",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Kamfani"
-    },
-    "customPrice": "Na Musamman",
-    "redirecting": "Ana kai ka...",
-    "upgradeToTier": "Haɓaka zuwa {{tier}}",
-    "upgradeBody": "Kana kan tsarin <strong>{{current}}</strong>. Haɓaka zuwa <strong>{{target}}</strong> don buɗe wannan fasali."
-  },
   "therapistInsightsView": {
     "title": "Fahimta",
     "subtitle": "Alamomin da Thera ta lura dasu a fadin jerin aikinku mai aiki. Rubuta duk a matsayin bayani na sirri da taɓawa guda.",
@@ -2024,10 +2012,6 @@
     "bookFor": "Zaman don wa ne?",
     "bookForBody": "Zaɓi abokin ciniki, sannan ka zaɓi rana da lokaci.",
     "bookNoClients": "Kana buƙatar abokin ciniki a jerinka kafin ka iya ajiye zama."
-  },
-  "sessionSavingsCard": {
-    "footer": "Karanta wannan taƙaitawa = <1>~minti {{minutes}} an ajiye</1> a farkon zamanka.",
-    "hero": "Masu ba da shawarwarin kwantar da hankali na ajiye <1>~minti 10–15</1> a kowane zaman ta karanta taƙaitawar Theralink kafin zamanka maimakon tambayar abokan ciniki su taƙaita."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Sauke bayanaina",

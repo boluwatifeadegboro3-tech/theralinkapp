@@ -474,12 +474,6 @@
       "resendFailedTitle": "Yeniden gönderilemedi"
     }
   },
-  "tourReplayCard": {
-    "title": "Ürün turu",
-    "therapistDescription": "Konsolunuzun rehberli turu: danışanlar, istekler, seanslar, notlar, ödevler ve keşfedilme.",
-    "clientDescription": "Theralink'in rehberli turu: check-in'ler, Thera, araçlarınız, rehberli yollar ve ilerleme.",
-    "cta": "Turu tekrar yap"
-  },
   "twoStepVerificationCard": {
     "title": "İki adımlı doğrulama",
     "description": "Her girişte bir kimlik doğrulama uygulamasından ek bir kod ekleyin. Terapist hesapları için şiddetle önerilir.",

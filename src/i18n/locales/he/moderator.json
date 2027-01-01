@@ -9,7 +9,6 @@
     "flagResolvedDescription": "סימון הסיכון סומן כמטופל.",
     "genericError": "שגיאה",
     "failedToResolveFlag": "טיפול בסימון נכשל.",
-    "failedToAddStrike": "הוספת האזהרה נכשלה.",
     "alreadyObserving": "כבר צופים",
     "alreadyObservingDescription": "אתם כבר צופים במעגל הזה.",
     "joinedAsObserver": "הצטרפתם כצופים",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "משתמש/ת",
-    "confirmTitle": "הוספת אזהרה",
-    "confirmDescription": "האם אתם בטוחים שברצונכם להוסיף אזהרה ל{{name}}? כרגע יש להם {{count}} אזהרות.",
     "cancel": "ביטול",
     "adding": "מוסיף...",
     "strikeCount_two": "{{count}} אזהרות"

@@ -150,130 +150,6 @@
     "subtitlePlain": "Apa yang diingat Theralink tentang Anda.",
     "editPlain": "Ubah"
   },
-  "insightsPage": {
-    "pageTitle": "Wawasan Anda | Theralink",
-    "pageDescription": "Pola yang telah disadari Theralink dalam check-in Anda sendiri.",
-    "heading": "Wawasan Anda",
-    "whatWeCanSee": "Apa yang dapat kami lihat",
-    "intro": "Semua yang ada di sini berasal dari check-in Anda sendiri. Tidak ada yang ditebak, dan kami tidak pernah menarik kesimpulan medis — ini adalah pola, bukan diagnosis.",
-    "basedOn": "Berdasarkan {{count}} check-in",
-    "basedOn_plural": "Berdasarkan {{count}} check-in",
-    "howWeKnow": "Bagaimana kami tahu",
-    "notEnoughYet": "Belum cukup untuk disimpulkan",
-    "notEnoughDescription": "Anda memiliki {{count}} check-in sejauh ini. Setelah beberapa lagi, kami dapat mulai menjelaskan apa yang kami lihat — dan setelah beberapa minggu, pola yang sesungguhnya.",
-    "notEnoughDescription_plural": "Anda memiliki {{count}} check-in sejauh ini. Setelah beberapa lagi, kami dapat mulai menjelaskan apa yang kami lihat — dan setelah beberapa minggu, pola yang sesungguhnya.",
-    "checkInNow": "Check in sekarang",
-    "nothingNewTitle": "Tidak ada yang baru untuk dilaporkan",
-    "nothingNewDescription": "Tidak ada yang menonjol kali ini, dan itu adalah hasil yang baik. Kami lebih memilih untuk tidak mengatakan apa pun daripada mengarang sesuatu.",
-    "earlyDays": "Masih dini — ini adalah deskripsi sederhana, bukan pola. Pola mulai terlihat setelah sekitar tujuh check-in.",
-    "seeChanges": "Lihat bagaimana Anda berubah seiring waktu",
-    "confidence": {
-      "early": "Pola awal",
-      "emerging": "Pola yang mulai muncul",
-      "consistent": "Pola konsisten",
-      "description": "Deskripsi"
-    },
-    "weekdays": {
-      "0": "Minggu",
-      "1": "Senin",
-      "2": "Selasa",
-      "3": "Rabu",
-      "4": "Kamis",
-      "5": "Jumat",
-      "6": "Sabtu"
-    },
-    "groups": {
-      "baseline": {
-        "label": "Garis dasar kamu",
-        "blurb": "Di mana biasanya posisi kamu."
-      },
-      "change": {
-        "label": "Apa yang berubah",
-        "blurb": "Perubahan yang cukup besar untuk diperhatikan."
-      },
-      "pattern": {
-        "label": "Pola",
-        "blurb": "Hal-hal yang cenderung muncul bersamaan."
-      },
-      "context": {
-        "label": "Yang sering muncul",
-        "blurb": "Tema-tema yang muncul dalam check-in kamu."
-      },
-      "helps": {
-        "label": "Apa yang membantu",
-        "blurb": "Dipelajari dari apa yang kamu sampaikan setelahnya."
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "Suasana hatimu yang biasa",
-        "body": "Di sepanjang check-in kamu, suasana hatimu cenderung berada di sekitar {{value}} dari 10.",
-        "evidence": "Rata-rata dari {{count}} penilaian suasana hati yang kamu catat."
-      },
-      "baselineStress": {
-        "title": "Tingkat stresmu yang biasa",
-        "body": "Stresmu cenderung berada di sekitar {{value}} dari 10.",
-        "evidence": "Rata-rata dari {{count}} penilaian stres yang kamu catat."
-      },
-      "baselineSleep": {
-        "title": "Tidurmu yang biasa",
-        "body": "Kamu cenderung menilai tidurmu di sekitar {{value}} dari 5.",
-        "evidence": "Rata-rata dari {{count}} jawaban tidur yang kamu catat."
-      },
-      "change": {
-        "evidence": "Membandingkan {{recentCount}} check-in terbarumu dengan {{earlierCount}} sebelumnya.",
-        "mood": {
-          "title": "Suasana hati telah berubah",
-          "better": "Suasana hatimu belakangan ini lebih baik dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin.",
-          "harder": "Suasana hatimu belakangan ini lebih berat dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin."
-        },
-        "stress": {
-          "title": "Stres telah berubah",
-          "better": "Stresmu belakangan ini lebih baik dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin.",
-          "harder": "Stresmu belakangan ini lebih berat dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin."
-        },
-        "sleep": {
-          "title": "Tidur telah berubah",
-          "better": "Tidurmu belakangan ini lebih baik dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin.",
-          "harder": "Tidurmu belakangan ini lebih berat dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin."
-        },
-        "energy": {
-          "title": "Energi telah berubah",
-          "better": "Energimu belakangan ini lebih baik dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin.",
-          "harder": "Energimu belakangan ini lebih berat dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin."
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "Hari {{day}} cenderung terasa lebih berat",
-        "weekdayBody": "Stresmu cenderung lebih tinggi pada hari {{day}} (sekitar {{value}}) dibanding hari biasa (sekitar {{base}}).",
-        "weekdayEvidence": "Berdasarkan {{count}} check-in hari {{day}} dibandingkan dengan rata-rata keseluruhanmu.",
-        "sleepMoodTitle": "Tidur yang lebih baik muncul bersamaan dengan hari yang lebih baik",
-        "sleepMoodBody": "Pada hari-hari kamu menilai tidurmu lebih tinggi, suasana hatimu juga cenderung lebih tinggi.",
-        "sleepMoodEvidence": "Berdasarkan {{count}} check-in di mana kamu mencatat tidur dan suasana hati.",
-        "stressEnergyTitle": "Stres yang lebih tinggi muncul bersamaan dengan energi yang lebih rendah",
-        "stressEnergyBody": "Ketika stresmu lebih tinggi, energimu cenderung lebih rendah pada hari yang sama.",
-        "stressEnergyEvidence": "Berdasarkan {{count}} check-in di mana kamu mencatat stres dan energi."
-      },
-      "context": {
-        "feelingsTitle": "Yang paling sering muncul",
-        "feelingsBodySingle": "Ini yang paling sering muncul dalam check-in kamu: {{list}}.",
-        "feelingsBodyMultiple": "Ini yang paling sering muncul dalam check-in kamu: {{list}}.",
-        "feelingsEvidenceItem": "{{tag}} di {{count}} dari {{total}} check-in",
-        "askTitle": "Yang paling sering kamu minta",
-        "askBody": "Saat check-in, kamu paling sering mengatakan bahwa yang akan membantu adalah: {{answer}}.",
-        "askEvidence": "Kamu memilih ini di {{count}} check-in kamu."
-      },
-      "helps": {
-        "feedbackTitle": "Seberapa efektif langkah yang disarankan",
-        "feedbackBodyPositive": "Kamu mengatakan langkah yang disarankan membantu pada {{helpful}} dari {{answered}} kali kamu memberi tahu kami.",
-        "feedbackBodyMixed": "Langkah yang disarankan membantu {{helpful}} dari {{answered}} kali kamu memberi tahu kami — sebaiknya coba langkah yang berbeda.",
-        "feedbackEvidence": "Berdasarkan jawabanmu atas \"bagaimana perasaanmu sekarang?\" setelah check-in.",
-        "categoryTitle": "Jenis langkah yang benar-benar kamu selesaikan",
-        "categoryBody": "Kamu cenderung paling banyak menyelesaikan langkah {{category}}.",
-        "categoryEvidence": "Kamu menyelesaikan {{done}} dari {{total}} langkah {{category}} dalam fokus harianmu."
-      }
-    }
-  },
   "featureInfo": {
     "checkIn": "Luangkan waktu 30 detik untuk mencatat perasaan Anda. Ini membantu melacak pola dari waktu ke waktu dan mempersonalisasi pengalaman Anda.",
     "thera": "Bicaralah dengan pendamping AI Anda kapan saja. Thera mendengarkan tanpa menghakimi dan menawarkan bimbingan lembut saat Anda membutuhkannya.",
@@ -1757,12 +1633,6 @@
       "billingHubBody": "Tautkan Stripe untuk menerima pembayaran sesi dengan kartu, tambahkan kredensial tanda terima Anda, dan pratinjau atau unduh superbill. Klien menemukan tanda terima sesinya sendiri di Terapis saya. Superbill bukan klaim asuransi atau janji penggantian biaya."
     }
   },
-  "therapistSuggestionCard": {
-    "defaultTherapistName": "Terapis Anda",
-    "suggestedForYou": "menyarankan ini untuk Anda",
-    "open": "Buka",
-    "markDone": "Tandai selesai"
-  },
   "pendingInvitationsCard": {
     "title_one": "Anda memiliki undangan terapis",
     "title_other": "{{count}} undangan terapis",
@@ -1787,66 +1657,6 @@
     "saving": "Menyimpan…",
     "updateRating": "Perbarui penilaian",
     "submitRating": "Kirim penilaian"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "Catatan dari {{name}}",
-    "defaultTherapistName": "terapis Anda",
-    "gotIt": "Mengerti"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "Dukungan sehari-hari",
-    "tiles": {
-      "check-in": {
-        "label": "Check-in",
-        "description": "Catat bagaimana keadaan Anda sekarang"
-      },
-      "check-in-history": {
-        "label": "Riwayat",
-        "description": "Lihat kembali check-in sebelumnya"
-      },
-      "journal": {
-        "label": "Jurnal",
-        "description": "Tulis apa pun yang ada di pikiran Anda"
-      },
-      "evening-ritual": {
-        "label": "Tutup hari",
-        "description": "Ritual malam 2 menit"
-      },
-      "regulate": {
-        "label": "Regulasi emosi",
-        "description": "Pernapasan & pembumian"
-      },
-      "cold-reset": {
-        "label": "Reset dingin",
-        "description": "Reset fisiologis 30 detik"
-      },
-      "thera": {
-        "label": "Chat dengan Thera",
-        "description": "Pendamping AI 24/7"
-      },
-      "toolkit": {
-        "label": "Perangkat",
-        "description": "Latihan berbasis bukti dan keterampilan mengatasi masalah"
-      },
-      "find-therapist": {
-        "label": "Temukan Terapis",
-        "description": "Jelajahi profesional terverifikasi"
-      },
-      "circles": {
-        "label": "Lingkaran Dukungan",
-        "description": "Terhubung dengan orang lain yang mengalami hal yang sama"
-      },
-      "library": {
-        "label": "Perpustakaan",
-        "description": "Bacaan & program yang lebih panjang, sesuai permintaan."
-      }
-    },
-    "focusTile": {
-      "dayProgress": "Hari {{day}} dari {{total}} · langkah hari ini",
-      "myFocus": "Fokusku: {{area}}",
-      "pickArea": "Pilih satu area dan dapatkan rencana dengan jadwalnya.",
-      "setFocus": "Tetapkan fokus"
-    }
   },
   "carryingManagerDialog": {
     "title": "Apa yang sedang Anda jalani",
@@ -1930,107 +1740,6 @@
     "afternoon": "Satu menit tenang di sini sudah berarti.",
     "evening": "Bagaimanapun hari ini berjalan, Anda boleh meletakkannya di sini."
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "Tutup prompt pengingat",
-    "enabledToastTitle": "Pengingat aktif",
-    "enabledToastDescription": "Satu dorongan lembut sehari, pada waktu yang dapat Anda ubah di pengaturan.",
-    "title": "Ingin pengingat harian?",
-    "description": "Anda telah check-in secara rutin. Kami dapat mengirimkan satu dorongan lembut sehari — dan tidak ada yang lain kecuali Anda memintanya.",
-    "turnOn": "Aktifkan pengingat",
-    "notNow": "Tidak sekarang"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "Check-in cepat",
-    "faces": {
-      "rough": "Berat",
-      "low": "Buruk",
-      "okay": "Cukup Baik",
-      "good": "Baik",
-      "great": "Luar Biasa"
-    },
-    "topics": {
-      "work": "Pekerjaan",
-      "sleep": "Tidur",
-      "people": "Orang",
-      "money": "Uang",
-      "health": "Kesehatan",
-      "nothingSpecific": "Tidak ada yang khusus"
-    },
-    "moodPrompt": "Bagaimana keadaan Anda sekarang?",
-    "mindPrompt": "Apa yang ada di pikiran Anda?",
-    "chooseAtLeastOne": "Pilih setidaknya satu",
-    "removeTopic": "Hapus {{tag}}",
-    "addYourOwn": "Tambahkan milik Anda sendiri",
-    "addYourOwnTopicAriaLabel": "Tambahkan topik Anda sendiri",
-    "sleepQuestion": "Bagaimana tidur Anda?",
-    "sleepHint": "Lebih tinggi = tidur lebih baik",
-    "sleepOptions": [
-      "Sangat buruk",
-      "Buruk",
-      "Cukup",
-      "Baik",
-      "Luar biasa"
-    ],
-    "energyQuestion": "Energi saat ini",
-    "energyHint": "Lebih tinggi = lebih berenergi",
-    "energyOptions": [
-      "Kosong",
-      "Rendah",
-      "Stabil",
-      "Tinggi",
-      "Penuh"
-    ],
-    "saving": "Menyimpan…",
-    "logIt": "Catat",
-    "exploreFurther": "Ingin menjelajahi ini lebih lanjut?",
-    "exploreFurtherBody": "Check-in lengkap mengumpulkan lebih banyak detail dan memberikan gambaran Kemajuan yang lebih jelas seiring waktu.",
-    "startFullCheckIn": "Mulai check-in lengkap",
-    "loggedToast": "Tercatat. Terima kasih telah check-in.",
-    "sessionExpiredToast": "Sesi Anda perlu disegarkan. Silakan masuk kembali.",
-    "saveFailedToast": "Itu tidak tersimpan. Jawaban Anda masih ada di sini — silakan coba lagi.",
-    "collapse": "Ciutkan",
-    "addSleepEnergy": "Tambahkan data tidur dan energi (opsional)",
-    "nextEyebrow": "Tercatat. Sekarang, luangkan waktu sejenak untuk diri Anda",
-    "nextTitle": "Merasa sedikit lebih tenang dalam sekitar dua menit",
-    "nextDismiss": "Nanti saja",
-    "minutes_one": "{{count}} mnt",
-    "minutes_other": "{{count}} mnt",
-    "steps": {
-      "breathe": {
-        "title": "Perlambat napas Anda",
-        "body": "Dua tarikan napas pendek, satu hembusan napas panjang"
-      },
-      "ground": {
-        "title": "Kembali hadir ke ruangan ini",
-        "body": "Sebutkan apa yang dapat Anda lihat, dengar, dan rasakan"
-      },
-      "low": {
-        "title": "Ringankan suasana hati yang berat",
-        "body": "Satu langkah kecil yang ramah untuk saat ini"
-      },
-      "sleep": {
-        "title": "Bersiap untuk tidur",
-        "body": "Tenangkan pikiran yang riuh sebelum tidur"
-      },
-      "overwhelmed": {
-        "title": "Urai tumpukan beban",
-        "body": "Pilih satu hal dan kesampingkan sisanya untuk sementara"
-      },
-      "lonely": {
-        "title": "Merasa tidak sendirian",
-        "body": "Cara lembut untuk kembali merasa terhubung"
-      },
-      "body": {
-        "title": "Rasakan kondisi tubuh Anda",
-        "body": "Sadari dan kendurkan bagian tubuh yang tegang"
-      },
-      "savour": {
-        "title": "Catat hal yang membantu",
-        "body": "Satu kalimat agar bisa Anda ingat kembali nanti"
-      }
-    },
-    "badge": "Check-in cepat · 30 dtk"
-  },
   "savedWorkCard": {
     "title": "Pekerjaan tersimpan Anda",
     "itemsWaiting_one": "{{count}} item menunggu",
@@ -2075,10 +1784,6 @@
   "sectionHeader": {
     "showLess": "Tampilkan lebih sedikit",
     "all": "Semua"
-  },
-  "theraProactiveNudge": {
-    "eyebrow": "Dari Thera",
-    "dismissAriaLabel": "Tidak sekarang"
   },
   "theraPulseCard": {
     "label": "Thera Pulse",
@@ -2136,22 +1841,6 @@
         "high": "Lembut"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Pengamatan Theralink",
-    "noticedSomething": "Saya menyadari sesuatu",
-    "meanings": {
-      "sittingWith": "Perubahan semacam itu terkadang layak direnungkan.",
-      "compoundQuietly": "Kebiasaan seperti ini cenderung berlipat ganda secara diam-diam.",
-      "worthNoticing": "Itu layak diperhatikan."
-    },
-    "fallbackCta": {
-      "exploreWithThera": "Jelajahi ini bersama Thera",
-      "openMoment": "Buka momen ini",
-      "reflectOnThis": "Renungkan ini",
-      "writeAboutThis": "Tulis tentang ini"
-    },
-    "notNow": "Tidak sekarang"
   },
   "checkinCard": {
     "eveningRitual": "RITUAL MALAM",
@@ -2695,29 +2384,6 @@
       "reachOut": "meminta bantuan"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "sesi grounding yang sering minggu ini",
-      "twoGroundingSessions": "dua sesi grounding minggu ini",
-      "moodTrendingLower": "suasana hati cenderung menurun",
-      "stressTrendingUp": "stres cenderung meningkat",
-      "sleepLighter": "tidur menjadi lebih ringan",
-      "lastCheckInTender": "check-in terakhir terasa rapuh",
-      "stressHighLastCheckIn": "stres tinggi pada check-in terakhir",
-      "harderWindow": "ini biasanya waktu yang lebih berat untukmu"
-    },
-    "suggestion": {
-      "elevatedTitle": "Thera memperhatikan sebuah pola",
-      "elevatedBody": "{{reasons}}. Reset singkat sekarang cenderung membuat sisa harimu lebih ringan.",
-      "watchTitle": "Menyapa dengan lembut",
-      "watchBodyWithReason": "Thera memperhatikan {{reason}}. Tidak ada tekanan, hanya di sini.",
-      "watchBodyDefault": "Thera di sini jika kamu ingin tenang sejenak.",
-      "ctaBreathing": "Dua menit bernapas",
-      "ctaCalm": "Buka momen ketenangan",
-      "ctaWrite": "Tulis satu baris",
-      "ctaCheckIn": "Check-in cepat"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "Inspirasi Harian",
     "quotes": {
@@ -3117,54 +2783,6 @@
       "placeholder": "Misalnya: seseorang yang memberi hal praktis untuk dicoba, atau seseorang yang lebih banyak mendengarkan."
     },
     "unsavedWhat": "jawaban yang Anda ubah di formulir ini"
-  },
-  "intakeFormCard": {
-    "title": "Bantu terapis Anda mengenal Anda",
-    "description": "Isi formulir asesmen awal singkat dengan keluhan, riwayat, dan tujuan Anda untuk {{name}}.",
-    "start": "Mulai formulir asesmen awal",
-    "submittedOn": "Formulir asesmen awal terkirim {{date}}",
-    "edit": "Ubah"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "Sesuatu yang baru untuk dicoba",
-    "dismiss": "Tutup",
-    "features": {
-      "library": {
-        "title": "Jelajahi Perpustakaan",
-        "description": "Pelajaran terbimbing tentang suasana hati, tidur, rasa percaya diri, dan lainnya — pilih jalur yang sesuai dengan apa yang sedang Anda hadapi.",
-        "cta": "Lihat Perpustakaan"
-      },
-      "circles": {
-        "title": "Gabung dengan Circle",
-        "description": "Sesi kelompok kecil dengan orang-orang yang menghadapi hal serupa, dipandu oleh moderator.",
-        "cta": "Lihat Circle yang terbuka"
-      },
-      "toolkit": {
-        "title": "Coba Toolkit",
-        "description": "Latihan singkat dan praktis untuk kecemasan, overthinking, dan momen sulit — pilih satu dan coba sekarang.",
-        "cta": "Buka Toolkit"
-      },
-      "thera": {
-        "title": "Bicara dengan Thera",
-        "description": "Pendamping AI Theralink selalu ada kapan pun Anda ingin memikirkan sesuatu.",
-        "cta": "Mulai percakapan"
-      },
-      "wellbeing_goal": {
-        "title": "Tetapkan tujuan fokus",
-        "description": "Pilih satu area untuk dikerjakan dan lacak kemajuan nyata dari titik awal Anda sendiri.",
-        "cta": "Tetapkan tujuan"
-      },
-      "assessments": {
-        "title": "Lakukan penilaian singkat",
-        "description": "PHQ-9, GAD-7, dan lainnya memberi Anda dasar yang lebih jelas untuk melacak perubahan dari waktu ke waktu.",
-        "cta": "Lakukan penilaian"
-      },
-      "journal": {
-        "title": "Tulis sebuah refleksi",
-        "description": "Entri jurnal dua pertanyaan yang lebih panjang — berbeda dari check-in cepat, untuk saat sesuatu membutuhkan lebih banyak ruang.",
-        "cta": "Tulis refleksi"
-      }
-    }
   },
   "launch": {
     "paused": "Dijeda",

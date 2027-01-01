@@ -199,130 +199,6 @@
     "subtitlePlain": "Mitä Theralink muistaa sinusta.",
     "editPlain": "Muokkaa"
   },
-  "insightsPage": {
-    "pageTitle": "Näkemyksesi | Theralink",
-    "pageDescription": "Kaavat, jotka Theralink on huomannut omissa tilannekatsauksissasi.",
-    "heading": "Näkemyksesi",
-    "whatWeCanSee": "Mitä voimme nähdä",
-    "intro": "Kaikki tässä perustuu omiin tilannekatsauksiisi. Mitään ei arvata, emmekä koskaan tee lääketieteellisiä johtopäätöksiä. Nämä ovat kaavoja, eivät diagnooseja.",
-    "basedOn": "Perustuu {{count}} tilannekatsaukseen",
-    "basedOn_plural": "Perustuu {{count}} tilannekatsaukseen",
-    "howWeKnow": "Miten tiedämme",
-    "notEnoughYet": "Vielä liian vähän tietoa",
-    "notEnoughDescription": "Sinulla on toistaiseksi {{count}} tilannekatsaus. Muutaman lisää jälkeen voimme alkaa kuvata, mitä näemme. Ja parin viikon jälkeen todellisia kaavoja.",
-    "notEnoughDescription_plural": "Sinulla on toistaiseksi {{count}} tilannekatsausta. Muutaman lisää jälkeen voimme alkaa kuvata, mitä näemme. Ja parin viikon jälkeen todellisia kaavoja.",
-    "checkInNow": "Tee tilannekatsaus nyt",
-    "nothingNewTitle": "Ei mitään uutta kerrottavaa",
-    "nothingNewDescription": "Mikään ei erottunut tällä kertaa, ja se on hyvä tulos. Sanomme mieluummin ei mitään kuin keksimme jotain.",
-    "earlyDays": "Alkuvaiheessa. Nämä ovat yksinkertaisia kuvauksia eivätkä kaavoja. Kaavat alkavat näkyä noin seitsemän tilannekatsauksen jälkeen.",
-    "seeChanges": "Katso, miten muutut ajan myötä",
-    "confidence": {
-      "early": "Varhainen kaava",
-      "emerging": "Muodostuva kaava",
-      "consistent": "Johdonmukainen kaava",
-      "description": "Kuvaus"
-    },
-    "weekdays": {
-      "0": "Sunnuntai",
-      "1": "Maanantai",
-      "2": "Tiistai",
-      "3": "Keskiviikko",
-      "4": "Torstai",
-      "5": "Perjantai",
-      "6": "Lauantai"
-    },
-    "groups": {
-      "baseline": {
-        "label": "Lähtötasosi",
-        "blurb": "Missä asiat tavallisesti ovat kohdallasi."
-      },
-      "change": {
-        "label": "Mikä on muuttunut",
-        "blurb": "Riittävän suuri muutos huomattavaksi."
-      },
-      "pattern": {
-        "label": "Kaavat",
-        "blurb": "Asiat, jotka tapaavat esiintyä yhdessä."
-      },
-      "context": {
-        "label": "Mikä on usein läsnä",
-        "blurb": "Tilannekatsaustesi läpi kulkevat teemat."
-      },
-      "helps": {
-        "label": "Mikä auttaa",
-        "blurb": "Opittu siitä, mitä kerroit meille jälkeenpäin."
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "Tavallinen mielialasi",
-        "body": "Tilannekatsauksissasi mielialasi on tavallisesti noin {{value}}/10.",
-        "evidence": "Kirjaamiesi {{count}} mieliala-arvion keskiarvo."
-      },
-      "baselineStress": {
-        "title": "Tavallinen stressisi",
-        "body": "Stressisi on tavallisesti noin {{value}}/10.",
-        "evidence": "Kirjaamiesi {{count}} stressiarvion keskiarvo."
-      },
-      "baselineSleep": {
-        "title": "Tavallinen unesi",
-        "body": "Arvioit unesi tavallisesti noin {{value}}/5.",
-        "evidence": "Kirjaamiesi {{count}} univastauksen keskiarvo."
-      },
-      "change": {
-        "evidence": "Viimeisimpiä {{recentCount}} tilannekatsaustasi verrattuna niitä edeltäneisiin {{earlierCount}} tilannekatsaukseen.",
-        "mood": {
-          "title": "Mieliala on muuttunut",
-          "better": "Mielialasi on ollut viime aikoina parempi kuin aiemmin. {{amount}} pisteen muutos {{scale}} pisteen asteikolla.",
-          "harder": "Mielialasi on ollut viime aikoina raskaampi kuin aiemmin. {{amount}} pisteen muutos {{scale}} pisteen asteikolla."
-        },
-        "stress": {
-          "title": "Stressi on muuttunut",
-          "better": "Stressisi on ollut viime aikoina helpompaa kuin aiemmin. {{amount}} pisteen muutos {{scale}} pisteen asteikolla.",
-          "harder": "Stressisi on ollut viime aikoina raskaampaa kuin aiemmin. {{amount}} pisteen muutos {{scale}} pisteen asteikolla."
-        },
-        "sleep": {
-          "title": "Uni on muuttunut",
-          "better": "Unesi on ollut viime aikoina parempaa kuin aiemmin. {{amount}} pisteen muutos {{scale}} pisteen asteikolla.",
-          "harder": "Unesi on ollut viime aikoina huonompaa kuin aiemmin. {{amount}} pisteen muutos {{scale}} pisteen asteikolla."
-        },
-        "energy": {
-          "title": "Energia on muuttunut",
-          "better": "Energiasi on ollut viime aikoina parempi kuin aiemmin. {{amount}} pisteen muutos {{scale}} pisteen asteikolla.",
-          "harder": "Energiasi on ollut viime aikoina heikompi kuin aiemmin. {{amount}} pisteen muutos {{scale}} pisteen asteikolla."
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "{{day}}isin on tapana olla raskaampaa",
-        "weekdayBody": "Stressisi on tavallisesti korkeampi {{day}}isin (noin {{value}}) kuin tavallisena päivänä (noin {{base}}).",
-        "weekdayEvidence": "Perustuu {{count}} tilannekatsaukseen ({{day}}) verrattuna kokonaiskeskiarvoosi.",
-        "sleepMoodTitle": "Parempi uni näkyy parempien päivien rinnalla",
-        "sleepMoodBody": "Päivinä, jolloin arvioit unesi paremmaksi, myös mielialasi on yleensä parempi.",
-        "sleepMoodEvidence": "Perustuu {{count}} tilannekatsaukseen, joissa kirjasit sekä unen että mielialan.",
-        "stressEnergyTitle": "Korkeampi stressi näkyy matalamman energian rinnalla",
-        "stressEnergyBody": "Kun stressisi on korkeampi, energiasi on yleensä matalampi samana päivänä.",
-        "stressEnergyEvidence": "Perustuu {{count}} tilannekatsaukseen, joissa kirjasit sekä stressin että energian."
-      },
-      "context": {
-        "feelingsTitle": "Mikä nousee esiin useimmin",
-        "feelingsBodySingle": "Tämä nousee useimmin esiin tilannekatsauksissasi: {{list}}.",
-        "feelingsBodyMultiple": "Nämä nousevat useimmin esiin tilannekatsauksissasi: {{list}}.",
-        "feelingsEvidenceItem": "{{tag}} {{count}}/{{total}} tilannekatsauksessa",
-        "askTitle": "Mitä pyydät useimmin",
-        "askBody": "Kun teet tilannekatsauksen, sanot useimmin, että auttaisi: {{answer}}.",
-        "askEvidence": "Valitsit tämän {{count}} tilannekatsauksessasi."
-      },
-      "helps": {
-        "feedbackTitle": "Miten ehdotetut askeleet osuvat",
-        "feedbackBodyPositive": "Sanoit ehdotetun askeleen auttaneen {{helpful}} kertaa {{answered}} kerrasta, kun kerroit meille.",
-        "feedbackBodyMixed": "Ehdotetut askeleet ovat auttaneet {{helpful}} kertaa {{answered}} kerrasta, kun kerroit meille. Kannattaa kokeilla eri askeleita.",
-        "feedbackEvidence": "Perustuu tilannekatsauksen jälkeisiin \"miltä sinusta tuntuu nyt?\" -vastauksiisi.",
-        "categoryTitle": "Askeleet, jotka todella viet loppuun",
-        "categoryBody": "Viet loppuun useimmin askeleita tyyppiä: {{category}}.",
-        "categoryEvidence": "Suoritit {{done}}/{{total}} askelta tyyppiä {{category}} päivittäisessä painopisteessäsi."
-      }
-    }
-  },
   "featureInfo": {
     "checkIn": "Käytä 30 sekuntia kirjataksesi, miltä sinusta tuntuu. Tämä auttaa seuraamaan kaavoja ajan myötä ja personoi kokemustasi.",
     "thera": "Puhu tekoälykumppanisi kanssa milloin tahansa. Thera kuuntelee tuomitsematta ja tarjoaa lempeää ohjausta, kun tarvitset sitä.",
@@ -1806,12 +1682,6 @@
       "billingHubBody": "Yhdistä Stripe vastaanottaaksesi istuntojen korttimaksuja, lisää kuittitietosi ja esikatsele tai lataa vakuutuskuitteja. Asiakkaat löytävät omat istuntokuittinsa kohdasta Oma terapeutti. Vakuutuskuitti ei ole korvaushakemus eikä lupaus korvauksesta."
     }
   },
-  "therapistSuggestionCard": {
-    "defaultTherapistName": "Terapeuttisi",
-    "suggestedForYou": "ehdotti tätä sinulle",
-    "open": "Avaa",
-    "markDone": "Merkitse tehdyksi"
-  },
   "pendingInvitationsCard": {
     "title_one": "Sinulla on kutsu terapeutilta",
     "title_other": "{{count}} kutsua terapeuteilta",
@@ -1836,66 +1706,6 @@
     "saving": "Tallennetaan…",
     "updateRating": "Päivitä arvio",
     "submitRating": "Lähetä arvio"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "Viesti henkilöltä {{name}}",
-    "defaultTherapistName": "terapeutiltasi",
-    "gotIt": "Selvä"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "Arjen tuki",
-    "focusTile": {
-      "myFocus": "Painopisteeni: {{area}}",
-      "setFocus": "Aseta painopiste",
-      "dayProgress": "Päivä {{day}}/{{total}} · tämän päivän askeleet",
-      "pickArea": "Valitse yksi alue ja saat suunnitelman aikatauluineen."
-    },
-    "tiles": {
-      "check-in": {
-        "label": "Tilannekatsaus",
-        "description": "Kirjaa, miten voit juuri nyt"
-      },
-      "check-in-history": {
-        "label": "Historia",
-        "description": "Katso aiempia tilannekatsauksia"
-      },
-      "journal": {
-        "label": "Päiväkirja",
-        "description": "Kirjoita, mitä ikinä mielessäsi onkin"
-      },
-      "evening-ritual": {
-        "label": "Päätä päivä",
-        "description": "2 minuutin iltarituaali"
-      },
-      "regulate": {
-        "label": "Säätele tunteita",
-        "description": "Hengitys ja maadoittuminen"
-      },
-      "cold-reset": {
-        "label": "Kylmäpalautus",
-        "description": "30 sekunnin fysiologinen palautus"
-      },
-      "thera": {
-        "label": "Juttele Theran kanssa",
-        "description": "Tekoälykumppani 24/7"
-      },
-      "toolkit": {
-        "label": "Työkalupakki",
-        "description": "Näyttöön perustuvia harjoituksia ja selviytymistaitoja"
-      },
-      "find-therapist": {
-        "label": "Löydä terapeutti",
-        "description": "Selaa tarkistettuja ammattilaisia"
-      },
-      "circles": {
-        "label": "Tukipiirit",
-        "description": "Ota yhteyttä muihin, jotka käyvät läpi samaa"
-      },
-      "library": {
-        "label": "Kirjasto",
-        "description": "Luettavaa ja pidempiä ohjelmia tarpeen mukaan."
-      }
-    }
   },
   "carryingManagerDialog": {
     "title": "Mitä kannat",
@@ -1979,107 +1789,6 @@
     "afternoon": "Hiljainen minuutti täällä on jo jotain.",
     "evening": "Menipä päivä miten tahansa, voit laskea sen tähän."
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "Sulje muistutuskehote",
-    "enabledToastTitle": "Muistutukset päällä",
-    "enabledToastDescription": "Yksi lempeä muistutus päivässä, ajankohtana, jota voit muuttaa asetuksissa.",
-    "title": "Haluatko päivittäisen muistutuksen?",
-    "description": "Olet tehnyt tilannekatsauksia säännöllisesti. Voimme lähettää yhden hiljaisen muistutuksen päivässä. Emmekä mitään muuta, ellet pyydä.",
-    "turnOn": "Ota muistutukset käyttöön",
-    "notNow": "Ei nyt"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "Pikakatsaus",
-    "faces": {
-      "rough": "Rankka",
-      "low": "Matala",
-      "okay": "Ihan ok",
-      "good": "Hyvä",
-      "great": "Mahtava"
-    },
-    "topics": {
-      "work": "Työ",
-      "sleep": "Uni",
-      "people": "Ihmiset",
-      "money": "Raha",
-      "health": "Terveys",
-      "nothingSpecific": "Ei mitään erityistä"
-    },
-    "moodPrompt": "Miten voit juuri nyt?",
-    "mindPrompt": "Mitä mielessäsi on?",
-    "chooseAtLeastOne": "Valitse vähintään yksi",
-    "removeTopic": "Poista {{tag}}",
-    "addYourOwn": "Lisää oma",
-    "addYourOwnTopicAriaLabel": "Lisää oma aihe",
-    "sleepQuestion": "Miten nukuit?",
-    "sleepHint": "Korkeampi = parempi uni",
-    "sleepOptions": [
-      "Erittäin huonosti",
-      "Huonosti",
-      "Ihan ok",
-      "Hyvin",
-      "Erinomaisesti"
-    ],
-    "energyQuestion": "Energia juuri nyt",
-    "energyHint": "Korkeampi = enemmän energiaa",
-    "energyOptions": [
-      "Tyhjä",
-      "Matala",
-      "Tasainen",
-      "Korkea",
-      "Täysi"
-    ],
-    "saving": "Tallennetaan…",
-    "logIt": "Kirjaa",
-    "exploreFurther": "Haluatko tutkia tätä tarkemmin?",
-    "exploreFurtherBody": "Täysi tilannekatsaus kerää enemmän yksityiskohtia ja antaa Edistymisellesi selkeämmän kuvan ajan mittaan.",
-    "startFullCheckIn": "Aloita täysi tilannekatsaus",
-    "loggedToast": "Kirjattu. Kiitos tilannekatsauksesta.",
-    "sessionExpiredToast": "Istuntosi täytyy päivittää. Kirjaudu uudelleen sisään.",
-    "saveFailedToast": "Tallennus ei onnistunut. Vastauksesi ovat yhä tallessa. Yritä uudelleen.",
-    "collapse": "Pienennä",
-    "steps": {
-      "lonely": {
-        "title": "Tuntea oloni vähemmän yksinäiseksi",
-        "body": "Lempeä tapa hakeutua yhteyteen"
-      },
-      "breathe": {
-        "title": "Hidasta hengitystä",
-        "body": "Kaksi lyhyttä sisäänhengitystä, yksi pitkä uloshengitys"
-      },
-      "ground": {
-        "title": "Palaa tähän huoneeseen",
-        "body": "Nimeä, mitä näet, kuulet ja tunnet"
-      },
-      "low": {
-        "title": "Kevennä raskasta mieltä",
-        "body": "Yksi pieni, lempeä askel juuri nyt"
-      },
-      "sleep": {
-        "title": "Rauhoitu uneen",
-        "body": "Hiljennä kiireinen mieli ennen nukkumaanmenoa"
-      },
-      "overwhelmed": {
-        "title": "Pienennä pinoa",
-        "body": "Valitse yksi asia ja laske muut alas"
-      },
-      "body": {
-        "title": "Kuulostele kehoasi",
-        "body": "Huomaa, missä jännität, ja anna sen pehmetä"
-      },
-      "savour": {
-        "title": "Kirjaa, mikä auttoi",
-        "body": "Yksi rivi, jotta voit palata siihen"
-      }
-    },
-    "addSleepEnergy": "Lisää uni ja energia (valinnainen)",
-    "nextEyebrow": "Kirjattu. Nyt hetki sinulle",
-    "nextTitle": "Tunne olosi hieman vakaammaksi noin kahdessa minuutissa",
-    "nextDismiss": "Ei nyt",
-    "minutes_one": "{{count}} min",
-    "minutes_other": "{{count}} min",
-    "badge": "Pikatilannekatsaus · 30 s"
-  },
   "savedWorkCard": {
     "title": "Tallennetut työsi",
     "itemsWaiting_one": "{{count}} kohde odottaa",
@@ -2124,10 +1833,6 @@
   "sectionHeader": {
     "showLess": "Näytä vähemmän",
     "all": "Kaikki"
-  },
-  "theraProactiveNudge": {
-    "eyebrow": "Theralta",
-    "dismissAriaLabel": "Ei nyt"
   },
   "theraPulseCard": {
     "label": "Theran pulssi",
@@ -2185,22 +1890,6 @@
         "high": "Lempeä"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Theralinkin havainto",
-    "noticedSomething": "Huomasin jotain",
-    "meanings": {
-      "sittingWith": "Tällaisen muutoksen äärelle kannattaa joskus pysähtyä.",
-      "compoundQuietly": "Tällaisilla tavoilla on taipumus kasautua hiljaa.",
-      "worthNoticing": "Se on huomionarvoista."
-    },
-    "fallbackCta": {
-      "exploreWithThera": "Tutki tätä Theran kanssa",
-      "openMoment": "Avaa tämä hetki",
-      "reflectOnThis": "Pohdi tätä",
-      "writeAboutThis": "Kirjoita tästä"
-    },
-    "notNow": "Ei nyt"
   },
   "checkinCard": {
     "eveningRitual": "ILTARITUAALI",
@@ -2784,29 +2473,6 @@
       "reachOut": "yhteyden ottaminen muihin"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "useita maadoittumishetkiä tällä viikolla",
-      "twoGroundingSessions": "kaksi maadoittumishetkeä tällä viikolla",
-      "moodTrendingLower": "mieliala laskusuunnassa",
-      "stressTrendingUp": "stressi nousussa",
-      "sleepLighter": "uni on ollut kevyempää",
-      "lastCheckInTender": "viimeisin tilannekatsaus oli herkkä",
-      "stressHighLastCheckIn": "stressi oli korkea viimeisimmässä tilannekatsauksessa",
-      "harderWindow": "tämä on sinulle yleensä vaikeampi ajankohta"
-    },
-    "suggestion": {
-      "elevatedTitle": "Thera huomasi kaavan",
-      "elevatedBody": "{{reasons}}. Lyhyt palautus nyt tekee yleensä loppupäivästä pehmeämmän.",
-      "watchTitle": "Lempeä tilannekatsaus",
-      "watchBodyWithReason": "Thera huomasi: {{reason}}. Ei paineita. Vain täällä.",
-      "watchBodyDefault": "Thera on täällä, jos haluat laskeutua hetkeksi.",
-      "ctaBreathing": "Kaksi minuuttia hengitystä",
-      "ctaCalm": "Avaa rauhallinen hetki",
-      "ctaWrite": "Kirjoita yksi rivi",
-      "ctaCheckIn": "Pikakatsaus"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "Päivän inspiraatio",
     "quotes": {
@@ -3119,54 +2785,6 @@
       "placeholder": "Esimerkiksi: joku, joka antaa käytännön asioita kokeiltavaksi, tai joku, joka lähinnä kuuntelee."
     },
     "unsavedWhat": "tällä lomakkeella muuttamasi vastaukset"
-  },
-  "intakeFormCard": {
-    "title": "Auta terapeuttiasi tutustumaan sinuun",
-    "description": "Täytä lyhyt alkuhaastattelulomake, jossa kerrot huolistasi, taustastasi ja tavoitteistasi henkilölle {{name}}.",
-    "start": "Aloita alkuhaastattelulomake",
-    "submittedOn": "Alkuhaastattelulomake lähetetty {{date}}",
-    "edit": "Muokkaa"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "Jotain uutta kokeiltavaa",
-    "dismiss": "Sulje",
-    "features": {
-      "library": {
-        "title": "Tutustu kirjastoon",
-        "description": "Ohjattuja oppitunteja mielialasta, unesta, itsetunnosta ja muusta. Valitse polku, joka sopii siihen, mitä käyt läpi.",
-        "cta": "Selaa kirjastoa"
-      },
-      "circles": {
-        "title": "Liity piiriin",
-        "description": "Pienryhmäistuntoja ihmisten kanssa, jotka käyvät läpi samankaltaisia asioita, moderaattorin johdolla.",
-        "cta": "Katso avoimet piirit"
-      },
-      "toolkit": {
-        "title": "Kokeile työkalupakkia",
-        "description": "Lyhyitä, käytännöllisiä harjoituksia ahdistukseen, ylianalysointiin ja vaikeisiin hetkiin. Valitse yksi ja kokeile sitä nyt.",
-        "cta": "Avaa työkalupakki"
-      },
-      "thera": {
-        "title": "Puhu Theran kanssa",
-        "description": "Theralinkin tekoälykumppani on paikalla aina, kun haluat miettiä jotain läpi.",
-        "cta": "Aloita keskustelu"
-      },
-      "wellbeing_goal": {
-        "title": "Aseta painopistetavoite",
-        "description": "Valitse yksi alue, jonka parissa työskennellä, ja seuraa todellista edistymistä omaan lähtökohtaasi verrattuna.",
-        "cta": "Aseta painopistetavoite"
-      },
-      "assessments": {
-        "title": "Tee nopea arviointi",
-        "description": "PHQ-9, GAD-7 ja muut antavat sinulle selkeämmän lähtötason, johon verrata muutosta ajan mittaan.",
-        "cta": "Tee arviointi"
-      },
-      "journal": {
-        "title": "Kirjoita pohdinta",
-        "description": "Pidempi, kahden kysymyksen päiväkirjamerkintä. Eri asia kuin pikakatsaus, silloin kun jokin tarvitsee enemmän tilaa.",
-        "cta": "Kirjoita pohdinta"
-      }
-    }
   },
   "launch": {
     "paused": "Tauolla",

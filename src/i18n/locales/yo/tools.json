@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "Aago Gbígbé Lé Ìfẹ́-Ọkàn",
     "activeTitle": "Gbígbé Lé Ìfẹ́-Ọkàn",
-    "description": "Ìfẹ́ líle máa ń dìde, ó sì máa ń kọjá láàrin nǹkan bí ìṣẹ́jú 15 sí 20. Bá ìgbì náà lọ dípò kí o ṣe ohun tó ń béèrè.",
     "whatUrge": "Ìfẹ́-ọkàn wo ni o ní?",
     "urgePlaceholder": "f.à. Ìfẹ́-ọkàn láti mu ọtí, ìfẹ́-ọkàn láti wo ẹ̀rọ, ìfẹ́-ọkàn láti yàgò…",
-    "howIntenseNow": "Bí ó ti le tó báyìí? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Kò Fẹ́rẹ̀ẹ́ Ṣàkíyèsí",
-    "overwhelming": "10. Ti Pọ̀ Jù",
-    "howItWorksLabel": "Bí gbígbé lé ìfẹ́-ọkàn ṣe ń ṣiṣẹ́:",
     "howItWorksDesc": "Wo ìfẹ́ líle náà bí ìgbì, láìjà á tàbí juwọ́ sílẹ̀ fún un. Ìránnilétí yóò hàn ní ìṣẹ́jú 3 kọ̀ọ̀kan. Ọ̀pọ̀ ìfẹ́ líle máa ń rọlẹ̀ láàrin ìṣẹ́jú 15.",
     "startSurf": "Bẹ̀rẹ̀ gbígbé lé ìfẹ́-ọkàn ìṣẹ́jú 15",
     "pause": "Dúró",
     "resume": "Tẹ̀síwájú",
     "endEarly": "Parí Kíákíá",
-    "postRateTitle": "Lẹ́yìn ìjì náà. bí ìfẹ́-ọkàn náà le tó báyìí?",
-    "surfedFor": "O gbé e fún {{time}}. Sọ bí ìlágbára ìfẹ́-ọkàn rẹ ti rí báyìí.",
-    "gone": "0. Ti Lọ",
-    "moveSlider": "Yí olùyọ̀ọ̀da náà láti sọ bí ó ṣe rí báyìí.",
-    "saveFinish": "Fi Pamọ́ & Parí",
-    "saving": "Ń Fi Pamọ́…",
     "surfedTheWave": "O gbé ìjì náà.",
-    "intensityDropped": "Ìfẹ́ líle náà fi {{points}} wálẹ̀. O fara dà á títí ó fi kọjá.",
     "stayedWithDiscomfort": "O dúró pẹ̀lú àìbalẹ̀ náà láì ṣe nǹkan lórí rẹ̀. Ìyẹn ni àṣà náà.",
     "startNewSession": "Bẹ̀rẹ̀ ìpàdé tuntun",
     "toastSaved": "Ìpàdé ti fi pamọ́. iṣẹ́ dáradára",
@@ -2245,12 +2233,7 @@
       "p3": "Ṣàkíyèsí ìfẹ́-ọkàn náà láì ṣe ìdájọ́ rẹ̀. Ó jẹ́ àlàyé, kì í ṣe àṣẹ.",
       "p4": "O ti kọjá àárín ọ̀nà. Ọ̀pọ̀lọpọ̀ ìfẹ́-ọkàn ń ga jùlọ láàrin ìṣẹ́jú 5–10. Ṣàkíyèsí bóyá ó ń yípadà.",
       "p5": "Ìwọ kọ́ ni ìfẹ́ líle rẹ. Àyè wà láàrin ìmọ̀lára àti ìṣe."
-    },
-    "howToSteps": [
-      "Ṣàkíyèsí ìfẹ́-ọkàn náà láì ṣe nǹkan lórí rẹ̀.",
-      "Wò bí ó ṣe ń ga, ń ga jùlọ, tí ó sì ń kọjá bí ìjì kan.",
-      "Dúró ní àsìkò yìí. Ọ̀pọ̀lọpọ̀ ìfẹ́-ọkàn ń pàdánù agbára wọn tí ó ga jùlọ láàrin nǹkan bí ìṣẹ́jú 15."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Ètò láti dúró lójú ọ̀nà",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Wo nípa ohun tí o ń la kọjá",
-    "intro": "Yan kókó-ẹ̀kọ́ kan láti rí ibi tí o óò bẹ̀rẹ̀ àti àwọn eré ìdárayá tí ó bá a mu.",
-    "startNow": "Bẹ̀rẹ̀ pẹ̀lú àsìkò tí a darí",
-    "alsoHelps": "Àwọn eré ìdárayá tí ó bá a mu",
-    "topics": {
-      "anxiety": "Àníyàn àti másùnmáwo",
-      "low": "Ìmọ̀lára Ìrẹ̀wẹ̀sì",
-      "overthinking": "Àríwò-Ìrònú",
-      "grounding": "Ìdúróṣinṣin Lẹ́yìn Ìpalára Ọkàn",
-      "grief": "Ìṣọ̀fọ̀ àti Ìpàdánù",
-      "sleep": "Oorun",
-      "burnout": "Àárẹ̀ Agbára Iṣẹ́"
-    },
-    "all": "Gbogbo rẹ̀"
   },
   "guide": {
     "readMore": "Ka ìtọ́sọ́nà inú Ilé Ìkàwé: {{title}}"

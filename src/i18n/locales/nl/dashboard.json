@@ -1633,136 +1633,6 @@
     "subtitlePlain": "Wat Theralink over je onthoudt.",
     "editPlain": "Bewerken"
   },
-  "insightsPage": {
-    "pageTitle": "Jouw inzichten | Theralink",
-    "pageDescription": "Patronen die Theralink heeft opgemerkt in je eigen check-ins.",
-    "heading": "Jouw inzichten",
-    "whatWeCanSee": "Wat we kunnen zien",
-    "intro": "Alles hier komt uit je eigen check-ins. Er wordt niets gegokt, en we trekken nooit medische conclusies — dit zijn patronen, geen diagnoses.",
-    "basedOn": "Gebaseerd op {{count}} check-in",
-    "basedOn_plural": "Gebaseerd op {{count}} check-ins",
-    "howWeKnow": "Hoe we dit weten",
-    "notEnoughYet": "Nog niet genoeg om op af te gaan",
-    "notEnoughDescription": "Je hebt tot nu toe {{count}} check-in. Na nog een paar kunnen we gaan beschrijven wat we zien — en na een paar weken, echte patronen.",
-    "notEnoughDescription_plural": "Je hebt tot nu toe {{count}} check-ins. Na nog een paar kunnen we gaan beschrijven wat we zien — en na een paar weken, echte patronen.",
-    "checkInNow": "Nu inchecken",
-    "nothingNewTitle": "Niets nieuws te melden",
-    "nothingNewDescription": "Er viel deze keer niets bijzonders op, en dat is een prima resultaat. We zeggen liever niets dan iets te verzinnen.",
-    "earlyDays": "Vroege fase — dit zijn eenvoudige beschrijvingen, geen patronen. Patronen worden zichtbaar na ongeveer zeven check-ins.",
-    "seeChanges": "Bekijk hoe je in de tijd verandert",
-    "confidence": {
-      "early": "Vroeg patroon",
-      "emerging": "Opkomend patroon",
-      "consistent": "Consistent patroon",
-      "description": "Beschrijving"
-    },
-    "weekdays": {
-      "0": "zondag",
-      "1": "maandag",
-      "2": "dinsdag",
-      "3": "woensdag",
-      "4": "donderdag",
-      "5": "vrijdag",
-      "6": "zaterdag"
-    },
-    "groups": {
-      "baseline": {
-        "label": "Jouw uitgangspunt",
-        "blurb": "Waar dingen voor jou meestal liggen."
-      },
-      "change": {
-        "label": "Wat er is veranderd",
-        "blurb": "Verandering groot genoeg om op te merken."
-      },
-      "pattern": {
-        "label": "Patronen",
-        "blurb": "Dingen die de neiging hebben samen voor te komen."
-      },
-      "context": {
-        "label": "Wat vaak aanwezig is",
-        "blurb": "De thema's die door je check-ins heen lopen."
-      },
-      "helps": {
-        "label": "Wat helpt",
-        "blurb": "Geleerd van wat je ons achteraf hebt verteld."
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "Je gebruikelijke stemming",
-        "body": "Over je check-ins heen ligt je stemming meestal rond {{value}} van de 10.",
-        "evidence": "Het gemiddelde van de {{count}} stemmingsbeoordelingen die je hebt vastgelegd."
-      },
-      "baselineStress": {
-        "title": "Je gebruikelijke stress",
-        "body": "Je stress ligt meestal rond {{value}} van de 10.",
-        "evidence": "Het gemiddelde van de {{count}} stressbeoordelingen die je hebt vastgelegd."
-      },
-      "baselineSleep": {
-        "title": "Je gebruikelijke slaap",
-        "body": "Je beoordeelt je slaap meestal rond {{value}} van de 5.",
-        "evidence": "Het gemiddelde van de {{count}} slaapantwoorden die je hebt vastgelegd."
-      },
-      "change": {
-        "evidence": "Door je meest recente {{recentCount}} check-ins te vergelijken met de {{earlierCount}} daarvoor.",
-        "mood": {
-          "title": "Stemming is veranderd",
-          "better": "Je stemming is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
-          "harder": "Je stemming is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
-        },
-        "stress": {
-          "title": "Stress is veranderd",
-          "better": "Je stress is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
-          "harder": "Je stress is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
-        },
-        "sleep": {
-          "title": "Slaap is veranderd",
-          "better": "Je slaap is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
-          "harder": "Je slaap is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
-        },
-        "energy": {
-          "title": "Energie is veranderd",
-          "better": "Je energie is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
-          "harder": "Je energie is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "{{day}}en voelen vaak zwaarder aan",
-        "weekdayBody": "Je stress is meestal hoger op {{day}} (rond {{value}}) dan op een typische dag (rond {{base}}).",
-        "weekdayEvidence": "Gebaseerd op {{count}} check-ins op {{day}} vergeleken met je algemene gemiddelde.",
-        "sleepMoodTitle": "Betere slaap gaat samen met betere dagen",
-        "sleepMoodBody": "Op dagen waarop je je slaap hoger beoordeelt, is je stemming meestal ook hoger.",
-        "sleepMoodEvidence": "Gebaseerd op {{count}} check-ins waarin je zowel slaap als stemming hebt vastgelegd.",
-        "stressEnergyTitle": "Hogere stress gaat samen met minder energie",
-        "stressEnergyBody": "Wanneer je stress hoger is, is je energie diezelfde dag meestal lager.",
-        "stressEnergyEvidence": "Gebaseerd op {{count}} check-ins waarin je zowel stress als energie hebt vastgelegd."
-      },
-      "context": {
-        "feelingsTitle": "Wat het vaakst voorkomt",
-        "feelingsBodySingle": "Dit komt het meest voor in je check-ins: {{list}}.",
-        "feelingsBodyMultiple": "Dit komt het meest voor in je check-ins: {{list}}.",
-        "feelingsEvidenceItem": "{{tag}} in {{count}} van de {{total}} check-ins",
-        "askTitle": "Waar je het vaakst om vraagt",
-        "askBody": "Wanneer je incheckt, zeg je het vaakst dat dit zou helpen: {{answer}}.",
-        "askEvidence": "Je hebt dit gekozen in {{count}} van je check-ins."
-      },
-      "helps": {
-        "feedbackTitle": "Hoe de voorgestelde stappen aankomen",
-        "feedbackBodyPositive": "Je zei dat een voorgestelde stap heeft geholpen in {{helpful}} van de {{answered}} keer dat je het ons vertelde.",
-        "feedbackBodyMixed": "Voorgestelde stappen hebben geholpen in {{helpful}} van de {{answered}} keer dat je het ons vertelde — het is de moeite waard om andere te proberen.",
-        "feedbackEvidence": "Gebaseerd op je antwoorden op \"hoe voel je je nu?\" na een check-in.",
-        "categoryTitle": "Het soort stap dat je daadwerkelijk afmaakt",
-        "categoryBody": "Je maakt vooral {{category}}-stappen af.",
-        "categoryEvidence": "Je hebt {{done}} van de {{total}} {{category}}-stappen in je dagelijkse focus voltooid."
-      }
-    }
-  },
-  "therapistSuggestionCard": {
-    "defaultTherapistName": "Je therapeut",
-    "suggestedForYou": "stelde dit voor jou voor",
-    "open": "Openen",
-    "markDone": "Markeer als klaar"
-  },
   "pendingInvitationsCard": {
     "title_one": "Je hebt een therapeutuitnodiging",
     "title_other": "{{count}} therapeutuitnodigingen",
@@ -1787,66 +1657,6 @@
     "saving": "Opslaan…",
     "updateRating": "Beoordeling bijwerken",
     "submitRating": "Beoordeling versturen"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "Een notitie van {{name}}",
-    "defaultTherapistName": "je therapeut",
-    "gotIt": "Begrepen"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "Dagelijkse ondersteuning",
-    "tiles": {
-      "check-in": {
-        "label": "Check-in",
-        "description": "Leg vast hoe het nu met je gaat"
-      },
-      "check-in-history": {
-        "label": "Geschiedenis",
-        "description": "Kijk terug op eerdere check-ins"
-      },
-      "journal": {
-        "label": "Dagboek",
-        "description": "Schrijf wat er in je opkomt"
-      },
-      "evening-ritual": {
-        "label": "Sluit de dag af",
-        "description": "Avondritueel van 2 minuten"
-      },
-      "regulate": {
-        "label": "Emoties reguleren",
-        "description": "Ademhaling & gronding"
-      },
-      "cold-reset": {
-        "label": "Koude reset",
-        "description": "Fysiologische reset van 30 seconden"
-      },
-      "thera": {
-        "label": "Chat met Thera",
-        "description": "24/7 AI-metgezel"
-      },
-      "toolkit": {
-        "label": "Gereedschapskist",
-        "description": "Evidence-based oefeningen en copingvaardigheden"
-      },
-      "find-therapist": {
-        "label": "Vind een therapeut",
-        "description": "Blader door gescreende professionals"
-      },
-      "circles": {
-        "label": "Ondersteuningscirkels",
-        "description": "Maak contact met anderen die hetzelfde meemaken"
-      },
-      "library": {
-        "label": "Bibliotheek",
-        "description": "Leesstof & langere programma's, op elk moment."
-      }
-    },
-    "focusTile": {
-      "dayProgress": "Dag {{day}} van {{total}} · stappen van vandaag",
-      "myFocus": "Mijn focus: {{area}}",
-      "pickArea": "Kies één gebied en krijg een plan met een schema.",
-      "setFocus": "Focus instellen"
-    }
   },
   "carryingManagerDialog": {
     "title": "Wat je met je meedraagt",
@@ -1930,107 +1740,6 @@
     "afternoon": "Een rustige minuut hier telt.",
     "evening": "Hoe vandaag ook ging, je kunt het hier neerleggen."
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "Herinneringsmelding sluiten",
-    "enabledToastTitle": "Herinneringen aan",
-    "enabledToastDescription": "Eén zacht duwtje per dag, op een tijdstip dat je in instellingen kunt wijzigen.",
-    "title": "Wil je een dagelijkse herinnering?",
-    "description": "Je checkt regelmatig in. We kunnen je één keer per dag een rustig duwtje geven — en verder niets, tenzij je erom vraagt.",
-    "turnOn": "Herinneringen inschakelen",
-    "notNow": "Niet nu"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "Snelle check-in",
-    "faces": {
-      "rough": "Zwaar",
-      "low": "Laag",
-      "okay": "Oké",
-      "good": "Goed",
-      "great": "Geweldig"
-    },
-    "topics": {
-      "work": "Werk",
-      "sleep": "Slaap",
-      "people": "Mensen",
-      "money": "Geld",
-      "health": "Gezondheid",
-      "nothingSpecific": "Niets specifieks"
-    },
-    "moodPrompt": "Hoe gaat het nu met je?",
-    "mindPrompt": "Wat houdt je bezig?",
-    "chooseAtLeastOne": "Kies er minstens één",
-    "removeTopic": "{{tag}} verwijderen",
-    "addYourOwn": "Voeg je eigen toe",
-    "addYourOwnTopicAriaLabel": "Voeg je eigen onderwerp toe",
-    "sleepQuestion": "Hoe heb je geslapen?",
-    "sleepHint": "Hoger = betere slaap",
-    "energyQuestion": "Energie op dit moment",
-    "energyHint": "Hoger = meer energie",
-    "saving": "Opslaan…",
-    "logIt": "Vastleggen",
-    "exploreFurther": "Wil je dit verder verkennen?",
-    "exploreFurtherBody": "Een volledige check-in verzamelt meer details en geeft je Voortgang in de loop van de tijd een helderder beeld.",
-    "startFullCheckIn": "Volledige check-in starten",
-    "loggedToast": "Vastgelegd. Bedankt dat je incheckt.",
-    "sessionExpiredToast": "Je sessie moet worden vernieuwd. Log opnieuw in.",
-    "saveFailedToast": "Dat is niet opgeslagen. Je antwoorden staan er nog — probeer het opnieuw.",
-    "sleepOptions": [
-      "Erg slecht",
-      "Slecht",
-      "Oké",
-      "Goed",
-      "Geweldig"
-    ],
-    "energyOptions": [
-      "Leeg",
-      "Laag",
-      "Stabiel",
-      "Hoog",
-      "Vol"
-    ],
-    "collapse": "Inklappen",
-    "addSleepEnergy": "Slaap en energie toevoegen (optioneel)",
-    "nextEyebrow": "Opgeslagen. Nu een moment voor jezelf",
-    "nextTitle": "Voel je iets rustiger in ongeveer twee minuten",
-    "nextDismiss": "Niet nu",
-    "minutes_one": "{{count}} min",
-    "minutes_other": "{{count}} min",
-    "steps": {
-      "breathe": {
-        "title": "Vertraag je ademhaling",
-        "body": "Twee korte teugen in, één lange adem uit"
-      },
-      "ground": {
-        "title": "Terug naar de ruimte",
-        "body": "Benoem wat je ziet, hoort en voelt"
-      },
-      "low": {
-        "title": "Verlicht een zwaar gevoel",
-        "body": "Eén kleine, vriendelijke stap voor nu"
-      },
-      "sleep": {
-        "title": "Klaarmaken voor de nacht",
-        "body": "Breng een vol hoofd tot rust voor het slapengaan"
-      },
-      "overwhelmed": {
-        "title": "Maak de berg kleiner",
-        "body": "Kies één ding en laat de rest even liggen"
-      },
-      "lonely": {
-        "title": "Voel je minder alleen",
-        "body": "Een zachte manier om contact te maken"
-      },
-      "body": {
-        "title": "Even voelen in je lichaam",
-        "body": "Merk op waar spanning zit en laat het wat los"
-      },
-      "savour": {
-        "title": "Noteer wat hielp",
-        "body": "Eén korte zin om later op terug te vallen"
-      }
-    },
-    "badge": "Snelle check-in · 30 sec"
-  },
   "savedWorkCard": {
     "title": "Jouw opgeslagen werk",
     "itemsWaiting_one": "{{count}} item wacht",
@@ -2075,10 +1784,6 @@
   "sectionHeader": {
     "showLess": "Minder tonen",
     "all": "Alle"
-  },
-  "theraProactiveNudge": {
-    "eyebrow": "Van Thera",
-    "dismissAriaLabel": "Niet nu"
   },
   "theraPulseCard": {
     "label": "Thera Pulse",
@@ -2136,22 +1841,6 @@
         "high": "Zacht"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Theralink-observatie",
-    "noticedSomething": "Ik heb iets opgemerkt",
-    "meanings": {
-      "sittingWith": "Dat soort verschuiving is soms de moeite waard om even bij stil te staan.",
-      "compoundQuietly": "Gewoontes zoals deze stapelen zich vaak stilletjes op.",
-      "worthNoticing": "Dat is de moeite waard om op te merken."
-    },
-    "fallbackCta": {
-      "exploreWithThera": "Verken dit met Thera",
-      "openMoment": "Open dit moment",
-      "reflectOnThis": "Reflecteer hierop",
-      "writeAboutThis": "Schrijf hierover"
-    },
-    "notNow": "Niet nu"
   },
   "checkinCard": {
     "eveningRitual": "AVONDRITUEEL",
@@ -2695,29 +2384,6 @@
       "reachOut": "hulp zoeken"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "vaak grondingssessies deze week",
-      "twoGroundingSessions": "twee grondingssessies deze week",
-      "moodTrendingLower": "dalende stemming",
-      "stressTrendingUp": "stijgende stress",
-      "sleepLighter": "de slaap is lichter geweest",
-      "lastCheckInTender": "de laatste check-in was kwetsbaar",
-      "stressHighLastCheckIn": "de stress was hoog bij de laatste check-in",
-      "harderWindow": "dit is meestal een moeilijker moment voor jou"
-    },
-    "suggestion": {
-      "elevatedTitle": "Thera heeft een patroon opgemerkt",
-      "elevatedBody": "{{reasons}}. Een korte reset nu maakt de rest van de dag vaak zachter.",
-      "watchTitle": "Een zachte check-in",
-      "watchBodyWithReason": "Thera merkte {{reason}} op. Geen druk, gewoon hier.",
-      "watchBodyDefault": "Thera is er als je even tot rust wilt komen.",
-      "ctaBreathing": "Twee minuten ademhalen",
-      "ctaCalm": "Open een rustig moment",
-      "ctaWrite": "Schrijf één regel",
-      "ctaCheckIn": "Snelle check-in"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "Dagelijkse inspiratie",
     "quotes": {
@@ -3119,54 +2785,6 @@
       "placeholder": "Bijvoorbeeld: iemand die me praktische dingen geeft om te proberen, of iemand die vooral luistert."
     },
     "unsavedWhat": "de antwoorden die je op dit formulier hebt gewijzigd"
-  },
-  "intakeFormCard": {
-    "title": "Help je therapeut je te leren kennen",
-    "description": "Vul een kort intakeformulier in met je klachten, achtergrond en doelen voor {{name}}.",
-    "start": "Intakeformulier starten",
-    "submittedOn": "Intakeformulier verzonden op {{date}}",
-    "edit": "Bewerken"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "Iets nieuws om te proberen",
-    "dismiss": "Sluiten",
-    "features": {
-      "library": {
-        "title": "Verken de Bibliotheek",
-        "description": "Begeleide lessen over stemming, slaap, zelfvertrouwen en meer — kies een traject dat past bij waar je mee bezig bent.",
-        "cta": "Bibliotheek bekijken"
-      },
-      "circles": {
-        "title": "Word lid van een Circle",
-        "description": "Kleine groepssessies met mensen in vergelijkbare situaties, geleid door een moderator.",
-        "cta": "Open Circles bekijken"
-      },
-      "toolkit": {
-        "title": "Probeer de Toolkit",
-        "description": "Korte, praktische oefeningen voor angst, piekeren en moeilijke momenten — kies er een en probeer het nu.",
-        "cta": "Toolkit openen"
-      },
-      "thera": {
-        "title": "Praat met Thera",
-        "description": "De AI-begeleider van Theralink is er altijd als je iets wilt doordenken.",
-        "cta": "Gesprek starten"
-      },
-      "wellbeing_goal": {
-        "title": "Stel een focusdoel in",
-        "description": "Kies één gebied om aan te werken en volg echte voortgang vanaf je eigen startpunt.",
-        "cta": "Focusdoel instellen"
-      },
-      "assessments": {
-        "title": "Doe een korte beoordeling",
-        "description": "PHQ-9, GAD-7 en andere geven je een duidelijkere basis om veranderingen in de tijd te volgen.",
-        "cta": "Doe een beoordeling"
-      },
-      "journal": {
-        "title": "Schrijf een reflectie",
-        "description": "Een langere dagboekinvoer met twee vragen — anders dan een snelle check-in, voor wanneer iets meer ruimte nodig heeft.",
-        "cta": "Schrijf een reflectie"
-      }
-    }
   },
   "launch": {
     "paused": "Gepauzeerd",

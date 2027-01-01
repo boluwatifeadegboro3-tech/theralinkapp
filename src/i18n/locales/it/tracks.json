@@ -214,12 +214,6 @@
     "showingUpCounts": "Esserci conta. Hai fatto il lavoro.",
     "joinCircle": "Unisciti a {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Dicci cosa stai attraversando in questo momento",
-    "placeholder": "Ad esempio: continuo a svegliarmi con l'ansia del lavoro",
-    "emptyText": "Nulla corrisponde ancora a queste parole. Prova a nominare la sensazione, come ansioso, in lutto o esaurito.",
-    "openLabel": "Apri questo percorso"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} di {{total}} moduli"
   },

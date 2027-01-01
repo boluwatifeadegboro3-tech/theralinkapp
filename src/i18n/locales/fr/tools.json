@@ -2140,26 +2140,14 @@
   "urgeSurfingTimer": {
     "title": "Minuteur de Surf sur l'Envie",
     "activeTitle": "Surf sur l'Envie",
-    "description": "Les envies montent puis passent en 15 à 20 minutes environ. Surfez sur la vague au lieu d'y céder.",
     "whatUrge": "Quelle envie ressentez-vous ?",
     "urgePlaceholder": "ex. Envie de boire, envie de faire défiler l'écran, envie de m'isoler…",
-    "howIntenseNow": "À quel point est-ce intense maintenant ? ({{intensity}}/10)",
-    "barelyNoticeable": "0. À peine perceptible",
-    "overwhelming": "10. Accablant",
-    "howItWorksLabel": "Comment fonctionne le surf sur l'envie :",
     "howItWorksDesc": "Observez l'envie comme une vague, sans lutter ni céder. Un message apparaît toutes les 3 minutes. La plupart des envies s'atténuent en 15 minutes.",
     "startSurf": "Démarrer un surf de 15 min",
     "pause": "Faire une pause",
     "resume": "Reprendre",
     "endEarly": "Terminer plus tôt",
-    "postRateTitle": "Après la vague. quelle est l'intensité de l'envie maintenant ?",
-    "surfedFor": "Vous avez surfé pendant {{time}}. Évaluez l'intensité de votre envie maintenant.",
-    "gone": "0. Disparue",
-    "moveSlider": "Déplacez le curseur pour évaluer ce que vous ressentez maintenant.",
-    "saveFinish": "Enregistrer et terminer",
-    "saving": "Enregistrement…",
     "surfedTheWave": "Vous avez surfé la vague.",
-    "intensityDropped": "L'envie a baissé de {{points}} points. Vous l'avez traversée.",
     "stayedWithDiscomfort": "Vous êtes resté avec l'inconfort sans agir dessus. C'est ça, la pratique.",
     "startNewSession": "Démarrer une nouvelle session",
     "toastSaved": "Session enregistrée. bien joué",
@@ -2171,12 +2159,7 @@
       "p3": "Observez l'envie sans la juger. C'est une information, pas un ordre.",
       "p4": "Vous avez passé la moitié du parcours. Beaucoup d'envies culminent entre 5 et 10 minutes. Remarquez si elle change.",
       "p5": "Vous n'êtes pas votre envie. Il y a un espace entre ce que vous ressentez et l'action."
-    },
-    "howToSteps": [
-      "Observez l'envie sans agir en conséquence.",
-      "Regardez-la monter, atteindre son pic et passer comme une vague.",
-      "Restez présent — la plupart des envies perdent leur intensité maximale en environ 15 minutes."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Plan pour garder le cap",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Parcourir selon ce que vous vivez",
-    "intro": "Choisissez un thème pour savoir par où commencer et quels exercices conviennent.",
-    "startNow": "Commencer par le moment guidé",
-    "alsoHelps": "Exercices adaptés",
-    "topics": {
-      "anxiety": "Anxiété et stress",
-      "low": "Humeur basse",
-      "overthinking": "Ruminations",
-      "grounding": "Ancrage après un traumatisme",
-      "grief": "Deuil et perte",
-      "sleep": "Sommeil",
-      "burnout": "Épuisement professionnel"
-    },
-    "all": "Tous"
   },
   "guide": {
     "readMore": "Lire le guide de la Bibliothèque : {{title}}"

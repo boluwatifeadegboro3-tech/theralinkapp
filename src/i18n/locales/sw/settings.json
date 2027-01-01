@@ -548,12 +548,6 @@
       "resendFailedTitle": "Imeshindwa kutuma tena"
     }
   },
-  "tourReplayCard": {
-    "title": "Ziara ya bidhaa",
-    "therapistDescription": "Mwongozo wa dashibodi yako: wateja, maombi, vipindi, maelezo, kazi na kugundulika.",
-    "clientDescription": "Mwongozo wa Theralink: kujisajili, Thera, zana zako, njia zilizoelekezwa na maendeleo.",
-    "cta": "Fanya ziara tena"
-  },
   "twoStepVerificationCard": {
     "title": "Uthibitisho wa hatua mbili",
     "description": "Ongeza msimbo wa ziada kutoka programu ya uthibitishaji kwa kila kuingia. Inapendekezwa sana kwa akaunti za watibabu.",

@@ -1434,18 +1434,6 @@
     "addExample": "Aggiungi cliente di esempio",
     "browseConsole": "Esplora la console"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Gratuito",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Aziende"
-    },
-    "customPrice": "Personalizzato",
-    "redirecting": "Reindirizzamento in corso...",
-    "upgradeToTier": "Passa a {{tier}}",
-    "upgradeBody": "Sei sul piano <strong>{{current}}</strong>. Passa a <strong>{{target}}</strong> per sbloccare questa funzionalità."
-  },
   "therapistInsightsView": {
     "title": "Statistiche",
     "subtitle": "Segnali che Thera ha notato in tutto il tuo carico di clienti attivi. Archivia qualsiasi cosa come nota privata con un tocco.",
@@ -2040,10 +2028,6 @@
     "bookFor": "Per chi è la sessione?",
     "bookForBody": "Scegli un cliente, poi data e ora.",
     "bookNoClients": "Ti serve un cliente nel tuo elenco prima di poter prenotare una sessione."
-  },
-  "sessionSavingsCard": {
-    "footer": "Leggere questo digest = <1>~{{minutes}} minuti risparmiati</1> all'inizio della tua sessione.",
-    "hero": "I terapeuti risparmiano <1>~10–15 minuti</1> a sessione leggendo il digest pre-sessione di Theralink invece di chiedere ai clienti di riassumere."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Scarica i miei dati",

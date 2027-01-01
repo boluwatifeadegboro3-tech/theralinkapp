@@ -474,12 +474,6 @@
       "resendFailedTitle": "再送できませんでした"
     }
   },
-  "tourReplayCard": {
-    "title": "プロダクトツアー",
-    "therapistDescription": "コンソールの案内です：クライアント、リクエスト、セッション、記録、課題、そして見つけてもらう方法について。",
-    "clientDescription": "Theralinkの案内です：チェックイン、Thera、あなたのツール、ガイド付きトラック、進捗について。",
-    "cta": "もう一度ツアーを見る"
-  },
   "twoStepVerificationCard": {
     "title": "2段階認証",
     "description": "サインインのたびに認証アプリから追加のコードを入力します。セラピストアカウントには強くおすすめします。",

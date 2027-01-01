@@ -1440,18 +1440,6 @@
     "addExample": "Tambah klien contoh",
     "browseConsole": "Layari konsol"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Percuma",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Perusahaan"
-    },
-    "customPrice": "Tersuai",
-    "redirecting": "Mengubah hala...",
-    "upgradeToTier": "Naik taraf ke {{tier}}",
-    "upgradeBody": "Anda menggunakan pelan <strong>{{current}}</strong>. Naik taraf ke <strong>{{target}}</strong> untuk membuka ciri ini."
-  },
   "therapistInsightsView": {
     "title": "Cerapan",
     "subtitle": "Isyarat yang dikesan oleh Thera merentasi beban kes aktif anda. Failkan mana-mana sebagai nota peribadi dengan satu ketikan.",
@@ -2046,10 +2034,6 @@
     "bookFor": "Sesi ini untuk siapa?",
     "bookForBody": "Pilih klien, kemudian pilih tarikh dan masa.",
     "bookNoClients": "Anda perlukan klien dalam senarai anda sebelum boleh menempah sesi."
-  },
-  "sessionSavingsCard": {
-    "footer": "Membaca intisari ini = <1>~{{minutes}} minit dijimatkan</1> pada permulaan sesi anda.",
-    "hero": "Ahli terapi menjimatkan <1>~10–15 minit</1> setiap sesi dengan membaca intisari sebelum sesi Theralink dan bukannya meminta klien mengimbas kembali."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Muat turun data saya",

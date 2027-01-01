@@ -2140,26 +2140,14 @@
   "urgeSurfingTimer": {
     "title": "Zegar surfowania po impulsie",
     "activeTitle": "Surfowanie po impulsie",
-    "description": "Impulsy narastają i mijają w około 15 do 20 minut. Płyń na tej fali, zamiast działać pod jej wpływem.",
     "whatUrge": "Jaki impuls teraz odczuwasz?",
     "urgePlaceholder": "np. Chęć wypicia alkoholu, chęć przewijania telefonu, chęć izolowania się…",
-    "howIntenseNow": "Jak intensywny jest teraz? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Ledwo zauważalny",
-    "overwhelming": "10. Przytłaczający",
-    "howItWorksLabel": "Jak działa surfowanie po impulsie:",
     "howItWorksDesc": "Obserwuj impuls jak falę, bez walki i bez ulegania. Co 3 minuty pojawia się podpowiedź. Większość impulsów słabnie w ciągu 15 minut.",
     "startSurf": "Rozpocznij 15-minutowe surfowanie po impulsie",
     "pause": "Pauza",
     "resume": "Wznów",
     "endEarly": "Zakończ wcześniej",
-    "postRateTitle": "Po fali — jak intensywny jest teraz impuls?",
-    "surfedFor": "Surfowałeś/aś przez {{time}}. Oceń teraz intensywność swojego impulsu.",
-    "gone": "0. Minął",
-    "moveSlider": "Przesuń suwak, aby ocenić, jak to teraz odczuwasz.",
-    "saveFinish": "Zapisz i zakończ",
-    "saving": "Zapisywanie…",
     "surfedTheWave": "Przesurfowałeś/aś falę.",
-    "intensityDropped": "Impuls spadł o {{points}} pkt. Udało Ci się go przeczekać.",
     "stayedWithDiscomfort": "Pozostałeś/aś z dyskomfortem, nie działając pod jego wpływem. To jest właśnie praktyka.",
     "startNewSession": "Rozpocznij nową sesję",
     "toastSaved": "Sesja zapisana. Brawo",
@@ -2171,12 +2159,7 @@
       "p3": "Obserwuj impuls bez oceniania go. To informacja, nie polecenie.",
       "p4": "Jesteś już za połową drogi. Wiele impulsów osiąga szczyt między 5. a 10. minutą. Zauważ, czy coś się zmienia.",
       "p5": "Ty to nie Twój impuls. Między uczuciem a działaniem jest przestrzeń."
-    },
-    "howToSteps": [
-      "Zauważ chęć, nie reagując na nią.",
-      "Obserwuj, jak narasta, osiąga szczyt i przemija jak fala.",
-      "Pozostań obecny/a — większość chęci traci swoją szczytową intensywność w ciągu około 15 minut."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Plan, by nie zbaczać z kursu",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Przeglądaj według tego, przez co przechodzisz",
-    "intro": "Wybierz temat, aby zobaczyć, od czego zacząć i które ćwiczenia pasują.",
-    "startNow": "Zacznij od prowadzonego momentu",
-    "alsoHelps": "Pasujące ćwiczenia",
-    "topics": {
-      "anxiety": "Lęk i stres",
-      "low": "Obniżony nastrój",
-      "overthinking": "Nadmierne myślenie",
-      "grounding": "Uziemienie po traumie",
-      "grief": "Żałoba i strata",
-      "sleep": "Sen",
-      "burnout": "Wypalenie zawodowe"
-    },
-    "all": "Wszystkie"
   },
   "guide": {
     "readMore": "Przeczytaj przewodnik w Bibliotece: {{title}}"

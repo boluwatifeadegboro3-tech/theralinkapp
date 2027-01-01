@@ -474,12 +474,6 @@
       "resendFailedTitle": "다시 보내지 못했습니다"
     }
   },
-  "tourReplayCard": {
-    "title": "제품 둘러보기",
-    "therapistDescription": "콘솔 둘러보기: 클라이언트, 요청, 세션, 메모, 과제, 그리고 검색 노출까지.",
-    "clientDescription": "Theralink 둘러보기: 체크인, Thera, 도구, 가이드 트랙, 진행 상황까지.",
-    "cta": "투어 다시 보기"
-  },
   "twoStepVerificationCard": {
     "title": "2단계 인증",
     "description": "로그인할 때마다 인증 앱의 추가 코드를 요구합니다. 치료사 계정에는 강력히 권장됩니다.",

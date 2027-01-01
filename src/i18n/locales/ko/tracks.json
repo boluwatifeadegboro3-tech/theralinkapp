@@ -214,12 +214,6 @@
     "showingUpCounts": "꾸준히 함께한 것만으로도 의미가 있어요. 해내셨어요.",
     "joinCircle": "{{circleName}} 참여하기"
   },
-  "trackFinder": {
-    "heading": "지금 어떤 일을 겪고 계신지 알려주세요",
-    "placeholder": "예: 요즘 일어나면 일할 생각에 계속 마음이 무거워요",
-    "emptyText": "일치하는 내용을 아직 찾지 못했어요. 불안하다, 슬프다, 번아웃 같은 감정을 직접 표현해 보세요.",
-    "openLabel": "이 트랙 열기"
-  },
   "trackProgressBar": {
     "progressLabel": "{{total}}개 모듈 중 {{completed}}개 완료"
   },

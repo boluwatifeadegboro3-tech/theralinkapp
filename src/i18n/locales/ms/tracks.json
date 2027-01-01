@@ -222,12 +222,6 @@
     "showingUpCounts": "Kehadiran anda bermakna. Anda telah berusaha.",
     "joinCircle": "Sertai {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Beritahu kami apa yang anda sedang lalui sekarang",
-    "placeholder": "Contohnya: Saya selalu bangun dengan rasa gerun untuk pergi kerja",
-    "emptyText": "Belum ada yang sepadan dengan perkataan tersebut. Cuba namakan perasaan itu, seperti cemas, berduka atau keletihan melampau.",
-    "openLabel": "Buka laluan ini"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} daripada {{total}} modul"
   },

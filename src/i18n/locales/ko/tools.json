@@ -2140,26 +2140,14 @@
   "urgeSurfingTimer": {
     "title": "충동 서핑 타이머",
     "activeTitle": "충동 서핑",
-    "description": "충동은 약 15~20분 안에 올라왔다가 지나가요. 행동으로 옮기지 말고 파도를 타 보세요.",
     "whatUrge": "어떤 충동을 느끼고 있나요?",
     "urgePlaceholder": "예: 술을 마시고 싶은 충동, 스크롤하고 싶은 충동, 고립되고 싶은 충동…",
-    "howIntenseNow": "지금 강도는 어느 정도인가요? ({{intensity}}/10)",
-    "barelyNoticeable": "0. 거의 느껴지지 않음",
-    "overwhelming": "10. 압도적임",
-    "howItWorksLabel": "충동 서핑은 이렇게 작동합니다:",
     "howItWorksDesc": "싸우거나 굴복하지 말고 충동을 파도처럼 지켜보세요. 3분마다 안내가 나와요. 대부분의 충동은 15분 안에 누그러져요.",
     "startSurf": "15분 충동 서핑 시작",
     "pause": "일시정지",
     "resume": "재개",
     "endEarly": "일찍 종료",
-    "postRateTitle": "파도가 지나간 후: 지금 충동의 강도는 어떤가요?",
-    "surfedFor": "{{time}} 동안 서핑했어요. 지금 충동의 강도를 평가해 보세요.",
-    "gone": "0. 사라짐",
-    "moveSlider": "슬라이더를 움직여 지금 느낌을 평가해 주세요.",
-    "saveFinish": "저장하고 마치기",
-    "saving": "저장하는 중…",
     "surfedTheWave": "파도를 타고 넘었어요.",
-    "intensityDropped": "충동이 {{points}}점 내려갔어요. 잘 넘겼어요.",
     "stayedWithDiscomfort": "행동으로 옮기지 않고 불편함과 함께 머물렀어요. 그게 바로 연습이에요.",
     "startNewSession": "새 세션 시작하기",
     "toastSaved": "세션이 저장되었습니다. 잘하셨어요",
@@ -2171,12 +2159,7 @@
       "p3": "판단하지 않고 충동을 관찰해 보세요. 그건 명령이 아니라 하나의 정보일 뿐이에요.",
       "p4": "절반을 지났어요. 많은 충동은 5~10분 사이에 정점을 찍어요. 변화가 느껴지는지 알아차려 보세요.",
       "p5": "당신은 당신의 충동이 아니에요. 감정과 행동 사이에는 공간이 있어요."
-    },
-    "howToSteps": [
-      "행동으로 옮기지 않고 충동을 알아차리세요.",
-      "파도처럼 솟아오르고 정점에 이르렀다가 지나가는 것을 지켜보세요.",
-      "현재에 머무르세요 — 대부분의 충동은 약 15분 안에 최고 강도를 잃어요."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "꾸준히 이어가기 계획",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "지금 겪는 일로 찾아보기",
-    "intro": "주제를 고르면 어디서 시작할지, 어떤 연습이 맞는지 볼 수 있어요.",
-    "startNow": "안내 순간으로 시작하기",
-    "alsoHelps": "맞는 연습",
-    "topics": {
-      "anxiety": "불안과 스트레스",
-      "low": "가라앉은 기분",
-      "overthinking": "과도한 생각",
-      "grounding": "트라우마 후 그라운딩",
-      "grief": "슬픔과 상실",
-      "sleep": "수면",
-      "burnout": "업무 번아웃"
-    },
-    "all": "전체"
   },
   "guide": {
     "readMore": "라이브러리 가이드 읽기: {{title}}"

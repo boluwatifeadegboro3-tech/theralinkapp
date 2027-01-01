@@ -1440,18 +1440,6 @@
     "addExample": "افزودن مراجع نمونه",
     "browseConsole": "گشتن در کنسول"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "رایگان",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "سازمانی"
-    },
-    "customPrice": "سفارشی",
-    "redirecting": "در حال هدایت...",
-    "upgradeToTier": "ارتقا به {{tier}}",
-    "upgradeBody": "شما در طرح <strong>{{current}}</strong> هستید. برای باز کردن این ویژگی به <strong>{{target}}</strong> ارتقا دهید."
-  },
   "therapistInsightsView": {
     "title": "بینش‌ها",
     "subtitle": "نشانه‌هایی که Thera در فهرست مراجعان فعال شما متوجه شده است. هر کدام را با یک ضربه به‌عنوان یادداشت خصوصی ثبت کنید.",
@@ -2046,10 +2034,6 @@
     "bookFor": "جلسه برای چه کسی است؟",
     "bookForBody": "یک مراجع انتخاب کنید، سپس تاریخ و ساعت را برگزینید.",
     "bookNoClients": "پیش از رزرو جلسه باید یک مراجع در فهرستتان داشته باشید."
-  },
-  "sessionSavingsCard": {
-    "footer": "خواندن این خلاصه = <1>حدود {{minutes}} دقیقه صرفه‌جویی</1> در ابتدای جلسه.",
-    "hero": "درمانگران با خواندن خلاصهٔ پیش از جلسهٔ Theralink به‌جای درخواست از مراجعان برای مرور، در هر جلسه <1>حدود ۱۰ تا ۱۵ دقیقه</1> صرفه‌جویی می‌کنند."
   },
   "therapistDataExportCard": {
     "downloadMyData": "دانلود داده‌های من",

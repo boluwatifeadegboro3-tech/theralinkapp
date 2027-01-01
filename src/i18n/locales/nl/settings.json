@@ -474,12 +474,6 @@
       "resendFailedTitle": "Kon niet opnieuw worden verzonden"
     }
   },
-  "tourReplayCard": {
-    "title": "Producttour",
-    "therapistDescription": "Een rondleiding door uw console: cliënten, aanvragen, sessies, notities, opdrachten en vindbaarheid.",
-    "clientDescription": "Een rondleiding door Theralink: check-ins, Thera, uw tools, begeleide trajecten en voortgang.",
-    "cta": "Bekijk de rondleiding opnieuw"
-  },
   "twoStepVerificationCard": {
     "title": "Tweestapsverificatie",
     "description": "Voeg bij elke keer inloggen een extra code van een authenticator-app toe. Sterk aanbevolen voor therapeutaccounts.",

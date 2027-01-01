@@ -214,12 +214,6 @@
     "showingUpCounts": "حضورك يُحتسب. لقد قمت بالعمل.",
     "joinCircle": "انضم إلى {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "أخبرنا بما تمر به الآن",
-    "placeholder": "على سبيل المثال: أستيقظ باستمرار وأنا أخشى العمل",
-    "emptyText": "لم يتطابق أي شيء مع هذه الكلمات بعد. جرّب تسمية الشعور، مثل قلق أو حزن أو إرهاق.",
-    "openLabel": "افتح هذا المسار"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} من {{total}} وحدات"
   },

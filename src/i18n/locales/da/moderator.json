@@ -9,7 +9,6 @@
     "flagResolvedDescription": "Risikomarkeringen er markeret som løst.",
     "genericError": "Fejl",
     "failedToResolveFlag": "Kunne ikke løse markeringen.",
-    "failedToAddStrike": "Kunne ikke tilføje advarsel.",
     "alreadyObserving": "Observerer allerede",
     "alreadyObservingDescription": "Du er allerede observatør i denne circle.",
     "joinedAsObserver": "Tilsluttet som observatør",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Bruger",
-    "confirmTitle": "Tilføj advarsel",
-    "confirmDescription": "Er du sikker på, at du vil give {{name}} en advarsel? De har i øjeblikket {{count}} advarsel(er).",
     "cancel": "Annullér",
     "adding": "Tilføjer..."
   }

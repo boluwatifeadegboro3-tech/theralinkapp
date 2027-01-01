@@ -47,7 +47,6 @@ vi.mock("@/components/settings/ConnectTherapistCard", () => ({ ConnectTherapistC
 vi.mock("@/components/FeedbackButton", () => ({ FeedbackCard: () => <div>FeedbackCard stub</div> }));
 vi.mock("@/components/settings/BugReportCard", () => ({ BugReportCard: () => <div>BugReportCard stub</div> }));
 vi.mock("@/components/settings/ClientHelpSupportCard", () => ({ ClientHelpSupportCard: () => <div>ClientHelpSupportCard stub</div> }));
-vi.mock("@/components/settings/TourReplayCard", () => ({ TourReplayCard: () => <div>TourReplayCard stub</div> }));
 
 import Profile from "../Profile";
 

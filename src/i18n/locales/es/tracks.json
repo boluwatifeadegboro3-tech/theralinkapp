@@ -214,12 +214,6 @@
     "showingUpCounts": "Presentarte cuenta. Hiciste el trabajo.",
     "joinCircle": "Unirse a {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Cuéntanos qué estás viviendo ahora mismo",
-    "placeholder": "Por ejemplo: sigo despertando con temor al trabajo",
-    "emptyText": "Nada coincidió aún con esas palabras. Intenta nombrar el sentimiento, como ansioso, en duelo o agotado.",
-    "openLabel": "Abrir esta guía"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} de {{total}} módulos"
   },

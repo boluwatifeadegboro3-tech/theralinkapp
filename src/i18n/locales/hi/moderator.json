@@ -20,7 +20,6 @@
     "alreadyObserving": "पहले से ही देख रहे हैं",
     "alreadyObservingDescription": "आप पहले से ही इस सर्कल में एक पर्यवेक्षक हैं।",
     "circles": "सर्कल",
-    "failedToAddStrike": "स्ट्राइक जोड़ने में विफल।",
     "failedToJoinObserver": "पर्यवेक्षक के रूप में शामिल होने में विफल।",
     "failedToLeaveCircle": "सर्कल छोड़ने में विफल।",
     "failedToResolveFlag": "फ़्लैग हल करने में विफल।",
@@ -45,8 +44,6 @@
   "strikeUserCard": {
     "adding": "जोड़ा जा रहा है...",
     "cancel": "रद्द करें",
-    "confirmDescription": "क्या आप वाकई {{name}} को स्ट्राइक जोड़ना चाहते हैं? उनके पास अभी {{count}} स्ट्राइक हैं।",
-    "confirmTitle": "स्ट्राइक जोड़ें",
     "defaultUser": "उपयोगकर्ता"
   }
 }

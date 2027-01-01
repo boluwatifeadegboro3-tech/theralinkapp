@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "Himojen ratsastuksen ajastin",
     "activeTitle": "Himojen ratsastus",
-    "description": "Mieliteot nousevat ja menevät ohi noin 15–20 minuutissa. Ratsasta aallolla sen sijaan, että toimit sen mukaan.",
     "whatUrge": "Millaista himoa koet?",
     "urgePlaceholder": "esim. Halu juoda, halu selata, halu eristäytyä…",
-    "howIntenseNow": "Kuinka voimakas se on juuri nyt? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Tuskin huomattava",
-    "overwhelming": "10. Ylivoimainen",
-    "howItWorksLabel": "Miten himojen ratsastus toimii:",
     "howItWorksDesc": "Tarkkaile mielitekoa kuin aaltoa, taistelematta tai antamatta periksi. Kehote näkyy 3 minuutin välein. Useimmat mieliteot hellittävät 15 minuutissa.",
     "startSurf": "Aloita 15 minuutin himojen ratsastus",
     "pause": "Keskeytä",
     "resume": "Jatka",
     "endEarly": "Lopeta aikaisemmin",
-    "postRateTitle": "Aallon jälkeen. kuinka voimakas himo on nyt?",
-    "surfedFor": "Ratsastit {{time}}. Arvioi himosi voimakkuus nyt.",
-    "gone": "0. Poissa",
-    "moveSlider": "Siirrä liukusäädintä arvioidaksesi, miltä se tuntuu nyt.",
-    "saveFinish": "Tallenna ja lopeta",
-    "saving": "Tallennetaan…",
     "surfedTheWave": "Ratsastit aallon.",
-    "intensityDropped": "Mieliteko laski {{points}} pistettä. Selvisit sen yli.",
     "stayedWithDiscomfort": "Pysyit epämukavuuden kanssa toimimatta sen mukaan. Se on harjoitus.",
     "startNewSession": "Aloita uusi istunto",
     "toastSaved": "Istunto tallennettu. hyvin tehty",
@@ -2245,12 +2233,7 @@
       "p3": "Tarkkaile himoa tuomitsematta sitä. Se on tietoa, ei käsky.",
       "p4": "Olet ohittanut puolivälin. Monet himot huipentuvat 5–10 minuutin kohdalla. Huomaa, muuttuuko se.",
       "p5": "Sinä et ole mielitekosi. Tunteen ja teon välissä on tilaa."
-    },
-    "howToSteps": [
-      "Huomaa himo toimimatta sen mukaan.",
-      "Katso sen nousevan, huipentuvan ja menevän ohi kuin aalto.",
-      "Pysy läsnä. Useimmat himot menettävät huippuvoimakkuutensa noin 15 minuutin kuluessa."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Suunnitelma kurssissa pysymiseen",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Selaa sen mukaan, mitä käyt läpi",
-    "intro": "Valitse aihe nähdäksesi, mistä aloittaa ja mitkä harjoitukset sopivat siihen.",
-    "startNow": "Aloita ohjatusta hetkestä",
-    "alsoHelps": "Sopivat harjoitukset",
-    "topics": {
-      "anxiety": "Ahdistus ja stressi",
-      "low": "Alavireisyys",
-      "overthinking": "Liiallinen murehtiminen",
-      "grounding": "Maadoittuminen trauman jälkeen",
-      "grief": "Suru ja menetys",
-      "sleep": "Uni",
-      "burnout": "Työuupumus"
-    },
-    "all": "Kaikki"
   },
   "guide": {
     "readMore": "Lue Kirjaston opas: {{title}}"

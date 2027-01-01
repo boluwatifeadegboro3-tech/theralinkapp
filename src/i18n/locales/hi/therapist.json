@@ -1825,10 +1825,6 @@
     "lookingFor": "किस बारे में मदद चाहिए",
     "readIntake": "इनटेक पढ़ें"
   },
-  "sessionSavingsCard": {
-    "footer": "इस डाइजेस्ट को पढ़ना = आपके सत्र की शुरुआत में <1>~{{minutes}} मिनट की बचत</1>।",
-    "hero": "थेरेपिस्ट क्लाइंट से दोबारा बताने के लिए कहने के बजाय Theralink का सत्र-पूर्व डाइजेस्ट पढ़कर प्रति सत्र <1>~10-15 मिनट</1> बचाते हैं।"
-  },
   "sessionSnapshotStrip": {
     "avgEnergy": "औसत ऊर्जा",
     "avgMood": "औसत मूड",
@@ -2385,18 +2381,6 @@
     "exampleHint": "कोई ईमेल नहीं भेजा जाता",
     "addExample": "उदाहरण क्लाइंट जोड़ें",
     "browseConsole": "कंसोल ब्राउज़ करें"
-  },
-  "therapistFeatureGate": {
-    "customPrice": "कस्टम",
-    "redirecting": "पुनर्निर्देशित किया जा रहा है...",
-    "tiers": {
-      "enterprise": "एंटरप्राइज़",
-      "free": "फ्री",
-      "pro": "प्रो",
-      "starter": "स्टार्टर"
-    },
-    "upgradeBody": "आप <strong>{{current}}</strong> योजना पर हैं। इस सुविधा को अनलॉक करने के लिए <strong>{{target}}</strong> में अपग्रेड करें।",
-    "upgradeToTier": "{{tier}} में अपग्रेड करें"
   },
   "therapistHelpSupportCard": {
     "contactForm": "संपर्क फ़ॉर्म",

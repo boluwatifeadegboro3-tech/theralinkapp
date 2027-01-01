@@ -16,7 +16,6 @@
     "flagResolvedDescription": "Отметка риска помечена как обработанная.",
     "genericError": "Ошибка",
     "failedToResolveFlag": "Не удалось обработать отметку.",
-    "failedToAddStrike": "Не удалось добавить предупреждение.",
     "alreadyObserving": "Уже наблюдаете",
     "alreadyObservingDescription": "Вы уже являетесь наблюдателем в этом круге.",
     "joinedAsObserver": "Вы присоединились как наблюдатель",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Пользователь",
-    "confirmTitle": "Добавить предупреждение",
-    "confirmDescription": "Вы уверены, что хотите добавить предупреждение пользователю {{name}}? Сейчас у него {{count}} предупреждени(й).",
     "cancel": "Отмена",
     "adding": "Добавление...",
     "strikeCount_few": "{{count}} нарушения",

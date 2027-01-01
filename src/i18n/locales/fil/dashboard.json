@@ -199,130 +199,6 @@
     "subtitlePlain": "Ang mga naaalala ng Theralink tungkol sa iyo.",
     "editPlain": "I-edit"
   },
-  "insightsPage": {
-    "pageTitle": "Ang Iyong mga Insight | Theralink",
-    "pageDescription": "Mga pattern na napansin ng Theralink sa sarili mong mga check-in.",
-    "heading": "Ang iyong mga insight",
-    "whatWeCanSee": "Ang nakikita namin",
-    "intro": "Lahat ng narito ay mula sa sarili mong mga check-in. Walang hinuhulaan, at hindi kami kailanman gumagawa ng medikal na konklusyon. Ito ay mga pattern, hindi diagnosis.",
-    "basedOn": "Batay sa {{count}} check-in",
-    "basedOn_plural": "Batay sa {{count}} check-in",
-    "howWeKnow": "Paano namin nalaman",
-    "notEnoughYet": "Hindi pa sapat ang batayan",
-    "notEnoughDescription": "May {{count}} check-in ka pa lang sa ngayon. Pagkatapos ng ilan pa, maaari na naming simulang ilarawan ang nakikita namin. At pagkalipas ng ilang linggo, mga tunay na pattern.",
-    "notEnoughDescription_plural": "May {{count}} check-in ka pa lang sa ngayon. Pagkatapos ng ilan pa, maaari na naming simulang ilarawan ang nakikita namin. At pagkalipas ng ilang linggo, mga tunay na pattern.",
-    "checkInNow": "Mag-check in ngayon",
-    "nothingNewTitle": "Walang bagong maiuulat",
-    "nothingNewDescription": "Walang namukod sa pagkakataong ito, at maayos na resulta iyon. Mas gusto naming walang sabihin kaysa gumawa ng kung ano.",
-    "earlyDays": "Maaga pa. Mga simpleng paglalarawan ito sa halip na mga pattern. Nagsisimulang lumitaw ang mga pattern pagkatapos ng mga pitong check-in.",
-    "seeChanges": "Tingnan kung paano ka nagbabago sa paglipas ng panahon",
-    "confidence": {
-      "early": "Maagang pattern",
-      "emerging": "Umuusbong na pattern",
-      "consistent": "Palagiang pattern",
-      "description": "Paglalarawan"
-    },
-    "weekdays": {
-      "0": "Linggo",
-      "1": "Lunes",
-      "2": "Martes",
-      "3": "Miyerkoles",
-      "4": "Huwebes",
-      "5": "Biyernes",
-      "6": "Sabado"
-    },
-    "groups": {
-      "baseline": {
-        "label": "Ang iyong baseline",
-        "blurb": "Kung saan karaniwang naroroon ang mga bagay para sa iyo."
-      },
-      "change": {
-        "label": "Ang nagbago",
-        "blurb": "Pagbabagong sapat na laki para mapansin."
-      },
-      "pattern": {
-        "label": "Mga Pattern",
-        "blurb": "Mga bagay na madalas lumitaw nang magkasama."
-      },
-      "context": {
-        "label": "Ang madalas na naroroon",
-        "blurb": "Ang mga temang tumatakbo sa iyong mga check-in."
-      },
-      "helps": {
-        "label": "Ang nakatutulong",
-        "blurb": "Natutunan mula sa sinabi mo sa amin pagkatapos."
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "Ang iyong karaniwang mood",
-        "body": "Sa iyong mga check-in, karaniwang nasa {{value}} sa 10 ang iyong mood.",
-        "evidence": "Ang average ng {{count}} rating ng mood na naitala mo."
-      },
-      "baselineStress": {
-        "title": "Ang iyong karaniwang stress",
-        "body": "Karaniwang nasa {{value}} sa 10 ang iyong stress.",
-        "evidence": "Ang average ng {{count}} rating ng stress na naitala mo."
-      },
-      "baselineSleep": {
-        "title": "Ang iyong karaniwang tulog",
-        "body": "Karaniwan mong nire-rate ang iyong tulog nang mga {{value}} sa 5.",
-        "evidence": "Ang average ng {{count}} sagot tungkol sa tulog na naitala mo."
-      },
-      "change": {
-        "evidence": "Inihahambing ang iyong pinakabagong {{recentCount}} check-in sa {{earlierCount}} bago ang mga ito.",
-        "mood": {
-          "title": "Nagbago ang mood",
-          "better": "Mas maganda ang iyong mood kamakailan kaysa noong una. {{amount}} puntos ng pagbabago sa iskalang {{scale}} puntos.",
-          "harder": "Mas mabigat ang iyong mood kamakailan kaysa noong una. {{amount}} puntos ng pagbabago sa iskalang {{scale}} puntos."
-        },
-        "stress": {
-          "title": "Nagbago ang stress",
-          "better": "Mas maayos ang iyong stress kamakailan kaysa noong una. {{amount}} puntos ng pagbabago sa iskalang {{scale}} puntos.",
-          "harder": "Mas mabigat ang iyong stress kamakailan kaysa noong una. {{amount}} puntos ng pagbabago sa iskalang {{scale}} puntos."
-        },
-        "sleep": {
-          "title": "Nagbago ang tulog",
-          "better": "Mas maganda ang iyong tulog kamakailan kaysa noong una. {{amount}} puntos ng pagbabago sa iskalang {{scale}} puntos.",
-          "harder": "Mas mahirap ang iyong tulog kamakailan kaysa noong una. {{amount}} puntos ng pagbabago sa iskalang {{scale}} puntos."
-        },
-        "energy": {
-          "title": "Nagbago ang enerhiya",
-          "better": "Mas maganda ang iyong enerhiya kamakailan kaysa noong una. {{amount}} puntos ng pagbabago sa iskalang {{scale}} puntos.",
-          "harder": "Mas mahina ang iyong enerhiya kamakailan kaysa noong una. {{amount}} puntos ng pagbabago sa iskalang {{scale}} puntos."
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "Kadalasang mas mabigat tuwing {{day}}",
-        "weekdayBody": "Kadalasang mas mataas ang iyong stress tuwing {{day}} (mga {{value}}) kaysa sa karaniwang araw (mga {{base}}).",
-        "weekdayEvidence": "Batay sa {{count}} check-in tuwing {{day}} kumpara sa iyong pangkalahatang average.",
-        "sleepMoodTitle": "Lumilitaw ang mas magandang tulog kasabay ng mas magagandang araw",
-        "sleepMoodBody": "Sa mga araw na mas mataas ang rating mo sa iyong tulog, kadalasang mas mataas din ang iyong mood.",
-        "sleepMoodEvidence": "Batay sa {{count}} check-in kung saan naitala mo ang parehong tulog at mood.",
-        "stressEnergyTitle": "Lumilitaw ang mas mataas na stress kasabay ng mas mababang enerhiya",
-        "stressEnergyBody": "Kapag mas mataas ang iyong stress, kadalasang mas mababa ang iyong enerhiya sa parehong araw.",
-        "stressEnergyEvidence": "Batay sa {{count}} check-in kung saan naitala mo ang parehong stress at enerhiya."
-      },
-      "context": {
-        "feelingsTitle": "Ang pinakamadalas lumitaw",
-        "feelingsBodySingle": "Ito ang pinakamadalas lumitaw sa iyong mga check-in: {{list}}.",
-        "feelingsBodyMultiple": "Ito ang mga pinakamadalas lumitaw sa iyong mga check-in: {{list}}.",
-        "feelingsEvidenceItem": "{{tag}} sa {{count}} sa {{total}} check-in",
-        "askTitle": "Ang pinakamadalas mong hinihingi",
-        "askBody": "Kapag nagche-check in ka, kadalasan mong sinasabi na ang makatutulong ay: {{answer}}.",
-        "askEvidence": "Pinili mo ito sa {{count}} sa iyong mga check-in."
-      },
-      "helps": {
-        "feedbackTitle": "Kumusta ang mga iminungkahing hakbang",
-        "feedbackBodyPositive": "Sinabi mong nakatulong ang isang iminungkahing hakbang sa {{helpful}} sa {{answered}} beses na sinabi mo sa amin.",
-        "feedbackBodyMixed": "Nakatulong ang mga iminungkahing hakbang sa {{helpful}} sa {{answered}} beses na sinabi mo sa amin. Sulit sumubok ng iba.",
-        "feedbackEvidence": "Batay sa iyong mga sagot na \"kumusta ang pakiramdam mo ngayon?\" pagkatapos ng check-in.",
-        "categoryTitle": "Ang uri ng hakbang na talagang tinatapos mo",
-        "categoryBody": "Kadalasan mong natatapos ang mga hakbang na {{category}}.",
-        "categoryEvidence": "Natapos mo ang {{done}} sa {{total}} hakbang na {{category}} sa iyong pang-araw-araw na focus."
-      }
-    }
-  },
   "featureInfo": {
     "checkIn": "Maglaan ng 30 segundo para i-log ang nararamdaman mo. Nakatutulong itong subaybayan ang mga pattern sa paglipas ng panahon at i-personalize ang iyong karanasan.",
     "thera": "Makipag-usap sa iyong AI companion anumang oras. Nakikinig si Thera nang walang paghuhusga at nag-aalok ng banayad na gabay kapag kailangan mo.",
@@ -1806,12 +1682,6 @@
       "billingHubBody": "Ikonekta ang Stripe para tumanggap ng bayad sa session gamit ang card, idagdag ang mga kredensyal mo sa resibo at i-preview o i-download ang mga superbill. Hinahanap ng mga client ang sarili nilang resibo ng session sa Ang therapist ko. Ang superbill ay hindi insurance claim o pangako ng reimbursement."
     }
   },
-  "therapistSuggestionCard": {
-    "defaultTherapistName": "Ang iyong therapist",
-    "suggestedForYou": "ay nagmungkahi nito para sa iyo",
-    "open": "Buksan",
-    "markDone": "Markahang tapos"
-  },
   "pendingInvitationsCard": {
     "title_one": "May imbitasyon ka mula sa isang therapist",
     "title_other": "{{count}} imbitasyon mula sa therapist",
@@ -1836,66 +1706,6 @@
     "saving": "Sine-save…",
     "updateRating": "I-update ang rating",
     "submitRating": "Isumite ang rating"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "Isang tala mula kay {{name}}",
-    "defaultTherapistName": "ang iyong therapist",
-    "gotIt": "Sige"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "Pang-araw-araw na suporta",
-    "focusTile": {
-      "myFocus": "Aking focus: {{area}}",
-      "setFocus": "Magtakda ng focus",
-      "dayProgress": "Araw {{day}} sa {{total}} · mga hakbang ngayong araw",
-      "pickArea": "Pumili ng isang bahagi at kumuha ng plano na may iskedyul."
-    },
-    "tiles": {
-      "check-in": {
-        "label": "Mag-check in",
-        "description": "I-log kung kumusta ka ngayon"
-      },
-      "check-in-history": {
-        "label": "Kasaysayan",
-        "description": "Balikan ang mga nakaraang check-in"
-      },
-      "journal": {
-        "label": "Journal",
-        "description": "Isulat ang anumang nasa isip mo"
-      },
-      "evening-ritual": {
-        "label": "Tapusin ang araw",
-        "description": "2-minutong ritwal sa gabi"
-      },
-      "regulate": {
-        "label": "I-regulate ang emosyon",
-        "description": "Paghinga at grounding"
-      },
-      "cold-reset": {
-        "label": "Cold reset",
-        "description": "30-segundong pisyolohikal na reset"
-      },
-      "thera": {
-        "label": "Makipag-chat kay Thera",
-        "description": "24/7 na AI companion"
-      },
-      "toolkit": {
-        "label": "Toolkit",
-        "description": "Mga ehersisyo at kasanayan sa pagharap na batay sa ebidensya"
-      },
-      "find-therapist": {
-        "label": "Maghanap ng Therapist",
-        "description": "Mag-browse ng mga sinuring propesyonal"
-      },
-      "circles": {
-        "label": "Mga Support Circle",
-        "description": "Kumonekta sa iba na dumaraan sa parehong bagay"
-      },
-      "library": {
-        "label": "Library",
-        "description": "Mga babasahin at mas mahahabang programa, kahit kailan mo gusto."
-      }
-    }
   },
   "carryingManagerDialog": {
     "title": "Ang dinadala mo",
@@ -1979,107 +1789,6 @@
     "afternoon": "Mahalaga ang isang tahimik na minuto rito.",
     "evening": "Kumusta man ang araw mo, puwede mo itong ilapag dito."
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "Isara ang prompt ng paalala",
-    "enabledToastTitle": "Naka-on ang mga paalala",
-    "enabledToastDescription": "Isang banayad na paalala bawat araw, sa oras na mababago mo sa settings.",
-    "title": "Gusto mo ba ng pang-araw-araw na paalala?",
-    "description": "Regular kang nagche-check in. Maaari kaming magpadala ng isang tahimik na paalala bawat araw. At wala nang iba maliban kung hilingin mo.",
-    "turnOn": "I-on ang mga paalala",
-    "notNow": "Hindi ngayon"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "Mabilis na check-in",
-    "faces": {
-      "rough": "Mabigat",
-      "low": "Mababa",
-      "okay": "Okay lang",
-      "good": "Mabuti",
-      "great": "Napakabuti"
-    },
-    "topics": {
-      "work": "Trabaho",
-      "sleep": "Tulog",
-      "people": "Mga tao",
-      "money": "Pera",
-      "health": "Kalusugan",
-      "nothingSpecific": "Walang tiyak"
-    },
-    "moodPrompt": "Kumusta ka ngayon?",
-    "mindPrompt": "Ano ang nasa isip mo?",
-    "chooseAtLeastOne": "Pumili ng hindi bababa sa isa",
-    "removeTopic": "Alisin ang {{tag}}",
-    "addYourOwn": "Idagdag ang sarili mo",
-    "addYourOwnTopicAriaLabel": "Idagdag ang sarili mong paksa",
-    "sleepQuestion": "Kumusta ang tulog mo?",
-    "sleepHint": "Mas mataas = mas magandang tulog",
-    "sleepOptions": [
-      "Napakasama",
-      "Hindi maganda",
-      "Okay lang",
-      "Maayos",
-      "Napakaayos"
-    ],
-    "energyQuestion": "Enerhiya ngayon",
-    "energyHint": "Mas mataas = mas maraming enerhiya",
-    "energyOptions": [
-      "Ubos",
-      "Mababa",
-      "Matatag",
-      "Mataas",
-      "Puno"
-    ],
-    "saving": "Sine-save…",
-    "logIt": "I-log ito",
-    "exploreFurther": "Gusto mo bang suriin pa ito?",
-    "exploreFurtherBody": "Nangangalap ng mas maraming detalye ang buong check-in at nagbibigay sa iyong Progreso ng mas malinaw na larawan sa paglipas ng panahon.",
-    "startFullCheckIn": "Simulan ang buong check-in",
-    "loggedToast": "Na-log. Salamat sa pag-check in.",
-    "sessionExpiredToast": "Kailangang i-refresh ang iyong session. Pakimag-sign in muli.",
-    "saveFailedToast": "Hindi iyon na-save. Narito pa ang iyong mga sagot. Pakisubukang muli.",
-    "collapse": "I-collapse",
-    "addSleepEnergy": "Magdagdag ng tulog at enerhiya (opsyonal)",
-    "nextEyebrow": "Na-log. Ngayon, isang sandali para sa iyo",
-    "nextTitle": "Maramdamang mas matatag nang kaunti sa loob ng mga dalawang minuto",
-    "nextDismiss": "Hindi ngayon",
-    "minutes_one": "{{count}} min",
-    "minutes_other": "{{count}} min",
-    "steps": {
-      "breathe": {
-        "title": "Pabagalin ang iyong paghinga",
-        "body": "Dalawang maikling paglanghap, isang mahabang pagbuga"
-      },
-      "ground": {
-        "title": "Bumalik sa silid",
-        "body": "Pangalanan ang nakikita, naririnig at nararamdaman mo"
-      },
-      "low": {
-        "title": "Pagaanin ang mabigat na mood",
-        "body": "Isang maliit at mabait na hakbang para ngayon"
-      },
-      "sleep": {
-        "title": "Kumalma para matulog",
-        "body": "Patahimikin ang abalang isip bago matulog"
-      },
-      "overwhelmed": {
-        "title": "Paliitin ang tambak",
-        "body": "Pumili ng isang bagay at ilapag muna ang iba"
-      },
-      "lonely": {
-        "title": "Hindi gaanong maramdamang nag-iisa",
-        "body": "Isang banayad na paraan para humanap ng koneksyon"
-      },
-      "body": {
-        "title": "Kumustahin ang iyong katawan",
-        "body": "Pansinin at palambutin kung saan ka may hawak na tensyon"
-      },
-      "savour": {
-        "title": "Itala ang nakatulong",
-        "body": "Isang linya para mabalikan mo ito"
-      }
-    },
-    "badge": "Mabilis na check-in · 30 segundo"
-  },
   "savedWorkCard": {
     "title": "Ang iyong naka-save na gawa",
     "itemsWaiting_one": "{{count}} item ang naghihintay",
@@ -2124,10 +1833,6 @@
   "sectionHeader": {
     "showLess": "Ipakita ang mas kaunti",
     "all": "Lahat"
-  },
-  "theraProactiveNudge": {
-    "eyebrow": "Mula kay Thera",
-    "dismissAriaLabel": "Hindi ngayon"
   },
   "theraPulseCard": {
     "label": "Thera Pulse",
@@ -2185,22 +1890,6 @@
         "high": "Banayad"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Obserbasyon ng Theralink",
-    "noticedSomething": "May napansin ako",
-    "meanings": {
-      "sittingWith": "Minsan sulit pagnilayan ang ganitong uri ng pagbabago.",
-      "compoundQuietly": "Ang ganitong mga gawi ay kadalasang tahimik na lumalago.",
-      "worthNoticing": "Sulit iyang mapansin."
-    },
-    "fallbackCta": {
-      "exploreWithThera": "Suriin ito kasama si Thera",
-      "openMoment": "Buksan ang moment na ito",
-      "reflectOnThis": "Pagnilayan ito",
-      "writeAboutThis": "Isulat ang tungkol dito"
-    },
-    "notNow": "Hindi ngayon"
   },
   "checkinCard": {
     "eveningRitual": "RITWAL SA GABI",
@@ -2784,29 +2473,6 @@
       "reachOut": "pakikipag-ugnayan"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "madalas na grounding session ngayong linggo",
-      "twoGroundingSessions": "dalawang grounding session ngayong linggo",
-      "moodTrendingLower": "pababa ang takbo ng mood",
-      "stressTrendingUp": "pataas ang takbo ng stress",
-      "sleepLighter": "mas mababaw ang tulog",
-      "lastCheckInTender": "maselan ang huling check-in",
-      "stressHighLastCheckIn": "mataas ang stress sa huling check-in",
-      "harderWindow": "kadalasang mas mahirap na oras ito para sa iyo"
-    },
-    "suggestion": {
-      "elevatedTitle": "May napansing pattern si Thera",
-      "elevatedBody": "{{reasons}}. Kadalasang napananatiling mas magaan ang natitirang araw ng isang maikling reset ngayon.",
-      "watchTitle": "Marahang pagkumusta",
-      "watchBodyWithReason": "Napansin ni Thera ang {{reason}}. Walang pressure. Narito lang.",
-      "watchBodyDefault": "Narito si Thera kung gusto mong huminto sandali.",
-      "ctaBreathing": "Dalawang minuto ng paghinga",
-      "ctaCalm": "Magbukas ng sandali ng kalmado",
-      "ctaWrite": "Sumulat ng isang linya",
-      "ctaCheckIn": "Mabilis na check-in"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "Pang-araw-araw na Inspirasyon",
     "quotes": {
@@ -3119,54 +2785,6 @@
       "placeholder": "Halimbawa: taong magbibigay ng praktikal na bagay na masusubukan, o taong karaniwang nakikinig."
     },
     "unsavedWhat": "ang mga sagot na binago mo sa form na ito"
-  },
-  "intakeFormCard": {
-    "title": "Tulungan ang iyong therapist na makilala ka",
-    "description": "Punan ang maikling intake form kasama ang iyong mga pangunahing alalahanin, kasaysayan, at layunin para kay {{name}}.",
-    "start": "Simulan ang intake form",
-    "submittedOn": "Naisumite ang intake form {{date}}",
-    "edit": "I-edit"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "Isang bagong bagay na susubukan",
-    "dismiss": "Isara",
-    "features": {
-      "library": {
-        "title": "Tuklasin ang Library",
-        "description": "Mga guided na aralin tungkol sa mood, tulog, pagpapahalaga sa sarili at iba pa. Pumili ng track na angkop sa pinagdaraanan mo.",
-        "cta": "Mag-browse sa Library"
-      },
-      "circles": {
-        "title": "Sumali sa isang Circle",
-        "description": "Maliliit na session ng grupo kasama ang mga taong humaharap sa katulad na bagay, pinamumunuan ng moderator.",
-        "cta": "Tingnan ang mga bukas na Circle"
-      },
-      "toolkit": {
-        "title": "Subukan ang Toolkit",
-        "description": "Maiikli at praktikal na ehersisyo para sa pagkabalisa, labis na pag-iisip, at mahihirap na sandali. Pumili ng isa at subukan ngayon.",
-        "cta": "Buksan ang Toolkit"
-      },
-      "thera": {
-        "title": "Makipag-usap kay Thera",
-        "description": "Narito ang AI companion ng Theralink anumang oras na gusto mong pag-isipan ang isang bagay.",
-        "cta": "Magsimula ng usapan"
-      },
-      "wellbeing_goal": {
-        "title": "Magtakda ng focus goal",
-        "description": "Pumili ng isang bahaging pagtatrabahuhan at subaybayan ang tunay na pag-usad laban sa sarili mong panimula.",
-        "cta": "Magtakda ng focus goal"
-      },
-      "assessments": {
-        "title": "Sumagot ng mabilis na pagtatasa",
-        "description": "Binibigyan ka ng PHQ-9, GAD-7 at iba pa ng mas malinaw na baseline para subaybayan ang pagbabago sa paglipas ng panahon.",
-        "cta": "Sumagot ng pagtatasa"
-      },
-      "journal": {
-        "title": "Sumulat ng pagninilay",
-        "description": "Isang mas mahabang journal entry na may dalawang tanong. Iba sa mabilis na check-in, para kapag may kailangang mas maraming espasyo.",
-        "cta": "Sumulat ng pagninilay"
-      }
-    }
   },
   "launch": {
     "paused": "Naka-pause",

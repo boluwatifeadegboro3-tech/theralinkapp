@@ -201,28 +201,6 @@
     "body2": "Het is geen crisisdienst en geen vervanging voor therapie. Het is het stukje ertussenin. de donderdagavond, het lange weekend, de tussentijd voor je volgende afspraak.",
     "body3": "Het werkt of je nu wel of geen therapeut op Theralink hebt. Heb je er wel een, dan kan wat je schrijft hen zachte context geven. Heb je er geen, dan is het gewoon van jou. een privéplek om dingen neer te leggen."
   },
-  "howItWorksClient": {
-    "eyebrow": "Hoe het werkt",
-    "headline": "Kleine stappen, op de dagen dat je ze nodig hebt.",
-    "steps": {
-      "1": {
-        "title": "Opmerken",
-        "body": "Wanneer het te druk wordt in je hoofd, twee minuten, één tik, en het is eruit in plaats van vastgezet. Schrijven is niet nodig."
-      },
-      "2": {
-        "title": "Aanpakken",
-        "body": "Theralink zet wat je zojuist benoemd hebt om in een paar kleine stappen, passend bij de dag die je nu daadwerkelijk hebt, niet bij de dag die je had gepland."
-      },
-      "3": {
-        "title": "Verbeteren",
-        "body": "Patronen die je vanuit één enkele dag niet kon zien. Voortgang, en eindelijk woorden ervoor. Van jou om te bewaren, van jou om te delen, alleen als je dat kiest."
-      },
-      "4": {
-        "title": "Je beter voelen",
-        "body": "Niet van de ene op de andere dag, en niet elke dag. Maar geleidelijk wordt wat je met je meedraagt makkelijker te dragen, en sommige dagen zelfs helemaal lichter."
-      }
-    }
-  },
   "privacy": {
     "eyebrow": "Privé door ontwerp",
     "headlineA": "Wat je schrijft",
@@ -244,88 +222,6 @@
     "cta": "Aan de slag →",
     "trustLine": "Gratis voor cliënten · Geen creditcard · Gevestigd in het VK"
   },
-  "featuresGrid": {
-    "headingLead": "Wat verandert er als u",
-    "headingEmphasis": "Theralink gebruikt",
-    "subheading": "Betere resultaten voor uw cliënten, zonder uw administratieve last te vergroten.",
-    "items": {
-      "keepWorking": {
-        "title": "Cliënten blijven werken tussen sessies door",
-        "body": "Reflecties, dagboeknotities en begeleide tools zorgen dat de voortgang doorgaat op de zes dagen dat u hen niet ziet."
-      },
-      "walkInKnowing": {
-        "title": "U begint de sessie al met kennis",
-        "body": "Een kort, overzichtelijk beeld van hoe de afgelopen twee weken daadwerkelijk zijn verlopen. geen giswerk, geen tien minuten bijpraten."
-      },
-      "fewerAdminHours": {
-        "title": "Minder uren aan administratie",
-        "body": "Notities, opdrachten, planning en cliëntdossiers op één plek, zodat uw avonden van u blijven."
-      },
-      "fewerClientsDrift": {
-        "title": "Minder cliënten haken af",
-        "body": "Zacht contact tussen afspraken door houdt mensen betrokken, wat zich vertaalt in stabielere opkomst."
-      },
-      "newClientsFindYou": {
-        "title": "Nieuwe cliënten vinden u",
-        "body": "Een professioneel profiel brengt u onder de aandacht van mensen die actief op zoek zijn naar een therapeut, op uw voorwaarden."
-      }
-    }
-  },
-  "finalCtaDark": {
-    "headingLead": "Sluit u aan bij therapeuten die",
-    "headingEmphasis": "meer verbonden zorg.",
-    "body": "Theralink is gebouwd mét therapeuten, vóór therapeuten, en wordt voortdurend verfijnd rond de klinische praktijk. Sluit u aan bij een platform dat is ontworpen om u te helpen cliëntrelaties te versterken, de administratieve last te verminderen en het voor mensen die therapie zoeken makkelijker te maken om u te vinden en met u in contact te komen.",
-    "cta": "Maak uw therapeutaccount aan →",
-    "trustLine": "Gratis om te beginnen · Geen creditcard nodig"
-  },
-  "heroPreviewCards": {
-    "therapist": {
-      "ariaLabel": "Voorbeeld van het Theralink-therapeutdashboard met cliëntoverzicht, sessies van vandaag en een melding",
-      "dateEyebrow": "VANDAAG · DI 4 JUN",
-      "greeting": "Goedemiddag,",
-      "name": "Dr. Reeves",
-      "sessionsAlertLine": "2 sessies vandaag · 1 melding",
-      "statActiveLabel": "Actief",
-      "statActiveSub": "allemaal betrokken",
-      "statTodayLabel": "Vandaag",
-      "statTodaySub": "volgende om 14:00",
-      "statCheckInsLabel": "Incheckingen",
-      "statCheckInsSub": "deze week",
-      "statAvgMoodLabel": "Gem. stemming",
-      "statAvgMoodSub": "↓ t.o.v. vorige",
-      "clientName": "Amara Osei",
-      "stressFlag": "Hoge stress gemarkeerd op dinsdag"
-    },
-    "client": {
-      "ariaLabel": "Voorbeeld van de Theralink-app met de ochtendgroet, de wekelijkse check-in-reeks en de snelle check-in stemmingskeuze",
-      "dateEyebrow": "ZONDAG · 30 AUGUSTUS",
-      "greeting": "Goedemorgen",
-      "slowDownLine": "Hier mag het even rustiger.",
-      "checkedInPrefix": "Je hebt",
-      "checkedInSuffix": "keer ingecheckt deze week",
-      "quickCheckInEyebrow": "SNELLE CHECK-IN",
-      "quickCheckInQuestion": "Hoe voel je je nu?",
-      "privacyNote": "Privé opgeslagen. Van jou om te bewaren, van jou om te delen, alleen als je dat kiest.",
-      "faceRough": "Ik worstel echt",
-      "faceLow": "Worstelend",
-      "faceOkay": "Oké",
-      "faceGood": "Best goed",
-      "faceGreat": "Goed"
-    }
-  },
-  "existingClientsSection": {
-    "headingLead": "Blijf uw",
-    "headingEmphasis": "bestaande cliënten",
-    "body1": "Therapie stopt niet zodra de sessie eindigt, maar veel van wat er tussen afspraken door gebeurt, blijft vaak onzichtbaar.",
-    "body2": "Theralink helpt therapie voort te zetten tussen sessies door, zodat cliënten betrokken, ondersteund en verantwoordelijk blijven gedurende hun traject. Als therapeut krijgt u waardevol inzicht in de voortgang van uw cliënten vóór elke sessie, zodat u meer geïnformeerde, persoonlijke zorg kunt bieden en minder tijd kwijt bent aan bijpraten.",
-    "benefits": {
-      "reflectionsJournaling": "Veilige reflecties en dagboeknotities van cliënten",
-      "aiSupportedCare": "AI-ondersteunde zorg tussen sessies door",
-      "sessionPrep": "Betere sessievoorbereiding",
-      "lessAdmin": "Minder administratief werk",
-      "moreInformedSessions": "Beter geïnformeerde therapiesessies"
-    }
-  },
   "discoverabilitySection": {
     "headingLead": "Word gevonden door",
     "headingEmphasis": "mensen die therapie zoeken",
@@ -338,87 +234,6 @@
       "fees": "Uw tarieven"
     },
     "closing": "Theralink helpt de kloof te overbruggen tussen mensen die op zoek zijn naar ondersteuning en therapeuten die klaarstaan om te helpen."
-  },
-  "therapistHowItWorksSection": {
-    "eyebrow": "Hoe het werkt",
-    "headingLead": "Vijf stappen naar",
-    "headingEmphasis": "verbonden zorg",
-    "steps": {
-      "createProfile": "Maak uw therapeutprofiel aan.",
-      "inviteClients": "Nodig uw bestaande cliënten uit om te verbinden.",
-      "receiveUpdates": "Ontvang veilige updates en reflecties tussen sessies door.",
-      "beDiscovered": "Word gevonden door mensen die therapie zoeken.",
-      "deliverCare": "Bied meer geïnformeerde, continue zorg."
-    }
-  },
-  "internationalBand": {
-    "heading": "Internationaal beschikbaar",
-    "body": "Theralink is wereldwijd beschikbaar voor therapeuten en cliënten. U bepaalt zelf uit welke landen u met cliënten werkt, of u online of persoonlijke therapie aanbiedt, en wie u accepteert als cliënt."
-  },
-  "trustGovernance": {
-    "eyebrow": "Vertrouwen & klinisch toezicht",
-    "headingLead": "Gebouwd om bestand te zijn tegen",
-    "headingEmphasis": "professionele toetsing",
-    "items": {
-      "evidenceInformed": {
-        "title": "Evidence-informed van ontwerp",
-        "body": "Tools putten uit CGT, ACT, DGT en mindfulness, naast gevalideerde meetinstrumenten zoals PHQ-9, GAD-7 en DASS-21.",
-        "cta": "Lees het klinische bewijs"
-      },
-      "aiAssists": {
-        "title": "AI die ondersteunt, nooit beslist",
-        "body": "AI vat samen en geeft suggesties. Het stelt geen diagnoses, behandelt niet en neemt geen klinische beslissingen. De klinische verantwoordelijkheid blijft bij u.",
-        "cta": "Bekijk hoe AI wordt gebruikt"
-      },
-      "security": {
-        "title": "Beveiliging en vertrouwelijkheid",
-        "body": "Encryptie tijdens verzending en opslag, toegangscontrole op rijniveau, en duidelijk gegevenseigenaarschap voor elk cliëntdossier.",
-        "cta": "Bekijk beveiliging & privacy"
-      }
-    },
-    "disclaimer": "Theralink ondersteunt therapie. Het vervangt geen klinisch oordeel en is geen spoed- of crisisdienst.",
-    "visitTrustCentre": "Bezoek het Trustcentrum"
-  },
-  "finalCtaClientCard": {
-    "headingLead": "Een rustigere plek voor de dagen",
-    "headingEmphasis": "tussen",
-    "sub": "Begin je privéruimte. het kost minder dan twee minuten.",
-    "cta": "Begin met Theralink →",
-    "signInLink": "Heb je al een account? Log in",
-    "trustLine": "Gratis om te beginnen · Geen creditcard nodig · Zelfstandig gebruiken of verbinden met een therapeut waar beschikbaar"
-  },
-  "whatItIsSupport": {
-    "eyebrow": "Voor mij",
-    "headingLead": "Ik heb",
-    "headingEmphasis": "steun",
-    "subheading": "Je hoeft niet in therapie te zijn om Theralink te gebruiken. Je hoeft alleen iemand te zijn die iets met zich meedraagt. en die een rustigere plek wil dan je eigen hoofd om het neer te leggen.",
-    "quote": "“Als je een therapeut hebt, kun je die koppelen. Heb je er geen, dan is dat ook prima.”",
-    "bullets": {
-      "daysStopBlurring": {
-        "title": "Praktische hulpmiddelen voor echte momenten",
-        "body": "begeleide oefeningen uit CGT, ACT en DGT bij angst, overweldiging, somberheid en stress."
-      },
-      "noticePatterns": {
-        "title": "Begeleide programma's en bronnen",
-        "body": "gestructureerde trajecten en teksten die stap voor stap vaardigheden opbouwen, in je eigen tempo."
-      },
-      "hardMomentsSomewhere": {
-        "title": "Moeilijke momenten hebben ergens een plek",
-        "body": "korte begeleide resets voor spiralen, overweldiging, woede, verdriet, verdoving of behoefte aan gronding."
-      },
-      "notAlone": {
-        "title": "Professionele ondersteuning wanneer je die wilt",
-        "body": "zoek een therapeut, of koppel de therapeut die je al ziet, zodat de zorg doorloopt tussen de sessies."
-      },
-      "startToFeelBetter": {
-        "title": "Je begint je beter te voelen",
-        "body": "niet meteen, niet elke dag, maar stabieler, en na verloop van tijd een beetje meer jezelf."
-      },
-      "supportTapAway": {
-        "title": "Steun is nooit meer dan een tik verwijderd",
-        "body": "Crisismiddelen voor jouw land, er als je ze ooit nodig hebt."
-      }
-    }
   },
   "trustCentre": {
     "meta": {
@@ -497,25 +312,6 @@
     "askTitle": "Vragen over je gegevens?",
     "askBody": "Mail ons en we nemen contact met je op."
   },
-  "editorialHero": {
-    "sectionHeading": "Het besturingssysteem voor moderne geestelijke gezondheidszorg",
-    "audienceAriaLabel": "Kies je doelgroep. tik op een tab om te wisselen",
-    "audienceTherapist": "Ik ben therapeut",
-    "audienceClient": "Ik wil mijn welzijn verbeteren",
-    "headlineClient": "Ondersteuning voor mentaal welzijn, <1>altijd binnen bereik</1>.",
-    "headlineTherapist": "<1>Ondersteun</1> je cliënten. <2>Vereenvoudig</2> je praktijk. <3>Vergroot</3> je bereik.",
-    "sublineClient": "Praktische therapeutische hulpmiddelen, begeleide programma's, zelfhulpbronnen en toegang tot professionele ondersteuning, verbonden op één privéplek.",
-    "sublineTherapist": "Blijf tussen sessies in contact met je cliënten, verminder administratie en maak het nieuwe cliënten makkelijker om je te vinden.",
-    "ctaTherapist": "Maak je therapeutaccount aan →",
-    "ctaClient": "Start mijn welzijnsreis →",
-    "findProfessionalSupport": "Vind professionele ondersteuning",
-    "signInToAccount": "Log in op je account",
-    "trustPrivate": "Privé en veilig",
-    "trustFree": "Gratis, geen creditcard nodig",
-    "trustAvailable": "Wereldwijd beschikbaar",
-    "chooseOne": "Kies er een om te beginnen",
-    "audienceOrganisation": "Voor organisaties"
-  },
   "organisationsPage": {
     "metaTitle": "Theralink voor organisaties",
     "metaDescription": "Privé, gestructureerde ondersteuning voor mentaal welzijn voor universiteiten en werkplekken, verbonden met professionele zorg.",
@@ -529,46 +325,6 @@
       "headingA": "Welzijnsondersteuning die uw mensen",
       "headingB": "echt gaan gebruiken.",
       "notEmergency": "Theralink is geen hulpdienst voor noodgevallen. Leden zien altijd lokale crisislijnen."
-    }
-  },
-  "photoShowcase": {
-    "client": {
-      "eyebrow": "Steun voor waar je mee te maken hebt",
-      "title": "Begin met wat vandaag belangrijk voor je is"
-    },
-    "therapist": {
-      "eyebrow": "Gebouwd rond je praktijk",
-      "title": "Minder administratie. Meer van het werk waarvoor je bent opgeleid."
-    },
-    "tiles": {
-      "anxiety": {
-        "title": "Angst en paniek",
-        "body": "Begeleide stappen om je ademhaling en lichaam te kalmeren."
-      },
-      "sleep": {
-        "title": "Slaap",
-        "body": "Tot rust komen als je hoofd niet stopt."
-      },
-      "lowMood": {
-        "title": "Sombere stemming",
-        "body": "Kleine, praktische stappen voor zware dagen."
-      },
-      "burnout": {
-        "title": "Stress en burn-out",
-        "body": "Programma's die je helpen energie terug te krijgen."
-      },
-      "between": {
-        "title": "Steun tussen sessies",
-        "body": "Wijs huiswerk toe en zie wat cliënten afronden."
-      },
-      "prep": {
-        "title": "Goed voorbereid",
-        "body": "Check-ins en notities, samengevat voor elke sessie."
-      },
-      "discover": {
-        "title": "Word gevonden",
-        "body": "Een openbaar profiel zodat nieuwe cliënten je vinden."
-      }
     }
   },
   "clientLanding": {

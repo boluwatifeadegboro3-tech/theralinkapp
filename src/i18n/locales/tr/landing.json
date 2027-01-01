@@ -201,28 +201,6 @@
     "body3": "Theralink'te bir terapistiniz olsun ya da olmasın işe yarar. Varsa, yazdıklarınız onlara nazik bir bağlam verebilir. Yoksa, sadece sizindir. içinizdekileri bırakabileceğiniz özel bir yer.",
     "eyebrow": "Theralink nedir"
   },
-  "howItWorksClient": {
-    "eyebrow": "Nasıl çalışır",
-    "headline": "İhtiyaç duyduğunuz günlerde, küçük adımlar.",
-    "steps": {
-      "1": {
-        "title": "Kaydet",
-        "body": "İşler kabardığında, iki dakika, tek bir dokunuş ve içinizde sıkışıp kalmak yerine kafanızdan çıkar. Yazmanız gerekmez."
-      },
-      "2": {
-        "title": "Yönet",
-        "body": "Theralink, az önce adlandırdığınız şeyi, planladığınız gün için değil, gerçekten yaşadığınız gün için uygun boyutta birkaç küçük adıma dönüştürür."
-      },
-      "3": {
-        "title": "İyileştir",
-        "body": "Tek bir günün içinden göremeyeceğiniz kalıplar. İlerleme ve nihayet buna kelimeler. Sizin kalması için, yalnızca isterseniz paylaşmanız için."
-      },
-      "4": {
-        "title": "Daha iyi hissedin",
-        "body": "Bir gecede değil, her gün değil. Ama istikrarlı bir şekilde, taşıdığınız şey taşınması daha kolay hale gelir, bazı günler tamamen hafifler."
-      }
-    }
-  },
   "privacy": {
     "eyebrow": "Tasarım gereği özel",
     "headlineA": "Yazdıklarınız",
@@ -244,88 +222,6 @@
     "cta": "Başlayın →",
     "trustLine": "Danışanlar için ücretsiz · Kredi kartı gerekmez · Birleşik Krallık merkezli"
   },
-  "featuresGrid": {
-    "headingLead": "Ne değişir",
-    "headingEmphasis": "Theralink'i kullandığınızda",
-    "subheading": "Yönetim iş yükünüzü artırmadan danışanlarınız için daha iyi sonuçlar.",
-    "items": {
-      "keepWorking": {
-        "title": "Danışanlar seanslar arasında çalışmaya devam eder",
-        "body": "Yansımalar, günlük tutma ve rehberli araçlar, onları görmediğiniz altı günde ilerlemenin devam etmesini sağlar."
-      },
-      "walkInKnowing": {
-        "title": "İçeri zaten bilerek girersiniz",
-        "body": "İki haftanın gerçekte nasıl geçtiğine dair kısa, okunabilir bir resim, tahmin yok, on dakikalık hâl hatır sorma yok."
-      },
-      "fewerAdminHours": {
-        "title": "Daha az idari iş",
-        "body": "Notlar, ödevler, planlama ve danışan kayıtları tek bir yerde, böylece akşamlarınız size kalır."
-      },
-      "fewerClientsDrift": {
-        "title": "Daha az danışan uzaklaşır",
-        "body": "Randevular arasındaki nazik temas insanları bağlı tutar, bu da daha istikrarlı katılım olarak kendini gösterir."
-      },
-      "newClientsFindYou": {
-        "title": "Yeni danışanlar sizi bulur",
-        "body": "Profesyonel bir profil, sizi kendi koşullarınızda aktif olarak bir terapist arayan kişilerin karşısına çıkarır."
-      }
-    }
-  },
-  "finalCtaDark": {
-    "headingLead": "Daha bağlantılı bakım sunan",
-    "headingEmphasis": "terapistlere katılın.",
-    "body": "Theralink, terapistlerle birlikte, terapistler için geliştirildi ve gerçek klinik uygulama etrafında sürekli olarak iyileştirilir. Danışan ilişkilerinizi güçlendirmenize, idari yükünüzü azaltmanıza ve terapi arayan kişilerin sizi keşfedip sizinle bağlantı kurmasını kolaylaştırmanıza yardımcı olmak için tasarlanmış bir platforma katılın.",
-    "cta": "Terapist hesabınızı oluşturun →",
-    "trustLine": "Ücretsiz başlayın · Kredi kartı gerekmez"
-  },
-  "heroPreviewCards": {
-    "therapist": {
-      "ariaLabel": "Danışan listesini, bugünkü seansları ve bir uyarıyı gösteren Theralink terapist kontrol paneli önizlemesi",
-      "dateEyebrow": "BUGÜN · SAL 4 HAZ",
-      "greeting": "İyi günler,",
-      "sessionsAlertLine": "Bugün 2 seans · 1 uyarı",
-      "statActiveSub": "hepsi katılımlı",
-      "statTodayLabel": "Bugün",
-      "statTodaySub": "sıradaki 14:00",
-      "statCheckInsSub": "bu hafta",
-      "statAvgMoodSub": "↓ geçen haftaya göre",
-      "stressFlag": "Salı günü yüksek stres işaretlendi",
-      "name": "Dr. Reeves",
-      "statActiveLabel": "Aktif",
-      "statCheckInsLabel": "Check-in'ler",
-      "statAvgMoodLabel": "Ort. ruh hali",
-      "clientName": "Amara Osei"
-    },
-    "client": {
-      "ariaLabel": "Sabah selamlamasını, haftalık check-in serisini ve hızlı check-in ruh hali seçicisini gösteren Theralink uygulama önizlemesi",
-      "dateEyebrow": "PAZAR · 30 AĞUSTOS",
-      "greeting": "Günaydın",
-      "slowDownLine": "Burada işlerin yavaşlamasına izin verebiliriz.",
-      "checkedInPrefix": "Bu hafta",
-      "checkedInSuffix": "kez check-in yaptınız",
-      "quickCheckInEyebrow": "HIZLI CHECK-IN",
-      "quickCheckInQuestion": "Şu anda nasılsınız?",
-      "privacyNote": "Özel olarak kaydedildi. Sizin kalması için, yalnızca isterseniz paylaşmanız için.",
-      "faceLow": "Zorlanıyorum",
-      "faceOkay": "İyiyim",
-      "faceGood": "Oldukça iyi",
-      "faceRough": "Gerçekten zorlanıyorum",
-      "faceGreat": "İyi"
-    }
-  },
-  "existingClientsSection": {
-    "headingLead": "Mevcut danışanlarınızı",
-    "body1": "Terapi, seans bittiğinde durmaz; ancak randevular arasında olanların çoğu genellikle fark edilmez.",
-    "body2": "Theralink, terapinin seanslar arasında devam etmesine yardımcı olarak danışanların yolculukları boyunca bağlı, desteklenmiş ve sorumlu kalmasını sağlar. Bir terapist olarak, her seanstan önce danışanlarınızın ilerlemesi hakkında anlamlı bilgiler alır, hâl hatır sormaya harcanan zamanı azaltırken daha bilinçli ve kişiselleştirilmiş bakım sunmanıza yardımcı olursunuz.",
-    "benefits": {
-      "reflectionsJournaling": "Güvenli danışan yansımaları ve günlük tutma",
-      "aiSupportedCare": "Yapay zeka destekli, seanslar arası bakım",
-      "sessionPrep": "Daha iyi seans hazırlığı",
-      "lessAdmin": "Daha az idari iş",
-      "moreInformedSessions": "Daha bilinçli terapi seansları"
-    },
-    "headingEmphasis": "desteklemeye devam edin"
-  },
   "discoverabilitySection": {
     "headingLead": "Terapi arayan kişiler tarafından",
     "headingEmphasis": "keşfedilin",
@@ -338,87 +234,6 @@
       "availability": "Uygunluk durumunuz"
     },
     "closing": "Theralink, destek arayan kişiler ile yardıma hazır terapistler arasındaki boşluğu kapatmaya yardımcı olur."
-  },
-  "therapistHowItWorksSection": {
-    "eyebrow": "Nasıl çalışır",
-    "headingLead": "Bağlantılı bakıma",
-    "headingEmphasis": "beş adım",
-    "steps": {
-      "createProfile": "Terapist profilinizi oluşturun.",
-      "inviteClients": "Mevcut danışanlarınızı bağlantı kurmaya davet edin.",
-      "receiveUpdates": "Seanslar arasında güvenli güncellemeler ve yansımalar alın.",
-      "beDiscovered": "Terapi arayan kişiler tarafından keşfedilin.",
-      "deliverCare": "Daha bilinçli, sürekli bakım sunun."
-    }
-  },
-  "internationalBand": {
-    "heading": "Uluslararası olarak kullanılabilir",
-    "body": "Theralink, dünya genelindeki terapistler ve danışanlar için kullanılabilir. Hangi ülkelerle çalışacağınızı, çevrimiçi mi yüz yüze mi terapi sunacağınızı ve kimleri danışan olarak kabul edeceğinizi siz belirlersiniz."
-  },
-  "trustGovernance": {
-    "eyebrow": "Güven ve klinik yönetişim",
-    "headingEmphasis": "dayanacak şekilde inşa edildi",
-    "items": {
-      "evidenceInformed": {
-        "title": "Tasarım gereği kanıta dayalı",
-        "body": "Araçlar; PHQ-9, GAD-7 ve DASS-21 gibi doğrulanmış ölçümlerin yanı sıra BDT, KAT ve DDT ile farkındalık uygulamalarından yararlanır.",
-        "cta": "Klinik kanıtları okuyun"
-      },
-      "aiAssists": {
-        "title": "Yardımcı olan, asla karar vermeyen yapay zeka",
-        "body": "Yapay zeka özetler ve yönlendirmeler sunar. Tanı koymaz, tedavi etmez veya klinik kararlar almaz. Klinik sorumluluk her zaman sizde kalır.",
-        "cta": "Yapay zekanın nasıl kullanıldığını görün"
-      },
-      "security": {
-        "title": "Güvenlik ve gizlilik",
-        "body": "İletim sırasında ve depolamada şifreleme, satır düzeyinde erişim kontrolü ve her danışan kaydı için net veri sahipliği.",
-        "cta": "Güvenlik ve gizliliği inceleyin"
-      }
-    },
-    "disclaimer": "Theralink terapiyi destekler. Klinik değerlendirmenin yerini tutmaz ve bir acil durum ya da kriz hizmeti değildir.",
-    "visitTrustCentre": "Güven Merkezini Ziyaret Edin",
-    "headingLead": "Profesyonel incelemeye"
-  },
-  "finalCtaClientCard": {
-    "headingLead": "Aradaki günler için",
-    "headingEmphasis": "daha sakin bir yer",
-    "sub": "Özel alanınızı başlatın. iki dakikadan az sürer.",
-    "cta": "Theralink ile başlayın →",
-    "signInLink": "Zaten bir hesabınız var mı? Giriş yapın",
-    "trustLine": "Ücretsiz başlayın · Kredi kartı gerekmez · Bağımsız kullanın veya mevcut olduğunda bir terapistle bağlantı kurun"
-  },
-  "whatItIsSupport": {
-    "eyebrow": "Benim için",
-    "headingLead": "İhtiyacım olan",
-    "subheading": "Theralink'i kullanmak için terapide olmanız gerekmez. Sadece bir şeyler taşıyan bir insan olmanız yeterli. ve kendi kafanızdan daha sakin bir yere bırakmak istemeniz.",
-    "quote": "“Bir terapistiniz varsa onu bağlayabilirsiniz. Yoksa, bu da sorun değil.”",
-    "bullets": {
-      "daysStopBlurring": {
-        "title": "Gerçek anlar için pratik araçlar",
-        "body": "kaygı, bunalma, keyifsizlik ve stres için BDT, ACT ve DDT'den yararlanan yönlendirmeli egzersizler."
-      },
-      "noticePatterns": {
-        "title": "Yönlendirmeli programlar ve kaynaklar",
-        "body": "kendi hızında, adım adım beceri kazandıran yapılandırılmış parkurlar ve okumalar."
-      },
-      "hardMomentsSomewhere": {
-        "title": "Zor anların gidecek bir yeri olur",
-        "body": "sarmal, bunalma, öfke, keder, uyuşukluk için ya da topraklanmaya ihtiyaç duyduğunuzda küçük, rehberli sıfırlamalar."
-      },
-      "notAlone": {
-        "title": "İstediğinde profesyonel destek",
-        "body": "bir terapist bul veya zaten görüştüğün terapisti bağla; böylece bakım seanslar arasında da sürsün."
-      },
-      "startToFeelBetter": {
-        "title": "Daha iyi hissetmeye başlarsınız",
-        "body": "hemen değil, her gün değil, ama zamanla daha istikrarlı ve biraz daha kendiniz gibi."
-      },
-      "supportTapAway": {
-        "title": "Destek her zaman bir dokunuş uzaklıkta",
-        "body": "ülkeniz için kriz kaynakları, ihtiyaç duyarsanız her zaman orada."
-      }
-    },
-    "headingEmphasis": "destek"
   },
   "trustCentre": {
     "meta": {
@@ -497,25 +312,6 @@
     "askTitle": "Verilerinle ilgili soruların mı var?",
     "askBody": "Bize e-posta gönder, sana dönüş yapalım."
   },
-  "editorialHero": {
-    "sectionHeading": "Modern ruh sağlığı hizmetleri için işletim sistemi",
-    "audienceAriaLabel": "Kitle seç. Geçiş yapmak için bir sekmeye dokun",
-    "audienceTherapist": "Ben bir terapistim",
-    "audienceClient": "Ruh sağlığımı iyileştirmek istiyorum",
-    "headlineClient": "Ruhsal iyi oluş desteği, <1>her zaman elinin altında</1>.",
-    "headlineTherapist": "Danışanlarını <1>destekle</1>. Uygulamanı <2>sadeleştir</2>. Erişimini <3>büyüt</3>.",
-    "sublineClient": "Pratik terapötik araçlar, yönlendirmeli programlar, kendi kendine yardım kaynakları ve profesyonel desteğe erişim, tek ve özel bir yerde bir arada.",
-    "sublineTherapist": "Seanslar arasında danışanlarınla bağlantıda kal, idari işleri azalt ve yeni danışanların seni bulmasını kolaylaştır.",
-    "ctaTherapist": "Terapist hesabını oluştur →",
-    "ctaClient": "Ruh sağlığı yolculuğuma başla →",
-    "findProfessionalSupport": "Profesyonel destek bul",
-    "signInToAccount": "Hesabına giriş yap",
-    "trustPrivate": "Gizli ve güvenli",
-    "trustFree": "Ücretsiz, kredi kartı gerekmez",
-    "trustAvailable": "Dünya genelinde kullanılabilir",
-    "chooseOne": "Başlamak için birini seç",
-    "audienceOrganisation": "Kurumlar için"
-  },
   "organisationsPage": {
     "metaTitle": "Kurumlar için Theralink",
     "metaDescription": "Üniversiteler ve işyerleri için profesyonel bakıma bağlı, özel ve yapılandırılmış ruhsal iyi oluş desteği.",
@@ -529,46 +325,6 @@
       "headingA": "Çalışanlarınızın gerçekten",
       "headingB": "kullanacağı iyi oluş desteği.",
       "notEmergency": "Theralink bir acil yardım hizmeti değildir. Üyeler her zaman yerel kriz hatlarını görür."
-    }
-  },
-  "photoShowcase": {
-    "client": {
-      "eyebrow": "Yaşadıklarınız için destek",
-      "title": "Bugün sizin için önemli olanla başlayın"
-    },
-    "therapist": {
-      "eyebrow": "Pratiğiniz etrafında tasarlandı",
-      "title": "Daha az evrak. Eğitimini aldığınız işe daha fazla zaman."
-    },
-    "tiles": {
-      "anxiety": {
-        "title": "Kaygı ve panik",
-        "body": "Nefesinizi ve bedeninizi yavaşlatmak için rehberli adımlar."
-      },
-      "sleep": {
-        "title": "Uyku",
-        "body": "Zihniniz susmadığında rahatlayın."
-      },
-      "lowMood": {
-        "title": "Düşük ruh hali",
-        "body": "Zor günler için küçük, pratik adımlar."
-      },
-      "burnout": {
-        "title": "Stres ve tükenmişlik",
-        "body": "Enerjinizi geri kazanmanıza yardımcı programlar."
-      },
-      "between": {
-        "title": "Seanslar arası destek",
-        "body": "Ödev verin ve danışanların neyi tamamladığını görün."
-      },
-      "prep": {
-        "title": "Hazırlıklı gelin",
-        "body": "Her seanstan önce özetlenen kontroller ve notlar."
-      },
-      "discover": {
-        "title": "Keşfedilin",
-        "body": "Yeni danışanların sizi bulması için herkese açık bir profil."
-      }
     }
   },
   "clientLanding": {

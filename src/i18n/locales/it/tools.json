@@ -2140,26 +2140,14 @@
   "urgeSurfingTimer": {
     "title": "Timer per Cavalcare l'Impulso",
     "activeTitle": "Cavalcare l'Impulso",
-    "description": "Gli impulsi salgono e passano in circa 15-20 minuti. Cavalca l'onda invece di assecondarli.",
     "whatUrge": "Che impulso stai provando?",
     "urgePlaceholder": "es. Impulso di bere, impulso di scorrere lo schermo, impulso di isolarmi…",
-    "howIntenseNow": "Quanto è intenso adesso? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Appena percettibile",
-    "overwhelming": "10. Travolgente",
-    "howItWorksLabel": "Come funziona cavalcare l'impulso:",
     "howItWorksDesc": "Osserva l'impulso come un'onda, senza combatterlo né cedere. Ogni 3 minuti compare un suggerimento. La maggior parte degli impulsi si attenua entro 15 minuti.",
     "startSurf": "Inizia 15 minuti di surf sull'impulso",
     "pause": "Pausa",
     "resume": "Riprendi",
     "endEarly": "Termina in anticipo",
-    "postRateTitle": "Dopo l'onda. quanto è intenso l'impulso ora?",
-    "surfedFor": "Hai fatto surf per {{time}}. Valuta ora l'intensità del tuo impulso.",
-    "gone": "0. Scomparso",
-    "moveSlider": "Sposta il cursore per valutare come ti senti ora.",
-    "saveFinish": "Salva e termina",
-    "saving": "Salvataggio…",
     "surfedTheWave": "Hai cavalcato l'onda.",
-    "intensityDropped": "L'impulso è sceso di {{points}} punti. L'hai attraversato.",
     "stayedWithDiscomfort": "Sei rimasto con il disagio senza agire su di esso. Questa è la pratica.",
     "startNewSession": "Inizia una nuova sessione",
     "toastSaved": "Sessione salvata. ben fatto",
@@ -2171,12 +2159,7 @@
       "p3": "Osserva l'impulso senza giudicarlo. È un'informazione, non un ordine.",
       "p4": "Hai superato la metà. Molti impulsi raggiungono il picco tra 5 e 10 minuti. Nota se sta cambiando.",
       "p5": "Tu non sei il tuo impulso. C'è spazio tra l'emozione e l'azione."
-    },
-    "howToSteps": [
-      "Osserva l'impulso senza agire di conseguenza.",
-      "Guardalo salire, raggiungere il picco e passare come un'onda.",
-      "Resta presente — la maggior parte degli impulsi perde la sua intensità massima in circa 15 minuti."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Piano per restare in carreggiata",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Esplora in base a ciò che stai vivendo",
-    "intro": "Scegli un tema per vedere da dove iniziare e quali esercizi sono adatti.",
-    "startNow": "Inizia con il momento guidato",
-    "alsoHelps": "Esercizi adatti",
-    "topics": {
-      "anxiety": "Ansia e stress",
-      "low": "Umore basso",
-      "overthinking": "Rimuginio",
-      "grounding": "Radicamento dopo un trauma",
-      "grief": "Lutto e perdita",
-      "sleep": "Sonno",
-      "burnout": "Burnout lavorativo"
-    },
-    "all": "Tutti"
   },
   "guide": {
     "readMore": "Leggi la guida della Libreria: {{title}}"

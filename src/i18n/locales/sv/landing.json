@@ -1,23 +1,4 @@
 {
-  "editorialHero": {
-    "sectionHeading": "Vad för dig till Theralink?",
-    "audienceAriaLabel": "Välj målgrupp. tryck på en flik för att byta",
-    "audienceTherapist": "Jag är terapeut",
-    "audienceClient": "Jag vill förbättra mitt välmående",
-    "headlineClient": "Stöd för psykiskt välmående, <1>alltid nära till hands</1>.",
-    "headlineTherapist": "<1>Stöd</1> dina klienter. <2>Förenkla</2> din praktik. <3>Väx</3> din räckvidd.",
-    "sublineClient": "Praktiska terapeutiska verktyg, vägledda program, självhjälpsresurser och tillgång till professionellt stöd, samlat på ett privat ställe.",
-    "sublineTherapist": "Håll kontakten med dina klienter mellan sessioner, minska administration och gör det lättare för nya klienter att hitta dig.",
-    "ctaTherapist": "Skapa ditt terapeutkonto →",
-    "ctaClient": "Starta min resa mot välmående →",
-    "findProfessionalSupport": "Hitta professionellt stöd",
-    "signInToAccount": "Logga in på ditt konto",
-    "trustPrivate": "Privat och säkert",
-    "trustFree": "Gratis, inget kreditkort",
-    "trustAvailable": "Tillgängligt i hela världen",
-    "chooseOne": "Välj en att börja med",
-    "audienceOrganisation": "För organisationer"
-  },
   "nav": {
     "howItWorks": "Så fungerar det",
     "features": "Funktioner",
@@ -219,28 +200,6 @@
     "body2": "Det är ingen krisjourtjänst, och det är ingen ersättning för terapi. Det är bitarna mellan. torsdagskvällen, den långa helgen, glappet innan ditt nästa besök.",
     "body3": "Det fungerar oavsett om du har en terapeut på Theralink. Om du har det kan det du skriver ge dem ett mjukt sammanhang. Om du inte har det är det helt enkelt ditt eget. en privat plats att lägga saker ifrån dig."
   },
-  "howItWorksClient": {
-    "eyebrow": "Så fungerar det",
-    "headline": "Små steg, de dagar du behöver dem.",
-    "steps": {
-      "1": {
-        "title": "Spåra",
-        "body": "När det blir högljutt, två minuter, ett tryck, och det är ute ur ditt huvud istället för att fastna där. Inget skrivande krävs."
-      },
-      "2": {
-        "title": "Hantera",
-        "body": "Theralink omvandlar det du precis namngav till några små steg, anpassade för den dag du faktiskt har, inte den du planerade."
-      },
-      "3": {
-        "title": "Förbättra",
-        "body": "Mönster du inte kunde se från insidan av en enda dag. Framsteg, och äntligen, ord för det. Ditt att behålla, ditt att dela endast om du väljer."
-      },
-      "4": {
-        "title": "Må bättre",
-        "body": "Inte över en natt, och inte varje dag. Men stadigt blir det du bär på lättare att hålla, och vissa dagar, helt lätt."
-      }
-    }
-  },
   "privacy": {
     "eyebrow": "Privat genom design",
     "headlineA": "Det du skriver",
@@ -262,88 +221,6 @@
     "cta": "Kom igång →",
     "trustLine": "Gratis för klienter · Inget kreditkort · Baserat i Storbritannien"
   },
-  "featuresGrid": {
-    "headingLead": "Vad som förändras när du använder",
-    "headingEmphasis": "Theralink",
-    "subheading": "Bättre resultat för dina klienter, utan att öka din administrativa arbetsbörda.",
-    "items": {
-      "keepWorking": {
-        "title": "Klienter fortsätter arbeta mellan sessioner",
-        "body": "Reflektioner, dagboksskrivning och guidade verktyg innebär att framsteg fortsätter de sex dagar du inte ser dem."
-      },
-      "walkInKnowing": {
-        "title": "Du går in redan informerad",
-        "body": "En kort, lättläst bild av hur de senaste två veckorna faktiskt gått, inget gissande, ingen tio minuter lång genomgång."
-      },
-      "fewerAdminHours": {
-        "title": "Färre timmar på administration",
-        "body": "Anteckningar, uppgifter, schemaläggning och klientregister på ett ställe, så att kvällarna förblir dina."
-      },
-      "fewerClientsDrift": {
-        "title": "Färre klienter glider bort",
-        "body": "Mild kontakt mellan besök håller människor engagerade, vilket syns som en stadigare närvaro."
-      },
-      "newClientsFindYou": {
-        "title": "Nya klienter hittar dig",
-        "body": "En professionell profil placerar dig framför människor som aktivt söker en terapeut, på dina villkor."
-      }
-    }
-  },
-  "finalCtaDark": {
-    "headingLead": "Gå med bland terapeuter som levererar",
-    "headingEmphasis": "mer sammankopplad vård.",
-    "body": "Theralink är byggt med terapeuter, för terapeuter, och förbättras kontinuerligt utifrån verklig klinisk praxis. Gå med i en plattform utformad för att hjälpa dig stärka klientrelationer, minska administrativ börda och göra det lättare för människor som söker terapi att upptäcka och ansluta sig till dig.",
-    "cta": "Skapa ditt terapeutkonto →",
-    "trustLine": "Gratis att komma igång · Inget kreditkort krävs"
-  },
-  "heroPreviewCards": {
-    "therapist": {
-      "ariaLabel": "Förhandsgranskning av Theralinks terapeutpanel som visar klientlista, dagens sessioner och en varning",
-      "dateEyebrow": "IDAG · TIS 4 JUN",
-      "greeting": "God eftermiddag,",
-      "name": "Dr. Reeves",
-      "sessionsAlertLine": "2 sessioner idag · 1 varning",
-      "statActiveLabel": "Aktiva",
-      "statActiveSub": "alla engagerade",
-      "statTodayLabel": "Idag",
-      "statTodaySub": "nästa 14:00",
-      "statCheckInsLabel": "Incheckningar",
-      "statCheckInsSub": "denna vecka",
-      "statAvgMoodLabel": "Genomsnittligt humör",
-      "statAvgMoodSub": "↓ från senast",
-      "clientName": "Amara Osei",
-      "stressFlag": "Hög stress flaggad på tisdag"
-    },
-    "client": {
-      "ariaLabel": "Förhandsgranskning av Theralink-appen som visar morgonhälsningen, veckans incheckningsserie och snabbincheckningens humörväljare",
-      "dateEyebrow": "SÖNDAG · 30 AUGUSTI",
-      "greeting": "God morgon",
-      "slowDownLine": "Vi kan låta saker sakta ner här.",
-      "checkedInPrefix": "Du har checkat in",
-      "checkedInSuffix": "gånger denna vecka",
-      "quickCheckInEyebrow": "SNABBINCHECKNING",
-      "quickCheckInQuestion": "Hur mår du just nu?",
-      "privacyNote": "Sparas privat. Ditt att behålla, ditt att dela endast om du väljer.",
-      "faceRough": "Verkligen kämpar",
-      "faceLow": "Kämpar",
-      "faceOkay": "Okej",
-      "faceGood": "Ganska bra",
-      "faceGreat": "Bra"
-    }
-  },
-  "existingClientsSection": {
-    "headingLead": "Fortsätt stödja dina",
-    "headingEmphasis": "befintliga klienter",
-    "body1": "Terapin tar inte slut när sessionen gör det, men mycket av det som sker mellan besök förblir ofta osynligt.",
-    "body2": "Theralink hjälper terapin fortsätta mellan sessioner, vilket gör att klienter kan förbli engagerade, stödda och ansvarstagande genom hela sin resa. Som terapeut får du meningsfull insikt i dina klienters framsteg inför varje session, vilket hjälper dig leverera mer informerad, personlig vård samtidigt som tiden för genomgång minskar.",
-    "benefits": {
-      "reflectionsJournaling": "Säkra klientreflektioner och dagboksskrivning",
-      "aiSupportedCare": "AI-stödd vård mellan sessioner",
-      "sessionPrep": "Bättre sessionsförberedelse",
-      "lessAdmin": "Mindre administrativt arbete",
-      "moreInformedSessions": "Mer informerade terapisessioner"
-    }
-  },
   "discoverabilitySection": {
     "headingLead": "Bli upptäckt av",
     "headingEmphasis": "personer som söker terapi",
@@ -356,87 +233,6 @@
       "fees": "Dina avgifter"
     },
     "closing": "Theralink hjälper till att överbrygga glappet mellan personer som söker stöd och terapeuter som är redo att hjälpa."
-  },
-  "therapistHowItWorksSection": {
-    "eyebrow": "Så fungerar det",
-    "headingLead": "Fem steg till",
-    "headingEmphasis": "sammankopplad vård",
-    "steps": {
-      "createProfile": "Skapa din terapeutprofil.",
-      "inviteClients": "Bjud in dina befintliga klienter att ansluta sig.",
-      "receiveUpdates": "Ta emot säkra uppdateringar och reflektioner mellan sessioner.",
-      "beDiscovered": "Bli upptäckt av personer som söker terapi.",
-      "deliverCare": "Leverera mer informerad, kontinuerlig vård."
-    }
-  },
-  "internationalBand": {
-    "heading": "Tillgängligt internationellt",
-    "body": "Theralink är tillgängligt för terapeuter och klienter i hela världen. Du bestämmer vilka länder du är tillgänglig för att arbeta med, om du erbjuder online- eller fysisk terapi, och vilka du väljer att ta emot som klienter."
-  },
-  "trustGovernance": {
-    "eyebrow": "Förtroende och kliniskt styrning",
-    "headingLead": "Byggt för att klara",
-    "headingEmphasis": "professionell granskning",
-    "items": {
-      "evidenceInformed": {
-        "title": "Evidensinformerat genom design",
-        "body": "Verktygen bygger på KBT, ACT, DBT och mindfulness, tillsammans med validerade mått som PHQ-9, GAD-7 och DASS-21.",
-        "cta": "Läs den kliniska evidensen"
-      },
-      "aiAssists": {
-        "title": "AI som hjälper, aldrig bestämmer",
-        "body": "AI sammanfattar och uppmanar. Den diagnostiserar inte, behandlar inte och fattar inga kliniska beslut. Det kliniska ansvaret ligger kvar hos dig.",
-        "cta": "Se hur AI används"
-      },
-      "security": {
-        "title": "Säkerhet och konfidentialitet",
-        "body": "Kryptering under överföring och vid lagring, radnivåbaserad åtkomstkontroll och tydligt dataägarskap för varje klientregister.",
-        "cta": "Granska säkerhet och integritet"
-      }
-    },
-    "disclaimer": "Theralink stödjer terapi. Det ersätter inte kliniskt omdöme, och det är inte en akut- eller krisjourtjänst.",
-    "visitTrustCentre": "Besök förtroendecentret"
-  },
-  "finalCtaClientCard": {
-    "headingLead": "En lugnare plats för dagarna",
-    "headingEmphasis": "mellan",
-    "sub": "Starta din privata plats. det tar under två minuter.",
-    "cta": "Börja med Theralink →",
-    "signInLink": "Har du redan ett konto? Logga in",
-    "trustLine": "Gratis att komma igång · Inget kreditkort krävs · Använd på egen hand eller anslut till en terapeut där det är tillgängligt"
-  },
-  "whatItIsSupport": {
-    "eyebrow": "För mig",
-    "headingLead": "Jag behöver",
-    "headingEmphasis": "stöd",
-    "subheading": "Du behöver inte gå i terapi för att använda Theralink. Du behöver bara vara en person som bär på något. och vilja ha någonstans tystare än ditt eget huvud att lägga det ifrån dig.",
-    "quote": "”Om du har en terapeut kan du ansluta dem. Om du inte har det är det okej också.”",
-    "bullets": {
-      "daysStopBlurring": {
-        "title": "Praktiska verktyg för verkliga stunder",
-        "body": "vägledda övningar från KBT, ACT och DBT för ångest, överväldigande känslor, nedstämdhet och stress."
-      },
-      "noticePatterns": {
-        "title": "Vägledda program och resurser",
-        "body": "strukturerade spår och läsning som bygger färdigheter steg för steg, i din egen takt."
-      },
-      "hardMomentsSomewhere": {
-        "title": "Svåra stunder har någonstans att gå",
-        "body": "små guidade återställningar för spiraltankar, överväldigande känslor, ilska, sorg, känslomässig avstängdhet, eller behovet att jorda sig."
-      },
-      "notAlone": {
-        "title": "Professionellt stöd när du vill ha det",
-        "body": "hitta en terapeut, eller anslut den du redan går hos, så att vården fortsätter mellan sessionerna."
-      },
-      "startToFeelBetter": {
-        "title": "Du börjar må bättre",
-        "body": "inte omedelbart, inte varje dag, men stadigare, och lite mer som dig själv över tid."
-      },
-      "supportTapAway": {
-        "title": "Stöd är aldrig mer än ett tryck bort",
-        "body": "Krisresurser för ditt land, där om du någonsin behöver dem."
-      }
-    }
   },
   "trustCentre": {
     "meta": {
@@ -670,46 +466,6 @@
     "priceClientsTitle": "Theralink är gratis för klienter",
     "priceClientsBody": "Dina klienter betalar aldrig för att ansluta till dig, checka in, göra övningarna du skickar eller skriva till dig, och du debiteras aldrig för det de använder. Din plan är den enda kostnaden.",
     "priceLink": "Se allt som ingår i varje plan"
-  },
-  "photoShowcase": {
-    "tiles": {
-      "sleep": {
-        "title": "Sömn",
-        "body": "Varva ner när tankarna inte vill stänga av."
-      },
-      "anxiety": {
-        "title": "Ångest och panik",
-        "body": "Vägledda steg för att lugna ner andningen och kroppen."
-      },
-      "lowMood": {
-        "title": "Nedstämdhet",
-        "body": "Små, praktiska handlingar för tunga dagar."
-      },
-      "burnout": {
-        "title": "Stress och utbrändhet",
-        "body": "Program som hjälper dig att återfå energin."
-      },
-      "between": {
-        "title": "Stöd mellan sessionerna",
-        "body": "Ge hemuppgifter och se vad klienterna gör klart."
-      },
-      "prep": {
-        "title": "Kom in förberedd",
-        "body": "Incheckningar och anteckningar, sammanfattade före varje session."
-      },
-      "discover": {
-        "title": "Bli upptäckt",
-        "body": "En offentlig profil så att nya klienter kan hitta dig."
-      }
-    },
-    "client": {
-      "eyebrow": "Stöd för det du går igenom",
-      "title": "Börja med det som är viktigt för dig i dag"
-    },
-    "therapist": {
-      "eyebrow": "Byggt kring din praktik",
-      "title": "Mindre administration. Mer av arbetet du utbildat dig för."
-    }
   },
   "concept": {
     "navProviders": "För behandlare",

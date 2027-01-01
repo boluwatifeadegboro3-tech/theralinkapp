@@ -222,12 +222,6 @@
     "showingUpCounts": "להגיע זה מה שנחשב. עשיתם את העבודה.",
     "joinCircle": "הצטרפות אל {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "ספרו לנו מה אתם עוברים עכשיו",
-    "placeholder": "לדוגמה: אני כל הזמן מתעורר/ת באימה מהעבודה",
-    "emptyText": "עדיין לא נמצאה התאמה למילים האלה. נסו לתת שם לתחושה, כמו חרדה, אבל או שחיקה.",
-    "openLabel": "פתיחת המסלול הזה"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} מתוך {{total}} יחידות"
   },

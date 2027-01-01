@@ -474,12 +474,6 @@
       "resendFailedTitle": "Gagal mengirim ulang"
     }
   },
-  "tourReplayCard": {
-    "title": "Tur produk",
-    "therapistDescription": "Panduan konsol Anda: klien, permintaan, sesi, catatan, tugas, dan cara ditemukan.",
-    "clientDescription": "Panduan Theralink: check-in, Thera, alat Anda, jalur terpandu, dan kemajuan.",
-    "cta": "Ikuti tur lagi"
-  },
   "twoStepVerificationCard": {
     "title": "Verifikasi dua langkah",
     "description": "Tambahkan kode ekstra dari aplikasi autentikator setiap kali masuk. Sangat disarankan untuk akun terapis.",

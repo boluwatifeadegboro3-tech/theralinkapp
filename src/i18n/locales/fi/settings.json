@@ -548,12 +548,6 @@
       "resendFailedTitle": "Uudelleenlähetys epäonnistui"
     }
   },
-  "tourReplayCard": {
-    "title": "Tuotekierros",
-    "therapistDescription": "Läpikäynti konsolistasi: asiakkaat, pyynnöt, istunnot, muistiinpanot, tehtävät ja löydettävyys.",
-    "clientDescription": "Läpikäynti Theralinkista: tilannekatsaukset, Thera, työkalusi, ohjatut polut ja edistyminen.",
-    "cta": "Käy kierros uudelleen"
-  },
   "twoStepVerificationCard": {
     "title": "Kaksivaiheinen todennus",
     "description": "Lisää ylimääräinen koodi todentajasovelluksesta joka kirjautumiseen. Vahvasti suositeltu terapeuttitileille.",

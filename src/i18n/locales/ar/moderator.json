@@ -16,7 +16,6 @@
     "flagResolvedDescription": "تم وضع علامة على تنبيه المخاطر بأنه محلول.",
     "genericError": "خطأ",
     "failedToResolveFlag": "تعذّر حل التنبيه.",
-    "failedToAddStrike": "تعذّرت إضافة الإنذار.",
     "alreadyObserving": "أنت تراقب بالفعل",
     "alreadyObservingDescription": "أنت بالفعل مراقب في هذه الدائرة.",
     "joinedAsObserver": "انضممت كمراقب",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "مستخدم",
-    "confirmTitle": "إضافة إنذار",
-    "confirmDescription": "هل أنت متأكد أنك تريد إضافة إنذار إلى {{name}}؟ لديه حالياً {{count}} إنذار(ات).",
     "cancel": "إلغاء",
     "adding": "جارٍ الإضافة...",
     "strikeCount_zero": "{{count}} مخالفة",

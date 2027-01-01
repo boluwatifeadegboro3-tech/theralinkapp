@@ -214,12 +214,6 @@
     "showingUpCounts": "Se présenter compte. Vous avez fait le travail.",
     "joinCircle": "Rejoindre {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Dites-nous ce que vous traversez en ce moment",
-    "placeholder": "Par exemple : Je me réveille sans cesse en redoutant le travail",
-    "emptyText": "Rien ne correspond encore à ces mots. Essayez de nommer le sentiment, comme anxieux, en deuil ou épuisé.",
-    "openLabel": "Ouvrir ce parcours"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} sur {{total}} modules"
   },

@@ -1433,18 +1433,6 @@
     "addExample": "添加示例客户",
     "browseConsole": "浏览控制台"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "免费版",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "企业版"
-    },
-    "customPrice": "定制",
-    "redirecting": "正在跳转...",
-    "upgradeToTier": "升级到 {{tier}}",
-    "upgradeBody": "您当前使用的是 <strong>{{current}}</strong> 方案。升级到 <strong>{{target}}</strong> 即可解锁此功能。"
-  },
   "therapistInsightsView": {
     "title": "洞察",
     "subtitle": "Thera 在您活跃客户中发现的信号。轻轻一点即可将其存为私密笔记。",
@@ -2039,10 +2027,6 @@
     "bookFor": "这次会话是为谁预约的？",
     "bookForBody": "先选择客户，再选择日期和时间。",
     "bookNoClients": "需要先在名单中有客户，才能预约会话。"
-  },
-  "sessionSavingsCard": {
-    "footer": "阅读这份摘要 = 在疗程开始时<1>节省约 {{minutes}} 分钟</1>。",
-    "hero": "治疗师通过阅读 Theralink 的疗程前摘要，而不是要求客户重新讲述，每次疗程可节省<1>约 10-15 分钟</1>。"
   },
   "therapistDataExportCard": {
     "downloadMyData": "下载我的数据",

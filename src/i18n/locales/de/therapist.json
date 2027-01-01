@@ -1434,18 +1434,6 @@
     "addExample": "Beispielklienten hinzufügen",
     "browseConsole": "Konsole erkunden"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Kostenlos",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Unternehmen"
-    },
-    "customPrice": "Individuell",
-    "redirecting": "Wird weitergeleitet...",
-    "upgradeToTier": "Auf {{tier}} upgraden",
-    "upgradeBody": "Sie sind im <strong>{{current}}</strong>-Plan. Upgraden Sie auf <strong>{{target}}</strong>, um diese Funktion freizuschalten."
-  },
   "therapistInsightsView": {
     "title": "Einblicke",
     "subtitle": "Signale, die Thera über Ihre aktive Klientenliste hinweg bemerkt hat. Mit einem Antippen als private Notiz ablegen.",
@@ -2040,10 +2028,6 @@
     "bookFor": "Für wen ist die Sitzung?",
     "bookForBody": "Wählen Sie einen Klienten und dann Datum und Uhrzeit.",
     "bookNoClients": "Sie brauchen einen Klienten auf Ihrer Liste, bevor Sie eine Sitzung buchen können."
-  },
-  "sessionSavingsCard": {
-    "footer": "Diese Zusammenfassung zu lesen = <1>~{{minutes}} Minuten gespart</1> zu Beginn Ihrer Sitzung.",
-    "hero": "Therapeuten sparen <1>~10–15 Minuten</1> pro Sitzung, indem sie Theralinks Zusammenfassung vor der Sitzung lesen, statt Klienten um eine Zusammenfassung zu bitten."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Meine Daten herunterladen",

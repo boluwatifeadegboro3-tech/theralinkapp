@@ -1434,18 +1434,6 @@
     "addExample": "เพิ่มผู้รับบริการตัวอย่าง",
     "browseConsole": "สำรวจคอนโซล"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "ฟรี",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "องค์กร"
-    },
-    "customPrice": "กำหนดเอง",
-    "redirecting": "กำลังเปลี่ยนหน้า...",
-    "upgradeToTier": "อัปเกรดเป็น {{tier}}",
-    "upgradeBody": "คุณกำลังใช้แพ็กเกจ <strong>{{current}}</strong> อัปเกรดเป็น <strong>{{target}}</strong> เพื่อปลดล็อกฟีเจอร์นี้"
-  },
   "therapistInsightsView": {
     "title": "ข้อมูลเชิงลึก",
     "subtitle": "สัญญาณที่ Thera สังเกตเห็นจากผู้รับบริการทั้งหมดของคุณ บันทึกเป็นโน้ตส่วนตัวได้ในคลิกเดียว",
@@ -2040,10 +2028,6 @@
     "bookFor": "เซสชันนี้สำหรับใคร",
     "bookForBody": "เลือกผู้รับบริการ แล้วเลือกวันและเวลา",
     "bookNoClients": "คุณต้องมีผู้รับบริการในรายชื่อก่อนจึงจะจองเซสชันได้"
-  },
-  "sessionSavingsCard": {
-    "footer": "การอ่านสรุปนี้ = <1>ประหยัดได้ ~{{minutes}} นาที</1> ในช่วงเริ่มต้นเซสชันของคุณ",
-    "hero": "นักบำบัดประหยัดเวลาได้ <1>~10–15 นาที</1> ต่อเซสชัน ด้วยการอ่านสรุปก่อนเซสชันของ Theralink แทนการขอให้ผู้รับบริการเล่าซ้ำ"
   },
   "therapistDataExportCard": {
     "downloadMyData": "ดาวน์โหลดข้อมูลของฉัน",

@@ -474,12 +474,6 @@
       "resendFailedTitle": "重新发送失败"
     }
   },
-  "tourReplayCard": {
-    "title": "产品导览",
-    "therapistDescription": "浏览您的控制台：客户、请求、疗程、笔记、任务分配以及如何被人发现。",
-    "clientDescription": "浏览 Theralink：签到、Thera、您的工具、引导课程与进展。",
-    "cta": "再次进行产品导览"
-  },
   "twoStepVerificationCard": {
     "title": "两步验证",
     "description": "每次登录时，通过身份验证器应用添加额外的验证码。强烈建议治疗师账户开启此功能。",

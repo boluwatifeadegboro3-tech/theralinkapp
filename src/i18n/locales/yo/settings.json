@@ -548,12 +548,6 @@
       "resendFailedTitle": "Kò lè tún fi ránṣẹ́"
     }
   },
-  "tourReplayCard": {
-    "title": "Ìrìnàjò ọ̀já",
-    "therapistDescription": "Ìrìnàjò nípasẹ̀ ilé-iṣẹ́ rẹ: àwọn alábàárà, àwọn ìbéèrè, àwọn ìpàdé, àwọn àkọsílẹ̀, àwọn ìṣẹ́ àṣẹ́nilọ́wọ́ àti ríríi.",
-    "clientDescription": "Ìrìnàjò nípasẹ̀ Theralink: àwọn ìyẹ̀wò-ìpò, Thera, àwọn ohun èlò rẹ, àwọn ìtọ́nisọ́nà tí a darí àti ìtẹ̀síwájú.",
-    "cta": "Ṣe ìrìnàjò náà padà"
-  },
   "twoStepVerificationCard": {
     "title": "Ìfọwọ́sí ìgbésẹ̀-méjì",
     "description": "Fi àmì síi kún láti inú ẹ̀rọ ìfọwọ́sí sí ìwọlé kọ̀ọ̀kan. A gbà níyànjú gidigidi fún àwọn àkáǹtì onímọ̀-ìtọ́jú.",

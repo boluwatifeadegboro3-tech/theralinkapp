@@ -1446,18 +1446,6 @@
     "addExample": "Добавить пример клиента",
     "browseConsole": "Осмотреть консоль"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Бесплатный",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Предприятие"
-    },
-    "customPrice": "Индивидуально",
-    "redirecting": "Перенаправление...",
-    "upgradeToTier": "Перейти на план {{tier}}",
-    "upgradeBody": "Вы на плане <strong>{{current}}</strong>. Перейдите на <strong>{{target}}</strong>, чтобы открыть эту функцию."
-  },
   "therapistInsightsView": {
     "title": "Аналитика",
     "subtitle": "Сигналы, которые Thera заметила по вашей активной клиентской базе. Сохраните любой из них как приватную заметку одним нажатием.",
@@ -2058,10 +2046,6 @@
     "bookNoClients": "Чтобы записать на сессию, в списке должен быть хотя бы один клиент.",
     "newRequests_few": "{{count}} новых запроса ждут вас",
     "newRequests_many": "{{count}} новых запросов ждут вас"
-  },
-  "sessionSavingsCard": {
-    "footer": "Чтение этой сводки = <1>экономия ~{{minutes}} минут</1> в начале вашей сессии.",
-    "hero": "Терапевты экономят <1>~10–15 минут</1> на сессию, читая сводку Theralink перед сессией вместо того, чтобы просить клиентов пересказывать всё заново."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Скачать мои данные",

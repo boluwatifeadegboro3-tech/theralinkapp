@@ -548,12 +548,6 @@
       "resendFailedTitle": "Ba a iya sake aikawa ba"
     }
   },
-  "tourReplayCard": {
-    "title": "Yawon shakatawar samfur",
-    "therapistDescription": "Bitar taronka: abokan ciniki, buƙatu, zamuna, bayanai, ayyuka da yadda za a samu ka.",
-    "clientDescription": "Bitar Theralink: rajistoci, Thera, kayan aikinka, hanyoyin da aka ja-goranta da ci gaba.",
-    "cta": "Sake yawon shakatawa"
-  },
   "twoStepVerificationCard": {
     "title": "Tabbatarwa ta mataki biyu",
     "description": "Ƙara ƙarin lamba daga manhajar tabbatarwa a kowane lokacin shiga. An shawarta sosai don asusun masu ba da shawarwarin kwantar da hankali.",

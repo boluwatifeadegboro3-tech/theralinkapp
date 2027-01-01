@@ -1433,18 +1433,6 @@
     "addExample": "Tambah klien contoh",
     "browseConsole": "Jelajahi konsol"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Gratis",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Perusahaan"
-    },
-    "customPrice": "Kustom",
-    "redirecting": "Mengalihkan...",
-    "upgradeToTier": "Tingkatkan ke {{tier}}",
-    "upgradeBody": "Anda menggunakan paket <strong>{{current}}</strong>. Tingkatkan ke <strong>{{target}}</strong> untuk membuka fitur ini."
-  },
   "therapistInsightsView": {
     "title": "Wawasan",
     "subtitle": "Sinyal yang diperhatikan Thera di seluruh daftar klien aktif Anda. Jadikan catatan pribadi hanya dengan satu ketukan.",
@@ -2039,10 +2027,6 @@
     "bookFor": "Sesi ini untuk siapa?",
     "bookForBody": "Pilih klien, lalu tentukan tanggal dan waktunya.",
     "bookNoClients": "Anda perlu punya klien di daftar sebelum bisa memesan sesi."
-  },
-  "sessionSavingsCard": {
-    "footer": "Membaca intisari ini = <1>~{{minutes}} menit terhemat</1> di awal sesi Anda.",
-    "hero": "Terapis menghemat <1>~10–15 menit</1> per sesi dengan membaca intisari sebelum sesi dari Theralink, alih-alih meminta klien merangkum ulang."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Unduh data saya",

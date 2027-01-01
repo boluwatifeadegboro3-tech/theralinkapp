@@ -214,12 +214,6 @@
     "showingUpCounts": "Hadir saja sudah berarti. Anda telah melakukan usahanya.",
     "joinCircle": "Gabung {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Ceritakan apa yang sedang Anda alami sekarang",
-    "placeholder": "Contoh: Saya terus terbangun dengan rasa takut menghadapi pekerjaan",
-    "emptyText": "Belum ada yang cocok dengan kata-kata tersebut. Coba sebutkan perasaannya, seperti cemas, berduka, atau kelelahan.",
-    "openLabel": "Buka jalur ini"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} dari {{total}} modul"
   },

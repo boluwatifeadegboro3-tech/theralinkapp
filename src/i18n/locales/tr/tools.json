@@ -2140,21 +2140,11 @@
   "urgeSurfingTimer": {
     "title": "Dürtü Sörfü Zamanlayıcısı",
     "activeTitle": "Dürtü Sörfü",
-    "description": "Dürtüler yaklaşık 15-20 dakikada yükselip geçer. Uymak yerine dalganın üzerinde kal.",
     "whatUrge": "Ne tür bir dürtü yaşıyorsunuz?",
     "urgePlaceholder": "örn. İçme dürtüsü, kaydırma dürtüsü, kendini izole etme dürtüsü…",
-    "howIntenseNow": "Şu anda ne kadar yoğun? ({{intensity}}/10)",
-    "overwhelming": "10. Bunaltıcı",
-    "howItWorksLabel": "Dürtü sörfü nasıl çalışır:",
     "howItWorksDesc": "Dürtüyle savaşmadan ve teslim olmadan, onu bir dalga gibi izle. Her 3 dakikada bir hatırlatma belirir. Çoğu dürtü 15 dakika içinde hafifler.",
     "startSurf": "15 dakikalık dürtü sörfünü başlat",
-    "postRateTitle": "Dalgadan sonra. dürtü şimdi ne kadar yoğun?",
-    "surfedFor": "{{time}} boyunca sörf yaptınız. Dürtü yoğunluğunuzu şimdi puanlayın.",
-    "gone": "0. Geçti",
-    "moveSlider": "Şimdi nasıl hissettiğinizi puanlamak için kaydırıcıyı hareket ettirin.",
-    "saveFinish": "Kaydet ve bitir",
     "surfedTheWave": "Dalgayla sörf yaptınız.",
-    "intensityDropped": "Dürtü {{points}} puan düştü. Dalgayı atlattın.",
     "stayedWithDiscomfort": "Rahatsızlıkla, ona göre hareket etmeden kaldınız. Pratik budur.",
     "startNewSession": "Yeni bir oturum başlat",
     "prompts": {
@@ -2165,18 +2155,11 @@
       "p4": "Yarı yolu geçtiniz. Çoğu dürtü 5-10 dakika arasında zirveye ulaşır. Değişip değişmediğini fark edin.",
       "p5": "Sen dürtün değilsin. Duygu ile eylem arasında bir boşluk var."
     },
-    "barelyNoticeable": "0. Zar zor fark edilir",
     "pause": "Duraklat",
     "resume": "Devam Et",
     "endEarly": "Erken bitir",
-    "saving": "Kaydediliyor…",
     "toastSaved": "Oturum kaydedildi. tebrikler",
-    "toastSaveFailed": "Kaydedilemedi",
-    "howToSteps": [
-      "Dürtüyü fark edin, ona göre hareket etmeden.",
-      "Onun bir dalga gibi yükselip, zirveye ulaşıp geçmesini izleyin.",
-      "Mevcut kalın — dürtülerin çoğu zirve yoğunluğunu yaklaşık 15 dakika içinde kaybeder."
-    ]
+    "toastSaveFailed": "Kaydedilemedi"
   },
   "relapsePreventionPlan": {
     "title": "Yolda kalma planı",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Yaşadığın şeye göre göz at",
-    "intro": "Nereden başlayacağını ve hangi egzersizlerin uygun olduğunu görmek için bir konu seç.",
-    "startNow": "Rehberli anla başla",
-    "alsoHelps": "Uygun egzersizler",
-    "topics": {
-      "anxiety": "Kaygı ve stres",
-      "low": "Düşük ruh hali",
-      "overthinking": "Aşırı düşünme",
-      "grounding": "Travma sonrası topraklanma",
-      "grief": "Yas ve kayıp",
-      "sleep": "Uyku",
-      "burnout": "İş tükenmişliği"
-    },
-    "all": "Tümü"
   },
   "guide": {
     "readMore": "Kitaplık rehberini oku: {{title}}"

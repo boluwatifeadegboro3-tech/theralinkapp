@@ -1418,18 +1418,6 @@
     "addExample": "Legg til eksempelklient",
     "browseConsole": "Se deg om i konsollen"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Gratis",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Bedrift"
-    },
-    "customPrice": "Tilpasset",
-    "redirecting": "Videresender...",
-    "upgradeToTier": "Oppgrader til {{tier}}",
-    "upgradeBody": "Du er på <strong>{{current}}</strong>-planen. Oppgrader til <strong>{{target}}</strong> for å låse opp denne funksjonen."
-  },
   "therapistInsightsView": {
     "title": "Innsikt",
     "subtitle": "Signaler Thera har lagt merke til på tvers av den aktive klientporteføljen din. Arkiver hvilket som helst som et privat notat med ett trykk.",
@@ -2024,10 +2012,6 @@
     "bookFor": "Hvem er samtalen for?",
     "bookForBody": "Velg en klient, og velg så dato og klokkeslett.",
     "bookNoClients": "Du må ha en klient på listen før du kan bestille en samtale."
-  },
-  "sessionSavingsCard": {
-    "footer": "Å lese dette sammendraget = <1>~{{minutes}} minutter spart</1> i starten av samtalen din.",
-    "hero": "Terapeuter sparer <1>~10–15 minutter</1> per samtale ved å lese Theralinks sammendrag før samtalen i stedet for å be klienter oppsummere."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Last ned mine data",

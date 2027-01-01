@@ -9,7 +9,6 @@
     "flagResolvedDescription": "Riskflaggan har markerats som löst.",
     "genericError": "Fel",
     "failedToResolveFlag": "Det gick inte att lösa flaggan.",
-    "failedToAddStrike": "Det gick inte att lägga till en varning.",
     "alreadyObserving": "Observerar redan",
     "alreadyObservingDescription": "Du är redan observatör i denna cirkel.",
     "joinedAsObserver": "Gick med som observatör",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Användare",
-    "confirmTitle": "Lägg till varning",
-    "confirmDescription": "Är du säker på att du vill lägga till en varning för {{name}}? De har för närvarande {{count}} varning(ar).",
     "cancel": "Avbryt",
     "adding": "Lägger till..."
   }

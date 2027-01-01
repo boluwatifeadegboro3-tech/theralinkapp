@@ -222,12 +222,6 @@
     "showingUpCounts": "Wíwá ka. O ti ṣe iṣẹ́ náà.",
     "joinCircle": "Dara Pọ̀ Mọ́ {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Sọ fún wa ohun tí o ń kojú báyìí",
-    "placeholder": "Fún àpẹẹrẹ: Mo máa ń jí dìde pẹ̀lú ìbẹ̀rù iṣẹ́",
-    "emptyText": "Kò sí ohun tí ó bá àwọn ọ̀rọ̀ wọ̀nyí mu síbẹ̀. Gbìyànjú pípe orúkọ ìmọ̀lára náà, bí àníyàn, ìṣọ̀fọ̀ tàbí àárẹ̀ agbára.",
-    "openLabel": "Ṣí ìtọ́nisọ́nà yìí"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} nínú {{total}} ẹ̀kọ́"
   },

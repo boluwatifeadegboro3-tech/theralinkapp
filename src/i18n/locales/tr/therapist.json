@@ -1433,18 +1433,6 @@
     "addExample": "Örnek danışan ekle",
     "browseConsole": "Konsolda gezinin"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Ücretsiz",
-      "starter": "Başlangıç",
-      "pro": "Pro",
-      "enterprise": "Kurumsal"
-    },
-    "customPrice": "Özel",
-    "redirecting": "Yönlendiriliyor...",
-    "upgradeToTier": "{{tier}}'a yükselt",
-    "upgradeBody": "Şu anda <strong>{{current}}</strong> planındasınız. Bu özelliğin kilidini açmak için <strong>{{target}}</strong>'a yükseltin."
-  },
   "therapistInsightsView": {
     "title": "İçgörüler",
     "subtitle": "Thera'nın aktif danışan grubunuz genelinde fark ettiği sinyaller. Herhangi birini tek dokunuşla özel bir nota dönüştürün.",
@@ -2039,10 +2027,6 @@
     "bookFor": "Seans kimin için?",
     "bookForBody": "Bir danışan seçin, sonra tarih ve saati belirleyin.",
     "bookNoClients": "Seans ayarlayabilmek için listenizde bir danışan olmalı."
-  },
-  "sessionSavingsCard": {
-    "footer": "Bu özeti okumak = seansınızın başında <1>~{{minutes}} dakika tasarruf</1> demektir.",
-    "hero": "Terapistler, danışanlardan özetlemelerini istemek yerine Theralink'in seans öncesi özetini okuyarak seans başına <1>~10-15 dakika</1> tasarruf ediyor."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Verilerimi indir",

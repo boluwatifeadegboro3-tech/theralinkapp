@@ -1457,18 +1457,6 @@
     "addExample": "إضافة عميل نموذجي",
     "browseConsole": "تصفّح لوحة التحكم"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "مجاني",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "المؤسسات"
-    },
-    "customPrice": "مخصص",
-    "redirecting": "جارٍ إعادة التوجيه...",
-    "upgradeToTier": "الترقية إلى {{tier}}",
-    "upgradeBody": "أنت على خطة <strong>{{current}}</strong>. رقِّ إلى <strong>{{target}}</strong> لفتح هذه الميزة."
-  },
   "therapistInsightsView": {
     "title": "الرؤى",
     "subtitle": "إشارات لاحظتها Thera عبر قائمة عملائك النشطين. أرشِف أياً منها كملاحظة خاصة بضغطة واحدة.",
@@ -2075,10 +2063,6 @@
     "newRequests_two": "طلبان جديدان بانتظارك",
     "newRequests_few": "{{count}} طلبات جديدة بانتظارك",
     "newRequests_many": "{{count}} طلبًا جديدًا بانتظارك"
-  },
-  "sessionSavingsCard": {
-    "footer": "قراءة هذا الملخص = <1>حوالي {{minutes}} دقائق موفَّرة</1> في بداية جلستك.",
-    "hero": "يوفّر المعالجون <1>حوالي 10–15 دقيقة</1> لكل جلسة بقراءة ملخص ما قبل الجلسة من ثيرالينك بدلاً من طلب استعراض من العملاء."
   },
   "therapistDataExportCard": {
     "downloadMyData": "تنزيل بياناتي",

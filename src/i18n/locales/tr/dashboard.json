@@ -1633,136 +1633,6 @@
     "subtitlePlain": "Theralink'in seninle ilgili hatırladıkları.",
     "editPlain": "Düzenle"
   },
-  "insightsPage": {
-    "pageTitle": "İçgörülerin | Theralink",
-    "pageDescription": "Theralink'in kendi check-in'lerinde fark ettiği örüntüler.",
-    "heading": "İçgörülerin",
-    "whatWeCanSee": "Neler görebiliyoruz",
-    "intro": "Buradaki her şey kendi check-in'lerinden geliyor. Hiçbir şey tahmin edilmiyor ve asla tıbbi sonuçlar çıkarmıyoruz — bunlar tanı değil, örüntüler.",
-    "basedOn": "{{count}} check-in'e dayanıyor",
-    "basedOn_plural": "{{count}} check-in'e dayanıyor",
-    "howWeKnow": "Nasıl biliyoruz",
-    "notEnoughYet": "Henüz devam etmek için yeterli değil",
-    "notEnoughDescription": "Şu ana kadar {{count}} check-in'in var. Birkaç tane daha yapınca, gördüklerimizi tanımlamaya başlayabiliriz — ve birkaç hafta sonra, gerçek örüntüler.",
-    "notEnoughDescription_plural": "Şu ana kadar {{count}} check-in'in var. Birkaç tane daha yapınca, gördüklerimizi tanımlamaya başlayabiliriz — ve birkaç hafta sonra, gerçek örüntüler.",
-    "checkInNow": "Şimdi check-in yap",
-    "nothingNewTitle": "Bildirilecek yeni bir şey yok",
-    "nothingNewDescription": "Bu sefer dikkat çeken bir şey olmadı, bu da iyi bir sonuç. Bir şey uydurmaktansa hiçbir şey söylememeyi tercih ederiz.",
-    "earlyDays": "Henüz erken — bunlar örüntüden çok basit tanımlamalar. Örüntüler yaklaşık yedi check-in'den sonra görünmeye başlar.",
-    "seeChanges": "Zaman içinde nasıl değiştiğini gör",
-    "confidence": {
-      "early": "Erken örüntü",
-      "emerging": "Ortaya çıkan örüntü",
-      "consistent": "Tutarlı örüntü",
-      "description": "Açıklama"
-    },
-    "weekdays": {
-      "0": "Pazar",
-      "1": "Pazartesi",
-      "2": "Salı",
-      "3": "Çarşamba",
-      "4": "Perşembe",
-      "5": "Cuma",
-      "6": "Cumartesi"
-    },
-    "groups": {
-      "baseline": {
-        "label": "Temel seviyen",
-        "blurb": "Senin için işlerin genellikle nerede olduğu."
-      },
-      "change": {
-        "label": "Neler değişti",
-        "blurb": "Fark edilmeye değer büyüklükte bir hareket."
-      },
-      "pattern": {
-        "label": "Örüntüler",
-        "blurb": "Birlikte ortaya çıkma eğiliminde olan şeyler."
-      },
-      "context": {
-        "label": "Sık sık ortaya çıkan",
-        "blurb": "Giriş kayıtlarında tekrar eden temalar."
-      },
-      "helps": {
-        "label": "Neyin yardımcı olduğu",
-        "blurb": "Daha sonra bize söylediklerinden öğrenildi."
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "Olağan ruh halin",
-        "body": "Girişlerin genelinde ruh halin genellikle 10 üzerinden {{value}} civarında oluyor.",
-        "evidence": "Kaydettiğin {{count}} ruh hali değerlendirmesinin ortalaması."
-      },
-      "baselineStress": {
-        "title": "Olağan stres seviyen",
-        "body": "Stresin genellikle 10 üzerinden {{value}} civarında oluyor.",
-        "evidence": "Kaydettiğin {{count}} stres değerlendirmesinin ortalaması."
-      },
-      "baselineSleep": {
-        "title": "Olağan uykun",
-        "body": "Uykunu genellikle 5 üzerinden {{value}} civarında değerlendiriyorsun.",
-        "evidence": "Kaydettiğin {{count}} uyku yanıtının ortalaması."
-      },
-      "change": {
-        "evidence": "Son {{recentCount}} girişini, ondan önceki {{earlierCount}} girişle karşılaştırarak.",
-        "mood": {
-          "title": "Ruh hali değişti",
-          "better": "Son zamanlarda ruh halin öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
-          "harder": "Son zamanlarda ruh halin öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
-        },
-        "stress": {
-          "title": "Stres değişti",
-          "better": "Son zamanlarda stresin öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
-          "harder": "Son zamanlarda stresin öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
-        },
-        "sleep": {
-          "title": "Uyku değişti",
-          "better": "Son zamanlarda uykun öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
-          "harder": "Son zamanlarda uykun öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
-        },
-        "energy": {
-          "title": "Enerji değişti",
-          "better": "Son zamanlarda enerjin öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
-          "harder": "Son zamanlarda enerjin öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "{{day}} günleri daha ağır geçme eğiliminde",
-        "weekdayBody": "Stresin tipik bir güne (yaklaşık {{base}}) göre {{day}} günleri daha yüksek (yaklaşık {{value}}) olma eğiliminde.",
-        "weekdayEvidence": "Genel ortalamanla karşılaştırılan {{count}} {{day}} girişine dayanıyor.",
-        "sleepMoodTitle": "Daha iyi uyku, daha iyi günlerle birlikte ortaya çıkıyor",
-        "sleepMoodBody": "Uykunu daha yüksek değerlendirdiğin günlerde ruh halin de daha yüksek olma eğiliminde.",
-        "sleepMoodEvidence": "Hem uykuyu hem ruh halini kaydettiğin {{count}} girişe dayanıyor.",
-        "stressEnergyTitle": "Daha yüksek stres, daha düşük enerjiyle birlikte ortaya çıkıyor",
-        "stressEnergyBody": "Stresin daha yüksek olduğunda, aynı gün enerjin daha düşük olma eğiliminde.",
-        "stressEnergyEvidence": "Hem stresi hem enerjiyi kaydettiğin {{count}} girişe dayanıyor."
-      },
-      "context": {
-        "feelingsTitle": "En sık ortaya çıkan şey",
-        "feelingsBodySingle": "Girişlerinde en çok bu ortaya çıkıyor: {{list}}.",
-        "feelingsBodyMultiple": "Girişlerinde en çok bunlar ortaya çıkıyor: {{list}}.",
-        "feelingsEvidenceItem": "{{total}} girişten {{count}} tanesinde {{tag}}",
-        "askTitle": "En sık istediğin şey",
-        "askBody": "Giriş yaptığında, en çok neyin yardımcı olacağını şöyle söylüyorsun: {{answer}}.",
-        "askEvidence": "Bunu girişlerinin {{count}} tanesinde seçtin."
-      },
-      "helps": {
-        "feedbackTitle": "Önerilen adımlar nasıl karşılık buluyor",
-        "feedbackBodyPositive": "Bize söylediğin {{answered}} seferin {{helpful}} tanesinde önerilen bir adımın yardımcı olduğunu söyledin.",
-        "feedbackBodyMixed": "Bize söylediğin {{answered}} seferin {{helpful}} tanesinde önerilen adımlar yardımcı oldu — farklı adımlar denemeye değer.",
-        "feedbackEvidence": "Girişten sonra \"şu anda nasıl hissediyorsun?\" sorusuna verdiğin yanıtlara dayanıyor.",
-        "categoryTitle": "Gerçekten tamamladığın adım türü",
-        "categoryBody": "En çok {{category}} adımlarını sonuna kadar tamamlama eğilimindesin.",
-        "categoryEvidence": "Günlük odağında {{total}} {{category}} adımından {{done}} tanesini tamamladın."
-      }
-    }
-  },
-  "therapistSuggestionCard": {
-    "suggestedForYou": "bunu sana önerdi",
-    "open": "Aç",
-    "markDone": "Tamamlandı işaretle",
-    "defaultTherapistName": "Terapistin"
-  },
   "pendingInvitationsCard": {
     "title_one": "Bir terapist davetin var",
     "subtitle": "İncele, sonra kabul et veya reddet.",
@@ -1787,66 +1657,6 @@
     "updateRating": "Değerlendirmeyi güncelle",
     "submitRating": "Değerlendirmeyi gönder",
     "saving": "Kaydediliyor…"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "{{name}} kişisinden bir not",
-    "gotIt": "Anladım",
-    "defaultTherapistName": "terapistin"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "Günlük destek",
-    "tiles": {
-      "check-in": {
-        "description": "Şu anda nasıl olduğunu kaydet",
-        "label": "Check-in yap"
-      },
-      "check-in-history": {
-        "label": "Geçmiş",
-        "description": "Geçmiş check-in'lere geri dön"
-      },
-      "journal": {
-        "label": "Günlük",
-        "description": "Aklında ne varsa yaz"
-      },
-      "evening-ritual": {
-        "label": "Günü kapat",
-        "description": "2 dakikalık akşam ritüeli"
-      },
-      "regulate": {
-        "label": "Duyguları düzenle",
-        "description": "Nefes ve topraklama"
-      },
-      "cold-reset": {
-        "label": "Soğuk sıfırlama",
-        "description": "30 saniyelik fizyolojik sıfırlama"
-      },
-      "thera": {
-        "label": "Thera ile sohbet et",
-        "description": "7/24 yapay zeka arkadaşı"
-      },
-      "toolkit": {
-        "label": "Araç Seti",
-        "description": "Kanıta dayalı egzersizler ve başa çıkma becerileri"
-      },
-      "find-therapist": {
-        "description": "Onaylı profesyonellere göz at",
-        "label": "Terapist Bul"
-      },
-      "circles": {
-        "label": "Destek Çevreleri",
-        "description": "Aynı şeyi yaşayan diğer kişilerle bağlantı kur"
-      },
-      "library": {
-        "label": "Kitaplık",
-        "description": "İstediğin zaman okunacak yazılar ve daha uzun programlar."
-      }
-    },
-    "focusTile": {
-      "dayProgress": "{{total}} günün {{day}}. günü · bugünün adımları",
-      "myFocus": "Odağım: {{area}}",
-      "pickArea": "Bir alan seç, takvimli bir plan al.",
-      "setFocus": "Bir odak belirle"
-    }
   },
   "carryingManagerDialog": {
     "title": "Taşıdıkların",
@@ -1930,107 +1740,6 @@
     "afternoon": "Burada geçen sakin bir dakika bile sayılır.",
     "evening": "Bugün nasıl geçmiş olursa olsun, burada bırakabilirsin."
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "Hatırlatma istemini kapat",
-    "enabledToastTitle": "Hatırlatmalar açık",
-    "enabledToastDescription": "Günde bir nazik dürtme, ayarlardan değiştirebileceğin bir zamanda.",
-    "title": "Günlük bir hatırlatma ister misin?",
-    "description": "Düzenli olarak check-in yapıyorsun. Günde bir sessiz dürtme gönderebiliriz — sen istemedikçe başka hiçbir şey yok.",
-    "turnOn": "Hatırlatmaları aç",
-    "notNow": "Şimdi değil"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "Hızlı check-in",
-    "faces": {
-      "low": "Düşük",
-      "okay": "İdare eder",
-      "good": "İyi",
-      "rough": "Zor",
-      "great": "Harika"
-    },
-    "topics": {
-      "work": "İş",
-      "people": "İnsanlar",
-      "health": "Sağlık",
-      "nothingSpecific": "Belirli bir şey yok",
-      "sleep": "Uyku",
-      "money": "Para"
-    },
-    "moodPrompt": "Şu anda nasılsın?",
-    "mindPrompt": "Aklında ne var?",
-    "chooseAtLeastOne": "En az birini seç",
-    "removeTopic": "{{tag}} etiketini kaldır",
-    "addYourOwn": "Kendinkini ekle",
-    "addYourOwnTopicAriaLabel": "Kendi konunu ekle",
-    "sleepQuestion": "Nasıl uyudun?",
-    "sleepHint": "Yüksek = daha iyi uyku",
-    "energyQuestion": "Şu anki enerji",
-    "energyHint": "Yüksek = daha fazla enerji",
-    "logIt": "Kaydet",
-    "exploreFurther": "Bunu daha derinlemesine keşfetmek ister misin?",
-    "exploreFurtherBody": "Tam bir check-in daha fazla ayrıntı toplar ve İlerlemen'e zaman içinde daha net bir resim verir.",
-    "startFullCheckIn": "Tam check-in başlat",
-    "loggedToast": "Kaydedildi. Check-in yaptığın için teşekkürler.",
-    "sessionExpiredToast": "Oturumunun yenilenmesi gerekiyor. Lütfen tekrar giriş yap.",
-    "saveFailedToast": "Bu kaydedilemedi. Cevapların hâlâ burada — lütfen tekrar dene.",
-    "sleepOptions": [
-      "Çok kötü",
-      "Kötü",
-      "İdare eder",
-      "İyi",
-      "Harika"
-    ],
-    "energyOptions": [
-      "Tükenmiş",
-      "Düşük",
-      "Sabit",
-      "Yüksek",
-      "Dolu"
-    ],
-    "saving": "Kaydediliyor…",
-    "collapse": "Daralt",
-    "addSleepEnergy": "Uyku ve enerjiyi ekleyin (isteğe bağlı)",
-    "nextEyebrow": "Kaydedildi. Şimdi kendinize bir an ayırın",
-    "nextTitle": "Yaklaşık iki dakika içinde biraz daha dengede hissedin",
-    "nextDismiss": "Şimdi değil",
-    "minutes_one": "{{count}} dk.",
-    "minutes_other": "{{count}} dk.",
-    "steps": {
-      "breathe": {
-        "title": "Nefesinizi yavaşlatın",
-        "body": "İki kısa nefes al, bir uzun nefes ver"
-      },
-      "ground": {
-        "title": "Bulunduğun odaya dön",
-        "body": "Gördüğün, duyduğun ve hissettiğin şeyleri fark et"
-      },
-      "low": {
-        "title": "Ağırlaşan hisleri hafiflet",
-        "body": "Şu an için küçük, nazik bir adım"
-      },
-      "sleep": {
-        "title": "Uykuya hazırlan",
-        "body": "Yatmadan önce zihnini sakinleştir"
-      },
-      "overwhelmed": {
-        "title": "Yığılanları küçült",
-        "body": "Yalnızca bir şey seç ve geri kalanını bir kenara bırak"
-      },
-      "lonely": {
-        "title": "Daha az yalnız hisset",
-        "body": "Bağ kurmak için nazik bir yol"
-      },
-      "body": {
-        "title": "Bedenini fark et",
-        "body": "Gerginlik hissettiğin yerleri fark et ve rahatlat"
-      },
-      "savour": {
-        "title": "Neyin iyi geldiğini not et",
-        "body": "Daha sonra tekrar hatırlamak için kısa bir not"
-      }
-    },
-    "badge": "Hızlı check-in · 30 sn"
-  },
   "savedWorkCard": {
     "title": "Kaydettiğin işler",
     "itemsWaiting_one": "{{count}} öğe bekliyor",
@@ -2075,10 +1784,6 @@
   "sectionHeader": {
     "showLess": "Daha az göster",
     "all": "Tümü"
-  },
-  "theraProactiveNudge": {
-    "dismissAriaLabel": "Şimdi değil",
-    "eyebrow": "Thera'dan"
   },
   "theraPulseCard": {
     "label": "Thera Nabzı",
@@ -2136,22 +1841,6 @@
         "high": "Nazik"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Theralink gözlemi",
-    "noticedSomething": "Bir şey fark ettim",
-    "meanings": {
-      "sittingWith": "Böyle bir değişimle bir süre kalmak bazen değerlidir.",
-      "compoundQuietly": "Bunun gibi alışkanlıklar genellikle sessizce birikir.",
-      "worthNoticing": "Bu, fark edilmeye değer."
-    },
-    "fallbackCta": {
-      "exploreWithThera": "Bunu Thera ile keşfet",
-      "openMoment": "Bu anı aç",
-      "reflectOnThis": "Bunun üzerine düşün",
-      "writeAboutThis": "Bunun hakkında yaz"
-    },
-    "notNow": "Şimdi değil"
   },
   "checkinCard": {
     "eveningRitual": "AKŞAM RİTÜELİ",
@@ -2695,29 +2384,6 @@
       "reachOut": "yardım istemek"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "bu hafta sık topraklanma seansları",
-      "twoGroundingSessions": "bu hafta iki topraklanma seansı",
-      "moodTrendingLower": "ruh hali düşüş eğiliminde",
-      "stressTrendingUp": "stres yükseliş eğiliminde",
-      "sleepLighter": "uyku daha hafif oldu",
-      "lastCheckInTender": "son giriş hassastı",
-      "stressHighLastCheckIn": "son girişte stres yüksekti",
-      "harderWindow": "bu senin için genellikle daha zor bir zaman dilimi"
-    },
-    "suggestion": {
-      "elevatedTitle": "Thera bir örüntü fark etti",
-      "elevatedBody": "{{reasons}}. Şimdi kısa bir sıfırlama günün geri kalanını genellikle daha yumuşak kılar.",
-      "watchTitle": "Nazikçe hâl hatır soruyor",
-      "watchBodyWithReason": "Thera {{reason}} fark etti. Baskı yok, sadece burada.",
-      "watchBodyDefault": "Bir dakika sakinleşmek istersen Thera burada.",
-      "ctaBreathing": "İki dakika nefes",
-      "ctaCalm": "Bir sakinlik anı aç",
-      "ctaWrite": "Bir satır yaz",
-      "ctaCheckIn": "Hızlı giriş"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "Günün İlhamı",
     "quotes": {
@@ -3119,54 +2785,6 @@
       "placeholder": "Örneğin: deneyebileceğim pratik şeyler öneren biri ya da daha çok dinleyen biri."
     },
     "unsavedWhat": "bu formda değiştirdiğin yanıtlar"
-  },
-  "intakeFormCard": {
-    "title": "Terapistinizin sizi tanımasına yardım edin",
-    "description": "{{name}} için kaygılarınızı, geçmişinizi ve hedeflerinizi içeren kısa bir giriş formu doldurun.",
-    "start": "Giriş formunu başlat",
-    "submittedOn": "Giriş formu {{date}} tarihinde gönderildi",
-    "edit": "Düzenle"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "Denemek için yeni bir şey",
-    "dismiss": "Kapat",
-    "features": {
-      "library": {
-        "title": "Kütüphane'yi keşfet",
-        "description": "Ruh hali, uyku, özgüven ve daha fazlası üzerine rehberli dersler — üzerinde çalıştığınız şeye uygun bir seri seçin.",
-        "cta": "Kütüphane'ye göz at"
-      },
-      "circles": {
-        "title": "Bir Circle'a katıl",
-        "description": "Benzer durumlarla başa çıkan insanlarla küçük grup oturumları, bir moderatör eşliğinde.",
-        "cta": "Açık Circle'ları gör"
-      },
-      "toolkit": {
-        "title": "Araç Setini dene",
-        "description": "Kaygı, aşırı düşünme ve zor anlar için kısa, pratik alıştırmalar — birini seçip şimdi deneyin.",
-        "cta": "Araç Setini aç"
-      },
-      "thera": {
-        "title": "Thera ile konuş",
-        "description": "Theralink'in yapay zeka arkadaşı, bir şeyi düşünmek istediğinizde her zaman orada.",
-        "cta": "Sohbet başlat"
-      },
-      "wellbeing_goal": {
-        "title": "Bir odak hedefi belirle",
-        "description": "Üzerinde çalışılacak bir alan seçin ve kendi başlangıç noktanıza göre gerçek ilerlemeyi takip edin.",
-        "cta": "Hedef belirle"
-      },
-      "assessments": {
-        "title": "Hızlı bir değerlendirme yap",
-        "description": "PHQ-9, GAD-7 ve diğerleri, zaman içindeki değişimi takip etmek için size daha net bir temel sunar.",
-        "cta": "Değerlendirme yap"
-      },
-      "journal": {
-        "title": "Bir yansıma yaz",
-        "description": "İki sorulu, daha uzun bir günlük girişi — hızlı bir check-inden farklı olarak, bir şeyin daha fazla alana ihtiyacı olduğunda.",
-        "cta": "Yansıma yaz"
-      }
-    }
   },
   "launch": {
     "paused": "Duraklatıldı",

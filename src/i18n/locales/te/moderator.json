@@ -9,7 +9,6 @@
     "flagResolvedDescription": "ప్రమాద హెచ్చరిక పరిష్కరించబడినట్లు గుర్తించబడింది.",
     "genericError": "లోపం",
     "failedToResolveFlag": "హెచ్చరికను పరిష్కరించడం విఫలమైంది.",
-    "failedToAddStrike": "స్ట్రైక్ జోడించడం విఫలమైంది.",
     "alreadyObserving": "ఇప్పటికే పరిశీలిస్తున్నారు",
     "alreadyObservingDescription": "మీరు ఇప్పటికే ఈ సర్కిల్‌లో పరిశీలకులుగా ఉన్నారు.",
     "joinedAsObserver": "పరిశీలకులుగా చేరారు",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "వినియోగదారు",
-    "confirmTitle": "స్ట్రైక్ జోడించండి",
-    "confirmDescription": "మీరు ఖచ్చితంగా {{name}}కు స్ట్రైక్ జోడించాలనుకుంటున్నారా? వారికి ప్రస్తుతం {{count}} స్ట్రైక్(లు) ఉన్నాయి.",
     "cancel": "రద్దు చేయండి",
     "adding": "జోడిస్తోంది..."
   }

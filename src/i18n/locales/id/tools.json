@@ -2140,26 +2140,14 @@
   "urgeSurfingTimer": {
     "title": "Pengatur Waktu Menaklukkan Dorongan",
     "activeTitle": "Menaklukkan Dorongan",
-    "description": "Dorongan naik lalu berlalu dalam sekitar 15 hingga 20 menit. Ikuti gelombangnya alih-alih menurutinya.",
     "whatUrge": "Dorongan apa yang sedang Anda alami?",
     "urgePlaceholder": "mis. Dorongan untuk minum, dorongan untuk scroll, dorongan untuk mengisolasi diri…",
-    "howIntenseNow": "Seberapa intens sekarang? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Hampir tidak terasa",
-    "overwhelming": "10. Sangat kuat",
-    "howItWorksLabel": "Bagaimana cara menaklukkan dorongan bekerja:",
     "howItWorksDesc": "Amati dorongan itu seperti gelombang, tanpa melawan atau menyerah. Sebuah petunjuk muncul setiap 3 menit. Sebagian besar dorongan mereda dalam 15 menit.",
     "startSurf": "Mulai menaklukkan dorongan 15 menit",
     "pause": "Jeda",
     "resume": "Lanjutkan",
     "endEarly": "Akhiri lebih awal",
-    "postRateTitle": "Setelah gelombangnya. seberapa intens dorongan itu sekarang?",
-    "surfedFor": "Anda menaklukkannya selama {{time}}. Nilai intensitas dorongan Anda sekarang.",
-    "gone": "0. Hilang",
-    "moveSlider": "Geser penggeser untuk menilai bagaimana perasaannya sekarang.",
-    "saveFinish": "Simpan & selesai",
-    "saving": "Menyimpan…",
     "surfedTheWave": "Anda berhasil menaklukkan gelombangnya.",
-    "intensityDropped": "Dorongan turun {{points}} poin. Anda berhasil melewatinya.",
     "stayedWithDiscomfort": "Anda bertahan dengan ketidaknyamanan itu tanpa bertindak sesuai dengannya. Itulah latihannya.",
     "startNewSession": "Mulai sesi baru",
     "toastSaved": "Sesi disimpan. kerja bagus",
@@ -2171,12 +2159,7 @@
       "p3": "Amati dorongan itu tanpa menghakiminya. Itu adalah informasi, bukan perintah.",
       "p4": "Anda telah melewati separuh waktu. Banyak dorongan memuncak antara 5–10 menit. Perhatikan apakah itu sedang berubah.",
       "p5": "Anda bukan dorongan Anda. Ada ruang antara perasaan dan tindakan."
-    },
-    "howToSteps": [
-      "Perhatikan dorongan itu tanpa bertindak sesuai dengannya.",
-      "Lihat dorongan itu naik, memuncak, dan berlalu seperti gelombang.",
-      "Tetap hadir — sebagian besar dorongan kehilangan intensitas puncaknya dalam sekitar 15 menit."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Rencana tetap di jalur",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Jelajahi sesuai yang sedang kamu alami",
-    "intro": "Pilih topik untuk melihat dari mana memulai dan latihan mana yang cocok.",
-    "startNow": "Mulai dengan momen terpandu",
-    "alsoHelps": "Latihan yang cocok",
-    "topics": {
-      "anxiety": "Cemas dan stres",
-      "low": "Suasana hati rendah",
-      "overthinking": "Terlalu banyak berpikir",
-      "grounding": "Grounding setelah trauma",
-      "grief": "Duka dan kehilangan",
-      "sleep": "Tidur",
-      "burnout": "Kelelahan kerja"
-    },
-    "all": "Semua"
   },
   "guide": {
     "readMore": "Baca panduan Perpustakaan: {{title}}"

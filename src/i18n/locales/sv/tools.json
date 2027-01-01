@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "Timer för suget att surfa på",
     "activeTitle": "Surfar på suget",
-    "description": "Impulser stiger och går över på ungefär 15 till 20 minuter. Rid på vågen i stället för att agera på den.",
     "whatUrge": "Vilket begär upplever du?",
     "urgePlaceholder": "t.ex. Begär att dricka, begär att scrolla, begär att isolera mig…",
-    "howIntenseNow": "Hur intensivt är det just nu? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Knappt märkbart",
-    "overwhelming": "10. Överväldigande",
-    "howItWorksLabel": "Så fungerar att surfa på suget:",
     "howItWorksDesc": "Betrakta impulsen som en våg, utan att kämpa emot eller ge efter. En påminnelse visas var tredje minut. De flesta impulser mildras inom 15 minuter.",
     "startSurf": "Starta 15-minuters surf på suget",
     "pause": "Pausa",
     "resume": "Återuppta",
     "endEarly": "Avsluta tidigt",
-    "postRateTitle": "Efter vågen. hur intensivt är begäret nu?",
-    "surfedFor": "Du surfade i {{time}}. Gradera din begärsintensitet nu.",
-    "gone": "0. Borta",
-    "moveSlider": "Flytta reglaget för att gradera hur det känns nu.",
-    "saveFinish": "Spara och avsluta",
-    "saving": "Sparar…",
     "surfedTheWave": "Du surfade på vågen.",
-    "intensityDropped": "Impulsen sjönk {{points}} poäng. Du red ut den.",
     "stayedWithDiscomfort": "Du stannade med obekvämligheten utan att agera på den. Det är övningen.",
     "startNewSession": "Starta en ny session",
     "toastSaved": "Session sparad. bra jobbat",
@@ -2245,12 +2233,7 @@
       "p3": "Observera begäret utan att döma det. Det är information, inte en befallning.",
       "p4": "Du är förbi halvvägs. Många begär toppar mellan 5–10 minuter. Lägg märke till om det förändras.",
       "p5": "Du är inte din impuls. Det finns ett utrymme mellan känslan och handlingen."
-    },
-    "howToSteps": [
-      "Lägg märke till begäret utan att agera på det.",
-      "Se det stiga, toppa och gå över som en våg.",
-      "Stanna närvarande. De flesta begär förlorar sin topp inom cirka 15 minuter."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Plan för att hålla kursen",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Bläddra efter vad du går igenom",
-    "intro": "Välj ett ämne för att se var du ska börja och vilka övningar som passar.",
-    "startNow": "Börja med den guidade stunden",
-    "alsoHelps": "Övningar som passar",
-    "topics": {
-      "anxiety": "Ångest och stress",
-      "low": "Nedstämdhet",
-      "overthinking": "Överanalysering",
-      "grounding": "Jordning efter trauma",
-      "grief": "Sorg och förlust",
-      "sleep": "Sömn",
-      "burnout": "Arbetsrelaterad utbrändhet"
-    },
-    "all": "Alla"
   },
   "guide": {
     "readMore": "Läs guiden i Bibliotek: {{title}}"

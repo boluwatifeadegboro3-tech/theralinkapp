@@ -148,8 +148,6 @@
       "roleUpdatedDesc": "उपयोगकर्ता की भूमिका {{role}} में बदल दी गई है।",
       "roleUpdatedTitle": "भूमिका अपडेट की गई",
       "somethingWentWrong": "कुछ गलत हो गया।",
-      "strikeAddedDesc": "उपयोगकर्ता के पास अब {{count}} स्ट्राइक हैं।",
-      "strikeAddedTitle": "स्ट्राइक जोड़ा गया",
       "trackAssignmentUpdatedDesc": "मॉडरेटर को ट्रैक सौंप दिया गया है।",
       "trackAssignmentUpdatedTitle": "ट्रैक नियुक्ति अपडेट की गई"
     },
@@ -581,7 +579,6 @@
     "title": "लोग क्या सीख रहे हैं"
   },
   "userCard": {
-    "addStrike": "+स्ट्राइक",
     "banPermanently": "स्थायी रूप से बैन करें",
     "banned": "बैन किया गया",
     "cancel": "रद्द करें",
@@ -621,8 +618,6 @@
     "selectRolePartner": "पार्टनर",
     "selectRoleTherapist": "थेरेपिस्ट",
     "selectRoleUser": "उपयोगकर्ता",
-    "strikeCount_one": "{{count}} स्ट्राइक",
-    "strikeCount_other": "{{count}} स्ट्राइक",
     "suspend": "निलंबित करें",
     "suspend24h": "24घं",
     "suspend30d": "30दि",

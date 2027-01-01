@@ -16,7 +16,6 @@
     "flagResolvedDescription": "De risicomelding is gemarkeerd als afgehandeld.",
     "genericError": "Fout",
     "failedToResolveFlag": "Afhandelen van melding mislukt.",
-    "failedToAddStrike": "Toevoegen van waarschuwing mislukt.",
     "alreadyObserving": "Al aan het observeren",
     "alreadyObservingDescription": "U bent al waarnemer in deze cirkel.",
     "joinedAsObserver": "Deelgenomen als waarnemer",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Gebruiker",
-    "confirmTitle": "Waarschuwing toevoegen",
-    "confirmDescription": "Weet u zeker dat u een waarschuwing wilt toevoegen aan {{name}}? Deze gebruiker heeft momenteel {{count}} waarschuwing(en).",
     "cancel": "Annuleren",
     "adding": "Toevoegen..."
   }

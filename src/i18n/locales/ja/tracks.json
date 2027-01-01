@@ -214,12 +214,6 @@
     "showingUpCounts": "取り組んだこと自体に意味があります。あなたはやり遂げました。",
     "joinCircle": "{{circleName}}に参加する"
   },
-  "trackFinder": {
-    "heading": "今どんな状況か教えてください",
-    "placeholder": "例：仕事のことを考えると憂うつな気持ちで目が覚めます",
-    "emptyText": "その言葉に合うものはまだ見つかりませんでした。「不安」「悲しみ」「燃え尽き」など、感情を表す言葉で試してみてください。",
-    "openLabel": "このトラックを開く"
-  },
   "trackProgressBar": {
     "progressLabel": "{{total}}モジュール中{{completed}}完了"
   },

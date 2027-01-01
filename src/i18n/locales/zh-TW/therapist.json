@@ -1418,18 +1418,6 @@
     "addExample": "新增範例客戶",
     "browseConsole": "瀏覽主控台"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "免費版",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "企業版"
-    },
-    "customPrice": "定製",
-    "redirecting": "正在跳轉...",
-    "upgradeToTier": "升級到 {{tier}}",
-    "upgradeBody": "您當前使用的是 <strong>{{current}}</strong> 方案。升級到 <strong>{{target}}</strong> 即可解鎖此功能。"
-  },
   "therapistInsightsView": {
     "title": "洞察",
     "subtitle": "Thera 在您活躍客戶中發現的訊號。輕輕一點即可將其存為私密筆記。",
@@ -2024,10 +2012,6 @@
     "bookFor": "這次療程是為誰預約？",
     "bookForBody": "選擇一位客戶，再挑日期和時間。",
     "bookNoClients": "清單上要先有客戶，才能預約療程。"
-  },
-  "sessionSavingsCard": {
-    "footer": "閱讀這份摘要 = 在療程開始時<1>節省約 {{minutes}} 分鐘</1>。",
-    "hero": "治療師透過閱讀 Theralink 的療程前摘要，而不是要求客戶重新講述，每次療程可節省<1>約 10-15 分鐘</1>。"
   },
   "therapistDataExportCard": {
     "downloadMyData": "下載我的資料",

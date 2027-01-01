@@ -215,12 +215,6 @@
     "showingUpCounts": "Er zijn telt. Je hebt het werk gedaan.",
     "joinCircle": "Deelnemen aan {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Vertel ons wat je op dit moment doormaakt",
-    "placeholder": "Bijvoorbeeld: ik word steeds wakker met angst voor mijn werk",
-    "emptyText": "Nog niets gevonden dat bij die woorden past. Probeer het gevoel te benoemen, zoals angstig, rouwend of opgebrand.",
-    "openLabel": "Open dit traject"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} van {{total}} modules"
   },

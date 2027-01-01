@@ -1634,136 +1634,6 @@
     "subtitlePlain": "Theralinkがあなたについて覚えていること。",
     "editPlain": "編集"
   },
-  "insightsPage": {
-    "pageTitle": "あなたの気づき | Theralink",
-    "pageDescription": "Theralinkがあなたのチェックインから気づいたパターンです。",
-    "heading": "あなたの気づき",
-    "whatWeCanSee": "私たちに見えていること",
-    "intro": "ここにあるものはすべて、あなた自身のチェックインから得られています。推測することはなく、医学的な結論を出すこともありません — これはパターンであり、診断ではありません。",
-    "basedOn": "{{count}}件のチェックインに基づいています",
-    "basedOn_plural": "{{count}}件のチェックインに基づいています",
-    "howWeKnow": "どうやってわかるのか",
-    "notEnoughYet": "まだ十分な材料がありません",
-    "notEnoughDescription": "これまでのチェックインは{{count}}件です。あと数回で、見えてきたことをお伝えできるようになり、数週間後には本当のパターンが見えてきます。",
-    "notEnoughDescription_plural": "これまでのチェックインは{{count}}件です。あと数回で、見えてきたことをお伝えできるようになり、数週間後には本当のパターンが見えてきます。",
-    "checkInNow": "今すぐチェックインする",
-    "nothingNewTitle": "今回、新しくお伝えできることはありません",
-    "nothingNewDescription": "今回は特に目立った変化はありませんでした。それも良い結果です。私たちは、何かをでっち上げるより、何も言わないことを選びます。",
-    "earlyDays": "まだ始まったばかりです — これはパターンというより、単純な描写です。パターンは7回ほどのチェックインのあとから見え始めます。",
-    "seeChanges": "時間とともにどう変化しているかを見る",
-    "confidence": {
-      "early": "初期パターン",
-      "emerging": "新たに現れつつあるパターン",
-      "consistent": "安定したパターン",
-      "description": "説明"
-    },
-    "weekdays": {
-      "0": "日曜日",
-      "1": "月曜日",
-      "2": "火曜日",
-      "3": "水曜日",
-      "4": "木曜日",
-      "5": "金曜日",
-      "6": "土曜日"
-    },
-    "groups": {
-      "baseline": {
-        "label": "あなたの基準値",
-        "blurb": "普段あなたがどのあたりにいるか。"
-      },
-      "change": {
-        "label": "変化したこと",
-        "blurb": "気づく価値のある大きさの変化。"
-      },
-      "pattern": {
-        "label": "パターン",
-        "blurb": "一緒に現れやすいもの。"
-      },
-      "context": {
-        "label": "よく見られること",
-        "blurb": "あなたのチェックインに通底するテーマ。"
-      },
-      "helps": {
-        "label": "役立つこと",
-        "blurb": "後であなたが教えてくれたことから学んだもの。"
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "あなたのいつもの気分",
-        "body": "これまでのチェックインを見ると、あなたの気分は10段階中{{value}}前後で推移する傾向があります。",
-        "evidence": "あなたが記録した{{count}}件の気分評価の平均。"
-      },
-      "baselineStress": {
-        "title": "あなたのいつものストレス",
-        "body": "あなたのストレスは10段階中{{value}}前後で推移する傾向があります。",
-        "evidence": "あなたが記録した{{count}}件のストレス評価の平均。"
-      },
-      "baselineSleep": {
-        "title": "あなたのいつもの睡眠",
-        "body": "あなたは睡眠を5段階中{{value}}前後で評価する傾向があります。",
-        "evidence": "あなたが記録した{{count}}件の睡眠に関する回答の平均。"
-      },
-      "change": {
-        "evidence": "直近の{{recentCount}}件のチェックインを、その前の{{earlierCount}}件と比較しています。",
-        "mood": {
-          "title": "気分に変化がありました",
-          "better": "最近のあなたの気分は以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
-          "harder": "最近のあなたの気分は以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
-        },
-        "stress": {
-          "title": "ストレスに変化がありました",
-          "better": "最近のあなたのストレスは以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
-          "harder": "最近のあなたのストレスは以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
-        },
-        "sleep": {
-          "title": "睡眠に変化がありました",
-          "better": "最近のあなたの睡眠は以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
-          "harder": "最近のあなたの睡眠は以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
-        },
-        "energy": {
-          "title": "エネルギーに変化がありました",
-          "better": "最近のあなたのエネルギーは以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
-          "harder": "最近のあなたのエネルギーは以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "{{day}}は重く感じられる傾向があります",
-        "weekdayBody": "{{day}}はあなたのストレスが（約{{value}}）通常の日（約{{base}}）より高くなる傾向があります。",
-        "weekdayEvidence": "全体平均と比較した、{{day}}の{{count}}件のチェックインに基づいています。",
-        "sleepMoodTitle": "良い睡眠は良い一日とともに現れます",
-        "sleepMoodBody": "睡眠を高く評価した日は、気分も高くなる傾向があります。",
-        "sleepMoodEvidence": "睡眠と気分の両方を記録した{{count}}件のチェックインに基づいています。",
-        "stressEnergyTitle": "高いストレスは低いエネルギーとともに現れます",
-        "stressEnergyBody": "ストレスが高いとき、その日のエネルギーは低くなる傾向があります。",
-        "stressEnergyEvidence": "ストレスとエネルギーの両方を記録した{{count}}件のチェックインに基づいています。"
-      },
-      "context": {
-        "feelingsTitle": "最もよく現れるもの",
-        "feelingsBodySingle": "あなたのチェックインで最もよく現れるのはこれです：{{list}}。",
-        "feelingsBodyMultiple": "あなたのチェックインで最もよく現れるのはこれらです：{{list}}。",
-        "feelingsEvidenceItem": "{{total}}件中{{count}}件のチェックインで「{{tag}}」",
-        "askTitle": "あなたが最もよく求めていること",
-        "askBody": "チェックインの際、あなたが最も頻繁に「役立つ」と言っているのは：{{answer}}です。",
-        "askEvidence": "あなたのチェックインの{{count}}件でこれを選びました。"
-      },
-      "helps": {
-        "feedbackTitle": "提案されたステップの効果",
-        "feedbackBodyPositive": "教えてくれた{{answered}}回のうち{{helpful}}回、提案されたステップが役立ったと答えています。",
-        "feedbackBodyMixed": "教えてくれた{{answered}}回のうち{{helpful}}回、提案されたステップが役立っています — 違うステップを試す価値がありそうです。",
-        "feedbackEvidence": "チェックイン後の「今はどう感じていますか？」への回答に基づいています。",
-        "categoryTitle": "実際にやり遂げているステップの種類",
-        "categoryBody": "あなたは主に{{category}}のステップをやり遂げる傾向があります。",
-        "categoryEvidence": "毎日のフォーカスで{{total}}個中{{done}}個の{{category}}ステップを完了しました。"
-      }
-    }
-  },
-  "therapistSuggestionCard": {
-    "defaultTherapistName": "あなたのセラピスト",
-    "suggestedForYou": "があなたにこれを提案しました",
-    "open": "開く",
-    "markDone": "完了にする"
-  },
   "pendingInvitationsCard": {
     "title_one": "セラピストからの招待があります",
     "title_other": "セラピストからの招待{{count}}件",
@@ -1788,66 +1658,6 @@
     "saving": "保存しています…",
     "updateRating": "評価を更新",
     "submitRating": "評価を送信"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "{{name}}からのメッセージ",
-    "defaultTherapistName": "あなたのセラピスト",
-    "gotIt": "わかりました"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "日々のサポート",
-    "tiles": {
-      "check-in": {
-        "label": "チェックイン",
-        "description": "今の状態を記録する"
-      },
-      "check-in-history": {
-        "label": "履歴",
-        "description": "過去のチェックインを振り返る"
-      },
-      "journal": {
-        "label": "ジャーナル",
-        "description": "今の気持ちを自由に書く"
-      },
-      "evening-ritual": {
-        "label": "一日を締めくくる",
-        "description": "2分間の夜の習慣"
-      },
-      "regulate": {
-        "label": "感情を整える",
-        "description": "呼吸法とグラウンディング"
-      },
-      "cold-reset": {
-        "label": "コールドリセット",
-        "description": "30秒の生理的リセット"
-      },
-      "thera": {
-        "label": "Theraとチャットする",
-        "description": "24時間対応のAIコンパニオン"
-      },
-      "toolkit": {
-        "label": "ツールキット",
-        "description": "エビデンスに基づいたエクササイズと対処スキル"
-      },
-      "find-therapist": {
-        "label": "セラピストを探す",
-        "description": "審査済みの専門家を探す"
-      },
-      "circles": {
-        "label": "サポートサークル",
-        "description": "同じような経験をしている人たちとつながる"
-      },
-      "library": {
-        "label": "ライブラリ",
-        "description": "いつでも読める記事と、じっくり取り組むプログラム。"
-      }
-    },
-    "focusTile": {
-      "dayProgress": "{{total}}日中{{day}}日目 ・ 今日のステップ",
-      "myFocus": "フォーカス：{{area}}",
-      "pickArea": "1つのエリアを選んで、スケジュール付きのプランを作成しましょう。",
-      "setFocus": "フォーカスを設定"
-    }
   },
   "carryingManagerDialog": {
     "title": "あなたが抱えていること",
@@ -1931,107 +1741,6 @@
     "afternoon": "ここでの静かな1分にも意味があります。",
     "evening": "今日がどんな一日でも、ここに下ろしていけます。"
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "リマインドの提案を閉じる",
-    "enabledToastTitle": "リマインドをオンにしました",
-    "enabledToastDescription": "1日1回、やさしいリマインドをお届けします。時間は設定で変更できます。",
-    "title": "毎日リマインドしましょうか？",
-    "description": "定期的にチェックインしていますね。1日1回、静かなリマインドをお送りできます — お願いしない限り、それ以外は送りません。",
-    "turnOn": "リマインドをオンにする",
-    "notNow": "今はしない"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "クイックチェックイン",
-    "faces": {
-      "rough": "つらい",
-      "low": "低調",
-      "okay": "まあまあ",
-      "good": "良い",
-      "great": "とても良い"
-    },
-    "topics": {
-      "work": "仕事",
-      "sleep": "睡眠",
-      "people": "人間関係",
-      "money": "お金",
-      "health": "健康",
-      "nothingSpecific": "特にありません"
-    },
-    "moodPrompt": "今、どんな気持ちですか？",
-    "mindPrompt": "何が心にありますか？",
-    "chooseAtLeastOne": "少なくとも1つ選んでください",
-    "removeTopic": "{{tag}}を削除",
-    "addYourOwn": "自由に追加",
-    "addYourOwnTopicAriaLabel": "自分のトピックを追加",
-    "sleepQuestion": "睡眠はどうでしたか？",
-    "sleepHint": "高いほど良い睡眠です",
-    "sleepOptions": [
-      "とても悪い",
-      "悪い",
-      "まあまあ",
-      "良い",
-      "とても良い"
-    ],
-    "energyQuestion": "今のエネルギー",
-    "energyHint": "高いほどエネルギーがあります",
-    "energyOptions": [
-      "空っぽ",
-      "低い",
-      "安定",
-      "高い",
-      "満ちている"
-    ],
-    "saving": "保存しています…",
-    "logIt": "記録する",
-    "exploreFurther": "もう少し詳しく振り返ってみますか？",
-    "exploreFurtherBody": "フルチェックインではより詳しい情報を記録でき、進捗をより明確に把握できます。",
-    "startFullCheckIn": "フルチェックインを始める",
-    "loggedToast": "記録しました。チェックインありがとうございます。",
-    "sessionExpiredToast": "セッションの更新が必要です。もう一度サインインしてください。",
-    "saveFailedToast": "保存できませんでした。入力内容は残っていますので、もう一度お試しください。",
-    "collapse": "折りたたむ",
-    "addSleepEnergy": "睡眠とエネルギーを記録（任意）",
-    "nextEyebrow": "記録しました。少し自分のための時間を",
-    "nextTitle": "約2分で、少し心を落ち着かせましょう",
-    "nextDismiss": "今はやめておく",
-    "minutes_one": "{{count}}分",
-    "minutes_other": "{{count}}分",
-    "steps": {
-      "breathe": {
-        "title": "呼吸をゆっくり整える",
-        "body": "短く2回吸って、長く1回吐く"
-      },
-      "ground": {
-        "title": "今いる場所に戻る",
-        "body": "目に見えるもの、聞こえる音、触れている感覚に気づく"
-      },
-      "low": {
-        "title": "重い気分を少し軽くする",
-        "body": "今できる、自分への小さく優しい一歩"
-      },
-      "sleep": {
-        "title": "眠る準備をととのえる",
-        "body": "寝る前に、忙しい思考を静かに落ち着かせる"
-      },
-      "overwhelmed": {
-        "title": "負担をひとつ減らす",
-        "body": "ひとつだけ選んで、残りは一度置いておく"
-      },
-      "lonely": {
-        "title": "孤独感をやわらげる",
-        "body": "誰かとのつながりを感じる、優しい方法"
-      },
-      "body": {
-        "title": "からだの様子を感じてみる",
-        "body": "どこに力が入っているかに気づき、ゆるめる"
-      },
-      "savour": {
-        "title": "役に立ったことを書きとめる",
-        "body": "後から思い出せるように、ひとことメモを残す"
-      }
-    },
-    "badge": "簡単チェックイン · 30秒"
-  },
   "savedWorkCard": {
     "title": "あなたの保存済みの取り組み",
     "itemsWaiting_one": "{{count}}件が残っています",
@@ -2076,10 +1785,6 @@
   "sectionHeader": {
     "showLess": "表示を減らす",
     "all": "すべて"
-  },
-  "theraProactiveNudge": {
-    "eyebrow": "Theraより",
-    "dismissAriaLabel": "今はしない"
   },
   "theraPulseCard": {
     "label": "Thera パルス",
@@ -2137,22 +1842,6 @@
         "high": "優しい"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Theralinkからの気づき",
-    "noticedSomething": "気づいたことがあります",
-    "meanings": {
-      "sittingWith": "そのような変化は、少し立ち止まって考える価値があるかもしれません。",
-      "compoundQuietly": "このような習慣は、静かに積み重なっていく傾向があります。",
-      "worthNoticing": "これは気づいておく価値があります。"
-    },
-    "fallbackCta": {
-      "exploreWithThera": "Theraと一緒に見てみる",
-      "openMoment": "この瞬間を開く",
-      "reflectOnThis": "これについて振り返る",
-      "writeAboutThis": "これについて書く"
-    },
-    "notNow": "今はしない"
   },
   "checkinCard": {
     "eveningRitual": "夜の習慣",
@@ -2696,29 +2385,6 @@
       "reachOut": "助けを求めること"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "今週グラウンディングセッションが頻繁にあった",
-      "twoGroundingSessions": "今週2回のグラウンディングセッションがあった",
-      "moodTrendingLower": "気分が低下傾向にある",
-      "stressTrendingUp": "ストレスが上昇傾向にある",
-      "sleepLighter": "睡眠が浅くなっている",
-      "lastCheckInTender": "前回のチェックインは繊細な状態だった",
-      "stressHighLastCheckIn": "前回のチェックインでストレスが高かった",
-      "harderWindow": "これはあなたにとって通常つらい時間帯です"
-    },
-    "suggestion": {
-      "elevatedTitle": "Theraがパターンに気づきました",
-      "elevatedBody": "{{reasons}}。今ここで少しリセットすると、その日の残りが穏やかになりやすいです。",
-      "watchTitle": "そっと様子を伺っています",
-      "watchBodyWithReason": "Theraは{{reason}}に気づきました。プレッシャーはありません、ただそばにいます。",
-      "watchBodyDefault": "少し落ち着きたいときは、Theraがここにいます。",
-      "ctaBreathing": "2分間の呼吸",
-      "ctaCalm": "落ち着きの時間を開く",
-      "ctaWrite": "一行書く",
-      "ctaCheckIn": "クイックチェックイン"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "今日のインスピレーション",
     "quotes": {
@@ -3118,54 +2784,6 @@
       "placeholder": "例：実践できることを教えてくれる人、または主に聞いてくれる人。"
     },
     "unsavedWhat": "このフォームで変更した回答"
-  },
-  "intakeFormCard": {
-    "title": "セラピストがあなたを知る手助けをしましょう",
-    "description": "{{name}}のために、主訴・経歴・目標を記した短いインテークフォームに入力してください。",
-    "start": "インテークフォームを開始",
-    "submittedOn": "インテークフォームは{{date}}に送信されました",
-    "edit": "編集"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "試してみると良いかもしれません",
-    "dismiss": "閉じる",
-    "features": {
-      "library": {
-        "title": "ライブラリを見てみる",
-        "description": "気分、睡眠、自尊心などに関するガイド付きレッスン — 今取り組んでいることに合うトラックを選んでください。",
-        "cta": "ライブラリを見る"
-      },
-      "circles": {
-        "title": "サークルに参加する",
-        "description": "似た状況にある人たちとのモデレーター付き小グループセッション。",
-        "cta": "参加可能なサークルを見る"
-      },
-      "toolkit": {
-        "title": "ツールキットを試す",
-        "description": "不安、考えすぎ、つらい瞬間のための短く実践的なエクササイズ — ひとつ選んで今試してみましょう。",
-        "cta": "ツールキットを開く"
-      },
-      "thera": {
-        "title": "Theraと話す",
-        "description": "TheralinkのAIコンパニオンは、何かを整理したいときいつでもそこにいます。",
-        "cta": "会話を始める"
-      },
-      "wellbeing_goal": {
-        "title": "フォーカス目標を設定する",
-        "description": "取り組む分野を1つ選び、自分の出発点からの実際の変化を追跡しましょう。",
-        "cta": "目標を設定する"
-      },
-      "assessments": {
-        "title": "簡単な評価を受ける",
-        "description": "PHQ-9、GAD-7などで、時間の経過による変化を追う明確な基準が得られます。",
-        "cta": "評価を受ける"
-      },
-      "journal": {
-        "title": "振り返りを書く",
-        "description": "2つの質問からなる長めの日記エントリー — 簡単なチェックインとは異なり、もっと向き合う必要があるときのために。",
-        "cta": "振り返りを書く"
-      }
-    }
   },
   "allToolsHub": {
     "sections": {

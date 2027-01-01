@@ -214,12 +214,6 @@
     "showingUpCounts": "Dranbleiben zählt. Sie haben die Arbeit gemacht.",
     "joinCircle": "{{circleName}} beitreten"
   },
-  "trackFinder": {
-    "heading": "Sagen Sie uns, was Sie gerade beschäftigt",
-    "placeholder": "Zum Beispiel: Ich wache immer wieder mit Angst vor der Arbeit auf",
-    "emptyText": "Zu diesen Worten passt noch nichts. Versuchen Sie, das Gefühl zu benennen, etwa ängstlich, trauernd oder ausgebrannt.",
-    "openLabel": "Diesen Kurs öffnen"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} von {{total}} Modulen"
   },

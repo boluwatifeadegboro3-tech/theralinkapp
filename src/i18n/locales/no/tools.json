@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "Impulssurfingtidtaker",
     "activeTitle": "Impulssurfing",
-    "description": "En trang stiger og går over i løpet av omtrent 15 til 20 minutter. Ri på bølgen i stedet for å handle på den.",
     "whatUrge": "Hvilket sug opplever du?",
     "urgePlaceholder": "f.eks. Sug til å drikke, sug til å scrolle, sug til å isolere…",
-    "howIntenseNow": "Hvor intenst er det akkurat nå? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Nesten umerkelig",
-    "overwhelming": "10. Overveldende",
-    "howItWorksLabel": "Hvordan impulssurfing fungerer:",
     "howItWorksDesc": "Se på trangen som en bølge, uten å kjempe imot eller gi etter. En påminnelse dukker opp hvert 3. minutt. De fleste trang avtar innen 15 minutter.",
     "startSurf": "Start 15-minutters impulssurf",
     "pause": "Pause",
     "resume": "Fortsett",
     "endEarly": "Avslutt tidlig",
-    "postRateTitle": "Etter bølgen. hvor intenst er suget nå?",
-    "surfedFor": "Du surfet i {{time}}. Vurder intensiteten av suget nå.",
-    "gone": "0. Borte",
-    "moveSlider": "Flytt glidebryteren for å vurdere hvordan det føles nå.",
-    "saveFinish": "Lagre og fullfør",
-    "saving": "Lagrer…",
     "surfedTheWave": "Du surfet bølgen.",
-    "intensityDropped": "Trangen sank {{points}} poeng. Du sto den ut.",
     "stayedWithDiscomfort": "Du holdt ut med ubehaget uten å handle på det. Det er øvingen.",
     "startNewSession": "Start en ny sesjon",
     "toastSaved": "Sesjon lagret. bra jobbet",
@@ -2245,12 +2233,7 @@
       "p3": "Observer suget uten å dømme det. Det er informasjon, ikke en kommando.",
       "p4": "Du er forbi halvveis. Mange sug topper mellom 5-10 minutter. Legg merke til om det endrer seg.",
       "p5": "Du er ikke trangen din. Det er rom mellom følelsen og handlingen."
-    },
-    "howToSteps": [
-      "Legg merke til suget uten å handle på det.",
-      "Se det stige, toppe, og passere som en bølge.",
-      "Forbli til stede. De fleste sug mister sin toppintensitet innen omtrent 15 minutter."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Plan for å holde kursen",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Bla gjennom etter hva du går gjennom",
-    "intro": "Velg et tema for å se hvor du skal starte og hvilke øvelser som passer det.",
-    "startNow": "Start med det veiledede øyeblikket",
-    "alsoHelps": "Øvelser som passer",
-    "topics": {
-      "anxiety": "Angst og stress",
-      "low": "Nedstemthet",
-      "overthinking": "Overtenkning",
-      "grounding": "Jording etter traume",
-      "grief": "Sorg og tap",
-      "sleep": "Søvn",
-      "burnout": "Utbrenthet på jobb"
-    },
-    "all": "Alle"
   },
   "guide": {
     "readMore": "Les guiden i Bibliotek: {{title}}"

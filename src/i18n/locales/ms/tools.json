@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "Pemasa Melayari Desakan",
     "activeTitle": "Melayari Desakan",
-    "description": "Desakan memuncak dan berlalu dalam kira-kira 15 hingga 20 minit. Harungi ombaknya dan bukannya bertindak mengikutnya.",
     "whatUrge": "Apakah desakan yang anda alami?",
     "urgePlaceholder": "cth. Desakan untuk minum, desakan untuk menatal, desakan untuk mengasingkan diri…",
-    "howIntenseNow": "Sejauh manakah kuatnya sekarang? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Hampir tidak terasa",
-    "overwhelming": "10. Sangat membebankan",
-    "howItWorksLabel": "Cara melayari desakan berfungsi:",
     "howItWorksDesc": "Perhatikan desakan itu seperti ombak, tanpa melawan atau mengalah. Gesaan muncul setiap 3 minit. Kebanyakan desakan reda dalam 15 minit.",
     "startSurf": "Mulakan melayari desakan 15 minit",
     "pause": "Jeda",
     "resume": "Sambung",
     "endEarly": "Tamatkan awal",
-    "postRateTitle": "Selepas gelombang. Sejauh manakah kuatnya desakan itu sekarang?",
-    "surfedFor": "Anda telah melayari selama {{time}}. Nilaikan intensiti desakan anda sekarang.",
-    "gone": "0. Hilang",
-    "moveSlider": "Gerakkan peluncur untuk menilai bagaimana rasanya sekarang.",
-    "saveFinish": "Simpan & tamat",
-    "saving": "Menyimpan…",
     "surfedTheWave": "Anda telah melayari gelombang itu.",
-    "intensityDropped": "Desakan turun {{points}} mata. Anda berjaya mengharunginya.",
     "stayedWithDiscomfort": "Anda kekal bersama ketidakselesaan itu tanpa bertindak mengikutnya. Itulah latihannya.",
     "startNewSession": "Mulakan sesi baharu",
     "toastSaved": "Sesi disimpan. Syabas",
@@ -2245,12 +2233,7 @@
       "p3": "Perhatikan desakan itu tanpa menghakiminya. Ia ialah maklumat, bukan arahan.",
       "p4": "Anda sudah melepasi separuh jalan. Banyak desakan memuncak antara 5–10 minit. Sedari jika ia sedang berubah.",
       "p5": "Anda bukan desakan anda. Ada ruang antara perasaan dan tindakan."
-    },
-    "howToSteps": [
-      "Sedari desakan itu tanpa bertindak mengikutnya.",
-      "Perhatikan ia meningkat, memuncak dan berlalu seperti gelombang.",
-      "Kekal hadir. Kebanyakan desakan kehilangan intensiti puncaknya dalam kira-kira 15 minit."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Pelan kekal di landasan",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Semak imbas mengikut apa yang anda sedang lalui",
-    "intro": "Pilih topik untuk melihat di mana untuk bermula dan latihan mana yang sesuai dengannya.",
-    "startNow": "Mulakan dengan detik berpandu",
-    "alsoHelps": "Latihan yang sesuai",
-    "topics": {
-      "anxiety": "Kebimbangan dan tekanan",
-      "low": "Mood rendah",
-      "overthinking": "Terlalu berfikir",
-      "grounding": "Membumikan diri selepas trauma",
-      "grief": "Kedukaan dan kehilangan",
-      "sleep": "Tidur",
-      "burnout": "Keletihan melampau di tempat kerja"
-    },
-    "all": "Semua"
   },
   "guide": {
     "readMore": "Baca panduan Perpustakaan: {{title}}"

@@ -16,7 +16,6 @@
     "flagResolvedDescription": "Позначку ризику позначено як вирішену.",
     "genericError": "Помилка",
     "failedToResolveFlag": "Не вдалося вирішити позначку.",
-    "failedToAddStrike": "Не вдалося додати попередження.",
     "alreadyObserving": "Вже спостерігаєте",
     "alreadyObservingDescription": "Ви вже є спостерігачем у цьому колі.",
     "joinedAsObserver": "Приєдналися як спостерігач",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Користувач",
-    "confirmTitle": "Додати попередження",
-    "confirmDescription": "Ви впевнені, що хочете додати попередження користувачу {{name}}? Наразі у нього/неї {{count}} попередження(нь).",
     "cancel": "Скасувати",
     "adding": "Додавання...",
     "strikeCount_few": "{{count}} страйки",

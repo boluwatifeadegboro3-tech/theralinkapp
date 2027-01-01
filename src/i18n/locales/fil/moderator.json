@@ -9,7 +9,6 @@
     "flagResolvedDescription": "Minarkahang naresolba ang risk flag.",
     "genericError": "Error",
     "failedToResolveFlag": "Hindi naresolba ang flag.",
-    "failedToAddStrike": "Hindi naidagdag ang strike.",
     "alreadyObserving": "Nag-o-obserba na",
     "alreadyObservingDescription": "Isa ka nang observer sa circle na ito.",
     "joinedAsObserver": "Sumali bilang observer",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "User",
-    "confirmTitle": "Magdagdag ng Strike",
-    "confirmDescription": "Sigurado ka bang gusto mong magdagdag ng strike kay {{name}}? Sa kasalukuyan ay may {{count}} strike sila.",
     "cancel": "Kanselahin",
     "adding": "Idinadagdag..."
   }

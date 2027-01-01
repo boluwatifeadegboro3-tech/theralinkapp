@@ -1418,18 +1418,6 @@
     "addExample": "Lisää esimerkkiasiakas",
     "browseConsole": "Selaa konsolia"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Maksuton",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Enterprise"
-    },
-    "customPrice": "Mukautettu",
-    "redirecting": "Ohjataan...",
-    "upgradeToTier": "Päivitä tasoon {{tier}}",
-    "upgradeBody": "Käytössäsi on <strong>{{current}}</strong>-tilaus. Päivitä tasoon <strong>{{target}}</strong> avataksesi tämän ominaisuuden."
-  },
   "therapistInsightsView": {
     "title": "Havainnot",
     "subtitle": "Signaalit, jotka Thera on huomannut aktiivisessa asiakaskunnassasi. Tallenna mikä tahansa yksityiseksi muistiinpanoksi yhdellä napautuksella.",
@@ -2024,10 +2012,6 @@
     "bookFor": "Kenelle istunto on?",
     "bookForBody": "Valitse asiakas ja sitten päivä ja aika.",
     "bookNoClients": "Tarvitset luetteloosi asiakkaan ennen kuin voit varata istunnon."
-  },
-  "sessionSavingsCard": {
-    "footer": "Tämän yhteenvedon lukeminen = <1>~{{minutes}} minuuttia säästetty</1> istuntosi alussa.",
-    "hero": "Terapeutit säästävät <1>~10–15 minuuttia</1> istuntoa kohden lukemalla Theralinkin istuntoa edeltävän yhteenvedon sen sijaan, että pyytäisivät asiakkaita kertaamaan."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Lataa tietoni",

@@ -474,12 +474,6 @@
       "verificationSentTitle": "सत्यापन भेजा गया"
     }
   },
-  "tourReplayCard": {
-    "clientDescription": "Theralink का एक वॉकथ्रू: चेक-इन, थेरा, आपके उपकरण, निर्देशित ट्रैक और प्रगति।",
-    "cta": "फिर से टूर लें",
-    "therapistDescription": "आपके कंसोल का एक वॉकथ्रू: ग्राहक, अनुरोध, सत्र, नोट्स, असाइनमेंट और खोजे जाना।",
-    "title": "प्रोडक्ट टूर"
-  },
   "twoStepVerificationCard": {
     "checking": "जांचा जा रहा है…",
     "codeLabel": "6-अंकों का कोड",

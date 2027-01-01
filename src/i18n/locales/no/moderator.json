@@ -9,7 +9,6 @@
     "flagResolvedDescription": "Risikoflagget har blitt markert som løst.",
     "genericError": "Feil",
     "failedToResolveFlag": "Kunne ikke løse flagget.",
-    "failedToAddStrike": "Kunne ikke legge til advarsel.",
     "alreadyObserving": "Observerer allerede",
     "alreadyObservingDescription": "Du er allerede en observatør i denne sirkelen.",
     "joinedAsObserver": "Ble med som observatør",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Bruker",
-    "confirmTitle": "Legg til advarsel",
-    "confirmDescription": "Er du sikker på at du vil legge til en advarsel for {{name}}? De har for øyeblikket {{count}} advarsel(er).",
     "cancel": "Avbryt",
     "adding": "Legger til..."
   }

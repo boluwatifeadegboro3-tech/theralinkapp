@@ -18,10 +18,4 @@ describe('messaging switch and client boundaries', () => {
   it('the status explains a global pause', () => {
     expect(sql).toContain("'therapist_disabled_global'");
   });
-
-  it('My therapist reads boundaries through the function', () => {
-    const src = read('src/components/client/MyTherapistCard.tsx');
-    expect(src).toContain('get_connected_therapist_boundaries');
-    expect(src).not.toMatch(/from\('profiles'\)[\s\S]{0,80}between_session_model/);
-  });
 });

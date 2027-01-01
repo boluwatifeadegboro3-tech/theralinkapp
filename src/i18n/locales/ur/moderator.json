@@ -9,7 +9,6 @@
     "flagResolvedDescription": "خطرے کے نشان کو حل شدہ کے طور پر نشان زد کر دیا گیا ہے۔",
     "genericError": "خرابی",
     "failedToResolveFlag": "نشان حل کرنے میں ناکامی۔",
-    "failedToAddStrike": "اسٹرائیک شامل کرنے میں ناکامی۔",
     "alreadyObserving": "پہلے سے مشاہدہ کر رہے ہیں",
     "alreadyObservingDescription": "آپ اس سرکل میں پہلے سے ایک مشاہدہ کار ہیں۔",
     "joinedAsObserver": "مشاہدہ کار کے طور پر شامل ہو گئے",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "صارف",
-    "confirmTitle": "اسٹرائیک شامل کریں",
-    "confirmDescription": "کیا آپ واقعی {{name}} میں ایک اسٹرائیک شامل کرنا چاہتے ہیں؟ ان کے پاس اس وقت {{count}} اسٹرائیک(س) ہیں۔",
     "cancel": "منسوخ کریں",
     "adding": "شامل ہو رہا ہے..."
   }

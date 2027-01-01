@@ -214,12 +214,6 @@
     "showingUpCounts": "Aparecer já conta. Você fez o trabalho.",
     "joinCircle": "Entrar em {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Conte-nos o que você está passando agora",
-    "placeholder": "Por exemplo: não paro de acordar com pavor do trabalho",
-    "emptyText": "Nada correspondeu a essas palavras ainda. Tente nomear o sentimento, como ansioso, enlutado ou esgotado.",
-    "openLabel": "Abrir esta trilha"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} de {{total}} módulos"
   },

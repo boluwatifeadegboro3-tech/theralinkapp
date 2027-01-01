@@ -2140,26 +2140,14 @@
   "urgeSurfingTimer": {
     "title": "Urge-Surfing-Timer",
     "activeTitle": "Verlangen aussitzen",
-    "description": "Ein Drang steigt an und vergeht in etwa 15 bis 20 Minuten. Reiten Sie die Welle, statt ihr nachzugeben.",
     "whatUrge": "Welches Verlangen erleben Sie gerade?",
     "urgePlaceholder": "z. B. Verlangen zu trinken, zu scrollen, mich zu isolieren…",
-    "howIntenseNow": "Wie stark ist es gerade? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Kaum spürbar",
-    "overwhelming": "10. Überwältigend",
-    "howItWorksLabel": "So funktioniert Urge Surfing:",
     "howItWorksDesc": "Beobachten Sie den Drang wie eine Welle, ohne zu kämpfen oder nachzugeben. Alle 3 Minuten erscheint ein Hinweis. Die meisten Impulse lassen innerhalb von 15 Minuten nach.",
     "startSurf": "15-minütiges Urge Surfing starten",
     "pause": "Pause machen",
     "resume": "Fortsetzen",
     "endEarly": "Vorzeitig beenden",
-    "postRateTitle": "Nach der Welle. wie stark ist das Verlangen jetzt?",
-    "surfedFor": "Sie haben {{time}} durchgehalten. Bewerten Sie jetzt Ihre Verlangensintensität.",
-    "gone": "0. Vorbei",
-    "moveSlider": "Bewegen Sie den Schieberegler, um zu bewerten, wie es sich jetzt anfühlt.",
-    "saveFinish": "Speichern & beenden",
-    "saving": "Wird gespeichert…",
     "surfedTheWave": "Sie haben die Welle durchgesurft.",
-    "intensityDropped": "Der Drang ist um {{points}} Punkte gesunken. Sie haben ihn ausgesessen.",
     "stayedWithDiscomfort": "Sie sind bei dem Unbehagen geblieben, ohne danach zu handeln. Das ist die Übung.",
     "startNewSession": "Eine neue Sitzung starten",
     "toastSaved": "Sitzung gespeichert. gut gemacht",
@@ -2171,12 +2159,7 @@
       "p3": "Beobachten Sie das Verlangen, ohne es zu bewerten. Es ist eine Information, kein Befehl.",
       "p4": "Sie sind über die Hälfte. Viele Verlangen erreichen ihren Höhepunkt zwischen 5–10 Minuten. Achten Sie darauf, ob es sich verändert.",
       "p5": "Sie sind nicht Ihr Drang. Zwischen dem Gefühl und der Handlung liegt Raum."
-    },
-    "howToSteps": [
-      "Nimm den Drang wahr, ohne ihm nachzugeben.",
-      "Beobachte, wie er wie eine Welle steigt, seinen Höhepunkt erreicht und vorbeizieht.",
-      "Bleib präsent – die meisten Drangzustände verlieren ihre Spitzenintensität innerhalb von etwa 15 Minuten."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Plan, um auf Kurs zu bleiben",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Nach dem stöbern, was du gerade erlebst",
-    "intro": "Wähle ein Thema, um zu sehen, wo du anfangen kannst und welche Übungen passen.",
-    "startNow": "Mit dem geführten Moment beginnen",
-    "alsoHelps": "Passende Übungen",
-    "topics": {
-      "anxiety": "Angst und Stress",
-      "low": "Gedrückte Stimmung",
-      "overthinking": "Grübeln",
-      "grounding": "Erdung nach einem Trauma",
-      "grief": "Trauer und Verlust",
-      "sleep": "Schlaf",
-      "burnout": "Burnout im Job"
-    },
-    "all": "Alle"
   },
   "guide": {
     "readMore": "Lies den Ratgeber in der Bibliothek: {{title}}"

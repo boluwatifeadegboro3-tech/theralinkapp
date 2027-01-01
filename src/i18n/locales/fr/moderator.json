@@ -16,7 +16,6 @@
     "flagResolvedDescription": "Le signalement à risque a été marqué comme résolu.",
     "genericError": "Erreur",
     "failedToResolveFlag": "Échec de la résolution du signalement.",
-    "failedToAddStrike": "Échec de l'ajout de l'avertissement.",
     "alreadyObserving": "Déjà en observation",
     "alreadyObservingDescription": "Vous êtes déjà observateur dans ce cercle.",
     "joinedAsObserver": "Rejoint en tant qu'observateur",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Utilisateur",
-    "confirmTitle": "Ajouter un Avertissement",
-    "confirmDescription": "Êtes-vous sûr de vouloir ajouter un avertissement à {{name}} ? Cette personne a actuellement {{count}} avertissement(s).",
     "cancel": "Annuler",
     "adding": "Ajout en cours..."
   }

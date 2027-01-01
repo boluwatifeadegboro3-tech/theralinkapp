@@ -1291,18 +1291,6 @@
     "addFirstClient": "Add your first client",
     "browseAnyway": "Browse the console anyway"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Free",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Enterprise"
-    },
-    "customPrice": "Custom",
-    "redirecting": "Redirecting...",
-    "upgradeToTier": "Upgrade to {{tier}}",
-    "upgradeBody": "You're on the <strong>{{current}}</strong> plan. Upgrade to <strong>{{target}}</strong> to unlock this feature."
-  },
   "therapistInsightsView": {
     "title": "Thera Insights",
     "subtitle": "Signals Thera has noticed across your active caseload. File any as a private note in one tap.",
@@ -1835,10 +1823,6 @@
     "quickNoteShort": "Quick note",
     "newRequests_one": "{{count}} new request waiting for you",
     "newRequests_other": "{{count}} new requests waiting for you"
-  },
-  "sessionSavingsCard": {
-    "footer": "Reading this digest = <1>~{{minutes}} minutes saved</1> at the start of your session.",
-    "hero": "Therapists save <1>~10–15 minutes</1> per session by reading Theralink's before your session digest instead of asking clients to recap."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Download my data",

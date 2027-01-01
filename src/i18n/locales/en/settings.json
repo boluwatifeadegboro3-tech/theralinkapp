@@ -544,12 +544,6 @@
       "resendFailedTitle": "Couldn't resend"
     }
   },
-  "tourReplayCard": {
-    "title": "Product tour",
-    "therapistDescription": "A walkthrough of your console: clients, requests, sessions, notes, assignments and getting discovered.",
-    "clientDescription": "A walkthrough of Theralink: check-ins, Thera, your tools, guided tracks and progress.",
-    "cta": "Take the tour again"
-  },
   "twoStepVerificationCard": {
     "title": "Two-step verification",
     "description": "Add an extra code from an authenticator app on every sign-in. Strongly recommended for therapist accounts.",

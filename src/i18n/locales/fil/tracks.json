@@ -222,12 +222,6 @@
     "showingUpCounts": "Mahalaga ang pagdalo. Ginawa mo ang trabaho.",
     "joinCircle": "Sumali sa {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Sabihin sa amin ang pinagdaraanan mo ngayon",
-    "placeholder": "Halimbawa: Palagi akong nagigising na kinakabahan sa trabaho",
-    "emptyText": "Wala pang tumugma sa mga salitang iyon. Subukang pangalanan ang damdamin, gaya ng balisa, nagdadalamhati o burnout.",
-    "openLabel": "Buksan ang track na ito"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} sa {{total}} module"
   },

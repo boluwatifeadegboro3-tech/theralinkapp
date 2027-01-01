@@ -9,7 +9,6 @@
     "flagResolvedDescription": "Riskilippu on merkitty ratkaistuksi.",
     "genericError": "Virhe",
     "failedToResolveFlag": "Lipun ratkaiseminen epäonnistui.",
-    "failedToAddStrike": "Varoituksen lisääminen epäonnistui.",
     "alreadyObserving": "Tarkkailet jo",
     "alreadyObservingDescription": "Olet jo tarkkailijana tässä piirissä.",
     "joinedAsObserver": "Liityit tarkkailijaksi",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Käyttäjä",
-    "confirmTitle": "Anna varoitus",
-    "confirmDescription": "Haluatko varmasti antaa varoituksen käyttäjälle {{name}}? Hänellä on tällä hetkellä {{count}} varoitus(ta).",
     "cancel": "Peruuta",
     "adding": "Lisätään..."
   }

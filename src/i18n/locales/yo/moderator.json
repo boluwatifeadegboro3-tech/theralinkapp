@@ -9,7 +9,6 @@
     "flagResolvedDescription": "A ti ṣe àmì ewu náà bí ẹni tí ó ti yanjú.",
     "genericError": "Àṣìṣe",
     "failedToResolveFlag": "Kò lè yanjú àmì náà.",
-    "failedToAddStrike": "Kò lè fi ìkìlọ̀ kún.",
     "alreadyObserving": "Ó ti ń ṣàkíyèsí tẹ́lẹ̀",
     "alreadyObservingDescription": "O ti jẹ́ olùṣàkíyèsí nínú àyíká yìí tẹ́lẹ̀.",
     "joinedAsObserver": "Ti dara pọ̀ gẹ́gẹ́ bí olùṣàkíyèsí",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Olùlò",
-    "confirmTitle": "Fi Ìkìlọ̀ Kún",
-    "confirmDescription": "Ṣé ó dá ọ lójú pé o fẹ́ fi ìkìlọ̀ kún {{name}}? Wọ́n ní ìkìlọ̀ {{count}} báyìí.",
     "cancel": "Fagilé",
     "adding": "Ń Fi Kún..."
   }
