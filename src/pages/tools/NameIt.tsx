@@ -1,3 +1,4 @@
+import { finishNeedStep } from '@/lib/needsChoice';
 import { finishFocusStep } from '@/lib/focusActionPlan';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -78,6 +79,7 @@ export default function NameIt() {
   }, [word, done]);
 
   const finish = async () => {
+    finishNeedStep(user?.id);
     if (!user || !word) {
       navigate(returnTo || (await finishFocusStep(searchParams.get('step'), user?.id)) || '/dashboard', { replace: true });
       return;

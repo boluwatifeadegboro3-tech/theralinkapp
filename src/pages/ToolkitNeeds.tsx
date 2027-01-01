@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useTranslation } from 'react-i18next';
@@ -19,12 +19,11 @@ import { findCrisisCountry } from '@/config/crisisResources';
 import { MAX_NEEDS, NEEDS, planForNeeds, type NeedId, type PlannedStep } from '@/config/needs';
 import { emergencyNumberFor, telHref, toCountryCode } from '@/lib/crisisDirectory';
 import { MOMENT_IMAGES } from '@/lib/momentImages';
-import { keepNeeds, readNeeds } from '@/lib/needsChoice';
+import { FeelNow } from '@/components/toolkit/FeelNow';
+import { clearNeeds, keepNeeds, keepNeedSteps, needsProgress, NEEDS_START as START, openNeedStep, readNeeds, stopNeeds } from '@/lib/needsChoice';
 import { canGoBackInApp } from '@/lib/navStack';
 import { withReturnRoute } from '@/lib/returnRoute';
 import { cn } from '@/lib/utils';
-
-const START = '/toolkit/needs/start';
 
 const ICONS: Record<NeedId, LucideIcon> = {
   calm: Activity, sleep: Moon, out: PenLine, understand: Search, say: MessageSquare,
@@ -113,12 +112,12 @@ export default function ToolkitNeeds() {
 
 interface ShownStep { key: string; title: string; meta: string; image: string; to: string }
 
-function Rows({ rows }: { rows: { key: string; title: string; meta?: string; image: string; to: string }[] }) {
+function Rows({ rows, onOpen }: { rows: { key: string; title: string; meta?: string; image: string; to: string }[]; onOpen?: (key: string) => void }) {
   return (
     <ul className="divide-y divide-border/50 overflow-hidden rounded-[22px] border border-card-border bg-card">
       {rows.map((r) => (
         <li key={r.key}>
-          <Link to={r.to} className="flex min-h-[68px] items-center gap-3.5 px-4 py-3 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+          <Link to={r.to} onClick={() => onOpen?.(r.key)} className="flex min-h-[68px] items-center gap-3.5 px-4 py-3 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
             <img src={r.image} alt="" className="h-[46px] w-[46px] shrink-0 rounded-full object-cover" />
             <span className="min-w-0 flex-1">
               <span className="block text-[15px] font-semibold leading-snug text-foreground">{r.title}</span>
@@ -163,7 +162,10 @@ function StaySafe() {
   );
 }
 
-/** Step two: one clear place to start, two to follow, and Thera. */
+/**
+ * Step two: one thing at a time. Each one ends on a button to the next, and
+ * "How do you feel now?" is asked once, after the last.
+ */
 export function ToolkitNeedsStart() {
   const say = useSay();
   const { read } = useReading();
@@ -176,11 +178,8 @@ export function ToolkitNeedsStart() {
   const ids = readNeeds(user?.id);
   const names = useMemo(() => new Set(skills.map((s) => s.name)), [skills]);
 
-  if (!ids.length) return <Navigate to="/toolkit/needs" replace />;
-  if (ids.includes('safe')) return <StaySafe />;
-  const plan = planForNeeds(ids, names);
-  if (!plan) return <Navigate to="/toolkit/needs" replace />;
-
+  const safe = ids.includes('safe');
+  const plan = safe ? null : planForNeeds(ids, names);
   const chosen = NEEDS.filter((n) => ids.includes(n.id));
   const photoFor = (step: PlannedStep) => {
     for (const n of chosen) {
@@ -202,31 +201,55 @@ export function ToolkitNeedsStart() {
     const tool = tools.get(step.id);
     return tool ? { key: tool.id, title: tool.title, meta: `${say('Exercise')} · ${tool.time}`, image, to: withReturnRoute(tool.externalPath ?? `/toolkit?tool=${tool.id}`, START) } : null;
   };
-  const first = show(plan.first);
-  const then = plan.then.map(show).filter((s): s is ShownStep => Boolean(s));
+  const all = plan ? [plan.first, ...plan.then].map(show).filter((s): s is ShownStep => Boolean(s)) : [];
+  // An exercise names what comes after it, so it needs the list as it is shown here.
+  useEffect(() => { keepNeedSteps(user?.id, all.map(({ key, title, to }) => ({ key, title, to }))); });
+  // Back here without finishing: nothing is open any more.
+  useEffect(() => { openNeedStep(user?.id, null); }, [user?.id]);
+  const [stopped, setStopped] = useState(() => needsProgress(user?.id).stopped);
+
+  if (!ids.length) return <Navigate to="/toolkit/needs" replace />;
+  if (safe) return <StaySafe />;
+  if (!all.length) return <Navigate to="/toolkit/needs" replace />;
+
+  const { done } = needsProgress(user?.id);
+  const left = all.filter((s) => !done.includes(s.key));
+  const started = left.length < all.length;
+  if (!left.length || stopped) {
+    return <Frame label={say('How do you feel now?')}><FeelNow userId={user?.id} onLeave={() => { clearNeeds(); navigate('/toolkit', { replace: true }); }} /></Frame>;
+  }
+  const [first, ...then] = left;
+  const open = (key: string) => openNeedStep(user?.id, key);
+  const heading = started ? say('Next') : say('Start here');
 
   return (
-    <Frame label={say('Start here')}>
-      <div className="mb-5 flex items-start gap-3">
+    <Frame label={heading}>
+      {started ? (
+        <div role="progressbar" aria-label={say('Step {{index}} of {{number}}', { index: done.length + 1, number: all.length })} aria-valuemin={1} aria-valuemax={all.length} aria-valuenow={done.length + 1} className="mb-6 flex gap-1.5">
+          {all.map((s, i) => <span key={s.key} className={cn('h-1.5 flex-1 rounded-full', i < done.length ? 'bg-forest' : 'bg-border')} />)}
+        </div>
+      ) : <div className="mb-5 flex items-start gap-3">
         <ul className="flex flex-1 flex-wrap gap-2">
           {chosen.map((n) => <li key={n.id} className="rounded-full bg-sage-pale px-3 py-1.5 text-[13px] font-semibold text-forest">{say(n.label)}</li>)}
         </ul>
         {/* The list is one step back; going there keeps Back simple. */}
         <button type="button" onClick={() => (canGoBackInApp() ? navigate(-1) : navigate('/toolkit/needs', { replace: true }))} className="inline-flex min-h-8 items-center text-sm font-semibold text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{say('Change')}</button>
-      </div>
-      <h1 className="font-display text-[28px] leading-tight text-foreground md:text-4xl">{say('Start here')}</h1>
-      {first && (
-        <Link to={first.to} className="on-photo relative isolate mt-4 flex min-h-[216px] flex-col items-start justify-end overflow-hidden rounded-3xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+      </div>}
+      <h1 className="font-display text-[28px] leading-tight text-foreground md:text-4xl">{heading}</h1>
+        <Link to={first.to} onClick={() => open(first.key)} className="on-photo relative isolate mt-4 flex min-h-[216px] flex-col items-start justify-end overflow-hidden rounded-3xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
           <img src={first.image} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
           <span className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground/85 via-foreground/40 to-foreground/5" aria-hidden="true" />
           <span className="text-[13px] font-semibold text-background">{first.meta}</span>
           <span className="mt-1 font-display text-[25px] leading-tight text-background">{first.title}</span>
           <span className="mt-3 rounded-full bg-card px-6 py-2.5 text-[15px] font-semibold text-foreground">{say('Start')}</span>
         </Link>
-      )}
-      {then.length > 0 && <><h2 className="mb-3 mt-6 text-base font-semibold text-foreground">{say('Then')}</h2><Rows rows={then} /></>}
-      <h2 className="mb-3 mt-6 text-base font-semibold text-foreground">{say('Or')}</h2>
-      <Rows rows={[{ key: 'thera', title: say('Talk it through with Thera'), image: photo('lonely'), to: '/support-chat' }]} />
+      {then.length > 0 && <><h2 className="mb-3 mt-6 text-base font-semibold text-foreground">{say('Then')}</h2><Rows rows={then} onOpen={open} /></>}
+      {started ? (
+        <button type="button" onClick={() => { stopNeeds(user?.id); setStopped(true); }} className="mt-6 min-h-11 text-[15px] font-semibold text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{say('Stop here')}</button>
+      ) : <>
+        <h2 className="mb-3 mt-6 text-base font-semibold text-foreground">{say('Or')}</h2>
+        <Rows rows={[{ key: 'thera', title: say('Talk it through with Thera'), image: photo('lonely'), to: '/support-chat' }]} />
+      </>}
     </Frame>
   );
 }

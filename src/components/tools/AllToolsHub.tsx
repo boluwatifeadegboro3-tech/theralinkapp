@@ -1,3 +1,6 @@
+import { useNeedsRun } from '@/hooks/useNeedsRun';
+import { REAL_EXERCISES } from '@/config/realExercises';
+import { mainButton } from '@/components/layout/StepParts';
 import { useReading } from '@/hooks/useReading';
 import { safeReturnRoute, withReturnRoute } from '@/lib/returnRoute';
 import { canGoBackInApp } from '@/lib/navStack';
@@ -178,7 +181,6 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       if (fromPicker.current) { fromPicker.current = false; setActiveSectionId(null); }
     }
   }), [leaveTool, openedDirectly, returnTo, navigate]);
-  const toolFrame = useMemo(() => ({ setStage: setToolStage, setUnsaved, leave: backFromTool }), [setUnsaved, backFromTool]);
   const sectionReturn = (sectionId: string) => {
     const params = new URLSearchParams(searchParams);
     params.delete('tool');
@@ -297,6 +299,16 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   };
   const activeTool = activeSection && [...activeSection.tools, ...savedOnly].find((t) => t.id === activeToolId);
   const isSavedOnly = savedOnly.some((tl) => tl.id === activeToolId);
+  const whenToUse = activeToolId ? say(toolWhenToUse(activeToolId) ?? '') : '';
+  // One of the things suggested for what someone ticked: finishing it leads to the next, and how they feel is asked after the last.
+  const run = useNeedsRun(activeToolId ?? 'none');
+  const nextLabel = run?.label ?? null;
+  const runGo = run?.go;
+  const goNext = useCallback(() => { if (runGo) leaveTool(runGo); }, [leaveTool, runGo]);
+  const toolFrame = useMemo(() => ({
+    setStage: setToolStage, setUnsaved, leave: backFromTool, whenToUse,
+    next: nextLabel ? { label: nextLabel, go: goNext } : undefined,
+  }), [setUnsaved, backFromTool, whenToUse, nextLabel, goNext]);
   const toolFrameRef = useRef<HTMLDivElement>(null);
   useHideRepeatedToolTitle(toolFrameRef, activeTool?.id);
 
@@ -337,7 +349,6 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       return null;
     }
     const libraryGuide = TOOL_READS[activeTool.id];
-    const whenToUse = say(toolWhenToUse(activeTool.id) ?? '');
     return (
       <div className="space-y-5">
         {(!toolStage || toolStage === 'intro') && <PhotoHeader
@@ -357,15 +368,18 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
             </div>
           }
         />}
-        {whenToUse && (!toolStage || toolStage === 'intro') && (
+        {whenToUse && !toolStage && (
           <p className="px-1 text-[15px] leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">{say('Use it when:')}</span> {whenToUse}</p>
         )}
         <div onInputCapture={keepsNothing(activeTool.id) ? undefined : onInputCapture} ref={toolFrameRef}><ToolFrame.Provider value={toolFrame}>{activeTool.component}</ToolFrame.Provider></div>
         {activeTool.id === 'fear-first-ladder' && <EarlierLadder onOpen={() => leaveTool(() => setActiveToolId('exposure-ladder'))} />}
-        {(!toolStage || toolStage === 'done') && !keepsNothing(activeTool.id) && !isSavedOnly && <div key={activeTool.id} className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+        {nextLabel && (!toolStage || (toolStage === 'done' && !REAL_EXERCISES[activeTool.id])) && (
+          <div className="md:max-w-md"><button type="button" onClick={goNext} className={mainButton}>{nextLabel}</button></div>
+        )}
+        {!run && (!toolStage || toolStage === 'done') && !keepsNothing(activeTool.id) && !isSavedOnly && <div key={activeTool.id} className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
           <ExerciseFeedback onSubmit={(response) => submitToolFeedback(activeTool.id, response)} onComment={(response, comment) => submitToolComment(activeTool.id, response, comment)} />
         </div>}
-        {libraryGuide && (!toolStage || toolStage === 'done') && (
+        {!run && libraryGuide && (!toolStage || toolStage === 'done') && (
           <Link
             to={withReturnRoute(`/library?guide=${libraryGuide.id}`, `/toolkit?tool=${activeTool.id}`)}
             className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"

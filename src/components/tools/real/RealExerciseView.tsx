@@ -170,8 +170,8 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
   );
 
   if (screen.at === 'intro') {
-    const example = steps.filter((s) => s.eg).map((s) => ({ label: s.ask, text: s.eg! }));
-    return <IntroPage why={ex.why} careful={ex.careful} basis={ex.basis} example={example} unsaved={unsaved} onBegin={() => setScreen({ at: 'ask', page: 0 })} />;
+    const eg = (list: AskStep[]) => list.filter((s) => s.eg).map((s) => ({ label: s.ask, text: s.eg! }));
+    return <IntroPage why={ex.why} scene={ex.scene} careful={ex.careful} basis={ex.basis} example={eg(ex.ask.flat())} afterwards={eg((ex.after ?? []).flat())} unsaved={unsaved} onBegin={() => setScreen({ at: 'ask', page: 0 })} />;
   }
 
   if (screen.at === 'ask' || screen.at === 'after') {
@@ -223,7 +223,7 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
         <StepActions>
           {isSaved ? (
             <>
-              <button type="button" onClick={frame.leave} className={mainButton}>{say('Done')}</button>
+              <button type="button" onClick={frame.next?.go ?? frame.leave} className={mainButton}>{frame.next?.label ?? say('Done')}</button>
               <button type="button" onClick={() => setScreen({ at: 'after', page: 0 })} className={quietButton}>{say('I have done it already')}</button>
               <button type="button" onClick={() => void removePlan()} className="min-h-11 text-[15px] text-muted-foreground underline-offset-4 hover:underline">{say('Remove this plan')}</button>
             </>
@@ -251,8 +251,9 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
             : say('Choose smaller things, or something with someone else. If nothing lifts for two weeks, talk to a doctor or therapist.')}
       </NextCard>
       <StepActions>
-        {ex.go && <button type="button" onClick={startAgain} className={mainButton}>{groups ? say('Plan next week') : say('Plan the next one')}</button>}
-        <button type="button" onClick={frame.leave} className={ex.go ? quietButton : mainButton}>{say('Done')}</button>
+        {frame.next && <button type="button" onClick={frame.next.go} className={mainButton}>{frame.next.label}</button>}
+        {ex.go && <button type="button" onClick={startAgain} className={frame.next ? quietButton : mainButton}>{groups ? say('Plan next week') : say('Plan the next one')}</button>}
+        {!frame.next && <button type="button" onClick={frame.leave} className={ex.go ? quietButton : mainButton}>{say('Done')}</button>}
       </StepActions>
     </StepScreen>
   );

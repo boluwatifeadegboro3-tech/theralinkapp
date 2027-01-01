@@ -1,3 +1,4 @@
+import { finishNeedStep } from '@/lib/needsChoice';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -120,6 +121,7 @@ export default function JournalNewEntry() {
       rememberFromText({ text: `${finalTitle}\n\n${trimmed}`, source_type: 'journal' });
       triggerIntelligenceUpdate();
       toast({ title: priorCount && priorCount > 0 ? t('journalNewEntryPage.putDownWellDone') : t('journalNewEntryPage.niceStart') });
+      finishNeedStep(user.id);
       const returnTo = searchParams.get('returnTo');
       navigate(returnTo || '/history', { replace: true });
     } catch (err: any) {

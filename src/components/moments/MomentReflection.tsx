@@ -1,4 +1,7 @@
 import { AnotherMoment } from './AnotherMoment';
+import { mainButton } from '@/components/layout/StepParts';
+import { useNeedsRun } from '@/hooks/useNeedsRun';
+import { cn } from '@/lib/utils';
 import { useReading } from '@/hooks/useReading';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
@@ -373,6 +376,23 @@ export function MomentReflection({
     submittingRef.current = false;
   };
 
+  // One of several things suggested together: what was done is kept, and how
+  // they feel is asked once, after the last one.
+  const run = useNeedsRun();
+  const goOn = async () => {
+    if (!run || !user || submittingRef.current) return;
+    submittingRef.current = true;
+    setSubmitting(true);
+    setReflectionError(false);
+    const result = await saveMomentCheckIn({ userId: user.id, momentType: momentId, freeText: theraRef, triggerText }).catch((error: unknown) => ({ error }));
+    submittingRef.current = false;
+    setSubmitting(false);
+    if (result.error) { setReflectionError(true); return; }
+    if (engaged) void logCompletion({ actionTitle: momentLabel, actionSource: 'moment', sourceId: momentId, checkinId: null, focusArea: momentId, route: `/moments/${momentId.replace(/_/g, '-')}` }).catch(() => {});
+    clearMomentState(user.id, location.pathname);
+    run.go();
+  };
+
   const tryAgain = () => {
     setAnswered(null);
   };
@@ -420,6 +440,16 @@ export function MomentReflection({
 
   if (guestEnd) {
     return <GuestMomentEnd momentId={momentId} answer={guestEnd} engaged={engaged} did={sessionDetail?.did ?? []} answers={wroteLines.length ? wroteLines : ownWords ? [{ label: say('What I wrote'), value: ownWords }] : []} />;
+  }
+
+  if (run && user) {
+    return (
+      <div className="mx-auto mb-2 mt-10 max-w-md px-4 text-center">
+        <p className="font-display text-2xl text-foreground">{say('That one is done')}</p>
+        {reflectionError && <p role="alert" className="mt-3 text-sm text-destructive">{say('This could not be saved. Please try again.')}</p>}
+        <button type="button" disabled={submitting} onClick={() => void goOn()} className={cn(mainButton, 'mt-6')}>{run.label}</button>
+      </div>
+    );
   }
 
   if (!settled) {

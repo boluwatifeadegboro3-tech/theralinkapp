@@ -13,6 +13,10 @@ export interface ToolFrameValue {
   leave: () => void;
   /** Tells the Toolkit there are answers that are not saved yet. */
   setUnsaved: (unsaved: boolean) => void;
+  /** When to use the open exercise, in the person's language. */
+  whenToUse?: string;
+  /** Set while someone goes through what was suggested for their needs: the way on, instead of Done. */
+  next?: { label: string; go: () => void };
 }
 
 const NONE: ToolFrameValue = { setStage: () => {}, leave: () => {}, setUnsaved: () => {} };

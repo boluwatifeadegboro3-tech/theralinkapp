@@ -8,6 +8,7 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'ask-for-what-you-need',
     toolType: 'ask_for_what_you_need',
     why: 'People often miss a hint, and then you feel hurt that they missed it. A clear request gives them a real chance to say yes.',
+    scene: 'Ada and her husband look at their phones all through dinner. She misses talking to him, but she has only sighed about it.',
     careful: AFRAID,
     basis: 'Assertiveness training, and the asking skills taught in DBT',
     ask: [
