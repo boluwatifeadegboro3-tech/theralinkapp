@@ -11,6 +11,7 @@ export interface MonthEntry { id: string; at: string; mood: number | null; feeli
   kind?: 'check_in' | 'journal' | 'moment' | 'reflection' | 'evening_ritual';
   title?: string | null;
   /** Each question with what they answered, when it was kept. */ turns?: { question: string; answer: string }[];
+  /** What they wrote about what set it off. */ trigger?: string | null;
   /** How they said they felt afterwards: better, same or worse. */ after?: string | null;
   /** Their words may mean they are in danger. */ risk?: boolean }
 export interface MonthAction { id: string; at: string; title: string; source: string | null; helped: boolean | null; route?: string | null; /** What they wrote about it. */ said?: string | null }

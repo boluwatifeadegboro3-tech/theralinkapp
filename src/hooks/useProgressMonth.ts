@@ -53,6 +53,7 @@ export function useProgressMonth(month: string) {
           kind: historyEntryKind(r),
           title: r.title,
           turns: turnsOf(r.additional_notes),
+          trigger: r.trigger_text,
           after: r.helped_response,
         };
       });

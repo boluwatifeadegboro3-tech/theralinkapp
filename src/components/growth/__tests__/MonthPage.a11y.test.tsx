@@ -51,7 +51,7 @@ describe('Progress', () => {
   it('shows every question and answer, and a Moment once with what was written in it', async () => {
     const day = (h: number) => new Date(2026, 11, 2, h).toISOString();
     const both: MonthEntry[] = [
-      { id: 'm', at: day(19), mood: null, feelings: [], words: 'Was I rude · Nobody else is replaying it', moment: 'Overthinking', kind: 'moment', after: 'better', turns: [{ question: 'What keeps going round?', answer: 'Was I rude' }] },
+      { id: 'm', at: day(19), mood: null, feelings: [], words: 'Was I rude · Nobody else is replaying it', moment: 'Overthinking', kind: 'moment', trigger: 'Saying no at work', after: 'better', turns: [{ question: 'What keeps going round?', answer: 'Was I rude' }] },
       { id: 'c', at: day(8), mood: 8, feelings: [], words: 'I told her.', moment: null, kind: 'check_in', turns: [{ question: 'How did it go?', answer: 'I told her.' }, { question: 'What did she say?', answer: 'Monday was fine.' }] },
     ];
     const did: MonthAction[] = [{ id: 'y', at: day(19), title: 'Overthinking', source: 'moment', helped: true }];
@@ -60,6 +60,7 @@ describe('Progress', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['The day in short', 'Check-in', 'The Overthinking Moment']);
     expect(screen.getByText('Monday was fine.')).toBeInTheDocument();
     expect(screen.getByText('What keeps going round?')).toBeInTheDocument();
+    expect(screen.getByText('Saying no at work')).toBeInTheDocument();
     expect(screen.getByText('Afterwards you said: Better')).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });

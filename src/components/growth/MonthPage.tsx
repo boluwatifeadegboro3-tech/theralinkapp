@@ -139,6 +139,8 @@ const AFTER = ['better', 'same', 'worse'];
 function DayEntry({ e, feelings }: { e: MonthEntry; feelings: boolean }) {
   const say = useSay();
   const { t } = useTranslation(['dashboard', 'moments']);
+  // What set it off is asked at the end of a Moment, apart from its own questions.
+  const trigger = e.trigger?.trim();
   const title = e.moment ? say(nameOf(e.moment, 'moment')) : e.title?.trim() || historyKindLabel(t, e.kind ?? 'check_in');
   return (
     <article className={CARD}>
@@ -154,6 +156,7 @@ function DayEntry({ e, feelings }: { e: MonthEntry; feelings: boolean }) {
           ))}
         </dl>
       ) : e.words && <p className="mt-3 whitespace-pre-line break-words font-display text-[18px] leading-relaxed text-foreground">{e.words}</p>}
+      {trigger && (e.turns?.length ? !e.turns.some((x) => x.answer.trim() === trigger) : trigger !== e.words) && <p className="mt-3 whitespace-pre-line break-words font-display text-[18px] leading-relaxed text-foreground">{trigger}</p>}
       {e.after && AFTER.includes(e.after) && <p className="mt-4 text-[15px] font-semibold text-forest dark:text-foreground">{say('Afterwards you said: {{answer}}', { answer: t(`moments:reflection.${e.after}`) })}</p>}
       <Link to={`/journal/entry/${e.id}`} aria-label={`${say('Open it')}: ${title}`} className="mt-2 inline-flex min-h-11 items-center text-[15px] font-semibold text-forest hover:underline dark:text-foreground">{say('Open it')}</Link>
     </article>
