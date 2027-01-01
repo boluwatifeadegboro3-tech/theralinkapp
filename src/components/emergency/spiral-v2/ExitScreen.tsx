@@ -1,18 +1,10 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
 import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
-
-const MOTIVATIONAL_MESSAGES = [
-  "You just did something brave.",
-  "Coming back from a spiral takes real strength.",
-  "You chose yourself today. That matters.",
-  "You showed up for yourself. that's not nothing.",
-  "The hardest part is behind you now.",
-];
 
 interface ExitScreenProps {
   onClose: () => void;
@@ -21,9 +13,6 @@ interface ExitScreenProps {
 export function ExitScreen({ onClose }: ExitScreenProps) {
   const say = useSay();
   const { t } = useTranslation('emergency');
-  const [message] = useState(
-    () => MOTIVATIONAL_MESSAGES[Math.floor(Math.random() * MOTIVATIONAL_MESSAGES.length)]
-  );
   const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
@@ -52,16 +41,7 @@ export function ExitScreen({ onClose }: ExitScreenProps) {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="text-xl text-foreground font-light mb-3"
-      >
-        {message}
-      </motion.p>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-        className="text-sm text-muted-foreground mb-8"
+        className="text-xl text-foreground font-light mb-8"
       >
         {say('This moment passed. The next one is yours.')}
       </motion.p>

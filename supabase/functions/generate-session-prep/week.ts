@@ -42,6 +42,8 @@ export interface WeekInput {
   since: string;
   now?: string;
   timeZone?: string | null;
+  /** How day labels are written; the therapist's language. */
+  locale?: string;
 }
 
 /**
@@ -76,7 +78,7 @@ export function safeTimeZone(tz: unknown): string {
 }
 
 const dayKey = (at: string | number, tz: string) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(at));
-const labelOf = (key: string) => new Date(`${key}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
+const labelOf = (key: string, locale = 'en-GB') => new Date(`${key}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
 const partOfDay = (at: string, tz: string) => {
   const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hourCycle: 'h23' }).format(new Date(at)));
   return h < 5 ? 'Night' : h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : h < 22 ? 'Evening' : 'Night';
@@ -123,7 +125,7 @@ export function buildWeek(input: WeekInput): Week {
     .sort((a, b) => +new Date(a[at] as string) - +new Date(b[at] as string));
   const dayOf = (at: string) => {
     const key = dayKey(at, tz);
-    if (!days.has(key)) days.set(key, { label: labelOf(key), entries: [], felt: [], body: [], tried: [], after: [] });
+    if (!days.has(key)) days.set(key, { label: labelOf(key, input.locale), entries: [], felt: [], body: [], tried: [], after: [] });
     return days.get(key)!;
   };
   const add = (day: WeekDay, e: WeekEntry) => {

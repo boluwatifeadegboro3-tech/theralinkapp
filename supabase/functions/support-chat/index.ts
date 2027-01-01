@@ -11,7 +11,7 @@ import { verifyJwt } from "../_shared/auth.ts";
 // used by generate-focus-plan and tool-entry-next-step.
 import { scanLatestTurn } from "../_shared/risk-keywords.ts";
 import { buildCrisisReply } from "../_shared/crisis-reply.ts";
-import { LANGUAGE_NAMES } from "../_shared/language-names.ts";
+import { LANGUAGE_NAMES, knownLanguage } from "../_shared/language-names.ts";
 
 // Real Toolkit exercise ids Thera may deep-link a suggestion chip to (see
 // "## Suggestion chips" in SYSTEM_PROMPT below). Kept in sync with the
@@ -280,8 +280,7 @@ serve(async (req) => {
     const mode = rawMode === 'listen' || rawMode === 'sort' || rawMode === 'calm' ? rawMode : null;
     // Browsers send regional or unusual codes (en-GB, zh-Hant-TW, cimode).
     // Normalise to a supported base code instead of rejecting the message.
-    const baseLang = typeof rawLanguage === 'string' ? rawLanguage.slice(0, 20).split(/[-_]/)[0].toLowerCase() : '';
-    const language = Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, baseLang) ? baseLang : 'en';
+    const language = knownLanguage(typeof rawLanguage === 'string' ? rawLanguage : null) ?? 'en';
     
     // Input validation
     if (!Array.isArray(messages)) {
@@ -975,8 +974,8 @@ Your job here is to listen first. Reflect what they seem to be feeling in their 
     }
     
     // Add language instruction for non-English
-    const langName = LANGUAGE_NAMES[language] || language || "English";
-    if (language && language !== 'en') {
+    const langName = LANGUAGE_NAMES[language];
+    if (language !== 'en') {
       systemPrompt += `\n\n## Language
 **Important**: Respond entirely in ${langName}. Keep your warm, supportive tone. just in ${langName}.`;
     }

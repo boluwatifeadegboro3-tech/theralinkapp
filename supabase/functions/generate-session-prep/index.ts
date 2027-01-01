@@ -2,9 +2,11 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { verifyJwt } from "../_shared/auth.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
-import { BRIEF_SYSTEM_PROMPT, buildFallbackBrief, findHardToSay, type BriefDataset } from "./brief.ts";
+import { BRIEF_LANGUAGE_SCOPE, BRIEF_SYSTEM_PROMPT, buildFallbackBrief, findHardToSay, type BriefDataset } from "./brief.ts";
 import { buildWeek, checkInWords, exerciseWords, feelingsOf, safeTimeZone, summaryStart } from "./week.ts";
 import { privateClientDetails } from "../_shared/client-private-details.ts";
+import { buildLanguageInstruction, knownLanguage } from "../_shared/language-names.ts";
+import { voiceInLanguage } from "../_shared/email-voice.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -55,11 +57,11 @@ function compactText(value: unknown, max = 280): string {
   return text.length > max ? `${text.slice(0, max).trim()}…` : text;
 }
 
-function dateIn(value: string | null | undefined, timeZone: string): string {
+function dateIn(value: string | null | undefined, timeZone: string, locale: string): string {
   if (!value) return 'Unknown date';
   // A plain date has no time zone; a moment in time is shown on the client's own day.
   const zone = value.length <= 10 ? 'UTC' : timeZone;
-  return new Date(value).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone }).replace(',', '');
+  return new Date(value).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone }).replace(',', '');
 }
 
 Deno.serve(async (req) => {
@@ -92,6 +94,8 @@ Deno.serve(async (req) => {
 
     const body = await req.json().catch(() => ({}));
     const clientId = typeof body.clientId === 'string' ? body.clientId.trim() : '';
+    const language = knownLanguage(body.language) ?? 'en';
+    const locale = language === 'en' ? 'en-GB' : language;
     const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     if (!clientId || !UUID_RE.test(clientId)) {
       return json({ error: 'Valid client ID required' }, 400);
@@ -193,7 +197,7 @@ Deno.serve(async (req) => {
     }
 
     const timeZone = safeTimeZone(profile?.timezone);
-    const dateOnly = (value: string | null | undefined) => dateIn(value, timeZone);
+    const dateOnly = (value: string | null | undefined) => dateIn(value, timeZone, locale);
     const assignments = assignmentsRes.data || [];
     const notes = notesRes.data || [];
     const sessions = sessionsRes.data || [];
@@ -255,7 +259,7 @@ Deno.serve(async (req) => {
     const today = new Date().toISOString().slice(0, 10);
     const sinceDate = new Date(sinceLastSession);
     const assignmentsSince = assignments.filter((a: any) => new Date(a.created_at) >= sinceDate || a.status !== 'completed');
-    const week = buildWeek({ checkIns, reflections, writing: moments, tools, assignments, since: sinceLastSession, timeZone });
+    const week = buildWeek({ checkIns, reflections, writing: moments, tools, assignments, since: sinceLastSession, timeZone, locale });
     const dataset: BriefDataset = {
       week,
       client: {
@@ -323,7 +327,7 @@ Deno.serve(async (req) => {
     };
 
     dataset.hardToSay = findHardToSay(dataset.inTheirWords);
-    const systemPrompt = BRIEF_SYSTEM_PROMPT;
+    const systemPrompt = BRIEF_SYSTEM_PROMPT + buildLanguageInstruction(language, BRIEF_LANGUAGE_SCOPE);
 
     const userPrompt = `Write the pre-session brief from this dataset. Everything dated before the last session is background only.${lastCompletedSession ? '' : ' They have not had a session on Theralink yet: the time covered starts with the first thing the client shared. Do not say "since the last session" or "since we last met".'}
 
@@ -357,7 +361,13 @@ ${JSON.stringify({ ...dataset, week: { days: week.days, covered: week.overview }
     if (!summary) summary = await askModel('google/gemini-2.5-flash', 5000);
 
     // Written straight from the records when no usable AI reply is available, so the therapist always has the evidence.
-    if (!/points to talk about/i.test(summary) || !/since last session/i.test(summary)) summary = buildFallbackBrief(dataset);
+    if (!/points to talk about/i.test(summary) || !/since last session/i.test(summary)) {
+      if (language !== 'en') {
+        dataset.practices.titles = assignmentsSince.map((a: any) => String(a.title));
+        dataset.practices.overdueTitles = assignmentsSince.filter((a: any) => a.status !== 'completed' && !a.completed_at && a.due_date && String(a.due_date).slice(0, 10) < today).map((a: any) => String(a.title));
+      }
+      summary = buildFallbackBrief(dataset, voiceInLanguage(language).say);
+    }
 
     await supabase.from('audit_logs').insert({
       table_name: 'therapist_session_prep',

@@ -1,3 +1,4 @@
+import { stepAreaLabel } from '@/lib/lifeExperiences';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Check } from 'lucide-react';
@@ -26,7 +27,7 @@ export default function FocusAction() {
           </Button>
         ) : (
           <section className="mt-8 space-y-5">
-            {action.concern && <p className="eyebrow text-primary">{action.concern}</p>}
+            {action.concern && <p className="eyebrow text-primary">{stepAreaLabel(t, action.concern)}</p>}
             <h1 className="font-display text-2xl text-foreground">{action.title}</h1>
             <p className="whitespace-pre-wrap text-base leading-7 text-foreground">{action.body}</p>
             {action.reason && <p className="text-sm leading-6 text-muted-foreground">{action.reason}</p>}

@@ -28,7 +28,7 @@ function emailTexts(): string[] {
   for (const entry of readdirSync(FUNCTIONS, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || !/\.tsx?$/.test(entry.name) || /email-words|\/mcp$/.test(entry.parentPath)) continue;
     const source = readFileSync(join(entry.parentPath, entry.name), 'utf8');
-    if (!/email-say|email-reader|INVITATIONS|STORED_WORDING/.test(source) && entry.name !== 'email-say.ts') continue;
+    if (!/email-say|email-reader|email-voice|INVITATIONS|STORED_WORDING/.test(source) && entry.name !== 'email-say.ts') continue;
     visit(ts.createSourceFile(entry.name, source, ts.ScriptTarget.Latest, true, entry.name.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS));
   }
   return [...found];

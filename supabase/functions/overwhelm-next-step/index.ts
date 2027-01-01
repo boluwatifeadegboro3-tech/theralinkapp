@@ -5,7 +5,7 @@
 // question back. Deterministic fallback so it always resolves.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { verifyJwt } from "../_shared/auth.ts";
-import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { buildLanguageInstruction, knownLanguage } from "../_shared/language-names.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 
@@ -122,8 +122,10 @@ const FALLBACK_TEXT: Record<string, { stepWithPick: (pick: string) => string; st
   },
 };
 
-function fallback(items: string[], language?: string): { pick: string; step: string; why: string } {
-  const texts = FALLBACK_TEXT[language ?? ""] ?? FALLBACK_TEXT.en;
+function fallback(items: string[], language?: string): { pick?: string; step?: string; why?: string } {
+  // Without ready words in their language the app shows its own, already translated.
+  const texts = FALLBACK_TEXT[knownLanguage(language) ?? "en"];
+  if (!texts) return {};
   const pick = items[0] ?? "";
   return {
     pick,
@@ -238,7 +240,7 @@ Deno.serve(async (req) => {
         ? {
             pick: String(parsed.pick ?? items[0]).slice(0, 200),
             step: String(parsed.step).slice(0, 300),
-            why: String(parsed.why ?? fallback(items, language).why).slice(0, 200),
+            why: String(parsed.why ?? fallback(items, language).why ?? "").slice(0, 200),
           }
         : fallback(items, language);
 

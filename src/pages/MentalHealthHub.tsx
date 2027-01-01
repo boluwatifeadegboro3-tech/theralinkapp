@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, ChevronDown, Search } from 'lucide-react';
@@ -19,6 +20,7 @@ const FIRST_AREAS = 6;
  */
 export default function MentalHealthHub() {
   const say = useSay();
+  const { read, peek } = useReading();
   usePageMeta({ title: META.title, description: META.description });
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const [query, setQuery] = useState('');
@@ -32,8 +34,8 @@ export default function MentalHealthHub() {
       ...GUIDE_QUESTIONS,
       ...GUIDE_AREAS.flatMap(({ topics }) => topics),
     ];
-    return all.filter((g) => g.title.toLowerCase().includes(q)).slice(0, 12);
-  }, [q]);
+    return all.filter((g) => `${g.title} ${peek(g.title)}`.toLowerCase().includes(q)).slice(0, 12);
+  }, [q, peek]);
 
   const questions = allQuestions ? GUIDE_QUESTIONS : GUIDE_QUESTIONS.slice(0, FIRST_QUESTIONS);
   const shownAreas = allAreas ? GUIDE_AREAS : GUIDE_AREAS.slice(0, FIRST_AREAS);
@@ -90,7 +92,7 @@ export default function MentalHealthHub() {
               {results.length ? (
                 <ul className="mt-3.5 grid gap-2.5">
                   {results.map((g) => (
-                    <li key={g.id}><Link to={`/library/${g.id}`} className={row}>{g.title}<ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /></Link></li>
+                    <li key={g.id}><Link to={`/library/${g.id}`} className={row}>{read(g.title)}<ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /></Link></li>
                   ))}
                 </ul>
               ) : (
@@ -103,7 +105,7 @@ export default function MentalHealthHub() {
                 <h2 id="mh-common" className="font-display text-2xl text-foreground md:text-3xl">{withParts(say('Most <em>read</em>'), { em: (words) => <span className="italic font-light text-[#4b7a63]">{words}</span> })}</h2>
                 <ul className="mt-3.5 grid gap-2.5 md:grid-cols-2">
                   {questions.map((g) => (
-                    <li key={g.id}><Link to={`/library/${g.id}`} className={row}>{g.title}<ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /></Link></li>
+                    <li key={g.id}><Link to={`/library/${g.id}`} className={row}>{read(g.title)}<ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /></Link></li>
                   ))}
                 </ul>
                 {GUIDE_QUESTIONS.length > FIRST_QUESTIONS && (
@@ -121,15 +123,15 @@ export default function MentalHealthHub() {
                   {shownAreas.map(({ area, topics }, i) => (
                     <details key={area.id} className={`group ${i ? 'border-t border-border/60' : ''}`}>
                       <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-4 text-[15px] text-foreground hover:bg-muted/30 [&::-webkit-details-marker]:hidden">
-                        <span className="flex-1">{area.title}</span>
-                        <span className="text-[12.5px] text-muted-foreground">{topics.length} {topics.length === 1 ? 'guide' : 'guides'}</span>
+                        <span className="flex-1">{say(area.title)}</span>
+                        <span className="text-[12.5px] text-muted-foreground">{topics.length}</span>
                         <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
                       </summary>
                       <ul className="bg-muted/30 px-4">
                         {topics.map((t, j) => (
                           <li key={t.id} className={j ? 'border-t border-border/50' : ''}>
                             <Link to={`/library/${t.id}`} className="flex items-center justify-between gap-3 py-3 text-[14px] text-forest hover:underline">
-                              {t.title}<ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              {peek(t.title)}<ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             </Link>
                           </li>
                         ))}

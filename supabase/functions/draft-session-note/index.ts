@@ -2,6 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
 import { privateClientDetails } from "../_shared/client-private-details.ts";
+import { buildLanguageInstruction } from "../_shared/language-names.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -52,7 +53,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { clientId, sessionType, themes, previousNotes, format } = await req.json();
+    const { clientId, sessionType, themes, previousNotes, format, language } = await req.json();
     const wantsSoap = format === 'soap';
 
     if (!clientId) {
@@ -146,7 +147,7 @@ ${wantsSoap ? 'Return the SOAP JSON object now.' : 'Write the session note now:'
       model: 'openai/gpt-5-mini',
       service_tier: 'priority',
       messages: [
-        { role: 'system', content: systemPrompt },
+        { role: 'system', content: systemPrompt + buildLanguageInstruction(language, wantsSoap ? 'Keep the four JSON keys in English. Keep quotes as the client wrote them.' : 'Keep quotes as the client wrote them.') },
         { role: 'user', content: userPrompt },
       ],
       max_completion_tokens: 900,

@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +16,7 @@ import { useSay } from '@/i18n/plain';
 /** ACT defusion: place each thought on a leaf and watch it float away. */
 export function LeavesOnAStream() {
   const say = useSay();
+  const { read } = useReading();
   const { user } = useAuth();
   const [text, setText] = useState('');
   const [leaves, setLeaves] = useState<{ id: number; text: string }[]>([]);
@@ -42,7 +44,7 @@ export function LeavesOnAStream() {
     import('@/lib/memory').then(({ rememberFromText }) =>
       rememberFromText({ text: `Noticed and let pass: ${released.join('; ')}`, source_type: 'tool_entry' })
     );
-    notifySaved('Leaves on a stream saved');
+    notifySaved(say('Leaves on a stream'));
     setReleased([]);
   };
 
@@ -56,12 +58,12 @@ export function LeavesOnAStream() {
         <CardContent className="space-y-5">
           <ToolHowToCard
             howTo={{
-              summary: 'You are not trying to get rid of thoughts, only to watch them pass.',
+              summary: read('You are not trying to get rid of thoughts, only to watch them pass.'),
               steps: [
-                'Breathe slowly and picture a gentle stream.',
-                'When a thought shows up, type it in a few words.',
-                'Tap Place on a leaf and watch it drift away.',
-                'If the same thought returns, that is fine. Place it again.',
+                read('Breathe slowly and picture a gentle stream.'),
+                read('When a thought shows up, type it in a few words.'),
+                read('Tap Place on a leaf and watch it drift away.'),
+                read('If the same thought returns, that is fine. Place it again.'),
               ],
             }}
           />

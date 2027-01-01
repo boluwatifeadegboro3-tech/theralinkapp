@@ -27,15 +27,6 @@ const MODELS = [
 const PER_PERSON_HOUR = 120;
 const EVERYONE_DAY = 6000;
 
-const NAMES: Record<string, string> = {
-  ...LANGUAGE_NAMES,
-  pt: "Brazilian Portuguese",
-  "pt-PT": "European Portuguese",
-  zh: "Simplified Chinese",
-  "zh-TW": "Traditional Chinese as written in Taiwan",
-  no: "Norwegian Bokmål",
-};
-
 const system = (name: string) => `You translate a mental wellbeing library from English into ${name}. Readers may be anxious, low or in distress.
 
 You receive one title, paragraph or list item as JSON {"text": "..."}. Return JSON {"translation": "..."} with its translation.
@@ -61,7 +52,7 @@ Deno.serve(async (req) => {
     if (!auth.user) return json({ error: "Please sign in." }, 401);
 
     const body = await req.json().catch(() => null);
-    if (!validRequest(body) || !Object.prototype.hasOwnProperty.call(NAMES, body.language) || body.language === "en") {
+    if (!validRequest(body) || !Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, body.language) || body.language === "en") {
       return json({ error: "Invalid request." }, 400);
     }
     const { language, texts } = body;
@@ -102,7 +93,7 @@ Deno.serve(async (req) => {
           ...MODELS[used],
           temperature: 0.2,
           messages: [
-            { role: "system", content: system(NAMES[language]) },
+            { role: "system", content: system(LANGUAGE_NAMES[language]) },
             { role: "user", content: JSON.stringify({ text: texts[i] }) },
           ],
           response_format: { type: "json_object" },

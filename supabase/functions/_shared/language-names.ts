@@ -1,20 +1,19 @@
 // Locale code -> English display name, shared by every edge function that
 // needs to instruct an AI model to respond in the user's selected language.
 //
-// Mirrors src/lib/languages.ts's `name` field (Deno _shared files aren't
-// importable into the Vite client bundle, so this copy is kept in sync by
-// hand — update both together, same pattern as risk-keywords.ts /
-// src/lib/riskDetection.ts).
+// One entry for every language in src/lib/languages.ts (a test compares them),
+// named closely enough that a model writes the right kind of it.
 export const LANGUAGE_NAMES: Record<string, string> = {
   en: "English",
   es: "Spanish",
   fr: "French",
-  pt: "Portuguese",
+  pt: "Brazilian Portuguese",
+  "pt-PT": "European Portuguese",
   de: "German",
   ar: "Arabic",
   he: "Hebrew",
-  zh: "Chinese",
-  "zh-TW": "Chinese (Traditional)",
+  zh: "Simplified Chinese",
+  "zh-TW": "Traditional Chinese as written in Taiwan",
   hi: "Hindi",
   ja: "Japanese",
   ko: "Korean",
@@ -34,7 +33,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   ig: "Igbo",
   ha: "Hausa",
   sv: "Swedish",
-  no: "Norwegian",
+  no: "Norwegian Bokmål",
   da: "Danish",
   fi: "Finnish",
   el: "Greek",
@@ -46,15 +45,20 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   ta: "Tamil",
 };
 
+/** Devices name some of our languages differently, as in src/lib/languages.ts. */
+const DEVICE_NAMES: Record<string, string> = { nb: "no", nn: "no", tl: "fil", iw: "he", in: "id" };
+
 /**
  * The known code behind the one the app sent: a device may say "fr-FR" or
- * "pt-PT", which are read as "fr" and "pt". Null when it is not one of ours.
+ * "nb-NO", which are read as "fr" and "no". Null when it is not one of ours.
  */
 export function knownLanguage(code?: string | null): string | null {
   if (typeof code !== "string" || !code) return null;
-  const known = (value: string) => Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, value);
-  const base = code.split("-")[0].toLowerCase();
-  return known(code) ? code : known(base) ? base : null;
+  const parts = code.slice(0, 35).toLowerCase().split(/[-_]/);
+  if (parts[0] === "zh" && parts.some((part) => ["tw", "hk", "mo", "hant"].includes(part))) return "zh-TW";
+  if (parts[0] === "pt" && parts.includes("pt", 1)) return "pt-PT";
+  const base = DEVICE_NAMES[parts[0]] ?? parts[0];
+  return Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, base) ? base : null;
 }
 
 /**

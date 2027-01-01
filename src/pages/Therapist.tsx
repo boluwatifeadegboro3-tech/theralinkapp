@@ -99,7 +99,7 @@ export default function Therapist() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
-  const { t } = useTranslation('therapist');
+  const { t, i18n } = useTranslation('therapist');
   const reduceMotion = useReducedMotion();
 
   const {
@@ -806,7 +806,7 @@ export default function Therapist() {
       const { data: sessionData } = await supabase.auth.getSession();
       const freshToken = sessionData?.session?.access_token;
       const { data, error } = await supabase.functions.invoke('generate-session-prep', {
-        body: { clientId },
+        body: { clientId, language: i18n.language },
         headers: freshToken ? { Authorization: `Bearer ${freshToken}` } : undefined,
       });
       if (error) throw error;
@@ -842,7 +842,7 @@ export default function Therapist() {
     } finally {
       setPrepLoading(false);
     }
-  }, [toast, t]);
+  }, [toast, t, i18n.language]);
 
   // eslint-disable-next-line react-hooks/preserve-manual-memoization -- same root cause as the suppressed call site above (line ~170): this callback is invoked from an effect declared earlier in the file, so it can't be added to that effect's own deps array without a forward-reference ReferenceError at runtime (deps arrays are evaluated eagerly, unlike effect bodies). Verified: adding it there throws immediately on render.
   const handleSessionPrepClientSelect = useCallback((clientId: string) => {
