@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import { FileText } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
@@ -11,6 +9,9 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { PlanGoals } from './PlanGoals';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
+import { format } from '@/lib/dateFormat';
+import { notifyChangeFailed } from '@/lib/notifyChangeFailed';
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { useSay } from '@/i18n/plain';
 
 const FIELDS = [
@@ -20,16 +21,24 @@ const FIELDS = [
   { key: 'between_sessions', label: 'Between sessions', placeholder: 'e.g. Worry Tree on hard evenings, daily check-in' },
 ] as const;
 type FieldKey = (typeof FIELDS)[number]['key'];
-type Plan = Record<FieldKey, string> & { review_date: string; shared_with_client: boolean };
+type RowKey = FieldKey | 'review_date';
+type Plan = Record<RowKey, string> & { shared_with_client: boolean };
 const EMPTY: Plan = { presenting_concerns: '', goals: '', approach: '', between_sessions: '', review_date: '', shared_with_client: false };
 
-/** Personal treatment plan for one client; the client sees it only once shared. */
+const dayOf = (date: string) => { const [y, m, d] = date.split('-').map(Number); return new Date(y, m - 1, d); };
+
+/**
+ * Personal treatment plan for one client, read first: each part shows its words
+ * and opens to be written on its own. The client sees it only once shared.
+ */
 export function TreatmentPlanEditor({ therapistId, clientId, clientName, onDirtyChange }: { therapistId: string; clientId: string; clientName: string; /** Says whether the plan was changed and not saved, so leaving can ask first. */ onDirtyChange?: (dirty: boolean) => void }) {
   const say = useSay();
   const { toast } = useToast();
   const [plan, setPlan] = useState<Plan>(EMPTY);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
+  // Parts open for writing, each with its own words until saved.
+  const [drafts, setDrafts] = useState<Partial<Record<RowKey, string>>>({});
+  const [saving, setSaving] = useState<RowKey | 'share' | null>(null);
   // A first plan can start from the client's own intake answers, word for word.
   const [intakeDraft, setIntakeDraft] = useState<{ concerns: string; goals: string } | null>(null);
 
@@ -63,74 +72,112 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName, onDirty
     return () => { alive = false; };
   }, [therapistId, clientId, attempt, setLoadFailed]);
 
-  const edit = (next: Plan) => { setPlan(next); onDirtyChange?.(true); };
+  const dirty = (Object.keys(drafts) as RowKey[]).some((k) => drafts[k] !== plan[k]);
+  useEffect(() => { onDirtyChange?.(dirty); }, [dirty, onDirtyChange]);
 
-  const save = async () => {
-    setSaving(true);
-    const { error } = await supabase.from('therapist_treatment_plans').upsert({
-      therapist_user_id: therapistId, client_user_id: clientId,
-      ...plan, review_date: plan.review_date || null,
-    }, { onConflict: 'therapist_user_id,client_user_id' });
-    setSaving(false);
-    if (!error) onDirtyChange?.(false);
-    toast(error
-      ? { title: say("Couldn't save the plan"), description: say('Your text is still here. Please try again.'), variant: 'destructive' }
-      : { title: plan.shared_with_client ? say('Plan saved and shared with {{clientName}}', { clientName }) : say('Plan saved (private to you)') });
+  const write = (key: RowKey, value: string) => setDrafts((d) => ({ ...d, [key]: value }));
+  const close = (key: RowKey) => setDrafts((d) => { const next = { ...d }; delete next[key]; return next; });
+
+  /** Sends only what changed, so saving one part never touches another. */
+  const store = async (patch: Partial<Record<RowKey, string | null>> & { shared_with_client?: boolean }) => {
+    const { error } = await supabase.from('therapist_treatment_plans')
+      .upsert({ therapist_user_id: therapistId, client_user_id: clientId, ...patch }, { onConflict: 'therapist_user_id,client_user_id' });
+    return !error;
   };
 
+  const save = async (key: RowKey) => {
+    const value = (drafts[key] ?? '').trim();
+    setSaving(key);
+    const ok = await store({ [key]: key === 'review_date' ? value || null : value });
+    setSaving(null);
+    if (!ok) { notifySaveFailed(); return; }
+    setPlan((p) => ({ ...p, [key]: value }));
+    close(key);
+    toast({ title: say('Saved') });
+  };
+
+  const share = async (on: boolean) => {
+    setSaving('share');
+    setPlan((p) => ({ ...p, shared_with_client: on }));
+    const ok = await store({ shared_with_client: on });
+    setSaving(null);
+    if (ok) return;
+    setPlan((p) => ({ ...p, shared_with_client: !on }));
+    notifyChangeFailed();
+  };
+
+  const rows: { key: RowKey; label: string; placeholder?: string }[] = [
+    // Goals are tracked in the list below; the old free-text goals only show if there are any.
+    ...FIELDS.filter((f) => f.key !== 'goals' || plan.goals.trim() || drafts.goals !== undefined),
+    { key: 'review_date', label: 'Next review' },
+  ];
+
   return (
-    <section className="min-w-0 border-b border-border pb-10" aria-labelledby="treatment-plan-heading">
-      <div className="mb-6 flex items-start gap-3">
-        <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-primary" aria-hidden="true" /></span>
-        <div className="pt-0.5">
-          <h4 id="treatment-plan-heading" className="text-base font-semibold text-foreground">{say('Treatment plan')}</h4>
-          <p className="mt-0.5 text-[13px] text-muted-foreground">{say('{{clientName}} only sees it when you share it.', { clientName })}</p>
-        </div>
-      </div>
+    <section className="min-w-0 space-y-7 pb-4" aria-labelledby="treatment-plan-heading">
+      <h2 id="treatment-plan-heading" className="px-1 font-display text-[26px] leading-tight text-foreground">{say('Treatment plan')}</h2>
       {loading ? <BrandLoader /> : loadFailed ? <LoadFailed onRetry={retry} /> : (
-        <div className="space-y-7">
+        <>
           {intakeDraft && (
-            <div className="rounded-[20px] border border-card-border bg-card p-5" role="region" aria-labelledby="tp-intake-title">
-              <div className="flex items-center justify-between gap-3">
-                <h5 id="tp-intake-title" className="text-[15px] font-semibold text-foreground">{say('Start from their intake?')}</h5>
-                <span className="rounded-full bg-sage-pale px-2.5 py-0.5 text-[11.5px] font-bold text-forest">{say('Draft')}</span>
-              </div>
-              {intakeDraft.concerns && (<>
-                <p className="mt-3 text-[12.5px] text-muted-foreground">{say('What we are working on')}</p>
-                <p className="mt-1 rounded-xl bg-muted/60 px-3 py-2.5 text-[14px] leading-relaxed text-foreground">{intakeDraft.concerns}</p>
-              </>)}
-              {intakeDraft.goals && (<>
-                <p className="mt-3 text-[12.5px] text-muted-foreground">{say('Their goals, in their words')}</p>
-                <p className="mt-1 rounded-xl bg-muted/60 px-3 py-2.5 text-[14px] leading-relaxed text-foreground">{intakeDraft.goals}</p>
-              </>)}
-              <p className="mt-3 text-[12.5px] text-muted-foreground">{say("Taken only from {{clientName}}'s intake answers. Nothing is saved until you edit and save it.", { clientName })}</p>
-              <div className="mt-4 flex flex-wrap justify-end gap-2">
-                <Button variant="outline" className="h-10 rounded-full" onClick={() => setIntakeDraft(null)}>{say('Start blank')}</Button>
-                <Button className="h-10 rounded-full" onClick={() => { edit({ ...plan, presenting_concerns: intakeDraft.concerns, goals: intakeDraft.goals }); setIntakeDraft(null); }}>{say('Use and edit')}</Button>
+            <div className="rounded-[20px] bg-sage-pale p-5" role="region" aria-labelledby="tp-intake-title">
+              <h3 id="tp-intake-title" className="font-sans text-[16px] font-semibold text-forest">{say('Start from their intake?')}</h3>
+              {[{ label: 'What we are working on', text: intakeDraft.concerns }, { label: 'Their goals, in their words', text: intakeDraft.goals }].filter((x) => x.text).map((x) => (
+                <div key={x.label} className="mt-3">
+                  <p className="text-[13px] text-foreground/75">{say(x.label)}</p>
+                  <p className="mt-0.5 font-display text-[16.5px] leading-relaxed text-foreground">{x.text}</p>
+                </div>
+              ))}
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button className="h-11 rounded-full px-5" onClick={() => {
+                  setDrafts((d) => ({ ...d, ...(intakeDraft.concerns && { presenting_concerns: intakeDraft.concerns }), ...(intakeDraft.goals && { goals: intakeDraft.goals }) }));
+                  setIntakeDraft(null);
+                }}>{say('Use and edit')}</Button>
+                <Button variant="ghost" className="h-11 rounded-full px-5" onClick={() => setIntakeDraft(null)}>{say('Start blank')}</Button>
               </div>
             </div>
           )}
-          {/* Goals are tracked in the list below; the old free-text goals box only shows if it already holds text. */}
-          {FIELDS.filter((f) => f.key !== 'goals' || plan.goals.trim()).map((f) => (
-            <div key={f.key} className="space-y-2">
-              <Label htmlFor={`tp-${f.key}`}>{say(f.label)}</Label>
-              <Textarea id={`tp-${f.key}`} rows={3} maxLength={4000} value={plan[f.key]} placeholder={say(f.placeholder)}
-                onChange={(e) => edit({ ...plan, [f.key]: e.target.value })} className="text-sm resize-none" />
-            </div>
-          ))}
-          <div className="border-t border-border pt-7">
-            <PlanGoals therapistId={therapistId} clientId={clientId} />
+
+          <div className="divide-y divide-border overflow-hidden rounded-[20px] border border-card-border bg-card">
+            {rows.map((r) => {
+              const draft = drafts[r.key];
+              const id = `tp-${r.key}`;
+              if (draft !== undefined) {
+                return (
+                  <form key={r.key} className="px-5 py-5" onSubmit={(e) => { e.preventDefault(); void save(r.key); }}>
+                    <label htmlFor={id} className="text-[14px] font-semibold text-foreground">{say(r.label)}</label>
+                    {r.key === 'review_date'
+                      ? <Input id={id} type="date" autoFocus value={draft} onChange={(e) => write(r.key, e.target.value)} className="mt-2 h-12 w-52 text-[16px]" />
+                      : <Textarea id={id} rows={4} maxLength={4000} autoFocus value={draft} placeholder={r.placeholder && say(r.placeholder)} onChange={(e) => write(r.key, e.target.value)} className="mt-2 resize-none text-[16px] leading-relaxed" />}
+                    <div className="mt-3 flex gap-2">
+                      <Button type="submit" disabled={saving === r.key} className="h-11 rounded-full px-6">{saving === r.key ? say('Saving…') : say('Save')}</Button>
+                      <Button type="button" variant="ghost" className="h-11 rounded-full px-5" onClick={() => close(r.key)}>{say('Cancel')}</Button>
+                    </div>
+                  </form>
+                );
+              }
+              const words = plan[r.key].trim();
+              return (
+                <button key={r.key} type="button" onClick={() => write(r.key, plan[r.key])}
+                  className="flex min-h-[60px] w-full items-start justify-between gap-4 px-5 py-4 text-left hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                  <span className="min-w-0">
+                    <span className={words ? 'block text-[13.5px] text-muted-foreground' : 'block text-[16px] text-foreground'}>{say(r.label)}</span>
+                    {words && <span className="mt-1 block whitespace-pre-line break-words text-[16px] leading-relaxed text-foreground">{r.key === 'review_date' ? format(dayOf(words), 'd MMM yyyy') : words}</span>}
+                  </span>
+                  <span className="shrink-0 text-[14.5px] font-semibold text-forest">{words ? say('Edit') : say('Add')}</span>
+                </button>
+              );
+            })}
           </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="tp-review">{say('Next review')}</Label>
-            <Input id="tp-review" type="date" value={plan.review_date} onChange={(e) => edit({ ...plan, review_date: e.target.value })} className="h-11 w-48" />
+
+          <PlanGoals therapistId={therapistId} clientId={clientId} />
+
+          <div className="flex min-h-[64px] items-center justify-between gap-4 rounded-[20px] border border-card-border bg-card px-5 py-4">
+            <span>
+              <label htmlFor="tp-share" className="block text-[16px] font-medium text-foreground">{say('Share with {{clientName}}', { clientName })}</label>
+              <span id="tp-share-note" className="mt-0.5 block text-[13.5px] text-muted-foreground">{say('{{clientName}} only sees it when you share it.', { clientName })}</span>
+            </span>
+            <Switch id="tp-share" aria-describedby="tp-share-note" checked={plan.shared_with_client} disabled={saving === 'share'} onCheckedChange={(v) => void share(v)} />
           </div>
-          <div className="flex min-h-[56px] items-center justify-between gap-3 rounded-xl border border-border px-4 py-3">
-            <Label htmlFor="tp-share" className="text-sm">{say('Share with {{clientName}}', { clientName })}</Label>
-            <Switch id="tp-share" checked={plan.shared_with_client} onCheckedChange={(v) => edit({ ...plan, shared_with_client: v })} />
-          </div>
-          <Button onClick={save} disabled={saving} className="h-11 px-6">{saving ? say('Saving…') : say('Save plan')}</Button>
-        </div>
+        </>
       )}
     </section>
   );
