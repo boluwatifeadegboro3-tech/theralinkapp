@@ -44,7 +44,7 @@ Notice what is in the way. Is it fear, tiredness, not knowing, or practical barr
 
 Make the first step tiny. Choose something you can do in five or ten minutes, such as writing down three options, sending one email, or reading one article.
 
-Track what you do. The activity log in the Toolkit can help you see links between what you do and how you feel.
+Notice what you do. "Plan one lifting activity a day" in the Toolkit can help you see links between what you do and how you feel.
 
 Change your environment. A walk, a different room, or a new routine can shake things up.
 

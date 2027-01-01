@@ -174,8 +174,8 @@ export const MOMENT_VARIANTS: Record<string, (StepVariant[] | undefined)[]> = {
      v('Your next step', 'Is there anything to repair? If not, what would help you let go?', { placeholder: 'What would help is…' })],
   ],
   tearful: [
-    [v('Tears are okay', 'Crying is how the body releases stress. You do not need to stop it.'),
-     v('Let it move through', 'Say: "This is a wave. It will pass."')],
+    [v('Tears are okay', "You don't need to stop crying, or explain it."),
+     v('Let it move through', 'Say: "This is a wave. I can let it come and go."')],
     [v('Slow, when you can', 'When the tears ease, breathe out a little longer than in.'),
      v('Hand on your heart', 'Rest a hand on your heart and breathe with it.')],
     [v('Look after yourself', 'Wrap yourself in something warm, or wash your face with cool water.'),

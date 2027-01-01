@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { LoadFailed } from '@/components/common/LoadFailed';
+import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { mainButton, NextCard, quietButton, StepActions } from '@/components/layout/StepParts';
 import { REAL_EXERCISES, type AskStep, type RealExercise } from '@/config/realExercises';
 import { useReading } from '@/hooks/useReading';
@@ -198,6 +199,7 @@ function Exercise({ ex, title }: { ex: RealExercise; title: string }) {
     const reminder = at === 'after' && page === 0 && !each ? lines(ex.go!.rows.slice(0, 1))[0] : undefined;
     return (
       <StepScreen onBack={back} at={page} of={pages.length} title={lists ? say('What could you do this week?') : read(first.ask)}>
+        {ex.careful && ex.carefulFirst && at === 'ask' && page === 0 && <p role="note" className="mt-3 rounded-[18px] border border-destructive/25 bg-destructive/[0.06] px-4 py-3 text-[15.5px] leading-relaxed text-foreground">{read(ex.careful)} <Link to="/get-help" className="font-semibold text-destructive underline underline-offset-4">{say('Get help now')}</Link></p>}
         {lists && <p className="mt-2 text-[16px] text-muted-foreground">{say('Small enough for a bad day.')}</p>}
         {reminder && <p className="mt-3 break-words rounded-[18px] bg-card px-4 py-3.5 text-[15.5px] leading-relaxed text-foreground"><span className="block text-[14px] text-muted-foreground">{reminder.label}</span>{reminder.text}</p>}
         {lists ? asked.map((s) => field(s, false)) : <>{field(first, true)}{rest.map((s) => field(s, false))}</>}

@@ -62,7 +62,7 @@ export const SEARCH_PHRASE_GUIDES_2: LibraryGuide[] = [
     references: ['Mind. Dissociation and depersonalisation. https://www.mind.org.uk', 'van der Kolk, B. (2014). The Body Keeps the Score. Viking.'],
     tryIt: { label: 'Try the "I feel numb" Moment', to: '/moments/numb' },
     sections: [
-      { heading: 'Numbness is a protective response', body: 'When stress, grief or pain has been too much for too long, the mind can turn the volume down on all feelings. It is a way of coping, not a sign that something is broken in you.' },
+      { heading: 'Numbness is a protective response', body: 'When stress, grief or pain has been too much for too long, the mind can turn the volume down on all feelings. It can be a way of coping. It can also have a medical cause, so tell a doctor if it lasts.' },
       { heading: 'What can cause it', body: '- Long periods of stress or burnout.\n- Grief or a shock.\n- Depression, which often feels more empty than sad.\n- Past difficult experiences that are being stirred up.\n- Some medicines, including some antidepressants.\n- Not enough sleep.' },
       { heading: 'Gentle ways to reconnect', body: '- Use your senses: hold something cold, eat something with a strong taste, step outside.\n- Move your body a little: a short walk, stretching.\n- Notice any small preference, like which song or which mug, and follow it.\n- Spend time with someone safe, even without talking.' },
       { heading: 'Do not force big feelings', body: 'Trying hard to feel something often makes numbness stronger. Small, ordinary moments of noticing are enough. Feelings usually return gradually as the pressure eases.' },

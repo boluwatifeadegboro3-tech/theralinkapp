@@ -179,22 +179,6 @@ const FIRST_SEARCH_PHRASE_GUIDES: LibraryGuide[] = [
     ],
   },
   {
-    id: 'how-to-get-motivated-when-depressed',
-    category: 'mood',
-    title: 'How to get motivated when you feel low',
-    summary: 'When everything feels flat, waiting for motivation rarely works. Small actions first, feelings later, gently and without pressure.',
-    minutes: 6,
-    references: ['Martell, C. R., Dimidjian, S., & Herman-Dunn, R. (2010). Behavioral Activation for Depression. Guilford Press.', 'NHS. Low mood and depression. https://www.nhs.uk'],
-    sections: [
-      { heading: 'Why motivation disappears', body: 'Low mood often drains energy and interest. Things that used to feel good feel flat, so you do less, which can make mood lower still. It is not laziness. It is a common pattern.' },
-      { heading: 'Action before motivation', body: 'An approach called behavioural activation works by doing small, chosen activities before you feel like it. Motivation often follows action rather than coming first.' },
-      { heading: 'How to start small', body: '- Choose one tiny task: brush your teeth, open a window, step outside for two minutes.\n- Mix routine tasks with small enjoyable or meaningful ones.\n- Plan the time you will do it, then do just the first step.\n- Notice afterwards how you feel, even if the change is small.' },
-      { heading: 'Be fair to yourself', body: 'On hard days, getting out of bed and eating may be the achievement. Measure against what is realistic today, not your best days.' },
-      { heading: 'A small step for today', body: 'Write down one five-minute activity for later today, set a reminder, and do only the first part.' },
-      { heading: 'When to look for more support', body: `If low mood lasts most days for two weeks or more, talk to a GP, doctor or therapist. ${HELP}` },
-    ],
-  },
-  {
     id: 'how-to-deal-with-burnout',
     category: 'burnout',
     title: 'How to recover from burnout',
@@ -299,11 +283,6 @@ const FIRST_FAQ: Record<string, { q: string; a: string }[]> = {
     { q: 'What is an example of a healthy boundary?', a: '"I do not answer work messages after 7pm" or "I can stay for an hour, then I need to go." A boundary describes what you will do.' },
     { q: 'How do I set boundaries without feeling guilty?', a: 'Keep it short and kind, expect some discomfort, and remember the guilt is usually from breaking an old habit.' },
     { q: 'What if someone ignores my boundaries?', a: 'Repeat it calmly and follow through on what you said you would do. Repeated disregard is worth taking seriously.' },
-  ],
-  'how-to-get-motivated-when-depressed': [
-    { q: 'Why can I not get motivated when depressed?', a: 'Depression lowers energy and the sense of reward, so motivation often comes after action rather than before it.' },
-    { q: 'What is behavioural activation?', a: 'It is a proven approach where you schedule small, meaningful activities, even without motivation, to gradually lift mood.' },
-    { q: 'When should I get help for depression?', a: 'If low mood, loss of interest and low energy last more than two weeks, talk to a doctor or therapist.' },
   ],
   'how-to-deal-with-burnout': [
     { q: 'What are the signs of burnout?', a: 'Exhaustion, feeling detached or cynical about work, and feeling less effective, usually after long periods of stress.' },

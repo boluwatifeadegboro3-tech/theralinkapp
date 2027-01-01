@@ -1,4 +1,4 @@
-import { appLanguageOf } from '@/lib/languages';
+import { keepPlanWords, planInLanguage, planLanguage } from '@/lib/focusPlanWords';
 import { invokeFn } from "@/lib/invokeFn";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -98,12 +98,39 @@ const planCache = new PersistedPlanCache();
 const planFetchedAt = new Map<string, number>();
 const PLAN_FRESH_MS = 60_000;
 /** Asks for today's steps. The call answers with an error instead of throwing, so an empty answer counts as a failure too. */
-async function makePlan(body: Record<string, unknown>): Promise<FocusRecommendation[]> {
+async function makePlan(body: Record<string, unknown>, translatedFrom?: FocusRecommendation[]): Promise<FocusRecommendation[]> {
   const { data, error } = await invokeFn("generate-focus-plan", body);
   if (error) throw error;
-  const rows = (data as { recommendations?: FocusRecommendation[] } | null)?.recommendations;
+  const answer = data as { recommendations?: FocusRecommendation[]; translated?: boolean } | null;
+  const rows = answer?.recommendations;
   if (!rows?.length) throw new Error("No steps came back");
-  return sortRecs(rows);
+  const sorted = sortRecs(rows);
+  const owner = (rows[0] as { user_id?: string }).user_id;
+  if (owner) keepPlanWords(owner, todayISO(), sorted, answer?.translated ? translatedFrom : undefined);
+  return sorted;
+}
+
+/* One request per language at a time: the language screen starts it, and
+ * Today's focus waits for the same answer instead of asking again. */
+const inLanguage = new Map<string, Promise<FocusRecommendation[]>>();
+function planFor(userId: string, language: string, body: Record<string, unknown>, from?: FocusRecommendation[]) {
+  const key = `${userId}:${todayISO()}:${planLanguage(language)}`;
+  const running = inLanguage.get(key);
+  if (running) return running;
+  const started = makePlan({ ...body, language }, from).finally(() => inLanguage.delete(key));
+  inLanguage.set(key, started);
+  return started;
+}
+
+/** Called as soon as a language is chosen, so today's steps are ready in it by the time they are seen. */
+export async function prepareFocusPlan(userId: string, language: string): Promise<void> {
+  const today = todayISO();
+  const now = planCache.get(planCacheKey(userId, today));
+  if (!now?.length || isFocusPlanDirty(today) || focusRegenInFlight() || planInLanguage(userId, today, now, language)) return;
+  try {
+    const fresh = await planFor(userId, language, { force: false, local_hour: new Date().getHours() }, now);
+    planCache.set(planCacheKey(userId, today), fresh);
+  } catch { /* Today's focus asks again when it opens */ }
 }
 
 function planCacheKey(userId: string, date: string) {
@@ -152,18 +179,14 @@ export function useFocusActionPlan() {
       await pending;
     }
     const dirty = isFocusPlanDirty(today);
-    const hit = planCache.get(planCacheKey(user.id, today));
+    const found = planCache.get(planCacheKey(user.id, today));
     // A cached/persisted plan generated in a different language than the app
     // is currently showing is stale, even if it's otherwise fresh for today —
     // treat it the same as no plan so it gets regenerated instead of shown
-    // in the wrong language.
-    // Compare base languages: "en-GB" and "en" are the same plan, otherwise
-    // every visit looked stale and the steps were regenerated.
-    const base = (l?: string | null) => appLanguageOf(l).replace("en-US", "en");
-    const matchesLanguage = (rows: FocusRecommendation[]) =>
-      rows.every((r) => base(r.language) === base(i18n.language));
+    // in the wrong language, unless this device already has its words in that language.
+    const hit = found && planInLanguage(user.id, today, found, i18n.language);
     // Cache hit — render instantly, refresh quietly in the background.
-    if (hit?.length && !dirty && matchesLanguage(hit)) {
+    if (hit?.length && !dirty) {
       setState({ data: hit, loading: false, generating: false });
       const fetchedAt = planFetchedAt.get(planCacheKey(user.id, today)) ?? 0;
       if (Date.now() - fetchedAt < PLAN_FRESH_MS) return;
@@ -171,18 +194,16 @@ export function useFocusActionPlan() {
       setState((s) => ({ ...s, loading: true, failed: false }));
     }
 
-    const { data } = await supabase
-      .from("focus_recommendations" as any)
-      .select("*")
-      .eq("user_id", user.id)
-      .eq("focus_date", today);
+    const [{ data }, { data: prof }] = await Promise.all([
+      supabase.from("focus_recommendations" as any).select("*").eq("user_id", user.id).eq("focus_date", today),
+      supabase.from("profiles").select("life_experiences, custom_focus_areas").eq("id", user.id).maybeSingle(),
+    ]);
 
     const rows = ((data as any) ?? []) as FocusRecommendation[];
     // A saved plan missing any selected focus area is incomplete: regenerate
     // (the incomplete steps stay on screen until the full plan arrives).
     let incomplete = false;
     if (rows.length > 0) {
-      const { data: prof } = await supabase.from("profiles").select("life_experiences, custom_focus_areas").eq("id", user.id).maybeSingle();
       const le = ((prof as any)?.life_experiences ?? []) as any[];
       const ids: string[] = le.flatMap((g) => (typeof g === "string" ? [g] : Array.isArray(g?.items) ? g.items : []));
       const wanted = [...ids, ...(((prof as any)?.custom_focus_areas ?? []) as string[])]
@@ -194,8 +215,11 @@ export function useFocusActionPlan() {
     // Any persisted plan for today is the plan. Plans are now sized by how
     // many focus areas the user carries, so a count test caused needless
     // regeneration (and the card briefly emptying) on short plans.
-    if (rows.length > 0 && !incomplete && !dirty && matchesLanguage(rows)) {
-      const sorted = sortRecs(rows);
+    const readable = planInLanguage(user.id, today, rows, i18n.language);
+    if (rows.length > 0 && !incomplete && !dirty && readable) {
+      const sorted = sortRecs(readable);
+      // What is stored stays as it is on the server: its words decide whether the kept ones still fit.
+      keepPlanWords(user.id, today, readable === rows ? rows : []);
       planCache.set(planCacheKey(user.id, today), sorted);
       planFetchedAt.set(planCacheKey(user.id, today), Date.now());
       setState({ data: sorted, loading: false, generating: false });
@@ -210,12 +234,16 @@ export function useFocusActionPlan() {
     setState((s) => (dirty
       ? { data: [], loading: true, generating: true }
       : { data: rows.length ? sortRecs(rows) : s.data, loading: false, generating: true }));
+    const language = i18n.language;
     try {
       // `dirty` means a selection was just edited elsewhere — the edge
       // function's own cache check (keyed only on `force`/custom text/a
       // newer check-in) has no idea the client-side flag exists, so without
       // forcing it here it happily serves back the pre-edit cached plan.
-      const fresh = await makePlan({ force: dirty, local_hour: new Date().getHours(), language: i18n.language });
+      const ask = { force: dirty, local_hour: new Date().getHours() };
+      const fresh = dirty ? await makePlan({ ...ask, language }) : await planFor(user.id, language, ask, rows);
+      // The language was changed again while this was on its way: that request shows its own answer.
+      if (i18n.language !== language) return;
       planCache.set(planCacheKey(user.id, today), fresh);
       planFetchedAt.set(planCacheKey(user.id, today), Date.now());
       setState({ data: fresh, loading: false, generating: false });

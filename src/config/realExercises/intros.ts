@@ -44,17 +44,7 @@ export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
       { label: 'The part I cannot change', text: 'What the company decides next year. I will let that part go for today.' },
     ],
   },
-  'behaviour-log': {
-    why: 'When you feel low, it is hard to remember what helps. Noting how you feel before and after shows you which things are worth the effort.',
-    careful: 'If you cannot look after yourself, or you do not want to be alive, please use Get help now instead.',
-    basis: 'Behavioural activation, one of the treatments NICE recommends for depression',
-    example: [
-      { label: 'What I did', text: 'Walked to the shop instead of ordering.' },
-      { label: 'Before', text: 'Heavy, no interest.' },
-      { label: 'After', text: 'Still tired, but a little lighter.' },
-      { label: 'What I learned', text: 'Going out early is easier than after lunch.' },
-    ],
-  },  'burnout-check': {
+  'burnout-check': {
     why: 'Burnout builds slowly, so it is easy to miss in yourself. These questions look at how much you carry, how much you recover and whether it still means something.',
     careful: 'This is not a diagnosis. Long tiredness can also come from depression, poor sleep or a physical illness. If it has lasted more than a few weeks, see a doctor.',
     basis: 'Written by Theralink from what research says about burnout. It is not a medical test',

@@ -79,7 +79,6 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'grief-and-life': 'Grief has taken over and you want room for both remembering and living.',
   'after-job-loss': 'You have lost your job and need to steady yourself and plan next steps.',
   // Patterns
-  'behaviour-log': 'Your mood is low and you have stopped doing things. Plan small activities that help.',
   'trigger-tracker': 'The same reactions keep happening and you want to see what sets them off.',
   'energy-audit': 'You feel drained and want to see what is taking your energy and what gives it back.',
   'boundary-builder': 'You keep saying yes when you mean no, or people keep crossing your limits.',

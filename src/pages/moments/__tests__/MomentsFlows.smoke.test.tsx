@@ -72,6 +72,9 @@ vi.mock('framer-motion', async (importOriginal) => {
 });
 
 import Panicky from "@/pages/moments/Panicky";
+import Low from "@/pages/moments/Low";
+import Numb from "@/pages/moments/Numb";
+import { TearfulMoment } from "@/pages/moments/extraMoments";
 import Anxious from "@/pages/moments/Anxious";
 import SelfDoubt from "@/pages/moments/SelfDoubt";
 import RacingHeart from "@/pages/moments/RacingHeart";
@@ -145,6 +148,47 @@ describe("Moments flows smoke test (mocked backend)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Finish this Moment" }));
     expect(await screen.findByText("Please speak to a doctor today, even if it has passed.")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Open the panic record" })).not.toBeInTheDocument();
+  });
+
+  it("Feeling low sends someone who doesn't want to be here to a person, with no other step", async () => {
+    render(<Low />, { initialEntries: ["/moments/low"] });
+    fireEvent.click(await screen.findByRole("button", { name: "I don't want to be here" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    await screen.findByRole("heading", { name: "You need a person, not an exercise" });
+    await waitFor(() => expect(screen.queryByRole("heading", { name: "How is it right now?" })).not.toBeInTheDocument());
+    expect(screen.getAllByRole("link", { name: "Get help now" })[0]).toHaveAttribute("href", "/get-help");
+    expect(screen.queryByRole("button", { name: "Skip this step" })).not.toBeInTheDocument();
+    // A wrong tap can be put right.
+    const backs = screen.getAllByRole("button", { name: "Back" });
+    fireEvent.click(backs[backs.length - 1]);
+    await screen.findByRole("heading", { name: "How is it right now?" });
+  });
+
+  it("Feeling low offers the basics, and a doctor when it has lasted", async () => {
+    render(<Low />, { initialEntries: ["/moments/low"] });
+    fireEvent.click(await screen.findByRole("button", { name: "I can hardly do anything" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    await skipThrough(["What kind of low is it?", "Only the basics", "Pick one small thing", "What comes next today?"]);
+    fireEvent.click(await screen.findByRole("button", { name: "Not sure" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    await skipThrough(["Tell a doctor or therapist"]);
+    expect(await screen.findByText(/You don't have to feel better yet/)).toBeInTheDocument();
+  });
+
+  it("Feeling numb says first when it is an emergency, and asks before a medicine is stopped", async () => {
+    render(<Numb />, { initialEntries: ["/moments/numb"] });
+    expect(await screen.findByText(/suddenly gone numb or weak/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "After starting or changing a medicine" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    await skipThrough(["Ask before you stop"]);
+  });
+
+  it("Feeling tearful mentions a doctor only when it happens most days", async () => {
+    render(<TearfulMoment />, { initialEntries: ["/moments/tearful"] });
+    await skipThrough(["Give permission", "Ride the wave", "Comfort your body", "Name it"]);
+    fireEvent.click(await screen.findByRole("button", { name: "Yes" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    await screen.findByRole("heading", { name: "Tell a doctor or therapist" });
   });
 
   it.each([

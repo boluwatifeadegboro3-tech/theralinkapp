@@ -22,7 +22,7 @@ const COUPLES = 'Couples therapy, and research on how close relationships last';
 const PARENTING = 'Child-led play and calm limits, used in parenting programmes';
 const GRIEF = 'The dual process model of grief';
 const TIES = 'Research on small daily contact';
-const POSITIVE = 'Research on positive emotion. The effects are real but modest';
+const POSITIVE = 'Research on positive emotion. The effect on low mood is small. It is an extra, not a treatment';
 
 const windDown: PracticeGuide = {
   steps: [

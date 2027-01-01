@@ -41,7 +41,7 @@ export const TOOLKIT_TOOL_IDS = [
   'pacing-plan', 'living-with-illness', 'cycle-mood-diary',
   'early-warning-signs', 'urge-plan', 'ask-someone',
   // patterns
-  'behaviour-log', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
+  'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
   // psychoeducation
   'anxiety-cycle', 'cognitive-distortions', 'stress-response', 'attachment-styles', 'window-of-tolerance',
   // behaviour-change
