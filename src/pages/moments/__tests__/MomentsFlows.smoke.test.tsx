@@ -183,4 +183,15 @@ describe("Moments flows smoke test (mocked backend)", () => {
     const link = await screen.findByRole("link", { name: "Get urgent help" });
     expect(link.getAttribute("href")).toBe("/get-help");
   });
+
+  it.each(["It came out of nowhere", "I am not sure"])("Heart racing says when to get help, in the same words as the top of the page, after '%s'", async (answer) => {
+    sessionStorage.clear();
+    localStorage.clear();
+    render(<RacingHeart />, { initialEntries: ["/moments/racing-heart"] });
+    fireEvent.click(await screen.findByText(answer));
+    fireEvent.click(screen.getByRole("button", { name: /^(Next|Continue|Done)$/ }));
+    expect(await screen.findByText("Know when to get checked")).toBeInTheDocument();
+    expect(screen.getByText(/chest pain or pressure, can't catch your breath, or feel faint, call emergency services now\. Call a doctor today/)).toBeInTheDocument();
+    expect(screen.queryByText(/Get medical help today/)).toBeNull();
+  });
 });
