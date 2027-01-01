@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ChevronDown, Pause, Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { EmergencyNumber } from '@/components/help/EmergencyNumber';
 import { BrandLoader } from '@/components/BrandLoader';
 import { ReadingNotice } from '@/components/library/ReadingNotice';
 import { useShellBackBar } from '@/components/layout/shellContext';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
 import { useReading } from '@/hooks/useReading';
+import { mentionsEmergency } from '@/lib/emergencyWords';
 import { toLessonBlocks } from '@/lib/lessonText';
 import type { LessonPage as Page } from '@/lib/lessonPages';
 import { useSay } from '@/i18n/plain';
@@ -56,6 +58,8 @@ export function LessonPage({ page, lessonTitle, index, total, place, bookmark, a
 
   const title = read(page.title || lessonTitle);
   const blocks = toLessonBlocks(page.content);
+  // The person's own number stands under the first words that tell them to call it.
+  const callAt = blocks.findIndex(mentionsEmergency);
   const { exercise } = page;
   const hasExercise = !!exercise && (exercise.steps.length > 0 || !!exercise.purpose);
 
@@ -112,9 +116,15 @@ export function LessonPage({ page, lessonTitle, index, total, place, bookmark, a
 
       <div className="mt-4 space-y-4 text-[17px] leading-[1.65] text-foreground/90">
         {blocks.map((block, i) => {
-          if (block.kind === 'paragraph') return <p key={i}>{read(block.text)}</p>;
-          const List = block.ordered ? 'ol' : 'ul';
-          return <List key={i} className={cn('space-y-2 ps-5', block.ordered ? 'list-decimal' : 'list-disc')}>{block.items.map((it, j) => <li key={j}>{read(it)}</li>)}</List>;
+          const List = block.kind === 'list' && block.ordered ? 'ol' : 'ul';
+          return (
+            <Fragment key={i}>
+              {block.kind === 'paragraph'
+                ? <p>{read(block.text)}</p>
+                : <List className={cn('space-y-2 ps-5', block.ordered ? 'list-decimal' : 'list-disc')}>{block.items.map((it, j) => <li key={j}>{read(it)}</li>)}</List>}
+              {i === callAt && <EmergencyNumber block={block} />}
+            </Fragment>
+          );
         })}
       </div>
 

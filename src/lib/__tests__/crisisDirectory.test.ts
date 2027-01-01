@@ -45,6 +45,7 @@ describe('crisis directory', () => {
 
   it('gives the emergency number only for countries we have confirmed', () => {
     expect(['GB', 'US', 'CA', 'AU', 'FR', 'NG', 'JP'].map(emergencyNumberFor)).toEqual(['999', '911', '911', '000', '112', '112', null]);
+    expect(['IN', 'NZ', 'KE', 'MY', 'PH', 'GH'].map(emergencyNumberFor)).toEqual(['112', '111', '999', '999', '911', '112']);
   });
 
   it('does not repeat numbers the verified panel already lists', () => {
