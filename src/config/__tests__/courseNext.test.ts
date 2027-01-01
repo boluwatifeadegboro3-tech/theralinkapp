@@ -20,6 +20,12 @@ describe('The course after a finished one', () => {
     expect(courseAfter(courses, 'Parenting a teenager', none)?.name).toBe("When you're the one holding it all together");
   });
 
+  it('has a next course after every one, even when the four courses never added are left out', () => {
+    for (const { name } of courses) expect(courseAfter(courses, name, none), name).not.toBeNull();
+    expect(courseAfter(courses, 'Boundaries without guilt', none)?.name).toBe('Relationship Stress');
+    expect(Object.keys(COURSE_NEXT)).not.toEqual(expect.arrayContaining(['Healthy Relationships & Boundaries']));
+  });
+
   it('goes one further when the next is finished too, and stops when all are', () => {
     expect(courseAfter(courses, 'Parenting a teenager', (c) => c.name.startsWith("When you're the one"))?.name).toBe('Boundaries without guilt');
     expect(courseAfter(courses, 'Parenting a teenager', () => true)).toBeNull();
