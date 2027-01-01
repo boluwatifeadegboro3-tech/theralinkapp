@@ -512,7 +512,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Track what helps', body: 'Notice which small activities lift your mood or energy, even slightly, and do more of those.' },
       { heading: 'Stuck is not forever', body: 'Feeling stuck describes a moment, not your whole life.' },
     ],
-    tryIt: { label: 'Log what you do and how it feels', to: '/tools?tool=behaviour-log' },
+    tryIt: { label: 'Plan one lifting activity a day', to: '/tools?tool=mood-activity-plan' },
     talkPrompt: 'I feel stuck and can\'t get myself going. Can we talk about it?',
     references: [
       'Martell, C. R., Dimidjian, S. & Herman-Dunn, R. (2010). Behavioral Activation for Depression. Guilford Press.',
@@ -624,9 +624,9 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'The cycle', body: 'Low mood reduces energy, so we do less. Doing less removes the small rewards that lift mood, so mood drops further. This loop is one of the most consistent findings in depression research.' },
       { heading: 'Action before motivation', body: 'Behavioural activation reverses the order: you do a small, planned activity first, and motivation often follows. It does not need to be enjoyable at first to help.' },
       { heading: 'Choosing activities', body: 'Mix things that give a sense of pleasure with things that give a sense of achievement. Make them small and specific, such as a ten minute walk after lunch.' },
-      { heading: 'Track what happens', body: 'Rating your mood before and after shows you, with your own data, which activities help. That is the basis of the What helps section in Progress.' },
+      { heading: 'Notice what happens', body: 'Afterwards, notice in words how you feel. Over a week you will see which activities are worth planning again.' },
     ],
-    tryIt: { label: 'Open the activity log', to: '/tools?tool=behaviour-log' },
+    tryIt: { label: 'Plan one lifting activity a day', to: '/tools?tool=mood-activity-plan' },
     references: [
       'Martell, C. R., Dimidjian, S. & Herman-Dunn, R. (2010). Behavioral Activation for Depression. Guilford Press.',
       'Cuijpers, P., van Straten, A. & Warmerdam, L. (2007). Behavioral activation treatments of depression: a meta-analysis. Clinical Psychology Review, 27(3), 318 to 326.',

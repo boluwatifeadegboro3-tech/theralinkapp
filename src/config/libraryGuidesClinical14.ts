@@ -24,7 +24,7 @@ Behavioural activation, a well-researched approach for depression, works by plan
       },
       {
         heading: 'Things to try',
-        body: `Notice the link. For a few days, use the activity log in the Toolkit to write down what you do each day and rate your mood. Look for patterns: what lifts your mood, even slightly, and what drags it down?
+        body: `Notice the link. For a few days, use "Plan one lifting activity a day" in the Toolkit to choose one small thing and write how it went. Look for patterns: what lifts your mood, even slightly, and what drags it down?
 
 Choose activities in three areas:
 - Pleasure: things you enjoy or used to enjoy, such as music, a favourite show, or time outside
@@ -61,7 +61,7 @@ If you notice that you are filling every moment to avoid feelings, it is also ok
       },
       {
         heading: 'Common barriers',
-        body: `"I am too tired." Low mood often causes tiredness, and small amounts of activity can actually increase energy.
+        body: `"I am too tired." Low mood often causes tiredness, and small amounts of activity can actually increase energy. If activity makes you ill for days afterwards, or you are physically unwell, follow your doctor's advice on rest instead.
 
 "It will not make any difference." Depression predicts that nothing will help. Treat that as a prediction to test, not a fact.
 

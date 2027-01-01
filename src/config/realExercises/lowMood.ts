@@ -130,6 +130,7 @@ export const LOW_MOOD_EXERCISES: RealExercise[] = [
     toolType: 'lib_mood_evidence_hope',
     why: 'Low mood leaves out the times things changed. This puts them back in.',
     careful: 'If you are thinking about ending your life, please stop here and use Get help now.',
+    carefulFirst: true,
     basis: 'Cognitive therapy for depression (Beck)',
     ask: [
       [write('thought', 'What does low mood tell you?', { eg: 'It will always be like this.' })],

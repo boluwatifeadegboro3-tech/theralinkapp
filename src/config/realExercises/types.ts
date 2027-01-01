@@ -37,6 +37,8 @@ export interface RealExercise {
   why: string;
   /** Who should not do this, or what needs a person instead. */
   careful?: string;
+  /** Say `careful` again above the first question, where someone may be at risk. */
+  carefulFirst?: true;
   basis: string;
   ask: AskStep[][];
   go?: {

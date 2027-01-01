@@ -27,7 +27,7 @@ const FALLBACKS: Record<string, { worth_knowing: string; this_week: string }> = 
     this_week: 'Repeat the small action you chose once a day this week.',
   },
   numb_write: {
-    worth_knowing: 'Numbness is often the mind turning the volume down after too much. It usually eases with small, steady contact with what you care about.',
+    worth_knowing: 'Numbness can be a way of coping. It can also have a medical cause, so tell a doctor if it lasts.',
     this_week: 'Do one small thing linked to what you care about each day.',
   },
   faraway_anchors: {
@@ -167,7 +167,7 @@ const FALLBACKS: Record<string, { worth_knowing: string; this_week: string }> = 
     this_week: "Take your next step, even if it is smaller than before.",
   },
   tearful_name_it: {
-    worth_knowing: "Crying is the body releasing stress. Naming what it is about often helps it pass.",
+    worth_knowing: "Crying helps some people, some of the time. You don't need to know why it came.",
     this_week: "Notice when tears come this week, and what they were about.",
   },
   worst_best_likely: {

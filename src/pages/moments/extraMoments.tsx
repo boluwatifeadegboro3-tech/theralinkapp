@@ -1,4 +1,4 @@
-import { CalendarClock, Camera, Hand, Heart, ListChecks, MessageCircle, MessageSquare, PenLine, Scale, Sprout, Sun, Users, Waves, Wrench } from 'lucide-react';
+import { CalendarClock, CalendarDays, Camera, Hand, Heart, ListChecks, MessageCircle, MessageSquare, PenLine, Scale, Sprout, Stethoscope, Sun, Users, Waves, Wrench } from 'lucide-react';
 import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -43,7 +43,7 @@ export function TearfulMoment() {
       momentId="tearful"
       route="/moments/tearful"
       resumeTitle="Feeling tearful"
-      toolType="tearful_name_it"
+      toolType="tearful_name_it" savesOnlyWriting
       headingPlain="When tears"
       headingEmphasis="are close"
       subtitle="You do not have to stop the tears or make them happen. Choose what feels comfortable and safe right now."
@@ -52,9 +52,11 @@ export function TearfulMoment() {
         { icon: Heart, label: 'Give permission', body: 'If you can, let the tears come. Say: "It makes sense that I feel this."', doneLabel: 'Okay', waitForTap: true },
         { icon: Waves, label: 'Ride the wave', body: 'Uneven breathing is fine while you cry. When you can, breathe out a little longer.', durationSeconds: 20 },
         { icon: Hand, label: 'Comfort your body', body: 'Something soft, a warm drink, or cool water on your face.', doneLabel: 'Done', waitForTap: true },
-        { icon: PenLine, label: 'Name it', body: 'In a few words, what are the tears about?', kind: 'write', field: 'about', placeholder: 'I think I am crying because…' },
+        { icon: PenLine, label: 'Name it', body: 'In a few words, what are the tears about? "I don\'t know" is fine.', kind: 'write', field: 'about', placeholder: 'I think I am crying because…' },
+        { icon: CalendarDays, label: 'Does this happen most days?', body: 'Pick the closest answer.', kind: 'choice', field: 'often', single: true, options: ['Yes', 'No'] },
+        { icon: Stethoscope, label: 'Tell a doctor or therapist', body: "Crying most days is worth telling a doctor or therapist about, even if you don't know why. If you have had a baby in the last year, tell your midwife, health visitor or doctor soon.", when: { field: 'often', options: [0] }, notAPlan: true, doneLabel: 'Okay', waitForTap: true },
       ]}
-      finishLabel="The wave has eased"
+      finishLabel="Finish"
       doneText="You don't need a reason to be comforted."
     />
   );
