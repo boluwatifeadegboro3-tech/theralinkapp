@@ -73,7 +73,7 @@ const FLOWS: FlowSpec[] = [
 
 test.describe('All 13 Moments save a check_ins row with the right moment_type', () => {
   for (const flow of FLOWS) {
-    test(`${flow.momentType}`, async ({ page }) => {
+    test(`${flow.path}`, async ({ page }) => {
       await seedAuthSession(page, CLIENT_USER);
       await installSupabaseMocks(page, {
         user: CLIENT_USER,
