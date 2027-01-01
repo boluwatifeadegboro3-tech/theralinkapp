@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';
 import { useState, useEffect } from 'react';
 import { safeHttpUrl } from '@/lib/safeUrl';
@@ -140,6 +141,9 @@ export function CreateAssignmentDialog({
     resetForm();
   };
 
+  const { read } = useReading();
+  /** Names of Theralink's own exercises, courses and reads. */
+  const name = (english: string) => { const said = say(english); return said === english ? read(english) : said; };
   const count = selectedClientIds.size;
   // People are always named, never called "client".
   const selectedNames = activeClients
@@ -197,13 +201,13 @@ export function CreateAssignmentDialog({
               {dueDate && <p className="text-xs text-muted-foreground">{t('assignments.previewDue', 'Due {{date}}', { date: new Date(dueDate + 'T00:00:00').toLocaleDateString(dateLanguage()) })}</p>}
             </div>
             {guide && (
-              <article aria-label={guide.title} className="space-y-3 rounded-2xl border border-border bg-card p-4">
+              <article aria-label={read(guide.title)} className="space-y-3 rounded-2xl border border-border bg-card p-4">
                 <p className="text-xs font-medium text-muted-foreground">{t('assignments.previewRead', 'The read · {{minutes}} min', { minutes: guide.minutes })}</p>
-                <p className="text-sm leading-relaxed text-foreground">{guide.summary}</p>
+                <p className="text-sm leading-relaxed text-foreground">{read(guide.summary)}</p>
                 {guide.sections.map((sec) => (
                   <section key={sec.heading} className="space-y-1">
-                    <h3 className="text-sm font-semibold text-foreground">{sec.heading}</h3>
-                    <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/80">{sec.body}</p>
+                    <h3 className="text-sm font-semibold text-foreground">{read(sec.heading)}</h3>
+                    <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/80">{read(sec.body)}</p>
                   </section>
                 ))}
               </article>
@@ -313,8 +317,8 @@ export function CreateAssignmentDialog({
                 <SelectContent>
                   {TOOL_GROUPS.map((group) => (
                     <SelectGroup key={group.id}>
-                      <SelectLabel className="text-xs text-muted-foreground">{group.label}</SelectLabel>
-                      {group.tools.map((tool) => <SelectItem key={`${group.id}-${tool.id}`} value={tool.id}>{tool.label}</SelectItem>)}
+                      <SelectLabel className="text-xs text-muted-foreground">{name(group.label)}</SelectLabel>
+                      {group.tools.map((tool) => <SelectItem key={`${group.id}-${tool.id}`} value={tool.id}>{name(tool.label)}</SelectItem>)}
                     </SelectGroup>
                   ))}
                 </SelectContent>
@@ -339,7 +343,7 @@ export function CreateAssignmentDialog({
                 <SelectContent>
                   {tracks.map((track) => (
                     <SelectItem key={track.id} value={track.id}>
-                      {track.name}
+                      {name(track.name)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -363,7 +367,7 @@ export function CreateAssignmentDialog({
                 </SelectTrigger>
                 <SelectContent>
                   {assignableOptions(type).map((o) => (
-                    <SelectItem key={o.id} value={o.id}>{o.label}</SelectItem>
+                    <SelectItem key={o.id} value={o.id}>{name(o.label)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -387,7 +391,7 @@ export function CreateAssignmentDialog({
                 <SelectContent>
                   {skills.map((skill) => (
                     <SelectItem key={skill.id} value={skill.id}>
-                      {skill.name} ({skill.category})
+                      {name(skill.name)} ({name(skill.category)})
                     </SelectItem>
                   ))}
                 </SelectContent>

@@ -1,3 +1,4 @@
+import { appLanguageOf } from '@/lib/languages';
 import { invokeFn } from "@/lib/invokeFn";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -158,7 +159,7 @@ export function useFocusActionPlan() {
     // in the wrong language.
     // Compare base languages: "en-GB" and "en" are the same plan, otherwise
     // every visit looked stale and the steps were regenerated.
-    const base = (l?: string | null) => (l ?? "en").toLowerCase().split("-")[0];
+    const base = (l?: string | null) => appLanguageOf(l).replace("en-US", "en");
     const matchesLanguage = (rows: FocusRecommendation[]) =>
       rows.every((r) => base(r.language) === base(i18n.language));
     // Cache hit — render instantly, refresh quietly in the background.

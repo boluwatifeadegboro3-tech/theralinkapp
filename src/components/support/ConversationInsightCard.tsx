@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useReading } from '@/hooks/useReading';
 import { useSay } from '@/i18n/plain';
 
 export interface ConversationAnalysis {
@@ -48,6 +49,7 @@ interface Props {
 
 export function ConversationInsightCard({ analysis }: Props) {
   const say = useSay();
+  const { read } = useReading();
   const { t } = useTranslation('support');
   const navigate = useNavigate();
   const emotionColor = EMOTION_COLORS[analysis.primaryEmotion.toLowerCase()] || EMOTION_COLORS.neutral;
@@ -76,7 +78,7 @@ export function ConversationInsightCard({ analysis }: Props) {
               variant="secondary"
               className={cn("text-xs font-medium capitalize", emotionColor)}
             >
-              {analysis.primaryEmotion}
+              {EMOTION_COLORS[analysis.primaryEmotion.toLowerCase()] ? read(analysis.primaryEmotion.toLowerCase()) : analysis.primaryEmotion}
             </Badge>
           </div>
           <div className="flex items-center gap-2 flex-1 max-w-[140px]">
@@ -102,7 +104,7 @@ export function ConversationInsightCard({ analysis }: Props) {
                   onClick={() => navigate(action.path)}
                   className="inline-flex items-center gap-1 text-[11px] bg-background hover:bg-accent/60 text-foreground px-2 py-1 rounded-full transition-colors border border-border/40"
                 >
-                  <span>{suggestion}</span>
+                  <span>{read(suggestion)}</span>
                 </button>
               );
             })}

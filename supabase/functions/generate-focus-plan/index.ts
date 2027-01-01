@@ -16,7 +16,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
 import { EXERCISE_DESTINATIONS, THERALINK_DESTINATIONS, exercisesForPrompt, isKnownRoute } from "../_shared/theralinkDestinations.ts";
-import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { buildLanguageInstruction, knownLanguage } from "../_shared/language-names.ts";
+import { readyStep, safetySteps, unreviewedStep } from "./fixed-steps.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 
@@ -902,9 +903,10 @@ function contentWords(s: string): Set<string> {
   return new Set(
     String(s || "")
       .toLowerCase()
-      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
       .split(/\s+/)
-      .filter((w) => w.length > 2 && !STOP_WORDS.has(w)),
+      // Words in Chinese, Japanese or Korean are often one or two signs long.
+      .filter((w) => (w.length > 2 || /[^\p{ASCII}]/u.test(w)) && !STOP_WORDS.has(w)),
   );
 }
 
@@ -965,7 +967,7 @@ Rules:
 - Identify each separate concern. If they mention work anxiety, exhaustion and relationship stress, that is THREE concerns, not one.
 - NEVER drop, merge or collapse a concern unless it is clearly insignificant. Do not summarise several concerns into one broader theme.
 - Maximum 20 concerns. If there are more, keep the 20 most urgent and intense.
-- label: 1-4 plain English words, lower case, and it MUST reuse the person's own wording. Never substitute a different problem (e.g. never label trauma as "insomnia").
+- label: 1-4 plain words in the language they wrote in, lower case, and it MUST reuse the person's own wording. Never substitute a different problem (e.g. never label trauma as "insomnia").
 - categories: pick from this list only: ${categories.join(", ")}.
 - triggers: short snake_case signal words, e.g. anxiety, burnout, low_mood, sleep, trauma, relationship_stress, work_stress, grief, loneliness, overwhelm.
 
@@ -1010,46 +1012,17 @@ function buildAcknowledgement(concerns: Concern[]): string | null {
 
 
 
-function safetyPlan(userId: string, today: string, title: string) {
-  const steps: { slot: Slot; title: string; body: string; reason: string; route: string }[] = [
-    {
-      slot: "right_now",
-      title: "Get somewhere you feel safe",
-      body: "If you are in danger right now, move to a safer place or call your local emergency number.",
-      reason: "Safety comes before anything else today.",
-      route: "/get-help",
-    },
-    {
-      slot: "later_today",
-      title: "Think of one person you trust",
-      body: "One text or call to someone safe is enough. You do not have to explain everything.",
-      reason: "Being heard by one safe person makes this easier to carry.",
-      route: "/chat",
-    },
-    {
-      slot: "this_afternoon",
-      title: "Write down what happened, only if it feels safe",
-      body: "A few lines, in your own words. You can stop at any point.",
-      reason: "Putting words to it can help, but only when you feel ready.",
-      route: "/journal",
-    },
-    {
-      slot: "tonight",
-      title: "See the support available to you",
-      body: "Confidential helplines and services you can contact today.",
-      reason: "You should not have to handle this on your own.",
-      route: "/get-help",
-    },
-  ];
-  return steps.map((s) => ({
+function safetyPlan(userId: string, today: string, title: string, language: string) {
+  return safetySteps(language).map((s) => ({
     user_id: userId,
     focus_date: today,
+    language,
     slot: s.slot,
     action_id: null,
     title: s.title,
     body: s.body,
-    category: "safety",
-    reason: s.reason,
+    category: s.category,
+    reason: null,
     route: s.route,
     status: "pending",
     severity: 4,
@@ -1069,33 +1042,24 @@ function unreviewedConcernRow(
   userId: string,
   today: string,
   slot: Slot,
-  language: string | null | undefined,
+  language: string,
   severity: number,
   planTitle: string,
   acknowledgement: string | null,
 ) {
+  const step = unreviewedStep(concernId, language);
   return {
     user_id: userId,
     focus_date: today,
     language,
     slot,
     action_id: null,
-    ...(concernId === "hurt_myself_when_too_much"
-      ? {
-        title: "Have a plan for when the urge comes",
-        body: "Write down three things to try first, such as holding ice, going where other people are or texting someone, and save a helpline number in your phone. If you are in danger or have hurt yourself badly, call your local emergency number now.",
-        category: "safety",
-        reason: "This is here because you told us you sometimes hurt yourself. You deserve real support with this, not a generic tip.",
-        concern: "hurt myself when things get too much",
-      }
-      : {
-        title: "A note on what you shared",
-        body: "We don't yet have dedicated guidance for this kind of thought, and we'd rather tell you that honestly than guess. The International OCD Foundation specialises in this -- you can find their details on the Get Help page.",
-        category: "unreviewed_support",
-        reason: "This is here because of what you told us you're carrying -- we want to point you somewhere more specialised rather than offer something generic.",
-        concern: "thoughts that scare me",
-      }),
-    route: "/get-help",
+    title: step.title,
+    body: step.body,
+    category: step.category,
+    reason: null,
+    concern: step.concern,
+    route: step.route,
     status: "pending",
     severity,
     plan_title: planTitle,
@@ -1446,7 +1410,7 @@ Deno.serve(async (req) => {
       Number.isFinite(rawHour) && rawHour >= 0 && rawHour <= 23 ? Math.floor(rawHour) : null;
 
     const today = new Date().toISOString().slice(0, 10);
-    const requestedLanguage = typeof body?.language === "string" && body.language ? body.language : "en";
+    const requestedLanguage = knownLanguage(body?.language) ?? "en";
 
     // Return cached plan only when no newer check-in exists and it was
     // generated in the language the user is currently viewing the app in —
@@ -1470,7 +1434,7 @@ Deno.serve(async (req) => {
         .limit(1)
         .maybeSingle();
       const checkInTime = Date.parse((newestCheckIn as any)?.created_at ?? 0) || 0;
-      const languageMatches = (existing ?? []).every((row: any) => (row.language ?? "en") === requestedLanguage);
+      const languageMatches = (existing ?? []).every((row: any) => (knownLanguage(row.language) ?? "en") === requestedLanguage);
       // Today's steps stay fixed until the person changes their focus areas
       // (which sends force=true). A new check-in or a short plan no longer
       // swaps the steps out from under them.
@@ -1618,13 +1582,13 @@ Deno.serve(async (req) => {
     const deterministicRisk = notSafeNow || keywordRisk(situationText);
     const rawCls = deterministicRisk
       ? { severity: 4, title: "You're safe here" }
-      : await classifySituation(situationText, carrying, triggers, mood, stress, body?.language);
+      : await classifySituation(situationText, carrying, triggers, mood, stress, requestedLanguage);
     // Cap AI-inferred severity at 3 without an explicit current-danger signal,
     // so a Carrying tag alone produces grounding and coping steps instead.
     const cls = deterministicRisk ? rawCls : { ...rawCls, severity: Math.min(rawCls.severity, 3) };
 
     if (cls.severity >= 4) {
-      const safetyRows = safetyPlan(user.id, today, cls.title);
+      const safetyRows = safetyPlan(user.id, today, cls.title, requestedLanguage);
       const { error: safetyErr } = await admin
         .from("focus_recommendations")
         .upsert(safetyRows, { onConflict: "user_id,focus_date,slot" });
@@ -1967,7 +1931,7 @@ Deno.serve(async (req) => {
           feelingSameOrWorse,
           tonePrompt: buildTonePrompt(profile as any),
           traumaHonestyNote,
-          language: body?.language,
+          language: requestedLanguage,
           recentTitles,
           habits: habitSummary(stepFeedback),
           today,
@@ -1994,7 +1958,7 @@ Deno.serve(async (req) => {
           category: c.category,
           reason: (c.reason && !THIRD_PERSON.test(c.reason))
             ? c.reason
-            : "This is here for what you told us today.",
+            : null,
           route: c.route,
           status: "pending",
           severity: cls.severity,
@@ -2005,7 +1969,8 @@ Deno.serve(async (req) => {
           duration_min: (c as any).duration_min ?? null,
         });
       });
-    } else {
+    } else if (requestedLanguage === "en") {
+      // The library is written in English; everyone else gets readyStep() below.
       // Rule-based fallback when the AI composer returns fewer than 3 actions.
       // Per-concern coverage is still guaranteed here: `chosen` was built by
       // iterating `slotList` (extended with extra_N slots for every concern
@@ -2020,7 +1985,7 @@ Deno.serve(async (req) => {
           body: chosen.get(slot)!.action.body,
           concern: chosen.get(slot)!.concern?.label ?? null,
         }));
-      const aiReasons = await writeReasons(picked, planContext, buildTonePrompt(profile as any), traumaHonestyNote, body?.language);
+      const aiReasons = await writeReasons(picked, planContext, buildTonePrompt(profile as any), traumaHonestyNote, requestedLanguage);
 
       for (const slot of slotList) {
         const entry = chosen.get(slot);
@@ -2061,7 +2026,9 @@ Deno.serve(async (req) => {
     const usedSlots = new Set(rows.map((r) => r.slot));
     for (const c of concerns) {
       if (rows.some((r) => r.concern === c.label)) continue;
-      const step = contextualSteps(c, signals.hour).find((s) => !isPastItsTime(`${s.title} ${s.body}`, signals.hour));
+      const step = requestedLanguage === "en"
+        ? contextualSteps(c, signals.hour).find((s) => !isPastItsTime(`${s.title} ${s.body}`, signals.hour))
+        : { ...readyStep(`${c.label} ${c.context ?? ""}`, requestedLanguage, new Set(rows.map((r) => r.title))), reason: null };
       if (!step) continue;
       let extra = 1;
       while (usedSlots.has(`extra_${extra}`)) extra++;

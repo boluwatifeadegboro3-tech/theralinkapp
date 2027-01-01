@@ -273,6 +273,18 @@ export const isKnownExperienceId = (id: string) => ITEM_IDS.has(id);
 export const focusAreaLabel = (t: TFunction, id: string) =>
   ITEM_IDS.has(id) ? t(`lifeExperiences:items.${id}`) : id.replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
 
+/**
+ * The focus area a daily step is for. Steps keep the area's English name,
+ * because that is how they are matched, so it is turned back into the person's
+ * language here. Anything they typed themselves stays as they typed it.
+ */
+export const stepAreaLabel = (t: TFunction, area: string) => {
+  const id = area.trim().toLowerCase().replace(/ /g, '_');
+  const known = STEP_AREA_IDS[id] ?? id;
+  return ITEM_IDS.has(known) ? t(`lifeExperiences:items.${known}`) : area;
+};
+const STEP_AREA_IDS: Record<string, string> = { hurt_myself_when_things_get_too_much: 'hurt_myself_when_too_much' };
+
 // Reverse lookup: itemId -> group, built once
 const ITEM_TO_GROUP: Record<string, LifeExperienceGroup> = (() => {
   const map: Record<string, LifeExperienceGroup> = {};

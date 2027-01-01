@@ -12,6 +12,8 @@ import { keywordRisk } from "../_shared/risk-keywords.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 import { buildTonePrompt } from "../_shared/tone.ts";
+import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { voiceInLanguage } from "../_shared/email-voice.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -25,15 +27,11 @@ function scanRisk(text: string) {
   return keywordRisk(text || "");
 }
 
-const SAFETY_RESPONSE = {
-  reflection:
-    "Thank you for writing that down. What you shared sounds serious, and you should not have to carry it alone.",
-  next_step: {
-    label: "See support available to you now",
-    route: "/get-help",
-  },
+const safetyResponse = (say: (english: string) => string) => ({
+  reflection: say("Thank you for writing that down. What you shared sounds serious, and you should not have to carry it alone."),
+  next_step: { label: say("See the support available to you"), route: "/get-help" },
   severity: 4,
-};
+});
 
 function flatten(entry: unknown, depth = 0): string {
   if (entry == null || depth > 3) return "";
@@ -122,6 +120,8 @@ Deno.serve(async (req) => {
 
     const body = await req.json().catch(() => ({}));
     const entryId = typeof body.entry_id === "string" ? body.entry_id : null;
+    const language = typeof body.language === "string" ? body.language : null;
+    const { say } = voiceInLanguage(language);
     if (!entryId) {
       return new Response(JSON.stringify({ error: "entry_id is required" }), {
         status: 400,
@@ -150,7 +150,7 @@ Deno.serve(async (req) => {
     const text = flatten(entry.entry_data).slice(0, 1200);
 
     if (scanRisk(text)) {
-      return new Response(JSON.stringify(SAFETY_RESPONSE), {
+      return new Response(JSON.stringify(safetyResponse(say)), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -160,8 +160,8 @@ Deno.serve(async (req) => {
       reflection: string; next_step: { label: string; route: string }; severity: number;
       stands_out?: string; worth_knowing?: string; ready?: { label: string; text: string } | null; this_week?: string;
     } = {
-      reflection: "Saved. Noticing this clearly is real work, even when it feels small.",
-      next_step: { label: "Write a little more in your journal", route: "/journal/new" },
+      reflection: say("Saved. Noticing this clearly is real work, even when it feels small."),
+      next_step: { label: say("Write a little more in your journal"), route: "/journal/new" },
       severity: 1,
     };
     if (!key || !text.trim()) {
@@ -204,7 +204,7 @@ Rules:
 - ready: ${readyHint}. text under 240 characters. label under 40 characters.
 - this_week: one practical thing to carry on with this week, under 160 characters, starting with a verb.
 - next_step: one concrete thing to do next in the app. label is under 60 characters and starts with a verb. route MUST be one of: ${ROUTES.join(", ")}.
-- Warm and plain. No praise inflation, no breathing exercises as the answer. Simple English. No emojis.${tonePrompt}`;
+- Warm and plain. No praise inflation, no breathing exercises as the answer. Simple words. No emojis.${tonePrompt}${buildLanguageInstruction(language, "Every text value is in that language, including both labels, which are given to you in English. The JSON keys and the route stay exactly as they are.")}`;
 
     let result = fallback;
     try {

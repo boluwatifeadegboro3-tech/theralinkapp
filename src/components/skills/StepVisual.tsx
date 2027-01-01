@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import type React from "react";
 import { motion, useReducedMotion } from 'framer-motion';
 import { CalendarDays, Cloud, Coffee, Ear, Eye, Flower2, Footprints, Grab, Hand, Heart, MessageCircle, Music, PenLine, Snowflake, Sunrise, type LucideIcon } from 'lucide-react';
@@ -56,6 +57,7 @@ const CAPTION: Record<Kind, string> = {
 
 /** A gentle animated picture that shows what the current step asks you to do. */
 export function StepVisual({ text, category }: { text: string; category?: string }) {
+  const { read } = useReading();
   const kind = pickVisual(text, category);
   const reduce = useReducedMotion();
   const loop = { repeat: Infinity, ease: 'easeInOut' as const };
@@ -113,7 +115,7 @@ export function StepVisual({ text, category }: { text: string; category?: string
   return (
     <div className="flex flex-col items-center gap-2 py-2" aria-hidden="true">
       <div className="flex h-28 items-center justify-center">{art}</div>
-      <p className="text-xs text-muted-foreground">{CAPTION[kind]}</p>
+      <p className="text-xs text-muted-foreground">{read(CAPTION[kind])}</p>
     </div>
   );
 }

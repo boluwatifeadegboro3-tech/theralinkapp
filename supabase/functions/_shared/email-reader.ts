@@ -1,10 +1,10 @@
 // Whose language an email is written in. Every lookup that fails gives
 // English: an email in the wrong language still has to arrive.
 import { createClient } from 'npm:@supabase/supabase-js@2'
-import { emailLanguage, ENGLISH_READER, voiceFor, type EmailVoice, type Reader } from './email-say.ts'
-import { EMAIL_WORDS } from './email-words/index.ts'
+import { emailLanguage, ENGLISH_READER, type EmailVoice, type Reader } from './email-say.ts'
+import { AVAILABLE, voiceInLanguage, voiceOf } from './email-voice.ts'
 
-const AVAILABLE = ['en', ...Object.keys(EMAIL_WORDS)]
+export { voiceInLanguage, voiceOf }
 
 async function read(column: 'id' | 'email', value: string | null | undefined): Promise<Reader | null> {
   const wanted = column === 'email' ? String(value ?? '').trim().toLowerCase() : value
@@ -22,10 +22,6 @@ async function read(column: 'id' | 'email', value: string | null | undefined): P
     return null
   }
 }
-
-export const voiceOf = (reader: Reader): EmailVoice => voiceFor(reader, EMAIL_WORDS[reader.language])
-export const voiceInLanguage = (code: string | null | undefined): EmailVoice =>
-  voiceOf({ language: emailLanguage(code, AVAILABLE), timezone: null })
 
 export const readerForUser = (userId: string | null | undefined) => read('id', userId)
 

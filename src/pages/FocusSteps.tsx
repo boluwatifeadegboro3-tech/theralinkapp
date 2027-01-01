@@ -1,3 +1,4 @@
+import { stepAreaLabel } from '@/lib/lifeExperiences';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { fullStepList } from '@/lib/focusStepOrder';
@@ -139,7 +140,7 @@ export default function FocusSteps() {
                               rec.duration_min
                                 ? t('focusStepsPage.nextWithMinutes', { count: rec.duration_min, defaultValue: 'Next · {{count}} min' })
                                 : t('focusStepsPage.next', 'Next'),
-                              rec.concern ? t('focusStepsPage.forArea', { area: rec.concern.trim().slice(0, 40), defaultValue: 'For {{area}}' }) : null,
+                              rec.concern ? t('focusStepsPage.forArea', { area: stepAreaLabel(t, rec.concern).trim().slice(0, 40), defaultValue: 'For {{area}}' }) : null,
                             ].filter(Boolean).join(' · ')}
                           </span>
                         )}

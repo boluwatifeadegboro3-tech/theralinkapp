@@ -2,6 +2,7 @@
 // moments, reflections, their own messages to Thera and how actions felt
 // afterward. Every item must be backed by at least two dated mentions;
 // nothing is invented.
+import { buildLanguageInstruction, knownLanguage } from "../_shared/language-names.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { verifyJwt } from "../_shared/auth.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
@@ -78,14 +79,15 @@ Deno.serve(async (req) => {
   // this catches the rest and does the same, instead of leaving the caller
   // with nothing (seen in production as a blank Progress page).
   try {
-    return await handle(authHeader, userId);
+    const body = await req.json().catch(() => ({}));
+    return await handle(authHeader, userId, knownLanguage(body?.language) ?? "en");
   } catch (e) {
     console.error("[progress-insights] unhandled", e);
     return json({ insights: null, reason: "error" });
   }
 });
 
-async function handle(authHeader: string, userId: string): Promise<Response> {
+async function handle(authHeader: string, userId: string, language: string): Promise<Response> {
   const db = createClient(Deno.env.get("SUPABASE_URL") ?? "", Deno.env.get("SUPABASE_ANON_KEY") ?? "", {
     global: { headers: { Authorization: authHeader } },
   });
@@ -228,7 +230,7 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
   if (lines.length < 3) return json({ insights: null, reason: "not_enough" });
 
   const evidence = lines.join("\n").slice(0, 16000);
-  const sourceHash = await hash(PROMPT_VERSION + evidence);
+  const sourceHash = await hash(PROMPT_VERSION + (language === "en" ? "" : language) + evidence);
   const today = new Date().toISOString().slice(0, 10);
   const { data: cached } = await db.from("progress_insight_cache").select("payload, source_hash").eq("user_id", userId).eq("day", today).maybeSingle();
   if (cached && cached.source_hash === sourceHash) return json({ insights: cached.payload, cached: true });
@@ -253,7 +255,7 @@ Rules:
 - If the notes are gibberish or too thin for a section, return an empty array for it.
 - kind is "theralink" only for Theralink actions/tools; everything else is "life".
 - Name a Theralink activity exactly as the notes name it (e.g. "The Overthinking Moment", "Box breathing practice"). Never shorten it to a bare feeling word such as "Overthinking", never call it "an action", and never mention the date it was marked helpful. Say how often it helped instead (e.g. "The Overthinking Moment helped you twice.").
-- Write every sentence so it makes sense to someone reading it cold. If a line would not make sense on its own, leave it out.`;
+- Write every sentence so it makes sense to someone reading it cold. If a line would not make sense on its own, leave it out.${buildLanguageInstruction(language, "That means every label, sentence, noticed and month text. Keep quote exactly as they wrote it, in the language they wrote it in, and keep kind and dates exactly as described above.")}`;
 
   const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
     method: "POST",

@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
@@ -22,7 +23,13 @@ const IDENTITY_SCOPE_LABELS: Record<string, string> = {
   profile: "Share your basic profile",
 };
 
+const OUR_ERRORS = [
+  "This request is missing its reference. Please start again from the app you were connecting.",
+  "There is no way back to the app you came from. You can close this page.",
+];
+
 export default function OAuthConsent() {
+  const { read } = useReading();
   const [params] = useSearchParams();
   const authorizationId = params.get("authorization_id") ?? "";
   const [details, setDetails] = useState<AuthorizationDetails | null>(null);
@@ -34,7 +41,7 @@ export default function OAuthConsent() {
     let active = true;
     (async () => {
       if (!authorizationId) {
-        setError("This authorization request is missing its reference. Please start again from the app you were connecting.");
+        setError(OUR_ERRORS[0]);
         return;
       }
       const { data: sess } = await supabase.auth.getSession();
@@ -74,7 +81,7 @@ export default function OAuthConsent() {
     const target = data?.redirect_url;
     if (!target) {
       setBusy(false);
-      setError("The authorization server did not return a way back. You can close this page.");
+      setError(OUR_ERRORS[1]);
       return;
     }
     window.location.href = target;
@@ -85,11 +92,11 @@ export default function OAuthConsent() {
       <main className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="w-full max-w-md border-border shadow-medium">
           <CardHeader className="text-center">
-            <CardTitle className="font-display font-light text-2xl">Connection request</CardTitle>
-            <CardDescription>Something went wrong</CardDescription>
+            <CardTitle className="font-display font-light text-2xl">{read('Connection request')}</CardTitle>
+            <CardDescription>{read('Something went wrong')}</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground text-center" role="alert">{error}</p>
+            <p className="text-sm text-muted-foreground text-center" role="alert">{OUR_ERRORS.includes(error) ? read(error) : error}</p>
           </CardContent>
         </Card>
       </main>
@@ -104,7 +111,7 @@ export default function OAuthConsent() {
     );
   }
 
-  const clientName = details.client?.name ?? "an app";
+  const clientName = details.client?.name ?? null;
   const redirectUri = details.redirect_uri ?? null;
   const scopes = (details.scope ?? "").split(" ").map((s) => s.trim()).filter(Boolean);
 
@@ -122,18 +129,19 @@ export default function OAuthConsent() {
             <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3">
               <ShieldCheck className="h-7 w-7 text-primary" />
             </div>
-            <CardTitle className="font-display font-light text-2xl">Connect {clientName} to Theralink</CardTitle>
+            <CardTitle className="font-display font-light text-2xl">{read('Connect this app to Theralink')}</CardTitle>
+            {clientName && <p className="text-base font-semibold text-foreground">{clientName}</p>}
             <CardDescription>
-              Signed in{accountEmail ? <> as <span className="font-medium text-foreground">{accountEmail}</span></> : null}
+              {read('Your Theralink account')}{accountEmail ? <>: <span className="font-medium text-foreground">{accountEmail}</span></> : null}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <p className="text-sm text-muted-foreground text-center">
-              {clientName} will be able to call Theralink's enabled tools while you are signed in — reading only your own records, as you.
+              {read("While you are signed in, it can use Theralink's tools for you. It can read only your own records.")}
             </p>
             {redirectUri && (
               <p className="text-xs text-muted-foreground text-center break-all">
-                Returns to: {redirectUri}
+                {read('Afterwards you return to')}: {redirectUri}
               </p>
             )}
             {scopes.length > 0 && (
@@ -141,20 +149,20 @@ export default function OAuthConsent() {
                 {scopes.map((scope) => (
                   <li key={scope} className="flex items-start gap-2 text-sm text-foreground">
                     <ShieldCheck className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                    <span>{IDENTITY_SCOPE_LABELS[scope] ?? `Additional permission requested: ${scope}`}</span>
+                    <span>{IDENTITY_SCOPE_LABELS[scope] ? read(IDENTITY_SCOPE_LABELS[scope]) : `${read('It also asks for')}: ${scope}`}</span>
                   </li>
                 ))}
               </ul>
             )}
             <p className="text-xs text-muted-foreground text-center">
-              This does not bypass Theralink's permissions or backend policies.
+              {read('It can never see more than you can.')}
             </p>
             <div className="flex flex-col gap-2 pt-1">
               <Button variant="hero" className="w-full" disabled={busy} onClick={() => decide(true)}>
-                Approve connection
+                {read('Connect')}
               </Button>
               <Button variant="outline" className="w-full" disabled={busy} onClick={() => decide(false)}>
-                Cancel connection
+                {read('Cancel')}
               </Button>
             </div>
           </CardContent>

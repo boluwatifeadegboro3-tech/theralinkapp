@@ -50,7 +50,7 @@ interface SessionNotesEditorProps {
 export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, onRequestFlagConcern, onDirtyChange, canSendPractices = true }: SessionNotesEditorProps) => {
   const say = useSay();
   const [savedNoteForSuggestions, setSavedNoteForSuggestions] = useState<string | null>(null);
-  const { t } = useTranslation('therapist');
+  const { t, i18n } = useTranslation('therapist');
 
   const SESSION_TYPES = [
     { value: 'initial', label: t('sessionNotes.initial') },
@@ -164,6 +164,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
             clientId,
             sessionType,
             themes,
+            language: i18n.language,
             previousNotes: noteContent || undefined,
             format: noteMode === 'soap' ? 'soap' : 'free',
           }),

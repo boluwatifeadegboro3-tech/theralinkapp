@@ -5,7 +5,10 @@
 // the request handler so the headings, the instructions and the no-AI
 // fallback stay in step and can be tested without calling a model.
 
+import { ENGLISH_VOICE, type Values } from '../_shared/email-say.ts';
 import type { Week, WeekDay } from './week.ts';
+
+type Say = (english: string, values?: Values) => string;
 
 export const BRIEF_HEADINGS = [
   'Since last session',
@@ -38,7 +41,7 @@ export interface BriefDataset {
   momentsUsed?: string[];
   /** Their lines that sound hard to put into words, with where and when. */
   hardToSay?: string[];
-  practices: { sent: number; completed: number; overdue: string[]; items: string[] };
+  practices: { sent: number; completed: number; overdue: string[]; items: string[]; /** Only the names, for a brief that is not in English. */ titles?: string[]; overdueTitles?: string[] };
   toolsUsed: string[];
   clientTopics: string[];
   therapistTopics: string[];
@@ -147,27 +150,27 @@ Something mentioned for the first time, something that has become harder, or som
 const NOTHING = 'Nothing shared since you last met.';
 
 /** The brief written straight from the records, used when no AI reply is available. Never estimates or counts. */
-export function buildFallbackBrief(d: BriefDataset): string {
+export function buildFallbackBrief(d: BriefDataset, say: Say = ENGLISH_VOICE.say): string {
   const days: WeekDay[] = d.week?.days ?? [];
   const latest = d.inTheirWords.slice(-2);
   const last = latest[latest.length - 1];
   const since = days.length || last
     ? [
-        days.length ? `${d.client.name} shared something on ${days.map((x) => x.label).join(', ')}.` : '',
-        last ? `Their latest words, on ${last.date}: "${last.text}"` : '',
+        days.length ? say('{{name}} shared something on {{days}}.', { name: d.client.name, days: days.map((x) => x.label).join(', ') }) : '',
+        last ? `${say('Their latest words')} (${last.date}): "${last.text}"` : '',
       ].filter(Boolean).join(' ')
     : NOTHING;
   const points: string[] = [];
-  d.clientTopics.slice(0, 2).forEach((topic) => points.push('- Point: ' + topic, `Why: ${d.client.name} added this as something to talk about.`, 'Ask: "Where would you like to start with this?"'));
-  (d.hardToSay ?? []).slice(0, 1).forEach((h) => points.push('- Point: Something hard to put into words', `Why: They wrote ${h}.`, 'Ask: "You wrote that it was hard to explain. What is it like when it comes up?"'));
-  latest.slice(-1).forEach((q) => points.push('- Point: Their latest words', 'Why: The most recent thing they wrote before today.', `Said: "${q.text}" | ${q.source} · ${q.date}`, 'Ask: "Can you tell me more about that?"'));
-  d.practices.overdue.slice(0, 1).forEach((o) => points.push('- Point: A practice not done yet', `Why: ${o}`, 'Ask: "What got in the way?"'));
+  d.clientTopics.slice(0, 2).forEach((topic) => points.push('- Point: ' + topic, 'Why: ' + say('{{name}} added this as something to talk about.', { name: d.client.name }), `Ask: "${say('Where would you like to start with this?')}"`));
+  (d.hardToSay ?? []).slice(0, 1).forEach((h) => points.push('- Point: ' + say('Something hard to put into words'), `Why: ${h}`, `Ask: "${say('What is it like when it comes up?')}"`));
+  latest.slice(-1).forEach((q) => points.push('- Point: ' + say('Their latest words'), `Said: "${q.text}" | ${q.source} · ${q.date}`, `Ask: "${say('Can you tell me more about that?')}"`));
+  (d.practices.overdueTitles ?? d.practices.overdue).slice(0, 1).forEach((o) => points.push('- Point: ' + say('A practice not done yet'), `Why: ${o}`, `Ask: "${say('What got in the way?')}"`));
   if (!points.length) points.push('- Point: Nothing shared since you last met', 'Why: You could ask how the time has been.');
   const agreed = [
-    ...d.carriedFromLastNote.slice(0, 3).map((t) => `- [No word] ${t} | Not mentioned in what they shared since.`),
-    ...d.practices.items.slice(0, 3).map((t) => `- [Partly] ${t} | From the practices you set.`),
+    ...d.carriedFromLastNote.slice(0, 3).map((t) => `- [No word] ${t} | ${say('Not mentioned since.')}`),
+    ...(d.practices.titles ?? d.practices.items).slice(0, 3).map((t) => `- [Partly] ${t} | ${say('From the practices you set.')}`),
   ];
-  const helped = days.flatMap((x) => x.after.filter((a) => /felt better|it helped/.test(a)).map((a) => `- ${a} | They said it helped | ${x.label}`)).slice(0, 5);
+  const helped = days.flatMap((x) => x.after.filter((a) => /felt better|it helped/.test(a)).map((a) => `- ${a} | ${say('They said it helped')} | ${x.label}`)).slice(0, 5);
   return [
     '1. Since last session',
     since,
@@ -187,3 +190,6 @@ export function buildFallbackBrief(d: BriefDataset): string {
     'Source: saved records only; no AI synthesis.',
   ].join('\n');
 }
+
+/** The shape stays in English because the app reads it (src/lib/sessionBrief.ts); the therapist reads everything else. */
+export const BRIEF_LANGUAGE_SCOPE = 'Everything the therapist reads is in that language: every sentence, title, reason, question and source name (such as "Check-in", "Journal" or "Your note"). Keep exactly as given, in English: the numbered headings, the words Point:, Why:, Said: and Ask: that start a line, the tags in square brackets, and the fixed sentences used when there is nothing to report. Copy day labels exactly as given. Keep quotes exactly as the client wrote them.';

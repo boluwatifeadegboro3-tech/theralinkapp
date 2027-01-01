@@ -1,3 +1,4 @@
+import { useReading } from '@/hooks/useReading';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -191,6 +192,7 @@ function Section({ label, children, first }: { label: string; children: ReactNod
 /** What the person gets back from what they wrote in a Moment. */
 export function WhatYouGetBack({ response, loading, toolType }: { response: GetBackResponse | null; loading: boolean; toolType?: string }) {
   const { t } = useTranslation('moments');
+  const { read } = useReading();
   const [draft, setDraft] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -220,8 +222,8 @@ export function WhatYouGetBack({ response, loading, toolType }: { response: GetB
 
   const fallback = (toolType && FALLBACKS[toolType]) || DEFAULT_FALLBACK;
   const standsOut = response.stands_out || response.reflection;
-  const worthKnowing = response.worth_knowing || fallback.worth_knowing;
-  const thisWeek = response.this_week || fallback.this_week;
+  const worthKnowing = response.worth_knowing || read(fallback.worth_knowing);
+  const thisWeek = response.this_week || read(fallback.this_week);
   const ready = response.ready && response.ready.text ? response.ready : null;
   const readyText = draft ?? ready?.text ?? '';
 

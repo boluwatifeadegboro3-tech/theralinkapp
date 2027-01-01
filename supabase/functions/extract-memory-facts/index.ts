@@ -110,7 +110,7 @@ serve(async (req) => {
 
 Rules:
 - Only extract what the text genuinely says or strongly implies. Do not invent.
-- Plain English. No clinical labels (no "anxiety disorder", "depression").
+- Write subject, detail and every other text in the language the person wrote in, in plain words; kind, scope, certainty and the meta keys and sentiment stay in English. No clinical labels (no "anxiety disorder", "depression").
 - One fact = one atomic thing. Don't bundle.
 - kind must be one of: person, event, trigger, win, worry, routine, preference, coping, identity, value, responsibility, goal, decision, action, outcome.
 - responsibility: an ongoing obligation or deadline (a university assignment, a work deadline, rent, childcare) — not a one-off event.

@@ -3,7 +3,7 @@
 // 2-3 sentence Cormorant-style reflection that mirrors what they said.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
-import { buildLanguageInstruction } from "../_shared/language-names.ts";
+import { buildLanguageInstruction, knownLanguage } from "../_shared/language-names.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 import { buildTonePrompt } from "../_shared/tone.ts";
 
@@ -174,7 +174,9 @@ const FALLBACK_TEXT: Record<string, { heavy: string; lighter: string; anxious: s
 };
 
 function fallback(b: Body): string {
-  const texts = FALLBACK_TEXT[b.language ?? ""] ?? FALLBACK_TEXT.en;
+  // Without ready words in their language nothing is shown, rather than English.
+  const texts = FALLBACK_TEXT[knownLanguage(b.language) ?? "en"];
+  if (!texts) return "";
   const moods = (b.mood_words || []).map((m) => m.toLowerCase());
   if (moods.includes("heavy") || moods.includes("raw")) return texts.heavy;
   if (moods.includes("lighter") || moods.includes("grateful")) return texts.lighter;

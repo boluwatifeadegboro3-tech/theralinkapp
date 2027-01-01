@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useTranslation } from 'react-i18next';
+import { appLanguageOf } from '@/lib/languages';
 
 export interface RealLifeSource { date: string; type: string; id: string }
 export interface RealLifeItem { label: string; sentence: string; quote?: string; noticed?: string; mentions: number; dates: string[]; kind: 'life' | 'theralink'; sources?: RealLifeSource[] }
@@ -14,13 +16,14 @@ export const isGenericLabel = (label: string) => GENERIC_LABEL.test(label.trim()
 /** Observations built server-side from the person's own words (check-ins, moments, reflections, Thera). */
 export function useRealLifeInsights() {
   const { user } = useAuth();
+  const language = appLanguageOf(useTranslation().i18n.language);
   return useQuery({
-    queryKey: ['real-life-insights', user?.id],
+    queryKey: ['real-life-insights', user?.id, language],
     enabled: !!user,
     staleTime: 10 * 60 * 1000,
     retry: false,
     queryFn: async (): Promise<RealLifeInsights | null> => {
-      const { data, error } = await supabase.functions.invoke('progress-insights', { body: {} });
+      const { data, error } = await supabase.functions.invoke('progress-insights', { body: { language } });
       if (error) {
         const status = (error as { context?: { status?: number } }).context?.status;
         if (status === 402 || status === 429) throw new Error('insights_paused');

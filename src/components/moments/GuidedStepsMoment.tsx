@@ -234,7 +234,7 @@ export function GuidedStepsMoment({
         // Respond to what they actually wrote; safety wording is decided on the server.
         if (entryId) {
           setAwaitingResponse(true);
-          void supabase.functions.invoke('tool-entry-next-step', { body: { entry_id: entryId } })
+          void supabase.functions.invoke('tool-entry-next-step', { body: { entry_id: entryId, language: i18n.language } })
             .then(({ data }) => { if (data && typeof data.reflection === 'string') setWritingResponse(data as GetBackResponse); })
             .catch(() => { /* the Moment still finishes without a reply */ })
             .finally(() => setAwaitingResponse(false));
