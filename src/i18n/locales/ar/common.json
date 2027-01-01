@@ -238,20 +238,6 @@
     "title": "إشعار مهم",
     "text": "ثيرالينك ليس بديلاً عن العلاج المهني للصحة النفسية. إذا كنت في أزمة، يرجى طلب المساعدة فوراً."
   },
-  "questionnaire": {
-    "somethingElse": "شيء آخر...",
-    "tellUsMore": "أخبرنا بالمزيد...",
-    "selectAllThatApply": "اختر كل ما ينطبق",
-    "continueToSignUp": "المتابعة إلى إنشاء حساب",
-    "applyAsTherapist": "التقدم كمعالج",
-    "continue": "متابعة",
-    "skip": "تخطي",
-    "stepOf": "{{current}} من {{total}}",
-    "professionalPath": "أنت على المسار المهني. سنقوم بإعدادك كمعالج",
-    "alreadyHaveAccount": "لديك حساب بالفعل؟ سجّل الدخول",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "الخطوة السابقة"
-  },
   "aria": {
     "sendFeedback": "إرسال ملاحظات",
     "dismissInstallPrompt": "إغلاق طلب التثبيت",
@@ -318,10 +304,6 @@
     "profile": {
       "title": "ملفك الشخصي والإعدادات",
       "description": "أدر إعدادات حسابك وتفضيلاتك وأهدافك وخيارات الخصوصية."
-    },
-    "questionnaire": {
-      "title": "التعرف عليك",
-      "description": "أجب عن بضعة أسئلة لمساعدتنا على تخصيص تجربتك في ثيرالينك."
     },
     "onboarding": {
       "title": "مرحبًا بك في ثيرالينك",
@@ -398,57 +380,6 @@
     "therapistProfile": {
       "title": "ملف المعالج",
       "description": "تعرّف على معالج وطريقة عمله."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "ما الذي يصفك بشكل أفضل؟",
-      "therapist": "أنا معالج أو طبيب إكلينيكي",
-      "counsellor": "أنا مستشار أو أخصائي نفسي",
-      "coach": "أنا مدرّب أو متخصص في العافية",
-      "client": "أنا عميل أبحث عن الدعم",
-      "organisation": "أمثّل عيادة أو مؤسسة",
-      "exploring": "أستكشف ثيرالينك فقط"
-    },
-    "clientGoals": {
-      "question": "ما الذي أحضرك إلى ثيرالينك؟",
-      "anxiety": "القلق والانشغال",
-      "stress": "التوتر والإرهاق",
-      "depression": "انخفاض المزاج أو الاكتئاب",
-      "relationships": "تحديات العلاقات",
-      "self_worth": "تقدير الذات والثقة",
-      "trauma": "الصدمات والأحداث الماضية",
-      "life_change": "التحولات والتغييرات الحياتية",
-      "general": "العافية النفسية العامة"
-    },
-    "clientPreference": {
-      "question": "ما نوع الدعم الذي تبحث عنه؟",
-      "therapist": "العمل مع معالج أو مستشار",
-      "self_guided": "أدوات وتمارين ذاتية التوجيه",
-      "peer_support": "الدعم بين الأقران ودوائر المجموعات",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "لست متأكدًا بعد. أنا أستكشف"
-    },
-    "therapistGoals": {
-      "question": "بم تأمل أن تساعدك ثيرالينك؟",
-      "client_engagement": "تحسين تفاعل العملاء ونتائجهم",
-      "session_prep": "تحضير أسرع للجلسات والملاحظات",
-      "emotional_support": "توفير أدوات التنظيم العاطفي للعملاء",
-      "between_sessions": "دعم العملاء بين الجلسات",
-      "group_work": "إدارة العلاج الجماعي أو الدوائر",
-      "marketplace": "الوصول إلى عملاء جدد عبر السوق"
-    },
-    "therapistPreference": {
-      "question": "كيف تعمل بشكل أساسي؟",
-      "solo": "ممارسة خاصة فردية",
-      "clinic": "عيادة أو ممارسة جماعية",
-      "organisation": "مؤسسة أو عافية الموظفين",
-      "remote": "عن بُعد بالكامل / رعاية صحية عن بُعد"
-    },
-    "context": {
-      "question": "هل هناك أي شيء تود أن نعرفه قبل أن تبدأ؟",
-      "placeholder": "اختياري. شارك أي شيء من شأنه مساعدتنا على تخصيص تجربتك.",
-      "therapistPlaceholder": "اختياري. أخبرنا عن ممارستك أو قاعدة عملائك أو أهدافك."
     }
   },
   "footer": {

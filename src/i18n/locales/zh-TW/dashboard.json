@@ -1329,47 +1329,6 @@
       "times": "{{count}} 次",
       "recently": "最近 {{count}} 次"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "整體健康狀況",
-      "basedOn": "基於最近{{label}}內的 {{count}} 次打卡。",
-      "basedOnWithPrevious": "基於最近{{label}}內的 {{count}} 次打卡，與之前的 {{previousCount}} 次相比。",
-      "lowDataNote": "基於 {{count}} 次打卡——這可能還無法顯示可靠的趨勢。",
-      "improving": "正在改善",
-      "needsAttention": "需要關注",
-      "stable": "穩定",
-      "footNote": "沒有打卡的日子會顯示為「無打卡記錄」——從不顯示為零。每個領域都使用相同的 0-10 分制，分數越高越好，壓力方面也是如此。",
-      "comparing": "比較最近{{label}}與{{previousLabel}}。",
-      "overallSentence": {
-        "improving": "情況正朝著比{{previousLabel}}更好的方向發展。",
-        "needsAttention": "有些方面比{{previousLabel}}更艱難。",
-        "mixed": "有些方面在上升，有些在下降。",
-        "stable": "與{{previousLabel}}相比保持穩定。",
-        "default": "繼續打卡吧——再過幾天，我們就能為你展示真正的對比。"
-      }
-    },
-    "timeframes": {
-      "choose": "選擇時間範圍",
-      "7d": {
-        "label": "7 天",
-        "job": "現在正在發生什麼",
-        "previousLabel": "之前的 7 天"
-      },
-      "30d": {
-        "label": "30 天",
-        "job": "我在進步嗎",
-        "previousLabel": "之前的 30 天"
-      },
-      "90d": {
-        "label": "90 天",
-        "job": "變化是否持久",
-        "previousLabel": "之前的 90 天"
-      },
-      "6m": {
-        "label": "6 個月",
-        "job": "我學到了什麼",
-        "previousLabel": "之前的 6 個月"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "整體健康狀況",
@@ -1637,31 +1596,6 @@
         "settled": "你在一個艱難的時刻讓自己平靜了下來。",
         "run": "你最長的連續堅持記錄是{{count}}天。"
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "幸福感",
-      "metaDescriptionFallback": "你幸福感的這一部分正在如何變化。",
-      "rightNow": "此刻",
-      "trend": "趨勢",
-      "higherIsBetter": "始終是越高越好",
-      "avg": "平均",
-      "needTwoOrMore": "在此時段內有兩次或以上籤到，才會在此處繪製曲線。",
-      "noCheckInRecorded": "未記錄簽到",
-      "daysRecorded_one": "共{{total}}天中記錄了{{count}}天。空白表示「未記錄簽到」，而非零。",
-      "daysRecorded_other": "共{{total}}天中記錄了{{count}}天。空白表示「未記錄簽到」，而非零。",
-      "whatChanged": "發生了什麼變化",
-      "nowLine": "現在：過去{{label}}的平均值為{{value}}。",
-      "beforeLine": "之前：{{label}}內為{{value}}。",
-      "notEnoughData": "資料不足",
-      "noRecord": "無記錄",
-      "yourDays": "你的日常",
-      "betterDays": "較好的日子",
-      "inBetween": "中間狀態",
-      "difficultDays": "艱難的日子",
-      "howWeCalculated": "我們是如何計算的",
-      "scaleExplainer": "所有數值都被置於0到10分的量表上，分數越高越好，因此壓力值會被反轉，而1到5分的答案會被加倍。同一天的多次簽到會被平均為一個資料點。",
-      "directionExplainer": "趨勢比較的是過去{{label}}與{{previousLabel}}。變化達到半分或以上被視為有變動；小於此的變化被視為穩定。記錄不足三天時會顯示「資料積累中」，而非猜測。",
-      "dayScoreExplainer": "較好的日子得分為7分及以上，艱難的日子得分低於4分。"
     }
   },
   "appTour": {
@@ -1870,166 +1804,6 @@
       "clientContinuity": "開啟客戶以查看對方分享的接診資料、簽到和書寫。在對方的工作區中準備療程、保存私人筆記並傳送相關作業。僅提供經同意的資訊。",
       "billingHubTitle": "帳單與 superbill 收據",
       "billingHubBody": "連結 Stripe 以接收療程的信用卡付款，新增您的收據資格資料，並預覽或下載 superbill 收據。客戶可在「我的治療師」中找到自己的療程收據。superbill 收據不是保險理賠申請，也不保證會獲得給付。"
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "每天感覺更穩定",
-      "fewerDifficultDays": "減少艱難的日子",
-      "handleBetter": "在情況發生時更好地應對",
-      "understandTrigger": "瞭解是什麼引發了它"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "擁有更多感覺還好或更好的日子",
-        "noticeMoodsEarly": "更早察覺情緒低落並做出回應",
-        "enjoyableThing": "大多數日子裡做一件自己喜歡的事",
-        "lessFlatEvenings": "晚上感覺不那麼低落"
-      },
-      "stress": {
-        "catchOverwhelm": "在不堪重負惡化之前察覺它",
-        "switchOffAfterWork": "工作或學習後能真正放鬆下來",
-        "lessTenseBody": "身體上少一些緊繃感",
-        "handleBusyDays": "應對繁忙的日子而不至於崩潰"
-      },
-      "energy": {
-        "throughAfternoon": "順利度過下午而不精力耗盡",
-        "wakeWithMore": "醒來時多一點精力",
-        "paceMyDay": "安排好一天的節奏，不讓自己精力耗盡",
-        "moveBodyABit": "大多數日子裡稍微活動一下身體"
-      },
-      "sleep": {
-        "fallAsleepEasier": "入睡時腦子裡沒有紛亂的思緒",
-        "wakeMoreRested": "醒來時感覺更有精神",
-        "steadierBedtime": "保持更穩定的睡覺時間",
-        "backToSleep": "夜裡醒來後能再次入睡"
-      },
-      "emotional": {
-        "calmDownFaster": "情緒強烈襲來時能更快平靜下來",
-        "nameMyFeelings": "為自己的感受命名，而不是被它衝昏頭腦",
-        "reactLessChoice": "少一些條件反射，多一些對自己回應方式的選擇",
-        "feelSteadierDayToDay": "每天感覺更穩定"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14天",
-        "blurb": "一次短期嘗試"
-      },
-      "days30": {
-        "label": "30天",
-        "blurb": "足夠看到真正變化的時間"
-      },
-      "days90": {
-        "label": "90天",
-        "blurb": "適用於變化緩慢的事情"
-      }
-    },
-    "suggestStatementTemplate": "我想在{{area}}方面{{outcome}}。",
-    "suggestStatementCustomTemplate": "{{outcome}}，在接下來的幾周裡。",
-    "new": {
-      "title": "選擇你的重點",
-      "description": "選擇一個想要努力改善的幸福感領域，並設定時間範圍和起點。",
-      "saved": "你的重點已設定",
-      "saveFailed": "我們無法儲存該內容，請重試。",
-      "intro": "一次專注一個領域。我們會記錄你今天的起點，這樣到最後你就能看到究竟發生了什麼變化。",
-      "step1": "1. 你想在哪方面努力？",
-      "suggestedFromCheckIns": "根據你最近的簽到情況建議。",
-      "suggested": "建議",
-      "step2": "2. 變得更好會是什麼樣子？",
-      "step3": "3. 用你自己的話說出你的目標",
-      "leaveBlank": "自己寫下來——隨意編輯，或留空以使用下方的建議。",
-      "step3b": "告訴我們你的日常生活",
-      "contextWhy": "這正是我們實際用來制定你每日步驟的基礎——真實細節越多，步驟就越有用。",
-      "contextPlaceholder": "你典型的一天是什麼樣的？你的日常安排、其中困難的地方、你已經在嘗試的任何事情……",
-      "step4": "4. 多長時間？",
-      "startingPoint": "你的起點",
-      "baselineKnown": "在過去30天裡，{{area}}的平均分為10分中的{{value}}分——在這個量表上，無論是哪個領域，分數越高越好。這就是我們將用來比較的基準。",
-      "baselineUnknown": "我們目前還沒有足夠的簽到資料來為{{area}}設定起點——一旦你簽到，我們就會記錄一個起點。",
-      "settingFocus": "正在設定你的重點…",
-      "startFocus": "開始這個重點目標",
-      "customDuration": "自定義",
-      "customDurationBlurb": "自行選擇天數",
-      "customDurationHelp": "7天到365天之間",
-      "writeYourOwnOutcome": "自己填寫",
-      "customOutcomePlaceholder": "對你來說，「變好」實際上是什麼樣子？",
-      "unsavedWhat": "你開始設定的目標"
-    },
-    "active": {
-      "title": "你的重點目標",
-      "description": "追蹤你選擇努力改善的這一個幸福感領域。",
-      "extended": "重點目標已延期",
-      "closed": "重點目標已結束。你可以隨時選擇一個新的目標。",
-      "nothingInFocus": "目前沒有正在進行的重點目標",
-      "nothingInFocusBody": "選擇一個你想要努力改善的幸福感領域。我們會記錄你的起點，然後為你展示發生的變化。",
-      "chooseYourFocus": "選擇你的重點",
-      "dayOf": "第{{day}}天，共{{total}}天",
-      "timeframeUp": "你的時間範圍已結束——是時候回顧一下了。",
-      "daysToGo_one": "還剩{{count}}天。",
-      "daysToGo_other": "還剩{{count}}天。",
-      "againstStartingPoint": "與你的起點相比",
-      "scaleExplainer": "每個領域都按0到10的量表評分，分數越高越好——即使是壓力，感覺更平靜也會讓數字升高。",
-      "notEnoughToCompare": "目前還沒有足夠的簽到資料可以比較。繼續簽到，這裡會自動填充。",
-      "nowVsStarted": "{{area}}：現在為{{now}}，開始時為{{started}}",
-      "aboutTheSame": "目前為止大致相同——這在初期是正常的。",
-      "better": "比開始時好了{{amount}}。",
-      "harder": "比開始時更難了{{amount}}。",
-      "sinceStartedCount_one": "基於開始以來儲存的 {{count}} 條記錄。",
-      "sinceStartedCount_other": "基於開始以來儲存的 {{count}} 條記錄。",
-      "seeTheDetail": "檢視詳情",
-      "whatWeAreLearning": "我們正在瞭解的內容",
-      "allYourInsights": "在你的進度中檢視更多",
-      "todaysSupport": "今天的支援",
-      "todaysSupportBody": "你的每日重點已經根據你的近況選定了具體步驟。你在此完成的任何內容都會計入這個目標。",
-      "goToTodaysFocus": "前往今天的重點",
-      "yourReview": "你的回顧",
-      "endThisEarly": "提前結束",
-      "howDidItGo": "進展如何？你在這裡寫下的任何內容都只對你自己保密。",
-      "reviewPlaceholder": "發生了什麼變化？什麼起到了幫助？",
-      "keepGoing": "繼續堅持",
-      "newFocus": "新的重點目標",
-      "takeABreak": "休息一下",
-      "earlierFocuses": "過往的重點目標",
-      "earlierFocusesCount_one": "過往的重點目標（{{count}}）",
-      "earlierFocusesCount_other": "過往的重點目標（{{count}}）",
-      "earlierFocusMeta": "{{area}} · {{started}} 至 {{ended}}",
-      "deleteFocus": "刪除這個重點目標",
-      "confirmDelete": "刪除這個過往的重點目標？此操作無法撤銷。",
-      "deleteFailed": "我們無法刪除它。請重試。",
-      "pastAim": "目標：{{outcome}}",
-      "pastLength": "時長：{{count}}天",
-      "pastStartingPoint": "起點：10分中的{{value}}分",
-      "pastStartingPointUnknown": "起點：未記錄",
-      "pastReview": "你的回顧：{{note}}",
-      "yourSchedule": "你的時間表",
-      "checkpoints": {
-        "checkin": "打卡",
-        "midpoint": "中間點",
-        "review": "回顧"
-      },
-      "checkpointBlurbs": {
-        "checkin": "花一點時間看看目前的進展如何。",
-        "midpoint": "你已經走到一半了——是時候看看目前為止的變化了。",
-        "review": "你的時間段到此結束。該誠實地回顧一下了。"
-      },
-      "youAreHere": "你在這裡",
-      "checkpointDay": "第{{count}}天",
-      "resumed": "歡迎回來。您的專注目標已重新開始執行。",
-      "pausedToast": "您的專注目標已暫停。準備好後可隨時恢復。",
-      "todaysSteps": "今天的步驟",
-      "stepsAlsoOnDashboard": "在今日焦點中檢視今天的全部步驟 →",
-      "fallbackStepsNote": "在你的追蹤計畫載入期間，這些是建議步驟——在此處無法將它們標記為完成。",
-      "yourRoadmap": "你的路線圖",
-      "start": "開始",
-      "markDone": "標記為完成",
-      "dayLabel": "第 {{day}} 天",
-      "slots": {
-        "rightNow": "現在",
-        "laterToday": "今天稍晚",
-        "thisAfternoon": "今天下午",
-        "tonight": "今晚",
-        "alsoToday": "今天也"
-      }
     }
   },
   "therapistSuggestionCard": {
@@ -2553,7 +2327,6 @@
     "completed": "已完成",
     "steadySteps": "穩步前進",
     "yourFocus": "您的專注點（您的長期計畫）：{{label}}",
-    "seeGoalProgress": "檢視你的目標進度 →",
     "donePrefix": "完成",
     "next": "下一個",
     "subtitleEmpty": "每天為你準備的簡短步驟。",
@@ -3252,13 +3025,6 @@
       "paymentStatus": "付款狀態",
       "disclaimer": "此收據供您提交給您自己的保險公司。Theralink 不代為提交理賠，也不保證報銷。"
     }
-  },
-  "wellbeingBand": {
-    "struggling": "狀態艱難",
-    "gettingBy": "勉強維持",
-    "doingWell": "狀態良好",
-    "legend100": "在這個0到100的量表中：0–39為狀態艱難 · 40–69為勉強維持 · 70–100為狀態良好。",
-    "legend10": "在這個0到10的量表中：低於4為狀態艱難 · 4–6為勉強維持 · 7及以上為狀態良好。"
   },
   "intakeForm": {
     "title": "接診表",

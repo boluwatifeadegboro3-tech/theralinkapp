@@ -430,10 +430,6 @@
       "label": "Kemajuan mingguan",
       "description": "Gambaran Minggu pagi tentang bagaimana minggu Anda berjalan."
     },
-    "focusReminders": {
-      "label": "Pengingat fokus",
-      "description": "Saat fokus yang Anda pilih mencapai akhir jangka waktunya."
-    },
     "toasts": {
       "notEnabledTitle": "Notifikasi belum diaktifkan",
       "blockedDescription": "Peramban Anda memblokir notifikasi untuk Theralink. Anda dapat mengizinkannya di pengaturan peramban Anda.",

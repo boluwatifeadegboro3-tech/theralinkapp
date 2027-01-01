@@ -42,9 +42,24 @@ export function GuideReflectionsSection() {
       return (days ?? []).filter((d) => d.reflection_notes?.trim());
     },
   });
-  if (isError || week.isError) return <LoadFailed onRetry={() => { void refetch(); void week.refetch(); }} />;
+  // The goal pages were removed too; the goal and what was written about it stay here.
+  const goals = useQuery({
+    queryKey: ['past-goal-notes', user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data: rows, error } = await supabase
+        .from('wellbeing_goals')
+        .select('id, statement, context, review_note, started_on')
+        .eq('user_id', user!.id)
+        .order('started_on', { ascending: false });
+      if (error) throw error;
+      return rows ?? [];
+    },
+  });
+  if (isError || week.isError || goals.isError) return <LoadFailed onRetry={() => { void refetch(); void week.refetch(); void goals.refetch(); }} />;
   const written = week.data ?? [];
-  if (!data.length && !written.length) {
+  const pastGoals = goals.data ?? [];
+  if (!data.length && !written.length && !pastGoals.length) {
     return (
       <p className="font-display italic text-lg text-muted-foreground text-center py-12 px-4 leading-relaxed">
         {say('Reflections you write while reading a Library guide will appear here.')}
@@ -90,6 +105,24 @@ export function GuideReflectionsSection() {
                 <time className="text-xs text-muted-foreground" dateTime={day.completed_at}>{new Date(day.completed_at).toLocaleDateString(dateLanguage())}</time>
               </div>
               <p className="mt-2 whitespace-pre-wrap break-words text-sm text-foreground">{day.reflection_notes}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {pastGoals.length > 0 && (
+      <section aria-labelledby="past-goals-heading" className="mb-8">
+        <h2 id="past-goals-heading" className="mb-3 text-base font-medium text-foreground">{say('Goals you set')}</h2>
+        <ul className="space-y-3">
+          {pastGoals.map((goal) => (
+            <li key={goal.id} className="rounded-2xl border border-border bg-card p-4">
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="break-words font-medium text-foreground">{goal.statement}</p>
+                <time className="shrink-0 text-xs text-muted-foreground" dateTime={goal.started_on}>{new Date(`${goal.started_on}T12:00:00`).toLocaleDateString(dateLanguage())}</time>
+              </div>
+              {[goal.context, goal.review_note].map((text, i) => text?.trim() && (
+                <p key={i} className="mt-2 whitespace-pre-wrap break-words text-sm text-foreground">{text}</p>
+              ))}
             </li>
           ))}
         </ul>

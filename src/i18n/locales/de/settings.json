@@ -430,10 +430,6 @@
       "label": "Wöchentlicher Fortschritt",
       "description": "Ein Rückblick auf Ihre Woche, jeden Sonntagmorgen."
     },
-    "focusReminders": {
-      "label": "Fokus-Erinnerungen",
-      "description": "Wenn der von Ihnen gewählte Fokus das Ende seines Zeitrahmens erreicht."
-    },
     "toasts": {
       "notEnabledTitle": "Benachrichtigungen nicht aktiviert",
       "blockedDescription": "Ihr Browser blockiert Benachrichtigungen für Theralink. Sie können diese in Ihren Browsereinstellungen erlauben.",

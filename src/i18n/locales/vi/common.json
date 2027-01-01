@@ -265,20 +265,6 @@
     "linkGetHelp": "Hỗ trợ khủng hoảng",
     "linkAllLegal": "Tất cả trang pháp lý"
   },
-  "questionnaire": {
-    "somethingElse": "Điều gì khác...",
-    "tellUsMore": "Hãy chia sẻ thêm...",
-    "selectAllThatApply": "Chọn tất cả những gì phù hợp",
-    "continueToSignUp": "Tiếp tục đăng ký",
-    "applyAsTherapist": "Đăng ký làm nhà trị liệu",
-    "continue": "Tiếp tục",
-    "skip": "Bỏ qua",
-    "stepOf": "{{current}}/{{total}}",
-    "professionalPath": "Bạn đang đi theo lộ trình chuyên môn. Chúng tôi sẽ thiết lập tài khoản của bạn như một nhà trị liệu",
-    "alreadyHaveAccount": "Đã có tài khoản? Đăng nhập",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Bước trước"
-  },
   "aria": {
     "sendFeedback": "Gửi phản hồi",
     "dismissInstallPrompt": "Đóng lời nhắc cài đặt",
@@ -345,10 +331,6 @@
     "profile": {
       "title": "Hồ sơ & Cài đặt của bạn",
       "description": "Quản lý cài đặt tài khoản, tùy chọn, mục tiêu và các lựa chọn về quyền riêng tư."
-    },
-    "questionnaire": {
-      "title": "Để chúng tôi hiểu bạn hơn",
-      "description": "Trả lời một vài câu hỏi để giúp chúng tôi cá nhân hóa trải nghiệm Theralink của bạn."
     },
     "onboarding": {
       "title": "Chào mừng đến với Theralink",
@@ -425,57 +407,6 @@
     "therapistProfile": {
       "title": "Hồ sơ chuyên gia trị liệu",
       "description": "Tìm hiểu về chuyên gia trị liệu và cách họ làm việc."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Điều gì mô tả đúng nhất về bạn?",
-      "therapist": "Tôi là nhà trị liệu hoặc bác sĩ lâm sàng",
-      "counsellor": "Tôi là chuyên viên tư vấn hoặc nhà tâm lý học",
-      "coach": "Tôi là huấn luyện viên hoặc chuyên gia sức khỏe",
-      "client": "Tôi là khách hàng đang tìm kiếm sự hỗ trợ",
-      "organisation": "Tôi đại diện cho một phòng khám hoặc tổ chức",
-      "exploring": "Chỉ đang tìm hiểu về Theralink"
-    },
-    "clientGoals": {
-      "question": "Điều gì đưa bạn đến với Theralink?",
-      "anxiety": "Lo âu & lo lắng",
-      "stress": "Căng thẳng & kiệt sức",
-      "depression": "Tâm trạng thấp hoặc trầm cảm",
-      "relationships": "Thách thức trong các mối quan hệ",
-      "self_worth": "Giá trị bản thân & sự tự tin",
-      "trauma": "Sang chấn & những sự kiện đã qua",
-      "life_change": "Chuyển giao & thay đổi trong cuộc sống",
-      "general": "Sức khỏe tinh thần nói chung"
-    },
-    "clientPreference": {
-      "question": "Bạn đang tìm kiếm loại hỗ trợ nào?",
-      "therapist": "Làm việc với nhà trị liệu hoặc chuyên viên tư vấn",
-      "self_guided": "Công cụ & bài tập tự hướng dẫn",
-      "peer_support": "Hỗ trợ đồng đẳng & vòng tròn nhóm",
-      "ai_companion": "Điểm danh & trò chuyện hỗ trợ bằng AI",
-      "not_sure": "Chưa chắc chắn. Tôi đang tìm hiểu"
-    },
-    "therapistGoals": {
-      "question": "Bạn hy vọng Theralink sẽ giúp gì cho bạn?",
-      "client_engagement": "Cải thiện sự gắn kết và kết quả của khách hàng",
-      "session_prep": "Chuẩn bị buổi trị liệu và ghi chú nhanh hơn",
-      "emotional_support": "Cung cấp công cụ điều hòa cảm xúc cho khách hàng",
-      "between_sessions": "Hỗ trợ khách hàng giữa các buổi trị liệu",
-      "group_work": "Điều hành trị liệu nhóm hoặc vòng tròn",
-      "marketplace": "Tiếp cận khách hàng mới qua chợ dịch vụ"
-    },
-    "therapistPreference": {
-      "question": "Bạn chủ yếu làm việc theo hình thức nào?",
-      "solo": "Hành nghề tư nhân độc lập",
-      "clinic": "Phòng khám hoặc nhóm hành nghề",
-      "organisation": "Tổ chức hoặc chăm sóc sức khỏe nhân viên",
-      "remote": "Hoàn toàn từ xa / khám chữa bệnh trực tuyến"
-    },
-    "context": {
-      "question": "Có điều gì bạn muốn chúng tôi biết trước khi bắt đầu không?",
-      "placeholder": "Không bắt buộc. Chia sẻ bất cứ điều gì giúp chúng tôi cá nhân hóa trải nghiệm của bạn.",
-      "therapistPlaceholder": "Không bắt buộc. Hãy cho chúng tôi biết về hoạt động hành nghề, đối tượng khách hàng hoặc mục tiêu của bạn."
     }
   },
   "contactPage": {

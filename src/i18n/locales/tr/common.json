@@ -234,20 +234,6 @@
     "title": "Önemli Uyarı",
     "text": "Theralink, profesyonel ruh sağlığı tedavisinin yerini tutmaz. Kriz içindeyseniz, lütfen acil yardım alın."
   },
-  "questionnaire": {
-    "somethingElse": "Başka bir şey...",
-    "tellUsMore": "Bize daha fazla anlatın...",
-    "selectAllThatApply": "Uygun olan tüm seçenekleri işaretleyin",
-    "continueToSignUp": "Kayıt Olmaya Devam Et",
-    "applyAsTherapist": "Terapist Olarak Başvurun",
-    "continue": "Devam Et",
-    "skip": "Atla",
-    "stepOf": "{{total}} adımdan {{current}}.",
-    "professionalPath": "Profesyonel yoldasınız. sizi terapist olarak ayarlayacağız",
-    "alreadyHaveAccount": "Zaten bir hesabınız var mı? Giriş yapın",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Önceki adım"
-  },
   "aria": {
     "sendFeedback": "Geri bildirim gönder",
     "dismissInstallPrompt": "Yükleme istemini kapat",
@@ -314,10 +300,6 @@
     "profile": {
       "title": "Profiliniz ve Ayarlarınız",
       "description": "Hesap ayarlarınızı, tercihlerinizi, hedeflerinizi ve gizlilik seçeneklerinizi yönetin."
-    },
-    "questionnaire": {
-      "title": "Sizi Tanıyalım",
-      "description": "Theralink deneyiminizi kişiselleştirmemize yardımcı olmak için birkaç soruyu yanıtlayın."
     },
     "onboarding": {
       "title": "Theralink'e Hoş Geldiniz",
@@ -394,57 +376,6 @@
     "therapistProfile": {
       "title": "Terapist profili",
       "description": "Bir terapisti ve nasıl çalıştığını öğren."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Sizi en iyi hangisi tanımlıyor?",
-      "therapist": "Bir terapist veya klinisyenim",
-      "counsellor": "Bir danışman veya psikoloğum",
-      "coach": "Bir koç veya sağlıklı yaşam uzmanıyım",
-      "client": "Destek arayan bir danışanım",
-      "organisation": "Bir klinik veya kurumu temsil ediyorum",
-      "exploring": "Sadece Theralink'i keşfediyorum"
-    },
-    "clientGoals": {
-      "question": "Sizi Theralink'e getiren nedir?",
-      "anxiety": "Kaygı ve endişe",
-      "stress": "Stres ve tükenmişlik",
-      "depression": "Düşük ruh hali veya depresyon",
-      "relationships": "İlişki zorlukları",
-      "self_worth": "Öz değer ve özgüven",
-      "trauma": "Travma ve geçmiş olaylar",
-      "life_change": "Yaşam geçişleri ve değişim",
-      "general": "Genel ruh sağlığı"
-    },
-    "clientPreference": {
-      "question": "Ne tür bir destek arıyorsunuz?",
-      "therapist": "Bir terapist veya danışmanla çalışmak",
-      "self_guided": "Kendi kendine rehberli araçlar ve egzersizler",
-      "peer_support": "Akran desteği ve grup çemberleri",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Henüz emin değilim. Keşfediyorum"
-    },
-    "therapistGoals": {
-      "question": "Theralink'in size ne konuda yardımcı olmasını umuyorsunuz?",
-      "client_engagement": "Danışan etkileşimini ve sonuçlarını iyileştirme",
-      "session_prep": "Daha hızlı seans hazırlığı ve notlar",
-      "emotional_support": "Danışanlar için duygusal düzenleme araçları sağlama",
-      "between_sessions": "Seanslar arasında danışanları destekleme",
-      "group_work": "Grup terapisi veya çemberleri yürütme",
-      "marketplace": "Pazar yeri üzerinden yeni danışanlara ulaşma"
-    },
-    "therapistPreference": {
-      "question": "Öncelikle nasıl çalışıyorsunuz?",
-      "solo": "Bireysel özel muayenehane",
-      "clinic": "Klinik veya grup muayenehanesi",
-      "organisation": "Kurum veya çalışan sağlığı",
-      "remote": "Tamamen uzaktan / tele-sağlık"
-    },
-    "context": {
-      "question": "Başlamadan önce bilmemizi istediğiniz bir şey var mı?",
-      "placeholder": "İsteğe bağlı. Deneyiminizi kişiselleştirmemize yardımcı olacak herhangi bir şeyi paylaşın.",
-      "therapistPlaceholder": "İsteğe bağlı. Bize muayenehaneniz, danışan tabanınız veya hedefleriniz hakkında bilgi verin."
     }
   },
   "footer": {

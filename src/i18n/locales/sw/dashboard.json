@@ -1329,47 +1329,6 @@
       "times": "mara {{count}}",
       "recently": "{{count}} hivi karibuni"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Ustawi kwa jumla",
-      "basedOn": "Kulingana na kujisajili {{count}} katika {{label}} iliyopita.",
-      "basedOnWithPrevious": "Kulingana na kujisajili {{count}} katika {{label}} iliyopita, kulinganisha na {{previousCount}} kabla ya hapo.",
-      "lowDataNote": "Kulingana na kujisajili {{count}}. Hii inaweza kuwa bado haionyeshi mwelekeo wa kuaminika.",
-      "improving": "Inaboreka",
-      "needsAttention": "Inahitaji umakini",
-      "stable": "Thabiti",
-      "footNote": "Siku bila kujisajili zinaonyeshwa kama \"Hakuna kujisajili kulikorekodiwa\". Kamwe kama sifuri. Eneo kila moja linatumia kiwango sawa cha pointi 0-10 ambapo juu zaidi ni bora, ikiwemo msongo.",
-      "comparing": "Kulinganisha {{label}} iliyopita na {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Mambo yanasogea kwenye mwelekeo bora zaidi kuliko {{previousLabel}}.",
-        "needsAttention": "Baadhi ya maeneo yamekuwa magumu zaidi kuliko {{previousLabel}}.",
-        "mixed": "Baadhi ya maeneo yanapanda, mengine yanashuka.",
-        "stable": "Yanabaki thabiti kulinganisha na {{previousLabel}}.",
-        "default": "Endelea kujisajili. Siku chache zaidi na tunaweza kukuonyesha ulinganisho wa kweli."
-      }
-    },
-    "timeframes": {
-      "choose": "Chagua kipindi cha muda",
-      "7d": {
-        "label": "siku 7",
-        "job": "Kinachotokea sasa",
-        "previousLabel": "siku 7 kabla"
-      },
-      "30d": {
-        "label": "siku 30",
-        "job": "Je ninaendelea",
-        "previousLabel": "siku 30 kabla"
-      },
-      "90d": {
-        "label": "siku 90",
-        "job": "Je mabadiliko yanadumu",
-        "previousLabel": "siku 90 kabla"
-      },
-      "6m": {
-        "label": "miezi 6",
-        "job": "Nimejifunza nini",
-        "previousLabel": "miezi 6 kabla"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Ustawi kwa jumla",
@@ -1637,31 +1596,6 @@
         "settled": "Umejirejesha kutulia kutoka wakati mgumu.",
         "run": "Mfululizo wako mrefu zaidi wa kujitokeza ni siku {{count}} mfululizo."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Ustawi",
-      "metaDescriptionFallback": "Jinsi sehemu hii ya ustawi wako inavyobadilika.",
-      "rightNow": "Sasa hivi",
-      "trend": "Mwelekeo",
-      "higherIsBetter": "Juu zaidi ni bora kila wakati",
-      "avg": "wastani",
-      "needTwoOrMore": "Kujisajili mbili au zaidi kwenye kipindi hiki kutachora mstari hapa.",
-      "noCheckInRecorded": "Hakuna kujisajili kulikorekodiwa",
-      "daysRecorded_one": "siku {{count}} imerekodiwa kati ya {{total}}. Mapengo yana maana ya \"Hakuna kujisajili kulikorekodiwa\", si sifuri.",
-      "daysRecorded_other": "siku {{count}} zimerekodiwa kati ya {{total}}. Mapengo yana maana ya \"Hakuna kujisajili kulikorekodiwa\", si sifuri.",
-      "whatChanged": "Nini kilichobadilika",
-      "nowLine": "Sasa: wastani wa {{value}} katika {{label}} iliyopita.",
-      "beforeLine": "Kabla: {{value}} katika {{label}}.",
-      "notEnoughData": "data haitoshi",
-      "noRecord": "hakuna rekodi",
-      "yourDays": "Siku zako",
-      "betterDays": "Siku bora zaidi",
-      "inBetween": "Katikati",
-      "difficultDays": "Siku ngumu",
-      "howWeCalculated": "Jinsi tulivyokokotoa hili",
-      "scaleExplainer": "Kila kitu kimewekwa kwenye kiwango cha 0-10 ambapo juu zaidi ni bora, hivyo msongo umegeuzwa na majibu ya 1-5 yameongezwa mara mbili. Kujisajili kadhaa siku moja zinapatanishwa kwenye nukta moja.",
-      "directionExplainer": "Mwelekeo unalinganisha {{label}} iliyopita na {{previousLabel}}. Mabadiliko ya nusu pointi au zaidi yanahesabika kama mwendo; kinachopungua kinatazamwa kama thabiti. Siku chini ya tatu zilizorekodiwa zinaonyesha \"Bado inajifunza\" badala ya kukisia.",
-      "dayScoreExplainer": "Siku bora zinapata alama 7 au zaidi, siku ngumu zinapata chini ya 4."
     }
   },
   "appTour": {
@@ -1870,166 +1804,6 @@
       "clientContinuity": "Fungua mteja ili ukague fomu ya ujio, kujisajili na maandishi aliyoshiriki. Jiandae kwa vipindi, weka maelezo ya faragha na utume kazi za nyumbani zinazofaa kutoka nafasi yake ya kazi. Ni taarifa zilizoridhiwa tu zinazopatikana.",
       "billingHubTitle": "Malipo na risiti za bima",
       "billingHubBody": "Unganisha Stripe ili kupokea malipo ya kadi ya vipindi, ongeza sifa zako za risiti na uone au upakue risiti za bima. Wateja hupata risiti zao za vipindi kwenye Mtaalamu wangu. Risiti ya bima si dai la bima wala ahadi ya kurejeshewa pesa."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Kujihisi thabiti zaidi siku kwa siku",
-      "fewerDifficultDays": "Kuwa na siku chache ngumu",
-      "handleBetter": "Kushughulikia vizuri zaidi inapotokea",
-      "understandTrigger": "Kuelewa kinachoianzisha"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Kuwa na siku zaidi zinazohisi sawa au bora",
-        "noticeMoodsEarly": "Kutambua hisia za chini mapema na kuzijibu",
-        "enjoyableThing": "Kufanya kitu kimoja ninachofurahia siku nyingi",
-        "lessFlatEvenings": "Kuhisi tambarare kidogo zaidi jioni"
-      },
-      "stress": {
-        "catchOverwhelm": "Kugundua kuzidiwa kabla kuanza kuzunguka",
-        "switchOffAfterWork": "Kuzima baada ya kazi au masomo",
-        "lessTenseBody": "Kuhisi mkazo kidogo zaidi mwilini mwangu",
-        "handleBusyDays": "Kushughulikia siku za shughuli nyingi bila kufungwa"
-      },
-      "energy": {
-        "throughAfternoon": "Kupita mchana bila kuishiwa nguvu",
-        "wakeWithMore": "Kuamka na kidogo zaidi kwenye akiba",
-        "paceMyDay": "Kupanga mwendo wa siku yangu ili nisiwe ninakimbia bila nguvu",
-        "moveBodyABit": "Kusogeza mwili wangu kidogo siku nyingi"
-      },
-      "sleep": {
-        "fallAsleepEasier": "Kulala bila mawazo yanayokimbia",
-        "wakeMoreRested": "Kuamka nikihisi nimepumzika zaidi",
-        "steadierBedtime": "Kudumisha wakati thabiti zaidi wa kulala",
-        "backToSleep": "Kurudi kulala ninapoamka usiku"
-      },
-      "emotional": {
-        "calmDownFaster": "Kutulia kwa kasi zaidi hisia zinapokuwa kali",
-        "nameMyFeelings": "Kutaja ninachohisi badala ya kuchukuliwa nacho",
-        "reactLessChoice": "Kujibu kidogo zaidi na kuchagua mwitikio wangu zaidi",
-        "feelSteadierDayToDay": "Kujihisi thabiti zaidi siku kwa siku"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "siku 14",
-        "blurb": "Jaribio fupi"
-      },
-      "days30": {
-        "label": "siku 30",
-        "blurb": "Muda wa kutosha kuona mabadiliko ya kweli"
-      },
-      "days90": {
-        "label": "siku 90",
-        "blurb": "Kwa kitu kinachosogea pole pole"
-      }
-    },
-    "suggestStatementTemplate": "Nataka {{outcome}} kuhusu {{area}} yangu.",
-    "suggestStatementCustomTemplate": "{{outcome}}, kwenye wiki zinazokuja.",
-    "new": {
-      "title": "Chagua lengo lako",
-      "description": "Chagua eneo moja la ustawi kufanyia kazi, na muda na mahali pa kuanzia.",
-      "saved": "Lengo lako limewekwa",
-      "saveFailed": "Hatukuweza kuhifadhi hilo. Tafadhali jaribu tena.",
-      "intro": "Eneo moja kwa wakati mmoja. Tunarekodi ulipoanzia leo ili, mwishoni, uweze kuona kilichobadilika kwa kweli.",
-      "step1": "1. Unataka kufanyia kazi nini?",
-      "suggestedFromCheckIns": "Imependekezwa kutoka kujisajili kwako cha hivi karibuni.",
-      "suggested": "inapendekezwa",
-      "step2": "2. Bora ingekuwa inaonekanaje?",
-      "step3": "3. Lengo lako, kwa maneno yako",
-      "leaveBlank": "Andika hili wewe mwenyewe. Lihariri vyovyote unavyotaka, au liache tupu kutumia pendekezo hapa chini.",
-      "step3b": "Tuambie kuhusu siku zako za kawaida",
-      "contextWhy": "Hii ndiyo tutakayojenga hatua zako za kila siku kuzunguka. Maelezo halisi zaidi, ndivyo yatakavyokuwa ya msaada zaidi.",
-      "contextPlaceholder": "Siku ya kawaida inaonekanaje kwako? Taratibu zako, nini kigumu kuhusu hiyo, chochote unachokijaribu tayari...",
-      "step4": "4. Kwa muda gani?",
-      "startingPoint": "Mahali pako pa kuanzia",
-      "baselineKnown": "Kwenye siku 30 zako zilizopita, {{area}} ina wastani wa {{value}} kati ya 10. Kwenye kiwango hiki, juu zaidi ni bora kila wakati, eneo lolote. Hii ndiyo tutakayolinganisha nayo.",
-      "baselineUnknown": "Hatuna kujisajili cha kutosha kuweka mahali pa kuanzia kwa {{area}} bado. Tutarekodi mojawapo mara utakapojisajili.",
-      "settingFocus": "Inaweka lengo lako…",
-      "startFocus": "Anza lengo hili",
-      "customDuration": "Maalum",
-      "customDurationBlurb": "Chagua idadi yako ya siku",
-      "customDurationHelp": "Kati ya siku 7 na 365",
-      "writeYourOwnOutcome": "Andika yako mwenyewe",
-      "customOutcomePlaceholder": "Bora ingeonekanaje kwa kweli kwako?",
-      "unsavedWhat": "lengo uliloanza"
-    },
-    "active": {
-      "title": "Lengo lako",
-      "description": "Fuatilia eneo moja la ustawi ulilochagua kufanyia kazi.",
-      "extended": "Lengo limeongezwa",
-      "closed": "Lengo limefungwa. Unaweza kuchagua jipya wakati wowote unapotaka.",
-      "nothingInFocus": "Hakuna lengo sasa hivi",
-      "nothingInFocusBody": "Chagua eneo moja la ustawi wako kufanyia kazi. Tutarekodi ulipoanzia, kisha tukuonyeshe kinachobadilika.",
-      "chooseYourFocus": "Chagua lengo lako",
-      "dayOf": "Siku {{day}} ya {{total}}",
-      "timeframeUp": "Muda wako umefikia mwisho. Wakati wa kutazama nyuma.",
-      "daysToGo_one": "Siku {{count}} imebaki.",
-      "daysToGo_other": "Siku {{count}} zimebaki.",
-      "againstStartingPoint": "Kulinganisha na mahali pako pa kuanzia",
-      "scaleExplainer": "Eneo kila moja linapimwa 0-10 ambapo juu zaidi ni bora kila wakati. Hata msongo, ambapo kujihisi mtulivu zaidi kunapandisha nambari.",
-      "notEnoughToCompare": "Hakuna kujisajili cha kutosha bado kulinganisha. Endelea kujisajili na hii inajaa yenyewe.",
-      "nowVsStarted": "{{area}}: {{now}} sasa, {{started}} ulipoanza",
-      "aboutTheSame": "Karibu sawa hadi sasa. Hiyo ni kawaida mapema.",
-      "better": "{{amount}} bora zaidi kuliko ulipoanza.",
-      "harder": "{{amount}} ngumu zaidi kuliko ulipoanza.",
-      "sinceStartedCount_one": "Kulingana na kujisajili {{count}} tangu ulipoanza.",
-      "sinceStartedCount_other": "Kulingana na kujisajili {{count}} tangu ulipoanza.",
-      "seeTheDetail": "Tazama maelezo",
-      "whatWeAreLearning": "Tunachojifunza",
-      "allYourInsights": "Tazama zaidi kwenye Maendeleo yako",
-      "todaysSupport": "Msaada wa leo",
-      "todaysSupportBody": "Lengo lako la kila siku tayari linachagua hatua kulingana na jinsi ulivyokuwa. Chochote unachokamilisha hapa kinahesabika kwenye lengo hili.",
-      "goToTodaysFocus": "Enda kwenye lengo la leo",
-      "yourReview": "Mapitio yako",
-      "endThisEarly": "Funga hii mapema",
-      "howDidItGo": "Ilikwendaje? Chochote unachoandika hapa kinabaki cha faragha kwako.",
-      "reviewPlaceholder": "Nini kilichobadilika? Nini kilichosaidia?",
-      "keepGoing": "Endelea",
-      "newFocus": "Lengo jipya",
-      "takeABreak": "Pumzika kidogo",
-      "earlierFocuses": "Malengo ya awali",
-      "earlierFocusesCount_one": "Malengo ya awali ({{count}})",
-      "earlierFocusesCount_other": "Malengo ya awali ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} hadi {{ended}}",
-      "deleteFocus": "Futa lengo hili",
-      "confirmDelete": "Futa lengo hili la awali? Hili haliwezi kutenduliwa.",
-      "deleteFailed": "Hatukuweza kufuta hilo. Tafadhali jaribu tena.",
-      "pastAim": "Lengo: {{outcome}}",
-      "pastLength": "Muda: siku {{count}}",
-      "pastStartingPoint": "Mahali pa kuanzia: {{value}}/10",
-      "pastStartingPointUnknown": "Mahali pa kuanzia: halikurekodiwa",
-      "pastReview": "Mapitio yako: {{note}}",
-      "yourSchedule": "Ratiba yako",
-      "checkpoints": {
-        "checkin": "Jisajili",
-        "midpoint": "Katikati",
-        "review": "Mapitio"
-      },
-      "checkpointBlurbs": {
-        "checkin": "Dakika ya haraka ya kutambua jinsi inavyoendelea hadi sasa.",
-        "midpoint": "Umefikia katikati. Nukta nzuri ya kutazama mwendo wako hadi sasa.",
-        "review": "Muda wako unafikia mwisho hapa. Wakati wa kutazama nyuma kwa ukweli."
-      },
-      "youAreHere": "Upo hapa",
-      "checkpointDay": "Siku {{count}}",
-      "resumed": "Karibu tena. Lengo lako linaendelea tena.",
-      "pausedToast": "Lengo lako limesimamishwa. Endelea wakati wowote utakapokuwa tayari.",
-      "todaysSteps": "Hatua za leo",
-      "stepsAlsoOnDashboard": "Tazama hatua zote za leo kwenye Lengo la Leo →",
-      "fallbackStepsNote": "Haya ni mapendekezo wakati mpango wako uliofuatiliwa unapakia. Hayataweka alama hapa.",
-      "yourRoadmap": "Ramani yako",
-      "start": "Anza",
-      "markDone": "Weka alama imekamilika",
-      "dayLabel": "Siku {{day}}",
-      "slots": {
-        "rightNow": "Sasa hivi",
-        "laterToday": "Baadaye leo",
-        "thisAfternoon": "Mchana huu",
-        "tonight": "Usiku huu",
-        "alsoToday": "Pia leo"
-      }
     }
   },
   "therapistSuggestionCard": {
@@ -2553,7 +2327,6 @@
     "completed": "Imekamilika",
     "steadySteps": "Hatua thabiti",
     "yourFocus": "Lengo lako (mpango wako mrefu zaidi): {{label}}",
-    "seeGoalProgress": "Tazama maendeleo ya lengo lako →",
     "donePrefix": "Imekamilika",
     "next": "Inayofuata",
     "subtitleEmpty": "Hatua fupi zinazotengenezwa kwa ajili yako kila siku.",
@@ -3252,13 +3025,6 @@
       "paymentStatus": "Hali ya malipo",
       "disclaimer": "Risiti hii inatolewa kwa ajili ya uwasilishaji wako wa marejesho ya bima. Theralink haiwasilishi madai au kuhakikisha marejesho."
     }
-  },
-  "wellbeingBand": {
-    "struggling": "Anapambana",
-    "gettingBy": "Anaendelea",
-    "doingWell": "Anafanya vizuri",
-    "legend100": "Kwenye kiwango hiki cha 0-100: 0-39 anapambana · 40-69 anaendelea · 70-100 anafanya vizuri.",
-    "legend10": "Kwenye kiwango hiki cha 0-10: chini ya 4 anapambana · 4-6 anaendelea · 7 na zaidi anafanya vizuri."
   },
   "intakeForm": {
     "title": "Fomu ya ujio",

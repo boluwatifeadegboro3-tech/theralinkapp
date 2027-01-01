@@ -85,20 +85,6 @@
     "title": "重要提示",
     "text": "Theralink不能替代专业心理健康治疗。如果您处于危机中，请立即寻求帮助。"
   },
-  "questionnaire": {
-    "somethingElse": "其他...",
-    "tellUsMore": "请告诉我们更多...",
-    "selectAllThatApply": "选择所有适用项",
-    "continueToSignUp": "继续注册",
-    "applyAsTherapist": "申请成为治疗师",
-    "continue": "继续",
-    "skip": "跳过",
-    "stepOf": "{{current}} / {{total}}",
-    "professionalPath": "你选择了专业人士的路径，我们会为你设置治疗师账户",
-    "alreadyHaveAccount": "已经有账户了？登录",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "上一步"
-  },
   "aria": {
     "sendFeedback": "发送反馈",
     "dismissInstallPrompt": "关闭安装提示",
@@ -165,10 +151,6 @@
     "profile": {
       "title": "你的个人资料与设置",
       "description": "管理你的账户设置、偏好、目标和隐私选项。"
-    },
-    "questionnaire": {
-      "title": "了解你",
-      "description": "回答几个问题，帮助我们为你个性化Theralink的体验。"
     },
     "onboarding": {
       "title": "欢迎来到Theralink",
@@ -245,57 +227,6 @@
     "therapistProfile": {
       "title": "治疗师资料",
       "description": "了解一位治疗师及其工作方式。"
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "以下哪项最能描述你？",
-      "therapist": "我是治疗师或临床工作者",
-      "counsellor": "我是心理咨询师或心理学家",
-      "coach": "我是教练或健康顾问",
-      "client": "我是正在寻求支持的客户",
-      "organisation": "我代表一家诊所或机构",
-      "exploring": "只是来了解一下Theralink"
-    },
-    "clientGoals": {
-      "question": "是什么让你来到Theralink？",
-      "anxiety": "焦虑与担忧",
-      "stress": "压力与倦怠",
-      "depression": "情绪低落或抑郁",
-      "relationships": "人际关系困扰",
-      "self_worth": "自我价值与自信",
-      "trauma": "创伤与过往经历",
-      "life_change": "人生转变与变化",
-      "general": "整体心理健康"
-    },
-    "clientPreference": {
-      "question": "你在寻找哪种支持？",
-      "therapist": "与治疗师或咨询师合作",
-      "self_guided": "自助工具与练习",
-      "peer_support": "同伴支持与小组活动",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "还不确定，正在了解中"
-    },
-    "therapistGoals": {
-      "question": "你希望Theralink帮你解决什么问题？",
-      "client_engagement": "提升客户参与度与治疗效果",
-      "session_prep": "更快地准备会谈",
-      "emotional_support": "为客户提供情绪调节工具",
-      "between_sessions": "在会谈之间支持客户",
-      "group_work": "开展团体治疗或小组活动",
-      "marketplace": "通过市场平台获得新客户"
-    },
-    "therapistPreference": {
-      "question": "你主要以什么方式执业？",
-      "solo": "独立私人执业",
-      "clinic": "诊所或团体执业",
-      "organisation": "机构或员工健康项目",
-      "remote": "完全远程／远程医疗"
-    },
-    "context": {
-      "question": "在开始之前，还有什么想让我们知道的吗？",
-      "placeholder": "可选填写。分享任何有助于我们为你个性化体验的信息。",
-      "therapistPlaceholder": "可选填写。介绍一下你的执业情况、客户群体或目标。"
     }
   },
   "myTherapist": {

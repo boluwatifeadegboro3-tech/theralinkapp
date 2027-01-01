@@ -1329,47 +1329,6 @@
       "times": "{{count}} beses",
       "recently": "{{count}} kamakailan"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Pangkalahatang kagalingan",
-      "basedOn": "Batay sa {{count}} check-in sa nakalipas na {{label}}.",
-      "basedOnWithPrevious": "Batay sa {{count}} check-in sa nakalipas na {{label}}, kumpara sa {{previousCount}} bago iyon.",
-      "lowDataNote": "Batay sa {{count}} check-in. Maaaring hindi pa ito nagpapakita ng maaasahang trend.",
-      "improving": "Bumubuti",
-      "needsAttention": "Nangangailangan ng pansin",
-      "stable": "Matatag",
-      "footNote": "Ipinapakita ang mga araw na walang check-in bilang \"Walang naitalang check-in\". Hindi kailanman bilang zero. Gumagamit ang bawat bahagi ng parehong iskalang 0-10 kung saan mas mataas ang mas mabuti, kasama ang stress.",
-      "comparing": "Inihahambing ang nakalipas na {{label}} sa {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Gumagalaw ang mga bagay sa mas magandang direksyon kaysa sa {{previousLabel}}.",
-        "needsAttention": "Mas naging mahirap ang ilang bahagi kaysa sa {{previousLabel}}.",
-        "mixed": "Tumaas ang ilang bahagi, bumaba ang iba.",
-        "stable": "Matatag kumpara sa {{previousLabel}}.",
-        "default": "Patuloy na mag-check in. Ilang araw pa at maipapakita namin sa iyo ang tunay na paghahambing."
-      }
-    },
-    "timeframes": {
-      "choose": "Pumili ng takdang panahon",
-      "7d": {
-        "label": "7 araw",
-        "job": "Ano ang nangyayari ngayon",
-        "previousLabel": "ang 7 araw bago nito"
-      },
-      "30d": {
-        "label": "30 araw",
-        "job": "Umuunlad ba ako",
-        "previousLabel": "ang 30 araw bago nito"
-      },
-      "90d": {
-        "label": "90 araw",
-        "job": "Nagtatagal ba ang pagbabago",
-        "previousLabel": "ang 90 araw bago nito"
-      },
-      "6m": {
-        "label": "6 na buwan",
-        "job": "Ano ang natutunan ko",
-        "previousLabel": "ang 6 na buwan bago nito"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Pangkalahatang kagalingan",
@@ -1637,31 +1596,6 @@
         "settled": "Naibalik mo ang sarili mo mula sa isang mahirap na sandali.",
         "run": "Ang pinakamahaba mong sunod-sunod na pagdalo ay {{count}} araw."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Kagalingan",
-      "metaDescriptionFallback": "Kung paano nagbabago ang bahaging ito ng iyong kagalingan.",
-      "rightNow": "Ngayon",
-      "trend": "Trend",
-      "higherIsBetter": "Laging mas mabuti ang mas mataas",
-      "avg": "avg",
-      "needTwoOrMore": "Ang dalawa o higit pang check-in sa panahong ito ang bubuo ng linya rito.",
-      "noCheckInRecorded": "Walang naitalang check-in",
-      "daysRecorded_one": "{{count}} araw ang naitala sa {{total}}. Ang mga puwang ay nangangahulugang \"Walang naitalang check-in\", hindi zero.",
-      "daysRecorded_other": "{{count}} araw ang naitala sa {{total}}. Ang mga puwang ay nangangahulugang \"Walang naitalang check-in\", hindi zero.",
-      "whatChanged": "Ang nagbago",
-      "nowLine": "Ngayon: {{value}} na average sa nakalipas na {{label}}.",
-      "beforeLine": "Dati: {{value}} sa {{label}}.",
-      "notEnoughData": "hindi sapat ang data",
-      "noRecord": "walang record",
-      "yourDays": "Ang iyong mga araw",
-      "betterDays": "Mas magagandang araw",
-      "inBetween": "Nasa gitna",
-      "difficultDays": "Mahihirap na araw",
-      "howWeCalculated": "Paano namin ito kinalkula",
-      "scaleExplainer": "Inilalagay ang lahat sa iskalang 0-10 kung saan mas mataas ang mas mabuti, kaya binaliktad ang stress at dinodoble ang mga sagot na 1-5. Pinagsasama sa iisang punto ang average ng maraming check-in sa parehong araw.",
-      "directionExplainer": "Inihahambing ng direksyon ang nakalipas na {{label}} sa {{previousLabel}}. Itinuturing na paggalaw ang pagbabagong kalahating punto o higit pa; itinuturing na matatag ang anumang mas maliit. Kapag mas mababa sa tatlo ang naitalang araw, ipinapakita ang \"Natututo pa\" sa halip na hula.",
-      "dayScoreExplainer": "Ang mas magagandang araw ay may iskor na 7 pataas, ang mahihirap na araw ay mas mababa sa 4."
     }
   },
   "appTour": {
@@ -1870,166 +1804,6 @@
       "clientContinuity": "Buksan ang isang client para suriin ang ibinahagi niyang intake, mga check-in at sulat. Maghanda para sa mga session, magtago ng pribadong tala at magpadala ng angkop na homework mula sa workspace niya. Ang impormasyong may pahintulot lang ang makukuha.",
       "billingHubTitle": "Billing at mga superbill",
       "billingHubBody": "Ikonekta ang Stripe para tumanggap ng bayad sa session gamit ang card, idagdag ang mga kredensyal mo sa resibo at i-preview o i-download ang mga superbill. Hinahanap ng mga client ang sarili nilang resibo ng session sa Ang therapist ko. Ang superbill ay hindi insurance claim o pangako ng reimbursement."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Maging mas matatag araw-araw",
-      "fewerDifficultDays": "Magkaroon ng mas kaunting mahihirap na araw",
-      "handleBetter": "Mas mahusay itong harapin kapag dumating",
-      "understandTrigger": "Maunawaan kung ano ang nagpapasiklab dito"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Magkaroon ng mas maraming araw na okay o mas mabuti",
-        "noticeMoodsEarly": "Mapansin nang mas maaga ang malungkot na mood at tumugon dito",
-        "enjoyableThing": "Gumawa ng isang bagay na kinasisiyahan ko karamihan ng araw",
-        "lessFlatEvenings": "Hindi gaanong matamlay sa gabi"
-      },
-      "stress": {
-        "catchOverwhelm": "Mahuli ang pagkalula bago ito mag-spiral",
-        "switchOffAfterWork": "Makapagpahinga ang isip pagkatapos ng trabaho o pag-aaral",
-        "lessTenseBody": "Hindi gaanong tensiyonado ang katawan ko",
-        "handleBusyDays": "Harapin ang abalang araw nang hindi bumibigay"
-      },
-      "energy": {
-        "throughAfternoon": "Malampasan ang hapon nang hindi bumabagsak",
-        "wakeWithMore": "Gumising nang may kaunti pang lakas",
-        "paceMyDay": "Ayusin ang bilis ng araw ko para hindi ako maubusan",
-        "moveBodyABit": "Igalaw nang kaunti ang katawan ko karamihan ng araw"
-      },
-      "sleep": {
-        "fallAsleepEasier": "Makatulog nang walang mabilis na pag-iisip",
-        "wakeMoreRested": "Gumising nang mas nakapagpahinga",
-        "steadierBedtime": "Panatilihin ang mas tuloy-tuloy na oras ng pagtulog",
-        "backToSleep": "Makabalik sa tulog kapag nagigising ako sa gabi"
-      },
-      "emotional": {
-        "calmDownFaster": "Mas mabilis kumalma kapag tumatama nang matindi ang damdamin",
-        "nameMyFeelings": "Pangalanan ang nararamdaman ko sa halip na matangay",
-        "reactLessChoice": "Hindi gaanong mag-react at mas piliin ang aking tugon",
-        "feelSteadierDayToDay": "Maging mas matatag araw-araw"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14 na araw",
-        "blurb": "Isang maikling eksperimento"
-      },
-      "days30": {
-        "label": "30 araw",
-        "blurb": "Sapat na panahon para makita ang tunay na pagbabago"
-      },
-      "days90": {
-        "label": "90 araw",
-        "blurb": "Para sa isang bagay na mabagal gumalaw"
-      }
-    },
-    "suggestStatementTemplate": "Ang layunin ko para sa aking {{area}}: {{outcome}}.",
-    "suggestStatementCustomTemplate": "{{outcome}}, sa mga darating na linggo.",
-    "new": {
-      "title": "Piliin ang iyong focus",
-      "description": "Pumili ng isang bahagi ng kagalingan na pagtatrabahuhan, na may takdang panahon at panimula.",
-      "saved": "Naitakda na ang iyong focus",
-      "saveFailed": "Hindi namin ma-save iyon. Pakisubukang muli.",
-      "intro": "Isang bahagi sa bawat pagkakataon. Itinatala namin kung saan ka nagsisimula ngayong araw para, sa dulo, makita mo kung ano talaga ang nagbago.",
-      "step1": "1. Ano ang gusto mong pagtrabahuhan?",
-      "suggestedFromCheckIns": "Iminungkahi mula sa iyong mga kamakailang check-in.",
-      "suggested": "iminungkahi",
-      "step2": "2. Ano ang magiging hitsura ng mas mabuti?",
-      "step3": "3. Ang iyong layunin, sa sarili mong salita",
-      "leaveBlank": "Ikaw ang sumulat nito. I-edit ito ayon sa gusto mo, o iwanang blangko para gamitin ang mungkahi sa ibaba.",
-      "step3b": "Sabihin sa amin ang tungkol sa iyong araw-araw",
-      "contextWhy": "Ito ang talagang gagamitin namin sa pagbuo ng iyong mga pang-araw-araw na hakbang. Habang mas totoong detalye, mas magiging kapaki-pakinabang ang mga ito.",
-      "contextPlaceholder": "Ano ang hitsura ng karaniwang araw para sa iyo? Ang iyong routine, kung ano ang mahirap dito, anumang sinusubukan mo na...",
-      "step4": "4. Gaano katagal?",
-      "startingPoint": "Ang iyong panimula",
-      "baselineKnown": "Sa nakalipas na 30 araw, ang average ng {{area}} ay {{value}} sa 10. Sa iskalang ito, laging mas mabuti ang mas mataas, anuman ang bahagi. Ito ang paghahambingan namin.",
-      "baselineUnknown": "Wala pa kaming sapat na check-in para magtakda ng panimula para sa {{area}}. Magtatala kami ng isa sa sandaling mag-check in ka.",
-      "settingFocus": "Itinatakda ang iyong focus…",
-      "startFocus": "Simulan ang focus na ito",
-      "customDuration": "Sariling tagal",
-      "customDurationBlurb": "Pumili ng sarili mong bilang ng araw",
-      "customDurationHelp": "Mula 7 hanggang 365 araw",
-      "writeYourOwnOutcome": "Isulat ang sarili mo",
-      "customOutcomePlaceholder": "Ano ang talagang magiging hitsura ng mas mabuti para sa iyo?",
-      "unsavedWhat": "ang layuning sinimulan mo"
-    },
-    "active": {
-      "title": "Ang iyong focus",
-      "description": "Subaybayan ang iisang bahagi ng kagalingan na pinili mong pagtrabahuhan.",
-      "extended": "Pinahaba ang focus",
-      "closed": "Isinara ang focus. Maaari kang pumili ng bago kahit kailan mo gusto.",
-      "nothingInFocus": "Walang naka-focus sa ngayon",
-      "nothingInFocusBody": "Pumili ng isang bahagi ng iyong kagalingan na pagtatrabahuhan. Itatala namin kung saan ka nagsisimula, pagkatapos ay ipapakita sa iyo kung ano ang nagbabago.",
-      "chooseYourFocus": "Piliin ang iyong focus",
-      "dayOf": "Araw {{day}} sa {{total}}",
-      "timeframeUp": "Tapos na ang iyong takdang panahon. Oras na para magbalik-tanaw.",
-      "daysToGo_one": "{{count}} araw na lang.",
-      "daysToGo_other": "{{count}} araw na lang.",
-      "againstStartingPoint": "Laban sa iyong panimula",
-      "scaleExplainer": "Bawat bahagi ay may iskor na 0-10 kung saan laging mas mabuti ang mas mataas. Kahit ang stress, kung saan tumataas ang numero kapag mas kalmado ka.",
-      "notEnoughToCompare": "Hindi pa sapat ang mga check-in para maghambing. Patuloy na mag-check in at kusang mapupuno ito.",
-      "nowVsStarted": "{{area}}: {{now}} ngayon, {{started}} noong nagsimula ka",
-      "aboutTheSame": "Halos pareho sa ngayon. Normal iyon sa simula.",
-      "better": "{{amount}} mas mabuti kaysa noong nagsimula ka.",
-      "harder": "{{amount}} mas mahirap kaysa noong nagsimula ka.",
-      "sinceStartedCount_one": "Batay sa {{count}} check-in mula nang magsimula ka.",
-      "sinceStartedCount_other": "Batay sa {{count}} check-in mula nang magsimula ka.",
-      "seeTheDetail": "Tingnan ang detalye",
-      "whatWeAreLearning": "Ang natututunan namin",
-      "allYourInsights": "Tingnan pa sa iyong Progreso",
-      "todaysSupport": "Suporta ngayong araw",
-      "todaysSupportBody": "Pumipili na ng mga hakbang ang iyong pang-araw-araw na focus batay sa naging kalagayan mo. Nabibilang sa layuning ito ang anumang matatapos mo rito.",
-      "goToTodaysFocus": "Pumunta sa focus ngayong araw",
-      "yourReview": "Ang iyong pagsusuri",
-      "endThisEarly": "Tapusin ito nang maaga",
-      "howDidItGo": "Kumusta ito? Mananatiling pribado sa iyo ang anumang isusulat mo rito.",
-      "reviewPlaceholder": "Ano ang nagbago? Ano ang nakatulong?",
-      "keepGoing": "Magpatuloy",
-      "newFocus": "Bagong focus",
-      "takeABreak": "Magpahinga muna",
-      "earlierFocuses": "Mga naunang focus",
-      "earlierFocusesCount_one": "Mga naunang focus ({{count}})",
-      "earlierFocusesCount_other": "Mga naunang focus ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} hanggang {{ended}}",
-      "deleteFocus": "Burahin ang focus na ito",
-      "confirmDelete": "Burahin ang naunang focus na ito? Hindi na ito maaaring bawiin.",
-      "deleteFailed": "Hindi namin mabura iyon. Pakisubukang muli.",
-      "pastAim": "Layunin: {{outcome}}",
-      "pastLength": "Haba: {{count}} araw",
-      "pastStartingPoint": "Panimula: {{value}}/10",
-      "pastStartingPointUnknown": "Panimula: hindi naitala",
-      "pastReview": "Ang iyong pagsusuri: {{note}}",
-      "yourSchedule": "Ang iyong iskedyul",
-      "checkpoints": {
-        "checkin": "Check-in",
-        "midpoint": "Kalagitnaan",
-        "review": "Pagsusuri"
-      },
-      "checkpointBlurbs": {
-        "checkin": "Isang mabilis na sandali para mapansin kung kumusta ito sa ngayon.",
-        "midpoint": "Nasa kalahati ka na. Magandang pagkakataon para tingnan ang iyong pag-usad sa ngayon.",
-        "review": "Dito nagtatapos ang iyong takdang panahon. Oras na para sa tapat na pagbabalik-tanaw."
-      },
-      "youAreHere": "Narito ka",
-      "checkpointDay": "Araw {{count}}",
-      "resumed": "Maligayang pagbabalik. Tumatakbo na muli ang iyong focus.",
-      "pausedToast": "Naka-pause ang iyong focus. Ituloy kahit kailan ka handa.",
-      "todaysSteps": "Mga hakbang ngayong araw",
-      "stepsAlsoOnDashboard": "Tingnan ang lahat ng hakbang ngayong araw sa Today's Focus →",
-      "fallbackStepsNote": "Mga mungkahi ito habang naglo-load ang iyong sinusubaybayang plano. Hindi mamamarkahan ang mga ito rito.",
-      "yourRoadmap": "Ang iyong roadmap",
-      "start": "Simulan",
-      "markDone": "Markahang tapos",
-      "dayLabel": "Araw {{day}}",
-      "slots": {
-        "rightNow": "Ngayon din",
-        "laterToday": "Mamaya ngayong araw",
-        "thisAfternoon": "Ngayong hapon",
-        "tonight": "Ngayong gabi",
-        "alsoToday": "Ngayong araw din"
-      }
     }
   },
   "therapistSuggestionCard": {
@@ -2553,7 +2327,6 @@
     "completed": "Tapos na",
     "steadySteps": "Mga matatag na hakbang",
     "yourFocus": "Ang iyong focus (ang mas mahaba mong plano): {{label}}",
-    "seeGoalProgress": "Tingnan ang progreso ng iyong layunin →",
     "donePrefix": "Tapos",
     "next": "Susunod",
     "subtitleEmpty": "Maiikling hakbang na ginawa para sa iyo bawat araw.",
@@ -3252,13 +3025,6 @@
       "paymentStatus": "Status ng pagbabayad",
       "disclaimer": "Ibinibigay ang resibong ito para sa sarili mong pagsusumite para sa reimbursement ng insurance. Hindi nagsusumite ng claim o gumagarantiya ng reimbursement ang Theralink."
     }
-  },
-  "wellbeingBand": {
-    "struggling": "Nahihirapan",
-    "gettingBy": "Nakakaraos",
-    "doingWell": "Maayos",
-    "legend100": "Sa iskalang 0–100 na ito: 0–39 nahihirapan · 40–69 nakakaraos · 70–100 maayos.",
-    "legend10": "Sa iskalang 0–10 na ito: mas mababa sa 4 nahihirapan · 4–6 nakakaraos · 7 pataas maayos."
   },
   "intakeForm": {
     "title": "Intake form",

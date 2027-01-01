@@ -504,10 +504,6 @@
       "label": "Lingguhang progreso",
       "description": "Isang pagtingin tuwing Linggo ng umaga kung kumusta ang iyong linggo."
     },
-    "focusReminders": {
-      "label": "Mga paalala sa focus",
-      "description": "Kapag umabot sa dulo ng takdang panahon nito ang focus na pinili mo."
-    },
     "toasts": {
       "notEnabledTitle": "Hindi pinagana ang mga notification",
       "blockedDescription": "Hinaharangan ng iyong browser ang mga notification para sa Theralink. Maaari mo itong payagan sa settings ng iyong browser.",

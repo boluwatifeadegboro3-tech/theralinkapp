@@ -430,10 +430,6 @@
       "label": "每周进展",
       "description": "周日早晨回顾您这一周的情况。"
     },
-    "focusReminders": {
-      "label": "关注提醒",
-      "description": "当您选择的关注事项到达其时间范围的末尾时提醒您。"
-    },
     "toasts": {
       "notEnabledTitle": "通知未开启",
       "blockedDescription": "您的浏览器正在阻止 Theralink 发送通知，您可以在浏览器设置中允许它们。",

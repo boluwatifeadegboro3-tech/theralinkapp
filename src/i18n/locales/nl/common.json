@@ -234,20 +234,6 @@
     "title": "Belangrijke Mededeling",
     "text": "THERAPINK is geen vervanging voor professionele geestelijke gezondheidszorg. Als je in crisis bent, zoek dan onmiddellijk hulp."
   },
-  "questionnaire": {
-    "somethingElse": "Iets anders...",
-    "tellUsMore": "Vertel ons meer...",
-    "selectAllThatApply": "Selecteer alles wat van toepassing is",
-    "continueToSignUp": "Doorgaan naar Registreren",
-    "applyAsTherapist": "Solliciteren als Therapeut",
-    "continue": "Doorgaan",
-    "skip": "Overslaan",
-    "stepOf": "{{current}} van {{total}}",
-    "professionalPath": "Je bevindt je op het professionele pad. we zetten je op als therapeut",
-    "alreadyHaveAccount": "Heb je al een account? Inloggen",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Vorige stap"
-  },
   "aria": {
     "sendFeedback": "Feedback versturen",
     "dismissInstallPrompt": "Installatiemelding sluiten",
@@ -314,10 +300,6 @@
     "profile": {
       "title": "Jouw Profiel & Instellingen",
       "description": "Beheer je accountinstellingen, voorkeuren, doelen en privacyopties."
-    },
-    "questionnaire": {
-      "title": "We Leren Je Kennen",
-      "description": "Beantwoord een paar vragen om ons te helpen je Theralink-ervaring te personaliseren."
     },
     "onboarding": {
       "title": "Welkom bij Theralink",
@@ -394,57 +376,6 @@
     "therapistProfile": {
       "title": "Therapeutprofiel",
       "description": "Lees over een therapeut en hoe die werkt."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Wat beschrijft je het best?",
-      "therapist": "Ik ben therapeut of clinicus",
-      "counsellor": "Ik ben counselor of psycholoog",
-      "coach": "Ik ben coach of welzijnsprofessional",
-      "client": "Ik ben een cliënt die op zoek is naar ondersteuning",
-      "organisation": "Ik vertegenwoordig een kliniek of organisatie",
-      "exploring": "Ik verken Theralink gewoon"
-    },
-    "clientGoals": {
-      "question": "Wat brengt je naar Theralink?",
-      "anxiety": "Angst & bezorgdheid",
-      "stress": "Stress & burn-out",
-      "depression": "Lage stemming of depressie",
-      "relationships": "Relatie-uitdagingen",
-      "self_worth": "Eigenwaarde & zelfvertrouwen",
-      "trauma": "Trauma & gebeurtenissen uit het verleden",
-      "life_change": "Levensovergangen & verandering",
-      "general": "Algemeen mentaal welzijn"
-    },
-    "clientPreference": {
-      "question": "Welk soort ondersteuning zoek je?",
-      "therapist": "Werken met een therapeut of counselor",
-      "self_guided": "Zelfstandige tools & oefeningen",
-      "peer_support": "Peer-ondersteuning & groepscirkels",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Nog niet zeker. ik ben aan het verkennen"
-    },
-    "therapistGoals": {
-      "question": "Waarmee hoop je dat Theralink helpt?",
-      "client_engagement": "Betrokkenheid & resultaten van cliënten verbeteren",
-      "session_prep": "Snellere sessievoorbereiding & notities",
-      "emotional_support": "Emotieregulatietools bieden voor cliënten",
-      "between_sessions": "Cliënten ondersteunen tussen sessies",
-      "group_work": "Groepstherapie of cirkels leiden",
-      "marketplace": "Nieuwe cliënten bereiken via de marketplace"
-    },
-    "therapistPreference": {
-      "question": "Hoe werk je voornamelijk?",
-      "solo": "Zelfstandige privépraktijk",
-      "clinic": "Kliniek of groepspraktijk",
-      "organisation": "Organisatie of medewerkerswelzijn",
-      "remote": "Volledig op afstand / telehealth"
-    },
-    "context": {
-      "question": "Is er nog iets dat je ons wilt laten weten voordat je begint?",
-      "placeholder": "Optioneel. deel alles wat ons kan helpen je ervaring te personaliseren.",
-      "therapistPlaceholder": "Optioneel. vertel ons over je praktijk, cliëntenbestand of doelen."
     }
   },
   "footer": {

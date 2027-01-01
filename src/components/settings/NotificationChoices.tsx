@@ -23,7 +23,6 @@ interface Choices {
   week: boolean;
   email_circle_reminders: boolean;
   email_progress_milestones: boolean;
-  push_goal_reminders: boolean;
   quiet_from: string | null;
   quiet_until: string | null;
   reminder_time: string;
@@ -90,7 +89,6 @@ export function NotificationChoices({ showCheckIn = true }: { showCheckIn?: bool
         week: p?.email_weekly_summary !== false || p?.push_weekly_progress !== false,
         email_circle_reminders: p?.email_circle_reminders !== false,
         email_progress_milestones: p?.email_progress_milestones !== false,
-        push_goal_reminders: p?.push_goal_reminders !== false,
         quiet_from: clock(p?.quiet_from),
         quiet_until: clock(p?.quiet_until),
         reminder_time: reminder,
@@ -182,7 +180,6 @@ export function NotificationChoices({ showCheckIn = true }: { showCheckIn?: bool
           </summary>
           <div className="border-t border-border/60">
             {!circlesPaused && toggle('notify-circles', t('notificationSettingsCard.circleReminders.label'), undefined, 'email_circle_reminders', ['email_circle_reminders'])}
-            {toggle('notify-goal', t('pushNotificationCard.focusReminders.label'), t('pushNotificationCard.focusReminders.description'), 'push_goal_reminders', ['push_goal_reminders'])}
             {toggle('notify-milestones', t('notificationSettingsCard.milestones.label'), t('notificationSettingsCard.milestones.description'), 'email_progress_milestones', ['email_progress_milestones'])}
           </div>
         </details>

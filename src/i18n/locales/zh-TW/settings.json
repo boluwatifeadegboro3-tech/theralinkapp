@@ -504,10 +504,6 @@
       "label": "每週進展",
       "description": "週日早晨回顧您這一週的情況。"
     },
-    "focusReminders": {
-      "label": "關注提醒",
-      "description": "當您選擇的關注事項到達其時間範圍的末尾時提醒您。"
-    },
     "toasts": {
       "notEnabledTitle": "通知未開啟",
       "blockedDescription": "您的瀏覽器正在阻止 Theralink 傳送通知，您可以在瀏覽器設定中允許它們。",

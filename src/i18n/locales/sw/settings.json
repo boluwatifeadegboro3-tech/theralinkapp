@@ -504,10 +504,6 @@
       "label": "Maendeleo ya kila wiki",
       "description": "Mtazamo wa asubuhi ya Jumapili wa jinsi wiki yako ilivyokwenda."
     },
-    "focusReminders": {
-      "label": "Vikumbusho vya lengo",
-      "description": "Wakati lengo ulilochagua linafikia mwisho wa muda wake."
-    },
     "toasts": {
       "notEnabledTitle": "Arifa hazijaanzishwa",
       "blockedDescription": "Kivinjari chako kinazuia arifa za Theralink. Unaweza kuziruhusu kwenye mipangilio ya kivinjari chako.",

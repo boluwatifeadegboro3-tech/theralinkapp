@@ -1005,47 +1005,6 @@
       "times": "{{count}} keer",
       "recently": "{{count}} recent"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Algeheel welzijn",
-      "basedOn": "Gebaseerd op {{count}} check-ins in de afgelopen {{label}}.",
-      "basedOnWithPrevious": "Gebaseerd op {{count}} check-ins in de afgelopen {{label}}, vergeleken met {{previousCount}} daarvoor.",
-      "lowDataNote": "Gebaseerd op {{count}} check-ins — dit laat mogelijk nog geen betrouwbare trend zien.",
-      "improving": "Verbetert",
-      "needsAttention": "Heeft aandacht nodig",
-      "stable": "Stabiel",
-      "footNote": "Dagen zonder check-in worden getoond als \"Geen check-in geregistreerd\" — nooit als nul. Elk gebied gebruikt dezelfde schaal van 0-10 waarbij hoger beter is, inclusief stress.",
-      "comparing": "Vergelijking van de afgelopen {{label}} met {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Dingen bewegen in een betere richting dan {{previousLabel}}.",
-        "needsAttention": "Sommige gebieden waren moeilijker dan {{previousLabel}}.",
-        "mixed": "Sommige gebieden gaan omhoog, andere omlaag.",
-        "stable": "Stabiel vergeleken met {{previousLabel}}.",
-        "default": "Blijf inchecken — nog een paar dagen en we kunnen je een echte vergelijking laten zien."
-      }
-    },
-    "timeframes": {
-      "choose": "Kies een periode",
-      "7d": {
-        "label": "7 dagen",
-        "job": "Wat er nu gebeurt",
-        "previousLabel": "de 7 dagen ervoor"
-      },
-      "30d": {
-        "label": "30 dagen",
-        "job": "Boek ik vooruitgang",
-        "previousLabel": "de 30 dagen ervoor"
-      },
-      "90d": {
-        "label": "90 dagen",
-        "job": "Houdt de verandering aan",
-        "previousLabel": "de 90 dagen ervoor"
-      },
-      "6m": {
-        "label": "6 maanden",
-        "job": "Wat heb ik geleerd",
-        "previousLabel": "de 6 maanden ervoor"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Algeheel welzijn",
@@ -1313,31 +1272,6 @@
         "settled": "Je bracht jezelf terug tot rust na een moeilijk moment.",
         "run": "Je langste reeks van erbij blijven is {{count}} dagen op rij."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Welzijn",
-      "metaDescriptionFallback": "Hoe dit deel van je welzijn verandert.",
-      "rightNow": "Op dit moment",
-      "trend": "Trend",
-      "higherIsBetter": "Hoger is altijd beter",
-      "avg": "gem.",
-      "needTwoOrMore": "Twee of meer check-ins in deze periode zullen hier de lijn tekenen.",
-      "noCheckInRecorded": "Geen check-in geregistreerd",
-      "daysRecorded_one": "{{count}} dag geregistreerd van de {{total}}. Hiaten betekenen \"Geen check-in geregistreerd\", niet nul.",
-      "daysRecorded_other": "{{count}} dagen geregistreerd van de {{total}}. Hiaten betekenen \"Geen check-in geregistreerd\", niet nul.",
-      "whatChanged": "Wat er veranderde",
-      "nowLine": "Nu: {{value}} gemiddeld over de afgelopen {{label}}.",
-      "beforeLine": "Voorheen: {{value}} over {{label}}.",
-      "notEnoughData": "onvoldoende gegevens",
-      "noRecord": "geen record",
-      "yourDays": "Jouw dagen",
-      "betterDays": "Betere dagen",
-      "inBetween": "Ertussenin",
-      "difficultDays": "Moeilijke dagen",
-      "howWeCalculated": "Hoe we dit berekend hebben",
-      "scaleExplainer": "Alles wordt op een schaal van 0-10 geplaatst waarbij hoger beter is, dus stress wordt omgekeerd en de antwoorden van 1-5 worden verdubbeld. Meerdere check-ins op dezelfde dag worden gemiddeld tot één punt.",
-      "directionExplainer": "De richting vergelijkt de afgelopen {{label}} met {{previousLabel}}. Een verandering van een half punt of meer telt als beweging; alles kleiner wordt als stabiel beschouwd. Minder dan drie geregistreerde dagen toont \"Nog aan het leren\" in plaats van een gok.",
-      "dayScoreExplainer": "Betere dagen scoren 7 of hoger, moeilijke dagen scoren onder 4."
     }
   },
   "appTour": {
@@ -1546,166 +1480,6 @@
       "clientContinuity": "Open een cliënt om de gedeelde intake, check-ins en teksten te bekijken. Bereid sessies voor, houd privénotities bij en stuur passend huiswerk vanuit de werkruimte van de cliënt. Alleen informatie waarvoor toestemming is gegeven, is beschikbaar.",
       "billingHubTitle": "Facturering en declaratienota's",
       "billingHubBody": "Koppel Stripe om kaartbetalingen voor sessies te ontvangen, voeg uw bewijsgegevens toe en bekijk of download declaratienota's. Cliënten vinden hun eigen sessiebewijzen in Mijn therapeut. Een declaratienota is geen verzekeringsclaim of belofte van vergoeding."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Me van dag tot dag stabieler voelen",
-      "fewerDifficultDays": "Minder moeilijke dagen hebben",
-      "handleBetter": "Het beter aankunnen als het gebeurt",
-      "understandTrigger": "Begrijpen wat het veroorzaakt"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Meer dagen hebben die oké of beter aanvoelen",
-        "noticeMoodsEarly": "Dips eerder opmerken en erop reageren",
-        "enjoyableThing": "De meeste dagen één ding doen dat ik leuk vind",
-        "lessFlatEvenings": "Me 's avonds minder vlak voelen"
-      },
-      "stress": {
-        "catchOverwhelm": "Overweldiging opmerken voordat het uit de hand loopt",
-        "switchOffAfterWork": "Afschakelen na werk of studie",
-        "lessTenseBody": "Minder spanning in mijn lichaam voelen",
-        "handleBusyDays": "Drukke dagen aankunnen zonder dicht te klappen"
-      },
-      "energy": {
-        "throughAfternoon": "De middag doorkomen zonder in te storten",
-        "wakeWithMore": "Wakker worden met iets meer energie",
-        "paceMyDay": "Mijn dag zo indelen dat ik niet leegraak",
-        "moveBodyABit": "De meeste dagen een beetje bewegen"
-      },
-      "sleep": {
-        "fallAsleepEasier": "In slaap vallen zonder racende gedachten",
-        "wakeMoreRested": "Meer uitgerust wakker worden",
-        "steadierBedtime": "Een stabielere bedtijd aanhouden",
-        "backToSleep": "Weer inslapen als ik 's nachts wakker word"
-      },
-      "emotional": {
-        "calmDownFaster": "Sneller tot rust komen als gevoelens hard toeslaan",
-        "nameMyFeelings": "Benoemen wat ik voel in plaats van meegesleept te worden",
-        "reactLessChoice": "Minder reageren en bewuster mijn reactie kiezen",
-        "feelSteadierDayToDay": "Me van dag tot dag stabieler voelen"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14 dagen",
-        "blurb": "Een kort experiment"
-      },
-      "days30": {
-        "label": "30 dagen",
-        "blurb": "Genoeg tijd om echte verandering te zien"
-      },
-      "days90": {
-        "label": "90 dagen",
-        "blurb": "Voor iets dat langzaam verandert"
-      }
-    },
-    "suggestStatementTemplate": "Ik wil {{outcome}} met mijn {{area}}.",
-    "suggestStatementCustomTemplate": "{{outcome}}, de komende weken.",
-    "new": {
-      "title": "Kies je focus",
-      "description": "Kies één welzijnsgebied om aan te werken, met een tijdsbestek en een startpunt.",
-      "saved": "Je focus is ingesteld",
-      "saveFailed": "We konden dit niet opslaan. Probeer het opnieuw.",
-      "intro": "Eén gebied tegelijk. We noteren waar je vandaag begint, zodat je aan het einde kunt zien wat er echt is veranderd.",
-      "step1": "1. Waaraan wil je werken?",
-      "suggestedFromCheckIns": "Voorgesteld op basis van je recente check-ins.",
-      "suggested": "voorgesteld",
-      "step2": "2. Hoe zou beter eruitzien?",
-      "step3": "3. Jouw doel, in je eigen woorden",
-      "leaveBlank": "Schrijf dit zelf — bewerk het zoals je wilt, of laat het leeg om de suggestie hieronder te gebruiken.",
-      "step3b": "Vertel ons over je dagelijks leven",
-      "contextWhy": "Hierop baseren we je dagelijkse stappen echt — hoe meer echte details, hoe nuttiger ze zullen zijn.",
-      "contextPlaceholder": "Hoe ziet een typische dag voor jou uit? Je routine, wat er moeilijk aan is, alles wat je al probeert...",
-      "step4": "4. Hoe lang?",
-      "startingPoint": "Jouw startpunt",
-      "baselineKnown": "Over je afgelopen 30 dagen scoort {{area}} gemiddeld {{value}} van de 10 — op deze schaal is hoger altijd beter, welk gebied het ook is. Daarmee vergelijken we.",
-      "baselineUnknown": "We hebben nog niet genoeg check-ins om een startpunt voor {{area}} vast te stellen — we noteren er een zodra je incheckt.",
-      "settingFocus": "Je focus wordt ingesteld…",
-      "startFocus": "Start deze focus",
-      "customDuration": "Aangepast",
-      "customDurationBlurb": "Kies je eigen aantal dagen",
-      "customDurationHelp": "Tussen 7 en 365 dagen",
-      "writeYourOwnOutcome": "Schrijf je eigen",
-      "customOutcomePlaceholder": "Hoe zou \"beter\" er voor jou echt uitzien?",
-      "unsavedWhat": "het doel dat je begon"
-    },
-    "active": {
-      "title": "Jouw focus",
-      "description": "Volg het ene welzijnsgebied dat je koos om aan te werken.",
-      "extended": "Focus verlengd",
-      "closed": "Focus afgesloten. Je kunt wanneer je wilt een nieuwe kiezen.",
-      "nothingInFocus": "Op dit moment niets in focus",
-      "nothingInFocusBody": "Kies één gebied van je welzijn om aan te werken. We noteren waar je begint en laten je dan zien wat er verandert.",
-      "chooseYourFocus": "Kies je focus",
-      "dayOf": "Dag {{day}} van {{total}}",
-      "timeframeUp": "Je tijdsbestek is voorbij — tijd om terug te kijken.",
-      "daysToGo_one": "Nog {{count}} dag te gaan.",
-      "daysToGo_other": "Nog {{count}} dagen te gaan.",
-      "againstStartingPoint": "Tegenover je startpunt",
-      "scaleExplainer": "Elk gebied wordt beoordeeld op een schaal van 0-10 waarbij hoger altijd beter is — zelfs stress, waarbij je rustiger voelen het getal verhoogt.",
-      "notEnoughToCompare": "Nog niet genoeg check-ins om te vergelijken. Blijf inchecken en dit vult zichzelf aan.",
-      "nowVsStarted": "{{area}}: nu {{now}}, {{started}} toen je begon",
-      "aboutTheSame": "Tot nu toe ongeveer hetzelfde — dat is normaal in het begin.",
-      "better": "{{amount}} beter dan toen je begon.",
-      "harder": "{{amount}} moeilijker dan toen je begon.",
-      "sinceStartedCount_one": "Gebaseerd op {{count}} opgeslagen item sinds je begon.",
-      "sinceStartedCount_other": "Gebaseerd op {{count}} opgeslagen items sinds je begon.",
-      "seeTheDetail": "Bekijk de details",
-      "whatWeAreLearning": "Wat we leren",
-      "allYourInsights": "Meer bekijken in je Voortgang",
-      "todaysSupport": "Steun van vandaag",
-      "todaysSupportBody": "Je dagelijkse focus kiest al stappen op basis van hoe het met je gaat. Alles wat je hier afrondt telt mee voor dit doel.",
-      "goToTodaysFocus": "Ga naar de focus van vandaag",
-      "yourReview": "Jouw terugblik",
-      "endThisEarly": "Vroegtijdig beëindigen",
-      "howDidItGo": "Hoe ging het? Alles wat je hier schrijft blijft privé voor jou.",
-      "reviewPlaceholder": "Wat is er veranderd? Wat heeft geholpen?",
-      "keepGoing": "Ga zo door",
-      "newFocus": "Nieuwe focus",
-      "takeABreak": "Neem een pauze",
-      "earlierFocuses": "Eerdere focussen",
-      "earlierFocusesCount_one": "Eerdere focussen ({{count}})",
-      "earlierFocusesCount_other": "Eerdere focussen ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} tot {{ended}}",
-      "deleteFocus": "Deze focus verwijderen",
-      "confirmDelete": "Deze eerdere focus verwijderen? Dit kan niet ongedaan worden gemaakt.",
-      "deleteFailed": "We konden dat niet verwijderen. Probeer het opnieuw.",
-      "pastAim": "Doel: {{outcome}}",
-      "pastLength": "Duur: {{count}} dagen",
-      "pastStartingPoint": "Startpunt: {{value}}/10",
-      "pastStartingPointUnknown": "Startpunt: niet vastgelegd",
-      "pastReview": "Jouw terugblik: {{note}}",
-      "yourSchedule": "Jouw schema",
-      "checkpoints": {
-        "checkin": "Check-in",
-        "midpoint": "Middelpunt",
-        "review": "Terugblik"
-      },
-      "checkpointBlurbs": {
-        "checkin": "Een kort moment om te zien hoe het tot nu toe gaat.",
-        "midpoint": "Je bent halverwege — een goed moment om je vooruitgang tot nu toe te bekijken.",
-        "review": "Je periode eindigt hier. Tijd voor een eerlijke terugblik."
-      },
-      "youAreHere": "Je bent hier",
-      "checkpointDay": "Dag {{count}}",
-      "resumed": "Welkom terug. Je focus loopt weer.",
-      "pausedToast": "Je focus is gepauzeerd. Hervat wanneer je er klaar voor bent.",
-      "todaysSteps": "Stappen van vandaag",
-      "yourRoadmap": "Jouw routekaart",
-      "start": "Begin",
-      "dayLabel": "Dag {{day}}",
-      "slots": {
-        "rightNow": "Nu meteen",
-        "laterToday": "Later vandaag",
-        "thisAfternoon": "Vanmiddag",
-        "tonight": "Vanavond",
-        "alsoToday": "Ook vandaag"
-      },
-      "fallbackStepsNote": "Dit zijn suggesties terwijl je gevolgde plan wordt geladen — je kunt ze hier niet afvinken.",
-      "markDone": "Markeer als voltooid",
-      "stepsAlsoOnDashboard": "Bekijk alle stappen van vandaag bij je focus van vandaag →"
     }
   },
   "journalNewEntryPage": {
@@ -2504,7 +2278,6 @@
     "completed": "Voltooid",
     "steadySteps": "Stabiele stappen",
     "yourFocus": "Jouw focus (jouw langere plan): {{label}}",
-    "seeGoalProgress": "Bekijk de voortgang van je doel →",
     "donePrefix": "Afgerond",
     "next": "Volgende",
     "refresh": "Vernieuwen",
@@ -3252,13 +3025,6 @@
       "disclaimer": "Deze bon wordt verstrekt zodat u deze bij uw eigen verzekering kunt indienen. Theralink dient geen claims in en garandeert geen vergoeding."
     },
     "fetchError": "Je bonnen konden niet worden geladen. Probeer het opnieuw."
-  },
-  "wellbeingBand": {
-    "struggling": "Moeilijk",
-    "gettingBy": "Het gaat wel",
-    "doingWell": "Het gaat goed",
-    "legend100": "Op deze schaal van 0–100: 0–39 moeilijk · 40–69 het gaat wel · 70–100 het gaat goed.",
-    "legend10": "Op deze schaal van 0–10: onder 4 moeilijk · 4–6 het gaat wel · 7 en hoger het gaat goed."
   },
   "intakeForm": {
     "title": "Intakeformulier",

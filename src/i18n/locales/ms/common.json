@@ -265,20 +265,6 @@
     "linkGetHelp": "Sokongan krisis",
     "linkAllLegal": "Semua halaman undang-undang"
   },
-  "questionnaire": {
-    "somethingElse": "Perkara lain...",
-    "tellUsMore": "Ceritakan lebih lanjut...",
-    "selectAllThatApply": "Pilih semua yang berkenaan",
-    "continueToSignUp": "Teruskan untuk Mendaftar",
-    "applyAsTherapist": "Mohon sebagai Ahli Terapi",
-    "continue": "Teruskan",
-    "skip": "Langkau",
-    "stepOf": "{{current}} daripada {{total}}",
-    "professionalPath": "Anda berada di laluan profesional. Kami akan menyediakan anda sebagai ahli terapi",
-    "alreadyHaveAccount": "Sudah mempunyai akaun? Log masuk",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Langkah sebelumnya"
-  },
   "aria": {
     "sendFeedback": "Hantar maklum balas",
     "dismissInstallPrompt": "Tolak gesaan pemasangan",
@@ -372,10 +358,6 @@
     "profile": {
       "title": "Profil & Tetapan Anda",
       "description": "Urus tetapan akaun, keutamaan, matlamat dan pilihan privasi anda."
-    },
-    "questionnaire": {
-      "title": "Mengenali Anda",
-      "description": "Jawab beberapa soalan untuk membantu kami memperibadikan pengalaman Theralink anda."
     },
     "onboarding": {
       "title": "Selamat Datang ke Theralink",
@@ -808,57 +790,6 @@
       "perMonth": "/bulan",
       "gbp": "Harga dalam GBP. Batalkan bila-bila masa.",
       "clientsFree": "Klien tidak pernah membayar untuk menyertai anda, membuat semakan, melakukan amalan anda atau menghantar mesej kepada anda. Yuran sesi ditetapkan oleh anda."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Apakah yang paling menggambarkan anda?",
-      "therapist": "Saya seorang ahli terapi atau klinisian",
-      "counsellor": "Saya seorang kaunselor atau ahli psikologi",
-      "coach": "Saya seorang jurulatih atau profesional kesejahteraan",
-      "client": "Saya seorang klien yang mencari sokongan",
-      "organisation": "Saya mewakili klinik atau organisasi",
-      "exploring": "Sekadar meneroka Theralink"
-    },
-    "clientGoals": {
-      "question": "Apakah yang membawa anda ke Theralink?",
-      "anxiety": "Kebimbangan & rasa risau",
-      "stress": "Tekanan & keletihan melampau",
-      "depression": "Mood rendah atau kemurungan",
-      "relationships": "Cabaran dalam hubungan",
-      "self_worth": "Harga diri & keyakinan",
-      "trauma": "Trauma & peristiwa lalu",
-      "life_change": "Peralihan & perubahan hidup",
-      "general": "Kesejahteraan mental secara umum"
-    },
-    "clientPreference": {
-      "question": "Apakah jenis sokongan yang anda cari?",
-      "therapist": "Bekerjasama dengan ahli terapi atau kaunselor",
-      "self_guided": "Alat & latihan panduan kendiri",
-      "peer_support": "Sokongan rakan sebaya & bulatan kumpulan",
-      "ai_companion": "Semakan dan sokongan sembang dikuasakan AI",
-      "not_sure": "Belum pasti lagi. Saya sedang meneroka"
-    },
-    "therapistGoals": {
-      "question": "Apakah yang anda harapkan Theralink dapat bantu?",
-      "client_engagement": "Meningkatkan penglibatan & hasil klien",
-      "session_prep": "Persediaan sesi & nota yang lebih pantas",
-      "emotional_support": "Menyediakan alat pengawalan emosi untuk klien",
-      "between_sessions": "Menyokong klien antara sesi",
-      "group_work": "Menjalankan terapi kumpulan atau bulatan",
-      "marketplace": "Mencapai klien baharu melalui pasaran"
-    },
-    "therapistPreference": {
-      "question": "Bagaimanakah cara utama anda bekerja?",
-      "solo": "Amalan persendirian secara solo",
-      "clinic": "Klinik atau amalan berkumpulan",
-      "organisation": "Organisasi atau kesejahteraan pekerja",
-      "remote": "Sepenuhnya jarak jauh / telekesihatan"
-    },
-    "context": {
-      "question": "Ada apa-apa yang anda ingin kami ketahui sebelum anda bermula?",
-      "placeholder": "Pilihan. Kongsi apa-apa yang dapat membantu kami memperibadikan pengalaman anda.",
-      "therapistPlaceholder": "Pilihan. Ceritakan kepada kami tentang amalan, pangkalan klien atau matlamat anda."
     }
   },
   "lensToggle": {

@@ -504,10 +504,6 @@
       "label": "Kemajuan mingguan",
       "description": "Tinjauan pagi Ahad tentang bagaimana minggu anda berlalu."
     },
-    "focusReminders": {
-      "label": "Peringatan fokus",
-      "description": "Apabila fokus yang anda pilih sampai ke penghujung tempohnya."
-    },
     "toasts": {
       "notEnabledTitle": "Pemberitahuan tidak didayakan",
       "blockedDescription": "Pelayar anda menyekat pemberitahuan untuk Theralink. Anda boleh membenarkannya dalam tetapan pelayar anda.",

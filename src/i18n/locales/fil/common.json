@@ -266,20 +266,6 @@
     "linkGetHelp": "Suporta sa krisis",
     "linkAllLegal": "Lahat ng legal na pahina"
   },
-  "questionnaire": {
-    "somethingElse": "Iba pa...",
-    "tellUsMore": "Ikuwento pa...",
-    "selectAllThatApply": "Piliin ang lahat ng naaangkop",
-    "continueToSignUp": "Magpatuloy sa Pag-sign Up",
-    "applyAsTherapist": "Mag-apply bilang Therapist",
-    "continue": "Magpatuloy",
-    "skip": "Laktawan",
-    "stepOf": "{{current}} sa {{total}}",
-    "professionalPath": "Nasa propesyonal na landas ka. Ihahanda ka namin bilang therapist",
-    "alreadyHaveAccount": "May account ka na? Mag-log in",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Nakaraang hakbang"
-  },
   "aria": {
     "sendFeedback": "Magpadala ng feedback",
     "dismissInstallPrompt": "Isara ang prompt sa pag-install",
@@ -373,10 +359,6 @@
     "profile": {
       "title": "Ang Iyong Profile at Settings",
       "description": "Pamahalaan ang mga setting ng iyong account, kagustuhan, layunin, at opsyon sa privacy."
-    },
-    "questionnaire": {
-      "title": "Kinikilala Ka",
-      "description": "Sagutin ang ilang tanong para matulungan kaming i-personalize ang iyong karanasan sa Theralink."
     },
     "onboarding": {
       "title": "Maligayang pagdating sa Theralink",
@@ -809,57 +791,6 @@
       "perMonth": "/buwan",
       "gbp": "Mga presyo sa GBP. Puwedeng magkansela anumang oras.",
       "clientsFree": "Hindi kailanman nagbabayad ang mga client para sumali sa iyo, mag-check in, gawin ang mga practice mo o mag-message sa iyo. Ikaw ang magtatakda ng bayad sa session."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Ano ang pinakamahusay na naglalarawan sa iyo?",
-      "therapist": "Isa akong therapist o clinician",
-      "counsellor": "Isa akong counsellor o psychologist",
-      "coach": "Isa akong coach o propesyonal sa wellness",
-      "client": "Isa akong client na naghahanap ng suporta",
-      "organisation": "Kinakatawan ko ang isang klinika o organisasyon",
-      "exploring": "Nagtitingin-tingin lang sa Theralink"
-    },
-    "clientGoals": {
-      "question": "Ano ang nagdala sa iyo sa Theralink?",
-      "anxiety": "Pagkabalisa at pag-aalala",
-      "stress": "Stress at burnout",
-      "depression": "Malungkot na mood o depresyon",
-      "relationships": "Mga hamon sa relasyon",
-      "self_worth": "Pagpapahalaga sa sarili at kumpiyansa",
-      "trauma": "Trauma at mga nakaraang pangyayari",
-      "life_change": "Mga pagbabago sa buhay",
-      "general": "Pangkalahatang mental wellness"
-    },
-    "clientPreference": {
-      "question": "Anong uri ng suporta ang hinahanap mo?",
-      "therapist": "Pakikipagtulungan sa isang therapist o counsellor",
-      "self_guided": "Mga tool at ehersisyo na sariling gabay",
-      "peer_support": "Suporta ng kapwa at mga group circle",
-      "ai_companion": "Mga check-in at chat support na pinapagana ng AI",
-      "not_sure": "Hindi pa sigurado. Nagtitingin-tingin ako"
-    },
-    "therapistGoals": {
-      "question": "Saan mo inaasahang makatutulong ang Theralink?",
-      "client_engagement": "Pagpapabuti ng pakikilahok at resulta ng client",
-      "session_prep": "Mas mabilis na paghahanda sa session at mga tala",
-      "emotional_support": "Pagbibigay sa mga client ng mga tool sa pag-regulate ng emosyon",
-      "between_sessions": "Pagsuporta sa mga client sa pagitan ng mga session",
-      "group_work": "Pagpapatakbo ng group therapy o mga circle",
-      "marketplace": "Pag-abot sa mga bagong client sa pamamagitan ng marketplace"
-    },
-    "therapistPreference": {
-      "question": "Paano ka pangunahing nagtatrabaho?",
-      "solo": "Solo na pribadong practice",
-      "clinic": "Klinika o group practice",
-      "organisation": "Organisasyon o wellness ng empleyado",
-      "remote": "Ganap na remote / telehealth"
-    },
-    "context": {
-      "question": "May gusto ka bang ipaalam sa amin bago ka magsimula?",
-      "placeholder": "Opsyonal. Ibahagi ang anumang makatutulong sa amin na i-personalize ang iyong karanasan.",
-      "therapistPlaceholder": "Opsyonal. Sabihin sa amin ang tungkol sa iyong practice, mga client, o layunin."
     }
   },
   "lensToggle": {

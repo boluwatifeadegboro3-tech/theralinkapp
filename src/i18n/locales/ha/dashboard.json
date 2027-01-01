@@ -1329,47 +1329,6 @@
       "times": "lokutta {{count}}",
       "recently": "{{count}} kwanan nan"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Lafiyar Rai Gaba Ɗaya",
-      "basedOn": "Bisa rajistoci {{count}} a {{label}} na ƙarshe.",
-      "basedOnWithPrevious": "Bisa rajistoci {{count}} a {{label}} na ƙarshe, an kwatanta da {{previousCount}} kafin hakan.",
-      "lowDataNote": "Bisa rajistoci {{count}}. Wannan bazai riga ya nuna alama mai dogaro ba.",
-      "improving": "Ana Ƙaruwa",
-      "needsAttention": "Na Buƙatar Kulawa",
-      "stable": "Tsayayye",
-      "footNote": "Ranakun da babu rajista ana nuna su a matsayin \"Babu rajistar da aka rubuta\". Ba kamar sifiri ba kuma. Kowane sashe na amfani da sikeli daya na 0-10 inda mafi girma yafi kyau, haɗa da matsin lamba.",
-      "comparing": "Ana kwatanta {{label}} na ƙarshe da {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Abubuwa suna motsawa zuwa wata hanya mafi kyau fiye da {{previousLabel}}.",
-        "needsAttention": "Wasu wurare sun fi wahala fiye da {{previousLabel}}.",
-        "mixed": "Wasu wurare suna hauhawa, wasu suna sauka.",
-        "stable": "Ana riƙewa daidai idan an kwatanta da {{previousLabel}}.",
-        "default": "Ci gaba da yin rajista. Ƴan kwanaki fiye kuma za mu nuna maka kwatanta na gaskiya."
-      }
-    },
-    "timeframes": {
-      "choose": "Zaɓi lokacin",
-      "7d": {
-        "label": "Kwana 7",
-        "job": "Abin da yake faruwa yanzu",
-        "previousLabel": "kwanaki 7 kafin"
-      },
-      "30d": {
-        "label": "Kwana 30",
-        "job": "Ina ci gaba?",
-        "previousLabel": "kwanaki 30 kafin"
-      },
-      "90d": {
-        "label": "Kwana 90",
-        "job": "Canjin yana dawwama?",
-        "previousLabel": "kwanaki 90 kafin"
-      },
-      "6m": {
-        "label": "Watanni 6",
-        "job": "Me na koya?",
-        "previousLabel": "watanni 6 kafin"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Lafiyar Rai Gaba Ɗaya",
@@ -1637,31 +1596,6 @@
         "settled": "Ka komo daga lokaci mai wahala.",
         "run": "Jerinka mafi tsawo na zuwa shine kwana {{count}} a jere."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Lafiyar Rai",
-      "metaDescriptionFallback": "Yadda wannan sashe na lafiyar raini yake canzawa.",
-      "rightNow": "Yanzu Haka",
-      "trend": "Yanayi",
-      "higherIsBetter": "Mafi girma koyaushe yafi kyau",
-      "avg": "matsakaici",
-      "needTwoOrMore": "Rajistoci biyu ko fiye a wannan zangon za su zana layin a nan.",
-      "noCheckInRecorded": "Babu Rajistar Da Aka Rubuta",
-      "daysRecorded_one": "An rubuta rana {{count}} daga {{total}}. Gibin na nufin \"Babu rajistar da aka rubuta\", ba sifiri ba.",
-      "daysRecorded_other": "An rubuta ranaku {{count}} daga {{total}}. Gibin na nufin \"Babu rajistar da aka rubuta\", ba sifiri ba.",
-      "whatChanged": "Me Ya Canza",
-      "nowLine": "Yanzu: matsakaicin {{value}} a {{label}} na ƙarshe.",
-      "beforeLine": "Kafin: {{value}} a fadin {{label}}.",
-      "notEnoughData": "babu isashen bayani",
-      "noRecord": "babu rikodi",
-      "yourDays": "Ranakunka",
-      "betterDays": "Ranaku Masu Kyau",
-      "inBetween": "A Tsakani",
-      "difficultDays": "Ranaku Masu Wahala",
-      "howWeCalculated": "Yadda muka ƙididdige wannan",
-      "scaleExplainer": "Duk abu ana saka shi akan sikeli na 0-10 inda mafi girma yafi kyau, saboda haka matsin lamba an juya shi kuma amsoshin 1-5 an ninka su. Rajistoci da yawa a rana guda ana ƙimantawa zuwa maki guda.",
-      "directionExplainer": "Yanayin na kwatanta {{label}} na ƙarshe da {{previousLabel}}. Canji na rabin maki ko fiye yana ƙidaya a matsayin motsi; ƙanana fiye ana ɗaukarsa tsayayye. Ƙasa da kwana uku da aka rubuta na nuna \"Har Yanzu Ana Koyo\" maimakon ƙoƙarin ƙirƙira.",
-      "dayScoreExplainer": "Ranaku masu kyau suna samun maki 7 ko fiye, ranaku masu wahala suna samun maki ƙasa da 4."
     }
   },
   "appTour": {
@@ -1870,166 +1804,6 @@
       "clientContinuity": "Buɗe abokin ciniki don duba fom na shiga, rajistoci da rubuce-rubucen da ya raba. Yi shirin zama, ajiye bayanan sirri ka aika aikin gida da ya dace daga wurin aikinsa. Bayanan da aka ba da izini ne kawai suke samuwa.",
       "billingHubTitle": "Biyan kuɗi da superbills",
       "billingHubBody": "Haɗa Stripe don karɓar biyan zama da kati, ƙara takardun shaidarka na rasit ka duba ko sauke superbills. Abokan ciniki suna samun rasit na zamansu a Mai ba ni shawarwarin kwantar da hankali. Superbill ba buƙatar inshora ba ce kuma ba alƙawarin mayar da kuɗi ba ne."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Jin natsuwa rana zuwa rana",
-      "fewerDifficultDays": "Samun ƙasa ranakun wahala",
-      "handleBetter": "Sarrafa shi mafi kyau lokacin da ya auku",
-      "understandTrigger": "Fahimci abin da ke jawo shi"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Samun ƙarin ranakun da suke jin lafiya ko mafi kyau",
-        "noticeMoodsEarly": "Lura da yanayin rai ƙasa da wuri kuma amsa masu",
-        "enjoyableThing": "Yi abu guda da nake jin daɗinsa yawancin ranakuna",
-        "lessFlatEvenings": "Jin ƙasa fanko da yamma"
-      },
-      "stress": {
-        "catchOverwhelm": "Kama mamayewa kafin ya ta’azzara",
-        "switchOffAfterWork": "Kashe hankali bayan aiki ko karatu",
-        "lessTenseBody": "Jin ƙasa tsauri a jikina",
-        "handleBusyDays": "Sarrafa ranakun aiki mai yawa ba tare da rufewa ba"
-      },
-      "energy": {
-        "throughAfternoon": "Wuce rana ba tare da fadowa ba",
-        "wakeWithMore": "Tashi da ƙarin ƙarfi",
-        "paceMyDay": "Saurin ranata don kada na gudu daga babu komai",
-        "moveBodyABit": "Motsa jikina ƙanana yawancin ranakuna"
-      },
-      "sleep": {
-        "fallAsleepEasier": "Yin barci ba tare da tunani mai gudu ba",
-        "wakeMoreRested": "Tashi da jin ƙarin huta",
-        "steadierBedtime": "Riƙe lokacin kwanciya mai tsayawa",
-        "backToSleep": "Komawa barci lokacin da na tashi da dare"
-      },
-      "emotional": {
-        "calmDownFaster": "Natsuwa da sauri lokacin da ji suka buga ƙarfi",
-        "nameMyFeelings": "Ambaci abin da nake ji maimakon a kwashe ni",
-        "reactLessChoice": "Amsawa ƙasa kuma zaɓa amsarta fiye",
-        "feelSteadierDayToDay": "Jin natsuwa rana zuwa rana"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "Kwana 14",
-        "blurb": "Gajeren gwaji"
-      },
-      "days30": {
-        "label": "Kwana 30",
-        "blurb": "Isashen lokaci don ganin canji na gaskiya"
-      },
-      "days90": {
-        "label": "Kwana 90",
-        "blurb": "Don wani abu da yake motsawa a hankali"
-      }
-    },
-    "suggestStatementTemplate": "Ina son {{outcome}} da {{area}}.",
-    "suggestStatementCustomTemplate": "{{outcome}}, a cikin makonni masu zuwa.",
-    "new": {
-      "title": "Zaɓi Mayar Hankalinka",
-      "description": "Zaɓi sashe guda na lafiyar rai don aiki akai, tare da lokaci da wuri na farawa.",
-      "saved": "An saita mayar hankalinka",
-      "saveFailed": "Ba mu iya ajiye hakan ba. Don Allah a sake gwadawa.",
-      "intro": "Sashe guda a lokaci. Muna rubuta inda kake farawa yau don, a ƙarshe, ka iya ganin abin da ya canza da gaske.",
-      "step1": "1. Me kake son aiki akai?",
-      "suggestedFromCheckIns": "An shawarta daga rajistocinka na kwanan nan.",
-      "suggested": "an shawarta",
-      "step2": "2. Mene zai zama kama da mafi kyau?",
-      "step3": "3. Manufarka, da kalmominka",
-      "leaveBlank": "Rubuta wannan da kanka. Gyara shi yadda kake so, ko bar shi fanko don amfani da shawarar da ke ƙasa.",
-      "step3b": "Gaya mana game da yau da kullumin ka",
-      "contextWhy": "Wannan shine abin da za mu gina matakan yau da kullum akai da gaske. Da yawan bayani na gaskiya, mafi amfaninsu za su kasance.",
-      "contextPlaceholder": "Yaya rana ta yau da kullum take kama gareka? Tsarin ka, abin da ke da wahala akai, duk wani abu da kake ƙoƙari yanzu…",
-      "step4": "4. Nawa tsawo?",
-      "startingPoint": "Wurin Farawarka",
-      "baselineKnown": "A cikin kwana 30 na ƙarshe, {{area}} na matsakaita {{value}} daga 10. Akan wannan sikeli, mafi girma koyaushe yafi kyau, duk wani sashe da ya kasance. Wannan shine abin da za mu kwatanta da shi.",
-      "baselineUnknown": "Ba mu da isashen rajista don saita wurin farawa don {{area}} tukuna. Za mu rubuta guda da zarar ka yi rajista.",
-      "settingFocus": "Ana saita mayar hankalinka…",
-      "startFocus": "Fara wannan mayar hankali",
-      "customDuration": "Na Musamman",
-      "customDurationBlurb": "Zaɓi yawan kwanakin naka",
-      "customDurationHelp": "Tsakanin kwana 7 zuwa 365",
-      "writeYourOwnOutcome": "Rubuta naka",
-      "customOutcomePlaceholder": "Mene zai zama kama da mafi kyau gareka da gaske?",
-      "unsavedWhat": "manufar da ka fara"
-    },
-    "active": {
-      "title": "Mayar Hankalinka",
-      "description": "Bibiyar sashen lafiyar rai guda da ka zaɓa aiki akai.",
-      "extended": "An tsawaita mayar hankali",
-      "closed": "An rufe mayar hankali. Za ka iya zaɓar sabo duk lokacin da kake so.",
-      "nothingInFocus": "Babu komai akan mayar hankali yanzu",
-      "nothingInFocusBody": "Zaɓi sashe guda na lafiyar raini don aiki akai. Za mu rubuta inda kake farawa, sai mu nuna maka abin da ya canza.",
-      "chooseYourFocus": "Zaɓi Mayar Hankalinka",
-      "dayOf": "Rana {{day}} na {{total}}",
-      "timeframeUp": "Lokacinka ya ƙare. Lokacin kallon baya.",
-      "daysToGo_one": "Rana {{count}} ta rage.",
-      "daysToGo_other": "Ranaku {{count}} sun rage.",
-      "againstStartingPoint": "Idan an kwatanta da wurin farawarka",
-      "scaleExplainer": "Kowane sashe na samun maki 0-10 inda mafi girma koyaushe yafi kyau. Har da matsin lamba, inda jin natsuwa fiye yake ƙara lambar.",
-      "notEnoughToCompare": "Babu isashen rajista tukuna don kwatantawa. Ci gaba da yin rajista kuma wannan na cika kansa.",
-      "nowVsStarted": "{{area}}: {{now}} yanzu, {{started}} lokacin da ka fara",
-      "aboutTheSame": "Kusan daidai har zuwa yanzu. Hakan al'ada ne da farko.",
-      "better": "{{amount}} mafi kyau fiye da lokacin da ka fara.",
-      "harder": "{{amount}} mafi wahala fiye da lokacin da ka fara.",
-      "sinceStartedCount_one": "Bisa rajista {{count}} tun lokacin da ka fara.",
-      "sinceStartedCount_other": "Bisa rajistoci {{count}} tun lokacin da ka fara.",
-      "seeTheDetail": "Duba bayanin",
-      "whatWeAreLearning": "Abin da muke koya",
-      "allYourInsights": "Duba fiye a Ci Gabanka",
-      "todaysSupport": "Tallafin Yau",
-      "todaysSupportBody": "Mayar hankalinka na yau da kullum tuni na zaɓar matakai bisa yadda kake. Duk abin da ka kammala a nan na ƙidaya zuwa wannan manufa.",
-      "goToTodaysFocus": "Je zuwa mayar hankali na yau",
-      "yourReview": "Bitarsa",
-      "endThisEarly": "Kare wannan da wuri",
-      "howDidItGo": "Yaya ya tafi? Duk abin da ka rubuta a nan na zama sirri gareka.",
-      "reviewPlaceholder": "Me ya canza? Me ya taimaka?",
-      "keepGoing": "Ci Gaba",
-      "newFocus": "Sabon Mayar Hankali",
-      "takeABreak": "Huta",
-      "earlierFocuses": "Mayar Hankali Na Baya",
-      "earlierFocusesCount_one": "Mayar hankali na baya ({{count}})",
-      "earlierFocusesCount_other": "Mayar hankali na baya ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} zuwa {{ended}}",
-      "deleteFocus": "Share wannan mayar hankali",
-      "confirmDelete": "Share wannan mayar hankali na baya? Ba za a iya mayar da wannan baya ba.",
-      "deleteFailed": "Ba mu iya share hakan ba. Don Allah a sake gwadawa.",
-      "pastAim": "Buƙata: {{outcome}}",
-      "pastLength": "Tsawo: ranaku {{count}}",
-      "pastStartingPoint": "Wurin farawa: {{value}}/10",
-      "pastStartingPointUnknown": "Wurin farawa: ba a rubuta ba",
-      "pastReview": "Bitarka: {{note}}",
-      "yourSchedule": "Jadawalinka",
-      "checkpoints": {
-        "checkin": "Yi Rajista",
-        "midpoint": "Tsakiya",
-        "review": "Bita"
-      },
-      "checkpointBlurbs": {
-        "checkin": "Ɗan lokaci don lura da yadda abubuwa suke tafiya har zuwa yanzu.",
-        "midpoint": "Kana tsakiyar hanya. Wuri mai kyau don duba motsinka har zuwa yanzu.",
-        "review": "Lokacinka na ƙarewa nan. Lokacin kallon baya da gaskiya."
-      },
-      "youAreHere": "Kana Nan",
-      "checkpointDay": "Rana {{count}}",
-      "resumed": "Barka da dawowa. Mayar hankalinka na gudu kuma.",
-      "pausedToast": "Mayar hankalinka an tsayar. Ci gaba duk lokacin da ka shirya.",
-      "todaysSteps": "Matakan Yau",
-      "stepsAlsoOnDashboard": "Duba duk matakan yau a Mayar Hankali na Yau →",
-      "fallbackStepsNote": "Waɗannan shawarwari ne yayin da shirin bibiyarka yake loda. Ba za su yiwa alama a nan ba.",
-      "yourRoadmap": "Shirinka",
-      "start": "Fara",
-      "markDone": "Yi Alamar An Kammala",
-      "dayLabel": "Rana {{day}}",
-      "slots": {
-        "rightNow": "Yanzu Haka",
-        "laterToday": "Daga baya yau",
-        "thisAfternoon": "Wannan rana",
-        "tonight": "Yau Da Dare",
-        "alsoToday": "Haka kuma yau"
-      }
     }
   },
   "therapistSuggestionCard": {
@@ -2553,7 +2327,6 @@
     "completed": "An Kammala",
     "steadySteps": "Matakai Masu Tsayawa",
     "yourFocus": "Mayar hankalinka (shirinka mai tsawo): {{label}}",
-    "seeGoalProgress": "Duba ci gaban manufarka →",
     "donePrefix": "An Kammala",
     "next": "Na Gaba",
     "subtitleEmpty": "Gajerun matakai da ake shirya maka kowace rana.",
@@ -3252,13 +3025,6 @@
       "paymentStatus": "Matsayin Biya",
       "disclaimer": "An bayar da wannan rasidin don miƙawar inshorarka ta kanka. Theralink baya miƙa buƙatu ko tabbatar da mayar da kuɗi."
     }
-  },
-  "wellbeingBand": {
-    "struggling": "Ana Fama",
-    "gettingBy": "Ana Zuwa Ta",
-    "doingWell": "Ana Yi Daidai",
-    "legend100": "Akan wannan sikeli na 0-100: 0-39 ana fama · 40-69 ana zuwa ta · 70-100 ana yi daidai.",
-    "legend10": "Akan wannan sikeli na 0-10: ƙasa da 4 ana fama · 4-6 ana zuwa ta · 7 da fiye ana yi daidai."
   },
   "intakeForm": {
     "title": "Fom na Shiga",

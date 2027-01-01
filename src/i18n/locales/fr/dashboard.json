@@ -1005,47 +1005,6 @@
       "times": "{{count}} fois",
       "recently": "{{count}} récemment"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Bien-être général",
-      "basedOn": "Basé sur {{count}} bilans au cours des {{label}}.",
-      "basedOnWithPrevious": "Basé sur {{count}} bilans au cours des {{label}}, comparé à {{previousCount}} avant cela.",
-      "lowDataNote": "Basé sur {{count}} bilans — cela peut ne pas encore montrer une tendance fiable.",
-      "improving": "En amélioration",
-      "needsAttention": "Nécessite de l'attention",
-      "stable": "Stable",
-      "footNote": "Les jours sans bilan sont affichés comme \"Aucun bilan enregistré\" — jamais comme zéro. Chaque domaine utilise la même échelle de 0 à 10 où plus haut est meilleur, y compris le stress.",
-      "comparing": "Comparaison des {{label}} avec {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Les choses évoluent dans une meilleure direction que {{previousLabel}}.",
-        "needsAttention": "Certains domaines ont été plus difficiles que {{previousLabel}}.",
-        "mixed": "Certains domaines montent, d'autres descendent.",
-        "stable": "Stable par rapport à {{previousLabel}}.",
-        "default": "Continuez à faire vos bilans — encore quelques jours et nous pourrons vous montrer une vraie comparaison."
-      }
-    },
-    "timeframes": {
-      "choose": "Choisir une période",
-      "7d": {
-        "label": "7 jours",
-        "job": "Ce qui se passe maintenant",
-        "previousLabel": "les 7 jours précédents"
-      },
-      "30d": {
-        "label": "30 jours",
-        "job": "Est-ce que je progresse",
-        "previousLabel": "les 30 jours précédents"
-      },
-      "90d": {
-        "label": "90 jours",
-        "job": "Le changement dure-t-il",
-        "previousLabel": "les 90 jours précédents"
-      },
-      "6m": {
-        "label": "6 mois",
-        "job": "Qu'ai-je appris",
-        "previousLabel": "les 6 mois précédents"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Bien-être général",
@@ -1313,31 +1272,6 @@
         "settled": "Vous vous êtes recentré(e) après un moment difficile.",
         "run": "Votre plus longue série de présence est de {{count}} jours d'affilée."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Bien-être",
-      "metaDescriptionFallback": "Comment cette partie de votre bien-être évolue.",
-      "rightNow": "Là, maintenant",
-      "trend": "Tendance",
-      "higherIsBetter": "Plus haut est toujours mieux",
-      "avg": "moy.",
-      "needTwoOrMore": "Deux check-ins ou plus sur cette période tracent la ligne ici.",
-      "noCheckInRecorded": "Aucun check-in enregistré",
-      "daysRecorded_one": "{{count}} jour enregistré sur {{total}}. Les écarts signifient \"Aucun check-in enregistré\", pas zéro.",
-      "daysRecorded_other": "{{count}} jours enregistrés sur {{total}}. Les écarts signifient \"Aucun check-in enregistré\", pas zéro.",
-      "whatChanged": "Ce qui a changé",
-      "nowLine": "Maintenant : {{value}} en moyenne sur les derniers {{label}}.",
-      "beforeLine": "Avant : {{value}} sur {{label}}.",
-      "notEnoughData": "pas assez de données",
-      "noRecord": "aucun relevé",
-      "yourDays": "Vos journées",
-      "betterDays": "Meilleures journées",
-      "inBetween": "Entre les deux",
-      "difficultDays": "Journées difficiles",
-      "howWeCalculated": "Comment nous avons calculé cela",
-      "scaleExplainer": "Tout est placé sur une échelle de 0 à 10 où plus haut est mieux, donc le stress est inversé et les réponses de 1 à 5 sont doublées. Plusieurs check-ins le même jour sont moyennés en un seul point.",
-      "directionExplainer": "La direction compare les derniers {{label}} avec {{previousLabel}}. Un changement d'un demi-point ou plus compte comme un mouvement ; tout changement plus petit est traité comme stable. Moins de trois jours enregistrés affiche \"Encore en apprentissage\" plutôt qu'une supposition.",
-      "dayScoreExplainer": "Les meilleures journées obtiennent 7 ou plus, les journées difficiles obtiennent moins de 4."
     }
   },
   "appTour": {
@@ -1546,166 +1480,6 @@
       "clientContinuity": "Ouvrez un client pour consulter les informations d'admission partagées, ses check-ins et ses écrits. Préparez les séances, gardez des notes privées et envoyez des exercices pertinents depuis son espace de travail. Seules les informations consenties sont disponibles.",
       "billingHubTitle": "Facturation et justificatifs de remboursement",
       "billingHubBody": "Reliez Stripe pour recevoir les paiements de séance par carte, ajoutez vos références pour les reçus et prévisualisez ou téléchargez les justificatifs de remboursement. Les clients trouvent leurs propres reçus de séance dans Mon thérapeute. Un justificatif n'est ni une demande de remboursement à une assurance ni une promesse de remboursement."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Se sentir plus stable au quotidien",
-      "fewerDifficultDays": "Avoir moins de journées difficiles",
-      "handleBetter": "Mieux gérer quand ça arrive",
-      "understandTrigger": "Comprendre ce qui déclenche cela"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Avoir plus de journées qui se sentent bien ou mieux",
-        "noticeMoodsEarly": "Repérer les baisses de moral plus tôt et y répondre",
-        "enjoyableThing": "Faire une chose que j'apprécie la plupart des jours",
-        "lessFlatEvenings": "Me sentir moins abattu·e le soir"
-      },
-      "stress": {
-        "catchOverwhelm": "Repérer le débordement avant qu'il ne s'aggrave",
-        "switchOffAfterWork": "Décrocher après le travail ou les études",
-        "lessTenseBody": "Ressentir moins de tension dans mon corps",
-        "handleBusyDays": "Gérer les journées chargées sans me fermer"
-      },
-      "energy": {
-        "throughAfternoon": "Passer l'après-midi sans m'effondrer",
-        "wakeWithMore": "Me réveiller avec un peu plus d'énergie",
-        "paceMyDay": "Rythmer ma journée pour ne pas m'épuiser",
-        "moveBodyABit": "Bouger un peu mon corps la plupart des jours"
-      },
-      "sleep": {
-        "fallAsleepEasier": "M'endormir sans pensées qui s'emballent",
-        "wakeMoreRested": "Me réveiller plus reposé·e",
-        "steadierBedtime": "Garder une heure de coucher plus régulière",
-        "backToSleep": "Me rendormir quand je me réveille la nuit"
-      },
-      "emotional": {
-        "calmDownFaster": "Me calmer plus vite quand les émotions sont fortes",
-        "nameMyFeelings": "Nommer ce que je ressens plutôt que de me laisser emporter",
-        "reactLessChoice": "Réagir moins et mieux choisir ma réponse",
-        "feelSteadierDayToDay": "Se sentir plus stable au quotidien"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14 jours",
-        "blurb": "Une courte expérience"
-      },
-      "days30": {
-        "label": "30 jours",
-        "blurb": "Assez de temps pour voir un vrai changement"
-      },
-      "days90": {
-        "label": "90 jours",
-        "blurb": "Pour quelque chose qui évolue lentement"
-      }
-    },
-    "suggestStatementTemplate": "Je veux {{outcome}} concernant mon/ma {{area}}.",
-    "suggestStatementCustomTemplate": "{{outcome}}, au cours des prochaines semaines.",
-    "new": {
-      "title": "Choisissez votre priorité",
-      "description": "Choisissez un domaine de bien-être sur lequel travailler, avec un délai et un point de départ.",
-      "saved": "Votre priorité est définie",
-      "saveFailed": "Nous n'avons pas pu enregistrer cela. Veuillez réessayer.",
-      "intro": "Un domaine à la fois. Nous enregistrons d'où vous partez aujourd'hui afin que, à la fin, vous puissiez voir ce qui a vraiment changé.",
-      "step1": "1. Sur quoi voulez-vous travailler ?",
-      "suggestedFromCheckIns": "Suggéré à partir de vos check-ins récents.",
-      "suggested": "suggéré",
-      "step2": "2. À quoi ressemblerait le mieux ?",
-      "step3": "3. Votre objectif, dans vos propres mots",
-      "leaveBlank": "Écrivez-le vous-même — modifiez-le comme vous voulez, ou laissez-le vide pour utiliser la suggestion ci-dessous.",
-      "step3b": "Parlez-nous de votre quotidien",
-      "contextWhy": "C'est sur cette base que nous construirons vraiment vos étapes quotidiennes — plus les détails sont réels, plus elles seront utiles.",
-      "contextPlaceholder": "À quoi ressemble une journée typique pour vous ? Votre routine, ce qui est difficile, tout ce que vous essayez déjà...",
-      "step4": "4. Pendant combien de temps ?",
-      "startingPoint": "Votre point de départ",
-      "baselineKnown": "Sur vos 30 derniers jours, {{area}} atteint une moyenne de {{value}} sur 10 — sur cette échelle, plus haut est toujours mieux, quel que soit le domaine. C'est à cela que nous comparerons.",
-      "baselineUnknown": "Nous n'avons pas encore assez de check-ins pour établir un point de départ pour {{area}} — nous en enregistrerons un dès que vous ferez un check-in.",
-      "settingFocus": "Définition de votre priorité…",
-      "startFocus": "Démarrer cette priorité",
-      "customDuration": "Personnalisé",
-      "customDurationBlurb": "Choisissez votre propre nombre de jours",
-      "customDurationHelp": "Entre 7 et 365 jours",
-      "writeYourOwnOutcome": "Écrire le vôtre",
-      "customOutcomePlaceholder": "À quoi ressemblerait vraiment \"mieux\" pour vous ?",
-      "unsavedWhat": "l'objectif que vous avez commencé"
-    },
-    "active": {
-      "title": "Votre priorité",
-      "description": "Suivez le domaine de bien-être que vous avez choisi de travailler.",
-      "extended": "Priorité prolongée",
-      "closed": "Priorité clôturée. Vous pouvez en choisir une nouvelle quand vous voulez.",
-      "nothingInFocus": "Rien en priorité pour le moment",
-      "nothingInFocusBody": "Choisissez un domaine de votre bien-être sur lequel travailler. Nous enregistrerons d'où vous partez, puis vous montrerons ce qui change.",
-      "chooseYourFocus": "Choisissez votre priorité",
-      "dayOf": "Jour {{day}} sur {{total}}",
-      "timeframeUp": "Votre délai est écoulé — le moment de faire le bilan.",
-      "daysToGo_one": "Encore {{count}} jour.",
-      "daysToGo_other": "Encore {{count}} jours.",
-      "againstStartingPoint": "Par rapport à votre point de départ",
-      "scaleExplainer": "Chaque domaine est noté sur une échelle de 0 à 10 où plus haut est toujours mieux — même le stress, où se sentir plus calme fait monter le chiffre.",
-      "notEnoughToCompare": "Pas encore assez de check-ins pour comparer. Continuez à vous enregistrer et cela se remplira tout seul.",
-      "nowVsStarted": "{{area}} : {{now}} maintenant, {{started}} à vos débuts",
-      "aboutTheSame": "À peu près pareil pour l'instant — c'est normal au début.",
-      "better": "{{amount}} mieux qu'à vos débuts.",
-      "harder": "{{amount}} plus difficile qu'à vos débuts.",
-      "sinceStartedCount_one": "Basé sur {{count}} entrée enregistrée depuis votre départ.",
-      "sinceStartedCount_other": "Basé sur {{count}} entrées enregistrées depuis votre départ.",
-      "seeTheDetail": "Voir le détail",
-      "whatWeAreLearning": "Ce que nous apprenons",
-      "allYourInsights": "Voir plus dans votre Progression",
-      "todaysSupport": "Soutien du jour",
-      "todaysSupportBody": "Votre priorité quotidienne choisit déjà des étapes selon comment vous allez. Tout ce que vous terminez ici compte pour cet objectif.",
-      "goToTodaysFocus": "Aller à la priorité du jour",
-      "yourReview": "Votre bilan",
-      "endThisEarly": "Terminer cela plus tôt",
-      "howDidItGo": "Comment ça s'est passé ? Tout ce que vous écrivez ici reste privé.",
-      "reviewPlaceholder": "Qu'est-ce qui a changé ? Qu'est-ce qui a aidé ?",
-      "keepGoing": "Continuer",
-      "newFocus": "Nouvelle priorité",
-      "takeABreak": "Faire une pause",
-      "earlierFocuses": "Priorités précédentes",
-      "earlierFocusesCount_one": "Priorités précédentes ({{count}})",
-      "earlierFocusesCount_other": "Priorités précédentes ({{count}})",
-      "earlierFocusMeta": "{{area}} · du {{started}} au {{ended}}",
-      "deleteFocus": "Supprimer cette priorité",
-      "confirmDelete": "Supprimer cette priorité précédente ? Cette action est irréversible.",
-      "deleteFailed": "Nous n'avons pas pu supprimer cela. Veuillez réessayer.",
-      "pastAim": "Objectif : {{outcome}}",
-      "pastLength": "Durée : {{count}} jours",
-      "pastStartingPoint": "Point de départ : {{value}}/10",
-      "pastStartingPointUnknown": "Point de départ : non enregistré",
-      "pastReview": "Votre bilan : {{note}}",
-      "yourSchedule": "Votre calendrier",
-      "checkpoints": {
-        "checkin": "Point d'étape",
-        "midpoint": "Mi-parcours",
-        "review": "Bilan"
-      },
-      "checkpointBlurbs": {
-        "checkin": "Un moment rapide pour remarquer comment ça se passe jusqu'ici.",
-        "midpoint": "Vous êtes à mi-chemin — un bon moment pour regarder vos progrès jusqu'ici.",
-        "review": "Votre période se termine ici. L'heure d'un bilan honnête."
-      },
-      "youAreHere": "Vous êtes ici",
-      "checkpointDay": "Jour {{count}}",
-      "resumed": "Content de vous revoir. Votre objectif est de nouveau actif.",
-      "pausedToast": "Votre objectif est en pause. Reprenez quand vous serez prêt.",
-      "todaysSteps": "Les étapes d'aujourd'hui",
-      "yourRoadmap": "Votre feuille de route",
-      "start": "Commencer",
-      "dayLabel": "Jour {{day}}",
-      "slots": {
-        "rightNow": "Maintenant",
-        "laterToday": "Plus tard aujourd'hui",
-        "thisAfternoon": "Cet après-midi",
-        "tonight": "Ce soir",
-        "alsoToday": "Aussi aujourd'hui"
-      },
-      "fallbackStepsNote": "Ce sont des suggestions pendant que votre plan suivi se charge — elles ne se cocheront pas ici.",
-      "markDone": "Marquer comme fait",
-      "stepsAlsoOnDashboard": "Voir toutes les étapes du jour dans Focus du jour →"
     }
   },
   "journalNewEntryPage": {
@@ -2504,7 +2278,6 @@
     "completed": "Terminé",
     "steadySteps": "Étapes stables",
     "yourFocus": "Votre objectif (votre plan à plus long terme) : {{label}}",
-    "seeGoalProgress": "Voir la progression de votre objectif →",
     "donePrefix": "Fait",
     "next": "Suivant",
     "refresh": "Actualiser",
@@ -3252,13 +3025,6 @@
       "disclaimer": "Ce reçu est fourni pour que vous le soumettiez à votre propre assurance. Theralink ne soumet pas de réclamations et ne garantit pas de remboursement."
     },
     "fetchError": "Impossible de charger vos reçus. Veuillez réessayer."
-  },
-  "wellbeingBand": {
-    "struggling": "En difficulté",
-    "gettingBy": "Ça va à peu près",
-    "doingWell": "Ça va bien",
-    "legend100": "Sur cette échelle de 0 à 100 : 0–39 en difficulté · 40–69 ça va à peu près · 70–100 ça va bien.",
-    "legend10": "Sur cette échelle de 0 à 10 : moins de 4 en difficulté · 4–6 ça va à peu près · 7 et plus ça va bien."
   },
   "intakeForm": {
     "title": "Formulaire d'admission",

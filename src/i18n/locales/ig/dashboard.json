@@ -1329,47 +1329,6 @@
       "times": "oge {{count}}",
       "recently": "{{count}} n'oge na-adịbeghị anya"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Ọdịmma n'ozuzu ya",
-      "basedOn": "Dabere na nnyocha {{count}} n'ime {{label}} gara aga.",
-      "basedOnWithPrevious": "Dabere na nnyocha {{count}} n'ime {{label}} gara aga, tụnyere {{previousCount}} tupu nke ahụ.",
-      "lowDataNote": "Dabere na nnyocha {{count}}. Nke a nwere ike ọ ka egosibeghị usoro kwesịrị ntụkwasị obi.",
-      "improving": "Na-aka mma",
-      "needsAttention": "Chọrọ nlebanya",
-      "stable": "Kwụ aka",
-      "footNote": "Ụbọchị na-enweghị nnyocha ka a na-egosi dị ka \"Enweghị nnyocha edekọrọ\". Ọ dịghị mgbe ọ bụ efu. Mpaghara ọ bụla na-eji otu ọnụ ọgụgụ 0-10 bụ ebe elu ka mma, gụnyere nrụgide.",
-      "comparing": "Na-atụnyere {{label}} gara aga na {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Ihe na-aga n'ụzọ ka mma karịa {{previousLabel}}.",
-        "needsAttention": "Mpaghara ụfọdụ siwo ike karịa {{previousLabel}}.",
-        "mixed": "Mpaghara ụfọdụ na-arịgo elu, ndị ọzọ na-ada ala.",
-        "stable": "Na-ejide ya ike tụnyere {{previousLabel}}.",
-        "default": "Nọgide na-enyocha. Ụbọchị ole na ole ọzọ, anyị nwere ike igosi gị ntụnye n'ezie."
-      }
-    },
-    "timeframes": {
-      "choose": "Họrọ oge",
-      "7d": {
-        "label": "ụbọchị 7",
-        "job": "Ihe na-eme ugbu a",
-        "previousLabel": "ụbọchị 7 gara aga"
-      },
-      "30d": {
-        "label": "ụbọchị 30",
-        "job": "M na-aga n'ihu?",
-        "previousLabel": "ụbọchị 30 gara aga"
-      },
-      "90d": {
-        "label": "ụbọchị 90",
-        "job": "Mgbanwe ahụ ga-adịgide?",
-        "previousLabel": "ụbọchị 90 gara aga"
-      },
-      "6m": {
-        "label": "ọnwa 6",
-        "job": "Gịnị ka m mụtara?",
-        "previousLabel": "ọnwa 6 gara aga"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Ọdịmma n'ozuzu ya",
@@ -1637,31 +1596,6 @@
         "settled": "I weghachitere onwe gị site n'oge siri ike.",
         "run": "Ọsọ gị kacha ogologo nke ịpụta bụ ụbọchị {{count}} n'usoro."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Ọdịmma",
-      "metaDescriptionFallback": "Otú akụkụ a nke ọdịmma gị si agbanwe.",
-      "rightNow": "Ugbu a",
-      "trend": "Usoro",
-      "higherIsBetter": "Elu na-adịkarị mma mgbe niile",
-      "avg": "nkezi",
-      "needTwoOrMore": "Nnyocha abụọ ma ọ bụ karịa n'oge a ga-ese ahịrị a ebe a.",
-      "noCheckInRecorded": "Enweghị nnyocha edekọrọ",
-      "daysRecorded_one": "Ụbọchị {{count}} edekọrọ n'ime {{total}}. Oghere pụtara \"Enweghị nnyocha edekọrọ\", ọ bụghị efu.",
-      "daysRecorded_other": "Ụbọchị {{count}} edekọrọ n'ime {{total}}. Oghere pụtara \"Enweghị nnyocha edekọrọ\", ọ bụghị efu.",
-      "whatChanged": "Ihe gbanwere",
-      "nowLine": "Ugbu a: nkezi {{value}} n'ime {{label}} gara aga.",
-      "beforeLine": "Tupu nke ahụ: {{value}} n'ofe {{label}}.",
-      "notEnoughData": "data ezughị",
-      "noRecord": "enweghị ndekọ",
-      "yourDays": "Ụbọchị gị",
-      "betterDays": "Ụbọchị ka mma",
-      "inBetween": "N'etiti",
-      "difficultDays": "Ụbọchị siri ike",
-      "howWeCalculated": "Otú anyị si gbakọọ nke a",
-      "scaleExplainer": "A na-etinye ihe niile n'ọnụ ọgụgụ 0-10 bụ ebe elu ka mma, yabụ a na-atụgharị nrụgide, azịza 1-5 ka e mee ka ha dị okpukpu abụọ. Nnyocha ọtụtụ n'otu ụbọchị ka a na-ewere nkezi ha ghọọ otu akara.",
-      "directionExplainer": "Ntụnye ahụ na-atụnyere {{label}} gara aga na {{previousLabel}}. Mgbanwe nke ọkara akara ma ọ bụ karịa ka a na-agụ dị ka mmegharị; ihe dị nta karịa ka a na-ewere dị ka nke kwụ aka. Ụbọchị atọ na-erughị edekọrọ na-egosi \"Ka na-amụta\" kama ọtụtụ echiche.",
-      "dayScoreExplainer": "Ụbọchị ka mma na-enweta akara 7 ma ọ bụ karịa, ụbọchị siri ike na-enweta akara dị n'okpuru 4."
     }
   },
   "appTour": {
@@ -1870,166 +1804,6 @@
       "clientContinuity": "Mepee onye ahịa iji lelee fọm mbata, nnyocha na ihe odide o kekọrịtara. Kwadebe maka nnọkọ, debe ndetu nzuzo ma zipụ ọrụ ụlọ dabara site n'ebe ọrụ ya. Naanị ozi e nyere nkwenye maka ya dị.",
       "billingHubTitle": "Ịkwụ ụgwọ na superbill",
       "billingHubBody": "Jikọọ Stripe iji nara ụgwọ nnọkọ site na kaadị, tinye akwụkwọ ikike gị maka akwụkwọ nnata ego ma lelee ma ọ bụ budata superbill. Ndị ahịa na-achọta akwụkwọ nnata ego nnọkọ ha na Onye nduzi m. Superbill abụghị arịrịọ ịkwụ ụgwọ mkpuchi ma ọ bụ nkwa na a ga-akwụghachi ụgwọ."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Nwee obi jụụ kwa ụbọchị",
-      "fewerDifficultDays": "Nwee ụbọchị siri ike dị ntakịrị",
-      "handleBetter": "Jikwaa ya nke ọma mgbe ọ bịara",
-      "understandTrigger": "Ghọta ihe na-akpali ya"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Nwee ụbọchị dị mma ma ọ bụ ka mma karịa",
-        "noticeMoodsEarly": "Mata mmetụta dị ala n'oge ma zaghachi ha",
-        "enjoyableThing": "Mee otu ihe na-atọ m ụtọ ọtụtụ ụbọchị",
-        "lessFlatEvenings": "Nwee mgbede na-adịghị nro karịa"
-      },
-      "stress": {
-        "catchOverwhelm": "Mata ike ọgwụgwụ tupu ọ daba n'okirikiri",
-        "switchOffAfterWork": "Zuo ike mgbe ọrụ ma ọ bụ agụmakwụkwọ gasịrị",
-        "lessTenseBody": "Nwee ahụ na-agbanwu mgba dị ntakịrị",
-        "handleBusyDays": "Jikwaa ụbọchị na-arụ ọrụ n'enweghị imechi onwe"
-      },
-      "energy": {
-        "throughAfternoon": "Gafee ehihie n'enweghị ịda ada",
-        "wakeWithMore": "Teta na ike ka ukwuu n'ime tankị",
-        "paceMyDay": "Hazie ụbọchị m ka m ghara ịgba ọsọ na efu",
-        "moveBodyABit": "Megharịa ahụ m ntakịrị ọtụtụ ụbọchị"
-      },
-      "sleep": {
-        "fallAsleepEasier": "Daba n'ụra n'enweghị echiche na-agba ọsọ",
-        "wakeMoreRested": "Teta na mmetụta izu ike karịa",
-        "steadierBedtime": "Debe oge ịba n'ụra kwụ aka",
-        "backToSleep": "Laghachi n'ụra mgbe m tetara n'abalị"
-      },
-      "emotional": {
-        "calmDownFaster": "Dị jụụ ngwa ngwa mgbe mmetụta na-emetụ ike",
-        "nameMyFeelings": "Kpọọ aha ihe m na-enwe kama ka a kpụrụ m n'ọnụ mmiri",
-        "reactLessChoice": "Zaghachi dị ntakịrị ma họrọ otú m ga-aza karịa",
-        "feelSteadierDayToDay": "Nwee obi jụụ kwa ụbọchị"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "ụbọchị 14",
-        "blurb": "Nnwale dị mkpụmkpụ"
-      },
-      "days30": {
-        "label": "ụbọchị 30",
-        "blurb": "Oge zuru iji hụ mgbanwe n'ezie"
-      },
-      "days90": {
-        "label": "ụbọchị 90",
-        "blurb": "Maka ihe na-agbanwe nwayọọ"
-      }
-    },
-    "suggestStatementTemplate": "Achọrọ m {{outcome}} na {{area}} m.",
-    "suggestStatementCustomTemplate": "{{outcome}}, n'izu ndị na-abịa.",
-    "new": {
-      "title": "Họrọ ihe lekwasịrị anya gị",
-      "description": "Họrọ otu mpaghara ọdịmma iji rụọ ọrụ na ya, na oge na ebe mbido.",
-      "saved": "Ihe lekwasịrị anya gị atọọla",
-      "saveFailed": "Anyị enweghị ike ichekwa nke ahụ. Biko nwaa ọzọ.",
-      "intro": "Otu mpaghara n'otu oge. Anyị na-edekọ ebe i si malite taa ka, na njedebe, ị nwee ike ịhụ ihe gbanwere n'ezie.",
-      "step1": "1. Gịnị ka ị chọrọ ịrụ ọrụ na ya?",
-      "suggestedFromCheckIns": "Atụrụ aro site na nnyocha gị na-adịbeghị anya.",
-      "suggested": "atụrụ aro",
-      "step2": "2. Gịnị ga-adị ka ihe ka mma?",
-      "step3": "3. Ebumnuche gị, n'okwu nke gị",
-      "leaveBlank": "Dee nke a n'onwe gị. Dezie ya ka ị chọrọ, ma ọ bụ hapụ ya efu iji jiri aro dị n'okpuru.",
-      "step3b": "Gwa anyị gbasara ụbọchị gị kwa ụbọchị",
-      "contextWhy": "Nke a bụ ihe anyị ga-eji wuo nzọụkwụ gị kwa ụbọchị n'ezie. Nkọwa n'ezie ka ukwuu, ka ha ga-aba uru karịa.",
-      "contextPlaceholder": "Kedụ ka ụbọchị nkịtị dị maka gị? Usoro gị, ihe siri ike gbasara ya, ihe ọ bụla ị na-anwaleworo...",
-      "step4": "4. Ogologo ole?",
-      "startingPoint": "Ebe mbido gị",
-      "baselineKnown": "N'ụbọchị iri atọ gị gara aga, {{area}} na-adịkarị {{value}} n'ime 10. N'ọnụ ọgụgụ a, elu na-adịkarị mma mgbe niile, agbanyeghị mpaghara ahụ. Nke a bụ ihe anyị ga-eji tụnyere.",
-      "baselineUnknown": "Anyị enweghị nnyocha zuru iji tọọ ebe mbido maka {{area}} ugbu a. Anyị ga-edekọ otu ozugbo ị nyochara.",
-      "settingFocus": "Na-atọ ihe lekwasịrị anya gị…",
-      "startFocus": "Malite ihe lekwasịrị anya a",
-      "customDuration": "Nke onwe gị",
-      "customDurationBlurb": "Họrọ ọnụọgụ ụbọchị gị",
-      "customDurationHelp": "N'etiti ụbọchị 7 na 365",
-      "writeYourOwnOutcome": "Dee nke gị",
-      "customOutcomePlaceholder": "Gịnị ga-adị ka ihe ka mma n'ezie maka gị?",
-      "unsavedWhat": "ebumnuche ị malitere"
-    },
-    "active": {
-      "title": "Ihe lekwasịrị anya gị",
-      "description": "Soro otu mpaghara ọdịmma ị họọrọ ịrụ ọrụ na ya.",
-      "extended": "Agbatịrị ihe lekwasịrị anya",
-      "closed": "Emechiela ihe lekwasịrị anya. Ị nwere ike ịhọrọ nke ọhụrụ mgbe ọ bụla ị chọrọ.",
-      "nothingInFocus": "Ọ dịghị ihe lekwasịrị anya ugbu a",
-      "nothingInFocusBody": "Họrọ otu mpaghara ọdịmma gị ịrụ ọrụ na ya. Anyị ga-edekọ ebe i si malite, mgbe ahụ gosi gị ihe gbanwere.",
-      "chooseYourFocus": "Họrọ ihe lekwasịrị anya gị",
-      "dayOf": "Ụbọchị {{day}} n'ime {{total}}",
-      "timeframeUp": "Oge gị agwụla. Oge iji lelee azụ.",
-      "daysToGo_one": "Ụbọchị {{count}} fọdụrụ.",
-      "daysToGo_other": "Ụbọchị {{count}} fọdụrụ.",
-      "againstStartingPoint": "Megide ebe mbido gị",
-      "scaleExplainer": "Mpaghara ọ bụla na-enweta akara 0-10 ebe elu na-adịkarị mma mgbe niile. Ọbụlagodi nrụgide, ebe iche ka jụụ na-ebuli ọnụ ọgụgụ ahụ.",
-      "notEnoughToCompare": "Nnyocha ezughị iji tụnyere ugbu a. Nọgide na-enyocha ka nke a jupụta n'onwe ya.",
-      "nowVsStarted": "{{area}}: {{now}} ugbu a, {{started}} mgbe i malitere",
-      "aboutTheSame": "Ọ fọrọ otu ruo ugbu a. Nke ahụ bụ ihe nkịtị n'oge mbụ.",
-      "better": "{{amount}} ka mma karịa mgbe i malitere.",
-      "harder": "{{amount}} ka ike karịa mgbe i malitere.",
-      "sinceStartedCount_one": "Dabere na nnyocha {{count}} kemgbe i malitere.",
-      "sinceStartedCount_other": "Dabere na nnyocha {{count}} kemgbe i malitere.",
-      "seeTheDetail": "Lelee nkọwa ahụ",
-      "whatWeAreLearning": "Ihe anyị na-amụta",
-      "allYourInsights": "Hụ ndị ọzọ na Ọganihu gị",
-      "todaysSupport": "Nkwado taa",
-      "todaysSupportBody": "Ihe lekwasịrị anya gị kwa ụbọchị na-ahọputarị nzọụkwụ dabere na otú ị dịworo. Ihe ọ bụla i mezuru ebe a na-agụnyekwa n'ebumnuche a.",
-      "goToTodaysFocus": "Gaa n'ihe lekwasịrị anya taa",
-      "yourReview": "Nlele gị",
-      "endThisEarly": "Kwụsị nke a n'oge",
-      "howDidItGo": "Olee otú o siri gaa? Ihe ọ bụla i dere ebe a na-anọgide na gị naanị.",
-      "reviewPlaceholder": "Gịnị gbanwere? Gịnị nyeere aka?",
-      "keepGoing": "Nọgide na-aga",
-      "newFocus": "Ihe lekwasịrị anya ọhụrụ",
-      "takeABreak": "Zuo ike",
-      "earlierFocuses": "Ihe lekwasịrị anya gara aga",
-      "earlierFocusesCount_one": "Ihe lekwasịrị anya gara aga ({{count}})",
-      "earlierFocusesCount_other": "Ihe lekwasịrị anya gara aga ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} ruo {{ended}}",
-      "deleteFocus": "Hichapụ ihe lekwasịrị anya a",
-      "confirmDelete": "Hichapụ ihe lekwasịrị anya gara aga a? Enweghị ike imegharị nke a.",
-      "deleteFailed": "Anyị enweghị ike ihichapụ nke ahụ. Biko nwaa ọzọ.",
-      "pastAim": "Ebumnuche: {{outcome}}",
-      "pastLength": "Ogologo: ụbọchị {{count}}",
-      "pastStartingPoint": "Ebe mbido: {{value}}/10",
-      "pastStartingPointUnknown": "Ebe mbido: edekọghị",
-      "pastReview": "Nlele gị: {{note}}",
-      "yourSchedule": "Usoro oge gị",
-      "checkpoints": {
-        "checkin": "Nyocha",
-        "midpoint": "Ebe etiti",
-        "review": "Nlele"
-      },
-      "checkpointBlurbs": {
-        "checkin": "Oge ngwa ngwa iji mata otú ihe si aga ruo ugbu a.",
-        "midpoint": "Ị ruola ọkara. Ebe dị mma iji lelee mmegharị gị ruo ugbu a.",
-        "review": "Oge gị na-akwụsị ebe a. Oge iji lelee azụ n'eziokwu."
-      },
-      "youAreHere": "Ị nọ ebe a",
-      "checkpointDay": "Ụbọchị {{count}}",
-      "resumed": "Nnọọ ọzọ. Ihe lekwasịrị anya gị na-arụ ọrụ ọzọ.",
-      "pausedToast": "Ihe lekwasịrị anya gị akwụsịla nwa oge. Gaa n'ihu mgbe ọ bụla ị dị njikere.",
-      "todaysSteps": "Nzọụkwụ taa",
-      "stepsAlsoOnDashboard": "Hụ nzọụkwụ niile nke taa na Ihe Lekwasịrị Anya Taa →",
-      "fallbackStepsNote": "Ndị a bụ aro ka atụmatụ a na-edekọ gị na-ebu. Ha agaghị egbuchapụ ebe a.",
-      "yourRoadmap": "Ụzọ gị",
-      "start": "Malite",
-      "markDone": "Gụọ ya dị ka emechara",
-      "dayLabel": "Ụbọchị {{day}}",
-      "slots": {
-        "rightNow": "Ugbu a",
-        "laterToday": "Ma emechaa taa",
-        "thisAfternoon": "Ehihie a",
-        "tonight": "N'abalị a",
-        "alsoToday": "Taa kwa"
-      }
     }
   },
   "therapistSuggestionCard": {
@@ -2553,7 +2327,6 @@
     "completed": "Emechara",
     "steadySteps": "Nzọụkwụ kwụ aka",
     "yourFocus": "Ihe lekwasịrị anya gị (atụmatụ gị dị ogologo): {{label}}",
-    "seeGoalProgress": "Hụ ọganihu ebumnuche gị →",
     "donePrefix": "Emechaala",
     "next": "Na-esote",
     "subtitleEmpty": "Nzọụkwụ dị mkpụmkpụ emeere gị kwa ụbọchị.",
@@ -3252,13 +3025,6 @@
       "paymentStatus": "Ọkwa Ịkwụ Ụgwọ",
       "disclaimer": "E nyere akwụkwọ nnata a maka nnyefe mgbaghara mkpuchi onwe gị. Theralink anaghị enyefe ihe arịrịọ ma ọ bụ kwe nkwa mkpuchi."
     }
-  },
-  "wellbeingBand": {
-    "struggling": "Ịta Ahụhụ",
-    "gettingBy": "Na-agafe",
-    "doingWell": "Na-eme Nke Ọma",
-    "legend100": "N'ọnụ ọgụgụ 0–100 a: 0–39 ịta ahụhụ · 40–69 na-agafe · 70–100 na-eme nke ọma.",
-    "legend10": "N'ọnụ ọgụgụ 0–10 a: n'okpuru 4 ịta ahụhụ · 4–6 na-agafe · 7 na elu ya na-eme nke ọma."
   },
   "intakeForm": {
     "title": "Fọm mbata",

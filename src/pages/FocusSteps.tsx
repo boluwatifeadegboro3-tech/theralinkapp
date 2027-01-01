@@ -49,7 +49,6 @@ export default function FocusSteps() {
 
   const doneCount = data.filter((r) => r.status === 'completed').length;
   const totalMinutes = data.reduce((sum, r) => sum + (r.duration_min ?? 0), 0);
-  const hasGoal = data.some((r) => r.is_goal);
   const subtitle = data.length === 0
     ? t('focusStepsPage.subtitleEmpty', 'Short steps made for you each day.')
     : totalMinutes > 0
@@ -92,11 +91,6 @@ export default function FocusSteps() {
           <button type="button" onClick={() => navigate('/profile/focus-areas')} className="text-[13px] font-semibold text-forest underline-offset-4 hover:underline">
             {focusLabels.length > 0 ? t('focusStepsPage.edit', 'Edit') : t('focusStepsPage.changeFocusAreas')}
           </button>
-          {hasGoal && (
-            <button type="button" onClick={() => navigate('/focus/goal')} className="ml-auto text-[13px] font-medium text-forest underline-offset-4 hover:underline">
-              {t('focusStepsPage.seeGoalProgress')}
-            </button>
-          )}
         </div>
 
         {loading && data.length === 0 && <BrandLoader className="mx-auto mt-10" />}

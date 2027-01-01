@@ -430,10 +430,6 @@
       "label": "Progrès hebdomadaire",
       "description": "Un aperçu le dimanche matin de la façon dont votre semaine s'est déroulée."
     },
-    "focusReminders": {
-      "label": "Rappels de focus",
-      "description": "Quand le focus que vous avez choisi arrive à la fin de sa période."
-    },
     "toasts": {
       "notEnabledTitle": "Notifications non activées",
       "blockedDescription": "Votre navigateur bloque les notifications pour Theralink. Vous pouvez les autoriser dans les paramètres de votre navigateur.",

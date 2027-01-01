@@ -234,20 +234,6 @@
     "title": "중요 공지",
     "text": "Theralink는 전문적인 정신 건강 치료를 대체할 수 없습니다. 위기 상황에 처해 있다면 즉시 도움을 구하십시오."
   },
-  "questionnaire": {
-    "somethingElse": "기타...",
-    "tellUsMore": "더 알려주세요...",
-    "selectAllThatApply": "해당하는 모든 것을 선택하세요",
-    "continueToSignUp": "가입 계속하기",
-    "applyAsTherapist": "테라피스트로 지원하기",
-    "continue": "계속",
-    "skip": "건너뛰기",
-    "stepOf": "{{total}}개 중 {{current}}번째",
-    "professionalPath": "전문가 경로를 선택하셨네요. 테라피스트로 설정해 드릴게요",
-    "alreadyHaveAccount": "이미 계정이 있으신가요? 로그인",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "이전 단계"
-  },
   "aria": {
     "sendFeedback": "피드백 보내기",
     "dismissInstallPrompt": "설치 안내 닫기",
@@ -314,10 +300,6 @@
     "profile": {
       "title": "프로필 및 설정",
       "description": "계정 설정, 환경설정, 목표, 개인정보 옵션을 관리하세요."
-    },
-    "questionnaire": {
-      "title": "당신을 알아가기",
-      "description": "몇 가지 질문에 답해 Theralink 경험을 맞춤화하는 데 도움을 주세요."
     },
     "onboarding": {
       "title": "Theralink에 오신 것을 환영합니다",
@@ -394,57 +376,6 @@
     "therapistProfile": {
       "title": "치료사 프로필",
       "description": "치료사와 그 작업 방식에 대해 알아보세요."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "당신을 가장 잘 나타내는 것은 무엇인가요?",
-      "therapist": "저는 테라피스트 또는 임상가예요",
-      "counsellor": "저는 상담사 또는 심리학자예요",
-      "coach": "저는 코치 또는 웰니스 전문가예요",
-      "client": "저는 도움을 찾는 내담자예요",
-      "organisation": "저는 클리닉 또는 기관을 대표해요",
-      "exploring": "그냥 Theralink를 둘러보는 중이에요"
-    },
-    "clientGoals": {
-      "question": "Theralink에 오신 이유가 무엇인가요?",
-      "anxiety": "불안과 걱정",
-      "stress": "스트레스와 번아웃",
-      "depression": "저조한 기분 또는 우울",
-      "relationships": "대인관계 어려움",
-      "self_worth": "자존감과 자신감",
-      "trauma": "트라우마와 과거의 일",
-      "life_change": "인생의 전환과 변화",
-      "general": "전반적인 정신 건강"
-    },
-    "clientPreference": {
-      "question": "어떤 종류의 지원을 찾고 계신가요?",
-      "therapist": "테라피스트 또는 상담사와 함께하기",
-      "self_guided": "셀프 가이드 도구 및 연습",
-      "peer_support": "또래 지원 및 그룹 서클",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "아직 잘 모르겠어요. 둘러보는 중이에요"
-    },
-    "therapistGoals": {
-      "question": "Theralink가 어떤 부분에서 도움이 되기를 바라시나요?",
-      "client_engagement": "내담자 참여도와 성과 개선",
-      "session_prep": "더 빠른 세션 준비 및 노트 작성",
-      "emotional_support": "내담자를 위한 감정 조절 도구 제공",
-      "between_sessions": "세션 사이 내담자 지원",
-      "group_work": "그룹 테라피 또는 서클 운영",
-      "marketplace": "마켓플레이스를 통해 새로운 내담자 확보"
-    },
-    "therapistPreference": {
-      "question": "주로 어떻게 일하시나요?",
-      "solo": "단독 개인 개업",
-      "clinic": "클리닉 또는 그룹 개업",
-      "organisation": "기관 또는 직원 웰니스",
-      "remote": "완전 원격 / 텔레헬스"
-    },
-    "context": {
-      "question": "시작하기 전에 저희가 알았으면 하는 것이 있나요?",
-      "placeholder": "선택 사항이에요. 경험을 맞춤화하는 데 도움이 될 만한 내용을 자유롭게 공유해주세요.",
-      "therapistPlaceholder": "선택 사항이에요. 당신의 업무, 내담자층, 또는 목표에 대해 알려주세요."
     }
   },
   "footer": {

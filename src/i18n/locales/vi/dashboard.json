@@ -1005,47 +1005,6 @@
       "times": "{{count}} lần",
       "recently": "{{count}} gần đây"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Sức khỏe tinh thần tổng thể",
-      "basedOn": "Dựa trên {{count}} lần điểm danh trong {{label}} qua.",
-      "basedOnWithPrevious": "Dựa trên {{count}} lần điểm danh trong {{label}} qua, so với {{previousCount}} lần trước đó.",
-      "lowDataNote": "Dựa trên {{count}} lần điểm danh — điều này có thể chưa cho thấy một xu hướng đáng tin cậy.",
-      "improving": "Đang cải thiện",
-      "needsAttention": "Cần chú ý",
-      "stable": "Ổn định",
-      "footNote": "Những ngày không có lần điểm danh được hiển thị là \"Không có điểm danh được ghi lại\" — không bao giờ là số 0. Mọi lĩnh vực đều dùng chung thang điểm 0-10, trong đó cao hơn là tốt hơn, kể cả căng thẳng.",
-      "comparing": "So sánh {{label}} qua với {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Mọi thứ đang chuyển biến theo hướng tốt hơn so với {{previousLabel}}.",
-        "needsAttention": "Một số lĩnh vực đã khó khăn hơn so với {{previousLabel}}.",
-        "mixed": "Một số lĩnh vực tăng, một số giảm.",
-        "stable": "Giữ ổn định so với {{previousLabel}}.",
-        "default": "Hãy tiếp tục điểm danh — thêm vài ngày nữa và chúng tôi có thể cho bạn một so sánh thực sự."
-      }
-    },
-    "timeframes": {
-      "choose": "Chọn một khung thời gian",
-      "7d": {
-        "label": "7 ngày",
-        "job": "Điều gì đang xảy ra bây giờ",
-        "previousLabel": "7 ngày trước đó"
-      },
-      "30d": {
-        "label": "30 ngày",
-        "job": "Tôi có đang tiến bộ không",
-        "previousLabel": "30 ngày trước đó"
-      },
-      "90d": {
-        "label": "90 ngày",
-        "job": "Sự thay đổi có bền vững không",
-        "previousLabel": "90 ngày trước đó"
-      },
-      "6m": {
-        "label": "6 tháng",
-        "job": "Tôi đã học được điều gì",
-        "previousLabel": "6 tháng trước đó"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Sức khỏe tinh thần tổng thể",
@@ -1313,31 +1272,6 @@
         "settled": "Bạn đã tự đưa mình trở lại từ một khoảnh khắc khó khăn.",
         "run": "Chuỗi ngày liên tục dài nhất của bạn là {{count}} ngày."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Sức khỏe tinh thần",
-      "metaDescriptionFallback": "Phần này trong sức khỏe tinh thần của bạn đang thay đổi như thế nào.",
-      "rightNow": "Ngay bây giờ",
-      "trend": "Xu hướng",
-      "higherIsBetter": "Cao hơn luôn tốt hơn",
-      "avg": "TB",
-      "needTwoOrMore": "Hai lần điểm danh trở lên trong giai đoạn này sẽ vẽ nên đường này ở đây.",
-      "noCheckInRecorded": "Không có điểm danh được ghi lại",
-      "daysRecorded_one": "{{count}} ngày được ghi lại trong tổng số {{total}}. Khoảng trống nghĩa là \"Không có điểm danh được ghi lại\", không phải là số 0.",
-      "daysRecorded_other": "{{count}} ngày được ghi lại trong tổng số {{total}}. Khoảng trống nghĩa là \"Không có điểm danh được ghi lại\", không phải là số 0.",
-      "whatChanged": "Điều gì đã thay đổi",
-      "nowLine": "Bây giờ: trung bình {{value}} trong {{label}} qua.",
-      "beforeLine": "Trước đây: {{value}} trong {{label}}.",
-      "notEnoughData": "chưa đủ dữ liệu",
-      "noRecord": "không có bản ghi",
-      "yourDays": "Những ngày của bạn",
-      "betterDays": "Những ngày tốt hơn",
-      "inBetween": "Ở giữa",
-      "difficultDays": "Những ngày khó khăn",
-      "howWeCalculated": "Cách chúng tôi tính toán điều này",
-      "scaleExplainer": "Mọi thứ được đặt trên thang điểm 0-10 trong đó cao hơn là tốt hơn, vì vậy căng thẳng được đảo ngược và các câu trả lời thang 1-5 được nhân đôi. Nhiều lần điểm danh trong cùng một ngày được tính trung bình thành một điểm.",
-      "directionExplainer": "Hướng đi so sánh {{label}} qua với {{previousLabel}}. Một thay đổi từ nửa điểm trở lên được tính là có chuyển biến; nhỏ hơn được xem là ổn định. Ít hơn ba ngày được ghi lại sẽ hiển thị \"Vẫn đang tìm hiểu\" thay vì một phỏng đoán.",
-      "dayScoreExplainer": "Những ngày tốt hơn đạt điểm từ 7 trở lên, những ngày khó khăn đạt điểm dưới 4."
     }
   },
   "appTour": {
@@ -1546,166 +1480,6 @@
       "clientContinuity": "Mở một khách hàng để xem mẫu tiếp nhận, check-in và bài viết họ đã chia sẻ. Chuẩn bị buổi trị liệu, giữ ghi chú riêng và gửi bài tập về nhà phù hợp từ không gian làm việc của họ. Chỉ có thông tin đã được đồng ý chia sẻ.",
       "billingHubTitle": "Thanh toán & superbill",
       "billingHubBody": "Liên kết Stripe để nhận thanh toán bằng thẻ cho buổi trị liệu, thêm thông tin chứng nhận cho biên lai và xem trước hoặc tải superbill. Khách hàng tìm biên lai buổi của mình trong Chuyên gia trị liệu của tôi. Superbill không phải yêu cầu bảo hiểm hay lời hứa hoàn tiền."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Cảm thấy ổn định hơn mỗi ngày",
-      "fewerDifficultDays": "Có ít ngày khó khăn hơn",
-      "handleBetter": "Xử lý tốt hơn khi nó ập đến",
-      "understandTrigger": "Hiểu điều gì kích hoạt nó"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Có nhiều ngày cảm thấy ổn hoặc tốt hơn",
-        "noticeMoodsEarly": "Nhận ra tâm trạng đi xuống sớm hơn và phản ứng với nó",
-        "enjoyableThing": "Làm một việc mình thích vào hầu hết các ngày",
-        "lessFlatEvenings": "Cảm thấy ít chán chường hơn vào buổi tối"
-      },
-      "stress": {
-        "catchOverwhelm": "Nhận ra cảm giác quá tải trước khi nó trở nên tệ hơn",
-        "switchOffAfterWork": "Thả lỏng sau khi làm việc hoặc học tập",
-        "lessTenseBody": "Cảm thấy ít căng cứng trong cơ thể",
-        "handleBusyDays": "Vượt qua những ngày bận rộn mà không đóng kín bản thân"
-      },
-      "energy": {
-        "throughAfternoon": "Vượt qua buổi chiều mà không bị suy sụp",
-        "wakeWithMore": "Thức dậy với một chút năng lượng nhiều hơn",
-        "paceMyDay": "Điều chỉnh tốc độ ngày của mình để không bị cạn kiệt",
-        "moveBodyABit": "Vận động cơ thể một chút vào hầu hết các ngày"
-      },
-      "sleep": {
-        "fallAsleepEasier": "Ngủ được mà không có những suy nghĩ chạy đua",
-        "wakeMoreRested": "Thức dậy cảm thấy sảng khoái hơn",
-        "steadierBedtime": "Giữ giờ đi ngủ ổn định hơn",
-        "backToSleep": "Ngủ lại được khi thức giấc ban đêm"
-      },
-      "emotional": {
-        "calmDownFaster": "Bình tâm nhanh hơn khi cảm xúc dâng lên mạnh",
-        "nameMyFeelings": "Gọi tên cảm xúc của mình thay vì bị cuốn theo",
-        "reactLessChoice": "Phản ứng ít hơn và chọn lựa cách đáp lại nhiều hơn",
-        "feelSteadierDayToDay": "Cảm thấy ổn định hơn mỗi ngày"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14 ngày",
-        "blurb": "Một thử nghiệm ngắn"
-      },
-      "days30": {
-        "label": "30 ngày",
-        "blurb": "Đủ thời gian để thấy sự thay đổi thực sự"
-      },
-      "days90": {
-        "label": "90 ngày",
-        "blurb": "Cho điều gì đó thay đổi chậm rãi"
-      }
-    },
-    "suggestStatementTemplate": "Tôi muốn {{outcome}} với {{area}} của mình.",
-    "suggestStatementCustomTemplate": "{{outcome}}, trong những tuần tới.",
-    "new": {
-      "title": "Chọn trọng tâm của bạn",
-      "description": "Chọn một lĩnh vực sức khỏe tinh thần để tập trung vào, cùng với khung thời gian và điểm khởi đầu.",
-      "saved": "Trọng tâm của bạn đã được thiết lập",
-      "saveFailed": "Chúng tôi không thể lưu điều đó. Vui lòng thử lại.",
-      "intro": "Từng lĩnh vực một. Chúng tôi ghi lại điểm khởi đầu của bạn hôm nay để cuối cùng bạn có thể thấy điều gì thực sự đã thay đổi.",
-      "step1": "1. Bạn muốn tập trung vào điều gì?",
-      "suggestedFromCheckIns": "Được đề xuất từ các lần điểm danh gần đây của bạn.",
-      "suggested": "được đề xuất",
-      "step2": "2. Tốt hơn sẽ trông như thế nào?",
-      "step3": "3. Mục tiêu của bạn, theo lời của bạn",
-      "leaveBlank": "Tự viết điều này — chỉnh sửa tùy ý, hoặc để trống để dùng gợi ý bên dưới.",
-      "step3b": "Hãy cho chúng tôi biết về ngày thường của bạn",
-      "contextWhy": "Đây chính là nền tảng thực sự để chúng tôi xây dựng các bước hàng ngày của bạn — càng nhiều chi tiết thực tế, các bước càng hữu ích.",
-      "contextPlaceholder": "Một ngày điển hình của bạn trông như thế nào? Thói quen của bạn, điều gì khó khăn trong đó, bất cứ điều gì bạn đang thử...",
-      "step4": "4. Bao lâu?",
-      "startingPoint": "Điểm khởi đầu của bạn",
-      "baselineKnown": "Trong 30 ngày qua, {{area}} của bạn trung bình đạt {{value}} trên 10 — trên thang điểm này, cao hơn luôn tốt hơn, bất kể là lĩnh vực nào. Đây là điều chúng tôi sẽ dùng để so sánh.",
-      "baselineUnknown": "Chúng tôi chưa có đủ lần điểm danh để thiết lập điểm khởi đầu cho {{area}} — chúng tôi sẽ ghi lại một điểm ngay khi bạn điểm danh.",
-      "settingFocus": "Đang thiết lập trọng tâm của bạn…",
-      "startFocus": "Bắt đầu trọng tâm này",
-      "customDuration": "Tùy chỉnh",
-      "customDurationBlurb": "Tự chọn số ngày của bạn",
-      "customDurationHelp": "Từ 7 đến 365 ngày",
-      "writeYourOwnOutcome": "Tự viết của bạn",
-      "customOutcomePlaceholder": "\"Tốt hơn\" thực sự trông như thế nào đối với bạn?",
-      "unsavedWhat": "mục tiêu bạn đã bắt đầu"
-    },
-    "active": {
-      "title": "Trọng tâm của bạn",
-      "description": "Theo dõi lĩnh vực sức khỏe tinh thần bạn đã chọn để tập trung vào.",
-      "extended": "Đã gia hạn trọng tâm",
-      "closed": "Đã đóng trọng tâm. Bạn có thể chọn một trọng tâm mới bất cứ khi nào bạn muốn.",
-      "nothingInFocus": "Hiện không có gì đang là trọng tâm",
-      "nothingInFocusBody": "Chọn một lĩnh vực sức khỏe tinh thần của bạn để tập trung vào. Chúng tôi sẽ ghi lại điểm khởi đầu của bạn, sau đó cho bạn thấy những gì thay đổi.",
-      "chooseYourFocus": "Chọn trọng tâm của bạn",
-      "dayOf": "Ngày {{day}}/{{total}}",
-      "timeframeUp": "Khung thời gian của bạn đã hết — đến lúc nhìn lại.",
-      "daysToGo_one": "Còn {{count}} ngày.",
-      "daysToGo_other": "Còn {{count}} ngày.",
-      "againstStartingPoint": "So với điểm khởi đầu của bạn",
-      "scaleExplainer": "Mỗi lĩnh vực được chấm trên thang điểm 0-10, trong đó cao hơn luôn tốt hơn — ngay cả căng thẳng, nơi cảm thấy bình tĩnh hơn sẽ làm tăng con số.",
-      "notEnoughToCompare": "Chưa đủ lần điểm danh để so sánh. Hãy tiếp tục điểm danh và phần này sẽ tự lấp đầy.",
-      "nowVsStarted": "{{area}}: {{now}} bây giờ, {{started}} khi bạn bắt đầu",
-      "aboutTheSame": "Cho đến giờ vẫn tương tự — điều đó là bình thường ở giai đoạn đầu.",
-      "better": "{{amount}} tốt hơn so với khi bạn bắt đầu.",
-      "harder": "{{amount}} khó khăn hơn so với khi bạn bắt đầu.",
-      "sinceStartedCount_one": "Dựa trên {{count}} bài viết đã lưu kể từ khi bạn bắt đầu.",
-      "sinceStartedCount_other": "Dựa trên {{count}} bài viết đã lưu kể từ khi bạn bắt đầu.",
-      "seeTheDetail": "Xem chi tiết",
-      "whatWeAreLearning": "Điều chúng tôi đang tìm hiểu",
-      "allYourInsights": "Xem thêm trong Tiến trình của bạn",
-      "todaysSupport": "Hỗ trợ hôm nay",
-      "todaysSupportBody": "Trọng tâm hằng ngày của bạn đã chọn các bước dựa trên tình trạng của bạn. Bất cứ điều gì bạn hoàn thành ở đây đều tính vào mục tiêu này.",
-      "goToTodaysFocus": "Đi đến trọng tâm hôm nay",
-      "yourReview": "Đánh giá của bạn",
-      "endThisEarly": "Kết thúc sớm",
-      "howDidItGo": "Mọi việc diễn ra thế nào? Bất cứ điều gì bạn viết ở đây sẽ được giữ riêng tư cho bạn.",
-      "reviewPlaceholder": "Điều gì đã thay đổi? Điều gì đã giúp ích?",
-      "keepGoing": "Tiếp tục",
-      "newFocus": "Trọng tâm mới",
-      "takeABreak": "Nghỉ ngơi một chút",
-      "earlierFocuses": "Các trọng tâm trước đây",
-      "earlierFocusesCount_one": "Các trọng tâm trước đây ({{count}})",
-      "earlierFocusesCount_other": "Các trọng tâm trước đây ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} đến {{ended}}",
-      "deleteFocus": "Xóa trọng tâm này",
-      "confirmDelete": "Xóa trọng tâm trước đây này? Hành động này không thể hoàn tác.",
-      "deleteFailed": "Chúng tôi không thể xóa điều đó. Vui lòng thử lại.",
-      "pastAim": "Mục tiêu: {{outcome}}",
-      "pastLength": "Thời gian: {{count}} ngày",
-      "pastStartingPoint": "Điểm khởi đầu: {{value}}/10",
-      "pastStartingPointUnknown": "Điểm khởi đầu: chưa được ghi lại",
-      "pastReview": "Nhận xét của bạn: {{note}}",
-      "yourSchedule": "Lịch trình của bạn",
-      "checkpoints": {
-        "checkin": "Check-in",
-        "midpoint": "Điểm giữa",
-        "review": "Đánh giá"
-      },
-      "checkpointBlurbs": {
-        "checkin": "Một khoảnh khắc ngắn để nhận ra mọi thứ đang diễn ra thế nào.",
-        "midpoint": "Bạn đã đi được nửa chặng đường — thời điểm tốt để nhìn lại tiến triển của mình.",
-        "review": "Khoảng thời gian của bạn kết thúc ở đây. Đến lúc nhìn lại một cách trung thực."
-      },
-      "youAreHere": "Bạn đang ở đây",
-      "checkpointDay": "Ngày {{count}}",
-      "resumed": "Chào mừng bạn trở lại. Mục tiêu của bạn đang hoạt động trở lại.",
-      "pausedToast": "Mục tiêu của bạn đang tạm dừng. Tiếp tục bất cứ khi nào bạn sẵn sàng.",
-      "todaysSteps": "Các bước hôm nay",
-      "yourRoadmap": "Lộ trình của bạn",
-      "start": "Bắt đầu",
-      "dayLabel": "Ngày {{day}}",
-      "slots": {
-        "rightNow": "Ngay bây giờ",
-        "laterToday": "Muộn hơn hôm nay",
-        "thisAfternoon": "Chiều nay",
-        "tonight": "Tối nay",
-        "alsoToday": "Cũng trong hôm nay"
-      },
-      "fallbackStepsNote": "Đây là gợi ý trong lúc kế hoạch đã theo dõi của bạn đang tải — chúng sẽ không được đánh dấu hoàn thành ở đây.",
-      "markDone": "Đánh dấu hoàn thành",
-      "stepsAlsoOnDashboard": "Xem tất cả các bước hôm nay trong Trọng tâm hôm nay →"
     }
   },
   "journalNewEntryPage": {
@@ -2504,7 +2278,6 @@
     "completed": "Đã hoàn thành",
     "steadySteps": "Các bước ổn định",
     "yourFocus": "Trọng tâm của bạn (kế hoạch dài hạn của bạn): {{label}}",
-    "seeGoalProgress": "Xem tiến độ mục tiêu của bạn →",
     "donePrefix": "Hoàn thành",
     "next": "Tiếp",
     "refresh": "Làm mới",
@@ -3250,13 +3023,6 @@
       "disclaimer": "Biên nhận này được cung cấp để bạn nộp cho công ty bảo hiểm của riêng bạn. Theralink không nộp yêu cầu bồi thường hay bảo đảm việc hoàn trả."
     },
     "fetchError": "Không thể tải biên lai của bạn. Vui lòng thử lại."
-  },
-  "wellbeingBand": {
-    "struggling": "Đang khó khăn",
-    "gettingBy": "Vẫn xoay xở được",
-    "doingWell": "Đang ổn",
-    "legend100": "Trên thang điểm 0–100 này: 0–39 đang khó khăn · 40–69 vẫn xoay xở được · 70–100 đang ổn.",
-    "legend10": "Trên thang điểm 0–10 này: dưới 4 đang khó khăn · 4–6 vẫn xoay xở được · 7 trở lên đang ổn."
   },
   "intakeForm": {
     "title": "Mẫu tiếp nhận",
