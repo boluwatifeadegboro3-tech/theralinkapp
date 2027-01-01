@@ -8,7 +8,7 @@ const t = (exercises: string, practices: string): Topics => ({ exercises: exerci
 
 export const FOCUS_TOPICS: Record<string, Topics> = {
   // Also what people who chose "anxiety" at sign-up in the older version are stored as.
-  mind_wont_switch_off: t('thought-loop sleep-difficulties anxious-now', 'worry sleep'),
+  mind_wont_switch_off: t('thought-loop anxious-now sleep-difficulties', 'worry sleep'),
   cant_switch_mind_off: t('thought-loop sleep-difficulties anxious-now', 'worry sleep'),
   overthinking_everything: t('thought-loop anxious-now', 'worry thoughts'),
   everything_heavier: t('low-mood running-empty', 'mood kindness'),

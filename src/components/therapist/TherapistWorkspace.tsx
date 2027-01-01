@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { Suspense, useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { riseIn } from '@/lib/motion';
@@ -48,9 +48,14 @@ import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 import { loadClientPrivateDetails, saveClientPrivateDetails } from '@/lib/clientPrivateDetails';
 import { useSay } from '@/i18n/plain';
+import { lazyWithRetry } from '@/lib/lazyWithRetry';
+import { BrandLoader } from '@/components/BrandLoader';
 
 /** Moving between a client's own pages is asked about here; anywhere else leaves the words behind. */
 const leavesWorkspace = (search: string) => new URLSearchParams(search).get('view') !== 'workspace';
+
+/** Only a therapist who keeps the example client downloads it. */
+const ExampleClient = lazyWithRetry(() => import('./ExampleClient'));
 
 interface Goal {
   id: string;
@@ -330,7 +335,8 @@ export function TherapistWorkspace({
     .sort((a, b) => a.scheduled_for.localeCompare(b.scheduled_for))[0] ?? null;
   const clientAssignments = allAssignments.filter((a) => a.client_id === selectedClientId);
   // Nothing is said about the next session while it is being read, or when it could not be.
-  const nextLine = sessionsLoading || sessionsFailed ? null : nextSessionLine(nextSession?.scheduled_for ?? null, say);
+  const isExample = !!selectedClient?.is_demo;
+  const nextLine = isExample ? null : sessionsLoading || sessionsFailed ? null : nextSessionLine(nextSession?.scheduled_for ?? null, say);
   const clientName = selectedClient?.profile.nickname || say('Client');
   // Buttons on the photo are white; on the plain pages they keep the usual colours.
   const tone = ownPage ? '' : 'text-white hover:bg-white/15 hover:text-white';
@@ -373,7 +379,7 @@ export function TherapistWorkspace({
                 </SelectContent>
               </Select>
             )}
-            <DropdownMenu>
+            {!isExample && <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button type="button" className={`flex h-11 w-11 items-center justify-center rounded-full ${tone || 'text-foreground hover:bg-muted'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`} aria-label={t('workspace.showMoreOptionsAriaLabel', 'More options')}>
                   <MoreHorizontal className="h-5 w-5" aria-hidden="true" />
@@ -398,14 +404,14 @@ export function TherapistWorkspace({
                   <Flag className="mr-2 h-4 w-4" /> {t('workspace.flagConcern')}
                 </DropdownMenuItem>
               </DropdownMenuContent>
-            </DropdownMenu>
+            </DropdownMenu>}
           </div>
         </div>
         {!ownPage && (
           <div className="flex items-center gap-4 px-5 pb-6 pt-8 md:px-7 md:pt-14">
             <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-[#dbe7e0] font-display text-[24px] text-[#1f4636]" aria-hidden="true">{clientName.charAt(0).toUpperCase()}</span>
             <div className="min-w-0">
-              <h1 ref={nameRef} tabIndex={-1} className="truncate font-display text-[30px] font-normal leading-tight text-white outline-none">{clientName}</h1>
+              <h1 ref={nameRef} tabIndex={-1} className="line-clamp-2 break-words font-display text-[30px] font-normal leading-tight text-white outline-none">{clientName}</h1>
               <p className="mt-0.5 min-h-6 text-[15px] text-white">
                 {nextLine}
                 {nextLine && !nextSession && selectedTCId && (
@@ -417,6 +423,11 @@ export function TherapistWorkspace({
         )}
       </header>
 
+      {isExample ? (
+        <Suspense fallback={<div className="flex justify-center py-10"><BrandLoader /></div>}>
+          <ExampleClient name={clientName.replace(/\s*[(（].*$/, '').split(' ')[0]} part={activeTab} onOpen={setActiveTab} />
+        </Suspense>
+      ) : (
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTab}
@@ -595,6 +606,7 @@ export function TherapistWorkspace({
 
         </motion.div>
       </AnimatePresence>
+      )}
 
       <UnsavedChangesDialog guard={guard} />
       <DiscardChangesDialog
