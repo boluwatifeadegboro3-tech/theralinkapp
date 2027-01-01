@@ -20,4 +20,6 @@ BEGIN
   END LOOP;
   UPDATE public.modules SET content_text = regexp_replace(content_text, '\mGP\M', 'doctor', 'g')
   WHERE content_text ~ '\mGP\M';
+  UPDATE public.modules SET content_text = regexp_replace(content_text, '\mGPs\M', 'doctors', 'g')
+  WHERE content_text ~ '\mGPs\M';
 END $$;
