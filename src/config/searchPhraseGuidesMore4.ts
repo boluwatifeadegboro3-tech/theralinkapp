@@ -14,7 +14,7 @@ export const SEARCH_PHRASE_GUIDES_4: LibraryGuide[] = [
     summary: 'When you dread being judged in social situations: what keeps social anxiety going and small, practical steps to make it easier.',
     minutes: 6,
     references: ['NICE. Social anxiety disorder: recognition, assessment and treatment (CG159). https://www.nice.org.uk', 'Clark, D. M., & Wells, A. (1995). A cognitive model of social phobia. In Social Phobia. Guilford Press.'],
-    tryIt: { label: 'Try the "I feel anxious" Moment', to: '/moments/anxious' },
+    tryIt: { label: 'Try the "I can\'t stop worrying" Moment', to: '/moments/anxious' },
     sections: [
       { heading: 'What social anxiety is', body: 'Social anxiety is a strong fear of being judged, embarrassed or watched in social situations. It is more than shyness: it can make work, study, eating out or phone calls feel very hard.' },
       { heading: 'What keeps it going', body: '- Avoiding situations, so you never learn they can go fine.\n- Safety behaviours, like rehearsing every sentence or avoiding eye contact, which make you seem distant and keep the fear alive.\n- Focusing inward on how you look, instead of on the conversation.\n- Replaying conversations afterwards.' },

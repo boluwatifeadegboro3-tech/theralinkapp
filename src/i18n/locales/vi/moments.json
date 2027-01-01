@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Trò chuyện với Thera",
         "body": "Gọi tên to điều đang thúc đẩy nó."
+      },
+      "parkWorry": {
+        "label": "Gác nỗi lo lại",
+        "body": "Viết ra một nỗi lo và chọn một thời điểm để quay lại với nó."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "Cảm thấy cô đơn · {{count}} bước ngắn"
   },
   "panicky": {
-    "headingPlain": "Cơ thể bạn đang báo động.",
-    "headingEmphasis": "Hãy đưa nó trở lại bình thường.",
+    "headingPlain": "Cảm giác này thật tồi tệ.",
+    "headingEmphasis": "Bạn không cần phải chống lại nó.",
     "subtitle": "Đây là điều thể chất. Chúng ta xử lý nó về mặt thể chất trước.",
     "breathInCount": "hít vào… 4",
     "doneNext": "Xong — tiếp theo",

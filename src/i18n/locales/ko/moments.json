@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Thera와 대화하기",
         "body": "그것을 유발하는 것을 소리 내어 말해보세요."
+      },
+      "parkWorry": {
+        "label": "걱정 잠시 맡겨 두기",
+        "body": "걱정 하나를 적고 다시 살펴볼 시간 하나를 정하세요."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "외로운 느낌 · 짧은 {{count}}단계"
   },
   "panicky": {
-    "headingPlain": "몸이 경보를 울리고 있어요.",
-    "headingEmphasis": "다시 가라앉혀봐요.",
+    "headingPlain": "정말 괴로운 느낌이에요.",
+    "headingEmphasis": "맞서 싸우지 않아도 돼요.",
     "subtitle": "이것은 신체적인 거예요. 먼저 신체적으로 다뤄봐요.",
     "breathInCount": "들이쉬고… 4",
     "doneNext": "완료 — 다음",

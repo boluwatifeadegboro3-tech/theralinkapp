@@ -58,8 +58,8 @@ test.describe('Full connected journey', () => {
     });
 
     // --- 1. Record a Moment, writing in it ----------------------------
-    await page.goto('/moments/spiralling');
-    await page.getByRole('textbox', { name: /thought on repeat/i }).fill(TRIGGER_TEXT);
+    await page.goto('/moments/anxious');
+    await page.getByRole('textbox', { name: /worried will happen/i }).fill(TRIGGER_TEXT);
     await page.getByRole('button', { name: 'Done, next' }).click();
     await skipToReflection(page);
     await page.getByRole('button', { name: 'Worse', exact: true }).click();

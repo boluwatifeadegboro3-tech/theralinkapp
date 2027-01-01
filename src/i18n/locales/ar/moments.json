@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "تحدث مع Thera",
         "body": "سمِّ ما يقود هذا بصوت عالٍ."
+      },
+      "parkWorry": {
+        "label": "ضع القلق جانبًا",
+        "body": "اكتب قلقًا واحدًا واختر وقتًا واحدًا للعودة إليه."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "الشعور بالوحدة · خطوات قصيرة: {{count}}"
   },
   "panicky": {
-    "headingPlain": "جسدك ينذر بالخطر.",
-    "headingEmphasis": "لنعيده للهدوء.",
+    "headingPlain": "هذا شعور فظيع.",
+    "headingEmphasis": "لست مضطرًا إلى محاربته.",
     "subtitle": "هذا جسدي. نتعامل معه جسدياً أولاً.",
     "breathInCount": "شهيق… 4",
     "doneNext": "تم — التالي",

@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Prata med Thera",
         "body": "Namnge vad som driver det, högt."
+      },
+      "parkWorry": {
+        "label": "Parkera oron",
+        "body": "Skriv ner en oro och välj en tid att komma tillbaka till den."
       }
     },
     "overthinking": {
@@ -840,8 +844,8 @@
     "kicker": "Känner mig ensam · {{count}} korta steg"
   },
   "panicky": {
-    "headingPlain": "Din kropp slår larm.",
-    "headingEmphasis": "Låt oss ta ner den igen.",
+    "headingPlain": "Det här känns hemskt.",
+    "headingEmphasis": "Du behöver inte kämpa emot det.",
     "subtitle": "Detta är fysiskt. Vi behandlar det fysiskt först.",
     "breathInCount": "in… 4",
     "doneNext": "Klar, nästa",

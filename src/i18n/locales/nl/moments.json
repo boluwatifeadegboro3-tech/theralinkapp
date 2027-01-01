@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Praat met Thera",
         "body": "Benoem hardop wat het aandrijft."
+      },
+      "parkWorry": {
+        "label": "Parkeer de zorg",
+        "body": "Schrijf één zorg op en kies één moment om erop terug te komen."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "Eenzaam voelen · {{count}} korte stappen"
   },
   "panicky": {
-    "headingPlain": "Je lichaam slaat alarm.",
-    "headingEmphasis": "Laten we het weer laten zakken.",
+    "headingPlain": "Dit voelt vreselijk.",
+    "headingEmphasis": "Je hoeft er niet tegen te vechten.",
     "subtitle": "Dit is fysiek. We behandelen het eerst fysiek.",
     "breathInCount": "in… 4",
     "doneNext": "Klaar — volgende",

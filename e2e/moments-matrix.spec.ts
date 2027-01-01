@@ -53,7 +53,8 @@ interface FlowSpec {
 }
 
 const FLOWS: FlowSpec[] = [
-  { momentType: 'spiralling', path: '/moments/spiralling' },
+  // "I'm spiralling" did the same job as worry, so its old address opens that.
+  { momentType: 'anxious', path: '/moments/spiralling' },
   { momentType: 'overwhelmed', path: '/moments/overwhelmed' },
   { momentType: 'ground', path: '/moments/ground' },
   { momentType: 'faraway', path: '/moments/faraway' },
@@ -72,7 +73,7 @@ const FLOWS: FlowSpec[] = [
 
 test.describe('All 13 Moments save a check_ins row with the right moment_type', () => {
   for (const flow of FLOWS) {
-    test(`${flow.momentType}`, async ({ page }) => {
+    test(`${flow.path}`, async ({ page }) => {
       await seedAuthSession(page, CLIENT_USER);
       await installSupabaseMocks(page, {
         user: CLIENT_USER,

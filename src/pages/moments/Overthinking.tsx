@@ -13,7 +13,7 @@ export default function Overthinking() {
       howItWorks="Testing the question against what you actually know, then writing a decision you can review later, gives your mind a reason to stop re-checking."
       steps={[
         { icon: PenLine, label: 'What are you stuck on?', body: 'Write the decision or question in one sentence.', kind: 'write', field: 'question', placeholder: 'I keep going over…' },
-        { icon: Scale, label: 'Reality check', body: 'Ask yourself: what do I actually know? What am I assuming? Will this matter in a year?' },
+        { icon: Scale, label: 'Reality check', body: 'What do I know? What am I guessing?' },
         {
           icon: Compass, label: 'What would settle it?', body: 'Pick any that fit.', kind: 'choice', field: 'settle',
           options: ['One more piece of information', 'Asking someone I trust', 'Just deciding', 'Nothing, it is a loop'],
@@ -24,9 +24,8 @@ export default function Overthinking() {
         { icon: Users, label: 'Who and what you will ask', body: 'One person, one clear question.', kind: 'write', field: 'ask', placeholder: 'I will ask… whether…', onlyFor: [1] },
         { icon: ListChecks, label: 'Your decision script', body: 'Finish the sentence: "Given what I know now, I will… and I will look at it again on…"', kind: 'write', field: 'decision', placeholder: 'Given what I know now, I will…', onlyFor: [2] },
         { icon: Clock, label: 'Give it a time', body: 'More thinking will not settle a loop. Pick a time tomorrow for fifteen minutes on it. Until then, answer it with "Not now."', kind: 'write', field: 'later', placeholder: 'Tomorrow at…', onlyFor: [3] },
-        { icon: CheckCircle2, label: 'Close the loop', body: 'Say: "I have decided for now." When the thought comes back, answer it with what you just wrote instead of thinking it through again.', doneLabel: 'I said it', waitForTap: true },
+        { icon: CheckCircle2, label: 'Close the loop', body: "When it comes back, read what you wrote here. You don't need to think it through again.", doneLabel: 'Okay', waitForTap: true },
       ]}
-      finishLabel="I have decided for now" doneText="You can review it later. For now, it is decided."
     />
   );
 }

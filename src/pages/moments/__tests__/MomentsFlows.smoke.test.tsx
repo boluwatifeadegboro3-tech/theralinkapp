@@ -76,9 +76,19 @@ import Anxious from "@/pages/moments/Anxious";
 import SelfDoubt from "@/pages/moments/SelfDoubt";
 import RacingHeart from "@/pages/moments/RacingHeart";
 
+async function skipThrough(headings: string[]) {
+  for (const heading of headings) {
+    await screen.findByRole("heading", { name: heading });
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
+    fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
+  }
+}
+
 describe("Moments flows smoke test (mocked backend)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    sessionStorage.clear();
+    localStorage.clear();
     Object.keys(insertedPayloads).forEach((k) => delete insertedPayloads[k]);
     mockUseAuth.mockReturnValue({
       user: { id: "test-user-id", email: "e2e@example.com" },
@@ -88,17 +98,18 @@ describe("Moments flows smoke test (mocked backend)", () => {
 
   it("Panicky (previously saved nothing at all) now writes a check_ins Moment row", async () => {
     render(<Panicky />, { initialEntries: ["/moments/panicky"] });
-    // Opens by asking what is strongest, then starts with what helps that most;
-    // no breathing drill unless someone picks "can't get enough air".
-    expect(await screen.findByRole("heading", { name: "What’s strongest right now?" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "My heart is pounding" }));
+    // Asks first whether this has happened before. Someone who knows the
+    // feeling lets it rise and fall; no breathing unless they can't get air.
+    fireEvent.click(await screen.findByRole("button", { name: "Yes, it feels like the other times" }));
+    expect(screen.queryByText("Pick any that fit.")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    for (const heading of ["Tell yourself the facts", "Cool water, if it helps", "Name what is around you", "Move the energy out"]) {
-      await screen.findByRole("heading", { name: heading });
-      await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
-      fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
-    }
-    expect(screen.queryByText(/breathe/i)).not.toBeInTheDocument();
+    await skipThrough(["Name it", "Let it be there", "Stay, if the place is safe"]);
+    fireEvent.click(await screen.findByRole("button", { name: "My heart is pounding" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    await skipThrough(["Let it beat", "Go back to what you were doing"]);
+    expect(screen.queryByText(/Big breaths/i)).not.toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "Open the panic record" })).toHaveAttribute("href", "/tools?tool=panic-record");
+    expect(screen.queryByText(/speak to a doctor today/)).not.toBeInTheDocument();
 
     fireEvent.click(await screen.findByRole("button", { name: /^Better/ }));
 
@@ -110,12 +121,42 @@ describe("Moments flows smoke test (mocked backend)", () => {
       moment_type: "panicky",
       helped_response: "better",
     });
-    // Panicky's own screen never persists anything -- the only other write
+    // Tapped answers alone are not kept as an entry -- the only other write
     // is MomentReflection's existing generic mood_after tracking row, the
     // same for every one of the 13 flows, not something Panicky itself adds.
     expect(insertedPayloads.user_tool_entries).toHaveLength(1);
     expect(insertedPayloads.user_tool_entries[0]).toMatchObject({ tool_type: "moment_panicky" });
     expect(insertedPayloads.captured_moments).toBeUndefined();
+  });
+
+  it.each(["No, this is the first time", "It feels different this time", null])("Panicky sends someone to a doctor, with no exercise, after %s", async (answer) => {
+    render(<Panicky />, { initialEntries: ["/moments/panicky"] });
+    await screen.findByRole("heading", { name: "Have you felt this before?" });
+    if (answer) {
+      fireEvent.click(screen.getByRole("button", { name: answer }));
+      fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    } else {
+      fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
+    }
+    await screen.findByRole("heading", { name: "Get checked" });
+    await waitFor(() => expect(screen.queryByRole("heading", { name: "Have you felt this before?" })).not.toBeInTheDocument());
+    // The emergency line stays beside the step, not only on the first screen.
+    expect(screen.getByRole("link", { name: "Get urgent help" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Finish this Moment" }));
+    expect(await screen.findByText("Please speak to a doctor today, even if it has passed.")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Open the panic record" })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["It's a real problem now", ["One thing you can do", "Do something with your hands"]],
+    ["It's a “what if”", ["If it did happen", "Give it a time", "Do something with your hands"]],
+  ])("Worry gives the right steps after '%s'", async (answer, headings) => {
+    render(<Anxious />, { initialEntries: ["/moments/anxious"] });
+    await skipThrough(["What are you worried will happen?"]);
+    fireEvent.click(await screen.findByRole("button", { name: answer }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    await skipThrough(headings);
+    expect(await screen.findByText(/a doctor or therapist can help/)).toBeInTheDocument();
   });
 
   it("Anxious keeps its own user_tool_entries write AND gets a check_ins Moment row carrying what was written", async () => {
@@ -124,9 +165,9 @@ describe("Moments flows smoke test (mocked backend)", () => {
     fireEvent.change(await screen.findByPlaceholderText("I am worried that…"), { target: { value: "the exam tomorrow" } });
     await waitFor(() => expect(screen.getAllByRole("button", { name: "Done, next" })).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Not today, but later" }));
+    fireEvent.click(await screen.findByRole("button", { name: "A bit of both" }));
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    for (const heading of ["Fact or prediction?", "Give it a time", "Back to the next thing"]) {
+    for (const heading of ["Pull them apart", "Give it a time", "Do something with your hands"]) {
       await screen.findByRole("heading", { name: heading });
       await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
       fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
@@ -185,8 +226,6 @@ describe("Moments flows smoke test (mocked backend)", () => {
   });
 
   it.each(["It came out of nowhere", "I am not sure"])("Heart racing says when to get help, in the same words as the top of the page, after '%s'", async (answer) => {
-    sessionStorage.clear();
-    localStorage.clear();
     render(<RacingHeart />, { initialEntries: ["/moments/racing-heart"] });
     fireEvent.click(await screen.findByText(answer));
     fireEvent.click(screen.getByRole("button", { name: /^(Next|Continue|Done)$/ }));

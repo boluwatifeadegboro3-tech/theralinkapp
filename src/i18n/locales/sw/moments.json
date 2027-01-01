@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Ongea na Thera",
         "body": "Taja kinachokisababisha kwa sauti."
+      },
+      "parkWorry": {
+        "label": "Weka wasiwasi kando",
+        "body": "Andika wasiwasi mmoja na uchague wakati mmoja wa kuurudia."
       }
     },
     "overthinking": {
@@ -840,8 +844,8 @@
     "kicker": "Kujihisi mpweke · Hatua {{count}} fupi"
   },
   "panicky": {
-    "headingPlain": "Mwili wako unapiga kengele.",
-    "headingEmphasis": "Turudishe chini.",
+    "headingPlain": "Hii inahisi vibaya sana.",
+    "headingEmphasis": "Huhitaji kupigana nayo.",
     "subtitle": "Hii ni kimwili. Tunashughulikia kimwili kwanza.",
     "breathInCount": "vuta… 4",
     "doneNext": "Imekamilika, inayofuata",

@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Bá Thera Sọ̀rọ̀",
         "body": "Pe orúkọ ohun tí ń darí rẹ̀ sókè."
+      },
+      "parkWorry": {
+        "label": "Gbé àníyàn náà sẹ́gbẹ̀ẹ́ kan",
+        "body": "Kọ àníyàn kan sílẹ̀ kí o sì yan àkókò kan láti padà sí i."
       }
     },
     "overthinking": {
@@ -840,8 +844,8 @@
     "kicker": "Ìdáwà · Ìgbésẹ̀ kúkúrú {{count}}"
   },
   "panicky": {
-    "headingPlain": "Ara rẹ ń ké ìjì.",
-    "headingEmphasis": "Jẹ́ ká mú un balẹ̀ padà.",
+    "headingPlain": "Èyí burú gan-an láti ní.",
+    "headingEmphasis": "O kò nílò láti bá a jà.",
     "subtitle": "Èyí jẹ́ ti ara. A óò kọ́kọ́ bá a lò ti ara.",
     "breathInCount": "sí inú… 4",
     "doneNext": "Ti parí, tókàn",

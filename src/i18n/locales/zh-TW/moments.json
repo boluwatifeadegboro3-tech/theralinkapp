@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "和Thera聊聊",
         "body": "大聲說出是什麼在驅動它。"
+      },
+      "parkWorry": {
+        "label": "暫放擔心",
+        "body": "寫下一個擔心，再選一個時間回來看它。"
       }
     },
     "overthinking": {
@@ -840,8 +844,8 @@
     "kicker": "覺得孤單 · {{count}} 個簡短步驟"
   },
   "panicky": {
-    "headingPlain": "你的身體正在拉響警報。",
-    "headingEmphasis": "讓我們把它帶回來。",
+    "headingPlain": "這種感覺很糟。",
+    "headingEmphasis": "你不必和它對抗。",
     "subtitle": "這是身體的反應，我們先從身體入手來應對。",
     "breathInCount": "吸氣… 4",
     "doneNext": "完成——下一個",

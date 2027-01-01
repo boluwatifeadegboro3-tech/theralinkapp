@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Yi magana da Thera",
         "body": "Ambaci abin da ke haifar da shi da ƙarfi."
+      },
+      "parkWorry": {
+        "label": "Ajiye damuwar",
+        "body": "Rubuta damuwa ɗaya ka zaɓi lokaci ɗaya na komawa gare ta."
       }
     },
     "overthinking": {
@@ -840,8 +844,8 @@
     "kicker": "Jin kaɗaici · gajerun matakai {{count}}"
   },
   "panicky": {
-    "headingPlain": "Jikinka na kiran ƙara.",
-    "headingEmphasis": "Bari mu mayar dashi ƙasa.",
+    "headingPlain": "Wannan yana da muni sosai.",
+    "headingEmphasis": "Ba sai ka yi faɗa da shi ba.",
     "subtitle": "Wannan na jiki ne. Muna magance shi ta jiki tukuna.",
     "breathInCount": "shiga… 4",
     "doneNext": "An kammala, na gaba",

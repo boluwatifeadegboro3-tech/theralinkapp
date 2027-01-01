@@ -36,7 +36,6 @@ interface Moment {
 }
 
 const MOMENTS: Moment[] = [
-  { id: 'spiralling', icon: Waves, labelKey: 'tileSpiralling', to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
   { id: 'overwhelmed', icon: Layers, labelKey: 'tileOverwhelmed', to: '/moments/overwhelmed', focusAffinity: ['everything_heavier', 'burnt_out', 'new_baby', 'caring_for_someone'] },
   { id: 'ground', icon: Anchor, labelKey: 'tileGround', to: '/moments/ground', focusAffinity: ['specific_event_unhealed', 'childhood_still_affects'] },
   { id: 'far-away', icon: CloudFog, labelKey: 'tileFaraway', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },

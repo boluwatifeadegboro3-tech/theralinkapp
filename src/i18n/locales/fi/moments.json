@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Keskustele Theran kanssa",
         "body": "Nimeä ääneen, mikä sitä ajaa."
+      },
+      "parkWorry": {
+        "label": "Laita huoli odottamaan",
+        "body": "Kirjoita yksi huoli muistiin ja valitse yksi aika palata siihen."
       }
     },
     "overthinking": {
@@ -840,8 +844,8 @@
     "kicker": "Yksinäinen olo · {{count}} lyhyttä askelta"
   },
   "panicky": {
-    "headingPlain": "Kehosi hälyttää.",
-    "headingEmphasis": "Tuodaan se alas.",
+    "headingPlain": "Tämä tuntuu kamalalta.",
+    "headingEmphasis": "Sinun ei tarvitse taistella sitä vastaan.",
     "subtitle": "Tämä on fyysistä. Käsittelemme sen ensin fyysisesti.",
     "breathInCount": "sisään… 4",
     "doneNext": "Valmis, seuraava",

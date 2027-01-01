@@ -16,13 +16,13 @@ export interface MomentNextStep {
   at: number;
 }
 
-interface StepLike { kind?: string; field?: string; label: string }
+interface StepLike { kind?: string; field?: string; label: string; notAPlan?: boolean }
 
 /** The last write step (in the order shown) that has words in it. */
 export function lastWrittenStep(steps: StepLike[], answers: Record<string, string>): { label: string; text: string } | null {
   for (let i = steps.length - 1; i >= 0; i -= 1) {
     const s = steps[i];
-    if (s.kind !== 'write' || !s.field) continue;
+    if (s.kind !== 'write' || !s.field || s.notAPlan) continue;
     const text = (answers[s.field] ?? '').trim();
     if (text) return { label: s.label, text: text.slice(0, 160) };
   }

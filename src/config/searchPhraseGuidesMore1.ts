@@ -16,7 +16,7 @@ export const SEARCH_PHRASE_GUIDES_1: LibraryGuide[] = [
     summary: 'Anxiety that seems to come from nowhere usually has a cause you cannot see yet. How to find it, and what to do while you look.',
     minutes: 6,
     references: ['NHS. Generalised anxiety disorder in adults. https://www.nhs.uk', 'Barlow, D. H. (2002). Anxiety and Its Disorders (2nd ed.). Guilford Press.'],
-    tryIt: { label: 'Try the "I feel anxious" Moment', to: '/moments/anxious' },
+    tryIt: { label: 'Try the "I can\'t stop worrying" Moment', to: '/moments/anxious' },
     sections: [
       { heading: 'It rarely comes from nowhere', body: 'Anxiety without an obvious reason is very common. Often the cause is there, just not in plain view: a build-up of small pressures, a body that is tired or hungry, a lot of caffeine, or something coming up that you have not let yourself think about yet.' },
       { heading: 'Common hidden causes', body: '- Too little sleep over several nights.\n- Caffeine, alcohol the day before, or skipped meals.\n- A deadline, conversation or event you keep pushing out of mind.\n- A long stretch of stress that has not had a chance to settle.\n- Hormonal changes, some medicines, or a health condition such as an overactive thyroid.' },

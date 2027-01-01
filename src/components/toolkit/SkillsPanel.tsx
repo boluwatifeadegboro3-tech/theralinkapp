@@ -51,7 +51,7 @@ const GROUP_IMAGES: Record<string, string[]> = {
   confidence: ['/moments/self-doubt', '/moments/not-enough'],
   worry: ['/moments/overthinking', '/moments/dreading'],
   pain: ['/moments/rest-guilt', '/moments/restless'],
-  breathing: ['/moments/racing-heart', '/moments/anxious', '/moments/spiralling'],
+  breathing: ['/moments/racing-heart', '/moments/anxious'],
   grounding: ['/moments/ground', '/moments/sensory-overload', '/moments/faraway'],
   cognitive: ['/moments/overthinking-exhaustion', '/moments/self-doubt', '/moments/worst-best-likely'],
   emotional: ['/moments/low', '/moments/rest-guilt', '/moments/homesick', '/moments/too-hard-on-yourself'],

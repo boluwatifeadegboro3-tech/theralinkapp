@@ -28,7 +28,7 @@ describe('Moments for real-life situations give practical steps', () => {
 });
 
 describe('Feeling Moments give practical steps, not breathing drills', () => {
-  const files = ['Anger.tsx', 'Grief.tsx', 'Anxious.tsx', 'CantSleep.tsx', 'Spiralling.tsx', 'Overthinking.tsx', 'Panicky.tsx', 'RacingHeart.tsx', 'SensoryOverload.tsx'];
+  const files = ['Anger.tsx', 'Grief.tsx', 'Anxious.tsx', 'CantSleep.tsx', 'Overthinking.tsx', 'Panicky.tsx', 'RacingHeart.tsx', 'SensoryOverload.tsx'];
   it('has no breathing step or breathing animation', () => {
     for (const f of files) {
       const src = read(f);

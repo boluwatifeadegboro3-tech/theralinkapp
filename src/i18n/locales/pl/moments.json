@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Porozmawiaj z Therą",
         "body": "Nazwij na głos, co to napędza."
+      },
+      "parkWorry": {
+        "label": "Zaparkuj zmartwienie",
+        "body": "Zapisz jedno zmartwienie i wybierz jedną porę, by do niego wrócić."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "Samotność · krótkie kroki: {{count}}"
   },
   "panicky": {
-    "headingPlain": "Twoje ciało bije na alarm.",
-    "headingEmphasis": "Sprowadźmy je z powrotem.",
+    "headingPlain": "To okropne uczucie.",
+    "headingEmphasis": "Nie musisz z nim walczyć.",
     "subtitle": "To jest fizyczne. Najpierw zajmujemy się tym fizycznie.",
     "breathInCount": "wdech… 4",
     "doneNext": "Gotowe — dalej",

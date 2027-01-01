@@ -14,7 +14,7 @@ const keyed = collectKeyedTexts((file) => NOT_TRANSLATED.test(file));
 describe('every language has every text', () => {
   it('finds the Moments and the labels to check', () => {
     expect(texts.length).toBeGreaterThan(1300);
-    expect(texts).toContain('When you feel <em>anxious</em>');
+    expect(texts).toContain("When you <em>can't stop worrying</em>");
     expect(keyed.get('settings:list.yourCare')).toBe('Your care');
   });
 

@@ -149,7 +149,7 @@ test.describe('Duplicate / interrupted submissions', () => {
       await route.fallback();
     });
 
-    await page.goto('/moments/spiralling');
+    await page.goto('/moments/anxious');
     await skipToReflection(page);
 
     const worseButton = page.getByRole('button', { name: 'Worse', exact: true });
@@ -166,6 +166,6 @@ test.describe('Duplicate / interrupted submissions', () => {
     // Give both in-flight requests time to land before counting.
     await page.waitForTimeout(1000);
     expect(checkInInserts).toHaveLength(1);
-    expect(checkInInserts[0]).toMatchObject({ moment_type: 'spiralling', helped_response: 'worse' });
+    expect(checkInInserts[0]).toMatchObject({ moment_type: 'anxious', helped_response: 'worse' });
   });
 });

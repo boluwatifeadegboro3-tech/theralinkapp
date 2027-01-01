@@ -147,7 +147,6 @@ const CLIENT_EXTRA_ROUTES = [
   '/moments/overthinking',
   '/moments/overwhelmed',
   '/moments/panicky',
-  '/moments/spiralling',
   '/thera',
   '/journal/new',
   '/find-support',

@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Talk to Thera",
         "body": "Name what's driving it out loud."
+      },
+      "parkWorry": {
+        "label": "Park the worry",
+        "body": "Write down one worry and pick one time to come back to it."
       }
     },
     "overthinking": {
@@ -900,8 +904,8 @@
     "kicker": "Feeling lonely · {{count}} short steps"
   },
   "panicky": {
-    "headingPlain": "Your body is alarming.",
-    "headingEmphasis": "Let's bring it back down.",
+    "headingPlain": "This feels awful.",
+    "headingEmphasis": "You don't have to fight it.",
     "subtitle": "This is physical. We treat it physically first.",
     "quote": "Panic can feel frightening. New, severe or unusual symptoms should not be assumed to be anxiety.",
     "anchor1Label": "Cool water, if it helps",

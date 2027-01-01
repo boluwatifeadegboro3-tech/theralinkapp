@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Gwa Thera Okwu",
         "body": "Kpọọ ihe na-akpali ya n'olu dara ụda."
+      },
+      "parkWorry": {
+        "label": "Debe nchegbu ahụ n'akụkụ",
+        "body": "Dee otu nchegbu ma họrọ otu oge ị ga-alaghachi na ya."
       }
     },
     "overthinking": {
@@ -840,8 +844,8 @@
     "kicker": "Owu na-ama m · Nzọụkwụ {{count}} dị mkpụmkpụ"
   },
   "panicky": {
-    "headingPlain": "Ahụ́ gị na-eti mkpu ọjọọ.",
-    "headingEmphasis": "Ka anyị weghachi ya ala.",
+    "headingPlain": "Mmetụta a dị njọ.",
+    "headingEmphasis": "I kwesighị ịlụso ya ọgụ.",
     "subtitle": "Nke a bụ anụ ahụ́. Anyị na-emeso ya n'anụ ahụ́ mbụ.",
     "breathInCount": "n'ime… 4",
     "doneNext": "Emechara, na-esote",

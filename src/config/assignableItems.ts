@@ -4,12 +4,11 @@ import { LIBRARY_LIST } from '@/config/libraryLists';
 // stored in therapist_assignments.suggestion_target so assignmentRoute can
 // open the exact screen.
 export const ASSIGNABLE_MOMENTS = [
-  { id: 'anxious', label: 'Feeling anxious' },
-  { id: 'panicky', label: 'Panic reset' },
+  { id: 'anxious', label: 'Worry' },
+  { id: 'panicky', label: 'Panic attack' },
   { id: 'racing-heart', label: 'Racing heart' },
   { id: 'overwhelmed', label: 'Overwhelmed' },
   { id: 'overthinking', label: 'Overthinking' },
-  { id: 'spiralling', label: 'Spiralling' },
   { id: 'ground', label: 'Grounding' },
   { id: 'faraway', label: 'Feeling far away' },
   { id: 'anger', label: 'Anger cool-down' },

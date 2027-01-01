@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Bicara dengan Thera",
         "body": "Sebutkan dengan keras apa yang mendorongnya."
+      },
+      "parkWorry": {
+        "label": "Parkirkan kekhawatiran",
+        "body": "Tulis satu kekhawatiran dan pilih satu waktu untuk kembali ke sana."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "Merasa kesepian · {{count}} langkah singkat"
   },
   "panicky": {
-    "headingPlain": "Tubuh Anda sedang berbunyi alarm.",
-    "headingEmphasis": "Mari tenangkan kembali.",
+    "headingPlain": "Ini terasa sangat buruk.",
+    "headingEmphasis": "Anda tidak harus melawannya.",
     "subtitle": "Ini bersifat fisik. Kita tangani secara fisik dulu.",
     "breathInCount": "tarik… 4",
     "doneNext": "Selesai — berikutnya",

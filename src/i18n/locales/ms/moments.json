@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Bercakap dengan Thera",
         "body": "Namakan dengan kuat apa yang mendorongnya."
+      },
+      "parkWorry": {
+        "label": "Simpan dulu kerisauan",
+        "body": "Tulis satu kerisauan dan pilih satu masa untuk kembali kepadanya."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "Rasa sunyi · {{count}} langkah pendek"
   },
   "panicky": {
-    "headingPlain": "Badan anda sedang membunyikan penggera.",
-    "headingEmphasis": "Mari kita turunkannya semula.",
+    "headingPlain": "Ini terasa sangat teruk.",
+    "headingEmphasis": "Anda tidak perlu melawannya.",
     "subtitle": "Ini bersifat fizikal. Kita rawatnya secara fizikal dahulu.",
     "breathInCount": "tarik… 4",
     "doneNext": "Selesai, seterusnya",

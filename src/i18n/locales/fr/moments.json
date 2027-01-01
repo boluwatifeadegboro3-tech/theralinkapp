@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Parle à Thera",
         "body": "Nomme à voix haute ce qui provoque ça."
+      },
+      "parkWorry": {
+        "label": "Mettre l'inquiétude de côté",
+        "body": "Écris une inquiétude et choisis un moment pour y revenir."
       }
     },
     "overthinking": {
@@ -840,8 +844,8 @@
     "kicker": "Sentiment de solitude · {{count}} courtes étapes"
   },
   "panicky": {
-    "headingPlain": "Ton corps sonne l'alarme.",
-    "headingEmphasis": "Ramenons-le au calme.",
+    "headingPlain": "C'est affreux à ressentir.",
+    "headingEmphasis": "Tu n'as pas à lutter contre.",
     "subtitle": "C'est physique. On le traite d'abord physiquement.",
     "breathInCount": "inspire… 4",
     "doneNext": "Fait — suivant",
