@@ -118,7 +118,7 @@ If you are in danger now, or having thoughts of ending your life, please use Get
     sections: [
       {
         heading: 'If you are in danger now',
-        body: `If you are in immediate danger, call your local emergency number. If you cannot speak, many emergency services have a silent option; in the UK, call 999 and press 55 when prompted.
+        body: `If you are in immediate danger, call your local emergency number. If you cannot speak, some countries have a way to call silently or by text.
 
 If you are worried someone might check your phone or this app, use a device they cannot access, and remember that browser history and saved notes can be seen. Get help now lists confidential helplines for where you live.`,
       },

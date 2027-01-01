@@ -75,15 +75,24 @@ const USES_112 = new Set([
   'ZA', 'NG',
 ]);
 
+/** Countries with their own number, each from the government or police there. Checked 2027-01-01. */
+const OWN_NUMBER: Record<string, string> = {
+  CA: '911', AU: '000',
+  GH: '112', // one number for police, fire and ambulance since 2020: https://www.modernghana.com/news/981740/112-new-hotline-for-all-emergency-services.html
+  IN: '112', // https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss
+  KE: '999', // https://nationalpolice.go.ke/sites/default/files/2025-01/NPS%20Customer%20Service%20Charter.pdf
+  MY: '999', // https://www.malaysia.gov.my/en/topics/mers-999-emergency-line
+  NZ: '111', // https://www.police.govt.nz/contact-us/111-police-emergency
+  PH: '911', // https://calabarzon.dilg.gov.ph/one-number-for-all-emergencies-unified-911-to-launch-nationwide/
+};
+
 /** The emergency number for a country, or null when we have not confirmed one. */
 export function emergencyNumberFor(country: string | null | undefined): string | null {
   const code = toCountryCode(country);
   if (!code) return null;
   const verified = findCrisisCountry(code);
   if (verified) return verified.emergencyNumber;
-  if (code === 'CA') return '911';
-  if (code === 'AU') return '000';
-  return USES_112.has(code) ? '112' : null;
+  return OWN_NUMBER[code] ?? (USES_112.has(code) ? '112' : null);
 }
 
 const digits = (phone: string | null) => (phone ?? '').replace(/\D/g, '');

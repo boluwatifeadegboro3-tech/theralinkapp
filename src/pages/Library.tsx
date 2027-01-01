@@ -34,6 +34,8 @@ import { libraryAreasForFocus } from '@/config/libraryFocus';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { TopicTiles } from '@/components/toolkit/TopicTiles';
 import { cn } from '@/lib/utils';
+import { mentionsEmergency } from '@/lib/emergencyWords';
+import { EmergencyNumber } from '@/components/help/EmergencyNumber';
 import { toLessonBlocks } from '@/lib/lessonText';
 import { formatGuideDate, guideUpdated, relatedGuides } from '@/lib/guideSeo';
 import { CoursesView } from '@/components/library/CoursesView';
@@ -283,6 +285,8 @@ export default function Library() {
   const todayStep = guide && guideText && READ_NEXT_STEPS[guide.category] && guide.id !== 'wellbeing-professional-help'
     ? guideText.sections.find((sec) => sec.heading === TODAY_STEP_HEADING) ?? null
     : null;
+  // The reader's own number stands once, under the first words that tell them to call it.
+  const callAt = guideText?.sections.flatMap((sec, section) => (sec === todayStep ? [] : toLessonBlocks(sec.body).flatMap((b, block) => (mentionsEmergency(b) ? [{ section, block }] : []))))[0];
   useEffect(() => {
     if (topic && hasText) document.getElementById(`topic-${topic}`)?.scrollIntoView({ block: 'start' });
   }, [guide?.id, topic, hasText, params]);
@@ -472,11 +476,11 @@ export default function Library() {
             <section id={`topic-${secIndex}`}>
               <h3 className="font-display text-[22px] text-foreground mb-2">{read(sec.heading)}</h3>
               <div className="space-y-4">
-                {toLessonBlocks(sec.body).map((block, i) => block.kind === 'paragraph'
-                  ? <p key={i} className="font-display text-[18px] leading-8 text-foreground/85">{read(block.text)}</p>
+                {toLessonBlocks(sec.body).map((block, i) => <Fragment key={i}>{block.kind === 'paragraph'
+                  ? <p className="font-display text-[18px] leading-8 text-foreground/85">{read(block.text)}</p>
                   : block.ordered
-                    ? <ol key={i} className="list-decimal space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ol>
-                    : <ul key={i} className="list-disc space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ul>)}
+                    ? <ol className="list-decimal space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ol>
+                    : <ul className="list-disc space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{read(item)}</li>)}</ul>}{secIndex === callAt?.section && i === callAt.block && <EmergencyNumber block={block} />}</Fragment>)}
               </div>
             </section>
             {secIndex === 0 && guide.tryIt && (
