@@ -1021,7 +1021,7 @@ export default function Therapist() {
           />
         );
       case 'messages':
-        return <TherapistMessagesView activeClients={activeClients} onOpenWorkspace={(clientUserId) => { setWorkspaceClientId(clientUserId); goToView('workspace'); }} />;
+        return <TherapistMessagesView activeClients={activeClients} onAddClient={() => setFirstClientGuideOpen(true)} onOpenWorkspace={(clientUserId) => { setWorkspaceClientId(clientUserId); goToView('workspace'); }} />;
 
       case 'workspace': {
         // An older link can name someone who is no longer their client: never open another person's page instead.

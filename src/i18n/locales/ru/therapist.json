@@ -1088,20 +1088,12 @@
     "onDate": " до {{date}}"
   },
   "firstClientGuide": {
-    "eyebrow": "Один шаг, чтобы начать",
-    "title": "Добавьте своего первого клиента. Займёт 30 секунд.",
-    "description": "Мы отправим ему(ей) личное приглашение. Вы сможете всё изменить позже.",
     "firstNameLabel": "Имя клиента",
-    "firstNamePlaceholder": "например, Сара",
     "emailLabel": "Email клиента",
     "emailHint": "Мы отправим ему(ей) личное приглашение по email — аккаунт Theralink пока не понадобится.",
-    "noteLabel": "Короткая заметка (необязательно)",
-    "defaultNote": "Привет! Я хотел(а) бы пригласить вас в Theralink, чтобы мы могли оставаться на связи между сессиями.",
     "sendingInvite": "Отправка приглашения…",
     "sendInvite": "Отправить приглашение",
-    "shareLink": "Или поделиться ссылкой",
-    "skip": "Пропустить пока",
-    "emailPlaceholder": "client@example.com"
+    "shareLink": "Или поделиться ссылкой"
   },
   "lgbtqAffirmingBadge": {
     "label": "Поддерживает ЛГБТК+"

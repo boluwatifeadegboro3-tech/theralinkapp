@@ -1086,20 +1086,12 @@
     "body": "Nag-update ka ng isang beripikadong detalye{{dateSuffix}}. Mananatiling live ang iyong profile habang sinusuri ng aming clinical team ang pagbabago. Karaniwan sa loob ng 24 oras."
   },
   "firstClientGuide": {
-    "eyebrow": "Isang hakbang para makapagsimula",
-    "title": "Idagdag ang iyong unang client. 30 segundo lang.",
-    "description": "Padadalhan namin sila ng pribadong imbitasyon. Maaari mong baguhin ang lahat mamaya.",
     "firstNameLabel": "Pangalan ng client",
-    "firstNamePlaceholder": "hal. Sarah",
     "emailLabel": "Email ng client",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "Padadalhan namin sila ng pribadong imbitasyon sa email. Hindi pa nila kailangan ng Theralink account.",
-    "noteLabel": "Isang maikling tala (opsyonal)",
-    "defaultNote": "Hi. Gusto kitang imbitahan sa Theralink para manatili tayong konektado sa pagitan ng mga session.",
     "sendingInvite": "Ipinapadala ang imbitasyon…",
     "sendInvite": "Ipadala ang imbitasyon",
-    "shareLink": "O magbahagi ng link",
-    "skip": "Laktawan muna"
+    "shareLink": "O magbahagi ng link"
   },
   "lgbtqAffirmingBadge": {
     "label": "Sumusuporta sa LGBTQ+"

@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Inbox } from 'lucide-react';
 import { shortTime } from '@/lib/shortTime';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
-import heroPhoto from '@/assets/therapist-workspace-hero.webp';
+import heroPhoto from '@/assets/auth-misty-river.webp';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { LoadFailed } from '@/components/common/LoadFailed';
 

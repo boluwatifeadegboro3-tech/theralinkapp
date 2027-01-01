@@ -1079,20 +1079,12 @@
     "body": "Doğrulanmış bir bilgiyi güncellediniz{{dateSuffix}}. Klinik ekibimiz değişikliği incelerken profiliniz yayında kalır. Genellikle 24 saat içinde."
   },
   "firstClientGuide": {
-    "eyebrow": "Başlamak için tek bir adım",
-    "title": "İlk danışanınızı ekleyin. 30 saniye sürer.",
-    "description": "Kendilerine özel bir davet göndereceğiz. Her şeyi daha sonra değiştirebilirsiniz.",
     "firstNameLabel": "Danışan adı",
-    "firstNamePlaceholder": "örn. Sarah",
     "emailLabel": "Danışan e-postası",
-    "emailPlaceholder": "danisan@ornek.com",
     "emailHint": "Kendilerine özel bir davet e-postası göndereceğiz. henüz bir Theralink hesabına ihtiyaçları yok.",
-    "noteLabel": "Kısa bir not (isteğe bağlı)",
-    "defaultNote": "Merhaba. Seanslar arasında bağlantıda kalabilmemiz için sizi Theralink'e davet etmek isterim.",
     "sendingInvite": "Davet gönderiliyor…",
     "sendInvite": "Davet gönder",
-    "shareLink": "Ya da bir bağlantı paylaşın",
-    "skip": "Şimdilik atla"
+    "shareLink": "Ya da bir bağlantı paylaşın"
   },
   "lgbtqAffirmingBadge": {
     "label": "LGBTQ+ dostu"

@@ -1088,20 +1088,12 @@
     "body": "Zaktualizowałeś/aś zweryfikowany szczegół{{dateSuffix}}. Twój profil pozostaje aktywny, gdy nasz zespół kliniczny przegląda zmianę. Zwykle w ciągu 24 godzin."
   },
   "firstClientGuide": {
-    "eyebrow": "Jeden krok, by zacząć",
-    "title": "Dodaj swojego pierwszego klienta. Zajmuje 30 sekund.",
-    "description": "Wyślemy prywatne zaproszenie. Wszystko możesz później zmienić.",
     "firstNameLabel": "Imię klienta",
-    "firstNamePlaceholder": "np. Sara",
     "emailLabel": "E-mail klienta",
-    "emailPlaceholder": "klient@przyklad.pl",
     "emailHint": "Wyślemy prywatne zaproszenie e-mailem. Nie potrzebuje jeszcze konta Theralink.",
-    "noteLabel": "Krótka notatka (opcjonalnie)",
-    "defaultNote": "Cześć. Chciałbym/chciałabym zaprosić Cię do Theralink, abyśmy mogli pozostać w kontakcie między sesjami.",
     "sendingInvite": "Wysyłanie zaproszenia…",
     "sendInvite": "Wyślij zaproszenie",
-    "shareLink": "Lub udostępnij link",
-    "skip": "Pomiń na razie"
+    "shareLink": "Lub udostępnij link"
   },
   "lgbtqAffirmingBadge": {
     "label": "Przyjazne osobom LGBTQ+"

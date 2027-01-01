@@ -20,7 +20,7 @@ import { videoJoinState } from '@/lib/videoJoinWindow';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { useSay } from '@/i18n/plain';
 import { SetupChecklist } from './SetupChecklist';
-import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
+import homePhoto from '@/assets/topic-overthinking.webp';
 
 interface HomeViewProps {
   activeClients: Client[];
@@ -144,7 +144,7 @@ export function HomeView({
     <div className="px-5 md:px-8 lg:px-10 pb-8 md:py-6 max-w-[1400px] mx-auto space-y-8 md:space-y-10">
       {/* Photo greeting with the three places a therapist goes most. */}
       <section aria-labelledby="therapist-greeting" className="relative isolate -mx-5 overflow-hidden text-white md:mx-0 md:rounded-[28px]">
-        <img src={workspacePhoto} alt="" width={1600} height={1000} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <img src={homePhoto} alt="" width={768} height={864} className="absolute inset-0 -z-10 h-full w-full object-cover md:object-[50%_60%]" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2)_35%,rgba(10,30,22,.9))]" />
         <div className="flex min-h-[230px] flex-col px-5 pb-5 pt-4 md:min-h-[320px] md:px-7 md:pb-6">
           <div className="flex justify-end">

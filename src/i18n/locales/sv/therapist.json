@@ -1072,20 +1072,12 @@
     "body": "Du uppdaterade en verifierad detalj{{dateSuffix}}. Din profil förblir live medan vårt kliniska team granskar ändringen. Oftast inom 24 timmar."
   },
   "firstClientGuide": {
-    "eyebrow": "Ett steg för att komma igång",
-    "title": "Lägg till din första klient. Tar 30 sekunder.",
-    "description": "Vi skickar dem en privat inbjudan. Du kan ändra allt senare.",
     "firstNameLabel": "Klientens förnamn",
-    "firstNamePlaceholder": "t.ex. Sara",
     "emailLabel": "Klientens e-post",
-    "emailPlaceholder": "klient@exempel.se",
     "emailHint": "Vi mejlar dem en privat inbjudan. de behöver inte ett Theralink-konto än.",
-    "noteLabel": "En kort anteckning (valfritt)",
-    "defaultNote": "Hej. Jag skulle gärna vilja bjuda in dig till Theralink så att vi kan hålla kontakten mellan sessioner.",
     "sendingInvite": "Skickar inbjudan…",
     "sendInvite": "Skicka inbjudan",
-    "shareLink": "Eller dela en länk",
-    "skip": "Hoppa över för nu"
+    "shareLink": "Eller dela en länk"
   },
   "lgbtqAffirmingBadge": {
     "label": "HBTQ+-bekräftande"

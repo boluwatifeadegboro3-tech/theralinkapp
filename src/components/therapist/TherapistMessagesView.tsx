@@ -11,7 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ChatWindow } from '@/components/communication';
 import { ReplyDraftCard } from './ReplyDraftCard';
-import { EmptyState } from '@/components/common/EmptyState';
+import { Button } from '@/components/ui/button';
 import type { Client } from './types';
 import { waitedFor, waitingByConversation, type InboxRow, type Waiting } from '@/lib/inboxOrder';
 import { LoadFailed } from '@/components/common/LoadFailed';
@@ -20,6 +20,8 @@ interface TherapistMessagesViewProps {
   activeClients: Client[];
   /** Opens the client's private workspace (by client user id). */
   onOpenWorkspace?: (clientUserId: string) => void;
+  /** Opens the way to add a first client, for a therapist who has none. */
+  onAddClient?: () => void;
 }
 
 interface ConversationMeta {
@@ -41,7 +43,7 @@ function shortTime(iso: string, yesterday: string): string {
  * reachable one client at a time from inside their own detail page, with no
  * way to see who had actually written without opening every client.
  */
-export function TherapistMessagesView({ activeClients, onOpenWorkspace }: TherapistMessagesViewProps) {
+export function TherapistMessagesView({ activeClients, onOpenWorkspace, onAddClient }: TherapistMessagesViewProps) {
   const { t } = useTranslation('therapist');
   const say = useSay();
   const { user } = useAuth();
@@ -214,6 +216,19 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
 
   const yesterday = t('therapistMessagesView.yesterday', 'Yesterday');
 
+  // Nobody to write to yet: no search, filters or empty chat, only the way to begin.
+  if (activeClients.length === 0) {
+    return (
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4 sm:p-6">
+        <PhotoHeader image={inboxPhoto} title={t('therapistMessagesView.title')} />
+        <div className="px-1 pt-2">
+          <p className="text-[17px] leading-relaxed text-foreground">{t('therapistMessagesView.noConnectedClients')}</p>
+          {onAddClient && <Button className="mt-5 h-12 w-full rounded-full text-[16px] sm:w-auto sm:px-8" onClick={onAddClient}>{t('therapistEmptyState.addClient', 'Add a client')}</Button>}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="h-full flex flex-col gap-4 p-4 sm:p-6 max-w-5xl mx-auto w-full">
       <div className={selected ? 'hidden lg:block' : ''}>
@@ -221,7 +236,7 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
           image={inboxPhoto}
           title={t('therapistMessagesView.title')}
           subtitle={conversations.length === 0
-            ? (loading || loadFailed ? undefined : t('clients.noClients'))
+            ? undefined
             : totalUnread > 0
             ? say(conversations.length === 1 ? '{{unread}} unread · 1 person' : '{{unread}} unread · {{people}} people', { unread: totalUnread, people: conversations.length })
             : say(conversations.length === 1 ? '1 person' : '{{people}} people', { people: conversations.length })}
@@ -263,8 +278,6 @@ export function TherapistMessagesView({ activeClients, onOpenWorkspace }: Therap
                 <div key={i} className="h-14 rounded-xl bg-muted animate-pulse" />
               ))}
             </div>
-          ) : conversations.length === 0 ? (
-            <EmptyState title={t('therapistMessagesView.noConnectedClients')} compact />
           ) : shown.length === 0 ? (
             <p className="py-6 text-center text-sm text-muted-foreground">{t('therapistMessagesView.noMatches', 'No conversations match.')}</p>
           ) : (

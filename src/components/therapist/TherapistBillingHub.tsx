@@ -4,7 +4,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { TherapistSubscriptionCard } from './TherapistSubscriptionCard';
 import { ChevronDown, ChevronRight, Download, RefreshCw } from 'lucide-react';
 import { PhotoHeader } from '@/components/layout/PhotoHeader';
-import workspacePhoto from '@/assets/therapist-workspace-hero.webp';
+import billingPhoto from '@/assets/topic-burnout.webp';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -175,7 +175,7 @@ export function TherapistBillingHub({ planExtras, planPill }: { planExtras?: Rea
   return (
     <Tabs value={tab} onValueChange={selectTab} className="min-w-0 space-y-6" data-tour="therapist-billing-hub">
       <PhotoHeader
-        image={workspacePhoto}
+        image={billingPhoto}
         title={say('Billing')}
         subtitle={say('Get paid and track payments.')}
         children={planPill}

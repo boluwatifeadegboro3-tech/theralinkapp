@@ -1080,20 +1080,12 @@
     "body": "인증된 정보를 수정하셨습니다{{dateSuffix}}. 임상팀이 변경 사항을 검토하는 동안에도 프로필은 계속 공개 상태로 유지됩니다. 보통 24시간 이내에 끝나요."
   },
   "firstClientGuide": {
-    "eyebrow": "시작하기까지 한 단계",
-    "title": "첫 내담자를 추가해보세요. 30초면 충분해요.",
-    "description": "비공개 초대장을 보내드립니다. 나중에 언제든 변경할 수 있어요.",
     "firstNameLabel": "내담자 이름",
-    "firstNamePlaceholder": "예: Sarah",
     "emailLabel": "내담자 이메일",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "이메일로 비공개 초대장을 보내드립니다. 아직 Theralink 계정이 없어도 괜찮아요.",
-    "noteLabel": "짧은 메모 (선택 사항)",
-    "defaultNote": "안녕하세요. 세션 사이에도 계속 연결될 수 있도록 Theralink에 초대하고 싶어요.",
     "sendingInvite": "초대장 보내는 중…",
     "sendInvite": "초대장 보내기",
-    "shareLink": "또는 링크 공유하기",
-    "skip": "나중에 하기"
+    "shareLink": "또는 링크 공유하기"
   },
   "lgbtqAffirmingBadge": {
     "label": "LGBTQ+ 친화적"

@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from 'react';
 import { Check, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { mainButton, quietButton, StepActions } from '@/components/layout/StepParts';
-import { Slider } from '@/components/ui/slider';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
@@ -11,10 +10,13 @@ import { BreathingVisual } from '@/components/BreathingVisual';
 import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
 import { StepScreen } from '@/components/tools/real/Parts';
 import { useToolFrame } from '@/components/tools/toolFrame';
+import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
+import { useSay } from '@/i18n/plain';
 import { cn } from '@/lib/utils';
 
 type TIPPTechnique = 'temperature' | 'intense-exercise' | 'paced-breathing' | 'progressive-muscle';
-type Phase = 'select' | 'pre-rate' | 'active' | 'post-rate' | 'saved';
+type After = 'better' | 'same' | 'worse';
+type Phase = 'select' | 'active' | 'after' | 'saved';
 
 const TECHNIQUES: {
   id: TIPPTechnique;
@@ -95,12 +97,12 @@ function formatTime(seconds: number) {
 }
 
 export function TIPPSkillTool() {
-  const { t } = useTranslation('tools');
+  const { t } = useTranslation(['tools', 'moments']);
+  const say = useSay();
   const { user } = useAuth();
   const [phase, setPhase] = useState<Phase>('select');
   const [selected, setSelected] = useState<TIPPTechnique | null>(null);
-  const [preRating, setPreRating] = useState(5);
-  const [postRating, setPostRating] = useState(5);
+  const [after, setAfter] = useState<After | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [timeLeft, setTimeLeft] = useState(0);
   const [timerRunning, setTimerRunning] = useState(false);
@@ -134,19 +136,18 @@ export function TIPPSkillTool() {
     return () => window.clearTimeout(id);
   }, [selected, timerRunning, breathPhase]);
 
-  const startTechnique = () => {
-    if (!technique) return;
+  // Straight into the technique: a strong feeling is no time for a question first.
+  const startTechnique = (item: (typeof TECHNIQUES)[number]) => {
+    setSelected(item.id);
     setCurrentStep(0);
-    if (technique.hasDuration && technique.durationSeconds) {
-      setTimeLeft(technique.durationSeconds);
-      setTimerRunning(false);
-    }
+    setTimeLeft(item.durationSeconds ?? 0);
+    setTimerRunning(false);
     setBreathPhase('inhale');
     setPhase('active');
   };
 
-  const handleSave = async () => {
-    if (!user || !selected) return;
+  const answer = async (value: After) => {
+    if (!user || !selected || saving) return;
     setSaving(true);
     try {
       const { error } = await saveToolEntry({
@@ -154,14 +155,13 @@ export function TIPPSkillTool() {
         toolType: 'tipp_skill',
         entryData: {
           technique: selected,
-          pre_distress: preRating,
-          post_distress: postRating,
-          reduction: preRating - postRating,
+          mood_after: value,
         },
         completedAt: new Date().toISOString(),
       });
       if (error) throw error;
       notifySaved(t('tippSkillTool.toastSaved', 'TIPP session saved'));
+      setAfter(value);
       setPhase('saved');
     } catch {
       toast({ title: t('tippSkillTool.toastSaveFailed', 'Could not save. Try again'), variant: 'destructive' });
@@ -173,8 +173,7 @@ export function TIPPSkillTool() {
   const reset = () => {
     setPhase('select');
     setSelected(null);
-    setPreRating(5);
-    setPostRating(5);
+    setAfter(null);
     setCurrentStep(0);
     setTimerRunning(false);
     setBreathPhase('inhale');
@@ -185,32 +184,10 @@ export function TIPPSkillTool() {
     ? (t(`tippSkillTool.techniques.${technique.id}.steps`, { returnObjects: true, defaultValue: technique.steps }) as string[])
     : [];
 
-  const slider = (value: number, onChange: (v: number) => void, label: string) => (
-    <div className="mt-8">
-      <p className="text-center font-display text-[72px] leading-none tabular-nums text-forest dark:text-foreground">{value}</p>
-      <Slider value={[value]} onValueChange={([v]) => onChange(v)} min={0} max={10} step={1} className="mt-6 py-2" aria-label={label} />
-      <div className="mt-2 flex justify-between text-[14.5px] text-muted-foreground">
-        <span>{t('tippSkillTool.scaleNone')}</span><span>{t('tippSkillTool.scaleUnbearable')}</span>
-      </div>
-    </div>
-  );
-
-  if (phase === 'pre-rate' && technique) {
-    return (
-      <StepScreen onBack={reset} title={t('tippSkillTool.preRateTitle')}>
-        <p className="mt-2.5 text-[17px] leading-relaxed text-muted-foreground">{t('tippSkillTool.helpsMeasure', { label: techniqueLabel })}</p>
-        {slider(preRating, setPreRating, t('tippSkillTool.preRateTitle'))}
-        <StepActions>
-          <button type="button" className={mainButton} onClick={startTechnique}>{t('tippSkillTool.begin', { label: techniqueLabel })}</button>
-        </StepActions>
-      </StepScreen>
-    );
-  }
-
   if (phase === 'active' && technique) {
     const last = currentStep >= activeSteps.length - 1;
     return (
-      <StepScreen onBack={() => { setTimerRunning(false); setPhase('pre-rate'); }} title={techniqueLabel}>
+      <StepScreen onBack={reset} title={techniqueLabel}>
         {technique.hasDuration && (
           <div className="mt-4 flex items-center justify-between gap-4">
             <span className="font-display text-[44px] leading-none tabular-nums text-forest dark:text-foreground">{formatTime(timeLeft)}</span>
@@ -246,35 +223,33 @@ export function TIPPSkillTool() {
           ))}
         </ol>
         <StepActions>
-          <button type="button" className={mainButton} onClick={() => (last ? setPhase('post-rate') : setCurrentStep((n) => n + 1))}>
-            {last ? t('tippSkillTool.doneRate') : t('tippSkillTool.nextStep')}
+          <button type="button" className={mainButton} onClick={() => (last ? setPhase('after') : setCurrentStep((n) => n + 1))}>
+            {last ? say("I'm done") : t('tippSkillTool.nextStep')}
           </button>
         </StepActions>
       </StepScreen>
     );
   }
 
-  if (phase === 'post-rate') {
+  if (phase === 'after') {
     return (
-      <StepScreen onBack={() => setPhase('active')} title={t('tippSkillTool.postRateTitle')}>
-        {slider(postRating, setPostRating, t('tippSkillTool.postRateTitle'))}
-        <StepActions>
-          <button type="button" className={mainButton} onClick={handleSave} disabled={saving}>{saving ? t('tippSkillTool.saving') : t('tippSkillTool.saveFinish')}</button>
-        </StepActions>
+      <StepScreen onBack={() => setPhase('active')} title={t('moments:reflection.howAreYouNow')}>
+        <div className="mt-6 space-y-3">
+          <button type="button" className={quietButton} onClick={() => void answer('better')} disabled={saving}>{t('moments:reflection.better')}</button>
+          <button type="button" className={quietButton} onClick={() => void answer('same')} disabled={saving}>{t('moments:reflection.sameCard')}</button>
+          <button type="button" className={quietButton} onClick={() => void answer('worse')} disabled={saving}>{t('moments:reflection.worse')}</button>
+        </div>
       </StepScreen>
     );
   }
 
   if (phase === 'saved') {
-    const reduction = preRating - postRating;
     return (
-      <StepScreen onBack={reset} title={t('tippSkillTool.sessionRecorded')}>
-        <p role="status" className="mt-2.5 text-[17px] leading-relaxed text-foreground">
-          {reduction > 0 ? t('tippSkillTool.distressDropped', { points: reduction }) : t('tippSkillTool.savedGeneric')}
-        </p>
-        <div className="mt-4"><ToolkitMomentSuggestionLink toolType="tipp_skill" /></div>
+      <StepScreen onBack={reset} title={t(`moments:reflection.${after ?? 'same'}Title`)}>
+        {after !== 'better' && <div className="mt-4"><ToolkitMomentSuggestionLink toolType="tipp_skill" /></div>}
         <StepActions>
-          <button type="button" className={quietButton} onClick={reset}>{t('tippSkillTool.useAnotherTechnique')}</button>
+          <button type="button" className={after === 'better' ? quietButton : mainButton} onClick={reset}>{t('tippSkillTool.useAnotherTechnique')}</button>
+          {after === 'worse' && <CrisisSupportLink footer className="text-center" />}
         </StepActions>
       </StepScreen>
     );
@@ -286,7 +261,7 @@ export function TIPPSkillTool() {
         <li key={item.id}>
           <button
             type="button"
-            onClick={() => { setSelected(item.id); setPhase('pre-rate'); }}
+            onClick={() => startTechnique(item)}
             className="flex w-full items-center gap-4 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest/10 font-display text-[20px] text-forest dark:text-foreground" aria-hidden="true">{item.letter}</span>

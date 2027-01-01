@@ -968,20 +968,12 @@
     "body": "You updated a verified detail{{dateSuffix}}. Your profile stays live while our clinical team reviews the change. Usually within 24 hours."
   },
   "firstClientGuide": {
-    "eyebrow": "One step to get going",
-    "title": "Add your first client. Takes 30 seconds.",
-    "description": "We'll send them a private invite. You can change everything later.",
     "firstNameLabel": "Client first name",
-    "firstNamePlaceholder": "e.g. Sarah",
     "emailLabel": "Client email",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "We'll email them a private invite. They don't need a Theralink account yet.",
-    "noteLabel": "A short note (optional)",
-    "defaultNote": "Hi. I'd love to invite you onto Theralink so we can stay connected between sessions.",
     "sendingInvite": "Sending invite…",
     "sendInvite": "Send invite",
-    "shareLink": "Or share a link",
-    "skip": "Skip for now"
+    "shareLink": "Or share a link"
   },
   "lgbtqAffirmingBadge": {
     "label": "LGBTQ+ affirming"

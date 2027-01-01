@@ -8,7 +8,6 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Mail, MessageCircle, ListChecks, LifeBuoy, Lock, Link2 } from 'lucide-react';
 import lake from '@/assets/auth-forest-lake.webp';
-import heroPhoto from '@/assets/therapist-workspace-hero.webp';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { BrandLoader } from '@/components/BrandLoader';
 import { PausableLink } from '@/components/layout/PausableLink';
@@ -315,7 +314,7 @@ export default function Invitation() {
   return (
     <div className="min-h-screen bg-background pb-28 md:pb-10">
       <div className="relative h-44 overflow-hidden sm:h-52">
-        <img src={heroPhoto} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={lake} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-forest/30 to-forest/60" aria-hidden="true" />
         <button
           type="button"
