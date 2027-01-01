@@ -5,6 +5,8 @@
  */
 export interface ExerciseIntro {
   why: string;
+  /** The worked example in one or two sentences: who, and what is going on. */
+  scene: string;
   careful?: string;
   basis: string;
   example: { label: string; text: string }[];
@@ -13,6 +15,7 @@ export interface ExerciseIntro {
 export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
   'habit-tracker': {
     why: 'A habit does not come from wanting it very much. It comes from doing the same small thing at the same point in the day. Ticking it off helps you to see that it is happening.',
+    scene: 'Inge has to take tablets every morning, and keeps forgetting. She puts them where she cannot miss them.',
     careful: 'If counting and ticking makes you strict with yourself, or it is about food or weight, leave this one out.',
     basis: 'Research on how habits form',
     example: [
@@ -24,6 +27,7 @@ export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
   },
   'thought-challenge': {
     why: 'When you are anxious or low, the first thought that comes feels true. Looking at what supports it, and what does not, gives you a fairer one.',
+    scene: 'Sarah wrote to a friend this morning, and has heard nothing. By the evening she is sure that the friendship is over.',
     careful: 'If the thought is about ending your life, please use Get help now instead.',
     basis: 'Thought records, from cognitive behavioural therapy (CBT)',
     example: [
@@ -36,6 +40,7 @@ export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
   },
   'worry-tree': {
     why: 'Some worries are problems you can work on, and some are “what if” questions with no answer yet. They need different things from you.',
+    scene: 'There are rumours at Michael’s company that jobs will go. He thinks about it day and night.',
     basis: 'The worry tree, from CBT for worry',
     example: [
       { label: 'The worry', text: 'What if I lose my job?' },
@@ -46,6 +51,7 @@ export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
   },
   'burnout-check': {
     why: 'Burnout builds slowly, so it is easy to miss in yourself. These questions look at how much you carry, how much you recover and whether it still means something.',
+    scene: 'Since a colleague left, Karen has been doing his work as well. She is exhausted, and blames herself for it.',
     careful: 'This is not a diagnosis. Long tiredness can also come from depression, poor sleep or a physical illness. If it has lasted more than a few weeks, see a doctor.',
     basis: 'Written by Theralink from what research says about burnout. It is not a medical test',
     example: [
@@ -56,6 +62,7 @@ export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
   },
   'task-deescalator': {
     why: 'Putting something off is often about how it makes you feel, not about laziness. A two-minute start is small enough to get past that feeling.',
+    scene: 'Jens has been walking round a letter from the tax office for ten days. He is scared of opening it.',
     basis: 'Graded tasks, from cognitive behavioural therapy (CBT)',
     example: [
       { label: 'What I keep avoiding', text: 'A letter from the tax office.' },
@@ -66,6 +73,7 @@ export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
   },
   'focus-block': {
     why: 'Each time you switch, part of your attention stays with the last thing. One task, for a set time, lets all of it arrive.',
+    scene: 'Nadja has to begin an essay. She looks at her phone every few minutes, and has written one sentence in an hour.',
     basis: 'Research on switching between tasks, and on short breaks',
     example: [
       { label: 'One task', text: 'The first page of my essay.' },
@@ -76,6 +84,7 @@ export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
   },
   'boundary-builder': {
     why: 'A boundary is about what you will do, not about making someone else change. Knowing the words beforehand makes it easier to keep.',
+    scene: 'At every family meal, somebody says something about Emily’s weight. She wants to be ready for the next time.',
     careful: 'If you are afraid of what someone will do when you set a limit, talk to a domestic abuse service first. Keeping quiet can be the safer choice for now.',
     basis: 'Assertiveness training',
     example: [
@@ -87,6 +96,7 @@ export const EXERCISE_INTROS: Record<string, ExerciseIntro> = {
   },
   'communication-templates': {
     why: 'When you are upset, the words are hard to find. Starting from a sentence that works, and changing it until it sounds like you, is much easier.',
+    scene: 'Ramona has put the children to bed on her own all week. She is about to shout at her husband.',
     careful: 'If you are afraid of this person, do not use these with them. Talk to someone safe first.',
     basis: 'Assertiveness training',
     example: [

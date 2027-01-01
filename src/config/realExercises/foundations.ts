@@ -6,6 +6,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     id: 'anxiety-cycle',
     toolType: 'anxiety_cycle',
     why: 'When you avoid something frightening, you feel better at once. That is exactly why the fear stays. If you see your own circle in front of you, you can find the place where you can step out.',
+    scene: 'Greta does not pick up when a number is unknown. Her stomach turns even when it only rings.',
     careful: 'If what you avoid is truly dangerous, do not practise it. Get to safety.',
     basis: 'The anxiety cycle, from cognitive behavioural therapy (CBT)',
     ask: [
@@ -53,6 +54,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     id: 'cognitive-distortions',
     toolType: 'cognitive_distortions',
     why: 'Everybody’s head takes shortcuts. When you are low or anxious, it always takes the same ones, and they end up in the same ditch. If you know the name of your trap, you will step into it less often.',
+    scene: 'Nils forgot his friend’s birthday. Since then he has had one sentence in his head, and it is not a kind one.',
     careful: 'If the thought is about ending your life, please use Get help now instead.',
     basis: 'Thinking traps, from cognitive behavioural therapy (CBT)',
     ask: [
@@ -88,6 +90,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     id: 'stress-response',
     toolType: 'stress_response',
     why: 'If somebody shouts at you, your body decides in less than a second: fight, run, freeze or please. That is not your character. It is an alarm. If you know what yours does, you can help it to finish.',
+    scene: 'Yara’s manager asked if she had a minute. She said yes to everything, smiled, and only breathed out in the corridor.',
     careful: 'If you are often in danger, your alarm is right. Talk to somebody who can help you to be safe.',
     basis: 'The body’s response to threat',
     ask: [
@@ -117,6 +120,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     id: 'attachment-styles',
     toolType: 'attachment_styles',
     why: 'As a child you learned what happens when you need somebody. You still half expect it today, above all with those whom you love most. It is not a label for life. What was learned can be learned again.',
+    scene: 'Judith’s boyfriend did not write all evening. She wrote to him five times, and was ashamed of it afterwards.',
     careful: 'If you are afraid of the other person, it is not about your style. Look for help to be safe.',
     basis: 'Attachment theory',
     ask: [
@@ -162,6 +166,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     id: 'window-of-tolerance',
     toolType: 'window_of_tolerance',
     why: 'On some days a dropped spoon is too much. On others you can bear a great deal. The window between “too much” and “nothing at all” is not always the same size. You can find out what makes yours larger.',
+    scene: 'On some days Philipp can cope with anything. On others, a glass falls over, and he could cry.',
     basis: 'The window of tolerance',
     ask: [
       [many('small', 'What makes your window smaller?', ['Too little sleep', 'Hunger', 'Noise', 'A row', 'Too many appointments', 'Pain', 'Alcohol the day before', 'Being alone too long'], { eg: 'Too little sleep' })],
@@ -203,6 +208,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     id: 'safe-place',
     toolType: 'safe_place',
     why: 'Your body does not only react to what is there. It also reacts to what you picture. If you build a calm place while you are well, it is easier to find when you are not.',
+    scene: 'Agnes often lies awake with her heart pounding. By day, when she is calm, she builds a place in her head that she can go to.',
     careful: 'If closing your eyes is not good for you, leave them open. If something frightening turns up, stop, look round the room and say what you see.',
     basis: 'Safe place imagery, used in trauma therapy',
     ask: [
@@ -228,6 +234,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     id: 'self-soothing',
     toolType: 'self_soothing',
     why: 'When you are upset, you cannot think of anything that would help. A real box or bag can think for you. It should have something for your hands, your nose, your ears and your mouth.',
+    scene: 'When Mara is upset, she runs round the flat and finds nothing that helps. So she puts a box together on a good day.',
     careful: 'Leave out anything that you would regret tomorrow, and anything with which you could hurt yourself.',
     basis: 'Self-soothing with the senses, from dialectical behaviour therapy (DBT)',
     ask: [
@@ -280,6 +287,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     id: 'micro-goals',
     toolType: 'micro_goals',
     why: '“Get my life in order” is not something that anybody can do on a Tuesday. “Open the envelope” is. A big goal gets lighter when you know what the first five minutes look like.',
+    scene: 'Volker should have done his tax return in spring. Each time he thinks about it, it gets bigger.',
     basis: 'Goal setting and if-then plans, from psychology research',
     ask: [
       [write('goal', 'What would you like to have done?', { eg: 'The tax return.' })],
@@ -328,6 +336,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     id: 'change-readiness',
     toolType: 'change_readiness',
     why: 'Part of you wants it, and part of you does not. That is not weakness. Both parts have reasons. If you listen to both, you do not have to push so hard.',
+    scene: 'Denise smokes, mostly on her own on the balcony. Her son wants to race her to the bus, and she runs out of breath.',
     careful: 'If you want to cut down on alcohol or sedatives and need them every day, ask a doctor first. Stopping suddenly can be dangerous.',
     basis: 'Motivational interviewing',
     ask: [
@@ -361,6 +370,7 @@ export const FOUNDATION_EXERCISES: RealExercise[] = [
     id: 'burnout-check',
     toolType: 'burnout_check',
     why: 'Burnout does not only mean tired. It has three sides: being empty, being cold towards the work, and the feeling that nothing you do is of any use. It helps to know which one is loudest.',
+    scene: 'Matthias has worked in the same team for eight years. He used to like it there, and now even a free day does not help.',
     careful: 'This is not a diagnosis. If you have been exhausted for weeks, see a doctor. It may also be a depression or something physical.',
     basis: 'The three sides of burnout described by the World Health Organization',
     ask: [

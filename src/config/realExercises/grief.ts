@@ -7,6 +7,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'grief-wave-plan',
     toolType: 'lib_grief_wave_plan',
     why: 'A song in a shop can knock you over on an ordinary Tuesday. You cannot stop these waves from coming, but you can know beforehand what you will do when one does.',
+    scene: 'Owen’s wife died in the spring. He can be fine for days, and then he sees her favourite cereal in a shop and cannot breathe.',
     careful: NOT_ALONE,
     basis: 'The dual process model of grief',
     ask: [
@@ -53,6 +54,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'grief-and-life',
     toolType: 'grief_and_life',
     why: 'Grieving takes strength, and so does living. Most people go back and forth between the two, and it helps to make room for both in the same week.',
+    scene: 'Beth’s husband died last year. She keeps herself so busy that she has not looked at a photo of him for months.',
     careful: NOT_ALONE,
     basis: 'The dual process model of grief',
     ask: [
@@ -97,6 +99,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'grief-continuing-bond',
     toolType: 'lib_grief_continuing_bond',
     why: 'You do not have to say goodbye for good in order to go on living. Many people find a way to keep the person in their life, only in a different place.',
+    scene: 'Sara’s mother was a baker. She died two years ago, and Sara would like her to stay part of ordinary life.',
     basis: 'Continuing bonds, from grief research',
     ask: [
       [write('gave', 'What do you have from them that you still use?', { hint: 'A saying, a recipe, a way of doing things.', eg: 'I tap the bread to hear if it is done.' })],
@@ -141,6 +144,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'grief-guilt-regret',
     toolType: 'lib_grief_guilt_regret',
     why: 'After a death, most people find something they should have done. Looking at what you really knew at the time can make the “if only” quieter.',
+    scene: 'Ivan sat with his father in hospital for two days, and then went home to sleep. His father died that night.',
     careful: NOT_ALONE,
     basis: 'Cognitive therapy for grief',
     ask: [
@@ -186,6 +190,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'grief-hard-dates',
     toolType: 'lib_grief_hard_dates',
     why: 'The days before a birthday or an anniversary are often worse than the day. A loose plan gives you something to hold on to, and you can still change your mind.',
+    scene: 'Lucy’s partner died in winter, and his birthday is next week. She is already dreading it.',
     careful: NOT_ALONE,
     basis: 'Advice from bereavement services',
     ask: [
@@ -236,6 +241,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'letter-someone-you-miss',
     toolType: 'letter_someone_you_miss',
     why: 'There is always something you did not get to say. Writing it down gives the words a place, even if nobody ever reads them.',
+    scene: 'Max’s grandfather died, and only afterwards did the family learn how ill he had been. There are things Max still wants to say to him.',
     careful: 'If it was a sudden or frightening death, or if you feel worse after writing, stop and do this with a therapist.',
     basis: 'Expressive writing, used in grief therapy',
     ask: [
@@ -283,6 +289,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'grief-non-death-loss',
     toolType: 'lib_grief_non_death_loss',
     why: 'Nobody sends a card when a friendship ends, or a dream does not come true. If you give the loss a name, you no longer have to pretend that it is nothing.',
+    scene: 'Emma and her best friend have slowly stopped talking. Nobody died, and there was no argument, so she feels silly for being so sad.',
     basis: 'Research on grief that other people do not recognise',
     ask: [
       [write('loss', 'What have you lost?', { hint: 'A friendship, your health, a home, the life you had planned.', eg: 'My best friend. We just stopped.' })],
@@ -329,6 +336,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'grief-pet-loss',
     toolType: 'lib_grief_pet_loss',
     why: 'They were there every single day, and nobody else loved you quite like that. The grief can be as strong as for a person, and you do not have to apologise for it.',
+    scene: 'Rob’s dog Biscuit died three weeks ago. He still puts his shoes on at six o’clock, when they used to go out.',
     careful: 'If you had to decide to end their life, guilt is very common. Talk to your vet about it. They can tell you what they saw.',
     basis: 'Research on grief after losing a pet',
     ask: [
@@ -374,6 +382,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'before-goodbye',
     toolType: 'before_goodbye',
     why: 'When someone is very ill, you can spend all the time on appointments and pills. Deciding what matters to you helps you use some of it for the two of you.',
+    scene: 'Simon’s father is in a hospice. The days are full of nurses and medicine, and Simon wants to use some of the time for the two of them.',
     careful: 'Go by what they want and can manage. If you do not know what to expect, ask their nurse or doctor. They can tell you.',
     basis: 'Palliative care, and research on feeling prepared for a death',
     ask: [
@@ -424,6 +433,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'caring-slow-goodbye',
     toolType: 'lib_caring_slow_goodbye',
     why: 'You can miss someone who is sitting right next to you. That is grief, and it does not mean that you have given up on them.',
+    scene: 'Ann’s wife has dementia and no longer follows a conversation. Ann misses her, although she is sitting on the same sofa.',
     careful: 'If you can no longer keep them or yourself safe, call their doctor or social services today.',
     basis: 'Research on grief during a long illness',
     ask: [
@@ -469,6 +479,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'baby-loss-remember',
     toolType: 'lib_baby_loss_remember',
     why: 'You had already begun to love them, and to imagine a life with them. Whatever the week, you are allowed to grieve for your baby, and to remember them in your own way.',
+    scene: 'Hannah lost her pregnancy at eleven weeks. People tell her that it was early, but she had already made room for a cot.',
     careful: `For heavy bleeding, fever or severe pain, call your maternity service or doctor straight away. ${NOT_ALONE}`,
     basis: 'Bereavement care after pregnancy and baby loss',
     ask: [
@@ -514,6 +525,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'baby-news-plan',
     toolType: 'lib_baby_news_plan',
     why: 'You can be glad for a friend and go home and cry. Knowing how you will answer, and when you can leave, makes these days easier to get through.',
+    scene: 'Rachel and Tom have been trying for a baby for two years. Now her cousin has invited her to a baby shower.',
     basis: 'Coping ahead, a skill from dialectical behaviour therapy (DBT)',
     ask: [
       [write('hard', 'What is coming up?', { eg: 'My cousin’s baby shower on Saturday.' })],
@@ -561,6 +573,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'fertility-waiting',
     toolType: 'lib_fertility_waiting',
     why: 'Waiting can fill every corner of your life. If the subject has its own time, there is a bit of room for the rest of you.',
+    scene: 'Megan and Sam are waiting for a fertility treatment. They have stopped making plans, in case the clinic rings.',
     basis: 'Worry time, from CBT, and values work',
     ask: [
       [write('taken', 'What has the waiting taken over?', { eg: 'Weekends. We do not book anything, just in case.' })],
@@ -605,6 +618,7 @@ export const GRIEF_EXERCISES: RealExercise[] = [
     id: 'fertility-care-plan',
     toolType: 'fertility_care_plan',
     why: 'There are always the same few moments that hurt the most. You can prepare for those, and then you do not have to be on guard all the time.',
+    scene: 'Noor does a pregnancy test every month before she goes to work. When it is negative, she has to go into a meeting.',
     careful: 'If you feel hopeless, or cannot see a life without a baby, please talk to your doctor, clinic or therapist now, and not after the next result.',
     basis: 'Coping ahead, and support used in fertility care',
     ask: [

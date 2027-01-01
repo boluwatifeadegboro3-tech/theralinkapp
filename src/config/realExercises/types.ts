@@ -36,7 +36,7 @@ export interface RealExercise {
   toolType: string;
   why: string;
   /** The worked example in one or two sentences: who, and what is going on. */
-  scene?: string;
+  scene: string;
   /** Who should not do this, or what needs a person instead. */
   careful?: string;
   /** Say `careful` again above the first question, where someone may be at risk. */

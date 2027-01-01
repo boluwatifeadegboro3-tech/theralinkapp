@@ -14,6 +14,7 @@ export const ANXIETY_EXERCISES: RealExercise[] = [
     id: 'fear-prediction-test',
     toolType: 'lib_fear_prediction_test',
     why: 'Avoiding something keeps the fear strong, because you never find out what would have happened. Here you guess first, then go and look.',
+    scene: 'Maya always finds a reason to miss the team lunch. She is sure she would freeze in front of everyone, so she decides to go once and see.',
     careful: 'For everyday fears. If someone or somewhere is unsafe, trust that and stay away.',
     basis: 'Behavioural experiments, from cognitive behavioural therapy (CBT)',
     ask: [
@@ -59,6 +60,7 @@ export const ANXIETY_EXERCISES: RealExercise[] = [
     id: 'test-a-worry',
     toolType: 'test_a_worry',
     why: 'A worry can feel like a fact. A small test shows you whether it is one, which arguing with yourself rarely does.',
+    scene: 'Jonas is stuck on a report but does not dare to ask for help. He believes his manager would lose faith in him.',
     careful: 'Not for worries about your safety, or about new symptoms in your body. Those need a person who can help.',
     basis: 'Behavioural experiments, from cognitive behavioural therapy (CBT)',
     ask: [
@@ -111,6 +113,7 @@ export const ANXIETY_EXERCISES: RealExercise[] = [
     id: 'fear-first-ladder',
     toolType: 'lib_fear_first_ladder',
     why: 'Fear shrinks when you meet it in small steps, often enough to learn that you can cope. You choose every step.',
+    scene: 'Priya has avoided lifts for years. Her closest friend has just moved to a sixth-floor flat, and she wants to be able to visit.',
     careful: 'Do this with a therapist if the fear comes from something traumatic. If you faint around blood or needles, ask a doctor or therapist first, because it needs a different method.',
     basis: 'Graded exposure, from cognitive behavioural therapy (CBT)',
     ask: [
@@ -161,6 +164,7 @@ export const ANXIETY_EXERCISES: RealExercise[] = [
     id: 'fear-small-crutches',
     toolType: 'lib_fear_small_crutches',
     why: 'The things you do to feel safe help for a moment, but then they get the credit. Leaving one out lets you see that it was you who managed.',
+    scene: 'Sofia can go to the cinema, but only with a friend and only in the seat nearest the exit. She wants to find out if she really needs the seat.',
     careful: 'Keep taking any medicine, and keep anything a doctor told you to use or carry.',
     basis: 'Work on safety behaviours, from cognitive behavioural therapy (CBT)',
     ask: [
@@ -209,6 +213,7 @@ export const ANXIETY_EXERCISES: RealExercise[] = [
     id: 'panic-card',
     toolType: 'lib_panic_card',
     why: 'In a panic attack, ordinary body changes feel dangerous. Words you wrote while you were calm are easier to trust.',
+    scene: 'Daniel has had several panic attacks. Each time he thinks it is his heart, although his doctor has checked it. He writes this card on a calm day.',
     careful: 'Call emergency services for chest pain that is new, spreads or does not ease, or if you pass out.',
     basis: 'Cognitive therapy for panic (David Clark)',
     ask: [
@@ -233,6 +238,7 @@ export const ANXIETY_EXERCISES: RealExercise[] = [
     id: 'panic-record',
     toolType: 'panic_record',
     why: 'After a panic attack, fear remembers the worst part. Writing down what really happened gives you a fairer memory for next time.',
+    scene: 'Amina had a panic attack in a supermarket queue and hurried out. That evening she writes down what really happened.',
     careful: 'See a doctor if this was your first attack, or if it felt different from the others.',
     basis: 'Cognitive therapy for panic (David Clark)',
     ask: [
@@ -267,6 +273,7 @@ export const ANXIETY_EXERCISES: RealExercise[] = [
     id: 'health-worry-check',
     toolType: 'health_worry_check',
     why: 'Checking and searching calm you for a moment, and then the doubt comes back. Waiting lets the worry settle without them.',
+    scene: 'Peter has a headache after a long day at work. His doctor has looked at these headaches before, but he wants to search online again.',
     careful: 'For symptoms a doctor has already looked at, or ordinary aches. Anything new, severe or getting worse needs a doctor, not an exercise.',
     basis: 'CBT for health anxiety',
     ask: [
@@ -317,6 +324,7 @@ export const ANXIETY_EXERCISES: RealExercise[] = [
     id: 'after-social-event',
     toolType: 'after_social_event',
     why: 'When you replay an evening looking for mistakes, you find them. A fair look includes everything you saw and heard.',
+    scene: 'Lena went to a friend’s birthday last night. Since then she keeps replaying the moment when she got a name wrong.',
     basis: 'Cognitive therapy for social anxiety (Clark and Wells)',
     ask: [
       [write('event', 'What was the event?', { eg: 'A friend’s birthday.' })],
@@ -345,6 +353,7 @@ export const ANXIETY_EXERCISES: RealExercise[] = [
     id: 'performance-prep',
     toolType: 'performance_prep',
     why: 'You do not have to feel calm to do well. Practising out loud and knowing where to put your attention help you do it while nervous.',
+    scene: 'Marcus has to speak to the board on Thursday. He is afraid that his mind will go blank in front of them.',
     basis: 'CBT for performance anxiety',
     ask: [
       [write('event', 'What is coming up?', { eg: 'Thursday’s presentation to the board.' }), when('when', 'When is it?')],
@@ -394,6 +403,7 @@ export const ANXIETY_EXERCISES: RealExercise[] = [
     id: 'park-the-worry',
     toolType: 'park_the_worry',
     why: 'Telling yourself not to worry rarely works. Giving the worry a time and a place does, because you are not ignoring it.',
+    scene: 'Ines heard that rents in her street are going up. She has thought about it all morning and cannot get on with her work.',
     careful: 'If someone may be in danger, do not park it. Get help now.',
     basis: 'Worry postponement, from CBT for worry',
     ask: [

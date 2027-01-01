@@ -5,6 +5,7 @@ export const SLEEP_EXERCISES: RealExercise[] = [
     id: 'sleep-wind-down',
     toolType: 'sleep_wind_down',
     why: 'Sleep cannot be forced, but you can make it easier. A slower last hour lets sleepiness catch up with you.',
+    scene: 'Oskar works on his laptop until he goes to bed, and then lies there thinking about his emails. Tonight he tries a slower last hour.',
     careful: 'If you gasp or stop breathing in your sleep, or struggle to stay awake in the day, see a doctor.',
     basis: 'CBT for insomnia, which sleep doctors recommend first',
     ask: [

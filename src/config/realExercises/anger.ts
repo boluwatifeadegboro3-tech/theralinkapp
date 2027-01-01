@@ -8,6 +8,7 @@ export const ANGER_EXERCISES: RealExercise[] = [
     id: 'anger-early-signs',
     toolType: 'lib_anger_early_signs',
     why: 'Anger can feel as if it comes from nowhere. Usually there are signs first, and at that point you still have a choice. This helps you find yours.',
+    scene: 'Nina goes quiet, and then she shouts. Last Sunday it was about a messy kitchen, and she wishes she had noticed sooner.',
     careful: SOMEONE_AFRAID,
     basis: 'Cognitive behavioural therapy (CBT) for anger',
     ask: [
@@ -54,6 +55,7 @@ export const ANGER_EXERCISES: RealExercise[] = [
     id: 'anger-time-out',
     toolType: 'lib_anger_time_out',
     why: 'A break works when both of you know what it means. You say you are going, you calm down, and you come back when you said you would. Without that last part, it feels like being left.',
+    scene: 'Paul and his partner argue most evenings, and he gets louder than he wants to. He plans how to leave the room without just walking out.',
     careful: `${SOMEONE_AFRAID} ${YOU_AFRAID}`,
     basis: 'Time-out, from CBT for anger, and research on what calms anger down',
     ask: [
@@ -103,6 +105,7 @@ export const ANGER_EXERCISES: RealExercise[] = [
     id: 'anger-hot-thoughts',
     toolType: 'lib_anger_hot_thoughts',
     why: 'When you are angry, your mind decides quickly why someone did what they did. Sometimes it is right. This gives you a moment to check before you act on it.',
+    scene: 'Kemi has sent her brother three messages, and he has not answered. She is about to send a fourth, and it will not be a kind one.',
     careful: 'If someone keeps treating you badly, the thought may be true. Then this is not about seeing it more kindly. It is about being safe and getting support.',
     basis: 'Cognitive behavioural therapy (CBT) for anger',
     ask: [
@@ -155,6 +158,7 @@ export const ANGER_EXERCISES: RealExercise[] = [
     id: 'anger-say-it-calmly',
     toolType: 'lib_anger_say_it_calmly',
     why: 'Anger often has something fair in it. When it comes out as shouting, people hear the shouting. This helps you say the fair part so that it can be heard.',
+    scene: 'Laura got a new job. Her husband told his parents before she could, and she has been short with him ever since.',
     careful: YOU_AFRAID,
     basis: 'Assertiveness training',
     ask: [
@@ -203,6 +207,7 @@ export const ANGER_EXERCISES: RealExercise[] = [
     id: 'anger-after-outburst',
     toolType: 'lib_anger_after_outburst',
     why: 'After you lose your temper, it is easy to hide or to explain. What helps most is saying what you did, without excuses, and then putting something right.',
+    scene: 'Adam came home tired, and shouted at his seven-year-old son, Leo. Leo went to bed without his story.',
     careful: SOMEONE_AFRAID,
     basis: 'Research on what makes an apology work',
     ask: [
@@ -255,6 +260,7 @@ export const ANGER_EXERCISES: RealExercise[] = [
     id: 'under-the-anger',
     toolType: 'under_the_anger',
     why: 'Anger is often the feeling we can see. Underneath there may be hurt, fear or tiredness, and that part usually tells you what you need.',
+    scene: 'Rosa shouts at her husband when he comes home late. This time she asks herself what else she feels, apart from angry.',
     careful: 'Sometimes there is nothing hidden. If someone has treated you unfairly, anger may be exactly the right feeling.',
     basis: 'Emotion-focused therapy',
     ask: [

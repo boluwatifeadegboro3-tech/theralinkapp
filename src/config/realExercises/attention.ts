@@ -6,6 +6,7 @@ export const ATTENTION_EXERCISES: RealExercise[] = [
     id: 'adhd-day-setup',
     toolType: 'adhd_day_setup',
     why: 'You do not have too little willpower. Your brain simply starts when something is new, urgent or interesting, and not because it is on a list. So build the day in a way that starting becomes easier.',
+    scene: 'Mika has had a form for the landlord lying around for weeks. Every day it is on the list, and every day something else is done instead.',
     basis: 'CBT for adult ADHD',
     ask: [
       [
@@ -54,6 +55,7 @@ export const ATTENTION_EXERCISES: RealExercise[] = [
     id: 'nd-task-start',
     toolType: 'lib_nd_task_start',
     why: 'You want to, and you cannot. You sit there and shout at yourself inside, and your body does not move. This is not laziness. Get in by another door.',
+    scene: 'Charlie has wanted to have a shower since this morning. They are sitting on the edge of the bed, and it does not happen.',
     basis: 'Support for executive function',
     ask: [
       [
@@ -99,6 +101,7 @@ export const ATTENTION_EXERCISES: RealExercise[] = [
     id: 'nd-energy-budget',
     toolType: 'lib_nd_energy_budget',
     why: 'Things that cost others nothing can cost you half a day: small talk, neon lights, a changed plan. If you know your own prices, you do not have to wonder in the evening where all the energy went.',
+    scene: 'Anton gets on well at work, and comes home with nothing left. On Saturday there is a big family dinner as well.',
     basis: 'Energy accounting, used by many autistic people',
     ask: [
       [write('cost', 'What costs you more than others think?', { eg: 'Open-plan office. Phone calls. Choosing in the supermarket.' })],
@@ -142,6 +145,7 @@ export const ATTENTION_EXERCISES: RealExercise[] = [
     id: 'energy-and-masking',
     toolType: 'energy_and_masking',
     why: 'You copy how the others laugh, you count how long you look at someone, and you sit on your hands. It works. And in the evening you are finished. You do not have to drop the mask everywhere. One place is enough for a start.',
+    scene: 'Ellen laughs along at lunch, although the noise hurts her. In the evening her jaw aches, and she cannot speak to anyone.',
     careful: 'Sometimes masking protects you, for example from discrimination. Only be freer where it is safe.',
     basis: 'Research on masking and autistic burnout',
     ask: [
@@ -186,6 +190,7 @@ export const ATTENTION_EXERCISES: RealExercise[] = [
     id: 'nd-sensory-plan',
     toolType: 'lib_nd_sensory_plan',
     why: 'If the light is too bright and the fridge too loud, you use up energy all the time without noticing it. Often a small thing helps, such as sunglasses, a different seat, or leaving earlier.',
+    scene: 'For Jonathan, shopping is the worst part of the week. The supermarket is so loud that he often leaves with half of what he needed.',
     basis: 'Sensory support in autism and ADHD',
     ask: [
       [
@@ -231,6 +236,7 @@ export const ATTENTION_EXERCISES: RealExercise[] = [
     id: 'sensory-profile',
     toolType: 'sensory_profile',
     why: 'Too loud for you, too quiet for somebody else. Some seek strong sensations, and others flee from them, and many do both. If you know your own mixture, you can explain it and set your life up around it.',
+    scene: 'Ronja gets cross when somebody strokes her arm, but she loves a firm hug. She wants to be able to explain that to others.',
     basis: 'Sensory support in autism and ADHD',
     ask: [
       [write('much', 'What do you find hard to bear?', { hint: 'Sounds, light, fabrics, smells, tastes, being touched.', eg: 'Labels in jumpers. Cutlery on plates. Being touched lightly.' })],
@@ -255,6 +261,7 @@ export const ATTENTION_EXERCISES: RealExercise[] = [
     id: 'neuro-after-shutdown',
     toolType: 'lib_neuro_after_shutdown',
     why: 'After a meltdown or a shutdown you often feel empty and ashamed. It was not a tantrum. It was a nervous system that had too much. Now is the time for rest, and the questions come later.',
+    scene: 'Ari’s train was changed, there was no time for lunch, and then the fire alarm went off. At home Ari could not speak any more.',
     careful: 'If you cannot do everyday things any more for weeks, or do not want to live, talk to a doctor soon. If you are in danger, use Get help now.',
     basis: 'Research on autistic burnout',
     ask: [
@@ -297,6 +304,7 @@ export const ATTENTION_EXERCISES: RealExercise[] = [
     id: 'neuro-explain',
     toolType: 'lib_neuro_explain',
     why: 'You do not have to hand over a diagnosis or your life story. Mostly the other person only needs to know two things: what it is like, and what they can do.',
+    scene: 'When Sanne is overwhelmed, she does not say anything. Her flatmate thinks that she is angry with him.',
     basis: 'Self-advocacy',
     ask: [
       [
@@ -343,6 +351,7 @@ export const ATTENTION_EXERCISES: RealExercise[] = [
     id: 'adjustments-plan',
     toolType: 'adjustments_plan',
     why: 'You use half your strength to act as if you could work the way that others do. An adjustment is not a favour. In many countries you have a right to it.',
+    scene: 'Magnus is good at his job, but he forgets what is only said out loud. He does things twice, and stays late to hide it.',
     basis: 'Reasonable adjustments at work and in study',
     ask: [
       [

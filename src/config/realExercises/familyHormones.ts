@@ -8,6 +8,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
     id: 'perinatal-worries',
     toolType: 'lib_perinatal_worries',
     why: 'Nearly all expectant and new parents worry, and many have thoughts that frighten them. Some worries need a midwife. Others need somebody to hold you. Sorting them makes the pile smaller.',
+    scene: 'Sandra’s daughter is three weeks old and healthy. Sandra still gets up again and again at night to check that she is breathing.',
     careful: PERINATAL,
     basis: 'CBT, and NICE guidance on mental health around birth',
     ask: [
@@ -54,6 +55,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
     id: 'birth-reflection',
     toolType: 'lib_birth_reflection',
     why: '“The main thing is that the baby is healthy.” No. You were there as well. If the birth was different from what you had hoped, you are allowed to look at it, a little at a time.',
+    scene: 'Nele’s son was born by emergency operation four months ago. Everyone says that it all went well, and she still has questions.',
     careful: 'If pictures of the birth come back by themselves, or you avoid everything to do with it, do not do this alone. It may be birth trauma, and there is good therapy for it.',
     basis: 'Birth reflections, and support after a hard birth',
     ask: [
@@ -100,6 +102,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
     id: 'newborn-night-plan',
     toolType: 'lib_newborn_night_plan',
     why: 'At three in the morning nobody can negotiate fairly. So do it in the daytime. The aim is not a perfect night. It is that each of you gets one longer piece of sleep.',
+    scene: 'Lisa and Theo have a baby who wakes every two hours. At three in the morning they argue about whose turn it is.',
     careful: 'Do not fall asleep with the baby on a sofa or in an armchair. If you cannot sleep even when the baby is asleep, tell your doctor or midwife soon.',
     basis: 'Sleep and mental health after a birth',
     ask: [
@@ -147,6 +150,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
     id: 'caring-short-break',
     toolType: 'lib_caring_short_break',
     why: 'You wait until there is time for a break. There never is. A break when you care for someone has to be organised like an operation, and you may do that without feeling guilty.',
+    scene: 'Monika cares for her husband, and has not been out on her own since spring. Her neighbour has offered twice to sit with him.',
     basis: 'Support for carers',
     ask: [
       [write('want', 'What would you do with one free hour?', { hint: 'Not the shopping.', eg: 'Sit in the café, and nobody calls my name.' })],
@@ -191,6 +195,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
     id: 'carer-load',
     toolType: 'carer_load',
     why: 'You do so much that you can no longer see how much it is. When it is written down, you see two things: that you are not exaggerating, and what somebody else could do.',
+    scene: 'Silvia looks after her mother, and says that she is “just helping a bit”. Her brother believes it, because she has never told him anything else.',
     careful: 'If you are afraid you might hurt the person you care for, or yourself, call someone today. That happens to exhausted people, and there is help.',
     basis: 'Support for carers',
     ask: [
@@ -215,7 +220,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
     },
     after: [[
       one('was', 'Is somebody taking something off you?', ['Yes', 'Perhaps', 'No'], { eg: 'Yes' }),
-      write('noticed', 'How was it to ask?', { optional: true, eg: 'He said, “Why did you never say anything?” I could have hit him.' }),
+      write('noticed', 'How was it to ask?', { optional: true, eg: 'He said, “Why did you never say anything?” I laughed, and then I nearly cried.' }),
     ]],
     found: {
       title: 'One thing less',
@@ -238,6 +243,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
     id: 'hormones-pattern',
     toolType: 'lib_hormones_pattern',
     why: 'Once a month everything seems hopeless, and a few days later you wonder what was wrong with you. If you see the pattern, you still have the bad days, but you no longer believe everything they say.',
+    scene: 'Every month there are days when Franziska wants to leave everything behind. A week later she does not understand what came over her.',
     careful: 'If you think of ending your life on those days, that is an emergency, even if you know it will pass. Get help now, and tell your doctor. It can be treated.',
     basis: 'Tracking symptoms over the cycle',
     ask: [
@@ -246,7 +252,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
         write('when', 'When does it begin, and when does it go away?', { eg: 'About ten days before. It goes on the second day of bleeding.' }),
         write('thought', 'What do you typically think then?', { eg: 'That I have to leave my husband and move to Norway.' }),
       ],
-      [write('wait', 'What will you not decide on those days?', { eg: 'Norway.' })],
+      [write('wait', 'What will you not decide on those days?', { eg: 'Whether to leave him. Whether to move away.' })],
     ],
     found: {
       title: 'Your pattern',
@@ -263,6 +269,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
     id: 'cycle-mood-diary',
     toolType: 'cycle_mood_diary',
     why: 'Looking back, everything gets mixed up. One line a day over two cycles shows whether it has to do with your cycle. It is also the best thing that you can take to an appointment.',
+    scene: 'Toni often feels irritable, and wants to know if it has to do with their cycle. The doctor asked for notes, so Toni writes a line a day.',
     careful: 'If you think of ending your life, get help now, and do not wait until the diary is finished.',
     basis: 'Daily symptom diary for PMS and PMDD',
     ask: [
@@ -286,6 +293,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
     id: 'hormones-hard-days',
     toolType: 'lib_hormones_hard_days',
     why: 'You know roughly when they will come. So you can prepare for them, the way you put a shovel by the door before it snows.',
+    scene: 'Kathrin knows that the days before her period will be hard. This month a difficult talk and a visit are planned for exactly that weekend.',
     careful: 'If the days are so dark that you do not want to live, do not only plan for them. Tell your doctor, and use Get help now.',
     basis: 'Planning around symptoms',
     ask: [
@@ -332,6 +340,7 @@ export const FAMILY_HORMONE_EXERCISES: RealExercise[] = [
     id: 'menopause-talk',
     toolType: 'lib_menopause_talk',
     why: 'You wake up soaked at four, lose words in the middle of a sentence, and think you are going mad. It could be the menopause. It often begins in the forties, and sometimes earlier. A good conversation about it can change a lot.',
+    scene: 'Annette is forty-eight, and sleeps badly. She forgets names in meetings, and has begun to be afraid of them.',
     careful: 'Bleeding after the menopause, or very heavy bleeding, needs a doctor soon.',
     basis: 'NICE guideline on the menopause',
     ask: [

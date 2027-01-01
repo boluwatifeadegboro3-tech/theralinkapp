@@ -8,6 +8,7 @@ export const MONEY_EXERCISES: RealExercise[] = [
     id: 'money-face-the-numbers',
     toolType: 'lib_money_face_the_numbers',
     why: 'As long as you do not know the number, it could be any number. Most people feel calmer after looking, even if it is a bad one. You can plan with a number. You cannot plan with a feeling.',
+    scene: 'Kim has four unopened envelopes in a drawer, and no longer looks at the banking app. Tonight Kim is going to look, with Sam at the table.',
     careful: ADVICE,
     basis: 'Free debt advice, and CBT for avoidance',
     ask: [
@@ -54,6 +55,7 @@ export const MONEY_EXERCISES: RealExercise[] = [
     id: 'money-priority-debts',
     toolType: 'lib_money_priority_debts',
     why: 'Those who write the angriest letters are often not the ones you have to pay first. What counts is what can happen: losing your home, your heating or your freedom comes before a credit card.',
+    scene: 'Nadine is behind with the electricity, a credit card and the payments for her sofa. The sofa shop writes the angriest letters.',
     careful: 'The rules are different in every country. Check the order with a free debt adviser before you decide to stop paying anything.',
     basis: 'How debt advisers sort priority debts',
     ask: [
@@ -100,6 +102,7 @@ export const MONEY_EXERCISES: RealExercise[] = [
     id: 'money-shame',
     toolType: 'lib_money_shame',
     why: 'Shame says “Do not tell anybody.” So you go without advice, and it gets more expensive. Debts happen to careful people. An illness, a separation or a rent increase is enough.',
+    scene: 'Viktor’s hours were cut, and then his car broke down. Now he owes money, and tells his friends that he is just busy.',
     careful: 'If the debts make you think about ending your life, get help now. There is a way out of debt, even when you cannot see it.',
     basis: 'Self-compassion, and research on debt',
     ask: [
@@ -145,6 +148,7 @@ export const MONEY_EXERCISES: RealExercise[] = [
     id: 'money-spending-urge',
     toolType: 'lib_money_spending_urge',
     why: 'What you want is often not the thing, but how you will feel when you click. It lasts until the parcel comes. If you wait a day, you find out what it was about.',
+    scene: 'Lou has had a horrible day at work. It is ten in the evening, and there is a jacket for 140 in the basket.',
     careful: 'If you spend far more than usual, hardly sleep and feel full of energy, tell a doctor soon. If it is gambling, there is a separate exercise for that.',
     basis: 'CBT for buying that gets out of hand',
     ask: [
@@ -191,6 +195,7 @@ export const MONEY_EXERCISES: RealExercise[] = [
     id: 'money-worry-plan',
     toolType: 'money_worry_plan',
     why: 'Money worries mix up two things: what is, and what could be. The first you can work on. The second only keeps you awake.',
+    scene: 'Selma cannot sleep because of an energy bill. She has 90 left until payday, and the bill is for 186.',
     careful: ADVICE,
     basis: 'CBT for worry, and problem-solving',
     ask: [
@@ -238,6 +243,7 @@ export const MONEY_EXERCISES: RealExercise[] = [
     id: 'after-job-loss',
     toolType: 'after_job_loss',
     why: 'Losing a job takes away more than the money: the reason to get up, the people, the answer to “What do you do?” Give each of these a small place in your week, before you throw yourself into applications.',
+    scene: 'Henrik was made redundant two weeks ago. He spends every day on job sites, and has hardly spoken to anyone.',
     careful: 'Check soon what you are entitled to, and by when you have to apply for it. Some deadlines are short. If you signed nothing yet, get advice first.',
     basis: 'Research on unemployment and well-being',
     ask: [

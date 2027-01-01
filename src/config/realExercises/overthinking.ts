@@ -8,6 +8,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'perfect-good-enough',
     toolType: 'lib_perfect_good_enough',
     why: 'If everything has to be perfect, everything costs the same. Then the shopping list gets as much of you as the job interview. Choose what deserves your best, and let one other thing be good enough.',
+    scene: 'Sven reads every email four times before he sends it. This week he has a talk to prepare, and no time left for his son Leo.',
     careful: 'Keep your full care for medicines, machines, money and safety.',
     basis: 'CBT for perfectionism',
     ask: [
@@ -54,6 +55,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'perfect-done-list',
     toolType: 'lib_perfect_done_list',
     why: 'While you are in the middle of it, there is always one more thing to improve. So decide where the end is before you begin.',
+    scene: 'Ingrid has to write a short report about buying a van. Her last one took a week longer than it should have, because she kept changing it.',
     basis: 'CBT for perfectionism',
     ask: [
       [write('task', 'What are you about to start?', { eg: 'The report for Mrs Lindqvist.' })],
@@ -98,6 +100,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'perfect-mistake-test',
     toolType: 'lib_perfect_mistake_test',
     why: 'You try hard never to make a mistake, and so you never find out how little would happen. Make a tiny one on purpose, and watch.',
+    scene: 'Clara checks even her messages to her sister for mistakes. She wants to find out what happens if one slips through.',
     careful: 'Only something harmless. Nothing to do with medicines, driving, machines, money or other people’s safety.',
     basis: 'Behavioural experiments, from CBT',
     ask: [
@@ -143,6 +146,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'procrastination-why',
     toolType: 'lib_procrastination_why',
     why: 'You are not lazy. Most of the time we do not put off the task, but the feeling that comes with it. If you know which feeling it is, you can do something about it.',
+    scene: 'Tim has had a letter from the tax office for three weeks. He walks past it every day, and has not rung the number on it.',
     basis: 'Research on procrastination and feelings',
     ask: [
       [write('task', 'What are you putting off?', { eg: 'Ringing the tax office.' })],
@@ -187,6 +191,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'procrastination-restart',
     toolType: 'lib_procrastination_restart',
     why: 'It is not the lost day that does the damage. It is the guilt, because it makes you want to look away tomorrow as well. In one study, students who forgave themselves for putting off their revision put it off less the next time.',
+    scene: 'It is late afternoon, and Bea has not written a line of her essay. She is so cross with herself that she wants to give up on the day.',
     basis: 'Research on self-forgiveness and putting things off',
     ask: [
       [write('got', 'What got in the way?', { hint: 'Say it as you would about a friend.', eg: 'I slept badly, and I did not know where to begin.' })],
@@ -229,6 +234,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'decide-options',
     toolType: 'lib_decide_options',
     why: 'In your head, the options go round and round, and each one looks bad for a moment. On paper they have to stand still.',
+    scene: 'Andreas’s father can no longer manage alone. Andreas has been thinking for weeks about whether to move in with him.',
     careful: 'For legal, medical or big money decisions, ask someone who knows about them as well.',
     basis: 'Problem-solving therapy',
     ask: [
@@ -276,6 +282,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'decision-two-week-try',
     toolType: 'lib_decision_two_week_try',
     why: 'You cannot think your way to an answer about something that you have never tried. Make a small version of it, and find out.',
+    scene: 'Jana works in a shop, and has dreamed for years of becoming a nurse. She does not know if she would really like it.',
     basis: 'Behavioural experiments, from CBT',
     ask: [
       [write('choice', 'What are you trying to decide?', { eg: 'Whether to train as a nurse.' })],
@@ -320,6 +327,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'decision-regret',
     toolType: 'lib_decision_regret',
     why: 'Today the right answer seems obvious. On that day it was not. Be fair to the person who had to choose, and see what is left to do.',
+    scene: 'Ten years ago Sonia was offered a job in Lisbon and said no. On bad days she still thinks that it was the mistake of her life.',
     careful: 'If the regret tells you that you do not deserve to live, use Get help now.',
     basis: 'CBT, and self-compassion',
     ask: [
@@ -364,6 +372,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'decide-future-self',
     toolType: 'lib_decide_future_self',
     why: 'When you are in the middle of a decision, you mostly see tonight. Someone who is five years ahead sees further. Ask them.',
+    scene: 'Patrick works nearly every weekend. He has been asked to come in this Saturday as well, and he does not know what to say.',
     basis: 'Research on our future selves',
     ask: [
       [write('scene', 'Five years from now, on an ordinary good morning: where are you?', { tip: 'Small things. What is on the table?', eg: 'A small kitchen with a green door. The dog wants to go out.' })],
@@ -407,6 +416,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'decide-stuck',
     toolType: 'lib_decide_stuck',
     why: 'When you are stuck, it feels as if everything has to change at once. It does not. When one thing moves, others often come along.',
+    scene: 'Alma feels stuck in every part of her life. When she looks more closely, it pinches most at home, where boxes have stood in the hall for a year.',
     careful: 'If nothing has given you pleasure for two weeks or more, you may be depressed, and not stuck. Talk to a doctor.',
     basis: 'Problem-solving therapy',
     ask: [
@@ -451,6 +461,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'intrusive-name-it',
     toolType: 'lib_intrusive_name_it',
     why: 'Nearly everyone gets thoughts that shock them. They stick to the people who would never want them to be true. You do not have to work out what they mean. You can let them be thoughts.',
+    scene: 'Julie is folding baby clothes when a terrible thought shoots through her head. She would never hurt her baby, and the thought frightens her.',
     careful: 'If it feels like something you want to do or plan to do, or if a voice tells you to, use Get help now.',
     basis: 'CBT for OCD',
     ask: [
@@ -496,6 +507,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'ritual-delay',
     toolType: 'lib_ritual_delay',
     why: 'When you check or wash, the fear goes down, but only for a short time. Your brain learns, “It was good that I checked.” If you wait, it can learn something new: the fear also goes down by itself.',
+    scene: 'Artur walks back two or three times to check that he has locked the front door. He often misses his bus because of it.',
     careful: OCD,
     basis: 'Exposure and response prevention (ERP)',
     ask: [
@@ -542,6 +554,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'reassurance-swap',
     toolType: 'lib_reassurance_swap',
     why: '“Are you sure?” helps for about as long as it takes to say it. Then the doubt is back, and it wants to hear it again. Together you can find an answer that helps you, and not the doubt.',
+    scene: 'After every visit, Nele asks her husband if she has upset anyone. He says no, and ten minutes later she asks again.',
     careful: OCD,
     basis: 'Working with families in OCD treatment',
     ask: [
@@ -587,6 +600,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'living-with-maybe',
     toolType: 'lib_living_with_maybe',
     why: 'You already live with a lot of maybes. You cross the road, you eat what others have cooked. This is about giving one more question the same treatment.',
+    scene: 'Robin had dinner with friends, and now lies awake. Did they say something wrong? They would like to text someone and ask.',
     careful: 'Not for real warning signs. New chest pain, a smell of gas or a threat needs action, and not a maybe.',
     basis: 'CBT for not being able to stand uncertainty',
     ask: [
@@ -632,6 +646,7 @@ export const OVERTHINKING_EXERCISES: RealExercise[] = [
     id: 'ride-out-a-compulsion',
     toolType: 'ride_out_a_compulsion',
     why: 'In the moment itself you can hardly think. So make yourself a card now, for when the urge comes.',
+    scene: 'Lars washes his hands so often that they hurt. It takes up the time that he would like to spend with his children.',
     careful: OCD,
     basis: 'Exposure and response prevention (ERP)',
     ask: [

@@ -8,6 +8,7 @@ export const HABIT_EXERCISES: RealExercise[] = [
     id: 'habit-pros-cons',
     toolType: 'lib_habit_pros_cons',
     why: 'Nobody does something for years for no reason. It gives you something. If you only make a list of what is bad about it, you leave out the half that keeps pulling you back.',
+    scene: 'Marlon smokes weed every evening. His friend Lou hardly comes round any more, and he is not sure if he wants to stop.',
     careful: STOP,
     basis: 'Motivational interviewing',
     ask: [
@@ -44,6 +45,7 @@ export const HABIT_EXERCISES: RealExercise[] = [
     id: 'habit-trigger-chain',
     toolType: 'lib_habit_trigger_chain',
     why: 'It feels as if it just happens. But a chain of small links leads up to it, and most of them are harmless. If you take out one at the front, you do not have to fight at the end.',
+    scene: 'Doris did not want to buy anything this month. On Tuesday night she ordered things for two hundred, and she does not know how it came to that.',
     basis: 'Relapse prevention (Marlatt)',
     ask: [
       [write('last', 'What did you do the last time, although you did not want to?', { eg: 'Ordered things online for two hundred.' })],
@@ -88,6 +90,7 @@ export const HABIT_EXERCISES: RealExercise[] = [
     id: 'habit-cut-down-plan',
     toolType: 'lib_habit_cut_down_plan',
     why: '“I will do less” has never helped anyone at half past nine in the evening. A plan needs a number, a place and something for your hands.',
+    scene: 'Kathy and her husband share a bottle of wine every evening. She wants to drink only at weekends, and knows that cooking is the hard moment.',
     careful: STOP,
     basis: 'Brief support for cutting down',
     ask: [
@@ -137,6 +140,7 @@ export const HABIT_EXERCISES: RealExercise[] = [
     id: 'habit-lapse-learn',
     toolType: 'lib_habit_lapse_learn',
     why: 'One slip is one slip. It becomes a relapse through the sentence that comes after it: “Now it does not matter any more.” It matters. Especially now.',
+    scene: 'Uwe had not drunk for four months. Yesterday, after a football match, he had two beers.',
     careful: 'If you have used drugs again after a break, your body tolerates much less than before. There is a risk of overdose. Do not be alone, and get help now if you feel unwell.',
     basis: 'Relapse prevention (Marlatt)',
     ask: [
@@ -183,6 +187,7 @@ export const HABIT_EXERCISES: RealExercise[] = [
     id: 'urge-ten-minutes',
     toolType: 'lib_urge_ten_minutes',
     why: 'You do not have to say “never again”. Only “not for ten minutes”. An urge rises, stays at the top for a while, and gets flatter. You just have to be somewhere else in the meantime.',
+    scene: 'Chris has not gambled for three weeks. This evening the urge is back, and his phone is right next to him.',
     careful: 'If the urge is to hurt yourself, do not stay alone with it. Use Get help now.',
     basis: 'Urge surfing, from relapse prevention',
     ask: [
@@ -223,6 +228,7 @@ export const HABIT_EXERCISES: RealExercise[] = [
     id: 'drinking-check',
     toolType: 'drinking_check',
     why: 'Hardly anybody knows how much they really drink. You do not need to give yourself a name for it. Just look at it honestly once, and see if you like it.',
+    scene: 'Andrea has wondered for a while if she drinks too much. She does not want a label. She only wants to know how much it is.',
     careful: 'If you shake, sweat or feel sick without alcohol, do not stop suddenly. That can be life-threatening. See a doctor today.',
     basis: 'Brief alcohol support',
     ask: [
@@ -256,6 +262,7 @@ export const HABIT_EXERCISES: RealExercise[] = [
     id: 'relapse-plan',
     toolType: 'relapse_plan',
     why: 'You make a fire plan before it burns. This is the same. Write it on a good day, for a bad one, and give it to somebody.',
+    scene: 'Jürgen has not taken drugs for a year. He is well today, so he writes down what should happen if that changes.',
     careful: 'After a break your body tolerates much less. If you use again, there is a risk of overdose. Do not be alone, and get help at once.',
     basis: 'Relapse prevention (Marlatt)',
     ask: [
@@ -304,6 +311,7 @@ export const HABIT_EXERCISES: RealExercise[] = [
     id: 'gambling-barriers',
     toolType: 'gambling_barriers',
     why: 'You cannot win against an urge and a phone at the same time, at two in the morning. So put things in the way while you are thinking clearly. Each obstacle gives you a few minutes, and that is often enough.',
+    scene: 'Deniz loses money on betting sites at night. During the day he is sure that he will stop, and at two in the morning he is not.',
     careful: 'Debts and shame can lead to very dark thoughts. If you are thinking about ending your life, get help now. Debts can be solved.',
     basis: 'Support for gambling harm',
     ask: [
@@ -350,6 +358,7 @@ export const HABIT_EXERCISES: RealExercise[] = [
     id: 'screen-reset',
     toolType: 'screen_reset',
     why: 'You only wanted to check the time. Whole teams work on you staying longer. So you do not need more discipline. You need a phone that is a bit more boring.',
+    scene: 'Annika picks up her phone in bed to check the time. An hour later she is still watching videos.',
     basis: 'Research on limiting social media',
     ask: [
       [
@@ -395,6 +404,7 @@ export const HABIT_EXERCISES: RealExercise[] = [
     id: 'loved-one-uses',
     toolType: 'loved_one_uses',
     why: 'You have begged, shouted, hidden bottles and paid the rent. You did not cause it, and you cannot cure it. But what you do does make a difference, and so does what you stop doing.',
+    scene: 'Margit’s son drinks from midday. She has rung his boss so often to say that he is ill that she has stopped counting.',
     careful: 'If this person hits or threatens you, your safety comes first. If someone cannot be woken or is breathing strangely, call emergency services at once.',
     basis: 'Support for families (CRAFT)',
     ask: [

@@ -9,6 +9,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'mood-my-signs',
     toolType: 'lib_mood_my_signs',
     why: 'A high rarely comes overnight. First you sleep an hour less, then you have three ideas, then you ring people at midnight. If you know the first sign, you can act while it is still small.',
+    scene: 'Oliver has bipolar disorder, and is well at the moment. He wants to recognise the next high or low before it gets big.',
     careful: URGENT,
     basis: 'Relapse prevention for bipolar disorder',
     ask: [
@@ -35,6 +36,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'mood-steady-rhythm',
     toolType: 'lib_mood_steady_rhythm',
     why: 'Your mood likes rails. Getting up, eating, people and going to bed at about the same times keeps your inner clock steady. It does not have to be strict. An hour either way is fine.',
+    scene: 'Ella has bipolar disorder. When she goes to bed at a different time each night, her mood begins to swing.',
     basis: 'Interpersonal and social rhythm therapy',
     ask: [
       [
@@ -81,6 +83,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'mood-high-brakes',
     toolType: 'lib_mood_high_brakes',
     why: 'When you are high, you do not think that you need brakes. You think that the others need more petrol. So you decide now, while you are calm, what will protect you then.',
+    scene: 'During her last high, Christa bought two bicycles and wrote her boss an angry message. Now she is well, and plans ahead.',
     careful: URGENT,
     basis: 'Advance planning for bipolar disorder',
     ask: [
@@ -105,6 +108,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'mood-after-episode',
     toolType: 'lib_mood_after_episode',
     why: 'It is quiet, and there are bills, unread messages and faces. You were ill. That explains it, and you may still want to put some of it right. Not all of it, and not this week.',
+    scene: 'Fabian is well again after an episode, and sees what has been left behind. He is ashamed of the message that he sent to his boss.',
     careful: 'The time after an episode can be dangerous. If you are so ashamed that you do not want to live, get help now.',
     basis: 'Recovery after a mood episode',
     ask: [
@@ -153,6 +157,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'voices-what-helps',
     toolType: 'lib_voices_what_helps',
     why: 'Many people hear voices at some time in their lives. You do not have to fight them all day long. You can find out when they are loud, what makes them quieter, and that they may say things that you do not do.',
+    scene: 'Nico hears voices, mostly in the evening. His team knows about it, and he would like to have his evenings back.',
     careful: URGENT,
     basis: 'Coping strategies from CBT for psychosis',
     ask: [
@@ -199,6 +204,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'unusual-check-it-out',
     toolType: 'lib_unusual_check_it_out',
     why: 'You are frightened, and the fear is real. What is behind it, you can look at calmly with somebody. You do not have to decide today who is right.',
+    scene: 'Aaron has seen the same white van in his street twice. He believes that he is being watched, and he is frightened.',
     careful: 'Do not follow or confront anybody. If you feel in danger, go to where there are people, and ring for help.',
     basis: 'CBT for psychosis',
     ask: [
@@ -247,7 +253,8 @@ export const STEADY_EXERCISES: RealExercise[] = [
   {
     id: 'relapse-prevention',
     toolType: 'relapse_prevention',
-    why: 'The best time to think about a bad day is a good one. You are not expecting it. You are putting an umbrella by the door.',
+    why: 'The best time to think about a bad day is a good one. Planning for it does not mean that it will come. It is like putting an umbrella by the door.',
+    scene: 'Mona has been doing well since summer. She knows that November is hard for her, so she plans for it in September.',
     basis: 'Relapse prevention',
     ask: [
       [
@@ -255,7 +262,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
         write('sign', 'How do you notice that you are slipping?', { hint: 'The small sign, not the big one.', eg: 'I do not open the post.' }),
       ],
       [
-        write('do', 'What will you do on the same day?', { eg: 'Walk to the river. Cancel the cash card.' }),
+        write('do', 'What will you do on the same day?', { eg: 'Walk to the river. Give my bank card to Bashir.' }),
         write('who', 'Who will you tell, and how?', { eg: 'Bashir. One word is enough: “Umbrella.”' }),
       ],
       [write('keep', 'What is it worth staying on track for?', { eg: 'Saturday mornings with a clear head.' })],
@@ -276,6 +283,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'early-warning-signs',
     toolType: 'early_warning_signs',
     why: 'Every person has their own first signs, like a car that makes a certain noise. If you and somebody else know the noise, you go to the garage, and not into the ditch.',
+    scene: 'Before Gregor became ill last time, he did not trust anyone for days. He wants somebody to notice sooner next time.',
     careful: URGENT,
     basis: 'Early intervention and relapse signatures',
     ask: [
@@ -301,6 +309,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'urge-plan',
     toolType: 'urge_plan',
     why: 'The urge comes like a wave. It rises, and it falls, even if you do nothing. This page is for the minutes at the top. Write it now, so that you do not have to think then.',
+    scene: 'Sometimes, late at night, Romy has the urge to hurt herself. This afternoon she feels calm, and writes down what she will do then.',
     careful: 'If you have hurt yourself badly or do not want to live, call emergency services or a crisis line now.',
     basis: 'Self-harm care and DBT distress tolerance',
     ask: [
@@ -327,6 +336,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'someone-start-talk',
     toolType: 'lib_someone_start_talk',
     why: 'You are afraid of saying the wrong thing. Mostly nobody says anything, and that is worse. You do not need a solution. You need one sentence, and the patience for the silence after it.',
+    scene: 'Basti’s friend has not come to football for weeks. Basti is worried, and does not know how to begin.',
     careful: DANGER,
     basis: 'Mental health first aid',
     ask: [
@@ -374,6 +384,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'someone-ask-suicide',
     toolType: 'lib_someone_ask_suicide',
     why: 'You will not put the idea into their head by asking. Often it is a relief that somebody finally says the word. Say it clearly, so that they can answer clearly.',
+    scene: 'Ulrike’s friend has given her cat away and talks as if she were saying goodbye. Ulrike is afraid for her life.',
     careful: DANGER,
     basis: 'Suicide first aid: ask, listen, stay, connect',
     ask: [
@@ -420,6 +431,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'ask-someone',
     toolType: 'ask_someone',
     why: 'You have a feeling that something is wrong. You could be mistaken. Asking and being mistaken costs you an awkward minute. Not asking can cost more.',
+    scene: 'Over dinner, Cem’s brother said that everybody would be better off without him. Nobody answered, and Cem cannot forget it.',
     careful: DANGER,
     basis: 'Suicide first aid guidance',
     ask: [
@@ -466,12 +478,13 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'someone-my-part',
     toolType: 'lib_someone_my_part',
     why: 'You can love somebody, and still not be able to live their life for them. If you carry everything, you will both fall over. It helps to look at whose bag is whose.',
+    scene: 'Lara’s brother is ill, and she does almost everything for him. She wakes him, pays his phone bill and tells their mother that all is well.',
     careful: 'If it is a child, or somebody who cannot keep themselves safe, get professional help. Then it is not only about boundaries.',
     basis: 'Family support and boundaries',
     ask: [
       [write('do', 'What do you do for them at the moment?', { eg: 'I ring him awake, I pay his phone bill, I lie to Mum.' })],
       [
-        write('mine', 'Which of these is really yours?', { eg: 'To be there on Sundays. To answer if it burns.' }),
+        write('mine', 'Which of these is really yours?', { eg: 'To be there on Sundays. To answer in an emergency.' }),
         write('theirs', 'Which is theirs, or belongs to a professional?', { eg: 'Getting up. The tablets.' }),
       ],
       [
@@ -515,6 +528,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'session-prep',
     toolType: 'session_prep',
     why: 'You know this: for fifty minutes you talk about the traffic, and with your hand on the door it occurs to you. This page puts the sentence with your hand on the door at the beginning.',
+    scene: 'Rita sees her therapist tomorrow. Last time she only talked about her week, and the important thing came to her at the door.',
     basis: 'Setting an agenda, from CBT',
     ask: [
       [
@@ -522,7 +536,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
         write('felt', 'How was that for you?', { eg: 'Like being ten.' }),
       ],
       [
-        write('door', 'What would you say with your hand on the door?', { hint: 'The thing that you would rather not mention.', eg: 'That I am drinking again. Not much. More.' }),
+        write('door', 'What would you say with your hand on the door?', { hint: 'The thing that you would rather not mention.', eg: 'That I am drinking again, and more than I said.' }),
         write('want', 'What do you want to go home with?', { optional: true, eg: 'A plan for Sundays.' }),
       ],
     ],
@@ -541,6 +555,7 @@ export const STEADY_EXERCISES: RealExercise[] = [
     id: 'trigger-tracker',
     toolType: 'trigger_tracker',
     why: 'You think that it came from nowhere. But mostly there was something, just before: a tone of voice, a smell, an empty stomach. If you write down three of these, you begin to see the thread.',
+    scene: 'Fiona slammed the door after one sentence from her husband. It seemed to come from nowhere, so she looks at what came just before.',
     basis: 'Self-monitoring, from CBT',
     ask: [
       [
@@ -567,7 +582,8 @@ export const STEADY_EXERCISES: RealExercise[] = [
   {
     id: 'weekly-reflection',
     toolType: 'weekly_reflection',
-    why: 'Weeks run into one another if nobody looks. Five minutes on a Sunday, and the week has a face.',
+    why: 'Weeks run into one another if nobody looks. Five minutes on a Sunday help you to see what was in it, and what you want to do differently.',
+    scene: 'It is Sunday evening, and Tobias cannot say where the week has gone. He has a small daughter, Leila, and very little time.',
     basis: 'Reflective practice',
     ask: [
       [

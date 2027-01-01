@@ -34,6 +34,14 @@ describe('exercises people take into real life', () => {
     else expect(texts).toHaveLength(1);
   });
 
+  it('open their example by saying who it is about, in a sentence or two', () => {
+    for (const [id, e] of [...Object.entries(REAL_EXERCISES), ...Object.entries(EXERCISE_INTROS)]) {
+      expect(e.scene.length, id).toBeGreaterThan(40);
+      expect(e.scene.length, id).toBeLessThan(200);
+      expect(e.scene, id).toMatch(/[.?”]$/);
+    }
+  });
+
   it('never open the crisis window because of an answer that is only tapped', () => {
     const set = list.flatMap((e) => [...e.ask.flat(), ...(e.after ?? []).flat()].flatMap((q) => (q.options ?? []).filter((o) => scanForCrisisLanguage(o).flagged).map((o) => `${e.id}: ${o}`)));
     expect(set).toEqual([]);
