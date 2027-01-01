@@ -65,6 +65,7 @@ export function buildCatalog(toolSections: ToolSections | unknown): SearchItem[]
 const SYNONYMS: [RegExp, string][] = [
   [/\b(ex|exes|breakup|break up|broke up|dumped|split up|divorce|boyfriend|girlfriend|partner left|heartbroken|heart broken)\b/, 'breakup heartbreak ex'],
   [/\b(can'?t sleep|cannot sleep|insomnia|awake|sleepless|tired at night|3am)\b/, 'sleep'],
+  [/\b(nightmares?|bad dreams?|night terrors?)\b/, 'bad dream nightmare sleep'],
   [/\b(boss|job|work|workplace|manager|colleague|coworker|fired|deadline|career)\b/, 'work pressure stuck'],
   [/\b(exam|exams|test|tests|revision|studying|uni|school|grades)\b/, 'exam nerves failing'],
   [/\b(panic|panicking|panicky|anxious|anxiety|nervous|worried|worry|scared|afraid|on edge)\b/, 'anxious panicky worry'],

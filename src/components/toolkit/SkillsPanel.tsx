@@ -43,7 +43,7 @@ const GROUP_IMAGES: Record<string, string[]> = {
   changes: ['/moments/starting-again', '/moments/life-figured-out'],
   meaning: ['/moments/life-figured-out', '/moments/homesick'],
   'social-anxiety': ['/moments/dreading', '/moments/exam-nerves'],
-  sleep: ['/moments/cant-sleep', '/moments/restless'],
+  sleep: ['/moments/cant-sleep', '/moments/bad-dream'],
   kindness: ['/moments/too-hard-on-yourself', '/moments/ashamed'],
   grief: ['/moments/tearful', '/moments/lonely'],
   anger: ['/moments/anger'],

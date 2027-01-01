@@ -3,44 +3,6 @@ import { topicDepth } from './libraryDepth4';
 
 /** Fifth batch of extra depth: the second half of the 36 topic overviews. */
 export const GUIDE_DEPTH_5: Record<string, GuideDepth> = {
-  'wellbeing-sleep-rest': topicDepth(
-    `- Falling asleep on the sofa, and being wide awake in bed
-- Waking at four with your heart going
-- Doing sums: "If I sleep now, I will get five hours"
-- Sleeping enough, and waking up tired
-- Scrolling late because it is the only time that is yours
-
-A few bad nights happen to everyone. If you have had trouble sleeping on three or more nights a week for three months, and it affects your days, it may be insomnia, and it can be treated.`,
-    `Cognitive behavioural therapy for insomnia, called CBT-I, helps people to change the habits and worries that keep poor sleep going. A review of 87 randomised trials found that it had a large effect on how severe insomnia was. It had only a small effect on the total number of hours. This is worth knowing: people often feel and function much better before they sleep much longer.
-
-Help from a person over at least four sessions seemed to work better than self-help alone.`,
-    `Get up at the same time, at weekends too. This is the strongest single habit for many people.
-
-Keep the bed for sleep and sex. If you have been awake for what feels like twenty minutes, get up, do something dull in low light, and go back when you are sleepy.
-
-Do not go to bed early to catch up. It often gives you more time awake.
-
-Turn the clock to the wall.
-
-Put tomorrow on paper, an hour or two before bed. Then it does not have to be kept in your head.
-
-Watch caffeine after midday, and alcohol in the evening. Alcohol helps you to fall asleep, and then it breaks the second half of the night.
-
-Rest is not only sleep. Sitting in the garden, music, or ten minutes with nothing to do all count.`,
-    `Gwen, 58, went to bed at nine because she was exhausted, and lay there until one. She had bought two pillows, a spray and a new mattress.
-
-Her nurse asked what she did while she lay there. She did sums. They agreed on two changes: she would go to bed when she was sleepy and not when she was fed up, and if she was still awake after a while she would get up and sit in the chair with a dull book. The first nights were cold and cross. After some weeks, she noticed that she had stopped dreading the stairs.
-
-She sleeps for six and a half hours now. She had thought that she needed eight. It turned out that she needed to stop fighting.`,
-    `"Everyone needs eight hours." Needs differ between people, and change with age.
-
-"If I lie still, it is nearly as good." Hours of frustration teach your brain that bed is a place to be awake.
-
-"I can train myself to need less." You can get used to feeling tired, which is not the same.
-
-If you snore loudly, stop breathing in the night, or fall asleep while driving, please see a doctor. If you hardly need sleep and feel full of energy, get medical advice soon.`,
-    'van Straten, A. et al. (2018). Cognitive and behavioral therapies in the treatment of insomnia: a meta-analysis. Sleep Medicine Reviews, 38, 3 to 16.',
-  ),
   'wellbeing-perfectionism': topicDepth(
     `- Not beginning, because it will not be good enough
 - Not finishing, because it is not good enough yet

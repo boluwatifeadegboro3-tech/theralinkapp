@@ -313,5 +313,40 @@ export const MORE_BY_GROUP: Record<string, LibraryExercise[]> = {
         q('after', 'What is the urge like now?'),
       ],
     },
+    {
+      id: 'evening-of-your-own',
+      title: 'An evening that is yours',
+      summary: 'For staying up late because it is your only free time.',
+      time: '5 min',
+      howTo: [
+        'You probably need that time, so do not give it up.',
+        'Move a piece of it to an hour that costs you less.',
+        'Decide how the evening will end before it begins.',
+      ],
+      fields: [
+        q('gives', 'What does the late hour give you?'),
+        q('time', 'When could you have it earlier?'),
+        q('end', 'How will your evening end?'),
+      ],
+    },
+  ],
+  'work-study': [
+    {
+      id: 'shift-sleep-plan',
+      title: 'A sleep plan for shift work',
+      summary: 'Protect your sleep after a night shift, and get home safely.',
+      time: '6 min',
+      howTo: [
+        'Make this plan before the shift, while you are awake enough to think.',
+        'Light, noise and other people are what usually end daytime sleep.',
+        'If your eyes are closing, do not drive home.',
+      ],
+      fields: [
+        q('before', 'When will you sleep before the shift?'),
+        q('home', 'How will you get home when you are tired?'),
+        q('bed', 'When will you be in bed?'),
+        q('wakes', 'What usually wakes you, and what will you do about it?'),
+      ],
+    },
   ],
 };

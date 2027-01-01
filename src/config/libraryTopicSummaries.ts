@@ -18,7 +18,6 @@ export const TOPIC_SUMMARIES: Record<string, string> = {
   'wellbeing-trauma-recovery': 'After something overwhelming, your mind and body may still be protecting you. Learn why, what can help you to feel steadier, and that it is never too late to get help.',
   'wellbeing-life-transitions': 'Even a change that you wanted can feel like a loss. Learn how to steady yourself, make big decisions, and get through the clumsy middle.',
   'wellbeing-identity-belonging': 'Who you are can have several parts, and it can change. This read is about fitting in, being open, staying safe, and finding people who understand.',
-  'wellbeing-sleep-rest': 'Worry about sleep often keeps you awake. Learn which habits make the most difference, how to rest when you cannot sleep, and when to see a doctor.',
   'wellbeing-perfectionism': 'Wanting to do well is not the problem. It hurts when your right to feel acceptable depends on it. Learn how to choose what is good enough.',
   'wellbeing-burnout-recovery': 'Burnout is a tiredness that a weekend does not touch. Learn the signs, what recovery really needs, and what has to change at work or at home.',
   'wellbeing-motivation-stuck': 'Knowing what to do and still not doing it is very common. Learn what may be in the way, and how small actions can come before motivation.',

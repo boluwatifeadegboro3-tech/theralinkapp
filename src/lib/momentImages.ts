@@ -49,6 +49,7 @@ export const MOMENT_IMAGES: Record<string, string> = {
   anger,
   grief,
   'cant-sleep': sleep,
+  'bad-dream': mistyRiver,
   numb,
   anxious: anxiety,
   overthinking,

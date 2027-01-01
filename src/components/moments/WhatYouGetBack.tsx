@@ -58,6 +58,10 @@ const FALLBACKS: Record<string, { worth_knowing: string; this_week: string }> = 
     worth_knowing: "Writing a worry down and setting a time to deal with it takes away some of its pull right now.",
     this_week: "Give the worry ten minutes at a set time each day, and no more.",
   },
+  bad_dream_note: {
+    worth_knowing: 'Nightmares are common, and they can be treated. Having one says nothing about how strong you are.',
+    this_week: 'If the same dream comes back, try changing how it ends, by day, when you are awake and calm.',
+  },
   cant_sleep_write: {
     worth_knowing: "Your mind keeps reminding you of things it fears you will forget. Writing them down lets it stop.",
     this_week: "Write tomorrow's list before bed each night this week.",

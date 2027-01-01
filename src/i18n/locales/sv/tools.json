@@ -622,7 +622,7 @@
             "description": "Ett litet, snällt steg när allt känns tungt"
           },
           "cant-sleep-settle": {
-            "title": "Kom till ro inför sömnen",
+            "title": "Jag kan inte sova",
             "time": "5 min",
             "description": "Tysta ett upptaget huvud när du inte kan somna"
           },

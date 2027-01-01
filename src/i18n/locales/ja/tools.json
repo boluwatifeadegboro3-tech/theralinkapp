@@ -652,7 +652,7 @@
             "description": "すべてがうるさく感じるときに、刺激を減らして落ち着きます"
           },
           "cant-sleep-settle": {
-            "title": "眠る準備をととのえる",
+            "title": "眠れない",
             "time": "5分",
             "description": "眠れないときに、忙しい頭を静めます"
           },

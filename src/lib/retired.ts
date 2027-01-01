@@ -20,6 +20,11 @@ export const replacedBy = (id: string): string[] => Object.keys(RETIRED_TOOLS).f
 export const MERGED_READS: Record<string, string> = {
   rumination: 'overthinking-exhaustion',
   'how-to-get-motivated-when-depressed': 'low-mood-action',
+  'wellbeing-sleep-rest': 'sleep',
+  'wellbeing-sleep-rest-difficulty-falling-asleep': 'sleep',
+  'wellbeing-sleep-rest-night-waking-and-racing-thoughts': 'racing-mind-at-night',
+  'how-to-fall-asleep-when-anxious': 'racing-mind-at-night',
+  'cant-sleep-because-of-stress': 'racing-mind-at-night',
 };
 
 export const currentReadId = (id: string): string => MERGED_READS[id] ?? id;
@@ -34,6 +39,7 @@ export const RETIRED_PRACTICES = new Set([
   'Decatastrophizing', // the same Moment
   'Five Senses Reset', // 5-4-3-2-1 Grounding
   'Savouring a Good Moment', // Savour a Moment
+  'Wind-Down for Sleep', // Wind-Down Hour
 ]);
 
 export const isListedPractice = (practice: { name: string }): boolean => !RETIRED_PRACTICES.has(practice.name);

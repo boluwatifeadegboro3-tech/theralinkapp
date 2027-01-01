@@ -30596,23 +30596,11 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "sleep",
             "sectionIndex": 2
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
+            "sectionIndex": 3
           }
         ]
       },
@@ -30624,24 +30612,8 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 3
+            "sectionIndex": 4
           }
         ]
       },
@@ -30650,23 +30622,11 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 1
+            "sectionIndex": 6
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 0
+            "sectionIndex": 7
           }
         ]
       }
@@ -30682,23 +30642,11 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "after-a-bad-night",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "after-a-bad-night",
+            "sectionIndex": 1
           }
         ]
       },
@@ -30707,27 +30655,11 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
+            "sectionIndex": 4
           }
         ]
       },
@@ -30735,24 +30667,12 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
-          },
-          {
             "guideId": "after-a-bad-night",
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "sleep",
-            "sectionIndex": 2
+            "sectionIndex": 7
           }
         ]
       }
@@ -30771,20 +30691,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "sleep",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       },
@@ -30793,23 +30701,11 @@
         "readings": [
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "sleep",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "sleep",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
+            "sectionIndex": 5
           }
         ]
       },
@@ -30818,23 +30714,11 @@
         "readings": [
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "sleep",
             "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 2
+            "sectionIndex": 6
           }
         ]
       }
@@ -30853,20 +30737,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-sleep-rest",
+            "guideId": "sleep",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "sleep",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
           }
         ]
       },
@@ -30874,24 +30746,12 @@
         "title": "Try it today",
         "readings": [
           {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "sleep",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "racing-mind-at-night",
             "sectionIndex": 1
           },
           {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 3
+            "guideId": "sleep",
+            "sectionIndex": 4
           }
         ]
       },
@@ -30900,23 +30760,11 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 2
+            "sectionIndex": 6
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 3
+            "sectionIndex": 7
           }
         ]
       }
@@ -30932,23 +30780,11 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "sleep",
-            "sectionIndex": 0
+            "sectionIndex": 5
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "after-a-bad-night",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 0
           }
         ]
       },
@@ -30956,32 +30792,12 @@
         "title": "Try it today",
         "readings": [
           {
-            "guideId": "sleep",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 0
+            "guideId": "sleep",
+            "sectionIndex": 5
           }
         ]
       },
@@ -30989,24 +30805,12 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "sleep",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
+            "sectionIndex": 5
           },
           {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 2
+            "guideId": "sleep",
+            "sectionIndex": 7
           }
         ]
       }
@@ -31021,20 +30825,12 @@
         "title": "Understand: A rough night isn't a ruined day",
         "readings": [
           {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "racing-mind-at-night",
+            "guideId": "after-a-bad-night",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 3
+            "guideId": "after-a-bad-night",
+            "sectionIndex": 4
           }
         ]
       },
@@ -31042,20 +30838,12 @@
         "title": "Try it today",
         "readings": [
           {
-            "guideId": "wellbeing-sleep-rest",
+            "guideId": "after-a-bad-night",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-sleep-rest",
+            "guideId": "after-a-bad-night",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 3
           }
         ]
       },
@@ -31063,20 +30851,12 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 2
+            "guideId": "after-a-bad-night",
+            "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-sleep-rest",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "sleep",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 0
+            "guideId": "after-a-bad-night",
+            "sectionIndex": 5
           }
         ]
       }

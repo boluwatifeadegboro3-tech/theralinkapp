@@ -30,6 +30,7 @@ import { REMAINING_REWRITES_3 } from './libraryGuidesClinical21';
 import { REMAINING_REWRITES_4 } from './libraryGuidesClinical22';
 import { REMAINING_REWRITES_5 } from './libraryGuidesClinical23';
 import { REMAINING_REWRITES_6 } from './libraryGuidesClinical24';
+import { SLEEP_READS } from './sleepReads';
 import { GUIDE_DEPTH_1 } from './libraryDepth1';
 import { GUIDE_DEPTH_2 } from './libraryDepth2';
 import { GUIDE_DEPTH_3 } from './libraryDepth3';
@@ -653,58 +654,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
   {
-    id: 'sleep',
-    category: 'sleep',
-    title: 'Sleep that comes more easily',
-    summary: 'The core habits behind the most effective non-medication approach to poor sleep.',
-    minutes: 5,
-    sections: [
-      { heading: 'Why trying harder backfires', body: 'Lying awake and willing sleep to come raises arousal. Over time the bed itself can become linked with frustration.' },
-      { heading: 'Keep the bed for sleep', body: 'If you are awake for what feels like twenty minutes, get up, do something calm in dim light, and return when sleepy. This rebuilds the link between bed and sleep.' },
-      { heading: 'A steady wake time', body: 'Getting up at the same time every day, even after a bad night, is one of the strongest levers on your body clock.' },
-      { heading: 'Wind down', body: 'An hour of lower light, fewer screens and something repetitive helps the body shift towards sleep. Writing tomorrow\'s worries down earlier in the evening can quiet the mind at night.' },
-    ],
-    tryIt: { label: 'Open Park the worry', to: '/tools?tool=park-the-worry' },
-    references: [
-      'Bootzin, R. R. (1972). Stimulus control treatment for insomnia. Proceedings of the American Psychological Association, 7, 395 to 396.',
-      'Trauer, J. M. et al. (2015). Cognitive behavioral therapy for chronic insomnia: a systematic review and meta-analysis. Annals of Internal Medicine, 163(3), 191 to 204.',
-    ],
-  },
-  {
-    id: 'racing-mind-at-night',
-    category: 'sleep',
-    title: 'When your mind races at night',
-    summary: 'Why thoughts get louder in the dark, and simple ways to quiet them.',
-    minutes: 4,
-    sections: [
-      { heading: 'Why night feels louder', body: 'With fewer distractions and a tired brain, worries feel bigger and harder to put down. That does not mean they are more true.' },
-      { heading: 'Park it earlier', body: 'Ten minutes in the early evening writing what is on your mind, and one next step for each, gives the brain less to rehearse at bedtime.' },
-      { heading: 'Make the mind boring', body: 'Picturing calm, neutral scenes or slowly naming objects in a category can replace worry with something the mind finds easy to let go of.' },
-      { heading: 'Breathe longer out', body: 'A longer out-breath than in-breath helps the body settle. Try in for four, out for six, for a few minutes.' },
-    ],
-    tryIt: { label: 'Open Park the worry', to: '/tools?tool=park-the-worry' },
-    references: [
-      'Harvey, A. G. & Payne, S. (2002). The management of unwanted pre-sleep thoughts in insomnia. Behaviour Research and Therapy, 40(3), 267 to 277.',
-      'Digdon, N. & Koble, A. (2011). Effects of constructive worry, imagery distraction, and gratitude interventions on sleep quality. Applied Psychology: Health and Well-Being, 3(2), 193 to 206.',
-    ],
-  },
-  {
-    id: 'after-a-bad-night',
-    category: 'sleep',
-    title: 'Getting through the day after a bad night',
-    summary: 'How to look after yourself without making the next night harder.',
-    minutes: 3,
-    sections: [
-      { heading: 'Keep your wake time', body: 'Getting up at your usual time protects tonight\'s sleep, even though a lie-in feels tempting.' },
-      { heading: 'Get daylight early', body: 'Time outside in the morning helps reset your body clock and lifts alertness.' },
-      { heading: 'Nap with care', body: 'If you need a nap, keep it under twenty minutes and before mid-afternoon.' },
-      { heading: 'Go easy on yourself', body: 'Tired days feel harder emotionally. Lower the bar for what counts as enough today.' },
-    ],
-    references: [
-      'Morin, C. M. et al. (2006). Psychological and behavioral treatment of insomnia: update of the recent evidence. Sleep, 29(11), 1398 to 1414.',
-    ],
-  },
-  {
     id: 'self-compassion',
     category: 'self-compassion',
     title: 'Self-compassion, not self-criticism',
@@ -1178,6 +1127,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       'Schuch, F. B. et al. (2016). Exercise as a treatment for depression: a meta-analysis adjusting for publication bias. Journal of Psychiatric Research, 77, 42 to 51.',
     ],
   },
+  ...SLEEP_READS,
   ...DEEP_GUIDES,
   ...CLINICAL_GUIDES,
   ...WELLBEING_MAP_GUIDES,
@@ -1457,7 +1407,7 @@ for (const guide of LIBRARY_GUIDES) {
 }
 
 for (const guide of LIBRARY_GUIDES) {
-  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide)) continue;
+  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide) || SLEEP_READS.includes(guide)) continue;
   const depth = THEME_DEPTH[guide.category];
   if (!depth || guide.sections.some((sec) => sec.heading === 'In everyday life')) continue;
   guide.sections.push(

@@ -622,7 +622,7 @@
             "description": "Ett lite, vennlig steg når alt føles tungt"
           },
           "cant-sleep-settle": {
-            "title": "Ro ned før søvnen",
+            "title": "Jeg kan ikke sove",
             "time": "5 min",
             "description": "Demp tankekjøret når du ikke får sove"
           },

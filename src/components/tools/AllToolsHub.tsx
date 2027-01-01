@@ -129,7 +129,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   const { read } = useReading();
   const SECTIONS = useNeedGroups(t);
   const savedOnly = useSavedOnlyTools(t);
-  const allTools = SECTIONS.flatMap((s) => s.tools);
+  const allTools = [...new Map(SECTIONS.flatMap((s) => s.tools).map((tl) => [tl.id, tl])).values()];
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);

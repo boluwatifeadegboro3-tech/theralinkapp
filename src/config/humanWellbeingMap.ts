@@ -1,4 +1,5 @@
 import type { LibraryGuide, LibraryGuideCategory } from './libraryGuides';
+import { MERGED_READS } from '../lib/retired';
 import TOPIC_DETAILS from './wellbeingTopicDetails.json';
 
 type TopicDetail = { references?: string[]; summary: string; sections: { heading: string; body: string }[] };
@@ -348,14 +349,6 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
     "title": "Sleep and rest",
     "category": "sleep",
     "topics": [
-      {
-        "title": "Difficulty falling asleep",
-        "body": "The harder you try to fall asleep, the more awake you become. Sleep is one of the few things that effort makes worse. This read explains why your bed can start to feel like a place for being awake, and what sleep specialists suggest instead. If you work shifts or have a small child, take what fits."
-      },
-      {
-        "title": "Night waking and racing thoughts",
-        "body": "Everybody wakes in the night. Usually you do not remember it. It becomes a problem when your mind starts working and you cannot get it to stop. Things also look worse at three in the morning than they do at ten. This read is about what to do then, and what to do earlier in the day."
-      },
       {
         "title": "Nightmares, fear and night-time loneliness",
         "body": "If you are afraid to go to sleep, the usual advice about sleep is not enough. When you wake from a nightmare, begin by finding out where you are: turn on a light, touch something, say the date. You do not have to go back over the dream alone. There is good treatment for nightmares, and this read tells you about it."
@@ -1019,7 +1012,8 @@ const AREA_SUBTOPIC: Record<string, string> = {
   'digital-life': 'Comparison and feeling behind',
 };
 
-export const WELLBEING_MAP_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.map(area => ({
+/** One overview for each area, except where a fuller read took its place. */
+export const WELLBEING_MAP_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.filter(area => !MERGED_READS[`wellbeing-${area.id}`]).map(area => ({
  id: `wellbeing-${area.id}`, category: area.category, title: area.title, summary: area.topics.map(topic => topic.title).join(' · '),
  minutes: Math.ceil((area.topics.reduce((count, topic) => count + topic.body.split(/\s+/).length, 0) + area.support.split(/\s+/).length) / 180),
  sections: [...area.topics.map(topic => ({ heading: topic.title, body: topic.body })), { heading: 'Choosing the right support', body: area.support }],

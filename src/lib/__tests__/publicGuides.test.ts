@@ -73,7 +73,7 @@ import { renderSitemap } from '@/lib/shareMeta';
 
 describe('search extras on every read', () => {
   it('links each read to related reads on the same subject', () => {
-    const g = PUBLIC_GUIDES.find((x) => x.id === 'cant-sleep-because-of-stress')!;
+    const g = PUBLIC_GUIDES.find((x) => x.id === 'racing-mind-at-night')!;
     const related = relatedGuides(g, PUBLIC_GUIDES);
     expect(related.length).toBeGreaterThanOrEqual(3);
     expect(related.map((r) => r.id)).not.toContain(g.id);

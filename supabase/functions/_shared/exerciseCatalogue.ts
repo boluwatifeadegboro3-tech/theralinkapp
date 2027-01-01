@@ -48,6 +48,7 @@ export const EXERCISES: { label: string; items: [id: string, title: string, minu
     ["work-rest-plan","Rest that really rests you",5],
     ["study-exam-plan","Revision that works",8],
     ["work-meaning-check","Find meaning in your work again",7],
+    ["shift-sleep-plan","A sleep plan for shift work",6],
   ] },
   { label: "Money worries", items: [
     ["money-face-the-numbers","Face the numbers",10],
@@ -81,6 +82,7 @@ export const EXERCISES: { label: string; items: [id: string, title: string, minu
     ["habit-cut-down-plan","Plan to cut down",8],
     ["habit-lapse-learn","Learn from a slip",6],
     ["urge-ten-minutes","Get through the next ten minutes",3],
+    ["evening-of-your-own","An evening that is yours",5],
   ] },
   { label: "Identity and belonging", items: [
     ["identity-parts","The parts that make you, you",8],

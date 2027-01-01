@@ -63,6 +63,7 @@ const FLOWS: FlowSpec[] = [
   // The route is hyphenated but the stored moment_type is underscored: a real,
   // pre-existing mismatch this test should not paper over.
   { momentType: 'cant_sleep', path: '/moments/cant-sleep' },
+  { momentType: 'bad-dream', path: '/moments/bad-dream' },
   { momentType: 'numb', path: '/moments/numb' },
   { momentType: 'anxious', path: '/moments/anxious' },
   { momentType: 'low', path: '/moments/low' },
