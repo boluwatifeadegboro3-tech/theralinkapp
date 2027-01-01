@@ -1,35 +1,36 @@
-import { PenLine, Scale, ListChecks, Clock, ArrowRight, LifeBuoy } from 'lucide-react';
-import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
+import { Clock, Hand, LifeBuoy, ListChecks, PenLine, Scale, Split } from 'lucide-react';
+import { GuidedStepsMoment, UrgentHelpLine } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useSay } from '@/i18n/plain';
 
-/** Anxiety: pin down the exact worry, separate fact from prediction, then act on it or give it a time. */
+/**
+ * Worry: sort a real problem, which needs a plan, from a "what if", which needs
+ * a time and something else to do. "I'm spiralling" did the same job and opens
+ * this one. The words were reviewed by a clinician: change them only with
+ * another review.
+ */
 export default function Anxious() {
-  usePageMeta({ title: 'I feel anxious', description: 'When you feel anxious: name the exact worry, separate fact from prediction, then take one step or give it a set worry time.' });
+  usePageMeta({ title: "I can't stop worrying", description: 'Short steps for worry: say what you are worried will happen, tell a real problem from a "what if", then make a small plan or give it a time.' });
+  const say = useSay();
   return (
     <GuidedStepsMoment
-      momentId="anxious" route="/moments/anxious" resumeTitle="I feel anxious" toolType="anxious_write"
-      headingPlain="When you feel" headingEmphasis="anxious"
-      subtitle="Anxiety is easier to handle once you know exactly what it is about."
-      howItWorks="Naming the worry, checking it against the facts and either acting on it or postponing it gives the mind something to do besides loop."
+      momentId="anxious" route="/moments/anxious" resumeTitle="I can't stop worrying" toolType="anxious_write"
+      headingPlain="When you" headingEmphasis="can't stop worrying"
+      subtitle="" howItWorks=""
+      safetyNote={<UrgentHelpLine text={say("If someone may be in danger, don't put this off.")} linkLabel={say('Get help now')} />}
       steps={[
-        { icon: PenLine, label: 'What exactly are you anxious about?', body: 'Be specific. One sentence is enough.', kind: 'write', field: 'worry', placeholder: 'I am worried that…' },
+        { icon: PenLine, label: 'What are you worried will happen?', body: 'One sentence is enough.', kind: 'write', field: 'worry', placeholder: 'I am worried that…' },
         {
-          icon: Scale, label: 'Can you do anything about it today?', body: 'Pick the closest answer.', kind: 'choice', field: 'control',
-          options: ['Yes, there is something I can do', 'Not today, but later', 'It is out of my hands'],
-          optionTags: ['For something you can do', 'For not today', 'For out of your hands'],
-          optionKeywords: [
-            ['can do', 'could', 'call', 'email', 'message', 'ask', 'fix', 'book', 'pay', 'send', 'prepare', 'today'],
-            ['later', 'tomorrow', 'next week', 'not today', 'weekend', 'monday', 'when', 'after'],
-            ['out of my hands', 'cannot', "can't", 'nothing i can', 'waiting', 'results', 'up to them', 'no control', 'other people'],
-          ],
+          icon: Scale, label: 'Is it happening, or is it a “what if”?', body: 'Pick the closest answer.', kind: 'choice', field: 'control', single: true,
+          options: ["It's a real problem now", "It's a “what if”", 'A bit of both'],
         },
-        { icon: ListChecks, label: 'Fact or prediction?', body: 'Look at what you wrote. Which part has already happened, and which part is a guess about the future? The guess is the part to hold lightly.', forOption: [1, 2], doneLabel: 'Done', waitForTap: true },
-        { icon: Clock, label: 'Your smallest step', body: 'Write the smallest thing you can do about it today, and when.', kind: 'write', field: 'step', placeholder: 'At… I will…', onlyFor: [0] },
-        { icon: Clock, label: 'Give it a time', body: 'Pick when you will deal with it. Until then, it does not need your attention.', kind: 'write', field: 'when', placeholder: 'Tomorrow at…', onlyFor: [1] },
-        { icon: LifeBuoy, label: 'If it did happen', body: 'What is one thing you would do to cope, or one person you would tell? You would not be on your own with it.', kind: 'write', field: 'cope', placeholder: 'I would…', onlyFor: [2] },
-        { icon: ArrowRight, label: 'Back to the next thing', body: 'Choose the next ordinary task in front of you and give it your full attention for five minutes.', durationSeconds: 20 },
+        { icon: Split, label: 'Pull them apart', body: 'Write the part you can act on, and when. The rest is a “what if”.', kind: 'write', field: 'part', placeholder: 'At… I will…', onlyFor: [2] },
+        { icon: ListChecks, label: 'One thing you can do', body: 'What will you do, and when? Small enough to do today.', kind: 'write', field: 'step', placeholder: 'At… I will…', onlyFor: [0] },
+        { icon: LifeBuoy, label: 'If it did happen', body: 'What would you do on the first day, and who would you tell?', kind: 'write', field: 'cope', placeholder: 'I would…', onlyFor: [1] },
+        { icon: Clock, label: 'Give it a time', body: "Thinking longer won't answer a “what if”. Choose 15 minutes tomorrow, not close to bedtime.", kind: 'write', field: 'when', placeholder: 'Tomorrow at…', onlyFor: [1, 2] },
+        { icon: Hand, label: 'Do something with your hands', body: 'Give it ten minutes. The worry will probably come back. Tell it, "You have a time," and carry on.', durationSeconds: 20 },
       ]}
-      finishLabel="I have a plan for it" doneText="The worry has a place now, so it does not need all of your attention."
+      endNote={() => <p>{say("That's enough for now. If worry fills most of your days, a doctor or therapist can help.")}</p>}
     />
   );
 }

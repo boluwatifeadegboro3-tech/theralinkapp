@@ -128,7 +128,7 @@ export function buildNextStepsPlan(signals: CheckInSignals, t: TFunction): NextS
       title: c('spiral_tool.title'),
       detail: c('spiral_tool.detail'),
       cta: c('spiral_tool.cta'),
-      route: '/moments/spiralling',
+      route: '/moments/anxious',
       tool: 'moment',
       durationMin: 3,
     });

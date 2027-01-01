@@ -39,7 +39,7 @@ export default function RacingHeart() {
         },
         { icon: Coffee, label: 'Give your body a hand', body: 'Drink a glass of water. Eat something small if you have not eaten. No more caffeine today. Then sit down.', onlyFor: [0], doneLabel: 'Done', waitForTap: true },
         { icon: MessageSquareQuote, label: 'This is your stress response', body: 'Say it out loud: "My body is reacting to stress. It can settle."', onlyFor: [1], doneLabel: 'I said it', waitForTap: true },
-        { icon: Stethoscope, label: 'Know when to get checked', body: `${t('racing_heart.safety')} ${say("Call a doctor today if this is new for you, keeps coming back, or hasn't settled after 15 minutes of rest.")}`, onlyFor: [2, 3], doneLabel: 'Okay', waitForTap: true },
+        { icon: Stethoscope, label: 'Know when to get checked', body: `${t('racing_heart.safety')} ${say("Call a doctor today if this is new for you, keeps coming back, or hasn't settled after 15 minutes of rest.")}`, onlyFor: [2, 3], notAPlan: true, doneLabel: 'Okay', waitForTap: true },
         { icon: Hand, label: t('racing_heart.step1Label'), body: t('racing_heart.step1Body'), durationSeconds: 15 },
         { icon: Droplets, label: 'Cool down', body: 'Hold something cool to your wrists or the back of your neck, or splash your face with cool water. Avoid ice or very cold water.', durationSeconds: 20 },
         { icon: Footprints, label: 'Move gently', body: 'Shake out your arms, then walk slowly around the room for a minute. Gentle movement helps your body use up the adrenaline.', durationSeconds: 20 },

@@ -16,11 +16,11 @@ const STEPS = {
   heartbreak: { title: 'A plan for this evening', body: 'Evenings are usually the hardest part. What will you do this evening? Go hour by hour if it helps.', to: '/moments/heartbreak' },
   grief: { title: 'Write to them', body: 'Tell them one thing about today, or something you did not get to say.', to: '/moments/grief' },
   anger: { title: 'Say it here first', body: 'Write exactly what you want to say, as strongly as you feel it. Nothing is sent to them.', to: '/moments/anger' },
-  anxious: { title: 'What exactly are you anxious about?', body: 'Be specific. One sentence is enough.', to: '/moments/anxious' },
+  anxious: { title: 'What are you worried will happen?', body: 'One sentence is enough.', to: '/moments/anxious' },
   kinder: { title: 'Your kinder words', body: 'What would you tell a friend in your place? Say it to yourself.', to: '/moments/too-hard-on-yourself' },
   stuck: { title: 'What matters here?', body: 'Not what you should want. What do you actually want here?', to: '/moments/feeling-stuck' },
   ask: { title: 'Who could you ask?', body: 'One safe, kind person: a friend, family, a colleague or your therapist.', to: '/moments/asking-for-help' },
-  panic: { title: 'Calm your body fast', body: 'Feel your feet on the floor and your back against the chair.', to: '/moments/panicky' },
+  panic: { title: 'Let it be there', body: "You don't have to make it stop. Loosen your hands and shoulders, and let it rise and fall.", to: '/moments/panicky' },
 } satisfies Record<string, FirstStep>;
 type StepName = keyof typeof STEPS;
 

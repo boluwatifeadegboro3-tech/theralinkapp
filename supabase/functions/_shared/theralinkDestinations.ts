@@ -23,10 +23,9 @@ export const THERALINK_DESTINATIONS: TheralinkDestination[] = [
   // Quick in-the-moment resets
   { key: "breathe", label: "Slow breathing", purpose: "tight chest, racing heart, high stress right now", route: "/emergency-calm?start=breathing", kind: "moment", durationMin: 2 },
   { key: "ground", label: "Grounding moment", purpose: "feeling scattered, shaky or overwhelmed", route: "/moments/ground", kind: "moment", durationMin: 2 },
-  { key: "spiralling", label: "Spiral reset", purpose: "thoughts looping, catastrophising", route: "/moments/spiralling", kind: "moment", durationMin: 3 },
   { key: "overthinking", label: "Overthinking reset", purpose: "cannot stop analysing something", route: "/moments/overthinking", kind: "moment", durationMin: 3 },
   { key: "overwhelmed", label: "Overwhelm reset", purpose: "too much at once, cannot start", route: "/moments/overwhelmed", kind: "moment", durationMin: 3 },
-  { key: "anxious", label: "Anxious moment", purpose: "anxiety rising", route: "/moments/anxious", kind: "moment", durationMin: 3 },
+  { key: "anxious", label: "I can't stop worrying", purpose: "worry, thoughts looping or spiralling, what ifs", route: "/moments/anxious", kind: "moment", durationMin: 3 },
   { key: "panicky", label: "Panicky moment", purpose: "panic symptoms", route: "/moments/panicky", kind: "moment", durationMin: 3 },
   { key: "racing_heart", label: "Heart racing", purpose: "heart pounding or racing from stress (not chest pain)", route: "/moments/racing-heart", kind: "moment", durationMin: 2 },
   { key: "restless", label: "Can't sit still", purpose: "restless, agitated, fidgety energy", route: "/moments/restless", kind: "moment", durationMin: 3 },

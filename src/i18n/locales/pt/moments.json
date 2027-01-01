@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Falar com a Thera",
         "body": "Nomeie em voz alta o que está causando isso."
+      },
+      "parkWorry": {
+        "label": "Deixe a preocupação para depois",
+        "body": "Escreva uma preocupação e escolha um horário para voltar a ela."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "Solidão · {{count}} passos curtos"
   },
   "panicky": {
-    "headingPlain": "Seu corpo está em alarme.",
-    "headingEmphasis": "Vamos trazê-lo de volta.",
+    "headingPlain": "Isto é horrível de sentir.",
+    "headingEmphasis": "Você não precisa lutar contra isso.",
     "subtitle": "Isso é físico. Tratamos fisicamente primeiro.",
     "breathInCount": "inspire… 4",
     "doneNext": "Feito — próximo",

@@ -24,9 +24,9 @@ import { AlertTriangle, Pause, Play, ArrowRight, Check, PenLine, MessageCircle }
 import { theraFromMoment } from '@/lib/momentContinuity';
 import { lastWrittenStep, saveMomentNextStep } from '@/lib/rememberedMoment';
 import { canAdvanceAfterNarration, momentPracticeDuration } from '@/lib/momentPractice';
-import { variantFor } from '@/lib/momentVariants';
+import { variantFor, versionsFor } from '@/lib/momentVariants';
 import { useMomentVersions } from '@/hooks/useMomentVersions';
-import { matchOwnWords, orderStepsForChoice, OWN_SEPARATOR } from '@/lib/momentChoice';
+import { matchOwnWords, orderStepsForChoice, OWN_SEPARATOR, stepsForAnswers } from '@/lib/momentChoice';
 import { useOwnWordsMeaning } from '@/hooks/useOwnWordsMeaning';
 
 export interface GuidedStep {
@@ -51,6 +51,15 @@ export interface GuidedStep {
   forOption?: number[];
   /** Only include this step when one of these options is chosen. */
   onlyFor?: number[];
+  /** Only include this step when an earlier choice step (`field`) was answered with one
+   * of these options; `unanswered` also includes it when that question was skipped. */
+  when?: { field: string; options: number[]; unanswered?: boolean };
+  /** Choice steps: one answer only, with no "Something else". */
+  single?: boolean;
+  /** Repeat the urgent-help note above this step. */
+  urgent?: boolean;
+  /** Advice, or writing that is not a plan: never listed under "You did", and Thera never asks later how it went. */
+  notAPlan?: boolean;
   /** Label for the main button instead of "Done, next". */
   doneLabel?: string;
   /** Don't move on by reading time; wait for the person to tap (for steps
@@ -66,6 +75,8 @@ export interface GuidedStepsMomentProps {
   resumeTitle: string;
   /** user_tool_entries.tool_type for anything written (only saved when non-empty). */
   toolType?: string;
+  /** Save an entry only when something was written, not for tapped answers alone. */
+  savesOnlyWriting?: boolean;
   headingPlain: string;
   headingEmphasis: string;
   /** Kept for existing Moments; the photo header now carries the heading only. */
@@ -75,8 +86,12 @@ export interface GuidedStepsMomentProps {
   /** Shown above the steps, e.g. when a symptom needs urgent medical help. */
   safetyNote?: ReactNode;
   steps: GuidedStep[];
-  finishLabel: string;
-  doneText: string;
+  /** Shown above "How are you now?", from what was picked (option numbers by field). */
+  endNote?: (picked: Record<string, number[]>) => ReactNode;
+  /** Kept for existing Moments; no longer shown. */
+  finishLabel?: string;
+  /** Kept for existing Moments; no longer shown. */
+  doneText?: string;
 }
 
 const BREATH_IN_MS = 4000;
@@ -93,9 +108,11 @@ export function GuidedStepsMoment({
   route,
   resumeTitle: englishTitle,
   toolType,
+  savesOnlyWriting = false,
   headingPlain,
   headingEmphasis,
   safetyNote,
+  endNote,
   steps: baseSteps,
 }: GuidedStepsMomentProps) {
   const { t, i18n } = useTranslation('moments');
@@ -108,8 +125,9 @@ export function GuidedStepsMoment({
   // A fresh version of each step on every visit, chosen by what helped last time.
   const [savedVersions, setSavedVersions] = useMomentState<number[] | null>('versions', null);
   const { versions, lastHelped, isReturn } = useMomentVersions(momentId, baseSteps, savedVersions);
+  const changesEachVisit = baseSteps.some((step, i) => versionsFor(momentId, i, step.kind) > 1);
   useEffect(() => { if (versions && !savedVersions) setSavedVersions(versions); }, [versions, savedVersions, setSavedVersions]);
-  const variedSteps = useMemo(
+  const allSteps = useMemo(
     () => baseSteps.map((step, i) => {
       const varied: GuidedStep = { ...step, ...(versions ? variantFor(momentId, i, versions[i] ?? 0, step.kind) : undefined) };
       return {
@@ -129,7 +147,9 @@ export function GuidedStepsMoment({
   // Picked options and "Something else" words, per choice field.
   const [picked, setPicked] = useMomentState<Record<string, number[]>>('picked', {});
   const [ownWords, setOwnWords] = useMomentState<Record<string, string>>('own', {});
-  const choiceIndex = variedSteps.findIndex((s) => s.kind === 'choice' && s.field && (s.optionTags || s.optionKeywords || variedSteps.some((x) => x.forOption || x.onlyFor)));
+  const variedSteps = useMemo(() => stepsForAnswers(allSteps, picked), [allSteps, picked]);
+  const gates = useMemo(() => new Set(allSteps.map((s) => s.when?.field)), [allSteps]);
+  const choiceIndex = variedSteps.findIndex((s) => !gates.has(s.field) && s.kind === 'choice' && s.field && (s.optionTags || s.optionKeywords || variedSteps.some((x) => x.forOption || x.onlyFor)));
   const choiceStep = choiceIndex >= 0 ? variedSteps[choiceIndex] : undefined;
   const ownForChoice = choiceStep?.field ? ownWords[choiceStep.field] ?? '' : '';
   const keywordWritten = useMemo(() => matchOwnWords(ownForChoice, choiceStep?.optionKeywords), [ownForChoice, choiceStep]);
@@ -199,7 +219,10 @@ export function GuidedStepsMoment({
     );
     // Nothing is saved without an account, but crisis words still bring up human help.
     if (!user) noticeWriting(written);
-    if (user?.id && toolType && Object.keys(written).length > 0) {
+    const worthSaving = savesOnlyWriting
+      ? steps.some((s) => s.kind === 'write' && s.field && written[s.field]) || Object.values(ownWords).some((w) => w.trim())
+      : Object.keys(written).length > 0;
+    if (user?.id && toolType && worthSaving) {
       setSaving(true);
       setSaveError(false);
       try {
@@ -285,7 +308,7 @@ export function GuidedStepsMoment({
   // Practices they actually did (not the question or writing steps), to remember what helped.
   const didLabels = engagedSteps
     .map((i) => steps[i])
-    .filter((x) => x && x.kind !== 'choice' && x.kind !== 'write')
+    .filter((x) => x && x.kind !== 'choice' && x.kind !== 'write' && !x.notAPlan)
     // Only English starts these mid-sentence in lower case; German nouns, for one, keep their capital.
     .map((x) => (i18n.language.startsWith('en') ? x.label.charAt(0).toLowerCase() + x.label.slice(1) : x.label));
   /** What was picked plus their own words, saved and passed on the same way. */
@@ -313,12 +336,12 @@ export function GuidedStepsMoment({
         step: done ? steps.length : Math.min(stage + 1, steps.length),
         total: steps.length,
       }}
-      hideCrisisLink={!!safetyNote && stage === 0 && !done}
+      hideCrisisLink={!!safetyNote && (stage === 0 || !!current.urgent) && !done}
     >
       <AnimatePresence mode="wait">
         {!done ? (
           <SoftTransition key="active" intent="crisis">
-            {safetyNote && stage === 0 && (
+            {safetyNote && (stage === 0 || current.urgent) && (
               <div
                 role="note"
                 className="mb-4 flex items-start gap-2.5 rounded-2xl border border-destructive/25 bg-destructive/[0.06] px-4 py-2.5 text-left text-[13px] leading-5 text-foreground"
@@ -328,7 +351,7 @@ export function GuidedStepsMoment({
               </div>
             )}
 
-            {stage === 0 && isReturn && (
+            {stage === 0 && isReturn && changesEachVisit && (
               <p role="note" className="mb-3 rounded-2xl bg-sage-pale/60 px-4 py-2.5 text-left text-[13.5px] leading-5 text-foreground">
                 {lastHelped === 'worse' || lastHelped === 'same'
                   ? t('newMoments.returnDidNotHelp', 'Last time this did not help much, so today the steps are different, including how you settle your body.')
@@ -386,7 +409,7 @@ export function GuidedStepsMoment({
                     const ownOpen = own.length > 0 || openOwn === field;
                     return (
                       <div className="mt-5 text-left">
-                        <p className="mb-2 text-center text-[13px] text-muted-foreground">{t('newMoments.pickAny', 'Pick any that fit.')}</p>
+                        {!current.single && <p className="mb-2 text-center text-[13px] text-muted-foreground">{t('newMoments.pickAny', 'Pick any that fit.')}</p>}
                         <div className="grid gap-2" role="group" aria-label={current.label}>
                           {current.options?.map((option, oi) => {
                             const on = mine.includes(oi);
@@ -396,7 +419,7 @@ export function GuidedStepsMoment({
                                 type="button"
                                 aria-pressed={on}
                                 disabled={saving}
-                                onClick={() => setPicked({ ...picked, [field]: on ? mine.filter((x) => x !== oi) : [...mine, oi] })}
+                                onClick={() => setPicked({ ...picked, [field]: on ? mine.filter((x) => x !== oi) : current.single ? [oi] : [...mine, oi] })}
                                 className={`flex min-h-12 w-full items-center gap-3 rounded-2xl border-[1.5px] px-4 py-3 text-left text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${on ? 'border-forest bg-forest/[0.06] text-foreground' : 'border-border bg-card text-foreground'}`}
                               >
                                 <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-[1.5px] ${on ? 'border-forest bg-forest text-primary-foreground' : 'border-border'}`} aria-hidden="true">
@@ -406,7 +429,7 @@ export function GuidedStepsMoment({
                               </button>
                             );
                           })}
-                          {ownOpen ? (
+                          {current.single ? null : ownOpen ? (
                             <div>
                               <label htmlFor={`${momentId}-${field}-own`} className="mb-1.5 block text-[13px] font-semibold text-foreground">{t('newMoments.inYourWords', 'In your own words')}</label>
                               <Textarea
@@ -527,6 +550,9 @@ export function GuidedStepsMoment({
         ) : (
           <SoftTransition key="done" intent="crisis" className={`flex flex-1 flex-col items-center text-center ${guestEnded ? '' : 'justify-center pt-8'}`}>
             {!engagedSteps.length && !isGuest && <p className="font-display text-[20px] italic text-forest">{t('newMoments.paused', 'You can stop here. No need to force an exercise.')}</p>}
+            {endNote && (
+              <div role="note" className="mx-auto mb-6 w-full max-w-md rounded-2xl border border-card-border bg-card px-4 py-3.5 text-left text-[15px] leading-relaxed text-foreground">{endNote(picked)}</div>
+            )}
             <WhatYouGetBack response={writingResponse} loading={awaitingResponse} toolType={toolType} />
             <MomentReflection
               momentId={momentId}

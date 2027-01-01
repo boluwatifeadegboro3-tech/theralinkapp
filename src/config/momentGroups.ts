@@ -16,9 +16,8 @@ export const MOMENT_GROUPS: Group[] = [
     items: [
       m('panicky', 'My body feels panicky', '/moments/panicky'),
       m('racing-heart', 'My heart is racing', '/moments/racing-heart'),
-      m('spiralling', "I'm spiralling", '/moments/spiralling'),
       m('overwhelmed', 'Everything is too much', '/moments/overwhelmed'),
-      m('anxious', 'I feel anxious', '/moments/anxious'),
+      m('anxious', "I can't stop worrying", '/moments/anxious'),
       m('sensory-overload', 'Too much noise and light', '/moments/sensory-overload'),
       m('restless', "I can't sit still", '/moments/restless'),
       m('ground', 'I need to feel grounded', '/moments/ground'),

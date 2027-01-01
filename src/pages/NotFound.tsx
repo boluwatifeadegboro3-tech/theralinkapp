@@ -19,7 +19,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   const links = [
-    { to: '/moments/anxious', label: say('I feel anxious') },
+    { to: '/moments/anxious', label: say("I can't stop worrying") },
     { to: '/mental-health', label: t('notFound.linkGuides', 'Read a short guide') },
     { to: '/get-help', label: t('notFound.linkHelp', 'Get crisis support') },
   ];

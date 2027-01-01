@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Snakk med Thera",
         "body": "Navngi hva som driver det, høyt."
+      },
+      "parkWorry": {
+        "label": "Parker bekymringen",
+        "body": "Skriv ned én bekymring og velg ett tidspunkt å komme tilbake til den."
       }
     },
     "overthinking": {
@@ -840,8 +844,8 @@
     "kicker": "Føler deg ensom · {{count}} korte steg"
   },
   "panicky": {
-    "headingPlain": "Kroppen din slår alarm.",
-    "headingEmphasis": "La oss bringe den ned igjen.",
+    "headingPlain": "Dette kjennes forferdelig.",
+    "headingEmphasis": "Du trenger ikke å kjempe mot det.",
     "subtitle": "Dette er fysisk. Vi behandler det fysisk først.",
     "breathInCount": "inn… 4",
     "doneNext": "Gjort, neste",

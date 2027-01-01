@@ -5,6 +5,18 @@ export interface ChoiceAwareStep {
   onlyFor?: number[];
 }
 
+/**
+ * Steps that wait on an earlier answer (`when`), dropped until it is given.
+ * A skipped question counts as no answer, which a step can ask to be kept for.
+ */
+export function stepsForAnswers<T extends { when?: { field: string; options: number[]; unanswered?: boolean } }>(steps: T[], picked: Record<string, number[]>): T[] {
+  return steps.filter(({ when }) => {
+    if (!when) return true;
+    const answer = picked[when.field] ?? [];
+    return answer.length ? answer.some((o) => when.options.includes(o)) : !!when.unanswered;
+  });
+}
+
 export const OWN_SEPARATOR = '; ';
 
 /** Options whose keywords appear in what someone wrote themselves. */

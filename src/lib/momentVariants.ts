@@ -26,6 +26,8 @@ export const BREATH_VARIANTS: StepVariant[] = [
 const v = (label: string, body: string, extra: Omit<StepVariant, 'label' | 'body'> = {}): StepVariant => ({ label, body, ...extra });
 
 export const MOMENT_VARIANTS: Record<string, (StepVariant[] | undefined)[]> = {
+  // Reviewed by a clinician word for word, so it never changes between visits.
+  panicky: Array.from({ length: 12 }, () => []),
   'fear-of-failure': [
     undefined,
     [v('What are you really afraid of?', 'Finish the sentence: "If this goes wrong, I am scared it means…" Then ask: is that really true?'),
@@ -220,15 +222,15 @@ export const MOMENT_VARIANTS: Record<string, (StepVariant[] | undefined)[]> = {
      v('What a friend would predict', 'What would a calm friend expect to happen?', { placeholder: 'They would expect…' })],
     [v('Your coping plan', 'If the hard thing happens, what would you do first?', { placeholder: 'First I would…' }),
      v('Your support', 'Who or what would help you get through it?', { placeholder: 'I would lean on…' })],
-    [v('Look again', 'Read all three. Which one is your mind treating as certain?'),
-     v('The gap', 'Notice how far the worst case is from the likely one. That gap is where worry lives.')],
+    [v('Look again', 'Read all three. Which one is your mind treating as certain?')],
   ],
 };
 
 /** Number of versions a step has, counting the original. */
 export function versionsFor(momentId: string, index: number, kind?: string): number {
   const own = MOMENT_VARIANTS[momentId]?.[index];
-  if (own?.length) return own.length + 1;
+  // An empty list means the words stay exactly as written.
+  if (own) return own.length + 1;
   return kind === 'breath' ? BREATH_VARIANTS.length + 1 : 1;
 }
 
@@ -236,8 +238,8 @@ export function versionsFor(momentId: string, index: number, kind?: string): num
 export function variantFor(momentId: string, index: number, version: number, kind?: string): StepVariant | undefined {
   if (version <= 0) return undefined;
   const own = MOMENT_VARIANTS[momentId]?.[index];
-  const list = own?.length ? own : kind === 'breath' ? BREATH_VARIANTS : undefined;
-  return list?.[(version - 1) % list.length];
+  const list = own ? own : kind === 'breath' ? BREATH_VARIANTS : undefined;
+  return list?.length ? list[(version - 1) % list.length] : undefined;
 }
 
 export type HelpedAnswer = 'better' | 'same' | 'worse' | null;

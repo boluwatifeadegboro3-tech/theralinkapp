@@ -218,7 +218,7 @@ export const SEARCH_PHRASE_GUIDES_3: LibraryGuide[] = [
     summary: 'When you worry constantly about being ill, check your body and search symptoms online: why it keeps going and what helps.',
     minutes: 6,
     references: ['NHS. Health anxiety. https://www.nhs.uk', 'Salkovskis, P. M., & Warwick, H. M. C. (1986). Morbid preoccupations, health anxiety and reassurance. Behaviour Research and Therapy, 24(5), 597–602.'],
-    tryIt: { label: 'Try the "I feel anxious" Moment', to: '/moments/anxious' },
+    tryIt: { label: 'Try the "I can\'t stop worrying" Moment', to: '/moments/anxious' },
     sections: [
       { heading: 'What health anxiety is', body: 'Health anxiety is spending a lot of time worrying that you are ill, or might become ill, even after tests or a doctor has reassured you. The worry feels very real, and so do the bodily sensations that go with anxiety.' },
       { heading: 'Why checking makes it worse', body: 'Searching symptoms, checking your body, and asking for reassurance bring a few minutes of relief, then the doubt returns. Each round teaches your brain that the worry was important.' },

@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Sprich mit Thera",
         "body": "Sag laut, was dahintersteckt."
+      },
+      "parkWorry": {
+        "label": "Die Sorge parken",
+        "body": "Schreib eine Sorge auf und wähle eine Zeit, um auf sie zurückzukommen."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "Einsam · {{count}} kurze Schritte"
   },
   "panicky": {
-    "headingPlain": "Dein Körper schlägt Alarm.",
-    "headingEmphasis": "Lass uns ihn wieder herunterbringen.",
+    "headingPlain": "Das fühlt sich schrecklich an.",
+    "headingEmphasis": "Du musst nicht dagegen ankämpfen.",
     "subtitle": "Das ist körperlich. Wir behandeln es zuerst körperlich.",
     "breathInCount": "ein… 4",
     "doneNext": "Erledigt — weiter",

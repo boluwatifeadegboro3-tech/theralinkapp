@@ -49,7 +49,6 @@ const ToolkitNeedsStart = lazyWithRetry(() => import("./pages/ToolkitNeeds").the
 const SupportChat = lazyWithRetry(() => import("./pages/SupportChat"));
 
 const EmergencyCalm = lazyWithRetry(() => import("./pages/EmergencyCalm"), FIRST_SCREEN);
-const MomentSpiralling = lazyWithRetry(() => import("./pages/moments/Spiralling"));
 const MomentOverwhelmed = lazyWithRetry(() => import("./pages/moments/Overwhelmed"));
 const MomentGround = lazyWithRetry(() => import("./pages/moments/Ground"));
 const MomentFarAway = lazyWithRetry(() => import("./pages/moments/FarAway"));
@@ -183,6 +182,12 @@ const InitialLoader = () => <SplashScreen />;
 // sign-in page; signed-in people get the dashboard first, then the main
 // tabs one at a time (downloading all of them at once on a phone slowed the
 // first screen and the sign-in down noticeably).
+/** An old address that opens somewhere else, keeping what the link carried (the way back, a focus step). */
+const MovedTo = ({ path }: { path: string }) => {
+  const { search } = useLocation();
+  return <Navigate to={`${path}${search}`} replace />;
+};
+
 const hasStoredSession = () => {
   try {
     return Object.keys(localStorage).some((k) => k.startsWith("sb-") && k.endsWith("-auth-token"));
@@ -205,7 +210,6 @@ const useIdlePrefetch = () => {
           () => import("./pages/Progress"),
           () => import("./pages/History"),
           () => import("./pages/JournalNewEntry"),
-          () => import("./pages/moments/Spiralling"),
           () => import("./pages/moments/Anxious"),
           () => import("./pages/moments/Low"),
           () => import("./pages/moments/Overwhelmed"),
@@ -366,7 +370,7 @@ const router = createBrowserRouter(
         { path: "/emergency-calm", element: <EmergencyCalm /> },
         { path: "/moments", element: <RequireAuth><MomentsAll /></RequireAuth> },
         { path: "/search", element: <RequireAuth><SmartSearch /></RequireAuth> },
-        { path: "/moments/spiralling", element: <MomentSpiralling /> },
+        { path: "/moments/spiralling", element: <MovedTo path="/moments/anxious" /> },
         { path: "/moments/overwhelmed", element: <MomentOverwhelmed /> },
         { path: "/moments/ground", element: <MomentGround /> },
         { path: "/moments/faraway", element: <MomentFarAway /> },

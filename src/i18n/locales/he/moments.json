@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "דברו עם Thera",
         "body": "תנו שם בקול למה שמניע את זה."
+      },
+      "parkWorry": {
+        "label": "להחנות את הדאגה",
+        "body": "כתבו דאגה אחת ובחרו זמן אחד לחזור אליה."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "תחושת בדידות · {{count}} צעדים קצרים"
   },
   "panicky": {
-    "headingPlain": "הגוף שלכם באזעקה.",
-    "headingEmphasis": "בואו נוריד אותו בחזרה.",
+    "headingPlain": "זה מרגיש נורא.",
+    "headingEmphasis": "אתם לא צריכים להילחם בזה.",
     "subtitle": "זה פיזי. קודם כול מטפלים בזה פיזית.",
     "breathInCount": "פנימה… 4",
     "doneNext": "בוצע, הבא",

@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Theraと話す",
         "body": "それを引き起こしているものを声に出して名付けてください。"
+      },
+      "parkWorry": {
+        "label": "心配を一旦置いておく",
+        "body": "心配を一つ書いて、それに戻る時間を一つ決めましょう。"
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "孤独を感じる · 短い{{count}}ステップ"
   },
   "panicky": {
-    "headingPlain": "あなたの体が警報を鳴らしています。",
-    "headingEmphasis": "それを落ち着かせましょう。",
+    "headingPlain": "とてもつらい感覚ですね。",
+    "headingEmphasis": "戦わなくて大丈夫です。",
     "subtitle": "これは身体的なものです。まず身体的に対処します。",
     "breathInCount": "吸う…4",
     "doneNext": "完了 — 次へ",

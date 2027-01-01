@@ -16,7 +16,7 @@ export interface PathPlan {
 // Known tool/moment routes
 const RESETS = {
   ground:      { toolId: "ground",      route: "/moments/ground",     title: "5-4-3-2-1 grounding" },
-  spiral:      { toolId: "spiralling",  route: "/moments/spiralling", title: "2-minute spiral reset" },
+  spiral:      { toolId: "anxious",     route: "/moments/anxious", title: "Sort one worry" },
   overwhelmed: { toolId: "overwhelmed", route: "/moments/overwhelmed", title: "Pause the wave" },
   anger:       { toolId: "anger",       route: "/moments/anger",       title: "Move the heat through" },
   grief:       { toolId: "grief",       route: "/moments/grief",       title: "Sit with the loss" },

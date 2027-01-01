@@ -58,7 +58,6 @@ import Numb from "@/pages/moments/Numb";
 import Overthinking from "@/pages/moments/Overthinking";
 import Overwhelmed from "@/pages/moments/Overwhelmed";
 import Panicky from "@/pages/moments/Panicky";
-import Spiralling from "@/pages/moments/Spiralling";
 import RacingHeart from "@/pages/moments/RacingHeart";
 import Restless from "@/pages/moments/Restless";
 import SelfDoubt from "@/pages/moments/SelfDoubt";
@@ -77,7 +76,6 @@ const flows: [string, React.ComponentType, string][] = [
   ["Overthinking", Overthinking, "/moments/overthinking"],
   ["Overwhelmed", Overwhelmed, "/moments/overwhelmed"],
   ["Panicky", Panicky, "/moments/panicky"],
-  ["Spiralling", Spiralling, "/moments/spiralling"],
   ["RacingHeart", RacingHeart, "/moments/racing-heart"],
   ["Restless", Restless, "/moments/restless"],
   ["SelfDoubt", SelfDoubt, "/moments/self-doubt"],

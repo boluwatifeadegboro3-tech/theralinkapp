@@ -12,7 +12,7 @@ const t = ((key: string) => key) as unknown as TFunction;
  */
 const VALID_PATHNAMES = new Set([
   '/emergency-calm',
-  '/moments/spiralling',
+  '/moments/anxious',
   '/moments/ground',
   '/moments/grief',
   '/moments/faraway',

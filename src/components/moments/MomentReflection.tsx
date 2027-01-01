@@ -140,7 +140,7 @@ export const ACTION_POOLS: Record<string, NextAction[]> = {
     { key: 'talkToThera', to: '/thera?from=moment_numb' },
   ],
   anxious: [
-    { key: 'askNowOrLater', to: '/tools?tool=worry-tree' },
+    { key: 'parkWorry', to: '/tools?tool=park-the-worry' },
     { key: 'writeWorry', to: '/journal/new' },
     { key: 'stepOutside' },
     { key: 'tryGrounding', to: '/moments/ground' },
@@ -168,9 +168,7 @@ export const ACTION_POOLS: Record<string, NextAction[]> = {
     { key: 'talkToThera', to: '/thera?from=moment_lonely' },
   ],
   panicky: [
-    { key: 'coldWater' },
     { key: 'pressFeet' },
-    { key: 'breatheOut', to: '/emergency-calm?start=breathing' },
     { key: 'tryGrounding', to: '/moments/ground' },
     { key: 'talkToThera', to: '/thera?from=moment_panicky' },
   ],

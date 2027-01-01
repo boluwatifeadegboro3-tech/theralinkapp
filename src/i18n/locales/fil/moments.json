@@ -390,6 +390,10 @@
       "talkToThera": {
         "label": "Makipag-usap kay Thera",
         "body": "Pangalanan nang malakas kung ano ang nagtutulak dito."
+      },
+      "parkWorry": {
+        "label": "Isantabi ang alalahanin",
+        "body": "Isulat ang isang pag-aalala at pumili ng isang oras para balikan ito."
       }
     },
     "overthinking": {
@@ -841,8 +845,8 @@
     "kicker": "Nalulungkot · {{count}} maiikling hakbang"
   },
   "panicky": {
-    "headingPlain": "Nag-aalarma ang iyong katawan.",
-    "headingEmphasis": "Ibaba natin ito.",
+    "headingPlain": "Ang sama ng pakiramdam nito.",
+    "headingEmphasis": "Hindi mo kailangang labanan ito.",
     "subtitle": "Pisikal ito. Uunahin natin itong harapin sa pisikal na paraan.",
     "breathInCount": "lumanghap… 4",
     "doneNext": "Tapos, susunod",
