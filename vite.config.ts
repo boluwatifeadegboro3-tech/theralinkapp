@@ -74,7 +74,7 @@ function firstFilesPreload(): Plugin {
     apply: "build",
     transformIndexHtml: {
       order: "post",
-      handler(_html, ctx) {
+      handler(html, ctx) {
         const files = Object.values(ctx.bundle ?? {});
         const photo = (name?: string) => {
           if (!name) return "";
@@ -100,11 +100,14 @@ function firstFilesPreload(): Plugin {
         const pages = Object.fromEntries(Object.entries(FIRST_FILES).map(([route, { page, photo: wide, phonePhoto }]) =>
           [route, { s: scripts(`/src/pages/${page}.tsx`), w: photo(wide), n: photo(phonePhoto ?? wide) }]));
         const others = { s: scripts("/src/i18n/english/otherScreens.ts"), w: "", n: "" };
-        return [{
-          tag: "script",
-          injectTo: "head-prepend",
-          children: `(function(){var a=${JSON.stringify(pages)},f=a[location.pathname.replace(/^\\/library\\/.+/,"/library").replace(/(.)\\/$/,"$1")]||${JSON.stringify(others)},add=function(r,h){var l=document.createElement("link");l.rel=r;l.href=h;if(r==="preload")l.as="image";else l.crossOrigin="";document.head.appendChild(l)};f.s.forEach(function(h){add("modulepreload",h)});var p=matchMedia("(max-aspect-ratio: 13/20)").matches?f.n:f.w;if(p)add("preload",p)})()`,
-        }];
+        const code = `(function(){var a=${JSON.stringify(pages)},f=a[location.pathname.replace(/^\\/library\\/.+/,"/library").replace(/(.)\\/$/,"$1")]||${JSON.stringify(others)},add=function(r,h){var l=document.createElement("link");l.rel=r;l.href=h;if(r==="preload")l.as="image";else l.crossOrigin="";document.head.appendChild(l)};f.s.forEach(function(h){add("modulepreload",h)});var p=matchMedia("(max-aspect-ratio: 13/20)").matches?f.n:f.w;if(p)add("preload",p)})()`;
+        // After the charset and viewport lines, never before them: browsers look
+        // for the charset in the first 1,024 bytes, and simple site checkers that
+        // read only the start of a page reported it as not made for phones.
+        const viewport = /<meta name="viewport"[^>]*>/.exec(html);
+        if (!viewport) throw new Error("index.html has no viewport line");
+        const end = viewport.index + viewport[0].length;
+        return `${html.slice(0, end)}\n    <script>${code}</script>${html.slice(end)}`;
       },
     },
   };
