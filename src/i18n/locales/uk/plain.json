@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Сигнали безпеки: {{number}}",
   "No warnings yet.": "Попереджень поки немає.",
   "Their therapist looks after these.": "Цим займається їхній терапевт.",
-  "Give {{name}} another warning?": "Надати {{name}} ще одне попередження?",
   "Give the warning": "Надати попередження",
   "Ask about your numbers": "Запитати про ваші цифри",
   "How people found you": "Як люди вас знайшли",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Безпорадність",
   "Exhaustion": "Виснаження",
   "Resentment": "Образа",
-  "Numbness": "Заціпеніння"
+  "Numbness": "Заціпеніння",
+  "Paid monthly": "Щомісячна оплата",
+  "Number of people": "Кількість людей",
+  "Secure payment by Stripe. Change or cancel any time.": "Безпечна оплата через Stripe. Змінити або скасувати можна будь-коли.",
+  "Room for {{number}} more": "Вільних місць: {{number}}",
+  "Give {{name}} a warning?": "Винести попередження користувачу {{name}}?"
 }

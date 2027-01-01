@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Turvallisuusilmoituksia: {{number}}",
   "No warnings yet.": "Ei vielä varoituksia.",
   "Their therapist looks after these.": "Heidän terapeuttinsa huolehtii näistä.",
-  "Give {{name}} another warning?": "Annetaanko käyttäjälle {{name}} uusi varoitus?",
   "Give the warning": "Anna varoitus",
   "Ask about your numbers": "Kysy luvuistasi",
   "How people found you": "Miten sinut löydettiin",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Avuttomuus",
   "Exhaustion": "Uupumus",
   "Resentment": "Katkeruus",
-  "Numbness": "Turtumus"
+  "Numbness": "Turtumus",
+  "Paid monthly": "Maksu kuukausittain",
+  "Number of people": "Henkilömäärä",
+  "Secure payment by Stripe. Change or cancel any time.": "Turvallinen maksu Stripen kautta. Muuta tai peru milloin tahansa.",
+  "Room for {{number}} more": "Tilaa vielä: {{number}}",
+  "Give {{name}} a warning?": "Annetaanko varoitus käyttäjälle {{name}}?"
 }

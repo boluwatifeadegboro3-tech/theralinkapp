@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Àmì ààbò: {{number}}",
   "No warnings yet.": "Kò tíì sí ìkìlọ̀.",
   "Their therapist looks after these.": "Oníṣègùn wọn ń bójú tó àwọn wọ̀nyí.",
-  "Give {{name}} another warning?": "Ṣé kí a fún {{name}} ní ìkìlọ̀ mìíràn?",
   "Give the warning": "Fún ní ìkìlọ̀",
   "Ask about your numbers": "Béèrè nípa àwọn nọ́ńbà rẹ",
   "How people found you": "Bí àwọn ènìyàn ṣe rí ọ",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Àìlólùrànlọ́wọ́",
   "Exhaustion": "Àárẹ̀ púpọ̀",
   "Resentment": "Ìbínú inú",
-  "Numbness": "Àìní ìmọ̀lára"
+  "Numbness": "Àìní ìmọ̀lára",
+  "Paid monthly": "Ìsanwó oṣooṣù",
+  "Number of people": "Iye ènìyàn",
+  "Secure payment by Stripe. Change or cancel any time.": "Ìsanwó tó ní ààbò láti ọwọ́ Stripe. Yí i padà tàbí fagilé e nígbàkigbà.",
+  "Room for {{number}} more": "Ààyè wà fún ènìyàn {{number}} sí i",
+  "Give {{name}} a warning?": "Ṣé kí a kìlọ̀ fún {{name}}?"
 }

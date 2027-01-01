@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Alertas de segurança: {{number}}",
   "No warnings yet.": "Ainda não há avisos.",
   "Their therapist looks after these.": "O respetivo terapeuta trata destes.",
-  "Give {{name}} another warning?": "Dar outro aviso a {{name}}?",
   "Give the warning": "Dar o aviso",
   "Ask about your numbers": "Pergunte sobre os seus números",
   "How people found you": "Como as pessoas o encontraram",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Impotência",
   "Exhaustion": "Exaustão",
   "Resentment": "Ressentimento",
-  "Numbness": "Entorpecimento"
+  "Numbness": "Entorpecimento",
+  "Paid monthly": "Pagamento mensal",
+  "Number of people": "Número de pessoas",
+  "Secure payment by Stripe. Change or cancel any time.": "Pagamento seguro através da Stripe. Altere ou cancele quando quiser.",
+  "Room for {{number}} more": "Ainda há lugar para mais {{number}}",
+  "Give {{name}} a warning?": "Dar um aviso a {{name}}?"
 }

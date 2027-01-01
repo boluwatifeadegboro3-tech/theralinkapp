@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Cờ an toàn: {{number}}",
   "No warnings yet.": "Chưa có cảnh báo nào.",
   "Their therapist looks after these.": "Nhà trị liệu của họ đang lo những mục này.",
-  "Give {{name}} another warning?": "Gửi thêm một cảnh báo cho {{name}}?",
   "Give the warning": "Gửi cảnh báo",
   "Ask about your numbers": "Hỏi về các con số của bạn",
   "How people found you": "Mọi người tìm thấy bạn thế nào",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Bất lực",
   "Exhaustion": "Kiệt sức",
   "Resentment": "Oán giận",
-  "Numbness": "Tê liệt cảm xúc"
+  "Numbness": "Tê liệt cảm xúc",
+  "Paid monthly": "Thanh toán hằng tháng",
+  "Number of people": "Số người",
+  "Secure payment by Stripe. Change or cancel any time.": "Thanh toán an toàn qua Stripe. Thay đổi hoặc hủy bất cứ lúc nào.",
+  "Room for {{number}} more": "Còn chỗ cho {{number}} người nữa",
+  "Give {{name}} a warning?": "Cảnh cáo {{name}}?"
 }

@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Alamun tsaro: {{number}}",
   "No warnings yet.": "Babu gargaɗi tukuna.",
   "Their therapist looks after these.": "Mai ba su magani ne ke kula da waɗannan.",
-  "Give {{name}} another warning?": "A ba {{name}} wani gargaɗi?",
   "Give the warning": "Ba da gargaɗin",
   "Ask about your numbers": "Yi tambaya game da lambobinka",
   "How people found you": "Yadda mutane suka same ka",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Rashin mafita",
   "Exhaustion": "Gajiya matuƙa",
   "Resentment": "Jin haushi",
-  "Numbness": "Rashin jin komai"
+  "Numbness": "Rashin jin komai",
+  "Paid monthly": "Biya duk wata",
+  "Number of people": "Adadin mutane",
+  "Secure payment by Stripe. Change or cancel any time.": "Biya mai tsaro ta Stripe. Canja ko soke a kowane lokaci.",
+  "Room for {{number}} more": "Akwai wuri don ƙarin {{number}}",
+  "Give {{name}} a warning?": "A yi wa {{name}} gargaɗi?"
 }

@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Sikkerhetsvarsler: {{number}}",
   "No warnings yet.": "Ingen advarsler ennå.",
   "Their therapist looks after these.": "Terapeuten deres tar seg av disse.",
-  "Give {{name}} another warning?": "Gi {{name}} en advarsel til?",
   "Give the warning": "Gi advarselen",
   "Ask about your numbers": "Spør om tallene dine",
   "How people found you": "Slik fant folk deg",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Hjelpeløshet",
   "Exhaustion": "Utmattelse",
   "Resentment": "Bitterhet",
-  "Numbness": "Nummenhet"
+  "Numbness": "Nummenhet",
+  "Paid monthly": "Månedlig betaling",
+  "Number of people": "Antall personer",
+  "Secure payment by Stripe. Change or cancel any time.": "Sikker betaling med Stripe. Endre eller avslutt når som helst.",
+  "Room for {{number}} more": "Plass til {{number}} til",
+  "Give {{name}} a warning?": "Gi {{name}} en advarsel?"
 }

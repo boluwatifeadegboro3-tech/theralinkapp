@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "התראות בטיחות: {{number}}",
   "No warnings yet.": "אין עדיין אזהרות.",
   "Their therapist looks after these.": "המטפל שלהם מטפל באלה.",
-  "Give {{name}} another warning?": "לתת ל-{{name}} אזהרה נוספת?",
   "Give the warning": "מתן האזהרה",
   "Ask about your numbers": "שאלות על המספרים שלך",
   "How people found you": "איך אנשים מצאו אותך",
@@ -5851,5 +5850,10 @@
   "Helplessness": "חוסר אונים",
   "Exhaustion": "תשישות",
   "Resentment": "טינה",
-  "Numbness": "קהות"
+  "Numbness": "קהות",
+  "Paid monthly": "תשלום חודשי",
+  "Number of people": "מספר האנשים",
+  "Secure payment by Stripe. Change or cancel any time.": "תשלום מאובטח דרך Stripe. אפשר לשנות או לבטל בכל עת.",
+  "Room for {{number}} more": "יש מקום לעוד {{number}}",
+  "Give {{name}} a warning?": "לתת אזהרה ל-{{name}}?"
 }

@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "নিরাপত্তা সতর্কসংকেত: {{number}}",
   "No warnings yet.": "এখনও কোনো সতর্কতা নেই।",
   "Their therapist looks after these.": "তাঁদের থেরাপিস্ট এগুলো দেখছেন।",
-  "Give {{name}} another warning?": "{{name}}-কে আরেকটি সতর্কতা দেবেন?",
   "Give the warning": "সতর্কতা দিন",
   "Ask about your numbers": "আপনার সংখ্যাগুলো নিয়ে জিজ্ঞাসা করুন",
   "How people found you": "মানুষ কীভাবে আপনাকে পেয়েছে",
@@ -5851,5 +5850,10 @@
   "Helplessness": "অসহায়ত্ব",
   "Exhaustion": "ক্লান্তি",
   "Resentment": "ক্ষোভ",
-  "Numbness": "অসাড়তা"
+  "Numbness": "অসাড়তা",
+  "Paid monthly": "মাসে মাসে পেমেন্ট",
+  "Number of people": "মানুষের সংখ্যা",
+  "Secure payment by Stripe. Change or cancel any time.": "Stripe-এর মাধ্যমে নিরাপদ পেমেন্ট। যেকোনো সময় বদলান বা বাতিল করুন।",
+  "Room for {{number}} more": "আরও {{number}} জনের জায়গা আছে",
+  "Give {{name}} a warning?": "{{name}}-কে সতর্ক করবেন?"
 }

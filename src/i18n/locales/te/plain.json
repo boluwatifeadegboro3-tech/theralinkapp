@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "భద్రతా సూచనలు: {{number}}",
   "No warnings yet.": "ఇంకా హెచ్చరికలు లేవు.",
   "Their therapist looks after these.": "వీటిని వారి థెరపిస్ట్ చూసుకుంటున్నారు.",
-  "Give {{name}} another warning?": "{{name}} కు మరో హెచ్చరిక ఇవ్వాలా?",
   "Give the warning": "హెచ్చరిక ఇవ్వండి",
   "Ask about your numbers": "మీ సంఖ్యల గురించి అడగండి",
   "How people found you": "ప్రజలు మిమ్మల్ని ఎలా కనుగొన్నారు",
@@ -5851,5 +5850,10 @@
   "Helplessness": "నిస్సహాయత",
   "Exhaustion": "అలసట",
   "Resentment": "మనసులో చేదు",
-  "Numbness": "మొద్దుబారిన భావన"
+  "Numbness": "మొద్దుబారిన భావన",
+  "Paid monthly": "నెలవారీ చెల్లింపు",
+  "Number of people": "వ్యక్తుల సంఖ్య",
+  "Secure payment by Stripe. Change or cancel any time.": "Stripe ద్వారా సురక్షిత చెల్లింపు. ఎప్పుడైనా మార్చండి లేదా రద్దు చేయండి.",
+  "Room for {{number}} more": "మరో {{number}} మందికి చోటు ఉంది",
+  "Give {{name}} a warning?": "{{name}} కు హెచ్చరిక ఇవ్వాలా?"
 }

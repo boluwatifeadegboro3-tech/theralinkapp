@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "安全に関する通知：{{number}}",
   "No warnings yet.": "警告はまだありません。",
   "Their therapist looks after these.": "担当のセラピストが対応しています。",
-  "Give {{name}} another warning?": "{{name}}さんにもう一度警告しますか？",
   "Give the warning": "警告を出す",
   "Ask about your numbers": "数字について質問する",
   "How people found you": "見つけてもらったきっかけ",
@@ -5851,5 +5850,10 @@
   "Helplessness": "無力感",
   "Exhaustion": "疲れ果てた感じ",
   "Resentment": "わだかまり",
-  "Numbness": "何も感じない"
+  "Numbness": "何も感じない",
+  "Paid monthly": "月払い",
+  "Number of people": "人数",
+  "Secure payment by Stripe. Change or cancel any time.": "Stripeによる安全な決済です。変更も解約もいつでもできます。",
+  "Room for {{number}} more": "あと{{number}}人参加できます",
+  "Give {{name}} a warning?": "{{name}}さんに警告しますか？"
 }

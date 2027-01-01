@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "هشدارهای ایمنی: {{number}}",
   "No warnings yet.": "هنوز هشداری نیست.",
   "Their therapist looks after these.": "درمانگرشان به این موارد رسیدگی می‌کند.",
-  "Give {{name}} another warning?": "هشدار دیگری به {{name}} داده شود؟",
   "Give the warning": "دادن هشدار",
   "Ask about your numbers": "دربارهٔ آمارتان بپرسید",
   "How people found you": "مردم چطور شما را پیدا کردند",
@@ -5851,5 +5850,10 @@
   "Helplessness": "ناتوانی",
   "Exhaustion": "خستگی شدید",
   "Resentment": "رنجش",
-  "Numbness": "بی‌حسی"
+  "Numbness": "بی‌حسی",
+  "Paid monthly": "پرداخت ماهانه",
+  "Number of people": "تعداد افراد",
+  "Secure payment by Stripe. Change or cancel any time.": "پرداخت امن با Stripe. هر زمان خواستید تغییر دهید یا لغو کنید.",
+  "Room for {{number}} more": "برای {{number}} نفر دیگر جا هست",
+  "Give {{name}} a warning?": "به {{name}} اخطار داده شود؟"
 }

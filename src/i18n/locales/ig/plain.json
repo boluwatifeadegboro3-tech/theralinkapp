@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Akara nchekwa: {{number}}",
   "No warnings yet.": "Enwebeghị ịdọ aka ná ntị.",
   "Their therapist looks after these.": "Onye na-agwọ ha na-elekọta ndị a.",
-  "Give {{name}} another warning?": "Nye {{name}} ịdọ aka ná ntị ọzọ?",
   "Give the warning": "Nye ịdọ aka ná ntị",
   "Ask about your numbers": "Jụọ maka ọnụọgụ gị",
   "How people found you": "Otu ndị mmadụ si chọta gị",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Enweghị ike ime ihe",
   "Exhaustion": "Ike ọgwụgwụ",
   "Resentment": "Iwe n'obi",
-  "Numbness": "Enweghị mmetụta"
+  "Numbness": "Enweghị mmetụta",
+  "Paid monthly": "Ịkwụ ụgwọ kwa ọnwa",
+  "Number of people": "Ọnụọgụ ndị mmadụ",
+  "Secure payment by Stripe. Change or cancel any time.": "Ịkwụ ụgwọ nchekwa site na Stripe. Gbanwee ma ọ bụ kagbuo mgbe ọ bụla.",
+  "Room for {{number}} more": "Ohere dị maka {{number}} ọzọ",
+  "Give {{name}} a warning?": "Nye {{name}} ịdọ aka ná ntị?"
 }

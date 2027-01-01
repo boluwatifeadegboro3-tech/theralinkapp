@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Mga babala sa kaligtasan: {{number}}",
   "No warnings yet.": "Wala pang babala.",
   "Their therapist looks after these.": "Ang kanilang therapist ang nag-aasikaso nito.",
-  "Give {{name}} another warning?": "Bigyan si {{name}} ng isa pang babala?",
   "Give the warning": "Ibigay ang babala",
   "Ask about your numbers": "Magtanong tungkol sa iyong mga numero",
   "How people found you": "Paano ka natagpuan ng mga tao",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Kawalan ng magawa",
   "Exhaustion": "Sobrang pagod",
   "Resentment": "Hinanakit",
-  "Numbness": "Pamamanhid"
+  "Numbness": "Pamamanhid",
+  "Paid monthly": "Buwanang bayad",
+  "Number of people": "Bilang ng tao",
+  "Secure payment by Stripe. Change or cancel any time.": "Ligtas na bayad sa Stripe. Baguhin o kanselahin kahit kailan.",
+  "Room for {{number}} more": "May lugar pa para sa {{number}}",
+  "Give {{name}} a warning?": "Bigyan ng babala si {{name}}?"
 }

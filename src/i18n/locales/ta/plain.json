@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "பாதுகாப்பு அறிகுறிகள்: {{number}}",
   "No warnings yet.": "இதுவரை எச்சரிக்கைகள் இல்லை.",
   "Their therapist looks after these.": "இவற்றை அவர்களின் சிகிச்சையாளர் கவனிக்கிறார்.",
-  "Give {{name}} another warning?": "{{name}} அவர்களுக்கு மற்றொரு எச்சரிக்கை வழங்கவா?",
   "Give the warning": "எச்சரிக்கை வழங்கு",
   "Ask about your numbers": "உங்கள் எண்களைப் பற்றிக் கேளுங்கள்",
   "How people found you": "மக்கள் உங்களை எப்படிக் கண்டார்கள்",
@@ -5851,5 +5850,10 @@
   "Helplessness": "உதவியற்ற நிலை",
   "Exhaustion": "களைப்பு",
   "Resentment": "மனக்கசப்பு",
-  "Numbness": "மரத்துப்போன உணர்வு"
+  "Numbness": "மரத்துப்போன உணர்வு",
+  "Paid monthly": "மாதந்தோறும் கட்டணம்",
+  "Number of people": "நபர்களின் எண்ணிக்கை",
+  "Secure payment by Stripe. Change or cancel any time.": "Stripe வழியாகப் பாதுகாப்பான கட்டணம். எப்போது வேண்டுமானாலும் மாற்றலாம் அல்லது ரத்து செய்யலாம்.",
+  "Room for {{number}} more": "மேலும் {{number}} பேருக்கு இடம் உள்ளது",
+  "Give {{name}} a warning?": "{{name}} என்பவருக்கு எச்சரிக்கை கொடுக்கவா?"
 }

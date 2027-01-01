@@ -29,11 +29,11 @@ const getOrganizationTypes = (t: TFunction) => [
 ];
 
 const getSeatOptions = (t: TFunction): Array<{ value: number | 'custom' | 'contact'; label: string; price: number | null }> => [
-  { value: 10, label: t('setupPage.seats', { count: 10 }), price: 99 },
-  { value: 25, label: t('setupPage.seats', { count: 25 }), price: 199 },
-  { value: 50, label: t('setupPage.seats', { count: 50 }), price: 349 },
-  { value: 100, label: t('setupPage.seats', { count: 100 }), price: 599 },
-  { value: 250, label: t('setupPage.seats', { count: 250 }), price: 1299 },
+  { value: 10, label: t('setupPage.nPeople', { count: 10 }), price: 99 },
+  { value: 25, label: t('setupPage.nPeople', { count: 25 }), price: 199 },
+  { value: 50, label: t('setupPage.nPeople', { count: 50 }), price: 349 },
+  { value: 100, label: t('setupPage.nPeople', { count: 100 }), price: 599 },
+  { value: 250, label: t('setupPage.nPeople', { count: 250 }), price: 1299 },
   { value: 'custom', label: t('setupPage.customSeats'), price: null },
   { value: 'contact', label: t('setupPage.needMoreContactUs'), price: null },
 ];
@@ -478,7 +478,7 @@ export default function EnterpriseSetup() {
               </p>
             )}
 
-            <h2 id="seat-label" className={sectionLabel}>{t('setupPage.chooseSeatsMonthly', 'Choose seats · monthly')}</h2>
+            <h2 id="seat-label" className={sectionLabel}>{say('Paid monthly')}</h2>
             <div role="radiogroup" aria-labelledby="seat-label" className={`${card} divide-y divide-border/60`}>
               {STANDARD.map((o) => {
                 const on = seatCount === o.value;
@@ -504,7 +504,7 @@ export default function EnterpriseSetup() {
 
             {seatCount === 'custom' && (
               <div className="mt-3 rounded-[20px] border border-border/70 bg-card px-4 py-3.5">
-                <label htmlFor="customSeats" className="block text-[12.5px] text-muted-foreground">{t('setupPage.numberOfSeats')}</label>
+                <label htmlFor="customSeats" className="block text-[12.5px] text-muted-foreground">{say('Number of people')}</label>
                 <div className="mt-1 flex items-center gap-3">
                   <Input
                     id="customSeats"
@@ -534,7 +534,7 @@ export default function EnterpriseSetup() {
                 <><BrandLoader className="mr-2 h-4 w-4" />{isAdmin ? t('setupPage.creating') : t('setupPage.processing')}</>
               ) : isAdmin ? t('setupPage.createFreeOrg') : t('setupPage.continueWithPrice', 'Continue to payment · {{price}} a month', { price: money(selectedPrice) })}
             </Button>
-            {!isAdmin && <p className="mt-2 text-center text-[12.5px] text-muted-foreground">{t('setupPage.stripeNote', 'Secure payment by Stripe. Add seats or cancel any time.')}</p>}
+            {!isAdmin && <p className="mt-2 text-center text-[12.5px] text-muted-foreground">{say('Secure payment by Stripe. Change or cancel any time.')}</p>}
             <a href="mailto:info@theralinkapp.me?subject=Organisation%20enquiry" className="mt-4 block text-center text-[14px] font-semibold text-forest hover:underline">
               {t('setupPage.moreThanMax', 'More than {{max}} people? Talk to us', { max: MAX_CUSTOM_SEATS.toLocaleString('en-GB') })}
             </a>

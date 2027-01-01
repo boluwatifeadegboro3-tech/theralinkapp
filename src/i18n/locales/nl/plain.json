@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Veiligheidsmeldingen: {{number}}",
   "No warnings yet.": "Nog geen waarschuwingen.",
   "Their therapist looks after these.": "Hun therapeut zorgt hiervoor.",
-  "Give {{name}} another warning?": "{{name}} nog een waarschuwing geven?",
   "Give the warning": "Waarschuwing geven",
   "Ask about your numbers": "Vraag naar je cijfers",
   "How people found you": "Hoe mensen je vonden",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Machteloosheid",
   "Exhaustion": "Uitputting",
   "Resentment": "Wrok",
-  "Numbness": "Verdoofdheid"
+  "Numbness": "Verdoofdheid",
+  "Paid monthly": "Maandelijks betalen",
+  "Number of people": "Aantal mensen",
+  "Secure payment by Stripe. Change or cancel any time.": "Veilig betalen via Stripe. Wijzig of zeg op wanneer je wilt.",
+  "Room for {{number}} more": "Nog plek voor {{number}}",
+  "Give {{name}} a warning?": "{{name}} een waarschuwing geven?"
 }

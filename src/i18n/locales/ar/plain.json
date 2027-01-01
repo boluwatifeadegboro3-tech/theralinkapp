@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "تنبيهات السلامة: {{number}}",
   "No warnings yet.": "لا توجد تحذيرات بعد.",
   "Their therapist looks after these.": "معالجهم يتولى هذه.",
-  "Give {{name}} another warning?": "هل تريد إعطاء {{name}} تحذيرًا آخر؟",
   "Give the warning": "إعطاء التحذير",
   "Ask about your numbers": "اسأل عن أرقامك",
   "How people found you": "كيف وجدك الناس",
@@ -5851,5 +5850,10 @@
   "Helplessness": "العجز",
   "Exhaustion": "الإنهاك",
   "Resentment": "الاستياء",
-  "Numbness": "الخدر"
+  "Numbness": "الخدر",
+  "Paid monthly": "الدفع شهريًا",
+  "Number of people": "عدد الأشخاص",
+  "Secure payment by Stripe. Change or cancel any time.": "دفع آمن عبر Stripe. يمكنك التغيير أو الإلغاء في أي وقت.",
+  "Room for {{number}} more": "يتسع لـ {{number}} آخرين",
+  "Give {{name}} a warning?": "توجيه تحذير إلى {{name}}؟"
 }

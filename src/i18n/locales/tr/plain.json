@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Güvenlik işaretleri: {{number}}",
   "No warnings yet.": "Henüz uyarı yok.",
   "Their therapist looks after these.": "Bunlarla kendi terapistleri ilgileniyor.",
-  "Give {{name}} another warning?": "{{name}} adlı kişiye bir uyarı daha verilsin mi?",
   "Give the warning": "Uyarıyı ver",
   "Ask about your numbers": "Sayılarınız hakkında sorun",
   "How people found you": "İnsanlar sizi nasıl buldu",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Çaresizlik",
   "Exhaustion": "Tükenmişlik",
   "Resentment": "İçerleme",
-  "Numbness": "Hissizlik"
+  "Numbness": "Hissizlik",
+  "Paid monthly": "Aylık ödeme",
+  "Number of people": "Kişi sayısı",
+  "Secure payment by Stripe. Change or cancel any time.": "Stripe ile güvenli ödeme. İstediğiniz zaman değiştirin veya iptal edin.",
+  "Room for {{number}} more": "{{number}} kişilik daha yer var",
+  "Give {{name}} a warning?": "{{name}} uyarılsın mı?"
 }

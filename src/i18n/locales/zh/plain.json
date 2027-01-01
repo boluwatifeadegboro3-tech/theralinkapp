@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "安全提示：{{number}}",
   "No warnings yet.": "还没有警告。",
   "Their therapist looks after these.": "这些由他们的治疗师负责。",
-  "Give {{name}} another warning?": "再给 {{name}} 一次警告？",
   "Give the warning": "发出警告",
   "Ask about your numbers": "询问你的数据",
   "How people found you": "人们如何找到你",
@@ -5851,5 +5850,10 @@
   "Helplessness": "无助",
   "Exhaustion": "疲惫",
   "Resentment": "怨气",
-  "Numbness": "麻木"
+  "Numbness": "麻木",
+  "Paid monthly": "按月付款",
+  "Number of people": "人数",
+  "Secure payment by Stripe. Change or cancel any time.": "通过 Stripe 安全付款。可随时更改或取消。",
+  "Room for {{number}} more": "还可加入 {{number}} 人",
+  "Give {{name}} a warning?": "要警告 {{name}} 吗？"
 }

@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Tanda keselamatan: {{number}}",
   "No warnings yet.": "Belum ada amaran.",
   "Their therapist looks after these.": "Ahli terapi mereka menguruskan ini.",
-  "Give {{name}} another warning?": "Beri {{name}} satu lagi amaran?",
   "Give the warning": "Beri amaran",
   "Ask about your numbers": "Tanya tentang angka anda",
   "How people found you": "Cara orang menemui anda",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Rasa tidak berdaya",
   "Exhaustion": "Keletihan",
   "Resentment": "Rasa terkilan",
-  "Numbness": "Kebas"
+  "Numbness": "Kebas",
+  "Paid monthly": "Bayaran bulanan",
+  "Number of people": "Bilangan orang",
+  "Secure payment by Stripe. Change or cancel any time.": "Bayaran selamat melalui Stripe. Ubah atau batalkan bila-bila masa.",
+  "Room for {{number}} more": "Ada ruang untuk {{number}} orang lagi",
+  "Give {{name}} a warning?": "Beri amaran kepada {{name}}?"
 }

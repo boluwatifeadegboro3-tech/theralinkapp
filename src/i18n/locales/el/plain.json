@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Επισημάνσεις ασφάλειας: {{number}}",
   "No warnings yet.": "Καμία προειδοποίηση ακόμη.",
   "Their therapist looks after these.": "Τα φροντίζει ο θεραπευτής τους.",
-  "Give {{name}} another warning?": "Να δοθεί άλλη μια προειδοποίηση στο άτομο {{name}};",
   "Give the warning": "Δώστε την προειδοποίηση",
   "Ask about your numbers": "Ρωτήστε για τους αριθμούς σας",
   "How people found you": "Πώς σας βρήκαν",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Αδυναμία",
   "Exhaustion": "Εξάντληση",
   "Resentment": "Πικρία",
-  "Numbness": "Μούδιασμα"
+  "Numbness": "Μούδιασμα",
+  "Paid monthly": "Μηνιαία πληρωμή",
+  "Number of people": "Αριθμός ατόμων",
+  "Secure payment by Stripe. Change or cancel any time.": "Ασφαλής πληρωμή μέσω Stripe. Αλλάξτε ή ακυρώστε όποτε θέλετε.",
+  "Room for {{number}} more": "Χώρος για {{number}} ακόμη",
+  "Give {{name}} a warning?": "Να δοθεί προειδοποίηση στον χρήστη {{name}};"
 }

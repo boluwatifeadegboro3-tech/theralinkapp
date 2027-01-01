@@ -5651,7 +5651,6 @@
   "Safety flags: {{number}}": "Alama za usalama: {{number}}",
   "No warnings yet.": "Hakuna maonyo bado.",
   "Their therapist looks after these.": "Mtaalamu wao anashughulikia haya.",
-  "Give {{name}} another warning?": "Umpe {{name}} onyo lingine?",
   "Give the warning": "Toa onyo",
   "Ask about your numbers": "Uliza kuhusu takwimu zako",
   "How people found you": "Jinsi watu walivyokupata",
@@ -5851,5 +5850,10 @@
   "Helplessness": "Kukosa la kufanya",
   "Exhaustion": "Uchovu mkubwa",
   "Resentment": "Kinyongo",
-  "Numbness": "Ganzi ya hisia"
+  "Numbness": "Ganzi ya hisia",
+  "Paid monthly": "Malipo ya kila mwezi",
+  "Number of people": "Idadi ya watu",
+  "Secure payment by Stripe. Change or cancel any time.": "Malipo salama kupitia Stripe. Badilisha au ghairi wakati wowote.",
+  "Room for {{number}} more": "Nafasi ya watu {{number}} zaidi",
+  "Give {{name}} a warning?": "Umpe {{name}} onyo?"
 }
