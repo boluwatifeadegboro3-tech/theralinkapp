@@ -1828,25 +1828,12 @@
   "coldReset": {
     "toastLoggedTitle": "Direkodkan",
     "toastLogFailedTitle": "Tidak dapat merekodkan ini. Set semula anda tetap dikira, tetapi kami tidak dapat menyimpannya",
-    "howToSummary": "Sesuatu yang sejuk pada kulit boleh memperlahankan jantung dan mengurangkan ketegangan. Tiga langkah; ketik \"Langkah seterusnya\" untuk beralih lebih awal.",
-    "howToSteps": [
-      "Percikkan atau pegang sesuatu yang sejuk pada muka atau pergelangan tangan anda sepanjang masa langkah itu.",
-      "Gunakan \"Langkah seterusnya\" untuk beralih lebih awal, atau biarkan pemasa tamat. Kedua-duanya akan menggerakkan anda ke hadapan.",
-      "Selepas langkah terakhir, perhatikan nafas anda sebelum mengetik \"Saya sudah selesai\"."
-    ],
     "caution": "Langkau langkah sejuk jika anda mempunyai penyakit jantung, tekanan darah rendah, gangguan pemakanan atau keadaan yang terjejas oleh kesejukan, melainkan doktor anda mengatakan ia selamat. Langkah 3 sesuai untuk semua orang.",
     "intro": "Air sejuk boleh memperlahankan jantung dan mengurangkan ketegangan. Tiga langkah, kira-kira dua minit."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Tidak dapat menyimpan ini. Ia tetap dikira, tetapi kami tidak dapat merekodkannya",
-    "oneWordPlaceholder": "Satu perkataan",
-    "howToSummary": "Menamakan perasaan membantunya reda. Pilih satu perkataan, berhenti seketika, kemudian katakan bagaimana rasanya.",
-    "howToSteps": [
-      "Ketik salah satu perkataan yang dicadangkan, atau taip sendiri.",
-      "Sebutkan ayat itu kepada diri sendiri dan biarkan perkataan itu ada tanpa cuba membetulkannya.",
-      "Tunggu jeda yang singkat itu, atau ketik \"Langkau jeda\" jika anda bersedia lebih awal.",
-      "Ketik \"Saya sudah selesai\" untuk tamat, atau \"Namakan sesuatu yang lain\" untuk mencuba perkataan lain."
-    ]
+    "oneWordPlaceholder": "Satu perkataan"
   },
   "changeReadiness": {
     "title": "Lembaran Kerja Kesediaan Berubah",
@@ -2071,13 +2058,6 @@
     "useAnotherTechnique": "Gunakan teknik lain",
     "toastSaved": "Sesi TIPP disimpan",
     "toastSaveFailed": "Tidak dapat menyimpan. Cuba lagi",
-    "howToSummary": "Pilih satu teknik dan ikut sehingga habis.",
-    "howToSteps": [
-      "Pilih teknik yang sesuai dengan apa yang ada pada anda sekarang.",
-      "Nilaikan sejauh mana kuatnya perasaan itu sebelum anda mula.",
-      "Ikuti langkah-langkah bagi teknik itu.",
-      "Nilaikan intensitinya sekali lagi selepas itu untuk melihat apa yang berubah."
-    ],
     "breatheIn": "Tarik nafas",
     "breatheHold": "Tahan",
     "breatheOut": "Hembus nafas"

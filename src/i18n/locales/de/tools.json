@@ -1984,13 +1984,6 @@
     "useAnotherTechnique": "Eine andere Technik verwenden",
     "toastSaved": "TIPP-Sitzung gespeichert",
     "toastSaveFailed": "Konnte nicht gespeichert werden. versuchen Sie es erneut",
-    "howToSummary": "Wählen Sie eine Technik und führen Sie sie durch.",
-    "howToSteps": [
-      "Wähle die Technik, die zu dem passt, was dir gerade zur Verfügung steht.",
-      "Bewerte, wie intensiv das Gefühl ist, bevor du beginnst.",
-      "Folge den Schritten für diese Technik.",
-      "Bewerte die Intensität danach erneut, um zu sehen, was sich verändert hat."
-    ],
     "breatheIn": "Einatmen",
     "breatheHold": "Halten",
     "breatheOut": "Ausatmen"
@@ -2271,25 +2264,12 @@
   "coldReset": {
     "toastLoggedTitle": "Protokolliert",
     "toastLogFailedTitle": "Konnte dies nicht protokollieren — dein Reset zählt trotzdem, aber wir konnten es nicht speichern",
-    "howToSummary": "Etwas Kaltes auf der Haut kann deinen Herzschlag verlangsamen und die Spitze nehmen. Drei Schritte; tippe auf „Nächster Schritt“, um früher weiterzugehen.",
-    "howToSteps": [
-      "Spritze oder halte etwas Kaltes an dein Gesicht oder Handgelenk, solange der Schritt dauert.",
-      "Nutze „Next step“, um vorzeitig weiterzugehen, oder lass den Timer ablaufen — beides bringt dich weiter.",
-      "Nimm nach dem letzten Schritt deinen Atem wahr, bevor du auf „I'm done“ tippst."
-    ],
     "caution": "Lass die Kälteschritte aus, wenn du eine Herzerkrankung, niedrigen Blutdruck, eine Essstörung oder eine durch Kälte beeinflusste Erkrankung hast, außer deine Ärztin oder dein Arzt sagt, dass es sicher ist. Schritt 3 geht für alle.",
     "intro": "Kühles Wasser kann deinen Herzschlag verlangsamen und die Spitze nehmen. Drei Schritte, etwa zwei Minuten."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Konnte dies nicht speichern — es zählt trotzdem, aber wir konnten es nicht erfassen",
-    "oneWordPlaceholder": "Ein Wort",
-    "howToSummary": "Ein Gefühl zu benennen hilft, dass es sich legt. Wähle ein Wort, halte inne und sag dann, wie es sich anfühlt.",
-    "howToSteps": [
-      "Tippe auf eines der vorgeschlagenen Wörter oder schreibe dein eigenes.",
-      "Sag dir den Satz und lass das Wort da sein, ohne es zu reparieren.",
-      "Warte die kurze Pause ab, oder tippe auf „Skip the pause“, wenn du früher bereit bist.",
-      "Tippe auf „I'm done“, um fertig zu sein, oder auf „Name something else“, um ein anderes Wort zu versuchen."
-    ]
+    "oneWordPlaceholder": "Ein Wort"
   },
   "saveAsMoment": {
     "button": "In eine Moment-Reflexion verwandeln",

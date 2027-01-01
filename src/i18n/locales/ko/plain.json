@@ -4492,7 +4492,7 @@
   "Relationships": "관계",
   "Trauma": "트라우마",
   "Stress": "스트레스",
-  "Grief": "슬픔",
+  "Grief": "상실의 아픔",
   "Mentioned on": "언급된 날짜",
   "Mood": "기분",
   "Sleep": "수면",
@@ -5848,5 +5848,10 @@
   "Print": "인쇄",
   "See everything you wrote and did": "내가 쓰고 한 모든 것 보기",
   "A week to get unstuck": "막막함에서 벗어나는 일주일",
-  "Goals you set": "직접 정한 목표"
+  "Goals you set": "직접 정한 목표",
+  "Overwhelm": "벅참",
+  "Helplessness": "무력감",
+  "Exhaustion": "탈진",
+  "Resentment": "억울함",
+  "Numbness": "무감각"
 }

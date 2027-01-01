@@ -65,6 +65,7 @@ const CONTENT: Record<string, Fields> = {
   'src/pages/Toolkit.tsx': { fields: ['kind', 'hint'] },
   'src/pages/ClinicalEvidence.tsx': { fields: ['title', 'body', 'measures', 'why'] },
   'src/pages/MentalHealthApp.tsx': { fields: ['title', 'body'], consts: ['LIMITS'] },
+  'src/pages/tools/NameIt.tsx': { fields: [], consts: ['FEELINGS'] },
   'src/pages/tools/ColdReset.tsx': { fields: ['label', 'detail'] },
   'src/components/toolkit/SkillsPanel.tsx': { fields: ['label'] },
   'src/components/support/TheraModePicker.tsx': { consts: ['CHOSEN'] },

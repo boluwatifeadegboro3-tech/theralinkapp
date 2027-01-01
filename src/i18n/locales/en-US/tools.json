@@ -1769,25 +1769,12 @@
   "coldReset": {
     "toastLoggedTitle": "Logged",
     "toastLogFailedTitle": "Could not log this. Your reset still counts, but we could not save it",
-    "howToSummary": "Something cold on your skin can slow your heart and take the edge off. Three steps; tap \"Next step\" to move on early.",
-    "howToSteps": [
-      "Splash or hold something cold against your face or wrist for the step's full time.",
-      "Use \"Next step\" to move on early, or let the timer run out. Either way advances you.",
-      "After the last step, notice your breath before tapping \"I'm done\"."
-    ],
     "caution": "Skip the cold steps if you have a heart condition, low blood pressure, an eating disorder or a condition affected by cold, unless your doctor says it is safe. Step 3 works for everyone.",
     "intro": "Cool water can slow your heart and take the edge off. Three steps, about two minutes."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Could not save this. It still counts, but we could not record it",
-    "oneWordPlaceholder": "One word",
-    "howToSummary": "Naming a feeling helps it settle. Pick a word, pause, then say how it feels.",
-    "howToSteps": [
-      "Tap one of the suggested words, or type your own.",
-      "Say the sentence to yourself and let the word be there without trying to fix it.",
-      "Wait out the short pause, or tap \"Skip the pause\" if you're ready sooner.",
-      "Tap \"I'm done\" to finish, or \"Name something else\" to try another word."
-    ]
+    "oneWordPlaceholder": "One word"
   },
   "changeReadiness": {
     "title": "Change Readiness Worksheet",
@@ -1976,7 +1963,7 @@
           "Inhale slowly through your nose for 4 counts.",
           "Hold for 1 count.",
           "Exhale slowly through your mouth for 6 counts.",
-          "The exhale must be longer than the inhale. this activates your parasympathetic system.",
+          "The exhale must be longer than the inhale. This activates your parasympathetic system.",
           "Repeat for at least 2 minutes."
         ]
       },
@@ -1984,7 +1971,7 @@
         "label": "Progressive Muscle Relaxation",
         "tagline": "Release stored tension group by group",
         "steps": [
-          "Start at your feet. tense them as tight as possible for 10 seconds.",
+          "Start at your feet. Tense them as tight as possible for 10 seconds.",
           "Release suddenly and notice the relaxation. Breathe.",
           "Move to your calves, then thighs, then abdomen.",
           "Continue: hands → forearms → shoulders → face.",
@@ -2010,14 +1997,7 @@
     "savedGeneric": "Saved. Consistent practice builds regulation capacity over time.",
     "useAnotherTechnique": "Use another technique",
     "toastSaved": "TIPP session saved",
-    "toastSaveFailed": "Could not save. Try again",
-    "howToSummary": "Pick one technique and follow it through.",
-    "howToSteps": [
-      "Choose the technique that fits what you have available right now.",
-      "Rate how intense the feeling is before you start.",
-      "Follow the steps for that technique.",
-      "Rate the intensity again afterward to see what shifted."
-    ]
+    "toastSaveFailed": "Could not save. Try again"
   },
   "attachmentStylesGuide": {
     "title": "Attachment Styles",

@@ -1828,25 +1828,12 @@
   "coldReset": {
     "toastLoggedTitle": "Kirjattu",
     "toastLogFailedTitle": "Tätä ei voitu kirjata. Palautuksesi lasketaan silti, mutta emme voineet tallentaa sitä",
-    "howToSummary": "Jokin kylmä iholla voi hidastaa sydämen sykettä ja viedä pahimman terän. Kolme vaihetta; napauta \"Seuraava vaihe\" siirtyäksesi eteenpäin aiemmin.",
-    "howToSteps": [
-      "Roiskuta tai pidä jotain kylmää kasvoillasi tai ranteellasi vaiheen koko ajan.",
-      "Käytä \"Seuraava vaihe\" -painiketta siirtyäksesi aiemmin, tai anna ajastimen kulua loppuun. Kumpikin vie sinut eteenpäin.",
-      "Viimeisen vaiheen jälkeen huomaa hengityksesi ennen kuin napautat \"Olen valmis\"."
-    ],
     "caution": "Ohita kylmävaiheet, jos sinulla on sydänsairaus, matala verenpaine, syömishäiriö tai sairaus, johon kylmä vaikuttaa, ellei lääkärisi sano sen olevan turvallista. Vaihe 3 sopii kaikille.",
     "intro": "Viileä vesi voi hidastaa sydämen sykettä ja viedä pahimman terän. Kolme vaihetta, noin kaksi minuuttia."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Tätä ei voitu tallentaa. Se lasketaan silti, mutta emme voineet kirjata sitä",
-    "oneWordPlaceholder": "Yksi sana",
-    "howToSummary": "Tunteen nimeäminen auttaa sitä asettumaan. Valitse sana, pysähdy ja sano sitten, miltä se tuntuu.",
-    "howToSteps": [
-      "Napauta yhtä ehdotetuista sanoista tai kirjoita omasi.",
-      "Sano lause itsellesi ja anna sanan olla läsnä yrittämättä korjata sitä.",
-      "Odota lyhyt tauko loppuun, tai napauta \"Ohita tauko\", jos olet valmis aiemmin.",
-      "Napauta \"Olen valmis\" lopettaaksesi, tai \"Nimeä jotain muuta\" kokeillaksesi toista sanaa."
-    ]
+    "oneWordPlaceholder": "Yksi sana"
   },
   "changeReadiness": {
     "title": "Muutosvalmiuden työkirja",
@@ -2071,13 +2058,6 @@
     "useAnotherTechnique": "Käytä toista tekniikkaa",
     "toastSaved": "TIPP-istunto tallennettu",
     "toastSaveFailed": "Tallentaminen epäonnistui. yritä uudelleen",
-    "howToSummary": "Valitse yksi tekniikka ja tee se loppuun.",
-    "howToSteps": [
-      "Valitse tekniikka, joka sopii siihen, mitä sinulla on juuri nyt käytettävissä.",
-      "Arvioi tunteen voimakkuus ennen aloittamista.",
-      "Seuraa kyseisen tekniikan vaiheita.",
-      "Arvioi voimakkuus uudelleen sen jälkeen nähdäksesi, mikä muuttui."
-    ],
     "breatheIn": "Hengitä sisään",
     "breatheHold": "Pidätä",
     "breatheOut": "Hengitä ulos"

@@ -1828,25 +1828,12 @@
   "coldReset": {
     "toastLoggedTitle": "Loggad",
     "toastLogFailedTitle": "Det gick inte att logga detta. Din återställning räknas fortfarande, men vi kunde inte spara den",
-    "howToSummary": "Något kallt mot huden kan sakta ner hjärtat och ta udden av känslan. Tre steg; tryck på ”Nästa steg” för att gå vidare tidigare.",
-    "howToSteps": [
-      "Skvätt eller håll något kallt mot ditt ansikte eller handled under steget hela tid.",
-      "Använd \"Nästa steg\" för att gå vidare tidigt, eller låt timern räkna ner. Båda sätten för dig vidare.",
-      "Efter det sista steget, lägg märke till din andning innan du trycker \"Jag är klar\"."
-    ],
     "caution": "Hoppa över de kalla stegen om du har ett hjärtproblem, lågt blodtryck, en ätstörning eller ett tillstånd som påverkas av kyla, om inte din läkare säger att det är säkert. Steg 3 fungerar för alla.",
     "intro": "Svalt vatten kan sakta ner hjärtat och ta udden av känslan. Tre steg, ungefär två minuter."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Det gick inte att spara detta. Det räknas fortfarande, men vi kunde inte registrera det",
-    "oneWordPlaceholder": "Ett ord",
-    "howToSummary": "Att sätta namn på en känsla hjälper den att lägga sig. Välj ett ord, pausa och säg sedan hur det känns.",
-    "howToSteps": [
-      "Tryck på ett av de föreslagna orden, eller skriv ditt eget.",
-      "Säg meningen till dig själv och låt ordet vara där utan att försöka fixa det.",
-      "Vänta ut den korta pausen, eller tryck på \"Hoppa över pausen\" om du är redo tidigare.",
-      "Tryck på \"Jag är klar\" för att avsluta, eller \"Namnge något annat\" för att prova ett annat ord."
-    ]
+    "oneWordPlaceholder": "Ett ord"
   },
   "changeReadiness": {
     "title": "Arbetsblad för förändringsberedskap",
@@ -2071,13 +2058,6 @@
     "useAnotherTechnique": "Använd en annan teknik",
     "toastSaved": "TIPP-session sparad",
     "toastSaveFailed": "Det gick inte att spara. försök igen",
-    "howToSummary": "Välj en teknik och följ den hela vägen.",
-    "howToSteps": [
-      "Välj den teknik som passar vad du har tillgängligt just nu.",
-      "Gradera hur intensiv känslan är innan du börjar.",
-      "Följ stegen för den tekniken.",
-      "Gradera intensiteten igen efteråt för att se vad som förändrades."
-    ],
     "breatheIn": "Andas in",
     "breatheHold": "Håll",
     "breatheOut": "Andas ut"

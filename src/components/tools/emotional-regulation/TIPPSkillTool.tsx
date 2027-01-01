@@ -1,21 +1,17 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useRef } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import { Thermometer, Zap, Wind, Waves, ChevronRight, RotateCcw, Save } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { mainButton, quietButton, StepActions } from '@/components/layout/StepParts';
 import { Slider } from '@/components/ui/slider';
-import { supabase } from '@/integrations/supabase/client';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
-import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { BreathingVisual } from '@/components/BreathingVisual';
-import { SoftTransition } from '@/components/transitions/SoftTransition';
-import { CompletionCheck } from '@/components/CompletionCheck';
 import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
+import { StepScreen } from '@/components/tools/real/Parts';
+import { useToolFrame } from '@/components/tools/toolFrame';
+import { cn } from '@/lib/utils';
 
 type TIPPTechnique = 'temperature' | 'intense-exercise' | 'paced-breathing' | 'progressive-muscle';
 type Phase = 'select' | 'pre-rate' | 'active' | 'post-rate' | 'saved';
@@ -24,9 +20,7 @@ const TECHNIQUES: {
   id: TIPPTechnique;
   label: string;
   letter: string;
-  icon: React.ComponentType<{ className?: string }>;
   tagline: string;
-  color: string;
   steps: string[];
   hasDuration: boolean;
   durationSeconds?: number;
@@ -35,9 +29,7 @@ const TECHNIQUES: {
     id: 'temperature',
     letter: 'T',
     label: 'Temperature',
-    icon: Thermometer,
     tagline: 'Cool water to slow things down',
-    color: 'text-blue-500',
     steps: [
       "First, a check: skip this technique if you have a heart condition, low blood pressure, an eating disorder, or a condition affected by cold, unless your doctor has said it is safe.",
       "Fill a bowl with cool water, or use a cool, damp cloth or a cold pack wrapped in a cloth.",
@@ -51,9 +43,7 @@ const TECHNIQUES: {
     id: 'intense-exercise',
     letter: 'I',
     label: 'Intense exercise',
-    icon: Zap,
     tagline: 'Burn off emotional energy',
-    color: 'text-orange-500',
     steps: [
       "Choose a movement that feels safe for your body: brisk walking, climbing stairs, dancing, or running on the spot.",
       "Move briskly enough that your heart rate rises, for a few minutes or up to 20 if comfortable.",
@@ -68,9 +58,7 @@ const TECHNIQUES: {
     id: 'paced-breathing',
     letter: 'P',
     label: 'Paced Breathing',
-    icon: Wind,
     tagline: 'Activate your calming system',
-    color: 'text-green-500',
     steps: [
       'Sit or lie in a comfortable position.',
       'Inhale slowly through your nose for 4 counts.',
@@ -86,9 +74,7 @@ const TECHNIQUES: {
     id: 'progressive-muscle',
     letter: 'P',
     label: 'Progressive Muscle Relaxation',
-    icon: Waves,
     tagline: 'Release stored tension group by group',
-    color: 'text-purple-500',
     steps: [
       'Start at your feet. Tense them as tight as possible for 10 seconds.',
       'Release suddenly and notice the relaxation. Breathe.',
@@ -121,6 +107,8 @@ export function TIPPSkillTool() {
   const [saving, setSaving] = useState(false);
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'hold' | 'exhale'>('inhale');
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useToolFrame(phase === 'select' ? 'intro' : phase === 'saved' ? 'done' : 'steps');
 
   const technique = TECHNIQUES.find(t => t.id === selected);
 
@@ -197,185 +185,119 @@ export function TIPPSkillTool() {
     ? (t(`tippSkillTool.techniques.${technique.id}.steps`, { returnObjects: true, defaultValue: technique.steps }) as string[])
     : [];
 
+  const slider = (value: number, onChange: (v: number) => void, label: string) => (
+    <div className="mt-8">
+      <p className="text-center font-display text-[72px] leading-none tabular-nums text-forest dark:text-foreground">{value}</p>
+      <Slider value={[value]} onValueChange={([v]) => onChange(v)} min={0} max={10} step={1} className="mt-6 py-2" aria-label={label} />
+      <div className="mt-2 flex justify-between text-[14.5px] text-muted-foreground">
+        <span>{t('tippSkillTool.scaleNone')}</span><span>{t('tippSkillTool.scaleUnbearable')}</span>
+      </div>
+    </div>
+  );
+
+  if (phase === 'pre-rate' && technique) {
+    return (
+      <StepScreen onBack={reset} title={t('tippSkillTool.preRateTitle')}>
+        <p className="mt-2.5 text-[17px] leading-relaxed text-muted-foreground">{t('tippSkillTool.helpsMeasure', { label: techniqueLabel })}</p>
+        {slider(preRating, setPreRating, t('tippSkillTool.preRateTitle'))}
+        <StepActions>
+          <button type="button" className={mainButton} onClick={startTechnique}>{t('tippSkillTool.begin', { label: techniqueLabel })}</button>
+        </StepActions>
+      </StepScreen>
+    );
+  }
+
+  if (phase === 'active' && technique) {
+    const last = currentStep >= activeSteps.length - 1;
+    return (
+      <StepScreen onBack={() => { setTimerRunning(false); setPhase('pre-rate'); }} title={techniqueLabel}>
+        {technique.hasDuration && (
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <span className="font-display text-[44px] leading-none tabular-nums text-forest dark:text-foreground">{formatTime(timeLeft)}</span>
+            <button type="button" className={cn(quietButton, 'w-auto shrink-0 whitespace-nowrap px-7')} onClick={() => setTimerRunning((r) => !r)}>
+              {timerRunning ? t('tippSkillTool.pause') : t('tippSkillTool.start')}
+            </button>
+          </div>
+        )}
+        {technique.id === 'paced-breathing' && (
+          <div className="flex flex-col items-center py-4">
+            <BreathingVisual phase={breathPhase} inhaleSeconds={4} holdSeconds={1} exhaleSeconds={6} restSize={110} activeSize={150}>
+              <span className="text-[14.5px] font-medium text-foreground">
+                {breathPhase === 'inhale' ? t('tippSkillTool.breatheIn', 'Breathe in') : breathPhase === 'hold' ? t('tippSkillTool.breatheHold', 'Hold') : t('tippSkillTool.breatheOut', 'Breathe out')}
+              </span>
+            </BreathingVisual>
+          </div>
+        )}
+        <ol className="mt-5 space-y-1.5">
+          {activeSteps.map((step, i) => (
+            <li key={i}>
+              <button
+                type="button"
+                onClick={() => setCurrentStep(i)}
+                aria-current={i === currentStep ? 'step' : undefined}
+                className={cn('flex w-full items-start gap-3.5 rounded-[18px] px-3.5 py-3 text-left text-[16px] leading-[1.5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', i === currentStep ? 'border border-card-border bg-card text-foreground' : 'border border-transparent text-muted-foreground')}
+              >
+                <span className={cn('mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold', i <= currentStep ? 'bg-forest text-background' : 'bg-muted text-muted-foreground')}>
+                  {i < currentStep ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : i + 1}
+                </span>
+                {step}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <StepActions>
+          <button type="button" className={mainButton} onClick={() => (last ? setPhase('post-rate') : setCurrentStep((n) => n + 1))}>
+            {last ? t('tippSkillTool.doneRate') : t('tippSkillTool.nextStep')}
+          </button>
+        </StepActions>
+      </StepScreen>
+    );
+  }
+
+  if (phase === 'post-rate') {
+    return (
+      <StepScreen onBack={() => setPhase('active')} title={t('tippSkillTool.postRateTitle')}>
+        {slider(postRating, setPostRating, t('tippSkillTool.postRateTitle'))}
+        <StepActions>
+          <button type="button" className={mainButton} onClick={handleSave} disabled={saving}>{saving ? t('tippSkillTool.saving') : t('tippSkillTool.saveFinish')}</button>
+        </StepActions>
+      </StepScreen>
+    );
+  }
+
+  if (phase === 'saved') {
+    const reduction = preRating - postRating;
+    return (
+      <StepScreen onBack={reset} title={t('tippSkillTool.sessionRecorded')}>
+        <p role="status" className="mt-2.5 text-[17px] leading-relaxed text-foreground">
+          {reduction > 0 ? t('tippSkillTool.distressDropped', { points: reduction }) : t('tippSkillTool.savedGeneric')}
+        </p>
+        <div className="mt-4"><ToolkitMomentSuggestionLink toolType="tipp_skill" /></div>
+        <StepActions>
+          <button type="button" className={quietButton} onClick={reset}>{t('tippSkillTool.useAnotherTechnique')}</button>
+        </StepActions>
+      </StepScreen>
+    );
+  }
+
   return (
-    <Card>
-      <AnimatePresence mode="wait">
-        {phase === 'saved' && (() => {
-          const reduction = preRating - postRating;
-          return (
-            <SoftTransition key="saved">
-              <CardContent className="p-8 text-center space-y-4">
-                <CompletionCheck size={48} className="mx-auto text-green-500" label={t('tippSkillTool.sessionRecorded', 'Session recorded')} />
-                <h3 className="text-lg font-semibold">{t('tippSkillTool.sessionRecorded', 'Session recorded')}</h3>
-                {reduction > 0 ? (
-                  <p className="text-muted-foreground">
-                    {t('tippSkillTool.distressDropped', "Your distress dropped by {{points}} points. That's real regulation.", { points: reduction })}
-                  </p>
-                ) : (
-                  <p className="text-muted-foreground">{t('tippSkillTool.savedGeneric', 'Saved. Consistent practice builds regulation capacity over time.')}</p>
-                )}
-                <Button variant="outline" onClick={reset} className="gap-2">
-                  <RotateCcw className="h-4 w-4" /> {t('tippSkillTool.useAnotherTechnique', 'Use another technique')}
-                </Button>
-                <ToolkitMomentSuggestionLink toolType="tipp_skill" />
-              </CardContent>
-            </SoftTransition>
-          );
-        })()}
-
-        {phase === 'post-rate' && (
-          <SoftTransition key="post-rate">
-            <CardHeader>
-              <CardTitle className="text-base">{t('tippSkillTool.postRateTitle', 'After: How intense is your distress now?')}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-3">
-                <div className="flex justify-between text-sm text-muted-foreground">
-                  <span>{t('tippSkillTool.scaleNone', '0. None')}</span><span>{t('tippSkillTool.scaleUnbearable', '10. Unbearable')}</span>
-                </div>
-                <Slider value={[postRating]} onValueChange={([v]) => setPostRating(v)} min={0} max={10} step={1} className="py-2" aria-label={t('tippSkillTool.postRateTitle', 'After: How intense is your distress now?')} />
-                <div className="text-center text-3xl font-bold text-foreground">{postRating}</div>
-              </div>
-              <div className="flex gap-3">
-                <Button onClick={handleSave} disabled={saving} className="flex-1">
-                  {saving ? t('tippSkillTool.saving', 'Saving…') : t('tippSkillTool.saveFinish', 'Save & finish')}
-                </Button>
-              </div>
-            </CardContent>
-          </SoftTransition>
-        )}
-
-        {phase === 'active' && technique && (
-          <SoftTransition key="active">
-            <CardHeader className="pb-2">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-base flex items-center gap-2">
-                  <technique.icon className={`h-5 w-5 ${technique.color}`} />
-                  {techniqueLabel}
-                </CardTitle>
-                {technique.hasDuration && (
-                  <div className="flex items-center gap-2">
-                    <span className="text-2xl font-mono font-bold text-foreground">{formatTime(timeLeft)}</span>
-                    <Button size="sm" variant="outline" onClick={() => setTimerRunning(r => !r)}>
-                      {timerRunning ? t('tippSkillTool.pause', 'Pause') : t('tippSkillTool.start', 'Start')}
-                    </Button>
-                  </div>
-                )}
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {technique.id === 'paced-breathing' && (
-                <div className="flex flex-col items-center py-2">
-                  <BreathingVisual
-                    phase={breathPhase}
-                    inhaleSeconds={4}
-                    holdSeconds={1}
-                    exhaleSeconds={6}
-                    restSize={100}
-                    activeSize={140}
-                  >
-                    <span className="text-xs font-medium text-foreground">
-                      {breathPhase === 'inhale'
-                        ? t('tippSkillTool.breatheIn', 'Breathe in')
-                        : breathPhase === 'hold'
-                          ? t('tippSkillTool.breatheHold', 'Hold')
-                          : t('tippSkillTool.breatheOut', 'Breathe out')}
-                    </span>
-                  </BreathingVisual>
-                </div>
-              )}
-              <div className="space-y-2">
-                {activeSteps.map((step, i) => (
-                  <div
-                    key={i}
-                    onClick={() => setCurrentStep(i)}
-                    className={`flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-colors ${
-                      i === currentStep ? 'bg-primary/10 border border-primary/30' : i < currentStep ? 'opacity-50' : 'hover:bg-muted/50'
-                    }`}
-                  >
-                    <div className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                      i < currentStep ? 'bg-green-500 text-cream' : i === currentStep ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
-                    }`}>
-                      {i < currentStep ? '✓' : i + 1}
-                    </div>
-                    <p className="text-sm">{step}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                {currentStep < technique.steps.length - 1 ? (
-                  <Button onClick={() => setCurrentStep(s => s + 1)} className="flex-1 gap-2">
-                    {t('tippSkillTool.nextStep', 'Next step')} <ChevronRight className="h-4 w-4" />
-                  </Button>
-                ) : (
-                  <Button onClick={() => setPhase('post-rate')} className="flex-1">
-                    {t('tippSkillTool.doneRate', 'Done. Rate how you feel')}
-                  </Button>
-                )}
-              </div>
-            </CardContent>
-          </SoftTransition>
-        )}
-
-        {phase === 'pre-rate' && technique && (
-          <SoftTransition key="pre-rate">
-            <CardHeader>
-              <CardTitle className="text-base">{t('tippSkillTool.preRateTitle', 'Before you start: Rate your distress')}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <p className="text-sm text-muted-foreground">
-                {t('tippSkillTool.helpsMeasure', 'This helps you measure whether the {{label}} technique worked for you.', { label: techniqueLabel })}
-              </p>
-              <div className="space-y-3">
-                <div className="flex justify-between text-sm text-muted-foreground">
-                  <span>{t('tippSkillTool.scaleNone', '0. None')}</span><span>{t('tippSkillTool.scaleUnbearable', '10. Unbearable')}</span>
-                </div>
-                <Slider value={[preRating]} onValueChange={([v]) => setPreRating(v)} min={0} max={10} step={1} className="py-2" aria-label={t('tippSkillTool.preRateTitle', 'Before you start: Rate your distress')} />
-                <div className="text-center text-3xl font-bold text-foreground">{preRating}</div>
-              </div>
-              <Button onClick={startTechnique} className="w-full gap-2">
-                {t('tippSkillTool.begin', 'Begin {{label}}', { label: techniqueLabel })} <ChevronRight className="h-4 w-4" />
-              </Button>
-            </CardContent>
-          </SoftTransition>
-        )}
-
-        {phase === 'select' && (
-          <SoftTransition key="select">
-            <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <Wind className="h-5 w-5 text-primary" />
-                {t('tippSkillTool.title', 'TIPP skill')}
-              </CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
-                {t('tippSkillTool.description', "TIPP targets your body's physiology to quickly reduce overwhelming emotions. Choose a technique.")}
-              </p>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <ToolHowToCard foldSummary howTo={{
-                summary: t('tippSkillTool.howToSummary'),
-                steps: t('tippSkillTool.howToSteps', { returnObjects: true }) as string[],
-              }} />
-              {TECHNIQUES.map(technique => (
-                <button
-                  key={technique.id}
-                  onClick={() => { setSelected(technique.id); setPhase('pre-rate'); }}
-                  className="w-full flex items-center gap-4 p-4 rounded-lg border border-border hover:border-primary/50 hover:bg-accent/50 transition-all text-left group"
-                >
-                  <div className={`h-10 w-10 rounded-full bg-muted flex items-center justify-center shrink-0 font-bold text-lg ${technique.color}`}>
-                    {technique.letter}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="font-medium text-foreground">{t(`tippSkillTool.techniques.${technique.id}.label`, technique.label)}</div>
-                    <div className="text-xs text-muted-foreground">{t(`tippSkillTool.techniques.${technique.id}.tagline`, technique.tagline)}</div>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                </button>
-              ))}
-            </CardContent>
-          </SoftTransition>
-        )}
-      </AnimatePresence>
-    </Card>
+    <ul className="divide-y divide-card-border px-1">
+      {TECHNIQUES.map((item) => (
+        <li key={item.id}>
+          <button
+            type="button"
+            onClick={() => { setSelected(item.id); setPhase('pre-rate'); }}
+            className="flex w-full items-center gap-4 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest/10 font-display text-[20px] text-forest dark:text-foreground" aria-hidden="true">{item.letter}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[17px] font-semibold leading-snug text-foreground">{t(`tippSkillTool.techniques.${item.id}.label`, item.label)}</span>
+              <span className="mt-0.5 block text-[14.5px] leading-snug text-muted-foreground">{t(`tippSkillTool.techniques.${item.id}.tagline`, item.tagline)}</span>
+            </span>
+            <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }

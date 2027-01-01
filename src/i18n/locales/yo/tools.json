@@ -1828,25 +1828,12 @@
   "coldReset": {
     "toastLoggedTitle": "Ti Kọ Sílẹ̀",
     "toastLogFailedTitle": "Kò lè kọ èyí sílẹ̀. Ìtúnṣe rẹ ṣì ka, ṣùgbọ́n a kò lè fi pamọ́",
-    "howToSummary": "Ohun tútù lára rẹ lè mú kí ọkàn rẹ lù lọ́ra kí ó sì dín líle ìmọ̀lára kù. Ìgbésẹ̀ mẹ́ta; tẹ \"Ìgbésẹ̀ tókàn\" láti tètè tẹ̀síwájú.",
-    "howToSteps": [
-      "Fi omi sí tàbí mú nǹkan tútù sí ojú tàbí ọwọ́ọwọ́ rẹ fún gbogbo àkókò ìgbésẹ̀ náà.",
-      "Lo \"Ìgbésẹ̀ Tókàn\" láti tẹ̀síwájú ní kíákíá, tàbí jẹ́ kí aago náà parí. Méjèèjì ń gbé ọ síwájú.",
-      "Lẹ́yìn ìgbésẹ̀ tí ó kẹ́yìn, ṣàkíyèsí mímí rẹ kí o tó tẹ \"Mo ti parí\"."
-    ],
     "caution": "Fo àwọn ìgbésẹ̀ ohun tútù bí o bá ní àìsàn ọkàn, ìfúnpá ẹ̀jẹ̀ tó lọ sílẹ̀, àìsàn ìjẹun tàbí àìsàn tí òtútù ń nípa lé, àyàfi bí dókítà rẹ bá sọ pé kò léwu. Ìgbésẹ̀ 3 dára fún gbogbo ènìyàn.",
     "intro": "Omi tútù lè mú kí ọkàn rẹ lù lọ́ra kí ó sì dín líle ìmọ̀lára kù. Ìgbésẹ̀ mẹ́ta, nǹkan bí ìṣẹ́jú méjì."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Kò lè fi èyí pamọ́. Ó ṣì ka, ṣùgbọ́n a kò lè kọ ọ́ sílẹ̀",
-    "oneWordPlaceholder": "Ọ̀rọ̀ kan",
-    "howToSummary": "Dídárúkọ ìmọ̀lára ń ràn án lọ́wọ́ láti rọlẹ̀. Yan ọ̀rọ̀ kan, dánu dúró, lẹ́yìn náà sọ bí ó ṣe rí lára rẹ.",
-    "howToSteps": [
-      "Tẹ ọ̀kan nínú àwọn ọ̀rọ̀ tí a dámọ̀ràn, tàbí kọ tìrẹ sílẹ̀.",
-      "Sọ gbólóhùn náà fún ara rẹ kí o sì jẹ́ kí ọ̀rọ̀ náà wà níbẹ̀ láì gbìyànjú láti tún un ṣe.",
-      "Dúró fún ìdúró kúkúrú náà, tàbí tẹ \"Fò kọjá ìdúró náà\" tí o bá ṣetán láìpẹ́.",
-      "Tẹ \"Mo ti parí\" láti parí, tàbí \"Pe orúkọ nǹkan mìíràn\" láti gbìyànjú ọ̀rọ̀ mìíràn."
-    ]
+    "oneWordPlaceholder": "Ọ̀rọ̀ kan"
   },
   "changeReadiness": {
     "title": "Ìwé Ìṣẹ́ Ìmúrasílẹ̀ Ìyípadà",
@@ -2071,13 +2058,6 @@
     "useAnotherTechnique": "Lo ìlànà mìíràn",
     "toastSaved": "Ìpàdé TIPP ti fi pamọ́",
     "toastSaveFailed": "Kò lè fi pamọ́. gbìyànjú padà",
-    "howToSummary": "Yan ọ̀nà kan kí o sì tẹ̀lé e dé òpin.",
-    "howToSteps": [
-      "Yan ìlànà tí ó bá ohun tí o ní báyìí mu.",
-      "Sọ bí ìmọ̀lára náà le tó kí o tó bẹ̀rẹ̀.",
-      "Tẹ̀lé àwọn ìgbésẹ̀ fún ìlànà yẹn.",
-      "Sọ ìlágbára náà padà lẹ́yìn láti rí ohun tí ó yípadà."
-    ],
     "breatheIn": "Mí sínú",
     "breatheHold": "Dá mímí dúró",
     "breatheOut": "Mí síta"

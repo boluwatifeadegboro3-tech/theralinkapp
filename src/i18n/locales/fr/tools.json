@@ -1984,13 +1984,6 @@
     "useAnotherTechnique": "Utiliser une autre technique",
     "toastSaved": "Session TIPP enregistrée",
     "toastSaveFailed": "Impossible d'enregistrer. réessayez",
-    "howToSummary": "Choisissez une technique et allez jusqu'au bout.",
-    "howToSteps": [
-      "Choisissez la technique qui correspond à ce que vous avez à disposition maintenant.",
-      "Évaluez l'intensité du sentiment avant de commencer.",
-      "Suivez les étapes de cette technique.",
-      "Réévaluez l'intensité après coup pour voir ce qui a changé."
-    ],
     "breatheIn": "Inspirez",
     "breatheHold": "Retenez",
     "breatheOut": "Expirez"
@@ -2271,25 +2264,12 @@
   "coldReset": {
     "toastLoggedTitle": "Enregistré",
     "toastLogFailedTitle": "Impossible d'enregistrer cela — ta réinitialisation compte toujours, mais nous n'avons pas pu la sauvegarder",
-    "howToSummary": "Quelque chose de froid sur la peau peut ralentir le cœur et atténuer l'intensité. Trois étapes ; touchez « Étape suivante » pour avancer plus tôt.",
-    "howToSteps": [
-      "Asperge ou tiens quelque chose de froid contre ton visage ou ton poignet pendant toute la durée de l'étape.",
-      "Utilise « Next step » pour avancer plus tôt, ou laisse le minuteur se terminer — les deux font avancer.",
-      "Après la dernière étape, prends conscience de ta respiration avant d'appuyer sur « I'm done »."
-    ],
     "caution": "Évitez les étapes avec le froid si vous avez une maladie cardiaque, une tension basse, un trouble alimentaire ou une affection sensible au froid, sauf si votre médecin dit que c'est sans danger. L'étape 3 convient à tout le monde.",
     "intro": "L'eau fraîche peut ralentir le cœur et atténuer l'intensité. Trois étapes, environ deux minutes."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Impossible d'enregistrer cela — cela compte toujours, mais nous n'avons pas pu l'enregistrer",
-    "oneWordPlaceholder": "Un mot",
-    "howToSummary": "Nommer une émotion l'aide à retomber. Choisissez un mot, faites une pause, puis dites ce que vous ressentez.",
-    "howToSteps": [
-      "Appuie sur un des mots suggérés, ou tape le tien.",
-      "Dis-toi la phrase et laisse le mot être là sans essayer de le corriger.",
-      "Attends la fin de la courte pause, ou appuie sur « Skip the pause » si tu es prêt plus tôt.",
-      "Appuie sur « I'm done » pour terminer, ou « Name something else » pour essayer un autre mot."
-    ]
+    "oneWordPlaceholder": "Un mot"
   },
   "saveAsMoment": {
     "button": "Transformer en réflexion de Moment",

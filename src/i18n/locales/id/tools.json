@@ -1984,13 +1984,6 @@
     "useAnotherTechnique": "Gunakan teknik lain",
     "toastSaved": "Sesi TIPP disimpan",
     "toastSaveFailed": "Tidak dapat menyimpan. coba lagi",
-    "howToSummary": "Pilih satu teknik dan jalani sampai selesai.",
-    "howToSteps": [
-      "Pilih teknik yang sesuai dengan apa yang Anda miliki saat ini.",
-      "Nilai seberapa intens perasaan itu sebelum Anda mulai.",
-      "Ikuti langkah-langkah untuk teknik itu.",
-      "Nilai kembali intensitasnya setelahnya untuk melihat apa yang berubah."
-    ],
     "breatheIn": "Tarik napas",
     "breatheHold": "Tahan",
     "breatheOut": "Embuskan napas"
@@ -2271,25 +2264,12 @@
   "coldReset": {
     "toastLoggedTitle": "Dicatat",
     "toastLogFailedTitle": "Tidak dapat mencatat ini — reset Anda tetap dihitung, tetapi kami tidak dapat menyimpannya",
-    "howToSummary": "Sesuatu yang dingin di kulit dapat memperlambat jantung dan meredakan ketegangan. Tiga langkah; ketuk \"Langkah berikutnya\" untuk lanjut lebih awal.",
-    "howToSteps": [
-      "Siramkan atau tempelkan sesuatu yang dingin ke wajah atau pergelangan tanganmu selama waktu langkah tersebut.",
-      "Gunakan \"Next step\" untuk lanjut lebih awal, atau biarkan penghitung waktu selesai — keduanya akan membawamu ke langkah berikutnya.",
-      "Setelah langkah terakhir, perhatikan napasmu sebelum menyentuh \"I'm done\"."
-    ],
     "caution": "Lewati langkah dingin jika Anda memiliki penyakit jantung, tekanan darah rendah, gangguan makan, atau kondisi yang dipengaruhi dingin, kecuali dokter Anda menyatakan aman. Langkah 3 cocok untuk semua orang.",
     "intro": "Air sejuk dapat memperlambat jantung dan meredakan ketegangan. Tiga langkah, sekitar dua menit."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Tidak dapat menyimpan ini — tetap dihitung, tetapi kami tidak dapat mencatatnya",
-    "oneWordPlaceholder": "Satu kata",
-    "howToSummary": "Menamai perasaan membantunya mereda. Pilih satu kata, berhenti sejenak, lalu katakan bagaimana rasanya.",
-    "howToSteps": [
-      "Sentuh salah satu kata yang disarankan, atau ketik kata kamu sendiri.",
-      "Ucapkan kalimat itu pada dirimu sendiri dan biarkan kata itu ada tanpa mencoba memperbaikinya.",
-      "Tunggu hingga jeda singkat berakhir, atau sentuh \"Skip the pause\" jika kamu siap lebih awal.",
-      "Sentuh \"I'm done\" untuk selesai, atau \"Name something else\" untuk mencoba kata lain."
-    ]
+    "oneWordPlaceholder": "Satu kata"
   },
   "saveAsMoment": {
     "button": "Ubah menjadi refleksi Momen",

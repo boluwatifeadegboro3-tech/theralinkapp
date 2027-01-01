@@ -1,28 +1,37 @@
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { TIPPSkillTool } from '@/components/tools/emotional-regulation';
+import { ToolFrame, type ToolStage } from '@/components/tools/toolFrame';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import HERO from '@/assets/topic-anxiety.webp';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useSay } from '@/i18n/plain';
 
-/**
- * /tools/tipp — TIPP guided flow.
- *
- * Thin page wrapper around the existing TIPPSkillTool so it can be deep-linked
- * from the "I'm angry" Moment tile and surfaced as a primary entry point.
- */
+/** /tools/tipp: the Toolkit's TIPP exercise at its own address, for links from reads and Moments. */
 export default function TIPP() {
   const say = useSay();
+  const { t } = useTranslation('tools');
   usePageMeta({
     title: 'TIPP · Theralink',
     description: 'A four-step DBT physiological reset for overwhelming emotion.',
   });
+  const [stage, setStage] = useState<ToolStage | null>('intro');
+  const frame = useMemo(() => ({ setStage, leave: () => {}, setUnsaved: () => {} }), []);
 
   return (
     <div className="min-h-screen bg-background pb-28">
-      <header className="px-5 pt-4 pb-2 max-w-2xl mx-auto md:mx-0 md:pl-12">
-        <SmartBackButton label={say('Back')} />
-      </header>
-      <main className="px-5 md:pl-12 max-w-2xl mx-auto md:mx-0 pt-2">
-        <TIPPSkillTool />
+      <main className="mx-auto w-full max-w-2xl px-4 pt-4">
+        {stage === 'intro' && (
+          <PhotoHeader
+            image={HERO}
+            title={t('tippSkillTool.title')}
+            subtitle={t('tippSkillTool.description')}
+            back={{ fallback: '/dashboard', label: say('Back') }}
+          />
+        )}
+        <div className={stage === 'intro' ? 'mt-4' : undefined}>
+          <ToolFrame.Provider value={frame}><TIPPSkillTool /></ToolFrame.Provider>
+        </div>
       </main>
     </div>
   );

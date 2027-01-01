@@ -1984,13 +1984,6 @@
     "useAnotherTechnique": "Gebruik een andere techniek",
     "toastSaved": "TIPP-sessie opgeslagen",
     "toastSaveFailed": "Opslaan is niet gelukt. probeer het opnieuw",
-    "howToSummary": "Kies één techniek en doe die helemaal.",
-    "howToSteps": [
-      "Kies de techniek die past bij wat je nu beschikbaar hebt.",
-      "Beoordeel hoe intens het gevoel is voordat je begint.",
-      "Volg de stappen voor die techniek.",
-      "Beoordeel de intensiteit daarna opnieuw om te zien wat er veranderd is."
-    ],
     "breatheIn": "Adem in",
     "breatheHold": "Vasthouden",
     "breatheOut": "Adem uit"
@@ -2271,25 +2264,12 @@
   "coldReset": {
     "toastLoggedTitle": "Geregistreerd",
     "toastLogFailedTitle": "Kon dit niet registreren — je reset telt nog steeds, maar we konden het niet opslaan",
-    "howToSummary": "Iets kouds op je huid kan je hart vertragen en de scherpe rand eraf halen. Drie stappen; tik op \"Volgende stap\" om eerder door te gaan.",
-    "howToSteps": [
-      "Spetter of houd iets kouds tegen je gezicht of pols gedurende de hele stap.",
-      "Gebruik \"Next step\" om eerder verder te gaan, of laat de timer aflopen — allebei brengt je verder.",
-      "Let na de laatste stap op je ademhaling voordat je op \"I'm done\" tikt."
-    ],
     "caution": "Sla de stappen met kou over als je een hartaandoening, lage bloeddruk, een eetstoornis of een aandoening die door kou wordt beïnvloed hebt, tenzij je arts zegt dat het veilig is. Stap 3 is voor iedereen geschikt.",
     "intro": "Koel water kan je hart vertragen en de scherpe rand eraf halen. Drie stappen, ongeveer twee minuten."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Kon dit niet opslaan — het telt nog steeds, maar we konden het niet registreren",
-    "oneWordPlaceholder": "Eén woord",
-    "howToSummary": "Een gevoel benoemen helpt het te laten zakken. Kies een woord, pauzeer en zeg dan hoe het voelt.",
-    "howToSteps": [
-      "Tik op een van de voorgestelde woorden, of typ je eigen woord.",
-      "Zeg de zin tegen jezelf en laat het woord er zijn zonder het te willen oplossen.",
-      "Wacht de korte pauze af, of tik op \"Skip the pause\" als je eerder klaar bent.",
-      "Tik op \"I'm done\" om te stoppen, of op \"Name something else\" om een ander woord te proberen."
-    ]
+    "oneWordPlaceholder": "Eén woord"
   },
   "saveAsMoment": {
     "button": "Omzetten naar een Moment-reflectie",

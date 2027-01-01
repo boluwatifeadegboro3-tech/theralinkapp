@@ -1984,13 +1984,6 @@
     "saving": "Kaydediliyor…",
     "sessionRecorded": "Oturum kaydedildi",
     "toastSaveFailed": "Kaydedilemedi. tekrar deneyin",
-    "howToSummary": "Bir teknik seç ve sonuna kadar uygula.",
-    "howToSteps": [
-      "Şu anda elinizde olana uyan tekniği seçin.",
-      "Başlamadan önce hissin ne kadar yoğun olduğunu değerlendirin.",
-      "O tekniğin adımlarını takip edin.",
-      "Sonrasında ne değiştiğini görmek için yoğunluğu yeniden değerlendirin."
-    ],
     "breatheIn": "Nefes al",
     "breatheHold": "Tut",
     "breatheOut": "Nefes ver"
@@ -2271,25 +2264,12 @@
   "coldReset": {
     "toastLoggedTitle": "Kaydedildi",
     "toastLogFailedTitle": "Bu kaydedilemedi — sıfırlaman yine de sayılır, ancak kaydedemedik",
-    "howToSummary": "Cildine değen soğuk bir şey kalbini yavaşlatıp gerginliği hafifletebilir. Üç adım; erken geçmek için \"Sonraki adım\"a dokun.",
-    "howToSteps": [
-      "Adımın süresi boyunca yüzüne veya bileğine soğuk bir şey tut ya da su serp.",
-      "Erken geçmek için \"Next step\"i kullan, ya da zamanlayıcının bitmesini bekle — ikisi de seni ileri taşır.",
-      "Son adımdan sonra, \"I'm done\"a dokunmadan önce nefesine dikkat et."
-    ],
     "caution": "Kalp rahatsızlığın, düşük tansiyonun, yeme bozukluğun veya soğuktan etkilenen bir durumun varsa, doktorun güvenli demedikçe soğuk adımlarını atla. 3. adım herkes için uygundur.",
     "intro": "Serin su kalbini yavaşlatıp gerginliği hafifletebilir. Üç adım, yaklaşık iki dakika."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Bu kaydedilemedi — yine de sayılır, ancak kaydedemedik",
-    "oneWordPlaceholder": "Tek kelime",
-    "howToSummary": "Bir duyguya ad vermek yatışmasına yardımcı olur. Bir sözcük seç, dur, sonra nasıl hissettirdiğini söyle.",
-    "howToSteps": [
-      "Önerilen kelimelerden birine dokun, ya da kendi kelimeni yaz.",
-      "Cümleyi kendine söyle ve kelimeyi düzeltmeye çalışmadan orada olmasına izin ver.",
-      "Kısa duraklamanın bitmesini bekle, ya da daha erken hazırsan \"Skip the pause\"a dokun.",
-      "Bitirmek için \"I'm done\"a, başka bir kelime denemek için \"Name something else\"e dokun."
-    ]
+    "oneWordPlaceholder": "Tek kelime"
   },
   "saveAsMoment": {
     "button": "Bir An yansımasına dönüştür",

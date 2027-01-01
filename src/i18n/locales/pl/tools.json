@@ -1984,13 +1984,6 @@
     "useAnotherTechnique": "Użyj innej techniki",
     "toastSaved": "Sesja TIPP zapisana",
     "toastSaveFailed": "Nie udało się zapisać, spróbuj ponownie",
-    "howToSummary": "Wybierz jedną technikę i wykonaj ją do końca.",
-    "howToSteps": [
-      "Wybierz technikę, która odpowiada temu, co masz teraz do dyspozycji.",
-      "Oceń, jak intensywne jest to uczucie przed rozpoczęciem.",
-      "Postępuj zgodnie z krokami tej techniki.",
-      "Oceń intensywność ponownie potem, aby zobaczyć, co się zmieniło."
-    ],
     "breatheIn": "Wdech",
     "breatheHold": "Zatrzymaj",
     "breatheOut": "Wydech"
@@ -2271,25 +2264,12 @@
   "coldReset": {
     "toastLoggedTitle": "Zapisano",
     "toastLogFailedTitle": "Nie udało się tego zapisać — twój reset nadal się liczy, ale nie mogliśmy go zapisać",
-    "howToSummary": "Coś zimnego na skórze może spowolnić serce i złagodzić napięcie. Trzy kroki; stuknij „Następny krok”, aby przejść wcześniej.",
-    "howToSteps": [
-      "Spryskaj lub przyłóż coś zimnego do twarzy albo nadgarstka na cały czas trwania kroku.",
-      "Użyj \"Next step\", aby przejść dalej wcześniej, albo pozwól, by minutnik dobiegł końca — oba sposoby przechodzą dalej.",
-      "Po ostatnim kroku zwróć uwagę na swój oddech, zanim dotkniesz \"I'm done\"."
-    ],
     "caution": "Pomiń kroki z zimnem, jeśli masz chorobę serca, niskie ciśnienie, zaburzenia odżywiania lub chorobę, na którą wpływa zimno, chyba że lekarz mówi, że to bezpieczne. Krok 3 jest dla każdego.",
     "intro": "Chłodna woda może spowolnić serce i złagodzić napięcie. Trzy kroki, około dwóch minut."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Nie udało się tego zapisać — nadal się liczy, ale nie mogliśmy tego odnotować",
-    "oneWordPlaceholder": "Jedno słowo",
-    "howToSummary": "Nazwanie uczucia pomaga mu się uspokoić. Wybierz słowo, zatrzymaj się, a potem powiedz, jakie to uczucie.",
-    "howToSteps": [
-      "Dotknij jednego z podsuniętych słów albo wpisz swoje własne.",
-      "Powiedz sobie to zdanie i pozwól, by słowo po prostu tam było, bez próby naprawiania go.",
-      "Zaczekaj na koniec krótkiej pauzy albo dotknij \"Skip the pause\", jeśli jesteś gotowy wcześniej.",
-      "Dotknij \"I'm done\", aby zakończyć, albo \"Name something else\", aby spróbować innego słowa."
-    ]
+    "oneWordPlaceholder": "Jedno słowo"
   },
   "saveAsMoment": {
     "button": "Zmień w refleksję Momentu",

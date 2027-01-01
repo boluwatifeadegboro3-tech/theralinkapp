@@ -1828,25 +1828,12 @@
   "coldReset": {
     "toastLoggedTitle": "Logget",
     "toastLogFailedTitle": "Kunne ikke logge dette. Din nulstilling tæller stadig, men vi kunne ikke gemme den",
-    "howToSummary": "Noget koldt mod huden kan få pulsen ned og tage toppen af det. Tre trin; tryk på \"Næste trin\" for at gå videre før tid.",
-    "howToSteps": [
-      "Sprøjt eller hold noget koldt mod dit ansigt eller håndled i trinnets fulde tid.",
-      "Brug \"Næste trin\" for at gå videre tidligt, eller lad timeren løbe ud. Begge dele fører dig videre.",
-      "Efter det sidste trin, læg mærke til din vejrtrækning, inden du trykker \"Jeg er færdig\"."
-    ],
     "caution": "Spring de kolde trin over, hvis du har en hjertesygdom, lavt blodtryk, en spiseforstyrrelse eller en tilstand, der påvirkes af kulde, medmindre din læge siger, det er sikkert. Trin 3 virker for alle.",
     "intro": "Køligt vand kan få pulsen ned og tage toppen af det. Tre trin, cirka to minutter."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Kunne ikke gemme dette. Det tæller stadig, men vi kunne ikke registrere det",
-    "oneWordPlaceholder": "Ét ord",
-    "howToSummary": "At sætte navn på en følelse hjælper den til at falde til ro. Vælg et ord, hold en pause, og sig så, hvordan det føles.",
-    "howToSteps": [
-      "Tryk på et af de foreslåede ord, eller skriv dit eget.",
-      "Sig sætningen til dig selv, og lad ordet være der uden at forsøge at fikse det.",
-      "Vent pausen ud, eller tryk \"Spring pausen over\", hvis du er klar før.",
-      "Tryk \"Jeg er færdig\" for at afslutte, eller \"Navngiv noget andet\" for at prøve et andet ord."
-    ]
+    "oneWordPlaceholder": "Ét ord"
   },
   "changeReadiness": {
     "title": "Forandringsberedskab-arbejdsark",
@@ -2071,13 +2058,6 @@
     "useAnotherTechnique": "Brug en anden teknik",
     "toastSaved": "TIPP-session gemt",
     "toastSaveFailed": "Kunne ikke gemme. prøv igen",
-    "howToSummary": "Vælg én teknik, og gennemfør den.",
-    "howToSteps": [
-      "Vælg den teknik, der passer til, hvad du har til rådighed lige nu.",
-      "Vurdér, hvor intens følelsen er, inden du starter.",
-      "Følg trinnene for den teknik.",
-      "Vurdér intensiteten igen bagefter for at se, hvad der skiftede."
-    ],
     "breatheIn": "Træk vejret ind",
     "breatheHold": "Hold",
     "breatheOut": "Pust ud"

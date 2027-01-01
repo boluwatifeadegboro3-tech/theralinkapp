@@ -1828,25 +1828,12 @@
   "coldReset": {
     "toastLoggedTitle": "Imerekodiwa",
     "toastLogFailedTitle": "Imeshindwa kurekodi hili. Urejeshaji wako bado unahesabika, lakini hatukuweza kuhifadhi",
-    "howToSummary": "Kitu cha baridi kwenye ngozi yako kinaweza kupunguza mapigo ya moyo wako na kupunguza makali. Hatua tatu; gusa \"Hatua inayofuata\" ili kuendelea mapema.",
-    "howToSteps": [
-      "Mwagia au shikilia kitu baridi usoni au kwenye kifundo cha mkono kwa muda wote wa hatua.",
-      "Tumia \"Hatua inayofuata\" kuendelea mapema, au acha kipima muda kiishe. Vyote viwili vinakusogeza mbele.",
-      "Baada ya hatua ya mwisho, tambua pumzi yako kabla ya kugusa \"Nimekamilisha\"."
-    ],
     "caution": "Ruka hatua za baridi ikiwa una ugonjwa wa moyo, shinikizo la chini la damu, tatizo la ulaji au hali inayoathiriwa na baridi, isipokuwa daktari wako aseme ni salama. Hatua ya 3 inamfaa kila mtu.",
     "intro": "Maji ya baridi kiasi yanaweza kupunguza mapigo ya moyo wako na kupunguza makali. Hatua tatu, kama dakika mbili."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Imeshindwa kuhifadhi hili. Bado linahesabika, lakini hatukuweza kulirekodi",
-    "oneWordPlaceholder": "Neno moja",
-    "howToSummary": "Kutaja hisia huisaidia kutulia. Chagua neno, tulia kidogo, kisha useme linahisi vipi.",
-    "howToSteps": [
-      "Gusa moja ya maneno yaliyopendekezwa, au andika yako mwenyewe.",
-      "Jisemee sentensi na uruhusu neno kuwepo bila kujaribu kulirekebisha.",
-      "Subiri pumziko fupi, au gusa \"Ruka pumziko\" ukiwa tayari mapema.",
-      "Gusa \"Nimekamilisha\" kumaliza, au \"Taja kitu kingine\" kujaribu neno lingine."
-    ]
+    "oneWordPlaceholder": "Neno moja"
   },
   "changeReadiness": {
     "title": "Karatasi ya Utayari wa Mabadiliko",
@@ -2071,13 +2058,6 @@
     "useAnotherTechnique": "Tumia mbinu nyingine",
     "toastSaved": "Kipindi cha TIPP kimehifadhiwa",
     "toastSaveFailed": "Imeshindwa kuhifadhi. jaribu tena",
-    "howToSummary": "Chagua mbinu moja na uifuate hadi mwisho.",
-    "howToSteps": [
-      "Chagua mbinu inayolingana na unachopata sasa hivi.",
-      "Pima jinsi hisia ilivyokali kabla ya kuanza.",
-      "Fuata hatua za mbinu hiyo.",
-      "Pima ukali tena baadaye kuona kilichobadilika."
-    ],
     "breatheIn": "Vuta pumzi",
     "breatheHold": "Shikilia",
     "breatheOut": "Toa pumzi"

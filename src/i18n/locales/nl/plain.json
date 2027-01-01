@@ -3336,7 +3336,7 @@
   "Exercises in Toolkit": "Oefeningen in de Gereedschapskist",
   "Ways to use the Library": "Manieren om de Bibliotheek te gebruiken",
   "Guilt": "Schuldgevoel",
-  "Fear": "Angst",
+  "Fear": "Vrees",
   "Rest": "Rust",
   "Added for your next session": "Toegevoegd voor je volgende sessie",
   "Bring to my next session": "Meenemen naar mijn volgende sessie",
@@ -5848,5 +5848,10 @@
   "Print": "Printen",
   "See everything you wrote and did": "Bekijk alles wat je schreef en deed",
   "A week to get unstuck": "Een week om weer in beweging te komen",
-  "Goals you set": "Doelen die je hebt gesteld"
+  "Goals you set": "Doelen die je hebt gesteld",
+  "Overwhelm": "Overweldiging",
+  "Helplessness": "Machteloosheid",
+  "Exhaustion": "Uitputting",
+  "Resentment": "Wrok",
+  "Numbness": "Verdoofdheid"
 }

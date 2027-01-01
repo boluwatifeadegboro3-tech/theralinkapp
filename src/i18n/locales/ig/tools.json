@@ -1828,25 +1828,12 @@
   "coldReset": {
     "toastLoggedTitle": "Edekọrọ",
     "toastLogFailedTitle": "Enweghị ike idekọ nke a. Nhazigharị gị ka bara uru, mana anyị enweghị ike ichekwa ya",
-    "howToSummary": "Ihe oyi n'akpụkpọ ahụ gị nwere ike ibelata ọsọ obi gị ma mee ka mmetụta ahụ dị nro. Nzọụkwụ atọ; pịa \"Nzọụkwụ ọzọ\" iji gaa n'ihu n'oge.",
-    "howToSteps": [
-      "Fesaa ma ọ bụ jide ihe oyi n'ihu gị ma ọ bụ n'ụkwụ aka gị ruo oge nzọụkwụ ahụ zuru ezu.",
-      "Jiri \"Nzọụkwụ na-esote\" iji gaa n'ihu tupu oge, ma ọ bụ kwere ka ihe ndekọ oge gwụsịa. Ha abụọ na-ebuga gị n'ihu.",
-      "Mgbe nzọụkwụ ikpeazụ gasịrị, chọpụta iku ume gị tupu ị pịa \"Emechaala m\"."
-    ],
     "caution": "Mafee nzọụkwụ oyi ma ọ bụrụ na i nwere ọrịa obi, ọbara mgbali dị ala, ọrịa iri nri ma ọ bụ ọrịa oyi na-emetụta, belụsọ ma dọkịta gị kwuru na ọ dị nchekwa. Nzọụkwụ 3 dabara onye ọ bụla.",
     "intro": "Mmiri dị jụụ nwere ike ibelata ọsọ obi gị ma mee ka mmetụta ahụ dị nro. Nzọụkwụ atọ, ihe dịka nkeji abụọ."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Enweghị ike ichekwa nke a. Ọ ka bara uru, mana anyị enweghị ike idekọ ya",
-    "oneWordPlaceholder": "Otu okwu",
-    "howToSummary": "Ịkpọ mmetụta aha na-enyere ya aka ịdajụ. Họrọ otu okwu, kwụsịtụ, kwuzie otú ọ dị gị.",
-    "howToSteps": [
-      "Pịa otu n'ime okwu atụrụ aro, ma ọ bụ pịnye nke gị.",
-      "Kwuo ahịrịokwu ahụ na onwe gị ma kwere ka okwu ahụ dịrị n'enweghị ịnwa idozi ya.",
-      "Chere ntakịrị oge ahụ, ma ọ bụ pịa \"Wụlie oge nchere\" ma ọ bụrụ na ị dị njikere ngwa ngwa.",
-      "Pịa \"Emechaala m\" iji mechaa, ma ọ bụ \"Kpọọ aha ihe ọzọ\" iji nwaa okwu ọzọ."
-    ]
+    "oneWordPlaceholder": "Otu okwu"
   },
   "changeReadiness": {
     "title": "Akwụkwọ Njikere Mgbanwe",
@@ -2071,13 +2058,6 @@
     "useAnotherTechnique": "Jiri usoro ọzọ",
     "toastSaved": "Echekwara nnọkọ TIPP",
     "toastSaveFailed": "Enweghị ike ichekwa. nwaa ọzọ",
-    "howToSummary": "Họrọ otu usoro ma mee ya ruo ọgwụgwụ.",
-    "howToSteps": [
-      "Họrọ usoro dabara ihe ị nwere ugbu a.",
-      "Tụnye otu mmetụta ahụ siri ike tupu ị malite.",
-      "Soro nzọụkwụ maka usoro ahụ.",
-      "Tụnye ike ya ọzọ mgbe emechaa iji hụ ihe gbanwere."
-    ],
     "breatheIn": "Kuru ume",
     "breatheHold": "Jide",
     "breatheOut": "Kupụ ume"
