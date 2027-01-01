@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor, act } from "@/test/test-utils";
+import { axe } from "jest-axe";
 import "@/i18n"; // real i18next init so t() resolves real copy, not raw keys
 
 // Phase 7 (THERALINK_MASTER_ROADMAP.md): "a Vitest suite per Moments flow
@@ -62,6 +63,8 @@ const { insertedPayloads, mockSupabase, mockUseAuth } = vi.hoisted(() => {
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: mockSupabase }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => mockUseAuth() }));
+const linked = vi.hoisted(() => ({ hasTherapist: false }));
+vi.mock("@/hooks/useLinkedTherapist", () => ({ useLinkedTherapist: () => ({ hasTherapist: linked.hasTherapist, loading: false, therapists: [] }) }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("@/lib/memory", () => ({ rememberFromText: vi.fn() }));
 vi.mock("@/lib/intelligence", () => ({ triggerIntelligenceUpdate: vi.fn() }));
@@ -90,6 +93,8 @@ async function skipThrough(headings: string[]) {
 describe("Moments flows smoke test (mocked backend)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    linked.hasTherapist = false;
+    mockSupabase.rpc.mockResolvedValue({ data: null, error: null });
     sessionStorage.clear();
     localStorage.clear();
     Object.keys(insertedPayloads).forEach((k) => delete insertedPayloads[k]);
@@ -162,6 +167,44 @@ describe("Moments flows smoke test (mocked backend)", () => {
     const backs = screen.getAllByRole("button", { name: "Back" });
     fireEvent.click(backs[backs.length - 1]);
     await screen.findByRole("heading", { name: "How is it right now?" });
+  });
+
+  const notSafe = async () => {
+    fireEvent.click(await screen.findByRole("button", { name: "I don't want to be here" }));
+  };
+  const carryOn = () => fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+
+  it("says the therapist is told before going on, and again only once the server has done it", async () => {
+    linked.hasTherapist = true;
+    mockSupabase.rpc.mockResolvedValue({ data: true, error: null });
+    const { container } = render(<Low />, { initialEntries: ["/moments/low"] });
+    await screen.findByRole("button", { name: "I can hardly do anything" });
+    expect(screen.queryByText(/your therapist/i)).not.toBeInTheDocument();
+    await notSafe();
+    expect(await screen.findByText(/If you carry on, your therapist will get a short note/)).toBeInTheDocument();
+    expect(mockSupabase.rpc).not.toHaveBeenCalledWith("tell_therapist_not_safe");
+    expect(await axe(container)).toHaveNoViolations();
+    carryOn();
+    expect(await screen.findByText(/^Your therapist will get a short note/)).toBeInTheDocument();
+    expect(mockSupabase.rpc).toHaveBeenCalledWith("tell_therapist_not_safe");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("never claims a therapist was told when there is none", async () => {
+    mockSupabase.rpc.mockResolvedValue({ data: false, error: null } as never);
+    render(<Low />, { initialEntries: ["/moments/low"] });
+    await notSafe();
+    carryOn();
+    await waitFor(() => expect(mockSupabase.rpc).toHaveBeenCalledWith("tell_therapist_not_safe"));
+    expect(screen.queryByText(/your therapist/i)).not.toBeInTheDocument();
+  });
+
+  it("says so when the therapist could not be told", async () => {
+    mockSupabase.rpc.mockResolvedValue({ data: null, error: { message: "offline" } } as never);
+    render(<Low />, { initialEntries: ["/moments/low"] });
+    await notSafe();
+    carryOn();
+    expect(await screen.findByText("Your therapist could not be told. Please use Get help now.")).toBeInTheDocument();
   });
 
   it("Feeling low offers the basics, and a doctor when it has lasted", async () => {

@@ -16,6 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { useAuth } from '@/lib/auth';
 import { noticeWriting } from '@/lib/crisisWatch';
+import { TellTherapist, TherapistWillBeTold } from '@/components/moments/TherapistAlert';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { supabase } from '@/integrations/supabase/client';
 import { isValidAppRoute } from '@/lib/appRoutes';
@@ -58,6 +59,8 @@ export interface GuidedStep {
   single?: boolean;
   /** This step is for someone who needs a person: its only way on is Get help now. */
   getHelp?: boolean;
+  /** With getHelp: a connected therapist gets a safety alert. Said before going on, and again once it is sent. */
+  tellsTherapist?: boolean;
   /** Repeat the urgent-help note above this step. */
   urgent?: boolean;
   /** Advice, or writing that is not a plan: never listed under "You did", and Thera never asks later how it went. */
@@ -491,6 +494,8 @@ export function GuidedStepsMoment({
                   </div>
                 </div>
 
+                {user && current.tellsTherapist && <TellTherapist />}
+                {user && current.kind === 'choice' && steps.some((x) => x.tellsTherapist && x.when?.field === current.field && x.when?.options.some((o) => picked[current.field ?? '']?.includes(o))) && <TherapistWillBeTold />}
                 {saveError && <p role="alert" className="mt-4 text-center text-sm text-destructive">{t('newMoments.saveFailed', 'Your words are still here. Saving failed; please try again.')}</p>}
                 {current.getHelp ? (
                   <div className="mt-6 flex flex-col gap-3">

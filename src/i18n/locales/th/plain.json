@@ -5795,5 +5795,6 @@
   "See what they wrote": "ดูคำตอบของเขา",
   "Next: {{name}}": "ต่อไป: {{name}}",
   "One short skill to repeat each day, so it comes easily when things get hard.": "ทักษะสั้น ๆ หนึ่งอย่างที่ทำซ้ำทุกวัน เพื่อให้หยิบมาใช้ได้ง่ายเมื่อเจอเรื่องยาก",
-  "Stop here": "หยุดตรงนี้"
+  "Stop here": "หยุดตรงนี้",
+  "Your therapist could not be told. Please use Get help now.": "ไม่สามารถแจ้งนักบำบัดของคุณได้ โปรดใช้ \"ขอความช่วยเหลือฉุกเฉิน\""
 }
