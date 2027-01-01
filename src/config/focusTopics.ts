@@ -128,8 +128,8 @@ export const FOCUS_TOPICS: Record<string, Topics> = {
 };
 
 const MAX_TOPICS = 8;
-/** One focus area still gives two topics to choose from. */
-const MIN_TOPICS = 2;
+/** With one or two focus areas, their second choices are shown too. */
+const MIN_TOPICS = 3;
 
 /** The closest topic of every focus area; second choices only when that leaves too few. */
 export function closestFirst(lists: string[][], min: number, max: number): string[] {
