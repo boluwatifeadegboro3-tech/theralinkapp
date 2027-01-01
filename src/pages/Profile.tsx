@@ -331,7 +331,7 @@ export default function Profile() {
     tone: { title: t('settings:list.tone', 'How Thera speaks'), body: <ToneSettings /> },
     suggestions: { title: t('settings:list.suggestions', 'Personalised suggestions'), body: <PersonalisedSuggestionsSetting /> },
     therapist: { title: t('settings:list.therapist', 'Therapist'), body: (
-      <div className="space-y-6"><ConnectTherapistCard /><InviteMyTherapistCard compact /></div>
+      <div className="space-y-6"><ConnectTherapistCard /><InviteMyTherapistCard /></div>
     ) },
     organisation: { title: t('settings:list.organisation', 'Organisation'), body: <JoinOrganisationSection /> },
     privacy: { title: t('settings:list.privacy', 'Privacy and data'), body: (

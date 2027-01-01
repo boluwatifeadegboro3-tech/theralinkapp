@@ -1051,20 +1051,12 @@
     "footerShort": "डायरेक्टरी अपने सदस्यों की जाँच खुद करती हैं। Theralink कोई संकट सेवा नहीं है।"
   },
   "firstClientGuide": {
-    "defaultNote": "नमस्ते। मैं चाहता/चाहती हूं कि आप Theralink पर आएं ताकि हम सत्रों के बीच जुड़े रह सकें।",
-    "description": "हम उन्हें एक निजी आमंत्रण भेजेंगे। आप बाद में सब कुछ बदल सकते हैं।",
     "emailHint": "हम उन्हें एक निजी आमंत्रण ईमेल करेंगे - उन्हें अभी Theralink खाते की ज़रूरत नहीं।",
     "emailLabel": "क्लाइंट का ईमेल",
-    "emailPlaceholder": "client@example.com",
-    "eyebrow": "शुरू करने के लिए एक कदम",
     "firstNameLabel": "क्लाइंट का पहला नाम",
-    "firstNamePlaceholder": "जैसे: सारा",
-    "noteLabel": "एक छोटा नोट (वैकल्पिक)",
     "sendInvite": "आमंत्रण भेजें",
     "sendingInvite": "आमंत्रण भेजा जा रहा है…",
-    "shareLink": "या एक लिंक साझा करें",
-    "skip": "अभी के लिए छोड़ें",
-    "title": "अपना पहला क्लाइंट जोड़ें। 30 सेकंड लगते हैं।"
+    "shareLink": "या एक लिंक साझा करें"
   },
   "homeView": {
     "activeClientCount_one": "{{count}} सक्रिय क्लाइंट",

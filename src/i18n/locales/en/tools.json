@@ -2010,21 +2010,9 @@
         ]
       }
     },
-    "preRateTitle": "Before you start: Rate your distress",
-    "helpsMeasure": "This helps you measure whether the {{label}} technique worked for you.",
-    "scaleNone": "0. None",
-    "scaleUnbearable": "10. Unbearable",
-    "begin": "Begin {{label}}",
     "pause": "Pause",
     "start": "Start",
     "nextStep": "Next step",
-    "doneRate": "Done. Rate how you feel",
-    "postRateTitle": "After: How intense is your distress now?",
-    "saveFinish": "Save & finish",
-    "saving": "Saving…",
-    "sessionRecorded": "Session recorded",
-    "distressDropped": "Your distress dropped by {{points}} points. That's real regulation.",
-    "savedGeneric": "Saved. Consistent practice builds regulation capacity over time.",
     "useAnotherTechnique": "Use another technique",
     "toastSaved": "TIPP session saved",
     "toastSaveFailed": "Could not save. Try again"

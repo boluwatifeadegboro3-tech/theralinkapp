@@ -1086,20 +1086,12 @@
     "body": "Anda telah mengemas kini butiran yang disahkan{{dateSuffix}}. Profil anda kekal disiarkan sementara pasukan klinikal kami menyemak perubahan itu. Biasanya dalam 24 jam."
   },
   "firstClientGuide": {
-    "eyebrow": "Satu langkah untuk bermula",
-    "title": "Tambah klien pertama anda. Hanya 30 saat.",
-    "description": "Kami akan menghantar jemputan peribadi kepada mereka. Anda boleh mengubah segala-galanya kemudian.",
     "firstNameLabel": "Nama pertama klien",
-    "firstNamePlaceholder": "cth. Sarah",
     "emailLabel": "E-mel klien",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "Kami akan menghantar jemputan peribadi kepada mereka melalui e-mel. Mereka belum perlu mempunyai akaun Theralink.",
-    "noteLabel": "Nota ringkas (pilihan)",
-    "defaultNote": "Hai. Saya ingin menjemput awak ke Theralink supaya kita boleh kekal berhubung antara sesi.",
     "sendingInvite": "Menghantar jemputan…",
     "sendInvite": "Hantar jemputan",
-    "shareLink": "Atau kongsi pautan",
-    "skip": "Langkau buat masa ini"
+    "shareLink": "Atau kongsi pautan"
   },
   "lgbtqAffirmingBadge": {
     "label": "Menyokong LGBTQ+"

@@ -1072,20 +1072,12 @@
     "body": "Du opdaterede en verificeret oplysning{{dateSuffix}}. Din profil forbliver live, mens vores kliniske team gennemgår ændringen. Normalt inden for 24 timer."
   },
   "firstClientGuide": {
-    "eyebrow": "Et skridt for at komme i gang",
-    "title": "Tilføj din første klient. Det tager 30 sekunder.",
-    "description": "Vi sender dem en privat invitation. Du kan ændre alt senere.",
     "firstNameLabel": "Klientens fornavn",
-    "firstNamePlaceholder": "fx Sarah",
     "emailLabel": "Klientens e-mail",
-    "emailPlaceholder": "klient@eksempel.dk",
     "emailHint": "Vi sender dem en privat invitation via e-mail. de behøver ikke en Theralink-konto endnu.",
-    "noteLabel": "En kort note (valgfrit)",
-    "defaultNote": "Hej. Jeg vil gerne invitere dig til Theralink, så vi kan holde kontakten mellem sessionerne.",
     "sendingInvite": "Sender invitation…",
     "sendInvite": "Send invitation",
-    "shareLink": "Eller del et link",
-    "skip": "Spring over for nu"
+    "shareLink": "Eller del et link"
   },
   "lgbtqAffirmingBadge": {
     "label": "LGBTQ+-bekræftende"

@@ -15,18 +15,15 @@ vi.mock('@/integrations/supabase/client', () => {
 import { InviteMyTherapistCard } from '../InviteMyTherapistCard';
 
 describe('InviteMyTherapistCard', () => {
-  it('keeps the sharing agreement off the card until the person invites their therapist', async () => {
+  it('lists who was invited and leads to the one page that asks for their details', async () => {
     const { container } = render(<InviteMyTherapistCard />);
     await screen.findByText('Dr Lee');
-    expect(screen.queryByText('Your profile, age, intake answers and goals')).not.toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('Their email'), { target: { value: 'a@b.com' } });
-    const invite = screen.getByRole('button', { name: /invite my therapist/i });
-    expect(invite).toBeEnabled();
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Invite your therapist' })).toHaveAttribute('href', '/client-sharing-agreement');
     expect(await axe(container)).toHaveNoViolations();
   });
-  it('resends the stored signed invitation rather than accepting a replacement recipient', async () => {
+  it('resends the stored signed invitation', async () => {
     render(<InviteMyTherapistCard />);
-    fireEvent.change(screen.getByLabelText('Their email'), { target: { value: 'another@practice.com' } });
     fireEvent.click(await screen.findByRole('button', { name: /send again/i }));
     await waitFor(() => expect(invoke).toHaveBeenCalledWith('send-client-therapist-invite', { resendInviteId: 'i1' }));
   });

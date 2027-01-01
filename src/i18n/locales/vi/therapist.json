@@ -1080,20 +1080,12 @@
     "body": "Bạn đã cập nhật một thông tin đã xác minh{{dateSuffix}}. Hồ sơ của bạn vẫn hiển thị công khai trong khi đội ngũ lâm sàng của chúng tôi xem xét thay đổi. Thường trong vòng 24 giờ."
   },
   "firstClientGuide": {
-    "eyebrow": "Một bước để bắt đầu",
-    "title": "Thêm khách hàng đầu tiên của bạn. Chỉ mất 30 giây.",
-    "description": "Chúng tôi sẽ gửi cho họ lời mời riêng. Bạn có thể thay đổi mọi thứ sau.",
     "firstNameLabel": "Tên khách hàng",
-    "firstNamePlaceholder": "ví dụ: Sarah",
     "emailLabel": "Email khách hàng",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "Chúng tôi sẽ gửi email mời riêng cho họ. họ chưa cần tài khoản Theralink.",
-    "noteLabel": "Một ghi chú ngắn (không bắt buộc)",
-    "defaultNote": "Chào bạn. Tôi rất muốn mời bạn tham gia Theralink để chúng ta có thể giữ kết nối giữa các buổi trị liệu.",
     "sendingInvite": "Đang gửi lời mời…",
     "sendInvite": "Gửi lời mời",
-    "shareLink": "Hoặc chia sẻ liên kết",
-    "skip": "Bỏ qua lúc này"
+    "shareLink": "Hoặc chia sẻ liên kết"
   },
   "lgbtqAffirmingBadge": {
     "label": "Ủng hộ cộng đồng LGBTQ+"

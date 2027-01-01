@@ -1072,20 +1072,12 @@
     "body": "Du oppdaterte en verifisert opplysning{{dateSuffix}}. Profilen din forblir aktiv mens det kliniske teamet vårt gjennomgår endringen. Vanligvis innen 24 timer."
   },
   "firstClientGuide": {
-    "eyebrow": "Ett steg for å komme i gang",
-    "title": "Legg til din første klient. Tar 30 sekunder.",
-    "description": "Vi sender dem en privat invitasjon. Du kan endre alt senere.",
     "firstNameLabel": "Klientens fornavn",
-    "firstNamePlaceholder": "f.eks. Sarah",
     "emailLabel": "Klientens e-post",
-    "emailPlaceholder": "klient@example.com",
     "emailHint": "Vi sender dem en privat invitasjon på e-post. de trenger ikke en Theralink-konto ennå.",
-    "noteLabel": "Et kort notat (valgfritt)",
-    "defaultNote": "Hei. Jeg vil gjerne invitere deg til Theralink slik at vi kan holde kontakten mellom samtalene.",
     "sendingInvite": "Sender invitasjon…",
     "sendInvite": "Send invitasjon",
-    "shareLink": "Eller del en lenke",
-    "skip": "Hopp over for nå"
+    "shareLink": "Eller del en lenke"
   },
   "lgbtqAffirmingBadge": {
     "label": "LHBTQ+-bekreftende"

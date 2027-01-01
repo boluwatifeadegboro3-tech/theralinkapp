@@ -1072,20 +1072,12 @@
     "body": "O ṣe ìmúdójúiwọ̀n àlàyé tí a fọwọ́sí{{dateSuffix}}. Ìwé àkọsílẹ̀ rẹ yóò ṣì ń ṣiṣẹ́ nígbà tí ẹgbẹ́ ìṣègùn wa bá ń ṣàyẹ̀wò àtúnṣe náà. Láàrin wákàtí 24 lọ́pọ̀ ìgbà."
   },
   "firstClientGuide": {
-    "eyebrow": "Ìgbésẹ̀ kan láti bẹ̀rẹ̀",
-    "title": "Fi alábàárà àkọ́kọ́ rẹ kún. Gbà ìṣẹ́jú-ààyá 30.",
-    "description": "A óò fi ìpè ìkọ̀kọ̀ ránṣẹ́ sí wọn. O lè yí ohun gbogbo padà lẹ́yìn.",
     "firstNameLabel": "Orúkọ Àkọ́kọ́ Alábàárà",
-    "firstNamePlaceholder": "f.à. Sarah",
     "emailLabel": "Í-méèlì Alábàárà",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "A óò fi í-méèlì ìpè ìkọ̀kọ̀ ránṣẹ́ sí wọn. wọn kò nílò àkáǹtì Theralink síbẹ̀.",
-    "noteLabel": "Àkọsílẹ̀ kúkúrú (kò pọndandan)",
-    "defaultNote": "Pẹlẹ́. Mo fẹ́ pè ọ́ sí Theralink kí a lè dúró ní ìsopọ̀ láàrin àwọn ìpàdé.",
     "sendingInvite": "Ń Fi Ìpè Ránṣẹ́…",
     "sendInvite": "Fi Ìpè Ránṣẹ́",
-    "shareLink": "Tàbí Pín Ọ̀nà Ìjápọ̀ Kan",
-    "skip": "Fò Kọjá Fún Báyìí"
+    "shareLink": "Tàbí Pín Ọ̀nà Ìjápọ̀ Kan"
   },
   "lgbtqAffirmingBadge": {
     "label": "LGBTQ+ tí ó gbà"

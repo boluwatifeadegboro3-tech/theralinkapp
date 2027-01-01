@@ -2531,20 +2531,12 @@
     "openAria": "{{name}} openen"
   },
   "firstClientGuide": {
-    "eyebrow": "Eén stap om te beginnen",
-    "title": "Voeg uw eerste cliënt toe. Duurt 30 seconden.",
-    "description": "We sturen hen een privé-uitnodiging. U kunt later alles nog aanpassen.",
     "firstNameLabel": "Voornaam cliënt",
-    "firstNamePlaceholder": "bijv. Sara",
     "emailLabel": "E-mail cliënt",
-    "emailPlaceholder": "client@voorbeeld.nl",
     "emailHint": "We mailen hen een privé-uitnodiging. ze hebben nog geen Theralink-account nodig.",
-    "noteLabel": "Een korte notitie (optioneel)",
-    "defaultNote": "Hoi. Ik zou je graag uitnodigen voor Theralink, zodat we ook tussen sessies door in contact kunnen blijven.",
     "sendingInvite": "Uitnodiging versturen…",
     "sendInvite": "Uitnodiging versturen",
-    "shareLink": "Of deel een link",
-    "skip": "Voorlopig overslaan"
+    "shareLink": "Of deel een link"
   },
   "therapistNotificationPreferencesCard": {
     "title": "Meldingsvoorkeuren",

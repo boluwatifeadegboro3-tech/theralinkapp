@@ -469,6 +469,8 @@ export default function Library() {
         </div>
       </div>
       <PageContainer as="main" size="article" insetFromShell className="flex-1 py-6">
+        {/* One level down, so the full-width rule for page columns leaves the text a comfortable width on computers. */}
+        <div><div className="mx-auto max-w-2xl md:px-5">
         <ReadingNotice className="mb-4" />
         <section aria-labelledby="in-short" className="rounded-3xl border border-card-border bg-card p-4">
           <h2 id="in-short" className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">{t('libraryPage.inShort', 'In short')}</h2>
@@ -589,6 +591,7 @@ export default function Library() {
           </section>
         )}
         <p className="mt-6 px-1 text-[13px] leading-5 text-muted-foreground">{say('For learning only. It does not replace advice from your therapist or doctor.')}</p>
+        </div></div>
       </PageContainer>
       </>
       ) : (

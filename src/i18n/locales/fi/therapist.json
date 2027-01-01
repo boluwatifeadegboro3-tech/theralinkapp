@@ -1072,20 +1072,12 @@
     "body": "Päivitit vahvistettua tietoa{{dateSuffix}}. Profiilisi pysyy näkyvissä, kun kliininen tiimimme tarkistaa muutoksen. Yleensä 24 tunnin kuluessa."
   },
   "firstClientGuide": {
-    "eyebrow": "Yksi askel alkuun",
-    "title": "Lisää ensimmäinen asiakkaasi. Vie 30 sekuntia.",
-    "description": "Lähetämme hänelle yksityisen kutsun. Voit muuttaa kaiken myöhemmin.",
     "firstNameLabel": "Asiakkaan etunimi",
-    "firstNamePlaceholder": "esim. Sarah",
     "emailLabel": "Asiakkaan sähköposti",
-    "emailPlaceholder": "asiakas@esimerkki.fi",
     "emailHint": "Lähetämme hänelle yksityisen kutsun sähköpostitse. hän ei vielä tarvitse Theralink-tiliä.",
-    "noteLabel": "Lyhyt viesti (valinnainen)",
-    "defaultNote": "Hei. Haluaisin kutsua sinut Theralinkiin, jotta voimme pysyä yhteydessä istuntojen välillä.",
     "sendingInvite": "Lähetetään kutsua…",
     "sendInvite": "Lähetä kutsu",
-    "shareLink": "Tai jaa linkki",
-    "skip": "Ohita toistaiseksi"
+    "shareLink": "Tai jaa linkki"
   },
   "lgbtqAffirmingBadge": {
     "label": "LGBTQ+-myönteinen"

@@ -61,8 +61,13 @@ describe("TherapistMessagesView accessibility", () => {
   });
 
   it("says there are no clients yet instead of counting nobody", async () => {
-    render(<TherapistMessagesView activeClients={[]} />);
-    expect(await screen.findByText("No clients yet")).toBeInTheDocument();
+    const onAddClient = vi.fn();
+    const { container } = render(<TherapistMessagesView activeClients={[]} onAddClient={onAddClient} />);
+    expect(screen.getAllByText(/no.*clients/i)).toHaveLength(1);
     expect(screen.queryByText("0 people")).not.toBeInTheDocument();
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Add a client" }));
+    expect(onAddClient).toHaveBeenCalled();
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

@@ -1072,20 +1072,12 @@
     "body": "Umesasisha maelezo yaliyothibitishwa{{dateSuffix}}. Wasifu wako unabaki hai wakati timu yetu ya kliniki inakagua mabadiliko. Kwa kawaida ndani ya saa 24."
   },
   "firstClientGuide": {
-    "eyebrow": "Hatua moja kuanza",
-    "title": "Ongeza mteja wako wa kwanza. Inachukua sekunde 30.",
-    "description": "Tutawatumia mwaliko wa faragha. Unaweza kubadilisha kila kitu baadaye.",
     "firstNameLabel": "Jina la kwanza la mteja",
-    "firstNamePlaceholder": "mfano Sarah",
     "emailLabel": "Barua pepe ya mteja",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "Tutawatumia barua pepe mwaliko wa faragha. hawahitaji akaunti ya Theralink bado.",
-    "noteLabel": "Maelezo mafupi (si lazima)",
-    "defaultNote": "Habari. Ningependa kukukaribisha kwenye Theralink ili tuweze kudumu tukiwa tumeunganika kati ya vipindi.",
     "sendingInvite": "Inatuma mwaliko…",
     "sendInvite": "Tuma mwaliko",
-    "shareLink": "Au shiriki kiungo",
-    "skip": "Ruka kwa sasa"
+    "shareLink": "Au shiriki kiungo"
   },
   "lgbtqAffirmingBadge": {
     "label": "Inakubali LGBTQ+"

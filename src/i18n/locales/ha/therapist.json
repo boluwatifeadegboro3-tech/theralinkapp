@@ -1072,20 +1072,12 @@
     "body": "Ka sabunta bayani da aka tabbatar{{dateSuffix}}. Bayanin kai naka na ci gaba da aiki yayin da ƙungiyar asibitinmu take bitar canjin. Yawanci cikin awa 24."
   },
   "firstClientGuide": {
-    "eyebrow": "Mataki guda don farawa",
-    "title": "Ƙara abokin cinikinka na farko. Yana ɗaukar daƙiƙoƙi 30.",
-    "description": "Za mu aika musu gayyata ta sirri. Za ka iya canza komai daga baya.",
     "firstNameLabel": "Sunan farko na abokin ciniki",
-    "firstNamePlaceholder": "misali Sarah",
     "emailLabel": "Imel na abokin ciniki",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "Za mu aika musu gayyata ta sirri ta imel. basu buƙatar asusun Theralink tukuna ba.",
-    "noteLabel": "Gajeren bayani (na zaɓi)",
-    "defaultNote": "Sannu. Zan so gayyace ka zuwa Theralink don mu kiyaye haɗin kai tsakanin zamuna.",
     "sendingInvite": "Ana aika gayyata…",
     "sendInvite": "Aika gayyata",
-    "shareLink": "Ko raba hanya",
-    "skip": "Tsallake a yanzu"
+    "shareLink": "Ko raba hanya"
   },
   "lgbtqAffirmingBadge": {
     "label": "Mai tabbatar LGBTQ+"

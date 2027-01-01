@@ -1079,20 +1079,12 @@
     "body": "Anda memperbarui detail terverifikasi{{dateSuffix}}. Profil Anda tetap aktif selagi tim klinis kami meninjau perubahan tersebut. Biasanya dalam 24 jam."
   },
   "firstClientGuide": {
-    "eyebrow": "Satu langkah untuk memulai",
-    "title": "Tambahkan klien pertama Anda. Hanya butuh 30 detik.",
-    "description": "Kami akan mengirimkan undangan privat kepada mereka. Anda dapat mengubah semuanya nanti.",
     "firstNameLabel": "Nama depan klien",
-    "firstNamePlaceholder": "mis. Sarah",
     "emailLabel": "Email klien",
-    "emailPlaceholder": "klien@contoh.com",
     "emailHint": "Kami akan mengirimkan undangan privat melalui email kepada mereka. mereka belum perlu memiliki akun Theralink.",
-    "noteLabel": "Catatan singkat (opsional)",
-    "defaultNote": "Hai. Saya ingin mengundang Anda ke Theralink agar kita bisa tetap terhubung di antara sesi.",
     "sendingInvite": "Mengirim undangan…",
     "sendInvite": "Kirim undangan",
-    "shareLink": "Atau bagikan tautan",
-    "skip": "Lewati untuk saat ini"
+    "shareLink": "Atau bagikan tautan"
   },
   "lgbtqAffirmingBadge": {
     "label": "Mendukung LGBTQ+"

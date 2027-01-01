@@ -1072,20 +1072,12 @@
     "body": "Ị melitere nkọwa akwadoro{{dateSuffix}}. Profaịlụ gị na-anọgide na-arụ ọrụ ka otu nchịkwa dọkịta anyị na-enyocha mgbanwe ahụ. Ọ na-abụkarị n'ime awa 24."
   },
   "firstClientGuide": {
-    "eyebrow": "Otu nzọụkwụ iji malite",
-    "title": "Tinye onye ahịa mbụ gị. Ọ na-ewe sekọnd 30.",
-    "description": "Anyị ga-ezipu ha ọkpụkpọ ọnụ nzuzo. Ị nwere ike ịgbanwe ihe niile emesịa.",
     "firstNameLabel": "Aha mbụ onye ahịa",
-    "firstNamePlaceholder": "dịka, Sarah",
     "emailLabel": "Email onye ahịa",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "Anyị ga-eziga ha ọkpụkpọ ọnụ nzuzo site na email. ha achọghị akaụntụ Theralink ugbu a.",
-    "noteLabel": "Ndetu nkenke (nke ọ bụla)",
-    "defaultNote": "Ndewo. Ọ ga-amasị m ịkpọ gị ọnụ na Theralink ka anyị nọgide jikọrọ n'etiti nnọkọ.",
     "sendingInvite": "Na-ezipu ọkpụkpọ ọnụ…",
     "sendInvite": "Zipu ọkpụkpọ ọnụ",
-    "shareLink": "Ma ọ bụ kekọrịta njikọ",
-    "skip": "Wụlie ugbu a"
+    "shareLink": "Ma ọ bụ kekọrịta njikọ"
   },
   "lgbtqAffirmingBadge": {
     "label": "Na-akwado LGBTQ+"

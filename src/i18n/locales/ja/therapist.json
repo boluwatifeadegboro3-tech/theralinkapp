@@ -1079,20 +1079,12 @@
     "body": "確認済みの情報{{dateSuffix}}を更新しました。臨床チームが変更内容を確認する間も、あなたのプロフィールは公開されたままです。通常24時間以内です。"
   },
   "firstClientGuide": {
-    "eyebrow": "始めるための最初の一歩",
-    "title": "最初のクライアントを追加しましょう。30秒で完了します。",
-    "description": "非公開の招待を送ります。あとからすべて変更できます。",
     "firstNameLabel": "クライアントの名前",
-    "firstNamePlaceholder": "例：さくら",
     "emailLabel": "クライアントのメールアドレス",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "非公開の招待をメールで送ります。まだTheralinkアカウントは必要ありません。",
-    "noteLabel": "短いメモ（任意）",
-    "defaultNote": "こんにちは。セッションの間もつながっていられるよう、Theralinkにご招待したいと思います。",
     "sendingInvite": "招待を送信しています…",
     "sendInvite": "招待を送信",
-    "shareLink": "またはリンクを共有する",
-    "skip": "今はスキップ"
+    "shareLink": "またはリンクを共有する"
   },
   "lgbtqAffirmingBadge": {
     "label": "LGBTQ+ フレンドリー"

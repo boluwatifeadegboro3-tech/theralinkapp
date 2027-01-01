@@ -1079,20 +1079,12 @@
     "body": "您更新了一项已验证的信息{{dateSuffix}}。在我们的临床团队审核该变更期间，您的档案仍会保持上线。通常在 24 小时内完成。"
   },
   "firstClientGuide": {
-    "eyebrow": "开始使用的第一步",
-    "title": "添加您的第一位客户，只需 30 秒。",
-    "description": "我们会向对方发送一份私密邀请，之后您可以随时更改所有信息。",
     "firstNameLabel": "客户名字",
-    "firstNamePlaceholder": "例如：Sarah",
     "emailLabel": "客户邮箱",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "我们会向对方发送一份私密邀请邮件，他们暂时无需拥有 Theralink 账户。",
-    "noteLabel": "简短留言（可选）",
-    "defaultNote": "你好，我想邀请你加入 Theralink，这样我们就能在疗程之间保持联系。",
     "sendingInvite": "正在发送邀请…",
     "sendInvite": "发送邀请",
-    "shareLink": "或分享链接",
-    "skip": "暂时跳过"
+    "shareLink": "或分享链接"
   },
   "lgbtqAffirmingBadge": {
     "label": "LGBTQ+ 友善执业"

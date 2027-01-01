@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { Check, ChevronRight, LogOut, RefreshCw, Smartphone, UserCheck } from 'lucide-react';
-import heroPhoto from '@/assets/therapist-workspace-hero.webp';
+import heroPhoto from '@/assets/auth-misty-river.webp';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';

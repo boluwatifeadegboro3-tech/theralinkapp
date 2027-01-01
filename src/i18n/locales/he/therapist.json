@@ -1090,20 +1090,12 @@
     "body": "עדכנתם פרט מאומת{{dateSuffix}}. הפרופיל שלכם נשאר פעיל בזמן שהצוות הקליני שלנו בודק את השינוי. בדרך כלל תוך 24 שעות."
   },
   "firstClientGuide": {
-    "eyebrow": "צעד אחד כדי להתחיל",
-    "title": "הוסיפו את הלקוח/ה הראשון/ה שלכם. לוקח 30 שניות.",
-    "description": "נשלח להם הזמנה פרטית. תוכלו לשנות הכול מאוחר יותר.",
     "firstNameLabel": "השם הפרטי של הלקוח/ה",
-    "firstNamePlaceholder": "לדוגמה: שרה",
     "emailLabel": "הדוא\"ל של הלקוח/ה",
-    "emailPlaceholder": "client@example.com",
     "emailHint": "נשלח להם הזמנה פרטית בדוא\"ל. הם עדיין לא צריכים חשבון Theralink.",
-    "noteLabel": "הערה קצרה (אופציונלי)",
-    "defaultNote": "היי. אשמח להזמין אותך ל-Theralink כדי שנוכל להישאר מחוברים בין הפגישות.",
     "sendingInvite": "שולח הזמנה…",
     "sendInvite": "שליחת הזמנה",
-    "shareLink": "או שתפו קישור",
-    "skip": "דילוג בינתיים"
+    "shareLink": "או שתפו קישור"
   },
   "lgbtqAffirmingBadge": {
     "label": "תומך/ת LGBTQ+"

@@ -1080,20 +1080,12 @@
     "body": "Vous avez mis à jour un détail vérifié{{dateSuffix}}. Votre profil reste en ligne pendant que notre équipe clinique examine la modification. Généralement sous 24 heures."
   },
   "firstClientGuide": {
-    "eyebrow": "Une étape pour démarrer",
-    "title": "Ajoutez votre premier client. Prend 30 secondes.",
-    "description": "Nous lui enverrons une invitation privée. Vous pourrez tout changer plus tard.",
     "firstNameLabel": "Prénom du client",
-    "firstNamePlaceholder": "ex. Sarah",
     "emailLabel": "Email du client",
-    "emailPlaceholder": "client@exemple.com",
     "emailHint": "Nous lui enverrons une invitation privée par email. il n'a pas encore besoin d'un compte Theralink.",
-    "noteLabel": "Une courte note (facultatif)",
-    "defaultNote": "Bonjour. J'aimerais vous inviter sur Theralink pour que nous puissions rester en contact entre les séances.",
     "sendingInvite": "Envoi de l'invitation…",
     "sendInvite": "Envoyer l'invitation",
-    "shareLink": "Ou partagez un lien",
-    "skip": "Ignorer pour l'instant"
+    "shareLink": "Ou partagez un lien"
   },
   "lgbtqAffirmingBadge": {
     "label": "Bienveillant envers les personnes LGBTQ+"
