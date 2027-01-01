@@ -1828,25 +1828,12 @@
   "coldReset": {
     "toastLoggedTitle": "Registrert",
     "toastLogFailedTitle": "Kunne ikke logge dette. Nullstillingen din teller fortsatt, men vi kunne ikke lagre den",
-    "howToSummary": "Noe kaldt mot huden kan roe hjertet og ta av det verste. Tre steg. Trykk på «Neste steg» for å gå videre før tiden.",
-    "howToSteps": [
-      "Skyll eller hold noe kaldt mot ansiktet eller håndleddet ditt for stegets fulle tid.",
-      "Bruk «Neste steg» for å gå videre tidlig, eller la tidtakeren gå ut. Begge veier fører deg videre.",
-      "Etter det siste steget, legg merke til åndedrettet ditt før du trykker «Jeg er ferdig»."
-    ],
     "caution": "Hopp over de kalde stegene hvis du har en hjertesykdom, lavt blodtrykk, en spiseforstyrrelse eller en tilstand som påvirkes av kulde, med mindre legen din sier at det er trygt. Steg 3 virker for alle.",
     "intro": "Kjølig vann kan roe hjertet og ta av det verste. Tre steg, omtrent to minutter."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Kunne ikke lagre dette. Det teller fortsatt, men vi kunne ikke registrere det",
-    "oneWordPlaceholder": "Ett ord",
-    "howToSummary": "Å sette navn på en følelse hjelper den å roe seg. Velg et ord, ta en pause, og si så hvordan det føles.",
-    "howToSteps": [
-      "Trykk på et av de foreslåtte ordene, eller skriv ditt eget.",
-      "Si setningen til deg selv og la ordet være der uten å forsøke å fikse det.",
-      "Vent ut den korte pausen, eller trykk «Hopp over pausen» hvis du er klar tidligere.",
-      "Trykk «Jeg er ferdig» for å avslutte, eller «Navngi noe annet» for å prøve et annet ord."
-    ]
+    "oneWordPlaceholder": "Ett ord"
   },
   "changeReadiness": {
     "title": "Arbeidsark for endringsberedskap",
@@ -2071,13 +2058,6 @@
     "useAnotherTechnique": "Bruk en annen teknikk",
     "toastSaved": "TIPP-sesjon lagret",
     "toastSaveFailed": "Kunne ikke lagre. prøv igjen",
-    "howToSummary": "Velg én teknikk og følg den helt gjennom.",
-    "howToSteps": [
-      "Velg teknikken som passer det du har tilgjengelig akkurat nå.",
-      "Vurder hvor intens følelsen er før du starter.",
-      "Følg stegene for den teknikken.",
-      "Vurder intensiteten igjen etterpå for å se hva som endret seg."
-    ],
     "breatheIn": "Pust inn",
     "breatheHold": "Hold",
     "breatheOut": "Pust ut"

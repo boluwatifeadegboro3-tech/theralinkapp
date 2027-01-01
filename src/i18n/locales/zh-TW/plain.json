@@ -4492,7 +4492,7 @@
   "Relationships": "人際關係",
   "Trauma": "創傷",
   "Stress": "壓力",
-  "Grief": "悲傷",
+  "Grief": "哀傷",
   "Mentioned on": "提及於",
   "Mood": "心情",
   "Sleep": "睡眠",
@@ -5848,5 +5848,10 @@
   "Print": "列印",
   "See everything you wrote and did": "查看你寫下和做過的一切",
   "A week to get unstuck": "用一週走出卡關",
-  "Goals you set": "你訂下的目標"
+  "Goals you set": "你訂下的目標",
+  "Overwhelm": "不堪負荷",
+  "Helplessness": "無助",
+  "Exhaustion": "疲憊",
+  "Resentment": "怨氣",
+  "Numbness": "麻木"
 }

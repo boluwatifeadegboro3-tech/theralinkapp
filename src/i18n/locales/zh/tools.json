@@ -1984,13 +1984,6 @@
     "useAnotherTechnique": "尝试另一种技巧",
     "toastSaved": "TIPP 练习记录已保存",
     "toastSaveFailed": "保存失败，请重试",
-    "howToSummary": "选一个技巧，跟着做完。",
-    "howToSteps": [
-      "选择一种适合你现在条件的技巧。",
-      "开始之前评估这种感觉有多强烈。",
-      "按照该技巧的步骤进行。",
-      "之后再次评估强度，看看有什么变化。"
-    ],
     "breatheIn": "吸气",
     "breatheHold": "屏住",
     "breatheOut": "呼气"
@@ -2271,25 +2264,12 @@
   "coldReset": {
     "toastLoggedTitle": "已记录",
     "toastLogFailedTitle": "无法记录此内容——你的重置仍然计数，但我们无法保存它",
-    "howToSummary": "皮肤接触冰凉的东西可以减慢心率、缓和情绪。共三步；点按“下一步”可提前进入下一步。",
-    "howToSteps": [
-      "在整个步骤时间内，把冷水或冷的东西敷在脸上或手腕上。",
-      "点击\"Next step\"提前进入下一步，或等计时器结束——两种方式都会让你继续。",
-      "完成最后一步后，先留意一下呼吸，再点击\"I'm done\"。"
-    ],
     "caution": "如果你有心脏病、低血压、进食障碍或会受寒冷影响的疾病，请跳过冷刺激步骤，除非医生说是安全的。第 3 步适合所有人。",
     "intro": "凉水可以减慢心率、缓和情绪。三个步骤，约两分钟。"
   },
   "nameIt": {
     "toastSaveFailedTitle": "无法保存此内容——仍然计数，但我们无法记录它",
-    "oneWordPlaceholder": "一个词",
-    "howToSummary": "说出一种感受有助于让它平复。选一个词，停一停，再说说感觉如何。",
-    "howToSteps": [
-      "点按一个建议的词，或输入你自己的词。",
-      "对自己说出那句话，让这个词就在那里，不必去改变它。",
-      "等待短暂的停顿结束，或如果准备好了就点击\"Skip the pause\"。",
-      "点击\"I'm done\"完成，或点击\"Name something else\"再试一个词。"
-    ]
+    "oneWordPlaceholder": "一个词"
   },
   "saveAsMoment": {
     "button": "转化为一次瞬间反思",

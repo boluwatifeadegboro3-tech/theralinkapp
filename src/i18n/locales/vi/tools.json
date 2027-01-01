@@ -1984,13 +1984,6 @@
     "useAnotherTechnique": "Dùng kỹ thuật khác",
     "toastSaved": "Đã lưu buổi TIPP",
     "toastSaveFailed": "Không thể lưu. Hãy thử lại",
-    "howToSummary": "Chọn một kỹ thuật và làm theo đến cùng.",
-    "howToSteps": [
-      "Chọn kỹ thuật phù hợp với những gì bạn có sẵn ngay bây giờ.",
-      "Đánh giá mức độ mạnh của cảm giác trước khi bạn bắt đầu.",
-      "Làm theo các bước của kỹ thuật đó.",
-      "Đánh giá lại mức độ mạnh sau đó để xem điều gì đã thay đổi."
-    ],
     "breatheIn": "Hít vào",
     "breatheHold": "Giữ",
     "breatheOut": "Thở ra"
@@ -2271,25 +2264,12 @@
   "coldReset": {
     "toastLoggedTitle": "Đã ghi lại",
     "toastLogFailedTitle": "Không thể ghi lại điều này — lần reset của bạn vẫn được tính, nhưng chúng tôi không thể lưu nó",
-    "howToSummary": "Thứ gì đó lạnh trên da có thể làm chậm nhịp tim và bớt căng. Ba bước; chạm \"Bước tiếp\" để chuyển sớm.",
-    "howToSteps": [
-      "Vẩy hoặc áp vật lạnh lên mặt hoặc cổ tay trong suốt thời gian của bước đó.",
-      "Dùng \"Next step\" để chuyển bước sớm, hoặc để bộ đếm giờ chạy hết — cả hai cách đều giúp bạn tiến tới.",
-      "Sau bước cuối, hãy để ý hơi thở của mình trước khi chạm \"I'm done\"."
-    ],
     "caution": "Bỏ qua các bước dùng lạnh nếu bạn có bệnh tim, huyết áp thấp, rối loạn ăn uống hoặc bệnh bị ảnh hưởng bởi lạnh, trừ khi bác sĩ nói là an toàn. Bước 3 phù hợp với mọi người.",
     "intro": "Nước mát có thể làm chậm nhịp tim và bớt căng. Ba bước, khoảng hai phút."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Không thể lưu điều này — vẫn được tính, nhưng chúng tôi không thể ghi lại nó",
-    "oneWordPlaceholder": "Một từ",
-    "howToSummary": "Gọi tên một cảm xúc giúp nó lắng xuống. Chọn một từ, dừng lại, rồi nói xem cảm giác ra sao.",
-    "howToSteps": [
-      "Chạm vào một trong các từ được gợi ý, hoặc tự nhập từ của bạn.",
-      "Nói câu đó với chính mình và để từ đó ở đó mà không cố sửa nó.",
-      "Chờ hết khoảng dừng ngắn, hoặc chạm \"Skip the pause\" nếu bạn sẵn sàng sớm hơn.",
-      "Chạm \"I'm done\" để hoàn tất, hoặc \"Name something else\" để thử một từ khác."
-    ]
+    "oneWordPlaceholder": "Một từ"
   },
   "saveAsMoment": {
     "button": "Biến thành một chiêm nghiệm Khoảnh khắc",

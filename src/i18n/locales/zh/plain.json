@@ -4492,7 +4492,7 @@
   "Relationships": "人际关系",
   "Trauma": "创伤",
   "Stress": "压力",
-  "Grief": "悲伤",
+  "Grief": "哀伤",
   "Mentioned on": "提及于",
   "Mood": "心情",
   "Sleep": "睡眠",
@@ -5848,5 +5848,10 @@
   "Print": "打印",
   "See everything you wrote and did": "查看你写下和做过的一切",
   "A week to get unstuck": "用一周走出停滞",
-  "Goals you set": "你定下的目标"
+  "Goals you set": "你定下的目标",
+  "Overwhelm": "不堪重负",
+  "Helplessness": "无助",
+  "Exhaustion": "疲惫",
+  "Resentment": "怨气",
+  "Numbness": "麻木"
 }

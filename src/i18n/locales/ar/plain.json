@@ -4492,7 +4492,7 @@
   "Relationships": "العلاقات",
   "Trauma": "الصدمة",
   "Stress": "التوتر",
-  "Grief": "الحزن",
+  "Grief": "ألم الفقد",
   "Mentioned on": "ذُكر في",
   "Mood": "المزاج",
   "Sleep": "النوم",
@@ -5848,5 +5848,10 @@
   "Print": "طباعة",
   "See everything you wrote and did": "عرض كل ما كتبته وفعلته",
   "A week to get unstuck": "أسبوع لتجاوز التعثّر",
-  "Goals you set": "أهداف وضعتها"
+  "Goals you set": "أهداف وضعتها",
+  "Overwhelm": "الإرهاق من كثرة الضغوط",
+  "Helplessness": "العجز",
+  "Exhaustion": "الإنهاك",
+  "Resentment": "الاستياء",
+  "Numbness": "الخدر"
 }

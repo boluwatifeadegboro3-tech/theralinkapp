@@ -1,8 +1,11 @@
 import { finishFocusStep } from '@/lib/focusActionPlan';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Tag, CheckCircle2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { PhotoHeader } from '@/components/layout/PhotoHeader';
+import { mainButton, quietButton, StepActions, stepInput, stepLabel } from '@/components/layout/StepParts';
+import { chipClass, StepScreen } from '@/components/tools/real/Parts';
+import HERO from '@/assets/topic-grounding.webp';
+import { cn } from '@/lib/utils';
 import { Input } from '@/components/ui/input';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
@@ -10,8 +13,6 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { toast } from '@/hooks/use-toast';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
-import { useSmartBack } from '@/hooks/useSmartBack';
-import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
 
@@ -46,7 +47,6 @@ export default function NameIt() {
   });
   const { t } = useTranslation('tools');
   const navigate = useNavigate();
-  const { goBack } = useSmartBack('/dashboard');
   const [searchParams] = useSearchParams();
   const returnTo = searchParams.get('returnTo');
   const { user } = useAuth();
@@ -110,117 +110,67 @@ export default function NameIt() {
     if (trimmed) setWord(trimmed);
   };
 
+  const again = () => { setWord(null); setCustom(''); setDone(false); };
+  // The word is kept in English when it came from the list; people see it in their own language.
+  const shown = word && FEELINGS.includes(word) ? say(word) : word ?? '';
+
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <header className="px-5 pt-4 pb-2">
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={() => goBack()}
-          className="font-sans"
-        >
-          <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />
-          {say('Back')}
-        </Button>
-      </header>
-
-      <main className="flex-1 flex flex-col items-center justify-center px-6 max-w-md mx-auto w-full pb-28">
-        <div
-          aria-hidden
-          className="h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center mb-5 text-primary"
-        >
-          <Tag className="h-7 w-7" />
-        </div>
-
+    <div className="min-h-screen bg-background pb-28">
+      <main className="mx-auto w-full max-w-2xl px-4 pt-4">
         {!word && (
-          <div className="w-full space-y-5 text-center">
-            <h1 className="font-display text-2xl text-foreground">{say('Name it to tame it')}</h1>
-            <p className="text-sm text-muted-foreground">
-              {say('Putting one word to a feeling settles the part of the brain that is driving it. What is actually here right now?')}
-            </p>
-            <ToolHowToCard foldSummary howTo={{
-              summary: t('nameIt.howToSummary'),
-              steps: t('nameIt.howToSteps', { returnObjects: true }) as string[],
-            }} />
-            <div className="flex flex-wrap justify-center gap-2">
+          <>
+            <PhotoHeader
+              image={HERO}
+              title={say('Name it to tame it')}
+              subtitle={say('Putting one word to a feeling settles the part of the brain that is driving it. What is actually here right now?')}
+              back={{ fallback: '/dashboard', label: say('Back') }}
+            />
+            <div className="mt-6 flex flex-wrap gap-2.5">
               {FEELINGS.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setWord(f)}
-                  className="rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground hover:border-primary/50 transition-colors"
-                >
-                  {f}
-                </button>
+                <button key={f} type="button" onClick={() => setWord(f)} className={chipClass(false)}>{say(f)}</button>
               ))}
             </div>
-            <div className="pt-2 text-left">
-              <label htmlFor="own-word" className="text-xs text-muted-foreground">
-                {say('Or use your own word')}
-              </label>
-              <div className="mt-1.5 flex gap-2">
-                <Input
-                  id="own-word"
-                  value={custom}
-                  maxLength={30}
-                  onChange={(e) => setCustom(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') submitCustom();
-                  }}
-                  placeholder={t('nameIt.oneWordPlaceholder')}
-                />
-                <Button type="button" variant="secondary" onClick={submitCustom} disabled={!custom.trim()}>
-                  {say('Use')}
-                </Button>
+            <form className="mt-8" onSubmit={(e) => { e.preventDefault(); submitCustom(); }}>
+              <label htmlFor="own-word" className={stepLabel}>{say('Or use your own word')}</label>
+              <div className="mt-2.5 flex gap-2.5">
+                <Input id="own-word" value={custom} maxLength={30} onChange={(e) => setCustom(e.target.value)} placeholder={t('nameIt.oneWordPlaceholder')} className={stepInput} />
+                <button type="submit" disabled={!custom.trim()} className={cn(mainButton, 'w-auto shrink-0 whitespace-nowrap px-7 disabled:opacity-50')}>{say('Use')}</button>
               </div>
-            </div>
-          </div>
+            </form>
+          </>
         )}
 
         {word && !done && (
-          <div className="w-full text-center space-y-5">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">{say('This is')}</p>
-            <div className="font-display text-4xl text-foreground">{word}</div>
-            <p className="text-sm text-muted-foreground">
-              {say('Say it to yourself once: “I am feeling {{word}}.” Let it be there without fixing it.', { word: word.toLowerCase() })}
+          <StepScreen onBack={again} title={shown}>
+            <p className="mt-2.5 text-[17px] leading-relaxed text-foreground">
+              {say('Say it to yourself once: “I am feeling {{word}}.” Let it be there without fixing it.', { word: shown.toLocaleLowerCase() })}
             </p>
-            <div className="text-5xl font-display tabular-nums text-primary">{remaining}</div>
-            <button
-              type="button"
-              onClick={() => {
-                if (tickRef.current) window.clearInterval(tickRef.current);
-                setDone(true);
-              }}
-              className="text-xs text-muted-foreground underline underline-offset-2"
-            >
-              {say('Skip the pause')}
-            </button>
-          </div>
+            <p className="flex flex-1 items-center justify-center py-10 font-display text-[104px] leading-none tabular-nums text-forest dark:text-foreground">{remaining}</p>
+            <StepActions>
+              <button
+                type="button"
+                className={quietButton}
+                onClick={() => {
+                  if (tickRef.current) window.clearInterval(tickRef.current);
+                  setDone(true);
+                }}
+              >
+                {say('Skip the pause')}
+              </button>
+            </StepActions>
+          </StepScreen>
         )}
 
         {done && (
-          <div className="w-full text-center space-y-5">
-            <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
-            <h2 className="font-display text-xl text-foreground">{say('You named it.')}</h2>
-            <p className="text-sm text-muted-foreground">
-              {say('{{word}} has a name now. Notice whether it feels even slightly less loud.', { word })}
+          <StepScreen onBack={again} title={say('You named it.')}>
+            <p className="mt-2.5 text-[17px] leading-relaxed text-foreground">
+              {say('{{word}} has a name now. Notice whether it feels even slightly less loud.', { word: shown })}
             </p>
-            <Button onClick={finish} className="w-full">
-              {say("I'm done")}
-            </Button>
-            <button
-              type="button"
-              onClick={() => {
-                setWord(null);
-                setCustom('');
-                setDone(false);
-              }}
-              className="text-xs text-muted-foreground underline underline-offset-2"
-            >
-              {say('Name something else')}
-            </button>
-          </div>
+            <StepActions>
+              <button type="button" className={mainButton} onClick={finish}>{say("I'm done")}</button>
+              <button type="button" className={quietButton} onClick={again}>{say('Name something else')}</button>
+            </StepActions>
+          </StepScreen>
         )}
       </main>
     </div>

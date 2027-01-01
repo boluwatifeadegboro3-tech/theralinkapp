@@ -1828,25 +1828,12 @@
   "coldReset": {
     "toastLoggedTitle": "An Rubuta",
     "toastLogFailedTitle": "Ba a iya rubuta wannan ba. Sake saita naka har yanzu yana da ƙima, amma ba mu iya ajiye shi ba",
-    "howToSummary": "Wani abu mai sanyi a fatarka na iya rage gudun zuciyarka ya kuma sauƙaƙa zafin jin. Matakai uku; taɓa \"Mataki na gaba\" don wucewa da wuri.",
-    "howToSteps": [
-      "Yayyafa ko riƙe wani abu mai sanyi akan fuskarka ko hannunka na cikakken lokacin matakin.",
-      "Yi amfani da \"Mataki na gaba\" don ci gaba da wuri, ko bar agogon lokaci ya ƙare. Ko ta yaya za a ci gaba dakai.",
-      "Bayan mataki na ƙarshe, lura da numfashinka kafin taɓawa \"Na kammala\"."
-    ],
     "caution": "Tsallake matakan sanyi idan kana da ciwon zuciya, ƙarancin hawan jini, matsalar cin abinci ko wani ciwo da sanyi ke shafa, sai dai idan likitanka ya ce babu haɗari. Mataki na 3 ya dace da kowa.",
     "intro": "Ruwa mai sanyi-sanyi na iya rage gudun zuciyarka ya kuma sauƙaƙa zafin jin. Matakai uku, kusan minti biyu."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Ba a iya ajiye wannan ba. Har yanzu yana da ƙima, amma ba mu iya rubuta shi ba",
-    "oneWordPlaceholder": "Kalma ɗaya",
-    "howToSummary": "Ambaton sunan ji yana taimaka masa ya lafa. Zaɓi kalma, dakata, sannan ka faɗi yadda yake.",
-    "howToSteps": [
-      "Taɓa wata kalma daga cikin shawartattu, ko rubuta naka.",
-      "Faɗi jimlar wa kanka kuma bari kalmar ta kasance a nan ba tare da ƙoƙarin gyara ta ba.",
-      "Jira ɗan dakatar gajere, ko taɓa \"Tsallake dakata\" idan ka shirya da wuri.",
-      "Taɓa \"Na kammala\" don ƙarewa, ko \"Ambaci wani abu dabam\" don gwada wata kalma."
-    ]
+    "oneWordPlaceholder": "Kalma ɗaya"
   },
   "changeReadiness": {
     "title": "Takardar Shirye Don Canji",
@@ -2071,13 +2058,6 @@
     "useAnotherTechnique": "Yi amfani da wata dabara",
     "toastSaved": "An ajiye zaman TIPP",
     "toastSaveFailed": "Ba a iya ajiyewa ba. sake gwadawa",
-    "howToSummary": "Zaɓi dabara ɗaya ka bi ta har ƙarshe.",
-    "howToSteps": [
-      "Zaɓi dabarar da ta dace da abin da kake da shi yanzu.",
-      "Ƙimanta yadda jin yake da ƙarfi kafin ka fara.",
-      "Bi matakan don wannan dabara.",
-      "Ƙimanta ƙarfin kuma bayan haka don ganin me ya canza."
-    ],
     "breatheIn": "Shaƙa iska",
     "breatheHold": "Riƙe",
     "breatheOut": "Fitar da iska"

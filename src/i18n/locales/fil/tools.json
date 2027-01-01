@@ -1828,25 +1828,12 @@
   "coldReset": {
     "toastLoggedTitle": "Na-log",
     "toastLogFailedTitle": "Hindi ma-log ito. Mahalaga pa rin ang iyong reset, pero hindi namin ito na-save",
-    "howToSummary": "Ang malamig na bagay sa balat ay maaaring magpabagal ng tibok ng puso at magpahupa ng tindi. Tatlong hakbang; pindutin ang \"Susunod na hakbang\" para magpatuloy nang mas maaga.",
-    "howToSteps": [
-      "Magwisik o humawak ng malamig na bagay sa iyong mukha o pulso sa buong oras ng hakbang.",
-      "Gamitin ang \"Susunod na hakbang\" para magpatuloy nang maaga, o hayaang maubos ang timer. Alinman ay magpapausad sa iyo.",
-      "Pagkatapos ng huling hakbang, pansinin ang iyong paghinga bago pindutin ang \"Tapos na ako\"."
-    ],
     "caution": "Laktawan ang mga hakbang na may lamig kung mayroon kang sakit sa puso, mababang presyon ng dugo, eating disorder o kondisyong naaapektuhan ng lamig, maliban kung sinabi ng doktor mo na ligtas ito. Puwede sa lahat ang Hakbang 3.",
     "intro": "Ang malamig-lamig na tubig ay maaaring magpabagal ng tibok ng puso at magpahupa ng tindi. Tatlong hakbang, mga dalawang minuto."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Hindi ma-save ito. Mahalaga pa rin ito, pero hindi namin ito naitala",
-    "oneWordPlaceholder": "Isang salita",
-    "howToSummary": "Ang pagpapangalan sa damdamin ay tumutulong na humupa ito. Pumili ng salita, huminto sandali, saka sabihin kung ano ang pakiramdam.",
-    "howToSteps": [
-      "Pindutin ang isa sa mga iminumungkahing salita, o i-type ang sarili mo.",
-      "Sabihin sa sarili ang pangungusap at hayaang naroon ang salita nang hindi sinusubukang ayusin ito.",
-      "Hintayin ang maikling paghinto, o pindutin ang \"Laktawan ang paghinto\" kung handa ka na nang mas maaga.",
-      "Pindutin ang \"Tapos na ako\" para matapos, o \"Pangalanan ang iba\" para sumubok ng ibang salita."
-    ]
+    "oneWordPlaceholder": "Isang salita"
   },
   "changeReadiness": {
     "title": "Worksheet ng Kahandaan sa Pagbabago",
@@ -2071,13 +2058,6 @@
     "useAnotherTechnique": "Gumamit ng ibang technique",
     "toastSaved": "Na-save ang TIPP session",
     "toastSaveFailed": "Hindi ma-save. Subukang muli",
-    "howToSummary": "Pumili ng isang technique at sundan ito hanggang dulo.",
-    "howToSteps": [
-      "Piliin ang technique na angkop sa kung ano ang mayroon ka ngayon.",
-      "I-rate kung gaano katindi ang damdamin bago ka magsimula.",
-      "Sundin ang mga hakbang para sa technique na iyon.",
-      "I-rate muli ang tindi pagkatapos para makita kung ano ang nagbago."
-    ],
     "breatheIn": "Lumanghap",
     "breatheHold": "Pigilin",
     "breatheOut": "Bumuga"

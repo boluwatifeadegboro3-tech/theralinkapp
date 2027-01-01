@@ -1984,13 +1984,6 @@
     "useAnotherTechnique": "Usa un'altra tecnica",
     "toastSaved": "Sessione TIPP salvata",
     "toastSaveFailed": "Impossibile salvare. riprova",
-    "howToSummary": "Scegli una tecnica e seguila fino in fondo.",
-    "howToSteps": [
-      "Scegli la tecnica che si adatta a ciò che hai disponibile in questo momento.",
-      "Valuta quanto è intensa la sensazione prima di iniziare.",
-      "Segui i passaggi per quella tecnica.",
-      "Valuta di nuovo l'intensità dopo per vedere cosa è cambiato."
-    ],
     "breatheIn": "Inspira",
     "breatheHold": "Trattieni",
     "breatheOut": "Espira"
@@ -2271,25 +2264,12 @@
   "coldReset": {
     "toastLoggedTitle": "Registrato",
     "toastLogFailedTitle": "Impossibile registrarlo — il tuo reset conta comunque, ma non siamo riusciti a salvarlo",
-    "howToSummary": "Qualcosa di freddo sulla pelle può rallentare il cuore e attenuare l'intensità. Tre passi; tocca \"Passo successivo\" per andare avanti prima.",
-    "howToSteps": [
-      "Spruzza o tieni qualcosa di freddo su viso o polso per tutta la durata del passaggio.",
-      "Usa \"Next step\" per andare avanti prima, oppure lascia che il timer finisca — entrambi ti fanno avanzare.",
-      "Dopo l'ultimo passaggio, nota il tuo respiro prima di toccare \"I'm done\"."
-    ],
     "caution": "Salta i passi con il freddo se hai un problema cardiaco, la pressione bassa, un disturbo alimentare o una condizione influenzata dal freddo, a meno che il medico non dica che è sicuro. Il passo 3 va bene per tutti.",
     "intro": "L'acqua fresca può rallentare il cuore e attenuare l'intensità. Tre passi, circa due minuti."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Impossibile salvarlo — conta comunque, ma non siamo riusciti a registrarlo",
-    "oneWordPlaceholder": "Una parola",
-    "howToSummary": "Dare un nome a un'emozione aiuta a placarla. Scegli una parola, fai una pausa, poi di' come ti fa sentire.",
-    "howToSteps": [
-      "Tocca una delle parole suggerite, oppure scrivi la tua.",
-      "Di' a te stesso la frase e lascia che la parola sia lì senza cercare di aggiustarla.",
-      "Aspetta la breve pausa, oppure tocca \"Skip the pause\" se sei pronto prima.",
-      "Tocca \"I'm done\" per finire, oppure \"Name something else\" per provare un'altra parola."
-    ]
+    "oneWordPlaceholder": "Una parola"
   },
   "saveAsMoment": {
     "button": "Trasforma in una riflessione di Momento",
