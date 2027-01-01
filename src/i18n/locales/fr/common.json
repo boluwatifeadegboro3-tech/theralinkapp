@@ -234,20 +234,6 @@
     "title": "Avis Important",
     "text": "Theralink ne remplace pas un traitement professionnel de santé mentale. Si vous êtes en crise, veuillez chercher de l'aide immédiatement."
   },
-  "questionnaire": {
-    "somethingElse": "Autre chose...",
-    "tellUsMore": "Dites-nous en plus...",
-    "selectAllThatApply": "Sélectionnez tout ce qui s'applique",
-    "continueToSignUp": "Continuer vers l'inscription",
-    "applyAsTherapist": "Postuler en tant que thérapeute",
-    "continue": "Continuer",
-    "skip": "Passer",
-    "stepOf": "{{current}} sur {{total}}",
-    "professionalPath": "Vous êtes sur la voie professionnelle. nous vous configurerons en tant que thérapeute",
-    "alreadyHaveAccount": "Vous avez déjà un compte ? Connectez-vous",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Étape précédente"
-  },
   "aria": {
     "sendFeedback": "Envoyer des commentaires",
     "dismissInstallPrompt": "Fermer l'invite d'installation",
@@ -314,10 +300,6 @@
     "profile": {
       "title": "Votre profil et vos paramètres",
       "description": "Gérez les paramètres de votre compte, vos préférences, vos objectifs et vos options de confidentialité."
-    },
-    "questionnaire": {
-      "title": "Faisons connaissance",
-      "description": "Répondez à quelques questions pour nous aider à personnaliser votre expérience Theralink."
     },
     "onboarding": {
       "title": "Bienvenue sur Theralink",
@@ -394,57 +376,6 @@
     "therapistProfile": {
       "title": "Profil du thérapeute",
       "description": "Découvrez un thérapeute et sa façon de travailler."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Qu'est-ce qui vous décrit le mieux ?",
-      "therapist": "Je suis thérapeute ou clinicien(ne)",
-      "counsellor": "Je suis conseiller/ère ou psychologue",
-      "coach": "Je suis coach ou professionnel(le) du bien-être",
-      "client": "Je suis un(e) client(e) à la recherche de soutien",
-      "organisation": "Je représente une clinique ou une organisation",
-      "exploring": "Je découvre simplement Theralink"
-    },
-    "clientGoals": {
-      "question": "Qu'est-ce qui vous amène sur Theralink ?",
-      "anxiety": "Anxiété et inquiétude",
-      "stress": "Stress et épuisement",
-      "depression": "Humeur basse ou dépression",
-      "relationships": "Difficultés relationnelles",
-      "self_worth": "Estime de soi et confiance",
-      "trauma": "Traumatisme et événements passés",
-      "life_change": "Transitions de vie et changement",
-      "general": "Bien-être mental général"
-    },
-    "clientPreference": {
-      "question": "Quel type de soutien recherchez-vous ?",
-      "therapist": "Travailler avec un(e) thérapeute ou conseiller/ère",
-      "self_guided": "Outils et exercices en autonomie",
-      "peer_support": "Soutien entre pairs et cercles de groupe",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Pas encore sûr(e). je découvre"
-    },
-    "therapistGoals": {
-      "question": "Qu'espérez-vous que Theralink vous apporte ?",
-      "client_engagement": "Améliorer l'engagement et les résultats des clients",
-      "session_prep": "Préparer les séances et les notes plus rapidement",
-      "emotional_support": "Fournir des outils de régulation émotionnelle aux clients",
-      "between_sessions": "Soutenir les clients entre les séances",
-      "group_work": "Animer des thérapies de groupe ou des cercles",
-      "marketplace": "Atteindre de nouveaux clients via la place de marché"
-    },
-    "therapistPreference": {
-      "question": "Comment travaillez-vous principalement ?",
-      "solo": "Pratique privée individuelle",
-      "clinic": "Clinique ou cabinet de groupe",
-      "organisation": "Organisation ou bien-être des employés",
-      "remote": "Entièrement à distance / télésanté"
-    },
-    "context": {
-      "question": "Y a-t-il quelque chose que vous aimeriez nous dire avant de commencer ?",
-      "placeholder": "Facultatif. partagez ce qui pourrait nous aider à personnaliser votre expérience.",
-      "therapistPlaceholder": "Facultatif. parlez-nous de votre pratique, de votre clientèle ou de vos objectifs."
     }
   },
   "footer": {

@@ -265,20 +265,6 @@
     "linkGetHelp": "Dukungan krisis",
     "linkAllLegal": "Semua halaman hukum"
   },
-  "questionnaire": {
-    "somethingElse": "Hal lainnya...",
-    "tellUsMore": "Ceritakan lebih lanjut...",
-    "selectAllThatApply": "Pilih semua yang sesuai",
-    "continueToSignUp": "Lanjutkan ke Pendaftaran",
-    "applyAsTherapist": "Daftar sebagai Terapis",
-    "continue": "Lanjutkan",
-    "skip": "Lewati",
-    "stepOf": "{{current}} dari {{total}}",
-    "professionalPath": "Anda berada di jalur profesional. kami akan menyiapkan Anda sebagai terapis",
-    "alreadyHaveAccount": "Sudah punya akun? Masuk",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Langkah sebelumnya"
-  },
   "aria": {
     "sendFeedback": "Kirim masukan",
     "dismissInstallPrompt": "Tutup perintah instalasi",
@@ -345,10 +331,6 @@
     "profile": {
       "title": "Profil & Pengaturan Anda",
       "description": "Kelola pengaturan akun, preferensi, target, dan opsi privasi Anda."
-    },
-    "questionnaire": {
-      "title": "Mengenal Anda",
-      "description": "Jawab beberapa pertanyaan untuk membantu kami mempersonalisasi pengalaman Theralink Anda."
     },
     "onboarding": {
       "title": "Selamat Datang di Theralink",
@@ -772,57 +754,6 @@
       "perMonth": "/bulan",
       "gbp": "Harga dalam GBP. Batalkan kapan saja.",
       "clientsFree": "Klien tidak pernah membayar untuk bergabung dengan Anda, check-in, mengerjakan latihan Anda, atau mengirim pesan kepada Anda. Biaya sesi Anda yang tentukan."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Mana yang paling menggambarkan Anda?",
-      "therapist": "Saya seorang terapis atau klinisi",
-      "counsellor": "Saya seorang konselor atau psikolog",
-      "coach": "Saya seorang pelatih atau profesional kesehatan",
-      "client": "Saya klien yang mencari dukungan",
-      "organisation": "Saya mewakili klinik atau organisasi",
-      "exploring": "Hanya menjelajahi Theralink"
-    },
-    "clientGoals": {
-      "question": "Apa yang membawa Anda ke Theralink?",
-      "anxiety": "Kecemasan & kekhawatiran",
-      "stress": "Stres & kelelahan",
-      "depression": "Suasana hati rendah atau depresi",
-      "relationships": "Tantangan hubungan",
-      "self_worth": "Harga diri & kepercayaan diri",
-      "trauma": "Trauma & peristiwa masa lalu",
-      "life_change": "Transisi & perubahan hidup",
-      "general": "Kesehatan mental secara umum"
-    },
-    "clientPreference": {
-      "question": "Jenis dukungan apa yang Anda cari?",
-      "therapist": "Bekerja dengan terapis atau konselor",
-      "self_guided": "Alat & latihan mandiri",
-      "peer_support": "Dukungan sebaya & lingkaran kelompok",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Belum yakin. saya masih menjelajahi"
-    },
-    "therapistGoals": {
-      "question": "Apa yang Anda harapkan dibantu oleh Theralink?",
-      "client_engagement": "Meningkatkan keterlibatan & hasil klien",
-      "session_prep": "Persiapan sesi & catatan yang lebih cepat",
-      "emotional_support": "Menyediakan alat regulasi emosi untuk klien",
-      "between_sessions": "Mendukung klien di antara sesi",
-      "group_work": "Menjalankan terapi kelompok atau lingkaran",
-      "marketplace": "Menjangkau klien baru melalui marketplace"
-    },
-    "therapistPreference": {
-      "question": "Bagaimana Anda umumnya bekerja?",
-      "solo": "Praktik pribadi mandiri",
-      "clinic": "Klinik atau praktik kelompok",
-      "organisation": "Organisasi atau kesejahteraan karyawan",
-      "remote": "Sepenuhnya jarak jauh / telehealth"
-    },
-    "context": {
-      "question": "Ada hal lain yang ingin Anda sampaikan sebelum memulai?",
-      "placeholder": "Opsional. bagikan apa pun yang dapat membantu kami mempersonalisasi pengalaman Anda.",
-      "therapistPlaceholder": "Opsional. ceritakan tentang praktik, basis klien, atau tujuan Anda."
     }
   },
   "lensToggle": {

@@ -266,20 +266,6 @@
     "linkGetHelp": "תמיכה במשבר",
     "linkAllLegal": "כל הדפים המשפטיים"
   },
-  "questionnaire": {
-    "somethingElse": "משהו אחר...",
-    "tellUsMore": "ספרו לנו עוד...",
-    "selectAllThatApply": "בחרו את כל מה שמתאים",
-    "continueToSignUp": "המשך להרשמה",
-    "applyAsTherapist": "הגשת בקשה כמטפל/ת",
-    "continue": "המשך",
-    "skip": "דילוג",
-    "stepOf": "{{current}} מתוך {{total}}",
-    "professionalPath": "אתם במסלול המקצועי. נגדיר אתכם כמטפלים",
-    "alreadyHaveAccount": "כבר יש לכם חשבון? התחברו",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "השלב הקודם"
-  },
   "aria": {
     "sendFeedback": "שליחת משוב",
     "dismissInstallPrompt": "סגירת הצעת ההתקנה",
@@ -373,10 +359,6 @@
     "profile": {
       "title": "הפרופיל וההגדרות שלכם",
       "description": "נהלו את הגדרות החשבון, ההעדפות, המטרות ואפשרויות הפרטיות שלכם."
-    },
-    "questionnaire": {
-      "title": "מכירים אתכם",
-      "description": "ענו על כמה שאלות כדי לעזור לנו להתאים אישית את חוויית ה-Theralink שלכם."
     },
     "onboarding": {
       "title": "ברוכים הבאים ל-Theralink",
@@ -809,57 +791,6 @@
       "perMonth": "לחודש",
       "gbp": "המחירים בלירות שטרלינג (GBP). אפשר לבטל בכל עת.",
       "clientsFree": "לקוחות לעולם לא משלמים כדי להצטרף אליכם, לעשות צ'ק-אין, לבצע את התרגולים שלכם או לשלוח לכם הודעה. את התעריף לפגישה קובעים אתם."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "מה הכי מתאר אתכם?",
-      "therapist": "אני מטפל/ת או קלינאי/ת",
-      "counsellor": "אני יועץ/ת או פסיכולוג/ית",
-      "coach": "אני מאמן/ת או איש/אשת מקצוע בתחום הרווחה",
-      "client": "אני לקוח/ה שמחפש/ת תמיכה",
-      "organisation": "אני מייצג/ת מרפאה או ארגון",
-      "exploring": "רק מסתכל/ת על Theralink"
-    },
-    "clientGoals": {
-      "question": "מה מביא אתכם ל-Theralink?",
-      "anxiety": "חרדה ודאגה",
-      "stress": "לחץ ושחיקה",
-      "depression": "מצב רוח ירוד או דיכאון",
-      "relationships": "אתגרים במערכות יחסים",
-      "self_worth": "ערך עצמי וביטחון",
-      "trauma": "טראומה ואירועי עבר",
-      "life_change": "מעברים ושינויים בחיים",
-      "general": "רווחה נפשית כללית"
-    },
-    "clientPreference": {
-      "question": "איזה סוג תמיכה אתם מחפשים?",
-      "therapist": "עבודה עם מטפל/ת או יועץ/ת",
-      "self_guided": "כלים ותרגילים בהנחיה עצמית",
-      "peer_support": "תמיכת עמיתים ומעגלים קבוצתיים",
-      "ai_companion": "צ'ק-אינים ותמיכה בצ'אט מבוססי AI",
-      "not_sure": "עדיין לא בטוח/ה. אני בודק/ת"
-    },
-    "therapistGoals": {
-      "question": "במה אתם מקווים ש-Theralink תעזור?",
-      "client_engagement": "שיפור מעורבות הלקוחות והתוצאות",
-      "session_prep": "הכנה מהירה יותר לפגישות ולהערות",
-      "emotional_support": "מתן כלי ויסות רגשי ללקוחות",
-      "between_sessions": "תמיכה בלקוחות בין הפגישות",
-      "group_work": "הנחיית טיפול קבוצתי או מעגלים",
-      "marketplace": "הגעה ללקוחות חדשים דרך המרקטפלייס"
-    },
-    "therapistPreference": {
-      "question": "איך אתם עובדים בעיקר?",
-      "solo": "קליניקה פרטית עצמאית",
-      "clinic": "מרפאה או פרקטיקה קבוצתית",
-      "organisation": "ארגון או רווחת עובדים",
-      "remote": "מרחוק לחלוטין / טלה-בריאות"
-    },
-    "context": {
-      "question": "יש משהו שתרצו שנדע לפני שמתחילים?",
-      "placeholder": "אופציונלי. שתפו כל דבר שיעזור לנו להתאים אישית את החוויה שלכם.",
-      "therapistPlaceholder": "אופציונלי. ספרו לנו על הפרקטיקה שלכם, על הלקוחות או על המטרות."
     }
   },
   "lensToggle": {

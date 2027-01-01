@@ -430,10 +430,6 @@
       "label": "Wekelijkse voortgang",
       "description": "Een blik op zondagochtend op hoe uw week is verlopen."
     },
-    "focusReminders": {
-      "label": "Focusherinneringen",
-      "description": "Wanneer de focus die u koos het einde van zijn tijdvak bereikt."
-    },
     "toasts": {
       "notEnabledTitle": "Meldingen niet ingeschakeld",
       "blockedDescription": "Uw browser blokkeert meldingen voor Theralink. U kunt ze toestaan in uw browserinstellingen.",

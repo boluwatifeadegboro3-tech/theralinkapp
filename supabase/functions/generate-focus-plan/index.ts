@@ -1540,6 +1540,8 @@ Deno.serve(async (req) => {
       .select("area_key, statement, desired_outcome, context, timeframe_days, started_on, ends_on")
       .eq("user_id", user.id)
       .in("status", ["active", "paused"])
+      // The goal page is gone, so a goal simply finishes on its last day.
+      .gte("ends_on", today)
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();

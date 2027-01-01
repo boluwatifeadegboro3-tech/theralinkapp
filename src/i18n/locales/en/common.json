@@ -238,20 +238,6 @@
     "linkMentalHealthApp": "About the app",
     "linkAllLegal": "All legal pages"
   },
-  "questionnaire": {
-    "somethingElse": "Something else...",
-    "tellUsMore": "Tell us more...",
-    "selectAllThatApply": "Select all that apply",
-    "continueToSignUp": "Continue to Sign Up",
-    "applyAsTherapist": "Apply as a Therapist",
-    "continue": "Continue",
-    "skip": "Skip",
-    "stepOf": "{{current}} of {{total}}",
-    "professionalPath": "You're on the professional path. we'll set you up as a therapist",
-    "alreadyHaveAccount": "Already have an account? Log in",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Previous step"
-  },
   "aria": {
     "sendFeedback": "Send feedback",
     "dismissInstallPrompt": "Dismiss install prompt",
@@ -341,10 +327,6 @@
     "profile": {
       "title": "Your Profile & Settings",
       "description": "Manage your account settings, preferences, goals, and privacy options."
-    },
-    "questionnaire": {
-      "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your Theralink experience."
     },
     "onboarding": {
       "title": "Welcome to Theralink",
@@ -775,57 +757,6 @@
       "cta": "Start your application",
       "perMonth": "/month",
       "gbp": "Prices in GBP. Cancel anytime."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "What best describes you?",
-      "therapist": "I'm a therapist or clinician",
-      "counsellor": "I'm a counsellor or psychologist",
-      "coach": "I'm a coach or wellness professional",
-      "client": "I'm a client seeking support",
-      "organisation": "I represent a clinic or organisation",
-      "exploring": "Just exploring Theralink"
-    },
-    "clientGoals": {
-      "question": "What brings you to Theralink?",
-      "anxiety": "Anxiety & worry",
-      "stress": "Stress & burnout",
-      "depression": "Low mood or depression",
-      "relationships": "Relationship challenges",
-      "self_worth": "Self-worth & confidence",
-      "trauma": "Trauma & past events",
-      "life_change": "Life transitions & change",
-      "general": "General mental wellness"
-    },
-    "clientPreference": {
-      "question": "What kind of support are you looking for?",
-      "therapist": "Working with a therapist or counsellor",
-      "self_guided": "Self-guided tools & exercises",
-      "peer_support": "Peer support & group circles",
-      "ai_companion": "AI-powered check ins & chat support",
-      "not_sure": "Not sure yet. I'm exploring"
-    },
-    "therapistGoals": {
-      "question": "What are you hoping Theralink helps with?",
-      "client_engagement": "Improving client engagement & outcomes",
-      "session_prep": "Faster session preparation & notes",
-      "emotional_support": "Providing emotional regulation tools for clients",
-      "between_sessions": "Supporting clients between sessions",
-      "group_work": "Running group therapy or circles",
-      "marketplace": "Reaching new clients through the marketplace"
-    },
-    "therapistPreference": {
-      "question": "How do you primarily work?",
-      "solo": "Solo private practice",
-      "clinic": "Clinic or group practice",
-      "organisation": "Organisation or employee wellness",
-      "remote": "Fully remote / telehealth"
-    },
-    "context": {
-      "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. Share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional. Tell us about your practice, client base, or goals."
     }
   },
   "lensToggle": {

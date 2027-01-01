@@ -430,10 +430,6 @@
       "label": "Tiến trình hàng tuần",
       "description": "Một góc nhìn sáng Chủ nhật về tuần của bạn đã diễn ra như thế nào."
     },
-    "focusReminders": {
-      "label": "Nhắc nhở trọng tâm",
-      "description": "Khi trọng tâm bạn đã chọn đạt đến cuối khung thời gian của nó."
-    },
     "toasts": {
       "notEnabledTitle": "Chưa bật thông báo",
       "blockedDescription": "Trình duyệt của bạn đang chặn thông báo cho Theralink. Bạn có thể cho phép trong cài đặt trình duyệt.",

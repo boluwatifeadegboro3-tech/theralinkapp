@@ -1280,47 +1280,6 @@
       "times": "{{count}} kali",
       "recently": "{{count}} baru-baru ini"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Kesejahteraan secara keseluruhan",
-      "basedOn": "Berdasarkan {{count}} check-in dalam {{label}} terakhir.",
-      "basedOnWithPrevious": "Berdasarkan {{count}} check-in dalam {{label}} terakhir, dibandingkan dengan {{previousCount}} sebelum itu.",
-      "lowDataNote": "Berdasarkan {{count}} check-in — ini mungkin belum menunjukkan tren yang dapat diandalkan.",
-      "improving": "Membaik",
-      "needsAttention": "Perlu perhatian",
-      "stable": "Stabil",
-      "footNote": "Hari tanpa check-in ditampilkan sebagai \"Tidak ada check-in tercatat\" — tidak pernah sebagai nol. Setiap area menggunakan skala 0-10 yang sama di mana lebih tinggi lebih baik, termasuk stres.",
-      "comparing": "Membandingkan {{label}} terakhir dengan {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Keadaan bergerak ke arah yang lebih baik dibandingkan {{previousLabel}}.",
-        "needsAttention": "Beberapa area lebih sulit dibandingkan {{previousLabel}}.",
-        "mixed": "Beberapa area naik, yang lain turun.",
-        "stable": "Tetap stabil dibandingkan dengan {{previousLabel}}.",
-        "default": "Teruslah check-in — beberapa hari lagi dan kami dapat menunjukkan perbandingan yang nyata."
-      }
-    },
-    "timeframes": {
-      "choose": "Pilih rentang waktu",
-      "7d": {
-        "label": "7 hari",
-        "job": "Apa yang terjadi sekarang",
-        "previousLabel": "7 hari sebelumnya"
-      },
-      "30d": {
-        "label": "30 hari",
-        "job": "Apakah aku berkembang",
-        "previousLabel": "30 hari sebelumnya"
-      },
-      "90d": {
-        "label": "90 hari",
-        "job": "Apakah perubahannya bertahan",
-        "previousLabel": "90 hari sebelumnya"
-      },
-      "6m": {
-        "label": "6 bulan",
-        "job": "Apa yang telah aku pelajari",
-        "previousLabel": "6 bulan sebelumnya"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Kesejahteraan secara keseluruhan",
@@ -1588,31 +1547,6 @@
         "settled": "Anda menenangkan diri kembali setelah momen yang sulit.",
         "run": "Rangkaian hadir terpanjang Anda adalah {{count}} hari berturut-turut."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Kesejahteraan",
-      "metaDescriptionFallback": "Bagaimana bagian kesejahteraan ini berubah.",
-      "rightNow": "Saat ini",
-      "trend": "Tren",
-      "higherIsBetter": "Lebih tinggi selalu lebih baik",
-      "avg": "rata-rata",
-      "needTwoOrMore": "Dua check-in atau lebih dalam periode ini akan menggambar garis di sini.",
-      "noCheckInRecorded": "Tidak ada check-in tercatat",
-      "daysRecorded_one": "{{count}} hari tercatat dari {{total}}. Celah berarti \"Tidak ada check-in tercatat\", bukan nol.",
-      "daysRecorded_other": "{{count}} hari tercatat dari {{total}}. Celah berarti \"Tidak ada check-in tercatat\", bukan nol.",
-      "whatChanged": "Apa yang berubah",
-      "nowLine": "Sekarang: rata-rata {{value}} selama {{label}} terakhir.",
-      "beforeLine": "Sebelumnya: {{value}} selama {{label}}.",
-      "notEnoughData": "data tidak cukup",
-      "noRecord": "tidak ada catatan",
-      "yourDays": "Hari-hari Anda",
-      "betterDays": "Hari yang lebih baik",
-      "inBetween": "Di antaranya",
-      "difficultDays": "Hari yang sulit",
-      "howWeCalculated": "Bagaimana kami menghitung ini",
-      "scaleExplainer": "Semuanya ditempatkan pada skala 0-10 di mana lebih tinggi lebih baik, sehingga stres dibalik dan jawaban 1-5 digandakan. Beberapa check-in pada hari yang sama dirata-ratakan menjadi satu titik.",
-      "directionExplainer": "Arah membandingkan {{label}} terakhir dengan {{previousLabel}}. Perubahan setengah poin atau lebih dihitung sebagai pergerakan; perubahan yang lebih kecil dianggap stabil. Kurang dari tiga hari tercatat menampilkan \"Masih belajar\" alih-alih menebak.",
-      "dayScoreExplainer": "Hari yang lebih baik mendapat skor 7 atau lebih, hari yang sulit mendapat skor di bawah 4."
     }
   },
   "appTour": {
@@ -1821,166 +1755,6 @@
       "clientContinuity": "Buka klien untuk meninjau asesmen awal, check-in, dan tulisan yang mereka bagikan. Siapkan sesi, simpan catatan privat, dan kirim tugas yang relevan dari ruang kerja mereka. Hanya informasi dengan persetujuan yang tersedia.",
       "billingHubTitle": "Penagihan & superbill",
       "billingHubBody": "Tautkan Stripe untuk menerima pembayaran sesi dengan kartu, tambahkan kredensial tanda terima Anda, dan pratinjau atau unduh superbill. Klien menemukan tanda terima sesinya sendiri di Terapis saya. Superbill bukan klaim asuransi atau janji penggantian biaya."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Merasa lebih stabil dari hari ke hari",
-      "fewerDifficultDays": "Memiliki lebih sedikit hari sulit",
-      "handleBetter": "Menanganinya dengan lebih baik saat terjadi",
-      "understandTrigger": "Memahami apa yang memicunya"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Memiliki lebih banyak hari yang terasa baik atau lebih baik",
-        "noticeMoodsEarly": "Menyadari mood rendah lebih awal dan meresponsnya",
-        "enjoyableThing": "Melakukan satu hal yang saya nikmati di sebagian besar hari",
-        "lessFlatEvenings": "Merasa kurang hampa di malam hari"
-      },
-      "stress": {
-        "catchOverwhelm": "Menangkap rasa kewalahan sebelum memburuk",
-        "switchOffAfterWork": "Beristirahat setelah kerja atau belajar",
-        "lessTenseBody": "Merasa kurang tegang di tubuh saya",
-        "handleBusyDays": "Menghadapi hari-hari sibuk tanpa menutup diri"
-      },
-      "energy": {
-        "throughAfternoon": "Melewati sore hari tanpa kehabisan tenaga",
-        "wakeWithMore": "Bangun dengan sedikit lebih banyak tenaga",
-        "paceMyDay": "Mengatur ritme hari saya agar tidak kehabisan tenaga",
-        "moveBodyABit": "Menggerakkan tubuh sedikit di sebagian besar hari"
-      },
-      "sleep": {
-        "fallAsleepEasier": "Tertidur tanpa pikiran yang berpacu",
-        "wakeMoreRested": "Bangun dengan perasaan lebih segar",
-        "steadierBedtime": "Menjaga waktu tidur yang lebih stabil",
-        "backToSleep": "Bisa tidur lagi saat terbangun di malam hari"
-      },
-      "emotional": {
-        "calmDownFaster": "Lebih cepat tenang saat perasaan memuncak",
-        "nameMyFeelings": "Menamai apa yang saya rasakan daripada terbawa olehnya",
-        "reactLessChoice": "Bereaksi lebih sedikit dan lebih memilih respons saya",
-        "feelSteadierDayToDay": "Merasa lebih stabil dari hari ke hari"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14 hari",
-        "blurb": "Eksperimen singkat"
-      },
-      "days30": {
-        "label": "30 hari",
-        "blurb": "Cukup waktu untuk melihat perubahan nyata"
-      },
-      "days90": {
-        "label": "90 hari",
-        "blurb": "Untuk sesuatu yang bergerak lambat"
-      }
-    },
-    "suggestStatementTemplate": "Saya ingin {{outcome}} terkait {{area}} saya.",
-    "suggestStatementCustomTemplate": "{{outcome}}, selama beberapa minggu ke depan.",
-    "new": {
-      "title": "Pilih fokus Anda",
-      "description": "Pilih satu area kesejahteraan untuk dikerjakan, dengan jangka waktu dan titik awal.",
-      "saved": "Fokus Anda telah ditetapkan",
-      "saveFailed": "Kami tidak dapat menyimpannya. Silakan coba lagi.",
-      "intro": "Satu area pada satu waktu. Kami mencatat dari mana Anda memulai hari ini sehingga, pada akhirnya, Anda dapat melihat apa yang benar-benar berubah.",
-      "step1": "1. Apa yang ingin Anda kerjakan?",
-      "suggestedFromCheckIns": "Disarankan berdasarkan check-in terbaru Anda.",
-      "suggested": "disarankan",
-      "step2": "2. Seperti apa keadaan yang lebih baik?",
-      "step3": "3. Tujuan Anda, dengan kata-kata Anda sendiri",
-      "leaveBlank": "Tulis ini sendiri — ubah sesuka Anda, atau biarkan kosong untuk menggunakan saran di bawah.",
-      "step3b": "Ceritakan tentang keseharian Anda",
-      "contextWhy": "Inilah yang akan benar-benar kami jadikan dasar langkah harian Anda — semakin detail dan nyata, semakin bermanfaat langkah-langkahnya.",
-      "contextPlaceholder": "Seperti apa hari biasa bagi Anda? Rutinitas Anda, apa yang sulit darinya, apa pun yang sudah Anda coba...",
-      "step4": "4. Berapa lama?",
-      "startingPoint": "Titik awal Anda",
-      "baselineKnown": "Selama 30 hari terakhir, {{area}} Anda rata-rata {{value}} dari 10 — pada skala ini, lebih tinggi selalu lebih baik, apa pun areanya. Inilah yang akan kami bandingkan.",
-      "baselineUnknown": "Kami belum memiliki cukup check-in untuk menetapkan titik awal untuk {{area}} — kami akan mencatatnya segera setelah Anda check-in.",
-      "settingFocus": "Menetapkan fokus Anda…",
-      "startFocus": "Mulai fokus ini",
-      "customDuration": "Kustom",
-      "customDurationBlurb": "Pilih jumlah hari Anda sendiri",
-      "customDurationHelp": "Antara 7 dan 365 hari",
-      "writeYourOwnOutcome": "Tulis sendiri",
-      "customOutcomePlaceholder": "Seperti apa sebenarnya \"lebih baik\" bagi Anda?",
-      "unsavedWhat": "tujuan yang Anda mulai"
-    },
-    "active": {
-      "title": "Fokus Anda",
-      "description": "Lacak satu area kesejahteraan yang Anda pilih untuk dikerjakan.",
-      "extended": "Fokus diperpanjang",
-      "closed": "Fokus ditutup. Anda dapat memilih yang baru kapan saja.",
-      "nothingInFocus": "Tidak ada yang sedang difokuskan sekarang",
-      "nothingInFocusBody": "Pilih satu area kesejahteraan Anda untuk dikerjakan. Kami akan mencatat dari mana Anda memulai, lalu menunjukkan apa yang berubah.",
-      "chooseYourFocus": "Pilih fokus Anda",
-      "dayOf": "Hari {{day}} dari {{total}}",
-      "timeframeUp": "Jangka waktu Anda telah habis — saatnya melihat ke belakang.",
-      "daysToGo_one": "{{count}} hari lagi.",
-      "daysToGo_other": "{{count}} hari lagi.",
-      "againstStartingPoint": "Dibandingkan dengan titik awal Anda",
-      "scaleExplainer": "Setiap area dinilai pada skala 0-10 di mana lebih tinggi selalu lebih baik — bahkan stres, di mana merasa lebih tenang menaikkan angkanya.",
-      "notEnoughToCompare": "Belum cukup check-in untuk dibandingkan. Terus check-in dan ini akan terisi dengan sendirinya.",
-      "nowVsStarted": "{{area}}: {{now}} sekarang, {{started}} saat Anda memulai",
-      "aboutTheSame": "Kurang lebih sama sejauh ini — itu normal di awal.",
-      "better": "{{amount}} lebih baik dibanding saat Anda memulai.",
-      "harder": "{{amount}} lebih sulit dibanding saat Anda memulai.",
-      "sinceStartedCount_one": "Berdasarkan {{count}} entri tersimpan sejak Anda mulai.",
-      "sinceStartedCount_other": "Berdasarkan {{count}} entri tersimpan sejak Anda mulai.",
-      "seeTheDetail": "Lihat detailnya",
-      "whatWeAreLearning": "Apa yang kami pelajari",
-      "allYourInsights": "Lihat lebih lanjut di Progres Anda",
-      "todaysSupport": "Dukungan hari ini",
-      "todaysSupportBody": "Fokus harian Anda sudah memilih langkah berdasarkan bagaimana keadaan Anda. Apa pun yang Anda selesaikan di sini terhitung untuk tujuan ini.",
-      "goToTodaysFocus": "Ke fokus hari ini",
-      "yourReview": "Ulasan Anda",
-      "endThisEarly": "Akhiri ini lebih awal",
-      "howDidItGo": "Bagaimana hasilnya? Apa pun yang Anda tulis di sini tetap pribadi untuk Anda.",
-      "reviewPlaceholder": "Apa yang berubah? Apa yang membantu?",
-      "keepGoing": "Terus lanjutkan",
-      "newFocus": "Fokus baru",
-      "takeABreak": "Istirahat sejenak",
-      "earlierFocuses": "Fokus sebelumnya",
-      "earlierFocusesCount_one": "Fokus sebelumnya ({{count}})",
-      "earlierFocusesCount_other": "Fokus sebelumnya ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} hingga {{ended}}",
-      "deleteFocus": "Hapus fokus ini",
-      "confirmDelete": "Hapus fokus sebelumnya ini? Ini tidak dapat dibatalkan.",
-      "deleteFailed": "Kami tidak dapat menghapusnya. Silakan coba lagi.",
-      "pastAim": "Tujuan: {{outcome}}",
-      "pastLength": "Durasi: {{count}} hari",
-      "pastStartingPoint": "Titik awal: {{value}}/10",
-      "pastStartingPointUnknown": "Titik awal: tidak tercatat",
-      "pastReview": "Ulasan Anda: {{note}}",
-      "yourSchedule": "Jadwal Anda",
-      "checkpoints": {
-        "checkin": "Check-in",
-        "midpoint": "Titik tengah",
-        "review": "Tinjauan"
-      },
-      "checkpointBlurbs": {
-        "checkin": "Momen singkat untuk melihat bagaimana keadaannya sejauh ini.",
-        "midpoint": "Anda sudah di tengah jalan — saat yang baik untuk melihat kemajuan Anda sejauh ini.",
-        "review": "Jangka waktu Anda berakhir di sini. Waktunya melihat kembali secara jujur."
-      },
-      "youAreHere": "Anda di sini",
-      "checkpointDay": "Hari ke-{{count}}",
-      "resumed": "Selamat kembali. Fokus Anda berjalan lagi.",
-      "pausedToast": "Fokus Anda dijeda. Lanjutkan kapan pun Anda siap.",
-      "todaysSteps": "Langkah hari ini",
-      "yourRoadmap": "Peta jalan Anda",
-      "start": "Mulai",
-      "dayLabel": "Hari {{day}}",
-      "slots": {
-        "rightNow": "Sekarang",
-        "laterToday": "Nanti hari ini",
-        "thisAfternoon": "Sore ini",
-        "tonight": "Malam ini",
-        "alsoToday": "Juga hari ini"
-      },
-      "fallbackStepsNote": "Ini saran sementara rencana yang kamu lacak sedang dimuat — langkah ini tidak akan tercentang di sini.",
-      "markDone": "Tandai selesai",
-      "stepsAlsoOnDashboard": "Lihat semua langkah hari ini di Fokus Hari Ini →"
     }
   },
   "therapistSuggestionCard": {
@@ -2504,7 +2278,6 @@
     "completed": "Selesai",
     "steadySteps": "Langkah stabil",
     "yourFocus": "Fokus Anda (rencana jangka panjang Anda): {{label}}",
-    "seeGoalProgress": "Lihat progres tujuanmu →",
     "donePrefix": "Selesai",
     "next": "Berikutnya",
     "refresh": "Segarkan",
@@ -3250,13 +3023,6 @@
       "disclaimer": "Kuitansi ini disediakan untuk Anda ajukan ke asuransi Anda sendiri. Theralink tidak mengajukan klaim atau menjamin penggantian biaya."
     },
     "fetchError": "Kwitansi Anda tidak dapat dimuat. Silakan coba lagi."
-  },
-  "wellbeingBand": {
-    "struggling": "Sedang berat",
-    "gettingBy": "Cukup terkendali",
-    "doingWell": "Berjalan baik",
-    "legend100": "Pada skala 0–100 ini: 0–39 sedang berat · 40–69 cukup terkendali · 70–100 berjalan baik.",
-    "legend10": "Pada skala 0–10 ini: di bawah 4 sedang berat · 4–6 cukup terkendali · 7 ke atas berjalan baik."
   },
   "intakeForm": {
     "title": "Formulir asesmen awal",

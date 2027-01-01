@@ -430,10 +430,6 @@
       "label": "Progressi settimanali",
       "description": "Uno sguardo la domenica mattina su come è andata la tua settimana."
     },
-    "focusReminders": {
-      "label": "Promemoria del focus",
-      "description": "Quando il focus che hai scelto raggiunge la fine del suo periodo."
-    },
     "toasts": {
       "notEnabledTitle": "Notifiche non attivate",
       "blockedDescription": "Il tuo browser sta bloccando le notifiche per Theralink. Puoi consentirle nelle impostazioni del tuo browser.",

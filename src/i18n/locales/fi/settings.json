@@ -504,10 +504,6 @@
       "label": "Viikoittainen edistyminen",
       "description": "Sunnuntaiaamun katsaus siihen, miten viikkosi meni."
     },
-    "focusReminders": {
-      "label": "Painopistemuistutukset",
-      "description": "Kun valitsemasi painopiste saavuttaa aikarajansa lopun."
-    },
     "toasts": {
       "notEnabledTitle": "Ilmoituksia ei otettu käyttöön",
       "blockedDescription": "Selaimesi estää ilmoitukset Theralinkille. Voit sallia ne selaimesi asetuksista.",

@@ -265,20 +265,6 @@
     "linkGetHelp": "Tallafin gaggawa",
     "linkAllLegal": "Duk shafukan shari'a"
   },
-  "questionnaire": {
-    "somethingElse": "Wani abu dabam...",
-    "tellUsMore": "Gaya mana ƙari...",
-    "selectAllThatApply": "Zaɓi duk wanda ya shafi",
-    "continueToSignUp": "Ci gaba zuwa Rajista",
-    "applyAsTherapist": "Nemi Zama Mai Ba da Shawarwarin Kwantar da Hankali",
-    "continue": "Ci gaba",
-    "skip": "Tsallake",
-    "stepOf": "{{current}} na {{total}}",
-    "professionalPath": "Kana kan hanyar ƙwararru. za mu saita ka a matsayin mai ba da shawarwarin kwantar da hankali",
-    "alreadyHaveAccount": "Kana da asusu tuni? Shiga",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Mataki na baya"
-  },
   "aria": {
     "sendFeedback": "Aika ra'ayi",
     "dismissInstallPrompt": "Kashe tambayar ɗorawa",
@@ -372,10 +358,6 @@
     "profile": {
       "title": "Bayanin Kanka & Saituna",
       "description": "Sarrafa saitunan asusunka, zaɓukanka, manufofinka, da zaɓukan sirri."
-    },
-    "questionnaire": {
-      "title": "Sanin Ka",
-      "description": "Amsa ƴan tambayoyi don taimaka mana mu keɓance gogewar Theralink naka."
     },
     "onboarding": {
       "title": "Barka da Zuwa Theralink",
@@ -799,57 +781,6 @@
       "perMonth": "/wata",
       "gbp": "Farashi a GBP. Soke a kowane lokaci.",
       "clientsFree": "Abokan hulɗa ba sa biyan kuɗi don haɗuwa da kai, yin rajistar yanayinsu, yin ayyukan da ka ba su ko aika maka saƙo. Kai ne kake sanya kuɗin zama."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Me yafi bayyana ka?",
-      "therapist": "Ni mai ba da shawarwarin kwantar da hankali ne ko likita",
-      "counsellor": "Ni mai shawarwari ne ko masanin ilimin hankali",
-      "coach": "Ni koci ne ko ƙwararren lafiyar rai",
-      "client": "Ni abokin ciniki ne mai neman tallafi",
-      "organisation": "Ina wakiltar asibiti ko ƙungiya",
-      "exploring": "Ina bincikar Theralink ne kawai"
-    },
-    "clientGoals": {
-      "question": "Me ya kawo ka zuwa Theralink?",
-      "anxiety": "Damuwa & tsoro",
-      "stress": "Matsin lamba & gajiyar kai",
-      "depression": "Yanayin raini mara kyau ko baƙin ciki",
-      "relationships": "Ƙalubalen alaƙa",
-      "self_worth": "Darajar kai & ƴancin kai",
-      "trauma": "Rauni & abubuwan da suka gabata",
-      "life_change": "Canje-canjen rayuwa",
-      "general": "Lafiyar hankali gaba ɗaya"
-    },
-    "clientPreference": {
-      "question": "Wane irin tallafi kake nema?",
-      "therapist": "Aiki da mai ba da shawarwarin kwantar da hankali ko mai shawarwari",
-      "self_guided": "Kayan aiki & atisaye da kai ka jagoranta",
-      "peer_support": "Tallafin takwarori & circles na rukuni",
-      "ai_companion": "Rajistoci da AI ke taimakawa & tallafin hira",
-      "not_sure": "Ban tabbata tukuna ba. Ina bincike"
-    },
-    "therapistGoals": {
-      "question": "Me kake fatan Theralink za ta taimaka akai?",
-      "client_engagement": "Inganta shigowa da sakamakon abokin ciniki",
-      "session_prep": "Shirin zaman mai sauri & bayanai",
-      "emotional_support": "Bayar da kayan aikin daidaita motsin rai ga abokan ciniki",
-      "between_sessions": "Tallafawa abokan ciniki tsakanin zamuna",
-      "group_work": "Gudanar da jiyyar rukuni ko circles",
-      "marketplace": "Kai ga sababbin abokan ciniki ta kasuwa"
-    },
-    "therapistPreference": {
-      "question": "Ta yaya kake aiki galibi?",
-      "solo": "Aiki na kaina na sirri",
-      "clinic": "Asibiti ko aiki na rukuni",
-      "organisation": "Ƙungiya ko lafiyar ma'aikata",
-      "remote": "Gaba ɗaya na nesa / telehealth"
-    },
-    "context": {
-      "question": "Akwai wani abu da kake son mu sani kafin ka fara?",
-      "placeholder": "Na zaɓi. raba duk abin da zai taimaka mana mu keɓance gogewarka.",
-      "therapistPlaceholder": "Na zaɓi. gaya mana game da aikinka, abokan cinikinka, ko manufofinka."
     }
   },
   "lensToggle": {

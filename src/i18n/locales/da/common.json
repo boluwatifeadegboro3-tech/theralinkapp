@@ -265,20 +265,6 @@
     "linkGetHelp": "Krisestøtte",
     "linkAllLegal": "Alle juridiske sider"
   },
-  "questionnaire": {
-    "somethingElse": "Noget andet...",
-    "tellUsMore": "Fortæl os mere...",
-    "selectAllThatApply": "Vælg alle, der passer",
-    "continueToSignUp": "Fortsæt til tilmelding",
-    "applyAsTherapist": "Ansøg som terapeut",
-    "continue": "Fortsæt",
-    "skip": "Spring over",
-    "stepOf": "{{current}} af {{total}}",
-    "professionalPath": "Du er på den professionelle vej. vi sætter dig op som terapeut",
-    "alreadyHaveAccount": "Har du allerede en konto? Log ind",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Forrige trin"
-  },
   "aria": {
     "sendFeedback": "Send feedback",
     "dismissInstallPrompt": "Afvis installationsprompt",
@@ -372,10 +358,6 @@
     "profile": {
       "title": "Din profil og indstillinger",
       "description": "Administrer dine kontoindstillinger, præferencer, mål og privatlivsmuligheder."
-    },
-    "questionnaire": {
-      "title": "Lad os lære dig at kende",
-      "description": "Besvar nogle få spørgsmål for at hjælpe os med at personliggøre din Theralink-oplevelse."
     },
     "onboarding": {
       "title": "Velkommen til Theralink",
@@ -799,57 +781,6 @@
       "perMonth": "/måned",
       "gbp": "Priser i GBP. Opsig når som helst.",
       "clientsFree": "Klienter betaler aldrig for at tilslutte sig dig, tjekke ind, lave dine øvelser eller skrive til dig. Du fastsætter selv sessionshonoraret."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Hvad beskriver dig bedst?",
-      "therapist": "Jeg er terapeut eller behandler",
-      "counsellor": "Jeg er rådgiver eller psykolog",
-      "coach": "Jeg er coach eller wellness-fagperson",
-      "client": "Jeg er en klient, der søger støtte",
-      "organisation": "Jeg repræsenterer en klinik eller organisation",
-      "exploring": "Udforsker bare Theralink"
-    },
-    "clientGoals": {
-      "question": "Hvad bringer dig til Theralink?",
-      "anxiety": "Angst og bekymring",
-      "stress": "Stress og udbrændthed",
-      "depression": "Nedtrykthed eller depression",
-      "relationships": "Udfordringer i forhold",
-      "self_worth": "Selvværd og selvtillid",
-      "trauma": "Traumer og tidligere hændelser",
-      "life_change": "Livsovergange og forandring",
-      "general": "Generel psykisk velvære"
-    },
-    "clientPreference": {
-      "question": "Hvilken slags støtte leder du efter?",
-      "therapist": "At arbejde med en terapeut eller rådgiver",
-      "self_guided": "Selvstyrede værktøjer og øvelser",
-      "peer_support": "Peer-støtte og gruppecircles",
-      "ai_companion": "AI-drevne tjek-ind og chatstøtte",
-      "not_sure": "Ikke sikker endnu. Jeg udforsker"
-    },
-    "therapistGoals": {
-      "question": "Hvad håber du, Theralink kan hjælpe med?",
-      "client_engagement": "Forbedre klientengagement og resultater",
-      "session_prep": "Hurtigere sessionsforberedelse og notater",
-      "emotional_support": "Give klienter værktøjer til følelsesregulering",
-      "between_sessions": "Støtte klienter mellem sessioner",
-      "group_work": "Afholde gruppeterapi eller circles",
-      "marketplace": "Nå nye klienter gennem markedspladsen"
-    },
-    "therapistPreference": {
-      "question": "Hvordan arbejder du primært?",
-      "solo": "Selvstændig privat praksis",
-      "clinic": "Klinik eller gruppepraksis",
-      "organisation": "Organisation eller medarbejdervelfærd",
-      "remote": "Fuldt remote / telehealth"
-    },
-    "context": {
-      "question": "Er der noget, du vil have, vi skal vide, før du starter?",
-      "placeholder": "Valgfrit. del alt, der ville hjælpe os med at personliggøre din oplevelse.",
-      "therapistPlaceholder": "Valgfrit. fortæl os om din praksis, dine klienter eller dine mål."
     }
   },
   "lensToggle": {

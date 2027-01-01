@@ -504,10 +504,6 @@
       "label": "Ugentlige fremskridt",
       "description": "Et kig søndag morgen på, hvordan din uge gik."
     },
-    "focusReminders": {
-      "label": "Fokuspåmindelser",
-      "description": "Når det fokus, du valgte, når slutningen af sin tidsramme."
-    },
     "toasts": {
       "notEnabledTitle": "Notifikationer ikke aktiveret",
       "blockedDescription": "Din browser blokerer notifikationer for Theralink. Du kan tillade dem i dine browserindstillinger.",

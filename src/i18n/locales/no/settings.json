@@ -504,10 +504,6 @@
       "label": "Ukentlig fremgang",
       "description": "Et søndagsmorgenblikk på hvordan uken din gikk."
     },
-    "focusReminders": {
-      "label": "Fokuspåminnelser",
-      "description": "Når fokuset du valgte når slutten av tidsrammen sin."
-    },
     "toasts": {
       "notEnabledTitle": "Varsler ikke aktivert",
       "blockedDescription": "Nettleseren din blokkerer varsler for Theralink. Du kan tillate dem i nettleserinnstillingene dine.",

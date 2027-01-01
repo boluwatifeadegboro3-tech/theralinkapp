@@ -234,20 +234,6 @@
     "title": "Nota Importante",
     "text": "Theralink non è un sostituto per il trattamento professionale della salute mentale. Se sei in crisi, cerca aiuto immediato."
   },
-  "questionnaire": {
-    "somethingElse": "Qualcos'altro...",
-    "tellUsMore": "Raccontaci di più...",
-    "selectAllThatApply": "Seleziona tutte le opzioni pertinenti",
-    "continueToSignUp": "Continua alla registrazione",
-    "applyAsTherapist": "Candidati come terapeuta",
-    "continue": "Continua",
-    "skip": "Salta",
-    "stepOf": "{{current}} di {{total}}",
-    "professionalPath": "Sei sul percorso professionale: ti configureremo come terapeuta",
-    "alreadyHaveAccount": "Hai già un account? Accedi",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Passaggio precedente"
-  },
   "aria": {
     "sendFeedback": "Invia un feedback",
     "dismissInstallPrompt": "Ignora la richiesta di installazione",
@@ -314,10 +300,6 @@
     "profile": {
       "title": "Il tuo profilo e le impostazioni",
       "description": "Gestisci le impostazioni del tuo account, le preferenze, gli obiettivi e le opzioni sulla privacy."
-    },
-    "questionnaire": {
-      "title": "Conoscerti meglio",
-      "description": "Rispondi ad alcune domande per aiutarci a personalizzare la tua esperienza su Theralink."
     },
     "onboarding": {
       "title": "Benvenuto/a su Theralink",
@@ -394,57 +376,6 @@
     "therapistProfile": {
       "title": "Profilo del terapeuta",
       "description": "Scopri un terapeuta e il suo modo di lavorare."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Cosa ti descrive meglio?",
-      "therapist": "Sono un terapeuta o un clinico",
-      "counsellor": "Sono un counselor o uno psicologo",
-      "coach": "Sono un coach o un professionista del benessere",
-      "client": "Sono un cliente in cerca di supporto",
-      "organisation": "Rappresento una clinica o un'organizzazione",
-      "exploring": "Sto solo esplorando Theralink"
-    },
-    "clientGoals": {
-      "question": "Cosa ti porta su Theralink?",
-      "anxiety": "Ansia e preoccupazione",
-      "stress": "Stress e burnout",
-      "depression": "Umore basso o depressione",
-      "relationships": "Difficoltà relazionali",
-      "self_worth": "Autostima e sicurezza",
-      "trauma": "Traumi ed eventi passati",
-      "life_change": "Transizioni e cambiamenti di vita",
-      "general": "Benessere mentale generale"
-    },
-    "clientPreference": {
-      "question": "Che tipo di supporto stai cercando?",
-      "therapist": "Lavorare con un terapeuta o un counselor",
-      "self_guided": "Strumenti ed esercizi autogestiti",
-      "peer_support": "Supporto tra pari e circoli di gruppo",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Non ancora sicuro/a: sto esplorando"
-    },
-    "therapistGoals": {
-      "question": "In cosa speri che Theralink ti sia utile?",
-      "client_engagement": "Migliorare il coinvolgimento e i risultati dei clienti",
-      "session_prep": "Preparazione delle sedute e appunti più rapidi",
-      "emotional_support": "Offrire strumenti di regolazione emotiva ai clienti",
-      "between_sessions": "Supportare i clienti tra una seduta e l'altra",
-      "group_work": "Condurre terapia di gruppo o circoli",
-      "marketplace": "Raggiungere nuovi clienti attraverso il marketplace"
-    },
-    "therapistPreference": {
-      "question": "Come lavori principalmente?",
-      "solo": "Libera professione individuale",
-      "clinic": "Clinica o studio associato",
-      "organisation": "Organizzazione o benessere aziendale",
-      "remote": "Interamente a distanza / telemedicina"
-    },
-    "context": {
-      "question": "C'è qualcosa che vorresti farci sapere prima di iniziare?",
-      "placeholder": "Facoltativo: condividi qualsiasi cosa possa aiutarci a personalizzare la tua esperienza.",
-      "therapistPlaceholder": "Facoltativo: raccontaci della tua pratica, della tua clientela o dei tuoi obiettivi."
     }
   },
   "footer": {

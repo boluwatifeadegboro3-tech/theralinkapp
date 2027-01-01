@@ -1329,47 +1329,6 @@
       "times": "{{count}} פעמים",
       "recently": "{{count}} לאחרונה"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "רווחה כללית",
-      "basedOn": "מבוסס על {{count}} צ'ק-אינים ב-{{label}} האחרונים.",
-      "basedOnWithPrevious": "מבוסס על {{count}} צ'ק-אינים ב-{{label}} האחרונים, בהשוואה ל-{{previousCount}} לפני כן.",
-      "lowDataNote": "מבוסס על {{count}} צ'ק-אינים. ייתכן שזה עדיין לא מראה מגמה אמינה.",
-      "improving": "משתפר",
-      "needsAttention": "דורש תשומת לב",
-      "stable": "יציב",
-      "footNote": "ימים ללא צ'ק-אין מוצגים כ\"לא תועד צ'ק-אין\". לעולם לא כאפס. כל תחום משתמש באותו סולם 0-10 שבו גבוה יותר עדיף, כולל לחץ.",
-      "comparing": "השוואה בין {{label}} האחרונים לבין {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "הדברים נעים בכיוון טוב יותר מאשר ב{{previousLabel}}.",
-        "needsAttention": "חלק מהתחומים היו קשים יותר מאשר ב{{previousLabel}}.",
-        "mixed": "חלק מהתחומים עלו, אחרים ירדו.",
-        "stable": "יציב בהשוואה ל{{previousLabel}}.",
-        "default": "המשיכו לבצע צ'ק-אין. עוד כמה ימים ונוכל להראות לכם השוואה אמיתית."
-      }
-    },
-    "timeframes": {
-      "choose": "בחרו מסגרת זמן",
-      "7d": {
-        "label": "7 ימים",
-        "job": "מה קורה עכשיו",
-        "previousLabel": "7 הימים שלפני כן"
-      },
-      "30d": {
-        "label": "30 ימים",
-        "job": "האם אני מתקדם/ת",
-        "previousLabel": "30 הימים שלפני כן"
-      },
-      "90d": {
-        "label": "90 ימים",
-        "job": "האם השינוי מחזיק",
-        "previousLabel": "90 הימים שלפני כן"
-      },
-      "6m": {
-        "label": "6 חודשים",
-        "job": "מה למדתי",
-        "previousLabel": "6 החודשים שלפני כן"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "רווחה כללית",
@@ -1641,32 +1600,6 @@
         "tools_two": "לאחרונה פניתם לכלי {{count}} פעמים במקום להתמודד לבד.",
         "modules_two": "סיימתם {{count}} שיעורים במסלולים מודרכים."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "רווחה",
-      "metaDescriptionFallback": "איך החלק הזה ברווחה שלכם משתנה.",
-      "rightNow": "עכשיו",
-      "trend": "מגמה",
-      "higherIsBetter": "גבוה יותר תמיד עדיף",
-      "avg": "ממוצע",
-      "needTwoOrMore": "שני צ'ק-אינים או יותר בתקופה הזו ישרטטו כאן את הקו.",
-      "noCheckInRecorded": "לא תועד צ'ק-אין",
-      "daysRecorded_one": "תועד {{count}} יום מתוך {{total}}. פערים פירושם \"לא תועד צ'ק-אין\", לא אפס.",
-      "daysRecorded_other": "תועדו {{count}} ימים מתוך {{total}}. פערים פירושם \"לא תועד צ'ק-אין\", לא אפס.",
-      "whatChanged": "מה השתנה",
-      "nowLine": "עכשיו: ממוצע {{value}} ב-{{label}} האחרונים.",
-      "beforeLine": "לפני כן: {{value}} לאורך {{label}}.",
-      "notEnoughData": "אין מספיק נתונים",
-      "noRecord": "אין תיעוד",
-      "yourDays": "הימים שלכם",
-      "betterDays": "ימים טובים יותר",
-      "inBetween": "באמצע",
-      "difficultDays": "ימים קשים",
-      "howWeCalculated": "איך חישבנו את זה",
-      "scaleExplainer": "הכול ממוקם על סולם 0-10 שבו גבוה יותר עדיף, ולכן הלחץ הפוך והתשובות בסולם 1-5 מוכפלות. כמה צ'ק-אינים באותו יום ממוצעים לנקודה אחת.",
-      "directionExplainer": "הכיוון משווה בין {{label}} האחרונים לבין {{previousLabel}}. שינוי של חצי נקודה או יותר נחשב תזוזה; כל דבר קטן יותר נחשב יציב. פחות משלושה ימים מתועדים מציג \"עדיין לומדים\" במקום ניחוש.",
-      "dayScoreExplainer": "ימים טובים יותר מקבלים 7 ומעלה, ימים קשים מקבלים פחות מ-4.",
-      "daysRecorded_two": "תועדו {{count}} ימים מתוך {{total}}. פערים פירושם \"לא תועד צ'ק-אין\", לא אפס."
     }
   },
   "appTour": {
@@ -1875,169 +1808,6 @@
       "clientContinuity": "פתחו לקוח כדי לעיין בטופס הקליטה, בצ'ק-אינים ובכתיבה שהוא שיתף. התכוננו לפגישות, שמרו הערות פרטיות ושלחו שיעורי בית רלוונטיים מסביבת העבודה שלו. זמין רק מידע שניתנה לגביו הסכמה.",
       "billingHubTitle": "חיוב ו-superbills",
       "billingHubBody": "חברו את Stripe כדי לקבל תשלומים בכרטיס על פגישות, הוסיפו את פרטי הקבלות שלכם וצפו ב-superbills או הורידו אותם. לקוחות מוצאים את קבלות הפגישות שלהם במסך \"המטפל/ת שלי\". superbill איננו תביעת ביטוח ואיננו הבטחה להחזר."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "להרגיש יציבים יותר מיום ליום",
-      "fewerDifficultDays": "שיהיו פחות ימים קשים",
-      "handleBetter": "להתמודד טוב יותר כשזה מכה",
-      "understandTrigger": "להבין מה מעורר את זה"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "שיהיו יותר ימים שמרגישים בסדר או טוב יותר",
-        "noticeMoodsEarly": "לשים לב למצבי רוח ירודים מוקדם יותר ולהגיב אליהם",
-        "enjoyableThing": "לעשות ברוב הימים דבר אחד שאני נהנה/ית ממנו",
-        "lessFlatEvenings": "להרגיש פחות שטוחים בערבים"
-      },
-      "stress": {
-        "catchOverwhelm": "לתפוס הצפה לפני שהיא מסתחררת",
-        "switchOffAfterWork": "לכבות אחרי העבודה או הלימודים",
-        "lessTenseBody": "להרגיש פחות מתח בגוף",
-        "handleBusyDays": "להתמודד עם ימים עמוסים בלי להיסגר"
-      },
-      "energy": {
-        "throughAfternoon": "לעבור את אחר הצהריים בלי לקרוס",
-        "wakeWithMore": "להתעורר עם קצת יותר במיכל",
-        "paceMyDay": "לווסת את הקצב של היום כדי לא לרוץ על ריק",
-        "moveBodyABit": "להזיז את הגוף קצת ברוב הימים"
-      },
-      "sleep": {
-        "fallAsleepEasier": "להירדם בלי מחשבות דוהרות",
-        "wakeMoreRested": "להתעורר רעננים יותר",
-        "steadierBedtime": "לשמור על שעת שינה יציבה יותר",
-        "backToSleep": "לחזור לישון כשאני מתעורר/ת בלילה"
-      },
-      "emotional": {
-        "calmDownFaster": "להירגע מהר יותר כשרגשות מכים חזק",
-        "nameMyFeelings": "לתת שם למה שאני מרגיש/ה במקום להיסחף",
-        "reactLessChoice": "להגיב פחות ולבחור את התגובה שלי יותר",
-        "feelSteadierDayToDay": "להרגיש יציבים יותר מיום ליום"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14 ימים",
-        "blurb": "ניסוי קצר"
-      },
-      "days30": {
-        "label": "30 ימים",
-        "blurb": "מספיק זמן לראות שינוי אמיתי"
-      },
-      "days90": {
-        "label": "90 ימים",
-        "blurb": "למשהו שזז לאט"
-      }
-    },
-    "suggestStatementTemplate": "אני רוצה {{outcome}} בתחום {{area}}.",
-    "suggestStatementCustomTemplate": "{{outcome}}, בשבועות הקרובים.",
-    "new": {
-      "title": "בחרו את המיקוד שלכם",
-      "description": "בחרו תחום רווחה אחד לעבוד עליו, עם מסגרת זמן ונקודת התחלה.",
-      "saved": "המיקוד שלכם הוגדר",
-      "saveFailed": "לא הצלחנו לשמור את זה. נסו שוב.",
-      "intro": "תחום אחד בכל פעם. אנחנו מתעדים מאיפה אתם מתחילים היום כדי שבסוף תוכלו לראות מה באמת השתנה.",
-      "step1": "1. על מה תרצו לעבוד?",
-      "suggestedFromCheckIns": "מוצע על סמך הצ'ק-אינים האחרונים שלכם.",
-      "suggested": "מוצע",
-      "step2": "2. איך ייראה \"טוב יותר\"?",
-      "step3": "3. המטרה שלכם, במילים שלכם",
-      "leaveBlank": "כתבו את זה בעצמכם. ערכו כרצונכם, או השאירו ריק כדי להשתמש בהצעה שלמטה.",
-      "step3b": "ספרו לנו על היומיום שלכם",
-      "contextWhy": "סביב זה נבנה בפועל את הצעדים היומיים שלכם. ככל שיהיו יותר פרטים אמיתיים, כך הם יהיו מועילים יותר.",
-      "contextPlaceholder": "איך נראה יום טיפוסי שלכם? השגרה שלכם, מה קשה בה, כל דבר שאתם כבר מנסים...",
-      "step4": "4. לכמה זמן?",
-      "startingPoint": "נקודת ההתחלה שלכם",
-      "baselineKnown": "ב-30 הימים האחרונים, הממוצע של {{area}} הוא {{value}} מתוך 10. בסולם הזה, גבוה יותר תמיד עדיף, יהיה התחום אשר יהיה. מול זה נשווה.",
-      "baselineUnknown": "עדיין אין לנו מספיק צ'ק-אינים כדי לקבוע נקודת התחלה עבור {{area}}. נתעד אחת ברגע שתבצעו צ'ק-אין.",
-      "settingFocus": "מגדירים את המיקוד שלכם…",
-      "startFocus": "התחלת המיקוד הזה",
-      "customDuration": "מותאם",
-      "customDurationBlurb": "בחרו מספר ימים משלכם",
-      "customDurationHelp": "בין 7 ל-365 ימים",
-      "writeYourOwnOutcome": "כתבו משלכם",
-      "customOutcomePlaceholder": "איך באמת ייראה \"טוב יותר\" עבורכם?",
-      "unsavedWhat": "המטרה שהתחלתם"
-    },
-    "active": {
-      "title": "המיקוד שלכם",
-      "description": "עקבו אחר תחום הרווחה האחד שבחרתם לעבוד עליו.",
-      "extended": "המיקוד הוארך",
-      "closed": "המיקוד נסגר. תוכלו לבחור מיקוד חדש בכל פעם שתרצו.",
-      "nothingInFocus": "אין כרגע שום דבר במיקוד",
-      "nothingInFocusBody": "בחרו תחום אחד ברווחה שלכם לעבוד עליו. נתעד מאיפה אתם מתחילים, ואז נראה לכם מה משתנה.",
-      "chooseYourFocus": "בחרו את המיקוד שלכם",
-      "dayOf": "יום {{day}} מתוך {{total}}",
-      "timeframeUp": "מסגרת הזמן שלכם הסתיימה. זה הזמן להביט לאחור.",
-      "daysToGo_one": "נותר {{count}} יום.",
-      "daysToGo_other": "נותרו {{count}} ימים.",
-      "againstStartingPoint": "לעומת נקודת ההתחלה שלכם",
-      "scaleExplainer": "כל תחום מקבל ציון 0-10 שבו גבוה יותר תמיד עדיף. גם לחץ, שבו הרגשה רגועה יותר מעלה את המספר.",
-      "notEnoughToCompare": "עדיין אין מספיק צ'ק-אינים להשוואה. המשיכו לבצע צ'ק-אין וזה יתמלא מעצמו.",
-      "nowVsStarted": "{{area}}: {{now}} עכשיו, {{started}} כשהתחלתם",
-      "aboutTheSame": "בערך אותו דבר עד כה. זה נורמלי בהתחלה.",
-      "better": "{{amount}} טוב יותר מאשר כשהתחלתם.",
-      "harder": "{{amount}} קשה יותר מאשר כשהתחלתם.",
-      "sinceStartedCount_one": "מבוסס על {{count}} צ'ק-אין מאז שהתחלתם.",
-      "sinceStartedCount_other": "מבוסס על {{count}} צ'ק-אינים מאז שהתחלתם.",
-      "seeTheDetail": "צפייה בפירוט",
-      "whatWeAreLearning": "מה אנחנו לומדים",
-      "allYourInsights": "ראו עוד בהתקדמות שלכם",
-      "todaysSupport": "התמיכה של היום",
-      "todaysSupportBody": "המיקוד היומי שלכם כבר בוחר צעדים לפי איך שהייתם. כל מה שתסיימו כאן נחשב למטרה הזו.",
-      "goToTodaysFocus": "מעבר למיקוד של היום",
-      "yourReview": "הסקירה שלכם",
-      "endThisEarly": "לסיים מוקדם",
-      "howDidItGo": "איך זה הלך? כל מה שתכתבו כאן נשאר פרטי לכם.",
-      "reviewPlaceholder": "מה השתנה? מה עזר?",
-      "keepGoing": "להמשיך",
-      "newFocus": "מיקוד חדש",
-      "takeABreak": "לקחת הפסקה",
-      "earlierFocuses": "מיקודים קודמים",
-      "earlierFocusesCount_one": "מיקודים קודמים ({{count}})",
-      "earlierFocusesCount_other": "מיקודים קודמים ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} עד {{ended}}",
-      "deleteFocus": "מחיקת המיקוד הזה",
-      "confirmDelete": "למחוק את המיקוד הקודם הזה? לא ניתן לבטל זאת.",
-      "deleteFailed": "לא הצלחנו למחוק את זה. נסו שוב.",
-      "pastAim": "מטרה: {{outcome}}",
-      "pastLength": "משך: {{count}} ימים",
-      "pastStartingPoint": "נקודת התחלה: {{value}}/10",
-      "pastStartingPointUnknown": "נקודת התחלה: לא תועדה",
-      "pastReview": "הסקירה שלכם: {{note}}",
-      "yourSchedule": "לוח הזמנים שלכם",
-      "checkpoints": {
-        "checkin": "צ'ק-אין",
-        "midpoint": "אמצע הדרך",
-        "review": "סקירה"
-      },
-      "checkpointBlurbs": {
-        "checkin": "רגע קצר לשים לב איך זה הולך עד כה.",
-        "midpoint": "עברתם חצי דרך. נקודה טובה להסתכל על התזוזה עד כה.",
-        "review": "מסגרת הזמן שלכם מסתיימת כאן. הזמן למבט כן לאחור."
-      },
-      "youAreHere": "אתם כאן",
-      "checkpointDay": "יום {{count}}",
-      "resumed": "ברוכים השבים. המיקוד שלכם פועל שוב.",
-      "pausedToast": "המיקוד שלכם מושהה. חדשו בכל פעם שתהיו מוכנים.",
-      "todaysSteps": "הצעדים של היום",
-      "stepsAlsoOnDashboard": "ראו את כל הצעדים של היום במיקוד של היום ←",
-      "fallbackStepsNote": "אלה הצעות בזמן שהתוכנית שלכם נטענת. הן לא יסומנו כאן.",
-      "yourRoadmap": "מפת הדרכים שלכם",
-      "start": "התחלה",
-      "markDone": "סימון כבוצע",
-      "dayLabel": "יום {{day}}",
-      "slots": {
-        "rightNow": "עכשיו",
-        "laterToday": "בהמשך היום",
-        "thisAfternoon": "אחר הצהריים",
-        "tonight": "הערב",
-        "alsoToday": "גם היום"
-      },
-      "daysToGo_two": "נותרו {{count}} ימים.",
-      "sinceStartedCount_two": "לפי {{count}} צ'ק-אינים מאז שהתחלתם.",
-      "earlierFocusesCount_two": "מיקודים קודמים ({{count}})"
     }
   },
   "therapistSuggestionCard": {
@@ -2566,7 +2336,6 @@
     "completed": "הושלם",
     "steadySteps": "צעדים יציבים",
     "yourFocus": "המיקוד שלכם (התוכנית הארוכה שלכם): {{label}}",
-    "seeGoalProgress": "צפו בהתקדמות המטרה שלכם ←",
     "donePrefix": "בוצע",
     "next": "הבא",
     "subtitleEmpty": "צעדים קצרים שנבנים בשבילכם בכל יום.",
@@ -3265,13 +3034,6 @@
       "paymentStatus": "סטטוס תשלום",
       "disclaimer": "קבלה זו מסופקת לצורך הגשת בקשת החזר לביטוח שלכם. Theralink אינה מגישה תביעות ואינה מבטיחה החזר."
     }
-  },
-  "wellbeingBand": {
-    "struggling": "מתקשים",
-    "gettingBy": "מסתדרים",
-    "doingWell": "במצב טוב",
-    "legend100": "בסולם 0–100 זה: 0–39 מתקשים · 40–69 מסתדרים · 70–100 במצב טוב.",
-    "legend10": "בסולם 0–10 זה: מתחת ל-4 מתקשים · 4–6 מסתדרים · 7 ומעלה במצב טוב."
   },
   "intakeForm": {
     "title": "טופס קליטה",

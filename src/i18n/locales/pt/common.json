@@ -85,20 +85,6 @@
     "title": "Aviso Importante",
     "text": "Theralink não substitui tratamento profissional de saúde mental. Se você está em crise, procure ajuda imediata."
   },
-  "questionnaire": {
-    "somethingElse": "Outra coisa...",
-    "tellUsMore": "Conte-nos mais...",
-    "selectAllThatApply": "Selecione tudo que se aplica",
-    "continueToSignUp": "Continuar para Cadastro",
-    "applyAsTherapist": "Candidatar-se como Terapeuta",
-    "continue": "Continuar",
-    "skip": "Pular",
-    "stepOf": "{{current}} de {{total}}",
-    "professionalPath": "Você está no caminho profissional. vamos te configurar como terapeuta",
-    "alreadyHaveAccount": "Já tem uma conta? Entrar",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Passo anterior"
-  },
   "aria": {
     "sendFeedback": "Enviar feedback",
     "dismissInstallPrompt": "Dispensar aviso de instalação",
@@ -165,10 +151,6 @@
     "profile": {
       "title": "Seu Perfil e Configurações",
       "description": "Gerencie as configurações da sua conta, preferências, metas e opções de privacidade."
-    },
-    "questionnaire": {
-      "title": "Conhecendo Você",
-      "description": "Responda a algumas perguntas para nos ajudar a personalizar sua experiência no Theralink."
     },
     "onboarding": {
       "title": "Bem-vindo(a) ao Theralink",
@@ -245,57 +227,6 @@
     "therapistProfile": {
       "title": "Perfil do terapeuta",
       "description": "Saiba mais sobre um terapeuta e como ele trabalha."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "O que melhor descreve você?",
-      "therapist": "Sou terapeuta ou clínico(a)",
-      "counsellor": "Sou conselheiro(a) ou psicólogo(a)",
-      "coach": "Sou coach ou profissional de bem-estar",
-      "client": "Sou um(a) cliente buscando apoio",
-      "organisation": "Represento uma clínica ou organização",
-      "exploring": "Só estou explorando o Theralink"
-    },
-    "clientGoals": {
-      "question": "O que te trouxe ao Theralink?",
-      "anxiety": "Ansiedade e preocupação",
-      "stress": "Estresse e esgotamento",
-      "depression": "Humor baixo ou depressão",
-      "relationships": "Desafios de relacionamento",
-      "self_worth": "Autoestima e confiança",
-      "trauma": "Trauma e eventos passados",
-      "life_change": "Transições e mudanças de vida",
-      "general": "Bem-estar mental geral"
-    },
-    "clientPreference": {
-      "question": "Que tipo de apoio você está procurando?",
-      "therapist": "Trabalhar com um terapeuta ou conselheiro(a)",
-      "self_guided": "Ferramentas e exercícios autoguiados",
-      "peer_support": "Apoio entre pares e círculos de grupo",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Ainda não tenho certeza. Estou explorando"
-    },
-    "therapistGoals": {
-      "question": "Com o que você espera que o Theralink ajude?",
-      "client_engagement": "Melhorar o engajamento e os resultados dos clientes",
-      "session_prep": "Preparação de sessões e anotações mais rápidas",
-      "emotional_support": "Fornecer ferramentas de regulação emocional para clientes",
-      "between_sessions": "Apoiar clientes entre as sessões",
-      "group_work": "Conduzir terapia em grupo ou círculos",
-      "marketplace": "Alcançar novos clientes através do marketplace"
-    },
-    "therapistPreference": {
-      "question": "Como você trabalha principalmente?",
-      "solo": "Prática privada individual",
-      "clinic": "Clínica ou prática em grupo",
-      "organisation": "Organização ou bem-estar de funcionários",
-      "remote": "Totalmente remoto / telessaúde"
-    },
-    "context": {
-      "question": "Há algo que você gostaria que soubéssemos antes de começar?",
-      "placeholder": "Opcional. compartilhe qualquer coisa que nos ajude a personalizar sua experiência.",
-      "therapistPlaceholder": "Opcional. conte-nos sobre sua prática, base de clientes ou objetivos."
     }
   },
   "myTherapist": {

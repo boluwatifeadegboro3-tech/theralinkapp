@@ -265,20 +265,6 @@
     "linkGetHelp": "Nkwado mberede",
     "linkAllLegal": "Ibe iwu niile"
   },
-  "questionnaire": {
-    "somethingElse": "Ihe ọzọ...",
-    "tellUsMore": "Gwa anyị ọzọ...",
-    "selectAllThatApply": "Họrọ ihe niile dabara",
-    "continueToSignUp": "Gaa n'ihu Debanye Aha",
-    "applyAsTherapist": "Tinye Akwụkwọ Dịka Onye nduzi",
-    "continue": "Gaa n'ihu",
-    "skip": "Wụlie",
-    "stepOf": "{{current}} nke {{total}}",
-    "professionalPath": "Ị nọ n'ụzọ ọkachamara. anyị ga-edozi gị dịka onye nduzi",
-    "alreadyHaveAccount": "Ị nwerela akaụntụ? Banye",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Nzọụkwụ gara aga"
-  },
   "aria": {
     "sendFeedback": "Zipu nzaghachi",
     "dismissInstallPrompt": "Wụlie ọkpụkpọ ibulite",
@@ -372,10 +358,6 @@
     "profile": {
       "title": "Profaịlụ & Ntọala Gị",
       "description": "Jikwaa ntọala akaụntụ gị, mmasị, ebumnuche, na nhọrọ nzuzo."
-    },
-    "questionnaire": {
-      "title": "Ịmata Gị Nke Ọma",
-      "description": "Zaa ajụjụ ole na ole iji nyere anyị aka ime ka ahụmahụ Theralink gị dabara gị."
     },
     "onboarding": {
       "title": "Nnọọ na Theralink",
@@ -799,57 +781,6 @@
       "perMonth": "/ọnwa",
       "gbp": "Ọnụ ahịa dị na GBP. Kagbuo oge ọ bụla.",
       "clientsFree": "Ndị ahịa anaghị akwụ ụgwọ iji sonyere gị, dekọọ otu ha dị, mee omume ị nyere ha ma ọ bụ zitere gị ozi. Ọ bụ gị na-ekpebi ego nnọkọ."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Gịnị kacha akọwa gị?",
-      "therapist": "Abụ m onye nduzi ma ọ bụ dibịa",
-      "counsellor": "Abụ m onye ndụmọdụ ma ọ bụ onye ọkachamara uche",
-      "coach": "Abụ m onye nkuzi ma ọ bụ ọkachamara ahụike",
-      "client": "Abụ m onye ahịa na-achọ nkwado",
-      "organisation": "Ana m anọchi anya ụlọ ọgwụ ma ọ bụ otu",
-      "exploring": "Naanị na-enyocha Theralink"
-    },
-    "clientGoals": {
-      "question": "Gịnị wetara gị na Theralink?",
-      "anxiety": "Nchegbu & iche echiche",
-      "stress": "Nrụgide & ike ọgwụgwụ",
-      "depression": "Mmụọ dị ala ma ọ bụ ịda mba n'obi",
-      "relationships": "Nsogbu mmekọrịta",
-      "self_worth": "Uru onwe & ntụkwasị obi",
-      "trauma": "Mmerụ ahụ́ & ihe gara aga",
-      "life_change": "Mgbanwe ndụ & ngbanwe",
-      "general": "Ahụike uche izugbe"
-    },
-    "clientPreference": {
-      "question": "Kedu ụdị nkwado ị na-achọ?",
-      "therapist": "Ịrụkọ ọrụ na onye nduzi ma ọ bụ onye ndụmọdụ",
-      "self_guided": "Akụrụngwa & mmega ahụ onwe na-eduzi",
-      "peer_support": "Nkwado ndị ibe & circles otu",
-      "ai_companion": "Ntinye aka na mkparịta ụka AI na-akwado",
-      "not_sure": "Amabeghị. Ana m enyocha"
-    },
-    "therapistGoals": {
-      "question": "Gịnị ka ị na-atụ anya Theralink ga-enyere aka na ya?",
-      "client_engagement": "Imelite itinye aka na nsonaazụ onye ahịa",
-      "session_prep": "Nkwado nnọkọ ngwa ngwa & ndetu",
-      "emotional_support": "Inye akụrụngwa nhazi mmetụta uche maka ndị ahịa",
-      "between_sessions": "Ịkwado ndị ahịa n'etiti nnọkọ",
-      "group_work": "Ime ọgwụgwọ otu ma ọ bụ circles",
-      "marketplace": "Iru ndị ahịa ọhụrụ site n'ahịa"
-    },
-    "therapistPreference": {
-      "question": "Kedu ka ị na-arụ ọrụ karịa?",
-      "solo": "Ọrụ nkeonwe naanị gị",
-      "clinic": "Ụlọ ọgwụ ma ọ bụ ọrụ otu",
-      "organisation": "Otu ma ọ bụ ahụike ndị ọrụ",
-      "remote": "Kpamkpam dị anya / telehealth"
-    },
-    "context": {
-      "question": "O nwere ihe ọ bụla ị chọrọ anyị ịma tupu ị amalite?",
-      "placeholder": "Nke ọ bụla. kekọrịta ihe ọ bụla ga-enyere anyị aka ime ka ahụmahụ gị dabara gị.",
-      "therapistPlaceholder": "Nke ọ bụla. gwa anyị banyere ọrụ gị, ndị ahịa gị, ma ọ bụ ebumnuche gị."
     }
   },
   "lensToggle": {

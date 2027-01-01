@@ -430,10 +430,6 @@
       "label": "週間の進捗",
       "description": "日曜の朝に、1週間の振り返りをお届けします。"
     },
-    "focusReminders": {
-      "label": "フォーカスのリマインド",
-      "description": "選んだフォーカスの期間が終わりに近づいたときにお知らせします。"
-    },
     "toasts": {
       "notEnabledTitle": "通知が有効になっていません",
       "blockedDescription": "お使いのブラウザがTheralinkの通知をブロックしています。ブラウザの設定で許可できます。",

@@ -32,7 +32,6 @@ const ResetPassword = lazyWithRetry(() => import("./pages/ResetPassword"));
 const Onboarding = lazyWithRetry(() => import("./pages/Onboarding"));
 const RoleSelect = lazyWithRetry(() => import("./pages/RoleSelect"));
 const TherapistOnboarding = lazyWithRetry(() => import("./pages/TherapistOnboarding"));
-const PreAuthQuestionnaire = lazyWithRetry(() => import("./pages/PreAuthQuestionnaire"));
 
 // Core authenticated pages
 const Dashboard = lazyWithRetry(() => import("./pages/Dashboard"));
@@ -48,9 +47,6 @@ const Toolkit = lazyWithRetry(() => import("./pages/Toolkit"));
 const ToolkitNeeds = lazyWithRetry(() => import("./pages/ToolkitNeeds"));
 const ToolkitNeedsStart = lazyWithRetry(() => import("./pages/ToolkitNeeds").then((m) => ({ default: m.ToolkitNeedsStart })));
 const SupportChat = lazyWithRetry(() => import("./pages/SupportChat"));
-const WellbeingAreaDetail = lazyWithRetry(() => import("./pages/WellbeingAreaDetail"));
-const WellbeingGoal = lazyWithRetry(() => import("./pages/WellbeingGoal"));
-const WellbeingGoalNew = lazyWithRetry(() => import("./pages/WellbeingGoalNew"));
 
 const EmergencyCalm = lazyWithRetry(() => import("./pages/EmergencyCalm"), FIRST_SCREEN);
 const MomentSpiralling = lazyWithRetry(() => import("./pages/moments/Spiralling"));
@@ -96,8 +92,6 @@ const AITransparency = lazyWithRetry(() => import("./pages/AITransparency"));
 const Memory = lazyWithRetry(() => import("./pages/Memory"));
 const Therapist = lazyWithRetry(() => import("./pages/Therapist"));
 const TherapistWelcome = lazyWithRetry(() => import("./pages/TherapistWelcome"));
-const TherapistDemoClient = lazyWithRetry(() => import("./pages/TherapistDemoClient"));
-const TherapistDemoClientExperience = lazyWithRetry(() => import("./pages/TherapistDemoClientExperience"));
 const Assessment = lazyWithRetry(() => import("./pages/Assessment"));
 const SessionRoom = lazyWithRetry(() => import("./pages/SessionRoom"));
 const Enterprise = lazyWithRetry(() => import("./pages/Enterprise"));
@@ -358,7 +352,7 @@ const router = createBrowserRouter(
         { path: "/role-select", element: <RoleSelect /> },
         { path: "/therapist/onboarding", element: <TherapistOnboarding /> },
         { path: "/therapist-intake", element: <Navigate to="/therapist/onboarding" replace /> },
-        { path: "/questionnaire", element: <AuthenticatedRedirect><PreAuthQuestionnaire /></AuthenticatedRedirect> },
+        { path: "/questionnaire", element: <AuthenticatedRedirect><Navigate to="/onboarding" replace /></AuthenticatedRedirect> },
         { path: "/dashboard", element: <RequireOnboarding><Dashboard /></RequireOnboarding> },
         { path: "/check-in", element: <RequireOnboarding><CheckIn /></RequireOnboarding> },
         { path: "/check-up", element: <RequireOnboarding><WeeklyCheckUp /></RequireOnboarding> },
@@ -426,8 +420,8 @@ const router = createBrowserRouter(
         { path: "/toolkit/needs/start", element: <RequireAuth><ToolkitNeedsStart /></RequireAuth> },
         { path: "/therapist", element: <RequireTherapist><Therapist /></RequireTherapist> },
         { path: "/therapist/welcome", element: <RequireTherapist><TherapistWelcome /></RequireTherapist> },
-        { path: "/therapist/demo-client", element: <RequireTherapist><TherapistDemoClient /></RequireTherapist> },
-        { path: "/therapist/demo-client-experience", element: <RequireTherapist><TherapistDemoClientExperience /></RequireTherapist> },
+        { path: "/therapist/demo-client", element: <Navigate to="/therapist" replace /> },
+        { path: "/therapist/demo-client-experience", element: <Navigate to="/therapist" replace /> },
         { path: "/therapist/client/:clientId", element: <RequireTherapist><ClientPageRedirect /></RequireTherapist> },
         { path: "/session/:sessionId", element: <RequireAuth><SessionRoom /></RequireAuth> },
         { path: "/therapists", element: <PausedGate area="find-therapist"><FindSupport /></PausedGate> },
@@ -455,7 +449,7 @@ const router = createBrowserRouter(
         { path: "/reflections", element: <Navigate to="/history?tab=checkins" replace /> },
         { path: "/activity", element: <Navigate to="/history" replace /> },
         { path: "/progress", element: <RequireAuth><Progress /></RequireAuth> },
-        { path: "/progress/area/:key", element: <WellbeingAreaDetail /> },
+        { path: "/progress/area/:key", element: <Navigate to="/progress" replace /> },
         { path: "/insights", element: <Navigate to="/progress" replace /> },
         { path: "/timeline", element: <Navigate to="/history" replace /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },
@@ -494,9 +488,9 @@ const router = createBrowserRouter(
         { path: "/gdpr", element: <DPIA /> },
         { path: "/profile/focus-areas", element: <FocusAreas /> },
         { path: "/focus/path", element: <Navigate to="/dashboard" replace /> },
-        { path: "/focus/goal", element: <WellbeingGoal /> },
+        { path: "/focus/goal", element: <Navigate to="/focus/steps" replace /> },
         { path: "/support", element: <Navigate to="/dashboard" replace /> },
-        { path: "/focus/new", element: <WellbeingGoalNew /> },
+        { path: "/focus/new", element: <Navigate to="/focus/steps" replace /> },
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <RequireAuth><Memory /></RequireAuth> },
         { path: "/ritual/evening", element: <Navigate to="/moments/cant-sleep" replace /> },

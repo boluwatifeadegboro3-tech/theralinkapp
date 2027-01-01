@@ -1321,47 +1321,6 @@
       "times": "{{count}} times",
       "recently": "{{count}} recently"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Overall wellbeing",
-      "basedOn": "Based on {{count}} check-ins in the last {{label}}.",
-      "basedOnWithPrevious": "Based on {{count}} check-ins in the last {{label}}, compared with {{previousCount}} before that.",
-      "lowDataNote": "Based on {{count}} check-ins. This may not yet show a reliable trend.",
-      "improving": "Improving",
-      "needsAttention": "Needs attention",
-      "stable": "Stable",
-      "footNote": "Days without a check-in are shown as \"No check-in recorded\". Never as zero. Every area uses the same 0-10 scale where higher is better, including stress.",
-      "comparing": "Comparing the last {{label}} with {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Things are moving in a better direction than {{previousLabel}}.",
-        "needsAttention": "Some areas have been harder than {{previousLabel}}.",
-        "mixed": "Some areas are up, others are down.",
-        "stable": "Holding steady compared with {{previousLabel}}.",
-        "default": "Keep checking in. A few more days and we can show you a real comparison."
-      }
-    },
-    "timeframes": {
-      "choose": "Choose a timeframe",
-      "7d": {
-        "label": "7 days",
-        "job": "What's happening now",
-        "previousLabel": "the 7 days before"
-      },
-      "30d": {
-        "label": "30 days",
-        "job": "Am I progressing",
-        "previousLabel": "the 30 days before"
-      },
-      "90d": {
-        "label": "90 days",
-        "job": "Is the change lasting",
-        "previousLabel": "the 90 days before"
-      },
-      "6m": {
-        "label": "6 months",
-        "job": "What have I learned",
-        "previousLabel": "the 6 months before"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Overall wellbeing",
@@ -1629,31 +1588,6 @@
         "settled": "You brought yourself back down from a hard moment.",
         "run": "Your longest run of showing up is {{count}} days in a row."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Wellbeing",
-      "metaDescriptionFallback": "How this part of your wellbeing is changing.",
-      "rightNow": "Right now",
-      "trend": "Trend",
-      "higherIsBetter": "Higher is always better",
-      "avg": "avg",
-      "needTwoOrMore": "Two or more check-ins in this period will draw the line here.",
-      "noCheckInRecorded": "No check-in recorded",
-      "daysRecorded_one": "{{count}} day recorded out of {{total}}. Gaps mean \"No check-in recorded\", not zero.",
-      "daysRecorded_other": "{{count}} days recorded out of {{total}}. Gaps mean \"No check-in recorded\", not zero.",
-      "whatChanged": "What changed",
-      "nowLine": "Now: {{value}} average over the last {{label}}.",
-      "beforeLine": "Before: {{value}} across {{label}}.",
-      "notEnoughData": "not enough data",
-      "noRecord": "no record",
-      "yourDays": "Your days",
-      "betterDays": "Better days",
-      "inBetween": "In between",
-      "difficultDays": "Difficult days",
-      "howWeCalculated": "How we calculated this",
-      "scaleExplainer": "Everything is placed on a 0-10 scale where higher is better, so stress is flipped and the 1-5 answers are doubled. Several check-ins on the same day are averaged into one point.",
-      "directionExplainer": "The direction compares the last {{label}} with {{previousLabel}}. A change of half a point or more counts as movement; anything smaller is treated as stable. Fewer than three recorded days shows \"Still learning\" rather than a guess.",
-      "dayScoreExplainer": "Better days score 7 or above, difficult days score below 4."
     }
   },
   "appTour": {
@@ -1840,165 +1774,6 @@
         "title": "Settings",
         "body": "Availability, account details, and how your console works.",
         "actionLabel": "Open settings"
-      }
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Feel steadier day to day",
-      "fewerDifficultDays": "Have fewer difficult days",
-      "handleBetter": "Handle it better when it hits",
-      "understandTrigger": "Understand what sets it off"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Have more days that feel okay or better",
-        "noticeMoodsEarly": "Notice low moods earlier and respond to them",
-        "enjoyableThing": "Do one thing I enjoy most days",
-        "lessFlatEvenings": "Feel less flat in the evenings"
-      },
-      "stress": {
-        "catchOverwhelm": "Catch overwhelm before it spirals",
-        "switchOffAfterWork": "Switch off after work or study",
-        "lessTenseBody": "Feel less tense in my body",
-        "handleBusyDays": "Handle busy days without shutting down"
-      },
-      "energy": {
-        "throughAfternoon": "Get through the afternoon without crashing",
-        "wakeWithMore": "Wake up with a bit more in the tank",
-        "paceMyDay": "Pace my day so I am not running on empty",
-        "moveBodyABit": "Move my body a little most days"
-      },
-      "sleep": {
-        "fallAsleepEasier": "Fall asleep without racing thoughts",
-        "wakeMoreRested": "Wake up feeling more rested",
-        "steadierBedtime": "Keep a steadier bedtime",
-        "backToSleep": "Get back to sleep when I wake at night"
-      },
-      "emotional": {
-        "calmDownFaster": "Calm down faster when feelings hit hard",
-        "nameMyFeelings": "Name what I am feeling instead of being swept up",
-        "reactLessChoice": "React less and choose my response more",
-        "feelSteadierDayToDay": "Feel steadier day to day"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14 days",
-        "blurb": "A short experiment"
-      },
-      "days30": {
-        "label": "30 days",
-        "blurb": "Enough time to see real change"
-      },
-      "days90": {
-        "label": "90 days",
-        "blurb": "For something that moves slowly"
-      }
-    },
-    "suggestStatementTemplate": "I want to {{outcome}} with my {{area}}.",
-    "suggestStatementCustomTemplate": "{{outcome}}, over the coming weeks.",
-    "new": {
-      "title": "Choose your focus",
-      "description": "Pick one area of wellbeing to work on, with a timeframe and a starting point.",
-      "saved": "Your focus is set",
-      "saveFailed": "We couldn't save that. Please try again.",
-      "intro": "One area at a time. We record where you are starting from today so that, at the end, you can see what actually changed.",
-      "step1": "1. What do you want to work on?",
-      "suggestedFromCheckIns": "Suggested from your recent check-ins.",
-      "suggested": "suggested",
-      "step2": "2. What would better look like?",
-      "step3": "3. Your goal, in your words",
-      "leaveBlank": "Write this yourself. Edit it however you like, or leave it blank to use the suggestion below.",
-      "step3b": "Tell us about your day-to-day",
-      "contextWhy": "This is what we'll actually build your daily steps around. The more real detail, the more useful they'll be.",
-      "contextPlaceholder": "What does a typical day look like for you? Your routine, what's hard about it, anything you're already trying...",
-      "step4": "4. How long?",
-      "startingPoint": "Your starting point",
-      "baselineKnown": "Over your last 30 days, {{area}} averages {{value}} out of 10. On this scale, higher is always better, whatever the area. This is what we'll compare against.",
-      "baselineUnknown": "We do not have enough check-ins to set a starting point for {{area}} yet. We will record one as soon as you check in.",
-      "settingFocus": "Setting your focus…",
-      "startFocus": "Start this focus",
-      "customDuration": "Custom",
-      "customDurationBlurb": "Pick your own number of days",
-      "customDurationHelp": "Between 7 and 365 days",
-      "writeYourOwnOutcome": "Write your own",
-      "customOutcomePlaceholder": "What would better actually look like for you?"
-    },
-    "active": {
-      "title": "Your focus",
-      "description": "Track the one wellbeing area you chose to work on.",
-      "extended": "Focus extended",
-      "closed": "Focus closed. You can pick a new one whenever you want.",
-      "nothingInFocus": "Nothing in focus right now",
-      "nothingInFocusBody": "Pick one area of your wellbeing to work on. We will record where you are starting from, then show you what changes.",
-      "chooseYourFocus": "Choose your focus",
-      "dayOf": "Day {{day}} of {{total}}",
-      "timeframeUp": "Your timeframe is up. Time to look back.",
-      "daysToGo_one": "{{count}} day to go.",
-      "daysToGo_other": "{{count}} days to go.",
-      "againstStartingPoint": "Against your starting point",
-      "scaleExplainer": "Every area is scored 0-10 where higher is always better. Even stress, where feeling calmer raises the number.",
-      "notEnoughToCompare": "Not enough check-ins yet to compare. Keep checking in and this fills itself in.",
-      "nowVsStarted": "{{area}}: {{now}} now, {{started}} when you started",
-      "aboutTheSame": "About the same so far. That is normal early on.",
-      "better": "{{amount}} better than when you started.",
-      "harder": "{{amount}} harder than when you started.",
-      "sinceStartedCount_one": "Based on {{count}} check-in since you started.",
-      "sinceStartedCount_other": "Based on {{count}} check-ins since you started.",
-      "seeTheDetail": "See the detail",
-      "whatWeAreLearning": "What we are learning",
-      "allYourInsights": "See more in your Progress",
-      "todaysSupport": "Today's support",
-      "todaysSupportBody": "Your daily focus already picks steps based on how you have been. Anything you finish here counts towards this goal.",
-      "goToTodaysFocus": "Go to today's focus",
-      "yourReview": "Your review",
-      "endThisEarly": "End this early",
-      "howDidItGo": "How did it go? Anything you write here stays private to you.",
-      "reviewPlaceholder": "What changed? What helped?",
-      "keepGoing": "Keep going",
-      "newFocus": "New focus",
-      "takeABreak": "Take a break",
-      "earlierFocuses": "Earlier focuses",
-      "earlierFocusesCount_one": "Earlier focuses ({{count}})",
-      "earlierFocusesCount_other": "Earlier focuses ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} to {{ended}}",
-      "deleteFocus": "Delete this focus",
-      "confirmDelete": "Delete this earlier focus? This can't be undone.",
-      "deleteFailed": "We couldn't delete that. Please try again.",
-      "pastAim": "Aim: {{outcome}}",
-      "pastLength": "Length: {{count}} days",
-      "pastStartingPoint": "Starting point: {{value}}/10",
-      "pastStartingPointUnknown": "Starting point: not recorded",
-      "pastReview": "Your review: {{note}}",
-      "yourSchedule": "Your schedule",
-      "checkpoints": {
-        "checkin": "Check in",
-        "midpoint": "Midpoint",
-        "review": "Review"
-      },
-      "checkpointBlurbs": {
-        "checkin": "A quick moment to notice how it's going so far.",
-        "midpoint": "You're halfway there. A good point to look at your movement so far.",
-        "review": "Your timeframe ends here. Time for an honest look back."
-      },
-      "youAreHere": "You are here",
-      "checkpointDay": "Day {{count}}",
-      "resumed": "Welcome back. Your focus is running again.",
-      "pausedToast": "Your focus is paused. Resume whenever you are ready.",
-      "todaysSteps": "Today's steps",
-      "stepsAlsoOnDashboard": "See all of today's steps in Today's Focus →",
-      "fallbackStepsNote": "These are suggestions while your tracked plan loads. They won't check off here.",
-      "yourRoadmap": "Your roadmap",
-      "start": "Start",
-      "markDone": "Mark done",
-      "dayLabel": "Day {{day}}",
-      "slots": {
-        "rightNow": "Right now",
-        "laterToday": "Later today",
-        "thisAfternoon": "This afternoon",
-        "tonight": "Tonight",
-        "alsoToday": "Also today"
       }
     }
   },
@@ -2506,7 +2281,6 @@
     "completed": "Completed",
     "steadySteps": "Steady steps",
     "yourFocus": "Your focus (your longer plan): {{label}}",
-    "seeGoalProgress": "See your goal's progress →",
     "inOrder": "In order",
     "donePrefix": "Done",
     "next": "Next",
@@ -3167,13 +2941,6 @@
       "paymentStatus": "Payment status",
       "disclaimer": "This receipt is provided for your own insurance reimbursement submission. Theralink does not submit claims or guarantee reimbursement."
     }
-  },
-  "wellbeingBand": {
-    "struggling": "Struggling",
-    "gettingBy": "Getting by",
-    "doingWell": "Doing well",
-    "legend100": "On this 0–100 scale: 0–39 struggling · 40–69 getting by · 70–100 doing well.",
-    "legend10": "On this 0–10 scale: below 4 struggling · 4–6 getting by · 7 and above doing well."
   },
   "intakeForm": {
     "title": "Intake form",

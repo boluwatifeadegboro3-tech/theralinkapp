@@ -35,7 +35,6 @@ const CONTENT: Record<string, Fields> = {
   'src/lib/therapistFocusAreas.ts': { all: true },
   'src/lib/worryTreeIdeas.ts': { all: true },
   'src/lib/momentPractice.ts': { fields: ['rawLabel', 'rawBody'] },
-  'src/config/questionnaireConfig.ts': { fields: ['question', 'label', 'placeholder'] },
   'src/lib/guestTherapistOnboarding.ts': { calls: { need: [2] } },
   'src/lib/crisisDirectory.ts': { fields: ['description', 'title'], consts: ['DESCRIPTIONS'] },
   'src/lib/therapistSubscription.ts': { fields: ['features'], consts: ['SHARED_FEATURES'] },

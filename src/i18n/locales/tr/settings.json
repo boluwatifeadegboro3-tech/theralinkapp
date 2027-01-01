@@ -430,10 +430,6 @@
       "label": "Haftalık ilerleme",
       "description": "Pazar sabahı haftanızın nasıl geçtiğine dair bir bakış."
     },
-    "focusReminders": {
-      "label": "Odak hatırlatmaları",
-      "description": "Seçtiğiniz odak, zaman aralığının sonuna geldiğinde."
-    },
     "toasts": {
       "notEnabledTitle": "Bildirimler etkinleştirilmedi",
       "blockedDescription": "Tarayıcınız Theralink için bildirimleri engelliyor. Tarayıcı ayarlarınızdan izin verebilirsiniz.",

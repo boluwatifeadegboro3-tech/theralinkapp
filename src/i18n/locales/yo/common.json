@@ -265,20 +265,6 @@
     "linkGetHelp": "Ìtìlẹ́yìn ìdààmú líle",
     "linkAllLegal": "Gbogbo ojú ìwé òfin"
   },
-  "questionnaire": {
-    "somethingElse": "Nǹkan mìíràn...",
-    "tellUsMore": "Sọ fún wa síi...",
-    "selectAllThatApply": "Yan gbogbo èyí tí ó bá mu",
-    "continueToSignUp": "Tẹ̀síwájú Sí Ìforúkọsílẹ̀",
-    "applyAsTherapist": "Fi Ìbéèrè Sílẹ̀ Gẹ́gẹ́ Bí Onímọ̀-Ìtọ́jú",
-    "continue": "Tẹ̀síwájú",
-    "skip": "Fò Kọjá",
-    "stepOf": "{{current}} nínú {{total}}",
-    "professionalPath": "O wà lórí ipa ọ̀nà akọ́ṣẹ́mọṣẹ́. a óò ṣètò ọ gẹ́gẹ́ bí onímọ̀-ìtọ́jú",
-    "alreadyHaveAccount": "O ní àkáǹtì tẹ́lẹ̀? Wọlé",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Ìgbésẹ̀ tẹ́lẹ̀"
-  },
   "aria": {
     "sendFeedback": "Fi èsì ránṣẹ́",
     "dismissInstallPrompt": "Yọ ìbéèrè ìgbésókè kúrò",
@@ -372,10 +358,6 @@
     "profile": {
       "title": "Ìwé Àkọsílẹ̀ & Ìṣètò Rẹ",
       "description": "Ṣàkóso àwọn ètò àkáǹtì rẹ, àwọn ìfẹ́-ọkàn, àwọn góńgó, àti àwọn àṣàyàn ìpamọ́."
-    },
-    "questionnaire": {
-      "title": "Ń Mọ̀ Ọ́",
-      "description": "Dáhùn ìbéèrè díẹ̀ láti ràn wá lọ́wọ́ láti ṣe ìrírí Theralink rẹ ní àṣà tirẹ."
     },
     "onboarding": {
       "title": "Káàbọ̀ Sí Theralink",
@@ -799,57 +781,6 @@
       "perMonth": "/oṣù",
       "gbp": "Iye owó wà ní GBP. Fagilé nígbàkigbà.",
       "clientsFree": "Àwọn oníbàárà kì í sanwó láti darapọ̀ mọ́ ọ, láti ṣe ìyẹ̀wò-ìpò, láti ṣe àwọn ìdánrawò rẹ tàbí láti fi ìfiránṣẹ́ sí ọ. Ìwọ ni o ń pinnu owó ìpàdé."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Kí ni ó ṣàpèjúwe ọ jùlọ?",
-      "therapist": "Onímọ̀-ìtọ́jú tàbí oníṣègùn ni mi",
-      "counsellor": "Olùdámọ̀ràn tàbí onímọ̀ọ́gbọ́n-orí ni mi",
-      "coach": "Olùkọ́ni tàbí akọ́ṣẹ́mọṣẹ́ àlàáfíà ni mi",
-      "client": "Alábàárà tí ń wá ìrànlọ́wọ́ ni mi",
-      "organisation": "Mo dúró fún ilé-ìwòsàn tàbí àjọ kan",
-      "exploring": "Mo kàn ń ṣàwárí Theralink"
-    },
-    "clientGoals": {
-      "question": "Kí ló mú ọ wá sí Theralink?",
-      "anxiety": "Àníyàn & ìbẹ̀rù",
-      "stress": "Másùnmáwo & àárẹ̀ agbára",
-      "depression": "Ìmọ̀lára ìrẹ̀wẹ̀sì tàbí ìsoríkọ́",
-      "relationships": "Àwọn ìṣòro ìbáṣepọ̀",
-      "self_worth": "Iyì ara ẹni & ìgbẹ́kẹ̀lé",
-      "trauma": "Ìpalára ọkàn & àwọn ìṣẹ̀lẹ̀ tẹ́lẹ̀",
-      "life_change": "Àwọn ìyípadà ìgbésí ayé",
-      "general": "Àlàáfíà ọpọlọ gbogbogbò"
-    },
-    "clientPreference": {
-      "question": "Irú ìrànlọ́wọ́ wo ni o ń wá?",
-      "therapist": "Ṣíṣiṣẹ́ pẹ̀lú onímọ̀-ìtọ́jú tàbí olùdámọ̀ràn",
-      "self_guided": "Àwọn ohun èlò & eré ìdárayá ara-ẹni-darí",
-      "peer_support": "Ìrànlọ́wọ́ ẹgbẹ́ & àwọn àyíká",
-      "ai_companion": "Àyẹ̀wò-ìpò & ìrànlọ́wọ́ ìfọ̀rọ̀wérọ̀ tí AI ń darí",
-      "not_sure": "N kò dá mi lójú síbẹ̀. Mo ń ṣàwárí"
-    },
-    "therapistGoals": {
-      "question": "Kí ni o ń retí pé Theralink yóò ràn lọ́wọ́ pẹ̀lú?",
-      "client_engagement": "Mímú ìkópa & àbájáde alábàárà dára sí i",
-      "session_prep": "Ìmúrasílẹ̀ ìpàdé & àkọsílẹ̀ kíákíá sí i",
-      "emotional_support": "Pípèsè ohun èlò ìdarí ìmọ̀lára fún àwọn alábàárà",
-      "between_sessions": "Ṣíṣe ìrànlọ́wọ́ fún àwọn alábàárà láàrin àwọn ìpàdé",
-      "group_work": "Ṣíṣe ìtọ́jú ẹgbẹ́ tàbí àwọn àyíká",
-      "marketplace": "Dídé àwọn alábàárà tuntun nípasẹ̀ ọjà náà"
-    },
-    "therapistPreference": {
-      "question": "Báwo ni o ṣe ń ṣiṣẹ́ ní pàtàkì?",
-      "solo": "Iṣẹ́ ìkọ̀kọ̀ fúnra ẹni",
-      "clinic": "Ilé-ìwòsàn tàbí iṣẹ́ ẹgbẹ́",
-      "organisation": "Àjọ tàbí àlàáfíà òṣìṣẹ́",
-      "remote": "Pátápátá lórí ẹ̀rọ / telehealth"
-    },
-    "context": {
-      "question": "Ohunkóhun tí o fẹ́ kí a mọ̀ kí o tó bẹ̀rẹ̀?",
-      "placeholder": "Kò pọndandan. pín ohunkóhun tí yóò ràn wá lọ́wọ́ láti ṣe ìrírí rẹ ní àṣà tirẹ.",
-      "therapistPlaceholder": "Kò pọndandan. sọ fún wa nípa iṣẹ́ rẹ, àwọn alábàárà rẹ, tàbí àwọn góńgó rẹ."
     }
   },
   "lensToggle": {

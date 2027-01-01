@@ -1005,47 +1005,6 @@
       "times": "{{count}}번",
       "recently": "최근 {{count}}번"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "전반적인 웰빙",
-      "basedOn": "지난 {{label}} 동안의 {{count}}개 체크인 기준.",
-      "basedOnWithPrevious": "지난 {{label}} 동안의 {{count}}개 체크인 기준, 그 이전 {{previousCount}}개와 비교.",
-      "lowDataNote": "{{count}}개 체크인 기준 — 아직 신뢰할 만한 추세를 보여주지 못할 수 있어요.",
-      "improving": "개선 중",
-      "needsAttention": "주의가 필요해요",
-      "stable": "안정적",
-      "footNote": "체크인이 없는 날은 \"체크인 기록 없음\"으로 표시되며, 0으로 표시되지 않아요. 모든 영역은 스트레스를 포함해 높을수록 좋은 동일한 0-10 척도를 사용해요.",
-      "comparing": "지난 {{label}}과 {{previousLabel}} 비교.",
-      "overallSentence": {
-        "improving": "{{previousLabel}}보다 더 나은 방향으로 움직이고 있어요.",
-        "needsAttention": "일부 영역이 {{previousLabel}}보다 더 힘들었어요.",
-        "mixed": "일부 영역은 오르고, 일부는 내려가고 있어요.",
-        "stable": "{{previousLabel}}과 비교해 안정적으로 유지되고 있어요.",
-        "default": "계속 체크인해 주세요 — 며칠만 더 지나면 실제 비교를 보여드릴 수 있어요."
-      }
-    },
-    "timeframes": {
-      "choose": "기간 선택",
-      "7d": {
-        "label": "7일",
-        "job": "지금 무슨 일이 일어나고 있는지",
-        "previousLabel": "이전 7일"
-      },
-      "30d": {
-        "label": "30일",
-        "job": "진전이 있는지",
-        "previousLabel": "이전 30일"
-      },
-      "90d": {
-        "label": "90일",
-        "job": "변화가 지속되는지",
-        "previousLabel": "이전 90일"
-      },
-      "6m": {
-        "label": "6개월",
-        "job": "무엇을 배웠는지",
-        "previousLabel": "이전 6개월"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "전반적인 웰빙",
@@ -1313,31 +1272,6 @@
         "settled": "힘든 순간에서 스스로를 진정시켰어요.",
         "run": "가장 긴 연속 기록은 {{count}}일이에요."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "웰빙",
-      "metaDescriptionFallback": "당신의 웰빙 중 이 부분이 어떻게 변화하고 있는지예요.",
-      "rightNow": "지금",
-      "trend": "추세",
-      "higherIsBetter": "항상 높을수록 좋아요",
-      "avg": "평균",
-      "needTwoOrMore": "이 기간에 체크인이 2회 이상이면 여기에 선이 그려져요.",
-      "noCheckInRecorded": "기록된 체크인이 없어요",
-      "daysRecorded_one": "{{total}}일 중 {{count}}일 기록됨. 빈 칸은 0이 아니라 \"기록된 체크인 없음\"을 의미해요.",
-      "daysRecorded_other": "{{total}}일 중 {{count}}일 기록됨. 빈 칸은 0이 아니라 \"기록된 체크인 없음\"을 의미해요.",
-      "whatChanged": "무엇이 바뀌었나요",
-      "nowLine": "지금: 지난 {{label}} 동안 평균 {{value}}.",
-      "beforeLine": "이전: {{label}} 동안 {{value}}.",
-      "notEnoughData": "데이터 부족",
-      "noRecord": "기록 없음",
-      "yourDays": "당신의 하루하루",
-      "betterDays": "좋은 날",
-      "inBetween": "보통인 날",
-      "difficultDays": "힘든 날",
-      "howWeCalculated": "이렇게 계산했어요",
-      "scaleExplainer": "모든 값은 0~10 척도에 배치되며 높을수록 좋아요. 그래서 스트레스는 반전되고, 1~5 응답은 두 배가 돼요. 같은 날 여러 번 체크인하면 평균을 내어 한 지점으로 합쳐요.",
-      "directionExplainer": "추세는 지난 {{label}}을(를) {{previousLabel}}과 비교해요. 0.5점 이상의 변화는 움직임으로 간주되고, 그보다 작으면 안정적인 것으로 처리돼요. 기록된 날이 3일 미만이면 추측 대신 \"아직 학습 중\"으로 표시돼요.",
-      "dayScoreExplainer": "좋은 날은 7점 이상, 힘든 날은 4점 미만이에요."
     }
   },
   "appTour": {
@@ -1546,166 +1480,6 @@
       "clientContinuity": "내담자를 열어 공유된 사전 문진표, 체크인, 글을 확인하세요. 워크스페이스에서 세션을 준비하고, 비공개 메모를 남기고, 알맞은 과제를 보낼 수 있어요. 동의한 정보만 볼 수 있어요.",
       "billingHubTitle": "결제 및 진료비 영수증",
       "billingHubBody": "Stripe를 연결해 세션 카드 결제를 받고, 영수증 자격 정보를 추가하고, 진료비 영수증을 미리 보거나 다운로드하세요. 내담자는 '내 치료사'에서 자신의 세션 영수증을 확인해요. 진료비 영수증은 보험 청구서나 환급 약속이 아니에요."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "매일 더 안정된 기분 느끼기",
-      "fewerDifficultDays": "힘든 날 줄이기",
-      "handleBetter": "닥쳤을 때 더 잘 대처하기",
-      "understandTrigger": "무엇이 원인인지 이해하기"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "괜찮거나 더 나은 느낌이 드는 날을 더 많이 갖기",
-        "noticeMoodsEarly": "기분 저하를 더 일찍 알아차리고 대응하기",
-        "enjoyableThing": "대부분의 날에 즐거운 일 하나 하기",
-        "lessFlatEvenings": "저녁에 기분이 덜 가라앉기"
-      },
-      "stress": {
-        "catchOverwhelm": "압도되는 느낌이 심해지기 전에 알아차리기",
-        "switchOffAfterWork": "일이나 공부 후에 완전히 전환하기",
-        "lessTenseBody": "몸의 긴장을 덜 느끼기",
-        "handleBusyDays": "바쁜 날에도 멈추지 않고 잘 대처하기"
-      },
-      "energy": {
-        "throughAfternoon": "지치지 않고 오후를 보내기",
-        "wakeWithMore": "조금 더 힘이 남은 채로 일어나기",
-        "paceMyDay": "에너지가 바닥나지 않게 하루의 속도를 조절하기",
-        "moveBodyABit": "대부분의 날에 몸을 조금 움직이기"
-      },
-      "sleep": {
-        "fallAsleepEasier": "생각이 질주하지 않은 채로 잠들기",
-        "wakeMoreRested": "더 개운한 느낌으로 일어나기",
-        "steadierBedtime": "취침 시간을 더 일정하게 유지하기",
-        "backToSleep": "밤에 깼을 때 다시 잠들기"
-      },
-      "emotional": {
-        "calmDownFaster": "감정이 강하게 밀려올 때 더 빨리 가라앉기",
-        "nameMyFeelings": "휩쓸리는 대신 느끼는 것에 이름 붙이기",
-        "reactLessChoice": "덜 반응하고 내 반응을 더 선택하기",
-        "feelSteadierDayToDay": "매일 더 안정된 기분 느끼기"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14일",
-        "blurb": "짧은 실험"
-      },
-      "days30": {
-        "label": "30일",
-        "blurb": "실질적인 변화를 보기에 충분한 시간"
-      },
-      "days90": {
-        "label": "90일",
-        "blurb": "천천히 변화하는 것을 위해"
-      }
-    },
-    "suggestStatementTemplate": "{{area}}에 대해 {{outcome}}하고 싶어요.",
-    "suggestStatementCustomTemplate": "앞으로 몇 주 동안, {{outcome}}.",
-    "new": {
-      "title": "집중할 영역 선택",
-      "description": "기간과 시작점을 정해 집중할 웰빙 영역을 하나 선택하세요.",
-      "saved": "집중 영역이 설정되었어요",
-      "saveFailed": "저장할 수 없었어요. 다시 시도해주세요.",
-      "intro": "한 번에 한 영역씩. 오늘의 출발점을 기록해서, 마지막에 실제로 무엇이 바뀌었는지 볼 수 있게 해요.",
-      "step1": "1. 무엇을 개선하고 싶나요?",
-      "suggestedFromCheckIns": "최근 체크인을 바탕으로 제안돼요.",
-      "suggested": "추천",
-      "step2": "2. 나아진 모습은 어떤 걸까요?",
-      "step3": "3. 당신의 말로 표현한 목표",
-      "leaveBlank": "직접 작성해 보세요. 원하는 대로 수정하거나, 비워두면 아래 제안이 사용됩니다.",
-      "step3b": "일상에 대해 알려주세요",
-      "contextWhy": "이것이 바로 매일의 단계를 실제로 구성하는 기반이 돼요 — 실제 정보가 많을수록 더 유용한 단계가 돼요.",
-      "contextPlaceholder": "평범한 하루는 어떤 모습인가요? 일상, 그중 힘든 점, 이미 시도하고 있는 것...",
-      "step4": "4. 기간은 얼마나?",
-      "startingPoint": "당신의 출발점",
-      "baselineKnown": "지난 30일 동안 {{area}}은(는) 평균 10점 만점에 {{value}}점이에요 — 이 척도에서는 분야와 관계없이 높을수록 좋아요. 이걸 기준으로 비교할 거예요.",
-      "baselineUnknown": "{{area}}의 출발점을 정하기에는 아직 체크인이 부족해요 — 체크인하는 즉시 기록할게요.",
-      "settingFocus": "집중 영역 설정 중…",
-      "startFocus": "이 목표 시작하기",
-      "customDuration": "직접 설정",
-      "customDurationBlurb": "원하는 일수를 직접 선택하세요",
-      "customDurationHelp": "7일에서 365일 사이",
-      "writeYourOwnOutcome": "직접 작성하기",
-      "customOutcomePlaceholder": "당신에게 '더 나아진다'는 건 실제로 어떤 모습인가요?",
-      "unsavedWhat": "시작한 목표"
-    },
-    "active": {
-      "title": "당신의 집중 목표",
-      "description": "선택한 웰빙 영역 하나를 추적해요.",
-      "extended": "목표 기간이 연장되었어요",
-      "closed": "목표가 종료되었어요. 언제든 새로운 목표를 선택할 수 있어요.",
-      "nothingInFocus": "현재 진행 중인 목표가 없어요",
-      "nothingInFocusBody": "개선할 웰빙 영역을 하나 선택하세요. 출발점을 기록하고 나서 어떻게 변화하는지 보여드릴게요.",
-      "chooseYourFocus": "집중할 영역 선택",
-      "dayOf": "{{total}}일 중 {{day}}일째",
-      "timeframeUp": "기간이 끝났어요 — 되돌아볼 시간이에요.",
-      "daysToGo_one": "{{count}}일 남았어요.",
-      "daysToGo_other": "{{count}}일 남았어요.",
-      "againstStartingPoint": "출발점과 비교",
-      "scaleExplainer": "모든 분야는 0~10 척도로 평가되며 높을수록 항상 좋아요 — 스트레스도 마찬가지로, 더 편안할수록 숫자가 올라가요.",
-      "notEnoughToCompare": "비교하기에는 아직 체크인이 부족해요. 계속 체크인하면 자동으로 채워져요.",
-      "nowVsStarted": "{{area}}: 시작 시 {{started}}, 지금 {{now}}",
-      "aboutTheSame": "지금까지는 거의 비슷해요 — 초반에는 흔한 일이에요.",
-      "better": "시작했을 때보다 {{amount}} 나아졌어요.",
-      "harder": "시작했을 때보다 {{amount}} 힘들어졌어요.",
-      "sinceStartedCount_one": "시작한 이후 저장된 항목 {{count}}개를 기준으로 합니다.",
-      "sinceStartedCount_other": "시작한 이후 저장된 항목 {{count}}개를 기준으로 합니다.",
-      "seeTheDetail": "자세히 보기",
-      "whatWeAreLearning": "알게 된 것",
-      "allYourInsights": "진행 상황에서 더 보기",
-      "todaysSupport": "오늘의 지원",
-      "todaysSupportBody": "당신의 일일 집중 목표는 이미 그동안의 상태에 맞춰 단계를 선택해요. 여기서 완료하는 모든 것이 이 목표에 반영돼요.",
-      "goToTodaysFocus": "오늘의 집중 목표로 이동",
-      "yourReview": "당신의 리뷰",
-      "endThisEarly": "일찍 종료하기",
-      "howDidItGo": "어떻게 진행됐나요? 여기 적는 내용은 당신만 볼 수 있어요.",
-      "reviewPlaceholder": "무엇이 바뀌었나요? 무엇이 도움이 되었나요?",
-      "keepGoing": "계속하기",
-      "newFocus": "새 목표",
-      "takeABreak": "잠시 쉬기",
-      "earlierFocuses": "이전 목표들",
-      "earlierFocusesCount_one": "이전 목표들 ({{count}})",
-      "earlierFocusesCount_other": "이전 목표들 ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} ~ {{ended}}",
-      "deleteFocus": "이 목표 삭제",
-      "confirmDelete": "이 이전 목표를 삭제할까요? 되돌릴 수 없어요.",
-      "deleteFailed": "삭제할 수 없었어요. 다시 시도해 주세요.",
-      "pastAim": "목표: {{outcome}}",
-      "pastLength": "기간: {{count}}일",
-      "pastStartingPoint": "시작점: 10점 중 {{value}}점",
-      "pastStartingPointUnknown": "시작점: 기록되지 않음",
-      "pastReview": "당신의 리뷰: {{note}}",
-      "yourSchedule": "나의 일정",
-      "checkpoints": {
-        "checkin": "체크인",
-        "midpoint": "중간 지점",
-        "review": "돌아보기"
-      },
-      "checkpointBlurbs": {
-        "checkin": "지금까지 어떻게 되어가고 있는지 잠시 살펴보는 시간입니다.",
-        "midpoint": "절반을 지났습니다 — 지금까지의 변화를 살펴보기 좋은 시점입니다.",
-        "review": "설정한 기간이 여기서 끝납니다. 솔직하게 되돌아볼 시간입니다."
-      },
-      "youAreHere": "현재 위치",
-      "checkpointDay": "{{count}}일째",
-      "resumed": "다시 오셨네요. 포커스가 다시 진행 중입니다.",
-      "pausedToast": "포커스가 일시중지되었습니다. 준비되면 언제든 다시 시작하세요.",
-      "todaysSteps": "오늘의 단계",
-      "yourRoadmap": "나의 로드맵",
-      "start": "시작",
-      "dayLabel": "{{day}}일차",
-      "slots": {
-        "rightNow": "지금",
-        "laterToday": "오늘 이따가",
-        "thisAfternoon": "오늘 오후",
-        "tonight": "오늘 밤",
-        "alsoToday": "오늘 중에"
-      },
-      "fallbackStepsNote": "계획을 불러오는 동안 표시되는 제안입니다 — 여기서는 완료 체크가 되지 않습니다.",
-      "markDone": "완료로 표시",
-      "stepsAlsoOnDashboard": "오늘의 포커스에서 오늘의 모든 단계 보기 →"
     }
   },
   "journalNewEntryPage": {
@@ -2504,7 +2278,6 @@
     "completed": "완료됨",
     "steadySteps": "꾸준한 단계",
     "yourFocus": "당신의 집중 (당신의 장기 계획): {{label}}",
-    "seeGoalProgress": "목표 진행 상황 보기 →",
     "donePrefix": "완료",
     "next": "다음",
     "refresh": "새로 고침",
@@ -3250,13 +3023,6 @@
       "disclaimer": "이 영수증은 본인의 보험사에 제출하기 위해 제공됩니다. Theralink는 청구를 제출하거나 환급을 보장하지 않습니다."
     },
     "fetchError": "영수증을 불러올 수 없습니다. 다시 시도해 주세요."
-  },
-  "wellbeingBand": {
-    "struggling": "힘든 상태",
-    "gettingBy": "그럭저럭 지내는 중",
-    "doingWell": "잘 지내는 중",
-    "legend100": "이 0–100 척도에서: 0–39는 힘든 상태 · 40–69는 그럭저럭 지내는 중 · 70–100은 잘 지내는 중입니다.",
-    "legend10": "이 0–10 척도에서: 4 미만은 힘든 상태 · 4–6은 그럭저럭 지내는 중 · 7 이상은 잘 지내는 중입니다."
   },
   "intakeForm": {
     "title": "접수 양식",

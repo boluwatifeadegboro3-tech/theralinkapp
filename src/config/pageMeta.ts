@@ -20,7 +20,6 @@ export const PAGE_META = {
   emergencyCalm: seo('emergencyCalm'),
   supportChat: seo('supportChat'),
   profile: seo('profile'),
-  questionnaire: seo('questionnaire'),
   onboarding: seo('onboarding'),
   journal: seo('journal'),
   reflections: seo('reflections'),

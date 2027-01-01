@@ -504,10 +504,6 @@
       "label": "Ìtẹ̀síwájú ọ̀sẹ̀ọ̀sẹ̀",
       "description": "Ìwòye òwúrọ̀ Ọjọ́ Sunday ti bí ọ̀sẹ̀ rẹ ti lọ."
     },
-    "focusReminders": {
-      "label": "Àwọn ìfitónilétí àfojúsùn",
-      "description": "Nígbà tí àfojúsùn tí o yàn bá dé òpin àkókò rẹ."
-    },
     "toasts": {
       "notEnabledTitle": "Àwọn ìfitónilétí kò ṣí",
       "blockedDescription": "Ẹ̀rọ aṣàwárí rẹ ń dí àwọn ìfitónilétí fún Theralink lọ́wọ́. O lè gba wọ́n láàyè nínú àwọn ètò ẹ̀rọ aṣàwárí rẹ.",

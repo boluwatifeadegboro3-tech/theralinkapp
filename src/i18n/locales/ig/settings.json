@@ -504,10 +504,6 @@
       "label": "Ọganihu kwa izu",
       "description": "Nlele ụtụtụ Sọndee banyere otu izu gị siri aga."
     },
-    "focusReminders": {
-      "label": "Ncheta ilekwasị anya",
-      "description": "Mgbe ilekwasị anya ị họọrọ rutere ọgwụgwụ oge ya."
-    },
     "toasts": {
       "notEnabledTitle": "Agbanyeghị ọkwa",
       "blockedDescription": "Njem ịntanetị gị na-egbochi ọkwa maka Theralink. Ị nwere ike ikwenye ha na ntọala njem ịntanetị gị.",

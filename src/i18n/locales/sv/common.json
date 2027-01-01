@@ -265,20 +265,6 @@
     "linkGetHelp": "Krisstöd",
     "linkAllLegal": "Alla juridiska sidor"
   },
-  "questionnaire": {
-    "somethingElse": "Något annat...",
-    "tellUsMore": "Berätta mer...",
-    "selectAllThatApply": "Välj alla som stämmer",
-    "continueToSignUp": "Fortsätt till registrering",
-    "applyAsTherapist": "Ansök som terapeut",
-    "continue": "Fortsätt",
-    "skip": "Hoppa över",
-    "stepOf": "{{current}} av {{total}}",
-    "professionalPath": "Du är på den professionella vägen. vi ställer in dig som terapeut",
-    "alreadyHaveAccount": "Har du redan ett konto? Logga in",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Föregående steg"
-  },
   "aria": {
     "sendFeedback": "Skicka feedback",
     "dismissInstallPrompt": "Avvisa installationsuppmaning",
@@ -372,10 +358,6 @@
     "profile": {
       "title": "Din profil och dina inställningar",
       "description": "Hantera dina kontoinställningar, preferenser, mål och integritetsalternativ."
-    },
-    "questionnaire": {
-      "title": "Vi vill lära känna dig",
-      "description": "Svara på några frågor för att hjälpa oss anpassa din Theralink-upplevelse."
     },
     "onboarding": {
       "title": "Välkommen till Theralink",
@@ -799,57 +781,6 @@
       "perMonth": "/månad",
       "gbp": "Priser i GBP. Avsluta när du vill.",
       "clientsFree": "Klienter betalar aldrig för att ansluta till dig, checka in, göra dina övningar eller skriva till dig. Sessionsarvodet bestämmer du."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Vad beskriver dig bäst?",
-      "therapist": "Jag är terapeut eller kliniker",
-      "counsellor": "Jag är rådgivare eller psykolog",
-      "coach": "Jag är coach eller välmåendeprofessional",
-      "client": "Jag är en klient som söker stöd",
-      "organisation": "Jag representerar en klinik eller organisation",
-      "exploring": "Bara utforskar Theralink"
-    },
-    "clientGoals": {
-      "question": "Vad för dig till Theralink?",
-      "anxiety": "Ångest och oro",
-      "stress": "Stress och utbrändhet",
-      "depression": "Nedstämdhet eller depression",
-      "relationships": "Relationsutmaningar",
-      "self_worth": "Självvärde och självförtroende",
-      "trauma": "Trauma och tidigare händelser",
-      "life_change": "Livsövergångar och förändring",
-      "general": "Allmän psykisk hälsa"
-    },
-    "clientPreference": {
-      "question": "Vilken typ av stöd söker du?",
-      "therapist": "Arbeta med en terapeut eller rådgivare",
-      "self_guided": "Egenstyrda verktyg och övningar",
-      "peer_support": "Kamratstöd och gruppcirklar",
-      "ai_companion": "AI-drivna incheckningar och chattstöd",
-      "not_sure": "Inte säker ännu. Jag utforskar"
-    },
-    "therapistGoals": {
-      "question": "Vad hoppas du att Theralink hjälper med?",
-      "client_engagement": "Förbättra klientengagemang och resultat",
-      "session_prep": "Snabbare sessionsförberedelse och anteckningar",
-      "emotional_support": "Tillhandahålla verktyg för känsloreglering till klienter",
-      "between_sessions": "Stödja klienter mellan sessioner",
-      "group_work": "Driva grupperapi eller cirklar",
-      "marketplace": "Nå nya klienter genom marknadsplatsen"
-    },
-    "therapistPreference": {
-      "question": "Hur arbetar du huvudsakligen?",
-      "solo": "Enskild privatpraktik",
-      "clinic": "Klinik eller grupppraktik",
-      "organisation": "Organisation eller medarbetarvälmående",
-      "remote": "Helt på distans / telehälsa"
-    },
-    "context": {
-      "question": "Något du vill att vi ska veta innan du börjar?",
-      "placeholder": "Valfritt. dela något som hjälper oss att anpassa din upplevelse.",
-      "therapistPlaceholder": "Valfritt. berätta om din praktik, klientbas eller mål."
     }
   },
   "lensToggle": {

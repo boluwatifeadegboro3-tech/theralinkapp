@@ -1329,47 +1329,6 @@
       "times": "{{count}} kertaa",
       "recently": "{{count}} viime aikoina"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Kokonaishyvinvointi",
-      "basedOn": "Perustuu {{count}} tilannekatsaukseen ajalta {{label}}.",
-      "basedOnWithPrevious": "Perustuu {{count}} tilannekatsaukseen ajalta {{label}} verrattuna {{previousCount}} sitä edeltäneeseen.",
-      "lowDataNote": "Perustuu {{count}} tilannekatsaukseen. Tämä ei välttämättä vielä näytä luotettavaa suuntausta.",
-      "improving": "Paranemassa",
-      "needsAttention": "Vaatii huomiota",
-      "stable": "Vakaa",
-      "footNote": "Päivät ilman tilannekatsausta näytetään merkinnällä \"Ei kirjattua tilannekatsausta\". Ei koskaan nollana. Jokainen alue käyttää samaa asteikkoa 0–10, jossa suurempi on parempi, myös stressissä.",
-      "comparing": "Verrataan jaksoa {{label}} jaksoon {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Asiat ovat menossa parempaan suuntaan kuin jaksolla {{previousLabel}}.",
-        "needsAttention": "Jotkin alueet ovat olleet vaikeampia kuin jaksolla {{previousLabel}}.",
-        "mixed": "Jotkin alueet ovat nousussa, toiset laskussa.",
-        "stable": "Pysynyt vakaana jaksoon {{previousLabel}} verrattuna.",
-        "default": "Jatka tilannekatsausten tekemistä. Muutaman päivän päästä voimme näyttää todellisen vertailun."
-      }
-    },
-    "timeframes": {
-      "choose": "Valitse aikaväli",
-      "7d": {
-        "label": "7 päivää",
-        "job": "Mitä tapahtuu nyt",
-        "previousLabel": "edelliset 7 päivää"
-      },
-      "30d": {
-        "label": "30 päivää",
-        "job": "Edistynkö",
-        "previousLabel": "edelliset 30 päivää"
-      },
-      "90d": {
-        "label": "90 päivää",
-        "job": "Onko muutos pysyvä",
-        "previousLabel": "edelliset 90 päivää"
-      },
-      "6m": {
-        "label": "6 kuukautta",
-        "job": "Mitä olen oppinut",
-        "previousLabel": "edelliset 6 kuukautta"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Kokonaishyvinvointi",
@@ -1637,31 +1596,6 @@
         "settled": "Sait itsesi rauhoittumaan vaikean hetken jälkeen.",
         "run": "Pisin yhtäjaksoinen paikalla olosi on {{count}} päivää peräkkäin."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Hyvinvointi",
-      "metaDescriptionFallback": "Miten tämä hyvinvointisi osa-alue on muuttumassa.",
-      "rightNow": "Juuri nyt",
-      "trend": "Suuntaus",
-      "higherIsBetter": "Korkeampi on aina parempi",
-      "avg": "ka.",
-      "needTwoOrMore": "Kaksi tai useampi tilannekatsaus tällä jaksolla piirtää viivan tähän.",
-      "noCheckInRecorded": "Ei kirjattua tilannekatsausta",
-      "daysRecorded_one": "{{count}} päivä kirjattu {{total}} päivästä. Aukot tarkoittavat \"Ei kirjattua tilannekatsausta\", eivät nollaa.",
-      "daysRecorded_other": "{{count}} päivää kirjattu {{total}} päivästä. Aukot tarkoittavat \"Ei kirjattua tilannekatsausta\", eivät nollaa.",
-      "whatChanged": "Mikä muuttui",
-      "nowLine": "Nyt: keskiarvo {{value}} ajalta {{label}}.",
-      "beforeLine": "Ennen: {{value}} ajalta {{label}}.",
-      "notEnoughData": "ei tarpeeksi tietoja",
-      "noRecord": "ei merkintää",
-      "yourDays": "Päiväsi",
-      "betterDays": "Paremmat päivät",
-      "inBetween": "Siltä väliltä",
-      "difficultDays": "Vaikeat päivät",
-      "howWeCalculated": "Miten laskimme tämän",
-      "scaleExplainer": "Kaikki sijoitetaan asteikolle 0–10, jossa suurempi on parempi, joten stressi käännetään ja vastaukset asteikolla 1–5 kerrotaan kahdella. Saman päivän useat tilannekatsaukset keskiarvoistetaan yhdeksi pisteeksi.",
-      "directionExplainer": "Suunta vertaa jaksoa {{label}} jaksoon {{previousLabel}}. Vähintään puolen pisteen muutos lasketaan liikkeeksi; pienempi muutos katsotaan vakaaksi. Alle kolmen kirjatun päivän kohdalla näytetään \"Vielä oppimassa\" arvauksen sijaan.",
-      "dayScoreExplainer": "Paremmat päivät ovat pisteiltään 7 tai yli, vaikeat päivät alle 4."
     }
   },
   "appTour": {
@@ -1870,166 +1804,6 @@
       "clientContinuity": "Avaa asiakas nähdäksesi hänen jakamansa alkuhaastattelun, tilannekatsaukset ja kirjoitukset. Valmistaudu istuntoihin, pidä yksityisiä muistiinpanoja ja lähetä sopivia kotitehtäviä hänen työtilastaan. Vain suostumuksella annetut tiedot ovat saatavilla.",
       "billingHubTitle": "Laskutus ja vakuutuskuitit",
       "billingHubBody": "Yhdistä Stripe vastaanottaaksesi istuntojen korttimaksuja, lisää kuittitietosi ja esikatsele tai lataa vakuutuskuitteja. Asiakkaat löytävät omat istuntokuittinsa kohdasta Oma terapeutti. Vakuutuskuitti ei ole korvaushakemus eikä lupaus korvauksesta."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Tuntea oloni vakaammaksi päivästä toiseen",
-      "fewerDifficultDays": "Saada vähemmän vaikeita päiviä",
-      "handleBetter": "Selviytyä paremmin, kun se iskee",
-      "understandTrigger": "Ymmärtää, mikä sen laukaisee"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Saada enemmän päiviä, jotka tuntuvat ihan hyviltä tai paremmilta",
-        "noticeMoodsEarly": "Huomata matalat mielialat aiemmin ja reagoida niihin",
-        "enjoyableThing": "Tehdä useimpina päivinä yhden asian, josta nautin",
-        "lessFlatEvenings": "Tuntea oloni vähemmän lattealta iltaisin"
-      },
-      "stress": {
-        "catchOverwhelm": "Huomata kuormittuminen ennen kuin se kierteytyy",
-        "switchOffAfterWork": "Päästä irti töistä tai opiskelusta niiden jälkeen",
-        "lessTenseBody": "Tuntea kehoni vähemmän jännittyneeksi",
-        "handleBusyDays": "Selviytyä kiireisistä päivistä sulkeutumatta"
-      },
-      "energy": {
-        "throughAfternoon": "Selvitä iltapäivästä romahtamatta",
-        "wakeWithMore": "Herätä vähän suuremmilla voimavaroilla",
-        "paceMyDay": "Tahdittaa päiväni niin, etten käy tyhjillä",
-        "moveBodyABit": "Liikuttaa kehoani vähän useimpina päivinä"
-      },
-      "sleep": {
-        "fallAsleepEasier": "Nukahtaa ilman laukkaavia ajatuksia",
-        "wakeMoreRested": "Herätä levänneempänä",
-        "steadierBedtime": "Pitää säännöllisempi nukkumaanmenoaika",
-        "backToSleep": "Saada uudelleen unta, kun herään yöllä"
-      },
-      "emotional": {
-        "calmDownFaster": "Rauhoittua nopeammin, kun tunteet iskevät voimalla",
-        "nameMyFeelings": "Nimetä tunteeni sen sijaan, että ne vievät mukanaan",
-        "reactLessChoice": "Reagoida vähemmän ja valita reaktioni useammin",
-        "feelSteadierDayToDay": "Tuntea oloni vakaammaksi päivästä toiseen"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14 päivää",
-        "blurb": "Lyhyt kokeilu"
-      },
-      "days30": {
-        "label": "30 päivää",
-        "blurb": "Tarpeeksi aikaa todellisen muutoksen näkemiseen"
-      },
-      "days90": {
-        "label": "90 päivää",
-        "blurb": "Hitaasti etenevälle asialle"
-      }
-    },
-    "suggestStatementTemplate": "Haluan {{outcome}} ({{area}}).",
-    "suggestStatementCustomTemplate": "{{outcome}}, tulevien viikkojen aikana.",
-    "new": {
-      "title": "Valitse painopisteesi",
-      "description": "Valitse yksi hyvinvoinnin osa-alue, jonka parissa työskennellä, sekä aikaväli ja lähtökohta.",
-      "saved": "Painopisteesi on asetettu",
-      "saveFailed": "Emme voineet tallentaa sitä. Yritä uudelleen.",
-      "intro": "Yksi alue kerrallaan. Kirjaamme, mistä lähdet liikkeelle tänään, jotta lopussa näet, mikä todella muuttui.",
-      "step1": "1. Minkä parissa haluat työskennellä?",
-      "suggestedFromCheckIns": "Ehdotettu viimeaikaisten tilannekatsaustesi perusteella.",
-      "suggested": "ehdotettu",
-      "step2": "2. Miltä parempi näyttäisi?",
-      "step3": "3. Tavoitteesi omin sanoin",
-      "leaveBlank": "Kirjoita tämä itse. Muokkaa sitä haluamallasi tavalla tai jätä tyhjäksi käyttääksesi alla olevaa ehdotusta.",
-      "step3b": "Kerro arjestasi",
-      "contextWhy": "Tämän ympärille rakennamme päivittäiset askeleesi. Mitä enemmän todellisia yksityiskohtia, sitä hyödyllisempiä ne ovat.",
-      "contextPlaceholder": "Miltä tavallinen päiväsi näyttää? Rutiinisi, mikä siinä on vaikeaa, mitä olet jo kokeillut...",
-      "step4": "4. Kuinka kauan?",
-      "startingPoint": "Lähtökohtasi",
-      "baselineKnown": "Viimeisten 30 päiväsi aikana alueen {{area}} keskiarvo on {{value}}/10. Tällä asteikolla korkeampi on aina parempi alueesta riippumatta. Tähän vertaamme.",
-      "baselineUnknown": "Meillä ei ole vielä tarpeeksi tilannekatsauksia lähtökohdan asettamiseen alueelle {{area}}. Kirjaamme sen heti, kun teet tilannekatsauksen.",
-      "settingFocus": "Asetetaan painopistettäsi…",
-      "startFocus": "Aloita tämä painopiste",
-      "customDuration": "Mukautettu",
-      "customDurationBlurb": "Valitse oma päivien määrä",
-      "customDurationHelp": "7–365 päivää",
-      "writeYourOwnOutcome": "Kirjoita oma",
-      "customOutcomePlaceholder": "Miltä parempi todella näyttäisi sinulle?",
-      "unsavedWhat": "aloittamasi tavoite"
-    },
-    "active": {
-      "title": "Painopisteesi",
-      "description": "Seuraa sitä yhtä hyvinvoinnin osa-aluetta, jonka valitsit työstettäväksi.",
-      "extended": "Painopistettä jatkettu",
-      "closed": "Painopiste suljettu. Voit valita uuden milloin tahansa.",
-      "nothingInFocus": "Ei painopistettä juuri nyt",
-      "nothingInFocusBody": "Valitse yksi hyvinvointisi osa-alue, jonka parissa työskennellä. Kirjaamme, mistä lähdet liikkeelle, ja näytämme sitten, mikä muuttuu.",
-      "chooseYourFocus": "Valitse painopisteesi",
-      "dayOf": "Päivä {{day}}/{{total}}",
-      "timeframeUp": "Aikasi on täynnä. On aika katsoa taaksepäin.",
-      "daysToGo_one": "{{count}} päivä jäljellä.",
-      "daysToGo_other": "{{count}} päivää jäljellä.",
-      "againstStartingPoint": "Verrattuna lähtökohtaasi",
-      "scaleExplainer": "Jokainen alue pisteytetään asteikolla 0–10, jossa korkeampi on aina parempi. Myös stressi, jossa rauhallisempi olo nostaa lukua.",
-      "notEnoughToCompare": "Ei vielä tarpeeksi tilannekatsauksia vertailuun. Jatka tilannekatsauksia, niin tämä täyttyy itsestään.",
-      "nowVsStarted": "{{area}}: nyt {{now}}, aloittaessasi {{started}}",
-      "aboutTheSame": "Toistaiseksi suunnilleen sama. Se on alussa normaalia.",
-      "better": "{{amount}} parempi kuin aloittaessasi.",
-      "harder": "{{amount}} vaikeampi kuin aloittaessasi.",
-      "sinceStartedCount_one": "Perustuu {{count}} tilannekatsaukseen aloittamisesi jälkeen.",
-      "sinceStartedCount_other": "Perustuu {{count}} tilannekatsaukseen aloittamisesi jälkeen.",
-      "seeTheDetail": "Katso tiedot",
-      "whatWeAreLearning": "Mitä olemme oppimassa",
-      "allYourInsights": "Katso lisää Edistymisessä",
-      "todaysSupport": "Tämän päivän tuki",
-      "todaysSupportBody": "Päivittäinen painopisteesi valitsee jo askeleet sen perusteella, miten olet voinut. Kaikki, minkä suoritat täällä, lasketaan tähän tavoitteeseen.",
-      "goToTodaysFocus": "Siirry tämän päivän painopisteeseen",
-      "yourReview": "Arviosi",
-      "endThisEarly": "Lopeta tämä aikaisemmin",
-      "howDidItGo": "Miten meni? Kaikki, mitä kirjoitat tähän, pysyy vain sinun tiedossasi.",
-      "reviewPlaceholder": "Mikä muuttui? Mikä auttoi?",
-      "keepGoing": "Jatka",
-      "newFocus": "Uusi painopiste",
-      "takeABreak": "Pidä tauko",
-      "earlierFocuses": "Aiemmat painopisteet",
-      "earlierFocusesCount_one": "Aiemmat painopisteet ({{count}})",
-      "earlierFocusesCount_other": "Aiemmat painopisteet ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}}–{{ended}}",
-      "deleteFocus": "Poista tämä painopiste",
-      "confirmDelete": "Poistetaanko tämä aiempi painopiste? Tätä ei voi kumota.",
-      "deleteFailed": "Emme voineet poistaa sitä. Yritä uudelleen.",
-      "pastAim": "Tavoite: {{outcome}}",
-      "pastLength": "Kesto: {{count}} päivää",
-      "pastStartingPoint": "Lähtökohta: {{value}}/10",
-      "pastStartingPointUnknown": "Lähtökohta: ei kirjattu",
-      "pastReview": "Arviosi: {{note}}",
-      "yourSchedule": "Aikataulusi",
-      "checkpoints": {
-        "checkin": "Tilannekatsaus",
-        "midpoint": "Puoliväli",
-        "review": "Arvio"
-      },
-      "checkpointBlurbs": {
-        "checkin": "Lyhyt hetki huomata, miten on tähän mennessä mennyt.",
-        "midpoint": "Olet puolivälissä. Hyvä hetki katsoa, miten olet edennyt tähän mennessä.",
-        "review": "Aikasi päättyy tähän. On aika katsoa rehellisesti taaksepäin."
-      },
-      "youAreHere": "Olet tässä",
-      "checkpointDay": "Päivä {{count}}",
-      "resumed": "Tervetuloa takaisin. Painopisteesi on taas käynnissä.",
-      "pausedToast": "Painopisteesi on tauolla. Jatka, kun olet valmis.",
-      "todaysSteps": "Tämän päivän askeleet",
-      "stepsAlsoOnDashboard": "Katso kaikki tämän päivän askeleet Tämän päivän painopisteessä →",
-      "fallbackStepsNote": "Nämä ovat ehdotuksia sillä aikaa, kun seurattu suunnitelmasi latautuu. Niitä ei voi merkitä tehdyiksi täällä.",
-      "yourRoadmap": "Tiekarttasi",
-      "start": "Aloita",
-      "markDone": "Merkitse tehdyksi",
-      "dayLabel": "Päivä {{day}}",
-      "slots": {
-        "rightNow": "Juuri nyt",
-        "laterToday": "Myöhemmin tänään",
-        "thisAfternoon": "Tänä iltapäivänä",
-        "tonight": "Tänä iltana",
-        "alsoToday": "Myös tänään"
-      }
     }
   },
   "therapistSuggestionCard": {
@@ -2553,7 +2327,6 @@
     "completed": "Suoritettu",
     "steadySteps": "Vakauttavat askeleet",
     "yourFocus": "Painopisteesi (pidempi suunnitelmasi): {{label}}",
-    "seeGoalProgress": "Katso tavoitteesi edistyminen →",
     "donePrefix": "Valmis",
     "next": "Seuraava",
     "subtitleEmpty": "Lyhyitä askelia, jotka on tehty sinulle joka päivä.",
@@ -3252,13 +3025,6 @@
       "paymentStatus": "Maksun tila",
       "disclaimer": "Tämä kuitti toimitetaan omaa vakuutuskorvaushakemustasi varten. Theralink ei lähetä korvaushakemuksia eikä takaa korvausta."
     }
-  },
-  "wellbeingBand": {
-    "struggling": "Vaikeaa",
-    "gettingBy": "Pärjäilen",
-    "doingWell": "Voin hyvin",
-    "legend100": "Tällä asteikolla 0–100: 0–39 vaikeaa · 40–69 pärjäilen · 70–100 voin hyvin.",
-    "legend10": "Tällä asteikolla 0–10: alle 4 vaikeaa · 4–6 pärjäilen · 7 ja yli voin hyvin."
   },
   "intakeForm": {
     "title": "Alkuhaastattelulomake",

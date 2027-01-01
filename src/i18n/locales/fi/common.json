@@ -265,20 +265,6 @@
     "linkGetHelp": "Kriisituki",
     "linkAllLegal": "Kaikki juridiset sivut"
   },
-  "questionnaire": {
-    "somethingElse": "Jokin muu...",
-    "tellUsMore": "Kerro meille lisää...",
-    "selectAllThatApply": "Valitse kaikki, jotka sopivat",
-    "continueToSignUp": "Jatka rekisteröitymiseen",
-    "applyAsTherapist": "Hae terapeutiksi",
-    "continue": "Jatka",
-    "skip": "Ohita",
-    "stepOf": "{{current}}/{{total}}",
-    "professionalPath": "Olet ammattilaispolulla. otamme sinut mukaan terapeuttina",
-    "alreadyHaveAccount": "Onko sinulla jo tili? Kirjaudu sisään",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Edellinen vaihe"
-  },
   "aria": {
     "sendFeedback": "Lähetä palautetta",
     "dismissInstallPrompt": "Hylkää asennuskehote",
@@ -372,10 +358,6 @@
     "profile": {
       "title": "Profiilisi ja asetukset",
       "description": "Hallinnoi tilisi asetuksia, mieltymyksiä, tavoitteita ja tietosuojavaihtoehtoja."
-    },
-    "questionnaire": {
-      "title": "Tutustutaan sinuun",
-      "description": "Vastaa muutamaan kysymykseen, jotta voimme personoida Theralink-kokemuksesi."
     },
     "onboarding": {
       "title": "Tervetuloa Theralinkiin",
@@ -799,57 +781,6 @@
       "perMonth": "/kk",
       "gbp": "Hinnat Englannin punnissa (GBP). Voit perua milloin tahansa.",
       "clientsFree": "Asiakkaat eivät koskaan maksa liittymisestä, tilannekatsauksista, harjoituksistasi tai viesteistä sinulle. Istuntomaksut päätät sinä."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Mikä kuvaa sinua parhaiten?",
-      "therapist": "Olen terapeutti tai kliinikko",
-      "counsellor": "Olen neuvonantaja tai psykologi",
-      "coach": "Olen valmentaja tai hyvinvointialan ammattilainen",
-      "client": "Olen asiakas, joka etsii tukea",
-      "organisation": "Edustan klinikkaa tai organisaatiota",
-      "exploring": "Tutustun vain Theralinkiin"
-    },
-    "clientGoals": {
-      "question": "Mikä tuo sinut Theralinkiin?",
-      "anxiety": "Ahdistus ja huoli",
-      "stress": "Stressi ja loppuunpalaminen",
-      "depression": "Alavireisyys tai masennus",
-      "relationships": "Ihmissuhdehaasteet",
-      "self_worth": "Itsearvostus ja itseluottamus",
-      "trauma": "Trauma ja menneet tapahtumat",
-      "life_change": "Elämänmuutokset ja -siirtymät",
-      "general": "Yleinen mielen hyvinvointi"
-    },
-    "clientPreference": {
-      "question": "Millaista tukea etsit?",
-      "therapist": "Työskentely terapeutin tai neuvonantajan kanssa",
-      "self_guided": "Itseohjautuvat työkalut ja harjoitukset",
-      "peer_support": "Vertaistuki ja ryhmäpiirit",
-      "ai_companion": "Tekoälypohjaiset tilannekatsaukset ja chat-tuki",
-      "not_sure": "En ole varma vielä. Tutustun"
-    },
-    "therapistGoals": {
-      "question": "Missä toivot Theralinkin auttavan?",
-      "client_engagement": "Asiakkaiden sitoutumisen ja tulosten parantaminen",
-      "session_prep": "Nopeampi istuntojen valmistelu ja muistiinpanot",
-      "emotional_support": "Tunteiden säätelytyökalujen tarjoaminen asiakkaille",
-      "between_sessions": "Asiakkaiden tukeminen istuntojen välillä",
-      "group_work": "Ryhmäterapian tai piirien järjestäminen",
-      "marketplace": "Uusien asiakkaiden tavoittaminen markkinapaikan kautta"
-    },
-    "therapistPreference": {
-      "question": "Miten pääasiassa työskentelet?",
-      "solo": "Itsenäinen yksityisvastaanotto",
-      "clinic": "Klinikka tai ryhmävastaanotto",
-      "organisation": "Organisaatio tai työntekijöiden hyvinvointi",
-      "remote": "Täysin etänä / telehealth"
-    },
-    "context": {
-      "question": "Onko mitään, mitä haluaisit meidän tietävän ennen aloittamista?",
-      "placeholder": "Valinnainen. jaa mitä tahansa, joka auttaisi meitä personoimaan kokemuksesi.",
-      "therapistPlaceholder": "Valinnainen. kerro meille vastaanotostasi, asiakaskunnastasi tai tavoitteistasi."
     }
   },
   "lensToggle": {

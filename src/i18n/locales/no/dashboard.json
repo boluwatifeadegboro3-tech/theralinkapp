@@ -1329,47 +1329,6 @@
       "times": "{{count}} ganger",
       "recently": "{{count}} nylig"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "Generelt velvære",
-      "basedOn": "Basert på {{count}} innsjekkinger de siste {{label}}.",
-      "basedOnWithPrevious": "Basert på {{count}} innsjekkinger de siste {{label}}, sammenlignet med {{previousCount}} før det.",
-      "lowDataNote": "Basert på {{count}} innsjekkinger. Dette viser kanskje ikke en pålitelig trend ennå.",
-      "improving": "Forbedres",
-      "needsAttention": "Trenger oppmerksomhet",
-      "stable": "Stabilt",
-      "footNote": "Dager uten innsjekking vises som «Ingen innsjekking registrert». Aldri som null. Hvert område bruker den samme skalaen fra 0 til 10 der høyere er bedre, inkludert stress.",
-      "comparing": "Sammenligner de siste {{label}} med {{previousLabel}}.",
-      "overallSentence": {
-        "improving": "Ting går i en bedre retning enn {{previousLabel}}.",
-        "needsAttention": "Noen områder har vært tyngre enn {{previousLabel}}.",
-        "mixed": "Noen områder går opp, andre går ned.",
-        "stable": "Holder seg stabilt sammenlignet med {{previousLabel}}.",
-        "default": "Fortsett å sjekke inn. Noen dager til, så kan vi vise deg en ekte sammenligning."
-      }
-    },
-    "timeframes": {
-      "choose": "Velg en tidsperiode",
-      "7d": {
-        "label": "7 dager",
-        "job": "Hva som skjer nå",
-        "previousLabel": "de 7 dagene før"
-      },
-      "30d": {
-        "label": "30 dager",
-        "job": "Gjør jeg fremgang",
-        "previousLabel": "de 30 dagene før"
-      },
-      "90d": {
-        "label": "90 dager",
-        "job": "Varer endringen",
-        "previousLabel": "de 90 dagene før"
-      },
-      "6m": {
-        "label": "6 måneder",
-        "job": "Hva har jeg lært",
-        "previousLabel": "de 6 månedene før"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "Generelt velvære",
@@ -1637,31 +1596,6 @@
         "settled": "Du roet deg selv ned etter et vanskelig øyeblikk.",
         "run": "Din lengste rekke med å stille opp er {{count}} dager på rad."
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "Velvære",
-      "metaDescriptionFallback": "Hvordan denne delen av velværet ditt endrer seg.",
-      "rightNow": "Akkurat nå",
-      "trend": "Trend",
-      "higherIsBetter": "Høyere er alltid bedre",
-      "avg": "gj.sn.",
-      "needTwoOrMore": "To eller flere innsjekkinger i denne perioden tegner linjen her.",
-      "noCheckInRecorded": "Ingen innsjekking registrert",
-      "daysRecorded_one": "{{count}} dag registrert av {{total}}. Hull betyr «Ingen innsjekking registrert», ikke null.",
-      "daysRecorded_other": "{{count}} dager registrert av {{total}}. Hull betyr «Ingen innsjekking registrert», ikke null.",
-      "whatChanged": "Hva som endret seg",
-      "nowLine": "Nå: {{value}} i gjennomsnitt de siste {{label}}.",
-      "beforeLine": "Før: {{value}} over {{label}}.",
-      "notEnoughData": "ikke nok data",
-      "noRecord": "ingen registrering",
-      "yourDays": "Dagene dine",
-      "betterDays": "Bedre dager",
-      "inBetween": "Midt imellom",
-      "difficultDays": "Vanskelige dager",
-      "howWeCalculated": "Slik beregnet vi dette",
-      "scaleExplainer": "Alt plasseres på en skala fra 0 til 10 der høyere er bedre, så stress er snudd og svarene fra 1 til 5 er doblet. Flere innsjekkinger samme dag beregnes som gjennomsnitt til ett punkt.",
-      "directionExplainer": "Retningen sammenligner de siste {{label}} med {{previousLabel}}. En endring på et halvt poeng eller mer regnes som bevegelse; alt mindre behandles som stabilt. Færre enn tre registrerte dager viser «Lærer fortsatt» i stedet for en gjetning.",
-      "dayScoreExplainer": "Bedre dager har 7 eller høyere, vanskelige dager har under 4."
     }
   },
   "appTour": {
@@ -1870,166 +1804,6 @@
       "clientContinuity": "Åpne en klient for å se delt kartlegging, innsjekkinger og tekster. Forbered samtaler, før private notater og send relevante hjemmeoppgaver fra arbeidsområdet. Bare informasjon det er gitt samtykke til, er tilgjengelig.",
       "billingHubTitle": "Fakturering og superbills",
       "billingHubBody": "Koble til Stripe for å motta kortbetaling for samtaler, legg inn opplysningene til kvitteringene og forhåndsvis eller last ned superbills. Klienter finner sine egne kvitteringer for samtaler i Min terapeut. En superbill er ikke et forsikringskrav eller et løfte om refusjon."
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "Føle meg mer stabil fra dag til dag",
-      "fewerDifficultDays": "Ha færre vanskelige dager",
-      "handleBetter": "Håndtere det bedre når det kommer",
-      "understandTrigger": "Forstå hva som utløser det"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "Ha flere dager som føles ok eller bedre",
-        "noticeMoodsEarly": "Legge merke til lavt humør tidligere og respondere på det",
-        "enjoyableThing": "Gjøre én ting jeg liker de fleste dager",
-        "lessFlatEvenings": "Føle meg mindre flat om kveldene"
-      },
-      "stress": {
-        "catchOverwhelm": "Fange opp overveldelse før den spiraler",
-        "switchOffAfterWork": "Koble av etter jobb eller studier",
-        "lessTenseBody": "Føle meg mindre anspent i kroppen",
-        "handleBusyDays": "Håndtere travle dager uten å stenge av"
-      },
-      "energy": {
-        "throughAfternoon": "Komme gjennom ettermiddagen uten å kræsje",
-        "wakeWithMore": "Våkne med litt mer på tanken",
-        "paceMyDay": "Dosere dagen så jeg ikke går tom",
-        "moveBodyABit": "Bevege kroppen litt de fleste dager"
-      },
-      "sleep": {
-        "fallAsleepEasier": "Sovne uten at tankene raser",
-        "wakeMoreRested": "Våkne mer uthvilt",
-        "steadierBedtime": "Ha en mer stabil leggetid",
-        "backToSleep": "Sovne igjen når jeg våkner om natten"
-      },
-      "emotional": {
-        "calmDownFaster": "Roe meg raskere ned når følelsene slår hardt",
-        "nameMyFeelings": "Sette navn på det jeg føler i stedet for å bli revet med",
-        "reactLessChoice": "Reagere mindre og velge responsen min mer",
-        "feelSteadierDayToDay": "Føle meg mer stabil fra dag til dag"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14 dager",
-        "blurb": "Et kort eksperiment"
-      },
-      "days30": {
-        "label": "30 dager",
-        "blurb": "Nok tid til å se ekte endring"
-      },
-      "days90": {
-        "label": "90 dager",
-        "blurb": "For noe som endrer seg sakte"
-      }
-    },
-    "suggestStatementTemplate": "Jeg vil {{outcome}} når det gjelder {{area}}.",
-    "suggestStatementCustomTemplate": "{{outcome}}, i ukene som kommer.",
-    "new": {
-      "title": "Velg fokuset ditt",
-      "description": "Velg ett område av velværet ditt å jobbe med, med en tidsramme og et utgangspunkt.",
-      "saved": "Fokuset ditt er satt",
-      "saveFailed": "Vi kunne ikke lagre det. Vennligst prøv igjen.",
-      "intro": "Ett område om gangen. Vi registrerer hvor du starter fra i dag, så du til slutt kan se hva som faktisk endret seg.",
-      "step1": "1. Hva vil du jobbe med?",
-      "suggestedFromCheckIns": "Foreslått ut fra de nylige innsjekkingene dine.",
-      "suggested": "foreslått",
-      "step2": "2. Hvordan ville bedre se ut?",
-      "step3": "3. Målet ditt, med dine ord",
-      "leaveBlank": "Skriv dette selv. Rediger det som du vil, eller la det stå tomt for å bruke forslaget nedenfor.",
-      "step3b": "Fortell oss om hverdagen din",
-      "contextWhy": "Det er dette vi faktisk bygger de daglige stegene dine rundt. Jo flere virkelige detaljer, jo mer nyttige blir de.",
-      "contextPlaceholder": "Hvordan ser en vanlig dag ut for deg? Rutinen din, hva som er vanskelig med den, noe du allerede prøver...",
-      "step4": "4. Hvor lenge?",
-      "startingPoint": "Utgangspunktet ditt",
-      "baselineKnown": "De siste 30 dagene ligger {{area}} i gjennomsnitt på {{value}} av 10. På denne skalaen er høyere alltid bedre, uansett område. Det er dette vi sammenligner med.",
-      "baselineUnknown": "Vi har ikke nok innsjekkinger til å sette et utgangspunkt for {{area}} ennå. Vi registrerer ett så snart du sjekker inn.",
-      "settingFocus": "Setter fokuset ditt…",
-      "startFocus": "Start dette fokuset",
-      "customDuration": "Egendefinert",
-      "customDurationBlurb": "Velg ditt eget antall dager",
-      "customDurationHelp": "Mellom 7 og 365 dager",
-      "writeYourOwnOutcome": "Skriv ditt eget",
-      "customOutcomePlaceholder": "Hvordan ville bedre faktisk se ut for deg?",
-      "unsavedWhat": "målet du begynte på"
-    },
-    "active": {
-      "title": "Fokuset ditt",
-      "description": "Følg det ene velværeområdet du valgte å jobbe med.",
-      "extended": "Fokus forlenget",
-      "closed": "Fokus avsluttet. Du kan velge et nytt når du vil.",
-      "nothingInFocus": "Ingenting i fokus akkurat nå",
-      "nothingInFocusBody": "Velg ett område av velværet ditt å jobbe med. Vi registrerer hvor du starter fra, og viser deg så hva som endrer seg.",
-      "chooseYourFocus": "Velg fokuset ditt",
-      "dayOf": "Dag {{day}} av {{total}}",
-      "timeframeUp": "Tidsrammen din er ute. Tid for å se tilbake.",
-      "daysToGo_one": "{{count}} dag igjen.",
-      "daysToGo_other": "{{count}} dager igjen.",
-      "againstStartingPoint": "Sammenlignet med utgangspunktet ditt",
-      "scaleExplainer": "Hvert område får poeng fra 0 til 10 der høyere alltid er bedre. Selv stress, der det å føle seg roligere hever tallet.",
-      "notEnoughToCompare": "Ikke nok innsjekkinger ennå til å sammenligne. Fortsett å sjekke inn, så fylles dette ut av seg selv.",
-      "nowVsStarted": "{{area}}: {{now}} nå, {{started}} da du startet",
-      "aboutTheSame": "Omtrent det samme så langt. Det er normalt tidlig.",
-      "better": "{{amount}} bedre enn da du startet.",
-      "harder": "{{amount}} tyngre enn da du startet.",
-      "sinceStartedCount_one": "Basert på {{count}} innsjekking siden du startet.",
-      "sinceStartedCount_other": "Basert på {{count}} innsjekkinger siden du startet.",
-      "seeTheDetail": "Se detaljene",
-      "whatWeAreLearning": "Hva vi lærer",
-      "allYourInsights": "Se mer under Fremgang",
-      "todaysSupport": "Dagens støtte",
-      "todaysSupportBody": "Det daglige fokuset ditt velger allerede steg basert på hvordan du har hatt det. Alt du fullfører her teller mot dette målet.",
-      "goToTodaysFocus": "Gå til dagens fokus",
-      "yourReview": "Din gjennomgang",
-      "endThisEarly": "Avslutt dette tidlig",
-      "howDidItGo": "Hvordan gikk det? Det du skriver her forblir privat for deg.",
-      "reviewPlaceholder": "Hva endret seg? Hva hjalp?",
-      "keepGoing": "Fortsett",
-      "newFocus": "Nytt fokus",
-      "takeABreak": "Ta en pause",
-      "earlierFocuses": "Tidligere fokus",
-      "earlierFocusesCount_one": "Tidligere fokus ({{count}})",
-      "earlierFocusesCount_other": "Tidligere fokus ({{count}})",
-      "earlierFocusMeta": "{{area}} · {{started}} til {{ended}}",
-      "deleteFocus": "Slett dette fokuset",
-      "confirmDelete": "Slette dette tidligere fokuset? Dette kan ikke angres.",
-      "deleteFailed": "Vi kunne ikke slette det. Vennligst prøv igjen.",
-      "pastAim": "Mål: {{outcome}}",
-      "pastLength": "Lengde: {{count}} dager",
-      "pastStartingPoint": "Utgangspunkt: {{value}}/10",
-      "pastStartingPointUnknown": "Utgangspunkt: ikke registrert",
-      "pastReview": "Din gjennomgang: {{note}}",
-      "yourSchedule": "Timeplanen din",
-      "checkpoints": {
-        "checkin": "Innsjekking",
-        "midpoint": "Halvveis",
-        "review": "Gjennomgang"
-      },
-      "checkpointBlurbs": {
-        "checkin": "Et raskt øyeblikk for å legge merke til hvordan det går så langt.",
-        "midpoint": "Du er halvveis. Et godt tidspunkt for å se på bevegelsen så langt.",
-        "review": "Tidsrammen din slutter her. Tid for et ærlig tilbakeblikk."
-      },
-      "youAreHere": "Du er her",
-      "checkpointDay": "Dag {{count}}",
-      "resumed": "Velkommen tilbake. Fokuset ditt er i gang igjen.",
-      "pausedToast": "Fokuset ditt er satt på pause. Fortsett når du er klar.",
-      "todaysSteps": "Dagens steg",
-      "stepsAlsoOnDashboard": "Se alle dagens steg i Dagens fokus →",
-      "fallbackStepsNote": "Dette er forslag mens planen din lastes. De krysses ikke av her.",
-      "yourRoadmap": "Veikartet ditt",
-      "start": "Kom i gang",
-      "markDone": "Marker som ferdig",
-      "dayLabel": "Dag {{day}}",
-      "slots": {
-        "rightNow": "Akkurat nå",
-        "laterToday": "Senere i dag",
-        "thisAfternoon": "I ettermiddag",
-        "tonight": "I kveld",
-        "alsoToday": "Også i dag"
-      }
     }
   },
   "therapistSuggestionCard": {
@@ -2553,7 +2327,6 @@
     "completed": "Fullført",
     "steadySteps": "Stødige steg",
     "yourFocus": "Fokuset ditt (den lengre planen din): {{label}}",
-    "seeGoalProgress": "Se fremgangen mot målet ditt →",
     "donePrefix": "Ferdig",
     "next": "Neste",
     "subtitleEmpty": "Korte steg laget for deg hver dag.",
@@ -3252,13 +3025,6 @@
       "paymentStatus": "Betalingsstatus",
       "disclaimer": "Denne kvitteringen er gitt for din egen innsending av refusjonskrav til forsikringsselskapet ditt. Theralink sender ikke inn krav og garanterer ikke refusjon."
     }
-  },
-  "wellbeingBand": {
-    "struggling": "Sliter",
-    "gettingBy": "Klarer meg",
-    "doingWell": "Har det bra",
-    "legend100": "På denne skalaen fra 0 til 100: 0–39 sliter · 40–69 klarer meg · 70–100 har det bra.",
-    "legend10": "På denne skalaen fra 0 til 10: under 4 sliter · 4–6 klarer meg · 7 og over har det bra."
   },
   "intakeForm": {
     "title": "Inntaksskjema",

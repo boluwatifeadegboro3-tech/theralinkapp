@@ -430,10 +430,6 @@
       "label": "Cotygodniowe postępy",
       "description": "Niedzielny poranny przegląd tego, jak minął Twój tydzień."
     },
-    "focusReminders": {
-      "label": "Przypomnienia o skupieniu",
-      "description": "Gdy wybrane przez Ciebie skupienie dobiega końca swoich ram czasowych."
-    },
     "toasts": {
       "notEnabledTitle": "Powiadomienia nie są włączone",
       "blockedDescription": "Twoja przeglądarka blokuje powiadomienia dla Theralink. Możesz je zezwolić w ustawieniach przeglądarki.",

@@ -265,20 +265,6 @@
     "linkGetHelp": "危機支援",
     "linkAllLegal": "所有法律頁面"
   },
-  "questionnaire": {
-    "somethingElse": "其他...",
-    "tellUsMore": "請告訴我們更多...",
-    "selectAllThatApply": "選擇所有適用項",
-    "continueToSignUp": "繼續註冊",
-    "applyAsTherapist": "申請成為治療師",
-    "continue": "繼續",
-    "skip": "跳過",
-    "stepOf": "{{current}} / {{total}}",
-    "professionalPath": "你選擇了專業人士的路徑，我們會為你設定治療師帳戶",
-    "alreadyHaveAccount": "已經有帳戶了？登入",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "上一步"
-  },
   "aria": {
     "sendFeedback": "傳送反饋",
     "dismissInstallPrompt": "關閉安裝提示",
@@ -372,10 +358,6 @@
     "profile": {
       "title": "你的個人資料與設定",
       "description": "管理你的帳戶設定、偏好、目標和隱私選項。"
-    },
-    "questionnaire": {
-      "title": "瞭解你",
-      "description": "回答幾個問題，幫助我們為你個人化Theralink的體驗。"
     },
     "onboarding": {
       "title": "歡迎來到Theralink",
@@ -799,57 +781,6 @@
       "perMonth": "／月",
       "gbp": "價格以英鎊計。可隨時取消。",
       "clientsFree": "客戶加入、打卡、做你安排的練習或傳訊息給你都不用付費。療程費用由你自己決定。"
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "以下哪項最能描述你？",
-      "therapist": "我是治療師或臨床工作者",
-      "counsellor": "我是心理諮詢師或心理學家",
-      "coach": "我是教練或健康顧問",
-      "client": "我是正在尋求支援的客戶",
-      "organisation": "我代表一家診所或機構",
-      "exploring": "只是來了解一下Theralink"
-    },
-    "clientGoals": {
-      "question": "是什麼讓你來到Theralink？",
-      "anxiety": "焦慮與擔憂",
-      "stress": "壓力與倦怠",
-      "depression": "情緒低落或抑鬱",
-      "relationships": "人際關係困擾",
-      "self_worth": "自我價值與自信",
-      "trauma": "創傷與過往經歷",
-      "life_change": "人生轉變與變化",
-      "general": "整體心理健康"
-    },
-    "clientPreference": {
-      "question": "你在尋找哪種支援？",
-      "therapist": "與治療師或諮詢師合作",
-      "self_guided": "自助工具與練習",
-      "peer_support": "同伴支援與小組活動",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "還不確定，正在瞭解中"
-    },
-    "therapistGoals": {
-      "question": "你希望Theralink幫你解決什麼問題？",
-      "client_engagement": "提升客戶參與度與治療效果",
-      "session_prep": "更快地準備會談",
-      "emotional_support": "為客戶提供情緒調節工具",
-      "between_sessions": "在會談之間支援客戶",
-      "group_work": "開展團體治療或小組活動",
-      "marketplace": "透過市場平台獲得新客戶"
-    },
-    "therapistPreference": {
-      "question": "你主要以什麼方式執業？",
-      "solo": "獨立私人執業",
-      "clinic": "診所或團體執業",
-      "organisation": "機構或員工健康專案",
-      "remote": "完全遠端／遠端醫療"
-    },
-    "context": {
-      "question": "在開始之前，還有什麼想讓我們知道的嗎？",
-      "placeholder": "可選填寫。分享任何有助於我們為你個人化體驗的資訊。",
-      "therapistPlaceholder": "可選填寫。介紹一下你的執業情況、客戶群體或目標。"
     }
   },
   "lensToggle": {

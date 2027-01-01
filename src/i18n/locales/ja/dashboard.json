@@ -1006,47 +1006,6 @@
       "times": "{{count}}回",
       "recently": "最近{{count}}回"
     },
-    "wellbeingAreas": {
-      "overallWellbeing": "全体的なウェルビーイング",
-      "basedOn": "直近{{label}}の{{count}}回のチェックインに基づく。",
-      "basedOnWithPrevious": "直近{{label}}の{{count}}回のチェックインに基づく（それ以前の{{previousCount}}回と比較）。",
-      "lowDataNote": "{{count}}回のチェックインに基づいています — まだ信頼できる傾向を示していない可能性があります。",
-      "improving": "改善中",
-      "needsAttention": "注意が必要",
-      "stable": "安定",
-      "footNote": "チェックインのない日は「チェックインの記録なし」として表示され、ゼロとしては表示されません。すべての領域は、ストレスを含め、高いほど良いという同じ0-10のスケールを使用します。",
-      "comparing": "直近{{label}}と{{previousLabel}}を比較。",
-      "overallSentence": {
-        "improving": "{{previousLabel}}よりも良い方向に進んでいます。",
-        "needsAttention": "一部の領域は{{previousLabel}}よりも大変でした。",
-        "mixed": "上がっている領域もあれば、下がっている領域もあります。",
-        "stable": "{{previousLabel}}と比べて安定を保っています。",
-        "default": "チェックインを続けてください — あと数日で本当の比較をお見せできます。"
-      }
-    },
-    "timeframes": {
-      "choose": "期間を選択",
-      "7d": {
-        "label": "7日間",
-        "job": "今何が起きているか",
-        "previousLabel": "その前の7日間"
-      },
-      "30d": {
-        "label": "30日間",
-        "job": "進歩しているか",
-        "previousLabel": "その前の30日間"
-      },
-      "90d": {
-        "label": "90日間",
-        "job": "変化は続いているか",
-        "previousLabel": "その前の90日間"
-      },
-      "6m": {
-        "label": "6か月",
-        "job": "何を学んだか",
-        "previousLabel": "その前の6か月"
-      }
-    },
     "areaMeta": {
       "overall": {
         "label": "全体的なウェルビーイング",
@@ -1314,31 +1273,6 @@
         "settled": "つらい瞬間から自分を落ち着かせることができました。",
         "run": "最長連続記録は{{count}}日間です。"
       }
-    },
-    "areaDetail": {
-      "wellbeingFallback": "ウェルビーイング",
-      "metaDescriptionFallback": "あなたのウェルビーイングのこの部分がどう変化しているか。",
-      "rightNow": "現在",
-      "trend": "傾向",
-      "higherIsBetter": "高いほど常に良い",
-      "avg": "平均",
-      "needTwoOrMore": "この期間に2回以上チェックインすると、ここに線が引かれます。",
-      "noCheckInRecorded": "チェックインの記録がありません",
-      "daysRecorded_one": "{{total}}日中{{count}}日記録されています。空白は「チェックインの記録がありません」を意味し、0ではありません。",
-      "daysRecorded_other": "{{total}}日中{{count}}日記録されています。空白は「チェックインの記録がありません」を意味し、0ではありません。",
-      "whatChanged": "何が変わったか",
-      "nowLine": "現在: 直近{{label}}の平均は{{value}}です。",
-      "beforeLine": "以前: {{label}}にわたり{{value}}でした。",
-      "notEnoughData": "データが不足しています",
-      "noRecord": "記録なし",
-      "yourDays": "あなたの日々",
-      "betterDays": "良い日",
-      "inBetween": "その中間",
-      "difficultDays": "つらい日",
-      "howWeCalculated": "計算方法について",
-      "scaleExplainer": "すべて0〜10のスケールで表され、高いほど良いとされます。そのためストレスは反転し、1〜5の回答は2倍にされます。同じ日に複数のチェックインがある場合は平均されて1つのポイントになります。",
-      "directionExplainer": "傾向は直近{{label}}と{{previousLabel}}を比較します。0.5ポイント以上の変化は「変動あり」とみなされ、それより小さい変化は「安定」として扱われます。記録日数が3日未満の場合は、推測ではなく「学習中」と表示されます。",
-      "dayScoreExplainer": "良い日は7以上、つらい日は4未満のスコアです。"
     }
   },
   "appTour": {
@@ -1547,166 +1481,6 @@
       "clientContinuity": "クライアントを開くと、共有されたインテーク、チェックイン、書いた内容を確認できます。ワークスペースでセッションを準備し、非公開のメモを残し、関連する課題を送れます。利用できるのは同意された情報のみです。",
       "billingHubTitle": "請求とスーパービル",
       "billingHubBody": "Stripeを連携すると、セッション料金をカードで受け取れます。領収書に載せる資格情報を追加し、スーパービルをプレビューまたはダウンロードできます。クライアントは「担当セラピスト」で自分のセッションの領収書を確認できます。スーパービルは保険請求そのものではなく、払い戻しを約束するものでもありません。"
-    }
-  },
-  "focusGoal": {
-    "outcomes": {
-      "feelSteadier": "日々もっと安定した気持ちでいる",
-      "fewerDifficultDays": "つらい日を減らす",
-      "handleBetter": "起きた時にうまく対処する",
-      "understandTrigger": "何が引き金になっているかを理解する"
-    },
-    "areaOutcomes": {
-      "mood": {
-        "moreOkayDays": "まあ良い、または良いと感じる日を増やす",
-        "noticeMoodsEarly": "気分の落ち込みを早めに気づいて対応する",
-        "enjoyableThing": "ほとんどの日に楽しめることを一つする",
-        "lessFlatEvenings": "夜に気分が沈むことを減らす"
-      },
-      "stress": {
-        "catchOverwhelm": "圧倒される前にその感覚に気づく",
-        "switchOffAfterWork": "仕事や勉強の後にしっかり切り替える",
-        "lessTenseBody": "体の緊張を減らす",
-        "handleBusyDays": "行き詰まらずに忙しい日をやり過ごす"
-      },
-      "energy": {
-        "throughAfternoon": "午後をバテずに乗り切る",
-        "wakeWithMore": "少し余力を持って起きる",
-        "paceMyDay": "一日のペースを整え、エネルギーを使い切らないようにする",
-        "moveBodyABit": "ほとんどの日に少し体を動かす"
-      },
-      "sleep": {
-        "fallAsleepEasier": "考えが駆け巡らずに眠りに入る",
-        "wakeMoreRested": "もっとすっきりした気分で起きる",
-        "steadierBedtime": "就寝時間をより安定させる",
-        "backToSleep": "夜中に目が覚めてもまた眠れるようにする"
-      },
-      "emotional": {
-        "calmDownFaster": "強い感情が来たときに早く落ち着く",
-        "nameMyFeelings": "飲み込まれる代わりに自分の気持ちに名前をつける",
-        "reactLessChoice": "反応を減らし、自分の対応をもっと選ぶ",
-        "feelSteadierDayToDay": "日々もっと安定した気持ちでいる"
-      }
-    },
-    "timeframeOptions": {
-      "days14": {
-        "label": "14日間",
-        "blurb": "短い実験期間"
-      },
-      "days30": {
-        "label": "30日間",
-        "blurb": "実際の変化を見るのに十分な期間"
-      },
-      "days90": {
-        "label": "90日間",
-        "blurb": "ゆっくり進むもの向け"
-      }
-    },
-    "suggestStatementTemplate": "{{area}}について{{outcome}}たいです。",
-    "suggestStatementCustomTemplate": "今後数週間で、{{outcome}}。",
-    "new": {
-      "title": "フォーカスを選ぶ",
-      "description": "取り組むウェルビーイングの領域を1つ選び、期間と出発点を設定します。",
-      "saved": "フォーカスが設定されました",
-      "saveFailed": "保存できませんでした。もう一度お試しください。",
-      "intro": "一度に1つの領域に取り組みます。今日の出発点を記録することで、最後に実際に何が変わったかを確認できます。",
-      "step1": "1. 何に取り組みたいですか?",
-      "suggestedFromCheckIns": "最近のチェックインから提案されています。",
-      "suggested": "提案",
-      "step2": "2. 「良くなった」とはどんな状態ですか?",
-      "step3": "3. あなたの言葉で目標を書いてください",
-      "leaveBlank": "自分の言葉で書いてください。自由に編集するか、空欄のままにすると下の提案が使われます。",
-      "step3b": "あなたの日常について教えてください",
-      "contextWhy": "これが実際に毎日のステップを組み立てる土台になります — 具体的な情報が多いほど、より役立つステップになります。",
-      "contextPlaceholder": "典型的な一日はどのような感じですか？あなたの日課、その中で大変なこと、すでに試していること...",
-      "step4": "4. 期間はどれくらいですか?",
-      "startingPoint": "あなたの出発点",
-      "baselineKnown": "直近30日間で、{{area}}の平均は10点中{{value}}点です — このスケールでは、分野に関わらず高いほど良いとされます。これを基準に比較します。",
-      "baselineUnknown": "{{area}}の出発点を設定するには、まだチェックインが不足しています — チェックインするとすぐに記録します。",
-      "settingFocus": "フォーカスを設定中…",
-      "startFocus": "このフォーカスを始める",
-      "customDuration": "カスタム",
-      "customDurationBlurb": "日数を自分で選ぶ",
-      "customDurationHelp": "7日から365日の間",
-      "writeYourOwnOutcome": "自分で入力する",
-      "customOutcomePlaceholder": "あなたにとって「より良い」とは実際どんな状態ですか?",
-      "unsavedWhat": "始めた目標"
-    },
-    "active": {
-      "title": "あなたのフォーカス",
-      "description": "取り組むと決めた1つのウェルビーイング領域を追跡します。",
-      "extended": "フォーカスが延長されました",
-      "closed": "フォーカスを終了しました。いつでも新しいものを選べます。",
-      "nothingInFocus": "現在フォーカスしているものはありません",
-      "nothingInFocusBody": "取り組むウェルビーイングの領域を1つ選んでください。出発点を記録し、その後の変化をお見せします。",
-      "chooseYourFocus": "フォーカスを選ぶ",
-      "dayOf": "{{total}}日中{{day}}日目",
-      "timeframeUp": "期間が終了しました — 振り返る時です。",
-      "daysToGo_one": "あと{{count}}日です。",
-      "daysToGo_other": "あと{{count}}日です。",
-      "againstStartingPoint": "出発点との比較",
-      "scaleExplainer": "すべての分野は0〜10のスケールで評価され、高いほど良いとされます — ストレスも例外ではなく、落ち着きを感じるほど数値が上がります。",
-      "notEnoughToCompare": "比較するにはまだチェックインが不足しています。チェックインを続けると自動的に埋まっていきます。",
-      "nowVsStarted": "{{area}}: 現在{{now}}、開始時{{started}}",
-      "aboutTheSame": "今のところほぼ同じです — 初期はよくあることです。",
-      "better": "開始時より{{amount}}良くなっています。",
-      "harder": "開始時より{{amount}}つらくなっています。",
-      "sinceStartedCount_one": "開始してから保存された{{count}}件のエントリーに基づいています。",
-      "sinceStartedCount_other": "開始してから保存された{{count}}件のエントリーに基づいています。",
-      "seeTheDetail": "詳細を見る",
-      "whatWeAreLearning": "わかってきたこと",
-      "allYourInsights": "進捗でもっと見る",
-      "todaysSupport": "今日のサポート",
-      "todaysSupportBody": "あなたの日々のフォーカスは、これまでの状態に応じてすでにステップを選んでいます。ここで完了したものはすべてこの目標に加算されます。",
-      "goToTodaysFocus": "今日のフォーカスへ移動",
-      "yourReview": "あなたの振り返り",
-      "endThisEarly": "早めに終了する",
-      "howDidItGo": "どうでしたか? ここに書いた内容はあなただけの非公開情報です。",
-      "reviewPlaceholder": "何が変わりましたか? 何が役立ちましたか?",
-      "keepGoing": "続ける",
-      "newFocus": "新しいフォーカス",
-      "takeABreak": "休憩する",
-      "earlierFocuses": "過去のフォーカス",
-      "earlierFocusesCount_one": "過去のフォーカス（{{count}}）",
-      "earlierFocusesCount_other": "過去のフォーカス（{{count}}）",
-      "earlierFocusMeta": "{{area}} · {{started}} 〜 {{ended}}",
-      "deleteFocus": "このフォーカスを削除",
-      "confirmDelete": "この過去のフォーカスを削除しますか？元に戻せません。",
-      "deleteFailed": "削除できませんでした。もう一度お試しください。",
-      "pastAim": "目標: {{outcome}}",
-      "pastLength": "期間: {{count}}日間",
-      "pastStartingPoint": "出発点: 10点中{{value}}点",
-      "pastStartingPointUnknown": "出発点: 記録なし",
-      "pastReview": "あなたの振り返り: {{note}}",
-      "yourSchedule": "あなたのスケジュール",
-      "checkpoints": {
-        "checkin": "チェックイン",
-        "midpoint": "中間地点",
-        "review": "振り返り"
-      },
-      "checkpointBlurbs": {
-        "checkin": "これまでの様子に気づくための短いひととき。",
-        "midpoint": "ちょうど半分まで来ました — これまでの変化を振り返る良いタイミングです。",
-        "review": "この期間はここで終わります。正直に振り返る時間です。"
-      },
-      "youAreHere": "現在地",
-      "checkpointDay": "{{count}}日目",
-      "resumed": "おかえりなさい。フォーカスが再び進行しています。",
-      "pausedToast": "フォーカスは一時停止中です。準備ができたら再開してください。",
-      "todaysSteps": "今日のステップ",
-      "yourRoadmap": "あなたのロードマップ",
-      "start": "始める",
-      "dayLabel": "{{day}}日目",
-      "slots": {
-        "rightNow": "今すぐ",
-        "laterToday": "今日の後で",
-        "thisAfternoon": "今日の午後",
-        "tonight": "今夜",
-        "alsoToday": "今日も"
-      },
-      "fallbackStepsNote": "プランの読み込み中に表示される提案です — ここではチェックできません。",
-      "markDone": "完了にする",
-      "stepsAlsoOnDashboard": "今日のフォーカスで今日のすべてのステップを見る →"
     }
   },
   "journalNewEntryPage": {
@@ -2505,7 +2279,6 @@
     "completed": "完了しました",
     "steadySteps": "安定したステップ",
     "yourFocus": "あなたの目標（長期的な計画）：{{label}}",
-    "seeGoalProgress": "目標の進捗を見る →",
     "donePrefix": "完了",
     "next": "次へ",
     "refresh": "更新",
@@ -3251,13 +3024,6 @@
       "disclaimer": "この受領書はご自身の保険への提出用に提供されています。Theralinkは請求の提出や返金を保証しません。"
     },
     "fetchError": "レシートを読み込めませんでした。もう一度お試しください。"
-  },
-  "wellbeingBand": {
-    "struggling": "つらい状態",
-    "gettingBy": "なんとかやれている",
-    "doingWell": "順調",
-    "legend100": "この0〜100のスケールでは、0〜39はつらい状態、40〜69はなんとかやれている状態、70〜100は順調な状態を示します。",
-    "legend10": "この0〜10のスケールでは、4未満はつらい状態、4〜6はなんとかやれている状態、7以上は順調な状態を示します。"
   },
   "intakeForm": {
     "title": "インテークフォーム",

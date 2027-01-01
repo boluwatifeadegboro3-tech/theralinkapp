@@ -500,10 +500,6 @@
       "label": "Weekly progress",
       "description": "A Sunday morning look at how your week went."
     },
-    "focusReminders": {
-      "label": "Focus reminders",
-      "description": "When the focus you chose reaches the end of its timeframe."
-    },
     "toasts": {
       "notEnabledTitle": "Notifications not enabled",
       "blockedDescription": "Your browser is blocking notifications for Theralink. You can allow them in your browser settings.",

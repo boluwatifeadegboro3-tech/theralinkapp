@@ -265,20 +265,6 @@
     "linkGetHelp": "Msaada wa dharura",
     "linkAllLegal": "Kurasa zote za kisheria"
   },
-  "questionnaire": {
-    "somethingElse": "Kitu kingine...",
-    "tellUsMore": "Tuambie zaidi...",
-    "selectAllThatApply": "Chagua zote zinazohusika",
-    "continueToSignUp": "Endelea Kujisajili",
-    "applyAsTherapist": "Omba Kama Mtaalamu wa Tiba",
-    "continue": "Endelea",
-    "skip": "Ruka",
-    "stepOf": "{{current}} ya {{total}}",
-    "professionalPath": "Uko kwenye njia ya kitaalamu. tutakuandaa kama mtaalamu wa tiba",
-    "alreadyHaveAccount": "Una akaunti tayari? Ingia",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "Hatua iliyopita"
-  },
   "aria": {
     "sendFeedback": "Tuma maoni",
     "dismissInstallPrompt": "Ondoa ombi la kufunga",
@@ -372,10 +358,6 @@
     "profile": {
       "title": "Wasifu Wako na Mipangilio",
       "description": "Simamia mipangilio ya akaunti yako, mapendeleo, malengo, na chaguo za faragha."
-    },
-    "questionnaire": {
-      "title": "Kukujua Vizuri Zaidi",
-      "description": "Jibu maswali machache kutusaidia kubinafsisha uzoefu wako wa Theralink."
     },
     "onboarding": {
       "title": "Karibu Theralink",
@@ -799,57 +781,6 @@
       "perMonth": "/mwezi",
       "gbp": "Bei ni kwa GBP. Ghairi wakati wowote.",
       "clientsFree": "Wateja hawalipi kamwe ili kujiunga nawe, kujisajili, kufanya mazoezi yako au kukutumia ujumbe. Ada za vipindi unaziweka wewe."
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "Nini kinakuelezea vizuri zaidi?",
-      "therapist": "Mimi ni mtaalamu wa tiba au daktari",
-      "counsellor": "Mimi ni mshauri au mwanasaikolojia",
-      "coach": "Mimi ni mkocha au mtaalamu wa ustawi",
-      "client": "Mimi ni mteja ninayetafuta msaada",
-      "organisation": "Ninawakilisha kliniki au shirika",
-      "exploring": "Ninachunguza tu Theralink"
-    },
-    "clientGoals": {
-      "question": "Nini kinakuleta kwenye Theralink?",
-      "anxiety": "Wasiwasi na mahangaiko",
-      "stress": "Msongo na uchovu wa kupindukia",
-      "depression": "Hisia ya chini au msongo wa mawazo",
-      "relationships": "Changamoto za mahusiano",
-      "self_worth": "Thamani ya nafsi na kujiamini",
-      "trauma": "Majeraha na matukio ya zamani",
-      "life_change": "Mabadiliko na mpito wa maisha",
-      "general": "Ustawi wa jumla wa akili"
-    },
-    "clientPreference": {
-      "question": "Unatafuta aina gani ya msaada?",
-      "therapist": "Kufanya kazi na mtaalamu wa tiba au mshauri",
-      "self_guided": "Zana na mazoezi ya kujiongoza mwenyewe",
-      "peer_support": "Msaada wa wenzako na vikundi",
-      "ai_companion": "Kujisajili na msaada wa mazungumzo unaotumia AI",
-      "not_sure": "Sijui bado. Ninachunguza"
-    },
-    "therapistGoals": {
-      "question": "Unatumai Theralink itasaidia na nini?",
-      "client_engagement": "Kuboresha ushirikiano na matokeo ya wateja",
-      "session_prep": "Maandalizi ya kipindi na maelezo ya haraka zaidi",
-      "emotional_support": "Kutoa zana za udhibiti wa hisia kwa wateja",
-      "between_sessions": "Kusaidia wateja kati ya vipindi",
-      "group_work": "Kuendesha tiba ya kikundi au vikundi",
-      "marketplace": "Kufikia wateja wapya kupitia soko"
-    },
-    "therapistPreference": {
-      "question": "Unafanya kazi vipi hasa?",
-      "solo": "Taaluma binafsi ya pekee",
-      "clinic": "Kliniki au taaluma ya kikundi",
-      "organisation": "Shirika au ustawi wa wafanyakazi",
-      "remote": "Mbali kabisa / huduma za mbali"
-    },
-    "context": {
-      "question": "Kuna kitu chochote ungependa tujue kabla ya kuanza?",
-      "placeholder": "Si lazima. shiriki chochote kinachoweza kutusaidia kubinafsisha uzoefu wako.",
-      "therapistPlaceholder": "Si lazima. tuambie kuhusu taaluma yako, wateja wako, au malengo yako."
     }
   },
   "lensToggle": {

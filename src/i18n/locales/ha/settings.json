@@ -504,10 +504,6 @@
       "label": "Ci gaban mako-mako",
       "description": "Kallo na safiyar Lahadi na yadda makonka ya tafi."
     },
-    "focusReminders": {
-      "label": "Tunatarwar mayar hankali",
-      "description": "Lokacin da mayar hankalin da ka zaɓa ya kai ƙarshen lokacinsa."
-    },
     "toasts": {
       "notEnabledTitle": "Ba a kunna sanarwa ba",
       "blockedDescription": "Burauzarka na toshe sanarwa don Theralink. Za ka iya ba su izini a saitunan burauzarka.",

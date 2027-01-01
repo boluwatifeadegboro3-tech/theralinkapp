@@ -78,20 +78,6 @@
     "title": "重要なお知らせ",
     "text": "Theralinkは専門的なメンタルヘルス治療の代わりにはなりません。"
   },
-  "questionnaire": {
-    "somethingElse": "その他...",
-    "tellUsMore": "詳しく教えてください...",
-    "selectAllThatApply": "当てはまるものをすべて選択してください",
-    "continueToSignUp": "サインアップに進む",
-    "applyAsTherapist": "セラピストとして応募する",
-    "continue": "続ける",
-    "skip": "スキップ",
-    "stepOf": "{{current}} / {{total}}",
-    "professionalPath": "専門家としての道を選ばれましたね。セラピストとして設定を進めます",
-    "alreadyHaveAccount": "すでにアカウントをお持ちですか？ログイン",
-    "charCount": "{{current}}/{{max}}",
-    "previousStep": "前のステップ"
-  },
   "aria": {
     "sendFeedback": "フィードバックを送信",
     "dismissInstallPrompt": "インストールプロンプトを閉じる",
@@ -158,10 +144,6 @@
     "profile": {
       "title": "プロフィールと設定",
       "description": "アカウント設定、好み、目標、プライバシーオプションを管理できます。"
-    },
-    "questionnaire": {
-      "title": "あなたについて教えてください",
-      "description": "いくつかの質問に答えて、Theralinkの体験をパーソナライズするのに役立ててください。"
     },
     "onboarding": {
       "title": "Theralinkへようこそ",
@@ -238,57 +220,6 @@
     "therapistProfile": {
       "title": "セラピストのプロフィール",
       "description": "セラピストとその進め方についてご覧ください。"
-    }
-  },
-  "questionnaireQuestions": {
-    "intent": {
-      "question": "あなたについて最もよく当てはまるものは？",
-      "therapist": "セラピストまたは臨床家です",
-      "counsellor": "カウンセラーまたは心理士です",
-      "coach": "コーチまたはウェルネス専門家です",
-      "client": "サポートを求めているクライアントです",
-      "organisation": "クリニックや組織を代表しています",
-      "exploring": "Theralinkを見ているだけです"
-    },
-    "clientGoals": {
-      "question": "Theralinkに何を求めていますか？",
-      "anxiety": "不安や心配",
-      "stress": "ストレスや燃え尽き症候群",
-      "depression": "気分の落ち込みやうつ",
-      "relationships": "人間関係の悩み",
-      "self_worth": "自己価値や自信",
-      "trauma": "トラウマや過去の出来事",
-      "life_change": "人生の転機や変化",
-      "general": "全般的な心の健康"
-    },
-    "clientPreference": {
-      "question": "どのようなサポートをお探しですか？",
-      "therapist": "セラピストやカウンセラーとの取り組み",
-      "self_guided": "セルフガイドのツールやエクササイズ",
-      "peer_support": "ピアサポートやグループサークル",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "まだ決めていません。探しているところです"
-    },
-    "therapistGoals": {
-      "question": "Theralinkに何を期待していますか？",
-      "client_engagement": "クライアントのエンゲージメントと成果の向上",
-      "session_prep": "セッション準備の迅速化",
-      "emotional_support": "クライアントのための感情調整ツールの提供",
-      "between_sessions": "セッション間のクライアントサポート",
-      "group_work": "グループセラピーやサークルの運営",
-      "marketplace": "マーケットプレイスを通じた新規クライアントの獲得"
-    },
-    "therapistPreference": {
-      "question": "主にどのように働いていますか？",
-      "solo": "個人開業",
-      "clinic": "クリニックまたはグループ診療",
-      "organisation": "組織や従業員のウェルネス",
-      "remote": "完全リモート／遠隔診療"
-    },
-    "context": {
-      "question": "始める前に、私たちに知っておいてほしいことはありますか？",
-      "placeholder": "任意です。あなたの体験をパーソナライズするのに役立つことがあれば教えてください。",
-      "therapistPlaceholder": "任意です。あなたの診療、クライアント層、目標について教えてください。"
     }
   },
   "myTherapist": {
