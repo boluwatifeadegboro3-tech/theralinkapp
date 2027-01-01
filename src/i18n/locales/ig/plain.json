@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "Otu obere nkà ị ga-emegharị kwa ụbọchị, ka ọ dịrị gị mfe mgbe ihe siri ike.",
   "Stop here": "Kwụsị ebe a",
   "Your therapist could not be told. Please use Get help now.": "Enweghị ike ịgwa onye na-agwọ gị. Biko jiri \"Nweta enyemaka ozugbo\".",
-  "On a mobile, if you cannot speak, press 55 when asked.": "Ọ bụrụ na ị na-eji ekwentị mkpanaka akpọ ma ị nweghị ike ikwu okwu, pịa 55 mgbe a gwara gị."
+  "On a mobile, if you cannot speak, press 55 when asked.": "Ọ bụrụ na ị na-eji ekwentị mkpanaka akpọ ma ị nweghị ike ikwu okwu, pịa 55 mgbe a gwara gị.",
+  "The day in short": "Ụbọchị ahụ na nkenke",
+  "Afterwards you said: {{answer}}": "Mgbe e mesịrị, ị sịrị: {{answer}}",
+  "Their days": "Ụbọchị n'ụbọchị",
+  "You last met on {{date}}.": "Nzute ikpeazụ unu: {{date}}.",
+  "It did not help": "O nyereghị aka"
 }

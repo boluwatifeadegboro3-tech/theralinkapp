@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { LoadFailed } from '@/components/common/LoadFailed';
@@ -7,6 +8,7 @@ import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { LookBackLinks } from '@/components/growth/LookBackLinks';
 import { useProgressMonth } from '@/hooks/useProgressMonth';
 import { dateLanguage } from '@/lib/dateFormat';
+import { historyKindLabel } from '@/lib/historyEntry';
 import { cn } from '@/lib/utils';
 import { COMPARED, comparedWithBefore, offerHelp } from '@/lib/progressReport';
 import { TopicTiles } from '@/components/toolkit/TopicTiles';
@@ -14,7 +16,7 @@ import reportPhoto from '@/assets/home-valley.webp';
 import sleepPhoto from '@/assets/topic-sleep.webp';
 import checksPhoto from '@/assets/focus-stones.webp';
 import sharePhoto from '@/assets/landing-forest.webp';
-import { MONTH_LINE, dateOfDay, dayKeyOf, monthLine, monthName, didThatDay, moveMonth, whatHelped, type DayFelt, type ProgressDay, type Slept } from '@/lib/progressMonth';
+import { MONTH_LINE, dateOfDay, dayKeyOf, monthLine, monthName, dayInOrder, didThatDay, moveMonth, nameOf, whatHelped, type DayFelt, type MonthEntry, type ProgressDay, type Slept } from '@/lib/progressMonth';
 import { useSay } from '@/i18n/plain';
 
 const DAY_NAME: Record<DayFelt, string> = { good: 'A good day', okay: 'An okay day', hard: 'A hard day' };
@@ -129,68 +131,109 @@ export function MonthPage({ month, now, onMonth, onDay }: { month: string; now: 
   );
 }
 
-/** One day: how it felt, what they wrote and what they did. Always their own words, never a rating. */
+const CARD = 'min-w-0 rounded-[20px] border border-border bg-card px-5 py-5';
+const HEAD = 'font-display text-[21px] leading-snug text-foreground';
+const AFTER = ['better', 'same', 'worse'];
+
+/** One thing from the day, with every question and answer in it. */
+function DayEntry({ e, feelings }: { e: MonthEntry; feelings: boolean }) {
+  const say = useSay();
+  const { t } = useTranslation(['dashboard', 'moments']);
+  // What set it off is asked at the end of a Moment, apart from its own questions.
+  const trigger = e.trigger?.trim();
+  const title = e.moment ? say(nameOf(e.moment, 'moment')) : e.title?.trim() || historyKindLabel(t, e.kind ?? 'check_in');
+  return (
+    <article className={CARD}>
+      <h2 className={HEAD}>{title}</h2>
+      {feelings && e.feelings.length > 0 && <p className="mt-1 text-[15px] text-muted-foreground">{say('You felt')}: {e.feelings.join(', ')}</p>}
+      {e.turns?.length ? (
+        <dl className="mt-3 space-y-4">
+          {e.turns.map((turn, i) => (
+            <div key={i}>
+              <dt className="text-[15px] leading-snug text-muted-foreground">{turn.question}</dt>
+              <dd className="mt-1 whitespace-pre-line break-words font-display text-[18px] leading-relaxed text-foreground">{turn.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : e.words && <p className="mt-3 whitespace-pre-line break-words font-display text-[18px] leading-relaxed text-foreground">{e.words}</p>}
+      {trigger && (e.turns?.length ? !e.turns.some((x) => x.answer.trim() === trigger) : trigger !== e.words) && <p className="mt-3 whitespace-pre-line break-words font-display text-[18px] leading-relaxed text-foreground">{trigger}</p>}
+      {e.after && AFTER.includes(e.after) && <p className="mt-4 text-[15px] font-semibold text-forest dark:text-foreground">{say('Afterwards you said: {{answer}}', { answer: t(`moments:reflection.${e.after}`) })}</p>}
+      <Link to={`/journal/entry/${e.id}`} aria-label={`${say('Open it')}: ${title}`} className="mt-2 inline-flex min-h-11 items-center text-[15px] font-semibold text-forest hover:underline dark:text-foreground">{say('Open it')}</Link>
+    </article>
+  );
+}
+
+/** One day as it happened: in short, then everything they wrote and did, in order. Always their own words, never a rating. */
 export function DayPage({ day, onDay }: { day: string; onDay: (key: string) => void }) {
   const say = useSay();
   const { data, isError, refetch } = useProgressMonth(day.slice(0, 7));
-  const date = dateOfDay(day).toLocaleDateString(dateLanguage(), { weekday: 'long', day: 'numeric', month: 'long' });
+  const language = dateLanguage();
+  const date = dateOfDay(day).toLocaleDateString(language, { weekday: 'long', day: 'numeric', month: 'long' });
   if (isError && !data) return <LoadFailed onRetry={() => void refetch()} />;
   if (!data) return <div className="flex justify-center py-24"><BrandLoader /></div>;
   const it = data.days.get(day);
   const title = it?.felt ? say(DAY_NAME[it.felt]) : null;
   const feelings = [...new Set(it?.entries.flatMap((e) => e.feelings) ?? [])];
-  const written = it?.entries.filter((e) => e.words) ?? [];
+  const order = it ? dayInOrder(it) : [];
   const did = it ? didThatDay(it) : [];
+  const helped = did.filter((d) => d.helped);
+  const others = did.filter((d) => !d.helped);
+  const list = (items: { name: string }[]) => items.map((d) => say(d.name)).join(', ');
+  const short = [
+    feelings.length > 0 && `${say('You felt')}: ${feelings.join(', ')}.`,
+    it?.slept && say(NIGHT[it.slept]),
+    others.length > 0 && `${say('What you did')}: ${list(others)}.`,
+    helped.length > 0 && `${say('What helped')}: ${list(helped)}.`,
+  ].filter((x): x is string => !!x);
+  // An entry with nothing in it but feelings is already said in short.
+  const shown = order.filter((x) => x.action || x.entry.words || x.entry.turns?.length || x.entry.after);
+  const severalFelt = (it?.entries.filter((e) => e.feelings.length > 0).length ?? 0) > 1;
   // The nearest days that month with something saved, so moving along never lands on an empty one.
   const saved = [...data.days.keys()].sort();
   const earlier = saved.filter((k) => k < day).pop();
   const later = saved.find((k) => k > day);
+  const dayName = (key: string) => {
+    const felt = data.days.get(key)?.felt;
+    return `${dateOfDay(key).toLocaleDateString(language, { weekday: 'short', day: 'numeric' })}: ${felt ? say(FELT[felt]) : say('Something saved')}`;
+  };
   const move = 'inline-flex min-h-11 items-center gap-1 rounded-full px-1 text-[16px] font-semibold text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-foreground';
-  const row = 'px-4 py-4';
-  const label = 'font-sans text-[15px] font-semibold text-foreground';
   return (
-    <div className="max-w-xl">
-      {title && <p className="text-[16px] text-muted-foreground">{date}</p>}
-      <h1 className="font-display text-[34px] leading-tight text-foreground">{title ?? date}</h1>
-      {feelings.length + written.length + did.length === 0 && !it?.slept ? (
-        <p className="mt-4 text-[16px] text-muted-foreground">{it ? say('You checked in and wrote nothing else.') : say('Nothing saved on this day.')}</p>
-      ) : (
-        <div className="mt-6 divide-y divide-border rounded-[20px] border border-border bg-card">
-          {feelings.length > 0 && <section className={row}><h2 className={label}>{say('You felt')}</h2><p className="mt-1 text-[16px] leading-relaxed text-muted-foreground">{feelings.join(', ')}</p></section>}
-          {it?.slept && <section className={row}><h2 className={label}>{say('Sleep')}</h2><p className="mt-1 text-[16px] leading-relaxed text-muted-foreground">{say(NIGHT[it.slept])}</p></section>}
-          {written.length > 0 && (
-            <section className={row}>
-              <h2 className={label}>{say('You wrote')}</h2>
-              <ul>
-                {written.map((e) => (
-                  <li key={e.id} className="border-t border-border py-3 first:border-t-0 first:pt-1 last:pb-0">
-                    <p className="line-clamp-6 whitespace-pre-line break-words text-[16px] leading-relaxed text-muted-foreground">{e.words}</p>
-                    <Link to={`/journal/entry/${e.id}`} className="inline-flex min-h-11 items-center text-[15px] font-semibold text-forest hover:underline dark:text-foreground">{say('Open it')}</Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {did.length > 0 && (
-            <section className={row}>
-              <h2 className={label}>{say('What you did')}</h2>
-              <ul className="mt-1 space-y-1.5">
-                {did.map((d) => (
-                  <li key={d.name} className="flex flex-wrap items-baseline justify-between gap-x-4 text-[16px] leading-relaxed text-muted-foreground">
-                    <span className="min-w-0 break-words">{say(d.name)}</span>
-                    {d.helped && <span className="text-[15px] text-forest dark:text-foreground">{say('It helped')}</span>}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </div>
+    <div className="mx-auto max-w-3xl">
+      <header className="on-photo relative isolate flex min-h-[190px] flex-col justify-end overflow-hidden rounded-[26px] bg-foreground px-6 pb-6 text-background sm:min-h-[230px] sm:px-8">
+        <img src={reportPhoto} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground/85 via-foreground/45 to-foreground/10" />
+        {title && <p className="text-[16px]">{date}</p>}
+        <h1 className="font-display text-[36px] leading-tight text-background sm:text-[42px]">{title ?? date}</h1>
+      </header>
+      {short.length > 0 ? (
+        <section aria-labelledby="day-short" className="on-photo mt-5 rounded-[22px] bg-[#1f4636] px-6 py-5 text-white">
+          <h2 id="day-short" className="font-sans text-[15px] font-semibold text-white/90">{say('The day in short')}</h2>
+          <div className="mt-2 space-y-1.5">{short.map((line) => <p key={line} className="break-words font-display text-[20px] leading-snug text-white">{line}</p>)}</div>
+        </section>
+      ) : shown.length === 0 && (
+        <p className="mt-5 text-[16px] text-muted-foreground">{it ? say('You checked in and wrote nothing else.') : say('Nothing saved on this day.')}</p>
+      )}
+      {shown.length > 0 && (
+        <ol className="mt-5 space-y-5">
+          {shown.map((x) => (
+            <li key={`${x.entry ? 'e' : 'a'}${(x.entry ?? x.action).id}`} className="sm:grid sm:grid-cols-[72px_minmax(0,1fr)] sm:gap-4">
+              <p className="mb-1.5 px-1 text-[15px] text-muted-foreground sm:mb-0 sm:px-0 sm:pt-6 sm:text-end">{new Date(x.at).toLocaleTimeString(language, { hour: 'numeric', minute: '2-digit' })}</p>
+              {x.entry ? <DayEntry e={x.entry} feelings={severalFelt} /> : (
+                <article className="min-w-0 rounded-[20px] bg-sage-pale px-5 py-5">
+                  <h2 className={HEAD}>{say(x.action.name)}</h2>
+                  {x.action.said?.trim() && <p className="mt-2 whitespace-pre-line break-words font-display text-[18px] leading-relaxed text-foreground">{x.action.said.trim()}</p>}
+                  {x.action.helped !== null && <p className="mt-2 text-[15px] font-semibold text-forest dark:text-foreground">{x.action.helped ? say('It helped') : say('It did not help')}</p>}
+                </article>
+              )}
+            </li>
+          ))}
+        </ol>
       )}
       {it && (it.felt === 'hard' || it.entries.some((e) => e.risk)) && <Link to="/get-help" className="mt-4 inline-flex min-h-11 items-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{say('You can talk to someone now')}</Link>}
       {(earlier || later) && (
-        <div className="mt-5 flex justify-between">
-          {earlier ? <button type="button" className={move} onClick={() => onDay(earlier)}><ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />{say('Earlier day')}</button> : <span />}
-          {later && <button type="button" className={move} onClick={() => onDay(later)}>{say('Later day')}<ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" /></button>}
+        <div className="mt-6 flex justify-between gap-4">
+          {earlier ? <button type="button" className={move} onClick={() => onDay(earlier)}><ChevronLeft className="h-5 w-5 shrink-0 rtl:rotate-180" aria-hidden="true" /><span className="sr-only">{say('Earlier day')}, </span>{dayName(earlier)}</button> : <span />}
+          {later && <button type="button" className={move} onClick={() => onDay(later)}><span className="sr-only">{say('Later day')}, </span>{dayName(later)}<ChevronRight className="h-5 w-5 shrink-0 rtl:rotate-180" aria-hidden="true" /></button>}
         </div>
       )}
     </div>

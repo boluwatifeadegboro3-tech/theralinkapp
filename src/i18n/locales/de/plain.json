@@ -5223,7 +5223,7 @@
   "Usually yes, unless it could put someone at more risk.": "Meistens ja, außer es könnte jemanden stärker gefährden.",
   "Contact the protection service": "Kontaktieren Sie die Schutzstelle",
   "Child protection for a child, adult social care for an adult.": "Kinderschutz für ein Kind, Sozialdienst für eine erwachsene Person.",
-  "What you did": "Was Sie getan haben",
+  "What you did": "Was du getan hast",
   "Now, {{minutes}} min": "Jetzt, {{minutes}} Min.",
   "That's enough for today.": "Das reicht für heute.",
   "New steps come tomorrow.": "Neue Schritte kommen morgen.",
@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "Eine kurze Fertigkeit, die du jeden Tag wiederholst, damit sie dir leichtfällt, wenn es schwer wird.",
   "Stop here": "Hier aufhören",
   "Your therapist could not be told. Please use Get help now.": "Deine Therapeutin oder dein Therapeut konnte nicht benachrichtigt werden. Bitte nutze „Sofortige Hilfe holen“.",
-  "On a mobile, if you cannot speak, press 55 when asked.": "Wenn du vom Handy anrufst und nicht sprechen kannst, drücke 55, sobald du dazu aufgefordert wirst."
+  "On a mobile, if you cannot speak, press 55 when asked.": "Wenn du vom Handy anrufst und nicht sprechen kannst, drücke 55, sobald du dazu aufgefordert wirst.",
+  "The day in short": "Der Tag in Kürze",
+  "Afterwards you said: {{answer}}": "Danach hast du gesagt: {{answer}}",
+  "Their days": "Tag für Tag",
+  "You last met on {{date}}.": "Letztes Treffen: {{date}}.",
+  "It did not help": "Hat nicht geholfen"
 }

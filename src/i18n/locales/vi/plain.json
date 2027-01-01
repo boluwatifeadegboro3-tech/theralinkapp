@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "Một kỹ năng ngắn để lặp lại mỗi ngày, để bạn dễ dàng dùng đến khi gặp khó khăn.",
   "Stop here": "Dừng ở đây",
   "Your therapist could not be told. Please use Get help now.": "Chưa thể báo cho nhà trị liệu của bạn. Vui lòng dùng \"Trợ giúp khẩn cấp\".",
-  "On a mobile, if you cannot speak, press 55 when asked.": "Nếu gọi bằng điện thoại di động mà không thể nói, hãy bấm 55 khi được yêu cầu."
+  "On a mobile, if you cannot speak, press 55 when asked.": "Nếu gọi bằng điện thoại di động mà không thể nói, hãy bấm 55 khi được yêu cầu.",
+  "The day in short": "Tóm tắt trong ngày",
+  "Afterwards you said: {{answer}}": "Sau đó bạn nói: {{answer}}",
+  "Their days": "Từng ngày",
+  "You last met on {{date}}.": "Lần gặp gần nhất: {{date}}.",
+  "It did not help": "Không giúp ích"
 }

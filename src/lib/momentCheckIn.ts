@@ -28,6 +28,8 @@ export interface SaveMomentCheckInParams {
    * any free text -- the same content already forwarded to "Talk to
    * Thera" via MomentReflection's theraRef prop. */
   freeText?: string;
+  /** Each answer under the step that asked for it, so it can be read back as it was. */
+  wrote?: { label: string; value: string }[];
   /** Optional, skippable answer to "what might have triggered this?". */
   triggerText?: string;
   /** better / same / worse from the reflection step. */
@@ -38,6 +40,7 @@ export async function saveMomentCheckIn({
   userId,
   momentType,
   freeText,
+  wrote,
   triggerText,
   helpedResponse,
 }: SaveMomentCheckInParams) {
@@ -53,6 +56,7 @@ export async function saveMomentCheckIn({
     free_text: freeText?.trim() || null,
     trigger_text: triggerText?.trim() || null,
     helped_response: helpedResponse ?? null,
+    ...(wrote?.length ? { additional_notes: { turns: wrote.map((w) => ({ question: w.label, answer: w.value.trim() })) } } : {}),
   });
   if (!result.error) noticeWriting([freeText, triggerText]);
   return result;

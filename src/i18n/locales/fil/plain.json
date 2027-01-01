@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "Isang maikling kasanayang uulitin araw-araw, para madali mo itong magawa kapag mahirap ang sitwasyon.",
   "Stop here": "Tumigil dito",
   "Your therapist could not be told. Please use Get help now.": "Hindi nasabihan ang iyong therapist. Pakigamit ang \"Humingi ng agarang tulong\".",
-  "On a mobile, if you cannot speak, press 55 when asked.": "Sa mobile phone, kung hindi ka makapagsalita, pindutin ang 55 kapag sinabihan."
+  "On a mobile, if you cannot speak, press 55 when asked.": "Sa mobile phone, kung hindi ka makapagsalita, pindutin ang 55 kapag sinabihan.",
+  "The day in short": "Ang araw sa maikling salita",
+  "Afterwards you said: {{answer}}": "Pagkatapos, sinabi mo: {{answer}}",
+  "Their days": "Araw-araw",
+  "You last met on {{date}}.": "Huli kayong nagkita noong {{date}}.",
+  "It did not help": "Hindi ito nakatulong"
 }

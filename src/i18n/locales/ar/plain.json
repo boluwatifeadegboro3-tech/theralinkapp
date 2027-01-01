@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "مهارة قصيرة تكررها كل يوم، لتأتيك بسهولة حين تصعب الأمور.",
   "Stop here": "توقف هنا",
   "Your therapist could not be told. Please use Get help now.": "لم نتمكن من إبلاغ معالجك. من فضلك استخدم «طلب مساعدة عاجلة».",
-  "On a mobile, if you cannot speak, press 55 when asked.": "عند الاتصال من هاتف محمول، إذا لم تستطع الكلام، فاضغط 55 عندما يُطلب منك ذلك."
+  "On a mobile, if you cannot speak, press 55 when asked.": "عند الاتصال من هاتف محمول، إذا لم تستطع الكلام، فاضغط 55 عندما يُطلب منك ذلك.",
+  "The day in short": "اليوم باختصار",
+  "Afterwards you said: {{answer}}": "بعد ذلك قلت: {{answer}}",
+  "Their days": "أيامه",
+  "You last met on {{date}}.": "آخر لقاء بينكما كان في {{date}}.",
+  "It did not help": "لم يساعد"
 }

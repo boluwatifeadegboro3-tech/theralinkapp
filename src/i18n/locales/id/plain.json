@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "Satu keterampilan singkat untuk diulang setiap hari, agar mudah dilakukan saat keadaan sulit.",
   "Stop here": "Berhenti di sini",
   "Your therapist could not be told. Please use Get help now.": "Terapis Anda belum bisa diberi tahu. Silakan gunakan \"Cari bantuan darurat\".",
-  "On a mobile, if you cannot speak, press 55 when asked.": "Dari ponsel, jika Anda tidak bisa berbicara, tekan 55 saat diminta."
+  "On a mobile, if you cannot speak, press 55 when asked.": "Dari ponsel, jika Anda tidak bisa berbicara, tekan 55 saat diminta.",
+  "The day in short": "Hari itu secara singkat",
+  "Afterwards you said: {{answer}}": "Setelahnya Anda berkata: {{answer}}",
+  "Their days": "Hari demi hari",
+  "You last met on {{date}}.": "Terakhir kali bertemu: {{date}}.",
+  "It did not help": "Tidak membantu"
 }

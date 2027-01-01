@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "Один короткий навык, который вы повторяете каждый день, чтобы в трудную минуту он давался легко.",
   "Stop here": "Остановиться здесь",
   "Your therapist could not be told. Please use Get help now.": "Не удалось сообщить вашему терапевту. Пожалуйста, воспользуйтесь кнопкой «Получить срочную помощь».",
-  "On a mobile, if you cannot speak, press 55 when asked.": "Если вы звоните с мобильного и не можете говорить, нажмите 55, когда вас об этом попросят."
+  "On a mobile, if you cannot speak, press 55 when asked.": "Если вы звоните с мобильного и не можете говорить, нажмите 55, когда вас об этом попросят.",
+  "The day in short": "День вкратце",
+  "Afterwards you said: {{answer}}": "После этого вы ответили: {{answer}}",
+  "Their days": "День за днём",
+  "You last met on {{date}}.": "Последняя встреча: {{date}}.",
+  "It did not help": "Не помогло"
 }

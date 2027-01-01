@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { parseGuideBrief, parseSessionBrief } from '@/lib/sessionBrief';
-import { BRIEF_HEADINGS, buildFallbackBrief, findHardToSay, type BriefDataset } from '../../../supabase/functions/generate-session-prep/brief';
+import { BRIEF_HEADINGS, BRIEF_SYSTEM_PROMPT, buildFallbackBrief, findHardToSay, type BriefDataset } from '../../../supabase/functions/generate-session-prep/brief';
 
 const sample = `1. Safety
 - No open safety flags or alerts.
@@ -127,6 +127,18 @@ describe('session brief', () => {
     expect(b.points[2].said[0].text).toBe('I could not face the meeting');
     expect(b.recordOnly).toBe(true);
     expect(text).not.toMatch(/\b\d+ (check-ins?|of \d)|\/5|\/10|\(3\)/i);
+  });
+
+  it('asks the AI for one layout only, in the order the screen reads it', () => {
+    const asked = [...BRIEF_SYSTEM_PROMPT.matchAll(/^(\d+)\. (.+)$/gm)].map((m) => `${m[1]}. ${m[2]}`);
+    expect(asked).toEqual(BRIEF_HEADINGS.map((h, i) => `${i + 1}. ${h}`));
+  });
+
+  it('reads each day with what happened and the feelings they chose', () => {
+    const b = parseGuideBrief('1. Since last session\nA hard week.\n2. Their days\n- Tue 29 Dec | Said no to Saturday. | proud, guilty\n- Wed 30 Dec | Walked home.\n3. Points to talk about\n- Point: Saying no')!;
+    expect(b.since).toBe('A hard week.');
+    expect(b.days).toEqual([{ day: 'Tue 29 Dec', text: 'Said no to Saturday.', felt: 'proud, guilty' }, { day: 'Wed 30 Dec', text: 'Walked home.', felt: '' }]);
+    expect(b.points).toHaveLength(1);
   });
 
   it('an empty record says so without inventing anything', () => {

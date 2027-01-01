@@ -19,6 +19,7 @@ import { useAuth } from '@/lib/auth';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import type { Client } from './types';
 import { parseGuideBrief, parseSessionBrief } from '@/lib/sessionBrief';
+import lakePhoto from '@/assets/auth-forest-lake.webp';
 import { GuideBriefView } from './GuideBriefView';
 import { SessionBriefView } from './SessionBriefView';
 import { useSay } from '@/i18n/plain';
@@ -201,25 +202,28 @@ export function SessionPrepTab({
 
   return (
     <section aria-labelledby="ai-brief-title" className="space-y-5">
-      <div className="rounded-[22px] border border-card-border bg-card p-6 sm:p-8">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-          <div className="min-w-0">
-            <h3 id="ai-brief-title" className="font-display text-[22px] leading-tight text-foreground">{t('sessionPrep.titleBeforeSession', 'Before the session')}</h3>
-            <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">{t('sessionPrep.descriptionShort', 'A short read before you meet.')}</p>
-          </div>
-          <Button
-            onClick={onGenerate}
-            disabled={!selectedClientId || isLoading}
-            className="h-12 w-full shrink-0 gap-2 rounded-full px-7 text-[14.5px] font-semibold sm:w-auto"
-          >
-            {isLoading ? <BrandLoader className="h-4 w-4" /> : sessionPrep ? <RefreshCw className="h-4 w-4" /> : null}
-            {isLoading
-              ? t('sessionPrep.generating')
-              : sessionPrep
-              ? t('sessionPrep.refreshBtn')
-              : t('sessionPrep.generateBtnPrepare', 'Prepare the brief')}
-          </Button>
+      <div className="on-photo relative isolate flex min-h-[200px] flex-wrap items-end justify-between gap-5 overflow-hidden rounded-[26px] bg-[#16281f] px-6 pb-6 pt-16 text-white sm:px-8">
+        <img src={lakePhoto} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,38,31,.25),rgba(18,38,31,.6)_45%,rgba(18,38,31,.92))]" />
+        <div className="min-w-0">
+          <h3 id="ai-brief-title" className="font-display text-[32px] leading-tight text-white sm:text-[36px]">{t('sessionPrep.titleBeforeSession', 'Before the session')}</h3>
+          <p className="mt-1 max-w-xl text-[16px] text-white">{selectedClient ? clientName : t('sessionPrep.descriptionShort', 'A short read before you meet.')}</p>
         </div>
+        <button
+          type="button"
+          onClick={onGenerate}
+          disabled={!selectedClientId || isLoading}
+          className="inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold text-[#1f4636] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1f4636] disabled:opacity-70 sm:w-auto"
+        >
+          {isLoading ? <BrandLoader className="h-4 w-4" /> : sessionPrep ? <RefreshCw className="h-4 w-4" aria-hidden="true" /> : null}
+          {isLoading
+            ? t('sessionPrep.generating')
+            : sessionPrep
+            ? t('sessionPrep.refreshBtn')
+            : t('sessionPrep.generateBtnPrepare', 'Prepare the brief')}
+        </button>
+      </div>
+      <div className="empty:hidden">
         {activeClients.length > 1 && (
           <Select value={selectedClientId || ''} onValueChange={onClientSelect}>
             <SelectTrigger className="mt-6 h-11 w-full sm:w-64" aria-label={t('sessionPrep.selectClient')}>
@@ -292,7 +296,7 @@ export function SessionPrepTab({
                 </div>
               </div>
 
-              {selectedClient?.client_user_id && <BriefWeek key={selectedClient.client_user_id} clientId={selectedClient.client_user_id} />}
+              {selectedClient?.client_user_id && !guide?.days?.length && <BriefWeek key={selectedClient.client_user_id} clientId={selectedClient.client_user_id} />}
               {guide ? (
                 <GuideBriefView brief={guide} clientId={selectedClient?.client_user_id ?? null} clientName={clientName} />
               ) : brief ? (

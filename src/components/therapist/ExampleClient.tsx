@@ -3,7 +3,7 @@ import { isThisYear, subDays } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown } from 'lucide-react';
 import {
-  EXAMPLE_BRIEF, EXAMPLE_CHECKUPS, EXAMPLE_ENTRIES, EXAMPLE_HELPS, EXAMPLE_INTRO, EXAMPLE_NOTES, EXAMPLE_PLAN,
+  EXAMPLE_BRIEF, EXAMPLE_CHECKUPS, EXAMPLE_DAYS, EXAMPLE_ENTRIES, EXAMPLE_HELPS, EXAMPLE_INTRO, EXAMPLE_NOTES, EXAMPLE_PLAN,
   EXAMPLE_SENT, EXAMPLE_TOPICS, splitSource,
 } from '@/config/exampleClient';
 import { getAssessmentInfo, getSeverityLabel } from '@/hooks/useClinicalAssessments';
@@ -70,16 +70,18 @@ export default function ExampleClient({ name, part, onOpen }: { /** What the the
   const { t } = useTranslation(['therapist', 'assessments']);
   const waiting = EXAMPLE_TOPICS.length;
 
+  const source = (from: string) => { const { kind, daysAgo } = splitSource(from); return `${read(kind)} · ${shortDay(daysAgo)}`; };
+  const brief: GuideBrief = {
+    ...EXAMPLE_BRIEF,
+    since: read(EXAMPLE_BRIEF.since),
+    days: EXAMPLE_DAYS.map((d) => ({ day: shortDay(d.daysAgo), text: read(d.text), felt: d.felt.map(read).join(', ') })),
+    points: EXAMPLE_BRIEF.points.map((p) => ({ title: read(p.title), why: read(p.why), said: p.said.map((q) => ({ text: read(q.text), source: source(q.source) })), ask: p.ask.map(read) })),
+    fromLast: EXAMPLE_BRIEF.fromLast.map((x) => ({ status: x.status, agreed: read(x.agreed), since: read(x.since) })),
+    helped: EXAMPLE_BRIEF.helped.map((h) => ({ what: read(h.what), said: read(h.said), source: source(h.source) })),
+    changed: EXAMPLE_BRIEF.changed.map((c) => ({ tag: c.tag, text: read(c.text) })),
+  };
+
   if (part === 'brief') {
-    const source = (from: string) => { const { kind, daysAgo } = splitSource(from); return `${read(kind)} · ${shortDay(daysAgo)}`; };
-    const brief: GuideBrief = {
-      ...EXAMPLE_BRIEF,
-      since: read(EXAMPLE_BRIEF.since),
-      points: EXAMPLE_BRIEF.points.map((p) => ({ title: read(p.title), why: read(p.why), said: p.said.map((q) => ({ text: read(q.text), source: source(q.source) })), ask: p.ask.map(read) })),
-      fromLast: EXAMPLE_BRIEF.fromLast.map((x) => ({ status: x.status, agreed: read(x.agreed), since: read(x.since) })),
-      helped: EXAMPLE_BRIEF.helped.map((h) => ({ what: read(h.what), said: read(h.said), source: source(h.source) })),
-      changed: EXAMPLE_BRIEF.changed.map((c) => ({ tag: c.tag, text: read(c.text) })),
-    };
     return (
       <div className="space-y-8">
         <Helps>{read(EXAMPLE_HELPS.brief)}</Helps>
@@ -213,12 +215,12 @@ export default function ExampleClient({ name, part, onOpen }: { /** What the the
   return (
     <div className="space-y-4">
       <Helps>{read(EXAMPLE_INTRO)}</Helps>
-      <BriefCard brief={null} firstPoint={read(EXAMPLE_BRIEF.points[0].title)} onOpen={() => onOpen('brief')} />
+      <BriefCard brief={null} example={brief} onOpen={() => onOpen('brief')} />
       <TileGrid onOpen={onOpen} tiles={[
-        { id: 'shared', label: t('workspace.tabs.sharedShort', 'Shared'), detail: t('workspace.newCount', { count: 3, defaultValue: '{{count}} new' }) },
-        { id: 'topics', label: say('Topics'), detail: say('Waiting: {{number}}', { number: waiting }) },
-        { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes'), detail: say('Last: {{date}}', { date: noteDay(EXAMPLE_NOTES[0].daysAgo) }) },
-        { id: 'plan', label: t('workspace.tabs.planShort', 'Plan'), detail: say('Updated: {{date}}', { date: noteDay(EXAMPLE_NOTES[0].daysAgo) }) },
+        { id: 'shared', label: t('workspace.tabs.sharedShort', 'Shared'), detail: t('workspace.newCount', { count: 3, defaultValue: '{{count}} new' }), words: read(EXAMPLE_ENTRIES[0].title) },
+        { id: 'topics', label: say('Topics'), detail: say('Waiting: {{number}}', { number: waiting }), words: read(EXAMPLE_TOPICS[0].text) },
+        { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes'), detail: say('Last: {{date}}', { date: noteDay(EXAMPLE_NOTES[0].daysAgo) }), own: `${t('sessionNotes.focusNextTime', 'Focus next time')}: ${read(EXAMPLE_NOTES[0].next)}` },
+        { id: 'plan', label: t('workspace.tabs.planShort', 'Plan'), detail: say('Updated: {{date}}', { date: noteDay(EXAMPLE_NOTES[0].daysAgo) }), own: read(EXAMPLE_PLAN.working) },
       ]} />
     </div>
   );

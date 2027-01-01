@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "En kort færdighed, du gentager hver dag, så den falder dig let, når tingene bliver svære.",
   "Stop here": "Stop her",
   "Your therapist could not be told. Please use Get help now.": "Din terapeut kunne ikke få besked. Brug \"Få akut hjælp\".",
-  "On a mobile, if you cannot speak, press 55 when asked.": "Ringer du fra en mobil og ikke kan tale, så tryk 55, når du bliver bedt om det."
+  "On a mobile, if you cannot speak, press 55 when asked.": "Ringer du fra en mobil og ikke kan tale, så tryk 55, når du bliver bedt om det.",
+  "The day in short": "Dagen kort fortalt",
+  "Afterwards you said: {{answer}}": "Bagefter sagde du: {{answer}}",
+  "Their days": "Dag for dag",
+  "You last met on {{date}}.": "I mødtes sidst den {{date}}.",
+  "It did not help": "Det hjalp ikke"
 }

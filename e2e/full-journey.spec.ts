@@ -90,7 +90,7 @@ test.describe('Full connected journey', () => {
     // --- 5. Progress shows what was actually written ------------------
     await page.goto('/progress');
     await page.getByRole('main').getByRole('listitem').getByRole('button').last().click();
-    await expect(page.getByRole('heading', { name: 'You wrote' })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole('link', { name: /^Open it: / }).first()).toBeVisible({ timeout: 15000 });
     await expect(page.getByText(TRIGGER_TEXT)).toBeVisible({ timeout: 15000 });
 
     // --- 6. Sharing stays under the person's own control --------------

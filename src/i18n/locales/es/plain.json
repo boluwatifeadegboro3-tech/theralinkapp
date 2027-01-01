@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "Una habilidad breve para repetir cada día, para que te salga con facilidad cuando las cosas se pongan difíciles.",
   "Stop here": "Parar aquí",
   "Your therapist could not be told. Please use Get help now.": "No se pudo avisar a tu terapeuta. Usa «Pedir ayuda urgente».",
-  "On a mobile, if you cannot speak, press 55 when asked.": "Desde un móvil, si no puedes hablar, pulsa 55 cuando te lo pidan."
+  "On a mobile, if you cannot speak, press 55 when asked.": "Desde un móvil, si no puedes hablar, pulsa 55 cuando te lo pidan.",
+  "The day in short": "El día en pocas palabras",
+  "Afterwards you said: {{answer}}": "Después dijiste: {{answer}}",
+  "Their days": "Día a día",
+  "You last met on {{date}}.": "Su último encuentro fue el {{date}}.",
+  "It did not help": "No ayudó"
 }

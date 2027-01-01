@@ -31,11 +31,11 @@ export const EXAMPLE_HELPS = {
 const from = (kind: string, daysAgo: number) => `${kind}|${daysAgo}`;
 
 export const EXAMPLE_BRIEF: GuideBrief = {
-  since: 'A hard start to the week, then steadier. Alex\'s manager moved a deadline forward and sleep fell apart for three nights. Then Alex said no to an extra shift for the first time, and slept through. Their sister came up twice, which is new.',
+  since: 'A hard start to the week, then steadier. Alex\'s manager moved a deadline forward and sleep fell apart for three nights: awake at three, "writing emails in my head". Alex nearly called their sister, Priya, but did not know how to start; they have not spoken properly since spring. The next evening Alex wrote the worry down and "stopped rehearsing it". Then, asked to work Saturday, Alex said no in person for the first time, with a shaking voice. The manager just said fine, but the guilt lasted all evening. The day after, Alex walked home from work without the phone and said "it gave the day an end".',
   points: [
     {
       title: 'Saying no at work, and what it felt like after',
-      why: 'This is the step you have been working towards. Alex did it, then spent the evening feeling guilty, so the win may get lost.',
+      why: 'This is the step you agreed last time. Alex did it, in person, and it went better than they feared: the manager just said fine. But they spent the evening feeling they had let everyone down, so they may bring you the guilt and not the win. It also links to their goal of keeping the weekend, and to being the dependable one at home as a child.',
       said: [
         { text: 'I said I could not take Saturday. My voice shook but I said it.', source: from('Check-in', 3) },
         { text: 'Then I felt guilty all evening, like I had let everyone down.', source: from('Journal', 3) },
@@ -44,13 +44,13 @@ export const EXAMPLE_BRIEF: GuideBrief = {
     },
     {
       title: 'Nights before a deadline',
-      why: 'Every bad night in the last two weeks came before a day with a deadline. Alex has not linked the two themselves.',
+      why: 'The bad nights came after the deadline moved, and Alex described lying awake writing emails in their head. Writing the worry down helped on the evening they tried it, so there may be something here to build on. Alex has not linked the nights and the deadlines themselves.',
       said: [{ text: 'Awake at three again, writing emails in my head.', source: from('Check-in', 6) }],
       ask: ['What is usually still open in your mind when you go to bed on those nights?'],
     },
     {
       title: 'Their sister',
-      why: 'Mentioned for the first time, and only in passing. It may be hard to bring up.',
+      why: 'Priya came up for the first time. Alex wrote that they nearly called her but did not know how to start, and that they have not spoken properly since spring. They have since added "How to start a message to Priya" as a topic, so they may want help with the first words.',
       said: [{ text: 'I nearly called Priya but I did not know how to start.', source: from('Moment: I feel lonely', 5) }],
       ask: ['Would it help to talk about Priya today, or keep her for another time?'],
     },
@@ -71,6 +71,15 @@ export const EXAMPLE_BRIEF: GuideBrief = {
   ],
   recordOnly: false,
 };
+
+/** The same week, a line for each day something was shared. */
+export const EXAMPLE_DAYS = [
+  { daysAgo: 6, text: 'Awake at three again after the deadline moved, "writing emails in my head".', felt: ['worried', 'drained'] },
+  { daysAgo: 5, text: 'Nearly called Priya, but did not know how to start. They have not spoken properly since spring.', felt: [] },
+  { daysAgo: 4, text: 'Worried the report would be late and it would be their fault. Wrote it down, and planned to ask Dana for the numbers at ten the next day. "Once it was on paper I stopped rehearsing it."', felt: [] },
+  { daysAgo: 3, text: 'Said no to working Saturday: "My voice shook but I said it." Had expected a fight, but the manager just said fine. Then felt guilty all evening, "like I had let everyone down".', felt: ['proud', 'guilty'] },
+  { daysAgo: 2, text: 'Walked home from work, twenty minutes with no phone. Said it gave the day an end, and that they were not "carrying the whole office home".', felt: ['calmer', 'tired'] },
+];
 
 export const EXAMPLE_ENTRIES: ExampleEntry[] = [
   {

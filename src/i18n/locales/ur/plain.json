@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "ہر روز دہرانے کے لیے ایک چھوٹی مہارت، تاکہ مشکل وقت میں آسانی سے کام آئے۔",
   "Stop here": "یہیں رکیں",
   "Your therapist could not be told. Please use Get help now.": "آپ کے معالج کو اطلاع نہیں دی جا سکی۔ براہ کرم \"فوری مدد حاصل کریں\" استعمال کریں۔",
-  "On a mobile, if you cannot speak, press 55 when asked.": "موبائل سے کال کرتے ہوئے اگر آپ بول نہیں سکتے تو کہے جانے پر 55 دبائیں۔"
+  "On a mobile, if you cannot speak, press 55 when asked.": "موبائل سے کال کرتے ہوئے اگر آپ بول نہیں سکتے تو کہے جانے پر 55 دبائیں۔",
+  "The day in short": "دن کا خلاصہ",
+  "Afterwards you said: {{answer}}": "اس کے بعد آپ نے کہا: {{answer}}",
+  "Their days": "دن بہ دن",
+  "You last met on {{date}}.": "آپ کی آخری ملاقات {{date}} کو ہوئی۔",
+  "It did not help": "اس سے مدد نہیں ملی"
 }

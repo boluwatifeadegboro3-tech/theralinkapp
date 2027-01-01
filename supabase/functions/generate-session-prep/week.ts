@@ -59,7 +59,7 @@ export function summaryStart(o: { lastSession?: string | null; connectedAt?: str
 
 const MAX_DAYS = 14;
 const DAY_MS = 86_400_000;
-const text = (v: unknown, max = 420): string => {
+const text = (v: unknown, max = 1200): string => {
   const s = typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '';
   return s.length > max ? `${s.slice(0, max).trim()}…` : s;
 };
@@ -91,7 +91,7 @@ export function feelingsOf(c: Row): string[] {
 }
 
 /** What the client wrote or said in a check-in. `reflection` is Thera's reply, so it is never used. */
-export function checkInWords(c: Row, max = 420): string {
+export function checkInWords(c: Row, max = 1200): string {
   if (c.mode === 'quick') return '';
   if (c.mode === 'evening_ritual') return text(c.reflection_text, max);
   const parts = uniq([text(c.opening_answer, max), text(c.one_sentence, max)]);
@@ -100,11 +100,11 @@ export function checkInWords(c: Row, max = 420): string {
 
 const HIDDEN = /(^id$|_id$|Id$|^version$|^source$|^step$|^stage$|^route$|^slug$|^status$|completed|in_progress|_at$|^timestamp$|^mood|score|rating|intensity|^stress|^sleep|^energy|_int$)/i;
 /** The written answers in a saved exercise. Numbers are left out: therapists never see ratings. */
-export function exerciseWords(data: unknown, max = 320): string {
+export function exerciseWords(data: unknown, max = 900): string {
   const out: string[] = [];
   const walk = (v: unknown, depth: number) => {
     if (depth > 4) return;
-    if (typeof v === 'string') { const s = text(v, 200); if (/\p{L}/u.test(s) && !/^https?:|^\d{4}-\d\d-\d\dT/.test(s)) out.push(s); }
+    if (typeof v === 'string') { const s = text(v, 400); if (/\p{L}/u.test(s) && !/^https?:|^\d{4}-\d\d-\d\dT/.test(s)) out.push(s); }
     else if (Array.isArray(v)) v.forEach((x) => walk(x, depth + 1));
     else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => { if (!HIDDEN.test(k)) walk(x, depth + 1); });
   };
@@ -147,7 +147,7 @@ export function buildWeek(input: WeekInput): Week {
       when: partOfDay(at, tz),
       from: isMoment ? `Moment: ${name}` : isJournal ? 'Journal' : c.mode === 'evening_ritual' ? 'Evening reflection' : 'Check-in',
       words: checkInWords(c),
-      setOffBy: text(c.trigger_text, 200) || undefined,
+      setOffBy: text(c.trigger_text, 400) || undefined,
       onTheirMind: c.mode === 'quick' ? words(c.feeling_tags).map(plain).filter((x) => x !== 'nothing specific') : c.carrying_tag ? [plain(String(c.carrying_tag))] : undefined,
       appSuggested: Array.isArray(steps) ? steps.map((s) => text(s?.title, 90)).filter(Boolean).slice(0, 3) : undefined,
     });
@@ -183,7 +183,7 @@ export function buildWeek(input: WeekInput): Week {
     const day = dayOf(at);
     const name = text(a.title, 90);
     day.tried.push(`${name} (you set this)`);
-    add(day, { when: partOfDay(at, tz), from: `Practice you set: ${name}`, words: text(a.client_notes, 240) });
+    add(day, { when: partOfDay(at, tz), from: `Practice you set: ${name}`, words: text(a.client_notes, 600) });
   }
 
   for (const d of days.values()) {
