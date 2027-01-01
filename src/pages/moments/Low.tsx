@@ -25,7 +25,7 @@ export default function Low() {
           icon: Heart, label: 'How is it right now?', body: 'Pick the closest answer.', kind: 'choice', field: 'now', single: true,
           options: ["Low, but I'm getting through", 'I can hardly do anything', "I don't want to be here"],
         },
-        { icon: Phone, label: 'You need a person, not an exercise', body: 'If you might act on this, call emergency services or a crisis line now. If you can, tell someone near you: "I\'m not safe on my own."', when: { field: 'now', options: [2] }, getHelp: true, notAPlan: true, waitForTap: true },
+        { icon: Phone, label: 'You need a person, not an exercise', body: 'If you might act on this, call emergency services or a crisis line now. If you can, tell someone near you: "I\'m not safe on my own."', when: { field: 'now', options: [2] }, getHelp: true, tellsTherapist: true, notAPlan: true, waitForTap: true },
         {
           icon: CloudRain, label: 'What kind of low is it?', body: 'Pick any that fit. There is no wrong answer.', kind: 'choice', field: 'kind', when: ABLE,
           options: ['Worn out', 'Flat, nothing feels worth it', 'Sad about something', 'Not sure'],
