@@ -56,6 +56,7 @@ const MAP: Record<string, ToolRouteEntry> = {
   spiralling_check: { itemKey: 'momentSpirallingCheck', route: '/moments/anxious', category: 'moments', isTool: true },
   anxious_write: { itemKey: 'momentAnxiousWrite', route: '/moments/anxious', category: 'moments', isTool: true },
   cant_sleep_write: { itemKey: 'momentCantSleepWrite', route: '/moments/cant-sleep', category: 'moments', isTool: true },
+  bad_dream_note: { itemKey: 'momentBadDreamWrite', route: '/moments/bad-dream', category: 'moments', isTool: true },
   numb_write: { itemKey: 'momentNumbWrite', route: '/moments/numb', category: 'moments', isTool: true },
   lonely_letter: { itemKey: 'momentLonelyLetter', route: '/moments/lonely', category: 'moments', isTool: true },
   restless_next_step: { itemKey: 'momentRestlessWrite', route: '/moments/restless', category: 'moments', isTool: true },

@@ -169,7 +169,7 @@ describe("Library accessibility", () => {
 
   it("shows bookmarked guides and opens only their themed collection", async () => {
     render(<Library />, { initialEntries: ["/library?area=sleep-rest&all=1"] });
-    expect((await screen.findAllByText("Sleep that comes more easily")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("How to sleep better: what really works")).length).toBeGreaterThan(0);
     expect(await screen.findByLabelText("Saved")).toBeInTheDocument();
     // Not in the sleep category and not seeded as recently-viewed, so it
     // should disappear from the (now filtered) catalog grid entirely.

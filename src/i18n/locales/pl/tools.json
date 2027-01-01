@@ -652,7 +652,7 @@
             "description": "Ogranicz bodźce i wycisz się, gdy wszystko jest za głośne"
           },
           "cant-sleep-settle": {
-            "title": "Wyciszenie przed snem",
+            "title": "Nie mogę spać",
             "time": "5 min",
             "description": "Wycisz zajętą głowę, gdy nie możesz zasnąć"
           },

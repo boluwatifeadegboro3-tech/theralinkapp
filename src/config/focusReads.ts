@@ -167,4 +167,5 @@ export const MOMENT_READS: Record<string, string> = {
   'asking-for-help': 'struggling-to-ask-for-help',
   'life-figured-out': 'life-figured-out',
   'cant-sleep': 'racing-mind-at-night',
+  'bad-dream': 'waking-up-unable-to-move',
 };

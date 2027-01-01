@@ -652,7 +652,7 @@
             "description": "Her şey gürültülü geldiğinde uyaranları azalt ve yatış"
           },
           "cant-sleep-settle": {
-            "title": "Uykuya hazırlan",
+            "title": "Uyuyamıyorum",
             "time": "5 dk",
             "description": "Uykuya dalamadığında meşgul zihnini sustur"
           },

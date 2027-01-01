@@ -78,7 +78,10 @@ export const MOMENT_GROUPS: Group[] = [
   },
   {
     id: 'sleep', title: "I can't sleep",
-    items: [m('cant-sleep', "I can't sleep", '/moments/cant-sleep')],
+    items: [
+      m('cant-sleep', "I can't sleep", '/moments/cant-sleep'),
+      m('bad-dream', 'I had a bad dream', '/moments/bad-dream'),
+    ],
     extra: { label: 'Calm sounds for sleep', to: '/toolkit?view=sounds' },
   },
 ];

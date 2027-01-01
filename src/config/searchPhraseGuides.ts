@@ -99,22 +99,6 @@ const FIRST_SEARCH_PHRASE_GUIDES: LibraryGuide[] = [
     ],
   },
   {
-    id: 'how-to-fall-asleep-when-anxious',
-    category: 'sleep',
-    title: 'How to fall asleep when your mind will not switch off',
-    summary: 'Why anxiety and sleep clash, and calm steps for the minutes before bed and the moments you lie awake.',
-    minutes: 6,
-    references: ['NICE. Insomnia. https://cks.nice.org.uk/topics/insomnia/', 'Espie, C. A. (2006). Overcoming Insomnia and Sleep Problems. Robinson.'],
-    sections: [
-      { heading: 'Why it happens', body: 'When you are anxious, your body stays on alert, and sleep needs the opposite. Bedtime is often the first quiet moment of the day, so worries fill the space. Trying hard to sleep adds pressure, which keeps you more awake.' },
-      { heading: 'Before bed', body: '- Have a wind-down hour with dim light and fewer screens.\n- Write tomorrow\'s worries and to-dos on paper so they are not held in your head.\n- Keep caffeine to the morning and avoid heavy meals late.\n- Do something calm and familiar, like a shower, reading or gentle stretching.' },
-      { heading: 'Lying awake', body: 'Try slow breathing with longer out-breaths, or relax muscle groups from your feet up. If you are still awake after roughly 20 minutes, get up, go somewhere dim and do something boring until you feel sleepy, then go back to bed. This teaches your brain that bed is for sleep, not worry.' },
-      { heading: 'Be kind about it', body: 'One bad night is unpleasant but your body is usually able to cope. Telling yourself "I can rest even if I do not sleep" can reduce the pressure.' },
-      { heading: 'A small step for today', body: 'Choose a wake-up time and keep it the same for the next week, even after a poor night. A steady wake time helps your sleep settle.' },
-      { heading: 'When to look for more support', body: `If poor sleep lasts more than a few weeks or affects your days, talk to a GP or doctor. CBT for insomnia is a well-supported approach. ${HELP}` },
-    ],
-  },
-  {
     id: 'how-to-deal-with-loneliness',
     category: 'relationships',
     title: 'How to deal with loneliness',
@@ -258,11 +242,6 @@ const FIRST_FAQ: Record<string, { q: string; a: string }[]> = {
     { q: 'What do I do when everything feels like too much?', a: 'Write everything down, circle what truly has to happen today, and do the first five minutes of one task.' },
     { q: 'Why do I get overwhelmed so easily?', a: 'Tiredness, stress, carrying too much alone and not having clear priorities all make overwhelm more likely.' },
     { q: 'Is constant overwhelm a sign of burnout?', a: 'It can be. If overwhelm lasts for weeks with exhaustion and detachment, talk to a doctor.' },
-  ],
-  'how-to-fall-asleep-when-anxious': [
-    { q: 'How can I fall asleep fast when anxious?', a: 'Write your worries down before bed, keep the room dark and cool, and if you cannot sleep after about 20 minutes, get up and do something dull.' },
-    { q: 'Why is my anxiety worse at night?', a: 'With fewer distractions, worries come to the surface. Tiredness also makes problems feel bigger.' },
-    { q: 'When should I see a doctor about sleep?', a: 'If you have struggled to sleep most nights for more than a month, a doctor can help, often with CBT for insomnia.' },
   ],
   'how-to-deal-with-loneliness': [
     { q: 'How do I stop feeling lonely?', a: 'Small, regular contact helps most: one message, one regular activity, one conversation. Connection builds through repetition.' },

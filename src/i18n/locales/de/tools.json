@@ -652,7 +652,7 @@
             "description": "Reize verringern und zur Ruhe kommen, wenn alles laut wirkt"
           },
           "cant-sleep-settle": {
-            "title": "Zur Ruhe kommen",
+            "title": "Ich kann nicht schlafen",
             "time": "5 Min.",
             "description": "Einen vollen Kopf beruhigen, wenn du nicht einschlafen kannst"
           },

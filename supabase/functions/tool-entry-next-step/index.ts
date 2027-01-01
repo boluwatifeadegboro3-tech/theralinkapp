@@ -87,6 +87,7 @@ const READY_HINTS: Record<string, string> = {
   faraway_anchors: 'one short sentence they can repeat that names where they are and that they are here now. label: "A sentence to come back to"',
   moment_ground_complete: 'one short plan for the next ten minutes, from what they wrote. label: "Your next ten minutes"',
   anxious_write: 'one action for the worry, or a set worry time, from what they wrote. label: "What to do with the worry"',
+  bad_dream_note: 'their line for the morning, said back kindly in one sentence. Never describe or explain the dream. label: "For the morning"',
   cant_sleep_write: 'a short list (max 3 items) of what they wrote, parked for the morning. label: "Parked for the morning"',
 };
 

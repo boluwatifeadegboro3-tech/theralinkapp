@@ -291,7 +291,8 @@ export function useToolSections(t: (key: string) => string): Section[] {
  * rather than by clinical modality — "Anxious right now" instead of
  * "Emotions", "Stuck in a thought" instead of "Thinking" — so someone can
  * scan and pick without already knowing a tool's name or category. Every
- * tool id below must appear in exactly one group (enforced by a test).
+ * tool id below must appear in exactly one group (enforced by a test), except
+ * the few named in ALSO_IN_TOPIC.
  *
  * Reuses each tool's already-resolved title/description/time from
  * useToolSections() rather than re-keying i18n content under new group
@@ -367,6 +368,11 @@ const JOINS_TOPIC: Record<string, string[]> = {
 /** Older exercises that come first in a topic: panic is written down the same day, before anything else here. */
 const LEADS_TOPIC: Record<string, string[]> = { 'fears-panic': ['panic-record'], 'low-mood': ['low-mood-lift'] };
 
+/** Exercises shown in a second topic as well, because people look for them there. */
+export const ALSO_IN_TOPIC: Record<string, string[]> = {
+  'sleep-difficulties': ['trauma-nightmare-rescript', 'evening-of-your-own', 'shift-sleep-plan', 'newborn-night-plan'],
+};
+
 /**
  * Exercises that left the Toolkit but may hold something a person saved. They
  * open only from that saved entry (see AllToolsHub), never from a list.
@@ -392,7 +398,7 @@ export function useNeedGroups(t: (key: string) => string): Section[] {
       label: t(`allToolsHub.needGroups.${group.id}.label`),
       subtitle: t(`allToolsHub.needGroups.${group.id}.subtitle`),
       info: t(`allToolsHub.needGroups.${group.id}.info`),
-      tools: group.toolIds.map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
+      tools: [...group.toolIds, ...(ALSO_IN_TOPIC[group.id] ?? [])].map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
     })),
     ...EXERCISE_GROUPS.map((group) => ({
       id: group.id,

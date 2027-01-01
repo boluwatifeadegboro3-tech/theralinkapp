@@ -114,90 +114,7 @@ The first time you have symptoms like these, or if they ever feel different from
     ],
   },
 
-  sleep: {
-    summary: 'You cannot force sleep, but you can make it easier for sleep to arrive. These are the changes with the best evidence behind them.',
-    sections: [
-      {
-        heading: 'What is happening when sleep will not come',
-        body: `Sleep depends on two things working together. "Sleep pressure" builds the longer you are awake, and your body clock tells you when it is the right time. Stress, worry and irregular routines can pull these out of line, so you feel tired but wired.
 
-After a few bad nights, many people start to dread bedtime. Lying in bed trying hard to sleep then becomes linked with frustration, which keeps the brain alert. This is why sleep problems can continue long after the original stress has passed.`,
-      },
-      {
-        heading: 'Why trying harder backfires',
-        body: `Sleep is something that happens to you when you stop trying. Effort, clock-watching and calculating how many hours are left all signal to the brain that something important is at stake, which keeps you awake.
-
-The approach with the strongest evidence for long-term sleep problems, CBT for insomnia (CBT-I), works by rebuilding the link between bed and sleep, and by steadying your body clock.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `- Get up at the same time every day, including weekends. This is the single most useful anchor for your body clock.
-- Go to bed when you feel sleepy, not just tired or because it is a certain time.
-- If you have been awake for what feels like twenty minutes, get up. Do something calm in dim light, such as reading or listening to quiet audio, and go back when sleepy.
-- Keep the bed for sleep and sex. Scroll, work and worry somewhere else.
-- Get daylight in the morning, ideally outside, for at least ten minutes.
-- Stop caffeine after midday and avoid using alcohol to fall asleep. It breaks up sleep later in the night.
-- Turn the clock away from you so you cannot check it.`,
-      },
-      {
-        heading: 'If it does not help straight away',
-        body: `These changes often make sleep feel a little worse for a week or two before it improves, because you are rebuilding a habit. Keep the wake-up time steady even after a poor night, and avoid long daytime naps; a short nap of twenty minutes before mid-afternoon is fine if you need it.
-
-One bad night does not undo your progress. Most people cope better on less sleep than they fear, and worrying about the effect of poor sleep is often more tiring than the lost sleep itself.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `Talk to your GP if poor sleep lasts more than a month, affects your daytime life, or comes with loud snoring, gasping in your sleep, restless legs, or low mood. CBT-I is recommended as the first treatment for long-term insomnia, and is available in person, in groups and through approved digital programmes.
-
-If you are not sleeping because you feel unsafe, or your thoughts at night turn to harming yourself, use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Riemann, D. et al. (2017). European guideline for the diagnosis and treatment of insomnia. Journal of Sleep Research, 26(6), 675 to 700.',
-    ],
-  },
-
-  'racing-mind-at-night': {
-    summary: 'When the lights go off, your mind switches on. Here is why night-time thinking feels so loud, and how to give it somewhere else to go.',
-    sections: [
-      {
-        heading: 'What is happening',
-        body: `During the day, your attention is taken up by tasks, people and noise. At night, with nothing else to do, unfinished business comes forward: conversations you replay, plans for tomorrow, worries about things you cannot fix right now.
-
-Tiredness also makes the brain worse at putting things in perspective. Problems that feel manageable at 2pm can feel overwhelming at 2am. That does not mean they have become bigger, only that your brain is less able to judge them.`,
-      },
-      {
-        heading: 'Why it keeps going',
-        body: `The more you try to stop a thought, the more it tends to return. Lying still and trying to switch off can make the mind work harder. Racing thoughts also keep your body slightly alert, and a slightly alert body makes thoughts race more.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `Earlier in the evening:
-- Set aside ten minutes, a few hours before bed, to write down what is on your mind. For each item, add one next step or "nothing to do tonight".
-- Write tomorrow's to-do list before you finish work, so your brain does not hold it for you.
-- Have a wind-down hour with lower lights and calmer activities.
-
-In bed:
-- Keep a notepad nearby. If a thought arrives, write one line and tell yourself you will look at it in the morning.
-- Breathe in for four and out for six, letting your body get heavier on each out-breath.
-- Give your mind something gentle and boring to do, such as picturing a familiar walk in detail or thinking of a fruit for each letter of the alphabet.
-- If you are still wide awake after what feels like twenty minutes, get up and do something calm in dim light until you feel sleepy.`,
-      },
-      {
-        heading: 'If it does not help straight away',
-        body: `Some nights will still be busy in your head, and that is normal. Instead of fighting the thoughts, try noticing them with a label such as "planning" or "worrying" and letting them pass like cars on a road. Rest with your eyes closed still helps your body recover, even if sleep takes a while.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If night-time thinking is affecting your sleep most nights for several weeks, or the thoughts are about the same worry over and over, talking to a GP or therapist can help. Worry and insomnia both respond well to CBT.
-
-If your thoughts at night turn to not wanting to be here or harming yourself, please do not wait until morning. Use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Harvey, A. G. (2002). A cognitive model of insomnia. Behaviour Research and Therapy, 40(8), 869 to 893.',
-    ],
-  },
 
   'low-mood-action': {
     summary: 'Low mood makes you do less, and doing less makes mood lower. Small, planned actions are one of the best-tested ways to start feeling better.',
@@ -2595,47 +2512,6 @@ If you feel hopeless or unsafe, please use Get help now.`,
     ],
   },
 
-  'after-a-bad-night': {
-    summary: 'One bad night of sleep is unpleasant but manageable. How you handle the next day can make the following night easier.',
-    sections: [
-      {
-        heading: 'What is happening',
-        body: `After a poor night's sleep, you may feel foggy, irritable, emotional or anxious. Things can feel harder than usual. It is easy to worry that the whole day, or even the week, will be ruined.
-
-In reality, most people cope better on less sleep than they fear. Your body is good at catching up, and the next night's sleep is often deeper.`,
-      },
-      {
-        heading: 'Why the next day matters',
-        body: `It is tempting to lie in, nap for a long time, or cancel everything. But these can throw your body clock out and make it harder to sleep the next night, leading to a cycle of poor sleep.
-
-Worrying about the effects of poor sleep can also make you more tired and more likely to sleep badly again.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `- Get up at your usual time, even if you slept badly. This protects your body clock.
-- Get daylight early, ideally outside, for at least ten minutes.
-- If you need a nap, keep it short (around 20 minutes) and before mid-afternoon.
-- Go easy on caffeine: a normal morning amount is fine, but avoid having more later to compensate.
-- Prioritise. Do the essential things, and postpone tasks that need sharp focus where you can.
-- Move a little: a walk can lift energy and mood.
-- Eat regular meals, and avoid relying on sugar to keep going.
-- Go to bed when you feel sleepy that evening, rather than very early.
-- Be kind to yourself. You may feel more emotional than usual, and that is understandable.`,
-      },
-      {
-        heading: 'If it does not help straight away',
-        body: `You may still feel tired, and that is okay. Try not to judge the day by how you feel in the first hour. Many people find energy picks up later in the morning.
-
-If one bad night turns into several, the guide on sleep has more ideas.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If you are sleeping badly most nights for more than a month, or your tiredness makes it unsafe to drive or operate machinery, talk to your GP.
-
-If you feel hopeless or unsafe, please use Get help now.`,
-      },
-    ],
-  },
 
   'coping-with-a-new-diagnosis': {
     summary: 'A new diagnosis can bring shock, fear, relief or grief, sometimes all at once. Letting the practical and emotional sides move at their own pace can help.',

@@ -57,6 +57,7 @@ import Low from "@/pages/moments/Low";
 import Numb from "@/pages/moments/Numb";
 import Overthinking from "@/pages/moments/Overthinking";
 import Overwhelmed from "@/pages/moments/Overwhelmed";
+import BadDream from "@/pages/moments/BadDream";
 import Panicky from "@/pages/moments/Panicky";
 import RacingHeart from "@/pages/moments/RacingHeart";
 import Restless from "@/pages/moments/Restless";
@@ -66,6 +67,7 @@ import SensoryOverload from "@/pages/moments/SensoryOverload";
 const flows: [string, React.ComponentType, string][] = [
   ["Anger", Anger, "/moments/anger"],
   ["Anxious", Anxious, "/moments/anxious"],
+  ["BadDream", BadDream, "/moments/bad-dream"],
   ["CantSleep", CantSleep, "/moments/cant-sleep"],
   ["FarAway", FarAway, "/moments/far-away"],
   ["Grief", Grief, "/moments/grief"],
