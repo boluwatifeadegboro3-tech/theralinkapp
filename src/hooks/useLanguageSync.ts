@@ -63,6 +63,7 @@ export function useLanguageSync() {
     // Load the words first, then switch, so the screen changes in one go.
     await ensureLocaleLoaded(langCode);
     await i18n.changeLanguage(langCode);
+    if (user) void import('@/hooks/useFocusActionPlan').then((m) => m.prepareFocusPlan(user.id, langCode)).catch(() => {});
 
     // If user is logged in, also save to database
     if (user) {
