@@ -5720,5 +5720,10 @@
   "Number of people": "Antal personer",
   "Secure payment by Stripe. Change or cancel any time.": "Sikker betaling via Stripe. Du kan ændre eller opsige når som helst.",
   "Room for {{number}} more": "Plads til {{number}} mere",
-  "Give {{name}} a warning?": "Giv {{name}} en advarsel?"
+  "Give {{name}} a warning?": "Giv {{name}} en advarsel?",
+  "There is more waiting for you": "Der venter mere på dig",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "En gratis konto åbner alle øvelser, et lille skridt til hver dag og Thera at tale med.",
+  "I'm not sure yet": "Jeg er ikke sikker endnu",
+  "A few words are enough.": "Et par ord er nok.",
+  "How has this been lately? {{area}}": "Hvordan har det været på det seneste? {{area}}"
 }

@@ -5720,5 +5720,10 @@
   "Number of people": "Jumlah orang",
   "Secure payment by Stripe. Change or cancel any time.": "Pembayaran aman melalui Stripe. Ubah atau batalkan kapan saja.",
   "Room for {{number}} more": "Masih ada tempat untuk {{number}} orang lagi",
-  "Give {{name}} a warning?": "Beri peringatan kepada {{name}}?"
+  "Give {{name}} a warning?": "Beri peringatan kepada {{name}}?",
+  "There is more waiting for you": "Masih ada lagi untuk Anda",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Akun gratis membuka semua latihan, satu langkah kecil setiap hari, dan Thera untuk diajak bicara.",
+  "I'm not sure yet": "Saya belum yakin",
+  "A few words are enough.": "Beberapa kata sudah cukup.",
+  "How has this been lately? {{area}}": "Bagaimana hal ini belakangan ini? {{area}}"
 }

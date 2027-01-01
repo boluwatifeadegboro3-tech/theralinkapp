@@ -5720,5 +5720,10 @@
   "Number of people": "వ్యక్తుల సంఖ్య",
   "Secure payment by Stripe. Change or cancel any time.": "Stripe ద్వారా సురక్షిత చెల్లింపు. ఎప్పుడైనా మార్చండి లేదా రద్దు చేయండి.",
   "Room for {{number}} more": "మరో {{number}} మందికి చోటు ఉంది",
-  "Give {{name}} a warning?": "{{name}} కు హెచ్చరిక ఇవ్వాలా?"
+  "Give {{name}} a warning?": "{{name}} కు హెచ్చరిక ఇవ్వాలా?",
+  "There is more waiting for you": "మీ కోసం ఇంకా చాలా ఉంది",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "ఉచిత ఖాతాతో అన్ని అభ్యాసాలు, ప్రతి రోజుకు ఒక చిన్న అడుగు, మాట్లాడటానికి Thera అందుబాటులోకి వస్తాయి.",
+  "I'm not sure yet": "నాకు ఇంకా ఖచ్చితంగా తెలియదు",
+  "A few words are enough.": "కొన్ని మాటలు చాలు.",
+  "How has this been lately? {{area}}": "ఈ మధ్య ఇది ఎలా ఉంది? {{area}}"
 }

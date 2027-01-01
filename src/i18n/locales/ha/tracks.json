@@ -73,9 +73,7 @@
     "whereToStart": "Inda za a fara",
     "whereToStartBody": "Karanta ɗaya, sannan ka gwada abin da ya ba da shawara a ƙarshe. Kowane karatu yana ɗaukar 'yan mintuna.",
     "minShort": "Minti {{count}}",
-    "seeAllArea": "Duba komai a {{area}}",
-    "pickedSignupShort": "Domin kai",
-    "pickedMomentsShort": "Lokutanka"
+    "seeAllArea": "Duba komai a {{area}}"
   },
   "list": {
     "recommended": "An shawarta dakai",

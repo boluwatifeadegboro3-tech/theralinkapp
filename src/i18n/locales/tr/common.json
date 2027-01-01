@@ -776,8 +776,8 @@
       "customPlaceholder": "Kendinizinkini ekleyin…",
       "detailLabel": "“{{label}}” hakkında biraz daha (isteğe bağlı)",
       "detailPlaceholder": "Neler oluyor ve genelde ne zaman ortaya çıkıyor",
-      "moreHeading": "<em>Biraz daha</em> anlatmak ister misin?",
-      "moreBody": "Daha uygun ilk adımlar seçmemize yardımcı olur.",
+      "moreHeading": "Bize <em>biraz daha</em> anlat",
+      "moreBody": "Her biri için birkaç kelime yaz ki önerilerimiz sana gerçekten uysun.",
       "chosen": "Seçilen: {{number}}"
     }
   },

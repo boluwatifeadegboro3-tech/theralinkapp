@@ -5720,5 +5720,10 @@
   "Number of people": "จำนวนคน",
   "Secure payment by Stripe. Change or cancel any time.": "ชำระเงินอย่างปลอดภัยผ่าน Stripe เปลี่ยนหรือยกเลิกได้ทุกเมื่อ",
   "Room for {{number}} more": "ยังรับได้อีก {{number}} คน",
-  "Give {{name}} a warning?": "ตักเตือน {{name}} ไหม"
+  "Give {{name}} a warning?": "ตักเตือน {{name}} ไหม",
+  "There is more waiting for you": "ยังมีอีกมากรอคุณอยู่",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "บัญชีฟรีเปิดให้ใช้แบบฝึกทั้งหมด ก้าวเล็ก ๆ สำหรับแต่ละวัน และ Thera ไว้พูดคุย",
+  "I'm not sure yet": "ฉันยังไม่แน่ใจ",
+  "A few words are enough.": "แค่สองสามคำก็พอ",
+  "How has this been lately? {{area}}": "ช่วงนี้เรื่องนี้เป็นอย่างไรบ้าง {{area}}"
 }

@@ -14,7 +14,7 @@ const h = vi.hoisted(() => ({
   } as Record<string, unknown[]>,
 }));
 vi.mock('@/lib/auth', async (orig) => ({ ...(await orig<object>()), useAuth: () => h.auth }));
-vi.mock('@/hooks/useFocusAreas', () => ({ useFocusAreas: () => ({ ids: ['burnt_out'], loading: false }) }));
+vi.mock('@/hooks/useFocusAreas', () => ({ useFocusAreas: () => ({ suggestIds: ['burnt_out'], loading: false }) }));
 vi.mock('@/integrations/supabase/client', () => {
   const query = (table: string) => {
     const q: Record<string, unknown> = {};

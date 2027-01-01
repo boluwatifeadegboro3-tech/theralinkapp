@@ -5720,5 +5720,10 @@
   "Number of people": "Số người",
   "Secure payment by Stripe. Change or cancel any time.": "Thanh toán an toàn qua Stripe. Thay đổi hoặc hủy bất cứ lúc nào.",
   "Room for {{number}} more": "Còn chỗ cho {{number}} người nữa",
-  "Give {{name}} a warning?": "Cảnh cáo {{name}}?"
+  "Give {{name}} a warning?": "Cảnh cáo {{name}}?",
+  "There is more waiting for you": "Còn nhiều điều đang chờ bạn",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Tài khoản miễn phí mở mọi bài tập, một bước nhỏ cho mỗi ngày và Thera để trò chuyện.",
+  "I'm not sure yet": "Tôi chưa chắc",
+  "A few words are enough.": "Vài lời là đủ.",
+  "How has this been lately? {{area}}": "Dạo này chuyện này thế nào? {{area}}"
 }

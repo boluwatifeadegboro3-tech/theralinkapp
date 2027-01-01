@@ -3,6 +3,8 @@
 // Focus composer so both surfaces recommend from the same set, and so every
 // suggested route is validated against a real page before it is shown.
 
+import { EXERCISES } from "./exerciseCatalogue.ts";
+
 export type DestinationKind = "moment" | "tool" | "skill" | "track" | "read" | "core";
 
 export interface TheralinkDestination {
@@ -76,8 +78,18 @@ export const THERALINK_DESTINATIONS: TheralinkDestination[] = [
   { key: "thera", label: "Talk with Thera", purpose: "wanting to talk it through now", route: "/thera", kind: "core" },
 ];
 
+/** The Toolkit's written exercises. Listed apart because there are over two hundred of them. */
+export const EXERCISE_DESTINATIONS: TheralinkDestination[] = EXERCISES.flatMap((group) => group.items.map(([id, title, minutes]) => ({
+  key: `ex_${id}`, label: title, purpose: group.label.toLowerCase(), route: `/tools?tool=${id}`, kind: "tool" as const, durationMin: minutes,
+})));
+
+/** One short line a topic, so the model can see every exercise without reading pages of them. */
+export function exercisesForPrompt(): string {
+  return EXERCISES.map((g) => `${g.label}: ${g.items.map(([id, title, minutes]) => `ex_${id} = ${title} (${minutes} min)`).join("; ")}`).join("\n");
+}
+
 export const DESTINATIONS_BY_KEY: Record<string, TheralinkDestination> = Object.fromEntries(
-  THERALINK_DESTINATIONS.map((d) => [d.key, d]),
+  [...THERALINK_DESTINATIONS, ...EXERCISE_DESTINATIONS].map((d) => [d.key, d]),
 );
 
 const ROUTE_SET = new Set(THERALINK_DESTINATIONS.map((d) => d.route));

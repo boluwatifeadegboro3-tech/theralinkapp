@@ -5720,5 +5720,10 @@
   "Number of people": "Liczba osób",
   "Secure payment by Stripe. Change or cancel any time.": "Bezpieczna płatność przez Stripe. Zmień lub anuluj w dowolnej chwili.",
   "Room for {{number}} more": "Wolne miejsca: {{number}}",
-  "Give {{name}} a warning?": "Ostrzec użytkownika {{name}}?"
+  "Give {{name}} a warning?": "Ostrzec użytkownika {{name}}?",
+  "There is more waiting for you": "Czeka na Ciebie więcej",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Bezpłatne konto otwiera wszystkie ćwiczenia, mały krok na każdy dzień i Therę, z którą można porozmawiać.",
+  "I'm not sure yet": "Jeszcze nie wiem",
+  "A few words are enough.": "Wystarczy kilka słów.",
+  "How has this been lately? {{area}}": "Jak to ostatnio wyglądało? {{area}}"
 }

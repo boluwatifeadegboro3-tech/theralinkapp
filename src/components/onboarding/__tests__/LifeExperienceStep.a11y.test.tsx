@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
 import { render, screen, fireEvent } from "@/test/test-utils";
 import "@/i18n"; // real i18next init so t() resolves real English copy, not raw keys
-import { LifeExperienceMore, LifeExperienceStep } from "../LifeExperienceStep";
+import { LifeExperienceMore, LifeExperienceStep, areasWithoutWords } from "../LifeExperienceStep";
 import type { UserLifeExperience } from "@/lib/lifeExperiences";
 
 function Wrapper() {
@@ -15,6 +15,23 @@ function More({ value }: { value: UserLifeExperience[] }) {
   const [details, setDetails] = useState<Record<string, string>>({});
   return <LifeExperienceMore value={value} details={details} onDetailsChange={setDetails} />;
 }
+
+describe("words for every focus area", () => {
+  const value: UserLifeExperience[] = [{ group: "daily_life_and_self", items: ["feel_stuck"] }];
+  it("knows which areas still have none", () => {
+    expect(areasWithoutWords(value, {})).toHaveLength(1);
+    expect(areasWithoutWords(value, { feel_stuck: "  " })).toHaveLength(1);
+    expect(areasWithoutWords(value, { feel_stuck: "Since I left my job" })).toHaveLength(0);
+  });
+  it("opens the one that was missed, says why, and accepts not being sure", async () => {
+    const onDetailsChange = vi.fn();
+    const { container } = render(<LifeExperienceMore value={value} details={{}} onDetailsChange={onDetailsChange} askFor={{ id: "feel_stuck" }} />);
+    expect(screen.getByRole("alert")).toHaveTextContent("A few words are enough.");
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(screen.getByRole("button", { name: "I'm not sure yet" }));
+    expect(onDetailsChange).toHaveBeenCalledWith(expect.objectContaining({ feel_stuck: "I'm not sure yet" }));
+  });
+});
 
 describe("LifeExperienceStep accessibility", () => {
   it("offers six common feelings first, with the headings closed behind Something else", async () => {
@@ -69,7 +86,7 @@ describe("LifeExperienceStep accessibility", () => {
 
   it("asks for a few more words on its own screen, one box per choice, with no axe violations", async () => {
     const { container } = render(<More value={[{ group: "daily_life_and_self", items: ["mind_wont_switch_off", "custom:The night shifts"] }]} />);
-    expect(screen.getByRole("heading", { name: "Would you like to say a little more?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Tell us a little more" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "The night shifts" }));
     fireEvent.change(screen.getByLabelText("The night shifts"), { target: { value: "Since May." } });
     expect(screen.getByLabelText("The night shifts")).toHaveValue("Since May.");

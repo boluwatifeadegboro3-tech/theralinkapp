@@ -5720,5 +5720,10 @@
   "Number of people": "인원수",
   "Secure payment by Stripe. Change or cancel any time.": "Stripe로 안전하게 결제합니다. 언제든지 변경하거나 해지할 수 있습니다.",
   "Room for {{number}} more": "{{number}}명 더 참여할 수 있음",
-  "Give {{name}} a warning?": "{{name}}님에게 경고할까요?"
+  "Give {{name}} a warning?": "{{name}}님에게 경고할까요?",
+  "There is more waiting for you": "더 많은 것이 기다리고 있어요",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "무료 계정을 만들면 모든 연습, 매일의 작은 한 걸음, 이야기 나눌 Thera가 열려요.",
+  "I'm not sure yet": "아직 잘 모르겠어요",
+  "A few words are enough.": "몇 마디면 충분해요.",
+  "How has this been lately? {{area}}": "요즘 이 일은 어떠셨어요? {{area}}"
 }

@@ -5720,5 +5720,10 @@
   "Number of people": "Αριθμός ατόμων",
   "Secure payment by Stripe. Change or cancel any time.": "Ασφαλής πληρωμή μέσω Stripe. Αλλάξτε ή ακυρώστε όποτε θέλετε.",
   "Room for {{number}} more": "Χώρος για {{number}} ακόμη",
-  "Give {{name}} a warning?": "Να δοθεί προειδοποίηση στον χρήστη {{name}};"
+  "Give {{name}} a warning?": "Να δοθεί προειδοποίηση στον χρήστη {{name}};",
+  "There is more waiting for you": "Υπάρχουν κι άλλα για εσάς",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Ένας δωρεάν λογαριασμός ανοίγει όλες τις ασκήσεις, ένα μικρό βήμα για κάθε μέρα και την Thera για να μιλάτε.",
+  "I'm not sure yet": "Δεν είμαι ακόμα σίγουρος/η",
+  "A few words are enough.": "Λίγα λόγια αρκούν.",
+  "How has this been lately? {{area}}": "Πώς ήταν αυτό τον τελευταίο καιρό; {{area}}"
 }

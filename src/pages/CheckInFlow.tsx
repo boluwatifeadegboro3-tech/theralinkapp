@@ -43,17 +43,20 @@ import { ShortCheckInOffer } from './check-in-flow/components/ShortCheckInOffer'
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 import { isLowMoodForTopic } from '@/lib/sessionTopics';
 import { dateLanguage } from '@/lib/dateFormat';
+import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { useSay } from '@/i18n/plain';
 
 type Phase = 'chat' | 'closing' | 'scale' | 'result';
 type Concern = { id: string; label: string; evidence: string; covered: boolean };
 
-/** Used only when the conversation service is unavailable. */
+/** Used only when the conversation service is unavailable and no focus area is known. */
 const FALLBACK_QUESTIONS = [
   "What's been taking up the most space today?",
   'How has that been sitting with you?',
   "What's quietly helped, even a little?",
 ];
+/** These lead to people, never to a question from a list. */
+const NOT_ASKED = new Set(['thoughts_that_scare_me', 'hurt_myself_when_too_much']);
 
 export default function CheckInFlow() {
   const say = useSay();
@@ -231,6 +234,19 @@ export default function CheckInFlow() {
     return out.filter(Boolean);
   }, [profile]);
 
+  // Without the conversation service, the check-in still asks about each thing
+  // this person chose or typed, up to three at a time, instead of stock questions.
+  const { t: tLife } = useTranslation('lifeExperiences');
+  const fallbackQuestions = useMemo(() => {
+    const p = profile as { life_experiences?: unknown; custom_focus_areas?: string[] | null } | null;
+    const areas = [...flattenItemIds(p?.life_experiences).filter((id) => !NOT_ASKED.has(id)).map((id) => focusAreaLabel(tLife, id)), ...(p?.custom_focus_areas ?? [])];
+    if (!areas.length) return FALLBACK_QUESTIONS.map((q) => say(q));
+    const size = Math.min(3, Math.ceil(areas.length / 4));
+    const asked: string[] = [];
+    for (let i = 0; i < areas.length; i += size) asked.push(say('How has this been lately? {{area}}', { area: areas.slice(i, i + size).join(' · ') }));
+    return [...asked, say(FALLBACK_QUESTIONS[2])];
+  }, [profile, tLife, say]);
+
   const openingAnswer = turns[0]?.answer ?? '';
   const laterAnswers = useMemo(() => turns.slice(1).map((x) => x.answer).filter(Boolean).join(' '), [turns]);
   const transcriptText = useMemo(() => turns.map((x) => x.answer).filter(Boolean).join('\n'), [turns]);
@@ -308,14 +324,14 @@ export default function CheckInFlow() {
       // the person has already moved past must not yank them off whatever
       // they're now looking at (unless they explicitly asked to finish).
       if (!opts?.finish && !stillOnThisQuestion()) return;
-      if (opts?.finish || history.length >= FALLBACK_QUESTIONS.length + 1) {
+      if (opts?.finish || history.length >= fallbackQuestions.length + 1) {
         setSuggestions([]);
         setPhase('closing');
         return;
       }
       const next = history.length === 0
         ? openingQuestionFor(t, lifeContext, band)
-        : say(FALLBACK_QUESTIONS[history.length - 1] ?? '');
+        : fallbackQuestions[history.length - 1];
       if (!next) {
         setPhase('closing');
         return;
@@ -325,7 +341,7 @@ export default function CheckInFlow() {
     } finally {
       setThinking(false);
     }
-  }, [band, lifeContext, t, i18n.language]);
+  }, [band, lifeContext, t, i18n.language, fallbackQuestions]);
 
   // Open the conversation once.
   useEffect(() => {
@@ -338,7 +354,7 @@ export default function CheckInFlow() {
       // They left while the next question was still on its way: move on
       // instead of asking what they have already answered.
       const answered = kept.turns.some((x) => x.question === kept.question);
-      const next = answered ? say(FALLBACK_QUESTIONS[kept.turns.length - 1] ?? '') : kept.question;
+      const next = answered ? fallbackQuestions[kept.turns.length - 1] : kept.question;
       setCurrentQuestion(next ?? '');
       setDraft(kept.draft);
       setAiSummary(kept.aiSummary);
@@ -353,7 +369,7 @@ export default function CheckInFlow() {
       return;
     }
     void askThera([]);
-  }, [user, resumeId, entryId, askThera, lifeContext.length, focusGateDismissed]);
+  }, [user, resumeId, entryId, askThera, lifeContext.length, focusGateDismissed, fallbackQuestions]);
 
   // Keep what has been written until it is saved, so leaving never loses it.
   const userId = user?.id;

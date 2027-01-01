@@ -5720,5 +5720,10 @@
   "Number of people": "Ọnụọgụ ndị mmadụ",
   "Secure payment by Stripe. Change or cancel any time.": "Ịkwụ ụgwọ nchekwa site na Stripe. Gbanwee ma ọ bụ kagbuo mgbe ọ bụla.",
   "Room for {{number}} more": "Ohere dị maka {{number}} ọzọ",
-  "Give {{name}} a warning?": "Nye {{name}} ịdọ aka ná ntị?"
+  "Give {{name}} a warning?": "Nye {{name}} ịdọ aka ná ntị?",
+  "There is more waiting for you": "E nwere ihe ndị ọzọ na-echere gị",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Akaụntụ n'efu na-emeghe mmega ahụ niile, obere nzọụkwụ maka ụbọchị ọ bụla, na Thera ị ga-agwa okwu.",
+  "I'm not sure yet": "Ejibeghị m n'aka",
+  "A few words are enough.": "Okwu ole na ole ezuola.",
+  "How has this been lately? {{area}}": "Kedu ka nke a si dị n'oge na-adịbeghị anya? {{area}}"
 }

@@ -803,8 +803,8 @@
       "addButton": "Fi Kún",
       "detailLabel": "Díẹ̀ sí i nípa “{{label}}” (kò pọndandan)",
       "detailPlaceholder": "Ohun tó ń ṣẹlẹ̀, àti ìgbà tó sábà máa ń yọjú",
-      "moreHeading": "Ṣé o fẹ́ sọ <em>díẹ̀ sí i?</em>",
-      "moreBody": "Ó ń ràn wá lọ́wọ́ láti yan ìgbésẹ̀ àkọ́kọ́ tó dára jù.",
+      "moreHeading": "Sọ <em>díẹ̀ sí i</em> fún wa",
+      "moreBody": "Ọ̀rọ̀ díẹ̀ nípa ọ̀kọ̀ọ̀kan, kí ohun tí a dábàá lè bá ọ mu gan-an.",
       "chosen": "Tí a yàn: {{number}}"
     }
   },

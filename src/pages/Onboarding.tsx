@@ -1,3 +1,4 @@
+import { localTimezone } from '@/lib/localTimezone';
 import { SplashScreen } from '@/components/SplashScreen';
 import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
@@ -30,7 +31,7 @@ import { PrivateStep } from '@/components/onboarding/PrivateStep';
 import { Under18Step } from '@/components/onboarding/Under18Step';
 import { InvitedStep } from '@/components/onboarding/InvitedStep';
 import { FirstStep } from '@/components/onboarding/FirstStep';
-import { LifeExperienceMore, LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
+import { LifeExperienceMore, LifeExperienceStep, areasWithoutWords } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import { experienceFromLink, type UserLifeExperience } from '@/lib/lifeExperiences';
 import { readGuestDraft, writeGuestDraft, clearGuestDraft, isGuestDraftComplete, safeLocalPath } from '@/lib/guestOnboarding';
@@ -128,6 +129,8 @@ export default function Onboarding() {
 
   const [step, setStep] = useState(1);
   const [mindScreen, setMindScreen] = useState<MindScreen>('choose');
+  // The area still waiting for a few words when Continue was tapped.
+  const [askFor, setAskFor] = useState<{ id: string } | null>(null);
   // Forward steps arrive from the right, Back from the left.
   const [prevStep, setPrevStep] = useState(1);
   const [stepDir, setStepDir] = useState(1);
@@ -330,6 +333,7 @@ export default function Onboarding() {
   const shownTotal = skipsCode ? TOTAL - 1 : TOTAL;
   // Each question starts at its top, however far down the last one was read.
   const toTop = () => window.scrollTo(0, 0);
+  const helpShown = step === 4 && answersNeedHelp(lifeExperiences, mindScreen === 'choose' ? {} : focusDetails);
   const goNext = () => {
     // A mistyped address must not quietly drop the invitation.
     if (step === 3 && inviteMode === 'invite' && invTherapistEmail.trim() && !pendingInvite) {
@@ -337,6 +341,11 @@ export default function Onboarding() {
       document.getElementById('onb-therapist-email')?.focus();
       return;
     }
+    // What they say about each area is what every suggestion is built on, so none is left empty.
+    // Words that may mean danger never hold anyone here.
+    const waiting = step === 4 && mindScreen === 'more' && !helpShown ? areasWithoutWords(lifeExperiences, focusDetails) : [];
+    if (waiting.length) { setAskFor({ id: waiting[0] }); return; }
+    setAskFor(null);
     toTop();
     // Invited people see who they will be connected to, then skip the code step.
     if (step === 4 && mindScreen !== 'first') { setStepDir(1); setMindScreen(mindScreen === 'choose' ? 'more' : 'first'); }
@@ -351,19 +360,14 @@ export default function Onboarding() {
     else setStep(step - 1);
   };
 
-  // Nothing written on the optional screen: the button says Skip.
-  const nothingAdded = step === 4 && mindScreen === 'more' && !lifeExperiences.some((v) => v.items.some((id) => focusDetails[id.replace(/^custom:/, '')]?.trim()));
-
-  const helpShown = step === 4 && answersNeedHelp(lifeExperiences, mindScreen === 'choose' ? {} : focusDetails);
   // Connecting is optional: until something is filled in, the button offers to skip, quietly.
   const skipsConnecting = step === 3 && !chosenCode && !inviteConnected && !(inviteMode === 'invite' && invTherapistEmail.trim());
   const connectNote = inviteMode === 'invite' ? t('onboarding.step3.nothingSentYet')
     : inviteMode === 'have' && isGuest ? t('onboarding.guest.codeLater')
     : t('onboarding.step3.connectLater', { place: t('common:nav.myTherapist') });
 
-  const skips = skipsConnecting || nothingAdded;
   // Quiet while skipping, and while help or the first step is on screen so that stands out most.
-  const quietButton = skips || helpShown || (step === 4 && mindScreen === 'first');
+  const quietButton = skipsConnecting || helpShown || (step === 4 && mindScreen === 'first');
 
   const dangerLink = (
     <>
@@ -440,7 +444,7 @@ export default function Onboarding() {
       clearFocusPlanDirty();
       const focusPlanReady: Promise<unknown> = invokeFn('generate-focus-plan', {
         force: true,
-        local_hour: new Date().getHours(),
+        local_hour: new Date().getHours(), timezone: localTimezone(),
         custom_text: ownWords[0],
         life_experiences: lifeExperiences.flatMap((g) => g.items.filter((id) => !id.startsWith('custom:'))),
         custom_focus_areas: ownWords,
@@ -795,7 +799,7 @@ export default function Onboarding() {
 
             {step === 4 && mindScreen === 'more' && (
               <motion.div key="s5more" {...stepMotion} custom={stepDir}>
-                <LifeExperienceMore value={lifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} />
+                <LifeExperienceMore value={lifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} askFor={askFor} />
               </motion.div>
             )}
 
@@ -832,7 +836,7 @@ export default function Onboarding() {
           <div className={cn('mt-8', step === 4 && mindScreen !== 'first' && 'sticky bottom-0 z-10 -mx-6 bg-background/95 px-6 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none')}>
             {step < TOTAL ? (
               <Button onClick={goNext} disabled={!canNext} className={cn(MAIN_BUTTON, quietButton && 'border border-card-border bg-card text-foreground hover:bg-card hover:border-primary/40')}>
-                {skips ? t('common:inviteCodeRedeemer.skipForNow') : t('onboarding.continue')}
+                {skipsConnecting ? t('common:inviteCodeRedeemer.skipForNow') : t('onboarding.continue')}
               </Button>
             ) : (
               <Button onClick={handleComplete} disabled={!canNext || submitting} className={MAIN_BUTTON}>

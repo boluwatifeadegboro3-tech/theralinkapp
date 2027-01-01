@@ -776,8 +776,8 @@
       "addButton": "Toevoegen",
       "detailLabel": "Iets meer over \"{{label}}\" (optioneel)",
       "detailPlaceholder": "Wat er speelt, en wanneer het meestal opkomt",
-      "moreHeading": "Wil je er <em>iets meer over vertellen?</em>",
-      "moreBody": "Zo kunnen we betere eerste stappen kiezen.",
+      "moreHeading": "Vertel ons <em>iets meer</em>",
+      "moreBody": "Een paar woorden over elk punt, zodat onze suggesties echt bij je passen.",
       "chosen": "Gekozen: {{number}}"
     }
   },

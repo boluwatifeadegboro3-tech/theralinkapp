@@ -213,7 +213,13 @@ describe("Onboarding Page", () => {
     expect(await screen.findByRole("link", { name: "Try it now" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
     await waitFor(() => expect(localStorage.getItem(GUEST_DRAFT_KEY)).toContain('"mindScreen":"more"'));
-    fireEvent.click(await screen.findByRole("button", { name: /skip/i }));
+    // Each thing chosen needs a few words, so there is no Skip and Continue waits for them.
+    const notSure = await screen.findByRole("button", { name: "I'm not sure yet" });
+    expect(screen.queryByRole("button", { name: /skip/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("A few words are enough.");
+    fireEvent.click(notSure);
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     expect(await screen.findByRole("link", { name: "Try it now" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     expect(await screen.findByRole("button", { name: "18 or over" })).toBeInTheDocument();

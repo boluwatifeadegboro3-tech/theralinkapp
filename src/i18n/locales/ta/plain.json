@@ -5720,5 +5720,10 @@
   "Number of people": "நபர்களின் எண்ணிக்கை",
   "Secure payment by Stripe. Change or cancel any time.": "Stripe வழியாகப் பாதுகாப்பான கட்டணம். எப்போது வேண்டுமானாலும் மாற்றலாம் அல்லது ரத்து செய்யலாம்.",
   "Room for {{number}} more": "மேலும் {{number}} பேருக்கு இடம் உள்ளது",
-  "Give {{name}} a warning?": "{{name}} என்பவருக்கு எச்சரிக்கை கொடுக்கவா?"
+  "Give {{name}} a warning?": "{{name}} என்பவருக்கு எச்சரிக்கை கொடுக்கவா?",
+  "There is more waiting for you": "உங்களுக்காக இன்னும் நிறைய உள்ளது",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "இலவசக் கணக்கு அனைத்துப் பயிற்சிகளையும், ஒவ்வொரு நாளுக்கும் ஒரு சிறிய படியையும், பேசுவதற்கு Thera-வையும் திறக்கிறது.",
+  "I'm not sure yet": "எனக்கு இன்னும் உறுதியாகத் தெரியவில்லை",
+  "A few words are enough.": "சில வார்த்தைகள் போதும்.",
+  "How has this been lately? {{area}}": "சமீபத்தில் இது எப்படி இருந்தது? {{area}}"
 }

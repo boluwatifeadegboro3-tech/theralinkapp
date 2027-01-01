@@ -5720,5 +5720,10 @@
   "Number of people": "מספר האנשים",
   "Secure payment by Stripe. Change or cancel any time.": "תשלום מאובטח דרך Stripe. אפשר לשנות או לבטל בכל עת.",
   "Room for {{number}} more": "יש מקום לעוד {{number}}",
-  "Give {{name}} a warning?": "לתת אזהרה ל-{{name}}?"
+  "Give {{name}} a warning?": "לתת אזהרה ל-{{name}}?",
+  "There is more waiting for you": "יש עוד שמחכה לכם",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "חשבון חינמי פותח את כל התרגילים, צעד קטן לכל יום ואת Thera לשיחה.",
+  "I'm not sure yet": "עדיין לא בטוח לי",
+  "A few words are enough.": "כמה מילים מספיקות.",
+  "How has this been lately? {{area}}": "איך זה היה בזמן האחרון? {{area}}"
 }

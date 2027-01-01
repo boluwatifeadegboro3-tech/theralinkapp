@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Check, ChevronDown, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { withEmphasis } from '@/i18n/plain';
+import { useSay, withEmphasis } from '@/i18n/plain';
 import { cn } from '@/lib/utils';
 import {
   COMMON_EXPERIENCES,
@@ -214,28 +214,39 @@ function GroupBlock({ index = 0, group, byGroup, toggle, open, onToggleOpen }: G
 const noteKey = (id: string) => id.replace(/^custom:/, '');
 
 /** Straight after choosing, on its own screen: a few words about each choice, only if they want to. */
-export function LifeExperienceMore({ value, details, onDetailsChange }: { value: UserLifeExperience[]; details: Record<string, string>; onDetailsChange: (next: Record<string, string>) => void }) {
+/** Chosen areas with no words beside them yet. One that calls for human help is never held back by this. */
+export const areasWithoutWords = (value: UserLifeExperience[], details: Record<string, string>): string[] =>
+  value.flatMap((v) => v.items).filter((id) => !choiceNeedsHelp(id) && !details[noteKey(id)]?.trim());
+
+export function LifeExperienceMore({ value, details, onDetailsChange, askFor = null }: {
+  value: UserLifeExperience[]; details: Record<string, string>; onDetailsChange: (next: Record<string, string>) => void;
+  /** Continue was tapped while this area still has no words: open its box. A new object each time. */
+  askFor?: { id: string } | null;
+}) {
   const { t } = useTranslation('common');
+  const say = useSay();
   const chosen = value.flatMap((v) => v.items.map((id) => ({ id, label: id.startsWith('custom:') ? noteKey(id) : getItemLabel(t, v.group, id) })));
   const wrote = (id: string) => details[noteKey(id)]?.trim() ?? '';
   // One box at a time; the others wait as a line each, with what was written.
   const [openId, setOpenId] = useState<string | null>(chosen[0]?.id ?? null);
+  const [asked, setAsked] = useState(askFor);
+  if (asked !== askFor) { setAsked(askFor); if (askFor) setOpenId(askFor.id); }
   const boxRef = useRef<HTMLTextAreaElement>(null);
   const openedByTap = useRef(false);
-  useEffect(() => { if (openedByTap.current) boxRef.current?.focus(); }, [openId]);
+  useEffect(() => { if (openedByTap.current || askFor) boxRef.current?.focus(); }, [openId, askFor]);
   const helpFor = chosen.find(({ id }) => soundsLikeDanger(wrote(id)))?.id ?? chosen.find(({ id }) => choiceNeedsHelp(id))?.id;
   return (
     <div className="space-y-6">
       <div>
         <h2 className="font-display text-[34px] leading-[1.1] tracking-tight text-foreground [&_em]:not-italic [&_em]:text-gold-ink">
-          {withEmphasis(t('onboarding.lifeExperience.moreHeading', 'Would you like to say <em>a little more?</em>'))}
+          {withEmphasis(t('onboarding.lifeExperience.moreHeading', 'Tell us <em>a little more</em>'))}
         </h2>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">{t('onboarding.lifeExperience.moreBody')}</p>
       </div>
       <div>
         {chosen.map(({ id, label }) => (
           <div key={id} className={cn(openId === id ? 'pb-4 pt-1' : 'border-b border-border')}>
-            {openId === id ? (
+            {openId === id ? (<>
               <label className="block">
                 <span className="mb-2.5 block break-words text-[17px] font-semibold text-forest dark:text-foreground">{label}</span>
                 <textarea
@@ -247,7 +258,19 @@ export function LifeExperienceMore({ value, details, onDetailsChange }: { value:
                   className="block w-full resize-none rounded-[18px] border border-card-border bg-card px-4 py-3.5 text-[16px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus:border-primary/60"
                 />
               </label>
-            ) : (
+              {!wrote(id) && !choiceNeedsHelp(id) && (
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <button
+                    type="button"
+                    onClick={() => onDetailsChange({ ...details, [noteKey(id)]: say("I'm not sure yet") })}
+                    className="min-h-11 rounded-full border border-card-border bg-card px-5 text-[15px] font-medium text-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {say("I'm not sure yet")}
+                  </button>
+                  {asked?.id === id && <p role="alert" className="text-[15px] text-foreground">{say('A few words are enough.')}</p>}
+                </div>
+              )}
+            </>) : (
               <button
                 type="button"
                 onClick={() => { openedByTap.current = true; setOpenId(id); }}

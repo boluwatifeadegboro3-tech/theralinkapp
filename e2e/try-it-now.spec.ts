@@ -27,6 +27,21 @@ test('someone without an account tries a Moment and chooses what happens next', 
   await expect(page).toHaveURL(/\/try$/);
 });
 
+test('"Something else" opens photos of more feelings, and Back keeps the place', async ({ page }) => {
+  await installSupabaseMocks(page);
+  await page.goto('/try');
+  await page.getByRole('button', { name: 'Something else' }).click();
+  await page.getByRole('link', { name: 'I feel heavy' }).click();
+  await expect(page).toHaveURL(/\/try\?feel=heavy$/);
+  await page.getByRole('link', { name: 'I feel numb' }).click();
+  await page.getByRole('button', { name: 'Back' }).click();
+  await expect(page).toHaveURL(/\/try\?feel=heavy$/);
+  await page.getByRole('button', { name: 'Back' }).click();
+  await expect(page).toHaveURL(/\/try$/);
+  await page.getByRole('link', { name: 'Create my free account' }).click();
+  await expect(page).toHaveURL(/\/onboarding/);
+});
+
 test('a Moment kept before signing up is saved once Home opens', async ({ page }) => {
   const user = { id: 'kept-user', email: 'kept@example.com' };
   await installSupabaseMocks(page, { user, tables: {
@@ -54,7 +69,10 @@ test('the first step at sign-up opens without an account and comes back with the
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: "My mind feels busy and won't switch off" }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('button', { name: /skip/i }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('alert')).toHaveText('A few words are enough.');
+  await page.getByRole('textbox').fill('I lie awake thinking about work');
+  await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByRole('heading', { name: 'Ada, here is your first step' })).toBeVisible();
   await page.getByRole('link', { name: 'Try it now' }).click();
   await expect(page).toHaveURL(/\/moments\/overthinking/);

@@ -812,8 +812,8 @@
       "addButton": "Tambah",
       "detailLabel": "Sedikit lagi tentang “{{label}}” (pilihan)",
       "detailPlaceholder": "Apa yang berlaku, dan bila ia biasanya muncul",
-      "moreHeading": "Mahu berkongsi <em>sedikit lagi?</em>",
-      "moreBody": "Ini membantu kami memilih langkah pertama yang lebih baik.",
+      "moreHeading": "Ceritakan <em>sedikit lagi</em>",
+      "moreBody": "Beberapa patah kata tentang setiap satu, supaya cadangan kami benar-benar sesuai.",
       "chosen": "Dipilih: {{number}}"
     }
   },

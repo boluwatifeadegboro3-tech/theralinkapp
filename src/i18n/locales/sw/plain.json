@@ -5720,5 +5720,10 @@
   "Number of people": "Idadi ya watu",
   "Secure payment by Stripe. Change or cancel any time.": "Malipo salama kupitia Stripe. Badilisha au ghairi wakati wowote.",
   "Room for {{number}} more": "Nafasi ya watu {{number}} zaidi",
-  "Give {{name}} a warning?": "Umpe {{name}} onyo?"
+  "Give {{name}} a warning?": "Umpe {{name}} onyo?",
+  "There is more waiting for you": "Kuna zaidi yanayokusubiri",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Akaunti ya bure hufungua mazoezi yote, hatua ndogo ya kila siku, na Thera wa kuzungumza naye.",
+  "I'm not sure yet": "Bado sina uhakika",
+  "A few words are enough.": "Maneno machache yanatosha.",
+  "How has this been lately? {{area}}": "Hili limekuwaje siku za karibuni? {{area}}"
 }

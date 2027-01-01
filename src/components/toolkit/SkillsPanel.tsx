@@ -78,7 +78,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened, 
   const [params] = useSearchParams();
   // Opened from Today's Focus: finishing the practice counts the step done.
   const focusStepId = params.get('from') === 'right_now' ? params.get('step') : null;
-  const { ids: focusIds, loading: focusLoading } = useFocusAreas();
+  const { suggestIds: focusIds, loading: focusLoading } = useFocusAreas();
   const returnTo = safeReturnRoute(params.get('returnTo'));
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);

@@ -47,7 +47,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 const tracksFail = vi.hoisted(() => ({ now: false }));
 const focus = vi.hoisted(() => ({ ids: [] as string[] }));
-vi.mock("@/hooks/useFocusAreas", () => ({ useFocusAreas: () => ({ ids: focus.ids, loading: false }) }));
+vi.mock("@/hooks/useFocusAreas", () => ({ useFocusAreas: () => ({ suggestIds: focus.ids, loading: false }) }));
 
 import Library from "../Library";
 
@@ -99,7 +99,7 @@ describe("Library accessibility", () => {
     focus.ids = ["burnt_out", "sleep_stopped_working"];
     const { container } = render(<Library />);
     const topics = await screen.findByRole("list", { name: "For your focus" });
-    expect(topics.querySelectorAll("a")).toHaveLength(3);
+    expect(topics.querySelectorAll("a")).toHaveLength(2);
     expect(screen.getByRole("link", { name: "Burnout" })).toHaveAttribute("href", "/library?area=burnout-recovery");
     expect(screen.getByRole("list", { name: /Start here reads|Reads picked for you/ }).querySelectorAll("a")).toHaveLength(2);
     expect(await axe(mainOf(container))).toHaveNoViolations();
@@ -218,13 +218,13 @@ describe("Library accessibility", () => {
     // Three axe passes over a long article: allow for a busy test machine.
   }, 30000);
 
-  it("shows Picked for you once there is sign-up history", async () => {
-    mockProfile.value = { onboarding_goals: ["sleep"] };
+  it("shows Picked for you once there are focus areas", async () => {
+    focus.ids = ["sleep_stopped_working"];
     const { container } = render(<Library />);
     expect(await screen.findByRole("heading", { name: "Picked for you" })).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Reads picked for you" })).toBeInTheDocument();
     expect(await axe(mainOf(container))).toHaveNoViolations();
-    mockProfile.value = null;
+    focus.ids = [];
   });
   it("shows the review date, open common questions and related reads without axe violations", async () => {
     const { container } = render(<Library />, { initialEntries: ["/library?guide=how-to-stop-overthinking"] });

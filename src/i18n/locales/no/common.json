@@ -803,8 +803,8 @@
       "addButton": "Legg til",
       "detailLabel": "Litt mer om «{{label}}» (valgfritt)",
       "detailPlaceholder": "Hva som skjer, og når det pleier å vise seg",
-      "moreHeading": "Vil du fortelle <em>litt mer?</em>",
-      "moreBody": "Det hjelper oss å velge bedre første steg.",
+      "moreHeading": "Fortell oss <em>litt mer</em>",
+      "moreBody": "Noen ord om hver ting, så det vi foreslår virkelig passer.",
       "chosen": "Valgt: {{number}}"
     }
   },

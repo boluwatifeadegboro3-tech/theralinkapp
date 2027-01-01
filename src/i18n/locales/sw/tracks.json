@@ -73,9 +73,7 @@
     "whereToStart": "Pa kuanzia",
     "whereToStartBody": "Soma moja, kisha jaribu inachopendekeza mwishoni. Kila makala huchukua dakika chache.",
     "minShort": "Dakika {{count}}",
-    "seeAllArea": "Tazama kila kitu katika {{area}}",
-    "pickedSignupShort": "Kwa ajili yako",
-    "pickedMomentsShort": "Nyakati zako"
+    "seeAllArea": "Tazama kila kitu katika {{area}}"
   },
   "list": {
     "recommended": "Inayopendekezwa kwako",

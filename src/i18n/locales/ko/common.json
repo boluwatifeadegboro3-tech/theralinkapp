@@ -776,8 +776,8 @@
       "addButton": "추가",
       "detailLabel": "“{{label}}”에 대해 조금 더 (선택)",
       "detailPlaceholder": "어떤 일이 일어나고 있고, 주로 언제 나타나는지",
-      "moreHeading": "<em>조금 더</em> 이야기해 주시겠어요?",
-      "moreBody": "더 알맞은 첫걸음을 고르는 데 도움이 돼요.",
+      "moreHeading": "<em>조금 더</em> 들려주세요",
+      "moreBody": "하나하나에 대해 몇 마디만 적어 주시면 꼭 맞는 제안을 드릴 수 있어요.",
       "chosen": "선택: {{number}}"
     }
   },

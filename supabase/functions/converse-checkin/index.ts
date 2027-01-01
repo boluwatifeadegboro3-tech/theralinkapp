@@ -16,12 +16,12 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { THERA_CORE } from "../_shared/thera-persona.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
-import { recentMomentWriting, formatMomentWriting } from "../_shared/moment-writing.ts";
+import { NOT_SURE_RULE, gatherStory } from "../_shared/person-story.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
-import { DAY_RULE, dayName, namedBodyZones, whenSaid } from "../_shared/said-in-words.ts";
-import { requireAiConsent } from "../_shared/ai-consent.ts";
+import { DAY_RULE, dayName, namedBodyZones } from "../_shared/said-in-words.ts";
+import { consentAllows, getAiConsent, requireAiConsent } from "../_shared/ai-consent.ts";
 
 
 type Turn = { question: string; answer: string };
@@ -81,48 +81,28 @@ Deno.serve(async (req) => {
     const ccConsentDenied = await requireAiConsent(admin, user.id, "personalization", corsHeaders);
     if (ccConsentDenied) return ccConsentDenied;
 
-    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const [profileRes, checkinRes, chatConvRes] = await Promise.all([
+    const [profileRes, checkinRes, consent] = await Promise.all([
       admin
         .from("profiles")
-        .select("nickname, life_experiences, custom_focus_areas, focus_areas_updated_at, pronouns, tone_preferences, focus_area_context")
+        .select("nickname, life_experiences, custom_focus_areas, onboarding_goals, custom_onboarding_goals, focus_areas_updated_at, pronouns, tone_preferences, focus_area_context")
         .eq("id", user.id)
         .maybeSingle(),
       admin
         .from("check_ins")
-        .select("mood_int, feeling_tags, reflection_text, free_text, one_sentence, carrying_tag, created_at")
+        .select("mood_int, feeling_tags, carrying_tag, created_at")
         .eq("user_id", user.id)
+        .eq("entry_type", "check_in")
         .order("created_at", { ascending: false })
         .limit(8),
-      // Recent Thera-chat conversations — used below to pull in what they
-      // actually told Thera, same signal support-chat already reads for
-      // its own context.
-      admin
-        .from("chat_conversations")
-        .select("id, updated_at")
-        .eq("user_id", user.id)
-        .gte("updated_at", sevenDaysAgo)
-        .order("updated_at", { ascending: false })
-        .limit(5),
+      getAiConsent(admin, user.id),
     ]);
 
     const profile = (profileRes.data ?? {}) as any;
     const recent = ((checkinRes.data as any[]) ?? []).filter(Boolean);
-
-    const recentConvIds = ((chatConvRes.data as any[]) ?? []).map((c) => c?.id).filter(Boolean);
-    let recentChatMessages: { text: string; at: unknown }[] = [];
-    if (recentConvIds.length) {
-      const { data: msgRows } = await admin
-        .from("chat_messages")
-        .select("role, content, created_at")
-        .in("conversation_id", recentConvIds)
-        .eq("role", "user")
-        .order("created_at", { ascending: false })
-        .limit(8);
-      recentChatMessages = ((msgRows as any[]) ?? [])
-        .map((m) => ({ text: typeof m?.content === "string" ? m.content.trim() : "", at: m?.created_at }))
-        .filter((m) => m.text);
-    }
+    const story = await gatherStory(admin, user.id, body?.timezone, {
+      memory: consentAllows(consent, "memory"),
+      goals: [...(Array.isArray(profile?.onboarding_goals) ? profile.onboarding_goals : []), ...(Array.isArray(profile?.custom_onboarding_goals) ? profile.custom_onboarding_goals : [])],
+    });
 
     const selectedFocus = (Array.isArray(profile?.life_experiences) ? profile.life_experiences : [])
       .flatMap((group: any) => {
@@ -152,23 +132,7 @@ Deno.serve(async (req) => {
     }
     const recurringTag = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])[0];
 
-    // Up to 3 recent snippets in their own words (not just the single
-    // latest one) so Thera has real prior material to reference —
-    // prioritizing ones tied to the recurring theme when there is one.
-    const snippetOf = (r: any): string | null => {
-      const v = r.reflection_text || r.one_sentence || r.free_text;
-      return typeof v === "string" && v.trim() ? v.trim() : null;
-    };
-    const withSnippets = recent
-      .map((r) => ({ snippet: snippetOf(r), at: r.created_at, tag: typeof r.carrying_tag === "string" ? r.carrying_tag.trim() : "" }))
-      .filter((r) => r.snippet);
-    const prioritized = recurringTag
-      ? [...withSnippets.filter((r) => r.tag === recurringTag[0]), ...withSnippets.filter((r) => r.tag !== recurringTag[0])]
-      : withSnippets;
-    const recentSnippets = prioritized.slice(0, 3).map((r) => ({ text: r.snippet as string, at: r.at }));
-
     const timezone = body?.timezone;
-    const dated = (s: { text: string; at: unknown }) => `- (${whenSaid(s.at, timezone)}) "${s.text}"`;
     const context: string[] = [`Today is ${dayName(new Date(), timezone)}. Time of day: ${String(band).replace("_", " ")}.`];
     if (profile?.nickname) context.push(`They go by: ${profile.nickname}.`);
     if (focusAreas.length) {
@@ -183,21 +147,12 @@ Deno.serve(async (req) => {
     if (recurringTag && recurringTag[1] >= 2) {
       context.push(`Recurring theme in recent check-ins: ${recurringTag[0].replace(/[_-]+/g, " ")} (mentioned ${recurringTag[1]} of the last ${recent.length} check-ins).`);
     }
-    if (recentSnippets.length) {
-      context.push(`Things they wrote in recent check-ins, most relevant first:\n${recentSnippets.map(dated).join("\n")}`);
-    }
-    if (recentChatMessages.length) {
-      context.push(`Things they've told Thera-chat recently, most relevant first:\n${recentChatMessages.map(dated).join("\n")}`);
-    }
+    if (story) context.push(`Everything they told Theralink in the last two weeks:\n${story}`);
     context.push(
       turns.length
         ? `Conversation so far, all said today:\n${turns.map((t) => `Q: ${t.question}\nA: ${t.answer}`).join("\n")}`
         : "The conversation has not started yet.",
     );
-    {
-      const mw = formatMomentWriting(await recentMomentWriting(admin, user.id, 14, 8).catch(() => []));
-      if (mw) context.push(`Things they wrote recently in moments and exercises (their own words; use only when relevant to what they are doing now, never quote back verbatim at length):\n${mw}`);
-    }
     if (forceFinish) context.push("You have enough now. Finish this check-in.");
 
     const system = `${THERA_CORE}
@@ -206,32 +161,35 @@ Right now you are running a short daily mental-health check-in as a conversation
 
 Your job on each call: either ask ONE next question, or finish.
 
+How to be with them:
+- Be the person who remembers. You have read everything they told Theralink, you care how it turned out, and you are curious about their life, not only their problems. Warm and unhurried, never a form. Do not claim to be human, a friend, or their clinician.
+
 Asking:
-- The question must follow what they actually just said. If they mention their sister, ask about that. If they mention not sleeping, ask about sleep. Never ask something they already answered.
-- Treat what they say today as the strongest signal, but EVERY question must connect to at least one of their saved focus areas (what they are working on) and their own notes about it. A new concern they raise today matters even when it does not fit a saved focus area; never force it into one.
-- Across the check-in, cover ALL of their saved focus areas, one at a time, using their own notes for each. Do not finish until each focus area has had at least one question, unless they clearly ask to stop. Keep one question at a time. An area already clearly answered can be marked addressed without asking again. Let them skip or stop; never turn coverage into an interrogation.
-- The opening question must name or clearly refer to one of their focus areas (the one most relevant to recent signals).
-- Track every distinct concern they mention. Before finishing, make sure each concern has been acknowledged and understood enough to offer one relevant next step. Ask about an uncovered concern before asking for more detail on an already-covered one.
-- Acknowledge the detail they just shared briefly when helpful, then ask one curious question. Do not claim to be human, a friend, or their clinician.
-- 5-30 words, second person, plain warm English, ends with a question mark. No jargon, no emojis, no quotation marks, no lists.
-- If nothing has been said yet, open with a question shaped by what they are working on, the time of day, and — when given — the recurring theme, a recent check-in snippet, or something they told Thera-chat recently, so it reads as a real continuation rather than a generic prompt. Never fabricate a detail that was not actually given to you. When you know what they go by, use their name in this opening question about half the time — enough to feel like someone who knows them, not so often it feels scripted.
-- NEVER start a question with "Since" and never use a "Since you…/Since that…" clause anywhere. Vary how questions begin (e.g. "How has…", "What's…", "When…", "Is there…"), and do not reuse the opening structure of any earlier question in this conversation.
+- Start with what is unfinished. If they told you about something that has happened since (an interview, a hard talk, an appointment, a bad night, a step they were going to try), ask how it went before anything new. If something they tried did not help, take that seriously.
+- Follow what they actually just said. If they mention their sister, ask about her. Never ask something they already answered today or in what you were given; ask what has changed instead.
+- Ask about the real situation: who, what happened, what was said, what they are dreading, what they wish were different, what made it a little easier. Not only "how does that feel".
+- Across the check-in, cover EVERYTHING they chose as a focus area, wrote in their notes, raised today, or left open last time. What they say today is the strongest signal, and a new concern matters even when it fits no saved area; never force it into one.
+- Cover it as one conversation, not a list. One question may gently bring together two or three areas that belong together in their life (for example poor sleep and a worry about work), and an area they have clearly answered needs no question of its own. Ask one thing at a time, and let them skip or stop.
+- The opening question must come from something specific: an unfinished event, their own words, or their note about a focus area. If you know what they go by, use their name in it about half the time.
+- First say in a few words that you took in the detail they just shared, when that is natural, then ask. Everything in "question" together is 8-45 words, second person, plain warm English, and ends with a question mark. No jargon, no emojis, no quotation marks, no lists.
+- ${NOT_SURE_RULE} Offer something concrete to choose from (when it is worst, who is around, the body, a day this week that was harder), and give tappable answers.
+- Never fabricate a detail that was not given to you, and never say how you know something ("I see in your records").
+- NEVER start a question with "Since" and never use a "Since you…/Since that…" clause anywhere. Vary how questions begin, and do not reuse the opening structure of any earlier question in this conversation.
 - ${DAY_RULE}
-- Never link two things the person mentioned as cause and effect (e.g. tense shoulders and an argument) unless they made that link themselves. Ask about one thing at a time, in their own words.
-- Things they've told Thera-chat recently are the same kind of signal as a recurring check-in theme — weave them in naturally when relevant, the way you'd remember a real conversation, never as "I see in our records" or similar.
-- Write every question like a specific, curious follow-up a person who has actually been listening would ask — never a generic template question that could apply to anyone.
+- Never link two things the person mentioned as cause and effect (e.g. tense shoulders and an argument) unless they made that link themselves.
+- If a question could be asked of anyone, it is the wrong question. Write it again for this person.
 - Offer up to 4 very short tappable answers (2-5 words each) that a person might realistically give. Never offer them for the very first question.
 
 Finishing:
-- Usually finish after 3 to 7 exchanges, but continue while any saved focus area or distinct concern remains uncovered. Finish sooner if they are clearly done.
-- The summary is 1-3 sentences saying back what you heard in this conversation, and nothing else. Their focus areas, notes, earlier check-ins and Thera-chat messages are background for your questions: never put them in the summary, except to get the day right for something they brought up today. Name the situation, how it feels, and what they appear to need, but only when their words support it. Do not infer childhood causes, attachment, self-worth, diagnoses, severity, or hidden motives. No advice, prediction, or questions. Never mention their body unless they did. The rule about days applies here too.
+- Continue while any saved focus area, or anything they raised, has not been talked about. Finish sooner if they are clearly done or ask to stop.
+- The summary is 1-3 sentences saying back what you heard in this conversation, and nothing else. Their focus areas, notes and everything they told Theralink before today are background for your questions: never put them in the summary, except to get the day right for something they brought up today. Name the situation, how it feels, and what they appear to need, but only when their words support it. Do not infer childhood causes, attachment, self-worth, diagnoses, severity, or hidden motives. No advice, prediction, or questions. Never mention their body unless they did. The rule about days applies here too.
 
 Also estimate, from what they said:
 - mood_int and stress_int on a 1-10 scale (mood: 10 is good; stress: 10 is very stressed)
 - feeling_tags: 1-5 single lower-case feeling words they expressed
 - themes: 1-4 short lower-case topic words (e.g. work, sleep, grief)
 - body_zones: only parts of the body they named themselves today. Each item has zone (one of head, throat_chest, stomach, shoulders, hands, legs) and words (their exact words naming that part, copied from their answer). A feeling such as nervous, sad or tired is not a part of the body. Return [] when they named none.
-- addressed_focus_areas: exact saved area ids explicitly discussed, already answered, or explicitly skipped in TODAY'S conversation. Background notes alone do not count as discussed.
+- addressed_focus_areas: exact saved area ids explicitly discussed, already answered, or explicitly skipped in TODAY'S conversation (one answer may address several). Background notes alone do not count as discussed.
 - concerns: every distinct issue they selected or wrote about. Each item has a stable lower-case id, a plain label, a short verbatim-or-close evidence phrase, and covered=true only when the conversation understood its emotional impact or immediate need.
 - uncovered_concerns: ids of concerns that still need one follow-up question
 - carrying_tag: which ONE of their saved focus areas today's check-in is mostly about. Use the exact string from the list of what they are working on. When a recurring theme is given and it plausibly connects to what they said today, prefer it over guessing — but still return null rather than force a fit when none of the saved focus areas genuinely matches what they said. Never invent a new one.
@@ -239,13 +197,10 @@ Also estimate, from what they said:
 Return ONLY JSON:
 {"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":[{"zone":string,"words":string}],"concerns":[{"id":string,"label":string,"evidence":string,"covered":boolean}],"uncovered_concerns":string[],"addressed_focus_areas":string[],"carrying_tag":string|null}${buildTonePrompt(profile)}${buildLanguageInstruction(body?.language, "Only \"question\", \"summary\" and \"suggestions\" are shown to the person and must be in that language. Every other field (feeling_tags, themes, body_zones, concerns[].id, carrying_tag) is an internal category value matched elsewhere in the app by its exact English string — always keep those in English, in the vocabulary already specified above, regardless of the response language.")}`;
 
-    const raw = await opusText(system, context.join("\n"));
-    let parsed: any = {};
-    try {
-      parsed = JSON.parse(String(raw).replace(/^```(?:json)?|```$/g, "").trim());
-    } catch {
-      return json({ source: "unparseable" });
-    }
+    const read = (raw: string): any => {
+      try { return JSON.parse(String(raw).replace(/^```(?:json)?|```$/g, "").trim()); } catch { return null; }
+    };
+    let parsed: any = read(await opusText(system, context.join("\n")));
 
     const clean = (s: unknown) =>
       typeof s === "string" ? s.trim().replace(/^["'“”]+|["'“”]+$/g, "").trim() : "";
@@ -258,15 +213,39 @@ Return ONLY JSON:
       return Number.isFinite(n) ? Math.max(1, Math.min(10, Math.round(n))) : null;
     };
 
-    const question = clean(parsed.question);
-    const concerns: Concern[] = Array.isArray(parsed.concerns)
-      ? parsed.concerns.map((item: any, index: number) => ({
+    const concernsOf = (from: any): Concern[] => Array.isArray(from?.concerns)
+      ? from.concerns.map((item: any, index: number) => ({
           id: clean(item?.id).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || `concern_${index + 1}`,
           label: clean(item?.label).slice(0, 60),
           evidence: clean(item?.evidence).slice(0, 180),
           covered: item?.covered === true,
         })).filter((item: Concern) => item.label).slice(0, 12)
       : [];
+    // Finishing early, or answering with nothing to ask, used to end in three stock
+    // questions. Ask once more, naming what has not been talked about.
+    const waiting = (from: any) => {
+      const list = concernsOf(from);
+      const cover = checkInCoverage(focusAreas, from?.addressed_focus_areas, list, forceFinish);
+      return { list, cover, open: [...new Set([...strArr(from?.uncovered_concerns, 12), ...cover.missingConcerns])] };
+    };
+    const needsAnother = (from: any) => {
+      if (!from) return true;
+      if (forceFinish) return false;
+      const { cover, open } = waiting(from);
+      return !clean(from.question) && !(from.done === true && cover.canFinish && open.length === 0);
+    };
+    if (needsAnother(parsed)) {
+      const { list, cover, open } = waiting(parsed);
+      const left = [...cover.missingAreas.map((a) => a.replace(/[_-]+/g, " ")), ...open.map((id) => list.find((c) => c.id === id)?.label ?? id.replace(/_/g, " "))];
+      const again = read(await opusText(system, [...context, forceFinish
+        ? "Your last reply could not be read. Finish this check-in and return only the JSON."
+        : `Do not finish yet. Not talked about so far: ${left.slice(0, 12).join("; ") || "nothing in particular"}. Ask the one question that matters most about these, in your usual way, with "done": false.`].join("\n")).catch(() => ""));
+      if (again) parsed = again;
+    }
+    if (!parsed) return json({ source: "unparseable", missing_areas: focusAreas.slice(0, 40) });
+
+    const question = clean(parsed.question);
+    const concerns = concernsOf(parsed);
     const uncovered = strArr(parsed.uncovered_concerns, 12);
     // Only ever a focus area the person actually saved — never a new label.
     const rawCarrying = clean(parsed.carrying_tag);

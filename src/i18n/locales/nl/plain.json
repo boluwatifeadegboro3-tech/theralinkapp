@@ -5720,5 +5720,10 @@
   "Number of people": "Aantal mensen",
   "Secure payment by Stripe. Change or cancel any time.": "Veilig betalen via Stripe. Wijzig of zeg op wanneer je wilt.",
   "Room for {{number}} more": "Nog plek voor {{number}}",
-  "Give {{name}} a warning?": "{{name}} een waarschuwing geven?"
+  "Give {{name}} a warning?": "{{name}} een waarschuwing geven?",
+  "There is more waiting for you": "Er wacht nog meer op je",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Een gratis account opent alle oefeningen, een kleine stap voor elke dag en Thera om mee te praten.",
+  "I'm not sure yet": "Ik weet het nog niet zeker",
+  "A few words are enough.": "Een paar woorden is genoeg.",
+  "How has this been lately? {{area}}": "Hoe ging dit de laatste tijd? {{area}}"
 }

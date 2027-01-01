@@ -115,14 +115,7 @@ export function analyzeCheckInText(text: string): CheckInAnalysis {
   };
 }
 
-/** Lets the check-in work out which day "tomorrow" was. */
-export function localTimezone(): string | undefined {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone;
-  } catch {
-    return undefined;
-  }
-}
+export { localTimezone } from '@/lib/localTimezone';
 
 export function getTimeBand(): TimeBand {
   const h = new Date().getHours();

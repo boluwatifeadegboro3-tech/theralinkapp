@@ -5720,5 +5720,10 @@
   "Number of people": "Количество человек",
   "Secure payment by Stripe. Change or cancel any time.": "Безопасная оплата через Stripe. Изменить или отменить можно в любое время.",
   "Room for {{number}} more": "Свободных мест: {{number}}",
-  "Give {{name}} a warning?": "Вынести предупреждение пользователю {{name}}?"
+  "Give {{name}} a warning?": "Вынести предупреждение пользователю {{name}}?",
+  "There is more waiting for you": "Вас ждёт ещё больше",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Бесплатный аккаунт открывает все упражнения, маленький шаг на каждый день и Theru, с которой можно поговорить.",
+  "I'm not sure yet": "Пока не знаю",
+  "A few words are enough.": "Достаточно нескольких слов.",
+  "How has this been lately? {{area}}": "Как с этим обстояли дела в последнее время? {{area}}"
 }

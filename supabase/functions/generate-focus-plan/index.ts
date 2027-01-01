@@ -3,10 +3,10 @@ import { focusCheckInText, matchFocusConcern, focusWrittenConcerns } from "../_s
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { opusText } from "../_shared/opus.ts";
 
-import { recentMomentWriting, formatMomentWriting } from "../_shared/moment-writing.ts";
+import { NOT_SURE_RULE, gatherStory } from "../_shared/person-story.ts";
 import { habitAdjustment, habitSummary, type StepFeedback } from "./habits.ts";
 import { verifyJwt } from "../_shared/auth.ts";// generate-focus-plan
-import { requireAiConsent } from "../_shared/ai-consent.ts";
+import { consentAllows, getAiConsent, requireAiConsent } from "../_shared/ai-consent.ts";
 // Reads recent client signals, scores actions in focus_action_library,
 // writes today's 4-slot plan (right_now / later_today / this_afternoon /
 // tonight) to focus_recommendations, and returns them. When force=true or
@@ -15,7 +15,7 @@ import { requireAiConsent } from "../_shared/ai-consent.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
-import { THERALINK_DESTINATIONS, isKnownRoute } from "../_shared/theralinkDestinations.ts";
+import { EXERCISE_DESTINATIONS, THERALINK_DESTINATIONS, exercisesForPrompt, isKnownRoute } from "../_shared/theralinkDestinations.ts";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
@@ -1148,50 +1148,6 @@ interface ComposedAction {
   duration_min?: number | null;
 }
 
-// When several distinct concerns are selected, the model is instructed to
-// give every one of them at least one action (rule: "Never drop a concern")
-// — but nothing previously checked that it actually did, and the client
-// (FocusSteps.tsx / YourPathTodayCard.tsx) groups steps by the literal
-// `concern` string it gets back. A model that generalizes multiple concerns
-// under one invented label (e.g. several different worries all written back
-// as "stress") silently collapsed them into a single section with no trace
-// of the rest. This honest, un-translated-by-AI fallback note is what fills
-// a concern the model left uncovered, in the plan's own language.
-const UNCOVERED_CONCERN_NOTE: Record<string, { title: string; body: string }> = {
-  en: { title: "Just notice it today", body: "Nothing specific for \"{concern}\" today — it's still okay to just notice it." },
-  es: { title: "Solo nótalo hoy", body: "Nada específico para «{concern}» hoy — está bien solo notarlo." },
-  fr: { title: "Remarque-le simplement", body: "Rien de précis pour « {concern} » aujourd'hui — il est normal de simplement le remarquer." },
-  pt: { title: "Apenas perceba isso hoje", body: "Nada específico para \"{concern}\" hoje — tudo bem apenas notar isso." },
-  de: { title: "Heute einfach wahrnehmen", body: "Nichts Konkretes für \"{concern}\" heute — es ist in Ordnung, es einfach wahrzunehmen." },
-  zh: { title: "今天先留意一下", body: "今天没有针对\"{concern}\"的具体步骤——留意它一下也没关系。" },
-  ar: { title: "فقط لاحظها اليوم", body: "لا توجد خطوة محددة لـ «{concern}» اليوم — يكفي أن تلاحظها فقط." },
-  hi: { title: "आज बस इसे महसूस करें", body: "\"{concern}\" के लिए आज कोई खास कदम नहीं है — बस इसे महसूस करना ही काफी है।" },
-  ja: { title: "今日はただ気づくだけ", body: "「{concern}」について今日は具体的なステップはありません——気づくだけでも大丈夫です。" },
-  ko: { title: "오늘은 그냥 알아차리기", body: "\"{concern}\"에 대한 구체적인 단계는 오늘 없어요 — 그냥 알아차리는 것만으로도 괜찮아요." },
-  tr: { title: "Bugün sadece fark et", body: "Bugün \"{concern}\" için somut bir adım yok — sadece fark etmen yeterli." },
-  it: { title: "Limitati a notarlo oggi", body: "Nessun passo specifico per \"{concern}\" oggi — va bene anche solo notarlo." },
-  nl: { title: "Merk het vandaag op", body: "Niets specifieks voor \"{concern}\" vandaag — het is prima om het gewoon op te merken." },
-  id: { title: "Cukup sadari saja hari ini", body: "Tidak ada langkah khusus untuk \"{concern}\" hari ini — cukup menyadarinya saja." },
-  vi: { title: "Hôm nay chỉ cần nhận ra", body: "Hôm nay chưa có bước cụ thể cho \"{concern}\" — chỉ cần nhận ra nó cũng được." },
-  th: { title: "วันนี้แค่สังเกตไว้ก็พอ", body: "วันนี้ยังไม่มีขั้นตอนเฉพาะสำหรับ \"{concern}\" — แค่สังเกตมันก็พอแล้ว" },
-  pl: { title: "Po prostu to zauważ", body: "Nic konkretnego dla \"{concern}\" na dziś — wystarczy to po prostu zauważyć." },
-  uk: { title: "Просто помітьте це", body: "Нічого конкретного для «{concern}» сьогодні — досить просто це помітити." },
-  ru: { title: "Просто заметьте это", body: "Ничего конкретного для «{concern}» сегодня — достаточно просто это заметить." },
-};
-
-function uncoveredConcernAction(concern: string, language?: string | null): ComposedAction {
-  const note = UNCOVERED_CONCERN_NOTE[language ?? ""] ?? UNCOVERED_CONCERN_NOTE.en;
-  return {
-    title: note.title,
-    body: note.body.replace("{concern}", concern),
-    action_id: null,
-    route: null,
-    category: "__uncovered__",
-    concern,
-    reason: null,
-  };
-}
-
 async function composePlanActions(args: {
   situationText: string;
   carrying: string[];
@@ -1203,21 +1159,12 @@ async function composePlanActions(args: {
   energy: number | null;
   hour: number;
   myDay?: string;
-  momentWriting?: string;
+  /** Everything they told Theralink in the last two weeks, in their own words. */
+  story?: string;
   feelingSameOrWorse: boolean;
   tonePrompt: string;
   traumaHonestyNote?: string;
   language?: string | null;
-  /** A real, scored library action already picked for each concern by the
-   * round-robin rule-based pass, keyed by concern label. Used to fill any
-   * concern the AI leaves uncovered with a real step instead of the generic
-   * uncoveredConcernAction() note. */
-  fallbackByConcern?: Map<string, ComposedAction>;
-  /** A second, distinct real action per concern, when the round-robin had
-   * one available. Used only to top up a plan whose total is suspiciously
-   * close to its own concern count, so the total action count doesn't swing
-   * between calls purely from AI variance. */
-  secondaryFallbackByConcern?: Map<string, ComposedAction>;
   /** Titles of steps already given in the last ~2 weeks, newest first. With
    * no anti-repetition signal at all, a near-identical prompt on
    * consecutive days (same concerns, same candidates) reliably produced the
@@ -1226,13 +1173,26 @@ async function composePlanActions(args: {
   recentTitles?: string[];
   habits?: string;
   today?: string;
+  /** The second request, for areas the first answer left without a step. */
+  onlyMissing?: boolean;
 }): Promise<ComposedAction[]> {
   if (!args.situationText.trim() && args.concerns.length === 0) return [];
 
-  const system = `You build one person's plan for today inside Theralink, a mental health app.
+  const system = `You build one person's plan for today inside Theralink, a mental health app. Work the way a good therapist prepares: understand first, then choose the one thing most likely to help.
 
-Reply with ONLY JSON:
-{"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string,"reason":string,"duration_min":number}]}
+Reply with ONLY JSON, "understanding" first:
+{"understanding":[{"concern":string,"what_is_happening":string,"what_keeps_it_going":string,"what_would_help_today":string}],"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string,"reason":string,"duration_min":number}]}
+
+Understanding (one line per concern, never shown to the person):
+- Read everything: what they chose, their notes, their check-ins, journal, Moments, what they told Thera, and which steps helped. Connect the parts that belong to the same situation, and note who is involved, what is coming up, what they already tried, and what changed since they first wrote about it. What they said most recently wins.
+- Say only what their words support. Where you are unsure, let the step find out instead of assuming.
+- ${NOT_SURE_RULE} When a concern has no context, or only "I don't know" or "I'm not sure yet", work out from everything else what it is most likely about and give a step that fits that. If nothing else says, give a small step that helps them notice: for example, note at three moments today what was happening when the feeling got stronger or lighter, or finish one sentence such as "The part I keep coming back to is...". Say why it helps.
+
+Choosing the step:
+- Use what is known to work for that kind of problem, in plain words and without naming the method: low mood, one planned activity that used to matter, at a set moment, whatever the mood; worry, decide whether it can be acted on, then the first action or a set time to worry later; panic or avoidance, one small step towards the thing feared, staying until it eases; poor sleep, a steady getting-up time, and out of bed when awake; conflict, one clear sentence about what happened, how it felt and what they ask for; harsh self-talk, the evidence for and against one thought, then the words they would give a friend; grief, a set time to remember and a set time to do something ordinary; urges, delay and a different action in the place it usually happens; too much to do, one thing now, one thing moved, one thing dropped; loneliness, one contact with a real person and a time; decisions or money, write the numbers or the options, then the next call or message; exhaustion, take one demand away before adding anything.
+- Write it so they could start without thinking: what exactly, with whom or where, for how long, and the first words if something has to be said or written. "Text Sam: could you do the school run on Thursday?" is a step. "Reach out for support" is not.
+- If a step helped before, build on it: the next size up, not the same again. If one did not help, choose a different kind of step.
+- If a step could be given to anyone with the same label, it is not finished. Use their people, places, days and words.
 
 Rules:
 - Match each step to how they feel and what they're dealing with, so it is genuinely useful today rather than a generic task: if they are overwhelmed, help them simplify the day (choose one thing, drop or postpone the rest); if anxious about something specific, help with that thing (what they can find out, decide, say or prepare), and offer a calming exercise for the body only when what they describe is physical (panic, a racing heart, being unable to settle); if sleep is a struggle, offer something concrete for tonight; if unmotivated or low on energy, give one small, manageable starting point (two minutes or less to begin). Never shame, never push productivity.
@@ -1250,16 +1210,17 @@ Rules:
 - When a concern has "forGoal": true, it is the one focus the person deliberately chose and set a timeframe for. Its "context" leads with what they said "better" would actually look like for them, then what they wrote about their day-to-day (work, routine, people, times, plans). EVERY action for it must visibly build on both — point toward the "better" they described, grounded in their own routine moments, times or situations named in the title or body (e.g. "on your 8am commute", "after the kids are in bed"). Never give it a generic grounding, breathing, or reset exercise unless their own "context" text asks for one. Give it at least three distinct actions spread across the day — three is a floor, not a target: when their own context, the day's signals, or the goal's pace genuinely support it, give it four or more spread across right now, later today, this afternoon and tonight, the same way any other rich concern would earn extra steps under the rule above. Every OTHER concern still gets its own practical action; do not add extra actions merely to reach a count.
 - Respect the local hour (${args.hour}) and each action's own natural time: never suggest something that only makes sense at a time of day that has already passed, and say roughly when today to do it. Never write a clock time ("at 4am", "right now at 11pm") or "right now" into a title or body: steps stay on screen for hours, so describe the moment ("before bed", "after lunch") instead.
 - Set "concern" to the exact label of the concern the action is for, so each step shows which thing it helps with.
-- To use a Theralink candidate, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
+- The exercises are the strongest help inside Theralink: each is a guided, evidence-based exercise with a worked example. When one is made for exactly this problem, prefer it to a general tool or a calming exercise. Say in the body which part of their situation to bring to it.
+- To use a Theralink candidate or exercise, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
 - For each concern give one concrete real-life action. Also offer a matching Theralink candidate for that concern when one genuinely fits; do not force an app activity or add filler to satisfy a count.
 - Explain the practical mechanism: what this action changes in the situation. Merely quoting their words or adding a category label does not make a step personal. Respect what they can control, available time, money, safety, and what already failed.
 ${args.feelingSameOrWorse ? `- Include one action titled "Talk to Thera" with route "/support-chat" and action_id null, inviting them to say how they feel now.` : ""}
-- title: max 8 words, plain English, no punctuation at the end. body: one or two short sentences, second person ("you", "your"), concrete and doable today.
+- title: max 8 words, plain English, no punctuation at the end. body: one to three short sentences, second person ("you", "your"), concrete and doable today.
 - concern: REQUIRED. The exact label of the concern this action answers, copied from the concern list. Never null, never a general theme like "General", "Self-care" or "Mental health", and never merge two concerns into one.
-- reason: one short sentence explaining why THIS action fits THEIR situation specifically (not a generic justification for the category), plain English, starting with "This", second person ("you", "your"). Never use he/she/they or "the client", never restate a diagnosis or label back at them, warm and specific, no emojis.${args.traumaHonestyNote ?? ""}
+- reason: one short sentence explaining why THIS action fits THEIR situation specifically (not a generic justification for the category), plain English, starting with "This", second person ("you", "your"). Never call them "the client", never restate a diagnosis or label back at them, warm and specific, no emojis.${args.traumaHonestyNote ?? ""}
 - Never diagnose, never use clinical labels back at them, no emojis, no third person, no crisis or emergency content.${buildLanguageInstruction(args.language, "\"title\", \"body\", and \"reason\" are shown to the user and must be in that language. Keep \"action_id\", \"route\", and \"category\" exactly as given from the candidate list — never translate those.")}`;
 
-  const user = `The person wrote: ${args.situationText || "(nothing written)"}
+  const user = `${args.onlyMissing ? "These concerns still have no step. Give each of them at least one, and nothing for any other concern.\n" : ""}The person wrote in their latest check-in: ${args.situationText || "(nothing written)"}
 Carrying: ${args.carrying.join(", ") || "none"}
 Concerns to cover: ${JSON.stringify(args.concerns.map((c) => ({
     label: c.label,
@@ -1269,7 +1230,9 @@ Concerns to cover: ${JSON.stringify(args.concerns.map((c) => ({
   })))}
 Signals: mood ${args.mood ?? "?"} /10, stress ${args.stress ?? "?"} /10, sleep ${args.sleep ?? "?"} /5, energy ${args.energy ?? "?"} /5. Local hour ${args.hour}.
 ${args.myDay ? `Their usual day, in their own words (wake, work/study, commitments, people, evenings, sleep): "${args.myDay}". Today's steps must fit around this: place each step at a real moment from THEIR day that is still ahead of the local hour (never suggest something for a time already passed), name that moment in the title or body, and never schedule a step during a commitment they named.` : "They have not described their usual day yet, so anchor steps to natural moments still ahead of the local hour."}
-${args.momentWriting ? `Things they wrote recently in moments and exercises (their own words; use only when relevant to what they are doing now, never quote back verbatim at length):\n${args.momentWriting}\n` : ""}Theralink candidates: ${JSON.stringify(args.candidates)}
+${args.story ? `Everything they told Theralink in the last two weeks (use it to understand; never quote it back at length):\n${args.story}\n` : ""}Theralink candidates: ${JSON.stringify(args.candidates)}
+Theralink exercises by topic, as "id = title" (copy the id into action_id; leave route null):
+${exercisesForPrompt()}
 ${args.recentTitles?.length ? `Recently given (do not repeat or give a close variant of any of these): ${JSON.stringify(args.recentTitles)}` : ""}
 ${args.habits ?? ""}`;
 
@@ -1277,6 +1240,7 @@ ${args.habits ?? ""}`;
     const raw = await opusText(system + args.tonePrompt, user);
     const parsed = JSON.parse(raw);
     const byId = new Map(args.candidates.map((c) => [c.id, c]));
+    for (const d of EXERCISE_DESTINATIONS) byId.set(d.key, { id: d.key, title: d.label, body: "", category: d.kind, route: d.route });
     // The model is told to copy a concern's exact label into "concern", but
     // nothing enforced that — it could write any string. Snapping to the
     // real label (or null when it doesn't match any) is what stops an
@@ -1309,7 +1273,7 @@ ${args.habits ?? ""}`;
 
       parsedActions.push({
         title: title.slice(0, 90),
-        body: body.slice(0, 240),
+        body: body.slice(0, 420),
         action_id: isLibraryId ? id : null,
         route,
         category: known?.category ?? (typeof raw?.category === "string" ? raw.category.slice(0, 40) : null),
@@ -1343,18 +1307,13 @@ ${args.habits ?? ""}`;
     });
 
     if (out.length === 0) return [];
-    // "Never drop a concern" is a prompt instruction only — nothing
-    // previously re-checked the response against it. Any selected concern
-    // with zero matched actions gets a real, already-scored library action
-    // from the rule-based pass (same one the round-robin fallback plan
-    // would have given it) instead of the generic "just notice it" note —
-    // that note is now only a last resort when no library action matched
-    // the concern at all.
-    const covered = new Set(out.map((a) => a.concern).filter((c): c is string => !!c));
-    for (const label of concernLabels) {
-      if (!covered.has(label)) {
-        out.push(args.fallbackByConcern?.get(label) ?? uncoveredConcernAction(label, args.language));
-      }
+    // An area left without a step is asked about once more on its own, because
+    // a step written for the person beats any ready-made one.
+    const covered = new Set(out.map((a) => a.concern));
+    const missing = args.concerns.filter((c) => !covered.has(c.label));
+    if (missing.length && !args.onlyMissing) {
+      const more = await composePlanActions({ ...args, concerns: missing, onlyMissing: true });
+      for (const action of more) if (out.length < MAX_ACTIONS) out.push(action);
     }
 
     return out;
@@ -1364,6 +1323,15 @@ ${args.habits ?? ""}`;
   }
 }
 
+/** Ten areas at a time: one long reply for everything could be cut short, and then nothing in it could be used. */
+async function composeForAll(concerns: Concern[], args: Omit<Parameters<typeof composePlanActions>[0], "concerns" | "onlyMissing">): Promise<ComposedAction[]> {
+  const groups: Concern[][] = [];
+  for (let i = 0; i < concerns.length; i += 10) groups.push(concerns.slice(i, i + 10));
+  if (!groups.length) groups.push([]);
+  const plans = await Promise.all(groups.map((group) => composePlanActions({ ...args, concerns: group })));
+  return plans.flat().slice(0, MAX_ACTIONS);
+}
+
 interface ContextStep { title: string; body: string; reason: string; duration: number; route: string | null; category: string }
 
 // Rule-based, context-aware steps for one focus area. Used whenever the AI
@@ -1371,14 +1339,15 @@ interface ContextStep { title: string; body: string; reason: string; duration: n
 // specific steps that reuse the person's own words.
 function contextualSteps(c: Concern, hour: number): ContextStep[] {
   const label = c.label;
-  const ctx = (c.context ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
+  const ctx = (c.context ?? "").trim().replace(/\s+/g, " ").slice(0, 300);
   // Taxonomy ids read badly mid-sentence ("around feel stuck"), so phrase them.
   const lower = label.toLowerCase();
   const phrased = lower === "everything too much" ? "everything feeling too much"
     : lower === "sleep stopped working" ? "your sleep"
     : lower.startsWith("feel ") ? `feeling ${lower.slice(5)}`
     : lower;
-  const about = ctx ? `"${ctx}"` : phrased;
+  // Cut-off quotes read badly inside a sentence, so only short notes are used in their own words.
+  const about = ctx && ctx.length <= 40 && !/\b(don.?t know|not sure|nothing)\b/i.test(ctx) ? `"${ctx}"` : phrased;
   const text = `${label} ${ctx}`.toLowerCase();
   const later = hour < 12 ? "this afternoon" : hour < 18 ? "this evening" : "before bed";
   const has = (re: RegExp) => re.test(text);
@@ -1415,8 +1384,8 @@ function contextualSteps(c: Concern, hour: number): ContextStep[] {
   if (has(/\b(self[- ]?(esteem|worth|critical|criticism|doubt|confidence)|confiden\w*|inner critic|critical of myself|esteem|body image|worthless|not good enough|hate myself)\b/)) {
     out.push({ title: "Answer the inner critic once", body: `Write the harshest thought you've had today about ${about}, then rewrite it the way you'd say it to a friend.`, reason: `This softens the voice that makes ${about} heavier.`, duration: 5, route: "/tools/inner-critic", category: "thoughts" });
   }
-  out.push({ title: "Write what would make today 5% easier", body: `Write two lines: what ${about} feels like right now, and one thing that would make it 5% easier today. Then do that one thing.`, reason: `This uses your own words about ${about} to choose a step that actually fits.`, duration: 5, route: null, category: "reflection" });
-  out.push({ title: `Decide one thing on a short walk ${later}`, body: `${later[0].toUpperCase()}${later.slice(1)}, walk for ten minutes without your phone and decide the one thing you will do about ${about} when you get back.`, reason: `This turns thinking about ${about} into one decision you can act on.`, duration: 10, route: null, category: "body" });
+  out.push({ title: "Notice when it gets stronger", body: `Three times today, write one line about ${about}: where you were, who was there, and whether it felt stronger or lighter. Tonight, look for what the harder moments share.`, reason: `This shows you what makes ${about} harder or easier, which is hard to see from inside it.`, duration: 6, route: null, category: "reflection" });
+  out.push({ title: "Name the part you can change", body: `Write one sentence about ${about} that starts with "The hardest part is". Under it, write one thing about that part you could change, ask for or put off this week.`, reason: `This turns ${about} into one part you can act on.`, duration: 5, route: null, category: "practical" });
   return out;
 }
 
@@ -1526,7 +1495,7 @@ Deno.serve(async (req) => {
     // Always re-read latest carrying tags so edits take effect
     const { data: profile } = await admin
       .from("profiles")
-      .select("life_experiences, custom_focus_areas, focus_area_context, tone_preferences, pronouns, focus_areas_updated_at")
+      .select("life_experiences, custom_focus_areas, focus_area_context, onboarding_goals, custom_onboarding_goals, tone_preferences, pronouns, focus_areas_updated_at")
       .eq("id", user.id)
       .maybeSingle();
     // Remembered so a slow run started before a newer focus-area edit never
@@ -1561,14 +1530,22 @@ Deno.serve(async (req) => {
       for (const t of mapped) if (!triggers.includes(t)) triggers.push(t);
     }
 
-    const { data: lastCheckin } = await admin
+    // Ratings come from the latest check-in itself: a Moment or journal entry
+    // written after it used to hide them.
+    const { data: weekCheckIns } = await admin
       .from("check_ins")
       .select("mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, free_text, reflection_text, additional_notes, created_at")
       .eq("user_id", user.id)
+      .eq("entry_type", "check_in")
       .gte("created_at", new Date(Date.now() - 7 * 86400000).toISOString())
       .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
+      .limit(4);
+    const lastCheckin = weekCheckIns?.[0] ?? null;
+    const consent = await getAiConsent(admin, user.id);
+    const story = await gatherStory(admin, user.id, body?.timezone, {
+      memory: consentAllows(consent, "memory"),
+      goals: [...(((profile as any)?.onboarding_goals ?? []) as unknown[]), ...(((profile as any)?.custom_onboarding_goals ?? []) as unknown[])],
+    });
 
     const mood = (lastCheckin as any)?.mood_int ?? null;
     const stress = (lastCheckin as any)?.stress_int ?? null;
@@ -1777,9 +1754,15 @@ Deno.serve(async (req) => {
         );
 
     // Today's explicitly written problems also matter; never invent them from ratings.
-    for (const written of focusWrittenConcerns(lastCheckin as Record<string, unknown> | null, concerns.map((c) => c.label))) {
-      if (concerns.length >= MAX_CONCERNS) break;
-      concerns.push({ ...written, triggers: [], categories: [], urgency: 4 });
+    // Every check-in from this week counts, newest first, so something raised on
+    // Monday is not forgotten because Tuesday was about something else.
+    let added = 0;
+    for (const row of (weekCheckIns ?? []) as Record<string, unknown>[]) {
+      for (const written of focusWrittenConcerns(row, concerns.map((c) => c.label))) {
+        if (concerns.length >= MAX_CONCERNS || added >= 5) break;
+        concerns.push({ ...written, triggers: [], categories: [], urgency: 4 });
+        added += 1;
+      }
     }
 
     // The person's own set wellbeing goal gets a guaranteed concern slot,
@@ -1918,56 +1901,10 @@ Deno.serve(async (req) => {
       return "This is a small step that tends to help most days.";
     };
 
-    // Any reason that slips into third person ("she", "his", "the client") is
-    // discarded — every explanation must speak directly to the person.
-    const THIRD_PERSON = /\b(he|she|him|her|hers|his|they|them|their|the (client|user|person))\b/i;
-
-    // One real, already-scored library action per concern, taken from the
-    // same round-robin assignment above — not just the entries where
-    // `chosen` recorded a strict relevance match, since even a grounding
-    // fallback pick is a real step, unlike the generic uncoveredConcernAction
-    // note. Used below to fill any gap the AI composer leaves uncovered.
-    const fallbackByConcern = new Map<string, ComposedAction>();
-    slotList.forEach((slot, idx) => {
-      const concern = assignment[idx];
-      if (!concern || fallbackByConcern.has(concern.label)) return;
-      const picked = chosen.get(slot);
-      if (!picked || picked.concern?.label !== concern.label) return;
-      fallbackByConcern.set(concern.label, {
-        title: picked.action.title,
-        body: picked.action.body,
-        action_id: picked.action.id,
-        route: picked.action.route,
-        category: picked.action.category,
-        concern: concern.label,
-        reason: reasonFor(picked.action, picked.concern ?? concern),
-      });
-    });
-
-    // A second, distinct real action per concern, when the round-robin gave
-    // one (only possible when concerns.length < SLOTS.length, so a concern
-    // picks up more than one slot). Used only to top up a plan whose total
-    // landed suspiciously close to its own concern count — e.g. the AI gave
-    // exactly one action per concern on this call where it gave two or three
-    // on a previous one — so the dashboard's "view more" control doesn't
-    // flicker in and out purely from run-to-run AI variance.
-    const secondaryFallbackByConcern = new Map<string, ComposedAction>();
-    slotList.forEach((slot, idx) => {
-      const concern = assignment[idx];
-      if (!concern || secondaryFallbackByConcern.has(concern.label)) return;
-      const first = fallbackByConcern.get(concern.label);
-      const picked = chosen.get(slot);
-      if (!picked || !first || picked.action.id === first.action_id) return;
-      secondaryFallbackByConcern.set(concern.label, {
-        title: picked.action.title,
-        body: picked.action.body,
-        action_id: picked.action.id,
-        route: picked.action.route,
-        category: picked.action.category,
-        concern: concern.label,
-        reason: reasonFor(picked.action, picked.concern ?? concern),
-      });
-    });
+    // A reason that talks about "the client" is discarded. "He", "she" and "they"
+    // are kept: they are the people in someone's life, and dropping them threw
+    // away the most personal reasons.
+    const THIRD_PERSON = /\bthe (client|user|person)\b/i;
 
     // AI composer runs first: it authors today's plan from what the person
     // actually wrote, reusing library actions where they fit and adding
@@ -2016,24 +1953,21 @@ Deno.serve(async (req) => {
 
     const composed = cls.severity >= 4
       ? []
-      : await composePlanActions({
+      : await composeForAll(concerns, {
           situationText,
           carrying: concerns.length ? concerns.map((c) => c.label) : carrying.map((c) => c.replace(/_/g, " ")),
-          concerns,
           candidates: candidatePool,
           mood,
           stress,
           sleep,
           energy,
           hour: signals.hour,
-          momentWriting: formatMomentWriting(await recentMomentWriting(admin, userData.user.id, 7, 6).catch(() => [])),
+          story,
           myDay: typeof focusAreaContext["__my_day"] === "string" ? focusAreaContext["__my_day"].trim() : "",
           feelingSameOrWorse,
           tonePrompt: buildTonePrompt(profile as any),
           traumaHonestyNote,
           language: body?.language,
-          fallbackByConcern,
-          secondaryFallbackByConcern,
           recentTitles,
           habits: habitSummary(stepFeedback),
           today,
@@ -2044,37 +1978,6 @@ Deno.serve(async (req) => {
     const rows: any[] = [];
 
     if (composed.length > 0) {
-      // Any concern the AI left uncovered gets a real, matched library step
-      // (never a "nothing specific today" placeholder).
-      const usedIds = new Set(composed.map((c) => c.action_id).filter(Boolean) as string[]);
-      const hourPool = filterForHour(library, signals.hour);
-      for (let i = 0; i < composed.length; i++) {
-        const c = composed[i];
-        if (c.category !== "__uncovered__") continue;
-        const concernObj = concerns.find((k) => k.label === c.concern);
-        const ctrig = concernObj?.triggers.length ? concernObj.triggers : triggers;
-        const ranked = hourPool
-          .filter((a) => !usedIds.has(a.id))
-          .map((a) => ({ a, s: scoreAction(a, { ...signals, triggers: [...ctrig, ...signals.triggers] }, "right_now", seenIds, skipCountByCat, stepFeedback) }))
-          .sort((x, y) => y.s - x.s);
-        const pick =
-          ranked.find((x) => x.a.triggers.some((t) => ctrig.includes(t)))?.a;
-        if (pick) {
-          usedIds.add(pick.id);
-          composed[i] = {
-            title: pick.title,
-            body: pick.body,
-            action_id: pick.id,
-            route: pick.route,
-            category: pick.category,
-            concern: c.concern,
-            reason: c.concern ? `This is here for the ${c.concern} you told us about.` : null,
-            duration_min: pick.duration_min ?? null,
-          } as ComposedAction;
-        } else {
-          composed[i] = { ...c, category: null };
-        }
-      }
       const composedSlots: Slot[] = composed.map((_, i) =>
         i < SLOTS.length ? SLOTS[i] : (`extra_${i - SLOTS.length + 1}` as Slot),
       );
