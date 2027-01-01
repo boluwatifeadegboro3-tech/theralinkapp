@@ -159,7 +159,8 @@ describe("Moments flows smoke test (mocked backend)", () => {
     expect(screen.getAllByRole("link", { name: "Get help now" })[0]).toHaveAttribute("href", "/get-help");
     expect(screen.queryByRole("button", { name: "Skip this step" })).not.toBeInTheDocument();
     // A wrong tap can be put right.
-    fireEvent.click(screen.getAllByRole("button", { name: "Back" }).at(-1)!);
+    const backs = screen.getAllByRole("button", { name: "Back" });
+    fireEvent.click(backs[backs.length - 1]);
     await screen.findByRole("heading", { name: "How is it right now?" });
   });
 
