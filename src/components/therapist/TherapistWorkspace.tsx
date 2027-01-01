@@ -435,7 +435,7 @@ export function TherapistWorkspace({
           animate={riseIn.animate}
           exit={reduceMotion ? undefined : riseIn.exit}
           transition={reduceMotion ? { duration: 0 } : riseIn.transition}
-          className={activeTab === 'plan' ? 'space-y-10 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0' : 'space-y-10'}
+          className={activeTab === 'plan' ? 'space-y-3 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0' : 'space-y-10'}
         >
       {/* The person: the brief or the call, their four parts, then the two things a therapist does most. */}
       {activeTab === 'prep' && selectedClientId && user && (

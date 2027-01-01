@@ -50,6 +50,7 @@ const CONTENT: Record<string, Fields> = {
   'src/components/library/SleepSounds.tsx': { fields: ['label', 'hint', 'title'] },
   'src/components/findSupport/TherapistDiscoveryPanel.tsx': { consts: ['MODALITIES', 'LANGUAGES', 'UK_REGIONS'] },
   'src/components/findSupport/TherapistMatching.tsx': { consts: ['FALLBACK'] },
+  'src/components/therapist/PlanGoals.tsx': { consts: ['STATUS_LABEL'] },
   'src/components/therapist/TreatmentPlanEditor.tsx': { fields: ['label', 'placeholder'] },
   'src/components/therapist/BillingDetailsCard.tsx': { fields: ['label', 'hint'] },
   'src/components/therapist/ImportClientsDialog.tsx': { fields: ['label'] },

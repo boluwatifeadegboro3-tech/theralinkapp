@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CheckCircle2, Circle, PauseCircle, Plus, Trash2 } from 'lucide-react';
+import { Check, CheckCircle2, ChevronDown, Circle, PauseCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { BrandLoader } from '@/components/BrandLoader';
 import type { Database } from '@/integrations/supabase/types';
@@ -35,6 +33,7 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
   const [failed, setFailed] = useState(false);
   const [title, setTitle] = useState('');
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.from('therapist_plan_goals').select(SELECT)
@@ -75,71 +74,106 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
   if (readOnly && goals.length === 0) return null;
   const { achieved, total } = goalProgress(goals);
 
-  return (
-    <div className="space-y-4">
-      <div className="flex items-baseline justify-between gap-3">
-        <h5 className="text-sm font-medium text-foreground">{readOnly ? say('Goals we are tracking') : say('Goals to track')}</h5>
-        {total > 0 && <p className="text-xs text-muted-foreground tabular-nums">{say('{{achieved}} of {{total}} achieved', { achieved, total })}</p>}
-      </div>
-      {failed && <p className="text-sm text-destructive" role="alert">{say('Goals could not be loaded.')} <button type="button" className="underline" onClick={load}>{say('Try again')}</button></p>}
-      {!readOnly && total === 0 && !failed && (
-        <p className="text-sm text-muted-foreground">{say('No goals yet. Add one in their own words, then mark it as you go.')}</p>
-      )}
-      <ul className="space-y-3">
-        {goals.map((g) => {
-          const status = (g.status as GoalStatus) in STATUS_LABEL ? (g.status as GoalStatus) : 'working';
-          const Icon = STATUS_ICON[status];
-          return (
-            <li key={g.id} className="rounded-xl border border-border p-4">
-              <div className="flex items-start gap-2.5">
+  const progress = total > 0 && <p className="text-[13.5px] text-muted-foreground tabular-nums">{say('{{achieved}} of {{total}} achieved', { achieved, total })}</p>;
+  const statusOf = (g: Goal) => ((g.status as GoalStatus) in STATUS_LABEL ? (g.status as GoalStatus) : 'working');
+
+  if (readOnly) {
+    return (
+      <div className="space-y-4">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="font-sans text-sm font-medium text-foreground">{say('Goals we are tracking')}</h3>
+          {progress}
+        </div>
+        <ul className="space-y-3">
+          {goals.map((g) => {
+            const status = statusOf(g);
+            const Icon = STATUS_ICON[status];
+            return (
+              <li key={g.id} className="flex items-start gap-2.5 rounded-xl border border-border p-4">
                 <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${status === 'achieved' ? 'text-primary' : 'text-muted-foreground'}`} aria-hidden="true" />
-                <div className="min-w-0 flex-1 space-y-3">
-                  <p className={`text-sm break-words ${status === 'achieved' ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{g.title}</p>
-                  {readOnly ? (
-                    <>
-                      <p className="text-xs text-muted-foreground">{STATUS_LABEL[status]}</p>
-                      {g.progress_note && <p className="text-sm text-foreground/80 whitespace-pre-line">{g.progress_note}</p>}
-                    </>
-                  ) : (
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Select value={status} onValueChange={(v) => update(g.id, { status: v })}>
-                        <SelectTrigger className="h-11 w-44 text-sm" aria-label={say('Progress on: {{title}}', { title: g.title })}><SelectValue /></SelectTrigger>
-                        <SelectContent>
-                          {(Object.keys(STATUS_LABEL) as GoalStatus[]).map((s) => <SelectItem key={s} value={s}>{STATUS_LABEL[s]}</SelectItem>)}
-                        </SelectContent>
-                      </Select>
-                      <Input
-                        aria-label={say('Progress note for: {{title}}', { title: g.title })}
-                        className="h-11 min-w-[160px] flex-1 text-sm"
-                        maxLength={500}
-                        placeholder={say('Progress note (optional)')}
-                        defaultValue={g.progress_note ?? ''}
-                        onBlur={(e) => { const v = e.target.value.trim() || null; if (v !== (g.progress_note ?? null)) update(g.id, { progress_note: v }); }}
-                      />
-                      <Button type="button" variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground" aria-label={say('Remove goal: {{title}}', { title: g.title })} onClick={() => remove(g.id)}>
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
-                      </Button>
-                    </div>
-                  )}
+                <div className="min-w-0 space-y-1">
+                  <p className="break-words text-sm text-foreground">{g.title}</p>
+                  <p className="text-xs text-muted-foreground">{say(STATUS_LABEL[status])}</p>
+                  {g.progress_note && <p className="whitespace-pre-line text-sm text-foreground/80">{g.progress_note}</p>}
                 </div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {!readOnly && (
-        goals.length >= MAX_PLAN_GOALS ? (
-          <p className="text-xs text-muted-foreground">{say('A plan holds up to {{MAX_PLAN_GOALS}} goals. Remove one to add another.', { MAX_PLAN_GOALS })}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
+  }
+
+  return (
+    <section aria-labelledby="plan-goals-title" className="space-y-3">
+      <div className="flex items-baseline justify-between gap-3 px-1">
+        <h3 id="plan-goals-title" className="font-display text-[23px] leading-tight text-foreground">{say('Goals')}</h3>
+        {progress}
+      </div>
+      {failed && <p className="px-1 text-sm text-destructive" role="alert">{say('Goals could not be loaded.')} <button type="button" className="underline" onClick={load}>{say('Try again')}</button></p>}
+      <div className="divide-y divide-border overflow-hidden rounded-[20px] border border-card-border bg-card">
+        {total === 0 && !failed && <p className="px-5 py-4 text-[15px] text-muted-foreground">{say('No goals yet. Add one in their own words, then mark it as you go.')}</p>}
+        {total > 0 && (
+          <ul className="divide-y divide-border">
+            {goals.map((g) => {
+              const status = statusOf(g);
+              const expanded = open === g.id;
+              return (
+                <li key={g.id}>
+                  <div className="flex items-start">
+                    <button type="button" aria-pressed={status === 'achieved'} aria-label={`${say('Achieved')}: ${g.title}`}
+                      onClick={() => update(g.id, { status: status === 'achieved' ? 'working' : 'achieved' })}
+                      className="flex h-14 w-14 shrink-0 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                      <span className={`flex h-6 w-6 items-center justify-center rounded-full border-2 ${status === 'achieved' ? 'border-forest bg-forest text-forest-foreground' : 'border-muted-foreground/60'}`}>
+                        {status === 'achieved' && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+                      </span>
+                    </button>
+                    <button type="button" aria-expanded={expanded} aria-controls={`goal-${g.id}`} onClick={() => setOpen(expanded ? null : g.id)}
+                      className="flex min-h-14 min-w-0 flex-1 items-start justify-between gap-3 py-4 pr-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                      <span className="min-w-0">
+                        <span className="block break-words text-[16px] font-medium leading-snug text-foreground">{g.title}</span>
+                        {(status === 'paused' || g.progress_note) && !expanded && (
+                          <span className="mt-1 block text-[14px] leading-relaxed text-muted-foreground">{[status === 'paused' && say('Paused'), g.progress_note].filter(Boolean).join(' · ')}</span>
+                        )}
+                      </span>
+                      <ChevronDown className={`mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div id={`goal-${g.id}`} hidden={!expanded} className="space-y-3 px-5 pb-5 pl-14">
+                    <div role="group" aria-label={say('Progress on: {{title}}', { title: g.title })} className="flex flex-wrap gap-2">
+                      {(Object.keys(STATUS_LABEL) as GoalStatus[]).map((s) => (
+                        <button key={s} type="button" aria-pressed={status === s} onClick={() => update(g.id, { status: s })}
+                          className={`min-h-11 rounded-full border px-4 text-[14px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${status === s ? 'border-forest bg-forest text-forest-foreground' : 'border-border text-foreground hover:border-forest'}`}>
+                          {say(STATUS_LABEL[s])}
+                        </button>
+                      ))}
+                    </div>
+                    <Input
+                      aria-label={say('Progress note for: {{title}}', { title: g.title })}
+                      className="h-12 text-[16px]"
+                      maxLength={500}
+                      placeholder={say('Progress note (optional)')}
+                      defaultValue={g.progress_note ?? ''}
+                      onBlur={(e) => { const v = e.target.value.trim() || null; if (v !== (g.progress_note ?? null)) update(g.id, { progress_note: v }); }}
+                    />
+                    <button type="button" onClick={() => remove(g.id)} className="min-h-11 text-left text-[14.5px] font-semibold text-destructive hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                      {say('Remove goal: {{title}}', { title: g.title })}
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {goals.length >= MAX_PLAN_GOALS ? (
+          <p className="px-5 py-4 text-[14px] text-muted-foreground">{say('A plan holds up to {{MAX_PLAN_GOALS}} goals. Remove one to add another.', { MAX_PLAN_GOALS })}</p>
         ) : (
-          <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); add(); }}>
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <Label htmlFor={`goal-new-${clientId}`}>{say('Add a goal')}</Label>
-              <Input id={`goal-new-${clientId}`} value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} placeholder={say('e.g. Sleep through the night four times a week')} className="h-11" />
-            </div>
-            <Button type="submit" variant="outline" disabled={!title.trim() || busy} className="h-11 gap-1.5"><Plus className="h-4 w-4" aria-hidden="true" />{say('Add')}</Button>
+          <form className="flex items-center gap-2 px-5 py-4" onSubmit={(e) => { e.preventDefault(); add(); }}>
+            <Input aria-label={say('Add a goal')} value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} placeholder={say('Add a goal')} className="h-12 min-w-0 flex-1 text-[16px]" />
+            {title.trim() && <Button type="submit" disabled={busy} className="h-12 rounded-full px-5">{say('Add')}</Button>}
           </form>
-        )
-      )}
-    </div>
+        )}
+      </div>
+    </section>
   );
 }

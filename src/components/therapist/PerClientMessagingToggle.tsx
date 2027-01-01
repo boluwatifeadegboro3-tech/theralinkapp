@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle, MessageCircleOff } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -52,19 +51,10 @@ export function PerClientMessagingToggle({ therapistClientId }: Props) {
   const allow = !disabled;
 
   return (
-    <div className="rounded-xl border border-border bg-card p-3 flex items-center justify-between gap-3">
-      <div className="flex items-start gap-2">
-        {allow ? (
-          <MessageCircle className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-        ) : (
-          <MessageCircleOff className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
-        )}
-        <div>
-          <p className="text-sm font-medium text-foreground">{t('perClientMessagingToggle.title')}</p>
-          <p className="text-xs text-muted-foreground">
-            {t('perClientMessagingToggle.description')}
-          </p>
-        </div>
+    <div className="flex min-h-[64px] items-center justify-between gap-4 rounded-[20px] border border-card-border bg-card px-5 py-4">
+      <div>
+        <p className="text-[16px] font-medium text-foreground">{t('perClientMessagingToggle.title')}</p>
+        <p className="mt-0.5 text-[13.5px] text-muted-foreground">{t('perClientMessagingToggle.description')}</p>
       </div>
       <Switch
         checked={allow}

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
-import { render, screen } from "@/test/test-utils";
+import { fireEvent, render, screen } from "@/test/test-utils";
 
 const rows = [
   { id: "g1", title: "Sleep through the night", status: "achieved", progress_note: "Four nights last week", target_date: null, achieved_at: "2030-01-01" },
@@ -21,6 +21,9 @@ describe("plan goals", () => {
   it("lets the therapist track goals with no accessibility violations", async () => {
     const { container } = render(<PlanGoals therapistId="t1" clientId="c1" />);
     expect(await screen.findByText("1 of 2 achieved")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Achieved: Sleep through the night" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("button", { name: /remove goal/i })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^Sleep through the night/ }));
     expect(screen.getByRole("button", { name: /remove goal: sleep through the night/i })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
