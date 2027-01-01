@@ -11,7 +11,7 @@ const STEPS = {
   thought: { title: 'Settle one thought', body: 'Write down what you keep going over, then choose what to do about it for now.', to: '/moments/overthinking' },
   sleep: { title: 'Make the room sleep-friendly', body: 'Dim the light, make the room a little cooler, and put your phone out of reach.', to: '/moments/cant-sleep' },
   start: { title: 'Find the one thing to start with', body: 'Write down what is weighing on you, then get help choosing just one.', to: '/moments/overwhelmed' },
-  low: { title: 'Pick one ten-minute thing', body: 'Choose one, do it now, then come back. It does not have to feel good yet.', to: '/moments/low' },
+  low: { title: 'Pick one small thing', body: "Do it now, then come back. Two minutes counts. It doesn't have to feel good.", to: '/moments/low' },
   lonely: { title: 'Who could you message in the next hour?', body: 'One name is enough. Someone you would be glad to hear from.', to: '/moments/lonely' },
   heartbreak: { title: 'A plan for this evening', body: 'Evenings are usually the hardest part. What will you do this evening? Go hour by hour if it helps.', to: '/moments/heartbreak' },
   grief: { title: 'Write to them', body: 'Tell them one thing about today, or something you did not get to say.', to: '/moments/grief' },

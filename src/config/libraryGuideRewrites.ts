@@ -200,7 +200,7 @@ If your thoughts at night turn to not wanting to be here or harming yourself, pl
   },
 
   'low-mood-action': {
-    summary: 'Low mood makes you do less, and doing less makes mood lower. Small, planned actions are one of the most reliable ways to break that loop.',
+    summary: 'Low mood makes you do less, and doing less makes mood lower. Small, planned actions are one of the best-tested ways to start feeling better.',
     sections: [
       {
         heading: 'What is happening',

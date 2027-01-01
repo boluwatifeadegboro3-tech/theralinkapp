@@ -56,6 +56,8 @@ export interface GuidedStep {
   when?: { field: string; options: number[]; unanswered?: boolean };
   /** Choice steps: one answer only, with no "Something else". */
   single?: boolean;
+  /** This step is for someone who needs a person: its only way on is Get help now. */
+  getHelp?: boolean;
   /** Repeat the urgent-help note above this step. */
   urgent?: boolean;
   /** Advice, or writing that is not a plan: never listed under "You did", and Thera never asks later how it went. */
@@ -490,7 +492,12 @@ export function GuidedStepsMoment({
                 </div>
 
                 {saveError && <p role="alert" className="mt-4 text-center text-sm text-destructive">{t('newMoments.saveFailed', 'Your words are still here. Saving failed; please try again.')}</p>}
-                <div className="mt-6 flex items-center gap-3">
+                {current.getHelp ? (
+                  <div className="mt-6 flex flex-col gap-3">
+                    <Button asChild size="lg" className="h-14 w-full rounded-full text-[16px]"><Link to="/get-help">{say('Get help now')}</Link></Button>
+                    <Button type="button" variant="ghost" className="rounded-full font-semibold text-muted-foreground" onClick={() => setStage(Math.max(0, stage - 1))}>{say('Back')}</Button>
+                  </div>
+                ) : <div className="mt-6 flex items-center gap-3">
                   <Button
                     type="button"
                     variant="ghost"
@@ -528,7 +535,7 @@ export function GuidedStepsMoment({
                               ? t('newMoments.doneNext')
                               : <>{t('newMoments.next', 'Next')}<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" /></>}
                   </Button>
-                </div>
+                </div>}
                 {!isGuest && (current.kind === 'choice' || current.kind === 'write') && (
                   <p className="mt-4 text-center text-[13px] text-muted-foreground">
                     {t('newMoments.ratherTalk', 'Rather talk it through?')}{' '}

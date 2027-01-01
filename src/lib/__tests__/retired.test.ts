@@ -59,6 +59,10 @@ describe('the order a clinician approved', () => {
     expect(order('thought-loop').slice(0, 3)).toEqual(['park-the-worry', 'worry-tree', 'test-a-worry']);
   });
 
+  it('low mood: one small thing first, and the hopeless thought last', () => {
+    expect(order('low-mood')).toEqual(['low-mood-lift', 'mood-activity-plan', 'mood-morning-start', 'mood-social-step', 'mood-rumination-switch', 'mood-values-steps', 'mood-evidence-hope']);
+  });
+
   it('never suggests breathing practices for panic', () => {
     expect(FOCUS_TOPICS.panic_attacks.practices).not.toContain('breathing');
     expect(lessonExtras('What a panic attack is', 'Understanding and easing panic attacks')?.practice).not.toBe('breathing');

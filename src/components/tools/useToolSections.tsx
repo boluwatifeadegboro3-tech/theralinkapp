@@ -117,7 +117,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
   {
     id: 'patterns',
     tools: [
-      { id: 'behaviour-log', component: <BehavioralActivationLog /> },
       { id: 'trigger-tracker', component: null },
       { id: 'energy-audit', component: null },
       { id: 'boundary-builder', component: <BoundaryBuilder /> },
@@ -321,7 +320,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'running-empty',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back', 'pacing-plan', 'living-with-illness', 'work-conversation'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'focus-block', 'joy-menu', 'task-deescalator', 'one-small-win', 'solve-one-problem', 'three-good-things', 'adhd-day-setup', 'energy-and-masking', 'prepare-for-appointment', 'new-parent-check', 'carer-load', 'sensory-profile', 'adjustments-plan', 'looking-back', 'pacing-plan', 'living-with-illness', 'work-conversation'],
   },
   {
     id: 'new-habit',
@@ -366,7 +365,7 @@ const JOINS_TOPIC: Record<string, string[]> = {
 };
 
 /** Older exercises that come first in a topic: panic is written down the same day, before anything else here. */
-const LEADS_TOPIC: Record<string, string[]> = { 'fears-panic': ['panic-record'] };
+const LEADS_TOPIC: Record<string, string[]> = { 'fears-panic': ['panic-record'], 'low-mood': ['low-mood-lift'] };
 
 /**
  * Exercises that left the Toolkit but may hold something a person saved. They
@@ -376,6 +375,7 @@ export function useSavedOnlyTools(t: (key: string) => string): ToolDef[] {
   return [
     { id: 'exposure-ladder', title: t('exposureLadder.title'), description: '', time: '', component: <ExposureLadder /> },
     { id: 'worry-time', title: t('worryTimeScheduler.title'), description: '', time: '', component: <WorryTimeScheduler /> },
+    { id: 'behaviour-log', title: t('behavioralActivation.cardTitle'), description: '', time: '', component: <BehavioralActivationLog /> },
   ];
 }
 
