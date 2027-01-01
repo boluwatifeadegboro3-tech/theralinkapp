@@ -32,7 +32,10 @@ function FeelingTile({ to, image, label }: { to: string; image: string; label: s
     </Link>
   );
 }
-const GRID = 'grid grid-cols-2 gap-3 md:grid-cols-3';
+/** An odd last photo fills its row on a phone. */
+const GRID = 'grid grid-cols-2 gap-3 md:grid-cols-3 [&>a:last-child:nth-child(odd)]:col-span-2 md:[&>a:last-child:nth-child(odd)]:col-span-1';
+/** Groups whose first Moment shares its photo with one of the six above. */
+const GROUP_IMAGE: Record<string, string> = { hurt: '/moments/after-argument' };
 
 /**
  * "Try it now, no account": tap how you feel and go straight into that Moment.
@@ -83,7 +86,7 @@ export default function TryItNow() {
 
         <div id="other-feelings" hidden={!showOthers} className="mt-3">
           <div className={GRID}>
-            {OTHER_GROUPS.map((g) => <FeelingTile key={g.id} to={`/try?feel=${g.id}`} image={g.items[0].to} label={say(g.title)} />)}
+            {OTHER_GROUPS.map((g) => <FeelingTile key={g.id} to={`/try?feel=${g.id}`} image={GROUP_IMAGE[g.id] ?? g.items[0].to} label={say(g.title)} />)}
           </div>
         </div>
         </>)}
