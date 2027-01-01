@@ -776,8 +776,8 @@
       "addButton": "Thêm",
       "detailLabel": "Thêm một chút về “{{label}}” (không bắt buộc)",
       "detailPlaceholder": "Điều gì đang diễn ra, và thường xuất hiện khi nào",
-      "moreHeading": "Bạn có muốn kể <em>thêm một chút?</em>",
-      "moreBody": "Điều này giúp chúng tôi chọn những bước đầu phù hợp hơn.",
+      "moreHeading": "Hãy kể cho chúng tôi <em>thêm một chút</em>",
+      "moreBody": "Vài lời về từng điều, để những gợi ý của chúng tôi thật sự phù hợp.",
       "chosen": "Đã chọn: {{number}}"
     }
   },

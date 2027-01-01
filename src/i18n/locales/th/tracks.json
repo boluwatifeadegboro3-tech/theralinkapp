@@ -73,9 +73,7 @@
     "whereToStart": "เริ่มตรงไหนดี",
     "whereToStartBody": "อ่านสักเรื่อง แล้วลองทำตามที่แนะนำไว้ตอนท้าย แต่ละเรื่องใช้เวลาไม่กี่นาที",
     "minShort": "{{count}} นาที",
-    "seeAllArea": "ดูทุกอย่างใน {{area}}",
-    "pickedSignupShort": "สำหรับคุณ",
-    "pickedMomentsShort": "ช่วงเวลาของคุณ"
+    "seeAllArea": "ดูทุกอย่างใน {{area}}"
   },
   "list": {
     "recommended": "แนะนำสำหรับคุณ",

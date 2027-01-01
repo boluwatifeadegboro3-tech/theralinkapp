@@ -813,8 +813,8 @@
       "addButton": "Idagdag",
       "detailLabel": "Kaunti pa tungkol sa “{{label}}” (opsyonal)",
       "detailPlaceholder": "Ano ang nangyayari, at kung kailan ito madalas lumitaw",
-      "moreHeading": "Gusto mo bang magsabi ng <em>kaunti pa?</em>",
-      "moreBody": "Nakakatulong ito sa pagpili namin ng mas angkop na unang hakbang.",
+      "moreHeading": "Magkuwento pa ng <em>kaunti</em>",
+      "moreBody": "Ilang salita tungkol sa bawat isa, para talagang bagay sa iyo ang imumungkahi namin.",
       "chosen": "Napili: {{number}}"
     }
   },

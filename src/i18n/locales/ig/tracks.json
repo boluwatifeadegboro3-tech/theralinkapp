@@ -73,9 +73,7 @@
     "whereToStart": "Ebe ị ga-amalite",
     "whereToStartBody": "Gụọ otu, wee nwaa ihe ọ tụrụ aro na njedebe. Ọgụgụ nke ọ bụla na-ewe nkeji ole na ole.",
     "minShort": "Nkeji {{count}}",
-    "seeAllArea": "Lee ihe niile dị na {{area}}",
-    "pickedSignupShort": "Maka gị",
-    "pickedMomentsShort": "Oge gị"
+    "seeAllArea": "Lee ihe niile dị na {{area}}"
   },
   "list": {
     "recommended": "A tụrụ aro maka gị",

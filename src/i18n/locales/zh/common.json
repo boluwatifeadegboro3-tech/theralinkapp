@@ -776,8 +776,8 @@
       "addButton": "添加",
       "detailLabel": "再多说一点关于“{{label}}”的情况（可选）",
       "detailPlaceholder": "正在发生什么，通常在什么时候出现",
-      "moreHeading": "愿意<em>再多说一点吗？</em>",
-      "moreBody": "这能帮我们选出更合适的第一步。",
+      "moreHeading": "再跟我们<em>多说一点</em>",
+      "moreBody": "每件事写几句，我们的建议才能真正适合你。",
       "chosen": "已选：{{number}}"
     }
   },

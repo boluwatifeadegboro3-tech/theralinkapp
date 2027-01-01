@@ -776,8 +776,8 @@
       "addButton": "Aggiungi",
       "detailLabel": "Qualcosa in più su \"{{label}}\" (opzionale)",
       "detailPlaceholder": "Cosa succede, e quando tende a presentarsi",
-      "moreHeading": "Vuoi dire <em>qualcosa in più?</em>",
-      "moreBody": "Ci aiuta a scegliere primi passi migliori.",
+      "moreHeading": "Raccontaci <em>qualcosa in più</em>",
+      "moreBody": "Qualche parola su ogni cosa, così quello che ti proponiamo sarà davvero adatto.",
       "chosen": "Scelti: {{number}}"
     }
   },

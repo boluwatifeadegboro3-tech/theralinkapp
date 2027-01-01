@@ -1,3 +1,4 @@
+import { localTimezone } from '@/lib/localTimezone';
 import type { ReactNode } from "react";
 import { BrandLoader } from '@/components/BrandLoader';
 import { orderFocusSteps, interleaveByArea, nextFocusStep } from '@/lib/focusStepOrder';
@@ -153,7 +154,7 @@ async function saveContextAndRebuild(userId: string, language: string, change: {
   // shaped by these words.
   await invokeFn('generate-focus-plan', {
     force: true,
-    local_hour: new Date().getHours(),
+    local_hour: new Date().getHours(), timezone: localTimezone(),
     custom_text: change.customs[0],
     life_experiences: change.ids,
     custom_focus_areas: change.customs,

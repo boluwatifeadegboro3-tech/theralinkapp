@@ -73,9 +73,7 @@
     "whereToStart": "מאיפה להתחיל",
     "whereToStartBody": "קראו משהו אחד, ואז נסו את מה שהוא מציע בסוף. כל קריאה אורכת כמה דקות.",
     "minShort": "{{count}} דק'",
-    "seeAllArea": "לכל מה שיש ב{{area}}",
-    "pickedSignupShort": "בשבילך",
-    "pickedMomentsShort": "הרגעים שלך"
+    "seeAllArea": "לכל מה שיש ב{{area}}"
   },
   "list": {
     "recommended": "מומלץ עבורכם",

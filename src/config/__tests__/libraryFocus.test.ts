@@ -14,8 +14,9 @@ describe('Library topics for a focus area', () => {
       for (const topic of FOCUS_TOPICS[id].exercises) expect(TOOLKIT_TO_LIBRARY[topic], topic).toBeTruthy();
     }
   });
-  it('puts the closest topic of each first, four at most', () => {
-    expect(libraryAreasForFocus(['sleep_stopped_working', 'feel_overwhelmed'])).toEqual(['sleep-rest', 'stress-overwhelm', 'anxiety-fear', 'burnout-recovery']);
+  it('gives the closest topic of each, four at most, and two for a single area', () => {
+    expect(libraryAreasForFocus(['sleep_stopped_working', 'feel_overwhelmed'])).toEqual(['sleep-rest', 'stress-overwhelm']);
+    expect(libraryAreasForFocus(['burnt_out'])).toEqual(['burnout-recovery', 'work-purpose']);
     expect(libraryAreasForFocus(Object.keys(FOCUS_TOPICS))).toHaveLength(4);
     expect(libraryAreasForFocus([])).toEqual([]);
   });

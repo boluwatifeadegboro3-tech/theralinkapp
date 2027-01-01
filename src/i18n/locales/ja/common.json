@@ -776,8 +776,8 @@
       "addButton": "追加",
       "detailLabel": "「{{label}}」についてもう少し（任意）",
       "detailPlaceholder": "どんなことが起きていて、どんなときに現れやすいか",
-      "moreHeading": "<em>もう少し</em>聞かせていただけますか？",
-      "moreBody": "より合った最初の一歩を選ぶのに役立ちます。",
+      "moreHeading": "<em>もう少し</em>聞かせてください",
+      "moreBody": "それぞれについて少し書いていただくと、本当に合った提案ができます。",
       "chosen": "選択済み：{{number}}"
     }
   },

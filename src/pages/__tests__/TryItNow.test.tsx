@@ -21,10 +21,20 @@ describe('Try it now, no account', () => {
     const { container } = render(<TryItNow />);
     expect(screen.getByRole('link', { name: 'Panicky' })).toHaveAttribute('href', '/moments/panicky?returnTo=%2Ftry');
     expect(screen.getByRole('link', { name: 'Get help now' })).toHaveAttribute('href', '/get-help');
-    expect(screen.queryByRole('button', { name: 'I feel heavy' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'I feel heavy' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Something else' }));
-    fireEvent.click(screen.getByRole('button', { name: 'I feel heavy' }));
-    expect(screen.getByRole('link', { name: 'I feel numb' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'I feel heavy' })).toHaveAttribute('href', '/try?feel=heavy');
+    expect(screen.getByRole('link', { name: 'Create my free account' })).toHaveAttribute('href', '/onboarding');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('opens a group on its own photos, and each Moment comes back to that group', async () => {
+    const { container } = render(<TryItNow />, { initialEntries: ['/try?feel=heavy'] });
+    const numb = screen.getByRole('link', { name: 'I feel numb' });
+    expect(numb.querySelector('img')).not.toBeNull();
+    expect(numb.getAttribute('href')).toContain('returnTo=%2Ftry%3Ffeel%3Dheavy');
+    expect(screen.queryByRole('button', { name: 'Something else' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Get help now' })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 

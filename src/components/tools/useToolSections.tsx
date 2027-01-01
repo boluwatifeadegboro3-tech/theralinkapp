@@ -306,10 +306,11 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   {
     id: 'anxious-now',
     toolIds: [
-      'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing', 'know-your-window',
-      'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
-      'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release',
-      'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'tearful-settle', 'dread-step', 'butterfly-tap', 'exam-nerves-steady',
+      // The first six are what people see before "See all": best supported first.
+      'panic-reset', 'tipp', 'grounding', 'breathing', 'anxiety-cycle', 'dread-step',
+      'overwhelm-reset', 'racing-heart-reset', 'come-back-to-now', 'opposite-action', 'urge-surfing', 'self-soothing',
+      'know-your-window', 'window-of-tolerance', 'safe-place', 'sensory-reset', 'anger-cool-down', 'restless-release',
+      'numb-reconnect', 'tearful-settle', 'exam-nerves-steady', 'reset', 'vagus-reset', 'butterfly-tap',
     ],
   },
   {

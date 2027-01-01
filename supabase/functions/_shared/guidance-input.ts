@@ -6,6 +6,7 @@ export const checkInInput = z.object({
   time_band: z.enum(['morning', 'afternoon', 'evening', 'late_night']).optional(),
 }).passthrough();
 export const focusInput = z.object({
+  timezone: z.string().max(100).optional(),
   custom_text: z.string().max(20000).optional(), force: z.boolean().optional(), language,
   local_hour: z.number().min(0).max(23).optional(), not_safe_now: z.boolean().optional(),
   life_experiences: z.array(z.string().max(300)).max(40).optional(),

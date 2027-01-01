@@ -101,3 +101,14 @@ export const NEW_PRACTICE_GROUPS: { id: string; label: string }[] = [
   { id: 'meaning', label: 'Faith and meaning' },
   { id: 'social-anxiety', label: 'Social anxiety' },
 ];
+
+/** Pleasant but light: kept, and shown after the practices that come from a treatment. */
+const LIGHTER = new Set([
+  'Two-Minute Tidy', 'Confident Posture', 'Humming Reset', 'Soft Gaze Reset', 'Look Up at the Sky', 'Mindful Drink',
+  'Memory Moment', 'Music Lift', 'Alternate Nostril Breathing', 'Celebrate a Small Win', 'Light a Candle',
+]);
+
+/** The practices with most behind them first; otherwise the order they came in. */
+export function strongestFirst<T extends { name: string }>(practices: T[]): T[] {
+  return [...practices].sort((a, b) => Number(LIGHTER.has(a.name)) - Number(LIGHTER.has(b.name)));
+}

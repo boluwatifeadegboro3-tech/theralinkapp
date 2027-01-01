@@ -73,9 +73,7 @@
     "whereToStart": "कहाँबाट सुरु गर्ने",
     "whereToStartBody": "एउटा पढ्नुहोस्, अनि अन्त्यमा सुझाइएको कुरा गरेर हेर्नुहोस्। हरेक लेख पढ्न केही मिनेट लाग्छ।",
     "minShort": "{{count}} मिनेट",
-    "seeAllArea": "{{area}} का सबै कुरा हेर्नुहोस्",
-    "pickedSignupShort": "तपाईंका लागि",
-    "pickedMomentsShort": "तपाईंका पलहरू"
+    "seeAllArea": "{{area}} का सबै कुरा हेर्नुहोस्"
   },
   "list": {
     "recommended": "तपाईंका लागि सिफारिस गरिएका",

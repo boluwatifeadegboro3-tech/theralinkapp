@@ -803,8 +803,8 @@
       "addButton": "Ƙara",
       "detailLabel": "Ƙarin bayani kaɗan game da “{{label}}” (na zaɓi)",
       "detailPlaceholder": "Abin da yake faruwa, da lokacin da yakan bayyana",
-      "moreHeading": "Kana so ka ƙara faɗar <em>wani abu kaɗan?</em>",
-      "moreBody": "Yana taimaka mana mu zaɓi matakan farko da suka fi dacewa.",
+      "moreHeading": "Ƙara gaya mana <em>kaɗan</em>",
+      "moreBody": "Kalmomi kaɗan game da kowanne, domin shawararmu ta dace da kai da gaske.",
       "chosen": "An zaɓa: {{number}}"
     }
   },

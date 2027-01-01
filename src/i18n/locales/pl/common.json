@@ -778,8 +778,8 @@
       "addButton": "Dodaj",
       "detailLabel": "Trochę więcej o „{{label}}” (opcjonalnie)",
       "detailPlaceholder": "Co się dzieje i kiedy zwykle się to pojawia",
-      "moreHeading": "Chcesz powiedzieć <em>trochę więcej?</em>",
-      "moreBody": "To pomaga nam wybrać lepsze pierwsze kroki.",
+      "moreHeading": "Powiedz nam <em>trochę więcej</em>",
+      "moreBody": "Kilka słów o każdej sprawie, aby nasze propozycje naprawdę do Ciebie pasowały.",
       "chosen": "Wybrano: {{number}}"
     }
   },

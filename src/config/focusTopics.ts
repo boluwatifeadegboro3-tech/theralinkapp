@@ -8,7 +8,7 @@ const t = (exercises: string, practices: string): Topics => ({ exercises: exerci
 
 export const FOCUS_TOPICS: Record<string, Topics> = {
   // Also what people who chose "anxiety" at sign-up in the older version are stored as.
-  mind_wont_switch_off: t('thought-loop sleep-difficulties anxious-now', 'worry sleep'),
+  mind_wont_switch_off: t('thought-loop anxious-now sleep-difficulties', 'worry sleep'),
   cant_switch_mind_off: t('thought-loop sleep-difficulties anxious-now', 'worry sleep'),
   overthinking_everything: t('thought-loop anxious-now', 'worry thoughts'),
   everything_heavier: t('low-mood running-empty', 'mood kindness'),
@@ -128,10 +128,19 @@ export const FOCUS_TOPICS: Record<string, Topics> = {
 };
 
 const MAX_TOPICS = 8;
+/** With one or two focus areas, their second choices are shown too. */
+const MIN_TOPICS = 3;
 
-/** The closest topic of every focus area first, then the second choices, and so on. */
+/** The closest topic of every focus area; second choices only when that leaves too few. */
+export function closestFirst(lists: string[][], min: number, max: number): string[] {
+  const out: string[] = [];
+  const longest = Math.max(0, ...lists.map((l) => l.length));
+  for (let i = 0; i < longest && (i === 0 || out.length < min); i += 1) {
+    for (const l of lists) if (l[i] && !out.includes(l[i])) out.push(l[i]);
+  }
+  return out.slice(0, max);
+}
+
 export function topicsForFocus(focusIds: string[], kind: keyof Topics, available: string[]): string[] {
-  const lists = focusIds.map((id) => FOCUS_TOPICS[id]?.[kind] ?? []);
-  const ordered = [0, 1, 2].flatMap((i) => lists.map((l) => l[i]).filter(Boolean));
-  return [...new Set(ordered)].filter((id) => available.includes(id)).slice(0, MAX_TOPICS);
+  return closestFirst(focusIds.map((id) => (FOCUS_TOPICS[id]?.[kind] ?? []).filter((topic) => available.includes(topic))), MIN_TOPICS, MAX_TOPICS);
 }

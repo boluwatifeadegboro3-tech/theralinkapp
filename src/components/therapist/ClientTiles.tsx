@@ -54,6 +54,12 @@ export function ClientTiles({ clientId, connectionId, therapistId, onOpen }: {
     { id: 'plan', label: t('workspace.tabs.planShort', 'Plan'), detail: line(facts.plan, (at) => (at ? say('Updated: {{date}}', { date: day(at) }) : say('Nothing yet'))) },
   ];
 
+  return <TileGrid tiles={tiles} onOpen={onOpen} />;
+}
+
+/** The four parts as tiles. The example client uses the same ones. */
+export function TileGrid({ tiles, onOpen }: { tiles: { id: ClientSection; label: string; detail: string }[]; onOpen: (section: ClientSection) => void }) {
+  const { t } = useTranslation('therapist');
   return (
     <nav aria-label={t('workspace.sectionsAria', 'Workspace sections')}>
       <ul className="grid grid-cols-2 gap-3">

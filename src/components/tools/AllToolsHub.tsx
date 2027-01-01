@@ -270,7 +270,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   const [allTopics, setAllTopics] = useState(false);
   // The topic whose whole list is open, so Back from an exercise returns to the same list.
   const [wholeTopic, setWholeTopic] = useState<string | null>(null);
-  const { ids: focusIds, loading: focusLoading } = useFocusAreas();
+  const { suggestIds: focusIds, loading: focusLoading } = useFocusAreas();
   const focusTopics = topicsForFocus(focusIds, 'exercises', SECTIONS.map((s) => s.id));
   const openFromHub = (toolId: string) => {
     const section = SECTIONS.find((x) => x.tools.some((tl) => tl.id === toolId));

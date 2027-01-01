@@ -1,4 +1,4 @@
-import { FOCUS_TOPICS } from './focusTopics';
+import { FOCUS_TOPICS, closestFirst } from './focusTopics';
 
 /** The Library topic closest to each Toolkit topic. */
 export const TOOLKIT_TO_LIBRARY: Record<string, string> = {
@@ -30,9 +30,10 @@ const CLOSER: Record<string, string> = {
 /** Few enough to choose from at a glance; the rest are under "All topics". */
 const MAX_AREAS = 4;
 
-/** Library topics for someone's focus areas: the closest of each first. */
+/** Library topics for someone's focus areas: the closest of each. */
 export function libraryAreasForFocus(focusIds: string[]): string[] {
-  const lists = focusIds.map((id) => [CLOSER[id], ...(FOCUS_TOPICS[id]?.exercises ?? []).map((x) => TOOLKIT_TO_LIBRARY[x])].filter(Boolean));
-  const ordered = [0, 1, 2, 3].flatMap((i) => lists.map((l) => l[i]).filter(Boolean));
-  return [...new Set(ordered)].slice(0, MAX_AREAS);
+  return closestFirst(
+    focusIds.map((id) => [...new Set([CLOSER[id], ...(FOCUS_TOPICS[id]?.exercises ?? []).map((x) => TOOLKIT_TO_LIBRARY[x])].filter(Boolean))]),
+    2, MAX_AREAS,
+  );
 }

@@ -5720,5 +5720,10 @@
   "Number of people": "Adadin mutane",
   "Secure payment by Stripe. Change or cancel any time.": "Biya mai tsaro ta Stripe. Canja ko soke a kowane lokaci.",
   "Room for {{number}} more": "Akwai wuri don ƙarin {{number}}",
-  "Give {{name}} a warning?": "A yi wa {{name}} gargaɗi?"
+  "Give {{name}} a warning?": "A yi wa {{name}} gargaɗi?",
+  "There is more waiting for you": "Akwai ƙarin abubuwa da ke jiranka",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Asusun kyauta yana buɗe duk ayyukan motsa jiki, ƙaramin mataki na kowace rana, da Thera don yin magana.",
+  "I'm not sure yet": "Ban tabbata ba tukuna",
+  "A few words are enough.": "Kalmomi kaɗan sun isa.",
+  "How has this been lately? {{area}}": "Yaya wannan yake a kwanakin nan? {{area}}"
 }

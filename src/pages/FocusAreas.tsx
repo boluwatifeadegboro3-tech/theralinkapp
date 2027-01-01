@@ -1,3 +1,4 @@
+import { localTimezone } from '@/lib/localTimezone';
 import { useSay } from '@/i18n/plain';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -83,7 +84,7 @@ const GROUP_SHORT: Partial<Record<LifeExperienceGroup, string>> = {
 let focusRun: Promise<unknown> | null = null;
 function scheduleRegenerate(language: string, lifeIds: string[], customs: string[]) {
   {
-    const run: Promise<unknown> = invokeFn('generate-focus-plan', { force: true, local_hour: new Date().getHours(), language, life_experiences: lifeIds, custom_focus_areas: customs })
+    const run: Promise<unknown> = invokeFn('generate-focus-plan', { force: true, local_hour: new Date().getHours(), timezone: localTimezone(), language, life_experiences: lifeIds, custom_focus_areas: customs })
       .then(() => { if (focusRun !== run) return; clearFocusPlanDirty(); try { window.dispatchEvent(new CustomEvent('theralink:focus-plan-ready')); } catch { /* ignore */ } })
       .catch(() => {})
       .finally(() => { if (focusRun === run) setFocusRegenInFlight(null); });

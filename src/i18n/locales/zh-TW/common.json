@@ -803,8 +803,8 @@
       "addButton": "新增",
       "detailLabel": "再多說一點關於「{{label}}」的情況（選填）",
       "detailPlaceholder": "正在發生什麼，通常在什麼時候出現",
-      "moreHeading": "願意<em>再多說一點嗎？</em>",
-      "moreBody": "這能幫我們選出更合適的第一步。",
+      "moreHeading": "再跟我們<em>多說一點</em>",
+      "moreBody": "每件事寫幾句，我們的建議才能真正適合你。",
       "chosen": "已選：{{number}}"
     }
   },

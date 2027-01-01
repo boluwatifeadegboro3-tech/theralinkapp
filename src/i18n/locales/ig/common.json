@@ -803,8 +803,8 @@
       "addButton": "Tinye",
       "detailLabel": "Ntakịrị ọzọ banyere “{{label}}” (ọ bụghị iwu)",
       "detailPlaceholder": "Ihe na-eme, na mgbe ọ na-apụtakarị",
-      "moreHeading": "Ị chọrọ ikwu <em>ntakịrị ọzọ?</em>",
-      "moreBody": "Ọ na-enyere anyị aka ịhọrọ nzọụkwụ mbụ ka mma.",
+      "moreHeading": "Gwakwuo anyị <em>ntakịrị</em>",
+      "moreBody": "Okwu ole na ole banyere nke ọ bụla, ka ihe anyị na-atụ aro daba gị n'ezie.",
       "chosen": "Ahọpụtara: {{number}}"
     }
   },

@@ -803,8 +803,8 @@
       "addButton": "Lägg till",
       "detailLabel": "Lite mer om ”{{label}}” (valfritt)",
       "detailPlaceholder": "Vad som händer, och när det brukar visa sig",
-      "moreHeading": "Vill du berätta <em>lite mer?</em>",
-      "moreBody": "Det hjälper oss att välja bättre första steg.",
+      "moreHeading": "Berätta <em>lite mer</em> för oss",
+      "moreBody": "Några ord om varje sak, så att det vi föreslår verkligen passar.",
       "chosen": "Valda: {{number}}"
     }
   },

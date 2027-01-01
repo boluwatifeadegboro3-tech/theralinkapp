@@ -1,6 +1,7 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useMemo, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { focusIdsForSuggestions } from '@/lib/focusWords';
 import {
   flattenItemIds,
   normaliseLifeExperiences,
@@ -9,6 +10,8 @@ import {
 
 export interface FocusAreasState {
   ids: string[]; // flat v2 ids
+  /** The same, with what they typed themselves and wrote in their notes turned into the closest areas: use it to choose topics and reads. */
+  suggestIds: string[];
   grouped: UserLifeExperience[];
   customEntries: string[];
   /** What the person wrote about each area, by its id or its own words; null until read. */
@@ -130,8 +133,11 @@ export function useFocusAreas(): FocusAreasState {
     load();
   }, [load]);
 
+  const suggestIds = useMemo(() => focusIdsForSuggestions(ids, customEntries, context), [ids, customEntries, context]);
+
   return {
     ids,
+    suggestIds,
     grouped,
     customEntries,
     context,

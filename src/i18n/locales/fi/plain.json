@@ -5720,5 +5720,10 @@
   "Number of people": "Henkilömäärä",
   "Secure payment by Stripe. Change or cancel any time.": "Turvallinen maksu Stripen kautta. Muuta tai peru milloin tahansa.",
   "Room for {{number}} more": "Tilaa vielä: {{number}}",
-  "Give {{name}} a warning?": "Annetaanko varoitus käyttäjälle {{name}}?"
+  "Give {{name}} a warning?": "Annetaanko varoitus käyttäjälle {{name}}?",
+  "There is more waiting for you": "Sinua odottaa vielä enemmän",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Ilmainen tili avaa kaikki harjoitukset, pienen askeleen joka päivälle ja Theran, jolle puhua.",
+  "I'm not sure yet": "En ole vielä varma",
+  "A few words are enough.": "Muutama sana riittää.",
+  "How has this been lately? {{area}}": "Miten tämä on sujunut viime aikoina? {{area}}"
 }

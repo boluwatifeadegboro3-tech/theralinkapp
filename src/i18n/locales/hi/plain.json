@@ -5720,5 +5720,10 @@
   "Number of people": "लोगों की संख्या",
   "Secure payment by Stripe. Change or cancel any time.": "Stripe से सुरक्षित भुगतान। कभी भी बदलें या रद्द करें।",
   "Room for {{number}} more": "{{number}} और लोगों के लिए जगह है",
-  "Give {{name}} a warning?": "{{name}} को चेतावनी दें?"
+  "Give {{name}} a warning?": "{{name}} को चेतावनी दें?",
+  "There is more waiting for you": "आपके लिए और भी बहुत कुछ है",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "मुफ़्त खाते से सभी अभ्यास, हर दिन के लिए एक छोटा कदम और बात करने के लिए Thera मिलती है।",
+  "I'm not sure yet": "मुझे अभी पक्का नहीं पता",
+  "A few words are enough.": "कुछ शब्द काफ़ी हैं।",
+  "How has this been lately? {{area}}": "पिछले कुछ समय से यह कैसा रहा है? {{area}}"
 }

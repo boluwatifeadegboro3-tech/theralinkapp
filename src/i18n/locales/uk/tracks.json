@@ -160,9 +160,7 @@
     "whereToStart": "З чого почати",
     "whereToStartBody": "Прочитайте один матеріал, а потім спробуйте те, що він радить наприкінці. Кожен займає кілька хвилин.",
     "minShort": "{{count}} хв",
-    "seeAllArea": "Переглянути все в розділі «{{area}}»",
-    "pickedSignupShort": "Для вас",
-    "pickedMomentsShort": "Ваші Моменти"
+    "seeAllArea": "Переглянути все в розділі «{{area}}»"
   },
   "bookmarkButton": {
     "removedToast": "Видалено з улюблених",

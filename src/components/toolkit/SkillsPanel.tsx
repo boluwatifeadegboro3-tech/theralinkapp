@@ -1,7 +1,7 @@
 import { saveToolEntry } from '@/lib/toolEntry';
 import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { useSay } from '@/i18n/plain';
-import { PRACTICE_GROUP_BY_NAME, NEW_PRACTICE_GROUPS } from '@/config/practiceGroups';
+import { strongestFirst, PRACTICE_GROUP_BY_NAME, NEW_PRACTICE_GROUPS } from '@/config/practiceGroups';
 import { useReading } from '@/hooks/useReading';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -78,7 +78,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened, 
   const [params] = useSearchParams();
   // Opened from Today's Focus: finishing the practice counts the step done.
   const focusStepId = params.get('from') === 'right_now' ? params.get('step') : null;
-  const { ids: focusIds, loading: focusLoading } = useFocusAreas();
+  const { suggestIds: focusIds, loading: focusLoading } = useFocusAreas();
   const returnTo = safeReturnRoute(params.get('returnTo'));
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -136,7 +136,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened, 
   const groups = [...PRACTICE_GROUPS, ...NEW_PRACTICE_GROUPS].filter((g) => skills.some((s) => groupOf(s) === g.id));
   const focusTopics = topicsForFocus(focusIds, 'practices', groups.map((g) => g.id));
   const picked = groups.find((g) => g.id === pickedGroup);
-  const list = picked ? skills.filter((s) => groupOf(s) === picked.id) : [];
+  const list = picked ? strongestFirst(skills.filter((s) => groupOf(s) === picked.id)) : [];
 
   const groupImage = (g: (typeof groups)[number]) => imageFor('categories' in g ? g.categories[0] : g.id, 0) ?? '';
   const topicOpen = Boolean(picked);

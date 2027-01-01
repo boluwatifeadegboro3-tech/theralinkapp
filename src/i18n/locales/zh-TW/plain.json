@@ -5720,5 +5720,10 @@
   "Number of people": "人數",
   "Secure payment by Stripe. Change or cancel any time.": "透過 Stripe 安全付款。可隨時變更或取消。",
   "Room for {{number}} more": "還可加入 {{number}} 人",
-  "Give {{name}} a warning?": "要警告 {{name}} 嗎？"
+  "Give {{name}} a warning?": "要警告 {{name}} 嗎？",
+  "There is more waiting for you": "還有更多內容等著你",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "免費帳號可使用全部練習、每天的一小步，還可以和 Thera 聊天。",
+  "I'm not sure yet": "我還不確定",
+  "A few words are enough.": "幾個字就夠了。",
+  "How has this been lately? {{area}}": "最近這方面怎麼樣？{{area}}"
 }

@@ -777,8 +777,8 @@
       "somethingElse": "Something else",
       "customPlaceholder": "Add your own…",
       "addButton": "Add",
-      "moreHeading": "Would you like to say <em>a little more?</em>",
-      "moreBody": "It helps us choose better first steps.",
+      "moreHeading": "Tell us <em>a little more</em>",
+      "moreBody": "A few words about each one, so what we suggest really fits.",
       "chosen": "Chosen: {{number}}"
     }
   },

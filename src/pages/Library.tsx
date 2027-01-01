@@ -32,7 +32,6 @@ import { pickLibraryReads } from '@/lib/libraryPicks';
 import { libraryAreasForFocus } from '@/config/libraryFocus';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { TopicTiles } from '@/components/toolkit/TopicTiles';
-import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { toLessonBlocks } from '@/lib/lessonText';
 import { formatGuideDate, guideUpdated, relatedGuides } from '@/lib/guideSeo';
@@ -230,7 +229,6 @@ const rememberWholeTopic = (id: string) => { lastWholeTopic = id; };
 
 export default function Library() {
   const { t, i18n } = useTranslation('tracks');
-  const { t: tLife } = useTranslation('lifeExperiences');
   const say = useSay();
   const { read, peek, isReady, language, english } = useReading();
   const navigate = useNavigate();
@@ -255,27 +253,8 @@ export default function Library() {
     })();
     return () => { cancelled = true; };
   }, [user]);
-  // "Picked for you": reads chosen from sign-up answers and the Moments used most.
-  const picks = useMemo(() => {
-    if (!user) return [];
-    const p = profile as { life_experiences?: unknown; onboarding_goals?: string[] | null } | null;
-    const chosen: [string, string][] = [
-      ...flattenItemIds(p?.life_experiences).map((id): [string, string] => [id, focusAreaLabel(tLife, id)]),
-      ...(p?.onboarding_goals ?? []).map((g): [string, string] => [g, g.replace(/_/g, ' ')]),
-    ];
-    return pickLibraryReads({
-      chosen,
-      momentCounts,
-      recentWriting,
-      reasons: {
-        // Short, because they sit under a small circle.
-        wrote: (label) => label,
-        chose: (label) => label,
-        choseGeneric: t('libraryPage.pickedSignupShort', 'For you'),
-        moments: t('libraryPage.pickedMomentsShort', 'Your Moments'),
-      },
-    });
-  }, [user, profile, momentCounts, recentWriting, t, tLife]);
+  const { suggestIds: focusIds, loading: focusLoading } = useFocusAreas();
+  const picks = useMemo(() => (user ? pickLibraryReads({ focusIds, momentCounts, recentWriting }) : []), [user, focusIds, momentCounts, recentWriting]);
   const [params] = useSearchParams();
   const { guideId } = useParams();
   // A read opens from its own public address (/library/<id>) or the older ?guide= link.
@@ -317,7 +296,6 @@ export default function Library() {
   // One group's topics; otherwise the groups themselves.
   const theme = LIBRARY_THEMES.find((th) => th.id === params.get('topics'));
   const [readSearch, setReadSearch] = useState('');
-  const { ids: focusIds, loading: focusLoading } = useFocusAreas();
   const focusAreas = useMemo(() => libraryAreasForFocus(focusIds), [focusIds]);
   const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
 
@@ -420,7 +398,7 @@ export default function Library() {
 
   // Two at most, so the Library opens on a choice, not a wall. Calm first reads fill any gap.
   const firstReads = [...new Map([
-    ...picks.map((p) => p.guide),
+    ...picks,
     ...START_HERE_GUIDES.map((id) => LIBRARY_LIST.find((g) => g.id === id)).filter((g): g is GuideListing => !!g),
   ].map((g) => [g.id, g])).values()].slice(0, 2);
 

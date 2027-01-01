@@ -59,5 +59,6 @@ describe('topics for a focus area', () => {
 
   it('still shows Anxious to people who chose anxiety on the old sign-up', () => {
     expect(topicsForFocus(flattenItemIds(['anxiety']), 'exercises', exercises)).toContain('anxious-now');
+    expect(topicsForFocus(flattenItemIds(['anxiety', 'stress']), 'exercises', exercises)).toContain('anxious-now');
   });
 });

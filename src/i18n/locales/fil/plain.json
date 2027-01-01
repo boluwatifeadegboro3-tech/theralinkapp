@@ -5720,5 +5720,10 @@
   "Number of people": "Bilang ng tao",
   "Secure payment by Stripe. Change or cancel any time.": "Ligtas na bayad sa Stripe. Baguhin o kanselahin kahit kailan.",
   "Room for {{number}} more": "May lugar pa para sa {{number}}",
-  "Give {{name}} a warning?": "Bigyan ng babala si {{name}}?"
+  "Give {{name}} a warning?": "Bigyan ng babala si {{name}}?",
+  "There is more waiting for you": "Marami pang naghihintay sa iyo",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Binubuksan ng libreng account ang lahat ng ehersisyo, isang maliit na hakbang sa bawat araw, at si Thera na makakausap.",
+  "I'm not sure yet": "Hindi pa ako sigurado",
+  "A few words are enough.": "Sapat na ang ilang salita.",
+  "How has this been lately? {{area}}": "Kumusta ito nitong mga nakaraang araw? {{area}}"
 }

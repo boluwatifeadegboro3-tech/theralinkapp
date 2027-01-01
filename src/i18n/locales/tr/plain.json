@@ -5720,5 +5720,10 @@
   "Number of people": "Kişi sayısı",
   "Secure payment by Stripe. Change or cancel any time.": "Stripe ile güvenli ödeme. İstediğiniz zaman değiştirin veya iptal edin.",
   "Room for {{number}} more": "{{number}} kişilik daha yer var",
-  "Give {{name}} a warning?": "{{name}} uyarılsın mı?"
+  "Give {{name}} a warning?": "{{name}} uyarılsın mı?",
+  "There is more waiting for you": "Seni bekleyen daha çok şey var",
+  "A free account opens every exercise, a small step for each day, and Thera to talk to.": "Ücretsiz hesap tüm egzersizleri, her gün için küçük bir adımı ve konuşabileceğin Thera'yı açar.",
+  "I'm not sure yet": "Henüz emin değilim",
+  "A few words are enough.": "Birkaç kelime yeter.",
+  "How has this been lately? {{area}}": "Son zamanlarda bu nasıldı? {{area}}"
 }

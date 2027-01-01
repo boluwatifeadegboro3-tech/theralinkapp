@@ -776,8 +776,8 @@
       "addButton": "Adicionar",
       "detailLabel": "Um pouco mais sobre “{{label}}” (opcional)",
       "detailPlaceholder": "O que está a acontecer e quando costuma surgir",
-      "moreHeading": "Quer contar <em>um pouco mais?</em>",
-      "moreBody": "Ajuda-nos a escolher melhores primeiros passos.",
+      "moreHeading": "Conte-nos <em>um pouco mais</em>",
+      "moreBody": "Algumas palavras sobre cada coisa, para que as nossas sugestões façam mesmo sentido para si.",
       "chosen": "Escolhidos: {{number}}"
     }
   },

@@ -803,8 +803,8 @@
       "addButton": "Tilføj",
       "detailLabel": "Lidt mere om \"{{label}}\" (valgfrit)",
       "detailPlaceholder": "Hvad der sker, og hvornår det plejer at vise sig",
-      "moreHeading": "Har du lyst til at fortælle <em>lidt mere?</em>",
-      "moreBody": "Det hjælper os med at vælge bedre første skridt.",
+      "moreHeading": "Fortæl os <em>lidt mere</em>",
+      "moreBody": "Et par ord om hver ting, så det, vi foreslår, virkelig passer.",
       "chosen": "Valgt: {{number}}"
     }
   },

@@ -73,9 +73,7 @@
     "whereToStart": "Από πού να ξεκινήσετε",
     "whereToStartBody": "Διαβάστε ένα άρθρο και μετά δοκιμάστε αυτό που προτείνει στο τέλος. Κάθε άρθρο διαβάζεται σε λίγα λεπτά.",
     "minShort": "{{count}} λεπ.",
-    "seeAllArea": "Δείτε τα πάντα στην ενότητα {{area}}",
-    "pickedSignupShort": "Για σένα",
-    "pickedMomentsShort": "Οι Στιγμές σου"
+    "seeAllArea": "Δείτε τα πάντα στην ενότητα {{area}}"
   },
   "list": {
     "recommended": "Προτείνονται για εσάς",
