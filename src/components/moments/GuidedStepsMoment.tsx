@@ -190,6 +190,8 @@ export function GuidedStepsMoment({
 
   const current = steps[Math.min(stage, steps.length - 1)];
   const isLast = stage >= steps.length - 1;
+  // How many steps there are depends on an answer still to come, so no number is given yet.
+  const lengthUnknown = !done && steps.some((s, i) => i >= stage && s.single && !!s.field && !picked[s.field]?.length);
 
   useEffect(() => {
     if (done) clearActiveActivity(momentId);
@@ -330,11 +332,12 @@ export function GuidedStepsMoment({
         compact: done || stage > 0,
         kicker: done
           ? t('newMoments.kickerDone', { title: resumeTitle, defaultValue: '{{title}} · Done' })
+          : lengthUnknown ? resumeTitle
           : stage > 0
             ? t('newMoments.kickerStep', { title: resumeTitle, current: Math.min(stage + 1, steps.length), total: steps.length, defaultValue: '{{title}} · Step {{current}} of {{total}}' })
             : t('newMoments.kicker', { title: resumeTitle, count: steps.length, defaultValue: '{{title}} · {{count}} short steps' }),
         step: done ? steps.length : Math.min(stage + 1, steps.length),
-        total: steps.length,
+        total: lengthUnknown ? undefined : steps.length,
       }}
       hideCrisisLink={!!safetyNote && (stage === 0 || !!current.urgent) && !done}
     >
