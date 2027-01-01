@@ -222,12 +222,6 @@
     "showingUpCounts": "Å vise opp teller. Du gjorde jobben.",
     "joinCircle": "Bli med i {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Fortell oss hva du går gjennom akkurat nå",
-    "placeholder": "For eksempel: Jeg våkner stadig med gru til jobben",
-    "emptyText": "Ingenting matchet disse ordene ennå. Prøv å navngi følelsen, som engstelig, sørgende eller utbrent.",
-    "openLabel": "Åpne dette løpet"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} av {{total}} moduler"
   },

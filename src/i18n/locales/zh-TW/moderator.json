@@ -9,7 +9,6 @@
     "flagResolvedDescription": "該風險標記已被標記為已處理。",
     "genericError": "出錯了",
     "failedToResolveFlag": "處理標記失敗。",
-    "failedToAddStrike": "新增違規記錄失敗。",
     "alreadyObserving": "已在觀察中",
     "alreadyObservingDescription": "您已經是該圈子的觀察員。",
     "joinedAsObserver": "已加入為觀察員",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "使用者",
-    "confirmTitle": "新增違規記錄",
-    "confirmDescription": "確定要為 {{name}} 新增一次違規記錄嗎？該使用者目前有 {{count}} 次違規記錄。",
     "cancel": "取消",
     "adding": "正在新增..."
   }

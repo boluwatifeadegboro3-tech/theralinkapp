@@ -214,12 +214,6 @@
     "showingUpCounts": "Có mặt đã là điều đáng quý. Bạn đã làm được.",
     "joinCircle": "Tham gia {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Hãy cho chúng tôi biết bạn đang trải qua điều gì ngay lúc này",
-    "placeholder": "Ví dụ: Tôi cứ thức dậy với cảm giác sợ hãi công việc",
-    "emptyText": "Chưa có kết quả phù hợp với những từ đó. Hãy thử gọi tên cảm xúc, như lo âu, đau buồn hoặc kiệt sức.",
-    "openLabel": "Mở hành trình này"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}}/{{total}} học phần"
   },

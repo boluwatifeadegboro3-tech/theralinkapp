@@ -15,7 +15,6 @@
     "flagResolved": "İşaret çözüldü",
     "flagResolvedDescription": "Risk işareti çözüldü olarak işaretlendi.",
     "failedToResolveFlag": "İşaret çözülemedi.",
-    "failedToAddStrike": "İhtar eklenemedi.",
     "alreadyObserving": "Zaten gözlemliyorsunuz",
     "alreadyObservingDescription": "Bu çevrede zaten bir gözlemcisiniz.",
     "joinedAsObserver": "Gözlemci olarak katıldınız",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Kullanıcı",
-    "confirmTitle": "İhtar Ekle",
-    "confirmDescription": "{{name}} kullanıcısına bir ihtar eklemek istediğinizden emin misiniz? Şu anda {{count}} ihtarı var.",
     "cancel": "İptal",
     "adding": "Ekleniyor..."
   }

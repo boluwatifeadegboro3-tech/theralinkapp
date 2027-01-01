@@ -193,28 +193,6 @@
     "body2": "Đây không phải là dịch vụ khủng hoảng, và cũng không thay thế cho trị liệu. Đây là khoảng giữa — buổi tối thứ Năm, kỳ nghỉ cuối tuần dài, khoảng trống trước cuộc hẹn tiếp theo của bạn.",
     "body3": "Nó hoạt động dù bạn có nhà trị liệu trên Theralink hay không. Nếu có, những gì bạn viết có thể mang lại bối cảnh nhẹ nhàng cho họ. Nếu không, đó đơn giản là của riêng bạn — một nơi riêng tư để đặt mọi thứ xuống."
   },
-  "howItWorksClient": {
-    "eyebrow": "Cách hoạt động",
-    "headline": "Những bước nhỏ, vào những ngày bạn cần chúng.",
-    "steps": {
-      "1": {
-        "title": "Ghi lại",
-        "body": "Bất cứ khi nào mọi thứ trở nên ồn ào, hai phút, một cú chạm, và nó thoát ra khỏi đầu bạn thay vì mắc kẹt ở đó. Không cần viết lách gì cả."
-      },
-      "2": {
-        "title": "Quản lý",
-        "body": "Theralink biến những gì bạn vừa gọi tên thành vài bước nhỏ, vừa vặn với ngày bạn đang thực sự trải qua, không phải ngày bạn đã lên kế hoạch."
-      },
-      "3": {
-        "title": "Cải thiện",
-        "body": "Những mẫu hình bạn không thể nhìn thấy từ bên trong một ngày đơn lẻ. Tiến trình, và cuối cùng, có từ ngữ cho nó. Của bạn để giữ, của bạn để chia sẻ chỉ khi bạn chọn."
-      },
-      "4": {
-        "title": "Cảm thấy tốt hơn",
-        "body": "Không phải sau một đêm, và không phải mỗi ngày. Nhưng dần dần, những gì bạn đang mang theo trở nên dễ chịu hơn, có những ngày nhẹ nhõm hoàn toàn."
-      }
-    }
-  },
   "privacy": {
     "eyebrow": "Riêng tư theo thiết kế",
     "headlineA": "Những gì bạn viết",
@@ -243,88 +221,6 @@
     "signIn": "Đăng nhập",
     "signUp": "Đăng ký"
   },
-  "featuresGrid": {
-    "headingLead": "Điều gì thay đổi khi bạn sử dụng",
-    "headingEmphasis": "Theralink",
-    "subheading": "Kết quả tốt hơn cho khách hàng của bạn, mà không làm tăng khối lượng công việc hành chính.",
-    "items": {
-      "keepWorking": {
-        "title": "Khách hàng tiếp tục tiến bộ giữa các buổi trị liệu",
-        "body": "Suy ngẫm, viết nhật ký và các công cụ có hướng dẫn giúp tiến trình tiếp tục trong sáu ngày bạn không gặp họ."
-      },
-      "walkInKnowing": {
-        "title": "Bạn bước vào buổi trị liệu đã biết trước",
-        "body": "Một bức tranh ngắn gọn, dễ hiểu về những gì thực sự diễn ra trong hai tuần qua, không cần đoán, không cần mười phút cập nhật lại."
-      },
-      "fewerAdminHours": {
-        "title": "Ít giờ dành cho công việc hành chính hơn",
-        "body": "Ghi chú, bài tập, lịch hẹn và hồ sơ khách hàng ở cùng một nơi, để buổi tối luôn là của bạn."
-      },
-      "fewerClientsDrift": {
-        "title": "Ít khách hàng rời bỏ hơn",
-        "body": "Sự kết nối nhẹ nhàng giữa các buổi hẹn giúp mọi người luôn gắn kết, thể hiện qua tỷ lệ tham gia ổn định hơn."
-      },
-      "newClientsFindYou": {
-        "title": "Khách hàng mới tìm thấy bạn",
-        "body": "Một hồ sơ chuyên nghiệp đưa bạn đến trước những người đang chủ động tìm kiếm chuyên gia trị liệu, theo cách của riêng bạn."
-      }
-    }
-  },
-  "finalCtaDark": {
-    "headingLead": "Tham gia cùng các chuyên gia trị liệu mang lại",
-    "headingEmphasis": "sự chăm sóc gắn kết hơn.",
-    "body": "Theralink được xây dựng cùng các chuyên gia trị liệu, dành cho các chuyên gia trị liệu, và liên tục được hoàn thiện dựa trên thực hành lâm sàng thực tế. Hãy tham gia một nền tảng được thiết kế để giúp bạn củng cố mối quan hệ với khách hàng, giảm gánh nặng hành chính và giúp những người đang tìm kiếm liệu pháp dễ dàng khám phá và kết nối với bạn hơn.",
-    "cta": "Tạo tài khoản chuyên gia trị liệu của bạn →",
-    "trustLine": "Miễn phí bắt đầu · Không cần thẻ tín dụng"
-  },
-  "heroPreviewCards": {
-    "therapist": {
-      "ariaLabel": "Bản xem trước bảng điều khiển chuyên gia trị liệu Theralink hiển thị danh sách khách hàng, các buổi hẹn hôm nay và một cảnh báo",
-      "dateEyebrow": "HÔM NAY · THỨ BA 4/6",
-      "greeting": "Chào buổi chiều,",
-      "name": "BS. Reeves",
-      "sessionsAlertLine": "2 buổi hẹn hôm nay · 1 cảnh báo",
-      "statActiveLabel": "Đang hoạt động",
-      "statActiveSub": "tất cả đều gắn kết",
-      "statTodayLabel": "Hôm nay",
-      "statTodaySub": "tiếp theo 14:00",
-      "statCheckInsLabel": "Lượt điểm danh",
-      "statCheckInsSub": "tuần này",
-      "statAvgMoodLabel": "Tâm trạng TB",
-      "statAvgMoodSub": "↓ so với trước",
-      "clientName": "Amara Osei",
-      "stressFlag": "Căng thẳng cao được ghi nhận vào thứ Ba"
-    },
-    "client": {
-      "ariaLabel": "Bản xem trước ứng dụng Theralink hiển thị lời chào buổi sáng, chuỗi điểm danh hàng tuần và bộ chọn tâm trạng điểm danh nhanh",
-      "dateEyebrow": "CHỦ NHẬT · 30 THÁNG 8",
-      "greeting": "Chào buổi sáng",
-      "slowDownLine": "Ở đây, chúng ta có thể để mọi thứ chậm lại.",
-      "checkedInPrefix": "Bạn đã điểm danh",
-      "checkedInSuffix": "lần trong tuần này",
-      "quickCheckInEyebrow": "ĐIỂM DANH NHANH",
-      "quickCheckInQuestion": "Bạn cảm thấy thế nào ngay lúc này?",
-      "privacyNote": "Được lưu riêng tư. Là của bạn để giữ, chỉ chia sẻ khi bạn muốn.",
-      "faceRough": "Thực sự đang chật vật",
-      "faceLow": "Đang chật vật",
-      "faceOkay": "Ổn",
-      "faceGood": "Khá tốt",
-      "faceGreat": "Tốt"
-    }
-  },
-  "existingClientsSection": {
-    "headingLead": "Tiếp tục hỗ trợ",
-    "headingEmphasis": "khách hàng hiện tại của bạn",
-    "body1": "Trị liệu không dừng lại khi buổi trị liệu kết thúc, nhưng nhiều điều xảy ra giữa các buổi hẹn thường không được nhìn thấy.",
-    "body2": "Theralink giúp việc trị liệu tiếp tục giữa các buổi hẹn, cho phép khách hàng luôn gắn kết, được hỗ trợ và có trách nhiệm trong suốt hành trình của họ. Là chuyên gia trị liệu, bạn nhận được những thông tin ý nghĩa về tiến trình của khách hàng trước mỗi buổi hẹn, giúp bạn mang lại sự chăm sóc cá nhân hóa, sáng suốt hơn trong khi giảm thời gian cập nhật lại.",
-    "benefits": {
-      "reflectionsJournaling": "Nhật ký và suy ngẫm được bảo mật của khách hàng",
-      "aiSupportedCare": "Chăm sóc giữa các buổi trị liệu được AI hỗ trợ",
-      "sessionPrep": "Chuẩn bị buổi trị liệu tốt hơn",
-      "lessAdmin": "Ít công việc hành chính hơn",
-      "moreInformedSessions": "Các buổi trị liệu sáng suốt hơn"
-    }
-  },
   "discoverabilitySection": {
     "headingLead": "Được khám phá bởi",
     "headingEmphasis": "những người đang tìm kiếm liệu pháp",
@@ -337,87 +233,6 @@
       "fees": "Mức phí của bạn"
     },
     "closing": "Theralink giúp thu hẹp khoảng cách giữa những người đang tìm kiếm sự hỗ trợ và các chuyên gia trị liệu sẵn sàng giúp đỡ."
-  },
-  "therapistHowItWorksSection": {
-    "eyebrow": "Cách hoạt động",
-    "headingLead": "Năm bước để có",
-    "headingEmphasis": "sự chăm sóc gắn kết",
-    "steps": {
-      "createProfile": "Tạo hồ sơ chuyên gia trị liệu của bạn.",
-      "inviteClients": "Mời khách hàng hiện tại của bạn kết nối.",
-      "receiveUpdates": "Nhận cập nhật và suy ngẫm được bảo mật giữa các buổi trị liệu.",
-      "beDiscovered": "Được khám phá bởi những người đang tìm kiếm liệu pháp.",
-      "deliverCare": "Mang lại sự chăm sóc liên tục, sáng suốt hơn."
-    }
-  },
-  "internationalBand": {
-    "heading": "Khả dụng trên toàn thế giới",
-    "body": "Theralink khả dụng cho các chuyên gia trị liệu và khách hàng trên toàn thế giới. Bạn quyết định quốc gia nào bạn sẵn sàng làm việc cùng, liệu bạn cung cấp liệu pháp trực tuyến hay trực tiếp, và ai bạn chọn nhận làm khách hàng."
-  },
-  "trustGovernance": {
-    "eyebrow": "Tin cậy & Quản trị lâm sàng",
-    "headingLead": "Được xây dựng để đứng vững trước",
-    "headingEmphasis": "sự giám sát chuyên môn",
-    "items": {
-      "evidenceInformed": {
-        "title": "Dựa trên bằng chứng ngay từ thiết kế",
-        "body": "Các công cụ dựa trên CBT, ACT, DBT và thực hành chánh niệm, cùng với các thang đo đã được kiểm chứng như PHQ-9, GAD-7 và DASS-21.",
-        "cta": "Đọc bằng chứng lâm sàng"
-      },
-      "aiAssists": {
-        "title": "AI hỗ trợ, không bao giờ quyết định",
-        "body": "AI tóm tắt và gợi ý. AI không chẩn đoán, điều trị hay đưa ra quyết định lâm sàng. Trách nhiệm lâm sàng luôn thuộc về bạn.",
-        "cta": "Xem cách AI được sử dụng"
-      },
-      "security": {
-        "title": "Bảo mật và tính riêng tư",
-        "body": "Mã hóa khi truyền và khi lưu trữ, kiểm soát truy cập theo từng dòng dữ liệu, và quyền sở hữu dữ liệu rõ ràng cho mỗi hồ sơ khách hàng.",
-        "cta": "Xem lại bảo mật & quyền riêng tư"
-      }
-    },
-    "disclaimer": "Theralink hỗ trợ trị liệu. Nó không thay thế đánh giá lâm sàng, và không phải là dịch vụ khẩn cấp hay khủng hoảng.",
-    "visitTrustCentre": "Truy cập Trung tâm Tin cậy"
-  },
-  "finalCtaClientCard": {
-    "headingLead": "Một nơi yên tĩnh hơn cho những ngày",
-    "headingEmphasis": "ở giữa",
-    "sub": "Bắt đầu không gian riêng tư của bạn. Chỉ mất chưa đến hai phút.",
-    "cta": "Bắt đầu với Theralink →",
-    "signInLink": "Đã có tài khoản? Đăng nhập",
-    "trustLine": "Miễn phí bắt đầu · Không cần thẻ tín dụng · Sử dụng độc lập hoặc kết nối với chuyên gia trị liệu khi có sẵn"
-  },
-  "whatItIsSupport": {
-    "eyebrow": "Dành cho tôi",
-    "headingLead": "Tôi cần",
-    "headingEmphasis": "sự hỗ trợ",
-    "subheading": "Bạn không cần phải đang trị liệu để sử dụng Theralink. Bạn chỉ cần là một người đang mang trong mình điều gì đó, và muốn một nơi yên tĩnh hơn trong đầu mình để đặt nó xuống.",
-    "quote": "\"Nếu bạn có chuyên gia trị liệu, bạn có thể kết nối với họ. Nếu không, cũng không sao cả.\"",
-    "bullets": {
-      "daysStopBlurring": {
-        "title": "Công cụ thiết thực cho những lúc thật",
-        "body": "bài tập có hướng dẫn từ CBT, ACT và DBT cho lo âu, quá tải, tâm trạng chùng xuống và căng thẳng."
-      },
-      "noticePatterns": {
-        "title": "Chương trình hướng dẫn và tài liệu",
-        "body": "lộ trình và bài đọc có cấu trúc giúp xây dựng kỹ năng từng bước, theo nhịp của bạn."
-      },
-      "hardMomentsSomewhere": {
-        "title": "Những khoảnh khắc khó khăn có nơi để đi",
-        "body": "những bài tập tái lập ngắn, có hướng dẫn cho vòng xoáy cảm xúc, choáng ngợp, giận dữ, đau buồn, tê liệt cảm xúc, hoặc khi cần kết nối lại với thực tại."
-      },
-      "notAlone": {
-        "title": "Hỗ trợ chuyên môn khi bạn muốn",
-        "body": "tìm chuyên gia trị liệu, hoặc kết nối với người bạn đang gặp, để việc chăm sóc tiếp nối giữa các buổi."
-      },
-      "startToFeelBetter": {
-        "title": "Bạn bắt đầu cảm thấy tốt hơn",
-        "body": "không phải ngay lập tức, không phải mỗi ngày, nhưng ổn định hơn, và dần giống chính mình hơn theo thời gian."
-      },
-      "supportTapAway": {
-        "title": "Sự hỗ trợ không bao giờ xa hơn một cú chạm",
-        "body": "Nguồn hỗ trợ khủng hoảng cho quốc gia của bạn, luôn ở đó nếu bạn cần."
-      }
-    }
   },
   "trustCentre": {
     "meta": {
@@ -496,25 +311,6 @@
     "askTitle": "Có câu hỏi về dữ liệu của bạn?",
     "askBody": "Gửi email cho chúng tôi, chúng tôi sẽ phản hồi."
   },
-  "editorialHero": {
-    "sectionHeading": "Hệ điều hành cho chăm sóc sức khỏe tâm thần hiện đại",
-    "audienceAriaLabel": "Chọn đối tượng. nhấn vào một thẻ để chuyển đổi",
-    "audienceTherapist": "Tôi là nhà trị liệu",
-    "audienceClient": "Tôi muốn cải thiện sức khỏe tinh thần của mình",
-    "headlineClient": "Hỗ trợ sức khỏe tinh thần, <1>luôn trong tầm tay</1>.",
-    "headlineTherapist": "<1>Hỗ trợ</1> khách hàng của bạn. <2>Đơn giản hóa</2> hoạt động hành nghề. <3>Mở rộng</3> phạm vi tiếp cận.",
-    "sublineClient": "Công cụ trị liệu thiết thực, chương trình hướng dẫn, tài liệu tự giúp và hỗ trợ chuyên môn, kết nối trong một nơi riêng tư.",
-    "sublineTherapist": "Luôn kết nối với khách hàng giữa các buổi trị liệu, giảm bớt việc giấy tờ, và giúp khách hàng mới dễ dàng tìm thấy bạn hơn.",
-    "ctaTherapist": "Tạo tài khoản nhà trị liệu →",
-    "ctaClient": "Bắt đầu hành trình sức khỏe tinh thần của tôi →",
-    "findProfessionalSupport": "Tìm sự hỗ trợ chuyên nghiệp",
-    "signInToAccount": "Đăng nhập vào tài khoản của bạn",
-    "trustPrivate": "Riêng tư và bảo mật",
-    "trustFree": "Miễn phí, không cần thẻ tín dụng",
-    "trustAvailable": "Có sẵn trên toàn thế giới",
-    "chooseOne": "Chọn một để bắt đầu",
-    "audienceOrganisation": "Dành cho tổ chức"
-  },
   "organisationsPage": {
     "metaTitle": "Theralink dành cho tổ chức",
     "metaDescription": "Hỗ trợ sức khỏe tâm thần riêng tư, có cấu trúc dành cho các trường đại học và nơi làm việc, kết nối với dịch vụ chăm sóc chuyên nghiệp.",
@@ -528,46 +324,6 @@
       "headingA": "Hỗ trợ sức khỏe tinh thần mà người của bạn",
       "headingB": "sẽ thật sự dùng.",
       "notEmergency": "Theralink không phải dịch vụ cấp cứu. Thành viên luôn thấy các đường dây khủng hoảng tại địa phương."
-    }
-  },
-  "photoShowcase": {
-    "client": {
-      "eyebrow": "Hỗ trợ cho điều bạn đang đối mặt",
-      "title": "Bắt đầu từ điều quan trọng với bạn hôm nay"
-    },
-    "therapist": {
-      "eyebrow": "Xây dựng xoay quanh công việc của bạn",
-      "title": "Ít giấy tờ hơn. Nhiều thời gian hơn cho công việc bạn được đào tạo."
-    },
-    "tiles": {
-      "anxiety": {
-        "title": "Lo âu và hoảng loạn",
-        "body": "Các bước hướng dẫn giúp chậm nhịp thở và thả lỏng cơ thể."
-      },
-      "sleep": {
-        "title": "Giấc ngủ",
-        "body": "Thư giãn khi tâm trí không chịu nghỉ."
-      },
-      "lowMood": {
-        "title": "Tâm trạng chán nản",
-        "body": "Những hành động nhỏ, thiết thực cho ngày nặng nề."
-      },
-      "burnout": {
-        "title": "Căng thẳng và kiệt sức",
-        "body": "Các chương trình giúp bạn lấy lại năng lượng."
-      },
-      "between": {
-        "title": "Hỗ trợ giữa các buổi",
-        "body": "Giao bài tập và xem khách hàng hoàn thành những gì."
-      },
-      "prep": {
-        "title": "Chuẩn bị sẵn sàng",
-        "body": "Tóm tắt check-in và ghi chú trước mỗi buổi."
-      },
-      "discover": {
-        "title": "Được tìm thấy",
-        "body": "Hồ sơ công khai để khách hàng mới tìm thấy bạn."
-      }
     }
   },
   "clientLanding": {

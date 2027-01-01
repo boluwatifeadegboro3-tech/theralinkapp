@@ -167,12 +167,6 @@
     "showingUpCounts": "Showing up counts. You did the work.",
     "joinCircle": "Join {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Tell us what you're going through right now",
-    "placeholder": "For example: I keep waking up dreading work",
-    "emptyText": "Nothing matched those words yet. Try naming the feeling, like anxious, grieving or burnt out.",
-    "openLabel": "Open this track"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} of {{total}} modules"
   },

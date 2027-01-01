@@ -474,12 +474,6 @@
       "resendFailedTitle": "Impossibile reinviare"
     }
   },
-  "tourReplayCard": {
-    "title": "Tour del prodotto",
-    "therapistDescription": "Una panoramica guidata della tua console: clienti, richieste, sessioni, note, compiti e come farti scoprire.",
-    "clientDescription": "Una panoramica guidata di Theralink: check-in, Thera, i tuoi strumenti, percorsi guidati e progressi.",
-    "cta": "Rifai il tour"
-  },
   "twoStepVerificationCard": {
     "title": "Verifica in due passaggi",
     "description": "Aggiungi un codice extra da un'app di autenticazione a ogni accesso. Fortemente consigliata per gli account terapeuta.",

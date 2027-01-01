@@ -9,7 +9,6 @@
     "flagResolvedDescription": "Akara ọkọlọtọ ihe egwu dị ka edoziri.",
     "genericError": "Njehie",
     "failedToResolveFlag": "Enweghị ike idozi ọkọlọtọ.",
-    "failedToAddStrike": "Enweghị ike ịgbakwunye ntụnye.",
     "alreadyObserving": "Na-ele anya ugbu a",
     "alreadyObservingDescription": "Ị bụrịị onye na-ele anya na circle a.",
     "joinedAsObserver": "Sonyere dịka onye na-ele anya",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Onye ọrụ",
-    "confirmTitle": "Gbakwunye Ntụnye",
-    "confirmDescription": "Ị ji n'ezie gbakwunye ntụnye na {{name}}? Ugbu a ha nwere ntụnye {{count}}.",
     "cancel": "Kagbuo",
     "adding": "Na-agbakwunye..."
   }

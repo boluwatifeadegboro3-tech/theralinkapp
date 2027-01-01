@@ -97,7 +97,7 @@ export function OrgMore({ organization, license, members, startWith, onRefresh }
           {!license ? <p className="text-[16px] text-foreground">{t('orgBilling.noLicense')}</p> : (
             <>
               <p className="font-display text-[22px] text-foreground">
-                {t('orgBilling.seatsCountPlain', { count: license.seat_count })}
+                {t('setupPage.nPeople', { count: license.seat_count })}
                 {!free && price ? ` · ${t('orgBilling.perMonthPlain', { price })}` : ''}
               </p>
               <p className="mt-1.5 text-[15px] text-muted-foreground">
@@ -114,7 +114,7 @@ export function OrgMore({ organization, license, members, startWith, onRefresh }
           )}
         </div>
         {!free && !!license && license.seat_count >= 250 && (
-          <a href="mailto:info@theralinkapp.me?subject=Enterprise%20seat%20request" className="mt-3 inline-flex min-h-11 items-center px-1 text-[15px] font-semibold text-forest hover:underline dark:text-foreground">{t('orgBilling.moreSeatsContact')}</a>
+          <a href="mailto:info@theralinkapp.me?subject=Organisation%20plan" className="mt-3 inline-flex min-h-11 items-center px-1 text-[15px] font-semibold text-forest hover:underline dark:text-foreground">{t('setupPage.moreThanMax', { max: license.seat_count.toLocaleString('en-GB') })}</a>
         )}
       </section>
 

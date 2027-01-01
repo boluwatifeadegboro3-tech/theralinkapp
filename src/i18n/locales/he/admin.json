@@ -380,8 +380,6 @@
     "rolePartner": "שותף/ה",
     "roleAdmin": "מנהל/ת",
     "freePremium": "פרימיום חינם",
-    "strikeCount_one": "{{count}} אזהרה",
-    "strikeCount_other": "{{count}} אזהרות",
     "banned": "חסום",
     "suspendedUntil": "מושעה עד {{date}}",
     "joined": "הצטרף/ה בתאריך {{date}}",
@@ -391,7 +389,6 @@
     "selectRoleEnterpriseAdmin": "מנהל/ת ארגון",
     "selectRolePartner": "שותף/ה",
     "selectRoleAdmin": "מנהל/ת",
-    "addStrike": "+אזהרה",
     "revokePremium": "ביטול פרימיום",
     "grantPremium": "הענקת פרימיום",
     "grantPopoverTitle": "הענקת פרימיום חינם",
@@ -431,7 +428,6 @@
     "caseloadOpenRiskFlags": "סימוני סיכון פתוחים",
     "caseloadQuiet7d": "שקטים 7+ ימים",
     "caseloadQuiet14d": "שקטים 14+ ימים",
-    "strikeCount_two": "{{count}} אזהרות",
     "toastUserSuspended_two": "המשתמש הושעה למשך {{count}} ימים"
   },
   "applicationFullDetail": {
@@ -840,8 +836,6 @@
       "roleUpdatedDesc": "תפקיד המשתמש/ת שונה ל{{role}}.",
       "flagResolvedTitle": "הסימון טופל",
       "flagResolvedDesc": "הגישה של המשתמש/ת הוחזרה.",
-      "strikeAddedTitle": "נוספה אזהרה",
-      "strikeAddedDesc": "למשתמש/ת יש כעת {{count}} אזהרות.",
       "agendaAssignedTitle": "סדר היום הוקצה",
       "agendaAssignedDesc": "סדר היום של המעגל עודכן.",
       "moderatorAssignedTitle": "המנחה שובץ",

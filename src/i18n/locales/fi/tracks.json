@@ -222,12 +222,6 @@
     "showingUpCounts": "Paikalle tuleminen lasketaan. Teit työn.",
     "joinCircle": "Liity piiriin {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Kerro, mitä käyt juuri nyt läpi",
-    "placeholder": "Esimerkiksi: Herään jatkuvasti pelätessäni työpäivää",
-    "emptyText": "Mikään ei vastannut näitä sanoja vielä. Kokeile nimetä tunne, kuten ahdistunut, surullinen tai loppuunpalanut.",
-    "openLabel": "Avaa tämä polku"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}}/{{total}} osiota"
   },

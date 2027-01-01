@@ -214,12 +214,6 @@
     "showingUpCounts": "Gelmek sayılır. İşi yaptınız.",
     "joinCircle": "{{circleName}} çevresine katıl"
   },
-  "trackFinder": {
-    "heading": "Şu anda neler yaşadığınızı bize anlatın",
-    "placeholder": "Örneğin: İşi düşünerek uyanıp duruyorum",
-    "emptyText": "Bu kelimelere henüz uyan bir şey yok. Duyguyu adlandırmayı deneyin, örneğin kaygılı, yas tutan veya tükenmiş gibi.",
-    "openLabel": "Bu parkuru aç"
-  },
   "trackProgressBar": {
     "progressLabel": "{{total}} modülden {{completed}} tanesi"
   },

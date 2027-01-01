@@ -548,12 +548,6 @@
       "resendFailedTitle": "Tidak dapat menghantar semula"
     }
   },
-  "tourReplayCard": {
-    "title": "Lawatan produk",
-    "therapistDescription": "Panduan konsol anda: klien, permintaan, sesi, nota, tugasan dan cara untuk ditemui.",
-    "clientDescription": "Panduan Theralink: semakan, Thera, alat anda, laluan berpandu dan kemajuan.",
-    "cta": "Ikuti lawatan sekali lagi"
-  },
   "twoStepVerificationCard": {
     "title": "Pengesahan dua langkah",
     "description": "Tambah kod tambahan daripada aplikasi pengesah pada setiap log masuk. Amat disyorkan untuk akaun ahli terapi.",

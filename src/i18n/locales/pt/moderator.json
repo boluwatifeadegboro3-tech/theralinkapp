@@ -16,7 +16,6 @@
     "flagResolvedDescription": "A sinalização de risco foi marcada como resolvida.",
     "genericError": "Erro",
     "failedToResolveFlag": "Falha ao resolver a sinalização.",
-    "failedToAddStrike": "Falha ao adicionar advertência.",
     "alreadyObserving": "Já está observando",
     "alreadyObservingDescription": "Você já é observador neste círculo.",
     "joinedAsObserver": "Entrou como observador",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Usuário",
-    "confirmTitle": "Adicionar Advertência",
-    "confirmDescription": "Tem certeza de que deseja adicionar uma advertência a {{name}}? Atualmente essa pessoa tem {{count}} advertência(s).",
     "cancel": "Cancelar",
     "adding": "Adicionando..."
   }

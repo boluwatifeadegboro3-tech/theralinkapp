@@ -133,7 +133,7 @@ export function PersonPage({ personId, role, hasGrant, refreshKey, onRoleChange,
       <AdminList>
         <AdminRow title={t('userCard.roleSelectAriaLabel')} value={roleName(role)} onClick={() => { setNewRole(role); setOpen('role'); }} />
         <AdminRow title={say('Free access')} value={hasGrant ? say('End it') : say('Give')} onClick={() => setOpen(hasGrant ? 'endAccess' : 'access')} />
-        <AdminRow title={t('moderator:strikeUserCard.confirmTitle')} value={say('So far: {{number}}', { number: profile.strikes_count })} onClick={() => setOpen('strike')} />
+        <AdminRow title={say('Warnings given')} value={profile.strikes_count} onClick={() => setOpen('strike')} />
         {role === 'therapist' && <AdminRow title={say('Their clients in numbers')} onClick={toggleCaseload} expanded={caseloadOpen} />}
         {!paused && <AdminRow title={say('Pause account')} onClick={() => setOpen('pause')} />}
         <AdminRow title={t('userCard.deleteAccount')} danger onClick={() => setOpen('delete')} />
@@ -213,12 +213,12 @@ export function PersonPage({ personId, role, hasGrant, refreshKey, onRoleChange,
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {open === 'delete' ? t('userCard.deleteDialogTitle') : open === 'endAccess' ? say('End free access?') : t('moderator:strikeUserCard.confirmTitle')}
+              {open === 'delete' ? t('userCard.deleteDialogTitle') : open === 'endAccess' ? say('End free access?') : say('Give {{name}} a warning?', { name })}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {open === 'delete' ? t('userCard.deleteDialogDescription', { name })
                 : open === 'endAccess' ? name
-                : t('moderator:strikeUserCard.confirmDescription', { name, count: profile.strikes_count })}
+                : say('So far: {{number}}', { number: profile.strikes_count })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -233,7 +233,7 @@ export function PersonPage({ personId, role, hasGrant, refreshKey, onRoleChange,
                 else void run(() => onAddStrike(personId, profile.strikes_count));
               }}
             >
-              {open === 'delete' ? (busy ? t('userCard.deleting') : t('userCard.deleteAccount')) : t('userCard.confirm')}
+              {open === 'delete' ? (busy ? t('userCard.deleting') : t('userCard.deleteAccount')) : open === 'strike' ? say('Give the warning') : t('userCard.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

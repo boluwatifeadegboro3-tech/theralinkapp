@@ -1446,18 +1446,6 @@
     "addExample": "הוספת לקוח לדוגמה",
     "browseConsole": "לעיין במסוף"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "חינם",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "ארגונים"
-    },
-    "customPrice": "מותאם",
-    "redirecting": "מפנה...",
-    "upgradeToTier": "שדרוג ל-{{tier}}",
-    "upgradeBody": "אתם בתוכנית <strong>{{current}}</strong>. שדרגו ל-<strong>{{target}}</strong> כדי לפתוח את התכונה הזו."
-  },
   "therapistInsightsView": {
     "title": "תובנות",
     "subtitle": "אותות ש-Thera שמה לב אליהם בכל רשימת הלקוחות הפעילה שלכם. תייקו כל אחד כהערה פרטית בהקשה אחת.",
@@ -2055,10 +2043,6 @@
     "bookForBody": "בחרו לקוח, ואז בחרו תאריך ושעה.",
     "bookNoClients": "צריך לקוח ברשימה לפני שאפשר לקבוע פגישה.",
     "newRequests_two": "{{count}} בקשות חדשות מחכות לכם"
-  },
-  "sessionSavingsCard": {
-    "footer": "קריאת התקציר הזה = <1>~{{minutes}} דקות שנחסכות</1> בתחילת הפגישה שלכם.",
-    "hero": "מטפלים חוסכים <1>~10–15 דקות</1> בכל פגישה על ידי קריאת תקציר \"לפני הפגישה\" של Theralink במקום לבקש מהלקוחות לסכם."
   },
   "therapistDataExportCard": {
     "downloadMyData": "הורדת המידע שלי",

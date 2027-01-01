@@ -1434,18 +1434,6 @@
     "addExample": "Thêm khách hàng ví dụ",
     "browseConsole": "Xem qua bảng làm việc"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Miễn phí",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Doanh nghiệp"
-    },
-    "customPrice": "Tùy chỉnh",
-    "redirecting": "Đang chuyển hướng...",
-    "upgradeToTier": "Nâng cấp lên {{tier}}",
-    "upgradeBody": "Bạn đang dùng gói <strong>{{current}}</strong>. Nâng cấp lên <strong>{{target}}</strong> để mở khóa tính năng này."
-  },
   "therapistInsightsView": {
     "title": "Thông tin chi tiết",
     "subtitle": "Tín hiệu Thera đã nhận thấy trên toàn bộ khách hàng đang hoạt động của bạn. Lưu bất kỳ điều nào thành ghi chú riêng tư chỉ trong một chạm.",
@@ -2040,10 +2028,6 @@
     "bookFor": "Buổi này dành cho ai?",
     "bookForBody": "Chọn một khách hàng, rồi chọn ngày và giờ.",
     "bookNoClients": "Bạn cần có khách hàng trong danh sách trước khi đặt buổi trị liệu."
-  },
-  "sessionSavingsCard": {
-    "footer": "Đọc bản tóm tắt này = <1>tiết kiệm khoảng {{minutes}} phút</1> ở đầu buổi trị liệu của bạn.",
-    "hero": "Các chuyên gia trị liệu tiết kiệm <1>khoảng 10–15 phút</1> mỗi buổi bằng cách đọc bản tóm tắt trước buổi trị liệu của Theralink thay vì yêu cầu khách hàng tóm tắt lại."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Tải xuống dữ liệu của tôi",

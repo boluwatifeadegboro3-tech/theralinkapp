@@ -16,7 +16,6 @@
     "flagResolvedDescription": "このリスクフラグは解決済みとしてマークされました。",
     "genericError": "エラー",
     "failedToResolveFlag": "フラグを解決できませんでした。",
-    "failedToAddStrike": "ストライクを追加できませんでした。",
     "alreadyObserving": "すでに監視中です",
     "alreadyObservingDescription": "あなたはすでにこのサークルのオブザーバーです。",
     "joinedAsObserver": "オブザーバーとして参加しました",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "ユーザー",
-    "confirmTitle": "ストライクを追加",
-    "confirmDescription": "{{name}}にストライクを追加してもよろしいですか？現在{{count}}件のストライクがあります。",
     "cancel": "キャンセル",
     "adding": "追加しています..."
   }

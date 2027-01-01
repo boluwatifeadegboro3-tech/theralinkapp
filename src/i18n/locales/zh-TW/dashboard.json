@@ -199,130 +199,6 @@
     "subtitlePlain": "Theralink 記得關於你的哪些事。",
     "editPlain": "編輯"
   },
-  "insightsPage": {
-    "pageTitle": "你的洞察 | Theralink",
-    "pageDescription": "Theralink 從你自己的簽到中注意到的規律。",
-    "heading": "你的洞察",
-    "whatWeCanSee": "我們能看到的內容",
-    "intro": "這裡的一切都來自你自己的簽到記錄。沒有任何內容是猜測出來的，我們也絕不會做出醫學診斷——這些只是規律，不是診斷結論。",
-    "basedOn": "基於 {{count}} 次簽到",
-    "basedOn_plural": "基於 {{count}} 次簽到",
-    "howWeKnow": "我們是如何得知的",
-    "notEnoughYet": "目前資料還不夠",
-    "notEnoughDescription": "您目前有 {{count}} 次簽到。再多幾次後，我們就能開始描述所觀察到的內容——幾周之後，就能發現真正的規律。",
-    "notEnoughDescription_plural": "您目前有 {{count}} 次簽到。再多幾次後，我們就能開始描述所觀察到的內容——幾周之後，就能發現真正的規律。",
-    "checkInNow": "立即簽到",
-    "nothingNewTitle": "本次沒有新發現",
-    "nothingNewDescription": "這次沒有特別突出的內容，這也是一個很好的結果。比起編造內容，我們更願意什麼都不說。",
-    "earlyDays": "現在還處於早期階段——這些只是簡單的描述，還算不上規律。規律通常會在大約七次簽到後開始顯現。",
-    "seeChanges": "檢視你隨時間的變化",
-    "confidence": {
-      "early": "初期模式",
-      "emerging": "新興模式",
-      "consistent": "穩定模式",
-      "description": "描述"
-    },
-    "weekdays": {
-      "0": "週日",
-      "1": "週一",
-      "2": "週二",
-      "3": "週三",
-      "4": "週四",
-      "5": "週五",
-      "6": "週六"
-    },
-    "groups": {
-      "baseline": {
-        "label": "你的基線",
-        "blurb": "你通常的狀態所在。"
-      },
-      "change": {
-        "label": "已經改變的",
-        "blurb": "足夠大、值得注意的變化。"
-      },
-      "pattern": {
-        "label": "模式",
-        "blurb": "往往一起出現的事情。"
-      },
-      "context": {
-        "label": "經常出現的內容",
-        "blurb": "貫穿你打卡記錄的主題。"
-      },
-      "helps": {
-        "label": "有幫助的方法",
-        "blurb": "從你事後告訴我們的內容中學到的。"
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "你通常的情緒",
-        "body": "在你的打卡記錄中，你的情緒通常在10分中的{{value}}分左右。",
-        "evidence": "你記錄的{{count}}次情緒評分的平均值。"
-      },
-      "baselineStress": {
-        "title": "你通常的壓力水平",
-        "body": "你的壓力通常在10分中的{{value}}分左右。",
-        "evidence": "你記錄的{{count}}次壓力評分的平均值。"
-      },
-      "baselineSleep": {
-        "title": "你通常的睡眠",
-        "body": "你通常給自己的睡眠打5分中的{{value}}分左右。",
-        "evidence": "你記錄的{{count}}次睡眠回答的平均值。"
-      },
-      "change": {
-        "evidence": "將你最近的{{recentCount}}次打卡與之前的{{earlierCount}}次進行比較。",
-        "mood": {
-          "title": "情緒發生了變化",
-          "better": "你最近的情緒比之前更好——在{{scale}}分制的量表上變化了{{amount}}分。",
-          "harder": "你最近的情緒比之前更艱難——在{{scale}}分制的量表上變化了{{amount}}分。"
-        },
-        "stress": {
-          "title": "壓力發生了變化",
-          "better": "你最近的壓力比之前更好——在{{scale}}分制的量表上變化了{{amount}}分。",
-          "harder": "你最近的壓力比之前更艱難——在{{scale}}分制的量表上變化了{{amount}}分。"
-        },
-        "sleep": {
-          "title": "睡眠發生了變化",
-          "better": "你最近的睡眠比之前更好——在{{scale}}分制的量表上變化了{{amount}}分。",
-          "harder": "你最近的睡眠比之前更艱難——在{{scale}}分制的量表上變化了{{amount}}分。"
-        },
-        "energy": {
-          "title": "精力發生了變化",
-          "better": "你最近的精力比之前更好——在{{scale}}分制的量表上變化了{{amount}}分。",
-          "harder": "你最近的精力比之前更艱難——在{{scale}}分制的量表上變化了{{amount}}分。"
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "{{day}}往往感覺更沉重",
-        "weekdayBody": "你的壓力在{{day}}往往更高（約{{value}}），高於普通一天的水平（約{{base}}）。",
-        "weekdayEvidence": "基於{{count}}次{{day}}的打卡記錄，與你的總體平均值進行比較。",
-        "sleepMoodTitle": "更好的睡眠往往伴隨著更好的日子",
-        "sleepMoodBody": "在你睡眠評分較高的日子裡，你的情緒往往也更好。",
-        "sleepMoodEvidence": "基於{{count}}次你同時記錄了睡眠和情緒的打卡。",
-        "stressEnergyTitle": "更高的壓力往往伴隨著更低的精力",
-        "stressEnergyBody": "當你的壓力更高時，你當天的精力往往更低。",
-        "stressEnergyEvidence": "基於{{count}}次你同時記錄了壓力和精力的打卡。"
-      },
-      "context": {
-        "feelingsTitle": "最常出現的內容",
-        "feelingsBodySingle": "這是你打卡記錄中最常出現的內容：{{list}}。",
-        "feelingsBodyMultiple": "這些是你打卡記錄中最常出現的內容：{{list}}。",
-        "feelingsEvidenceItem": "{{tag}}出現在{{total}}次打卡中的{{count}}次",
-        "askTitle": "你最常提出的需求",
-        "askBody": "打卡時，你最常說有幫助的是：{{answer}}。",
-        "askEvidence": "你在{{count}}次打卡中選擇了這個。"
-      },
-      "helps": {
-        "feedbackTitle": "建議步驟的效果如何",
-        "feedbackBodyPositive": "在你告訴我們的{{answered}}次中，有{{helpful}}次你說建議的步驟有幫助。",
-        "feedbackBodyMixed": "在你告訴我們的{{answered}}次中，有{{helpful}}次建議的步驟有幫助——值得嘗試不同的方法。",
-        "feedbackEvidence": "基於你在打卡後對「你現在感覺如何？」的回答。",
-        "categoryTitle": "你真正完成的步驟型別",
-        "categoryBody": "你最常堅持完成的是{{category}}類的步驟。",
-        "categoryEvidence": "你在每日重點中完成了{{total}}個{{category}}步驟中的{{done}}個。"
-      }
-    }
-  },
   "featureInfo": {
     "checkIn": "花30秒記錄一下你現在的感受。這有助於隨時間追蹤情緒模式，並讓你的體驗更加個人化。",
     "thera": "隨時與你的AI夥伴交流。Thera不帶評判地傾聽，並在你需要時提供溫和的指引。",
@@ -1806,12 +1682,6 @@
       "billingHubBody": "連結 Stripe 以接收療程的信用卡付款，新增您的收據資格資料，並預覽或下載 superbill 收據。客戶可在「我的治療師」中找到自己的療程收據。superbill 收據不是保險理賠申請，也不保證會獲得給付。"
     }
   },
-  "therapistSuggestionCard": {
-    "defaultTherapistName": "您的治療師",
-    "suggestedForYou": "為您建議了這個",
-    "open": "開啟",
-    "markDone": "標記為完成"
-  },
   "pendingInvitationsCard": {
     "title_one": "您收到了一份治療師邀請",
     "title_other": "{{count}} 份治療師邀請",
@@ -1836,66 +1706,6 @@
     "saving": "正在儲存…",
     "updateRating": "更新評分",
     "submitRating": "提交評分"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "來自 {{name}} 的留言",
-    "defaultTherapistName": "您的治療師",
-    "gotIt": "知道了"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "日常支援",
-    "focusTile": {
-      "myFocus": "我的焦點：{{area}}",
-      "setFocus": "設定焦點",
-      "dayProgress": "第 {{day}}/{{total}} 天 · 今日步驟",
-      "pickArea": "選擇一個領域，獲取帶有日程安排的計畫。"
-    },
-    "tiles": {
-      "check-in": {
-        "label": "簽到",
-        "description": "記錄你現在的狀態"
-      },
-      "check-in-history": {
-        "label": "歷史",
-        "description": "回顧過往的簽到記錄"
-      },
-      "journal": {
-        "label": "日記",
-        "description": "寫下你心中所想"
-      },
-      "evening-ritual": {
-        "label": "結束這一天",
-        "description": "2 分鐘的晚間儀式"
-      },
-      "regulate": {
-        "label": "調節情緒",
-        "description": "呼吸與紮根練習"
-      },
-      "cold-reset": {
-        "label": "冷刺激重置",
-        "description": "30 秒生理重置"
-      },
-      "thera": {
-        "label": "與 Thera 聊聊",
-        "description": "全天候 AI 夥伴"
-      },
-      "toolkit": {
-        "label": "工具箱",
-        "description": "循證練習與應對技巧"
-      },
-      "find-therapist": {
-        "label": "尋找治療師",
-        "description": "瀏覽經過稽核的專業人士"
-      },
-      "circles": {
-        "label": "支援圈子",
-        "description": "與經歷相同處境的人建立聯絡"
-      },
-      "library": {
-        "label": "知識庫",
-        "description": "隨時可讀的文章與更長的課程"
-      }
-    }
   },
   "carryingManagerDialog": {
     "title": "你正在經歷的事情",
@@ -1979,107 +1789,6 @@
     "afternoon": "在這裡安靜一分鐘也算數。",
     "evening": "不管今天過得如何，都可以在這裡放下。"
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "關閉提醒彈窗",
-    "enabledToastTitle": "提醒已開啟",
-    "enabledToastDescription": "每天一次溫和的提醒，時間可在設定中更改。",
-    "title": "需要每日提醒嗎？",
-    "description": "您一直在堅持規律簽到。我們可以每天傳送一次輕柔的提醒——除非您主動要求，否則不會傳送其他內容。",
-    "turnOn": "開啟提醒",
-    "notNow": "暫時不用"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "快速簽到",
-    "faces": {
-      "rough": "很糟",
-      "low": "低落",
-      "okay": "還好",
-      "good": "不錯",
-      "great": "很好"
-    },
-    "topics": {
-      "work": "工作",
-      "sleep": "睡眠",
-      "people": "人際關係",
-      "money": "金錢",
-      "health": "健康",
-      "nothingSpecific": "沒有特別的事"
-    },
-    "moodPrompt": "你現在感覺怎麼樣？",
-    "mindPrompt": "你在想什麼？",
-    "chooseAtLeastOne": "請至少選擇一項",
-    "removeTopic": "移除 {{tag}}",
-    "addYourOwn": "自行新增",
-    "addYourOwnTopicAriaLabel": "新增你自己的主題",
-    "sleepQuestion": "你睡得怎麼樣？",
-    "sleepHint": "數值越高，睡眠品質越好",
-    "sleepOptions": [
-      "非常差",
-      "差",
-      "還好",
-      "良好",
-      "很好"
-    ],
-    "energyQuestion": "現在的精力狀態",
-    "energyHint": "數值越高，精力越充沛",
-    "energyOptions": [
-      "空虛",
-      "低落",
-      "平穩",
-      "高",
-      "已滿"
-    ],
-    "saving": "正在儲存…",
-    "logIt": "記錄",
-    "exploreFurther": "想進一步探索這個話題嗎？",
-    "exploreFurtherBody": "完整簽到會收集更多細節，讓你的「進展」隨時間呈現更清晰的畫面。",
-    "startFullCheckIn": "開始完整簽到",
-    "loggedToast": "已記錄，感謝你的簽到。",
-    "sessionExpiredToast": "您的會話需要重新整理，請重新登入。",
-    "saveFailedToast": "儲存失敗，您的答案仍保留在這裡——請重試。",
-    "collapse": "收起",
-    "steps": {
-      "lonely": {
-        "title": "減少孤獨感",
-        "body": "用溫和的方式尋求連結"
-      },
-      "breathe": {
-        "title": "放慢呼吸",
-        "body": "短短吸氣兩次，長長吐氣一次"
-      },
-      "ground": {
-        "title": "回到當下的空間",
-        "body": "說出你看到、聽到和感覺到的東西"
-      },
-      "low": {
-        "title": "讓沉重的心情輕一點",
-        "body": "此刻做一個小小的、善待自己的步驟"
-      },
-      "sleep": {
-        "title": "安定下來準備入睡",
-        "body": "睡前讓忙碌的思緒安靜下來"
-      },
-      "overwhelmed": {
-        "title": "把那一堆事變小",
-        "body": "挑一件事，其他先放下"
-      },
-      "body": {
-        "title": "關心一下你的身體",
-        "body": "留意身體緊繃的地方，讓它放鬆"
-      },
-      "savour": {
-        "title": "記下有幫助的事",
-        "body": "寫一行，之後可以回來看"
-      }
-    },
-    "addSleepEnergy": "加上睡眠和精力（選填）",
-    "nextEyebrow": "已記錄。現在留一點時間給自己",
-    "nextTitle": "大約兩分鐘，讓自己安穩一些",
-    "nextDismiss": "暫時不要",
-    "minutes_one": "{{count}} 分鐘",
-    "minutes_other": "{{count}} 分鐘",
-    "badge": "快速簽到 · 30 秒"
-  },
   "savedWorkCard": {
     "title": "您儲存的內容",
     "itemsWaiting_one": "{{count}} 項等待處理",
@@ -2124,10 +1833,6 @@
   "sectionHeader": {
     "showLess": "收起",
     "all": "全部"
-  },
-  "theraProactiveNudge": {
-    "eyebrow": "來自 Thera",
-    "dismissAriaLabel": "暫時不用"
   },
   "theraPulseCard": {
     "label": "Thera 情緒脈搏",
@@ -2185,22 +1890,6 @@
         "high": "溫柔"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Theralink 觀察結果",
-    "noticedSomething": "我注意到了一些情況",
-    "meanings": {
-      "sittingWith": "這類變化有時值得花點時間去體會。",
-      "compoundQuietly": "像這樣的習慣往往會在不知不覺中累積影響。",
-      "worthNoticing": "這一點值得留意。"
-    },
-    "fallbackCta": {
-      "exploreWithThera": "與 Thera 一起探索這件事",
-      "openMoment": "開啟這個瞬間",
-      "reflectOnThis": "反思這件事",
-      "writeAboutThis": "寫下關於這件事的想法"
-    },
-    "notNow": "暫時不用"
   },
   "checkinCard": {
     "eveningRitual": "晚間儀式",
@@ -2784,29 +2473,6 @@
       "reachOut": "尋求幫助"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "本週頻繁使用接地練習",
-      "twoGroundingSessions": "本週進行了兩次接地練習",
-      "moodTrendingLower": "情緒呈下降趨勢",
-      "stressTrendingUp": "壓力呈上升趨勢",
-      "sleepLighter": "睡眠比以前淺了",
-      "lastCheckInTender": "上次打卡時狀態比較脆弱",
-      "stressHighLastCheckIn": "上次打卡時壓力較高",
-      "harderWindow": "這通常是你比較難熬的時段"
-    },
-    "suggestion": {
-      "elevatedTitle": "Thera注意到了一個模式",
-      "elevatedBody": "{{reasons}}。現在做一個簡短的調整通常能讓今天剩下的時間更輕鬆。",
-      "watchTitle": "溫柔地問候一下",
-      "watchBodyWithReason": "Thera注意到{{reason}}。沒有壓力，只是在這裡陪著你。",
-      "watchBodyDefault": "如果你想靜一分鐘，Thera就在這裡。",
-      "ctaBreathing": "兩分鐘呼吸練習",
-      "ctaCalm": "開啟一個平靜時刻",
-      "ctaWrite": "寫一句話",
-      "ctaCheckIn": "快速打卡"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "每日啟發",
     "quotes": {
@@ -3119,54 +2785,6 @@
       "placeholder": "例如：給我實際可以嘗試的方法的人，或主要傾聽的人。"
     },
     "unsavedWhat": "你在這份表單上修改的回答"
-  },
-  "intakeFormCard": {
-    "title": "幫助您的治療師瞭解您",
-    "description": "填寫一份簡短的接診表，包含您對{{name}}的主訴、病史和目標。",
-    "start": "開始填寫接診表",
-    "submittedOn": "接診表已於{{date}}提交",
-    "edit": "編輯"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "不妨試試新東西",
-    "dismiss": "關閉",
-    "features": {
-      "library": {
-        "title": "探索知識庫",
-        "description": "關於情緒、睡眠、自尊等的引導課程——選擇一個適合你當前困擾的系列。",
-        "cta": "瀏覽知識庫"
-      },
-      "circles": {
-        "title": "加入一個圈子",
-        "description": "由主持人帶領的小組會談，與有相似經歷的人一起。",
-        "cta": "檢視可加入的圈子"
-      },
-      "toolkit": {
-        "title": "試試工具箱",
-        "description": "針對焦慮、過度思考和艱難時刻的簡短實用練習——選一個現在就試試。",
-        "cta": "開啟工具箱"
-      },
-      "thera": {
-        "title": "和Thera聊聊",
-        "description": "Theralink的AI夥伴隨時在那裡，陪你梳理想法。",
-        "cta": "開始對話"
-      },
-      "wellbeing_goal": {
-        "title": "設定一個重點目標",
-        "description": "選擇一個方面著手，並以自己的起點為基準追蹤真實進展。",
-        "cta": "設定目標"
-      },
-      "assessments": {
-        "title": "做一次快速評估",
-        "description": "PHQ-9、GAD-7等評估能為你提供更清晰的基準，以便長期追蹤變化。",
-        "cta": "進行評估"
-      },
-      "journal": {
-        "title": "寫一篇反思",
-        "description": "更長的兩問式日記條目——與快速簽到不同，適合需要更多空間的時刻。",
-        "cta": "寫反思"
-      }
-    }
   },
   "launch": {
     "paused": "已暫停",

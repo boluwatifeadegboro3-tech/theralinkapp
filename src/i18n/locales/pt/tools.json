@@ -2140,26 +2140,14 @@
   "urgeSurfingTimer": {
     "title": "Cronômetro de Surfar no Impulso",
     "activeTitle": "Surfando no Impulso",
-    "description": "Os impulsos sobem e passam em cerca de 15 a 20 minutos. Surfe a onda em vez de agir sobre ela.",
     "whatUrge": "Que impulso você está sentindo?",
     "urgePlaceholder": "ex.: vontade de beber, vontade de rolar a tela, vontade de se isolar…",
-    "howIntenseNow": "Quão intenso está agora? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Quase imperceptível",
-    "overwhelming": "10. Avassalador",
-    "howItWorksLabel": "Como funciona surfar no impulso:",
     "howItWorksDesc": "Observe o impulso como uma onda, sem lutar nem ceder. Um aviso aparece a cada 3 minutos. A maioria dos impulsos diminui em até 15 minutos.",
     "startSurf": "Iniciar 15 min de surfar no impulso",
     "pause": "Pausar",
     "resume": "Retomar",
     "endEarly": "Encerrar antes",
-    "postRateTitle": "Depois da onda. quão intenso está o impulso agora?",
-    "surfedFor": "Você surfou por {{time}}. Avalie a intensidade do seu impulso agora.",
-    "gone": "0. Passou",
-    "moveSlider": "Mova o controle deslizante para avaliar como você se sente agora.",
-    "saveFinish": "Salvar e finalizar",
-    "saving": "Salvando…",
     "surfedTheWave": "Você surfou na onda.",
-    "intensityDropped": "O impulso caiu {{points}} pontos. Você atravessou.",
     "stayedWithDiscomfort": "Você ficou com o desconforto sem agir por impulso. Essa é a prática.",
     "startNewSession": "Iniciar uma nova sessão",
     "toastSaved": "Sessão salva. muito bem",
@@ -2171,12 +2159,7 @@
       "p3": "Observe o impulso sem julgá-lo. É uma informação, não uma ordem.",
       "p4": "Você já passou da metade. Muitos impulsos atingem o pico entre 5–10 minutos. Perceba se ele está mudando.",
       "p5": "Você não é o seu impulso. Existe um espaço entre o sentimento e a ação."
-    },
-    "howToSteps": [
-      "Observe o impulso sem agir de acordo com ele.",
-      "Veja-o subir, atingir o pico e passar como uma onda.",
-      "Permaneça presente — a maioria dos impulsos perde sua intensidade máxima em cerca de 15 minutos."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Plano para seguir no caminho",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Explore pelo que você está vivendo",
-    "intro": "Escolha um tema para ver por onde começar e quais exercícios combinam.",
-    "startNow": "Comece pelo momento guiado",
-    "alsoHelps": "Exercícios indicados",
-    "topics": {
-      "anxiety": "Ansiedade e estresse",
-      "low": "Humor baixo",
-      "overthinking": "Pensar demais",
-      "grounding": "Ancoragem após trauma",
-      "grief": "Luto e perda",
-      "sleep": "Sono",
-      "burnout": "Esgotamento no trabalho"
-    },
-    "all": "Todos"
   },
   "guide": {
     "readMore": "Leia o guia da Biblioteca: {{title}}"

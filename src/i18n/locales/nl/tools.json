@@ -2140,26 +2140,14 @@
   "urgeSurfingTimer": {
     "title": "Urge Surfing-timer",
     "activeTitle": "Surfen op de Drang",
-    "description": "Een drang komt op en gaat voorbij in ongeveer 15 tot 20 minuten. Surf op de golf in plaats van ernaar te handelen.",
     "whatUrge": "Welke drang ervaar je?",
     "urgePlaceholder": "bijv. drang om te drinken, drang om te scrollen, drang om je te isoleren…",
-    "howIntenseNow": "Hoe intens is het nu? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Nauwelijks merkbaar",
-    "overwhelming": "10. Overweldigend",
-    "howItWorksLabel": "Hoe urge surfing werkt:",
     "howItWorksDesc": "Kijk naar de drang als naar een golf, zonder te vechten of toe te geven. Elke 3 minuten verschijnt een aanwijzing. De meeste drang neemt binnen 15 minuten af.",
     "startSurf": "Start 15-min surfsessie",
     "pause": "Pauzeren",
     "resume": "Hervatten",
     "endEarly": "Vroeg beëindigen",
-    "postRateTitle": "Na de golf. hoe intens is de hunkering nu?",
-    "surfedFor": "Je hebt {{time}} gesurft. Beoordeel nu de intensiteit van je hunkering.",
-    "gone": "0. Weg",
-    "moveSlider": "Verplaats de schuifregelaar om aan te geven hoe het nu voelt.",
-    "saveFinish": "Opslaan & afronden",
-    "saving": "Opslaan…",
     "surfedTheWave": "Je hebt de golf gesurft.",
-    "intensityDropped": "De drang daalde {{points}} punten. Je hebt hem uitgezeten.",
     "stayedWithDiscomfort": "Je bleef bij het ongemak zonder ernaar te handelen. Dat is de oefening.",
     "startNewSession": "Start een nieuwe sessie",
     "toastSaved": "Sessie opgeslagen. goed gedaan",
@@ -2171,12 +2159,7 @@
       "p3": "Observeer de hunkering zonder erover te oordelen. Het is informatie, geen bevel.",
       "p4": "Je bent voorbij het halverwege punt. Veel hunkeringen pieken tussen de 5–10 minuten. Merk op of het verandert.",
       "p5": "Je bent niet je drang. Er zit ruimte tussen het gevoel en de daad."
-    },
-    "howToSteps": [
-      "Merk de drang op zonder erop te reageren.",
-      "Zie hem opkomen, een piek bereiken en voorbijgaan als een golf.",
-      "Blijf aanwezig — de meeste drangen verliezen hun piekintensiteit binnen ongeveer 15 minuten."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Plan om op koers te blijven",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Bladeren op wat je doormaakt",
-    "intro": "Kies een onderwerp om te zien waar je begint en welke oefeningen passen.",
-    "startNow": "Begin met het begeleide moment",
-    "alsoHelps": "Passende oefeningen",
-    "topics": {
-      "anxiety": "Angst en stress",
-      "low": "Sombere stemming",
-      "overthinking": "Piekeren",
-      "grounding": "Gronden na trauma",
-      "grief": "Rouw en verlies",
-      "sleep": "Slaap",
-      "burnout": "Burn-out door werk"
-    },
-    "all": "Alle"
   },
   "guide": {
     "readMore": "Lees de gids in de Bibliotheek: {{title}}"

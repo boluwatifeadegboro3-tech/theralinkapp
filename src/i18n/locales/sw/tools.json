@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "Kipima Muda cha Kuelea na Hamu",
     "activeTitle": "Kuelea na Hamu",
-    "description": "Hamu hupanda na kupita kwa kama dakika 15 hadi 20. Lipande wimbi badala ya kuitenda.",
     "whatUrge": "Hamu gani unayopata?",
     "urgePlaceholder": "mfano Hamu ya kunywa, hamu ya kuvinjari, hamu ya kujitenga…",
-    "howIntenseNow": "Ni kali kiasi gani sasa hivi? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Haionekani kabisa",
-    "overwhelming": "10. Inazidi",
-    "howItWorksLabel": "Jinsi kuelea na hamu inavyofanya kazi:",
     "howItWorksDesc": "Itazame hamu kama wimbi, bila kupigana nayo wala kuikubali. Kidokezo huonekana kila dakika 3. Hamu nyingi hupungua ndani ya dakika 15.",
     "startSurf": "Anza kuelea kwa dakika 15",
     "pause": "Simamisha",
     "resume": "Endelea",
     "endEarly": "Maliza mapema",
-    "postRateTitle": "Baada ya wimbi. ni kali kiasi gani hamu sasa?",
-    "surfedFor": "Umeelea kwa {{time}}. Pima ukali wa hamu yako sasa.",
-    "gone": "0. Imekwisha",
-    "moveSlider": "Sogeza kitelezi kupima jinsi inahisi sasa.",
-    "saveFinish": "Hifadhi na kamilisha",
-    "saving": "Inahifadhi…",
     "surfedTheWave": "Umeelea kwenye wimbi.",
-    "intensityDropped": "Hamu imeshuka kwa pointi {{points}}. Umeivumilia hadi ikapita.",
     "stayedWithDiscomfort": "Umekaa na usumbufu bila kutenda juu yake. Hiyo ndiyo mazoezi.",
     "startNewSession": "Anza kipindi kipya",
     "toastSaved": "Kipindi kimehifadhiwa. vizuri sana",
@@ -2245,12 +2233,7 @@
       "p3": "Tazama hamu bila kuihukumu. Ni taarifa, si amri.",
       "p4": "Umepita nusu. Hamu nyingi zinafikia kilele kati ya dakika 5-10. Tambua ikiwa inabadilika.",
       "p5": "Wewe si hamu yako. Kuna nafasi kati ya hisia na kitendo."
-    },
-    "howToSteps": [
-      "Tambua hamu bila kutenda juu yake.",
-      "Itazame ikipanda, kufikia kilele, na kupita kama wimbi.",
-      "Baki hapa. Hamu nyingi zinapoteza kilele chake cha ukali ndani ya kama dakika 15."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Mpango wa kubaki kwenye njia",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Vinjari kwa unachopitia",
-    "intro": "Chagua mada kuona pa kuanzia na mazoezi gani yanafaa.",
-    "startNow": "Anza na momenti iliyoelekezwa",
-    "alsoHelps": "Mazoezi yanayofaa",
-    "topics": {
-      "anxiety": "Wasiwasi na msongo",
-      "low": "Hisia ya chini",
-      "overthinking": "Kufikiria kupita kiasi",
-      "grounding": "Kutuliza baada ya jeraha",
-      "grief": "Majonzi na hasara",
-      "sleep": "Usingizi",
-      "burnout": "Uchovu wa kazi"
-    },
-    "all": "Zote"
   },
   "guide": {
     "readMore": "Soma mwongozo wa Maktaba: {{title}}"

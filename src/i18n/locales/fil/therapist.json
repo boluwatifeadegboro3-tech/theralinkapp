@@ -1440,18 +1440,6 @@
     "addExample": "Idagdag ang halimbawang client",
     "browseConsole": "I-browse ang console"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Libre",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Enterprise"
-    },
-    "customPrice": "Sariling tagal",
-    "redirecting": "Nire-redirect...",
-    "upgradeToTier": "Mag-upgrade sa {{tier}}",
-    "upgradeBody": "Nasa plan na <strong>{{current}}</strong> ka. Mag-upgrade sa <strong>{{target}}</strong> para i-unlock ang feature na ito."
-  },
   "therapistInsightsView": {
     "title": "Mga Insight",
     "subtitle": "Mga senyales na napansin ni Thera sa iyong aktibong caseload. Itala ang alinman bilang pribadong tala sa isang pindot.",
@@ -2046,10 +2034,6 @@
     "bookFor": "Para kanino ang session?",
     "bookForBody": "Pumili ng client, saka piliin ang petsa at oras.",
     "bookNoClients": "Kailangan mo ng client sa listahan mo bago makapag-book ng session."
-  },
-  "sessionSavingsCard": {
-    "footer": "Ang pagbasa sa digest na ito = <1>~{{minutes}} minutong natipid</1> sa simula ng iyong session.",
-    "hero": "Nakatitipid ang mga therapist ng <1>~10–15 minuto</1> bawat session sa pagbasa ng digest ng Theralink bago ang iyong session sa halip na hilingin sa mga client na magbuod."
   },
   "therapistDataExportCard": {
     "downloadMyData": "I-download ang aking data",

@@ -16,7 +16,6 @@
     "flagResolvedDescription": "Cảnh báo rủi ro đã được đánh dấu là đã xử lý.",
     "genericError": "Lỗi",
     "failedToResolveFlag": "Không thể xử lý cảnh báo.",
-    "failedToAddStrike": "Không thể thêm cảnh cáo.",
     "alreadyObserving": "Đang theo dõi rồi",
     "alreadyObservingDescription": "Bạn đã là người quan sát trong vòng kết nối này.",
     "joinedAsObserver": "Đã tham gia với tư cách người quan sát",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Người dùng",
-    "confirmTitle": "Thêm cảnh cáo",
-    "confirmDescription": "Bạn có chắc muốn thêm một lần cảnh cáo cho {{name}}? Hiện tại người này có {{count}} lần cảnh cáo.",
     "cancel": "Hủy",
     "adding": "Đang thêm..."
   }

@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "Agogon Hawan Sha'awa",
     "activeTitle": "Hawan Sha'awa",
-    "description": "Sha'awa tana tashi ta wuce cikin kusan minti 15 zuwa 20. Bi ta har ta wuce kamar igiyar ruwa maimakon aikata ta.",
     "whatUrge": "Wace sha'awa kake fuskanta?",
     "urgePlaceholder": "misali Sha'awar sha, sha'awar scroll, sha'awar nisanta…",
-    "howIntenseNow": "Yaya yake da ƙarfi yanzu? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Da ƙyar lura",
-    "overwhelming": "10. Mai Mamayewa",
-    "howItWorksLabel": "Yadda hawan sha'awa yake aiki:",
     "howItWorksDesc": "Kalli sha'awar kamar igiyar ruwa, ba tare da yaƙi da ita ko miƙa wuya ba. Wata tunatarwa tana bayyana kowane minti 3. Yawancin sha'awa tana sauƙi cikin minti 15.",
     "startSurf": "Fara hawan sha'awa na minti 15",
     "pause": "Dakata",
     "resume": "Ci gaba",
     "endEarly": "Ƙare da wuri",
-    "postRateTitle": "Bayan tashin hankali. yaya sha'awar take ƙarfi yanzu?",
-    "surfedFor": "Ka hau na {{time}}. Ƙimanta ƙarfin sha'awarka yanzu.",
-    "gone": "0. Ya Tafi",
-    "moveSlider": "Matsar da sigina don ƙimanta yadda yake ji yanzu.",
-    "saveFinish": "Ajiye & kammala",
-    "saving": "Ana ajiyewa…",
     "surfedTheWave": "Ka hau tashin hankalin.",
-    "intensityDropped": "Sha'awar ta ragu da maki {{points}}. Ka jure ta har ta wuce.",
     "stayedWithDiscomfort": "Ka zauna da rashin daɗin ba tare da yin aiki dashi ba. Wannan shine atisayen.",
     "startNewSession": "Fara sabon zaman",
     "toastSaved": "An ajiye zaman. kyakkyawan aiki",
@@ -2245,12 +2233,7 @@
       "p3": "Lura da sha'awar ba tare da yiwa ta hukunci ba. Bayani ne, ba umarni ba.",
       "p4": "Ka wuce rabin hanya. Yawancin sha'awa na kai matuƙa tsakanin minti 5–10. Lura idan tana canzawa.",
       "p5": "Kai ba sha'awarka ba ne. Akwai tazara tsakanin ji da aikatawa."
-    },
-    "howToSteps": [
-      "Lura da sha'awar ba tare da yin aiki da ita ba.",
-      "Kalli ta tana ƙaruwa, kai matuƙa, kuma ta wuce kamar tashin hankali.",
-      "Kasance a lokaci. Yawancin sha'awa na rasa matuƙar ƙarfinsu cikin kusan minti 15."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Shirin zama a kan hanya",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Bincika bisa abin da kake fuskanta",
-    "intro": "Zaɓi batu don ganin ina za ka fara da wanne atisaye suka dace dashi.",
-    "startNow": "Fara da moment da aka ja-goranta",
-    "alsoHelps": "Atisaye da suka dace",
-    "topics": {
-      "anxiety": "Damuwa da matsin lamba",
-      "low": "Yanayin rai mara kyau",
-      "overthinking": "Tunani mai yawa",
-      "grounding": "Kwantar da hankali bayan rauni",
-      "grief": "Baƙin ciki na rashi da rashi",
-      "sleep": "Barci",
-      "burnout": "Gajiyar kai na aiki"
-    },
-    "all": "Duka"
   },
   "guide": {
     "readMore": "Karanta jagorar Laburare: {{title}}"

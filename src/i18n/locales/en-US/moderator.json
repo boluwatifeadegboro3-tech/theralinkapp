@@ -9,7 +9,6 @@
     "flagResolvedDescription": "The risk flag has been marked as resolved.",
     "genericError": "Error",
     "failedToResolveFlag": "Failed to resolve flag.",
-    "failedToAddStrike": "Failed to add strike.",
     "alreadyObserving": "Already observing",
     "alreadyObservingDescription": "You are already an observer in this circle.",
     "joinedAsObserver": "Joined as observer",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "User",
-    "confirmTitle": "Add Strike",
-    "confirmDescription": "Are you sure you want to add a strike to {{name}}? They currently have {{count}} strike(s).",
     "cancel": "Cancel",
     "adding": "Adding..."
   }

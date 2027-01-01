@@ -9,7 +9,6 @@
     "flagResolvedDescription": "Tanda risiko telah ditandai sebagai selesai.",
     "genericError": "Kesalahan",
     "failedToResolveFlag": "Gagal menyelesaikan tanda.",
-    "failedToAddStrike": "Gagal menambahkan pelanggaran.",
     "alreadyObserving": "Sudah mengamati",
     "alreadyObservingDescription": "Anda sudah menjadi pengamat di lingkaran ini.",
     "joinedAsObserver": "Bergabung sebagai pengamat",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Pengguna",
-    "confirmTitle": "Tambah Pelanggaran",
-    "confirmDescription": "Apakah Anda yakin ingin menambahkan pelanggaran kepada {{name}}? Saat ini mereka memiliki {{count}} pelanggaran.",
     "cancel": "Batal",
     "adding": "Menambahkan..."
   }

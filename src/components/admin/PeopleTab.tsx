@@ -108,7 +108,7 @@ export function PeopleTab({ roles, rolesFailed, onRetryRoles, roleOf, refreshKey
   const about = (p: Profile) => {
     const state = p.is_banned ? t('userCard.banned')
       : p.suspended_until && new Date(p.suspended_until) > new Date() ? t('userCard.suspendedUntil', { date: format(new Date(p.suspended_until), 'd MMM') })
-      : p.strikes_count > 0 ? t('userCard.strikeCount', { count: p.strikes_count })
+      : p.strikes_count > 0 ? `${say('Warnings given')}: ${p.strikes_count}`
       : t('userCard.joined', { date: format(new Date(p.created_at), 'd MMM yyyy') });
     return `${roleName(roleOf(p.id))} · ${state}`;
   };

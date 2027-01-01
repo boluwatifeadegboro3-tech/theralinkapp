@@ -16,7 +16,6 @@
     "flagResolvedDescription": "Zgłoszenie ryzyka zostało oznaczone jako rozwiązane.",
     "genericError": "Błąd",
     "failedToResolveFlag": "Nie udało się rozwiązać zgłoszenia.",
-    "failedToAddStrike": "Nie udało się dodać ostrzeżenia.",
     "alreadyObserving": "Już obserwujesz",
     "alreadyObservingDescription": "Jesteś już obserwatorem/obserwatorką tego kręgu.",
     "joinedAsObserver": "Dołączono jako obserwator",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Użytkownik",
-    "confirmTitle": "Dodaj ostrzeżenie",
-    "confirmDescription": "Czy na pewno chcesz dodać ostrzeżenie użytkownikowi {{name}}? Obecnie ma on/ona {{count}} ostrzeżeń.",
     "cancel": "Anuluj",
     "adding": "Dodawanie...",
     "strikeCount_few": "{{count}} ostrzeżenia",

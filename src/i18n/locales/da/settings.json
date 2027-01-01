@@ -548,12 +548,6 @@
       "resendFailedTitle": "Kunne ikke gensende"
     }
   },
-  "tourReplayCard": {
-    "title": "Produktrundvisning",
-    "therapistDescription": "En gennemgang af din konsol: klienter, anmodninger, sessioner, notater, opgaver og at blive fundet.",
-    "clientDescription": "En gennemgang af Theralink: tjek-ind, Thera, dine værktøjer, guidede forløb og fremskridt.",
-    "cta": "Tag rundvisningen igen"
-  },
   "twoStepVerificationCard": {
     "title": "Totrinsbekræftelse",
     "description": "Tilføj en ekstra kode fra en godkendelsesapp til hver login. Stærkt anbefalet for terapeutkonti.",

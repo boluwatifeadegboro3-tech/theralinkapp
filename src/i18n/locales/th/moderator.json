@@ -9,7 +9,6 @@
     "flagResolvedDescription": "การแจ้งเตือนความเสี่ยงถูกทำเครื่องหมายว่าจัดการแล้ว",
     "genericError": "เกิดข้อผิดพลาด",
     "failedToResolveFlag": "จัดการการแจ้งเตือนไม่สำเร็จ",
-    "failedToAddStrike": "เพิ่มการตักเตือนไม่สำเร็จ",
     "alreadyObserving": "กำลังสังเกตการณ์อยู่แล้ว",
     "alreadyObservingDescription": "คุณเป็นผู้สังเกตการณ์ใน circle นี้อยู่แล้ว",
     "joinedAsObserver": "เข้าร่วมในฐานะผู้สังเกตการณ์แล้ว",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "ผู้ใช้",
-    "confirmTitle": "เพิ่มการตักเตือน",
-    "confirmDescription": "คุณแน่ใจหรือไม่ว่าต้องการเพิ่มการตักเตือนให้กับ {{name}}? ขณะนี้มีการตักเตือนแล้ว {{count}} ครั้ง",
     "cancel": "ยกเลิก",
     "adding": "กำลังเพิ่ม..."
   }

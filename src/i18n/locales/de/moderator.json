@@ -16,7 +16,6 @@
     "flagResolvedDescription": "Die Risikomeldung wurde als bearbeitet markiert.",
     "genericError": "Fehler",
     "failedToResolveFlag": "Meldung konnte nicht bearbeitet werden.",
-    "failedToAddStrike": "Verwarnung konnte nicht hinzugefügt werden.",
     "alreadyObserving": "Bereits Beobachter",
     "alreadyObservingDescription": "Sie beobachten diesen Kreis bereits.",
     "joinedAsObserver": "Als Beobachter beigetreten",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Nutzer",
-    "confirmTitle": "Verwarnung hinzufügen",
-    "confirmDescription": "Möchten Sie {{name}} wirklich eine Verwarnung erteilen? Aktuell hat diese Person {{count}} Verwarnung(en).",
     "cancel": "Abbrechen",
     "adding": "Wird hinzugefügt..."
   }

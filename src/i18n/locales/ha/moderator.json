@@ -9,7 +9,6 @@
     "flagResolvedDescription": "An yiwa tutar haɗari alama a matsayin an warware ta.",
     "genericError": "Kuskure",
     "failedToResolveFlag": "An kasa warware tuta.",
-    "failedToAddStrike": "An kasa ƙara gargaɗi.",
     "alreadyObserving": "Kana kallo tuni",
     "alreadyObservingDescription": "Kai mai kallo ne tuni a cikin wannan circle.",
     "joinedAsObserver": "An shiga a matsayin mai kallo",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Mai amfani",
-    "confirmTitle": "Ƙara Gargaɗi",
-    "confirmDescription": "Ka tabbata kana son ƙara gargaɗi ga {{name}}? A yanzu yana da gargaɗi {{count}}.",
     "cancel": "Soke",
     "adding": "Ana ƙarawa..."
   }

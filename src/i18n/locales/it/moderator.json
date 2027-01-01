@@ -16,7 +16,6 @@
     "flagResolvedDescription": "La segnalazione di rischio è stata contrassegnata come risolta.",
     "genericError": "Errore",
     "failedToResolveFlag": "Impossibile risolvere la segnalazione.",
-    "failedToAddStrike": "Impossibile aggiungere il richiamo.",
     "alreadyObserving": "Già in osservazione",
     "alreadyObservingDescription": "Sei già un osservatore in questo cerchio.",
     "joinedAsObserver": "Entrato come osservatore",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Utente",
-    "confirmTitle": "Aggiungi Richiamo",
-    "confirmDescription": "Sei sicuro di voler aggiungere un richiamo a {{name}}? Attualmente ha {{count}} richiamo/i.",
     "cancel": "Annulla",
     "adding": "Aggiunta in corso..."
   }

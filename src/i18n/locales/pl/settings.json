@@ -474,12 +474,6 @@
       "resendFailedTitle": "Nie udało się wysłać ponownie"
     }
   },
-  "tourReplayCard": {
-    "title": "Przewodnik po produkcie",
-    "therapistDescription": "Przewodnik po Twojej konsoli: klienci, prośby, sesje, notatki, zadania i bycie widocznym.",
-    "clientDescription": "Przewodnik po Theralink: check-iny, Thera, Twoje narzędzia, ścieżki prowadzone i postępy.",
-    "cta": "Przejdź przez przewodnik ponownie"
-  },
   "twoStepVerificationCard": {
     "title": "Weryfikacja dwuetapowa",
     "description": "Dodaj dodatkowy kod z aplikacji uwierzytelniającej do każdego logowania. Zdecydowanie zalecane dla kont terapeutów.",

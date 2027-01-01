@@ -21,8 +21,5 @@
     "skill": "Try a skill",
     "circle": "Explore a Circle",
     "dashboard": "Back to dashboard"
-  },
-  "pagePurpose": {
-    "defaultEyebrow": "What this is for"
   }
 }

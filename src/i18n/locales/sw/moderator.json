@@ -9,7 +9,6 @@
     "flagResolvedDescription": "Alama ya hatari imewekwa alama kuwa imetatuliwa.",
     "genericError": "Hitilafu",
     "failedToResolveFlag": "Imeshindwa kutatua alama.",
-    "failedToAddStrike": "Imeshindwa kuongeza onyo.",
     "alreadyObserving": "Unatazama tayari",
     "alreadyObservingDescription": "Wewe tayari ni mtazamaji kwenye kikundi hiki.",
     "joinedAsObserver": "Umejiunga kama mtazamaji",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Mtumiaji",
-    "confirmTitle": "Ongeza Onyo",
-    "confirmDescription": "Una hakika unataka kuongeza onyo kwa {{name}}? Kwa sasa wana onyo {{count}}.",
     "cancel": "Ghairi",
     "adding": "Inaongeza..."
   }

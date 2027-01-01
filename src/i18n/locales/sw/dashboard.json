@@ -199,130 +199,6 @@
     "subtitlePlain": "Mambo ambayo Theralink inakumbuka kukuhusu.",
     "editPlain": "Hariri"
   },
-  "insightsPage": {
-    "pageTitle": "Ufahamu Wako | Theralink",
-    "pageDescription": "Mielekeo Theralink imegundua kwenye kujisajili kwako mwenyewe.",
-    "heading": "Ufahamu wako",
-    "whatWeCanSee": "Tunachoweza kuona",
-    "intro": "Kila kitu hapa kinatoka kwenye kujisajili kwako mwenyewe. Hakuna kinachobahatishwa, na hatutoi kamwe hitimisho la kitiba. Hizi ni mielekeo, si utambuzi wa ugonjwa.",
-    "basedOn": "Kulingana na kujisajili {{count}}",
-    "basedOn_plural": "Kulingana na kujisajili {{count}}",
-    "howWeKnow": "Jinsi tunavyojua",
-    "notEnoughYet": "Haitoshi kuendelea bado",
-    "notEnoughDescription": "Una kujisajili {{count}} hadi sasa. Baada ya zaidi kidogo, tunaweza kuanza kuelezea tunachokiona. Na baada ya wiki mbili, mielekeo halisi.",
-    "notEnoughDescription_plural": "Una kujisajili {{count}} hadi sasa. Baada ya zaidi kidogo, tunaweza kuanza kuelezea tunachokiona. Na baada ya wiki mbili, mielekeo halisi.",
-    "checkInNow": "Jisajili sasa",
-    "nothingNewTitle": "Hakuna kipya cha kuripoti",
-    "nothingNewDescription": "Hakuna kilichojitokeza mara hii, na hilo ni matokeo mazuri. Tungependelea kusema hakuna kitu kuliko kubuni kitu.",
-    "earlyDays": "Siku za mapema. Hizi ni maelezo rahisi badala ya mielekeo. Mielekeo yanaanza kuonekana baada ya kujisajili kama saba.",
-    "seeChanges": "Tazama jinsi unavyobadilika kwa muda",
-    "confidence": {
-      "early": "Mwelekeo wa mapema",
-      "emerging": "Mwelekeo unaojitokeza",
-      "consistent": "Mwelekeo thabiti",
-      "description": "Maelezo"
-    },
-    "weekdays": {
-      "0": "Jumapili",
-      "1": "Jumatatu",
-      "2": "Jumanne",
-      "3": "Jumatano",
-      "4": "Alhamisi",
-      "5": "Ijumaa",
-      "6": "Jumamosi"
-    },
-    "groups": {
-      "baseline": {
-        "label": "Msingi wako",
-        "blurb": "Mambo kwa kawaida yanakuwa wapi kwako."
-      },
-      "change": {
-        "label": "Kilichobadilika",
-        "blurb": "Mwendo mkubwa vya kutosha kustahili kutambuliwa."
-      },
-      "pattern": {
-        "label": "Mielekeo",
-        "blurb": "Mambo yanayoonekana kuwa pamoja."
-      },
-      "context": {
-        "label": "Kinachokuwepo mara nyingi",
-        "blurb": "Mada zinazopita kwenye kujisajili kwako."
-      },
-      "helps": {
-        "label": "Kinachosaidia",
-        "blurb": "Imejifunza kutoka ulichotuambia baadaye."
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "Hisia yako ya kawaida",
-        "body": "Katika kujisajili kwako, hisia yako kwa kawaida inakuwa karibu na {{value}} kati ya 10.",
-        "evidence": "Wastani wa alama {{count}} za hisia ulizorekodi."
-      },
-      "baselineStress": {
-        "title": "Msongo wako wa kawaida",
-        "body": "Msongo wako kwa kawaida unakuwa karibu na {{value}} kati ya 10.",
-        "evidence": "Wastani wa alama {{count}} za msongo ulizorekodi."
-      },
-      "baselineSleep": {
-        "title": "Usingizi wako wa kawaida",
-        "body": "Kwa kawaida unapima usingizi wako karibu na {{value}} kati ya 5.",
-        "evidence": "Wastani wa majibu {{count}} ya usingizi uliyorekodi."
-      },
-      "change": {
-        "evidence": "Kulinganisha kujisajili {{recentCount}} kya hivi karibuni na {{earlierCount}} kabla yake.",
-        "mood": {
-          "title": "Hisia imebadilika",
-          "better": "Hisia yako imekuwa bora zaidi hivi karibuni kuliko ilivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}.",
-          "harder": "Hisia yako imekuwa ngumu zaidi hivi karibuni kuliko ilivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}."
-        },
-        "stress": {
-          "title": "Msongo umebadilika",
-          "better": "Msongo wako umekuwa bora zaidi hivi karibuni kuliko ulivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}.",
-          "harder": "Msongo wako umekuwa mgumu zaidi hivi karibuni kuliko ulivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}."
-        },
-        "sleep": {
-          "title": "Usingizi umebadilika",
-          "better": "Usingizi wako umekuwa bora zaidi hivi karibuni kuliko ulivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}.",
-          "harder": "Usingizi wako umekuwa mgumu zaidi hivi karibuni kuliko ulivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}."
-        },
-        "energy": {
-          "title": "Nguvu imebadilika",
-          "better": "Nguvu yako imekuwa bora zaidi hivi karibuni kuliko ilivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}.",
-          "harder": "Nguvu yako imekuwa ngumu zaidi hivi karibuni kuliko ilivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}."
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "{{day}} huwa nzito zaidi",
-        "weekdayBody": "Msongo wako kwa kawaida unapanda juu zaidi siku za {{day}} (karibu na {{value}}) kuliko siku ya kawaida (karibu na {{base}}).",
-        "weekdayEvidence": "Kulingana na kujisajili {{count}} za {{day}} kulinganisha na wastani wako wa jumla.",
-        "sleepMoodTitle": "Usingizi bora unaonekana pamoja na siku bora",
-        "sleepMoodBody": "Siku unazopima usingizi wako juu zaidi, hisia yako pia huwa juu zaidi.",
-        "sleepMoodEvidence": "Kulingana na kujisajili {{count}} ulirekodi usingizi na hisia zote mbili.",
-        "stressEnergyTitle": "Msongo wa juu zaidi unaonekana pamoja na nguvu ya chini",
-        "stressEnergyBody": "Msongo wako unapokuwa juu, nguvu yako kwa kawaida inakuwa chini siku hiyo hiyo.",
-        "stressEnergyEvidence": "Kulingana na kujisajili {{count}} ulirekodi msongo na nguvu zote mbili."
-      },
-      "context": {
-        "feelingsTitle": "Kinachojitokeza zaidi",
-        "feelingsBodySingle": "Hii inajitokeza zaidi kwenye kujisajili kwako: {{list}}.",
-        "feelingsBodyMultiple": "Hizi zinajitokeza zaidi kwenye kujisajili kwako: {{list}}.",
-        "feelingsEvidenceItem": "{{tag}} katika {{count}} ya kujisajili {{total}}",
-        "askTitle": "Unachoomba mara nyingi zaidi",
-        "askBody": "Unapojisajili, mara nyingi unasema kingesaidia ni: {{answer}}.",
-        "askEvidence": "Umechagua hii katika {{count}} ya kujisajili kwako."
-      },
-      "helps": {
-        "feedbackTitle": "Jinsi hatua zilizopendekezwa zinavyofanya kazi",
-        "feedbackBodyPositive": "Umesema hatua iliyopendekezwa ilisaidia katika {{helpful}} ya mara {{answered}} ulizotuambia.",
-        "feedbackBodyMixed": "Hatua zilizopendekezwa zimesaidia {{helpful}} ya mara {{answered}} ulizotuambia. Inastahili kujaribu zingine.",
-        "feedbackEvidence": "Kulingana na majibu yako ya \"unajisikiaje sasa?\" baada ya kujisajili.",
-        "categoryTitle": "Aina ya hatua unayokamilisha kwa kweli",
-        "categoryBody": "Unatekeleza zaidi hatua za {{category}}.",
-        "categoryEvidence": "Umekamilisha {{done}} ya hatua {{total}} za {{category}} kwenye lengo lako la kila siku."
-      }
-    }
-  },
   "featureInfo": {
     "checkIn": "Chukua sekunde 30 kurekodi jinsi unavyojihisi. Hii inasaidia kufuatilia mielekeo kwa muda na kubinafsisha uzoefu wako.",
     "thera": "Ongea na msaidizi wako wa AI wakati wowote. Thera anasikiliza bila hukumu na kutoa mwongozo laini unapouhitaji.",
@@ -1806,12 +1682,6 @@
       "billingHubBody": "Unganisha Stripe ili kupokea malipo ya kadi ya vipindi, ongeza sifa zako za risiti na uone au upakue risiti za bima. Wateja hupata risiti zao za vipindi kwenye Mtaalamu wangu. Risiti ya bima si dai la bima wala ahadi ya kurejeshewa pesa."
     }
   },
-  "therapistSuggestionCard": {
-    "defaultTherapistName": "Mtaalamu wako",
-    "suggestedForYou": "alipendekeza hili kwako",
-    "open": "Fungua",
-    "markDone": "Weka alama imekamilika"
-  },
   "pendingInvitationsCard": {
     "title_one": "Una mwaliko wa mtaalamu",
     "title_other": "Mialiko {{count}} ya wataalamu",
@@ -1836,66 +1706,6 @@
     "saving": "Inahifadhi…",
     "updateRating": "Sasisha kadirio",
     "submitRating": "Wasilisha kadirio"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "Maelezo kutoka {{name}}",
-    "defaultTherapistName": "mtaalamu wako",
-    "gotIt": "Nimeelewa"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "Msaada wa kila siku",
-    "focusTile": {
-      "myFocus": "Lengo langu: {{area}}",
-      "setFocus": "Weka lengo",
-      "dayProgress": "Siku {{day}} ya {{total}} · hatua za leo",
-      "pickArea": "Chagua eneo moja na upate mpango na ratiba."
-    },
-    "tiles": {
-      "check-in": {
-        "label": "Jisajili",
-        "description": "Rekodi jinsi unavyoendelea sasa hivi"
-      },
-      "check-in-history": {
-        "label": "Historia",
-        "description": "Tazama nyuma kujisajili za zamani"
-      },
-      "journal": {
-        "label": "Jarida",
-        "description": "Andika chochote kilicho akilini mwako"
-      },
-      "evening-ritual": {
-        "label": "Funga siku",
-        "description": "Taratibu ya jioni ya dakika 2"
-      },
-      "regulate": {
-        "label": "Dhibiti hisia",
-        "description": "Kupumua na kutuliza"
-      },
-      "cold-reset": {
-        "label": "Urejeshaji baridi",
-        "description": "Urejeshaji wa kifiziolojia wa sekunde 30"
-      },
-      "thera": {
-        "label": "Ongea na Thera",
-        "description": "Mwenzi wa AI wa saa 24/7"
-      },
-      "toolkit": {
-        "label": "Kifurushi cha zana",
-        "description": "Mazoezi na ujuzi wa kukabiliana wenye msingi wa ushahidi"
-      },
-      "find-therapist": {
-        "label": "Pata Mtaalamu wa Tiba",
-        "description": "Vinjari wataalamu waliohakikiwa"
-      },
-      "circles": {
-        "label": "Vikundi vya Msaada",
-        "description": "Unganika na wengine wanaopitia jambo linalofanana"
-      },
-      "library": {
-        "label": "Maktaba",
-        "description": "Masomo na programu ndefu zaidi, unapotaka."
-      }
-    }
   },
   "carryingManagerDialog": {
     "title": "Unachobeba",
@@ -1979,107 +1789,6 @@
     "afternoon": "Dakika moja ya utulivu hapa ina maana.",
     "evening": "Vyovyote leo ilivyokwenda, unaweza kuitua hapa."
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "Ondoa ombi la ukumbusho",
-    "enabledToastTitle": "Vikumbusho vimewashwa",
-    "enabledToastDescription": "Ukumbusho mmoja laini kwa siku, kwa muda unaoweza kubadilisha kwenye mipangilio.",
-    "title": "Unataka ukumbusho wa kila siku?",
-    "description": "Umekuwa unajisajili mara kwa mara. Tunaweza kutuma ukumbusho mmoja laini kwa siku. Na hakuna kingine isipokuwa uombe.",
-    "turnOn": "Washa vikumbusho",
-    "notNow": "Si sasa"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "Kujisajili kwa haraka",
-    "faces": {
-      "rough": "Kigumu",
-      "low": "Chini",
-      "okay": "Sawa",
-      "good": "Nzuri",
-      "great": "Nzuri Sana"
-    },
-    "topics": {
-      "work": "Kazi",
-      "sleep": "Usingizi",
-      "people": "Watu",
-      "money": "Fedha",
-      "health": "Afya",
-      "nothingSpecific": "Hakuna maalum"
-    },
-    "moodPrompt": "Unaendeleaje sasa hivi?",
-    "mindPrompt": "Kuna nini akilini mwako?",
-    "chooseAtLeastOne": "Chagua angalau moja",
-    "removeTopic": "Ondoa {{tag}}",
-    "addYourOwn": "Ongeza yako mwenyewe",
-    "addYourOwnTopicAriaLabel": "Ongeza mada yako mwenyewe",
-    "sleepQuestion": "Ulilalaje?",
-    "sleepHint": "Juu zaidi = usingizi bora",
-    "sleepOptions": [
-      "Mbaya Sana",
-      "Mbaya",
-      "Sawa",
-      "Nzuri",
-      "Nzuri Sana"
-    ],
-    "energyQuestion": "Nguvu sasa hivi",
-    "energyHint": "Juu zaidi = nguvu zaidi",
-    "energyOptions": [
-      "Tupu",
-      "Chini",
-      "Thabiti",
-      "Juu",
-      "Imejaa"
-    ],
-    "saving": "Inahifadhi…",
-    "logIt": "Rekodi",
-    "exploreFurther": "Ungependa kuchunguza hili zaidi?",
-    "exploreFurtherBody": "Kujisajili kamili kunakusanya maelezo zaidi na kunapatia Maendeleo yako picha wazi zaidi kwa muda.",
-    "startFullCheckIn": "Anza kujisajili kamili",
-    "loggedToast": "Imerekodiwa. Asante kwa kujisajili.",
-    "sessionExpiredToast": "Kipindi chako kinahitaji kuburudishwa. Tafadhali ingia tena.",
-    "saveFailedToast": "Hiyo haikuhifadhiwa. Majibu yako bado yapo hapa. Tafadhali jaribu tena.",
-    "collapse": "Kunja",
-    "steps": {
-      "lonely": {
-        "title": "Kujihisi mpweke kidogo",
-        "body": "Njia ya upole ya kuungana na wengine"
-      },
-      "breathe": {
-        "title": "Punguza kasi ya kupumua kwako",
-        "body": "Vuta pumzi mbili fupi ndani, toa moja ndefu nje"
-      },
-      "ground": {
-        "title": "Rudi hapa chumbani",
-        "body": "Taja unachoweza kuona, kusikia na kuhisi"
-      },
-      "low": {
-        "title": "Inua hisia nzito",
-        "body": "Hatua moja ndogo ya upole kwa sasa hivi"
-      },
-      "sleep": {
-        "title": "Tulia kwa ajili ya usingizi",
-        "body": "Tuliza akili yenye mawazo mengi kabla ya kulala"
-      },
-      "overwhelmed": {
-        "title": "Punguza mrundikano",
-        "body": "Chagua jambo moja na uweke mengine kando"
-      },
-      "body": {
-        "title": "Sikiliza mwili wako",
-        "body": "Tambua na ulegeze sehemu zilizokaza"
-      },
-      "savour": {
-        "title": "Andika kilichosaidia",
-        "body": "Mstari mmoja ili uweze kuurudia"
-      }
-    },
-    "addSleepEnergy": "Ongeza usingizi na nguvu (si lazima)",
-    "nextEyebrow": "Imerekodiwa. Sasa wakati wako",
-    "nextTitle": "Jisikie umetulia kidogo zaidi kwa kama dakika mbili",
-    "nextDismiss": "Si sasa",
-    "minutes_one": "Dakika {{count}}",
-    "minutes_other": "Dakika {{count}}",
-    "badge": "Kujisajili kwa haraka · Sekunde 30"
-  },
   "savedWorkCard": {
     "title": "Kazi yako iliyohifadhiwa",
     "itemsWaiting_one": "Kipengele {{count}} kinasubiri",
@@ -2124,10 +1833,6 @@
   "sectionHeader": {
     "showLess": "Onyesha kidogo",
     "all": "Zote"
-  },
-  "theraProactiveNudge": {
-    "eyebrow": "Kutoka Thera",
-    "dismissAriaLabel": "Si sasa"
   },
   "theraPulseCard": {
     "label": "Mapigo ya Thera",
@@ -2185,22 +1890,6 @@
         "high": "Laini"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Uchunguzi wa Theralink",
-    "noticedSomething": "Nimegundua kitu",
-    "meanings": {
-      "sittingWith": "Mabadiliko ya aina hiyo wakati mwingine yanastahili kukaa nayo.",
-      "compoundQuietly": "Tabia kama hii zinapenda kuongezeka kimya kimya.",
-      "worthNoticing": "Hilo linastahili kutambuliwa."
-    },
-    "fallbackCta": {
-      "exploreWithThera": "Chunguza hili na Thera",
-      "openMoment": "Fungua dakika hii",
-      "reflectOnThis": "Tafakari hili",
-      "writeAboutThis": "Andika kuhusu hili"
-    },
-    "notNow": "Si sasa"
   },
   "checkinCard": {
     "eveningRitual": "TARATIBU YA JIONI",
@@ -2784,29 +2473,6 @@
       "reachOut": "kufikia mkono"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "vipindi vya kutuliza mara nyingi wiki hii",
-      "twoGroundingSessions": "vipindi viwili vya kutuliza wiki hii",
-      "moodTrendingLower": "hisia inashuka",
-      "stressTrendingUp": "msongo unapanda",
-      "sleepLighter": "usingizi umekuwa mdogo zaidi",
-      "lastCheckInTender": "kujisajili cha mwisho kilikuwa laini",
-      "stressHighLastCheckIn": "msongo ulikuwa juu kwenye kujisajili cha mwisho",
-      "harderWindow": "hii kwa kawaida ni kipindi kigumu zaidi kwako"
-    },
-    "suggestion": {
-      "elevatedTitle": "Thera imegundua mwelekeo",
-      "elevatedBody": "{{reasons}}. Urejeshaji mfupi sasa hupenda kudumisha sehemu iliyobaki ya siku iwe laini zaidi.",
-      "watchTitle": "Kujisajili kwa upole",
-      "watchBodyWithReason": "Thera imegundua {{reason}}. Hakuna shinikizo. Nipo hapa tu.",
-      "watchBodyDefault": "Thera yupo hapa ikiwa unataka kutua kwa dakika.",
-      "ctaBreathing": "Dakika mbili za kupumua",
-      "ctaCalm": "Fungua dakika ya utulivu",
-      "ctaWrite": "Andika mstari mmoja",
-      "ctaCheckIn": "Kujisajili kwa haraka"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "Hamasa ya Kila Siku",
     "quotes": {
@@ -3119,54 +2785,6 @@
       "placeholder": "Kwa mfano: mtu anayenipa mambo ya vitendo ya kujaribu, au mtu anayesikiliza zaidi."
     },
     "unsavedWhat": "majibu uliyobadilisha kwenye fomu hii"
-  },
-  "intakeFormCard": {
-    "title": "Msaidie mtaalamu wako kukufahamu",
-    "description": "Jaza fomu fupi ya ujio na mahangaiko yako yanayojitokeza, historia, na malengo kwa {{name}}.",
-    "start": "Anza fomu ya ujio",
-    "submittedOn": "Fomu ya ujio imewasilishwa {{date}}",
-    "edit": "Hariri"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "Kitu kipya kujaribu",
-    "dismiss": "Ondoa",
-    "features": {
-      "library": {
-        "title": "Chunguza Maktaba",
-        "description": "Masomo yaliyoelekezwa kuhusu hisia, usingizi, kujithamini na zaidi. Chagua njia inayofaa unachofanyia kazi.",
-        "cta": "Vinjari Maktaba"
-      },
-      "circles": {
-        "title": "Jiunge na Kikundi",
-        "description": "Vipindi vya kikundi kidogo na watu wanaopitia mambo yanayofanana, vikiongozwa na msimamizi.",
-        "cta": "Tazama Vikundi vilivyo wazi"
-      },
-      "toolkit": {
-        "title": "Jaribu Kifurushi cha Zana",
-        "description": "Mazoezi mafupi, ya vitendo kwa wasiwasi, kufikiria kupindukia, na nyakati ngumu. Chagua moja na ujaribu sasa.",
-        "cta": "Fungua Kifurushi cha Zana"
-      },
-      "thera": {
-        "title": "Ongea na Thera",
-        "description": "Mwenzi wa AI wa Theralink yupo wakati wowote unapotaka kulifikiria kitu.",
-        "cta": "Anza mazungumzo"
-      },
-      "wellbeing_goal": {
-        "title": "Weka lengo la kuzingatia",
-        "description": "Chagua eneo moja kufanyia kazi na ufuatilie mwendo halisi kulinganisha na mahali pako pa kuanzia.",
-        "cta": "Weka lengo la kuzingatia"
-      },
-      "assessments": {
-        "title": "Fanya tathmini ya haraka",
-        "description": "PHQ-9, GAD-7 na nyingine zinakupatia msingi wazi zaidi kufuatilia mabadiliko kwa muda.",
-        "cta": "Fanya tathmini"
-      },
-      "journal": {
-        "title": "Andika tafakari",
-        "description": "Maandishi ya jarida marefu zaidi, ya maswali mawili. Tofauti na kujisajili kwa haraka, kwa wakati kitu kinahitaji nafasi zaidi.",
-        "cta": "Andika tafakari"
-      }
-    }
   },
   "launch": {
     "paused": "Imesimamishwa",

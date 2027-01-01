@@ -1418,18 +1418,6 @@
     "addExample": "Ongeza mteja wa mfano",
     "browseConsole": "Vinjari dashibodi"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Bure",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Biashara"
-    },
-    "customPrice": "Maalum",
-    "redirecting": "Inaelekeza...",
-    "upgradeToTier": "Pandisha hadi {{tier}}",
-    "upgradeBody": "Uko kwenye mpango wa <strong>{{current}}</strong>. Pandisha hadi <strong>{{target}}</strong> kufungua kipengele hiki."
-  },
   "therapistInsightsView": {
     "title": "Ufahamu",
     "subtitle": "Viashiria Thera ametambua katika wateja wako hai. Rekodi yoyote kama maelezo ya faragha kwa mgusso mmoja.",
@@ -2024,10 +2012,6 @@
     "bookFor": "Kipindi hiki ni cha nani?",
     "bookForBody": "Chagua mteja, kisha uchague tarehe na saa.",
     "bookNoClients": "Unahitaji mteja kwenye orodha yako kabla ya kuweka miadi ya kipindi."
-  },
-  "sessionSavingsCard": {
-    "footer": "Kusoma ripoti hii = <1>dakika ~{{minutes}} zilizoakibwa</1> mwanzoni mwa kipindi chako.",
-    "hero": "Watibabu wanaokoa <1>dakika ~10-15</1> kwa kipindi kwa kusoma ripoti ya kabla ya kipindi ya Theralink badala ya kuwauliza wateja kufupisha."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Pakua data yangu",

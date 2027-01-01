@@ -1,1 +1,0 @@
-export { TherapistReviews } from './TherapistReviews';

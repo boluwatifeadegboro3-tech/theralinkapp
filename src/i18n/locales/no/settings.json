@@ -548,12 +548,6 @@
       "resendFailedTitle": "Kunne ikke sende på nytt"
     }
   },
-  "tourReplayCard": {
-    "title": "Produktomvisning",
-    "therapistDescription": "En gjennomgang av konsollen din: klienter, forespørsler, samtaler, notater, oppgaver og å bli funnet.",
-    "clientDescription": "En gjennomgang av Theralink: innsjekkinger, Thera, verktøyene dine, veiledede løp og fremgang.",
-    "cta": "Ta omvisningen igjen"
-  },
   "twoStepVerificationCard": {
     "title": "Tostegsverifisering",
     "description": "Legg til en ekstra kode fra en autentiseringsapp ved hver innlogging. Sterkt anbefalt for terapeutkontoer.",

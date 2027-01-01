@@ -31,7 +31,7 @@ export function AdminRow({ title, sub, value, lead, onClick, danger, expanded }:
         {sub && <span className="mt-0.5 block break-words text-[14px] text-muted-foreground">{sub}</span>}
       </span>
       {value !== undefined
-        ? <span className="shrink-0 text-[15px] font-semibold tabular-nums text-forest dark:text-foreground">{value}</span>
+        ? <span className="max-w-[40%] shrink-0 text-end text-[15px] font-semibold tabular-nums text-forest dark:text-foreground">{value}</span>
         : onClick && !danger && <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
     </>
   );

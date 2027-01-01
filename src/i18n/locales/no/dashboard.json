@@ -199,130 +199,6 @@
     "subtitlePlain": "Det Theralink husker om deg.",
     "editPlain": "Rediger"
   },
-  "insightsPage": {
-    "pageTitle": "Dine innsikter | Theralink",
-    "pageDescription": "Mønstre Theralink har lagt merke til i dine egne innsjekkinger.",
-    "heading": "Dine innsikter",
-    "whatWeCanSee": "Det vi kan se",
-    "intro": "Alt her kommer fra dine egne innsjekkinger. Ingenting er gjettet, og vi trekker aldri medisinske konklusjoner. Dette er mønstre, ikke diagnoser.",
-    "basedOn": "Basert på {{count}} innsjekking",
-    "basedOn_plural": "Basert på {{count}} innsjekkinger",
-    "howWeKnow": "Hvordan vi vet det",
-    "notEnoughYet": "Ikke nok å gå ut fra ennå",
-    "notEnoughDescription": "Du har {{count}} innsjekking så langt. Etter noen flere kan vi begynne å beskrive det vi ser. Og etter et par uker, ekte mønstre.",
-    "notEnoughDescription_plural": "Du har {{count}} innsjekkinger så langt. Etter noen flere kan vi begynne å beskrive det vi ser. Og etter et par uker, ekte mønstre.",
-    "checkInNow": "Sjekk inn nå",
-    "nothingNewTitle": "Ingenting nytt å melde",
-    "nothingNewDescription": "Ingenting skilte seg ut denne gangen, og det er et helt greit resultat. Vi vil heller ikke si noe enn å finne på noe.",
-    "earlyDays": "Tidlig fase. Dette er enkle beskrivelser snarere enn mønstre. Mønstre begynner å vise seg etter omtrent sju innsjekkinger.",
-    "seeChanges": "Se hvordan du endrer deg over tid",
-    "confidence": {
-      "early": "Tidlig mønster",
-      "emerging": "Fremvoksende mønster",
-      "consistent": "Konsistent mønster",
-      "description": "Beskrivelse"
-    },
-    "weekdays": {
-      "0": "Søndag",
-      "1": "Mandag",
-      "2": "Tirsdag",
-      "3": "Onsdag",
-      "4": "Torsdag",
-      "5": "Fredag",
-      "6": "Lørdag"
-    },
-    "groups": {
-      "baseline": {
-        "label": "Ditt utgangspunkt",
-        "blurb": "Der ting vanligvis ligger for deg."
-      },
-      "change": {
-        "label": "Hva som har endret seg",
-        "blurb": "Bevegelse stor nok til å være verdt å legge merke til."
-      },
-      "pattern": {
-        "label": "Mønstre",
-        "blurb": "Ting som har en tendens til å dukke opp sammen."
-      },
-      "context": {
-        "label": "Hva som ofte er til stede",
-        "blurb": "Temaene som går igjen i innsjekkingene dine."
-      },
-      "helps": {
-        "label": "Hva som hjelper",
-        "blurb": "Lært fra det du fortalte oss etterpå."
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "Ditt vanlige humør",
-        "body": "På tvers av innsjekkingene dine ligger humøret ditt vanligvis rundt {{value}} av 10.",
-        "evidence": "Gjennomsnittet av de {{count}} humørvurderingene du har registrert."
-      },
-      "baselineStress": {
-        "title": "Ditt vanlige stress",
-        "body": "Stresset ditt ligger vanligvis rundt {{value}} av 10.",
-        "evidence": "Gjennomsnittet av de {{count}} stressvurderingene du har registrert."
-      },
-      "baselineSleep": {
-        "title": "Din vanlige søvn",
-        "body": "Du vurderer vanligvis søvnen din rundt {{value}} av 5.",
-        "evidence": "Gjennomsnittet av de {{count}} søvnsvarene du har registrert."
-      },
-      "change": {
-        "evidence": "Sammenligner de {{recentCount}} siste innsjekkingene dine med de {{earlierCount}} før dem.",
-        "mood": {
-          "title": "Humøret har endret seg",
-          "better": "Humøret ditt har vært bedre i det siste enn det var tidligere. {{amount}} poeng bevegelse på en {{scale}}-punkts skala.",
-          "harder": "Humøret ditt har vært tyngre i det siste enn det var tidligere. {{amount}} poeng bevegelse på en {{scale}}-punkts skala."
-        },
-        "stress": {
-          "title": "Stresset har endret seg",
-          "better": "Stresset ditt har vært bedre i det siste enn det var tidligere. {{amount}} poeng bevegelse på en {{scale}}-punkts skala.",
-          "harder": "Stresset ditt har vært tyngre i det siste enn det var tidligere. {{amount}} poeng bevegelse på en {{scale}}-punkts skala."
-        },
-        "sleep": {
-          "title": "Søvnen har endret seg",
-          "better": "Søvnen din har vært bedre i det siste enn den var tidligere. {{amount}} poeng bevegelse på en {{scale}}-punkts skala.",
-          "harder": "Søvnen din har vært tyngre i det siste enn den var tidligere. {{amount}} poeng bevegelse på en {{scale}}-punkts skala."
-        },
-        "energy": {
-          "title": "Energien har endret seg",
-          "better": "Energien din har vært bedre i det siste enn den var tidligere. {{amount}} poeng bevegelse på en {{scale}}-punkts skala.",
-          "harder": "Energien din har vært tyngre i det siste enn den var tidligere. {{amount}} poeng bevegelse på en {{scale}}-punkts skala."
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "{{day}}er har en tendens til å være tyngre",
-        "weekdayBody": "Stresset ditt har en tendens til å være høyere på {{day}}er (rundt {{value}}) enn på en vanlig dag (rundt {{base}}).",
-        "weekdayEvidence": "Basert på {{count}} innsjekkinger på {{day}}er sammenlignet med ditt totale gjennomsnitt.",
-        "sleepMoodTitle": "Bedre søvn opptrer sammen med bedre dager",
-        "sleepMoodBody": "På dager der du vurderer søvnen din høyere, har humøret ditt også en tendens til å være høyere.",
-        "sleepMoodEvidence": "Basert på {{count}} innsjekkinger der du registrerte både søvn og humør.",
-        "stressEnergyTitle": "Høyere stress opptrer sammen med lavere energi",
-        "stressEnergyBody": "Når stresset ditt er høyere, har energien din en tendens til å være lavere samme dag.",
-        "stressEnergyEvidence": "Basert på {{count}} innsjekkinger der du registrerte både stress og energi."
-      },
-      "context": {
-        "feelingsTitle": "Det som kommer opp oftest",
-        "feelingsBodySingle": "Dette kommer opp oftest i innsjekkingene dine: {{list}}.",
-        "feelingsBodyMultiple": "Disse kommer opp oftest i innsjekkingene dine: {{list}}.",
-        "feelingsEvidenceItem": "{{tag}} i {{count}} av {{total}} innsjekkinger",
-        "askTitle": "Det du oftest ber om",
-        "askBody": "Når du sjekker inn, sier du oftest at det som ville hjulpet er: {{answer}}.",
-        "askEvidence": "Du valgte dette i {{count}} av innsjekkingene dine."
-      },
-      "helps": {
-        "feedbackTitle": "Hvordan de foreslåtte stegene treffer",
-        "feedbackBodyPositive": "Du sa at et foreslått steg hjalp {{helpful}} av de {{answered}} gangene du fortalte oss det.",
-        "feedbackBodyMixed": "Foreslåtte steg har hjulpet {{helpful}} av de {{answered}} gangene du fortalte oss det. Verdt å prøve andre.",
-        "feedbackEvidence": "Basert på svarene dine på «hvordan har du det nå?» etter en innsjekking.",
-        "categoryTitle": "Typen steg du faktisk fullfører",
-        "categoryBody": "Du har en tendens til å følge opp oftest på steg innen {{category}}.",
-        "categoryEvidence": "Du fullførte {{done}} av {{total}} steg innen {{category}} i ditt daglige fokus."
-      }
-    }
-  },
   "featureInfo": {
     "checkIn": "Bruk 30 sekunder på å registrere hvordan du har det. Dette hjelper med å følge mønstre over tid og tilpasser opplevelsen din.",
     "thera": "Snakk med AI-følgesvennen din når som helst. Thera lytter uten å dømme og gir mild veiledning når du trenger det.",
@@ -1806,12 +1682,6 @@
       "billingHubBody": "Koble til Stripe for å motta kortbetaling for samtaler, legg inn opplysningene til kvitteringene og forhåndsvis eller last ned superbills. Klienter finner sine egne kvitteringer for samtaler i Min terapeut. En superbill er ikke et forsikringskrav eller et løfte om refusjon."
     }
   },
-  "therapistSuggestionCard": {
-    "defaultTherapistName": "Terapeuten din",
-    "suggestedForYou": "foreslo dette for deg",
-    "open": "Åpne",
-    "markDone": "Marker som ferdig"
-  },
   "pendingInvitationsCard": {
     "title_one": "Du har en terapeutinvitasjon",
     "title_other": "{{count}} terapeutinvitasjoner",
@@ -1836,66 +1706,6 @@
     "saving": "Lagrer…",
     "updateRating": "Oppdater vurdering",
     "submitRating": "Send inn vurdering"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "En hilsen fra {{name}}",
-    "defaultTherapistName": "terapeuten din",
-    "gotIt": "Skjønner"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "Støtte i hverdagen",
-    "focusTile": {
-      "myFocus": "Mitt fokus: {{area}}",
-      "setFocus": "Sett et fokus",
-      "dayProgress": "Dag {{day}} av {{total}} · dagens steg",
-      "pickArea": "Velg ett område og få en plan med timeplan."
-    },
-    "tiles": {
-      "check-in": {
-        "label": "Sjekk inn",
-        "description": "Registrer hvordan du har det akkurat nå"
-      },
-      "check-in-history": {
-        "label": "Historikk",
-        "description": "Se tilbake på tidligere innsjekkinger"
-      },
-      "journal": {
-        "label": "Dagbok",
-        "description": "Skriv hva enn du har på hjertet"
-      },
-      "evening-ritual": {
-        "label": "Avslutt dagen",
-        "description": "2-minutters kveldsritual"
-      },
-      "regulate": {
-        "label": "Reguler følelser",
-        "description": "Pusting og jording"
-      },
-      "cold-reset": {
-        "label": "Kald nullstilling",
-        "description": "30-sekunders fysiologisk nullstilling"
-      },
-      "thera": {
-        "label": "Chat med Thera",
-        "description": "AI-følgesvenn døgnet rundt"
-      },
-      "toolkit": {
-        "label": "Verktøykasse",
-        "description": "Evidensbaserte øvelser og mestringsferdigheter"
-      },
-      "find-therapist": {
-        "label": "Finn en terapeut",
-        "description": "Bla gjennom kvalitetssikrede fagfolk"
-      },
-      "circles": {
-        "label": "Støttesirkler",
-        "description": "Kom i kontakt med andre som går gjennom det samme"
-      },
-      "library": {
-        "label": "Bibliotek",
-        "description": "Lesestoff og lengre programmer, når du vil."
-      }
-    }
   },
   "carryingManagerDialog": {
     "title": "Det du bærer på",
@@ -1979,107 +1789,6 @@
     "afternoon": "Et stille minutt her teller.",
     "evening": "Uansett hvordan dagen gikk, kan du legge den fra deg her."
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "Lukk påminnelsesforespørsel",
-    "enabledToastTitle": "Påminnelser på",
-    "enabledToastDescription": "Én mild påminnelse om dagen, på et tidspunkt du kan endre i innstillingene.",
-    "title": "Vil du ha en daglig påminnelse?",
-    "description": "Du har sjekket inn jevnlig. Vi kan sende én stille påminnelse om dagen. Og ingenting annet med mindre du ber om det.",
-    "turnOn": "Slå på påminnelser",
-    "notNow": "Ikke nå"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "Rask innsjekking",
-    "faces": {
-      "rough": "Tungt",
-      "low": "Lavt",
-      "okay": "Ok",
-      "good": "Bra",
-      "great": "Veldig bra"
-    },
-    "topics": {
-      "work": "Jobb",
-      "sleep": "Søvn",
-      "people": "Mennesker",
-      "money": "Penger",
-      "health": "Helse",
-      "nothingSpecific": "Ingenting spesielt"
-    },
-    "moodPrompt": "Hvordan har du det akkurat nå?",
-    "mindPrompt": "Hva har du på hjertet?",
-    "chooseAtLeastOne": "Velg minst én",
-    "removeTopic": "Fjern {{tag}}",
-    "addYourOwn": "Legg til din egen",
-    "addYourOwnTopicAriaLabel": "Legg til ditt eget tema",
-    "sleepQuestion": "Hvordan sov du?",
-    "sleepHint": "Høyere = bedre søvn",
-    "sleepOptions": [
-      "Svært dårlig",
-      "Dårlig",
-      "Ok",
-      "Godt",
-      "Veldig godt"
-    ],
-    "energyQuestion": "Energi akkurat nå",
-    "energyHint": "Høyere = mer energi",
-    "energyOptions": [
-      "Tom",
-      "Lav",
-      "Stødig",
-      "Høy",
-      "Fullt"
-    ],
-    "saving": "Lagrer…",
-    "logIt": "Registrer",
-    "exploreFurther": "Vil du utforske dette videre?",
-    "exploreFurtherBody": "En full innsjekking samler flere detaljer og gir Fremgang et tydeligere bilde over tid.",
-    "startFullCheckIn": "Start full innsjekking",
-    "loggedToast": "Registrert. Takk for at du sjekket inn.",
-    "sessionExpiredToast": "Økten din må oppdateres. Vennligst logg inn igjen.",
-    "saveFailedToast": "Det ble ikke lagret. Svarene dine er fortsatt her. Vennligst prøv igjen.",
-    "collapse": "Skjul",
-    "steps": {
-      "lonely": {
-        "title": "Føle meg mindre alene",
-        "body": "En varsom måte å søke kontakt på"
-      },
-      "breathe": {
-        "title": "Pust saktere",
-        "body": "To korte innpust, ett langt utpust"
-      },
-      "ground": {
-        "title": "Kom tilbake til rommet",
-        "body": "Si hva du kan se, høre og kjenne"
-      },
-      "low": {
-        "title": "Løft et tungt humør",
-        "body": "Ett lite, vennlig steg for akkurat nå"
-      },
-      "sleep": {
-        "title": "Ro ned før søvnen",
-        "body": "Demp tankekjøret før du legger deg"
-      },
-      "overwhelmed": {
-        "title": "Gjør haugen mindre",
-        "body": "Velg én ting og legg fra deg resten"
-      },
-      "body": {
-        "title": "Sjekk inn med kroppen",
-        "body": "Legg merke til hvor du spenner deg, og myk opp"
-      },
-      "savour": {
-        "title": "Noter hva som hjalp",
-        "body": "Én linje, så du kan komme tilbake til det"
-      }
-    },
-    "addSleepEnergy": "Legg til søvn og energi (valgfritt)",
-    "nextEyebrow": "Registrert. Nå et øyeblikk for deg",
-    "nextTitle": "Føl deg litt stødigere på omtrent to minutter",
-    "nextDismiss": "Ikke nå",
-    "minutes_one": "{{count}} min",
-    "minutes_other": "{{count}} min",
-    "badge": "Rask innsjekking · 30 sek"
-  },
   "savedWorkCard": {
     "title": "Det lagrede arbeidet ditt",
     "itemsWaiting_one": "{{count}} element venter",
@@ -2124,10 +1833,6 @@
   "sectionHeader": {
     "showLess": "Vis mindre",
     "all": "Alle"
-  },
-  "theraProactiveNudge": {
-    "eyebrow": "Fra Thera",
-    "dismissAriaLabel": "Ikke nå"
   },
   "theraPulseCard": {
     "label": "Thera-puls",
@@ -2185,22 +1890,6 @@
         "high": "Mild"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Observasjon fra Theralink",
-    "noticedSomething": "Jeg har lagt merke til noe",
-    "meanings": {
-      "sittingWith": "Den typen endring er noen ganger verdt å dvele ved.",
-      "compoundQuietly": "Vaner som dette har en tendens til å bygge seg opp i det stille.",
-      "worthNoticing": "Det er verdt å legge merke til."
-    },
-    "fallbackCta": {
-      "exploreWithThera": "Utforsk dette med Thera",
-      "openMoment": "Åpne dette øyeblikket",
-      "reflectOnThis": "Reflekter over dette",
-      "writeAboutThis": "Skriv om dette"
-    },
-    "notNow": "Ikke nå"
   },
   "checkinCard": {
     "eveningRitual": "KVELDSRITUAL",
@@ -2784,29 +2473,6 @@
       "reachOut": "å ta kontakt"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "hyppige jordingsøkter denne uken",
-      "twoGroundingSessions": "to jordingsøkter denne uken",
-      "moodTrendingLower": "humøret går nedover",
-      "stressTrendingUp": "stresset går oppover",
-      "sleepLighter": "søvnen har vært lettere",
-      "lastCheckInTender": "siste innsjekking var sårbar",
-      "stressHighLastCheckIn": "stresset var høyt ved siste innsjekking",
-      "harderWindow": "dette er vanligvis et tyngre tidspunkt for deg"
-    },
-    "suggestion": {
-      "elevatedTitle": "Thera la merke til et mønster",
-      "elevatedBody": "{{reasons}}. En kort nullstilling nå gjør ofte resten av dagen mykere.",
-      "watchTitle": "Sjekker forsiktig inn",
-      "watchBodyWithReason": "Thera la merke til {{reason}}. Ingen press. Bare her.",
-      "watchBodyDefault": "Thera er her hvis du vil lande et minutt.",
-      "ctaBreathing": "To minutter med pusting",
-      "ctaCalm": "Åpne et øyeblikk av ro",
-      "ctaWrite": "Skriv én linje",
-      "ctaCheckIn": "Rask innsjekking"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "Daglig inspirasjon",
     "quotes": {
@@ -3119,54 +2785,6 @@
       "placeholder": "For eksempel: noen som gir meg praktiske ting å prøve, eller noen som mest lytter."
     },
     "unsavedWhat": "svarene du endret i dette skjemaet"
-  },
-  "intakeFormCard": {
-    "title": "Hjelp terapeuten din å bli kjent med deg",
-    "description": "Fyll ut et kort inntaksskjema med dine aktuelle bekymringer, bakgrunn og mål for {{name}}.",
-    "start": "Start inntaksskjema",
-    "submittedOn": "Inntaksskjema sendt inn {{date}}",
-    "edit": "Rediger"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "Noe nytt å prøve",
-    "dismiss": "Avvis",
-    "features": {
-      "library": {
-        "title": "Utforsk biblioteket",
-        "description": "Veiledede leksjoner om humør, søvn, selvfølelse og mer. Velg et løp som passer det du jobber med.",
-        "cta": "Bla gjennom biblioteket"
-      },
-      "circles": {
-        "title": "Bli med i en gruppe",
-        "description": "Små gruppesamlinger med folk som håndterer lignende ting, ledet av en moderator.",
-        "cta": "Se åpne grupper"
-      },
-      "toolkit": {
-        "title": "Prøv verktøykassen",
-        "description": "Korte, praktiske øvelser for angst, overtenking og vanskelige øyeblikk. Velg én og prøv den nå.",
-        "cta": "Åpne verktøykassen"
-      },
-      "thera": {
-        "title": "Snakk med Thera",
-        "description": "Theralinks AI-følgesvenn er der når du vil tenke gjennom noe.",
-        "cta": "Start en samtale"
-      },
-      "wellbeing_goal": {
-        "title": "Sett et fokusmål",
-        "description": "Velg ett område å jobbe med og følg ekte bevegelse sammenlignet med ditt eget utgangspunkt.",
-        "cta": "Sett et fokusmål"
-      },
-      "assessments": {
-        "title": "Ta en rask kartlegging",
-        "description": "PHQ-9, GAD-7 og andre gir deg et klarere utgangspunkt å måle endring mot over tid.",
-        "cta": "Ta en kartlegging"
-      },
-      "journal": {
-        "title": "Skriv en refleksjon",
-        "description": "Et lengre dagbokinnlegg med to spørsmål. Annerledes enn en rask innsjekking, for når noe trenger mer plass.",
-        "cta": "Skriv en refleksjon"
-      }
-    }
   },
   "launch": {
     "paused": "Satt på pause",

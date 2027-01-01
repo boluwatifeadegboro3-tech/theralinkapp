@@ -193,28 +193,6 @@
     "body2": "To nie jest serwis kryzysowy i nie zastępuje terapii. To ta chwila pomiędzy. czwartkowy wieczór, długi weekend, luka przed Twoją następną wizytą.",
     "body3": "Działa niezależnie od tego, czy masz terapeutę w Theralink. Jeśli tak, to, co napiszesz, może dać mu łagodny kontekst. Jeśli nie, to po prostu tylko Twoje. prywatne miejsce, by odłożyć rzeczy na chwilę."
   },
-  "howItWorksClient": {
-    "eyebrow": "Jak to działa",
-    "headline": "Małe kroki, w dniach, kiedy ich potrzebujesz.",
-    "steps": {
-      "1": {
-        "title": "Śledź",
-        "body": "Kiedy robi się głośno, dwie minuty, jedno dotknięcie i to wychodzi z Twojej głowy, zamiast tam utykać. Nie musisz nic pisać."
-      },
-      "2": {
-        "title": "Zarządzaj",
-        "body": "Theralink zamienia to, co właśnie nazwałeś/aś, w kilka małych kroków, dopasowanych do dnia, który naprawdę masz, a nie do tego, który zaplanowałeś/aś."
-      },
-      "3": {
-        "title": "Rozwijaj się",
-        "body": "Wzorce, których nie widziałeś/aś z perspektywy pojedynczego dnia. Postępy, a w końcu słowa, by je opisać. Twoje, by zachować, Twoje, by podzielić się tylko wtedy, gdy zechcesz."
-      },
-      "4": {
-        "title": "Poczuj się lepiej",
-        "body": "Nie od razu i nie każdego dnia. Ale stopniowo to, co niesiesz, staje się łatwiejsze do udźwignięcia, a czasem, w pełni lżejsze."
-      }
-    }
-  },
   "privacy": {
     "eyebrow": "Prywatność od podstaw",
     "headlineA": "To, co piszesz,",
@@ -243,88 +221,6 @@
     "signUp": "Zarejestruj się",
     "faq": "FAQ"
   },
-  "featuresGrid": {
-    "headingLead": "Co się zmienia, gdy korzystasz z",
-    "subheading": "Lepsze rezultaty dla Twoich klientów, bez zwiększania obciążenia administracyjnego.",
-    "items": {
-      "keepWorking": {
-        "title": "Klienci pracują nad sobą między sesjami",
-        "body": "Refleksje, dziennik i prowadzone narzędzia sprawiają, że postępy trwają nawet przez sześć dni, gdy ich nie widzisz."
-      },
-      "walkInKnowing": {
-        "title": "Zaczynasz sesję, już wiedząc",
-        "body": "Krótki, czytelny obraz tego, jak naprawdę minęły dwa tygodnie, bez zgadywania, bez dziesięciominutowego nadrabiania zaległości."
-      },
-      "fewerAdminHours": {
-        "title": "Mniej godzin na administrację",
-        "body": "Notatki, zadania, harmonogram i kartoteki klientów w jednym miejscu, dzięki czemu Twoje wieczory pozostają Twoje."
-      },
-      "fewerClientsDrift": {
-        "title": "Mniej klientów odpada",
-        "body": "Delikatny kontakt między spotkaniami utrzymuje zaangażowanie klientów, co przekłada się na bardziej regularną frekwencję."
-      },
-      "newClientsFindYou": {
-        "title": "Nowi klienci Cię znajdują",
-        "body": "Profesjonalny profil stawia Cię przed osobami aktywnie szukającymi terapeuty, na Twoich warunkach."
-      }
-    },
-    "headingEmphasis": "Theralink"
-  },
-  "finalCtaDark": {
-    "headingLead": "Dołącz do terapeutów zapewniających",
-    "headingEmphasis": "bardziej połączoną opiekę.",
-    "body": "Theralink jest tworzony wspólnie z terapeutami, dla terapeutów, i stale udoskonalany w oparciu o rzeczywistą praktykę kliniczną. Dołącz do platformy zaprojektowanej, aby pomóc Ci wzmacniać relacje z klientami, zmniejszyć obciążenie administracyjne i ułatwić osobom szukającym terapii odnalezienie Cię i nawiązanie kontaktu.",
-    "cta": "Utwórz konto terapeuty →",
-    "trustLine": "Bezpłatny start · Karta kredytowa niewymagana"
-  },
-  "heroPreviewCards": {
-    "therapist": {
-      "ariaLabel": "Podgląd panelu terapeuty Theralink pokazujący listę klientów, dzisiejsze sesje i alert",
-      "dateEyebrow": "DZISIAJ · WT 4 CZE",
-      "greeting": "Dzień dobry,",
-      "name": "Dr Reeves",
-      "sessionsAlertLine": "2 sesje dzisiaj · 1 alert",
-      "statActiveLabel": "Aktywni",
-      "statActiveSub": "wszyscy zaangażowani",
-      "statTodayLabel": "Dzisiaj",
-      "statTodaySub": "następna 14:00",
-      "statCheckInsLabel": "Check-iny",
-      "statCheckInsSub": "w tym tygodniu",
-      "statAvgMoodLabel": "Śr. nastrój",
-      "statAvgMoodSub": "↓ od ostatniego",
-      "stressFlag": "Wysoki stres zgłoszony we wtorek",
-      "clientName": "Amara Osei"
-    },
-    "client": {
-      "ariaLabel": "Podgląd aplikacji Theralink pokazujący poranne powitanie, tygodniową serię check-inów oraz szybki selektor nastroju",
-      "dateEyebrow": "NIEDZIELA · 30 SIERPNIA",
-      "greeting": "Dzień dobry",
-      "slowDownLine": "Tu możemy pozwolić, by wszystko zwolniło.",
-      "checkedInPrefix": "Zrobiłeś/aś check-in",
-      "checkedInSuffix": "razy w tym tygodniu",
-      "quickCheckInEyebrow": "SZYBKI CHECK-IN",
-      "quickCheckInQuestion": "Jak się teraz czujesz?",
-      "privacyNote": "Zapisane prywatnie. Należy do Ciebie, udostępnisz tylko wtedy, gdy zechcesz.",
-      "faceRough": "Naprawdę się zmagam",
-      "faceLow": "Zmagam się",
-      "faceOkay": "W porządku",
-      "faceGood": "Całkiem dobrze",
-      "faceGreat": "Dobrze"
-    }
-  },
-  "existingClientsSection": {
-    "headingLead": "Kontynuuj wspieranie swoich",
-    "headingEmphasis": "obecnych klientów",
-    "body1": "Terapia nie kończy się wraz z sesją, a jednak wiele z tego, co dzieje się między spotkaniami, pozostaje niewidoczne.",
-    "body2": "Theralink pomaga kontynuować terapię między sesjami, umożliwiając klientom pozostanie zaangażowanymi, wspieranymi i odpowiedzialnymi przez całą ich drogę. Jako terapeuta zyskujesz cenny wgląd w postępy swoich klientów przed każdą sesją, co pozwala zapewnić bardziej świadomą, spersonalizowaną opiekę przy mniejszym czasie poświęcanym na nadrabianie zaległości.",
-    "benefits": {
-      "reflectionsJournaling": "Bezpieczne refleksje i dziennik klienta",
-      "aiSupportedCare": "Opieka między sesjami wspierana przez AI",
-      "sessionPrep": "Lepsze przygotowanie do sesji",
-      "lessAdmin": "Mniej pracy administracyjnej",
-      "moreInformedSessions": "Lepiej przygotowane sesje terapeutyczne"
-    }
-  },
   "discoverabilitySection": {
     "headingLead": "Daj się odnaleźć",
     "headingEmphasis": "osoby szukające terapii",
@@ -337,87 +233,6 @@
       "fees": "Twoje stawki"
     },
     "closing": "Theralink pomaga zniwelować dystans między osobami szukającymi wsparcia a terapeutami gotowymi do pomocy."
-  },
-  "therapistHowItWorksSection": {
-    "eyebrow": "Jak to działa",
-    "headingLead": "Pięć kroków do",
-    "headingEmphasis": "połączonej opieki",
-    "steps": {
-      "createProfile": "Utwórz swój profil terapeuty.",
-      "inviteClients": "Zaproś swoich obecnych klientów do połączenia.",
-      "receiveUpdates": "Otrzymuj bezpieczne aktualizacje i refleksje między sesjami.",
-      "beDiscovered": "Daj się odnaleźć osobom szukającym terapii.",
-      "deliverCare": "Zapewnij bardziej świadomą, ciągłą opiekę."
-    }
-  },
-  "internationalBand": {
-    "heading": "Dostępny na całym świecie",
-    "body": "Theralink jest dostępny dla terapeutów i klientów na całym świecie. Ty decydujesz, z jakimi krajami chcesz współpracować, czy oferujesz terapię online, czy stacjonarną, i kogo przyjmujesz jako klientów."
-  },
-  "trustGovernance": {
-    "eyebrow": "Zaufanie i nadzór kliniczny",
-    "headingLead": "Zbudowany, by wytrzymać",
-    "headingEmphasis": "profesjonalną weryfikację",
-    "items": {
-      "evidenceInformed": {
-        "title": "Oparte na dowodach naukowych od podstaw",
-        "body": "Narzędzia czerpią z CBT, ACT, DBT i praktyki uważności, a także zwalidowanych miar, takich jak PHQ-9, GAD-7 i DASS-21.",
-        "cta": "Przeczytaj o dowodach klinicznych"
-      },
-      "aiAssists": {
-        "title": "AI, która wspiera, a nigdy nie decyduje",
-        "body": "AI podsumowuje i podpowiada. Nie diagnozuje, nie leczy ani nie podejmuje decyzji klinicznych. Odpowiedzialność kliniczna pozostaje po Twojej stronie.",
-        "cta": "Zobacz, jak wykorzystywana jest AI"
-      },
-      "security": {
-        "title": "Bezpieczeństwo i poufność",
-        "body": "Szyfrowanie w tranzycie i w spoczynku, kontrola dostępu na poziomie wiersza oraz jasna własność danych dla każdej kartoteki klienta.",
-        "cta": "Przejrzyj bezpieczeństwo i prywatność"
-      }
-    },
-    "disclaimer": "Theralink wspiera terapię. Nie zastępuje osądu klinicznego i nie jest usługą ratunkową ani kryzysową.",
-    "visitTrustCentre": "Odwiedź Centrum zaufania"
-  },
-  "finalCtaClientCard": {
-    "headingLead": "Spokojniejsze miejsce na dni",
-    "headingEmphasis": "pomiędzy",
-    "sub": "Rozpocznij swoją prywatną przestrzeń. Zajmuje to mniej niż dwie minuty.",
-    "cta": "Zacznij z Theralink →",
-    "signInLink": "Masz już konto? Zaloguj się",
-    "trustLine": "Bezpłatny start · Karta kredytowa niewymagana · Korzystaj samodzielnie lub połącz się z terapeutą, jeśli to dostępne"
-  },
-  "whatItIsSupport": {
-    "eyebrow": "Dla mnie",
-    "headingLead": "Potrzebuję",
-    "headingEmphasis": "wsparcia",
-    "subheading": "Nie musisz być w terapii, aby korzystać z Theralink. Wystarczy, że jesteś osobą, która coś nosi w sobie i chce mieć spokojniejsze miejsce niż własna głowa, by to odłożyć.",
-    "quote": "„Jeśli masz terapeutę, możesz go połączyć. Jeśli nie masz, to też jest w porządku.”",
-    "bullets": {
-      "daysStopBlurring": {
-        "title": "Praktyczne narzędzia na prawdziwe chwile",
-        "body": "ćwiczenia z przewodnikiem oparte na CBT, ACT i DBT na lęk, przytłoczenie, obniżony nastrój i stres."
-      },
-      "noticePatterns": {
-        "title": "Programy z przewodnikiem i materiały",
-        "body": "uporządkowane ścieżki i teksty, które krok po kroku budują umiejętności, w Twoim tempie."
-      },
-      "hardMomentsSomewhere": {
-        "title": "Trudne chwile mają dokąd trafić",
-        "body": "krótkie, prowadzone resety na spiralowanie, przytłoczenie, złość, żałobę, odrętwienie lub potrzebę uziemienia."
-      },
-      "notAlone": {
-        "title": "Profesjonalne wsparcie, gdy go chcesz",
-        "body": "znajdź terapeutę albo połącz się z tym, do którego już chodzisz, aby opieka trwała między sesjami."
-      },
-      "startToFeelBetter": {
-        "title": "Zaczynasz czuć się lepiej",
-        "body": "nie od razu, nie każdego dnia, ale stopniowo stabilniej i z czasem coraz bardziej jak Ty sam/a."
-      },
-      "supportTapAway": {
-        "title": "Wsparcie jest zawsze o jedno dotknięcie",
-        "body": "Zasoby kryzysowe dla Twojego kraju, dostępne, gdy ich potrzebujesz."
-      }
-    }
   },
   "trustCentre": {
     "meta": {
@@ -496,25 +311,6 @@
     "askTitle": "Pytania o Twoje dane?",
     "askBody": "Napisz do nas, a odpowiemy."
   },
-  "editorialHero": {
-    "sectionHeading": "System operacyjny dla nowoczesnej opieki nad zdrowiem psychicznym",
-    "audienceAriaLabel": "Wybierz grupę odbiorców. stuknij zakładkę, aby przełączyć",
-    "audienceTherapist": "Jestem terapeutą",
-    "audienceClient": "Chcę poprawić swoje samopoczucie",
-    "headlineClient": "Wsparcie dobrostanu psychicznego, <1>zawsze pod ręką</1>.",
-    "headlineTherapist": "<1>Wspieraj</1> swoich klientów. <2>Uprość</2> swoją praktykę. <3>Zwiększ</3> swój zasięg.",
-    "sublineClient": "Praktyczne narzędzia terapeutyczne, programy z przewodnikiem, materiały do samopomocy i dostęp do profesjonalnego wsparcia, połączone w jednym prywatnym miejscu.",
-    "sublineTherapist": "Pozostań w kontakcie ze swoimi klientami między sesjami, ogranicz formalności i ułatw nowym klientom znalezienie Ciebie.",
-    "ctaTherapist": "Załóż konto terapeuty →",
-    "ctaClient": "Rozpocznij swoją drogę do dobrego samopoczucia →",
-    "findProfessionalSupport": "Znajdź profesjonalne wsparcie",
-    "signInToAccount": "Zaloguj się do swojego konta",
-    "trustPrivate": "Prywatne i bezpieczne",
-    "trustFree": "Bezpłatnie, bez karty kredytowej",
-    "trustAvailable": "Dostępne na całym świecie",
-    "chooseOne": "Wybierz jedno na początek",
-    "audienceOrganisation": "Dla organizacji"
-  },
   "organisationsPage": {
     "metaTitle": "Theralink dla organizacji",
     "metaDescription": "Prywatne, ustrukturyzowane wsparcie dobrostanu psychicznego dla uczelni i miejsc pracy, powiązane z profesjonalną opieką.",
@@ -528,46 +324,6 @@
       "headingA": "Wsparcie dobrostanu, z którego Twoi ludzie",
       "headingB": "naprawdę będą korzystać.",
       "notEmergency": "Theralink nie jest usługą ratunkową. Członkowie zawsze widzą lokalne telefony zaufania."
-    }
-  },
-  "photoShowcase": {
-    "client": {
-      "eyebrow": "Wsparcie w tym, z czym się mierzysz",
-      "title": "Zacznij od tego, co dziś jest dla Ciebie ważne"
-    },
-    "therapist": {
-      "eyebrow": "Stworzone wokół Twojej praktyki",
-      "title": "Mniej administracji. Więcej pracy, do której się szkoliłeś."
-    },
-    "tiles": {
-      "anxiety": {
-        "title": "Lęk i panika",
-        "body": "Prowadzone kroki, by uspokoić oddech i ciało."
-      },
-      "sleep": {
-        "title": "Sen",
-        "body": "Wycisz się, gdy umysł nie chce się wyłączyć."
-      },
-      "lowMood": {
-        "title": "Obniżony nastrój",
-        "body": "Małe, praktyczne działania na ciężkie dni."
-      },
-      "burnout": {
-        "title": "Stres i wypalenie",
-        "body": "Programy, które pomagają odzyskać energię."
-      },
-      "between": {
-        "title": "Wsparcie między sesjami",
-        "body": "Zadawaj zadania i zobacz, co klienci wykonują."
-      },
-      "prep": {
-        "title": "Przychodź przygotowany",
-        "body": "Check-iny i notatki podsumowane przed każdą sesją."
-      },
-      "discover": {
-        "title": "Daj się znaleźć",
-        "body": "Publiczny profil, dzięki któremu znajdą Cię nowi klienci."
-      }
     }
   },
   "clientLanding": {

@@ -548,12 +548,6 @@
       "resendFailedTitle": "Enweghị ike izipughachi"
     }
   },
-  "tourReplayCard": {
-    "title": "Njem ngwaahịa",
-    "therapistDescription": "Nduzi gafere console gị: ndị ahịa, arịrịọ, nnọkọ, ndetu, ọrụ e nyere na ịchọpụta gị.",
-    "clientDescription": "Nduzi gafere Theralink: nnyocha, Thera, akụrụngwa gị, ụzọ nduzi na ọganihu.",
-    "cta": "Megharịa njem ahụ ọzọ"
-  },
   "twoStepVerificationCard": {
     "title": "Nkwenye nzọụkwụ abụọ",
     "description": "Tinye koodu ọzọ si na ngwa nkwenye na nbanye ọ bụla. A na-akwado ya ike maka akaụntụ onye nduzi.",

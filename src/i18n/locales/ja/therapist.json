@@ -1433,18 +1433,6 @@
     "addExample": "サンプルクライアントを追加",
     "browseConsole": "コンソールを見て回る"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "無料",
-      "starter": "スターター",
-      "pro": "プロ",
-      "enterprise": "エンタープライズ"
-    },
-    "customPrice": "カスタム",
-    "redirecting": "移動しています...",
-    "upgradeToTier": "{{tier}}にアップグレード",
-    "upgradeBody": "現在<strong>{{current}}</strong>プランをご利用中です。この機能を使うには<strong>{{target}}</strong>にアップグレードしてください。"
-  },
   "therapistInsightsView": {
     "title": "インサイト",
     "subtitle": "Theraが担当中のクライアントから気づいたことです。ワンタップで非公開のメモとして記録できます。",
@@ -2039,10 +2027,6 @@
     "bookFor": "どなたのセッションですか？",
     "bookForBody": "クライアントを選んでから、日付と時間を選んでください。",
     "bookNoClients": "セッションを予約するには、先にクライアントを一覧に追加する必要があります。"
-  },
-  "sessionSavingsCard": {
-    "footer": "このダイジェストを読むことは、セッション開始時に<1>約{{minutes}}分の時間短縮</1>になります。",
-    "hero": "セラピストは、クライアントに状況の説明を求める代わりにTheralinkの事前ダイジェストを読むことで、セッションごとに<1>約10〜15分</1>を節約しています。"
   },
   "therapistDataExportCard": {
     "downloadMyData": "自分のデータをダウンロード",

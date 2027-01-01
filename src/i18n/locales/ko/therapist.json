@@ -1434,18 +1434,6 @@
     "addExample": "예시 내담자 추가",
     "browseConsole": "콘솔 둘러보기"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "무료",
-      "starter": "스타터",
-      "pro": "프로",
-      "enterprise": "엔터프라이즈"
-    },
-    "customPrice": "맞춤 가격",
-    "redirecting": "이동하는 중...",
-    "upgradeToTier": "{{tier}}(으)로 업그레이드",
-    "upgradeBody": "현재 <strong>{{current}}</strong> 플랜을 이용 중입니다. 이 기능을 사용하려면 <strong>{{target}}</strong>(으)로 업그레이드하세요."
-  },
   "therapistInsightsView": {
     "title": "인사이트",
     "subtitle": "Thera가 담당 내담자 전반에서 포착한 신호입니다. 한 번의 탭으로 비공개 메모에 기록할 수 있습니다.",
@@ -2040,10 +2028,6 @@
     "bookFor": "누구를 위한 세션인가요?",
     "bookForBody": "내담자를 고른 다음 날짜와 시간을 선택하세요.",
     "bookNoClients": "세션을 예약하려면 먼저 목록에 내담자가 있어야 해요."
-  },
-  "sessionSavingsCard": {
-    "footer": "이 요약을 읽으면 세션 시작 시 <1>약 {{minutes}}분 절약</1>됩니다.",
-    "hero": "치료사들은 내담자에게 다시 설명해 달라고 요청하는 대신 Theralink의 세션 전 요약을 읽음으로써 세션당 <1>약 10~15분</1>을 절약합니다."
   },
   "therapistDataExportCard": {
     "downloadMyData": "내 데이터 다운로드",

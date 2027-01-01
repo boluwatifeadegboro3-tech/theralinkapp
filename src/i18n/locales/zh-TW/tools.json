@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "衝動衝浪計時器",
     "activeTitle": "衝動衝浪中",
-    "description": "衝動會在大約 15 到 20 分鐘內升起又消退。順著浪潮走，而不是照著做。",
     "whatUrge": "你正在經歷什麼樣的衝動？",
     "urgePlaceholder": "例如：想喝酒的衝動、想刷手機的衝動、想自我隔離的衝動……",
-    "howIntenseNow": "它現在有多強烈？（{{intensity}}/10）",
-    "barelyNoticeable": "0：幾乎察覺不到",
-    "overwhelming": "10：難以承受",
-    "howItWorksLabel": "衝動衝浪的原理：",
     "howItWorksDesc": "像看海浪一樣觀察衝動，不對抗也不屈服。每 3 分鐘會出現一次提示。大多數衝動在 15 分鐘內緩和。",
     "startSurf": "開始 15 分鐘的衝動衝浪",
     "pause": "暫停",
     "resume": "繼續",
     "endEarly": "提前結束",
-    "postRateTitle": "浪過之後——這股衝動現在有多強烈？",
-    "surfedFor": "你堅持了 {{time}}，現在為你的衝動強度打分。",
-    "gone": "0：已經消失",
-    "moveSlider": "拖動滑塊，為你現在的感受打分。",
-    "saveFinish": "儲存並完成",
-    "saving": "正在儲存…",
     "surfedTheWave": "你成功渡過了這股浪潮。",
-    "intensityDropped": "衝動下降了 {{points}} 分。你撐過來了。",
     "stayedWithDiscomfort": "你與這份不適共處，而沒有付諸行動，這正是這項練習的核心。",
     "startNewSession": "開始新的練習",
     "toastSaved": "練習已儲存，做得很好",
@@ -2245,12 +2233,7 @@
       "p3": "不加評判地觀察這股衝動，它只是一條資訊，不是一道命令。",
       "p4": "你已經過了一半時間。許多衝動會在 5-10 分鐘之間達到頂峰，留意它是否正在發生變化。",
       "p5": "你不等於你的衝動。感受和行動之間有空間。"
-    },
-    "howToSteps": [
-      "留意衝動，但不照著做。",
-      "看著它像海浪一樣升起、到頂，再退去。",
-      "待在當下。大多數衝動的最高強度約在 15 分鐘內消退。"
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "保持正軌計畫",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "按你正在經歷的瀏覽",
-    "intro": "選擇一個主題，看看從哪裡開始、哪些練習合適。",
-    "startNow": "從引導時刻開始",
-    "alsoHelps": "合適的練習",
-    "topics": {
-      "anxiety": "焦慮與壓力",
-      "low": "情緒低落",
-      "overthinking": "想太多",
-      "grounding": "創傷後的穩定練習",
-      "grief": "悲傷與失去",
-      "sleep": "睡眠",
-      "burnout": "工作倦怠"
-    },
-    "all": "全部"
   },
   "guide": {
     "readMore": "閱讀知識庫指南：{{title}}"

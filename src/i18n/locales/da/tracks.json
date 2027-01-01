@@ -222,12 +222,6 @@
     "showingUpCounts": "At møde op tæller. Du gjorde arbejdet.",
     "joinCircle": "Deltag i {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Fortæl os, hvad du går igennem lige nu",
-    "placeholder": "For eksempel: Jeg vågner altid med rædsel for arbejdet",
-    "emptyText": "Intet matchede endnu de ord. Prøv at navngive følelsen, som anspændt, sørgende eller udbrændt.",
-    "openLabel": "Åbn dette forløb"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} af {{total}} moduler"
   },

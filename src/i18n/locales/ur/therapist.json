@@ -1418,18 +1418,6 @@
     "addExample": "مثالی کلائنٹ شامل کریں",
     "browseConsole": "کنسول دیکھیں"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "مفت",
-      "starter": "اسٹارٹر",
-      "pro": "پرو",
-      "enterprise": "انٹرپرائز"
-    },
-    "customPrice": "اپنی مرضی کا",
-    "redirecting": "ری ڈائریکٹ ہو رہا ہے...",
-    "upgradeToTier": "{{tier}} میں اپ گریڈ کریں",
-    "upgradeBody": "آپ <strong>{{current}}</strong> پلان پر ہیں۔ اس خصوصیت کو کھولنے کے لیے <strong>{{target}}</strong> میں اپ گریڈ کریں۔"
-  },
   "therapistInsightsView": {
     "title": "بصیرتیں",
     "subtitle": "وہ اشارے جو Thera نے آپ کی فعال کلائنٹ لسٹ میں محسوس کیے ہیں۔ ایک ٹیپ میں کسی کو نجی نوٹ کے طور پر فائل کریں۔",
@@ -2024,10 +2012,6 @@
     "bookFor": "سیشن کس کے لیے ہے؟",
     "bookForBody": "کلائنٹ چنیں، پھر تاریخ اور وقت چنیں۔",
     "bookNoClients": "سیشن بک کرنے سے پہلے آپ کی فہرست میں کلائنٹ ہونا ضروری ہے۔"
-  },
-  "sessionSavingsCard": {
-    "footer": "اس خلاصے کو پڑھنا = آپ کے سیشن کے آغاز میں <1>~{{minutes}} منٹ کی بچت</1>۔",
-    "hero": "معالجین کلائنٹس سے دوبارہ تفصیل بتانے کے بجائے Theralink کا 'آپ کے سیشن سے پہلے' خلاصہ پڑھ کر فی سیشن <1>~10–15 منٹ</1> بچاتے ہیں۔"
   },
   "therapistDataExportCard": {
     "downloadMyData": "میرا ڈیٹا ڈاؤن لوڈ کریں",

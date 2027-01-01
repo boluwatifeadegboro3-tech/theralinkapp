@@ -9,7 +9,6 @@
     "flagResolvedDescription": "Η σήμανση κινδύνου επισημάνθηκε ως επιλυμένη.",
     "genericError": "Σφάλμα",
     "failedToResolveFlag": "Αποτυχία επίλυσης σήμανσης.",
-    "failedToAddStrike": "Αποτυχία προσθήκης προειδοποίησης.",
     "alreadyObserving": "Ήδη σε παρατήρηση",
     "alreadyObservingDescription": "Είστε ήδη παρατηρητής σε αυτόν τον κύκλο.",
     "joinedAsObserver": "Συμμετοχή ως παρατηρητής",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Χρήστης",
-    "confirmTitle": "Προσθήκη Προειδοποίησης",
-    "confirmDescription": "Είστε σίγουροι ότι θέλετε να προσθέσετε μια προειδοποίηση στον/στην {{name}}; Αυτή τη στιγμή έχει {{count}} προειδοποίηση/εις.",
     "cancel": "Ακύρωση",
     "adding": "Προσθήκη..."
   }

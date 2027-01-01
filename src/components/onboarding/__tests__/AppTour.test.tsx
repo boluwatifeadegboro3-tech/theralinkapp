@@ -170,8 +170,8 @@ describe("AppTour", () => {
       return builder;
     });
 
-    // Stands in for the real "Retake tour" triggers (TourReplayCard,
-    // TherapistSettingsView), which navigate to `?tour=1` on a page AppTour
+    // Stands in for the real "Retake tour" triggers
+    // (TherapistSettingsView), which navigate to `?tour=1` on a page AppTour
     // is already mounted on — in the real app AppTour is mounted once at
     // the app root and never remounts, so this only passes if the ?tour=1
     // effect reacts to the URL changing, not just to the initial mount.

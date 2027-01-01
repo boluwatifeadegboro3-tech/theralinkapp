@@ -548,12 +548,6 @@
       "resendFailedTitle": "重新傳送失敗"
     }
   },
-  "tourReplayCard": {
-    "title": "產品導覽",
-    "therapistDescription": "瀏覽您的控制檯：客戶、請求、療程、筆記、任務分配以及如何被人發現。",
-    "clientDescription": "瀏覽 Theralink：簽到、Thera、您的工具、引導課程與進展。",
-    "cta": "再次進行產品導覽"
-  },
   "twoStepVerificationCard": {
     "title": "兩步驗證",
     "description": "每次登入時，透過身份驗證器應用新增額外的驗證碼。強烈建議治療師帳戶開啟此功能。",

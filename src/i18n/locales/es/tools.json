@@ -2140,26 +2140,14 @@
   "urgeSurfingTimer": {
     "title": "Temporizador de Surf de Impulsos",
     "activeTitle": "Surfeando el Impulso",
-    "description": "Los impulsos suben y pasan en unos 15 a 20 minutos. Surfea la ola en lugar de actuar según ella.",
     "whatUrge": "¿Qué impulso estás experimentando?",
     "urgePlaceholder": "ej. Impulso de beber, impulso de hacer scroll, impulso de aislarte…",
-    "howIntenseNow": "¿Qué tan intenso es ahora mismo? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Apenas perceptible",
-    "overwhelming": "10. Abrumador",
-    "howItWorksLabel": "Cómo funciona el surf de impulsos:",
     "howItWorksDesc": "Observa el impulso como una ola, sin luchar ni ceder. Cada 3 minutos aparece una indicación. La mayoría de los impulsos aflojan en 15 minutos.",
     "startSurf": "Iniciar surf de impulsos de 15 min",
     "pause": "Pausar",
     "resume": "Reanudar",
     "endEarly": "Terminar antes",
-    "postRateTitle": "Después de la ola. ¿qué tan intenso es el impulso ahora?",
-    "surfedFor": "Surfeaste durante {{time}}. Califica la intensidad de tu impulso ahora.",
-    "gone": "0. Desapareció",
-    "moveSlider": "Mueve el control deslizante para calificar cómo se siente ahora.",
-    "saveFinish": "Guardar y terminar",
-    "saving": "Guardando…",
     "surfedTheWave": "Surfeaste la ola.",
-    "intensityDropped": "El impulso bajó {{points}} puntos. Lo has superado.",
     "stayedWithDiscomfort": "Te quedaste con la incomodidad sin actuar sobre ella. Esa es la práctica.",
     "startNewSession": "Iniciar una nueva sesión",
     "toastSaved": "Sesión guardada. bien hecho",
@@ -2171,12 +2159,7 @@
       "p3": "Observa el impulso sin juzgarlo. Es información, no una orden.",
       "p4": "Ya pasaste la mitad. Muchos impulsos alcanzan su punto máximo entre 5 y 10 minutos. Nota si está cambiando.",
       "p5": "No eres tu impulso. Hay un espacio entre el sentimiento y la acción."
-    },
-    "howToSteps": [
-      "Observa el impulso sin actuar sobre él.",
-      "Mira cómo sube, alcanza su punto máximo y pasa como una ola.",
-      "Mantente presente — la mayoría de los impulsos pierden su intensidad máxima en unos 15 minutos."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Plan para mantener el rumbo",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Explora según lo que estás viviendo",
-    "intro": "Elige un tema para ver por dónde empezar y qué ejercicios encajan.",
-    "startNow": "Empieza con el momento guiado",
-    "alsoHelps": "Ejercicios que encajan",
-    "topics": {
-      "anxiety": "Ansiedad y estrés",
-      "low": "Ánimo bajo",
-      "overthinking": "Pensar demasiado",
-      "grounding": "Anclaje tras un trauma",
-      "grief": "Duelo y pérdida",
-      "sleep": "Sueño",
-      "burnout": "Agotamiento laboral"
-    },
-    "all": "Todos"
   },
   "guide": {
     "readMore": "Leer la guía de la Biblioteca: {{title}}"

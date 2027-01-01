@@ -9,7 +9,6 @@
     "flagResolvedDescription": "ঝুঁকি ফ্ল্যাগটি সমাধান হয়েছে বলে চিহ্নিত করা হয়েছে।",
     "genericError": "ত্রুটি",
     "failedToResolveFlag": "ফ্ল্যাগ সমাধান করতে ব্যর্থ হয়েছে।",
-    "failedToAddStrike": "স্ট্রাইক যুক্ত করতে ব্যর্থ হয়েছে।",
     "alreadyObserving": "ইতিমধ্যে পর্যবেক্ষণ করছেন",
     "alreadyObservingDescription": "আপনি ইতিমধ্যে এই সার্কেলে একজন পর্যবেক্ষক।",
     "joinedAsObserver": "পর্যবেক্ষক হিসেবে যুক্ত হয়েছেন",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "ব্যবহারকারী",
-    "confirmTitle": "স্ট্রাইক যুক্ত করুন",
-    "confirmDescription": "আপনি কি নিশ্চিত যে {{name}}-কে একটি স্ট্রাইক দিতে চান? তার বর্তমানে {{count}}টি স্ট্রাইক আছে।",
     "cancel": "বাতিল করুন",
     "adding": "যুক্ত করা হচ্ছে..."
   }

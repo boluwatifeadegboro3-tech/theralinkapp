@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "Trangsurfing-timer",
     "activeTitle": "Trangsurfing",
-    "description": "Trang stiger og går over på cirka 15 til 20 minutter. Rid bølgen af i stedet for at handle på den.",
     "whatUrge": "Hvilken trang oplever du?",
     "urgePlaceholder": "fx trang til at drikke, trang til at scrolle, trang til at isolere sig…",
-    "howIntenseNow": "Hvor intens er det lige nu? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Næsten umærkeligt",
-    "overwhelming": "10. Overvældende",
-    "howItWorksLabel": "Sådan virker trangsurfing:",
     "howItWorksDesc": "Betragt trangen som en bølge uden at kæmpe imod eller give efter. Der kommer en påmindelse hvert 3. minut. Det meste trang aftager inden for 15 minutter.",
     "startSurf": "Start 15-minutters trangsurfing",
     "pause": "Pause",
     "resume": "Genoptag",
     "endEarly": "Afslut tidligt",
-    "postRateTitle": "Efter bølgen. hvor intens er trangen nu?",
-    "surfedFor": "Du surfede i {{time}}. Vurdér din trangsintensitet nu.",
-    "gone": "0. Forsvundet",
-    "moveSlider": "Flyt skyderen for at vurdere, hvordan det føles nu.",
-    "saveFinish": "Gem og afslut",
-    "saving": "Gemmer…",
     "surfedTheWave": "Du surfede bølgen.",
-    "intensityDropped": "Trangen faldt {{points}} point. Du red den af.",
     "stayedWithDiscomfort": "Du blev med ubehaget uden at handle på det. Det er øvelsen.",
     "startNewSession": "Start en ny session",
     "toastSaved": "Session gemt. flot gjort",
@@ -2245,12 +2233,7 @@
       "p3": "Observér trangen uden at dømme den. Det er information, ikke en kommando.",
       "p4": "Du er forbi halvvejspunktet. Mange trange topper mellem 5-10 minutter. Læg mærke til, om den skifter.",
       "p5": "Du er ikke din trang. Der er et rum mellem følelsen og handlingen."
-    },
-    "howToSteps": [
-      "Læg mærke til trangen uden at handle på den.",
-      "Se den stige, toppe og passere som en bølge.",
-      "Forbliv til stede. De fleste trange taber deres topintensitet inden for omkring 15 minutter."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Plan for at holde kursen",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Gennemse efter, hvad du går igennem",
-    "intro": "Vælg et emne for at se, hvor du skal starte, og hvilke øvelser passer til det.",
-    "startNow": "Start med det guidede øjeblik",
-    "alsoHelps": "Øvelser, der passer",
-    "topics": {
-      "anxiety": "Angst og stress",
-      "low": "Nedtrykthed",
-      "overthinking": "Overtænkning",
-      "grounding": "Jordforbindelse efter traume",
-      "grief": "Sorg og tab",
-      "sleep": "Søvn",
-      "burnout": "Arbejdsudbrændthed"
-    },
-    "all": "Alle"
   },
   "guide": {
     "readMore": "Læs guiden i Bibliotek: {{title}}"

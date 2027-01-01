@@ -1,6 +1,4 @@
-// Shared user-context builder (server mirror).
-// Mirrors src/lib/userContext.ts. Both files must return the same shape so a
-// payload can round-trip client -> edge function unchanged.
+// Shared user-context builder.
 //
 // Callers pass a service-role or user-scoped Supabase client. Reads are
 // user-scoped by `userId`.

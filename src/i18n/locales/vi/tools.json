@@ -2140,26 +2140,14 @@
   "urgeSurfingTimer": {
     "title": "Đồng hồ Lướt qua Cơn thèm",
     "activeTitle": "Lướt qua Cơn thèm",
-    "description": "Cơn thôi thúc dâng lên rồi qua đi trong khoảng 15 đến 20 phút. Hãy lướt theo con sóng thay vì làm theo nó.",
     "whatUrge": "Bạn đang trải qua cơn thèm gì?",
     "urgePlaceholder": "ví dụ: thèm uống rượu, thèm lướt điện thoại, thèm thu mình lại…",
-    "howIntenseNow": "Mức độ mạnh yếu của nó ngay bây giờ là bao nhiêu? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Khó nhận thấy",
-    "overwhelming": "10. Choáng ngợp",
-    "howItWorksLabel": "Cách lướt qua cơn thèm hoạt động:",
     "howItWorksDesc": "Quan sát cơn thôi thúc như một con sóng, không chống lại cũng không đầu hàng. Cứ 3 phút có một lời nhắc. Phần lớn cơn thôi thúc dịu đi trong vòng 15 phút.",
     "startSurf": "Bắt đầu lướt cơn thèm 15 phút",
     "pause": "Tạm dừng",
     "resume": "Tiếp tục",
     "endEarly": "Kết thúc sớm",
-    "postRateTitle": "Sau con sóng. Cơn thèm mạnh yếu như thế nào bây giờ?",
-    "surfedFor": "Bạn đã lướt trong {{time}}. Hãy đánh giá cường độ cơn thèm ngay bây giờ.",
-    "gone": "0. Đã hết",
-    "moveSlider": "Di chuyển thanh trượt để đánh giá cảm giác hiện tại.",
-    "saveFinish": "Lưu & hoàn tất",
-    "saving": "Đang lưu…",
     "surfedTheWave": "Bạn đã lướt qua con sóng.",
-    "intensityDropped": "Cơn thôi thúc giảm {{points}} điểm. Bạn đã vượt qua nó.",
     "stayedWithDiscomfort": "Bạn đã ở lại với sự khó chịu mà không hành động theo nó. Đó chính là sự luyện tập.",
     "startNewSession": "Bắt đầu buổi luyện tập mới",
     "toastSaved": "Đã lưu buổi luyện tập. Làm tốt lắm",
@@ -2171,12 +2159,7 @@
       "p3": "Hãy quan sát cơn thèm mà không phán xét nó. Đó là thông tin, không phải mệnh lệnh.",
       "p4": "Bạn đã qua nửa chặng đường. Nhiều cơn thèm đạt đỉnh trong khoảng 5-10 phút. Hãy để ý xem nó có đang thay đổi không.",
       "p5": "Bạn không phải là cơn thôi thúc của mình. Giữa cảm xúc và hành động có một khoảng trống."
-    },
-    "howToSteps": [
-      "Nhận biết sự thôi thúc mà không hành động theo nó.",
-      "Quan sát nó dâng lên, đạt đỉnh và trôi qua như một con sóng.",
-      "Giữ sự hiện diện — hầu hết các cơn thôi thúc mất đi cường độ cao nhất trong khoảng 15 phút."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Kế hoạch giữ vững hướng đi",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Xem theo điều bạn đang trải qua",
-    "intro": "Chọn một chủ đề để biết nên bắt đầu từ đâu và bài tập nào phù hợp.",
-    "startNow": "Bắt đầu với khoảnh khắc có hướng dẫn",
-    "alsoHelps": "Bài tập phù hợp",
-    "topics": {
-      "anxiety": "Lo âu và căng thẳng",
-      "low": "Tâm trạng chán nản",
-      "overthinking": "Suy nghĩ quá nhiều",
-      "grounding": "Neo giữ sau sang chấn",
-      "grief": "Đau buồn và mất mát",
-      "sleep": "Giấc ngủ",
-      "burnout": "Kiệt sức vì công việc"
-    },
-    "all": "Tất cả"
   },
   "guide": {
     "readMore": "Đọc hướng dẫn trong Thư viện: {{title}}"

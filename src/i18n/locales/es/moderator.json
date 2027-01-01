@@ -16,7 +16,6 @@
     "flagResolvedDescription": "La alerta de riesgo ha sido marcada como resuelta.",
     "genericError": "Error",
     "failedToResolveFlag": "No se pudo resolver la alerta.",
-    "failedToAddStrike": "No se pudo añadir la amonestación.",
     "alreadyObserving": "Ya estás observando",
     "alreadyObservingDescription": "Ya eres observador/a en este círculo.",
     "joinedAsObserver": "Te uniste como observador/a",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Usuario",
-    "confirmTitle": "Añadir Amonestación",
-    "confirmDescription": "¿Estás seguro/a de que quieres añadir una amonestación a {{name}}? Actualmente tiene {{count}} amonestación(es).",
     "cancel": "Cancelar",
     "adding": "Añadiendo..."
   }

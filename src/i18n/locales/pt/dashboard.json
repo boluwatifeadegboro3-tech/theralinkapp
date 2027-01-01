@@ -1634,136 +1634,6 @@
     "subtitlePlain": "O que o Theralink lembra sobre você.",
     "editPlain": "Editar"
   },
-  "insightsPage": {
-    "pageTitle": "Seus Insights | Theralink",
-    "pageDescription": "Padrões que o Theralink percebeu nos seus próprios check-ins.",
-    "heading": "Seus insights",
-    "whatWeCanSee": "O que conseguimos ver",
-    "intro": "Tudo aqui vem dos seus próprios check-ins. Nada é um palpite, e nunca tiramos conclusões médicas — são padrões, não diagnósticos.",
-    "basedOn": "Baseado em {{count}} check-in",
-    "basedOn_plural": "Baseado em {{count}} check-ins",
-    "howWeKnow": "Como sabemos",
-    "notEnoughYet": "Ainda não é suficiente",
-    "notEnoughDescription": "Você tem {{count}} check-in até agora. Depois de mais alguns, podemos começar a descrever o que vemos — e depois de algumas semanas, padrões reais.",
-    "notEnoughDescription_plural": "Você tem {{count}} check-ins até agora. Depois de mais alguns, podemos começar a descrever o que vemos — e depois de algumas semanas, padrões reais.",
-    "checkInNow": "Fazer check-in agora",
-    "nothingNewTitle": "Nada de novo para relatar",
-    "nothingNewDescription": "Nada se destacou desta vez, e isso é um bom resultado. Preferimos não dizer nada a inventar algo.",
-    "earlyDays": "Início da jornada — são descrições simples, não padrões ainda. Os padrões começam a aparecer depois de cerca de sete check-ins.",
-    "seeChanges": "Veja como você está mudando ao longo do tempo",
-    "confidence": {
-      "early": "Padrão inicial",
-      "emerging": "Padrão emergente",
-      "consistent": "Padrão consistente",
-      "description": "Descrição"
-    },
-    "weekdays": {
-      "0": "domingo",
-      "1": "segunda-feira",
-      "2": "terça-feira",
-      "3": "quarta-feira",
-      "4": "quinta-feira",
-      "5": "sexta-feira",
-      "6": "sábado"
-    },
-    "groups": {
-      "baseline": {
-        "label": "Seu ponto de partida",
-        "blurb": "Onde as coisas costumam ficar para você."
-      },
-      "change": {
-        "label": "O que mudou",
-        "blurb": "Movimento grande o suficiente para valer a pena notar."
-      },
-      "pattern": {
-        "label": "Padrões",
-        "blurb": "Coisas que tendem a aparecer juntas."
-      },
-      "context": {
-        "label": "O que costuma estar presente",
-        "blurb": "Os temas que percorrem seus check-ins."
-      },
-      "helps": {
-        "label": "O que ajuda",
-        "blurb": "Aprendido com o que você nos contou depois."
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "Seu humor habitual",
-        "body": "Ao longo dos seus check-ins, seu humor costuma ficar em torno de {{value}} de 10.",
-        "evidence": "A média das {{count}} avaliações de humor que você registrou."
-      },
-      "baselineStress": {
-        "title": "Seu estresse habitual",
-        "body": "Seu estresse costuma ficar em torno de {{value}} de 10.",
-        "evidence": "A média das {{count}} avaliações de estresse que você registrou."
-      },
-      "baselineSleep": {
-        "title": "Seu sono habitual",
-        "body": "Você costuma avaliar seu sono em torno de {{value}} de 5.",
-        "evidence": "A média das {{count}} respostas sobre o sono que você registrou."
-      },
-      "change": {
-        "evidence": "Comparando seus últimos {{recentCount}} check-ins com os {{earlierCount}} anteriores.",
-        "mood": {
-          "title": "O humor mudou",
-          "better": "Seu humor tem estado melhor recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos.",
-          "harder": "Seu humor tem estado mais difícil recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos."
-        },
-        "stress": {
-          "title": "O estresse mudou",
-          "better": "Seu estresse tem estado melhor recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos.",
-          "harder": "Seu estresse tem estado mais difícil recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos."
-        },
-        "sleep": {
-          "title": "O sono mudou",
-          "better": "Seu sono tem estado melhor recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos.",
-          "harder": "Seu sono tem estado mais difícil recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos."
-        },
-        "energy": {
-          "title": "A energia mudou",
-          "better": "Sua energia tem estado melhor recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos.",
-          "harder": "Sua energia tem estado mais difícil recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos."
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "{{day}}s tendem a ser mais pesados",
-        "weekdayBody": "Seu estresse tende a ser mais alto às {{day}}s (cerca de {{value}}) do que em um dia típico (cerca de {{base}}).",
-        "weekdayEvidence": "Baseado em {{count}} check-ins de {{day}} comparados com sua média geral.",
-        "sleepMoodTitle": "Um sono melhor aparece junto com dias melhores",
-        "sleepMoodBody": "Nos dias em que você avalia melhor o seu sono, seu humor também tende a ser melhor.",
-        "sleepMoodEvidence": "Baseado em {{count}} check-ins em que você registrou tanto o sono quanto o humor.",
-        "stressEnergyTitle": "Um estresse mais alto aparece junto com menos energia",
-        "stressEnergyBody": "Quando seu estresse está mais alto, sua energia tende a estar mais baixa no mesmo dia.",
-        "stressEnergyEvidence": "Baseado em {{count}} check-ins em que você registrou tanto o estresse quanto a energia."
-      },
-      "context": {
-        "feelingsTitle": "O que aparece com mais frequência",
-        "feelingsBodySingle": "Isto é o que mais aparece nos seus check-ins: {{list}}.",
-        "feelingsBodyMultiple": "Estes são os que mais aparecem nos seus check-ins: {{list}}.",
-        "feelingsEvidenceItem": "{{tag}} em {{count}} de {{total}} check-ins",
-        "askTitle": "O que você mais costuma pedir",
-        "askBody": "Quando você faz check-in, você mais diz que o que ajudaria é: {{answer}}.",
-        "askEvidence": "Você escolheu isso em {{count}} dos seus check-ins."
-      },
-      "helps": {
-        "feedbackTitle": "Como os passos sugeridos funcionam",
-        "feedbackBodyPositive": "Você disse que um passo sugerido ajudou em {{helpful}} das {{answered}} vezes que nos contou.",
-        "feedbackBodyMixed": "Os passos sugeridos ajudaram {{helpful}} das {{answered}} vezes que nos contou — vale a pena tentar outros diferentes.",
-        "feedbackEvidence": "Baseado nas suas respostas a \"como você se sente agora?\" depois de um check-in.",
-        "categoryTitle": "O tipo de passo que você realmente termina",
-        "categoryBody": "Você tende a concluir principalmente os passos de {{category}}.",
-        "categoryEvidence": "Você completou {{done}} dos {{total}} passos de {{category}} no seu foco diário."
-      }
-    }
-  },
-  "therapistSuggestionCard": {
-    "defaultTherapistName": "Seu terapeuta",
-    "suggestedForYou": "sugeriu isso para você",
-    "open": "Abrir",
-    "markDone": "Marcar como concluído"
-  },
   "pendingInvitationsCard": {
     "title_one": "Você tem um convite de terapeuta",
     "title_other": "{{count}} convites de terapeuta",
@@ -1788,66 +1658,6 @@
     "saving": "Salvando…",
     "updateRating": "Atualizar avaliação",
     "submitRating": "Enviar avaliação"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "Uma nota de {{name}}",
-    "defaultTherapistName": "seu terapeuta",
-    "gotIt": "Entendi"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "Apoio do dia a dia",
-    "tiles": {
-      "check-in": {
-        "label": "Check-in",
-        "description": "Registre como você está agora"
-      },
-      "check-in-history": {
-        "label": "Histórico",
-        "description": "Reveja check-ins anteriores"
-      },
-      "journal": {
-        "label": "Diário",
-        "description": "Escreva o que estiver em sua mente"
-      },
-      "evening-ritual": {
-        "label": "Fechar o dia",
-        "description": "Ritual noturno de 2 minutos"
-      },
-      "regulate": {
-        "label": "Regular emoções",
-        "description": "Respiração e aterramento"
-      },
-      "cold-reset": {
-        "label": "Reinício com frio",
-        "description": "Reinício fisiológico de 30 segundos"
-      },
-      "thera": {
-        "label": "Conversar com a Thera",
-        "description": "Companheiro de IA 24 horas"
-      },
-      "toolkit": {
-        "label": "Kit de Ferramentas",
-        "description": "Exercícios e habilidades de enfrentamento baseados em evidências"
-      },
-      "find-therapist": {
-        "label": "Encontrar um Terapeuta",
-        "description": "Explore profissionais verificados"
-      },
-      "circles": {
-        "label": "Círculos de Apoio",
-        "description": "Conecte-se com outras pessoas passando pelo mesmo"
-      },
-      "library": {
-        "label": "Biblioteca",
-        "description": "Leituras e programas mais longos, sob demanda."
-      }
-    },
-    "focusTile": {
-      "dayProgress": "Dia {{day}} de {{total}} · passos de hoje",
-      "myFocus": "Meu foco: {{area}}",
-      "pickArea": "Escolha uma área e receba um plano com um cronograma.",
-      "setFocus": "Definir um foco"
-    }
   },
   "carryingManagerDialog": {
     "title": "O que você está carregando",
@@ -1931,107 +1741,6 @@
     "afternoon": "Um minuto de calma aqui já conta.",
     "evening": "Como quer que tenha sido o dia, você pode deixá-lo aqui."
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "Dispensar aviso de lembrete",
-    "enabledToastTitle": "Lembretes ativados",
-    "enabledToastDescription": "Um lembrete gentil por dia, no horário que você pode alterar nas configurações.",
-    "title": "Quer um lembrete diário?",
-    "description": "Você tem feito check-in regularmente. Podemos enviar um lembrete discreto por dia — e nada mais, a menos que você peça.",
-    "turnOn": "Ativar lembretes",
-    "notNow": "Agora não"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "Check-in rápido",
-    "faces": {
-      "rough": "Difícil",
-      "low": "Baixo",
-      "okay": "Ok",
-      "good": "Bom",
-      "great": "Ótimo"
-    },
-    "topics": {
-      "work": "Trabalho",
-      "sleep": "Sono",
-      "people": "Pessoas",
-      "money": "Dinheiro",
-      "health": "Saúde",
-      "nothingSpecific": "Nada específico"
-    },
-    "moodPrompt": "Como você está agora?",
-    "mindPrompt": "O que está em sua mente?",
-    "chooseAtLeastOne": "Escolha pelo menos uma opção",
-    "removeTopic": "Remover {{tag}}",
-    "addYourOwn": "Adicione o seu",
-    "addYourOwnTopicAriaLabel": "Adicione seu próprio tópico",
-    "sleepQuestion": "Como você dormiu?",
-    "sleepHint": "Mais alto = sono melhor",
-    "sleepOptions": [
-      "Muito ruim",
-      "Ruim",
-      "Ok",
-      "Bom",
-      "Ótimo"
-    ],
-    "energyQuestion": "Energia agora",
-    "energyHint": "Mais alto = mais energia",
-    "energyOptions": [
-      "Vazio",
-      "Baixa",
-      "Estável",
-      "Alta",
-      "Cheio"
-    ],
-    "saving": "Salvando…",
-    "logIt": "Registrar",
-    "exploreFurther": "Quer explorar isso mais a fundo?",
-    "exploreFurtherBody": "Um check-in completo reúne mais detalhes e dá ao seu Progresso um panorama mais claro ao longo do tempo.",
-    "startFullCheckIn": "Iniciar check-in completo",
-    "loggedToast": "Registrado. Obrigado por fazer o check-in.",
-    "sessionExpiredToast": "Sua sessão precisa ser atualizada. Faça login novamente.",
-    "saveFailedToast": "Isso não foi salvo. Suas respostas ainda estão aqui — tente novamente.",
-    "collapse": "Recolher",
-    "addSleepEnergy": "Adicionar sono e energia (opcional)",
-    "nextEyebrow": "Registrado. Agora, um momento para você",
-    "nextTitle": "Sinta um pouco mais de equilíbrio em cerca de dois minutos",
-    "nextDismiss": "Agora não",
-    "minutes_one": "{{count}} min",
-    "minutes_other": "{{count}} min",
-    "steps": {
-      "breathe": {
-        "title": "Acalme a respiração",
-        "body": "Duas inspirações curtas, uma expiração longa"
-      },
-      "ground": {
-        "title": "Volte para o presente",
-        "body": "Nomeie o que você pode ver, ouvir e sentir"
-      },
-      "low": {
-        "title": "Alivie o desânimo",
-        "body": "Um passo pequeno e gentil para agora"
-      },
-      "sleep": {
-        "title": "Prepare-se para dormir",
-        "body": "Acalme a mente agitada antes de deitar"
-      },
-      "overwhelmed": {
-        "title": "Diminua a sobrecarga",
-        "body": "Escolha uma coisa e deixe o restante de lado"
-      },
-      "lonely": {
-        "title": "Sinta-se menos só",
-        "body": "Um jeito gentil de buscar conexão"
-      },
-      "body": {
-        "title": "Perceba o seu corpo",
-        "body": "Note e relaxe os pontos onde você guarda tensão"
-      },
-      "savour": {
-        "title": "Anote o que ajudou",
-        "body": "Uma frase para você poder revisitar depois"
-      }
-    },
-    "badge": "Check-in rápido · 30 s"
-  },
   "savedWorkCard": {
     "title": "Seu trabalho salvo",
     "itemsWaiting_one": "{{count}} item aguardando",
@@ -2076,10 +1785,6 @@
   "sectionHeader": {
     "showLess": "Mostrar menos",
     "all": "Tudo"
-  },
-  "theraProactiveNudge": {
-    "eyebrow": "Da Thera",
-    "dismissAriaLabel": "Agora não"
   },
   "theraPulseCard": {
     "label": "Pulso da Thera",
@@ -2137,22 +1842,6 @@
         "high": "Gentil"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Observação do Theralink",
-    "noticedSomething": "Percebi algo",
-    "meanings": {
-      "sittingWith": "Esse tipo de mudança às vezes vale a pena parar para observar.",
-      "compoundQuietly": "Hábitos assim tendem a se acumular silenciosamente.",
-      "worthNoticing": "Vale a pena notar isso."
-    },
-    "fallbackCta": {
-      "exploreWithThera": "Explorar isso com a Thera",
-      "openMoment": "Abrir este momento",
-      "reflectOnThis": "Refletir sobre isso",
-      "writeAboutThis": "Escrever sobre isso"
-    },
-    "notNow": "Agora não"
   },
   "checkinCard": {
     "eveningRitual": "RITUAL NOTURNO",
@@ -2696,29 +2385,6 @@
       "reachOut": "pedir ajuda"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "sessões de ancoragem frequentes esta semana",
-      "twoGroundingSessions": "duas sessões de ancoragem esta semana",
-      "moodTrendingLower": "humor em queda",
-      "stressTrendingUp": "estresse em alta",
-      "sleepLighter": "o sono tem sido mais leve",
-      "lastCheckInTender": "o último check-in foi delicado",
-      "stressHighLastCheckIn": "o estresse estava alto no último check-in",
-      "harderWindow": "este costuma ser um momento mais difícil para você"
-    },
-    "suggestion": {
-      "elevatedTitle": "A Thera percebeu um padrão",
-      "elevatedBody": "{{reasons}}. Uma pausa curta agora tende a deixar o resto do dia mais leve.",
-      "watchTitle": "Verificando com gentileza",
-      "watchBodyWithReason": "A Thera percebeu {{reason}}. Sem pressão, só está aqui.",
-      "watchBodyDefault": "A Thera está aqui se você quiser se acalmar por um minuto.",
-      "ctaBreathing": "Dois minutos de respiração",
-      "ctaCalm": "Abrir um momento de calma",
-      "ctaWrite": "Escreva uma linha",
-      "ctaCheckIn": "Check-in rápido"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "Inspiração diária",
     "quotes": {
@@ -3120,54 +2786,6 @@
       "placeholder": "Por exemplo: alguém que me dê coisas práticas para tentar, ou alguém que mais escute."
     },
     "unsavedWhat": "as respostas que você alterou neste formulário"
-  },
-  "intakeFormCard": {
-    "title": "Ajude seu terapeuta a te conhecer",
-    "description": "Preencha um breve formulário de admissão com suas preocupações, histórico e objetivos para {{name}}.",
-    "start": "Iniciar formulário de admissão",
-    "submittedOn": "Formulário de admissão enviado em {{date}}",
-    "edit": "Editar"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "Algo novo para experimentar",
-    "dismiss": "Dispensar",
-    "features": {
-      "library": {
-        "title": "Explore a Biblioteca",
-        "description": "Lições guiadas sobre humor, sono, autoestima e mais — escolha uma trilha que combine com o que você está enfrentando.",
-        "cta": "Explorar a Biblioteca"
-      },
-      "circles": {
-        "title": "Participe de um Círculo",
-        "description": "Sessões em pequenos grupos com pessoas enfrentando situações parecidas, guiadas por um moderador.",
-        "cta": "Ver Círculos abertos"
-      },
-      "toolkit": {
-        "title": "Experimente o Kit de Ferramentas",
-        "description": "Exercícios curtos e práticos para ansiedade, pensamentos repetitivos e momentos difíceis — escolha um e experimente agora.",
-        "cta": "Abrir o Kit de Ferramentas"
-      },
-      "thera": {
-        "title": "Converse com a Thera",
-        "description": "A assistente de IA do Theralink está disponível sempre que você quiser pensar em algo.",
-        "cta": "Iniciar uma conversa"
-      },
-      "wellbeing_goal": {
-        "title": "Defina uma meta de foco",
-        "description": "Escolha uma área para trabalhar e acompanhe o progresso real a partir do seu próprio ponto de partida.",
-        "cta": "Definir uma meta"
-      },
-      "assessments": {
-        "title": "Faça uma avaliação rápida",
-        "description": "PHQ-9, GAD-7 e outras oferecem uma base mais clara para acompanhar mudanças ao longo do tempo.",
-        "cta": "Fazer uma avaliação"
-      },
-      "journal": {
-        "title": "Escreva uma reflexão",
-        "description": "Uma entrada de diário mais longa, com duas perguntas — diferente de um check-in rápido, para quando algo precisa de mais espaço.",
-        "cta": "Escrever uma reflexão"
-      }
-    }
   },
   "launch": {
     "paused": "Pausado",

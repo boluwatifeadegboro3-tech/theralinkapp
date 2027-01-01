@@ -165,7 +165,7 @@ export default function Moderator() {
       await fetchData();
       toast({ title: say('Warning given'), description: say('So far: {{number}}', { number: newCount }) });
     } catch (error: any) {
-      toast({ title: t('moderatorPage.genericError'), description: error.message || t('moderatorPage.failedToAddStrike'), variant: 'destructive' });
+      toast({ title: t('moderatorPage.genericError'), description: error.message, variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -364,7 +364,7 @@ export default function Moderator() {
           {warned && (
             <>
               <DialogHeader>
-                <DialogTitle>{say('Give {{name}} another warning?', { name: nameOf(warned) })}</DialogTitle>
+                <DialogTitle>{say('Give {{name}} a warning?', { name: nameOf(warned) })}</DialogTitle>
                 <DialogDescription>{say('So far: {{number}}', { number: warned.strikes_count })}</DialogDescription>
               </DialogHeader>
               <DialogFooter>

@@ -474,12 +474,6 @@
       "resendFailedTitle": "Không thể gửi lại"
     }
   },
-  "tourReplayCard": {
-    "title": "Hướng dẫn sản phẩm",
-    "therapistDescription": "Hướng dẫn về bảng điều khiển của bạn: khách hàng, yêu cầu, buổi trị liệu, ghi chú, bài tập và cách được khám phá.",
-    "clientDescription": "Hướng dẫn về Theralink: điểm danh, Thera, công cụ của bạn, hành trình có hướng dẫn và tiến trình.",
-    "cta": "Xem lại hướng dẫn"
-  },
   "twoStepVerificationCard": {
     "title": "Xác minh hai bước",
     "description": "Thêm một mã bổ sung từ ứng dụng xác thực cho mỗi lần đăng nhập. Rất khuyến khích cho tài khoản chuyên gia trị liệu.",

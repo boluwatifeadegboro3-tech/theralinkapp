@@ -16,7 +16,6 @@
     "flagResolvedDescription": "该风险标记已被标记为已处理。",
     "genericError": "出错了",
     "failedToResolveFlag": "处理标记失败。",
-    "failedToAddStrike": "添加违规记录失败。",
     "alreadyObserving": "已在观察中",
     "alreadyObservingDescription": "您已经是该圈子的观察员。",
     "joinedAsObserver": "已加入为观察员",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "用户",
-    "confirmTitle": "添加违规记录",
-    "confirmDescription": "确定要为 {{name}} 添加一次违规记录吗？该用户目前有 {{count}} 次违规记录。",
     "cancel": "取消",
     "adding": "正在添加..."
   }

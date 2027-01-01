@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "Timer ng Urge Surfing",
     "activeTitle": "Pagsabay sa Udyok",
-    "description": "Tumataas at humuhupa ang mga udyok sa loob ng mga 15 hanggang 20 minuto. Sakyan ang alon sa halip na sundin ito.",
     "whatUrge": "Anong udyok ang nararanasan mo?",
     "urgePlaceholder": "hal. Udyok na uminom, udyok na mag-scroll, udyok na mag-isa…",
-    "howIntenseNow": "Gaano ito katindi ngayon? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Halos hindi napapansin",
-    "overwhelming": "10. Napakatindi",
-    "howItWorksLabel": "Paano gumagana ang urge surfing:",
     "howItWorksDesc": "Panoorin ang udyok na parang alon, nang hindi nilalabanan o sumusuko. May lalabas na paalala kada 3 minuto. Karamihan ng udyok ay humuhupa sa loob ng 15 minuto.",
     "startSurf": "Simulan ang 15-min na urge surf",
     "pause": "I-pause",
     "resume": "Ituloy",
     "endEarly": "Tapusin nang maaga",
-    "postRateTitle": "Pagkatapos ng alon. Gaano katindi ang udyok ngayon?",
-    "surfedFor": "Nag-surf ka nang {{time}}. I-rate ngayon ang tindi ng iyong udyok.",
-    "gone": "0. Wala na",
-    "moveSlider": "Igalaw ang slider para i-rate ang pakiramdam ngayon.",
-    "saveFinish": "I-save at tapusin",
-    "saving": "Sine-save…",
     "surfedTheWave": "Nasakyan mo ang alon.",
-    "intensityDropped": "Bumaba ang udyok nang {{points}} puntos. Nalampasan mo ito.",
     "stayedWithDiscomfort": "Nanatili ka sa hindi komportableng pakiramdam nang hindi ito sinusunod. Iyan ang pagsasanay.",
     "startNewSession": "Magsimula ng bagong session",
     "toastSaved": "Na-save ang session. Magaling",
@@ -2245,12 +2233,7 @@
       "p3": "Obserbahan ang udyok nang hindi ito hinuhusgahan. Impormasyon ito, hindi utos.",
       "p4": "Lampas ka na sa kalahati. Maraming udyok ang umaabot sa rurok sa pagitan ng 5–10 minuto. Pansinin kung nagbabago ito.",
       "p5": "Hindi ikaw ang udyok mo. May pagitan ang damdamin at ang pagkilos."
-    },
-    "howToSteps": [
-      "Pansinin ang udyok nang hindi ito sinusunod.",
-      "Panoorin itong tumaas, umabot sa rurok, at lumipas na parang alon.",
-      "Manatiling presente. Nawawala ang rurok na tindi ng karamihan ng udyok sa loob ng mga 15 minuto."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Plano para manatili sa tamang landas",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Mag-browse ayon sa pinagdaraanan mo",
-    "intro": "Pumili ng paksa para makita kung saan magsisimula at kung aling mga ehersisyo ang angkop dito.",
-    "startNow": "Magsimula sa guided na moment",
-    "alsoHelps": "Mga angkop na ehersisyo",
-    "topics": {
-      "anxiety": "Pagkabalisa at stress",
-      "low": "Malungkot na mood",
-      "overthinking": "Labis na pag-iisip",
-      "grounding": "Grounding pagkatapos ng trauma",
-      "grief": "Pagdadalamhati at pagkawala",
-      "sleep": "Tulog",
-      "burnout": "Burnout sa trabaho"
-    },
-    "all": "Lahat"
   },
   "guide": {
     "readMore": "Basahin ang gabay sa Library: {{title}}"

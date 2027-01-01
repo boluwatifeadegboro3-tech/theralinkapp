@@ -54,7 +54,7 @@ export function OrgHome({ organization, freeSeats, onPeople, onMore }: OrgHomePr
         <h2 id="org-next" className={adminLabel}>{say('To do next')}</h2>
         <AdminList>
           {freeSeats > 0 && (
-            <AdminRow title={t('orgInviteManager.inviteTitle')} sub={t('orgInsights.seatsUnused', { n: freeSeats })} value={t('orgInsights.invite', 'Invite')} onClick={() => onPeople()} />
+            <AdminRow title={t('orgInviteManager.inviteTitle')} sub={say('Room for {{number}} more', { number: freeSeats })} value={t('orgInsights.invite', 'Invite')} onClick={() => onPeople()} />
           )}
           {!organization.settings?.support_line_contact && (
             <AdminRow title={say('Add your support line')} sub={t('orgSettingsTab.supportNote')} value={say('Add')} onClick={onMore} />

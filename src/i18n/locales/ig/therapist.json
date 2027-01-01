@@ -1418,18 +1418,6 @@
     "addExample": "Tinye onye ahịa ihe atụ",
     "browseConsole": "Chọgharịa console"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "N'efu",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Ụlọ ọrụ"
-    },
-    "customPrice": "Ahaziri",
-    "redirecting": "Na-eduzigharị...",
-    "upgradeToTier": "Gbagoo na {{tier}}",
-    "upgradeBody": "Ị nọ n'atụmatụ <strong>{{current}}</strong>. Gbagoo na <strong>{{target}}</strong> iji mepee njirimara a."
-  },
   "therapistInsightsView": {
     "title": "Nghọta",
     "subtitle": "Ngosi Thera chọpụtara gafere ndị ahịa gị na-arụ ọrụ. Dekọọ ya dịka ndetu nzuzo n'otu pịa.",
@@ -2024,10 +2012,6 @@
     "bookFor": "Ònye ka nnọkọ a bụ maka ya?",
     "bookForBody": "Họrọ onye ahịa, họrọzie ụbọchị na oge.",
     "bookNoClients": "Ị ga-enwerịrị onye ahịa na ndepụta gị tupu i nwee ike idebe nnọkọ."
-  },
-  "sessionSavingsCard": {
-    "footer": "Ịgụ nchịkọta a = <1>~{{minutes}} nkeji echekwara</1> na mmalite nnọkọ gị.",
-    "hero": "Ndị onye nduzi na-echekwa <1>~nkeji 10–15</1> kwa nnọkọ site n'ịgụ nchịkọta tupu nnọkọ Theralink kama ịjụ ndị ahịa ikwughachi."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Budata data m",

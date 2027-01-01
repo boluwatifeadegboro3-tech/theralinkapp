@@ -1612,18 +1612,6 @@
     "addExample": "Додати приклад клієнта",
     "browseConsole": "Оглянути консоль"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Безкоштовний",
-      "starter": "Стартовий",
-      "pro": "Pro",
-      "enterprise": "Для організацій"
-    },
-    "customPrice": "Індивідуально",
-    "redirecting": "Перенаправлення...",
-    "upgradeToTier": "Покращити до {{tier}}",
-    "upgradeBody": "Ви на плані <strong>{{current}}</strong>. Покращте до <strong>{{target}}</strong>, щоб розблокувати цю функцію."
-  },
   "therapistInsightsView": {
     "title": "Аналітика",
     "subtitle": "Сигнали, які Thera помітила серед вашого активного навантаження. Позначте будь-який як приватну нотатку одним натисканням.",
@@ -2121,10 +2109,6 @@
     "recommended": "Рекомендовано",
     "upgradeToPro": "Покращити до Pro",
     "securePayment": "Безпечна оплата через Stripe. Скасувати можна будь-коли."
-  },
-  "sessionSavingsCard": {
-    "footer": "Читання цього дайджесту = <1>заощаджено ~{{minutes}} хв</1> на початку вашої сесії.",
-    "hero": "Терапевти заощаджують <1>~10–15 хвилин</1> на сесії, читаючи дайджест Theralink перед сесією, замість того щоб просити клієнтів переказувати останні події."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Завантажити мої дані",

@@ -222,12 +222,6 @@
     "showingUpCounts": "Att dyka upp räknas. Du gjorde jobbet.",
     "joinCircle": "Gå med i {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Berätta vad du går igenom just nu",
-    "placeholder": "Till exempel: Jag vaknar ständigt med fruktan för jobbet",
-    "emptyText": "Inget matchade dessa ord än. Prova att namnge känslan, som ängslig, sörjande eller utbränd.",
-    "openLabel": "Öppna detta spår"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} av {{total}} moduler"
   },

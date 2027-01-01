@@ -74,7 +74,7 @@ describe('PersonPage', () => {
     const { container } = render(person());
     await screen.findByRole('heading', { name: 'User One' });
     expect(await axe(container)).toHaveNoViolations();
-    for (const [row, kind] of [[/^Role/, 'dialog'], [/^Free access/, 'dialog'], [/^Pause account/, 'dialog'], [/^Add Strike/, 'alertdialog'], [/^Delete Account/, 'alertdialog']] as const) {
+    for (const [row, kind] of [[/^Role/, 'dialog'], [/^Free access/, 'dialog'], [/^Pause account/, 'dialog'], [/^Warnings given/, 'alertdialog'], [/^Delete Account/, 'alertdialog']] as const) {
       fireEvent.click(screen.getByRole('button', { name: row }));
       const box = await screen.findByRole(kind);
       expect(await axe(box)).toHaveNoViolations();

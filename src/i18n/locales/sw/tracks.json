@@ -222,12 +222,6 @@
     "showingUpCounts": "Kujitokeza kunahesabika. Umefanya kazi.",
     "joinCircle": "Jiunge na {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Tuambie unachopitia sasa hivi",
-    "placeholder": "Kwa mfano: Ninaendelea kuamka nikiwa na wasiwasi wa kazi",
-    "emptyText": "Hakuna kilicholingana na maneno hayo bado. Jaribu kutaja hisia, kama wasiwasi, maombolezo au uchovu wa kupindukia.",
-    "openLabel": "Fungua njia hii"
-  },
   "trackProgressBar": {
     "progressLabel": "moduli {{completed}} za {{total}}"
   },

@@ -9,7 +9,6 @@
     "flagResolvedDescription": "هشدار خطر به‌عنوان برطرف‌شده علامت خورد.",
     "genericError": "خطا",
     "failedToResolveFlag": "برطرف کردن هشدار ناموفق بود.",
-    "failedToAddStrike": "افزودن اخطار ناموفق بود.",
     "alreadyObserving": "از قبل ناظر هستید",
     "alreadyObservingDescription": "شما از قبل در این حلقه ناظر هستید.",
     "joinedAsObserver": "به‌عنوان ناظر پیوستید",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "کاربر",
-    "confirmTitle": "افزودن اخطار",
-    "confirmDescription": "آیا مطمئن هستید که می‌خواهید به {{name}} اخطار بدهید؟ او در حال حاضر {{count}} اخطار دارد.",
     "cancel": "انصراف",
     "adding": "در حال افزودن..."
   }

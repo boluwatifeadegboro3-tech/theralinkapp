@@ -214,12 +214,6 @@
     "showingUpCounts": "出现本身就很重要，你已经付出了努力。",
     "joinCircle": "加入 {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "告诉我们你现在正经历什么",
-    "placeholder": "例如：我总是一醒来就对上班感到恐惧",
-    "emptyText": "暂时没有匹配的结果，试着直接说出你的感受，比如焦虑、悲伤或身心俱疲。",
-    "openLabel": "打开这门课程"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}}/{{total}} 个模块"
   },

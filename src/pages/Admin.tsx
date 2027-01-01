@@ -2,6 +2,7 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { useBackOverride } from '@/lib/backOverride';
 import { AdminBottomBar, AdminMore, AdminSideMenu, NeedsYouList, useAdminGroups, useAdminMain, useNeedsYou, ADMIN_SECTIONS, type AdminSection } from '@/components/admin/AdminConsoleNav';
 import { useAuth } from '@/lib/auth';
@@ -46,6 +47,7 @@ import type {
 
 export default function Admin() {
   const { t } = useTranslation('admin');
+  const say = useSay();
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [userRoles, setUserRoles] = useState<UserRole[] | null>(null);
   const [rolesFailed, setRolesFailed] = useState(false);
@@ -253,7 +255,7 @@ export default function Admin() {
       const { error } = await supabase.from('profiles').update({ strikes_count: currentStrikes + 1 }).eq('id', userId);
       if (error) throw error;
       await fetchData();
-      toast({ title: t('adminPage.toasts.strikeAddedTitle'), description: t('adminPage.toasts.strikeAddedDesc', { count: currentStrikes + 1 }) });
+      toast({ title: say('Warning given'), description: say('So far: {{number}}', { number: currentStrikes + 1 }) });
     } catch (error: any) {
       toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }

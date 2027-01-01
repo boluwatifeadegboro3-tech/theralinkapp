@@ -2214,26 +2214,14 @@
   "urgeSurfingTimer": {
     "title": "Ihe Ndekọ Oge Igafe Mmanye",
     "activeTitle": "Igafe Mmanye",
-    "description": "Agụụ ime ihe na-arị elu ma gafee n'ihe dịka nkeji 15 ruo 20. Soro ebili mmiri ahụ kama ime ihe ọ chọrọ.",
     "whatUrge": "Kedu mmanye ị na-enwe?",
     "urgePlaceholder": "dịka, Mmanye ịṅụ ọgwụ, mmanye ịchọgharị ngwa ọnụ ọgụgụ, mmanye ikewapụ onwe…",
-    "howIntenseNow": "Olee ka o siri ike ugbu a? ({{intensity}}/10)",
-    "barelyNoticeable": "0. Erughị ihe a ga-ahụ",
-    "overwhelming": "10. Na-eju mmadụ",
-    "howItWorksLabel": "Otu igafe mmanye si arụ ọrụ:",
     "howItWorksDesc": "Lelee agụụ ahụ anya dịka ebili mmiri, na-alụsoghị ya ọgụ ma ọ bụ kwenyere ya. Ozi ncheta na-apụta kwa nkeji 3. Ọtụtụ agụụ na-ebelata n'ime nkeji 15.",
     "startSurf": "Malite igafe mmanye nkeji 15",
     "pause": "Kwụsị Nwa Oge",
     "resume": "Gaa n'ihu",
     "endEarly": "Kwụsị tupu oge",
-    "postRateTitle": "Mgbe ebili mmiri ahụ gasịrị. olee ka mmanye ahụ siri ike ugbu a?",
-    "surfedFor": "Ị gafere ya ruo {{time}}. Tụnye ike mmanye gị ugbu a.",
-    "gone": "0. Agafeela",
-    "moveSlider": "Buru slaịda ahụ tụnye otu ọ dị ugbu a.",
-    "saveFinish": "Chekwaa & mezuo",
-    "saving": "Na-echekwa…",
     "surfedTheWave": "Ị gafere ebili mmiri ahụ.",
-    "intensityDropped": "Agụụ ahụ jiri akara {{points}} belata. I diri ya ruo ọgwụgwụ.",
     "stayedWithDiscomfort": "Ị nọnyeere ihe mgbu ahụ n'emeghị ihe gbasara ya. Nke ahụ bụ omume ahụ.",
     "startNewSession": "Malite nnọkọ ọhụrụ",
     "toastSaved": "Echekwara nnọkọ. ezigbo ọrụ",
@@ -2245,12 +2233,7 @@
       "p3": "Chọpụta mmanye ahụ n'ekpeghị ya ikpe. Ọ bụ ozi, ọ bụghị iwu.",
       "p4": "Ị gafeela ọkara ya. Ọtụtụ mmanye na-eru elu n'etiti nkeji 5–10. Chọpụta ma ọ na-agbanwe.",
       "p5": "Ị bụghị agụụ gị. E nwere oghere n'etiti mmetụta na omume."
-    },
-    "howToSteps": [
-      "Chọpụta mmanye ahụ n'emeghị ihe gbasara ya.",
-      "Lee ka ọ na-ebili, na-eru elu, ma na-agafe dịka ebili mmiri.",
-      "Nọgide n'oge a. Ọtụtụ mmanye na-efu ike ha dị elu n'ime ihe dị ka nkeji 15."
-    ]
+    }
   },
   "relapsePreventionPlan": {
     "title": "Atụmatụ ịnọgide n'ụzọ",
@@ -2407,22 +2390,6 @@
         }
       }
     }
-  },
-  "toolkitTopics": {
-    "heading": "Chọgharịa site n'ihe ị na-agafe",
-    "intro": "Họrọ isiokwu iji hụ ebe ị ga-amalite na mmega ahụ dabara ya.",
-    "startNow": "Malite na oge nduzi",
-    "alsoHelps": "Mmega ahụ dabara ya",
-    "topics": {
-      "anxiety": "Nchegbu na nrụgide",
-      "low": "Mmụọ dị ala",
-      "overthinking": "Iche echiche karịa",
-      "grounding": "Idozi onwe mgbe mmerụ ahụ́ gasịrị",
-      "grief": "Iru újú na mfu",
-      "sleep": "Ụra",
-      "burnout": "Ike ọgwụgwụ ọrụ"
-    },
-    "all": "Niile"
   },
   "guide": {
     "readMore": "Gụọ ntuziaka dị n'Ọba Akwụkwọ: {{title}}"

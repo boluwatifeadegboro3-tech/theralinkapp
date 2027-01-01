@@ -200,28 +200,6 @@
     "body2": "Ini bukan layanan krisis, dan bukan pengganti terapi. Ini adalah bagian di antaranya. malam Kamis, akhir pekan yang panjang, jeda sebelum janji temu Anda berikutnya.",
     "body3": "Ini bekerja baik Anda memiliki terapis di Theralink maupun tidak. Jika ya, apa yang Anda tulis dapat memberi mereka konteks yang lembut. Jika tidak, itu sepenuhnya milik Anda. tempat privat untuk melepaskan beban."
   },
-  "howItWorksClient": {
-    "eyebrow": "Cara kerjanya",
-    "headline": "Langkah-langkah kecil, pada hari-hari yang Anda butuhkan.",
-    "steps": {
-      "1": {
-        "title": "Lacak",
-        "body": "Kapan pun keadaan menjadi bising, dua menit, satu ketukan, dan itu keluar dari kepala Anda, bukan tersangkut di sana. Tidak perlu menulis."
-      },
-      "2": {
-        "title": "Kelola",
-        "body": "Theralink mengubah apa yang baru saja Anda namai menjadi beberapa langkah kecil, disesuaikan dengan hari yang benar-benar sedang Anda jalani, bukan yang Anda rencanakan."
-      },
-      "3": {
-        "title": "Membaik",
-        "body": "Pola yang tidak dapat Anda lihat dari dalam satu hari saja. Kemajuan, dan akhirnya, kata-kata untuknya. Milik Anda untuk disimpan, milik Anda untuk dibagikan hanya jika Anda memilih."
-      },
-      "4": {
-        "title": "Merasa lebih baik",
-        "body": "Bukan dalam semalam, dan bukan setiap hari. Namun secara bertahap, apa yang Anda pikul menjadi lebih mudah dijalani, beberapa hari, bahkan terasa jauh lebih ringan."
-      }
-    }
-  },
   "privacy": {
     "eyebrow": "Privat sejak dirancang",
     "headlineA": "Apa yang Anda tulis",
@@ -243,88 +221,6 @@
     "cta": "Mulai sekarang →",
     "trustLine": "Gratis untuk klien · Tanpa kartu kredit · Berbasis di Inggris"
   },
-  "featuresGrid": {
-    "headingLead": "Apa yang berubah saat Anda menggunakan",
-    "headingEmphasis": "Theralink",
-    "subheading": "Hasil yang lebih baik untuk klien Anda, tanpa menambah beban administratif Anda.",
-    "items": {
-      "keepWorking": {
-        "title": "Klien terus bekerja di antara sesi",
-        "body": "Refleksi, jurnal, dan alat terpandu berarti kemajuan terus berlanjut di enam hari saat Anda tidak bertemu mereka."
-      },
-      "walkInKnowing": {
-        "title": "Anda masuk sudah mengetahui semuanya",
-        "body": "Gambaran singkat dan mudah dibaca tentang bagaimana dua minggu terakhir benar-benar berjalan, tanpa menebak-nebak, tanpa perlu menyusul selama sepuluh menit."
-      },
-      "fewerAdminHours": {
-        "title": "Lebih sedikit jam untuk administrasi",
-        "body": "Catatan, tugas, penjadwalan, dan rekam klien dalam satu tempat, sehingga malam hari Anda tetap milik Anda."
-      },
-      "fewerClientsDrift": {
-        "title": "Lebih sedikit klien yang menghilang",
-        "body": "Kontak lembut di antara janji temu membuat orang tetap terlibat, yang terlihat dari kehadiran yang lebih stabil."
-      },
-      "newClientsFindYou": {
-        "title": "Klien baru menemukan Anda",
-        "body": "Profil profesional menempatkan Anda di hadapan orang-orang yang secara aktif mencari terapis, dengan cara Anda sendiri."
-      }
-    }
-  },
-  "finalCtaDark": {
-    "headingLead": "Bergabunglah dengan terapis yang memberikan",
-    "headingEmphasis": "perawatan yang lebih terhubung.",
-    "body": "Theralink dibangun bersama terapis, untuk terapis, dan terus disempurnakan berdasarkan praktik klinis yang nyata. Bergabunglah dengan platform yang dirancang untuk membantu Anda memperkuat hubungan klien, mengurangi beban administratif, dan memudahkan orang yang mencari terapi untuk menemukan dan terhubung dengan Anda.",
-    "cta": "Buat akun terapis Anda →",
-    "trustLine": "Gratis untuk memulai · Tanpa kartu kredit diperlukan"
-  },
-  "heroPreviewCards": {
-    "therapist": {
-      "ariaLabel": "Pratinjau dasbor terapis Theralink yang menampilkan daftar klien, sesi hari ini, dan sebuah peringatan",
-      "dateEyebrow": "HARI INI · SEL 4 JUN",
-      "greeting": "Selamat siang,",
-      "name": "Dr. Reeves",
-      "sessionsAlertLine": "2 sesi hari ini · 1 peringatan",
-      "statActiveLabel": "Aktif",
-      "statActiveSub": "semua terlibat",
-      "statTodayLabel": "Hari ini",
-      "statTodaySub": "berikutnya 14.00",
-      "statCheckInsLabel": "Check-in",
-      "statCheckInsSub": "minggu ini",
-      "statAvgMoodLabel": "Suasana hati rata-rata",
-      "statAvgMoodSub": "↓ dari terakhir",
-      "clientName": "Amara Osei",
-      "stressFlag": "Stres tinggi ditandai Selasa"
-    },
-    "client": {
-      "ariaLabel": "Pratinjau aplikasi Theralink yang menampilkan sapaan pagi, rentetan check-in mingguan, dan pemilih suasana hati check-in cepat",
-      "dateEyebrow": "MINGGU · 30 AGUSTUS",
-      "greeting": "Selamat pagi",
-      "slowDownLine": "Kita bisa membiarkan segalanya melambat di sini.",
-      "checkedInPrefix": "Anda telah check-in",
-      "checkedInSuffix": "kali minggu ini",
-      "quickCheckInEyebrow": "CHECK-IN CEPAT",
-      "quickCheckInQuestion": "Bagaimana keadaan Anda sekarang?",
-      "privacyNote": "Disimpan secara privat. Milik Anda untuk disimpan, milik Anda untuk dibagikan hanya jika Anda memilih.",
-      "faceRough": "Sangat berjuang",
-      "faceLow": "Berjuang",
-      "faceOkay": "Baik-baik saja",
-      "faceGood": "Cukup baik",
-      "faceGreat": "Baik"
-    }
-  },
-  "existingClientsSection": {
-    "headingLead": "Terus dukung",
-    "headingEmphasis": "klien Anda yang sudah ada",
-    "body1": "Terapi tidak berhenti saat sesi selesai, namun banyak hal yang terjadi di antara janji temu seringkali tidak terlihat.",
-    "body2": "Theralink membantu terapi berlanjut di antara sesi, memungkinkan klien tetap terlibat, terdukung, dan bertanggung jawab sepanjang perjalanan mereka. Sebagai terapis, Anda mendapatkan wawasan yang bermakna tentang kemajuan klien Anda sebelum setiap sesi, membantu Anda memberikan perawatan yang lebih terinformasi dan personal sambil mengurangi waktu yang dihabiskan untuk menyusul ketertinggalan.",
-    "benefits": {
-      "reflectionsJournaling": "Refleksi dan jurnal klien yang aman",
-      "aiSupportedCare": "Perawatan antar-sesi yang didukung AI",
-      "sessionPrep": "Persiapan sesi yang lebih baik",
-      "lessAdmin": "Lebih sedikit pekerjaan administratif",
-      "moreInformedSessions": "Sesi terapi yang lebih terinformasi"
-    }
-  },
   "discoverabilitySection": {
     "headingLead": "Ditemukan oleh",
     "headingEmphasis": "orang yang mencari terapi",
@@ -337,87 +233,6 @@
       "fees": "Tarif Anda"
     },
     "closing": "Theralink membantu menjembatani kesenjangan antara orang-orang yang mencari dukungan dan terapis yang siap membantu."
-  },
-  "therapistHowItWorksSection": {
-    "eyebrow": "Cara kerjanya",
-    "headingLead": "Lima langkah menuju",
-    "headingEmphasis": "perawatan yang terhubung",
-    "steps": {
-      "createProfile": "Buat profil terapis Anda.",
-      "inviteClients": "Undang klien Anda yang sudah ada untuk terhubung.",
-      "receiveUpdates": "Terima pembaruan dan refleksi yang aman di antara sesi.",
-      "beDiscovered": "Ditemukan oleh orang yang mencari terapi.",
-      "deliverCare": "Berikan perawatan yang lebih terinformasi dan berkelanjutan."
-    }
-  },
-  "internationalBand": {
-    "heading": "Tersedia secara internasional",
-    "body": "Theralink tersedia bagi terapis dan klien di seluruh dunia. Anda yang menentukan negara mana yang bersedia Anda layani, apakah Anda menawarkan terapi online atau tatap muka, dan siapa yang Anda pilih untuk diterima sebagai klien."
-  },
-  "trustGovernance": {
-    "eyebrow": "Kepercayaan & tata kelola klinis",
-    "headingLead": "Dibangun untuk bertahan terhadap",
-    "headingEmphasis": "pengawasan profesional",
-    "items": {
-      "evidenceInformed": {
-        "title": "Berbasis bukti sejak dirancang",
-        "body": "Alat-alat kami mengacu pada CBT, ACT, DBT, dan praktik mindfulness, bersama dengan ukuran tervalidasi seperti PHQ-9, GAD-7, dan DASS-21.",
-        "cta": "Baca bukti klinis"
-      },
-      "aiAssists": {
-        "title": "AI yang membantu, tidak pernah memutuskan",
-        "body": "AI meringkas dan memberikan prompt. AI tidak mendiagnosis, mengobati, atau membuat keputusan klinis. Tanggung jawab klinis tetap ada pada Anda.",
-        "cta": "Lihat bagaimana AI digunakan"
-      },
-      "security": {
-        "title": "Keamanan dan kerahasiaan",
-        "body": "Enkripsi saat dikirim dan disimpan, kontrol akses tingkat baris, dan kepemilikan data yang jelas untuk setiap rekam klien.",
-        "cta": "Tinjau keamanan & privasi"
-      }
-    },
-    "disclaimer": "Theralink mendukung terapi. Tidak menggantikan penilaian klinis, dan bukan layanan darurat atau krisis.",
-    "visitTrustCentre": "Kunjungi Pusat Kepercayaan"
-  },
-  "finalCtaClientCard": {
-    "headingLead": "Tempat yang lebih tenang untuk hari-hari",
-    "headingEmphasis": "di antara",
-    "sub": "Mulai ruang privat Anda. hanya butuh waktu kurang dari dua menit.",
-    "cta": "Mulai dengan Theralink →",
-    "signInLink": "Sudah punya akun? Masuk",
-    "trustLine": "Gratis untuk memulai · Tanpa kartu kredit · Gunakan secara mandiri atau terhubung dengan terapis jika tersedia"
-  },
-  "whatItIsSupport": {
-    "eyebrow": "Untuk saya",
-    "headingLead": "Saya butuh",
-    "headingEmphasis": "dukungan",
-    "subheading": "Anda tidak harus sedang menjalani terapi untuk menggunakan Theralink. Anda hanya perlu menjadi seseorang yang sedang memikul sesuatu. dan ingin tempat yang lebih tenang daripada pikiran Anda sendiri untuk melepaskannya.",
-    "quote": "“Jika Anda punya terapis, Anda bisa menghubungkannya. Jika tidak, tidak apa-apa juga.”",
-    "bullets": {
-      "daysStopBlurring": {
-        "title": "Alat praktis untuk momen nyata",
-        "body": "latihan terpandu yang diambil dari CBT, ACT, dan DBT untuk kecemasan, kewalahan, suasana hati yang murung, dan stres."
-      },
-      "noticePatterns": {
-        "title": "Program terpandu dan sumber bacaan",
-        "body": "jalur dan bacaan terstruktur yang membangun keterampilan selangkah demi selangkah, sesuai kecepatan Anda."
-      },
-      "hardMomentsSomewhere": {
-        "title": "Momen sulit punya tempat untuk dituju",
-        "body": "reset terpandu kecil untuk kalut, kewalahan, marah, duka, mati rasa, atau butuh membumi."
-      },
-      "notAlone": {
-        "title": "Dukungan profesional saat Anda menginginkannya",
-        "body": "temukan terapis, atau hubungkan terapis yang sudah Anda temui, agar perawatan berlanjut di antara sesi."
-      },
-      "startToFeelBetter": {
-        "title": "Anda mulai merasa lebih baik",
-        "body": "bukan seketika, bukan setiap hari, tetapi lebih stabil, dan sedikit lebih seperti diri Anda seiring waktu."
-      },
-      "supportTapAway": {
-        "title": "Dukungan tidak pernah lebih dari satu ketukan jauhnya",
-        "body": "Sumber daya krisis untuk negara Anda, siap ada di sana jika Anda pernah membutuhkannya."
-      }
-    }
   },
   "trustCentre": {
     "meta": {
@@ -496,25 +311,6 @@
     "askTitle": "Ada pertanyaan tentang data Anda?",
     "askBody": "Kirimi kami email dan kami akan membalas."
   },
-  "editorialHero": {
-    "sectionHeading": "Sistem operasi untuk layanan kesehatan mental modern",
-    "audienceAriaLabel": "Pilih audiens. ketuk salah satu tab untuk beralih",
-    "audienceTherapist": "Saya terapis",
-    "audienceClient": "Saya ingin meningkatkan kesejahteraan saya",
-    "headlineClient": "Dukungan kesejahteraan mental, <1>selalu dalam jangkauan</1>.",
-    "headlineTherapist": "<1>Dukung</1> klien Anda. <2>Sederhanakan</2> praktik Anda. <3>Perluas</3> jangkauan Anda.",
-    "sublineClient": "Alat terapi praktis, program terpandu, sumber bantuan mandiri, dan akses ke dukungan profesional, terhubung dalam satu tempat privat.",
-    "sublineTherapist": "Tetap terhubung dengan klien Anda di antara sesi, kurangi pekerjaan administratif, dan permudah klien baru menemukan Anda.",
-    "ctaTherapist": "Buat akun terapis Anda →",
-    "ctaClient": "Mulai perjalanan kesejahteraan saya →",
-    "findProfessionalSupport": "Temukan dukungan profesional",
-    "signInToAccount": "Masuk ke akun Anda",
-    "trustPrivate": "Privat dan aman",
-    "trustFree": "Gratis, tanpa kartu kredit",
-    "trustAvailable": "Tersedia di seluruh dunia",
-    "chooseOne": "Pilih satu untuk memulai",
-    "audienceOrganisation": "Untuk organisasi"
-  },
   "organisationsPage": {
     "metaTitle": "Theralink untuk organisasi",
     "metaDescription": "Dukungan kesejahteraan mental yang privat dan terstruktur untuk universitas dan tempat kerja, terhubung dengan perawatan profesional.",
@@ -528,46 +324,6 @@
       "headingA": "Dukungan kesejahteraan yang benar-benar",
       "headingB": "akan dipakai orang-orang Anda.",
       "notEmergency": "Theralink bukan layanan darurat. Anggota selalu melihat saluran krisis setempat."
-    }
-  },
-  "photoShowcase": {
-    "client": {
-      "eyebrow": "Dukungan untuk apa yang sedang Anda hadapi",
-      "title": "Mulai dari yang penting bagi Anda hari ini"
-    },
-    "therapist": {
-      "eyebrow": "Dibangun di sekitar praktik Anda",
-      "title": "Lebih sedikit administrasi. Lebih banyak pekerjaan yang Anda pelajari."
-    },
-    "tiles": {
-      "anxiety": {
-        "title": "Cemas dan panik",
-        "body": "Langkah terpandu untuk memperlambat napas dan menenangkan tubuh."
-      },
-      "sleep": {
-        "title": "Tidur",
-        "body": "Bersantai saat pikiran tidak mau berhenti."
-      },
-      "lowMood": {
-        "title": "Suasana hati rendah",
-        "body": "Tindakan kecil dan praktis untuk hari yang berat."
-      },
-      "burnout": {
-        "title": "Stres dan kelelahan",
-        "body": "Program yang membantu memulihkan energi Anda."
-      },
-      "between": {
-        "title": "Dukungan antar sesi",
-        "body": "Berikan tugas dan lihat apa yang diselesaikan klien."
-      },
-      "prep": {
-        "title": "Datang dengan siap",
-        "body": "Check-in dan catatan dirangkum sebelum setiap sesi."
-      },
-      "discover": {
-        "title": "Mudah ditemukan",
-        "body": "Profil publik agar klien baru dapat menemukan Anda."
-      }
     }
   },
   "clientLanding": {

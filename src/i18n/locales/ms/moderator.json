@@ -9,7 +9,6 @@
     "flagResolvedDescription": "Bendera risiko telah ditandakan sebagai selesai.",
     "genericError": "Ralat",
     "failedToResolveFlag": "Gagal menyelesaikan bendera.",
-    "failedToAddStrike": "Gagal menambah amaran.",
     "alreadyObserving": "Sudah memerhati",
     "alreadyObservingDescription": "Anda sudah menjadi pemerhati dalam bulatan ini.",
     "joinedAsObserver": "Menyertai sebagai pemerhati",
@@ -44,8 +43,6 @@
   },
   "strikeUserCard": {
     "defaultUser": "Pengguna",
-    "confirmTitle": "Tambah Amaran",
-    "confirmDescription": "Adakah anda pasti mahu menambah amaran kepada {{name}}? Mereka kini mempunyai {{count}} amaran.",
     "cancel": "Batal",
     "adding": "Sedang menambah..."
   }

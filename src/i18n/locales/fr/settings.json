@@ -474,12 +474,6 @@
       "resendFailedTitle": "Impossible de renvoyer"
     }
   },
-  "tourReplayCard": {
-    "title": "Visite du produit",
-    "therapistDescription": "Une visite guidée de votre console : clients, demandes, séances, notes, exercices assignés et visibilité.",
-    "clientDescription": "Une visite guidée de Theralink : bilans, Thera, vos outils, parcours guidés et progrès.",
-    "cta": "Refaire la visite"
-  },
   "twoStepVerificationCard": {
     "title": "Vérification en deux étapes",
     "description": "Ajoutez un code supplémentaire d'une application d'authentification à chaque connexion. Fortement recommandé pour les comptes thérapeute.",

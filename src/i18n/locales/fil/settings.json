@@ -548,12 +548,6 @@
       "resendFailedTitle": "Hindi maipadala muli"
     }
   },
-  "tourReplayCard": {
-    "title": "Paglilibot sa app",
-    "therapistDescription": "Isang paglilibot sa iyong console: mga client, kahilingan, session, tala, assignment at pagiging nahahanap.",
-    "clientDescription": "Isang paglilibot sa Theralink: mga check-in, Thera, iyong mga tool, mga guided track at progreso.",
-    "cta": "Ulitin ang tour"
-  },
   "twoStepVerificationCard": {
     "title": "Dalawang-hakbang na beripikasyon",
     "description": "Magdagdag ng karagdagang code mula sa isang authenticator app sa bawat pag-sign in. Mariing inirerekomenda para sa mga therapist account.",

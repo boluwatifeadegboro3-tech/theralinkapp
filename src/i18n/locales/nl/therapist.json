@@ -2895,18 +2895,6 @@
     "addExample": "Voorbeeldcliënt toevoegen",
     "browseConsole": "De console verkennen"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Gratis",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Enterprise"
-    },
-    "customPrice": "Op maat",
-    "redirecting": "Doorverwijzen...",
-    "upgradeToTier": "Upgraden naar {{tier}}",
-    "upgradeBody": "U zit op het <strong>{{current}}</strong>-abonnement. Upgrade naar <strong>{{target}}</strong> om deze functie te ontgrendelen."
-  },
   "therapistLayout": {
     "clientDashboardAria": "Cliëntdashboard openen",
     "clientDashboard": "Cliëntdashboard",
@@ -2944,10 +2932,6 @@
     "addClient": "Cliënt toevoegen",
     "waitingCount": "{{count}} wachten op u",
     "nothingWaiting": "Er wacht nu niets"
-  },
-  "sessionSavingsCard": {
-    "footer": "Deze samenvatting lezen = <1>~{{minutes}} minuten bespaard</1> aan het begin van uw sessie.",
-    "hero": "Therapeuten besparen <1>~10–15 minuten</1> per sessie door Theralinks samenvatting voorafgaand aan de sessie te lezen, in plaats van cliënten te laten terugblikken."
   },
   "therapistHelpSupportCard": {
     "title": "Hulp & support",

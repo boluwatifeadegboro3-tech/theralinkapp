@@ -1633,136 +1633,6 @@
     "subtitlePlain": "Ce que Theralink retient de vous.",
     "editPlain": "Modifier"
   },
-  "insightsPage": {
-    "pageTitle": "Vos Analyses | Theralink",
-    "pageDescription": "Des schémas que Theralink a remarqués dans vos propres bilans.",
-    "heading": "Vos analyses",
-    "whatWeCanSee": "Ce que nous pouvons voir",
-    "intro": "Tout ici provient de vos propres bilans. Rien n'est deviné, et nous ne tirons jamais de conclusions médicales — ce sont des schémas, pas des diagnostics.",
-    "basedOn": "Basé sur {{count}} bilan",
-    "basedOn_plural": "Basé sur {{count}} bilans",
-    "howWeKnow": "Comment nous le savons",
-    "notEnoughYet": "Pas encore assez pour se prononcer",
-    "notEnoughDescription": "Vous avez {{count}} bilan jusqu'à présent. Après quelques-uns de plus, nous pourrons commencer à décrire ce que nous voyons — et après quelques semaines, de vrais schémas.",
-    "notEnoughDescription_plural": "Vous avez {{count}} bilans jusqu'à présent. Après quelques-uns de plus, nous pourrons commencer à décrire ce que nous voyons — et après quelques semaines, de vrais schémas.",
-    "checkInNow": "Faire un bilan maintenant",
-    "nothingNewTitle": "Rien de nouveau à signaler",
-    "nothingNewDescription": "Rien ne s'est démarqué cette fois, et c'est un bon résultat. Nous préférons ne rien dire plutôt qu'inventer quelque chose.",
-    "earlyDays": "Débuts — ce sont de simples descriptions plutôt que des schémas. Les schémas commencent à apparaître après environ sept bilans.",
-    "seeChanges": "Voyez comment vous évoluez dans le temps",
-    "confidence": {
-      "early": "Schéma naissant",
-      "emerging": "Schéma émergent",
-      "consistent": "Schéma constant",
-      "description": "Description"
-    },
-    "weekdays": {
-      "0": "dimanche",
-      "1": "lundi",
-      "2": "mardi",
-      "3": "mercredi",
-      "4": "jeudi",
-      "5": "vendredi",
-      "6": "samedi"
-    },
-    "groups": {
-      "baseline": {
-        "label": "Votre point de référence",
-        "blurb": "Là où les choses se situent habituellement pour vous."
-      },
-      "change": {
-        "label": "Ce qui a changé",
-        "blurb": "Un mouvement assez important pour être remarqué."
-      },
-      "pattern": {
-        "label": "Schémas",
-        "blurb": "Des choses qui ont tendance à apparaître ensemble."
-      },
-      "context": {
-        "label": "Ce qui est souvent présent",
-        "blurb": "Les thèmes qui traversent vos points quotidiens."
-      },
-      "helps": {
-        "label": "Ce qui aide",
-        "blurb": "Appris à partir de ce que vous nous avez dit ensuite."
-      }
-    },
-    "generated": {
-      "baselineMood": {
-        "title": "Votre humeur habituelle",
-        "body": "Dans vos points quotidiens, votre humeur tend à se situer autour de {{value}} sur 10.",
-        "evidence": "La moyenne des {{count}} évaluations d'humeur que vous avez enregistrées."
-      },
-      "baselineStress": {
-        "title": "Votre stress habituel",
-        "body": "Votre stress tend à se situer autour de {{value}} sur 10.",
-        "evidence": "La moyenne des {{count}} évaluations de stress que vous avez enregistrées."
-      },
-      "baselineSleep": {
-        "title": "Votre sommeil habituel",
-        "body": "Vous évaluez généralement votre sommeil autour de {{value}} sur 5.",
-        "evidence": "La moyenne des {{count}} réponses sur le sommeil que vous avez enregistrées."
-      },
-      "change": {
-        "evidence": "En comparant vos {{recentCount}} derniers points avec les {{earlierCount}} précédents.",
-        "mood": {
-          "title": "L'humeur a évolué",
-          "better": "Votre humeur a été meilleure récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points.",
-          "harder": "Votre humeur a été plus difficile récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points."
-        },
-        "stress": {
-          "title": "Le stress a évolué",
-          "better": "Votre stress a été meilleur récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points.",
-          "harder": "Votre stress a été plus difficile récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points."
-        },
-        "sleep": {
-          "title": "Le sommeil a évolué",
-          "better": "Votre sommeil a été meilleur récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points.",
-          "harder": "Votre sommeil a été plus difficile récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points."
-        },
-        "energy": {
-          "title": "L'énergie a évolué",
-          "better": "Votre énergie a été meilleure récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points.",
-          "harder": "Votre énergie a été plus difficile récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points."
-        }
-      },
-      "pattern": {
-        "weekdayTitle": "Les {{day}} ont tendance à être plus lourds",
-        "weekdayBody": "Votre stress tend à être plus élevé le {{day}} (environ {{value}}) que lors d'une journée typique (environ {{base}}).",
-        "weekdayEvidence": "Basé sur {{count}} points du {{day}} comparés à votre moyenne générale.",
-        "sleepMoodTitle": "Un meilleur sommeil s'accompagne de meilleures journées",
-        "sleepMoodBody": "Les jours où vous évaluez mieux votre sommeil, votre humeur tend aussi à être meilleure.",
-        "sleepMoodEvidence": "Basé sur {{count}} points où vous avez enregistré à la fois le sommeil et l'humeur.",
-        "stressEnergyTitle": "Un stress plus élevé s'accompagne d'une énergie plus faible",
-        "stressEnergyBody": "Lorsque votre stress est plus élevé, votre énergie tend à être plus faible le même jour.",
-        "stressEnergyEvidence": "Basé sur {{count}} points où vous avez enregistré à la fois le stress et l'énergie."
-      },
-      "context": {
-        "feelingsTitle": "Ce qui revient le plus souvent",
-        "feelingsBodySingle": "Voici ce qui revient le plus dans vos points quotidiens : {{list}}.",
-        "feelingsBodyMultiple": "Voici ce qui revient le plus dans vos points quotidiens : {{list}}.",
-        "feelingsEvidenceItem": "{{tag}} dans {{count}} des {{total}} points",
-        "askTitle": "Ce que vous demandez le plus souvent",
-        "askBody": "Lorsque vous faites un point, vous dites le plus souvent que ce qui aiderait serait : {{answer}}.",
-        "askEvidence": "Vous avez choisi cela dans {{count}} de vos points."
-      },
-      "helps": {
-        "feedbackTitle": "Comment les étapes suggérées fonctionnent",
-        "feedbackBodyPositive": "Vous avez dit qu'une étape suggérée a aidé {{helpful}} fois sur les {{answered}} fois où vous nous l'avez dit.",
-        "feedbackBodyMixed": "Les étapes suggérées ont aidé {{helpful}} fois sur les {{answered}} fois où vous nous l'avez dit — cela vaut la peine d'en essayer d'autres.",
-        "feedbackEvidence": "Basé sur vos réponses à « comment vous sentez-vous maintenant ? » après un point.",
-        "categoryTitle": "Le type d'étape que vous terminez réellement",
-        "categoryBody": "Vous avez tendance à aller au bout surtout des étapes de {{category}}.",
-        "categoryEvidence": "Vous avez terminé {{done}} des {{total}} étapes de {{category}} dans votre programme quotidien."
-      }
-    }
-  },
-  "therapistSuggestionCard": {
-    "defaultTherapistName": "Votre thérapeute",
-    "suggestedForYou": "a suggéré cela pour vous",
-    "open": "Ouvrir",
-    "markDone": "Marquer comme fait"
-  },
   "pendingInvitationsCard": {
     "title_one": "Vous avez une invitation de thérapeute",
     "title_other": "{{count}} invitations de thérapeute",
@@ -1787,66 +1657,6 @@
     "saving": "Enregistrement…",
     "updateRating": "Mettre à jour la note",
     "submitRating": "Envoyer la note"
-  },
-  "therapistNudgeCard": {
-    "noteFrom": "Une note de {{name}}",
-    "defaultTherapistName": "votre thérapeute",
-    "gotIt": "Compris"
-  },
-  "betweenSessionGrid": {
-    "eyebrow": "Soutien au quotidien",
-    "tiles": {
-      "check-in": {
-        "label": "Faire un bilan",
-        "description": "Notez comment vous allez en ce moment"
-      },
-      "check-in-history": {
-        "label": "Historique",
-        "description": "Revoir les bilans passés"
-      },
-      "journal": {
-        "label": "Journal",
-        "description": "Écrivez ce qui vous passe par la tête"
-      },
-      "evening-ritual": {
-        "label": "Clore la journée",
-        "description": "Rituel du soir de 2 minutes"
-      },
-      "regulate": {
-        "label": "Réguler les émotions",
-        "description": "Respiration et ancrage"
-      },
-      "cold-reset": {
-        "label": "Réinitialisation froide",
-        "description": "Réinitialisation physiologique de 30 secondes"
-      },
-      "thera": {
-        "label": "Discuter avec Thera",
-        "description": "Compagnon IA 24h/24 et 7j/7"
-      },
-      "toolkit": {
-        "label": "Boîte à Outils",
-        "description": "Exercices et stratégies d'adaptation fondés sur des preuves"
-      },
-      "find-therapist": {
-        "label": "Trouver un Thérapeute",
-        "description": "Parcourez des professionnels vérifiés"
-      },
-      "circles": {
-        "label": "Cercles de Soutien",
-        "description": "Connectez-vous avec d'autres personnes vivant la même chose"
-      },
-      "library": {
-        "label": "Bibliothèque",
-        "description": "Lectures et programmes plus longs, à la demande."
-      }
-    },
-    "focusTile": {
-      "dayProgress": "Jour {{day}} sur {{total}} · étapes du jour",
-      "myFocus": "Mon focus : {{area}}",
-      "pickArea": "Choisissez un domaine et obtenez un plan avec un calendrier.",
-      "setFocus": "Définir un focus"
-    }
   },
   "carryingManagerDialog": {
     "title": "Ce que vous portez",
@@ -1930,107 +1740,6 @@
     "afternoon": "Une minute au calme ici, ça compte.",
     "evening": "Quelle qu'ait été la journée, vous pouvez la déposer ici."
   },
-  "pushPermissionPrompt": {
-    "dismissAriaLabel": "Ignorer l'invite de rappel",
-    "enabledToastTitle": "Rappels activés",
-    "enabledToastDescription": "Une incitation douce par jour, à une heure que vous pouvez changer dans les paramètres.",
-    "title": "Vous voulez un rappel quotidien ?",
-    "description": "Vous avez fait vos bilans régulièrement. Nous pouvons envoyer une incitation discrète par jour — et rien d'autre, sauf si vous le demandez.",
-    "turnOn": "Activer les rappels",
-    "notNow": "Pas maintenant"
-  },
-  "quickCheckInCard": {
-    "eyebrow": "Bilan rapide",
-    "faces": {
-      "rough": "Difficile",
-      "low": "Bas",
-      "okay": "Correct",
-      "good": "Bien",
-      "great": "Très bien"
-    },
-    "topics": {
-      "work": "Travail",
-      "sleep": "Sommeil",
-      "people": "Relations",
-      "money": "Argent",
-      "health": "Santé",
-      "nothingSpecific": "Rien de particulier"
-    },
-    "moodPrompt": "Comment allez-vous en ce moment ?",
-    "mindPrompt": "Qu'est-ce qui vous préoccupe ?",
-    "chooseAtLeastOne": "Choisissez-en au moins un",
-    "removeTopic": "Retirer {{tag}}",
-    "addYourOwn": "Ajoutez le vôtre",
-    "addYourOwnTopicAriaLabel": "Ajouter votre propre sujet",
-    "sleepQuestion": "Comment avez-vous dormi ?",
-    "sleepHint": "Plus élevé = meilleur sommeil",
-    "sleepOptions": [
-      "Très mauvais",
-      "Mauvais",
-      "Correct",
-      "Bon",
-      "Excellent"
-    ],
-    "energyQuestion": "Énergie en ce moment",
-    "energyHint": "Plus élevé = plus d'énergie",
-    "energyOptions": [
-      "Vide",
-      "Basse",
-      "Stable",
-      "Élevée",
-      "Pleine"
-    ],
-    "saving": "Enregistrement…",
-    "logIt": "Enregistrer",
-    "exploreFurther": "Envie d'explorer cela plus en détail ?",
-    "exploreFurtherBody": "Un bilan complet recueille plus de détails et donne à votre Progrès une image plus claire dans le temps.",
-    "startFullCheckIn": "Commencer un bilan complet",
-    "loggedToast": "Enregistré. Merci d'avoir fait votre bilan.",
-    "sessionExpiredToast": "Votre session doit être actualisée. Veuillez vous reconnecter.",
-    "saveFailedToast": "Cela n'a pas été enregistré. Vos réponses sont toujours là — veuillez réessayer.",
-    "collapse": "Réduire",
-    "addSleepEnergy": "Ajouter le sommeil et l'énergie (facultatif)",
-    "nextEyebrow": "Enregistré. Maintenant, un instant pour vous",
-    "nextTitle": "Retrouvez un peu d'apaisement en environ deux minutes",
-    "nextDismiss": "Pas maintenant",
-    "minutes_one": "{{count}} min",
-    "minutes_other": "{{count}} min",
-    "steps": {
-      "breathe": {
-        "title": "Ralentir votre respiration",
-        "body": "Deux courtes inspirations, une longue expiration"
-      },
-      "ground": {
-        "title": "Revenir à la pièce",
-        "body": "Nommez ce que vous voyez, entendez et ressentez"
-      },
-      "low": {
-        "title": "Alléger une humeur lourde",
-        "body": "Un petit geste bienveillant pour l'instant présent"
-      },
-      "sleep": {
-        "title": "Se préparer au sommeil",
-        "body": "Calmer un esprit agité avant de dormir"
-      },
-      "overwhelmed": {
-        "title": "Alléger la charge",
-        "body": "Choisissez une seule chose et laissez le reste de côté"
-      },
-      "lonely": {
-        "title": "Se sentir moins seul",
-        "body": "Une façon douce de renouer le contact"
-      },
-      "body": {
-        "title": "Être à l'écoute de son corps",
-        "body": "Remarquez et relâchez les zones de tension"
-      },
-      "savour": {
-        "title": "Noter ce qui a aidé",
-        "body": "Une simple ligne pour vous en souvenir"
-      }
-    },
-    "badge": "Check-in rapide · 30 s"
-  },
   "savedWorkCard": {
     "title": "Votre travail enregistré",
     "itemsWaiting_one": "{{count}} élément en attente",
@@ -2075,10 +1784,6 @@
   "sectionHeader": {
     "showLess": "Afficher moins",
     "all": "Tout"
-  },
-  "theraProactiveNudge": {
-    "eyebrow": "De la part de Thera",
-    "dismissAriaLabel": "Pas maintenant"
   },
   "theraPulseCard": {
     "label": "Pouls de Thera",
@@ -2136,22 +1841,6 @@
         "high": "Doux"
       }
     }
-  },
-  "theralinkNoticeCard": {
-    "ariaLabel": "Observation Theralink",
-    "noticedSomething": "J'ai remarqué quelque chose",
-    "meanings": {
-      "sittingWith": "Ce genre de changement mérite parfois qu'on s'y arrête.",
-      "compoundQuietly": "Des habitudes comme celle-ci s'accumulent discrètement.",
-      "worthNoticing": "Cela vaut la peine d'être remarqué."
-    },
-    "fallbackCta": {
-      "exploreWithThera": "Explorer cela avec Thera",
-      "openMoment": "Ouvrir ce moment",
-      "reflectOnThis": "Réfléchir à cela",
-      "writeAboutThis": "Écrire à ce sujet"
-    },
-    "notNow": "Pas maintenant"
   },
   "checkinCard": {
     "eveningRitual": "RITUEL DU SOIR",
@@ -2695,29 +2384,6 @@
       "reachOut": "demander de l'aide"
     }
   },
-  "spiralRisk": {
-    "reasons": {
-      "frequentGroundingSessions": "des séances d’ancrage fréquentes cette semaine",
-      "twoGroundingSessions": "deux séances d’ancrage cette semaine",
-      "moodTrendingLower": "une humeur en baisse",
-      "stressTrendingUp": "un stress en hausse",
-      "sleepLighter": "un sommeil plus léger",
-      "lastCheckInTender": "le dernier point était délicat",
-      "stressHighLastCheckIn": "le stress était élevé lors du dernier point",
-      "harderWindow": "c’est généralement un moment plus difficile pour vous"
-    },
-    "suggestion": {
-      "elevatedTitle": "Thera a remarqué un schéma",
-      "elevatedBody": "{{reasons}}. Une courte pause maintenant tend à rendre le reste de la journée plus douce.",
-      "watchTitle": "Un point en douceur",
-      "watchBodyWithReason": "Thera a remarqué {{reason}}. Sans pression, juste présent.",
-      "watchBodyDefault": "Thera est là si vous voulez souffler une minute.",
-      "ctaBreathing": "Deux minutes de respiration",
-      "ctaCalm": "Ouvrir un moment de calme",
-      "ctaWrite": "Écrire une ligne",
-      "ctaCheckIn": "Point rapide"
-    }
-  },
   "dailyQuote": {
     "dailyInspiration": "Inspiration du jour",
     "quotes": {
@@ -3119,54 +2785,6 @@
       "placeholder": "Par exemple : quelqu'un qui me donne des choses concrètes à essayer, ou quelqu'un qui écoute surtout."
     },
     "unsavedWhat": "les réponses modifiées dans ce formulaire"
-  },
-  "intakeFormCard": {
-    "title": "Aidez votre thérapeute à vous connaître",
-    "description": "Remplissez un court formulaire d'admission avec vos préoccupations, antécédents et objectifs pour {{name}}.",
-    "start": "Commencer le formulaire d'admission",
-    "submittedOn": "Formulaire d'admission envoyé {{date}}",
-    "edit": "Modifier"
-  },
-  "featureDiscoveryCard": {
-    "eyebrow": "Quelque chose de nouveau à essayer",
-    "dismiss": "Ignorer",
-    "features": {
-      "library": {
-        "title": "Explorez la Bibliothèque",
-        "description": "Des leçons guidées sur l'humeur, le sommeil, l'estime de soi et plus — choisissez un parcours adapté à ce que vous traversez.",
-        "cta": "Parcourir la Bibliothèque"
-      },
-      "circles": {
-        "title": "Rejoignez un Cercle",
-        "description": "Des séances en petit groupe avec des personnes vivant des situations similaires, animées par un modérateur.",
-        "cta": "Voir les Cercles ouverts"
-      },
-      "toolkit": {
-        "title": "Essayez la Boîte à outils",
-        "description": "Des exercices courts et pratiques pour l'anxiété, les ruminations et les moments difficiles — choisissez-en un et essayez-le maintenant.",
-        "cta": "Ouvrir la Boîte à outils"
-      },
-      "thera": {
-        "title": "Parlez à Thera",
-        "description": "Le compagnon IA de Theralink est disponible à tout moment pour réfléchir à quelque chose.",
-        "cta": "Démarrer une conversation"
-      },
-      "wellbeing_goal": {
-        "title": "Définissez un objectif",
-        "description": "Choisissez un domaine à travailler et suivez une vraie progression par rapport à votre propre point de départ.",
-        "cta": "Définir un objectif"
-      },
-      "assessments": {
-        "title": "Faites une évaluation rapide",
-        "description": "PHQ-9, GAD-7 et d'autres vous donnent une base plus claire pour suivre les changements au fil du temps.",
-        "cta": "Faire une évaluation"
-      },
-      "journal": {
-        "title": "Écrivez une réflexion",
-        "description": "Une entrée de journal plus longue, à deux questions — différente d'un check-in rapide, pour quand quelque chose demande plus d'espace.",
-        "cta": "Écrire une réflexion"
-      }
-    }
   },
   "launch": {
     "paused": "En pause",

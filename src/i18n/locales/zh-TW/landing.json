@@ -1,23 +1,4 @@
 {
-  "editorialHero": {
-    "sectionHeading": "是什麼帶你來到 Theralink？",
-    "audienceAriaLabel": "選擇身份，點選標籤切換",
-    "audienceTherapist": "我是治療師",
-    "audienceClient": "我想改善我的身心健康",
-    "headlineClient": "心理健康支持，<1>隨時觸手可及</1>。",
-    "headlineTherapist": "<1>支援</1>你的來訪者。<2>簡化</2>你的工作。<3>拓展</3>你的影響力。",
-    "sublineClient": "實用的療癒工具、引導方案、自助資源和專業支援管道，全部串連在一個私密的地方。",
-    "sublineTherapist": "在療程之間與來訪者保持聯絡，減少行政事務，讓新來訪者更容易找到你。",
-    "ctaTherapist": "建立治療師帳戶 →",
-    "ctaClient": "開始我的身心健康之旅 →",
-    "findProfessionalSupport": "尋找專業支援",
-    "signInToAccount": "登入你的帳戶",
-    "trustPrivate": "私密且安全",
-    "trustFree": "免費，無需信用卡",
-    "trustAvailable": "全球可用",
-    "chooseOne": "選一項開始",
-    "audienceOrganisation": "給組織"
-  },
   "nav": {
     "howItWorks": "使用方式",
     "features": "功能特色",
@@ -219,28 +200,6 @@
     "body2": "它不是危機服務，也無法替代治療，而是那段「中間時光」——週四的夜晚、漫長的週末，或下次預約前的空檔。",
     "body3": "無論你是否在 Theralink 上有治療師，它都同樣適用。如果有，你寫下的內容可以為治療師提供溫和的背景資訊；如果沒有，這些內容就只屬於你——一個安放心事的私密角落。"
   },
-  "howItWorksClient": {
-    "eyebrow": "使用方式",
-    "headline": "在需要的日子裡，邁出小小的一步。",
-    "steps": {
-      "1": {
-        "title": "記錄",
-        "body": "每當思緒變得嘈雜時，只需兩分鐘、輕輕一點，它們就能從腦海中釋放出來，而不是一直困在那裡。無需書寫。"
-      },
-      "2": {
-        "title": "梳理",
-        "body": "Theralink 將你剛剛說出的感受，轉化為幾個小小的步驟，適合你此刻真實的狀態，而不是你原本計畫的樣子。"
-      },
-      "3": {
-        "title": "改善",
-        "body": "看見你在單獨某一天內無法察覺的模式。進步，以及終於能為之命名的語言——屬於你，是否分享，由你決定。"
-      },
-      "4": {
-        "title": "感覺更好",
-        "body": "不會一夜之間發生，也不會每天都有，但會一點點變得更容易承受，有些日子，甚至會徹底輕鬆起來。"
-      }
-    }
-  },
   "privacy": {
     "eyebrow": "隱私優先的設計",
     "headlineA": "你寫下的內容",
@@ -262,88 +221,6 @@
     "cta": "開始使用 →",
     "trustLine": "客戶免費 · 無需信用卡 · 總部位於英國"
   },
-  "featuresGrid": {
-    "headingLead": "使用",
-    "headingEmphasis": "Theralink 會帶來什麼改變",
-    "subheading": "為客戶帶來更好的成效，同時不增加您的行政工作量。",
-    "items": {
-      "keepWorking": {
-        "title": "客戶在療程之間持續投入",
-        "body": "反思、日記記錄與引導式工具，讓進步在你見不到他們的六天裡持續發生。"
-      },
-      "walkInKnowing": {
-        "title": "療程開始前你已心中有數",
-        "body": "簡明易讀地呈現這兩週的真實情況，無需猜測，也無需十分鐘的補充說明。"
-      },
-      "fewerAdminHours": {
-        "title": "更少行政時間",
-        "body": "筆記、任務、日程安排和客戶檔案集中在一處，讓你的夜晚屬於自己。"
-      },
-      "fewerClientsDrift": {
-        "title": "更少客戶流失",
-        "body": "預約之間的溫和聯絡讓人們保持投入，從而帶來更穩定的出席率。"
-      },
-      "newClientsFindYou": {
-        "title": "新客戶找到你",
-        "body": "專業檔案頁面，讓正在尋找治療師的人們看到你，並按你設定的條件與你建立聯絡。"
-      }
-    }
-  },
-  "finalCtaDark": {
-    "headingLead": "加入提供",
-    "headingEmphasis": "更緊密關懷的治療師行列。",
-    "body": "Theralink 由治療師與治療師共同打造，並圍繞真實臨床實踐持續打磨。加入這個平台，幫助你鞏固客戶關係、減輕行政負擔，也讓尋求治療的人們更容易發現你、與你建立聯絡。",
-    "cta": "建立您的治療師帳戶 →",
-    "trustLine": "免費開始 · 無需信用卡"
-  },
-  "heroPreviewCards": {
-    "therapist": {
-      "ariaLabel": "Theralink 治療師儀表板預覽，顯示客戶名單、今日療程和一條提醒",
-      "dateEyebrow": "今天 · 週二 6月4日",
-      "greeting": "下午好，",
-      "name": "Dr. Reeves",
-      "sessionsAlertLine": "今日 2 場療程 · 1 條提醒",
-      "statActiveLabel": "活躍",
-      "statActiveSub": "全部積極參與",
-      "statTodayLabel": "今天",
-      "statTodaySub": "下一場 下午 2:00",
-      "statCheckInsLabel": "簽到次數",
-      "statCheckInsSub": "本週",
-      "statAvgMoodLabel": "平均心情",
-      "statAvgMoodSub": "↓ 較上次下降",
-      "clientName": "Amara Osei",
-      "stressFlag": "週二標記為高壓力"
-    },
-    "client": {
-      "ariaLabel": "Theralink 應用預覽，顯示早間問候語、每週簽到連續天數和快速簽到心情選擇器",
-      "dateEyebrow": "週日 · 8月30日",
-      "greeting": "早上好",
-      "slowDownLine": "在這裡，我們可以讓一切慢下來。",
-      "checkedInPrefix": "本週你已簽到",
-      "checkedInSuffix": "次",
-      "quickCheckInEyebrow": "快速簽到",
-      "quickCheckInQuestion": "你現在感覺怎麼樣？",
-      "privacyNote": "已私密儲存。它屬於你，是否分享，由你決定。",
-      "faceRough": "真的很掙扎",
-      "faceLow": "有些掙扎",
-      "faceOkay": "還好",
-      "faceGood": "相當不錯",
-      "faceGreat": "很好"
-    }
-  },
-  "existingClientsSection": {
-    "headingLead": "持續支援你的",
-    "headingEmphasis": "現有客戶",
-    "body1": "治療不會隨著療程結束而停止，但預約之間發生的許多事情往往無人看見。",
-    "body2": "Theralink 幫助治療在療程之間得以延續，讓客戶在整個旅程中保持投入、獲得支援並保持自我負責。作為治療師，您可以在每次療程前獲得關於客戶進展的有意義的洞察，幫助您提供更有依據、更個人化的關懷，同時減少花在瞭解近況上的時間。",
-    "benefits": {
-      "reflectionsJournaling": "安全的客戶反思與日記記錄",
-      "aiSupportedCare": "AI 輔助的療程間關懷",
-      "sessionPrep": "更充分的療程準備",
-      "lessAdmin": "更少的行政工作",
-      "moreInformedSessions": "更有依據的治療療程"
-    }
-  },
   "discoverabilitySection": {
     "headingLead": "被",
     "headingEmphasis": "尋求治療的人發現",
@@ -356,87 +233,6 @@
       "fees": "您的收費標準"
     },
     "closing": "Theralink 幫助彌合尋求支援的人們與願意提供幫助的治療師之間的距離。"
-  },
-  "therapistHowItWorksSection": {
-    "eyebrow": "使用方式",
-    "headingLead": "五個步驟，實現",
-    "headingEmphasis": "更緊密的關懷",
-    "steps": {
-      "createProfile": "建立您的治療師檔案。",
-      "inviteClients": "邀請您現有的客戶建立連線。",
-      "receiveUpdates": "在療程之間安全接收更新與反思內容。",
-      "beDiscovered": "被尋求治療的人發現。",
-      "deliverCare": "提供更有依據、更連續的關懷。"
-    }
-  },
-  "internationalBand": {
-    "heading": "面向全球開放",
-    "body": "Theralink 面向全球的治療師和客戶開放。您可以自行決定與哪些國家的人合作、是提供線上還是線下治療，以及接受哪些客戶。"
-  },
-  "trustGovernance": {
-    "eyebrow": "信任與臨床治理",
-    "headingLead": "經得起",
-    "headingEmphasis": "專業審視的構建",
-    "items": {
-      "evidenceInformed": {
-        "title": "循證設計",
-        "body": "工具借鑑 CBT、ACT、DBT 及正念練習，並結合 PHQ-9、GAD-7、DASS-21 等經過驗證的測量工具。",
-        "cta": "檢視臨床證據"
-      },
-      "aiAssists": {
-        "title": "AI 輔助而非決策",
-        "body": "AI 負責總結和提示，不進行診斷、治療或臨床決策，臨床責任始終由您承擔。",
-        "cta": "瞭解 AI 的使用方式"
-      },
-      "security": {
-        "title": "安全與保密",
-        "body": "傳輸和儲存均加密，實行行級訪問控制，每條客戶記錄的資料歸屬清晰明確。",
-        "cta": "檢視安全與隱私詳情"
-      }
-    },
-    "disclaimer": "Theralink 是治療的輔助工具，不能替代臨床判斷，也不是緊急或危機服務。",
-    "visitTrustCentre": "訪問信任中心"
-  },
-  "finalCtaClientCard": {
-    "headingLead": "為那些",
-    "headingEmphasis": "中間的日子",
-    "sub": "開啟你的私密空間，不到兩分鐘即可完成。",
-    "cta": "從 Theralink 開始 →",
-    "signInLink": "已有帳戶？登入",
-    "trustLine": "免費開始 · 無需信用卡 · 可獨立使用，也可在有需要時連線治療師"
-  },
-  "whatItIsSupport": {
-    "eyebrow": "為我自己",
-    "headingLead": "我需要",
-    "headingEmphasis": "支援",
-    "subheading": "你不必正在接受治療才能使用 Theralink，你只需要是一個正揹負著什麼、想要一個比自己腦海更安靜的地方來放下它的人。",
-    "quote": "「如果你有治療師，可以與他們連線；如果沒有，也完全沒關係。」",
-    "bullets": {
-      "daysStopBlurring": {
-        "title": "面對真實時刻的實用工具",
-        "body": "取自 CBT、ACT 和 DBT 的引導練習，適用於焦慮、不堪負荷、心情低落和壓力。"
-      },
-      "noticePatterns": {
-        "title": "引導方案與資源",
-        "body": "結構化的課程路線和閱讀內容，依你自己的步調一步步培養技能。"
-      },
-      "hardMomentsSomewhere": {
-        "title": "艱難的時刻有處可去",
-        "body": "針對情緒螺旋、不堪重負、憤怒、悲傷、麻木或需要紮根時刻的小型引導式練習。"
-      },
-      "notAlone": {
-        "title": "需要時有專業支援",
-        "body": "尋找治療師，或連結你已經在看的治療師，讓照護在療程之間延續。"
-      },
-      "startToFeelBetter": {
-        "title": "你開始感覺好一些",
-        "body": "不是瞬間發生，也不是每一天，但會隨著時間變得更穩定，也更像你自己。"
-      },
-      "supportTapAway": {
-        "title": "支援從不遙遠",
-        "body": "適用於您所在國家的危機資源，一旦需要，隨時可用。"
-      }
-    }
   },
   "trustCentre": {
     "meta": {
@@ -670,46 +466,6 @@
     "priceClientsTitle": "Theralink 對客戶免費",
     "priceClientsBody": "您的客戶加入您、簽到、完成您傳送的練習或傳訊息給您，永遠不用付費，您也不會因客戶的使用而被收費。您的方案是唯一的費用。",
     "priceLink": "查看各方案的完整內容"
-  },
-  "photoShowcase": {
-    "tiles": {
-      "sleep": {
-        "title": "睡眠",
-        "body": "當腦袋停不下來時，幫助你放鬆下來。"
-      },
-      "anxiety": {
-        "title": "焦慮與恐慌",
-        "body": "引導步驟，幫助放慢呼吸、讓身體緩下來。"
-      },
-      "lowMood": {
-        "title": "心情低落",
-        "body": "在沉重的日子裡，小而實際的行動。"
-      },
-      "burnout": {
-        "title": "壓力與倦怠",
-        "body": "幫助你恢復精力的方案。"
-      },
-      "between": {
-        "title": "療程之間的支持",
-        "body": "指派作業，並查看客戶完成了哪些。"
-      },
-      "prep": {
-        "title": "進入療程前心裡有數",
-        "body": "每次療程前，簽到和筆記都已整理成摘要。"
-      },
-      "discover": {
-        "title": "被更多人發現",
-        "body": "公開檔案讓新客戶找得到您。"
-      }
-    },
-    "client": {
-      "eyebrow": "支持你正在面對的事",
-      "title": "從今天對你重要的事開始"
-    },
-    "therapist": {
-      "eyebrow": "圍繞您的執業打造",
-      "title": "行政工作更少，有更多時間做您受訓要做的事。"
-    }
   },
   "concept": {
     "navProviders": "給服務提供者",

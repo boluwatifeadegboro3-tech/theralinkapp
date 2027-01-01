@@ -1418,18 +1418,6 @@
     "addExample": "Fi alábàárà àpẹẹrẹ kún un",
     "browseConsole": "Wo ojú-iṣẹ́ náà ká"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Ọ̀fẹ́",
-      "starter": "Ìbẹ̀rẹ̀",
-      "pro": "Pro",
-      "enterprise": "Ilé-Iṣẹ́"
-    },
-    "customPrice": "Pàtó",
-    "redirecting": "Ń darí...",
-    "upgradeToTier": "Gòkè Lọ Sí {{tier}}",
-    "upgradeBody": "O wà lórí ètò <strong>{{current}}</strong>. Gòkè lọ sí <strong>{{target}}</strong> láti ṣí ẹ̀yà yìí sílẹ̀."
-  },
   "therapistInsightsView": {
     "title": "Ìjìnlẹ̀ òye",
     "subtitle": "Àwọn àmì tí Thera ti ṣàkíyèsí káàkiri àwọn alábàárà rẹ tí ń ṣiṣẹ́. Kọ ọ̀kankan sí àkọsílẹ̀ ìkọ̀kọ̀ ní tẹ̀ẹ́ kan.",
@@ -2024,10 +2012,6 @@
     "bookFor": "Ta ni ìpàdé náà wà fún?",
     "bookForBody": "Yan alábàárà kan, lẹ́yìn náà yan ọjọ́ àti àkókò.",
     "bookNoClients": "O nílò alábàárà nínú àtòkọ rẹ kí o tó lè ṣètò ìpàdé."
-  },
-  "sessionSavingsCard": {
-    "footer": "Kíka àkópọ̀ yìí = <1>~ìṣẹ́jú {{minutes}} tí a fi pamọ́</1> ní ìbẹ̀rẹ̀ ìpàdé rẹ.",
-    "hero": "Àwọn onímọ̀-ìtọ́jú ń fi <1>~ìṣẹ́jú 10–15</1> pamọ́ fún ìpàdé kọ̀ọ̀kan nípa kíka àkópọ̀ kí ìpàdé rẹ tó dé ti Theralink dípò bíbéèrè lọ́wọ́ àwọn alábàárà láti dárò."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Gbé Dátà Mi Sílẹ̀",

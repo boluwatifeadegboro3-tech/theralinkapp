@@ -1434,18 +1434,6 @@
     "addExample": "Ajouter un client d'exemple",
     "browseConsole": "Parcourir la console"
   },
-  "therapistFeatureGate": {
-    "tiers": {
-      "free": "Gratuit",
-      "starter": "Starter",
-      "pro": "Pro",
-      "enterprise": "Entreprise"
-    },
-    "customPrice": "Personnalisé",
-    "redirecting": "Redirection...",
-    "upgradeToTier": "Passer à {{tier}}",
-    "upgradeBody": "Vous êtes sur le forfait <strong>{{current}}</strong>. Passez à <strong>{{target}}</strong> pour débloquer cette fonctionnalité."
-  },
   "therapistInsightsView": {
     "title": "Observations",
     "subtitle": "Signaux remarqués par Thera dans l'ensemble de votre patientèle active. Classez-en un comme note privée en un geste.",
@@ -2040,10 +2028,6 @@
     "bookFor": "Pour qui est la séance ?",
     "bookForBody": "Choisissez un client, puis la date et l'heure.",
     "bookNoClients": "Il vous faut un client dans votre liste avant de pouvoir réserver une séance."
-  },
-  "sessionSavingsCard": {
-    "footer": "Lire ce résumé = <1>~{{minutes}} minutes économisées</1> au début de votre séance.",
-    "hero": "Les thérapeutes économisent <1>~10 à 15 minutes</1> par séance en lisant le résumé avant séance de Theralink au lieu de demander aux clients de résumer."
   },
   "therapistDataExportCard": {
     "downloadMyData": "Télécharger mes données",

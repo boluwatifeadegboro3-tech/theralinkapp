@@ -548,12 +548,6 @@
       "resendFailedTitle": "دوبارہ نہیں بھیجا جا سکا"
     }
   },
-  "tourReplayCard": {
-    "title": "پروڈکٹ ٹور",
-    "therapistDescription": "آپ کے کنسول کا ایک جائزہ: کلائنٹس، درخواستیں، سیشنز، نوٹس، اسائنمنٹس اور دریافت ہونا۔",
-    "clientDescription": "Theralink کا ایک جائزہ: چیک-انز، Thera، آپ کے ٹولز، گائیڈڈ ٹریکس اور پیشرفت۔",
-    "cta": "ٹور دوبارہ لیں"
-  },
   "twoStepVerificationCard": {
     "title": "دو مرحلہ کی تصدیق",
     "description": "ہر سائن ان پر authenticator ایپ سے ایک اضافی کوڈ شامل کریں۔ معالج اکاؤنٹس کے لیے سختی سے تجویز کردہ۔",

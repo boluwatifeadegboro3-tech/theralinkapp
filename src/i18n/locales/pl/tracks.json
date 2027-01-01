@@ -214,12 +214,6 @@
     "showingUpCounts": "To, że się pojawiłeś/aś, się liczy. Wykonałeś/aś tę pracę.",
     "joinCircle": "Dołącz do {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Powiedz nam, przez co teraz przechodzisz",
-    "placeholder": "Na przykład: Budzę się z niepokojem przed pracą",
-    "emptyText": "Nic jeszcze nie pasuje do tych słów. Spróbuj nazwać uczucie, np. zaniepokojenie, żałoba lub wypalenie.",
-    "openLabel": "Otwórz tę ścieżkę"
-  },
   "trackProgressBar": {
     "progressLabel": "{{completed}} z {{total}} modułów"
   },

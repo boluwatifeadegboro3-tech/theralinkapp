@@ -222,12 +222,6 @@
     "showingUpCounts": "Zuwa yana da ƙima. Ka yi aikin.",
     "joinCircle": "Shiga {{circleName}}"
   },
-  "trackFinder": {
-    "heading": "Gaya mana abin da kake fuskanta yanzu",
-    "placeholder": "Misali: Ina kullum tashi ina jin tsoron aiki",
-    "emptyText": "Babu abin da ya dace da waɗancan kalmomi tukuna. Gwada ambaton jin, kamar damuwa, baƙin ciki na rashi ko gajiyar kai.",
-    "openLabel": "Buɗe wannan hanya"
-  },
   "trackProgressBar": {
     "progressLabel": "Sassa {{completed}} na {{total}}"
   },
