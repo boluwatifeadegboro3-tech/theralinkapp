@@ -8,12 +8,16 @@ export type Slept = 'well' | 'okay' | 'poor';
 
 export interface MonthEntry { id: string; at: string; mood: number | null; feelings: string[]; words: string; moment: string | null;
   /** Last night, as rated that day: 1 to 5. */ sleep?: number | null;
+  kind?: 'check_in' | 'journal' | 'moment' | 'reflection' | 'evening_ritual';
+  title?: string | null;
+  /** Each question with what they answered, when it was kept. */ turns?: { question: string; answer: string }[];
+  /** How they said they felt afterwards: better, same or worse. */ after?: string | null;
   /** Their words may mean they are in danger. */ risk?: boolean }
-export interface MonthAction { id: string; at: string; title: string; source: string | null; helped: boolean | null; route?: string | null }
+export interface MonthAction { id: string; at: string; title: string; source: string | null; helped: boolean | null; route?: string | null; /** What they wrote about it. */ said?: string | null }
 export interface ProgressDay { key: string; felt: DayFelt | null; slept?: Slept | null; entries: MonthEntry[]; actions: MonthAction[] }
 
 /** The activity's name, without the quote marks it carries inside a sentence. */
-const nameOf = (title: string | null, source: string | null) => activityName(title, source).replace(/^"([^"]*)"$/, '$1');
+export const nameOf = (title: string | null, source: string | null) => activityName(title, source).replace(/^"([^"]*)"$/, '$1');
 const two = (n: number) => String(n).padStart(2, '0');
 /** The day on the person's own clock, as 2026-12-29. */
 export const dayKeyOf = (d: Date) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
@@ -103,4 +107,15 @@ export function didThatDay(day: ProgressDay): { name: string; helped: boolean }[
   });
   day.entries.filter((e) => e.moment).forEach((e) => { const name = nameOf(e.moment, 'moment'); did.set(name, !!did.get(name)); });
   return [...did].map(([name, helped]) => ({ name, helped }));
+}
+
+export type DayItem = { at: string; entry: MonthEntry; action?: undefined } | { at: string; entry?: undefined; action: MonthAction & { name: string } };
+/** The day as it happened, first thing first. A Moment is stored as writing and as something done; the writing says more, so it is shown once, as that. */
+export function dayInOrder(day: ProgressDay): DayItem[] {
+  const moments = new Set(day.entries.filter((e) => e.moment).map((e) => nameOf(e.moment, 'moment')));
+  const actions = day.actions.filter((a) => a.title.trim()).map((a) => ({ ...a, name: nameOf(a.title, a.source) })).filter((a) => !moments.has(a.name));
+  return [
+    ...day.entries.map((entry) => ({ at: entry.at, entry })),
+    ...actions.map((action) => ({ at: action.at, action })),
+  ].sort((a, b) => +new Date(a.at) - +new Date(b.at));
 }

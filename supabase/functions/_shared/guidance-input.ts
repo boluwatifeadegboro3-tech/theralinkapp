@@ -2,7 +2,7 @@ import { z } from 'npm:zod@^4.6.7';
 const language = z.string().max(40).optional();
 export const checkInInput = z.object({
   turns: z.array(z.object({ question: z.string().max(1000), answer: z.string().max(10000) })).max(40).optional(),
-  finish: z.boolean().optional(), language, timezone: z.string().max(100).optional(),
+  finish: z.boolean().optional(), stream: z.boolean().optional(), language, timezone: z.string().max(100).optional(),
   time_band: z.enum(['morning', 'afternoon', 'evening', 'late_night']).optional(),
 }).passthrough();
 export const focusInput = z.object({

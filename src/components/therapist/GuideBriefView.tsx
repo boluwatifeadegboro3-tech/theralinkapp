@@ -17,7 +17,6 @@ import { SharedEntryDetailBody } from './SharedEntrySheet';
  */
 
 const card = 'rounded-[22px] border border-card-border bg-card p-5 sm:p-6';
-const label = 'mb-1.5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-sage';
 
 function Part({ n, id, title, hint, children }: { n: number; id: string; title: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -118,20 +117,36 @@ export function GuideBriefView({ brief, clientId, clientName }: { brief: GuideBr
       )}
 
       <Part n={++n} id="gb-since" title={t('guideBrief.since', 'Since last session')}>
-        <div className={card}>
-          <p className="font-display text-[17px] leading-[1.65] text-foreground">
+        <div className="on-photo rounded-[22px] bg-[#1f4636] p-5 sm:p-6">
+          <p className="font-display text-[19px] leading-[1.6] text-white">
             {brief.since || t('guideBrief.nothingSince', 'Nothing shared since you last met.')}
           </p>
         </div>
       </Part>
+
+      {!!brief.days?.length && (
+        <Part n={++n} id="gb-days" title={say('Their days')}>
+          <ol className="space-y-2.5">
+            {brief.days.map((d, i) => (
+              <li key={i} className="flex flex-col gap-x-5 gap-y-1 rounded-[18px] bg-sage-pale px-5 py-4 sm:flex-row">
+                <h5 className="font-sans text-[16px] font-semibold text-forest sm:w-[104px] sm:shrink-0">{d.day}</h5>
+                <div className="min-w-0">
+                  <p className="break-words text-[16px] leading-relaxed text-foreground">{d.text}</p>
+                  {d.felt && <p className="mt-1 text-[15px] text-muted-foreground">{d.felt}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Part>
+      )}
 
       {brief.points.length > 0 && (
         <Part n={++n} id="gb-points" title={t('guideBrief.points', 'Points to talk about')}>
           <ol className="space-y-3">
             {brief.points.map((p, i) => (
               <li key={i} className={card}>
-                <h5 className="font-sans text-[16.5px] font-semibold leading-snug text-foreground">{p.title}</h5>
-                {p.why && <p className="mt-2.5 text-[15px] leading-relaxed text-foreground/85">{p.why}</p>}
+                <h5 className="font-display text-[21px] font-normal leading-snug text-foreground">{p.title}</h5>
+                {p.why && <p className="mt-2.5 text-[16px] leading-relaxed text-foreground">{p.why}</p>}
                 {p.said.length > 0 && (
                   <div className="mt-4 space-y-3">
                     {p.said.map((q, j) => (
@@ -143,10 +158,10 @@ export function GuideBriefView({ brief, clientId, clientName }: { brief: GuideBr
                   </div>
                 )}
                 {p.ask.length > 0 && (
-                  <div className="mt-4 rounded-[16px] bg-muted/60 px-4 py-3.5">
-                    <p className={label}>{t('guideBrief.youCouldAsk', 'You could ask')}</p>
+                  <div className="mt-4 rounded-[16px] bg-[#f1dccd] px-4 py-3.5 text-[#2b1a11]">
+                    <p className="mb-1.5 text-[15px] font-semibold text-[#7a3a1e]">{t('guideBrief.youCouldAsk', 'You could ask')}</p>
                     <ul className="space-y-1.5">
-                      {p.ask.map((q, j) => <li key={j} className="font-display text-[15.5px] italic leading-relaxed text-foreground">“{q}”</li>)}
+                      {p.ask.map((q, j) => <li key={j} className="font-display text-[17px] leading-relaxed text-[#2b1a11]">“{q}”</li>)}
                     </ul>
                   </div>
                 )}

@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "מיומנות קצרה אחת לחזור עליה בכל יום, כדי שתבוא בקלות כשקשה.",
   "Stop here": "לעצור כאן",
   "Your therapist could not be told. Please use Get help now.": "לא הצלחנו לעדכן את המטפל שלכם. השתמשו ב\"קבלו עזרה דחופה\".",
-  "On a mobile, if you cannot speak, press 55 when asked.": "בשיחה מטלפון נייד, אם אינכם יכולים לדבר, הקישו 55 כשתתבקשו."
+  "On a mobile, if you cannot speak, press 55 when asked.": "בשיחה מטלפון נייד, אם אינכם יכולים לדבר, הקישו 55 כשתתבקשו.",
+  "The day in short": "היום בקצרה",
+  "Afterwards you said: {{answer}}": "אחר כך אמרתם: {{answer}}",
+  "Their days": "יום אחר יום",
+  "You last met on {{date}}.": "הפגישה האחרונה שלכם הייתה ב-{{date}}.",
+  "It did not help": "זה לא עזר"
 }

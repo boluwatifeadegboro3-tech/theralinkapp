@@ -40,12 +40,27 @@ describe('Progress', () => {
     const { container } = render(<MemoryRouter><DayPage day="2026-12-02" onDay={onDay} /></MemoryRouter>);
     expect(screen.getByRole('heading', { name: 'A hard day' })).toBeInTheDocument();
     expect(screen.getByText('We argued again.')).toBeInTheDocument();
-    expect(screen.getByText('A short walk')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'A short walk' })).toBeInTheDocument();
     expect(screen.getByText('It helped')).toBeInTheDocument();
-    expect(screen.getByText('You slept badly.')).toBeInTheDocument();
+    for (const line of ['You felt: Sad.', 'You slept badly.', 'What helped: A short walk.']) expect(screen.getByText(line)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'You can talk to someone now' })).toHaveAttribute('href', '/get-help');
-    fireEvent.click(screen.getByRole('button', { name: 'Later day' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Later day/ }));
     expect(onDay).toHaveBeenCalledWith('2026-12-03');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+  it('shows every question and answer, and a Moment once with what was written in it', async () => {
+    const day = (h: number) => new Date(2026, 11, 2, h).toISOString();
+    const both: MonthEntry[] = [
+      { id: 'm', at: day(19), mood: null, feelings: [], words: 'Was I rude · Nobody else is replaying it', moment: 'Overthinking', kind: 'moment', after: 'better', turns: [{ question: 'What keeps going round?', answer: 'Was I rude' }] },
+      { id: 'c', at: day(8), mood: 8, feelings: [], words: 'I told her.', moment: null, kind: 'check_in', turns: [{ question: 'How did it go?', answer: 'I told her.' }, { question: 'What did she say?', answer: 'Monday was fine.' }] },
+    ];
+    const did: MonthAction[] = [{ id: 'y', at: day(19), title: 'Overthinking', source: 'moment', helped: true }];
+    answer.value = { data: { days: daysOfMonth(both, did), actions: did, firstMonth: '2026-12' } };
+    const { container } = render(<MemoryRouter><DayPage day="2026-12-02" onDay={vi.fn()} /></MemoryRouter>);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['The day in short', 'Check-in', 'The Overthinking Moment']);
+    expect(screen.getByText('Monday was fine.')).toBeInTheDocument();
+    expect(screen.getByText('What keeps going round?')).toBeInTheDocument();
+    expect(screen.getByText('Afterwards you said: Better')).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
   it('says so when it could not be read, never that there is nothing', () => {

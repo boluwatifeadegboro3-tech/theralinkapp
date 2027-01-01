@@ -191,6 +191,8 @@ export interface BriefPoint {
 
 export interface GuideBrief {
   since: string;
+  /** Each day they shared something on. Empty for briefs saved before days were added. */
+  days?: { day: string; text: string; felt: string }[];
   points: BriefPoint[];
   fromLast: { status: string; agreed: string; since: string }[];
   helped: { what: string; said: string; source: string }[];
@@ -198,9 +200,10 @@ export interface GuideBrief {
   recordOnly: boolean;
 }
 
-type GuideKey = 'since' | 'points' | 'fromLast' | 'helped' | 'changed';
+type GuideKey = 'since' | 'days' | 'points' | 'fromLast' | 'helped' | 'changed';
 const GUIDE_HEADINGS: Record<string, GuideKey> = {
   'since last session': 'since',
+  'their days': 'days',
   'points to talk about': 'points',
   'from last session': 'fromLast',
   'what helped this week': 'helped',
@@ -210,6 +213,7 @@ const GUIDE_HEADINGS: Record<string, GuideKey> = {
 
 const GUIDE_EMPTY = [
   /^nothing shared since/i,
+  /^no days to show/i,
   /^nothing was recorded as agreed/i,
   /^they didn'?t say what helped/i,
   /^nothing has clearly changed/i,
@@ -259,8 +263,14 @@ export function parseGuideBrief(raw: string | null | undefined): GuideBrief | nu
     return { what: (what ?? '').trim(), said: (said ?? '').trim(), source: (source ?? '').trim() };
   }).filter((x) => x.what && !isEmpty(x.what)).slice(0, 5);
 
+  const days = (sections.get('days') ?? []).filter((l) => l.startsWith('- ')).map((l) => {
+    const [day, what, felt] = l.slice(2).split(/\s+\|\s+/);
+    return { day: (day ?? '').trim(), text: (what ?? '').trim(), felt: (felt ?? '').trim() };
+  }).filter((d) => d.day && d.text);
+
   return {
     since: isEmpty(since) ? '' : since,
+    days,
     points: points.filter((p) => p.title && !isEmpty(p.title)).slice(0, 5),
     fromLast,
     helped,

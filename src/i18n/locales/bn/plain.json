@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "প্রতিদিন অনুশীলনের একটি ছোট কৌশল, যাতে কঠিন সময়ে সেটি সহজেই মনে আসে।",
   "Stop here": "এখানেই থামুন",
   "Your therapist could not be told. Please use Get help now.": "আপনার থেরাপিস্টকে জানানো যায়নি। অনুগ্রহ করে “জরুরি সহায়তা নাও” ব্যবহার করুন।",
-  "On a mobile, if you cannot speak, press 55 when asked.": "মোবাইল থেকে কল করলে, কথা বলতে না পারলে, বলা হলে 55 চাপুন।"
+  "On a mobile, if you cannot speak, press 55 when asked.": "মোবাইল থেকে কল করলে, কথা বলতে না পারলে, বলা হলে 55 চাপুন।",
+  "The day in short": "সংক্ষেপে দিনটি",
+  "Afterwards you said: {{answer}}": "এরপর আপনি বলেছিলেন: {{answer}}",
+  "Their days": "তাঁর দিনগুলো",
+  "You last met on {{date}}.": "আপনাদের শেষ দেখা হয়েছিল {{date}}।",
+  "It did not help": "এটি সাহায্য করেনি"
 }

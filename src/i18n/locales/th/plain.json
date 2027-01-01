@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "ทักษะสั้น ๆ หนึ่งอย่างที่ทำซ้ำทุกวัน เพื่อให้หยิบมาใช้ได้ง่ายเมื่อเจอเรื่องยาก",
   "Stop here": "หยุดตรงนี้",
   "Your therapist could not be told. Please use Get help now.": "ไม่สามารถแจ้งนักบำบัดของคุณได้ โปรดใช้ \"ขอความช่วยเหลือฉุกเฉิน\"",
-  "On a mobile, if you cannot speak, press 55 when asked.": "หากโทรจากมือถือและพูดไม่ได้ ให้กด 55 เมื่อระบบแจ้ง"
+  "On a mobile, if you cannot speak, press 55 when asked.": "หากโทรจากมือถือและพูดไม่ได้ ให้กด 55 เมื่อระบบแจ้ง",
+  "The day in short": "สรุปวันนี้",
+  "Afterwards you said: {{answer}}": "หลังจากนั้นคุณบอกว่า: {{answer}}",
+  "Their days": "แต่ละวัน",
+  "You last met on {{date}}.": "พบกันครั้งล่าสุดเมื่อ {{date}}",
+  "It did not help": "ไม่ได้ช่วย"
 }

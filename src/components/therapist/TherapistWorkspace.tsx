@@ -48,6 +48,8 @@ import { LoadFailed } from '@/components/common/LoadFailed';
 import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 import { loadClientPrivateDetails, saveClientPrivateDetails } from '@/lib/clientPrivateDetails';
 import { useSay } from '@/i18n/plain';
+import { isThisYear } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { BrandLoader } from '@/components/BrandLoader';
 
@@ -333,6 +335,7 @@ export function TherapistWorkspace({
   const nextSession = sessions
     .filter((s) => s.status === 'scheduled' && new Date(s.scheduled_for).getTime() > now.getTime() - 2 * 3600_000)
     .sort((a, b) => a.scheduled_for.localeCompare(b.scheduled_for))[0] ?? null;
+  const lastMet = sessions.filter((s) => ['completed', 'ended'].includes(s.status)).map((s) => s.scheduled_for).sort().pop() ?? null;
   const clientAssignments = allAssignments.filter((a) => a.client_id === selectedClientId);
   // Nothing is said about the next session while it is being read, or when it could not be.
   const isExample = !!selectedClient?.is_demo;
@@ -351,7 +354,7 @@ export function TherapistWorkspace({
 
 
   return (
-    <div className="mx-auto min-w-0 max-w-3xl space-y-7">
+    <div className={`mx-auto min-w-0 space-y-7 ${activeTab === 'prep' || activeTab === 'brief' ? 'max-w-4xl' : 'max-w-3xl'}`}>
       <header ref={headerRef} className={ownPage ? '' : 'on-photo relative isolate -mx-5 overflow-hidden text-white md:mx-0 md:rounded-[28px]'}>
         {!ownPage && (
           <>
@@ -408,9 +411,9 @@ export function TherapistWorkspace({
           </div>
         </div>
         {!ownPage && (
-          <div className="flex items-center gap-4 px-5 pb-6 pt-8 md:px-7 md:pt-14">
+          <div className="flex flex-wrap items-center gap-4 px-5 pb-6 pt-8 md:px-7 md:pt-14">
             <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-[#dbe7e0] font-display text-[24px] text-[#1f4636]" aria-hidden="true">{clientName.charAt(0).toUpperCase()}</span>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1 basis-48">
               <h1 ref={nameRef} tabIndex={-1} className="line-clamp-2 break-words font-display text-[30px] font-normal leading-tight text-white outline-none">{clientName}</h1>
               <p className="mt-0.5 min-h-6 text-[15px] text-white">
                 {nextLine}
@@ -418,7 +421,13 @@ export function TherapistWorkspace({
                   <button type="button" onClick={() => setScheduleOpen(true)} className="ml-1 inline-flex min-h-6 items-center px-2 font-semibold text-white underline underline-offset-4">{t('workspace.book', 'Book')}</button>
                 )}
               </p>
+              {lastMet && !isExample && <p className="text-[15px] text-white/90">{say('You last met on {{date}}.', { date: format(new Date(lastMet), isThisYear(new Date(lastMet)) ? 'd MMMM' : 'd MMMM yyyy') })}</p>}
             </div>
+            {joinableSession && !isExample && (
+              <button type="button" onClick={() => navigate(`/session/${joinableSession.id}`)} className="min-h-[52px] rounded-full bg-white px-6 text-[16px] font-semibold text-[#1f4636] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1f4636]">
+                {t('workspace.joinNow', 'Join video')}
+              </button>
+            )}
           </div>
         )}
       </header>
@@ -444,9 +453,8 @@ export function TherapistWorkspace({
           <BriefCard
             brief={savedBrief}
             onOpen={() => { onPrepClientSelect(selectedClientId); setActiveTab('brief'); }}
-            onJoin={joinableSession ? () => navigate(`/session/${joinableSession.id}`) : undefined}
           />
-          <ClientTiles key={`tiles-${selectedClientId}`} clientId={selectedClientId} connectionId={selectedTCId} therapistId={user.id} onOpen={setActiveTab} />
+          <ClientTiles key={`tiles-${selectedClientId}`} clientId={selectedClientId} connectionId={selectedTCId} therapistId={user.id} isExternal={!!selectedClient?.is_external} onOpen={setActiveTab} />
           <div className="grid grid-cols-2 gap-3">
             <Button variant="outline" className="h-auto min-h-[52px] whitespace-normal rounded-full" onClick={() => selectedTCId && onMessage?.({ therapistClientId: selectedTCId, name: personName })} disabled={!selectedTCId || !onMessage}>{t('workspace.message', 'Message')}</Button>
             <Button variant="outline" className="h-auto min-h-[52px] whitespace-normal rounded-full" onClick={() => onAssign?.(selectedClientId)} disabled={!onAssign}>{say('Send a practice')}</Button>

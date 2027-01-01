@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "毎日くり返す短いスキルです。つらいときに自然と使えるようになります。",
   "Stop here": "ここでやめる",
   "Your therapist could not be told. Please use Get help now.": "担当のセラピストに知らせることができませんでした。「緊急の助けを求める」をご利用ください。",
-  "On a mobile, if you cannot speak, press 55 when asked.": "携帯電話からかけて話せないときは、案内があったら55を押してください。"
+  "On a mobile, if you cannot speak, press 55 when asked.": "携帯電話からかけて話せないときは、案内があったら55を押してください。",
+  "The day in short": "この日のまとめ",
+  "Afterwards you said: {{answer}}": "そのあとの答え：{{answer}}",
+  "Their days": "日ごとの様子",
+  "You last met on {{date}}.": "前回の面談：{{date}}",
+  "It did not help": "役に立たなかった"
 }

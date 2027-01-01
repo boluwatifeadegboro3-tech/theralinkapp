@@ -323,7 +323,7 @@ export function MomentReflection({
     if (user?.id) {
       // The unified History entry is the primary record. A failed write stays retryable.
       try {
-        const result = await saveMomentCheckIn({ userId: user.id, momentType: momentId, freeText: theraRef, triggerText, helpedResponse: answer });
+        const result = await saveMomentCheckIn({ userId: user.id, momentType: momentId, freeText: theraRef, wrote: sessionDetail?.wrote, triggerText, helpedResponse: answer });
         if (result.error) throw result.error;
       } catch {
         setReflectionError(true);
@@ -384,7 +384,7 @@ export function MomentReflection({
     submittingRef.current = true;
     setSubmitting(true);
     setReflectionError(false);
-    const result = await saveMomentCheckIn({ userId: user.id, momentType: momentId, freeText: theraRef, triggerText }).catch((error: unknown) => ({ error }));
+    const result = await saveMomentCheckIn({ userId: user.id, momentType: momentId, freeText: theraRef, wrote: sessionDetail?.wrote, triggerText }).catch((error: unknown) => ({ error }));
     submittingRef.current = false;
     setSubmitting(false);
     if (result.error) { setReflectionError(true); return; }

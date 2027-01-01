@@ -1,6 +1,7 @@
 import { checkInInput } from "../_shared/guidance-input.ts";
 import { checkInCoverage } from "../_shared/checkin-coverage.ts";
 import { opusText } from "../_shared/opus.ts";
+import { earlyQuestion } from "../_shared/early-question.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 // converse-checkin
 // Thera's side of the check-in conversation.
@@ -52,8 +53,10 @@ Deno.serve(async (req) => {
     const user = userData.user;
 
     const ccIp = ipPrefixFromRequest(req);
-    const ccRlUser = await checkRateLimit(`converse-checkin:user:${user.id}`, 20, 60);
-    const ccRlIp = await checkRateLimit(`converse-checkin:ip:${ccIp}`, 60, 60);
+    const [ccRlUser, ccRlIp] = await Promise.all([
+      checkRateLimit(`converse-checkin:user:${user.id}`, 20, 60),
+      checkRateLimit(`converse-checkin:ip:${ccIp}`, 60, 60),
+    ]);
     if (!ccRlUser.allowed || !ccRlIp.allowed) {
       return json({ error: "Too many requests." }, 429);
     }
@@ -78,10 +81,9 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
-    const ccConsentDenied = await requireAiConsent(admin, user.id, "personalization", corsHeaders);
-    if (ccConsentDenied) return ccConsentDenied;
-
-    const [profileRes, checkinRes, consent] = await Promise.all([
+    // Everything is read at once, so the question is not kept waiting; nothing goes to the AI without consent.
+    const [ccConsentDenied, profileRes, checkinRes, consent] = await Promise.all([
+      requireAiConsent(admin, user.id, "personalization", corsHeaders),
       admin
         .from("profiles")
         .select("nickname, life_experiences, custom_focus_areas, onboarding_goals, custom_onboarding_goals, focus_areas_updated_at, pronouns, tone_preferences, focus_area_context")
@@ -96,6 +98,7 @@ Deno.serve(async (req) => {
         .limit(8),
       getAiConsent(admin, user.id),
     ]);
+    if (ccConsentDenied) return ccConsentDenied;
 
     const profile = (profileRes.data ?? {}) as any;
     const recent = ((checkinRes.data as any[]) ?? []).filter(Boolean);
@@ -200,7 +203,8 @@ Return ONLY JSON:
     const read = (raw: string): any => {
       try { return JSON.parse(String(raw).replace(/^```(?:json)?|```$/g, "").trim()); } catch { return null; }
     };
-    let parsed: any = read(await opusText(system, context.join("\n")));
+    const answer = async (onText?: (soFar: string) => void): Promise<Record<string, unknown>> => {
+    let parsed: any = read(await opusText(system, context.join("\n"), onText));
 
     const clean = (s: unknown) =>
       typeof s === "string" ? s.trim().replace(/^["'“”]+|["'“”]+$/g, "").trim() : "";
@@ -242,7 +246,7 @@ Return ONLY JSON:
         : `Do not finish yet. Not talked about so far: ${left.slice(0, 12).join("; ") || "nothing in particular"}. Ask the one question that matters most about these, in your usual way, with "done": false.`].join("\n")).catch(() => ""));
       if (again) parsed = again;
     }
-    if (!parsed) return json({ source: "unparseable", missing_areas: focusAreas.slice(0, 40) });
+    if (!parsed) return { source: "unparseable", missing_areas: focusAreas.slice(0, 40) };
 
     const question = clean(parsed.question);
     const concerns = concernsOf(parsed);
@@ -254,9 +258,9 @@ Return ONLY JSON:
     ) ?? null;
     const coverage = checkInCoverage(focusAreas, parsed.addressed_focus_areas, concerns, forceFinish);
     const done = forceFinish || (parsed.done === true && uncovered.length === 0 && coverage.canFinish);
-    if (!done && !question) return json({ source: "incomplete_coverage", missing_areas: coverage.missingAreas });
+    if (!done && !question) return { source: "incomplete_coverage", missing_areas: coverage.missingAreas };
 
-    return json({
+    return {
       source: "ai",
       done,
       question: done ? null : question,
@@ -277,7 +281,30 @@ Return ONLY JSON:
       focus_areas: focusAreas,
       focus_areas_updated_at: profile?.focus_areas_updated_at ?? null,
       body_zones: namedBodyZones(parsed.body_zones, turns.map((t) => t.answer), strArr(parsed.feeling_tags, 5)),
-    });
+    };
+    };
+
+    if (body.stream !== true) return json(await answer());
+    // Two lines: the question as soon as it is written, then everything about it.
+    const encoder = new TextEncoder();
+    return new Response(new ReadableStream({
+      async start(controller) {
+        const send = (line: unknown) => { try { controller.enqueue(encoder.encode(`data: ${JSON.stringify(line)}\n\n`)); } catch { /* they left */ } };
+        let asked = false;
+        try {
+          const all = await answer((soFar) => {
+            if (asked || forceFinish) return;
+            const early = earlyQuestion(soFar);
+            if (early) { asked = true; send({ source: "early", ...early }); }
+          });
+          send(all);
+        } catch (e) {
+          console.error("converse-checkin error", e);
+          send({ source: "error" });
+        }
+        try { controller.close(); } catch { /* already closed */ }
+      },
+    }), { headers: { ...corsHeaders, "Content-Type": "text/event-stream", "Cache-Control": "no-cache" } });
   } catch (e) {
     console.error("converse-checkin error", e);
     return json({ source: "error" });

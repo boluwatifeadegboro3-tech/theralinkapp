@@ -5797,5 +5797,10 @@
   "One short skill to repeat each day, so it comes easily when things get hard.": "Ujuzi mmoja mfupi wa kurudia kila siku, ili uje kwa urahisi mambo yanapokuwa magumu.",
   "Stop here": "Ishia hapa",
   "Your therapist could not be told. Please use Get help now.": "Mtaalamu wako hakuweza kuarifiwa. Tafadhali tumia \"Pata msaada wa haraka\".",
-  "On a mobile, if you cannot speak, press 55 when asked.": "Ukipiga kwa simu ya mkononi na huwezi kuongea, bonyeza 55 unapoambiwa."
+  "On a mobile, if you cannot speak, press 55 when asked.": "Ukipiga kwa simu ya mkononi na huwezi kuongea, bonyeza 55 unapoambiwa.",
+  "The day in short": "Siku kwa ufupi",
+  "Afterwards you said: {{answer}}": "Baadaye ulisema: {{answer}}",
+  "Their days": "Siku kwa siku",
+  "You last met on {{date}}.": "Mlikutana mara ya mwisho {{date}}.",
+  "It did not help": "Haikusaidia"
 }

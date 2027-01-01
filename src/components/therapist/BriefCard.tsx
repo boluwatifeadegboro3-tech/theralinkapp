@@ -1,28 +1,31 @@
 import { useTranslation } from 'react-i18next';
 import { useSay } from '@/i18n/plain';
-import { parseGuideBrief } from '@/lib/sessionBrief';
+import { parseGuideBrief, type GuideBrief } from '@/lib/sessionBrief';
 
-/** The way into the brief: its first point when it has been prepared, an invitation when not. */
-export function BriefCard({ brief, firstPoint, onOpen, onJoin }: { brief: string | null; /** Given when the brief is not text: the example client's. */ firstPoint?: string; onOpen: () => void; /** Given only while the call can be joined. */ onJoin?: () => void }) {
+/** The way into the brief: how the time has been and the one thing to start with when it has been prepared, an invitation when not. */
+export function BriefCard({ brief, example, onOpen }: { brief: string | null; /** Given when the brief is not text: the example client's. */ example?: GuideBrief; onOpen: () => void }) {
   const say = useSay();
   const { t } = useTranslation('therapist');
-  const point = firstPoint ?? parseGuideBrief(brief)?.points[0]?.title;
+  const guide = example ?? parseGuideBrief(brief);
+  const point = guide?.points[0];
   return (
-    <section aria-labelledby="brief-card-title" className="on-photo rounded-[26px] bg-forest px-6 py-6 text-white">
-      <p className="text-[14px] text-white/85">{t('workspace.tabs.brief', 'Before the session')}</p>
-      <h2 id="brief-card-title" className="mt-2 font-display text-[25px] font-normal leading-tight text-white">
-        {point || t('sessionPrep.descriptionShort', 'A short read before you meet.')}
-      </h2>
-      <div className="mt-4 flex flex-wrap gap-2.5">
-      <button type="button" onClick={onOpen} className="min-h-[52px] min-w-fit flex-1 rounded-full bg-white px-5 text-[16px] font-semibold text-[#1f4636] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-forest">
-        {brief || firstPoint ? say('Read the brief') : t('sessionPrep.generateBtnPrepare', 'Prepare the brief')}
-      </button>
-      {onJoin && (
-        <button type="button" onClick={onJoin} className="min-h-[52px] min-w-fit flex-1 rounded-full border border-white/55 px-5 text-[16px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-          {t('workspace.joinNow', 'Join video')}
+    <div className={`grid gap-3 ${point ? 'md:grid-cols-[1.5fr_1fr]' : ''}`}>
+      <section aria-labelledby="brief-card-title" className="on-photo flex flex-col rounded-[26px] bg-[#1f4636] px-6 py-6 text-white">
+        <h2 id="brief-card-title" className="font-sans text-[15px] font-semibold text-white/90">{t('workspace.tabs.brief', 'Before the session')}</h2>
+        <p className="mb-5 mt-2 line-clamp-6 break-words font-display text-[21px] leading-snug text-white">
+          {guide?.since || (brief ? t('guideBrief.nothingSince', 'Nothing shared since you last met.') : t('sessionPrep.descriptionShort', 'A short read before you meet.'))}
+        </p>
+        <button type="button" onClick={onOpen} className="mt-auto min-h-[52px] w-full rounded-full bg-white px-6 text-[16px] font-semibold text-[#1f4636] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1f4636] sm:w-auto sm:self-start">
+          {brief || example ? say('Read the brief') : t('sessionPrep.generateBtnPrepare', 'Prepare the brief')}
         </button>
+      </section>
+      {point && (
+        <section aria-labelledby="brief-start-here" className="rounded-[26px] bg-[#f1dccd] px-6 py-6 text-[#2b1a11]">
+          <p className="text-[15px] font-semibold text-[#7a3a1e]">{say('Start here')}</p>
+          <h2 id="brief-start-here" className="mt-2 break-words font-display text-[21px] font-normal leading-snug text-[#2b1a11]">{point.title}</h2>
+          {point.ask[0] && <p className="mt-3 text-[15px] leading-relaxed text-[#4a342a]">{t('guideBrief.youCouldAsk', 'You could ask')}: “{point.ask[0]}”</p>}
+        </section>
       )}
-      </div>
-    </section>
+    </div>
   );
 }

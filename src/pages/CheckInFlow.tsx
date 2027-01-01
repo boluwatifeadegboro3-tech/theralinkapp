@@ -1,3 +1,4 @@
+import { readCheckInReply } from '@/lib/checkInReply';
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { legacyRatingColumns } from '@/lib/weeklyCheckUp';
 import { SESSION_LINE } from '@/lib/checkInAcknowledgement';
@@ -273,6 +274,7 @@ export default function CheckInFlow() {
   // How many answers have been given, read inside async callbacks so a slow
   // AI reply can never overwrite a question the person has already answered.
   const turnsLenRef = useRef(0);
+  const askRef = useRef(0);
   useEffect(() => { turnsLenRef.current = turns.length; }, [turns.length]);
 
   const askThera = useCallback(async (
@@ -280,17 +282,28 @@ export default function CheckInFlow() {
     opts?: { finish?: boolean },
   ): Promise<void> => {
     const forIndex = history.length;
+    const ask = ++askRef.current;
     setThinking(true);
 
     // Keep the current question/answer intact while Opus is running. A timer
     // must not replace a genuine follow-up with a generic question.
-    const stillOnThisQuestion = () => turnsLenRef.current === forIndex;
+    const stillOnThisQuestion = () => askRef.current === ask && turnsLenRef.current === forIndex;
+    let asked = false;
     try {
       const { data, error } = await supabase.functions.invoke('converse-checkin', {
-        body: { turns: history, time_band: band, finish: opts?.finish === true, language: i18n.language, timezone: localTimezone() },
+        body: { turns: history, time_band: band, finish: opts?.finish === true, stream: true, language: i18n.language, timezone: localTimezone() },
       });
-      const d = (data ?? {}) as any;
-      if (error || d.source !== 'ai') throw new Error('unavailable');
+      if (error) throw new Error('unavailable');
+      const d = await readCheckInReply(data, (question, answers) => {
+        if (!stillOnThisQuestion()) return;
+        asked = true;
+        setCurrentQuestion(question);
+        setSuggestions(answers);
+        setThinking(false);
+      }) as any;
+      if (d.source !== 'ai') throw new Error('unavailable');
+      // They have already answered: the reply to that answer reads the whole conversation again.
+      if (asked && !stillOnThisQuestion()) return;
 
       if (Array.isArray(d.feeling_tags) && d.feeling_tags.length) {
         setAiTags(unique(d.feeling_tags as string[]).slice(0, 8));
@@ -323,7 +336,7 @@ export default function CheckInFlow() {
       // Same staleness guard as showFallback above: a late error for a turn
       // the person has already moved past must not yank them off whatever
       // they're now looking at (unless they explicitly asked to finish).
-      if (!opts?.finish && !stillOnThisQuestion()) return;
+      if (asked || (!opts?.finish && !stillOnThisQuestion())) return;
       if (opts?.finish || history.length >= fallbackQuestions.length + 1) {
         setSuggestions([]);
         setPhase('closing');
@@ -339,7 +352,8 @@ export default function CheckInFlow() {
       setCurrentQuestion(next);
       setSuggestions([]);
     } finally {
-      setThinking(false);
+      // A question that came early must not end the wait for the next one.
+      if (!asked || stillOnThisQuestion()) setThinking(false);
     }
   }, [band, lifeContext, t, i18n.language, fallbackQuestions]);
 

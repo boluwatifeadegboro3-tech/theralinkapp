@@ -215,28 +215,28 @@ Deno.serve(async (req) => {
     const topTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([tag, count]) => `${tag} (${count})`);
 
     const carryingEntries = checkIns
-      .map((c) => ({ date: c.created_at, text: checkInWords(c, 360) }))
+      .map((c) => ({ date: c.created_at, text: checkInWords(c, 700) }))
       .filter((x) => x.text)
       .slice(-35);
 
     const reflectionEntries = reflections.map((r) => ({
       date: r.created_at,
       title: compactText(r.title, 80),
-      text: [r.q1, r.a1, r.q2, r.a2].map((v) => compactText(v, 220)).filter(Boolean).join(' | '),
+      text: [r.q1, r.a1, r.q2, r.a2].map((v) => compactText(v, 600)).filter(Boolean).join(' | '),
       // Only what they answered: the question is ours, not theirs.
-      answer: compactText(r.a2 || r.a1, 220),
+      answer: compactText(r.a2 || r.a1, 600),
     })).filter((r) => r.text).slice(-25);
 
     const journalEntries = moments.map((m) => ({
       date: m.created_at,
       source: human(m.source || m.kind),
-      text: compactText(m.text || m.audio_transcript, 300),
+      text: compactText(m.text || m.audio_transcript, 900),
     })).filter((m) => m.text).slice(-30);
 
     const toolEntries = tools.map((t) => ({
       date: t.created_at,
       tool: human(t.tool_type),
-      data: exerciseWords(t.entry_data, 260),
+      data: exerciseWords(t.entry_data, 700),
     })).slice(-30);
 
     const clinicalTimeline = [
@@ -279,7 +279,7 @@ Deno.serve(async (req) => {
       inTheirWords: [
         ...checkIns.filter((c) => new Date(c.created_at) >= sinceDate).map((c) => ({
           at: c.created_at,
-          text: checkInWords(c, 220) || compactText(c.trigger_text, 220),
+          text: checkInWords(c, 700) || compactText(c.trigger_text, 400),
           source: c.entry_type === 'moment' ? `Moment "${human(c.moment_type || 'Moment')}"` : c.entry_type === 'journal' ? 'Journal' : 'Check-in',
         })),
         ...reflectionEntries.filter((r) => new Date(r.date) >= sinceDate).map((r) => ({ at: r.date, text: r.answer, source: 'Reflection' })),
@@ -357,8 +357,8 @@ ${JSON.stringify({ ...dataset, week: { days: week.days, covered: week.overview }
       return String(body.choices?.[0]?.message?.content ?? '').trim();
     };
 
-    let summary = await askModel('openai/gpt-5-mini', 7000);
-    if (!summary) summary = await askModel('google/gemini-2.5-flash', 5000);
+    let summary = await askModel('openai/gpt-5-mini', 10000);
+    if (!summary) summary = await askModel('google/gemini-2.5-flash', 8000);
 
     // Written straight from the records when no usable AI reply is available, so the therapist always has the evidence.
     if (!/points to talk about/i.test(summary) || !/since last session/i.test(summary)) {

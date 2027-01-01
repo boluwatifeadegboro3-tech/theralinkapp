@@ -101,7 +101,7 @@ describe("TherapistWorkspace accessibility", () => {
     const onMessage = vi.fn();
     const onAssign = vi.fn();
     const { container } = show({ onMessage, onAssign });
-    expect(await screen.findByRole("button", { name: "Shared 3 new" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Shared 3 new “Dreading Monday”" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Topics Waiting: 2" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Notes Last: 23 Dec 2025" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Plan Nothing yet" })).toBeInTheDocument();

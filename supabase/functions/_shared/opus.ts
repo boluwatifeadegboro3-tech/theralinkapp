@@ -1,8 +1,8 @@
 import type {} from "./ai-gateway/models.d.ts";
 import { streamMessage, GatewayError } from "npm:@lovable.dev/ai-gateway@0.4.1";
 
-/** One streamed request, consumed to completion; never replay an ambiguous outcome. */
-export async function opusText(system: string, content: string): Promise<string> {
+/** One streamed request, consumed to completion, telling `onText` what has come so far; never replay an ambiguous outcome. */
+export async function opusText(system: string, content: string, onText?: (soFar: string) => void): Promise<string> {
   try {
     const stream = await streamMessage({
       model: "anthropic/claude-opus-5-6",
@@ -15,7 +15,7 @@ export async function opusText(system: string, content: string): Promise<string>
     let stopReason: string | null = null;
     let completed = false;
     for await (const event of stream) {
-      if (event.type === "content_block_delta" && event.delta.type === "text_delta") text += event.delta.text;
+      if (event.type === "content_block_delta" && event.delta.type === "text_delta") { text += event.delta.text; onText?.(text); }
       if (event.type === "message_delta") stopReason = event.delta.stop_reason ?? null;
       if (event.type === "message_stop") completed = true;
     }
