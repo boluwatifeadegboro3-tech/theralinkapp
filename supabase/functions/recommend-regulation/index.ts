@@ -149,11 +149,13 @@ Your role is to:
 3. Suggest a guided technique if appropriate (breathing, grounding, body-scan, box-breathing, or bilateral)
 
 Available guided techniques to recommend:
-- breathing: 4-7-8 Breathing - for panic, anxiety, racing heart
+- breathing: 4-7-8 Breathing - for tension and everyday anxiety
 - grounding: 5-4-3-2-1 Grounding - for racing thoughts, dissociation
 - body-scan: Body Scan - for tension, numbness, physical stress
 - box-breathing: Box Breathing - for anger, frustration
 - bilateral: Bilateral Tapping - for sadness, emotional processing
+
+For panic or a racing heart, leave the technique out and never suggest holding the breath: suggest letting the feelings be there, breathing gently, and staying where they are if it is safe. Pain or tightness in the chest, fainting, or trouble breathing that is new or does not ease needs medical help: say so first.
 
 Respond with ONLY valid JSON in this exact format:
 {

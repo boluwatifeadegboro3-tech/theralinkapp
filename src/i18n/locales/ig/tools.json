@@ -32,11 +32,6 @@
             "description": "Kpebie ma ị ga-eme ihe banyere nchegbu ma ọ bụ hapụ ya",
             "time": "nkeji 3"
           },
-          "exposure-ladder": {
-            "title": "Steepụ ihu egwu",
-            "description": "Jiri obere nzọụkwụ dị nchekwa chee ụjọ ihu",
-            "time": "nkeji 10"
-          },
           "leaves-stream": {
             "title": "Akwụkwọ osisi n'elu mmiri",
             "description": "Lee ka echiche na-ese n'elu mmiri kama ịrụrịta ụka na ha",
@@ -265,11 +260,6 @@
             "title": "Ndekọ Omume",
             "description": "Hazie obere ihe omume ndị na-ebuli mmetụta gị",
             "time": "nkeji 5"
-          },
-          "rumination-timer": {
-            "title": "Elekere iche echiche gabiga ókè",
-            "description": "Nye iche echiche gabiga ókè obere oge, gaazie n'ihu",
-            "time": "nkeji 10"
           },
           "trigger-tracker": {
             "title": "Onye na-esochi ihe na-akpali",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Echiche kwa izu",
             "description": "Ajụjụ atọ iji mechie izu gị",
-            "time": "nkeji 5"
-          },
-          "worry-time": {
-            "title": "Oge nchegbu",
-            "description": "Tọọ obere oge kwa ụbọchị maka ichegbu onwe",
             "time": "nkeji 5"
           },
           "change-readiness": {

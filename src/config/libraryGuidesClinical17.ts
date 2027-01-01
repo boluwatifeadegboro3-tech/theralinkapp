@@ -322,7 +322,7 @@ For practical worries, problem-solving helps. For hypothetical worries, the aim 
       },
       {
         heading: 'Things to try',
-        body: `Schedule worry time. Set aside 15 to 20 minutes each day to write down worries. When worries come up at other times, note them and save them for worry time. The "worry time" exercise in the Toolkit guides you.
+        body: `Schedule worry time. Set aside 15 to 20 minutes each day to write down worries. When worries come up at other times, note them and save them for worry time. The "Worry Time" practice in the Toolkit guides you.
 
 Take one practical step. If a worry is about something you can influence, choose one small action.
 

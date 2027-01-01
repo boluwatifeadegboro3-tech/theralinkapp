@@ -235,7 +235,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: "Plan in small pieces", body: "Break revision or a project into short blocks with clear endings." },
       { heading: "One result is not your worth", body: "A grade or review is information about one moment, not a verdict on you." },
     ],
-    tryIt: { label: "Open worry time", to: '/tools?tool=worry-time' },
+    tryIt: { label: 'Open Park the worry', to: '/tools?tool=park-the-worry' },
     talkPrompt: "I am anxious about an exam or a deadline. Can we talk it through?",
     references: ["Putwain, D. W. (2008). Deconstructing test anxiety. Emotional and Behavioural Difficulties, 13(2), 141 to 155."],
   },
@@ -416,7 +416,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Come back to today', body: 'The future is built from ordinary days. Ask what would make today a little steadier.' },
       { heading: 'Wasting your potential', body: 'Fear of wasting potential treats life like a test. Potential is not used up by resting or taking a slower path.' },
     ],
-    tryIt: { label: 'Set up worry time', to: '/tools?tool=worry-time' },
+    tryIt: { label: 'Open Park the worry', to: '/tools?tool=park-the-worry' },
     talkPrompt: 'I keep worrying about my future. Can you help me feel steadier about it?',
     references: [
       'Borkovec, T. D. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3), 247 to 251.',
@@ -664,7 +664,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'A steady wake time', body: 'Getting up at the same time every day, even after a bad night, is one of the strongest levers on your body clock.' },
       { heading: 'Wind down', body: 'An hour of lower light, fewer screens and something repetitive helps the body shift towards sleep. Writing tomorrow\'s worries down earlier in the evening can quiet the mind at night.' },
     ],
-    tryIt: { label: 'Open worry time', to: '/tools?tool=worry-time' },
+    tryIt: { label: 'Open Park the worry', to: '/tools?tool=park-the-worry' },
     references: [
       'Bootzin, R. R. (1972). Stimulus control treatment for insomnia. Proceedings of the American Psychological Association, 7, 395 to 396.',
       'Trauer, J. M. et al. (2015). Cognitive behavioral therapy for chronic insomnia: a systematic review and meta-analysis. Annals of Internal Medicine, 163(3), 191 to 204.',
@@ -682,7 +682,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Make the mind boring', body: 'Picturing calm, neutral scenes or slowly naming objects in a category can replace worry with something the mind finds easy to let go of.' },
       { heading: 'Breathe longer out', body: 'A longer out-breath than in-breath helps the body settle. Try in for four, out for six, for a few minutes.' },
     ],
-    tryIt: { label: 'Open worry time', to: '/tools?tool=worry-time' },
+    tryIt: { label: 'Open Park the worry', to: '/tools?tool=park-the-worry' },
     references: [
       'Harvey, A. G. & Payne, S. (2002). The management of unwanted pre-sleep thoughts in insomnia. Behaviour Research and Therapy, 40(3), 267 to 277.',
       'Digdon, N. & Koble, A. (2011). Effects of constructive worry, imagery distraction, and gratitude interventions on sleep quality. Applied Psychology: Health and Well-Being, 3(2), 193 to 206.',
@@ -1056,7 +1056,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Build a ladder', body: 'List situations from mildly uncomfortable to very hard. Start near the bottom, repeat a step until it feels easier, then move up. Going at your own pace is part of the method, not a failure of it.' },
       { heading: 'Drop the safety behaviours', body: 'Small habits such as avoiding eye contact or always having an exit plan can stop you learning that you are safe. Try letting go of one at a time.' },
     ],
-    tryIt: { label: 'Build an exposure ladder', to: '/tools?tool=exposure-ladder' },
+    tryIt: { label: 'Build your fear ladder', to: '/tools?tool=fear-first-ladder' },
     references: [
       'Craske, M. G. et al. (2014). Maximizing exposure therapy: an inhibitory learning approach. Behaviour Research and Therapy, 58, 10 to 23.',
       'Abramowitz, J. S., Deacon, B. J. & Whiteside, S. P. H. (2019). Exposure Therapy for Anxiety (2nd ed.). Guilford Press.',
@@ -1211,28 +1211,10 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Try a different response', body: 'Notice the urge to check, and delay it, first by ten minutes, then longer. Write the worry down for a set worry time. Limit symptom searching to one trusted source.' },
       { heading: 'Stay connected to real care', body: 'Keep regular check-ups with one doctor you trust and agree a plan together. Get new, severe or persistent symptoms checked promptly. Health anxiety responds well to CBT.' },
     ],
-    tryIt: { label: 'Set up worry time', to: '/tools?tool=worry-time' },
+    tryIt: { label: 'Open Park the worry', to: '/tools?tool=park-the-worry' },
     references: [
       'Salkovskis, P. M. & Warwick, H. M. C. (1986). Morbid preoccupations, health anxiety and reassurance. Behaviour Research and Therapy, 24(5), 597 to 602.',
       'Tyrer, P. et al. (2014). Clinical and cost-effectiveness of cognitive behaviour therapy for health anxiety in medical patients. The Lancet, 383(9913), 219 to 225.',
-    ],
-  },
-  {
-    id: 'rumination',
-    category: 'thinking',
-    title: 'Going over and over things',
-    summary: 'Why replaying the past rarely brings answers, and how to step out of the loop.',
-    minutes: 4,
-    sections: [
-      { heading: 'Thinking that goes in circles', body: 'Rumination is going over the same thoughts again and again: why did this happen, what is wrong with me, what if I had acted differently. It feels like problem-solving, but it rarely reaches an answer.' },
-      { heading: 'Why it pulls you down', body: 'Research links rumination with low mood and anxiety lasting longer. The more time spent in the loop, the heavier things tend to feel, and the harder it is to act.' },
-      { heading: 'Ask a better question', body: 'Swap "why" questions for "how" questions: not "why do I always mess up?" but "how could I handle this next time?". "How" questions point towards something you can do.' },
-      { heading: 'Shift your attention', body: 'When you notice the loop, name it: "I am ruminating". Then move your attention to something absorbing, such as a task, a conversation or your senses. You are not ignoring the problem, just stepping off the circle.' },
-    ],
-    tryIt: { label: 'Try leaves on a stream', to: '/tools?tool=leaves-stream' },
-    references: [
-      'Nolen-Hoeksema, S., Wisco, B. E. & Lyubomirsky, S. (2008). Rethinking rumination. Perspectives on Psychological Science, 3(5), 400 to 424.',
-      'Watkins, E. R. (2016). Rumination-Focused Cognitive-Behavioral Therapy for Depression. Guilford Press.',
     ],
   },
   {
@@ -1517,7 +1499,7 @@ export const TOOL_ID_TO_GUIDE = new Map<string, LibraryGuide>();
 // Short reads added later link to existing exercises; they never take over an
 // exercise's "related read", which stays with the guide written for it.
 const LATER_SHORT_READS = new Set([
-  'social-anxiety', 'health-anxiety', 'rumination', 'noticing-the-good', 'asking-for-what-you-need',
+  'social-anxiety', 'health-anxiety', 'noticing-the-good', 'asking-for-what-you-need',
   'shame', 'imposter-feelings', 'caring-for-someone', 'living-with-uncertainty', 'comparison-online',
 ]);
 for (const guide of LIBRARY_GUIDES) {
@@ -1527,6 +1509,10 @@ for (const guide of LIBRARY_GUIDES) {
 }
 // TIPP's guide links to the standalone /tools/tipp route rather than
 // AllToolsHub's ?tool= query form, so it doesn't match the pattern above.
+// Several reads point at these, so the one that explains each is named here.
+for (const [tool, read] of [['park-the-worry', 'overthinking-exhaustion'], ['fear-first-ladder', 'avoidance-and-exposure'], ['mood-rumination-switch', 'overthinking-exhaustion'], ['panic-card', 'panic-attacks']]) {
+  TOOL_ID_TO_GUIDE.set(tool, LIBRARY_GUIDES.find((g) => g.id === read)!);
+}
 TOOL_ID_TO_GUIDE.set('tipp', LIBRARY_GUIDES.find((g) => g.id === 'big-emotions')!);
 
 export function findGuideForTool(toolId: string): LibraryGuide | undefined {

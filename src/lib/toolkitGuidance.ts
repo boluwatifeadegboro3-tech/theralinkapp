@@ -9,7 +9,6 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'thought-challenge': 'A harsh or scary thought keeps coming back and you want to check if it is really true.',
   'belief-examination': 'Your inner voice is calling you names or telling you you are not good enough.',
   'worry-tree': 'A worry is going round in your head and you cannot tell if you can do anything about it.',
-  'exposure-ladder': 'You keep avoiding something that scares you and want to face it slowly, one small step at a time.',
   'leaves-stream': 'Arguing with your thoughts makes them louder and you want to let them pass instead.',
   'rejection-reframe': 'Someone ignored, criticised or left you and it is all you can think about.',
   // Emotions
@@ -81,7 +80,6 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'after-job-loss': 'You have lost your job and need to steady yourself and plan next steps.',
   // Patterns
   'behaviour-log': 'Your mood is low and you have stopped doing things. Plan small activities that help.',
-  'rumination-timer': 'You overthink for hours. Give worry a set time, then move on with your day.',
   'trigger-tracker': 'The same reactions keep happening and you want to see what sets them off.',
   'energy-audit': 'You feel drained and want to see what is taking your energy and what gives it back.',
   'boundary-builder': 'You keep saying yes when you mean no, or people keep crossing your limits.',
@@ -104,7 +102,6 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   // Therapy
   'session-prep': 'You have a therapy session coming up and want to remember what to bring.',
   'weekly-reflection': 'It is the end of the week and you want to look back calmly.',
-  'worry-time': 'Worry follows you all day. Give it one set time so the rest of the day is freer.',
   'change-readiness': 'You want to change something but feel unsure or stuck about starting.',
   'communication-templates': 'You have a difficult conversation ahead and do not know what to say.',
   'social-confidence': 'Social situations make you nervous and you want to build confidence slowly.',
@@ -169,7 +166,6 @@ export const SKILL_WHEN_TO_USE: Record<string, string> = {
   'Physiological Sigh': 'You need the quickest way to feel calmer, in under a minute.',
   // Thinking
   'Cognitive Defusion': 'A thought feels like the truth and you want some distance from it.',
-  'Decatastrophizing': 'Your mind jumps to the worst possible outcome.',
   'Fact or Feeling Check': 'Something feels true because you feel it strongly, and you want to check the facts.',
   'RAIN Technique': 'A difficult feeling is here and you want to meet it without being swept away.',
   'Thought Challenging': 'A negative thought is getting you down and you want to test it.',

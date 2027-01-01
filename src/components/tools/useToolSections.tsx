@@ -13,7 +13,6 @@ import { useSay } from '@/i18n/plain';
 import { ThoughtChallenger, ExposureLadder, WorryTimeScheduler } from './anxiety';
 import { WorryTree } from './overthinking';
 import { BehavioralActivationLog } from './depression';
-import { RuminationTimer } from './overthinking';
 import { BoundaryBuilder, CommunicationTemplates } from './relationships';
 import { TIPPSkillTool } from './emotional-regulation';
 import { FocusBlockScheduler } from './focus';
@@ -69,7 +68,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'thought-challenge', component: <ThoughtChallenger /> },
       { id: 'belief-examination', component: null },
       { id: 'worry-tree', component: <WorryTree /> },
-      { id: 'exposure-ladder', component: <ExposureLadder /> },
       { id: 'leaves-stream', component: <LeavesOnAStream /> },
       { id: 'rejection-reframe', component: null },
       { id: 'park-the-worry', component: <ParkTheWorry /> },
@@ -120,7 +118,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
     id: 'patterns',
     tools: [
       { id: 'behaviour-log', component: <BehavioralActivationLog /> },
-      { id: 'rumination-timer', component: <RuminationTimer /> },
       { id: 'trigger-tracker', component: null },
       { id: 'energy-audit', component: null },
       { id: 'boundary-builder', component: <BoundaryBuilder /> },
@@ -191,7 +188,6 @@ const SECTION_STRUCT: SectionStructDef[] = [
     tools: [
       { id: 'session-prep', component: null },
       { id: 'weekly-reflection', component: null },
-      { id: 'worry-time', component: <WorryTimeScheduler /> },
       { id: 'change-readiness', component: null },
       { id: 'communication-templates', component: <CommunicationTemplates /> },
       { id: 'ask-for-what-you-need', component: null },
@@ -316,12 +312,11 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   {
     id: 'thought-loop',
     toolIds: [
-      'thought-challenge', 'worry-tree',
-      'exposure-ladder', 'rumination-timer', 'cognitive-distortions', 'leaves-stream',
-      'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
+      'park-the-worry', 'worry-tree', 'test-a-worry', 'thought-challenge', 'cognitive-distortions', 'leaves-stream',
+      'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
       'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
-      'test-a-worry', 'panic-record', 'health-worry-check', 'rejection-check', 'body-checking',
+      'health-worry-check', 'rejection-check', 'body-checking',
     ],
   },
   {
@@ -338,7 +333,7 @@ const NEED_GROUPS: { id: string; toolIds: string[] }[] = [
   },
   {
     id: 'therapy-prep',
-    toolIds: ['session-prep', 'weekly-reflection', 'trigger-tracker', 'worry-time', 'ed-support-plan'],
+    toolIds: ['session-prep', 'weekly-reflection', 'trigger-tracker', 'ed-support-plan'],
   },
   {
     id: 'safety-planning',
@@ -370,6 +365,20 @@ const JOINS_TOPIC: Record<string, string[]> = {
   'work-study': ['after-job-loss'],
 };
 
+/** Older exercises that come first in a topic: panic is written down the same day, before anything else here. */
+const LEADS_TOPIC: Record<string, string[]> = { 'fears-panic': ['panic-record'] };
+
+/**
+ * Exercises that left the Toolkit but may hold something a person saved. They
+ * open only from that saved entry (see AllToolsHub), never from a list.
+ */
+export function useSavedOnlyTools(t: (key: string) => string): ToolDef[] {
+  return [
+    { id: 'exposure-ladder', title: t('exposureLadder.title'), description: '', time: '', component: <ExposureLadder /> },
+    { id: 'worry-time', title: t('worryTimeScheduler.title'), description: '', time: '', component: <WorryTimeScheduler /> },
+  ];
+}
+
 export function useNeedGroups(t: (key: string) => string): Section[] {
   const sections = useToolSections(t);
   const toolById = new Map<string, ToolDef>();
@@ -390,7 +399,7 @@ export function useNeedGroups(t: (key: string) => string): Section[] {
       label: read(group.label),
       subtitle: read(group.subtitle),
       info: read(group.info),
-      tools: [...group.exercises.map((e) => e.id), ...(JOINS_TOPIC[group.id] ?? [])].map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
+      tools: [...(LEADS_TOPIC[group.id] ?? []), ...group.exercises.map((e) => e.id), ...(JOINS_TOPIC[group.id] ?? [])].map((id) => toolById.get(id)).filter((tool): tool is ToolDef => Boolean(tool)),
     })),
   ];
 }

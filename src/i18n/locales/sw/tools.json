@@ -32,11 +32,6 @@
             "description": "Amua kama utashughulikia wasiwasi au utauachilia",
             "time": "dakika 3"
           },
-          "exposure-ladder": {
-            "title": "Ngazi ya kukabiliana",
-            "description": "Kabili hofu kwa hatua ndogo na salama",
-            "time": "dakika 10"
-          },
           "leaves-stream": {
             "title": "Majani kwenye mkondo",
             "description": "Tazama mawazo yakielea mbele badala ya kubishana nayo",
@@ -265,11 +260,6 @@
             "title": "Rekodi ya tabia",
             "description": "Panga shughuli ndogo zinazoinua hisia zako",
             "time": "dakika 5"
-          },
-          "rumination-timer": {
-            "title": "Kipima muda cha kufikiria kupita kiasi",
-            "description": "Weka muda mfupi wa kufikiria kupita kiasi, kisha uendelee",
-            "time": "dakika 10"
           },
           "trigger-tracker": {
             "title": "Kifuatiliaji cha visababishi",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Tafakari ya wiki",
             "description": "Maswali matatu ya kufunga wiki yako",
-            "time": "dakika 5"
-          },
-          "worry-time": {
-            "title": "Wakati wa wasiwasi",
-            "description": "Weka muda mfupi wa kila siku wa kuwa na wasiwasi",
             "time": "dakika 5"
           },
           "change-readiness": {

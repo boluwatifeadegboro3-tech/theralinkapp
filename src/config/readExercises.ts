@@ -257,7 +257,7 @@ const RULES: Rule[] = [
   [/guilt/, ['guilt-check', 'kind-to-yourself'], 'Shame, guilt and being too hard on yourself'],
   [/shame|self-compassion|kind|inner-critic|hard-on-yourself/, ['worth-compassionate-letter', 'shame-ease'], 'Shame, guilt and being too hard on yourself'],
   [/self-worth|self-esteem|confidence|not-good-enough|self-doubt/, ['worth-core-belief', 'self-doubt-steady'], 'Self-Worth & Confidence'],
-  [/overthink|rumina|loop|spiral/, ['thought-loop-break', 'rumination-timer'], 'Overthinking & Rumination'],
+  [/overthink|rumina|loop|spiral/, ['thought-loop-break', 'mood-rumination-switch'], 'Overthinking & Rumination'],
   [/worry|anxi|fear|dread/, ['worry-tree', 'park-the-worry'], 'Anxiety Basics'],
   [/stuck|motivation|procrast/, ['task-deescalator', 'one-small-win'], 'Low Mood & Depression: Rebuilding Momentum'],
   [/low-mood|depress|flat|sad|hopeless/, ['mood-activity-plan', 'low-mood-lift'], 'Low Mood & Depression: Rebuilding Momentum'],
@@ -433,7 +433,6 @@ export const TOOL_SECTION: Record<string, string> = {
   "energy-audit": "patterns",
   "ex-on-my-mind": "quick",
   "exam-nerves-steady": "quick",
-  "exposure-ladder": "thinking",
   "faith-values": "thinking",
   "fertility-care-plan": "emotions",
   "focus-block": "quick",
@@ -500,7 +499,6 @@ export const TOOL_SECTION: Record<string, string> = {
   "reset": "quick",
   "restless-release": "quick",
   "ride-out-a-compulsion": "thinking",
-  "rumination-timer": "patterns",
   "safe-place": "emotions",
   "screen-reset": "patterns",
   "self-doubt-steady": "quick",
@@ -530,7 +528,6 @@ export const TOOL_SECTION: Record<string, string> = {
   "weekly-reflection": "session-prep",
   "window-of-tolerance": "psychoeducation",
   "work-conversation": "patterns",
-  "worry-time": "session-prep",
   "worry-tree": "thinking",
 };
 
@@ -562,7 +559,9 @@ export function readsForCourse(courseName: string, ids: string[]): string[] {
 
 /** Daily practice group that suits an exercise's subject. */
 const PRACTICE_FOR: [RegExp, 'breathing' | 'body' | 'thoughts' | 'feelings' | 'people'][] = [
-  [/panic|anx|worry|fear|exam|health-worry|phobia|dread/, 'breathing'],
+  // Not breathing: several of those practices hold the breath, which can make panic worse.
+  [/panic/, 'thoughts'],
+  [/anx|worry|fear|exam|health-worry|phobia|dread/, 'breathing'],
   [/trauma|now|ground|sensory|numb|sleep|body|pain|illness|pacing/, 'body'],
   [/friend|lonel|reach|boundar|saying-no|partner|relationship|argu|communic|parent|child|ex-|heartbreak|betray|contact/, 'people'],
   [/grief|letter|shame|kind|guilt|low-mood|feeling|emotion|anger|tearful|joy|good-things/, 'feelings'],

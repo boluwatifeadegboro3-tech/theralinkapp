@@ -32,11 +32,6 @@
             "description": "決定要為擔心採取行動，還是放手",
             "time": "3分鐘"
           },
-          "exposure-ladder": {
-            "title": "暴露階梯",
-            "description": "用小而安全的步驟面對恐懼",
-            "time": "10分鐘"
-          },
           "leaves-stream": {
             "title": "溪流落葉",
             "description": "看著思緒飄過，而不是與它們爭辯",
@@ -265,11 +260,6 @@
             "title": "行為日誌",
             "description": "安排能提振心情的小活動",
             "time": "5分鐘"
-          },
-          "rumination-timer": {
-            "title": "想太多計時器",
-            "description": "給想太多一個短短的時限，然後繼續前進",
-            "time": "10分鐘"
           },
           "trigger-tracker": {
             "title": "觸發因素追蹤器",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "每週反思",
             "description": "用三個問題為這週收尾",
-            "time": "5分鐘"
-          },
-          "worry-time": {
-            "title": "擔心時間",
-            "description": "每天設定一段簡短的時間來擔心",
             "time": "5分鐘"
           },
           "change-readiness": {

@@ -32,11 +32,6 @@
             "description": "Bestäm om du ska agera på en oro eller släppa den",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Exponeringstrappa",
-            "description": "Möt en rädsla i små, trygga steg",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Löv på en bäck",
             "description": "Se tankar flyta förbi istället för att argumentera med dem",
@@ -265,11 +260,6 @@
             "title": "Beteendelogg",
             "description": "Planera små aktiviteter som lyfter humöret",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Grubbeltimer",
-            "description": "Ge grubblandet en kort tidsgräns och gå sedan vidare",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Utlösarspårare",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Veckoreflektion",
             "description": "Tre frågor för att avsluta veckan",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Orostid",
-            "description": "Sätt av en kort stund varje dag för att oroa dig",
             "time": "5 min"
           },
           "change-readiness": {

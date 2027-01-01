@@ -32,11 +32,6 @@
             "description": "Decida se vai agir sobre uma preocupação ou deixá-la ir",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Escada de exposição",
-            "description": "Enfrente um medo em passos pequenos e seguros",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Folhas no riacho",
             "description": "Observe os pensamentos passarem, em vez de discutir com eles",
@@ -265,11 +260,6 @@
             "title": "Registro de comportamento",
             "description": "Planeie pequenas atividades que melhoram o humor",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Temporizador para pensar demais",
-            "description": "Dê ao pensar demais um tempo curto e depois siga em frente",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Rastreador de gatilhos",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Reflexão semanal",
             "description": "Três perguntas para fechar a semana",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Tempo para preocupações",
-            "description": "Defina um curto momento diário para se preocupar",
             "time": "5 min"
           },
           "change-readiness": {

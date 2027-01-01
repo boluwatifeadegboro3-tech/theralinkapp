@@ -32,11 +32,6 @@
             "description": "Avgjør om du skal gjøre noe med en bekymring eller la den gå",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Eksponeringsstige",
-            "description": "Møt en frykt med små, trygge steg",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Blader på en bekk",
             "description": "Se tanker flyte forbi i stedet for å diskutere med dem",
@@ -265,11 +260,6 @@
             "title": "Atferdslogg",
             "description": "Planlegg små aktiviteter som løfter humøret",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Grubletimer",
-            "description": "Gi grublingen en kort tidsfrist, og gå så videre",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Utløsersporing",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Ukentlig reflektasjon",
             "description": "Tre spørsmål for å avslutte uken",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Bekymringstid",
-            "description": "Sett av en kort, daglig tid til å bekymre deg",
             "time": "5 min"
           },
           "change-readiness": {

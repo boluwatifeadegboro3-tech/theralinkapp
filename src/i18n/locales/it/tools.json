@@ -32,11 +32,6 @@
             "description": "Decidi se agire su una preoccupazione o lasciarla andare",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Scala dell'esposizione",
-            "description": "Affronta una paura a piccoli passi sicuri",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Foglie sul ruscello",
             "description": "Osserva i pensieri scorrere via invece di discuterci",
@@ -265,11 +260,6 @@
             "title": "Registro dei comportamenti",
             "description": "Pianifica piccole attività che risollevano l'umore",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Timer per i troppi pensieri",
-            "description": "Dai ai troppi pensieri un limite di tempo breve, poi vai avanti",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Monitoraggio dei fattori scatenanti",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Riflessione settimanale",
             "description": "Tre domande per chiudere la settimana",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Tempo per le preoccupazioni",
-            "description": "Fissa un breve momento al giorno per preoccuparti",
             "time": "5 min"
           },
           "change-readiness": {

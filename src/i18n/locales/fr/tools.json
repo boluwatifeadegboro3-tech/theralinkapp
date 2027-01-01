@@ -32,11 +32,6 @@
             "description": "Décider d'agir face à une inquiétude ou de la laisser aller",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Échelle d'exposition",
-            "description": "Affronter une peur par petites étapes sans danger",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Feuilles sur un ruisseau",
             "description": "Observez les pensées flotter au lieu de vous disputer avec elles",
@@ -265,11 +260,6 @@
             "title": "Journal des comportements",
             "description": "Prévoir de petites activités qui remontent le moral",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Minuteur anti-ruminations",
-            "description": "Donner aux ruminations une limite courte, puis passer à autre chose",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Suivi des déclencheurs",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Bilan hebdomadaire",
             "description": "Trois questions pour clore votre semaine",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Temps d'inquiétude",
-            "description": "Fixer un court moment quotidien pour les inquiétudes",
             "time": "5 min"
           },
           "change-readiness": {

@@ -104,7 +104,7 @@ If the phobia is limiting their life, gently encourage them to seek treatment. I
 Psychological therapy services can offer exposure-based CBT, and it often needs only a few sessions. If you feel unsafe, please use Get help now.`,
       },
     ],
-    tryIt: { label: 'Open Fear ladder', to: '/tools?tool=exposure-ladder' },
+    tryIt: { label: 'Build your fear ladder', to: '/tools?tool=fear-first-ladder' },
     talkPrompt: 'I have a fear that is much bigger than it should be and it is stopping me doing things.',
     faq: [
       { q: 'What is the best treatment for a phobia?', a: 'Exposure-based CBT, facing the fear gradually and repeatedly with support, is the most effective treatment. Many simple phobias improve in a few sessions.' },
@@ -209,7 +209,7 @@ Certain antidepressants (SSRIs) can also help, especially when panic is frequent
 If you cannot get to a surgery, ask about phone or video appointments. If you feel unsafe or have thoughts of ending your life, please use Get help now.`,
       },
     ],
-    tryIt: { label: 'Open Fear ladder', to: '/tools?tool=exposure-ladder' },
+    tryIt: { label: 'Build your fear ladder', to: '/tools?tool=fear-first-ladder' },
     talkPrompt: 'I have started avoiding places in case I panic and my life is getting smaller.',
     faq: [
       { q: 'Is agoraphobia a fear of open spaces?', a: 'Not exactly. It is a fear of situations where escape or help might be difficult if you panicked or felt unwell, such as public transport, shops, crowds or being far from home.' },

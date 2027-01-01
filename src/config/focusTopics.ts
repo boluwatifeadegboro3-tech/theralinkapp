@@ -91,7 +91,8 @@ export const FOCUS_TOPICS: Record<string, Topics> = {
   starting_a_new_job: t('work-study life-changes', 'confidence changes'),
   getting_married_or_engaged: t('relationships life-changes', 'relationships changes'),
   becoming_a_parent: t('pregnancy-parenthood life-changes', 'parenting changes'),
-  panic_attacks: t('fears-panic anxious-now', 'breathing worry'),
+  // No breathing practices: several hold the breath, which can make panic worse.
+  panic_attacks: t('fears-panic anxious-now', 'worry thoughts'),
   health_worries: t('health-pain thought-loop', 'worry'),
   social_situations_anxious: t('fears-panic relationships', 'social-anxiety'),
   on_edge_most_of_time: t('anxious-now thought-loop', 'body worry'),

@@ -32,11 +32,6 @@
             "description": "Päätä, toimitko huolen suhteen vai päästätkö siitä irti",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Altistustikapuu",
-            "description": "Kohtaa pelko pienin, turvallisin askelin",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Lehdet purossa",
             "description": "Katso ajatusten kelluvan ohi sen sijaan, että väittelisit niiden kanssa",
@@ -265,11 +260,6 @@
             "title": "Käyttäytymisloki",
             "description": "Suunnittele pieniä tekemisiä, jotka kohentavat mielialaa",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Ylianalysoinnin ajastin",
-            "description": "Anna ajatusten pyörittelylle lyhyt aikaraja ja jatka sitten eteenpäin",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Laukaisijaseuranta",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Viikon pohdinta",
             "description": "Kolme kysymystä viikon päätteeksi",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Huolihetki",
-            "description": "Varaa murehtimiselle lyhyt päivittäinen aika",
             "time": "5 min"
           },
           "change-readiness": {

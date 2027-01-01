@@ -32,11 +32,6 @@
             "description": "Yanke shawara ko za ka yi wani abu kan damuwa ko ka bar ta",
             "time": "minti 3"
           },
-          "exposure-ladder": {
-            "title": "Matakin fuskanta",
-            "description": "Fuskanci tsoro da ƙananan matakai masu aminci",
-            "time": "minti 10"
-          },
           "leaves-stream": {
             "title": "Ganye a rafi",
             "description": "Duba tunani yana wucewa maimakon jayayya dasu",
@@ -265,11 +260,6 @@
             "title": "Rajistar hali",
             "description": "Tsara ƙananan ayyuka da ke ɗaga yanayin ranka",
             "time": "minti 5"
-          },
-          "rumination-timer": {
-            "title": "Agogon tunani mai yawa",
-            "description": "Ba tunani mai yawa gajeren lokaci, sannan ka ci gaba",
-            "time": "minti 10"
           },
           "trigger-tracker": {
             "title": "Bin diddigin abubuwan haddasawa",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Tunanin mako-mako",
             "description": "Tambayoyi uku don rufe makonka",
-            "time": "minti 5"
-          },
-          "worry-time": {
-            "title": "Lokacin damuwa",
-            "description": "Saita gajeren lokaci kullum don yin damuwa",
             "time": "minti 5"
           },
           "change-readiness": {

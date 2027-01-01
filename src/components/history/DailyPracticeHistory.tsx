@@ -5,9 +5,9 @@ import { useSay } from '@/i18n/plain';
 /** Daily practice (Toolkit skills) the person finished, listed under History → Toolkit. */
 export function DailyPracticeHistory() {
   const say = useSay();
-  const { skills, practiceLogs } = useSkillPractice();
+  const { everySkill, practiceLogs } = useSkillPractice();
   if (!practiceLogs.length) return null;
-  const nameOf = new Map(skills.map((s) => [s.id, s.name]));
+  const nameOf = new Map(everySkill.map((s) => [s.id, s.name]));
   return (
     <section className="mb-8" aria-labelledby="daily-practice-history">
       <h2 id="daily-practice-history" className="mb-3 text-base font-medium text-foreground">{say('Daily practice')}</h2>

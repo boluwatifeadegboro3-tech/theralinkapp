@@ -32,11 +32,6 @@
             "description": "Magpasya kung aaksyunan ang alalahanin o bibitawan ito",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Hagdan ng exposure",
-            "description": "Harapin ang takot sa maliliit at ligtas na hakbang",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Mga dahon sa batis",
             "description": "Panoorin ang mga iniisip na dumaraan sa halip na makipagtalo sa mga ito",
@@ -265,11 +260,6 @@
             "title": "Log ng pag-uugali",
             "description": "Magplano ng maliliit na gawaing nagpapagaan ng mood mo",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Timer sa sobrang pag-iisip",
-            "description": "Bigyan ng maikling limitasyon sa oras ang sobrang pag-iisip, saka magpatuloy",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Tagasubaybay ng trigger",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Lingguhang pagninilay",
             "description": "Tatlong tanong para isara ang linggo mo",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Oras ng pag-aalala",
-            "description": "Magtakda ng maikling oras araw-araw para sa pag-aalala",
             "time": "5 min"
           },
           "change-readiness": {

@@ -32,11 +32,6 @@
             "description": "Decide si actuar ante una preocupación o dejarla ir",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Escalera de exposición",
-            "description": "Afronta un miedo en pasos pequeños y seguros",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Hojas en una corriente",
             "description": "Observa cómo los pensamientos flotan en lugar de discutir con ellos",
@@ -265,11 +260,6 @@
             "title": "Registro de conducta",
             "description": "Planifica pequeñas actividades que te levanten el ánimo",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Temporizador para dar vueltas",
-            "description": "Pon un límite corto a las vueltas y sigue adelante",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Rastreador de desencadenantes",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Reflexión semanal",
             "description": "Tres preguntas para cerrar tu semana",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Momento de preocupación",
-            "description": "Fija un rato corto al día para preocuparte",
             "time": "5 min"
           },
           "change-readiness": {

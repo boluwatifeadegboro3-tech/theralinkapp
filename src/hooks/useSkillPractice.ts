@@ -1,4 +1,5 @@
-import { useState, useCallback, useEffect } from 'react';
+import { isListedPractice } from '@/lib/retired';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
@@ -33,6 +34,8 @@ export type Streak = {
   last_practice_date: string | null;
 };
 
+const NO_SKILLS: Skill[] = [];
+
 export function useSkillPractice() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -40,7 +43,7 @@ export function useSkillPractice() {
   const { logCompletion, logOutcome } = useActionCompletion();
 
   // Fetch all skills
-  const { data: skills = [], isLoading: isLoadingSkills } = useQuery({
+  const { data: everySkill = NO_SKILLS, isLoading: isLoadingSkills } = useQuery({
     queryKey: ['skills'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -54,6 +57,9 @@ export function useSkillPractice() {
       return data as Skill[];
     }
   });
+
+  // Replaced practices are not listed; `everySkill` still names and opens them.
+  const skills = useMemo(() => everySkill.filter(isListedPractice), [everySkill]);
 
   // Fetch user's practice logs
   const { data: practiceLogs = [], isLoading: isLoadingLogs } = useQuery({
@@ -123,7 +129,7 @@ export function useSkillPractice() {
       // logPractice (SkillLibrary, the practice modal, the dashboard
       // suggestion) inherits this for free. Best-effort: never blocks the
       // practice log itself.
-      const skill = skills.find((s) => s.id === skillId);
+      const skill = everySkill.find((s) => s.id === skillId);
       void logCompletion({
         actionTitle: skill?.name ?? 'Skill practice',
         actionSource: 'skill',
@@ -253,6 +259,7 @@ export function useSkillPractice() {
 
   return {
     skills,
+    everySkill,
     practiceLogs,
     streak,
     isLoading: isLoadingSkills || isLoadingLogs || isLoadingStreak,

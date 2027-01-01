@@ -32,11 +32,6 @@
             "description": "Decide whether to act on a worry or let it go",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Exposure ladder",
-            "description": "Face a fear in small, safe steps",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Leaves on a stream",
             "description": "Watch thoughts float past instead of arguing with them",
@@ -265,11 +260,6 @@
             "title": "Behaviour log",
             "description": "Plan small activities that lift your mood",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Overthinking timer",
-            "description": "Give overthinking a short time limit, then move on",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Trigger tracker",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Weekly reflection",
             "description": "Three questions to close your week",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Worry time",
-            "description": "Set a short daily time for worrying",
             "time": "5 min"
           },
           "change-readiness": {
