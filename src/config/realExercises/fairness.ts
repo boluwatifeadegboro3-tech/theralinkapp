@@ -8,6 +8,7 @@ export const FAIRNESS_EXERCISES: RealExercise[] = [
     id: 'dating-anxiety',
     toolType: 'lib_dating_anxiety',
     why: 'You are getting ready as if for an exam. But it is not only them who are looking at you. You are also finding out whether you like them, and whether they ask any questions.',
+    scene: 'Pascal is meeting a woman from an app on Friday. He has thought for days about what he could say, and about everything that could go wrong.',
     careful: 'Meet in a public place the first time, and tell somebody where you are. You may leave at any time.',
     basis: 'CBT for social anxiety',
     ask: [
@@ -55,6 +56,7 @@ export const FAIRNESS_EXERCISES: RealExercise[] = [
     id: 'intimacy-talk',
     toolType: 'lib_intimacy_talk',
     why: 'Hardly anybody learned to talk about sex. So you hope that the other person will notice. They are hoping the same. Talk about it with your clothes on, somewhere quite ordinary.',
+    scene: 'Ida and her husband have been together for nine years. Sex has become hurried, and neither of them has said anything about it.',
     basis: 'Couples and sex therapy',
     ask: [
       [write('topic', 'What do you want to talk about?', { eg: 'That it always goes so fast.' })],
@@ -100,6 +102,7 @@ export const FAIRNESS_EXERCISES: RealExercise[] = [
     id: 'intimacy-low-desire',
     toolType: 'lib_intimacy_low_desire',
     why: 'Desire has an accelerator and a brake. Most people press harder on the accelerator. Often it is enough to take the foot off the brake: tiredness, pressure, pain, a row that nobody mentions.',
+    scene: 'Maren is tired in the evening, and no longer feels like having sex. She has started to go to bed later than her husband, to avoid the question.',
     careful: 'You do not have to have sex, in no relationship. If it hurts, or changed after a new medicine, talk to a doctor.',
     basis: 'Dual control model (Bancroft and Janssen)',
     ask: [
@@ -143,12 +146,13 @@ export const FAIRNESS_EXERCISES: RealExercise[] = [
     id: 'intimacy-boundaries',
     toolType: 'lib_intimacy_boundaries',
     why: 'If you do not know your no, your yes does not feel like yours either. And you can think again at any time, in the middle, after ten years, married.',
+    scene: 'Sophie is getting to know someone new. Before, she often went along with things, and this time she wants to know beforehand what she likes.',
     careful: 'If someone ignores your no, puts pressure on you or frightens you, it is not a misunderstanding. It is violence. You can talk to a sexual assault service without reporting it.',
     basis: 'Consent and body boundaries',
     ask: [
       [
         write('yes', 'What do you like?', { eg: 'Kissing for a long time. The light on.' }),
-        write('maybe', 'What only under certain conditions?', { optional: true, eg: 'Only if I have not been drinking.' }),
+        write('maybe', 'What is all right only sometimes, or only if something else is true?', { optional: true, eg: 'Only if I have not been drinking.' }),
       ],
       [
         write('no', 'What do you not want?', { eg: 'Photos. Being held by the wrists.' }),
@@ -170,6 +174,7 @@ export const FAIRNESS_EXERCISES: RealExercise[] = [
     id: 'discrim-process',
     toolType: 'lib_discrim_process',
     why: 'Afterwards you go over it again and again: Did I hear that right? Am I being too sensitive? This page does not ask for proof. It asks what it did to you.',
+    scene: 'Kwame sat down on the bus, and a woman moved her handbag away from him. He missed his stop, and cannot stop thinking about it.',
     careful: DANGER,
     basis: 'Research on discrimination and minority stress',
     ask: [
@@ -218,6 +223,7 @@ export const FAIRNESS_EXERCISES: RealExercise[] = [
     id: 'after-racism',
     toolType: 'after_racism',
     why: 'It is over in ten seconds, and it can take ten days. First you look after yourself. Whether you do anything about it will still be there tomorrow.',
+    scene: 'On Monday morning a man at reception said something racist to Abeni. The whole thing took ten seconds, and she has been shaking since.',
     careful: DANGER,
     basis: 'Racial stress and trauma research',
     ask: [
@@ -263,6 +269,7 @@ export const FAIRNESS_EXERCISES: RealExercise[] = [
     id: 'discrim-response-plan',
     toolType: 'lib_discrim_response_plan',
     why: 'You do not have to do anything. And if you do something, it may be for yourself, and not in order to improve them. Both are strong.',
+    scene: 'Amira gets the worst shifts from a manager who makes fun of her headscarf. Her colleague Ines has seen it.',
     careful: 'Reporting has time limits, at work often only a few months. If you are thinking about it, ask for advice soon.',
     basis: 'Support after discrimination',
     ask: [
@@ -309,6 +316,7 @@ export const FAIRNESS_EXERCISES: RealExercise[] = [
     id: 'bullying-record',
     toolType: 'lib_bullying_record',
     why: 'Bullying lives from the fact that each single thing sounds so small. “He did not say hello.” When it is written down, forty times with dates, nobody says that any more. You do not either.',
+    scene: 'A colleague imitates Tomasz’s accent, and others laugh. Each time it seems too small to report, and it happens every week.',
     careful: DANGER,
     basis: 'Support after bullying',
     ask: [
@@ -357,6 +365,7 @@ export const FAIRNESS_EXERCISES: RealExercise[] = [
     id: 'unfair-put-it-down',
     toolType: 'lib_unfair_put_it_down',
     why: 'You have been on guard all day. It is not solved, and it will still be wrong tomorrow. But your body may lie down tonight.',
+    scene: 'At work today, someone pulled a face when Thandiwe said her name. It is evening, and she is still carrying it around.',
     careful: 'If you do not feel safe at night, or cannot sleep for weeks, tell someone.',
     basis: 'Rest after stress',
     ask: [
@@ -401,6 +410,7 @@ export const FAIRNESS_EXERCISES: RealExercise[] = [
     id: 'online-abuse-plan',
     toolType: 'lib_online_abuse_plan',
     why: 'Your first impulse is to answer or to delete everything. Do neither. First record it, then close the door, and do not read the rest alone.',
+    scene: 'Jasmin wrote a comment that many people shared. Now she gets hundreds of insults, and cannot stop reading them.',
     careful: 'Never pay blackmailers. For intimate pictures of anyone under 18, do not copy them. Go straight to the police or a reporting service. If you do not want to live because of it, get help now.',
     basis: 'Online safety advice',
     ask: [

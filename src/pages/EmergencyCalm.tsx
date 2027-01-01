@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { X, Pause, Play, Check, ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { useNeedsRun } from '@/hooks/useNeedsRun';
+import { useSay } from '@/i18n/plain';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useSmartBack } from '@/hooks/useSmartBack';
@@ -52,6 +54,7 @@ const isSequence = (v: string | null): v is SequenceType => v === 'breathing' ||
 
 export default function EmergencyCalm() {
   const { t } = useTranslation('emergency');
+  const say = useSay();
   usePageMeta(PAGE_META.emergencyCalm);
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
@@ -124,6 +127,8 @@ export default function EmergencyCalm() {
     { id: 'body-scan', label: t('sequencePage.v2.tabBody', 'Body') },
   ];
 
+  // One of several things suggested together: on to the next, and how they feel is asked after the last.
+  const run = useNeedsRun('breathing');
   const nextTry: SequenceType = selected === 'grounding' ? 'breathing' : 'grounding';
   const feelOptions = [
     { key: 'calmer', Icon: Check, title: t('sequencePage.v2.calmer', 'Calmer'), sub: t('sequencePage.v2.calmerSub', 'Back to where you were'), onClick: () => goBack() },
@@ -177,7 +182,13 @@ export default function EmergencyCalm() {
           </div>
         )}
 
-        {completed ? (
+        {completed && run ? (
+          <div className="flex flex-1 flex-col items-center justify-center text-center">
+            <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-primary-foreground/15" aria-hidden="true"><Check className="h-7 w-7" /></span>
+            <h1 className="font-serif text-3xl font-normal">{say('That one is done')}</h1>
+            <button type="button" onClick={run.go} className="mt-8 min-h-[54px] w-full rounded-full bg-primary-foreground px-5 py-2.5 text-base font-semibold text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2">{run.label}</button>
+          </div>
+        ) : completed ? (
           <div className="flex flex-1 flex-col pt-16 text-center">
             <h1 className="font-serif text-3xl font-normal">{t('sequencePage.v2.howNow', 'How do you feel now?')}</h1>
             <p className="mb-6 mt-2.5 text-[15px] text-primary-foreground/85">{t('sequencePage.v2.howNowSub', "Be honest, there's no wrong answer.")}</p>

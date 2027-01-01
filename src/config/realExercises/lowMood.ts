@@ -8,6 +8,7 @@ export const LOW_MOOD_EXERCISES: RealExercise[] = [
     id: 'mood-activity-plan',
     toolType: 'lib_mood_activity_plan',
     why: 'Low mood tells you to wait until you feel like it. Doing something small first is what starts to lift it, a little at a time.',
+    scene: 'Tom has felt low for weeks and has stopped doing most things. He picks three small ones for this week instead of waiting to feel like it.',
     careful: 'If you cannot look after yourself, or you do not want to be alive, please use Get help now instead.',
     basis: 'Behavioural activation, one of the treatments NICE recommends for depression',
     ask: [
@@ -38,6 +39,7 @@ export const LOW_MOOD_EXERCISES: RealExercise[] = [
     id: 'mood-values-steps',
     toolType: 'lib_mood_values_steps',
     why: 'Low mood makes life smaller. A step towards something you care about can matter, even before you enjoy it again.',
+    scene: 'Elif has felt low and has not answered her brother for a month. He matters to her, but a long call feels like too much.',
     basis: 'Acceptance and commitment therapy',
     ask: [
       [
@@ -86,6 +88,7 @@ export const LOW_MOOD_EXERCISES: RealExercise[] = [
     id: 'mood-rumination-switch',
     toolType: 'lib_mood_rumination_switch',
     why: 'Asking “why am I like this?” feels like working it out, but it keeps you low. A “how” question leads to something you can do.',
+    scene: 'Sam lies awake in the morning and goes over everything that is wrong with them. It can take an hour before they get up.',
     basis: 'Rumination-focused CBT (Watkins)',
     ask: [
       [write('when_it_comes', 'When and where do you go over things most?', { eg: 'In bed in the morning.' })],
@@ -129,6 +132,7 @@ export const LOW_MOOD_EXERCISES: RealExercise[] = [
     id: 'mood-evidence-hope',
     toolType: 'lib_mood_evidence_hope',
     why: 'Low mood leaves out the times things changed. This puts them back in.',
+    scene: 'Nadia has felt low since autumn, and it seems to her that it has never been any other way. She looks for times when it was.',
     careful: 'If you are thinking about ending your life, please stop here and use Get help now.',
     carefulFirst: true,
     basis: 'Cognitive therapy for depression (Beck)',
@@ -155,6 +159,7 @@ export const LOW_MOOD_EXERCISES: RealExercise[] = [
     id: 'mood-morning-start',
     toolType: 'lib_mood_morning_start',
     why: 'Mornings are often the worst part of low mood. When the first three things are already decided, you have less to push through.',
+    scene: 'Ravi feels worst when he wakes up, and often stays in bed until noon. He decides the evening before what he will do first.',
     basis: 'Activity scheduling, from behavioural activation',
     ask: [
       [
@@ -202,6 +207,7 @@ export const LOW_MOOD_EXERCISES: RealExercise[] = [
     id: 'mood-social-step',
     toolType: 'lib_mood_social_step',
     why: 'Low mood pulls you away from people, and being alone keeps it low. A very small message is enough to turn that round.',
+    scene: 'Grace has been low and has not written to anyone for weeks. She used to get on well with Sam at her old job.',
     careful: 'Choose someone who is kind to you. If the people around you are the problem, talk to a therapist or a helpline instead.',
     basis: 'Behavioural activation',
     ask: [

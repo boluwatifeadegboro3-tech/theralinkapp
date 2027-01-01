@@ -177,6 +177,7 @@ export default function Toolkit() {
         ) : (
           <section className={practiceTopicOpen ? '' : 'mt-6'} aria-labelledby="toolkit-skills">
             <h2 id="toolkit-skills" className="sr-only">{t('toolkitPage.skillsHeading')}</h2>
+            {!inside && <p className="mb-6 max-w-2xl text-[16px] leading-relaxed text-foreground">{say('One short skill to repeat each day, so it comes easily when things get hard.')}</p>}
             <SkillsPanel initialSearch={skillSearch} openSkillId={openSkillId} onOpened={clearOpenSkill} onActiveChange={setPracticeTopicOpen} />
           </section>
         )}

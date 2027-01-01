@@ -12,6 +12,7 @@ export const HARD_MEMORY_EXERCISES: RealExercise[] = [
     id: 'trauma-safe-now',
     toolType: 'lib_trauma_safe_now',
     why: 'When a memory comes back hard, your body reacts as if it were happening again. A few plain facts about today can help it notice the difference. Write them now, while you are calm.',
+    scene: 'Vanessa has bad memories that can come back while she is cooking. On a calm day she writes herself a card for those moments.',
     careful: DANGER,
     basis: 'Grounding, and trauma-focused CBT',
     ask: [
@@ -37,6 +38,7 @@ export const HARD_MEMORY_EXERCISES: RealExercise[] = [
     id: 'trauma-trigger-map',
     toolType: 'lib_trauma_trigger_map',
     why: 'Sometimes your body sounds the alarm, and you do not know why. Often there was a small reminder: a smell, a voice, a time of year. If you can find it, it is easier to see that today is a different day.',
+    scene: 'Nora was filling up the car when she suddenly went cold and had to sit down. She did not know why, until she thought about the smell.',
     careful: STOP,
     basis: 'Then and now, from trauma-focused CBT',
     ask: [
@@ -81,6 +83,7 @@ export const HARD_MEMORY_EXERCISES: RealExercise[] = [
     id: 'trauma-window-widen',
     toolType: 'lib_trauma_window_widen',
     why: 'After something bad, life often gets smaller, one thing at a time. You can take some of it back. Choose something that is safe, and only a little too much.',
+    scene: 'Since something bad happened, Erik no longer swims, and no longer has friends round. He would like a small part of that back.',
     careful: 'Do not choose anything that is dangerous, and do not go back to the place where it happened on your own. Plan that with a therapist.',
     basis: 'Reclaiming your life, from trauma-focused CBT',
     ask: [
@@ -126,6 +129,7 @@ export const HARD_MEMORY_EXERCISES: RealExercise[] = [
     id: 'trauma-self-blame',
     toolType: 'lib_trauma_self_blame',
     why: 'Many people blame themselves after somebody has hurt them, or after an accident. “If only I had” can feel better than “I could not do anything”. Look at it again, with what you knew at the time.',
+    scene: 'Somebody Mia trusted hurt her. For years she has asked herself why she did not say anything.',
     careful: `${STOP} If the blame says that you do not deserve to live, use Get help now.`,
     basis: 'Cognitive processing therapy',
     ask: [
@@ -151,6 +155,7 @@ export const HARD_MEMORY_EXERCISES: RealExercise[] = [
     id: 'trauma-nightmare-rescript',
     toolType: 'lib_trauma_nightmare_rescript',
     why: 'A nightmare that keeps coming back is a bit like a path that has been walked too often. By day, you can lay a new one. Sleep specialists recommend this method, and you do not have to go through the bad dream to use it.',
+    scene: 'Hugo often dreams that he is in a corridor with locked doors. He wakes up frightened, and is afraid to go back to sleep.',
     careful: 'If the dream shows exactly what happened to you, do this with a therapist. On your own, choose a dream that is milder.',
     basis: 'Imagery rehearsal therapy',
     ask: [
@@ -193,6 +198,7 @@ export const HARD_MEMORY_EXERCISES: RealExercise[] = [
     id: 'trauma-safety-people',
     toolType: 'lib_trauma_safety_people',
     why: 'After something bad, many people stay away from everyone. Yet having people who stand by you is one of the things that helps most. You do not have to tell them anything. It is enough to be near them.',
+    scene: 'Since the accident, Olga stays at home most of the time. She does not want to talk about it, and she does not want to be alone either.',
     careful: DANGER,
     basis: 'Research on recovery after trauma',
     ask: [
@@ -238,6 +244,7 @@ export const HARD_MEMORY_EXERCISES: RealExercise[] = [
     id: 'trauma-tell-someone',
     toolType: 'lib_trauma_tell_someone',
     why: 'You never have to tell anyone. If you would like to, you decide who, when and how much. A sentence that you have prepared gives you something to hold on to.',
+    scene: 'Something happened to Dana last year, and she has told nobody. She thinks that her aunt Rosa could hear it.',
     careful: 'If you are in danger, or a child is, do not wait for the right moment. Use Get help now.',
     basis: 'Research on telling others about trauma',
     ask: [
@@ -284,6 +291,7 @@ export const HARD_MEMORY_EXERCISES: RealExercise[] = [
     id: 'know-your-window',
     toolType: 'know_your_window',
     why: 'Some days everything is too much, and other days nothing gets through to you. Between the two is a zone where you can think and feel at the same time. If you spot the signs early, it is easier to get back there.',
+    scene: 'On some days Liam snaps at everyone, and on others he does not say a word. He wants to notice it before it goes that far.',
     basis: 'The window of tolerance',
     ask: [
       [many('up', 'How do you notice that it is getting too much?', ['My heart races', 'I snap at people', 'I cannot sit still', 'My thoughts race', 'I am on guard'], { eg: 'I snap at people' })],
@@ -306,6 +314,7 @@ export const HARD_MEMORY_EXERCISES: RealExercise[] = [
     id: 'coming-back-to-now',
     toolType: 'coming_back_to_now',
     why: 'Now and then the world goes flat, or you seem to be watching yourself from far away. It is frightening, and many people know it. When it happens, it is hard to think. So decide now what will help.',
+    scene: 'Lena works in an office. Now and then the sounds around her go quiet, and it feels as if she were watching herself from outside.',
     careful: 'If this is new, or comes with fainting, a seizure, a head injury, weakness or confusion, see a doctor. If you are driving, pull over first.',
     basis: 'Grounding for dissociation',
     ask: [
@@ -331,6 +340,7 @@ export const HARD_MEMORY_EXERCISES: RealExercise[] = [
     id: 'carrying-what-happened',
     toolType: 'carrying_what_happened',
     why: 'You did something, or could not stop something, that goes against what you believe in. Guilt like that shows that your values are still alive. Punishing yourself helps nobody. Looking at it honestly, and doing something, can.',
+    scene: 'Maryam is a nurse. On a night with too few beds she had to send people home, and one of them died.',
     careful: `${STOP} If you think that you do not deserve to live, use Get help now.`,
     basis: 'Research on moral injury',
     ask: [

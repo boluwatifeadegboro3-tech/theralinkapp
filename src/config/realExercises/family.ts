@@ -9,6 +9,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'family-old-roles',
     toolType: 'lib_family_old_roles',
     why: 'You can run your own life, and still feel twelve at your parents’ table. Seeing the part you were given is what lets you choose how much of it to play.',
+    scene: 'In Theo’s family, he is the one who stops every argument. He is forty now, and he still does it at every Sunday lunch.',
     basis: 'Family systems therapy',
     ask: [
       [one('role', 'Which part did you have in your family?', ['The responsible one', 'The peacemaker', 'The funny one', 'The difficult one', 'The quiet one', 'The one who looked after others'], { own: true, eg: 'The peacemaker' })],
@@ -54,6 +55,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'family-limits',
     toolType: 'lib_family_limits',
     why: 'With family, a limit can feel like a betrayal. It helps to decide in peace what you can manage, and to have the words ready.',
+    scene: 'Salma’s mum comes round without ringing, often when the children are going to bed. Salma loves her, and she is running out of patience.',
     careful: AFRAID,
     basis: 'Assertiveness training',
     ask: [
@@ -103,6 +105,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'contact-decision',
     toolType: 'contact_decision',
     why: 'Contact with a parent or relative is not only yes or no. There are many steps in between, and you can choose one for now and change it later.',
+    scene: 'Karl has not spoken to his father for a year. His family wants him to make up, and he is not sure how much contact he can manage.',
     careful: 'If this person has hurt or threatened you, talk to a specialist service before you get in touch, or before you tell them you are stopping.',
     basis: 'Research on family estrangement, and values work',
     ask: [
@@ -152,6 +155,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'needs-you-missed',
     toolType: 'needs_you_missed',
     why: 'Sometimes a small thing hurts far more than it should. Often it touches something you needed as a child and did not get, and you can give some of it to yourself now.',
+    scene: 'Ruth was telling her partner about her day when they picked up their phone. She was hurt for the whole evening, and wonders why it hurt so much.',
     careful: 'If this brings back something frightening, stop. Look around you, and do it another time with a therapist.',
     basis: 'Schema therapy',
     ask: [
@@ -200,6 +204,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'parent-calm-plan',
     toolType: 'lib_parent_calm_plan',
     why: 'You are most likely to snap at the same time of day, about the same thing. Plan that one moment, and you do not have to be patient all day.',
+    scene: 'Dina is a patient mother until eight in the evening. Then bedtime starts, and on most nights she ends up shouting.',
     careful: CHILD_SAFE,
     basis: 'Parenting programmes, and anger management',
     ask: [
@@ -247,6 +252,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'repair-with-child',
     toolType: 'repair_with_child',
     why: 'All parents get it wrong sometimes. Going back afterwards shows your child that love is still there after a bad moment, and how to say sorry.',
+    scene: 'Last night Joel shouted at his son because he would not get into bed. This morning they have hardly looked at each other.',
     careful: `${CHILD_SAFE} If someone has been hurt, get medical help first.`,
     basis: 'Research on repair and apology between parents and children',
     ask: [
@@ -292,6 +298,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'parent-connection-time',
     toolType: 'lib_parent_connection_time',
     why: 'Children often ask for attention in the most annoying way there is. A few minutes that they can count on gives them another way to get it.',
+    scene: 'Aisha is five, and keeps interrupting her dad while he cooks. He wants to give her some time that is really hers.',
     basis: 'Child-led play, used in parenting programmes',
     ask: [
       [
@@ -336,6 +343,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'family-teen-talk',
     toolType: 'lib_family_teen_talk',
     why: 'Teenagers are more likely to tell you things when they feel listened to first. One good question, and then quiet, does more than a very good speech.',
+    scene: 'Vera’s son is fifteen, and has stopped seeing his friends. When she asks him about it, he says “fine” and closes his door.',
     careful: 'If your teenager talks about ending their life, hurting themselves or being hurt by someone, stay with them, believe them and get help today.',
     basis: 'Research on how parents listen to teenagers',
     ask: [
@@ -385,6 +393,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'co-parenting-message',
     toolType: 'co_parenting_message',
     why: 'You may be finished as a couple, and still have a dentist appointment to arrange. Short messages about the children leave much less to fight about.',
+    scene: 'Nils and his ex argue whenever they write to each other. Now their daughter Mia has a dentist appointment, and someone has to take her.',
     careful: 'If your ex frightens or controls you, do not try to manage it with better messages. A domestic abuse service or a lawyer can help you arrange safer contact.',
     basis: 'Advice used in high-conflict separation: brief, factual, civil and clear',
     ask: [
@@ -431,6 +440,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'new-parent-check',
     toolType: 'new_parent_check',
     why: 'Everyone asks about the baby. This is about you, because a lot of new parents struggle, and it gets better sooner with help.',
+    scene: 'Katie’s daughter is five weeks old. People ask how the baby is sleeping, and nobody has asked about Katie.',
     careful: EMERGENCY,
     basis: 'Health advice on postnatal depression and anxiety',
     ask: [
@@ -479,6 +489,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'parent-ask-help',
     toolType: 'lib_parent_ask_help',
     why: 'Appointments are short, and “fine” comes out by itself. If the first sentence is written down, the rest is much easier.',
+    scene: 'Jo had a baby three months ago and says “fine” at every check-up. This time she writes down the truth before she goes.',
     careful: EMERGENCY,
     basis: 'Health advice on postnatal depression and anxiety',
     ask: [
@@ -528,6 +539,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'new-parent-identity',
     toolType: 'lib_new_parent_identity',
     why: 'You can love your child and miss your old life. Keeping one small thing that is only yours helps you feel like yourself again.',
+    scene: 'Chloe has a six-month-old daughter and loves her. She also misses being a person who read books and drank her coffee hot.',
     basis: 'Research on becoming a parent, and values work',
     ask: [
       [
@@ -574,6 +586,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'carer-own-needs',
     toolType: 'lib_carer_own_needs',
     why: 'Carers often notice how everybody is except themselves. Finding out early that you are running low gives you more ways to deal with it.',
+    scene: 'Maria has looked after her mother for two years. She used to sing in a choir, and she cannot remember when she last saw a dentist.',
     careful: 'If you can no longer look after someone safely, or you are afraid you might hurt them, call their doctor or social services today.',
     basis: 'Health guidance on supporting carers',
     ask: [
@@ -623,6 +636,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'carer-ask-help',
     toolType: 'lib_carer_ask_help',
     why: 'People say “Let me know if I can do anything”, and then nothing happens. It works better if you offer them one job, on one day.',
+    scene: 'Helen looks after her dad and does everything herself. Her neighbour Paul always says, “Let me know if I can help.”',
     basis: 'Practical problem solving, used in support for carers',
     ask: [
       [
@@ -670,6 +684,7 @@ export const FAMILY_EXERCISES: RealExercise[] = [
     id: 'carer-mixed-feelings',
     toolType: 'lib_carer_mixed_feelings',
     why: 'You can love someone and be tired of caring for them. Thoughts you are ashamed of get lighter when you write them down or say them to someone who understands.',
+    scene: 'Frank’s wife has dementia, and he cares for her at home. Some of his thoughts frighten him, and he has never told anyone.',
     careful: 'If you think about hurting yourself or the person you care for, tell a doctor today, or use Get help now.',
     basis: 'Expressive writing, and self-compassion',
     ask: [

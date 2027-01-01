@@ -8,6 +8,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'identity-parts',
     toolType: 'lib_identity_parts',
     why: 'You are never only one thing. Daughter, engineer, Muslim, left-handed, the one with the bad jokes. In some rooms you are only allowed to bring one part along. It helps to know which ones are waiting outside.',
+    scene: 'Efua is a nurse, a big sister and a member of her church. She is also bi, and only very few people know that.',
     basis: 'Identity work in therapy',
     ask: [
       [write('parts', 'Which parts belong to you?', { hint: 'Origin, family, faith, body, love, work, quirks. As they come.', eg: 'Ghanaian, nurse, big sister, bi, terrible singer.' })],
@@ -52,6 +53,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'identity-reflection',
     toolType: 'identity_reflection',
     why: 'You do not have to have finished finding out who you are. You may try on words and names, and also put them back. This page is only for you.',
+    scene: 'At school everyone uses the name Jules was given at birth. Only their friend Kit knows that another name might fit better.',
     careful: 'If you do not want to live because of who you are, or how others treat you, get help now. You are not the problem.',
     basis: 'Affirming support around identity',
     ask: [
@@ -98,6 +100,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'identity-not-fitting',
     toolType: 'lib_identity_not_fitting',
     why: 'Always being the odd one out makes you tired. But often it is not you. You are standing in the wrong room. There are others who are looking for exactly the kind of oddness you have.',
+    scene: 'Timo plays football, and his team talks about cars. He writes poems, and has never told them.',
     basis: 'Research on belonging',
     ask: [
       [
@@ -143,6 +146,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'identity-family-acceptance',
     toolType: 'lib_identity_family_acceptance',
     why: 'You can love them, and they can hurt you, both on the same Sunday. You cannot make them understand. But you can decide how long you stay, and who catches you afterwards.',
+    scene: 'Felix has been married to his husband for three years. At Sunday coffee, his parents still call him “your friend”.',
     careful: SAFE,
     basis: 'Family acceptance and affirming support',
     ask: [
@@ -189,6 +193,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'identity-values-map',
     toolType: 'lib_identity_values_map',
     why: 'Some of what you call “your opinion” belongs to your father, your school or a stranger on the internet. That is not bad. But it is good to know which of it is yours.',
+    scene: 'Katharina never talks about money, not even with her husband. She asks herself where that rule comes from.',
     basis: 'Values clarification, from ACT',
     ask: [
       [write('rule', 'Name a rule that you live by.', { eg: 'You do not talk about money.' })],
@@ -220,6 +225,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'coming-out-plan',
     toolType: 'coming_out_plan',
     why: 'You do not owe it to anybody. And if you want to, you may decide who, when and how much. Begin with the person who is most likely to put the kettle on.',
+    scene: 'Noah knows that he is gay, and would like to tell somebody. He begins with the person he trusts most, his aunt Dee.',
     careful: SAFE,
     basis: 'Affirming support for LGBTQ+ people',
     ask: [
@@ -269,6 +275,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'between-cultures',
     toolType: 'between_cultures',
     why: 'Too foreign for here, and too much from here for there. You are not half of two things. You can do something that others cannot: see both from outside.',
+    scene: 'Leyla grew up with two cultures. In one the door is always open, and in the other you ring first, and she likes both.',
     basis: 'Research on bicultural identity',
     ask: [
       [
@@ -314,6 +321,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'culture-expectations',
     toolType: 'lib_culture_expectations',
     why: 'Behind what they expect there is often fear, or something they had to give up themselves. If you know what is behind it, you can answer that, and not only the sentence.',
+    scene: 'Arjun’s father cleaned a hospital so that his son could become a doctor. Arjun wants to study engineering.',
     careful: 'If you are being forced to marry, to travel or to have something done to your body, that is not culture. It is illegal in many countries. Get help before you travel.',
     basis: 'Culturally sensitive counselling',
     ask: [
@@ -358,6 +366,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'faith-doubt',
     toolType: 'lib_faith_doubt',
     why: 'Doubt is not the opposite of faith. In many traditions it sits at the table. You do not have to know today what will become of it.',
+    scene: 'Gloria sang in church for twenty years. Since her friend Ama died, she has not been able to.',
     careful: 'If frightening, unwanted thoughts about your faith torment you again and again, it may be OCD, and not a sin. That can be treated.',
     basis: 'Research on spiritual struggles',
     ask: [
@@ -403,6 +412,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'faith-values',
     toolType: 'faith_values',
     why: 'For many people faith is not an opinion, but the ground they stand on. When things are hard, you may lean on it, and at the same time go to the doctor. One does not take anything from the other.',
+    scene: 'Ibrahim’s son has not spoken to him since the spring. He does not know what to do, and he still prays every morning.',
     basis: 'Spiritual care in therapy',
     ask: [
       [
@@ -448,6 +458,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'migration-carry',
     toolType: 'lib_migration_carry',
     why: 'You carry papers, money for home, a language in which you are less funny, and worries at two in the morning in another time zone. Nobody can see it. Put it on the table.',
+    scene: 'Blessing sends money home every month. Her family thinks that she is doing well, and she shares a room with a stranger.',
     careful: 'If you have fled violence, and pictures of it come back, there are services that can help, with interpreters and usually free of charge.',
     basis: 'Support after migration',
     ask: [
@@ -493,6 +504,7 @@ export const IDENTITY_EXERCISES: RealExercise[] = [
     id: 'looking-back',
     toolType: 'looking_back',
     why: 'You found out late that your brain works differently, and all of a sudden your whole life looks different. The child who was “lazy” was drowning. You may go back, and tell them.',
+    scene: 'Jo found out at forty-two that they are autistic. Now they think of a school play from long ago, and see it differently.',
     careful: 'If very dark memories come up, stop, and do it with somebody.',
     basis: 'Self-compassion after a late diagnosis',
     ask: [

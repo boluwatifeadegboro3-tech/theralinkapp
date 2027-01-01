@@ -6,6 +6,7 @@ export const FEELING_EXERCISES: RealExercise[] = [
     id: 'opposite-action',
     toolType: 'opposite_action',
     why: 'Every feeling pushes you somewhere. Fear says run, shame says hide, low mood says stay in bed. If the push would make things worse, do the opposite, all the way, and the feeling often follows.',
+    scene: 'Nia is supposed to go to a friend’s birthday. She feels ashamed of how her year has gone, and wants to cancel.',
     careful: 'If you are afraid because you really are in danger, follow the fear and get to safety.',
     basis: 'Opposite action, from dialectical behaviour therapy (DBT)',
     ask: [
@@ -54,6 +55,7 @@ export const FEELING_EXERCISES: RealExercise[] = [
     id: 'values-compass',
     toolType: 'values_compass',
     why: 'You can tick off a goal. A value is a direction, like north. You never arrive, but you always know which way to go, even on a bad day.',
+    scene: 'Dan’s mother has had an operation. His friend Jakob meant to ask about it, and then forgot, because he was tired and looking at his phone.',
     basis: 'Acceptance and commitment therapy (ACT)',
     ask: [
       [one('area', 'Where does it feel most off at the moment?', ['Family', 'Partner', 'Friends', 'Work', 'Health', 'Fun', 'Community or faith'], { own: true, eg: 'Friends' })],
@@ -97,6 +99,7 @@ export const FEELING_EXERCISES: RealExercise[] = [
     id: 'one-small-win',
     toolType: 'one_small_win',
     why: 'When everything is too much, a plan does not help. Something finished does. It does not matter what. It only matters that it has an end.',
+    scene: 'Steffi’s flat is a mess, and her list gets longer every day. She has sat on the sofa for an hour and does not know where to begin.',
     basis: 'Behavioural activation',
     ask: [
       [write('all', 'What is on your mind that needs doing?', { hint: 'Just get it out. In any order.', eg: 'Washing. Reply to Mum. Tax. The lamp. Buy bread.' })],
@@ -135,6 +138,7 @@ export const FEELING_EXERCISES: RealExercise[] = [
     id: 'three-good-things',
     toolType: 'three_good_things',
     why: 'Your mind keeps what goes wrong and lets go of what goes well. In the evening you can even it out a little. It is the “why” that makes the difference, because it shows you what you can do again.',
+    scene: 'Emil has had a long, grey day, and his head is full of what went wrong. Before he goes to sleep, he looks for three things that were good.',
     careful: 'You do not have to talk yourself into anything. If today was terrible, write one thing that was a little less so.',
     basis: 'Positive psychology',
     ask: [
@@ -162,6 +166,7 @@ export const FEELING_EXERCISES: RealExercise[] = [
     id: 'joy-menu',
     toolType: 'joy_menu',
     why: 'When you are low, you cannot think of anything that does you good. So write the menu now. Later you only have to choose.',
+    scene: 'Paula is feeling all right today. She knows that on bad days she cannot think of anything nice, so she writes a list now.',
     basis: 'Behavioural activation',
     ask: [
       [write('quick', 'What lifts you in five minutes?', { hint: 'Two or three things.', eg: 'That one song. Standing on the balcony. Smelling coffee.' })],

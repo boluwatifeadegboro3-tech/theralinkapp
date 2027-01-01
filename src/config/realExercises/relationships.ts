@@ -8,6 +8,7 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'ask-for-what-you-need',
     toolType: 'ask_for_what_you_need',
     why: 'People often miss a hint, and then you feel hurt that they missed it. A clear request gives them a real chance to say yes.',
+    scene: 'Ada and her husband look at their phones all through dinner. She misses talking to him, but she has only sighed about it.',
     careful: AFRAID,
     basis: 'Assertiveness training, and the asking skills taught in DBT',
     ask: [
@@ -59,12 +60,13 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'pleasing-pause',
     toolType: 'lib_pleasing_pause',
     why: 'If you say yes before you have thought about it, you cannot say no. One prepared sentence gives you the time to find out what you want.',
+    scene: 'Mei’s manager often stops at her desk with one more task. Mei hears herself say yes before she has looked at her week.',
     careful: AFRAID,
     basis: 'Assertiveness training',
     ask: [
       [
         write('who', 'Who, or what, gets a yes from you too quickly?', { eg: 'My manager, when she stops at my desk.' }),
-        write('fear', 'What are you afraid will happen if you do not say it?', { eg: 'She will think I am not coping.' }),
+        write('fear', 'What are you afraid will happen if you do not say yes straight away?', { eg: 'She will think I am not coping.' }),
       ],
       [one('line', 'Which sentence will you use?', ['Let me check and get back to you', 'I need to think about that', 'What would it involve?', 'Can I tell you tomorrow?'], { own: true, hint: 'Say it out loud twice, now.', eg: 'Let me check and get back to you' })],
       [write('then', 'How will you decide, once you have time?', { tip: 'One question to ask yourself.', eg: 'Would I say yes if it were tomorrow morning?' })],
@@ -103,6 +105,7 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'pleasing-small-no',
     toolType: 'lib_pleasing_small_no',
     why: 'We usually expect a no to land harder than it does. The way to find out is to say a small one and see.',
+    scene: 'David goes for drinks after work every Friday, although he would rather go home. He decides to say no just once.',
     careful: AFRAID,
     basis: 'A behavioural experiment, from CBT, and research on turning down invitations',
     ask: [
@@ -148,6 +151,7 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'pleasing-cost',
     toolType: 'lib_pleasing_cost',
     why: 'Each yes looks small on its own. Seeing one week of them together shows which ones you are glad about, and which ones you pay for.',
+    scene: 'Anna spent her Sunday rewriting a report for a colleague. On the same weekend she was supposed to rest and see her friends.',
     basis: 'Self-monitoring, from cognitive behavioural therapy (CBT)',
     ask: [
       [
@@ -192,11 +196,12 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'pleasing-own-wants',
     toolType: 'lib_pleasing_own_wants',
     why: 'If you have spent years working out what other people want, your own wants can go quiet. They come back when you start with small things.',
+    scene: 'Claire has planned every holiday around other people for twenty years. When someone asks what she would like, she does not know.',
     basis: 'Values work, from acceptance and commitment therapy (ACT)',
     ask: [
       [
         write('alone', 'If you were alone tonight, what would you eat, watch or do?', { eg: 'Toast, a bath, and an old film nobody else likes.' }),
-        write('like', 'What do you like that people around you do not?', { optional: true, eg: 'Going to museums on my own.' }),
+        write('like', 'What do you like that people around you do not?', { optional: true, eg: 'Going to museums.' }),
       ],
       [write('tired', 'What are you tired of going along with?', { eg: 'Holidays that are really about visiting family.' })],
       [
@@ -239,6 +244,7 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'dating-after-hurt',
     toolType: 'lib_dating_after_hurt',
     why: 'After being hurt, you may trust nobody, or trust too fast because you want it to be over. Going in small steps lets you see how someone treats what you give them.',
+    scene: 'Omar’s last girlfriend hid things from him for a year. Now he has met someone he likes, and he does not know how much to tell her.',
     careful: 'If someone rushes you, checks on you or gets angry when you say no, that is not something to work on together. Talk to someone you trust.',
     basis: 'Research on how trust grows, and on attachment in adults',
     ask: [
@@ -287,6 +293,7 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'breakup-first-days',
     toolType: 'lib_breakup_first_days',
     why: 'At first, you do not have to understand it or get over it. You only have to get through the day. A plan for the worst hour makes that easier.',
+    scene: 'Zoe’s partner moved out four days ago. The days are bearable, but when seven o’clock comes she does not know what to do with herself.',
     careful: HOPELESS,
     basis: 'Practical coping after a loss, and behavioural activation',
     ask: [
@@ -335,6 +342,7 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'breakup-whole-picture',
     toolType: 'lib_breakup_whole_picture',
     why: 'When you miss someone, your mind shows you the best days. Remembering the rest as well can make the longing a little weaker.',
+    scene: 'Mark and his boyfriend broke up two months ago. He only remembers the good Sundays, and forgets how often he was left waiting.',
     careful: 'If this person hurt or frightened you, do this with a therapist. It is normal to miss someone who was not safe, and it does not mean you should go back.',
     basis: 'Research on what lowers love feelings after a break-up',
     ask: [
@@ -381,6 +389,7 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'breakup-contact-plan',
     toolType: 'lib_breakup_contact_plan',
     why: 'Looking them up feels like it will help, and people who do it a lot tend to stay sadder for longer. It is easier to decide now than at midnight.',
+    scene: 'Lily and her ex are no longer together, but she looks at his photos late at night. Afterwards she cannot sleep.',
     careful: 'If they threaten you, follow you or keep contacting you after you have said no, keep the messages and get advice from the police or a domestic abuse service.',
     basis: 'Research on contact and social media after a break-up',
     ask: [
@@ -427,6 +436,7 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'after-betrayal',
     toolType: 'after_betrayal',
     why: 'When trust breaks, everything seems to need an answer at once. This helps you sort out what you need today from what can wait.',
+    scene: 'Eva found out yesterday that her husband is seeing someone else. Everyone asks what she is going to do, and she does not know yet.',
     careful: `${AFRAID} ${HOPELESS}`,
     basis: 'The first stage of therapy after an affair: steadying yourself before deciding',
     ask: [
@@ -476,6 +486,7 @@ export const RELATIONSHIP_EXERCISES: RealExercise[] = [
     id: 'betrayal-stay-or-go',
     toolType: 'lib_betrayal_stay_or_go',
     why: 'Some couples stay together after an affair and some do not, and neither is the brave choice or the weak one. Knowing what you would need to see makes it clearer.',
+    scene: 'Tanya’s husband had an affair and says that it is over. She does not know if she can stay, so she writes down what she would need to see.',
     careful: AFRAID,
     basis: 'Stages of recovery used in couples therapy after an affair',
     ask: [

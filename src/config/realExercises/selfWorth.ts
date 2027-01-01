@@ -7,6 +7,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     id: 'worth-core-belief',
     toolType: 'lib_worth_core_belief',
     why: 'If you believe “I am not good enough”, you notice everything that fits and forget what does not. For one week you will look for the things you normally leave out.',
+    scene: 'Stefan was only praised at home when he got top marks. He is thirty-five now, and still feels that he is never good enough.',
     careful: DARK,
     basis: 'Cognitive behavioural therapy (CBT) for low self-esteem',
     ask: [
@@ -51,6 +52,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     id: 'belief-examination',
     toolType: 'belief_examination',
     why: 'You would never speak to a friend the way you sometimes speak to yourself. Catch one of those sentences, and say the same thing fairly.',
+    scene: 'Alice called someone by the wrong name in a meeting. She corrected it straight away, and has been calling herself stupid ever since.',
     careful: DARK,
     basis: 'Compassion-focused therapy and CBT',
     ask: [
@@ -97,6 +99,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     id: 'worth-inner-critic-name',
     toolType: 'lib_worth_inner_critic_name',
     why: 'The critical voice sounds like the truth because it sounds like you. With a name of its own, it becomes something you hear, and not something you are.',
+    scene: 'Bruno wants to ask a question at a parents’ evening. The voice in his head tells him to sit down and not make a fuss.',
     careful: `${DARK} If you hear a voice that other people cannot hear, talk to your doctor instead.`,
     basis: 'Acceptance and commitment therapy (ACT)',
     ask: [
@@ -142,6 +145,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     id: 'worth-compassionate-letter',
     toolType: 'lib_worth_compassionate_letter',
     why: 'You know how to comfort other people. A letter lets you turn that towards yourself for ten minutes, and read it again when you need it.',
+    scene: 'Petra had hardly slept, and shouted at her daughter before school. All day she has been telling herself that she is a bad mother.',
     careful: 'For some people kindness feels wrong, or even frightening, at first. Then write only one sentence, or do this with a therapist.',
     basis: 'Compassion-focused therapy',
     ask: [
@@ -187,6 +191,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     id: 'worth-shame-spotlight',
     toolType: 'lib_worth_shame_spotlight',
     why: 'Shame tells you to hide. It is heaviest when nobody else knows, and it often gets lighter when one safe person does.',
+    scene: 'After his divorce, Martin took out two loans and could not pay them back. Nobody knows, and he makes up excuses when friends ask him out.',
     careful: `If it is about something that was done to you, it was not your fault, and you do not have to go through it here. ${DARK}`,
     basis: 'Compassion-focused therapy, and research on shame',
     ask: [
@@ -213,7 +218,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     },
     after: [[
       one('told', 'Does anyone know now?', ['Yes, and it went well', 'Yes, and it hurt', 'Not yet'], { eg: 'Yes, and it went well' }),
-      write('noticed', 'How do you feel about it now?', { optional: true, eg: 'Tired, and about ten kilos lighter.' }),
+      write('noticed', 'How do you feel about it now?', { optional: true, eg: 'Tired, and as if I had put down something heavy.' }),
     ]],
     found: {
       title: 'Out of hiding',
@@ -236,6 +241,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     id: 'worth-strengths-diary',
     toolType: 'lib_worth_strengths_diary',
     why: 'What you are good at feels so normal that you do not count it. Pick one strength, and use it on purpose this week.',
+    scene: 'Femi looked after his dad for a year and worked nights. When someone asks what he is good at, he says, “Nothing special.”',
     basis: 'CBT for low self-esteem, and research on using strengths',
     ask: [
       [write('hard', 'What have you got through that was hard?', { eg: 'A year of looking after my dad while working nights.' })],
@@ -282,6 +288,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     id: 'kind-to-yourself',
     toolType: 'kind_to_yourself',
     why: 'Being hard on yourself after a mistake feels like the responsible thing to do. In studies, people who were kind to themselves were the ones who tried harder to put things right.',
+    scene: 'Isabel forgot her mother’s birthday. She feels so bad about it that she would rather hide than ring her.',
     basis: 'Research on self-compassion',
     ask: [
       [write('hard', 'What went wrong, or hurts?', { eg: 'I forgot my mum’s birthday.' })],
@@ -325,6 +332,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     id: 'comparison-check',
     toolType: 'comparison_check',
     why: 'You compare your ordinary day with the best bit of someone else’s. When you know what you are really longing for, you can do something about it.',
+    scene: 'Dora saw photos of her friend Sara’s new house. Now her own flat seems small, and she has not invited anyone round for months.',
     basis: 'Research on social comparison',
     ask: [
       [write('who', 'Who are you comparing yourself with, and about what?', { eg: 'Sara. The house, the children, the garden.' })],
@@ -368,6 +376,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     id: 'imposter-check',
     toolType: 'imposter_check',
     why: 'If you feel like a fraud, you put your successes down to luck and your mistakes down to yourself. Here you put both in the same list.',
+    scene: 'Kofi has had his job for a year. Each Monday he is afraid that someone will notice he does not belong there.',
     careful: 'If people at work or college treat you as if you do not belong, the problem may be there and not in you. Talk to someone you trust about it.',
     basis: 'CBT, and research on imposter feelings',
     ask: [
@@ -413,6 +422,7 @@ export const SELF_WORTH_EXERCISES: RealExercise[] = [
     id: 'social-confidence',
     toolType: 'social_confidence',
     why: 'Confidence with people comes after you do it, and not before. Take one small step, and find out what really happens.',
+    scene: 'Freya eats lunch on her own at work. She would like to talk to the woman at the next desk, but is afraid of going red.',
     careful: 'If fear of other people keeps you from work, school or seeing friends, a therapist can help you with it step by step.',
     basis: 'Behavioural experiments, from CBT',
     ask: [

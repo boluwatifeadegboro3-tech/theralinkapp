@@ -1,3 +1,4 @@
+import { finishNeedStep } from '@/lib/needsChoice';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { notifySaveFailed } from '@/lib/notifySaveFailed';
 import { useSay } from '@/i18n/plain';
@@ -100,6 +101,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened, 
 
 
   const handleComplete = async (data: { skillId: string; durationSeconds: number; notes?: string; confidenceRating?: number }) => {
+    finishNeedStep(user?.id);
     await logPractice(data);
     if (!user) return;
     // Done, so tomorrow's "How did it go?" is no longer needed.

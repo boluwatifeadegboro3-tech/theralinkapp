@@ -7,6 +7,7 @@ export const STRESS_EXERCISES: RealExercise[] = [
     id: 'work-workload-sort',
     toolType: 'lib_work_workload_sort',
     why: 'Everything feels urgent while it is all in your head. On paper, you can see what truly has to happen and what can move.',
+    scene: 'Hanna has a report due, her mum’s forms to fill in and forty unread emails. She does not know where to start, so she writes it all down.',
     basis: 'Problem-solving therapy, and research showing that a clear plan quiets unfinished tasks',
     ask: [
       [write('all', 'What is on your plate?', { hint: 'Big and small, work and home. One on each line.', eg: 'Report, dentist, Mum’s forms, 40 emails, a birthday present.' })],
@@ -54,6 +55,7 @@ export const STRESS_EXERCISES: RealExercise[] = [
     id: 'work-switch-off',
     toolType: 'lib_work_switch_off',
     why: 'Unfinished work follows you home because your mind is keeping it safe for you. Give it a place and a time, and it can let go sooner.',
+    scene: 'Ben comes home, but his head is still at work. A client has not replied, and he checks his phone all evening.',
     basis: 'Research on switching off from work, and on how making a plan quiets unfinished tasks',
     ask: [
       [
@@ -101,6 +103,7 @@ export const STRESS_EXERCISES: RealExercise[] = [
     id: 'work-rest-plan',
     toolType: 'lib_work_rest_plan',
     why: 'When you are worn out, rest is the first thing to go, and what is left is often scrolling. This finds the kind of rest you are short of and gives it a place.',
+    scene: 'Aisha comes home from work and goes straight to the washing and the children. She is worn out, and she is never alone.',
     careful: 'If rest makes no difference after a few weeks, or you feel hopeless, see a doctor. Tiredness can have a physical cause, and it can be depression.',
     basis: 'Recovery research: switching off, relaxing, doing something absorbing and having a choice',
     ask: [
@@ -149,6 +152,7 @@ export const STRESS_EXERCISES: RealExercise[] = [
     id: 'work-difficult-colleague',
     toolType: 'lib_work_difficult_colleague',
     why: 'You cannot change how someone behaves. You can decide what you will say, once, calmly, and what you will do if nothing changes.',
+    scene: 'Lukas prepares slides for a meeting, and a colleague changes them without saying so. It has happened twice this month.',
     careful: UNSAFE_WORK,
     basis: 'Assertiveness training and problem-solving',
     ask: [
@@ -198,6 +202,7 @@ export const STRESS_EXERCISES: RealExercise[] = [
     id: 'work-conversation',
     toolType: 'work_conversation',
     why: 'Hard conversations go better when you know your one request before you walk in. Facts first, then what you need.',
+    scene: 'Carla keeps getting urgent work at the end of the day. She wants to talk to her manager about it without sounding as if she is complaining.',
     careful: UNSAFE_WORK,
     basis: 'Assertiveness training. NICE also advises that managers should be able to change someone’s workload',
     ask: [
@@ -253,6 +258,7 @@ export const STRESS_EXERCISES: RealExercise[] = [
     id: 'solve-one-problem',
     toolType: 'solve_one_problem',
     why: 'When you are stressed, problems run together and none of them moves. Taking one, on its own, is how you start to get somewhere.',
+    scene: 'Yusuf does not have enough for this month’s rent. He has other worries too, but he takes this one first.',
     basis: 'Problem-solving therapy',
     ask: [
       [write('problem', 'Which one problem, in one sentence?', { tip: '“Money” is too big. “I am short for the rent this month” is something you can work on.', eg: 'I am short for the rent this month.' })],
@@ -301,6 +307,7 @@ export const STRESS_EXERCISES: RealExercise[] = [
     id: 'work-meaning-check',
     toolType: 'lib_work_meaning_check',
     why: 'When you are worn out, work can start to feel pointless. Sometimes a small change in how you do it helps. Sometimes this shows that something bigger is wrong.',
+    scene: 'Julia has written reports for three years and wonders what they are for. The best part of last month was helping a new colleague.',
     basis: 'Research on job crafting: shaping your work around what matters to you',
     ask: [
       [
@@ -346,6 +353,7 @@ export const STRESS_EXERCISES: RealExercise[] = [
     id: 'study-exam-plan',
     toolType: 'lib_study_exam_plan',
     why: 'Reading notes again feels safe, but little of it stays. Testing yourself, a bit at a time over several days, is what makes it stick.',
+    scene: 'Leo has a biology exam in two weeks. He has read his notes three times, and still cannot remember how nerves work.',
     careful: 'If pressure about exams makes you think about hurting yourself, please stop here and use Get help now. No exam is worth your life.',
     basis: 'Practice testing and spaced study, the two methods rated highest in a large review (Dunlosky, 2013)',
     ask: [
@@ -395,6 +403,7 @@ export const STRESS_EXERCISES: RealExercise[] = [
     id: 'energy-audit',
     toolType: 'energy_audit',
     why: 'When you are always tired, it can feel as if everything drains you. Looking at one ordinary day shows what takes the most, and what gives a little back.',
+    scene: 'Marta is tired every evening and cannot say why. She looks back at one ordinary day: three meetings, and then what to cook.',
     careful: 'If you have been exhausted for more than a few weeks, see a doctor as well. There can be a physical cause.',
     basis: 'Self-monitoring, from cognitive behavioural therapy (CBT)',
     ask: [

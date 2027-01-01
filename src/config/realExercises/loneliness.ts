@@ -7,6 +7,7 @@ export const LONELINESS_EXERCISES: RealExercise[] = [
     id: 'lonely-connection-map',
     toolType: 'lib_lonely_connection_map',
     why: 'When you feel lonely, it can seem as if there is nobody. Often there are people further out whom you have stopped counting. Start with one of them.',
+    scene: 'Walter moved after his divorce, and some days he speaks to nobody. He thinks he has no one, so he writes down every face he knows.',
     careful: ALONE,
     basis: 'Research on close and distant ties',
     ask: [
@@ -52,6 +53,7 @@ export const LONELINESS_EXERCISES: RealExercise[] = [
     id: 'lonely-thoughts',
     toolType: 'lib_lonely_thoughts',
     why: 'Loneliness makes you watch for signs that you are not wanted, and then you see them everywhere. Take one of those thoughts, and find out if it is true.',
+    scene: 'Kai met an old friend, and they said they should do it again. Since then neither has written, and Kai thinks he is not wanted.',
     careful: ALONE,
     basis: 'Research on loneliness, and CBT',
     ask: [
@@ -101,6 +103,7 @@ export const LONELINESS_EXERCISES: RealExercise[] = [
     id: 'lonely-new-friends',
     toolType: 'lib_lonely_new_friends',
     why: 'As a child you made friends because you saw the same faces every day. Adults need the same thing, and it takes more hours than most of us expect.',
+    scene: 'Joanna moved to a new town in the summer. She knows her colleagues, but there is nobody she could ring on a Saturday.',
     basis: 'Research on how long friendship takes',
     ask: [
       [write('like', 'What do you like doing, or would like to try?', { eg: 'Singing. I have not done it since school.' })],
@@ -145,6 +148,7 @@ export const LONELINESS_EXERCISES: RealExercise[] = [
     id: 'lonely-friendship-repair',
     toolType: 'lib_lonely_friendship_repair',
     why: 'You think too much time has passed, and they probably think the same. In studies, people were happier to hear from someone than the sender had expected.',
+    scene: 'Milan shared a flat with Lucia for three years, and then they lost touch. He thinks of her often, and feels that it is too late to write.',
     careful: 'If this person hurt you or made you afraid, you do not owe them a message.',
     basis: 'Research on getting back in touch',
     ask: [
@@ -190,6 +194,7 @@ export const LONELINESS_EXERCISES: RealExercise[] = [
     id: 'reach-out',
     toolType: 'reach_out',
     why: 'On a bad day “I am fine” is quick to write. If you say what you need in one sentence, the other person does not have to guess.',
+    scene: 'Alex is having a bad week. They have typed “I am fine” to their brother twice, and deleted it both times.',
     careful: ALONE,
     basis: 'Research on asking for support',
     ask: [
@@ -235,6 +240,7 @@ export const LONELINESS_EXERCISES: RealExercise[] = [
     id: 'rejection-check',
     toolType: 'rejection_check',
     why: 'A short answer can feel like a slap. The hurt is real, and it comes before you know what happened. Give yourself time to find out.',
+    scene: 'Sina had to cancel dinner with a friend. The friend’s answer was one word, and Sina has been thinking about it all evening.',
     basis: 'Thought records, from CBT',
     ask: [
       [write('facts', 'What was said or done?', { hint: 'Only that, without what it means.', eg: 'She wrote “ok.” with a full stop.' })],
@@ -279,6 +285,7 @@ export const LONELINESS_EXERCISES: RealExercise[] = [
     id: 'rejection-reframe',
     toolType: 'rejection_reframe',
     why: 'This time it really was a no. A no hurts, and it tells you about one job, one person or one day. It does not tell you what you are worth.',
+    scene: 'Gabriela is fifty-four, and has just been turned down after three interviews. She feels that it says everything about her.',
     careful: ALONE,
     basis: 'CBT, and acceptance and commitment therapy (ACT)',
     ask: [
@@ -327,6 +334,7 @@ export const LONELINESS_EXERCISES: RealExercise[] = [
     id: 'friend-left-out',
     toolType: 'lib_friend_left_out',
     why: 'You saw the photos, and nobody had told you. It hurts in the same way at fifteen and at fifty. Work out what happened, and what you want to do about it.',
+    scene: 'Tess saw photos of a trip to the lake. Four of her friends had gone, and nobody had said a word to her.',
     careful: 'If people shut you out on purpose, again and again, it is bullying. Tell someone at school, at work or at home. It is not up to you to become more likeable.',
     basis: 'CBT, and assertive communication',
     ask: [
@@ -372,6 +380,7 @@ export const LONELINESS_EXERCISES: RealExercise[] = [
     id: 'friend-one-sided',
     toolType: 'lib_friend_one_sided',
     why: 'You always write first, and you always listen. Before you get bitter, say what you would like, and see what your friend does with it.',
+    scene: 'Camille always rings first and plans every meeting with her oldest friend. This year her friend forgot her birthday.',
     careful: 'If your friend is ill, grieving or in trouble, it may be uneven for a while. That is different from a friendship that has always been like this.',
     basis: 'Assertive communication',
     ask: [
@@ -416,7 +425,8 @@ export const LONELINESS_EXERCISES: RealExercise[] = [
   {
     id: 'culture-homesick',
     toolType: 'lib_culture_homesick',
-    why: 'You are not missing a country, but a smell, a joke, and being someone who does not have to explain. When you know what it is, you can often find a bit of it here.',
+    why: 'Often it is not a whole country that you miss, but a smell, a joke, and being someone who does not have to explain. When you know what it is, you can often find a bit of it here.',
+    scene: 'Samir moved to a new country last year. He has a job and a flat, and in the evenings he misses something that he cannot name.',
     careful: 'If you had to flee, or cannot go back, this can be much more than homesickness. A therapist who knows about that can help you.',
     basis: 'Research on homesickness',
     ask: [

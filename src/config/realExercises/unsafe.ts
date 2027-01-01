@@ -11,6 +11,7 @@ export const UNSAFE_EXERCISES: RealExercise[] = [
     id: 'unsafe-signs',
     toolType: 'lib_unsafe_signs',
     why: 'It rarely begins with a blow. It begins with a question about where you have been. If you put the small things next to one another, you can see more clearly what they are together.',
+    scene: 'Katja has been with her husband for six years. He has never hit her, and she has still begun to be careful about what she says.',
     careful: PRIVATE,
     basis: 'Signs of coercive control used by domestic abuse services',
     ask: [
@@ -42,6 +43,7 @@ export const UNSAFE_EXERCISES: RealExercise[] = [
     id: 'unsafe-safety-plan',
     toolType: 'lib_unsafe_safety_plan',
     why: 'When it gets dangerous, there is no time to think. So think it through once now, in your head. You do not have to leave. It is good to know how you could.',
+    scene: 'Sabine lives with a man who has frightened her several times. She is not ready to leave, but she wants to know what she would do.',
     careful: PRIVATE,
     basis: 'Safety planning used by domestic abuse services',
     ask: [
@@ -71,6 +73,7 @@ export const UNSAFE_EXERCISES: RealExercise[] = [
     id: 'unsafe-one-person',
     toolType: 'lib_unsafe_one_person',
     why: 'Somebody who knows about it can ring, remember and open a door. It only takes one. And you decide what they do, and what they do not do.',
+    scene: 'Nobody knows what Elena’s life at home is like. At work there is someone she trusts, M., and she thinks about telling her.',
     careful: PRIVATE,
     basis: 'Safety planning used by domestic abuse services',
     ask: [

@@ -6,6 +6,7 @@ export const CHANGE_EXERCISES: RealExercise[] = [
     id: 'change-loss-and-gain',
     toolType: 'lib_change_loss_and_gain',
     why: 'Even a change that you wanted takes something away. If you only talk about the good side, the sad one sits in a corner and waits. Give both a chair.',
+    scene: 'Birte’s youngest child has moved out. She is proud of him, and the flat is so quiet in the afternoon that she turns on the radio.',
     basis: 'Work on life transitions',
     ask: [
       [write('change', 'What is changing?', { eg: 'My youngest has moved out.' })],
@@ -42,7 +43,7 @@ export const CHANGE_EXERCISES: RealExercise[] = [
       next: {
         by: 'was',
         texts: [
-          'Good. Look at this page again in three months. The right-hand side usually grows.',
+          'Good. Look at this page again in three months. What is coming usually grows.',
           'Mixed is the normal weather in a change. You do not have to decide on one of them.',
           'Tell someone about it this week. If you have been low for more than two weeks, talk to a doctor as well.',
         ],
@@ -53,6 +54,7 @@ export const CHANGE_EXERCISES: RealExercise[] = [
     id: 'change-new-place',
     toolType: 'lib_change_new_place',
     why: 'Home comes about through repetition. The same bench, the same woman at the till. You cannot hurry it, but you can lay it out.',
+    scene: 'Ahmed moved to a new city a month ago. Nobody there knows his name yet.',
     basis: 'Work on life transitions',
     ask: [
       [
@@ -99,6 +101,7 @@ export const CHANGE_EXERCISES: RealExercise[] = [
     id: 'change-retire-redundant',
     toolType: 'lib_change_retire_redundant',
     why: 'A job was not only money. It got you out of bed, gave you people, and an answer to “And what do you do?” When it ends, you have to find these things one by one.',
+    scene: 'Klaus repaired machines for forty years, and retired in March. What he misses most is being asked for advice.',
     basis: 'Work on life transitions',
     ask: [
       [
@@ -144,6 +147,7 @@ export const CHANGE_EXERCISES: RealExercise[] = [
     id: 'change-uncertainty',
     toolType: 'lib_change_uncertainty',
     why: 'You do not know how it will turn out, and you cannot find out by thinking. But you can decide what you will do in any case, and what you will do if it goes one way or the other.',
+    scene: 'Lina’s contract ends in June, and nobody can tell her if it will be renewed. She goes over it in her head every night.',
     basis: 'CBT for worry and uncertainty',
     ask: [
       [write('open', 'What do you not know yet?', { eg: 'Whether they will renew my contract.' })],
@@ -188,6 +192,7 @@ export const CHANGE_EXERCISES: RealExercise[] = [
     id: 'later-purpose',
     toolType: 'lib_later_purpose',
     why: 'At some point nobody asks you for anything any more. But you know things that somebody else needs: how to bake a cake without a recipe, how to get over a divorce, how to be quiet with someone.',
+    scene: 'Erika is seventy-three, and was a dressmaker. She has time, and the feeling that nobody needs what she can do.',
     basis: 'Work on meaning in later life',
     ask: [
       [
@@ -234,6 +239,7 @@ export const CHANGE_EXERCISES: RealExercise[] = [
     id: 'later-ageing-feelings',
     toolType: 'lib_later_ageing_feelings',
     why: 'You are told that you are only as old as you feel. Some mornings that is no comfort. You may be furious about your knees, and also be glad that you no longer have to impress anybody.',
+    scene: 'Günter is eighty, and plans his walks around the benches. He is angry about that, and glad that he no longer worries what people think.',
     careful: 'Being low for weeks is not part of getting older. Tell your doctor. It can be treated at any age.',
     basis: 'Acceptance and commitment therapy (ACT)',
     ask: [
@@ -282,6 +288,7 @@ export const CHANGE_EXERCISES: RealExercise[] = [
     id: 'later-memory-worry',
     toolType: 'lib_later_memory_worry',
     why: 'You could not think of the name, and all at once you were cold. Not everything that you forget is dementia. Sleep, hearing, low mood, medicines or a lack of vitamins can also be behind it. You will only know if you have it looked at.',
+    scene: 'On Tuesday Edith did not know the way home for a minute. Since then she has been frightened, and has not told anyone.',
     careful: 'If someone is suddenly confused, within hours or days, that is an emergency. The cause is often an infection, and it can be treated.',
     basis: 'NICE guideline on dementia',
     ask: [
@@ -329,6 +336,7 @@ export const CHANGE_EXERCISES: RealExercise[] = [
     id: 'later-life-stories',
     toolType: 'lib_later_life_stories',
     why: 'Nobody else knows what your grandmother’s kitchen smelled like. If you do not tell it, it will be gone. And while you are telling it, you often see how much of it you have managed.',
+    scene: 'Irene has told her granddaughter Tilda many stories, but never the one about the wedding cake. Today she writes it down.',
     careful: 'If hard memories come that you cannot shake off, stop, and talk to someone about them.',
     basis: 'Life review',
     ask: [
@@ -352,6 +360,7 @@ export const CHANGE_EXERCISES: RealExercise[] = [
     id: 'later-life-stay-steady',
     toolType: 'lib_later_life_stay_steady',
     why: 'After a fall, or even without one, many people move less because they are afraid. That makes your legs weaker, and a fall more likely. You get out of this by small, safe movements.',
+    scene: 'Since Hans slipped on the stairs, he hardly goes out. He would like to sit on the park bench with Greta again.',
     careful: 'If you have fallen, feel dizzy or black out, talk to a doctor first.',
     basis: 'NICE guidance on preventing falls',
     ask: [

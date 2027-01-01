@@ -9,6 +9,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'body-neutral',
     toolType: 'lib_body_neutral',
     why: 'You do not have to love your body. It is enough if you stop looking at it only from outside. In a trial, women who wrote about what their bodies could do felt better in them afterwards.',
+    scene: 'Karin has been unhappy with her body for as long as she can remember. Tonight she does not write about how it looks, but about what it did today.',
     careful: EATING,
     basis: 'Research on what the body can do (Expand Your Horizon)',
     ask: [
@@ -34,6 +35,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'food-hunger-check',
     toolType: 'lib_food_hunger_check',
     why: 'If you have dieted a lot, or eaten a lot against feelings, hunger can get very quiet. You can learn to hear it again. This is not about eating less. It is about noticing.',
+    scene: 'Milena often eats standing up after work, and so fast that she does not taste anything. Today she stops for a moment before dinner.',
     careful: EATING,
     basis: 'Mindful and intuitive eating',
     ask: [
@@ -78,6 +80,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'food-rules',
     toolType: 'lib_food_rules',
     why: 'Strict rules about food sound like safety. But whatever is forbidden gets louder, and in the end the rule decides whether you go to the party. Pick one, and loosen it a little.',
+    scene: 'Jess has not eaten in front of colleagues for two years. She leaves before lunch, although she would like to sit with them.',
     careful: 'If you have or had an eating disorder, do this with your treatment team. If you have an allergy or a medical diet, keep to it.',
     basis: 'CBT for eating disorders (CBT-E)',
     ask: [
@@ -126,6 +129,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'body-comparison-pause',
     toolType: 'lib_body_comparison_pause',
     why: 'You compare your body from the inside, on a Tuesday, with somebody else’s best photo. You cannot win that. You can only stop playing.',
+    scene: 'Moritz scrolls through photos of other people in bed every night. Afterwards he likes himself a little less.',
     careful: EATING,
     basis: 'CBT for body image',
     ask: [
@@ -170,6 +174,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'body-checking',
     toolType: 'body_checking',
     why: 'You look in the mirror to calm down. But the more closely you look, the more you find. In an experiment, women who studied their bodies critically in the mirror were less happy with them straight afterwards.',
+    scene: 'On her way to work, Lotte looks at herself in every shop window. Each time she finds something else that she does not like.',
     careful: EATING,
     basis: 'CBT for eating disorders and body image',
     ask: [
@@ -215,6 +220,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'ed-support-plan',
     toolType: 'ed_support_plan',
     why: 'An eating disorder likes to be secret. The first sentence to another person is often the hardest part of getting better, and also the most important. You do not have to be “ill enough” for it.',
+    scene: 'Carina thinks about food all day, and hides how little or how much she eats. So far she has not told anyone.',
     careful: 'Fainting, chest pain, a very slow or uneven heartbeat, being sick again and again, or not being able to drink: that is an emergency. Get medical help today.',
     basis: 'NICE guideline on eating disorders',
     ask: [
@@ -261,6 +267,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'regular-eating',
     toolType: 'regular_eating',
     why: 'If you go for too long without eating, your body fetches it back later, and all at once. Eating regularly is one of the first steps in treating binges. It is about times, and not about amounts.',
+    scene: 'Jan skips lunch, and comes home so hungry that he cannot stop eating. Afterwards he plans to eat less tomorrow, and it starts again.',
     careful: 'Do this with a doctor or your team if you are being treated for an eating disorder, are losing weight or have diabetes.',
     basis: 'CBT for eating disorders (CBT-E)',
     ask: [
@@ -305,6 +312,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'new-food-steps',
     toolType: 'new_food_steps',
     why: 'Some people are not fussy. Certain smells, textures or colours are really unbearable for them, or they once choked. Pressure makes it worse. Tiny steps from something safe to something similar can help.',
+    scene: 'Finn eats about six things, and plain pasta is one of them. New foods make him feel sick before he has even tasted them.',
     careful: 'If you are losing weight, eat only very few things or are short of nutrients, see a doctor. It may be ARFID, and there is help for it.',
     basis: 'Gradual steps, from treatment for restricted eating',
     ask: [
@@ -350,6 +358,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'health-pain-diary',
     toolType: 'lib_health_pain_diary',
     why: 'When you are in pain, one bad day looks like all the others. If you write things down for a week, you often see that something makes a difference. It is not to prove that the pain is real. It is.',
+    scene: 'Birgit has had back pain for years, and every day feels the same to her. For one week she writes down what came before it got worse.',
     careful: PAIN,
     basis: 'Pain management programmes',
     ask: [
@@ -396,6 +405,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'health-boom-bust',
     toolType: 'lib_health_boom_bust',
     why: 'On a good day you do everything that has been left lying. Then you lie down for three days. It is so understandable, and it makes your good days rarer. Find an amount that also works on a bad day.',
+    scene: 'Gerd loves his garden. On good days he works in it for three hours, and then he has to lie down for two days.',
     careful: 'With ME/CFS or long Covid, stay below your limit, and do not raise it step by step on your own. Plan it with a professional.',
     basis: 'Pacing, from pain and fatigue care',
     ask: [
@@ -441,6 +451,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'pacing-plan',
     toolType: 'pacing_plan',
     why: 'Most people rest when they cannot go on. Then it is too late. If you rest before, you get through the day with the same strength, and have some left in the evening.',
+    scene: 'Lea has a long illness that takes away her strength. By the evening there is nothing left for her son Milo.',
     careful: 'With ME/CFS or long Covid, plan your limits with a professional, and do not push past them.',
     basis: 'Pacing, from pain and fatigue care',
     ask: [
@@ -486,12 +497,13 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'health-diagnosis-feelings',
     toolType: 'lib_health_diagnosis_feelings',
     why: 'A diagnosis takes a minute. After that, you are supposed to go home and carry on. Everything that you feel has a place here, relief as well. You do not have to be brave.',
+    scene: 'Miriam has known the name of her illness since yesterday. She has been tired for years, and to her surprise she is also relieved.',
     careful: 'If you do not want to live with this diagnosis, tell someone today, and use Get help now. The first weeks are the darkest.',
     basis: 'Support after a serious diagnosis',
     ask: [
       [many('feel', 'What is there?', ['Shock', 'Fear', 'Anger', 'Sadness', 'Relief', 'Nothing at all'], { eg: 'Relief' })],
       [
-        write('lost', 'What has it already changed?', { eg: 'I look at the summer, and I do not know if I may plan it.' }),
+        write('lost', 'What has it already changed?', { eg: 'I do not know if I can plan anything for the summer.' }),
         write('know', 'What do you need to know first?', { tip: 'Only one question.', eg: 'Can I go on working?' }),
       ],
       [
@@ -533,6 +545,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'health-appointment-notes',
     toolType: 'lib_health_appointment_notes',
     why: 'You wait for weeks, then you have ten minutes, and in the corridor you remember what you wanted to ask. People who prepare their questions ask more of them.',
+    scene: 'Ralf has been exhausted since August. At his last appointment he forgot half of what he wanted to ask.',
     basis: 'Research on preparing for appointments (Cochrane review)',
     ask: [
       [write('main', 'What should be different after this appointment?', { eg: 'I want to know why I am so tired.' })],
@@ -577,6 +590,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'prepare-for-appointment',
     toolType: 'prepare_for_appointment',
     why: 'Being afraid of an examination or a treatment is not childish. Somebody touches you, and you are not in control. You can take some of it back, by saying beforehand what you need.',
+    scene: 'Silke has to have a scan, and has to lie in a narrow tube for it. She has already put it off once because she was afraid.',
     careful: 'Do not cancel an important appointment because of fear. Ring them, and tell them that you are afraid.',
     basis: 'Preparation for medical procedures, and trauma-informed care',
     ask: [
@@ -623,6 +637,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'health-identity-illness',
     toolType: 'lib_health_identity_illness',
     why: 'At some point everybody asks only about the illness. You do too. But there is still someone there who has nothing to do with it, who has opinions about cheese and knows all the lyrics.',
+    scene: 'Ayla has been ill for two years and can no longer stand for long. People ask about her tablets, and nobody asks about her dancing.',
     basis: 'Acceptance and commitment therapy (ACT)',
     ask: [
       [write('still', 'What about you is just as it was?', { eg: 'I still laugh at the wrong moment.' })],
@@ -666,6 +681,7 @@ export const BODY_HEALTH_EXERCISES: RealExercise[] = [
     id: 'living-with-illness',
     toolType: 'living_with_illness',
     why: 'Some of it you cannot change, and some of it you can. When you are ill, you often fight in the wrong place, and have no strength left for the right one.',
+    scene: 'Bernd’s illness comes in flare-ups, and he never knows when. He has stopped saying yes to his friends, because he might have to cancel.',
     careful: 'Do not change medicines or treatment without your care team.',
     basis: 'Coping with long-term illness, and ACT',
     ask: [

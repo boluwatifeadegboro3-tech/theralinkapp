@@ -59,7 +59,7 @@ describe('Toolkit exercises', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Running on empty' }));
     fireEvent.click(screen.getByRole('button', { name: /energy audit/i }));
     expect(await screen.findByRole('heading', { level: 1, name: /energy audit/i })).toBeInTheDocument();
-    expect(await screen.findByText('Use it when:')).toBeInTheDocument();
+    expect(await screen.findByText('When to use it')).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: /back/i })[0]);
     expect(screen.getByRole('heading', { level: 1, name: 'Running on empty' })).toBeInTheDocument();
   });
