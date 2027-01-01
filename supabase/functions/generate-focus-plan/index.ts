@@ -18,6 +18,7 @@ import { keywordRisk } from "../_shared/risk-keywords.ts";
 import { EXERCISE_DESTINATIONS, THERALINK_DESTINATIONS, exercisesForPrompt, isKnownRoute } from "../_shared/theralinkDestinations.ts";
 import { buildLanguageInstruction, knownLanguage } from "../_shared/language-names.ts";
 import { readyStep, safetySteps, unreviewedStep } from "./fixed-steps.ts";
+import { translateSteps } from "./translate-steps.ts";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 
@@ -1453,6 +1454,23 @@ Deno.serve(async (req) => {
         return new Response(JSON.stringify({ recommendations: existing }), {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
+      }
+      // Only the language changed: the same steps, said again, with what was done kept.
+      if (existing && existing.length > 0 && fullyCovered) {
+        const words = await translateSteps(existing as any[], requestedLanguage, Deno.env.get("LOVABLE_API_KEY"));
+        if (words) {
+          const saved = await Promise.all(words.map(({ id, ...w }) => {
+            const was = (existing as any[]).find((r) => r.id === id);
+            // Only while the step is still the one that was translated.
+            return admin.from("focus_recommendations").update({ ...w, language: requestedLanguage })
+              .eq("id", id).eq("user_id", user.id).eq("title", was.title).select("*").maybeSingle();
+          }));
+          // If a step changed meanwhile, the person still gets the words they asked for.
+          const recommendations = saved.map((r, i) => r.data ?? { ...(existing as any[]).find((e) => e.id === words[i].id), ...words[i], language: requestedLanguage });
+          return new Response(JSON.stringify({ recommendations, translated: true }), {
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
       }
     }
 

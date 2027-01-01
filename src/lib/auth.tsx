@@ -494,6 +494,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           key.startsWith('continuity-dismissed-') ||
           key === 'theralink_active_activity' ||
           key.startsWith('theralink_focus_plan:') ||
+          key.startsWith('theralink_focus_words:') ||
           key.startsWith('theralink_focus_areas:') ||
           key.startsWith('theralink:moment-next:') ||
           key.startsWith('theralink:thera-remembered:')
