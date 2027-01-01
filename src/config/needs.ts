@@ -20,7 +20,7 @@ export interface Need {
 export const MAX_NEEDS = 3;
 
 export const NEEDS: Need[] = [
-  { id: 'calm', label: 'To calm down', steps: ['breathing', 'butterfly-tap'], practice: 'Five Senses Reset' },
+  { id: 'calm', label: 'To calm down', steps: ['breathing', 'butterfly-tap'], practice: '5-4-3-2-1 Grounding' },
   { id: 'sleep', label: 'To sleep', steps: ['cant-sleep-settle', 'sleep-wind-down'], practice: 'Cognitive Shuffle' },
   { id: 'out', label: 'To let something out', steps: [{ path: '/journal/new', title: 'Write it out', time: '5 min' }, 'restless-release'], practice: 'Physical Release' },
   { id: 'understand', label: "To understand what I'm feeling", steps: [{ path: '/tools/name-it', title: 'Name the feeling', time: '1 min' }, 'trigger-tracker'], practice: 'Emotion Naming' },

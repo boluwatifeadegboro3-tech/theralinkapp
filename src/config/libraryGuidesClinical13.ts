@@ -421,7 +421,7 @@ Use the bed only for sleep and sex. Avoid working, scrolling or watching TV in b
 
 Wind down. Give yourself an hour before bed with dim light, no work, and something relaxing.
 
-Deal with worries earlier. Spend 15 minutes in the early evening writing down worries and possible next steps. The "worry time" exercise in the Toolkit can help.
+Deal with worries earlier. Spend 15 minutes in the early evening writing down worries and possible next steps. The "Worry Time" practice in the Toolkit can help.
 
 Limit caffeine after midday, and be careful with alcohol, which disrupts sleep later in the night.
 
@@ -479,7 +479,7 @@ Habits can also keep the cycle going: checking your phone, going over the day, o
         heading: 'Before bed',
         body: `Many of the most helpful steps happen earlier in the evening:
 
-Schedule worry time. Spend 15 to 20 minutes in the early evening writing down what is on your mind and any next steps. The "worry time" exercise in the Toolkit guides you.
+Schedule worry time. Spend 15 to 20 minutes in the early evening writing down what is on your mind and any next steps. The "Worry Time" practice in the Toolkit guides you.
 
 Write a to-do list for tomorrow. Research suggests writing a specific to-do list before bed can help people fall asleep faster.
 

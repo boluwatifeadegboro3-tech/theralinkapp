@@ -278,7 +278,7 @@ In practice, worry rarely leads to solutions. It tends to circle the same questi
       },
       {
         heading: 'Worry time',
-        body: `A technique with good evidence is setting aside a short, fixed time each day to worry, for example fifteen minutes in the early evening.
+        body: `Another way is to set aside a short, fixed time each day to worry, for example fifteen minutes in the early evening. Studies of it have had mixed results, but many people find this helps.
 
 How it works:
 - When a worry comes during the day, write it down and tell yourself you will think about it at worry time.

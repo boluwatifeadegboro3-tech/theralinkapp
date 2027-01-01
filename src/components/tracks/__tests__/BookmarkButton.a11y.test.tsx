@@ -15,7 +15,7 @@ vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: () => ({
       insert: insertMock,
-      delete: () => ({ eq: deleteEqMock }),
+      delete: () => ({ eq: deleteEqMock, in: deleteEqMock }),
     }),
   },
 }));
@@ -52,6 +52,6 @@ describe("BookmarkButton (toolType variant) accessibility", () => {
     render(<BookmarkButton toolType="worry-tree" isBookmarked onToggle={onToggle} variant="button" />);
     fireEvent.click(screen.getByRole("button"));
     await waitFor(() => expect(onToggle).toHaveBeenCalledWith(false));
-    expect(deleteEqMock).toHaveBeenCalledWith("tool_type", "worry-tree");
+    expect(deleteEqMock).toHaveBeenCalledWith("tool_type", ["worry-tree"]);
   });
 });

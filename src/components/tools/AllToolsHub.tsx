@@ -18,7 +18,9 @@ import { PausableLink as Link } from '@/components/layout/PausableLink';
 import { useTranslation } from 'react-i18next';
 import { ToolFrame, type ToolStage } from './toolFrame';
 import { FollowUpCard } from './real/FollowUpCard';
-import { useNeedGroups, type ToolDef } from './useToolSections';
+import { useNeedGroups, useSavedOnlyTools, type ToolDef } from './useToolSections';
+import { EarlierLadder } from './EarlierLadder';
+import { currentToolId } from '@/lib/retired';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 import { BookmarkButton } from '@/components/tracks/BookmarkButton';
 import { ExerciseFeedback, type FeedbackResponse } from './ExerciseFeedback';
@@ -123,6 +125,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   const { user } = useAuth();
   const { read } = useReading();
   const SECTIONS = useNeedGroups(t);
+  const savedOnly = useSavedOnlyTools(t);
   const allTools = SECTIONS.flatMap((s) => s.tools);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -192,7 +195,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       .eq('user_id', user.id)
       .not('tool_type', 'is', null)
       .then(({ data }) => {
-        if (data) setBookmarkedTools(new Set(data.map((row) => row.tool_type).filter((id): id is string => id !== null)));
+        if (data) setBookmarkedTools(new Set(data.map((row) => row.tool_type).filter((id): id is string => id !== null).map(currentToolId)));
       });
   }, [user]);
 
@@ -239,11 +242,14 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   const requestedTool = searchParams.get('tool');
   useEffect(() => {
     if (!requestedTool) return;
-    const section = SECTIONS.find((s) => s.tools.some((tl) => tl.id === requestedTool));
+    // A replaced exercise opens the one that took its place, unless the link is to something saved in it.
+    const keepsOld = searchParams.has('entryId') && savedOnly.some((tl) => tl.id === requestedTool);
+    const current = currentToolId(requestedTool);
+    const section = SECTIONS.find((s) => s.tools.some((tl) => tl.id === current));
     if (section) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- deep-link sync from the ?tool= URL param; genuinely external-state-driven, not render-derivable
       setActiveSectionId(section.id);
-      setActiveToolId(requestedTool);
+      setActiveToolId(keepsOld ? requestedTool : current);
       setOpenedDirectly(true);
     }
     const next = new URLSearchParams(searchParams);
@@ -289,7 +295,8 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     if (assignment.instructions?.trim() && !assignmentRoute(assignment).startsWith('/journal/new')) setTherapistAssignment(assignment);
     else startAssignment(assignment);
   };
-  const activeTool = activeSection?.tools.find((t) => t.id === activeToolId);
+  const activeTool = activeSection && [...activeSection.tools, ...savedOnly].find((t) => t.id === activeToolId);
+  const isSavedOnly = savedOnly.some((tl) => tl.id === activeToolId);
   const toolFrameRef = useRef<HTMLDivElement>(null);
   useHideRepeatedToolTitle(toolFrameRef, activeTool?.id);
 
@@ -339,7 +346,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
           title={activeTool.title}
           subtitle={activeTool.description}
           back={{ label: t('allToolsHub.backTo', { defaultValue: 'Back to {{section}}', section: activeSection.label }), onClick: backFromTool }}
-          corner={keepsNothing(activeTool.id) ? undefined :
+          corner={keepsNothing(activeTool.id) || isSavedOnly ? undefined :
             <div className="rounded-full bg-card/90 [&_button]:h-10 [&_button]:rounded-full">
               <BookmarkButton
                 toolType={activeTool.id}
@@ -354,7 +361,8 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
           <p className="px-1 text-[15px] leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">{say('Use it when:')}</span> {whenToUse}</p>
         )}
         <div onInputCapture={keepsNothing(activeTool.id) ? undefined : onInputCapture} ref={toolFrameRef}><ToolFrame.Provider value={toolFrame}>{activeTool.component}</ToolFrame.Provider></div>
-        {(!toolStage || toolStage === 'done') && !keepsNothing(activeTool.id) && <div key={activeTool.id} className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
+        {activeTool.id === 'fear-first-ladder' && <EarlierLadder onOpen={() => leaveTool(() => setActiveToolId('exposure-ladder'))} />}
+        {(!toolStage || toolStage === 'done') && !keepsNothing(activeTool.id) && !isSavedOnly && <div key={activeTool.id} className="rounded-2xl border border-border/60 bg-muted/20 px-4 py-3">
           <ExerciseFeedback onSubmit={(response) => submitToolFeedback(activeTool.id, response)} onComment={(response, comment) => submitToolComment(activeTool.id, response, comment)} />
         </div>}
         {libraryGuide && (!toolStage || toolStage === 'done') && (

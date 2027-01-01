@@ -65,7 +65,7 @@ const DEEP: Deep[] = [
     exercise: 'Place a hand on your chest. Say quietly: "This is hard. Many people struggle with this. May I be kind to myself right now." Notice any shift, even small.',
     tryIt: { label: 'Open Self-soothing', to: '/tools?tool=self-soothing' },
     talk: 'I am really hard on myself. Can you help me be kinder without letting things slide?', refs: [NEFF, CFT] },
-  { id: 'overthinking-exhaustion', category: P, subtopic: 'Overwhelm and too much to do', title: 'Mental exhaustion from overthinking', summary: 'When your mind will not stop going over things, and it is wearing you out.',
+  { id: 'overthinking-exhaustion', category: P, subtopic: 'Overwhelm and too much to do', title: 'Overthinking and going over things', summary: 'When your mind will not stop going over things, and it is wearing you out.',
     what: 'Overthinking is repeatedly going over the past (rumination) or the future (worry) without reaching an answer. It feels like problem solving but rarely solves anything.',
     why: 'The mind believes that thinking more will prevent bad outcomes. Each loop brings a little relief from uncertainty, which teaches the brain to loop again.',
     shows: 'Lying awake replaying a conversation, drafting a message for an hour, asking for reassurance repeatedly, feeling drained without having done anything physical.',

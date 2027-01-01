@@ -32,11 +32,6 @@
             "description": "걱정에 행동할지 흘려보낼지 정하기",
             "time": "3분"
           },
-          "exposure-ladder": {
-            "title": "노출 사다리",
-            "description": "작고 안전한 단계로 두려움 마주하기",
-            "time": "10분"
-          },
           "leaves-stream": {
             "title": "시냇물 위의 나뭇잎",
             "description": "생각과 다투는 대신 흘러가는 걸 지켜봅니다",
@@ -265,11 +260,6 @@
             "title": "행동 기록",
             "description": "기분을 끌어올리는 작은 활동 계획하기",
             "time": "5분"
-          },
-          "rumination-timer": {
-            "title": "생각 과잉 타이머",
-            "description": "생각 과잉에 짧은 시간 제한을 두고 다음으로 넘어가기",
-            "time": "10분"
           },
           "trigger-tracker": {
             "title": "트리거 트래커",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "주간 회고",
             "description": "한 주를 마무리하는 세 가지 질문",
-            "time": "5분"
-          },
-          "worry-time": {
-            "title": "걱정 시간",
-            "description": "매일 걱정하는 짧은 시간 정하기",
             "time": "5분"
           },
           "change-readiness": {

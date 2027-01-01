@@ -74,7 +74,7 @@ const MAP: Record<string, ToolRouteEntry> = {
   thought_challenge: { toolsKey: 'thoughtChallenger', route: '/tools?tool=thought-challenge', category: 'thinking', isTool: true },
   worry_tree: { toolsKey: 'worryTree', route: '/tools?tool=worry-tree', category: 'thinking', isTool: true },
   exposure_ladder: { toolsKey: 'exposureLadder', route: '/tools?tool=exposure-ladder', category: 'thinking', isTool: true },
-  rumination_timer: { toolsKey: 'ruminationTimer', route: '/tools?tool=rumination-timer', category: 'patterns', isTool: true },
+  rumination_timer: { toolsKey: 'ruminationTimer', route: '/tools?tool=mood-rumination-switch', category: 'patterns', isTool: true },
   trigger_tracker: { toolsKey: 'triggerTracker', route: '/tools?tool=trigger-tracker', category: 'patterns', isTool: true },
   energy_audit: { toolsKey: 'energyAudit', route: '/tools?tool=energy-audit', category: 'patterns', isTool: true },
   boundary_builder: { toolsKey: 'boundaryBuilder', route: '/tools?tool=boundary-builder', category: 'patterns', isTool: true },
@@ -264,7 +264,7 @@ export function toolEntryPreview(t: TFunction, toolType: string | null | undefin
       break;
   }
 
-  const text = [d.thought, d.situation, d.fear_description, d.automatic_thought, d.title, d.note, d.notes, d.reflection, d.answer, d.reply, d.step, d.permission, d.learned, d.done, d.decision, d.middle, d.kindness, d.parked, d.control, d.ask, d.where, d.sensation, d.truth, d.feeling, d.doubt, d.kinder_view, d.next_step, d.kind_words, d.about, d.one_step, d.choice]
+  const text = [d.thought, d.worry, d.topic, d.situation, d.fear_description, d.automatic_thought, d.title, d.note, d.notes, d.reflection, d.answer, d.reply, d.step, d.permission, d.learned, d.done, d.decision, d.middle, d.kindness, d.parked, d.control, d.ask, d.where, d.sensation, d.truth, d.feeling, d.doubt, d.kinder_view, d.next_step, d.kind_words, d.about, d.one_step, d.choice]
     .find((v) => typeof v === 'string' && v.trim());
   if (text) return String(text).trim();
 
@@ -278,5 +278,7 @@ export function toolEntryRoute(baseRoute: string, toolType: string | null | unde
   if ((toolType || '').toLowerCase() === 'library_guide_reflection' && typeof d.guide_id === 'string' && /^[a-z0-9-]+$/i.test(d.guide_id)) {
     route = `/library?guide=${encodeURIComponent(d.guide_id)}`;
   }
+  // The timer was replaced, and its entries do not fit the exercise that took its place.
+  if ((toolType || '').toLowerCase() === 'rumination_timer') return route;
   return `${route}${route.includes('?') ? '&' : '?'}entryId=${encodeURIComponent(entryId)}`;
 }

@@ -8,6 +8,7 @@ import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 import fs from "fs";
 import type { Plugin } from "vite";
 import { PUBLIC_SHARE_META, SITEMAP_ROUTES, renderRouteHtml, renderSitemap } from "./src/lib/shareMeta";
+import { MERGED_READS } from "./src/lib/retired";
 import { PUBLIC_GUIDES, PUBLIC_GUIDE_ROUTES, guideTextJson, renderGuideHtml } from "./src/lib/publicGuides";
 import * as guideTitles from "./src/config/guideTitles";
 import * as libraryLists from "./src/config/libraryLists";
@@ -49,6 +50,15 @@ function publicPageSharePreviews(): Plugin {
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, "index.html"), page);
         fs.writeFileSync(path.join(outDir, "library", `${guide.id}.html`), page);
+      }
+      // A read that was merged keeps its old address, showing the read it joined (and naming that one as the original).
+      for (const [old, id] of Object.entries(MERGED_READS)) {
+        const guide = PUBLIC_GUIDES.find((g) => g.id === id);
+        if (!guide) throw new Error(`Merged read ${old} points at a read that does not exist: ${id}`);
+        const page = renderGuideHtml(html, guide);
+        fs.mkdirSync(path.join(outDir, "library", old), { recursive: true });
+        fs.writeFileSync(path.join(outDir, "library", old, "index.html"), page);
+        fs.writeFileSync(path.join(outDir, "library", `${old}.html`), page);
       }
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), renderSitemap([...SITEMAP_ROUTES, ...PUBLIC_GUIDE_ROUTES], Object.fromEntries(PUBLIC_GUIDES.map((g) => [`/library/${g.id}`, g.updated ?? LIBRARY_LAST_REVIEWED]))));
     },

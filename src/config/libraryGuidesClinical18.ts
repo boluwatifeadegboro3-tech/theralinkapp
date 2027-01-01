@@ -305,7 +305,7 @@ This is a composite example.`,
     ],
   },
   'overthinking-exhaustion': {
-    summary: 'Overthinking can leave you mentally drained, even when you have not done much. Going over the same thoughts rarely brings answers. Learning to notice and step out of the loop gives your mind a chance to rest.',
+    summary: 'Going over and over things, whether it is the past or what might happen, can leave you drained without bringing answers. Learning to notice the loop and step out of it gives your mind a chance to rest.',
     sections: [
       {
         heading: 'What overthinking is like',
@@ -332,6 +332,8 @@ Overthinking often feels productive, as if you are solving a problem. But going 
 Name it. "I am overthinking again." This creates a little distance.
 
 Park the worry. Write the thought down and choose a time to come back to it later. The "park the worry" exercise in the Toolkit can help.
+
+Swap "why" for "how". Instead of "Why am I like this?", ask "What is one small thing I could do now?"
 
 Problem-solve if possible. If there is something you can do, choose one small step.
 
@@ -365,7 +367,7 @@ This is a composite example.`,
       },
       {
         heading: 'When to look for more support',
-        body: `If overthinking is constant, affecting your sleep and mood, or linked to anxiety or depression, talk to your GP or a therapist. CBT and approaches focused on rumination can help.`,
+        body: `If overthinking is constant, affecting your sleep and mood, or linked to anxiety or depression, talk to your GP or a therapist. CBT and approaches focused on rumination can help. If you are having thoughts of ending your life, please use Get help now.`,
       },
     ],
     extraReferences: [
@@ -513,8 +515,12 @@ Learning to spot these patterns is a core part of CBT. The Library read on think
       body: `When overthinking, it is common to seek reassurance from others: asking whether you did the right thing, whether someone is upset with you, or whether things will be okay. Reassurance can bring brief relief, but often the doubt returns, and you need more. Gradually reducing reassurance seeking, and learning to tolerate uncertainty, can help break the cycle.`,
     },
     {
+      heading: 'After seeing people',
+      body: `Many people replay conversations after being with others and worry about how they came across. This is especially common in social anxiety. Others are usually focused on themselves, and most small slips go unnoticed. If this is a big problem for you, the Library read on social anxiety may help.`,
+    },
+    {
       heading: 'Reflection versus rumination',
-      body: `Not all thinking about the past is unhelpful. Reflection, which looks at what happened with curiosity and leads to learning or action, can be useful. Rumination is repetitive, focuses on what is wrong, and goes round in circles. Asking "What can I learn or do?" can help turn rumination into reflection.`,
+      body: `Not all thinking about the past is unhelpful. Reflection looks at what happened with curiosity and leads to learning or action. Rumination is repetitive, focuses on what is wrong, and goes round in circles. A useful test is to ask: "After ten minutes of thinking about this, do I have a new idea or plan, or do I just feel worse?"`,
     },
   ],
   'fear-of-disappointing-people': [

@@ -32,11 +32,6 @@
             "description": "决定对担忧采取行动还是放下",
             "time": "3分钟"
           },
-          "exposure-ladder": {
-            "title": "暴露阶梯",
-            "description": "用安全的小步骤面对恐惧",
-            "time": "10分钟"
-          },
           "leaves-stream": {
             "title": "溪流落叶",
             "description": "看着思绪飘过，而不是与它们争辩",
@@ -265,11 +260,6 @@
             "title": "行为日志",
             "description": "安排能提振心情的小活动",
             "time": "5分钟"
-          },
-          "rumination-timer": {
-            "title": "过度思考计时器",
-            "description": "给过度思考设一个短时限，然后翻篇",
-            "time": "10分钟"
           },
           "trigger-tracker": {
             "title": "触发因素追踪器",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "每周反思",
             "description": "用三个问题为这一周收尾",
-            "time": "5分钟"
-          },
-          "worry-time": {
-            "title": "担忧时间",
-            "description": "每天设一段简短时间专门用来担忧",
             "time": "5分钟"
           },
           "change-readiness": {

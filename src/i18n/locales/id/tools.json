@@ -32,11 +32,6 @@
             "description": "Putuskan apakah akan bertindak atas kekhawatiran atau melepaskannya",
             "time": "3 menit"
           },
-          "exposure-ladder": {
-            "title": "Tangga eksposur",
-            "description": "Hadapi rasa takut dalam langkah kecil yang aman",
-            "time": "10 menit"
-          },
           "leaves-stream": {
             "title": "Daun di aliran sungai",
             "description": "Amati pikiran mengalir lewat, bukan diperdebatkan",
@@ -265,11 +260,6 @@
             "title": "Catatan perilaku",
             "description": "Rencanakan kegiatan kecil yang mengangkat suasana hati",
             "time": "5 menit"
-          },
-          "rumination-timer": {
-            "title": "Pengatur waktu pikiran berulang",
-            "description": "Beri batas waktu singkat untuk pikiran berulang, lalu lanjutkan",
-            "time": "10 menit"
           },
           "trigger-tracker": {
             "title": "Pelacak pemicu",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Refleksi mingguan",
             "description": "Tiga pertanyaan untuk menutup minggu Anda",
-            "time": "5 menit"
-          },
-          "worry-time": {
-            "title": "Waktu khawatir",
-            "description": "Tetapkan waktu singkat setiap hari untuk khawatir",
             "time": "5 menit"
           },
           "change-readiness": {

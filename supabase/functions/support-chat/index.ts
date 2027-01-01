@@ -28,14 +28,14 @@ const DAILY_AI_REPLY_ALLOWANCE = 100;
 /** Thera Plus (£4.99/month) raises the daily allowance. */
 const THERA_PLUS_DAILY_ALLOWANCE = 1000;
 const TOOLKIT_TOOL_IDS = [
-  "thought-challenge", "belief-examination", "worry-tree", "exposure-ladder", "leaves-stream", "rejection-reframe",
+  "thought-challenge", "belief-examination", "worry-tree", "leaves-stream", "rejection-reframe",
   "breathing", "grounding", "tipp", "urge-surfing", "safe-place", "self-soothing", "opposite-action", "vagus-reset", "butterfly-tap", "park-the-worry", "one-small-win", "reach-out",
   "test-a-worry", "comparison-check", "kind-to-yourself", "under-the-anger", "solve-one-problem", "three-good-things", "letter-someone-you-miss", "ask-for-what-you-need", "imposter-check", "money-worry-plan", "work-conversation", "sleep-diary", "needs-you-missed", "ride-out-a-compulsion", "adhd-day-setup", "energy-and-masking", "drinking-check", "after-betrayal", "know-your-window", "coming-back-to-now", "prepare-for-appointment", "carrying-what-happened", "fertility-care-plan", "before-goodbye", "grief-and-life", "after-job-loss", "panic-record", "health-worry-check", "after-social-event", "performance-prep", "contact-decision", "co-parenting-message", "repair-with-child", "new-parent-check", "carer-load", "sensory-profile", "rejection-check", "adjustments-plan", "looking-back", "relapse-plan", "gambling-barriers", "screen-reset", "loved-one-uses", "ed-support-plan", "regular-eating", "new-food-steps", "body-checking", "identity-reflection", "coming-out-plan", "faith-values", "between-cultures", "after-racism", "pacing-plan", "living-with-illness", "cycle-mood-diary", "early-warning-signs", "urge-plan", "ask-someone",
-  "behaviour-log", "rumination-timer", "trigger-tracker", "energy-audit", "boundary-builder", "joy-menu", "sleep-wind-down",
+  "behaviour-log", "trigger-tracker", "energy-audit", "boundary-builder", "joy-menu", "sleep-wind-down",
   "anxiety-cycle", "cognitive-distortions", "stress-response", "attachment-styles", "window-of-tolerance",
   "habit-tracker", "micro-goals", "values-compass", "task-deescalator",
   "crisis-plan", "relapse-prevention",
-  "session-prep", "weekly-reflection", "worry-time", "change-readiness", "communication-templates", "social-confidence",
+  "session-prep", "weekly-reflection", "change-readiness", "communication-templates", "social-confidence",
   "reset", "focus-block", "burnout-check",
   "panic-reset", "racing-heart-reset", "sensory-reset", "anger-cool-down", "restless-release", "cant-sleep-settle",
   "overwhelm-reset", "come-back-to-now", "numb-reconnect", "thought-loop-break", "self-doubt-steady", "low-mood-lift", "lonely-ease", "shame-ease", "tearful-settle", "dread-step", "guilt-check",
@@ -816,7 +816,7 @@ Keep this in mind. connect what they say back to this when it's relevant, but do
 - Most used: ${sorted.slice(0, 4).map(([t, c]) => `${t} (${c}x)`).join(', ')}`;
           
           // Suggest awareness of tools they haven't tried
-          const allTools = ['breathing', 'grounding', 'thought_challenge', 'body_scan', 'journaling', 'exposure_ladder'];
+          const allTools = ['breathing', 'grounding', 'thought_challenge', 'body_scan', 'journaling'];
           const unused = allTools.filter(t => !toolCounts[t]);
           if (unused.length > 0 && unused.length < allTools.length) {
             userContext += `\n- Haven't tried yet: ${unused.slice(0, 3).join(', ')}. suggest when appropriate`;

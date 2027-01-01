@@ -32,11 +32,6 @@
             "description": "心配ごとに対して行動するか、手放すかを決める",
             "time": "3分"
           },
-          "exposure-ladder": {
-            "title": "エクスポージャー・ラダー",
-            "description": "小さく安全な段階で、恐れに向き合う",
-            "time": "10分"
-          },
           "leaves-stream": {
             "title": "川に流れる葉っぱ",
             "description": "考えに言い返す代わりに、流れていくのを眺めます",
@@ -265,11 +260,6 @@
             "title": "行動記録",
             "description": "気分が上がる小さな活動を計画する",
             "time": "5分"
-          },
-          "rumination-timer": {
-            "title": "考えすぎタイマー",
-            "description": "考えすぎる時間を短く区切って、次に進みます",
-            "time": "10分"
           },
           "trigger-tracker": {
             "title": "トリガー・トラッカー",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "週間振り返り",
             "description": "1週間を締めくくる3つの質問",
-            "time": "5分"
-          },
-          "worry-time": {
-            "title": "心配の時間",
-            "description": "毎日、心配するための短い時間を決める",
             "time": "5分"
           },
           "change-readiness": {

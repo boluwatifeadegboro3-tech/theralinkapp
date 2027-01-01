@@ -32,11 +32,6 @@
             "description": "قرر هل تتصرف حيال قلق ما أم تتركه",
             "time": "3 دقائق"
           },
-          "exposure-ladder": {
-            "title": "سلّم التعرض",
-            "description": "واجه خوفًا بخطوات صغيرة وآمنة",
-            "time": "10 دقائق"
-          },
           "leaves-stream": {
             "title": "أوراق على جدول",
             "description": "راقب الأفكار وهي تطفو بدلاً من الجدال معها",
@@ -265,11 +260,6 @@
             "title": "سجل السلوك",
             "description": "خطط لأنشطة صغيرة ترفع مزاجك",
             "time": "5 دقائق"
-          },
-          "rumination-timer": {
-            "title": "مؤقت التفكير المفرط",
-            "description": "امنح التفكير المفرط مهلة قصيرة، ثم امضِ",
-            "time": "10 دقائق"
           },
           "trigger-tracker": {
             "title": "متتبع المحفزات",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "تأمل أسبوعي",
             "description": "ثلاثة أسئلة لختام أسبوعك",
-            "time": "5 دقائق"
-          },
-          "worry-time": {
-            "title": "وقت القلق",
-            "description": "خصص وقتًا قصيرًا يوميًا للقلق",
             "time": "5 دقائق"
           },
           "change-readiness": {

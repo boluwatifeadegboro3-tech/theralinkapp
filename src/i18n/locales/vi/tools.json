@@ -32,11 +32,6 @@
             "description": "Quyết định hành động trước nỗi lo hay để nó qua",
             "time": "3 phút"
           },
-          "exposure-ladder": {
-            "title": "Thang phơi nhiễm",
-            "description": "Đối diện nỗi sợ bằng những bước nhỏ, an toàn",
-            "time": "10 phút"
-          },
           "leaves-stream": {
             "title": "Lá trôi trên dòng suối",
             "description": "Quan sát những suy nghĩ trôi qua thay vì tranh cãi với chúng",
@@ -265,11 +260,6 @@
             "title": "Nhật ký hành vi",
             "description": "Lên kế hoạch cho những hoạt động nhỏ giúp tâm trạng tốt lên",
             "time": "5 phút"
-          },
-          "rumination-timer": {
-            "title": "Đồng hồ hẹn giờ nghĩ quá nhiều",
-            "description": "Cho việc nghĩ quá nhiều một giới hạn ngắn, rồi bước tiếp",
-            "time": "10 phút"
           },
           "trigger-tracker": {
             "title": "Theo dõi yếu tố kích hoạt",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Nhìn lại tuần",
             "description": "Ba câu hỏi để khép lại tuần",
-            "time": "5 phút"
-          },
-          "worry-time": {
-            "title": "Giờ lo lắng",
-            "description": "Đặt một khoảng ngắn hằng ngày dành cho lo lắng",
             "time": "5 phút"
           },
           "change-readiness": {

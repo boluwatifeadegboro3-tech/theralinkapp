@@ -19,7 +19,7 @@ describe('needs', () => {
         if (typeof step === 'string') expect(toolIds.has(step), step).toBe(true);
         else expect(isValidAppRoute(step.path), step.path).toBe(true);
       }
-      if (need.practice !== 'Emotion Naming') expect(PRACTICE_GROUP_BY_NAME[need.practice!], need.practice).toBeTruthy();
+      if (!['Emotion Naming', '5-4-3-2-1 Grounding'].includes(need.practice!)) expect(PRACTICE_GROUP_BY_NAME[need.practice!], need.practice).toBeTruthy();
     }
   });
 

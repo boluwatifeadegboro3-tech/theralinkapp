@@ -30,7 +30,7 @@ Research shows exposure is one of the most effective treatments for phobias, pan
 4. Start with a step around 3 or 4.
 5. Repeat each step until it feels easier, then move up.
 
-The "exposure ladder" exercise in the Toolkit guides you through building one.`,
+The "Build your fear ladder" exercise in the Toolkit guides you through building one.`,
       },
       {
         heading: 'Tips for exposure',

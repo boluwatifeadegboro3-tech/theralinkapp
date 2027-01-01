@@ -1,3 +1,4 @@
+import { replacedBy } from '@/lib/retired';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { Bookmark, BookmarkCheck } from 'lucide-react';
@@ -44,7 +45,7 @@ export function BookmarkButton({
           .from('user_module_bookmarks')
           .delete()
           .eq('user_id', user.id)
-          .eq(column, value);
+          .in(column, [value, ...replacedBy(value)]);
         if (error) throw error;
 
         onToggle(false);

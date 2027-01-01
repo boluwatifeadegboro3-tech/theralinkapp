@@ -159,10 +159,10 @@ export const EXERCISES: { label: string; items: [id: string, title: string, minu
     ["online-abuse-plan","When it happens online",6],
   ] },
   { label: "Fears and panic", items: [
-    ["fear-first-ladder","Build your fear ladder",10],
-    ["fear-prediction-test","What I feared, what happened",6],
     ["panic-card","A card for panic",5],
+    ["fear-prediction-test","What I feared, what happened",6],
     ["fear-small-crutches","The things you do to feel safe",7],
+    ["fear-first-ladder","Build your fear ladder",10],
   ] },
   { label: "Intrusive thoughts", items: [
     ["intrusive-name-it","It is a thought, not a wish",5],

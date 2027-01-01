@@ -20,10 +20,11 @@
  */
 
 import { resolveSuggestionRoute } from '@/lib/appRoutes';
+import { currentToolId } from '@/lib/retired';
 
 export const TOOLKIT_TOOL_IDS = [
   // thinking
-  'thought-challenge', 'belief-examination', 'worry-tree', 'exposure-ladder', 'leaves-stream', 'rejection-reframe',
+  'thought-challenge', 'belief-examination', 'worry-tree', 'leaves-stream', 'rejection-reframe',
   // emotions
   'breathing', 'grounding', 'tipp', 'urge-surfing', 'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'butterfly-tap', 'park-the-worry', 'one-small-win', 'reach-out',
   // added December 2026
@@ -40,7 +41,7 @@ export const TOOLKIT_TOOL_IDS = [
   'pacing-plan', 'living-with-illness', 'cycle-mood-diary',
   'early-warning-signs', 'urge-plan', 'ask-someone',
   // patterns
-  'behaviour-log', 'rumination-timer', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
+  'behaviour-log', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
   // psychoeducation
   'anxiety-cycle', 'cognitive-distortions', 'stress-response', 'attachment-styles', 'window-of-tolerance',
   // behaviour-change
@@ -48,7 +49,7 @@ export const TOOLKIT_TOOL_IDS = [
   // safety
   'crisis-plan', 'relapse-prevention',
   // session-prep
-  'session-prep', 'weekly-reflection', 'worry-time', 'change-readiness', 'communication-templates', 'social-confidence',
+  'session-prep', 'weekly-reflection', 'change-readiness', 'communication-templates', 'social-confidence',
   // quick
   'reset', 'focus-block', 'burnout-check',
   'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
@@ -133,7 +134,9 @@ export function isToolkitToolId(id: string): id is ToolkitToolId {
  * including anything hallucinated — so the caller can fall back to its
  * default chip behaviour instead of risking a dead or wrong link.
  */
-export function resolveToolkitToolRoute(id: string): string | null {
+export function resolveToolkitToolRoute(wanted: string): string | null {
+  // Older chats may still offer an exercise that has been replaced.
+  const id = currentToolId(wanted);
   if (!isToolkitToolId(id)) return null;
   const path = TOOLKIT_TOOL_EXTERNAL_PATHS[id] ?? `/tools?tool=${encodeURIComponent(id)}`;
   return resolveSuggestionRoute(path);

@@ -32,11 +32,6 @@
             "description": "להחליט אם לפעול בעקבות דאגה או להניח לה",
             "time": "3 דק'"
           },
-          "exposure-ladder": {
-            "title": "סולם חשיפה",
-            "description": "להתמודד עם פחד בצעדים קטנים ובטוחים",
-            "time": "10 דק'"
-          },
           "leaves-stream": {
             "title": "עלים על נחל",
             "description": "התבוננו במחשבות חולפות במקום להתווכח איתן",
@@ -265,11 +260,6 @@
             "title": "יומן התנהגות",
             "description": "תכננו פעילויות קטנות שמרימות את מצב הרוח",
             "time": "5 דק'"
-          },
-          "rumination-timer": {
-            "title": "טיימר לחשיבת יתר",
-            "description": "תנו לחשיבת היתר מסגרת זמן קצרה, ואז המשיכו הלאה",
-            "time": "10 דק'"
           },
           "trigger-tracker": {
             "title": "מעקב טריגרים",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "התבוננות שבועית",
             "description": "שלוש שאלות לסגירת השבוע",
-            "time": "5 דק'"
-          },
-          "worry-time": {
-            "title": "זמן דאגה",
-            "description": "קבעו זמן יומי קצר לדאגות",
             "time": "5 דק'"
           },
           "change-readiness": {

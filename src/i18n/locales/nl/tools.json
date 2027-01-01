@@ -32,11 +32,6 @@
             "description": "Bepaal of je iets met een zorg doet of die loslaat",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Exposureladder",
-            "description": "Ga een angst aan in kleine, veilige stappen",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Bladeren op een beek",
             "description": "Kijk hoe gedachten voorbijdrijven in plaats van ertegen te vechten",
@@ -265,11 +260,6 @@
             "title": "Gedragslogboek",
             "description": "Plan kleine activiteiten die je stemming verbeteren",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Piekertimer",
-            "description": "Geef piekeren een korte tijdslimiet en ga dan verder",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Triggertracker",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Wekelijkse reflectie",
             "description": "Drie vragen om je week af te sluiten",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Piekertijd",
-            "description": "Kies dagelijks een korte tijd om te piekeren",
             "time": "5 min"
           },
           "change-readiness": {

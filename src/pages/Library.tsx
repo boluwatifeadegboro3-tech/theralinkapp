@@ -1,3 +1,4 @@
+import { currentReadId } from '@/lib/retired';
 import '@/i18n/english/library';
 import { momentImageForPath } from '@/lib/momentImages';
 import { Fragment, useEffect, useMemo, useState } from 'react';
@@ -258,7 +259,12 @@ export default function Library() {
   const [params] = useSearchParams();
   const { guideId } = useParams();
   // A read opens from its own public address (/library/<id>) or the older ?guide= link.
-  const wantedGuide = guideId ?? params.get('guide');
+  const askedGuide = guideId ?? params.get('guide');
+  // A read that was merged into another opens that one, at its own address.
+  const wantedGuide = askedGuide && currentReadId(askedGuide);
+  useEffect(() => {
+    if (askedGuide && wantedGuide !== askedGuide) navigate(`/library/${wantedGuide}`, { replace: true });
+  }, [askedGuide, wantedGuide, navigate]);
   const guide = ALL_READS.find((g) => g.id === wantedGuide) ?? null;
   const { text: guideText, failed: guideTextFailed, retry: retryGuideText } = useGuideText(guide?.id);
   usePageMeta({
@@ -307,7 +313,10 @@ export default function Library() {
       .eq('user_id', user.id)
       .then(({ data }) => {
         if (!data) return;
-        setGuideState(new Map(data.map((row) => [row.guide_id, { bookmarked: row.bookmarked, last_viewed_at: row.last_viewed_at }])));
+        setGuideState(new Map([...data]
+          // The older copy of a merged read counts only where the read itself has nothing.
+          .sort((a, b) => Number(a.guide_id === currentReadId(a.guide_id)) - Number(b.guide_id === currentReadId(b.guide_id)))
+          .map((row) => [currentReadId(row.guide_id), { bookmarked: row.bookmarked, last_viewed_at: row.last_viewed_at }])));
       });
   }, [user]);
 

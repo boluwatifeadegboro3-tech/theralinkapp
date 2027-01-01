@@ -32,11 +32,6 @@
             "description": "Putuskan sama ada bertindak atas kerisauan atau melepaskannya",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Tangga pendedahan",
-            "description": "Hadapi ketakutan dalam langkah kecil yang selamat",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Daun di atas anak sungai",
             "description": "Perhatikan fikiran hanyut berlalu dan bukannya berbalah dengannya",
@@ -265,11 +260,6 @@
             "title": "Log tingkah laku",
             "description": "Rancang aktiviti kecil yang menaikkan mood",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Pemasa terlalu banyak berfikir",
-            "description": "Beri had masa pendek untuk berfikir berlebihan, kemudian teruskan hidup",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Penjejak pencetus",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Renungan mingguan",
             "description": "Tiga soalan untuk menutup minggu anda",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Masa risau",
-            "description": "Tetapkan masa pendek setiap hari untuk merisaukan sesuatu",
             "time": "5 min"
           },
           "change-readiness": {

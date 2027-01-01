@@ -1,3 +1,4 @@
+import { isListedPractice } from '@/lib/retired';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { SplashScreen } from '@/components/SplashScreen';
@@ -387,7 +388,7 @@ export default function Therapist() {
     const resolvedCount = (noShowCount ?? 0) + (completedCount ?? 0);
     setNoShowRate(resolvedCount > 0 ? Math.round(((noShowCount ?? 0) / resolvedCount) * 100) : null);
     if (tracksData) setTracks(tracksData);
-    if (skillsData) setSkills(skillsData);
+    if (skillsData) setSkills(skillsData.filter(isListedPractice));
 
     if (assignmentsData) {
       const uniqueClientIds = [...new Set(assignmentsData.map(a => a.client_id).filter(Boolean))];

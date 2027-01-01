@@ -277,11 +277,11 @@ export function WorryTree() {
             </p>
             {/* Picking "schedule" here was previously just a saved label —
                 nothing actually scheduled anything. This links straight to
-                the real Worry Time Scheduler tool so the choice made here
+                Park the worry so the choice made here
                 leads to the tool built to act on it. */}
             {session.letGoStrategy === 'schedule' && (
               <Button asChild variant="outline" className="mb-3 w-full">
-                <Link to="/tools?tool=worry-time">
+                <Link to="/tools?tool=park-the-worry">
                   <Clock className="w-4 h-4 mr-2" /> {t('worryTree.scheduleThisWorry')}
                 </Link>
               </Button>

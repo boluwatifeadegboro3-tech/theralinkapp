@@ -32,11 +32,6 @@
             "description": "Bir endişe için harekete mi geçeceğine yoksa onu bırakacağına karar ver",
             "time": "3 dk"
           },
-          "exposure-ladder": {
-            "title": "Maruz kalma merdiveni",
-            "description": "Bir korkuyla küçük, güvenli adımlarla yüzleş",
-            "time": "10 dk"
-          },
           "leaves-stream": {
             "title": "Dere üzerindeki yapraklar",
             "description": "Düşüncelerle tartışmak yerine akıp gitmelerini izle",
@@ -265,11 +260,6 @@
             "title": "Davranış günlüğü",
             "description": "Ruh halini yükselten küçük etkinlikler planla",
             "time": "5 dk"
-          },
-          "rumination-timer": {
-            "title": "Fazla düşünme zamanlayıcısı",
-            "description": "Fazla düşünmeye kısa bir süre sınırı koy, sonra devam et",
-            "time": "10 dk"
           },
           "trigger-tracker": {
             "title": "Tetikleyici takipçisi",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Haftalık değerlendirme",
             "description": "Haftanı kapatmak için üç soru",
-            "time": "5 dk"
-          },
-          "worry-time": {
-            "title": "Endişe zamanı",
-            "description": "Endişelenmek için her gün kısa bir süre belirle",
             "time": "5 dk"
           },
           "change-readiness": {

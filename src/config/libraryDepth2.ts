@@ -414,36 +414,6 @@ Clear requests are more likely to be met than hints. In relationship research, p
       'Flynn, F. J. & Lake, V. K. B. (2008). If you need help, just ask. Journal of Personality and Social Psychology, 95(1), 128 to 143.',
     ],
   },
-  rumination: {
-    sections: [
-      {
-        heading: 'What the research says',
-        body: `Susan Nolen-Hoeksema's research showed that rumination, repeatedly focusing on distress and its causes, is linked with depression. It seems to predict new episodes more reliably than how long they last. People who ruminate after a stressful event tend to feel worse for longer than those who use distraction or problem-solving.
-
-Edward Watkins distinguishes between two styles of repetitive thinking. Abstract "why" thinking ("Why does this always happen to me?") tends to deepen low mood. Concrete "how" thinking ("What happened, step by step, and what could I do next?") is more helpful. Rumination-focused CBT teaches people to shift from one to the other.
-
-Rumination often feels like problem-solving, which is why it is hard to stop. The test is whether it leads to a decision or action. If you have been over something many times and nothing has changed, it is probably rumination.`,
-      },
-      {
-        heading: 'Common myths',
-        body: `- "If I think about it enough, I'll figure it out." Rumination rarely produces new answers.
-- "Rumination means I care." Caring can be shown through action. Rumination mostly adds distress.
-- "I can't stop thinking about it." You can learn to notice rumination and shift attention, even if thoughts return.
-- "Distraction is avoidance." Short, deliberate distraction can break a rumination loop.`,
-      },
-      {
-        heading: 'Questions to ask yourself',
-        body: `- Have I thought about this before without reaching an answer?
-- Am I asking "why" or "how"?
-- Is there a concrete step I could take?
-- What would absorb my attention for the next 15 minutes?`,
-      },
-    ],
-    extraReferences: [
-      'Nolen-Hoeksema, S., Wisco, B. E. & Lyubomirsky, S. (2008). Rethinking rumination. Perspectives on Psychological Science, 3(5), 400 to 424.',
-      'Watkins, E. R. (2016). Rumination-Focused Cognitive-Behavioral Therapy for Depression. Guilford Press.',
-    ],
-  },
   'too-much-to-do': {
     sections: [
       {

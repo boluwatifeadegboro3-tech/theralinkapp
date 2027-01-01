@@ -32,11 +32,6 @@
             "description": "Zdecyduj, czy działać w sprawie zmartwienia, czy je puścić",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Drabina ekspozycji",
-            "description": "Zmierz się z lękiem małymi, bezpiecznymi krokami",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Liście na strumieniu",
             "description": "Obserwuj, jak myśli odpływają, zamiast się z nimi spierać",
@@ -265,11 +260,6 @@
             "title": "Dziennik zachowań",
             "description": "Zaplanuj drobne aktywności, które poprawiają nastrój",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Minutnik na gonitwę myśli",
-            "description": "Daj rozmyślaniu krótki limit czasu, a potem idź dalej",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Śledzenie wyzwalaczy",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Refleksja tygodniowa",
             "description": "Trzy pytania na zamknięcie tygodnia",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Czas na zmartwienia",
-            "description": "Ustal krótką codzienną porę na martwienie się",
             "time": "5 min"
           },
           "change-readiness": {

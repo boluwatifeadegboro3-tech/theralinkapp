@@ -1,3 +1,4 @@
+import { isListedPractice } from '@/lib/retired';
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -177,7 +178,7 @@ export function useOfflineSync() {
         .eq('is_active', true);
 
       if (skills) {
-        await cacheSkills(skills.map(s => ({
+        await cacheSkills(skills.filter(isListedPractice).map(s => ({
           ...s,
           icon: s.icon || null,
           cachedAt: Date.now(),

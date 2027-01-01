@@ -87,9 +87,9 @@ export function getRecommendedActions(triggerText: string | undefined | null): R
  * already exists via getRecommendedActions above; this is Toolkit -> Moment.
  *
  * Reuses the exact same guideId grouping as RULES above rather than
- * inventing a second classification (e.g. RuminationTimer and WorryTree
- * both address the looping-thoughts pattern RULES' own thinking-traps rule
- * matches, so they pair with the Overthinking moment; TIPPSkillTool is the
+ * inventing a second classification (e.g. WorryTree
+ * addresses the looping-thoughts pattern RULES' own thinking-traps rule
+ * matches, so it pairs with the Overthinking moment; TIPPSkillTool is the
  * big-emotions guide's own tryIt action, so it pairs with the Overwhelmed
  * moment the guide's pattern describes). Each `labelKey` is the Moment's
  * own `moments:grid.<labelKey>` tile key (MomentsGrid.tsx's own
@@ -112,12 +112,9 @@ interface ToolkitMomentMapping {
 }
 
 const TOOLKIT_MOMENT_MAP: ToolkitMomentMapping[] = [
-  // Both live in the Toolkit's "overthinking" category and address the
-  // same looping-thoughts pattern as RULES' thinking-traps rule.
-  { toolType: 'rumination_timer', guideId: 'thinking-traps', to: '/moments/overthinking', labelKey: 'tileOverthinking' },
+  // The worry tree addresses the same looping-thoughts pattern as RULES'
+  // thinking-traps rule.
   { toolType: 'worry_tree', guideId: 'thinking-traps', to: '/moments/overthinking', labelKey: 'tileOverthinking' },
-  // WorryTimeScheduler is the sleep guide's own tryIt action (?tool=worry-time).
-  { toolType: 'worry_scheduler', guideId: 'sleep', to: '/moments/cant-sleep', labelKey: 'tileCantSleep' },
   // TIPPSkillTool is the big-emotions guide's own tryIt action (the "tipp"
   // special case in libraryGuides.ts' TOOL_ID_TO_GUIDE).
   { toolType: 'tipp_skill', guideId: 'big-emotions', to: '/moments/overwhelmed', labelKey: 'tileOverwhelmed' },

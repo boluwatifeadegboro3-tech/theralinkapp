@@ -32,11 +32,6 @@
             "description": "Beslut, om du skal handle på en bekymring eller slippe den",
             "time": "3 min"
           },
-          "exposure-ladder": {
-            "title": "Eksponeringsstige",
-            "description": "Mød en frygt i små, trygge skridt",
-            "time": "10 min"
-          },
           "leaves-stream": {
             "title": "Blade på en flod",
             "description": "Se tanker flyde forbi i stedet for at diskutere med dem",
@@ -265,11 +260,6 @@
             "title": "Adfærdslog",
             "description": "Planlæg små aktiviteter, der løfter dit humør",
             "time": "5 min"
-          },
-          "rumination-timer": {
-            "title": "Timer til overtænkning",
-            "description": "Giv overtænkningen en kort tidsgrænse, og gå så videre",
-            "time": "10 min"
           },
           "trigger-tracker": {
             "title": "Udløser-tracker",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Ugentlig reflektion",
             "description": "Tre spørgsmål til at afslutte ugen",
-            "time": "5 min"
-          },
-          "worry-time": {
-            "title": "Bekymringstid",
-            "description": "Sæt en kort, fast tid af hver dag til at bekymre dig",
             "time": "5 min"
           },
           "change-readiness": {

@@ -6,70 +6,6 @@ import type { GuideRewrite } from './libraryGuideRewrites';
  * sections are replaced.
  */
 export const REMAINING_REWRITES_5: Record<string, GuideRewrite> = {
-  rumination: {
-    summary: 'Rumination means going over the same painful thoughts again and again, usually about the past or about what is wrong. It feels like problem-solving but rarely leads anywhere. Learning to notice it and step out of the loop can lift mood and reduce anxiety.',
-    sections: [
-      {
-        heading: 'What rumination is',
-        body: `Rumination is repetitive, passive thinking about problems, feelings, or their causes and consequences: "Why do I always feel like this?" "Why did I say that?" "What is wrong with me?" It often focuses on the past, while worry tends to focus on the future, though the two overlap.
-
-Rumination can go on for hours, especially at night or when alone, and usually leaves people feeling worse.`,
-      },
-      {
-        heading: 'Why it keeps going',
-        body: `Rumination often feels useful, as if thinking harder will bring an answer or prevent future mistakes. Research shows the opposite: rumination tends to deepen low mood, increase anxiety, and make problem-solving harder. It is strongly linked with depression and with depression returning.
-
-It can also become a habit, triggered automatically by certain moods, places or times of day.`,
-      },
-      {
-        heading: 'Rumination versus reflection',
-        body: `Reflection is thinking about a problem in a way that leads to understanding or action. It tends to be specific, time-limited and forward-looking: "What could I do differently next time?"
-
-Rumination is abstract, repetitive and stuck: "Why does this always happen to me?" A useful test is to ask: "After ten minutes of thinking about this, do I have a new idea or plan, or do I just feel worse?"`,
-      },
-      {
-        heading: 'Things to try',
-        body: `Notice and name it. "I am ruminating." Naming it creates a little distance.
-
-Shift from "why" to "how". Instead of "Why am I like this?", ask "What is one small thing I could do now?"
-
-Get absorbed in something. Activities that need attention, like a puzzle, cooking, conversation or exercise, can interrupt the loop.
-
-Move your body. A brisk walk often loosens rumination.
-
-Set a time limit. Give yourself 15 minutes to write about the problem, then stop and move on.
-
-Use mindfulness. Notice thoughts as passing events, like clouds, rather than truths you must solve. The "thought labelling" exercise in the Toolkit can help.
-
-Talk to someone, but focus on solutions or connection rather than going over the same ground.`,
-      },
-      {
-        heading: 'An example',
-        body: `Carys, 33, would lie awake replaying conversations from the day, wondering if she had upset people. She would ask herself why she was so awkward and what was wrong with her. She often woke exhausted and low.
-
-Her therapist helped her notice when she was ruminating and switch to "how" questions or an absorbing activity. At night, she wrote down worries and one possible step, then listened to an audiobook. The rumination did not stop completely, but it lost much of its grip, and her mood improved.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'Rumination and depression',
-        body: `Rumination is one of the strongest predictors of depression. Rumination-focused CBT and mindfulness-based cognitive therapy were developed partly to help people step out of ruminative loops, and both have good evidence for preventing relapse.`,
-      },
-      {
-        heading: 'In everyday life',
-        body: `Notice your rumination triggers, such as being alone in the evening, scrolling, or certain places. Plan an alternative for those moments, like calling a friend or going for a short walk.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If rumination is constant, affecting your sleep or mood, or linked to depression or anxiety, talk to your GP or a therapist. If you are having thoughts of ending your life, please use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Nolen-Hoeksema, S., Wisco, B. E. & Lyubomirsky, S. (2008). Rethinking rumination. Perspectives on Psychological Science, 3(5), 400 to 424.',
-      'Watkins, E. R. (2008). Constructive and unconstructive repetitive thought. Psychological Bulletin, 134(2), 163 to 206.',
-      'Watkins, E. R. et al. (2011). Rumination-focused cognitive-behavioural therapy for residual depression. British Journal of Psychiatry, 199(4), 317 to 322.',
-    ],
-  },
   'worry-vs-problem-solving': {
     summary: 'Worry and problem-solving can feel similar, but they work very differently. Problem-solving leads to action; worry goes round in circles. Learning to tell them apart helps you act on what you can change and let go of what you cannot.',
     sections: [
@@ -747,12 +683,6 @@ const MORE_5: Record<string, { heading: string; body: string }[]> = {
     {
       heading: 'Values and goals',
       body: `Goals can be achieved and ticked off; values guide you continuously. For example, "running a marathon" is a goal; "taking care of my health" is a value. Goals are useful, but connecting them to values gives them meaning, and values remain even when goals change or are not met.`,
-    },
-  ],
-  rumination: [
-    {
-      heading: 'Rumination after social situations',
-      body: `Many people ruminate after social events, replaying conversations and worrying about how they came across. This is especially common in social anxiety. Reminding yourself that others are usually focused on themselves, and that most small social slips go unnoticed, can help. If this is a big problem for you, the Library read on social anxiety may help.`,
     },
   ],
   'thinking-traps': [

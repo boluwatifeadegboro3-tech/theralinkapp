@@ -1,3 +1,4 @@
+import { isListedPractice } from '@/lib/retired';
 import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -47,7 +48,7 @@ export function SuggestResourceDialog({ open, onOpenChange, clientId, clientName
     ]).then(([t, s]) => {
       if (!alive) return;
       setTracks((t.data as Track[] | null) ?? []);
-      setSkills((s.data as Skill[] | null) ?? []);
+      setSkills(((s.data as Skill[] | null) ?? []).filter(isListedPractice));
     }).catch(() => { /* the other kinds of share still work */ });
     return () => { alive = false; };
   }, [open]);

@@ -230,7 +230,11 @@ Studies on materialism, including work by Tim Kasser, found that placing a high 
         heading: 'What the research says',
         body: `Research on repetitive negative thinking, which includes both worry and rumination, shows it is linked with anxiety, depression, poor sleep and fatigue. It uses a lot of mental energy while rarely leading to answers.
 
-Studies on worry by Thomas Borkovec found that worry is mostly verbal and abstract, which keeps the mind busy but can stop people from fully processing feelings. Scheduling a set "worry time" each day has been shown to reduce worry for many people.
+Studies on worry by Thomas Borkovec found that worry is mostly verbal and abstract, which keeps the mind busy but can stop people from fully processing feelings. Studies of setting a fixed "worry time" each day have had mixed results, but many people find this helps.
+
+Susan Nolen-Hoeksema's research showed that rumination, going over distress and its causes again and again, is linked with depression. People who ruminate after something stressful tend to feel worse for longer than those who use distraction or problem-solving.
+
+Edward Watkins describes two styles of repetitive thinking. Abstract "why" thinking ("Why does this always happen to me?") tends to deepen low mood. Concrete "how" thinking ("What happened, step by step, and what could I do next?") is more helpful. Rumination-focused CBT teaches people to shift from one to the other.
 
 Mental fatigue from overthinking can feel like physical tiredness. Activities that absorb attention, such as exercise, time in nature or creative tasks, help restore mental energy.`,
       },
@@ -239,11 +243,13 @@ Mental fatigue from overthinking can feel like physical tiredness. Activities th
         body: `- "Overthinking helps me prepare." Planning helps. Going over the same ground again and again usually does not.
 - "If I stop thinking about it, something bad will happen." Worry does not prevent bad events.
 - "I can think my way out of overthinking." Changing what you do, not just what you think, often helps more.
-- "Some people just overthink." It is a habit, and habits can change.`,
+- "Some people just overthink." It is a habit, and habits can change.
+- "Distraction is avoidance." Short, deliberate distraction can break the loop.`,
       },
       {
         heading: 'Questions to ask yourself',
         body: `- Is this thinking leading to a decision or action?
+- Am I asking "why" or "how"?
 - How many times have I been over this?
 - What would help me shift my attention for a while?
 - Could I save this for a set worry time?`,

@@ -32,11 +32,6 @@
             "description": "Pinnu bóyá wàá ṣe nǹkan nípa àníyàn kan tàbí wàá jẹ́ kí ó lọ",
             "time": "3 ìṣ"
           },
-          "exposure-ladder": {
-            "title": "Àkàsọ ìdojúkọ",
-            "description": "Kojú ìbẹ̀rù ní ìgbésẹ̀ kékeré tó láàbò",
-            "time": "10 ìṣ"
-          },
           "leaves-stream": {
             "title": "Àwọn ewé lórí odò",
             "description": "Wo àwọn ìrònú léfòó kọjá dípò kí o bá wọn jà",
@@ -265,11 +260,6 @@
             "title": "Àkọsílẹ̀ ìwà",
             "description": "Ṣètò àwọn ohun kékeré tó ń mú inú rẹ dùn síi",
             "time": "5 ìṣ"
-          },
-          "rumination-timer": {
-            "title": "Aago ìrònú àpọ̀jù",
-            "description": "Fún ìrònú àpọ̀jù ní àkókò kúkúrú, lẹ́yìn náà máa tẹ̀síwájú",
-            "time": "10 ìṣ"
           },
           "trigger-tracker": {
             "title": "Olùtọpinpin ohun tí ń mú wá",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Ìrònú Ọ̀sẹ̀ọ̀sẹ̀",
             "description": "Ìbéèrè mẹ́ta láti parí ọ̀sẹ̀ rẹ",
-            "time": "5 ìṣ"
-          },
-          "worry-time": {
-            "title": "Àkókò àníyàn",
-            "description": "Ya àkókò kúkúrú kan sọ́tọ̀ lójúmọ́ fún àníyàn",
             "time": "5 ìṣ"
           },
           "change-readiness": {

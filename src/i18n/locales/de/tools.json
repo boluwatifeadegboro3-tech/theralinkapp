@@ -32,11 +32,6 @@
             "description": "Entscheiden, ob du bei einer Sorge handelst oder sie loslässt",
             "time": "3 Min."
           },
-          "exposure-ladder": {
-            "title": "Expositionsleiter",
-            "description": "Dich einer Angst in kleinen, sicheren Schritten stellen",
-            "time": "10 Min."
-          },
           "leaves-stream": {
             "title": "Blätter auf dem Fluss",
             "description": "Beobachte, wie Gedanken vorbeiziehen, statt mit ihnen zu streiten",
@@ -265,11 +260,6 @@
             "title": "Verhaltensprotokoll",
             "description": "Kleine Aktivitäten planen, die deine Stimmung heben",
             "time": "5 Min."
-          },
-          "rumination-timer": {
-            "title": "Grübel-Timer",
-            "description": "Dem Grübeln eine kurze Zeitgrenze setzen und dann weitermachen",
-            "time": "10 Min."
           },
           "trigger-tracker": {
             "title": "Auslöser-Tracker",
@@ -532,11 +522,6 @@
           "weekly-reflection": {
             "title": "Wochenreflexion",
             "description": "Drei Fragen zum Abschluss deiner Woche",
-            "time": "5 Min."
-          },
-          "worry-time": {
-            "title": "Sorgenzeit",
-            "description": "Eine kurze tägliche Zeit zum Sorgenmachen festlegen",
             "time": "5 Min."
           },
           "change-readiness": {

@@ -73,7 +73,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened, 
   const { t, i18n } = useTranslation('skills');
   const say = useSay();
   const { user } = useAuth();
-  const { skills, isLoading, logPractice, getSkillPracticeCount } = useSkillPractice();
+  const { skills, everySkill, isLoading, logPractice, getSkillPracticeCount } = useSkillPractice();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   // Opened from Today's Focus: finishing the practice counts the step done.
@@ -90,13 +90,13 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened, 
   // rather than dropping the person into a filtered list.
   useEffect(() => {
     if (!openSkillId) return;
-    const match = skills.find((skill) => skill.id === openSkillId);
+    const match = everySkill.find((skill) => skill.id === openSkillId);
     if (!match) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to skills arriving asynchronously elsewhere, not a simple render-derivable value
     setSelectedSkill(match);
     setIsModalOpen(true);
     onOpened?.();
-  }, [openSkillId, skills, onOpened]);
+  }, [openSkillId, everySkill, onOpened]);
 
 
   const handleComplete = async (data: { skillId: string; durationSeconds: number; notes?: string; confidenceRating?: number }) => {
